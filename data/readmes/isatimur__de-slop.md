@@ -8,7 +8,7 @@
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](tests/check_no_deps.py)
 [![Star on GitHub](https://img.shields.io/github/stars/isatimur/de-slop?style=social)](https://github.com/isatimur/de-slop/stargazers)
 
-**Version 0.7.3** · stdlib-only, zero-dependency · [Website + free slop scorer](https://de-slop-ai.vercel.app/) · [What is AI slop?](https://de-slop-ai.vercel.app/ai-slop) · [Changelog](CHANGELOG.md) · MIT
+**Version 0.8.1** · stdlib-only, zero-dependency · [Website + free slop scorer](https://de-slop-ai.vercel.app/) · [What is AI slop?](https://de-slop-ai.vercel.app/ai-slop) · [Changelog](CHANGELOG.md) · MIT
 
 ![A red cat says "I'm editing" and swats the filler off a sentence: "It's worth noting that, in many cases, caching can often lead to significant improvements in performance for a wide variety of applications" becomes "Caching improves performance for many applications", and the de-slop score goes from 53 to 100](docs/demo.gif)
 
@@ -32,7 +32,7 @@ Pick the line for your tool. Each one is a single step.
 | **Claude Code** (plugin, auto-updates) | `/plugin marketplace add isatimur/de-slop`, then `/plugin install de-slop@de-slop` |
 | **Any agent** (Claude Code, Cursor, Copilot, Gemini, Codex, 60+ more) | `npx skills add isatimur/de-slop` |
 | **Any chatbot**, no install | paste [`adapters/PROMPT.md`](adapters/PROMPT.md), then your text |
-| **Terminal** detector, no model | `uvx --from git+https://github.com/isatimur/de-slop de-slop draft.md` |
+| **Terminal** detector, no model | `uvx --from de-slop-ai de-slop draft.md` |
 
 Then say *"humanize this"*, *"de-slop this"*, or *"this reads like ChatGPT"*.
 You get the same three-part report every time: **Humanized text**, **Change
@@ -115,25 +115,31 @@ Prefer to drop in a file yourself? Each adapter is generated from the same `SKIL
 
 | Tool | Install |
 |---|---|
-| **Claude Code** | `git clone … ~/.claude/skills/de-slop` |
+| **Claude Code** | copy [`skills/de-slop/`](skills/de-slop) → `~/.claude/skills/` |
 | **Cursor** | copy [`adapters/cursor/de-slop.mdc`](adapters/cursor/de-slop.mdc) → `.cursor/rules/` |
 | **GitHub Copilot** | copy [`adapters/copilot/…instructions.md`](adapters/copilot/de-slop.instructions.md) → `.github/instructions/` |
-| **Codex / Amp / Jules / Pi / etc.** | copy [`adapters/AGENTS.md`](adapters/AGENTS.md) → repo root |
-| **Gemini CLI** | copy [`adapters/gemini/GEMINI.md`](adapters/gemini/GEMINI.md) → repo root or `~/.gemini/` |
+| **Codex / Amp / Jules / Pi / etc.** | append [`adapters/AGENTS.md`](adapters/AGENTS.md) to `AGENTS.md` at the repo root |
+| **Gemini CLI** | append [`adapters/gemini/GEMINI.md`](adapters/gemini/GEMINI.md) to `GEMINI.md` at the repo root or in `~/.gemini/` |
 | **Windsurf** | copy [`adapters/windsurf/de-slop.md`](adapters/windsurf/de-slop.md) → `.windsurf/rules/` |
 | **Any chatbot** | paste [`adapters/PROMPT.md`](adapters/PROMPT.md) into ChatGPT/Claude/Gemini |
 
 ```bash
-# Claude Code
-git clone https://github.com/isatimur/de-slop.git
-cp -R de-slop ~/.claude/skills/de-slop
+# Claude Code — replaces any earlier copy in ~/.claude/skills/de-slop
+tmp="$(mktemp -d)" && git clone --depth 1 https://github.com/isatimur/de-slop "$tmp/de-slop" \
+  && mkdir -p ~/.claude/skills && rm -rf ~/.claude/skills/de-slop \
+  && cp -R "$tmp/de-slop/skills/de-slop" ~/.claude/skills/
 
 # Cursor (example) — fetch just the adapter
-mkdir -p .cursor/rules && curl -o .cursor/rules/de-slop.mdc \
+mkdir -p .cursor/rules && curl -fsS -o .cursor/rules/de-slop.mdc \
   https://raw.githubusercontent.com/isatimur/de-slop/main/adapters/cursor/de-slop.mdc
+
+# Codex and other AGENTS.md tools — appends once, keeps what you have
+grep -qs build_adapters.py AGENTS.md || { new="$(curl -fsS \
+  https://raw.githubusercontent.com/isatimur/de-slop/main/adapters/AGENTS.md)" \
+  && printf '\n%s\n' "$new" >> AGENTS.md; }
 ```
 
-Editing the rules? Change `SKILL.md` / `references/` and run
+Editing the rules? Change `skills/de-slop/SKILL.md` / `references/` and run
 `python3 scripts/build_adapters.py` to regenerate every adapter (CI enforces sync).
 
 ## CLI: the deterministic flagger
@@ -181,7 +187,9 @@ Open an issue if you need it.
 ## Layout
 
 ```
-SKILL.md                 # invocation surface: triggers + the loop (canonical source)
+skills/de-slop/          # all that `npx skills add` or a manual copy installs
+  SKILL.md               # invocation surface: triggers + the loop (canonical source)
+  references/, scripts/  # GENERATED copies of the reference files and flag_slop.py
 references/
   rubric.md              # the 4 bands, slop indicators, two tests, triage, substance lens
   guardrails.md          # fidelity rules + over-correction anti-pattern catalogue
@@ -208,8 +216,9 @@ evals/                   # model evals (on demand, need the claude CLI)
 .github/workflows/ci.yml # self-test + eval + rewrite-contract + adapter-sync + parity, Python 3.9–3.13, no pip
 ```
 
-The runtime skill is just `SKILL.md`, `references/`, and `scripts/` (or a single
-adapter from `adapters/`) — everything else is development or distribution assets.
+The runtime skill is `skills/de-slop/` (or a single adapter from `adapters/`).
+Everything else is development or distribution assets. `npx skills add` and the
+manual copy leave it out. The Claude Code plugin installs from the repo root.
 
 ## Detector & the ecosystem
 

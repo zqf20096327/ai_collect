@@ -4,6 +4,12 @@
 
 当前版本 v0.6.3 · [CI](https://github.com/data3oil/factory-ontology/actions) · Apache-2.0 · [变更记录](CHANGELOG.md)
 
+> **English abstract** — `factory-ontology` turns structured factory ledgers (CSV) into a local
+> ontology and answers natural-language questions with a deterministic rule engine. Every answer
+> cites its source records; the core path needs no LLM and keeps data on-premise. Python standard
+> library core, Apache-2.0. Start with `pip install factory-ontology` or
+> [30 秒上手](#30-秒上手); community rules: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
 **装了就能用**：`pip install factory-ontology` · **30 秒上手**：`cd codes && python run.py setup-schema data_valve config/ontology_schema.json valve && python run.py ask "有多少台设备"`
 
 **它能帮你解决**：数据看不懂（业务人员直接问，不写 SQL）· 答案可溯源（每条带证据，不靠模型编）· 数据不出厂（本地建模本地问答）· 换行业快（换词典/schema/公理集，代码不动）
@@ -31,7 +37,7 @@ python run.py ask "质检单 Q001 检测的是哪个批次"
 ## 目录
 
 - [30 秒上手](#30-秒上手)
-- [外部题集实测榜单](docs/落地页-外部题集榜单.md)：99 题逐库数字 + 8 个误答题公开挑战
+- [外部题集实测榜单](docs/落地页-外部题集榜单.md)：99 题逐库数字 + 原 8 个误答题修复记录
 - [REST API](#rest-api)
 - [MCP：让 Agent 直接连上工厂知识库](#mcp让-agent-直接连上工厂知识库)
 - [实测数据](#实测数据)
@@ -136,11 +142,11 @@ MCP 让 Agent 直接连上知识库，也带来一类新风险：**工具投毒*
 
 对照：裸 LLM（不加本体、直接把数据喂给模型）同批问题命中 7/9 = 78%，差的恰好是计算类（平均值、总和），详见[方法论文-本体vs裸LLM](docs/方法论文-本体vs裸LLM.md)。
 
-外部问法集（人按真实台账改写，99 题）的逐库数字与 8 个误答题公开挑战见[外部题集实测榜单](docs/落地页-外部题集榜单.md)。两套口径分开算，不混成一个百分比。
+外部问法集（人按真实台账改写，99 题）的逐库数字与原 8 个误答题修复记录见[外部题集实测榜单](docs/落地页-外部题集榜单.md)。两套口径分开算，不混成一个百分比。
 
 > 这张表用的是 `benchmark.py` 的题集（ai4i 61 题等），与下一节 `scripts/eval_qa.py` 的 331 题是**两套不同的评测集**，题目数与判分口径都不同，不要混用。
 
-其他验证：GraphRAG 开放式问题 8/8；同义词容错 8/8；**pytest 267 项全过 + 2 项 skip（CI 与本地自检门都跑这条）**。公理推理：valve 17 条公理推出 194 条、food 23 条公理推出 22 条，两轮内到不动点，纯标准库。（图持久化 `graph_store.py` 已恢复，5 万实体实测见[规模化](docs/规模化.md)，加载仍慢于内存图。）
+其他验证：GraphRAG 开放式问题 8/8；同义词容错 8/8；**pytest 292 项全过 + 2 项 skip（CI 与本地自检门都跑这条）**。公理推理：valve 17 条公理推出 194 条、food 23 条公理推出 22 条，两轮内到不动点，纯标准库。（图持久化 `graph_store.py` 已恢复，5 万实体实测见[规模化](docs/规模化.md)，加载仍慢于内存图。）
 
 复现：
 
@@ -168,11 +174,11 @@ python valve_demo.py
 
 > 口径说明：该基线是 `ontology_qa_v3.answer` 的 in-process 口径（规则 + 本体这一确定性地基），**不含** LLM 润色 / 文档 RAG 融合 / GraphRAG 与混合检索兜底层。
 
-**外部问法集（另一套，不混算）**（`scripts/eval_qa_external.py` + `scripts/qa_external_questions.jsonl`）：99 题由人按真实台账改写，standard answer 由 csv 模块从原始 CSV 确定性算出，不取自问答引擎。2026-12-19 实测：**可答 95 题命中 55（57.9%）**，未命中 32（诚实拒答），**误答 8（8.4%）**、编造 0，无答案 4 题正确拒答 4/4；按库分 valve 32/50、food 23/45。结构化结果在 `scripts/external_results.json`（命中/未命中/误答/编造四项分列）。
+**外部问法集（另一套，不混算）**（`scripts/eval_qa_external.py` + `scripts/qa_external_questions.jsonl`）：99 题由人按真实台账改写，standard answer 由 csv 模块从原始 CSV 确定性算出，不取自问答引擎。2026-12-29 实测：**可答 95 题命中 65（68.4%）**，未命中 30（诚实拒答），**误答 0**、编造 0，无答案 4 题正确拒答 4/4；按库分 valve 36/50、food 29/45。结构化结果在 `scripts/external_results.json`（命中/未命中/误答/编造四项分列）。
 
-> 两套口径不同，**不能合成一个百分比**：331 题是同一批台账自动生成的"自证"，99 题外部集是"别人换个说法问"的补充，才是公开可加题的基准。自证集 250/250 全通，外部集只有 57.9%、误答 8，这个落差是真实的——用自己生成的题考自己会系统性高估，外部集才是校准尺。57.9% 不粉饰成"全通"。
+> 两套口径不同，**不能合成一个百分比**：331 题是同一批台账自动生成的"自证"，99 题外部集是"别人换个说法问"的补充，才是公开可加题的基准。自证集 250/250 全通，外部集 68.4%、仍有 30 题诚实拒答，这个落差是真实的：用自己生成的题考自己会系统性高估，外部集才是校准尺。68.4% 不粉饰成"全通"，误答清零也不等于覆盖全部问法。
 
-**误答 8 题（公开挑战，欢迎 PR 修）**：都是外部问法揭出的真实缺口，不是判分错误。valve 侧 4 题——「质检记录一共存了多少条」期望 24 得 105（count 路由到别的实体）、「法兰连接的产品有几款」期望 7 得 8（连接条件漏过滤）、「A / B 级信用客户有几家」期望 4/3 得 0（信用等级字段未被识别）；food 侧 4 题——「原料入库一共多少条记录」期望 10 得 68、「已经停掉的批次有几个」期望 1 得 9（status 别名漏映射）、「质检都查了哪些项目」期望项目名集合却返回 IRI 列表（set 取值层级错）、「RM010 猪肉馅库存多少」期望 250 得「1 个」（cell 被当成计数）。这 8 题的 golden 全部由 CSV 算出，修引擎即可翻正，标准答案不动。
+**原误答 8 题（已于 2026-12-29 全部修复）**：都是外部问法揭出的真实缺口，不是判分错误。valve 侧 4 题：「质检记录一共存了多少条」期望 24 得 105（count 路由到别的实体）、「法兰连接的产品有几款」期望 7 得 8（连接条件漏过滤）、「A / B 级信用客户有几家」期望 4/3 得 0（信用等级字段未被识别）；food 侧 4 题：「原料入库一共多少条记录」期望 10 得 68、「已经停掉的批次有几个」期望 1 得 9（status 别名漏映射）、「质检都查了哪些项目」期望项目名集合却返回 IRI 列表（set 取值层级错）、「RM010 猪肉馅库存多少」期望 250 得「1 个」（cell 被当成计数）。这 8 题的 golden 全部由 CSV 算出，修复只改引擎与词典，标准答案不动。
 
 **加题方式**：PR 往 `scripts/qa_external_questions.jsonl` 加一行 JSON，`golden_rule` 写清 op/表/列/条件；CI 的 `external-qa` job 自动跑并校验四项数字分列。**不许改 golden 算法来让题过**，标准答案只能由 CSV 算出。
 
@@ -261,7 +267,7 @@ start.bat      # Windows
 - **规模**：内存图为主，台账级（≤10 万实体）；SQLite 图持久化（`graph_store.py`）已恢复但加载仍慢于直接解析，小库继续走内存图；20 万实体本机未跑完，**没有**百万级实体方案，详见 `docs/规模化.md`
 - **词典校对**：自动词典偶有误判，关键字段需人工确认；本体自演进的候选质量取决于提取器——LLM 不可用时降级为 n-gram 滑窗，会切出「已入库」「华北」这类碎片，必须人工筛；本仓库内该能力目前只经自检门验证，尚未沉淀真实并入成果（现有别名仍来自正常建库与人工维护）
 - **LLM 稳定性**：本地小模型偶发空响应，生产建议用更强模型
-- **鉴权**：严格鉴权开关（`FOOD_STRICT_AUTH`）**默认关闭**——默认部署下本体结构与图端点仍可匿名读；多进程/多实例部署下，令牌吊销名单与限速计数为本地状态文件，**多实例不共享**；MySQL/PostgreSQL 行级隔离**只有代码、未在真库验证**；LDAP 适配器仅为接口占位（未实现）；SSO 只落地 JWT 直验（HS256 / RS256），未做完整 OAuth2 授权码流程。多实例部署请先跑 `python codes/token_guard.py check`（或调 `deployment_check()`）自检状态目录是否共享。
+- **鉴权**：本体结构与图端点（`/api/ontology/structure|graph|graph-svg`）默认即受保护，匿名访问返回 401（CWE-862）；严格鉴权开关（`FOOD_STRICT_AUTH`）**默认关闭**，只控制其余业务端点是否也要凭据，商用部署建议打开。多进程/多实例部署下，令牌吊销名单与限速计数为本地状态文件，**多实例不共享**；须将 `FOOD_AUTH_STATE_DIR` 指向共享存储并设 `FOOD_MULTI_INSTANCE=1`、`FOOD_AUTH_STATE_SHARED=1`，部署前跑 `python codes/token_guard.py check`（或调 `deployment_check()`）自检，服务启动时也会强制自检并告警。MySQL/PostgreSQL 行级隔离**只有代码、未在真库验证**；**不提供 LDAP**（`LDAPProvider` 仅为接口占位，调用即拒，fail-closed），SSO 用 OIDC/JWT 直验（HS256 / RS256），未做完整 OAuth2 授权码流程，配置见 [SSO/OIDC 配置样例](docs/SSO-OIDC配置样例.md)。
 - **建模合规上限**：实体扩展描述项齐备率可达 **77%**（等价类无真实同义词可依据，不伪造；等价类不可提升是诚实结论），具名子类未做实例级归类
 - **工程化程度**：有 CI / pytest / Docker 基础部署，无分布式，无大规模生产部署故事。它是可复现的方法论实现，不是开箱即用的生产平台
 - **原子化边界**：开源侧交付算法原子（认知/rag/事件）与确定性内核，**并含本体自演进（人在环：候选自动提、并入靠人拍板、可回退）**；跨系统的自动化编排、基于运行数据的反馈学习闭环在闭源侧，本仓库不包含也未证实

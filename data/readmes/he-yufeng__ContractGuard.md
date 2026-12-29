@@ -118,6 +118,19 @@ contractguard scan contract.pdf --json --output report.json
 # Scan a whole folder, or diff two versions of a contract
 contractguard batch ./contracts/ --output-dir reports/
 contractguard compare lease-v1.pdf lease-v2.pdf
+contractguard compare lease-v1.pdf lease-v2.pdf -o diff.html
+contractguard compare lease-v1.pdf lease-v2.pdf --json
+
+# Run deterministic statute checks offline without an API key; --fail-on-violation gates CI
+contractguard check lease.pdf
+contractguard check lease.pdf --jurisdiction us-ca --json
+contractguard check lease.pdf --fail-on-violation
+contractguard check ./contracts --json --fail-on-violation
+contractguard check ./contracts --output-dir reports/
+
+# Run the bundled full-length regression corpus offline; exits 1 on any verdict mismatch
+contractguard corpus
+contractguard corpus --json
 
 # Force a jurisdiction for the statute checks (default is auto-detect)
 contractguard scan lease.pdf --jurisdiction us-ca
@@ -168,7 +181,7 @@ ContractGuard automatically detects the contract type and tailors its analysis a
 
 ![ContractGuard pipeline](docs/architecture.png)
 
-1. **Parse** — Extracts text from your document (PDF, DOCX, RTF, TXT). PDFs use `pdfplumber` to handle complex layouts. DOCX uses `python-docx`, and pending tracked changes are kept inline as `[deleted: ...]` and `[inserted: ...]` so redlined numbers and clauses reach the review model. RTF extracts visible text, skipping font/stylesheet/picture metadata and decoding Unicode and codepage escapes.
+1. **Parse**: Extracts text from your document (PDF, DOCX, RTF, TXT). PDFs use `pdfplumber` to handle complex layouts. DOCX uses `python-docx`, reads table cells in document order, and keeps pending tracked changes inline as `[deleted: ...]` and `[inserted: ...]` so redlined numbers and clauses reach the review model. Deterministic statute checks use the effective text instead: deletions are removed and insertions are accepted. RTF extracts visible text, skipping font/stylesheet/picture metadata and decoding Unicode and codepage escapes.
 
 2. **Detect** — Sends the extracted text to the LLM, which automatically identifies the contract type (lease, NDA, employment, etc.) and adjusts its analysis strategy.
 
@@ -217,7 +230,7 @@ Yes. `--json` gives parseable output; exit code is 0 on success, 1 on error. E.g
 
 ## Roadmap
 
-**Shipped:** batch scanning (analyze many contracts in one run), contract comparison (diff two versions and surface what changed, clause by clause), clause-level negotiation drafts (each red flag can carry suggested replacement wording, ready to paste into a negotiation email), jurisdiction-aware statute checks (PRC labor and civil law, plus California residential leases; one US state so far), and a Gradio web UI (`contractguard web`) that shows the LLM analysis alongside the deterministic statute-check panel. Reports export to a clean PDF — statute citations with official links and risk levels included — via `--output report.pdf` or the web download button; weasyprint renders when its system libraries exist, and the bundled pure-python fallback covers hosts where they do not. Scanned/image-only PDFs go through OCR (`pip install "contractguardian[ocr]"` plus the Tesseract engine — `brew install tesseract tesseract-lang` on macOS, `apt install tesseract-ocr tesseract-ocr-chi-sim` on Debian/Ubuntu; Chinese and English are both read when the language pack is present). Pre-built templates live in `templates/` — loan, NDA, freelance and SaaS starters with inline usage notes and watch lists of the same red flags the scanner checks. A release corpus (`corpus/`, gated by `tests/test_corpus.py`) pins checklist verdicts on full-length sample contracts, so rule and parser changes cannot quietly alter real outcomes.
+**Shipped:** batch scanning (analyze many contracts in one run), contract comparison (diff two versions and surface what changed, clause by clause), clause-level negotiation drafts (each red flag can carry suggested replacement wording, ready to paste into a negotiation email), jurisdiction-aware statute checks (PRC labor and civil law, plus California residential leases; one US state so far), and a Gradio web UI (`contractguard web`) that shows the LLM analysis alongside the deterministic statute-check panel. Reports export to a clean PDF — statute citations with official links and risk levels included — via `--output report.pdf` or the web download button; weasyprint renders when its system libraries exist, and the bundled pure-python fallback covers hosts where they do not. Scanned/image-only PDFs go through OCR (`pip install "contractguardian[ocr]"` plus the Tesseract engine — `brew install tesseract tesseract-lang` on macOS, `apt install tesseract-ocr tesseract-ocr-chi-sim` on Debian/Ubuntu; Chinese and English are both read when the language pack is present). Pre-built templates live in `templates/` — loan, NDA, freelance and SaaS starters with inline usage notes and watch lists of the same red flags the scanner checks. A release corpus (`corpus/`, gated by `tests/test_corpus.py`) pins checklist verdicts on full-length sample contracts, so rule and parser changes cannot quietly alter real outcomes. `contractguard check` also accepts a directory and walks supported contracts recursively offline, isolating unreadable files and emitting a combined summary or per-file Markdown reports.
 
 **Next up:** extend deterministic rule families and templates as new high-stakes clause patterns are verified against their statutory sources; the SaaS family now covers auto-renewal, unilateral changes, liability disclaimers and a matching starter template.
 

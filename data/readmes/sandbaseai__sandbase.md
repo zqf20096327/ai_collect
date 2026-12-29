@@ -1,11 +1,19 @@
+<h1 align="center">SandBase model and API catalog · Python, TypeScript and Go SDKs</h1>
+
+<p align="center">
+  <a href="https://sandbaseai.github.io/cli/catalog/">Search models and APIs</a> ·
+  <a href="sdk/python/">Python</a> ·
+  <a href="sdk/typescript/">TypeScript</a> ·
+  <a href="sdk/go/">Go</a> ·
+  <a href="https://sandbaseai.github.io/cli/sdk-offline/">Test offline</a>
+</p>
+
 <p align="center">
   <a href="https://www.sandbase.ai"><img src=".github/social-preview.png" alt="SandBase: one API key, build your personal agent" width="100%"></a>
 </p>
 
-<h3 align="center">One API Key. Build Your Personal Agent.</h3>
-
 <p align="center">
-  <!-- counts:en --><b>4,500+ models &amp; APIs</b> · 850+ AI models · 3,700+ data APIs from 350+ platforms<br><b>100 free API calls / day</b> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
+  <!-- counts:en --><b>5,200+ models &amp; APIs</b> · 850+ AI models · 4,300+ data APIs from 350+ platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
 <p align="center">
@@ -27,32 +35,51 @@
 
 ## Start here
 
-**Try it without installing anything or getting an API key.** [Search models and APIs](https://sandbaseai.github.io/cli/catalog/) or [compare Qwen request costs](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen). Change the input from 32,000 to 31,999 tokens to see how a pricing tier can change the ranking. The calculator uses a price snapshot and makes no model calls.
-
-[Try Exa web search](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Under `exa/search`, expand **Input types and inspection commands** and select **Load input types and limits** to verify that `query` is a required string. If you’re signed in to the CLI, copy `sandbase inspect exa/search` to check live pricing without running a search.
+[Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md) · [Choose a media model](docs/guides/media-selection.md) · [Build semantic search](docs/guides/semantic-search.md)
 
 | How you want to use SandBase | Start with |
 |---|---|
 | **On the platform** | [Quick Start: website](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website): browse a model or API, enter inputs and view the result |
 | **Through an API** | [Quick Start: API](https://www.sandbase.ai/docs/getting-started/quickstart#call-api): create a key and choose [Python SDK](sdk/python/README.md), [TypeScript SDK](sdk/typescript/README.md) or [Go SDK](sdk/go/) |
 | **Through an agent** | [Quick Start: AI tools](https://www.sandbase.ai/docs/getting-started/quickstart#use-in-ai-tool) and the [CLI / MCP repository](https://github.com/sandbaseai/cli) |
-| **Client setup and troubleshooting** | [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/guides/hermes/) · [Fix API key errors and HTTP 401](https://sandbaseai.github.io/cli/api-key/) |
+| **Client setup and troubleshooting** | [All client setup options](https://sandbaseai.github.io/cli/guides/) · [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/guides/hermes/) · [Fix API key errors and HTTP 401](https://sandbaseai.github.io/cli/api-key/) |
+| **CLI installation failed** | [Recover from a GitHub download timeout, npm E404 or permission error on macOS or Linux](https://sandbaseai.github.io/cli/#resume) · [Windows PowerShell installation and permission errors](https://sandbaseai.github.io/cli/windows/) |
+| **Test the SDKs offline without an API key** | [Python · JavaScript · Go](https://sandbaseai.github.io/cli/sdk-offline/) |
 | **Troubleshoot an HTTP error** | [Python](sdk/python/README.md#diagnose-an-http-failure) · [TypeScript](sdk/typescript/README.md#diagnose-an-http-failure) · [Go](sdk/go/#diagnose-an-http-failure) |
 
 This repository contains SDKs, examples and the daily catalog snapshot. Use the CLI repository to install and connect AI clients, [Skills](https://www.sandbase.ai/skills) for reusable workflows, and [Tools](https://www.sandbase.ai/tools) for browser utilities. Check the current schema, price and free allowance before executing examples; calls may use your balance.
 
 ### Try the catalog without an API key
 
-[Search models and APIs in your browser](https://sandbaseai.github.io/cli/catalog/) by task, vendor or ID. Compare snapshot prices or open a local `catalog/index.json` without uploading it.
+[Search models and APIs in your browser](https://sandbaseai.github.io/cli/catalog/) by task, vendor or ID. Compare snapshot prices or open a local `catalog/index.json` without uploading it. These examples make no model or data API calls.
+
+- [Compare Qwen costs](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen). Change the input from 32,000 to 31,999 tokens to check the estimate across a pricing tier.
+- [Find models with vision and tool calling](https://sandbaseai.github.io/cli/catalog/#filters=q=vision+models+tool+calling&sort=input&limit=5). Review five matches by base input price and open **Code examples**.
+- [Inspect Exa Search inputs](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Expand **Input types and inspection commands**, then select **Load input types and limits** to see that `query` is a required string.
+
+After signing in, run `sandbase inspect exa/search` to check live pricing without running a search.
 
 Try [free chat models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) or [web search APIs](https://sandbaseai.github.io/cli/catalog/#filters=q=web-search&type=api). Adjust the filters and open **Create filter link** to share your search.
 
+First visit? Download the [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip), extract it and open a terminal in `sandbase-main`. If you already cloned the repository, open its root directory.
+
 From the repository root, use Python 3.9+ to find Exa web search APIs and inspect exa/search. Both commands read local files without making network requests or incurring charges.
+
+**macOS / Linux**
 
 ```sh
 python3 examples/python/import_catalog.py --search "web search exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
+
+**Windows PowerShell with the Python launcher**
+
+```powershell
+py -3 examples/python/import_catalog.py --search "web search exa" --limit 3
+py -3 examples/python/import_catalog.py --show exa/search
+```
+
+Look for `exa/search` in the results and `Required inputs: query` near the end of the details.
 
 The `--show` output lists the ID, modes, endpoints, snapshot price and parameters. An asterisk marks required inputs. After signing in, run `sandbase inspect exa/search` to [check the current price](https://sandbaseai.github.io/cli/#inspect) or [verify your key with Python](sdk/python/README.md).
 
@@ -66,9 +93,21 @@ List only IDs ending in `:free` with `python3 examples/python/import_catalog.py 
 
 For an asynchronous job, [the curl example](examples/curl/run.sh) prints the run ID while waiting. Use `./examples/curl/run.sh --resume RUN_ID` to check the same job after a disconnect. This only reads its status and does not create a second billable run.
 
+## Set your API key in Bash or Zsh
+
+On Windows, [set and check your key in PowerShell](https://sandbaseai.github.io/cli/api-key/#powershell). The command below is for Bash and Zsh.
+
+Run this line on its own, then paste your [API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Run the examples from the same terminal.
+
+```bash
+printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
+```
+
+For HTTP 401, [check which key is active](https://sandbaseai.github.io/cli/api-key/#source).
+
 ## Your personal agent in one call
 
-Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->4,500+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
+Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->5,200+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -115,7 +154,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 | | | Price |
 |---|---|---|
-| 🧰 **A toolkit** | <!-- n:total -->4,500+<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->350+<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
+| 🧰 **A toolkit** | <!-- n:total -->5,200+<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->350+<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
 | 📦 **A place to work** | An isolated sandbox for code, commands and files, compatible with the E2B SDK | **Free** |
 | 🤖 **A job** | Sessions, HTTP Services and Schedules on the OpenAgentCore runtime, called through the OpenAI Agents API | **Free** |
 
@@ -124,7 +163,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 | You are | Start here |
 |---|---|
 | **Building a personal agent** | [The example above](#your-personal-agent-in-one-call) and the [Python SDK](sdk/python/README.md) · [TypeScript SDK](sdk/typescript/README.md) · [Go SDK](sdk/go/) clients |
-| **Using Claude Code, Codex or Cursor** | Paste into your agent: `npm install -g @sandbaseai/cli && sandbase connect` ([CLI / MCP](https://github.com/sandbaseai/cli)) |
+| **Using Claude Code, Codex or Cursor** | [Install the CLI](https://sandbaseai.github.io/cli/#install) with Node.js 20 or later, then choose one client · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) |
 | **Calling a model or API from your app** | [Call the pieces directly](#call-the-pieces-directly) |
 | **Running a gateway or relay** (new-api, one-api, LiteLLM) | [Relay guide](docs/guides/relay-platforms.md) and [price files](exports/) |
 | **An API provider** | [Add your API](integrations/README.md) with a pull request |
@@ -133,7 +172,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 Everything your agent uses is also available to your own code with the same key.
 
-**Any model or API.** Every capability takes the same request: `model` plus its own fields.
+[Preview Exa Search inputs](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#preview) without a key. To run a live search, [set your key](#set-your-api-key-in-bash-or-zsh) and choose either curl or [Python](sdk/python).
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
@@ -143,13 +182,24 @@ curl https://api.sandbase.ai/v1/run \
 ```
 
 ```python
-sb.run("exa/search", query="AI agents")  # a data API (sync)
+from sandbase import SandBase
 
-sb.run(                                  # a video model (async, run() waits)
+sb = SandBase()
+print(sb.run("exa/search", query="AI agents"))
+```
+
+**Optional video generation.** Running this separate example submits a video job and may incur charges.
+
+```python
+from sandbase import SandBase
+
+sb = SandBase()
+result = sb.run(
     "bytedance/seedance/2.5/text-to-video",
     prompt="a cat surfing",
     duration=4,
 )
+print(result)
 ```
 
 **A sandbox.** Keep the official E2B SDK and point it at SandBase:
@@ -180,20 +230,45 @@ const sb = new SandBase();
 const result = await sb.run("exa/search", {
   query: "AI agents",
 });
+console.log(result.output ?? result.outputs ?? result);
 ```
 </details>
 
 <details>
 <summary><b>Go</b></summary>
 
-```go
-import sandbase "github.com/sandbaseai/sandbase/sdk/go"
+**Go** · [Set up the Go module](sdk/go) and save as `main.go`. Run with `go run .`.
 
-c, _ := sandbase.NewClient("") // reads SANDBASE_API_KEY
-run, err := c.Run(ctx, "exa/search", sandbase.Params{
-    "query": "AI agents",
-})
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "exa/search", sandbase.Params{"query": "AI agents"})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
+
 </details>
 
 <details>
@@ -228,13 +303,13 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 | | Count | Includes |
 |---|---|---|
 | **AI models** | 850+ | 100+ LLMs, 300+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, MiniMax, OpenAI, … |
-| Social & content | 1,300+ | Douyin, TikTok, Instagram, Bilibili, Xiaohongshu, Weibo, YouTube, Zhihu, Kuaishou, LinkedIn, … |
-| Search, SEO & web data | 350+ | DataForSEO, Ahrefs, Google, Firecrawl, Semrush, Naver, Baidu, Brave, Unsplash, Bing, … |
-| E-commerce, apps & reviews | 300+ | Alibaba.com, 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, Etsy, GetApp, Steam, … |
-| Finance, crypto & markets | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Eastmoney, SECForm4, X-Rates, … |
-| Companies, people & jobs | 100+ | SEC EDGAR, Tendata, Web3.career, Akta, Apollo, Levels.fyi, Glassdoor, Y Combinator, Wellfound, Crunchbase, … |
-| Travel, local & weather | 70+ | AAA, Open-Meteo, Google Maps, Yellow Pages, Google Hotels, Google Flights, IQAir, AccuWeather, Tripadvisor, Yelp, … |
-| More | 1,200+ | Particle, Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, Mastodon, Zhuanzhuan, … |
+| Social & content | 1,500+ | Douyin, TikTok, Instagram, Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou, … |
+| Search, SEO & web data | 350+ | DataForSEO, Google, Ahrefs, Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Bing, … |
+| E-commerce, apps & reviews | 400+ | 1688, Amazon, Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy, H&M, … |
+| Finance, crypto & markets | 250+ | Polymarket, FRED, Kalshi, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Yahoo Finance, Eastmoney, … |
+| Companies, people & jobs | 100+ | SEC EDGAR, Tendata, Glassdoor, Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, … |
+| Travel, local & weather | 100+ | Eventbrite, AAA, Open-Meteo, Google Maps, Yellow Pages, Airbnb, Google Hotels, Google Flights, IQAir, AccuWeather, … |
+| More | 1,500+ | Particle, Crypto Market, Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, Mastodon, … |
 <!-- /inside:en -->
 
 Every entry has a page with its schema, price and code in four languages. See [all models &amp; APIs](docs/INDEX.md) or [browse by platform](docs/platforms/README.md): [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)
@@ -303,7 +378,7 @@ Every model record linked by the `record` field in [the index](catalog/index.jso
 
 **What is free?** Sandboxes, Agents, and 100 data-API calls a day.
 
-**Can AI coding agents use this?** Yes. [SandBase CLI / MCP](https://github.com/sandbaseai/cli) connects Claude Code, Codex, Cursor and 22 more. AI assistants can also read [`llms.txt`](llms.txt).
+**Can AI coding agents use this?** Yes. [SandBase CLI / MCP](https://github.com/sandbaseai/cli) supports Claude Code, Codex, Cursor and other clients. [Choose your client to see setup commands](https://sandbaseai.github.io/cli/#install). AI assistants can also read [`llms.txt`](llms.txt).
 </details>
 
 ## Add your API
@@ -314,6 +389,6 @@ API owners can propose an integration with a pull request under [`integrations/`
 
 Missing a model or API? [Request it here](https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml). For help connecting an AI client, see the [CLI support guide](https://github.com/sandbaseai/cli/blob/main/SUPPORT.md).
 
-Found a wrong field or price? Open a [catalog issue](../../issues/new?template=catalog-issue.yml). SDK and example pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). If SandBase saves you an integration, a ⭐ helps others find it.
+Found a wrong field or price? Open a [catalog issue](https://github.com/sandbaseai/sandbase/issues/new?template=catalog-issue.yml). SDK and example pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). If SandBase saves you an integration, a ⭐ helps others find it.
 
 Code is licensed under [Apache-2.0](LICENSE). For the catalog data, see [NOTICE.md](NOTICE.md).

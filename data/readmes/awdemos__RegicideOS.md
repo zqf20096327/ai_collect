@@ -355,7 +355,6 @@ Built on the foundation of Gentoo Linux and the COSMIC Desktop ecosystem.
 
 **© 2026 Andrew White · RegicideOS Project**
 
-
 ---
 
 ## Related book

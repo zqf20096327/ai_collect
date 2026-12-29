@@ -1,18 +1,22 @@
 # Plurnk
 
-> An open-standards, self-hosted agentic operating environment: a model-agnostic virtual machine daemon exposing persistent, non-compacted workspaces to any application, terminal, or peer agent over standard `/acp`, `/mcp`, and `/notifications`.
+> An open-standards, self-hosted agentic operating environment: a model-agnostic virtual machine daemon exposing persistent, non-compacted workspaces to any chat room, browser, terminal, or peer agent over `/acp`, `/mcp`, and `/notifications`.
 
-- **Perpetual Context.** Like a "perpetual stew" for your tokens, Plurnk
-  discards compaction entirely in favor of ongoing, model-owned context
-  curation.
-- **Universal Patterns.** Your entire repo gets indexed on entry, letting the
-  model bulk explore and bulk edit the project by regex, XPath, JSONPath, full
-  text, and tree-sitter symbols.
-- **Agentic Operating Environment.** One durable, multi-principal environment
-  from ephemeral terminal runs and collaborative applications through
-  unattended pipelines.
+- **Perpetual Context.** Like a "perpetual stew" for your tokens, Plurnk discards compaction in favor of ongoing, model-owned context curation.
+- **Universal Patterns.** Workspace files and streams are indexed automatically, letting the model explore and edit in bulk by regex, XPath, JSONPath, full text, and tree-sitter symbols.
+- **Multi-Principal Workspaces.** One durable session graph across interactive terminals, collaborative web and chat rooms, and unattended schedules.
 
-![A Plurnk session across the Unix CLI, Plurnk Term, and Plurnk Web](https://raw.githubusercontent.com/plurnk/plurnk/main/docs/media/session.webp)
+![A live Plurnk workspace shared across the Unix CLI, Plurnk Term, Plurnk Web, and PlurnkBot](https://raw.githubusercontent.com/plurnk/plurnk/main/docs/media/session.webp)
+
+> [!TIP]
+> <a href="https://plurnk.github.io/plurnk-book/"><img src="https://plurnk.github.io/plurnk-book/cover/cover-ebook.png" alt="Practicing Plurnk cover" align="right" width="120"></a>
+>
+> **Read the free book — [Practicing Plurnk: Building Agentic Solutions with Plurnk](https://plurnk.github.io/plurnk-book/)** ([PDF & EPUB](https://github.com/plurnk/plurnk-book/releases/latest)), or mount it directly as an Agent Skill (`skill://plurnk-book/`):
+>
+> ```sh
+> plurnk skills add plurnk-book https://github.com/plurnk/plurnk-book.git --ref skill
+> ```
+> <br clear="right">
 
 ## Get started
 
@@ -23,14 +27,18 @@ connect to on port 1066. Exactly how you deploy the daemon is up to you.
 
 ```sh
 npm install -g --ignore-scripts @plurnk/plurnk
-plurnk # starts the background daemon on first launch
+plurnk # runs immediately; use 'plurnk daemon start' for a persistent shared daemon
 ```
 
 ### Linux
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/plurnk/plurnk/main/install.sh | sh
-plurnk # starts the background daemon on first launch
+plurnk # runs immediately; use 'plurnk daemon start' for a persistent shared daemon
+
+# Reproducible version + Node.js SHA-256 pinned install (glibc and Alpine/musl):
+curl -fsSL https://raw.githubusercontent.com/plurnk/plurnk/main/install.sh | \
+  PLURNK_NODE_SHA256=<64-hex-sha256> sh -s -- --version 14.5.0 --node-version 26.0.0
 ```
 
 ### Mac
@@ -92,9 +100,9 @@ journalctl -u nginx -n 200 | plurnk --scopes="" "Summarize failure causes"
 plurnk --json "Explain the test layout" | jq -r .response
 ```
 
-### Plurnkbot
+### PlurnkBot
 
-Separately install and configure your own customized Telegram [plurnkbot](https://github.com/plurnk/plurnkbot) for collaborative and social plurnking.
+Invite the hosted [`@plurnkbot`](https://plurnk.ai) on Telegram for zero-install collaborative and social plurnking, or self-host [`@plurnk/plurnkbot`](https://github.com/plurnk/plurnkbot) against your own daemon.
 
 ## Extend and configure
 
@@ -124,15 +132,6 @@ plurnk daemon config set DEEPSEEK_API_KEY
 ## Performance
 
 - [Internal benchmark results](https://github.com/plurnk/plurnk-bench/releases)
-
-## Documentation
-
-- [Manifesto: An Agentic Virtual Machine](https://github.com/plurnk/plurnk-service/blob/main/MANIFESTO.md)
-- [Installation and configuration](https://github.com/plurnk/plurnk-service/blob/main/plurnk-core/INSTALL.md)
-- [Browser interface](https://github.com/plurnk/plurnk-web)
-- [Architecture and extension points](https://github.com/plurnk/plurnk-service/blob/main/ARCHITECTURE.md)
-- [Model operations and contracts](https://github.com/plurnk/plurnk-service/blob/main/plurnk-contracts/SPEC.md)
-- [Client reference](SPEC.md) and [terminal design](TERM.md)
 
 ## Contributing
 

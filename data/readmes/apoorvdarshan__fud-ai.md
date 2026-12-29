@@ -5,9 +5,9 @@
 <h1 align="center">Fud AI</h1>
 
 <p align="center">
-  <strong>A free, open-source calorie tracker for iPhone, Android, Mac and Windows.</strong><br>
+  <strong>A free, open-source calorie tracker for iPhone, Android, Mac, Windows, Linux and Chrome.</strong><br>
   Say it, snap it, scan it or type it. You check the numbers, then they go in your diary.<br>
-  No account. No ads. 19 languages.
+  No account. No ads. 20 languages.
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
   <a href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"><img src="docs/readme/get-android.webp" width="19%" alt="Get Fud AI for Android on Google Play"></a>
   <a href="https://www.fud-ai.app/download"><img src="docs/readme/get-mac.webp" width="19%" alt="Download Fud AI for Mac, macOS 12 or newer"></a>
   <a href="https://www.fud-ai.app/download"><img src="docs/readme/get-windows.webp" width="19%" alt="Download Fud AI for Windows 10 and 11"></a>
-  <a href="#in-the-terminal"><img src="docs/readme/get-terminal.webp" width="19%" alt="Use Fud AI in the terminal, on Linux too"></a>
+  <a href="#in-the-terminal"><img src="docs/readme/get-terminal.webp" width="19%" alt="Use Fud AI in the terminal"></a>
 </p>
 
 <p align="center">
@@ -104,10 +104,12 @@ There is a light mode, too. The screens are real, with made-up data, captured wi
 | **Android** | [Google Play](https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker), or an APK from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) | Android 8.0 or newer |
 | **Mac** | [Download](https://www.fud-ai.app/download) | macOS 12 or newer, Apple silicon or Intel |
 | **Windows** | [Download](https://www.fud-ai.app/download) | Windows 10 or 11, also on ARM |
+| **Linux** | [Download](https://www.fud-ai.app/download#linux) as a .deb, .rpm or AppImage | Ubuntu 22.04, Debian 12, Fedora 39 or newer, also on ARM |
+| **Chrome** | [Chrome Web Store](https://chromewebstore.google.com/detail/apoohfnngiccnjocgejnadcfabfnakna) | Chrome 122 or newer, also on Chromebooks, and in Edge or Brave. Keeps its own diary |
 | **Browser** | `npx fud-ai web` | macOS, Windows or Linux |
 | **Terminal** | `npx fud-ai tui`, or `brew install fud-ai` | macOS, Windows or Linux |
 
-The computer can keep its own diary, or show and change the one on your phone.
+The computer can keep its own diary, or show and change the one on your phone. The Chrome extension only keeps its own.
 
 ### On your computer
 
@@ -128,7 +130,20 @@ fud-ai water 500ml
 
 <img src="docs/readme/meme-news.webp" align="right" width="40%" alt="Moving meme: Fud News, live. Breaking: scale up 0.8 kg. Experts say “no idea”. Salt flees the scene. Evacuate the bathroom? Then the app’s note: it’s probably water. Never mind. Sorry, scale.">
 
-**On the phone (9.3.0)**
+**On the phone (9.6.0)**
+
+- **Say it instead of typing.** A microphone on photo notes, on Reprocess with AI and on your instructions for the AI.
+- **Do the math in the box.** Half the fries went to a friend? Type `250−30`.
+- **A Nutrients widget** with up to 8 nutrients you pick, and a color for each.
+- **Better food icons.** Change a food’s emoji or add a photo later. Barcode and typed foods get a matching emoji by themselves.
+- **Day Starts At.** A 1 am snack can count for the day before.
+- **Now in Indonesian.** Selamat makan!
+- **Water from other apps**, if you turn it on, and a choice of how Home shows your deficit.
+- **A backup for our AI (Plus and Pro).** When it can’t be reached, Apple Intelligence can answer on your iPhone.
+- **On Android:** Google Drive backups keep running, Samsung Health workout calories are right, and there’s a Log Food widget.
+
+<details>
+<summary><b>New in 9.3.0</b></summary>
 
 - **Calmer scale days.** A note tells you when a sudden jump is probably water, not fat.
 - **Weight forecast.** When you may reach your goal, on your calorie goal and at your recent pace, with dates for the next kilos.
@@ -141,9 +156,12 @@ fud-ai water 500ml
 - **A Health page** with a diet quality score and a health age estimate. Not a medical assessment.
 - **Connect to Computer**, and as many backup AI models as you like.
 
-**On the computer (2.2)**
+</details>
 
-- **A real app for Mac and Windows.** Download it, double-click it. No terminal needed.
+**On the computer (2.4)**
+
+- **A real app for Mac, Windows and Linux.** Download it, double-click it. No terminal needed.
+- **A Chrome extension**, for Chromebooks too, with its own diary.
 - **About 50 AI services**, models on your own computer, or a program you’re signed in to already, such as Claude Code or Codex.
 
 [All release notes](RELEASE_NOTES.md)
@@ -176,6 +194,7 @@ AI numbers are estimates, and they depend on the photo, your description and the
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
 - **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
 - **Manual Entry** — log known calories and macros without AI
+- **Food emojis** — scanned and manual foods get a fitting emoji by themselves (can be turned off); tap a food’s emoji on its edit page to pick another or add a photo
 - **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth. You can also name your own, such as “one yogurt”
 - **Review nutrition unlock** — correct calories, macros, and detailed nutrients before logging, then lock again so serving changes scale from your edits
 - **Meal What if?** — preview how a reviewed meal changes today's calories and macros, then ask AI for a practical suggestion before logging
@@ -240,18 +259,19 @@ AI numbers are estimates, and they depend on the photo, your description and the
 
 - **Apple Health** — bidirectional sync for body measurements, meal nutrition, and calculated workout calories; Siri food/weight logs use the same HealthKit paths, and Energy Burn Goals can estimate calorie targets from active/total energy while macros stay editable
 - **Use it from your computer** — turn on Connect to Computer and the AI on your computer (Claude, Codex, OpenCode or any app that supports MCP) can log meals, answer questions about your diary and change goals in the app on your phone. It runs over your own Wi-Fi or Tailscale, asks on the phone before deletes and settings, and is off by default. [Set it up](https://www.fud-ai.app/guides/connect-computer) · [Source](plugins/fud-ai)
-- **Fud AI on the computer** — the tracker itself for macOS, Windows and Linux. [Download the app](https://www.fud-ai.app/download) for Mac or Windows, or run `npx fud-ai web` for the browser and `npx fud-ai tui` for the terminal. Free, with your own AI (a key, a local model, or Claude Code, Codex and others you are signed in to), and with its own diary or the one on your phone. [Commands and pictures](computer)
+- **Fud AI on the computer** — the tracker itself for macOS, Windows and Linux. [Download the app](https://www.fud-ai.app/download), or run `npx fud-ai web` for the browser and `npx fud-ai tui` for the terminal. Free, with your own AI (a key, a local model, or Claude Code, Codex and others you are signed in to), and with its own diary or the one on your phone. [Commands and pictures](computer)
 - **Bluetooth scales** — step on your smart scale with Fud AI open and the weight is logged for you, with Undo, on iOS and Android. Reads Fitdays / iComon, Xiaomi Mi, Renpho / QN, OKOK / Chipsea, Etekcity, Eufy, Yunmai, PICOOC, Sinocare / IFIT and Scale Up scales, plus scales that follow the Bluetooth weight-scale standard. Listen-only: no command is ever sent to the scale, and a connected scale is let go within seconds so its own app can reach it. Turned on in Settings › Health & Data, after which the Progress weight and body-fat cards have a From Scale button that shows the weight as it is read, and a scale that is awake can be chosen without standing on it. Body fat is logged with the weight on scales that broadcast their body measurement (verified on a Fitdays scale): it is estimated in the app from the scale's resistance reading, your height, weight and sex with published equations, so it differs from the scale's own app. No muscle, bone or visceral-fat figures. Only while the app is in front; connect-type scales are decoded from published protocol descriptions and are less proven than broadcast ones. On Android 12 and later it uses the Nearby devices permission, declared as never used for location; Android 11 and older only hand Bluetooth search results to an app with the Location permission, so it is asked for there when a scale is searched for, and the location itself is never read
 - **Health Connect** — Android sync for nutrition, weight, body fat, and calculated workout calories, with permission reconciliation and backfill support; Energy Burn Goals can use recent energy data for calorie targets; optional read-only import of workouts other apps (Garmin Connect, Coros, Strava, Samsung Health, Fitbit, …) share with Health Connect into Workouts and Progress
 - **Local-only fasting records** — fasting sessions are intentionally not written to Apple Health or Health Connect; eligible OS backup/device transfer may still include them according to device settings
 - **Restore after a reinstall** — on a fresh install or new phone, food, weight, body-fat, and calculated workout-burn records previously written by Fud AI can restore from Apple Health / Health Connect; local workout plans and set details require an OS backup/device transfer
 - **Optional iCloud / Google Drive Backup** — off until you turn it on in Settings → Data Management; iPhone uses iCloud, Android uses Google Drive after sign-in at that toggle, or when a returning user taps Restore on the Welcome back screen during setup; restore keeps original Health IDs so samples are not duplicated
 - **Apple Watch** — watchOS app and complications show calories, macros, and compact water progress when water tracking is enabled
-- **Widgets** — iOS offers Fud AI in Small, Medium, and Large, small Protein, and a separate small/Lock Screen Water widget; the small Water widget has a **+** that adds 250 ml without opening the app (it is saved to the diary, and to Apple Health when that is on, the next time Fud AI opens); Android offers Calorie, Protein, Today, and Water Glance widgets that update from local snapshots
+- **Widgets** — iOS offers Fud AI in Small, Medium, and Large, small Protein, a Medium/Large Nutrients list, and a separate small/Lock Screen Water widget; the small Water widget has a **+** that adds 250 ml without opening the app (it is saved to the diary, and to Apple Health when that is on, the next time Fud AI opens); Android offers Calorie, Protein, Today, Water, and resizable Nutrients Glance widgets that update from local snapshots. The Nutrients widget lists up to 8 nutrients you pick in Nutrition Details
 - **Share the App** — native iOS share sheet from About → forwards App Store URL plus a personalized message and `fud-ai.app` link; message body localized into the app's languages
 - **Update check** — About shows the installed app version, opens the App Store / Play Store when a newer version is available, and shows a tab dot for pending updates
 - **Theme color** — iOS and Android Settings let users change the app accent, with matching home screen / launcher icons
-- **Languages** — iOS and Android support 19 languages: Arabic, Azerbaijani, Czech, Dutch, English, French, German, Hindi, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Romanian, Russian, Simplified Chinese, Spanish, Turkish, Ukrainian. The app auto-selects by the phone's Language setting.
+- **Nutrient colors** — give single nutrients their own color on Home, in Nutrition Details, in Progress, and in the widgets; the others and calories keep the theme color
+- **Languages** — iOS and Android support 20 languages: Arabic, Azerbaijani, Czech, Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Romanian, Russian, Simplified Chinese, Spanish, Turkish, Ukrainian. The app auto-selects by the phone's Language setting.
 - **Meal reminders** — customizable breakfast, lunch, dinner notifications
 - **Dark mode** — system, light, or dark
 - **Metric & imperial** units
@@ -363,7 +383,7 @@ See [SECURITY.md](SECURITY.md). Use [private vulnerability reporting](https://gi
 
 Coach takes questions at 1 am. These are the ones we get in daylight:
 
-<details><summary><b>Is it really free?</b></summary><br>Yes. The app is free on iPhone, Android, Mac and Windows, with no ads and no Fud AI account. With your own AI key you pay your provider, if it charges at all. Hosted Plus and Pro are optional.</details>
+<details><summary><b>Is it really free?</b></summary><br>Yes. The app is free on iPhone, Android, Mac, Windows, Linux and Chrome, with no ads and no Fud AI account. With your own AI key you pay your provider, if it charges at all. Hosted Plus and Pro are optional.</details>
 
 <details><summary><b>How accurate are the numbers?</b></summary><br>They’re estimates. Clear photos and a few words about the portion help a lot. You can also turn on USDA values for generic foods, scan a label, or type exact numbers.</details>
 
@@ -432,7 +452,7 @@ fud-ai/
 | **Speech** | Native `SFSpeechRecognizer` / Android `SpeechRecognizer` or remote providers via `SpeechService` (m4a upload) |
 | **Health** | HealthKit / Health Connect read-write paths for body measurements, meal nutrition, calculated workout calories, and opt-in water writes, with UUID-tagged samples for safe delete |
 | **Pattern** | `@Observable` + `.environment()`, main actor isolation |
-| **Localization** | `Localizable.xcstrings` (String Catalog), 19 languages, auto-selected by iPhone's system language |
+| **Localization** | `Localizable.xcstrings` (String Catalog), 20 languages, auto-selected by iPhone's system language |
 | **Dependencies** | Native platform frameworks; detailed app data and API keys remain local, with only opt-in Weekly Challenge profile/aggregate fields sent to Fud AI |
 
 For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, weight forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, measurements, nutrient totals, food entries, water, steps, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
@@ -452,7 +472,7 @@ ios/
 └── calorietracker/
     ├── calorietrackerApp.swift       # Entry point, environment setup
     ├── ContentView.swift             # 5-tab layout (Home, Progress, Coach, Settings, Workouts)
-    ├── Localizable.xcstrings         # String Catalog, 19 languages
+    ├── Localizable.xcstrings         # String Catalog, 20 languages
     ├── Models/
     │   ├── AIProvider.swift          # LLM providers and settings; models are in Resources/SharedAI
     │   ├── SpeechProvider.swift      # 6 STT options + Keychain settings

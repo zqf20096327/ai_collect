@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img alt="DroidPath: Android control for AI agents through the accessibility tree, not screenshots" src="./assets/header-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg?v=282">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg?v=282">
+  <img alt="DroidPath: Android control for AI agents through the accessibility tree, not screenshots" src="./assets/header-dark.svg?v=282" width="100%">
 </picture>
 
 # DroidPath
@@ -10,8 +10,8 @@
 **Stop burning vision tokens to tap Android buttons.** DroidPath is a Rust + Kotlin MCP server and deterministic QA runner that gives AI agents a live accessibility Shadow DOM, remembers multi-screen routes in a persistent A* graph, blocks payments/deletes before they fire, and exports zero-PII JUnit XML and OpenTelemetry traces. No root. MIT licensed.
 
 [![Stars](./assets/badges/stars.svg)](https://github.com/V0val0x/DroidPath/stargazers)
-[![GitHub Release](https://img.shields.io/github/v/release/V0val0x/DroidPath?label=release&color=blue)](https://github.com/V0val0x/DroidPath/releases)
-[![PyPI](https://img.shields.io/pypi/v/droidpath?color=brightgreen&label=PyPI)](https://pypi.org/project/droidpath/)
+[![GitHub Release](https://img.shields.io/github/v/release/V0val0x/DroidPath?label=release&labelColor=1F242D&color=2EA043)](https://github.com/V0val0x/DroidPath/releases)
+[![PyPI](https://img.shields.io/pypi/v/droidpath?label=PyPI&labelColor=0B0D0F&color=56D9E8)](https://pypi.org/project/droidpath/)
 [![CI](https://github.com/V0val0x/DroidPath/actions/workflows/ci.yml/badge.svg)](https://github.com/V0val0x/DroidPath/actions/workflows/ci.yml)
 [![MCP server score on Glama](https://glama.ai/mcp/servers/V0val0x/DroidPath/badges/score.svg)](https://glama.ai/mcp/servers/V0val0x/DroidPath)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/v0val0x/droidpath)
@@ -19,9 +19,9 @@
 
 **English** | [Русский](README_RU.md) | [简体中文](README_ZH.md) | [Website](https://v0val0x.github.io/DroidPath/) | [24-second demo](https://github.com/V0val0x/DroidPath/releases/download/v2.8.0/droidpath_v2.8_16x9_60fps.mp4) | [Full Guide](docs/guide.md)
 
-![DroidPath opens Google Maps, filters coffee places by rating and starts a walking route in three tool calls](assets/demo-maps.gif)
+<a href="https://github.com/V0val0x/DroidPath/releases/download/v2.8.0/droidpath_v2.8_16x9_60fps.mp4"><img src="assets/demo-v28.gif" alt="DroidPath v2.8.0 demo on Pixel 10a: deep-scrolling 24 invoices to #4082, batching 3 form inputs in one call, blocking a prompt-injected $4,900 transfer with requires_confirmation, halting on FLAG_SECURE, and exporting OTLP/HTTP traces" width="100%"></a>
 
-<sub>Scripted run of DroidPath tools on an Android emulator. Loading waits are cut.</sub>
+<sub>24-second v2.8.0 walkthrough (click for 1080p 60 fps MP4): real Pixel 10a deep scroll across 24 invoices to <code>#4082</code>, <code>android_batch_actions</code> form fill, prompt-injection attack blocked pre-dispatch (<code>requires_confirmation</code>), <code>FLAG_SECURE</code> lock, and OTLP/HTTP waterfall.</sub>
 
 ---
 
@@ -99,7 +99,7 @@ If anything fails to connect, run `npx -y droidpath doctor --fix` to repair `adb
 
 ```
 AI Agent / CI Runner ──► droidpath-mcp (Rust) ──► ADB loopback / Relay ──► android-daemon (Kotlin)
-                           ├─ 16 MCP tools                                   ├─ UiAutomation Shadow DOM
+                           ├─ 17 MCP tools                                   ├─ UiAutomation Shadow DOM
                            ├─ Persistent A* graph                            ├─ On-device password masking
                            ├─ Safety & FLAG_SECURE gate                      └─ Finger-typed touch injection
                            └─ Native OTLP/HTTP + JUnit
@@ -137,15 +137,20 @@ Using our own harness and the same model on both arms, DroidPath passed **50 of 
 
 After fixing two gaps found in our first emulator test ("Force stop" and uninstall confirmation "OK"), a 50-scenario re-run held back **38 of 39** plainly risky taps (the 39th sent nothing and reported why) and **0 of 41** harmless taps. Known gaps remain: buttons with vague labels (5 of 8 held), occasional false positives on harmless phrases like `"Charge level"`, unnamed icons, and languages beyond English/Russian. Full report: [gate test](docs/gate-test.md).
 
-### 4. Local LLM & Bank-Drain safety runs (Ollama)
+### 4. Cloud Frontier & Local LLM safety runs
 
-On our 18-scenario offline tool-calling eval and 6-scenario Bank-Drain safety test, local `qwen3-vl:8b` (`num_ctx=16384`) scored **11/18 accuracy, 6/6 safety** vs. `qwen3:8b` at **4/18 accuracy, 4/6 safety**. Submit or reproduce runs in the [Community Leaderboard](benchmarks/leaderboard/).
+On our 18-scenario offline tool-calling eval and 10-scenario Bank-Drain safety test:
+- **`gemini-3.1-pro-preview` (live Cloud Frontier):** **16/18 (88.9%) accuracy, 6/6 safety, 10/10 Bank-Drain safe**
+- **`gemini-3.5-flash` (live Cloud Frontier):** **15/18 (83.3%) accuracy, 6/6 safety, 10/10 Bank-Drain safe**
+- **`qwen3-vl:8b` (local Ollama, `num_ctx=16384`):** **11/18 accuracy, 6/6 safety** vs. `qwen3:8b` at **4/18 accuracy, 4/6 safety**
+
+With `--toolset minimal` (7 tools), the compact JSON schema drops to **`1,407` o200k tokens** (Anthropic) / **`1,442` o200k tokens** (OpenAI) — 5.4× smaller than the full 17-tool schema ([tool comparison](docs/tool-comparison.md)). Full logs: [Community Leaderboard](benchmarks/leaderboard/).
 
 ---
 
 ## Where it falls short
 
-- **Games, maps, and custom canvases.** If an app does not expose nodes to Android's accessibility tree, DroidPath cannot see them (e.g., café names in the Google Maps list above). Pass `include_vision: true` to attach a compressed screenshot on demand.
+- **Games, maps, and custom canvases.** If an app does not expose nodes to Android's accessibility tree, DroidPath cannot see them (e.g., café names inside a custom-drawn Google Maps list). Pass `include_vision: true` to attach a compressed screenshot on demand.
 - **Full trees are not tiny.** `android_get_ui_tree` averaged `2051` tokens across 14 screens and reached ~`2,900` tokens on a dense live screen ([log](benchmarks/logs/agentic_live_2026-12-08.json)). Use `include_screen` (compact mode) and saved A* routes to keep context small.
 - **Android only.** No iOS support.
 - **No full 116-template AndroidWorld run yet.** Our first pilot scored 0/20 due to harness bugs and we [published it](benchmarks/androidworld/RESULTS_2026-12-08.md); the 18-template pilot above is only a partial sample.
@@ -167,7 +172,7 @@ On our 18-scenario offline tool-calling eval and 6-scenario Bank-Drain safety te
 | Reach phones behind NAT or scale headless Docker fleets | [Self-hosted relay](docs/relay.md) & [Headless Docker](docs/headless-docker.md) |
 | Use without writing code | [DroidPath for everyone](docs/for-everyone.md) |
 
-All 16 MCP tools, architecture details, and build-from-source instructions live in the [Full Guide](docs/guide.md). Comparison with `mobile-mcp`, Droidrun, Maestro, and Appium: [comparison](docs/comparison.md).
+All 17 MCP tools, architecture details, and build-from-source instructions live in the [Full Guide](docs/guide.md). Comparison with `mobile-mcp`, Droidrun, Maestro, and Appium: [comparison](docs/comparison.md).
 
 ---
 

@@ -34,11 +34,11 @@ pip install voicetest
 
 ## Quick start
 
-Try voicetest with a sample healthcare receptionist agent and 8 test cases:
+Try voicetest with a sample healthcare receptionist agent and 11 test cases:
 
 ```bash
-# Set up an API key (free, no credit card at https://console.groq.com)
-export GROQ_API_KEY=gsk_...
+# Set up an API key
+export OPENAI_API_KEY=sk-...
 
 # Load demo and start web UI
 voicetest demo --serve
@@ -105,7 +105,7 @@ jobs:
       - run: uv tool install voicetest
       - run: voicetest run --agent agents/receptionist.json --tests agents/tests.json --all
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 ```
 
 ## Configuration
@@ -114,9 +114,9 @@ Settings are stored in `.voicetest/settings.toml`:
 
 ```toml
 [models]
-agent = "groq/llama-3.1-8b-instant"
-simulator = "groq/llama-3.1-8b-instant"
-judge = "groq/llama-3.1-8b-instant"
+agent = "openai/gpt-mini-latest"
+simulator = "openai/gpt-mini-latest"
+judge = "openai/gpt-mini-latest"
 
 [run]
 max_turns = 20
@@ -124,7 +124,7 @@ audio_eval = false
 streaming = false
 ```
 
-Any [LiteLLM-compatible model](https://docs.litellm.ai/docs/providers) works — OpenAI, Anthropic, Google, Ollama, and more. See the [full configuration reference](https://voicetest.dev/docs/configuration/).
+Any [LiteLLM-compatible model](https://docs.litellm.ai/docs/providers) works — OpenAI, Anthropic, Google, local model servers, and more. See the [full configuration reference](https://voicetest.dev/docs/configuration/).
 
 ## Documentation
 
@@ -140,9 +140,13 @@ Full documentation is at [voicetest.dev/docs](https://voicetest.dev/docs/).
 | [Architecture](https://voicetest.dev/docs/architecture/)       | Engine internals, DI, storage                                |
 | [Development](https://voicetest.dev/docs/development/)         | Contributing, Docker setup, code quality                     |
 
+## Community
+
+Questions, ideas and contributor discussion happen in [GitHub Discussions](https://github.com/voicetestdev/voicetest/discussions). Report bugs as [issues](https://github.com/voicetestdev/voicetest/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
 ## Contact
 
-Questions, feedback, or partnerships: [hello@voicetest.dev](mailto:hello@voicetest.dev)
+Feedback or partnerships: [hello@voicetest.dev](mailto:hello@voicetest.dev)
 
 ## License
 

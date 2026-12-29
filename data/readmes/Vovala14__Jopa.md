@@ -4,7 +4,9 @@
 
 [Use this template](https://github.com/Vovala14/Jopa/generate) · [Try the live demo](https://vovala14.github.io/Jopa/)
 
-Jopa is a free frontend template for an image and video creation studio. The static demo has no build step, dependencies, or accounts and shows bundled sample media. An optional add-on can connect Jopa to an existing local ComfyUI server; no model engines are included.
+**Turn the ComfyUI workflow you just ran into a local GUI with one command.**
+
+Jopa works with your own running ComfyUI server and exposes just the controls you need. The free static demo uses bundled sample media and needs no build step, dependencies, or accounts. No model engines are included.
 
 ## Ask your AI agent for a GUI
 
@@ -22,7 +24,13 @@ python ComfyUI/custom_nodes/Jopa/jopa.py my-workflow.json
 
 You get a page with only that workflow's controls: prompt, images, size, seed and so on. It takes a normal saved workflow, an API export, a picture ComfyUI made, or `last` for whatever you ran most recently. No models are included and nothing leaves your computer.
 
-If your agent supports skills, copy [`skills/comfyui-gui`](skills/comfyui-gui) to its skills folder (for Claude Code, `~/.claude/skills/`). Then "make a GUI for my ComfyUI workflow" is enough.
+Install the Jopa skill for a supported agent:
+
+```bash
+npx skills add Vovala14/Jopa --skill comfyui-gui
+```
+
+Or copy [`skills/comfyui-gui`](skills/comfyui-gui) to your agent's skills folder (for Claude Code, `~/.claude/skills/`). Then ask: "Make a GUI for my ComfyUI workflow."
 
 ## Make it yours
 

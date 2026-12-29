@@ -56,6 +56,10 @@ and [Security FAQ](SECURITY_FAQ.md).
 
 ## Quick Start
 
+**v12.0.0-rc.5 is a Mac candidate in testing.** The stable release is [v11.26.8](https://github.com/l33tdawg/sage/releases/tag/v11.26.8).
+Use an isolated test Mac or account with sample data. This beta replaces the v11 app and opens the same SAGE home. Back up the stopped node before changing apps.
+Testing an approved build? Read [install and rollback instructions](docs/mac-beta.md) and select v12 in the [Mac connection guide](https://l33tdawg.github.io/sage/connect.html?mac=v12#client-guides).
+
 **Desktop:** [Download the latest release](https://github.com/l33tdawg/sage/releases/latest),
 open SAGE and complete setup in CEREBRUM. Choose your memory engine, connect an
 AI client and review agent access. Follow the
@@ -100,7 +104,8 @@ docker run -d --name sage \
   ghcr.io/l33tdawg/sage:latest
 ```
 
-Pin a specific version with `ghcr.io/l33tdawg/sage:11.26.8`.
+For the published build, use `ghcr.io/l33tdawg/sage:11.26.8`.
+This Mac beta does not publish a Docker image. For a locally built image you can pin a specific version with `ghcr.io/l33tdawg/sage:12.0.0-rc.5`.
 
 The SAGE server stays in that container. To give a local MCP client a stdio
 bridge, start a second process **inside the same running container**:
@@ -143,11 +148,13 @@ not an unauthenticated MCP endpoint.
 
 ### Upgrading from an older version?
 
-**Upgrading an existing node — including the v10.x → v11 jump — is
-[docs/UPGRADING.md](docs/UPGRADING.md).** In the desktop app, accept the update:
-SAGE verifies canonical upgrade compatibility, captures a full recovery
-snapshot, installs, and restarts automatically. Headless and quorum operators
-have separate technical procedures in the guide.
+**For stable desktop updates within the same app layout**, use the in-app
+update when offered. For a v11 to v12 Mac upgrade or a newer Mac beta,
+use the verified signed DMG manually. In-app checks only look for stable releases.
+Keep the old app and a full backup of the stopped node before changing versions.
+
+See [the upgrade guide](docs/UPGRADING.md) for the v10 to v11 transition,
+headless or quorum upgrades and recovery steps.
 Your chain advances in place; a personal node climbs the consensus fork ladder by
 itself. Read the guide before a multi-admin chain crosses app-v23 — that
 activation re-derives administrator authority.
@@ -317,7 +324,21 @@ uses re-enrollment; historical memory authorship is preserved.
 ---
 
 <details>
-<summary>Recent release notes (v11.26.8 and earlier)</summary>
+<summary>Release notes and the v12 candidate</summary>
+
+## What's New in v12.0.0-rc.5 (candidate)
+
+SAGE opens CEREBRUM in its own Mac window. Pick a memory and choose
+**View source trail** to see who filed it and follow the sources they cited.
+For a task, **Task ownership** distinguishes assignment, pickup, and completion.
+Move back in time to see which records were already on the map at a given date.
+The [Explorer guide](desktop/cerebrum-v12/README.md) explains how to read a
+partial history and how to practice sharing without changing access.
+
+The native app targets Apple Silicon on macOS 26 or later. The first upgrade
+from the v11 tray app uses the signed DMG. Browser CEREBRUM remains available.
+This candidate keeps app-v30 as the automatic upgrade ceiling.
+Source tree: SDK 12.0.0-rc.5. No SDK or container is distributed with this Mac beta.
 
 ## What's New in v11.26.8
 
@@ -394,7 +415,12 @@ CPU model for tens of seconds. `amid` batches repair calls, throttles retries of
 errored rows, coordinates with a PostgreSQL advisory lock so only one replica
 repairs at a time, and exposes `SAGE_EMBEDDING_REPAIR_ENABLED` as a kill switch
 (enabled by default; set `0` to pause). App-v30 and the consensus state machine
-are unchanged. Container: `ghcr.io/l33tdawg/sage:11.26.3`. SDK 11.26.3.
+are unchanged. The Python SDK now accepts durable `MessageSendResponse`
+receipts (`retention=durable_until_handled`, `expires_at=None`). If the
+v11.26.1 SDK raised a missing-`expires_at` validation error, the durable send
+may already have succeeded: upgrade and retry the identical request under the
+same sender identity and the same idempotency key. Container:
+`ghcr.io/l33tdawg/sage:11.26.3`. SDK 11.26.3.
 
 ## What's New in v11.26.2
 
@@ -1194,20 +1220,4 @@ Container: `ghcr.io/l33tdawg/sage:11.22.1`. SDK 11.22.1.
 
 **The binary now states two ceilings instead of one.** What it can execute (app-v28, compiled) and what it will auto-vote (app-v27) are different numbers while a gate awaits its evidence, and the surfaces say which is which: `upgrade status` and `upgrade preflight` print both, the version banner and full-backup stamp follow the compiled ceiling, and state sync accepts a restore up to it, so a promoted node can be rebuilt from a snapshot. The acceptance gate and the authorization ceiling moved with them, and the invariant that used to require all three numbers to be equal now states what each one means.
 
-**Upgrades can be proposed and voted on from CEREBRUM, and voted on from the terminal.** The Governance view gains an App version panel — the chain's rung, both ceilings, the pending plan, the active ballot, a Propose button for the next rung — and `sage-gui upgrade vote` casts an explicit accept, reject or abstain. That path matters because a dormant gate is designed so nothing auto-votes: reaching quorum is a deliberate act by validators, which is what the panel and the command exist for. The generic governance-propose route still refuses `OpUpgrade` by design; the dashboard speaks the dedicated `UpgradePropose` transaction instead.
-
-No chain reset, no transaction-type change, and historical blocks keep replaying under their original app versions. app-v27 remains the ceiling until v11.22.0's dormant gate gets its evidence.
-
-Container: `ghcr.io/l33tdawg/sage:11.22.0`. SDK 11.22.0.
-
-## What's New in v11.21.0
-
-**The 11.21 line opens, and the shell that admits it ships with it.** The daemon is the v11.20.5 build: a peer whose address moved repairs its own route, a flapping peer's windows are spent on the backlog, and recall names the confidence floor that filtered a result instead of returning an empty answer. What is new is the line itself. The SSCP compatibility range lives in the shipped native shell, not in the daemon, so a minor bump is the release that has to widen it: the shell now accepts v11.10 through v11.21 daemons, which is what lets the fixes after this one ship as patch releases instead of a rebuilt shell each time. If you run the daemon and the desktop app as separate installs, update both — an 11.21 daemon under the 11.20.5 shell is refused control by design, and that refusal is the gate doing its job rather than a fault.
-
-No consensus change or chain migration; app-v27 remains the ceiling.
-
-Container: `ghcr.io/l33tdawg/sage:11.21.0`. SDK 11.21.0.
-
-## What's New in v11.20.5
-
-**A peer whose address moved repairs itself instead of waiting for a human.** The R2 fix let a P2P-only agreement run the authenticated route exchange across trust generations, because withholding the route fallback left it no transport at all. The same assumption fails for an agreement paired with a *concrete* endpoint once that host moves: the address is real, so nothing looks unroutable, but every request dials a machine that no longer answers wh
+**Upgrades can be proposed and voted on from CEREBRUM, and voted on from the terminal.** The Governance view gains an App version panel — the chain's rung, both ceilings, the pending plan, the active ballot, a Propose button for the next rung — and `sage-gui upgrade vote` casts an explicit accept, reject or abstain. That path matters because a dormant gate is designed so nothing auto-votes: reaching quorum is a deliberate act by validators, which is what the panel and the command exist for. The generic govern

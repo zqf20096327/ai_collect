@@ -21,7 +21,7 @@
 
 </div>
 
-> 作者：AI 酋长 Andy（[GitHub @AIPMAndy](https://github.com/AIPMAndy) · [X @AIPMAndy](https://x.com/AIPMAndy) · [metaver.vip](https://metaver.vip/)）
+> 作者：AI酋长Andy（[GitHub @AIPMAndy](https://github.com/AIPMAndy) · [X @AIPMAndy](https://x.com/AIPMAndy) · [metaver.vip](https://metaver.vip/)）
 
 ---
 
@@ -323,7 +323,7 @@ jobs:
 
 ## 作者
 
-**AI酋长 Andy**
+**AI酋长Andy**
 
 流量 AI 联合创始人、星觉 AI 创始人。长期关注：
 - AI Agent
@@ -384,7 +384,7 @@ GitHub: [@AIPMAndy](https://github.com/AIPMAndy)
 <!-- andy-author-card:start -->
 ## 作者 / About the author
 
-**AI 酋长 Andy（Andy Liu，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+**AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 
 可以找我聊求职咨询、AI 增长和副业陪跑，服务范围和费用先沟通确认。
 
@@ -409,7 +409,7 @@ GitHub: [@AIPMAndy](https://github.com/AIPMAndy)
 - 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[GitHub 仓库](https://github.com/AIPMAndy/safeskill)
 - 联系：微信 `AIPMAndy`（备注「safeskill」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
-- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 许可：见仓库的 [LICENSE](LICENSE)。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
 - 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
 
 ## 常见问题
@@ -418,7 +418,7 @@ GitHub: [@AIPMAndy](https://github.com/AIPMAndy)
 
 **包含什么？**主要模块：为什么会有 SafeSkill？、SafeSkill 是什么？、项目定位、为什么选它？、一句话理解、30 秒快速开始。
 
-**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+**要花钱吗？**使用条件见仓库的 [LICENSE](LICENSE)；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
 
 **怎么开始？**克隆仓库后按下方 README 的快速开始部分操作；无需付费账号即可阅读全部内容。
 
@@ -438,3 +438,7 @@ GitHub: [@AIPMAndy](https://github.com/AIPMAndy)
 这不只是一个扫描器，更像是给 AI Skill 生态补一层最基础的安全常识。
 
 </div>
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)

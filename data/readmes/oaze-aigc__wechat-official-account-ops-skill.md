@@ -4,6 +4,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/oaze-aigc/wechat-official-account-ops-skill?style=social)](https://github.com/oaze-aigc/wechat-official-account-ops-skill/forks)
 [![Release](https://img.shields.io/github/v/release/oaze-aigc/wechat-official-account-ops-skill)](https://github.com/oaze-aigc/wechat-official-account-ops-skill/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Listed on SkillsLLM](https://skillsllm.com/badges/listed.svg?slug=wechat-official-account-ops-skill)](https://skillsllm.com/skill/wechat-official-account-ops-skill)
 
 > **English**: An agent skill that hosts and auto-operates a WeChat Official Account (公众号) end to end — QR-login takeover, daily hotspot topic selection, original writing, licensed real-photo illustration, newspaper-style layout, and scheduled publishing (admin QR confirmation before publish, as WeChat requires). Say “帮我托管微信公众号” in Muse to trigger it.
 >

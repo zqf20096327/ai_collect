@@ -4,7 +4,7 @@
 
 # Meeting Room
 
-One meeting with Claude, Codex and Gemini in it.<br>Ask once and get an answer from each. They can read each other, discuss and vote.
+One meeting with Claude, Codex, Gemini and Muse in it.<br>Ask once and get an answer from each. They can read each other, discuss and vote.
 
 **[Download for Windows](../../releases/latest)** · [بالعربية](README.ar.md) · [What is new](CHANGELOG.md)
 
@@ -12,7 +12,9 @@ One meeting with Claude, Codex and Gemini in it.<br>Ask once and get an answer f
 
 ![A meeting with one question and three replies](package/images/en/meeting.png)
 
-Meeting Room is a free Windows app that starts the official command line tools you already have, Claude Code, OpenAI Codex and Google Antigravity, and puts their answers in one room. It uses the sign-ins of those tools on your computer. There is no account, no server and no telemetry of its own.
+Meeting Room is a free Windows app that starts the official command line tools you already have, Claude Code, OpenAI Codex, Google Antigravity and Meta Muse Code, and puts their answers in one room. It uses the sign-ins of those tools on your computer. There is no account, no server and no telemetry of its own.
+
+**Using a [Muse Code subscription](https://dev.meta.ai/docs/muse-code/subscriptions)?** Install the current [Windows CLI](https://dev.meta.ai/docs/muse-code), run `muse login` and sign in with the subscribed Meta account. Check `muse usage`, then open **Settings → Accounts → Refresh models** and **Add participant → Muse Code**. No API key is needed. Meeting Room checks the subscription before a request and turns Contributor mode off for its own calls. Muse uses text completions (up to 1,024 output tokens) with the recent meeting history, without a browser or native tools.
 
 ## What you can do
 
@@ -32,7 +34,7 @@ Meeting Room is a free Windows app that starts the official command line tools y
 ## What you need
 
 - Windows 10 (1809) or 11, 64-bit, with [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). Windows 11 includes it.
-- At least one of [Claude Code](https://code.claude.com/docs/en/setup), [Codex](https://github.com/openai/codex) or [Antigravity](https://antigravity.google/docs), signed in with your own plan.
+- At least one of [Claude Code](https://code.claude.com/docs/en/setup), [Codex](https://github.com/openai/codex), [Antigravity](https://antigravity.google/docs) or [Muse Code](https://dev.meta.ai/docs/muse-code), signed in with your own plan.
 - For web search, Node.js 20 or newer and Chrome or Edge.
 
 Every question counts against your plans. Three participants mean three requests, and a discussion adds up to three more per round. The number is shown before you send. If you let them talk until they are done there is no set number: they stop by themselves when nobody has anything to add, and you can stop them sooner.
@@ -84,7 +86,7 @@ The app looks for the `browser` folder beside itself and saves meetings in `data
 ## How it works
 
 ```text
-window or phone  <->  meeting-room.exe  <->  claude, codex, agy
+window or phone  <->  meeting-room.exe  <->  claude, codex, agy, muse
                       meetings in SQLite     one process per participant
                       project permissions    browser/ (Playwright)
 ```
@@ -139,9 +141,9 @@ Bug reports are welcome. Please describe what you did, add the version from Sett
 
 ## Providers
 
-Meeting Room is an independent project. It is not made, endorsed or sponsored by Anthropic, OpenAI or Google. Claude, Claude Code, OpenAI, Codex, Gemini and Antigravity and their logos belong to their owners and are used here only to show what the app works with. The logo drawings come from [Lobe Icons](https://github.com/lobehub/lobe-icons).
+Meeting Room is an independent project. It is not made, endorsed or sponsored by Anthropic, OpenAI, Google or Meta. Claude, Claude Code, OpenAI, Codex, Gemini, Antigravity, Muse and Muse Code and their logos belong to their owners and are used here only to show what the app works with. The logo drawings come from [Lobe Icons](https://github.com/lobehub/lobe-icons).
 
-It runs their unmodified tools and never reads, stores or passes on your sign-in. Each person uses their own account for themselves. Whether your plan allows using a tool through another program is up to its provider, so check their current terms: [Anthropic](https://code.claude.com/docs/en/legal-and-compliance), [OpenAI](https://learn.chatgpt.com/docs/app-server), [Google](https://antigravity.google/terms).
+It runs their unmodified tools and never reads, stores or passes on your sign-in. Each person uses their own account for themselves. Whether your plan allows using a tool through another program is up to its provider, so check their current terms: [Anthropic](https://code.claude.com/docs/en/legal-and-compliance), [OpenAI](https://learn.chatgpt.com/docs/app-server), [Google](https://antigravity.google/terms), [Meta](https://dev.meta.ai/docs/muse-code/subscriptions).
 
 ## Licence
 

@@ -18,9 +18,9 @@
   <p>
     <a href="https://github.com/seeyaSisyphus/cyberslots/releases/latest"><img src="https://img.shields.io/github/v/release/seeyaSisyphus/cyberslots?style=flat-square&amp;label=release&amp;color=d97706" alt="Latest Release" /></a>
     <a href="https://github.com/seeyaSisyphus/cyberslots/releases"><img src="https://img.shields.io/github/downloads/seeyaSisyphus/cyberslots/total?style=flat-square&amp;label=downloads&amp;color=2563eb" alt="Total Downloads" /></a>
-    <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-4a5568?style=flat-square" alt="Platform" />
-    <img src="https://img.shields.io/badge/Mobile-PWA%20Full%20Client-d97706?style=flat-square" alt="Mobile PWA" />
-    <img src="https://img.shields.io/badge/Engines-8%20Local%20CLIs-2563eb?style=flat-square" alt="8 Local CLIs" />
+    <img src="https://img.shields.io/badge/Platform-Win%20%7C%20macOS%20%7C%20Linux-4a5568?style=flat-square" alt="Platform" />
+    <img src="https://img.shields.io/badge/Mobile-PWA-d97706?style=flat-square" alt="Mobile PWA" />
+    <img src="https://img.shields.io/badge/Engines-8%20CLIs-2563eb?style=flat-square" alt="8 Local CLIs" />
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
     <a href="https://linux.do"><img src="https://img.shields.io/badge/Community-LINUX%20DO-FFB003?style=flat-square" alt="LINUX DO" /></a>
   </p>
@@ -30,29 +30,6 @@
   <div align="center">
     <img src="docs/images/desktop-en-new-session.png" alt="CyberSlots 8-engine launcher and worktree isolation" width="100%" />
 </div>
-
-<a id="download"></a>
-
-## Download
-
-Grab a prebuilt installer from [**GitHub Releases (latest)**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) — no Node.js required. Just make sure you have at least one supported local CLI installed (`claude`, `codex`, `kimi`, `opencode`, `omp`, `pi`, `dsh`, or `agy`).
-
-| Platform | Architecture &amp; Package | Download | Notes |
-| :--- | :--- | :--- | :--- |
-| **Windows** | x64 · `*-win-x64-setup.exe` (NSIS) / `*-win-x64-portable.zip` (portable) | [**Latest Release**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) | Unsigned build: if SmartScreen appears, click **More info → Run anyway**. |
-| **macOS** | Apple Silicon (`arm64`) &amp; Intel (`x64`) · macOS 13.0+ · `.dmg` / `.zip` | [**Latest Release**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) | If a build is ad-hoc signed without Apple notarization, see the Gatekeeper note below. |
-| **Linux** | x64 · `.AppImage` / `.deb` / `.tar.gz` | [**Latest Release**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) | Run `chmod +x CyberSlots-*.AppImage` before launching (install `libfuse2` / `libfuse2t64` if needed, or use `.deb` / `.tar.gz`). |
-| **Mobile PWA** | iOS &amp; Android · Any modern browser | Built into desktop | Open **Settings → Remote** on desktop and scan the QR code — zero app install. |
-
-> **macOS first-launch note**: When a release is built without Apple Developer ID notarization secrets, macOS uses an ad-hoc signature and Gatekeeper may warn that the app cannot be verified or is damaged. After dragging `CyberSlots.app` into `/Applications`, allow it via **System Settings → Privacy & Security → Open Anyway**, or clear the quarantine attribute in Terminal:
->
-> ```bash
-> xattr -cr /Applications/CyberSlots.app
-> ```
->
-> Browse older versions and release notes on the [**Releases page**](https://github.com/seeyaSisyphus/cyberslots/releases). CyberSlots also checks GitHub Releases for updates in-app. Prefer building it yourself? Jump to [Quick Start (Build from Source)](#quick-start).
-
----
 
 ## Why CyberSlots
 
@@ -72,6 +49,34 @@ A single AI Agent has blind spots, hits rate limits, and gets trapped defending 
 <p align="center">
   <img src="docs/images/explainer-04-loop-en.png" alt="One-Man-Army Dev Loop: Console, Dev Browser with Shadow Git, and Full Mobile PWA" width="100%" />
 </p>
+
+---
+
+<a id="download"></a>
+
+## Download
+
+Grab a prebuilt installer from [**GitHub Releases (latest)**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) — no Node.js required. Just make sure you have at least one supported local CLI installed (`claude`, `codex`, `kimi`, `opencode`, `omp`, `pi`, `dsh`, or `agy`).
+
+| Platform | Architecture &amp; Package | Download | Notes |
+| :--- | :--- | :--- | :--- |
+| **Windows** | x64 · `*-win-x64-setup.exe` (NSIS) / `*-win-x64-portable.zip` (portable) | [**Latest Release**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) | Unsigned build: if SmartScreen appears, click **More info → Run anyway**. |
+| **macOS** | Apple Silicon (`arm64`) &amp; Intel (`x64`) · macOS 13.0+ · `.dmg` / `.zip` | [**Latest Release**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) | If a build is ad-hoc signed without Apple notarization, expand the note below. |
+| **Linux** | x64 · `.AppImage` / `.deb` / `.tar.gz` | [**Latest Release**](https://github.com/seeyaSisyphus/cyberslots/releases/latest) | Run `chmod +x CyberSlots-*.AppImage` before launching (install `libfuse2` / `libfuse2t64` if needed, or use `.deb` / `.tar.gz`). |
+| **Mobile PWA** | iOS &amp; Android · Any modern browser | Built into desktop | Open **Settings → Remote** on desktop and scan the QR code — zero app install. |
+
+<details>
+  <summary><strong>macOS first-launch note</strong> (unnotarized ad-hoc builds)</summary>
+
+When a release is built without Apple Developer ID notarization secrets, macOS uses an ad-hoc signature and Gatekeeper may warn that the app cannot be verified or is damaged. After dragging `CyberSlots.app` into `/Applications`, allow it via **System Settings → Privacy & Security → Open Anyway**, or clear the quarantine attribute in Terminal:
+
+```bash
+xattr -cr /Applications/CyberSlots.app
+```
+
+</details>
+
+Browse older versions and release notes on the [**Releases page**](https://github.com/seeyaSisyphus/cyberslots/releases). CyberSlots also checks GitHub Releases for updates in-app. Prefer building it yourself? Jump to [Quick Start (Build from Source)](#quick-start).
 
 ---
 

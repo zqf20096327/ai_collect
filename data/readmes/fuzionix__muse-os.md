@@ -66,6 +66,25 @@ Wait for my approval before each later phase.
 
 Pin a tag or commit rather than following the latest branch, so the guide you build from does not change underneath you.
 
+## Architecture
+
+<img width="1920" alt="Muse OS core system architecture" src="https://github.com/user-attachments/assets/3122202b-5e7a-46cc-8f0b-631150a6e057" />
+
+Muse OS is a two-layer system, with a single boundary between them: **declared server actions**. Nothing in the frontend touches storage or system state directly.
+
+**Desktop shell (frontend)**
+The window manager, settings and layout state, and registry-driven apps run entirely in the browser as a single local bundle — no external CDN at runtime.
+
+**Server layer**
+Every action passes two gates before it runs:
+
+1. **Access check** — owner-only, enforced on every action, not just at page load.
+2. **Policy engine** — validates paths, file types, quota, and the terminal command allowlist.
+
+Only then can an action reach the workspace store, the allowlist terminal engine, or the read-only system reader. Writes and rejections are recorded in an audit log.
+
+> Writes stay confined to the virtual workspace, whose quota is half of the measured runtime filesystem. The host filesystem, shell, SSH, and arbitrary program execution stay sealed.
+
 ## Status
 
 The reference build completed all four phases — shell and files, terminal and editor, system and polish, trash/download/ZIP/markdown/registry — plus near-unlimited uploads, a status widget, and a mobile compaction pass. Known limits are stated plainly in `BUILD.md`: no direct host-filesystem access beyond what the runtime exposes, whole-folder drag-and-drop may be unsupported, and worker-backed editor features depend on bundling support.

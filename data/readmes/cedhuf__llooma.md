@@ -1,0 +1,145 @@
+<div align="center">
+
+<img src="docs/public/og.png" alt="Llooma: every model you use, in an app you host. The phone home screen in front of a desktop conversation." />
+
+# Llooma /ˈluː.mə/
+
+**A (less) minimal LLM chat app you host yourself.**
+
+[Documentation](https://llooma.eu) · [Roadmap](https://llooma.eu/roadmap/) · [Changes from Hollama](https://llooma.eu/changes-from-hollama/)
+
+This is a fork of [Hollama](https://github.com/fmaclen/hollama) by [fmaclen](https://github.com/fmaclen).
+
+</div>
+
+![Llooma on a desktop, with the phone interface beside it](static/screenshots/hero.png)
+
+> [!WARNING]
+> This project is an **early preview**. Expect breaking changes, unfinished features, and rough edges 😅
+>
+> I'm not a professional developer and I'm still learning. I've made use of AI assistance while trying to remain responsible.
+
+## What it is
+
+Bring your own models, from Ollama, OpenAI, Claude, Infomaniak or anything OpenAI-compatible, and
+chat with them from an app that is yours.
+
+- **Personal or shared.** With nothing configured it is yours alone, with no login screen and an
+  owner created on first run. Configure a way to sign in and the same install stores each account's
+  data separately, keeping the API keys where a browser can never read them.
+- **Personas.** Give a model a face, a voice and a name. A coach, a tutor, a companion, each with
+  its own avatar, prompt, model, greeting and knowledge. Import existing ones, including OpenWebUI
+  exports, and share them across a team.
+- **Knowledge and documents.** Write down what you keep re-explaining and attach it anywhere. Drop
+  in a PDF, a spreadsheet or a Word file and it is read _in your browser_, never uploaded.
+- **Tools that stay yours.** Web search, page reading, interactive choices. Every instruction behind
+  them is a text box you can rewrite.
+- **Replies that survive the page.** A generation runs in the server, so reloading, navigating away
+  or letting your phone sleep no longer costs you the answer: the conversation picks it back up
+  where it was. Switch it off in one click if you would rather nothing left the tab.
+- **Compaction.** When a conversation gets too long, `/compact` replaces what was said with a
+  structured summary so it keeps fitting. Nothing is deleted, and one click puts it all back.
+- **Bot integrations.** Connect a bot account on a [Chatto](https://github.com/chattocorp/chatto)
+  server and mention it in a room: your model answers, with your prompt and your tools, in a
+  conversation several people share. Nothing is stored on the Llooma side, and nothing has to reach
+  your instance from the outside.
+- **MCP tools.** Point Llooma at an MCP server over HTTP and its tools are offered to the model,
+  in your conversations and to your bots. [MCP Yard](https://github.com/cedhuf/mcpyard), a small hub
+  written alongside Llooma, puts all your MCP servers behind one address with a key per client.
+- **Full-text search** across every conversation, answering with the passage itself.
+- **Six themes**, each with a light and a dark ramp, English and French, installable as a PWA.
+
+The [documentation](https://llooma.eu) covers each of these properly.
+
+## Get started
+
+```shell
+docker run --rm -d -p 4173:4173 --name llooma ghcr.io/cedhuf/llooma:latest
+```
+
+Then open <http://localhost:4173>. Nothing is persisted without a volume, so bind-mount `DATA_DIR`
+before you put anything in it.
+
+For a real deployment, Docker Compose, accounts, every environment variable, and the security notes
+that matter before exposing an instance:
+
+- [Installation](https://llooma.eu/guides/installation/)
+- [Personal or shared](https://llooma.eu/guides/running-modes/)
+- [First run](https://llooma.eu/guides/first-run/)
+- [Configuration](https://llooma.eu/operating/configuration/)
+- [Security](https://llooma.eu/operating/security/)
+
+## Contributing
+
+> [!IMPORTANT]
+> Feel free to participate ! I would love to have some feedback on everything you feel about this project, or issues you may encounter. To keep the project manageable please note that **issues are for bugs only**. For a feature request or anything else, please open a discussion. If the community backs it, and we agree on the technical approach, it will become an issue. Thanks!
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), and
+[Working on Llooma](https://llooma.eu/development/) for how the codebase is laid out.
+
+## Screenshots
+
+<p align="center">
+	<img src="static/screenshots/framed/desktop_conversation.png" alt="A conversation" width="32%">
+	<img src="static/screenshots/framed/desktop_conversation_dark.png" alt="Dark mode" width="32%">
+	<img src="static/screenshots/framed/desktop_rail.png" alt="The collapsed sidebar" width="32%">
+</p>
+<p align="center">
+	<img src="static/screenshots/framed/desktop_library.png" alt="Library" width="32%">
+	<img src="static/screenshots/framed/desktop_search.png" alt="Searching every conversation" width="32%">
+	<img src="static/screenshots/framed/desktop_settings.png" alt="Interface settings" width="32%">
+</p>
+
+### The phone interface
+
+What a phone gets by default: one column, a tab bar where a thumb already is, and a screen given
+over to talking rather than typing. It is a different product from the one above, not the same one
+narrower.
+
+<p align="center">
+	<img src="static/screenshots/framed/phone_home.png" alt="The home screen" width="28%">
+	<img src="static/screenshots/framed/phone_conversation.png" alt="A conversation" width="28%">
+	<img src="static/screenshots/framed/phone_library.png" alt="The library" width="28%">
+</p>
+
+### The responsive interface, on a phone
+
+The same layout a desktop gets, narrower. Still there for anyone who prefers it, one switch away in
+_Settings, Chat_.
+
+<p align="center">
+	<img src="static/screenshots/framed/mobile_conversation.png" alt="A conversation" width="28%">
+	<img src="static/screenshots/framed/mobile_sidebar.png" alt="Your conversations" width="28%">
+	<img src="static/screenshots/framed/mobile_home.png" alt="The home screen" width="28%">
+</p>
+
+## Similar projects
+
+Llooma is not trying to be the biggest of these. It is meant to be small enough to read, to run in
+one container, and to have accounts only when you actually need them. If that is not what you are
+after, one of these probably is.
+
+- **[Hollama](https://github.com/fmaclen/hollama)** is what this is forked from: smaller still, no
+  accounts, no server. If you want one person, one browser, nothing else, start there. What we
+  changed is listed in [Changes from Hollama](https://llooma.eu/changes-from-hollama/).
+- **[hollama-spark](https://github.com/cwright814/hollama-spark)** is another fork of it, aimed at
+  running local models well.
+- **[OrionChat](https://github.com/EliasPereirah/OrionChat)** runs in the browser with no build
+  step, talks to many providers, and does things we do not: text to speech, speech to text, and
+  previewing HTML a model writes.
+- **[Open WebUI](https://github.com/open-webui/open-webui)**,
+  **[LibreChat](https://github.com/danny-avila/LibreChat)** and
+  **[Lobe Chat](https://github.com/lobehub/lobe-chat)** are the large ones. They do far more than
+  this: pipelines, plugin ecosystems, retrieval over your documents, whole admin surfaces. They also
+  ask more of you to run and to keep running.
+- **[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)** and
+  **[Jan](https://github.com/menloresearch/jan)** come at it from the desktop instead of the server.
+
+[every-chatgpt-gui](https://github.com/billmei/every-chatgpt-gui) keeps the exhaustive list, which
+is longer than anyone expects!
+
+## License
+
+[MIT](LICENSE)
+
+Document reading is powered by [anydoc](https://github.com/firecrawl/anydoc) (MIT).

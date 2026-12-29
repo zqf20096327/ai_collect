@@ -1,37 +1,41 @@
-# VeritasGraph — The Governed, On-Prem GraphRAG & Agent Framework
+# VeritasGraph
 
-**Build a knowledge graph, inspect source passages and configure when to withhold answers. Local operation depends on the configured models and services.**
+**GraphRAG for Python and MCP agents that need to show their sources.** Build a knowledge graph from documents, follow an answer back to individual passages, and configure governed mode to withhold answers with unrecognized citations.
 
-<img src="https://github.com/bibinprathap/VeritasGraph/blob/restored-main/VeritasGraph.jpeg?raw=true" alt="VeritasGraph Logo" width="140">
-
-[![PyPI version](https://badge.fury.io/py/veritasgraph.svg)](https://badge.fury.io/py/veritasgraph)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/bibinprathap/VeritasGraph/actions/workflows/ci.yml/badge.svg)](https://github.com/bibinprathap/VeritasGraph/actions)
-[![GitHub Stars](https://img.shields.io/github/stars/bibinprathap/VeritasGraph?style=social)](https://github.com/bibinprathap/VeritasGraph)
-[![MCPVault: claimed](https://mcpvault.io/badge/veritasgraph.svg)](https://mcpvault.io/servers/veritasgraph/health?utm_source=external_badge&utm_medium=referral&utm_campaign=mcp_health_report)
-[![Veritas Graph on AI Agents Listing](https://aiagentslisting.com/veritas-graph/badge.svg?claim=f4c079338774177686d7adfcd8ec76be)](https://aiagentslisting.com/mcp/veritas-graph)
 [![PyPI: veritasgraph-mcp](https://img.shields.io/pypi/v/veritasgraph-mcp?label=veritasgraph-mcp)](https://pypi.org/project/veritasgraph-mcp/)
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.bibinprathap%2Fveritasgraph-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.bibinprathap/veritasgraph)
 
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_server-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=veritasgraph&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22veritasgraph-mcp%22%5D%7D)
-[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_server-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=veritasgraph&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22ver
-[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=veritasgraph&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJ2ZXJpdGFzZ3JhcGgtbWNwIl19)
-[![Claude Desktop extension](https://img.shields.io/badge/Claude_Desktop-Download_.mcpb-D97757)](https://github.com/bibinprathap/VeritasGraph/releases/latest)
+**[Explore the citation demo](https://bibinprathap.github.io/VeritasGraph/trace/)** · [Run offline](examples/README.md) · [Launch Studio](#-quick-start) · [Connect an MCP client](#-mcp-server) · [Contribute](CONTRIBUTING.md)
+
+Where is Orbit’s team based? One passage names the lab. Another gives its city. Try swapping a citation or asking about a project missing from the graph.
+
+[![Two passages connect Orbit to Cedar Lab and Riverton](docs/trace/preview.png)](https://bibinprathap.github.io/VeritasGraph/trace/)
+
+The demo replays real retrieval with fixed model replies. Matching IDs let you inspect the evidence. They do not prove a claim.
+
+### Try it without a model
+
+With [uv](https://docs.astral.sh/uv/) installed, run from a fresh checkout. The first run downloads dependencies. No API key, GPU or Ollama required.
+
+```sh
+git clone --depth 1 https://github.com/bibinprathap/VeritasGraph.git
+cd VeritasGraph
+uv run --no-project --with httpx python -m examples.joss.run
+```
+
+```text
+Fixture answer: Riverton [doc_orbit#0] [doc_cedar#0].
+Resolved: doc_cedar#0, doc_orbit#0
+Engine abstention: no_matching_entities
+```
+
+[Use pip instead](examples/README.md) · [Try Studio live](https://bibinprathap.github.io/VeritasGraph/studio/) · [Watch the demo](https://youtu.be/oa8ektm7nLY) · [Watch the research talk](https://www.youtube.com/watch?v=MDo1Mk8R5Wo)
+
+If VeritasGraph helps your project, [star the repository](https://github.com/bibinprathap/VeritasGraph) or [share your use case](https://github.com/bibinprathap/VeritasGraph/issues/new?template=use_case.yml).
 
 Research guides: [Quickstart](docs/joss/quickstart.md), [Benchmark preparation](docs/joss/data.md), [Reproduction](docs/joss/reproduction.md), [Applications](docs/joss/applications.md) and [Limitations](docs/joss/limitations.md).
-
-🌐 [Live site](https://veritasgraph.netlify.app/) · 🎮 [Try the Studio live](https
-
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=MDo1Mk8R5Wo"><img src="https://img.youtube.com/vi/MDo1Mk8R5Wo/maxresdefault.jpg" alt="Building Auditable Deep-Research Agents — Live at MBZUAI" width="48%"></a>
-  &nbsp;
-  <a href="https://youtu.be/oa8ektm7nLY"><img src="https://img.youtube.com/vi/oa8ektm7nLY/maxresdefault.jpg" alt="VeritasGraph Master Demo" width="48%"></a>
-</p>
-
-> **[▶️ Watch the full talk & live demo on YouTube (27 mins)](https://www.youtube.com/watch?v=MDo1Mk8R5Wo)**
-
----
 
 ## ✨ What's new
 
@@ -325,7 +329,12 @@ More controls:
 
 ## 🔌 MCP server
 
-VeritasGraph ships a [Model Context Protocol](https://modelcontextprotocol.io/) server: *a zero-trust, air-gapped enterprise GraphRAG server for MCP.* Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline, Continue, Codex and Gemini CLI connect over stdio (or Streamable HTTP) with **zero external data egress**. It is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.bibinprathap/veritasgraph) as `io.github.bibinprathap/veritasgraph`.
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_server-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=veritasgraph&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22veritasgraph-mcp%22%5D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_MCP_server-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=veritasgraph&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22veritasgraph-mcp%22%5D%7D&quality=insiders)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=veritasgraph&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJ2ZXJpdGFzZ3JhcGgtbWNwIl19)
+[![Claude Desktop extension](https://img.shields.io/badge/Claude_Desktop-Download_.mcpb-D97757)](https://github.com/bibinprathap/VeritasGraph/releases/latest)
+
+Connect an agent to VeritasGraph over stdio or the Studio bridge. Local operation depends on the configured model endpoints, tools and plugins. It is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.bibinprathap/veritasgraph) as `io.github.bibinprathap/veritasgraph`.
 
 | Install with | Command / link |
 |---|---|
@@ -334,18 +343,30 @@ VeritasGraph ships a [Model Context Protocol](https://modelcontextprotocol.io/) 
 | Docker | `docker run --rm -i -v veritasgraph:/data ghcr.io/bibinprathap/veritasgraph-mcp` |
 | Claude Code | `claude mcp add veritasgraph -- uvx veritasgraph-mcp` |
 | Claude Desktop | Download `veritasgraph-mcp-*.mcpb` from the [latest release](https://github.com/bibinprathap/VeritasGraph/releases/latest) and open it |
-| VS Code / Cursor | Use the install badges at the top of this page |
+| VS Code / Cursor | Use the install badges above |
 | From a clone | `VERITASGRAPH_MCP_MODE=read python -m veritasgraph_mcp` |
 
 The server also offers three prompts (`grounded_answer`, `verify_claim`, `explore_entity`), tool annotations (read-only / destructive hints), and structured output for `check_answerable` and `query`.
 
 | Mode | Tools exposed (all prefixed `veritasgraph_`) |
 |------|-----------------------------------------------|
-| `read` | `check_answerable`, `query`, `search_entities`, `get_entity`, `get_graph`, `get_ontology`, `search_terms`, `get_term`, `get_answer_receipt`, `compile_status`, `structured_search`, `structured_get_term`, `structured_list_measures`, `structured_ask` |
+| `read` | `quality`, `get_source`, `index_status`, `check_answerable`, `query`, `search_entities`, `get_entity`, `get_graph`, `get_ontology`, `search_terms`, `get_term`, `get_answer_receipt`, `compile_status`, `structured_search`, `structured_get_term`, `structured_list_measures`, `structured_ask` |
 | `write` *(default)* | `read` tools + `ingest_document`, `import_graph`, `propose_term` |
-| `admin` | `write` tools + `clear_graph` (always snapshots first) |
+| `admin` | `write` tools + reindexing, media jobs, packages, automation and `clear_graph` (always snapshots first) |
 
-Resources: `veritasgraph://graph`, `veritasgraph://stats`, `veritasgraph://ontology`. Tools that aren't in the active mode are reported as unknown tools.
+In **Studio → Tools → VeritasGraph MCP**, inspect the effective mode, select a
+tool and run it against the shared graph. The explorer uses the authenticated
+`/mcp/tools` registry and builds inputs from each tool's schema. File inputs
+accept local uploads. Package exports download a .vgk file. Review write
+actions before running them. Studio's direct graph administration controls
+use the Studio administrator role independently of the MCP mode cap.
+
+Set `VERITASGRAPH_MCP_MODE=admin` only for trusted MCP clients. In Compose,
+`STUDIO_MCP_MODE` caps the Studio bridge (default write) and
+`VERITASGRAPH_MCP_MODE` caps the separate stdio container (default read).
+See the [MCP tool guide](veritasgraph_mcp/README.md#tools) for examples.
+
+Resources: `veritasgraph://quality`, `veritasgraph://index`, `veritasgraph://graph`, `veritasgraph://stats`, `veritasgraph://ontology`. Tools that aren't in the active mode are reported as unknown tools.
 
 See [`veritasgraph_mcp/README.md`](veritasgraph_mcp/README.md) for every client's config, the HTTP transport and environment variables.
 
@@ -403,6 +424,137 @@ Foundry Agent / MCP client
 ---
 
 ## 🧰 CLI
+
+### Graph quality
+
+In Studio, open **Knowledge Graph → Check quality**. Sort findings by source ID,
+inspect the linked evidence, or open ontology suggestions for review. After
+correcting an import or reviewing a suggestion, run the check again. The report
+is read-only and does not affect certification or answerability.
+
+Run `veritasgraph quality` for JSON, or request `GET /graphrag/quality` with
+your Studio credentials. The report contains the graph revision, formula
+version, metric counts, affected IDs and findings. Use
+`GET /graphrag/quality/source?source_id=<URL-encoded ID>` for source details
+under the existing redaction policy.
+
+Formula v1 weights records with at least one resolvable source (40%),
+relationships with both endpoints present (30%), matches to certified types
+and predicates where defined (20%), and entities connected to another entity
+by a valid edge (10%). Metrics with zero eligible records drop out and the
+remaining weights scale to 100. An empty graph has a null score. Inspect
+findings even at 100. A valid reference can coexist with a broken one, and
+normalized name matches are review candidates only. A source link alone
+does not establish factual support.
+
+### Hybrid search, ingestion and automation
+
+Open **Knowledge Graph → Graph administration** as an administrator. These
+controls use the authenticated `/graphrag/ops` routes. Use a single Studio
+worker. Its search index and job queue live in memory. Configuration, event
+keys and graph records live in SQLite. Run history, approvals and traces use
+the Studio workspace store. Restarting loses queued work and requires an
+index rebuild.
+
+**Search.** Run `ollama pull nomic-embed-text` if the local model is missing,
+then click **Build search index**. Embeddings use Ollama on loopback port
+11434 by default. Compose sets `VG_EMBED_HOST=http://ollama:11434`. Use only
+a trusted embedding endpoint because it receives source text. Set `VG_EMBED_MODEL` to select another installed model. Under **Ask the
+graph**, select baseline, lexical plus vector, or hybrid. The same options on
+`POST /graphrag/query` are `strategy=baseline`, `lexical_vector`, and `hybrid`
+in the JSON body. The last adds 24 personalized PageRank iterations on the
+bounded graph neighborhood. Reciprocal rank fusion uses a constant of 60
+and returns up to ten chunks. Entity matching, governed checks and citation
+validation remain in force. A stale or unavailable index, timeout or embedding
+failure falls back to graph traversal. Examine `retrieval` in the response or
+receipt for component ranks, graph revision and fallback reason.
+
+Reproduce the [100-question pilot](results/rag/metrics/hotpotqa__graph_strategies__seed13.json)
+with `python -m eval.rag.graph_strategies data/eval_index --seed 13` after
+preparing the local HotpotQA snapshot. Scores measure the fraction of gold
+source titles among the first ten retrieved chunks per question. These are
+retrieval-only results on the same graph. The pilot does not evaluate
+claim-level citation support, unanswerable questions or a held-out deployment
+corpus. Baseline remains the default.
+
+**Files.** Choose an extraction model and a file. Ingestion needs Tesseract
+with English data for PNG/JPEG and PDF OCR, Poppler for PDF rendering, FFmpeg
+and ffprobe for audio/video, and whisper.cpp for speech. Configure
+`VG_WHISPER_CLI` and `VG_WHISPER_MODEL` with local paths. Supported containers
+include WAV, MP3, M4A, FLAC, OGG, MOV, MP4 and WebM. UTF-8 TXT works without
+media tools. Limits are 24 MiB, 40 pages, 10 minutes, 100 chunks, two active
+workers and four outstanding media requests. Video OCR samples roughly every
+15 seconds. Speech timestamps come from Whisper. Check the expanded citation
+to read the extracted passage. Original files are temporary. Extracted text
+passes through the configured PII policy and graph model. Use local model
+settings for offline operation.
+
+The API accepts raw bytes at `POST /graphrag/ops/media?name=scan.pdf&model=...`.
+Poll `GET /graphrag/ops/media/{id}` or cancel with DELETE. Cancellation takes
+effect at processing checkpoints. Retry by resubmitting the original file.
+Successful repeat submissions with the same digest reuse existing evidence.
+
+**Portable graph.** Export downloads a VeritasGraph v1 ZIP archive with a
+JSON manifest, SHA-256 digests, provenance, locators, graph and vocabulary.
+It excludes configuration, audit history, indexes, plugins and original media
+by default. Treat the file as sensitive. Digests check integrity only, so
+verify its origin separately. The 32 MiB limit applies to compressed and
+expanded content. The CLI refuses to overwrite an existing export.
+
+```bash
+veritasgraph package export graph.vgk
+veritasgraph package inspect graph.vgk
+veritasgraph package import graph.vgk --dry-run
+veritasgraph package import graph.vgk
+```
+
+Repeat `--media PATH` on export to include explicitly selected originals
+matching source digests. Attachments stay in the archive. Import validates
+them and restores the extracted graph only. Preview lists additions, ID
+conflicts, mappings and ontology proposals. Import preserves local records,
+unions their evidence, remaps colliding IDs, and submits new vocabulary for
+local certification. It snapshots the graph and commits graph writes,
+proposals and audit together. Studio attempts to rebuild the index after a
+change. Rebuild in Studio after a separate CLI import.
+
+**Automation.** Choose manual, ingestion-complete or scheduled execution.
+Schedules use wall-clock slots of 60–86,400 seconds while Studio runs. The
+default rule pauses when the graph has findings. Inspect the quality report,
+then approve, reject or cancel in Graph administration. Approval applies to
+the reviewed graph revision. A failed step supports up to two automatic
+retries and manual replay. Use a stable event key with
+`POST /graphrag/ops/automation?key=...` to deduplicate submissions. Generic
+workflow actions cannot override managed approvals. Refresh runs to see
+current status and inspect the corresponding workflow trace.
+
+**Local Python plugins.** Only trusted installed modules named in the
+administrator's comma-separated `VG_PLUGINS` environment variable load on
+restart. They execute in the Studio process with its privileges. No plugin
+code is loaded from uploads. A module exports `API_VERSION = 1` and a
+`register(registry)` function. Register unique names as follows.
+
+```python
+API_VERSION = 1
+
+def register(registry):
+    registry.register("loader", ".md", "1", lambda raw: [
+        (raw.decode("utf-8"), {"method": "markdown"})
+    ])
+    registry.register("quality", "strict", "1",
+                      lambda report: report["score"] != 100)
+    registry.register("step", "count", "1", count)
+
+def count(engine, canceled):
+    if canceled():
+        raise InterruptedError()
+    return engine.export_graph()["stats"]
+```
+
+Steps must cooperate with cancellation, return JSON and make any side effects
+idempotent. Disabling a plugin leaves existing evidence readable. Review
+plugin changes before running newly configured steps.
+
+### Commands
 
 `pip install -e ".[studio]"` installs the `veritasgraph` command:
 

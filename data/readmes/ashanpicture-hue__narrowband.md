@@ -110,6 +110,7 @@ In the n8n **MCP Client Tool** node (stdio transport), set **Command** to `npx` 
 ## Listed On:
 [![Listed on getmcpindex](https://getmcpindex.com/badge/listed/io-github-ashanpicture-hue-narrowband.svg)](https://getmcpindex.com/s/io-github-ashanpicture-hue-narrowband)
 [![Listed on AgentSidekick](https://www.agentsidekick.dev/badge.svg)](https://www.agentsidekick.dev/products/ashanpicture-hue-narrowband/)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ashanpicture-hue-narrowband-ayfyxk?v=1588de0a7be18388b08b896eabc9f88b)](https://m8ven.ai/mcp/ashanpicture-hue-narrowband-ayfyxk?s=readme)
 
 
 ---

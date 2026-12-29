@@ -107,6 +107,13 @@ bash run_voice.sh --cli "Assalamualaikum, suhu ruangan 28°C dengan kelembaban 6
 bash run_voice.sh --cli "Halo, ini uji coba suara lokal." -v sampel_5detik.wav --save-voice suara_saya -o cloned.wav
 ```
 
+**Chat Akal-1B + Suara (Web Studio):**
+Web Studio (`http://localhost:8010`) juga punya panel **Ngobrol dengan Akal-1B**: pertanyaan dijawab model lokal lalu jawabannya langsung dibacakan dengan Akal-Voice-ID — memakai suara default, profil suara tersimpan, atau *voice cloning* dari sampel audio 5–10 detik (unggah di panel chat, atau isi nama profil lalu klik **Simpan Profil Suara**).
+
+- **Backend LLM:** endpoint OpenAI-compatible seperti llama.cpp/LM Studio (`AKAL_LLM_URL`, default `http://127.0.0.1:8080/v1/chat/completions`) atau **Ollama** (`AKAL_OLLAMA_BASE`, default `http://127.0.0.1:11434`, model `akal-1b` — otomatis terdeteksi bila Anda memasang Akal-1B lewat `install.sh`).
+- **Belum punya Akal-1B?** Panel chat mendeteksi otomatis dan menampilkan tombol **Download Akal-1B (~769 MB)**: model resmi `akal-lm/Akal-1B-GGUF` diunduh ke `~/.akal-models/akal-1b-q4_k_m.gguf` dengan progres; bila Ollama terpasang, model langsung didaftarkan (`ollama create akal-1b`) sehingga chat siap dipakai.
+- **Prasyarat voice cloning:** `ffmpeg` harus tersedia di PATH (mis. `sudo apt install ffmpeg` di Ubuntu/WSL atau `brew install ffmpeg` di macOS).
+
 ---
 
 ### Cara 5: Customer Service (CS) WhatsApp Otomatis (GOWA + Akal-1B RAG)

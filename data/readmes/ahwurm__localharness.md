@@ -33,6 +33,8 @@ localharness plugins enable image --set comfyui_url=http://127.0.0.1:8188
 localharness update                  # the latest release from PyPI
 ```
 
+What differs on each system, and what to test there in an update: [Linux](docs/platforms/linux.md), [macOS](docs/platforms/macos.md), [Windows](docs/platforms/windows.md).
+
 `plugins enable` and `plugins disable` write `overrides.yaml` and leave your `config.yaml` alone; `--workspace` changes a bundled plugin for one project only. Inside a session, `/plugins enable <name>` asks what the plugin needs, checks it, and restarts with your conversation kept. Keyboard shortcuts and multi-line input: [docs/terminal-keys.md](docs/terminal-keys.md).
 
 `localharness start --private` keeps nothing of the session when it ends: no conversation, memory, logs, task notes, pictures or saved pages, and no answer to a permission question. Files you have the agent write into your project are yours and stay, the way a private browser window keeps your downloads. The session's own state lives in a folder in your project, `.localharness/run/<id>/` (in the config folder's `run/` when there is no project or another account can write it), that is deleted when it ends; a `.localharness/run/` it made in the project stays, holding only a `.gitignore`. The agent cannot write the files a later session would load, such as `CLAUDE.md`. Four things to know:
@@ -92,7 +94,7 @@ A skill is a folder holding a `SKILL.md` in the open [Agent Skills](https://agen
 
 ## Status
 
-Early stage (v0.41.0, pre-1.0). Interfaces and config schema may change without notice. Each release's known limitations are listed in the [CHANGELOG](CHANGELOG.md).
+Early stage (v0.41.3, pre-1.0). Interfaces and config schema may change without notice. Each release's known limitations are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## Links
 

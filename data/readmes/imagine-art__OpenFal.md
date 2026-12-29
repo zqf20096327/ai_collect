@@ -1,120 +1,124 @@
-<p align="center">
+<h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-on-dark.svg">
-    <img src="docs/brand/logo-on-light.svg" alt="OpenFal" width="255">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/brand/hero.jpg">
+    <source type="image/avif" srcset="docs/brand/hero.avif">
+    <img src="docs/brand/hero.jpg" width="100%" alt="OpenFal. Aerial view of a black beach where thousands of printed photos form a giant blue macaw, with crew in yellow raincoats and waves running up the sand.">
   </picture>
-</p>
+</h1>
 
-<h1 align="center">OpenFal: The Free, Open-Source Alternative to fal.ai</h1>
+<p align="center">
+  OpenFal is ImagineArt’s open-source studio for making images, video and speech in your browser, on your GPU or with a provider key.
+</p>
 
 <div align="center">
 
-[![100% Free Forever](https://img.shields.io/badge/Markup-%240_Forever-ADFF00?style=flat-square&labelColor=403700)](#openfal-vs-falai-why-pay-cloud-markup)
-[![Open Source Apache-2.0](https://img.shields.io/badge/Open_Source-Apache_2.0-99EDFF?style=flat-square&labelColor=403700)](LICENSE)
-[![Your Own GPUs or Any API](https://img.shields.io/badge/Run-Your_GPUs_%7C_Any_API_Key-FFC4D8?style=flat-square&labelColor=403700)](#run-on-your-own-gpus-for-free-or-route-to-any-cloud-api)
-[![Building in the Open](https://img.shields.io/badge/Status-Building_v1_in_Public-FFFFFF?style=flat-square&labelColor=403700)](#get-notified-when-v1-drops)
-[![Discord](https://img.shields.io/badge/Discord-Join_Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/ETFn9MzWvG)
+[![Build](https://img.shields.io/github/actions/workflow/status/imagine-art/OpenFal/pages.yml?branch=main&label=build&labelColor=403700)](https://github.com/imagine-art/OpenFal/actions/workflows/pages.yml)
+[![Latest release](https://img.shields.io/github/v/release/imagine-art/OpenFal?sort=date&labelColor=403700&color=99EDFF)](https://github.com/imagine-art/OpenFal/releases/latest)
+[![License Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-ADFF00?labelColor=403700)](LICENSE)
+[![Join Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white&labelColor=403700)](https://discord.gg/ETFn9MzWvG)
+
+**[Open the studio](https://imagine-art.github.io/OpenFal/)** &nbsp; · &nbsp; **[Download](https://github.com/imagine-art/OpenFal/releases/latest)** &nbsp; · &nbsp; **[Docs](docs/)**
 
 </div>
 
-<p align="center">
-  <strong>The entire fal.ai generative media cloud stack, open-sourced and completely free.</strong><br>
-  Run AI image, video, speech, music, and 3D models through one unified API, fast real-time endpoints, durable queues, and chained workflows. Host it on your own GPUs at $0 markup or plug in any cloud API key.
-</p>
+[![Model catalog with a paper zebra crossing a street on the main banner, a search box and new picture and video models below](docs/screens/preview/explore-1440.jpg)](https://imagine-art.github.io/OpenFal/#explore)
 
-<p align="center">
-  <a href="#the-whole-falai-platform-open-sourced"><strong>Full Platform Vision</strong></a> ·
-  <a href="#how-openfal-works">How It Works</a> ·
-  <a href="#openfal-vs-falai-why-pay-cloud-markup">Free vs. Paid</a> ·
-  <a href="#get-notified-when-v1-drops">Follow Launch</a> ·
-  <a href="#faq">FAQ</a>
-</p>
+## What you can make
 
-<p align="center">
-  <img src="docs/brand/hero-banner.webp" alt="OpenFal: The entire AI media cloud, open-sourced. 100% free, $0 markup, your own GPUs or any API, image, video, audio, and 3D." width="100%">
-</p>
+| [Landscape variations](https://imagine-art.github.io/OpenFal/#sandbox) | [Transparent cutouts](https://imagine-art.github.io/OpenFal/#tools/background-remover) |
+| --- | --- |
+| [![Four landscape previews in Sandbox](docs/screens/preview/sandbox-1440.jpg)](https://imagine-art.github.io/OpenFal/#sandbox) <br> Compare seeds and save your favorite scene. | [![Portrait before and after background removal](docs/screens/preview/tools-background-remover-1440.jpg)](https://imagine-art.github.io/OpenFal/#tools/background-remover) <br> Refine the edges and save a transparent PNG. |
+| **[3D reliefs](https://imagine-art.github.io/OpenFal/#mesh)** | **[Captioned films](https://imagine-art.github.io/OpenFal/#workflows/clip)** |
+| [![An image turned into a relief in the 3D viewer](docs/screens/preview/mesh-1440.jpg)](https://imagine-art.github.io/OpenFal/#mesh) <br> Give a picture depth and export a GLB. | [![Connected landscape and caption nodes in Workflows](docs/screens/preview/workflows-clip-1440.jpg)](https://imagine-art.github.io/OpenFal/#workflows/clip) <br> Pair a scene with text and render a short clip. |
 
-> [!NOTE]
-> **Building v1 in public:** OpenFal is actively being designed and built in the open by [ImagineArt](https://oss.imagine.art). There is no server or SDK package to install yet. Click **Watch → Custom → Releases** at the top right for launch alerts, or [suggest the models and GPUs you want supported first](https://github.com/imagine-art/OpenFal/issues/new).
+[Browse the screen gallery](https://imagine-art.github.io/OpenFal/screen-guide/) · [Offline screen guide](docs/screen-guide.md) · [Open a sample project](examples/)
 
----
+## Made with ImagineArt
 
-## The Whole fal.ai Platform, Open-Sourced
+![Picture wall with a knitted orange car, a jacket made of orange slices, a purple velvet stage with a small white dog, a city built from brown sugar, a giant cherry, a horse made of leaves, a marble head with flowers, spice dunes with brass camels, a porcelain astronaut, six dancers in rainbow colours and tulips in a matchbox](docs/brand/gallery.webp)
 
-Teams and creative apps use fal.ai as their generative media engine for 1,500+ image, video, audio, and 3D models, sub-second real-time endpoints, durable async video queues, custom GPU containers, LoRA training, and chained workflows. **OpenFal is open-sourcing that entire generative media stack so you own the infrastructure for free:**
+We made these pictures with [ImagineArt](https://www.imagine.art/) from our own prompts. They are the covers and samples in the app. [Read every prompt](docs/studio-art.json).
 
-- **One Unified API for Image, Video, Audio & 3D:** Call open models (FLUX, Wan, Whisper, Kokoro, Trellis) and hosted models (Kling, Seedance, Veo, MiniMax) through one clean interface.
-- **Built for Long Video Renders & Safe Retries:** Submit a job, disconnect, and pick up your finished video by job ID or webhook. If a connection drops and retries, OpenFal checks the original job first so you are never billed twice.
-- **Fast Real-Time Inference:** Designed for low-latency live generation that powers interactive creative tools, canvases, and apps.
-- **Self-Hosted GPU Workers:** Run your own NVIDIA or Apple Silicon GPUs (ComfyUI, Diffusers, custom Python containers, LoRAs) with zero cloud markup.
-- **Multi-Model Workflows & Provider Routing:** Chain image generation into upscaling, video, and audio in one flow, and mix local GPUs with any hosted API key seamlessly.
-- **CLI & AI Agent (MCP) Ready:** Trigger media pipelines from your app, terminal, or AI coding agents like Claude, Cursor, and Codex.
+## Where to run
 
----
+| Setup | What you can do |
+| --- | --- |
+| [Browser](docs/getting-started.md) | Draw landscapes and pixel art, edit [layered images](docs/tools/editor.md), cut [video](docs/tools/text-to-video.md), narrate with Kokoro or edit audio. Some tools download a model on first use. |
+| [Local model](docs/local-model.md) | Connect ComfyUI to generate images with Z-Image Turbo or set up Wan for video. |
+| [Provider key](docs/provider-keys.md) | Generate images with ImagineArt, fal or Replicate. Use ImagineArt for video, talking avatars and upscaling. Use a fal key to run compatible models from Explore. Provider charges apply. |
 
-## How OpenFal Works
+## Quick start
 
-<p align="center">
-  <img src="docs/brand/how-it-works.webp" alt="OpenFal: One platform, every model, zero markup. Image, Video, Audio and 3D into OpenFal Unified Queue and Workflows, dispatched to Your Own GPUs ($0 forever) or Any Cloud API." width="100%">
-</p>
+**Try a landscape.** Open [Landscape Studio](https://imagine-art.github.io/OpenFal/#playground/browser), enter `Forest in the mist` and select **Make postcard**. Change the seed to redraw the hills. Download the PNG, then try the [Mountain postcard workflow](examples/) to make a captioned clip.
 
-1. **Send one request** for any image, video, voice, music, or 3D generation.
-2. **OpenFal queues and tracks it safely**, returning a job ID immediately and handling retries without duplicate billing.
-3. **Run it where you want:** privately on your own GPUs for free, or through any hosted provider using your own API key.
+**Download.** Extract the [ZIP for your computer](https://github.com/imagine-art/OpenFal/releases/latest) and open **Start OpenFal**. For local AI images, start ComfyUI and choose **Use the best model for my computer**. See the [setup guide](docs/getting-started.md#use-the-desktop-download).
 
----
+**From source.** With Node.js 22.23 or later in the 22.x series, run these commands and open the URL Vite prints.
 
-## OpenFal vs. fal.ai: Why Pay Cloud Markup?
+```sh
+git clone https://github.com/imagine-art/OpenFal.git
+cd OpenFal
+npm ci && npm start
+```
 
-| Feature | fal.ai (Closed Cloud) | **OpenFal (Free & Open Source)** |
-| :--- | :--- | :--- |
-| **Platform markup** | Pay-per-output cloud pricing & ~$4.50+/hr serverless H100 billing | **$0 platform markup forever** (Apache-2.0) |
-| **Run on your own GPUs** | Proprietary hosted fleet only | **Self-host on your own local or rented GPUs at raw hardware cost** |
-| **Bring any provider API** | Locked to fal.ai catalog & billing | **Route to ImagineArt, Replicate, OpenAI, or any custom endpoint** |
-| **Privacy & data control** | Prompts & media pass through third-party cloud | **Keep private assets, custom LoRAs, and weights on your own servers** |
-| **Full ownership** | Closed source infrastructure | **100% open source. Fork, audit, and deploy anywhere** |
+**Docker.** From the checkout, run `docker compose up --build` and open `http://127.0.0.1:8080`. [Self-hosting](docs/self-hosting.md) explains how to connect a runner.
 
----
+**Job server.** Want one API for your own scripts, a second GPU computer and provider models? Run the [job server](apps/job-server/README.md). It needs only Node.
 
-## Run on Your Own GPUs for Free, or Route to Any Cloud API
+### Provider keys
 
-| Mode | How It Works | Cost |
-| :--- | :--- | :--- |
-| **On Your Own GPUs** | Self-host open image, video, speech, music, and 3D models privately on your own hardware or GPU cluster. | **100% Free** |
-| **With Any API Key** | Burst to top commercial models (ImagineArt, Kling, Seedance, Replicate, OpenAI) using your own keys with zero extra fees. | **Pay only raw provider cost** |
+Open **Start with provider** in the desktop download. Select a service and paste your key at the masked terminal prompt. The [local runner](docs/provider-keys.md) keeps it for that session. Open **ImagineArt** in the local app to pick a task and review the cost before sending a request. For the fal and Replicate shortcuts, choose FLUX.1 Schnell.
 
----
+## Models and rates
 
-## Get Notified When v1 Drops
+[Compare models and rates](https://imagine-art.github.io/OpenFal/#rates) by output size and duration. OpenFal shows the date of the saved catalog when it cannot refresh live prices. For a fal endpoint, [estimate a request](https://imagine-art.github.io/OpenFal/#estimate) with your connected account.
 
-- Click **Watch → Custom → Releases** at the top of this repo so GitHub alerts you when v1 releases.
-- [Open an issue with the model, GPU setup, or provider you want supported first](https://github.com/imagine-art/OpenFal/issues/new).
-- Join the builder community in the [ImagineArt Discord](https://discord.gg/ETFn9MzWvG).
+<!-- openfal-rates -->
+Ten lowest ImagineArt rates for one 1K image on 2026-12-29, in US dollars. A dash means no matching public quote was found.
 
----
+| Model | ImagineArt · Official | Other providers at 1K |
+| --- | ---: | --- |
+| GPT Image 2.5 Flare | $0.012 | — |
+| GPT Image 2.5 Sunburst | $0.012 | — |
+| Seedream 5.0 Flash | $0.018 | — |
+| Seedream 5.5 | $0.018 | fal $0.03 |
+| Grok Imagine 2.0 | $0.021 | — |
+| Nano Banana 2.1 | $0.024 | fal $0.0396 |
+| GPT Image 2.6 Flare | $0.042 | — |
+| GPT Image 2.6 Sunburst | $0.042 | — |
+| Nano Banana 3 | $0.045 | — |
+| GPT Image 2 | $0.048 | — |
+<!-- /openfal-rates -->
 
-## FAQ
+## How it is built
 
-**Is OpenFal completely free to self-host?**
-Yes. OpenFal is 100% open source under Apache-2.0. You can run it on your own GPUs or servers forever with zero licensing fees or per-generation markup.
+```mermaid
+flowchart LR
+    Studio[Browser studio] --> Tools[Canvas and browser models]
+    Studio --> Library[(Browser library)]
+    Studio -->|Pairing token| Runner[Local Node.js runner]
+    Runner --> Comfy[ComfyUI]
+    Runner --> Cloud[ImagineArt, fal or Replicate]
+```
 
-**Can OpenFal replace fal.ai for image, video, and audio apps?**
-Yes. OpenFal is designed to provide the full generative media stack: one unified API, durable queues with retry safety, real-time generation, custom model hosting, and multi-model workflows.
+Follow a request in the [architecture guide](ARCHITECTURE.md), connect a worker in the [operator guide](docs/operator.md) or [add a runner module](docs/runner-modules.md). For the [local API](docs/api.md), set `STUDIO_TOKEN` to the runner’s pairing token and send `Authorization: Bearer $STUDIO_TOKEN`.
 
-**Can I mix local GPUs and hosted cloud APIs together?**
-Yes. You can run open models like FLUX or Whisper free on your own GPU while routing commercial video models through your own provider API keys in the exact same gateway.
+## Built on
 
----
+Thanks to the maintainers of Drawflow and Dagre for the workflow canvas, ONNX Runtime Web for browser inference, ComfyUI for local generation, miniPaint and Omniclip for editing, and Three.js and SuperSplat for 3D. See [project credits](THIRD_PARTY_NOTICES.md) and [browser licenses](web/public/third-party-notices.txt).
 
-<p align="center">
-  Part of the <strong><a href="https://oss.imagine.art">ImagineArt Open-Source Ecosystem</a></strong>:
-  <a href="https://github.com/imagine-art/OpenHeyGen">OpenHeyGen</a> ·
-  <a href="https://github.com/imagine-art/OpenHiggsfield">OpenHiggsfield</a> ·
-  <a href="https://github.com/imagine-art/OpenKrea">OpenKrea</a> ·
-  <a href="https://github.com/imagine-art/OpenFal"><strong>OpenFal</strong></a> ·
-  <a href="https://github.com/imagine-art/CreativeWorkshop-for-Agents">CreativeWorkshop</a>
-</p>
+## Roadmap
 
-<p align="center">
-  <sub>Licensed under <a href="LICENSE">Apache-2.0</a>. Independent open-source project by ImagineArt, not affiliated with fal.ai. Brand kit in <a href="docs/brand/README.md">docs/brand/</a>.</sub>
-</p>
+See the [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md).
+
+## Contributing
+
+The [contributing guide](CONTRIBUTING.md) covers setup, adding a model and replacing a module. Please read the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Community
+
+[Join Discord](https://discord.gg/ETFn9MzWvG), [get help](SUPPORT.md) or [report a vulnerability privately](SECURITY.md).
+
+## License
+
+OpenFal is an independent ImagineArt project licensed under [Apache 2.0](LICENSE). Model weights and third-party services have their own terms.

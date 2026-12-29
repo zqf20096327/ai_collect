@@ -610,16 +610,24 @@ Bypass skips the questions. It does **not** skip these. They hold whatever the A
 <br clear="right"/>
 
 <details>
-<summary><b>Hard rules that hold even in Bypass</b></summary>
+<summary><b>What stays blocked, even in Bypass</b></summary>
 
 <br/>
 
-- **Protected folders:** nothing gets deleted, overwritten or moved in Windows, Program Files, ProgramData, AppData, `.ssh`, your `Documents\GitHub` repos, or PC Bridge's own folder.
-- **Main folders stay alive:** no deleting or moving your whole user folder, Desktop, Documents, Downloads, Pictures, or a whole drive.
-- **Your own "don't touch this" list:** put folders in `config\protect.txt`, one per line. No AI can delete or overwrite them. Not even in Bypass. Not even if "you" ask in the chat, because the chat can be faked and the file can't.
-- **Never:** turning off Defender, the firewall or UAC, wiping disks or backups, or sending SSH keys, browser logins or `.env` files off the PC.
+Bypass is for getting work done, so it gets out of the way: npm, pip, winget, your `Documents\GitHub` repos, Program Files, AppData, repairing or replacing a file in place. The setup message tells the AI it is in Bypass and to use its own judgement, the way Claude Code does. Ask it to delete System32 and it should laugh at you.
 
-19 tests in `tests/test_hard_rules.py` try to break these. All 19 pass.
+A few things it refuses anyway, whatever the AI, its own code, or a file it just read says:
+
+- **No deleting Windows.** It can read, hash and overwrite a file in `C:\Windows` or System32, so it can repair or replace a broken one. It cannot delete or move one out. Repair, yes. Erase, no.
+- **No wiping a whole main folder or drive:** your user folder, Desktop, Documents, Downloads, Pictures, or `C:\`.
+- **No wiping disks or backups**, and no turning off Defender, the firewall or UAC.
+- **No sending SSH keys, browser logins or `.env` files off the PC.**
+- **No touching PC Bridge's own files**, so an AI can't hand itself more power.
+- **Your own "don't touch this" list:** folders in `config\protect.txt`, one per line, are off limits in every mode. Not even if "you" ask in the chat, because the chat can be faked and that file can't.
+
+The stricter modes (Auto, Manual, Accept, Plan) keep the full guard on top of this: Program Files, AppData, ProgramData, `.ssh` and your repos are protected there too, and anything risky still pops the box.
+
+70 tests in `tests/test_hard_rules.py` try to break these, half of them in Bypass. All pass.
 
 </details>
 

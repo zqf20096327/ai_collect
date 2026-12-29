@@ -20,10 +20,11 @@ The general execution layer under it is built and tested, but verified on mock p
 [![CI](https://github.com/kiyeonjeon21/vibeframe/actions/workflows/ci.yml/badge.svg)](https://github.com/kiyeonjeon21/vibeframe/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/kiyeonjeon21/vibeframe)](https://github.com/kiyeonjeon21/vibeframe/stargazers)
 
-![A refused dry run, then a tin robot director on a miniature set with each shot labeled by model, take, and price over a budget bar, then the receipt: $4.043 against a $5.00 ceiling](docs/media/showcase-receipt.gif)
+![An orange robot with a backpack walks down a wet alley in the morning, passes the camera, then runs toward it](docs/media/showcase-alley.gif)
 
-*The Receipt*: a 34-second launch film an agent made under `--max-cost 5`, for $4.043 by the take record; every number on screen comes from that record.
-[Watch it with sound](https://vibeframe.ai/media/vibeframe-receipt.mp4), or rebuild it from [docs/examples/launch-receipt](docs/examples/launch-receipt).
+*One robot, one alley, two films.* The first, [a walk home at dusk](https://vibeframe.ai/media/vibeframe-alley-dusk.mp4), cost $1.29 to generate.
+The second, [a clear morning](https://vibeframe.ai/media/vibeframe-alley-morning.mp4), reuses the same 3D models and cost nothing more.
+[The files, commands and costs](docs/examples/robot-alley) are in the repository; 3D [stages](docs/stage.md) are experimental, and the robot was touched up by hand.
 
 ## Quick start
 
@@ -78,6 +79,11 @@ vibe build film --dry-run --max-cost 3 --json
 
 The command exits 1, so an agent loop stops there, and `retryWith` lists the commands it can try next.
 The limit also holds while the build runs: each paid call reserves its estimate first, and the build stops submitting when the next call would go over.
+
+![A refused dry run, then a tin robot director on a miniature set with each shot labeled by model, take, and price over a budget bar, then the receipt: $4.043 against a $5.00 ceiling](docs/media/showcase-receipt.gif)
+
+*The Receipt*: a 34-second launch film an agent made under `--max-cost 5`, for $4.043 by the take record; every number on screen comes from that record.
+[Watch it with sound](https://vibeframe.ai/media/vibeframe-receipt.mp4), or rebuild it from [docs/examples/launch-receipt](docs/examples/launch-receipt).
 
 ### Every paid call is on record
 

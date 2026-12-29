@@ -50,7 +50,7 @@ stable files that keep token cost low and prompt caching effective.
 
 | | |
 |---|---|
-| **Ten workflow skills** | Gated bootstrap/adopt, researched best-practices setup, feature discovery, spec writing, slice implementation, verification, ADR authoring, and living-docs sync — each forces the agent to read and verify against your docs. |
+| **Twelve workflow skills** | Gated bootstrap/adopt, researched best-practices setup, feature discovery, spec writing, slice implementation, verification, independent spec and code review, autopilot planning, ADR authoring, and living-docs sync — each forces the agent to read and verify against your docs. |
 | **Enforced standards** | An anti-slop coding standard, a test-discipline clamp, spec/ADR/docs standards, and a definition of done — all in `.claude/rules/`, as imperative `MUST`/`MUST NOT` directives. |
 | **Researched per-stack rules** | After your stack is locked, `setup-best-practices` researches it and generates enforced `<stack>-standards.md` plus runnable lint/type/test config — current, not a stale curated library. |
 | **A full doc stack** | Product vision → requirements → roadmap → architecture → data model → ADRs → backlog → per-slice specs, each with a template. |
@@ -67,10 +67,10 @@ are how you install them, what counts as one unit of work, and what they rely on
 | | This template | [Spec Kit](https://github.com/github/spec-kit) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | [Superpowers](https://github.com/obra/superpowers) |
 |---|---|---|---|---|---|
 | **Setup** | "Use this template", then one bash script | `uv tool install specify-cli` (Python 3.11+) | Install script, npm (Node 22.20+) or Homebrew | `npx bmad-method` (Node 22+, uv) or a plugin marketplace | Plugin, installed separately in each tool |
-| **Unit of work** | A slice: spec → implement → verify → commit | A feature: constitution, specify, plan, tasks, implement | A change folder: proposal, specs, design, tasks, then archive | Sized to the job, from a one-step build up to PRD, architecture and epics | Brainstorm → design → plan → subagent-run tasks |
+| **Unit of work** | A slice: spec → review → implement → verify → review → commit | A feature: constitution, specify, plan, tasks, implement | A change folder: proposal, specs, design, tasks, then archive | Sized to the job, from a one-step build up to PRD, architecture and epics | Brainstorm → design → plan → subagent-run tasks |
 | **Existing codebases** | `adopt-existing-project` writes baseline docs from the code; no retro-specs | Has a guide for existing projects | Designed for brownfield first | Supports greenfield and existing code | Works in any repo, since it's a plugin rather than a scaffold |
 | **Tools** | Tested: Claude Code, Codex, OpenCode. Should work in [other AGENTS.md + Agent Skills tools](#tool-support) | 40+ integrations | 30+ tools | Tools that support skills (Claude Code, Codex, Cursor, …) | 15+ harnesses |
-| **What keeps quality up** | Generated per-stack lint/type/test config, a one-test-per-behaviour rule, and runnable verification commands in every spec | A project constitution plus a converge step | Validate and verify commands for change specs | Specialist agents, plus an optional Test Architect module | Strict red-green TDD and review between tasks |
+| **What keeps quality up** | Generated per-stack lint/type/test config, a one-test-per-behaviour rule, runnable verification commands in every spec, and an independent spec and code review | A project constitution plus a converge step | Validate and verify commands for change specs | Specialist agents, plus an optional Test Architect module | Strict red-green TDD and review between tasks |
 | **Updates** | None. Your project is a copy, so later improvements have to be pulled in by hand | Upgrade through the CLI | Upgrade through the CLI | Through the installer | Plugin update |
 
 **Pick something else if:**
@@ -78,7 +78,8 @@ are how you install them, what counts as one unit of work, and what they rely on
 - you want a maintained CLI you can upgrade. Use Spec Kit or OpenSpec.
 - most of your work is changes to a large existing codebase. OpenSpec's change folders were built for that.
 - you're a team that wants PRDs, architecture and tickets shared across roles. That's BMAD's territory.
-- you want long autonomous runs with subagents and strict TDD. Superpowers does that well.
+- you want long autonomous runs driven by subagents inside one session, with strict TDD. Superpowers does that
+  well. This template's optional autopilot drives fresh CLI sessions from a script instead, and it is newer.
 
 **This template fits when** you're starting a project, or bringing one into a spec-driven setup, and you want
 the repo itself to hold the rules: the stack decision written down as an ADR, lint/test config generated for that
@@ -124,14 +125,32 @@ After that, build one slice at a time — each in a fresh session keeps context 
 
 ```
 start-workstream  →  discover-feature (new idea, no backlog row yet)  →  write-spec (if the slice has none)
-                  →  implement-slice  →  verify-slice  →  sync-living-docs  →  commit
+                  →  review-slice (spec)  →  implement-slice  →  verify-slice  →  review-slice (implementation)
+                  →  sync-living-docs  →  commit
 ```
 
 New here? Read [`docs/TEMPLATE_GUIDE.md`](./docs/TEMPLATE_GUIDE.md) first — it explains each step and why.
 
+**Optional: build the whole backlog unattended.** After setup, `/plan-autopilot` asks every open question up
+front and writes an autonomy contract. Then a plain Python driver (standard library, no LLM in the control loop)
+runs each slice through spec → spec review → implement → its own gate → code review → commit, each step in a
+fresh session of the CLI you choose per role (Claude Code, Codex, OpenCode, pi, or your own profile), and
+finishes with an acceptance pass that turns gaps into new slices:
+
+```bash
+python3 scripts/autopilot/autopilot.py preflight
+python3 scripts/autopilot/autopilot.py run      # in a container, VM or throwaway clone
+```
+
+It works on its own branch, parks what it cannot finish instead of looping, and writes
+`docs/autopilot/REPORT.md`. A human merges. Needs Python 3.11+, git and bash on macOS, Linux or Windows. On
+Windows it uses Git Bash (from Git for Windows) and skips the WSL `bash.exe`; set `AUTOPILOT_BASH` to use another
+bash, and run the commands with `py` or `python` instead of `python3`. The driver's own tests run with
+`cd scripts/autopilot && python3 -m unittest discover -s tests -t .`.
+
 ## How it works
 
-<img src=".github/assets/workflow.png" alt="Once per project: bootstrap or adopt, then setup-best-practices. Every slice: write-spec, implement, verify, sync-docs, commit." width="100%">
+<img src=".github/assets/workflow.png" alt="Once per project: bootstrap or adopt, setup-best-practices, and optionally plan-autopilot. Every slice in a fresh session: write-spec, review the spec, implement, verify once, review the code, commit." width="100%">
 
 ```
 clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) → /setup-best-practices → per-slice loop

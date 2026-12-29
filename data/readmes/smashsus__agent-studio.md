@@ -2,65 +2,110 @@
 
 # Agent Studio
 
-**An Android workspace where AI can do more than answer.**
+**An Android computer-use agent. Tell your phone what to do; it reads the screen and does it.**
 
-A provider-neutral AI agent and chat workspace for Android. Connect any OpenAI-compatible model or web session, stage local Markdown context, activate modular skills, connect MCP servers, browse GitHub repositories, and run multi-step workflows with native device tools.
+A focused, on-device screen-control agent in the spirit of [BUADive](https://github.com/AliSharjeell/BUADive). Connect any OpenAI-compatible model, type a task in plain text, and Agent Studio reads the current screen through Android Accessibility and taps, types, scrolls and navigates apps until the job is done. No voice, no vision, no workspace bloat — just a black-and-white app, a floating console that takes the active model's colours, and optional embedding memory powered by `nomic-embed-text`.
 
-[![Platform](https://img.shields.io/badge/Platform-Android_7.0+-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
-[![Language](https://img.shields.io/badge/Kotlin-Native-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Platform](https://img.shields.io/badge/Platform-Android_8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
+[![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![UI](https://img.shields.io/badge/UI-Jetpack_Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![Agent](https://img.shields.io/badge/Agent-Screen_Control-0F1214?style=for-the-badge&logo=android&logoColor=white)](https://github.com/smashsus/agent-studio/releases/latest)
 
 [![Latest Release](https://img.shields.io/github/v/release/smashsus/agent-studio?style=flat-square)](https://github.com/smashsus/agent-studio/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/total?style=flat-square)](https://github.com/smashsus/agent-studio/releases)
+[![Total Downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/total?style=flat-square&label=total%20downloads&color=2ea44f)](https://github.com/smashsus/agent-studio/releases)
+[![Latest Downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/latest/total?style=flat-square&label=latest%20release%20downloads)](https://github.com/smashsus/agent-studio/releases/latest)
 [![Stars](https://img.shields.io/github/stars/smashsus/agent-studio?style=flat-square)](https://github.com/smashsus/agent-studio/stargazers)
 [![Issues](https://img.shields.io/github/issues/smashsus/agent-studio?style=flat-square)](https://github.com/smashsus/agent-studio/issues)
+[![Build](https://img.shields.io/github/actions/workflow/status/smashsus/agent-studio/build-apk.yml?branch=main&style=flat-square&label=build)](https://github.com/smashsus/agent-studio/actions/workflows/build-apk.yml)
 
 <br/>
 
 [![Download APK](https://img.shields.io/badge/Download_for_Android-Latest_APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/smashsus/agent-studio/releases/latest)
 
-<sub>No source build required. Download and install the APK directly from GitHub Releases.</sub>
+<sub>No source build required. Download the release APK straight from GitHub Releases.</sub>
 
 </div>
 
 ---
 
-## Overview
+## Download tracker
 
-Most mobile AI apps stop at a basic chat screen. **Agent Studio** gives you a full **agentic runtime** on Android with **Build** (autonomous, unlimited steps), **Plan** (read-only investigation), and **Raw Chat** modes, plus OpenCode-style workflows: live todo checklists, subagent delegation, automatic context compaction, and AGENTS.md project instructions. Models run multi-step work with 34 built-in tools plus external MCP tools, inspect results, and recover from errors — with no artificial cap on how many steps a mission may take.
+Every release ships a signed release APK, a debug APK and a `SHA256SUMS.txt` file. The badges below are live counters from GitHub's release download API, so they update as people install.
 
-You bring your own OpenAI-compatible model endpoint (or embedded web session) and define your privacy, context, and approval boundaries; the app manages encrypted credentials, local Markdown knowledge, modular skills, GitHub workflows, and sandboxed execution.
+| Tracker | Badge |
+| :--- | :--- |
+| Downloads across all releases | [![Total downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/total?style=for-the-badge&label=total%20downloads&color=2ea44f)](https://github.com/smashsus/agent-studio/releases) |
+| Downloads of the latest release | [![Latest release downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/latest/total?style=for-the-badge&label=latest%20release&color=2ea44f)](https://github.com/smashsus/agent-studio/releases/latest) |
+| Latest release version | [![Latest release](https://img.shields.io/github/v/release/smashsus/agent-studio?style=for-the-badge&label=latest&color=0F1214)](https://github.com/smashsus/agent-studio/releases/latest) |
+
+### Releases
+
+| Version | Date | Asset | Downloads | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **v1.5.0** | 2026-12-29 | [`Agent-Studio-v1.5.0.apk`](https://github.com/smashsus/agent-studio/releases/download/v1.5.0/Agent-Studio-v1.5.0.apk) | [![v1.5.0 APK downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/v1.5.0/Agent-Studio-v1.5.0.apk?style=flat-square&label=v1.5.0%20APK&color=2ea44f)](https://github.com/smashsus/agent-studio/releases/tag/v1.5.0) | Latest |
+| 1.1.0 | 2026-12-04 | [`Agent-studiov110.apk`](https://github.com/smashsus/agent-studio/releases/tag/1.1.0) | [![1.1.0 APK downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/1.1.0/Agent-studiov110.apk?style=flat-square&label=1.1.0%20APK)](https://github.com/smashsus/agent-studio/releases/tag/1.1.0) | Previous workspace app |
+| v1.0.0 | 2026-11-22 | [`Agent-Studio.apk`](https://github.com/smashsus/agent-studio/releases/tag/v1.0.0) | [![v1.0.0 APK downloads](https://img.shields.io/github/downloads/smashsus/agent-studio/v1.0.0/Agent-Studio.apk?style=flat-square&label=v1.0.0%20APK)](https://github.com/smashsus/agent-studio/releases/tag/v1.0.0) | Initial workspace app |
+
+> **Upgrading from 1.1.0 or an older debug build?** Uninstall the old Agent Studio once before installing v1.5.0. From v1.5.0 onward every CI build and release shares one stable signing key, so future updates install straight over the top.
+
+Every push to `main` also produces CI artifacts on the [Actions page](https://github.com/smashsus/agent-studio/actions/workflows/build-apk.yml): `agent-studio-release-apk`, `agent-studio-debug-apk` and `agent-studio-test-reports`.
 
 ---
 
-## Core Capabilities
+## Overview
+
+Agent Studio 1.5 is a rewrite. The earlier chat/workspace app (local Markdown context, skills, MCP, GitHub browser, swarm, 31 tools) has been removed and replaced by one job: **operate the phone for you from a plain-text command.**
+
+- **Provider-neutral.** Any OpenAI-compatible `/chat/completions` endpoint works: OpenAI, OpenRouter, a proxy, or Ollama / llama.cpp on your LAN. Keep several providers saved and switch with one tap.
+- **Accessibility-tree screen reading.** The agent never sees pixels. Each step it gets a compact numbered list of visible controls — text, type, state, bounds and supported actions. Password fields are skipped.
+- **Strict JSON plans.** The model returns one JSON object with a short thought, up to 8 actions, a `done` flag and a final message. The phone's local executor performs every action; the model never runs code.
+- **Memory with embeddings.** An optional embedding model (`nomic-embed-text` is the recommended default) detects stuck screens and recalls the action trace of similar past commands — two small jobs around the planner, never planning itself.
+- **Black-and-white app, model-coloured console.** The app chrome is pure white, near-black ink, hairline rules and no cards. The floating console takes the active model's palette (white/silver OpenAI, orange Claude, rainbow Gemini, blue DeepSeek, distinct colours for open-weight families) with a Gooey Plus mark.
+
+---
+
+## Core capabilities
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### Build / Plan / Chat Modes and Unlimited Agent Work
-New conversations launch in **Build Mode** with an uncapped agent loop: the model works until the task is finished or you tap Stop. **Plan Mode** restricts tools to read-only research and produces an implementation plan first; **Raw Chat** disables tools entirely. Multi-agent **Swarm** supports up to 64 agents.
+### Screen control from text
+Type a command like `Open YouTube, search for lofi hip hop and play the first result` in the floating console. The agent snapshots the screen, plans, acts and re-reads until the task is done or 12 steps have passed.
 
 </td>
 <td width="50%" valign="top">
 
-### Local Markdown Context and FTS5 Index
-Persistent `/local_context/` Markdown workspace indexed with SQLite FTS5/4. Inspect, edit, pin, exclude, budget, or save retrieved excerpts back to `.md` files inside the **Local Context Window**.
+### Small, fixed action set
+`tap`, `long_press`, `type` (with optional Enter/submit), `press_enter`, `scroll` in four directions, `back`, `home`, `recents`, `notifications`, `open_app`, `open_url` and `wait`. Nothing else can be called.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### Modular `SKILL.md` System and Native GitHub
-Discover, import, export, edit, and selectively activate `/skills/*/SKILL.md` modules. Connect GitHub via PAT or OAuth Device Flow to browse repos, attach code to chat, pull files, and push commits or PRs.
+### Optional embedding memory
+Add `nomic-embed-text` (Ollama, llama.cpp, LM Studio, OpenAI embeddings) to a provider. Loop detection nudges the model when a screen barely changes and stops a run after three stuck steps. Routine recall reuses traces from similar past commands.
 
 </td>
 <td width="50%" valign="top">
 
-### Obscura Web Engine and MCP Support
-Replace static HTTP fetching with **Obscura** JS-rendered stealth extraction and DOM-to-Markdown conversion, and connect **Model Context Protocol (MCP)** servers over Streamable HTTP or HTTP+SSE.
+### Multiple encrypted providers
+Save as many endpoints as you like, each with its own name, model, base URL and Android Keystore AES-GCM encrypted API key. Remote endpoints require HTTPS; plain HTTP is allowed only for localhost and LAN addresses.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Editable floating console
+Width, opacity, corner radius, accent colour, auto-collapse while working, start position and drag-anywhere positioning, all applied live and saved. Match the active model's palette or pick a fixed accent swatch.
+
+</td>
+<td width="50%" valign="top">
+
+### Inspectable system prompt
+The Prompt tab shows the exact system message sent before every step, with a copy button: output contract, snapshot format, action reference, working method, memory notes, safety and worked examples.
 
 </td>
 </tr>
@@ -68,225 +113,252 @@ Replace static HTTP fetching with **Obscura** JS-rendered stealth extraction and
 
 ---
 
-## Getting Started
+## Download and install
 
-### 1. Requirements
-- **OS:** Android 7.0 (API 24) or higher (target SDK 36).
-- **Network:** Internet access for remote LLM endpoints, GitHub, MCP servers, and web tools (or localhost / LAN access for local gateways).
-- **Credentials:** An OpenAI-compatible API endpoint and key, a local gateway (such as FreeLLMAPI), or a web-session login.
+### Requirements
+- **OS:** Android 8.0 (API 26) or newer (target SDK 36).
+- **Network:** access to your chosen model endpoint. HTTPS for remote hosts; HTTP is accepted for `localhost`, `127.0.0.1`, `::1`, `10.0.2.2`, `*.local`, `192.168.*`, `10.*` and `172.16–31.*`.
+- **Permissions:** Accessibility (screen reading and actions), Display over other apps (floating console) and notifications on Android 13+.
 
-### 2. Installation
-1. Go to [**Latest Releases**](https://github.com/smashsus/agent-studio/releases/latest) and download the `.apk` asset.
-2. Open the APK on your device and approve "Install unknown apps" for your browser or file manager if prompted.
-
-### 3. Quick Setup
-1. Open **Agent Studio** and open the top-left **Glass Navigation Drawer** (or tap the **Settings** tab / **Providers & Endpoints**).
-2. Open **AI Providers & Web Auth** and add a provider preset (OpenAI, OpenRouter, Groq, Together AI, Gemini Compat, Fasfas AI, or FreeLLMAPI) or enter a custom **Base URL**, **Model ID**, and **API Key**.
-3. Tap **Save** or **Fetch Models** to populate available model IDs.
-4. Return to **Chats**, keep **Raw Chat** enabled for clean direct replies, or tap the **Raw Chat** pill in the top bar to switch to **Agent Tools**.
+### Install
+1. Open the [latest release](https://github.com/smashsus/agent-studio/releases/latest) and download `Agent-Studio-v<version>.apk` (or the debug APK if you want to report a bug).
+2. Verify the checksum if you want: `sha256sum Agent-Studio-v1.5.0.apk` against `SHA256SUMS.txt` on the release.
+3. Open the APK on your device and allow "Install unknown apps" for your browser or file manager if asked.
 
 ---
 
-## How to Use Each Feature
+## Quick setup
 
-### 1. Providers, Models, and Web Session Bridge
-Agent Studio supports multiple saved API profiles plus an embedded WebView session bridge.
+### 1. Add a chat provider
+Open **Models → Add provider** and fill in:
 
-- **Add a Provider Profile:** Open **Drawer > AI Providers & Web Auth** (or **Settings > AI Providers & Web Auth**), tap **+**, choose a preset or enter a custom **Name**, **Base URL**, **Model ID**, and **API Key**.
-- **Switch Active Model Quickly:** In **Chats**, tap the model pill in the top bar (for example `Pick Model` or your active model ID) to open the **Model Selector Sheet**, switch saved providers, fetch live `/models` lists, or select a specific model ID.
-- **Local Gateways (FreeLLMAPI / Self-Hosted):** HTTPS is recommended. For a gateway on the same phone, emulator, or Wi-Fi network, HTTP endpoints on `localhost`, `127.0.0.1`, `10.0.2.2`, `host.docker.internal`, `192.168.*`, `10.*`, `172.16.*`–`172.31.*`, and `.local` are supported. Example: `http://192.168.0.174:18500/v1`. The gateway should be protected by your LAN and should not be exposed to the public internet.
-- **Embedded Web Session Bridge:** In **Providers & Endpoints**, switch mode to **Web Session** and open the embedded portal URL to sign in via WebView when using a web-only portal instead of a direct API key.
+| Field | OpenAI example | Ollama on your LAN |
+| :--- | :--- | :--- |
+| Name (optional) | `OpenAI` | `Ollama` |
+| API endpoint | `https://api.openai.com/v1` | `http://192.168.1.20:11434/v1` |
+| Model ID | `gpt-4.1-mini` | `qwen3` |
+| API key | `sk-…` | leave empty |
 
-### 2. Build / Plan / Raw Chat Modes (OpenCode-style)
-- **Build Mode (Default):** Full agent loop with no step cap by default (`Max Steps = 0` means unlimited — it runs until the model finishes or you tap Stop). Optional positive values in **Settings > Execution** impose a limit; the tool timeout is configurable up to 3600s and retries up to 10.
-- **Plan Mode:** Tap the mode pill in the chat top bar (Build → Plan → Raw Chat) or toggle **Settings > Plan Mode**. Only read-only tools (file/PDF reading, workspace listing, web search/fetch, GitHub reads, todo list) stay enabled; the model investigates and returns a concrete implementation plan without modifying anything. Switch back to Build to execute it.
-- **Raw Chat:** Sends only your prompt (plus any context or GitHub files you explicitly stage) with zero hidden system prompts, no memory injection, and no tool-calling overhead.
-- **Live Todo Checklist:** In Build and Plan modes the model maintains a task list through `todowrite`/`todoread`. It appears as a glass card above the composer with progress and a Clear action.
-- **Subagent Delegation (`task` tool):** The main agent can hand self-contained subtasks to a fresh subagent context. `explore` subagents are read-only researchers; `general` subagents have the full toolset (minus `task`, so they cannot nest). Only the final report returns to the main thread, keeping the transcript clean.
-- **Context Compaction:** When a long run's working transcript grows past ~18k estimated tokens, older turns are summarized into one dense recap (goal, decisions, files/tools touched, checklist) and the recent tail is kept verbatim. Toggle under **Settings > Context Compaction**.
-- **AGENTS.md Support:** Drop an `AGENTS.md` in the workspace root; its project instructions are loaded into the agent system prompt in Build/Plan modes (and `AGENTS.md` files referenced by skills are unaffected).
-- **Swarm:** Multi-agent orchestration configurable up to 64 members.
-- **Autonomy Policies (Settings > Autonomy Policy):**
-  - **Autonomous:** Runs all permitted tools in multi-step loops without pausing.
-  - **Balanced:** Auto-runs safe read/search tools and requests approval before file writes, Intents, or UI automation.
-  - **Strict:** Prompts for explicit user approval before every tool call.
+Tap **Save provider**, then **Use** on the provider you want. Add more at any time; **Edit** keeps the saved key when you leave the key field blank.
 
-### 3. Chat Workspace, Markdown Tables, and Message Actions
-- **Rich Markdown Rendering:** Assistant replies render separated headings (`H1` to `H6`), syntax-styled code blocks with copy buttons, blockquotes, task lists (`- [x]` / `- [ ]`), nested lists, horizontal rules, and horizontally scrollable Markdown tables.
-- **Threads and History:** Tap the thread title or the chat threads icon in the top-right to open **Chat History**, where you can create new chats, pin threads, rename, clear messages, export conversations as Markdown, or delete threads.
-- **Attachments and Voice Input:** In the bottom composer, tap the paperclip button to attach PDF, Markdown, JSON, or text files, or tap the microphone icon for speech-to-text dictation.
-- **Background Missions:** Tap the clock icon in the composer (when a prompt is entered) to enqueue a task via Android WorkManager so it can run in the background.
-- **Message Actions:** Tap or long-press a user message bubble to copy or edit/resend it; assistant responses include copy, retry/regenerate, and reasoning-trace inspection when provided by the model.
+### 2. Optional: turn on embedding memory
+Still in the provider editor, fill the **Embedding model** section:
 
-### 4. Local Context System and Local Context Window
-The Local Context system keeps a persistent Markdown knowledge base in `/local_context/` (`INDEX.md`, `PROFILE.md`, `PREFERENCES.md`, `PROJECTS/`, `KNOWLEDGE/`, `HISTORY/`, `SKILLS/`, `TEMP/`), indexed locally using SQLite FTS5/4.
+| Field | Ollama on your LAN | OpenAI embeddings |
+| :--- | :--- | :--- |
+| Embedding model | `nomic-embed-text` | `text-embedding-3-small` |
+| Embedding endpoint (optional) | leave blank to reuse `/v1` | leave blank or set a different URL |
+| Embedding API key (optional) | leave blank | leave blank to reuse the chat key |
 
-- **Manage Files (`Drawer > Local Context`):**
-  - Search across all Markdown files and sections using full-text search.
-  - Filter by directory category (`All`, `Profile`, `Preferences`, `Projects`, `Knowledge`, `History`, `Skills`, `Temp`).
-  - Tap **+** to create a new Markdown file, tap any file to edit its Markdown content, pin/unpin priority files, or rebuild the FTS index.
-- **Inspect Before Sending (`Chats > Local Ctx` pill):**
-  - Open the **Local Context Window** directly from the chat top bar before sending a message.
-  - Enable or disable **Auto-Retrieve** and adjust your **Token Budget** (`400` to `4000` tokens) and **Max Excerpts** (`1` to `12`).
-  - Review every staged Markdown excerpt, toggle individual excerpts on or off, remove irrelevant items, search and add sections or files manually, edit excerpt text inline, and save edits back to the original `.md` file on disk.
-  - Only the excerpts you keep enabled are injected into the next API request (the full `/local_context/` directory is never dumped blindly).
+The app calls `POST {endpoint}/embeddings` with `{"model":"nomic-embed-text","input":"…"}`. Clearing the embedding model turns memory off and drops the stored embedding endpoint and key. Leaving it blank is fully supported: the agent runs with prompt rules only.
 
-### 5. Modular `SKILL.md` System
-Skills live under `/skills/` with starter packs (`coding/SKILL.md`, `research/SKILL.md`, `github/SKILL.md`) plus a `custom/` folder for your own skills.
+### 3. Grant the two permissions
+On the **Agent** tab:
 
-- **Browse and Manage (`Drawer > Skills Library`):**
-  - Search skills by name, description, or trigger keywords.
-  - Toggle individual skills **Enabled / Disabled** without affecting tool permissions.
-  - Tap **Arm** on a skill to manually attach its instructions to your next chat request, or enable **Auto-Match SKILL.md** in **Settings** so matching skills activate automatically when your prompt matches their `triggers` list.
-  - Tap **+** to create a custom `SKILL.md`, edit existing skills in Markdown, import a `.md` skill file from device storage, or export any skill to Markdown.
-- **Chat Indicator:** When skills activate for a turn, an `Skills active:` strip appears directly under the chat top bar showing why each skill matched.
+1. **Screen access → Enable** opens Android Accessibility settings. Turn on **Agent Studio**. Password fields are excluded from snapshots.
+2. **Display over other apps → Allow** grants overlay permission for the floating console.
+3. Notifications are requested on the first **Start agent** tap on Android 13+.
 
-### 6. Agent Profiles and Multi-Agent Swarm
-Available when **Agent Tools** mode is active:
-
-- **Switch or Customize Agents (`Chats > @build` pill):**
-  - Built-in profiles include `@build` (General Builder), `@code` (Code and Shell Engineer), `@research` (Web Research Analyst), `@studio` (HTML5 Artifact Studio), `@android` (Device and UI Operator), and `@chat` (Direct Chat with tools disabled).
-  - Tap **Install** on catalog agents, create new profiles with custom system prompts, preferred provider/model overrides, and tool allowlists, or import an agent spec from Markdown/JSON frontmatter.
-- **Multi-Agent Swarm (`Chats > Swarm` pill):**
-  - Enable **Swarm** to collaborate across multiple agents (configurable agent count and critique/equalization rounds).
-  - Add or edit Swarm slots with specific agent profiles, provider profiles, model overrides, and role notes so agents draft, critique, and converge on a final answer.
-
-### 7. Context Mate and Legacy Room Memory
-- **Context Mate (`Chats > Mate Off / Mate` pill):**
-  - Disabled by default so chats remain isolated. When enabled, Context Mate searches past chats using the same model ID (configurable minimum chat depth) and links relevant prior thread summaries into the prompt.
-  - Tap the **Mate** pill to toggle it on/off, adjust chat depth, inspect matched threads, or jump directly to a linked conversation.
-- **Long-Term Memory (`Settings > Room Memory Store`):**
-  - Optional Room-backed fact and task-summary store. In **Agent Tools** mode, the agent can persist approved facts with `save_memory`, or you can inspect and clear stored facts manually in the Memory screen.
-
-### 8. GitHub Repository Browser and Direct Push/Pull
-- **Sign In (`GitHub` tab):**
-  - Connect using a **Personal Access Token (PAT)** (stored encrypted in Android Keystore) or **OAuth Device Flow** (requires a GitHub OAuth Client ID; copy the one-time code and authorize in your browser).
-- **Browse Repositories and Attach Code to Context:**
-  - Search and open any public or private repository you have access to.
-  - Switch branches from the branch dropdown and navigate folders/files.
-  - Check files in the directory browser (or open a file and tap attach) to stage them as **GitHub Context** for your next chat prompt, then tap **Use in Chat**.
-  - Inspect **README**, **Commits**, **Issues**, **Pull Requests**, and run **Code Search** across the repository.
-- **Pull, Commit, Branch, and Open PRs:**
-  - Tap **Pull to Workspace** to download repository files into `Agent Studio/github/<owner>_<repo>/` inside the local sandbox.
-  - Create new files, edit existing remote files, create branches, or open pull requests directly from the GitHub browser UI.
-  - Toggle **Direct Agent Push & Pull** (on the GitHub screen or in **Settings**) to let the AI agent run `github_pull_repo`, `github_push_commit`, `github_create_branch`, and `github_create_pull_request` without extra confirmation prompts when running in Agent Tools mode.
-
-### 9. Obscura Web Extraction Engine
-Obscura replaces basic static HTTP fetching for `fetch_webpage` and batch `obscura_scrape` so JavaScript-heavy pages extract cleanly into readable Markdown.
-
-- **Configure Obscura (`Settings > Obscura Web Engine`):**
-  - **Engine Mode:**
-    - `Auto (Remote -> Local Stealth)`: Uses your configured remote Obscura endpoint first and falls back to on-device stealth rendering if remote is unconfigured or unreachable.
-    - `On-Device Stealth V8`: Renders pages locally in an ephemeral, isolated WebView that clears cookies/cache, applies stealth fingerprint masking, blocks known tracker/ad hosts, checks redirects, and converts the live DOM to clean Markdown.
-    - `Remote Obscura CDP`: Connects directly over WebSocket or HTTP to Obscura Cloud (`wss://api.obscura.sh/cdp`) or a self-hosted Obscura instance (`ws://10.0.2.2:9222`, etc.).
-  - **Remote URL & Token:** Optionally enter your remote CDP/HTTP URL and Obscura API token (stored encrypted in Android Keystore).
-  - **Privacy Toggles:** Enable or disable **Stealth Fingerprint Masking** and **Block Trackers & Ads**.
-  - **Live Verification:** Enter any URL in **Verify Obscura Fetch URL** and tap **Test Fetch** to preview extracted Markdown before using it in an agent run.
-
-### 10. Model Context Protocol (MCP) Servers
-Connect external MCP tool and resource servers directly into Agent Studio's live tool registry.
-
-- **Add and Sync a Server (`Settings > MCP Servers > Manage`):**
-  - Tap **Add MCP** or pick a quick preset (**Obscura MCP**, **Remote MCP (HTTPS)**, or **Local Dev MCP** at `http://10.0.2.2:8080/mcp`).
-  - Enter the server **Name**, **URL**, **Transport** (`Auto`, `Streamable HTTP`, or `HTTP + SSE`), optional **Auth Header Name** (default `Authorization`), and **Bearer / API Token** (stored encrypted in Keystore).
-  - Save the server to run `initialize` and discover tools (`tools/list`) and resources (`resources/list`).
-- **Use MCP Tools in Agent Runs:**
-  - Enabled server tools are automatically registered as `mcp__<server>__<tool>` with their full JSON Schema parameters preserved.
-  - When at least one MCP server is enabled, the `mcp_read_resource` tool is also registered so agents can list and read exposed MCP resources by URI.
-  - Toggle any server on/off, trigger **Sync**, or delete it at any time without restarting the app.
-
-### 11. Files, Shell Sandbox, JS Runner, HTML5 Preview, and OCR
-Open **Drawer > Files & Shell Sandbox** (or **Settings > Files & Shell Sandbox**):
-
-- **Workspace File Manager:** Filter and search workspace, report, HTML app, download, and GitHub-pulled files; preview contents; export via Android Storage Access Framework; share; or delete files.
-- **JavaScript Sandbox:** Run standalone JavaScript expressions/scripts directly on-device and inspect console/return output.
-- **Shell Sandbox:** Execute shell commands scoped strictly inside the app's `Agent Studio` workspace directory (with guardrails blocking external system/sdcard paths and dynamic code loading).
-- **HTML5 Micro-App Preview:** Any interactive HTML/CSS/JS app created by `generate_html_app` (or saved as `.html`) can be previewed directly inside the app's sandboxed WebView dialog.
-- **On-Device OCR:** Pick an image using Android's zero-permission Photo Picker to extract text locally with ML Kit Text Recognition (`ocr_extract`).
-
-### 12. Glass UI Appearance and Navigation
-- **Navigation Drawer & Adaptive Layout:** Swipe from the left or tap the drawer button to jump between top-level panels (**Chats**, **Workspace**, **GitHub**, **Settings**) and utility screens (**Local Context**, **Skills Library**, **Files & Shell Sandbox**, **Activity & Execution Logs**, **AI Providers & Web Auth**). Screens wider than `700dp` automatically switch to a side `NavigationRail`.
-- **Theme Palettes (`Settings > Glass UI & Appearance`):** Choose between **Follow System**, **Light**, **Dark**, and **Pure Black** (OLED).
-- **Liquid Glass Material (Square engine):** Floating glass tab bar, cards, composer, and dialogs use a vendored Square Liquid Glass engine with real backdrop sampling, refraction, specular rim lighting, and a frosted-film fallback on older devices.
-- **Glass Controls:** Toggle **Ambient Glass Blur** and adjust the **Surface Translucency** slider (`10%` to `90%`). The backdrop renders two slowly drifting lilac/cyan colour fields for the glass to refract.
-
-### 13. Activity Logs and Token Usage Accounting
-- **Activity Screen (`Drawer > Activity & Execution Logs`):** Inspect active task plans, step statuses, tool timelines, and execution logs across runs.
-- **Token Usage (`Providers & Endpoints` or `Settings > Token Usage`):** Track API-reported and estimated input, thinking/reasoning, and output tokens broken down per provider and per model.
+### 4. Start and command
+Tap **Start agent**. The floating console appears over whatever app is on screen. Tap **Type a command…**, enter the task and tap **Send**. With auto-collapse on, the console folds into a slim top bar while the agent works; tap it to see the latest thought and action log.
 
 ---
 
-## Architecture and Internals
+## How to use each feature
 
-### Integrated Tools (34 Built-In + Dynamic MCP Tools)
+### 1. Agent tab
+- **Start / Stop.** Starts or stops the foreground overlay service. If a provider, screen access, overlay access or notification permission is missing, the button walks you to the missing step instead of failing silently.
+- **Setup checklist.** Live status for Screen access, Display over other apps and the active Model provider.
+- **Memory.** Shows whether loop detection and routine recall are on and which embedding model they use, with a shortcut to add one.
+- **Saved routines.** Each successful run with an embedding model configured is stored on-device (newest 24). Rows show the command, step count and use count. **Delete** removes a routine after a confirm tap.
 
-| Category | Available Tools |
+### 2. Models tab
+- **Providers list.** Each row shows the display name, model ID, palette label with host, and the embedding model when set. **Use** switches the active provider, **Edit** opens the editor, **Delete** asks for confirmation.
+- **Palette preview.** While typing a model ID the editor shows which floating-console palette that model resolves to, with swatch bars.
+- **Validation.** Remote endpoints must be HTTPS, a model ID is required, and non-local endpoints need a key. Embedding settings are validated with the same rules but are never required.
+
+### 3. Overlay tab
+- **Live preview** of the floating console with your current settings, including the model palette and Gooey Plus mark.
+- **Size & shape.** Width, corner radius, opacity.
+- **Behaviour.** Auto-collapse while working, start at bottom, reset stored position.
+- **Palette.** **Match active model** on by default; turn it off to pick a manual accent colour. Every change applies to the running overlay immediately.
+
+### 4. Prompt tab
+- Read-only view of `AgentPrompt.SYSTEM`, the exact system message for every run, with a copy button.
+- Loop explanation and privacy limits: password fields skipped, no raw pixels, routines stored locally.
+
+### 5. Floating console
+- **Header.** Drag with the grip to move anywhere; the position is remembered. Tap to expand or collapse. `×` stops the service.
+- **Model tint.** The console gradient, status label, Send button and Gooey Plus mark follow the active model's palette and restyle live when you switch providers.
+- **Toasts.** A short confirmation appears when the console opens and when it closes, alongside the persistent notification.
+- **Stopping.** `×` on the console, **Stop agent** in the notification, or **Stop agent** in the app. Sending a new command cancels the current run and starts fresh.
+
+### 6. Loop detection
+With an embedding model on, each screen's labels are embedded and compared with the previous screen using cosine similarity:
+
+- Similarity **≥ 0.975** counts as an unchanged screen. The next user message gets a *Note from the engine* telling the model its last actions had little effect and to try a different control, scroll or press Back.
+- Three unchanged screens in a row stop the run with a clear "stuck" message instead of burning the remaining steps.
+- Any change resets the streak. Embedding calls time out after 8 seconds; a failure is ignored and the run continues.
+
+### 7. Routine recall
+- When a run finishes with `done: true` and at least one action, the command, its action trace and the command embedding are saved as a routine.
+- A routine whose command is within **≥ 0.90** similarity is refreshed instead of duplicated.
+- On a new command, the closest routine at **≥ 0.72** similarity is added to the first user message as a strategy hint, with a warning that the node IDs in it are stale. The planner still reads the current snapshot before acting.
+
+### 8. Model palettes
+| Model family | Palette |
 | :--- | :--- |
-| **Shell and System** | `run_shell`, `zip_archive`, `ip_lookup`, `http_curl` |
-| **Web and Obscura Research** | `web_search`, `fetch_webpage`, `obscura_scrape`, `generate_report` |
-| **File System and OCR** | `read_document`, `analyze_pdf`, `ocr_extract`, `create_file`, `list_workspace_files` |
-| **Code and Preview** | `run_javascript`, `generate_html_app` |
-| **GitHub** | `github_list_repos`, `github_list_files`, `github_read_file`, `github_pull_repo`, `github_push_commit`, `github_create_branch`, `github_create_pull_request`, `github_repo_activity` |
-| **Android OS** | `open_url`, `open_app`, `share_content`, `clipboard_access`, `create_notification`, `accessibility_interact` |
-| **Productivity and Memory** | `manage_task_list`, `save_memory` |
-| **Agent Workflow** | `todowrite`, `todoread`, `task` (subagent delegation) |
-| **MCP (Dynamic)** | `mcp_read_resource`, plus `mcp__<server>__<tool>` for all synced MCP servers |
+| OpenAI / ChatGPT | Silver-white with charcoal ink |
+| Anthropic Claude | Orange |
+| Google Gemini | Rainbow gradient |
+| DeepSeek | Blue |
+| xAI Grok, Llama, Mistral, Qwen, Gemma, Phi, GLM, Kimi, Cohere | Distinct family colours |
+| Local or unrecognised | Teal-green fallback |
 
-*Note: Tool availability depends on Raw Chat vs. Agent Tools mode, active Agent profile allowlists, granted Android permissions, and whether your chosen model supports tool/function calling.*
+The app chrome stays black and white. Model colours appear only in the floating console and its Overlay tab preview.
 
-### Agent Execution Loop
-1. **Stage Context & Skills:** Injects only user-approved Local Context excerpts, matched/armed `SKILL.md` instructions, workspace `AGENTS.md` project instructions, attached GitHub files, and optional Context Mate links.
-2. **Mode & Plan:** Applies Build or Plan tool policy. In Build mode the model tracks multi-step work with a live todo checklist and can delegate to subagents through `task`.
-3. **Act:** Invokes built-in Android tools or connected MCP server tools and captures structured results.
-4. **Compact:** Summarizes older turns automatically when the transcript nears the context budget, preserving goals, decisions and tool findings.
-5. **Evaluate & Recover:** Inspects tool output, handles errors with configurable retries, and updates execution logs.
-6. **Checkpoint or Finish:** Pauses for human approval when required by policy, runs uncapped until the model delivers its final response or the user stops it, and enforces an optional step limit only if one is configured.
+---
 
-### Storage and Memory Layers
+## How it works
 
-| Layer | Scope and Persistence |
+```
+Agent tab (permissions + active provider)
+        │
+        ▼
+Floating console ──► AgentEngine
+                        │
+        ┌───────────────┼────────────────────────────┐
+        ▼               ▼                            ▼
+ embed command    chat endpoint               embed screen labels
+ (recall routine)  prompt + snapshot           (loop detection)
+        │               │                            │
+        │               ▼                            │
+        │        JSON plan (≤ 8 actions)             │
+        │               │                            │
+        │               ▼                            │
+        │     Accessibility service  ── tap / type / scroll / global actions
+        │               │
+        │               ▼
+        │        fresh snapshot ──► next step … until done or 12 steps
+        │               │
+        └──────► on done: save routine (command + trace + vector)
+```
+
+- **Engine.** `agent/AgentEngine.kt` keeps a bounded conversation: the system prompt, the original task and the latest snapshot pairs (trimmed to 10 messages). An invalid reply is retried once with a correction message; a second failure ends the run with a readable error.
+- **Parser.** `agent/AgentPlan.kt` finds the first complete JSON object by tracking brace depth and string state, so prose and code fences around the JSON do not break a run.
+- **Snapshot.** `agent/ScreenSnapshot.kt` walks the accessibility tree breadth-first and renders numbered nodes such as `[12] EditText "Search" hint="Search" id=search edit click bounds=[40,180][980,260]`, capped at 140 nodes.
+- **Network.** `net/OpenAiClient.kt` is a small OkHttp client for `/chat/completions` and `/embeddings` with no streaming. Remote hosts must be HTTPS.
+- **Storage.** SharedPreferences hold providers (keys encrypted individually with Android Keystore AES-GCM), overlay settings and routines. There is no database.
+
+### Project layout
+
+| Path | Role |
 | :--- | :--- |
-| **Local Context (`/local_context/`)** | User-owned Markdown files indexed with SQLite FTS5/4 for selective excerpt staging. |
-| **Skills (`/skills/`)** | Local `SKILL.md` modules with YAML-style frontmatter triggers and instructions. |
-| **Short-Term Memory** | Active conversation thread messages and immediate tool outputs in Room. |
-| **Task Memory** | Multi-step plans, subtasks, and execution logs stored in Room. |
-| **Context Mate & Long-Term Memory** | Opt-in cross-chat linking for the active model ID plus Room-persisted long-term facts. |
+| `app/src/main/java/com/smashsus/agentstudio/MainActivity.kt` | Single-activity Compose entry point, edge-to-edge light bars |
+| `.../ui/HomeScreen.kt` | App shell: tab state with animated transitions, flat white dock |
+| `.../ui/AgentTab.kt` | Start/Stop, permission launchers, setup checklist, memory status, saved routines |
+| `.../ui/ModelsTab.kt` | Provider list, add/edit form with optional embedding settings, validation |
+| `.../ui/OverlayTab.kt` | Live overlay preview and customisation controls |
+| `.../ui/PromptTab.kt` | System prompt inspector, loop notes and privacy bullets |
+| `.../ui/Glass.kt`, `AgentTheme.kt` | Monochrome components, sliders, fields, dock glyphs, theme |
+| `.../ui/GooeyPlus.kt` | Compose Gooey Plus mark used in the overlay preview |
+| `.../data/ModelPalette.kt` | Model-family → colour palette mapping and white-safe accents |
+| `.../overlay/AgentOverlayService.kt` | Foreground service, window flags, drag/resize, live settings, toasts |
+| `.../overlay/OverlayPanel.kt` | Programmatic floating console: collapsed bar, console, typing mode, model tint |
+| `.../overlay/GooeyPlusView.kt` | Animated Gooey Plus mark drawn in the console header |
+| `.../overlay/OverlayRuntime.kt` | Shared running state, live overlay settings and palette flows |
+| `.../agent/AgentEngine.kt` | Snapshot → model → parse → act → snapshot loop with optional embedding recall and loop checks |
+| `.../agent/LoopDetector.kt` | Turns per-step screen similarity into loop nudges and a stuck stop |
+| `.../agent/AgentPrompt.kt` | System prompt, action reference, user-message builders, history trimming |
+| `.../agent/AgentPlan.kt` | JSON plan parser and action types |
+| `.../agent/ScreenSnapshot.kt` | Accessibility tree to compact model text and embedding text |
+| `.../accessibility/AgentAccessibilityService.kt` | Screen capture, gesture dispatch and node actions |
+| `.../net/OpenAiClient.kt` | OpenAI-compatible `/chat/completions` and `/embeddings` client |
+| `.../data/Provider.kt`, `AgentStore.kt` | Multi-provider storage with optional embedding settings, validation rules, codec, routine storage, legacy migration |
+| `.../data/Routines.kt` | Routine model, cosine similarity, recall hints, routine memory, storage codec |
+| `.../data/OverlaySettings.kt`, `OverlaySettingsStore.kt` | Overlay customisation model and persistence |
+| `.../data/SecretVault.kt` | Android Keystore AES-GCM encryption for API keys |
+| `app/src/test/...` | 64 pure-JVM unit tests across 9 classes |
+
+### Tests
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
+| Suite | Tests | Covers |
+| :--- | :---: | :--- |
+| `AgentPlanParserTest` | 8 | JSON extraction, action parsing, limits, errors |
+| `AgentPromptTest` | 8 | Prompt contract, action coverage, routine hint and loop note placement |
+| `LoopDetectorTest` | 3 | Streak counting, reset on change, messages |
+| `ModelPaletteTest` | 8 | Family mapping, white-background accents and fills |
+| `OverlaySettingsTest` | 4 | Clamping, sanitising, flow defaults |
+| `ProviderCodecTest` | 7 | Encryption round trips, embedding fields, legacy payloads |
+| `RoutinesTest` | 11 | Cosine similarity, recall thresholds, routine memory, codec, provider rules |
+| `EmbeddingClientTest` | 7 | `/embeddings` URL resolution, config rules, response parsing |
+| `OpenAiClientTest` | 8 | Chat URL resolution, local HTTP rules, chat response parsing |
 
 ---
 
-## Tech Stack
+## Build and release
 
-| Layer | Technology |
+Requirements: JDK 21, Android SDK platform 36 and Gradle 9.3.1 (or use `./gradlew`).
+
+```bash
+# Unit tests
+./gradlew :app:testDebugUnitTest
+
+# Debug APK -> app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:assembleDebug
+
+# Release APK -> app/build/outputs/apk/release/app-release.apk
+./gradlew :app:assembleRelease
+```
+
+**Signing.** `debug.keystore` is committed so every debug and release build from CI shares one stable signature and updates install over the top. To sign with your own upload key instead, set repository secrets or environment variables `KEYSTORE_PATH`, `STORE_PASSWORD` and `KEY_PASSWORD`; the release signing config picks them up and falls back to the shared keystore when they are absent.
+
+**Releasing.** The GitHub Actions workflow `.github/workflows/build-apk.yml` runs tests, builds both APKs and uploads them as artifacts on every push to `main`. Pushing a tag matching `v*` runs the same build and then publishes a GitHub Release with `Agent-Studio-v<version>.apk`, `Agent-Studio-v<version>-debug.apk` and `SHA256SUMS.txt`:
+
+```bash
+git tag v1.6.0
+git push origin v1.6.0
+```
+
+---
+
+## Privacy and safety
+
+- Screen snapshots and commands are sent to the active chat provider you configure. The endpoint's own data handling terms apply.
+- With an embedding model configured, the command text and the visible screen labels are also sent to the embedding endpoint. Saved routines (command, action trace and embedding vector) stay on the device and can be deleted from the Agent tab.
+- API keys are encrypted at rest with an Android Keystore AES-GCM key and sent only to their configured endpoint. They are never placed in prompts.
+- The accessibility service skips nodes marked as password fields. It does not read notifications or capture raw pixels.
+- The model is instructed never to type passwords, OTP codes, card numbers or banking details, not to confirm purchases, transfers, legal agreements or account deletion unless you explicitly asked for that exact action, and never to claim success it did not see. These are prompt-level guardrails, not a hard technical lock: review what the agent does and stop it if it goes off track.
+- Overlay access and Accessibility access can be revoked at any time in Android Settings. This build is text-command screen control only; voice input, vision and background autonomy are not included.
+
+---
+
+## Version history
+
+| Version | Highlights |
 | :--- | :--- |
-| **Language** | Kotlin |
-| **UI and Design** | Jetpack Compose + Material 3 + Haze (Glass Blur) + Phosphor Icons |
-| **Networking** | OkHttp (REST, SSE, WebSockets/CDP) |
-| **Serialization** | `kotlinx.serialization` |
-| **Local Storage** | Room Database, DataStore Preferences, SQLite FTS5/4, File Storage |
-| **Background Execution** | WorkManager |
-| **Security** | Android Keystore (`AES-GCM`) |
-| **Web, OCR, and Automation** | Ephemeral WebView (Obscura Local Stealth & Web Bridge), ML Kit Text Recognition, Android Accessibility Service |
+| **1.5.0** | Optional embedding model per provider (`nomic-embed-text`), loop detection, routine recall, saved routines list, memory section in Agent tab, release pipeline with signed release APK and SHA256SUMS |
+| 1.4.0 | Black-and-white app theme, Gooey Plus only on the floating console, rewritten system prompt with worked examples, new launcher icon, tab transitions and press feedback |
+| 1.3.0 | White background, no cards, flat hairline layout, reveal-only Gooey Plus for a smooth launch |
+| 1.2.0 | Model-tinted floating console, Gooey Plus mark, overlay "Match active model", open/close toasts |
+| 1.1.0 | Multi-provider store, editable floating overlay, prompt inspector, Square-inspired UI (previous workspace app) |
+| 1.0.0 | Initial Agent Studio workspace release (previous app) |
 
 ---
 
-## Security, Privacy, and Permissions
+## Credits
 
-Safety controls are built into the runtime:
-
-- **Encrypted Credentials:** Provider API keys, GitHub tokens, Obscura tokens, and MCP server tokens are encrypted at rest with **Android Keystore (`AES-GCM`)** and are never exposed in model prompts or tool output.
-- **Sandboxed Shell & Files:** `run_shell` runs under the app's unprivileged Android UID inside its scoped workspace directory, blocking external `/sdcard` or `/system` traversal and dynamic code loading.
-- **Opt-In Accessibility:** UI automation requires explicit user activation in Android Accessibility Settings and excludes password-masked fields.
-- **Transport Guardrails:** External API, Obscura, and MCP connections require HTTPS/WSS, permitting plaintext `http://` or `ws://` only for explicit local/LAN development hosts (`localhost`, `127.0.0.1`, `10.0.2.2`, `host.docker.internal`, `192.168.*`, private `10.*` and `172.16.*`–`172.31.*`, `.local`). Android cannot represent the whole LAN range in its XML policy, so the app transport permits cleartext and these endpoint validators enforce the host allowlist.
-- **Least-Privilege Media & Storage:** Document and skill import/export uses Android's Storage Access Framework, and OCR image selection uses the zero-permission Android Photo Picker.
-
-> **Best Practice:** Autonomous agents can modify workspace files, call external MCP tools, and push GitHub changes when enabled. Start with **Balanced** or **Strict** autonomy and review staged context when testing new models or MCP servers.
-
----
+- Agent direction inspired by [BUADive](https://github.com/AliSharjeell/BUADive).
+- Interface lineage inspired by [Square](https://github.com/Lelonio/Square): dock navigation and tactile sliders. No Square code is used.
 
 <div align="center">
 
-**Agent Studio** | *Give your model tools.*
+**Agent Studio** — your phone, on your word.
 
-[Latest APK](https://github.com/smashsus/agent-studio/releases/latest) · [All Releases](https://github.com/smashsus/agent-studio/releases) · [Report an Issue](https://github.com/smashsus/agent-studio/issues)
+[![Download APK](https://img.shields.io/badge/Download_for_Android-Latest_APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/smashsus/agent-studio/releases/latest)
 
 </div>

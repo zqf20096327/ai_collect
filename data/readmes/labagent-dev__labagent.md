@@ -18,7 +18,7 @@ labagent finds the GPUs you can launch right now across clouds, rents the cheape
 - One CLI for RunPod, Lambda, Nebius, Shadeform, JarvisLabs, AWS, Azure and Google Cloud
 - Live GPU availability and prices from every cloud you have a key for, cheapest first
 - One SSH key for every cloud
-- Auto-delete timer (`--ttl`) on Shadeform, AWS and Google Cloud, so a forgotten GPU doesn't run all weekend. On RunPod, Lambda, Nebius and Azure it sets a planned end and you run `labagent instance delete`
+- Auto-delete timer (`--ttl`) on Shadeform, AWS and Google Cloud, so a forgotten GPU doesn't run all weekend. On RunPod, Lambda, Nebius and Azure it sets a planned end and you run `labagent delete`
 - Split one H100 into up to 7 isolated GPUs with MIG
 - JSON output and an MCP server, so an AI agent can launch a GPU sandbox and delete it when the job is done
 
@@ -43,18 +43,30 @@ pip install labagent
 ```
 ## Use
 ```bash
-labagent offer list --gpu H100                                     # what you can rent right now, every cloud with an API key, cheapest first
-labagent ssh-key add --cloud all --name labagent                   # one-time: one SSH key for every cloud
-labagent instance create demo --cloud shadeform --gpu H100 --ttl 2h   # a GPU VM and its ssh command, nothing installed
-labagent instance create lab --cloud shadeform --gpu H100 --app jupyter --notebooks 7 --ttl 2h   # or 7 JupyterLabs, one per MIG slice
-labagent instance list                                             # what you created from this machine
-labagent instance show demo                                        # its address, ssh command, price and planned end
-labagent instance delete demo                                      # stops the billing
-labagent instance delete --expired --apply                         # every instance past its --ttl, on any cloud (without --apply: only lists them)
-labagent instance delete --all --cloud lambda --apply              # or all of them; --cohort NAME narrows it too
+labagent offers               # GPUs you can rent now, with prices, cheapest first
+labagent offers RTX4090       # one kind of GPU
+labagent create gpu.yaml      # rent the machine in the file. Add --dry-run to see the steps first
+labagent list                 # what you rented: ssh command, price, end time
+labagent audit                # check the machine: driver, GPU errors, Docker, security. Read only
+labagent audit demo --profile smoke      # a load test: smoke, burn, llm, or your own YAML file. Asks first
+labagent delete demo          # stops the billing
 ```
 
-Every command belongs to the resource it acts on: `instance`, `offer`, `cloud`, `ssh-key`. Add `--json` for machine-readable output, `--dry-run` to see the steps without renting anything.
+`gpu.yaml`:
+```yaml
+name: demo
+params:
+  cloud: shadeform
+  instance_type: RTX4090
+  location: any
+  hours: 2
+  max_price: 1
+```
+
+You don't have to learn the settings: give [this prompt](docs/claude-prompt.md) to Claude and it writes the file.
+Without a file: `labagent create demo --cloud shadeform --gpu RTX4090 --ttl 2h`.
+
+Add `--json` for machine-readable output. The older commands (`labagent instance create`, `offer list`, `host bench` ...) keep working.
 
 | Kind | What you get | Clouds |
 |---|---|---|
@@ -86,8 +98,8 @@ It runs on one machine next to labagent, in Docker: `cd console && cp labagent.e
 Put the instance in one YAML file ([examples](examples/), [format](docs/launch-files.md)), create it before the session and delete it after, so you pay only for the hours used:
 
 ```bash
-labagent instance create -f workshop.yaml    # app: jupyter in the file: one JupyterLab per GPU slice
-labagent instance delete <name>              # the name: in workshop.yaml; removes everything create made
+labagent create workshop.yaml    # app: jupyter in the file: one JupyterLab per GPU slice
+labagent delete <name>              # the name: in workshop.yaml; removes everything create made
 ```
 
 Apache-2.0. [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md). Use it from an AI client: [MCP server](docs/mcp.md). Maintained by [BeCloudReady](https://becloudready.com/).

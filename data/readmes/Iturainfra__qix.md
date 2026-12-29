@@ -21,7 +21,7 @@ GPU generation, from FlashInfer, FlashMLA, CUTLASS, DeepGEMM and its own CUDA an
 pass. A model starts with no hand-set flags, and existing clients connect over an OpenAI-compatible
 HTTP API.
 
-[Benchmarks](#benchmarks) · [Install](#install) · [Quickstart](#quickstart) · [Models and GPUs](#models-and-gpus) · [How it works](#how-it-works) · [Documentation](#documentation) · [Contributing](#contributing)
+[Benchmarks](#benchmarks) · [Install](#install) · [Quickstart](#quickstart) · [On a Mac](#on-a-mac) · [Models and GPUs](#models-and-gpus) · [How it works](#how-it-works) · [Documentation](#documentation) · [Contributing](#contributing)
 
 > **Status.** Early open-source release, licensed under the [Apache License 2.0](https://github.com/Iturainfra/qix/blob/main/LICENSE). Each serving rule names
 > the measurement behind it, or says `UNMEASURED`.
@@ -88,8 +88,8 @@ More runs, and the two scripts to measure your own server: [benchmarks/](https:/
 
 Pick a way to run qix and open it. Each block can be copied and run as it is. Each one serves
 `Qwen/Qwen2.5-7B-Instruct` on port 8000; swap in any [supported model](#models-and-gpus). The **Needs** line lists what
-the machine must have before you start. Every channel needs Linux on x86_64 and an NVIDIA GPU from Ampere (A100, A10)
-onward. When the server is up, test it with the request in the [Quickstart](#quickstart).
+the machine must have before you start. Every channel here needs Linux on x86_64 and an NVIDIA GPU from Ampere (A100, A10)
+onward. For a Mac with Apple silicon, see [On a Mac](#on-a-mac). When the server is up, test it with the request in the [Quickstart](#quickstart).
 
 <details>
 <summary><b>Docker</b>: one command, everything in the image</summary>
@@ -321,6 +321,43 @@ To plan for a node you do not have, add `--assume-node <family>x<count>`, for ex
 ([docs/user/trusted-network.md](https://github.com/Iturainfra/qix/blob/main/docs/user/trusted-network.md)). The quickstart with the start-up log explained is
 [docs/user/quickstart.md](https://github.com/Iturainfra/qix/blob/main/docs/user/quickstart.md).
 
+## On a Mac
+
+qix also runs on a Mac with Apple silicon, on the Mac's own GPU. The scheduler, the KV cache manager, the HTTP server and the chat
+templates are the same C++ code as on Linux. Only the part that runs the model differs: Metal on a Mac, CUDA on Linux. The Mac engine
+needs no Python and no MLX runtime. Your coding tools reach it over the same OpenAI-compatible API.
+
+<img align="right" alt="The qix menu bar window. State: Ready. Model: Qwen2.5-Coder-7B-Instruct, 4-bit. Below it the generation speed, active and queued requests, and a memory bar: model 4.0 GB, cache 1.8 GB, free 31.7 GB. Buttons: Copy API address, Quit." src="https://raw.githubusercontent.com/Iturainfra/qix/main/docs/user/images/mac-menu.png" width="260">
+
+- **One command line, `qix-cli`.** It lists models, downloads the one you choose and starts it.
+- **A menu bar app.** It shows the engine's state, speed and memory.
+- **One engine for both.** They share one background service, so a model is loaded once and has one address and one key.
+- **You choose every download.** qix never fetches a model by itself. The list shows each model's size and whether it fits your Mac.
+
+**Needs:** a Mac with Apple silicon, Xcode's command line tools, CMake 3.24 or later, and Rust. qix has run on macOS 27 only.
+**There is no ready-made Mac download yet**, so you build it:
+
+```bash
+git clone https://github.com/Iturainfra/qix.git && cd qix
+cmake -S . -B build-mac -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+  -DTND_DISABLE_CUDA=ON -DTND_ENABLE_METAL=ON -DTND_HTTP_TLS=OFF -DTND_BUILD_TESTS=OFF
+cmake --build build-mac --target qix-engine -j "$(sysctl -n hw.ncpu)"
+cargo build --release --manifest-path desktop/Cargo.toml
+export QIX_ENGINE="$PWD/build-mac/csrc/engine/qix-engine" PATH="$PWD/desktop/target/release:$PATH"
+```
+
+Then choose a model and start it:
+
+```bash
+qix-cli models                    # what is on this Mac, and what you can download
+qix-cli pull qwen2.5-coder-7b     # 4.3 GB
+qix-cli start qwen2.5-coder-7b    # runs in the background until `qix-cli stop`
+eval "$(qix-cli env)"             # sets OPENAI_BASE_URL and OPENAI_API_KEY in this shell
+```
+
+`qix-desktop` opens the menu bar app. The engine runs Qwen2.5-Coder, Qwen3, Qwen3.8 and gpt-oss models in MLX's 4-bit formats. All commands,
+settings and limits: [docs/user/mac.md](https://github.com/Iturainfra/qix/blob/main/docs/user/mac.md).
+
 ## Models and GPUs
 
 | Family | Example checkpoints | Formats |
@@ -362,6 +399,7 @@ flowchart LR
 | :--- | :--- |
 | [installation](https://github.com/Iturainfra/qix/blob/main/docs/user/installation.md) · [build-from-source](https://github.com/Iturainfra/qix/blob/main/docs/user/build-from-source.md) | What a machine needs; the CMake build |
 | [quickstart](https://github.com/Iturainfra/qix/blob/main/docs/user/quickstart.md) | One GPU, one request, the start-up log |
+| [mac](https://github.com/Iturainfra/qix/blob/main/docs/user/mac.md) | A Mac with Apple silicon: models, the `qix-cli` command, adding a model family |
 | [cloud-recipes](https://github.com/Iturainfra/qix/blob/main/docs/user/cloud-recipes.md) | qix on SkyPilot, RunPod, Vast.ai, Modal or Hugging Face Inference Endpoints |
 | [openai-server](https://github.com/Iturainfra/qix/blob/main/docs/user/openai-server.md) | Routes, request fields, streaming |
 | [configuration](https://github.com/Iturainfra/qix/blob/main/docs/user/configuration.md) · [supported-models](https://github.com/Iturainfra/qix/blob/main/docs/user/supported-models.md) | Derived values and flags; architectures and GPUs |

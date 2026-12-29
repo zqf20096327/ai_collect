@@ -54,6 +54,17 @@ nothing is sent to TypeSafe; with it, prompts also go to `api.typesafe.ai`.
 Routes, thresholds and the off switch:
 [`docs/standalone-ui.md`](docs/standalone-ui.md#jev-intent-routing-experimental-opt-in).
 
+## New: batches, cut-outs, shapes and photo edits
+
+Work through a whole folder, decide what a cut-out keeps, correct the light of a photo,
+and add shapes, brush strokes or bent text. Edits inside a document are one undo step per call.
+
+<img src="./images/feature-gallery.jpg" alt="Twelve examples: a folder of product images and their transparent PNGs; a logo cut-out with the white inside kept; a cut-out edge before and after cleaning up a pale line; a mug cut out with its shadow kept; a dark photo of a mug before and after light and color correction; a rubber duck with a bigger eye, longer beak and raised tail; gray boxes and an arrow, then the same shapes in color with round corners; a text line bent into an arc; a cactus with a hand-drawn face; a bottle with a reflection below it; a poster where 2026 became 2027; layer listing of a 1001-layer file, 19.0 s before and 0.45 s now" width="100%" />
+
+Long scripts can run in the background while you check their progress.
+
+<sub>Laid out from real tool results on macOS. The product images are 3D renders made for this page.</sub>
+
 ## What can it do?
 
 - ✂️ **Remove backgrounds** — subject isolated with a clean, editable mask
@@ -61,10 +72,13 @@ Routes, thresholds and the off switch:
 - 🌐 **Export for web & social** — sRGB, sharpened, correctly sized for Instagram, X, and more
 - 🎞️ **Make carousels** — split one wide design into seamless, numbered slides
 - 💧 **Watermark in bulk** — a whole folder of photos in one go, originals untouched
+- 🗂️ **Work in batches** — cut out, resize and export a folder of images, save layers as PNGs, rename many layers at once
+- ☀️ **Correct photos** — light, white balance, haze and noise, camera RAW folders included
+- 🔷 **Draw and shape** — editable buttons, arrows and lines, brush strokes, liquify-style reshaping
 - 🎨 **Color grade & more** — film looks, sky replacement, generative fill (Adobe account required)
 - ⏪ **Stay safe** — every multi-step "recipe" is a single undo step in Photoshop
 
-Under the hood: 128 tools (111 atomic + 17 one-step recipes) — full list in
+Under the hood: 143 tools (126 atomic + 17 one-step recipes) — full list in
 [`docs/available-tools.md`](docs/available-tools.md).
 
 ## Try saying
@@ -166,7 +180,7 @@ next. Common fixes: [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 ## Documentation
 
-- [Available tools](docs/available-tools.md) — all 128 tools with parameters
+- [Available tools](docs/available-tools.md) — all 143 tools with parameters
 - [Standalone UI](docs/standalone-ui.md) — providers, auth modes, Action Plan, security
 - [Prompt layer](docs/prompt-layer.md) — prompt templates and recipes
 - [Architecture](docs/architecture.md) — how the bridge works under the hood

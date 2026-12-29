@@ -23,6 +23,7 @@
   </p>
 </div>
 
+<h1 align="center">RokBot</h1>
 <h3 align="center">A private, always-on AI team on your own server — with real computers, flagship polish, and six true native apps.</h3>
 
 **RokBot** isn't another thin chat wrapper. It's a cleanroom, self-hosted **multi-bot AI operating system** built from the ground up. Give every bot its own persona, persistent Markdown memory, dedicated model route (**API keys + OAuth hot-reload + up to 12 fallbacks**), and an optional sandboxed Linux computer — then collaborate across **Web, macOS, Windows, Linux, native iOS (SwiftUI), and native Android (Jetpack Compose)** with **Grok Bot–caliber polish**, realtime voice, live screen takeover, and zero vendor lock-in.
@@ -30,7 +31,7 @@
 > **3 Ways to Try Right Now**
 > - 🌐 **Live Interactive Demo**: Zero-install preview at [rokbot.cosfoc.com](https://rokbot.cosfoc.com)
 > - ⚡ **Zero-Clone Full-Screen TUI**: `npx rokbot` (zero deps — setup, models, bots, box modes & Tailcat)
-> - 🐳 **One-Command Docker Compose**: `cd box && docker compose up -d --build` (Host + Linux sandbox)
+> - 🐳 **One-Command Docker Compose**: `cd box && docker compose pull && docker compose up -d` (prebuilt GHCR images; use `docker compose up -d --build` to build from source)
 
 ---
 
@@ -39,25 +40,36 @@
 <div align="center">
   <table>
     <tr>
-      <th align="center">RokBot 2.0 Launch Film</th>
-      <th align="center">RokBot 1.0 Intro Film</th>
+      <th align="center" colspan="2">RokBot 0.3 Launch Film (Latest)</th>
     </tr>
     <tr>
-      <td align="center">
-        <a href="https://rokbot.cosfoc.com/media/rokbot-intro.mp4?v=2.0-r3">
-          <img src="docs/assets/intro-poster.png" alt="Watch the RokBot 2.0 Launch Film (1080p, 1:24)" width="100%" />
+      <td align="center" colspan="2">
+        <a href="https://rokbot.cosfoc.com/media/rokbot-intro.mp4?v=0.3.0">
+          <img src="docs/assets/intro-poster.png" alt="Watch the RokBot 0.3 Launch Film (1080p, 1:40)" width="88%" />
         </a><br />
-        <a href="https://rokbot.cosfoc.com/media/rokbot-intro.mp4?v=2.0-r3">English (1:24)</a> · <a href="https://rokbot.cosfoc.com/media/rokbot-intro-zh.mp4?v=2.0-r3">中文版 (1:22)</a>
+        <a href="https://rokbot.cosfoc.com/media/rokbot-intro.mp4?v=0.3.0">English (1:40)</a> · <a href="https://rokbot.cosfoc.com/media/rokbot-intro-zh.mp4?v=0.3.0">中文版 (1:38)</a>
       </td>
-      <td align="center">
+    </tr>
+    <tr>
+      <th align="center">RokBot 0.2 Film (Archive)</th>
+      <th align="center">RokBot 0.1 Intro Film (Archive)</th>
+    </tr>
+    <tr>
+      <td align="center" width="50%">
+        <a href="https://rokbot.cosfoc.com/media/rokbot-intro-v02.mp4?v=0.2.0">
+          <img src="docs/assets/intro-poster-v02.png" alt="Watch the RokBot 0.2 Film (1080p, 1:24)" width="100%" />
+        </a><br />
+        <a href="https://rokbot.cosfoc.com/media/rokbot-intro-v02.mp4?v=0.2.0">English (1:24)</a> · <a href="https://rokbot.cosfoc.com/media/rokbot-intro-v02-zh.mp4?v=0.2.0">中文版 (1:22)</a>
+      </td>
+      <td align="center" width="50%">
         <a href="https://rokbot.cosfoc.com/media/rokbot-intro-v1.mp4?v=1.0">
-          <img src="docs/assets/intro-poster-v1.png" alt="Watch the RokBot 1.0 Intro Film (1080p, 1:32)" width="100%" />
+          <img src="docs/assets/intro-poster-v1.png" alt="Watch the RokBot 0.1 Intro Film (1080p, 1:32)" width="100%" />
         </a><br />
         <a href="https://rokbot.cosfoc.com/media/rokbot-intro-v1.mp4?v=1.0">English (1:32)</a> · <a href="https://rokbot.cosfoc.com/media/rokbot-intro-v1-zh.mp4?v=1.0">中文版 (1:31)</a>
       </td>
     </tr>
   </table>
-  <p><strong>▶ Click either cover to play 1080p HD video</strong> — or <a href="https://rokbot.cosfoc.com/en/#video">watch both on the website</a></p>
+  <p><strong>▶ Click any cover to play 1080p HD video</strong> — or <a href="https://rokbot.cosfoc.com/en/#video">watch all three on the website</a></p>
 </div>
 
 | Desktop Workspace | Mobile App Experience |
@@ -87,15 +99,16 @@
 
 ## Why Builders Love RokBot
 
-- **🎯 Point & Chat & Floating Desktop Bot**: Transparent click-through floating Bot on your desktop (0-offset right-click search). Press `Option + Space` (custom shortcut, dedicated **Desktop Quick Access** settings menu, hold-key trigger) to pick any screen region — including RokBot's own windows — press `Tab` to switch Bots, and use voice input, voice calls, or interactive zoom lightbox inline.
-- **🎙️ Live Screen-Vision Voice & Floating CallBar**: Realtime VAD voice calls with live screen vision, a click-through top **CallBar** preserving multi-turn transcripts, in-call task cancellation, auto-redial, mic stall diagnostics, iOS hardware AEC & streaming dictation.
-- **🤖 Autonomous Multi-Bot Teams & Durable Memory**: Living organic avatars, group rooms with `@mention` delegation, human-readable Markdown memory (`profile.md` + `log/*.md`), proactive check-ins, and lossless context compaction.
-- **🖥️ Sandboxed Computers (`boxd`), Shared Browser & Native CUA v2**: Isolated Debian Linux desktops with LibreOffice, Chromium/Playwright stealth upgrades, up to **8 concurrent Fork desktops**, **noVNC** takeover, **Shared Browser** local-to-cloud login sync (no repeated remote CAPTCHAs), Instabox **30-min idle auto-suspend**, and `cua_batch` local automation with live stop card & transparent floating approvals.
-- **📄 Canvas Pin Annotations, VMPrint PDF & Detached Workbenches**: Pin, region, or text-selection **Canvas annotations** sent back as rich feedback cards; built-in **VMPrint** vector PDF (works in No-Box mode); optional **Oasis** L1 zero-screenshot browser; **Coding Workbench** (Codex / Claude Code) & **`agy-remote`** detached always-on-top floating windows.
-- **🔀 OAuth 2.1 Hot-Reload, 12 Fallbacks & Adaptive Routing**: Mix API keys and direct **OAuth 2.1 DCR** login (OpenAI, Claude, Gemini, GitHub Copilot, Qwen, custom endpoints) with in-chat auth cards, adaptive decision model routing, and realtime token & cost analytics.
-- **📅 7-Mode Visual Routines, FTS5 Search & Strict Multi-Tenant Privacy**: Visual routine scheduler across all 6 platforms (no raw Cron), `Cmd/Ctrl+L` partial-quote composer, cross-bot FTS5 message/media search, fuzzy Settings search, visual Webhook header/secret editor, unlimited chat file uploads (removed 25MB limit), and strict data-plane / control-plane multi-tenant isolation.
-- **📱 Six True Native Platforms & Delta OTA**: **Web**, **Electron Desktop**, **native SwiftUI iOS** (TestFlight public beta), and **native Jetpack Compose Android** share one typed protocol and design-token system — with **38 locales**, fast background reconnect, mobile video pinch-to-zoom, and Cloudflare R2 **`RBDELTA1` delta OTA** (including Linux AppImage/deb in-app auto-update).
-- **🧩 Hot-Plug Plugin Platform v2 & Tailcat P2P**: Third-party HTTPS registries, live reload, **built-in override with one-click revert**, cross-plugin Bot-wake triggers, built-in **Tailcat** encrypted QR-paired remote access, and the zero-dependency **`npx rokbot`** TUI.
+- **📞 Proactive Incoming Calls & Barge-In Voice**: Opt-in Bot-initiated voice calls across desktop and mobile. Barge-in ASR keeps your opening words intact, backed by isolated voice workers so heavy background tasks never stall calls — alongside the click-through live screen-vision **CallBar**, in-call task cancellation, auto-redial, iOS hardware AEC & streaming dictation.
+- **⚡ Dual-Brain Non-Blocking Chat & Task Capsule**: Frontdesk chat stays responsive while heavy tools execute in the background. ~200ms 4-way running-turn interjection (`continue`, `redirect`, `pause`, `answer`) routes follow-ups on the fly, paired with a flicker-free **Task Capsule** control popover.
+- **🎓 Teach by Demo & Watch-Along Screen Memory**: Record screen actions, voice narration, and pen drawing/annotations simultaneously to turn walkthroughs into saveable, runnable skill drafts. Watch-Along screen memory recalls pages and numbers you checked during a call.
+- **🧩 Smart Rotating Widgets & Lock-Screen Live Updates**: 4×2 and 2×2 rotating home-screen widgets on **iOS WidgetKit** and **Android Glance**, plus **iOS Dynamic Island** and **Android Live Updates** surfacing live task progress and one-tap approvals.
+- **💻 Unified Coding Workbench & MCP Bridge**: Steer coding sessions across Desktop and Mobile remote with live terminal streaming, diff review, and ACP support — plus a **Unified MCP Bridge** panel to configure tools once and share them across clients.
+- **🖱️ Background Non-Intrusive CUA & Per-Computer Permissions**: Uses `trycua cua-driver` (`axPress`) to click, fill, and submit forms in background windows without stealing your mouse pointer, backed by per-computer permissions, `cua_batch`, live stop cards, and transparent floating approvals.
+- **🧠 99% KV Cache, Multi-Thread Contexts & Memory v2**: Cross-turn prefix reuse hits ~99% with ~0.3s local TTFT. Separate main and worker context threads support scoped compaction, paired with **Memory v2 & encrypted Vault**, group rooms with `@mention` delegation, and human-readable Markdown memory (`profile.md` + `log/*.md`).
+- **🎯 Point & Chat, Cloud Computers & Shared Browser**: Transparent click-through floating desktop Bot (`Option + Space` global screen pick, `Tab` Bot switch); isolated `boxd` Linux desktops with LibreOffice, stealth Chromium/Playwright, up to **8 concurrent Fork desktops**, **noVNC** takeover, **Shared Browser** login sync, and Instabox **30-min idle auto-suspend**.
+- **📄 Canvas Pin Annotations, Routines & Multi-Tenant Privacy**: Pin/region/text Canvas feedback cards, built-in **VMPrint** vector PDF (works in No-Box mode), optional **Oasis** L1 zero-screenshot browser, **7-mode visual routines** across all 6 platforms (no raw Cron), `Cmd/Ctrl+L` quote composer, FTS5 search, unlimited file uploads, and strict data-plane / control-plane multi-tenant isolation.
+- **🔀 OAuth 2.1 Hot-Reload, Six Native Apps & Delta OTA**: Mix API keys and **OAuth 2.1 DCR** logins with up to 12 fallback tiers and live cost analytics; **Web**, **Electron Desktop**, **native SwiftUI iOS** (TestFlight public beta), and **native Jetpack Compose Android** share 38 locales, fast reconnect, Tailcat QR pairing, Plugin Platform v2, and Cloudflare R2 **`RBDELTA1` delta OTA**.
 
 ---
 
@@ -135,6 +148,36 @@ Objective comparison based on public documentation and product positioning (as o
 
 ---
 
+## Benchmarks
+
+Objective, reproducible measurements from `@rokbot/host`'s built-in benchmark harnesses (`pnpm bench:host` & `pnpm bench:competitor`):
+
+### Host Engineering & KV Cache Suite (`bench:host`, 61 Deterministic Cases)
+
+| Metric | Result | Highlights |
+| :--- | :---: | :--- |
+| **Overall Score & Pass Rate** | **`89.41 / 100`** · **`61 / 61`** | `100.0%` pass rate · **`P0 = 0, P1 = 0`** across all 5 dimensions |
+| **Cross-Turn KV Continuity** | **`97.3%` `warmAppendRatio`** | `214/220` warm appends · **`95.4%` avg KV hit** (`100.0%` post-100K, `99.4%` 100K cliff) |
+| **TTFT & Host Overhead** | **`54 ms` P50 TTFT** · **`7 ms` P50 Overhead** | `P95 TTFT = 519 ms` · `P95 Host Overhead = 21 ms` · `16-turn` overhead slope `0.00 ms/turn` |
+| **5-Dimension Breakdown** | Task `89.34` · Resp `89.94` · KV `85.51` | Product Polish `93.76` (`8/8`) · Reliability & Security `89.54` (`19/19`) |
+
+### 5-Way Competitor Comparison (`bench:competitor`, `full11`, `PARITY=MATCH`)
+
+Head-to-head across 11 coding, refactoring, search, safety & multi-turn tasks on identical model & endpoint (`codex/gpt-6.3-astra`, `--rokbot-single-host`, `Repo=OK`, `Canary=OK`):
+
+| Runner | API Format | Pass | Wall Time | First / TTFT | Input Tokens | KV Hit | Uncached In | Output | Est. USD | Duplicates |
+| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| **RokBot** | `openai` | **11/11** | **207.7s** *(10/11 fastest)* | 4.45s / 7.85s *(**4.65s** w/ #592)* | **369,039** | 89.61% *(**92.06%** w/ #592)* | 38,336 | **3,912** | — | **0** |
+| **Codex CLI** | `openai` | 11/11 | 290.9s | 1.69s / 6.83s | 753,980 | 79.16% | 157,094 | 4,559 | — | 0 |
+| **Claude Code** | `anthropic` | 11/11 | 313.2s | 4.09s / 4.10s | 421,894 | **94.92%** | **21,453** | 8,153 | $0.438 | 0 |
+| **OpenCode** | `openai` | 11/11 | 535.7s | 6.59s / 6.65s | 547,858 | 80.96% | 104,338 | 5,654 | — | 2 |
+| **Oh My Pi (`omp`)** | `openai` | 7/11 *(4 TO)* | 1,273.9s | 13.50s / 13.86s | 916,232 | 83.19% | 154,048 | 8,284 | $1.869 | 0 |
+
+- **Post-#592 Pre-Tool Kickoff Flush (`codex/gpt-6.3-astra`, `full11`)**: RokBot achieved **`11/11`**, cut TTFT by **−40.7%** (`7,847 ms → 4,653 ms`), and lifted KV hit to **`92.06%`** (`32,264` uncached input).
+- **Unified Reference Cost (`auto/deepseek-v4.1-flash`, `full11`, `PARITY=MATCH`)**: All 5 runners passed `11/11`; RokBot led on TTFT (**`7,693 ms`** vs `8,227–40,938 ms`) at **`$0.0437` Ref. USD (`$0.00398/pass`)** vs Codex `$0.0598` (`$0.00544/pass`), OpenCode `$0.0478` (`$0.00435/pass`), Claude `$0.0444` (`$0.00403/pass`), and `omp` `$0.0236` (`$0.00214/pass`).
+
+---
+
 ## Quick Start
 
 **Downloads**: [Official Website & Live Demo](https://rokbot.cosfoc.com) · [GitHub Releases](https://github.com/hongfaqiu/rokbot/releases/latest) · [iOS TestFlight](https://testflight.apple.com/join/fkxkCeAz) · [Cloudflare R2 OTA CDN](https://updates.rokbot.cosfoc.com/)
@@ -151,6 +194,10 @@ npx rokbot init --mode docker --box-mode local --start   # Full Container Box vi
 ### Option 2: Docker Compose (Host + Box)
 
 ```bash
+# Prebuilt multi-arch images from GHCR (fastest, recommended)
+cd box && docker compose pull && docker compose up -d
+
+# Or build Host & Box locally from source (no manual pnpm build required)
 cd box && docker compose up -d --build
 ```
 
@@ -179,6 +226,7 @@ Licensed under **[GNU AGPL-3.0-or-later + No Claude Exclusion Rider](LICENSE)** 
 
 ---
 
-## Friends & Community
+## Community & Friends
 
+- **RokBot QQ Community Group (Chinese)**: **`750656288`** · [Click to join](https://qun.qq.com/universal-share/share?ac=1&authKey=gORH354lqrMiX3k04g8qfJKAcWpikn%2Bn%2BFC2gFXSgbvjV2QpYHlCqdU%2F%2F7KKCPKi&busi_data=eyJncm91cENvZGUiOiI3NTA2NTYyODgiLCJ0b2tlbiI6IlQrSjYzME85UnM1THFvNDYwUWdqdnRwMUpoNjJiUjJwUkRLcUFzd1dQRlFndWpoNGNyQU9mc2dKb3R1YTZub0kiLCJ1aW4iOiI5NTEwNDI5MDUifQ%3D%3D&data=gfg-oBITsknPF-YGFRgYXqLusdSEzBcz82-x0usZYd87aXQUHN5MlGAuhy5Hknqk59wKpgzCjjygwwZsPLtpQA&svctype=4&tempid=h5_group_info) — Feel free to ask questions, get deployment help, or share feedback
 - [**LINUX DO**](https://linux.do) — A vibrant developer & open-source tech community

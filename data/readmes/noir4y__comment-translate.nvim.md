@@ -90,6 +90,10 @@ and falls back to English. To translate into Japanese, for example, add
 | | `:CommentTranslateHealth` | Check dependencies and parser support for this buffer. |
 | | `:CommentTranslateSetup` | Reset to defaults, including Google and automatic hover. |
 
+To replace a Visual selection, press `<leader>tr`. If you type the command
+in Visual mode, press `:` then `Ctrl-U` to clear the automatic range before
+typing `CommentTranslateReplace`. The command rejects line ranges.
+
 Run `:checkhealth comment-translate` for general checks. To customize or
 disable a mapping, see `:help comment-translate-keymaps`.
 
@@ -97,7 +101,8 @@ disable a mapping, see `:help comment-translate-keymaps`.
 
 - Hover uses `targets.comment` and `targets.string`. Both default to `true`.
   Automatic hover can send text after `CursorHold` or `CursorHoldI`.
-  Editing or reloading the buffer cancels a pending hover.
+  Editing the buffer, reloading it, or changing its filetype cancels a
+  pending hover.
   Scrolling with `zz` or `zt` keeps the popup beside the same text without
   requesting another translation. If folding moves the text on screen,
   automatic hover repositions the popup on the next pause. If you change
@@ -105,7 +110,9 @@ disable a mapping, see `:help comment-translate-keymaps`.
   position. Automatic hover and immersive mode skip text in an open
   translation popup, including edits. You can still translate it manually.
 - Immersive mode translates comments only. It starts in the current buffer
-  and can send comments as you enter or save other buffers.
+  and can send comments as you enter or save other buffers. Changing a
+  buffer's filetype stops its pending batch. Use `:CommentTranslateUpdate`
+  to translate comments detected under the new filetype.
 - Visual replacement sends the selection independently of the target settings.
   A block selection sends only the rectangle. If you edit the buffer before
   the result arrives, the plugin skips replacement. If an LLM reports that
@@ -114,6 +121,10 @@ disable a mapping, see `:help comment-translate-keymaps`.
 
 Tree-sitter identifies translation targets. Where the plugin falls back to
 regular expressions, it can mistake text inside a string for a comment.
+Triggering `FileType` for another language also cancels pending hover and
+immersive translations.
+If you clear the filetype, the plugin can skip targets when a retained
+parser and regular expressions disagree.
 Ambiguous or incomplete embedded code can also prevent translation.
 See `:help comment-translate-parsing` for language-specific limits and
 `:help comment-translate-selection` for block replacement behavior.
@@ -194,7 +205,8 @@ Run these commands at the repository root. Translation tests use fake jobs.
 For parser changes, start with `make test-real-parsers FILE=tests/parser_targets_spec.lua`
 and `make test-real-parsers FILE=tests/parser_spec.lua`. Then run the full
 strict suite. CI runs it on Neovim 0.10.0, stable, and nightly.
-Strict tests fail on missing parsers, load errors, or pending cases.
+Strict mode fails if a parser is missing, a file fails to load, a test is
+pending, or a spec runs no tests.
 In quick tests, a pending case can count as successful without running.
 
 The first strict run needs network access, Git, curl, gzip, tar, a C compiler,
@@ -218,11 +230,15 @@ The [replay guide](tests/replay/README.md) maps public workflows to tests
 and explains how to add cases. The comparison checks each translation
 attempt and fake HTTP body in order, including multi-comment batches.
 
-New failures, worsening cases, and incomplete results fail the job.
-A continuing failure only blocks the check if it gains a failure reason,
-makes extra attempts or requests, or changes an incorrect body to another
-incorrect body. Review each increase in fake HTTP requests, even when the
-head matches the expected result.
+CI blocks new or worsening failures and incomplete comparisons. An unchanged
+difference from a historical fixture can give a local exit code of 1 without
+failing CI. A continuing failure worsens if it gains a failure reason, makes
+extra attempts or requests, or changes one incorrect body to another.
+
+CI also checks the [current PHP hover rules](doc/comment-translate.txt#L401-L412).
+Any attempt or fake HTTP request for an excluded HTML attribute fails the
+job, even if it satisfies a historical expectation. Review each increase
+in fake HTTP requests, including a verified comment after a button.
 
 Run `python3 -I .github/scripts/test_request_summary.py` to check the job
 summary and exit codes locally.

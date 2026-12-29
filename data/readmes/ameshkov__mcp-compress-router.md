@@ -130,22 +130,27 @@ how little it adds there. With several agents, the router remains the
 single place where every downstream MCP server is connected,
 configured, and authenticated, no matter how each agent defers tools.
 
-Measured router-vs-direct savings (September 2026; total tokens depend
-on the session's turn count, so the per-turn column is the stable
-signal):
+Measured router-vs-direct savings from the December 2026 trace-replay
+benchmark. All agents use `deepseek/deepseek-v4.1-flash`; Codex CLI is
+also measured with an OpenAI variant (`openai/gpt-6-sol`) because its
+lazy code-mode tool deferral depends on the model. Total tokens depend on
+the session's turn count, so the per-turn column is the stable signal:
 
 | Coding agent | Total token savings | Per-turn context savings | Cost savings |
 | --- | ---: | ---: | ---: |
-| OpenCode V1 | 39.8% | 33.1% | 17.5% |
-| GitHub Copilot CLI | 49.7% | 33.0% | 21.4% |
-| Claude Code, Tool Search off | 31.7% | 31.7% | 8.9% |
-| Codex CLI | 1.9% | 1.9% | 9.1% |
-| Claude Code, Tool Search on | 1.1% | 1.1% | 1.1% |
-| OpenCode V2 | -8.6% | -1.2% | -1.8% |
+| Claude Code, Tool Search on | 3.1% | 3.1% | 2.7% |
+| Claude Code, Tool Search off | 22.3% | 22.3% | 20.8% |
+| Codex CLI (OpenAI model) | -0.1% | -0.1% | -0.1% |
+| Codex CLI (non-OpenAI model) | 31.3% | 31.3% | 28.3% |
+| GitHub Copilot CLI | 25.5% | 25.5% | 23.6% |
+| OpenCode V2 | 0.0% | 0.0% | 0.0% |
 
-Negative values mean the router used more. Cost figures come from each
-agent's own accounting and are approximate. See
-[Benchmarks](bench/README.md#results) for the full tables.
+Negative values mean the router used more. Codex CLI with `gpt-6-sol`
+uses its lazy code-mode tool path and saves nothing, while with a
+non-OpenAI model it sends the full definitions and saves 31.3%. Replay
+costs use captured
+input and output prices and exclude provider cache discounts. See
+[Benchmarks](bench/README.md#results) for the full tables and methodology.
 
 ## Documentation
 

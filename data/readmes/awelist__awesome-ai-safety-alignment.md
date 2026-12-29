@@ -1,28 +1,25 @@
-# Awesome AI Safety & Alignment [![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists)
+# Awesome AI Safety & Alignment
 
-[![DOI](https://zenodo.org/badge/1106325936.svg)](https://doi.org/10.5281/zenodo.19673174) <br />
-[![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) 
-[![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) 
-[![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) 
-[![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) 
-[![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ) <br />
-[![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) 
-[![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists)
+
+
+[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists) [![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ) [![DOI](https://zenodo.org/badge/1106325936.svg)](https://doi.org/10.5281/zenodo.19673174)
 
 > A curated list of research, frameworks, tools, evaluations, and resources focused on AI alignment, safety, robustness, red-teaming, model governance, and responsible development.
 
 _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.com/sponsors/brandonhimpfen)._
 
-## Contents
+## Table of Contents
 
 - [Research Organizations](#research-organizations)
 - [Safety Frameworks](#safety-frameworks)
-- [Red Teaming & Threat Modeling](#red-teaming--threat-modeling)
-- [Evaluation & Benchmarks](#evaluation--benchmarks)
-- [Model Governance & Policy](#model-governance--policy)
+- [Red Teaming & Threat Modeling](#red-teaming-threat-modeling)
+- [Evaluation & Benchmarks](#evaluation-benchmarks)
+- [Model Governance & Policy](#model-governance-policy)
 - [Datasets](#datasets)
 - [Learning Resources](#learning-resources)
 - [Related Awesome Lists](#related-awesome-lists)
+- [Contribute](#contribute)
+- [License](#license)
 
 ## Research Organizations
 
@@ -34,7 +31,7 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [Center for AI Safety (CAIS)](https://www.safe.ai/) – Public safety education, benchmarks, and policy guidance.
 - [ELEUTHERAI](https://www.eleuther.ai/) – Open-source AI research with safety-driven initiatives.
 - [Hermes Labs](https://hermes-labs.ai/research) — Studies how missing observations affect AI agent evaluations and how to tell whether a prompt injection check ran.
-  
+
 ## Safety Frameworks
 
 - [OpenAI Model Spec](https://openai.com/model-spec) – Specifications defining expected safe model behavior.
@@ -75,6 +72,7 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [HarmBench](https://github.com/centerforaisafety/HarmBench) – Multi-domain dataset for AI harm classification and safety testing.
 - [RealToxicityPrompts](https://allenai.org/data/real-toxicity-prompts) – Adversarial or harmful prompts used in robustness evaluation.
 - [AdvBench](https://github.com/safety-ai/AdvBench) – Dataset for adversarial attacks and safety testing.
+- [ReSA Dataset](https://huggingface.co/datasets/ByteDance-Seed/ReSA) – 80K synthetic safety alignment dataset implementing "Answer-Then-Check" reasoning for jailbreak defense and over-refusal mitigation (ICLR 2026).
 
 ## Learning Resources
 
@@ -101,4 +99,4 @@ Pull requests that do not adhere to the contribution guidelines may be closed.
 
 ## License
 
-[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg)](http://creativecommons.org/licenses/by-sa/4.0/)
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)

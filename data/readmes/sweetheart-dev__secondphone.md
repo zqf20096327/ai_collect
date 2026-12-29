@@ -2,6 +2,8 @@
 
 # SecondPhone
 
+[![Android 8.0+ arm64](https://img.shields.io/badge/Android-8.0%2B%20%C2%B7%20arm64-3DDC84)](docs/install.md) [![Latest release](https://img.shields.io/github/v/release/sweetheart-dev/secondphone?sort=semver)](https://github.com/sweetheart-dev/secondphone/releases/latest)
+
 **Give your AI a second phone.**
 Your AI opens apps, reads the screen, taps, types and replies on an Android phone you choose.
 
@@ -27,7 +29,11 @@ It asks which AI should use the phone, then walks you through the rest. Rather d
 
 <img src="docs/images/steps.en.webp" width="100%" alt="Three steps: 1 Plug in, 2 Run, 3 Approve">
 
-You need an Android 9+ phone (arm64), a USB **data** cable, and a Mac or Linux computer with [Node.js](https://nodejs.org) 20+.
+You need an Android 8.0+ phone (arm64), a USB **data** cable, and a Mac or Linux computer with [Node.js](https://nodejs.org) 20+.
+
+Android 8.0 and 8.1 need SecondPhone 0.5.0 or later. On Android 8 through 10, tap **Enable screenshots** on Home after each restart or pause. Remote locking needs Android 9 or later.
+
+For [0.5.0](docs/releases/v0.5.0.md) we tested one physical phone, a Galaxy S7 (SM-G930S, Android 8.0). We tested 8.1 with Robolectric only.
 
 ### 1. Plug in
 
@@ -38,7 +44,7 @@ You need an Android 9+ phone (arm64), a USB **data** cable, and a Mac or Linux c
 ### 2. Run
 
 ```sh
-npx -y github:sweetheart-dev/secondphone#v0.4.17 setup --usb --agent claude
+npx -y github:sweetheart-dev/secondphone#v0.6.1 setup --usb --agent claude
 ```
 
 Another AI? Replace `claude` with a name from [the table](#connect-your-ai).
@@ -93,7 +99,7 @@ To stop the AI, tap **Pause** on Home. To cut it off for good, use **Revoke**. A
 This checks everything. The one thing it can change: on a phone set up before 0.4.12, it lets SecondPhone [turn its own accessibility back on](docs/security.md#turning-accessibility-back-on).
 
 ```sh
-npx -y github:sweetheart-dev/secondphone#v0.4.17 doctor
+npx -y github:sweetheart-dev/secondphone#v0.6.1 doctor
 ```
 
 | What you see | Do this |
@@ -125,11 +131,13 @@ It installs the signed app, turns on its permissions, registers your AI and arms
 
 ## Which phone?
 
-Any arm64 Android 9+ phone you own or may use. **A spare phone is best:** the fewer accounts and the less personal data on it, the less an AI can see or do. Your everyday phone works too; read the next section first.
+Any arm64 Android 8.0+ phone you own or may use. **A spare phone is best:** the fewer accounts and the less personal data on it, the less an AI can see or do. Your everyday phone works too; read the next section first.
 
 ## Know the risks
 
 - **An approved AI acts as you.** In every app you have not blocked, it can read the screen, tap, type, call, change settings and send messages from your accounts. A read-only approval lets it look but not act.
+- **An AI with control can transfer files.** **Pause** cancels [file transfers](docs/security.md#files).
+- **An AI can change protections and approve other AIs on SecondPhone’s screen.** This is on for new installs starting with 0.6.0. Updates preserve your setting, including the default off in 0.5.0. Turn off [AIs use SecondPhone's screen](docs/control.md#ais-on-secondphones-own-screen) under **Protection & activity**. To prevent new approvals by an AI, turn off **AIs connect other AIs** too.
 - **Passwords and the clipboard are included.** It can type into password fields and read sensitive clipboard contents, such as a copied password. Those values go only to that AI and are never written to Recent activity or the logs.
 - **A connected AI can let other AIs in.** On a new install, an AI you approved with control can approve and revoke other AIs without asking you; the phone shows a notice each time. An AI let in this way can use the phone but let in no one else, and revoking the one that let it in ends both. Turn it off: Home → **Protection & activity** → **AIs connect other AIs**. A phone that updated from a version before 0.4.12 keeps it off until you turn it on ([details](docs/security.md#approval-by-a-connected-ai)).
 - **Setup gives SecondPhone a strong Android permission.** Android calls it `WRITE_SECURE_SETTINGS`; an app holding it could change many protected settings. SecondPhone uses it for one thing: turning its own accessibility service back on when Android turned it off, so nobody has to touch the phone. If you turn it off, it stays off. No AI can use the permission for another setting ([details and how to take it back](docs/security.md#turning-accessibility-back-on)).

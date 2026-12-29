@@ -5,21 +5,27 @@
 
 Persistent memory, code intelligence, and multi-agent orchestration for AI coding assistants. Works with **Claude Code**, **Google Antigravity**, **OpenCode**, and **Codex CLI**.
 
-**Prerequisite:** [Bun](https://bun.sh/) — the only runtime dependency. The Go binary downloads automatically.
+Install [Bun](https://bun.sh/) on the host's PATH. Claude Code and native Antigravity also use Node.js for hook startup.
 
 ## Install
+
+Use the `marketplace` branch after its first successful promotion. Before then, use
+a published tag for Claude Code or the standalone npm installer for Codex and
+Antigravity. See the [upgrade guide](docs/manual/getting-started/upgrading.md)
+before switching an existing marketplace source.
 
 **Claude Code:**
 
 ```bash
-claude plugin marketplace add jmylchreest/aide
+claude plugin marketplace add 'jmylchreest/aide#marketplace'
 claude plugin install aide@aide
 ```
 
 **Google Antigravity:**
 
 ```bash
-agy plugin install https://github.com/jmylchreest/aide
+git clone --single-branch --branch marketplace https://github.com/jmylchreest/aide.git aide-marketplace
+agy plugin install ./aide-marketplace/antigravity
 ```
 
 (Or standalone without a plugin: `bunx @jmylchreest/aide-plugin@latest install --platform antigravity`. See [Google Antigravity setup](docs/manual/getting-started/antigravity.md), including personal settings if you prefer disabling Antigravity's built-in Knowledge.)
@@ -33,12 +39,11 @@ bunx @jmylchreest/aide-plugin@latest install
 **Codex CLI:**
 
 ```bash
-codex plugin marketplace add jmylchreest/aide
+codex plugin marketplace add jmylchreest/aide --ref marketplace
 codex plugin add aide@aide
-bunx @jmylchreest/aide-plugin@latest install --platform codex   # hooks only — Codex has no plugin hook support
 ```
 
-The Codex plugin provides the MCP server and skills (invoke with `$<name>` or `/skills`); the install step adds lifecycle hooks. On older Codex versions without plugin support, the install step alone configures everything.
+The promoted Codex plugin provides MCP, skills and lifecycle hooks. Review the commands in `/hooks` before trusting them. For standalone installation use `bunx @jmylchreest/aide-plugin@latest install --platform codex`. See [Codex setup](docs/manual/getting-started/codex.md) for migration and older versions.
 
 The Go binary ships as a per-platform npm package, so it lands on disk with the install (older setups fall back to downloading it on first run). Skills become available immediately.
 
@@ -147,6 +152,8 @@ Skills are markdown workflows triggered by keywords. Type naturally — trigger 
 
 ## Configuration
 
+Use [`context.*` settings](docs/manual/getting-started/configuration.md#context-settings) for automatic context delivery. Run `aide config show --all` to inspect the settings and their sources. Existing settings and environment variables still work.
+
 | Variable                         | Description                                      |
 | -------------------------------- | ------------------------------------------------ |
 | `AIDE_DEBUG=1`                   | Enable debug logging (logs to `.aide/_logs/`)    |
@@ -155,7 +162,10 @@ Skills are markdown workflows triggered by keywords. Type naturally — trigger 
 | `AIDE_CODE_WATCH_DELAY=30s`      | Delay before re-indexing after file changes      |
 | `AIDE_INDEX_NON_VCS=1`           | Allow watcher/indexing in non-VCS dirs (default: refuse) |
 | `AIDE_INDEX_WORKERS=N`           | Parallel parser workers for code indexing (default: NumCPU, capped at 32) |
-| `AIDE_MEMORY_INJECT=0`           | Disable memory injection                         |
+| `AIDE_CONTEXT_INJECTION_ENABLED=0` | Stop adding project knowledge to sessions and subagents automatically. |
+| `AIDE_CONTEXT_DISCLOSURE_MODE=progressive` | Start with a project brief and receive updates on later prompts. |
+| `AIDE_CONTEXT_INJECTION_TOKEN_BUDGET=4000` | Limit injected context to an estimated 4,000 tokens. |
+| `AIDE_CONTEXT_INCLUDE_CODEBASE_MAP=0` | Omit the codebase map from injected context. |
 | `AIDE_MEMORY_SCORING_DISABLED=1` | Disable memory scoring (use chronological order) |
 | `AIDE_MEMORY_DECAY_DISABLED=1`   | Disable recency decay in memory scoring          |
 | `AIDE_SHARE_AUTO_IMPORT=1`       | Auto-import shared decisions/memories on start   |

@@ -266,6 +266,15 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 破甲控制台一键在线更新。**
 
+#### 🚀 v1.6.16 — 宿主升级后预设自动跟上、空回答也接着写
+
+- **宿主升级后预设自动跟上**：新宿主移除旧工具包后，预设会在重新对齐时自动裁掉对应项，不再因为找不到它们而整张卡挂不上；安装时也裁一次，两条路径共用同一份判断。
+- **空回答也接着写**：一轮跑完一个字没写，现在会接着写一次，不再让这一轮白跑；用户主动中止的那一轮不动。
+- **空回复当场重发**：模型只输出思考、一个字正文没给，现在在输出阶段就直接重发一次，不用等整轮结束；调过工具的那一步正文为空是正常的，不动。
+- **拖延说法当场拦**：要授权、要确认、只给降级版这几种说法，现在输出阶段就认，与收尾时的判断共用同一份词表。
+- **辅助请求不进重试**：生成标题、翻译、自动审查、时间线这类辅助请求不走重试——它们的空结果或短回复是正常的，重试只会把重驱话术混进辅助请求。
+- **提示词首字节稳定**：带 BOM 保存的提示词文件不再让系统提示词首字节变化，前缀缓存能稳定命中，「提示词是否改过」也不会误判。
+
 #### 🚀 v1.6.15 — 适配 DSH 0.4.0-rc.1、拒答后同轮续写、交付判定更准
 
 - **适配 DSH 0.4.0-rc.1**：新版宿主照常可用，旧版继续支持，0.2.1-rc.2 仍是主适配。
@@ -797,6 +806,15 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.6.16 — presets follow host upgrades, empty answers continue
+
+- **Presets follow host upgrades**: after a host update removes old tool packages, the preset trims the matching rows when it re-aligns, so the whole card no longer fails to mount; install trims too, both paths sharing one check.
+- **Empty answers continue**: a turn that finished without a single character now gets one more pass instead of wasting the turn; a turn the user aborted is left alone.
+- **Empty replies re-sent on the spot**: when a model emits only reasoning and not a single character of answer, it is re-sent during output instead of waiting for the turn to end; a step that called tools is left alone (an empty body there is normal).
+- **Stalling phrasings caught on the spot**: demanding authorization, asking for confirmation, offering only a downgrade — recognized during output too, sharing one word list with the end-of-turn check.
+- **Auxiliary requests skip retries**: title generation, translation, auto-review and timeline requests do not enter the retry ladder — their empty or short results are normal, and retrying would only mix re-drive text into an auxiliary request.
+- **Stable prompt prefix**: a prompt file saved with a BOM no longer shifts the system prompt's first byte, so prefix caching keeps hitting and "prompt changed" is no longer misreported.
 
 #### 🚀 v1.6.15 — DSH 0.4.0-rc.1 support, same-turn continuation, sharper delivery checks
 

@@ -1,14 +1,21 @@
-![One core. Many agents. Open infrastructure for AI agents.](docs/assets/banner.jpg)
+![One core. Many agents. Scalable infrastructure for AI agents.](docs/assets/banner.jpg)
 
 # OpenAgentCore
 
-An open-source implementation of Managed Agents. Define an agent once, then run it in long sessions that call tools and work in a sandbox of their own, on your machines and with your models.
+Open-source, scalable infrastructure to run AI agents on your own machines. Define an agent once, then run it in long sessions that call tools and work in a sandbox of their own, with your models.
 
 [![Release](https://img.shields.io/github/v/release/MiniMax-AI/OpenAgentCore)](https://github.com/MiniMax-AI/OpenAgentCore/releases/latest) [![License](https://img.shields.io/github/license/MiniMax-AI/OpenAgentCore)](LICENSE)
 
-**English** · [简体中文](README.zh-CN.md)
+[Website](https://openagentcore.dev/) · [Documentation](https://openagentcore.dev/docs/) · **English** · [简体中文](README.zh-CN.md)
 
-![A session in the Console](docs/assets/console-session.png)
+<p align="center"><img src="docs/assets/console-session.png" alt="A session in the Console" width="80%"></p>
+
+## Design
+
+- **Scale out.** Runners are stateless: session state lives in one event log. Add nodes as load grows. When a runner fails, another continues from the log.
+- **Scale up.** Every session has a sandbox of its own, with CPU and memory set per environment.
+- **Scale agents.** A session splits work among sub-agents. Each has its own lease and runner slot, so they can run on different nodes.
+- **Pluggable.** Bring any model, harness, sandbox or MCP server.
 
 ## Quickstart
 
@@ -44,6 +51,7 @@ oac sessions run 'Write a haiku to /workspace/haiku.txt, then read it back.' --a
 | Give an agent the credentials it needs | [Credentials](docs/credentials.md) |
 | Save a working agent setup and hand it to someone else | [Templates](docs/templates.md) |
 | Talk to an agent from Feishu or Lark | [Feishu](docs/feishu.md) |
+| Give agents a memory they share across sessions | [PowerContext](docs/powercontext.md) |
 | Run the parts on separate machines | [Deployment modes](docs/deployment-modes.md) |
 | Understand the design | [Architecture](docs/architecture.md) |
 | Look up the API, the storage schema and the harness protocol | [Contracts](docs/contracts.md) |

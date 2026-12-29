@@ -222,6 +222,10 @@ Each data directory gets its own state file, logs, credentials, and single-insta
 
 ### Terminal Renderer (WebGL)
 
+Click or tap a Kitty PNG or Sixel image in the terminal to open a full-window preview. Use **←** and **→** or the on-screen arrows to browse images in terminal order. The gallery keeps the images available when you opened it, even if the program clears the screen. Zoom with the wheel, a pinch or **+** and **−**. Drag to pan, or use **Shift+←** and **Shift+→** horizontally and **↑** and **↓** vertically. Press **1** for actual size, **0** to fit the image to the window and **Esc** to close. The preview uses the pixels sent by the terminal program and leaves the terminal font size unchanged.
+
+**Copy image** (**Ctrl/Cmd+C**) and **Save PNG** (**Ctrl/Cmd+S**) use the original image resolution at any zoom. Copy requires a secure connection and a browser with image clipboard support. In the phone app, **Share PNG** opens the system share sheet on devices that support file sharing.
+
 The terminal pane uses a WebGL renderer by default — it draws the whole viewport in a single GPU call, which keeps scrolling smooth under heavy TUI traffic (Claude Code, htop, tig, lazygit, etc.). On startup strIDEterm probes WebGL2 support: it creates a test context with `failIfMajorPerformanceCaveat`, blacklists known software rasterizers (SwiftShader, llvmpipe, Microsoft Basic Render), and compiles a trivial shader. If any step fails, the terminal silently falls back to the built-in DOM renderer. Every probe result and load attempt is written to `logs/strideterm.log` under the `[renderer]` label so you can see why a fallback happened.
 
 If WebGL renders incorrectly on your device (giant glyphs, blank canvas, or visual glitches — occasionally observed on older Macs and certain Intel iGPUs) you can force the DOM renderer:
@@ -312,7 +316,17 @@ The four hook-based providers share a single notification script (`~/.strideterm
 
 ## Search files, sessions and issues
 
-Press **Ctrl twice** or use the search button in the project header. In a project, search starts in **Files**. Choose **Sessions** or a connected service to search issues in Jira, GitHub, GitLab or Gitea. Press **Shift+Tab** in the search box to cycle through the available sources. Switching away from Files stops the scan. The file query stays private to the project and is never copied into an issue search. Workspaces without a folder have no **Files** source and start in **Sessions**.
+Press **Ctrl twice** to open **Sessions**. You see **Running** first. If nothing is running, you see **Needs action** when something needs your attention, or **All** otherwise. Start typing to search all sessions. Clear the query to return to the initial filter. A filter you pick with **Tab** or a click stays active while you type.
+
+Use **↑** and **↓** to select a row, **Enter** to open it and **Esc** to cancel. Search by type or role, such as `automation`, `worker`, `judge`, `agent` or `ssh`. Automation runs show their automation name. The original tab title is still searchable.
+
+Press **→** at the end of the search field or tap the eye beside a terminal to preview its last 80 rows of text. **Refresh** updates the snapshot. **←** or **Esc** returns to the list with your search intact. **Enter** opens the terminal.
+
+Choose **Recently viewed** to see up to ten open tabs in the order you last visited them, newest first. Times show when you visited each tab. Previewing a terminal leaves this history unchanged.
+
+To switch back, press **Ctrl twice**, then **←** with the search field empty, or click **Previous**. Repeat to toggle between the two tabs, even across workspaces. This works when the previous tab is outside the current filter. Each window tracks its own recent tabs and clears them when you change profiles.
+
+Press **Shift+Tab** to move from Sessions to **Files** and then through connected issue trackers (Jira, GitHub, GitLab or Gitea). The search button in the project header opens Files directly. Workspaces without a project folder skip Files and open Sessions. Switching away from Files stops the scan. The file query stays private to the project and is never copied into an issue search.
 
 **Sessions** searches the current profile by workspace, folder, branch, agent or tab title. Enter opens the selected session. Choose **Review task result** to [check completed work and integrate local worktree branches](docs/agent-task-runner.md#find-a-session-and-check-its-result).
 

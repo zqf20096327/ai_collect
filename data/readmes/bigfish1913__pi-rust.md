@@ -10,11 +10,12 @@
 [![downloads](https://img.shields.io/crates/d/rpi-cli.svg)](https://crates.io/crates/rpi-cli)
 [![docs.rs](https://docs.rs/rpi-cli/badge.svg)](https://docs.rs/rpi-cli)
 [![license](https://img.shields.io/crates/l/rpi-cli.svg)](#license)
-[![MSRV](https://img.shields.io/badge/MSRV-1.88-blue.svg)](#install)
+[![MSRV](https://img.shields.io/badge/MSRV-1.101-blue.svg)](#install)
 [![CI](https://github.com/bigfish1913/pi-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/bigfish1913/pi-rust/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/bigfish1913/pi-rust?style=flat)](https://github.com/bigfish1913/pi-rust/stargazers)
 [![Latest release](https://img.shields.io/github/v/release/bigfish1913/pi-rust)](https://github.com/bigfish1913/pi-rust/releases/latest)
 [![Best of Agent Harnesses](https://img.shields.io/badge/%F0%9F%8F%86_Best_of-Agent_Harnesses-5ac4bf)](https://github.com/RyanAlberts/best-of-Agent-Harnesses)
+[![pi-rust on Trendshift](https://img.shields.io/badge/Trendshift-pi--rust-2563eb)](https://trendshift.io/repositories/254956)
 
 `rpi` is a library-first coding-agent runtime written in Rust, plus a terminal
 agent built on top of it. Eleven composable crates span provider adapters, a
@@ -123,7 +124,7 @@ The npm installer downloads the matching GitHub Release binary and verifies both
 archive and executable SHA-256 checksums pinned in the package. It supports macOS
 (x64/ARM64), Windows (x64), and Linux (x64 glibc/musl and ARM64 glibc).
 
-**From crates.io** (requires Rust 1.88+):
+**From crates.io** (requires Rust 1.101+):
 
 ```bash
 cargo install rpi-cli
@@ -634,7 +635,7 @@ machine. See [`docs/remote/user-guide.md`](docs/remote/user-guide.md).
 | --- | --- |
 | Current release | **[1.5.0](https://github.com/bigfish1913/pi-rust/releases)** (eleven workspace crates, one shared version) |
 | Stability | `rpi-ai`, `rpi-agent`, `rpi-tools`, `rpi-harness`, `rpi-plugin-sdk` are the intended stable surface |
-| MSRV | 1.88 |
+| MSRV | 1.101 |
 | Platforms | Linux (GNU and musl), macOS, Windows (CI runs the suite on Linux) |
 | Binary release targets | Linux (x86_64 GNU/musl, aarch64 GNU), macOS (Intel/Apple silicon), Windows (x86_64) |
 
@@ -711,7 +712,7 @@ Join us to ask questions, share ideas and try early builds.
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-12-27"><img src="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-12-27" width="230" alt="WeChat group QR code"></a><br>
+      <a href="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-12-29"><img src="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-12-29" width="230" alt="WeChat group QR code"></a><br>
       <sub><b>WeChat</b> — Scan to join</sub>
     </td>
     <td align="center" width="50%">
@@ -728,6 +729,8 @@ Please open an issue if the group invitation expires.</sub>
 ## Star history
 
 [![Star History Chart](https://api.star-history.com/svg?repos=bigfish1913/pi-rust,pi-rust/rpi-extension&type=Date)](https://www.star-history.com/#bigfish1913/pi-rust&pi-rust/rpi-extension&Date)
+
+[View pi-rust on Trendshift](https://trendshift.io/repositories/254956) for daily stars, forks, and merged pull requests.
 
 ## Contributors
 

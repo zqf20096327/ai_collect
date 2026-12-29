@@ -10,6 +10,62 @@
 
 ---
 
+## v2.6 新增：阴性单侧重标定（21 参考 / 100 调参 / 42 锁定验证）
+
+没有真实阳性（AI 生成）标注可用，所以 v2.6 **不训练黑盒分类器，也不把合成样本当真实阳性**。保留 v2.5 的「格式分独立」与阈值 **high ≥ 25 / medium ≥ 15**，只根据 100 篇高质量人类 MBA 论文的误报归因做权重校准；另有 21 篇原始参考集与 42 篇锁定验证集。
+
+- **数据划分**：21 篇原始参考集固定参考；100 篇调参集（32 校）与 42 篇验证集（15 校）按学校整组切分、按两个来源批次分层，seed=20261228；调参/验证学校完全不重叠。划分固定在 `evals/human_corpus_split_v26.json`。
+- **权重调整**（只降不升，阈值不变）：
+
+  | 规则/分析器 | v2.5 权重 | v2.6 权重 |
+  |---|---:|---:|
+  | `synonym_loop` | 0.55 | 0.14 |
+  | `empty_solution_verbs` | 0.75 | 0.38 |
+  | `fake_precision_decimal` | 0.55 | 0.11 |
+  | `unsupported_quantification` | 0.90 | 0.45 |
+  | `exaggerated_emphasis` | 0.80 | 0.48 |
+  | `uniform_sentence_rhythm` | 0.55 | 0.39 |
+  | `promotional_language` | 0.60 | 0.42 |
+  | `uniform_sentence_length`（结构分析器） | 1.00 | 0.40 |
+
+  这些规则在 100 篇人类调参论文中分别命中 57%–100% 的论文；例如 `fake_precision_decimal` 把 AHP 判断矩阵里的小数也计为「伪精确」，`synonym_loop` 把正常的「公司/企业」重复当作换词循环。其余规则权重不变。
+- **结果（同一套阈值，不改分界）**：
+
+  | 集合 | n | 调参前均值/最高 | v2.6 均值/最高 | TNR（<25） |
+  |---|---:|---:|---:|---:|
+  | 原始参考集 | 21 | 7.34 / 13.5 | **3.82 / 6.0** | 21/21（Wilson 84.54–100%） |
+  | 调参集 | 100 | 6.58 / 20.8 | **3.69 / 6.2** | 100/100 |
+  | 锁定验证集 | 42 | 6.38 / 13.2 | **3.55 / 5.9** | **42/42 = 100%**（Wilson **91.62–100%**） |
+
+  三组人类论文在 v2.6 下全部低于 medium 阈值 15。同时公开合成的模板样本仍为 6/6 ≥ 25（最低 26.7），自然合成段最高 11.1（均值 2.75）——合成样本只用于敏感性压力检查，不是真实阳性。
+- **复现**：`python3 evals/negative_only_calibration.py` → `evals/human_corpus_calibration_v26.json`（只输出聚合分数、权重、调参集规则表与验证结果，不含正文；本地语料在 `.gitignore` 中）。
+- **局限**：没有真实 AI 阳性，只能说明**人类误报余量**变大，不能估计真实 AI 检出率；验证集只有 42 篇、均为 2018 年 MBA/EMBA，跨年代/学科泛化仍未验证。`ai_score` 仍是本地规则启发式，不是知网/维普的 AIGC 概率。
+
+```bash
+python3 evals/negative_only_calibration.py   # 21 参考 + 100 调参 + 42 锁定验证（v2.6）
+python3 evals/run_evals.py                   # 公开评测门禁（分离度 + 保真）
+```
+
+## v2.5 基础：格式分分离（历史）
+
+v2.5 首次把 `formatting` 组（`mixed_spacing`、`stat_symbol_spacing` 等 14 类）从 `ai_score` 拆出，单独计入 `format_score`，并用最初的 21 篇高质量人类论文确定阈值 25/15。v2.5 发布时的原始数字见 tag `v2.5.0`；v2.6 在此基础上重新标定了上表权重，阈值保持不变。
+
+## v2.4 新增：语义评审（LLM 层）
+
+规则引擎擅长定位模板词、句长/结构规律和跨段模式，但**读不懂语义**——判断不了「这段到底空不空泛、因果是否成立、证据够不够支撑结论」。v2.4 增加 `scripts/semantic_review.py`：
+
+- **默认路径（宿主 LLM，无需 API Key）**：`prepare` 从检测报告中挑出内容类规则密度最高、可读的散文段落（自动剔除表格/图注/标题碎片，默认 Top 12）→ 宿主 LLM 按 rubric 给 5 个维度打 1–5 分（`template_tone` / `specificity` / `evidence_support` / `logical_flow` / `author_voice`）并给 verdict（keep/polish/rewrite）和理由 → `apply` 校验后合并进 `semantic_review` 区块与 Markdown。
+- **可选路径（OpenAI 兼容 API）**：`call` 子命令可用 `LLM_API_KEY`/`DEEPSEEK_API_KEY` 自动评审（可在任意服务商模型上跑）。
+- `semantic_template_score` 是 LLM 主观语义评分（0–100），不是任何官方检测平台结果；不要把未脱敏的企业内部材料发给外部 API。
+
+```bash
+python3 scripts/semantic_review.py prepare --report report.json --text input.txt \
+    --out semantic_review_pack.json --result-template semantic_review_result.json --top 12
+# 宿主 LLM 按 pack 中 rubric 填写 semantic_review_result.json
+python3 scripts/semantic_review.py apply --report report.json --review semantic_review_result.json \
+    --pack semantic_review_pack.json --out report_with_semantic.json --out-md report_with_semantic.md
+```
+
 ## 为什么做 v2.0 / v2.1：从「换词降 AI 率」转向「自然表达 + 事实保真 + 合规留痕」
 
 - **知网 AIGC 检测 2026 年连升两版，10 月 V4.5 让很多原先「绿」的稿子变「红」**：2026-01-08 官方的 4.0 升级提出「文本—语义—逻辑」三层识别，并称强化了对「非实质性表达变换」的抗干扰（[知网官方公告](http://mp.weixin.qq.com/s?__biz=MzAwMTI4NTE0OA==&mid=2247551121&idx=1&sn=871dd9b956c24848f9fa7f000bf218e7)）；**2026-10-24 22:00 至 10-25 02:00 又进行了 V4.5 版技术升级**（知网登录页 10-23 预告）。澎湃新闻 11 月报道多篇一字未改的论文在 10 月 24 日后由「没事」变为大面积标红；知网客服 11-17 回应称「升级后检测的（AI）疑似率会更高，目前属于版本迭代的过渡阶段」，并强调疑似率「仅作参考，不能作为判定论文由 AI 生成的最终依据」，有异议可申请人工复核。同期媒体实测还发现，纯人工论文、作者姓名、项目名称、录音转写也会被误标，同一文稿多次检测结果还会波动。**时间线、官方/媒体/传言的区别见 [`docs/cnki-2026-aigc-updates.md`](docs/cnki-2026-aigc-updates.md)。**
@@ -23,13 +79,13 @@
 ## 特性一览
 
 - **统一检测引擎**（`scripts/detect_ai_patterns.py`）：67 类 TOML 正则规则（253 条正则）+ 5 个散文结构分析器（段落级句长 CV、段长 CV、段首末模板、结构均一性、章节章法）+ 10 个跨段模板/链式统计 + 按句聚合的 `high_risk_annotations` + **段落级规则密度排行 `paragraph_risk`**（v2.1）。一次扫描，一处出结果。
-- **一致的评分与计划**：TOML 的 `weight` 真正参与打分；`modify_plan` 覆盖全部正则与分析器问题（`modify_plan` 清空即没有剩余命中）。
+- **一致的评分与计划**：TOML 的 `weight` 真正参与打分；`modify_plan` 覆盖全部正则与分析器问题（`modify_plan` 清空即没有剩余命中）。v2.6 起 `ai_score` 只统计非格式类规则、按 100 篇人类调参论文与 42 篇锁定验证集做阴性权重校准（阈值保持 25/15），格式类单列 `format_score`。
 - **事实锚点保真门**（`scripts/fact_guard.py`）：改写前后比对百分比、金额、年份、样本量、文献标号 `[12]`、作者-年份引用、图表编号与关键否定结论（如「未通过」被改成「通过」）；区分硬锚点与「三个方面」这类软计数，减少误报。
 - **安全格式自动修复**（`feedback_generator.py --apply`）：白名单机制只清理多余空白，不执行外部 JSON 传来的任意正则，绝不覆盖原稿。v2.2 起覆盖中英数字混排、方括号引用、图表编号、全角括号边界，以及统计符号 `M = 3.263`→`M=3.263`、`p < 0.05`→`p<0.05`、`N = 120`→`N=120`（纯英文单词间空格保留）。
 - **Word 原生修订稿（深度集成 `docx-trackdiff`）**：本仓库直接内嵌了 [`docx-trackdiff`](https://github.com/stephenlzc/docx-trackdiff) v1.0.0 引擎（`scripts/vendor/docx_trackdiff/`，MIT 协议），生成真正的 `<w:ins>`/`<w:del>` 修订痕迹并自动开启 Word「修订模式」。每次生成后自动跑官方 **7 项机器自检**（接受全部修订=新稿、拒绝全部修订=原稿、图片字节无损等），未通过自动删文件报错。
 - **改写留痕与 AI 使用声明**：自动追加 `revision_log.jsonl`（时间、模型、用途、章节、SHA256、改动幅度、锚点校验结果），渲染 Markdown 留痕报告，并按学校常见要求生成《AI 工具使用声明》或简短脚注草稿（内置 4 套可自定义模板）。
 - **与姐妹项目分工清晰**：五章写作课、选题闸门、理论菜单不在本仓库重复维护，统一链接到 [`MBA-thesis-writing-guidance`](https://github.com/stephenlzc/MBA-thesis-writing-guidance)。
-- **测试与公开评测门禁**：176 项单元/集成测试 + 独立评测门禁 `evals/run_evals.py`（不误伤自然写作、模板分离度、保真回归），在 GitHub Actions Python 3.11 / 3.13 上运行。
+- **测试与公开评测门禁**：199 项单元/集成测试 + 独立评测门禁 `evals/run_evals.py`（不误伤自然写作、模板分离度、保真回归），在 GitHub Actions Python 3.11 / 3.13 上运行。
 
 ---
 
@@ -234,7 +290,7 @@ humanize-mba-text-skill/
 ├── FEATURE.md                       # 历史版本记录（v1.2–v1.4）
 ├── docs/
 │   ├── cnki-2026-aigc-updates.md    # 知网 2026 年 1 月 4.0 / 10 月 V4.5 升级时间线与来源
-│   ├── usage-and-schema.md          # v2.1 统一 JSON 契约、评分口径与安全边界
+│   ├── usage-and-schema.md          # v2.6 统一 JSON 契约、阴性校准评分口径与安全边界
 │   ├── cv-report.md                 # 句长 CV 报告说明
 │   └── semantic-chain-analyzers.md  # 跨段链式分析器设计说明
 ├── references/
@@ -250,6 +306,7 @@ humanize-mba-text-skill/
 ├── scripts/
 │   ├── rule_loader.py               # TOML 加载（进程内缓存）
 │   ├── detect_ai_patterns.py        # 主检测器：统一管线 + CLI 主入口
+│   ├── semantic_review.py           # 语义评审层（LLM：prepare / apply / call）
 │   ├── multi_detector.py            # 统一引擎的兼容封装（旧类名/CLI 可用）
 │   ├── feedback_generator.py        # 修改建议报告与白名单安全格式修复
 │   ├── fact_guard.py                # 事实锚点保真门
@@ -261,11 +318,16 @@ humanize-mba-text-skill/
 │   └── analyzers/                   # 散文统计、跨段统计、按句聚合与改写计划
 ├── evals/
 │   ├── cases.json                   # 公开评测样本（原创合成文本，不含知网版权段落）
-│   └── run_evals.py                 # 不误伤、分离度与保真回归评测门禁
+│   ├── run_evals.py                 # 不误伤、分离度与保真回归评测门禁
+│   ├── human_corpus_calibration.py  # 高质量人类论文校准脚本（读本地语料，只输出聚合 JSON）
+│   ├── human_corpus_calibration.json # 原始 21 篇参考集复核（v2.6 权重下）
+│   ├── human_corpus_split_v26.json   # v2.6 冻结划分：21 参考 / 100 调参 / 42 验证
+│   ├── negative_only_calibration.py  # v2.6 阴性单侧校准脚本
+│   └── human_corpus_calibration_v26.json # v2.6 权重变更、规则归因与锁定验证结果
 └── tests/                           # 公开单元/集成/契约测试（私有语料测试除外）
 ```
 
-> 仓库不包含 `human-writing-paper/`（真实学位论文语料）、`AI_artifact_detection/` 及调用外部 LLM 生成样本的本地校准脚本；它们被 `.gitignore` 明确排除，从未进入公开仓库历史。
+> 仓库不包含 `human-writing-paper/`（真实学位论文语料）、`AI_artifact_detection/` 及调用外部 LLM 生成样本的脚本；语料目录被 `.gitignore` 明确排除，从未进入公开仓库历史。v2.5 起公开提交人类语料校准脚本与**不含正文**的聚合校准 JSON；v2.6 新增冻结划分与阴性单侧校准证据。
 
 ---
 

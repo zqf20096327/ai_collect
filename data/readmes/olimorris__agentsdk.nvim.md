@@ -1,4 +1,3 @@
-<!-- panvimdoc-ignore-start -->
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="doc/images/banner-dark.png" />
@@ -6,52 +5,61 @@
 </picture>
 </p>
 
-<!-- panvimdoc-ignore-end -->
+Every Neovim plugin that talks to an LLM writes its own HTTP client, stream parser, history, and credential handling. Its users then set up their API keys again, once per plugin. AgentSDK.nvim does that work once, so you can build a plugin that talks to LLMs and agents in under 100 lines of Lua.
 
-Build a Neovim plugin that talks to LLMs and agents in under 100 lines of Lua.
+<!--
+TODO: the chat plugin from the walkthrough, partway through a reply with its reasoning showing, saved as doc/images/chat-plugin.png
 
-AgentSDK.nvim connects your plugin to LLMs and agents, over HTTP and [ACP](https://agentclientprotocol.com). It handles streaming, history, credentials, MCP, and so much more.
+![A chat buffer in Neovim, with a reply streaming in below the user's question](doc/images/chat-plugin.png)
+-->
 
-All you need to do is build the Neovim side of the plugin.
+## :sparkles: Features
 
-Requires Neovim 0.13 or later.
-
-> [!WARNING]
-> AgentSDK is in beta, and its Lua functions will change before 1.0. If your plugin [names the AgentSDK version](https://agentsdk.olimorris.dev/installation#set-the-version) it was built for, the old functions keep working for at least one minor version. See [Versions](https://agentsdk.olimorris.dev/reference/versions).
-
-## Features
-
-- :electric_plug: Connects to LLMs and agents through one API
+- :electric_plug: Connects to [LLMs and agents](https://agentsdk.olimorris.dev/configure/supported) through one API
 - :key: Shares one set of adapters and API keys across plugins
 - :ocean: Streams replies into your handlers
 - :speech_balloon: Keeps the conversation history
 - :wrench: Passes tool calls and permission requests to your plugin
 - :test_tube: Tests your plugin with no network or API keys
 
-## What you can build
+## :package: Installation
 
-Each walkthrough builds a working plugin in one Lua file:
+AgentSDK is a library for building your own plugin, with no UI or agent loop. To use AI in Neovim today, install [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim).
 
-- [Summarize a web page](https://agentsdk.olimorris.dev/walkthroughs/summarize-page) into the user's buffer, in 61 lines
-- [Explain a file or selection](https://agentsdk.olimorris.dev/walkthroughs/code-review) in a split, in 70 lines
-- [Fix spelling](https://agentsdk.olimorris.dev/walkthroughs/fix-spelling) with a tool that edits the buffer, in 72 lines
-- [Chat with a model or agent](https://agentsdk.olimorris.dev/walkthroughs/chat-plugin) in a buffer, in 104 lines
-- [Ask before each change](https://agentsdk.olimorris.dev/walkthroughs/ask-permission) a model makes to a to-do list, in 175 lines
+You need Neovim 0.13 or later, and `curl` to reach LLMs. To use an agent like Claude Code, install that too.
 
-To use AI in Neovim today, install [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim). AgentSDK is for building your own plugin. It started from CodeCompanion's adapter code, and CodeCompanion will move to AgentSDK once its API settles.
+> [!WARNING]
+> AgentSDK is in beta, and its Lua functions will change before 1.0. See [Versions](https://agentsdk.olimorris.dev/reference/versions) for how to keep your plugin working when they do.
 
-## Getting started
+To build a plugin, paste this into Claude Code, or any coding agent:
 
-Everything you need to know about AgentSDK (installation, configuration, and usage) is in the [docs](https://agentsdk.olimorris.dev):
+```text
+Build a Neovim plugin with AgentSDK. Follow the guide at https://agentsdk.olimorris.dev/llms.txt
+```
 
-- [Build a plugin](https://agentsdk.olimorris.dev/build/quickstart), if you write plugins
-- [Configure adapters](https://agentsdk.olimorris.dev/configure/adapters), if you use a plugin built on AgentSDK
-- [Supported providers and agents](https://agentsdk.olimorris.dev/configure/supported), to see what works today
+Then tell your agent what the plugin should do. For example:
 
-## Contributing
+- Open a chat buffer, stream each reply into it, and let me stop a reply with `<C-c>`
+- Explain the visual selection in a floating window
+- Review my staged diff and list the problems in the quickfix list
+- Write a commit message from my staged changes
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. Pull requests that add an adapter are declined.
+The [quickstart](https://agentsdk.olimorris.dev/build/quickstart) shows how to pick an adapter and try your plugin. To install AgentSDK by hand, follow the [install guide](https://agentsdk.olimorris.dev/installation), then build one of the [example plugins](https://agentsdk.olimorris.dev/#what-you-can-build). If you use a plugin built on AgentSDK, [configure your adapters](https://agentsdk.olimorris.dev/configure/adapters) instead.
 
-## License
+<!--
+## :camera: Screenshots
+
+TODO: the to-do list plugin from the walkthrough, with the Allow, Allow all, and Reject menu open, saved as doc/images/ask-permission.png
+
+A model asks before it changes a to-do list:
+
+![A to-do list in Neovim, with a menu asking whether to allow the model's change](doc/images/ask-permission.png)
+-->
+
+## :mag: How it works
+
+AgentSDK is a Lua library that needs no other plugins. It sends requests to LLMs over HTTP. Agents run as separate processes, and AgentSDK talks to them over the [Agent Client Protocol](https://agentclientprotocol.com) (ACP). Your plugin starts a session with the adapter its user picked, and each reply arrives in your handlers. HTTP conversations are saved on the user's computer, and only if your plugin asks.
+
+## :scroll: License
 
 [MIT](LICENSE)

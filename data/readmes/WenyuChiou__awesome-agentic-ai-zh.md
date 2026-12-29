@@ -38,13 +38,13 @@
 
 <a id="-現在就開始"></a>
 ## <img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> 我該從哪裡開始？
-**第一次接觸？** 先讀 [Stage 0](stages/00-foundations.md)，認識 AI 代理人和常見用途。用手機就能練習。
+**第一次接觸？** 從 [Stage 0](stages/00-foundations.md) 認識 AI 代理人。拿起手機，試試看助手能不能算對三餐的報帳金額。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="你的選擇">
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/">Meta Muse</a> 這類 App。先<a href="branches/for-everyday-users.md#reminder-practice">把一則訊息整理成提醒草稿</a>，免寫程式。</td></tr>
+<tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 這類 App。先<a href="branches/for-everyday-users.md#reminder-practice">讀一封改期信</a>，免寫程式。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>會在你的資料夾裡改檔案的助手，例如 Claude Code、Codex。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>，不用先會寫程式。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己寫程式，把步驟接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會回答「台北幾度」的小工具</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
@@ -68,14 +68,14 @@
 <tr><td nowrap><a href="stages/00-foundations.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>認識 AI 代理人</a></td><td><strong>個人助手也算 AI&nbsp;Agent&nbsp;嗎？</strong><br>看看它怎麼改行程，什麼事該先問你。</td></tr>
 <tr><td><a href="stages/01-llm-basics.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>認識語言模型</a></td><td><strong>AI 代理人的「大腦」是&#8288;什&#8288;麼？</strong><br>看語言模型怎麼回答，哪些資訊得另外查。</td></tr>
 <tr><td><a href="stages/02-prompt-engineering.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>提示詞設計</a></td><td><strong>怎麼說，助手才知道我&#8288;要&#8288;什&#8288;麼？</strong><br>用東京行程練習寫提示詞，檢查每天安排得會&#8288;不&#8288;會&#8288;太&#8288;趕。</td></tr>
-<tr><td><a href="stages/tools-and-skills.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還&#8288;有&#8288;沒&#8288;有&#8288;蛋？</strong><br>用煮晚餐認識工具、連接、<strong>Skill</strong> 和<strong>記憶</strong>，再用步驟卡檢查買菜清單。</td></tr>
+<tr><td><a href="stages/tools-and-skills.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>工具、連接、技能與記憶</a></td><td><strong>助手怎麼知道家裡還&#8288;有&#8288;沒&#8288;有&#8288;蛋？</strong><br>用煮晚餐認識工具、連接、<strong>Skill</strong> 和<strong>記憶</strong>，再照步驟檢查買菜清單。</td></tr>
 </tbody>
 </table>
 </div>
 
 <a id="track-a使用現成的-agent"></a><a id="track-a直接使用-ai-agent"></a><a id="-路線-a直接用-ai-agent"></a>
 ### <img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> 路線 A：用 Personal Agent
-**Personal Agent** 是現成的個人助手，例如 Meta Muse、Grok Bot。用 ChatGPT 這類聊天 App 也能練。手機或網頁就能做，不用學終端機。
+**Personal Agent** 是現成的個人助手，例如 Meta Muse、<a href="https://grok.com/product/bot"><img src="resources/ui/brands/grok-bot.png" alt="" width="20" align="absmiddle"> Grok Bot</a>。用 ChatGPT 這類聊天 App 也能練。手機或網頁就能做，不用學終端機。
 
 <details class="readme-fold" markdown="1">
 <summary>看 A1–A4 各站學什麼</summary>
@@ -84,10 +84,10 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">練習</th><th scope="col">這一站學什麼</th></tr></thead>
 <tbody>
-<tr><td><a href="branches/for-everyday-users.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>交代事情</a></td><td><strong>朋友沒說幾點，助手會自己猜嗎？</strong><br>核對提醒草稿，看時間有沒有標成「待確認」，再確認訊息還沒送出。</td></tr>
-<tr><td nowrap><a href="branches/for-everyday-users.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>連接與權限</a></td><td><strong>助手想看行事曆，該讓它做什麼？</strong><br>替兩個人找聚餐時間，看懂哪些權限用不到。</td></tr>
-<tr><td><a href="branches/for-everyday-users.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>做成 Skill</a></td><td><strong>每次約飯，都要從頭講一遍嗎？</strong><br>把約飯的步驟存成 Skill，換人、換時間都試試看。</td></tr>
-<tr><td><a href="branches/for-everyday-users.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>串成流程</a></td><td><strong>約一次聚餐，怎麼從頭接到尾？</strong><br>把讀訊息、找時段、寫邀請和設提醒接起來，該問你時會停。</td></tr>
+<tr><td><a href="branches/for-everyday-users.md#reminder-practice"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A1</strong><br>交代事情</a></td><td><strong>客戶問了哪兩件事？</strong><br>讀一封改期信，找出時間和費用兩個問題。</td></tr>
+<tr><td nowrap><a href="branches/for-everyday-users.md#agent-permissions"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A2</strong><br>連接與權限</a></td><td><strong>我有空，就能答應嗎？</strong><br>查講師的空檔和合約，只開放需要的權限。</td></tr>
+<tr><td><a href="branches/for-everyday-users.md#make-a-skill"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A3</strong><br>做成 Skill</a></td><td><strong>怎麼回才像我？</strong><br>把改期步驟寫成 Skill。參考舊信的語氣，費用看這次的合約。</td></tr>
+<tr><td><a href="branches/for-everyday-users.md#build-a-workflow"><img class="course-symbol" src="resources/ui/course/workflow.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A4</strong><br>串成流程</a></td><td><strong>客戶答應了，就能改嗎？</strong><br>收到回信後再查行事曆。講師臨時有會，先保留原預約。</td></tr>
 </tbody>
 </table>
 </div>
@@ -109,7 +109,7 @@
 <tr><td nowrap><a href="tracks/cli/A1-cli-intro.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>改一行，再還原</a></td><td><strong>照著說明打指令，怎麼找不到檔案？</strong><br>讓助手進資料夾找原因，只改一行，再練習還原。</td></tr>
 <tr><td nowrap><a href="tracks/cli/code-and-test.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>改程式，跑測試</a></td><td><strong>改完程式，怎麼知道沒弄壞？</strong><br>買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</td></tr>
 <tr><td><a href="tracks/cli/A2-cli-workflow.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>存規則，做 Skill</a></td><td><strong>每次都要重講一次嗎？</strong><br>把「改完跑測試」存成規則，開新對話它還記得。再把分享前檢查做成<strong>技能（Skill）</strong>。</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>接工具</a></td><td><strong>食譜放在別的資料夾，助手讀得到嗎？</strong><br>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上食譜，只開放讀取，再確認它讀不到旁邊的日記。</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>接工具</a></td><td><strong>食譜放在別的資料夾，助手讀得到嗎？</strong><br>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上食譜，只准讀取。日記要在這條連線的範圍外。</td></tr>
 <tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>哪些事它可以自己做，哪些要先問我？</strong><br>路線 B 改助手現成的設定。</td></tr>
 <tr><td nowrap><a href="tracks/cli/A3-cli-production.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>從需求跑到合併</a></td><td><strong>從一句話的需求，怎麼走到新版本？</strong><br>先看計畫，再讓助手改。上傳後由 GitHub 再測一次，最後由你決定要不要合併。</td></tr>
 </tbody>
@@ -157,28 +157,28 @@
 - <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> [操作網頁](stages/08-agent-interfaces.md)　三條路線都能學。只想查上課時間，助手該按「立即報名」嗎？
 - <img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> [進階設計](stages/07.5-advanced-agentic-concepts.md)　適合路線 B、C。多加一道檢查，真的值得嗎？
 
+<details markdown="1">
+<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> 用「查天氣」看懂各章的名詞</summary>
+
+- [Stage 2](stages/02-prompt-engineering.md) · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
+- [C1](stages/03-tool-use-and-hello-agent.md) · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
+- [C2](stages/06-memory-rag.md) · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
+- [C3](stages/04-agent-frameworks.md) · 先畫工作流程圖（**Workflow Graph**），再用框架實作。知道城市就查天氣，沒寫城市就先問。
+- [B、C 共用](stages/harness-and-loop.md#harness) · 可用的工具和必須遵守的規則，都是執行架構（**Harness**）的一部分。
+- [C4](stages/07-multi-agent-production.md) · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
+- [進階設計](stages/07.5-advanced-agentic-concepts.md) · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
+
+查一次天氣，就能同時用到 Prompt、Context、Harness、Loop 和 Graph。它們各有用途，並不是五層固定的架構。
+</details>
+
 <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> **什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
 <details class="readme-fold" markdown="1">
 <summary>看三條路線各要先完成什麼</summary>
 
-- **路線 A** 做完 A1 的提醒草稿，就能[用助手比價](CAPSTONE.md#track-a-project)，建議用電腦做。A1–A4 都做過會更順。
+- **路線 A** 用手機就能做 A1–A4。做完 A1 的改期信練習，就能試著[用助手比價](CAPSTONE.md#track-a-project)。核對附件、更新 Excel 時，用電腦比較方便。
 - **路線 B** 完成 Stage 0–3、B1–B5 和 B、C 共用，就能做同一個專題。
 - **路線 C** 通過 Stage 0–3、C1–C4 和 B、C 共用的自我檢查，就能[做一個比價工具](CAPSTONE.md#track-b-project)。
-</details>
-
-<details markdown="1">
-<summary><img class="course-symbol" src="resources/ui/course/researcher.webp" width="28" height="28" align="absmiddle" alt=""> 用「查天氣」看懂各章的名詞</summary>
-
-- Stage 2 · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
-- C1 · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
-- C2 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
-- C3 · 先畫工作流程圖（**Workflow Graph**），再用框架實作。知道城市就查天氣，沒寫城市就先問。
-- B、C 共用 · 可用的工具和必須遵守的規則，都是執行架構（**Harness**）的一部分。
-- C4 · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
-- 進階設計 · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
-
-查一次天氣，就能同時用到 Prompt、Context、Harness、Loop 和 Graph。它們各有用途，並不是五層固定的架構。
 </details>
 
 <a id="依你的身分繼續走"></a>
@@ -196,7 +196,7 @@
 <tr><td>開發者</td><td><a href="branches/for-developer.md#first-exercise">改一句專案說明</a><br>只改了那一句嗎？</td></tr>
 <tr><td>教師</td><td><a href="branches/for-teacher.md#first-exercise">設計 15 分鐘的影子實驗</a><br>科學解釋正確嗎？</td></tr>
 <tr><td nowrap>知識工作者</td><td><a href="branches/for-knowledge-worker.md#first-exercise">從會議紀錄列出待辦事項</a><br>誰負責？何時完成？</td></tr>
-<tr><td>日常使用者</td><td><a href="branches/for-everyday-users.md#reminder-practice">寫一則提醒草稿</a><br>有沒有猜測時間？</td></tr>
+<tr><td>日常使用者</td><td><a href="branches/for-everyday-users.md#reminder-practice">讀一封改期信</a><br>也能試著寫一則提醒（A4）</td></tr>
 </tbody>
 </table>
 </div>
@@ -225,7 +225,7 @@
 <thead><tr><th scope="col">用途</th><th scope="col">入口</th><th scope="col">什麼時候用？</th></tr></thead>
 <tbody>
 <tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">開始</th><td><a href="resources/setup-guide.md">零基礎設定指南</a><br>⭐⭐⭐⭐⭐</td><td>第一次安裝工具</td></tr>
-<tr><td><a href="docs/HOW_TO_USE.md">寫程式的練習怎麼做（路線 C）</a><br>⭐⭐⭐⭐⭐</td><td>準備做第一個練習</td></tr>
+<tr><td><a href="docs/HOW_TO_USE.md">怎麼用這份學習地圖？</a><br>⭐⭐⭐⭐⭐</td><td>準備做第一個練習</td></tr>
 <tr><td><a href="PROGRESS.md">學習進度表</a><br>⭐⭐⭐⭐</td><td>記下進度，找下一站</td></tr>
 </tbody>
 <tbody>
@@ -244,14 +244,14 @@
 </details>
 
 ### 認識這些 AI 工具與模型
-看到不認識的名字，可以從這裡連到官方網站。
 
 <details class="readme-fold" markdown="1">
-<summary>看 7 個常見的工具與模型</summary>
+<summary>看 8 個工具與模型的官網</summary>
 
 <ul class="aaz-brand-links" role="list">
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Anthropic · Claude Code</strong></a> · 在終端機用的程式開發助手。</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Google Antigravity</strong></a> · AI 程式工作環境。</li>
+<li><a href="https://gemini.google.com/"><img class="aaz-brand-icon" src="resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Gemini</strong></a> · Google 的 AI 助手和模型系列。</li>
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle"></picture> <strong>OpenAI</strong></a> · GPT 模型與 Codex。</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24" align="absmiddle"> <strong>DeepSeek</strong></a> · 可以寫程式呼叫的語言模型。</li>
 <li><a href="https://hermesagent.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Hermes Agent</strong></a> · 可在本機執行的 AI 助手。</li>

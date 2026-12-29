@@ -2,8 +2,8 @@
 
 # dsh-godot-bridge
 
-[![version](https://img.shields.io/badge/version-0.3.3-58a6ff?style=flat-square)](https://github.com/QiNuoTu/dsh-godot-bridge/releases)
-[![DSH](https://img.shields.io/badge/DSH-0.3.0%20~%200.4.0-1f6feb?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![version](https://img.shields.io/badge/version-0.3.6-58a6ff?style=flat-square)](https://github.com/QiNuoTu/dsh-godot-bridge/releases)
+[![DSH](https://img.shields.io/badge/DSH-0.4.0%20~%200.5.0-1f6feb?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 [![Godot](https://img.shields.io/badge/Godot-4.8-478cbf?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org)
 [![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
 [![based on](https://img.shields.io/badge/based%20on-Smalldy%2Fgodot--bridge-8b949e?style=flat-square)](https://github.com/Smalldy/godot-bridge)
@@ -19,10 +19,24 @@ DSH 插件：**Godot 4.x 全栈游戏开发**。让 AI 通过 TCP 交互服务�
 ### 文档与版本线
 
 - **[给其他 AI / Agent 的兼容接入说明](docs/agent-compatibility.md)**：面向其他 AI / Agent（Codex、Claude Code、Python/Node 脚本、其他 DSH 插件）的接入契约——DSH 技能门禁、非侵入 `launch.gd` 外部启动、TCP 换行 JSON 协议（protocol 9）、单客户端/单在途并发规则、端口接管与进程所有权、Variant 与 64 位整数编码、排错手册，附 Python 与 Node 客户端示例。
-- **[API 文档](docs/api-reference.md)**：插件导出与宿主接口、环境变量、14 个 `godot_*` 工具的完整参数表与说明、126 条游戏内 TCP 命令的键/action/枚举/语义约定、无头静态操作与工程分支白名单（由 `npm run docs:api` 自动生成）。
+- **[一页速查表](docs/cheatsheet.md)**：常用循环（eval → wait_frames → 截图 → 抽查 → stop）、短工具选型、eval/scratch 规则、截图与相机平滑、超时与收尾。也可以直接 `godot_command_spec({cheatsheet:true})` 取回。
+- **[API 文档](docs/api-reference.md)**：插件导出与宿主接口、环境变量、16 个 `godot_*` 工具的完整参数表与说明、126 条游戏内 TCP 命令的键/action/枚举/语义约定、无头静态操作与工程分支白名单（由 `npm run docs:api` 自动生成）。
 - **[文件文档](docs/file-structure.md)**：仓库目录与文件职责、服务端 `base.gd` + 20 个领域模块的继承链与命令归属、npm 打包白名单、生成脚本与测试套件说明。
 
-> 版本线说明：插件版本为 **0.x 系列**——**`0.3.0`** 是 TCP 服务端模块化拆分的正式基线（此前误标为 `3.0.0`），**`0.3.1`** 修复 DSH 0.3 参数 schema 校验导致的插件启用失败并补齐上述三份文档，**`0.3.2`** 修复真实使用反馈（`wait_frames` 别名、batch 整体 `success`、断言报错与 `store` 变量、eval 场景上下文与单行分号、`CPUParticles` 等），**`0.3.3`** 继续修复使用反馈（`click` 补齐按住状态的 motion 事件、新建项目自动 `--import`、`godot_screenshot` 默认落盘只回轻量路径）。DSH 引擎基线 `>=0.3.0-0 <0.4.0` 与游戏内协议 `protocol: 9` 均保持不变。
+> 版本线：插件保持 **0.x** 系列，**`0.3.0`** 为 TCP 服务端模块化基线，当前 **`0.3.6`**（DSH 兼容 `>=0.4.0-rc.1 <0.6.0`，游戏内协议 `protocol: 9` 不变）。
+
+<details>
+<summary>完整版本演进（0.3.0 → 0.3.6）</summary>
+
+- **0.3.0**：TCP 服务端模块化拆分基线（此前误标为 `3.0.0`）。
+- **0.3.1**：修复 DSH 0.3 参数 schema 校验导致的插件启用失败并补齐三份文档。
+- **0.3.2**：修复真实使用反馈（`wait_frames` 别名、batch 整体 `success`、断言报错与 `store` 变量、eval 场景上下文与单行分号、`CPUParticles` 等）。
+- **0.3.3**：修复使用反馈（`click` 补齐按住状态的 motion 事件、新建项目自动 `--import`、`godot_screenshot` 默认落盘只回轻量路径）。
+- **0.3.4**：继续吸收使用反馈（eval 宽松预处理与常见错误提示、持久 `scratch` 字典、精简工具描述并拆出 `godot_eval` / `godot_wait_frames` 短工具、cheat sheet、截图前自动重置 Camera2D 平滑、默认超时自适应）。
+- **0.3.5**：按 DSH 0.4 更新指南迁移到 DSH 0.4 基线（`^0.4.0-rc.1`，不再兼容 0.3）、修复 `package.json` 显示元数据导出、补齐图标与中英文简介。
+- **0.3.6**：将 DSH 兼容范围放宽到 `>=0.4.0-rc.1 <0.6.0`（覆盖 0.4.x 与 0.5.x），重制 README 头图，并折叠 README 长章节。
+
+</details>
 
 从规划、写代码、搭场景，到调试、截图复核、导出发布，一个插件覆盖整条流程——不是只有一堆远程控制命令。
 
@@ -36,14 +50,13 @@ DSH 插件：**Godot 4.x 全栈游戏开发**。让 AI 通过 TCP 交互服务�
 
 | | |
 |---|---|
-| DSH | **≥ 0.3.0（含 rc），< 0.4.0** |
+| DSH | **≥ 0.4.0-rc.1，< 0.6.0** |
 | Godot | 4.x（在 **4.8.stable** 上测试） |
-| Node | ≥ 24.22.3（或 ≥ 26.13.1）——DSH 0.3 自身的要求 |
+| Node | ≥ 24.22.3（或 ≥ 26.13.1）——DSH 0.4 自身的要求 |
 
-> **0.2.0 起不再支持 DSH 0.2.2 基线。** 0.3 把工具的可见性模型换掉了：`ctx.tools.register(tool, { when })` 的单步激活条件、
-> `ResolvedToolSet`、`ToolActivationContext` 全部移除，改为按 agent 声明的 `AgentToolRegistry`。插件必须跟着改，因此
-> `engines.dsh` 直接声明为 `>=0.3.0-0 <0.4.0`——装到 0.2.x 上会被 DSH 明确拒绝，而不是半残地跑起来。
-> 仍需 0.2.2 / 0.2.3 的部署请留在 **0.1.18**（`npm i dsh-godot-bridge@0.1.18`），那一条线只做安全修复。
+> **插件 0.3.5 起只支持 DSH 0.4 基线；0.3.6 进一步放宽到 `>=0.4.0-rc.1 <0.6.0`（覆盖 0.4.x 与 0.5.x），仍不再兼容 DSH 0.3 及更早版本。** DSH 0.4 将官方服务迁入 `std` 命名空间（`timer` → `std:timer`，本插件已移除未使用的 timer 注入）并延续按 agent 声明的 `AgentToolRegistry`。
+> `engines.dsh` 声明为 `>=0.4.0-rc.1 <0.6.0`——装到 0.3.x 或更早版本上会被 DSH 明确拒绝，而不是半残地跑起来；0.4.x / 0.5.x 均可加载。
+> 仍使用 DSH 0.3 的部署请留在 **0.3.4**（`npm i dsh-godot-bridge@0.3.4`）。
 
 ## 安装
 
@@ -68,6 +81,9 @@ dsh plugin --profile web add github:QiNuoTu/dsh-godot-bridge
 
 重启 DSH 后设置一次引擎路径——插件页 → dsh-godot-bridge → **Godot 可执行文件路径**，或让模型调用 `godot_set_engine_path`。本项目测试用的就是 Steam 版 4.8：`D:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe`。
 
+<details>
+<summary>历史升级须知（0.1.x → 0.3.0）</summary>
+
 > 升级到 0.1.7 之后请重启 DSH 并重新 `godot_run_project`：游戏内 autoload 协议升到了 4，旧实例会被明确拒绝而不是静默接管。
 >
 > 从 0.1.x 升到 0.2.0 时同样要重启 DSH：DSH 侧要从 0.2.2/0.2.3 升到 0.3.0，插件的注册方式也换了一套（见上面的黄色说明）。工具名、参数、返回值都没变，技能与开关行为也没变。
@@ -78,12 +94,14 @@ dsh plugin --profile web add github:QiNuoTu/dsh-godot-bridge
 >
 > 0.2.3（回到 2.0 基线的小版本号，全量合并 codex 分支能力）：协议升到 **9**。`godot_run_project` 改为**非侵入外部启动器**（`--script launch.gd`），不再向你的工程写入 `autoload/mcp_interaction_server.gd` 或修改 `project.godot`；`user://` 默认隔离为 `session` 模式（Windows 默认 `background:true` 在私有非输入桌面运行并隔离光标，不抢鼠标、静音、限 60 FPS）。若需沿用可见窗口或共享真实存档，传 `background:false` / `user_data:"shared"`。升级后重启 DSH 并重新 `godot_run_project`（协议低于 9 的旧实例会被明确拒绝）。
 
+</details>
+
 ## 工具
 
 | 分组 | 工具 |
 |---|---|
 | 引擎与实例 | `godot_set_engine_path` · `godot_ping` · `godot_run_project` · `godot_stop_project` · `godot_get_debug_output` |
-| 运行时交互 | `godot_command` · `godot_screenshot` · `godot_command_spec` · `godot_run_sequence` · `godot_profile` |
+| 运行时交互 | `godot_command` · `godot_eval` · `godot_wait_frames` · `godot_screenshot` · `godot_command_spec` · `godot_run_sequence` · `godot_profile` |
 | 无头执行 | `godot_run_headless` · `godot_headless_op` · `godot_validate_script` |
 | 项目与导出 | `godot_project_op` —— 一个入口七个分支：`create_project` · `create_script` · `set_setting` · `manage_autoloads` · `manage_input_map` · `manage_export_presets` · `export` |
 
@@ -91,7 +109,9 @@ dsh plugin --profile web add github:QiNuoTu/dsh-godot-bridge
 
 `godot_command` 携带约 100 条游戏内命令（场景树、属性、输入、动画、物理、UI、音频、网络）。它支持 **`commands=[{command, params}, ...]` 批量调用**：一次工具调用、一次往返顺序执行多条命令，返回 `{success, count, results: [{command, ...response}]}`。每条命令的参数键与合法 action 由服务端源码提取：运行 `npm run docs:params`，输出 `.agents/skills/godot-command-api/references/parameters.md` 与 `plugin/command-spec.json`。
 
-`godot_command_spec` 用来按需查这些键：不带参数列命令，带 `command` 给出该命令的 action 与顶层键，再加 `action` 给出该分支的键。每次只返回当前这一条切片，不会把整表读进上下文。它读的索引同时生成到 `plugin/command-spec.json`，随包发布。
+`godot_command_spec` 用来按需查这些键：不带参数列命令，带 `command` 给出该命令的 action 与顶层键，再加 `action` 给出该分支的键。每次只返回当前这一条切片，不会把整表读进上下文；`cheatsheet:true` 直接返回一页速查表。它读的索引同时生成到 `plugin/command-spec.json`，随包发布。
+
+高频路径已经拆成短工具：`godot_eval`（GDScript 求值 + 持久 `scratch` 字典）、`godot_wait_frames`（等渲染/物理帧）与 `godot_screenshot`，模型不必先读 `godot_command` 的长说明。`godot_command` 的说明已从约 4.3 KB 收敛到约 1.1 KB，其余细节按需从 `godot_command_spec`、速查表与技能文档获取。
 
 ### 按需加载（skill + 工具门禁）
 
@@ -104,8 +124,8 @@ dsh plugin --profile web add github:QiNuoTu/dsh-godot-bridge
 
 `godot-4-development` 拆成「主文件 + 24 份参考」：主文件只留必读部分（核心概念、渲染器选型）与两张索引，加载约 1,365 token；20 个领域（平台导出、编辑器、2D/3D 图形与物理、着色器、脚本、音频、导入、输入、导航、网络、国际化、窗口、移动端/XR、GUI、动画、文件、杂项）各一份，加上项目结构、工作流、节点选型、代码模板四份通用参考，都在 `references/` 下（每份 0.5–1.5 KB），用到哪个读哪个。
 
-- **14 个 `godot_*` 工具**只对「加载过任一技能」的 agent 可见。加载方式有两种：模型按描述自行调用 `skill`，或用户直接输入 `/godot-bridge` 或 `/godot-4-development`。`resume` / `fork` 之后靠请求头里保留的 `godot_*` 声明恢复，不需要重新加载。
-- 机制换成了 0.3 的写法：工具注册进独立的 `AgentToolRegistry`，再按 agent 用 `set(agent, names)` 声明它当下能看到哪些名字（0.2 的 `register(tool, { when })` 单步条件已被 DSH 移除）。因此门禁是**按 agent 生效**的：模型在别的会话里没加载过技能，那个会话就看不到这些工具，也不为它们付 token。
+- **16 个 `godot_*` 工具**只对「加载过任一技能」的 agent 可见。加载方式有两种：模型按描述自行调用 `skill`，或用户直接输入 `/godot-bridge` 或 `/godot-4-development`。`resume` / `fork` 之后靠请求头里保留的 `godot_*` 声明恢复，不需要重新加载。
+- 机制换成了 0.4 的写法：工具注册进独立的 `AgentToolRegistry`，再按 agent 用 `set(agent, names)` 声明它当下能看到哪些名字（0.2 的 `register(tool, { when })` 单步条件已被 DSH 移除）。因此门禁是**按 agent 生效**的：模型在别的会话里没加载过技能，那个会话就看不到这些工具，也不为它们付 token。
 - 约束与工具由同一份状态驱动。宿主没有 `skills` 服务时自动退回常驻提示词小节 + 工具始终可见，行为与旧版一致。`skills` 是可选依赖，不在入口的 `inject` 数组里——缺少它不会让插件整行静默不加载。
 - 兜底四条：`skills` 服务缺失、技能注册失败、`skill` 工具本身不可见、技能注册成功但加载失败——任何一条都会把名单恢复成「全部工具」。宁可多花钱，也不让插件变砖。
 
@@ -119,7 +139,12 @@ dsh plugin --profile web add github:QiNuoTu/dsh-godot-bridge
 
 **一轮开发完成后关闭后台引擎。** 不再需要运行时验证时调用 `godot_stop_project`，别把插件启动的 Godot 留在后台；接管的外部实例由用户在编辑器按 F8 或游戏内退出。
 
-## 实测
+## 实测与版本演进
+
+最新 **`0.3.6`**：DSH 兼容范围放宽到 `>=0.4.0-rc.1 <0.6.0`（0.4.x / 0.5.x）；`0.3.5` 完成 DSH 0.4 迁移、图标与显示元数据修复。
+
+<details>
+<summary>展开全部实测、性能数据与 0.1–0.3.6 版本演进</summary>
 
 独立测试工程（**Godot 4.8.stable**（Steam 版 `godot.windows.opt.tools.64.exe`）、Forward+、RTX 3060），全程只用 `godot_*` 工具驱动，不打开编辑器、不手改工程文件。验证方式是「改一次值 → 截一张图 → 看图确认」——回执说 success 不算数，画面变了才算。
 
@@ -328,11 +353,47 @@ mcp_interaction_server.gd (137 行：extends、_ready / _process / _physics_proc
 
 验证：`npm test` **250 条全部通过**（新增 `fixes-033.test.mjs` 13 条）；`npm run check` 通过；Godot 4.8.stable 实机脚本 `scripts/test/fixes_033.gd` 验证 `click` 事件序列 `press:1 → paint_motion → release:1`（模拟只在按住移动里落笔的绘制器，绘制计数 1）、1px `mouse_drag` 发送 `press → 2×paint_motion → release`、右键点击不误用左键 mask，全部 PASS；真实新建项目实机验证：导入前 headless 运行失败，自动 `--import` 后 `.godot/imported` 出现且加载 `icon.png` 输出 `TEX_OK=true`、exit 0；`scripts/test/fixes_032.gd` 原有实机回归全部 PASS。
 
+### 第十一轮：真实使用反馈修复（0.3.4）
+
+`0.3.4` 仍是在 **`0.3.0` 基线**之上的补丁小版本，DSH 基线 `>=0.3.0-0 <0.4.0` 与游戏内协议 **`protocol: 9`** 均保持不变。
+
+| 问题 | 修复 |
+|---|---|
+| eval 的 GDScript 包装限制多：不能对 Variant 用 `:=`、单行 `if` 后不能跟 `; return`、括号/冒号写错要等一轮才知道 | 新增宽松预处理（默认开启，`lenient:false` 关闭）：先编译原文，失败或检测到单行复合分号时自动重试——字符串/注释之外的 `:=` 改写为 `=`，单行 `if/elif/else/for/while` 中 `;` 后的语句按原缩进拆到下一行（并主动采用拆行版，避免原写法编译通过却静默返回 null）；成功回执带 `auto_fixed:true`、`auto_fixes` 与 `auto_fixed_code`。插件侧 `evalFixHints` 补充缺失冒号、括号/引号不闭合、`Expected end of statement`、混用缩进等由引擎原话触发的明确提示 |
+| 每次 eval 都重新查节点/搭状态，变量不能在 eval 之间保留 | 服务端实例持有持久 `scratch` 字典并按引用挂到每次 eval 包装节点：`scratch["key"] = value` 写入后下次 eval 仍可读；支持 `scratch:{...}` 预置合并、`scratch_clear:true` 清空，回执在非空时列出 `scratch_keys`；新起游戏实例自动清空 |
+| 工具说明过长（`godot_command` 一个工具 ~4.3 KB，列出几十种命令与大量 eval 细节），初用成本高 | 收敛密集工具描述：`godot_command` 约 1.1 KB、`godot_screenshot` 约 1.2 KB、`godot_run_sequence` 约 1.4 KB、`godot_profile` 约 0.9 KB，细节按需从 `godot_command_spec` 查；新增 `docs/cheatsheet.md` 一页速查（常用循环、eval/scratch、截图、超时、收尾），`godot_command_spec({cheatsheet:true})` 直接返回，README 与技能均提供入口 |
+| `godot_command` 承载太多常用路径，模型需要反复看长说明 | 拆分短工具：`godot_eval`（独立 eval + `scratch`/`scratch_clear`/`lenient`）与 `godot_wait_frames`（render/physics 帧等待），与 `godot_screenshot` 一起覆盖 eval → 等帧 → 截图 → 抽查的循环；既有 `godot_command` 调用保持兼容 |
+| 截图默认不重置 Camera2D 平滑：瞬移玩家后立刻截图会拍到滞后镜头 | 截图命令新增 `reset_smoothing`（默认 `true`）：抓帧前若当前 Camera2D 开启位置/旋转平滑，自动调用 `reset_smoothing()` 并回 `camera_smoothing_reset:true` + `smoothing_cameras`；传 `false` 不改动相机，回 `camera_smoothing_hint` 提示手动 `reset_smoothing()`。`capture_sequence` 与 `godot_screenshot` 多帧同样接入 |
+| 默认超时偏短：大一点的 eval/批量/测试计划常要手动传 `timeout_ms` | 新增 `plugin/lib/timeouts.mjs`：eval 按代码行数、`await`、循环、`create_timer` 估算（15s 起，最高 180s）；batch 按条目数每条 +1.5s（最高 180s）且批内 eval/等待帧各自放宽；`wait`/`wait_frames` 按帧数放宽；测试计划按步骤数与显式等待估算（小计划仍 50s，最高 600s）。显式 `timeout_ms` 仍优先，普通单条命令保持 15s 基线 |
+
+验证：`npm test` **262 条全部通过**（新增 `fixes-034.test.mjs` 12 条）；`npm run check` 通过；Godot 4.8.stable 实机脚本 `scripts/test/fixes_034.gd` 验证 `:=` on Variant 自动修正并返回 7、单行分号自动拆行返回预期值且 `lenient:false` 仍报 `single_line_compound`、无 `auto_fixed_code` 残留分号、原合法片段不误标自动修复、`scratch` 跨 eval 保留/合并/清空、Camera2D 平滑检测/默认重置/`false` 提示全部 PASS；`scripts/test/fixes_032.gd`（单行分号用例改传 `lenient:false` 验证严格模式）与 `scripts/test/fixes_033.gd` 原有实机回归全部 PASS。
+
+### 第十二轮：DSH 0.4 迁移与插件显示元数据（0.3.5）
+
+`0.3.5` 仍是在 **`0.3.0` 基线**之上的补丁小版本，但 DSH 基线升到 **`^0.4.0-rc.1`**（不再兼容 DSH 0.3），游戏内协议 **`protocol: 9`** 不变。
+
+- **DSH 0.4 更新指南迁移**：入口 `inject` 移除已迁到 `std:timer` 的未使用 `timer` 服务，`Config.godotPath` 直接使用 schemastery 3.21 的 `.volatile()`；`@deepseek-ai/dsh-tools` peer 改为 `^0.4.0-rc.1`、`@deepseek-ai/schemastery` 改为 `^3.21.0`；`ctx.tools.include(registry)` 经 `ctx.effect` 持有 disposer；`user://` 日志体积告警按 0.4 的 `fs.resolve()` + `fs.stat(target)` 调用。
+- **package.json 与显示元数据修复**：`exports` 补齐 `./icon`、`./locale/*.json`、`./package.json`，`files` 加入 `icon.svg` 与 `locale/*.json`，新增 `icon` 字段；插件页不再回退为空描述或默认图标。
+- **图标与简介**：新增原创 36×36 透明矢量图标 `icon.svg`（拱桥 + 播放三角形，表达 DSH ↔ Godot 桥接），以及 `locale/en.json`、`locale/zh.json` 中的 `meta.title` / `meta.description`。
+
+验证：`npm test` **267 条全部通过**（新增 `dsh040-upgrade.test.mjs` 5 条；`docs.test.mjs` 的 `gen-docs --check` 子进程在受限沙箱中无法 spawn，已直接运行 `node scripts/gen-docs.mjs --check` 验证一致）；`npm run check` 通过；用 DSH 0.4.0-rc.1 自带 `evaluatePluginCompatibility` 校验无未满足要求，`readPluginMeta` 正确读出中英文标题/简介与图标；临时 profile 安装并启动 DSH 0.4.0-rc.1 无插件禁用/跳过告警，组合配置包含 `tool-dsh-godot-bridge` 行。
+
+### 第十三轮：兼容范围放宽、头图重制与 README 折叠（0.3.6）
+
+`0.3.6` 仍是在 **`0.3.0` 基线**之上的补丁小版本：DSH 兼容范围由 `^0.4.0-rc.1` 放宽为 `>=0.4.0-rc.1 <0.6.0`（覆盖 0.4.x 与 0.5.x），peer `@deepseek-ai/dsh-tools` 同步放宽；重制 README 头图并更新图标、版本与兼容范围标注；将 README 中的历史升级须知、实测与版本演进、上游修复与迁移对照折叠为 `<details>`，常用安装、工具与规则保持可见。游戏内协议 **`protocol: 9`** 不变。
+
+验证：`npm run check` 通过；267 条单元测试全部通过（`dsh040-upgrade.test.mjs` 断言同步更新为 `>=0.4.0-rc.1 <0.6.0`）；`node scripts/gen-docs.mjs --check` 一致。
+
 ### 未覆盖
 
 `multiplayer` 的完整双向互通（服务端 ↔ 客户端）、`rpc`、导出分支、XR 与移动端、长时间稳定性（单轮最长约 50 分钟）、编辑器内运行与独立运行的行为差异。
 
+</details>
+
 ## 相对上游的修复
+
+<details>
+<summary>展开完整修复列表</summary>
 
 - `godot_run_headless` 可用（上游报 `subprocess is not defined`）
 - `await_signal` 改为非阻塞两段式（`await_signal` → `await_signal_poll`），并回传信号实参
@@ -347,7 +408,12 @@ mcp_interaction_server.gd (137 行：extends、_ready / _process / _physics_proc
 - `environment` 的 `set` 分支写进 actions（此前只声明 `get`，按 spec 传 `get` 带参数会静默无变化）；拼错的 action 现在明确报错，不再被当成 `set`
 - 未知参数键在回执里以 `warnings` 报出（此前被 `params.has()` 静默跳过，`success: true` 让人以为设上了）
 
+</details>
+
 ## 从 DSH 0.2 迁移过来（0.2.0 的破坏性变更）
+
+<details>
+<summary>展开迁移对照表</summary>
 
 按官方 `docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots` 与 `v0.2.3-alpha.1/node-24-22-3` 两条指南处理，逐条对照如下：
 
@@ -362,11 +428,13 @@ mcp_interaction_server.gd (137 行：extends、_ready / _process / _physics_proc
 
 对使用者可见的变化只有一条：**0.2.0 要求 DSH ≥ 0.3.0**。工具名、参数、回执字段、技能名、配置项（`godotPath`）全部不变。
 
+</details>
+
 ## 开发
 
 ```bash
 npm run check     # 插件契约检查
-npm test          # 回归测试（参数封装 + await_signal + 激活门禁 + 批量命令 + 路径/截图/eval 运行时 + 启动参数/退出报告/序列工具 + 日志诊断/合并 + 输出整形与测试计划 + JSON/校验/工程生成 + 0.3.2/0.3.3 反馈修复，共 250 条）
+npm test          # 回归测试（参数封装 + await_signal + 激活门禁 + 批量命令 + 路径/截图/eval 运行时 + 启动参数/退出报告/序列工具 + 日志诊断/合并 + 输出整形与测试计划 + JSON/校验/工程生成 + 0.3.2/0.3.3/0.3.4 反馈修复 + DSH 0.4 迁移与 0.4~0.5 兼容范围契约，共 267 条）
 npm run docs:params   # 从服务端源码重新生成命令/动作索引
 
 # 需要本机 Godot 的实机回归（信号参数传递；本项目在 4.8 上验证）
@@ -374,6 +442,9 @@ $GODOT --headless --path . --script scripts/test/signal_arity.gd
 ```
 
 ## 致谢
+
+<details>
+<summary>展开完整致谢</summary>
 
 本插件基于上下游项目的工作：
 
@@ -383,6 +454,8 @@ $GODOT --headless --path . --script scripts/test/signal_arity.gd
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** —— 插件所依赖的宿主框架，以及 `skills` / `tools` / `systemPrompt` 的服务契约。
 - **[KKqqCat/codex-godot-bridge](https://github.com/KKqqCat/codex-godot-bridge)** —— 基于本项目衍生的 Codex 专用姊妹版本（同样在 [Smalldy/godot-bridge](https://github.com/Smalldy/godot-bridge) 之上演进）。本项目先后从它那里吸收合并了大量关键设计：`pause_game` 深度冻结/`inspect` 与冻结态 `step_frames`、`await_signal` 当帧暂停与 `wait_for` 条件等待、`state` 属性快照与恢复、`ui` 标准控件语义操作与 `uv` 点击、`key_press` 和弦输入、`clip` 前后帧滚动缓存与静音 MJPEG AVI、`screenshot` 像素探针/`compare_to` 与 `capture_sequence` 联系表、`get_scene_tree` 紧凑行视图与快照差异、`profile` 事件时间线/标记/基线对比、`eval` 编译槽复用与缩进归一化；以及 **0.2.3** 并入的非侵入 `--script` 外部启动器、`user_data` 存档隔离、Windows 私有桌面与光标隔离守卫、测试计划（模板/`dry_run`/强类型与视觉断言/失败取证/`report.json`）、输出整形与游标分页、64 位整数精确处理与录像 AVI 封装校验。在此向作者 **KKqqCat** 致以诚挚谢意。
   - **宿主选择引导**：**Codex 用户请直接前往 [KKqqCat/codex-godot-bridge](https://github.com/KKqqCat/codex-godot-bridge)**，按其 README 完成 Codex 的 MCP 注册与安装（它原生维护 Codex stdio 服务与接入脚本）；**DSH 用户继续使用本仓库**。两边都在各自宿主的原生工具链里发挥最佳效果，无需互相替代。
+
+</details>
 
 ## 许可证
 

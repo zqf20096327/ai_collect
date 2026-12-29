@@ -3,7 +3,12 @@
   Leon
 </h1>
 
-<p align="center"><em>Your open-source personal AI assistant.</em></p>
+<p align="center">Your open-source personal AI assistant.</p>
+
+<p align="center">
+  <em>The Internet has enough AI slop.<br>
+  We started building Leon in 2017, by pure passion and obsession for personal AI.</em>
+</p>
 
 <p align="center">
   🇬🇧 <a href="./README.md">English</a> ·
@@ -39,12 +44,12 @@
 
 **Windows** may show a warning. The installer is unsigned while we wait for our signing certificate.
 
-[mac-arm64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.42/leon-desktop-2.0.0-alpha.0.42-mac-arm64.dmg
-[win-x64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.42/leon-desktop-2.0.0-alpha.0.42-win-x64.exe
-[appimage-x64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.42/leon-desktop-x86_64.AppImage
-[deb-x64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.42/leon-desktop-2.0.0-alpha.0.42-linux-amd64.deb
-[appimage-arm64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.42/leon-desktop-arm64.AppImage
-[deb-arm64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.42/leon-desktop-2.0.0-alpha.0.42-linux-arm64.deb
+[mac-arm64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.44/leon-desktop-2.0.0-alpha.0.44-mac-arm64.dmg
+[win-x64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.44/leon-desktop-2.0.0-alpha.0.44-win-x64.exe
+[appimage-x64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.44/leon-desktop-x86_64.AppImage
+[deb-x64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.44/leon-desktop-2.0.0-alpha.0.44-linux-amd64.deb
+[appimage-arm64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.44/leon-desktop-arm64.AppImage
+[deb-arm64]: https://github.com/leon-ai/leon/releases/download/v2.0.0-alpha.0.44/leon-desktop-2.0.0-alpha.0.44-linux-arm64.deb
 
 <details>
 <summary>Run from source</summary>

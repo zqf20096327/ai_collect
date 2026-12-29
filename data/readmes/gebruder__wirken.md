@@ -128,7 +128,7 @@ routes messages to the agent, and serves a WebChat UI at
 one-time login URL, or `wirken webchat open --browser`, which also opens it:
 
 ```
-  wirken v3.6.10
+  wirken v3.6.11
   ──────
 
   Provider: ollama/llama3.2
@@ -185,7 +185,7 @@ stay readable:
 
 ```bash
 wirken audit log --all --format json > wirken-audit-export.json
-cp ~/.wirken/audit.db wirken-audit-backup.db
+wirken backup wirken-backup.zip
 ```
 
 Then, in order, because the first two steps call the binary:
@@ -343,6 +343,7 @@ In defender mode Lyrik also checks a fix. For each confirmed finding it writes (
 [Credentials and OAuth scopes](docs/credentials.md) ·
 [Cost monitoring](docs/cost-monitoring.md) ·
 [Proxy mode](docs/proxy.md) (other clients' model calls and tool calls through Wirken: [inference](docs/inference-proxy.md), [MCP tools](docs/proxy-mcp.md), [JWTs from an identity provider](docs/proxy-identity.md), [contained runs](docs/proxy-run.md), [archive, redaction and export](docs/proxy-archive.md)) ·
+[Running Pi under Wirken](docs/run-a-coding-agent.md) ·
 [Getting the chain out](docs/siem-forwarder.md) (SIEM, hooks, OpenTelemetry) ·
 [Imported archives](docs/imported-archives.md)
 

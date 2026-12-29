@@ -8,7 +8,7 @@
 
 You @ the bot in a Feishu thread. It runs on your machine — reading your real codebase, executing commands, opening MRs — and posts the result back. Connect a workspace that already works with Claude Code, Codex, or Gemini (Antigravity), or create a managed one. Larkway connects Feishu triggers to that local runtime.
 
-**Current release: v0.3.114**
+**Current release: v0.3.117**
 
 ---
 
@@ -214,6 +214,7 @@ for agents that should participate in the same knowledge repository. See
 - **Codex runtime pre-checks** — `larkway doctor` validates Codex state directory writability before start
 - **OS-service daemon** — `larkway start` registers the bridge with launchd (macOS) / systemd (Linux): survives reboots and auto-restarts on crash; `larkway stop` stops it and disables autostart
 - **Topic ↔ Feishu task handle** — turn a topic into a Feishu task and the agent claims it, then keeps its lifecycle (done/failed/reopened, stalled, handed off, overdue) in sync automatically — see below
+- **Proactive group lobby & native Group Announcement dashboard** — for focused `<10`-person mission groups (`group_lobby`), combines low-noise main-chat triage, 3-state ambient intake (`drop` / `absorb` / `deliver`), dedicated topic execution, and an in-app `📢 Group Announcement` Agent Info Dashboard (auto-compatible with both `docx` and legacy `doc` chats) — see [docs/group-lobby.md](docs/group-lobby.md)
 
 ---
 

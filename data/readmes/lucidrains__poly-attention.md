@@ -27,6 +27,33 @@ tokens = torch.randn(1, 1024, 512)
 out = attn(tokens) # (1, 1024, 512)
 ```
 
+A linear (kernel) variant of order-2 poly attention, and its arbitrary-order form
+
+```python
+import torch
+from poly_attention import LinearPolyAttention, LinearNPolyAttention
+
+attn = LinearPolyAttention(
+    dim = 512,
+    heads = 8,
+    dim_head = 64
+)
+
+attn_n = LinearNPolyAttention(
+    dim = 512,
+    order = 3,
+    heads = 8,
+    dim_head = 64
+)
+
+tokens = torch.randn(1, 1024, 512)
+
+out = attn(tokens)      # (1, 1024, 512)
+out_n = attn_n(tokens)  # (1, 1024, 512)
+```
+
+See `train_function_composition_linear_attn.py` for a single-layer demonstration on the function composition task.
+
 A Vision Transformer based on Poly-Attention
 
 ```python

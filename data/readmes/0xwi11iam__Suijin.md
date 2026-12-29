@@ -1,3 +1,9 @@
+# ⚠️ NOTICE
+
+> **Sorry to inform that Suijin is under a full rebuild in Rust with better features and more efficiency coming soon. This project is still under active development.**
+
+---
+
 # Suijin
 
 <p align="center">

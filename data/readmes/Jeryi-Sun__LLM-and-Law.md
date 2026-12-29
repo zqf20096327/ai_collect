@@ -75,6 +75,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- AEGIS: On-Device, Reversible Redaction of Client Information in Lawyers' Prompts to Cloud Language Models [paper](https://arxiv.org/abs/2612.43974) — Replaces client identifiers locally before lawyers send prompts to cloud language models, while keeping public legal citations readable. It removed 89.0% of direct identifiers on held-out synthetic prompts; residual disclosure remains possible.
+
 - BASH@GermEval Shared Task 2026: Transformer Ensembles for German Harmful Content Detection in Social Media [paper](https://arxiv.org/abs/2612.36733) — Includes a GermEval subtask classifying German social-media posts using defamation labels defined by Sections 185–187 StGB. The GBERT-Large plus Qwen2.5-7B submission scored 0.76 macro F1 on this subtask; it is not a legal determination.
 
 - The Law in Force, Not Yet Online: A Staged Evaluation of German Legislative Consolidation [paper](https://arxiv.org/abs/2612.35459) — Evaluates a staged LLM pipeline for applying 1,862 amendments across four German statutes. It matched the later consolidated text exactly for 56.4% of units versus 37.2% for direct editing with the same model; unresolved and substantive errors preclude replacing authoritative sources.
@@ -564,6 +566,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Benchmarking LLM Compliance with China AI Generated Content Regulations [paper](https://arxiv.org/abs/2609.19989)
 - Before the Arrest: Benchmarking LLMs on Criminal Profiling from Incomplete Evidence [paper](https://arxiv.org/abs/2609.19965)
 - Linguistic Triggers of Gender and Racial Bias in Open-Weight LLMs Applied to Recruitment [paper](https://arxiv.org/abs/2609.18106)
-- Legal LLM Hallucination Should Be Evaluated as Failure of Legal Warrant [paper](https://arxiv.org/abs/2609.17546)
-- Few-Shot Degradation Is Not What It Seems: Behavioral Evidence, Representation Analysis, and a Random-Text Control Across 12 Models, 2 Tasks, and 2 Architectures [paper](https://papers.cool/arxiv/2609.15990)
-- CiteGuard-RAG: A Validation-Centered AI System for Evidence-Grounded Question Answering [paper](https://p
+- Legal LLM Hallucination Should Be

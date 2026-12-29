@@ -21,8 +21,6 @@ bunx get-shit-pretty
 
 <br>
 
-*"GSD gets shit done. GSP gets shit pretty."*
-
 *Brief to build. In your terminal.*
 
 <br>
@@ -404,9 +402,8 @@ GSP works across all major AI coding tools. The installer converts Claude Code's
 | Skills | 35 | 35 | 35 | 35 |
 | Agents | 13 | 13 | 13 | — |
 | Slash syntax | `/gsp-command` | `/gsp-command` | `/gsp-command` | `$gsp-command` |
-| MCP servers | Figma + GitHub | — | — | — |
 | Statusline hooks | Yes | — | — | — |
-| Prompts + templates | Yes | Yes | Yes | Yes |
+| Templates | Yes | Yes | Yes | Yes |
 
 ### Runtime directories
 
@@ -489,7 +486,7 @@ Select individual skills to install. Works with Claude Code, Cursor, Copilot, Ge
 
 ## Security
 
-**What the installer writes.** `bin/install.js` uses only Node builtins: no network, no child processes, no `postinstall` script, zero production dependencies. It copies skills, agents and templates into the runtime directory you choose (see the table above), plus, for Claude Code, `hooks/gsp-statusline.js` and `hooks/statusline-dispatcher.js` (no other hook script), a `gsp-manifest.json` listing what it created, and a one-time `settings.json.gsp-bak` before it first changes your `settings.json`. The only key it writes to `settings.json` is `statusLine`, and if you already have one it asks first (non-interactive installs keep yours unless you pass `--force-statusline`). `--uninstall` removes it.
+**What the installer writes.** `bin/install.js` uses only Node builtins: no network, no child processes, no `postinstall` script, zero production dependencies. It copies skills, agents and templates into the runtime directory you choose (see the table above), plus, for Claude Code, `hooks/gsp-statusline.js` (no other hook script), a `gsp-manifest.json` listing what it created, and a one-time `settings.json.gsp-bak` before it first changes your `settings.json`. The only key it writes to `settings.json` is `statusLine`, and if you already have one it asks first (non-interactive installs keep yours unless you pass `--force-statusline`). `--uninstall` removes it.
 
 **Which hooks run.** Only the statusline, on each render. It reads `.design/` state and the client's stdin JSON locally. `gsp/hooks/hooks.json`, `claude-settings.template.json` and the scripts they call are not in the npm package. They are this repo's development hooks (local `bash` scripts: a runtime-dir edit guard, eslint on edited files, deliverable-size checks). They are available from a clone of the repo only.
 
@@ -582,7 +579,7 @@ See [CLAUDE.md](CLAUDE.md) for editing rules, architecture details, and key file
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](LICENSE) for details, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for code GSP reuses.
 
 ---
 

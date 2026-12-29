@@ -262,6 +262,10 @@ This section covers resources related to Model Context Protocol (MCP) servers fo
 
 * 📊 [PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window? (arXiv:2612.13924)](https://arxiv.org/abs/2612.13924) **[Paper/Benchmark]** - Agents scan 200 recent commits across five repos for silent high-severity security fixes before any advisory exists; the best agent misses 59% of the 89 fixes.
 
+* 📊 [WiREBench: Evaluating AI Agents' Capabilities in Reverse-Engineering Black-Box Applications in the Real World (arXiv:2612.06370)](https://arxiv.org/abs/2612.06370) **[Paper/Benchmark]** - Live benchmark of 22 proprietary network-crypto protocols from popular mobile apps that agents must reverse-engineer and exploit via dynamic instrumentation; run across 628 apps, it confirmed 63 protocol vulnerabilities.
+
+* 📊 [Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries (arXiv:2611.33486)](https://arxiv.org/abs/2611.33486) **[Paper/Benchmark]** - DeepBinary: agents hunt bugs in 12 closed-source Windows kernel binaries with a disassembler and kernel debugger, with every crash PoC replayed on fresh VMs; models found 200+ vulnerabilities (146 previously unknown) worth an estimated $661K in bounties.
+
 ---
 
 ## How to Navigate & Contribute

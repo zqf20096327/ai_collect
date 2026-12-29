@@ -8,15 +8,39 @@
 
 **简体中文** · [English](README.en.md)
 
-[![Release](https://img.shields.io/badge/release-V1.2.5f1-blue?style=flat-square)](#-项目状态)
+[![Release](https://img.shields.io/badge/release-V1.2.7f1-blue?style=flat-square)](#-项目状态)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-11.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com)
 [![Language](https://img.shields.io/badge/language-C%23-239120?style=flat-square)](https://learn.microsoft.com/dotnet/csharp/)
 [![Backends](https://img.shields.io/badge/RHI-D3D12%20%C2%B7%20D3D11%20%C2%B7%20Vulkan%20%C2%B7%20OpenGL%20%C2%B7%20Metal%20%C2%B7%20WebGPU%20%C2%B7%20WebGL2-informational?style=flat-square)](#-图形与渲染)
 
-🎉 **V1.2.5f1（XHub 0.1.5）—— MIT 协议正式开源，完整支持微信 / 抖音小游戏实机链路与 XHub 自更新 / 游戏库。**
+🎉 **V1.2.7f1（XHub 0.1.6）—— MIT 协议正式开源，完整支持微信 / 抖音小游戏实机链路、CLI/MCP 实时场景编辑与 XHub 安装续传 / 游戏库。**
 
 </div>
+
+---
+
+### 🤖 [用 AI 做第一个游戏，无需命令行](articles/getting-started/ai-first-game.md)
+
+[安装 XEngine 编辑器](articles/getting-started/installation.md) 后，在能操作本机文件、执行命令的 AI 编程助手里打开一个**空文件夹**，复制下面这段话。完整编辑器自带工具，无需单独安装 CLI 或配置环境变量。
+
+```text
+请从 XHub 的 installations.json 或编辑器安装目录找到随附的 tools/xengine-cli
+（Windows 带 .exe），用完整路径调用。找不到时请问我编辑器装在哪里。
+在当前文件夹下新建 CrystalRun 工程并启动编辑器，不覆盖已有文件。
+自己执行命令，读取新工程的 AGENTS.md，做一个用 WASD 移动、收集三颗水晶的小游戏。
+显示收集进度，集齐后显示胜利，按 R 重开。保存后进入 Play，模拟按键验证移动、
+计分、胜利和重开，检查日志，修复问题并复测。最后给我工程路径、试玩方法、
+开局和胜利截图，以及逐项测试结果。没测到的请标明原因。
+```
+
+**[已有工程加功能、只试玩找问题、连接排障 → 复制完整提示词](articles/getting-started/ai-first-game.md)**
+
+---
+
+<img src="docs/readme/xengine-lvbu.gif" width="100%" alt="XEngine 吕布实机演示 —— 高清 3D 渲染与战斗表现" />
+
+<div align="center"><sub>XEngine 实机演示 · 高清 3D 渲染与角色战斗表现</sub></div>
 
 ---
 
@@ -165,13 +189,13 @@ dotnet run --project XEngine.Editor                 # 或：--graphics=vulkan|d3
 `sh Tools/run-editor-vulkan-macos.sh`。脚本会编译编辑器并通过 Vulkan 打开内置项目选择器。
 追加 `--project "/项目路径"` 可直接打开项目。构建和运行日志保存在 `Build/Logs/vulkan-*.log`。
 
-**接入 AI Agent** —— 把任意 MCP 客户端指向离线 Host（`xengine-cli`），或以 `--serve` 启动编辑器
-同时开放运行时工具。`cli/skills/` 记录了每个工作流。NuGet 依赖来自 nuget.org；配套库以源码形式
-内置 `ThirdParty/`。
+**接入 AI Agent** —— [直接复制创作和测试提示词](articles/getting-started/ai-first-game.md)，或查看
+[xengine 与 MCP](articles/getting-started/cli-and-mcp.md) 配置编辑器自动连接。各工作流见 [AI 技能目录](cli/skills/README.md)。
+NuGet 依赖来自 nuget.org，配套库以源码形式内置 `ThirdParty/`。
 
 ## 📌 项目状态
 
-**V1.2.5f1（XHub 0.1.5）—— 正式开源版本。** 运行时、编辑器、渲染器（含 D3D11 兼容回退与硬件光追管线）、
+**V1.2.7f1（XHub 0.1.6）—— 正式开源版本。** 运行时、编辑器、渲染器（含 D3D11 兼容回退与硬件光追管线）、
 微信 / 抖音小游戏（M1–M8 全链路）、物理、音频、动画、UI、资产管线、独立打包、崩溃上报与 AI 工具链均已开源
 （测试工程暂不随公开源码快照分发）。XHub 0.1.5 新增「游戏库」展示页、免 API 限流在线发行列表拉取、
 自更新蓝点提示以及对齐 Unity Hub 的项目引擎版本切换（红/黄感叹号提示）。

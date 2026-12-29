@@ -47,7 +47,7 @@ DeepSeek-V4.1-Flash-1017 (Unsloth `UD-IQ1_S`), same 64 GB Mac:
 |---|---:|---:|---:|
 | Read a full 200K prompt | 57.1 tok/s (58 min) | **419 tok/s (8 min)** | **7.3×** |
 | Prefill a 4K chunk at 199K depth | ~54 tok/s | **425–470 tok/s** | **~8×** |
-| Sustained decode (3,000 tokens) | 1.91 tok/s | **22.6 tok/s** | **11.8×** |
+| Sustained decode (3,000 tokens) | 1.91 tok/s (10-token sample) | **22.6 tok/s** | **11.8×** |
 
 ### Speculative decoding by workload
 
@@ -70,7 +70,7 @@ Default model, `MACSEEK_SPEC=8` (on by default), 256-token generations. Output i
 | 1214 · AtomicChat GSQ-RCO `IQ2_XXS-Engram-Q3_K` | 222.9 GB | 416 tok/s full 199K prompt (8 min) | 20.5 tok/s @31K · 18.2 tok/s @199K | 32K & 200K needle pass; 97.9% / 97.2% top-1 vs llama.cpp |
 | 1017 · Unsloth `UD-IQ1_S` | 233 GB | 419 tok/s full 199K prompt (8 min) | 22.6 tok/s @200K sustained | 200K needle pass; 98.8% top-1, mean KL 0.002 |
 
-Full methodology and raw numbers: [docs/modules/oracle.md](docs/modules/oracle.md).
+Full methodology and raw numbers: [docs/modules/oracle.md](docs/modules/oracle.md) (llama.cpp baseline) and [docs/speculative.md](docs/speculative.md) (1214 speculative decode).
 
 ## What makes MacSeek special
 
@@ -78,10 +78,11 @@ Full methodology and raw numbers: [docs/modules/oracle.md](docs/modules/oracle.m
 - **A 233 GB model on a 64 GB Mac.** Dense weights (~6.6 GB) stay on the GPU. Hot experts are cached in a 45.4 GiB GPU arena (42% of all experts, 6,440 slots); the rest stream from SSD at ~13–15 GB/s with zero swap growth. A lightweight predictor fetches likely next-layer experts early.
 - **Speculative decoding that is mathematically exact.** A built-in drafter proposes up to 7 tokens at a time, verified in one GPU pass. Output is bit-identical to normal decoding (0-ULP, 0-byte diff) and pushes code/CJK generation to ~45 tok/s.
 - **Fast at 200K context.** Sparse attention with a lightning indexer and top-k pruning, chunked prefill that overlaps GPU work across layers, and pre-encoded command buffers keep the GPU busy. A 200K prompt is read in 8 minutes instead of llama.cpp's 58.
-- **Hand-written Metal 4 kernels for every quantization** (`IQ1_S`, `IQ1_M`, `IQ2_XXS`, `IQ2_XS`, `Q2_K`, `Q3_K`, `IQ4_NL`, `Q4_0`, `Q5_K`, `Q6_K`, `Q8_0`, `BF16`), plus a persistent pipeline cache for 1.5–2.6 s startup.
-- **Engram memory** (DeepSeek's n-gram lookup table, 84–103 GB) is fetched row by row from SSD and overlapped with computation, adding only ~0.02 ms in decode.
+- **Hand-written Metal 4 kernels for every quantization** (`IQ1_S`, `IQ1_M`, `IQ2_XXS`, `IQ2_XS`, `IQ2_S`, `IQ3_XXS`, `IQ3_S`, `Q1_0`, `Q2_K`, `Q3_K`, `Q4_K`, `MXFP4`, `IQ4_NL`, `Q4_0`, `Q5_K`, `Q6_K`, `Q8_0`, `F8_E4M3`, `BF16`, `F16`, `F32`, including `BF16` shared experts), plus a persistent pipeline cache for 1.5–2.6 s startup.
+- **Engram memory** (DeepSeek's n-gram lookup table, 84.5–110.6 GB, in-GGUF or standalone external Engram GGUF via `--engram` / `MACSEEK_ENGRAM`) is fetched row by row from SSD and overlapped with computation, adding only ~0.02 ms in decode.
 - **Instant follow-ups and save/resume.** State snapshots let a chat turn prefill only the new tokens, and a 200K context can be saved and reloaded bit-exactly.
 - **OpenAI-compatible server and built-in web chat.** Streaming, tool calls, reasoning content, GPU sampling, and a chat UI at `http://127.0.0.1:8080`.
+- **Native Metal 4 vision.** Optional `mmproj` support (SigLIP2 ViT + 3×3 aligner) for multimodal requests on `/v1/chat/completions`; see [docs/serve.md](docs/serve.md).
 - **Every optimization is switchable.** Each sits behind a `MACSEEK_*` env var with the simple, correct path as a fallback.
 
 <details>
@@ -122,7 +123,7 @@ Full methodology and raw numbers: [docs/modules/oracle.md](docs/modules/oracle.m
 | Cold startup (warm shader archive) | **1.4–2.5 s** | `MTLBinaryArchive` pipeline cache |
 | Prefill, full 199K-token prompt | **416.1 tok/s (7m 58s)** | 429.8 @ 32K → 406.2 @ 196K, zero swap growth |
 | Prefill chunk (4K @ 31K / 199K depth) | **441.8 / 423.5 tok/s** | 460.8 tok/s @ 31K with `MACSEEK_CHUNK=6144` |
-| Decode @ 31K depth (warm, 256 tokens) | **20.48 tok/s** | 27.49 tok/s GPU-only (`PROF_FORCE=2`) |
+| Decode @ 31K depth (warm, 256 tokens) | **20.48 tok/s** | 27.49 tok/s GPU-only (`MACSEEK_PROF_FORCE=2`) |
 | Decode @ 199K depth (512 tokens) | **18.15 tok/s** | 36.8 GiB expert arena, 93.6% hit rate |
 | 32K & 200K needle-in-a-haystack | **pass** | Exact `MAPLE-7314-QUARTZ` |
 | Quality vs 1214 llama.cpp oracle (`chat`) | **97.9% / 97.2% top-1** | Prefill / decode; median KL 0.0009 / 0.0006 |
@@ -133,7 +134,7 @@ Full methodology and raw numbers: [docs/modules/oracle.md](docs/modules/oracle.m
 |---|---:|---:|---:|
 | Prefill, full 199K-token prompt | 57.1 tok/s (58 min) | **419 tok/s (8 min)** | **7.3×** |
 | Prefill chunk at 199K depth | ~54 tok/s | **425–470 tok/s** | **~8×** |
-| Decode at 200K depth, sustained (3,000 tokens) | 1.91 tok/s | **22.6 tok/s** | **11.8×** |
+| Decode at 200K depth, sustained (3,000 tokens) | 1.91 tok/s (10-token sample) | **22.6 tok/s** | **11.8×** |
 | Decode at 200K depth, first 32 tokens (cold cache) | — | 16 tok/s | |
 | 200K needle-in-a-haystack | pass | **pass** | |
 
@@ -175,7 +176,7 @@ hf download unsloth/DeepSeek-V4.1-Flash-1017-GGUF \
   --revision 8a6ec9cf118e785a362ea94ee123c61c70553be6
 ```
 
-> **Note:** Downloads resume automatically if interrupted. You only need the main split `.gguf` files (`00001-of-00005` … `00005-of-00005` for Unsloth 1214/1017, or `00001-of-00007` … `00007-of-00007` for AtomicChat 1214). The optional `mmproj` (vision) and `DSpark` (draft) files are not needed and are ignored by MacSeek. Keep all split files on your **internal SSD** — MacSeek streams experts straight from disk at ~13–15 GB/s, so external drives will bottleneck decode and prefill.
+> **Note:** Downloads resume automatically if interrupted. You only need the main split `.gguf` files (`00001-of-00005` … `00005-of-00005` for Unsloth 1214/1017, or `00001-of-00007` … `00007-of-00007` for AtomicChat 1214) for text-only use. If an optional `*mmproj*.gguf` vision projector is present in `MACSEEK_MODEL_DIR` or beside the model, MacSeek auto-discovers and loads it unless `MACSEEK_MMPROJ` is set to `none`, `0`, `off`, or `false` (or `--mmproj none` is passed); `DSpark` (draft) files remain unused. Keep all split files on your **internal SSD** — MacSeek streams experts straight from disk at ~13–15 GB/s, so external drives will bottleneck decode and prefill.
 
 ### 2. Where MacSeek looks (and how to use an existing download)
 
@@ -233,12 +234,13 @@ curl http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/jso
 }'
 ```
 
-- Endpoints: `/v1/chat/completions` (streaming, tools, `reasoning_content`), `/v1/completions`, `/v1/models`, `/health`, `/props`, and live engine stats at `/v1/stats`
+- Endpoints: `/v1/chat/completions` (streaming, tools, `reasoning_content`, multimodal `image_url` / `image` blocks), `/v1/completions`, `/v1/models`, `/health`, `/props`, and live engine stats at `/v1/stats`
+- Vision: `--mmproj <path|none>` or `MACSEEK_MMPROJ` (auto-discovers `*mmproj*.gguf` unless disabled with `none`/`0`/`off`/`false`); see [docs/serve.md](docs/serve.md) for limits and error codes
 - Sampling: temperature, top_p, top_k, min_p, penalties, seed, stop, logit_bias
 - Thinking mode: `reasoning_effort` or `chat_template_kwargs.thinking_mode`
 - Details: [docs/serve.md](docs/serve.md)
 
-Other commands: `macseek tokenize | detok | chat-format | gen | bench | logits | snapshot` (run `build/macseek` for usage). Only one process should load the model at a time; the tools take a lock (`tools/modellock.sh`).
+Other commands: `macseek tokenize | detok | chat-format | gen | bench | logits | snapshot | profile` (all accept `--engram`; run `build/macseek --help` for usage). Only one process should load the model at a time; the tools take a lock (`tools/modellock.sh`).
 
 ## Let an AI agent do it
 
@@ -248,7 +250,7 @@ Paste this into Claude Code, Codex, OpenCode, or Cursor:
 Set up and launch MacSeek from https://github.com/arnavprabhu/MacSeek on this Mac:
 1. Check prerequisites: Apple Silicon with >=64 GB RAM, macOS 26+ (Metal 4), >=240 GB free disk on the internal SSD, Xcode CLT, cmake, ninja, and ccache (install missing Homebrew tools).
 2. Clone the repo (if not already in it), build Release (`cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja -C build`), and run `ctest` inside `build/`.
-3. Check if DeepSeek-V4.1-Flash-1214 (Unsloth `UD-IQ1_S`, 5 splits, or AtomicChat GSQ-RCO `IQ2_XXS-Engram-Q3_K`, 7 splits) or 1017 is already on disk (`~/.omlx/models`, `~/.cache/huggingface/hub`, `~/Downloads`, etc.). If found, either point `MACSEEK_MODEL_DIR` to the folder holding all split `.gguf` files or move them into `~/.cache/macseek/models/`. If not found, install `huggingface_hub` and download `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` (`--include "UD-IQ1_S/*.gguf"`).
+3. Check if DeepSeek-V4.1-Flash-1214 (Unsloth `UD-IQ1_S`, 5 splits, or AtomicChat GSQ-RCO `IQ2_XXS-Engram-Q3_K`, 7 splits) or 1017 is already on disk (`~/.omlx/models`, `~/.cache/huggingface/hub`, `~/Downloads`, etc.). If found, point `MACSEEK_MODEL_DIR` to the folder holding all split `.gguf` files (or keep them under `~/.cache/huggingface/hub` or `~/.omlx/models`; pass `--engram` or set `MACSEEK_ENGRAM` if using a standalone external Engram GGUF). If not found, install `huggingface_hub` and download `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` (`--include "UD-IQ1_S/*.gguf"`).
 4. Verify with a quick smoke test (`./build/macseek gen --chat -p "What is the capital of France?" -n 32`) confirming coherent output and zero swap growth, then start the chat server with `tools/serve.sh` and print the URL (http://127.0.0.1:8080) and the exact launch command for next time.
 ```
 
@@ -268,6 +270,7 @@ Per decode token, ~6.15 GiB of dense weights (attention, shared expert, exact BF
 | [docs/modules/tok.md](docs/modules/tok.md) | Tokenizer, chat template, HTTP server |
 | [docs/modules/oracle.md](docs/modules/oracle.md) | Correctness oracle, quality gate, llama.cpp baseline |
 | [docs/speculative.md](docs/speculative.md) | 0-ULP bit-exact speculative decoding (`SpecDrafter v6.2` + multi-token verification) |
+| [docs/env.md](docs/env.md) | Tiered environment variable reference (user-facing, tuning, and debug/test switches) |
 
 ## Correctness
 

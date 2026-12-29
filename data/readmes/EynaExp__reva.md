@@ -9,7 +9,7 @@
   A self-hosted reverse engineering workbench with an AI analyst, a per-file Docker sandbox and the REA MCP toolchain.
 </p>
 
-<p align="center"><sub><b>v1.1</b></sub></p>
+<p align="center"><sub><b>v1.2.2</b></sub></p>
 
 Upload a binary, firmware, package, script or archive. REVA opens it in an isolated sandbox, runs real reverse-engineering tools against it, and lets an AI model drive those tools: decompile, disassemble, map functions, find xrefs, search strings, check protections, inspect crypto, uncover vulnerabilities, and keep the evidence and findings in one workspace.
 
@@ -33,11 +33,12 @@ Upload a binary, firmware, package, script or archive. REVA opens it in an isola
 - **Analyse real files safely.** Single files, folders, or password-free ZIP/RAR packages. Every session gets its own Docker sandbox with no network and no host mount by default.
 - **Reverse engineer with real tools.** REA MCP tools for binary sessions, functions, decompilation, disassembly, xrefs, strings, decryption, crypto, region classification, audits, SBOM, unpacking and emulation.
 - **Use a CLI-style RE toolbox.** `leanrea_*` tools for inventory, checksec, strings, hex, disassembly, grep, ROPgadget, one_gadget, binwalk and entropy graphs.
-- **Let an AI analyst do the work.** Tool calling, multi-step investigation, goal checking, evidence citations and honest uncertainty instead of guesses.
+- **Let an AI analyst do the work.** Tool calling, multi-step investigation, live reasoning and tool activity in the activity card, goal checking, evidence citations and honest uncertainty instead of guesses. A failed turn stays in the conversation with its logs and a retry action.
 - **Explore in a workspace.** Pseudocode, assembly, hex/data, strings and functions; call graphs, control flow, coverage, bookmarks, rename suggestions and feature finding.
 - **Keep findings and map them.** Save evidence-backed findings and map them to MITRE ATT&CK Enterprise techniques; export JSON, Markdown or SARIF.
 - **Run guided goals.** Turn a task into a checklist the agent verifies with evidence before marking it complete.
-- **Administer the instance.** Full-screen admin panel for users and model policies, AI providers and models, agent skills, MCP servers, sandbox settings and the audit log.
+- **Administer the instance.** Full-screen admin panel for users and model policies (including per-account personal providers), AI providers and models, agent skills, MCP servers, sandbox settings and the audit log.
+- **Pick models quickly.** The header model picker is height-bounded and searchable when a provider exposes many models, and **Detect models** repairs a provider default that was renamed or retired.
 - **Extend when needed.** Optional Zword decompiler, third-party MCP servers, and CTF images for web, crypto, Windows and Android work.
 
 ## Supported formats
@@ -120,11 +121,57 @@ cd ~/reva
 docker compose exec -T reva cat /app/data/bootstrap-admin-password
 ```
 
-Add an AI provider under **Admin panel → AI models** to enable the conversational analyst. Without one, REVA still runs local REA analysis and deterministic tool routing.
+Add an AI provider under **Admin panel → AI models** to enable the conversational analyst. Without one, REVA still runs local REA analysis and deterministic tool routing. Regular users can also save their own private endpoint under **My model provider** when the account policy allows own keys; admins can disable that per account.
+
+## Install packages
+
+Prebuilt 1.2.2 packages are attached to the [v1.2.2 release](https://github.com/EynaExp/reva/releases/tag/v1.2.2).
+
+**Linux (.deb)** — installs to `/opt/reva`, links `/usr/bin/reva` and adds the desktop client entry:
+
+```bash
+sudo apt install ./dist/reva_1.2.2_amd64.deb
+reva web
+```
+
+If you used `dpkg -i`, run `sudo apt-get -f install` to resolve the declared Node.js 22.13+, GTK 3 and WebKit2GTK dependencies. Docker must be installed and running for sandbox analysis.
+
+**Linux (tarball)** — installs under `~/.local` by default, or `PREFIX=/usr/local` with `sudo`:
+
+```bash
+tar -xzf dist/reva-1.2.2-linux-x86_64.tar.gz
+bash reva-1.2.2-linux-x86_64/install.sh
+```
+
+**Windows (client zip)** — standalone desktop client; connect it to a REVA team server:
+
+```powershell
+Expand-Archive dist/reva-1.2.2-windows-x64.zip
+.\reva-1.2.2-windows-x64\reva-client.exe
+```
+
+Keep `WebView2Loader.dll` beside `reva-client.exe` and install the Microsoft Edge WebView2 Runtime if it is missing.
+
+## Run modes
+
+REVA is one installable app with three modes:
+
+```bash
+npm start                    # reva web: web interface + team server
+node bin/reva.js server      # team server for browsers and desktop clients
+npm run client:build         # build the native client from a checkout
+node bin/reva.js client      # native REVA Client window
+npm run package:windows      # Windows x64 client zip (cross-build or native)
+```
+
+The native client opens a lightweight desktop window that displays the exact REVA web interface served by the team server. Its first screen signs in directly with the server address, username and password, then opens the workspace without showing the browser login or captcha. Tick **Save login on this computer** to store the login config privately, or use **Import config** / **Export config** (or `reva client --config <file>`) to move a JSON login config between machines. The browser login and captcha are unchanged. On Linux the client uses GTK 3 and WebKit2GTK 4.0/4.1 at runtime; on Windows it uses Microsoft Edge WebView2 (included with current Windows 10/11) and stores its config at `%APPDATA%\reva-client\config.json` (fallback `%USERPROFILE%\AppData\Roaming\reva-client\config.json`). On Linux `reva client` launches the window in the background and returns the shell prompt immediately; pass `--foreground` (or `--debug`) to keep it attached for development, and GTK/GDK warnings are suppressed. Page zoom uses the webview's native shortcuts: `Ctrl` `+`, `Ctrl` `-` and `Ctrl` `0` (or `Cmd` on macOS), with no extra client UI. Running from source or the Linux packages requires Node.js 22.13+; the Windows zip is a standalone client and connects to a team server.
+
+`reva web` and `reva server` create the first admin account before accepting logins (interactive on a TTY, or via `--admin-password` / `ADMIN_PASSWORD`), and both serve the team API and web UI. `reva server` runs in the foreground; use `reva server start [options]` to launch it detached in the background and print its `Service ID`, team server address, data directory, account status and log path. `reva server status [id]` shows running background servers and `reva server stop [id]` stops one (the id may be omitted when only one is running). State and log files live under `$XDG_STATE_HOME/reva/services` / `~/.local/state/reva/services` (`%LOCALAPPDATA%\reva\services` on Windows) and can be overridden with `REVA_SERVER_STATE_DIR`. Team data defaults to `<app>/data` when that directory is writable, or to `$XDG_DATA_HOME/reva` (normally `~/.local/share/reva`) for read-only system installs. Build a Linux package containing the server, CLI and native client with `npm run package:linux`; it writes both a tarball and a `.deb` installer to `dist/`. Run `npm run package:windows` to build `dist/reva-<version>-windows-x64.zip` containing `reva-client.exe`, `WebView2Loader.dll` and documentation (cross-compile from Linux with Rust's `x86_64-pc-windows-gnu` target and MinGW-w64).
 
 ## Documentation
 
 - [Full guide](docs/GUIDE.md)
+- [Changelog — what's new in 1.2](CHANGELOG.md)
 - [Remote API](docs/API.md)
 - [Security review](docs/SECURITY-REVIEW.md)
 - [Production UI audit](docs/PRODUCTION-UI-AUDIT.md)

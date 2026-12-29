@@ -75,19 +75,20 @@ Plain token-by-token lookup often gets pitch accents wrong on compounds, counter
 
 When paired with a capable AI model, KotobaSenpai resolves context-dependent Japanese homographs and re-matches their pitch accents with high accuracy—even with thinking minimized (`0` thinking tokens on **`gemini-3.8-flash`** at `thinking_level: low`), cleanly distinguishing pairs such as `一時` (`いちじ`/`いっとき`), `人気` (`にんき`/`ひとけ`), `生物` (`せいぶつ`/`なまもの`), `下手` (`へた`/`しもて`), `心中` (`しんじゅう`/`しんちゅう`), `表` (`おもて`/`ひょう`), `頭を垂れた` (`こうべをたれた`), and `踵を返して` (`きびすをかえして`) across 19 test sentences:
 
-<img src="docs/assets/multi-pronuciation.png" width="760" alt="Contextual homograph furigana and pitch-accent annotations produced with gemini-3.8-flash across 19 Japanese test sentences">
+<img src="docs/assets/multi-pronunciation.png" width="760" alt="Contextual homograph furigana and pitch-accent annotations produced with gemini-3.8-flash across 19 Japanese test sentences">
 
-| Metric | `gemini-4-hydrogen` (previous default `high`) | **`gemini-3.8-flash` (`low`, latest run)** | DeepSeek (baseline `OpenAiResponses`) |
-|---|---:|---:|---:|
-| **Thinking tokens / segment** | 575 – 2,081 | **0** | 0 |
-| **Latency / segment** | 5.0 s – 15.2 s | **3.4 s – 7.6 s** (mostly 4–5 s) | 1.1 s – 3.9 s |
-| **Full-page wall time (4 concurrent)** | 42.2 s (20 segments) | **25.0 s** (19 segments, ~41% faster) | 11.8 s (20 segments) |
-| **13 unambiguous homograph pairs** | **13 / 13** ✅ | **13 / 13** ✅ | 9 / 13 (4 errors) |
-| **Reading/pitch diffs across 127 spans** | Baseline | **0 diffs vs `gemini-4-hydrogen`** | 5 diffs (incl. `ひととき`) |
-| **Phrase groups (`phraseGroups`)** | 8 | **0** | 7 |
-| **Parser warnings** | 0 | **0** | 1 (`Dropping word '。'`) |
+| Metric | **`gemini-3.8-flash` (`low`, latest)** | `gemini-4-hydrogen` (`low`, latest) | `gemini-4-hydrogen` (`high`, Dec 10) | DeepSeek (`OpenAiResponses`, Dec 9) |
+|---|---:|---:|---:|---:|
+| **Thinking tokens / segment** | **0** | 351 – 1,005 | 575 – 2,081 | 0 |
+| **Latency / segment (19 segs)** | **3.6 s – 12.8 s** (median 6.2 s) | 3.9 s – 11.4 s (median 5.7 s) | 5.0 s – 15.2 s | 1.1 s – 3.9 s |
+| **Full-page wall time (4 concurrent)** | **32.9 s** (19 segs) | 33.7 s (19 segs) | 42.2 s (20 segs) | 11.8 s (20 segs) |
+| **13 unambiguous homograph pairs** | **13 / 13** ✅ | **13 / 13** ✅ (`ひととき`) | **13 / 13** ✅ | 9 / 13 (4 errors) |
+| **Suite A `phraseGroups` (homograph page)** | **3** (up from 0) | 1 | 8 (older dict spans) | 7 (older dict spans) |
+| **Suite B `phraseGroups` (split `A ... B`)** | **11 (9 split)** | 9 (6 split) | — | — |
+| **Suite B control `p7` noise groups** | **0** | **0** | — | — |
+| **Parser warnings** | **0** | **0** | 0 | 1 (`Dropping word '。'`) |
 
-See [benchmark notes](docs/research/llm-homograph-benchmark-2026-12-10.md) for the full per-segment breakdown.
+See [benchmark notes](docs/research/llm-homograph-benchmark-2026-12-28.md) for the full per-segment breakdown (including the `v1.2.0` baseline reproduction and `medium`-thinking probe).
 
 ### 4. ⚖️ KotobaSenpai vs. LunaTranslator: which should you choose?
 
@@ -122,7 +123,7 @@ Copy KotobaSenpai's setup prompt into a local coding Agent such as Codex, Claude
 
 ### 7. 💸 Low token use, low cost
 
-One real-use reference: about **US$0.075** for **30 minutes** of 魔法使いの夜 (_Witch on the Holy Night_) with **DeepSeek V4.1 Flash**. Actual cost varies with provider pricing, model, and token usage; this is an example, not a fixed rate.
+One real-use reference: about **US$0.075** for **30 minutes** of 魔法使いの夜 (_Witch on the Holy Night_) with **DeepSeek V4.1 Flash**. Actual cost varies with provider pricing, model, and token usage; this is an example, not a fixed rate. See [cost estimate notes](docs/research/cost-estimate-2026-12.md) for the assumptions and disclaimer.
 
 ### 8. 🧭 A guided first run, without a maze of settings
 
@@ -145,6 +146,18 @@ Open **About** to check GitHub for the latest stable release. Download the updat
 3. Start recognition and read.
 
 > **Troubleshooting elevated games:** If Steam or your game is running as Administrator, Windows blocks normal-privilege apps from picking or overlaying it. Point at the window during picking to see the Administrator warning, then click **Restart as Administrator** in KotobaSenpai (or launch KotobaSenpai as Administrator).
+
+## 🛠️ Build from source
+
+Prerequisites: **Windows 10/11 x64** and the **.NET 10 SDK** (pinned by `global.json`).
+
+```powershell
+dotnet restore KotobaSenpai.slnx
+dotnet build KotobaSenpai.slnx -c Release
+dotnet test KotobaSenpai.slnx -c Release
+```
+
+See [docs/ci.md](docs/ci.md) for offline dictionary/model staging scripts and installer build instructions.
 
 ## License
 

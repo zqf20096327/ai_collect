@@ -16,6 +16,7 @@
   <a href="https://nearzero.dev/docs">Documentation</a> |
   <a href="https://discord.gg/CmnygJepAn">Discord</a> |
   <a href="https://nearzero.dev/changelog">Changelog</a> |
+  <a href="https://nearzero.dev/roadmap">Roadmap</a> |
   <a href="LICENSE">License (AGPL 3.0)</a> |
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -56,7 +57,7 @@ To upgrade, run the same command again. Your settings and data stay, and each se
 Pick any version from [Releases](https://github.com/nearzerohq/nearzero/releases):
 
 ```bash
-VERSION=1.4.12
+VERSION=1.4.17
 curl -fsSLO "https://cdn.nearzero.dev/v$VERSION/install.sh"
 curl -fsSLO "https://cdn.nearzero.dev/v$VERSION/install.sh.sha256"
 sha256sum -c install.sh.sha256 && sudo bash install.sh
@@ -75,8 +76,8 @@ To remove Nearzero, back up with `sudo nearzero backup-db`, then run `curl -fsSL
 - One click rollbacks, and a failed build never replaces the version that's running
 - Live status for every service, and server restarts that start everything that was running again
 - A command before each new version goes live, like a database migration, that stops the deploy when it fails
-- Postgres, MySQL, MariaDB, MongoDB, Redis and libSQL next to your apps
-- Scheduled database and volume backups to any S3 compatible storage, tested by a real restore every week, with restores from the dashboard over the live database or into a new one
+- Postgres, MySQL, MariaDB, MongoDB, Redis and libSQL next to your apps, private until you open them
+- Database and volume backups, scheduled or right now, to any S3 compatible storage, Azure Blob Storage or your own server over SFTP, tested by a real restore every week, with restores from the dashboard over the live database or into a new one
 - 20 ready templates, WordPress, Ghost, Nextcloud and n8n among them, with their passwords made for you
 - Docker Compose stacks, with domains and logs for each service
 - Your own domains, with Let's Encrypt certificates that renew themselves
@@ -84,7 +85,7 @@ To remove Nearzero, back up with `sudo nearzero backup-db`, then run `curl -fsSL
 - A preview address for each open pull request, once you turn previews on
 - Build logs, live app logs, a terminal in the browser and request analytics
 - Scheduled tasks, with a log of every run
-- Alerts to Slack, Discord, Telegram, Microsoft Teams, email, your own webhook and six more
+- Alerts to Slack, Discord, Telegram, Microsoft Teams, email, your own webhook and seven more
 - A public status page for the services you pick
 - Projects that move to another workspace with their data, like a finished app that goes to its client
 - Roles and access policies, single sign on (OpenID Connect and SAML), SCIM and two factor sign in

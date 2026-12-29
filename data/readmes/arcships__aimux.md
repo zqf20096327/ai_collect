@@ -4,19 +4,20 @@
   <img src="assets/aimux-banner.png" alt="aimux banner" width="100%">
 </p>
 
-> **A unified LLM access layer written in Rust. One API for [331 provider names](docs/api/providers.md).**
+> **A unified LLM access layer written in Rust. One API for [332 provider names](docs/api/providers.md).**
 
-> **0.8.0 is a breaking release** for the Rust crate graph: `aimux-stream` is
-> removed, `aimux-provider` is new, and the provider specification layer moved
-> out of `aimux-core` without compatibility re-exports. The C ABI, bindings and
-> wire protocol are unchanged. See [Upgrading to 0.8](docs/upgrading-to-0.8.md)
-> before moving a 0.7 integration (and [Upgrading to 0.7](docs/upgrading-to-0.7.md)
-> if you are coming from 0.6).
+> **0.9.0 is a breaking release**: developer-tooling modules moved into the new
+> `aimux-devtools` crate with zero globals (RFC-0051), recording moved to strict
+> Schema 3 + transport replay (RFC-0048), token usage counters widened from
+> `u32` to `u64` (#591), and Decision Models upgraded to V4 multimodal
+> `DecisionState` (#580). See [Upgrading to 0.9](docs/upgrading-to-0.9.md)
+> before moving a 0.8 integration (and [Upgrading to 0.8](docs/upgrading-to-0.8.md)
+> if you are coming from 0.7).
 
 [![CI](https://github.com/arcships/aimux/actions/workflows/ci.yml/badge.svg)](https://github.com/arcships/aimux/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable-orange.svg)](https://www.rust-lang.org/)
-[![Providers](https://img.shields.io/badge/providers-331-green.svg)](docs/api/providers.md)
+[![Providers](https://img.shields.io/badge/providers-332-green.svg)](docs/api/providers.md)
 [![Bindings](https://img.shields.io/badge/bindings-8-9cf.svg)](bindings/)
 [![crates.io](https://img.shields.io/crates/v/aimux-core)](https://crates.io/crates/aimux-core)
 [![npm](https://img.shields.io/npm/v/@arcships/aimux)](https://www.npmjs.com/package/@arcships/aimux)
@@ -39,7 +40,7 @@ For planned milestones and their current status, see the [roadmap](ROADMAP.md).
 
 ## Why aimux
 
-- **331 provider names** — 284 registry-backed OpenAI-compatible presets
+- **332 provider names** — 285 registry-backed OpenAI-compatible presets
   + 47 vendor packages, covering text and other modalities. Local engines
   such as Ollama/vLLM are presets. `provider_names()` lists the Rust names;
   the generated catalogue lives in [docs/api/providers.md](docs/api/providers.md).
@@ -69,6 +70,37 @@ For planned milestones and their current status, see the [roadmap](ROADMAP.md).
   and trace visualization (RFC-0029).
 - **Hermetic tests** — 2,800+ cassettes replay real API responses; no network
   or API keys required.
+
+## Upgrading from 0.8
+
+0.9.0 is a breaking release for Rust callers and the recording/usage/decision DTO
+surfaces. The main changes:
+
+- **`aimux-devtools` is new** and holds `devtools`, `recording`, `replay`,
+  `session`, `trace`, and `logging` without compatibility re-exports in
+  `aimux-core` or `aimux-provider-utils`. Process-wide globals and `TraceLayer`
+  are removed in favor of `Devtools::scope(...)` and `TraceMiddleware`.
+- **Recording Schema 3 & transport replay (RFC-0048):** `ReplaySet::load`
+  requires `schema == 3`, `CapturePolicy::Full` is renamed to
+  `CapturePolicy::Payload` (`"payload"`), and `ReplaySession` +
+  `replay.session` / `replay.offline*` replace legacy mock replay.
+- **Token usage counters widened to `u64` (#591):** `InputTokenUsage`,
+  `OutputTokenUsage`, `LanguageModelUsage`, `DecideUsage`, `EmbeddingUsage`,
+  `ImageUsage`, `DecisionUsage`, and generated binding DTOs now use 64-bit
+  counters with saturating SSOT constructors.
+- **V4 multimodal `DecisionState` (#580–#582, #587):** `DecideOptions.state`
+  takes `DecisionState` (text, JSON, or multimodal parts with guarded URL
+  `download`), adding native Google/Vertex, TypeSafe, Parallel, Azure, and open
+  runtime Decision models.
+- **Middleware lifetimes (#592):** `LanguageModelMiddleware::{wrap_generate,
+  wrap_stream}<'a, 'b>` and `ImageModelMiddleware::wrap_generate<'a>` take
+  explicit callback future lifetimes for `async-trait 0.1.95`.
+- **New:** Vercel AI SDK V4 provider sync across 19+ providers (#566, #567,
+  #586), strict SSE `[DONE]` vs truncation recovery (#588), and the `kunavo`
+  OpenAI-compatible preset (#577).
+
+Read the full [0.9 upgrade guide](docs/upgrading-to-0.9.md) before moving an
+integration.
 
 ## Upgrading from 0.7
 
@@ -388,7 +420,7 @@ let names = provider_names();
 // model usage is identical — it's all dyn LanguageModel
 ```
 
-Rust by-name creation covers vendor packages and all 284 presets. Each vendor
+Rust by-name creation covers vendor packages and all 285 presets. Each vendor
 also has `create_xxx(XxxProviderSettings {..})` and a default instance `xxx()`.
 Bindings use `provider.create` and `provider.model` with the shared operation
 names. Runtime model listing uses `Provider::discovery()` and then
@@ -442,6 +474,7 @@ Tests run on cassette playback — no network and no keys. See
 | Doc | Contents |
 |-----|----------|
 | [docs/API.md](docs/API.md) | **API overview** — shared reference + links to per-language guides |
+| [docs/upgrading-to-0.9.md](docs/upgrading-to-0.9.md) | **0.9 migration guide** — `aimux-devtools` split, zero globals, Schema 3 replay, `u64` token counters, V4 multimodal `DecisionState`, middleware lifetimes |
 | [docs/upgrading-to-0.8.md](docs/upgrading-to-0.8.md) | **0.8 migration guide** — crate graph (`aimux-stream` removed, `aimux-provider` added), moved `aimux_core::` spec paths, `DiagnosticScope`, compact text-result JSON |
 | [docs/upgrading-to-0.7.md](docs/upgrading-to-0.7.md) | **0.7 migration guide** — Rust `chrono`→`jiff`, shared `tools`, typed Swift/Flutter `cause`, strict `provider.create` settings |
 | [docs/upgrading-to-0.6.md](docs/upgrading-to-0.6.md) | **0.6 migration guide** — the operations-ABI switch, by language |

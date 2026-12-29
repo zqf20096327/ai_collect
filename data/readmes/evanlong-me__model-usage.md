@@ -1,10 +1,10 @@
 # Model Usage
 
-Zero-config CLI for analyzing AI model usage & costs across all local TUI tools — pi, Claude Code, Codex, Gemini CLI, OpenCode, Grok CLI, and more.
+Zero-config CLI for analyzing AI model usage & costs across all local TUI tools — pi, Claude Code, Codex, Antigravity CLI, OpenCode, Grok CLI, and more.
 
 ## ✨ Features
 
-- 🪄 **Zero Configuration** - Auto-detects data from pi, Claude Code, Codex, Gemini CLI, OpenCode, Grok CLI
+- 🪄 **Zero Configuration** - Auto-detects data from pi, Claude Code, Codex, Antigravity CLI, OpenCode, Grok CLI
 - 🔒 **100% Local & Secure** - No API keys required, reads local data only
 - ⚡ **Quick Analysis** - View all usage with a single `mu` command
 - 💰 **Cost Tracking** - Accurate cost calculation (pre-computed or LiteLLM pricing)
@@ -42,12 +42,12 @@ npx model-usage
 
 | Tool | Data Source | Known Models |
 |------|------------|-------------|
-| **pi** | `~/.pi/agent/sessions/` | deepseek-v4-pro, etc. |
-| **Claude Code** | `~/.claude/projects/` | claude-sonnet-5, etc. |
-| **Codex CLI** | `~/.codex/sessions/`, `~/.codex/history.jsonl` | gpt-5, etc. |
-| **Gemini CLI** | `~/.gemini/tmp/<hash>/chats/` | gemini-3-pro-preview, etc. |
-| **OpenCode** | `~/.local/share/opencode/opencode.db` | deepseek-v4-pro, etc. |
-| **Grok CLI** | `~/.grok/grok.db` | grok-4.5, etc. |
+| **pi** | `~/.pi/agent/sessions/` (`$PI_CODING_AGENT_DIR`) | deepseek-v4.1-flash, claude-opus-5-6, etc. |
+| **Claude Code** | `~/.claude/projects/` (`$CLAUDE_CONFIG_DIR`) | claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5, etc. |
+| **Codex CLI** | `~/.codex/sessions/`, `~/.codex/archived_sessions/`, `~/.codex/history.jsonl` (`$CODEX_HOME`) | gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra, etc. |
+| **Antigravity CLI** | `~/.gemini/antigravity-cli/conversations/` (`$ANTIGRAVITY_DATA_DIR`) | gemini-4-neon, gemini-4-carbon, gemini-helium, etc. |
+| **OpenCode** | `~/.local/share/opencode/opencode*.db` (`$OPENCODE_DATA_DIR`) + legacy `storage/` | claude-sonnet-5-6, gpt-6.2-sol, deepseek-v4.1-flash, etc. |
+| **Grok CLI** | `~/.grok/agent-host/sessions/`, `~/.grok/sessions/`, `~/.grok/grok.db` (`$GROK_HOME`) | grok-4.7, grok-4.7-build, grok-4.6, etc. |
 
 All six are detected automatically — no config files needed.
 
@@ -94,16 +94,17 @@ mu -t thisyear            # Current calendar year
 mu -t lastyear            # Previous calendar year
 
 # Time filters — month ranges
-mu -t 7-8                 # July through August this year (july-august works too)
-mu -t 2025-7-2026-8       # July 2025 through August 2026
+mu -t 10-12               # October through December this year (oct-dec works too)
+mu -t 2026-1-2026-12      # January 2026 through December 2026
 
-mu -t 2026-07-01          # A single date — that whole day
-mu -t 2026-07-01T14:30,2026-07-01T16:45  # Date range (ISO 8601)
+mu -t 2026-12-28          # A single date — that whole day
+mu -t 2026-12-28T14:30,2026-12-28T16:45  # Date range (ISO 8601)
 
 # Project & model filters (partial matching supported)
 mu -p myproject           # Projects containing "myproject"
 mu -m sonnet              # Models containing "sonnet"
-mu -m gpt-5               # Models containing "gpt-5"
+mu -m gpt-6               # Models containing "gpt-6"
+mu -m gemini-4            # Models containing "gemini-4"
 
 # Combine
 mu -t 7d -m sonnet -p myproject
@@ -140,15 +141,15 @@ mu --enable-github-prompt   # Show it again
   Project: my-website (auto-detected)
   Sort: cost ↓
 
-┌──────────┬─────────────┬──────────┬────────┬────────┬──────────────┬────────────┬─────────────────┬──────────┬────────────┐
-│ Time     │ Project     │ Messages │ Input  │ Output │ Cache Create │ Cache Read │ Model           │ Total    │ Cost (USD) │
-├──────────┼─────────────┼──────────┼────────┼────────┼──────────────┼────────────┼─────────────────┼──────────┼────────────┤
-│ 7/1/2026 │ my-website  │       15 │  1,200 │    400 │            0 │     20,000 │ gpt-5           │   21,600 │      $0.09 │
-├──────────┼─────────────┼──────────┼────────┼────────┼──────────────┼────────────┼─────────────────┼──────────┼────────────┤
-│ 6/30/2026│ my-website  │       20 │    800 │    300 │            0 │     15,000 │ gpt-5           │   16,100 │      $0.06 │
-├──────────┼─────────────┼──────────┼────────┼────────┼──────────────┼────────────┼─────────────────┼──────────┼────────────┤
-│ TOTAL    │             │       35 │  2,000 │    700 │            0 │     35,000 │                 │   37,700 │      $0.15 │
-└──────────┴─────────────┴──────────┴────────┴────────┴──────────────┴────────────┴─────────────────┴──────────┴────────────┘
+┌────────────┬────────────┬──────────┬────────┬────────┬──────────────┬────────────┬───────────────────┬──────────┬────────────┐
+│ Time       │ Project    │ Messages │ Input  │ Output │ Cache Create │ Cache Read │ Model             │ Total    │ Cost (USD) │
+├────────────┼────────────┼──────────┼────────┼────────┼──────────────┼────────────┼───────────────────┼──────────┼────────────┤
+│ 12/28/2026 │ my-website │       15 │  1,200 │    400 │            0 │     20,000 │ claude-sonnet-5-6 │   21,600 │      $0.09 │
+├────────────┼────────────┼──────────┼────────┼────────┼──────────────┼────────────┼───────────────────┼──────────┼────────────┤
+│ 12/27/2026 │ my-website │       20 │    800 │    300 │            0 │     15,000 │ gpt-6.2-sol       │   16,100 │      $0.06 │
+├────────────┼────────────┼──────────┼────────┼────────┼──────────────┼────────────┼───────────────────┼──────────┼────────────┤
+│ TOTAL      │            │       35 │  2,000 │    700 │            0 │     35,000 │                   │   37,700 │      $0.15 │
+└────────────┴────────────┴──────────┴────────┴────────┴──────────────┴────────────┴───────────────────┴──────────┴────────────┘
 ```
 
 ## 🛠️ Requirements
@@ -181,7 +182,7 @@ export async function getProjects(): Promise<ProjectsResult> {
 }
 ```
 
-No other files need changes — auto-discovery picks it up. See `src/sources/common.ts` for shared utilities.
+No other files need changes — auto-discovery picks it up. For larger multi-store adapters, use `src/sources/mytool/index.ts` with submodules alongside it. See `src/sources/common.ts` for shared utilities.
 
 ## 📄 License
 

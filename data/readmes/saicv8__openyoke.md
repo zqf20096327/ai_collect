@@ -18,7 +18,7 @@ OpenYoke is an open-source **Ollama desktop GUI** and **private ChatGPT alternat
 </div>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="OpenYoke — a branching AI conversation shown as an interactive graph, with the selected branch's transcript in the side panel" width="900">
+  <img src="docs/screenshot.png" alt="OpenYoke: a conversation about choosing a backend language, with the chat in the centre and its branches as an interactive graph beside it" width="900">
 </p>
 
 <p align="center"><em>Branch a conversation from any point and explore each direction as a graph — every branch keeps its own context.</em></p>
@@ -210,8 +210,18 @@ on; the graph beside it shows the whole tree, with that node highlighted.
   window (again to put it back), and **✕** to hide it. In a narrow window it slides
   over the chat instead; open it from the button at the top right of the chat.
 - **Delete:** remove the node you're on and everything after it with the trash icon
-  in the graph pane's toolbar; delete a whole conversation by hovering it in the
-  sidebar and clicking its trash icon.
+  in the graph pane's toolbar.
+- **From the keyboard:** press **⌘J** (**Ctrl+J**) to jump to the graph and back, then use the
+  arrow keys to move around it, **Enter** to ask at the end of the branch, **B** to branch
+  from that card, **Space** to fold, and **Delete** to delete. Press **⌘/** (**Ctrl+/**), or
+  **?** outside a text box, for every shortcut.
+- **Search everything:** press **⌘K** (**Ctrl+K** on Windows and Linux) to search every
+  title, question and answer. Opening a result takes you to that exact spot in its graph.
+- **Find your way back:** the sidebar lists conversations by when you last used them
+  (Today, Yesterday, and so on), with starred ones at the top. Hover one and click
+  **⋯** to star, rename or delete it. A new conversation is titled by the model that
+  answered its first question (turn this off in **Settings → General**); a title you
+  type is never replaced.
 
 ### 5. Web search (off until you turn it on)
 
@@ -280,9 +290,8 @@ Milestones, epics and what we've explicitly ruled out live in
 **[ROADMAP.md](ROADMAP.md)**; the principles behind those calls are in
 **[VISION.md](VISION.md)**.
 
-Up next in **v0.2.0 — "A graph you can live in"**: navigate large trees
-(collapse, tidy layout, in-conversation search), and full keyboard/accessibility
-support.
+Up next in **v0.3.0 — "Think, see, show"**: models' reasoning, attachments and
+images, and artifacts beside the chat.
 
 ## Contributing
 

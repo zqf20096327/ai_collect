@@ -110,11 +110,13 @@ validate → explore → design → plan → develop → launch → iterate → 
 
 ## 🧩 Key Capabilities
 
-- **53 curated skills** — from `/validate-idea`, `/design`, and `/round-table` to `/shut-up`, `/motion`, `/develop`, `/launch`, `/verification-harness`, `/formal-verification`, `/statechart`, `/show-me-your-work`, `/issue-triage`, `/arena`, and `/in-your-own-words` (all 53 skills are validated against the [agentskills.io](https://agentskills.io) spec via CI; benchmark coverage is shared, not one suite per skill, and the two maintenance skills have no separate suite)
+- **62 curated skills** — from `/validate-idea`, `/design`, `/design-polish`, and `/round-table` to `/shut-up`, `/motion`, `/develop`, `/performance-audit`, `/extract-and-verify-claims`, `/shared-context`, `/procedural-pixel-landscape`, `/video-production`, `/game-prototype`, `/launch`, `/verification-harness`, `/verify-skill`, `/skill-audit`, `/formal-verification`, `/statechart`, `/show-me-your-work`, `/issue-triage`, `/arena`, and `/in-your-own-words` (all 62 skills are validated against the [agentskills.io](https://agentskills.io) spec via CI; benchmark coverage is shared, not one suite per skill, and the two maintenance skills have no separate suite)
 - **Evidence a run can be checked** — `/verification-harness` drives the real UI, CLI or service and captures proof; `/formal-verification` records one bounded model check with its tool version and timeout; `/statechart` reviews states and failure paths; `/show-me-your-work` keeps an append-only run log.
 - **Prototype-first reverse mode** — `/design` turns a frozen prototype into an evidence-anchored PRD: every statement traces to a `path#id` anchor, and a recorded baseline hash blocks stale specs at the scope gate.
 - **Acceptance-criteria depth is gated, not advised** — every user story carries a self-audit across 16 risk categories, every feature carries a state model whose illegal transitions each name a real criterion, and in reverse mode every criterion is tagged `[prototype L-NN]` or `[derived]`. Criteria that point at nothing fail the build. Three reasoning smells print as warnings — they never block, but they mark coverage that was filled in rather than reasoned.
 - **Implementation coverage contract** — `/develop` sweeps every acceptance criterion for implementation evidence before QA: orphan ACs fail the build, and the 10 detail classes are audited or explicitly deferred.
+- **Deterministic guardrails & Behavioral Proof** — repo-local guardrails (`repo-guardrails-template.md`, including static + `375px` Frontend UI Guardrails), corpus hygiene (`corpus_hygiene.js`), excuse-comment checks (`excuse_comment_check.js`), two-exit self-learning graduation (`self_learn.js graduate-check`), and runtime proof verification (`qa_check.js --require-behavioral-proof`).
+- **Opt-in community skills & TUI installer** — interactive alternate-screen TUI wizard with grouped checkbox selection (`Recommended` and `Extras (opt-in)`), pinned-commit + hash-verified downloads, and `vespyr skill list` / `vespyr skill audit`.
 - **Consolidated 3-tier memory & machine fencing** — atomic state syncing in `project-context.md`, streamlined 5-file shared memory, and automatic phase-boundary compaction.
 - **Security & integrity engine** — pinned SHA-256 manifest verification (`vespyr verify`; unsigned interim — accidental-drift detection only, see ADR-002 §2.1.1), supply-chain audit (`vespyr audit`), closed permission registry, and T3 data trust boundary admission control.
 - **Agent customization** — 2-file TOML merge. Your overrides survive upgrades.
@@ -136,6 +138,13 @@ npx vespyr audit
 
 # Generate or update .agents/manifest.json checksums
 npx vespyr manifest
+
+# List or audit installed community skills
+npx vespyr skill list
+npx vespyr skill audit
+
+# Run repo syntax, corpus hygiene, spec, frontmatter, and skills-catalog checks
+npm run lint
 ```
 
 ---
@@ -145,7 +154,7 @@ npx vespyr manifest
 | Level | Resource |
 |-------|----------|
 | **Start here** | [Getting Started Guide](Guide/en/getting-started.md) — first project, invoking agents, basic pipeline |
-| **Comprehensive** | [Full Guide](Guide/en/index.md) — installation, configuration, skills, graphs, reference |
+| **Comprehensive** | [Full Guide](Guide/en/index.md) — installation, configuration, skills, reference |
 | **Quick overview** | [QUICK-REFERENCE.md](QUICK-REFERENCE.md) — one-page system cheat sheet |
 | **Agent reference** | [AGENTS.md](AGENTS.md) — full agent framework & behavioral guidelines |
 

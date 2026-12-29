@@ -47,6 +47,7 @@ Welcome to the Spice.ai OSS Cookbook—a comprehensive collection of recipes for
 - [Filesystem Hosted Model](./models/filesystem/README.md) - Use models hosted directly on filesystems.
 - [Local Embedding Model](./embeddings/filesystem/README.md) - Search text by meaning with an embedding model loaded from local files.
 - [Share One Model Between Spice Runtimes](./models/spiceai/README.md) - Serve a model from one Spice runtime and use it from another.
+- [Share One Embedding Model Between Spice Runtimes](./embeddings/spiceai/README.md) - Serve an embedding model from one Spice runtime and search by meaning from another.
 - [Decisions API](./decisions/README.md) - Ask typed questions about unstructured data with `/v1/decisions`, using TypeSafe Jev and OpenAI GPT-6 Luna.
 - [Language Model Evaluations](./evals/README.md) - Use Spice to evaluate language models. Spice `v1.x` only: the evaluation subsystem was removed in `v2.0`.
 - [LLM as a Judge](./llm-judge/README.md) - Define LLM judge models to evaluate other models. Spice `v1.x` only: the evaluation subsystem was removed in `v2.0`.
@@ -79,11 +80,13 @@ Welcome to the Spice.ai OSS Cookbook—a comprehensive collection of recipes for
   - [AWS RDS Aurora (MySQL Compatible)](./mysql/rds-aurora/README.md)
   - [PlanetScale](./mysql/planetscale/README.md)
 - [Azure Blob Storage (ABFS) Data Connector](./abfs/README.md) - Query Parquet files in Azure Blob Storage.
+- [Azure Cosmos DB Data Connector](./cosmosdb/README.md) - Query JSON documents in Azure Cosmos DB, using the emulator or your own account.
 - [Clickhouse Data Connector](./clickhouse/README.md) - Connect to ClickHouse as a data source.
 - [Databricks Connector](./databricks/README.md) - Delta Lake and Spark Connect.
 - [Delta Lake Connector](./delta-lake/README.md) - Query data from Delta Lake tables.
 - [Debezium CDC Data Connector](./cdc-debezium/README.md) - Stream changes from Postgres to Spice.
   - [Debezium CDC SASL/SCRAM from MySQL](./cdc-debezium/sasl-scram/README.md) - Stream changes from MySQL using SASL/SCRAM.
+  - [Debezium CDC without Kafka](./cdc-debezium/push/README.md) - Send changes from Debezium Server straight to Spice over HTTP.
 - [DynamoDB Data Connector](./dynamodb/README.md) - Query data from an AWS-hosted DynamoDB table.
   - [DynamoDB Streams](./dynamodb/streams/README.md) - Stream real-time changes from DynamoDB tables.
 - [Dremio Data Connector](./dremio/README.md) - Connect to a self-hosted Dremio instance running in Docker.
@@ -93,6 +96,7 @@ Welcome to the Spice.ai OSS Cookbook—a comprehensive collection of recipes for
 - [Glue Data Connector](./glue/README.md) - Query tables in an AWS Glue Data Catalog.
 - [Git Data Connector](./git/README.md) - Query the files in a Git repository with SQL.
 - [GitHub Data Connector](./github/README.md) - Query GitHub repository data.
+- [Google Cloud Storage (GCS) Data Connector](./gcs/README.md) - Query files in a Google Cloud Storage bucket.
 - [GraphQL Data Connector](./graphql/README.md) - Connect to GraphQL endpoints.
 - [HTTP Data Connector](./http/README.md) - Query data from HTTP(s) endpoints like REST APIs.
 - [Hugging Face Data Connector](./huggingface/README.md) - Query and accelerate datasets on the Hugging Face Hub.
@@ -119,6 +123,8 @@ Welcome to the Spice.ai OSS Cookbook—a comprehensive collection of recipes for
 - [Iceberg Catalog Connector](./catalogs/iceberg/README.md) - Query and write to Iceberg tables.
 - [Iceberg Hadoop Catalog Connector](./catalogs/iceberg-hadoop/README.md) - Connect to Hadoop catalogs on S3-compatible storage.
 - [Glue Catalog Connector](./catalogs/glue/README.md) - Query tables in an AWS Glue Data Catalog.
+- [Oracle Catalog Connector](./catalogs/oracle/README.md) - Query the tables and views in an Oracle database.
+- [ADBC Catalog Connector](./catalogs/adbc/README.md) - Query every table of a database that has an ADBC driver, using DuckDB.
 
 ### Using Vector Engines
 

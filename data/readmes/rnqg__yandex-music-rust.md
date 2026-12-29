@@ -7,7 +7,7 @@
   <img src="docs/showcase/hero.gif" width="100%" alt="Яндекс Музыка Rust. Независимый плеер для Windows, macOS и Linux.">
 </picture>
 
-**[Версия 1.4.0](https://github.com/rnqg/yandex-music-rust/releases/tag/v1.4.0)** · [Установка и вход](#установка-и-вход) · [Что нового](#что-нового-в-137) · [Исходники](https://github.com/rnqg/yandex-music-rust/tree/v1.4.0)
+**[Версия 1.4.1](https://github.com/rnqg/yandex-music-rust/releases/tag/v1.4.1)** · [Установка и вход](#установка-и-вход) · [Что нового](#что-нового-в-141) · [Исходники](https://github.com/rnqg/yandex-music-rust/tree/v1.4.1)
 
 <a href="https://github.com/rnqg/yandex-music-rust/releases/latest/download/music-rust-windows-x64-portable.zip"><img src="docs/showcase/windows.svg" width="32%" alt="Скачать ZIP для Windows x64"></a>
 <a href="https://github.com/rnqg/yandex-music-rust/releases/latest/download/music-rust-macos-arm64.dmg"><img src="docs/showcase/macos.svg" width="32%" alt="Скачать DMG для Mac с Apple Silicon"></a>
@@ -22,6 +22,11 @@
 Независимый плеер для **Windows, macOS и Linux**. Сводит треки в такт, ищет оригинальные записи и тексты, позволяет настроить «Мою волну» под себя.
 
 [Автомикс](#автомикс) · [Анти-цензура](#анти-цензура) · [Моя волна](#моя-волна) · [Коллекция](#коллекция-и-очередь) · [Эквалайзер](#эквалайзер) · [Быстрые действия](#быстрые-действия)
+
+## Что нового в 1.4.1
+
+- **Windows**. Исправили ошибку запуска `0xc000001d` на процессорах без BMI2. Библиотека для Studio загружается только при включении режима.
+- **AutoMix Studio**. Примерно через минуту простоя плеер выгружает из памяти модели, работающие на процессоре. При следующем сведении он открывает их с диска. Веса моделей и настройки качества сохранены.
 
 ## Что нового в 1.4.0
 
@@ -208,17 +213,17 @@ chmod +x music-rust-linux-x86_64.AppImage
 
 ## Сборка из исходников
 
-Для повторения сборки [версии 1.4.0](https://github.com/rnqg/yandex-music-rust/tree/v1.4.0) используйте тег релиза. Нужен Rust 1.92 или новее. Точные зависимости и команды для трёх платформ есть в [сценарии сборки](https://github.com/rnqg/yandex-music-rust/blob/v1.4.0/.github/workflows/build.yml).
+Для повторения сборки [версии 1.4.1](https://github.com/rnqg/yandex-music-rust/tree/v1.4.1) используйте тег релиза. Нужен Rust 1.92 или новее. Точные зависимости и команды для трёх платформ есть в [сценарии сборки](https://github.com/rnqg/yandex-music-rust/blob/v1.4.1/.github/workflows/build.yml).
 
 ```sh
-git clone --branch v1.4.0 --depth 1 https://github.com/rnqg/yandex-music-rust.git
+git clone --branch v1.4.1 --depth 1 https://github.com/rnqg/yandex-music-rust.git
 cd yandex-music-rust
 ```
 
 <details>
 <summary>Windows · EXE</summary>
 
-Установите инструменты сборки Visual Studio с поддержкой C++, Rust для MSVC и LLVM с libclang.
+Установите инструменты сборки Visual Studio с поддержкой C++, Rust для MSVC и LLVM с libclang. При первой сборке нужен доступ к GitHub для загрузки ONNX Runtime 1.31.0. Скрипт проверяет SHA-256 архива и DLL.
 
 ```sh
 cargo build --release --locked --target x86_64-pc-windows-msvc

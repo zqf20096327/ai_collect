@@ -114,8 +114,8 @@ Control reasoning depth at inference time via the system prompt:
 | `data.py` | Streaming data mixture, local caching, prefetching, and validation loader |
 | `model.py` | Transformer architecture with Block AttnRes, FlexAttention, and KV cache |
 | `train.py` | Single-GPU / DDP pretraining, NorMuon Polar Switch + CWD, `1-sqrt` WSD, eval, and sampling |
-| `sft.py` | Effort-bucketed concise CoT and multi-turn chat SFT with length-sorted batching |
-| `grpo.py` | Budget-aware SAPO + Dr. GRPO + DAPO reasoning post-training |
+| `sft.py` | Single-GPU / DDP effort-bucketed concise CoT and multi-turn chat SFT with length-sorted batching |
+| `grpo.py` | Single-GPU / DDP budget-aware SAPO + Dr. GRPO + DAPO reasoning post-training |
 | `polish.py` | KL-anchored multi-turn chat and reasoning polish (`v1.1.0`) |
 | `grpo_r2.py` | Round 2 verifiable math and science SAPO/GRPO RL (`v1.1.0`) |
 | `checkpoints.py` | Checkpoint saving, loading, and stage tracking |
@@ -144,7 +144,7 @@ Run on a single GPU:
 python main.py
 ```
 
-Run multi-GPU pretraining with DDP:
+Run multi-GPU training (`pretrain`, `sft`, and `grpo`) with DDP:
 
 ```bash
 torchrun --nproc_per_node=8 main.py

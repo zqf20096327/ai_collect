@@ -375,6 +375,11 @@
 
 ## Vision-Language
 
+- **Imagining: Text-Only Training for Streaming Omni-Modal Interaction** (2026.12) \
+  **Description**: Imagining fine-tunes the language component of Qwen3-Omni on 36,000 text-only dialogues, pairing each successive scene description with a reply or a silence marker to teach the model when to respond. At inference, the model processes real audio and video streams through its original encoders and outperforms four open-source streaming omni-modal models on five of six benchmarks. \
+  <a href="https://arxiv.org/abs/2612.38500"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://github.com/HarlandZZC/Imagining"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **HiUni: Harmonizing Understanding and Generation in Shared Visual Space** (2026.11) \
   **Description**: HiUni extends a pretrained vision-language model to share one language-aligned ViT and dense Transformer backbone across image understanding, generation, and editing. A Pixel Diffusion Head and lightweight HiGate pathway enable pixel-space synthesis while retaining the base model's understanding performance. \
   <a href="https://arxiv.org/abs/2611.26107"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
@@ -833,10 +838,4 @@
 
 - **Draft-OPD: Adapting Speculative Draft Models from LLMs via On-Policy Distillation** (2026.05) \
   **Description**: This paper proposes Draft-OPD, which adapts speculative draft models from RL-trained LLM traces through on-policy distillation without requiring expensive online generation for the draft model. It proves an equivalence between RL training and OPD-style distillation, reuses collected RL experience, and improves speculative decoding speed by up to 2.14x while preserving task performance. \
-  <a href="https://arxiv.org/abs/2605.29343"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
-  <a href="https://www.haodilei.top/draft-opd/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
-  <a href="https://github.com/bingyang-lei/Draft-OPD"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
-  <a href="https://huggingface.co/collections/bingyang-lei/draft-opd"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
-
-- **OmniOPD: Logit-Free On-Policy Distillation via Speculative Verification** (2026.05) \
-  **Description**: This paper introduces OmniOPD, a logit-free on-policy distillation framework that replaces brittle token-level logit matching with Monte Carlo chunk rollouts scored by semantic similarity,
+  <a href="https://arxiv.org/abs/2605.29343"><img src="assets/icons/arx

@@ -47,6 +47,8 @@
 
 Supports **macOS (`arm64` / `x64`)**, **Linux (`x64` / `arm64`, both `glibc` and `musl`)**, and a **Windows x64 preview**.
 
+To try unreleased changes with matching SDKs, use [Nightly from main or a PR preview](docs/install.md#development-builds). Both keep separate user profiles by default.
+
 ```sh
 # Shell installer (auto-detects OS/Arch/libc, SHA-256 verified, atomic symlink)
 curl -fsSL https://zpiagent.com/install.sh | bash
@@ -75,7 +77,11 @@ Windows runs without OS sandbox confinement and displays a warning. Required san
 
 ### First Five Minutes
 
-Run `zpi` directly in a terminal — if no credentials are configured yet, the **interactive first-run wizard** walks you through choosing a provider (OpenAI, Anthropic, Gemini, Codex, Copilot, OpenRouter), logging in via API key (`0600`) or OAuth, setting a default model, and checking OS sandbox status. Re-run the wizard anytime with `zpi init`.
+Run `zpi` in a terminal. If no credentials are configured, the **first-run wizard** lets you choose OpenAI, Anthropic, Gemini, Codex, Copilot, OpenRouter, or a custom provider. It guides you through API key (`0600`) or OAuth setup, sets the default model, and checks the OS sandbox.
+
+Your first message uses the provider and model you just selected. Check both with `/settings`. To reconfigure later, run `zpi init`, then start `zpi`.
+
+> On v0.6.5, restart `zpi` once after the first-run wizard to pick up the saved defaults.
 
 ```sh
 # 1. Interactive one-step setup (or simply run `zpi` on first launch)
@@ -96,20 +102,24 @@ zpi -p "Explain this project"
 zpi
 ```
 
-#### Custom Endpoints / API Relays (Skip First-Run Wizard)
+#### Custom endpoints and API relays
 
-If you use a custom OpenAI/Anthropic/Gemini-compatible relay or already have a `pi` config, you can skip `zpi init` completely by copying `~/.pi/agent/models.json` into `~/.zpi/agent/models.json` (or setting `PI_CODING_AGENT_DIR=~/.pi/agent`) and creating a minimal `~/.zpi/agent/settings.json`:
+Choose **7) Custom provider** in the wizard for an OpenAI, Anthropic, or Gemini-compatible endpoint. Enter the provider ID and base URL, then choose the API protocol. For OpenAI-compatible relays, check the service documentation for **1) `openai-completions`** (Chat Completions) or **2) `openai-responses`** (Responses). Enter the model ID and API key. If the service requires no key, press Enter at the key prompt.
+
+After editing `models.json` or rotating credentials, use `/reload` to refresh the active model. Check the source with `/reload status`. To change models, use `/model --list` and `/model provider/id`. See [when changes take effect](docs/settings.md#when-changes-take-effect).
+
+**Already using pi?** To reuse its model definitions, replace the placeholders below with the provider and model IDs from your `models.json`. The example preserves existing files and skips `auth.json`. To share the entire agent directory instead, set `PI_CODING_AGENT_DIR=~/.pi/agent`. Zpi will also write changes there.
 
 ```sh
 mkdir -p ~/.zpi/agent
-cp ~/.pi/agent/models.json ~/.zpi/agent/models.json   # reuse existing pi relay/provider definitions
-cat <<'EOF' > ~/.zpi/agent/settings.json
+test -e ~/.zpi/agent/models.json || cp ~/.pi/agent/models.json ~/.zpi/agent/models.json
+test -e ~/.zpi/agent/settings.json || cat <<'EOF' > ~/.zpi/agent/settings.json
 {
   "defaultProvider": "your-relay-provider",
   "defaultModel": "your-model-id"
 }
 EOF
-zpi   # launches straight into the TUI without the first-run wizard
+zpi
 ```
 
 See [docs/settings.md](docs/settings.md) for full `settings.json` and `models.json` options.
@@ -179,7 +189,7 @@ Same-host loopback RPC and 80×24 PTY measurements from [docs/spec/performance-b
 - **MCP, JSONL RPC v1.1, Zed ACP v1 & Opt-In Pi Extension Host**:
   - Persistent **stdio**, **Streamable HTTP**, and **Legacy SSE** MCP client (`zpi mcp list|add|login|remove`) plus a built-in sandboxed **Streamable HTTP + OAuth 2.1 MCP server** (`zpi mcp serve --http`, listed on [Glama MCP Directory](https://glama.ai/mcp/servers/syuchua/zpi) & testable with [MCP Inspector](https://glama.ai/mcp/inspector): [![syuchua/zpi MCP server](https://glama.ai/mcp/servers/syuchua/zpi/badges/score.svg)](https://glama.ai/mcp/servers/syuchua/zpi)).
   - Schema-backed `--mode rpc` with zero-dependency TypeScript ([`packages/zpi-rpc-sdk`](packages/zpi-rpc-sdk/)) and Python ([`packages/zpi-rpc-sdk-py`](packages/zpi-rpc-sdk-py/)) SDKs.
-  - Native `--mode acp` (Agent Client Protocol v1) for editors like **Zed** with model selection, streaming updates, permission prompts, and slash commands.
+  - Native `--mode acp` (Agent Client Protocol v1) for editors like **Zed** with model selection, streaming updates, permission prompts, and slash commands. Load trusted local Workers with `zpi --mode acp --plugin /absolute/plugin` (repeatable). ACP ignores the settings plugin list. See the [Zig ACP protocol SDK](packages/zpi-acp-sdk/README.md) for embedding and the [Zig Worker helper](packages/zpi-plugin-sdk/README.md#zig-executable-workers) for local commands.
   - Experimental opt-in **pi TypeScript/Node extension host** (`--pi-sdk` + `-e`) powered by your installed `@earendil-works/pi-coding-agent` SDK + `pi-ai` validator, plus offline **pi v3 session import** (`--import-pi-session`).
 - **Atomic Self-Updater**: `zpi update [--check] [--version vX.Y.Z] [--plugins] [--only-plugins]` verifies SHA-256 checksums, smoke-tests `--version`, and switches `~/.local/bin/zpi` atomically.
 
@@ -233,7 +243,7 @@ Supported extension hooks cover `input` (transform/handle), `tool_call` (block/m
 <summary><strong>Interactive Commands, Keybindings &amp; Subagent Example</strong></summary>
 
 ### Slash Commands
-`/help`, `/hotkeys`, `/changelog`, `/model`, `/login`, `/logout`, `/auth`, `/security` (interactive policy and sandbox menu), `/full-access` (confirmed unrestricted mode), `/sandbox [status|off|on|mode|allow|remove]`, `/settings`, `/thinking` (level menu or explicit level), `/theme` (palette and save menu, or `/theme [amber|default|nord|catppuccin] [--save]`), `/cost`, `/context` (overview and mode menu, or `/context [trust [--save]]`), `/plan` (action menu or `/plan [on|off|toggle|status]`), `/todo`, `/diff [--staged|--stat]`, `/export [path.md]`, `/history [N|full|compact]`, `/rewind [list|last|<N>] [--branch]`, `/resume`, `/rename <title>`, `/new`, `/tree`, `/compact`, `/goal [--max-iterations N] [--verify "<cmd>"] <objective>`, `/copy`, `/session`, `/jobs [list|run|logs|kill|clear]`, `/plugins`, `/mcp [ping]`, `/search`, `/exit`.
+`/help`, `/hotkeys`, `/changelog`, `/model`, `/reload [models|status]`, `/login`, `/logout`, `/auth`, `/security` (interactive policy and sandbox menu), `/full-access` (confirmed unrestricted mode), `/sandbox [status|off|on|mode|allow|remove]`, `/settings`, `/skills`, `/thinking` (level menu or explicit level), `/theme` (palette and save menu, or `/theme [amber|default|nord|catppuccin] [--save]`), `/cost`, `/context` (overview and mode menu, or `/context [trust [--save]]`), `/plan` (action menu or `/plan [on|off|toggle|status]`), `/todo`, `/diff [--staged|--stat]`, `/export [path.md]`, `/history [N|full|compact]`, `/rewind [list|diff|last|<N>] [--branch [--summary]] [--keep]`, `/resume`, `/rename <title>`, `/new`, `/tree`, `/compact`, `/goal [--max-iterations N] [--verify "<cmd>"] <objective>`, `/copy`, `/session`, `/jobs [list|run|logs|kill|clear]`, `/plugins`, `/mcp [ping]`, `/search`, `/exit`.
 
 ### Keybindings
 - `Shift+Tab` — cycle thinking levels
@@ -286,11 +296,12 @@ Native CI covers macOS x64/arm64 and Linux x64/arm64 with Zig tests, offline int
 ## Documentation
 
 - **Website**: [zpiagent.com](https://zpiagent.com)
+- [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Reporting security issues](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
 - **Community**: [LINUX DO](https://linux.do) — shared & discussed with the LINUX DO community
 - **Guides & Operations**: [Install, upgrade & remove](docs/install.md) · [Configuration (`settings.json`)](docs/settings.md) · [Security notes](docs/security.md) · [Capability & audit contract](docs/spec/security-capabilities.md) · [Execution boundaries](docs/spec/security-boundaries.md)
-- **Specs & Benchmarks**: [Compatibility matrix](docs/spec/compatibility-matrix.md) · [Performance baseline](docs/spec/performance-baseline.md) · [Platform verification](docs/spec/platform-verification.md) · [Windows and web roadmap](docs/spec/windows-and-web.md) · [Zpi Web and RPC bridge](docs/zpi-web.md) · [Implementation spec](docs/spec/implementation-spec.md) · [Coding style & contributing](docs/spec/coding-style-and-contributing.md)
+- **Specs & Benchmarks**: [Roadmap (`v0.6.5` → `v0.7.0`)](docs/roadmap.md) · [Compatibility matrix](docs/spec/compatibility-matrix.md) · [Performance baseline](docs/spec/performance-baseline.md) · [Platform verification](docs/spec/platform-verification.md) · [Windows and web roadmap](docs/spec/windows-and-web.md) · [Zpi Web and RPC bridge](docs/zpi-web.md) · [Implementation spec](docs/spec/implementation-spec.md) · [Coding style & contributing](docs/spec/coding-style-and-contributing.md)
 - **Plugins & Protocols**: [Zpi plugin contract](docs/spec/zpi-plugin-contract.md) · [Manifest schema](docs/spec/zpi-plugin-manifest.schema.json) · [Worker protocol](docs/spec/zpi-plugin-protocol.md) · [JSONL RPC v1](docs/spec/zpi-rpc-v1.md) · [Native C/Zig ABI](docs/spec/native-plugin-abi.md) · [TypeScript extension host](docs/spec/typescript-extension-host.md)
-- **Recent Releases**: [v0.6.4](docs/releases/v0.6.4.md) · [v0.6.3](docs/releases/v0.6.3.md) · [v0.6.2](docs/releases/v0.6.2.md) · [v0.6.1](docs/releases/v0.6.1.md) · [v0.6.0](docs/releases/v0.6.0.md) · [v0.5.9](docs/releases/v0.5.9.md) · [v0.5.8](docs/releases/v0.5.8.md) · [v0.5.7](docs/releases/v0.5.7.md) · [v0.5.6](docs/releases/v0.5.6.md) · [v0.5.5](docs/releases/v0.5.5.md) · [v0.5.4](docs/releases/v0.5.4.md) · [v0.5.3](docs/releases/v0.5.3.md) · [v0.5.2](docs/releases/v0.5.2.md) · [v0.5.1](docs/releases/v0.5.1.md) · [v0.5.0](docs/releases/v0.5.0.md) · [v0.4.4](docs/releases/v0.4.4.md) · [v0.4.3](docs/releases/v0.4.3.md) · [v0.4.2](docs/releases/v0.4.2.md) · [v0.4.1](docs/releases/v0.4.1.md) · [v0.4.0](docs/releases/v0.4.0.md) · [v0.3.7](docs/releases/v0.3.7.md) · [v0.3.6](docs/releases/v0.3.6.md) · [v0.3.5](docs/releases/v0.3.5.md) · [v0.3.4](docs/releases/v0.3.4.md) · [v0.3.3](docs/releases/v0.3.3.md) · [v0.3.2](docs/releases/v0.3.2.md) · [v0.3.1](docs/releases/v0.3.1.md) · [v0.3.0](docs/releases/v0.3.0.md) · [All releases](https://github.com/syuchua/zpi/releases)
+- **Recent Releases**: [v0.6.5](docs/releases/v0.6.5.md) · [v0.6.4](docs/releases/v0.6.4.md) · [v0.6.3](docs/releases/v0.6.3.md) · [v0.6.2](docs/releases/v0.6.2.md) · [v0.6.1](docs/releases/v0.6.1.md) · [v0.6.0](docs/releases/v0.6.0.md) · [v0.5.9](docs/releases/v0.5.9.md) · [v0.5.8](docs/releases/v0.5.8.md) · [v0.5.7](docs/releases/v0.5.7.md) · [v0.5.6](docs/releases/v0.5.6.md) · [v0.5.5](docs/releases/v0.5.5.md) · [v0.5.4](docs/releases/v0.5.4.md) · [v0.5.3](docs/releases/v0.5.3.md) · [v0.5.2](docs/releases/v0.5.2.md) · [v0.5.1](docs/releases/v0.5.1.md) · [v0.5.0](docs/releases/v0.5.0.md) · [v0.4.4](docs/releases/v0.4.4.md) · [v0.4.3](docs/releases/v0.4.3.md) · [v0.4.2](docs/releases/v0.4.2.md) · [v0.4.1](docs/releases/v0.4.1.md) · [v0.4.0](docs/releases/v0.4.0.md) · [v0.3.7](docs/releases/v0.3.7.md) · [v0.3.6](docs/releases/v0.3.6.md) · [v0.3.5](docs/releases/v0.3.5.md) · [v0.3.4](docs/releases/v0.3.4.md) · [v0.3.3](docs/releases/v0.3.3.md) · [v0.3.2](docs/releases/v0.3.2.md) · [v0.3.1](docs/releases/v0.3.1.md) · [v0.3.0](docs/releases/v0.3.0.md) · [All releases](https://github.com/syuchua/zpi/releases)
 
 ## Development Checks
 

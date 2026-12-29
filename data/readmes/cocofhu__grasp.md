@@ -7,7 +7,7 @@
 
 <h3>From a task description to a pull request ready for review.</h3>
 
-<p>A self-hosted workspace for coding Agents. Share changes, branch when needed and authorize Agents to hand off work.</p>
+<p>A self-hosted workspace for coding Agents. Work on files together in side chats or try separate branches.</p>
 
 [![Release](https://img.shields.io/github/v/release/cocofhu/grasp?style=flat-square)](https://github.com/cocofhu/grasp/releases)
 [![License](https://img.shields.io/github/license/cocofhu/grasp?style=flat-square)](LICENSE)
@@ -28,7 +28,7 @@
 [Website](https://www.approving-ai.com/) ·
 [Two ways to work](#two-ways-to-work) ·
 [Quick start](#quick-start) ·
-[Handoff](#handoff) ·
+[Side chats](#side-chats) ·
 [Features](#features) ·
 [FAQ](#faq) ·
 [Docs](#documentation)
@@ -44,7 +44,7 @@
 | Ask another Agent to check uncommitted work | Current workspace | Both Agents see the files immediately. Concurrent edits to the same file can overwrite each other. |
 | Compare two implementations | New workspace | Each selected repository gets a separate Git worktree. Branches start from `main` by default and receive a unique name. You can override both per repository. |
 
-Each project runs in a shared sandbox. A new task starts in its own directory. Chats in that task share files by default and keep separate messages, models, tools, cancellation and usage. Choose **Isolated** to copy the current files for a parallel review. Git snapshots include staged changes, unstaged edits and untracked files outside the ignore rules. Closing a chat keeps its files. See [Tasks and workspaces](docs/content/en/guide/workspaces.md).
+A project shares one sandbox. The first chat in a task uses its default workspace. Starting another chat from the task page copies that workspace, including staged changes, unstaged edits and untracked files outside the ignore rules. The left sidebar lists one main chat per workspace. Closing a chat keeps its files. See [Tasks and workspaces](docs/content/en/guide/workspaces.md).
 
 ## Quick start
 
@@ -52,25 +52,24 @@ Requirements: a **Linux** host with Git, Docker and Docker Compose (services use
 
 > [!WARNING]
 > Use an empty PostgreSQL data directory and a dedicated S3 prefix. The stack initializes both application databases on first start.
+>
+> Server Redis is required for both single-node and clustered deployments. `./start.sh` and `./start.sh dev` start a private Redis automatically. For manual deployment set `GRASP_REDIS_URL` to the same Redis database on every replica before initialization. Keep the Gateway’s `SBGW_REDIS_URL` separate.
 
 ```bash
 git clone https://github.com/cocofhu/grasp.git
 cd grasp
-./start.sh dev -d
+./start.sh -d
 ```
 
-The development command builds the checked-out source. Both start modes run PostgreSQL 16 on `127.0.0.1:15432` and use separate databases for Grasp and Runner. They start MinIO unless you configure external S3. Once it is up, use these endpoints.
+`./start.sh` defaults to Grasp, Gateway and sandbox images tagged `6.0.0-rc.1`. The Gateway pulls the sandbox on first use. Use `./start.sh dev -d` for the development server with hot reload. Both modes run PostgreSQL 16 on `127.0.0.1:15432` and use separate databases for Grasp and Gateway. They start MinIO unless you configure external S3. Once it is up, use these endpoints.
 
 | | |
 | --- | --- |
 | Web UI / API | <http://localhost:8080> |
 | API health | <http://localhost:8080/api/health> |
-| Runner | `docker compose -f compose.release.yaml exec runner /usr/local/bin/sandbox-gateway -healthcheck` |
+| Gateway | `docker compose -f compose.release.yaml exec gateway curl -q -fsS --noproxy '*' http://127.0.0.1:8090/readyz` |
 
-The sandbox runtime image is pulled when the first sandbox is created, or ahead of time with `./start.sh pull`.
-
-> [!IMPORTANT]
-> For a fresh install, start with empty Grasp and Gateway databases and data volumes. Use `./start.sh dev -d` to try this checkout before its release images are published.
+Use `./start.sh pull` to fetch all three images in advance. To override the release, set `GRASP_IMAGE`, `SANDBOX_GATEWAY_IMAGE` and `SANDBOX_IMAGE` together in `.env`. To build and run this checkout, leave all three unset and run `GRASP_BUILD_LOCAL=1 ./start.sh -d`. Keep `.env` and `.localdata/` across restarts.
 
 ### Send a first message
 
@@ -78,19 +77,21 @@ The sandbox runtime image is pulled when the first sandbox is created, or ahead 
 2. Save a tool credential or model API account, create a model configuration and select it for an Agent.
 3. Create or select a project on the home page, then choose an Agent and model. Write a task and send it. To work with Git, register the repository in Settings → Repositories and choose it when creating a project. Private repositories also need a credential.
 
-## Handoff
+## Side chats
 
-A conversation you start manually opens blank. Agents have two independent MCP grants. `workspace_create` prepares a workspace. `agent_handoff` starts the receiving Agent with a short, explicit task description. Creating a workspace during a handoff requires both grants. Open the notification to view the conversation or stop the task. The source conversation stays available without waiting. Transcripts, terminal output, attachments and results are never forwarded automatically.
+Click the chat icon at the top right of a main chat. Pick a chat from the card or select **New chat** to open the side panel. The chats share files and artifacts. Each has its own history, agent, model, credentials and queue.
+
+To let an agent coordinate this work, enable the [side chat tools](docs/content/en/help/grasp-tool.md) individually in Agent Studio. All four start disabled. The main chat can open an empty side chat with `create_session`, check status with `list_sessions`, send text with `send_message` and poll with `get_messages`. A side chat can read its parent’s published text. Finishing a side chat sends no reply to the main chat and starts no new turn there.
 
 ## Features
 
 - Use the terminal, IDE, preview and chat together. Inspect each repository’s changes and choose its merge destination.
-- Track artifacts, messages and model usage per conversation. Delivery receipts support recovery after a disconnect.
+- Track shared artifacts and inspect each chat’s messages and model usage. Delivery receipts support recovery after a disconnect.
 - Use `/new` for a fresh context, `/compact` for an explicit context summary or `/skill` to select a skill.
 
 ## Architecture
 
-The web app connects to the Go server over HTTP and WebSocket. The project service manages directories and Git worktrees. The Runner allocates and restores sandboxes. Each Runtime connects to the server for project services. Each conversation gets a distinct chat connection and tool token. See [Architecture](docs/content/en/guide/architecture.md).
+The web app connects to the Go server over HTTP and WebSocket. The project service manages directories and Git worktrees. The Gateway allocates and restores sandboxes. Each Runner connects to its pool Gateway for project services. Each conversation gets a distinct chat connection and tool token. See [Architecture](docs/content/en/guide/architecture.md).
 
 [Compiled plugins and package layout](docs/dev/feature-plugins.md) · [Single-node and clustered deployment guide](deploy/README.md)
 
@@ -99,8 +100,8 @@ The web app connects to the Go server over HTTP and WebSocket. The project servi
 | Target | Guide |
 | --- | --- |
 | **Docker** | [Docker deployment](sandbox-gateway/deploy/docker/README.md): production Compose overrides, authentication, sandbox callbacks, backups |
-| **Kubernetes** | [Kubernetes guide and manifests](sandbox-gateway/deploy/k8s/README.md): namespaces, RBAC, Secrets, PVCs, services, ingress. Runner and Runtime connect to the Grasp ingress over WebSocket |
-| **E2B** | [E2B deployment](sandbox-gateway/deploy/e2b/README.md) with `compose.e2b.yaml`, for E2B Cloud or a compatible self-hosted control plane. Needs prepared environment templates and persistent Runner state |
+| **Kubernetes** | [Kubernetes guide and manifests](sandbox-gateway/deploy/k8s/README.md): namespaces, RBAC, Secrets, PVCs, services, ingress. Server calls a private Gateway Service. The Runner connects to its pool Gateway over WSS |
+| **E2B** | [E2B deployment](sandbox-gateway/deploy/e2b/README.md) with `compose.e2b.yaml`, for E2B Cloud or a compatible self-hosted control plane. Needs prepared environment templates and persistent Gateway state |
 
 <details>
 <summary><b>Production checklist</b></summary>

@@ -41,7 +41,7 @@ To run it from source, to use the finished image, or when something does not wor
 
 **Chat with any model.** OpenAI, Anthropic, Google and everything that speaks the OpenAI API, also local models of Ollama or LM Studio. Models, prices and limits come from the catalog of [models.dev](https://models.dev). You set a model for each kind of work, one to fall back on, and a budget.
 
-**Your things in one place.** Tasks, notes, calendar, contacts, bookmarks, expenses, habits, goals, and tables of your own. The assistant reads and changes them, and it remembers what matters about you.
+**Your things in one place.** Tasks, notes, calendar, contacts, bookmarks, expenses, habits, goals, and tables of your own. The assistant reads and changes them, and it remembers what matters about you. It can also read your Google Calendar, or another one with an iCal address.
 
 **Where you are.** Web, Telegram, WhatsApp, Discord, Slack, Matrix, email and SMS. Each channel is linked to you with a pairing key; nobody else gets an answer. Voice messages and files such as PDFs work as well.
 
@@ -49,19 +49,19 @@ To run it from source, to use the finished image, or when something does not wor
 
 **Work without you.**
 
-|                     |                                                                                           |
-| ------------------- | ----------------------------------------------------------------------------------------- |
-| **Triggers**        | run something on a schedule, after an event, under a condition or by webhook              |
-| **Workflows**       | join tools, AI and approvals into an automation, in an editor or by chat                  |
-| **Claws**           | work on a larger task in cycles, each with a workspace of its own                         |
-| **Souls and crews** | are agents with a role and a mission, which wake up on a schedule and work together       |
-| **Pulse**           | looks at your data now and then and acts on what it finds. It is off until you turn it on |
+|               |                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| **Triggers**  | run something on a schedule, after an event, under a condition or by webhook              |
+| **Workflows** | join tools, AI and approvals into an automation, in an editor or by chat                  |
+| **Claws**     | work on a larger task in cycles, each with a workspace of its own                         |
+| **Profiles**  | give a chat or a claw a name, a role, a mission and limits of its own                     |
+| **Pulse**     | looks at your data now and then and acts on what it finds. It is off until you turn it on |
 
-**For developers.** It runs Claude Code, Codex and Gemini CLI for you, offers its tools as an MCP server, has a [REST API](docs/API_ROUTES.md), and controls devices over MQTT.
+**For developers.** It runs Claude Code, Codex and Gemini CLI for you, offers its tools as an MCP server and has a [REST API](docs/API_ROUTES.md).
 
 ## Safety
 
-- **It asks before it acts.** Before the assistant sends an email, deletes a file, changes a setting, installs a package or writes to GitHub, it shows what would run and waits for your yes, in the web chat and on Telegram. Where it cannot ask, it does not do it. Claws and souls work alone, so they have limits of their own, which you set for each. You decide under **Autonomy** what needs a yes and what is blocked.
+- **It asks before it acts.** Before the assistant sends an email, deletes a file, changes a setting, installs a package or writes to GitHub, it shows what would run and waits for your yes, in the web chat and on Telegram. Where it cannot ask, it does not do it. Claws work alone, so they have limits of their own, which you set for each. You decide under **Autonomy** what needs a yes and what is blocked.
 - **Code execution is off** until you allow it, for each language on its own. It runs in a Docker container without network, or on the computer itself if you choose that.
 - **Your data stays in your database.** What you write goes to the AI provider that you chose, and to the services that a tool uses. With a local model it stays with you.
 - **API keys, logins and service settings are encrypted** in the database. Everything else there, also conversations and memories, is plain text: encrypt the disk if you need more.
@@ -91,7 +91,8 @@ pnpm dev        # API on :8080, web interface on http://localhost:8199
 | [`packages/gateway`](packages/gateway) | HTTP and WebSocket server, database, channels, automation   |
 | [`packages/ui`](packages/ui)           | web interface                                               |
 | [`packages/cli`](packages/cli)         | the `ownpilot` command                                      |
-| [`website`](website)                   | the project website, with dependencies of its own           |
+
+The website, [ownpilot.dev](https://ownpilot.dev), has a [repository of its own](https://github.com/ownpilot/ownpilot-site).
 
 TypeScript, Hono, PostgreSQL with pgvector, React, Vite, Tailwind CSS and Vitest. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for code, tests, pull requests and releases.
 

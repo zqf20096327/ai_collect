@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/MrAryavart/atlas-memory/actions/workflows/tests.yml/badge.svg)](https://github.com/MrAryavart/atlas-memory/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![release](https://img.shields.io/badge/release-v0.8.0-brightgreen)](https://github.com/MrAryavart/atlas-memory/releases)
+[![release](https://img.shields.io/badge/release-v0.9.0-brightgreen)](https://github.com/MrAryavart/atlas-memory/releases)
 [![python](https://img.shields.io/badge/python-3.10%2B-3776AB)](pyproject.toml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -13,8 +13,15 @@ No server. No subscription. No database to run. One command installs it, and the
 https://github.com/user-attachments/assets/3f5457f3-4950-4161-a924-b6fabc1c2b18
 
 *ATLAS explainer — 1:32 walkthrough, 1080p, 4.1 MB. Full narration (4:34, 13 scenes):
-[atlas-explainer.mp4 on the v0.8.0 release](https://github.com/MrAryavart/atlas-memory/releases/download/v0.8.0/atlas-explainer.mp4) ·
+[atlas-explainer.mp4 on the v0.9.0 release](https://github.com/MrAryavart/atlas-memory/releases/download/v0.9.0/atlas-explainer.mp4) ·
 [docs/media/atlas-explainer.mp4](docs/media/atlas-explainer.mp4).*
+
+*Memory walk-through — 2:03, one memory from message to answer to update (`$2.99` → `$3.15` → "as of May" `$2.99`), 1080p, 5 MB:
+[atlas-demo.mp4 on the v0.9.0 release](https://github.com/MrAryavart/atlas-memory/releases/download/v0.9.0/atlas-demo.mp4) ·
+[docs/media/atlas-demo.mp4](docs/media/atlas-demo.mp4) ·
+[master, 26 MB](https://github.com/MrAryavart/atlas-memory/releases/download/v0.9.0/atlas-demo-master.mp4).*
+
+[![memory walk-through](docs/media/atlas-demo-poster.jpg)](https://github.com/MrAryavart/atlas-memory/releases/download/v0.9.0/atlas-demo.mp4)
 
 ---
 
@@ -87,11 +94,16 @@ block to paste into it.
 |---|---|
 | **atom** | One memory: a single sentence, a source reference, a confidence, and a veracity tag. That is the only thing ATLAS stores. |
 | **veracity** | Where the claim came from — `stated` (a person said it), `tool` (we observed it), `inferred` (the model reasoned it out → goes to a review queue, never live) or `imported`. |
-| **supersede** | When a fact changes, the new atom points back at the old one instead of overwriting it. History stays readable. |
+| **supersede** | When a fact changes, the new atom points back at the old one instead of overwriting it. History stays readable: `atlas_history <id>` lists every version, and `atlas_get --as-of 2026-03-01` answers what the value was on that date. A restated claim with a new value (`Bread price is $2.99` → `$3.15`) chains automatically — no id needed. |
 | **recall** | Hybrid search: keyword search + meaning search, fused and ranked by importance and confidence. `explain=True` shows exactly how each result scored. |
 | **thoughts** | Proactive recall: on every turn ATLAS searches quietly and only surfaces a memory if it clears a similarity floor, a 12-hour cooldown and your own past verdicts. |
 
 > A claim cannot exist twice in two places, and every claim can be traced to the sentence it came from.
+
+**What changed in the recall stack (Dec 2026):** verbatim turn atoms plus one gist pass per session
+(6–10 bullet facts per session, same store), a two-quota search (top 20 turns **and** top 10 gists),
+an IRCoT answer loop (the model writes `Search: <query>` when a fact is missing), and the `cot3`
+two-line answer prompt. Worked example, plain language: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
 
 ## How it works — for engineers
 
@@ -116,7 +128,7 @@ embeddings, fused with RRF. Nothing calls a network at query time.
 
 | Layer | What it does |
 |---|---|
-| **Recall** | hybrid FTS5 + bge-small embeddings (384d, local), RRF + importance + confidence; modes `fts`/`vec`/`hybrid`; `explain=True` |
+| **Recall** | hybrid FTS5 + bge-small embeddings (384d, local), RRF + importance + confidence; modes `fts`/`vec`/`hybrid`; `explain=True`; optional local cross-encoder rerank (`ATLAS_RERANK_MODEL=jinaai/jina-reranker-v1-turbo-en`, off by default — measured in [docs/LOCOMO-IMPROVEMENTS.md](docs/LOCOMO-IMPROVEMENTS.md)) |
 | **Curation** | veracity tags, `supersedes`, `merged_into`, `atom_sources` evidence table, `pinned`, decay, review queue, correction ledger |
 | **Thoughts** | proactive recall: cosine floor 0.62, 12 h cooldown, suppressed after 2× `already_knew`, learns from verdicts |
 | **Maintenance** | runs itself (jittered 12 h ± 4 h, background thread, lease-guarded): decay · relink · conflicts → review queue · dedup sweep · ANALYZE |
@@ -144,16 +156,30 @@ Synthetic deterministic ablation, 330 atoms / 50 queries — reproduce with
 Thoughts gate: 14/20 relevant contexts delivered a memory, 10/14 correct, **0/20** on irrelevant
 contexts.
 
-**LoCoMo (27 Dec 2026, 1,986 questions):** 61.2% overall accuracy with `deepseek-flash` as both
-answer model and judge, hybrid recall at k=10, turns stored as atoms without LLM extraction —
-33.3% multi-hop, 49.2% temporal, 25.0% open-domain, 65.3% single-hop, 87.4% adversarial (refusal).
-Gold evidence was in the top 10 for 68.3% of answerable questions. Method, judge check (92.5%
-agreement with a second judge) and caveats: [docs/BENCHMARK-LOCOMO.md](docs/BENCHMARK-LOCOMO.md) ·
-[BENCHMARKS.md](BENCHMARKS.md).
+**LoCoMo (28 Dec 2026, 1,986 questions):** **79.3% overall accuracy** with `deepseek-flash` as both
+answer model and judge, hybrid recall at k=20 turns + 10 gist atoms, per-session gist atoms beside
+the verbatim turns (one LLM pass per session, 2,666 atoms), the `cot3` prompt and a 2-round IRCoT
+loop — 58.9% multi-hop, 77.0% temporal, 51.0% open-domain, 83.4% single-hop, 92.4% adversarial
+(refusal). On the 1,540 non-adversarial questions vendors report it is **75.5%**. The previous
+headline was 77.8% / 73.6% (`cot2` + gists), before that 68.3% / 62.2% (no gists), plain k=20 64.6%
+and k=10 61.2%. Method, judge check (92.5% agreement with a second judge) and caveats:
+[docs/BENCHMARK-LOCOMO.md](docs/BENCHMARK-LOCOMO.md) · [BENCHMARKS.md](BENCHMARKS.md) ·
+[docs/DESIGN-NEXT.md](docs/DESIGN-NEXT.md).
+
+**LongMemEval (28 Dec 2026, oracle split, 500 questions):** **82.6%** with `deepseek-flash` as
+answer model and judge and the official per-type judge prompts — single-session-user 92.9%,
+single-session-assistant 100.0%, single-session-preference 56.7%, multi-session 72.9%,
+temporal-reasoning 80.5%, knowledge-update 91.0%, abstention 96.7%. The oracle split contains only
+the evidence sessions, so this measures the reader, not retrieval; Hindsight's published 91.4% is
+on the S split with a Gemini-3 Pro reader and a GPT-OSS-120B judge — not comparable.
+[docs/BENCHMARK-LONGMEMEVAL.md](docs/BENCHMARK-LONGMEMEVAL.md).
 
 **How is this different from Hindsight, Mnemosyne or Mem0?** Those projects report higher LoCoMo
 numbers under their own harnesses (Hindsight 89.6, Mem0 66.9, Zep 75.1, Letta 74.0, Mnemosyne 54.6);
-ATLAS's own run is 61.2% with `deepseek-flash` answering and judging. The differences are runtime,
+a matched head-to-head against a self-hosted Hindsight 1.4.1 on 497 questions with the same answer
+model and judge put ATLAS at 82.7% and Hindsight `reflect` at 82.3% (recall-only: 73.6% vs 72.2%).
+ATLAS's own full-corpus headline is 79.3% (75.5% on the 1,540-question basis).
+The differences are runtime,
 provenance and cost — [docs/COMPARISONS.md](docs/COMPARISONS.md) has the full comparison,
 including where ATLAS is **not** the better choice.
 
@@ -185,7 +211,8 @@ atlas uninstall [--purge]
 
 | Tool | Purpose |
 |---|---|
-| `atlas_put` / `atlas_get` | store an atom / hybrid recall (`explain=True` optional) |
+| `atlas_put` / `atlas_get` | store an atom / hybrid recall (`explain=True` optional; `as_of=DATE` for a past date, `include_superseded=True` for old versions) |
+| `atlas_history` | every version of a fact, newest first |
 | `atlas_verdict` / `atlas_report` | judge a recall / read telemetry |
 | `atlas_thoughts` | proactive recall + funnel |
 | `atlas_wiki` | pages over atoms: list / show / upsert (review-gated) / add_facts / render |
@@ -220,15 +247,16 @@ benchmarking — each is a dry run unless asked to write.
 
 ## Limits (stated plainly)
 
-Full-corpus numpy vector scan is comfortable to ~100k atoms, not millions. No cross-encoder reranker
-yet (on the roadmap, gated by the benchmark). Extraction quality is not benchmarked yet. No built-in
+Full-corpus numpy vector scan is comfortable to ~100k atoms, not millions. The cross-encoder reranker is
+opt-in (`ATLAS_RERANK_MODEL`) and off by default: it lifts rank 1 but not k=20 accuracy
+([docs/LOCOMO-IMPROVEMENTS.md](docs/LOCOMO-IMPROVEMENTS.md)). Extraction quality is not benchmarked yet. No built-in
 encryption or backup orchestration. Wiki tiers are not enforced. Multi-hop traversal exists
 (`related`), graph-assisted recall does not yet fold into `atlas_get` ranking.
 
 ## Tests
 
 ```bash
-for t in tests/test_*.py; do python "$t" || exit 1; done    # 12 suites, 256 checks, no network
+for t in tests/test_*.py; do python "$t" || exit 1; done    # 15 suites, 309 checks, no network
 ```
 
 Every suite is a self-contained script on a throwaway DB (no live store is touched). Individually:
@@ -236,7 +264,10 @@ Every suite is a self-contained script on a throwaway DB (no live store is touch
 `test_extraction.py` (guardrailed extraction, review routing) · `test_persona.py` ·
 `test_telemetry.py` · `test_thoughts.py` · `test_wiki.py` · `test_dedup_guard.py` ·
 `test_search_modes.py` · `test_extras.py` · `test_maintenance.py` (self-maintenance, lease, nothing
-deleted) · `test_installer.py` (one-click install, wiring, uninstall) · `test_mcp.py` (MCP protocol).
+deleted) · `test_installer.py` (one-click install, wiring, uninstall) · `test_mcp.py` (MCP protocol) ·
+`test_rerank.py` (optional cross-encoder: ordering, explain entry, fallbacks) ·
+`test_versions.py` (auto-supersede on changed values, history chains, `as_of` recall, guards) ·
+`test_conflicts.py` (conflicting atoms flagged in prefetch).
 
 ## Contributing
 

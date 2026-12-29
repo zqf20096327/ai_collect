@@ -4,21 +4,12 @@
 
 *English · [Français](README.fr.md)*
 
-<!-- until-2.0.0: the 2.0.0 release PR removes this block (RELEASING.md) -->
-> **Khairan 2.0.0 is not published yet.** This page describes it; the latest release is still
-> **Sténo 1.2.1**. The [install command](#installation) below installs that one: the app is called
-> Sténo (`Steno.app` on a Mac) and its command is `steno`, so run `steno doctor` where this page says
-> `khairan doctor`. It has no `.dmg`, and on a Mac it is not notarized: the installer signs it on
-> your computer. Read the
-> [README of Sténo 1.2.1](https://github.com/khairan-app/khairan/blob/v1.2.1/README.md).
-<!-- /until-2.0.0 -->
-
 **Your notes and your meetings in one place, on your own computer.**
 
 Khairan keeps your notes, transcribes your meetings and writes sourced summaries of them; everything
-stays on your Mac or Linux computer (Debian, Ubuntu). It uses the AI agent you already have (Claude
-Code, Codex, Gemini CLI, OpenCode…), with your own subscription, or a local model that works
-offline. Audio never leaves your computer, where it is transcribed, and **Khairan never publishes
+stays on your computer: a Mac, Linux (Debian, Ubuntu) or, in beta, Windows 11. It uses the AI
+agent you already have (Claude Code, Codex, Gemini CLI, OpenCode…), with your own subscription, or a
+local model that works offline. Audio never leaves your computer, where it is transcribed, and **Khairan never publishes
 anything**: it reads, you publish.
 
 *One-minute tour:*
@@ -63,7 +54,8 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 [Step by step, for scripts and AI agents](docs/guide/installation.md#step-by-step-for-scripts-and-ai-agents).
 
 - **macOS** 14.2 or later (the prebuilt release is for Apple Silicon), or **Linux**: Ubuntu 22.04+,
-  Debian 12+ (the prebuilt `.deb` is for amd64).
+  Debian 12+ (the prebuilt `.deb` is for amd64). **Windows 11**, in beta (x64):
+  [how to install it](docs/guide/installation.md#windows-beta).
 - About 2 GB of disk space for the audio models.
 - An agent CLI installed and signed in (`claude`, `codex`, `gemini`, `opencode`…), or, to write
   the summaries only, the local AI (a model you download). Using Claude or ChatGPT in a browser or
@@ -74,6 +66,9 @@ On macOS and on Linux, the same command installs Khairan and the `khairan` CLI:
 ```bash
 curl -fsSL https://khairan.app/install -o install.sh && sh install.sh
 ```
+
+On an Apple Silicon Mac, [Homebrew](https://brew.sh) works too:
+`brew install --cask khairan-app/tap/khairan`.
 
 Then launch Khairan and run `khairan doctor`. The `.dmg`, building from source, updates and
 uninstalling: [Installation, in full](docs/guide/installation.md).
@@ -111,18 +106,16 @@ call app's audio. Nobody in the call sees it, which is why Khairan offers a mess
 participants. It captures audio only, never the screen or video.
 
 **Which speech models does it use?** Parakeet v3 and Canary, run on your computer (FluidAudio,
-with Silero voice detection, on macOS; sherpa-onnx on Linux). They are downloaded once, at
+with Silero voice detection, on macOS; sherpa-onnx on Linux and Windows). They are downloaded once, at
 installation.
 
 **What does it cost?** Khairan is free (MIT). Summaries and questions use the subscription of the
 agent CLI you already have, or the local AI, which costs nothing. Khairan does not pass the
 environment's API keys to the agent, so it never switches it to API billing unless you allow it.
 
-**Windows?** Not supported yet: the port is in progress. A Windows audio sidecar exists
-(`crates/khairan-audio-windows`: WASAPI capture of the call app and the microphone, the same speech
-models, call detection and call titles, echo cancellation) but has not been run on a real
-machine yet. What the port takes, with measurements of the speech models on Windows, is in
-[`docs/spikes.md`, S6](docs/spikes.md#s6--windows-issue-946).
+**Windows?** In beta, for Windows 11 on an Intel or AMD computer. How to install it, what
+Windows shows then (the installer is not signed with a paid certificate) and what it does not have
+yet: [Windows (beta)](docs/guide/installation.md#windows-beta).
 
 ## Privacy
 
@@ -169,8 +162,8 @@ Releasing a version: [`RELEASING.md`](RELEASING.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 The Khairan contributors. Audio models and third-party libraries have their own
-licenses: see [`NOTICE.md`](NOTICE.md).
+[MIT](LICENSE) © 2026 Nakile Solutions and the Khairan contributors. Audio models and third-party
+libraries have their own licenses: see [`NOTICE.md`](NOTICE.md).
 
 ---
 

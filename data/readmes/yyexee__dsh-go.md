@@ -6,7 +6,9 @@
 
 <div align="center">
 
-# dsh-Go
+# dsh go — dsh-Go
+
+> **dsh go** · dsh go, DeepSeek Harness mobile, dsh-go CLI
 
 **DeepSeek​ Harness in your pocket — runs on your phone, and remote-controls your PC**
 

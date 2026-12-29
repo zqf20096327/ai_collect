@@ -16,14 +16,14 @@
 </p>
 
 <p align="center">
-  <a href="https://mdocui.github.io">Documentation</a> · <a href="https://mdocui.vercel.app">Live Demo</a> · <a href="https://www.npmjs.com/org/mdocui">npm</a>
+  <a href="https://mdocui.dev/docs">Documentation</a> · <a href="https://mdocui.dev">Live Demo</a> · <a href="https://www.npmjs.com/org/mdocui">npm</a>
 </p>
 
 > **Beta** -- mdocUI is under active development. The API may change between minor versions. We follow [semver](https://semver.org/) and will reach 1.0 once the API stabilizes.
 
-Generative UI library for LLMs using Markdoc `{% %}` tag syntax inline with markdown prose.
+Open-source generative UI library for AI chat and apps. Works with React, or with any framework through web components.
 
-LLMs write natural markdown **and** drop interactive UI components in the same stream — charts, buttons, forms, tables, cards, and more. No custom DSL to learn, no JSON blocks, no JSX confusion.
+The model writes normal markdown and adds charts, forms, tables, cards and buttons where they help, using [Markdoc](https://github.com/markdoc/markdoc) `{% %}` tags. mdocUI renders both as the reply streams in.
 
 **Key features:** built-in prose rendering, component merging, CLI scaffolder, error boundaries, streaming animations, shimmer placeholders, prop validation, context data passthrough, configurable prompt verbosity, and accessible components.
 
@@ -32,8 +32,8 @@ LLMs write natural markdown **and** drop interactive UI components in the same s
 </p>
 
 <table>
-<tr><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/analytics"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-analytics.gif" alt="mdocUI Product analytics demo: stat grids, charts and cohort tables" width="400"></a><br><sub><b>Product analytics</b>: stat grids, charts and cohort tables</sub></td><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/booking"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-booking.gif" alt="mdocUI Booking assistant demo: forms, selects and availability badges" width="400"></a><br><sub><b>Booking assistant</b>: forms, selects and availability badges</sub></td></tr>
-<tr><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/trip"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-trip.gif" alt="mdocUI Trip planner demo: day-by-day cards, budget bars and links" width="400"></a><br><sub><b>Trip planner</b>: day-by-day cards, budget bars and links</sub></td><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/code"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-code.gif" alt="mdocUI Code helper demo: code blocks, before and after tabs, callouts" width="400"></a><br><sub><b>Code helper</b>: code blocks, before and after tabs, callouts</sub></td></tr>
+<tr><td align="center" width="50%"><a href="https://mdocui.dev/demo/analytics"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-analytics.gif" alt="mdocUI Product analytics demo: stat grids, charts and cohort tables" width="400"></a><br><sub><b>Product analytics</b>: stat grids, charts and cohort tables</sub></td><td align="center" width="50%"><a href="https://mdocui.dev/demo/booking"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-booking.gif" alt="mdocUI Booking assistant demo: forms, selects and availability badges" width="400"></a><br><sub><b>Booking assistant</b>: forms, selects and availability badges</sub></td></tr>
+<tr><td align="center" width="50%"><a href="https://mdocui.dev/demo/trip"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-trip.gif" alt="mdocUI Trip planner demo: day-by-day cards, budget bars and links" width="400"></a><br><sub><b>Trip planner</b>: day-by-day cards, budget bars and links</sub></td><td align="center" width="50%"><a href="https://mdocui.dev/demo/code"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-code.gif" alt="mdocUI Code helper demo: code blocks, before and after tabs, callouts" width="400"></a><br><sub><b>Code helper</b>: code blocks, before and after tabs, callouts</sub></td></tr>
 </table>
 
 ```
@@ -78,21 +78,22 @@ Body content here -- can include markdown or nested tags.
 
 ### Why `{% %}` works for streaming
 
-The character sequence `{%` never appears in normal prose, standard markdown, or fenced code blocks. This makes it a reliable delimiter that a character-by-character streaming parser can detect without ambiguity -- no lookahead, no backtracking, no fragile heuristics.
+The character sequence `{%` has no meaning in standard markdown, so a streaming parser can spot a tag as it arrives.
 
 The LLM writes both markdown **and** component tags in the same response. The parser separates them into prose nodes and component nodes as tokens arrive.
 
 ## Why mdocUI?
 
-| Approach | Prose? | Components? | Streaming? | Token efficient? |
-|----------|--------|-------------|------------|------------------|
-| Plain markdown | Yes | No | Yes | Yes |
-| OpenUI Lang | No | Yes | Yes | Yes |
-| JSON blocks in markdown | Yes | Yes | Fragile | No |
-| JSX in markdown | Yes | Yes | Fragile | No |
-| **mdocUI** | **Yes** | **Yes** | **Yes** | **Yes** |
+Tags sit directly in the markdown, so text and UI stay in the order the model wrote them. There is no separate code block or JSON to parse.
 
-Markdoc's `{% %}` delimiters are unambiguous — they never appear in normal prose or code, making streaming parsing reliable.
+| | The model writes | Text and UI in one reply | Renderers |
+|---|---|---|---|
+| **mdocUI** | Markdown with `{% %}` tags | Yes, a tag goes anywhere in the text | React, web components |
+| [OpenUI](https://github.com/thesysdev/openui) | OpenUI Lang | Yes, with `inlineMode`: the UI goes in a fenced code block | React, React Native, Vue, Svelte, Angular, SwiftUI, Jetpack Compose |
+| [json-render](https://github.com/vercel-labs/json-render) | JSON patches | Yes, with inline mode: text first, then patches | React, React Native, Vue, Svelte, Solid |
+| [AI SDK](https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces) | Text and tool calls | Yes, as separate message parts | React, Vue, Svelte, Angular |
+
+The [full comparison](https://mdocui.dev/docs/mdocui-vs-openui-json-render-and-ai-sdk) shows the same reply in each format and when to pick which.
 
 ## Packages
 
@@ -417,7 +418,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for the full g
 ## For AI Agents
 
 - [SKILL.md](SKILL.md) — implementation guide for AI coding agents
-- [llms.txt](https://mdocui.github.io/llms.txt) — machine-readable project summary for LLM crawlers
+- [llms.txt](https://mdocui.dev/llms.txt) — machine-readable project summary for LLM crawlers
 
 **Install as a Claude Code skill:**
 

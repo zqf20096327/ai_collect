@@ -48,7 +48,7 @@ npm run dev                    # studio: scrub the timeline, play with audio
 npm run render little-bot      # → out/little-bot.mp4  (1920×1080, 60 fps, with sound)
 ```
 
-Requirements: Node 20+, `ffmpeg` on your PATH, and Chrome or Chromium installed (set `CHROME_PATH` if it lives somewhere unusual; on Windows, Edge is used when there is no Chrome). Linux, macOS and Windows are tested in CI: [Windows setup](docs/getting-started.md#windows).
+Requirements: Node 20+, `ffmpeg` on your PATH, and Chrome or Chromium installed (set `CHROME_PATH` if it lives somewhere unusual; on Windows, Edge is used when there is no Chrome). Linux and Windows are tested in CI on every change, macOS on the development machine: [Windows setup](docs/getting-started.md#windows).
 
 | | vithree | Remotion | Hyperframes |
 | --- | --- | --- | --- |
@@ -367,6 +367,10 @@ grandfather, a cake and a missing slice.
 `"set": { "preset": "home", "room": "kitchen", "time": "morning" }` builds a furnished room from a seed, and `"preset": "street"` a
 small-town street. There are fourteen kinds of room, from a kitchen to a hospital ward. People sit on the real sofa, sleep in the bed, walk around the table and open the door (`["door", "enter"]`, example `films/come-in.json`) or the fridge (`["open", "fridge"]`, example `films/midnight-snack.json`); rain runs down the window and wets the cobbles.
 `films/the-guest.json` plays in both (`npm run render the-guest`).
+
+Films are graded by themselves: deep shadows and full colour (`"grade": "rich"`). `"vivid"` goes further, `"natural"` is the picture as
+rendered, `"soft"` is pastel. `--scale 2` renders any film in 4K. A prop no kind covers is written as a shape script:
+`films/the-telescope.json` builds a brass telescope in six lines and hands it to a child.
 → [Rooms and a street](docs/screenplay.md#rooms-and-a-street)
 
 ### Animals to match
@@ -417,6 +421,9 @@ and the frame number. `createPlanet()` makes other worlds the same way: desert, 
 `open-water` is fifteen seconds of dawn at sea with no assets: 44 Gerstner waves in closed form, sky reflection,
 sun glitter, foam, and a buoy and a sailing boat that ride the swell. `createOcean()` gives you the same water and
 tells you the wave height under anything you want to float (`npm run render open-water`).
+No model file for your product? Describe it: `"product": { "kind": "model", "shape": "body = cyl(0.03, 0.1) | mat(…)" }` builds a solid from a few
+lines of [Sculta](https://github.com/wrong-nebula/sculta) script (optional, `npm install sculta-3d`) and lights it like any other product. → [docs/promo.md](docs/promo.md#a-product-from-a-few-lines-of-text)
+
 → [docs/models.md](docs/models.md)
 
 ## The one rule
@@ -548,6 +555,8 @@ vithree render <composition> --splice out/x.mp4 --frames 600-660   # replace a r
 npm test                     # seek-accuracy and determinism checks in headless Chrome
 ```
 
+A film with `"background": "transparent"` (a screenplay without a set, or an ad) and a composition with `alpha: true` render see-through, to lay over your own footage: `render` writes webm (VP9 with alpha), `--as mov` ProRes 4444, and `still` a PNG with alpha ([guide](docs/getting-started.md#a-transparent-background)).
+
 Inside this repository the same commands are `npm run dev`, `npm run new <name> -- --json`, `npm run render <composition> -- --scale 0.5` and so on.
 
 ## Use it in your own folder
@@ -608,7 +617,7 @@ vithree is young (v0.19). What is true today:
 - Plain JavaScript. Type declarations for editors ship in `types/`; nothing is compiled.
 - Pixel-exact reproducibility holds on the same machine and GPU driver. Across operating systems it does not, even with the same software renderer: in CI the same four stills from Linux, Windows and macOS differ in 0.07% to 3.4% of their pixels (PSNR 44 to 85 dB), all of them on the edges of text and of small drawn details such as the characters' faces; the rest of the picture is identical.
 - Effects that accumulate state (`AfterimagePass`, physics simulations) do not survive seeking. Use closed-form functions of `frame` instead.
-- Rendering is verified on macOS (Apple Silicon) with a GPU, and on every change in CI on Linux, Windows and macOS with software GL (`VITHREE_GL=software` for machines without a GPU; it works, at several seconds per frame). A Windows graphics card has not been tried: [reports welcome](https://github.com/dogukanerguner/vithree/issues/5).
+- Rendering is verified on macOS (Apple Silicon) with a GPU, and on every change in CI on Linux and Windows with software GL (`VITHREE_GL=software` for machines without a GPU; it works, at several seconds per frame). A Windows graphics card has not been tried: [reports welcome](https://github.com/dogukanerguner/vithree/issues/5).
 - Source comments are currently in Turkish.
 
 See the [roadmap](ROADMAP.md) for what comes next.

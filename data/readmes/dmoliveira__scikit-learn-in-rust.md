@@ -288,11 +288,13 @@ dense and CSR inputs and support `partial_fit`.
 `IsolationForest` runs in the default build on dense or sparse data.
 Try [a missing reading that becomes an outlier](examples/anomaly_forest.md#can-a-missing-reading-be-an-outlier).
 Use `max_features` to [sample columns once per tree](examples/anomaly_forest.md#which-columns-can-each-tree-use).
-`RandomTreesEmbedding` also runs in the default build. Trace
+`RandomTreesEmbedding` also runs in the default build on dense or finite
+sparse data. Save the learned partitions with Serde or Python pickle. Trace
 [which tree and leaf produced a column](examples/anomaly_forest.md#which-tree-owns-column-three)
 with `get_feature_names_out()`. Choose `sparse_output=False` for dense NumPy output.
 
-`LinearSVR`, `SVR`, `NuSVR`, `SVC`, L2 one-vs-rest `LinearSVC` and `OneClassSVM` accept
+`LinearSVR`, `SVR`, `NuSVR`, `SVC`, [NuSVC](docs/svm.md#how-much-weight-must-each-class-supply),
+L2 one-vs-rest `LinearSVC` and `OneClassSVM` accept
 dense or sparse rows and sample weights in the default build. [Try both linear
 regression losses](docs/svm.md#can-a-zero-weight-row-overflow), [widen the
 epsilon tube](docs/svm.md#can-a-regressor-have-no-support-vectors),
@@ -301,8 +303,8 @@ kernel column](docs/svm.md#which-column-casts-the-deciding-vote), [predict which
 wins a tie](docs/svm.md#which-class-wins-a-tie) or [move a zero-weight
 row](docs/svm.md#can-moving-an-unused-row-change-a-prediction).
 
-To enable the 7 optional FerroLearn-backed estimators (`NuSVC`, Gaussian
-mixtures, `AdaBoost*`, `Bagging*`), `SVC` probability calibration and L1 or Crammer–Singer `LinearSVC`
+To enable the 4 optional FerroLearn-backed estimators (Gaussian
+mixtures, `AdaBoost*`), `SVC` and `NuSVC` probability calibration and L1 or Crammer–Singer `LinearSVC`
 training, install OpenBLAS (`brew install openblas` on macOS or
 `sudo apt install libopenblas-dev` on Debian/Ubuntu) and build with
 `maturin develop --release --features full`.
@@ -356,6 +358,15 @@ and start with empty optimizer history. Keep the feature order and number
 of classes fixed. Coefficient rows follow sorted class positions, even
 when the labels change. Set `warm_start=False` to start over.
 [Compare cold and warm fits on Breast Cancer and Digits](docs/research/logistic-refit.md).
+
+For a binary CSR fit with many rare indicator columns, Rust callers can
+try `fit_with_preconditioner` with `LogisticPreconditioner::CenteredDiagonal`.
+This experimental option requires a free intercept and a positive L2-only
+penalty. It uses two extra scans of the stored entries. Inspect
+`fit.preconditioner` for a fallback to `Identity`, `fit.evaluations` for
+the number of objective calls and `fit.model.gradient_norm` for convergence
+in the original units. The ordinary `fit` and `fit_from` defaults are unchanged.
+[Compare the two methods on synthetic data](examples/sparse_logistic_profile.rs).
 
 `LogisticRegressionCV` tunes penalties and L1 ratios on stratified folds by default.
 Each path warm-starts the next fit and shares the dense or CSR matrix
@@ -734,8 +745,8 @@ kernels, `KernelCenterer` and held-out predictions against scikit-learn.
 
 ## 🌳 Decision trees
 
-`DecisionTreeClassifier` and `DecisionTreeRegressor` fit dense inputs with
-sample weights and missing features. Inspect leaf IDs with `apply`, or
+`DecisionTreeClassifier` and `DecisionTreeRegressor` fit weighted examples.
+Inspect leaf IDs with `apply`, or
 compare `feature_importances_` in Python. The classifier supports Gini and
 entropy; the regressor uses squared error. `ExtraTreeClassifier` and
 `ExtraTreeRegressor` draw randomized thresholds. Matching random seeds across
@@ -748,10 +759,38 @@ gets a prediction using only trees that skipped it. Check `oob_counts_` for
 rows without votes. The [forest lab](https://dmoliveira.github.io/scikit-learn-in-rust/#models/forest)
 uses [32 trees trained in Rust](examples/forest_surface.rs) when the site is built.
 
+These eight estimators accept dense or CSR inputs in Rust, and dense or
+SciPy sparse inputs in Python. You can train on one layout and query with
+the other. Dense NaNs follow learned branches. Sparse values must be
+finite, and an absent entry is an observed zero. The splitter indexes the
+stored entries by column once per fit. Each active tree reuses one column
+of scratch space. Prediction reads the CSR rows directly. The feature
+shuffle and the importance vector still scale with the number of columns.
+See the [wide sparse example and dense comparisons](tests/sparse_tree.rs).
+
+`BaggingClassifier` and `BaggingRegressor` fit CART trees in the default
+build. Each tree can draw a different set of columns. With
+`bootstrap_features=True`, two positions can refer to the same column.
+Inspect the draws with `estimators_features_` in Python or
+`feature_subsets()` in Rust. The splitter reads the original dense or
+finite CSR matrix through this mapping, avoiding a separate matrix per
+tree. Dense NaNs follow each tree's learned route.
+
+Sample weights set draw probabilities. Each tree trains on the number of
+times each row was drawn. For weights `[2, 0, 5, 1]`, `max_samples=None`
+draws four rows and `max_samples=1.0` draws eight. An integer gives the
+exact count. The Rust method `fit_with_sampling` returns the fit and
+count. [Reproduce the seeded draws](tests/sparse_bagging.rs) or
+[compare with scikit-learn](tests/test_bagging.py). Tree split ties can
+differ across libraries.
+
 `GradientBoostingRegressor` fits successive residuals under squared loss.
 `GradientBoostingClassifier` supports binary and multiclass log loss. Both
-accept sample weights and row subsampling. Use `staged_predict` to evaluate
-each stage on validation rows after a single fit. [Compare every stage to
+accept dense or finite CSR inputs, sample weights and row subsampling.
+The split search builds one column index per sparse fit and shares it
+across stages and classes. Use `staged_predict` to evaluate each stage on
+validation rows after a single fit. The iterator keeps the query in its
+original dense or CSR form and shares the fitted trees. [Compare every stage to
 scikit-learn](tests/test_boosting.py) or [explore the same grid as the forest](https://dmoliveira.github.io/scikit-learn-in-rust/#models/boosting).
 
 ## 🗃️ Cluster a stream
@@ -1264,6 +1303,35 @@ observations together, supply fold IDs with `fit_transform_with_folds`.
 The implementation combines moments on either side of each held-out fold.
 [Leakage and leave-one-out checks →](tests/target_encoding.rs)
 
+For continuous targets with fixed smoothing, the Rust methods `fit_weighted`
+and `fit_transform_with_folds_weighted` also accept finite nonnegative sample
+weights. Smoothing is in weight-mass units: multiply it by the same factor as
+the weights to preserve predictions. Every fold complement must have positive
+mass; unseen or zero-mass categories use its weighted mean. The weighted
+methods use exact integer accumulators before rounding, which can cost more
+time and memory than the unweighted path. Classification and adaptive
+smoothing are not supported by these methods.
+[Weighted and fold-complement checks →](tests/weighted_target_encoding.rs)
+· [Exact-fraction reference →](benchmarks/check_weighted_target.py)
+
+To distinguish an estimate backed by many observations from a fallback,
+`fit_transform_with_folds_and_support` returns a `TargetEncoding` with
+`values` and `support` matrices. Each support is the matching category's
+weight outside the row's fold, before smoothing. For new rows use the
+returned `WeightedTargetMap::transform_with_support`, which counts all
+training folds. `fit_weighted_with_stats` builds the same map without
+cross-fitting. These opt-in methods retain sums and weights per category.
+A requested support above `f64::MAX` returns an error; ordinary mean-only
+queries via `map().transform` still work.
+
+For inference, `transform_with_priors` accepts one finite estimate per
+query and feature. A category with weighted target sum `S` and weight `W`
+uses `(S + smooth * prior) / (W + smooth)`. With no matching weight it
+returns the supplied prior, even for zero smoothing. Only use information
+available at prediction time. For training features, exclude the held
+fold from the prior calculation and the map fit.
+[Support examples →](tests/target_support.rs)
+
 ```rust
 use sklearn_rust::{array, preprocessing::{DropCategory, OneHotEncoder}};
 
@@ -1341,8 +1409,8 @@ the same Rust summaries.
 The default Rust build compiles imports for **all 207 paths** in scikit-learn
 1.10.0's [`all_estimators()` snapshot](docs/estimators.json). This includes
 transformers, selectors and meta-estimators. Python bindings export all
-**207 paths** (200 core and pure-Python estimators out of the box, plus
-7 optional FerroLearn-backed estimators when built with `--features full`
+**207 paths** (203 core and pure-Python estimators out of the box, plus
+4 optional FerroLearn-backed estimators when built with `--features full`
 and OpenBLAS).
 
 > [!IMPORTANT]

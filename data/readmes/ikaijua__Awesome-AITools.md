@@ -27,7 +27,9 @@ A huge thank you to our sponsors! Want to appear here? [Contact us](#become-spon
 <details open>
 <summary>Click to collapse</summary>
 
-<br>
+<p align="center">
+  <a href="https://x.com/gaven4/status/2137564084698861775"><img src="assets/sponsors/earth-do-you-copy-cover.jpg" alt="Watch 2026: Earth, Do You Copy? on X" width="400"></a>
+</p>
 
 <table>
   <tr>
@@ -39,6 +41,7 @@ A huge thank you to our sponsors! Want to appear here? [Contact us](#become-spon
     <td><a href="https://kasaro.com/?ref=ikaijua" target="_blank"><b>Kasaro</b></a> provides residential proxies for AI agents and public web data collection at $0.30 per GB, with pay-as-you-go pricing and purchased credits that never expire. Covers 150+ countries and supports HTTP, HTTPS, and SOCKS5. Register through <a href="https://kasaro.com/?ref=ikaijua" target="_blank">this link</a> to receive 10 GB, valid for 30 days. (Affiliate link: this project may earn a commission if you make a purchase.)</td>
   </tr>
 </table>
+
 </details>
 
 ## All Categories
@@ -383,5 +386,4 @@ Store and retrieve historical memory, and build context from codebases and knowl
 | capcut | Subtitle-generated speech, speech recognition, and very convenient and powerful video editing|[URL](https://www.capcut.com/)|Free/Paid|
 | Runway | AI video generation and editing platform — the pioneer of AI filmmaking. Current Gen-4/Gen-4.5 models support text-to-video, image-to-video, video-to-video, motion brush, and advanced cinematic controls. | [URL](https://runwayml.com/) | Paid/Free trial |
 | pixverse | Create Amazing AI Videos from Text & Photos |[URL](https://app.pixverse.ai/)|Paid/Free trial|
-| HeyGen | Generate digital-human (avatar) dubbing video from text — the go-to platform for realistic AI avatars and multilingual presenter videos. | [URL](https://app.heygen.com/) | Paid/Free trial |
-| Palmier Pro | macOS video editor built for AI (note: closed-source and proprietary since v0.7.6; the repo keeps only the historic GPLv3 sources). Combin
+| HeyGen | Generate digital-human (avatar) dubbing video from text — the go-to platform for realistic AI avatars and multilingual presenter videos. | [URL](http

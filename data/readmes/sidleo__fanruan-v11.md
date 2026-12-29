@@ -9,7 +9,7 @@
 
 `fanruan_v11` 提供独立命令行工具 **`frcli11`** 和 Agent skill **`fanruan-v11`**，面向报表开发、运维自动化与 Agent 工作流；使用独立的 `~/.frcli11/` 配置与 `FRCLI11_*` 环境变量。
 
-当前版本 **0.1.4**。验证基线是 FineReport Designer 11.5.18 + 服务端 11.0.28；这只是本次验证环境，不是运行前提。其他环境可用不同 V11 小版本、插件、部署上下文和安装路径，使用前用 `frcli11 system version` / `server test` 核对，并按目标安装包重新生成 RPC 清单或数据集预览骨架。
+当前版本 **0.1.5**。验证基线是 FineReport Designer 11.5.18 + 服务端 11.0.28；这只是本次验证环境，不是运行前提。其他环境可用不同 V11 小版本、插件、部署上下文和安装路径，使用前用 `frcli11 system version` / `server test` 核对，并按目标安装包重新生成 RPC 清单或数据集预览骨架。
 
 ## 能力
 
@@ -49,7 +49,17 @@ frcli11 server test v11
 frcli11 system version -f table
 ```
 
-已有依赖时也可直接 `PYTHONPATH=src python3 -m frcli11 ...`；内置启动入口是 `references/frcli11` / `references/run.py`。skill 安装入口为 `~/.agents/skills/fanruan-v11 -> <本目录>`。Agent 使用说明见 [SKILL.md](SKILL.md)。
+已有依赖时也可直接 `PYTHONPATH=src python3 -m frcli11 ...`；内置启动入口是 `references/frcli11` / `references/run.py`。
+
+### 作为 Agent skill 安装
+
+skill 只依赖标准的 `SKILL.md` 和随包文件，不绑定特定 Agent。用 [skills CLI](https://github.com/vercel-labs/skills) 安装：
+
+```bash
+npx skills add sidleo/fanruan-v11
+```
+
+也可以手动把仓库放到所用 Agent 的 skill 目录（例如 `~/.agents/skills/fanruan-v11` 或 `~/.claude/skills/fanruan-v11`）；`dist/fanruan-v11.skill` 是同一份内容的 zip 包，解压到 skill 目录即可。Agent 使用说明见 [SKILL.md](SKILL.md)。
 
 **不同环境的差异**：`--workspace` 取决于部署上下文（默认 `/webroot` 不是所有部署都相同），`--url` 按实际主机/端口/反代前缀填写；`$FINEREPORT_HOME` 指向当前环境自己的安装目录。服务端 V11 小版本、插件和账号权限会改变路由/RPC/函数/Demo 的数量与可用性，换环境时先看 `frcli11 system version`、`rpc services`，并按目标安装包重新生成基线（见 [docs/逆向/README.md](docs/逆向/README.md)）。标准账号密码登录不覆盖 SSO/验证码环境。
 

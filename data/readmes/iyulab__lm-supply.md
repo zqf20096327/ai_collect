@@ -22,6 +22,8 @@ await using var model = await LocalEmbedder.LoadAsync("auto");  // Hardware-opti
 float[] embedding = await model.EmbedAsync("Hello, world!");
 ```
 
+Background article: [AI on your own computer, fitted to the machine](https://research.iyulab.com/en/technology/lm-supply/) ([한국어](https://research.iyulab.com/technology/lm-supply/)).
+
 LMSupply is designed around three core principles:
 
 ### 🪶 Minimal Footprint
@@ -275,6 +277,8 @@ entry from `GetAllModels()` / `Resolve(...)`, or a `GgufModelInfo` you describe)
 too large here. `ModelSelectionResult` / `ModelSelectionCandidate` are a contract an app can show people; the overload
 `Evaluate(model, availableVramBytes, systemRamBytes, contextLength)` judges against budgets you give.
 
+A GGUF model that finds too little free GPU memory still loads under the default `Provider` (`Auto`): a generator with fewer GPU layers, then on the CPU; a reranker, embedder, translator or decider on the CPU. `IsGpuActive` and `ActiveProviders` say where it runs. With a GPU named in `Provider` it does not move to the CPU, and the load throws `InferenceBackendStartException`.
+
 A GGUF model whose llama-server exits (killed, crashed, out of memory) gets a new server on its next call. The call that saw it die throws `InferenceBackendExitedException`, which carries the server's `ExitCode` and `RecentLog` (its last output lines). `LlamaServerProcess.RecentLog` is readable directly too.
 
 Each llama-server LMSupply launches requires its own random key, so other processes and users on the same machine cannot call it; LMSupply's own requests carry it. A host that starts `LlamaServerProcess` itself and calls `Info.BaseUrl` sends `Authorization: Bearer <LlamaServerProcess.ApiKey>` (or sets `LlamaServerConfig.RequireApiKey = false`).
@@ -326,6 +330,9 @@ await using var transcriber = await LocalTranscriber.LoadAsync("default");
 var result = await transcriber.TranscribeAsync("audio.wav");
 Console.WriteLine(result.Text);
 Console.WriteLine($"Language: {result.Language}");
+
+// Leave out sentences written where nobody speaks, such as a closing line over the end music (voice activity detection, 2.2 MB)
+var clean = await transcriber.TranscribeAsync("news.wav", new TranscribeOptions { SpeechOnly = true });
 
 // Who said what: speaker labels per segment (local diarization)
 var meeting = await transcriber.TranscribeAsync("meeting.wav", new TranscribeOptions { Diarize = true, MaxSpeakers = 5 });

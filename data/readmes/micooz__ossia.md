@@ -25,7 +25,7 @@ Ossia is open-source AI music notation software. Create, arrange, and practice m
 Ossia connects to popular AI agents with one click (see [Connect an agent](#2-connect-an-agent) for the full list). It also lets you:
 
 - Write solo scores, ensemble scores, and individual parts for a wide range of instruments, and create or arrange numbered notation.
-- Import MusicXML, MIDI, PDF, and score images, with optional local or online OMR for transcription.
+- Import MusicXML, MIDI, PDF, and score images, with optional local OMR for transcription.
 - Turn any recording into a draft score with an audio transcription model enabled.
 - Export scores or audio as PDF, PNG, SVG, MusicXML, MIDI, and WAV.
 - Tap notes to hear them, loop selected measures and staves, adjust playback speed, and practice with a metronome.
@@ -49,7 +49,7 @@ Import this score image, check it carefully against the original, and correct an
 
 <img src="docs/readme-assets/case-import-pdf.webp" alt="Agent transcribing and checking a PDF score in Ossia" width="720">
 
-Ask an agent to transcribe a PDF score without online OMR, then check and refine the result against the original.
+Ask an agent to transcribe a PDF score, then check and refine the result against the original.
 
 <img src="docs/readme-assets/case-transcribe-audio.webp" alt="Transcribing audio into a score and refining its tempo and layout" width="720">
 
@@ -170,18 +170,18 @@ Export MusicXML to keep editing in another notation app, MIDI for performance da
 Each model or service listed below is optional. In the management window, you can configure and enable multiple services under **Model services** for your agent to use as needed. Supported instruments and processing options vary by service.
 
 > Most image and audio transcription models are not supported on Intel Macs; they currently support only Apple Silicon Macs and Windows x64.
-> Intel Macs can still use local Audiveris or an online OMR service.
+> Intel Macs can still use Audiveris.
 
 ### Score transcription
 
-When importing a score from an image or PDF, you can choose a local recognition service or configure an online OMR service:
+Ossia processes images and PDFs on your device using these models and tools.
 
 - **[Audiveris](https://github.com/Audiveris/audiveris)** recognizes printed staff notation. It is open-source software licensed under [AGPL-3.0-or-later](https://github.com/Audiveris/audiveris/blob/master/LICENSE); optional language data can help recognize lyrics and score text.
 - **[Copisteria / copista](https://huggingface.co/kobimusic/copista-28m)** recognizes staff notation locally. The copista model is licensed under Apache-2.0.
 - **[homr](https://github.com/liebharc/homr)** recognizes staff notation from images and PDFs locally using ONNX models. Its code is AGPL-3.0, and upstream also offers its weights under CC BY-SA 4.0. The pinned model's training data includes Camera-PrIMuS; see the [version-specific licensing FAQ](https://github.com/liebharc/homr/blob/v0.7.1/LICENSE_FAQ.md) when evaluating commercial use.
 - **[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)** enlarges and enhances low-resolution images before recognition. Its code is licensed under BSD-3-Clause; the upstream checkpoint does not have a separate license declaration.
 
-Online recognition uploads the original file to the selected service. Check the result against the original score.
+Check the result against the original score.
 
 <img src="docs/readme-assets/model-score-en.webp" alt="Score transcription model services" width="720">
 
@@ -237,9 +237,7 @@ MIDI imports keep all parts by default and support all 128 melodic GM programs. 
 
 ### Q: Can Ossia import scores from PDFs or images?
 
-Yes. Under **Model services → Score transcription**, enable a local service or configure online OMR. Without a service, an agent with vision capabilities may still be able to read the score. Check the result against the original.
-
-> To run your own service, see the [Ossia API self-hosting guide](packages/ossia-api/deploy/README.md).
+Yes. Under **Model services → Score transcription**, download and enable a local model. Without a model, an agent with vision capabilities may still be able to read the score. Check the result against the original.
 
 ### Q: Can Ossia transcribe audio?
 

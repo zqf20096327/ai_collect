@@ -1,10 +1,6 @@
 # golder
 
-> **Star Golder for a Command Code GOAT trial key:** Star [Golder on GitHub](https://github.com/getan/golder) and email both a screenshot showing your star and a screenshot of Golder doing real work for you to [getanhkhappy@163.com](mailto:getanhkhappy@163.com). Tell me your GitHub username and one line about what you built or tested.
->
-> If approved, I’ll reply with a Command Code GOAT trial key. Limited to 50 approved users; manual review; approval isn’t guaranteed. The trial quota is shared, so please use it only to try Golder. I can’t guarantee a smooth experience for heavy users. Not affiliated with Command Code.
-
-**English** | [简体中文](README.zh-CN.md) | [Website](https://golder-cli.pages.dev/en/) | [Plugin ecosystem](https://github.com/getan/golder-extras)
+**English** | [简体中文](README.zh-CN.md) | [Website](https://golder-cli.pages.dev/) | [Plugin ecosystem](https://github.com/getan/golder-extras)
 
 [![CI](https://github.com/getan/golder/actions/workflows/ci.yml/badge.svg)](https://github.com/getan/golder/actions/workflows/ci.yml)
 [![Build](https://github.com/getan/golder/actions/workflows/build.yml/badge.svg)](https://github.com/getan/golder/actions/workflows/build.yml)
@@ -12,7 +8,7 @@
 
 Golder is an open-source AI coding agent in Go. This page focuses on what other coding agents do not ship together: a native desktop workspace and a native Android app, an agent + shell + browser terminal workspace, session-scoped Swarm coordination, and an app ecosystem you can plug in. Standard capabilities (file edits, shell, sessions, providers, approvals, OS sandboxing, credential redaction) are built in; see `golder --help` for the full list.
 
-- Website (screenshots, demo, installers): <https://golder-cli.pages.dev/en/>
+- Website (screenshots, demo, installers): <https://golder-cli.pages.dev/>
 - Plugin ecosystem and extra apps: [`golder-extras`](https://github.com/getan/golder-extras)
 
 ## Quick start: the common path
@@ -37,46 +33,7 @@ Open Ghostty and run this installer in its terminal:
 curl -fsSL https://golder-cli.pages.dev/install.sh | sh
 ```
 
-### 3. Configure a model key
-
-Choose one provider.
-
-**OpenCode Go (the default gateway).** OpenCode Go only needs one key:
-
-```bash
-# macOS (zsh)
-echo 'export OPENCODE_API_KEY="<your-key>"' >> ~/.zshrc
-source ~/.zshrc
-
-# Linux (bash)
-echo 'export OPENCODE_API_KEY="<your-key>"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-On Linux with zsh, use `~/.zshrc` instead of `~/.bashrc`. No config file change is needed.
-
-**DashScope (Qwen).** Set the key with the same macOS / Linux commands, replacing the variable name:
-
-```bash
-# macOS (zsh)
-echo 'export DASHSCOPE_API_KEY="<your-key>"' >> ~/.zshrc
-source ~/.zshrc
-
-# Linux (bash)
-echo 'export DASHSCOPE_API_KEY="<your-key>"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-Then make DashScope the default provider once, in `~/.golder/config.toml`:
-
-```toml
-provider = "dashscope"
-model = "qwen3.7-plus"
-```
-
-Alternatively, run `golder`, then use `/provider dashscope` and `/model qwen3.7-plus`; `/provider default dashscope` makes it the default for new sessions.
-
-### 4. Open a project in the workspace
+### 3. Open a project in the workspace
 
 ```bash
 cd ~/src/my-project
@@ -85,12 +42,34 @@ golder workspace
 
 `Ctrl+b d` detaches; run `golder workspace` in the project again to reattach. Each named session has its own daemon and panes.
 
+### 4. Try the golder-gateway trial key
+
+<p align="center">
+  <img src="docs/assets/golder-gateway-demo.gif" width="100%" alt="Demo: run /provider, choose golder-gateway, paste the trial key, and save">
+</p>
+
+New users: star this repository, then email a screenshot of your star to [getanhkhappy@163.com](mailto:getanhkhappy@163.com) to get a golder-gateway trial key.
+
+With a golder-gateway trial key:
+
+1. Run `golder` in your project (or use the agent pane in `golder workspace`).
+2. Enter `/provider` and choose `golder-gateway` (pinned at the top of the picker).
+3. Paste the trial key at the masked prompt and press Enter. Golder saves it to the encrypted credential store, switches to `golder-gateway`, and uses `deepseek-v4.1-flash`.
+
+You can also set `export GOLDER_GATEWAY_API_KEY="<your-key>"` before launching Golder.
+
+Mainland China users need to route `golder-gateway` through a proxy first (set `GOLDER_PROXY`, or run `/proxy url http://127.0.0.1:7897` for a local Clash proxy), then run:
+
+```text
+/proxy golder-gateway on
+```
+
 ## Product tour
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <a href="https://golder-cli.pages.dev/en/?utm_source=github&utm_medium=readme#demo"><img src="docs/assets/browser-backend-preview.gif" width="100%" alt="A real golder workspace session with an agent, a backend shell and a browser side by side"></a>
+      <a href="https://golder-cli.pages.dev/?utm_source=github&utm_medium=readme#demo"><img src="docs/assets/browser-backend-preview.gif" width="100%" alt="A real golder workspace session with an agent, a backend shell and a browser side by side"></a>
     </td>
     <td width="33%" valign="top">
       <img src="docs/assets/golder-gui.png" width="100%" alt="Golder GUI with project and chat navigation, a conversation and an architecture diagram preview">
@@ -100,7 +79,7 @@ golder workspace
     </td>
   </tr>
   <tr>
-    <td><sub><b>TUI workspace</b><br>The agent, a backend shell and a browser in one terminal workspace. <a href="https://golder-cli.pages.dev/en/?utm_source=github&utm_medium=readme#demo">Watch the full recording</a>.</sub></td>
+    <td><sub><b>TUI workspace</b><br>The agent, a backend shell and a browser in one terminal workspace. <a href="https://golder-cli.pages.dev/?utm_source=github&utm_medium=readme#demo">Watch the full recording</a>.</sub></td>
     <td><sub><b>Desktop GUI</b><br>Project and session navigation, an Agent conversation and an in-app SVG preview.</sub></td>
     <td><sub><b>Android</b><br>GitHub Actions build result, the host <b>Install APK</b> action and live context usage.</sub></td>
   </tr>
@@ -117,10 +96,10 @@ golder workspace
 ## Swarm
 
 <p align="center">
-  <a href="https://golder-cli.pages.dev/en/#swarm"><img src="docs/assets/swarm-demo-preview.gif" width="100%" alt="Swarm demo: enable /swarm, spawn a real tester worker and inspect the worker tree and review state"></a>
+  <a href="https://golder-cli.pages.dev/#swarm"><img src="docs/assets/swarm-demo-preview.gif" width="100%" alt="Swarm demo: enable /swarm, spawn a real tester worker and inspect the worker tree and review state"></a>
 </p>
 
-<p><b>▶ <a href="https://golder-cli.pages.dev/en/#swarm">Watch the short Swarm demo on the site</a></b> · <a href="docs/assets/swarm-demo.mp4">MP4</a> · <a href="docs/assets/swarm-demo.webm">WebM</a></p>
+<p><b>▶ <a href="https://golder-cli.pages.dev/#swarm">Watch the short Swarm demo on the site</a></b> · <a href="docs/assets/swarm-demo.mp4">MP4</a> · <a href="docs/assets/swarm-demo.webm">WebM</a></p>
 
 Start `golder` and enter `/swarm` to enable it, then ask the existing agent to delegate the independent parts of your task. Enter `/swarm` again or press F7 to open the worker tree; Esc, Ctrl+C or F7 returns to the conversation without interrupting the run. Select a worker with the arrow keys. The coordinator reviews each worker result itself and records the verdict, for read and write tasks alike; the user is involved only for permission or security decisions. The worker tree keeps `a` (approve) / `x` (reject) as a manual override for a pending result.
 

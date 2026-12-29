@@ -68,15 +68,17 @@ Always verify or download the latest signed installers from **[unimetype.com/dow
 
 ---
 
-## Open-Weight Offline Models (`Transliteration 2.0` · `v2.6`)
+## Open-Weight Offline Models (`Transliteration 3.5 zh-en` & `3.4`)
 
 Desktop clients (`macOS`, `Windows`, `Linux`) support **100% offline on-device conversion** through any local OpenAI-compatible runtime (`LM Studio`, `Ollama`, `mlx_lm.server`, or `llama-server`) with zero network requests.
 
-- **Local Inference Toolkit & Protocol Spec**: **[`UnimeType/transliteration`](https://github.com/UnimeType/transliteration)** — Official `unimetype-convert-short-v3` compact JSON protocol, protected-span restoration, one-command `Ollama` / `LM Studio` / Apple Silicon `MLX` / `llama.cpp` launchers, and the reproducible 60-case `Smoke-60` benchmark.
-- **Apache-2.0 Weights on Hugging Face (`12` Languages / `13` Modes)**:
-  - [`UnimeType/Transliteration-2.0-0.8B`](https://huggingface.co/UnimeType/Transliteration-2.0-0.8B) · [`Safetensors`](https://huggingface.co/UnimeType/Transliteration-2.0-0.8B-Safetensors) · [`GGUF`](https://huggingface.co/UnimeType/Transliteration-2.0-0.8B-GGUF)
-  - [`UnimeType/Transliteration-2.0-4B`](https://huggingface.co/UnimeType/Transliteration-2.0-4B) · [`Safetensors`](https://huggingface.co/UnimeType/Transliteration-2.0-4B-Safetensors) · [`GGUF`](https://huggingface.co/UnimeType/Transliteration-2.0-4B-GGUF)
-  - [`UnimeType/Transliteration-2.0-9B`](https://huggingface.co/UnimeType/Transliteration-2.0-9B) · [`Safetensors`](https://huggingface.co/UnimeType/Transliteration-2.0-9B-Safetensors) · [`GGUF`](https://huggingface.co/UnimeType/Transliteration-2.0-9B-GGUF)
+- **Local Inference Toolkit & Protocol Spec**: **[`UnimeType/transliteration`](https://github.com/UnimeType/transliteration)** — Official `unimetype-convert-short-v3` compact JSON protocol (`0` system-prompt tokens), protected-span restoration, one-command `Ollama` / `LM Studio` / Apple Silicon `MLX` / `llama.cpp` launchers, and the reproducible 60-case `Smoke-60` benchmark.
+- **Chinese + English Specialists — `Transliteration 3.5 zh-en` (`Apache-2.0`)**:
+  - **`9B` Flagship** (`87.2%` `pv2-zh` — beats cloud `DeepSeek V4.1 Flash`, `93.2%` reconvert, `0` damaged): [`UnimeType/Transliteration-3.5-zh-9B`](https://huggingface.co/UnimeType/Transliteration-3.5-zh-9B) · [`Safetensors`](https://huggingface.co/UnimeType/Transliteration-3.5-zh-9B-Safetensors) · [`GGUF`](https://huggingface.co/UnimeType/Transliteration-3.5-zh-9B-GGUF)
+  - **`4B` Ultra-Fast** (`P50 197 ms` on Apple M5 Pro, `85.0%` real-typing stress blind suite, `0` damaged): [`UnimeType/Transliteration-3.5-zh-4B`](https://huggingface.co/UnimeType/Transliteration-3.5-zh-4B) · [`Safetensors`](https://huggingface.co/UnimeType/Transliteration-3.5-zh-4B-Safetensors) · [`GGUF`](https://huggingface.co/UnimeType/Transliteration-3.5-zh-4B-GGUF)
+- **12-Language Universal — `Transliteration 3.4` (`Apache-2.0`, `12` Languages / `13` Modes)**:
+  - **`3.4-4B` Recommended** (`74.0%` across 12 languages — beats `3.0-9B` by `+14.6 pp` in half the RAM, `0` damaged): [`UnimeType/Transliteration-3.4-4B`](https://huggingface.co/UnimeType/Transliteration-3.4-4B) · [`Safetensors`](https://huggingface.co/UnimeType/Transliteration-3.4-4B-Safetensors) · [`GGUF`](https://huggingface.co/UnimeType/Transliteration-3.4-4B-GGUF)
+  - **Ultra-Lightweight (`< 2 GB` / Browser WASM)**: [`3.0-2B`](https://huggingface.co/UnimeType/Transliteration-3.0-2B) · [`3.0-0.8B`](https://huggingface.co/UnimeType/Transliteration-3.0-0.8B) *(previous `3.0-4B/9B`, `2.0`, and `1.0` checkpoints remain public on [huggingface.co/UnimeType](https://huggingface.co/UnimeType))*
 - **Interactive Browser Playground**: **[`UnimeType/Transliteration-Playground`](https://huggingface.co/spaces/UnimeType/Transliteration-Playground)**
 
 ---

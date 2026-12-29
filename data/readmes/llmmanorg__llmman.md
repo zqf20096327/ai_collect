@@ -12,7 +12,7 @@ running on your own machine, or at any hosted provider, in one command.
 </p>
 
 ```
-llmman launch opencode --model qwen4
+llmman launch opencode --model muse-glimmer-1.5
 ```
 
 That starts a local inference server, fetches the tested `llama.cpp` release for
@@ -20,7 +20,7 @@ your GPU (as a container on Linux, otherwise a prebuilt binary), loads the
 model, and execs an agent against it.
 
 <p align="center">
-  <img src="https://github.com/llmmanorg/llmman/releases/download/docs-assets/launch-opencode-qwen4-859b7248.gif" alt="llmman launch opencode --model qwen4, building a Tetris game with a local model" width="900">
+  <img src="https://github.com/llmmanorg/llmman/releases/download/docs-assets/launch-opencode-muse-glimmer-1.5-3302c994.gif" alt="llmman launch opencode --model muse-glimmer-1.5, building a small arcade game with a local model" width="900">
 </p>
 
 Models are OCI images, so moving one takes no tooling you don't already have:
@@ -293,7 +293,9 @@ volumes:
         model.csi.modelpack.org/reference: "registry.example.com/models/qwen3-0.6b:latest"
 ```
 
-See [docs/kubernetes.md](docs/kubernetes.md) for the Helm chart, registry
+`llmman k8s MODEL` prints manifests that serve a model from such a volume: a
+Deployment, a KServe `LLMInferenceService`, or llm-d's router over `llmman serve`
+pods. See [docs/kubernetes.md](docs/kubernetes.md) for the Helm chart, registry
 credentials and what it does not do.
 
 ### Compared with Ollama
@@ -412,8 +414,8 @@ context length, keep-alive and the other daemon settings in
 
 Several machines each running `llmman serve` can pool their hardware — a
 group of manatees is an aggregation. Name the others on each node and a
-request to any of them is served by whichever has the model loaded, or
-the most room to load it:
+request to any of them is served by whichever has the model loaded and is
+least busy, or the most room to load it:
 
 ```
 llmman config set aggregation.peers asahi,spark
@@ -629,7 +631,9 @@ llmman run gemma4 --overflow-provider anthropic --overflow-model claude-sonnet-5
 
 A request pinned with `x-llmman-route: local` or `cloud` goes where it
 says; otherwise one too large for the local model's context goes to the
-provider, and everything else stays on this machine. The pair travels as
+provider, and everything else stays on this machine. Two settings, both off
+by default, send requests out when too many wait for the local model and cap
+what pairs may spend a day. The pair travels as
 one ordinary model name, `llmman.hybrid/gemma4,anthropic/claude-sonnet-5`,
 so it works from any client on every inference endpoint. Details in
 [docs/providers.md](docs/providers.md#hybrid-model-pairs).
@@ -700,5 +704,12 @@ The modules, the extension points and how to add a dialect or a wire are in
 | [docs/ssh.md](docs/ssh.md) | `push`, `pull` and `list` over ssh: the command shape, the protocol, trust, resume and troubleshooting |
 | [docs/hub.md](docs/hub.md) | llmman-hub: the OCI and Hugging Face compatible registry, its on-disk format, protocol coverage, de-duplication, scanning, signing, operations and benchmarks |
 | [docs/scan.md](docs/scan.md) | `llmman scan`: every finding ID, what it checks, and its limits |
+| [docs/bench.md](docs/bench.md) | `llmman-bench`: the agent workload, and comparing engines fairly |
 | [docs/metrics.md](docs/metrics.md) | The Prometheus `/metrics` families |
+| [docs/web-search.md](docs/web-search.md) | Web search for agents on local models, through a search service you choose |
 | [docs/library.md](docs/library.md) | The `gateway` feature: the library layer, its extension points, and how to add a dialect or a wire |
+
+## Contributing
+
+Contributors are welcome, whether you bring code, docs, bug reports or testing on your hardware.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers where to start, how to build and test, and how to send a change.

@@ -30,7 +30,7 @@
 <p>
   <img src="https://img.shields.io/badge/macOS-13%2B-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+" />
   <img src="https://img.shields.io/badge/Arch-Apple%20Silicon%20%26%20Intel-2563EB?style=flat-square" alt="Universal 2" />
-  <img src="https://img.shields.io/badge/Version-v1.4.7-EA580C?style=flat-square" alt="Version v1.4.7" />
+  <img src="https://img.shields.io/badge/Version-v1.4.8-EA580C?style=flat-square" alt="Version v1.4.8" />
   <img src="https://img.shields.io/badge/License-GPL--3.0%20%2F%20Apache--2.0-16A34A?style=flat-square" alt="License GPL-3.0 / Apache-2.0" />
 </p>
 
@@ -42,7 +42,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.4.7/MacOverseas-1.4.7-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.4.7 (Universal 2 DMG)" width="368" /></a>
+  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.4.8/MacOverseas-1.4.8-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.4.8 (Universal 2 DMG)" width="368" /></a>
 </p>
 
 [📦 全部版本 / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [🌐 网页版指南](https://yushu-ing.github.io/MacOverseas/) · [✨ 8 大解锁场景](#覆盖的-8-大外区解锁场景) · [🚀 快速上手](#怎么用) · [🛡 权限与隐私](#权限边界风险声明与网络隐私披露) · [💬 问题反馈](#问题反馈与交流)
@@ -108,7 +108,7 @@
 
 ## 怎么用？
 
-1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.4.7-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac解锁助手.app`** 拖入「应用程序」。
+1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.4.8-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac解锁助手.app`** 拖入「应用程序」。
 2. 按顶部提示放行打开后，应用会**免密码自动完成只读体检**：一眼看清本机区码（国行 `CH/A` / 已伪装 / 外版）、系统版本门槛、网络纯净度与 8 项外区状态。
 3. **仅解锁 Apple News / 国际版地图 / 聚焦与天气**：**无需关闭 SIP**，直接点对应图标按卡片内指引一键切海外定位即可生效。
 4. **国行 `CH/A` 解锁海外 Apple 智能与 ChatGPT 扩展（含 `macOS 27.3.1+` 半关 SIP 方案，仅限 Apple Silicon M 系列，Intel 不支持）**：点击「Apple 智能」卡片（或 `27.3.1+` 受限提示里的「改走海外解锁」），先按内置 3 步恢复模式引导执行**半关 SIP**（`csrutil enable --without kext`，仅放开第三方内核扩展、不关全套 SIP），再回到软件点 **「一键安装国行区码解锁」** 并前往系统设置批准重启；网络或分流规则拿不准时，随时按 `⇧⌘P` 点 **「交给 AI 全搞定」** 打包脱敏诊断交给本机 AI 助手排查。
@@ -160,6 +160,8 @@
   **绝不修改序列号**，全部为纯软件层配置且可一键回退，不影响硬件保修。Apple News、国际版地图、聚焦与天气、私密代理、TV+ 与 Siri 使用任何模型等免 SIP 项**全程零副作用、不影响 Mac 运行 iPhone/iPad App**，主力机可放心使用；仅国行 `CH/A` 解锁 Apple 智能与 ChatGPT 扩展需要 `csrutil enable --without kext` + 降低安全性（开启期间无法在 Mac 打开 iOS/iPadOS App，随时可在 **「安全回退（`⌘0`）」** 卸载并回恢复模式切回「完整安全性」+ `csrutil enable`）。
 - **切海外定位会影响其他软件或系统时区吗？**  
   本工具仅写入 `locationd` 模拟坐标与锁定 `countryd` 国家码，**不会直接修改时区**；但如果开启了 **系统设置 → 通用 → 日期与时间 → 使用当前位置自动设置时区**，系统可能会按模拟位置切到美西时间，建议关闭该自动开关并固定本地时区。仅依赖 macOS 系统定位（CoreLocation）的应用（如系统天气「当前位置」、网页地理定位、查找）会读到模拟位置，不影响只看 IP 或不读定位的软件，随时可在 **「安全回退（`⌘0`）」** 一键还原。
+- **卸载国行区码解锁（`RegionSpoof`）并重启后，为什么仍显示 `LL/A`？**  
+  Apple Silicon（M 系列）Mac 会在 Preboot 卷将已批准的第三方内核扩展预编译进 **Auxiliary Kernel Collection（AuxKC）**；仅删除 `/Library/Extensions/RegionSpoof.kext` 并不会立即把它从 AuxKC 清除，且 `RegionSpoof` 匹配 `IOPlatformExpertDevice`，重启后内核仍会直接从旧 AuxKC 载入它。彻底恢复原厂 `CH/A` 有两种官方方式：① **桌面快速清理**：在「终端」执行 `sudo kmutil clear-staging && sudo kmutil rebuild`，按提示确认授权后重启 Mac；② **彻底恢复原厂安全（推荐）**：关机长按电源键进恢复模式 → 「启动安全性实用工具」切回「完整安全性」并在恢复模式终端执行 `csrutil enable`（如需同时清空第三方扩展审批记录，也可在恢复模式终端执行 `kmutil trigger-panic-medic --volume-root "/Volumes/Macintosh HD"`）后重启。
 - **macOS 系统更新后会失效吗？需要关闭自动更新吗？**  
   不需要长期关闭安全更新。除免关 SIP 千问桥接仅限 `macOS 27.3 (26C62)`（升级到 `27.3.1+` 后失效且关 SIP 亦无法恢复，国行请改走内置**半关 SIP `csrutil enable --without kext` + `RegionSpoof`** 解锁海外版 Apple 智能与原生 ChatGPT）外，其余 7 项在常规小版本更新后一般不受影响；升级 macOS 大版本或 Beta 前，先点 **「安全回退（`⌘0`）」** 一键恢复定位与国家码（必要时卸载扩展），升完再一键切回或刷新资格即可。
 - **为什么开出来 Siri 还是「走马灯」/ 没用上新版 LLM Siri，或模型下载卡 13%？**  
@@ -216,7 +218,7 @@ bash Tools/package.sh         # 生成 Universal 2 DMG、ZIP 与 SHA-256 校验�
 下载 Release 安装包后可按如下命令核对完整性：
 
 ```sh
-shasum -a 256 MacOverseas-1.4.7-macOS-Universal.dmg
+shasum -a 256 MacOverseas-1.4.8-macOS-Universal.dmg
 ```
 
 </details>

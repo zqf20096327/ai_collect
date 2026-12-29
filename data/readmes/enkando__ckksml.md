@@ -183,9 +183,9 @@ model = LogisticRegression(ckks_params=CKKSParams(backend="seal"))
 
 ```python
 >>> print(KNeighborsClassifier(n_neighbors=3).fit(X, y).compile(X).fhe_plan())    # 100 training samples of Iris
-backend         fits  depth  ring  slots  samples  rotations  keys
-openfhe (used)  yes   52     2^17  65536  4        14         -
-lattigo         yes   52     2^17  65536  4        14         6,390 MiB
+backend         fits  depth  ring  slots  samples  rotations  keys       request
+openfhe (used)  yes   52     2^17  65536  4        14         -          424 MiB
+lattigo         yes   52     2^17  65536  4        14         6,390 MiB  424 MiB
 seal            no
 seal: No CKKS parameters satisfy depth=52 and values up to 141 (scale <= 49 bits) at security 128_classic with the seal backend
 keys -: the library tells the size only once the keys exist (model.fhe_circuit_.key_sizes())
@@ -193,7 +193,8 @@ keys -: the library tells the size only once the keys exist (model.fhe_circuit_.
 
 The column `samples` is the number of samples that one group of ciphertexts holds. A request with fewer samples costs the
 server about as much as a full one, so the cost per sample is lowest when the groups are full. It goes from a few
-samples for nearest neighbors to tens of thousands for a linear model.
+samples for nearest neighbors to tens of thousands for a linear model. The column `request` is the size of the encrypted
+inputs of a full group, which the client sends and the server keeps in memory.
 
 The program, its depth and its polynomial approximations are the same on every backend, so a model gives the
 same simulated predictions whichever library executes it. SEAL's largest secure ring is 2^15: a model that
@@ -209,6 +210,19 @@ model.fhe_circuit_.describe()["bootstrapping"]   # levels between bootstraps, bo
 `CKKSParams(bootstrapping=True)` bootstraps any model and `False` never; the default bootstraps only a model that no
 ring can hold, since each bootstrap takes seconds. A
 deployment records its backend, and the client and the server must use the same one.
+
+### Making a model faster
+
+The time depends on the depth of the computation, and these settings change it. Compare the predictions of
+`fhe="simulate"` with those of the clear model after each change, since most of them give up some accuracy:
+
+| Model | Setting | Effect |
+|---|---|---|
+| Any | samples in a request | A request costs about the same until its ciphertexts are full (`samples` in `fhe_plan()`) |
+| Any | `fhe_output` | `"label"` and `"proba"` add operations to the scores, in exchange for revealing less |
+| Trees | `n_bits` | Fewer bits, faster comparisons. `fit` trains the trees on the rounded inputs, so they adapt to them; an imported model does not |
+| Neural networks | `activation_degree` | A lower degree of the hidden layers takes fewer levels, and may fit a smaller ring |
+| Neural networks | `range_mode="data"` | Tighter intervals, so a lower degree is enough. They are not guaranteed for new inputs |
 
 ### Our own engine
 

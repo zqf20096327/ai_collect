@@ -10,7 +10,7 @@
 <p align="center">
 <b>Fat models. Thin laptops.</b><br>
 Runs AI models bigger than your memory, with a coding agent that is only done when your tests pass.<br>
-On your machine. No cloud, no account, no bill.
+For Macs with Apple Silicon, from 8 GB up, and for Linux. No cloud, no account, no bill.
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@ On your machine. No cloud, no account, no bill.
 
 Setup reads your chip, memory and disk, and offers what fits. All of these are uncensored.
 
-| Your Mac | Every day | Also runs, streamed from the SSD |
+| Memory | Every day | Also runs, streamed from the SSD |
 |---|---|---|
 | **8 GB** | DeepSeek distill 4B | |
 | **16 GB** | DeepSeek distill 9B | |
@@ -32,7 +32,7 @@ Setup reads your chip, memory and disk, and offers what fits. All of these are u
 | **32 GB** | Qwen4 35B at 4 bits | the same two |
 | **48 GB and more** | Qwen4 35B at 8 bits | the same two, with a bigger cache |
 
-Linux gets the same picks by memory, except the 180B: setup does not size that one for a graphics card yet. On a processor alone, the 35B at 2 bits writes [18 tok/s on a 12-core Ryzen](bench/2026-12-27/README.md#the-35b-on-a-processor-alone); no graphics card is measured yet.
+The everyday picks are the same on a Mac and on Linux. On Linux, setup does not offer the two streamed models yet: it cannot size them for a graphics card. On a processor alone, the 35B at 2 bits writes [18 tok/s on a 12-core Ryzen](bench/2026-12-27/README.md#the-35b-on-a-processor-alone); no graphics card is measured yet.
 
 ## How fast
 
@@ -41,6 +41,7 @@ These are from a fanless MacBook Air M5 with 24 GB. More memory means a bigger c
 | | |
 |---|---|
 | **40 to 47 tok/s** | from the 35B, and 192 on code edits |
+| **20.9 tok/s** | from the 180B on 300-token answers at temperature 0, started cool: [the average of code, tests, an edit and prose](bench/2026-12-28/README.md), 28 December 2026 |
 | **15.2 tok/s** | from the 180B over a 1000-token answer, started cool: 68 GB of weights, nearly three times the memory. llama.cpp master of 13 December 2026: 10.2 with the same command line |
 | **31 times** | what the SSD gives when it is asked right: 6.9 GB/s with big parallel reads, 0.22 through page faults |
 
@@ -83,7 +84,7 @@ ggfat                     # opens http://127.0.0.1:7777
 
 **Models bigger than your memory.** The NØNOS engine patches llama.cpp to stream a mixture-of-experts model from the SSD into a cache sized to your RAM. Bring any GGUF of that kind.
 
-**Heat and battery under control.** Set a limit in watts and the model is paced by what the Mac really draws. The agent rests when macOS reports heat. On battery the model frees its memory when idle.
+**Heat and battery under control.** Set a limit in watts and the model is paced by what the Mac really draws, or choose Keep cool and it follows the heat macOS reports. The agent rests when macOS reports heat. On battery the model frees its memory when idle.
 
 **One page, no framework.** Sessions, live plan, diffs, test results, and ⌘K for everything. Four themes. Plain Python and JavaScript that you can read in an evening: no account, no telemetry, no CDN.
 
@@ -109,7 +110,7 @@ Measured on an Apple M5 with 24 GB (MacBook Air), macOS 26.6, on the charger. Sp
 |---|---:|---:|:---:|---|
 | **Qwen4 35B-A3B Uncensored** (AtomicChat IQ2_XS + MTP) | 12.4 GB | **40 to 47 tok/s** | yes | the agent, code, reasoning |
 | **DeepSeek V4 Pro → Qwen3.5 9B** (heretic, Q6_K) | ~8 GB | **17 tok/s** | yes | fast answers, council drafts |
-| **Qwen3.8 Flash-Next 180B** (GSQ-RCO IQ2_XS, abliterated) on the NØNOS engine | 11 GB of 68 GB | **16 to 19 tok/s** cool, **15** over 1000 tokens, 9 to 11 hot, edits **19**, prompt **68 to 73** | yes | hard questions, long answers, the agent |
+| **Qwen3.8 Flash-Next 180B** (GSQ-RCO IQ2_XS, abliterated) on the NØNOS engine | 11 GB of 68 GB | **20.9 tok/s** on 300 tokens at temperature 0, **15** over 1000 tokens, 9 to 11 hot, prompt **68 to 73** | yes | hard questions, long answers, the agent |
 
 The 35B keeps its 11.5 GB lookup table on the SSD and reads only the rows it needs, so it fits in 24 GB. Qwen4's own multi-token prediction heads draft two tokens ahead, which took it from 37.9 to 47.1 tok/s in our runs.
 
@@ -128,7 +129,7 @@ flowchart LR
     M --> F[NØNOS engine + MTP<br/>Qwen3.8 180B]
     F -.->|experts on miss| S[(SSD<br/>68 GB)]
     D -->|tools| A[Agent sandbox<br/>~/local-ai/workspace]
-    A -.->|sandbox-exec<br/>kernel jail| K[(macOS kernel)]
+    A -.->|sandbox-exec or bubblewrap<br/>kernel jail| K[(macOS or Linux kernel)]
     D -->|web_fetch, Tor check| T[Tor<br/>127.0.0.1:9050] --> I((Internet))
 ```
 
@@ -199,7 +200,7 @@ The Tor panel shows the exit, and **leak test** proves in one click that the exi
 
 - **It is not Opus.** These are 9 to 180 billion parameter models, the largest at 2 bits. They are good company for everyday code, writing, research and private questions. On hard systems work (kernels, unsafe Rust, concurrency) they make mistakes a frontier model would not. Check their work.
 - **Speed is memory bound.** The M5's memory bandwidth sets the ceiling, not the software. More GB/s, more tokens.
-- **Bigger than RAM has a cost.** The 180B writes at 16 to 18 tok/s on a cool Mac and 9 to 11 once it is hot, under half the 35B, because some of the experts it needs still come from the SSD on each token. It runs hot on long tasks, and the agent rests between steps when macOS reports heat. A power limit keeps it cooler and slower; the pacing is tested on a busy process, its speed at each limit is not measured on a Mac yet. The 35B stays the default.
+- **Bigger than RAM has a cost.** On a 24 GB M5 the 180B writes 20.9 tok/s in short answers at temperature 0, about 15 in long ones, and 9 to 11 once the Mac is hot. The page chats at temperature 0.6, where fewer drafted tokens are right, so expect less than the first number there. Its speed also swings on this Mac: the same prompt gave between 11 and 19 tok/s within minutes on 28 December 2026, and some answers came at 8. The GPU needed up to 60% longer for the same work; the cause is not found yet. `ggfat speed --swings` shows it on your machine. That is about half the 35B, because some of the experts it needs still come from the SSD on each token. It runs hot on long tasks, and the agent rests between steps when macOS reports heat. A power limit keeps it cooler and slower; the pacing is tested on a busy process, its speed at each limit is not measured on a Mac yet. The 35B stays the default.
 - **The engine is a patch, not upstream.** It is written for llama.cpp 1.1.1 and tuned on Apple Silicon. Linux works but is not tuned; Windows outside WSL2 falls back to the stock path. llama.cpp master now has an expert cache and direct reads of its own; the engine is 14% ahead of it on short answers and 48% on 1000 tokens on this Mac, and porting the patch onto master is under way.
 
 ## Docs

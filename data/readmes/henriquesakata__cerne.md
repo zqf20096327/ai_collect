@@ -106,12 +106,15 @@ You ask, and your agent runs cerne. A first feature, from the request to done:
 ```text
 You:    Add sign in with Google.
 Agent:  cerne next                       what is in flight, and what waits on you
+        cerne context --about "how do we sign people in?"
+                                         what the base already knows, before the spec
         cerne feature new "Sign in with Google" --file spec.md --on-behalf "Add sign in with Google."
                                          F-0012 lands on the board, with its spec and your words as the request
 You:    (reads the spec on the board) Approve.
 Agent:  cerne feature start F-0012       with the plan
         ... builds it, opens the pull request ...
-        cerne feature complete F-0012    with the result and the evidence for each criterion
+        cerne feature complete F-0012 --file result.md
+                                         the result, with what the code does not tell
 You:    (reads the result) Accept.       F-0012 is done
 A week later, another agent:
 Agent:  cerne context F-0012             the feature, with the decisions and notes behind it

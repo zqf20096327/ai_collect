@@ -59,7 +59,7 @@ langstage-agui --agent my_agent.py:graph
 - **Plan** — sidebar todo list with progress bar, synced with agent `write_todos` calls (the **Plan** tab)
 - **Async task board** — delegate tasks to background copies of the agent and track them on a Kanban board (`queued → ongoing → review → done`); click a task to live-tail its stream, answer human-in-the-loop pauses (approve, reject, edit or respond, whichever the interrupt allows), and send follow-ups. The agent can also spawn its own async sub-tasks. See [Task board](#task-board).
 - **History** — reopen, continue or delete past conversations from any browser. They are read from the agent's checkpointer, so they are there after **New**, after a restart, and on a second machine. See [History](#history).
-- **Human-in-the-loop** — interrupt dialog for reviewing and approving agent actions, or typing an answer when the agent asks a question. **Edit** on an action opens its arguments as JSON; **Approve** then sends your edit (the button reads "Approve with edits") and approves the other actions as shown
+- **Human-in-the-loop** — interrupt dialog for reviewing and approving agent actions, or typing an answer when the agent asks a question. Each argument is shown as text with its real line breaks, characters you can't see (a tab, a zero-width space, a right-to-left override) are marked, and a long one says how much there is. **Edit** on an action gives each argument its own box, or **Edit as JSON** to add or remove one; **Approve** then sends your edit (the button reads "Approve with edits") and approves the other actions as shown. When parallel branches each wait on an approval, the dialog has a section for each and the turn continues once you have answered them all (over REST, send `decisions` as `{interrupt_id: [...]}`)
 - **Slash commands** — `/save-workflow`, `/create-workflow`, and `/run-workflow` with autocomplete
 - **Print / export** — print conversations via browser Print dialog with optimized CSS
 - **Token usage** — cumulative counter with per-turn breakdown chart, from the `usage_metadata` your model reports
@@ -110,6 +110,26 @@ langstage run --agent my_agent.py:agent --workspace ./workspace
 
 # With options
 langstage run --agent my_agent.py:agent --port 8080 --theme dark --title "My Agent"
+```
+
+A complete agent file, no API key needed. It asks before it acts, and Reject stops it:
+
+```python
+# my_agent.py
+from langchain_core.messages import AIMessage
+from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.types import interrupt
+
+def refund(state):
+    if interrupt({"question": "Send the refund?", "amount": "40 EUR"}):  # True or False
+        return {"messages": [AIMessage("Refund sent.")]}
+    return {"messages": [AIMessage("Cancelled, nothing was sent.")]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("refund", refund)
+builder.add_edge(START, "refund")
+builder.add_edge("refund", END)
+agent = builder.compile()
 ```
 
 ### Shorthand
@@ -177,7 +197,7 @@ Point `--agent` at any compiled LangGraph graph — `langstage run --agent my_ag
 | **Rich inline content** (charts, images, DataFrames, HTML) | add the bundled tool (`from langstage.tools import display_inline`), or have any tool return the `display_inline` shape: a dict (or its JSON) with `display_type` (`html`, `image`, `plotly`, `dataframe`, `pdf`, `json`) and `data` |
 | **Canvas** tab | attach `CanvasMiddleware` to your agent |
 | **Agent self-delegation + agent-created schedules** | add the host tools — `from langstage import LANGSTAGE_TOOLS` → `tools=[*my_tools, *LANGSTAGE_TOOLS]` |
-| **Human-in-the-loop review** | use LangGraph `interrupt()` (or deepagents `interrupt_on=...`) |
+| **Human-in-the-loop review** | use LangGraph `interrupt()` (or deepagents `interrupt_on=...`). Your own `interrupt()` returns `True` for Approve, `False` for Reject and the typed text for Respond; add `"allowed_decisions": ["approve", "reject"]` to its payload to get `{"decisions": [...]}` instead |
 
 **Preflight your agent** with the built-in doctor — it loads your spec and reports exactly what will and won't light up:
 

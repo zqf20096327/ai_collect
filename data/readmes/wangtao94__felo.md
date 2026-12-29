@@ -7,6 +7,7 @@
 *Pronounced `/ˈfɛloʊ/` — from **fellow**, a calm, transparent agent companion you actually own.*
 
 [![CI](https://github.com/wangtao94/felo/actions/workflows/ci.yml/badge.svg)](https://github.com/wangtao94/felo/actions/workflows/ci.yml)
+[![Crates.io](https://img.shields.io/crates/v/felo.svg)](https://crates.io/crates/felo)
 [![Rust Edition 2024](https://img.shields.io/badge/Rust-2024%20Edition-orange.svg)](https://doc.rust-lang.org/edition-guide/)
 [![Zero Unsafe](https://img.shields.io/badge/unsafe-forbid-brightgreen.svg)](./crates/felo/src/lib.rs)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](./LICENSE)
@@ -48,18 +49,20 @@ Most mature AI agents are large, opaque, and tightly coupled to a specific CLI o
 ```text
 felo/
 └── crates/
-    ├── felo/          # Thin public facade crate (re-exports protocol, core, optional `tools`)
-    ├── felo-protocol/ # Pure data contracts (serde only): Command / Event / SessionSnapshot / OpaqueBlock
-    ├── felo-core/     # Async Harness actor, Turn state machine, approvals, context, ModelProvider
-    ├── felo-tools/    # 6 built-in tools, canonical workspace boundaries, hashline edit, Unix ShellExecutor
-    └── felo-cli/      # Thin reference composition root & terminal runner (`felo` binary)
+    ├── felo/           # Public facade for protocol, core, and optional tools and providers
+    ├── felo-protocol/  # Pure data contracts (serde only): Command / Event / SessionSnapshot / OpaqueBlock
+    ├── felo-core/      # Async Harness actor, Turn state machine, approvals, context, ModelProviderRouter
+    ├── felo-providers/ # OpenAI Chat Completions and Anthropic Messages HTTP/SSE adapters
+    ├── felo-tools/     # 6 built-in tools, canonical workspace boundaries, hashline edit, Unix ShellExecutor
+    └── felo-cli/       # Thin reference composition root & terminal runner (`felo` binary)
 ```
 
 | Layer | Responsibility |
 | :--- | :--- |
-| **`felo`** | Single-dependency entry point for external Rust apps (`tools` enabled by default; disable with `default-features = false` if you supply custom tools). |
+| **`felo`** | Single-dependency entry point for external Rust apps with `tools` and `providers` enabled by default. |
 | **`felo-protocol`** | Zero-runtime-dependency, JSON-friendly messages separating UI/transport from engine state. |
-| **`felo-core`** | Multi-session `Harness` actor (`HarnessHandle`), single-active-turn state machine, 5 thin capability traits (`ModelProvider`, `ToolProvider`, `ApprovalGate`, `SessionStore`, `ContextBuilder`). |
+| **`felo-core`** | Multi-session `Harness` handle and private `HarnessActor`, single-active-turn state machine, 5 thin capability traits (`ModelProvider`, `ToolProvider`, `ApprovalGate`, `SessionStore`, `ContextBuilder`). |
+| **`felo-providers`** | OpenAI Chat Completions and Anthropic Messages adapters that implement `ModelProvider` and own the HTTP/SSE transport. |
 | **`felo-tools`** | `read`, `glob`, `grep`, `edit`, `write`, and foreground `shell` isolated via dependency inversion. |
 | **`felo-cli`** | Thin reference terminal client demonstrating how to wire and drive `felo`. |
 
@@ -77,9 +80,7 @@ Add these dependencies to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-felo = { git = "https://github.com/wangtao94/felo", tag = "v0.1.0" }
-# Or once published on crates.io:
-# felo = "0.1"
+felo = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -87,10 +88,11 @@ This example streams text for a single turn and denies requests that require app
 
 ```rust
 use felo::core::{
-    EventRecvError, Harness, InMemorySessionStore, InteractiveApprovalGate, OpenAiChatConfig,
-    OpenAiChatProvider, StaticToolProvider, Tool,
+    EventRecvError, Harness, InMemorySessionStore, InteractiveApprovalGate, StaticToolProvider,
+    Tool,
 };
 use felo::protocol::{ApprovalDecision, Command, CommandId, Event};
+use felo::providers::{OpenAiChatConfig, OpenAiChatProvider};
 use felo::tools::{EditTool, GlobTool, GrepTool, ReadTool, ShellTool, WriteTool};
 use std::sync::Arc;
 
@@ -111,16 +113,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         Arc::new(ShellTool::default()),
     ];
 
-    let handle = Harness::builder(provider, Arc::new(InMemorySessionStore::new()))
+    let harness = Harness::builder(provider, Arc::new(InMemorySessionStore::new()))
         .tools(Arc::new(StaticToolProvider::from_tools(tools)))
         .approval_gate(Arc::new(InteractiveApprovalGate::new()))
         .system_prompt("Inspect the workspace, make minimal edits, and verify with tests.")
         .spawn(&tokio::runtime::Handle::current());
 
-    let session = handle.create_session(".", "gpt-4o").await?;
-    let (_snapshot, mut events) = handle.subscribe(&session.id).await?;
+    let session = harness.create_session(".", OpenAiChatProvider::PROVIDER_NAME, "gpt-4o").await?;
+    let (_snapshot, mut events) = harness.subscribe(&session.id).await?;
 
-    handle
+    harness
         .send(Command::Submit {
             command_id: CommandId::new("cmd-1"),
             session_id: session.id.clone(),
@@ -141,7 +143,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             },
             Err(EventRecvError::Lagged(skipped)) => {
                 eprintln!("Missed {skipped} events. Resubscribing.");
-                let (snapshot, receiver) = handle.subscribe(&session.id).await?;
+                let (snapshot, receiver) = harness.subscribe(&session.id).await?;
                 events = receiver;
                 if snapshot.active_turn.is_none() && snapshot.last_turn.is_some() {
                     break;
@@ -152,7 +154,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         };
 
         if let Some(request) = pending_approval {
-            handle
+            harness
                 .send(Command::ResolveApproval {
                     command_id: CommandId::new(format!("resolve-{}", request.approval_id)),
                     approval_id: request.approval_id,
@@ -162,22 +164,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         }
     }
 
-    handle.shutdown().await?;
+    harness.shutdown().await?;
     Ok(())
 }
 ```
 
-Want to replace the built-in tools with your own domain tools? Disable the default `tools` feature:
+The `tools` and `providers` features are enabled by default. To supply your own tools and model providers, disable both defaults. You can also enable either feature individually with Cargo's `features` list.
 
 ```toml
-felo = { version = "0.1", default-features = false }
+felo = { version = "0.2", default-features = false }
 ```
 
 ## Quick Start (CLI)
 
 ### Prerequisites
 - Rust toolchain supporting **Edition 2024** (`rustup update stable`)
-- An OpenAI Chat Completions–compatible endpoint and API key (OpenAI, DeepSeek, OpenRouter, Ollama, vLLM, etc.)
+- An OpenAI Chat Completions–compatible or Anthropic Messages–compatible endpoint, plus an API key if required
 
 ### Run from Source
 
@@ -197,14 +199,32 @@ cargo run --package felo-cli --bin felo -- --workspace .
 cargo run --package felo-cli --bin felo -- --workspace . --prompt "Summarize this repository structure"
 ```
 
-Run `felo --help` for all flags (`--workspace`, `--model`, `--base-url`, `--api-key`, `--yolo`, `--prompt`).
+Use `--provider openai_chat` (default, alias `openai`) or `--provider anthropic`. Set `OPENAI_MODEL` / `OPENAI_API_KEY` for OpenAI Chat Completions or `ANTHROPIC_MODEL` / `ANTHROPIC_API_KEY` for Anthropic Messages. To configure endpoints, use `OPENAI_BASE_URL`, `ANTHROPIC_BASE_URL`, or `--base-url`.
+
+Sessions use in-memory SQLite by default. Use `--persist` to save sessions to `sessions.db` in the platform's local data directory. Use `--db PATH` or `FELO_DB_PATH` for a custom database and specify the same path when listing or resuming.
+
+```bash
+# Save an Anthropic session and enable thinking for recognized models
+export ANTHROPIC_API_KEY="your-api-key"
+export ANTHROPIC_MODEL="claude-sonnet-4-6"
+cargo run -p felo-cli -- --provider anthropic --thinking auto --persist
+
+# List saved sessions, then set SESSION_ID to one of the listed IDs
+cargo run -p felo-cli -- --list-sessions
+cargo run -p felo-cli -- --session "$SESSION_ID"
+
+# Resume with a different provider and model
+cargo run -p felo-cli -- --session "$SESSION_ID" --provider openai --model gpt-4o
+```
+
+Resume uses the saved workspace, provider, and model by default. For Anthropic, `--thinking adaptive` and `--thinking BUDGET_TOKENS` select a mode explicitly, and `--max-tokens N` sets the output limit. The CLI loads `AGENTS.md` from the platform config directory if present. Use `--global-instructions PATH` or `FELO_GLOBAL_INSTRUCTIONS` to select a different file. Run `felo --help` for all flags and environment variables.
 
 ## Roadmap
 
 See [`.compass/spec/roadmap.md`](./.compass/spec/roadmap.md) for detailed milestone definitions and acceptance criteria.
 
 - [x] **v0.1 (M0)** — Core Agent Loop, 6 Built-in Tools, Approval & Cancel, OpenAI Chat Completions, Embeddable `felo` Crate & CLI
-- [ ] **v0.2 (M1)** — SQLite WAL Crash-Safe Persistence (`InterruptedUnknown`), Anthropic Messages Provider, Root `AGENTS.md` Loader, Token Usage
+- [x] **v0.2 (M1)** — SQLite WAL Crash Recovery (`InterruptedUnknown`), Anthropic Messages, Two-Layer Project Instructions, Thinking and Token Usage, CLI Session Resume and Model Switching
 - [ ] **v0.3 (M2)** — Managed Background Tasks (Non-Blocking Long-Running Shell, Bounded Logs, Independent Stop)
 - [ ] **v0.4 (M3)** — Interactive UI (`felo-app`) with Watermarked Subscriptions, Delta Batching & Inline Approvals
 - [ ] **v0.5 (M4)** — Context Engineering & Dogfooding: Compaction, Progressive Markdown Instructions, Skills (`SKILL.md`), Message Queueing, Parallel Read-Only Tools, Scoped Approvals

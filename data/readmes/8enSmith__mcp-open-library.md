@@ -15,11 +15,12 @@ A Model Context Protocol (MCP) server for the Internet Archive's Open Library AP
 
 ## Overview
 
-This project implements an MCP server that provides tools for AI assistants to interact with the [Open Library](https://openlibrary.org/). It allows searching the catalogue by title, author, subject and other fields, searching for authors by name, retrieving detailed author information using their Open Library key, and getting URLs for book covers and author photos. The server returns JSON projections of the Open Library responses rather than the raw payloads.
+This project implements an MCP server that provides tools for AI assistants to interact with the [Open Library](https://openlibrary.org/). It allows searching the catalogue by title, author, subject and other fields, searching the full text of scanned books, retrieving the details and editions of a work, looking up a specific book by its identifier, finding authors and their details, and getting URLs for book covers and author photos. The server returns JSON projections of the Open Library responses rather than the raw payloads.
 
 ## Features
 
 - **Book Search**: Search across titles, authors, subjects, places, people, publishers and ISBNs, with sorting and paging (`search_books`).
+- **Search Inside Books**: Search the full text of scanned books for a quote or phrase, with matching snippets and paging (`search_inside`).
 - **Book Search by Title**: Search for books using their title (`get_book_by_title`).
 - **Author Search by Name**: Search for authors using their name, with paging (`get_authors_by_name`).
 - **Get Author Details**: Retrieve detailed information for a specific author using their Open Library key (`get_author_info`).
@@ -37,8 +38,8 @@ Every tool is a read-only lookup and advertises itself as such with the `readOnl
 
 ### Quick Start
 
-Nothing to install or build. Point an MCP client at the package with `npx` and it
-will be fetched on first run:
+Nothing to install or build. With Node.js 20 or later, point an MCP client at the
+package with `npx` and it will be fetched on first run:
 
 ```json
 {
@@ -52,7 +53,7 @@ will be fetched on first run:
 ```
 
 In Claude Desktop that goes in `claude_desktop_config.json`; other clients use the
-same shape. Restart the client and the nine tools below become available.
+same shape. Restart the client and the ten tools below become available.
 
 ### One-Click Install
 
@@ -101,7 +102,7 @@ npm run build
 
 ### Running the Server
 
-  1. Ensure you are running node v22.23.4 (it'll probably work on a newer version of node but this is what Im using for this test). If you have `nvm` installed run `nvm use`.
+  1. Use the Node version pinned in `.nvmrc`. If you have `nvm` installed run `nvm use`. The server itself runs on Node 20 or later, but the Inspector needs `^22.23.4`, `^24.22.1` or `>=26.12.1`.
   2. In the `mcp-open-library` root directory run `npm run build`
   3. Next run `npm run inspector`. Once built, click the URL with the `MCP_INSPECTOR_API_TOKEN` query string parameter to open the Inspector.
   4. The server is already listed as 'index.js' (STDIO, running `build/index.js`). Switch on its toggle to connect. The card then shows 'Connected' and the MCP protocol revision in use, and 'Connection Info' shows the details
@@ -114,6 +115,7 @@ npm run build
 This server implements the Model Context Protocol, which means it can be used by any MCP-compatible AI assistant or client e.g. [Claude Desktop](https://modelcontextprotocol.io/quickstart/user). The server exposes the following tools:
 
 - `search_books`: Search the catalogue by any combination of query, title, author, subject, place, person, publisher and ISBN
+- `search_inside`: Search the full text of scanned books for a quote or phrase
 - `get_book_by_title`: Search for book information by title
 - `get_authors_by_name`: Search for author information by name
 - `get_author_info`: Get detailed information for a specific author using their Open Library Author Key
@@ -122,6 +124,8 @@ This server implements the Model Context Protocol, which means it can be used by
 - `get_book_by_id`: Get detailed book information using a specific identifier (ISBN, LCCN, OCLC, or OLID)
 - `get_work`: Get the full record for a work using its Open Library work key
 - `get_work_editions`: List the editions of a work using its Open Library work key
+
+The example outputs below are illustrative. Open Library's data changes, so counts, rankings and records will differ.
 
 **Example `search_books` input:**
 
@@ -138,7 +142,7 @@ This server implements the Model Context Protocol, which means it can be used by
 
 ```json
 {
-  "num_found": 51,
+  "num_found": 52,
   "offset": 0,
   "limit": 2,
   "results": [
@@ -150,31 +154,94 @@ This server implements the Model Context Protocol, which means it can be used by
       "edition_count": 87,
       "author_keys": ["OL31353A"],
       "best_edition": {
-        "edition_key": "OL5613890M"
+        "edition_key": "OL58719746M",
+        "isbn_10": "0553116096",
+        "isbn_13": "9780553116090"
       },
       "cover_url": "https://covers.openlibrary.org/b/id/13617691-M.jpg",
       "ratings_average": 3.95,
       "ebook_access": "borrowable"
+    },
+    {
+      "title": "The Left Hand of Darkness",
+      "authors": ["Ursula K. Le Guin"],
+      "first_publish_year": 1969,
+      "open_library_work_key": "/works/OL59800W",
+      "edition_count": 92,
+      "author_keys": ["OL31353A"],
+      "best_edition": {
+        "edition_key": "OL58688990M"
+      },
+      "cover_url": "https://covers.openlibrary.org/b/id/10618463-M.jpg",
+      "ratings_average": 4.27,
+      "ebook_access": "printdisabled"
     }
   ]
 }
 ```
 
-`best_edition` is one specific edition of the work — the one Open Library ranks best for your query — carrying that edition's own identifiers. Search results otherwise identify a **work** (`open_library_work_key`), which no tool accepts, so this is the route from a search hit to a concrete book.
+`best_edition` is one specific edition of the work — the one Open Library ranks best for your query — carrying that edition's own identifiers. Search results otherwise identify a **work** (`open_library_work_key`), which you can pass to `get_work` for its full record or to `get_work_editions` to list its editions.
 
-Its `edition_key` is an OLID you can pass straight to `get_book_by_id` for the full edition record, including its complete ISBN arrays:
+The `edition_key` in `best_edition` is an OLID you can pass straight to `get_book_by_id` for the full edition record, including its complete ISBN arrays:
 
 ```json
-{ "idType": "olid", "idValue": "OL5613890M" }
+{ "idType": "olid", "idValue": "OL58719746M" }
 ```
 
-The `isbn_13` / `isbn_10` fields are omitted where Open Library holds no ISBN for that edition — as in the example above, and roughly a third of results — while `edition_key` is essentially always present. Where an edition lists several ISBNs of one kind, the first is reported; `get_book_by_id` returns them all.
+The `isbn_13` / `isbn_10` fields are omitted where Open Library holds no ISBN for that edition — as in the second result above, and roughly a third of results — while `edition_key` is essentially always present. Where an edition lists several ISBNs of one kind, the first is reported; `get_book_by_id` returns them all.
 
 The `search_books` tool accepts the following parameters:
 
 - At least one of `q`, `title`, `author`, `subject`, `place`, `person`, `publisher` or `isbn` — the request is rejected without one, since an unfiltered search matches the entire catalogue. `q` takes a free-form Solr query such as `subject:cyberpunk AND first_publish_year:[1980 TO 1990]`
 - `language`: Optional 3-letter MARC language code (e.g. `eng`, `fre`)
 - `sort`: Optional ordering — `new`, `old`, `random`, `key`, `rating`, `readinglog`, `want_to_read`, `currently_reading`, `already_read` or `title`. Omit for relevance
+- `limit`: Optional, 1–50, defaults to 10
+- `offset`: Optional, 0–1000, defaults to 0
+
+**Example `search_inside` input:**
+
+```json
+{
+  "query": "thanks for all the fish",
+  "limit": 1
+}
+```
+
+**Example `search_inside` output:**
+
+```json
+{
+  "num_found": 949,
+  "offset": 0,
+  "limit": 1,
+  "results": [
+    {
+      "title": "WISH YOU WERE HERE: THE OFFICIAL BIOGRAPHY OF DOUGLAS ADAMS.",
+      "authors": [{ "key": "OL5720260A", "name": "NICK WEBB" }],
+      "year": 2003,
+      "edition_key": "OL19401465M",
+      "work_key": "OL12751596W",
+      "archive_id": "wishyouwerehereo0000webb_j9p8",
+      "availability": "private",
+      "snippets": [
+        "some extraordinary mistake?’ So Long, and Thanks for All the Fish ‘What good are brains to a man? They only",
+        "anticipated the touching scene in So Long, and Thanks for All the Fish when Arthur Dent is hopelessly trying to"
+      ]
+    }
+  ]
+}
+```
+
+Pass `edition_key` to `get_book_by_id` (as an `olid`), `work_key` to `get_work` or `get_work_editions`, and an author's `key` to `get_author_info`. Scans that are not linked to an Open Library edition are returned without these keys. A `note` is included when the exact phrase was not found and the results match only its separate words.
+
+A result may only be quoting the text rather than being its original source. If the book you expect is missing, try a shorter fragment of the quote: a word split across two printed lines in a scan breaks an exact match.
+
+Searches can take 10 seconds or more. Open Library's full-text search is sometimes unavailable, in which case the tool returns an error rather than reporting no matches.
+
+The `search_inside` tool accepts the following parameters:
+
+- `query`: The text to find. Unquoted text is searched as one exact phrase; use double quotes to search for several phrases
+- `language`: Optional 3-letter MARC language code (e.g. `eng`, `fre`)
 - `limit`: Optional, 1–50, defaults to 10
 - `offset`: Optional, 0–1000, defaults to 0
 
@@ -219,7 +286,7 @@ The `search_books` tool accepts the following parameters:
 
 ```json
 {
-  "name": "J. R. R. Tolkien",
+  "name": "Ursula K. Le Guin",
   "limit": 2
 }
 ```
@@ -227,27 +294,27 @@ The `search_books` tool accepts the following parameters:
 **Example `get_authors_by_name` output:**
 
 Each result's `key` can be passed to `get_author_info` for that author's full
-record. `alternate_names` is abridged here.
+record. Open Library can hold duplicate records for one author, so check `work_count` and
+`top_work` to pick the main one. `alternate_names` is abridged here.
 
 ```json
 {
-  "num_found": 2,
+  "num_found": 6,
   "offset": 0,
   "limit": 2,
   "results": [
     {
-      "key": "OL26320A",
-      "name": "J.R.R. Tolkien",
-      "alternate_names": ["John Ronald Reuel Tolkien", "Tolkien"],
-      "birth_date": "3 January 1892",
-      "top_work": "The Hobbit",
-      "work_count": 355
+      "key": "OL31353A",
+      "name": "Ursula K. Le Guin",
+      "alternate_names": ["Ursula Kroeber Le Guin", "Ursula Le Guin"],
+      "birth_date": "21 October 1929",
+      "top_work": "The Left Hand of Darkness",
+      "work_count": 253
     },
     {
-      "key": "OL332676A",
-      "name": "J. R. R. Tolkien Centenary Conference (1992 Keble College, Oxford)",
-      "top_work": "Proceedings of the J.R.R. Tolkien Centenary Conference, 1992",
-      "work_count": 2
+      "key": "OL16568974A",
+      "name": "Ursula K. Le Guin",
+      "work_count": 0
     }
   ]
 }
@@ -261,26 +328,27 @@ record. `alternate_names` is abridged here.
 }
 ```
 
-**Example `get_author_info` output:**
+**Example `get_author_info` output** (abridged: the full record is returned, including fields such as `links` and `source_records`):
 
 ```json
 {
-  "name": "J. R. R. Tolkien",
-  "personal_name": "John Ronald Reuel Tolkien",
+  "name": "J.R.R. Tolkien",
+  "personal_name": "J. R. R. Tolkien",
+  "fuller_name": "John Ronald Reuel Tolkien",
   "birth_date": "3 January 1892",
   "death_date": "2 September 1973",
-  "bio": "John Ronald Reuel Tolkien (1892-1973) was a major scholar of the English language, specializing in Old and Middle English. He served as the Rawlinson and Bosworth Professor of Anglo-Saxon and later the Merton Professor of English Language and Literature at Oxford University.",
-  "alternate_names": ["John Ronald Reuel Tolkien"],
-  "photos": [6791763],
+  "bio": "John Ronald Reuel Tolkien (1892-1973) was a major scholar of the English language, specialising in Old and Middle English. …",
+  "alternate_names": ["John Ronald Reuel Tolkien", "Tolkien"],
+  "photos": [6155606, 6433524],
   "key": "/authors/OL26320A",
   "remote_ids": {
     "viaf": "95218067",
     "wikidata": "Q892"
   },
-  "revision": 43,
+  "revision": 63,
   "last_modified": {
     "type": "/type/datetime",
-    "value": "2023-02-12T05:50:22.881"
+    "value": "2026-07-15T21:04:07.836456"
   }
 }
 ```
@@ -348,12 +416,12 @@ The `get_book_cover` tool accepts the following parameters:
 {
   "title": "The Hobbit",
   "authors": [
-    "J. R. R. Tolkien"
+    "J.R.R. Tolkien"
   ],
   "publishers": [
-    "Houghton Mifflin Harcourt"
+    "Mariner Books"
   ],
-  "publish_date": "October 21, 2012",
+  "publish_date": "2012",
   "number_of_pages": 300,
   "isbn_13": [
     "9780547928227"
@@ -362,16 +430,17 @@ The `get_book_cover` tool accepts the following parameters:
     "054792822X"
   ],
   "oclc": [
-    "794607877"
+    "772099491",
+    "993990772"
   ],
   "olid": [
-    "OL25380781M"
+    "OL33891995M"
   ],
-  "open_library_edition_key": "/books/OL25380781M",
-  "open_library_work_key": "/works/OL45883W",
-  "cover_url": "https://covers.openlibrary.org/b/id/8231496-M.jpg",
-  "info_url": "https://openlibrary.org/books/OL25380781M/The_Hobbit",
-  "preview_url": "https://archive.org/details/hobbit00tolkien"
+  "open_library_edition_key": "/books/OL33891995M",
+  "open_library_work_key": "/works/OL27482W",
+  "cover_url": "https://covers.openlibrary.org/b/id/12003329-M.jpg",
+  "info_url": "http://openlibrary.org/books/OL33891995M/The_Hobbit",
+  "preview_url": "https://archive.org/details/hobbitortherebac0000tolk_y8a9"
 }
 ```
 
@@ -380,7 +449,7 @@ The `get_book_by_id` tool accepts the following parameters:
 - `idType`: The type of identifier (one of: `isbn`, `lccn`, `oclc`, `olid`)
 - `idValue`: The value of the identifier
 
-An example of this tool being used in Claude Desktop can be see here:
+An example of this tool being used in Claude Desktop can be seen here:
 
 <img width="1132" alt="image" src="https://github.com/user-attachments/assets/0865904a-f984-4f7b-a27d-6397ac59d6d2" />
 
@@ -498,10 +567,12 @@ docker build -t mcp-open-library .
 docker run -p 8080:8080 mcp-open-library
 ```
 
+The image is built from the `main` branch on GitHub, not from your local checkout, so local changes are not included. Add `--no-cache` to `docker build` to pick up newer commits.
+
 You can then test the server running within Docker via the inspector e.g.
 
 ```bash
-npm run inspector http://localhost:8080
+npx @modelcontextprotocol/inspector@2 --transport http --server-url http://localhost:8080/mcp
 ```
 
 ## Development
@@ -634,7 +705,11 @@ the next patch instead; the guarded npm step means a re-run skips what already s
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a pull request.
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up the project and submit a pull request.
+
+## License
+
+[MIT](LICENSE.md)
 
 ## Acknowledgments
 

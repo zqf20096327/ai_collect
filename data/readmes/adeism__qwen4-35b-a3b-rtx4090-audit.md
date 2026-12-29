@@ -109,12 +109,22 @@ router; 64K decode was not separately benchmarked.
 **One-file menu launcher:** `choose-model.bat` (repo root) lists all local
 models/profiles: 7 Strata Qwen4 options (Swift 262K/524K, IQ4_XS+DFlash2,
 GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2, fastest 64K option 21 and fastest
-128K option 22), Basalt-RTX40 v0.3.12, 6 Muse presets,
-4 NemoChonk profiles and Loyal 6GB. Starting a model stops any running local
+128K option 22), Basalt-RTX40 v0.3.12, 6 llama.cpp Muse presets + 4 Strata Muse
+profiles (options **24/25/26/27** added 2026-12-29: `strata-muse/muse-strata-q4kxl-262k`,
+`muse-strata-q4kxl-vision-262k`, `muse-strata-q4kxl-64k`, `muse-strata-gsq-iq3s-262k` via
+`start_muse_strata.ps1 -Preset strata-chat|strata-vision|strata-fast|strata-gsq -Run`;
+option 27 is GSQ-RCO IQ3_S, the selected 24 GB quant),
+5 NemoChonk profiles (including option 23 `nemochonk.ps1 gsq`: Strata 0.2.44
+GSQ-RCO-IQ3_S 256K, MTP on, reserve 4.0 -> OpenCode
+`strata-nemochonk/nemochonk-gsq-rco-iq3s-256k`, added 2026-12-29) and
+Loyal 6GB. Starting a model stops any running local
 model server first (one GPU); it also has Status, Stop-all and OpenCode mapping
-entries. Double-click it or run `choose-model.bat [1-20]` (e.g.
+entries. Double-click it or run `choose-model.bat [1-27]` (e.g.
 `choose-model.bat 1`). Smoke-tested 2026-12-22 for Swift 262K, GSQ-Q4_K_S,
-Basalt v0.3.12, Muse chat-fast, NemoChonk 256K and Loyal 6GB.
+Basalt v0.3.12, Muse chat-fast, NemoChonk 256K and Loyal 6GB; option 23 /
+OpenCode GSQ-RCO entry validated 2026-12-29 (`OK`, exit 0, base + `#low`).
+Options 24/25/26/27 and the four Strata Muse OpenCode options were validated
+2026-12-29 through OpenCode + router (expected texts returned, exit 0).
 
 The config update was validated on 2026-12-22: `opencode debug config` exit 0,
 `opencode models` lists all local entries including `qwen4-gsq4ks-262k`,
@@ -736,13 +746,13 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
 | Path | Contents |
 |---|---|
 | [`README.md`](README.md) | This summary, latest T1-T6 picks, quick start, caveats |
-| [`docs/`](docs/) | [full-audit.md](docs/full-audit.md), [comparisons.md](docs/comparisons.md), [profiles.md](docs/profiles.md), [mtp-and-basalt.md](docs/mtp-and-basalt.md), [additional-testing.md](docs/additional-testing.md), [swift-benchmark.md](docs/swift-benchmark.md), [visual-qa.md](docs/visual-qa.md), [polystrata-plan.md](docs/polystrata-plan.md) |
+| [`docs/`](docs/) | [full-audit.md](docs/full-audit.md), [comparisons.md](docs/comparisons.md), [profiles.md](docs/profiles.md), [mtp-and-basalt.md](docs/mtp-and-basalt.md), [additional-testing.md](docs/additional-testing.md), [swift-benchmark.md](docs/swift-benchmark.md), [visual-qa.md](docs/visual-qa.md), [polystrata-plan.md](docs/polystrata-plan.md), [agent-venus-benchmark.md](docs/agent-venus-benchmark.md) |
 | [`docs/engines/`](docs/engines/) | [comparison-matrix.md](docs/engines/comparison-matrix.md), [llama-ab.md](docs/engines/llama-ab.md), [dflash-ab.md](docs/engines/dflash-ab.md), [strata-rebaseline.md](docs/engines/strata-rebaseline.md), [strata-dflash2.md](docs/engines/strata-dflash2.md), [strata-0.1.89.md](docs/engines/strata-0.1.89.md), [gsq-rco.md](docs/engines/gsq-rco.md), [basalt-rtx40.md](docs/engines/basalt-rtx40.md), [strata-bringup.md](docs/engines/strata-bringup.md), [dspine.md](docs/engines/dspine.md), [polystrata.md](docs/engines/polystrata.md) |
 | [`patches/`](patches/) | [Patch conventions and index](patches/README.md) |
 | `run-*.ps1`, `strata-*.ps1` | Dry-run-by-default llama.cpp and Strata profile launchers (`-Run` to start) |
 | [`choose-model.bat`](choose-model.bat) | One-file menu launcher for all local models (Strata Qwen4 0.1.89, Basalt v0.3.12, Muse presets, NemoChonk, Loyal) with status/stop/mapping |
 | [`scripts/`](scripts/) | Benchmark clients, resource sampler, GGUF readers, preset drivers, portable [config.example.json](scripts/config.example.json), [config-resolve.ps1](scripts/config-resolve.ps1), [probe-dspine.ps1](scripts/probe-dspine.ps1), [bench-dspine.py](scripts/bench-dspine.py), unified [run_cross_engine_eval.py](scripts/run_cross_engine_eval.py) / [run_context_sweep.py](scripts/run_context_sweep.py), T14 [t14-strata-0.1.89.ps1](scripts/t14-strata-0.1.89.ps1) and [swift/t14-swift-0.1.89.ps1](scripts/swift/t14-swift-0.1.89.ps1) |
-| [`results/`](results/) | Raw JSON/CSV for every run in this document, T1-T6 and T14 (`results/swift-2026-12/` for Swift; `results/qwen4-2026-12/` for live 2026-12-20 harnesses, probes, update checks and 2026-12-22 T14/strata-0.1.89; `results/polystrata-2026-12/` for PolyStrata Phase 0–1) |
+| [`results/`](results/) | Raw JSON/CSV for every run in this document, T1-T6 and T14 (`results/swift-2026-12/` for Swift; `results/qwen4-2026-12/` for live 2026-12-20 harnesses, probes, update checks and 2026-12-22 T14/strata-0.1.89; `results/polystrata-2026-12/` for PolyStrata Phase 0-1; `results/agent-venus-2026-12/` for the 2026-12-30 Agent-Venus-35BA3B harness runs) |
 | [`assets/`](assets/) | `vision-test.png` vision-QA image |
 | [`visual-qa/`](visual-qa/) | Two-round visual QA HTML, screenshots, evaluation JSON |
 | [`AGENTS.md`](AGENTS.md) | Repo conventions, verification, benchmark protocol, context standard |

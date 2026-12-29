@@ -4,6 +4,8 @@
 
 Made by [Adam Does Roblox](https://adamroblox.com). 1,480+ Markdown notes, a beginner FAQ for making Roblox games with AI, free CC0 game assets, rigs and Blender scripts, plus a checked list of AI skills, MCP servers, Studio plugins and open source Luau libraries (every one with its license). Free to download on Whop.
 
+**Official links:** [adamroblox.com/vault](https://adamroblox.com/vault) (what's inside), [Whop](https://whop.com/adam-does-roblox-llc/adam-does-roblox-vault/) (free download), and this repo, `github.com/adamdoesroblox/adam-does-roblox-vault` (read the notes).
+
 ## download
 
 **Get the full vault (notes + all assets) free on Whop: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vault/** Download the `.zip`, unzip it somewhere permanent (like `Documents`), then open the folder in [Obsidian](https://obsidian.md) with "open folder as vault".

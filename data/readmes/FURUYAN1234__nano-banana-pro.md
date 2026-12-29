@@ -5,7 +5,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v9.0.3** / 現在のソース版: **v9.0.3**
+> Current source version: **v9.0.5** / 現在のソース版: **v9.0.5**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -22,7 +22,7 @@ OpenAI and Gemini support free page composition with four to eight panels in col
 
 **One ZIP for Windows** — The app includes the local MCP server and the manga production skill. The launcher downloads and verifies the runtime on first use. You only need to download the app ZIP yourself. / **Windowsで手動ダウンロードするのは本体ZIPひとつです。** MCPサーバーと単体の漫画制作スキルを同梱しています。初回起動時にランチャーが実行用パッケージを自動で取得・検証します。
 
-**Print and editable pages / 原稿用紙と編集用ファイル** Pick a paper size in STEP1. STEP4 keeps the current sheet beside the selected image. The four single-format buttons use the original layout. The button below them fits the page to the selected paper. [See the print settings, dpi and formats](docs/releases/v9.0.0.md). / STEP1の初期値はオリジナル（原寸）です。STEP4では画像のすぐ下にある生成履歴から1枚を選び、「現在の原稿書式」で保存先の用紙を確認します。個別の4ボタンは作画時の構図を残します。その下のボタンで、設定した用紙に合わせて書き出せます。[原稿用紙・解像度・保存形式の使い分け](docs/releases/v9.0.0.md)
+**Print and editable pages / 原稿用紙と編集用ファイル** Choose paper in STEP1 to guide the composition and print layout. STEP4 shows the paper for the selected image. The four individual save buttons preserve the original layout without applying paper settings. The button below them fits the page to the selected paper. [See the print settings, dpi and formats](docs/releases/v9.0.0.md). / STEP1の初期値はオリジナル（原寸）です。用紙を選ぶと作画と書き出しに反映されます。STEP4では画像のすぐ下にある生成履歴から1枚を選び、「現在の原稿書式」で用紙を確認します。個別の4ボタンは用紙設定を適用せず、作画時の構図を残します。その下のボタンで、設定した用紙に合わせて書き出せます。[原稿用紙・解像度・保存形式の使い分け](docs/releases/v9.0.0.md)
 
 **Crossing panel borders / 人物の枠越え** In STEP2, specify which part of the character crosses into which panel. Keep the neighboring face and speech balloon visible. Check the overlap in STEP4. / STEP2で「右の大ゴマから主人公の腕が左上の小ゴマに入る」と指定し、隣の人物の顔と吹き出しを空けます。STEP4で枠をまたぐ輪郭を確認します。[Example / 指定例](docs/releases/v8.8.3.md)
 
@@ -44,6 +44,10 @@ Demo URL / デモサイト: [https://furuyan1234.github.io/nano-banana-pro/](htt
 [![Read the note article: features, examples and getting started / note記事で特徴・作例・始め方を読む](docs/assets/note-article-button.png)](https://note.com/happy_duck780/n/ndf063558c1f5)
 
 ### Production skill guides / 制作スキルの説明書（PDF）
+
+**New projects / 新作の用紙** Both skills first ask how you will use the comic and which paper to use. Give the sheet and trim sizes, choose original size, or name a contest. The skills reuse previous answers for this project. They still ask for the script and then the character sheets to be approved separately. / どちらのスキルも新作の台本を組む前に用途と用紙を確認します。「A4用紙にB5仕上がりで」「原寸のままで」と伝えるか、応募したい漫画賞の名前を伝えてください。指定済みの条件は引き継ぎます。台本と人物シートは従来どおり順に確認します。
+
+For contests, check the organizer’s rules for the current round and category before drawing and again before submission. Verify whether generative AI may draw the comic pages, what must be disclosed and which dimensions are required. See the [paper checklist](mcp/skills/manga-book-production/references/paper-target.md). / 漫画賞では募集回・部門ごとの公式要項を制作前と提出前に確認します。生成AIで本文を作画できるか、申告が必要か、用紙・仕上がり・内枠・裁ち落としの実寸を調べます。本文作画の許可が確認できるまで応募用のAI作画は始めません。[原稿用紙と提出先の確認手順](mcp/skills/manga-book-production/references/paper-target.md)
 
 The five-app skill is optional and distributed separately. / 5アプリ連携スキルは連携するときだけ別途導入します。
 
@@ -102,7 +106,7 @@ The monochrome sample uses open floor to lead the eye from the people to the cab
 
 ## Introduction video / 紹介動画
 
-**v9.0.1 全機能ガイド（36分43秒） / Full video guide to v9.0.1 (36:43)**
+**旧版 v9.0.1 全機能ガイド（36分43秒） / Previous video guide for v9.0.1 (36:43)**
 
 [![YouTubeで全機能ガイドを再生 / Play the v9.0.1 guide on YouTube](docs/assets/guide-901-youtube.jpg)](https://www.youtube.com/watch?v=F5wBu8VKI8U)
 
@@ -488,6 +492,4 @@ Image retention and selection use the shared generation path. Quality-review ent
 
 After STEP3, review the layout and drawing instructions, then generate one image in STEP4 or copy the Web prompt. On the Web, attach STEP1 originals in their displayed order and paste numbered prompt segments in order. API generation, review and repair incur charges; automatic repair ON allows at most one correction of material defects. Panel-count validity and visual direction/style quality are evaluated separately. / STEP3の後にコマ割り・描画指示を確認し、STEP4で1枚生成するかWeb貼り付け用プロンプトをコピーします。WebではSTEP1の元画像を表示順に添付し、分割指示を番号順に貼り付けます。APIの生成・検査・修正には料金がかかります。自動修正ONの場合だけ、重大な不具合に対して最大1回修正します。コマ数の成立とカメラ・画風の品質は別に評価します。
 
-Automatic camera design / 自動カメラ設計: STEP2 requires a high or low viewpoint for every automatically designed panel; only an explicit user request can permit eye level. Missing elevation is rejected after bounded retries, with the unaccepted candidate retained in the progress log. Japanese camera-height phrases and positive pitch angles share the same projection parser used by assembly and QA. / STEP2の自動構成は全コマで俯瞰またはアオリを指定し、アイレベルはユーザーの明示指定があるコマだけに限定します。高さ未指定の候補は規定回数の検査後も未達なら次工程へ送らず、進捗欄へ保持します。「高めに撮る」「低めから」などの表現と正の仰俯角を共通判定し、画像QAでは指定文の丸写しを観察証拠にしません。高低の投影証拠が不足する画像は未確認として保持します。画像の出来を保証するものではなく、Webで別途生成した画像はアプリの自動QA対象にはなりません。
-
-Camera parsing distinguishes prohibitions such as "no fisheye or eye-level shots" from positive instructions, recognizes face-to-chest framing and long lenses, and preserves upward face/body projection through compression. Inspected API examples show gekiga faces, pale watercolor and chibi differentiation; variation remains and unconfirmed findings are not shown as successful. Automatic direction retains rectilinear wide angles and excludes fisheye. Its six style
+Automatic camera design / 自動カメラ設計: STEP2 requires a 

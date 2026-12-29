@@ -9,21 +9,24 @@
 
 <p align="center">Dardo is an agent for your computer that you control by talking.</p>
 
-<p align="center">
-  <a href="https://github.com/manurueda/dardo/releases/latest/download/Dardo-for-Mac.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/mac-dark.webp"><img src="assets/readme/en/mac-light.webp" alt="Download for Mac" width="310"></picture></a>
-  <a href="https://github.com/manurueda/dardo/releases/latest/download/Dardo-for-Windows.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/windows-dark.webp"><img src="assets/readme/en/windows-light.webp" alt="Download for Windows, a first preview" width="155"></picture></a>
-  <a href="https://github.com/manurueda/dardo/releases/latest/download/Dardo-for-Linux.tar.gz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/linux-dark.webp"><img src="assets/readme/en/linux-light.webp" alt="Download for Linux, a first preview" width="155"></picture></a>
-</p>
+<p align="center"><a href="https://github.com/manurueda/dardo/releases/latest/download/Dardo-for-Mac.zip"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/readme/en/macphone-dark.webp"><source media="(max-width: 600px)" srcset="assets/readme/en/macphone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/mac-dark.webp"><img src="assets/readme/en/mac-light.webp" alt="Download for Mac" width="33.3%"></picture></a><a href="https://github.com/manurueda/dardo/releases/latest/download/Dardo-for-Windows.zip"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/readme/en/windowsphone-dark.webp"><source media="(max-width: 600px)" srcset="assets/readme/en/windowsphone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/windows-dark.webp"><img src="assets/readme/en/windows-light.webp" alt="Download for Windows, a first preview" width="33.3%"></picture></a><a href="https://github.com/manurueda/dardo/releases/latest/download/Dardo-for-Linux.tar.gz"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/readme/en/linuxphone-dark.webp"><source media="(max-width: 600px)" srcset="assets/readme/en/linuxphone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/linux-dark.webp"><img src="assets/readme/en/linux-light.webp" alt="Download for Linux, a first preview" width="33.3%"></picture></a></p>
 
 <a id="let-claude-install-it"></a>
 
-<p align="center"><a href="docs/install.md"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/readme/en/claudephone-dark.webp"><source media="(max-width: 600px)" srcset="assets/readme/en/claudephone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/claude-dark.webp"><img src="assets/readme/en/claude-light.webp" alt="Let Claude install it for you. Paste this line into Claude Code" width="629"></picture></a></p>
+<h3 align="center">Or let your AI install it</h3>
+
+<p align="center">
+  <a href="docs/install.md"><img src="assets/readme/en/claude-light.webp" alt="" width="28" align="absmiddle"></a>&nbsp;<b>Claude</b> &nbsp; &nbsp;
+  <a href="docs/install.md"><img src="assets/readme/en/chatgpt-light.webp" alt="" width="28" align="absmiddle"></a>&nbsp;<b>ChatGPT</b> &nbsp; &nbsp;
+  <a href="docs/install.md"><img src="assets/readme/en/gemini-light.webp" alt="" width="28" align="absmiddle"></a>&nbsp;<b>Gemini</b> &nbsp; &nbsp;
+  <a href="docs/install.md"><img src="assets/readme/en/grok-light.webp" alt="" width="28" align="absmiddle"></a>&nbsp;<b>Grok</b> &nbsp; &nbsp;
+  <a href="docs/install.md"><img src="assets/readme/en/copilot-light.webp" alt="" width="28" align="absmiddle"></a>&nbsp;<b>Copilot</b> &nbsp; &nbsp;
+  <a href="docs/install.md"><img src="assets/readme/en/opencode-light.webp" alt="" width="28" align="absmiddle"></a>&nbsp;<b>OpenCode</b>
+</p>
 
 ```text
 Install Dardo. Follow https://raw.githubusercontent.com/manurueda/dardo/main/docs/install.md
 ```
-
-<p align="center"><sub>On Windows and Linux it is a first preview: you type, and it has no voice yet. <a href="docs/preview.md">How to start it</a></sub></p>
 
 https://github.com/user-attachments/assets/74662865-a951-405c-a98c-efa426aaf583
 
@@ -41,7 +44,25 @@ https://github.com/user-attachments/assets/74662865-a951-405c-a98c-efa426aaf583
 
 ## What you can say
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/sayone-dark.webp"><img src="assets/readme/en/sayone-light.webp" alt="“Open Notes” Opens it at once. “When is lunch with Marta?” Looks in your calendar and tells you. “Tell Ana that Thursday at two works” Finds her mail and answers it. “Find a train, put it in my calendar and tell Marta” Does one after the other, and crosses them off a list." width="410"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/saytwo-dark.webp"><img src="assets/readme/en/saytwo-light.webp" alt="“Remember that I use Safari” Goes by that from then on. “Pay the water bill” Goes there, tells you what it costs, and waits for your “yes, pay”. “Every 10 minutes, see whether Ana has written” Looks by itself, and tells you once she has. “Cancel” Stops. So does Esc, pressed twice." width="410"></picture></p>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="assets/readme/cardphone-dark.svg"><source media="(max-width: 600px)" srcset="assets/readme/cardphone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/card-dark.svg"><img align="right" src="assets/readme/card-light.svg" alt="" width="38%"></picture>
+
+“Open Notes”
+
+“When is lunch with Marta?”
+
+“Tell Ana that Thursday at two works”
+
+“Find a train, put it in my calendar and tell Marta”
+
+“Remember that I use Safari”
+
+“Pay the water bill”
+
+“Every 10 minutes, see whether Ana has written”
+
+“Cancel”
+
+<br clear="both">
 
 <details>
 <summary>More to say, and what Dardo does</summary>
@@ -93,7 +114,7 @@ It understands 14 languages. “Open Notes”, “scroll down” and “press Sa
 
 **Settings** in the panel opens it. What you can say is in there, and many of those have a button to try them. So are your words, your shortcuts, what each new version brought, and all that you asked for, step by step.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/box-dark.png"><img src="assets/box-light.png" alt="Its panel: how it is, with the keys and the switch that mute it, what was asked for last, the switch to work behind the windows, the tokens of today, Settings and Quit" width="368"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/word-dark.webp"><img src="assets/readme/en/word-light.webp" alt="One word is enough." width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/box-dark.png"><img src="assets/box-light.png" alt="Its panel: how it is, with the keys and the switch that mute it, what was asked for last, the tokens of today, Settings and Quit" width="368"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/word-dark.webp"><img src="assets/readme/en/word-light.webp" alt="One word is enough." width="410"></picture>
 
 Click the arrow in the menu bar. You see what you asked for last, what went wrong, and what it has used today. The switch at the top mutes it, and so does Control twice. What it is doing goes on.
 
@@ -132,6 +153,10 @@ Two days. That is how long my credits lasted when I used Skydive. Dardo has no c
 
 ## How fast is it?
 
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/en/message-still.webp"><img src="assets/readme/en/message.webp" alt="A real recording. A computer voice says “Tell Ana I’m ten minutes late”, and 1.5 seconds after the last word the message is in the chat. Dardo says: Sent to Ana, 10 minutes late" width="400"></picture> <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/en/cart-still.webp"><img src="assets/readme/en/cart.webp" alt="A real recording. A computer voice says “Put the cheapest one that arrives tomorrow in my cart”, and 1.7 seconds after the last word the right one of six kettles is in the cart. Dardo says: Added Beacon to your cart, it’s the cheapest one arriving tomorrow" width="400"></picture></p>
+
+Real speed, one take each, on a MacBook with an M3 Max. From the last word to the end: 1.5 and 1.7 seconds. A computer voice speaks, and the chat and the shop are made up.
+
 From your last word until it says that it is done. On pages of our own: nobody got a message, and nothing was paid.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/jobs-dark.webp"><img src="assets/readme/en/jobs-light.webp" alt="How long jobs take, from the last word until Dardo says that it is done. Scroll down: 0.4 seconds. Tell Ana I’m ten minutes late: 1.5. Solve this sudoku: 9.3. Buy the cheapest decaf, one bag, and pay: 12.1. Write to the four creators here who talk about AI: 14.6" width="640"></picture></p>
@@ -139,6 +164,8 @@ From your last word until it says that it is done. On pages of our own: nobody g
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/en/race-dark.webp"><img src="assets/readme/en/race-light.webp" alt="Of 42 small orders, 42 came out right with Dardo, and 20 with Glide" width="640"></picture></p>
 
 [Glide](https://github.com/wrong-nebula/glide) is another open agent for the Mac. Both got the same 14 small orders, three times each. Where Glide needs no model it is quicker: 0.03 seconds for a click, and Dardo takes 0.3. We measured this ourselves, and [BENCHMARKS.md](BENCHMARKS.md) says how.
+
+[More numbers](https://heydardo.com/benchmarks/): how often Dardo is right, and whether a smaller model will do.
 
 ## Its limits
 
@@ -376,6 +403,7 @@ If something does not work, an [issue](https://github.com/manurueda/dardo/issues
 - aievolutionpl’s [Voice-control-agent](https://github.com/aievolutionpl/Voice-control-agent) (MIT), for the keys of Windows.
 - Cohere (Apache 2.0), NVIDIA and Moondream (CC BY 4.0) for the speech models, and melser, istupakov and Olicorne for making ONNX files of them.
 - [Geist](https://github.com/vercel/geist-font) by Vercel and basement.studio (SIL Open Font License 1.1), for the letters.
+- The names and logos of Apple, Windows, Linux and the AIs belong to their owners. They show where Dardo and the line that installs it work; none of these companies is behind Dardo.
 
 [MIT](LICENSE), as the original.
 
@@ -387,7 +415,7 @@ On 22 December nobody had heard of Dardo. This line is what came after. The big 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stars-dark.svg">
-    <img src="assets/stars-light.svg" alt="The stars of Dardo on GitHub, hour by hour: none on 2026-12-22, and 192 on 2026-12-27" width="830">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manurueda/dardo/stars/stars-dark.svg">
+    <img src="https://raw.githubusercontent.com/manurueda/dardo/stars/stars-light.svg" alt="The stars of Dardo on GitHub, hour by hour since the first one" width="830">
   </picture>
 </p>

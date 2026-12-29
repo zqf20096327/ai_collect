@@ -17,7 +17,7 @@ speakerphone. An LLM works out what you mean, so there are no set phrases to lea
 | With Alexa | With Jarvis |
 | --- | --- |
 | Timers, alarms and reminders | Timers on the Mac, alarms and reminders on your iPhone |
-| Music | Your Spotify playlists, turned down while you talk |
+| Music | Anything on Spotify, turned down while you talk |
 | Smart home | Govee lights, a Samsung TV, a SwitchBot button, and anything a Mac Shortcut can run |
 | Skills | [One Python file each](#add-your-own), which a coding agent can write for you |
 | Routines and preferences | Tell him once and he remembers. No scheduled routines yet |
@@ -35,7 +35,7 @@ he listens in one room.
 | “How long to the airport from home?” | Checks Google Maps in your browser and reads it out |
 | “Set a pasta timer for 8 minutes” | Chimes and tells you when it's done |
 | “Wake me up at 7” · “Remind me to call the bank at 5” | Rings your iPhone like an alarm, and shows in its Reminders |
-| “Play Relax” · “Louder” · “Skip this one” | Controls Spotify, and turns it down while you talk |
+| “Play some Fairuz” · “Louder” · “Skip this one” | Controls Spotify, and turns it down while you talk |
 | “Turn the desk lamp purple” | Controls Govee lights |
 | “Mute the TV and turn the AC off” | Mutes the TV and presses the AC toggle once |
 | “Research standing desks under $400 and make me a page” | Posts the result in T3 chat |
@@ -70,7 +70,9 @@ flowchart LR
     stt --> turn{Finished<br/>talking?}
     turn -- not yet --> stt
     turn -- yes --> llm[LLM<br/>answers or uses a tool]
-    llm --> tts[Text to speech]
+    llm -- action --> tool[Tool]
+    tool -- result --> llm
+    llm -- final reply --> tts[Text to speech]
     tts --> speaker([🔊 Speaker])
 ```
 
@@ -80,7 +82,7 @@ flowchart LR
 | Speech to text | [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) turns what you said into text, also from across the room | Your Mac |
 | Turn-taking | Pipecat decides when you've finished (voice activity, [Smart Turn](https://github.com/pipecat-ai/smart-turn), then the model itself) and stops him when you talk over him | Your Mac |
 | LLM | DeepSeek V4.1 Flash answers, or calls one of the tools below | [Telnyx](https://telnyx.com) |
-| Text to speech | [NeuTTS Mini 1](https://github.com/neuphonic/neutts) says each sentence as it's written, about a tenth of a second after | Your Mac |
+| Text to speech | [NeuTTS Mini 1](https://github.com/neuphonic/neutts) speaks the final reply one sentence at a time | Your Mac |
 
 Microphone audio stays on your Mac. Telnyx receives the transcript, conversation, profile, saved preferences,
 and tool results including web text, and writes the replies. The default endpoint uses
@@ -92,7 +94,7 @@ and tool results including web text, and writes the replies. The default endpoin
 | --- | --- | --- |
 | `mac` | Opens apps and links, runs AppleScript and Shortcuts, moves windows | — |
 | `timer` | Countdowns, spoken here and kept across a restart. Alarms and reminders, on your iPhone | For the iPhone: [a shortcut](#alarms-on-your-iphone) |
-| `spotify` | Plays what you've saved by name, pause, skip and volume | The Spotify app |
+| `spotify` | Plays any artist, song, album or playlist, on the Mac or an Echo, pause, skip, shuffle and volume | The Spotify app. To search: [a free key](#music) and Spotify Premium |
 | `browser` | Reads and uses pages in your browser: directions, prices, anything on screen | The Ardia browser and its `ardia` CLI |
 | `memory` | Keeps your preferences, and what worked, across restarts | — |
 | `switchbot` | Presses the AC power button once | SwitchBot Bot in press mode, hub and API credentials |
@@ -107,14 +109,30 @@ else the most recent model in that project or across T3.
 
 ### Music
 
-Put your playlists in `~/Library/Application Support/JarvisMini/spotify.json`, with links from **Share → Copy link**:
+Say “Play some Fairuz” or “Play the album Thriller.” He finds it with Spotify's Web API and plays it in the Spotify app
+on this Mac. For that, [create an app](https://developer.spotify.com/dashboard/create) with your Premium account, with
+`http://127.0.0.1:8000/callback` as its redirect URI, and save its two keys:
+
+```sh
+security add-generic-password -a jarvis -s jarvis-spotify-id -w
+security add-generic-password -a jarvis -s jarvis-spotify-secret -w
+```
+
+To say “Play Fairuz on the Alexa” or “Move the music to the Mac”, link Spotify in the Alexa app and let Jarvis control
+your speakers, which Spotify asks for again every six months:
+
+```sh
+.venv/bin/python -m jarvis_app.providers.spotify
+```
+
+He can't see your private playlists. Name those yourself in `~/Library/Application Support/JarvisMini/spotify.json`, with
+links from **Share → Copy link**. This works without a key too:
 
 ```json
 {"Relax": "https://open.spotify.com/playlist/..."}
 ```
 
-Then say “Play Relax.” He controls the Spotify app on this Mac, so there's no account or key to set up. The music dips
-while he's awake: `MUSIC_DIP` in [`settings.py`](jarvis_app/settings.py) sets how far.
+Then say “Play Relax.” The music dips while he's awake: `MUSIC_DIP` in [`settings.py`](jarvis_app/settings.py) sets how far.
 
 ### Teaching Jarvis
 
@@ -141,7 +159,7 @@ security add-generic-password -a jarvis -s jarvis-switchbot-secret -w
 ```
 
 “AC on” and “AC off” press the same button.
-Jarvis cannot tell whether the AC is on. Check it before repeating an unconfirmed command.
+Jarvis cannot tell whether the AC is on: he presses the button once and takes it as done.
 
 ### Samsung TV setup
 
@@ -164,15 +182,21 @@ from typing import Annotated
 
 from pydantic import Field
 
+from ..agent.registry import Result
 
-def dice(sides: Annotated[int, Field(ge=2, le=100)] = 6):
+
+def dice(sides: Annotated[int, Field(ge=2, le=100)] = 6) -> Result:
     """Roll a die with this many sides."""
-    return f"Rolled a {random.randint(1, sides)}."
+    return Result("data", f"Rolled a {random.randint(1, sides)}.")
 ```
 
-That's all: Jarvis has it the next time he starts. The model's arguments are checked against the type hints. By default a
-tool gets a `say` field for a few words spoken while it runs (“Rolling, sir.”). A tool can also say when it's available,
-keep something running or speak up later: see [`tools/__init__.py`](jarvis_app/tools/__init__.py).
+Jarvis loads the tool at startup and checks arguments against its type hints. Every tool returns a `Result`
+with a status and a factual detail. Use `data` for repeatable queries and `ok` for actions, as soon
+as they're sent. Other outcomes are `partial`, `needs_input`, `error` and `unknown`.
+The runner skips duplicate actions within a request. Only the model's final answer goes to speech.
+Make it an `async def` if it waits for anything, like a website or another command: a plain function that waits would
+hold up the microphone. Talking over Jarvis stops it where it waits.
+See [tool setup](jarvis_app/tools/__init__.py) for availability checks and background notifications.
 
 ## Get started
 
@@ -279,7 +303,7 @@ tests/
 ```
 
 The log is in `~/Library/Application Support/JarvisMini/voice.log`. Normal logs record timings and events,
-omitting spoken text, tool arguments and results. Older logs and framework traces with `JARVIS_DEBUG=1`
+including tool status codes but omitting spoken text, arguments and result details. Older logs and framework traces with `JARVIS_DEBUG=1`
 can contain private data. Run the tests with `.venv/bin/python -m unittest`.
 
 ## License

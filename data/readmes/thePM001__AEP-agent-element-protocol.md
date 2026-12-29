@@ -60,7 +60,7 @@ Before the 20 main protocol components, five overarching layers bind AEP 2.9 to 
 
 | Layer | What it is | Home folder | README |
 |-------|------------|-------------|--------|
-| NLA Baseplate | Local Apache-2.0 Wasmtime 48 runtime, ML-DSA-65 signed .nlab bundle host, plain-word DENY on miss capability gate, Base Nodelet host bridge, Linux verified installer, Windows NSIS setup (Desktop icon and Start Menu shortcuts) and starter AEP 2.9 plus Receipt Verifier bundles | AEP-Baseplate/ | [README](AEP-Baseplate/README.md) |
+| NLA Baseplate | Local Apache-2.0 Wasmtime 48 runtime, ML-DSA-65 signed .nlab bundle host, plain-word DENY on miss capability gate, Base Nodelet host bridge, live Visual GAP capability topology projection (baseplate topology and /api/topology), Linux verified installer, Windows NSIS setup (Desktop icon and Start Menu shortcuts) and starter AEP 2.9 plus Receipt Verifier bundles | AEP-Baseplate/ | [README](AEP-Baseplate/README.md) |
 | COSHELL Basic | Bounded Apache-2.0 agent session cell runner (`aep-coshell`) uniting gVisor CAW (11), Base Node dock admission (01), Scanners (12), dynAEP 2.0 (07) and AEP Workspaces (19) with hash-chained local audit logs | `AEP-COSHELL-BASIC/` | [README](AEP-COSHELL-BASIC/README.md) |
 | Hyperlattice Wrap | Policy hyperlattice and custom sub-lattice wrap governing cross-component policy composition and runtime policy envelopes over dynAEP (07) and GAP (06) | `AEP-Components/hyperlattice/` | [README](AEP-Components/hyperlattice/README.md) |
 | AEP Namespace Extensions | Unified ML-DSA-65 signed WebAssembly extension loader (`aep-extension-loader`) and reference UCB schema validator wall running inside bounded `aep-wasm-sandbox` memory and fuel limits | `AEP-User-Experience/AEP-NAMESPACE-EXTENSIONS/` | [README](AEP-User-Experience/AEP-NAMESPACE-EXTENSIONS/README.md) |
@@ -128,7 +128,7 @@ Readiness scale (implementation vs plan - estimated by Gemini 4 Neon on 29.11.20
 | 03 | Unified Validation Envelope | Active - Hardening | 92 % | The single container in which every validation target of an action is checked in a single pass | `AEP-Components/envelope/` | [README](AEP-Components/envelope/README.md) |
 | 04 | Admit Gate | Active - Hardening | 93 % | The pass in which every wall of an action is collected and judged together, with deny as the default | `AEP-Components/admit/` | [README](AEP-Components/admit/README.md) |
 | 05 | Graph Engine | Active - Hardening | 86 % | The workflow runner behind every run, with parallel joins and hash-chained checkpoints after each node | `AEP-Components/graph-engine/` | [README](AEP-Components/graph-engine/README.md) |
-| 06 | GAP | Active - Hardening | 92 % | Governed Agentic Programming, the instruction language of every policy and agent profile, with native Rust `aep-gap` Draft 2020-12 v1.3 validator, `gapdsl` evaluator and `policy-engine` bridge | `AEP-Components/gap/` | [README](AEP-Components/gap/README.md) |
+| 06 | GAP | Active - Hardening | 92 % | Governed Agentic Programming, the instruction language of every policy and agent profile, with native Rust aep-gap Draft 2020-12 v1.3 validator, gapdsl evaluator, policy-engine bridge and Visual GAP (aep-vgraph-ir) MIMO-FSM capability topology compiler | AEP-Components/gap/ | [README](AEP-Components/gap/README.md) |
 | 07 | dynAEP | Active - Hardening | 92 % | The runtime for time rules and causal event order, with the hyperlattice as its policy wrap | `AEP-Components/dynAEP/` | [README](AEP-Components/dynAEP/README.md) |
 | 08 | Lattice Channels | Active - Hardening | 80 % | The encrypted transport on which every message travels to the Base Node as a sealed capsule | `AEP-Components/lattice-channels/` | [README](AEP-Components/lattice-channels/README.md) |
 | 09 | Evidence Ledger | Active - Hardening | 92 % | Coupled Double-Helix Dual-DAG audit and attestation layer (EntryDAG + VerificationDAG), 5-axis product-poset coordinates, RFC 6962 Merkle consistency proofs, native ML-DSA-65 + Ed25519 witnesses and read-only Base Node anchor bridge | `AEP-Components/evidence-ledger/` | [README](AEP-Components/evidence-ledger/README.md) |
@@ -141,7 +141,7 @@ Readiness scale (implementation vs plan - estimated by Gemini 4 Neon on 29.11.20
 | 16 | Intent Ledger | Active - Hardening | 92 % | Append-only signed canonical provenance chain and public Dual-Galois geometric verifier (Morpho-Logic, Bounded FCA, Ultrametric, Tropical and Betti-0) in `AEP-Components/intent-ledger/` | `AEP-Components/intent-ledger/` | [README](AEP-Components/intent-ledger/README.md) |
 | 17 | Model Gateway | Active - Hardening | 88 % | The governed route for model calls to several providers, with checks on the stream | `AEP-Components/model-gateway/` | [README](AEP-Components/model-gateway/README.md) |
 | 18 | TLA+ | Active - Hardening | 90 % | The formal models of the kernel rules and the checker for their shape | `AEP-Components/tla/` | [README](AEP-Components/tla/README.md) |
-| 19 | AEP Workspaces | Active - Partial | 70 % | The declarative multi-repository topology layer that pairs EDE drafts with isolated CAW sandboxes across dev, review and release lanes | `AEP-Workspaces/` | [README](AEP-Workspaces/README.md) |
+| 19 | AEP Workspaces | Active - Partial | 70 % | The declarative multi-repository topology layer that pairs EDE drafts with isolated CAW sandboxes across dev, review and release lanes plus Visual GAP graph-check and graph-export verification | AEP-Workspaces/ | [README](AEP-Workspaces/README.md) |
 | 20 | EDEs | Active - Hardening | 75 % | Enforced Draft Environments, in which a coding agent proven by its registered ML-DSA-65 key changes a repository only through a scanned draft whose git folder and sealed record remain outside the editable tree | `AEP-Components/ede/` | [README](AEP-Components/ede/README.md) |
 
 ## Quick start
@@ -703,6 +703,27 @@ cargo build --offline -p aep-weight-reprogram-mini --bin aep-weight-mini
 
 See [AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md) for GAP policy tuning, drop-in Baseplate .nlab installation, local llama.cpp Safetensors workflows, CAW read-only probing and complete CLI usage.
 
+## Visual GAP (MIMO-FSM capability graphs)
+
+AEP 2.9 ships **Visual GAP** ([AEP-Components/vgraph-ir/](AEP-Components/vgraph-ir/), [IR README](AEP-Components/vgraph-ir/README.md) and [Studio README](AEP-User-Experience/vgraph-inspector/README.md)), the standalone open-source 2D visual programming system built on GAP (06) so biosecure humans and AI agents can author, verify, execute and inspect composed units using standard stable Rust Cargo, Node and any modern browser. Every unit renders as a circular multi-input multi-output unit with typed radial capability and data pins, smooth pin-to-pin wires, explicit host boundary grants and an enclosing AEP Execution Boundary governed by Validation Walls with boundary plugs.
+
+| Capability | Crate and artifacts | Governance invariant | Documentation |
+|------------|---------------------|----------------------|---------------|
+| Visual GAP IR and static verifier | aep-vgraph-ir (forbid unsafe_code), byte-pinned to GAP-OPEN-SOURCE, schema gap.aep.vgraph.v1 | Expands acyclic macros, rejects pure Barrier plus mixed Stream-Barrier multigraph deadlocks (BarrierDeadlock) and >64-cycle truncation (CycleLimitExceeded), enforces transitive linear-capability non-cloning, mandatory spend caps (UncappedSpendConsumer), wasi:http/ plus wasi:filesystem/ plus wasi:sockets/ refusal, transitive taint declassification and macro-sensitive SHA-256 digests | [IR README](AEP-Components/vgraph-ir/README.md) |
+| Live Graph Engine execution and GAP bridge | aep-graph-engine (validate-vgraph and run-vgraph) and aep-gap (check and vgraph-project) | Lowers verified .gap topologies directly into GraphSpec schedules and executes them with SHA-256 hash-chained checkpoints while aep-gap verifies Visual GAP files and projects classic GAP v1.3 compositions | [Graph Engine README](AEP-Components/graph-engine/README.md) |
+| Workspace graph verification and promote gate | AEP-Workspaces (aep-workspace graph-check, graph-export and promote gating) | Unifies aep-workspaces.gap, workspace.gap, rootless gVisor CAW profiles, dynamic multi-workspace spend headroom and automatic Visual GAP static verification before promote | [Workspaces README](AEP-Workspaces/README.md) |
+| NLA Baseplate canonical topology projection | AEP-Baseplate (baseplate topology and /api/topology) | Links canonical aep-vgraph-ir directly to project ML-DSA-65 signed .nlab bundles and explicit folder, port and egress grants into canonical gap.aep.vgraph.v1 topologies passing gap-vgraph check | [Baseplate README](AEP-Baseplate/README.md) |
+| Offline zero-eval Visual GAP Studio | AEP-User-Experience/vgraph-inspector/ | Interactive offline browser SVG and Canvas 2D studio authoring units, radial pins, wires and dragged coordinates with Rust-parity static verification, bundled examples and canonical .gap export | [Studio README](AEP-User-Experience/vgraph-inspector/README.md) |
+
+Quickstart from a clean checkout using standard Rust Cargo and Node:
+
+    cargo build -p aep-graph-engine -p aep-gap
+    cargo test -p aep-vgraph-ir -p aep-graph-engine -p aep-gap -p aep-workspaces
+    cargo test --manifest-path AEP-Baseplate/Cargo.toml -p baseplate-core vgraph
+    rust/target/debug/aep-graph-engine run-vgraph AEP-Components/vgraph-ir/examples/audit-pipeline.gap --allow-all
+    rust/target/debug/aep-gap check AEP-Components/vgraph-ir/examples/bounded-stream-loop.gap
+    node AEP-User-Experience/vgraph-inspector/test-inspector.mjs
+
 ## Shared parts
 
 Four folders under `AEP-Components/` serve more than one component:
@@ -789,6 +810,8 @@ Operator guides:
 | [`AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md`](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md) | Autonomous operator workflows: GAP v1.3 policies, Pulse routines, skill quarantine, checkpoint undo, UCB mounts and zero-relay mobile pairing |
 | [AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md) | Mini Weightspace Re-Programming guide: user-configurable GAP v1.3 bounds, CPU Safetensors operators, three-role Admit governance, CAW probe profile, CLI and zero-GPU example |
 | [AEP-Components/weight-reprogram-mini/README.md](AEP-Components/weight-reprogram-mini/README.md) | Mini Weightspace Re-Programming crate README: F32, F16 and BF16 Safetensors codec, 0-bit-drift rollback journals, negative walls W1..W4 and local inference integration |
+| [AEP-Components/vgraph-ir/README.md](AEP-Components/vgraph-ir/README.md) | Visual GAP IR and static verifier: gap.aep.vgraph.v1 parser, acyclic macro expansion, Tarjan SCC deadlock checks, linear capabilities and Graph Engine plus WASM lowering |
+| [AEP-User-Experience/vgraph-inspector/README.md](AEP-User-Experience/vgraph-inspector/README.md) | Visual GAP Inspector: zero-eval browser SVG and Canvas2D topology viewer for .gap files and aep-workspace graph-export projections |
 | [`AEP-User-Experience/docs/AEP-WORKSPACES-DEPLOYMENT-GUIDE.md`](AEP-User-Experience/docs/AEP-WORKSPACES-DEPLOYMENT-GUIDE.md) | AEP Workspaces deployment guide: topology, lanes, in-sandbox verification and host setup |
 | [`AEP-Components/routines/README.md`](AEP-Components/routines/README.md) | Intent-backed Base Node Pulse routine scheduler and Economics Envelope spend caps |
 | [`AEP-Components/skill-quarantine/README.md`](AEP-Components/skill-quarantine/README.md) | Cryptographic GAP skill and WASM Policy Wall quarantine gate (DENY on miss with operator Keep and Reject) |
@@ -811,7 +834,6 @@ Operator guides:
 | [`PUBLIC_CLAIMS.md`](PUBLIC_CLAIMS.md) | Public capability claims traced to tests or planned status |
 | [`SECURITY.md`](SECURITY.md) | Vulnerability reporting policy and release verification |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contributor verification checklist and standards |
-| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant code of conduct |
 | [`NOTICE`](NOTICE) | Apache-2.0 copyright and third-party attribution notice |
 | [`AEP-Research-Paper/README.md`](https://github.com/thePM001/AEP-agent-element-protocol/blob/main/AEP-Research-Paper/README.md) | DAL-AEP paper + OTS proof |
 | [`rust/README.md`](rust/README.md) | Rust workspace build |

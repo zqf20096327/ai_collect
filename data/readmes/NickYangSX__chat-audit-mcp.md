@@ -2,11 +2,15 @@
 
 <!-- mcp-name: io.github.NickYangSX/chat-audit-mcp -->
 
+<a href="https://glama.ai/mcp/servers/NickYangSX/chat-audit-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/NickYangSX/chat-audit-mcp/badge" alt="chat-audit-mcp MCP server" />
+</a>
+
 [![M8ven Score](https://m8ven.ai/badge/mcp/nickyangsx/chat-audit-mcp)](https://m8ven.ai/mcp/nickyangsx/chat-audit-mcp?s=readme?v=2) [![PyPI](https://img.shields.io/pypi/v/chat-audit-mcp)](https://pypi.org/project/chat-audit-mcp/) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 
 **本地读取你导出的聊天记录，让 MCP Agent 按时间检索，并返回消息来源和完整性状态。**
 
-**0.5.2** · 维护模式 · **evidence-mcp 0.1.0**
+**0.5.3** · 维护模式 · **evidence-mcp 0.1.0**
 
 [English version](#english-version) · [完整配置教程](docs/quickstart.md) · [隐私说明](PRIVACY.md) · [变更记录](CHANGELOG.md)
 
@@ -15,7 +19,7 @@
 | 包 | 角色 | 当前版本 |
 | --- | --- | --- |
 | `evidence-mcp` | 可独立采用的证据完整性与验证协议 | 0.1.0（PyPI） |
-| `chat-audit-mcp` | 聊天审计与检索 MCP 服务器；协议的参考适配器 | 0.5.2（PyPI） |
+| `chat-audit-mcp` | 聊天审计与检索 MCP 服务器；协议的参考适配器 | 0.5.3（PyPI） |
 
 `evidence-mcp` 是 `chat-audit-mcp` 的运行时依赖，但它可独立安装与采用，不限于聊天场景。协议阅读路径见[协议导航](PROTOCOL.md)。
 
@@ -108,18 +112,20 @@ Windows JSON 反斜杠、各客户端配置位置、覆盖范围填写方法及�
 
 一次常见查询是先确认会话，再请求时间范围，最后让 Agent 依据返回的消息生成摘要。续读必须保持相同查询边界和 query_id，不能把部分页面当成完整结果。
 
+**两层状态语义**：MCP 的 `isError` 只反映传输/调用层是否成功；可预期的业务失败（如本地数据源不存在时 `discovery.status="failed"`、等待人工审批时 `status="awaiting_human"`）以结构化正常返回表达，`isError` 仍为 `false`，以便 Agent 读取 `warnings` 与 `failure_reasons` 并如实转述。不能把 `isError=false` 当作业务成功，须先读 `discovery.status`、`failure_reasons`、`warnings` 与完整性字段。
+
 ## 隐私边界：两条独立路径
 
 | 路径 | 默认行为 | 网络边界 |
 | --- | --- | --- |
 | 聊天解析与检索 | 默认启用，只读配置的本地导出文件 | 不发起网络请求 |
-| 可选信任检查 | 默认关闭 | 只有显式调用 trust_gate 并设置 allow_network=true 才可能联网；请求只发送目标标识符，并受端点白名单限制 |
+| 可选信任检查与仓库画像（trust_gate / profile_repository） | 默认关闭 | 本 server 仅有的两条对外路径，均默认拒绝；只有显式调用并设置 allow_network=true 才可能联网，请求只发送受格式约束的目标标识符，并受端点白名单限制 |
 
 聊天解析不联网与信任检查联网是两项独立能力，不共用一个开关。MCP 主机仍会收到工具返回的消息文本，也可能按客户端和模型配置将其发送给模型。详细的数据流、日志和网络元数据说明见[隐私说明](PRIVACY.md)。
 
 ## 项目状态
 
-- 当前版本为 chat-audit-mcp 0.5.2；通用完整性协议包 evidence-mcp 0.1.0 已发布。
+- 当前版本为 chat-audit-mcp 0.5.3；通用完整性协议包 evidence-mcp 0.1.0 已发布。
 - 项目由个人维护，处于维护模式：以关键 bug 修复和协议升级为主，不承诺新功能、响应时间或 SLA。
 - 协议处于 Stage 4 Gate B 公开验证阶段，仍在等待未接触本仓库的独立实现者验证；[参与任务](validation/gate-b/INDEPENDENT_IMPLEMENTER_TASK.md)。
 
@@ -138,6 +144,12 @@ evidence-mcp 0.1.0 是独立于聊天场景的完整性协议，包含五闸门�
 - [适配器开发规范](docs/adapter-spec.md)
 - [开发与测试](docs/development.md) · [测试记录索引](docs/test-records/README.md)
 - [协议导航](PROTOCOL.md) · [验证材料索引](validation/README.md)
+- [Glama 目录条目](https://glama.ai/mcp/servers/NickYangSX/chat-audit-mcp)
+
+## 致谢
+
+- **[Ken (@ftlprogramming)](https://github.com/ftlprogramming)** — 对 Gate B 文档的非技术可读性反馈（经本人同意列出；可应要求移除）。
+- **[@286197767](https://github.com/286197767)** — 首位完成 Gate B 的外部独立实现者：仅凭公开文档实现合规适配器（PASS 32/32 + 5/5），并提交 9 条文档歧义记录（RT-2-1…RT-2-9）。贡献内容已公开于其 [Gist](https://gist.github.com/286197767/e0b5ccfd420fca15685e4fb808e5ac23) 与 [issue #14](https://github.com/NickYangSX/chat-audit-mcp/issues/14)；可应要求移除。
 
 ## License
 
@@ -150,7 +162,7 @@ MIT，见 [LICENSE](LICENSE)。
 
 **Read your exported chat files locally. Let an MCP agent search by time and return message provenance and completeness status.**
 
-**0.5.2** · Maintenance mode · **evidence-mcp 0.1.0**
+**0.5.3** · Maintenance mode · **evidence-mcp 0.1.0**
 
 [中文](#chat-audit-mcp) · [Full setup guide](docs/quickstart.en.md) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 
@@ -159,7 +171,7 @@ MIT，见 [LICENSE](LICENSE)。
 | Package | Role | Version |
 | --- | --- | --- |
 | `evidence-mcp` | Standalone evidence-integrity and verification protocol | 0.1.0 (PyPI) |
-| `chat-audit-mcp` | Chat audit and retrieval MCP server; the protocol's reference adapter | 0.5.2 (PyPI) |
+| `chat-audit-mcp` | Chat audit and retrieval MCP server; the protocol's reference adapter | 0.5.3 (PyPI) |
 
 `evidence-mcp` is a runtime dependency of `chat-audit-mcp`, but it is independently installable and adoptable beyond chat. See [protocol navigation](PROTOCOL.md) for the reading path.
 
@@ -252,20 +264,22 @@ Check these three fields:
 
 A common query confirms the conversation, requests a time range, then asks the agent to summarize the returned messages. Continuation must keep the same query bounds and query_id; partial pages are not a complete result.
 
+**Two layers of status**: MCP `isError` reflects only the transport/call layer. Expected business failures (for example `discovery.status="failed"` when the local source file is missing, or `status="awaiting_human"` while waiting for approval) are returned as structured normal results with `isError=false`, so the agent can read `warnings` and `failure_reasons` and report them faithfully. Do not treat `isError=false` as business success; inspect `discovery.status`, `failure_reasons`, `warnings`, and completeness fields first.
+
 ### Privacy boundary: two independent paths
 
 | Path | Default behavior | Network boundary |
 | --- | --- | --- |
 | Chat parsing and retrieval | Enabled by default; reads configured local exports | Makes no network requests |
-| Optional trust checks | Disabled by default | Network access is possible only when trust_gate is explicitly called with allow_network=true; requests send a target identifier only and are subject to an endpoint allowlist |
+| Optional trust checks and repository profiling (`trust_gate` / `profile_repository`) | Disabled by default | The server's only two outbound paths, both default-deny; network access is possible only when explicitly called with `allow_network=true`, sends format-constrained target identifiers only, and is subject to an endpoint allowlist |
 
 Offline chat parsing and networked trust checks are separate capabilities with independent switches. The MCP host still receives message text returned by the tool, and it may send that text to a model depending on client and model settings. See the [privacy policy](PRIVACY.md) for data flows, logs, and network metadata.
 
 ### Project status
 
-- Current versions: chat-audit-mcp 0.5.2; the general completeness protocol package evidence-mcp 0.1.0 is published.
+- Current versions: chat-audit-mcp 0.5.3; the general completeness protocol package evidence-mcp 0.1.0 is published.
 - This is a solo-maintained project in maintenance mode: critical bug fixes and protocol updates are the focus; there is no feature, response-time, or SLA commitment.
-- The protocol is in public Stage 4 Gate B validation and is still waiting for an independent implementer who has not seen this repository. See the [participation task](validation/gate-b/INDEPENDENT_IMPLEMENTER_TASK.md).
+- The protocol passed public Stage 4 Gate B validation on 2026-12-29: an external implementer who had never seen this repository built a conformant adapter from the public documents alone (PASS 32/32 + 5/5). The channel stays open for additional implementers. See the [run ledger](validation/gate-b/RUNS.md) and the [participation task](validation/gate-b/INDEPENDENT_IMPLEMENTER_TASK.md).
 
 #### Protocol-level value
 
@@ -282,6 +296,12 @@ evidence-mcp 0.1.0 is a chat-independent integrity protocol. It includes five-ga
 - [Adapter development specification](docs/adapter-spec.md)
 - [Development and tests](docs/development.en.md) · [Test record index](docs/test-records/README.md)
 - [Protocol navigation](PROTOCOL.md) · [Validation index](validation/README.md)
+- [Glama listing](https://glama.ai/mcp/servers/NickYangSX/chat-audit-mcp)
+
+### Acknowledgements
+
+- **[Ken (@ftlprogramming)](https://github.com/ftlprogramming)** — Non-technical readability feedback on the Gate B documentation (listed with permission;can be removed upon request).
+- **[@286197767](https://github.com/286197767)** — First external independent implementer to complete Gate B: built a conformant adapter from the public documents alone (PASS 32/32 + 5/5) and reported 9 documentation ambiguities (RT-2-1…RT-2-9). The contribution is public in their [gist](https://gist.github.com/286197767/e0b5ccfd420fca15685e4fb808e5ac23) and [issue #14](https://github.com/NickYangSX/chat-audit-mcp/issues/14); can be removed upon request.
 
 ### License
 

@@ -4,7 +4,7 @@
 
 <h1 align="center">aictl</h1>
 
-<p align="center"><a href="https://aictl.app"><b>aictl.app</b></a></p>
+<p align="center"><a href="https://wittchen.io/p/aictl/"><b>wittchen.io/p/aictl</b></a></p>
 
 <p align="center">native AI agent for your terminal and macOS desktop</p>
 
@@ -13,7 +13,6 @@
 <p align="center">
   <a href="https://github.com/pwittchen/aictl/actions/workflows/ci.yml"><img src="https://github.com/pwittchen/aictl/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/pwittchen/aictl/actions/workflows/release.yml"><img src="https://github.com/pwittchen/aictl/actions/workflows/release.yml/badge.svg" alt="Release"></a>
-  <a href="https://github.com/pwittchen/aictl/actions/workflows/deploy-website.yml"><img src="https://github.com/pwittchen/aictl/actions/workflows/deploy-website.yml/badge.svg" alt="Deploy website"></a>
 </p>
 
 **User guides** (main components):

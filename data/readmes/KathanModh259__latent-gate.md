@@ -4,7 +4,7 @@
 
 ### *Give your AI the signal, not the noise.*
 
-**An MCP server that shrinks logs, JSON, docs and web pages before your AI reads them — offline, deterministic, in ~3ms, no API key. 66% fewer tokens across a mixed dev corpus; 90%+ on repetitive logs.**
+**An MCP server that shrinks logs, JSON, docs and web pages before your AI reads them — offline, deterministic, in ~3ms, no API key. 77% fewer tokens on [real logs from 16 public systems](#public-benchmarks), with every type of message still visible.**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
@@ -19,6 +19,8 @@
 [![CI](https://github.com/KathanModh259/latent-gate/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/KathanModh259/latent-gate/actions/workflows/ci.yml)
 [![Downloads](https://img.shields.io/pypi/dm/latent-gate?logo=pypi)](https://pypi.org/project/latent-gate/)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/kathanmodh259/latent-gate)
+[![KathanModh259/latent-gate MCP server](https://glama.ai/mcp/servers/KathanModh259/latent-gate/badges/score.svg)](https://glama.ai/mcp/servers/KathanModh259/latent-gate)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kathanmodh259-latent-gate-26041edf/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kathanmodh259-latent-gate-26041edf)
 
 [**Use in Claude**](#use-it-in-claude) | [**Quick Start**](#quick-start) | [**Python API**](#python-api) | [**REST API**](#rest-api) | [**Monitoring**](#monitoring) | [**Load Testing**](#load-testing) | [**Deployment**](#vercel-deployment) | [**AI Tools**](#ai-coding-tool-integration-mcp) | [**Benchmarks**](#cost-benchmarks) | [**Contributing**](#contributing)
 
@@ -37,14 +39,14 @@ A 400-line error log, read through LatentGate (`balanced`, measured with `tiktok
 
 ```text
 BEFORE  13,641 tokens
-2026-10-08 09:00:00 ERROR order 10000 failed: payment gateway timeout after 2982ms (retry 1/3)
+2026-10-08 09:00:00 ERROR order 10000 failed: payment gateway timeout after 3019ms (retry 1/3)
 ... 398 more lines in the same shape ...
 
 AFTER   145 tokens  (98.9% saved)
 2026-10-08 09:00:00 INFO app started, 3 workers
-2026-10-08 09:00:00 ERROR order 10000 failed: payment gateway timeout after 2982ms (retry 1/3)
-[… 398 similar lines: order 10001…10398, 2900…3100 ms …]
-2026-10-08 09:06:39 ERROR order 10399 failed: payment gateway timeout after 3030ms (retry 1/3)
+2026-10-08 09:00:00 ERROR order 10000 failed: payment gateway timeout after 3019ms (retry 1/3)
+[… 398 similar lines: order 10001…10398, after 2900…3099, retry 1×132/2×133/3×133 …]
+2026-10-08 09:06:39 ERROR order 10399 failed: payment gateway timeout after 2911ms (retry 1/3)
 2026-10-08 09:07:00 FATAL circuit breaker open for payments-api
 ```
 
@@ -54,11 +56,20 @@ Install it into Claude Code in one line, then ask *"read `app.log` and tell me w
 claude mcp add --scope user latent-gate -- uvx --from "latent-gate[mcp,tokens]" latent-gate-mcp
 ```
 
+Or add it to your editor in one click (needs [uv](https://docs.astral.sh/uv/)):
+
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=latent-gate&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJsYXRlbnQtZ2F0ZVttY3AsdG9rZW5zXSIsImxhdGVudC1nYXRlLW1jcCJdfQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_LatentGate-0098FF)](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522latent-gate%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522latent-gate%255Bmcp%252Ctokens%255D%2522%252C%2522latent-gate-mcp%2522%255D%257D)
+
 **What you can rely on:** the same input always gives the same output (so provider prompt caching keeps
 working); output is never larger than input; code blocks, URLs and quoted strings come back
-byte-for-byte; `level="lossless"` changes nothing but whitespace, JSON formatting and exact duplicates.
-**What you trade at the default level:** runs of near-identical lines are folded to first, last and value
-ranges, so individual IDs inside a folded run are not kept. The full corpus, including where it loses
+byte-for-byte; `level="lossless"` changes nothing but trailing/blank-line whitespace, JSON formatting and
+exact duplicates; source and config files read with `read_file_optimized` come back unchanged unless you
+ask for `aggressive` or a token budget. Lines with different words, quoted errors or URLs are never folded
+together, and the first line showing a rare value (one `status=500` among 200s) is kept.
+**What you trade at the default level:** log lines that differ only in numbers are folded to a few examples, counts
+and value ranges, even when other messages sit between them. Individual IDs and the exact order of folded lines are not kept;
+name an ID in `question` to keep its lines, or use `lossless` to keep everything. The full corpus, including where it loses
 facts, is in [Cost Benchmarks](#cost-benchmarks) and reproducible with `latent-gate --optimizer-benchmark`.
 
 Works in Claude Code, Claude Desktop, Cursor, Cline, Continue and Zed, free and offline.
@@ -85,7 +96,7 @@ LatentGate:   Image -> Local Ollama (FREE) -> Cloud LLM (200 tokens) -> Answer
 | Feature | Description |
 |---------|-------------|
 | **Local-First** | Vision and text compression runs on Ollama (free, no API key needed) |
-| **Token Optimizer** | Deterministic, fact-preserving compression: 66% fewer tokens on a realistic dev corpus in ~1ms ([benchmark](#cost-benchmarks)) |
+| **Token Optimizer** | Deterministic, fact-preserving compression: 66% fewer tokens on built-in samples ([benchmark](#cost-benchmarks)), 77% on real logs ([public datasets](#public-benchmarks)) |
 | **MCP Server** | Works with Claude Desktop, Cursor, Cline, Continue, Zed |
 | **Selective Decoding** | For video, only call API when scene changes (~2.85x fewer calls) with cosine similarity |
 | **Text Compression** | Long prompts, conversations, RAG docs compressed locally |
@@ -108,7 +119,7 @@ LatentGate:   Image -> Local Ollama (FREE) -> Cloud LLM (200 tokens) -> Answer
 
 LatentGate plugs into Claude as an MCP server. Its optimizer tools work **offline, with no
 Ollama and no API key** — Claude reads big logs, JSON dumps and docs through it and spends a
-fraction of the context. A 400-line error log goes from 14,400 to ~100 tokens.
+fraction of the context. A 400-line error log goes from 13,641 to 145 tokens.
 
 Requires [uv](https://docs.astral.sh/uv/) (`uvx` fetches LatentGate from PyPI on first run).
 The first run downloads dependencies, which can exceed Claude's 30-second MCP startup limit
@@ -669,18 +680,18 @@ Reproduce with `latent-gate --optimizer-benchmark` (no Ollama or API key needed)
 | 60 repeated log lines + trace | 2,235 | 0% | **−92%** (ranges kept) | −92% |
 | Prompt pasted 3× | 121 | −61%, facts 100% | −61%, facts 100% | −61%, facts 100% |
 | Verbose spec with 6 requirements | 127 | 0% | −20%, facts 100% | −51%, facts 90% |
-| Code review request | 57 | −5% | −16%, facts 100% | −28%, facts 100% |
+| Code review request | 57 | 0% | −11%, facts 100% | −23%, facts 100% |
 | 5 RAG chunks + question | 190 | 0% | −58% (2 relevant docs kept) | −58% |
 | **Total** | **4,137** | **−13%, facts 100%** | **−66%** | **−67%** |
 
-Logs lose individual ids/timestamps when folded (the fold keeps first, last and value ranges),
+Logs lose individual ids/timestamps when folded (the fold keeps first, last, rare values, counts and ranges),
 and RAG drops facts from documents irrelevant to the question — both by design.
 
 How it works (safest stage first; see `latent_gate/optimizer.py`):
 
 1. **Protect** code blocks, inline code, URLs and quoted strings — restored byte-for-byte
-2. **Lossless**: whitespace/Unicode cleanup, JSON minification (values untouched), duplicate folding
-3. **Log folding**: runs of log lines differing only in numbers/ids → first, last, and ranges
+2. **Lossless**: trailing/blank-line whitespace and Unicode cleanup, JSON minification (values untouched), duplicate folding
+3. **Log folding**: log lines differing only in numbers/ids, adjacent or not (per 500-line window) → first, last, rare values, counts and ranges
 4. **Filler**: pure pleasantries ("Hi!", "Thanks in advance!") and hedging phrases removed
 5. **Selection** (only over a budget, or `aggressive`): BM25 question-relevance + requirement cues,
    original order preserved, the user's actual ask is never dropped
@@ -695,6 +706,40 @@ from latent_gate import optimize
 r = optimize(long_prompt, question="What failed?", level="balanced", max_tokens=2000)
 print(r.optimized_tokens, r.savings_pct, r.stages)
 ```
+
+### Public benchmarks
+
+Third-party datasets. Reproduce with `scripts/public_benchmark.py`.
+
+**Question answering.** `qwen2:7b` (local, temperature 0) answers from the full text, or from about a
+third of it. Baselines get the same token budget. The score is standard SQuAD F1.
+
+| Context given to the model | HotpotQA (200 questions) | MeetingBank-QA (78 questions) |
+|---|:---:|:---:|
+| Full text | 65.2 | 78.8 |
+| **LatentGate, about 1/3 of the tokens** | **55.5** | **70.7** |
+| Start of the text, same size | 38.7 | 52.8 |
+| Random sentences, same size | 43.0 | 38.4 |
+| No text | 24.6 | 6.0 |
+
+Cutting to a third does cost accuracy: 9.7 points on HotpotQA (95% CI 3.8 to 15.6) and 8.1 on
+MeetingBank (3.0 to 14.6). It happens only with `aggressive` or a token budget, with the question passed in.
+MeetingBank contexts too long for the model's 8K window were skipped (12 of 90 questions).
+
+**Real logs.** [Loghub](https://github.com/logpai/loghub): 16 systems, 2,000 lines each, 1.7M tokens, at
+the default level.
+
+Folding was tuned on 8 of the systems, and the other 8 were held out to check it.
+
+| | 8 held-out systems | All 16 |
+|---|:---:|:---:|
+| Tokens saved | **82.4%** | **77.2%** |
+| Range across systems | 54.9% to 97.3% | 30.9% to 97.3% |
+| Labelled event types still visible | 100% | 100% |
+| Distinct long numbers (3+ digits) kept word for word | 27% | 31% |
+
+The last row is the cost: most individual IDs become a range or a count. Lines containing an ID named in the
+`question` are kept (if it appears in at most 20 lines). Logs whose wording varies a lot save the least (macOS, 30.9%).
 
 ### Video
 
@@ -803,14 +848,14 @@ latent-gate/
 ├── .github/workflows/        # CI + publish workflows
 ├── Dockerfile
 ├── docker-compose.yml
-├── pyproject.toml
-└── requirements.txt
+└── pyproject.toml
 ```
 
 ---
 
 ## Community
 
+- [**LatentGate on Glama**](https://glama.ai/mcp/servers/KathanModh259/latent-gate) — Browse the tools, check the quality score, and test the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing
 - [**GitHub Discussions**](https://github.com/KathanModh259/latent-gate/discussions) — Feature requests, Q&A, showcases
 
 ---
@@ -857,7 +902,7 @@ pytest tests/ -v
   title   = {LatentGate: Local-First Semantic Compression Pipeline},
   year    = {2026},
   url     = {https://github.com/KathanModh259/latent-gate},
-  version = {1.3.0}
+  version = {1.4.2}
 }
 ```
 

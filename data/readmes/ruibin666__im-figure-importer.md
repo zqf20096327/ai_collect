@@ -8,17 +8,23 @@
 [![MCP](https://img.shields.io/badge/Built--in%20MCP-37%20Tools-2ea44f)](#内置-mcp-与-ai-agent-接入)
 [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-lightgrey)](LICENSE)
 
+![IM Figure Importer v1.16.0 在 Blender 中实时调整角色腰宽，服装同步跟随](docs/media/hero-banner-zh.png)
+
 面向 **Blender 5.3+** 的原生扩展：直接从本地原始 IM ZIP 导入 **Genesis 8 / 8.1（男女）** 与 **Genesis 9** 角色，支持实时 Morph 塑形、DUF 预设与头身独立混合、**1–4 级实时 HD 与 GPU 预览**，以及**一键接入的内置 MCP 服务**，让 AI Agent 可直接参与测量、塑形、评估与版本回退。
 
 **[⬇ 下载安装包 1.16.0（im_figure_importer.zip）](https://github.com/ruibin666/im-figure-importer/releases/download/v1.16.0/im_figure_importer.zip)** · [版本说明](https://github.com/ruibin666/im-figure-importer/releases/tag/v1.16.0) · [SHA-256 校验](https://github.com/ruibin666/im-figure-importer/releases/download/v1.16.0/SHA256SUMS) · [操作指南](docs/guide.md) · [从源码构建](docs/build.md)
 
-[![全装实时塑形，拖动腰宽滑块时上衣和裤腰跟随变化](docs/preview.zh-CN.jpg)](https://github.com/ruibin666/im-figure-importer/releases/download/v1.4.0/quick-tour.zh-CN.mp4)
+<p align="center">
+  <a href="https://github.com/ruibin666/im-figure-importer/releases/download/v1.4.0/quick-tour.zh-CN.mp4"><img src="docs/media/quick-tour-zh.gif" width="800" alt="功能速览，演示实时塑形、全装跟随、DUF 混合、MCP 与原包导入"></a>
+</p>
 
 > 点击封面查看 [16.7 秒功能速览](https://github.com/ruibin666/im-figure-importer/releases/download/v1.4.0/quick-tour.zh-CN.mp4) 或 [完整操作演示](https://github.com/ruibin666/im-figure-importer/releases/download/v1.4.0/full-demo.zh-CN.mp4)（核心塑形、预设与混合工作流演示）。
 
 ---
 
 ## 核心特性
+
+![原始 IM ZIP 直读、全装实时跟随、DUF 头身独立混合与四级 HD 预览](docs/media/features-bento-zh.png)
 
 - **多代际原包直读**：直接读取自己有权使用的原始 IM ZIP（支持 G8F / G8.1F / G8M / G8.1M / G9），自动去重入库并建立通道索引，无需外部导出中转。
 - **实时参数塑形与全装跟随**：在 3D 视口侧栏实时拖动 Morph 滑块，支持 ERC 联动、搜索/部位/状态筛选、收藏与单项回退；支持服装、毛发与饰品的「全装实时」跟随，以及 G9 表情、关节修正（JCM）与服装防穿插。
@@ -70,11 +76,17 @@
 
 ## 内置 MCP 与 AI Agent 接入
 
+![四种客户端通过本机 MCP 桥接，在 Blender 中循环测量、塑形、审阅与回退](docs/media/mcp-workflow-zh.png)
+
 无需安装 MCP SDK，也无需手动配置端口或外部 Python 环境：
 
 1. 打开 **偏好设置 → 插件 → IM Figure Importer**。
 2. 选择 **Codex**、**Claude Desktop**、**Claude Code** 或 **Cursor**，点击 **接入**，并可点 **测试** 验证本机通信。
 3. 重启客户端，让 Agent 调用 `im_status` 确认连接。图形界面启动时插件自动开启本机回环桥接（后台模式不监听），内置服务直接使用 Blender 自带 Python 并自动发现端口。
+
+<p align="center">
+  <a href="https://github.com/ruibin666/im-figure-importer/releases/download/v1.4.0/mcp.zh-CN.mp4"><img src="docs/media/mcp-demo-zh.gif" width="800" alt="MCP 演示，Agent 调整腰宽与肩膀大小并核对结果"></a>
+</p>
 
 | 工具类别 | 代表工具与能力 |
 | --- | --- |

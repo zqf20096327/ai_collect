@@ -69,14 +69,16 @@ vim.keymap.set({ "n", "x" }, "go",  function() return require("opencode").operat
 </details>
 
 > [!TIP]
-> Start Neovim and `opencode` in the same project. Run `:checkhealth opencode` if they do not connect within 10 seconds.
+> Run `:checkhealth opencode` for troubleshooting.
 
 ## ✨ Features
 
-Try the core loop:
+First, start Neovim and `opencode` in the same project; they automatically connect within ten seconds.
+
+Then, try the core loop:
 
 1. Mention a line with `goo`, or a motion with `go{motion}`.
-2. Prompt OpenCode to edit in its TUI.
+2. Prompt OpenCode in its TUI.
 3. Review the turn: unmodified buffers reload, and `]q` jumps between hunks in quickfix.
 
 ### Mention
@@ -138,7 +140,7 @@ Unmodified buffers reload when OpenCode edits their files. This depends on `vim.
 
 ### Quickfix
 
-After a turn with reviewable edits, `opencode.nvim` creates a new `OpenCode (turn HH:MM:SS)` quickfix list with one entry per edited hunk. Navigate hunks with <kbd>]</kbd><kbd>q</kbd>/<kbd>[</kbd><kbd>q</kbd> or `:copen`, and inspect changes with your preferred diff plugin. Browse older turns with `:colder`, `:cnewer`, and `:chistory`.
+After a turn with reviewable edits, `opencode.nvim` creates a new `OpenCode (turn HH:MM:SS)` quickfix list with one entry per edited hunk. Navigate hunks with <kbd>]</kbd><kbd>q</kbd>/<kbd>[</kbd><kbd>q</kbd> and `:copen`, and browse older turns with `:colder`, `:cnewer`, and `:chistory`. The lists are standard quickfix, so tools like [quicker.nvim](https://github.com/stevearc/quicker.nvim) work with them. Inspect changes with your preferred diff plugin, such as [mini.diff](https://github.com/echasnovski/mini.diff).
 
 Disable the lists with `vim.g.opencode_opts.quickfix.enabled = false`. Control the quickfix window with `vim.g.opencode_opts.quickfix.open`: `"first"` (default) opens it on the first turn, `"always"` opens it every turn, and `"never"` leaves it closed.
 

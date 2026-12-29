@@ -25,12 +25,13 @@ report.
 
 ## News
 
+- **2026-12-28** · [FFDist](AI4Science/ffdist/): next-generation upgrade of [hyqec](AI4Science/hyqec/) unifying static stabilizer codes, multi-round noisy quantum circuits, and classical LDPC codes with Lean 4 formally verified checkers (217 `leanchecker`-verified modules). Certifies 181 stabilizer codes up to `[[485,97,25]]` and `[[568,143,22]]`, raises 12-round gross-code memory distance from 10 to optimal 11, certifies two-gross distance 16, and exposes overlooked weight-8 faults in distributed CNOT and teleportation protocols.
 - **2026-12-26** · [HyDeNovo-1.0](AI4Science/hydenovo/) jointly generates protein sequences and all-atom structures. [Technical report](AI4Science/hydenovo/HyDeNovo_Technical_Report.pdf)
 - **2026-12-01** · [Results of benchmark HYM140](AI4Science/Results%20of%20benchmark%20HYM140/) brings together 52 Hy4 solutions and 13 additional solutions and research assets by HyProver. The [Hy4 trajectory release](https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories) includes all 416 runs.
 - **2026-12-01** · [HyFF V1.5](AI4Science/hyff/): Flash and Pro force fields for molecules and inorganic materials. Mol-Pro-V1.5 reaches a force MAE of 4.57 meV/Å at 15.5× the speed of DPA4-Pro. On [Matbench Discovery](https://arxiv.org/abs/2308.14920), Mat-Pro-V1.5 matches the top published model (CPS 0.938, self-evaluated) at 76× its MD speed.
 - **2026-11-26** · [HyProver](AI4Science/hyprover/): an agent workflow for pure mathematics.
 - **2026-11-20** · [HyEEG](AI4Science/hyeeg/): montage-agnostic EEG foundation models. Its three scales take the top three places on six frozen-probe benchmarks.
-- **2026-11-04** · [HyPDE](AI4Science/hypde/): a 323M-parameter 2D PDE foundation model. Zero-shot, it has lower one-step error than Walrus (1.29B) on 9 of 13 datasets.
+- **2026-11-04** - [HyPDE](AI4Science/hypde/): a 355.9M-parameter 2D PDE foundation model. Fine-tuned per dataset, its geometric mean VRMSE ratios (HyPDE/Walrus (1.29B)) are 0.83x, 0.58x and 0.46x for one-step, steps 1-20 and steps 21-60, respectively.
 - **2026-11-03** · [hyqec](AI4Science/hyqec/): proves the exact distances of 165 of the 184 non-CSS codes on the qldpc-challenge board.
 - **2026-11-02** · [Hyra 2.0](https://hy.tencent.ai/research/hyra2) released, together with [HyCell](AI4Science/hycell/), [HyFF](AI4Science/hyff/), [HyInv](AI4Science/hyinv/), [HyPLM-Flash](AI4Science/hyplm_flash/) and new results on the conjectures of [Petty](AI4Science/petty_dimension_five/) and [Yau](AI4Science/yau_circle_action_conjecture/).
 
@@ -71,7 +72,7 @@ report.
 | [**HyPLM-Flash**](AI4Science/hyplm_flash/) | Protein language model | 650M | ProteinGym zero-shot ρ = 0.409, tied with ESM-2 650M. Embeds about 130k residues/s on one H20. |
 | [**HyInv**](AI4Science/hyinv/) | Protein inverse folding | 1.96M | ProteinMPNN-style design, fine-tuned with structure-reward reinforcement learning. Runs on CPU and GPU. |
 | [**HyCell**](AI4Science/hycell/) | Single-cell embeddings | 16.1M | Scores 0.735 on 7 held-out atlases, level with Stack (0.736, 218M). |
-| [**HyPDE**](AI4Science/hypde/) | 2D PDE foundation model | 323M | Lower one-step error than Walrus (1.29B) on 9 of 13 datasets, zero-shot. |
+| [**HyPDE**](AI4Science/hypde/) | 2D PDE foundation model | 355.9M | Fine-tuned per dataset, its geometric mean VRMSE ratios (HyPDE/Walrus (1.29B)) are 0.83x, 0.58x and 0.46x for one-step, steps 1-20 and steps 21-60, respectively. |
 | [**HyEEG**](AI4Science/hyeeg/) | EEG foundation models | 3.25M – 25.2M | Top three places across 6 benchmarks (17 cross-subject tasks). |
 | [**HyDeNovo-1.0**](AI4Science/hydenovo/) | Biomolecular design | 471M (+28.5M SiteHead) | At least one design met the computational criteria in [167 of 168 target conditions](AI4Science/hydenovo/BENCHMARKS.md). |
 
@@ -104,6 +105,7 @@ entries may start from Hyra's published solutions.
 
 | Tool | What it does | Highlight |
 |---|---|---|
+| [**FFDist**](AI4Science/ffdist/) | Unified exact distance framework and Lean 4-verified checker suite for quantum codes, noisy multi-round circuits, and classical LDPC codes (successor to `hyqec`) | Certifies **181** stabilizer codes up to `[[485,97,25]]` (1.614 PB streamed) and `[[568,143,22]]`; raises 12-round gross-code memory distance to optimal **11**; certifies two-gross memory distance **16**; tightens distributed BB CNOT & teleportation to exact **8**. Seven compiled checkers backed by **217** `leanchecker`-verified modules. |
 | [**hyqec**](AI4Science/hyqec/) | Prover plus an independent checker for exact distances of quantum stabilizer codes | Exact distance for **165 / 184** non-CSS codes on the qldpc-challenge board, against 0 before. Includes `[[452,115,18]]`, certified over 124.6 billion search nodes. |
 | [**HyProver**](AI4Science/hyprover/) | Multi-agent workflow for pure mathematics | Explores proof routes and proposes intermediate conjectures. Proofs are checked by independent review before they enter a shared notebook, which tracks their dependencies. |
 
@@ -111,8 +113,8 @@ entries may start from Hyra's published solutions.
 
 Creative and game-playing demos with no leaderboard comparison:
 an [AlphaZero-style Reversi bot](AI4Fun/reversi/) for Botzone,
-a five-part [arrangement of 望春風](AI4Fun/music/), and procedural Blender models of the
-[QQ penguin](AI4Fun/3d_penguin/) and the [Hunyuan logo](AI4Fun/3d_hunyuan/).
+a five-part [arrangement of 望春風](AI4Fun/music/), and two procedural Blender models,
+the [QQ penguin](AI4Fun/3d_penguin/) and a [Hunyuan-inspired orb](AI4Fun/3d_hunyuan/).
 
 ## Repository layout
 
@@ -120,7 +122,7 @@ a five-part [arrangement of 望春風](AI4Fun/music/), and procedural Blender mo
 Hyra-results/
 ├── AI4Science/          # mathematics, scientific records, models and tools
 │   ├── hyff/ hyplm_flash/ hyinv/ hycell/ hypde/ hyeeg/ hydenovo/   # open models (pip-installable)
-│   ├── hyqec/ hyprover/                                  # research tools
+│   ├── ffdist/ hyqec/ hyprover/                          # research tools
 │   └── <task>/          # one folder per mathematical result or benchmark record
 ├── AI4AI/               # AI-for-AI: training speedruns and GPU kernels
 ├── AI4Fun/              # creative and game-playing demos

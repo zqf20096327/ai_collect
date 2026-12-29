@@ -25,7 +25,7 @@
 
 ---
 
-Un modelo de IA puede escribir código que parece correcto y no funciona, y decir con toda seguridad que terminó. Colmena no se fía de esa declaración: antes de cerrar una tarea comprueba que pasen las pruebas, el lint y los tipos de tu proyecto, revisa la seguridad de cada cambio y deja un informe de lo que verificó. Está hecha para los modelos de DeepSeek, así que usa el modelo rápido y barato para el trabajo de todos los días y el más fuerte solo donde un error cuesta caro.
+Un modelo puede escribir código que parece correcto y no funciona, y asegurar que terminó. Colmena no se queda con esa palabra: antes de cerrar una tarea comprueba que pasen las pruebas, el lint y los tipos de tu proyecto, revisa la seguridad de cada cambio y deja un informe de lo que verificó. Está hecha para los modelos de DeepSeek, así que usa el modelo rápido y barato para el trabajo de todos los días y el más fuerte solo donde un error cuesta caro.
 
 <p align="center">
   <img src="docs/images/terminal.png" width="760" alt="Colmena en la terminal con sus colores miel: pantalla de bienvenida con el modelo deepseek-flash y el menú de comandos en español"/>
@@ -80,19 +80,23 @@ Para compilar desde el código, ver [Desarrollo](#desarrollo).
 
 **Comprueba en vez de inventar.** Antes de usar una librería, el agente puede consultar lo que tu proyecto tiene instalado: la versión exacta, qué funciones existen y cómo se usan, en JavaScript, TypeScript y Python. Si pregunta por una función que no existe, Colmena se lo dice y le sugiere las parecidas. Y cada vez que edita un archivo de TypeScript, recibe en el mismo paso los errores de tipos que esa edición introdujo, para corregirlos antes de seguir. Desde la 0.9.4.
 
-**Comandos aislados.** En Linux, cada comando del agente corre dentro de un espacio aislado: no ve tus claves ni tus tokens, solo escribe en el proyecto y no tiene internet salvo que lo pida. Si algo engaña al agente para que lea una clave y la mande afuera, no tiene cómo. Salir del aislamiento siempre te pregunta. Desde la 0.9.4.
+**Comandos aislados.** En Linux y macOS, cada comando del agente corre dentro de un espacio aislado: no ve los archivos de claves de tu carpeta personal ni las variables de entorno que parecen secretos, solo escribe en el proyecto y no tiene internet salvo que lo pida. Lo que está dentro del propio proyecto, como un archivo `.env`, sí queda a la vista, y la detección de variables secretas se guía por sus nombres y valores, así que no es infalible. Salir del aislamiento siempre te pregunta. Desde la 0.9.4 en Linux y la 0.9.6 en macOS; en Windows, dentro de WSL.
 
-**Un proyecto ajeno no ejecuta nada sin tu permiso.** Un repositorio que clonas puede traer su propia configuración, pero los servidores, scripts y variables que arrancarían programas esperan a que confíes en él, y Colmena nunca carga ni ejecuta por su cuenta código de la carpeta abierta.
+**Un proyecto ajeno no ejecuta nada sin tu permiso.** Un repositorio que clonas puede traer su propia configuración, pero los servidores, scripts, hooks y variables que arrancarían programas esperan a que confíes en él, igual que lo que aflojaría una protección o elegiría un modelo caro. Colmena nunca carga ni ejecuta por su cuenta código de la carpeta abierta. La 0.9.6 cerró además todos los hallazgos de una auditoría de seguridad externa y de tres revisiones adversariales propias.
 
-**Un segundo par de ojos con un modelo más fuerte.** Los cambios grandes los revisa otro agente que no vio la conversación, con `deepseek-v4-pro`. El mismo modelo planea las tareas grandes cuando el agente lo pide y busca la causa de una prueba que sigue fallando. Esos subagentes son de solo lectura, y Colmena deshace lo que intenten cambiar. Desde la 0.9.4 también trabajan en segundo plano, como en Claude Code: el agente sigue avanzando mientras ellos revisan o exploran, y recibe sus respuestas antes de terminar.
+**Otro agente revisa, con un modelo más fuerte.** Los cambios grandes los revisa otro agente que no vio la conversación, con `deepseek-v4-pro`. El mismo modelo planea las tareas grandes cuando el agente lo pide y busca la causa de una prueba que sigue fallando. Esos subagentes son de solo lectura, y Colmena deshace lo que intenten cambiar. Desde la 0.9.4 también trabajan en segundo plano, como en Claude Code: el agente sigue avanzando mientras ellos revisan o exploran, y recibe sus respuestas antes de terminar.
 
-**Evidencia, no promesas.** Cada tarea deja un informe en Markdown y JSON con lo que se comprobó, lo que encontraron las revisiones y un veredicto, ordenado según la norma ISO/IEC 25010:2023. Es evidencia automática, no una certificación.
+**Hooks y subagentes a tu medida.** Los hooks corren comandos tuyos en momentos fijos, por ejemplo formatear cada archivo que el agente edita o frenar un comando peligroso antes de que corra. Los subagentes personalizados son revisores o exploradores con tus propias instrucciones y su modelo, en `.colmena/agents/`. Los dos usan el formato de Claude Code. Desde la 0.9.6.
+
+**Corrige los fallos conocidos de DeepSeek.** Frena los bucles en que a veces cae en sesiones largas, rescata las llamadas a herramientas que escribe como texto y no reenvía las mal formadas, que romperían la conversación. Desde la 0.9.7.
+
+**Un informe de cada tarea.** Cada tarea deja un informe en Markdown y JSON con lo que se comprobó, lo que encontraron las revisiones y un veredicto, ordenado según la norma ISO/IEC 25010:2023. Sirve como evidencia, pero no es una certificación.
 
 **DeepSeek u otros modelos.** Está pensada para DeepSeek, pero con OpenRouter también trabaja con Claude, GPT, Gemini y muchos más, y cada subagente puede usar uno distinto. Conectarse es un botón: se abre el navegador, inicias sesión y la clave llega sola, sin copiarla. Desde la 0.9.5.
 
-**Gasta menos.** Recorta las salidas largas, deja de reenviar las viejas sin romper la caché de DeepSeek y compacta la conversación a tiempo. `/consumo` y `/contexto` muestran los tokens, la caché y el costo de la sesión.
+**Gasta menos.** Recorta las salidas largas, deja de reenviar las viejas sin romper la caché de DeepSeek y compacta la conversación a tiempo. `/consumo` y `/contexto` muestran los tokens, la caché y el costo de la sesión. Las herramientas de los conectores van en una biblioteca que el modelo consulta con `ToolSearch`, como en Codex: la lista de herramientas no cambia en toda la conversación, y así DeepSeek no vuelve a cobrarla entera cuando un conector se conecta (en una conversación larga, ese pedido costaba unas 30 veces más). Desde la 0.9.7.
 
-**En español, de principio a fin.** La interfaz, la ayuda, los mensajes y la documentación están en español, con inglés disponible (`COLMENA_LANGUAGE=en`).
+**En español.** La interfaz, la ayuda, los mensajes y la documentación están en español, con inglés disponible (`COLMENA_LANGUAGE=en`).
 
 **Privada.** No envía reportes de uso. Tu código solo sale de tu equipo en las peticiones al modelo que configuras.
 
@@ -143,6 +147,8 @@ Escribe `/` dentro de Colmena para ver todos.
 | Skills | [Flujos de trabajo reutilizables](docs/agent-skills.md) |
 | Instrucciones del proyecto | [AGENTS.md](docs/agents-md.md) |
 | Avisos | [Notificaciones al terminar](docs/notify.md) |
+| Hooks | [Comandos que corren solos en cada paso](docs/hooks.md) |
+| Subagentes personalizados | [Revisores y exploradores con tus instrucciones](docs/calidad.md#subagentes-personalizados) |
 | Arquitectura | [Cómo está hecha](docs/architecture.md) |
 | Hoja de ruta | [Lo que viene](docs/hoja-de-ruta.md) |
 
@@ -165,7 +171,7 @@ npm run build:vscode   # empaqueta la extensión de VS Code
 
 El código está en tres paquetes: `packages/core` (el agente), `packages/cli` (la terminal) y `packages/vscode-ide-companion` (la extensión). Las pruebas corren en inglés (`COLMENA_LANGUAGE=en`). Cómo se publica una versión está en [docs/publicar.md](docs/publicar.md).
 
-Los reportes de errores y las propuestas son bienvenidos en [Issues](https://github.com/digita1web/Colmena/issues).
+Si encuentras un error o tienes una idea, abre un [issue](https://github.com/digita1web/Colmena/issues).
 
 ## Licencia
 

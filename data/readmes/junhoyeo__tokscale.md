@@ -68,7 +68,7 @@
 | <img width="48px" src=".github/assets/client-sakana.png" alt="Sakana Fugu" /> | [Sakana Fugu](https://sakana.ai/fugu/) | via Codex — rollouts in `~/.codex/sessions/` and `~/.codex/archived_sessions/` (`model_provider: sakana`) |
 | <img width="48px" src=".github/assets/client-copilot.jpg" alt="Copilot" /> | [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-the-github-copilot-coding-agent-in-cli) | `~/.copilot/session-store.db` (CLI usage events; no OTEL required), `~/.copilot/otel/*.jsonl` (+ `COPILOT_OTEL_FILE_EXPORTER_PATH`), `~/.copilot/data.db` |
 | <img width="48px" src=".github/assets/client-hermes.png" alt="Hermes Agent" /> | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `$HERMES_HOME/state.db` and `$HERMES_HOME/profiles/*/state.db` (fallback: `~/.hermes/...`) |
-| <img width="48px" src=".github/assets/client-gemini.png" alt="Gemini" /> | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `$GEMINI_CLI_HOME/tmp/*/chats/*.json` (fallback: `~/.gemini/tmp/*/chats/*.json`) |
+| <img width="48px" src=".github/assets/client-gemini.png" alt="Gemini" /> | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `~/.gemini/tmp/*/chats/*.{json,jsonl}` or `$GEMINI_CLI_HOME/.gemini/tmp/*/chats/*.{json,jsonl}` |
 | <img width="48px" src=".github/assets/client-cursor.jpg" alt="Cursor" /> | [Cursor IDE](https://cursor.com/) | Cursor API usage cached at `~/.config/tokscale/cursor-cache/usage*.json` (legacy `usage*.csv` caches are still read; desktop auto-login or cookie paste; not `~/.cursor`) |
 | <img width="48px" src=".github/assets/client-amp.png" alt="Amp" /> | [Amp (AmpCode)](https://ampcode.com/) | `~/.config/tokscale/amp-cache/threads/` (`tokscale amp sync`) |
 | <img width="48px" src=".github/assets/client-codebuff.png" alt="Codebuff" /> | [Codebuff](https://codebuff.com/) | `~/.config/manicode/` (+ `manicode-dev`, `manicode-staging`; override via `CODEBUFF_DATA_DIR`) |
@@ -113,7 +113,7 @@
 | <img width="48px" src=".github/assets/client-devin.jpg" alt="Devin CLI" /> | [Devin CLI](https://devin.ai/) | `~/.local/share/devin/cli/sessions/*/log.jsonl` (+ `meta.json`) and legacy `sessions.db` (SQLite); Windows: `%APPDATA%\devin\cli\` |
 | <img width="48px" src=".github/assets/client-devin.jpg" alt="Devin Desktop" /> | [Devin Desktop](https://devin.ai/) | ACP stores (`User/acp-messages/*.db` SQLite and legacy `User/acp-events/*.ndjson`): macOS `~/Library/Application Support/{Devin,devin}/User/`; Linux `~/.config/{Devin,devin}/User/`; Windows `%APPDATA%\{Devin,devin}\User\` |
 | <img width="48px" src="https://github.com/augmentcode.png" alt="Augment Code" /> | [Augment Code](https://www.augmentcode.com/) (Auggie CLI) | `~/.augment/sessions/*.json` |
-| <img width="48px" src=".github/assets/client-synthetic.png" alt="Synthetic" /> | [Synthetic](https://synthetic.new/) | Re-attributed from other sources via `hf:` model prefix or `synthetic` provider (+ [Octofriend](https://github.com/synthetic-lab/octofriend): `~/.local/share/octofriend/sqlite.db`) |
+| <img width="48px" src=".github/assets/client-synthetic.png" alt="Synthetic" /> | [Synthetic](https://synthetic.new/) | Gateway traffic keeps the original client. [Octofriend](https://github.com/synthetic-lab/octofriend) has a separate SQLite database. |
 | <img width="48px" src="https://github.com/deepseek-ai.png" alt="DeepSeek Harness" /> | [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) | `~/.dsh/sessions/**/session.jsonl.zstd` (or `session.jsonl` when written uncompressed, plus versioned `session.v<N>.jsonl[.zstd]` spellings; override via `DSH_HOME`) |
 | <img width="48px" src="https://github.com/MiniMax-AI.png" alt="MiniMax Code" /> | [MiniMax Code](https://github.com/MiniMax-AI) | `~/.config/tokscale/headless/mcode/*.jsonl` (headless capture of `mcode exec --output-format stream-json`; override via `TOKSCALE_HEADLESS_DIR`), [optional shared runtime history](#minimax-code-runtime-history) |
 | <img width="48px" src=".github/assets/client-fx.png" alt="Fx" /> | [fx](https://github.com/vercel-labs/fx) | `~/.fx/sessions/v2/<sessionId>/log.jsonl` or legacy `~/.fx/sessions/<sessionId>/usage-v2.json` (per-session aggregates) |
@@ -128,7 +128,6 @@
 | <img width="48px" src=".github/assets/client-droid.png" alt="Factory Cloud" /> | [Factory Cloud](https://factory.ai) | `~/.config/tokscale/factory-cloud-cache/usage.json` (`tokscale factory-cloud sync`; BYOK analytics need an Enterprise Manager/Owner key, subscription consumption only a signed-in Droid CLI) |
 | <img width="48px" src="packages/frontend/public/assets/v2/agents/raven.png" alt="Raven" /> | [Raven](https://github.com/EverMind-AI/Raven) | `~/.raven/telemetry/usage-*.jsonl` (`$RAVEN_HOME/telemetry/` when set; usage from `openai_api` HTTP sub-agents is not counted until Raven marks delegated rows) |
 | <img width="48px" src=".github/assets/client-empryo.png" alt="Empryo" /> | [Empryo](https://empryo.com) | Unix: `~/.empryo/usage/usage-<YYYY-MM>.jsonl` (an absolute `$EMPRYO_HOME` replaces `~`). Windows: `%LOCALAPPDATA%\Empryo\usage\usage-<YYYY-MM>.jsonl` (fallback: `%USERPROFILE%\AppData\Local\Empryo\usage\`). |
-| <img width="48px" src=".github/assets/client-sable.png" alt="Sable" /> | [Sable](https://github.com/atrx07/Sable-AI) | `~/.sable/usage.jsonl` (override the root via `$SABLE_HOME`; same path on Windows) |
 
 Get real-time pricing calculations using [🚅 LiteLLM's pricing data](https://github.com/BerriAI/litellm), with support for tiered pricing models and cache token discounts.
 
@@ -149,7 +148,7 @@ In the age of AI-assisted development, **tokens are the new energy**. They power
   - [Quick Start](#quick-start)
   - [Prerequisites](#prerequisites)
   - [Development Setup](#development-setup)
-  - [Building the Native Module](#building-the-native-module)
+  - [Building the Release CLI](#building-the-release-cli)
 - [Usage](#usage)
   - [Basic Commands](#basic-commands)
   - [TUI Features](#tui-features)
@@ -157,6 +156,8 @@ In the age of AI-assisted development, **tokens are the new energy**. They power
   - [Date Filtering](#date-filtering)
   - [Pricing Lookup](#pricing-lookup)
   - [Social](#social)
+    - [Submitting usage with missing prices](#submitting-usage-with-missing-prices)
+  - [Import historical usage](#import-historical-usage)
   - [Autosubmit](#autosubmit)
   - [Cursor IDE Commands](#cursor-ide-commands)
   - [Antigravity Commands](#antigravity-commands)
@@ -201,7 +202,7 @@ In the age of AI-assisted development, **tokens are the new energy**. They power
   - GitHub-style contribution graph with configurable color themes
   - Real-time filtering and sorting
   - Zero flicker rendering
-- **Multi-platform support** - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, Factory Cloud, and Sable
+- **Multi-platform support** - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, and Factory Cloud
 - **Real-time pricing** - Fetches current pricing from LiteLLM with 1-hour disk cache; automatic OpenRouter fallback and Cursor model pricing for newly released models
 - **Detailed breakdowns** - Input, output, cache read/write, and reasoning token tracking
 - **Native Rust core** - All parsing and aggregation done in Rust for 10x faster processing
@@ -239,36 +240,24 @@ On Bun-only environments (including NixOS without Node.js on `PATH`), use `bunx 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) or [Bun](https://bun.sh/)
-- (Optional) Rust toolchain for building native module from source
+- Rust toolchain for building the CLI from source
 
 ### Development Setup
 
-For local development or building from source:
+With Rust installed, clone the repository and build the CLI:
 
 ```bash
-# Clone the repository
 git clone https://github.com/junhoyeo/tokscale.git
 cd tokscale
-
-# Install Bun (if not already installed)
-curl -fsSL https://bun.sh/install | bash
-
-# Install dependencies
-bun install
-
-# Run the CLI in development mode
-bun run cli
+cargo build --locked -p tokscale-cli
 ```
 
-> **Note**: `bun run cli` is for local development. When installed via `bunx tokscale`, the command runs directly. The Usage section below shows the installed binary commands.
+### Building the Release CLI
 
-### Building the Native Module
-
-The native Rust module is **required** for CLI operation. It provides ~10x faster processing through parallel file scanning and SIMD JSON parsing:
+From the repository root, build the optimized CLI binary at `target/release/tokscale`:
 
 ```bash
-# Build the native core (run from repository root)
-bun run build:core
+cargo build --release -p tokscale-cli
 ```
 
 > **Note**: Native binaries are pre-built and included when you install via `bunx tokscale@latest`. Building from source is only needed for local development.
@@ -480,7 +469,7 @@ tokscale --client synthetic
 tokscale --client opencode,claude --week --json
 ```
 
-Possible values: `opencode`, `claude`, `codex`, `copilot`, `gemini`, `cursor`, `amp`, `codebuff`, `droid`, `openclaw`, `hermes`, `pi`, `prime-agent`, `kimchi`, `kimi`, `qwen`, `roocode`, `kilocode`, `kilo`, `mux`, `crush`, `goose`, `antigravity`, `antigravity-cli`, `antigravity-extension`, `zed`, `kiro`, `trae`, `warp`, `cline`, `gjc`, `grok`, `jcode`, `micode`, `micode-desktop`, `commandcode`, `junie`, `zcode`, `opencodereview`, `codebuddy`, `augment`, `synthetic`, `cherrystudio`, `lmstudio`, `unsloth`, `hindsight`, `muse`, `aside`, `vibe`, `proma`, `bb`, `qoder`, `capy`, `devin-cloud`, `factory-cloud`, `raven`, `sable`.
+Possible values: `opencode`, `claude`, `codex`, `copilot`, `gemini`, `cursor`, `amp`, `codebuff`, `droid`, `openclaw`, `hermes`, `pi`, `prime-agent`, `kimchi`, `kimi`, `qwen`, `roocode`, `kilocode`, `kilo`, `mux`, `crush`, `goose`, `antigravity`, `antigravity-cli`, `antigravity-extension`, `zed`, `kiro`, `trae`, `warp`, `cline`, `gjc`, `grok`, `jcode`, `micode`, `micode-desktop`, `commandcode`, `junie`, `zcode`, `opencodereview`, `codebuddy`, `augment`, `synthetic`, `cherrystudio`, `lmstudio`, `unsloth`, `hindsight`, `muse`, `aside`, `vibe`, `proma`, `bb`, `qoder`, `capy`, `devin-cloud`, `factory-cloud`, `raven`.
 
 > **Breaking change (v4.0.0):** The per-client boolean flags (`--opencode`, `--claude`, `--codex`, etc.) have been removed and now error. Use the canonical `--client`/`-c` flag instead — e.g. `tokscale --client opencode,claude`.
 
@@ -634,20 +623,50 @@ tokscale logout
 
 <img alt="CLI Submit" src="./.github/assets/cli-submit.png" />
 
-#### Unpriced usage is excluded from submission
+#### Submitting usage with missing prices
 
-Before anything is submitted, every message must resolve to an authoritative price that covers every token bucket the message populated (input, output, cache read, cache write). Messages that cannot be priced are skipped and reported as `Warning: excluded N unpriced provider/model message(s)` — unknown models never submit invented or guessed spend, and all remaining priced usage still submits normally.
+| Pricing situation | What `tokscale submit` does |
+| --- | --- |
+| A trusted catalog is available, but a message has no provider-reported cost and is missing a model price or required rate | Keeps all tokens and counts each affected message at `$0.00`. Only affected days get `costIsComplete: false`, so the server preserves any higher spend already recorded for those days. |
+| No catalog is available and some usage would need that fallback | Blocks the entire submission with `pricing data is unavailable for submission`. |
+| Every record has an authoritative provider-reported cost | Submits those costs for otherwise eligible records, even without a catalog. |
+| A message needs a cost estimate and you explicitly set every required rate to `0` | Estimates its cost at `$0.00` without making the day's cost incomplete. Zero rates do not override authoritative provider-reported costs. |
 
-The exclusion reasons:
+For example, if a gateway message uses cached input and the cache-read rate is missing, its tokens still count. The CLI warns `Warning: submitting 1 unpriced gateway/my-model message(s) (1,200 tokens) at $0.00` and gives the reason. Other priced messages keep their costs.
 
-- `no authoritative model-to-price mapping` — the model ID is absent from LiteLLM, OpenRouter, models.dev, and your custom overrides.
-- `generic routing label has no authoritative model-to-price mapping` — the ID is a router label (`auto`, `gemini-default`, …) whose underlying model varies per request, so it is refused outright. An explicit entry for the label in `custom-pricing.json` is the supported way to assert a rate you know applies.
-- `pricing does not cover every populated token bucket` — a price row was found, but it is missing a rate (most often cache read or cache creation) that this usage actually populates.
-- `model price match does not establish the requested provider` — a price row was found only by matching the model part of the ID, or by trying a provider prefix, which does not prove your provider bills at that row's rate.
-- `model price match does not exactly name the requested model` — a fuzzy or provider-scoped match was found, but nothing proves the priced key names the model you actually used.
-- `model price lookup is ambiguous across non-equivalent candidates` — several candidate rows matched and they quote different prices.
+Run `tokscale pricing explain --json --no-spinner` to find the raw model ID and billing channel in your logs. In [custom-pricing.json](#custom-pricing-overrides), key global `models` entries by exact model ID. For a single gateway, add a `provider_overrides` entry with the exact channel as `provider_id`, the raw `model_id`, and rates under `pricing`.
 
-To include previously excluded usage, add an exact-match entry to `custom-pricing.json` (see [Custom Pricing Overrides](#custom-pricing-overrides)) — an explicit `0` declares a genuinely free model — then re-run `tokscale submit --dry-run` until no warnings remain. `tokscale pricing <model-id>` shows which entry matched. The file is keyed by the model ID alone — the `model` half of the `provider/model` pair shown in the warning.
+Check the match with `tokscale pricing my-model --billing-provider gateway --source custom --no-spinner`. Run `tokscale submit --dry-run --no-spinner` to confirm the warning is gone, then resubmit to update the daily cost.
+
+### Import historical usage
+
+If you switched computers and lost your session files, you can still preview a clawdboard account export or a `ccusage daily --json` report locally. The examples below show the same Codex usage in two formats. Save either example under the filename shown and run its command.
+
+`clawdboard.json`
+
+```json
+{"dailyAggregates":[{"date":"2026-01-03","source":"codex","modelsUsed":["gpt-5.4"],"inputTokens":100,"outputTokens":20,"totalCost":"1.00"}]}
+```
+
+```sh
+tokscale --no-spinner --offline import --format clawdboard clawdboard.json
+```
+
+`ccusage.json`
+
+```json
+{"daily":[{"date":"2026-01-03","metadata":{"agents":["codex"]},"modelsUsed":["gpt-5.4"],"inputTokens":100,"outputTokens":20,"totalTokens":120,"totalCost":1}]}
+```
+
+```sh
+tokscale --no-spinner --offline import --format ccusage ccusage.json
+```
+
+Each command writes normalized JSON to standard output. In `contributions[0]`, check `date` (`2026-01-03`), `clients[0].client` (`codex`), `totals.tokens` (120) and `totals.cost` ($1.00). Add `--dry-run` for a summary only.
+
+When preparing a submission, Tokscale skips imported records if a local scan finds more than zero tokens for the same date and client. For Factory Cloud, it checks subscription usage (`factory-subscription`) and bring-your-own-key (BYOK) usage separately. Local usage of one kind does not exclude imported usage of the other. The scan cannot detect past submissions whose session files are gone.
+
+To preview the totals after filtering without uploading, rerun the import on your own file with `--submit --dry-run` and without `--offline`. Compare the remaining usage with your leaderboard history. If it is missing from that history, log in with `tokscale login` and rerun without `--dry-run` to upload it as `backfill`.
 
 ### Autosubmit
 
@@ -958,6 +977,7 @@ In the TUI, navigate to the **Usage** tab to see subscription data. Use `[Refres
 | **Devin** | Devin CLI credential or personal access token | Daily/Weekly self-serve quota | Run `devin auth login`, or create a PAT in Settings → Devin API → PATs → Create token and set `DEVIN_API_KEY` or `DEVIN_WINDSURF_API_KEY` |
 | **Cursor** | Desktop `state.vscdb` JWT (or macOS Keychain `cursor-access-token`, or JWT inside a saved `tokscale cursor login` session) | Cursor Models and Other Models plan quotas (one Weekly pool on unified plans) | Sign in to Cursor desktop, or run `tokscale cursor login` |
 | **Factory** | API key or bearer token (`FACTORY_API_KEY` / `FACTORY_BEARER_TOKEN`); a legacy Droid `~/.factory/auth.json` is also detected when no env var is set | Standard/Core 5-hour, Weekly, Monthly rate-limit windows | Create a key in Factory Settings → API keys and set `FACTORY_API_KEY` or `FACTORY_BEARER_TOKEN` |
+| **Flatkey** | API key (`FLATKEY_API_KEY`, or the key saved in OpenCode under the provider id `flatkey`) | Credit balance | Set `FLATKEY_API_KEY`, or run `/connect` in OpenCode with the provider id `flatkey` |
 | **Grok Bot** | Cursor desktop JWT (with macOS Keychain refresh when available) | Weekly personal quota | Sign in to Cursor desktop; shown when a personal quota is available |
 | **Grok** | OAuth (`~/.grok/auth.json`) | Included credits (weekly or monthly), subscription plan | Run `grok login` |
 | **Kimi** | OAuth (`~/.kimi/credentials/kimi-code.json`) | Session, Weekly quotas | Run `kimi` to log in |
@@ -1069,7 +1089,7 @@ Tokscale stores settings in `settings.json` in its config directory. By default 
 | `autoRefreshMs` | number | `60000` | Auto-refresh interval (30000-3600000ms) |
 | `nativeTimeoutMs` | number | `300000` | Maximum time for native subprocess processing (5000-3600000ms) |
 | `defaultClients` | string[] | `[]` | Client filter applied when no `--client/-c` flag is passed. Accepts the same ids as `--client` (e.g. `["opencode", "claude", "synthetic"]`). Unknown ids are silently dropped. CLI flags always override this list completely — no merging. |
-| `usage.disabledProviders` | string[] | `[]` | Subscription-usage providers to skip before credential discovery or network access. Valid ids (case-insensitive; surrounding whitespace ignored): `claude`, `codex`, `zai`, `amp`, `antigravity`, `copilot`, `cursor`, `devin`, `factory`, `grok-bot`, `grok`, `kimi`, `litellm`, `minimax`, `minimax-token-plan`, `warp`, `sakana`, `opencode-go`, and `openrouter`. Legacy `grok-build`, `grok_build`, and `Grok Build` aliases also select `grok`. Unknown ids are ignored. Disabled providers are also hidden from cached TUI cards and diagnostics. Changes apply to the next `tokscale usage` run or TUI launch/refresh. |
+| `usage.disabledProviders` | string[] | `[]` | Subscription-usage providers to skip before credential discovery or network access. Valid ids (case-insensitive; surrounding whitespace ignored): `claude`, `codex`, `zai`, `amp`, `antigravity`, `copilot`, `cursor`, `devin`, `factory`, `flatkey`, `grok-bot`, `grok`, `kimi`, `litellm`, `minimax`, `minimax-token-plan`, `warp`, `sakana`, `opencode-go`, and `openrouter`. Legacy `grok-build`, `grok_build`, and `Grok Build` aliases also select `grok`. Unknown ids are ignored. Disabled providers are also hidden from cached TUI cards and diagnostics. Changes apply to the next `tokscale usage` run or TUI launch/refresh. |
 | `light.writeCache` | boolean | `false` | When true, `tokscale --light` overwrites the TUI cache atomically after rendering. CLI flags `--write-cache` / `--no-write-cache` override per-invocation. |
 | `minutelyTabEnabled` | boolean | `false` | Show the per-minute Minutely tab in the TUI and aggregate per-minute usage during data loading. Default-off because minute-granularity is a niche/diagnostic view for most users and the per-minute bucketing has a non-trivial cost on large datasets. |
 | `autosubmit` | object | disabled | Saved `tokscale autosubmit` state: interval, client/date filters, scheduler backend, last run time, and last error. Prefer `tokscale autosubmit enable/status/disable` over editing this object by hand. |
@@ -1278,16 +1298,16 @@ The frontend provides a GitHub-style contribution graph visualization:
 - **Interactive tooltips**: Hover for detailed daily breakdowns
 - **Day breakdown panel**: Click to see per-source and per-model details
 - **Year filtering**: Navigate between years
-- **Source filtering**: Filter by platform (OpenCode, Claude, Codex, MiniMax Code, Copilot, Cursor, Gemini, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Prime Agent, Kimi, Qwen, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth, Hindsight, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, Factory Cloud, Sable)
+- **Source filtering**: Filter by platform (OpenCode, Claude, Codex, MiniMax Code, Copilot, Cursor, Gemini, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Prime Agent, Kimi, Qwen, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth, Hindsight, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, Factory Cloud)
 - **Stats panel**: Total cost, tokens, active days, streaks
 - **FOUC prevention**: Theme applied before React hydrates (no flash)
 
 ### Running the Frontend
 
 ```bash
-cd packages/frontend
+# From the repository root
 bun install
-bun run dev
+bun run dev:frontend
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to access the social platform.
@@ -1318,18 +1338,4 @@ customize the design.
 
 | Parameter | Values | Effect |
 | --- | --- | --- |
-| `template` | `classic` (default) · `minimal` · `terminal` · `graph` · `orbit` · `vitals` · `blueprint` · `receipt` | Card design |
-| `color` | `blue` · `green` · `teal` · `purple` · `pink` · `orange` · `monochrome` · `halloween` · `YlGnBu` | Accent color and contribution-graph palette |
-| `theme` | `dark` (default) · `light` | Light or dark card |
-| `period` | `all` (default) · `month` (trailing 30 days) · `week` (trailing 7 days) | Token, cost, contribution, and rank window; submission count stays lifetime |
-| `sort` | `tokens` (default) · `cost` | Which leaderboard the rank is taken from |
-| `tokens`, `cost` | `compact` · `full` | Number format, set independently — `20.9B` vs `20,941,000,000` |
-| `rank` | `plain` (default, `#134`) · `percent` (`top 12%`) · `total` (`#134 / 1,174`) | How the leaderboard rank is shown |
-| `graph` | `1` to append the contribution graph (off by default) | Supported by `classic`, `minimal`, `terminal`, `orbit`, `blueprint`, `receipt` |
-| `view` | `2d` (default) · `3d` | Switch between the selected 2D card and the isometric contribution view |
-| `compact` | `1` | Uses the compact Classic layout or compact number formatting in the 3D view |
-
-Examples:
-
-```md
-![](https://tokscale.ai/api/embed/<username>/svg?template=minim
+| `template` | `classic` (default) · `minimal` · `terminal` · `graph` · `orbit` · `vitals` · `blue

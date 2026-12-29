@@ -6,7 +6,7 @@
 
 **LLM Hub** is an open-source app for on-device LLM chat, image generation, video generation, and music generation, available for both **Android** and **iOS**, and now on **Windows**, **macOS** and **Linux** as LLM Hub Desktop. It's optimized for mobile usage (CPU/GPU/NPU acceleration) and supports multiple model formats so you can run powerful models locally and privately.
 
-**Featured:** Featured by **RunAnywhere** on their website. Read the [LLM Hub iOS Case Study](https://www.runanywhere.ai/blog/llm-hub-ios-case-study)!
+**Featured:** Featured by **RunAnywhere** (YC) on their website. Read the [LLM Hub iOS Case Study](https://www.runanywhere.ai/blog/llm-hub-ios-case-study)!
 
 ## Download
 
@@ -21,11 +21,15 @@
   </tr>
 </table>
 
+### Infinite Dream: image generation on Android
+
+**Not on Google Play, only here on GitHub: [download InfiniteDream-1.0.0.apk](https://github.com/timmyy123/LLM-Hub/releases/download/android-v1.7.0-208/InfiniteDream-1.0.0.apk).**
+
 ### Google Play testing
 
 The old Google Play app has been taken down because of the NSFW models, and Google told me to publish it as a new bundle ID, so I did. Users can join the test NOW as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146): join the [Google Group](https://groups.google.com/g/llm-hub), then the [Google Play test](https://play.google.com/apps/testing/app.llmhub).
 
-The image gen feature in the Play app will be completely removed. I won't keep it and add guardrails, because adding guardrails means loading additional models, which I won't do. It wastes performance, and I don't waste performance for some artificial man-made rules. It's either 0 or 100. Image gen will be released as a separate app outside Play.
+The image gen feature in the Play app will be completely removed. I won't keep it and add guardrails, because adding guardrails means loading additional models, which I won't do. It wastes performance, and I don't waste performance for some artificial man-made rules. It's either 0 or 100. Image gen is released as a separate app outside Play: [Infinite Dream](#infinite-dream-image-generation-on-android).
 
 If you didn't know about the old Play Store listing, you can see it on [AppBrain](https://www.appbrain.com/app/llm-hub-local-ai-assistant/com.llmhub.llmhub).
 
@@ -56,6 +60,14 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 - Approvers: [Timmy Qian](https://github.com/timmyy123), who approves every signing request in SignPath
 - Privacy: see the [LLM Hub privacy policy](https://llm-hub.app/privacy)
 
+
+## OpenSleep: use your models for sleep coaching
+
+[OpenSleep](https://github.com/timmyy123/opensleep) is our other open-source app. It tracks your sleep stages with just your phone, no watch or ring, and has an AI sleep coach that runs on the device. The coach can use the language models you already downloaded in LLM Hub, so you don't download or store them twice. OpenSleep only reads the models; you download and delete them in LLM Hub.
+
+This works on iPhone and iPad, and it's coming to Android.
+
+Get OpenSleep on the [App Store](https://apps.apple.com/us/app/open-sleep/id6775201826) or [Google Play](https://play.google.com/store/apps/details?id=tech.opensleep).
 
 ## Demo & Screenshots
 
@@ -250,6 +262,7 @@ Acknowledgments
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp): On-device ASR/transcription on Android and iOS
 - [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks): iOS model runtime and LLM execution framework
 - [Draw Things](https://drawthings.ai/): iOS image and video generation engine (MediaGenerationKit)
+- [Local Dream](https://github.com/xororz/local-dream): Android image generation and image upscale engine (Stable Diffusion on Snapdragon NPU and CPU)
 - [PocketTTS.cpp](https://github.com/VolgaGerm/PocketTTS.cpp): Android local speech and voice cloning integration
 - [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3): Multilingual on-device TTS and voice presets
 - [Lightricks LTX-Video](https://huggingface.co/Lightricks/LTX-Video): Android video generation model (LTX-Video Open Weights License)
@@ -337,6 +350,7 @@ Contributing
 
 License
 - Source code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- This license does not include the [Infinite Dream](#infinite-dream-image-generation-on-android) app (`android/imagegen`).
 - You are free to use, study, and build on this project for non-commercial purposes.
 - **Commercial use, including distributing the app, charging for it, or monetizing it with ads or IAP, requires a paid commercial license from the author.**
 - Contact timmy@llm-hub.app to buy a commercial license.

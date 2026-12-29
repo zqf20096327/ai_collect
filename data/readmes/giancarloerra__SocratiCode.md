@@ -1221,7 +1221,7 @@ Once connected, the following tools are available to your AI assistant:
 | `codebase_index` | Start indexing a codebase in the background (poll `codebase_status` for progress) |
 | `codebase_stop` | Gracefully stop an in-progress indexing operation (current batch finishes and checkpoints; resume with `codebase_index`) |
 | `codebase_update` | Incremental update — only re-indexes changed files |
-| `codebase_remove` | Remove a project's index (safely stops watcher, cancels in-flight indexing/update, waits for graph build) |
+| `codebase_remove` | Stops the watcher, cancels indexing or updates and waits for graph builds before removing the index. If a lock is unavailable or lost, verify the current target before requesting removal again. |
 | `codebase_prune` | Inventory every stored project identity with its collections and metadata; delete one only by exact identity, fresh confirmation token and shared-store acknowledgement (see [Reclaiming stored identities](#reclaiming-stored-identities)) |
 | `codebase_watch` | Start/stop file watching — on start, catches up missed changes then watches for future ones |
 
@@ -1368,4 +1368,4 @@ Create a `.socraticodecontextartifacts.json` file in your project root (see [`.s
 
 Each artifact has:
 - **`name`** — Unique identifier (used to filter searches)
-- **`path`** — Path to a file or directory (relative to project root, or absolute). Directories are read recursively, excluding: d
+- **`path`** — Path to a file or directory

@@ -1,0 +1,206 @@
+<h1 align="center">Rewrite Almost Anything</h1>
+
+<p align="center"><strong>Rewrite Almost Anything migrates codebases between programming languages by structurally decomposing the reference codebase and deterministically orchestrating swarms of agents that iteratively build an idiomatic rewrite in the target language.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/jafreck/RewriteAlmostAnything/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jafreck/RewriteAlmostAnything/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Node.js 26+" src="https://img.shields.io/badge/node-26%2B-5FA04E?logo=node.js&logoColor=white">
+  <img alt="TypeScript 6" src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white">
+  <a href="vitest.config.ts"><img alt="Coverage thresholds" src="https://img.shields.io/badge/coverage-L%2FB%2FF%2FS%2045%2F35%2F45%2F45-0A7F5A"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/jafreck/RewriteAlmostAnything/releases/download/demo-assets/aamf-demo-dark.mp4">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/jafreck/RewriteAlmostAnything/releases/download/demo-assets/aamf-demo-dark.webp">
+      <source media="(prefers-color-scheme: light)" srcset="https://github.com/jafreck/RewriteAlmostAnything/releases/download/demo-assets/aamf-demo-light.webp">
+      <img alt="RAA migration pipeline animation" src="https://github.com/jafreck/RewriteAlmostAnything/releases/download/demo-assets/aamf-demo-dark.webp" width="100%">
+    </picture>
+  </a>
+</p>
+
+**Core design**
+- **Coordinated parallel execution:** RAA maps dependencies up front, runs independent modules in parallel prioritizing the critical path, prevents agents from editing the same files at once, and merges completed work sequentially.
+- **Isolated checkpoints and selective undo:** Your checked-out branch is never modified; you decide what to publish with `raa export`. Every task, repair, and merge is saved as a reviewable Git step, so you can rewind or undo a single task or module without losing unrelated completed work.
+- **Durable, steerable runs:** Pause, stop, or recover from a crash and pick up where you left off. Plan state, costs, failures, and history persist across restarts, and you can add targeted guidance, adjust checks, or switch models between resumes without starting over.
+- **Focused, codebase-aware agents:** A simple three-role workflow (plan, build, review) keeps migrations predictable. Instead of stuffing your whole repo into prompts, agents query a structural index of your source code to pull in exact symbols and relationships on demand.
+- **Verified with your real toolchain:** Start with 21 built-in languages or configure your own. Each module is built, tested, and optionally checked against an oracle inside an isolated sandbox, and real failures feed directly into bounded repair loops.
+- **Real-time visibility:** Watch migrations unfold in a local dashboard (`raa visualize`). Explore module dependencies, source-to-target mappings, attempt timelines, errors, and token cost live, or pull snapshots and summary reports from the CLI.
+
+## Requirements
+
+- **Node.js** `>= 26`
+- **Git** `>= 2.38` (required for `git merge-tree --write-tree`)
+- **OS sandbox confinement** (verified during `preflight` and agent/check execution via Cadre `SandboxService`)
+- **Source SCIP indexer** installed for each language in `source.languages` (e.g., `scip-typescript`, `scip-python`, `scip-java`, `scip-go`, `rust-analyzer`, `scip-clang`, `scip-dotnet`, `scip-php`, `scip-ruby`, `scip-dart`)
+- **Target toolchain** matching `target.language` or `target.commands`
+- **Agent runtime CLI** (`copilot`, `claude`, `dsh`, or `agy`), or `"runtime": "replay"` for deterministic offline replay
+
+## Quick Start
+
+Install and build:
+
+```bash
+npm install
+npm run build
+```
+
+Create a `migration.config.json` (simplified from [examples/weekday/migration.config.json](examples/weekday/migration.config.json), a full TypeScript-to-Rust example):
+
+```json
+{
+  "name": "weekday",
+  "stateDir": "./state",
+  "source": {
+    "path": "./source",
+    "languages": ["typescript"],
+    "entryPoints": ["weekday.ts"],
+    "assets": [
+      { "path": "oracle.mjs", "role": "reference" }
+    ]
+  },
+  "target": {
+    "path": "./target",
+    "language": "rust",
+    "oracle": {
+      "command": "node \"$RAA_SOURCE_PATH/oracle.mjs\" verify"
+    }
+  },
+  "guidance": [
+    "Structure the target as a 3-crate Cargo workspace with zero external crates.",
+    "Preserve exact CLI subcommands, flags, camelCase JSON output, validation, and exit codes."
+  ],
+  "policy": {
+    "allowExternalDependencies": false
+  },
+  "checks": {
+    "lint": "hard",
+    "offline": true
+  },
+  "agents": {
+    "runtime": "antigravity",
+    "concurrency": 3,
+    "models": {
+      "default": {
+        "model": "gemini-helium-medium",
+        "effort": "medium"
+      }
+    }
+  }
+}
+```
+
+Run the migration workflow:
+
+```bash
+# 1. Verify paths, Git >= 2.38, OS confinement, SCIP indexers, toolchain, and agent runtime
+raa preflight -c migration.config.json
+
+# 2. Preview without invoking agents
+raa run -c migration.config.json --dry-run
+
+# 3. Execute the migration (or stop early with --until plan | skeleton | unit:<id>)
+raa run -c migration.config.json
+
+# 4. Monitor live in a browser
+raa visualize -c migration.config.json --open
+
+# 5. Export the verified result to a target branch or tag
+raa export head --ref refs/heads/migrated -c migration.config.json
+```
+
+## CLI Reference
+
+All commands accept `-c, --config <path>` (default `migration.config.json`) and `--json`.
+
+| Command | Purpose | Key Options |
+|---|---|---|
+| `raa preflight` | Validate source, Git, sandbox confinement, indexers, toolchain, and runtime | `--skip-index` |
+| `raa run` | Start a fresh migration (runs preflight unless `--dry-run`) | `--until <boundary>`, `--dry-run` |
+| `raa resume` | Continue a paused, failed, or interrupted migration | `--until <boundary>`, `--dry-run` |
+| `raa undo <target>` | Selectively undo a task or unit and its dependents while preserving siblings | `<unit\|task\|unit:id\|task:id>` |
+| `raa rewind <checkpoint>` | Reset migration head to `init`, `plan`, `skeleton`, or `unit:<id>` | - |
+| `raa retry <target>` | Undo target if committed, persist optional guidance, and re-run | `--until`, `--model`, `--guidance` (repeatable), `--dry-run` |
+| `raa replan <unitId>` | Ask `planner` to patch an unfinished unit in SQLite | `--reason`, `--guidance` (repeatable) |
+| `raa guidance add <text>` | Add persistent active guidance to `run.db` | `--unit <id>` or `--task <id>` (omit for global) |
+| `raa guidance list` | List stored guidance entries | `--active` |
+| `raa guidance enable\|disable <id>` | Toggle a guidance entry without deleting it | - |
+| `raa export [source]` | Compare-and-swap export `head`, `safe:<name>`, or `<checkpoint>` to a Git ref | `--ref <refs/heads/...\|refs/tags/...>`, `--expect <oid>` |
+| `raa inspect [view] [id]` (`status`) | Print dashboard snapshot, named view, or single `attempt <id>` | `--view overview\|units\|tasks\|guidance\|checkpoints\|cost\|failures\|events\|attempts` |
+| `raa report` | Render run summary as Markdown or JSON | `--json` |
+| `raa visualize` | Serve the live React Flow dashboard on `127.0.0.1` | `--port <port>`, `--open` |
+
+`--until <boundary>` accepts `init`, `plan`, `skeleton`, `unit:<id>`, or `final` (default).
+
+## Configuration Overview
+
+Only `name`, `source.path`, `target.path`, and `stateDir` are bound to run identity; **guidance, commands, checks, budgets, and agent models can be freely edited between resumes** without rewinding to `init`.
+
+| Section | Key Fields & Defaults |
+|---|---|
+| Top-level | `name` (required ID), `stateDir` (`".raa"`), `guidance` (`string \| string[]`) |
+| `source` | `path`, `languages` (`string \| string[]`), `branch` (`"main"`), `include` (`["**/*"]`), `exclude` (`[".git"]`), `entryPoints`, `assets` (`role: "deliverable" \| "reference"`), `indexers` (per-language SCIP overrides) |
+| `target` | `path`, `language`, `commands` (`build`, `test`, `lint`, `format`: string, `{ workspace, unit? }`, or `false` to disable), `oracle` (`command`, `timeoutMs`, `assetsPath`, `network: "none" \| "unix-socket"`, `loopbackListeners`), `git` (`authorName`, `authorEmail`, `autoInit: true`) |
+| `policy` | `allowExternalDependencies` (`true`), `allowedDependencies`, `prohibitedDependencies` |
+| `checks` | `lint` (`"advisory"` \| `"hard"` \| `"off"`), `autoFormat` (`true`), `review` (`"unit"` \| `"task"` \| `"none"`), `offline` (`false`), `timeoutMs` (`300000`) |
+| `budgets` | `maxRepairAttempts` (`3`), `maxReviewRounds` (`2`), `maxReplans` (`5`), `onExhausted` (`"pause"` \| `"continue"`), `tokenBudget` (optional) |
+| `agents` | `runtime` (`"copilot"` \| `"claude-code"` \| `"deepseek"` \| `"antigravity"` \| `"replay"`), `cliCommand`, `replayDir`, `extraArgs`, `env`, `concurrency` (`4`), `timeoutMs` (`600000`), `inactivityTimeoutMs`, `progressTimeoutMs`, `transportRetries` (`1`), `schemaRetries` (`2`), `models` (`default`, `planner`, `worker`, `reviewer`, `escalate: { onAttempt, ... }`), `costOverrides` |
+| `languages` | Custom or overridden `LanguageAdapter` definitions (`aliases`, `extensions`, `ignorePatterns`, `build`, `test`, `lint`, `format`, `scipCommand`, `lockfiles`, `cacheEnv`) |
+
+## Programmatic API
+
+`@rewrite-almost-anything/raa` exports the runtime backend and read-model types from [src/backend.ts](src/backend.ts):
+
+```ts
+import { createBackend, database } from '@rewrite-almost-anything/raa';
+
+const backend = createBackend();
+await backend.preflight(spec);
+const run = backend.open(spec);
+const checkpoint = await run.run({ until: 'final' });
+const report = backend.inspect(database(spec)).report('json');
+```
+
+## Architecture & Flow Documentation
+
+```mermaid
+flowchart LR
+  Source["Source Repo"] --> Lore["Lore SCIP Indexer\n(lore.db + MCP)"]
+  Config["migration.config.json"] --> Runner["RAA Runner\n(Cadre DAG + Pool)"]
+  Lore --> Runner
+
+  subgraph Pipeline["4-Phase Pipeline"]
+    direction LR
+    P0["init\nCapture base tree"] --> P1["plan\nplanner -> SQLite DAG"]
+    P1 --> P2["scaffold\nworker -> compiling skeleton"]
+    P2 --> P3["units\nConcurrent tasks, checks, review & merge"]
+    P3 --> P4["finalize\nWorkspace checks, oracle & review"]
+  end
+
+  Runner --> Pipeline
+  Pipeline --> Agents["Agent Runtimes\ncopilot | claude-code | deepseek | antigravity | replay"]
+  Pipeline --> Sandbox["Confined Sandbox\nbuild / test / lint / format / oracle / deps"]
+  Pipeline <--> Git["Target Git Repo\nrefs/raa/{runId}/*"]
+  Pipeline <--> DB["SQLite Ledger\nrun.db (9 STRICT tables)"]
+
+  DB --> UI["Observability\nReact Flow UI · CLI inspect · report"]
+  Lore --> UI
+  Git --> Export["raa export\nCAS update to refs/heads/* or refs/tags/*"]
+```
+
+- [Pipeline, DAG Execution & Agents](docs/pipeline-and-execution.md): End-to-end 4-phase pipeline, Lore SCIP indexing & plan validation, Cadre critical-path scheduling, concurrency locking, dynamic replanning, and the 3-role agent contract.
+- [Git-Native State, SQLite Ledger & Recovery](docs/git-state-and-recovery.md): Git refs and commit trailers, the 9-table SQLite schema, persistent scoped guidance, selective sibling-preserving `undo` replay, `rewind`, `retry`, and compare-and-swap `export`.
+- [Language Adapters, Sandboxing & Verification](docs/languages-and-verification.md): Opt-in `LanguageAdapter` contract, all 21 built-in adapters, confined CoW sandboxes, oracle networking, and cohesive check/repair/review loops.
+- [Observability, React Flow Dashboard & Reporting](docs/observability.md): Read-model architecture, HTTP/SSE endpoints, React Flow / Lore / Timeline / Ledger views, CLI inspection views, and per-session reports.
+
+## Development & Testing
+
+```bash
+npm run build            # Generate SQL exports, bundle React Flow client, compile TypeScript
+npm run lint             # Typecheck (app, tests, client) + oxlint + AST change-lint
+npm test                 # Unit + fake-integration tests (fast, in-memory, no network)
+npm run test:system      # Real Git undo replay, OS sandbox, HTTP/SSE server, CLI tests
+npm run test:live        # Opt-in live-agent tests (requires live runtime credentials)
+npm run visualize:demo   # Launch the React Flow dashboard against sample run data
+```

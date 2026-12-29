@@ -24,7 +24,7 @@
 
 AI 生成的模型拿到手一般不能直接用：面数太高，没有 LOD 和碰撞体，尺寸和轴心不对，还得自己拖进引擎建材质、做预制体。模匠把这些接成一条线，生成、减面、绑骨、加动作、进 Unity，在一个窗口里点完。
 
-免费。生成走云端，用你自己的 API 密钥（Tripo / Meshy / 腾讯混元），本机不用下模型权重。没有密钥也可以先用内置的演示服务把流程走一遍。
+免费，开源。生成走云端，用你自己的 API 密钥（Tripo / Meshy / 腾讯混元），本机不用下模型权重。没有密钥也可以先用内置的演示服务把流程走一遍。
 
 Windows 10 / 11，引擎目前只接了 Unity。
 
@@ -72,7 +72,7 @@ Windows 10 / 11，引擎目前只接了 Unity。
 - **资产库**：版本历史、文件夹、搜索、回收站，导出 GLB / OBJ / STL / PLY
 - **批量**：一行写一个描述，排队生成、处理、发送，中途关掉应用也不丢
 
-界面是中文，可以在设置里切成英文。
+界面有中文、英文和日文，在「设置 → 语言与关于」里切换。
 
 ## 截图
 
@@ -143,8 +143,78 @@ Windows 10 / 11，引擎目前只接了 Unity。
 
 ## 反馈
 
-Bug 和建议提到 [Issues](https://github.com/chenyihang98-pixel/Modelwright/issues)，写上版本号和操作步骤，最好附上日志（设置 → 语言与关于 → 打开日志，里面没有密钥）。也可以直接在 B 站视频下面留言。
+Bug 和建议提到 [Issues](https://github.com/chenyihang98-pixel/Modelwright/issues)，写上版本号和操作步骤，最好附上日志（设置 → 语言与关于 → 打开日志目录，里面没有密钥）。也可以直接在 B 站视频下面留言。
+
+## 源码
+
+桌面应用和 Unity 插件的源码都在这个仓库里。
+
+### 运行
+
+需要 Node.js 22.12 以上。
+
+```powershell
+npm ci
+npm run dev
+```
+
+第一次打开时选择生成服务、连接 Unity 项目，也可以先跳过。
+
+开发时想和已安装的模匠分开，给它单独一个数据目录：
+
+```powershell
+$env:M3D_USER_DATA = "D:\modelwright-dev-data"; npm run dev
+```
+
+### 检查和测试
+
+```powershell
+npm run typecheck
+npm test
+npm run check:plugin
+```
+
+改过 Unity 插件里的文件，先升插件版本号，再跑 `node unity/tools/gen-package-files.mjs`。
+
+### 打包
+
+```powershell
+npm run dist
+npm run dist:languages
+```
+
+`dist` 出安装版、便携版和 zip，在 `dist/` 里；`dist:languages` 再出英文和日文的安装包。从源码打的包不带自动更新。
+
+### 目录
+
+```
+src/main          主进程：设置、数据库、网络、任务、资产库、Unity 连接
+  core/providers    云端服务：3D（Tripo、Meshy、混元、演示）、图片、大模型
+  core/jobs         任务排队、费用、下载、断点续跑
+  core/library      资产库：版本、文件夹、回收站、导入导出
+  core/unity        找项目、装插件、发送模型
+  workers/mesh      网格处理：减面、LOD、碰撞体、绑骨权重
+src/renderer/src  界面：React + three.js
+  viewer            模型预览、动作、贴图修色
+  features          各个页面
+src/shared        两边共用的类型、IPC 约定、动作和网格算法
+src/preload       预加载脚本
+unity/            Unity 插件 com.modelwright.bridge 和检查工具
+resources/        演示模型和图标
+build/            安装程序脚本、构建插件
+scripts/          生成演示模型和图标，同步第三方运行时文件
+tests/            单元测试
+docs/             介绍页、截图和结构说明
+```
+
+找代码、改功能先看 [结构说明](docs/结构说明.md)：主流程、出了问题从哪查、改什么去哪里、哪些地方要一起改。
+
+### 第三方文件
+
+抠图模型 `u2netp.onnx`、ONNX Runtime、Draco 和 Basis 解码器在 `src/renderer/public` 里。升级对应的依赖后，用 `scripts/fetch-models.mjs` 和 `scripts/copy-three-decoders.mjs` 重新同步。`resources/demo` 里的演示模型由 `scripts/make-fixtures.mjs` 生成。
+
+根目录的 `THIRD-PARTY-NOTICES.txt` 是构建时生成的（`out/THIRD-PARTY-NOTICES.txt`），依赖变了就换成新的。
 
 ## 许可
 
-模匠免费使用，详情见 [许可协议](LICENSE.txt)（[English](LICENSE-en.txt) · [日本語](LICENSE-ja.txt)）。用到的第三方组件见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。
+模匠免费、开源，源码按 [MIT 许可](LICENSE) 发布。用到的第三方组件见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。截图和封面里的大肥鱼（鲸鱼娘）不在 MIT 范围内，按 CC BY-NC-SA 4.0，来源见[演示](#演示)。

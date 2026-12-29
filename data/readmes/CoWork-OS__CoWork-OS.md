@@ -30,7 +30,7 @@ CoWork OS is a free, open-source alternative to Claude Cowork: an AI agent deskt
   <img src="resources/branding/images/readme-demo.gif" alt="A task in CoWork OS: the plan fills in, the agent asks before running a command, and the finished spreadsheet opens beside the chat" width="820">
 </p>
 
-<p align="center"><sub>MIT licensed · runs on your machine · 26,000+ automated tests · <a href="ZeroLeaks-Report-jn70f56art03m4rj7fp4b5k9p180aqfd.pdf">independent security assessment</a> · <a href="docs/security-guide.md#post-quantum-readiness">post-quantum ready</a> · contributions welcome</sub></p>
+<p align="center"><sub>MIT licensed · runs on your machine · 29,000+ automated tests · <a href="ZeroLeaks-Report-jn70f56art03m4rj7fp4b5k9p180aqfd.pdf">independent security assessment</a> · <a href="docs/security-guide.md#post-quantum-readiness">post-quantum ready</a> · contributions welcome</sub></p>
 
 ## What you can do with it
 
@@ -96,6 +96,13 @@ curl -fsSL https://coworkosapp.com/install.sh | bash
 irm https://coworkosapp.com/install.ps1 | iex
 ```
 
+**Linux** (64-bit): download the `.deb` (Ubuntu, Debian) or the `.rpm` (Fedora) from [GitHub Releases](https://github.com/CoWork-OS/CoWork-OS/releases/latest), from the first release after 0.5.66, and install it from its folder. Computer use and a few other features need macOS or Windows: [what works on Linux](docs/linux-installation.md#what-works-on-linux).
+
+```bash
+sudo apt install ./cowork-os_*_amd64.deb     # Ubuntu, Debian
+sudo dnf install ./cowork-os-*.x86_64.rpm    # Fedora
+```
+
 **Any platform with Node.js 24**, including Intel Macs. Installs the desktop app and the `cowork` CLI:
 
 ```bash
@@ -126,7 +133,7 @@ Download the installer from [GitHub Releases](https://github.com/CoWork-OS/CoWor
 
 From the terminal: `cowork` opens the terminal UI and `cowork run "who are you?"` runs a one-shot task against the same local profile. [Getting Started](docs/getting-started.md) · [CoWork CLI](docs/cli.md)
 
-From a browser: turn on **Settings > Web Access > Full app in the browser** (a preview, without everything the desktop app has). [Remote Access](docs/remote-access.md)
+From a browser: turn on **Settings > Remote Access > Web Access > Full app in the browser** (a preview, without everything the desktop app has). [Remote Access](docs/remote-access.md)
 
 ## Migrating from Hermes or OpenClaw
 
@@ -137,7 +144,7 @@ cowork import --from hermes --dry-run
 cowork import --from hermes
 ```
 
-Use `--from openclaw` for OpenClaw, `--from claude-code` or `--from cursor` for your coding tools' instructions, skills, MCP servers and allowed commands, or **Settings > Import** in the app; first-run setup offers it when it finds any of them. You can also keep running your existing Hermes and hand tasks to it from CoWork over ACP. Guides: [Migrating from Hermes](docs/migrating-from-hermes.md) · [Migrating from OpenClaw](docs/migrating-from-openclaw.md) · [Importing from Claude Code and Cursor](docs/migrating-from-claude-code-and-cursor.md)
+Use `--from openclaw` for OpenClaw, `--from claude-code` or `--from cursor` for your coding tools' instructions, skills, MCP servers and allowed commands, or **Settings > Storage & Data > Import** in the app; first-run setup offers it when it finds any of them. You can also keep running your existing Hermes and hand tasks to it from CoWork over ACP. Guides: [Migrating from Hermes](docs/migrating-from-hermes.md) · [Migrating from OpenClaw](docs/migrating-from-openclaw.md) · [Importing from Claude Code and Cursor](docs/migrating-from-claude-code-and-cursor.md)
 
 ## Documentation
 
@@ -150,6 +157,7 @@ Use `--from openclaw` for OpenClaw, `--from claude-code` or `--from cursor` for 
 | [Migrating from Hermes](docs/migrating-from-hermes.md) · [OpenClaw](docs/migrating-from-openclaw.md) · [Claude Code and Cursor](docs/migrating-from-claude-code-and-cursor.md) | Import persona, memory, skills, MCP servers, bots and schedules |
 | [Access Profiles](docs/access-profiles.md) | Approvals, sandbox, network and filesystem policy |
 | [Claude Code Runtime](docs/claude-code-runtime.md) | Run a session in the Claude Code you installed, and what CoWork reads, asks and refuses |
+| [Other Agents](docs/connected-agents.md) | Run a session in GitHub Copilot, Cursor, Grok Build, Kiro, Pi, OpenCode, Hermes Agent, Factory Droid or an agent from a public registry, with its own sign-in |
 | [Security Guide](docs/security-guide.md) | Threat model, guardrails, sandboxing, credential storage, post-quantum status |
 | [Self-Hosting](docs/self-hosting.md) | Linux server, Docker and remote access |
 | [Development](docs/development.md) | Build from source and run the tests |
@@ -170,15 +178,15 @@ Use `--from openclaw` for OpenClaw, `--from claude-code` or `--from cursor` for 
 
 | Signal | Current | All time |
 |---|---:|---:|
-| GitHub stars | 589 | n/a |
+| GitHub stars | 592 | n/a |
 | GitHub forks | 132 | n/a |
-| Installer/server downloads | 12,641 | 12,641 |
-| Download delta | +206 | n/a |
-| npm downloads | 816 (last week) | 13,747 |
-| GitHub views, last 14-ish days | 1,859 total / 1,019 unique | n/a |
-| GitHub clones, last 14-ish days | 17,212 total / 2,082 unique | n/a |
+| Installer/server downloads | 12,772 | 12,772 |
+| Download delta | +80 | n/a |
+| npm downloads | 992 (last week) | 13,972 |
+| GitHub views, last 14-ish days | 2,020 total / 1,064 unique | n/a |
+| GitHub clones, last 14-ish days | 22,192 total / 2,561 unique | n/a |
 
-Generated 2026-12-27T10:12:32.442Z. These are public GitHub/npm adoption signals, not active-user or in-app telemetry numbers. All-time values are shown only where the source API provides lifetime coverage. [Full report](docs/public-adoption-stats.md).
+Generated 2026-12-29T10:54:04.884Z. These are public GitHub/npm adoption signals, not active-user or in-app telemetry numbers. All-time values are shown only where the source API provides lifetime coverage. [Full report](docs/public-adoption-stats.md).
 <!-- COWORK_PUBLIC_ADOPTION_STATS_END -->
 
 ## License

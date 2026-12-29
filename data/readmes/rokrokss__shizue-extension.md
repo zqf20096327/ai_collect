@@ -46,6 +46,8 @@ Shizue provides a free, open-source alternative to commercial services (e.g., [S
 
 ### 🌐 Bilingual Reading:
   - View web content in two languages side-by-side, aiding in language learning or comprehension of foreign-language texts.
+  - Pick the opacity, size, color, font, weight, and spacing of translations in Settings → Translation → Look of translations.
+  - Give the translator a role (news reporter, technology reporter, researcher, literary translator, or your own instructions) and fix how terms are translated, for all sites or for one, in Settings → Translation → Role and terms.
 
 <p align="center">
   <img src="store/out/screenshot-4-translate.png" alt="Bilingual page translation" width="640" />
@@ -56,7 +58,7 @@ Shizue provides a free, open-source alternative to commercial services (e.g., [S
   - In a text field, fix the grammar with each change marked, rewrite in another tone, or translate what you wrote. Replace puts the result in the field.
   - Right-click a text field and pick Draft a reply: Shizue reads the mail, comment or chat around the field and drafts an answer in its language. Say what to write to have it drafted again. Insert puts it at the caret, and sending is left to you.
   - Look up a name or term in the page, using only what you've read so far, so nothing ahead is given away.
-  - Press Alt (Option) over text to select the word or sentence under the mouse. Choose how and where the toolbar shows, or turn it off on a site, from its menu.
+  - Press Alt (Option) over text to select the word or sentence under the mouse, or, with "Alt translates right away" on, to translate it: a sentence right below it on the page, or a word in a popup. Chrome's built-in translation can do the words, with no API key. Press it again to remove the translation. Choose how and where the toolbar shows, or turn it off on a site, from its menu.
 
 <p align="center">
   <img src="store/out/screenshot-5-toolbar.png" alt="Translating a sentence and fixing a reply with the selection toolbar" width="640" />
@@ -175,6 +177,7 @@ Requests to OpenRouter carry `HTTP-Referer: https://shizue.net` and `X-OpenRoute
 - `activeTab`: work with the tab you're on when you open Shizue or use a right-click action
 - `contextMenus`: the right-click actions
 - `offscreen`: read the text of a PDF open in a tab when you summarize it. Chrome's PDF viewer doesn't let extensions read a PDF's text, so Shizue downloads the PDF and reads it with pdf.js, which needs a worker that the extension's background can't start. A hidden page is opened for that one read and closed right after
+- `fontSettings`: list the fonts installed on your computer, so you can pick one for page translations in Settings. The list is only shown there, never stored or sent anywhere, and Chrome's own font settings aren't changed
 - `tabGroups` (optional, asked only when you click "Show tab groups" after typing @ in the chat box, or turn on "Run in a separate tab" for browser control): list the names and colors of this window's tab groups so you can attach a whole group, and keep the tabs browser control works in behind yours in a "Shizue at work" group. Group names are only shown in that list, never stored or sent anywhere
 - `history` (optional, asked only when you turn on "Search history" in the chat's Tools menu): search the pages you visited in the last 90 days for each question, on your computer. You see what was found and choose whether to send it; banking, payment, health, and mail sites are passed over
 - Content scripts on all sites: the floating toggle button, page translation, and image translation; on YouTube, Twitch, Netflix, and the other video and meeting sites above, the caption button and bilingual captions

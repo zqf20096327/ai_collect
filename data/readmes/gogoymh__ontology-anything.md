@@ -454,7 +454,8 @@ If you use it in your work, please cite it as below. GitHub's **Cite this reposi
   author  = {Yu, Minhyeong},
   title   = {Ontology Anything: Turn any data into a verified ontology},
   year    = {2026},
-  version = {0.1.0},
+  date    = {2026-12-28},
+  version = {0.2.0},
   url     = {https://github.com/gogoymh/ontology-anything},
   license = {Apache-2.0}
 }

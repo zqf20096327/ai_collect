@@ -34,16 +34,16 @@ https://github.com/user-attachments/assets/fb1537e8-ce7c-44f6-a069-36b4641cf181
 
 - **只改一件事，其他任务照常跑。** 回复任务消息，或用 `/steer 任务ID 新要求` 指定任务。还在排队就合并新要求并提至 P0，正在执行的 Persona 任务会中断当前回合，沿用原会话和工作目录继续。
 - **谁来做、同时做几件，由你决定。** 给不同角色指定模型，按需加测试、运维或文档角色。并发数可在 1–16 之间调整。暂停派发时，已经开工的任务继续执行。
-- **电脑等你确认，手机接着办。** Persona 后台的计划和单选问题可以推到飞书处理。多题、多选或需要桌面确认的操作会引导你回原客户端，处理后卡片同步更新。
+- **电脑等你确认，手机接着办。** 在飞书确认 Persona 的执行计划，也能在一张卡片里回答多个问题。需要桌面操作时，按卡片提示回到原客户端，处理后卡片同步更新。
 - **主账号没额度，备用账号接手。** 配置多个账号后，遇到限流或额度耗尽可切换备用账号。Persona 角色的首选账号恢复后，按原优先级回切。[多账号配置](docs/MULTI_ACCOUNT_FAILOVER.md)
 - **回复前有草稿，查资料有出处。** 私聊和群里 @ 你的消息可以先拟稿再确认。同步飞书 Wiki、云文档或本地 Markdown 后，各角色按授权检索，云端结果附原文链接。
 - **改代码前，查查谁在动同一条分支。** 启用团队协同黑板后，发 `/conflicts 仓库名 分支名` 查询同事登记的在改分支。用 `/team` 查看近期改动、踩坑记录和发版通告。
 
-### [v2.6.1](https://github.com/xiao1icheng/persona-lark/releases/tag/v2.6.1) 的三处变化
+### [v2.6.2](https://github.com/xiao1icheng/persona-lark/releases/tag/v2.6.2) 的三处变化
 
-- 任务取消后，旧审批卡随之失效。即使点到历史消息，也会拦下这次确认。
-- 任务看板能看到 Persona 原生异步任务。侧边栏优先读取本机 Studio API，后台离线时仍能只读查看本地记录。
-- 同时启动多个桥接实例时，只有主实例处理机器人事件。发送前还会检查主备状态和紧急冻结开关。
+- **刚启动也能停。** 在看板点停止后，即使会话编号稍后才返回，桥接服务也会中断这次执行。重试后，上一轮的结果不会覆盖本次执行。
+- **多任务纠偏不占普通名额。** 普通任务排满时仍可纠偏。重试和定向续办不会重复释放纠偏名额，服务退出时也会归还已预留的名额。
+- **少来回切换窗口。** 在飞书一次回答多个问题，或直接在消息卡片上确认、忽略回复草稿。任务看板支持即时切换同目录任务是否串行执行。
 
 ## 快速开始
 
@@ -152,7 +152,11 @@ STUDIO_INBOX_DEBOUNCE_SEC=12 \
 
 从仓库根目录运行 `go run ./cmd/persona-lark leak-check --dir .` 检查敏感信息。按目标平台选择对应的 [macOS](packaging/build-macos.sh)、[Linux](packaging/build-linux.sh) 或 [Windows](packaging/build-windows.sh) 打包脚本。
 
-推送 `v*` 标签会触发[发行工作流](.github/workflows/release.yml)，运行泄露检查、脚本检查和 Go 竞态测试，并生成各平台安装包与校验文件。
+推送形如 `v2.6.2` 的新版本标签会触发[发行工作流](.github/workflows/release.yml)。泄露检查、脚本检查和 Go 竞态测试通过后，Ubuntu 构建 macOS 双架构 DMG 和 Linux 压缩包，Windows 构建安装程序和便携包。工作流核对全部 9 个文件与各平台的 SHA-256，再将它们和校验清单一起发布到 GitHub Releases。
+
+手动运行此工作流可演练打包和校验。下载 `release-bundle` 即可验收，演练不会创建或覆盖 Release。
+
+正式发版成功后，[Pages 工作流](.github/workflows/pages.yml) 会从 GitHub 最新正式版读取附件，核对 `SHA256SUMS.txt`，自动更新官网的版本、下载链接和校验值。校验失败时保留线上页面。修复后可在 `main` 手动重跑 Pages，无需重新发版。已登录 GitHub CLI 的开发者可用 `python3 packaging/build_site.py` 在 `dist/site/` 生成同一份静态页面。
 
 项目将[聊天渠道](internal/channel/)、[任务执行器](internal/executor/)与[状态存储](internal/store/)分开实现。目前接入的聊天平台为飞书和 Lark。更多细节见[工程架构](docs/ARCHITECTURE.md)。
 

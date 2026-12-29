@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>The open source desktop app for AI coding agents, in the cloud or on your own computer.</b><br>
-  Run Claude Code, Codex, Gemini CLI and local models side by side, see what they change, and undo it.
+  Run Claude Code, Codex, Gemini CLI and local models side by side, see what they change, and undo it.<br>
+  Play a game while they work. Then cut the launch video.
 </p>
 
 <p align="center">
@@ -18,6 +19,7 @@
 
 <p align="center">
   <a href="#download"><b>Download</b></a> ·
+  <a href="#new-in-1193-your-agents-work-you-play"><b>What's new</b></a> ·
   <a href="#run-agents-on-local-models"><b>Local models</b></a> ·
   <a href="https://codevalanche.com/docs/"><b>Docs</b></a> ·
   <a href="#build-from-source"><b>Build from source</b></a> ·
@@ -35,20 +37,60 @@
 - **Changes you can check.** Read each edit as a diff next to the conversation, and undo a whole turn when its earlier state was saved.
 - **Your code goes where you choose.** Straight to the AI provider you pick, or to a model on your own computer.
 
+## New in 1.1.93: your agents work, you play
+
+Start a long task, then play a round or cut the launch video. As far as we know, Codevalanche is the first coding app to put an arcade and a multi-track video editor next to your agents. Both are free.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🕹️ Arcade
+<a href="https://codevalanche.com/docs/app/arcade/"><img src="docs/media/readme/arcade.webp" alt="Arcade: a picked game with a Play button, a daily challenge and the library of games below"></a>
+
+- **12 games, all offline**, and a new challenge every day.
+- **It calls you back.** Arcade tells you when an agent has finished or has a question for you.
+- **Say an idea, play the game.** Your agent builds a small puzzle, and a solver checks that it can be won before you play it.
+
+[How Arcade works](https://codevalanche.com/docs/app/arcade/)
+
+</td>
+<td width="50%" valign="top">
+
+### 🎬 A video editor with a director
+<a href="https://codevalanche.com/docs/app/video-editor/"><img src="docs/media/readme/video-editor.webp" alt="The video editor: the preview, and a title, a picture and a clip on their own tracks"></a>
+
+- **The Coordinator directs.** Start a video project and ask for a story, a cut or a title. It knows the goal and the rules of your project.
+- **You keep the final cut.** An agent's edits appear next to your version, and you take them one at a time.
+- **A real timeline.** Layers for video, pictures, sound, titles and effects, with transitions and captions.
+- **Ready for the feed.** On Windows, export an MP4 for TikTok, Reels, Shorts or YouTube.
+
+[How the video editor works](https://codevalanche.com/docs/app/video-editor/) · [Meet the director](https://radovar.com/press/video-director/)
+
+</td>
+</tr>
+</table>
+
+**Five sections, your order.** Projects, Tasks, Pages, Arcade and Automations now share one calm layout. Drag an icon to put what you use first. Tasks that wait for your answer sit above the rest.
+
 <p align="center">
-  <img src="docs/media/readme/workspace.webp" alt="The Codevalanche workspace: a project with three tasks and an agent's finished turn" width="100%">
+  <img src="docs/media/readme/workspace.webp" alt="The Codevalanche workspace: a project with its tasks, a conversation with an agent and a page it wrote, with a comment on it" width="100%">
 </p>
+
+**Coming from another app?** See what stays the same, what you gain and where the other app is ahead: [Claude Desktop, the Codex app, Cursor, Conductor, T3 Code, Synara and Orca](https://codevalanche.com/compare/).
+
+MP4 export, recording a window and turning speech into captions work on Windows only for now. On Linux, some effects may be missing too. [Everything new in 1.1.93](https://codevalanche.com/changelog#v1-1-93)
 
 ## Download
 
 | Platform | Package | |
 |---|---|---|
-| **Windows 11** (x64) | `Codevalanche-Setup-1.1.92.exe` | [**Download**](https://github.com/Radovar-com/Codevalanche/releases/download/v1.1.92/Codevalanche-Setup-1.1.92.exe) |
-| **Linux** (x64, Debian / Ubuntu) | `codevalanche_1.1.92-1_amd64.deb` | [**Download**](https://github.com/Radovar-com/Codevalanche/releases/download/v1.1.92/codevalanche_1.1.92-1_amd64.deb) |
+| **Windows 11** (x64) | `Codevalanche-Setup-1.1.93.exe` | [**Download**](https://github.com/Radovar-com/Codevalanche/releases/download/v1.1.93/Codevalanche-Setup-1.1.93.exe) |
+| **Linux** (x64, Debian / Ubuntu) | `codevalanche_1.1.93-1_amd64.deb` | [**Download**](https://github.com/Radovar-com/Codevalanche/releases/download/v1.1.93/codevalanche_1.1.93-1_amd64.deb) |
 
 - **Windows:** the installer is not signed with a certificate yet, so SmartScreen may warn you. Choose **More info**, then **Run anyway**. After that, the app updates itself.
-- **Linux:** run `sudo apt install ./codevalanche_1.1.92-1_amd64.deb` in the folder with the file. Install each new version the same way.
-- **Check your download** against [`SHA256SUMS.txt`](https://github.com/Radovar-com/Codevalanche/releases/download/v1.1.92/SHA256SUMS.txt). See also [all releases](https://github.com/Radovar-com/Codevalanche/releases) and the [release history](https://codevalanche.com/changelog).
+- **Linux:** run `sudo apt install ./codevalanche_1.1.93-1_amd64.deb` in the folder with the file. Install each new version the same way.
+- **Check your download** against [`SHA256SUMS.txt`](https://github.com/Radovar-com/Codevalanche/releases/download/v1.1.93/SHA256SUMS.txt). See also [all releases](https://github.com/Radovar-com/Codevalanche/releases) and the [release history](https://codevalanche.com/changelog).
 
 You do not need a Codevalanche account: choose **Continue as guest**. There is no macOS version yet.
 
@@ -142,8 +184,9 @@ Sign in to your agents, add your own keys, keep several accounts per provider an
 
 **And more:**
 
+- 🧩 **Your own browser.** Claude Code, Codex and Gemini CLI can work in your Chrome, Edge or Brave through [an extension you connect](docs/CONNECTED_BROWSER.md). You approve the sites.
 - 🎙️ **Voice.** Talk with your agent hands-free, or dictate, with speech recognition and voices that run on your PC (Windows). On Linux, dictation works with your own Groq or OpenAI key.
-- 📄 **Pages.** Agents write living documents you can comment on, tweak and accept change by change, then export as Markdown.
+- 📄 **Pages.** The pages and videos of every project in one place. Agents write living documents you can comment on, tweak and accept change by change, then export as Markdown.
 - 🖱️ **Computer use** (beta, Windows). An agent can see and use the app windows you approve. It is off until you turn it on, and Esc stops it.
 - 🌐 **Built-in browser and terminal**, side by side with the conversation.
 - 🌍 **66 languages**, most of them machine translated, and a choice of themes, light and dark.
@@ -164,7 +207,7 @@ No. It goes from your computer to the AI provider you pick, or stays on your com
 Conversations with a downloaded local model do. Cloud agents, updates and downloads need the internet.
 
 **What does not work on Linux yet?**
-The built-in engine for local models, dictation on your computer, voice conversation, computer use and automatic updates. Agents, projects, approvals, changes and undo work. See the [Linux guide](https://codevalanche.com/guides/claude-code-linux-app/).
+The built-in engine for local models, dictation on your computer, voice conversation, computer use, recording a window and automatic updates. In the video editor, MP4 export and some effects may be missing there. Agents, projects, approvals, changes and undo work. See the [Linux guide](https://codevalanche.com/guides/claude-code-linux-app/).
 
 **How does it compare with other apps for coding agents?**
 We keep [side by side comparisons](https://codevalanche.com/compare/), including where the others are the better choice.
@@ -199,7 +242,6 @@ test services and credentials. See [network behavior](PRIVACY.md).
 | Folder | What it holds |
 |---|---|
 | `app/`, `components/`, `hooks/` | The Next.js interface (Studio, Settings, account pages) |
-| `compat/motor-node/` | Compatibility modules imported by the application and its regression tests |
 | `lib/` | Shared TypeScript logic: agent runtime, accounts, update channel, localization (66 languages) |
 | `desktop/src-tauri/` | The Tauri shell |
 | `desktop/native/rust/` | Native Rust hosts: engine host, process control, projects, phone bridge, Computer Use |
@@ -220,6 +262,7 @@ Bug reports, fixes, translations and documentation are all welcome. Start with [
 
 - 🌱 New here? Pick a [good first issue](https://github.com/Radovar-com/Codevalanche/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Native speakers can help a lot by checking the app's text in their language ([translation issues](https://github.com/Radovar-com/Codevalanche/issues?q=is%3Aissue+is%3Aopen+label%3Atranslation)).
 - 💬 Questions, ideas or something you built with it: [Discussions](https://github.com/Radovar-com/Codevalanche/discussions).
+- ⭐ If Codevalanche is useful to you, a star on GitHub helps other people find it.
 - 💛 Thank you to [Srimaha02](https://github.com/Srimaha02), who started the Tamil translation, [willowform-studio](https://github.com/willowform-studio), who corrected the Korean one, and [mohmad-dev](https://github.com/mohmad-dev), who corrected the Arabic one.
 
 🔒 Found a security problem? Please report it privately to **security@radovar.com** or through GitHub's [private vulnerability reporting](https://github.com/Radovar-com/Codevalanche/security/advisories/new), never in a public issue. See [SECURITY.md](SECURITY.md).

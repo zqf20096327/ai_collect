@@ -230,6 +230,7 @@ Bland-Altman Plot [1](https://pingouin-stats.org/generated/pingouin.plot_blandal
 [Applied Machine Learning in Python](https://geostatsguy.github.io/MachineLearningDemos_Book/intro.html)  
 [Convolutional Neural Networks for Visual Recognition](https://cs231n.github.io/) - Stanford CS class.  
 [Intuition for the Algorithms in Machine Learning](https://www.youtube.com/watch?v=7o9TMQAHgkQ&list=PLNeXFnYrCJneoY_rKtWJy833YiMrCRi5f&index=1) - Lecture Series.  
+[Transformers from scratch to production](https://modelsofmind.com/teaching/transformers-from-scratch/) - Course with notebooks, from a BPE tokenizer to a translator in a Docker image.  
 
 #### Exploration and Cleaning
 [Checklist](https://github.com/r0f1/ml_checklist).  
@@ -260,6 +261,7 @@ Bland-Altman Plot [1](https://pingouin-stats.org/generated/pingouin.plot_blandal
 [pdpipe](https://github.com/shaypal5/pdpipe) - Pipelines for DataFrames.  
 [scikit-lego](https://github.com/koaning/scikit-lego) - Custom transformers for pipelines.  
 [categorical-encoding](https://github.com/scikit-learn-contrib/categorical-encoding) - Categorical encoding of variables, [vtreat (R package)](https://cran.r-project.org/web/packages/vtreat/vignettes/vtreat.html).  
+[target-encoding](https://github.com/KirillTushin/target_encoding) - Compute out-of-fold target means for categories and feature pairs in scikit-learn pipelines.  
 [patsy](https://github.com/pydata/patsy/) - R-like syntax for statistical models.  
 [mlxtend](https://rasbt.github.io/mlxtend/user_guide/feature_extraction/LinearDiscriminantAnalysis/) - LDA.  
 [featuretools](https://github.com/Featuretools/featuretools) - Automated feature engineering, [example](https://github.com/WillKoehrsen/automated-feature-engineering/blob/master/walk_through/Automated_Feature_Engineering.ipynb).  
@@ -1011,8 +1013,4 @@ Tutorial on using cvxpy: [1](https://calmcode.io/cvxpy-one/the-stigler-diet.html
 RandomSurvivalForests (R packages: randomForestSRC, ggRandomForests).  
 [pysurvival](https://github.com/square/pysurvival) - Survival analysis.  
 [DeepSurvivalMachines](https://github.com/autonlab/DeepSurvivalMachines) - Fully Parametric Survival Regression.  
-[auton-survival](https://github.com/autonlab/auton-survival) - Regression, Counterfactual Estimation, Evaluation and Phenotyping with Censored Time-to-Events.  
-
-#### Outlier Detection & Anomaly Detection
-[sklearn](https://scikit-learn.org/stable/modules/outlier_detection.html) - Isolation Forest and others.  
-[pyod](https://pyod.readthedocs.io/en/la
+[

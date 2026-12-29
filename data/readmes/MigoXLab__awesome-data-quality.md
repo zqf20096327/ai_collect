@@ -55,6 +55,7 @@ This section covers data quality for traditional structured and unstructured dat
 - [Free CSV Cleaner](https://tools.gougousongsong.dpdns.org/csv-cleaner/) - Browser-local CSV cleaner (no upload) that trims, deduplicates, normalises dates and money, and flags ambiguous cells such as decimal commas and impossible dates for human review instead of guessing. (2026)
 - [Catalog Capture CSV Review](https://kit.chcbz.net/tools/catalog-capture-product-link-review/) - Browser-local checker for product names, displayed prices, and direct links, with optional comparison against a second capture by exact URL. (2026)
 - [CSV Rescue Kit](https://csv-rescue-kit-20261002.samgelosh.chatgpt.site) - Offline browser HTML CSV cleaner with trimming and exact-row deduplication; free 100-row demo and a $19 one-time paid proprietary full kit. (2026)
+- [CSV Quality Audit Mini-Trial](https://szqlin.itch.io/csv-quality-audit-free-demo) - Offline browser CSV/TSV mini-trial for up to 50 data rows, with header, column-count, and selected-column blank-cell checks; optional $9 paid full edition. (2026)
 - [Pandas Profiling](https://github.com/pandas-profiling/pandas-profiling) - Generates profile reports from pandas DataFrames. (2016)
 - [csv-peek](https://github.com/CindyLiao1106/csv-peek) - A zero-dependency command line profiler for CSV/TSV files: column types, null rates, unique counts and duplicate rows. (2026)
 - [DataProfiler](https://github.com/capitalone/DataProfiler) - A Python library for automated data profiling. (2021)
@@ -224,6 +225,7 @@ This section covers data quality for tabular data.
 - [RowSlate](https://lukaslabs.top/rowslate) - Local-first VS Code/Cursor extension and zero-upload browser tools for primary-key visual table diffing, column profiling, and streaming inspection of Parquet, SQLite (>250 MB), Excel (.xlsx), CSV, and JSONL files. (2026)
 - [Order Check](https://lz020316.github.io/order-check/#sample) - Compares ordered and shipped quantities by order and SKU across split shipments and traces mismatches to source rows. (2026)
 - [RowVista](https://github.com/kkm6744/rowvista) - Checks successive CSV and TSV exports for missing keys, changed values and schema drift against configurable thresholds. (2026)
+- [Data Reconciliation Checker](https://metricoak.com/tools/data-reconciliation-checker) - A free browser tool that compares two CSV or JSON exports by key and separates missing rows, changed values and formatting-only differences, with no upload. (2026)
 
 ## Time Series Data
 

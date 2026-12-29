@@ -17,7 +17,7 @@ Guga Class is a source-available, local-first university timetable and student l
 ![Flutter](https://img.shields.io/badge/Flutter-3.41-02569B?logo=flutter)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
-[下载与版本](#下载) · [核心功能](#功能) · [AI 学习助手](#咕嘎-ai学习与课表助手) · [支持的学校](#支持的学校) · [隐私](#隐私) · [常见问题](#常见问题) · [开发](#开发与构建)
+[下载与版本](#下载) · [核心功能](#功能) · [AI 学习助手](#咕嘎-ai学习与课表助手) · [支持的学校](#支持的学校) · [隐私](#隐私) · [常见问题](#常见问题) · [开发](#开发与构建) · [贡献者](#贡献者)
 
 </div>
 
@@ -26,7 +26,7 @@ Guga Class is a source-available, local-first university timetable and student l
 ## 为什么是咕嘎
 
 - **看今天**　正在上哪节、离下课还有多久、下一节在哪个教室，一屏看完。
-- **导课表**　内置 333 个教务入口。列表里找不到学校时，也可以填写教务网址或从文件导入。
+- **导课表**　内置 334 个教务入口。列表里找不到学校时，也可以填写教务网址或从文件导入。
 - **改安排**　停课、调课和换教室单独记录，刷新教务后保留本机修改，也能恢复原排课。
 - **学知识**　完整版可以逐步演示算法，讲解 PDF 课件，再按考试和课表空档安排复习。
 
@@ -41,11 +41,11 @@ Guga Class is a source-available, local-first university timetable and student l
 
 [最新正式版](https://github.com/zhouwu97/guga-class/releases/latest) · [全部版本](https://github.com/zhouwu97/guga-class/releases) · [Gitee 镜像](https://gitee.com/chunhezi/guga-class/releases)
 
-**想体验上图的互动教学，请选完整版。** 本页按正式版 2.0.1 介绍功能，升级前建议先导出课表备份。
+**想体验上图的互动教学，请选完整版。** 本页按正式版 2.0.6 介绍功能，升级前建议先导出课表备份。
 
 | 发行版 | 适合谁 | 更新方式 |
 | --- | --- | --- |
-| GitHub 完整版（`full`） | 看课表、离线体验图解，或自备 HTTPS 接口与 API Key 使用 AI 对话 | 在「关于」检查新版、更新学校适配 |
+| GitHub 完整版（`full`） | 看课表、离线体验图解，或自备 HTTPS 接口与 API Key 使用 AI 对话 | 在「关于」检查新版，Android 另支持签名学校适配更新 |
 | 应用商店版（`store`） | 只用本机课表，也可复制提示词给外部 AI，再粘回结果核对 | 随应用商店更新，适配脚本随包提供 |
 
 两个版本共用应用标识。按设备选择文件后缀，具体以各发布页附件为准。
@@ -148,6 +148,7 @@ Guga Class is a source-available, local-first university timetable and student l
 
 ### 外观、分享与备份
 
+- **[手环提醒与离线课表](docs/wearables.md)**　在「设置 → 手环与课表」选择品牌和型号。也可在「课表与存档」左滑其他课表，点「分享 → 分享至手环」。可用手机通知、提醒日历和相册表盘图片。部分小米手环可导出 BIN 或 RPK，Amazfit Band 7 可导出 Zeus 工程。离线应用沿用手表版的小咕嘎和进度环，首页上滑看今天和考试，下滑查未来七天。请停用有重启反馈的[小米手环 7](docs/mi-band-7.md) 1.3.0 旧包。
 - **外观**：深浅色手动切换或跟随系统，界面主色可选；支持课表背景图裁切、壁纸取色、遮罩与模糊，课程块颜色、透明度、行高、文字颜色和字号均可细调。
 - **分享与备份**：「分享课表」可导出完整备份、课程明细 JSON、CSV（按 WakeUp 课程表模板，可直接导进 WakeUp）、ICS 和本周课表图片。换手机或卸载前导出一份完整备份，导入时会恢复为一张新课表。
 
@@ -160,7 +161,7 @@ Guga Class is a source-available, local-first university timetable and student l
 
 ## 支持的学校
 
-内置 **333 个教务入口**（按学校名称去重为 298 个）、319 个不同的适配脚本，来自 [拾光课程表](https://github.com/ShiGuangSchedule/shiguang_warehouse)、[南哪课表](https://github.com/WheretoSleepinNJU/NJU-Class-Shedule-Flutter) 的开源适配和本项目自有适配。其中 326 个入口有可查的 Android 离线启动通过记录，15 个入口另用合成课表核对了解析结果。实际登录和导入仍取决于学校系统。
+内置 **334 个教务入口**（按学校名称去重为 299 个）、320 个不同的适配脚本，来自 [拾光课程表](https://github.com/ShiGuangSchedule/shiguang_warehouse)、[南哪课表](https://github.com/WheretoSleepinNJU/NJU-Class-Shedule-Flutter) 的开源适配和本项目自有适配。334 个入口均通过 Android 离线启动检查，16 个入口另有合成课表用例。[@zqs74](https://github.com/zqs74) 在 [#12](https://github.com/zhouwu97/guga-class/pull/12) 中报告，已用本人账号在 Android 17 真机核对东莞理工学院原版适配脚本的导入结果。实际登录和导入仍取决于学校系统。
 
 - [逐项学校矩阵](docs/school-matrix.md)：每个入口的来源、教务类型和验证状态
 - [校外可达性](docs/school-reachability.md)：部分学校只允许校内或国内网络访问
@@ -172,8 +173,8 @@ Guga Class is a source-available, local-first university timetable and student l
 
 - **数据本地保存**：无需注册，课表保存在 App 私有目录，不自动同步到云端。完整版的聊天记录、长期记忆和复习计划均保存在本机私有目录（会话与记忆使用系统安全存储密钥做 AES-256-GCM 加密），不进入课表备份。
 - **教务登录**：登录在系统 WebView 中完成。自愿开启自动填入后，学号和密码保存在本机系统安全存储，仅填入绑定学校登记的 HTTPS 登录页面，交由学校网页处理。关闭开关不会删除记录，可在「设置 → 学校 → 学号密码」清除。凭据不进入课表存档或 AI 对话。每张课表的学校登录相互隔离，可随时「断开学校连接」。
-- **适配有内置兜底**：两个发行版都内置完整学校适配。GitHub 完整版可从维护者发布源手动下载经过 Ed25519 签名与 SHA-256 摘要校验的适配资源；应用商店版只使用随包脚本。桥接代码始终随包发布。
-- **网络请求透明**：联网仅发生在打开教务、加载学校官网图标、完整版检查更新/手动下载适配，以及主动使用咕嘎 AI 时。完整版「设置 → 自动检查更新」默认开启：首次安装/升级启动跳过，之后前台成功检查间隔 24 小时，失败后 6 小时可重试，只提醒、不自动下载，可随时关闭，进入后台会取消请求。更新只请求 GitHub、Gitee 及构建时内置镜像，不发送课表、学校选择、账号或设备标识（服务器仍可见 IP 和请求文件名）。
+- **适配有内置兜底**。Android 完整版会从 Gitee 自动同步学校适配，失败时尝试 GitHub。通过 Ed25519 签名与 SHA-256 摘要校验后，新增学校会出现在导入页。可在「设置 → 关于 → 学校适配」手动更新或恢复内置。应用商店版只使用随包脚本，桥接代码始终随包发布。
+- **网络请求透明**。打开教务、读取校徽、检查更新、同步适配和主动使用咕嘎 AI 时会联网。Android 完整版的「自动检查更新」默认开启。首次启动即可同步适配，打开导入页或开始搜索时也会按需检查，成功后 15 分钟内不会重复请求。App 新版只提醒。可随时关闭自动更新，进入后台会取消请求。更新只请求 GitHub、Gitee 及构建时内置镜像，不发送课表、搜索词、学校选择、账号或设备标识（服务器仍可见 IP 和请求文件名）。
 - **AI 外发边界**：完整版对话会将消息、选中的图片、对话上下文、模型按需读取的文档片段或课表/考试查询结果发送到你填写的第三方接口；API Key 和 MCP 令牌存于系统安全存储，不进课表备份。删除本机记忆与删除聊天记录相互独立，清理本机数据无法删除第三方服务商已保存的内容。外部 AI 提示词含课程与考试安排，分享前请核对。iOS 的远程适配与自动检查须完成平台验收后再开放。
 - **权限按需申请**：通知、精确闹钟、日历、相机与相册都在你打开对应功能时才申请。
 
@@ -232,11 +233,11 @@ iOS 只允许 App 在前台时开始和更新实时活动。下课后打开一�
 3. 同步上游时更新 [`assets/licenses/adapter-sources.txt`](assets/licenses/adapter-sources.txt) 的固定提交与数量，以及 `tool/audit_apk.py` 和原生测试里的入口总数。
 4. 重新生成静态审计：`node tool/audit_adapters.cjs > docs/adapter-audit.tsv`。
 
-完整版学校资源的打包、签名、镜像配置与验证步骤见 [适配更新维护说明](docs/adapter-updates.md)。资源发布与 App 发布分开，首次公开发布前必须配置维护者公钥并完成国内镜像实测。
+配置[学校适配自动发布](docs/adapter-updates.md)后，学校变更合入 `main` 会触发脚本审计、签名、发布和 Gitee 镜像同步。兼容现有桥接和网络策略的新增学校无需重新打包 App。首次启用需配置专用签名密钥、发布带对应公钥的 Android 完整版，并实测国内镜像。
 
 ## 开发与构建
 
-环境：Flutter 3.41.8、Dart 3.11.5、JDK 21。应用标识 `app.guga.schedule`，Android 最低 API 24，当前版本 2.0.1+2016。
+环境：Flutter 3.41.8、Dart 3.11.5、JDK 21。应用标识 `app.guga.schedule`，Android 最低 API 24，当前版本 2.0.6+2021。
 
 ```sh
 flutter pub get
@@ -321,6 +322,13 @@ adb shell am instrument -w -e class app.guga.schedule.SchoolCaptureTest app.guga
 ## 相关项目
 
 - [沈理校园 SYLUlive](https://github.com/zhouwu97/SYLUlive)：作者参与开发的沈阳理工大学校园综合服务 App，提供课表、成绩、学业、食堂和校园社区。[官网](https://sylulive.online/)
+
+## 贡献者
+
+| 贡献者 | 贡献内容 | PR |
+| :---: | --- | :---: |
+| [<img src="https://avatars.githubusercontent.com/u/74396962?v=4" width="40" height="40" alt=""><br>@zqs74](https://github.com/zqs74) | 适配东莞理工学院本科教务系统，支持导入课表和读取教学周历，并补充离线测试 | [#12](https://github.com/zhouwu97/guga-class/pull/12) |
+| [<img src="https://avatars.githubusercontent.com/u/322570055?v=4" width="40" height="40" alt=""><br>@xianzai588](https://github.com/xianzai588) | 增加手环课程与考试提醒，支持在小米手环 7 和 Amazfit Band 7 上离线查看课表 | [#13](https://github.com/zhouwu97/guga-class/pull/13) |
 
 ## 致谢与许可
 

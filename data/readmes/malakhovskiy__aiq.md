@@ -1,6 +1,7 @@
 # aiq
 
 [![CI](https://github.com/malakhovskiy/aiq/actions/workflows/ci.yml/badge.svg)](https://github.com/malakhovskiy/aiq/actions/workflows/ci.yml)
+[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 
 Ask an AI model from the terminal, in one line.
 

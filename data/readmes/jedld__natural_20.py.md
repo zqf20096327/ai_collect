@@ -47,6 +47,7 @@ This repository uses **git submodules** to separate the engine from the VTT and 
 | `natural20/` | — | Core engine (Python package) |
 | `templates/` | — | SRD templates (spells, items, classes, maps) |
 | `n20-webapp/` | `n20-webapp.git` | Flask VTT, static assets, web tests |
+| `n20-native/` | `n20-native.git` | Native REST backend + Bevy 3D VTT client |
 | `user_levels/` | `n20-campaigns.git` | Campaign YAML, maps, assets (audio via Git LFS) |
 
 Clone with submodules:
@@ -58,6 +59,7 @@ git lfs install
 git -C user_levels lfs pull
 pip install -e .
 pip install -e "./n20-webapp[dev]"
+pip install -e ./n20-native
 cd n20-webapp && npm install && cd ..
 ```
 
@@ -150,6 +152,7 @@ pip install -r requirements.txt
 # Engine + Webapp (development)
 pip install -e .
 pip install -e "./n20-webapp[dev]"
+pip install -e ./n20-native
 cd n20-webapp && npm install && cd ..
 ```
 
@@ -346,6 +349,15 @@ The simplest way to run the webapp is from the repository root:
 ```
 
 The dev server runs on port 5001 by default (`http://localhost:5001`).
+
+### Native client
+
+```bash
+./start_native.sh dnd_pvp
+./n20-native/start_client.sh
+```
+
+The native REST backend listens on port 5002. Do not run it against the same campaign saves as the Flask VTT. See [docs/NATIVE_CLIENT.md](docs/NATIVE_CLIENT.md).
 
 ### Production Mode (Gunicorn)
 

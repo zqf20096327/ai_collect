@@ -45,7 +45,7 @@ with a layout after [Caelestia's shell](https://github.com/caelestia-dots/shell)
 <td><img src="docs/screenshots/power-supply.png" alt="Power supply: gross output in MWe, a wattmeter and load dispatch"><br><sub>Power supply</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/assistant.png" alt="Assistant plate with a short conversation and a code block"><br><sub>Assistant (Claude)</sub></td>
+<td><img src="docs/screenshots/assistant.png" alt="Assistant plate: the CLAUDE and CLAUDE CODE tabs between the editor, past and new keys, over a short conversation with a code block"><br><sub>Assistant (Claude)</sub></td>
 <td><img src="docs/screenshots/notifications.png" alt="Event log with three notifications"><br><sub>Event log</sub></td>
 </tr>
 <tr>
@@ -57,19 +57,20 @@ with a layout after [Caelestia's shell](https://github.com/caelestia-dots/shell)
 <td><img src="docs/screenshots/training-simulator.png" alt="Reactor training simulator"><br><sub>Reactor training simulator</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/shift-log-work-orders.png" alt="Shift log with the day's notes and four danger-tag work orders"><br><sub>Shift log and work orders</sub></td>
+<td><img src="docs/screenshots/shift-log-work-orders.png" alt="Shift log on its WORK ORDERS tab: the lines that hang a new order, and four danger-tag orders in groups by urgency"><br><sub>Shift log: work orders</sub></td>
+<td><img src="docs/screenshots/shift-log-log.png" alt="Shift log on its LOG tab: the day's notes beside a 24 hour strip of its notes, orders and trips, and the journal"><br><sub>Shift log: the day's page</sub></td>
+</tr>
+<tr>
 <td><img src="docs/screenshots/fuel-handling-file-manager.png" alt="Dual-pane file manager on a demo folder"><br><sub>Fuel handling (file manager)</sub></td>
-</tr>
-<tr>
 <td><img src="docs/screenshots/procedures-editor.png" alt="Procedures text editor with a file tree and a Python file"><br><sub>Procedures (text editor)</sub></td>
+</tr>
+<tr>
 <td><img src="docs/screenshots/graphing-calculator.png" alt="Graphing calculator with typeset equations plotted"><br><sub>Graphing calculator</sub></td>
-</tr>
-<tr>
 <td><img src="docs/screenshots/plant-room.png" alt="Plant room: NixOS generations, flake inputs and garbage collection"><br><sub>Plant room (NixOS generations)</sub></td>
-<td><img src="docs/screenshots/settings-window.png" alt="Settings window, a tablet with the Common page and both panels out"><br><sub>Settings window</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/screenshots/lock-screen.png" alt="Seal-containment lock screen with the core monitor and operator console"><br><sub>Lock screen</sub></td>
+<td><img src="docs/screenshots/settings-window.png" alt="Settings window, a tablet with the Common page and both panels out"><br><sub>Settings window</sub></td>
+<td><img src="docs/screenshots/lock-screen.png" alt="Seal-containment lock screen with the core monitor and operator console"><br><sub>Lock screen</sub></td>
 </tr>
 </table>
 
@@ -83,7 +84,8 @@ Each area links to its section of the [manual](docs/manual.md).
 ### The bar
 
 - **Control-room bar** on any edge, one column or two, with the entries
-  you pick; a right click on it opens its menu, with its settings.
+  you pick; a right click on it opens its menu, with its settings. Tucked
+  into the frame, it takes turns with the drawer on its edge.
   ([manual](docs/manual.md#whats-on-the-bar))
 - **A frame that stays dark** until a tool in it wants looking at.
   ([manual](docs/manual.md#frame-tools))
@@ -93,6 +95,10 @@ Each area links to its section of the [manual](docs/manual.md).
   launcher, the emoji picker), kept across restarts; a double click puts
   an edge back.
   ([manual](docs/manual.md#sizing-a-plate))
+- **Drag a plate along the frame to where you need it** (the launcher, the
+  emoji picker, the dashboard, the assistant, the calculator, the
+  chronometer) by what braces it into the frame; a double click puts it back.
+  ([manual](docs/manual.md#moving-a-plate))
 - **Live reactor core logo** that spins up with CPU load, and SCRAMs when
   the machine runs hot.
 - **Workspaces as fuel assemblies**: hex cells that glow, count windows and
@@ -113,13 +119,18 @@ flicker of bad signal before they lock on.
 
 - **Core Monitor**: k<sub>eff</sub>, thermal power, pressure, neutron flux
   and a radiation monitor.
+- **Active window**: float, pin, move or close it, or hold to kill its
+  process; a window of the shell's own is only shut.
+  ([manual](docs/manual.md#the-window-panel))
 - **Annunciator alarm board (ISA 18.1)**: first-out flashing for failed
-  units, full disks and worse. ([manual](docs/manual.md#annunciator))
+  units, full disks and worse, with an ACK key on each alarm's toast.
+  ([manual](docs/manual.md#annunciator))
 - **Plant power control**, under a "days since last unplanned shutdown"
   sign. ([manual](docs/manual.md#safety-record))
 - **Audio**: rod tracks with live peak meters, a per-app mixer and devices.
-- **Network and VPN**: Wi-Fi by signal, and a lamp that flashes red when
-  the VPN drops. ([manual](docs/manual.md#network-settings))
+- **Network and VPN**: Wi-Fi by signal, every saved network to change or
+  forget, in range or not, and a lamp that flashes red when the VPN drops.
+  ([manual](docs/manual.md#network-settings))
 - **Bluetooth**: scan and connect. ([manual](docs/manual.md#bluetooth))
 - **Power supply**: charge, health, USB-C wattage, profiles, a charge
   limit, and switches for always-on USB, turbo and an auto power saver.
@@ -127,9 +138,11 @@ flicker of bad signal before they lock on.
 - **Fuel channels**: the heaviest processes, held down to stop them.
   ([manual](docs/manual.md#fuel-channels))
 - **NixOS update status**: how far behind its flake the system is, with
-  the files changed and a submodule's new commits by their titles.
+  the files changed and a submodule's new commits by their titles, and an
+  EDIT key for the flake file.
   ([manual](docs/manual.md#update-status))
-- **Cask handling**: removable and encrypted drives, with EJECT.
+- **Cask handling**: removable and encrypted drives, with an EJECT that
+  frees the drive first and names whatever is in the way.
   ([manual](docs/manual.md#removable-drives))
 - **Notifications glance**, **keyboard layout** and **script lamps**.
 
@@ -137,7 +150,7 @@ flicker of bad signal before they lock on.
 
 - **Auxiliary console**, run down from the top on a servo rail that locks
   home: overview, a tape deck with
-  reels and VU meters, a performance board, weather, the operator's record
+  reels, VU meters and the volume, a performance board, weather, the operator's record
   and the simulator; a second click on the lit page key puts the console
   away.
   ([manual](docs/manual.md#dashboard))
@@ -145,14 +158,15 @@ flicker of bad signal before they lock on.
   keeps its session. ([manual](docs/manual.md#terminal-tray))
 - **Control panel**: levers and rods, out of a hot corner.
   ([manual](docs/manual.md#control-panel))
-- **Apparatus rack** (Super+A): every app in the shell, searchable, as a
-  list or a grid. ([manual](docs/manual.md#apparatus-rack))
+- **Apparatus rack** (Super+A): every app in the shell by what it is (text
+  editor, PDF viewer, git console), searchable, as a list or a grid.
+  ([manual](docs/manual.md#apparatus-rack))
 - **Windows of the apps**: one of each, it follows you between workspaces
   and keeps the size you gave it; each goes down to a quarter of the
   screen at large text, scrolling what does not fit, and zooms like a
   browser: a touchpad pinch magnifies it about the pointer (the
-  assistant's plate too), and Ctrl+plus,
-  minus and 0 lay it out larger, kept by window.
+  assistant's plate too; over a graph or a map it zooms that alone), and
+  Ctrl+plus, minus and 0 lay it out larger, kept by window.
   The heavy ones (the editor, the assistant, the shift log, the grapher)
   can hold their text while you resize them and fade into it re-wrapped
   once you stop.
@@ -165,9 +179,13 @@ flicker of bad signal before they lock on.
 - **Calculator** and **chronometer**.
   ([manual](docs/manual.md#calculator), [timer](docs/manual.md#timer-and-stopwatch))
 - **Assistant**: Claude on a plate or in a window, through the Claude Code
-  CLI. One tab talks; up to five Claude Code tabs work on your files at
-  once, each in its own session and folder, under a name of your own if
-  you give it one, and ask first; a reply can be passed on from one tab
+  CLI; or, picked for all tabs in the settings or for one in its model
+  menu, OpenAI's Codex, or an open model on a server of your own
+  (llama-server, Ollama, LM Studio, vLLM). One tab talks; up to five Claude Code tabs work on your files at
+  once, each in its own session and folder (from a list with a key that sorts
+  it by name), under a name of your own if you give it one (the
+  conversation keeps it on your other machines), and ask first; a reply can
+  be passed on from one tab
   to another, and the words you select in one answered on their own, as
   a quote. `/btw` asks something on the side, in the middle of a turn or
   not: the answer comes on a card and the conversation never hears of it.
@@ -179,8 +197,9 @@ flicker of bad signal before they lock on.
   line; a right click on a link opens it with something else, shows the
   file in its folder or copies the path. Model, effort, mode and commands
   are menus rising from their keys, and the agents a plate over the
-  conversation; the header keeps the lock, the history and a new
-  conversation in sight and the rest behind a small arrow. Its window,
+  conversation; beside the tabs, a large key each for the editor, the
+  past conversations and a new one, and the header keeps the lock in
+  sight and the rest behind a small arrow. Its window,
   made wide, is laid out as a desk: tabs, past conversations by day with
   a search and the plan's use in a column at the left, a box of one piece
   under the conversation, the workflows, agents and changed files at the
@@ -189,18 +208,20 @@ flicker of bad signal before they lock on.
   reply, COPY and RETRY keys. Pictures you send show over your
   message, a click holding one up larger. A focus mode folds each
   stretch of tool calls into one summary row that opens to the calls.
-  A lit END rule closes the conversation (LIVE while a reply comes), and
-  scrolled up a key takes you back down. Only the rows in sight are laid
+  A lit END rule closes the conversation (LIVE while a reply comes). At
+  the end the view follows each message; scrolled up it stays put, and a
+  key takes you back down. Only the rows in sight are laid
   out, so a long conversation opens, scrolls and follows the plate's edge
   as you drag it at once, and a reply being written changes only its last
   paragraph. Past conversations come back from a list, kept in a file
   of their own that a turn never rewrites, beside the ones Claude Code
   keeps itself: a terminal's, or the other laptop's through a synced
-  `~/.claude`, opened with what was said and carried on in their folder. Its turns carry on through a
+  `~/.claude`, opened with what was said and carried on in their folder;
+  a tab carried on elsewhere is filled in with what was said there. Its turns carry on through a
   restart of the shell. The header reads how much of the plan's week
   (and five hours) is used, coloured by whether it will last at your pace.
   ([manual](docs/manual.md#assistant))
-- **Level gauges**: volume and backlight as rod tracks.
+- **Level gauges**: volume and brightness (a backlight, or a desktop's monitors over DDC/CI) as rod tracks.
   ([manual](docs/manual.md#level-gauges))
 - **Notifications**: cards, an event log, and toasts for the shell's own
   news; a click on a toast opens the app or panel it came from.
@@ -216,49 +237,82 @@ flicker of bad signal before they lock on.
   derivatives and integrals. ([manual](docs/manual.md#graphing-calculator))
 - **Reactor training simulator**: hold k<sub>eff</sub> at 1 while faults
   come in.
-- **Shift calendar** in its own window, with ICS and webcal feeds.
+- **Shift calendar** in its own window, with notes, files and as many
+  reminders as wanted on its entries, and ICS and webcal feeds.
   ([manual](docs/manual.md#calendar))
 - **Shift log and work orders**: tag-out cards for what needs doing
-  (the tab it opens on, a list that stays quick with hundreds), with an
+  (the tab it opens on, a list that stays quick with hundreds), their
+  descriptions laid out as Markdown, with pictures and files attached, an
   overview of them in groups by what their titles start with and on a
   cleared card a report of what was done, how long it hung and how long
-  the work took; a page a day, and a notes page rendered as Markdown. A SYNC key carries the
-  orders between machines through a file in a git repo you keep
-  ([manual](docs/manual.md#shift-log-sync)).
+  the work took; a page a day, over a 24 hour strip of its notes, orders
+  and alarms and the system journal live
+  ([manual](docs/manual.md#the-day-at-a-glance)), and a notes page rendered
+  as Markdown. Ctrl+Z takes back what you did there, a scrap too
+  ([manual](docs/manual.md#shift-log-undo)). Scrapped orders are kept as
+  an archive to read and search
+  ([manual](docs/manual.md#shift-log-archive)). Pictures are
+  kept as WebP, most screenshots in less than half the room and nothing lost
+  ([manual](docs/manual.md#shift-log-pictures)). The orders stay the same
+  on all your machines, by themselves and with their pictures through a
+  folder Syncthing shares, or on a SYNC key through a file in a git repo
+  you keep ([manual](docs/manual.md#shift-log-sync)).
 - **Fuel handling**: a dual-pane file manager with vim keys, undo, the
-  trash, a menu bar, a terminal docked below, a preview of the picture,
+  trash, a menu bar, a terminal docked below (Open VTY here, in the menu,
+  puts it in that folder), a preview of the picture,
   video or PDF (page by page) under the cursor, a search inside files that opens each
   match in the editor at its line, places of your own choice in a side bar
   you can drag wider, two fingers across the touchpad for back and forward,
-  its settings a key away, a deck that plays the sound under it or
-  opens it in a trimmer, and a name cut short shown whole as the pointer
+  the keys in the pane the pointer is in, its settings a key away, a deck
+  that plays the sound under it or opens it in a trimmer, and a name cut short shown whole as the pointer
   rests on it.
   ([manual](docs/manual.md#fuel-handling))
+- **Link window**: web links clicked in the shell open in the default
+  browser, or in a small portrait Firefox with a profile of its own, not
+  logged in anywhere, that forgets all it saw when it closes; Ctrl goes the
+  other way. ([manual](docs/manual.md#web-links-and-the-link-window))
 - **File picker**: opening and saving in a window made of the file
   manager's own parts, for the shell's editor, darkroom, trimmers, readers,
   settings and assistant: kinds of file to list, several at once, a new
-  folder, a question before anything is replaced, the trash (and back), and
-  the last folder kept for each purpose. Other applications can have it as their dialog, through
+  folder, a question before anything is replaced, the trash (and back),
+  the last folder kept for each purpose, and among the places your home
+  folders and the files each application opened last, its own. Other applications can have it as their dialog, through
   xdg-desktop-portal (off by default).
   ([manual](docs/manual.md#file-picker))
 - **Procedures**: a text editor with your language servers (started only in
   a folder you have trusted), a card with the docs of the word under the
   pointer or the cursor (functions, types, constants and the keywords of
   a dozen languages, QML and its JavaScript included, with or without a
-  server), Vim's keys or
+  server) and cards over it for the words in its own code, a Markdown
+  file laid out in place of its text or beside it, Vim's keys or
   your own nvim, in a window, on a bench beside the assistant plate or
-  beside the conversation in the assistant's window, a right-click menu
-  on the text, a search across the folder's files and a split showing two
-  files side by side, or one file twice with a cursor in each; it
-  can hold its text while you resize it and re-wrap once you stop, and run
-  in a process of its own, so it can't hold the bar up (off by default).
+  beside the conversation in the assistant's window, right-click menus
+  on the text and the file tree (which folds away), F12 or Ctrl+click to a definition and
+  Alt+Left back, a search across the folder's files, a git tab (stage,
+  commit, and a sync that only ever fast-forwards), workspaces of several
+  folders and a
+  split showing two files side by side, or one file twice with a cursor in
+  each; the keys go with the pointer, to the tree, the text or the terminal
+  it is in, which is lit; a drag over the line numbers selects whole lines;
+  it can hold its text while you resize it and re-wrap once you stop,
+  and run in a process of its own, so it can't hold the bar up (off by default).
   ([manual](docs/manual.md#procedures-text-editor))
 - **Document control**: a Markdown file laid out as the assistant lays
   out replies, with an EDIT toggle to a plain text box, SAVE and REVERT;
-  what you typed is kept until one of the two. A README's inline HTML
-  (bold, links, centred headings, tables, details, local pictures) is
-  laid out, never run, and it can be the default app for Markdown.
+  what you typed is kept until one of the two. A box of a task list is
+  ticked by a press on it, here, in the shift log's notes and in replies.
+  A README's inline HTML (bold, links, centred headings, tables, details,
+  local pictures) is laid out, never run, and it can be the default app
+  for Markdown.
   ([manual](docs/manual.md#document-control-markdown-reader))
+- **Heat balance**: a basic spreadsheet kept as CSV: some fifty functions,
+  references that follow their cells, fill, undo, and the sums of what is
+  picked at the foot; a file keeps its separator and encoding. Excel files
+  open read only, to copy from; a sheet exports to a new one.
+  ([manual](docs/manual.md#heat-balance-spreadsheet))
+- **Site survey**: OpenStreetMap in the scheme's colours: drag, pinch, find
+  a place by name, keep your own list; what was seen is there offline.
+  ([manual](docs/manual.md#site-survey-maps))
 - **Mimic panel** (Super+Tab): every workspace, live; drag windows between
   them.
 - **Window switcher** (Alt+Tab) with live pictures.
@@ -291,8 +345,11 @@ flicker of bad signal before they lock on.
   with zoom, fit, search, and dark, sepia and high-contrast reading modes.
   ([manual](docs/manual.md#records-room-the-pdf-reader))
 - **Penetrations**: every port and adapter of the machine (USB, USB-C,
-  displays, audio, PCI, power, firmware) and what it can do.
-  ([manual](docs/manual.md#penetrations-the-hardware-window))
+  displays, audio, PCI, power, firmware) and what it can do. Its port map
+  draws the laptop, or the desktop's back and front, with a line to each
+  socket and what is in it, on any model: a short calibration finds where
+  they are, on a desktop with nothing it needs unplugged.
+  ([manual](docs/manual.md#port-map-where-the-ports-are))
 - **Parameter display**: a system monitor with a tab each for CPU, memory,
   GPU, disks, network, power and sensors: every figure the kernel gives, with
   its history. A sleeping GPU is left asleep.
@@ -314,8 +371,9 @@ flicker of bad signal before they lock on.
   you keep it. ([manual](docs/manual.md#displays))
 - **Network and Bluetooth** windows.
 - **Settings window**: the common ones on one page, and every key, with
-  help beside it and Ctrl+Z, on a floating steel tablet whose hand grips
-  slide out with a panel behind each.
+  help beside it (a click on a setting holds it there) and Ctrl+Z, on a
+  floating steel tablet whose hand grips slide out with a panel behind
+  each.
   ([manual](docs/manual.md#settings))
 - **Per-machine settings**: one `shell.json` shared by several machines,
   each with keys of its own, marked HOST in the settings window.
@@ -328,16 +386,21 @@ flicker of bad signal before they lock on.
 
 - **Tool rack** (Super+G): screenshots, OCR, colour pick, clipboard, QR,
   ruler, magnifier, a picture viewer for ~/Pictures, checksums, a regex
-  tester, a unit and time zone converter, TRIM VIDEO and TRIM SOUND
-  (cut the ends off a video or a sound file; TRIM SOUND can LOOP what is
-  kept while you set the handles, cut spans dragged out of the middle,
-  which PLAY then skips, and turn the sound down) and more.
+  tester, a unit and time zone converter, TRIM VIDEO (cut the ends and
+  spans out of the middle of a video, join clips, crop, change the speed, turn the sound down,
+  and save it smaller or in so many MB, with undo and a preview of it all) and TRIM SOUND
+  (cut the ends off a sound file, searched for by name; it can LOOP what is
+  kept while you set the handles, CUT spans marked in the middle and pull
+  the two sides together, with undo, turn the sound down, and be what sound files open in) and more.
   ([manual](docs/manual.md#tool-rack))
-- **Freeze-frame screenshots**, with a darkroom to retouch them, fullscreen or in a window (zoom in to mark small things, text boxes that wrap and stay editable, a right-click menu to duplicate, copy, paste and straighten marks, save to a folder and name of your choosing).
+- **Freeze-frame screenshots**, with a darkroom to retouch them, fullscreen or in a window (a zoom tool to mark small things, a line that says its length and a stick ruler to lay on the shot, text boxes that wrap and stay editable, an eraser for whole marks and one that rubs out only what it passes over, a colour picker with a lens round the pointer, a right-click menu to duplicate, copy, paste and straighten marks, save to a folder and name of your choosing).
   ([manual](docs/manual.md#screenshots))
 - **Screen recorder**, with desktop audio and the mic: the screen, a region,
   or one window picked in the switcher (through the screen-share portal).
   ([manual](docs/manual.md#recording-a-window))
+- **Screen sharing**, if you like: what a call or a browser may see is
+  picked on a plate of the shell's, a screen, a window or a region.
+  ([manual](docs/manual.md#sharing-the-screen))
 - **Glyph register**: emoji, symbols and Nerd Font glyphs.
   ([manual](docs/manual.md#emoji-picker))
 
@@ -367,6 +430,9 @@ flicker of bad signal before they lock on.
   Cherenkov blue. ([manual](docs/manual.md#wallpaper))
 - **Eighteen colour schemes**, or one drawn from your wallpaper.
   ([manual](docs/manual.md#colours))
+- **Other programs in the same colours**: GTK, Qt and Hyprland's borders
+  follow the scheme, light or dark. Off until you turn it on.
+  ([manual](docs/manual.md#the-colours-of-other-programs))
 - **A second look**, plain and modern, by a setting. Unfinished: the control
   panel only, so far. ([manual](docs/manual.md#the-plain-look))
 - **Transparency** with Hyprland blur.

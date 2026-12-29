@@ -37,7 +37,7 @@ The project is an independent integration for Nextcloud Talk and Hermes Agent. S
 | --- | --- |
 | Conversations and follow-ups | Scoped recent Talk context and a configured Hermes assistant. |
 | Task processing | Reliable background task processing, per-room ordering, job inspection, and long-task progress notices. |
-| Access and approvals | Configurable user, room, profile, and tool permissions, with requester-authorized protected-action approvals. |
+| Access and approvals | Configurable user, room, profile, and tool permissions, with optional authenticated gateway approvals. |
 | Intelligent memory | Optional compatible SQLite memory for relevant cross-session context. |
 | Documents and media | Optional image access, audio transcription, and PDF document processing with configurable resource limits. |
 | Scheduled notifications | Authenticated proactive text delivery and an optional Hermes cron delivery plugin. |
@@ -77,7 +77,7 @@ Voice-message transcription is distinct from continuous live voice. Spoken respo
 
 With the appropriate tools and permissions, users can summarize documents, explore technical information, prepare reports, organize project information, generate content, review system status, or work with authorized connected services.
 
-The standard bridge passes an explicit permitted tool selection to Hermes. Protected actions use interactive approval workflows with authenticated user authorization; arbitrary affirmative text does not grant permission. The optional SDK callback components also support clarification contracts, but these are not automatically connected to the standard CLI or native Gateway interaction path.
+The standard bridge passes an explicit permitted tool selection to Hermes. The default finite CLI cannot answer interactive prompts. Protected command cards require the [authenticated gateway transport](docs/configuration.md#approval-transport); arbitrary affirmative text does not grant permission. The optional SDK callback components also support clarification contracts, but these are not automatically connected to the standard CLI or native Gateway interaction path.
 
 Trusted schedulers can send reports and alerts through authenticated delivery. The bundled Hermes cron plugin provides a separate optional delivery integration. Follow [automation setup](docs/automation.md) and verify an automatic scheduled run in the intended room. Reliable queued processing is distinct from detached native agent tasks, interruption, or automatic session resumption.
 
@@ -147,7 +147,7 @@ These commands describe the **standard CLI-backed bridge**. Native mode uses the
 | `/queue` | Explain long-task timeout settings. |
 | `/voice`, `/files`, `/send` | Show media/delivery guidance; these do not switch voice mode or send files. |
 | `/approve REQUEST_ID once`, `/deny REQUEST_ID` | Answer a protected-action prompt with the required authorization. |
-| `/stop` | Deny a pending approval; not a general process-stop command. |
+| `/stop` | Compatibility control only; for gateway cards use `/deny REQUEST_ID`. |
 
 Some clients intercept leading slashes. General help/status commands also accept forms such as `!status` or `bridge status`; job controls require their documented slash forms. Follow approval prompts exactly. See [commands, events, and approvals](docs/talk-events.md).
 

@@ -79,7 +79,7 @@ pf status                  # local hook settings, site reachability, cache usage
 
 After the first successful `pf download` or magnet seed on a machine, one line asks for a star. Set `PF_NO_STAR_HINT=1` or `PF_QUIET=1` to suppress it.
 
-`pf work` is deprecated in favor of `pf seed --build` (or `pf seed --budget SIZE --build` to also keep and seed what it builds). It still works for now, including `--once`, `--drain`, `--status`, `--allowance` and `--log-json`.
+`pf work` is deprecated in favor of `pf seed --build` (or `pf seed --budget SIZE --build` to also keep and seed what it builds). It still works for now, including `--once`, `--drain`, `--status`, `--allowance` and `--log-json`. `pf seed --status` and `pf seed --build --log-json` (also on `pf smart-seed`) replace its local worker status and event output.
 
 `pf work` streams queued models from Hugging Face into memory and builds their torrents without saving model bytes to disk. By default it processes one file at a time, saving completed pieces and the unfinished file's SHA-256 state every few seconds. Without the native hasher it saves progress at file boundaries. A job whose file list would make a `.torrent` over the 3 MB upload limit is given back before any file is hashed.
 
@@ -93,21 +93,25 @@ An interrupted run resumes its private checkpoint while the lease is active. A n
 
 The worker keeps sending renewal requests during submission and retry delays. If the lease expires before Pirate Face confirms the result, the worker checks the public catalogue for an approved torrent matching the infohash, repository and revision. A match confirms availability. Only Pirate Face can confirm who got credit. If the lookup is inconclusive, the worker keeps the hashes for a matching lease. Starting a different job replaces that checkpoint.
 
-When `pf smart-seed` stops cleanly, it saves resume data for torrents that finished checking and whose files have not changed since that check began. The next start re-adds those torrents without reading the files again, as long as every file still has the same size and modification time. The same goes for the per-file torrents it seeds. Any other torrent is checked as before. During that check, disk activity can be high even if nothing is uploading. On a large seed directory, allow the check to finish before treating the lack of uploads as a stall.
+As each held torrent finishes its check, `pf smart-seed` saves resume data for it, and again when it stops cleanly. The data is kept only while every file still has the size and modification time it had when the check began, and can be opened. The next start re-adds those torrents without reading the files again. A kill keeps whatever was saved for torrents whose check had already finished. The same goes for the per-file torrents it seeds. Any other torrent is checked as before. During that check, disk activity can be high even if nothing is uploading. On a large seed directory, allow the check to finish before treating the lack of uploads as a stall.
 
 Run `pf <command> --help` for every flag.
 
 ### Monitor a worker
 
 ```bash
-pf work --name box-1 --log-json   # write JSON events to stdout and human messages to stderr
-pf work --status                  # run in another terminal to see local workers
-pf work --status --name box-1 --json
+pf seed --build --name box-1 --log-json   # write JSON events to stdout and human messages to stderr
+pf seed --status                  # run in another terminal to see local Smart Seeding nodes and build workers
+pf seed --status --name box-1 --json
 ```
 
-`--status` reads the local checkpoint directory without an account key or network access. Use `--name` to select one worker. A stopped worker keeps its last snapshot.
+`pf smart-seed --status` and `pf smart-seed --build --log-json` work the same way. `pf work --status` and `pf work --log-json` are still available on the deprecated command.
 
-`--status --json` prints `{"schema": 1, "lanes": [...]}`. Each item describes one worker. The `active` field tells you whether that run still holds its lock. `--log-json` writes one event per line to stdout, with `"schema": 1` on every event. Human output goes to stderr. Both formats omit account keys, lease IDs and server messages.
+`--status` reads the local checkpoint directory without an account key or network access. It lists local Smart Seeding nodes, including download-only `pf seed --budget SIZE` runs without `--build`, and build workers. Use `--name` to select one worker or node. A stopped worker or node keeps its last snapshot.
+
+`--status --json` prints `{"schema": 1, "lanes": [...], "seeders": [...]}`. `lanes` describes build workers and `seeders` describes local Smart Seeding nodes; `pf work --status --json` still prints only `lanes`. Each item's `active` field tells you whether that run still holds its lock. `--log-json` requires `--build` and writes one event per line to stdout, with `"schema": 1` on every event. Human output goes to stderr. Both formats omit account keys, lease IDs and server messages.
+
+Smart Seeding node snapshots carry `name`, `phase`, `budget_bytes`, `held_bytes`, `torrents`, `peers`, `upload_Bps`, `download_Bps` and `updated_at`. They are refreshed about every ten seconds and on phase changes.
 
 Status rows and events share these fields:
 
@@ -145,7 +149,7 @@ With `--once`, errors that normally trigger `retrying` end the run as `failed`. 
 - A second node with a budget needs its own `--dir PATH`, because it uses that much more disk space.
 - `--hashing-threads N` (or `PF_HASHING_THREADS`) and `--connections N` apply to these builds. The defaults are one file at a time and 4 connections to Xet. Connections can be 1 to 8; the plain download link always uses one. A single large file still uses one hashing thread.
 - Without `--build` nothing is built, and models built earlier stay and are seeded.
-- The startup line names the worker. `pf work --drain --name NAME` stops its builds and leaves the seeding running.
+- The startup line names the worker. `pf work --drain --name NAME` stops its builds and leaves the seeding running. A build-only worker that holds no files ends once drained, as `pf work` does, so a supervisor can start it again.
 
 ## What Smart Seeding is doing
 
@@ -169,7 +173,7 @@ Schema 1 reports `upload_Bps` and `download_Bps` in payload bytes per second, `p
 
 ## Run it as a service
 
-`pf smart-seed` and `pf work` keep running until stopped. User units in [`systemd/`](systemd/) start them at login, restart them after a crash, and, with `loginctl enable-linger`, keep them running across reboots without a login session. No root needed. See [`docs/systemd.md`](docs/systemd.md).
+`pf smart-seed` and `pf seed --build` keep running until stopped. User units in [`systemd/`](systemd/) start them at login, restart them after a crash, and, with `loginctl enable-linger`, keep them running across reboots without a login session. No root needed. See [`docs/systemd.md`](docs/systemd.md).
 
 ## When a torrent is behind the listing
 

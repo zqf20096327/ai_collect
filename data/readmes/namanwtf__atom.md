@@ -170,18 +170,79 @@ No telemetry, no analytics, no account and no ATOM server. Every line of code is
 
 ## What's new
 
-**4.0.51, the current release**
+**4.0.58, the current release**
+
+- **One memory for your phone and your computer:** in ATOM on your phone, Settings > Linked devices has a new switch, "What ATOM remembers about you" (off until you turn it on). With it on, ATOM on your computer reads what your phone remembers, and Engram's notes and facts when Engram is linked, and looks there first when you ask about yourself ("where do I like to sit on trains?"). When it wants to save something there, it shows you the exact words and asks first, every time. A computer can never rewrite or clear your memory.
+- **Smaller computer downloads:** the packages carry only the parts of Java that ATOM uses: the Mac downloads are about 89 and 91 MB (were 111 and 113), Windows about 86 MB (was 103). Before a package is published it must now also link two ATOMs over an encrypted connection and make a secure web request, as well as draw its window.
+
+**4.0.57**
+
+- **The computer's own chat uses the computer:** in ATOM's window on your computer, ask about "my Downloads folder", "open this link" or "run npm test in my project", and ATOM does it on that computer. Before a terminal command, or before replacing a file that is already there, it asks you in the window. The switches under "What your phone may use here" still decide only what your phone may use.
+- **The phone finds the computer's files first:** while a computer is linked and connected, its tools are always offered to the AI on the phone (no extra step to load them), the AI is told that "my computer", "my laptop" or "my Mac" means those tools, and if it looks on the phone by mistake the error says where to look instead.
+- **Tested end to end on a real phone:** each release's phone tests now link the real computer app to the test phone and check that the phone reads a file on the computer, that a terminal command runs only after Yes, and that files outside the shared folders are refused.
+
+**4.0.56**
+
+<img src="docs/assets/desktop-window-sharing.png" width="70%" alt="ATOM's window on a computer, with 'What your phone may use here': Open links and files (on), See files in Documents, Downloads and Desktop (off), Run terminal commands, asks on the phone every time (off).">
+
+- **Your phone uses your computer:** with the phone linked, ask ATOM on the phone to "open the slides from Downloads on my computer", "what's in my Documents/Taxes folder", or "run git status in my project on the computer". The computer's window decides what the phone may use: opening links and files is on; seeing files in Documents, Downloads and Desktop, saving files there, and the terminal are off until you switch them on. Every terminal command and every file replacement is asked about on the phone first, and nothing outside those folders can be reached.
+- **Intel Macs get a package too:** `atom-desktop-<version>-mac-intel.dmg`, next to `mac-apple.dmg` for Apple chips.
+
+**4.0.55**
+
+<img src="docs/assets/desktop-window.png" width="70%" alt="ATOM's window on a computer: the left side shows 'Your phone' with a QR code to scan in ATOM on the phone, and the right side is the chat, with 'Choose an AI, then ask anything. ATOM uses your phone when it needs to.'">
+
+- **ATOM on your computer, nothing else to install:** each release now has packages with Java inside. Download `atom-desktop-<version>-mac-apple.dmg` (Macs with Apple chips), `atom-desktop-<version>-windows-x64.zip` (unzip, then open **ATOM.exe** in the ATOM folder) or `atom-desktop-<version>-linux-x64.deb` (Debian, Ubuntu). Open ATOM, press **Pair a phone**, and scan the code in ATOM on your phone. They are not signed by Apple or Microsoft yet, so the first start asks you to confirm: on a Mac, System Settings > Privacy & Security > **Open Anyway**; on Windows, More info > **Run anyway**.
+- **The window opens:** in 4.0.54 the window could not start from the zip (the commands worked). Fixed, and every release now starts the computer app and draws its window before it is published.
+- **Any other computer with Java 17 or newer** (Intel Macs too) can still use `atom-desktop-<version>.zip`: unzip it and run `bin/atom-desktop`.
+
+<details>
+<summary><b>Earlier: 4.0.54</b></summary>
+
+
+- **ATOM's window on your computer:** unzip `atom-desktop-<version>.zip` and run `bin/atom-desktop` (`bin\atom-desktop.bat` on Windows). Press **Pair a phone**, scan the code in ATOM on your phone, and chat with ATOM from the computer. It uses the phone when it needs to, and the phone's questions before anything risky show as **Allow** or **Don't allow**. One zip works on Linux, macOS and Windows (Java 17 or newer).
+- **Your phone finds your computer again by itself:** after a new Wi-Fi network or a router restart, the phone looks for the computer on your network for a few seconds and saves its new address. It still checks the computer's key every time, so no other computer can take its place.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.53</b></summary>
+
+- **Linked devices, the first step to ATOM on your computer:** pair your phone with a computer by scanning one QR code (Settings > Linked devices). The computer can then read the phone's notifications and use simple settings such as volume, alarms and Do Not Disturb. Texts, calls, contacts and calendar, and whole phone tasks like "text Maya I'm running late", stay off until you switch them on.
+- **Private by design:** no account and no server in the middle. The phone and the computer talk directly over your own network, encrypted, and each one only accepts the other's key from the pairing. Before anything risky, the phone's question shows on the computer, and nothing happens unless you say yes.
+- **Battery first:** the link runs only while the switch is on, with a notification you can turn it off from. It sends one check every 10 minutes, and a computer that was off is found again within 5 minutes.
+- **ATOM for computers:** each release now includes `atom-desktop-<version>.zip` (needs Java 17 or newer). `atom-desktop pair` shows the code. `atom-desktop chat` lets you talk to ATOM on the computer with your own AI provider and key, and it uses the phone's tools ("how much battery does my phone have?"). `atom-desktop mcp` lets other AI apps on your computer use your phone through the standard MCP protocol, with the same questions before risky steps.
+- **No more waiting on a dark screen:** when the AI pressed the power button by mistake in the middle of a task, the task waited up to ten minutes for someone to turn the screen back on. Now that same task turns the screen on again by itself. A phone with a lock still shows its lock screen and waits for you.
+- **Tested together:** a new phone test pairs the emulator with the computer app on the test machine. It reads notifications, is refused what is switched off, and reconnects without a new code after a restart.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.52</b></summary>
+
+- **Rename and move files directly:** ATOM can now rename or move a file or folder itself, in Downloads, Documents or anywhere on the phone, without opening a file manager. It never overwrites a file that is already there.
+- **Honest about hidden files:** without All files access, Android hides other apps' files, so a folder can look empty when it is not. ATOM now says so, asks once for the access, and understands that "Download" or "Documents" means the phone's own folder.
+- **Calls start even with two phone apps:** when another app can also make calls, Android used to ask which one to use and the call waited on that question. ATOM now starts the call through Android's own call service, the way your phone app does.
+- **The terminal helps while Linux installs:** plain file commands run right away in Android's own shell instead of waiting.
+- **Measured on real apps:** 4.0.51 passed 31 of the 32 everyday tasks (97%) in one full run with a full-size AI model. The one miss, renaming a file, now passes in 23 seconds.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.51</b></summary>
 
 - **No more one-minute freezes in busy apps:** when an app was slow to answer, one look at its screen could take over a minute. A quick look now stops after 2.5 seconds and a full screen read after 8 seconds, and ATOM carries on with what it has.
 - **New notes, events and lists are really new:** ATOM taps the app's New, Add or + button and fills in the form, never writes into a note that is already open, and checks the new item is in the app's list before it says it is done.
 - **Calendar without an account:** on a phone whose calendar keeps events only in the app, ATOM opens the app's new-event screen with the date, time, all-day and repeat already filled in, so only Save is left. A timer now counts as started only once the clock app shows it.
 - **Engram tells ATOM what is coming up:** ATOM can ask Engram for the birthdays and events in the next days (names and dates only), the first piece of Engram planning your day.
-- **Measured on real apps:** on the everyday-task benchmark with a full-size AI model, ATOM went from 26 of 35 tasks (74%) to 31 of 35 (89%) on a full run, and every one of the 35 has now passed at least once.
+- **Measured on real apps:** on the everyday-task benchmark with a full-size AI model, ATOM went from 25 of 32 tasks (78%) to 30 of 32 (94%) on a full run, and every one of the 32 has now passed at least once.
+
+</details>
 
 <details>
 <summary><b>Earlier: 4.0.50</b></summary>
 
-- **Tested on everyday tasks in real apps:** a new test set gives ATOM 35 everyday jobs in real open-source apps (alarms, timers, calendar events, contacts, texts, calls, notes, gallery, files and settings) and checks each result in the app itself, not ATOM's own words. It runs by hand or once a week, with a full-size AI model, so ATOM's success rate on real apps can be measured and improved.
+- **Tested on everyday tasks in real apps:** a new test set gives ATOM 32 everyday jobs in real open-source apps (alarms, timers, calendar events, contacts, texts, calls, notes, gallery, files and settings) and checks each result in the app itself, not ATOM's own words. It runs by hand or once a week, with a full-size AI model, so ATOM's success rate on real apps can be measured and improved.
 - **ATOM and Engram tested together:** the phone tests can now build Engram's test version on the same machine and run ATOM against it, so the two apps are checked together on every change. Only test versions trust each other this way; the published apps keep their fixed signing-key check.
 
 </details>

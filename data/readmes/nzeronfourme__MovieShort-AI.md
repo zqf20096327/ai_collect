@@ -2,14 +2,14 @@
 
 **Automatic movie clipping for YouTube Shorts** — intelligently extracts the best moments from full-length movies, crops them to 9:16 vertical format, adds proper subtitles, and prepares them for YouTube Shorts publishing.
 
-> Built with PySceneDetect, faster-whisper, FFmpeg, and LLM scoring (Yandex AI Studio DeepSeek V4 / Gemini / OpenRouter / OpenCode Zen).
+> Built with PySceneDetect, faster-whisper, FFmpeg, and LLM scoring (Yandex AI Studio DeepSeek V4 / Gemini / OpenRouter / OpenCode Go).
 
 ![Status](https://img.shields.io/badge/status-stable-green)
-![Python](https://img.shields.io/badge/python-3.9%20|%203.10%20|%203.11%20|%203.12%20|%203.13%20|%203.14-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/ffmpeg-required-007ACC?logo=ffmpeg&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Release](https://img.shields.io/github/v/release/nzeronfourme/MovieShort-AI)
+[![Release](https://img.shields.io/github/v/release/nzeronfourme/MovieShort-AI)](https://github.com/nzeronfourme/MovieShort-AI/releases/latest)
 
 ---
 
@@ -50,7 +50,7 @@ setup.bat
 run.bat
 ```
 
-Opens at `http://localhost:7860`.
+Opens at `http://localhost:7860`. Or grab a ready-made archive from [GitHub Releases](https://github.com/nzeronfourme/MovieShort-AI/releases/latest) and run `setup.bat` inside it.
 
 ### Screenshots
 
@@ -67,7 +67,7 @@ If you find this project useful, you can support it:
 
 #### Prerequisites
 
-- **Python 3.9+** (if missing, `setup.bat` shows a download link to python.org)
+- **Python 3.10+** (3.11–3.13 recommended; if missing, `setup.bat` shows a download link to python.org)
 - **FFmpeg** (auto-installed via `setup.bat`)
 - **NVIDIA GPU** (optional, speeds up transcription 5-10x)
 
@@ -77,7 +77,7 @@ If you find this project useful, you can support it:
 
 | Mode | Description |
 |------|-------------|
-| **Contextual (LLM)** | Default. Block-based pipeline: scenes merged into ~120s super-blocks with dialogue, cut count, RMS envelope. LLM batches by 4 for 1M models (deepseek-v4-flash, nemotron-3-ultra-free), 3 for 190-262K (big-pickle, mimo-v2.5-free, hy3-free, nemotron-3.5-lightning-free), 2 default blocks, returns clips with absolute timestamps. Validation + smart centering fallback. |
+| **Contextual (LLM)** | Default. Block-based pipeline: scenes merged into ~120s super-blocks with dialogue, cut count, RMS envelope. LLM batches by 4 for 1M-context models (deepseek-v4-flash, deepseek-v4.1-flash, kimi-k3, glm-5.4), 2 by default, returns clips with absolute timestamps. Validation + smart centering fallback. |
 | **Standard (no LLM)** | Random scene selection. No API key required. No clip names generated. |
 | **Manual** | Enter custom timestamps — clips are cut exactly at those points. |
 
@@ -109,14 +109,14 @@ If you find this project useful, you can support it:
 
 1. Get an API key from [OpenRouter](https://openrouter.ai/keys)
 2. Go to **Settings** in the app → Provider: **OpenRouter**
-3. Enter **API Key**, select model (default `stealth/ox-alpha`)
+3. Enter **API Key**, select model (default `deepseek/deepseek-chat-v3-0324`)
 4. Click **Verify key**
 
-#### OpenCode Zen
+#### OpenCode Go (subscription)
 
-1. Get an API key from [OpenCode Zen](https://opencode.ai/auth)
-2. Go to **Settings** in the app → Provider: **OpenCode Zen**
-3. Enter **API Key**, select model (default `nemotron-3-ultra-free`)
+1. Subscribe to [OpenCode Go](https://opencode.ai/console/go) ($10/month or higher plan) and create a personal API key in the Console
+2. Go to **Settings** in the app → Provider: **OpenCode Go**
+3. Enter **API Key**, select model (default `deepseek-v4.1-flash`, 1M context)
 4. Click **Verify key**
 
 ### Pipeline
@@ -126,7 +126,7 @@ If you find this project useful, you can support it:
 3. **Transcription** — faster-whisper (medium) once for the full movie
 4. **Block assembly** — Scenes carry metadata: dialogue pauses, cut count (action proxy), audio RMS envelope. Adjacent blocks are merged into ~120s super-blocks.
 5. **Silent block filter** — Blocks without dialogue are excluded entirely (no clips from silent scenes).
-6. **Batch LLM processing** — Super-blocks are grouped in batches of 4 for 1M models (deepseek-v4-flash, nemotron-3-ultra-free), 3 for 190-262K (big-pickle, mimo-v2.5-free, hy3-free, nemotron-3.5-lightning-free), 2 default. A single prompt `PROMPT_BATCH_TO_CLIPS` lists blocks with full dialogue, cut count, and pauses. LLM returns JSON with absolute timestamps and per-block indices.
+6. **Batch LLM processing** — Super-blocks are grouped in batches of 4 for 1M-context models (deepseek-v4-flash, deepseek-v4.1-flash, kimi-k3, glm-5.4), 2 by default. A single prompt `PROMPT_BATCH_TO_CLIPS` lists blocks with full dialogue, cut count, and pauses. LLM returns JSON with absolute timestamps and per-block indices.
 7. **Validation + fallback** — Per-block validation (duration 20-75s, score 1-10, within block bounds). If LLM returns no clips for a block but dialogue exists → `_find_best_window()` (smart centering).
 8. **Clip selection** — Score ≥ 7, diversity filter spreads clips across movie, deduplication (min gap 120s), short clip expansion.
 9. **FFmpeg processing** — Cut → 9:16 crop → subtitles → blurred background → 1080×1920
@@ -141,7 +141,7 @@ If you find this project useful, you can support it:
 
 **MovieShort AI** — автоматическая нарезка фильмов на YouTube Shorts. Интеллектуально извлекает лучшие моменты из полнометражных фильмов, обрезает их в вертикальный формат 9:16, добавляет субтитры и готовит к публикации.
 
-> Сделано с PySceneDetect, faster-whisper, FFmpeg и скорингом через LLM (Yandex AI Studio DeepSeek V4 / Gemini / OpenRouter / OpenCode Zen).
+> Сделано с PySceneDetect, faster-whisper, FFmpeg и скорингом через LLM (Yandex AI Studio DeepSeek V4 / Gemini / OpenRouter / OpenCode Go).
 
 ### Возможности
 
@@ -166,7 +166,7 @@ setup.bat
 run.bat
 ```
 
-Откроется `http://localhost:7860`.
+Откроется `http://localhost:7860`. Готовый архив можно скачать со страницы [GitHub Releases](https://github.com/nzeronfourme/MovieShort-AI/releases/latest) и запустить внутри `setup.bat`.
 
 ### Скриншоты
 
@@ -183,7 +183,7 @@ run.bat
 
 #### Зависимости
 
-- **Python 3.9+** (если нет — `setup.bat` покажет ссылку на python.org)
+- **Python 3.10+** (3.11–3.13 рекомендуются; если нет — `setup.bat` покажет ссылку на python.org)
 - **FFmpeg** (установится автоматически через `setup.bat`)
 - **NVIDIA GPU** (опционально, ускоряет транскрипцию в 5-10×)
 
@@ -193,7 +193,7 @@ run.bat
 
 | Режим | Описание |
 |-------|----------|
-| **Контекстный (LLM)** | По умолчанию. Block-based pipeline: сцены сливаются в супер-блоки ~120с с диалогом, сменами кадра, RMS. LLM батчами по 4 для 1M-моделей (deepseek, nemotron), по 3 для 190-262K, по 2 по умолчанию, возвращает клипы с абсолютными таймстемпами. Валидация + smart centering fallback. |
+| **Контекстный (LLM)** | По умолчанию. Block-based pipeline: сцены сливаются в супер-блоки ~120с с диалогом, сменами кадра, RMS. LLM батчами по 4 для 1M-моделей (deepseek-v4-flash, deepseek-v4.1-flash, kimi-k3), по 2 по умолчанию, возвращает клипы с абсолютными таймстемпами. Валидация + smart centering fallback. |
 | **Стандартный (без LLM)** | Случайный выбор сцен. Не требует API-ключа. Названия не генерируются. |
 | **Ручной** | Укажи таймкоды — программа нарежет клипы по ним. |
 
@@ -219,20 +219,20 @@ run.bat
 #### Gemini
 
 1. Получи ключ: [Google AI Studio](https://aistudio.google.com/apikey)
-2. Вставь API-ключ в **Settings** > **Gemini** — приложение само определит OpenRouter или Google AI
+2. Вставь API-ключ в **Settings** > **Gemini** и нажми **Verify key**
 
 #### OpenRouter
 
 1. Получи ключ: [OpenRouter](https://openrouter.ai/keys)
 2. В интерфейсе: **Settings** → провайдер **OpenRouter**
-3. Введи **API Key**, выбери модель (по умолчанию `stealth/ox-alpha`)
+3. Введи **API Key**, выбери модель (по умолчанию `deepseek/deepseek-chat-v3-0324`)
 4. Нажми **Verify key** — зелёный = работает
 
-#### OpenCode Zen
+#### OpenCode Go (подписка)
 
-1. Получи ключ: [OpenCode Zen](https://opencode.ai/auth)
-2. В интерфейсе: **Settings** → провайдер **OpenCode Zen**
-3. Введи **API Key**, выбери модель (по умолчанию `nemotron-3-ultra-free`)
+1. Подписка [OpenCode Go](https://opencode.ai/console/go) ($10/мес или выше) + персональный API-ключ в Console
+2. В интерфейсе: **Settings** → провайдер **OpenCode Go**
+3. Введи **API Key**, выбери модель (по умолчанию `deepseek-v4.1-flash`, контекст 1M)
 4. Нажми **Verify key** — зелёный = работает
 
 ### Пайплайн обработки
@@ -242,7 +242,7 @@ run.bat
 3. **Транскрипция** — faster-whisper (medium) распознаёт речь 1 раз для всего фильма
 4. **Сборка блоков** — Сцены получают метаданные: паузы в диалоге, количество смен кадра (косвенный показатель экшна), RMS-огибающая аудио. Соседние блоки сливаются в супер-блоки ~120с.
 5. **Фильтр тихих блоков** — Блоки без диалога полностью исключаются (клипы из них не делаются).
-6. **Батч LLM** — Супер-блоки группируются батчами по 4 для 1M-моделей (deepseek, nemotron), по 3 для 190-262K, по 2 по умолчанию. Один промпт `PROMPT_BATCH_TO_CLIPS` содержит блоки с полным диалогом, сменами кадра и паузами. LLM возвращает JSON с абсолютными таймстемпами и индексами блоков.
+6. **Батч LLM** — Супер-блоки группируются батчами по 4 для 1M-моделей (deepseek-v4-flash, deepseek-v4.1-flash, kimi-k3), по 2 по умолчанию. Один промпт `PROMPT_BATCH_TO_CLIPS` содержит блоки с полным диалогом, сменами кадра и паузами. LLM возвращает JSON с абсолютными таймстемпами и индексами блоков.
 7. **Валидация + fallback** — Поблочная проверка (длительность 20-75с, оценка 1-10, в границах блока). Если LLM не дала клипов для блока, но есть диалог → `_find_best_window()` (smart centering).
 8. **Выбор клипов** — Оценка ≥ 7, diversity-фильтр распределяет по фильму, дедупликация (мин. 120с), расширение коротких клипов.
 9. **FFmpeg обработка** — Нарезка → кроп 9:16 → субтитры → размытый фон → 1080×1920
@@ -257,23 +257,27 @@ MovieShort-AI/
 │   ├── pipeline.py      # Пайплайн обработки одного клипа
 │   ├── processor.py     # Person tracking (faces + HOG) + вертикальный кроп
 │   ├── batch.py         # Пакетная обработка фильма
-│   └── subtitle.py      # Генерация SRT (word-group, JSON persistence)
+│   └── subtitle.py      # Генерация SRT (word-group)
 ├── analyzers/
 │   ├── detector.py      # Стандартный режим (без LLM)
-│   ├── scene_analyzer.py# Детекция сцен, слияние, транскрипция
+│   ├── scene_analyzer.py# Детекция сцен, слияние, транскрипция (JSON-кэш)
 │   └── text_analyzer.py # LLM анализ (промпты, API, парсинг)
 ├── gui/
 │   └── app.py           # Gradio веб-интерфейс
 ├── utils/
 │   ├── ffmpeg_utils.py  # FFmpeg команды
+│   ├── font_manager.py  # Шрифты субтитров (скачивание/кэш)
 │   ├── user_config.py   # Сохранение настроек
 │   └── log_capture.py   # Захват лога для GUI
 ├── models/
-│   └── haarcascade_frontalface_default.xml
+│   ├── haarcascade_frontalface_default.xml
+│   └── haarcascade_profileface.xml
+├── tests/               # pytest unit-тесты
+├── screenshots/         # Скриншоты для README
 ├── output/              # Выходные файлы (создаётся автоматически)
 ├── requirements.txt     # Зависимости
-├── setup.bat           # Установка (venv + CUDA)
-└── run.bat             # Запуск
+├── setup.bat            # Установка (venv + CUDA)
+└── run.bat              # Запуск
 ```
 
 ### Технические детали

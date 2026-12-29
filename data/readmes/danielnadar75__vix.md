@@ -59,14 +59,17 @@ relative_number = true
 # Toggle soft line wrapping (default is true)
 wrap = true
 
-# Show top buffer tabline (default is false; toggle with :set tabline)
+# Show top buffer tabline (default is true; toggle with :set tabline / :set notabline / :set tabline!)
 tabline = true
+
+# Preserve terminal background transparency on base surfaces (default is false; :set transparent_bg!)
+transparent_bg = false
 
 # Sync default yanks to the system clipboard via OSC 52 (default is ""; valid: "", "unnamed", "unnamedplus")
 clipboard = "unnamedplus"
 
-# Set color theme (default is "default")
-# Available: "default", "catppuccin-mocha", "catppuccin-latte", "tokyo-night", "gruvbox"
+# Set color theme (default is "default" — Vix Obsidian)
+# Available: "default", "opencode", "catppuccin-mocha", "catppuccin-latte", "tokyo-night", "gruvbox"
 theme = "default"
 
 # Enable Tree-sitter syntax highlighting (default is true)
@@ -178,7 +181,7 @@ formatter = ["black", "-"]
 | **Terminal** | Teal/cyan status, live PTY hardware cursor (block) |
 | **Agents Sidebar** | Magenta/violet/orange accent, docked left session manager |
 
-`vix` supports 5 built-in color themes: `default`, `catppuccin-mocha`, `catppuccin-latte`, `tokyo-night`, and `gruvbox`. Run `:theme` (or `:colo` / `:colorscheme`) without arguments to open the interactive **Theme Picker** with live preview (`Enter` to apply, `Ctrl+s` to save to `~/.vixrc`, `Esc` to revert), pass a name directly with `Tab` completion (`:theme <name>` / `:colo <name>` / `:colorscheme <name>`), or configure `theme = "<name>"` in `~/.vixrc`.
+`vix` supports 6 built-in color themes: `default` (*Vix Obsidian*), `opencode`, `catppuccin-mocha`, `catppuccin-latte`, `tokyo-night`, and `gruvbox`. Run `:theme` (or `:colo` / `:colorscheme`) without arguments to open the interactive **Theme Picker** with live preview (`Enter` to apply, `Ctrl+s` to save to `~/.vixrc`, `Esc` to revert), pass a name directly with `Tab` completion (`:theme <name>` / `:colo <name>` / `:colorscheme <name>`), or configure `theme = "<name>"` and `transparent_bg = true` in `~/.vixrc`.
 
 ### Motions
 | Category | Keys |
@@ -303,7 +306,8 @@ Live streaming search across **project files** (`.gitignore`-aware, walking the 
 | `:<line>` | Jump to line |
 | `:set wrap` | `wrap` / `nowrap` / `wrap!` (toggle soft line wrapping) |
 | `:set rnu` | `rnu` / `relativenumber` / `nornu` / `norelativenumber` / `rnu!` |
-| `:set tabline` | `tabline` / `notabline` / `tabline!` (aliases `tl` / `notl` / `tl!`; opt-in buffer tabline) |
+| `:set tabline` | `tabline` / `notabline` / `tabline!` (aliases `tl` / `notl` / `tl!`; default: on) |
+| `:set transparent_bg` | `transparent_bg` / `notransparent_bg` / `transparent_bg!` (aliases `trans` / `notrans` / `trans!` or `transbg` / `notransbg` / `transbg!`; preserve terminal transparency) |
 | `:set clipboard=<mode>` | `unnamedplus` / `unnamed` / `` (empty disables; Tab completion supported; syncs default yanks via OSC 52) |
 | `:tabs all\|files\|agents\|terms` | Filter visible tabline buffers by kind (shows active filter pill & Agent/Terminal status badges) |
 | `:term [cmd]` | Open a PTY terminal buffer in the active pane (`:terminal` alias; defaults to `$SHELL`) |
@@ -333,8 +337,8 @@ Live streaming search across **project files** (`.gitignore`-aware, walking the 
 | `:e <file>` / `:e!` | Edit / Reload |
 | `:b <n>` / `:bn` / `:bp` | Switch buffers |
 | `<leader>h` / `<leader>l` / `gT` / `gt` | Previous / next buffer (tabline navigation) |
-| `<leader>1`–`<leader>9` | Jump directly to buffer 1–9 in tabline order |
-| `:bd` / `:bd!` | Delete buffer |
+| `<leader>1`–`<leader>9` | Jump directly to buffer 1–9 in tabline order (pressing `<leader>` reveals `1`–`9` badges on tabs) |
+| `:bd` / `:bd!` | Delete buffer (activates the next tab in tabline order when closing the active buffer) |
 | `:ls` | List active buffers |
 | `:w` / `:wa` | Write / Write All |
 | `:q` / `:qa` / `:qa!` / `:wqa` / `:x` | Quit / Quit All / Write & Quit |
@@ -368,14 +372,17 @@ Live streaming search across **project files** (`.gitignore`-aware, walking the 
 | `:vterm [cmd]` / `:sterm [cmd]` | Open a live terminal buffer in a vertical / horizontal split |
 | `:agent [cmd]` | Launch an AI agent buffer (`claude`, `agy`, `codex`, `aider`, `opencode` auto-promote) |
 | `Ctrl+Space` or `Ctrl+\ Ctrl+n` | Toggle between live `Mode::Terminal` and colored grid-native **Terminal Vi Copy Mode** (`[COPY · i:live]`, full ANSI/RGB colors preserved) |
-| Vi Copy Mode keys | `hjkl`, `w`/`b`/`e`, `{`/`}`, `0`/`$`/`^`, `gg`/`G`, `Ctrl+d`/`Ctrl+u`, `Ctrl+b`/`Ctrl+f`, `PageUp`/`PageDown`, `/` & `?` search (`n`/`N`, `:noh`), `v`/`V`/`Ctrl+v` visual selection + `y`/`"+y` yank, `]c`/`[c` (`OSC 133;A` prompt jump), `c` (inline review comment), `]m`/`[m` (jump terminal comments) |
+| Vi Copy Mode keys | `hjkl`, `w`/`b`/`e`, `{`/`}`, `0`/`$`/`^`, `gg`/`G`, `Ctrl+d`/`Ctrl+u`, `Ctrl+b`/`Ctrl+f`, `PageUp`/`PageDown`, `zz`/`zt`/`zb` (viewport align), `/` & `?` search (`n`/`N`, `:noh`), `v`/`V`/`Ctrl+v` visual selection + `y`/`"+y` yank, `]c`/`[c` (`OSC 133;A` prompt jump), `c` (inline review comment), `]m`/`[m` (jump terminal comments) |
 | Terminal Comment Popup (`c` in Copy Mode / Visual) | `Enter` saves to `.git/vix-review.json` (in-memory outside git repos); `Ctrl+s` saves & pastes formatted quote+body into the live PTY via bracketed paste (without Enter so you can review/append); `Ctrl+r` toggles resolved; `Ctrl+d` deletes; `Esc` cancels |
 | `Ctrl+Space` / `i` / `Enter` (in Vi Copy Mode) | Snap back to bottom and return to live `Mode::Terminal` |
 | `R` / `:TermRestart` / `:TermResume` | Resume an exited terminal/agent in-place via signed `OSC 7577` metadata (or restart fresh), preserving tab slot & custom name (`:TermRestart!` forces a fresh restart) |
 | `PageUp` / `PageDown` | Forwarded to PTY in live `Mode::Terminal`; use `Shift+PageUp` / `Shift+PageDown` on primary-screen terminals to scroll local scrollback |
 | Mouse Wheel & Click (SGR 1006) | Forwards SGR 1006 wheel/click/drag events (`\x1b[<64;col;rowM` / `\x1b[<65;col;rowM`) to alt-screen agents (`π`, `claude`, `codex`, `htop`), translates Alternate Scroll (`?1007h`), scrolls primary-screen terminals, file panes, Git Diff, and sidebars, and focuses split panes on left-click |
-| `<leader>a` / `:Agents` | 2-state toggle for the unified **Agents & Terminals** sidebar (closes from anywhere if open, otherwise opens/switches to Agents; Blocked-first urgency sorting) |
-| Sidebar keys (`AgentsSidebar`) | `j`/`k` navigate, `Enter` open, `n` new terminal, `a` new agent, `r` rename, `R` restart exited session, `x`/`d` kill, `f` filter (`All`/`Agents`/`Terms`), `Ctrl+l` focus editor, `q`/`Esc` close |
+| `<leader>a` / `:Agents` | 2-state toggle for the unified **Global Agent Inbox** sidebar (closes from anywhere if open, otherwise opens/switches to Inbox; Blocked-first urgency sorting across workspaces) |
+| Sidebar keys (`AgentsSidebar`) | `j`/`k` navigate, `/` live filter (`Enter` locks, `Esc` clears), `Tab` toggle `all`/`current` workspace scope, `Enter` open, `n` new terminal, `a` new agent, `r` rename, `R` restart exited session, `x`/`d` kill, `f` filter (`All`/`Agents`/`Terms`), `Ctrl+l` focus editor, `q`/`Esc` close |
+| `<leader>w` / `<leader>fw` / `:ws` | `<leader>w` toggles the **Workspaces** sidebar (`ws \| files \| git \| inbox`, keeping pinned-first registration order within the local projects list and within each parent repository's worktrees list); `<leader>fw` or bare `:ws` opens the workspace fuzzy picker (MRU order); commands: `:ws <name\|path>`, `:ws add <path>`, `:ws wt <branch> [base]`, `:ws next`, `:ws prev`, `:ws close[!]` (`]w`/`[w` cycle workspaces; rename `r`, pin `p`, remove `x` live in `<leader>w`; in New Worktree modal, `Tab` toggles `origin/main` when present) |
+| Workspaces keys (`WorkspacesSidebar`) | `j`/`k` navigate, `/` live filter (`Enter` locks, `Esc` clears), `Enter` switch, `a` add folder, `w` new Git worktree (`Tab` toggles `HEAD` / `origin/main`, `Ctrl+a` spawns agent), `r` rename, `p` pin, `x`/`d` remove/delete, `q`/`Esc` close |
+| Terminal File-Link Click & `gf` Preview | Click a file path (or press `gf` in copy mode) inside a terminal/agent buffer to open a transient right-side preview split (italic tab + `preview  q:close` header badge; press `q` to dismiss) |
 | `:tabs all\|files\|agents\|terms` | Filter the top tabline by buffer kind with live Agent/Terminal status badges |
 | `<leader>fb` + `Tab` | Cycle the Buffer Picker type filter (`All` → `Files` → `Agents` → `Terms`) |
 
@@ -398,7 +405,7 @@ Live streaming search across **project files** (`.gitignore`-aware, walking the 
 ### Git Paired Workbench & Inline Diff Review
 
 Vix includes a built-in Git Paired Workbench for seamless version control and continuous diff review:
-- **Git Sidebar (`<leader>g` or `:Git`)**: 2-state toggle (closes immediately from anywhere when Git is open, or opens/switches to Git from another sidebar). Browse modified files and hunks, or press `Tab` to toggle between **Changes** (working tree) and **Commits** (commit-by-commit review).
+- **Git Sidebar (`<leader>g` or `:Git`)**: 2-state toggle (closes immediately from anywhere when Git is open, or opens/switches to Git from another sidebar). Browse modified files and hunks, press `/` to live-filter files or commits (`Enter` locks, `Esc` clears), or press `Tab` to toggle between **Changes** (working tree) and **Commits** (commit-by-commit review).
 - **Continuous Diff**: Press `Enter` on any file or commit in the sidebar to open a continuous diff view showing all hunks. Use standard Vim motions to navigate and review.
 - **Commits View (`Tab`)**: Switch between `Changes` and `Commits` from either the sidebar or the diff pane to inspect commit history with full inline review comment support.
 - **Hunk Management**: Stage (`s`), unstage (`u`), or discard (`x`) individual hunks or whole files directly from the sidebar or the diff view (Changes view).
@@ -440,10 +447,13 @@ Vix includes a built-in Git Paired Workbench for seamless version control and co
 | `v` | Open selected file in a vertical split |
 | `s` | Open selected file in a horizontal split |
 | `.` | Toggle hidden files (dotfiles) |
-| `R` | Refresh file tree |
+| `R` | Refresh file tree (also auto-refreshes live on external/terminal filesystem changes) |
 | `a` | Create new file or folder (floating prompt; append `/` for directory) |
 | `r` | Rename selected file or folder (floating prompt) |
 | `d` | Delete selected file or folder (floating confirmation prompt) |
+| `y` / `x` / `p` | Copy / cut / paste selected file or directory (inline `[copy]` / `[cut]` badges; non-destructive copy naming) |
+| `Y` | Copy workspace-relative path to unnamed register (and OSC 52 when enabled) |
+| `/` | Live recursive filter across files/directories (`Enter` locks for navigation, `Esc` clears) |
 | `q` / `Esc` | Close file explorer sidebar or return focus to editor |
 
 Floating CRUD popups (`a` to create, `r` to rename, `d` to delete) appear centered over the workspace with interactive prompts, input handling, and validation.

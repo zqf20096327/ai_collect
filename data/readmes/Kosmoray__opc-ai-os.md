@@ -70,6 +70,8 @@ Most "agent skill" repositories fail in real engineering and business work for t
 
 ## 🧮 16 Zero-Dependency Stdlib Python CLI Tools (`scripts/`)
 
+[Run the valve quote example](./examples/valve-quote/) to see how one setup fee changes a 15-unit order. [Try the quote check online in Chinese](https://dayanqianji.com/products/quote-guard/?utm_source=github&utm_medium=repo&utm_campaign=quote#sim-s02).
+
 Every tool below runs offline on **Python 3.9+ standard library only** (`0` third-party packages, `0` API keys, instant CI integration, all industry calculators support `--demo` and `--json`):
 
 | CLI Script | Domain | What It Computes / Blocks Deterministically |

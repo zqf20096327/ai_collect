@@ -8,7 +8,7 @@
 
 **[▶ Take the tour: ten real screens from the desktop and phone apps → aasc.work/tour](https://aasc.work/tour)** · [Download](https://aasc.work/download) · [Docs](https://aasc.work/docs)
 
-<img src="static/screenshots/aasc-dashboard-new-theme.jpg" alt="The LIVE view with the optional 3D scene: sessions grouped into project rooms" width="100%">
+<img src="static/screenshots/aasc-dashboard-new-theme.jpg" alt="The LIVE view in 3D: an office with a room per project and a robot at a desk for every session" width="100%">
 
 ---
 
@@ -71,10 +71,10 @@ Start the dashboard (it registers its hooks), then run `claude` or `codex` in an
 - **Subagents and usage** — the **AGENTS** tab shows a session's subagents as they work; the header shows model, effort, context used and your 5-hour and weekly plan limits.
 - **Project browser & transcript** — file tree, fuzzy find, Markdown/TeX/PDF/image viewers, full conversation search, history.
 - **Ask about a selection** — explain or translate highlighted text in a floating AI session; **REVIEW** keeps every answer.
-- **Agenda** — a personal to-do list with priorities, tags and due dates.
+- **Agenda** — a to-do board with Pending, Working, Reviewing and Shipped columns, priorities, tags and due dates. Sessions move their own task along it.
 - **Resources** — catalogue of your skills, commands, rules, agents, MCP servers and memory (secrets masked; host only), with usage counts and uninstall. **Project Sync** keeps a project folder in step with an SSH server.
 - **Central sessions** (off by default) — one Claude or Codex session watches and steers the others over MCP; anything that's yours to decide asks you first.
-- **Themes & 3D** — ten themes, tunable sounds, rebindable shortcuts, optional 3D cyberdrome.
+- **Themes & 3D** — ten themes, tunable sounds, rebindable shortcuts, optional 3D office in 13 styles.
 
 📺 [58-second intro](https://github.com/coding-by-feng/ai-agent-session-center/releases/download/v2.10.40/aasc-product-introduction.mp4) · [12-minute walkthrough](https://github.com/coding-by-feng/ai-agent-session-center/releases/download/v2.10.40/aasc-full-product-walkthrough.mp4) (recorded at v2.10.40)
 

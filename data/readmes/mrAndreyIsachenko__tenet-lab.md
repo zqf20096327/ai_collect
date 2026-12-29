@@ -1,6 +1,8 @@
-# Tenet Lab (`tenet-lab`) — Declarative, Execution-Verified LLM Compaction & Weight Surgery
+# Tenet Lab (`tenet-lab`) — Instant GGUF / Ollama X-Ray, Hybrid-MoE Launcher & Declarative Model Compiler
 
-**A 3-floor model compiler built around the model itself: (1) Declarative Recipes (`tenet build tenet.toml` / `.yml`) that drive `~52%` streaming Sparse MoE compaction, `<think>` & filler subspace surgery, and `~4–35 MB` native `.gguf` / PEFT LoRA or `CKA-GGUF` / `MLX` / `FP8` export; (2) Disaggregated `Host-PLE` memory with custom CUDA/Metal kernels ([`tenet-lab/compact-moe`](https://huggingface.co/kernels/tenet-lab/compact-moe), [`tenet-lab/quant-snap-lancet`](https://huggingface.co/kernels/tenet-lab/quant-snap-lancet)) plus zero-PyTorch GGUF HTTP-Range X-ray & `<5 ms` header repair (`tenet inspect`); and (3) a Sandbox & `Paired-SAFE` verification gate (`0` router drift, FP8/Q4 crest `<= 3.20`, [`SecGym-Eval`](https://github.com/tenet-lab/SecGym-Eval) `0`-FP abstention).**
+**One zero-PyTorch command (`uvx tenet-lab`) scans your GPU/VRAM and local Ollama & Hugging Face GGUF cache in <2s — catching broken agentic `chat_template` tool-calling, poisoned Ollama `PARAMS` stop tokens, and over-quantized MoE routers/MTP heads, repairing 20 GB `.gguf` headers in-place in <5 ms, and printing exact hybrid VRAM/RAM `llama-server` flags (`--moe-cache-mib`, `-ot` CPU PLE/Engram, safe MTP).**
+
+Need the model itself to fit smaller hardware? **`tenet build tenet.toml`** compiles custom open-weight checkpoints end-to-end: (1) `~52%` streaming Sparse MoE compaction, `<think>` & filler subspace surgery, and `~4–35 MB` native `.gguf` / PEFT LoRA or `CKA-GGUF` / `MLX` / `FP8` export; (2) disaggregated `Host-PLE` memory with custom CUDA/Metal kernels ([`tenet-lab/compact-moe`](https://huggingface.co/kernels/tenet-lab/compact-moe), [`tenet-lab/quant-snap-lancet`](https://huggingface.co/kernels/tenet-lab/quant-snap-lancet)); and (3) a Sandbox & `Paired-SAFE` verification gate (`0` router drift, FP8/Q4 crest `<= 3.20`, [`SecGym-Eval`](https://github.com/tenet-lab/SecGym-Eval) `0`-FP abstention).
 
 [![PyPI](https://img.shields.io/pypi/v/tenet-lab.svg)](https://pypi.org/project/tenet-lab/)
 [![CI](https://github.com/mrAndreyIsachenko/tenet-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/mrAndreyIsachenko/tenet-lab/actions/workflows/ci.yml)
@@ -24,6 +26,9 @@
 ## 30-Second Quickstart — 5s Zero-PyTorch Plan & 1-Click Colab T4
 
 ```bash
+# Instant 0-arg local scan (0 GB downloaded, no PyTorch): auto-detect VRAM, X-ray local Ollama/HF GGUFs & print llama-server flags
+uvx tenet-lab
+
 # Path A — declarative plan in 5s (0 GB weights downloaded, no PyTorch):
 uvx --from tenet-lab tenet build --init compact-moe -o tenet.toml && uvx --from tenet-lab tenet build tenet.toml --dry-run
 
@@ -99,7 +104,7 @@ tenet lint ./my_dataset.jsonl --json
 > **Security note:** repository PR gating now lives in [`Edere`](https://tenet-lab.org/edere.html); offline model evaluation uses `tenet audit`.
 
 <details>
-<summary><strong>More CLI workflows: Sator Square Umbrella (<code>v0.4.1</code>), Full MoE checkpoints, Host-PLE verifier &amp; hybrid VRAM planner</strong></summary>
+<summary><strong>More CLI workflows: Sator Square Umbrella (<code>v0.4.4</code>), Full MoE checkpoints, Host-PLE verifier &amp; hybrid VRAM planner</strong></summary>
 
 ```bash
 # Install Sator Square Umbrella (pulls ereme-box>=0.3.0 & edere-eval>=0.3.0 zero-dep companions)
@@ -433,7 +438,7 @@ M E T E R   -> meter-scan  (Web: Lighthouse-style Agent Web Readiness scanner)
 | **`EREME`** | [`ereme-box`](https://pypi.org/project/ereme-box/) | `ereme` | [mrAndreyIsachenko/ereme-box](https://github.com/mrAndreyIsachenko/ereme-box) | Executes untrusted patches inside zero-dirty ephemeral worktrees & Seatbelt profiles |
 | **`METER`** | [`meter-scan`](https://pypi.org/project/meter-scan/) | `meter` | [mrAndreyIsachenko/meter-scan](https://github.com/mrAndreyIsachenko/meter-scan) | Audits `robots.txt`, `llms.txt`, and DOM semantics for browser-agent readiness |
 
-*(Run `tenet` or `tenet about` in any terminal to view the live `G = Gᵀ` square directory.)*
+*(Run `tenet about` or `tenet square` in any terminal to view the live `G = Gᵀ` square directory.)*
 
 ---
 

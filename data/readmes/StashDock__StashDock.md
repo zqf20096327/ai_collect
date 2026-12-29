@@ -154,9 +154,9 @@ StashDock is licensed under GNU AGPL v3.
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=stashdock%2Fstashdock&amp;type=date&amp;legend=top-left">
+<a href="https://www.star-history.com/?repos=stashdock%2Fstashdock&amp;type=date&amp;legend=top-left&amp;logscale=true">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=StashDock/StashDock&amp;type=date&amp;legend=top-left&amp;theme=dark" />
-    <img alt="StashDock Star History" src="https://api.star-history.com/chart?repos=StashDock/StashDock&amp;type=date&amp;legend=top-left" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=StashDock/StashDock&amp;type=date&amp;legend=top-left&amp;logscale=true&amp;theme=dark" />
+    <img alt="StashDock Star History (log scale)" src="https://api.star-history.com/svg?repos=StashDock/StashDock&amp;type=date&amp;legend=top-left&amp;logscale=true" />
   </picture>
 </a>

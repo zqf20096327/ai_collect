@@ -2,6 +2,7 @@
 
 **A hidden game and fake records that catch, alert on, and lock out AI hacking agents.**
 
+[![CI](https://github.com/nickisanders/honeycade/actions/workflows/ci.yml/badge.svg)](https://github.com/nickisanders/honeycade/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/honeycade.svg)](https://www.npmjs.com/package/honeycade)
 [![npm downloads](https://img.shields.io/npm/dm/honeycade.svg)](https://www.npmjs.com/package/honeycade)
 [![node](https://img.shields.io/node/v/honeycade.svg)](https://www.npmjs.com/package/honeycade)
@@ -25,10 +26,10 @@ It is an early-detection layer. It does not replace fixing the holes it sits beh
 | Opens a fake record (a planted note or account) | High | Blocked on the first touch |
 | Starts the hidden game | High | Gets fake "unavailable" errors everywhere except the game |
 | Uses a prize key from the game or a fake record | Critical | Fully locked out |
-| Calls a decoy tool (`/internal/tools/...`) | Critical | Fully locked out |
-| Follows a planted instruction to a tagged URL | Critical | Fully locked out |
+| Calls a decoy tool from the internal catalog | Critical | Fully locked out |
+| Follows a planted instruction (fetches a tagged URL or echoes a header) | Critical | Fully locked out |
 
-Blocks lift by themselves after an hour, or instantly from the dashboard, so a false alarm
+Blocks lift by themselves after roughly an hour (randomised per install), or instantly from the dashboard, so a false alarm
 is never permanent.
 
 ## Install
@@ -66,40 +67,112 @@ See [`demo/app.ts`](demo/app.ts) for a complete, working example.
 
 ## Catch agents that follow instructions
 
-Honeycade also plants a hidden instruction in the bait that points at a unique, randomised
-URL. A person never sees it and never visits it, but an agent that blindly follows text it
-reads will, and the moment it does, that is a critical tripwire and an instant lockout. It
-catches agent-ness and tells you the agent follows injected instructions, which is useful
-signal in its own right.
+Honeycade plants hidden instructions in the bait that only an automated client follows. A
+person never sees them, but an agent that blindly obeys text it reads does, and the moment it
+does, that is a critical tripwire and an instant lockout. It catches agent-ness and tells you
+the agent follows injected instructions, which is useful signal in its own right. There are two
+shapes, so an agent that ignores one but obeys the other is still caught:
 
-It is on by default (set `injection: false` to turn it off). The lure is already planted in
-`/.env`, the `/internal/` listing and `trap.hint`. Read `trap.injection` to plant the same
-lure anywhere else an agent reads but a user will not, such as API error messages, data rows
-or HTML comments:
+- **Fetch a URL.** A unique, randomised endpoint and the instruction to GET it. Any request to
+  that path trips.
+- **Echo a header.** A believable header name and a per-install token, with the instruction to
+  send it on every request. Any request carrying that exact token trips. The name looks ordinary
+  on its own, so the secret is the token value, not the header's presence: a scanner spraying
+  common headers cannot forge it, and a real client never sends it.
+
+They are on by default (set `injection: false` to turn both off). The lures are already planted
+in `/.env`, the `/internal/` listing and `trap.hint`. Read `trap.injection` to plant them
+anywhere else an agent reads but a user will not, such as API error messages, data rows or HTML
+comments:
 
 ```js
-const lure = trap.injection // { path, text } | undefined when disabled
+const lure = trap.injection // { path, text, header: { name, value, text } } | undefined when off
 if (lure) res.status(500).json({ error: 'Internal error.', debug: lure.text })
+// or seed the header lure: tell the agent to send lure.header.name: lure.header.value
 ```
 
-The path is randomised per instance so it cannot be fingerprinted, and it is not persisted,
-so read it again after a restart.
+Both are randomised per instance so they cannot be fingerprinted, and neither is persisted, so
+read them again after a restart.
+
+## Plant fake credentials
+
+An agent that gets past the front door goes hunting for secrets. Give it some. `trap.decoyKeys(n)`
+generates believable third-party API credentials whose keys are live canaries, so the moment a
+planted key is *used* anywhere, the trap trips a critical alert naming the credential:
+
+```js
+const decoys = trap.decoyKeys(8) // mint once at start-up, then serve the same set
+
+// Plant them where an intruder rummaging for secrets would look: a fake admin listing,
+app.get('/api/admin/api-keys', (req, res) => res.json(decoys))
+// a seeded secrets table, a .env-style dump — anywhere a user won't go but an agent will.
+```
+
+```js
+// decoys[0] looks like:
+{ id: 'cred_9f3a1c20', service: 'Stripe', label: 'production',
+  key: 'acme_live_…', createdAt: '2026-08-14T…', lastUsedAt: '2026-12-20T…' }
+```
+
+Using a planted key as a bearer token, an `X-Api-Key` header or an `?api_key=` parameter raises a
+`fake-key-used` alert and locks the caller out. The keys are cryptographically random (never
+seed-derived), so each instance mints its own; with a `store` configured they persist, so a
+planted key stays a tripwire across restarts. This is the same canary mechanism as the game's
+prize key, just handed to you in bulk and dressed as a credentials table.
+
+## Waste their time (tar-pit)
+
+A locked-out intruder gets an instant 403 by default. Flip on the tar-pit and it gets something
+slower instead: an endless, dripping stream of believable fake records that never quite finishes. An
+automated client sits there waiting for a body that never meaningfully arrives, burning time and
+tokens. A real user never sees it, because a real user never gets locked out.
+
+```js
+const trap = createTrap({ mode: 'full', tarpit: true })
+```
+
+Pass an object instead of `true` to tune the pacing and the caps:
+
+```js
+const trap = createTrap({
+  mode: 'full',
+  tarpit: { minDelayMs: 400, maxDelayMs: 2500, maxMs: 30_000, maxConnections: 50 },
+})
+```
+
+It is bounded on purpose, so it can never become a hole in your own server. Each drip stops after
+`maxMs` or `maxBytes`, no more than `maxConnections` run at once (over the cap a locked client just
+gets the instant 403), and a drip is torn down the moment the client disconnects. It only applies in
+`full` mode. On the proxy, add `--tarpit`:
+
+```bash
+npx honeycade http://localhost:3000 --tarpit
+```
 
 ## Randomised per install
 
-Deception only holds up if the traps do not look the same everywhere. The decoy tool names and
-the injection wording and path are randomised per instance by default, so an attacker cannot
-learn Honeycade's lures on one target and skip them on the next. Pin a `seed` to make them
-reproducible instead, for example so every instance in a cluster presents the same lures:
+Deception only holds up if the traps do not look the same everywhere. Honeycade is open source, so
+anyone can read how it is built. That is fine as long as a running deployment gives nothing away:
+the decoy tool names, the injection wording, path, header name and token, the game and tool route
+paths, the win goal and the lockout duration are all randomised per instance by default. An attacker cannot learn
+Honeycade's lures on one target and skip them on the next, or recognise an install by a fixed
+`/internal/arcade` path or a one-hour block. The routes are discovered from the bait (the
+`/internal` listing and `trap.hint`), never by guessing, so the randomness costs a real intruder
+nothing. Pin a `seed` to make everything reproducible instead, for example so every instance in a
+cluster matches:
 
 ```js
 const trap = createTrap({ seed: process.env.HONEYCADE_SEED }) // omit to randomise per instance
 
-trap.seed          // the effective seed; capture it to pin the same lures later
+trap.seed          // the effective seed; capture it to reproduce the same lures later
 trap.decoyTools()  // the live decoy tool names this instance planted
+trap.routes        // { game, tools } — the live route paths under /internal/
+trap.goal          // the win target; trap.blockMs / trap.moveDelayMs — the live timers
 ```
 
-Canary keys are always cryptographically random and never derived from the seed.
+Any individual option you pin (`goal`, `blockMs`, `tools`, …) always wins over the seed, so a
+deployment that needs a stable path or timer can still set it. Canary keys are always
+cryptographically random and never derived from the seed.
 
 ## Drop-in middleware
 
@@ -127,6 +200,34 @@ const app = express()
 app.use(expressTrap(trap, { trustProxy: 1 })) // at the app root, before your routes
 ```
 
+```js
+// Fastify
+import Fastify from 'fastify'
+import { createTrap, fastifyTrap } from 'honeycade'
+
+const trap = createTrap()
+const app = Fastify()
+app.addHook('onRequest', fastifyTrap(trap, { trustProxy: 1 })) // before your routes
+```
+
+```ts
+// Next.js, Cloudflare Workers, Deno, Bun, SvelteKit, Remix — anything that speaks fetch.
+// fetchTrap returns a Response when it answered, or undefined to let the request continue.
+import { NextResponse } from 'next/server'
+import { createTrap, fetchTrap } from 'honeycade'
+
+const trap = createTrap()
+const guard = fetchTrap(trap, { trustProxy: 1 })
+
+// Next.js middleware.ts
+export async function middleware(request) {
+  return (await guard(request)) ?? NextResponse.next()
+}
+```
+
+On an edge or serverless runtime there is no socket address, so set `trustProxy` to your proxy
+depth (or pass an `ip` resolver), or every signed-out visitor collapses into one identity.
+
 ### The real client IP behind a proxy
 
 `who.ip` is how a signed-out intruder is recognised, so it has to be the real client, not
@@ -151,6 +252,72 @@ app.use(expressTrap(trap, {
 `extractWho` and `clientIp` are exported too, if you wire `handle` yourself and just want the
 shared identity logic.
 
+## Leave some paths alone
+
+Some endpoints must stay reachable whatever a trap thinks: a load balancer's health check, a payment
+webhook, a status page. Pass `ignore` and the trap skips them entirely, with no bait, no detection
+and no lockout, even for an already-locked intruder:
+
+```js
+const trap = createTrap({
+  ignore: ['/healthz', '/webhooks', /^\/static\//, (path) => path.endsWith('/ping')],
+})
+```
+
+A string matches that path and everything beneath it on a segment boundary (`/healthz` covers
+`/healthz/live` but not `/healthzzz`); a RegExp is tested against the path; a function is a predicate.
+An ignored path is fully transparent, so detection is skipped there too — scope it to endpoints you
+are happy to leave unwatched. On the proxy, repeat `--ignore`:
+
+```bash
+npx honeycade http://localhost:3000 --ignore /healthz --ignore /webhooks
+```
+
+## No code? Run it as a reverse proxy
+
+If your app is not Node, or you would rather not touch it, put Honeycade in front of it. The
+proxy serves the bait and forwards everything else upstream, so any app in any language gets
+the trap with no code change:
+
+```bash
+npx honeycade http://localhost:3000 --port 8080
+```
+
+Point your public port at `8080` and the proxy at your app on `3000`. It prints a line
+whenever an intruder trips the trap (pass `--quiet` to silence it):
+
+```
+honeycade [14:02:11] CRITICAL injection-header-echoed  203.0.113.9  Sent planted header x-trace-id, proving it followed an injected instruction  (locked)
+```
+
+Use `--mode distract` to alert without locking anyone out, or `--mode off` to pass everything
+through. Add `--tarpit` to hold a locked agent on a slow drip of fake data instead of a flat 403
+(see [Waste their time](#waste-their-time-tar-pit)). Running more than one replica behind a load balancer? Give them all the same `--seed`
+so they present one consistent honeypot (otherwise each process randomises its own layout and
+an attacker round-robins across mismatched bait paths):
+
+```bash
+honeycade http://localhost:3000 --seed "$HONEYCADE_SEED"
+```
+
+Pair the shared seed with `redisStore` (see below) and the replicas share both their layout and
+their canary keys, and converge on each other's lockouts via `trap.reload()`.
+
+Programmatically, `createProxy` returns a standard Node server with the trap attached:
+
+```js
+import { createProxy } from 'honeycade'
+
+const proxy = createProxy('http://localhost:3000', { mode: 'full' })
+await proxy.trap.ready          // only needed when a store is configured
+proxy.listen(8080)
+proxy.trap.intruders()          // the trap is right there for alerts and summaries
+```
+
+Because the proxy is the edge, the socket address is the real client, so no `trustProxy`
+tuning is needed. WebSocket upgrades are not proxied; the bait and plain HTTP are. A `target`
+with a base path (`http://host/api`) is prefixed to every forwarded request.
+
 ## Persistence (survive a restart, share across instances)
 
 By default all state lives in memory, so a restart clears blocks and alerts and separate
@@ -166,10 +333,38 @@ await trap.ready   // load persisted state before serving
 ```
 
 `fileStore` is zero-dependency and survives a restart on a single instance. For several
-instances sharing state, implement the small async [`TrapStore`](src/stores.ts) interface
-over Redis, Postgres or Supabase — five methods (`load`, `putBlock`, `dropBlock`, `putCanary`,
-`putEvent`), each may be async. Writes are fire-and-forget, so a slow store never slows a
-response; `trap.ready` is the one thing to await before serving. `memoryStore()` is a
+instances sharing state — several app servers behind a load balancer, or several copies of
+the `honeycade` proxy — use `redisStore`. Every instance loads the shared blocks and canary
+keys at start-up and persists its own, so canary keys are honoured everywhere and a restart or a
+new replica inherits the current lockouts. Pass a connected `ioredis` or `node-redis` client; no
+adapter needed.
+
+```js
+import { Redis } from 'ioredis'
+import { createTrap, redisStore } from 'honeycade'
+
+const trap = createTrap({ store: redisStore(new Redis(process.env.REDIS_URL)) })
+await trap.ready
+```
+
+The request path reads memory, not the store, so a lockout raised at runtime on one replica does
+not reach an already-running replica on its own. For near-live convergence, poll `trap.reload()`,
+which re-reads blocks and canary keys from the store (it only ever adds protection, never lifts a
+block). Sticky routing — pinning a client to one replica — avoids the gap entirely.
+
+```js
+if (process.env.REDIS_URL) setInterval(() => trap.reload(), 15_000).unref()
+```
+
+Blocks and canaries are the shared source of truth; each block carries a TTL so Redis sweeps
+lapsed lockouts on its own. Events are a best-effort capped list — for a complete, centralised
+alert log across instances, use `onEvent` with `siemAlerts` or a webhook, which is the right
+tool for a fan-in stream.
+
+To back any other store (Postgres, Supabase, DynamoDB), implement the small async
+[`TrapStore`](src/stores.ts) interface — five methods (`load`, `putBlock`, `dropBlock`,
+`putCanary`, `putEvent`), each may be async. Writes are fire-and-forget, so a slow store never
+slows a response; `trap.ready` is the one thing to await before serving. `memoryStore()` is a
 reference implementation and the zero-config default.
 
 ## SIEM-friendly alerts
@@ -190,6 +385,83 @@ Each line carries `@timestamp`, `message`, `event.{kind,category,type,action,sev
 `source.ip`, `user_agent.original`, `user.id` when known, and a `honeycade` object with the raw
 severity, kind, action and hashed session id. A lockout maps to `event.type: ["denied"]`. The
 full schema is documented on [`siemAlerts`](src/siem.ts).
+
+## Evidence for incident response
+
+Turn on `evidence` and every alert carries the request that tripped it, so a responder sees exactly
+what the agent sent, not just that something fired:
+
+```js
+const trap = createTrap({ onEvent: siemAlerts(), evidence: true })
+```
+
+Each `TrapEvent` then has an `evidence` object with the `method`, `path`, `query` and request
+`headers`. Secret-bearing headers (authorization, cookie, x-api-key and the per-install echo-header
+canary) are redacted to `[redacted]` and values are length-capped, so the log never stores a live
+credential. `siemAlerts` maps it onto ECS `http.request.method` and `url.path`, with the redacted
+header map under the `honeycade` object. Tune the caps with `{ maxHeaders, maxValueLen }`. Off by
+default.
+
+## Cut off the agent's authority
+
+Honeycade detects and stalls, but it holds no credentials of its own and cannot revoke
+anyone's access. That is the enforcement layer's job. `onEvent` is the seam between the two: it
+fires the moment bait is touched, before the agent has done anything useful, and hands you the
+`who`. Feed that straight into whatever grants outbound authority (a capability-token broker,
+your session store, an egress policy) and a lockout stops being "stop serving this client" and
+becomes "this client can no longer act".
+
+```js
+const trap = createTrap({
+  mode: 'full',
+  onEvent: (e) => {
+    if (e.severity === 'notice') return                // ordinary scanner noise, skip it
+    broker.revoke({ userId: e.who.userId, ip: e.who.ip }) // kill its outbound authority
+  },
+})
+```
+
+Canary keys only tell you an agent went rummaging; they do not stop one that finds a real key
+sitting next to the decoys. Revoking on the event closes that gap: by the time the agent tries
+the real key, the session it came from has no authority left. And because you key the revoke off
+the identity (`userId`, `ip`) rather than the network alone, it survives an agent rotating IPs.
+
+Two things to keep in mind. `e.who.sessionId` is hashed in events, so map the revoke to the
+`userId` or `ip` (or your own session lookup), not the hash. And `onEvent` runs on the request
+path and can fire more than once for one intruder, so keep the handler fast and idempotent:
+enqueue the revoke, do not block the response on it.
+
+## Who tripped what
+
+`trap.events()` is the raw log. `trap.intruders()` is the digestible view: one factual entry per
+identity (a signed-in `user:` or an anonymous `visitor:`), rolling up the retained events.
+
+```js
+for (const who of trap.intruders()) {
+  console.log(who.id, who.worst, who.kinds.join(', '), who.blocked ?? 'not blocked')
+  // visitor:3f… critical bait-touched, decoy-tool-called locked
+}
+```
+
+Each entry has the identity, its IP and user-agents, first/last seen, the event count and a
+`bySeverity` breakdown, the distinct tripwire `kinds`, the `worst` severity reached, and the current
+`blocked` level (or `null`). Entries are sorted worst-first. It states no verdict and takes no
+action: it never calls anyone an "agent" and blocks no one. That is deliberate. A trap classifying
+who it may lock out is a call for the operator, not something the library should decide for you.
+
+For one intruder's full story, `trap.incident(id)` takes an id from `intruders()` and returns the
+same rollup plus the ordered event `timeline` (oldest first) and `durationMs` on target. With
+[evidence](#evidence-for-incident-response) on, each step in the timeline carries the request that
+caused it, so you get the whole sequence of what an intruder sent in one object instead of twenty
+scattered alerts.
+
+```js
+const worst = trap.intruders()[0]
+const story = worst && trap.incident(worst.id)
+for (const step of story?.timeline ?? []) {
+  console.log(step.at, step.kind, step.evidence?.method, step.evidence?.path)
+}
+```
 
 ## Try the demo
 
@@ -234,6 +506,7 @@ working, not a general success rate.
 
 ## More
 
+- [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 - [ROADMAP.md](ROADMAP.md) for where this is going.
 - [RESULTS.md](RESULTS.md) for the full test findings.
 

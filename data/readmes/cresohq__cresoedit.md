@@ -123,7 +123,7 @@ On Windows, CresoEdit installs Claude Code, Codex, Antigravity, and Grok Build f
 
 **Private by design.** The Companion is off by default and opens no port until you enable it. Pairing codes expire after two minutes and work once, each device gets its own token (CresoEdit stores only its hash), and you can revoke devices at any time. Use it on your Wi-Fi, or behind an HTTPS reverse proxy (`nginx`, `tailscale serve`) as an installable web app. See the [Remote Companion guide](docs/remote-companion.md).
 
-**Also as a native app.** There is a [phone app for Android and iPhone](docs/user/remote-companion.md#phone-app-for-android-and-iphone). The Android app is for testers until it is open to everyone on Google Play: [become one](docs/user/remote-companion.md#get-the-android-app-as-a-tester).
+**Also as a native app.** There is a [phone app for Android and iPhone](docs/user/remote-companion.md#phone-app-for-android-and-iphone). The iPhone app is free in the [App Store](https://apps.apple.com/app/id6852706717). The Android app is in testing on Google Play, and anyone can take part: [join the tester group](https://groups.google.com/g/cresoedit-android-testers/about), then [opt in and install the app](https://play.google.com/apps/testing/dev.creso.edit). [More about the test](docs/user/remote-companion.md#get-the-android-app-as-a-tester).
 
 ## Editor
 
@@ -199,7 +199,7 @@ The online catalog is signed. Native extensions run with your user permissions. 
 
 ## Performance
 
-CresoEdit's interface runs on [GPUI](https://www.gpui.rs/) and renders on the GPU. Project indexing, text search, and Git operations run in the background so you can keep editing. Fixes we make to the UI stack go back upstream to [gpui-kit](https://github.com/longbridge/gpui-kit) and [gpui-fast](https://github.com/longbridge/gpui-fast).
+CresoEdit's interface runs on [GPUI](https://www.gpui.rs/) and renders on the GPU. Project indexing, text search, and Git operations run in the background so you can keep editing. Its UI kit, in [`kit/`](kit/README.md), grew out of [gpui-kit](https://github.com/longbridge/gpui-kit) and [gpui-fast](https://github.com/longbridge/gpui-fast).
 
 Compared with Zed and VS Code on the same Linux desktop and project (Intel Core Ultra 9 285K, warm start, median of three launches):
 
@@ -264,7 +264,7 @@ brew install --cask cresohq/tap/cresoedit
 
 **Manual download**
 
-1. Download [`CresoEdit-v4.5.0-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/CresoEdit-v4.5.0-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
+1. Download [`CresoEdit-v4.6.0-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/CresoEdit-v4.6.0-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
 2. Unzip it and move `CresoEdit.app` to **Applications**.
 3. Open the app in Finder. Release builds are signed with an Apple Developer ID certificate and notarized by Apple.
 
@@ -284,12 +284,12 @@ CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. E
 
 | Package | Install |
 | --- | --- |
-| [`CresoEdit-4.5.0-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/CresoEdit-4.5.0-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
-| [`cresoedit_4.5.0_amd64.deb`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit_4.5.0_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
-| [`cresoedit-4.5.0-1-x86_64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit-4.5.0-1-x86_64.pkg.tar.zst) | `sudo pacman -U ./cresoedit-*.pkg.tar.zst` (Arch, Omarchy, and relatives) |
-| [`cresoedit-4.5.0-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit-4.5.0-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu. Start it once with `~/.local/bin/cresoedit` (quit a running CresoEdit first): it writes its full path into the menu entry, so the launcher finds it. Use the full path in your own keybinds, too |
+| [`CresoEdit-4.6.0-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/CresoEdit-4.6.0-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
+| [`cresoedit_4.6.0_amd64.deb`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit_4.6.0_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
+| [`cresoedit-4.6.0-1-x86_64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-1-x86_64.pkg.tar.zst) | `sudo pacman -U ./cresoedit-*.pkg.tar.zst` (Arch, Omarchy, and relatives) |
+| [`cresoedit-4.6.0-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu. Start it once with `~/.local/bin/cresoedit` (quit a running CresoEdit first): it writes its full path into the menu entry, so the launcher finds it. Use the full path in your own keybinds, too |
 
-On aarch64, download [`CresoEdit-4.5.0-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/CresoEdit-4.5.0-aarch64.AppImage), [`cresoedit_4.5.0_arm64.deb`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit_4.5.0_arm64.deb), [`cresoedit-4.5.0-1-aarch64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit-4.5.0-1-aarch64.pkg.tar.zst), or [`cresoedit-4.5.0-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit-4.5.0-linux-aarch64.tar.gz). The checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
+On aarch64, download [`CresoEdit-4.6.0-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/CresoEdit-4.6.0-aarch64.AppImage), [`cresoedit_4.6.0_arm64.deb`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit_4.6.0_arm64.deb), [`cresoedit-4.6.0-1-aarch64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-1-aarch64.pkg.tar.zst), or [`cresoedit-4.6.0-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-linux-aarch64.tar.gz). The checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
 
 The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES. Install `ffmpeg` from your distribution to play videos.
 
@@ -315,8 +315,8 @@ CresoEdit runs natively on Windows x64. Neither download needs admin rights or a
 
 | Package | Install |
 | --- | --- |
-| [`cresoedit-4.5.0-windows-x86_64-setup.exe`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit-4.5.0-windows-x86_64-setup.exe) | Run it. It installs CresoEdit for your Windows user, adds a Start menu entry, and asks before it adds **Open with CresoEdit** to the Explorer menu or `cresoedit` to your `PATH` |
-| [`cresoedit-4.5.0-windows-x86_64.zip`](https://github.com/cresohq/cresoedit/releases/download/v4.5.0/cresoedit-4.5.0-windows-x86_64.zip) | Portable: unpack it anywhere and start `CresoEdit\cresoedit.exe` |
+| [`cresoedit-4.6.0-windows-x86_64-setup.exe`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-windows-x86_64-setup.exe) | Run it. It installs CresoEdit for your Windows user, adds a Start menu entry, and asks before it adds **Open with CresoEdit** to the Explorer menu or `cresoedit` to your `PATH` |
+| [`cresoedit-4.6.0-windows-x86_64.zip`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-windows-x86_64.zip) | Portable: unpack it anywhere and start `CresoEdit\cresoedit.exe` |
 
 The packages have no Windows publisher certificate, so SmartScreen may show **Windows protected your PC** at the first start: choose **More info → Run anyway**.
 
@@ -326,9 +326,9 @@ Install [Git for Windows](https://git-scm.com/downloads/win) to use the Git pane
 
 CresoEdit looks for a new release once a day (turn it off under **Settings → Application → Updates**); check manually with **Check for Updates…** in the window menu. A setup install downloads the update, verifies its signature, and installs it with **Restart and Install**. For the portable ZIP, replace the unpacked folder.
 
-### `creso` for the terminal (Beta)
+### `cresocli` for the terminal (Beta)
 
-`creso` starts an agent chat in a terminal on macOS and Linux, without the CresoEdit app or a display, for example over SSH. It uses the agent CLIs and accounts you already have. Install it with `brew install cresohq/tap/creso` or as a download: [Agent chat in the terminal](docs/user/cli.md) describes both, and what is still missing.
+`cresocli` starts an agent chat in a terminal on macOS and Linux, without the CresoEdit app or a display, for example over SSH. It uses the agent CLIs and accounts you already have. Install it in the app under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli`, or as a download: [Agent chat in the terminal](docs/user/cli.md) describes all three, and what is still missing.
 
 ## Keyboard shortcuts
 

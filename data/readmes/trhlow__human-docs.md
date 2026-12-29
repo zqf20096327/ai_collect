@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-2.13.0-blue" alt="Phiên bản 2.13.0">
+    <img src="https://img.shields.io/badge/version-2.14.2-blue" alt="Phiên bản 2.14.2">
     <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
     <a href="https://github.com/trhlow/human-docs/actions/workflows/test.yml"><img src="https://github.com/trhlow/human-docs/actions/workflows/test.yml/badge.svg" alt="Kiểm thử trên GitHub Actions"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="Giấy phép MIT"></a>
@@ -93,7 +93,7 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
 
 ### docx-layout: trình bày tệp Word
 
-- 13 quy tắc nhóm F cho chữ, đoạn, tiêu đề, bảng, ảnh, danh sách, kiểm tra trước khi giao, thuộc tính tệp, lề theo mẫu hoặc bộ định dạng, trích dẫn và tham chiếu chéo bấm được.
+- 14 quy tắc nhóm F cho chữ, đoạn, tiêu đề, bảng, ảnh, danh sách, công thức, kiểm tra trước khi giao, thuộc tính tệp, lề theo mẫu hoặc bộ định dạng, trích dẫn và tham chiếu chéo bấm được.
 - Hai bộ định dạng dựng sẵn, dùng khi trường hay nơi thực tập không phát mẫu:
 
   | Bộ | Dùng cho | Điểm chính |
@@ -102,8 +102,8 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
   | `report` | Báo cáo thực tập, báo cáo công việc | 1. / 1.1. / 1.1.1., đoạn thụt đầu dòng 1,27 cm |
 
 - Thông số của `thesis` chọn từ khảo sát quy định trình bày của 22 trường (26/11/2026): một lựa chọn vào bộ định dạng khi chiếm từ 80 % số văn bản có nêu nó.
-- `scripts/word_style.py` dựng tệp: `setup`, `table`, `picture`, `paragraph`, `references`, `toc`, `bullets`, `steps`, `code`, `metadata`, `smart_quotes`. Số chú thích, trích dẫn “[1]” và tham chiếu “Bảng 1.2” là trường của Word: thêm, bớt bảng hay nguồn rồi cập nhật trường thì số tự đổi, bấm vào thì tới đúng chỗ.
-- `scripts/check_docx.py` tìm chữ màu (và chữ mất màu của mẫu), tiêu đề gõ số tay hay có đường kẻ, chú thích và trích dẫn gõ số tay, liên kết trỏ tới dấu trang không có, ảnh cắt bằng Word, ô bảng xuống dòng còn một chữ, chữ lỗi trường Word, tham chiếu tới bảng, hình, tài liệu không có, số chú thích trùng; dựng trên mẫu của trường thì thêm `--template mau.docx` để so style, khổ giấy và lề với mẫu thay cho mặc định; nếu `humanize-writing` nằm cạnh thì quét luôn văn phong của chữ trong tệp.
+- `scripts/word_style.py` dựng tệp: `setup`, `table`, `picture`, `paragraph`, `references`, `toc`, `bullets`, `steps`, `equation`, `code`, `metadata`, `smart_quotes`. Danh sách có thể nhiều cấp. Công thức là đối tượng công thức của Word, sửa được trong Word. Số chú thích, trích dẫn “[1]” và tham chiếu “Bảng 1.2” là trường của Word: thêm, bớt bảng hay nguồn rồi cập nhật trường thì số tự đổi, bấm vào thì tới đúng chỗ.
+- `scripts/check_docx.py` tìm chữ màu (và chữ mất màu của mẫu), tiêu đề gõ số tay hay có đường kẻ, chú thích và trích dẫn gõ số tay, liên kết trỏ tới dấu trang không có, ảnh cắt bằng Word, ô bảng xuống dòng còn một chữ, chữ lỗi trường Word, tham chiếu tới bảng, hình, tài liệu không có, số chú thích trùng, danh sách thụt lệch, công thức lệch tâm hay tràn lề; dựng trên mẫu của trường thì thêm `--template mau.docx` để so style, khổ giấy và lề với mẫu thay cho mặc định; nếu `humanize-writing` nằm cạnh thì quét luôn văn phong của chữ trong tệp.
 
 ### academic-thesis: kiểm chứng và bảo vệ
 
@@ -247,7 +247,15 @@ Khi phản biện, một số mô hình có thể đánh giá quá nặng nhữn
 
 Với tài liệu Word, cần kiểm tra lại mục lục và số trang trong cả Word lẫn PDF trước khi nộp.
 
-Chi tiết nằm trong [kết quả nghiệm thu 2.13.0](specs/2.13.0-acceptance-results.md).
+Khi dựng trên mẫu của trường, hãy so phần cố định như tiêu đề và khối ký với tệp mẫu. Agent có thể đổi khoảng cách đoạn ở đó.
+
+Tệp dựng bằng 2.13.0 trở về trước mà có cả danh sách bước và danh mục tài liệu tham khảo thì cần xem lại số của danh mục: số có thể nối tiếp các bước, như “3.” thay cho “[1]”. Cài bản mới không tự sửa tệp cũ.
+
+Tệp có danh sách nhiều cấp dựng bằng 2.14.0 cũng cần mở ra xem lại cấp và số thứ tự, vì bản đó có thể lùi cấp một số bước mà không báo. Từ 2.14.2, danh sách con thiếu ý cha làm script dừng với `ValueError`; [CHANGELOG](CHANGELOG.md) có cách viết lại. Máy vẫn không biết một ý nằm ở cấp hai có đúng ý bạn không, nên hãy xem cấp danh sách trên trang Word.
+
+Lời giao của agent có thể nói đã sửa hoặc đã kiểm nhiều hơn thực tế. Hãy đối chiếu với tệp trước khi bỏ qua bước tự kiểm.
+
+Chi tiết nằm trong kết quả nghiệm thu [2.14.2](specs/ds-03-acceptance-results.md), [2.14.0](specs/2.14.0-acceptance-results.md) và [2.13.0](specs/2.13.0-acceptance-results.md).
 
 - Máy quét văn phong báo dấu hiệu, chưa phải lỗi chắc chắn. Văn trang trọng hay dùng từ nối không tự động là văn AI; nhiều dấu hiệu dồn trong một đoạn mới đáng sửa.
 - Tệp Word khác yêu cầu của trường hay khoa: đưa tệp mẫu cho agent.
@@ -276,7 +284,13 @@ Mục này dành cho bản cài bằng `npx skills`. Đừng nhờ Codex chạy 
 
 Vẫn không được thì cài đè bằng lệnh cài ban đầu: `npx skills add trhlow/human-docs -g -a codex`. Không dùng được `npx` thì tải `humanize-writing.zip`, `docx-layout.zip` và `academic-thesis.zip` ở trang [Releases](https://github.com/trhlow/human-docs/releases/latest), giải nén đè lên ba thư mục cùng tên trong `%USERPROFILE%\.agents\skills\`, giữ ba thư mục nằm cạnh nhau.
 
-Kiểm tra đã lên bản 2.13.0: mở `%USERPROFILE%\.agents\skills\academic-thesis\references\review.md`, tìm "ĐỀ XUẤT BIÊN TẬP". Bản 2.12.0 không có cụm này.
+Kiểm tra đã lên bản 2.14.2, trong cùng cửa sổ Command Prompt:
+
+```
+findstr /c:"parent = not nested" "%USERPROFILE%\.agents\skills\docx-layout\scripts\word_style.py"
+```
+
+Lệnh in ra một dòng là đã có bản mới. Không in gì thì vẫn là 2.14.0 hoặc cũ hơn.
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
@@ -288,17 +302,23 @@ Cần Python 3, `python-docx`; `pymupdf` và `pyyaml` để chạy đủ như CI
 pip install python-docx pymupdf pyyaml
 python skills/humanize-writing/scripts/check.py --selftest
 python skills/docx-layout/scripts/check_docx.py --selftest
+python tests/docx-layout/lists.py
+python tests/docx-layout/formulas.py
+python tests/docx-layout/nghiem_thu.py --selftest
 python tests/release/zip.py --selftest
 claude plugin validate --strict .
 ```
 
-| Bộ kiểm thử | Lệnh | Kết quả (25/12/2026, Python 3.13, python-docx 1.2.0) |
+| Bộ kiểm thử | Lệnh | Kết quả (28/12/2026, Python 3.13, python-docx 1.2.0) |
 |---|---|---|
 | Máy quét văn phong | `check.py --selftest` | `selftest ok` |
 | Máy quét tệp Word | `check_docx.py --selftest` | `selftest ok` |
+| Danh sách, ca L01 đến L13 | `lists.py` | `14/14 ca đạt` |
+| Công thức, ca M01 đến M25 | `formulas.py` | `25/25 ca đạt` |
+| Bộ chấm phiên thử | `nghiem_thu.py --selftest` | `selftest ok: 4 lời giải đúng, 52 bản cố ý làm sai` |
 | Đóng gói phát hành | `zip.py --selftest` | `zip: selftest ok` |
 
-[GitHub Actions](.github/workflows/test.yml) chạy ba selftest và kiểm frontmatter của `SKILL.md` bằng YAML chặt trên Windows, macOS và Linux sau mỗi lần push. Thay đổi về trình bày còn phải dựng một tệp mẫu, xuất PDF và xem trang; quy trình đầy đủ ở [AGENTS.md](AGENTS.md).
+[GitHub Actions](.github/workflows/test.yml) chạy các lệnh Python ở trên và kiểm frontmatter của `SKILL.md` bằng YAML chặt trên Windows, macOS và Linux sau mỗi lần push. Thay đổi về trình bày còn phải dựng một tệp mẫu, xuất PDF và xem trang; quy trình đầy đủ ở [AGENTS.md](AGENTS.md).
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
@@ -332,6 +352,7 @@ claude plugin validate --strict .
 | Thông số và nguồn của hai bộ định dạng | [skills/docx-layout/references/profiles.md](skills/docx-layout/references/profiles.md) |
 | Khảo sát quy định trình bày của 22 trường | [skills/docx-layout/references/survey.md](skills/docx-layout/references/survey.md) |
 | Thu thập nội dung cho tài liệu mới | [skills/docx-layout/references/gather.md](skills/docx-layout/references/gather.md) |
+| Công thức trong Word | [skills/docx-layout/references/formulas.md](skills/docx-layout/references/formulas.md) |
 | Cách làm và các bẫy của python-docx | [skills/docx-layout/references/word-howto.md](skills/docx-layout/references/word-howto.md) |
 
 Thông số của `thesis` lấy từ khảo sát 22 trường. `report` là mặc định của skill, chọn trong khoảng Nghị định 30/2020/NĐ-CP cho phép với văn bản hành chính; đoạn quy định được trích nguyên văn trong `profiles.md`.

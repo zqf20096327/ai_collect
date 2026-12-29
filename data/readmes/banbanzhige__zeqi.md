@@ -250,7 +250,7 @@
 
 > **0-Key 查名片 + 国产模型原生联网拆穿画饼岗，据实逐岗改简历，还能直连你已有的外部 AI**
 
-- **0-Key 职场名片直拉 + 统一 AI 模型池与原生联网背调**：免大模型 Key 即可直拉智联公开企业名片与职Q员工口碑/面经；支持在「设置 → 模型与服务」配置多套 **DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI / 本机 Ollama** 渠道并按场景分配主备路由（429 限流自动单跳容灾、内置本地用量账本），免搜索 Key 原生联网查裁员与舆情、敢劝退画饼岗，缺证据诚实标 **「未知（?）」**。
+- **0-Key 抽屉前置背调 + 统一 AI 模型池与原生联网背调**：岗位详情抽屉首屏免大模型 Key 即可直拉智联公开企业名片、职Q员工口碑/面经并一键跳转牛客/爱企查/小红书等核查；支持在「设置 → 模型与服务」配置多套 **DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI / 本机 Ollama** 渠道（含自定义请求头）并按场景分配主备路由（429 限流自动单跳容灾、内置本地用量账本），免搜索 Key 原生联网查裁员与舆情、敢劝退画饼岗，缺证据诚实标 **「未知（?）」**。
 - **脱敏核对 + 据实逐岗改简历**：简历发 AI 前经「脱敏核对弹窗」逐字确认；按真实经历生成 JD 关键词三列对齐、改写清单与净化定制版完整简历（支持 A4 PDF 导出与 Boss 高清图简），绝不编造经历。
 - <a id="mcp-assistant"></a>**内置本地 MCP 助手（免重复买 Key）**：按需开启本机 `127.0.0.1` MCP 服务，直连 **Claude Desktop / Cherry Studio / Cursor / Antigravity** 查行情、筛好岗并将背调与改简历建议回写工作台；原简历永久硬脱敏、严禁自动投递，详见 **[本地 MCP 接入指南](doc/MCP-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97.md)**。
 
@@ -300,7 +300,7 @@
 
 | 步骤 | 做什么 | 说明 |
 | :---: | :--- | :--- |
-| **1** | **接入常用大模型** | 填入 DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI / Ollama 的 API Key 一键测通（通义千问 / 智谱 / Kimi 支持原生联网背调免额外搜索 Key；暂没有也可先跳过，或后续通过本地 MCP 直连你已有的外部 AI 客户端） |
+| **1** | **接入常用大模型** | 填入 DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI / Ollama 的 API Key 一键测通（支持自定义请求头；通义千问 / 智谱 / Kimi 支持原生联网背调免额外搜索 Key；暂没有也可先跳过，或将随包附带的 `不会配置-拖给豆包或DeepSeek问.txt` 拖给常用聊天 AI 一步步陪跑，亦可通过本地 MCP 直连外部 AI 客户端） |
 | **2** | **扫码登录或免登录开扫** | 择栖专用窗口扫码登录 Boss / 智联 / 猎聘 / 51job / 广西人才网 / 外聘网并只读同步原积累；也可直接免登录使用「央国企 / 事业单位招聘」与公告筛岗 |
 | **3** | **上传简历建档** | 导入 PDF / Word / Markdown 或复用在线简历，本地提取并在「发送前脱敏核对弹窗」人工确认后再由 AI 提炼画像 |
 | **4** | **15 秒偏好与排雷** | 设定城市（支持「全国」）、薪资底线、学历/外包等红线与权重（支持应届/校招预设）；因出厂默认不预置黑名单，可在向导内直接点选常用全局黑名单或顺手填写现东家/雷词（后续随时可在「求职意向 → 避坑与红线」补充），并按需设好高分择优推送阈值、每日简报与水位闸 |
@@ -411,7 +411,7 @@
   - **[@Acfufu](https://github.com/Acfufu)**：主导扩充跨行业内置技能词库至 217 条与英文别名（[#15](https://github.com/banbanzhige/zeqi/pull/15)）、新增多方向采集「分配比重」微调面板（[#18](https://github.com/banbanzhige/zeqi/pull/18)）、完成 macOS Tauri 2 桌面壳跨平台适配与包外数据隔离（[#19](https://github.com/banbanzhige/zeqi/pull/19)），并推动完善贡献守则与安全披露渠道（[#7](https://github.com/banbanzhige/zeqi/issues/7) / [#8](https://github.com/banbanzhige/zeqi/pull/8)）。
   - **[@newma-wcis](https://github.com/newma-wcis)**：贡献 NAS / Linux 单卷 Docker 化部署方案（`Dockerfile`、`docker-compose.yml`、`/data` 持久化入口与部署文档，[#22](https://github.com/banbanzhige/zeqi/pull/22)），并主笔实现 Docker 二期内置开源 Chromium 与单端口认证远程扫码画布（[#23](https://github.com/banbanzhige/zeqi/issues/23) / [#29](https://github.com/banbanzhige/zeqi/pull/29)）。
   - **[@JRsCalendar](https://github.com/JRsCalendar)**：持续贡献多项高精度修复与回归测试，涵盖央国企公告字段与内置目录升级（[#51](https://github.com/banbanzhige/zeqi/pull/51) / [#57](https://github.com/banbanzhige/zeqi/pull/57)）、年薪折算与底薪红线边界、远程画布窄屏与自动重连、更新记录当前版本标记及多项推荐与复盘修复。
-  - **[@welt-42](https://github.com/welt-42)**：贡献湖北省属国企 4 家官网招聘源与湖北人才网直达卡（[#24](https://github.com/banbanzhige/zeqi/issues/24)）。
+  - **[@welt-42](https://github.com/welt-42)**：贡献湖北省属国企 4 家官网招聘源与湖北人才网直达卡（[#24](https://github.com/banbanzhige/zeqi/issues/24)），并扩充物业安保/蓝领服务内置技能词条（[#9](https://github.com/banbanzhige/zeqi/issues/9) / [#65](https://github.com/banbanzhige/zeqi/pull/65)）。
   - **[@Karthika-0612](https://github.com/Karthika-0612)**：扩充教育 / 教研 / 出版（`EDUCATION_CONTENT`）方向内置技能词库与双语别名及回归守护测试（[#28](https://github.com/banbanzhige/zeqi/pull/28)）。
   - **[@Hummin12356](https://github.com/Hummin12356)**：贡献 macOS `.app` / `.dmg` 桌面端打包与真机验签链路（[#17](https://github.com/banbanzhige/zeqi/pull/17)）。
   - **[@Sisyphus-seeker](https://github.com/Sisyphus-seeker)**：修复受限 Windows 环境下系统托盘初始化失败导致的桌面壳闪退问题（[#1](https://github.com/banbanzhige/zeqi/pull/1)）。

@@ -9,7 +9,7 @@
       <a href="docs/images/send-files.png"><strong>Reader and files</strong><br><img src="docs/images/send-files.png" width="270" alt="Reader with terminal output, a message, two selected photos, terminal controls, and Claude Code's own shortcuts"></a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="docs/images/send-keys.png"><strong>Send keys</strong><br><img src="docs/images/send-keys.png" width="270" alt="Send keys with modifiers, common keys, a shortcut preview, and the row to pin it to, over the terminal"></a>
+      <a href="docs/images/send-keys.png"><strong>Keys</strong><br><img src="docs/images/send-keys.png" width="270" alt="Keys with modifiers, common keys, a shortcut preview, and the row to pin it to, over the terminal"></a>
     </td>
   </tr>
   <tr>
@@ -36,7 +36,7 @@
 Shepherdr lets you check and control your local Herdr workspaces, terminals, and agents from your phone. It runs on your machine alongside Herdr TUI or the Herdr app over your own private HTTPS address.
 
 - **Agent status** — See working, blocked, idle, done, unknown, or error (Herdr app), and spot agents that need you.
-- **Direct terminal control** — Read output, send text or shortcuts, and give a running agent files as local paths.
+- **Direct terminal control** — Read output, send text or shortcuts, and give a running agent files as local paths. The terminal is [bloodterm](https://github.com/luiscleto/bloodterm), a touch-first web terminal.
 - **Agent shortcuts** — Keys and slash commands for Claude Code, Codex, Gemini, Antigravity, Grok, oh-my-pi, and opencode, plus your own pins.
 - **Herdr TUI and Herdr app** — Follow both, switch on Home, and browse Herdr Core spaces and tabs.
 - **Shared files** — Agents run `shepherdr share` to send files you can preview, download, or delete.
@@ -52,20 +52,20 @@ Shepherdr lets you check and control your local Herdr workspaces, terminals, and
 
 Shepherdr requires [Herdr](https://github.com/herdrdev/herdr) 0.9.0 or later, or the Herdr app, running locally under the same OS account with `herdr` (or `herdr-app`) on `PATH`. Use matching Herdr CLI and server versions for terminal reads and control. Tested with Herdr 0.9.0–0.9.5 and the Herdr app 0.1.10–0.1.21 with Herdr Core 0.1.15–0.1.23; newer versions run best effort with a warning.
 
-Download the archive and checksum file from the [latest release](https://github.com/luiscleto/shepherdr/releases/latest) (examples use v0.10.3):
+Download the archive and checksum file from the [latest release](https://github.com/luiscleto/shepherdr/releases/latest) (examples use v0.11.0):
 
 | System | Archive |
 | --- | --- |
-| Linux x86-64 | `shepherdr_0.10.3_linux_amd64.tar.gz` |
-| Linux ARM64 | `shepherdr_0.10.3_linux_arm64.tar.gz` |
-| macOS Intel | `shepherdr_0.10.3_darwin_amd64.tar.gz` |
-| macOS Apple silicon | `shepherdr_0.10.3_darwin_arm64.tar.gz` |
+| Linux x86-64 | `shepherdr_0.11.0_linux_amd64.tar.gz` |
+| Linux ARM64 | `shepherdr_0.11.0_linux_arm64.tar.gz` |
+| macOS Intel | `shepherdr_0.11.0_darwin_amd64.tar.gz` |
+| macOS Apple silicon | `shepherdr_0.11.0_darwin_arm64.tar.gz` |
 
 macOS builds are unsigned; expect a system warning on first run.
 
 ```sh
-archive=shepherdr_0.10.3_linux_amd64.tar.gz
-grep "  ${archive}$" shepherdr_0.10.3_checksums.txt | sha256sum -c -
+archive=shepherdr_0.11.0_linux_amd64.tar.gz
+grep "  ${archive}$" shepherdr_0.11.0_checksums.txt | sha256sum -c -
 tar -xzf "$archive"
 mkdir -p "$HOME/.local/bin"
 install -m 0755 "${archive%.tar.gz}/shepherdr" "$HOME/.local/bin/shepherdr"
@@ -80,7 +80,7 @@ Verify the release build (optional): `gh attestation verify "$archive" --repo lu
 
 ```sh
 go install github.com/luiscleto/shepherdr@latest
-# or pin a version: go install github.com/luiscleto/shepherdr@v0.10.3
+# or pin a version: go install github.com/luiscleto/shepherdr@v0.11.0
 ```
 
 **From source** (Go 1.27+, Node.js 26+, npm):

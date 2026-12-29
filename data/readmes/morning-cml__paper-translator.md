@@ -1,168 +1,152 @@
-# 论文翻译工具
+# PaperTranslator v2
 
-[![测试](https://github.com/morning-cml/paper-translator/actions/workflows/test.yml/badge.svg)](https://github.com/morning-cml/paper-translator/actions/workflows/test.yml)
-[![许可](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-[![下载](https://img.shields.io/github/v/release/morning-cml/paper-translator?label=下载)](https://github.com/morning-cml/paper-translator/releases/latest)
+面向中国科研工作者的**本机桌面高精度论文翻译与双栏交互精修工作台**。
 
-把文档翻译成另一种语言，**图片、公式、表格与排版原样保留**，译文就落在原文
-的位置上。面向科研论文，非程序员双击即用。
-
-一般的翻译工具要么只给你纯文本，要么把版式冲得七零八落。本工具的做法是：精确
-抹除原文字符、把译文按原排版重新排进去、公式以矢量图回贴、图表位置逐行避让，
-所以译完的 PDF 看起来还是原来那篇论文，只是文字变成了你看得懂的语言。
+围绕统一的 **Canonical Document IR（规范文档中间表示）**，同时打通 **arXiv / LaTeX 源码级重编译**、**无源码 PDF 深度理解与 HarfBuzz 富文本排印**、以及 **DOCX / PPTX / EPUB / Markdown / HTML / SRT 多格式统一接入**三条轨道，共享学术级四阶段翻译大脑、SQLite 翻译记忆库、内置方向感知术语库与双栏同步校对工作台。
 
 ---
 
-## 下载使用（普通用户）
+## v1 → v2 升级亮点
 
-本机从源码打包后，可直接双击 `dist/windows/论文翻译工具.exe`。单文件版可以单独复制，使用说明与校验清单见[成品目录](dist/README.md)。
-
-支持 **Windows** 与 **macOS**，都分「完整版 full」「精简版 lite」两档：
-
-| | 完整版 full | 精简版 lite |
+| 维度 | v1（旧版） | v2（新版） |
 |---|---|---|
-| 扫描版 / 图片型 PDF | ✅ 内置离线 OCR | ❌ 不支持 |
-| 其余全部功能 | 完全一致 | 完全一致 |
-| 体积（解压后） | 约 315 MB | 约 150 MB |
+| **文档抽象** | 扁平纯文本 `Block` 列表 | 统一树形 **Canonical Document IR**，保留章节树、三线表网格与行内富文本样式/公式/引用/链接 |
+| **arXiv / LaTeX 轨道** | 无源码编译，仅能切 PDF | **Track A 源码级编译**：AST 保护公式/宏/引用 + `xeCJK`/`ctex` 注入 + TeX Live 沙箱编译 + 单段错误自愈 + SyncTeX 双向定位 |
+| **无源码 PDF 排印** | 固定双栏逻辑 + 单语字体（韩语缺字、西文测宽漂移） | **Track B 深度排印**：任意多栏 + 三线表重构 + **HarfBuzz 静态多语种回退**（中/日/韩/英/俄/数学零缺字）+ 原生旋转页 + 两遍法 100% 保留目录/跨页链接 + 流式双语 PDF/HTML + 可选 VLM 增强 |
+| **翻译大脑与持久化** | 同步请求 + 单文件 JSON 缓存 | **AsyncIO 异步四阶段大脑**（画像→术语抽取/先审后译→滑窗翻译→质检/Critic）+ **SQLite WAL/FTS5** 模糊翻译记忆库、方向感知术语库（内置 183 条 CS 术语）与 Token 费用台账 |
+| **交互与精修** | 整篇重跑，难以微调单段 | **双栏同步桌面工作台（WebView2 / 浏览器）**：点击段落手动精修锁定或换模型重译，触发**单页亚秒级局部回写 PDF** |
+| **多格式与安全** | 基础文档支持，本地端口防护较弱 | 统一支持 DOCX / PPTX / EPUB / Markdown / HTML / SRT；`127.0.0.1` + Host/Origin/随机 Token + 路径白名单 + 原子落盘 |
 
-> **怎么判断要不要 full**：用阅读器打开 PDF，试着**选中文字**。选得中就用 lite
-> 足够；选不中、只能整块框选的是扫描件（纸质书扫描、拍照转的 PDF），才需要 full。
-
-### Windows
-
-到 [**Releases**](https://github.com/morning-cml/paper-translator/releases/latest)
-下载 zip，解压后双击 `论文翻译工具.exe` 即可，**不需要装 Python**。
-
-> **⚠️ 整个文件夹一起用**：exe 本体只有 14 MB，真正的程序在旁边的 `_internal\`
-> 文件夹里。只拷 exe 出来是跑不起来的。
-
-### macOS（Apple 芯片）
-
-到 [**Releases**](https://github.com/morning-cml/paper-translator/releases/latest)
-下载文件名带 **`-mac-arm64`** 的 zip，解压后打开其中的
-`论文翻译工具.app`。应用与说明文档同目录，与 Windows 版**同源构建、同一次 CI 同步发布**，
-**不需要装 Python**。
-
-> **⚠️ 第一次打开一定会被系统拦下，这是正常的**——本工具没有购买苹果的开发者
-> 认证（每年几百块），不是软件有问题。按
-> [《Mac 使用说明》](app/docs/Mac使用说明.md) 放行**一次**即可（约 2 分钟），
-> 之后就能像普通软件一样直接双击。
->
-> 你会看到「**无法验证开发者**」或「**已损坏，无法打开**」两种提示之一，说明里
-> 分别对应第 1 步和第 2 步。⚠️ **别点「移到废纸篓」。**
-
-**Intel Mac** 暂不提供打包版，请见下方 [从源码运行](#从源码运行开发者)。
+> **v1 老用户原地升级说明**：历史 v1.x 代码已完整保留在 [v1 分支](https://github.com/morning-cml/paper-translator/tree/v1) 与 `v1-final` / `v1.4.1` 标签中。v2 使用独立的 `data/workbench.db` 存储与隔离环境（`.venv` 或 Conda `paper-workbench`），无需改动系统 Python 或旧版文件；历史自定义术语 CSV 可直接在工作台「术语库 & TM」抽屉中一键导入，工作台亦已内置去重后的 183 条 CS 基础术语表。
 
 ---
 
-**首次运行**会引导你配置翻译服务，三选一：申请 API Key（推荐 DeepSeek，便宜）、
-装 [Ollama](https://ollama.com/) 完全免费离线跑、或先离线试用看排版效果。程序不含
-任何内置密钥，你的 Key 只存在自己电脑上。详细用法见包内《使用说明.html》。
+## 快速安装与启动（Windows，3 步上手）
 
----
+`scripts\setup.ps1` 支持任意 Windows 10/11 电脑：自动探测本机 **Conda**（创建独立 `paper-workbench` 环境）或 **Python 3.11+**（创建项目内 `.venv`），严格拒绝 MSYS2 Python、绝不污染 Conda `base` / 系统 Python 或全局 npm。
 
-## 能做什么
+### 方式 A：下载 Release 压缩包（推荐，**无需安装 Node.js**）
 
-**支持格式**
+Release 压缩包已内置预构建好的 `frontend/dist/`，零前端工具链即可运行：
 
-| 格式 | 说明 |
-|---|---|
-| **PDF** | 核心能力。分栏、公式、表格、图片、参考文献全部保排 |
-| **Word** `.docx` | 按 run 就地替换，标题层级 / 项目符号 / 表格 / 页眉页脚天然保留 |
-| **PowerPoint** `.pptx` | 文本框、表格、演讲者备注，样式保真 |
-| **Markdown** / **TXT** / **SRT** | 代码块、链接地址、字幕时间轴用占位符保护，绝不被改动 |
+```powershell
+# 1. 解压 Release 压缩包到任意本地目录（例如 D:\PaperTranslator-v2），并在该目录打开 PowerShell
 
-**语言方向**：源语言 11 种（含自动检测）× 目标语言 10 种——中 / 英 / 日 / 韩 /
-德 / 法 / 西 / 俄 / 葡 / 意。选定目标语后界面会推荐更合适的翻译服务。
+# 2. 一键创建隔离环境并安装后端依赖（已有 Conda 用 Conda，无 Conda 自动建 .venv）
+.\scripts\setup.ps1
+# 提示：若系统拦截脚本执行，请改用：
+#   powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+# 若希望跳过 Conda、强制使用项目内 .venv：
+#   .\scripts\setup.ps1 -UseVenv
 
-**翻译服务**：DeepSeek · Kimi · 智谱 GLM · 豆包 · OpenAI · **Ollama 本地**
-· 任意 OpenAI 兼容接口。Ollama 完全免费且不联网。
+# 3. 启动交互式桌面工作台
+.\scripts\run_workbench.ps1
+```
 
-**排版保真**（核心竞争力）
-- 精确抹除原文字符，深色背景零露白；PyMuPDF 为主、reportlab 兜底自动回退
-- 行内公式检测 → 占位保护 → 译后校验 → **矢量回贴**，公式不会糊成图片
-- 中文断行禁则、逐行避障绕图、向下扩展、自适应缩号、两端对齐
-- 数据驱动分栏、标题层级还原、参考文献免译保排、跨栏跨页断句缝合
-- 表格**逐单元格**翻译，译文不越格
+### 方式 B：从源码克隆运行
 
-**输出**：纯译文 / 双语·前后页 / 双语·左右对照宽页 / **双语·上下对照长页**，四选一。
-嫌对照版字小就选上下对照——它保持页宽不变，按「适合宽度」看是满尺寸，
-而左右对照的宽页在同样设置下只有一半大。
-
-**省钱与质量**
-- 持久化缓存：同文档重跑几乎零成本
-- 术语库注入 + 全文语境注入，专业名词统一
-- 译文质量自检：截断 / 啰嗦 / 数字错漏 / 元话语 / 重复退化五类检查，命中则定向重译
-- 失败降级：单批失败不中断，重跑自动补齐（已译段走缓存不重复计费）
-- 成本预估与试译模式（只翻前 N 页）
-
----
-
-## 从源码运行（开发者）
-
-```bash
+```powershell
+# 1. 克隆仓库并进入目录
 git clone https://github.com/morning-cml/paper-translator.git
-cd paper-translator/app
-py -m pip install -r requirements.txt
-py webui.py                                # 启动（原生应用窗口）
-py -m pytest tests -q                      # 回归测试
-py translate_cli.py "论文.pdf" --mock      # 离线跑通版式，不花 token
+cd paper-translator
+
+# 2. 一键安装后端依赖并自动构建前端（需本机已有 Node.js 18+；开发者可加 -Dev 安装 pytest/ruff）
+.\scripts\setup.ps1
+
+# 3. 启动桌面工作台
+.\scripts\run_workbench.ps1
 ```
 
-打包成 exe：
+其他常用启动与检查参数：
 
-```bash
-py build.py --profile full --zip           # 完整版
-py build.py --profile lite --zip           # 精简版
-py build.py --onefile                      # Windows 单文件完整版，放到 dist/windows
-py build.py --list                         # 查看已构建版本
+```powershell
+.\scripts\run_workbench.ps1 --browser   # 在默认浏览器中打开工作台
+.\scripts\run_workbench.ps1 --headless  # 仅运行本地 API 服务
+.\scripts\run_workbench.ps1 --check     # 自动化启动、安全门禁与生命周期自检
+.\scripts\run_diagnose.ps1              # 一键环境、字体、安全与可选能力体检
+.\scripts\setup.ps1 -CheckOnly          # 仅预检将选择的环境与步骤，不改动本机任何文件
 ```
-
-**架构与模块说明 → [`app/README.md`](app/README.md)**
-
-### 本地工作区
-
-`dist/` 存放可直接运行的程序，`app/` 存放源码、开发文档和构建工具，`documents/` 存放本地资料及翻译结果。
-
-源码工作区的论文放进 `documents/originals/`。默认输出会写到 `documents/translations/`，并保留相同的子目录结构。工作区外的文件默认仍在原文件同目录生成译文，也可在界面或 CLI 指定输出位置。见[本地文档说明](documents/README.md)。
-
-源码版与工作区内的单文件 EXE 共用 `app/data/` 中的配置、缓存和可选版面模型。用户文档、本地数据和生成物由 Git 忽略。
-从旧目录结构更新时，Git 不会移动本地文件。旧位置的配置和缓存仍可读取，文档可移入 `documents/`。
 
 ---
 
-## 文档
+## 环境依赖矩阵（必需 vs 可选）
 
-| 文档 | 读者 | 内容 |
+| 组件 | 是否必需 | 说明 |
 |---|---|---|
-| [`app/README.md`](app/README.md) | 开发者 | 架构、模块表、打包、测试、工程约定 |
-| [`app/docs/项目总览.md`](app/docs/项目总览.md) | 全体 | 早期项目快照与文档索引 |
-| [`app/docs/Mac使用说明.md`](app/docs/Mac使用说明.md) | Mac 用户 | 在 Mac 上第一次打开 `.app` 的放行步骤 |
-| [`CHANGELOG.md`](CHANGELOG.md) | 全体 | 每个版本相比上一版新增了什么 |
-| [`app/docs/后续规划.md`](app/docs/后续规划.md) | 决策者 | 六大主题逐项标价值/工作量/风险 |
-| [`app/docs/交接说明_HANDOFF.md`](app/docs/交接说明_HANDOFF.md) | 维护者 | 完整开发史与踩坑记录 |
-| [`app/docs/第三方许可.md`](app/docs/第三方许可.md) | 合规 | 依赖许可清单 |
+| **Python 3.11+** 或 **Miniconda / Anaconda** | **必需** | `setup.ps1` 自动建立隔离 `.venv` 或 Conda `paper-workbench` 环境（自动避开 MSYS2 与 Microsoft Store 占位桩） |
+| **Node.js 18+**（推荐 22 LTS） | **仅源码构建时需要** | Release 压缩包已自带预构建 `frontend/dist/`，终端用户无需安装 Node.js |
+| **TeX Live 2026**（`xelatex` / `lualatex` / `latexmk` / `synctex`） | **可选** | 仅 **Track A（arXiv / LaTeX 源码编译）** 需要；不安装 TeX Live 时，**Track B（PDF）** 与 **Track C（DOCX/PPTX/EPUB/MD/HTML/SRT）** 全部功能正常工作 |
+| **Microsoft Edge WebView2 运行时** | **可选** | Windows 10/11 通常已自带；若缺失，可直接使用 `.\scripts\run_workbench.ps1 --browser` |
+| **DocLayout-YOLO ONNX 模型**（`data/models/doclayout_yolo_docstructbench_imgsz1024.onnx`） | **可选** | 放入后增强复杂学术版面检测；未放置时自动无损回退至内置多信号几何版面分析器 |
+| **静态思源字体**（`data/fonts/`） | **可选** | 未放置时自动使用 Windows 内置静态字体（宋体/黑体/楷体/Yu Gothic/Malgun Gothic/Times/Consolas），中/日/韩/英/俄/数学符号零缺字 |
+| **VLM 视觉大模型 API** | **可选（默认关闭）** | 仅用于极复杂表格、扫描公式与图内文字高清裁图增强，失败自动无损回退 |
 
 ---
 
-## 许可
+## 核心特性
 
-本项目采用 **[AGPL-3.0](LICENSE)**。你可以自由使用、修改、再分发，但**分发
-（含通过网络提供服务）时必须以同样许可提供完整源代码**。
+### 1. 三轨解析与高保真输出
+- **Track A · arXiv / LaTeX 源码级出版编译（`backend/app/tracks/latex/`）**
+  - 直接输入 arXiv ID/链接、源码压缩包（`.tar.gz`/`.zip`）或本地 `.tex` 工程。
+  - AST 级精准保护公式、自定义宏、引用标签、代码块与导言区；自动注入 `xeCJK` / `ctex` / `fontspec` 多语种排版包，调用本机 TeX Live 在独立沙箱中重编译。
+  - 支持编译日志行号回溯与**单段错误自愈**、**纯中文编译版 + 双语源码编译版**输出，以及 **SyncTeX 原文 ↔ 译文双向定位**。
+- **Track B · 无源码 PDF 深度理解与专业排印（`backend/app/tracks/pdf/`）**
+  - 融合多信号版面分析（支持可选 `DocLayout-YOLO` ONNX）、向量横线/列投影**三线表（booktabs）网格重构**、原生粗斜体/上下标/颜色/超链接提取、原生 0°/90°/180°/270° 旋转页支持与调优版 RapidOCR 扫描页识别。
+  - 基于 **HarfBuzz（`uharfbuzz`）+ `fontTools`** 的静态多语种字体回退引擎，测宽与绘制 100% 同源，覆盖中/日/韩/英/俄/数学符号，零豆腐块缺字、零公式幽灵文字层污染。
+  - **多形态输出**：原版保真替换 PDF、两遍法双语对照 PDF（左右/前后/上下，100% 保留目录书签与跨页超链接）、**流式自动分页双语阅读 PDF**、以及可切换阅读模式的**打印友好双语 HTML**。
+- **Track C · 常用科研与办公多格式统一接入（`backend/app/tracks/formats/`）**
+  - 支持 DOCX、PPTX、EPUB、Markdown、HTML、SRT 无损映射至同一 IR，保留图片、分页符、表格、嵌套代码块、链接与换行符风格，支持纯译文与双语输出。
 
-之所以是 AGPL 而非更宽松的许可：核心依赖 PyMuPDF 与 DocLayout-YOLO 本身即
-AGPL，必须兼容。依赖清单与各自许可见
-[`app/docs/第三方许可.md`](app/docs/第三方许可.md)，第三方声明见
-[`NOTICE.md`](NOTICE.md)。
+### 2. 学术级四阶段翻译大脑与 SQLite 持久化（`backend/app/brain/`, `backend/app/db/`）
+- **四阶段闭环**：① 文档画像与章节树大纲 → ② 全文术语与符号抽取（支持**先审核术语再开译**）→ ③ 章节路径 + 前后邻段滑窗 + 内联语义标签批量翻译 → ④ 多语种规则质检 + 可选 LLM Critic 二遍润色。
+- **SQLite WAL + FTS5 存储（`data/workbench.db`）**：精确复合键 + FTS5 模糊匹配翻译记忆库（TM）、方向感知多领域术语库（内置 `backend/app/db/seed_cs_terms.csv`）、人工修改锁定覆盖（`user_locked`）、持久化任务队列/断点检查点与 Token 费用台账。
+
+### 3. 交互式桌面科研工作台（`frontend/`, `desktop/`, `backend/app/api/`）
+- React + TypeScript + Vite + 本地打包 PDF.js（零外网 CDN），提供任务队列与 SSE 实时进度、原文 ↔ 译文双栏同步预览、段落点击高亮联动。
+- 支持点击任意段落**手动精修并锁定**、**换模型/加指令重译**，并触发**单页亚秒级局部回写 PDF**，无需整篇重绘。
 
 ---
 
-## 致谢
+## 常用脚本速查
 
-站在这些项目的肩膀上：[PyMuPDF](https://github.com/pymupdf/PyMuPDF) ·
-[pdfplumber](https://github.com/jsvine/pdfplumber) ·
-[reportlab](https://www.reportlab.com/) ·
-[RapidOCR](https://github.com/RapidAI/RapidOCR) ·
-[python-docx](https://github.com/python-openxml/python-docx) ·
-[python-pptx](https://github.com/scanny/python-pptx) ·
-[pywebview](https://github.com/r0x0r/pywebview)
+| 脚本 | 用途 |
+|---|---|
+| `.\scripts\setup.ps1` | 一键通用安装（自动发现 Conda / Python 3.11+，支持 `-UseVenv` / `-Dev` / `-CheckOnly` / `-DryRun`） |
+| `.\scripts\run_workbench.ps1` | 启动交互式桌面工作台（支持 `--browser` / `--headless` / `--check`） |
+| `.\scripts\run_diagnose.ps1` | 一键全栈诊断（支持 `--strict` / `--json` / `--skip-live-test`，兼容 Windows GBK 控制台） |
+| `.\scripts\build_frontend.ps1` | 自动发现 Node.js，执行 `tsc --noEmit` 并将前端构建至 `frontend/dist` |
+| `.\scripts\run_pytest.ps1` | 在隔离环境中运行全量自动化单元测试、集成测试与安全测试（需 `-Dev` 依赖） |
+| `.\scripts\run_ruff.ps1` | 对 `backend`、`desktop`、`eval`、`scripts` 执行 Ruff 代码规范检查 |
+| `.\scripts\run_python.ps1` | 显式使用隔离 `.venv` 或 Conda `paper-workbench` 解释器运行任意 Python 脚本 |
+| `.\scripts\package_local.ps1` | 生成含预构建 `frontend/dist` 与 `RELEASE_QUICKSTART.txt` 的清洁分发包到 `dist/`（支持 `-Zip` / `-BuildFrontend`） |
+| `.\scripts\run_python.ps1 eval\stress_100p.py` | 运行 100+ 页大文档性能、内存与句柄压测 |
+| `.\scripts\run_python.ps1 scripts\probe_env.py --strict` | 检测 M0–M5 各里程碑环境就绪状态 |
+
+---
+
+## 模型与可选 VLM 配置
+
+配置按分层优先级生效：**运行时显式参数 > SQLite 数据库 > `data/config.json` > 环境变量 > 默认值**（配置文件中的空字符串 `""` 绝不会覆盖已设置的环境变量）。
+
+常用环境变量：
+- **主翻译模型**：`PAPER_TRANSLATOR_PROVIDER`、`PAPER_TRANSLATOR_API_KEY`（或各厂商专用变量 `DEEPSEEK_API_KEY`、`OPENAI_API_KEY`、`MOONSHOT_API_KEY`、`DASHSCOPE_API_KEY`）、`PAPER_TRANSLATOR_BASE_URL`、`PAPER_TRANSLATOR_MODEL`
+- **可选 VLM 视觉模型（默认关闭）**：`PAPER_TRANSLATOR_VLM_PROVIDER`、`PAPER_TRANSLATOR_VLM_API_KEY`、`PAPER_TRANSLATOR_VLM_BASE_URL`、`PAPER_TRANSLATOR_VLM_MODEL`
+  - 跨厂商或跨主机切换时自动隔离凭证，绝不将主厂商的 `api_key` 泄露给其他厂商端点。
+- **可选工具路径覆盖**：`PAPER_WORKBENCH_PYTHON`、`PAPER_WORKBENCH_NODE_DIR`、`PAPER_TRANSLATOR_TEXLIVE_BIN`、`PAPER_TRANSLATOR_YOLO_MODEL`、`PAPER_TRANSLATOR_FONT_DIR`
+
+---
+
+## 安全与可靠性设计
+
+- **仅监听本地回环**：严格绑定 `127.0.0.1`，通过 `socket.bind()` 循环重试自动避开 Windows Hyper-V / WinNAT 排除端口。
+- **防 DNS 重绑定与跨站攻击**：强校验大小写不敏感 `Host`（含精确端口）、`Origin`、`Sec-Fetch-Site`，拦截 `text/plain` 简单请求，并要求每次启动随机生成的 256-bit `X-Workbench-Token` 与 `HttpOnly; SameSite=Strict` 会话 Cookie。
+- **严格路径白名单**：拦截路径穿越、UNC 路径、NTFS 备用数据流（ADS）与可执行后缀；打开文件所在目录绝不执行目标文件。
+- **原子落盘与隐私隔离**：所有 PDF、HTML、IR JSON、配置与数据库均采用原子写入（`.part` + `fsync` + `os.replace`）；数据库、缓存、用户文档、私有评测集与模型权重统一存放在 `.gitignore` 忽略的 `data/` 与 `benchmarks/private/` 下。
+
+---
+
+## 设计与工程文档
+
+- 开发规范与环境隔离约束：[AGENTS.md](AGENTS.md)
+- 总体架构与分阶段蓝图：[docs/V2_BLUEPRINT.md](docs/V2_BLUEPRINT.md)
+- v1 实战避坑录与黄金基准：[docs/V1_LESSONS_AND_BENCHMARKS.md](docs/V1_LESSONS_AND_BENCHMARKS.md)

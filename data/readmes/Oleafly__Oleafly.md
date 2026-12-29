@@ -24,7 +24,7 @@ Oleafly is a free, open-source workspace for scientific research writing. It inc
 </p>
 
 
-Free forever · Open source · No Oleafly account · No tracking
+Free forever · Open source · No Oleafly account
 
 </div>
 
@@ -34,7 +34,7 @@ Free forever · Open source · No Oleafly account · No tracking
 
 ## Why Oleafly
 
-For years, research writing has been rented. Your research work sits on someone else's server, and the things a researcher needs most are locked behind a paid plan. With Oleafly, you get all that for free. That means real-time collaboration with as many coauthors as you invite, full version history, sync with any Git host, Zotero, grammar checking and AI agents on your own sign-in or key, on a server your lab runs. It needs no account, sends no telemetry and works offline.
+For years, research writing has been rented. Your research work sits on someone else's server, and the things a researcher needs most are locked behind a paid plan. With Oleafly, you get all that for free. That means real-time collaboration with as many coauthors as you invite, full version history, sync with any Git host, Zotero, grammar checking and AI agents on your own sign-in or key, on a server your lab runs. It needs no account and works offline.
 
 <p align="center">
   <img src="https://cdn.oleafly.com/images/readme/0.5.0/hero.webp" alt="Oleafly with a LaTeX research paper open: the file tree, outline and structure on the left, the source with five coauthors' cursors and highlighted comments, and the compiled PDF" width="100%" />
@@ -44,7 +44,7 @@ For years, research writing has been rented. Your research work sits on someone 
 - An editor made for long documents: completion for labels, citations and commands, live error checking, an outline of the whole project, Vim and Emacs keys, a visual mode and a searchable palette of 236 LaTeX symbols.
 - Compile on your own computer. Tectonic, Typst and Pandoc are built in, and TeX Live, MacTeX, MiKTeX or TinyTeX take over when a project needs a full distribution.
 - Click in the PDF to jump to the source and back, and the last good PDF stays on screen while you fix an error.
-- Every project is a Git repository you can push to GitHub, GitLab, Gitea, Forgejo, Codeberg or your own Git server, and checkpoints save a snapshot after each successful compile.
+- Every project is a Git repository you can push to GitHub, GitLab, Gitea, Forgejo, Codeberg, Gitee, GitCode or your own Git server, and checkpoints save a snapshot after each successful compile.
 - Cite from your Zotero library as you type, and search arXiv, Semantic Scholar, Crossref, PubMed and OpenAlex without leaving the editor.
 - Spelling and grammar checks tuned for academic writing run on your computer.
 - Preflight catches broken references, missing figures, fonts that didn't embed, accessibility gaps and anything that would unblind a review, before you submit.
@@ -258,7 +258,7 @@ The PDF viewer has search, a document outline, single and two-page views, and fi
 
 ## Git, history and a terminal
 
-Every project is an ordinary folder with an ordinary Git repository. Stage, diff, commit, push, pull and publish to GitHub, GitLab, Gitea, Forgejo, Codeberg or your own server from the Source Control panel, or use your own terminal, since nothing is hidden from it. Checkpoints save a local snapshot after each successful compile, so you can roll back without making a commit.
+Every project is an ordinary folder with an ordinary Git repository. Stage, diff, commit, push, pull and publish to GitHub, GitLab, Gitea, Forgejo, Codeberg, Gitee, GitCode or your own server from the Source Control panel, or use your own terminal, since nothing is hidden from it. Checkpoints save a local snapshot after each successful compile, so you can roll back without making a commit.
 
 <p align="center">
   <img src="https://cdn.oleafly.com/images/readme/0.5.0/git-history.webp" alt="Oleafly Source Control panel with a diff, the commit graph and commit controls" width="100%" />
@@ -283,7 +283,7 @@ A terminal dock sits under the editor with up to ten tabs per project. Cmd-click
     <td width="50%" valign="top">
       <img src="https://cdn.oleafly.com/images/readme/0.5.0/git-hosting.webp" alt="Oleafly Git hosting settings with GitHub, GitLab, Codeberg and another server to choose from" width="100%" />
       <h3>Your Git host, or your own server</h3>
-      Sign in to GitHub, GitLab or Codeberg, or add the address of a Gitea or Forgejo server you run. Then push, pull and publish from the Source Control panel.
+      Sign in to GitHub, GitLab, Codeberg, Gitee or GitCode, or add the address of a Gitea or Forgejo server you run. Then push, pull and publish from the Source Control panel.
     </td>
     <td width="50%" valign="top">
       <img src="https://cdn.oleafly.com/images/readme/0.5.0/local-storage.webp" alt="Oleafly Data Storage settings showing how much space projects, PDFs, Git history and app data take" width="100%" />
@@ -542,7 +542,7 @@ Thank you to everyone who sent a pull request, and to the people whose issues sh
 
 Join the [Oleafly community on Discord](https://oleafly.com/discord) to ask questions, get help with a stubborn build, show what you're writing, and vote on what gets built next. It's free and open to everyone. Prefer GitHub? Report a bug or request a feature in [GitHub Issues](https://github.com/Oleafly/Oleafly/issues).
 
-Oleafly collects no telemetry, so nobody knows who uses it until you say so. Writing your thesis or your lab's papers with it? Say hello in [Who's using Oleafly?](https://github.com/Oleafly/Oleafly/discussions/502).
+Writing your thesis or your lab's papers with Oleafly? Say hello in [Who's using Oleafly?](https://github.com/Oleafly/Oleafly/discussions/502).
 
 Oleafly is built by [Prajwal Murthy](https://github.com/prajwal-svm) and contributors. Contributions to code, templates, documentation, and feedback are welcome. Read the [contributing guide](CONTRIBUTING.md) to take part.
 
@@ -558,7 +558,7 @@ Oleafly is built by [Prajwal Murthy](https://github.com/prajwal-svm) and contrib
   author  = {Venkateshmurthy, Prajwal S. and {The Oleafly contributors}},
   title   = {Oleafly: a local-first workspace for research writing},
   year    = {2026},
-  version = {0.5.0},
+  version = {0.6.0},
   url     = {https://github.com/Oleafly/Oleafly},
   license = {AGPL-3.0-or-later}
 }

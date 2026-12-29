@@ -132,10 +132,10 @@ post the same waiting comment again. They post a new comment only when the gate
 changes.
 
 Automatic selection takes the oldest eligible issue. To use a different order,
-set `skills.selection` to a Selection skill (see
-[Configuration](#configuration)). Patchmill still decides which issues can
-start. The skill only ranks them, and In Progress issues stay before Ready work.
-A dry run shows why the issue was selected in its `Selection` row.
+set `selectionHook` to a script (see [Configuration](#configuration)). Patchmill
+still decides which issues can start. The script only ranks them, and In
+Progress issues stay before Ready work. A dry run shows why the issue was
+selected in its `Selection` row.
 
 Ctrl-C or `SIGTERM` pauses the run. Patchmill publishes nothing, the issue stays
 `in-progress`, and the next `run-once` resumes it.
@@ -221,7 +221,7 @@ same as for `run-once`. `--issue N` is optional. Without it, Patchmill selects
 the next eligible issue. If no issue is eligible, the command exits without an
 error. You cannot combine `--interactive` with `--dry-run` or `--plan-only`.
 
-The console agent uses four tools:
+The console agent uses these tools:
 
 - `patchmill_submit_planning_result`: submit a planning result after your
   review, in one dialog. If you request changes or press Escape, planning stays
@@ -233,6 +233,8 @@ The console agent uses four tools:
   and the estimated cost.
 - `patchmill_confirm_block_guidance`: send guidance to a blocked worker after
   you confirm it.
+- `patchmill_start_issue_run`: start the run of another issue after you agree.
+  It does the same as `/patchmill-issue <N>`.
 
 When the implementation is done and its checks pass, the console asks how the
 pull request goes to review: "Mark ready for review" or "Keep as draft". With
@@ -273,9 +275,10 @@ restart, Patchmill reads approvals from the pushed documents, not from saved
 state. If you quit or pause before you answer the dialog, the documents stay
 local, and the next run goes back to planning to ask you again.
 
-To start another issue after the current run ends, type `/patchmill-issue <N>`.
-Each issue has its own conversation under `<runsDir>/issue-<N>/console/`. When
-you open an issue again, the console resumes its newest session.
+To start another issue after the current run ends, type `/patchmill-issue <N>`,
+or ask the console agent to start it. Each issue has its own conversation under
+`<runsDir>/issue-<N>/console/`. When you open an issue again, the console
+resumes its newest session.
 
 After the implementation pull request merges, an interactive run removes the
 worktrees and local branches of the issue. It keeps each worktree that has
@@ -384,6 +387,15 @@ user info. With a public origin, the server also accepts:
   scheme: 443 for `https`, 80 for `http`;
 - for a `POST`, the `Origin` header that is equal to the public origin.
 
+The proxy must pass on the `Host` header that the browser sent. If it sends its
+own upstream address instead, the server answers `421 Misdirected request.`
+Traefik passes the header on by default. nginx does not, so add this line to the
+`location` block:
+
+```nginx
+proxy_set_header Host $http_host;
+```
+
 An `https` public origin adds `Secure` to the session cookie. The startup line
 shows the public origin instead of the bound address. The server does not trust
 `X-Forwarded-Host`, `X-Forwarded-Proto` or `Forwarded`. Only the explicit
@@ -400,34 +412,37 @@ CHROMIUM=/path/to/chromium npm run test:web
 ```
 
 CI runs this command and fails if no browser is available. It checks mobile
-layout, message controls, keyboard access, delayed gallery images, and the Web
-session controls on the issue page. It also checks presence and typing in two
-browsers. The command does not change reference screenshots by default.
+layout, message controls, keyboard access, delayed gallery images, how the board
+moves and keeps its place, and the Web session controls on the issue page. It
+also checks presence and typing in two browsers. The command does not change
+reference screenshots by default.
 
 To refresh its reference screenshots, set `LAYOUT_SCREENSHOTS=1`. To save its
 measurements, set `LAYOUT_EVIDENCE` to a local JSON path.
 
 ## Commands
 
-| Command                                                                        | What it does                                                                                                                                                                                                  |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `patchmill init`                                                               | Write configuration if it is missing, install skills, and set up the Pi agent directory. Safe to run again.                                                                                                   |
-| `patchmill auth`                                                               | Choose a subscription or API key, a provider, and a default model. Save them, test the provider, and return to the shell.                                                                                     |
-| `patchmill doctor [--fix]`                                                     | Readiness checks: host CLI logged in, labels exist, worktree directory ignored, skills present, the managed `reviewer` resolves with `bash`, Pi answers a test prompt. `--fix` restores the managed reviewer. |
-| `patchmill labels setup`                                                       | Create missing labels.                                                                                                                                                                                        |
-| `patchmill triage [--dry-run]`                                                 | Run the triage skill for each candidate issue. A dry run prints the labels and comment instead of applying them.                                                                                              |
-| `patchmill run-once [--issue N] [--dry-run] [--plan-only] [--interactive]`     | Advance one issue. A dry run prints the selected issue and its next step without a claim and without Pi.                                                                                                      |
-| `patchmill run [--runner NAME]`                                                | Triage and run issues one at a time until stopped. See [Run unattended](#run-unattended).                                                                                                                     |
-| `patchmill control-plane list\|abandon\|pause\|resume`                         | Manage the assignments of control-plane runners. See [Control-plane mode](#control-plane-mode).                                                                                                               |
-| `patchmill release --issue N`                                                  | Clear a stale claim after a hard crash.                                                                                                                                                                       |
-| `patchmill status [--all] [--issue N]`                                         | Show workflow status in every state tracking mode. `--all` needs local or control-plane mode. Read blockers of ready and in-progress issues live from the tracker.                                            |
-| `patchmill status set --issue N <status> [--summary TEXT]`                     | Record a Status change in every state tracking mode. Use it in workflow scripts.                                                                                                                              |
-| `patchmill cost --issue N [--json]`                                            | Print the run cost report of an issue as Markdown or JSON.                                                                                                                                                    |
-| `patchmill retro sources --issue N`                                            | Print the Retro source map of the newest claimed Retro of an issue. Claim the Retro first.                                                                                                                    |
-| `patchmill skills update`                                                      | Update the managed skill pack to the installed Patchmill version. Refuses edited managed files and removes files that the pack dropped.                                                                       |
-| `patchmill serve [--sample] [--host HOST] [--port PORT] [--public-origin URL]` | Serve the repository board and its Web sessions, or view-only fixtures with `--sample`.                                                                                                                       |
-| `patchmill version`                                                            | Print the version.                                                                                                                                                                                            |
-| `patchmill setup-test-repo`                                                    | Development tool for the end-to-end CI. It is not part of the kernel.                                                                                                                                         |
+| Command                                                                        | What it does                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `patchmill init`                                                               | Write configuration if it is missing, install skills, and set up the Pi agent directory. Safe to run again.                                                                                                                                                                                                   |
+| `patchmill auth`                                                               | Choose a subscription or API key, a provider, and a default model. Save them, test the provider, and return to the shell.                                                                                                                                                                                     |
+| `patchmill doctor [--fix]`                                                     | Readiness checks: host CLI logged in, labels exist, worktree directory ignored, skills present, the managed `reviewer` resolves with `bash`, the worker definition is current, the pi-subagents `config.json` has no removed key, Pi answers a test prompt. `--fix` restores the managed reviewer and worker. |
+| `patchmill labels setup`                                                       | Create missing labels.                                                                                                                                                                                                                                                                                        |
+| `patchmill triage [--dry-run]`                                                 | Run the triage skill for each candidate issue. A dry run prints the labels and comment instead of applying them.                                                                                                                                                                                              |
+| `patchmill run-once [--issue N] [--dry-run] [--plan-only] [--interactive]`     | Advance one issue. A dry run prints the selected issue and its next step without a claim and without Pi.                                                                                                                                                                                                      |
+| `patchmill run [--runner NAME]`                                                | Triage and run issues one at a time until stopped. See [Run unattended](#run-unattended).                                                                                                                                                                                                                     |
+| `patchmill control-plane list\|abandon\|pause\|resume`                         | Manage the assignments of control-plane runners. See [Control-plane mode](#control-plane-mode).                                                                                                                                                                                                               |
+| `patchmill release --issue N`                                                  | Clear a stale claim after a hard crash.                                                                                                                                                                                                                                                                       |
+| `patchmill step done <issue> <exit> [--note TEXT]`                             | End the current workflow step of an issue with one of its exits. Its guard must pass.                                                                                                                                                                                                                         |
+| `patchmill step set <issue> <step> [--note TEXT]`                              | Move the workflow run of an issue to any step, without guards.                                                                                                                                                                                                                                                |
+| `patchmill status [--all] [--issue N]`                                         | Show workflow status in every state tracking mode. `--all` needs local or control-plane mode. Read blockers of ready and in-progress issues live from the tracker.                                                                                                                                            |
+| `patchmill status set --issue N <status> [--summary TEXT]`                     | Record a Status change in every state tracking mode. Use it in workflow scripts.                                                                                                                                                                                                                              |
+| `patchmill cost --issue N [--json]`                                            | Print the run cost report of an issue as Markdown or JSON.                                                                                                                                                                                                                                                    |
+| `patchmill retro sources --issue N`                                            | Print the Retro source map of the newest claimed Retro of an issue. Claim the Retro first.                                                                                                                                                                                                                    |
+| `patchmill skills update`                                                      | Update the managed skill pack to the installed Patchmill version. Refuses edited managed files and removes files that the pack dropped.                                                                                                                                                                       |
+| `patchmill serve [--sample] [--host HOST] [--port PORT] [--public-origin URL]` | Serve the repository board and its Web sessions, or view-only fixtures with `--sample`.                                                                                                                                                                                                                       |
+| `patchmill version`                                                            | Print the version.                                                                                                                                                                                                                                                                                            |
+| `patchmill setup-test-repo`                                                    | Development tool for the end-to-end CI. It is not part of the kernel.                                                                                                                                                                                                                                         |
 
 ## Labels and dependencies
 
@@ -441,11 +456,6 @@ measurements, set `LAYOUT_EVIDENCE` to a local JSON path.
 
 `agent-done` means that the pull request exists. It does not mean that the pull
 request merged.
-
-The opt-in label `spec-explainer` is not a state. A human sets it. Then Planning
-makes a spec explainer page for each spec that it writes, also in an unattended
-run. Without the label, an interactive or Web run asks the maintainer first.
-Patchmill never removes it.
 
 Four approval labels select the planning gates of one issue:
 `require-spec-approval`, `skip-spec-approval`, `require-plan-approval` and
@@ -483,7 +493,6 @@ Each key is optional. Patchmill rejects unknown keys by name.
     "needsInfo": "needs-info",
     "done": "agent-done",
     "unsuitable": "agent-unsuitable",
-    "specExplainer": "spec-explainer",
     "requireSpecApproval": "require-spec-approval",
     "skipSpecApproval": "skip-spec-approval",
     "requirePlanApproval": "require-plan-approval",
@@ -560,12 +569,15 @@ These keys change the most:
 - `retro.unattended` (default `"off"`) runs a [Retro](#retros) at the end of
   each unattended Issue run. `"findings-only"` writes findings only.
   `"file-issues"` also lets the agent file or comment on `retro` issues.
-- `skills.selection` (default `null`) names an optional Selection skill. It
-  ranks the eligible issues, so that automatic selection starts the first one.
-  The example skill `.patchmill/skills/patchmill-issue-selection` ranks by
-  milestone due date, then by priority label, then by age. If the skill fails,
-  selection uses oldest first and prints a warning. With `null`, selection is
-  oldest first.
+- `selectionHook` (not set by default) names an optional script that ranks the
+  eligible issues, so that automatic selection starts the first one. The script
+  `.patchmill/workflow-scripts/selection/by-milestone.mjs` ranks by milestone
+  due date, then by priority label, then by age. If the script fails, selection
+  uses oldest first and prints a warning. See
+  [Selection hook](https://patchmill.dev/getting-started/configuration/#selection-hook).
+- `skills.selection` (default `null`) is deprecated. It names a Selection skill,
+  which ranks the issues in an agent session. Patchmill ignores it when
+  `selectionHook` is set.
 - `git.baseBranch: null` uses the default branch of the remote.
 - `run` sets the triage interval and the wait limits of `patchmill run`.
 
@@ -600,10 +612,9 @@ computer. The default is `"labels"`.
 
 In local mode, Patchmill keeps issue copies and status history in
 `.patchmill/state/`. It does not use status labels or status comments. It still
-reads the `spec-explainer` label and the approval labels, which you create on
-the host by hand. It still posts questions, opens pull requests, adds cost
-reports to pull request bodies, and adds dependency links. Questions are the
-only issue comments that it posts.
+reads the approval labels, which you create on the host by hand. It still posts
+questions, opens pull requests, adds cost reports to pull request bodies, and
+adds dependency links. Questions are the only issue comments that it posts.
 
 `patchmill status` reads the local state without a sync, and shows the time of
 the last sync. It reads the blockers of ready and in-progress issues live from
@@ -714,9 +725,8 @@ The [Run-once guide](https://patchmill.dev/using-patchmill/run-once/) and
 with pinned [Superpowers](https://github.com/obra/superpowers) and SimpleEnglish
 skills. Four keys in `patchmill.config.json` select the skill for each step:
 `skills.triage`, `skills.planning`, `skills.implementation`, and `skills.retro`.
-An optional fifth key, `skills.selection`, names a Selection skill that ranks
-the eligible issues. Its default is `null`. Each key names a directory that
-contains a `SKILL.md` file.
+A fifth key, `skills.selection`, is deprecated. Use `selectionHook` instead.
+Each key names a directory that contains a `SKILL.md` file.
 
 To change the workflow, copy a skill to a new directory, edit the copy, and set
 the matching key to that directory. Your skill must keep the result format that

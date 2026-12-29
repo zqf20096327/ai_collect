@@ -17,6 +17,10 @@ ReFrameVideo is an open-source personal project that lets you freely change the 
 
 ## What's new · 2026-12
 
+https://github.com/user-attachments/assets/3352eddd-1c96-4fdf-bd99-b205ed910bb5
+
+**Animation + Camera.** Give existing footage a new camera move: push, pan, roll, handheld, whip pan or dolly zoom, let the camera follow a person, or add lens distortion such as fisheye. AI fills in what the camera reveals. Layers and the background can be animated too, for example a person sliding into the shot or a slow push on the background. See the [changelog](CHANGELOG.md).
+
 https://github.com/user-attachments/assets/757741d9-40d1-466d-810e-2af921d9495e
 
 **Layer × Timeline editing.** Every layer now has its own timeline — cut, move, trim, change speed (0.25–4×), freeze, reverse — and **AI Fill** (AI Reenact) rebuilds whatever you cut away: one shot, one person, a dozen different performances. The background track can change speed too, while the people keep playing at normal speed. See the [changelog](CHANGELOG.md).
@@ -25,6 +29,7 @@ https://github.com/user-attachments/assets/757741d9-40d1-466d-810e-2af921d9495e
 
 - **Detect subjects**: type a name or click in the image to cut people and objects out as layers (SAM 3.1, with optional MatAnyone2 soft edges for hair).
 - **Edit the shot**: move, scale, flip and hide layers, expand or crop the frame, and use masks to control what gets redrawn; with versions and an action history.
+- **Camera and animation**: add a virtual camera (presets, follow shots, stabilization, lens distortion) and animate layers and the background.
 - **Generate references**: create a first frame, a background and other reference images from your edit (Qwen Image 2.1 or MiniMax H3 Image) and pick the best one.
 - **Generate video**: MiniMax H3 + the ReFrameVideo LoRA regenerate the whole clip; long videos can be edited in segments.
 - **Extend and export**: plug in your own ComfyUI workflows or a cloud API; every input given to the model, and the workflow, can be exported.
@@ -98,7 +103,8 @@ The ReFrameVideo LoRA teaches H3 to treat the gray as "empty, fill me"; without 
 ## Known limitations
 
 - **Output quality**: people may deform, extra objects may appear, backgrounds may be wrong or frames inconsistent; check large moves and complex occlusion carefully.
-- **Camera motion**: testing mostly covered static shots, slow pans and tracking shots. Fast whip pans, orbits and big zooms are not well tested and may work much worse. Edits are placed in screen space, so with large camera moves a moved object may not stay attached to the scene.
+- **Camera motion in the source video**: testing mostly covered static shots, slow pans and tracking shots. Fast whip pans, orbits and big zooms are not well tested and may work much worse. Edits are placed in screen space, so with large camera moves a moved object may not stay attached to the scene.
+- **Virtual camera**: whatever the camera reveals is made up by AI, so people or objects that are not in the original may appear; faces tend to blur when the original is scaled below half size.
 - **Visual style**: the LoRA was trained on live-action footage only, so animation, cartoons and 3D renders may work less well.
 - **Kept areas**: the final video is the model's full output and is not pasted back pixel by pixel, so kept areas may differ slightly.
 - **Security**: the backend is for the local browser only and has no authentication; do not expose it to the internet.

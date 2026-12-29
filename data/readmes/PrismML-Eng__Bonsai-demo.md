@@ -19,6 +19,10 @@ Backend and model format compatibility: [BACKEND-SUPPORT.md](BACKEND-SUPPORT.md)
   <a href="https://huggingface.co/collections/prism-ml/bonsai-25-27b">Collection</a>
 </p>
 
+<p align="center">
+  <a href="https://paperswithcode.co/api/v1/papers/133908/leaderboard-badge-link?eval=50961"><img src="https://paperswithcode.co/api/v1/papers/133908/leaderboard-badge.svg?eval=50961&amp;live=1" alt="Bonsai 2.5 27B on the Papers with Code BFCL v3 leaderboard"></a>
+</p>
+
 ---
 
 Run **Bonsai 2.5 27B**, and the **Bonsai 2** family (2B, 4B, 9B, 27B), locally on Mac (Metal),
@@ -280,8 +284,8 @@ The setup script handles everything for you, even on a fresh machine:
 1. **Checks/installs system deps:** Xcode CLT on macOS, build-essential on Linux
 2. **Installs [uv](https://docs.astral.sh/uv/):** fast Python package manager (user-local, not global)
 3. **Creates a Python venv** and runs `uv sync` — installs cmake, ninja, huggingface-cli from `pyproject.toml`
-4. **Downloads models** from Hugging Face (public checkpoints download without a token)
-5. **Downloads pre-built binaries** from the pinned [GitHub Release](https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12368-cefef7c) (or builds from source if you prefer)
+4. **Downloads pre-built binaries** from the pinned [GitHub Release](https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12397-30256a2) (or builds from source if you prefer)
+5. **Downloads models** from Hugging Face (public checkpoints download without a token)
 6. **Sets up MLX** (Apple Silicon): installs the native mlx-vlm environment for Bonsai 2; earlier-family runtime details are in the [Bonsai 1 guide](Bonsai1_README.md#mlx-runtime)
 7. **Installs Open WebUI** into the venv for the agentic demo (skip with `BONSAI_OPENWEBUI=0`)
 8. **Builds the code-interpreter venv** (`.venv-jupyter`): Jupyter + matplotlib / pandas / numpy / scipy / sympy / yfinance for the Open WebUI code interpreter (skip with `BONSAI_CODE_INTERPRETER=0`)
@@ -502,7 +506,7 @@ Requires Visual Studio Build Tools or full Visual Studio with C++ workload.
 
 ## llama.cpp Pre-built Binary Downloads
 
-All binaries are available from the pinned [GitHub Release](https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12368-cefef7c), also used by both setup scripts. The latest release may still be missing platform binaries while builds finish.
+All binaries are available from the pinned [GitHub Release](https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12397-30256a2), also used by both setup scripts. The latest release may still be missing platform binaries while builds finish.
 
 | Platform                          |
 |-----------------------------------|

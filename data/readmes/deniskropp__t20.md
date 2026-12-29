@@ -32,7 +32,7 @@ Here is a simplified view of the process:
 
 ## The Team
 
-The system comes with a diverse team of pre-configured agents, each with a specific role. Agents are defined in simple YAML files in the `agents/` directory.
+The system comes with a diverse team of pre-configured agents, each with a specific role. Agents are defined in YAML files in `src/t20/assets/agents/`. System root for the runtime is `src/t20`. Development sessions start from [`playbooks/ocs-t20-development-playbook-v1.0.0.md`](playbooks/ocs-t20-development-playbook-v1.0.0.md).
 
 | Name | Role | Goal |
 | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ The system comes with a diverse team of pre-configured agents, each with a speci
 
 The T20 framework is designed to be extensible, allowing you to define and integrate your own specialized AI agents. Follow these steps to create a new agent:
 
-1.  **Create a YAML file:** In the `agents/` directory, create a new YAML file (e.g., `my_new_agent.yaml`). The filename should be descriptive of your agent.
+1.  **Create a YAML file:** In `src/t20/assets/agents/`, create a new YAML file (e.g., `my_new_agent.yaml`). The filename should be descriptive of your agent.
 
 2.  **Define Agent Properties:** Inside the YAML file, define the following properties:
     *   `name`: A unique name for your agent (e.g., `MyNewAgent`).
@@ -83,7 +83,7 @@ The T20 framework is designed to be extensible, allowing you to define and integ
     model: gemini-1.5-flash-latest
     ```
 
-3.  **Create a System Prompt (Optional):** If your agent requires specific instructions or context, create a text file in the `prompts/` directory. The filename should follow the convention `{agent_name}_instructions.txt` (e.g., `mynewagent_instructions.txt`). The content of this file will be used as the system prompt for your agent.
+3.  **Create a System Prompt (Optional):** If your agent requires specific instructions or context, create a text file in `src/t20/assets/prompts/`. The filename should follow the convention `{agent_name}_instructions.txt` using the YAML `name` in lowercase (e.g., `mynewagent_instructions.txt`). The content of this file will be used as the system prompt for your agent.
 
     Example `mynewagent_instructions.txt`:
     ```
@@ -114,6 +114,7 @@ Once you've created the YAML file and optionally the system prompt, your new age
 3.  **Install dependencies:**
     ```bash
     pip install -e .
+    pip install pytest pytest-asyncio
     ```
 
 4.  **Set up your environment variables:**
@@ -125,25 +126,27 @@ Once you've created the YAML file and optionally the system prompt, your new age
 
 ## Usage
 
-The framework is operated through the `t20-system` command.
+The framework is operated through `t20-system`, `t20-api`, and the web console in `web/`.
 
 ```txt
-usage: t20-system [-h] [-p] [-r ROUNDS] [-f [FILES ...]] [-o ORCHESTRATOR] [-m MODEL] task
+Usage: t20-system [OPTIONS] [TASK]
 
-Run the Gemini agent runtime.
+Run the T20 Multi-Agent System.
 
-positional arguments:
-  task                  The initial task for the orchestrator to perform.
+Options:
+  -P, --plan-from TEXT         Read plan from a JSON or KickLang file.
+  -p, --plan-only              Generate only the plan without executing tasks.
+  -r, --rounds INTEGER         The number of rounds to execute the workflow.
+  -f, --files TEXT             List of files to be used in the task.
+  -o, --orchestrator TEXT      The name of the orchestrator to use. [default: Meta-AI]
+  -m, --model TEXT             Default LLM model to use. [default: gemini-2.5-flash-lite]
+  --help                       Show this message and exit.
+```
 
-options:
-  -h, --help            show this help message and exit
-  -p, --plan-only       Generate only the plan without executing tasks.
-  -r, --rounds ROUNDS   The number of rounds to execute the workflow.
-  -f, --files [FILES ...]
-                        List of files to be used in the task.
-  -o, --orchestrator ORCHESTRATOR
-                        The name of the orchestrator to use.
-  -m, --model MODEL     Default LLM.
+Plan-only from a saved HTN plan:
+
+```bash
+t20-system -p --plan-from tests/fixtures/htn_plan.json
 ```
 
 
@@ -180,6 +183,15 @@ t20-system -o LaMetta "Generate a 60-second instrumental music track with an upl
 3.  Agents execute the plan, saving their outputs (artifacts) in the session directory.
 4.  The final result of the last step is saved in the session folder, providing a valuable template for further use.
 
+API and web:
+
+```bash
+t20-api
+cd web && npm install && npm run dev
+```
+
+The console talks to the API through the Vite `/api` proxy. Attach a Plan JSON file on the home page to load an HTN plan without a live model call.
+
 ## Use Cases
 
 T20 can be used for a wide range of tasks, including:
@@ -194,34 +206,37 @@ T20 can be used for a wide range of tasks, including:
 
 ```
 t20/
-├── agents/                 # Agent definitions (YAML)
-├── prompts/                # System prompts for agents
-├── runtime/                # Core Python source code
-├── sessions/               # Output directory for all runs
-├── logs/                   # Debugging logs
-├── requirements.txt        # Python dependencies
-└── README.md               # This file
+├── src/t20/                      # Runtime package; System root_dir
+│   ├── assets/agents/            # Agent YAML definitions
+│   ├── assets/prompts/           # Agent system prompts
+│   ├── config/runtime.yaml       # Runtime configuration
+│   ├── core/                     # System, agents, orchestration, parsing
+│   ├── kicklang/                 # KickLang / OCS modules
+│   └── lang/                     # KickLang AST and spec
+├── src/t20_api/                  # FastAPI G2 workflow and prompts API
+├── src/t20_cli/                  # t20-system and t20-hitl
+├── web/                          # React console (Vite proxies /api to :8000)
+├── tests/                        # Pytest suite
+├── docs/                         # KickLang and API docs
+├── playbooks/                    # OCS development playbook
+├── sessions/                     # Run artifacts
+├── setup.py
+└── README.md
 ```
 
-### The `runtime/` directory
+### Runtime package
 
-The `runtime/` directory contains the core logic of the T20 system. Here is a breakdown of the files in this directory:
-
-| File | Purpose |
+| Path | Purpose |
 | :--- | :--- |
-| `__init__.py` | Makes the `runtime` directory a Python package and exposes key classes. |
-| `agent.py` | Defines the base `Agent` class, and functions for instantiating and finding agents. |
-| `bootstrap.py` | Contains the entry point and bootstrapping logic for the multi-agent runtime system. |
-| `core.py` | Defines core data structures like `ExecutionContext` and `Session` for managing the workflow state. |
-| `custom_types.py` | Contains custom type definitions used across the runtime, like `Role`, `Task`, `Plan`, and `AgentOutput`. |
-| `executor.py` | (empty) |
-| `llm.py` | Provides an abstract base class `LLM` and concrete implementations for different LLM providers (Gemini, Ollama, etc.). |
-| `loader.py` | Contains functions for loading configuration, agent templates, and prompts from files. |
-| `log.py` | Sets up logging for the application, including a colored formatter for console output. |
-| `orchestrator.py` | Defines the `Orchestrator` agent, which is responsible for creating and managing the plan for the multi-agent workflow. |
-| `sysmain.py` | The main entry point for the runtime system, parsing command-line arguments. |
-| `temp.py` | A temporary file, seems to be a copy of `sysmain.py`. |
-| `util.py` | Contains utility functions, like `read_file` and `find_project_root`. |
+| `src/t20/core/system/system.py` | Setup, planning, and execution |
+| `src/t20/core/common/types.py` | Shared `Plan` / `Task` contract, including HTN `subtasks` |
+| `src/t20/core/orchestration/` | Orchestrator and HTN `TaskManager` |
+| `src/t20/core/agents/` | Agent runtime and LLM providers |
+| `src/t20/core/parsing/kicklang.py` | KickLang PLAN ingest |
+| `src/t20_api/routers/workflow.py` | `/start`, `/runs`, SSE, history |
+| `web/src/` | Goal, design, plan, run, and artifact pages |
+
+The API and web console use the same `Plan` contract as the runtime, including nested `subtasks`.
 
 
 ## Canon

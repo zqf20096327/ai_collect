@@ -7,11 +7,11 @@
 **更智能 · 更安全 · 更有价值的本地优先个人 AI 助手**
 
 [![Stars](https://img.shields.io/github/stars/marcuslong0618/JarvisAI-public?style=flat-square&logo=github&label=Stars)](https://github.com/marcuslong0618/JarvisAI-public/stargazers)
-[![Models](https://img.shields.io/badge/Models-GPT--6.2_Astra_%7C_Claude_Haiku_5.5_%7C_Claude_Sonnet_5.5_%7C_Qwen4--Max_%7C_DeepSeek_V4.1_Flash-8A2BE2?style=flat-square)](#更新记录)
-[![Version](https://img.shields.io/badge/Version-3.1.0-blue?style=flat-square)](#更新记录)
-[![Cloud](https://img.shields.io/badge/Cloud-V1.0.0_(闭源)-2ea44f?style=flat-square)](#4-接入云端商业服务可选客户端侧)
+[![Models](https://img.shields.io/badge/Models-GPT--6.3_Astra_%7C_GPT--6.2_Sol_%7C_Claude_Opus_5.6_%7C_Gemini_4_Carbon_%7C_DeepSeek_V4.1_Flash-8A2BE2?style=flat-square)](#更新记录)
+[![Version](https://img.shields.io/badge/Version-3.2.2_Beta1-blue?style=flat-square)](#更新记录)
+[![Cloud](https://img.shields.io/badge/Cloud-V1.0.0_(闭源)-2ea44f?style=flat-square)](#4-接入官方闭源云端服务-jarvishub可选客户端侧)
 
-[![iOS](https://img.shields.io/badge/iOS-Expo_Go-000000?style=flat-square&logo=apple&logoColor=white)](#快速开始)
+[![Mobile](https://img.shields.io/badge/Mobile-Android_%26_iOS-000000?style=flat-square&logo=android&logoColor=white)](#快速开始)
 [![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?style=flat-square&logo=react&logoColor=black)](#快速开始)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](#快速开始)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)](#快速开始)
@@ -25,14 +25,24 @@
 
 </div>
 
+> **内测与直达**：**安卓端首轮内测于 2026-12-29 12:00 开启（限量 150 席）** ｜ [官网预注册](https://www.trumpcard.cn) ｜ [安卓主程序 APK](https://github.com/marcuslong0618/JarvisAI-public/releases/download/android-v3.1.0/JarvisAI-3.1.0-android-release.apk) ｜ [Mini-Linux 插件 APK](https://github.com/marcuslong0618/jarvis-minilinux-plugin/releases/download/v0.1.0/jarvis-minilinux-plugin-v0.1.0-arm64-v8a.apk) ｜ QQ 交流群：`678591767`
+
 > 预览图为概念设计；云端账户体系由闭源商业版 V1 提供，部分展示能力（如主动提醒、实时语音）仍在规划或开发中。
 
-**JarvisAI** 是本地优先的跨端个人 AI 中枢，现已演进为**「手机端 Expo App + 轻量化 Win/Mac 原生桌面端」开源单仓 + 独立闭源云端服务**的双仓架构：
+**JarvisAI** 是本地优先的跨端个人 AI 中枢，现已演进为 <strong>「手机端 Expo App + 轻量化 Win/Mac 原生桌面端」开源单仓 + 独立闭源云端服务</strong> 的双仓架构：
 
-- **手机端（iOS / Android，100% 兼容 Expo Go）**：React Native 0.88 + Expo SDK 58 + TypeScript；全屏沉浸聊天 + 左侧滑出抽屉（含独立 **「文件管理」** 页与头像直达设置）；内置 **JAI 智能中枢**（快慢模型省钱路由、`L0-L3` 审批分级、自主三态联网、`web_search → web_fetch` 两步深读、8 种原生 Generative UI 可视化卡片、免 Key 行情/天气/本地计算、电脑文件检索与受控运维工具）；支持免下载 HTTP 206 原生流式播放与 **Infuse / VLC / nPlayer / SenPlayer** 第三方拉起及系统分享；内置离线轻量 JME 记忆库，API Key 与设备令牌统一存入 `expo-secure-store`；设置页单开关自动发现局域网电脑并弹窗配对。
-- **桌面端（macOS & Windows 原生客户端，`desktop/`）**：Tauri 2（原生窗口 + 系统托盘）+ 内嵌 Python FastAPI 守护进程 + React 控制台；内置完整 JME 记忆库（支持只读导入旧 `jme.db`）、**CC Switch** 只读成本管控（严禁读密钥字段）、电脑端模型统一管理与双向同步、本机 Agent（OpenCode / Claude Code / Codex / DSH）项目与历史会话自动探测；新增 **跨平台（macOS / Windows）文件检索与 HTTP 206 流媒体引擎**（目录白名单与防穿越、4 小时短时效流令牌）、**受控系统管家**（macOS 废纸篓 / Windows 回收站清理零硬删、SSRF 守卫下载、参数化 `brew` / `winget` 安装）及 **macOS 权限检测与重启续接引导页**。
-- **云端商业服务（JarvisHub V1.0.0，闭源）**：客户端四端（iOS / Android / macOS / Windows）完全开源（`Apache-2.0`），支持本地自带 Key（BYOK）离线或局域网使用；并可选连接官方闭源 **JarvisHub** 云端服务，体验免配置积分额度、邮箱验证码注册登录、CDK 兑换、多设备记忆同步与商业化 LLM 网关。**该服务端实现与商业管理台为闭源专有代码，不在本仓库内，也不随本仓库授权**（见 [NOTICE](NOTICE)）。桌面端「设置 → 账号与额度」与手机端「抽屉 / 设置 → 账户与额度」均可直接接入。
-- **独立开源记忆生态**：面向第三方 AI 应用的独立记忆基础设施已拆分至开源仓库 [JarvisMind](https://github.com/marcuslong0618/JarvisMind)（MIT）。
+- **📱 移动端（Android / iOS，Display `3.2.2 Beta1`）**：
+  - JS 交互层兼容 Expo Go；Android 端支持**自建热更新（免重装 APK，SHA-256 校验与自动回滚）**。
+  - 配套独立 GPLv2 插件 **`jarvis-minilinux-plugin v0.1.0`**（PRoot + Alpine，内置 Python 3.12 / Node 22 / Git），配合**聊天内 HTML 一键全屏预览弹窗**。
+  - 服务商与模型管理 4 层重构：新对话默认模型、预设模型 ID 可改/删/批量粘贴添加、单模型参数微调、PIN 码加密口令分享、聊天页就地悬浮切换模型与思考档位。
+  - 账号与成本体验：支持邮箱验证码登录、忘记密码重置、已登录改密；成本页独立可折叠 <strong>「积分消耗明细」</strong>；API Key 走系统原生安全存储（Android Keystore / iOS Keychain）。
+- **🖥️ 桌面端（macOS / Windows `v3.2.2`）**：
+  - Tauri 2 + 内嵌 Python FastAPI 守护进程，融合 **Codex Sidecar** 工作台（L0–L3 分级审批）。
+  - 跨平台文件检索 × 文件管理融合（Dry-Run 批量归类与废纸篓安全删除，不做静默硬删）+ **4 套内置开源效率 Skills**。
+  - 支持手机远程连接桌面端查文件、调度 Codex。
+- **☁️ 云端服务（JarvisHub，闭源商业版）**：
+  - 客户端四端完全开源（`Apache-2.0`），支持 BYOK 离线/自定义 Key；可选接入闭源 **JarvisHub** 体验免配置积分额度、验证码注册登录、多设备同步与商用网关（见 [NOTICE](NOTICE)）。
+- **🧠 独立开源记忆生态**：面向第三方 AI 应用的独立记忆基础设施已拆分至开源仓库 [JarvisMind](https://github.com/marcuslong0618/JarvisMind)（MIT）。
 
 > 本页信息以仓库当前代码与实跑测试为准，未实现的功能不写成已实现。
 

@@ -59,11 +59,13 @@ Herd 0.24.19 on 43 bug-fix cases, three runs each, on Claude Haiku (Sonnet plans
 
 1. **You write the goal and criteria.** `herd init` opens a task on its own branch. Each criterion has a check: a shell command where exit 0 means pass. Your words are quoted verbatim and never weakened.
 
-2. **The agent works in steps.** Checks must fail before any code. It plans 6 attacks on its own work, builds with tests first, then tries to break the result.
+2. **The agent works in steps.** Checks must fail before any code. It plans 6 attacks, builds tests first, then challenges the result.
 
 3. **`herd done` decides.** It refuses until every check passes on the current code, the existing test suite shows no regression, and the evidence is newer than the last edit.
 
 4. **The harness keeps it honest.** Guard hooks stop the agent from skipping steps or editing Herd's records. For unattended runs, `herd supervise` adds limits, retries and hidden acceptance tests, and judges done from outside the session.
+
+Claude and Codex review findings require distinct passing checks.
 
 Small fixes and docs-only changes take shorter routes. Detail: [how it works](docs/how-it-works.md).
 
@@ -92,20 +94,15 @@ Herd is a small Python CLI on the standard library, plus a skill and hooks for t
 
 ## How we know it works
 
-Herd holds itself to its own rule: a Herd version is better only when checks it cannot see say so.
+CI runs unit tests and checks a model of the task lifecycle. Plugin changes also trigger eight live tasks with hidden tests.
 
-- **Every push:** unit tests and a model of the task lifecycle run in CI.
+**[Latest smoke run](https://github.com/Beovulfo/herd-sdlc/actions/runs/52304537370)** · Herd 0.24.25 resolved 7 of 8, accepted all seven correct solutions and withheld completion on the remaining case. All eight Claude Code reviews were current. [Codex review](docs/codex.md#independent-review) is opt-in and awaits live validation.
 
-- **Every plugin change:** 8 real bug fixes from Herd's history run with hidden tests. The gate fails on fewer fixes, more **false done** (Herd said done, the hidden tests fail), regressions or any test tampering.
-
-- **Every version:** 43 bug cases from SWE-bench Verified, adversarial and synthetic; Herd's history cases wait for fixed hidden tests. Releases: the full suite of 96 cases.
-
-The latest 8-case gate: Herd 0.24.11 resolved 7 of 8, with 17% false done. The 43 cases: [results](#results).
-The strategy, metrics and every result: [evals](docs/evals.md). Herd against bare models: [benchmark](docs/how-it-works.md#benchmark).
+The [43-case results](#results) are from 0.24.19. See [evaluation methods and limits](docs/evals.md) and the [benchmark](docs/how-it-works.md#benchmark).
 
 ## Status
 
-Version 0.24.20 ([changelog](CHANGELOG.md)). CI tests Python 3.11, 3.12 and 3.13.
+Version 0.24.25 ([changelog](CHANGELOG.md)). CI tests Python 3.11, 3.12 and 3.13.
 Not yet done: many live runs across project types, and issue-to-pull-request automation on GitHub.
 Checks run as shell commands with your permissions: read a task file as you read code. Settings: [herd.toml](docs/how-it-works.md#settings).
 

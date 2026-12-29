@@ -644,6 +644,19 @@ transport = CassetteTransport(
 
 ## 💻 CLI Commands
 
+`rerunner completion <shell>` prints a tab-completion script to standard output.
+To enable completion for the current session, run the command for your shell.
+
+| Shell | Command |
+| --- | --- |
+| Bash | `source <(rerunner completion bash)` |
+| Zsh | `source <(rerunner completion zsh)` |
+| Fish | `rerunner completion fish \| source` |
+| PowerShell | `rerunner completion powershell \| Out-String \| Invoke-Expression` |
+
+For persistent completion, add the same command to your shell’s startup file
+after `rerunner` is on `PATH`. In Zsh, load `compinit` first.
+
 ```bash
 # Calculate CI cost reductions, token savings, and generate GitHub step summaries
 rerunner cost tests/cassettes --ci-summary
@@ -702,6 +715,9 @@ rerunner setup --clients claude,cursor,codex
 
 # Merge sharded cassettes into one re-numbered, SHA-256-chained cassette
 rerunner merge shard1.jsonl shard2.jsonl -o combined.jsonl
+
+# Filter HTTP entries by model identifier or endpoint URL, not prompt text
+rerunner filter session.jsonl gpt4o.jsonl --model gpt-4o
 
 # Generate Ed25519 keys and sign/verify a cassette Merkle root
 rerunner keygen -o .keys

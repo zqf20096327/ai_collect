@@ -3,10 +3,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/talkalive-hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/readme/talkalive-hero-light.svg" />
-  <img src="assets/readme/talkalive-hero-light.svg" alt="TalkAlive — Talk with Real Motion" width="100%" />
+  <img src="assets/readme/talkalive-hero-light.svg" alt="TalkAlive — Talk with Real Motion" width="680" />
 </picture>
 
-<br/><br/>
+<br/>
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-1D1D1F.svg?style=flat-square)](LICENSE)
 [![CI](https://github.com/dingguoliang8-eng/TalkAlive/actions/workflows/ci.yml/badge.svg)](https://github.com/dingguoliang8-eng/TalkAlive/actions/workflows/ci.yml)
@@ -16,17 +16,49 @@
 
 **English** · [简体中文](README_ZH.md)
 
-[Demo](#live-demo) · [Highlights](#why-talkalive) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Quickstart](#quickstart) · [Custom Avatar](#custom-avatar) · [Roadmap](#roadmap)
+[Quickstart](#quickstart) · [Compare](#compare) · [Demo](#live-demo) · [Highlights](#why-talkalive) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Custom Avatar](#custom-avatar) · [Roadmap](#roadmap) · [FAQ](#faq)
 
 </div>
 
----
+<div align="center">
+  <img src="assets/readme/talkalive-hero-demo.gif" alt="TalkAlive live lip-sync, barge-in &amp; WebGL2 green-screen swap" width="720" />
+</div>
 
 **TalkAlive** is an **Apache-2.0** modular real-time digital human runtime that cleanly decouples **low-latency WebRTC lip-sync streaming**, **LLM-driven `[emo:*]` emotion choreography**, **6 explicit-allowlist module slots (25 providers)**, and a built-in zero-build **TalkAlive Studio (`/admin`)** console.
 
 - **[Try Live Demo in Browser](https://dingguoliang8-eng.github.io/TalkAlive/)**: Zero install, zero GPU — test all **10 open-source characters**, 9-state motion switching, real-time WebGL2 green-screen background swapping, `[emo:*]` subtitle sanitization, `<50 ms` barge-in, and optional pure-frontend BYOK chat (OpenAI / DeepSeek / OpenRouter / local Ollama, memory-only key).
 - **60-Second Zero-GPU Start**: Launch the full interactive stage, Studio console, and rehearsal mode on any Windows / macOS / Linux laptop.
-- **Production GPU Streaming**: Switch to **MuseTalk 1.5** via WebRTC with one config flag — holding **29.6 FPS under 3-way GPU saturation** on RTX 4090 (48 GB) alongside a 27B LLM and 1.7B TTS.
+- **Production GPU Streaming**: Switch to **MuseTalk 1.5** via WebRTC with one config flag — holding **29.6 FPS under 3-way GPU saturation** (`sd-vae fp16, bs=8`) on RTX 4090 (48 GB) alongside a 27B LLM and 1.7B TTS.
+
+<a id="compare"></a>
+
+## How TalkAlive Compares
+
+| Project | License Boundary | Interrupt / Streaming Latency | Browser WebGL2 Chroma-Key | 60s Zero-GPU Experience |
+| :--- | :--- | :--- | :--- | :--- |
+| **TalkAlive** | Core **Apache-2.0** (0 weights bundled; upstream lip-sync/TTS/ASR weights licensed separately per [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)) | `turn_id` barge-in (`6 ms` recorded event; `<50 ms` E2E target) · RTX 4090 `MuseTalk 1.5` (`bs=8`, `sd-vae fp16`): `92.2 FPS` solo / `29.6 FPS` 3-way saturated *(distinct from standalone/historical baselines)* | Built-in WebGL2 real-time keying + 5-scene auto-cycle | Static Browser Demo + 60s CPU start (`mock` / `stylized_3d`) |
+| **[LiveTalking](https://github.com/lipku/LiveTalking)** *(GPU worker upstream)* | **Apache-2.0** (upstream lip-sync weights licensed separately) | WebRTC / RTMP real-time streaming & voice interrupt *(metrics per official repo & backend)* | Server-side full-body stitching; no built-in browser WebGL2 keying studio | GPU-oriented real-time streaming worker *(per official repo)* |
+| **[Open-LLM-VTuber](https://github.com/Open-LLM-VTuber/Open-LLM-VTuber)** | Backend **MIT**; Web UI custom **Open-LLM-VTuber License 1.0** (`v1.2+`); Live2D models under Live2D terms | Live2D Cubism 5.0 expressions + VAD hands-free interrupt *(metrics per official repo)* | Live2D 2D canvas *(not photorealistic green-screen WebGL2 keying)* | Cross-platform CPU / Live2D desktop & web quickstart |
+| **[Duix-Avatar](https://github.com/duixcom/Duix-Avatar)** | Custom **DUIX.COM Community License** (attribution required; commercial agreement above MAU/revenue thresholds; per official repo) | Offline photorealistic avatar video generation / cloning *(not WebRTC live barge-in; per official repo)* | Offline video synthesis pipeline *(per official repo)* | Local Docker / GPU-oriented offline pipeline *(per official repo)* |
+
+<a id="quickstart"></a>
+
+## 60-Second Quickstart
+
+```bash
+# 1) Local source — zero-GPU CPU rehearsal mode (Python >= 3.11; Windows: .\scripts\quickstart.bat)
+git clone https://github.com/dingguoliang8-eng/TalkAlive.git && cd TalkAlive
+./scripts/quickstart.sh
+# Stage: http://localhost:8000  |  TalkAlive Studio: http://localhost:8000/admin
+```
+
+```bash
+# 2) Prebuilt Docker (GHCR) — loopback-only demo OR public/LAN with strong admin token
+docker run --rm -p 127.0.0.1:8000:8000 -e TALKALIVE_ALLOW_UNAUTHENTICATED_PUBLIC=1 ghcr.io/dingguoliang8-eng/talkalive:latest
+docker run --rm -p 8000:8000 -e TALKALIVE_ADMIN_TOKEN=<your-strong-secret> ghcr.io/dingguoliang8-eng/talkalive:latest
+```
+
+> Also available via **[Browser Live Demo](https://dingguoliang8-eng.github.io/TalkAlive/)**, **Pinokio**, **Docker Compose**, and **CUDA / Apple Silicon GPU mode** — see [Full Quickstart & GPU Deployment](#quickstart-gpu).
 
 ---
 
@@ -307,34 +339,16 @@ Measured end-to-end on **Apple M5 (32 GB unified memory, MPS/MLX)** and **NVIDIA
 
 ---
 
-<a id="quickstart"></a>
+<a id="quickstart-gpu"></a>
 
-## 60-Second Quickstart
+## Deployment Options (Pinokio / Docker / GPU)
 
 ### Fastest Paths (Zero GPU)
 
 - **Browser Playground (Zero Install)**: Open **[TalkAlive Live Demo](https://dingguoliang8-eng.github.io/TalkAlive/)**.
 - **Pinokio (1-Click)**: **Discover → Download from URL** → paste `https://github.com/dingguoliang8-eng/TalkAlive` → **Install → Start**.
-- **Prebuilt Docker (GHCR)**:
-  ```bash
-  # Local loopback demo (binds 127.0.0.1 only; explicit opt-in for container 0.0.0.0 listener)
-  docker run --rm -p 127.0.0.1:8000:8000 -e TALKALIVE_ALLOW_UNAUTHENTICATED_PUBLIC=1 ghcr.io/dingguoliang8-eng/talkalive:latest
-
-  # Public / LAN exposure (always require a strong admin token)
-  docker run --rm -p 8000:8000 -e TALKALIVE_ADMIN_TOKEN=<your-strong-secret> ghcr.io/dingguoliang8-eng/talkalive:latest
-  ```
-  <sub>Because the container listens on `0.0.0.0:8000` internally (`Dockerfile`), standalone `docker run` fails closed at startup unless you pass `-e TALKALIVE_ADMIN_TOKEN=<your-strong-secret>` (public/LAN) or explicitly opt in with `-e TALKALIVE_ALLOW_UNAUTHENTICATED_PUBLIC=1` on a loopback-only `-p 127.0.0.1:8000:8000` port mapping.</sub>
-
-### Local Source — CPU / Rehearsal Mode (Python `>= 3.11`)
-
-```bash
-git clone https://github.com/dingguoliang8-eng/TalkAlive.git
-cd TalkAlive
-./scripts/quickstart.sh          # macOS / Linux / WSL2 (Windows: .\scripts\quickstart.bat)
-# Or via Compose: docker compose --profile mock up
-```
-
-Open **`http://localhost:8000`** for the stage and **`http://localhost:8000/admin`** for **TalkAlive Studio**.
+- **Docker Compose (CPU)**: `docker compose --profile mock up`.
+- **GHCR Auth Guard Note**: Because the container listens on `0.0.0.0:8000` internally (`Dockerfile`), standalone `docker run` fails closed at startup unless you pass `-e TALKALIVE_ADMIN_TOKEN=<your-strong-secret>` (public/LAN) or explicitly opt in with `-e TALKALIVE_ALLOW_UNAUTHENTICATED_PUBLIC=1` on a loopback-only `-p 127.0.0.1:8000:8000` port mapping.
 
 ### Local Source — GPU Mode (CUDA & Apple Silicon MPS)
 
@@ -468,6 +482,50 @@ Verified offline via `python -m runtime.providers.check --all` (**25/25 passed**
 
 **Future**
 - [ ] PyPI release, stabilized public API & `avatar-pack` spec, and more royalty-free official avatar packs
+
+---
+
+<a id="faq"></a>
+
+## FAQ
+
+### 1. How does TalkAlive differ from LiveTalking, Open-LLM-VTuber, and Duix-Avatar — and which should I choose?
+
+- **TalkAlive** (core Apache-2.0, zero weights bundled): Choose it if you want a modular WebRTC runtime with 6 pluggable slots (25 providers), built-in zero-build TalkAlive Studio (`/admin`), LLM-driven 9-state `[emo:*]` choreography, browser WebGL2 green-screen chroma-key, and both a static browser demo and 60s CPU rehearsal start.
+- **[LiveTalking](https://github.com/lipku/LiveTalking)** (Apache-2.0; TalkAlive's GPU worker upstream): Choose it if you only need a lightweight GPU-oriented WebRTC/RTMP lip-sync streaming worker with server-side stitching and no browser WebGL2 keying studio or Studio control plane.
+- **[Open-LLM-VTuber](https://github.com/Open-LLM-VTuber/Open-LLM-VTuber)** (MIT backend; custom Open-LLM-VTuber License 1.0 Web UI on `v1.2+`; Live2D assets under Live2D terms): Choose it if you prefer Live2D 2D anime characters and cross-platform desktop/web chat rather than photorealistic green-screen WebGL2 keying.
+- **[Duix-Avatar](https://github.com/duixcom/Duix-Avatar)** (custom DUIX.COM Community License; attribution required, commercial agreement above MAU/revenue thresholds): Choose it for offline photorealistic avatar video generation/cloning rather than live WebRTC dialogue with barge-in.
+
+### 2. Can I run TalkAlive without a GPU? What works in the Browser Demo vs. local CPU start?
+
+Yes. The **[Browser Live Demo](https://dingguoliang8-eng.github.io/TalkAlive/)** requires zero installation and zero GPU — you can test all 10 open-source characters, 9-state motion switching, WebGL2 green-screen background swapping, `[emo:*]` subtitle sanitization, barge-in, and optional pure-frontend BYOK chat (pre-recorded voice replies play in demo mode when BYOK is off). Running **`./scripts/quickstart.sh`** locally on CPU (Python >= 3.11, ~60 seconds) launches the full stage (`/`), TalkAlive Studio (`/admin`), and CPU rehearsal mode (`mock` backend, native-FPS `stylized_3d`, plus optional `edge_tts` / offline CPU `kokoro_local` and `sensevoice_local`). Real-time lip-sync for photorealistic avatars (`MuseTalk 1.5`) still requires a CUDA or Apple Silicon MPS GPU.
+
+### 3. What is the commercial license boundary?
+
+TalkAlive's core runtime (`runtime/`, `web/`, `scripts/`, `config/`, `skills/avatar-pack/`) is licensed under **Apache-2.0**, and **zero model weights** are committed to Git or bundled in Docker images. Optional upstream weights and endpoints carry separate terms that you must audit in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) before commercial deployment:
+
+- `musetalk-1.5`: MIT code; verify HDTF, `face-parsing` (CelebAMask-HQ), `sd-vae-ft-mse` (CreativeML Open RAIL-M), and `s3fd.pth` (WIDER FACE non-commercial).
+- `wav2lip-256` / `wav2lip-384`: **non-commercial research only** (LRS2).
+- `quicktalk`: **research/evaluation only** (opt-in `ENABLE_QUICKTALK=1`, InsightFace non-commercial).
+- `edge_tts`: LGPL-3.0 + unofficial Microsoft Edge endpoint (no commercial SLA; swap to `openai_tts` or a licensed TTS in production).
+- `kokoro_local`: Apache-2.0 weights + bundled `espeak-ng-data` (`GPL-3.0-or-later`); `f5_tts`: MIT code + Emilia `CC-BY-NC-4.0` weights.
+
+### 4. What is the real-time barge-in (interrupt) latency?
+
+In our RTX 4090 D demo capture, **`6 ms`** is a single recorded `turn_id` cancellation event. **`<50 ms`** is the **end-to-end target** including LLM stream cancellation and PCM queue flush back to `idle` — not a guaranteed worst-case SLA across arbitrary networks or cloud providers.
+
+### 5. How do I connect my own LLM or build a custom digital human avatar?
+
+- **LLM (BYOK / Self-Hosted)**: In the browser Live Demo (`studio.html`), open **Config → BYOK** (`OpenAI`, `DeepSeek`, `OpenRouter`, or local `Ollama`); your API key lives **only in browser tab memory** and is never written to `localStorage`, `sessionStorage`, or cookies. When self-hosting, configure any of the 17 `openai_compat` presets (plus `anthropic_messages` / `dify`) in `/admin#models` (RAM-only `InMemorySecretStore`) or via `OPENAI_BASE_URL` / `OPENAI_API_KEY` / `OPENAI_MODEL`.
+- **Custom Avatar**: Use `skills/avatar-pack` (AI Agent Skill + CLI) from 1 frontal photo or zero photos (`cast`). Follow the [English Avatar Pack Guide](docs/avatar-pack-guide_en.md) ([中文指南](docs/avatar-pack-guide.md)) and [`skills/avatar-pack/SKILL.md`](skills/avatar-pack/SKILL.md).
+
+### 6. What GPU hardware is recommended for production?
+
+Based on the measurements in [`docs/benchmarks.md`](docs/benchmarks.md):
+
+- **Full Offline Local — NVIDIA RTX 4090 (48 GB VRAM, CUDA 12.8; or 24 GB+ tier)**: `MuseTalk 1.5` (`sd-vae fp16, bs=8`) runs at **`92.2 FPS` solo** and holds **`29.6 FPS` under 3-way 100% GPU saturation** alongside a 27B LLM and `Qwen3-TTS-1.7B` (`0.66–0.76s` / 24 chars, `67 ms` TTFB), with `Qwen3-ASR-0.6B` (`0.15s` / 5.3s, `RTF 0.028`).
+- **Sweet Spot — Apple M5 (32 GB unified memory, MPS/MLX) or 8–12 GB GPU**: keep **only `MuseTalk 1.5` on the GPU** (`TAESD fp16, bs=4`: **`32.6–34.0 FPS` solo**, **`29.5–34.0 FPS`** with cloud LLM + `Edge-TTS` / CPU `kokoro_local`). Co-locating a 4B LLM + 0.5B TTS on M5 drops `MuseTalk 1.5` to `16.2–20.8 FPS`.
+- **Minimum VRAM** (backend spec): `musetalk-1.5` needs 6 GB minimum (8–12 GB+ recommended); `mock` needs 0 GB.
 
 ---
 

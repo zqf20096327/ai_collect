@@ -4,10 +4,10 @@
   </a>
 </p>
 
-<h1 align="center">YouTube MCP Server: Transcripts, Search, Channels & Playlists</h1>
+<h1 align="center">YouTube Transcript MCP Server for Claude, ChatGPT and Cursor</h1>
 
 <p align="center">
-  A remote MCP server for YouTube: transcripts and translation, video and channel search, video details and comments, channel browsing, in-channel search, and playlist extraction.<br/>
+  Give Claude, ChatGPT, Cursor or any MCP client the transcript of any YouTube video that has captions, plus YouTube search, channels, playlists, video details and comments. It is a hosted server: nothing to install, and no YouTube API key.<br/>
   API key <b>or</b> OAuth 2.1 sign-in. See <a href="https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp">pricing</a> for plans and credits.
 </p>
 
@@ -47,6 +47,21 @@ two best matches, and tell me where they disagree.
 ```
 
 The agent chains `search_channel_videos` and `get_youtube_transcript` on its own. No code on your side.
+
+---
+
+## At a glance
+
+| Question | Answer |
+|---|---|
+| Where does it run? | On our server. Nothing to install. A [local version](#run-locally-stdio) is in this repo too |
+| Do I need a YouTube API key or a Google Cloud project? | No |
+| Do I need an account? | Yes, a GetYouTubeTranscript account. Sign in through your AI app, or use an API key |
+| What does it cost? | Most calls use 1 credit and failed calls use none. Plans are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp) |
+| What if a video has no captions? | [`create_ai_transcript`](#2-create_ai_transcript) makes a transcript from the audio, for videos up to 4 hours |
+| Can it change my YouTube channel? | No. It never asks for access to your channel, and it can't upload, edit or comment |
+| What can't it read? | Private videos, and what is shown on screen without being said |
+| License | MIT for the code in this repo. The hosted service is a paid product |
 
 ---
 
@@ -209,6 +224,7 @@ Or skip the browser and use an API key:
 agy mcp add -H "Authorization: Bearer YOUR_API_KEY" youtube-transcript https://getyoutubetranscript.com/api/mcp
 ```
 
+[Step-by-step Antigravity guide](https://getyoutubetranscript.com/integrations/antigravity?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
 
 <details>
@@ -228,6 +244,8 @@ opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/m
 ```
 
 OpenCode 1 can show the server as connected without a key, because the tool list is public. Requests only work once the key is set.
+
+[Step-by-step OpenCode guide](https://getyoutubetranscript.com/integrations/opencode?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
 
 <details>
@@ -238,6 +256,89 @@ hermes mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp
 ```
 
 Open the sign-in link Hermes shows, then start a new session. There is also a [plugin with four skills](https://github.com/tubeagentkit/youtube-transcript-hermes-plugin), which uses an API key.
+
+[Step-by-step Hermes Agent guide](https://getyoutubetranscript.com/integrations/hermes-agent?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+</details>
+
+<details>
+<summary><b>Kiro (IDE and CLI)</b></summary>
+
+Add to `~/.kiro/settings/mcp.json` (both read this file), or to `.kiro/settings/mcp.json` for one project:
+
+```json
+{
+  "mcpServers": {
+    "youtube-transcript": {
+      "url": "https://getyoutubetranscript.com/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+[Step-by-step Kiro guide](https://getyoutubetranscript.com/integrations/kiro?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+</details>
+
+<details>
+<summary><b>Open WebUI</b></summary>
+
+As an administrator, open **Settings > Integrations**, click **+** next to **Connectors** under **Tools** and choose **MCP**. Enter:
+
+- **URL:** `https://getyoutubetranscript.com/api/mcp`
+- **Auth:** `Bearer`, with your API key as the **Key**
+- **Connection ID:** `youtube`
+
+Save, then switch the server on under **+ > Tools** in a chat. Test with a real request such as "use get_credits": **Verify Connection** also passes with a wrong key, because the tool list is public.
+
+[Open WebUI guide, with a separate sign-in for each user](https://getyoutubetranscript.com/integrations/open-webui?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+</details>
+
+<details>
+<summary><b>Goose</b></summary>
+
+Try it in one session. Your browser opens to sign in, and no key is needed:
+
+```bash
+goose session --with-streamable-http-extension "https://getyoutubetranscript.com/api/mcp"
+```
+
+To keep it, run `goose configure`, choose **Add Extension**, then **Remote Extension (Streamable HTTP)**, and enter the same URL.
+
+[Goose guide, with the API key version for config.yaml](https://getyoutubetranscript.com/integrations/goose?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+
+</details>
+
+<details>
+<summary><b>Microsoft Copilot Studio</b></summary>
+
+In your agent, go to **Tools**, **Add a tool**, **New tool**, **Model Context Protocol**, and enter:
+
+- Server URL: `https://getyoutubetranscript.com/api/mcp`
+- Authentication: API key, type Header, header name `x-api-key`
+
+Then create a connection, paste your key, and select **Add to agent**.
+
+[Copilot Studio guide, with instructions to paste into your agent](https://getyoutubetranscript.com/integrations/copilot-studio?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+
+</details>
+
+<details>
+<summary><b>LM Studio</b></summary>
+
+LM Studio 0.3.17 or later. In the **Program** tab, click **Install**, then **Edit mcp.json**:
+
+```json
+{
+  "mcpServers": {
+    "youtube-transcript": {
+      "url": "https://getyoutubetranscript.com/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+[LM Studio guide, with context sizes for long videos](https://getyoutubetranscript.com/integrations/lm-studio?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
 
 <details>
@@ -430,6 +531,13 @@ Then point your client at it, e.g. Claude Desktop / Cursor:
     }
   }
 }
+```
+
+Or run it in Docker, from the cloned folder:
+
+```sh
+docker build -t youtube-mcp .
+docker run -i --rm -e GYT_API_KEY=sk_live_your_key_here youtube-mcp
 ```
 
 Live integration test (uses only free tools): `GYT_API_KEY=sk_live_... npm test --prefix server`

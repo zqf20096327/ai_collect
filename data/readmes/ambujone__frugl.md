@@ -1,64 +1,50 @@
 # <img src="docs/favicon.svg" height="48" align="absmiddle" alt=""> frugl
 
-### Build an LLM that you own
+### Build an AI that you own
 
-**You teach it your own work and it runs on your computer. This one reads receipts: 154 of 187
-new ones fully right, up from 87 with the best prompt.** A million receipts cost about $9,000
-with Claude Opus. Your own LLM sends no bill. [See every
-answer](https://ambujone.github.io/frugl/receipts.html) or [try an LLM in your
-browser](https://huggingface.co/spaces/ambuj1/medical-paper-sorter).
+**Run Qwen4 with 35 billion parameters on one 16 GB GPU at 36 tokens a second.** frugl is a
+programming language and compiler for training and running LLMs. It writes C, CUDA and Metal
+and plans every buffer before the run. You know a model fits before you start. Then you teach
+a model your work and it answers on your computer. No bill comes for a call.
+[See the test](https://github.com/ambujone/frugl/blob/main/bench/expert-cache/MARKS.md#result-of-part-3-pass)
+or [copy the command](docs/newest-models.md#talk-to-35-billion-parameters-on-one-16-gb-gpu).
 
-```
-You give    6 TWIST DONUT 54,000  1 REDBEAN BREAD 9,000  TOTAL 63,000  CASH 70,000  CHANGE 7,000
-You get     6 | TWIST DONUT | 54000
-            1 | REDBEAN BREAD | 9000
-            total | 63000
-```
-
-**Now build your own.** Yours learns to sort customer reviews from 60 examples in 4 to 6 minutes
-on a Mac, the download included. Then put your own text between the quotes of the last line:
+**Teach your own AI in 4 to 6 minutes on a Mac.** It learns to sort customer reviews from 60
+examples. Then it sorts your list with one text on each line of `new.txt`:
 
 ```
 brew install ambujone/tap/frugl
 curl -fLO https://ambujone.github.io/frugl/own-your-ai/reviews.csv
 frugl new reviews.csv --job labels -o reviews
-frugl train reviews/job.frugl --tokenizer reviews/tokenizer.json --save reviews/learned.safetensors
-echo "The food was cold and nobody said sorry." | frugl chat reviews/job.frugl --load reviews/learned.safetensors --tokenizer reviews/tokenizer.json --system "$(cat reviews/system.txt)" --temperature 0
+frugl train reviews
+echo "The food was cold and nobody said sorry." > new.txt
+frugl predict reviews new.txt
 ```
 
 ```
-unhappy
+text,predicted
+The food was cold and nobody said sorry.,unhappy
 ```
 
-It got 467 of 500 new reviews right and counting words got 281. [Test yours or give it a whole
-list](docs/own-your-ai.md).
+**467 of 500 new reviews right.** [Test yours](docs/own-your-ai.md) or talk to it with
+`frugl chat reviews`. [Install it on Linux](docs/guide.md#install) or [on
+Windows](docs/guide.md#windows), where you write `curl.exe` in PowerShell.
 
-On Ubuntu [two other lines](docs/own-your-ai.md) take the place of the first one. On Windows
-[install it like this](docs/guide.md#windows) and write `curl.exe` in PowerShell.
+- **Read receipts.** Your LLM gets 154 of 187 new receipts fully right, up from 87 with the
+  best prompt. [See every answer](https://ambujone.github.io/frugl/receipts.html).
+- **It is yours.** Your LLM and your data stay on your computer. frugl is free and open source.
+  You can read it, change it and keep it.
+- **Try it in your browser.** [Press three buttons](https://ambujone.github.io/frugl/teach.html)
+  and a tiny language model learns in front of you. Nothing gets installed.
+- **Hand it to your coding agent.** Tell it: "Set up frugl from https://github.com/ambujone/frugl
+  and read its skill."
+- **Get one for your team.** An LLM for one task on your own computers. [Pilots are free](#for-teams).
 
-- **Coming in 0.5.15: 35 billion parameters answer you on one 16 GB NVIDIA GPU.** Qwen4 writes 36
-  tokens a second there. Or [train one model on two computers](docs/train-on-two-computers.md). [Get both
-  today](#coming-in-0515).
-- **For your team.** Get an LLM for one task on your own computers. [Pilots are free](#for-teams).
-- **Try one in your browser.** [Paste a medical paper](https://huggingface.co/spaces/ambuj1/medical-paper-sorter)
-  and an LLM says what kind of study it is. It got 473 of 500 right and so did Claude Opus. It
-  loads about 350 MB once.
-- **Your own work next.** `frugl app` opens a page that takes your spreadsheet. Or [talk to
-  your LLM and call it from your app](docs/own-your-ai.md#use-it).
-- **With a coding agent.** Tell it: "Set up frugl from https://github.com/ambujone/frugl and
-  read its skill."
-- **It is yours.** Your LLM and your data stay on your computer and no bill comes for a call.
-  frugl is free and open source. You can read it, change it and keep it.
-- **Under it is a compiler.** [You write the whole model in one file](#write-the-model-yourself)
-  and know the memory before you train. A GPT-2 124M training step takes 1,904 MiB on a Tesla T4
-  against 2,564 MiB with PyTorch 2.16 ([the test](docs/benchmarks.md#against-pytorch-on-a-tesla-t4)).
+Star the repo to find it again. [See what is new in 0.5.16](#new-in-0516).
 
-Star the repo to find it again.
-
-<sub>The full tests: [receipts](examples/jobs/README.md#receipt), where Claude Opus 5.5 got 169 of
-the 187, [papers](https://huggingface.co/ambuj1/medical-paper-sorter-0.6b-frugl) and
-[reviews](docs/own-your-ai.md). The bill is at the list price of December 20, 2026 without
-discounts. The 4 to 6 minutes are two runs with frugl 0.5.14, one on a MacBook Air.</sub>
+<sub>The tests: [Qwen4-35B-A3B on a Tesla T4](https://github.com/ambujone/frugl/blob/main/bench/expert-cache/MARKS.md#result-of-part-3-pass),
+[reviews](docs/own-your-ai.md) and [receipts](examples/jobs/README.md#receipt). The 4 to 6 minutes are two
+runs with frugl 0.5.14, one on a MacBook Air.</sub>
 
 ## Quickstarts
 
@@ -68,7 +54,16 @@ Pick the work that you want to hand over. Each one starts with one command after
 ### Read receipts
 
 **154 of 187 receipts fully right and 87 with the best prompt before the training.** That test
-reads every item and price. To pull out single fields such as company, date and total put the text of each
+reads every item and price:
+
+```
+You give    6 TWIST DONUT 54,000  1 REDBEAN BREAD 9,000  TOTAL 63,000  CASH 70,000  CHANGE 7,000
+You get     6 | TWIST DONUT | 54000
+            1 | REDBEAN BREAD | 9000
+            total | 63000
+```
+
+To pull out single fields such as company, date and total put the text of each
 receipt in a CSV file with a column for each field:
 
 ```
@@ -92,27 +87,6 @@ frugl new chats.jsonl --job answers --model Qwen/Qwen3-0.6B -o support
 To sort tickets into kinds use `--job labels` with a text and its label in each
 row. <sub>Test: [400 chats that it had never seen](examples/support/README.md),
 Qwen3-0.6B, Tesla T4.</sub>
-
-### Sort medical papers
-
-**473 of 500 new papers right and 221 before the training.** Claude Opus also got 473. Ask it
-yourself:
-
-```
-echo "Title: Evening walks and blood pressure in older adults. Abstract: We assigned 240 adults over 65 by chance to a 30 minute walk each evening or to their usual routine. After 12 weeks systolic blood pressure had fallen by 6 mmHg in the walking group and by 1 mmHg in the control group." |
-  frugl chat ambuj1/medical-paper-sorter-0.6b-frugl --temperature 0 --system "Sort the medical paper by kind of study. Answer with one of: randomized trial, systematic review, case report, observational study, review."
-```
-
-```
-randomized trial
-```
-
-On Ubuntu run `sudo apt install libopenblas-dev` first for an answer in 7.3 seconds on 4
-processor cores.
-
-<sub>It downloads 1.2 GB. Qwen3-0.6B learned from 5,051 papers with PubMed's labels in 3
-hours and 11 minutes on one Kaggle T4. On the GPU of a MacBook Air a paper took 0.27 seconds.
-[The test](https://huggingface.co/ambuj1/medical-paper-sorter-0.6b-frugl).</sub>
 
 ### Train on your spreadsheet with a few clicks
 
@@ -163,7 +137,7 @@ OPENAI_BASE_URL=http://127.0.0.1:8080/v1 OPENAI_API_KEY=none python app.py
 
 ### Cut the bill of the AI that you use now
 
-**The bill fell by 55% on receipts and by 79% on medical papers.** Hard calls still go to
+**The bill fell by 55% on receipts.** Hard calls still go to
 the big AI. Calls that repeat go to a small AI that frugl trains.
 [promptjit](https://github.com/ambujone/promptjit) finds them. See it on sample calls:
 
@@ -174,10 +148,8 @@ brew install ambujone/tap/promptjit && promptjit check --sample
 Then give it your own calls with `promptjit check calls.jsonl` or [drop the file on a
 page](https://ambujone.github.io/promptjit/check/). It stays in your browser.
 
-<sub>Tests: [187 receipts with 167 right against 169](examples/jobs/README.md#together-with-claude-opus)
-and [500 papers with 480 right against
-473](https://github.com/ambujone/promptjit/blob/main/docs/research-lab.md) for Claude Opus
-alone, at list price.</sub>
+<sub>Test: [187 receipts with 167 right against 169](examples/jobs/README.md#together-with-claude-opus)
+for Claude Opus alone, at list price.</sub>
 
 ### Train on an air-gapped computer
 
@@ -193,6 +165,9 @@ Copy `frugl` and the folder `~/.cache/frugl/hf` to the same places on the air-ga
 computer. Start from your own file with `frugl new tickets.csv --job labels -o tickets`. It
 prints the commands to train, score and ask. [This page has every step to paste](docs/air-gapped.md)
 and shows your security team how to check frugl before you bring it in.
+
+Some texts must not go to a company outside, such as [medical papers before they are
+published](examples/jobs/medical-papers.md). A private AI model is essential there.
 
 ### See if a model fits before you train it
 
@@ -250,21 +225,27 @@ reads.
 
 ### Free notebooks
 
-**Receipts: 87 of 187 right with the best prompt and 131 after 25 minutes on a free GPU.** Each
-notebook teaches Qwen3-0.6B one job on Colab. Open it and click **Runtime > Run all**. You need a
-Google account.
+**Your AI reads 154 of 187 new receipts fully right after 8 minutes on a free graphics card.** Open a
+notebook, click **Runtime > Run all** and keep the tab open. You need a Google account and nothing
+to install:
 
-| Job | Start | What comes out | Before, without examples in the prompt | After |
+| Your AI learns to | Start | Time | Before | After |
 |---|---|---|---|---|
-| Support chats | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) (24 minutes) | The agent's next step with every detail | 42 of 400 right | **274 of 400 right** |
-| Receipts | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/receipt.ipynb) (25 minutes) | Each item with its count and price and the total | 2 of 187 right | **131 of 187 right** |
-| SQL | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/sql.ipynb) (27 minutes) | The query that answers a question about a table | 271 of 400 right | **317 of 400 right** |
-| Home assistant | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/assistant.ipynb) (21 minutes) | The action for a request with every detail | 17 of 400 right | **239 of 400 right** |
-<!-- Add a row only after a full pass on Colab with the scores of that pass. Next: report. The 8B notebook goes last. -->
+| Read receipts: each item with its count and price and the total | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/receipt.ipynb) | 8 minutes | 2 of 187 right | **154 of 187 right** |
+| Write the next step in a support chat with every detail | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) | 24 minutes | 42 of 400 right | **274 of 400 right** |
+| Sort mail, tickets and requests, no graphics card needed | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/examples/quickstart/frugl-quickstart.ipynb) | 8 minutes | 0 of 300 right | **275 of 300 right** |
+| Turn a request to a home assistant into an action with every detail | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/assistant.ipynb) | 21 minutes | 17 of 400 right | **239 of 400 right** |
+| Write shorter quantum circuits, no graphics card needed | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/circuits.ipynb) | 20 minutes | 56.5 gates with PyZX | **48.5 gates** |
+| Resist 12 known tricks, no graphics card needed | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/trick.ipynb) | 30 minutes | fooled in 231 of 240 tries | **fooled in 3 of 240** |
 
-The test questions are not in the training. Before means the same model with the task
-explained in its prompt. The [jobs page](https://ambujone.github.io/frugl/jobs.html) has every
-answer. Each notebook has a cell for your own data.
+**Bring your own table.** The first four have a cell for it. The [jobs
+page](https://ambujone.github.io/frugl/jobs.html) has every answer for receipts and the home assistant.
+
+<sub>Right means that every detail is right on test questions that are never in the training. Before is
+the same model without the training and for circuits it is the Steiner-Gauss method of PyZX. The receipts
+ran on a free T4 at Kaggle with frugl 0.5.15. The support chats and the home assistant ran on free Colab with
+frugl 0.5.7. The three that need no graphics card ran on 2 processor cores of
+a free computer at Kaggle with frugl 0.5.16.</sub>
 
 ## For teams
 
@@ -348,7 +329,7 @@ train tiny {
 ```
 
 frugl is a programming language and compiler for training LLMs. It checks every shape,
-works out the gradients and turns the file into C, Metal or CUDA code with every buffer
+works out the gradients and turns the file into C, Metal, CUDA or Vulkan code with every buffer
 planned before the run. [Follow one line down to C](docs/how-it-works.md) or see [the hard
 problems that frugl solves for you](docs/hard-problems.md).
 
@@ -411,7 +392,8 @@ such a run:
 *A recording on an M4 MacBook Air with the training at 20x speed. This run trained in 45 seconds.*
 
 With an NVIDIA GPU add `--backend cuda` to the `train` and `chat` lines. [What to install for
-it](docs/guide.md#cuda) is three lines on Ubuntu.
+it](docs/guide.md#cuda) is three lines on Ubuntu. On Linux you can also try `--backend
+vulkan`, which needs [only a Vulkan driver](docs/guide.md#vulkan).
 
 **3. Run it in Ollama.** This writes your model as one GGUF file and gives it to
 [Ollama](https://ollama.com/download) if that runs:
@@ -432,39 +414,27 @@ A few hundred chats teach a style, such as the voice of a character. Do you want
 know facts, such as those in a handbook? [Turn the text into
 questions](docs/guide.md#teach-a-model-facts-from-your-own-text) and train for more steps.
 
-## Coming in 0.5.15
+## New in 0.5.16
 
-**You can have it today.** With [Rust](https://rustup.rs) this installs the newest frugl:
+- **Give 35 billion parameters a long document on one 16 GB NVIDIA GPU.** Qwen4-35B-A3B has
+  room for 32,768 tokens there, where 2,051 was the most. [Copy the
+  command](docs/guide.md#qwen4-35b-a3b).
+- **Teach a 4B model documents of about 20 pages on one 16 GB NVIDIA GPU.** A step plans 14 GiB of
+  its memory in place of 58. [Teach yours](docs/guide.md#dory-20).
+- **Turn your spreadsheet into an AI that you own.** Run `frugl app`, drop in an Excel file and click
+  the column you want filled in. [Show your boss what it saves](examples/score-page/README.md).
+- **Teach it to read your receipts and forms from pictures.** [Put them in a
+  folder](docs/guide.md#train-on-your-scanned-pages).
+- **Use your coding agent with a model on your own computer.** [Copy one line for Claude Code, Codex or
+  OpenCode](docs/coding-agents.md).
+- **Start training on your laptop and finish on a server.** You get the same model, bit for bit.
+  [Move a run](docs/train-here-finish-there.md).
 
-```
-cargo install --git https://github.com/ambujone/frugl frugl-cli
-```
-
-- **Talk to 35 billion parameters on one 16 GB NVIDIA GPU.** Qwen4-35B-A3B writes 36 tokens a second
-  on a Tesla T4. [Copy the command](docs/newest-models.md#talk-to-35-billion-parameters-on-one-16-gb-gpu).
-- **Train one model on two computers.** A step was 1.78 times as fast with the second one. [Add
-  `--host`](docs/train-on-two-computers.md).
-- **Ask about a long text and wait less.** The answer to 4,000 tokens starts after 0.76 seconds in
-  place of 1.88 on a T4. [Serve long texts](docs/guide.md#long-texts).
-- **Start training sooner.** The first loss of GPT-2 124M comes after 3.4 seconds in place of 5.3 on a
-  T4.
-- **Pick from more models.** Chat with [Granite 4.2](docs/guide.md#granite),
-  [SmolLM3](docs/guide.md#smollm3) and [OLMo 2](docs/guide.md#olmo-2) and teach them your work.
-- **Write a new model on the day it comes out.** It is a page of text and one command compares it with
-  the PyTorch code. [Add a model in an evening](docs/add-a-model.md).
-
-<sub>The tests: [Qwen4](https://github.com/ambujone/frugl/blob/main/bench/expert-cache/MARKS.md#result-of-part-3-pass),
-[two computers](https://github.com/ambujone/frugl/blob/main/bench/two-computers.md) with 4
-processor cores each in one data centre and [the long text](docs/guide.md#long-texts) with a Qwen3 0.6B model in 4 bits.
-[Everything that is coming](https://github.com/ambujone/frugl/blob/main/CHANGELOG.md#unreleased).</sub>
-
-## New in 0.5.14
-
-Run [Claude Code on your own model](docs/claude-code.md). Stop a training and go on later.
-`--save` saves it every 10 minutes and on Ctrl-C. Train on [two NVIDIA
-GPUs](docs/train-on-two-gpus.md) and without the CUDA toolkit. Take your model [to
-PyTorch](docs/guide.md#take-your-own-model-to-pytorch). [Everything that is
-new](https://github.com/ambujone/frugl/releases/tag/v0.5.14).
+<sub>The tests: [Qwen4](https://github.com/ambujone/frugl/blob/main/bench/coding-agent/MARKS.md#result-of-step-1-on-2026-12-28)
+and [the long documents](https://github.com/ambujone/frugl/blob/main/bench/long-texts/MARKS.md) on a Tesla T4 each.
+[Everything that is
+new](https://github.com/ambujone/frugl/releases/tag/v0.5.16) and [what came
+before](https://github.com/ambujone/frugl/blob/main/CHANGELOG.md).</sub>
 
 ## Built with frugl
 
@@ -484,24 +454,28 @@ or on [LinkedIn](https://www.linkedin.com/in/ambujaa/) and I will add it to this
 ## Where it runs
 
 You need a Mac with Apple silicon, a Linux computer with or without an NVIDIA GPU or a
-[Windows computer](docs/guide.md#windows), where it uses the processor. It trains small LLMs
-such as Qwen3, Llama 3.2, Gemma 3, Gemma 4, Qwen 4, LFM3 and SmolLM2. See [all models that were
-checked](docs/guide.md#models-checked-against-transformers). It is early. Read [what it does not
-do yet](docs/guide.md#limits) before you plan on it.
+[Windows computer](docs/guide.md#windows), where it uses the processor. Bring Qwen, Llama,
+Gemma, LFM or SmolLM: [every model checked against
+Transformers](docs/guide.md#models-checked-against-transformers) and [what it does not do
+yet](docs/guide.md#limits).
 
 ## Docs
 
-- [Guide](docs/guide.md): every command, the data formats and [Claude Code on your own
-  model](docs/claude-code.md)
+- [Guide](docs/guide.md): every command and the data formats
+- [Your coding agent on your own computer](docs/coding-agents.md): one line to copy for Claude
+  Code, Codex, OpenCode and others, then [Claude Code and Anthropic's SDK](docs/claude-code.md) in
+  detail
 - [Language](docs/language.md): how to write a model and its training run
 - [How it works](docs/how-it-works.md): one line followed from source to C, then [how the memory
   is planned](docs/memory-planning.md)
 - [Benchmarks](docs/benchmarks.md): the speed and memory tests with the method for each
-- [What frugl checks, tests and trusts](docs/trust.md): how far you can rely on it
+- [What frugl checks, tests and trusts](docs/trust.md): how far you can rely on it, with [one
+  shortcut and its check](docs/checked-shortcuts.md)
+- [Loss Zero, Wrong Model](https://www.alphaxiv.org/abs/2612.loss-zero-wrong-model): do you build
+  a compiler too? This paper gives you five steps to find the bugs that your tests miss, with
+  [77 bugs to try them on](https://github.com/ambujone/compiler-bug-checks)
 
 Bug reports, examples and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-A star helps other people find frugl.
 
 <a href="https://www.producthunt.com/posts/frugl-3?utm_source=badge-featured&amp;utm_medium=badge"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1354313&amp;theme=dark"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1354313&amp;theme=light" alt="frugl on Product Hunt" width="250" height="54"></picture></a>
 

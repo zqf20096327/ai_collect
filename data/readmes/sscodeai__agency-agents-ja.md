@@ -21,16 +21,16 @@ A library of AI specialist agents and workflows for Japanese IT delivery: SIer (
 
 | Metric | Count |
 | --- | --- |
-| Total agents | <!-- AUTOGEN:TOTAL -->412<!-- /AUTOGEN:TOTAL --> |
+| Total agents | <!-- AUTOGEN:TOTAL -->413<!-- /AUTOGEN:TOTAL --> |
 | ⭐ Japan-market originals | <!-- AUTOGEN:JAPAN -->129<!-- /AUTOGEN:JAPAN --> |
-| Upstream-aligned (adapted to Japan) | <!-- AUTOGEN:UPSTREAM -->283<!-- /AUTOGEN:UPSTREAM --> |
+| Upstream-aligned (adapted to Japan) | <!-- AUTOGEN:UPSTREAM -->284<!-- /AUTOGEN:UPSTREAM --> |
 | Upstream skeleton backlog | <!-- AUTOGEN:SKELETON -->0<!-- /AUTOGEN:SKELETON --> |
 | Workflows (`workflows/`) | <!-- AUTOGEN:WORKFLOWS -->29<!-- /AUTOGEN:WORKFLOWS --> |
 | Categories | <!-- AUTOGEN:CATEGORIES -->22<!-- /AUTOGEN:CATEGORIES --> |
-| Supported tools (`tools.json`) | <!-- AUTOGEN:TOOLS -->19<!-- /AUTOGEN:TOOLS --> |
-| Upstream baseline | `msitarzewski/agency-agents@dca2ec4` as of 2026-12-04 |
+| Supported tools (`tools.json`) | <!-- AUTOGEN:TOOLS -->21<!-- /AUTOGEN:TOOLS --> |
+| Upstream baseline | `msitarzewski/agency-agents@589a1bb` as of 2026-12-28 |
 
-> **<!-- AUTOGEN:TOTAL -->412<!-- /AUTOGEN:TOTAL --> ready-to-use AI specialist agents** for Japanese IT delivery — engineering, GIS, healthcare, design, marketing, product, game development, security, finance, legal, support, and more. This is not a generic prompt dump: each agent has a role, operating rules, workflow assumptions, and concrete deliverables tuned for Japanese teams.
+> **<!-- AUTOGEN:TOTAL -->413<!-- /AUTOGEN:TOTAL --> ready-to-use AI specialist agents** for Japanese IT delivery — engineering, GIS, healthcare, design, marketing, product, game development, security, finance, legal, support, and more. This is not a generic prompt dump: each agent has a role, operating rules, workflow assumptions, and concrete deliverables tuned for Japanese teams.
 
 ### Quick install
 
@@ -62,9 +62,11 @@ npx agency-agents-ja install --tool claude-code
 ./scripts/install.sh --tool hermes
 ./scripts/install.sh --tool vibe
 ./scripts/install.sh --tool dsh
+./scripts/install.sh --tool trae
+./scripts/install.sh --tool mcode
 ```
 
-Supported tools are Claude Code, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Kimi Code, Qwen Code, ZCode, QwenPaw, Codex, CodeWhale, Osaurus, Hermes, Mistral Vibe, and DeepSeek Harness. Some tools need generated integration files first:
+Supported tools are Claude Code, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, OpenClaw, Cursor, Aider, Windsurf, Kimi Code, Qwen Code, ZCode, QwenPaw, Codex, CodeWhale, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness, Trae, and MiniMax Code. Some tools need generated integration files first:
 
 ```bash
 ./scripts/convert.sh
@@ -74,7 +76,7 @@ Tool notes:
 - **Claude Code / GitHub Copilot**: copy native `.md` agent files directly.
 - **Cursor / OpenCode / Aider / Windsurf / Qwen Code**: project-scoped installs. Run the installer from the target project directory.
 - **Aider**: installs a compact `CONVENTIONS.md` roster index. Load one agent's full instructions with `/read-only <path shown in the index>` when needed.
-- **Antigravity / Gemini CLI / OpenClaw / Kimi Code / ZCode / QwenPaw / Codex / CodeWhale / Osaurus / Hermes / Mistral Vibe / DeepSeek Harness**: require generated files under `integrations/`; run `./scripts/convert.sh` before installing.
+- **Antigravity / Gemini CLI / OpenClaw / Kimi Code / ZCode / QwenPaw / Codex / CodeWhale / Osaurus / Hermes / Mistral Vibe / DeepSeek Harness / Trae / MiniMax Code**: require generated files under `integrations/`; run `./scripts/convert.sh` before installing.
 - **Hermes**: installs one lazy-router plugin (`agency-agents-router`) instead of preloading the full roster.
 - **OpenClaw**: recommended when you want multi-agent workspaces with explicit identity, capability, and summary files.
 - **Qwen Code**: after install, run `/agents manage` or restart the session so new subagents are picked up. Requires Qwen Code 0.25.1 or later — earlier releases can't launch agents whose code examples contain `${…}` placeholders.
@@ -112,7 +114,7 @@ The <!-- AUTOGEN:JAPAN -->129<!-- /AUTOGEN:JAPAN --> ⭐ Japan-market originals 
 
 ### Translation status
 
-The <!-- AUTOGEN:UPSTREAM -->283<!-- /AUTOGEN:UPSTREAM --> `source: upstream` agents are currently `translation_status: adapted` — derived from the upstream agent inventory but **rewritten** for the Japanese market rather than translated literally. Each one has a Japanese-language `description`, `役割`, `想定シーン`, and `必ず確認すること` tuned to SIer / SaaS / 受託 / 製造業 DX / 公共 sector contexts, plus the `upstream_path:` frontmatter pointing back to the upstream original for compatibility and audit.
+The <!-- AUTOGEN:UPSTREAM -->284<!-- /AUTOGEN:UPSTREAM --> `source: upstream` agents are currently `translation_status: adapted` — derived from the upstream agent inventory but **rewritten** for the Japanese market rather than translated literally. Each one has a Japanese-language `description`, `役割`, `想定シーン`, and `必ず確認すること` tuned to SIer / SaaS / 受託 / 製造業 DX / 公共 sector contexts, plus the `upstream_path:` frontmatter pointing back to the upstream original for compatibility and audit.
 
 We deliberately chose "adapted" over "literal translation":
 - Literal translation of every upstream English prompt would be slower to produce and less useful for Japanese teams (English-centric examples, US-centric platforms, no 稟議/検収 framing).
@@ -130,7 +132,7 @@ AGENT_DIRS=(
   spatial-computing support supply-chain research specialized
 )
 
-# Adapted (rewritten for Japan): currently <!-- AUTOGEN:ADAPTED -->283<!-- /AUTOGEN:ADAPTED -->
+# Adapted (rewritten for Japan): currently <!-- AUTOGEN:ADAPTED -->284<!-- /AUTOGEN:ADAPTED -->
 grep -rl '^translation_status: adapted'    "${AGENT_DIRS[@]}" | wc -l
 
 # Literal translation of upstream prompt: currently 0
@@ -216,13 +218,13 @@ MIT
 
 英文上流 [agency-agents](https://github.com/msitarzewski/agency-agents) の汎用 agent を日本語化・日本市場向けに移植・適配しつつ、中国語コミュニティ版 [agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh) の取り組みからも一部の領域設計や coverage gap の示唆を得て、SIer、受託開発、日本 SaaS、製造業 DX、公共 sector で使うための日本特化 agent として本土化しています。
 
-> **<!-- AUTOGEN:TOTAL -->412<!-- /AUTOGEN:TOTAL --> 個の即戦力 AI 専門家 agent** — 工程、設計、QA、GIS / 地図・空間データ、healthcare、product、marketing、sales、support、legal、finance、security、製造業 DX、公共 sector など <!-- AUTOGEN:CATEGORIES -->22<!-- /AUTOGEN:CATEGORIES --> category を収録。単なる「あなたは専門家です」prompt ではなく、各 agent に役割、確認観点、作業手順、成果物、運用 guardrail を持たせています。
+> **<!-- AUTOGEN:TOTAL -->413<!-- /AUTOGEN:TOTAL --> 個の即戦力 AI 専門家 agent** — 工程、設計、QA、GIS / 地図・空間データ、healthcare、product、marketing、sales、support、legal、finance、security、製造業 DX、公共 sector など <!-- AUTOGEN:CATEGORIES -->22<!-- /AUTOGEN:CATEGORIES --> category を収録。単なる「あなたは専門家です」prompt ではなく、各 agent に役割、確認観点、作業手順、成果物、運用 guardrail を持たせています。
 
 ## プロジェクト規模
 
 | AI agent | 上流由来 adapted | 日本市場 original | 対応 tool | Category | Workflow |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| **<!-- AUTOGEN:TOTAL -->412<!-- /AUTOGEN:TOTAL -->** | **<!-- AUTOGEN:UPSTREAM -->283<!-- /AUTOGEN:UPSTREAM -->** | **<!-- AUTOGEN:JAPAN -->129<!-- /AUTOGEN:JAPAN -->** | **<!-- AUTOGEN:TOOLS -->19<!-- /AUTOGEN:TOOLS -->** | **<!-- AUTOGEN:CATEGORIES -->22<!-- /AUTOGEN:CATEGORIES -->** | **<!-- AUTOGEN:WORKFLOWS -->29<!-- /AUTOGEN:WORKFLOWS -->** |
+| **<!-- AUTOGEN:TOTAL -->413<!-- /AUTOGEN:TOTAL -->** | **<!-- AUTOGEN:UPSTREAM -->284<!-- /AUTOGEN:UPSTREAM -->** | **<!-- AUTOGEN:JAPAN -->129<!-- /AUTOGEN:JAPAN -->** | **<!-- AUTOGEN:TOOLS -->21<!-- /AUTOGEN:TOOLS -->** | **<!-- AUTOGEN:CATEGORIES -->22<!-- /AUTOGEN:CATEGORIES -->** | **<!-- AUTOGEN:WORKFLOWS -->29<!-- /AUTOGEN:WORKFLOWS -->** |
 
 ## これは何か
 
@@ -271,6 +273,8 @@ npx agency-agents-ja install --tool claude-code
 ./scripts/install.sh --tool hermes
 ./scripts/install.sh --tool vibe
 ./scripts/install.sh --tool dsh
+./scripts/install.sh --tool trae
+./scripts/install.sh --tool mcode
 ```
 
 対応 tool:
@@ -296,6 +300,8 @@ npx agency-agents-ja install --tool claude-code
 | Hermes | lazy-router plugin | `convert.sh` 後に install |
 | Mistral Vibe | `.toml` agents + prompt files | `convert.sh` 後に install |
 | DeepSeek Harness | `.dsh/skills/` SKILL.md directories | `convert.sh` 後に install |
+| Trae | `.trae/skills/` SKILL.md directories | `convert.sh` 後に install |
+| MiniMax Code | `.minimax/skills/` SKILL.md directories | `convert.sh` 後に install |
 
 変換 file が必要な tool では先に実行します:
 
@@ -308,7 +314,7 @@ npx agency-agents-ja install --tool claude-code
 - **Claude Code / GitHub Copilot**: native `.md` agent を直接 copy します。
 - **Cursor / OpenCode / Aider / Windsurf / Qwen Code**: project-scoped です。導入したい project directory で install script を実行してください。
 - **Aider**: `CONVENTIONS.md` は全 agent 本文ではなく compact な roster index です。必要な agent の全文は index に出る path を `/read-only <path>` で読み込んでください。
-- **Antigravity / Gemini CLI / OpenClaw / Kimi Code / ZCode / QwenPaw / Codex / CodeWhale / Osaurus / Hermes / Mistral Vibe / DeepSeek Harness**: `integrations/` 配下の変換済み file が必要です。先に `./scripts/convert.sh` を実行してください。
+- **Antigravity / Gemini CLI / OpenClaw / Kimi Code / ZCode / QwenPaw / Codex / CodeWhale / Osaurus / Hermes / Mistral Vibe / DeepSeek Harness / Trae / MiniMax Code**: `integrations/` 配下の変換済み file が必要です。先に `./scripts/convert.sh` を実行してください。
 - **Hermes**: 全 agent を事前に skill として読み込ませず、`agency-agents-router` plugin から必要な specialist だけを lazy load します。
 - **OpenClaw**: identity、業務能力、概要を分けた multi-agent workspace として使いたい場合に向いています。
 - **Qwen Code**: install 後に `/agents manage` を実行するか session を再起動すると、新しい subagent を認識しやすくなります。Qwen Code 0.25.1 以降が必要です（それ以前は code 例に `${…}` を含む agent を起動できません）。
@@ -335,6 +341,8 @@ install 先を標準 path から変えたい場合は、次の環境変数で上
 | Hermes | `HERMES_PLUGIN_DIR` | `~/.hermes/plugins/agency-agents-router` |
 | Mistral Vibe | `VIBE_HOME` | `~/.vibe` |
 | DeepSeek Harness | `DSH_HOME`, `DSH_SKILLS_DIR` | `~/.dsh/skills` |
+| Trae | `TRAE_SKILLS_DIR` | `~/.trae/skills`（`~/.trae-cn` のみある場合は `~/.trae-cn/skills`） |
+| MiniMax Code | `MINIMAX_DATA_DIR`, `MAVIS_DATA_DIR` | `~/.minimax/skills` |
 
 ### OpenClaw で使う
 
@@ -395,9 +403,9 @@ ticket は PROJ-1234、spec は docs/spec.md です。
 ## Coverage
 
 - 日本特化 agent (⭐ `source: japan-original`): <!-- AUTOGEN:JAPAN -->129<!-- /AUTOGEN:JAPAN -->（日本の IT 開発、SIer、SaaS、EC、製造業 DX、公共 sector 向け）
-- 上流由来 agent (`source: upstream`): <!-- AUTOGEN:UPSTREAM -->283<!-- /AUTOGEN:UPSTREAM -->（英文上流 `msitarzewski/agency-agents` の agent path に対応。baseline は [Stats](#stats) / [UPSTREAM-COVERAGE.md](UPSTREAM-COVERAGE.md) を参照。現在は `translation_status: adapted` ＝ 上流 role を日本市場向けに書き直し済み。`upstream_path:` で 1:1 対応関係を保持）
+- 上流由来 agent (`source: upstream`): <!-- AUTOGEN:UPSTREAM -->284<!-- /AUTOGEN:UPSTREAM -->（英文上流 `msitarzewski/agency-agents` の agent path に対応。baseline は [Stats](#stats) / [UPSTREAM-COVERAGE.md](UPSTREAM-COVERAGE.md) を参照。現在は `translation_status: adapted` ＝ 上流 role を日本市場向けに書き直し済み。`upstream_path:` で 1:1 対応関係を保持）
 - 上流由来 agent の skeleton backlog: <!-- AUTOGEN:SKELETON -->0<!-- /AUTOGEN:SKELETON -->
-- 合計: <!-- AUTOGEN:TOTAL -->412<!-- /AUTOGEN:TOTAL --> agents
+- 合計: <!-- AUTOGEN:TOTAL -->413<!-- /AUTOGEN:TOTAL --> agents
 - Workflow: <!-- AUTOGEN:WORKFLOWS -->29<!-- /AUTOGEN:WORKFLOWS -->
 
 完全な一覧は [AGENT-LIST.md](AGENT-LIST.md) を参照してください（⭐ が日本特化 agent）。
@@ -534,7 +542,7 @@ workflow 内の `agents_dir` はこの repository root を基準にします。�
 
 ## 上流との関係
 
-- <!-- AUTOGEN:UPSTREAM -->283<!-- /AUTOGEN:UPSTREAM --> 個の `source: upstream` agent は、上流 [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (MIT) の各 agent path に 1:1 で対応します。現在は `translation_status: adapted`（直訳ではなく、日本市場向けに役割を書き直し済み）。frontmatter の `upstream_path:` で 1:1 対応関係を保持
+- <!-- AUTOGEN:UPSTREAM -->284<!-- /AUTOGEN:UPSTREAM --> 個の `source: upstream` agent は、上流 [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (MIT) の各 agent path に 1:1 で対応します。現在は `translation_status: adapted`（直訳ではなく、日本市場向けに役割を書き直し済み）。frontmatter の `upstream_path:` で 1:1 対応関係を保持
 - <!-- AUTOGEN:JAPAN -->129<!-- /AUTOGEN:JAPAN --> 個の `source: japan-original` agent は、上流に対応する agent がない、日本市場向けに独自設計した agent です（AGENT-LIST.md で ⭐ で識別）
 - 一部の日本特化 agent は、中国語コミュニティ版 [jnMetaCode/agency-agents-zh](https://github.com/jnMetaCode/agency-agents-zh) の agent coverage や実務領域の切り口を参考にし、日本の業務、platform、法規制、商習慣に合わせて再設計・本土化しています。英文上流と中国語コミュニティ版の maintainers / contributors に感謝します
 - 上流の framework 文書（[`strategy/`](strategy/)）と tool integration 文書・生成物（[`integrations/`](integrations/)）は現状そのまま英語で保持しています。これらは source agent ではないため `source:` frontmatter を持ちません。`scripts/validate.sh` では package / runbook roster の整合性だけを確認し、agent frontmatter や localization quality の対象にはしていません。日本語化は roadmap 上の項目です

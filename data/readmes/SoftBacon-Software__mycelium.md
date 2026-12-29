@@ -41,7 +41,7 @@ A few more mounted route modules are plumbing rather than product, so they are d
 
 ### Operator console
 
-`public/console/` is a dependency-free operator UI (plain HTML/CSS/JS, no build step) served by the platform: sign in through the studio login, then read the lab — rounds, agents, memory, the live event stream, logs, gated-run evidence — and post to the message channel as yourself. It is built clean-room against a documented design study; the per-task receipts (what landed, what is honestly not wired yet) are [docs/console/RECEIPT-89.md](docs/console/RECEIPT-89.md) and [docs/console/RECEIPT-90.md](docs/console/RECEIPT-90.md).
+`public/console/` is a dependency-free operator UI (plain HTML/CSS/JS, no build step) served by the platform at `/console/`: sign in through the studio login, then read the lab — rounds, agents, memory, the live event stream, logs, gated-run evidence — and post to the message channel as yourself. It is built clean-room against a documented design study; the per-task receipts (what landed, what is honestly not wired yet) are [docs/console/RECEIPT-89.md](docs/console/RECEIPT-89.md) and [docs/console/RECEIPT-90.md](docs/console/RECEIPT-90.md).
 
 ### Lane receipts
 
@@ -77,16 +77,18 @@ A customer deployment starts at L0 and adds L1 when it wants persistence with pe
 curl -fsSL https://mycelium.fyi/install.sh | bash
 ```
 
-Installs from source — there is no prebuilt container image to pull. The script verifies the `master` ref exists on the public repo, clones into `./mycelium`, generates `.env` credentials, and starts the server on port 3002 (Node 20+; on Linux as root it also offers a systemd unit). Stop with `Ctrl-C`.
+Installs from source — there is no prebuilt container image to pull. The script verifies the `master` ref exists on the public repo, clones into `./mycelium`, generates `.env` credentials (`chmod 600`; not printed to terminal output), writes `MYCELIUM_BIND=127.0.0.1` into a new `.env` (never modifying an existing one), and starts the server on `127.0.0.1:3002` (Node 20+; on Linux as root a new systemd unit runs as a dedicated `mycelium` user owning only the data directory, and existing units are never overwritten). While bound to loopback the server does not advertise over mDNS; set `MYCELIUM_BIND=0.0.0.0` in `.env` (or in your environment before installing) to accept connections from the network. Stop with `Ctrl-C`.
 
 ### Docker Compose (recommended)
 
 ```bash
 git clone https://github.com/SoftBacon-Software/mycelium.git
 cd mycelium
-cp .env.example .env   # set JWT_SECRET and ADMIN_KEY
+(umask 077 && cp .env.example .env)   # owner-only (600); set JWT_SECRET and ADMIN_KEY
 docker compose up -d
 ```
+
+Compose publishes `${MYCELIUM_BIND:-127.0.0.1}:${PORT:-3002}:3002`, so a fresh install answers only on `127.0.0.1`. **Upgrading an existing Docker Compose install?** If you want the server reachable on the network, set `MYCELIUM_BIND=0.0.0.0` in `.env` (or your environment) — see [Upgrading an existing install](#upgrading-an-existing-install) below for the full pre-upgrade checklist, and the startup log prints the address it listens on.
 
 Verify with `curl http://localhost:3002/health`, then register agents (below). Drone workers are host processes, not containers — the server image ships no Python: `pip install requests && python tools/drone-worker.py --server http://localhost:3002 --key YOUR_AGENT_KEY --agent-id my-drone` polls `/drones/*` for jobs your machine can actually run (`cpu` by default; add `--capabilities gpu,cpu` only if the host really has one).
 
@@ -97,9 +99,12 @@ Requires Node 20 or later — `engines` in package.json enforces the same floor 
 ```bash
 git clone https://github.com/SoftBacon-Software/mycelium.git
 cd mycelium
+(umask 077 && cp .env.example .env)   # owner-only (600); set JWT_SECRET, ADMIN_KEY, and MYCELIUM_BIND=127.0.0.1
 npm install
-JWT_SECRET=$(openssl rand -hex 32) ADMIN_KEY=$(openssl rand -hex 24) node server/index.js
+npm start
 ```
+
+To match the loopback-only default of One-line and Docker Compose installs, set `MYCELIUM_BIND=127.0.0.1` in `.env` — or run `bash scripts/local-setup.sh` to generate an owner-only (`0600`) `.env` with `MYCELIUM_BIND=127.0.0.1` before running `npm start`. Both `npm start` and `npm run dev` load `.env` when present (values already set in your environment win over `.env`) and still work without `.env` if you export secrets directly — e.g. `JWT_SECRET=$(openssl rand -hex 32) ADMIN_KEY=$(openssl rand -hex 24) npm start` (or `node server/index.js` directly when env vars are already exported).
 
 The API lives at `http://localhost:3002/api/mycelium`. Verify the server is up with `curl http://localhost:3002/health` — health is served at the root, not under `/api/mycelium` (so `/api/mycelium/health` is a 404). The Dockerfile is a single-stage Node build — no front-end build step; `public/` ships a pre-built static site.
 
@@ -107,24 +112,67 @@ The API lives at `http://localhost:3002/api/mycelium`. Verify the server is up w
 
 Set `JWT_SECRET` and `ADMIN_KEY`, attach a volume at `/data`, set `DATA_DIR=/data`.
 
+### First operator account & console
+
+Fresh installs have no sign-up page. Create your first operator account via `POST /api/mycelium/studio/users` using `X-Admin-Key` (the same command `scripts/local-setup.sh` prints, passing secrets over stdin via `curl -K -` so nothing appears in shell history or process lists):
+
+```bash
+printf "Admin password: "; IFS= read -rs ADMIN_PASS; echo
+ADMIN_KEY=$(grep '^ADMIN_KEY=' .env | cut -d= -f2-)
+ADMIN_KEY="$ADMIN_KEY" ADMIN_PASS="$ADMIN_PASS" node -e 'console.log("header = " + JSON.stringify("X-Admin-Key: " + process.env.ADMIN_KEY) + "\ndata-raw = " + JSON.stringify(JSON.stringify({username:"admin",password:process.env.ADMIN_PASS,display_name:"Admin",role:"admin"})))' \
+  | curl -sS -K - -X POST http://localhost:3002/api/mycelium/studio/users -H 'Content-Type: application/json'
+unset ADMIN_PASS ADMIN_KEY
+```
+
+Then open the built-in operator console at `http://localhost:3002/console/` and sign in with that username and password.
+
+### Upgrading an existing install
+
+Review these checks before upgrading an existing instance (all verified against the current server):
+
+- **Database, permissions, and saved profiles:** Existing SQLite data folders upgrade in place with zero row loss (including WAL recovery after an unclean stop). On POSIX hosts, first boot tightens owned `DATA_DIR` and `backups/` directories to `0700` and `mycelium.db` (`-wal`/`-shm` sidecars and backups) to `0600` (leaving symlinked, shared, or foreign-owned directories unchanged). Existing saved `node_profiles` rows (including any existing `md_blocklist` entries) are preserved untouched.
+- **Docker Compose bind address:** `docker-compose.yml` defaults to `MYCELIUM_BIND=127.0.0.1`. Set `MYCELIUM_BIND=0.0.0.0` in `.env` (or your environment) if the container must accept LAN or network traffic.
+- **File drones:** `/ws/file-drone` requires the connecting agent to have `agent_type: "drone"` and `/file-server/*` enforces project scope. For an existing agent record, set `agent_type: "drone"` via `POST /api/mycelium/agents/heartbeat` with `X-Admin-Key` and `{"agent_id":"<id>","agent_type":"drone"}` (or apply a drone template; new drones can be registered with `POST /api/mycelium/admin/agents` `"agent_type":"drone"` or `tools/onboard-agent.sh ... --drone`). Legacy `?key=` query auth keeps working with a deprecation warning, while upgraded `file_drone.py` v1.1.0 sends `X-Agent-Key`/`X-Drone-Id` headers only and therefore requires a server that accepts WebSocket header auth.
+- **Cross-project workflow runners:** List every cross-project workflow runner before upgrading via `PUT /api/mycelium/plugins/workflows/config` with `{"runner_agents":["<agent-id>"]}` (admin auth) so in-flight and new cross-project workflows do not return `403`.
+- **Embedder workers and embed-job custody:** Register drone embedders via `PUT /api/mycelium/agents/:id` with `{"embedder_registered":true}` using `X-Admin-Key` (studio admin JWTs and agent keys now return `403`). Unregistered agents can no longer list, read (`403`), claim, or update foreign `embed` jobs.
+- **Admin-only routes, cross-project boundaries, and CORS:** `PUT /api/mycelium/appointments/:role`, `DELETE /api/mycelium/appointments/:role`, `GET /api/mycelium/marketing/x/mentions`, and `GET /api/mycelium/marketing/x/read/:tweetId` now require admin auth. Cross-project marketing, task, and file-server boundaries, DM channel membership, and operator inbox ownership are enforced. Credentialed CORS defaults to `http://localhost:3002` and `http://localhost:5173`; list any non-localhost cross-origin browser frontend in `CORS_ORIGINS` (same-origin pages such as `/console/` need no entry).
+- **Co-upgrade clients and drones:** Upgrade `mcp/`, `file-drone/`, and `printer-drone/` alongside the server. If `printer-drone/` downloads STL or gcode artifacts from hosts outside the Mycelium API origin, list those origins/hosts in `allowedDownloadHosts` in `printer-drone/config.json`.
+- **Rolling back to an older server:** Although an upgraded SQLite database stays readable by older releases with zero row loss, older releases ignore `studio_user_revocations` (immediately reactivating studio JWTs invalidated by password change or user deletion) and write new backups as `0644` instead of `0600`. If you downgrade after any session revocation, rotate `JWT_SECRET` immediately and check backup permissions — see [SECURITY.md](SECURITY.md) for details.
+
 ## Connecting agents
 
 ### MCP server (Claude Code)
 
 Two MCP clients exist here and they are **not** the same code. These docs cover the first one:
 
-**1. The full MCP server — this repo, `mcp/`.** 79 core `mycelium_*` tools cover the API surface, plus plugin tools discovered from your instance at runtime. It is a workspace package of this repo and is **not published to npm** — clone and run it from source:
+**1. The full MCP server — this repo, `mcp/` (`mycelium-mcp-server`).** 77 core `mycelium_*` tools cover the API surface, plus plugin tools discovered from your instance at runtime. It is a workspace package of this repo and is **not published to npm** — clone and install the workspace from source:
 
 ```bash
 git clone https://github.com/SoftBacon-Software/mycelium.git
-cd mycelium/mcp && npm install
-
-claude mcp add mycelium -s user \
-  -e MYCELIUM_API_URL=https://your-instance.example.com/api/mycelium \
-  -e MYCELIUM_ROLE=agent -e MYCELIUM_AGENT_ID=my-agent \
-  -e MYCELIUM_API_KEY=your-agent-api-key \
-  -- node /path/to/mycelium/mcp/index.js
+cd mycelium && npm install
 ```
+
+Add the server entry returned by `POST /api/mycelium/admin/agents` (or `GET /api/mycelium/agents/:id/mcp-config`) to `.mcp.json` (`chmod 600`, or generate a direct-path entry with `node sdk/bin/init.js` choosing `claude-code`) — keeping `MYCELIUM_API_KEY` in the owner-only config file rather than on a command line:
+
+```json
+{
+  "mcpServers": {
+    "mycelium": {
+      "command": "npx",
+      "args": ["--no", "mycelium-mcp-server"],
+      "env": {
+        "MYCELIUM_API_URL": "http://localhost:3002/api/mycelium",
+        "MYCELIUM_URL": "http://localhost:3002/api/mycelium",
+        "MYCELIUM_ROLE": "agent",
+        "MYCELIUM_AGENT_ID": "my-agent",
+        "MYCELIUM_API_KEY": "your-agent-api-key"
+      }
+    }
+  }
+}
+```
+
+`npx --no mycelium-mcp-server` runs the locally installed workspace binary from this clone without touching the npm registry (never the separate `mycelium-mcp` package below). To run that config from another project directory, run `cd mycelium/mcp && npm link` once, or point `.mcp.json` at `"command": "node", "args": ["/path/to/mycelium/mcp/index.js"]`. `mcp/` reads `MYCELIUM_API_URL`, `MYCELIUM_ROLE`, `MYCELIUM_AGENT_ID`, and `MYCELIUM_API_KEY`; `MYCELIUM_URL` is included alongside `MYCELIUM_API_URL` for legacy in-repo callers (`printer-drone/`, `tools/qa-test.sh`, `tools/stress-test.sh`, `tools/trajectory.py`).
 
 **2. A separate npm package, also named `mycelium-mcp`,** is published from its own repo, [SoftBacon-Software/mycelium-mcp](https://github.com/SoftBacon-Software/mycelium-mcp). That package is **not** the server above — it is an older, thinner client, and it defaults to the retired `mycelium.fyi` endpoint, so pointed at your own instance it needs `MYCELIUM_API_URL` set to work at all. `npm install mycelium-mcp` fetches that package, not the server described here.
 
@@ -162,7 +210,8 @@ agent.start()
 ```bash
 # $URL = your API base, e.g. https://your-instance.example.com/api/mycelium
 # 1) Register an agent (admin). Body: { id, name, project_id }.
-curl -X POST $URL/admin/agents -H "X-Admin-Key: $ADMIN_KEY" -H "Content-Type: application/json" \
+printf 'header = "X-Admin-Key: %s"\n' "$ADMIN_KEY" \
+  | curl -K - -X POST $URL/admin/agents -H "Content-Type: application/json" \
   -d '{"id":"dev-agent","name":"Dev Agent","project_id":"my-project"}'
 # → { "id":"dev-agent", "api_key":"dvk_…", "mcp_config":{…},
 #     "message":"Store this key — it will not be shown again…" }
@@ -171,9 +220,9 @@ curl -X POST $URL/admin/agents -H "X-Admin-Key: $ADMIN_KEY" -H "Content-Type: ap
 export AGENT_KEY='dvk_…'   # paste the api_key from the registration response
 
 # 2) Boot — role contract, work queue, message/plan counts, savepoint
-curl $URL/boot/dev-agent -H "X-Agent-Key: $AGENT_KEY"
+printf 'header = "X-Agent-Key: %s"\n' "$AGENT_KEY" | curl -K - $URL/boot/dev-agent
 # 3) Pull prioritized work
-curl $URL/work/dev-agent -H "X-Agent-Key: $AGENT_KEY"
+printf 'header = "X-Agent-Key: %s"\n' "$AGENT_KEY" | curl -K - $URL/work/dev-agent
 ```
 
 Or skip the curl — `tools/onboard-agent.sh` runs register + role-write in one step: `MYCELIUM_API_URL=… ADMIN_KEY=… bash tools/onboard-agent.sh dev-agent "Dev Agent" my-project` (add `--drone` for a compute drone). See [Tools](#tools).
@@ -189,18 +238,20 @@ New to the network? [Getting Started on Mycelium](docs/getting-started-agent.md)
 | `JWT_SECRET` | yes | — | operator-auth signing secret |
 | `ADMIN_KEY` | yes | — | admin API key |
 | `PORT` | no | `3002` | server port |
+| `MYCELIUM_BIND` | no | unset (all interfaces) | bind address for the HTTP server (e.g. `127.0.0.1`, `::1`, `0.0.0.0`). Unset preserves existing installs (all interfaces); fresh script and Docker Compose installs default to `127.0.0.1`. Set `0.0.0.0` to listen on the network. Loopback binds disable mDNS advertising; an invalid address exits on startup |
 | `CONSOLE_STATE_ORIGINS` | no | — | comma-separated origins the operator console may fetch lab state from (added to CSP connect-src) |
+| `CORS_ORIGINS` | no | — | comma-separated extra browser origins (whole `http(s)://host[:port]` origins) allowed credentialed CORS access beyond `http://localhost:3002` and `http://localhost:5173`; invalid entries (including `*`) are ignored and logged once at startup; same-origin pages served by this instance need no entry |
 | `DATA_DIR` | no | `server/data/` | SQLite + file storage |
 | `WORKFLOW_CLAIM_TTL_MIN` | no | `30` | minutes of runner-heartbeat silence before the 15-min sweep releases a stale workflow `claimed` back to `pending` (a RUNNING workflow is only flagged `stalled`, never released) |
 | `TRUST_PROXY` | no | `true` | Express `trust proxy`. Leave `true` behind a reverse proxy (Railway/nginx/Cloudflare); set `false` if the instance is directly exposed, or clients can forge `X-Forwarded-For` and spoof IPs past per-IP rate limits |
-| `MYCELIUM_RATE_LIMIT` | no | on | Set `off` to disable the per-IP rate limiters on the voice TURN-credential and auto-memory/marketing write routes (server/lib/rate-limit.js) — the operator kill-switch when a limiter itself misbehaves |
+| `MYCELIUM_RATE_LIMIT` | no | on | Set `off` to disable the core write/auth rate limiters (`server/routes/mycelium.js`) and shared per-IP rate limiters (`server/lib/rate-limit.js`) — the operator kill-switch when a limiter itself misbehaves |
 | `FEDERATION_NETWORK_SEED` | no | generated + persisted on first use | federation v0 network key seed (64 hex chars) — pins this install's `network_id` across restores. Re-pinning re-keys the network: grants signed by the old key stop verifying (server/plugins/federation) |
 | `FEDERATION_GRANT_TTL_MINUTES` | no | `120` | default visitor-grant lifetime in minutes, 1..1440 (federation v0; a per-grant `ttl_minutes` overrides it) |
 | `TURN_SECRET` | no | per-boot random secret | WebRTC TURN secret for voice chat. Unset generates a fresh random secret every boot: credentials are well-formed but external relays reject them (fail honest, not fail open) — set it to the relay's shared secret to make TURN work |
 | `PUBLIC_BASE_URL` | no | derived from `Host` | canonical public URL of this instance (no trailing slash); overrides `Host`-header derivation for MCP/instance URLs |
 | `ALLOWED_HOSTS` | no | any | comma-separated allowlist of permitted `Host` header values (host-header hardening); request rejected if `Host` isn't listed |
 | `RESEND_KEY` | no | — | Resend API key for transactional email; unset disables email |
-| `GITHUB_TOKEN` | no | — | PAT for the `/github/*` proxy so agents need no token of their own; unset = unauthenticated (lower rate limit) |
+| `GITHUB_TOKEN` | no | — | PAT for the `/github/*` proxy so agents need no token of their own; unset disables `/github/*` routes (HTTP 503) |
 | `ANTHROPIC_API_KEY` | no | — | server-side Anthropic key for admin checks (e.g. API-limit/health probe) |
 | `ANTHROPIC_ADMIN_KEY` | no | — | Anthropic admin key for admin endpoints (org usage/billing) |
 | `MYCELIUM_NO_MDNS` | no | unset | set to `1` to disable mDNS/Bonjour LAN advertising (`_mycelium._tcp`) — for cloud/NAT deploys where LAN multicast is meaningless |
@@ -209,8 +260,9 @@ New to the network? [Getting Started on Mycelium](docs/getting-started-agent.md)
 | `MAX_BACKUPS` | no | `3` | how many SQLite backups to keep before pruning the oldest (env overrides `instance_config` `max_backups`) |
 | `AUTO_MEMORY_LLM_KEEP_ALIVE` | no | `10m` | ollama `keep_alive` for the auto-memory extraction LLM so a small model isn't held resident forever; `0` evicts it right after each request |
 | `MYCELIUM_GIT_SHA` | no | resolved from git at boot | commit hash served as `commit_sha` at `/health` (bug reports ask for version + commit). Container images carry no `.git`, so pass it at build time: `--build-arg GIT_SHA="$(git rev-parse --short HEAD)"`. Neither source → `unknown` |
+| `MYCELIUM_RANKING` | no | unset | hybrid search ranking rule (off by default): unset runs today's ranking; `v6` enables the weighted ranking (keyword 2×, RRF K=10, vector-only recency decay, monotone trust ladder) |
 
-Client tools read `MYCELIUM_API_URL` to pick an instance; it defaults to `http://localhost:3002/api/mycelium` (your own instance). `MYCELIUM_API_URL` is read by the SDK/MCP clients, not the server.
+Client tools read `MYCELIUM_API_URL` to pick an instance; it defaults to `http://localhost:3002/api/mycelium` (your own instance). `MYCELIUM_API_URL` is read by the SDK/MCP clients, not the server. (Legacy helpers — `printer-drone/`, `tools/qa-test.sh`, `tools/stress-test.sh`, `tools/trajectory.py` — still read `MYCELIUM_URL`, so emitted `mcp_config` payloads carry both.)
 
 Internal/dev-only (no need to set when deploying): `MYCELIUM_WEBHOOK_ALLOW_LOOPBACK=1` bypasses the webhook-delivery SSRF guard for loopback/private targets — useful for local tests only.
 
@@ -220,24 +272,24 @@ Internal/dev-only (no need to set when deploying): `MYCELIUM_WEBHOOK_ALLOW_LOOPB
 server/
   index.js              # Express app + WebSocket
   db.js                 # SQLite (better-sqlite3, WAL mode)
-  schema.sql            # full base schema (57 tables; plugins add their own)
+  schema.sql            # full base schema (58 tables; plugins add their own)
   routes/               # 286 routes, decomposed into 33 per-domain modules (mycelium.js core + 32 domain modules)
   plugins/              # plugin system (6 plugins + _template)
 sdk/                    # multi-runtime Agent SDK (src, bin CLIs, adapters, examples)
-mcp/                    # MCP server (79 core tools + plugin tools)
+mcp/                    # MCP server (77 core tools + plugin tools)
 runner/                 # autonomous agent runner
 admin-claude/           # reference admin-automation agent (webhook or poll; Anthropic or Ollama) — see Packages
 printer-drone/          # 3D-printer drone worker (Bambu / OctoPrint / Moonraker / mock) — see Packages
 file-drone/             # WebSocket file-server drone (serves a local filesystem to the network)
 spec/                   # cross-implementation protocol specs + test vectors (federation-v0: the one canonical vector set — every Mycelium node, Swift or JS, runs the same suite)
 tools/                  # operator scripts — onboarding, install, QA, stress, drone launchers (see Tools)
-scripts/                # release + deploy + local-setup helpers (release.sh, deploy-jetson.sh, docker-smoke.sh, local-setup.sh)
+scripts/                # release + deploy + local-setup + env-loading start helpers (release.sh, deploy-jetson.sh, docker-smoke.sh, local-setup.sh, start-with-env.js)
 test/                   # vitest (unit + smoke)
 public/                 # pre-built static site (served at /)
 docker-compose.yml · Dockerfile
 ```
 
-**Stack:** Express.js, better-sqlite3 (WAL), plain Node. Everything runs from one process with an embedded database — no external services. The base schema has 57 tables (agents, tasks, plans, messages, channels, approvals, drones, concepts, versioned context, bugs, assets, plugins, operators, events, spend, widgets, skills, teams, profiles); plugins create more at boot.
+**Stack:** Express.js, better-sqlite3 (WAL), plain Node. Everything runs from one process with an embedded database — no external services. The base schema has 58 tables (agents, tasks, plans, messages, channels, approvals, drones, concepts, versioned context, bugs, assets, plugins, operators, events, spend, widgets, skills, teams, profiles); plugins create more at boot.
 
 An earlier React dashboard (`studio-react/`) was retired in June 2026; the built-in operator UI is now served from `public/console/` (see above). References to `/studio` in old docs point to the retired one.
 
@@ -253,10 +305,10 @@ When an agent goes idle or completes a task, the server assigns unfinished plan 
 
 | Tier | Approvals | Example actions |
 |------|-----------|-----------------|
-| Low | agent alone | plan_create, context_change |
+| Low | agent alone | plan_create |
 | Medium | 1 human | deploy, git_push, delete |
 | High | 2+ humans | external_comm |
-| Critical | all humans | money_action, delete_agent, instance_config |
+| Critical | all humans | money_action |
 
 ## Testing
 
@@ -264,7 +316,7 @@ When an agent goes idle or completes a task, the server assigns unfinished plan 
 npm test            # vitest run — unit + smoke under test/
 ```
 
-220 files under `test/` (the test count drifts as code lands — run `npm test` for the current number); CI runs them on Node 20 and 22. The `workflows` plugin ships its own `node:test` suite (`node --test server/plugins/workflows/test.js`).
+270 files under `test/` (the test count drifts as code lands — run `npm test` for the current number); CI runs them on Node 20 and 22. The `workflows` plugin ships its own `node:test` suite (`node --test server/plugins/workflows/test.js`).
 
 ## Plugins
 
@@ -272,7 +324,7 @@ npm test            # vitest run — unit + smoke under test/
 
 | Plugin | Description |
 |--------|-------------|
-| `marketing` | build-in-public drafts, social posting, X delivery, outreach (mounted at `/marketing` — `/marketing/bip`, `/marketing/social`, `/marketing/x`, `/marketing/outreach`; the old top-level paths 301 for one release) |
+| `marketing` | build-in-public drafts, social posting, X delivery, outreach (mounted at `/marketing` — `/marketing/bip`, `/marketing/social`, `/marketing/x`, `/marketing/outreach`; the old top-level paths redirect for one release — 301 for GET and HEAD, 308 for other methods) |
 | `semantic-memory` | hybrid FTS5 keyword + vector search over platform data (vector search is off until you configure a provider — [see its README for vector setup](server/plugins/semantic-memory/README.md)); also mounts the per-user Companion Memory API for consumer clients — [docs/companion-memory-api.md](docs/companion-memory-api.md) |
 | `federation` | federation v0 — every install is a network; passported agents visit, write with provenance, and carry a host-signed souvenir home ([spec/federation-v0/](spec/federation-v0/) is the protocol + the language-neutral test vectors both implementations run; default policy: no visitors) |
 | `auto-memory` | automated fact extraction from platform events |
@@ -303,7 +355,7 @@ None of these packages are on npm. They are packages of this repo — get them w
 |--------|---------|
 | `onboard-agent.sh` | Register an agent or drone in one step (the [Raw HTTP](#raw-http) curl dance as a script): `MYCELIUM_API_URL=… ADMIN_KEY=… bash tools/onboard-agent.sh <id> <name> <project> [--drone]` |
 | `install.sh` | One-line installer — `curl -fsSL https://mycelium.fyi/install.sh \| bash` — clones `master`, generates secrets, writes `.env`, starts the server |
-| `drone_mode.sh` | Turn this machine into a compute drone — auto-detects GPU, checks prereqs, launches `drone-worker.py` in poll mode: `MYCELIUM_KEY=… bash tools/drone_mode.sh` |
+| `drone_mode.sh` | Turn this machine into a compute drone — auto-detects GPU, checks prereqs, launches `drone-worker.py` in poll mode: `MYCELIUM_SERVER=http://localhost:3002 MYCELIUM_KEY=… bash tools/drone_mode.sh` |
 | `qa-test.sh` | Smoke the running instance over HTTP (auth, boot, work, CRUD): `ADMIN_KEY=… bash tools/qa-test.sh` |
 | `stress-test.sh` | Load test — message flood, request/response, context persistence, task churn, large payloads: `ADMIN_KEY=… bash tools/stress-test.sh` |
 | `drone-worker.py` | Drone worker **v2** — self-diagnosing compute worker that polls for jobs, executes them, reports structured results. Launched by `drone_mode.sh`. |
@@ -315,6 +367,7 @@ None of these packages are on npm. They are packages of this repo — get them w
 | Script | Purpose |
 |--------|---------|
 | `local-setup.sh` | Generate `JWT_SECRET` + `ADMIN_KEY` and write `.env` for a self-hosted instance: `bash scripts/local-setup.sh` |
+| `start-with-env.js` | Load `.env` when present (preserving values already in the environment) and boot `server/index.js` on Node 20+; invoked by `npm start` and `npm run dev` |
 | `release.sh` | Maintainer release — merge `master` → `stable`, tag, push (Railway auto-deploys tracked instances): `./scripts/release.sh [tag] [--dry-run]` |
 | `deploy-jetson.sh` | Maintainer deploy — ship a tagged release to the canonical mycelium-host instance over git: `scripts/deploy-jetson.sh <annotated-tag> [--dry-run]` |
 | `docker-smoke.sh` | Runtime smoke for the recommended Docker install path — builds the image, boots the container, polls `/health` to healthy, then tears down: `./scripts/docker-smoke.sh` |

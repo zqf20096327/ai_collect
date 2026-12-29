@@ -42,7 +42,7 @@
   bill goes over it.
 - **It remembers.** A prompt in a CI job starts from zero on each push. Kentō keeps each finding with
   its thread, checks the fix when the code changes, and resolves the thread. Reply
-  `@kento-review reject <cause>` and the same defect stays out of later reviews.
+  `@kento-review reject <kind>: <cause>` and the same defect stays out of later reviews.
 - **It says how often it was right.** For each repository, the screens count the findings that were
   fixed and the ones that people rejected. We measure each change to the prompts on a
   [bench](https://kento-review.com/docs/benchmark/) before it ships.
@@ -158,7 +158,7 @@ who can write to the repository, or a trusted bot, can give a command, because a
 | `@kento-review [lite\|balanced\|heavy]` | A review of the current head at that level. `@kento-review` alone is a `lite` review. |
 | `@kento-review heavy force` | The same review, even when the head already has a review at that level. |
 | `@kento-review resolve [lite\|balanced\|heavy]` | The model reads the open review threads with the code at the head, and answers in each thread. Kentō resolves a thread that the code fixed. A thread of a person closes only when its file changed. |
-| `@kento-review reject [#id] <cause>` | Sets a finding aside with its cause, resolves its thread, and lifts the `REQUEST_CHANGES` when no blocking finding is left. A cheap model then judges the cause, and Kentō can raise the score of the last review, unless the org or the repo turns it off. The next review reads the cause. |
+| `@kento-review reject [#id] <cause>` | Sets a finding aside with its cause, resolves its thread, and lifts the `REQUEST_CHANGES` when no blocking finding is left. A cheap model then judges the cause, and Kentō can raise the score of the last review, unless the org or the repo turns it off. The next review reads the cause. Start the cause with its kind (`wrong:`, `intended:`, `accepted:`, `out-of-scope:`, `no-change:`, `duplicate:`): the Findings page counts the dismissals by kind. |
 
 The bot reacts 👀 when it queues the job, 🚀 when the review is published, and 😕 on an error or a
 refused command, with a reply that gives the reason. Kentō does not review a pull request from a

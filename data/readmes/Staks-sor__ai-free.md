@@ -1,5 +1,7 @@
 <h1 align="center">SYNVOX · AI Free</h1>
 
+> Автор: [Станислав Сорока](https://stas-sor.ru/) — разработка Telegram-ботов, API-интеграций и автоматизация бизнеса на Python.
+
 <p align="center">
   <strong>Локальный AI-клиент с чатами, агентом разработки, API, памятью и skills</strong>
 </p>

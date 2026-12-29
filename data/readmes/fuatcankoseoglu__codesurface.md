@@ -7,16 +7,30 @@
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-green)](https://registry.modelcontextprotocol.io/?q=codesurface)
 [![GitHub Stars](https://img.shields.io/github/stars/fuatcankoseoglu/codesurface)](https://github.com/fuatcankoseoglu/codesurface)
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/fuatcankoseoglu/codesurface)](https://github.com/fuatcankoseoglu/codesurface)
-[![Languages](https://img.shields.io/badge/languages-C%23%20%7C%20C%2B%2B%20%7C%20Go%20%7C%20Java%20%7C%20Python%20%7C%20TS-blueviolet)](https://github.com/fuatcankoseoglu/codesurface)
+[![Release workflow](https://github.com/fuatcankoseoglu/codesurface/actions/workflows/publish.yml/badge.svg)](https://github.com/fuatcankoseoglu/codesurface/actions/workflows/publish.yml)
+[![Languages: C#, C++, Go, Java, JavaScript, Python, Rust, TypeScript](https://img.shields.io/badge/languages-C%23%20%7C%20C%2B%2B%20%7C%20Go%20%7C%20Java%20%7C%20JS%20%7C%20Python%20%7C%20Rust%20%7C%20TS-blueviolet)](#supported-languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Blog Post](https://img.shields.io/badge/Blog-Benchmark%20Write--up-blue)](https://fuatcankoseoglu.com/blog/reducing-llm-agent-hallucinations-through-constrained-api-retrieval)
 
-**MCP server that indexes your codebase's public API at startup and serves it via compact tool responses, saving tokens vs reading source files.**
+**CodeSurface indexes the public API of a codebase and serves it through five MCP tools.**
 
-Parses source files, extracts public classes/methods/properties/fields/events, and serves them through 5 MCP tools. Works with Claude Code, Cursor, Windsurf, or any MCP-compatible AI tool.
+An MCP client can look up a signature, list the members of a type, or find a declaration by keyword. Results include source paths and line numbers.
 
-**Supported languages:** C# (`.cs`), C++ headers (`.h`, `.hpp`, `.hxx`, `.h++`), Go (`.go`), Java (`.java`), Python (`.py`), TypeScript/JavaScript (`.ts`, `.tsx`, `.js`, `.jsx`)
+## Supported languages
+
+CodeSurface detects all supported languages in a project. The optional `--language` flag selects one parser.
+
+| Language | File extensions | `--language` |
+|---|---|---|
+| C# | `.cs` | `csharp` |
+| C++ headers | `.h`, `.hpp`, `.hxx`, `.h++` | `cpp` |
+| Go | `.go` | `go` |
+| Java | `.java` | `java` |
+| [JavaScript](#javascript-and-typescript) | `.js`, `.jsx`, `.mjs`, `.cjs` | `typescript` |
+| Python | `.py` | `python` |
+| [Rust](#rust) | `.rs` | `rust` |
+| [TypeScript](#javascript-and-typescript) | `.ts`, `.tsx` | `typescript` |
 
 ## Quick Start
 
@@ -33,7 +47,7 @@ Add to your `.mcp.json`:
 }
 ```
 
-Point `--project` at any directory containing supported source files (a Unity `Assets/Scripts` folder, a Spring Boot project, a .NET `src/` tree, a Node.js/React project, a Python package, etc.). Languages are auto-detected.
+Set `--project` to the project root or a source directory.
 
 Restart your AI tool and ask: *"What methods does MyService have?"*
 
@@ -50,7 +64,7 @@ Use codesurface MCP tools BEFORE Grep, Glob, Read, or Task (subagents) for any c
 |------|----------|---------|
 | `search` | Find APIs by keyword | `search("MergeService")` |
 | `get_signature` | Need exact signature | `get_signature("TryMerge")` |
-| `get_class` | See all members on a class | `get_class("BlastBoardModel")` |
+| `get_class` | List the public members of a type | `get_class("crate::store::Entry")` |
 | `get_stats` | Codebase overview | `get_stats()` |
 
 Every result includes file path + line numbers. Use them for targeted reads:
@@ -65,15 +79,57 @@ Never read a full file when you have a line number. Only fall back to Grep/Read 
 | Tool | Purpose | Example |
 |------|---------|---------|
 | `search` | Find APIs by keyword | "MergeService", "BlastBoard", "GridCoord" |
-| `get_signature` | Exact signature by name or FQN | "TryMerge", "CampGame.Services.IMergeService.TryMerge" |
-| `get_class` | Full class reference card with all public members | "BlastBoardModel" → all methods/fields/properties |
+| `get_signature` | Signature by name or fully qualified path | `get_signature("crate::store::Entry::read")` |
+| `get_class` | Public members of a class, struct, enum, interface, or trait | `get_class("BlastBoardModel")` |
 | `get_stats` | Overview of indexed codebase | File count, record counts, namespace breakdown |
-| `reindex` | Incremental index update (mtime-based) | Only re-parses changed/new/deleted files. Also runs automatically on query misses |
+| `reindex` | Incremental index update (mtime-based) | Updates changed files and their re-exports. A query miss can also trigger an update. |
 
 `search`, `get_signature`, and `get_class` accept two optional filters:
 
 - `file_path`: scope results to a directory prefix or exact file (e.g. `"src/services/"` or `"src/services/MergeService.ts"`)
 - `include_tests`: include test files in results (default `false`). Detects `__tests__/`, `tests/`, `test/`, `*.test.*`, `*.spec.*`, `*_test.*`, `test_*`
+
+## Rust
+
+CodeSurface reads Rust source files with Tree-sitter. It requires neither Cargo nor `rustc`. It skips the `target/` directory by default.
+
+- The index includes public functions, structs, enums, traits, type aliases, constants, and static variables.
+- Type lookups include public fields, enum variants, and associated items from `impl` blocks.
+- Signatures retain generics, return types, and `where` clauses. The first Rustdoc paragraph supplies the summary.
+- Local `pub use` paths support aliases, groups, and wildcards. A re-export points to the line of its `pub use` declaration.
+
+For example, a crate can define this type in `src/lib.rs`.
+
+```rust
+pub mod store {
+    pub struct Entry {
+        pub id: u32,
+    }
+
+    impl Entry {
+        /// Return the entry ID.
+        pub fn read(&self) -> u32 {
+            self.id
+        }
+    }
+}
+```
+
+`get_class("crate::store::Entry")` lists the field and the method. `get_signature("crate::store::Entry::read")` returns `pub fn read(&self) -> u32` and its Rustdoc summary.
+
+The parser follows standard Rust module paths. It excludes restricted items such as `pub(crate)`. It does not expand macros, evaluate `cfg` conditions, or resolve external crates.
+
+## JavaScript and TypeScript
+
+The `typescript` parser handles both languages. It reads static exports without JavaScript execution.
+
+- It indexes ES module exports, default exports, and aliases such as `export { add as sum }`.
+- It reads CommonJS assignments to `module.exports` and `exports.name`, including object literals.
+- It treats `x => x * 2` as a function. JSDoc `@param` and `@returns` types fill gaps in signatures. Explicit TypeScript types take precedence.
+
+Barrel files re-export names from other files. CodeSurface follows relative paths to indexed files for named re-exports and `export *`. It skips package imports and dynamic export names.
+
+For example, `index.js` can contain `export { add as sum } from './math.js'`. The query `get_signature("sum", file_path="index.js")` returns the signature under the alias and the line of the re-export.
 
 ## Tested On
 
@@ -93,6 +149,7 @@ Never read a full file when you have a line number. Only fall back to Grep/Read 
 | [flask](https://github.com/pallets/flask) | Python | 63 | 872 | <0.1s |
 | [cobra](https://github.com/spf13/cobra) | Go | 15 | 249 | <0.1s |
 | [gin](https://github.com/gin-gonic/gin) | Go | 41 | 574 | <0.1s |
+| [memchr 2.8.3](https://github.com/BurntSushi/memchr) | Rust | 24 | 379 | <0.1s |
 | Unity game (private) | C# | 129 | 1,018 | 0.1s |
 
 ## Line Numbers for Targeted Reads
@@ -229,9 +286,12 @@ codesurface/
 │       ├── base.py         # BaseParser ABC
 │       ├── cpp.py          # C++ header parser
 │       ├── csharp.py       # C# parser
+│       ├── exports.py      # Shared logic for named and wildcard exports
 │       ├── go.py           # Go parser
 │       ├── java.py         # Java parser
+│       ├── js_exports.py   # JavaScript and TypeScript re-exports
 │       ├── python_parser.py # Python parser
+│       ├── rust.py         # Rust parser
 │       └── typescript.py   # TypeScript/JavaScript parser
 ├── pyproject.toml
 └── README.md
@@ -243,7 +303,7 @@ codesurface/
 <summary>Troubleshooting</summary>
 
 **"No codebase indexed"**
-- Ensure `--project` points to a directory containing supported source files (`.cs`, `.h`, `.hpp`, `.go`, `.java`, `.py`, `.ts`, `.tsx`, `.js`, `.jsx`)
+- Check that the `--project` directory contains [supported source files](#supported-languages).
 - The server indexes at startup. Check stderr for `[codesurface] scanning N files...` and `[codesurface] done:` lines
 
 **Server won't start**

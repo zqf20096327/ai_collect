@@ -16,13 +16,73 @@ Where a change touches the math rather than just scheduling or memory, it is com
 unflagged path before it ships; the "Changes output?" column below says what to expect. This repo is
 not affiliated with `ggml-org` or `ggml.ai`.
 
-**Use v1.2.4, the current release:** [download it here](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest).
-Every earlier release is superseded. v1.2.4 lets you start a model by name, choose where it runs and how much of a
-chat it remembers, and it speeds up
-processor-only use. If you have v1.2.3prod or older, please upgrade (`llama-server --version` shows which you have). On v1.2.3
+**Use v1.2.7, the current release:** [download it here](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest).
+v1.2.7 holds everything of v1.2.6 and v1.2.5, so v1.2.7 is the one to use, and every earlier release is superseded.
+v1.2.7 lets the launcher use more graphics cards when you ask (see [Other card types](#other-card-types-v127)).
+v1.2.6 is about how chats are handled (see [Chats](#chats-v126)). v1.2.5 keeps longer chats
+in the same memory and adds `--chat-bits` and `--context auto`. The command line, the app mode and the chat API work
+as in v1.2.4; these releases only add, with one change on some PCs in what `--where gpu` and `--where hybrid` do (see
+[Other card types](#other-card-types-v127)). Replies of every profile except `exact` can differ in wording from v1.2.4: the
+[release notes](https://github.com/aiddevgen-dev/aidevgen-engine/releases) of v1.2.5 and v1.2.6 list what changes by
+itself. If you have v1.2.3prod or older, please upgrade (`llama-server --version` shows which you have). On v1.2.3
 (without "prod"), the Kiwi and Durian models could download the small drafter file instead of the model; v1.2.3prod
-and newer fix that. The [usage guide](docs/usage.md) is written for v1.2.4; what it marks "v1.2.4" does not exist on
-v1.2.3prod or earlier, and what it marks "v1.2.2" does not exist on v1.2.1 or earlier.
+and newer fix that. The [usage guide](docs/usage.md) is written for v1.2.7; what it marks "v1.2.7" does not exist on
+v1.2.6 or earlier, what it marks "v1.2.6" does not exist on
+v1.2.5 or earlier, what it marks "v1.2.5" does not exist on v1.2.4 or earlier, what it marks "v1.2.4" does not exist
+on v1.2.3prod or earlier, and what it marks "v1.2.2" does not exist on v1.2.1 or earlier.
+
+## Other card types (v1.2.7)
+
+The launcher (`aidevgen`) can now use more graphics cards: cards used through AMD ROCm, Intel SYCL, Intel
+OpenVINO, OpenCL (Snapdragon / Adreno graphics) and Apple Metal, and built-in graphics that share the memory
+with the processor (through Vulkan, and Apple chips through Metal). **None of these has been run on a real
+device: they are untested.** Which card libraries are there depends on your download. The two tested downloads
+(Windows x64, Linux x64) hold NVIDIA (CUDA) and Vulkan, so there this matters for built-in graphics. The other
+libraries are in the [untested builds for other systems](#untested-builds-for-other-systems).
+
+- **Listed, not picked.** Such a card is listed and marked "untested card type". It gets no speed estimate, and
+  aidevgen does not pick it by itself.
+- **Used when you ask.** `aidevgen --library NAME` takes only the cards of one card library: `cuda`, `vulkan`,
+  `rocm`, `sycl`, `metal`, `opencl` or `openvino`. `aidevgen --where gpu` also uses such a card when the PC has no
+  other usable card (no NVIDIA card and no Vulkan card with its own memory). An OpenVINO card is used only with
+  `--library openvino`. An NVIDIA card that aidevgen uses through CUDA is a `cuda` card only: `--library vulkan`
+  leaves it out and takes only other cards, for example built-in graphics.
+- **Not every model on every library.** Some card libraries (Metal, SYCL, OpenCL, OpenVINO) cannot compute the
+  weight format of some models on the card. Then the processor does the work, and aidevgen says so.
+- **Shared memory.** Where the graphics share the memory with the processor, aidevgen puts the whole model on the
+  graphics or on the processor, never a part on each.
+- **Measured on your PC.** `aidevgen --benchmark` with the same choices measures the setup. After that the
+  measured speed is shown, and aidevgen can pick that setup by itself.
+- **If the start on the card fails,** aidevgen goes on with the processor.
+
+One thing behaves differently from v1.2.6: with `--where gpu` or `--where hybrid` on a PC whose only graphics are
+built-in or belong to one of these libraries (OpenVINO excepted), v1.2.6 used the processor and said so. v1.2.7 uses that graphics
+when the model can run there, and the processor otherwise or when that start fails. Without `--where` and
+`--library`, and as long as you have not measured such a card, aidevgen picks what v1.2.6 picked.
+`aidevgen --help library` says more, and so does the [usage guide](docs/usage.md#other-card-types-v127).
+
+## Chats (v1.2.6)
+
+Nothing of this needs a setting. The [usage guide](docs/usage.md#chats-v126) says more about each. No speed or
+memory figures are published for these parts.
+
+- **A reply nobody reads ends by itself.** Close the tab or the app in the middle of a reply, and the engine ends
+  that reply after about 30 seconds, or at once when another request is waiting. A reply that is still being read
+  goes on.
+- **An app can ask before a reply is stopped.** When every chat place is busy with a reply that is being read, an
+  app that asks for it is told at once, and can ask its user "stop that chat and start this one?".
+- **A reply without guessed words, for apps.** With `"aidev_no_guess": true` in its request, an app gets that one
+  reply without guessed words, for example to see what guessing gains on your PC.
+- **Finished chats are kept on the drive.** `aidevgen` writes a chat to a folder `chats` in that model's folder
+  as soon as its reply has ended, and loads it when you go on with it. `--chat-store off` switches that off.
+- **A long chat goes on.** When you ask for a long chat (`--context` above 16k) that your PC cannot hold in
+  full where the model runs, the oldest part after the start of the chat is forgotten and the chat goes on. A
+  detail that stood only there can be gone. Never with `--profile exact`.
+- **Two chats at once when there is room.** `--chats auto` takes a second chat place when your PC has the memory
+  for it.
+- **Your PC is measured by itself.** The first time a setup starts, a short speed check runs, and
+  `--dothemath` uses it. You can skip it. The check also notes what a guessed word costs on your PC; nothing
+  uses that to change a setup yet.
 
 ## Highlights
 
@@ -111,6 +171,27 @@ result named above.
 | `AIDEV_HEAD_TOP` | Keeps only the best scores of the output layer when the sampler needs no others. If a grammar refuses the chosen token, the full list of that position is computed | off (on for qwen4exp with a `--dld-profile` other than `exact`) | No, except that exact ties can be broken differently with a temperature above 0 |
 | `AIDEV_HEAD_SCREEN` | Uses a 1-bit copy of the output layer (about 83 MB of RAM) to find the few rows that need to be read. Needs `AIDEV_HEAD_TOP` | off (on for qwen4exp with a `--dld-profile` other than `exact`) | No difference seen in 3,000 tokens, but not guaranteed |
 
+**New in v1.2.5: three switches for long chats.** No speed gain is claimed for them.
+
+| Flag | What it does | Default | Changes output? |
+|---|---|---|---|
+| `AIDEV_KV_LAZY` | Takes chat memory that is in RAM as the chat grows, not all of it at the start. If the PC runs out of memory while a chat grows, the engine stops with one plain line (on Linux the system ends the program instead, and `aidevgen` says so). Not on Mac | off (on for qwen4exp on Windows and, from v1.2.6, on Linux) | No |
+| `AIDEV_IDXCACHE_TRIM` | Keeps a smaller index for the sparse attention layers. A saved chat written without it (v1.2.4) is converted when it is loaded; one written with it cannot be loaded without it | off (on for qwen4exp) | No |
+| `AIDEV_CKPT_KEEP_FIRST` | When the list of saved chat states is full, keeps the first one (the state after the system prompt), so that a shortened chat is not read again from its start | off (on for qwen4exp with a `--dld-profile` other than `exact`) | The first reply after a shortened chat can differ in wording |
+
+**New in v1.2.6: switches for chat handling.** They work for any model.
+
+| Flag | What it does | Default | Changes output? |
+|---|---|---|---|
+| `AIDEV_UNREAD_GRACE` | Seconds a reply may go unread before it is ended. `0` = never, as before | 30 | No; a reply nobody reads is cut short |
+| `AIDEV_ASK` | Lets a request with the header `X-Aidev-Ask: 1` be answered at once when every place is busy. `0` ignores the header | on | No |
+| `AIDEV_CHAT_STORE_DIR` / `AIDEV_CHAT_STORE_MAX_MB` | Folder and limit for finished chats. `aidevgen` sets them | off | No |
+| `AIDEV_CHAT_STORE_APPEND` | With `1`, when a stored chat went on and is stored again, only what is new is written, in extra `.rows` files. Less writing to the drive for long chats | off | No |
+| `AIDEV_CHAT_STORE_ASYNC` | With `1`, a finished chat is first copied inside RAM and then written in the background, so the other chats do not stand still during the write | off | No |
+| `AIDEV_KV_GIVE_BACK` | Gives back the RAM of a chat that has left its place. `0` keeps it | on where the chat memory grows with the chat | No |
+| `AIDEV_CHAT_LENGTH` | Lets one chat get longer than its chat memory, by forgetting its oldest part. Ignored with `--dld-profile exact`. `aidevgen` sets it | off | **Yes**, once a chat is longer than its chat memory |
+| `AIDEV_FORGET_RULE` | What `AIDEV_CHAT_LENGTH` forgets first. Not set or `A`: the oldest part, as before. `B`: the parts the model looked at least; several separate parts can be gone. `B` works only for qwen4exp models (others keep `A`), is new and was tested less than `A` | `A` | **Yes** with `B`, once a chat is longer than its chat memory |
+
 ### Other `AIDEV_*` flags
 
 | Flag | What it does | Default | Changes output? |
@@ -122,7 +203,9 @@ result named above.
 | `AIDEV_EXPERT_CHUNK` | Alternate thread-to-chunk scheduling for expert matmuls, same chunk-plan formula as the existing fallback | off | No |
 | `AIDEV_DELTANET_F16` | Stores the Gated DeltaNet recurrent state in F16 instead of F32, roughly halving its memory traffic | off | **Yes** — a lossy approximation; the state loses precision every token instead of only at rest |
 | `AIDEV_IDXCACHE_MERGED` | Merges the hybrid index cache's key/value tensor layout for this model | off | No |
+| `AIDEV_IDX_SCAN4` | (v1.2.6) A faster way to search a very long chat on the processor; it picks exactly the same parts of the chat. Used only when no graphics card takes part, and only from a chat memory of 524,288 tokens per chat on (`AIDEV_IDX_SCAN4_MIN` sets that number) | off | No |
 | `AIDEV_RAM_TIER` / `AIDEV_EXPERT_PREFETCH` | RAM-tiered MoE expert residency and prefetch for machines without enough RAM to hold every expert | off | No — only changes when/how pages are faulted in, never a computed value |
+| `AIDEV_WS_KEEP_MAX` | (v1.2.6) Windows, when only part of the model is kept in RAM: the engine asks for more room in a way that does not make Windows throw its memory out. `0` brings the old behaviour back | on | No |
 | `AIDEV_DROP_PAGES` | Drops page-cache residency for a tensor's pages right after they're read during model load | off | No |
 | `AIDEV_HEAD_NOREPACK` | Forces the output head into a plain, host-readable CPU buffer even when weight repack is otherwise enabled | off | No |
 | `AIDEV_ISA_CHECK` | Fail-closed check that the running CPU supports this build's compiled instruction sets; prints a clear message and exits instead of crashing with SIGILL | **on** | No (exits before generating anything if it fails) |
@@ -163,8 +246,10 @@ You can choose four things (leave any out and aidevgen picks it):
   1. Model:        --model NAME     mango, cherry, kiwi, durian, ternberry
   2. Where:        --where PLACE    cpu, gpu, hybrid
   3. Profile:      --profile NAME   exact, exact_fast, high, balanced, fast, faster, turbo, turbo_plus
-  4. Chat length:  --context SIZE   8k, 16k, 32k, 64k, 128k
-  Chats:           --chats N
+  4. Chat length:  --context SIZE   8k, 16k, 32k, 64k, 128k ... 1m, auto
+  Chats:           --chats N        or auto
+  Chat memory:     --chat-bits N    4, 8, 16
+  Stored chats:    --chat-store FOLDER or off, --chat-store-size SIZE
 
 Examples:
   aidevgen --model kiwi
@@ -172,8 +257,8 @@ Examples:
   aidevgen --model kiwi --where cpu --profile balanced --context 64k
 
 Help on one option:   aidevgen --help model
-More options:         --threads N  --benchmark  --help
-For apps:             --json  --no-browser  --port N
+More options:         --threads N  --benchmark  --library NAME  --help
+For apps:             --json  --no-browser  --port N  --self-measure
 Older options:        --exact  --force <plan>  --redetect
 ```
 
@@ -181,15 +266,33 @@ In Windows PowerShell write `.\aidevgen`, and on Linux `./aidevgen`, where this 
 
 - **Where:** `--where cpu`: processor only, the model is read into RAM. `--where hybrid`: the graphics
   card computes, with RAM behind it. `--where gpu`: everything a word needs is on the graphics card.
-- **Profile:** `exact`: identical output. `exact_fast`: `exact`'s settings with the CPU speed-up: same
-  replies in every test so far, not guaranteed. `high` and `balanced`: small quality cost. `fast`,
-  `faster`, `turbo`: no passed quality check. `turbo_plus`: no passed quality check, expect some
-  degraded replies.
+- **Profile:** `exact`: identical output. `exact_fast`: exact's settings with the speed-ups and the small
+  chat memory: replies can differ in wording (`--chat-bits 16` brings them closer to `exact`). `high` and
+  `balanced`: small quality cost. `fast`, `faster`, `turbo`: no passed quality check. `turbo_plus`: no
+  passed quality check, expect some degraded replies. From v1.2.6, where the processor does the work,
+  these four read 256 in place of 512 blocks of a long chat: about 0.01 higher loss in our test, no fact
+  lost.
 - **Chat length:** `--context 8k` is the usual size and holds about 6,100 words of one chat. Longer
-  chats (`16k`, `32k`, `64k`, `128k`, or a number of tokens) take more memory. When a chat is nearly
-  full, and again when it is full, aidevgen says so in its window.
+  chats (`16k`, `32k`, `64k`, `128k`, or a number of tokens) take more memory. From v1.2.5 the list goes
+  up to `1m`, and `--context auto` takes the longest chat that fits your PC at full speed. When a chat is
+  nearly full, and again when it is full, aidevgen says so in its window.
+- **Chat memory (v1.2.5):** `--chat-bits 4`, `8` or `16` says how precisely the chat so far is kept. Left
+  out, it is 4, and 16 with `exact`. With less precision a longer chat fits in the same memory, and replies
+  can differ in wording. From v1.2.6 a card that is not NVIDIA gets the same default (before, it kept 16);
+  that was tested on one NVIDIA card driven through Vulkan, not on an AMD or Intel card. A card used through
+  AMD ROCm, Intel SYCL, Apple Metal, OpenCL or OpenVINO (v1.2.7, untested) keeps 16 unless you type a value.
+- **Card library (v1.2.7):** `--library NAME` takes only the cards of one card library, for example
+  `--library rocm`. See [Other card types](#other-card-types-v127).
+- **Long chats (v1.2.6):** with every profile except `exact`, a long chat (`--context` above 16k) that your PC
+  cannot hold in full where the model runs goes on by forgetting its oldest part.
+- **Chats (v1.2.6):** `--chats auto` takes a second place when your PC has the memory for it. Without
+  `--chats` there is one place.
+- **Stored chats (v1.2.6):** finished chats are kept in a folder `chats` in that model's folder of the Hugging
+  Face cache. `--chat-store FOLDER` names another folder, `--chat-store off` keeps none,
+  `--chat-store-size 20g` sets the limit.
 - **Help:** `aidevgen --help model` explains one option. The other pages are `where`, `profile`,
-  `context`, `chats`, `threads`, `benchmark`, `dothemath` and `json`.
+  `context`, `chat-bits` (v1.2.5), `chats`, `threads`, `benchmark`, `dothemath` and `json`. From v1.2.6 the help
+  also covers the new options, and from v1.2.7 `library`.
 
 The [usage guide](docs/usage.md#choosing-it-yourself-which-model-where-it-runs-which-profile-how-long-a-chat-needs-v124)
 says more about each, and how another program can use aidevgen.
@@ -204,8 +307,8 @@ says more about each, and how another program can use aidevgen.
 | Linux, 64-bit (glibc 2.35+: Ubuntu 22.04+ or an equivalent distribution), NVIDIA graphics card | `aidevgen-linux-x64.tar.gz` | Terminal: `./aidevgen` | The card (CUDA) or the processor; aidevgen picks | No |
 | Linux, 64-bit, AMD or Intel graphics card | `aidevgen-linux-x64.tar.gz` | Terminal: `./aidevgen` | The card (Vulkan) or the processor; aidevgen picks | No |
 | Linux, 64-bit, no graphics card | `aidevgen-linux-x64.tar.gz` | Terminal: `./aidevgen` | The processor | Yes, in an Ubuntu 22.04 container |
-| Windows on ARM, Linux on ARM | No download | Build from source (untested by this project) | — | No |
-| macOS (Apple Silicon or Intel) | No download | Build from source (untested by this project) | — | No |
+| Windows on ARM, Linux on ARM | An `UNTESTED` package: see [Untested builds for other systems](#untested-builds-for-other-systems) | As the text files in the package say | The processor, or a card with the package made for it; a card of another library or built-in graphics only when you ask (untested) | No |
+| macOS (Apple Silicon or Intel) | An `UNTESTED` package: see [Untested builds for other systems](#untested-builds-for-other-systems) | Terminal: `./aidevgen` | The processor; on Apple Silicon the Apple chip's graphics only when you ask (untested) | No |
 | Older Linux (glibc older than 2.35, e.g. Ubuntu 20.04) | The download won't start | Build from source | — | No |
 | Windows Subsystem for Linux (WSL2) | Untested | Use the Windows download above instead | — | No |
 | Servers / no desktop (headless) | Same download as above | Advanced `llama-server` commands — see [docs/usage.md](docs/usage.md) | Whichever model you configure | Only Linux processor only, in a container |
@@ -237,12 +340,53 @@ says more about each, and how another program can use aidevgen.
 
 ### Other systems
 
-Windows on ARM, Linux on ARM, macOS (Apple Silicon or Intel), and Linux older than glibc 2.35
-(e.g. Ubuntu 20.04, where the prebuilt download won't start) have no prebuilt download — build
-from source instead. [docs/build-portable.md](docs/build-portable.md) has the exact options behind
+Windows on ARM, Linux on ARM, macOS (Apple Silicon or Intel), Android and some other systems have
+no tested download. For them there are untested packages, listed in the next section. Linux older
+than glibc 2.35 (e.g. Ubuntu 20.04, where the prebuilt download won't start) has no download —
+build from source instead. [docs/build-portable.md](docs/build-portable.md) has the exact options behind
 the release builds; for just your own machine, a plain `cmake -B build -DGGML_NATIVE=ON` is
 fastest. None of this is tested by this project on those systems. Windows Subsystem for Linux
 (WSL2) is also untested — Windows users should use the Windows download above instead.
+
+### Untested builds for other systems
+
+For the systems below there are packages on the [v1.2.7 release page](https://github.com/aiddevgen-dev/aidevgen-engine/releases/tag/v1.2.7) with `UNTESTED` in their names. They were compiled from the v1.2.7 source by an automatic build. **None of them has been tried on a real device of its kind**, and no graphics card was part of any build machine. If you try one, please open an issue and say what happened.
+
+Every package holds the engine and the launcher together; the iPhone file is a library.
+
+| File | For | Started on a build machine | Tried on a real device |
+|---|---|---|---|
+| `aidevgen-1.2.7-linux-arm64-UNTESTED.tar.gz` | Linux on an ARM processor | yes: tiny model and launcher, on an ARM machine | no |
+| `aidevgen-1.2.7-windows-arm64-UNTESTED.zip` | Windows on ARM (Snapdragon X class) | yes: tiny model and launcher, on an ARM machine | no |
+| `aidevgen-1.2.7-macos-arm64-UNTESTED.tar.gz` | Mac with an Apple processor (M1 and later), macOS 13.3 or newer | yes: tiny model and launcher, on an M1 build machine | no |
+| `aidevgen-1.2.7-macos-x64-UNTESTED.tar.gz` | Mac with an Intel processor, processor only | yes: tiny model and launcher | no |
+| `aidevgen-1.2.7-linux-x64-rocm-UNTESTED.tar.gz` | Linux x64 with an AMD card through ROCm; needs AMD's ROCm kit | on the processor only: tiny model and launcher | no |
+| `aidevgen-1.2.7-windows-x64-rocm-UNTESTED.zip` | Windows x64 with an AMD card through ROCm (built for gfx1100 chips); needs AMD's ROCm kit | on the processor only: tiny model and launcher | no |
+| `aidevgen-1.2.7-linux-x64-sycl-UNTESTED.tar.gz` | Linux x64 with an Intel card through SYCL; needs Intel's oneAPI run-time | on the processor only: tiny model | no |
+| `aidevgen-1.2.7-windows-x64-sycl-UNTESTED.zip` | Windows x64 with an Intel card through SYCL; needs Intel's oneAPI run-time | on the processor only: tiny model and launcher | no |
+| `aidevgen-1.2.7-linux-x64-openvino-UNTESTED.tar.gz` | Linux x64 with OpenVINO; needs Intel's OpenVINO run-time | on the processor only: tiny model | no |
+| `aidevgen-1.2.7-windows-x64-openvino-UNTESTED.zip` | Windows x64 with OpenVINO; needs Intel's OpenVINO run-time | on the processor only: tiny model and launcher | no |
+| `aidevgen-1.2.7-linux-arm64-cuda-UNTESTED.tar.gz` | Linux on ARM with an NVIDIA card (CUDA 13) | on the processor only: tiny model | no |
+| `aidevgen-1.2.7-linux-arm64-vulkan-UNTESTED.tar.gz` | Linux on ARM with a Vulkan card | on the processor only: tiny model | no |
+| `aidevgen-1.2.7-windows-arm64-vulkan-UNTESTED.zip` | Windows on ARM with a Vulkan card | on the processor only: tiny model, on an ARM machine | no |
+| `aidevgen-1.2.7-android-arm64-UNTESTED.tar.gz` | Android (ARM64), for a terminal app such as Termux | no | no |
+| `aidevgen-1.2.7-android-arm64-opencl-UNTESTED.tar.gz` | Android (ARM64) with OpenCL for Adreno graphics | no | no |
+| `aidevgen-1.2.7-linux-arm64-opencl-UNTESTED.tar.gz` | Linux on ARM with OpenCL for Adreno graphics | no | no |
+| `aidevgen-1.2.7-windows-arm64-opencl-UNTESTED.zip` | Windows on ARM with OpenCL for Adreno graphics | no | no |
+| `aidevgen-1.2.7-linux-s390x-UNTESTED.tar.gz` | Linux on IBM Z (s390x) | no | no |
+| `aidevgen-1.2.7-linux-ppc64le-UNTESTED.tar.gz` | Linux on POWER (ppc64le) | the engine only, under an emulator | no |
+| `aidevgen-1.2.7-linux-riscv64-UNTESTED.tar.gz` | Linux on RISC-V (riscv64) | the engine only, under an emulator | no |
+| `aidevgen-1.2.7-linux-loongarch64-UNTESTED.tar.gz` | Linux on LoongArch | no | no |
+| `aidevgen-1.2.7-ios-xcframework-LIBRARY-ONLY-UNTESTED.zip` | iPhone and iPad: a library for app developers, no launcher | no | no |
+
+- By itself the launcher (`aidevgen`) of version 1.2.7 picks NVIDIA (CUDA) cards, Vulkan cards with their own memory, and the processor. In the AMD ROCm, Intel SYCL, OpenVINO, OpenCL and Metal (Mac with an Apple processor) packages the card is listed as an "untested card type" and used when you ask: `aidevgen --library NAME`, or `aidevgen --where gpu` on a PC with no other usable card (not for OpenVINO). Built-in graphics that share the memory are treated the same way. `llama-server` can also be started by hand. The text files in each package say what must be installed first.
+- The AMD ROCm, Intel SYCL and OpenVINO packages hold no file of AMD or Intel. The maker's own kit, which AMD and Intel give out free of charge, has to be installed; a text file in the package says which one.
+- `linux-arm64-cuda` holds three run-time files of the NVIDIA CUDA Toolkit. They stay under NVIDIA's licence terms; the notice is in the package (`licenses/NOTICE-NVIDIA-CUDA.txt`).
+- On a Mac the programs are not signed. By itself the launcher plans for the processor there.
+- The launcher's code for Mac and Android is part of the source from version 1.2.7 on. It is new and has not run on a real device.
+- `linux-s390x`, `linux-riscv64`, `linux-loongarch64` cannot download a model (no HTTPS in them): put the model file on the machine yourself and start `llama-server -m <model file>`.
+- The Linux packages were made on Ubuntu 24.04 and need a system of that age or newer.
+- The recipe that makes these files: https://github.com/aiddevgen-dev/aidevgen-engine-builds
 
 ### What you need
 
@@ -250,8 +394,9 @@ A model does not have to fit in memory completely. It stays on the drive, and ea
 small part of it. Memory size decides how fast it runs, not whether it runs.
 
 aidevgen picks the model and the setup for your PC. `aidevgen --dothemath` (v1.2.4) shows every choice
-for your PC, with how fast each is expected to be (an estimate); add `--details` to see why. The
-launcher gives one of four answers for a setup:
+for your PC, with how fast each is expected to be (an estimate); add `--details` to see why. From v1.2.5
+it also shows the longest chat of each choice, and uses the speed your PC measured itself with
+`--benchmark` (from v1.2.6 also the one measured when a setup first starts). The launcher gives one of four answers for a setup:
 
 - **full speed**
 - **slower:** part of the model is read from the drive
@@ -261,8 +406,10 @@ launcher gives one of four answers for a setup:
 The only thing that stops a start is no room on the drive for the download. No speed is promised for
 PCs with little memory.
 
-Graphics built into the processor (integrated graphics) are never used for the model: on a PC
-with only those, aidevgen runs on the CPU.
+aidevgen does not pick graphics built into the processor (integrated graphics) by itself: on a PC
+with only those, it runs on the CPU. From v1.2.7 you can ask for them, as an untested card type, and
+after `--benchmark` has measured such a setup aidevgen can pick it by itself (see
+[Other card types](#other-card-types-v127)).
 
 The model downloads once (about 34 GB for Mango, 31 GB for Cherry, 27 GB for Durian, 21 GB for Kiwi
 or 17 GB for Ternberry), then every later launch reuses the saved copy.
@@ -270,6 +417,9 @@ or 17 GB for Ternberry), then every later launch reuses the saved copy.
 Make sure you have at least 40 GB of free disk space before the first run, whichever model
 aidevgen picks. If a setup does not start, aidevgen tries the next lower one by itself and says so.
 If that one uses another model, it is a separate download, so keep room for a second one.
+
+From v1.2.6 finished chats are also kept on the drive the model is on, so they take room there
+too. `--chat-store-size` sets how much, and `--chat-store off` keeps none.
 
 **[docs/usage.md](docs/usage.md)** has the full guide: the easiest path step by step, the advanced
 `llama-server` commands for running it yourself, the API, and what each error message means.
@@ -295,7 +445,8 @@ decoding). For most people, just using the launcher
 - **CPU-only:** speed is mostly limited by memory bandwidth. RAM installed as a matched pair or
   set (dual channel or more) helps; avoid running other heavy programs at the same time.
 - **Keep the model cache on an SSD:** loading is faster. It also matters for tok/s when the model does
-  not fit in memory completely, because part of it is then read from the drive.
+  not fit in memory completely, because part of it is then read from the drive. From v1.2.6 stored chats
+  are written and loaded there too.
 - **Run one copy at a time.**
 - **If it seems slow, check `aidevgen-log.txt`**, saved next to the launcher — it names the
   backend it picked (CUDA / Vulkan / CPU) and the CPU code path, so you can confirm it found your
@@ -320,8 +471,9 @@ version:
 - Always include the `--spec-type draft-mtp ...` speculative-decoding flags — most of the speed
   comes from them.
 - On CPU, the `AIDEV_*` speed flags switch on by themselves for the Qwen4 models aidevgen ships
-  (v1.2.2 and newer). Add `--dld-profile exact_fast` (needs v1.2.4) for the processor speed-up with
-  the settings of `exact`.
+  (v1.2.2 and newer). Add `--dld-profile exact_fast` (needs v1.2.4): exact's settings with the speed-ups
+  and, from v1.2.5, the small chat memory: replies can differ in wording. For replies closer to `exact`,
+  add `-ctk f16 -ctv f16`.
 - Pick the backend with `-dev none` (CPU), `-dev CUDA0` (NVIDIA), or `-dev Vulkan0` (AMD/Intel).
 - On GPU, add `-cmoe --moe-cache-mib N --moe-cache-cpu-share 0`. On NVIDIA, `N` is your free video
   memory in MiB minus 4000, and the usage guide's NVIDIA command also uses `-t 1`.
@@ -367,6 +519,9 @@ accuracy were measured on the **Windows** build, on one machine (a Ryzen 9 5900X
 12 GB); other Windows hardware is expected to work but was not measured. **The Linux build has no
 speed measurements yet** — it has only been functionally tested in a clean Ubuntu 22.04 container.
 
+Packages for other systems are on the v1.2.7 release page with `UNTESTED` in their names: see
+[Untested builds for other systems](#untested-builds-for-other-systems).
+
 ## Models
 
 GGUF weights on [huggingface.co/aidevgen](https://huggingface.co/aidevgen), all Qwen4-35B-A3B:
@@ -389,6 +544,10 @@ card says what it tested and why it wasn't chosen.
   prebuilt binaries.
 - **The download makes no network calls you didn't ask for.** It talks to Hugging Face to fetch
   the model the first time, and to your own browser to show the chat page. Nothing else.
+- **Your chats stay on your PC.** From v1.2.6 aidevgen keeps finished chats on the drive, in a folder
+  `chats` in that model's folder of the Hugging Face cache, and shows its full path. The files hold what
+  was written in the chats, and nothing deletes them by itself, also not when you delete a chat in the
+  chat page. Treat the folder like the chats themselves. `--chat-store off` keeps none.
 - **Every file has a published SHA256 checksum.** `SHA256SUMS.txt` ships inside each download and
   is attached to the [release](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest);
   the launcher also prints the checksum of every file it loads to `aidevgen-log.txt` — compare

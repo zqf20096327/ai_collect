@@ -129,6 +129,30 @@ plctl battery                      # charge, capacity, cycles, condition (read-o
 `--minutes` (1 to 720, 60 by default) ends what `plctl` switched on only while the PerfLimiter app is not running;
 an open app keeps it until it quits.
 
+## New in 2.8.0
+
+- **Quick card:** point at a running app's sign and name for two seconds and change its CPU budget right there. **Reset** goes back,
+  **Save CPU** keeps it. The GPU limit in it is for the whole Mac and appears only if you ask for it.
+- **Maximum charge** in **Settings → Battery:** 20 to 100 % through the free tool `batt` if you installed it, or 80 to 100 % through a
+  shortcut you make with Apple's own action. With `batt` you can also stop charging at once while plugged in,
+  or charge to 100 % one time.
+- **Expert Mode**, the last row of the panel: every reading leads to its part of the Mac and to what can be set there. What nothing can set
+  stands locked, with the reason.
+- Slimmer star sliders, and a fan sign that turns as fast as the fan is measured to turn.
+
+Tested with invented readings, a pretend helper and a pretend `batt`, not yet by hand on a Mac. [CHANGELOG.md](CHANGELOG.md)
+
+## New in 2.7.0
+
+<p align="center"><img src="docs/images/lively.webp" width="760" alt="The panel and two pages of Settings: readings as coloured hexagons, and thick sliders with stars for the CPU and the GPU, both named Balanced"></p>
+<p align="center"><sub>Drawn off screen by the app itself. The Mac, its readings and the apps are invented.</sub></p>
+
+- **Star sliders** for the CPU, the GPU, the fans and an app's budget, with the name of the level above the CPU and GPU ones.
+- **Honeycomb:** the readings are hexagons that open the control behind them, in the panel and at the top of **Settings → Now**.
+- **Settings → General → Honeycomb and star sliders** brings the earlier look back. No limit works differently.
+
+Tested with invented readings and a pretend helper, not yet by hand in a real window. [CHANGELOG.md](CHANGELOG.md)
+
 ## New in 2.6.0
 
 - **See what is active, and stop just that.** **What goes back, what stays?** under **Limit performance** says it before you press.

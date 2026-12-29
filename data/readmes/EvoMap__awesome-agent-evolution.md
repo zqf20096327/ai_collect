@@ -77,7 +77,7 @@ Vector, graph, episodic, and hybrid memory architectures for persistent agent co
 - [**Letta**](https://github.com/letta-ai/letta#readme) - Platform for building stateful agents with advanced self-editing memory. Formerly MemGPT. by [@letta-ai](https://github.com/letta-ai) (25,803 stars)
 - [**Memvid**](https://github.com/memvid/memvid#readme) - Single-file memory layer for AI Agents in Rust. +35% SOTA on LoCoMo with ultra-low latency (0.025ms P50). by [@memvid](https://github.com/memvid) (17,467 stars)
 - [**memU**](https://github.com/NevaMind-AI/memU#readme) - Memory system for 24/7 proactive agents. Persistent memory across sessions and platforms. by [@NevaMind-AI](https://github.com/NevaMind-AI) (14,684 stars)
-- [**EverMemOS**](https://github.com/EverMind-AI/EverOS#readme) - Long-term memory for 24/7 AI agents across LLMs and platforms. by [@EverMind-AI](https://github.com/EverMind-AI) (14,139 stars)
+- [**EverOS**](https://github.com/EverMind-AI/EverOS#readme) - Shared, local-first Markdown memory for AI agents with SQLite and LanceDB indexes, MCP/plugins, and reusable SKILL.md files. by [@EverMind-AI](https://github.com/EverMind-AI) (14,139 stars)
 - [**holaOS**](https://github.com/holaboss-ai/holaOS#readme) - Agent environment for long-horizon work, continuity, and self-evolution. by [@holaboss-ai](https://github.com/holaboss-ai) (11,258 stars)
 - [**honcho**](https://github.com/plastic-labs/honcho#readme) - Memory library for building stateful agents with user context management. by [@plastic-labs](https://github.com/plastic-labs) (8,592 stars)
 - [**ChatLab**](https://github.com/ChatLab/ChatLab#readme) - Rediscover your social memories with local, AI-powered analysis. 本地化的聊天记录分析工具，通过 AI Agent 回顾你的社交记忆。. by [@ChatLab](https://github.com/ChatLab) (7,825 stars)
@@ -88,6 +88,7 @@ Vector, graph, episodic, and hybrid memory architectures for persistent agent co
 - [**deja-vu**](https://github.com/vshulcz/deja-vu#readme) - Local cross-agent session memory that indexes existing coding-agent transcripts for search, handoff, and code recovery via CLI and MCP. by [@vshulcz](https://github.com/vshulcz) (1,975 stars)
 - [**nocturne_memory**](https://github.com/Dataojitori/nocturne_memory#readme) - Lightweight, rollbackable Long-Term Memory Server for MCP Agents with graph-like structured memory. by [@Dataojitori](https://github.com/Dataojitori) (1,458 stars)
 - [**Awesome-AI-Memory**](https://github.com/IAAR-Shanghai/Awesome-AI-Memory#readme) - Curated knowledge base on AI memory for LLMs and agents, covering long-term memory, reasoning, retrieval, and system design. by [@IAAR-Shanghai](https://github.com/IAAR-Shanghai) (1,344 stars)
+- [**Mirabase**](https://github.com/mirabase/mirabase#readme) - Open-source context system where memories from versioned files and conversations cite their source version and sentence and update when a file changes; each task gets one cited context pack. by [@mirabase](https://github.com/mirabase) (1,270 stars)
 - [**Mem9**](https://github.com/mem9-ai/mem9#readme) - Unlimited persistent memory layer for AI agents. Cloud-synced memory across sessions and tools. by [@mem9-ai](https://github.com/mem9-ai) (1,238 stars)
 - [**Awesome-Agent-Memory**](https://github.com/TeleAI-UAGI/Awesome-Agent-Memory#readme) - Curated systems, benchmarks, and papers on memory for LLMs/MLLMs -- long-term context, retrieval, and reasoning. by [@TeleAI-UAGI](https://github.com/TeleAI-UAGI) (763 stars)
 - [**MemSkill**](https://github.com/ViktorAxelsen/MemSkill#readme) - Learning and evolving memory skills for self-evolving agents. Meta-memory that determines what to extract, remember, and forget. by [@ViktorAxelsen](https://github.com/ViktorAxelsen) (632 stars)
@@ -263,6 +264,8 @@ Projects connecting AI agents to physical devices, robotics, and real-world envi
 - [Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction](https://arxiv.org/abs/2611.10439v1) (arXiv'26) - MixUA distills independent user-agent trajectories into user-agent, user, agent, or global memory scopes to support experience transfer under privacy constraints.
 - [Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection](https://arxiv.org/abs/2601.12310v3) (arXiv'26) - Negative-space learning in containerised Linux sandboxes where only coding trajectories that persistently free storage space without breaking the environment feed iterative LoRA SFT, without a reward model, human labels, or LLM judge.
 - [Aspire: Can Models Self-Evolve from Vague Goals?](https://arxiv.org/abs/2608.31111) (arXiv'26) - Tests how agents update model weights or their harness from a broad goal while downstream evaluation tasks stay hidden.
+- [S3Gym: Can LLMs Turn Self-Testing and Self-Judging into Self-Improvement?](https://arxiv.org/abs/2608.31100) (arXiv'26) - Interactive benchmark across seven text-based games with executable verifiers testing self-testing, self-judging, and self-improvement via history, summary memory, and training.
+- [AutoRef: Harness Optimization for Agentic Multi-Reference Image Generation](https://arxiv.org/abs/2609.35530) (ICLR'27) - A coding agent rewrites the agent harness around a frozen image generator, with separate tasks for feedback and for candidate selection. Raises FLUX.2 klein 4B from 5.72 to 7.37 on held-out MultiBanana tasks.
 
 ### Memory Optimization
 
@@ -275,6 +278,7 @@ Projects connecting AI agents to physical devices, robotics, and real-world envi
 - [MemoryBank: Enhancing Large Language Models with Long-Term Memory](https://arxiv.org/abs/2305.10250) (AAAI'24) - Structured long-term memory for LLMs.
 - [Compress to Impress](https://aclanthology.org/2025.coling-main.51/) (COLING'25) - Compression-based memory for extended dialogues.
 - [EviLoom: Query-Time Evidence Weaving from Multimodal Memory](https://arxiv.org/abs/2612.26268) (arXiv'26) - Decides which memory records to combine and which visual details to read only after the question is known. Up to 3.8 points higher overall score on ATM-Bench, with at least 5.6x lower online cost than the strongest baselines.
+- [Compaction, Decay and Reinforcement in a Two-Tier Conversational Memory](https://arxiv.org/abs/2611.09807) (arXiv'26) - Two-tier memory (NMAFC) that compacts turns into atomic facts with exponential decay, retrieval reinforcement, and superseded-fact archiving. Beats a paired RAG baseline on LoCoMo by 6.8 points across the four scored categories (71.4% vs 64.6%, 34% fewer prompt tokens), and leads by a non-significant 2.0 points with the adversarial set included.
 
 ### Prompt and Behaviour Evolution
 
@@ -292,6 +296,7 @@ Projects connecting AI agents to physical devices, robotics, and real-world envi
 - [CREATOR: Tool Creation for Disentangling Abstract and Concrete Reasoning](https://arxiv.org/abs/2305.14318) (EMNLP'23) - Agents that create their own tools.
 - [ToolRL: Reward is All Tool Learning Needs](https://arxiv.org/abs/2504.13958) (arXiv'25) - Reinforcement learning for tool use optimization.
 - [SwarmEvolve: Latent Agent Swarms for Evolutionary Discovery and Optimization](https://arxiv.org/abs/2611.08483v1) (arXiv'26) - Evolves programs with swarms of latent agents that share KV caches instead of text. Reports a median 3–8 minutes to reach the baselines' 60-minute scores across 21 problems. [Benchmarks](https://github.com/Qile-J/SwarmEvolve) (framework code not yet released).
+- [Self-Evolving Agents via Likelihood-Guided Tool-Space Optimization](https://arxiv.org/abs/2609.34151) (arXiv'26) - Evolves persistent task-specific tool spaces without updating model weights by scoring each tool from how much answer likelihood changes when its observed output is removed.
 
 ### Reasoning and Planning
 

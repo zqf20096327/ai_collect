@@ -51,7 +51,7 @@ Working in Codex with a Claude subscription? Ask Claude instead. Choose a provid
 
 For plans, try: “Ask Claude to challenge this plan: what assumptions could fail, and what simpler approach would fit our constraints?”
 
-After an on-demand review, [pair review](https://lykhoyda.github.io/ask-llm/advanced/codex-pair) can add ongoing feedback. Pairing requires explicit opt-in; setup leaves it off. Grok CLI supports a [per-edit hook](https://lykhoyda.github.io/ask-llm/advanced/codex-pair#grok-cli) with Codex Sol by default or Claude Opus 5.5 via `reviewer: claude`; shell reviews cover command text only.
+After an on-demand review, [pair review](https://lykhoyda.github.io/ask-llm/advanced/codex-pair) can add ongoing feedback. Pairing requires explicit opt-in; setup leaves it off. Grok CLI supports a [per-edit hook](https://lykhoyda.github.io/ask-llm/advanced/codex-pair#grok-cli) with Codex Sol by default or Claude Opus 5.6 via `reviewer: claude`; shell reviews cover command text only.
 
 ## Supported hosts
 
@@ -66,7 +66,7 @@ A host is the assistant you work in; a provider is the model you consult.
 | Antigravity | Tools and portable workflows (copied directly by setup); pairing on demand |
 | Pi 0.83.0+ | Native tools and portable workflows; opt-in per-edit pairing |
 | Claude Desktop | Tools only |
-| OpenCode | Tools and portable workflows; MCP registration and tool discovery verified on OpenCode 1.19.6 |
+| OpenCode | Tools and portable workflows; MCP registration and tool discovery verified on OpenCode 1.19.6 and, with Ask LLM 1.13.0, OpenCode 2.6.7 |
 
 See [host compatibility](https://lykhoyda.github.io/ask-llm/compatibility/hosts) for the complete matrix and manual setup limits, including the Codex registration step.
 

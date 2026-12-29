@@ -116,7 +116,7 @@ Commonly tuned options:
 | `lineLayout` | `"expanded"` | `"expanded"` (multi-row) or `"compact"` (single-row when space fits) |
 | `language` | `"en"` | HUD labels: `"en"`, `"zh-Hans"`, or `"zh-Hant"` |
 | `display.showCost` | `false` | Show session cost, estimating locally (`≈$x.xx`) when `agy` omits it |
-| `display.showTools` / `showAgents` | `false` | Show live/completed tools and running/finished subagents |
+| `display.showTools` / `showAgents` | `false` | Show live/completed tools and running, waiting, and completed subagents |
 | `display.sevenDayThreshold` | `80` | 5h usage % at which weekly quota appears (`0` shows whenever available) |
 | `gitStatus.showFileStats` | `false` | Show changed file counts and line diffs next to the Git branch |
 | `display.customLine` | `""` | Custom text on the project row, e.g. `⚡ ship it`; color via `colors.custom`, order via `"custom"` in `projectLineOrder` |

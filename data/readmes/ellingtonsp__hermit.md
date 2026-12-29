@@ -288,6 +288,14 @@ project) and **Not this**, which is remembered. Bots keep each project's stage f
 (`hermit_project` with `stage`), and one closed in its source is suggested for archiving. A project's page has
 an area and stage menu.
 
+**Bots set up your workspace:** a bot can design a whole area (what a project there is, its stages, which ones mean it's
+over, what's worth raising, its apps and connectors, its symbol and color) or a project (what done looks like, its day,
+its dashboard), and is told to when work has outgrown its setup, without waiting to be asked. The `area-design` and
+`project-design` skills teach it what makes a good one: what leads each page, which dashboard or visual answers which
+question, and what evidence it needs. An area's own bots fill in its projects' blanks at once. A new area, a new project, and a change
+to anything you set or took off wait on Projects for one tap, with every line shown and what it says now. Bots never set which bots
+work in an area, whether they add projects, or whether they prepare work.
+
 **Found in your chats:** choose which bots' chats may be read (the offer on Projects, or **Settings → Features → Find
 projects**), and once a day Sonnet, through Hermes, reads the last 45 days of them and their cards for efforts that
 run across chats, whether or not they have a record anywhere. It's off until you choose, and it only suggests: a new
@@ -305,6 +313,13 @@ one that can't opens its chat at the card.
 project every six hours by day, and when a page is opened if it's been half an hour, attaching what it finds as
 sources with what was said. The project's brief reads them with its cards and mail. Bots preparing work or
 asked about a project are told where the area lives.
+
+**Finished stages and what's worth raising:** in the area editor you can pick the stages that mean a project is over,
+in your own words and any language, and write a few lines on what to bring up, such as "Once a trip is over, only raise
+refunds and receipts." Until you pick, Hermit judges from each project's stage and what the area is about. A finished
+project's next date is hidden and it's offered for archiving, but a follow-up with its own date still comes up on its
+day. You can ask a bot to change those lines (`hermit_project` with `raising`); the editor says which one did, with
+**Undo**. They only guide what's listed, and nothing is sent or changed without your OK.
 
 **Next up:** in areas with a source of truth, Projects opens with what's due: today, what's late, then the next
 seven days, across areas, with the next step from its row. The area's page lists its projects by next date too, and
@@ -649,12 +664,14 @@ The mic in the composer can use one of three engines, picked in Settings under C
 While you dictate, with any engine, a small bar above the composer shows a waveform that follows your voice
 and how long it's been listening. It says when the microphone hears nothing at all, and where the sound went
 if it moves to AirPods. The words flow into the box a letter at a time, dimmed until dictation is done
-with them. Whisper writes out the sentence you're in the middle of about once a second (Words as you speak, in
-the Dictation settings). With the Mac or Whisper, the finished words land a moment after each pause, and at a longer pause
-the last few sentences are read over together, so a sentence is written out as a whole rather than in parts.
-Send is there while you dictate: it finishes the words first, then sends. It never waits on the tidy: the
-message shows straight away, as said, and goes to the bot tidied a moment later (the bubble changes to match),
-or as said if the Mac takes more than six seconds. A late tidy never changes a message already sent.
+with them. The Mac and Whisper write out the sentence you're in the middle of about once a second (Words as you
+speak, in the Dictation settings; the Mac waits for a pause in Low Data Mode). The finished words land a moment
+after each pause.
+Nothing is read over until you stop or send, so a pause never holds up what you say next.
+Send is there while you dictate: it finishes the words first, then sends. It never waits on the reading over or the tidy: with
+the Mac or Whisper, the message shows straight away, as said, and goes to the bot tidied a moment later (the bubble changes to match),
+or as said if the Mac takes more than eight seconds. A late tidy never changes a message already sent.
+The mic stays beside Send once the box has words, so you can type part of a message and say the rest.
 Touch and hold the mic to talk instead: let go and the words are finished and sent, tidied the same way. Slide your
 finger away before letting go to keep them in the box instead.
 
@@ -669,11 +686,13 @@ already written stays; it never switches engines on its own. Dictation is off du
 
 ### Everything else
 
-**Report a Problem** (Settings) sends what happened by email, with a diagnostics file the sender can read
-first: app, system and device versions, the bridge and Hermes versions, how the server is reached (never its
-address), recent failed requests by status and shape with bot names and ids taken out, and Apple's crash and
-hang reports from the last week. No keys, addresses or chat content. Crash reports are only ever kept on the
-device until someone chooses to send them.
+**Send Feedback** (Settings) sends a problem, an idea or a question to the people who make Hermit, with a
+screenshot and a reply address if you like. It goes from inside the app through Hermit's relay into a private
+list, or by email if that doesn't work. A problem can carry a diagnostics file you can read first: app, system
+and device versions, the bridge and Hermes versions, how the server is reached (never its address), recent
+failed requests by status and shape with bot names and ids taken out, and Apple's crash and hang reports from
+the last week. No keys, server addresses or chat content. After Hermit closes unexpectedly it offers, once, to
+send the crash report. Nothing leaves the device until someone taps Send.
 
 - **Routines:** view, run, pause and resume Hermes scheduled jobs. **Archive when done** in a routine's
   editor archives each run's session once it finishes, along with any sessions it opened in other bots
@@ -1269,6 +1288,8 @@ copy inside the installed plugin, not this working tree, so a change here is liv
 | `GET /calendar/accounts` | Any key | Google accounts `gog` can make events with |
 | `POST /calendar/invite` | Any key | Create an event with guests once, and have Google email them. `dry_run: true` checks without sending |
 | `GET /recap?profile=&session=` | That profile's key | Where a chat was left, written once for each state of the chat |
+| `GET /next-message?profile=&session=` | That profile's key | What the owner might send next, written once for each reply by the chat's own model, or `null` |
+| `GET /next-message/settings`, `POST` | Any key | The model that writes suggestions for every bot, or `null` for each bot's own, and the models to choose from |
 | `GET /overview` | Any key | The inbox's summary and what it reads. Asking also has a new one written when one is due |
 | `POST /overview/settings`, `/overview/refresh` | Any key | Switch it, choose its chats, or ask for a new one now |
 | `GET /speech` | Any key | Which voices the Mac can speak with |
@@ -1315,7 +1336,7 @@ HermitLive/             Live Activity and inbox widget extension
 Shared/                 Code used by the app and extensions
 Config/                 Extension plists and entitlements
 bridge/                 Mac bridge, face renderer, launchd service, installer
-plugin/hermes-cards/    Hermes plugin, its skills (mini-apps, card-designs) and tests
+plugin/hermes-cards/    Hermes plugin, its skills (mini-apps, card-designs, area-design, project-design) and tests
 HermitTests/            Unit tests for the app
 scripts/linux-box.sh    A Linux machine in Docker, to try the bridge and setup as a server would run them
 scripts/fake-oidc-proxy.py  A test OIDC provider and sign-in proxy in front of the server
@@ -1344,27 +1365,4 @@ literal colors. Text sizes go through `scaled(_:)`, so they follow the app's Tex
   stopped from doing so.
 - **Sending invitations:** `/calendar/invite` is the same: any paired key can create an event and have
   Google email its guests.
-- **Device keys:** a device can hold a key of its own in place of the profile keys, which are the same on
-  every device ever paired. The bridge keeps only its hash, passes that device's requests on to Hermes with
-  the real key, and can take one device's key away without touching the rest. Once every device has one,
-  profile keys can be refused at the bridge altogether.
-- **A device key isn't enough for the computer.** The terminal, the screen, the bot browser, saved logins, their
-  switches, and turning on what Hermit watches take a device that's been allowed, since a pairing code or a
-  bot's key is all it takes to get a device key. The first is allowed on the Mac, by someone typing there.
-- **Wrong keys:** twenty from one address in five minutes shut that address out for ten, right key or not.
-  The address is the one the proxy in front of the bridge reports.
-- **Pairing codes:** the short code holds no keys. It's stored hashed, works once, expires in 10 minutes
-  and burns after five wrong guesses. The long code from `scripts/pairing-code.py` holds every key.
-- **Tidings:** it reads only the chats and sources switched on, and the bridge gathers them, so the bot
-  can't reach anything else. Its profile has no connectors, plugins, skills or memory. What it reads is sent
-  to the model provider you chose for it, and web search, when on, can include details from that material.
-  Ratings and saved run material stay on the Mac, for as long as "Keep run data" says.
-- **Inbox summary:** it reads only the chats switched on for it, from the last day and a half, and that
-  text goes to the model chosen for Tidings. Switching it off deletes what it wrote.
-- **Where we left off:** the summary is written by the Tidings bot, which has no tools, connectors or
-  memory, from the one chat you opened, and that chat's recent text goes to the model chosen for Tidings.
-  The Mac refuses to write one while the setting is off. Hermes's own voice may be a local model or a
-  service, depending on how it's set up, and the OpenAI voice sends the summary to OpenAI.
-- **Links:** only web, mail, phone, text and VNC links in bot text open. Every other scheme is dropped.
-- **Bot files:** the Mac hands over documents and images only, from the bot's own folder.
-- **Mac updates:** downloads come only from thi
+- **Device keys:** a device can hold a key of its own in place of the profile key

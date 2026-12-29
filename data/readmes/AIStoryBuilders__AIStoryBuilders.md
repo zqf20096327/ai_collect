@@ -22,11 +22,16 @@ Writing Voice. The video is made from the user-guide screenshots with [tools/Qui
 
 [AIStoryBuilders Worlds](https://worlds.aistorybuilders.com) turns a story made in this app into a world that readers can
 step into: they read the book, talk to its characters and write what happens next.
-Publishing is by invitation for now. [Watch the 30-second video](https://worlds.aistorybuilders.com/tour).
+Anyone can publish, for a one-time fee per story.
+
+Watch on YouTube:
+
+* [Worlds in 30 seconds](https://youtu.be/I2jrea2vmYU)
+* [Complete guide for readers and authors](https://youtu.be/AiwGhEWAWDE) (9 minutes, with chapters)
 
 ## A Project of [AIStoryBuilders](https://github.com/AIStoryBuilders)
 
-* [AIStoryBuilders](https://github.com/AIStoryBuilders/AIStoryBuilders): V1, the original Windows app. V2's
+* [AIStoryBuilders](https://github.com/AIStoryBuilders/AIStoryBuilders/tree/v1-final): V1, the original Windows app. V2's
   Windows app reads and writes its story files unchanged.
 * [AIStoryBuildersOnline](https://github.com/AIStoryBuilders/AIStoryBuildersOnline): the V1 browser version. V2's
   browser app has replaced it at [online.aistorybuilders.com](https://online.aistorybuilders.com/)
@@ -34,13 +39,14 @@ Publishing is by invitation for now. [Watch the 30-second video](https://worlds.
 
 ## New in version 5.0
 
-- **Images beside your text**, each with a guiding prompt you can edit, as storyboard sketches, cartoons or realistic pictures
+- **Images beside your text**, each with a guiding prompt you can edit, as storyboard sketches, cartoons or realistic pictures, made by Google AI or OpenAI
 - **Reference sheets** that keep characters, places and times looking the same
 - **Audiobooks** with a narrator and a voice for each character
 - **Videos** of selected sections, a chapter or the whole story, from narrated stills or AI motion clips
 - **`.stybldmedia` files** that carry a story with its media. Earlier versions can't open them; `.stybld` files haven't changed.
 
-All of it is optional and uses your own Google AI, OpenAI or ElevenLabs key. Without a key, none of it appears.
+All of it is optional and uses your own key. Google AI makes pictures, voices and motion clips, OpenAI makes pictures, and
+ElevenLabs makes voices. Without a key, none of it appears.
 See [Add images, audio and video](Docs/User-Guide.md#13-add-images-audio-and-video) in the user guide.
 
 ## About V2
@@ -209,7 +215,8 @@ Serve `publish/wwwroot` from any static file server. The server must:
 - for a sub-path, set `<base href="/your-path/">` in `index.html`.
 
 On IIS or Windows Azure App Service, deploy the `web.config` and `wwwroot` from the publish folder together. The
-`web.config` does all of the above, and has the MIME types IIS lacks for `.onnx` and `.mjs`.
+`web.config` does all of the above, and has the MIME types IIS lacks for `.onnx` and `.mjs`. It also sends the security headers, whose
+Content-Security-Policy matches only the `index.html` from the same publish.
 
 No file is loaded from a CDN: the ONNX runtime, the model and the fonts are in the publish output.
 

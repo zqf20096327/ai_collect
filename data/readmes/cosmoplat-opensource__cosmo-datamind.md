@@ -17,6 +17,8 @@
 
 ![问“2025 年各产品线的销售额和毛利率”，系统先追问用哪种毛利率、统计哪些订单，确认后给出各产品线的结果和执行的 SQL](docs/img/clarify-demo.gif)
 
+**先试一下，不需要模型密钥**：[在浏览器里打开示例工作台](https://codespaces.new/cosmoplat-opensource/cosmo-datamind?quickstart=1)（需要 GitHub 账号） · [用 Docker 一条命令启动](#docker) · [在 Claude Code、Cursor 里试用](#在智能体里用mcp)
+
 COSMO DataMind 是面向工业数据的开源本体建模与问数工作台。先把订单、产品、产线等业务对象映射到源表和字段，登记对象之间的关系和每个指标的算法；之后业务人员用中文提问，答案里同时给出查询结果、实际执行的 SQL 和用到的数据表，数字可以复算。
 
 提供网页工作台、Docker 镜像，以及供 Claude Code、Cursor、VS Code 等智能体调用的 MCP 服务。仓库自带 108 张表的合成制造数据库，不配置模型密钥也能试用。
@@ -84,6 +86,12 @@ COSMO DataMind 是面向工业数据的开源本体建模与问数工作台。�
 六表示例的建表脚本和数据在 [examples/sample_db.sql](examples/sample_db.sql)，构建和问数的完整步骤见[快速入门](QUICKSTART.md)。
 
 ## 用起来
+
+### 在浏览器里试用
+
+[![在 GitHub Codespaces 中打开](https://github.com/codespaces/badge.svg)](https://codespaces.new/cosmoplat-opensource/cosmo-datamind?quickstart=1)
+
+不用在本机安装，登录 GitHub 后点上面的按钮创建环境。首次创建要安装依赖，完成后会打开示例工作台；浏览器拦下弹窗时，在“端口”标签页点 8092 的地址。用的是你自己的 Codespaces 免费额度，试完请在 [github.com/codespaces](https://github.com/codespaces) 删除。
 
 ### Docker
 
@@ -184,7 +192,8 @@ Claude Desktop、Codex 等其他客户端的配置见[在各个 MCP 客户端里
 
 ## 参与和支持
 
-- 常见问题见 [FAQ](docs/guides/faq.md)；问题和建议提 [GitHub issue](https://github.com/cosmoplat-opensource/cosmo-datamind/issues)；想上手贡献，可以从标了 [good first issue](https://github.com/cosmoplat-opensource/cosmo-datamind/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22) 的开始，流程见[参与贡献](CONTRIBUTING.md)
+- 接自己的数据库遇到问题，或者已经跑通想说说体验，[填这张表单](https://github.com/cosmoplat-opensource/cosmo-datamind/issues/new?template=own_database.yml)，不确定是不是 bug 也可以提
+- 常见问题见 [FAQ](docs/guides/faq.md)；其他问题和建议提 [GitHub issue](https://github.com/cosmoplat-opensource/cosmo-datamind/issues)；想上手贡献，可以从标了 [good first issue](https://github.com/cosmoplat-opensource/cosmo-datamind/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22) 的开始，流程见[参与贡献](CONTRIBUTING.md)
 - 后端用 Python 和 Flask，前端是原生 JavaScript。提交前运行 `python scripts/check.py --suite unit`，包括静态检查、单元测试、前端行为测试和 HTTP 回归；Python 生产代码的语句与分支综合覆盖率须达到 99%。桌面和窄屏浏览器验收耗时较长，CI 中改为在 Actions 页手动触发。[开发与测试](docs/guide/README.md#开发与测试) · [系统架构](ARCHITECTURE.md) · [开发约定](specs/decisions/DR-066-ai-era-development-paradigms.md)
 - 觉得有用，欢迎点个 Star
 

@@ -6,7 +6,7 @@
 
 Flywheel is an open-source coding agent for your terminal, browser, phone, and VS Code. Give it a job, and it can put a whole team of agents on it. They try ideas on your real code at the same time, check each other's work, and build on what held up. It runs on the Claude, ChatGPT, Copilot, and other subscriptions you already pay for.
 
-The clip above is a real run, sped up. Seven agents each review one changed file, 18 more try to disprove what the first seven found, and a last one writes the report.
+The clip above is a real run, sped up. Seven agents each review one changed file, 19 more try to disprove what the first seven found, and a last one writes the report.
 
 In our [October 2026 comparison](bench/findings/workflow-audit-results.md#2026-10-23-parity-run) with Claude Code running Ultracode, Flywheel's estimated API cost was **30% lower**, and it won 22 blinded comparisons, lost 11, and tied 11. Flywheel's standalone subagents were off for that test. While tuning Flywheel, we repeatedly saw estimated costs 20 to 30% below Claude Code's.
 
@@ -77,9 +77,9 @@ Set up a cloud server or the desktop at home, and open its projects from your co
 
 1. Run `flywheel remote machines setup` on your computer.
 2. Paste the SSH command you use to connect, such as `ssh ubuntu@203.0.113.7`.
-3. Press Enter to clone your project with its sessions and settings, or type `f` to start fresh.
+3. Press Enter to clone your project with its sessions and your account settings, or type `f` to start fresh.
 
-Setup shows what it will send before it sends anything, and your sign-in tokens never leave your computer. The [user guide](docs/guide.md#another-machine) covers what is copied, setup without SSH, and scripts.
+Setup shows what it will send before it sends anything. Your sign-in tokens never leave your computer. The project's own settings file also stays there, because it can hold keys. The [user guide](docs/guide.md#another-machine) covers what is copied, setup without SSH, and scripts.
 
 ## Safety
 

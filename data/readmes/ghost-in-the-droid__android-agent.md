@@ -15,7 +15,7 @@
   <a href="https://ghostinthedroid.com/getting-started/installation/">Docs</a> &middot;
   <a href="https://ghostinthedroid.com/skills/">Skill Hub</a> &middot;
   <a href="https://github.com/ghost-in-the-droid/android-agent/releases/latest">Releases</a> &middot;
-  <a href="https://discord.gg/gmvDX4Juk">Discord</a>
+  <a href="https://discord.gg/xMHrC8pBxw">Discord</a>
 </p>
 
 <p align="center">
@@ -25,6 +25,7 @@
   <img src="https://img.shields.io/badge/platforms-Android%20%2B%20iOS-a78bfa" alt="Android + iOS" />
   <img src="https://img.shields.io/badge/inference-cloud%20or%20on--device-22c55e" alt="cloud or on-device" />
   <a href="https://mcptoplist.com/server/io.github.ghost-in-the-droid%2Fandroid-agent"><img src="https://mcptoplist.com/badge/io.github.ghost-in-the-droid%2Fandroid-agent.svg" alt="MCP Toplist: Top 1% of 95K" /></a>
+  <a href="https://glama.ai/mcp/servers/ghost-in-the-droid/android-agent"><img src="https://glama.ai/mcp/servers/ghost-in-the-droid/android-agent/badges/score.svg" alt="Glama score" /></a>
 </p>
 
 ---
@@ -479,7 +480,7 @@ alembic downgrade -1                                              # rollback one
 
 ## Contributing
 
-The ghost gets stronger with every skill. See [CONTRIBUTING.md](CONTRIBUTING.md) for adding app skills (highest impact), writing actions and workflows, backend architecture, and the PR process. Join the community on the [Skill Hub](https://ghostinthedroid.com/skills/) and on [Discord](https://discord.gg/gmvDX4Juk), where you can share the skills and things you build with Ghost and get help.
+The ghost gets stronger with every skill. See [CONTRIBUTING.md](CONTRIBUTING.md) for adding app skills (highest impact), writing actions and workflows, backend architecture, and the PR process. Join the community on the [Skill Hub](https://ghostinthedroid.com/skills/) and on [Discord](https://discord.gg/xMHrC8pBxw), where you can share the skills and things you build with Ghost and get help.
 
 ---
 

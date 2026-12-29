@@ -1,21 +1,21 @@
 # AI Daily News Digest
 
-**Edition:** December 27, 2026 · 02:29 PM IST &nbsp;|&nbsp; **Stories:** 45 &nbsp;|&nbsp; **Sources:** 12 &nbsp;|&nbsp; **Model:** Groq `llama-3.3-70b-versatile`
+**Edition:** December 29, 2026 · 03:14 PM IST &nbsp;|&nbsp; **Stories:** 44 &nbsp;|&nbsp; **Sources:** 11 &nbsp;|&nbsp; **Model:** Groq `llama-3.3-70b-versatile`
 
 > [!NOTE]
 > **Executive Brief**
-> - **NDTV:** After Fans Mob Virat Kohli's Car, DK Shivakumar Says Inform For Privacy Next Time
-> - **India.com:** Bangladesh tightens border security amid tensions over Sheikh Hasina’s planned return
+> - **NDTV:** Grave Of Man Killed In Bengal Encounter Under CCTV Watch Over Exhumation Fear
+> - **India.com:** US-Cuba tensions: Indian Embassy issues advisory, advises citizens in Cuba to exercise caution following US strikes
 > - **OneIndia:** PM Modi distributes 71,000 appointment letters to new recruits
 
 ## Coverage Breakdown
 
 ```mermaid
 pie showData
-    title Stories by Topic (27 Dec 2026)
-    "Business" : 14
+    title Stories by Topic (29 Dec 2026)
+    "Business" : 12
     "General" : 28
-    "Sports" : 3
+    "Sports" : 4
 ```
 
 ## Lead Stories
@@ -24,19 +24,19 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · NDTV</sub><br />
-      <strong><a href="https://www.ndtv.com/karnataka-news/after-fans-mob-virat-kohlis-car-in-karnatakas-kabini-chief-minister-dk-shivakumar-says-inform-for-privacy-next-time-12517489#publisher=newsstand">After Fans Mob Virat Kohli&#x27;s Car, DK Shivakumar Says Inform For Privacy Next Time</a></strong>
-      <p>Virat Kohli had gone to Kabini with his wife Anushka Sharma and children. During the trip, his children were excited to see tigers in the wild, and Kohli said it was a memory the family will always treasure.</p>
+      <strong><a href="https://www.ndtv.com/india-news/grave-of-truck-driver-rubel-sheikh-killed-in-west-bengal-encounter-under-cctv-watch-over-exhumation-fear-12525631#publisher=newsstand">Grave Of Man Killed In Bengal Encounter Under CCTV Watch Over Exhumation Fear</a></strong>
+      <p>The family of Rubel Sheikh has alleged that he was tortured while in police custody and that the administration exerted pressure on them to bury his body.</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.india.com/news/world/bangladesh-tightens-border-security-amid-tensions-over-sheikh-hasinas-planned-return-8557129/"><img src="https://static.india.com/wp-content/uploads/2026/08/Sheikh-Hasina-2.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.india.com/news/world/united-states-cuba-indian-embassy-drone-airstrike-venezuelan-president-nicolas-maduro-white-house-external-affairs-minister-jaishankar-8557768/"><img src="https://static.india.com/wp-content/uploads/2026/12/Embassy-Advisory-Over-Havana-Skyline.png" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · India.com</sub><br />
-      <strong><a href="https://www.india.com/news/world/bangladesh-tightens-border-security-amid-tensions-over-sheikh-hasinas-planned-return-8557129/">Bangladesh tightens border security amid tensions over Sheikh Hasina’s planned return</a></strong>
-      <p>New Delhi: Bangladesh has stepped up security along its border with India as tensions mounted over ousted prime minister Sheikh Hasina’s planned return to the country on December 28. Hasina, who fled to India after being ousted in August 2024, has repeatedly revised her proposed...</p>
+      <strong><a href="https://www.india.com/news/world/united-states-cuba-indian-embassy-drone-airstrike-venezuelan-president-nicolas-maduro-white-house-external-affairs-minister-jaishankar-8557768/">US-Cuba tensions: Indian Embassy issues advisory, advises citizens in Cuba to exercise caution following US strikes</a></strong>
+      <p>New Delhi: India has asked its citizens in Cuba to exercise “utmost caution” and restrict movement following US strikes on the Caribbean nation. “In view of the evolving security situation in Cuba following air strikes of 28th December 2026, all Indian nationals are advised to...</p>
     </td>
   </tr>
 </table>
@@ -56,7 +56,7 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · Hindustan Times</sub><br />
-      <strong><a href="https://www.hindustantimes.com/india-news/karnataka-minister-warns-of-legal-action-for-singing-vande-mataram-beyond-2-stanzas-amid-row-101798355539171.html">Karnataka minister warns of legal action for singing Vande Mataram beyond 2 stanzas amid row</a></strong>
+      <strong><a href="https://www.hindustantimes.com/india-news/have-you-reached-heaven-mallikarjun-kharge-hits-back-at-amit-shah-over-ambedkar-remarks-bjp-congress-rajya-sabha-101798533795120.html">‘Have you reached heaven?’ Mallikarjun Kharge hits back at Amit Shah over Ambedkar remarks</a></strong>
       <p>Follow the latest breaking news, major developments and agenda-setting stories from India and around the world with the newsdesk at Hindustan Times. Operating round the clock, the desk brings together experienced editors, reporters and correspondents to deliver fast, accurate and contextual reporting across subjects that...</p>
     </td>
   </tr>
@@ -65,7 +65,7 @@ pie showData
 ## Browse by Category
 
 <details>
-  <summary><strong>Business</strong> (14 stories)</summary>
+  <summary><strong>Business</strong> (12 stories)</summary>
 
 <table>
   <tr>
@@ -80,10 +80,10 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/news/elections/assembly-elections/uttar-pradesh/former-sp-mp-radhe-mohan-singh-joins-bjp-ahead-of-2027-up-polls-party-reshuffles-mlc-lineup/articleshow/137077943.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-50524,resizemode-75,msid-137077943/news/elections/assembly-elections/uttar-pradesh/former-sp-mp-radhe-mohan-singh-joins-bjp-ahead-of-2027-up-polls-party-reshuffles-mlc-lineup.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/news/india/india-economic-resilience-2026-iran-war-strait-of-hormuz-russian-oil-energy-security-forex-reserves-us-tariffs/articleshow/137128737.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-457972,resizemode-75,msid-137128737/news/india/india-economic-resilience-2026-iran-war-strait-of-hormuz-russian-oil-energy-security-forex-reserves-us-tariffs.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>BUSINESS · The Economic Times</sub><br />
-      <strong><a href="https://economictimes.indiatimes.com/news/elections/assembly-elections/uttar-pradesh/former-sp-mp-radhe-mohan-singh-joins-bjp-ahead-of-2027-up-polls-party-reshuffles-mlc-lineup/articleshow/137077943.cms">Former SP MP Radhe Mohan Singh joins BJP</a></strong>
+      <strong><a href="https://economictimes.indiatimes.com/news/india/india-economic-resilience-2026-iran-war-strait-of-hormuz-russian-oil-energy-security-forex-reserves-us-tariffs/articleshow/137128737.cms">What if? &#x27;26 could have been an economic disaster</a></strong>
       <p>Listen to this article in summarized format (You can now subscribe to our Economic Times WhatsApp channel ) (Catch all the Business News , Breaking News and Latest News Updates on The Economic Times .) Subscribe to The Economic Times Prime and read the ET...</p>
     </td>
   </tr>
@@ -91,22 +91,11 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.livemint.com/news/india/urban-company-told-to-refund-26-000-with-12-interest-after-customer-complains-of-shoddy-job-heres-what-happened-11798358016029.html"><img src="https://www.livemint.com/lm-img/img/2026/12/27/1600x900/logo/uc_1798359657696_qjUa_1798359685872_VHP4_9d02ae69-2dd9-4190-9566-11957acbd8a2_b8cE.png" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.livemint.com/news/india/howrah-rajdhani-express-introduces-blanket-covers-in-second-ac-coaches-from-dec-28-amid-a-series-of-railway-measures-11798533366601.html"><img src="https://www.livemint.com/lm-img/img/2026/12/29/1600x900/logo/Howrah_Express_Blanket_Covers_1798533749275_M1V8_1798533749407_4twd_a72a3dda-c2d9-4482-b71f-23b25eb42364_JnpN.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>BUSINESS · Livemint</sub><br />
-      <strong><a href="https://www.livemint.com/news/india/urban-company-told-to-refund-26-000-with-12-interest-after-customer-complains-of-shoddy-job-heres-what-happened-11798358016029.html">Urban Company told to refund  ₹26,000 with 12% interest after customer complains of shoddy job | Here&#x27;s what happened</a></strong>
-      <p>Urban Company and a painting professional have been directed by the District Consumer Disputes Redressal Commission-III, Hyderabad , to jointly and severally refund ₹ 26,000 to a customer, along with 12% annual interest, for alleged deficiency in service. The commission also ordered them to pay...</p>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td width="190" valign="top"><a href="https://www.business-standard.com/companies/news/realme-super-agents-flag-uncertainty-over-17k-jobs-investments-aimra-126122700213_1.html"><img src="https://bsmedia.business-standard.com/_media/bs/img/article/2024-09/26/full/1727342644-1372.jpg" width="180" alt="" /></a></td>
-    <td valign="top">
-      <sub>BUSINESS · Business Standard</sub><br />
-      <strong><a href="https://www.business-standard.com/companies/news/realme-super-agents-flag-uncertainty-over-17k-jobs-investments-aimra-126122700213_1.html">Realme super agents flag uncertainty over 17K jobs, investments: AIMRA</a></strong>
-      <p>AIMRA and the agents are not convinced by Realme&#x27;s replies and believe the company continues to mislead agents, the association, the government and the media, Lakhyani said (Photo: Shutterstock) Indian super agents of Chinese smartphone maker Realme have alleged that the company has flip-flopped on...</p>
+      <strong><a href="https://www.livemint.com/news/india/howrah-rajdhani-express-introduces-blanket-covers-in-second-ac-coaches-from-dec-28-amid-a-series-of-railway-measures-11798533366601.html">Howrah Rajdhani Express introduces blanket covers in Second AC coaches from 28 Dec as part of wider railway measures</a></strong>
+      <p>The Howrah Rajdhani Express, which connects Howrah Junction in Kolkata, West Bengal, with New Delhi, introduced blanket covers in its Second AC (2AC) coaches from 28 December. The announcement was made by the Divisional Railway Manager (DRM), Howrah, through a social media post, which read:...</p>
     </td>
   </tr>
 </table>
@@ -124,33 +113,22 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/news/international/business/renault-issues-emergency-recall-of-2200-alpine-cars-over-engine-fire-risk/articleshow/137074383.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-33376,resizemode-75,msid-137074383/news/international/business/renault-issues-emergency-recall-of-2200-alpine-cars-over-engine-fire-risk.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major-shake-up/articleshow/137134158.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-993740,resizemode-75,msid-137134158/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major-shake-up.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>BUSINESS · The Economic Times</sub><br />
-      <strong><a href="https://economictimes.indiatimes.com/news/international/business/renault-issues-emergency-recall-of-2200-alpine-cars-over-engine-fire-risk/articleshow/137074383.cms">Renault issues emergency recall of 2,200 Alpine cars</a></strong>
-      <p>Listen to this article in summarized format (You can now subscribe to our Economic Times WhatsApp channel ) (Catch all the US News , UK News , Canada News , International Breaking News Events, and Latest News Updates on The Economic Times.) Download The Economic...</p>
+      <strong><a href="https://economictimes.indiatimes.com/news/new-updates/harsh-goenka-says-factories-battery-storage-drug-discovery-agriculture-will-see-ai-revolution-identifies-8-industries-headed-for-major-shake-up/articleshow/137134158.cms">Harsh Goenka maps AI&#x27;s next big moves</a></strong>
+      <p>Listen to this article in summarized format (You can now subscribe to our Economic Times WhatsApp channel ) (Catch all the Business News , Breaking News and Latest News Updates on The Economic Times .) Subscribe to The Economic Times Prime and read the ET...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.livemint.com/news/trends/himanta-biswa-sarma-s-screen-time-more-than-twice-global-mobile-average-assam-cm-agrees-he-needs-to-cut-it-down-11798354036732.html"><img src="https://www.livemint.com/lm-img/img/2026/12/27/1600x900/logo/Screen_time_1798354986392_zgDb_1798355165798_9tZ6_938fcd27-076e-402f-bf38-c86f187653a5_nUjg.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.livemint.com/news/india/nitin-gadkari-introduces-motor-vehicles-amendment-bill-proposes-several-reforms-here-s-what-changes-for-motorists-11798529739027.html"><img src="https://www.livemint.com/lm-img/img/2026/12/29/1600x900/logo/Nitin_Gadkari_MVA-cars_1798530163532_cxdv_1798530163683_m0pD_1c8acde1-703a-4ff8-9dd3-009a768188fd_wXMU.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>BUSINESS · Livemint</sub><br />
-      <strong><a href="https://www.livemint.com/news/trends/himanta-biswa-sarma-s-screen-time-more-than-twice-global-mobile-average-assam-cm-agrees-he-needs-to-cut-it-down-11798354036732.html">Himanta Biswa Sarma’s screen time more than twice global mobile average: Assam CM agrees he needs to cut it down</a></strong>
-      <p>Assam Chief Minister Himanta Biswa Sarma has admitted that he needs to reduce his screen time. His admission came after industrialist Harsh Goenka had shared a video on X. The video highlighted changing habits in an age dominated by smartphones. Goenka drew a comparison between...</p>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td width="190" valign="top"><a href="https://www.business-standard.com/industry/news/pharma-industry-eyes-high-value-leap-in-2027-amid-global-headwinds-126122700174_1.html"><img src="https://bsmedia.business-standard.com/_media/bs/img/hp/home-page/2026-12/27/9343/full/1787539228-5415.jpg" width="180" alt="" /></a></td>
-    <td valign="top">
-      <sub>BUSINESS · Business Standard</sub><br />
-      <strong><a href="https://www.business-standard.com/industry/news/pharma-industry-eyes-high-value-leap-in-2027-amid-global-headwinds-126122700174_1.html">Pharma industry eyes high-value leap in 2027 amid global headwinds</a></strong>
-      <p>Industry leaders believe India&#x27;s manufacturing scale, expanding research capabilities and China+1 opportunities could help domestic drugmakers capture higher-value global markets, provided regulatory frameworks, quality standards and research investments keep pace | Image: Bloomberg After navigating geopolitical uncertainties, supply-chain disruptions, rising input costs and tighter quality...</p>
+      <strong><a href="https://www.livemint.com/news/india/nitin-gadkari-introduces-motor-vehicles-amendment-bill-proposes-several-reforms-here-s-what-changes-for-motorists-11798529739027.html">Nitin Gadkari introduces Motor Vehicles (Amendment) Bill, proposes several reforms: Here’s what changes for motorists</a></strong>
+      <p>Road Transport and Highways Minister Nitin Gadkari on Monday introduced the Motor Vehicles (Amendment) Bill, 2026, in the Lok Sabha, proposing wide-ranging changes to transport permits, driving licence regulations, road safety enforcement and compensation for road accident victims. The Bill seeks to amend the Motor...</p>
     </td>
   </tr>
 </table>
@@ -168,33 +146,22 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/coinbase-hit-by-christmas-day-hack-flags-86-million-in-crypto-withdrawals/articleshow/137076281.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-175100,resizemode-75,msid-137076281/markets/cryptocurrency/crypto-news/coinbase-hit-by-christmas-day-hack-flags-86-million-in-crypto-withdrawals.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/industry/energy/oil-gas/lpg-price-gap-leaves-oil-firms-with-rs-74000-crore-bill-despite-govt-aid/articleshow/137134241.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-465682,resizemode-75,msid-137134241/industry/energy/oil-gas/lpg-price-gap-leaves-oil-firms-with-rs-74000-crore-bill-despite-govt-aid.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>BUSINESS · The Economic Times</sub><br />
-      <strong><a href="https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/coinbase-hit-by-christmas-day-hack-flags-86-million-in-crypto-withdrawals/articleshow/137076281.cms">$86 million Christmas heist hits a crypto giant</a></strong>
-      <p>Listen to this article in summarized format (You can now subscribe to our Economic Times WhatsApp channel ) (What&#x27;s moving Sensex and Nifty Track latest market news , stock tips , Budget 2025 , Share Market on Budget 2025 and expert advice , on ETMarkets...</p>
+      <strong><a href="https://economictimes.indiatimes.com/industry/energy/oil-gas/lpg-price-gap-leaves-oil-firms-with-rs-74000-crore-bill-despite-govt-aid/articleshow/137134241.cms">LPG price gap leaves oil cos with Rs 74,000 cr bill</a></strong>
+      <p>Listen to this article in summarized format (You can now subscribe to our Economic Times WhatsApp channel ) (Catch all the Business News , Breaking News and Latest News Updates on The Economic Times .) Subscribe to The Economic Times Prime and read the ET...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.livemint.com/news/india/why-cant-whatsapp-users-share-mappls-locations-directly-mapmyindia-seeks-centres-intervention-11798349836662.html"><img src="https://www.livemint.com/lm-img/img/2026/12/27/1600x900/logo/mapmyindia_1798351626741_PHkk_1798351640313_D7SR_618125a5-5b91-4131-92dd-5255cff19772_4LRn.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.livemint.com/news/india/dense-fog-disrupts-flights-trains-in-delhi-imd-warns-of-very-dense-fog-across-northern-plains-11798514334465.html"><img src="https://www.livemint.com/lm-img/img/2026/12/29/1600x900/logo/Delhi_fog_flight_1798514594517_YBoy_1798514598871_QaqF_1fa19525-469d-4d49-8a56-62b0ddc89b4d_P9Tt.png" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>BUSINESS · Livemint</sub><br />
-      <strong><a href="https://www.livemint.com/news/india/why-cant-whatsapp-users-share-mappls-locations-directly-mapmyindia-seeks-centres-intervention-11798349836662.html">Why can&#x27;t WhatsApp users share Mappls locations directly? MapmyIndia seeks Centre&#x27;s intervention</a></strong>
-      <p>MapmyIndia has sought government intervention over WhatsApp’s alleged exclusion of its mapping service, Mappls, from the messaging platform’s location-sharing options. MapmyIndia joint managing director Rohan Verma has alleged that WhatsApp supports Google Maps and Apple Maps but excludes Mappls and Mappls World. Describing the exclusion...</p>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td width="190" valign="top"><a href="https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html"><img src="https://bsmedia.business-standard.com/_media/bs/img/hp/home-page/2026-12/27/9343/full/1788800843-3914.jpg" width="180" alt="" /></a></td>
-    <td valign="top">
-      <sub>BUSINESS · Business Standard</sub><br />
-      <strong><a href="https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html">FPIs pull out ₹1 trillion from Indian equities, inflows may return in 2027</a></strong>
-      <p>Market participants expect the trend to improve further in 2027, although the scale of the recovery will depend on domestic earnings growth, relative valuations, currency stability and the trajectory of global interest rates and geopolitical risks Foreign portfolio investors (FPIs) withdrew more than ₹1 trillion...</p>
+      <strong><a href="https://www.livemint.com/news/india/dense-fog-disrupts-flights-trains-in-delhi-imd-warns-of-very-dense-fog-across-northern-plains-11798514334465.html">Dense fog disrupts flights, trains in Delhi; IMD warns of very dense fog across northern plains</a></strong>
+      <p>Air and rail services were disrupted in Delhi on Tuesday as dense fog engulfed the national capital, reducing visibility across several areas. The India Meteorological Department (IMD) has forecast very dense fog across the northern plains, warning that poor visibility could affect road, rail and...</p>
     </td>
   </tr>
 </table>
@@ -211,11 +178,22 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/news/new-updates/what-people-throw-away-earns-her-crores-pm-modi-shares-how-patna-woman-turned-discarded-electronics-into-a-rs-3-5-crore-business-in-3-years/articleshow/137077622.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-191243,resizemode-75,msid-137077622/news/new-updates/what-people-throw-away-earns-her-crores-pm-modi-shares-how-patna-woman-turned-discarded-electronics-into-a-rs-3-5-crore-business-in-3-years.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://economictimes.indiatimes.com/news/new-updates/maharashtra-man-makes-crorepati-village-out-of-drought-hit-region-how-padma-shri-popatrao-pawar-revived-hiware-bazar-into-a-model-for-rural-india/articleshow/137132767.cms"><img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-2237519,resizemode-75,msid-137132767/news/new-updates/maharashtra-man-makes-crorepati-village-out-of-drought-hit-region-how-padma-shri-popatrao-pawar-revived-hiware-bazar-into-a-model-for-rural-india.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>BUSINESS · The Economic Times</sub><br />
-      <strong><a href="https://economictimes.indiatimes.com/news/new-updates/what-people-throw-away-earns-her-crores-pm-modi-shares-how-patna-woman-turned-discarded-electronics-into-a-rs-3-5-crore-business-in-3-years/articleshow/137077622.cms">Patna woman turns waste into Rs 3.5 cr biz</a></strong>
-      <p>Anand Mahindra&#x27;s 2027 wish for Indians: Discover China, Switzerland, Brazil and Iceland without leaving India Yoga reaches armies in 25 countries: PM Narendra Modi says soldiers in Canada, UK, Australia to Germany are making it part of wellness (You can now subscribe to our Economic...</p>
+      <strong><a href="https://economictimes.indiatimes.com/news/new-updates/maharashtra-man-makes-crorepati-village-out-of-drought-hit-region-how-padma-shri-popatrao-pawar-revived-hiware-bazar-into-a-model-for-rural-india/articleshow/137132767.cms">How Maharashtra man built a crorepati village</a></strong>
+      <p>Listen to this article in summarized format (You can now subscribe to our Economic Times WhatsApp channel ) (Catch all the Business News , Breaking News and Latest News Updates on The Economic Times .) Subscribe to The Economic Times Prime and read the ET...</p>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="190" valign="top"><a href="https://www.livemint.com/news/us-news/trump-claims-direct-threat-to-justify-cuba-strikes-experts-say-destroyed-offensive-drones-are-300-hobbyist-copters-11798510612959.html"><img src="https://www.livemint.com/lm-img/img/2026/12/29/1600x900/logo/cuba_1798510941074_hnPs_1798510956915_TDVN_7eba8ad9-716e-43de-b340-1d6dc9bd62cd_moZw.jpg" width="180" alt="" /></a></td>
+    <td valign="top">
+      <sub>BUSINESS · Livemint</sub><br />
+      <strong><a href="https://www.livemint.com/news/us-news/trump-claims-direct-threat-to-justify-cuba-strikes-experts-say-destroyed-offensive-drones-are-300-hobbyist-copters-11798510612959.html">Trump claims ‘direct threat’ to justify Cuba strikes, experts say destroyed ‘offensive drones’ are $300 hobbyist copters</a></strong>
+      <p>President Donald Trump defended the US attack on Cuba on Monday, claiming that the secret weapons programme that was being developed by Havana was a “direct threat to our homeland.” Air Force F-35A jets struck a naval shipyard and military facility in Havana on Monday...</p>
     </td>
   </tr>
 </table>
@@ -229,19 +207,19 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · NDTV</sub><br />
-      <strong><a href="https://www.ndtv.com/karnataka-news/after-fans-mob-virat-kohlis-car-in-karnatakas-kabini-chief-minister-dk-shivakumar-says-inform-for-privacy-next-time-12517489#publisher=newsstand">After Fans Mob Virat Kohli&#x27;s Car, DK Shivakumar Says Inform For Privacy Next Time</a></strong>
-      <p>Virat Kohli had gone to Kabini with his wife Anushka Sharma and children. During the trip, his children were excited to see tigers in the wild, and Kohli said it was a memory the family will always treasure.</p>
+      <strong><a href="https://www.ndtv.com/india-news/grave-of-truck-driver-rubel-sheikh-killed-in-west-bengal-encounter-under-cctv-watch-over-exhumation-fear-12525631#publisher=newsstand">Grave Of Man Killed In Bengal Encounter Under CCTV Watch Over Exhumation Fear</a></strong>
+      <p>The family of Rubel Sheikh has alleged that he was tortured while in police custody and that the administration exerted pressure on them to bury his body.</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.india.com/news/world/bangladesh-tightens-border-security-amid-tensions-over-sheikh-hasinas-planned-return-8557129/"><img src="https://static.india.com/wp-content/uploads/2026/08/Sheikh-Hasina-2.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.india.com/news/world/united-states-cuba-indian-embassy-drone-airstrike-venezuelan-president-nicolas-maduro-white-house-external-affairs-minister-jaishankar-8557768/"><img src="https://static.india.com/wp-content/uploads/2026/12/Embassy-Advisory-Over-Havana-Skyline.png" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · India.com</sub><br />
-      <strong><a href="https://www.india.com/news/world/bangladesh-tightens-border-security-amid-tensions-over-sheikh-hasinas-planned-return-8557129/">Bangladesh tightens border security amid tensions over Sheikh Hasina’s planned return</a></strong>
-      <p>New Delhi: Bangladesh has stepped up security along its border with India as tensions mounted over ousted prime minister Sheikh Hasina’s planned return to the country on December 28. Hasina, who fled to India after being ousted in August 2024, has repeatedly revised her proposed...</p>
+      <strong><a href="https://www.india.com/news/world/united-states-cuba-indian-embassy-drone-airstrike-venezuelan-president-nicolas-maduro-white-house-external-affairs-minister-jaishankar-8557768/">US-Cuba tensions: Indian Embassy issues advisory, advises citizens in Cuba to exercise caution following US strikes</a></strong>
+      <p>New Delhi: India has asked its citizens in Cuba to exercise “utmost caution” and restrict movement following US strikes on the Caribbean nation. “In view of the evolving security situation in Cuba following air strikes of 28th December 2026, all Indian nationals are advised to...</p>
     </td>
   </tr>
 </table>
@@ -261,7 +239,7 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · Hindustan Times</sub><br />
-      <strong><a href="https://www.hindustantimes.com/india-news/karnataka-minister-warns-of-legal-action-for-singing-vande-mataram-beyond-2-stanzas-amid-row-101798355539171.html">Karnataka minister warns of legal action for singing Vande Mataram beyond 2 stanzas amid row</a></strong>
+      <strong><a href="https://www.hindustantimes.com/india-news/have-you-reached-heaven-mallikarjun-kharge-hits-back-at-amit-shah-over-ambedkar-remarks-bjp-congress-rajya-sabha-101798533795120.html">‘Have you reached heaven?’ Mallikarjun Kharge hits back at Amit Shah over Ambedkar remarks</a></strong>
       <p>Follow the latest breaking news, major developments and agenda-setting stories from India and around the world with the newsdesk at Hindustan Times. Operating round the clock, the desk brings together experienced editors, reporters and correspondents to deliver fast, accurate and contextual reporting across subjects that...</p>
     </td>
   </tr>
@@ -269,21 +247,21 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5fac/live/301151e0-01b0-11f2-83aa-1be806eb3ef7.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dfba/live/dd2b73a0-02e7-11f2-93fb-ad5532332e86.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · BBC News</sub><br />
-      <strong><a href="https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&amp;at_campaign=rss">England faces more water restrictions this summer unless heavy rain falls</a></strong>
-      <p>Bewl Water Reservoir in Kent pictured in November, standing at 37.6% of its normal capacity The Environment Agency (EA) has warned that more restrictions on water use will be likely in England this summer unless there is above-average rainfall in winter and spring. Most of...</p>
+      <strong><a href="https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&amp;at_campaign=rss">Trump said Cuba&#x27;s drones and weapons were a threat - what do analysts believe?</a></strong>
+      <p>Cuban drone pictures shared by Trump &quot;underwhelming&quot;, says one analyst The Trump administration has accused Cuba of running a &quot;sophisticated&quot; and dangerous drone programme, which it said justified a US military strike early on Monday morning. According to President Donald Trump, that programme included aerial...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/west-bengal/west-bengal-government-to-provide-security-to-sheikh-hasina-till-border-says-cm-adhikari/article71861582.ece"><img src="https://th-i.thgim.com/public/incoming/wdapsm/article71861593.ece/alternates/LANDSCAPE_1200/PTI12_27_2026_000155B.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/parliament-winter-session-2026-lok-sabha-rajya-sabha-bjp-congress-debate-live-updates-december-29-2026/article71867365.ece"><img src="https://th-i.thgim.com/public/incoming/s2agb6/article71867366.ece/alternates/LANDSCAPE_1200/20261228755L.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · The Hindu</sub><br />
-      <strong><a href="https://www.thehindu.com/news/national/west-bengal/west-bengal-government-to-provide-security-to-sheikh-hasina-till-border-says-cm-adhikari/article71861582.ece">West Bengal government to provide security to Sheikh Hasina till border, says CM Adhikari</a></strong>
+      <strong><a href="https://www.thehindu.com/news/national/parliament-winter-session-2026-lok-sabha-rajya-sabha-bjp-congress-debate-live-updates-december-29-2026/article71867365.ece">Winter Session of Parliament Day 6 LIVE updates: Calling tribals Dimagi Naxal is an insult, says Kharge</a></strong>
       <p>Subscribed with another email? Logout and Login with that one. Account subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription The View From India Looking at World Affairs from the Indian perspective. First Day First Show News and reviews from the...</p>
     </td>
   </tr>
@@ -291,11 +269,11 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/yearender-2026-top-10-political-winners-and-losers-and-dont-forget-the-cockroaches/articleshow/137078020.cms"><img src="https://static.toiimg.com/photo/msid-137078438,imgsize-148768.cms" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/mea-strongly-condemns-drone-attack-on-merchant-ship-after-indian-seafarers-death/articleshow/137134666.cms"><img src="https://static.toiimg.com/photo/msid-137134704,imgsize-127052.cms" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · Times of India</sub><br />
-      <strong><a href="https://timesofindia.indiatimes.com/india/yearender-2026-top-10-political-winners-and-losers-and-dont-forget-the-cockroaches/articleshow/137078020.cms">Yearender 2026: Top 10 political winners and losers - and don&#x27;t forget the cockroaches</a></strong>
-      <p>In 2026, the BJP won Bengal, Vijay entered Tamil Nadu government, and Congress took power in Kerala. Congress also lost ground in Assam and Bengal, while Rahul Gandhi faced disputes with opposition allies. Mamata Banerjee, MK Stalin and Pinarayi Vijayan lost elections, and their parties...</p>
+      <strong><a href="https://timesofindia.indiatimes.com/india/mea-strongly-condemns-drone-attack-on-merchant-ship-after-indian-seafarers-death/articleshow/137134666.cms">MEA &#x27;strongly condemns&#x27; drone attack on merchant ship after Indian seafarer&#x27;s death</a></strong>
+      <p>MEA &#x27;strongly condemns&#x27; drone attack on merchant ship after Indian seafarer&#x27;s death</p>
     </td>
   </tr>
 </table>
@@ -304,19 +282,19 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · NDTV</sub><br />
-      <strong><a href="https://www.ndtv.com/india-news/coimbatore-techie-murder-case-will-you-kill-me-coimbatore-techie-asked-accused-boyfriend-before-murder-severed-head-12517465#publisher=newsstand">&#x27;Will You Kill Me?&#x27; Coimbatore Techie Asked Accused Boyfriend Before Murder</a></strong>
-      <p>Swathi, who was due to turn 25 on December 25, had met R Sanjay (25) on December 23 for a pre-birthday celebration, along with a friend.</p>
+      <strong><a href="https://www.ndtv.com/world-news/us-cuba-tensions-live-updates-us-president-donald-trump-launches-strike-on-cuba-trump-claims-missile-programme-destroyed-12520615#publisher=newsstand">US-Cuba Tensions Live Updates: Trump Calls Cuba &#x27;A Direct Threat&#x27; In Effort To Justify US Strikes</a></strong>
+      <p>US-Cuba Tensions Live Updates: For weeks, US media reports suggested US President Donald Trump could order an operation to oust the communist Cuban government</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.india.com/news/india/delhi-noida-gurugram-imd-weather-update-india-gate-kartavya-path-rainfall-hailstorm-igi-airport-8557123/"><img src="https://static.india.com/wp-content/uploads/2026/12/Delhi-Pollution.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.india.com/news/india/delhi-murder-domestic-help-kills-72-year-old-woman-with-grinding-stone-in-hari-nagar-victim-anuradha-srivastava-had-brought-her-from-parental-home-8557753/"><img src="https://static.india.com/wp-content/uploads/2026/09/delhi-police-.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · India.com</sub><br />
-      <strong><a href="https://www.india.com/news/india/delhi-noida-gurugram-imd-weather-update-india-gate-kartavya-path-rainfall-hailstorm-igi-airport-8557123/">Dense fog blankets Delhi, Noida and Gurugram; IMD issues rain and hailstorm alert for NCR, temperature set to drop</a></strong>
-      <p>New Delhi: Delhi woke up to a thick blanket of fog on Sunday morning, with visibility dropping significantly. Morning walkers reported that conditions were particularly poor around India Gate and Kartavya Path, where visibility was reduced to just a few metres. Meanwhile, weather conditions across...</p>
+      <strong><a href="https://www.india.com/news/india/delhi-murder-domestic-help-kills-72-year-old-woman-with-grinding-stone-in-hari-nagar-victim-anuradha-srivastava-had-brought-her-from-parental-home-8557753/">Delhi Murder: Domestic help kills 72-year-old woman with grinding stone in Hari Nagar, victim had brought her from  parental home</a></strong>
+      <p>A 72-year-old woman was allegedly killed by her domestic help after an argument at her home in west Delhi’s Hari Nagar, police sources said on Tuesday. The accused has been arrested, and police are investigating what led to the attack. According to police, the elderly...</p>
     </td>
   </tr>
 </table>
@@ -336,29 +314,29 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · Hindustan Times</sub><br />
-      <strong><a href="https://www.hindustantimes.com/india-news/online-abuse-paper-industry-groups-and-activists-flag-concerns-meity-ashwini-vaishnaw-101798359653484.html">Online abuse paper: Industry groups and activists flag concerns</a></strong>
-      <p>I am a technology policy reporter with the National Political Bureau at Hindustan Times, based in New Delhi. I cover digital policy and the intersection of technology and society, focusing mainly on what&#x27;s happening in India. My beat often involves tracking platform regulation, privacy, internet...</p>
+      <strong><a href="https://www.hindustantimes.com/india-news/2-tourists-from-delhi-ncr-killed-as-car-skids-on-black-ice-falls-into-gorge-in-himachal-101798528665448.html">2 tourists from Delhi-NCR killed as car skids on black ice, falls into gorge in Himachal</a></strong>
+      <p>Debashish Karmakar is a principal correspondent with the Hindustan Times, Gurugram bureau. He has a vast journalistic experience of almost 14 years of covering crime, court, power, transport, administration, weather and other beats while working across various organisations. He has been covering Gurugram, Faridabad, Nuh,...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a24/live/58f0f0b0-01cf-11f2-857b-116d6e26972c.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/videos/c6n88rgk1e30o?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2702/live/5ac16270-0365-11f2-83aa-1be806eb3ef7.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · BBC News</sub><br />
-      <strong><a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss">Hezbollah&#x27;s top military commander killed in Israeli air strike</a></strong>
-      <p>Bilal Abu Issa was targeted in an area south of Beirut, the Israeli military says The Israeli military has assassinated Hezbollah&#x27;s top military commander in an air strike to the south of Beirut. The Israel Defense Forces (IDF) said in a social media post that...</p>
+      <strong><a href="https://www.bbc.co.uk/news/videos/c6n88rgk1e30o?at_medium=RSS&amp;at_campaign=rss">Bombs and severed ties: What&#x27;s next after US strikes on Cuba?</a></strong>
+      <p>The US struck a Cuban military base early on Monday morning, and in a Fox News interview, President Donald Trump said US forces dropped 32 bombs during the strikes. Cuba&#x27;s President Miguel DÃ­az-Canel said one person had been injured in the &quot;limited but completely unjustified&quot;...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/uttar-pradesh/mohammed-shami-joins-rld-in-jayant-chaudharys-presence-at-his-native-village-in-ups-amroha/article71861581.ece"><img src="https://th-i.thgim.com/public/incoming/uwt5ac/article71861585.ece/alternates/LANDSCAPE_1200/20261223541L.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/how-will-whistleblowers-be-protected-hooda-asks-in-debate-on-anti-doping-bill/article71868182.ece"><img src="https://th-i.thgim.com/public/incoming/ft08es/article71868207.ece/alternates/LANDSCAPE_1200/20261223323L.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · The Hindu</sub><br />
-      <strong><a href="https://www.thehindu.com/news/national/uttar-pradesh/mohammed-shami-joins-rld-in-jayant-chaudharys-presence-at-his-native-village-in-ups-amroha/article71861581.ece">Mohammed Shami joins RLD in Jayant Chaudhary&#x27;s presence at his native village in U.P.&#x27;s Amroha</a></strong>
+      <strong><a href="https://www.thehindu.com/news/national/how-will-whistleblowers-be-protected-hooda-asks-in-debate-on-anti-doping-bill/article71868182.ece">‘How will whistleblowers be protected?’ Hooda asks in debate on anti-doping bill</a></strong>
       <p>Subscribed with another email? Logout and Login with that one. Account subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription The View From India Looking at World Affairs from the Indian perspective. First Day First Show News and reviews from the...</p>
     </td>
   </tr>
@@ -366,11 +344,11 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/now-opponents-will-be-clean-bowled-by-him-cricketer-mohammed-shami-makes-political-debut-joins-rld-ahead-of-up-polls/articleshow/137078322.cms"><img src="https://static.toiimg.com/photo/msid-137078340,imgsize-87472.cms" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/watch-rahul-gandhi-shares-light-moment-with-bjp-mp-manoj-tiwaris-children-at-parliament/articleshow/137134400.cms"><img src="https://static.toiimg.com/photo/msid-137134558,imgsize-94987.cms" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · Times of India</sub><br />
-      <strong><a href="https://timesofindia.indiatimes.com/india/now-opponents-will-be-clean-bowled-by-him-cricketer-mohammed-shami-makes-political-debut-joins-rld-ahead-of-up-polls/articleshow/137078322.cms">&#x27;Now, opponents will be clean bowled by him&#x27;: Cricketer Mohammed Shami makes political debut, joins RLD ahead of UP polls</a></strong>
-      <p>&#x27;Now, opponents will be clean bowled by him&#x27;: Cricketer Mohammed Shami makes political debut, joins RLD ahead of UP polls</p>
+      <strong><a href="https://timesofindia.indiatimes.com/india/watch-rahul-gandhi-shares-light-moment-with-bjp-mp-manoj-tiwaris-children-at-parliament/articleshow/137134400.cms">Watch: Rahul Gandhi shares light moment with BJP MP Manoj Tiwari’s children at Parliament</a></strong>
+      <p>Watch: Rahul Gandhi shares light moment with BJP MP Manoj Tiwari’s children at Parliament</p>
     </td>
   </tr>
 </table>
@@ -379,19 +357,19 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · NDTV</sub><br />
-      <strong><a href="https://www.ndtv.com/india-news/rlds-jayant-chaudhary-on-mohammed-shami-before-2027-up-polls-he-is-in-our-team-will-tell-if-he-is-in-playing-xi-later-12517382#publisher=newsstand">&#x27;Mohammed Shami&#x27;s In Our Team, Will Tell If He&#x27;s In XI&#x27;: RLD&#x27;s Jayant Chaudhary</a></strong>
-      <p>&quot;He (Mohammed Shami) is part of my team. He has been a part of my team for a long time,&quot; RLD chief Jayant Chaudhary</p>
+      <strong><a href="https://www.ndtv.com/india-news/parliament-winter-session-live-rajya-sabha-tribal-rights-debate-today-after-lok-sabha-rajya-sabha-to-discuss-tribal-rights-bjp-whips-mps-to-attend-12524317#publisher=newsstand">Parliament Winter Session 2026 LIVE: &quot;Adivasi, Not Vanvasi&quot;: Mallikarjun Kharge Targets BJP Over Tribal Identity</a></strong>
+      <p>Parliament Winter Session 2026 LIVE Updates: The Lok Sabha is also scheduled to take up three Bills for consideration and passage on Tuesday: the National Anti-Doping (Amendment) Bill, 2026, the Railways (Amendment) Bill, 2026, and the Tobacco Board (Amendment) Bill, 2026.</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.india.com/news/india/bengaluru-mysuru-expessway-innova-car-bidadi-police-station-siddalingapura-uttarakhand-ketaganahalli-karnataka-police-8557117/"><img src="https://static.india.com/wp-content/uploads/2026/12/Highway-Crash-with-Emergency-Response.png" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.india.com/news/world/bangladesh-summons-indian-envoy-dinesh-trivedi-over-sheikh-hasinas-unsuccessful-attempt-to-return-home-8557689/"><img src="https://static.india.com/wp-content/uploads/2026/12/hasina.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · India.com</sub><br />
-      <strong><a href="https://www.india.com/news/india/bengaluru-mysuru-expessway-innova-car-bidadi-police-station-siddalingapura-uttarakhand-ketaganahalli-karnataka-police-8557117/">Major accident on Bengaluru-Mysuru expressway: Innova car crashes into divider, 9 killed and 2 injured</a></strong>
-      <p>New Delhi: At least nine people were killed and two children were seriously injured after an Innova car rammed into a road divider near Ketaganahalli on the Bengaluru-Mysuru Expressway. The accident took place under the jurisdiction of Bidadi Police Station on Sunday morning. As per...</p>
+      <strong><a href="https://www.india.com/news/world/bangladesh-summons-indian-envoy-dinesh-trivedi-over-sheikh-hasinas-unsuccessful-attempt-to-return-home-8557689/">Bangladesh summons Indian envoy Dinesh Trivedi over Sheikh Hasina’s unsuccessful attempt to return home</a></strong>
+      <p>New Delhi: Bangladesh on Tuesday summoned Indian High Commissioner to Dhaka, Dinesh Trivedi, over ousted prime minister Sheikh Hasina’s unsuccessful attempt to return from India, according to a media report. The Ministry of Foreign Affairs summoned Trivedi over the situation arising from Hasina’s attempt to...</p>
     </td>
   </tr>
 </table>
@@ -411,29 +389,29 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · Hindustan Times</sub><br />
-      <strong><a href="https://www.hindustantimes.com/india-news/chhattisgarh-panel-discusses-tribal-demands-assures-pesa-compliance-in-land-acquisition-101798356796905.html">Chhattisgarh panel discusses tribal demands, assures PESA compliance in land acquisition</a></strong>
-      <p>Ritesh Mishra is the State Correspondent for Chhattisgarh with Hindustan Times. He reports on Maoism, internal security, politics, mining, governance, and major developments shaping the state. Based in Raipur, he has covered Chhattisgarh since 2016, reporting extensively from the Bastar region and other conflict-affected areas....</p>
+      <strong><a href="https://www.hindustantimes.com/india-news/revisit-1959-ruling-that-forcibly-undressing-woman-is-not-attempted-rape-supreme-court-told-101798534668592.html">Revisit 1959 ruling that forcibly undressing woman is not attempted rape: Supreme Court told</a></strong>
+      <p>A non-profit organisation has urged the Supreme Court to reconsider a 1959 high court judgment that classified forcibly undressing a woman as outraging her modesty rather than attempted rape, arguing that legal hair-splitting leaves survivors without protection. In a submission filed on December 17, the...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1306/live/30a84cd0-01d3-11f2-83aa-1be806eb3ef7.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/articles/c64gg5nzdd15o?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9b7c/live/559ae600-02ce-11f2-abcf-c1c05d62fe1b.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · BBC News</sub><br />
-      <strong><a href="https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&amp;at_campaign=rss">Scores injured as pro-Netanyahu protesters clash with Israeli police</a></strong>
-      <p>Watch: Demonstrators clash with police at Tel Aviv protest Dozens of people including police officers have been injured after anti-government protests descended into violent clashes on the streets of Tel Aviv. Israeli police used stun grenades as hundreds of right-wing demonstrators broke through security perimeters...</p>
+      <strong><a href="https://www.bbc.co.uk/news/articles/c64gg5nzdd15o?at_medium=RSS&amp;at_campaign=rss">Small boat arrivals fell in 2026 - what might be behind the drop?</a></strong>
+      <p>The UK government has said it wants to stop all small boat crossings completely The number of migrants coming to the UK in small boats fell by nearly 40% in 2026, to its lowest level in five years. Some 25,636 people arrived in the UK...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/telangana/the-hyderabad-traffic-police-recorded-194-lakh-speeding-violations-in-2026-a-decline-of-462-from-362-lakh-in-2025-signal-jumping-cases-also-fell-by-545-from-157-lakh-to-71557/article71861516.ece"><img src="https://th-i.thgim.com/public/sci-tech/science/qxc2i3/article71861553.ece/alternates/LANDSCAPE_1200/Hyderabad%20police%202.jpeg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/tamil-nadu/remunerative-prices-push-up-turmeric-acreage-in-erode-despite-water-shortage/article71868097.ece"><img src="https://th-i.thgim.com/public/incoming/y1yib0/article71868206.ece/alternates/LANDSCAPE_1200/9870_29_12_2026_12_31_42_1_ER30TURMERIC1.JPG" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · The Hindu</sub><br />
-      <strong><a href="https://www.thehindu.com/news/national/telangana/the-hyderabad-traffic-police-recorded-194-lakh-speeding-violations-in-2026-a-decline-of-462-from-362-lakh-in-2025-signal-jumping-cases-also-fell-by-545-from-157-lakh-to-71557/article71861516.ece">Wrong-side driving violations surge 129% in Hyderabad, traffic police record 87 lakh cases</a></strong>
+      <strong><a href="https://www.thehindu.com/news/national/tamil-nadu/remunerative-prices-push-up-turmeric-acreage-in-erode-despite-water-shortage/article71868097.ece">Remunerative prices push up turmeric acreage in Erode despite water shortage</a></strong>
       <p>Subscribed with another email? Logout and Login with that one. Account subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription The View From India Looking at World Affairs from the Indian perspective. First Day First Show News and reviews from the...</p>
     </td>
   </tr>
@@ -441,11 +419,11 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/buy-one-voter-use-them-in-two-states-rahul-gandhi-alleges-bjps-new-vote-theft-scheme-in-up/articleshow/137077863.cms"><img src="https://static.toiimg.com/photo/msid-137077908,imgsize-26820.cms" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/pmo-rattled-told-editors-not-to-report-rahul-gandhis-fresh-claims-on-pm-modis-secret-meeting-during-us-trip/articleshow/137133571.cms"><img src="https://static.toiimg.com/photo/msid-137134009,imgsize-84046.cms" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · Times of India</sub><br />
-      <strong><a href="https://timesofindia.indiatimes.com/india/buy-one-voter-use-them-in-two-states-rahul-gandhi-alleges-bjps-new-vote-theft-scheme-in-up/articleshow/137077863.cms">&#x27;Buy one voter, use them in two states&#x27;: Rahul Gandhi alleges BJP&#x27;s new &#x27;vote theft&#x27; scheme in UP</a></strong>
-      <p>&#x27;Buy one voter, use them in two states&#x27;: Rahul Gandhi alleges BJP&#x27;s new &#x27;vote theft&#x27; scheme in UP</p>
+      <strong><a href="https://timesofindia.indiatimes.com/india/pmo-rattled-told-editors-not-to-report-rahul-gandhis-fresh-claims-on-pm-modis-secret-meeting-during-us-trip/articleshow/137133571.cms">&#x27;PMO rattled, told editors not to report&#x27;: Rahul Gandhi&#x27;s fresh claims on PM Modi&#x27;s &#x27;secret meeting&#x27; during US trip</a></strong>
+      <p>LoP Rahul Gandhi again claimed PM Modi held a &quot;secret meeting&quot; during his visit to America recently. The Congress MP further alleged the PMO contacted media organisations and instructed them not to report the meeting.</p>
     </td>
   </tr>
 </table>
@@ -454,19 +432,19 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · NDTV</sub><br />
-      <strong><a href="https://www.ndtv.com/india-news/move-forward-with-renewed-energy-pm-modis-new-year-message-to-citizens-during-mann-ki-baat-12517220#publisher=newsstand">&#x27;India Achieved A Great Deal In 2026&#x27;: PM Modi In Year&#x27;s Last &#x27;Mann Ki Baat&#x27;</a></strong>
-      <p>Prime Minister also stressed the importance of maintaining good health and incorporating yoga and exercise into daily routines.</p>
+      <strong><a href="https://www.ndtv.com/india-news/keep-it-to-yourself-mohammed-shami-after-azam-khans-attack-over-estranged-wife-12525645#publisher=newsstand">&#x27;Keep It To Yourself&#x27;: Mohammed Shami After Azam Khan&#x27;s Attack Over Estranged Wife</a></strong>
+      <p>Azam Khan, recently released from jail, had referred to Shami&#x27;s estranged wife, questioning how someone who could not protect the honour of his own home could protect the honour of the community.</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.india.com/news/india/srinagar-snowfall-jammu-kashmir-avalanche-flights-cancelled-train-services-indigo-akasa-air-omar-abdullah-imd-weather-update-himachal-pradesh-ladakh-8557109/"><img src="https://static.india.com/wp-content/uploads/2026/12/Snowfall-main.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.india.com/news/india/new-namo-bharat-corridor-136-km-long-stretch-to-pass-through-these-four-cities-8557688/"><img src="https://static.india.com/wp-content/uploads/2026/12/NaMoBharat-1.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · India.com</sub><br />
-      <strong><a href="https://www.india.com/news/india/srinagar-snowfall-jammu-kashmir-avalanche-flights-cancelled-train-services-indigo-akasa-air-omar-abdullah-imd-weather-update-himachal-pradesh-ladakh-8557109/">Heavy Snowfall in Srinagar: 40 flights and 16 trains cancelled; Omar Abdullah urges travellers to avoid unnecessary journeys</a></strong>
-      <p>New Delhi: Kashmir Valley has been witnessing continuous snowfall, disrupting the transportation services and forcing the cancellation of at least 40 flights at Srinagar International Airport and 16 train services. Flights cancelled due to adverse weather conditions included those operated by Air India, IndiGo and...</p>
+      <strong><a href="https://www.india.com/news/india/new-namo-bharat-corridor-136-km-long-stretch-to-pass-through-these-four-cities-8557688/">New Namo Bharat Corridor: 136-km long stretch to pass through THESE four cities</a></strong>
+      <p>Namo Bharat New Corridor: A new Namo Bharat Corridor is being built to accelerate connectivity between Delhi and three different cities. The approximately 136-kilometer corridor will begin in Delhi and continue along National Highway 44, ending in Karnal. Initially, only 17 stations were planned for...</p>
     </td>
   </tr>
 </table>
@@ -486,29 +464,29 @@ pie showData
   <tr>
     <td valign="top">
       <sub>GENERAL · Hindustan Times</sub><br />
-      <strong><a href="https://www.hindustantimes.com/india-news/farm-sector-clocks-4-5-growth-highest-in-any-decade-since-independence-says-pm-modi-in-mann-ki-baat-101798354001750.html">‘Farm sector posts 4.5% average growth in current decade, highest since Independence’, says PM Modi in Mann Ki Baat</a></strong>
-      <p>Prime Minister Narendra Modi on Sunday highlighted India’s nearly 8% economic growth, record agricultural exports, the farm sector’s highest decadal growth since Independence and gains against Left-Wing Extremism as major milestones of 2026. In his 141st Mann Ki Baat address, Modi also cited poverty reduction,...</p>
+      <strong><a href="https://www.hindustantimes.com/india-news/attacks-must-cease-india-condemns-attack-on-vessel-in-strait-of-hormuz-after-seafarer-killed-101798533333425.html">‘Attacks must cease’: India condemns targeting of vessel in Strait of Hormuz after seafarer killed</a></strong>
+      <p>Follow the latest breaking news, major developments and agenda-setting stories from India and around the world with the newsdesk at Hindustan Times. Operating round the clock, the desk brings together experienced editors, reporters and correspondents to deliver fast, accurate and contextual reporting across subjects that...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6ece/live/4fb2e660-01cb-11f2-857b-116d6e26972c.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&amp;at_campaign=rss"><img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2999/live/2ef568d0-02e8-11f2-b462-6bbda1ac84cb.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · BBC News</sub><br />
-      <strong><a href="https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&amp;at_campaign=rss">Demonstrators clash with police at Tel Aviv protest</a></strong>
-      <p>Police in Israel have used stun grenades and a water cannon against anti-government protesters in Tel Aviv. At least 31 Israeli police officers were injured in the fresh round of clashes, as hundreds of right-wing demonstrators broke through security perimeters onto the city&#x27;s main Ayalon...</p>
+      <strong><a href="https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&amp;at_campaign=rss">Putin admits Russian cruise missile entered Finnish airspace</a></strong>
+      <p>Russia&#x27;s President Vladimir Putin has acknowledged Moscow&#x27;s &quot;responsibility&quot; for a cruise missile that entered Finnish airspace last week. Speaking to Russian state media, Putin said he had told Finland&#x27;s President Alexander Stubb that the incursion had been due to a &quot;technical malfunction&quot;. Finland announced last...</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/one-voter-multiple-elections-congress-slams-bjp-ec-collusion-says-bihar-voters-listed-in-up-as-well/article71861371.ece"><img src="https://th-i.thgim.com/public/incoming/7tw2ou/article71861405.ece/alternates/LANDSCAPE_1200/TH16-Sobhana-InGNMGUKVTC.4.jpg.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.thehindu.com/news/national/indian-seafarer-killed-in-antiagua-and-barbuda-flagged-mv-ocean-freedom-ship-attack/article71867527.ece"><img src="https://www.thehindu.com/theme/images/og-image.png" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · The Hindu</sub><br />
-      <strong><a href="https://www.thehindu.com/news/national/one-voter-multiple-elections-congress-slams-bjp-ec-collusion-says-bihar-voters-listed-in-up-as-well/article71861371.ece">‘One voter, multiple elections’: Congress slams ‘BJP-ECI collusion’, says Bihar voters listed in U.P. as well</a></strong>
+      <strong><a href="https://www.thehindu.com/news/national/indian-seafarer-killed-in-antiagua-and-barbuda-flagged-mv-ocean-freedom-ship-attack/article71867527.ece">Indian seafarer killed in drone strike on Antigua and Barbuda-flagged vessel</a></strong>
       <p>Subscribed with another email? Logout and Login with that one. Account subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription The View From India Looking at World Affairs from the Indian perspective. First Day First Show News and reviews from the...</p>
     </td>
   </tr>
@@ -516,11 +494,11 @@ pie showData
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/economy-has-performed-exceedingly-well-top-quotes-from-pm-modis-last-mann-ki-baat-of-2026/articleshow/137077877.cms"><img src="https://static.toiimg.com/photo/msid-137077913,imgsize-82612.cms" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://timesofindia.indiatimes.com/india/good-thing-shashi-tharoor-breaks-ranks-with-congress-backs-centres-stand-on-cuba-strikes/articleshow/137133789.cms"><img src="https://static.toiimg.com/photo/msid-137133836,imgsize-77896.cms" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>GENERAL · Times of India</sub><br />
-      <strong><a href="https://timesofindia.indiatimes.com/india/economy-has-performed-exceedingly-well-top-quotes-from-pm-modis-last-mann-ki-baat-of-2026/articleshow/137077877.cms">&#x27;Economy has performed exceedingly well&#x27;: Top quotes from PM Modi&#x27;s last &#x27;Mann Ki Baat&#x27; of 2026</a></strong>
-      <p>&#x27;Economy has performed exceedingly well&#x27;: Top quotes from PM Modi&#x27;s last &#x27;Mann Ki Baat&#x27; of 2026</p>
+      <strong><a href="https://timesofindia.indiatimes.com/india/good-thing-shashi-tharoor-breaks-ranks-with-congress-backs-centres-stand-on-cuba-strikes/articleshow/137133789.cms">&#x27;Good thing&#x27;: Shashi Tharoor breaks ranks with Congress, backs Centre&#x27;s stand on Cuba strikes</a></strong>
+      <p>&#x27;Good thing&#x27;: Shashi Tharoor breaks ranks with Congress, backs Centre&#x27;s stand on Cuba strikes</p>
     </td>
   </tr>
 </table>
@@ -528,37 +506,48 @@ pie showData
 </details>
 
 <details>
-  <summary><strong>Sports</strong> (3 stories)</summary>
+  <summary><strong>Sports</strong> (4 stories)</summary>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.cricinfo.com/ci/content/story/1568512.html?ex_cid=OTC-RSS"><img src="http://p.imgci.com/db/PICTURES/CMS/427100/427157.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.cricinfo.com/ci/content/story/1568752.html?ex_cid=OTC-RSS"><img src="http://p.imgci.com/db/PICTURES/CMS/427400/427444.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>SPORTS · ESPNcricinfo</sub><br />
-      <strong><a href="https://www.cricinfo.com/ci/content/story/1568512.html?ex_cid=OTC-RSS">Injured Chameera and Fernando ruled out of final T20I against India</a></strong>
-      <p>&quot;Chameera is experiencing left ankle pain, while Fernando has chronic lower back pain. Both players are currently undergoing rehabilitation,&quot; a Sri Lanka Cricket statement said</p>
+      <strong><a href="https://www.cricinfo.com/ci/content/story/1568752.html?ex_cid=OTC-RSS">South Africa tail wags after rain as England are set 409-run chase</a></strong>
+      <p>Rain delays start by half-an-hour before Jansen and Paterson extend lead</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.cricinfo.com/ci/content/story/1568415.html?ex_cid=OTC-RSS"><img src="http://p.imgci.com/db/PICTURES/CMS/427200/427269.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.cricinfo.com/ci/content/story/1568742.html?ex_cid=OTC-RSS"><img src="http://p.imgci.com/db/PICTURES/CMS/427400/427430.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>SPORTS · ESPNcricinfo</sub><br />
-      <strong><a href="https://www.cricinfo.com/ci/content/story/1568415.html?ex_cid=OTC-RSS">Australia chip away but Conway and Ravindra give New Zealand the edge</a></strong>
-      <p>Scott Boland and Todd Murphy struck on their home ground after Josh Hazlewood broke a solid opening stand</p>
+      <strong><a href="https://www.cricinfo.com/ci/content/story/1568742.html?ex_cid=OTC-RSS">Green frustrated by promising starts that deliver little</a></strong>
+      <p>He says he is aware the time has come for him to shoulder the load of a senior player</p>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="190" valign="top"><a href="https://www.cricinfo.com/ci/content/story/1568431.html?ex_cid=OTC-RSS"><img src="http://p.imgci.com/db/PICTURES/CMS/416500/416542.jpg" width="180" alt="" /></a></td>
+    <td width="190" valign="top"><a href="https://www.cricinfo.com/ci/content/story/1568738.html?ex_cid=OTC-RSS"><img src="http://p.imgci.com/db/PICTURES/CMS/427100/427118.jpg" width="180" alt="" /></a></td>
     <td valign="top">
       <sub>SPORTS · ESPNcricinfo</sub><br />
-      <strong><a href="https://www.cricinfo.com/ci/content/story/1568431.html?ex_cid=OTC-RSS">Vijay Hazare Trophy: Injured Sai Sudharsan to miss last two league games for Tamil Nadu</a></strong>
-      <p>C Andre Siddarth will lead Tamil Nadu in the absence of B Sai Sudharsan, who hurt his back during the last round of Vijay Hazare Trophy games</p>
+      <strong><a href="https://www.cricinfo.com/ci/content/story/1568738.html?ex_cid=OTC-RSS">Smriti Mandhana and Shafali Verma gain in end-of-year ICC rankings update</a></strong>
+      <p>Smriti Mandhana has stretched her lead at the top of the ODI batters&#x27; table, while Shafali Verma has now become the second-ranked batter in women&#x27;s T20Is</p>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="190" valign="top"><a href="https://www.cricinfo.com/ci/content/story/1568698.html?ex_cid=OTC-RSS"><img src="http://p.imgci.com/db/PICTURES/CMS/427400/427429.jpg" width="180" alt="" /></a></td>
+    <td valign="top">
+      <sub>SPORTS · ESPNcricinfo</sub><br />
+      <strong><a href="https://www.cricinfo.com/ci/content/story/1568698.html?ex_cid=OTC-RSS">Smith and Inglis dig deep to keep Australia afloat</a></strong>
+      <p>Australia edged to an 87-run lead at the end of the fourth as New Zealand pushed for a series-clinching victory</p>
     </td>
   </tr>
 </table>
@@ -567,6 +556,6 @@ pie showData
 
 ## Edition Metadata
 
-- **Sources:** **BBC News** (4) · **Business Standard** (3) · **ESPNcricinfo** (3) · **Hindustan Times** (4) · **India.com** (4) · **Livemint** (3) · **Moneycontrol** (4) · **NDTV** (4) · **OneIndia** (4) · **The Economic Times** (4) · **The Hindu** (4) · **Times of India** (4)
-- **Archive:** [`archive/2026-12-27.md`](archive/2026-12-27.md)
+- **Sources:** **BBC News** (4) · **ESPNcricinfo** (4) · **Hindustan Times** (4) · **India.com** (4) · **Livemint** (4) · **Moneycontrol** (4) · **NDTV** (4) · **OneIndia** (4) · **The Economic Times** (4) · **The Hindu** (4) · **Times of India** (4)
+- **Archive:** [`archive/2026-12-29.md`](archive/2026-12-29.md)
 - **Schedule:** Automated daily at **7:30 AM IST** via GitHub Actions.

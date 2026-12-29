@@ -12,26 +12,27 @@
 </p>
 
 <p>
-  <a href="https://lucaf.me/DroneLab/"><img src="docs/assets/badges/studio-en.svg" alt="Live Studio: lucaf.me/DroneLab/" /></a>
-  <a href="https://lucaf.me/DroneLab/download/"><img src="docs/assets/badges/macos-en.svg" alt="macOS App: Apple Silicon & Intel" /></a>
-  <img src="docs/assets/badges/robots-en.svg" alt="Robots: 92 designs" />
+  <a href="https://dronelab-web.lucaf.me/"><img src="docs/assets/badges/studio-en.svg" alt="Live Studio: dronelab-web.lucaf.me" /></a>
+  <a href="https://github.com/lucialuka/DroneLab/releases/download/v1.4.1/DroneLab-macOS-universal.dmg"><img src="docs/assets/badges/macos-en.svg" alt="macOS App: Apple Silicon & Intel" /></a>
+  <img src="docs/assets/badges/robots-en.svg" alt="Robots: 104 designs" />
   <img src="docs/assets/badges/earth-en.svg" alt="Worlds: 3D Real Earth" />
   <img src="docs/assets/badges/lucia-en.svg" alt="AI Co-Pilot: Lucia" />
 </p>
 
 <p>
-  <a href="https://lucaf.me/DroneLab/"><strong>🚀 Launch Web Studio</strong></a> &nbsp;·&nbsp;
-  <a href="https://lucaf.me/DroneLab/download/"><strong>🍎 Download for Mac</strong></a> &nbsp;·&nbsp;
-  <a href="docs/dronelab_demo.mp4"><strong>🎬 Watch Full HD Demo</strong></a>
+  <a href="https://dronelab.lucaf.me/"><strong>🌐 Project Page</strong></a> &nbsp;·&nbsp;
+  <a href="https://dronelab-web.lucaf.me/"><strong>🚀 Launch Web Studio</strong></a> &nbsp;·&nbsp;
+  <a href="https://dronelab.lucaf.me/download/"><strong>🍎 Download for Mac</strong></a> &nbsp;·&nbsp;
+  <a href="docs/assets/dronelab-showcase.gif"><strong>🎬 Watch the Studio Demo</strong></a>
 </p>
 
 <br />
 
-<a href="docs/dronelab_demo.mp4">
+<a href="docs/assets/dronelab-showcase.gif">
   <img src="docs/assets/dronelab-showcase.gif" alt="DroneLab 3D Studio Showcase" width="100%" />
 </a>
 
-<sub><i>Pick a robot, spin the 3D Earth to any real-world location, fly live, and train autonomous policies — click the preview to watch the full HD showcase (<a href="docs/dronelab_demo.mp4"><code>docs/dronelab_demo.mp4</code></a>).</i></sub>
+<sub><i>Pick a robot, spin the 3D Earth to a real-world location, fly live, and train autonomous policies. Click the preview to open the showcase.</i></sub>
 
 </div>
 
@@ -39,15 +40,19 @@
 
 ## 🔥 Why You'll Love DroneLab
 
-- **92 Drone/Robot Classes** — Start with the **Holybro X500 V2** or browse the stock designs in **Device → Warehouse**. The full catalog includes 36 sourced 3D meshes. And if you have your own design or customized from those **92** classes, you can bring your own design or adjust those existing drones/robots right in the app!
-<br>
-- **Real-World 3D Playgrounds** — Fly through 6 handcrafted arenas or use the interactive 3D Earth picker to load real terrain and local atmospheric conditions.
-<br>
-- **Meet Lucia, Your AI Co-Pilot** — Skip tedious menus. Tell Lucia what you want in plain English (or Chinese), and she reshapes your robot, weather, obstacles, or training setup right beside the viewport.
-<br>
-- **Bring Your Own 3D Models** — Drag and drop URDF, SDF, MJCF, STEP, USD, mesh, or PX4 files straight into the studio to see your own creations come alive.
-<br>
-- **Local and SSH Training & Export** — Train autonomous flight policies on your Mac or an SSH host. Tune eight reward profiles, take over mid-flight, and export datasets or ONNX models.
+- ***104 robots and aircraft*** — Start with the **Holybro X500 V2** or browse 57 families in **Device → Warehouse**. The catalog includes 36 sourced 3D meshes. Select parts in the viewport to adjust a design or import your own.
+
+- ***Real-World 3D Playgrounds*** — Fly through 8 handcrafted arenas or load real terrain and local atmospheric conditions. The engine models rotor response throughout each integration step and checks swept contact with thin obstacles.
+
+- ***Marine surveys and training*** — Choose from 6 surface vessels and 9 underwater vehicles. Pick a site and season on the globe to set currents and fish encounters. Inspect Monterey Canyon in **Seafloor** view, then switch to **Orbit** to follow the vehicle. [Marine simulator guide](docs/MARINE.md)
+
+- ***Meet Lucia, Your AI Co-Pilot*** — Skip tedious menus. Tell Lucia what you want in plain English (or Chinese), and she reshapes your robot, weather, obstacles, or training setup right beside the viewport.
+
+- ***Bring Your Own 3D Models*** — Drag and drop URDF, SDF, MJCF, STEP, USD, mesh, or PX4 files straight into the studio to see your own creations come alive.
+
+- ***Local and SSH Training & Export*** — Train autonomous flight policies on your Mac or an SSH host. Tune eight reward profiles, take over mid-flight, and export datasets or ONNX models.
+
+- ***Onboard Waypoint Missions*** — Run a lightweight Python supervisor on a companion computer. It tracks progress, remembers recent failed legs, and offers verified routes around or above obstacles to a local model.
 
 ---
 
@@ -59,7 +64,7 @@
       <img src="docs/assets/studio-device.png" alt="Device Studio and Lucia AI" width="100%" />
       <br />
       <strong>1. Customize Your Machine</strong><br />
-      <sub>Choose from 92 designs, click a part in the 3D Device Stage to customize it, or ask Lucia to edit your airframe.</sub>
+      <sub>Choose from 104 designs, click a part in the 3D Device Stage to customize it, or ask Lucia to edit your airframe.</sub>
     </td>
     <td width="50%">
       <img src="docs/assets/studio-globe.png" alt="3D Interactive Earth Globe" width="100%" />
@@ -84,47 +89,35 @@
   </tr>
 </table>
 
-```mermaid
-flowchart LR
-  Robot["Choose a robot in Warehouse"] --> World["Load an area in World"]
-  World --> Goals["Choose goals and weights in Model"]
-  Goals --> Run["Start Online RL"]
-  Run --> Data["Inspect and export in Dataset"]
-```
-
 
 ---
 
-## 🚀 Get Flying in 60 Seconds
+## 🚀 Get started
 
-Choose whichever way fits you best — no complicated setup required.
+[Open Web Studio](https://dronelab-web.lucaf.me/) in your browser, browse the [Project Page](https://dronelab.lucaf.me/), or install the desktop app for a local simulation engine.
 
-### Option 1: Open in Your Browser *(Fastest)*
+### Install DroneLab for Mac
 
-Head straight to **[lucaf.me/DroneLab/](https://lucaf.me/DroneLab/)** and start flying the default X500 immediately. Nothing to install.
+**v1.4.1 community build** · macOS 12 or later · [Release notes](docs/releases/v1.4.1.md)
 
-### Option 2: Native Mac App *(Recommended for Local Power)*
+**Direct download** &nbsp; [Auto-download latest](https://dronelab.lucaf.me/download/) · [Universal DMG](https://github.com/lucialuka/DroneLab/releases/download/v1.4.1/DroneLab-macOS-universal.dmg) · [Apple silicon](https://github.com/lucialuka/DroneLab/releases/download/v1.4.1/DroneLab-macOS-arm64.dmg) · [Intel](https://github.com/lucialuka/DroneLab/releases/download/v1.4.1/DroneLab-macOS-x64.dmg)
 
-Runs natively on macOS 12+ with its own built-in simulation engine — download, drag to **Applications**, and launch.
+Open the DMG, drag **DroneLab** to **Applications**, then open it from Finder. All three installation methods use the same ad-hoc signed app. Apple has not notarized it, so macOS may block first launch. See the [verification and first-launch guide](docs/DESKTOP.md).
 
-Source version **v1.2.4** · [Release notes](docs/releases/v1.2.4.md)
+**Homebrew**
 
-[Download the latest macOS installer](https://lucaf.me/DroneLab/download/) for Apple silicon and Intel.
+```bash
+brew tap lucialuka/dronelab https://github.com/lucialuka/DroneLab.git
+brew install --cask lucialuka/dronelab/dronelab
+```
 
-| Mac Architecture | Latest Published Installer |
-| :--- | :--- |
-| **Apple Silicon** (`M1 / M2 / M3 / M4`) | [Download arm64](https://github.com/lucialuka/DroneLab/releases/latest/download/DroneLab-macOS-arm64.dmg) |
-| **Intel** (`x64`) | [Download x64](https://github.com/lucialuka/DroneLab/releases/latest/download/DroneLab-macOS-x64.dmg) |
+**curl** · Installs in `~/Applications` without administrator privileges. [Review the installer](scripts/install-macos.sh).
 
+```bash
+curl -fsSL https://raw.githubusercontent.com/lucialuka/DroneLab/v1.4.1/scripts/install-macos.sh | /bin/bash
+```
 
-<details>
-<summary><strong>macOS first launch</strong></summary>
-
-The installers use ad hoc signatures. If macOS asks you to approve the first launch, review the release and checksum before confirming in Privacy & Security.
-
-See [`docs/DESKTOP.md`](docs/DESKTOP.md) for full Mac app details and release checksums.
-</details>
-
+Already installed? Choose **DroneLab → Check for Updates → Update and Restart** to keep your workspace in place.
 
 ---
 
@@ -164,6 +157,7 @@ Want to run DroneLab from source, run the test suite, or contribute features and
 - **Mac Desktop Guide:** [`docs/DESKTOP.md`](docs/DESKTOP.md)
 - **Deployment Guide:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 - **Sim-to-Real Benchmarks:** [`docs/SIM2REAL.md`](docs/SIM2REAL.md)
+- **Onboard Supervisor:** [Install and integrate](docs/ONBOARD.md)
 - **MCP Setup:** [`docs/MCP.md`](docs/MCP.md)
 - **Architecture Overview:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 

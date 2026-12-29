@@ -1,12 +1,12 @@
 <a id="current-verified-state"></a>
 
 <!-- SOT-MANIFEST
-last_verified: 2026-12-14T13:51:28+00:00
-live_commit: 08bd550e4 (Merge pull request #1144 from ariffazil/fi008/phoenix-warrant-carry)
-source_commit: 08bd550e4
-built_commit: 08bd550
-deployment_drift_status: aligned (source = built = deployed (drift: false))
-tools_exposed_via_mcp: 9 (verified by live health registry on 2026-12-14T13:51:28+00:00)
+last_verified: 2026-12-28T19:11:40+00:00
+live_commit: 4b21b60bc (docs(readme): re-stamp reality block from live probes 2026-12-28 + add reading-a)
+source_commit: 4b21b60bc
+built_commit: c493045
+deployment_drift_status: repo_live_divergence (kernel self-report drift=false (built=c493045) — this says nothing about the repo tree above, which is 4b21b60 (deploy pending))
+tools_exposed_via_mcp: 9 (verified by live health registry on 2026-12-28T19:11:40+00:00)
 truth_rule: live :8088/health + tools/list beat any static count in prose — re-run before you quote this file
 generated_by: scripts/update_readme_sot.py re-stamps live_commit, source_commit, built_commit, deployment_drift_status, tools_exposed_via_mcp and last_verified; every other machine value in this README lives in the generated block above
 -->
@@ -108,7 +108,7 @@ The federation is a collaboration of specialized components. Each has one purpos
 | [WELL](https://github.com/ariffazil/WELL) | How are the people and the machines holding up? | Reflects vitality. Never diagnoses or judges fitness. |
 | [HERMES](https://hermes.arif-fazil.com) | Does meaning survive the crossing between the world and the federation? | Relays and translates signals at the boundary. Owns no constitutional plane. |
 | [FRAME](https://github.com/ariffazil/FRAME) | What can actually be witnessed and verified? | Observes. Its output is evidence, never a verdict. |
-| [CHRON](https://github.com/ariffazil/CHRON) | What did we expect, what happened, and what should change? | Tracks consequences through time and scores predictions against outcomes. |
+| [CHRON](https://chron.arif-fazil.com) | What did we expect, what happened, and what should change? | Tracks consequences through time and scores predictions against outcomes. |
 | FED | Which AI capability fits this task? | Advises on inference routing. Grants no authority. |
 | [arifFlow](https://github.com/ariffazil/arifFLOW) | Did the work leave an honest trace? | Metabolizes receipts. Never adjudicates. |
 | VAULT999 | What governed record must be preserved? | Append-only ledger inside arifOS, written only through `arif_seal`. |
@@ -360,10 +360,20 @@ License: AGPL-3.0, see [LICENSE](LICENSE). Citation: [CITATION.cff](CITATION.cff
 
 Intelligence serves humanity. Authority precedes execution. Reality remains the final test.
 
+> **Vocabulary note (added 2026-12-29, FI-017 live probe):** `/health` reports
+> `authority_ceiling: SOVEREIGN` in the kernel-band vocabulary - deliberate
+> since commit 41aee668a (2026-07-17); the same payload shows session authority
+> OBSERVE_ONLY, execution_readiness held, final_authority ARIF, F13 pass. The
+> FEDERATION-STANDARD block above reports `JUDGE_ONLY` in the federation-role
+> vocabulary (organs.yaml: arifOS judges, A-FORGE executes, the human veto is
+> final; aligned 2026-08-19, commit 560ddd929). Two vocabularies for one field,
+> not a permission change: observed runtime behavior matches JUDGE_ONLY. Which
+> vocabulary the field should carry is a sovereign decision, not a docs edit.
+
 <!-- GENERATED:CURRENT-STATE:BEGIN · source: scripts/generate_current_state.py · never hand-edit -->
 > ### ⚠️ Current verified state — generated, never hand-edited
 >
-> **Runtime self-measurement** (`http://127.0.0.1:8088/health @2026-12-13T01:33:26Z`): kernel **degraded** · floors **12/13 measured pass** · vault999 stale · release `arifos-44b4dc3` · drift `aligned` (source=built=deployed) · 9 tools exposed. Per-floor provenance: `.well-known/current-state.json`.
+> **Runtime self-measurement** (`http://127.0.0.1:8088/health @2026-12-28T19:11:40Z`): kernel **healthy** · floors **12/13 measured pass** · vault999 stale · release `arifos-c493045` · drift `aligned` (source=built=deployed) · 9 tools exposed. Per-floor provenance: `.well-known/current-state.json`.
 >
 > **Independent audit** (2026-10-11, live re-probe by FI-008 + claim-level hand audit; receipts: `AAA/forge_work/grant-arifos-reality-reforge-2026-10-11/`): floors **2 pass · fail F2, F11, F12, F13 · 7 unmeasured = 13 distinct** (raw key-count 10 includes L11/L12/L13, L-prefix aliases of the failing F11/F12/F13) · actor binding not verified (observed calls unsigned) · receipt fidelity broken on invocation-telemetry surface (HOLD persisted as ok:true) · independent reconstruction: no external verifier bound.
 >

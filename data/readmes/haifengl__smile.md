@@ -53,7 +53,7 @@ A React-based web UI is bundled and served from the same process.
 See [serve/README.md](serve/README.md) for how to build and run the service.
 
 #### 3. SMILE Agent Studio: AI Agent Workspace, Autonomous Bot Hub & Polyglot IDE
-A local-first desktop workspace that unites a coordinated team of 9 specialized AI agents (spanning executive chief-of-staff, product management, developer evangelism, B2B sales, data science, software architecture, Java/Python engineering, and desktop GUI automation), the always-on **Agent Hub** (`smile hub`) for scheduled and event-driven background bots with human-in-the-loop approval queues, and a polyglot IDE with interactive notebooks (Java, Scala, Kotlin, and Python/Jupyter) and code/data explorers. Studio is fully extensible: drop custom agent specs (`AGENT.md`), skills, MCP servers, or plugins into your workspace to add domain-specific specialists and routines with zero code changes.
+A local-first desktop workspace that unites a coordinated team of 10 specialized AI agents (spanning executive chief-of-staff, product management, developer evangelism, B2B sales, data science, software architecture, Java/Python engineering, UX engineering, and desktop GUI automation), the always-on **Agent Hub** (`smile hub`) for scheduled and event-driven background bots with human-in-the-loop approval queues, and a polyglot IDE with interactive notebooks (Java, Scala, Kotlin, and Python/Jupyter) and code/data explorers. Studio is fully extensible: drop custom agent specs (`AGENT.md`), skills, MCP servers, or plugins into your workspace to add domain-specific specialists and routines with zero code changes.
 See [studio/README.md](studio/README.md) and [studio/BOT.md](studio/BOT.md) to get your workspace and bots running in minutes.
 
 ---
@@ -83,8 +83,8 @@ See [studio/README.md](studio/README.md) and [studio/BOT.md](studio/BOT.md) to g
 
 | Area | Highlights |
 |---|---|
-| **LLM** | Qwen4, DeepSeek-V4.1, GLM-5.3-Flash, Inkling-2-Mini / Small, MiniMax-M3.1-Flash / M3, Qwen3.8 / 3.5, and LLaMA-3 inference (multimodal vision/video, FP8/NVFP4/MXFP4/MXFP8/Marlin quantization, Engram memory, Radix KV cache, MTP & DSpark speculative decoding, tensor/expert parallelism), tiktoken BPE tokenizer, OpenAI-compatible REST server, SSE chat streaming |
-| **Deep Learning** | LibTorch/GPU backend, ONNX Runtime & GenAI, EfficientNet-V2 image classification, custom layer API |
+| **LLM** | Qwen4, DeepSeek-V4.1, GLM-5.3-Flash, Inkling-2-Mini / Small, MiniMax-M3.1-Flash / M3, Qwen3.8 / 3.5, and LLaMA-3 inference (multimodal vision/video, FP8/NVFP4/MXFP4/MXFP8/Marlin quantization, Engram memory, Radix KV cache, MTP & DSpark speculative decoding, tensor/expert parallelism), EmbeddingGemma 2 embeddings, Qwen3 rerankers, Nemotron decision models, MiniCPM-OCR, Whisper speech-to-text, tiktoken BPE tokenizer, OpenAI-compatible REST server, SSE chat streaming |
+| **Deep Learning** | PyTorch-style `smile.deep` in Java: autograd with custom functions and activation checkpointing, optimizers (SGD, Adam, AdamW, RMSprop, Adagrad, Adadelta, Adamax, NAdam, RAdam, LBFGS, Lion), LR schedulers, mixed precision, Trainer with callbacks and resumable checkpoints, DataLoader with workers/pinned memory, CUDA streams, sequence layers (LSTM, GRU, MHA, MinGRU, GatedDeltaNet, Mamba2), Functional/Linalg/Fft, safetensors persistence, LibTorch/GPU backend, ONNX Runtime & GenAI, EfficientNet-V2 image classification |
 | **Classification** | SVM, Decision Trees, Random Forest, AdaBoost, Gradient Boosting, Logistic Regression, Neural Networks, RBF Networks, MaxEnt, KNN, Naïve Bayes, LDA/QDA/RDA |
 | **Regression** | SVR, Gaussian Process, Regression Trees, GBDT, Random Forest, RBF, OLS, LASSO, ElasticNet, Ridge |
 | **Clustering** | BIRCH, CLARANS, DBSCAN, DENCLUE, Deterministic Annealing, E-Means, K-Means, X-Means, G-Means, Neural Gas, Growing Neural Gas, Hierarchical, SIB, SOM, Spectral, Min-Entropy |
@@ -156,7 +156,7 @@ the module overview, or drill into individual topic guides.
 | [VECTOR_QUANTIZATION.md](core/VECTOR_QUANTIZATION.md) | LVQ, Neural Gas, SOM as vector quantizers |
 
 ### `deep/` — Deep Learning & LLMs
-> LibTorch-backed GPU/CPU tensor operations, neural network layers, Qwen4, DeepSeek-V4.1, GLM-5.3-Flash, Inkling-2, MiniMax-M3.1, Qwen3.x, and LLaMA-3 inference, EfficientNet, ONNX Runtime & GenAI
+> LibTorch-backed GPU/CPU tensor operations, neural network layers, Qwen4, DeepSeek-V4.1, GLM-5.3-Flash, Inkling-2, MiniMax-M3.1, Qwen3.x, and LLaMA-3 inference, Whisper ASR, embeddings, rerankers, decision models, OCR, EfficientNet, YOLO26, ONNX Runtime & GenAI
 
 | Document | Topics |
 |---|---|
@@ -165,16 +165,18 @@ the module overview, or drill into individual topic guides.
 | [VISION.md](deep/VISION.md) | `smile.vision` — transforms, `ImageDataset`, EfficientNet-V2, ImageNet labels |
 | [ONNX.md](deep/ONNX.md) | ONNX Runtime inference (`smile.onnx`) — sessions, tensors, execution providers |
 | [ONNX_GENAI.md](deep/ONNX_GENAI.md) | ONNX Runtime GenAI (`smile.onnx.genai`) — generate loop, chat model, multimodal |
+| [YOLO](yolo/README.md) | `smile.vision.yolo` (separate AGPL module) — YOLO26 detection, segmentation, pose and more |
 
 The `deep/README.md` covers:
 - **`smile.deep.tensor`** — Tensor factory, indexing, arithmetic, AutoScope memory management, dtype/device
 - **`smile.deep.layer`** — Linear, Conv2d, pooling, normalization (BN/GN/RMS), dropout, embedding, sequential blocks
 - **`smile.deep.activation`** — ReLU, GELU, SiLU, Tanh, Sigmoid, Softmax, GLU, HardShrink, …
 - **`smile.deep.Loss`** — MSE, cross-entropy, BCE, Huber, KL, hinge, and more
-- **`smile.deep.Optimizer`** — SGD, Adam, AdamW, RMSprop
+- **`smile.deep.optimizer`** — SGD, Adam, AdamW, RMSprop, Adagrad, Adadelta, Adamax, NAdam, RAdam, LBFGS, Lion; LR schedulers
+- **`smile.deep.Trainer`** — callbacks, resumable checkpoints, mixed precision, gradient clipping, EMA
 - **`smile.deep.Model`** — Abstract base class + training loop
 - **`smile.deep.metric`** — Accuracy, Precision, Recall, F1Score with macro/micro/weighted averaging
-- **`smile.deep.Dataset`** — Dataset interface, `DataSampler`, `SampleBatch`
+- **`smile.deep.Dataset`** — Dataset interface, DataLoader, workers, pinned memory, `DataSampler`, `SampleBatch`
 
 The `deep/LLM.md` covers:
 - **`smile.llm`** — `Message`, `Role`, `FinishReason`, `ChatCompletion`, `ChatOptions`, `LanguageModel`
@@ -188,6 +190,13 @@ The `deep/LLM.md` covers:
 - **`smile.llm.engine`** — Continuous-batching `InferenceEngine`, `GenerationRequest`/`GenerationHandle`, speculative decoding
 - **`smile.llm.cache`** — Paged `KvCachePool`, `RadixCache` prefix reuse
 - **`smile.llm.quant`** / **`smile.llm.parallel`** — FP8/NVFP4/MXFP8/Marlin quantization, tensor & expert parallelism, multi-node NCCL
+
+The `deep` module also ships task packages:
+- **`smile.asr`** — Whisper speech-to-text (`SpeechToTextModel`, `Transcription`)
+- **`smile.embedding`** — EmbeddingGemma 2 text embeddings (`EmbeddingModel`)
+- **`smile.rerank`** — Qwen3 rerankers (`RerankModel`)
+- **`smile.decision`** — Nemotron decision models (`DecisionModel`, `Question`, `Answer`)
+- **`smile.ocr`** — MiniCPM-OCR document understanding
 
 The `deep/VISION.md` covers:
 - **`smile.vision`** — `VisionModel`, `ImageDataset`, `EfficientNet.V2S/M/L()` pretrained models, ImageNet labels
@@ -270,42 +279,54 @@ The `deep/VISION.md` covers:
 <dependency>
   <groupId>com.github.haifengl</groupId>
   <artifactId>smile-core</artifactId>
-  <version>7.4.0</version>
+  <version>7.5.0</version>
 </dependency>
 
 <!-- Deep learning + LLMs (requires LibTorch) -->
 <dependency>
   <groupId>com.github.haifengl</groupId>
   <artifactId>smile-deep</artifactId>
-  <version>7.4.0</version>
+  <version>7.5.0</version>
 </dependency>
 
 <!-- Natural language processing -->
 <dependency>
   <groupId>com.github.haifengl</groupId>
   <artifactId>smile-nlp</artifactId>
-  <version>7.4.0</version>
+  <version>7.5.0</version>
 </dependency>
 
 <!-- Data visualization -->
 <dependency>
   <groupId>com.github.haifengl</groupId>
   <artifactId>smile-plot</artifactId>
-  <version>7.4.0</version>
+  <version>7.5.0</version>
+</dependency>
+
+<!-- YOLO26 vision (AGPL-3.0, no commercial license) -->
+<dependency>
+  <groupId>com.github.haifengl</groupId>
+  <artifactId>smile-yolo</artifactId>
+  <version>7.5.0</version>
 </dependency>
 ```
+
+> **Note:** The `com.github.haifengl:smile:7.5.0` artifact on Maven Central is a
+> mislabeled copy of `smile-yolo` (an artifactId bug in the 7.5.0 publish, fixed
+> immediately after). It is deprecated and will not be continued; use the module
+> artifacts above instead.
 
 ### SBT (Scala)
 
 ```scala
-libraryDependencies += "com.github.haifengl" %% "smile-scala" % "7.4.0"
+libraryDependencies += "com.github.haifengl" %% "smile-scala" % "7.5.0"
 ```
 
 ### Gradle (Kotlin)
 
 ```kotlin
 dependencies {
-    implementation("com.github.haifengl:smile-kotlin:7.4.0")
+    implementation("com.github.haifengl:smile-kotlin:7.5.0")
 }
 ```
 
@@ -374,7 +395,7 @@ For visualization examples, see [plot/README.md](plot/README.md).
 
 ## SMILE Agent Studio & CLI
 
-**SMILE Agent Studio** is the local-first AI agent workspace, 24/7 autonomous Bot Hub (`smile hub`), and polyglot IDE (Java, Scala, Kotlin, and Python/Jupyter). It pairs 9 built-in specialist agents (**Frank** Chief of Staff, **Steve** Product Manager, **Julien** Evangelist, **Mike** B2B Sales, **Clair** Data Scientist, **Ada** Architect, **James** Java Guru, **Guido** Pythonista, and **Chuck** Desktop Operator), human-in-the-loop batch draft queues, and zero-code extensibility for custom agents, skills, plugins, and bot routines with interactive notebooks and code/data editors.
+**SMILE Agent Studio** is the local-first AI agent workspace, 24/7 autonomous Bot Hub (`smile hub`), and polyglot IDE (Java, Scala, Kotlin, and Python/Jupyter). It pairs 10 built-in specialist agents (**Frank** Chief of Staff, **Steve** Product Manager, **Julien** Evangelist, **Mike** B2B Sales, **Clair** Data Scientist, **Ada** Architect, **James** Java Guru, **Guido** Pythonista, **Aura** UX Engineer, and **Chuck** Desktop Operator), human-in-the-loop batch draft queues, and zero-code extensibility for custom agents, skills, plugins, and bot routines with interactive notebooks and code/data editors.
 See [studio/README.md](studio/README.md), [studio/BOT.md](studio/BOT.md), and [studio/CLI.md](studio/CLI.md) for full documentation.
 
 Download a pre-packaged release from the
@@ -435,7 +456,7 @@ SMILE provides two visualization layers:
 <dependency>
   <groupId>com.github.haifengl</groupId>
   <artifactId>smile-plot</artifactId>
-  <version>7.4.0</version>
+  <version>7.5.0</version>
 </dependency>
 ```
 
@@ -449,6 +470,7 @@ SMILE is always free for open-source projects, personal learning, and academic r
 |---|---|---|
 | **Core Engine** (`base`, `core`, `nlp`, `deep`, `plot`, `kotlin`, `scala`) | **GPLv3** — Free for open-source projects, personal learning, and academic research | Commercial / OEM license to embed and ship in proprietary products without GPLv3 source-disclosure obligations |
 | **SMILE Serve** (`serve`) | **AGPLv3** — Free for open-source use (subject to §13 network source disclosure) | Commercial license for proprietary and production deployments without AGPLv3 copyleft obligations |
+| **SMILE YOLO** (`yolo`) | **AGPLv3** only — see [yolo/README.md](yolo/README.md) | Not offered |
 | **SMILE Agent Studio** (`studio`) | **BSL 1.1** — Free for personal learning, academic research, and non-production evaluation (converts to AGPLv3 after 4 years) | Commercial license required for commercial production use |
 
 See [LICENSE](https://github.com/haifengl/smile/blob/master/LICENSE) for full terms. For commercial licensing and enterprise support, visit **[aihalo.dev/licensing.html](https://www.aihalo.dev/licensing.html)** or contact **sales@aihalo.dev**.

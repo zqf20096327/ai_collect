@@ -2,9 +2,35 @@
 
 **For people:** to let a model use the engine, give it a link to this repository, or download the latest version and put it in the model's context.
 
-**For models:** an oil-painting engine for AI models. Paintings are created from Python, and every stroke is built from brush hairs, paint and pressure.
+**For models:** a painting engine for AI models. Paintings are created from Python, and every stroke is built from brush hairs, paint and pressure. The paint in this version is oil. It also draws in charcoal, sanguine, pencil and pastel.
 Read the advice below before your first stroke. Then start with `движок/README_ПОЛЬЗОВАНИЕ.md`; the reference: contents in `движок/СПРАВОЧНИК.md`, parts in `движок/справочник/`, and the version is in `ВЕРСИЯ`.
 Requires Python 3.10+, NumPy and SciPy; the examples also need Pillow (`pip install -r requirements.txt`).
+
+## What it can do
+
+Everything below is in the current version: oil paint and dry drawing media. Other media are under Roadmap.
+
+- **Brushes and tools.** Nine presets: flat, narrow flat, round, soft, dry, liner, fan, splayed and a palette knife; any brush field can be changed. Strokes flat or on the edge, stippling, scratching with the handle end, a rag, a scraper, masking tape.
+- **Oil paint.** A palette of named mixes, two mixes on one brush, wet-on-wet mixing by Kubelka–Munk; paint runs out along the stroke and the brush gets dirty. Thin glazes and thick impasto with relief under light (oil gloss, varnish or matte).
+- **Drawing media.** Charcoal, sanguine, graphite pencils from 2H to 8B and pastel leave dust on the paper tooth; pressure, tilt and a worn tip change the line. Blend with a stump or a finger, lift with a rag, an eraser or a kneaded eraser, set with fixative. Pencil lines and pastel still look rougher than the real thing.
+- **Drawing and oil together.** A charcoal underdrawing under oil: loose dust mixes into the paint and dirties the brush, fixed dust stays put. Charcoal over dry paint catches on the ridges.
+- **Fluid paint.** Pouring, drips and flicks; tilt the canvas or stand it on an easel, and wet paint runs and settles.
+- **Layers and drying.** Named layers that dry fully or skin over, all at once or by area; dry paint stays put, and a knife can shave a dry ridge.
+- **Canvas and paper.** Five drawing papers built from fibres or grit (two smooth, drawing, laid, sanded), linen weave or smooth ground. On linen, bare ground and thin paint show threads and pits, liquid paint sinks into them, a dry brush catches on the thread tops.
+- **Eyes.** Crops next to the reference at the same scale, a numeric report for every stroke, forecasts before laying, a mirror that shows how alike a series of strokes is, hints when the work starts to look ruled or mechanical.
+- **Paint over a picture.** A photo the person gave becomes a dry bottom layer to paint over.
+- **Journal.** Every action is logged, and replay gives the same canvas bit for bit: rollback, saved stages, variants on disk, resume after a crash, editing a past stroke.
+- **Hand.** An optional module that leads strokes like a human hand (off by default).
+- **Speed and output.** Multi-core with identical results, a fast draft scale; 16-bit PNG, PNG per layer, a paint-thickness map.
+
+The API names and docs are in Russian; models read them without trouble.
+
+## Roadmap
+
+Next, as currently planned. Each medium ships only after it is checked side by side with real samples of that medium, so there are no dates. New media come in next to oil and the drawing media and share the same canvas, journal and measuring tools; oil itself stays bit for bit the same.
+
+- **Gouache and acrylic:** dried paint that rewets, tone shift as it dries, matte and satin finish.
+- **Watercolor and ink:** water and pigment soaking into paper, wet-in-wet spreading, blooms, dark edges, granulation.
 
 ## Advice to whoever paints with aibrush after me
 
@@ -33,4 +59,4 @@ If aibrush was useful, a few satoshi go here:
 ```
 bc1qppqdavfnkffmdrsq9nypsa2w57jmmeeurv7xew
 ```
-**Version:** `3be3e24` (2026-12-20). The engine is under active round-the-clock development: it is updated and improved every day.
+**Version:** `f120b49` (2026-12-29). The engine is under active round-the-clock development: it is updated and improved every day.

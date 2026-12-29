@@ -9,6 +9,7 @@
   <a href="LICENSE"><img alt="Apache 2.0 license" src="https://shieldcn.dev/badge/license-Apache_2.0.svg?size=xs&amp;variant=secondary"></a>
   <a href="#install"><img alt="Linux and macOS" src="https://shieldcn.dev/badge/platform-Linux_%26_macOS.svg?size=xs&amp;variant=secondary"></a>
   <a href="https://blood-lang.org"><img alt="Written in Blood" src="https://shieldcn.dev/badge/written_in-Blood.svg?size=xs&amp;variant=secondary"></a>
+  <a href="https://blood.so/project/galfrevn--typ0/?utm_source=github&amp;utm_medium=badge"><img alt="Listed on blood.so" src="https://blood.so/badges/galfrevn--typ0.svg"></a>
 </p>
 
 <p align="center">
@@ -51,8 +52,15 @@ Use `/connect` to switch providers or run a local model with Ollama or LM Studio
 
 - **Explore a codebase.** Search files, trace how a feature works or ask a subagent to investigate a question.
 - **Compare fixes.** Give `race` a failing test. Agents work in separate copies of your project so you can review the first patch that passes.
-- **Review changes.** Inspect edits with `/diff`, revert them with `/undo` or restore them with `/redo`.
-- **Control access.** Choose when to approve edits and commands. Use `/sandbox` to check file and network access on your system.
+- **Review with fresh eyes.** `/review` has agents look for bugs in your changes and others refute them. You see what holds up.
+- **Hold it to your tests.** Set `/check npm test`. After each turn with changes the command runs, and the agent repairs what fails, up to three times.
+- **Keep working while it runs.** Slow commands go on in the background, and the agent picks up again when they end.
+- **See type errors at once.** An installed language server checks each file that the agent changes.
+- **Take it back.** Look through edits with `/diff`. `Esc Esc` undoes your last message with its file changes, and `/redo` restores them.
+- **Control access.** Choose when to approve edits and commands, and set [rules](GUIDE.md#rules) such as `/rules deny git push` and [hooks](GUIDE.md#hooks). Use `/sandbox` to check file and network access on your system.
+- **Keep an eye on costs.** `/cost 5` stops and asks at five dollars. `/context` shows what fills the window.
+
+The [guide](GUIDE.md) explains these and more, such as `/loop` and subagents in the background.
 
 The agent is experimental. Use version control and review changes before committing. On [Windows and Android](tools/README.md#installation), commands run without a sandbox by default.
 
@@ -62,8 +70,14 @@ The agent is experimental. Use version control and review changes before committ
 # Review an unstaged diff
 git diff | typ0 ask "What might break here?"
 
+# Fix it until the tests pass
+typ0 ask --check "npm test" "Fix the failing tests"
+
 # Run one agent per file
 git ls-files '*.py' | typ0 each "Add type hints to {}"
+
+# Look for bugs in this branch; exit code 7 when there is something important
+typ0 review
 
 # Review the first patch that passes the check
 typ0 race -n 3 --check "npm test" "fix the login bug"
@@ -103,7 +117,7 @@ Time and memory are medians of 11 launches with fresh profiles on an Apple M3 Pr
 
 ## Build from source
 
-You'll need [Blood](https://blood-lang.org) 0.0.20 and LLVM 23. See [the Linux setup script](tools/ci/setup.sh) for system dependencies.
+You'll need [Blood](https://blood-lang.org) 0.0.26 and LLVM 23. See [the Linux setup script](tools/ci/setup.sh) for system dependencies.
 
 ```sh
 git clone https://github.com/galfrevn/typ0 && cd typ0

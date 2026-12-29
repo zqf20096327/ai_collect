@@ -29,6 +29,10 @@
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-2E8A5B"></a>
 </p>
 
+<p align="center">
+  🧪 <strong>The TestFlight beta is open.</strong> <a href="https://testflight.apple.com/join/b2JX1VRS">Install it on your iPhone</a> and help shape Pocketfire before launch.
+</p>
+
 ---
 
 ## 💡 Why Pocketfire exists
@@ -86,10 +90,38 @@ If that resonates, **give it a ⭐** and come build it with me.
 
 **Getting it on your iPhone**
 
+- **Join the TestFlight beta, free.** [Install the beta](https://testflight.apple.com/join/b2JX1VRS) with Apple's TestFlight app. No Mac needed.
 - **Build it yourself, free.** Follow the [quick start](#-quick-start) below. Everything you need is in this repo.
 - **App Store (coming soon).** A one-time purchase that funds development, with no subscription and no ads, ever.
 
 **Recommended devices.** Any iPhone on iOS 18 works with the tiny models. For the 3–4B models that write really well, an iPhone with **8 GB of memory** (iPhone 15 Pro or newer) is the sweet spot. iPads with Apple silicon work too.
+
+---
+
+## 🧪 Join the beta
+
+Pocketfire is in **public beta on TestFlight**, Apple's app for testing apps before they reach the App Store. Beta testers get new builds first and help decide what ships.
+
+1. **Install [TestFlight](https://apps.apple.com/app/testflight/id899247664)** from the App Store. It's Apple's free app for trying betas.
+2. **Open [the Pocketfire beta link](https://testflight.apple.com/join/b2JX1VRS)** on your iPhone, then tap **Accept** and **Install**.
+3. **Download a model** in the Models tab. Look for the "Runs well" badge.
+4. **Tell us what you find.** Use **Send Beta Feedback** in TestFlight (take a screenshot in the app to start one), or share it on [Discord](https://discord.gg/4T6mETUaSz). Crashes, slow models and confusing screens are all useful.
+
+You need an iPhone on **iOS 18 or later**. See [recommended devices](#-the-phone-app) for which models run well on yours. If TestFlight says the beta is full, ask on Discord.
+
+### 💬 Come talk about it
+
+You don't need Discord to use the app, but we'd love to have you there. **[Join the Pocketfire Discord](https://discord.gg/4T6mETUaSz)** to tell us what works, what doesn't and what you want next. Your feedback helps decide what gets built.
+
+### 🔥 Beta testers
+
+The people testing Pocketfire before launch. Thank you!
+
+<!-- BETA-TESTERS:START (add people with scripts/add-beta-tester.sh; only list people who asked to be shown) -->
+<p><sub>Your profile could be first. See below.</sub></p>
+<!-- BETA-TESTERS:END -->
+
+**Want your profile here?** It's opt-in. Once you're testing, post your GitHub username in the Discord and say you'd like to be listed, or open a pull request that runs `scripts/add-beta-tester.sh <your-github-username>` (it updates this list and the website). Only your public GitHub avatar and username are shown, never your email or Discord details. Ask on Discord to be removed at any time.
 
 ---
 
@@ -221,6 +253,7 @@ pocketfire/
 - [x] 📑 Document scanning with tables kept as tables, and one-tap photo prompts (caption, alt text, compare)
 - [x] 🛠 Tool-calling playground, side-by-side model comparison and per-file storage management
 - [x] 🧩 LoRA adapters from Hugging Face, and experimental on-device LoRA fine-tuning
+- [x] 🎙 Voice input with on-device speech recognition
 
 **Next**
 
@@ -228,7 +261,6 @@ pocketfire/
 - [ ] 💭 Thinking view: watch reasoning models think, collapsible
 - [ ] 📤 Share extension: send text or a PDF to Pocketfire from any app
 - [ ] 🧩 Widgets & Control Center quick ask
-- [ ] 🎙 Voice input with on-device speech recognition
 - [ ] 🔎 Semantic search across your whole library (on-device embeddings)
 
 Want one of these? Comment on its issue, or grab it and open a PR.
@@ -239,15 +271,23 @@ Want one of these? Comment on its issue, or grab it and open a PR.
 
 Pocketfire is built in the open, and **first-time contributors are genuinely welcome.** You don't need to be an ML expert. Most of the app is plain SwiftUI.
 
-**Questions or ideas?** Join the [Pocketfire Discord](https://discord.gg/4T6mETUaSz) to get help, share feedback and hear when the TestFlight beta opens.
+**Questions or ideas?** Join the [Pocketfire Discord](https://discord.gg/4T6mETUaSz) to talk about the app, get help and share feedback.
 
-**Good ways to start:**
+**Pick what fits the gear you have:**
 
-- 🟢 Pick an issue labelled [`good first issue`](https://github.com/swaraj-khan/pocketfire/labels/good%20first%20issue).
+| You have | You can |
+|---|---|
+| 💻 Just a Mac | Work on `PocketfireKit`: catalog, downloads, device fit, text processing. `swift test` runs in seconds, with no iPhone, model or signing needed. |
+| 💻 A Mac with Xcode 27 | Build UI in the Simulator. It uses canned replies, so you don't need a model. |
+| 📱 Just an iPhone | [Join the beta](#-join-the-beta), report bugs, and post your iPhone, model and tokens/sec in [Discussions](https://github.com/swaraj-khan/pocketfire/discussions). |
+| 🌍 Neither | Help translate, starting with German, or improve the docs. |
+
+**Good places to start:**
+
+- 🟢 Pick an issue from [Issues](https://github.com/swaraj-khan/pocketfire/issues).
 - 🧠 **Add a model:** a new entry in [`catalog.json`](Packages/PocketfireKit/Sources/ModelHub/Resources/catalog.json) is a 15-line PR. Test it on your phone and tell us the tokens/sec.
-- 🌍 **Help translate:** set up a String Catalog and add your language. German is first on the list.
-- 🐛 **Report a bug** with your iPhone model, the model you used and the console log.
-- 🎨 **Design:** an app icon, onboarding polish, accessibility fixes.
+
+Comment on an issue to claim it. If you get stuck, ask there or on Discord; half-finished draft PRs are welcome.
 
 Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup, code style and how PRs are reviewed. By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -255,6 +295,7 @@ Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup, code style and how PRs ar
 
 ## 🏕 Community
 
+- 🧪 **[Discord](https://discord.gg/4T6mETUaSz):** talk about the app, get help and share feedback
 - 💬 **[Discussions](https://github.com/swaraj-khan/pocketfire/discussions):** questions, ideas, show-and-tell (post your tokens/sec!)
 - 🐛 **[Issues](https://github.com/swaraj-khan/pocketfire/issues):** bugs and feature requests
 - 🔐 **[Security](SECURITY.md):** please report vulnerabilities privately

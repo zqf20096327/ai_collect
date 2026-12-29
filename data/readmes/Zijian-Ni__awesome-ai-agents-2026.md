@@ -6,8 +6,8 @@
 [![GitHub stars](https://img.shields.io/badge/dynamic/json?label=Stars&query=%24.stargazers_count&url=https%3A%2F%2Fapi.github.com%2Frepos%2FZijian-Ni%2Fawesome-ai-agents-2026&color=yellow&logo=github&logoColor=white&style=flat&cacheSeconds=300)](https://github.com/Zijian-Ni/awesome-ai-agents-2026)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%2027%2C%202026-blue.svg)](#)
-[![Resources](https://img.shields.io/badge/Resources-1920%2B-orange.svg)](#)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%2028%2C%202026-blue.svg)](#)
+[![Resources](https://img.shields.io/badge/Resources-1930%2B-orange.svg)](#)
 [![Categories](https://img.shields.io/badge/Categories-38-purple.svg)](#)
 [![Audited](https://img.shields.io/badge/Spam_Audited-2026--12--27-success.svg)](#️-status-legend)
 [![Chinese](https://img.shields.io/badge/Lang-中文-red.svg)](README.zh-CN.md)
@@ -73,7 +73,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [🛡️ Agent Security](#️-agent-security) | Prompt injection defense and guardrails | 115+ |
 | [🔍 RAG & Knowledge](#-rag--knowledge) | Retrieval-augmented generation systems | 25+ |
 | [⚙️ Local LLM Runtimes](#️-local-llm-runtimes--inference-serving) | Open-weight runtimes and serving engines | 40+ |
-| [🚦 LLM Gateways](#-llm-gateways-routing--cost-control) | Gateways, routing and spend limits | 20+ |
+| [🚦 LLM Gateways](#-llm-gateways-routing--cost-control) | Gateways, routing and spend limits | 25+ |
 | [🎯 Fine-tuning & Agent RL](#-fine-tuning-post-training--agent-rl) | Fine-tuning, post-training and agent RL | 25+ |
 | [🧩 Prompt Programming](#-prompt-programming--structured-output) | Prompt languages and JSON Schema output | 25+ |
 | [📄 Document AI & OCR](#-document-ai-ocr--parsing) | PDF, OCR and document parsers | 15+ |
@@ -98,7 +98,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 45+ |
 | [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 45+ |
 | [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 45+ |
-| [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 60+ |
+| [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 65+ |
 | [📝 Compare](#-compare--side-by-side-tables) | Side-by-side comparison tables | — |
 | [🗺️ Scenario Guide](#️-scenario-guide--what-should-i-use-for) | Curated scenario-to-tool mappings | 117 |
 | [📋 Stack Recipes](#-stack-recipes--curated-tool-combinations) | Curated multi-tool combinations | 23 |

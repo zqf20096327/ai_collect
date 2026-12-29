@@ -59,7 +59,7 @@ Everything runs on your own computer. The layout model is included in the downlo
 - Line focus (`F`) and line highlight (`H`) keep your eye on the current line.
 - Freeze panes (toolbar snowflake): pin a table's header row or label column while the rest scrolls, like in a spreadsheet.
 - Portals: keep a figure or table in view while you read the paragraph that refers to it. "See Figure 3" can pin Figure 3 automatically.
-- Hold `Ctrl` and drag to look around freely, then let go to snap back to where you were. Hold `Ctrl` on its own for a second to stay in free pan while you annotate around a figure; tap `Ctrl` to snap back.
+- Hold `Ctrl` and drag to look around freely, then let go to snap back to where you were. Hold `Ctrl` on its own for a second to stay in free pan while you annotate around a figure; tap `Ctrl` to snap back. A banner says when free pan is on.
 
 **Easy on the eyes**
 - Colour filters (high contrast, high visibility, amber, invert), cycled with `C` and remembered per document.
@@ -81,8 +81,9 @@ Everything runs on your own computer. The layout model is included in the downlo
 
 **Notes and highlights**
 - Highlight, underline, strike out, draw, add text notes and text boxes, with undo.
-- Comments on highlights (double-click one), and merging of overlapping highlights.
+- Comments on highlights (double-click one), and overlapping highlights of the same colour join into one.
 - Spell checking in notes (British and American English included, and you can add other Hunspell dictionaries).
+- Paste a screenshot or any copied image onto a page with `Ctrl+V`, or drag image files onto it. They are saved in the PDF.
 - Annotations save automatically. You can export them into a copy of the PDF or share them as a file, and comments already in a PDF (from a reviewer, say) appear in the comments list alongside your own.
 - Take a reading session to another computer: **File → Save Reading Package** bundles the PDF with your notes, bookmarks, portals and place into one `.railreading` file. Open it on the other machine to carry on where you stopped.
 
@@ -152,6 +153,7 @@ Press **F1** at any time for the full list of keyboard shortcuts. These are the 
 | `Ctrl+Shift+H` / `G` / `T` / `E` | Next heading / figure / table / equation |
 | `Ctrl+F` | Search |
 | `Ctrl+E` | Annotation mode |
+| `Ctrl+V` | Paste an image or a copied annotation |
 | `Alt+Left` / `Alt+Right` | Back / forward |
 | `F11` | Full screen |
 | `Ctrl+,` | Settings |
@@ -246,11 +248,11 @@ RailReader2 is a .NET 10 / [Avalonia](https://avaloniaui.net/) app. The reading 
 ./scripts/download-model.sh                               # layout models (Heron INT8 + PP-DocLayoutV3)
 dotnet build RailReader2.slnx                             # build app + CLI + tests
 dotnet run -c Release --project src/RailReader2 -- paper.pdf
-dotnet test tests/RailReader.Export.Tests
+dotnet test RailReader2.slnx
 dotnet publish src/RailReader2 -c Release -r linux-x64 --self-contained   # or win-x64
 ```
 
-Use `-c Release` when running; debug builds are much slower. Without a layout model, RailReader2 still rail-reads using the PDF's own text layer, but can't tell headings, equations and figures apart. [CLAUDE.md](CLAUDE.md) describes the architecture in detail, and [DISTRIBUTION.md](DISTRIBUTION.md) covers releases.
+Use `-c Release` when running; debug builds are much slower. Without a layout model, RailReader2 still rail-reads using the PDF's own text layer, but can't tell headings, equations and figures apart. [CLAUDE.md](CLAUDE.md) gives an overview of the architecture, [docs/dev/](docs/dev/) has the detail for each area, and [DISTRIBUTION.md](DISTRIBUTION.md) covers releases.
 
 ## Acknowledgements
 

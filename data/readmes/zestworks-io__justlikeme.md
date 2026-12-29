@@ -10,7 +10,7 @@ Your agents, working just like you.<br>It learns the standards you keep repeatin
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/zestworks-io/justlikeme/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.4.0-informational"></a>
+  <a href="https://github.com/zestworks-io/justlikeme/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.5.0-informational"></a>
   <a href="https://github.com/zestworks-io/justlikeme/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/zestworks-io/justlikeme/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="macOS · Windows · Linux" src="https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-lightgrey">
   <img alt="Node 22.13+" src="https://img.shields.io/badge/node-%E2%89%A522.13-339933?logo=nodedotjs&logoColor=white">
@@ -54,7 +54,7 @@ Review the suggestions in the Inbox (or in the terminal: `jlm review`), then App
 - **What it reads:** your Claude Code sessions (`~/.claude/projects`, which also holds the Claude desktop app's Code tab and the VS Code extension's), your Cowork sessions in the Claude desktop app (`~/Library/Application Support/Claude/local-agent-mode-sessions`), your Codex sessions from the CLI and the IDE extension (`~/.codex/sessions` and `archived_sessions`), your Gemini CLI sessions (`~/.gemini/tmp`), your Cursor agent transcripts (`~/.cursor/projects/*/agent-transcripts`; Cursor does not document this format, so reading it is best-effort), your GitHub Copilot sessions (Copilot CLI and VS Code's Copilot agent in `~/.copilot/session-state`, VS Code's in-editor chat in its `workspaceStorage/*/chatSessions`), your OpenCode sessions (`~/.local/share/opencode/opencode.db`, read-only), your Kilo Code sessions from its CLI, VS Code and JetBrains extensions (`~/.local/share/kilo/kilo.db`, read-only), your Cline sessions from its VS Code extension, CLI and JetBrains plugin (`~/.cline/data/sessions`, and tasks from before Cline 4 in VS Code's `globalStorage/saoudrizwan.claude-dev/tasks`), your Antigravity conversations (the `agy` CLI's and the desktop app's transcripts in `~/.gemini/antigravity-cli/brain` and `~/.gemini/antigravity/brain`; Antigravity does not document this format, so reading it is best-effort), the pull request review comments you wrote on GitHub (through your own `gh` login). In each project a session ran in, it reads `.git` (to know the repository), file names and build manifests such as `package.json` (to know what it is built with); never your source code or commit history. From agent sessions it also notes the **paths** of files the agent edited around each of your messages (never their contents), so a rule about one part of a codebase can be limited to it.
 - **What it sends, and where:** short, redacted excerpts of your own messages, sent through **your own** `claude`, `codex` or `gemini` command line — the same way your normal sessions work. API keys, tokens, private keys, emails and phone numbers are removed first, and again from anything the model returns.
 - **Where it stores things:** everything stays in `~/.justlikeme` (`%APPDATA%\JustLikeMe` on Windows), readable only by you. There is no JustLikeMe server and no telemetry.
-- **Other network calls:** `gh` calls GitHub's API (only when learning from review comments is on), and the desktop app checks GitHub Releases for a newer version on launch. An update is downloaded and verified, but installed only when you choose *Restart to install*. *Check for updates* in Settings → About asks npm for the newest version number, only when you click it. See [PRIVACY.md](PRIVACY.md) for the full list.
+- **Other network calls:** `gh` calls GitHub's API (only when learning from review comments is on), and the desktop app checks GitHub Releases for a newer version on launch and once a day (you can turn this off). An update is downloaded and verified, but installed only when you choose *Restart to install*. *Check for updates* in Settings → About asks npm for the newest version number, only when you click it. See [PRIVACY.md](PRIVACY.md) for the full list.
 - **What it never does:** post anywhere, change your code, commit, push or merge. Learning through Claude Code or Gemini CLI runs with no tools at all: text in, text out. Codex cannot turn its tools off, so it runs in a read-only sandbox: it can read files, but not write them or use the network.
 
 ## Install
@@ -122,12 +122,16 @@ jlm config             Your settings: choose one to change it (or config list, g
 jlm apply --dry-run    Show what would be written to your agents
 jlm apply              Write it (prints an id for `jlm undo <id>`)
 jlm undo <id>          Revert an apply
+jlm export [playbook]  Save playbooks as files to give away or take to another computer
+jlm import <file>      Put an exported playbook's rules in your Inbox, to accept or not
 jlm upgrade            Upgrade jlm and its web UI, and the desktop app if it is open (--check only looks)
 jlm uninstall          Remove everything JustLikeMe wrote, stop it opening at login, delete ~/.justlikeme
 jlm uninstall --keep-data   The same, but keep ~/.justlikeme (rules, playbooks, history)
 ```
 
 Every command but `daemon` takes `--json` for machine-readable output, and all take `-h` / `--help`, which shows that command's forms, options and keys. `jlm undo` without an id lists recent applies, and `jlm uninstall` asks first in a terminal (`--yes` skips that, and scripts need it).
+
+The app does the same on its Playbooks page: **Export…** on a playbook, **Export all…** in All, and **Import playbook**, which takes several files at once.
 
 While the app or `jlm daemon` runs, every `jlm` command that changes something goes through it. `jlm uninstall` needs it quit first. It takes out every block, rule file, project file, skill link and ignore line an apply recorded (and anything of ours the current rules would write), but only where our marker is still there: a file you have since made your own is listed as left behind, not touched. On macOS and Linux it removes the app's login item; on Windows it tells you where to turn that off. Then it prints what it removed and what it left, and the app itself you move to the Trash.
 

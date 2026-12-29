@@ -31,11 +31,13 @@
 
 <p align="center"><sub><a href="https://github.com/alenissacsam-2/keepfold/releases/download/v0.22.0/keepfold-film.mp4">Watch the 48-second film</a></sub></p>
 
-**Keepfold is a memory for your AI apps that lives on your own computer: the AI apps you connect, such as Claude, Cursor and Codex, read from it and add to it, so a new chat can start from what you already told them.**
+<p align="center"><b>Keepfold Tutor: a tutor that remembers what you know.</b></p>
 
-<p align="center">
-  <b>Studying? Personal? Teams?</b> Start with <a href="#who-it-is-for">Who it is for</a>.
-</p>
+**Keepfold Tutor is for studying. It keeps what you know and what you don't, picks your next question from what is due, and builds reviews and study plans around your exams. Ask it in any AI app you connect, such as Claude, Cursor or Codex.**
+
+Under it sits Keepfold, the memory. Keepfold keeps everything as plain files on your own computer, and every AI app you connect reads from it and adds to it. A new chat starts from what you already told the last one.
+
+Not studying? The same Keepfold works as one memory for your own life and work, or for a team. See [Who it is for](#who-it-is-for).
 
 <p align="center">
   <b><a href="https://github.com/alenissacsam-2/keepfold/releases/latest/download/KeepfoldSetup.exe">Download for Windows</a></b>
@@ -81,10 +83,10 @@ Windows may say it "protected your PC", because the installer is not code-signed
 > **0.8.0 rebuilt search.** Keepfold reads the dates ("last week", "in May", "the first time"), sites ("on YouTube") and lists or counts in a question before it searches, in English, Hindi and Malayalam, typed in their own script or in English letters. You can also choose the search model in Setup: **Fast** (the default, English first) or **Best for meaning** (better at meaning and at Hindi and Malayalam, with a bigger download). The numbers are in [Search quality](#search-quality), and a [one-minute film](https://youtu.be/QB6aCrqcx60) shows how it all fits together.
 >
 > **Known issues:**
-> - Spelling variants still miss sometimes. "biriyani" finds "biryani" and "video" finds "वीडियो". *(0.9.0)* 92 common loanwords such as "radio" also find their Hindi and Malayalam spellings, but a word not on that list, like "keyboard", does not find "कीबोर्ड". When your notes have both "biryani" and "biriyani", each spelling finds only its own pages.
+> - Spelling variants still miss sometimes. "biriyani" finds "biryani" and "video" finds "वीडियो". *(0.9.0)* 93 common loanwords such as "radio" also find their Hindi and Malayalam spellings, but a word not on that list, like "keyboard", does not find "कीबोर्ड". When your notes have both "biryani" and "biriyani", each spelling finds only its own pages.
 > - *(0.11.0)* Thai, Lao, Khmer and Burmese text is matched by letter pairs, not real word breaks, so a word inside a longer run is found, but a short word can also match inside a longer one. Chinese has no list of common words such as 的 and 了 yet, and no Chinese dates such as 上周.
 > - Search by meaning skips pages that score under its floor, so a question whose answer scores low and that matches nothing else comes back empty. *(0.9.0)* A search over chats that finds at least one page fills the rest of its list with the closest pages ([Long chat histories](#long-chat-histories)).
-> - An AI app waits about 3 seconds for Keepfold after starting it, and most of that is the MCP library's own import ([Start-up and indexing](#start-up-and-indexing)).
+> - An AI app waits about 3 seconds for Keepfold after starting it, and most of that is Keepfold's own imports ([Start-up and indexing](#start-up-and-indexing)).
 > - Keepfold's developer wrote the search benchmark's questions, so your own data will score differently.
 
 *Keepfold was called Cortex before 0.6.2. Version 0.6.2 moves your settings, your vault folder and your AI-app connections over by itself the first time it runs; see [Coming from Cortex](docs/INSTALL.md#coming-from-cortex).*
@@ -92,7 +94,7 @@ Windows may say it "protected your PC", because the installer is not code-signed
 - **It remembers for you.** Your AI chats, notes, decisions and what you read are saved by themselves, as plain notes in a folder you pick (your *vault*).
 - **The AI apps you connect get your context.** Connect an app once, in a click. Keepfold plugs in through MCP, the standard way AI apps use outside tools. Claude Code, Codex CLI and Gemini CLI get your context with the first message of each chat, through a hook. Other apps get it when they call Keepfold's tools. Cursor, VS Code and Codex also get your pinned lines in a rules file.
 - **It answers from your own data.** The app's Chat answers questions about your notes, chats and browsing, with sources, using an AI model on your computer. Without a local model, it answers only questions about Keepfold's own records, such as the sites you visited or what is due.
-- **It stays private.** No account and no telemetry. Your notes stay on your computer. Keepfold sends nothing about you anywhere on its own: the AI apps you connect see what Keepfold hands them, a cloud model is used only if you turn one on, and the only automatic connection is a check with GitHub for a new Keepfold version, which you can turn off.
+- **It stays private.** No account and no telemetry. Your notes stay on your computer. Keepfold sends nothing about you anywhere on its own: the AI apps you connect see what Keepfold hands them, and the only automatic connection is a check with GitHub for a new Keepfold version, which you can turn off.
 
 *Every screenshot in this README shows the bundled sample vault of Sam, a made-up student, plus made-up demo data. None of it is a real person's.*
 
@@ -193,7 +195,7 @@ Anyone who works with AI apps every day.
 
 - Your notes and chats stay on your computer, in a folder you choose.
 - No account and no telemetry.
-- No cloud AI model is used unless you turn one on. An AI app sees only what Keepfold hands it.
+- No cloud AI model is used. An AI app sees only what Keepfold hands it.
 - Notes you mark private stay out of what AI apps get. (One exception: an AI app that asks for a person's page by name gets it.)
 
 [Read the full Privacy section.](#privacy)
@@ -285,7 +287,7 @@ For Ubuntu 24.04 or later on a 64-bit Intel or AMD PC.
 2. **Open it** with App Center and click **Install** (it asks for your password), or in a terminal run `sudo apt install ./keepfold_*.deb` in the folder you saved it to.
 3. **Open Keepfold** from the app menu. A welcome guide walks you through the rest.
 
-**Updating on a Mac or Ubuntu:** click **Update now** under **Status** → **Updates** when a new version is out. The Mac and Ubuntu files are attached to a release about half an hour after it appears; until then Keepfold says to check again soon. **Uninstalling:** click **Uninstall Keepfold…** under **Status** → **Updates**. Your vault and `~/.keepfold` settings are kept. [docs/INSTALL.md](docs/INSTALL.md) has the details.
+**Updating on a Mac or Ubuntu:** click **Update now** under **Status** → **Updates** when a new version is out. The Mac and Ubuntu files are attached to a release about half an hour after it appears; until then Keepfold says to check again soon. **Uninstalling:** press and hold the **Hold to uninstall Keepfold** button under **Status** → **Updates**. Your vault and `~/.keepfold` settings are kept. [docs/INSTALL.md](docs/INSTALL.md) has the details.
 
 Without the app, or as a developer: see [Install on macOS and Linux](#install-on-macos-and-linux).
 
@@ -297,13 +299,13 @@ The Windows installer is not signed yet. Keepfold plans to apply to SignPath Fou
 
 **Do I need to code?** No. You install Keepfold, then click through the app. The terminal commands in this README are optional.
 
-**Does it cost anything?** Keepfold is free and open source (MIT). Your AI apps' own plans are separate. The optional local model is free; the optional cloud model is billed by whichever provider you use.
+**Does it cost anything?** Keepfold is free and open source (MIT). Your AI apps' own plans are separate. The optional local model is free.
 
 **Which AI apps work with it?** Claude Desktop, Claude Code, Codex CLI, Gemini CLI, Cursor, VS Code (Copilot), Windsurf (now Devin Desktop), Antigravity and LM Studio connect in one click; Zed, Cline, GitHub Copilot CLI and JetBrains Junie can be connected too. For ChatGPT and Gemini on the web, which can't plug in, the app gives you a short "context pack" to copy and paste. [Step-by-step for each app.](docs/CONNECT.md)
 
 **Is my data private?** Yes, by default. Everything stays in your folder and in `~/.keepfold/` on your computer. An AI app you connect sees only what Keepfold hands it (for Claude, that goes to Anthropic like the rest of your chat). Notes you mark private stay out of it, except a person's page that an app asks for by name. [The details.](#privacy)
 
-**Will it slow my PC?** In our measurement on a vault of 1,000 made-up pages, a long-running Keepfold process used about 510 MB of memory with its search models loaded, and about 190 MB after 10 idle minutes, when it lets the models go ([how we measured](docs/benchmarks/memory.md)). An optional local model needs more while it runs.
+**Will it slow my PC?** In our measurement before 0.9.0, on a vault of 1,000 made-up pages (with a reranker that no longer ships), a long-running Keepfold process used about 512 MB of memory with its search models loaded, and about 186 MB after 10 idle minutes, when it lets the models go ([how we measured](docs/benchmarks/memory.md)). An optional local model needs more while it runs.
 
 **Mac or Linux?** The installer is for Windows only, and Keepfold is tested most on Windows; its tests also run on macOS and Linux on every change. From Keepfold 0.7.0 there is an app for Apple silicon Macs and for Ubuntu ([On a Mac](#on-a-mac-from-keepfold-070), [On Ubuntu](#on-ubuntu-from-keepfold-070)). On other Linux systems, or without the app, install it with one `uv` command: see [Install on macOS and Linux](#install-on-macos-and-linux).
 
@@ -361,7 +363,7 @@ Start with `keepfold doctor` (or **Status** in the app): it checks each part and
 
 ## For the curious and for developers
 
-Everything below is detail: what each part does, the full privacy rules, measured numbers, how Keepfold is built and how to work on it. [docs/GUIDE.md](docs/GUIDE.md) is the full user guide.
+Everything below is detail: what each part does, the full privacy rules, measured numbers, how Keepfold is built and how to work on it. [docs/GUIDE.md](docs/GUIDE.md) is the full user guide. To run it on your own server, read [docs/REMOTE.md](docs/REMOTE.md).
 
 ## What Keepfold does
 
@@ -451,7 +453,7 @@ Type `/keepfold [mode] [topic]` for a deliberate session. The main modes:
 Keepfold is local-first: it works on your computer, not in a cloud. [docs/PRIVACY.md](docs/PRIVACY.md) has the full detail; in short:
 
 - **No account and no telemetry.** Your vault is a folder you choose; settings live in `~/.keepfold/`.
-- **What reaches the internet:** the one-time search model download; in the app, downloading Ollama or a local model when you click; and the app's update check, which asks GitHub for the latest Keepfold release a minute after the app starts and every 6 hours (an installed Keepfold downloads a newer installer in the background, and nothing is installed until you click **Restart to update**). Installing or upgrading fetches Python packages as usual.
+- **What reaches the internet:** the one-time search model download; in the app, downloading Ollama or a local model when you click; and the app's update check, which is off until you turn on **Check for updates automatically** (the welcome guide asks) or click **Check for updates**, and then asks GitHub for the latest Keepfold release a minute after the app starts and every 6 hours (an installed Keepfold downloads a newer installer in the background, and nothing is installed until you click **Restart to update**). Installing or upgrading fetches Python packages as usual.
 - **Servers listen on 127.0.0.1 only**, an address no other computer can reach. The app needs a key that changes each launch. The MCP server talks to the AI app directly, not over the network.
 - **What the AI model sees.** Whatever a Keepfold tool returns goes to the AI app you are chatting with (Anthropic, when you use Claude). Pages marked `private: true` are left out of search, recall and context. `keepfold exclude add <folder>` turns Keepfold off for chats in one folder.
 - **Forget one thing for good.** `keepfold forget` removes a page or one line from the notes, the event log, the search index, the vectors and every other store Keepfold owns, and prints a receipt that also names what it cannot reach, such as git history and backups. `keepfold verify-forgotten` checks the result. [docs/FORGET.md](docs/FORGET.md) has a real receipt.
@@ -459,7 +461,6 @@ Keepfold is local-first: it works on your computer, not in a cloud. [docs/PRIVAC
 - **ID numbers stay off cloud AI apps** *(0.9.0)*. Aadhaar, PAN, passport and card numbers on your pages are replaced with a note such as "[Aadhaar ending 9012, hidden from cloud apps]" in everything Claude, ChatGPT, Gemini and other cloud apps get from Keepfold. Your vault and your local model keep the full numbers. An Aadhaar or card number must pass its check digit, and a passport number must sit near the word "passport", so most other long numbers are left alone; still, about 1 in 10 plain 12-digit numbers that start with 91 also passes the Aadhaar check and is hidden. It is on by default, with its switch on the **Connect AI apps** page.
 - **Your vault is yours alone** *(0.9.0)*. A new vault is readable by your account only (folder mode 700 on macOS and Linux). `keepfold doctor` warns when an existing vault is open to others, and `keepfold doctor --fix-permissions` fixes it. A vault that is synced, on a network drive, on another drive than your home folder, on a drive without NTFS or owned by another account is left as it is, with a warning. Tested on Windows so far.
 - **Browsing has three settings per category.** *Don't save* (adult, by default), *Local AI only* (health, money, betting, dating, sexuality, drugs and self-harm start here: only a model on this computer may read them), or *Cloud AI apps can read*. Nothing from browsing is visible to cloud AI apps until you turn that switch on. Sign-in, payment and bank pages that Keepfold's built-in lists recognise are dropped and never stored. Add any other site to `deny_domains`.
-- **The cloud model is off by default.** If you opt in, it may sort and summarise only the *Cloud AI apps can read* categories. It needs an HTTPS address, reads its API key from an environment variable you name (a setting of your computer; the app never takes a key), sends at most 500 requests a run unless you change the cap, refuses a request that looks like it holds a secret, and logs counts only. It never sees a skipped or local-only category, and if no local model is running, local-only data is skipped rather than sent.
 - **Local models stay local.** Keepfold talks to Ollama or LM Studio (programs that run models on your computer) on this computer only, ignores proxy settings and refuses models whose name marks them as cloud models (Ollama's `-cloud`).
 - **Do not publish your vault.** It holds your profile and private pages; a pre-push hook (a git check that runs before sharing) in the vault stops an ordinary `git push` (it is a guard against mistakes; `git push --no-verify` skips it). If your vault already had a pre-push hook, Keepfold keeps yours.
 
@@ -513,25 +514,25 @@ Search by meaning scores every chunk of every page against your question. Adding
 
 ### Search quality
 
-How often does search put the right pages first? The benchmark has 343 made-up notes, AI chats and YouTube visits (312 before 0.9.0 added Chinese ones), and 116 questions with graded answers: in English, Hindi and Malayalam (in their own script and in English letters) and two in Arabic, asking for lists, spelled two ways, and a few with no answer at all. 23 Chinese questions are scored apart, below the table. The score is nDCG@10: 1 means the right pages are at the top of the first 10 results, 0 means none of them is there. It scores search alone: the 15 questions about a date or the first or latest time are scored without the date filter that reads them first in real use, so they pull every row down a little. Script: [scripts/bench_search.py](scripts/bench_search.py). Measured on the laptop above, CPU only: the 0.7.0 and 0.8.0 rows on 30 Nov 2026, the 0.9.0 rows on 4 Dec, and again on 5 Dec on the release code with the same scores. *n/a* marks a score whose per-language run was not kept.
+How often does search put the right pages first? On the 4-5 Dec snapshot, the benchmark had 343 made-up notes, AI chats and YouTube visits (312 before 0.9.0 added Chinese ones), and 116 questions with graded answers (the fixture has grown since: [docs/benchmarks/search.md](docs/benchmarks/search.md)): in English, Hindi and Malayalam (in their own script and in English letters) and two in Arabic, asking for lists, spelled two ways, and a few with no answer at all. 23 Chinese questions are scored apart, below the table. The score is nDCG@10: 1 means the right pages are at the top of the first 10 results, 0 means none of them is there. It scores search alone: the 15 questions about a date or the first or latest time are scored without the date filter that reads them first in real use, so they pull every row down a little. Script: [scripts/bench_search.py](scripts/bench_search.py). Measured on the laptop above, CPU only: the 0.7.0 and 0.8.0 rows on 30 Nov 2026, the 0.9.0 rows on 4 Dec, and again on 5 Dec on the release code with the same scores.
 
-| Search | All 116 | English (53) | Hindi (30) | Malayalam (31) | Time per question (median) |
-|---|---|---|---|---|---|
-| Keepfold 0.7.0 | 0.638 | n/a | n/a | n/a | n/a |
-| 0.8.0, **Fast** (the default) | 0.743 | n/a | n/a | n/a | n/a |
-| 0.8.0, **Best for meaning** | 0.855 | n/a | n/a | n/a | n/a |
-| 0.8.0, words only (no model downloaded) | 0.735 | n/a | n/a | n/a | n/a |
-| *(0.9.0)* **Fast** | **0.785** | 0.790 | 0.788 | 0.761 | 13 ms |
-| *(0.9.0)* **Best for meaning** | **0.870** | 0.871 | 0.870 | 0.862 | 46 ms |
-| *(0.9.0)* words only | 0.757 | 0.738 | 0.755 | 0.776 | 1 ms |
+| Search | All 116 |
+|---|---|
+| Keepfold 0.7.0 | 0.638 |
+| 0.8.0, **Fast** (the default) | 0.743 |
+| 0.8.0, **Best for meaning** | 0.855 |
+| 0.8.0, words only (no model downloaded) | 0.735 |
+| *(0.9.0)* **Fast** | **0.785** |
+| *(0.9.0)* **Best for meaning** | **0.870** |
+| *(0.9.0)* words only | 0.757 |
 
 On the 23 Chinese questions, 0.9.0 scores 0.947 with Fast, 0.975 with Best for meaning and 0.952 with words only.
 
-38 more questions, written after the 0.8.0 tuning, score about the same (Fast 0.771, Best for meaning 0.891 in 0.9.0). Their scores were read while choosing 0.9.0's word list, so they are no longer fully held out. [docs/benchmarks/search.md](docs/benchmarks/search.md) has them, the scores as an AI app and Chat get them, what the benchmark does not show, and how to run it on your own tool.
+On main on 2 Dec, 38 more questions, written after the 0.8.0 tuning, score Fast 0.771, Best for meaning 0.891. Their scores were read while choosing 0.9.0's word list, so they are no longer fully held out. [docs/benchmarks/search.md](docs/benchmarks/search.md) has them, the scores as an AI app and Chat get them, what the benchmark does not show, and how to run it on your own tool.
 
 What changes in 0.9.0:
 - Hindi and Malayalam words like "की" (of) and "എന്തൊക്കെ" (what all) no longer count as search words, so a page that shares only them is no longer a match.
-- 92 common loanwords (radio, bus, camera and others) meet their Hindi and Malayalam spellings, and words students write in Hindi or Malayalam script, such as इंटरव्यू and അൽഗോരിതം, find English notes on the same thing.
+- 93 common loanwords (radio, bus, camera and others) meet their Hindi and Malayalam spellings, and words students write in Hindi or Malayalam script, such as इंटरव्यू and അൽഗോരിതം, find English notes on the same thing.
 - "My most recent mock interview" puts the pages clearly about it first. Before, every match was sorted by date, so a weak match from last week came first. "The first show I watched on JioHotstar" lists that service's pages oldest first.
 - For `keepfold_recall`, a date in a question is a soft range: pages from that range come first, and pages from other days follow, marked as outside it. Chat stays strict: a question about a day shows only that day's pages, or says it found none.
 - Chinese: a word is found inside a longer run of characters (数据库 finds 关系型数据库的索引), Traditional and Simplified characters find each other, and full-width letters and digits search as plain ones. On 17 Chinese questions, words only went from 0.329 to 0.947, Fast from 0.380 to 0.940 and Best for meaning reached 0.966.
@@ -551,7 +552,7 @@ To choose a search model, open the app's Setup → Search model and click **Use 
 |---|---|---|
 | Model | [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) | EmbeddingGemma 2 ([onnx-community/embeddinggemma-2-ONNX](https://huggingface.co/onnx-community/embeddinggemma-2-ONNX)) |
 | Download | about 65 MB | about 200 MB |
-| Peak memory in the benchmark | about 0.5 GB | more than Fast, see [docs/benchmarks/memory.md](docs/benchmarks/memory.md) |
+| Peak memory in the benchmark | not measured on its own | more than Fast, see [docs/benchmarks/memory.md](docs/benchmarks/memory.md) |
 | Languages | English | many, Hindi and Malayalam among them |
 | Licence | MIT | [Apache 2.0](https://ai.google.dev/gemma/docs/gemma_4_license), with Gemma's prohibited use policy |
 
@@ -585,7 +586,7 @@ Questions such as "which sites did I visit this week?", "summarize my day" or "w
 
 ### The Chat test
 
-The Chat test asks Chat 60 questions about a made-up person and scores each answer in code, with no AI judge (`keepfold chat eval`, or **Run Chat test** in the app). These runs never load a model, so only the questions Keepfold answers from its own data (counts, first and last dates, study states, an empty month, a private project with Private off) can run. The others are shown as needing a local model, not as failures. Source: [src/keepfold/chat_eval.py](src/keepfold/chat_eval.py), run by `readme_numbers.py` as `keepfold chat eval --no-model` does.
+The Chat test asks Chat 60 questions about a made-up person and scores each answer in code, with no AI judge (`keepfold chat eval`, or **Run Chat test** under **Advanced** in the app's Chat settings). These runs never load a model, so only the questions Keepfold answers from its own data (counts, first and last dates, study states, an empty month, a private project with Private off) can run. The others are shown as needing a local model, not as failures. Source: [src/keepfold/chat_eval.py](src/keepfold/chat_eval.py), run by `readme_numbers.py` as `keepfold chat eval --no-model` does.
 
 <!-- numbers:chat-test -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/chat-test-dark.svg"><img src="docs/images/charts/chat-test-light.svg" alt="The Chat test with no model: 27 of 27 data questions passed, 33 need a local model. An exact name: 4 pass, 0 fail, 4 need a model; Plain words: 10 pass, 0 fail, 8 need a model; Other words: 1 pass, 0 fail, 5 need a model; Several pages: 6 pass, 0 fail, 5 need a model; A changed history: 3 pass, 0 fail, 5 need a model; An outdated fact: 0 pass, 0 fail, 2 need a model; Nothing to find: 3 pass, 0 fail, 4 need a model"></picture>
@@ -690,7 +691,6 @@ flowchart TB
         NIGHT["Night pass, off by default<br/>after each chat import, files chats<br/>under your topics, proposes decisions"]
         LLM["Local model, optional<br/>Ollama or LM Studio"]
     end
-    CLOUD["Cloud model<br/>opt-in, off by default"]
     CC & CD & OT -->|MCP| MCP
     MCP & APP -->|reads| GATE
     GATE --> SRCH & FOLD
@@ -703,7 +703,6 @@ flowchart TB
     BS --> SRCH
     LLM -.->|Chat answers| APP
     LLM -.->|sorts and summarises| BR
-    BR -.->|"only 'cloud may read' categories"| CLOUD
 ```
 
 ### How a question is searched
@@ -827,7 +826,7 @@ Always run Python through `uv run`. Tests use only synthetic data in `tests/fixt
 - **The `/keepfold` skill:** edit `skills/keepfold/`, then run `uv run python scripts/build_skills.py` to refresh the plugin copy and `dist/keepfold-skill.zip`.
 - **A demo vault:** `uv run keepfold init <folder>` then `uv run python scripts/make_demo_vault.py <folder>` fills a throwaway vault with Sam, the made-up student, and made-up study history, as in the screenshots. Never point it at a real vault.
 
-Layout in brief: `src/keepfold/` is the Python package (`vault.py` for every write, `events.py` for the log, `levels.py` for the folds, `planner/` for Today, `tools/` for the tools (`mcp_server.py` serves them), `cli/` for the commands, `app/` for the Keepfold app, `browse/` for browsing); `src/keepfold/assets/` holds the dashboard and app pages; `plugin/` is the Claude Code plugin.
+Layout in brief: `src/keepfold/` is the Python package (`vault/` for every write, `events.py` for the log, `levels/` for the folds, `planner/` for Today, `tools/` for the tools (`mcp_server.py` serves them), `cli/` for the commands, `app/` for the Keepfold app, `browse/` for browsing); `src/keepfold/assets/` holds the dashboard and app pages; `plugin/` is the Claude Code plugin.
 
 ## Found a problem?
 
@@ -835,13 +834,22 @@ In the app, open Status, then Something not working?, and press Copy details: it
 
 ## Thanks
 
-Keepfold learned from other open-source memory projects. These are the ones an idea in Keepfold came from. We took ideas, not code, and wrote our own version of each.
+Keepfold learned from other open-source projects. These are the ones an idea in Keepfold came from. We took ideas, plus two small code ports, both listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): the secret-detection rules adapted from gitleaks (MIT) and the Zawgyi detector and converter ported from google/myanmar-tools (Apache-2.0). Everything else we wrote ourselves.
 
-- [Agent Memory Atlas](https://github.com/neoneye/agent-memory-atlas): a code-grounded guide to over 900 memory systems. It is how we found the projects below.
-- [Graft](https://github.com/AEndrix03/Graft) and [eidetic](https://github.com/LARIkoz/eidetic): labelling thin matches as weak instead of passing them on as answers. When a search runs on words alone, `keepfold_recall` now marks such hits as weak and names the missing word.
-- [OpenCC](https://github.com/BYVoid/OpenCC): Chinese search uses its Traditional-to-Simplified character table (Apache-2.0), so a Traditional query finds a Simplified note and back.
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent) (MIT): ideas from its memory system. The Chat knows you from a few core lines, each prompt carries only what changed, playbooks an agent writes wait for your review, a save nudge comes every few turns, memory lines are checked for injected and invisible characters, and crowded or unused lines go to Review. `keepfold import hermes` reads its memory files and sessions.
+- [Harness²](https://github.com/google-research/harness2) (Apache-2.0): the four lesson verdicts, helped, hurt, no effect and confounded, so a lesson records what it did rather than only what it said.
+- [memhtml](https://github.com/memhtml/memhtml) (Apache-2.0): its point that a half-embedded vault should not be ranked on partial vectors. Pages without a vector yet rank by their words alone, and the benchmark scored that above its fix of dropping the meaning arm.
+- [claude-mem-lite](https://github.com/sdsrss/claude-mem-lite) (MIT): Chinese search indexes overlapping two-character pieces on both the index and the query side, with a Chinese stop list.
+- [GoodMemory](https://github.com/hjqcan/GoodMemory) (MIT): overlapping two-character windows for Chinese keyword search, which Keepfold's Han columns follow.
+- [OpenCC](https://github.com/BYVoid/OpenCC) (Apache-2.0): Chinese search uses its Traditional-to-Simplified character table, so a Traditional query finds a Simplified note and back.
+- [textfold](https://github.com/chenxiachan/textfold): a stop list of common Chinese question bigrams, so question words do not count as search terms.
+- [Graft](https://github.com/AEndrix03/Graft) and [eidetic](https://github.com/LARIkoz/eidetic): labelling thin matches as weak instead of passing them on as answers. When a search runs on words alone, `keepfold_recall` now marks such hits as weak and names the missing word.
+- [gitleaks](https://github.com/gitleaks/gitleaks) (MIT): secret patterns for writes and the clip path, adapted by hand. The notice is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- [NEOTH](https://github.com/The-Geek-Freaks/NEOTH): a forget also clears the log rows still waiting to be written.
+- [Portable Memory](https://github.com/MacPaw/portable-memory) (spec): the `mem` export format follows its spec, so a Keepfold export can be read by other tools.
+- [Google myanmar-tools](https://github.com/google/myanmar-tools) (Apache-2.0): Zawgyi detection and conversion are ported from it. The licence is in `src/keepfold/assets/zawgyi.LICENSE.txt`.
 - [ECC](https://github.com/affaan-m/ECC) (MIT): its skill-scout vetting steps and handoff checklist became two starter playbooks, `adopt-a-skill` and `hand-off-to-another-ai`. Notice in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- [Agent Memory Atlas](https://github.com/neoneye/agent-memory-atlas): a code-grounded guide to over 900 memory systems. It is how we found the projects above, and one of its reviews of Keepfold led to a change in how promoted reflections need your ask.
 
 ## MIT and Business
 

@@ -5,12 +5,14 @@
 
 # Hireex
 
+[![Release v0.8.0](https://img.shields.io/badge/release-v0.8.0-206455)](https://github.com/sipyourdrink-ltd/hireex/releases/tag/v0.8.0)
+
 **A local workspace for your job search.**
 
 For people who want to collect vacancies, compare them with their profile, and keep applications and notes in one place.
 You choose the AI model, or leave AI off. Your installation holds your data.
 
-**License:** non-profit, with custom terms: the [Hireex Job Seeker License 1.0](LICENSE). Free of charge for job seekers. Source-available, not open source.
+**License:** free for job seekers and not sold, with custom terms: the [Hireex Job Seeker License 1.0](LICENSE). Source-available, not open source.
 
 ## Find real openings first
 
@@ -28,13 +30,15 @@ the criteria only on a private device. Browser saves are separate from Lite.
 
 [Coverage, ranking, privacy and recovery](docs/live-search.md)
 
-**In this checkout after 0.7.** [Ask your own assistant to assess up to five openings](docs/assistant-review.md) from the public search or your local Lite collection. It uses your existing client and may count against your plan. Review the data before sharing. No separate key is required. The one-time chat preview and optional bounded daily checks are separate from the tagged Docker image.
+**In the 0.8.0 source checkout.** [Ask your own assistant to assess up to five openings](docs/assistant-review.md) from the public search or your local Lite collection. It uses your existing client and may count against your plan. Review the data before sharing. No separate key is required. The one-time chat preview and optional bounded daily checks are separate from the tagged Docker image.
 
 ## Set up with Claude Code
 
 <a href="https://claude.com/#gh-light-mode-only"><img src="docs/assets/hireex-recommends-claude-light.svg?v=editorial-2#gh-light-mode-only" width="157" height="20" alt="Hireex recommends Claude"></a><a href="https://claude.com/#gh-dark-mode-only"><img src="docs/assets/hireex-recommends-claude-dark.svg?v=editorial-2#gh-dark-mode-only" width="157" height="20" alt="Hireex recommends Claude"></a>
 
 **We recommend Claude Code.** Paste the prompt into Claude Code or another local coding agent on your computer and answer its questions.
+
+Hireex is independent. It is not affiliated with or endorsed by Anthropic, OpenAI, job boards or employers, and is not paid for this recommendation. Other local MCP clients can be set up too; [assistant compatibility](docs/assistant-compatibility.md) records what has been checked, and much of it is still unknown. Hireex also runs with AI turned off.
 
 ```text
 Find up to five current openings with Hireex from https://github.com/sipyourdrink-ltd/hireex using the CV I provide. Start with the first search in docs/live-search.md in the reviewed checkout. Follow skills/hireex-setup/SKILL.md and docs/agent-setup.md.
@@ -57,10 +61,10 @@ details. [Use only the review tool](docs/job-review.md) to limit this connection
 
 ## One-line install
 
-With Docker running, this pulls the verified **0.7** image and starts Hireex at [localhost:8080](http://localhost:8080):
+With Docker running, this pulls the verified **0.8.0** image and starts Hireex at [localhost:8080](http://localhost:8080):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/sipyourdrink-ltd/hireex/4322269bd9f556d296bddf264d2b0cc960da944f/install.sh | HIREEX_VERSION=v0.7.0 HIREEX_IMAGE_DIGEST=sha256:333a80b415a9600532afc77a0cca23ca23b0ec63eb00764880c613a6f190c781 sh
+curl -fsSL https://raw.githubusercontent.com/sipyourdrink-ltd/hireex/a55c690c29869cdc962490ccd9e5cf895675d623/install.sh | HIREEX_VERSION=v0.8.0 HIREEX_IMAGE_DIGEST=sha256:8dc9a7ee064ae83147c23404ff8da49ab6674194358677d22005f1dc81fe7626 sh
 ```
 
 Prefer to build from source? See [Start with Docker](#start-with-docker).
@@ -161,9 +165,9 @@ before confirming a proposed status. The message stays in the browser.
 ## Choose sources
 
 All sources start **off**.
-The registry includes Greenhouse, Lever, Ashby, RemoteOK, SmartRecruiters, Workable, Rippling, Airtable and the bundled Jobicy adapter.
+The registry includes Greenhouse, Lever, RemoteOK, Workable, Rippling and the bundled Jobicy adapter. Ashby and SmartRecruiters are listed as unavailable because their `robots.txt` refuses automated reading. Employers can [ask to be left out](docs/employer-requests.md).
 
-- Airtable accepts a CSV you are allowed to use. Live imports require your own view URL and authorized API access. No view is preselected.
+- Airtable accepts a CSV you are allowed to use. Live reading of shared views is unavailable.
 - Jobicy needs no key and enforces a shared refresh interval; an early retry is shown as deferred.
 - LinkedIn is listed as unavailable until an approved read API integration exists. No LinkedIn scraper is included.
 
@@ -261,11 +265,11 @@ The local Docker image runs these services together and serves the UI and API fr
 
 ## License
 
-Hireex is source-available under a non-profit license with custom terms, the [Hireex Job Seeker License 1.0](LICENSE).
+Hireex is source-available under a license with custom terms, the [Hireex Job Seeker License 1.0](LICENSE). It is free for job seekers and not sold.
 
 - Free for your own job search.
 - Free to change and extend, including with your own plugins.
-- Free to run for other people, as long as the service stays free of charge, asks for no payment details, and collects no marketing or analytics data.
+- Free to run for other people, under all the conditions in [sections 8 and 9 of the license](LICENSE).
 - Commercial use is not permitted. For that reason this is not an open-source license.
 
 [The license in plain words](docs/license-summary.md) · [Maintainer commitment](COMMITMENT.md) · [Use of the name](TRADEMARKS.md)

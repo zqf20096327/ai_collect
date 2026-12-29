@@ -2,13 +2,17 @@
 
 **English** | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
-**This is an AI trading system: most of the time I think AI is smarter than I am — give them the same information and in theory they should make better judgments than I can, which is why this project exists. A word of caution though: this project is not suited to high-frequency trading, nor to Meme coins heavily manipulated by market makers. Swing trading is recommended, with an AI polling interval of 15-30 minutes. Good luck.**
+**This is an AI market-watching system, and it can also be an AI trading system: it checks the market and your trading symbols every N minutes; if you'd like, it can also review your positions and give suggestions, or even place orders for you, reporting back through Telegram or the UI dashboard. A word of caution though: this project is not suited to high-frequency trading, nor to Meme coins heavily manipulated by market makers. Swing trading is recommended, with an AI polling interval of 15-60 minutes. Good luck.**
 
 ![Go](https://img.shields.io/badge/backend-Go-00ADD8?logo=go&logoColor=white)
 ![React](https://img.shields.io/badge/frontend-React-61DAFB?logo=react&logoColor=white)
 ![Docker](https://img.shields.io/badge/deploy-Docker-2496ED?logo=docker&logoColor=white)
 ![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Exchanges](https://img.shields.io/badge/exchanges-5-FFA500)
+
+<p align="center">
+  <img src="./docs/screenshot-telegram.png" width="560" alt="Telegram market-watching alerts" />
+</p>
 
 <p align="center">
   <img src="./docs/screenshot-dryrun.png" width="860" alt="Strategy Dry-Run: live market context injected into the AI prompt via free public feeds" />
@@ -142,6 +146,7 @@ Make sure you have **no open positions** and match your exchange's position mode
 - **Keyless Market Intelligence (Zero API Keys)**: Multi-TF order flow, spot-vs-perp divergence, multi-exchange live liquidations, cross-exchange funding & basis, 30-day volume profile, Deribit options data, and macro context (`QQQ`, `DXY`, `VIX`, `US10Y`, `BTC.D`) — all sourced from exchange public APIs and free macro feeds, toggleable in Strategy Studio. No paid market-data subscriptions needed.
 - **Hourly ML Short Pool Radar**: Switch between fixed watchlists, an hourly 180-day `4h → 48h` Meta-LGBM short radar, or hybrid mode—complete with `FundGuard` to skip extreme 1h negative-funding traps.
 - **Code-Enforced Hard Risk Controls**: Interlocked leverage & single-coin notional caps, mandatory exchange stop-losses on opens and scaling (auto market-closes unprotected exposure if SL placement fails), code-level auto-breakeven and ATR chandelier trailing stops that only ever tighten in your favor, re-entry cooldowns, and price-based drawdown take-profit.
+- **Risk-Free AI Market Watch**: Switch a trader to read-only "Watch AI" mode — the AI analyzes the market and gives action suggestions on your schedule but never places an order, never touches your funds, and stays off the leaderboard. No exchange account needed; pair it with Telegram to get action and protection alerts pushed to your phone.
 - **Clean Incremental Sync & Trader Isolation**: Resumes cleanly from the last recorded fill across restarts without dragging in old account history; each trader's ledger and config stay isolated and delete cleanly.
 
 ---

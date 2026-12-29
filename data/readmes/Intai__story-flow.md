@@ -4,11 +4,11 @@ This workflow leverages Claude Code to automate and streamline software developm
 
 ### Prerequisite
 
-- Story readiness: The story in your story tracker (e.g. Jira, ClickUp, Azure DevOps) has been groomed, refined, and story-pointed. Acceptance criteria are clearly defined.
+- Story readiness: The story, or the set of stories that make up a larger feature, in your story tracker (e.g. Jira, ClickUp, Azure DevOps) has been groomed, refined, and story-pointed. Acceptance criteria are clearly defined for each story.
 
   > 💡 **Stories not ready yet?** Use [design-flow](plugins/design-flow) to explore product design, establish a style guide, create UI designs, and break the feature into epics and stories collaboratively with Claude before grooming.
 
-- Team alignment: All scrum team members understand the feature, including edge cases, error handling, and expected outcomes.
+- Team alignment: All scrum team members have walked through the feature and explored its edge cases, error handling, and expected outcomes together. Any gaps found are captured in the stories.
 - Tool access: Every tool your project uses is installed and logged in before you start. Tools are critical for Claude to produce reliable results: they let it read the real story, design, data, and logs instead of guessing, and verify its work against the running app.
   - MCP servers, e.g. Jira, Figma, Playwright, Sentry, Datadog, Grafana. Add to project's `.mcp.json`, then run `/mcp` to log in and verify connection status.
   - CLIs, e.g. `gh`, `glab`, `az`, `aws`, `sqlcmd`, `psql`, `mongosh`, `terraform`, `kubectl`, `docker`. Confirm each is authenticated (e.g. `gh auth status`, `az account show`).
@@ -150,14 +150,21 @@ This workflow leverages Claude Code to automate and streamline software developm
 - **Run the whole workflow autonomously** \
   Prompt in **auto mode**: \
   `/deliver-story PROJ-123` to deliver a story from a story tracker, or \
-  `/deliver-story PROJ-123 PROJ-124` to deliver from several tickets, or \
-  `/deliver-story "feature description"` to deliver from a feature description.
+  `/deliver-story PROJ-123 PROJ-124` to deliver from several tickets.
 
-  Runs steps 1–9 with no stop for humans, for stories that are ready. It drafts the story markdown, accepting a slice split if one is proposed, and reviews it. It settles every discussion point and risk by having one subagent propose an approach backed by evidence from the codebase while a fresh subagent tries to break it. It then analyzes task dependencies, commits the story markdown as the branch's first commit, and implements the story. Finally it records the scenarios as Playwright specs, opens the pull request and prepares it for review.
+  Runs steps 1–9 with no stop for humans, from drafting the story to a pull request prepared for review. It never merges.
 
-  Skips the design pull request (step 4): the team reviews the design in the final pull request instead. Its "Autonomous decisions" section lists every decision the run made and flags the ones its subagents disputed. A pull request with an unresolved blocker opens as a draft titled `[Blocked]`. It never merges.
+  **Important:** Only for tickets that leave no product questions open, as nobody is there to clarify:
+  - A story needs complete acceptance criteria, including edge cases and error handling.
+  - A bug needs the expected behaviour, and either reliable reproduction steps or an exception with a stack trace that points to the code.
 
-  Needs every tool listed in the prerequisites, already authenticated: the story tracker MCP, the code host CLI (e.g. `gh`) and the Playwright MCP with `BASE_URL`. To run it from a pipeline: `claude -p "/deliver-story PROJ-123" --permission-mode auto`.
+  **What to expect:**
+  - Technical discussion points and risks are settled by two subagents: one proposes an approach backed by evidence from the codebase, another tries to break it.
+  - If a product question is still open, it stops before writing any code and reports the questions.
+  - There is no design pull request (step 4). The team reviews the design in the final pull request, which lists every autonomous decision and flags the disputed ones.
+  - A pull request with an unresolved blocker opens as a draft titled `[Blocked]`.
+
+  Needs the story tracker MCP, the code host CLI (e.g. `gh`) and the Playwright MCP with `BASE_URL`, all authenticated. To run it from a pipeline: `claude -p "/deliver-story PROJ-123" --permission-mode auto`.
 
 ### Extension
 

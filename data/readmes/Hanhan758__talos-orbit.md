@@ -4,13 +4,31 @@
 
 **macOS 14 及以上 · Apple Silicon · SwiftUI + Rust**
 
-[下载 v2.6.0（arm64 DMG）](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.0/TALOS-Orbit-2.6.0-arm64.dmg)（[SHA-256](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.0/TALOS-Orbit-2.6.0-arm64.dmg.sha256)） · [下载 v2.6.0（arm64 ZIP）](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.0/TALOS-Orbit-2.6.0-arm64.zip)（[SHA-256](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.0/TALOS-Orbit-2.6.0-arm64.zip.sha256)） · [发行说明](https://github.com/Hanhan758/talos-orbit/releases/tag/v2.6.0) · [安装与升级](#安装与升级) · [终端命令](#终端命令) · [隐私与安全](PRIVACY.md) · [许可](#许可)
+[下载 v2.6.2（arm64 DMG）](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.2/TALOS-Orbit-2.6.2-arm64.dmg)（[SHA-256](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.2/TALOS-Orbit-2.6.2-arm64.dmg.sha256)） · [下载 v2.6.2（arm64 ZIP）](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.2/TALOS-Orbit-2.6.2-arm64.zip)（[SHA-256](https://github.com/Hanhan758/talos-orbit/releases/download/v2.6.2/TALOS-Orbit-2.6.2-arm64.zip.sha256)） · [发行说明](https://github.com/Hanhan758/talos-orbit/releases/tag/v2.6.2) · [安装与升级](#安装与升级) · [终端命令](#终端命令) · [隐私与安全](PRIVACY.md) · [许可](#许可)
 
 ![Orbit 浅色概览，磁盘容量圆环、系统活动与 AI 生态空间入口](https://raw.githubusercontent.com/Hanhan758/talos-orbit/v2.6.0/docs/screenshots/09-overview-light.png)
 
 本页 20 张截图均由 v2.6.0 SwiftUI 界面使用合成示例数据离屏渲染（2240×1440 sRGB），未采集个人文件、本机路径或真实用量。部分原生控件和材质使用静态兼容样式，路径、项目及读数仅作演示。
 
-## v2.6.0 有什么变化
+## v2.6.2 有什么变化
+
+| 操作 | 新版行为 |
+| --- | --- |
+| 修复单次状态采样进程 CPU 为零 | 修复 `status` / MCP `orbit_status` 单次采样在 macOS `sysinfo` 首次刷新未建立进程时间基线且等待窗口低于 `MINIMUM_CPU_UPDATE_INTERVAL (200ms)` 导致的 `topCpuProcesses` 全为 `0.0%` 与网卡速率归零问题，恢复真实进程 CPU 排行与实时吞吐采样。 |
+| 解锁 `uv` `archive-v0` 安全缓存 | 在继续严格拦截文件级凭据（`.env`、同名 `credentials` 文件、私钥）与数据库红线的前提下，放行 `~/.cache/uv/archive-v0` 内第三方 Python wheel 解压产生的 `credentials/`、`mail/`、`messages/`、`customers/`、`secrets/` 源码子模块目录，准确按 APFS 独占块统计可安全回收的 `uv` 缓存。 |
+| 消除腾讯系 Bugly SDK 孤儿误报 | `orphans` 伴随白名单补充 `com.tencent.tds.bugly`（仅在微信、腾讯会议、QQ 音乐或 QQ 已安装时生效；全部卸载后仍可正常检出）。 |
+| 消除 AI 审计父子重复计容并扩展覆盖 | `ai-audit` 对同时命中的父子目录规则（如 `.codex` 与 `.codex/log`、`.local/share/opencode` 与 `log`）自动从父级保护项扣除最大直接子规则字节数，消除重复计容；同步补全 Chrome 端侧模型（`OptGuideOnDeviceModel`）、Claude Desktop 本地会话/沙箱、DeepSeek Harness 运行时/会话/附件与 OpenCode 数据目录的保护性盘点。 |
+
+> 历史版本 `v2.6.1` 主要变更（已包含于本版）：
+
+| 操作 | 新版行为 |
+| --- | --- |
+| 消除孤立残留误报 | `orphans` 扫描现已自动识别已安装应用内部嵌套的 Helper / PlugIn / LoginItem Bundle ID、跨 TLD 同名包（如 `org.freecad.FreeCAD` 与 `com.freecad.FreeCAD.plist`）、活跃 `LaunchAgents` / `LaunchDaemons` Label 以及已安装主应用的官方伴随前缀，不再将 Docker、FreeCAD、Epic Games、腾讯会议、Google Keystone 等在用应用组件误判为卸载残留。 |
+| 修复端口孤儿守护误判 | `ports` 进程血缘归因新增 `launchctl list` 活跃服务核对：由 `LaunchAgent` 正常托管的本地常驻服务（如 `noos`、本地模型网关等 `ppid=1` 守护进程）不再误标为「脱离宿主的孤儿节点」，改为精确展示 `LaunchAgent (<label>)`。 |
+| 扩展缓存与 AI 资产覆盖 | 在严格保留数据库（`.db`/`.sqlite`）、硬凭据（`.env`/私钥）与私密目录红线的前提下，放行 `Library/Caches/Homebrew` 下载缓存、标准 `Library/Caches/<app>/Cache.db` 及 `~/.cache/uv` 干净子目录；`ai-audit` 同步补全 `~/Models`、`ModelScope`、Antigravity（`conversations`/`scratch`/更新缓存）、Codex 缓存、Claude Code 与 Gemini CLI 任务记录覆盖。 |
+| 改进 CLI 目录参数兼容 | `projects-audit`、`backup-audit`、`duplicates-plan` 与 `growth-scan` 新增直接命令行 `--path <目录>` / `--root <目录>` 与位置目录参数支持（同时兼容 stdin `path` / `root` JSON 字段），并更新 `--help`、`llms.txt` 与 Agent 技能文档。 |
+
+> 历史版本 `v2.6.0` 主要变更（已包含于本版）：
 
 | 操作 | 新版行为 |
 | --- | --- |
@@ -188,24 +206,24 @@
 
 ### 下载应用
 
-1. 从 [GitHub Release](https://github.com/Hanhan758/talos-orbit/releases/tag/v2.6.0) 下载磁盘映像 `TALOS-Orbit-2.6.0-arm64.dmg` 或压缩包 `TALOS-Orbit-2.6.0-arm64.zip`（建议同时下载对应的 `.sha256` 校验文件）。
-2. 在下载目录运行下方命令，将输出与[发行页](https://github.com/Hanhan758/talos-orbit/releases/tag/v2.6.0)上的 SHA-256 对照。若不一致，请勿打开。
+1. 从 [GitHub Release](https://github.com/Hanhan758/talos-orbit/releases/tag/v2.6.2) 下载磁盘映像 `TALOS-Orbit-2.6.2-arm64.dmg` 或压缩包 `TALOS-Orbit-2.6.2-arm64.zip`（建议同时下载对应的 `.sha256` 校验文件）。
+2. 在下载目录运行下方命令，将输出与[发行页](https://github.com/Hanhan758/talos-orbit/releases/tag/v2.6.2)上的 SHA-256 对照。若不一致，请勿打开。
 3. 升级前先在菜单栏退出 Orbit。双击挂载 DMG（或解压 ZIP），将 `TALOS Orbit.app` 拖到“应用程序”文件夹。
 
 ```sh
 # 核验 DMG 磁盘映像
-shasum -a 256 TALOS-Orbit-2.6.0-arm64.dmg
-shasum -a 256 -c TALOS-Orbit-2.6.0-arm64.dmg.sha256
+shasum -a 256 TALOS-Orbit-2.6.2-arm64.dmg
+shasum -a 256 -c TALOS-Orbit-2.6.2-arm64.dmg.sha256
 
 # 核验 ZIP 压缩包
-shasum -a 256 TALOS-Orbit-2.6.0-arm64.zip
-shasum -a 256 -c TALOS-Orbit-2.6.0-arm64.zip.sha256
+shasum -a 256 TALOS-Orbit-2.6.2-arm64.zip
+shasum -a 256 -c TALOS-Orbit-2.6.2-arm64.zip.sha256
 ```
 
-已发布的 `v2.6.0` 安装包 SHA-256 摘要：
+已发布的 `v2.6.2` 安装包 SHA-256 摘要：
 
-- `TALOS-Orbit-2.6.0-arm64.dmg`：`2907b914f19fb94048f414ce632ce15af11e4aa32584350b5494fc0470b095de`
-- `TALOS-Orbit-2.6.0-arm64.zip`：`142f9751c187958a7af5d2700b0dd96c2ad1e6cf043370a1c6156c69af3a4868`（与 Homebrew Cask 配方一致）
+- `TALOS-Orbit-2.6.2-arm64.dmg`：`ae51e90ca8c601a6f33e8ce060077a4c7e4edbf89662cf50ceb18e266fdec841`
+- `TALOS-Orbit-2.6.2-arm64.zip`：`aea9650cbdfca3dd861d2ac9e8c87efcf3cd80fe8fc57547b01ca024e8884add`（与 Homebrew Cask 配方一致）
 
 本版主程序与引擎使用本地 ad-hoc 签名，已启用 Hardened Runtime。未使用 Developer ID，未经过 Apple 公证。macOS 可能阻止首次启动。如果系统无法验证来源，请核对下载地址和摘要，或按下方说明从源码构建。
 
@@ -233,6 +251,7 @@ orbit ai-audit           # 只读盘点 AI 资产
 orbit clean --dry-run    # 预览缓存清单
 orbit orphans --dry-run  # 预览疑似卸载残留
 orbit ports              # 查看监听端口
+orbit projects-audit --path <目录> --json  # 核查本地工作树、分支合入与未提交状态
 orbit tools              # 查看开发工具
 orbit updates --json     # 联网核对所有更新来源，返回 findings、items 与 warnings，不创建执行计划
 orbit status --json      # 供脚本读取

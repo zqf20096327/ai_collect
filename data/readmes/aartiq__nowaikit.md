@@ -16,7 +16,7 @@ The Most Comprehensive ServiceNow AI Toolkit
 
 </div>
 
-Connect Claude, Claude Code, Codex, GitHub Copilot, Grok Build (Cursor), Gemini or any MCP client to ServiceNow and work in plain English across ITSM, ITOM, CMDB, HRSD, CSM, Flow Designer, scripting and portal. Free, with 500+ tools and 40 AI skills, and no extra ServiceNow AI licence needed. Your AI finds the right tool on demand, so token use stays low. It's governed too: your ServiceNow roles, your approvals and an audit log of every write.
+Connect Claude, Claude Code, Codex, GitHub Copilot, Grok Build (Cursor), Gemini or any MCP client to ServiceNow and work in plain English across ITSM, ITOM, CMDB, HRSD, CSM, Flow Designer, scripting and portal. Free, with 600+ tools and 40 AI skills, and no extra ServiceNow AI licence needed. Your AI finds the right tool on demand, so token use stays low. It's governed too: your ServiceNow roles, your approvals and an audit log of every write.
 
 ## Connect in minutes
 
@@ -41,18 +41,9 @@ nowaikit setup
 
 ## Get started (2 minutes)
 
-> Requires **Node.js 20+**.
+You need Node.js 20 or later. The wizard connects you to ServiceNow and writes your AI client's config. Choose **Browser sign-in** and your browser opens ServiceNow: choose Allow, and there's nothing to type or store. An admin switches it on once for the company with [one script](https://mcp.nowaikit.com/enable). Admins can also pick the ServiceNow SDK sign-in, which needs no preparation. OAuth with your own app and user name and password still work.
 
-**1. Install and run the wizard.** It connects you to ServiceNow and writes your AI client's config for you.
-
-```bash
-npm install -g nowaikit
-nowaikit setup
-```
-
-For OAuth the wizard signs in once, detects an existing OAuth app or creates one for you (with an admin sign-in), or falls back to username and password. No manual OAuth app steps. It creates the app with JWT tokens and the scopes ServiceNow's MCP servers and A2A agents expect, and on newer releases it uses a public client with PKCE (no secret).
-
-**2. Check everything.**
+**1. Check everything.**
 
 ```bash
 nowaikit doctor
@@ -60,13 +51,13 @@ nowaikit doctor
 
 It tests your instance, login, roles and AI client configs and prints a fix for anything that's wrong.
 
-**3. Sign in as yourself (per-user OAuth only).** Each user runs this once. The browser opens, you approve, and your queries run in your own ServiceNow permission context. If port 8765 is busy it falls back to 8766 or 8767.
+**2. Sign in again later.** Setup signs you in the first time. Run this when a sign-in has ended or for another person. The browser opens, you choose Allow, and your queries run with your own ServiceNow roles.
 
 ```bash
 nowaikit auth login
 ```
 
-**4. Restart your AI client** (Claude Desktop, Cursor, VS Code and so on) and start asking.
+**3. Restart your AI client** (Claude, ChatGPT desktop, VS Code, Grok Build (Cursor) and so on) and start asking.
 
 **Keeping it up to date:** NowAIKit checks on startup and, when a newer version is out, asks a single **"Update now?"**. Say yes and it updates itself. You can also run `nowaikit update` any time, or `npm install -g nowaikit@latest`.
 
@@ -109,8 +100,8 @@ Every package below runs the same `nowaikit` npm package in lean mode with no cr
 | Google Antigravity | `agy plugin install ./clients/antigravity/nowaikit` from a clone of this repo | `clients/antigravity/nowaikit` |
 | Continue | Copy `clients/continue/nowaikit.yaml` into `.continue/mcpServers/` | `clients/continue` |
 | Cline | Ask Cline to install from this repo; it follows `llms-install.md` | `llms-install.md` |
-| Claude Desktop, Windsurf (now Devin Desktop) | `npx nowaikit setup` writes the config for you, or see [client setup](docs/CLIENT_SETUP.md) | |
-| Zed, JetBrains, Goose, LM Studio | Add a local MCP server with the command `npx` and the arguments `-y nowaikit` | |
+| Claude Desktop, ChatGPT desktop, Devin Desktop (Windsurf), LM Studio, Junie, OpenCode, Visual Studio | `npx nowaikit setup` finds the app and writes the config for you, or see [client setup](docs/CLIENT_SETUP.md) | |
+| Zed, JetBrains AI Assistant, Goose | Add a local MCP server with the command `npx` and the arguments `-y nowaikit` | |
 
 One-click install links (paste into your browser if your markdown viewer doesn't open them):
 
@@ -167,32 +158,35 @@ Set `SN_PERSONA` (or `--persona`) to a short name, or `MCP_TOOL_PACKAGE` to the 
 
 | `SN_PERSONA` | `MCP_TOOL_PACKAGE` | Tools |
 |--------------|--------------------|------:|
-| `full` | `full` (default) | 500+ |
+| `full` | `full` (default) | 600+ |
 | `itsm` | `service_desk` | 27 |
 | `change` | `change_coordinator` | 21 |
 | `knowledge` | `knowledge_author` | 14 |
-| `catalog` | `catalog_builder` | 17 |
-| `admin` | `system_administrator` | 96 |
-| `developer` | `platform_developer` | 78 |
+| `catalog` | `catalog_builder` | 18 |
+| `admin` | `system_administrator` | 104 |
+| `developer` | `platform_developer` | 90 |
 | `itom` | `itom_engineer` | 28 |
 | `agile` | `agile_manager` | 14 |
 | `ai` | `ai_developer` | 95 |
 | `portal` | `portal_developer` | 38 |
 | `integration` | `integration_engineer` | 35 |
-| `devops` | `devops_engineer` | 28 |
+| `devops` | `devops_engineer` | 36 |
 | `itam` | `itam_analyst` | 13 |
 
 ---
 
-## What's new in 5.3
+## What it covers
 
-- **Field service and price books.** Tools for dispatchers and FSM admins, and CPQ price list changes that preview every dependent record first. See [Field service](docs/FIELD_SERVICE.md).
-- **Records workspace in the chat.** `open_workspace` shows a live records list with presets, search and paging, and opens rows in the record form.
-- **ServiceNow's own MCP servers.** Check the ITSM, CMDB, ITOM and SPM MCP servers on your instance and send a request to the right one.
-- **Craft Sharing Protocol.** Read verified crafts and draft new ones from a fix. See [CSP](docs/CSP.md).
-- **Plugins for your AI tool.** NowAIKit and its skills in one bundle. See [Install as a plugin](#install-as-a-plugin).
+- **Service desk and ITSM:** incidents, problems, changes, requests, approvals, SLAs and knowledge.
+- **CMDB and ITOM:** CIs and relationships, impact, data quality, duplicates, discovery and service maps.
+- **HR, customer and field service:** HR cases and onboarding, customer cases and accounts, dispatch, and CPQ price lists.
+- **Security and risk:** security incidents, vulnerabilities and KEV deadlines, GRC, ACLs and access reviews.
+- **Platform development:** business rules, script includes, flows, catalog items, portals, UI Builder, scoped apps and the ServiceNow SDK (Fluent), built to [your team's own standards](docs/TEAM_STANDARDS.md).
+- **Testing and release:** [write and run ATF tests](docs/ATF.md), scan the instance, and [move update sets between instances](docs/UPDATE_SETS.md) with every preview problem explained.
+- **AI on your instance:** Otto (Now Assist) skills, AI agents, AI Control Tower, and ServiceNow's own MCP servers and A2A agents.
+- **Reports:** 40 AI skills for scans, reviews, builds and documentation, as branded PDF, PowerPoint or Word, on demand or [on a schedule](docs/SKILLS_AND_REPORTS.md#scheduled-reports).
 
-Updating? Read [Upgrading to 5.3](docs/RELEASE-5.3.md). Every version is in the [changelog](CHANGELOG.md).
+New in each version: [changelog](CHANGELOG.md).
 
 ---
 
@@ -219,7 +213,7 @@ Start at the **[documentation index](docs/README.md)**. Highlights:
 | [Installation](docs/INSTALLATION.md), [Client setup](docs/CLIENT_SETUP.md) | [All tools](docs/TOOLS.md), [Tool packages and discovery](docs/TOOL_PACKAGES.md) |
 | [Configuration reference](docs/CONFIGURATION.md), [Multi-instance](docs/MULTI_INSTANCE.md) | [OAuth setup](docs/SERVICENOW_OAUTH_SETUP.md), [Delegated auth](docs/DELEGATED_AUTH.md) |
 | [Scripting](docs/SCRIPTING.md), [ATF](docs/ATF.md), [Reporting](docs/REPORTING.md) | [Skills and branded reports](docs/SKILLS_AND_REPORTS.md), [Now Assist](docs/NOW_ASSIST.md) |
-| [Field service and price books](docs/FIELD_SERVICE.md) | [Craft Sharing Protocol](docs/CSP.md) |
+| [Update sets](docs/UPDATE_SETS.md), [Team standards](docs/TEAM_STANDARDS.md) | [Field service and price books](docs/FIELD_SERVICE.md), [Craft Sharing Protocol](docs/CSP.md) |
 
 Full guides and product home: **[nowaikit.com](https://nowaikit.com)**
 

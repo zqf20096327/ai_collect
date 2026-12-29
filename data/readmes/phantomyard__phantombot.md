@@ -52,7 +52,7 @@ Phantombot is the agent runtime of [**Phantomyard**](https://phantomyard.ai):
 Handoffs use @mentions, sent as text even from voice replies.
 `SILENT` quiets replies and scheduled group-loops; accidental empties recover.
 Queued phantom handoffs combine oldest first; each counts toward a 10,000-handoff budget.
-Phantoms lead with [cards](docs/how-to/phantomchat-cards.md), never in voice, only to apps that draw them.
+Phantoms lead with [cards](docs/how-to/phantomchat-cards.md), never in voice, only to apps that draw them. A reply over 50 words becomes a card.
 Deletes [propagate](docs/how-to/channels.md#delete-a-message-for-everyone).
 
 ## Built-in web browser
@@ -85,7 +85,7 @@ background service. You only need a model-provider API key.
 Each `v1.1.N` release ships phantombot and signed Desktop installers, built
 from one commit; Stable and Preview update both. Desktop's `phantomyard-ai`
 binary is also a command line on the same personas
-([details](app/README.md#running-it)):
+([details](app/README.md#running-it)), also as `phantombot`:
 
 ```bash
 phantomyard-ai                # terminal app (Desktop when there is no terminal)

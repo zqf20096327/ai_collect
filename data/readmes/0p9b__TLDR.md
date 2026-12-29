@@ -6,7 +6,7 @@
   <p>
     <a href="https://github.com/0p9b/TLDR/releases/latest"><img src="https://img.shields.io/github/v/release/0p9b/TLDR?style=flat&color=yellow" alt="Latest release" /></a>
     <a href="https://github.com/0p9b/TLDR/actions"><img src="https://img.shields.io/github/check-runs/0p9b/TLDR/main?style=flat&label=tests" alt="Test status" /></a>
-    <a href="docs/INSTALL.md#supported-agents"><img src="https://img.shields.io/badge/agents-43-2c2a26?style=flat" alt="43 supported agents" /></a>
+    <a href="docs/INSTALL.md#supported-agents"><img src="https://img.shields.io/badge/agents-45-2c2a26?style=flat" alt="45 supported agents" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/0p9b/TLDR?style=flat" alt="MIT license" /></a>
   </p>
   <p>
@@ -27,7 +27,7 @@ npx --allow-git=root -y github:0p9b/TLDR
 
 The installer finds the coding agents on your machine and sets up each one. It adds to the rules files you already have and never replaces them. Add `-- --dry-run` to see what it would do first.
 
-Then start a new chat. Claude Code, Codex, Gemini and 15 more agents use TLDR from the first message. In the others, type `/tldr` once per chat.
+Then start a new chat. Claude Code, Codex, Gemini and 38 more agents use TLDR from the first message. In the others, type `/tldr` once per chat.
 
 For one agent, Windows, or an install without Node, see [other ways to install](#other-ways-to-install).
 
@@ -62,27 +62,26 @@ Four things stay as they are at every level:
 
 In Codex, type `$tldr` instead of `/tldr`. A bare command uses your default level, or `ultra` if the default is `off`. Changing the level affects only this chat.
 
-To start every new chat at another level, create `~/.config/tldr/config.json`:
+To start every new chat at another level, run:
 
-```json
-{ "defaultMode": "full" }
+```bash
+npx --allow-git=root -y github:0p9b/TLDR -- config default full
 ```
 
-The install guide covers [a default for one repository and the order of precedence](docs/INSTALL.md#set-the-default-level).
+That writes `~/.config/tldr/config.json`. `status` shows the level in effect and where it came from. The install guide covers [a default for one repository and the order of precedence](docs/INSTALL.md#set-the-default-level).
 
 ## Does it work?
 
-Yes, for prose. We compared TLDR at `full` with the plain instruction "Answer concisely." on 32 questions in Claude Code.
+Yes, for prose. We compared TLDR at `ultra`, the default level, with the plain instruction "Answer concisely." on 32 questions in Claude Code.
 
-| Model | Output tokens per reply | Change |
-|---|---|---|
-| Haiku 5.5 | 131, was 553 | 76% fewer (69% without one runaway reply) |
-| Sonnet 5.5 | 138, was 363 | 62% fewer |
-| Haiku 4.5 | 304, was 403 | 25% fewer |
+| Model | Output tokens per reply | Change | Correct answers |
+|---|---|---|---|
+| Haiku 5.5 | 130, was 419 | 69% fewer | 92%, was 95% |
+| Sonnet 5.5 | 97, was 382 | 75% fewer | 100%, was 95% |
 
-Correct answers did not fall on any of these models.
+At the `full` level the replies were longer (131 and 138 tokens) and Haiku 5.5 was 97% correct, Sonnet 5.5 100%.
 
-TLDR does not always save money. The rules add about 450 input tokens to every request, so turn them off for work that is mostly tool calls. We have not measured full coding sessions, other agents or other vendors' models. [Honest numbers](docs/HONEST-NUMBERS.md) has the costs, the weak spots and the method.
+TLDR does not always save money. The `ultra` rules add about 430 input tokens to every request, so turn them off for work that is mostly tool calls. We have not measured full coding sessions, other agents or other vendors' models. [Honest numbers](docs/HONEST-NUMBERS.md) has the costs, the weak spots and the method.
 
 ## Other ways to install
 
@@ -101,12 +100,13 @@ curl -fsSL https://raw.githubusercontent.com/0p9b/TLDR/main/install.sh | bash -s
 
 Add `--with-hermes` to merge the prompt into `~/.hermes/SOUL.md` too.
 
-The command above downloads the prompt from the pinned release. In this checkout, [`TLDR.md`](TLDR.md) is that prompt (1,380 bytes). You can also paste it into any agent's system prompt or rules file.
+The command above downloads the prompt from the pinned release. In this checkout, [`TLDR.md`](TLDR.md) is that prompt (1,175 bytes). You can also paste it into any agent's system prompt or rules file.
 
 ## Check, update, uninstall
 
 ```bash
 npx --allow-git=root -y github:0p9b/TLDR -- status      # what is installed, and whether it is current
+npx --allow-git=root -y github:0p9b/TLDR -- doctor      # run the installed hooks and plugins and check they print the rules
 npx --allow-git=root -y github:0p9b/TLDR -- update      # get the latest version and reinstall
 npx --allow-git=root -y github:0p9b/TLDR -- uninstall   # remove TLDR and keep your own text
 ```

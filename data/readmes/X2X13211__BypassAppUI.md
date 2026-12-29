@@ -58,6 +58,7 @@ WinDivert может вызвать реакцию антивируса. WinDive
 - **Проверка и обновление**: кнопка **«Проверить»** тестирует доступность YouTube и Discord, а **«Обновить»** загружает свежие списки и релиз.
 
 ### 3. Интерфейс и удобство
+- **Автообновление самой программы (`Bypass.exe` / `Bypass-Win7.exe`)**: при запуске приложение проверяет новые релизы `X2X13211/BypassAppUI` на GitHub, скачивает обновление (один `.exe` или архив `Bypass-win-x64.zip` для распакованной версии), аккуратно заменяет файлы после выхода и перезапускается.
 - **Две темы оформления**: переключатель в шапке плавно меняет оформление между темами **«Grafit»** и **«Ocean»**.
 - **Раздельные журналы событий**: у Antigravity Bypass и Zapret отдельные журналы логов, с кнопками **«Копировать»** и **«Очистить»**.
 - **Системный трей и чистое завершение**: приложение отображается в системном трее Windows, а при закрытии окна автоматически завершает все связанные процессы (`antigravity-bypass-windows`, `winws2.exe`).
@@ -68,20 +69,38 @@ WinDivert может вызвать реакцию антивируса. WinDive
 
 ## Установка и запуск
 
-1. Скачайте архив **`Bypass-win-x64.zip`** из раздела [Releases](https://github.com/X2X13211/BypassAppUI/releases/latest).
-2. Распакуйте архив в любую удобную папку (например, `C:\Programs\Bypass`). *(Важно: не запускайте файл прямо изнутри ZIP-архива — обязательно распакуйте всю папку целиком.)*
-3. Запустите **`Bypass.exe`** (при запросе прав администратора подтвердите запуск — они нужны для работы сетевых служб обхода и WinDivert).
+### Windows 10 / 11
+1. Скачайте портативный **`Bypass.exe`** (один файл) или архив **`Bypass-win-x64.zip`** из раздела [Releases](https://github.com/X2X13211/BypassAppUI/releases/latest).
+2. При использовании архива распакуйте его в любую удобную папку (например, `C:\Programs\Bypass`). *(Не запускайте файл изнутри ZIP-архива.)*
+3. Запустите **`Bypass.exe`** от имени администратора (права нужны для сетевых служб обхода и драйвера WinDivert).
 4. При желании нажмите правой кнопкой мыши по `Bypass.exe` → **Отправить → Рабочий стол (создать ярлык)**.
 5. При первом запуске приложение автоматически загрузит актуальные файлы Antigravity Bypass и Zapret:
    - Для **Antigravity Bypass**: нажмите круглую кнопку в правом верхнем углу.
    - Для **Zapret**: нажмите кнопку **Zapret** слева, включите нужные тумблеры (**YouTube** / **Discord**) и также нажмите круглую кнопку в правом верхнем углу.
+---
+
+## Структура решения
+
+- `Bypass.Core` — общая ООП-библиотека (`net8.0;net472`): работа с GitHub Releases, безопасный атомарный установщик Zapret с выгрузкой драйвера `WinDivert`, парсер стратегий и терминала, диагностика и журналирование ошибок.
+- `AntigravityBypassUI` — клиент .NET MAUI (Windows 10/11).
+- `Bypass.Tests` — функциональные и регрессионные xUnit-тесты для `net8.0` и `net472`.
 
 ---
 
-## Сборка из исходников
+## Сборка и тестирование из исходников
 
-Требуется **.NET 8 SDK** с рабочей нагрузкой **.NET MAUI** (`net8.0-windows10.0.19041.0`):
+Требуется **.NET 8 / .NET 9 SDK** с рабочей нагрузкой **.NET MAUI** и Targeting Pack **.NET Framework 4.7.2**:
 
 ```powershell
-dotnet publish AntigravityBypassUI\AntigravityBypassUI.csproj -f net8.0-windows10.0.19041.0 -c Release -r win10-x64 --self-contained true -p:WindowsAppSDKSelfContained=true -o publish\Bypass
+# Тесты (net8.0 + net472)
+dotnet test Bypass.Tests\Bypass.Tests.csproj -c Release
+
+# Сборка для Windows 10 / 11 (папка)
+dotnet publish AntigravityBypassUI\AntigravityBypassUI.csproj -f net8.0-windows10.0.19041.0 -c Release -r win-x64 --self-contained true -p:WindowsAppSDKSelfContained=true -o publish\Bypass
+
+# Портативный один файл для Windows 10 / 11
+dotnet publish AntigravityBypassUI\AntigravityBypassUI.csproj -f net8.0-windows10.0.19041.0 -c Release -r win-x64 --self-contained true -p:WindowsAppSDKSelfContained=true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\BypassSingle
+
+# Автономный .exe для Windows 7 SP1
+dotnet build BypassAppUI.Win7\BypassAppUI.Win7.csproj -c Release
 ```

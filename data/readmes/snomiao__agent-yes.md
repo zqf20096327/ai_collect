@@ -45,13 +45,17 @@ Then: `ay claude` (run an agent with auto-yes) · `ay serve --share` (web consol
 `ay` on its own prints the command list — `ay` is the agent-yes meta-harness and fleet manager, so
 starting an agent names a harness (`ay claude`, `ay codex`, …). Manage named roles with `ay fleet`, including `ay fleet adopt` and `ay fleet forget` for registry recovery. See [Managing agents with a fleet file](docs/fleet.md), [Fleet concepts, naming & shorthand](docs/fleet-concepts.md), and the agent skill in [SKILL.md](SKILL.md).
 
+Use `ay fleet lane plan` to review local roles and `ay fleet lane wake <role>` to start or reuse one. The optional [macOS watcher](modules/lane/README.md) supervises selected resident roles and leaves on-demand roles asleep after exit.
+
 For the local web console, install [Portless](https://portless.sh/) once with `npm install -g portless`, then run `ay serve`. It assigns a free internal port and serves the console at `https://agent-yes.localhost/`. `ay serve --port N` remains available for a fixed-port API listener.
 
 Like `ay <cli>`, `ay serve` runs the Rust daemon (`ayrs serve`) by default for the flags it supports — `--webrtc [webrtc://url]`, `--port N`, `--sighost H`. The bare `ay serve` (Portless), `--share`, and the `install`/`status`/`logs` subcommands still run the TypeScript server; `--no-rust` (or `AGENT_YES_NO_RUST=1`) forces it for everything.
 
 ### `ay` is a native program
 
-The command `ay` is the native binary of agent-yes, installed with the package's platform package (`agent-yes-<platform>-<arch>`). It answers `ay --version`, starts a plain `ay <cli> …` without starting bun on Linux and macOS, and hands every other command line, unchanged, to the JavaScript (the rules are in [docs/front-door.md](docs/front-door.md)). On Windows every agent start is handed back. `agent-yes`, `cy` and the `<cli>-yes` commands stay JavaScript.
+The command `ay` is the native binary of agent-yes, installed with the package's platform package (`agent-yes-<platform>-<arch>`). It answers `ay --version`, starts a plain `ay <cli> …` without starting bun on Linux and macOS, handles selected commands and hands the remaining arguments to JavaScript unchanged (see [front-door rules](docs/front-door.md)). On Windows every agent start is handed back. `agent-yes`, `cy` and the `<cli>-yes` commands stay JavaScript.
+
+On macOS and dynamically linked Linux builds, `ay mod add NAME FILE` registers a trusted local library as `ay NAME`. Native code runs with your permissions. See [local command modules](docs/command-modules.md) for the ABI, supported builds, updates and rollback.
 
 - `AGENT_YES_NO_NATIVE` set to any value, also an empty one, hands every `ay` to the JavaScript, the version line included.
 - `RUSTIFY_HANDBACK_TRACE=1` makes `ay` say on stderr why a command line was handed back (`agent-yes: hand-back: <reason>`).
@@ -625,6 +629,41 @@ machines.
   and connected MCP clients and disconnects any of them.
 
 See [docs/remote-mcp.md](docs/remote-mcp.md) for the protocol and security model.
+
+### Send yourself a message after work stops (`ay on-idle`)
+
+Run these commands **inside an interactive agent started by ay** on macOS or
+Linux. Each message belongs to the current session and fires at most once.
+
+```bash
+ay on-idle 3m --name ci "Check CI results"
+ay on-idle 10m --name ci "Check CI again"   # replace the earlier CI reminder
+ay on-idle 25m "/compact"
+ay on-idle                                   # list pending messages
+ay on-idle --json
+ay on-idle --cancel ci
+ay on-idle --cancel all
+```
+
+The countdown starts when the agent finishes working. If already idle, it
+starts at registration. More work, including a scheduled turn, starts a fresh
+countdown when it ends. Delivery waits for an empty prompt. Leave automatic
+responses enabled. The wrapper drops the registration before sending, so a
+failed delivery never triggers a retry loop. Listing shows pending messages,
+not proof that a model processed them.
+
+A plain message starts another model turn and may cost tokens. The default
+name is `default`. Use different names to keep up to eight messages. A chain
+can start up to three work turns before another external submission.
+`/compact` has its own slot named `compact` and fires at most once per
+external submission. The wrapper skips compaction in the last minute before
+an idle exit. It sends the command directly to the CLI. For Claude and agy you can
+include instructions, e.g. `ay on-idle 15m "/compact Keep failing test names"`.
+Other slash commands, shell escapes and multiline messages are rejected.
+
+Registration requires a live, verified parent wrapper and access to its
+private Unix socket. Hooks are held in memory and expire on exit or restart.
+Use `ay cron` for persistent wall-clock reminders.
 
 ### Recurring reminders (`ay cron`)
 

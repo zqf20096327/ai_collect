@@ -75,7 +75,7 @@ pi install npm:@edgehero/pi-dispatch-admin
 
 ```bash
 mkdir my-dispatch && cd my-dispatch
-npx --yes --ignore-scripts @edgehero/pi-dispatch@5.8.1 up --console
+npx --yes --ignore-scripts @edgehero/pi-dispatch@5.9.0 up --console
 ```
 
 It checks the folder first, then lists what it will do and asks before it starts anything. It installs into that folder and
@@ -86,7 +86,7 @@ opens your browser on the checklist, already signed in.
 ```bash
 umask 022    # Debian and Ubuntu give 002, and setup refuses files your group could change
 mkdir my-dispatch && cd my-dispatch && npm init -y
-npm install --save-exact @edgehero/pi-dispatch@5.8.1 @edgehero/pi-dispatch-admin@5.8.1 @earendil-works/pi-coding-agent@1.12.0 --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
+npm install --save-exact @edgehero/pi-dispatch@5.9.0 @edgehero/pi-dispatch-admin@5.9.0 @earendil-works/pi-coding-agent@1.12.0 --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
 ./node_modules/.bin/pi-dispatch up --console
 ```
 
@@ -99,8 +99,8 @@ network rules, your provider key and a first trigger. Your key goes in here, nev
 it gets a label, tidy every night, or answer a comment.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-setup-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-setup.png?v=2026-12-12.3" alt="The setup page: each step of a new deployment marked ready, starting, not yet or to do, with a button for the next action and recipes for a first trigger">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-setup-dark.png?v=2026-12-29">
+  <img src="docs/images/console/console-setup.png?v=2026-12-29" alt="The setup page: how far the setup is, the one step to do next with its button, the steps that are left under it, and what is ready beside them">
 </picture>
 
 <details>
@@ -170,8 +170,8 @@ A flow is a short text file of instructions in your project, such as `.pi/skills
 [`examples/`](examples/) folder has one to copy.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-run-live-dark.png?v=2026-12-24">
-  <img src="docs/images/console/console-run-live.png?v=2026-12-24" alt="A running job in the console: its progress through the phases of its plan, the note that three of ten tables are migrated, what pi does live with one failed call, the message sent to it, and its limits beside it">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-run-live-dark.png?v=2026-12-29">
+  <img src="docs/images/console/console-run-live.png?v=2026-12-29" alt="A running job in the console: the phases of its plan with the one it is on, what pi does now line by line, the message sent to it, the lines it changed so far, and what it uses">
 </picture>
 
 ### 2. Near the loop: it comes to you when it needs you
@@ -188,8 +188,8 @@ in the form, so you can also tell its jobs what to do while they work. To let a 
 to the rule in `triggers.json`, which is a job for your technical person.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-question-dark.png?v=2026-12-24">
-  <img src="docs/images/console/console-question.png?v=2026-12-24" alt="A run that stopped to ask: the question in its own words, what it suggests and why, what waits on it, and the answers to pick from, each with what it does, or your own words">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-question-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-question.png?v=2026-12-28" alt="A run that stopped to ask: the question in its own words, what it suggests and why, what waits on it, and the answers to pick from, each with what it does, or your own words">
 </picture>
 
 ### 3. Out of the loop: you review what comes back
@@ -219,8 +219,8 @@ back. You are out of the loop for that work, and still in charge of what ships.
 <sub>Sample data. Nothing moves a project for you: the number tells you, and you decide.</sub>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-zero-touch-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-zero-touch.png?v=2026-12-25" alt="The Zero touch page: how often runs needed a person, how long they waited for one, the questions they keep asking, and whether each fix helps">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-zero-touch-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-zero-touch.png?v=2026-12-28" alt="The Zero touch page: the question runs keep asking with the line pi wrote to answer it, how often a run needed a person, whether the last fixes helped, and why they needed one">
 </picture>
 
 Out of the loop does not mean out of control. The spending limits hold with nobody watching and every job stays in its
@@ -247,11 +247,11 @@ practice, and your job changes: you stop watching an agent and start looking aft
   gone out.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-overview.png?v=2026-12-25" alt="The console's home page: where the work is, in six steps from waiting to done, one question, one roadmap to decide and two things to fix that need you, each with why and what to do, what pi is working on, what it did today, and 15 dollars spent of a 25 dollar daily limit">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-overview.png?v=2026-12-28" alt="The console's home page: one question with what pi suggests and the answers to press, two more requests under it, three goals with their days to spare, how many tasks are in each step from in line to done, and what ran today per project">
 </picture>
 
-<sub>Home: where the work is, what needs you and what pi is doing. What is waiting and why is one click away.</sub>
+<sub>Home: what needs you, how the goals stand and where the work is. What is waiting and why is one click away.</sub>
 
 **It looks after the swarm, and does not direct it.** pi-dispatch adds no agent of its own, does not plan the work, and does not
 have agents talk to each other: each job works alone, in its own box. They work together in the ways you set up: a second job
@@ -340,8 +340,8 @@ fails with a reason you can read, and nothing is spent on it in the meantime.
 ([several machines](docs/multi-host.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-fleet-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-fleet.png?v=2026-12-25" alt="The Fleet page: three machines, each with its slots, memory and release, the one problem that needs a look and its button, then the jobs in line with what would start each, and the switch that pauses everything">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-fleet-dark.png?v=2026-12-29">
+  <img src="docs/images/console/console-fleet.png?v=2026-12-29" alt="The Fleet page: each machine with its slots drawn and the job in each, room for one more where a slot is free, its memory and processor, the one problem that needs a fix with its button, and the switch that pauses everything">
 </picture>
 
 **Residents:** an agent that keeps running instead of starting for each job, such as one that sorts new issues all day.
@@ -351,13 +351,14 @@ it, and starts nothing that costs money. The switch that stops new work everywhe
 ([residents](docs/residents.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-resident-dark.png?v=2026-12-21">
-  <img src="docs/images/console/console-resident.png?v=2026-12-21" alt="An always-on automation's page: one line on how long it has run and what it spent today, two questions waiting on you (one with a button for each choice, one to approve or decline), then its own page in its words, with its numbers and the issues it sorted, beside what it did, what it spent this week, the files it keeps and what it gets">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-resident-dark.png?v=2026-12-29">
+  <img src="docs/images/console/console-resident.png?v=2026-12-29" alt="An always-on automation's page: its day is spent, with Raise its day; the two questions that wait for you, one with its choices and one to approve or decline; then what it does today as a drawing, with a run that ended coming in, and one message to another automation and two questions to you going out">
 </picture>
 
 **Models and fallbacks:** name a job for what it needs (a planner, an editor) and choose the model per project, with fallbacks in
-order. The page shows which model is resting and why, and suggests a cheaper model with the numbers to compare
-([model roles](docs/model-roles.md), [fallback models](docs/model-failover.md), [canaries](docs/canary.md)).
+order. The page shows which model is resting and why, and suggests a cheaper model with the numbers to compare.
+A **pool** is a mix of models under one name: each run draws one, and a change reaches every automation that uses it
+([model roles](docs/model-roles.md), [model pools](docs/model-pools.md), [fallback models](docs/model-failover.md), [canaries](docs/canary.md)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-models-dark.png?v=2026-12-24">
@@ -376,24 +377,24 @@ order. The page shows which model is resting and why, and suggests a cheaper mod
 ([approval gates](docs/approval-gates.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-approval-dark.png?v=2026-12-24">
-  <img src="docs/images/console/console-approval.png?v=2026-12-24" alt="A task that asks to raise its limit from 5 to 8 dollars: why, what it suggests and what it blocks, then four ways to answer (approve, decline with a reason, ship what works, ask a question back), each with what it does">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-approval-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-approval.png?v=2026-12-28" alt="A task that asks to raise its limit from 5 to 8 dollars: what is left and what it holds up on the left, and on the right four ways to answer (approve, decline, ship what works, ask a question back), each with what it does, and why pi suggests the first">
 </picture>
 
 **Drafted answers:** a rule you write can have the agent draft an answer to a question from sources it read. You read it, and only
 you send it ([answer rules](docs/answer-rules.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-draft-dark.png?v=2026-12-24">
-  <img src="docs/images/console/console-draft.png?v=2026-12-24" alt="A question on its task with an answer drafted for it: the sources it cites, why the rule let it draft, and buttons to open the draft, write your own answer or drop it">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-draft-dark.png?v=2026-12-29">
+  <img src="docs/images/console/console-draft.png?v=2026-12-29" alt="A question on its task with an answer drafted for it: the sources it cites, why the rule let it draft, and buttons to open the draft, write your own answer or drop it">
 </picture>
 
 **Picking up where it stopped:** if a machine restarts or a job's box dies, a job that opted in continues from its last checkpoint
 instead of paying for everything again ([durable runs](docs/durable-runs.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-recovery-dark.png?v=2026-12-24">
-  <img src="docs/images/console/console-recovery.png?v=2026-12-24" alt="A run that lost its first attempt and goes on as a recovery job: the marks of the checkpoints it had written, the attempt that failed and what it cost, and the recovery at work">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-recovery-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-recovery.png?v=2026-12-28" alt="A run that lost its first attempt and goes on as a recovery job: the marks of the checkpoints it had written, the attempt that failed and what it cost, and the recovery at work">
 </picture>
 
 **Trying it yourself:** reopen a finished job's workspace in a fresh box with no keys, or prepare one from scratch, and open it in your
@@ -401,34 +402,35 @@ own terminal or your browser. The page says what pi can load there, which is onl
 ([sandboxes](docs/sandbox.md), [browser terminal](docs/sandbox-gateway.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-sandboxes-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-sandboxes.png?v=2026-12-25" alt="The Sandboxes page: one kept workspace opened up, with its image, its network and how long it is kept, a button to attach in your terminal, a port to publish, and the other workspaces each host still keeps">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-sandboxes-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-sandboxes.png?v=2026-12-28" alt="The Sandboxes page: one kept workspace opened up, with its image, its network and how long it is kept, a button to attach in your terminal, and a port to publish">
 </picture>
 
 **Updates:** which version of pi and which extensions your jobs run, what is newer, a capped trial on a real job, and Adopt. Nothing
 updates by itself ([updates](docs/console.md#updates)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-updates-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-updates.png?v=2026-12-25" alt="The Updates page: what jobs run now, what is newer, a button to run a canary, and which version each host holds">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-updates-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-updates.png?v=2026-12-28" alt="The Updates page: what is newer, a line each with the button for its next step, and how an update gets in, in four steps">
 </picture>
 
 **Projects:** group your repositories into a project, with its own limits, share of the budget and history, and see
 [what its runs loaded](#what-a-job-gets) on each machine ([projects](docs/projects.md), [budget split](docs/allocation.md)). Its page says what
 it works toward and by which day, what it merged and what that cost, whether its main branch is green, and what waits for you
-([goals](docs/roadmaps.md#a-goal-and-its-day), [health targets](docs/watch.md#health-targets), [what a project knows](docs/knowledge.md), [views](docs/project-views.md), [progress week by week](docs/progress.md)).
+([goals](docs/goals.md), [health targets](docs/watch.md#health-targets), [what a project knows](docs/knowledge.md), [views](docs/project-views.md), [progress week by week](docs/progress.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-project-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-project.png?v=2026-12-25" alt="One project's Settings: whether a council looks at its requests first, how much memory each run used beside the size it is given and the size suggested, what its runs loaded on each machine and where they differ, which web addresses it may reach, and its members">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-project-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-project.png?v=2026-12-28" alt="One project's Settings: three things that need a look (jobs that hold twice the memory they need, a target that could not be measured, a machine that loads something else), what pi may do here as five switches, what it may spend, what pi does not ask again, and the other settings with how each stands">
 </picture>
 
-**A trigger:** what starts it, what it has cost and [what its jobs get](#what-a-job-gets) on each machine, which you can change right there.
-A schedule also gets a button that fires it now ([triggers](docs/triggers.md)).
+**An automation:** what it did in 30 days and what that cost, what each of its models merged, when it may run and its limits. Its tabs have every
+setting with the value that holds, its runs, what it may merge, and [what its jobs get](#what-a-job-gets) on each machine. A schedule also gets a
+button that fires it now ([triggers](docs/triggers.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-trigger-dark.png?v=2026-12-21">
-  <img src="docs/images/console/console-trigger.png?v=2026-12-21" alt="What its jobs get, opened on an automation's Edit tab and marked Changed: what each machine's last check said, each outside system with the machines that have it and a switch (linear switched on, one not on every machine), pi's own tools with bash off and a switch for each tool the newest run that says what it loaded lists, a switch for the staged packages and one for each of your extensions, and its secrets">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-trigger-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-trigger.png?v=2026-12-28" alt="One automation: an approval that waits for a person with what pi suggests, 18 pull requests merged in 30 days with what each cost and a bar for each week, the pool it draws its models from as it is set and as it draws now with what each model merged, and its week with its limits">
 </picture>
 
 **Your phone:** every page fits, for answering a question from wherever you are. The console listens only on its own machine
@@ -436,8 +438,8 @@ unless you set it up otherwise, so reaching it from a phone takes a private tunn
 ([from another machine](docs/console.md#from-another-machine)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-phone-dark.png?v=2026-12-14">
-  <img src="docs/images/console/console-overview-phone.png?v=2026-12-14" alt="The home page on a phone, one column, with where the work is at the top and what needs you under it" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-phone-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-overview-phone.png?v=2026-12-28" alt="The home page on a phone, one column, with what needs you at the top and the goals under it" width="320">
 </picture>
 
 ## Bring your own pi setup
@@ -480,8 +482,8 @@ two jobs of one trigger can start differently.
 can check a job you did not watch before you accept its work.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-run-loaded-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-run-loaded.png?v=2026-12-25" alt="What it loaded, on the page of a finished run that had no flow: it says so at the top, with buttons to where it is fixed, then pi, the model, extensions, skills, outside systems and tools, one line each" width="480">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-run-loaded-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-run-loaded.png?v=2026-12-28" alt="What it loaded, on the page of a finished run that had no flow: it says so at the top, with buttons to where it is fixed, then pi, the model, extensions, skills, outside systems and tools, one line each" width="480">
 </picture>
 
 **A clean finish can still be missing something:** a job that finishes without its instructions reads **Completed, without
@@ -510,14 +512,14 @@ in a trigger's jobs, also turn off the tools that do those things: `bash` and `p
 Every running machine must run a release that can read these settings. The [upgrade notes](docs/upgrading.md#what-a-fleet-needs-before-a-trigger-leaves-something-out)
 say which release, and what to do until then.
 
-**You see it in words first, and confirm once.** **Preview the change** says each change in a sentence, and says so when it gives
-jobs more than they had. It says when the change takes effect and which jobs already in line would be refused, warns about what would stop these jobs on the
-machine the console runs on, and says how to undo it. One
-**Confirm** saves it, the console records who did, and **Undo** puts it back, or says what to edit by hand where it cannot.
+**You see it in words first, and press once more.** **Preview the change** says in at most four lines when the change counts, whether it gives
+jobs more than they had, and how to undo it. **Every detail** opens the rest: each change in a sentence, which jobs already in line would be
+refused, and what would stop these jobs on the machine the console runs on. **Change** saves it, the console records who did, and **Undo** puts it
+back, or says what to edit by hand where it cannot.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-trigger-change-dark.png?v=2026-12-21">
-  <img src="docs/images/console/console-trigger-change.png?v=2026-12-21" alt="The preview of that change, in words: linear on and where its jobs would now connect, bash off, when the change takes effect, a waiting job that would now be refused, that a job on a machine without linear is refused and which machines have it, who it is recorded under, the lines of the file as they would change, the way to undo it, and one Confirm button">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-trigger-change-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-trigger-change.png?v=2026-12-28" alt="The preview of that change: when it counts, that a machine with its own copy needs it too, that its jobs may do more than now, that Undo puts the old values back, one Change button, and Every detail for the rest">
 </picture>
 
 **Some changes that would only fail later are refused before they cost you anything.** A job cap can only lower the limit you set for all jobs. If a trigger's model is too
@@ -696,7 +698,8 @@ jobs until its reset, and the Models page shows each window. Subscription jobs n
 ### Roles and fallback models
 
 A **role** is a name a trigger selects (`planner`, `editor`), which you map to a model per project in `triggers.json`, so moving a project to another
-model is one reviewed edit ([`docs/model-roles.md`](docs/model-roles.md)).
+model is one reviewed edit ([`docs/model-roles.md`](docs/model-roles.md)). A **shared pool** is a mix of models under a name:
+each run draws one of them by weight, and one edit reaches every trigger that names it ([`docs/model-pools.md`](docs/model-pools.md)).
 
 ```json
 { "run": { "kind": "github", "flow": "fix", "provider": "anthropic", "model": "claude-sonnet-5-5",
@@ -892,31 +895,31 @@ reads as idle ([`docs/sizing.md`](docs/sizing.md), [`docs/insights.md`](docs/ins
 **Map.** Which rule starts which skill, what chained to what, and what each paid in 30 days ([`docs/graph.md`](docs/graph.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-flows-dark.png?v=2026-12-20">
-  <img src="docs/images/console/console-flows.png?v=2026-12-20" alt="The map: rules wired to the skills they start, grouped by forge and folder, with how often each ran and what it paid">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-flows-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-flows.png?v=2026-12-28" alt="The map: a line for each rule from what starts it to its skill and what that chains to, with its runs and what they paid in 30 days, grouped by forge and folder">
 </picture>
 
 The console also has [Models](docs/console.md#the-screens), [Watch](docs/watch.md), an [audit log](docs/console.md#the-audit-log)
-of every write, and Settings. Each write is a preview and a confirm, and paid and destructive ones look different.
+of every write, and Settings. Each write shows a short preview first, and its button says what it does and the most it may cost.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-steer-confirm-dark.png?v=2026-12-24">
-  <img src="docs/images/console/console-steer-confirm.png?v=2026-12-24" alt="The two step preview of a steer: what will be sent, what it costs, how to undo it, and Confirm">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-steer-confirm-dark.png?v=2026-12-29">
+  <img src="docs/images/console/console-steer-confirm.png?v=2026-12-29" alt="The preview of a message to a run: pi reads it before its next step, the run's own limit pays, Withdraw takes it back until pi has read it, and one Send button">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-watch-dark.png?v=2026-12-21">
-  <img src="docs/images/console/console-watch.png?v=2026-12-21" alt="The Watch page: sources, rules and findings with their outcomes">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-watch-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-watch.png?v=2026-12-28" alt="The Watch page: what came in today, what was found, the rules, and who decides">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-audit-dark.png?v=2026-12-25">
-  <img src="docs/images/console/console-audit.png?v=2026-12-25" alt="The audit log: every write, who made it and how far its hash chain is verified">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-audit-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-audit.png?v=2026-12-28" alt="The audit log: a sentence for each thing people and agents did, and that nothing was changed after the fact">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-config-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-config.png?v=2026-12-12.3" alt="The Configuration page: triggers, settings, pause windows, scoped limits and projects, each edited through a preview">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-config-dark.png?v=2026-12-28">
+  <img src="docs/images/console/console-config.png?v=2026-12-28" alt="Defaults for every job: what a job gets, what all jobs share, when nothing starts and who has a limit of its own">
 </picture>
 
 ## Reuse your existing pi setup
@@ -1020,10 +1023,10 @@ These forges have one auth source each, a token you create, so setting theirs to
 
 **Money and machines:** [costs](docs/costs.md), [insights](docs/insights.md), [graph](docs/graph.md),
 [scoped limits](docs/scoped-limits.md), [projects](docs/projects.md), [allocation](docs/allocation.md),
-[portfolio manager](docs/portfolio-manager.md), [roadmaps](docs/roadmaps.md), [project views](docs/project-views.md), [progress](docs/progress.md), [sizing](docs/sizing.md).
+[portfolio manager](docs/portfolio-manager.md), [goals](docs/goals.md), [roadmaps](docs/roadmaps.md), [project views](docs/project-views.md), [progress](docs/progress.md), [sizing](docs/sizing.md).
 
 **Models and keys:** [provider keys](docs/provider-keys.md), [model relay](docs/model-relay.md), [subscription auth](docs/subscription-auth.md),
-[model roles](docs/model-roles.md), [model failover](docs/model-failover.md), [model proposals](docs/model-proposals.md),
+[model roles](docs/model-roles.md), [model pools](docs/model-pools.md), [model failover](docs/model-failover.md), [model proposals](docs/model-proposals.md),
 [secrets](docs/secrets.md).
 
 **Isolation:** [backends](docs/backends.md), [Podman](docs/podman.md), [egress](docs/egress.md),

@@ -1939,4 +1939,17 @@ On **10 August 2026**, a single GitHub account opened **23 pull requests in 74 m
 
 **Attack Vector:** Server-Side Request Forgery (SSRF)
 
-**Discover
+**Discovery:**
+One of Microsoft's red team operations discovered an outdated FFmpeg component in a video processing generative AI application. This introduced a well-known security vulnerability that could allow an adversary to escalate their system privileges.
+
+**Attack Chain:**
+```
+1. Identify outdated FFmpeg in AI app
+2. Craft malicious video file
+3. Submit to AI processing pipeline
+4. Trigger SSRF vulnerability
+5. Escalate to system privileges
+6. Access sensitive resources
+```
+
+**Impact:** 

@@ -21,7 +21,7 @@ https://github.com/user-attachments/assets/55af796b-8fd0-4a21-8b6e-f0334c18fde3
 
 - **On-demand retrieval:** Capsules keep small results and error excerpts visible. Use `read_ref` to bring archived code and output back into the recent conversation without rewriting history or pinning files. Pi skips new archives when the tool is unavailable.
 
-- **Turn-1 tool-boundary hygiene (HSA):** Converts silent empty outputs (`""`, `[]`, `{}`) from non-error search/lookup tools into explicit `EMPTY_RESULT` envelopes so short runs benefit immediately.
+- **Turn-1 tool-boundary hygiene (HSA):** Converts silent empty search results (`""`, `[]`, `{}`) into explicit `EMPTY_RESULT` notices. File reads preserve `[]` and `{}` as valid content; only blank reads get a notice.
 
 - **Live cache telemetry:** Each assistant response with positive prompt usage adds a `source: "provider"` row to `<storageRoot>/<sessionId>/metrics.jsonl`. Prompt tokens are uncached input plus cache reads and writes. The hit rate is cache reads divided by prompt tokens. Older rows without a source estimate prefix overlap instead; do not mix the two. Offline replay still uses own-cache LCP.
 
@@ -253,6 +253,7 @@ Thanks to everyone who has helped improve VCTX:
 - [@aj3423](https://github.com/aj3423): reported the silent compaction fallback ([#8](https://github.com/nethangabrielb/vctx/issues/8))
 - [@ahmetipkin](https://github.com/ahmetipkin): much smaller session files through incremental checkpoints ([#6](https://github.com/nethangabrielb/vctx/pull/6))
 - [@kakkoyun](https://github.com/kakkoyun): private storage outside project folders and the `read_ref` guard ([#12](https://github.com/nethangabrielb/vctx/pull/12))
+- [@ardatarhan](https://github.com/ardatarhan): kept empty JSON files intact in file reads ([#30](https://github.com/nethangabrielb/vctx/pull/30))
 
 ---
 

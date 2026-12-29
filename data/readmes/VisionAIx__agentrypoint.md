@@ -1,4 +1,4 @@
-# AgentryPoint
+# AgentryPoint: test whether an AI agent can buy from your online store
 
 <p align="center">
   <a href="https://agentrypoint.com">
@@ -13,20 +13,25 @@
   <a href="https://github.com/VisionAIx/agentrypoint/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VisionAIx/agentrypoint/ci.yml?branch=main&style=flat-square&labelColor=222B35&label=tests" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache_2.0-B94038?style=flat-square&labelColor=222B35" alt="Licence: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/node-24_or_later-B94038?style=flat-square&labelColor=222B35" alt="Node.js 24 or later">
+  <a href="https://glama.ai/mcp/servers/VisionAIx/agentrypoint"><img src="https://glama.ai/mcp/servers/VisionAIx/agentrypoint/badges/score.svg" alt="AgentryPoint MCP server: quality and maintenance score on Glama"></a>
+  <a href="https://mcpservers.org/servers/visionaix/agentrypoint"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
   <br>
   <a href="#try-it">Try it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#test-your-own-store">Test your store</a> ·
+  <a href="#use-it-from-your-coding-agent">From your coding agent</a> ·
   <a href="#break-it-on-purpose">Break it on purpose</a> ·
   <a href="#what-a-run-will-not-do">Safety</a> ·
   <a href="#documentation">Docs</a> ·
+  <a href="#questions">Questions</a> ·
   <a href="#develop">Develop</a>
 </p>
 
-**Test whether an AI agent can complete a purchase journey on your store, and if not, where it
-stops, why, and what to fix.** AgentryPoint sends an agent through a real browser to do a task you
-describe, and judges the result from the page and the store's own cart data, never from the
-agent's word.
+**AgentryPoint is an open-source command-line tool and MCP server that tests whether an AI agent can
+complete a purchase journey on your online store, and if not, shows where it stops, why, and what
+to fix.** It works on a Shopify store, a WooCommerce store or any other store a browser can open.
+It sends an agent through a real browser to do a task you describe, and judges the result from the
+page and the store's own cart data, never from the agent's word.
 
 <p align="center">
   <img src="docs/assets/demo.svg" width="789" alt="The terminal during agentrypoint demo. An agent shops on the demo shop and reaches the payment page in ten steps, so the run passes. On the same shop with a cookie banner over the page, it fails at its first step. The command then gives the step the run stopped at, the cause, the reason and the fix, says where the two reports are, and lists the commands that test a store of your own.">
@@ -133,8 +138,8 @@ success:
   - basket_has: { text: "t-shirt", size: "M" }
 ```
 
-`basket_has` reads the cart data that Shopify and WooCommerce stores publish, and the basket page
-anywhere else. A run on your own store needs a model to drive the browser, so name your model and
+`basket_has` reads the cart data that Shopify, WooCommerce and BigCommerce stores publish, and the
+basket page anywhere else. A run on your own store needs a model to drive the browser, so name your model and
 its key in a `.env` file. Then check the machine and the key, and run it:
 
 ```
@@ -147,8 +152,9 @@ permission to test.
 
 ### In your CI
 
-`run` exits with 1 unless every run passed, so a change that stops the journey can fail a build.
-A GitHub Actions workflow, with `journey.yaml` at the root of your repository:
+This repository is a GitHub Action. One step runs your journey in a browser, reads without a
+browser what the store offers AI assistants, writes both results to the job's page and keeps the
+report. With `journey.yaml` at the root of your repository:
 
 ```yaml
 name: Agent check
@@ -158,21 +164,40 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: VisionAIx/agentrypoint@v0.3.4
         with:
-          node-version: 24
-      - run: npm init -y
-      - run: npm install agentrypoint@0.2.1
-      - run: npx playwright@1.65.2 install chromium
-      - run: npx agentrypoint run journey.yaml --out agent-check
+          journey: journey.yaml
+          site: https://your-store.example
+          product: /products/blue-t-shirt
         env:
           AGENTRYPOINT_MODEL: openai/<model name>
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 ```
 
-The report and the evidence are written to the `agent-check` folder. Keep it as a build artifact, and
-the report of a check that failed can be read from there. Each run makes real requests to your store
-and to your model, so choose which changes start it.
+The step fails unless every check passed, so a change that stops the journey can fail a build. The
+report and the evidence are kept as an artifact of the build, and the report of a check that failed
+can be read from there. Each run makes real requests to your store and to your model, so choose
+which changes start it. With `site` alone the step needs no model and no secret.
+
+[Use it in CI](docs/ci.md) has every input and output, and the same check for GitLab CI and any
+other build system.
+
+### Without a browser
+
+An AI assistant does not always open a store in a browser. It may fetch a page as text, read the
+product's data, or ask the store through a commerce protocol. One command reads what your store
+serves for those:
+
+```
+npx agentrypoint protocols https://your-store.example --product /products/blue-t-shirt
+```
+
+It reads `robots.txt` for each AI agent by name, the product's structured data, the product data
+that Shopify and WooCommerce publish, and the store's profile for the Universal Commerce Protocol.
+Then it says where two of them give a different price or stock level for the same product. It
+sends plain requests under its own name, needs no model and no Chromium, and ends in seconds. Each
+row says `ok`, `problem`, `not offered` or `not known`. There is no score. The
+[command reference](docs/cli.md#protocols) has every row and what it reads.
 
 ### Does the order come out right?
 
@@ -194,6 +219,30 @@ npx agentrypoint traffic access.log
 
 This counts the requests in a web server's access log that name an AI agent, and how many the store
 turned away. The file is read on your machine and nothing is sent anywhere.
+
+## Use it from your coding agent
+
+`agentrypoint mcp` is a Model Context Protocol server, so an AI coding agent can run the demo, write
+and check a journey file, run it on your store and read the result for you. Its program starts the
+server with one line:
+
+```
+npx -y agentrypoint mcp
+```
+
+In Claude Code, the plugin brings the server together with a skill: a page that tells the agent how
+to write a journey that tests what you meant, and how to read a result without overstating it.
+
+```
+/plugin marketplace add VisionAIx/agentrypoint
+/plugin install agentrypoint@agentrypoint
+```
+
+For any other agent that reads the Agent Skills format, `npx skills add VisionAIx/agentrypoint`
+installs the skill alone.
+[Use it from an AI coding agent](docs/mcp.md) gives the lines for other clients, lists the tools,
+and says what the server reads and writes. A test order is not among the tools: that stays a
+command a person types.
 
 ## Break it on purpose
 
@@ -258,6 +307,8 @@ are. Found a way round one? Please [tell us privately](SECURITY.md).
 - [Agent identity](docs/agent-identity.md): telling which agent sent a request, and signing your own
 - [Method](docs/method.md): what a result measures, how it is judged and counted, and what is not tested
 - [Command reference](docs/cli.md): every command and option
+- [Use it in CI](docs/ci.md): the GitHub Action, and the same checks in any other build system
+- [Use it from an AI coding agent](docs/mcp.md): the MCP server, its tools, and the skill
 - [Model notes](docs/model-notes.md): which open models did best on the demo shop
 - [Changelog](CHANGELOG.md) and [where to get help](SUPPORT.md)
 
@@ -265,21 +316,22 @@ Journey templates for Shopify, WooCommerce and the demo store are in [`journeys/
 
 ## What is in this repository
 
-| Package                        | Folder                      | What it does                                                                         |
-| ------------------------------ | --------------------------- | ------------------------------------------------------------------------------------ |
-| `@agentrypoint/spec`           | `packages/spec`             | The journey file format and the shared types.                                        |
-| `@agentrypoint/harness`        | `packages/adapters/harness` | Drives the browser: observes a page, carries out actions, enforces the safety rules. |
-| `@agentrypoint/models`         | `packages/adapters/model`   | Clients for OpenAI-compatible model providers and for Claude.                        |
-| `@agentrypoint/runner`         | `packages/runner`           | Runs a journey: a new browser for each run, time limits, video, evidence.            |
-| `@agentrypoint/judge`          | `packages/judge`            | Decides whether a run passed, from the page and the store's cart data.               |
-| `@agentrypoint/diagnose`       | `packages/diagnose`         | Files a failed run under one cause.                                                  |
-| `@agentrypoint/fixer`          | `packages/fixer`            | Drafts a fix for a cause.                                                            |
-| `@agentrypoint/report`         | `packages/report`           | Writes the report: one HTML file with no scripts.                                    |
-| `@agentrypoint/agent-identity` | `packages/agent-identity`   | Checks and makes an agent's request signatures (Web Bot Auth).                       |
-| `@agentrypoint/traffic`        | `packages/traffic`          | Counts the requests in an access log that name an AI agent.                          |
-| `@agentrypoint/sandbox`        | `packages/sandbox`          | Places one test order on a store that declares itself a test store.                  |
-| `agentrypoint`                 | `packages/cli`              | The command line: the npm package, with the packages above bundled in.               |
-| `@agentrypoint/demo-store`     | `packages/demo-store`       | A small shop with switchable known faults, for testing the engine.                   |
+| Package                        | Folder                      | What it does                                                                          |
+| ------------------------------ | --------------------------- | ------------------------------------------------------------------------------------- |
+| `@agentrypoint/spec`           | `packages/spec`             | The journey file format and the shared types.                                         |
+| `@agentrypoint/harness`        | `packages/adapters/harness` | Drives the browser: observes a page, carries out actions, enforces the safety rules.  |
+| `@agentrypoint/models`         | `packages/adapters/model`   | Clients for OpenAI-compatible model providers and for Claude.                         |
+| `@agentrypoint/runner`         | `packages/runner`           | Runs a journey: a new browser for each run, time limits, video, evidence.             |
+| `@agentrypoint/judge`          | `packages/judge`            | Decides whether a run passed, from the page and the store's cart data.                |
+| `@agentrypoint/diagnose`       | `packages/diagnose`         | Files a failed run under one cause.                                                   |
+| `@agentrypoint/fixer`          | `packages/fixer`            | Drafts a fix for a cause.                                                             |
+| `@agentrypoint/report`         | `packages/report`           | Writes the report: one HTML file with no scripts, and the files a build system reads. |
+| `@agentrypoint/agent-identity` | `packages/agent-identity`   | Checks and makes an agent's request signatures (Web Bot Auth).                        |
+| `@agentrypoint/traffic`        | `packages/traffic`          | Counts the requests in an access log that name an AI agent.                           |
+| `@agentrypoint/protocols`      | `packages/protocols`        | Reads, without a browser, what a store offers an AI assistant.                        |
+| `@agentrypoint/sandbox`        | `packages/sandbox`          | Places one test order on a store that declares itself a test store.                   |
+| `agentrypoint`                 | `packages/cli`              | The command line: the npm package, with the packages above bundled in.                |
+| `@agentrypoint/demo-store`     | `packages/demo-store`       | A small shop with switchable known faults, for testing the engine.                    |
 
 ## Develop
 
@@ -317,6 +369,67 @@ build first.
 Good places to start are the [open issues](https://github.com/VisionAIx/agentrypoint/issues), a
 journey template for a platform that has none, and a page the diagnosis gets wrong. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Questions
+
+### What is AgentryPoint?
+
+An open-source command-line tool, with an MCP server in it, that tests whether an AI shopping agent
+can use an online store. It opens the store in a real browser and has a model you choose do a task,
+such as adding a product to the basket and reaching the payment page. It says how many runs passed,
+and for a run that failed it gives the step it stopped at, one cause and a suggested fix.
+
+### Does it work with Shopify and WooCommerce?
+
+Yes, and with any other store a browser can open. It uses the storefront as a shopper does, so it
+needs no app, no plugin and no access to the store's admin. On Shopify, WooCommerce and
+BigCommerce it reads the basket from the cart data those platforms publish, and anywhere else from
+the basket page. There are journey templates for Shopify and WooCommerce in [`journeys/`](journeys).
+
+### Is this the WordPress plugin?
+
+No. The plugin called AgentryPoint in the WordPress.org plugin directory comes from the same company
+and is a different thing. It works inside a WooCommerce store's admin screen: it checks what the
+store tells AI agents, such as its robots.txt and its product data, and it can start the tests of
+the hosted service at agentrypoint.com. This repository is the engine those tests run on: a command
+you install from npm and run on your own computer or in CI. Neither needs the other. The plugin
+under [Use it from your coding agent](#use-it-from-your-coding-agent) is a third thing, for Claude
+Code.
+
+### Does it pay for anything?
+
+It is built not to. A run stops at the payment page, and the engine refuses every action it
+recognises that would pay or place an order. Recognising a payment step has limits, and
+[What a run will not do](#what-a-run-will-not-do) gives the rules and where they end. A test order,
+on a test copy of a store, is a separate command.
+
+### Is it ChatGPT's, Gemini's or Claude's own shopping agent?
+
+No. It does not drive another company's assistant. It runs its own agent in a browser, on the model
+you name: OpenAI, Claude, Gemini, Mistral, Workers AI, a local Ollama model or any OpenAI-compatible
+endpoint. A result shows whether an agent can use the store, not what any one product would do.
+[Method](docs/method.md#what-a-result-stands-for) says what each result stands for.
+
+### Is it an AI agent readiness checker?
+
+Not of the kind that gives a score. Its main test runs the journey in a browser and reports whether
+it was completed, with the evidence. One command does read what a store publishes:
+[`agentrypoint protocols`](#without-a-browser) reads robots.txt, llms.txt, the product's data and
+the commerce protocols a store serves, without a browser. It says which of them work, which are not
+offered, and where two of them disagree, and it gives no score. `agentrypoint traffic` counts the
+AI agents in a web server's access log.
+
+### What does it cost?
+
+The engine is free, under the Apache 2.0 licence. The demo needs no model and no key. A run on your
+own store needs a model: you pay its provider, or nothing with a model on your own machine.
+
+### Can it run in CI, or from an AI coding agent?
+
+Both. The repository is a GitHub Action, and [In your CI](#in-your-ci) has a workflow that uses
+it. In any other build system, `run` and `protocols` exit with 1 when something is wrong.
+`agentrypoint mcp` serves the same commands to Claude Code, Cursor, Codex and other MCP clients:
+see [Use it from your coding agent](#use-it-from-your-coding-agent).
 
 ## Without installing anything
 

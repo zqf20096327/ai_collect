@@ -20,9 +20,10 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 
 **Video**
 - **Logo**: place a logo on your videos, with size, distance from the edge, opacity, rotation and position. Choose when it
-  appears and leaves, and let it stay still, slide, drift or bounce. Several logo slots to switch between
+  appears and leaves, and let it stay still, slide, drift or bounce. Several logo slots to switch between.
+  Animated logos (WebP or GIF) move in the preview and in the saved video
 - **Text**: a text box with its own font, size, space inside, position, timing, movement and rotation.
-  Give it a shape: bend it into an arch or a smile, let it ride waves, or give the letters 3D depth.
+  The logo and the text turn around their middle. Give the text a shape: bend it into an arch or a smile, let it ride waves, or give the letters 3D depth.
   Effects: Fade in, Fade in and out, or Slide in, as long as you like
 - **Audio**: change the volume up to 200% (a limiter keeps loud sound clean), mute it, or remove the sound track.
   Add music or a voice on top, with its own volume, and choose when it starts and how long it plays.
@@ -35,7 +36,8 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 - **Save**: choose the name ending and the folder; many videos are saved in one go. A saved clip keeps the original's
   thumbnail
 - A live preview shows the logo, text and colors while you set them up
-- **Presets** keep all these settings under a name, to pick again from a dropdown
+- **Presets** keep all these settings under a name, to pick again from a dropdown. If you changed something since, Start
+  first shows what differs, and you choose to continue or cancel
 
 **Merge / Edit** (on the Video page)
 - The switch above the list chooses **Single / Batch** (a finished file for every video) or **Merge / Edit**
@@ -62,15 +64,16 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 **Image**
 - The same logo, text, color and metadata tools for pictures
 - Choose the format, size and sharpening, and place the picture on a canvas
-- **Presets** of its own keep all the page's settings under a name
+- **Presets** of its own keep all the page's settings under a name, and Start shows what differs from the chosen one
 
 **Metadata**
 - See every metadata tag of a video or picture (with ExifTool)
 
 **Gallery**
-- Keep your videos and pictures in categories, with thumbnails in the size and with the space between them you like.
+- Keep your videos and pictures in categories, up to three levels deep, and drag items from one to another. Thumbnails come in the size and with the space between them you like.
   Sort them: Newest (at every start), Oldest, by name or by file size
-- Give an item a title and comments, and add more clips or pictures to it, also by dropping them on its details
+- Give an item a title and comments, and add more clips or pictures to it, also by dropping them on it
+- Choose which of an item's pictures or clips is its thumbnail
 - Keep several gallery folders and switch between them from the dropdown at the top, which also adds more.
   Search one gallery or all of them
 - **Add** takes files, or copies a whole folder's pictures and clips in
@@ -79,6 +82,10 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 - Edited versions and merged clips are kept with the gallery, each with its own mark and filter. A version shows its own
   prompt
 - Open a file in the viewer, where pictures can be edited too
+- **Share with a thumbnail**: save or copy a thumbnail picture together with a file, in the same size. Use one frame of a
+  clip, or two: half and half, or cut from corner to corner, with a line between them. Add your logo and a text
+
+![The thumbnail window: two moments of a clip cut from corner to corner, with a logo and the text "Demo textbox"](docs/screenshots/share-thumbnail.png)
 
 ![The Gallery: pictures and clips in categories, and the ComfyUI prompt and settings of the chosen one](docs/screenshots/gallery-prompt.png)
 
@@ -94,6 +101,8 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
   own file. Kexvyn uploads nothing itself
 - **+ Gallery**, **+ Note** and **+ Prompt** put a copy of a file where you want to keep it. The button turns green when
   it is saved
+- **+ To item** adds files to an item that is already in the Gallery. You can also drag them from the Feed onto the item
+- Drag files from the Feed to another program or a folder; they are copied there
 - Choose how large the thumbnails are and the space between them, and hide the file names
 - Delete files, with Undo
 - **Viewer**: double-click a file to see it large. It isn't a normal picture viewer: it's made for AI pictures and clips.
@@ -104,6 +113,7 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
   - Add the file to the Gallery, a note or your prompts, save a copy to share, or drag it out to ComfyUI or a folder
   - Open several viewers at once, each with its own taskbar button, and choose whether only the one in front plays
     sound. Or set Settings to open your Windows program instead
+  - Choose whether the page behind it selects each file you go to, or stays on the item you had selected
   - Open a picture or clip with Kexvyn from File Explorer, and only the viewer opens
 - **Edit pictures in the viewer**: color, Auto fix, turn, flip and crop, and touch up with the Soften, Smudge,
   Clone and Spot heal brushes. Undo every step, then save over the original, as a new file or into the Gallery.
@@ -115,7 +125,7 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 
 **Projects**
 - Sort projects into categories and subcategories, and search them: one project or all categories. Choose their order, the
-  size of the thumbnails and the space between them
+  size of the thumbnails and the space between them. Categories can be three levels deep
 - Click a project to see its files and notes in the details panel
 - Save the work in Merge / Edit as a project: the clips and their cuts, the transitions, the sound, the logo and the text.
   It remembers where your clips are, or keeps copies of them: you choose
@@ -124,7 +134,7 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 
 **Prompts**
 - Save prompts to use again: a positive and a negative one, with a title and copies of pictures and clips made with them
-- Sort them into categories and subcategories, and search them, with the matches marked. Show only those with pictures or
+- Sort them into categories, up to three levels deep, and search them, with the matches marked. Show only those with pictures or
   clips, and choose their order, the size of the thumbnails and the space between them
 - Keep the settings with a prompt too: model, LoRA, sampler, steps, seed and so on
 - **+ Prompt** on the Feed, in the viewer and in the Gallery makes one from the prompt stored in a ComfyUI file
@@ -140,7 +150,7 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 - It may not work with every workflow
 
 **Audio**
-- Keep your music, voices and sound effects in categories: Kexvyn keeps a copy, or links to your own file
+- Keep your music, voices and sound effects in categories, up to three levels deep: Kexvyn keeps a copy, or links to your own file
 - Each card shows the sound's shape; play it, jump in it and set the volume
 - **Use as music** puts a sound into your video
 - Sort them, search them, give them a name and notes, and Delete with Undo
@@ -159,6 +169,8 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 - One kind of search row on the Gallery, Feed, Projects and Prompts pages (the magnifier button or Ctrl+F), and what you
   search for is highlighted in the texts
 - The resolution on the thumbnails can be turned off, or given another color and size, in Settings
+- Dividers with the subcategories' names, in the Gallery, Prompts, Projects and Audio, can be turned on in Settings, with
+  the color you like and the name on the left, centered or on the right, and a shaded or colored background behind each one
 - Starting Kexvyn again brings the open window to the front
 - Checks for new versions in Settings (Windows)
 
@@ -250,17 +262,20 @@ Kexvyn is written in Python with PySide6 (Qt).
 - `kexvyn/menus.py`: the look of every menu: an icon or a dot on each row that can be clicked
 - `kexvyn/share.py`: the Share menu: a copy without the prompt, the workflow or other hidden data. `kexvyn/websites.py`
   is the user's own websites in it (window: `kexvyn/ui/website.ui`)
+- `kexvyn/thumbnail.py`: the thumbnail that is saved with a shared file, and its window (`kexvyn/ui/thumbnail.ui`).
+  `kexvyn/logo_controls.py` and `kexvyn/text_controls.py` are the window's Logo and Text settings
 - `kexvyn/audio_page.py`: the Audio page, with its own layout `kexvyn/ui/audio_page.ui`; `kexvyn/audio_library.py` reads
   and writes the saved sounds
 - `kexvyn/audio_track.py`: your own audio on the timeline with Merge / Edit
-- `kexvyn/category_list.py`: categories and subcategories, for the Prompts, Projects and Audio pages
+- `kexvyn/dividers.py`: the named dividers between subcategories, in the Gallery, Prompts, Projects and Audio
+- `kexvyn/category_list.py`: the categories, three levels deep, for the Prompts, Projects and Audio pages
 - `kexvyn/card_row.py`: Sort, the thumbnail sizes and the spacing above the cards on the Projects and Prompts pages
 - `kexvyn/find.py` and `kexvyn/highlight.py`: the search fields, and marking what is searched for
-- `kexvyn/presets.py`: the presets of the Video page and the Image page
+- `kexvyn/presets.py`: the presets of the Video page and the Image page (the question when settings differ from one is `kexvyn/ui/preset_changed.ui`)
 - `kexvyn/single.py`: only one Kexvyn at a time; `kexvyn/outside.py` handles files opened from outside it
 - `kexvyn/updates.py` and `kexvyn/update_window.py`: Check for updates (window: `kexvyn/ui/update.ui`)
 - `kexvyn/icons.py`: the button icons, and `kexvyn/selftest.py`: the built program's self-test
-- `kexvyn/add_window.py`: the small windows of + Note and + Prompt
+- `kexvyn/add_window.py`: the small windows of + Note, + Prompt and + To item
 - `kexvyn/prompts_page.py`: the Prompts page, with its own layout `kexvyn/ui/prompts_page.ui` and tests `tests/test_prompts.py`;
   `kexvyn/prompts.py` reads and writes the prompts, and `kexvyn/prompt_window.py` shows the prompts of a file
 - `kexvyn/comfy_server.py`: the ComfyUI addresses, and whether the chosen one is online. `kexvyn/generate.py` is the window
@@ -287,6 +302,7 @@ Kexvyn is written in Python with PySide6 (Qt).
 - `kexvyn/images.py`: saving pictures on the Image page (format, size, sharpening, canvas, metadata).
   The Image page uses the Video page's controls with its own settings, kept under `images` in the settings file
 - `kexvyn/text.py`: draws the text box
+- `kexvyn/moving_logo.py`: reads the pictures of an animated logo
 - `kexvyn/motion_controls.py`: position, movement and rotation controls, shared by the Logo and Text tabs
 - `kexvyn/state.py`: remembers settings in `.kexvyn-qt.json` in your home folder
 - `packaging/check_user_data.py`: makes Gallery, Notes, Prompts and Projects folders with the last release and checks that this

@@ -1,188 +1,238 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/crescent.png">
-    <img src="docs/images/asteria-icon-240.png" alt="Asteria" width="96">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/hero-dark.png">
+    <img src="docs/images/readme/hero-light.png" alt="正確で、美しい。Windows の AI 日本語入力、Asteria。「飼っている猫が最近太ってきた。」と変換した画面に、候補の窓が開いている。1 番目は「飼っている」、2 番目は「買っている」" width="100%">
   </picture>
 </p>
 
-<h1 align="center">ローマ字で打つだけ。漢字は AI が選ぶ。</h1>
-
 <p align="center">
-  Google日本語入力（Mozc）ベースで、LLM（大規模言語モデル）が文脈を読んで漢字を選ぶ Windows の日本語入力。<br>
-  完全無料・オープンソースです。<sub>（Google の公式製品ではありません）</sub>
+  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases/latest/download/Asteria-Setup.exe"><img src="docs/images/readme/button.png" alt="無料でダウンロード" width="260"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases/latest"><img alt="最新版" src="https://img.shields.io/github/v/release/aruiki/Asteria-Japanese-IME?label=%E6%9C%80%E6%96%B0%E7%89%88&color=111C2D"></a>
-  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases"><img alt="ダウンロード数" src="https://img.shields.io/github/downloads/aruiki/Asteria-Japanese-IME/total?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89&color=111C2D"></a>
+  Windows 10 / 11 · 完全無料・オープンソース · アカウント登録なし
 </p>
 
 <p align="center">
-  <a href="https://aruiki.github.io/kanai/asteria-pv-2026-12.mp4">
-    <img src="docs/images/pv-preview.gif" alt="入力欄にローマ字を打ち、Space を押すと「昨日の会議で決まったことをメールで送ります」に変換され、候補の窓が出る。「ローマ字で打つだけ。漢字は、AI が選ぶ。」" width="100%">
+  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases/latest"><img alt="最新版" src="https://img.shields.io/github/v/release/aruiki/Asteria-Japanese-IME?label=%E6%9C%80%E6%96%B0%E7%89%88&labelColor=1d1d1f&color=6366f1"></a>
+  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases"><img alt="ダウンロード数" src="https://img.shields.io/github/downloads/aruiki/Asteria-Japanese-IME/total?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89&labelColor=1d1d1f&color=8b5cf6"></a>
+  <a href="LICENSE"><img alt="ライセンス AGPL-3.0" src="https://img.shields.io/badge/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9-AGPL--3.0-ec4899?labelColor=1d1d1f"></a>
+</p>
+
+<p align="center">
+  <a href="https://stemstudio.dev/asteria">公式サイト</a>
+  &nbsp;·&nbsp;
+  <a href="docs/USER_GUIDE.md">使い方</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/aruiki/Asteria-Japanese-IME/issues/new/choose">不具合・誤変換の報告</a>
+  &nbsp;·&nbsp;
+  <a href="https://stemstudio.dev/asteria/support?from=readme">応援する</a>
+</p>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/cards-dark.png">
+    <img src="docs/images/readme/cards-light.png" alt="変換が正確：前の文まで AI が読んで、漢字を選びます。画面が美しい：候補の窓も設定も、明るい色と暗い色で。PC の中だけで動く：打った文章を、外へ送りません" width="100%">
+  </picture>
+</p>
+
+<br>
+
+## 変換は、正確に。
+
+ふつうの文を 801文 変換して、直しが要ったのは **10文** でした。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/counts-dark.png">
+    <img src="docs/images/readme/counts-light.png" alt="ふつうの文 801文のうち、直しが要った文の数。Asteria 10、Meltype 19、TEKITO 32、shunti IME 34、Microsoft IME 63、Google日本語入力 79" width="100%">
+  </picture>
+</p>
+
+名前や専門用語の多い文にも、打ち間違いにも強い IME です。下の数字は、Space で最初に出た変換が正しかった割合です。
+
+| 問題 | Asteria | ほかの最高 | Microsoft | Google |
+| --- | ---: | ---: | ---: | ---: |
+| ふつうの文（801問） | **98.8%** | 97.6% | 92.1% | 90.1% |
+| 名前・専門用語・数字の多い文（298問） | **98.0%** | 94.3% | 87.9% | 74.5% |
+| 前の文で決まる文（200問） | **89.0%** | 81.0% | 47.0% | 48.5% |
+| 打ち間違いのある文（503問） | **90.5%** | 75.7% | 15.1% | 14.5% |
+| 日本語の問題すべて（2298問） | **95.2%** | 83.8% | 67.1% | 64.1% |
+
+### 11 の IME で比べると、右上にいるのが Asteria です。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/scatter-dark.png">
+    <img src="docs/images/readme/scatter-light.png" alt="11 の IME の正解率の散布図。横はふつうの文、縦は名前・専門用語・数字の多い文。Asteria は 98.8% と 98.0% で右上、Meltype・TEKITO・shunti IME がその近く、Microsoft IME・Copilot Keyboard・Beki IME が中ほど、Google日本語入力・Sweet IME がその下、Mozkey と Mozc が左下にある" width="100%">
+  </picture>
+</p>
+
+<sub>公開の問題集「<a href="https://github.com/Capitata-dev/ime-benchmark-system">IME Benchmark system</a>」での結果です。Asteria 5.18.1 は、開発者が GPU（RTX 3060）のある PC で測りました。GPU のない PC では、この問題集で測っていません。ほかの IME の数字は、問題集の公開結果（Capitata、CC BY 4.0）から。散布図の目盛りは 0% から始まっていません。</sub>
+
+<details>
+<summary>測った条件と、ほかの IME の版</summary>
+<br>
+
+- Asteria は 2026年12月29日に、はじめの設定のまま、学習をオフにして測りました。正誤の判定を待っている出力は、不正解として数えています。
+- ほかの IME は 2026年12月12日〜22日に測られた版です。その後に新しい版が出ているものもあります。
+  TEKITO 1.2.0、shunti IME 0.8.5、Meltype 1.8.0、Sweet IME 2.2.0、Microsoft IME 10.0.26100.9818、Copilot Keyboard 1.0.0.11040、Beki IME 0.81.0.1384、Google日本語入力 3.35.6350.0、Mozkey 1.4.0、Mozc 3.34.6345.100。
+- 「ほかの最高」は、ほかの 10 の IME でいちばん高い数字です。上から Meltype、TEKITO、Meltype、TEKITO、TEKITO です。TEKITO は、英語混じり用のモードでは 2298問で 84.6% でした。
+- 英単語が混じる文は、表に含みません。打ち方によって 1位か 2位です。
+- 2298問のうち 200問（AJIMEE-Bench）は、以前から Asteria の調整に使っています。除いても 95.3% です。
+
+[測り方と全結果](docs/verification/ime-benchmark-system-20261229.md)
+
+</details>
+
+### たとえば
+
+```
+katteirunekogasaikinnfutottekita.  →  飼っている猫が最近太ってきた。
+githubnipusshusuru                 →  GitHubにプッシュする
+arigatougozaimsu                   →  ありがとうございます
+```
+
+同じ読みでも、前の文で漢字が変わります。
+
+| 前の文 | 「すぐにかいとうする」の変換 |
+| --- | --- |
+| 冷凍のピザを買った。 | すぐに**解凍**する |
+| メールで質問が届いた。 | すぐに**回答**する |
+
+英単語は、英字に切り替えずに打てます。1 か所の打ち間違いなら、多くは Space を押したときに直ります。
+
+### 動画で見る
+
+<p align="center">
+  <a href="https://aruiki.github.io/kanai/asteria-pv-evidence-v4.mp4">
+    <img src="docs/images/pv-preview.gif" alt="「かっているねこがさいきんふとってきた。」と打って Space を押すと、Google日本語入力と Microsoft IME は「買っている猫」、Asteria は「飼っている猫」になり、Asteria の候補の窓が開く。続いて、ふつうの文 801文のうち直しが必要だった文は、Google日本語入力 79文、Microsoft IME 63文、Asteria 10文" width="100%">
   </a>
 </p>
 
 <p align="center"><sub>
-  <a href="https://aruiki.github.io/kanai/asteria-pv-2026-12.mp4">▶ 紹介動画（42 秒・音あり）</a>　|　
-  <a href="https://aruiki.github.io/kanai/asteria-v3-promo.mp4?v=20261111">▶ 実際の画面の録画（Word で 107 文字を Space 1 回で変換）</a>
+  <a href="https://aruiki.github.io/kanai/asteria-pv-evidence-v4.mp4">▶ 紹介動画（36 秒・音あり）</a>　|　
+  <a href="https://aruiki.github.io/kanai/asteria-v3-promo.mp4?v=20261111">▶ 実際の画面の録画（Word で 107 文字を Space 1 回で変換）</a><br>
+  動画の例文は、Asteria だけが正解した問題から選びました。
 </sub></p>
 
-<h3 align="center">
-  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases/latest/download/Asteria-Setup.exe">↓ 無料でダウンロード（Windows 10 / 11）</a>
-</h3>
+<br>
 
-<p align="center"><sub>インストーラー約1.5 MB（本体の約1.6 GBはインストール中に受け取ります） · アカウント登録なし</sub></p>
+## 画面は、美しく。
 
----
-
-AI のチャットに、日本語をローマ字のまま打ち込む書き方が広まっています。変換の候補を選ばずに打ち続けられて、打ち間違いも AI が察してくれるので、考えが途切れません。
-
-ただ、それが使えるのは AI のチャット欄の中だけです。打った文はインターネットの向こうの AI に送られ、メールや Word では使えません。
-
-Asteria（アステリア）は、その快適さを **Windows のすべてのアプリ** に持ってくる日本語入力です。ローマ字で打って Space を押すと、PC の中の LLM が直前の文まで読んで、文脈に合う漢字を選びます。
-
-## いつもの IME と、何が違うか
-
-打ち方は今までと同じで、Space で変換し、Enter で確定します。違うのは、Space を押したときに最初に出る候補です。
-
-| | いつもの IME（Microsoft IME・Google日本語入力） | Asteria |
-| --- | --- | --- |
-| 前の文で決まる同音語 | まちがえやすい（300問で正解 45〜48%） | 前の文まで読んで選ぶ（同じ 300問で 91%） |
-| 打ち間違い | 打ったとおりの読みで変換する | 1 か所の打ち間違いなら、多くは Space で直る |
-| 英単語や英語の名前 | 英字に切り替えて打つ（そのまま打つと「ぎてゅb」） | `githubnipusshusuru` → 「GitHubにプッシュする」 |
-| 打ち方 | Space で変換、Enter で確定 | 同じ。覚え直すことはない |
-
-## こんな変換に、うんざりしていませんか
-
-- 前後を読めば分かるはずの同音語を、毎回まちがえる。
-- あるはずの言葉が、候補の一覧の下の方に埋もれている。
-
-Asteria は、LLM が前の文まで読んでから最初の候補を決めます。Space を何度も押したり、候補の一覧を眺めたりする時間が減ります。
-
-## 前の文で決まる同音語に強い
+選んでいる候補が、ひと目で分かります。色は、明るい色と暗い色の 2 つ。Windows の設定に合わせて切り替わります。
 
 <p align="center">
-  <img src="docs/images/pv-context.jpg" alt="同じローマ字「すぐにかいとうする」でも、前の文が「冷凍のピザを買った。」なら「すぐに解凍する」、「メールで質問が届いた。」なら「すぐに回答する」になる" width="100%">
+  <img src="docs/images/readme/both.png" alt="Asteria の候補の窓。左が明るい色、右が暗い色。選んでいる「飼っている」の行に、青から桃色へ変わる淡い色が付いている" width="100%">
 </p>
 
-同じ PC・同じ打ち方で、調整に使っていない問題を変換し、Space で出た最初の候補が正しかった割合を比べました。
-
-| | Asteria | Google日本語入力 | Microsoft IME |
-| --- | ---: | ---: | ---: |
-| 前の文で正解が決まる同音語（300問） | **91%** | 45% | 48% |
-| 日常の短い文（500問） | **95%** | 87% | 85% |
-
-<sub>Asteria と Google日本語入力は 2026年11月、Microsoft IME は 2026年12月に同じ問題で測定。<a href="docs/verification/accuracy-realinput-20261111.md">測り方と全結果</a></sub>
-
-## 英語の名前も、打ち間違いも
+「来れる」「汚名挽回」のような言葉の間違いは、打っている途中に赤い点線で知らせます。直して変わる字だけがオレンジ色になり、理由も横に出ます（VS Code やコマンドプロンプトなど、点線が出ないアプリもあります）。
 
 <p align="center">
-  <img src="docs/images/pv-names.jpg" alt="githubnipusshusuru と打って Space を押すと「GitHubにプッシュする」、打ち間違えた arigatougozaimsu は「ありがとうございます」になる" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/mistake-dark.png">
+    <img src="docs/images/readme/mistake-light.png" alt="「明日の会議には来れると思います」の「来れると」に赤い点線が付き、候補の 2 番目に「来られると」と理由「『ら』を抜かない形」が出ている。もう一度 Space を押すと直る" width="100%">
+  </picture>
 </p>
 
-- 英単語や英語の名前は、英字に切り替えずにそのまま打てます。`githubnipusshusuru` → 「GitHubにプッシュする」、`atarasiiuserdesu` → 「新しいuserです」。
-  `nori`（のり）のように日本語としても読めるつづりは、日本語になることがあります。
-- 1 か所の打ち間違いなら、多くは Space を押したときに直ります。`arigatougozaimsu` → 「ありがとうございます」。
-- 最初の変換が違っていたら、もう一度 Space を押すと、間違っていそうな言葉から順に変わります。「ここの蕎麦屋の箸は汚い」→「ここの蕎麦屋の橋は汚い」。
-  矢印キーで直したい言葉まで動かなくても直せます。設定で、文の先頭から変わる前の動きにも戻せます。
-- 「来れる」「汚名挽回」のような言葉の間違いや、暦と合わない曜日には、打っている途中のひらがなのうちから赤い点線が付きます。
-  - **Space で直す**: 変換すると候補の一覧が開き、正しい形と理由が 2 番目に出ます。もう一度 Space を押すと直ります。
-  - **Tab で直す**: 打っている途中の候補にも、正しい形と理由がすぐ下に出ます。Tab を押していくと選べます。
-  - 設定で、はじめから直しておくことも、知らせないようにすることもできます。
-
-## 打ち方は、いつものまま
-
-- 入力中に文字が勝手に変わることはありません。変換するのは Space を押したときだけなので、Enter の直前に変換が変わって誤って確定することもありません。
-  LLM による文脈の読み取りは、ライブ変換をオンにしなくても働きます。ライブ変換が好みの人は、設定でオンにできます(既定はオフ)。
-- 打っている途中の窓は、打った読みの続きになる言葉（ありがと → ありがとうございます）があるときだけ出ます。
-  手を止めるたびに窓が出ることはありません。出し始める文字数（最初は 3 文字）は設定の「予測」で変えられます。
-- LLM による文の続きの予測は、Tab を押したときだけ選べます。打っている途中に割り込みません。
-- 候補は、LLM の結果ができてから出します。準備中の候補を先に出して、あとから差し替えることはしません。
-- 確定した文字も、選んで変換キーを押せば変換し直せます。押しただけでは文字は変わらず、LLM の答えがすぐ下に並びます。
-- 「お茶を頂く / いただく」「おすすめ / オススメ」のように、どう書いてもよい言葉は、あなたの書き方に合わせます。
-  同じ書き方を続けて 2 回選ぶと、ほかの文でもその書き方を先に出します。別の書き方を選べば、すぐにやめます。
-
-## 打った文章は、PC の外へ出ない
+設定は 5 つのページだけ。速さと正確さのどちらを取るかも、つまみ 1 つで決められます。
 
 <p align="center">
-  <img src="docs/images/pv-local.jpg" alt="「この PC」の枠の中で、打った文字が AI（LLM）と辞書を通って候補の窓へ届く。インターネットへの線は PC の枠で止まっている" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/settings-dark.png">
+    <img src="docs/images/readme/settings-light.png" alt="Asteria の設定画面の「変換」。明るい色と暗い色の 2 枚。AI 変換のオン・オフ、思考時間のつまみ、ライブ変換などが並ぶ" width="100%">
+  </picture>
 </p>
 
-- LLM も辞書も PC の中にあり、変換にインターネットを使いません。
-- 新しい版があるかを 1 日に 1 回、GitHub に見に行きます。設定で止めれば、それもしません。
-- 打った文章を、Asteria のサーバーやほかの AI サービスへ送ることはありません。利用状況の送信や、自動の不具合報告もありません。
-- LLM が前の文を読むために覚えておく内容は、メモリの中だけに置きます。学習（よく選ぶ候補など）は PC の中に保存し、設定の「学習と辞書」からいつでも消せます。
-- 誤変換を見つけたときのために、直近の変換（読み・前の文・候補・確定した語）をこの PC に残す設定があります（既定はオフ）。直近の 20 件と、1 番目の候補から選び直した変換を 300 件まで残します。オンにしたときだけ保存し、外へは送りません。設定の「学習と辞書」から、確認・書き出し・消去ができます。
+<br>
 
-## 完全無料・オープンソース
+## 打ち方は、いつものまま。
 
-有料版も課金もありません。ソースはすべてこのリポジトリにあり、誰でも中身を確かめられます。
+Space で変換して、Enter で確定。覚え直すことはありません。
 
-Copyright (C) 2026 aruiki, [stemstudio.jp](https://www.stemstudio.jp)。ライセンスは [AGPL-3.0](LICENSE) です。改変したものを配ったり、サービスとして使わせたりするときは、そのソースコードも同じライセンスで公開する必要があります（Mozc の部分は元の BSD-3-Clause のままです）。
+- 変換するのは、Space を押したときだけです。打っている途中に、文字が勝手に変わることはありません。ライブ変換が好みなら、設定でオンにできます。
+- 最初の変換が違っていたら、もう一度 Space を押してください。間違っていそうな言葉から順に変わります。
+- 「頂く / いただく」のように、どちらでもよい書き方は、続けて 2 回選んだほうに合わせます。
+- 確定した文字も、選んで変換キーを押せば、変換し直せます。
 
-## 開発を支援する
+くわしくは [使い方ガイド](docs/USER_GUIDE.md) にあります。
 
-Asteriaの開発には、AIであるClaudeのProプラン（月額20ドル）を利用しています。皆さまからいただいたご支援は、主にその利用料に充てさせていただきます。
-
-現時点では、開発者個人でMaxプランを契約できるほどの資金的な余裕はありません。
-
-それでも、できる限り開発を継続し、Asteriaをより良いものにしていきたいと考えています。
-
-ご支援いただけると、開発を続ける大きな励みになります。
-
-**[Claude の利用料を支援する](https://buy.stripe.com/cNi14m7jRdq005f0781ZS08)**
-
-## 仕組み
-
-次の順に変換します。
-
-1. Google日本語入力のもとになったオープンソースの変換エンジンが、辞書から候補を作ります。
-2. LLM が、別の辞書からも文の候補を作り、前の文も読みながら、どの文がいちばん自然かを採点し直します。
-3. いちばん自然な文を、最初の候補にします。
-
-LLM は PC の GPU で動きます。NVIDIA の GPU なら、インストーラーが高速化の部品も自動で入れます。専用の GPU がないノート PC などでは、内蔵 GPU で同じように動きます。GPU がまったくない PC では、CPU で動く軽い設定で変換します。LLM が動かないとき（読み込みに失敗した、時間がかかりすぎたなど）は、辞書の候補で変換を続けます。
-
-速さと正確さのどちらを取るかは、設定画面の「思考時間」で選べます。設定画面は、スタートメニューやデスクトップの「Asteria」から開けます。
-
-<p align="center">
-  <img src="docs/images/settings.png" alt="Asteria の設定画面の「変換」。AI 変換のオン・オフ、思考時間のつまみ、ライブ変換や打ち間違いの補正、候補に出すものが並ぶ" width="80%">
-</p>
+<br>
 
 ## インストール
 
-1. **[Asteria-Setup.exe をダウンロード](https://github.com/aruiki/Asteria-Japanese-IME/releases/latest/download/Asteria-Setup.exe)** して開きます（約 1.5 MB）。
-2. 「インストール」を押し、Windows の確認を許可します。本体（約 1.6 GB）と、NVIDIA の GPU があれば高速化の部品（約 0.5 GB）をダウンロードして入れます。完了の画面が出たら終わりです。
+1. **[Asteria-Setup.exe をダウンロード](https://github.com/aruiki/Asteria-Japanese-IME/releases/latest/download/Asteria-Setup.exe)** して開きます（約 1.1 MB）。
+2. 「インストール」を押します。本体（約 1.6 GB）は、このときに受け取ります。
 3. **Windows + Space** で「Asteria日本語入力」を選びます。
 
-インターネットを使うのは、インストールと更新のときだけです。
+以前の版が入っていても、そのまま上から入れられます。開いているアプリを閉じる必要はありません。新しい版が出たら、Windows の通知でお知らせします。勝手に入れ替わることはありません。
 
-**新しい版が出たら、Windows の通知でお知らせします。** 「ダウンロード」を押すと、ブラウザーが新しい `Asteria-Setup.exe` を受け取ります。開くと、今の版の上から入ります。Asteria が勝手に受け取ったり、入れたりすることはありません。新しい版があるかは 1 日に 1 回確かめ、打った文字や使い方の情報は送りません。設定画面の「その他」でいつでも止められます。v5.15.0 までの版にはこのお知らせが届かないので、一度だけ、上のリンクから入れ直してください。
+<details>
+<summary>「WindowsによってPCが保護されました」と出たら</summary>
+<br>
 
-インストールの途中で、開いているアプリを閉じるよう求めることはありません。以前の版を入れている PC にも、そのまま上から入れられます。古い版の部品は自動で片付け、残ったファイルは Windows の再起動で消えます。
+「詳細情報」→「実行」で続けられます。インストーラーにコード署名をしていないために出るもので、ウイルスが見つかったという意味ではありません。インストーラーが受け取る本体は、配布したものと一致しなければ使いません。
 
-「WindowsによってPCが保護されました」という画面が出たら、「詳細情報」→「実行」で続けられます。インストーラーにコード署名をしていないために出るもので、ウイルスが見つかったという意味ではありません。インストーラーがダウンロードする本体は、配布したものと一致しなければ使いません。
+</details>
 
 <details>
 <summary>動作環境</summary>
+<br>
 
 | 項目 | 条件 |
 | --- | --- |
 | OS | Windows 10 1809 以降 / Windows 11（64bit） |
 | メモリ | 8 GB 以上 |
 | ディスク | 約 1.7 GB（NVIDIA の GPU では約 2.2 GB） |
-| LLM | 専用 GPU（ビデオメモリ 3 GB 以上）か内蔵 GPU で動かします。NVIDIA の GPU ではさらに速くなります。内蔵 GPU では PC のメモリを使います。GPU がまったくない PC は CPU で動く軽い設定になります。打ち間違いの直しと、英字に切り替えずに打った英単語は、ビデオメモリが 3〜6 GB の専用 GPU では、直せるものが少なくなります |
+| GPU | 専用 GPU（ビデオメモリ 3 GB 以上）か、内蔵 GPU で AI を動かします。内蔵 GPU では PC のメモリを使います。NVIDIA の GPU なら、高速化の部品（約 0.5 GB）も自動で入ります |
+
+- GPU がまったくない PC では、CPU で動く軽い AI で変換します。
+- ビデオメモリが 3〜6 GB の専用 GPU では、直せる打ち間違いと、英字に切り替えずに打てる英単語が少なくなります。
 
 </details>
 
----
+<details>
+<summary>変換の仕組み</summary>
+<br>
 
-<p align="center"><sub>
-  <a href="docs/USER_GUIDE.md">使い方と困ったとき</a>　|　
-  <a href="https://buy.stripe.com/cNi14m7jRdq005f0781ZS08">Claude の利用料を支援</a>　|　
-  <a href="https://aruiki.github.io/kanai/">公式サイト</a>　|　
-  <a href="https://github.com/aruiki/Asteria-Japanese-IME/issues/new/choose">不具合・誤変換の報告</a>　|　
-  <a href="docs/licenses.md">ライセンス</a>
-</sub></p>
+1. Google日本語入力のもとになったオープンソースの変換エンジン（Mozc）が、辞書から候補を作ります。
+2. AI（大規模言語モデル）が文の候補を足し、前の文も読みながら、どの文がいちばん自然かを採点します。
+3. いちばん自然な文を、最初の候補にします。
 
-<p align="center"><sub>紹介動画の効果音: Freesound（CC0）。実際の画面の録画の音楽: 「流るる時」（YouTube オーディオライブラリ）、打鍵音: NCPRIME（Pixabay）。</sub></p>
+AI が動かないとき（読み込みに失敗した、時間がかかりすぎたなど）は、辞書の候補で変換を続けます。
+
+</details>
+
+<br>
+
+## プライバシー
+
+AI も辞書も PC の中にあります。変換にインターネットは使いません。
+
+| 項目 | 扱い |
+| --- | --- |
+| 打った文章 | 外へ送りません。前の文は、メモリの中だけに置きます |
+| 学習した言葉 | この PC に保存します。設定の「学習と辞書」から、いつでも消せます |
+| 直近の変換の記録 | はじめはオフです。オンにしたときだけ、この PC に残します |
+| 利用状況や不具合の自動送信 | ありません |
+| 新しい版の確認 | 1 日に 1 回、GitHub を見に行きます。打った文字や使い方の情報は送りません。設定で止められます |
+
+<br>
+
+## 応援する
+
+Asteria は 1 人で作っています。よければ、[開発を応援するページ](https://stemstudio.dev/asteria/support?from=readme) をご覧ください。応援してもしなくても、使える機能は同じです。
+
+<br>
+
+## ライセンス
+
+完全無料です。有料版も課金もありません。ソースはすべてこのリポジトリにあり、誰でも中身を確かめられます。
+
+Copyright (C) 2026 aruiki, [stemstudio.jp](https://www.stemstudio.jp)。ライセンスは [AGPL-3.0](LICENSE) です。改変したものを配ったり、サービスとして使わせたりするときは、そのソースコードも同じライセンスで公開する必要があります（Mozc の部分は元の BSD-3-Clause のままです）。同梱しているものは [ライセンスの一覧](docs/licenses.md) にあります。
+
+Asteria は Google日本語入力のもとになった Mozc をベースにしていますが、Google の公式製品ではありません。
+
+<p align="center"><sub>紹介動画の音楽: House Vibez（Lily J、Mixkit）、効果音: Freesound（CC0）。実際の画面の録画の音楽: 「流るる時」（YouTube オーディオライブラリ）、打鍵音: NCPRIME（Pixabay）。</sub></p>

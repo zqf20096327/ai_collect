@@ -65,16 +65,15 @@ Works out of the box on the free tier. For higher limits, add your own OpenRoute
 ## Local Development
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env
-npm run dev
+pnpm dev
 ```
 
 Required env vars:
 
 ```bash
-DEEPGRAM_API_KEY=...      # console.deepgram.com — create with Admin role (not default Member)
-DEEPGRAM_PROJECT_ID=...   # console.deepgram.com → your project settings
+DEEPGRAM_API_KEY=...      # console.deepgram.com, Member role
 GROQ_API_KEY=...          # console.groq.com — free tier available
 ```
 
@@ -87,9 +86,9 @@ Deploy your own instance in a few steps:
 1. Fork this repo
 2. Create a [Vercel](https://vercel.com) project and import the fork
 3. Add the required environment variables in Vercel's project settings:
+
    ```bash
    DEEPGRAM_API_KEY=...
-   DEEPGRAM_PROJECT_ID=...
    GROQ_API_KEY=...
    ```
 4. Deploy — Vercel will build and serve the app automatically
@@ -98,7 +97,7 @@ No database setup needed. All diagram data is stored locally in the user's brows
 
 ## Contributing
 
-PRs are welcome. For anything beyond small fixes, open an issue first so we can align on the approach.
+PRs are welcome. For anything beyond small fixes, open an issue first so we can align on the approach. Run `pnpm check` and `pnpm test` before opening a PR.
 
 ## Acknowledgements
 

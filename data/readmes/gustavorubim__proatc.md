@@ -1,5 +1,7 @@
 # Pro ATC: free AI voice ATC for X-Plane 12
 
+[![CI](https://github.com/gustavorubim/proatc/actions/workflows/ci.yml/badge.svg)](https://github.com/gustavorubim/proatc/actions/workflows/ci.yml)
+
 Talk to air traffic control in X-Plane 12 with your own voice. Pro ATC is a free, open-source app that plays every controller, from clearance to landing, IFR or VFR, at any airport in the sim.
 
 ## Download
@@ -79,6 +81,10 @@ Made narrow, it puts the frequency above the text:
 
 ![The radio bar made narrow](docs/radio-bar-narrow.png)
 
+The numbers of a call can be written in figures: 133.0, 5,000 and FL240 in place of the words that are said. Choose under Settings > Window > "Numbers in radio calls". It applies to the full window as well and changes only what is written, not what is spoken. The same clearance both ways:
+
+![The same clearance in the radio bar, with its numbers in words and in figures](docs/radio-bar-figures.png)
+
 Over X-Plane in full screen, the bar has been reported to open but to take the sim back to a window. If that happens, run the sim in a window.
 
 ## Real-world traffic
@@ -116,4 +122,4 @@ It has been flown gate to gate on flights in Florida, and at few other airports 
 - [Development](docs/development.md): build from source, releases.
 - [Verifying a change](docs/testing.md): tests, golden flights, log replay, benchmarks.
 
-Licence: [MIT](LICENSE). City names on the traffic map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Charts: the FAA (public domain), drawn with [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). Not affiliated with Laminar Research, Navigraph, SimBrief or OpenRouter. For flight simulation only.
+Licence: [MIT](LICENSE). City names on the traffic map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Charts and the radio sites of the United States' centres: the FAA (public domain); charts drawn with [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). Not affiliated with Laminar Research, Navigraph, SimBrief or OpenRouter. For flight simulation only.

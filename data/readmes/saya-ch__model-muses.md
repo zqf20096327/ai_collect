@@ -2,9 +2,9 @@
 
 <p align="center"><img src="assets/cover-ai-synth.png" width="880"></p>
 
-> 35 AI models & platforms · 35 standing portraits + 114 more in the gallery · technical profiles · per-image provenance
+> 36 AI models & platforms · 36 standing portraits + 114 more in the gallery · technical profiles · per-image provenance · 上次内容检查：2026-12-29
 
-本仓库收录 35 个主流大模型与 AI 工具的拟人形象，**同一画师、同一画风**的白底全身立绘，一行一个对象，横向可比。主表只收白底竖版单人全身；同对象的换装、插画与梗图在[画廊](docs/画廊.md)（114 张），站内其余作品只做索引不落地（[画廊索引](docs/画廊索引.md)，2615 件，含 1923 件未署名），站外来源见 [跨平台来源](docs/跨平台来源.md)。
+本仓库收录 36 个主流大模型与 AI 工具的拟人形象，**同一画师、同一画风**的白底全身立绘，一行一个对象，横向可比。主表只收白底竖版单人全身；同对象的换装、插画与梗图在[画廊](docs/画廊.md)（114 张），站内其余作品只做索引不落地（[画廊索引](docs/画廊索引.md)，2615 件，含 1923 件未署名），站外来源见 [跨平台来源](docs/跨平台来源.md)。
 
 每张图配一段对象本体的技术说明：以架构机制与能力方向为底，也收录有明确出处的时效性前沿信息。点缩略图看原图，点对象名进官网。
 
@@ -12,7 +12,7 @@
 <tr>
 <td width="170"><b>DeepSeek</b><br><a href="https://www.deepseek.com/">官网</a> · <a href="https://api-docs.deepseek.com/">API 文档</a> · <a href="https://github.com/deepseek-ai">GitHub</a></td>
 <td width="143" align="center"><a href="原画/deepseek-ref.jpg" title="点开看原图"><img src="原画/thumbs/deepseek.jpg" width="132"></a></td>
-<td>DeepSeek（深度求索）背后是幻方量化，走稀疏 <a href="https://arxiv.org/abs/2401.06066"><b>MoE</b></a>。注意力从 <a href="https://arxiv.org/html/2405.04434v5#S2.SS1"><b>MLA</b></a> 换到<a href="https://arxiv.org/html/2606.19348v1#S2.SS3.SSS1"><b>压缩稀疏注意力</b></a>——沿序列维度压 KV cache，现行架构走成跨层共享 KV、复用稀疏索引的 <a href="https://arxiv.org/html/2609.19969v1#S2.SS3"><b>CSA2</b></a>；结构上用<a href="https://arxiv.org/abs/2512.24880"><b>流形约束超连接</b></a>把残差约束到双随机矩阵流形，配 <a href="https://kellerjordan.github.io/posts/muon/"><b>Muon</b></a> 稳收敛，<a href="https://arxiv.org/abs/2211.17192"><b>推测解码</b></a>由 <a href="https://arxiv.org/abs/2607.05147"><b>DSpark</b></a> 承担，RL 后训练走自研 <a href="https://arxiv.org/html/2402.03300v3#S4.SS1"><b>GRPO</b></a>，推理分非思考、高思考、极限三档。10 月开源生产级推理框架 <a href="https://github.com/deepseek-ai/DeepInfer"><b>DeepInfer</b></a>（<a href="https://github.com/deepseek-ai/DeepInfer/blob/main/LICENSE"><b>Apache 2.0</b></a>），首版即同时支持英伟达 <a href="https://docs.nvidia.com/cutlass/4.6.0/media/docs/cpp/blackwell_functionality.html"><b>SM100</b></a> 与昇腾 950；12 月 1 日放出<a href="https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"><b>昇腾 950DT</b></a> 生产代码，并首次公布真实流量数据：单流近 138 token/s、首字中位 277 毫秒、单集群日供 155 万亿 token，闲时价下单卡小时收入 17.6 美元对 SM100 的 47.5。边界是：只放离线推理，PD 分离与跨副本负载均衡没开源。<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/LICENSE"><b>MIT</b></a>。</td>
+<td>DeepSeek（深度求索）背后是幻方量化，走稀疏 <a href="https://arxiv.org/abs/2401.06066"><b>MoE</b></a>。注意力从 <a href="https://arxiv.org/html/2405.04434v5#S2.SS1"><b>MLA</b></a> 换到<a href="https://arxiv.org/html/2606.19348v1#S2.SS3.SSS1"><b>压缩稀疏注意力</b></a>——沿序列维度压 KV cache，现行架构走成跨层共享 KV、复用稀疏索引的 <a href="https://arxiv.org/html/2609.19969v1#S2.SS3"><b>CSA2</b></a>；结构上用<a href="https://arxiv.org/abs/2512.24880"><b>流形约束超连接</b></a>把残差约束到双随机矩阵流形，配 <a href="https://kellerjordan.github.io/posts/muon/"><b>Muon</b></a> 稳收敛，<a href="https://arxiv.org/abs/2211.17192"><b>推测解码</b></a>由 <a href="https://arxiv.org/abs/2607.05147"><b>DSpark</b></a> 承担，RL 后训练走自研 <a href="https://arxiv.org/html/2402.03300v3#S4.SS1"><b>GRPO</b></a>，推理分非思考、高思考、极限三档。10 月开源生产级推理框架 <a href="https://github.com/deepseek-ai/DeepInfer"><b>DeepInfer</b></a>（<a href="https://github.com/deepseek-ai/DeepInfer/blob/main/LICENSE"><b>Apache 2.0</b></a>），首版即同时支持英伟达 <a href="https://docs.nvidia.com/cutlass/4.6.0/media/docs/cpp/blackwell_functionality.html"><b>SM100</b></a> 与昇腾 950；12 月 1 日放出<a href="https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"><b>昇腾 950DT</b></a> 生产代码，并首次公布真实流量数据：单流近 138 token/s、首字中位 277 毫秒。边界是：只放离线推理，PD 分离与跨副本负载均衡没开源。12 月 14 日 <a href="https://api-docs.deepseek.com/zh-cn/news/news261214/"><b>迭代至 V4.1-Flash-1214</b></a>，并行工具调用压缩耗时，调用方式与价格不变。<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/LICENSE"><b>MIT</b></a>。</td>
 </tr>
 <tr>
 <td width="170"><b>GPT（OpenAI）</b><br><a href="https://openai.com/">官网</a> · <a href="https://platform.openai.com/docs">开发者文档</a> · <a href="https://github.com/openai">GitHub</a></td>
@@ -22,12 +22,12 @@
 <tr>
 <td width="170"><b>Claude（Anthropic）</b><br><a href="https://www.anthropic.com/">官网</a> · <a href="https://docs.claude.com/">文档</a> · <a href="https://github.com/anthropics">GitHub</a></td>
 <td width="143" align="center"><a href="原画/claude-ref.jpg" title="点开看原图"><img src="原画/thumbs/claude.jpg" width="132"></a></td>
-<td>Claude 出自 Anthropic，四档产品线——Fable 与 Opus 打最难的长程任务，Sonnet 日常主力，Haiku 最轻。推理被做成可调资源：<a href="https://platform.claude.com/docs/en/build-with-claude/effort"><b>可调推理强度</b></a>五档、<a href="https://platform.claude.com/docs/en/build-with-claude/thinking"><b>自适应思考</b></a>由模型决定哪一步深想、<a href="https://platform.claude.com/docs/en/build-with-claude/compaction"><b>服务端上下文压缩</b></a>在接近上限时自动摘要旧轮次、<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching"><b>提示缓存</b></a>复用前缀省重复付费；Agent 侧已从单代理走向<a href="https://code.claude.com/docs/en/agent-teams"><b>多代理协作</b></a>，并经 MCP 接外部工具。2026 年它最独特的是敢踩刹车：11 月主动推迟前沿模型发布、把下代预训练推到次年 1 月，同期内部模型独立找到<a href="https://csrc.nist.gov/projects/post-quantum-cryptography"><b>后量子密码标准</b></a>底层数学的量子攻击路径并用 <a href="https://lean-lang.org/"><b>Lean</b></a>验证。刹车还在加码：12 月 8 日改使用政策，禁止用 Claude 开发破解常用加密的新方法、也不许替它解其中的数学题，过滤已在三个前沿型号上线，官方称只触及不到万分之六的会话，却承认会误伤数论这类邻近研究。Claude 也开始能跑进客户自己的数据中心。</td>
+<td>Claude 出自 Anthropic，四档产品线——Fable 与 Opus 打最难的长程任务，Sonnet 日常主力，Haiku 最轻。推理被做成可调资源：<a href="https://platform.claude.com/docs/en/build-with-claude/effort"><b>可调推理强度</b></a>五档、<a href="https://platform.claude.com/docs/en/build-with-claude/thinking"><b>自适应思考</b></a>由模型决定哪一步深想、<a href="https://platform.claude.com/docs/en/build-with-claude/compaction"><b>服务端上下文压缩</b></a>在接近上限时自动摘要旧轮次、<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching"><b>提示缓存</b></a>复用前缀省重复付费；Agent 侧已从单代理走向<a href="https://code.claude.com/docs/en/agent-teams"><b>多代理协作</b></a>，并经 MCP 接外部工具。2026 年它最独特的是敢踩刹车：11 月主动推迟前沿模型发布、把下代预训练推到次年 1 月，同期内部模型独立找到<a href="https://csrc.nist.gov/projects/post-quantum-cryptography"><b>后量子密码标准</b></a>底层数学的量子攻击路径并用 <a href="https://lean-lang.org/"><b>Lean</b></a>验证。刹车还在加码：12 月 8 日改使用政策，禁止用 Claude 破解常用加密的新方法，过滤已在三个型号上线，官方承认会误伤数论等邻近研究。12 月 21 日又发 <a href="https://www.anthropic.com/news/claude-opus-5-6"><b>Opus 5.6 与 Sonnet 5.6</b></a>，同价、强化视觉与空间感知，也能跑进客户自己的数据中心。</td>
 </tr>
 <tr>
 <td width="170"><b>Gemini（Google）</b><br><a href="https://deepmind.google/models/gemini/">模型页</a> · <a href="https://ai.google.dev/gemini-api/docs">API 文档</a> · <a href="https://github.com/google-deepmind">GitHub</a></td>
 <td width="143" align="center"><a href="原画/gemini-ref.jpg" title="点开看原图"><img src="原画/thumbs/gemini.jpg" width="132"></a></td>
-<td>Gemini 出自 Google DeepMind，是以<b>原生多模态</b>为核心的全栈模型：单模型同时处理文本、图像、音频、视频、PDF 与代码，无需外挂专用模型拼接；与 Google 搜索、地图等第一方服务<b>原生打通</b>，可直接注入已验证的检索结果。2026 年 10 月起彻底弃用 Pro/Flash 命名，改按化学元素分档——<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon"><b>Carbon</b></a> 最强、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-neon"><b>Neon</b></a> 平衡、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen"><b>Hydrogen</b></a> 日常默认（3.8 Flash 的继任者），早先的 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-argon"><b>Argon</b></a> 已定于 12 月 15 日弃用、请求自动转到 Carbon。12 月 2 日发 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-live"><b>Gemini 4 Live</b></a>：语音首响压到 0.39 秒，比上代快三倍多，翻译覆盖 70 多种语言，还带一个「主动视频」——接入无障碍服务 Aira 后，盲人用户不必每次重新提问，模型看到画面变化会自己开口；12 月 10 日这套能力装进与三星合造的智能眼镜开卖。</td>
+<td>Gemini 出自 Google DeepMind，是以<b>原生多模态</b>为核心的全栈模型：单模型同时处理文本、图像、音频、视频、PDF 与代码，无需外挂专用模型拼接；与 Google 搜索、地图等第一方服务<b>原生打通</b>，可直接注入已验证的检索结果。2026 年 10 月起彻底弃用 Pro/Flash 命名，改按化学元素分档——<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon"><b>Carbon</b></a> 最强、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-neon"><b>Neon</b></a> 平衡、<a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen"><b>Hydrogen</b></a> 日常默认（3.8 Flash 的继任者），早先的 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-argon"><b>Argon</b></a> 已于 12 月 15 日弃用、请求自动转到 Carbon。12 月 2 日发 <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-live"><b>Gemini 4 Live</b></a>：语音首响压到 0.39 秒，比上代快三倍多，翻译覆盖 70 多种语言，还带一个「主动视频」——接入无障碍服务 Aira 后，盲人用户不必每次重新提问，模型看到画面变化会自己开口；12 月 10 日这套能力装进与三星合造的智能眼镜开卖。</td>
 </tr>
 <tr>
 <td width="170"><b>Grok（xAI）</b><br><a href="https://x.ai/">官网</a> · <a href="https://docs.x.ai/">API 文档</a> · <a href="https://github.com/xai-org">GitHub</a></td>
@@ -47,7 +47,7 @@
 <tr>
 <td width="170"><b>GLM（智谱）</b><br><a href="https://docs.bigmodel.cn/">开放文档</a> · <a href="https://github.com/THUDM">GitHub</a></td>
 <td width="143" align="center"><a href="原画/glm-ref.jpg" title="点开看原图"><img src="原画/thumbs/glm.jpg" width="132"></a></td>
-<td>GLM 出自智谱（现英文名 <b>Z.AI</b>，原名 Zhipu AI，源自清华知识工程实验室），<a href="https://arxiv.org/abs/1701.06538">MoE</a> 架构。2026 年的路线是不堆参数换深度：11 月 23 日的旗舰 <a href="https://z.ai/blog/glm-5.4"><b>GLM-5.4</b></a> 是首个 <a href="https://z.ai/blog/glm-5.4"><b>Loop Transformer</b></a>——78 层里把 28 层跑两遍，靠门控更新与混合 KV cache 控成本，1M 上下文、128K 输出，并首次加入视觉输入。它不是从零训的循环，而是把训好的 GLM-5 转过去继续训练，因为官方自己测出同等算力下从零训的 loop 更差。只给了 30B 消融：同样参数、多 10% 算力，各项基准都涨且回答变短。代价是 AA 分从 32 升到 42 的同时回答率明显走低，自陈会陷「马拉松式思考」，每题成本 5.08 美元也算国产最贵之一。授权在收紧：轻量与 Flash 档仍是 <a href="https://opensource.org/license/mit"><b>MIT</b></a>，5.3 起改<a href="https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE">自定义许可</a>，而 <b>5.4 至今没放权重</b>，只能走 API。</td>
+<td>GLM 出自智谱（现英文名 <b>Z.AI</b>，原名 Zhipu AI，源自清华知识工程实验室），<a href="https://arxiv.org/abs/1701.06538">MoE</a> 架构。2026 年的路线是不堆参数换深度：11 月 23 日的旗舰 <a href="https://z.ai/blog/glm-5.4"><b>GLM-5.4</b></a> 是首个 <a href="https://z.ai/blog/glm-5.4"><b>Loop Transformer</b></a>——78 层里把 28 层跑两遍，靠门控更新与混合 KV cache 控成本，1M 上下文、128K 输出，并首次加入视觉输入。它不是从零训的循环，而是把训好的 GLM-5 转过去继续训练，因为官方自己测出同等算力下从零训的 loop 更差。30B 消融：同样参数、多 10% 算力，各项基准都涨且回答变短。代价是 AA 分从 32 升到 42 的同时回答率明显走低，自陈会陷「马拉松式思考」。授权在收紧：轻量与 Flash 档仍是 <a href="https://opensource.org/license/mit"><b>MIT</b></a>，5.3 起改<a href="https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE">自定义许可</a>；<a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE"><b>5.4 权重 12 月 23 日放出</b></a>，<a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE">许可</a>限 MaaS 年收入超 10 亿美元者过安全审查。</td>
 </tr>
 <tr>
 <td width="170"><b>MiniMax</b><br><a href="https://www.minimax.io/">官网</a> · <a href="https://platform.minimax.io/docs">平台文档</a> · <a href="https://github.com/MiniMax-AI">GitHub</a></td>
@@ -184,6 +184,11 @@
 <td width="143" align="center"><a href="原画/nanobanana-ref.jpg" title="点开看原图"><img src="原画/thumbs/nanobanana.jpg" width="132"></a></td>
 <td>Nano Banana 是 Google 给 Gemini 图像能力的品牌名，从 <a href="https://blog.google/products-and-platforms/products/gemini/how-nano-banana-got-its-name/">LMArena</a> 盲测代号做成产品线，12 月 8 日上线的 <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"><b>Nano Banana 3</b></a>（底座为 <a href="https://deepmind.google/models/model-cards/gemini-3-6-flash/">Gemini 3.6 Flash</a>）把重点从「画得好看」挪到「改得精准」：点一下、涂一笔或说一句话即可圈定某个对象，模型识别它的像素边界只改那一块，阴影、倒影与弯面贴字跟着自己调整；还能把扁平图拆成背景、物体、文字多层并补全被遮挡处，导出可编辑 <a href="https://www.w3.org/TR/SVG2/">SVG</a>，文字直接改写重排而非重画整张。原生输出透明 <a href="https://www.w3.org/TR/png-3/">PNG</a>，可用<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color">十六进制色码</a>指定颜色、点名换字体，跨轮编辑时角色与产品保持一致，最高升到 8K。评测里文字渲染与图层分解压过 <a href="https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst">GPT-Image-2.5 Sunburst</a>，色彩与字体控制则输给对手；<a href="https://deepmind.google/models/model-cards/nano-banana-3/">模型卡</a>自陈 1K 小字会糊。全系带 <a href="https://deepmind.google/models/synthid/"><b>SynthID</b></a> 与 <a href="https://c2pa.org/"><b>C2PA</b></a> 水印，<a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-nano-banana-3">API</a> 无免费档、按张计费。</td>
 </tr>
+<tr>
+<td width="170"><b>Kling（可灵）</b><br><a href="https://kling.ai/">官网</a> · <a href="https://kling.ai/document-api/quickStart/productIntroduction/overview">开放平台</a> · <a href="https://kling.ai/release-note/release-history">更新日志</a></td>
+<td width="143" align="center"><a href="原画/kling-ref.jpg" title="点开看原图"><img src="原画/thumbs/kling.jpg" width="132"></a></td>
+<td>Kling（可灵）是快手推出的视频与图像生成平台，2024 年 6 月上线，主打把文本或<a href="https://kling.ai/feature/image-to-video">图像</a>变成带对白、配乐与音效的连续镜头，并能用<a href="https://kling.ai/feature/ai-motion-control">动作控制</a>把参考视频的姿态与表情迁移到静态角色上，经 <a href="https://kling.ai/document-api/quickStart/productIntroduction/overview">开放平台 API</a> 与 <a href="https://docs.comfy.org/tutorials/partner-nodes/overview">ComfyUI 合作节点</a>接入创作流水线。路线从 <a href="https://kling.ai/blog/kling-ai-introduces-native-4k-video-model">原生 4K</a> 与 <a href="https://kling.ai/blog/kling40-kling-visual-realism-creative-control-introducing-storytelling">Kling 4.0</a> 的 30 秒单次生成、10-bit HDR、多关键帧与全模态参考，走到 12 月 14 日的 <a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">Kling 4.5 Preview</a>：单次最长 45 秒，提示词上限 1.6 万 token，可一次写明镜头顺序与人物动作，另设 480p 样片模式先低成本试拍再出 1080p，对白新增 18 种语言与方言口型同步，企业用户可经 API 精准模式按分镜控制。代价是闭源订阅制，4.5 仍是预览版、正式版未定，<a href="https://kling.ai/docs/user-policy">服务条款</a>要求输出标注 Kling 品牌标识，商用按<a href="https://kling.ai/dev/pricing">付费档</a>分级。</td>
+</tr>
 </table>
 
 ---
@@ -192,11 +197,11 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [docs/角色设定与设计规律.md](docs/角色设定与设计规律.md) | 35 个对象的层级归类、技术本体速查表、设计符号与真实技术特性的对应关系 |
+| [docs/角色设定与设计规律.md](docs/角色设定与设计规律.md) | 36 个对象的层级归类、技术本体速查表、设计符号与真实技术特性的对应关系 |
 | [docs/画廊.md](docs/画廊.md) | **任何类型的图**：立绘 47 / 插画 26 / 梗图 32 / 设定 8 / 漫画 1，共 114 张，每张都带预览与跳转 |
 | [docs/画廊索引.md](docs/画廊索引.md) | 原站 2615 件未收作品的全量缩略图墙，按对象与类型双索引，含 1923 件未署名作品的外链导览 |
 | [docs/跨平台来源.md](docs/跨平台来源.md) | 站外 9 个平台的采集结果：pixiv、GitHub 开源生态、萌娘百科、社区资源库，以及「为什么大部分没收」的判定标准 |
-| [docs/官方链接索引.md](docs/官方链接索引.md) | 35 个对象的官网 / 文档 / 代码仓库入口，按用途分类跳转 |
+| [docs/官方链接索引.md](docs/官方链接索引.md) | 36 个对象的官网 / 文档 / 代码仓库入口，按用途分类跳转 |
 | [docs/来源与版权.md](docs/来源与版权.md) | 逐图来源表（作品页 / 原图路径 / 尺寸）、来源链路图、三类主体区分、版权与使用提示 |
 | [docs/素材来源导航.md](docs/素材来源导航.md) | 跨模型统一形象、DeepSeek娘专题、通用素材与框架、厂商官方吉祥物，共 40+ 链接 |
 
@@ -204,10 +209,10 @@
 
 | 类型 | 内容 |
 | --- | --- |
-| **主表收录** | 35 张白底全身立绘（35 个对象），分辨率 941×1672 / 1024×1536 / 1143×2048 / 1152×2048 / 1530×2720 / 2160×3840 / 3072×5504 |
+| **主表收录** | 36 张白底全身立绘（36 个对象），分辨率 941×1672 / 1024×1536 / 1143×2048 / 1152×2048 / 1530×2720 / 2160×3840 / 3072×5504 |
 | **变体画廊** | 另有 114 张同对象的其他版本，五区分类，见 [docs/画廊.md](docs/画廊.md) |
 | **同系列但非立绘** | 另有换装版、四季封面、设定表、梗图等 7 件作品，与本仓库统一风格不符、且作者归属更混杂（Ninon / Muto66），**未随本仓库发布**；其逐图来源与授权状态仍在 [docs/来源与版权.md](docs/来源与版权.md) 中完整可查 |
-| **创作者** | 主表：ZipZipPipe 34 张 + @甶丶 1 张（MiMo）。画廊 114 张来自 **22 个来源**，其中蓝色大肥鱼档案馆 43、ZipZipPipe 28、@MX1951 13、@甶丶 4，其余各 1～2 张 |
+| **创作者** | 主表：ZipZipPipe 35 张 + @甶丶 1 张（MiMo）。画廊 114 张来自 **22 个来源**，其中蓝色大肥鱼档案馆 43、ZipZipPipe 28、@MX1951 13、@甶丶 4，其余各 1～2 张 |
 | **归档方** | lmy414（蓝色大肥鱼站点 + 原图仓 + 设定图集）、ObeyYourHeart（FUMO 图鉴）——**仅获收录与下载许可** |
 
 ## 目录结构
@@ -216,7 +221,7 @@
 AI娘原画/
 ├── README.md                 本文件
 ├── LICENSE                   双轨许可：文字 CC BY 4.0 / 图片按作者声明分四档
-├── 原画/                     35 张完整立绘原画（主表，白底竖版）
+├── 原画/                     36 张完整立绘原画（主表，白底竖版）
 │   └── thumbs/               表格内嵌缩略图（等比缩放进 220×320 框）
 ├── 原画/画廊/                114 张画廊图，按类型分五区
 │   ├── 立绘/  47 张          白底/透明底单人全身
@@ -237,7 +242,7 @@ AI娘原画/
 | 对象 | 授权 |
 | --- | --- |
 | README、docs/ 下全部文字内容 | **CC BY 4.0** —— 可自由使用、改编、再发布，需署名、标注许可、注明改动 |
-| `原画/` 下 30 张 · ZipZipPipe（DeepSeek 以外） | **可二创，非商业** —— 作者在视频简介中声明「我的图都是开源的……想拿去再创作什么的我也无所谓了」，但未给正式协议标识。**署名保留，禁止商业使用与转售** |
+| `原画/` 下 31 张 · ZipZipPipe（DeepSeek 以外） | **可二创，非商业** —— 作者在视频简介中声明「我的图都是开源的……想拿去再创作什么的我也无所谓了」，但未给正式协议标识。**署名保留，禁止商业使用与转售** |
 | `原画/deepseek-ref.jpg` | **CC BY-NC-SA 4.0** —— 鲸鱼娘形象由 @上善无形 原创、ZipZipPipe 二创，作者明示「依 CC BY-NC-SA 4.0 非商业使用，二创同协议授权」。**须署名两位作者、非商业、衍生以相同方式共享** |
 | `原画/mimo-ref.jpg` | **CC BY-NC** —— 著作权归 @甶丶 所有。允许非商业使用与二次创作，**须署名** |
 | `原画/画廊/` 下 114 张 | 按权利人分七档：ZipZipPipe 28 张（DeepSeek 相关 CC BY-NC-SA 4.0、其余口头声明可二创）、@MX1951 13 张 **CC0**、@甶丶 4 张 **CC BY-NC**、其他投稿者 13 张**仅授权站点展示**、作者授权 2 张、未填授权 3 张（按最严处理）、蓝色大肥鱼档案馆 43 张 **CC BY-NC-SA 4.0**。逐图标注见 [docs/画廊.md](docs/画廊.md) |
@@ -261,6 +266,6 @@ AI娘原画/
 
 ---
 
-*最后更新：2026-12-12。主表收录 35 个对象（Muse、Suno、Nano Banana 为第 33–35 个），画廊 114 张，索引墙按站点 OpenAPI 快照（2652 件）重建为 2615 件。全部 35 段技术描述按 12 月现况复核：DeepSeek 改为 DSpark 推测解码、混元视频世界模型线为 Apache 2.0、Muse 轻量档为稠密架构。溯源方式：抓取蓝色大肥鱼站 24 个角色页 + 全部 54 页作品列表 + 526 个作品详情页 → 解析 JSON-LD（创作者 / 版权声明 / 授权 / 尺寸 / 描述）→ 下载原图并逐张做完整性校验与白底特征检测 → 本目录图片与站点预览缩略图做整图灰度相关度匹配，22/22 命中相关度 1.000（完全一致）。文心一言娘不在该站作品库中，改由 [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) 的 `参考原图/04_文心一言娘/` 取得同一画师的原始作品（1143×2048，白底坐姿全身，四角像素 255），整幅格式转换入库。ComfyUI 一张取自画师本人的 pixiv 合集（《一些更新》150718881 · p4，941×1672）。另 10 张（昇腾、阶跃星辰、JEV、LobeHub、GitHub Copilot、Microsoft Copilot、Cloudflare、Muse、Suno、Nano Banana）取自画师 B 站动态，其中 9 张为透明底、整幅合成白底，Cloudflare 一张原图为白底。画廊 114 张同样整幅处理：25 张取自画师 B 站动态（透明底合成白底）、38 张取自站点原图仓、8 张取自 GitHub 开源项目、43 张取自蓝色大肥鱼档案馆，**横版与方图按原比例保存，未缩放、未裁切、未补齐**。**MiMo（小米）一张是主表里唯一的非 ZipZipPipe 作品**，出自画师 @甶丶（站点授权字段为 `license-cc-by-nc`，即署名 + 非商业），1024×1536 透明底，整幅合成白底。全程未做任何截图、裁切或切片。*
+*最后更新：2026-12-29。主表收录 36 个对象（Muse、Suno、Nano Banana、Kling 为第 33–36 个），画廊 114 张，索引墙按站点 OpenAPI 快照（2652 件）重建为 2615 件。全部 35 段原有技术描述按 12 月现况复核，Kling 按 12-14 官方发布写入：DeepSeek 改为 DSpark 推测解码、混元视频世界模型线为 Apache 2.0、Muse 轻量档为稠密架构。溯源方式：抓取蓝色大肥鱼站 24 个角色页 + 全部 54 页作品列表 + 526 个作品详情页 → 解析 JSON-LD（创作者 / 版权声明 / 授权 / 尺寸 / 描述）→ 下载原图并逐张做完整性校验与白底特征检测 → 本目录图片与站点预览缩略图做整图灰度相关度匹配，22/22 命中相关度 1.000（完全一致）。文心一言娘不在该站作品库中，改由 [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) 的 `参考原图/04_文心一言娘/` 取得同一画师的原始作品（1143×2048，白底坐姿全身，四角像素 255），整幅格式转换入库。ComfyUI 一张取自画师本人的 pixiv 合集（《一些更新》150718881 · p4，941×1672）。另 11 张（昇腾、阶跃星辰、JEV、LobeHub、GitHub Copilot、Microsoft Copilot、Cloudflare、Muse、Suno、Nano Banana、Kling）取自画师 B 站动态，其中 10 张为透明底、整幅合成白底，Cloudflare 一张原图为白底。画廊 114 张同样整幅处理：25 张取自画师 B 站动态（透明底合成白底）、38 张取自站点原图仓、8 张取自 GitHub 开源项目、43 张取自蓝色大肥鱼档案馆，**横版与方图按原比例保存，未缩放、未裁切、未补齐**。**MiMo（小米）一张是主表里唯一的非 ZipZipPipe 作品**，出自画师 @甶丶（站点授权字段为 `license-cc-by-nc`，即署名 + 非商业），1024×1536 透明底，整幅合成白底。全程未做任何截图、裁切或切片。*
 
 > **关于技术描述的时效性**：本表刻意只写**架构机制、能力方向、协议授权**这类相对稳定的结构性事实，**不写具体版本号、跑分、价格、份额与发布日期** —— 这些数字更新极快，写进仓库文档必然过期。每行末尾的官方链接是查证最新信息的入口，请以官方文档为准。

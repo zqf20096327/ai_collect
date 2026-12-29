@@ -7,7 +7,7 @@
 
 Every eval tool asks an LLM for a score. judge-checker tells you whether to believe it.
 
-> **Status: v0.5 is released.** Install it with `pip install judge-checker`, or
+> **Status: v0.7 is released.** Install it with `pip install judge-checker`, or
 > `pip install "judge-checker[llm]"` to run LLM judges. Validate a judge you have already run
 > against human labels on pass/fail, ordinal (for example 1 to 5), nominal and pairwise (A/B/tie)
 > scales, from one annotator or several (`judge-checker validate`), or describe an LLM judge in
@@ -17,11 +17,15 @@ Every eval tool asks an LLM for a score. judge-checker tells you whether to beli
 > and Markdown), and `judge-checker report` turns a saved card into a printable HTML page
 > (`pip install "judge-checker[html]"`). Adapters read the judges you already run in Promptfoo,
 > Inspect, DeepEval and MLflow (`judge_checker.adapters`). For agents, `judge-checker reliability`
-> reports pass@k and pass^k from repeated trials. `--format badge` gives a README badge, and an
-> example GitHub Actions workflow gates pull requests on the judge. See the
+> reports pass@k and pass^k from repeated trials. `--format badge` gives a README badge, and a
+> [GitHub Action](#github-action) gates pull requests on the judge. See the
 > [roadmap](https://github.com/Ade-Adeleke/judge-checker/issues/40).
 
 ## Quick start
+
+Before you install, consider starring the project on GitHub, which helps other people find it.
+
+<a href="https://github.com/Ade-Adeleke/judge-checker"><img alt="The Star button is at the top right of the judge-checker page on GitHub" src="https://raw.githubusercontent.com/Ade-Adeleke/judge-checker/main/docs/images/star.svg" width="860"></a>
 
 You have human labels and verdicts your judge already produced (no LLM calls needed).
 
@@ -220,17 +224,69 @@ Exit codes: `0` ok, `1` a gate failed (the card is still written), `2` bad input
 `judge-checker --version` prints the installed version.
 Same inputs and seed give byte-identical cards.
 
-### In CI
+### GitHub Action
+
+One step checks the judge on every pull request:
 
 ```yaml
+- uses: actions/checkout@v7
+- uses: Ade-Adeleke/judge-checker@v0.7.0
+  with:
+    labels: labels.jsonl
+    verdicts: verdicts.jsonl
+    fail-under-kappa: 0.6
+```
+
+It fails the run when kappa is below the threshold. Either way, the judge card is shown on the
+run's summary page and uploaded as an artifact. The version you pin also fixes every package the
+action uses. It runs on Linux and macOS runners.
+
+| Input | Meaning |
+|---|---|
+| `labels` | Human labels (`.jsonl` or `.csv`). Required. |
+| `verdicts` | The judge's saved verdicts. Give this or `judge`. |
+| `judge` | A `judge.yaml` to [run as a live judge](#running-a-judge-and-checking-consistency). |
+| `max-calls` | The most model calls a live judge may make. Required with `judge`. |
+| `fail-under-kappa` | Fail when kappa is below this. |
+| `args` | More `validate` options, such as `--scale ordinal --levels 1-5`. |
+| `artifact-name` | Name of the uploaded card (default `judge-card`). `""` uploads nothing. |
+
+Later steps can read the outputs `kappa`, `card-dir` and `exit-code`. A live judge needs its key in
+the step's `env`, from a repository secret:
+
+```yaml
+- uses: Ade-Adeleke/judge-checker@v0.7.0
+  if: ${{ !github.event.pull_request.head.repo.fork }}  # forks get no secrets
+  with:
+    labels: labels.jsonl
+    judge: judge.yaml
+    max-calls: 500
+    fail-under-kappa: 0.6
+  env:
+    OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+```
+
+### In CI without the action
+
+Add judge-checker to your project's development dependencies, and commit `pyproject.toml` and
+`uv.lock`. The lock file pins judge-checker and every package it uses, so a new release cannot
+change your gate until you update it:
+
+```bash
+uv add --dev judge-checker     # "judge-checker[llm]" to run a live judge
+```
+
+```yaml
+- run: uv sync --locked --only-dev
 - run: >
-    judge-checker validate --labels labels.jsonl --verdicts verdicts.jsonl
+    uv run --no-sync judge-checker validate --labels labels.jsonl --verdicts verdicts.jsonl
     --out judge-card --format json,md --fail-under-kappa 0.6
 ```
 
 [examples/github-action.yml](examples/github-action.yml) is a complete GitHub Actions workflow to
 copy: it fails the run when the gate fails, uploads the card either way and keeps a README badge
-up to date. It reads saved verdicts, so it needs no API key, and it says how to run a live judge.
+up to date. It reads saved verdicts, so it needs no API key, and it says how to run a live judge
+and what to change if you don't use uv.
 
 ### README badge
 
@@ -450,8 +506,9 @@ reply is asked again once, so up to two calls per verdict).
 - **Reading the reply.** The last line that holds a verdict decides, so explanations after it
   are ignored: pass/fail (or a line that is only yes/no, true/false or 1/0) for binary, the one
   whole number left after rubric text such as "1-5" or "/5" for ordinal (inside
-  `levels: [1, 5]`), one of `labels: [...]` for nominal, a capital A or B, or tie/draw, for
-  pairwise. A verdict line that names both verdicts or negates one ("this is not a pass") is not
+  `levels: [1, 5]`; with a minus sign if the levels start below 0), one of `labels: [...]` for
+  nominal, a capital A or B, or tie/draw, for pairwise. A verdict line that names both verdicts,
+  negates one ("this is not a pass") or gives a range as the score ("Overall: 3-4") is not
   guessed: the judge is asked once more, then the run stops with an error naming the item.
   `parse: 'VERDICT:\s*(\w+)'` reads the verdict from a capture group instead. Other keys:
   `kind`, `max_tokens` (64), `timeout` (60), `num_retries` (2). The run's `--scale` follows the
@@ -672,7 +729,8 @@ Ordinal: whole numbers (`3`, `"3"` and `3.0` are the same). Nominal: any text or
 annotator who skipped an item); the judge must answer every item. Bad input fails with the file name and line number.
 
 **From Promptfoo:** `load_promptfoo("results.json")` reads an `llm-rubric` (or other) judge's
-verdicts and the pass/fail ratings you gave in Promptfoo's web viewer. See
+verdicts and the pass/fail ratings you gave in Promptfoo's web viewer. Add `human="expected_label"`
+to read labels from your tests' metadata instead. See
 [docs/integrations/promptfoo.md](docs/integrations/promptfoo.md).
 
 **From Inspect:** `load_inspect("log.eval", human="human")` reads a model grader's verdicts and the
@@ -694,10 +752,10 @@ annotators. `tests/test_performance.py` guards this.
 
 ## Planned
 
-v0.5 is complete: pass@k and pass^k for agents, an HTML card, a [README badge](#readme-badge)
-and an [example GitHub Actions workflow](examples/github-action.yml). Next is a stable API with a
-docs site (v1.0). The [roadmap issue](https://github.com/Ade-Adeleke/judge-checker/issues/40) tracks
-every item and its milestone. Ideas and requests are welcome as new issues.
+v0.7 reads human labels from [Promptfoo test metadata](docs/integrations/promptfoo.md). Next is a
+stable API with a docs site (v1.0). The
+[roadmap issue](https://github.com/Ade-Adeleke/judge-checker/issues/40) tracks every item and its
+milestone. Ideas and requests are welcome as new issues.
 
 ## Development
 
@@ -717,6 +775,8 @@ Thank you to everyone who has contributed:
 [@Boulea7](https://github.com/Boulea7),
 [@c990china](https://github.com/c990china),
 [@davidcelekli](https://github.com/davidcelekli),
+[@Djekia](https://github.com/Djekia),
+[@gvdnikhil](https://github.com/gvdnikhil),
 [@k48561276-a11y](https://github.com/k48561276-a11y),
 [@labudoge](https://github.com/labudoge),
 [@Lazarus-coder](https://github.com/Lazarus-coder),

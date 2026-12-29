@@ -153,6 +153,12 @@ It enters that substate only when a predecessor decision must unlock an
 outcome-shaping unknown. `assistant-clarify` owns prompt-level ambiguity, so
 precise requests stay in the ordinary flow without duplicate ceremony.
 
+When a better route than the method you named exists, the workflow asks first
+only if your method would miss the result or do harm, the better route changes
+what gets built, or either is hard to undo. For a small difference it leaves a
+short note and builds what you asked for
+([details](docs/specs/question-the-approach.md)).
+
 Sentinel checks (`references/sentinel-checks.md`) run during work the
 workflow already does and stay silent on a clean project: a vulnerable
 dependency the change uses (Inspect), a data or API removal shipped with the
@@ -265,7 +271,7 @@ Triggers on: debug, root cause, investigate failure, flaky test, failing test, p
 ### assistant-thinking
 Six structured reasoning tools: clarify, perspectives, stress-test, deep-think, hypothesize, creative. The creative method also generates and ranks options: a light mode compares a few useful alternatives quickly for an improvement scan, and a deep mode expands and refines alternatives when an explicit brainstorm or the decision needs it. It reads only the local context needed to shape useful options.
 
-Triggers on: weighing options, arguing for or against something, challenging a decision, architecture decisions, complex trade-offs, stress tests, debate, first principles, hypotheses, brainstorm, feature ideas, what if, how could we, alternatives, or what-else improvement scans
+Triggers on: weighing options, arguing for or against something, challenging a decision, looking wider or for another way, what to do next when a fix did not hold, architecture decisions, complex trade-offs, stress tests, debate, first principles, hypotheses, brainstorm, feature ideas, what if, how could we, alternatives, or what-else improvement scans
 
 ### assistant-product-spec
 Takes a person with no product background from an idea to a reviewable product spec. It finds the problem behind a solution-first idea, judges value, usability, feasibility and viability and proposes a cheaper or smaller route when one fits, asks plain grouped questions with recommended answers, and writes numbered requirements with pass/fail acceptance criteria, out of scope and open decisions. Every guess is marked `[Guess]` until confirmed. It covers software, UI, physical products and hardware, and hands an approved spec to Workflow's requirement acceptance map without authorizing implementation.
@@ -313,7 +319,7 @@ Decides what to do with an incoming security advisory or vulnerability report: `
 Triggers on: GHSA, CVE report, advisory triage, vulnerability report disposition
 
 ### assistant-review
-Evidence-bounded code review: trivial/small light review uses one fresh pass plus one fresh re-review after a fix, and plan review uses one fresh pass; medium+ audits use one frozen multi-pass batch at the canonical count of two independent narrow passes, plus integration for medium scope and architecture for large scope. Review-fix work normally uses an initial batch, authorized productive correction, and one fresh post-fix re-review batch. Additional rounds require new evidence and a recorded reason, under the same shared task guard. Prioritizes concrete bugs, regressions, risks, and missing tests. In every code review, a defect found in one place is searched for in the rest of the change and its connected code, and the report names changed files that nobody inspected. For a value that the change works out or overwrites in an output, reviewers check that it keeps its order and reaches the right entry. A broken case is a finding. When nothing in the project shows whether the case can occur, the report lists it as an open question, with what would settle it. Skill files count as code.
+Evidence-bounded code review: trivial/small light review uses one fresh pass plus one fresh re-review after a fix, and plan review uses one fresh pass; medium+ audits use one frozen multi-pass batch at the canonical count of two independent narrow passes, plus integration for medium scope and architecture for large scope. Review-fix work normally uses an initial batch, authorized productive correction, and one fresh post-fix re-review batch. Additional rounds require new evidence and a recorded reason, under the same shared task guard. Prioritizes concrete bugs, regressions, risks, and missing tests. In every code review, a defect found in one place is searched for in the rest of the change and its connected code, and the report names changed files that nobody inspected. For a value that the change works out or overwrites in an output, reviewers check that it keeps its order and reaches the right entry. A broken case is a finding. When nothing in the project shows whether the case can occur, the report lists it as an open question, with what would settle it. Every reviewer remark that was not fixed is listed with the reason. Skill files count as code.
 
 A project can keep its own review rules in a `REVIEW.md`. Code reviews read it from the repository's default branch, never from the change under review. The file in the root can add checks, set how serious something is and leave out paths or topics, but it can't hide or downgrade a security or data-loss problem. One review uses one commit of that branch from start to end, and the report names it.
 
@@ -351,7 +357,7 @@ Triggers on: document, write docs, update readme, changelog, API docs, architect
 ### assistant-skill-creator
 Creates, updates, or assesses concise skills. Adds contracts when an actual consumer, persisted state, validator, or user-requested schema needs a defined format.
 
-Triggers on: create skill, new skill, add contracts, skill contracts, scaffold skill
+Triggers on: create, change, assess or review a skill or its text (also when the request lists the steps), new skill, add contracts, skill contracts, scaffold skill
 
 ### assistant-onboard
 Maps a codebase to the requested depth: entry points, responsibilities, commands, conventions, relevant risks, and coverage gaps. An optional size/language inventory uses `git ls-files` and counters already installed, and reports counts as orientation facts, not quality. Persists orientation only when authorized.
@@ -595,7 +601,7 @@ skills/
 
   assistant-release/
     SKILL.md                       <- Discovery, way back, data and client compatibility, stages, watch, approval, hotfix lane
-    references/rollout-checklist.md <- Completeness check for a release plan and the moved Large rollout items
+    references/rollout-checklist.md <- Completeness check for a release plan and the rollout items for a Large change
     references/platform-*.md       <- One reference per release target, with sources and retrieval dates
     evals/cases.json               <- Provider-neutral behavior eval fixtures
 

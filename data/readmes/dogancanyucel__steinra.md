@@ -21,7 +21,7 @@ Every version, with its notes: [Releases](https://github.com/dogancanyucel/stein
 
 ### <img src="docs/images/os-macos.svg" alt="macOS" height="22"> Mac
 
-Download [Steinra-0.1.7.dmg](https://github.com/dogancanyucel/steinra/releases/download/v0.1.7/Steinra-0.1.7.dmg), open it, and drag Steinra to
+Download [Steinra-0.1.12.dmg](https://github.com/dogancanyucel/steinra/releases/download/v0.1.12/Steinra-0.1.12.dmg), open it, and drag Steinra to
 Applications. The app is signed with a Developer ID and notarized by Apple.
 
 Or with [Homebrew](https://brew.sh):
@@ -45,7 +45,7 @@ version 0.1.8 on; an older copy needs one last download by hand.
 
 ### <img src="docs/images/os-windows.svg" alt="Windows 11" height="22"> Windows 11
 
-Download [Steinra-0.1.10-Setup.exe](https://github.com/dogancanyucel/steinra/releases/download/v0.1.10/Steinra-0.1.10-Setup.exe) and run it.
+Download [Steinra-0.1.11-Setup.exe](https://github.com/dogancanyucel/steinra/releases/download/v0.1.11/Steinra-0.1.11-Setup.exe) and run it.
 It installs for your user only, with no administrator password, and puts the `steinra` command on your PATH. The
 installer is not code-signed yet, so SmartScreen may say "Windows protected your PC": choose More info, then Run anyway.
 
@@ -65,7 +65,7 @@ Needs a 64-bit Windows 11 PC.
   red while memory pressure is red, the disk is almost full, or a job runs over its budget. A click opens a small
   preview.
 - **My jobs:** what the Mac is working on right now, one card for each Claude Code chat: its renders, its commands, its
-  jobs waiting their turn, and what they use in all. A job that has run three times says when it should end. Pause,
+  jobs waiting their turn, and what they use in all. A job that has run once before says when it should end. Pause,
   Resume and Stop, a run order you can set, and one project you can put first.
 - **The gate:** agents queue heavy jobs with `steinra run` or the MCP server (below).
 - **Free up memory:** every app and helper, biggest first, with a Quit you confirm.
@@ -158,7 +158,8 @@ More: [Stop AI agents and local models from freezing your Mac](docs/stop-agents-
   drivers & apps, on Windows) go online. There is no account, no analytics and no crash reporter.
 - What it records stays on your computer — on the Mac in `~/Library/Application Support/com.dogancanyucel.steinra/`,
   on Windows in your user's application data folder: per-minute history (35 days), alerts, disk scans, weekly
-  reports, and how long each job started with `steinra run` took and, on Windows, the most memory it held.
+  reports, and for each job started with `steinra run` its name and folder, how long it took, how it ended and the most
+  memory it held, on Windows the graphics card's own memory too.
 - To put your jobs on the card of the right Claude Code chat, it reads the small file Claude Code keeps for each running
   chat (its name and whether it works) and the dates of the chats' transcripts, never what was said in them.
 - **Nothing is closed or deleted without your click.** Force quit asks twice. Deleted files go to the Trash (the Recycle Bin on

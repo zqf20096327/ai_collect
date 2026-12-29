@@ -16,7 +16,7 @@ The **Steering Projector** writes a small block of temporary KV slots to steer t
 
 ## Run the reference implementation
 
-Use the [llama.cpp setup guide](docs/llama-cpp.md) with a compatible patched engine build, connect to **TensorFold** via `precog_kv/tensorfold_bridge.py` (`--decider-mode spark` or single-Mac `--decider-mode ane`), or run the [Apple Silicon Dormant-ANE sidecar](ane_sidecar/README.md) on M2/M3 Ultra. The [release matrix](CHANGELOG.md) links runtime tags, engine patches, and Hugging Face bundles. Runtime [v1.5.0](https://github.com/b-ostrov/PreCog-kv/releases/tag/v1.5.0) ships unified **v3 (`NativeMapperV3-6L`)** weights for [Qwen3.8-Flash-Next](https://huggingface.co/B-ostrov/PreCogKV-Qwen3.8-Next-Flash-Decider-Flash-1.2) alongside **v3.0** weights for [Qwen4-35B-A3B](https://huggingface.co/B-ostrov/PreCogKV-v3.0-Decider4B-v1.3-Qwen4-35B).
+Use the [llama.cpp setup guide](docs/llama-cpp.md) with a compatible patched engine build, connect to **TensorFold** via `precog_kv/tensorfold_bridge.py` (`--decider-mode spark` or single-Mac `--decider-mode ane`), or run the [Apple Silicon Dormant-ANE sidecar](ane_sidecar/README.md) on M2/M3 Ultra. The [release matrix](CHANGELOG.md) links runtime tags, engine patches, and Hugging Face bundles. Runtime [v1.5.0](https://github.com/b-ostrov/PreCog-kv/releases/tag/v1.5.0) ships unified **v3 (`NativeMapperV3-6L`)** weights for [Qwen3.8-Flash-Next](https://huggingface.co/B-ostrov/PreCogKV-Qwen3.8-Next-Flash-Decider-Flash-1.2) alongside **v3.2 (`NativeMapperV3-8L + EmbConv`, `114/120` Q8 / `113/120` BF16)** weights for [Qwen4-35B-A3B](https://huggingface.co/B-ostrov/PreCogKV-Qwen4-35B-A3B-Decider-Flash-1.3).
 
 ## Reported results
 

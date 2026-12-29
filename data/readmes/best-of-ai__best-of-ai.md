@@ -7,7 +7,7 @@
 > Handpicked AI tools — no fluff, no mediocre apps. Every tool carefully selected for quality, innovation, and real-world impact.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Tools](https://img.shields.io/badge/tools-2251-f97316?style=flat-square)](https://github.com/best-of-ai/best-of-ai)
+[![Tools](https://img.shields.io/badge/tools-2254-f97316?style=flat-square)](https://github.com/best-of-ai/best-of-ai)
 [![Categories](https://img.shields.io/badge/categories-143-f97316?style=flat-square)](https://github.com/best-of-ai/best-of-ai)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
@@ -19,7 +19,7 @@
 
 ## What is this?
 
-**Best of AI** is a curated, community-driven directory of the best AI tools across 143 categories. We track 2251+ tools and hand-pick the ones worth your time — filtering out the noise so you can find tools that actually deliver.
+**Best of AI** is a curated, community-driven directory of the best AI tools across 143 categories. We track 2254+ tools and hand-pick the ones worth your time — filtering out the noise so you can find tools that actually deliver.
 
 What makes this list different:
 
@@ -102,7 +102,7 @@ Visit **[bestofai.io](https://bestofai.io)** for the full interactive directory 
   - [Document AI](#document-ai) (19)
   - [Documentation](#documentation) (5)
   - [Drug Discovery](#drug-discovery) (5)
-  - [Dubbing](#dubbing) (4)
+  - [Dubbing](#dubbing) (5)
   - [E-Commerce](#e-commerce) (25)
   - [Email Assistants](#email-assistants) (18)
   - [Energy](#energy) (6)
@@ -164,14 +164,14 @@ Visit **[bestofai.io](https://bestofai.io)** for the full interactive directory 
   - [Storytelling](#storytelling) (4)
   - [Supply Chain](#supply-chain) (16)
   - [Synthetic Data](#synthetic-data) (3)
-  - [Talking Avatar Generator](#talking-avatar-generator) (10)
+  - [Talking Avatar Generator](#talking-avatar-generator) (11)
   - [Tax & Accounting](#tax--accounting) (13)
   - [Telemedicine](#telemedicine) (3)
   - [Text to Speech](#text-to-speech) (13)
   - [Transcription](#transcription) (12)
   - [Translator](#translator) (11)
   - [Travel](#travel) (13)
-  - [Video Editor](#video-editor) (28)
+  - [Video Editor](#video-editor) (29)
   - [Video Enhancer](#video-enhancer) (4)
   - [Video Generator](#video-generator) (51)
   - [Video Subtitling](#video-subtitling) (6)

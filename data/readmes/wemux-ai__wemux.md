@@ -24,7 +24,7 @@ We are building toward the **AI-native organization OS** — one shared place wh
 
 **Open source** — Apache-2.0 licensed (see [LICENSE](LICENSE)), fully self-hostable, community driven. Star us on [GitHub](https://github.com/wemux-ai/wemux), open an [issue](https://github.com/wemux-ai/wemux/issues), or join the discussion. Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-> **Note** — This repository contains the open-source community edition of Wemux. Some platform capabilities — hosted model gateway, usage-based billing, hosted cloud-node pool, and partner systems — are operated as separate commercial services and are **not part of this repository**. **Self-hosted cloud nodes are open source** (bring your own Docker/BoxLite hosts — see [SELF-HOSTING.md § 七](docs/SELF-HOSTING.md)). Everything in this repo is free to use under Apache-2.0. See [Open source vs hosted](#open-source-vs-hosted-services) for the full breakdown.
+> **Note** — This repository contains the open-source community edition of Wemux. Some platform capabilities — hosted model gateway, usage-based billing, hosted cloud-node pool, and partner systems — are operated as separate commercial services and are **not part of this repository**. **Self-hosted cloud nodes are open source** (bring your own Docker hosts — see [SELF-HOSTING.md § 七](docs/SELF-HOSTING.md)). Everything in this repo is free to use under Apache-2.0. See [Open source vs hosted](#open-source-vs-hosted-services) for the full breakdown.
 
 ## Contents
 
@@ -94,7 +94,7 @@ This repository is the self-hostable **community edition**: everything in the le
 | Admin console (users / feedback / ops) | ✅ | billing, credits, gateways, cloud-nodes, partners panels |
 | Native clients (Electron desktop + React Native Android/iOS) | ✅ | — |
 | Hosted model gateway (official model catalog) | — | ✅ |
-| Managed cloud nodes (hosted sandbox workers) | **self-hosted runtime included** (docker-cli / boxlite / ascii-box / CF sandbox) | hosted pool |
+| Managed cloud nodes (hosted sandbox workers) | **self-hosted runtime included** (docker-cli / ascii-box; local OpenSandbox dev environment in [docs/OPENSANDBOX-DEV.md](docs/OPENSANDBOX-DEV.md)) | hosted pool |
 | Subscription / usage billing, credits & payments | — | ✅ |
 | Partner (合作商) systems | — | ✅ |
 
@@ -138,7 +138,7 @@ Wemux keeps humans in the loop while agents do the heavy lifting:
 └── docs/          Documentation (self-hosting, telemetry, roadmap, …)
 ```
 
-Storage: PostgreSQL (Drizzle migrations) + S3-compatible object storage (R2/MinIO).
+Storage: PostgreSQL (Drizzle migrations) + S3-compatible object storage (R2/RustFS).
 
 ## Quick start (self-hosted)
 
@@ -234,6 +234,16 @@ Model keys are configured **on the worker side** — your keys never leave your 
 > **Runtime licenses** — the Wemux platform is Apache-2.0, but the agent CLIs it orchestrates carry their own licenses: [OpenCode](https://github.com/sst/opencode) is Apache-2.0; Claude Code and Codex are proprietary tools of Anthropic and OpenAI respectively — you authenticate with your own accounts and are subject to their terms.
 
 ## Development
+
+Prerequisites: Node.js 20+ (22 LTS recommended), pnpm 10 (`corepack enable`), and Docker for local Postgres + object storage. On Linux, `node-pty` has no prebuilt binaries and compiles during install, so install build tools first (Debian/Ubuntu: `sudo apt-get install -y build-essential python3`).
+
+The fastest path on a fresh checkout is one command: it installs dependencies, creates `.env.development.local`, starts the infra containers and runs the full dev stack.
+
+```bash
+pnpm quickstart                 # or `pnpm quickstart --no-dev` to only prepare the environment
+```
+
+Manual steps and common commands:
 
 ```bash
 pnpm install

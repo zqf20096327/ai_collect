@@ -1,6 +1,6 @@
 # Clapboard
 
-*Formerly Local Director.* Turn a story into a storyboard, stills and AI video clips, on your own PC or with cloud services. Current version: **v8A**.
+*Formerly Local Director.* Turn a story into a storyboard, stills and AI video clips, on your own PC or with cloud services. Current version: **v8C**.
 
 Your story -> beats -> dialogue -> stills -> MiniMax H3 clips (ComfyUI or fal.ai) -> one finished film.
 
@@ -86,22 +86,35 @@ Choose **NVIDIA / OpenAI** and press **Fill in llama.cpp** to fill in `http://12
 2. **Storyboard tab**: scenes are written a few at a time. Open a scene and **click the characters and places** that should be in it (they are pre-selected by name and age). Keeping 2-4 per scene works best; 9 pictures is the limit.
     ![Storyboard tab](docs/storyboard.png)
 3. Check the dialogue, tick **Approved** (or Approve all).
-4. Render **scenes 1 and 2 first** and watch them (as drafts if you like). Then **Render remaining** and **Join film**.
+4. Render **scenes 1 and 2 first** and watch them (as drafts if you like). Then **Render remaining**, and **Finish > Join into one film**.
 
 Only the selected pictures are sent to MiniMax. A scene marked "continue" also has the previous clip's last frame pinned as its first frame, so render scenes in order. A change of age always starts a new shot. If chained clips get soft, use a **Match** start or start every clip from its approved still (see "Sharper joins between clips").
 Scenes with a child are kept age-appropriate and rendered without any LoRA. Body-shape LoRAs are never applied.
 
+## Finding your way around (v8B)
+- **Progress bar (every tab).** Seven steps run across the top: Story, Cast, Scenes, Scripts, Approve, Clips and Film. Each shows a count, for example "Scripts 5 of 7", and the step you are on is highlighted. Click a step to go to its tab. The big button next to it always names the next job ("Write missing scripts", "Approve all scenes", "Draft remaining clips" and so on) and runs it. Actions that cost money with cloud rendering ask you to confirm first.
+- **Timeline strip.** Above the scenes on the Storyboard tab, every scene is one block as wide as its clip length. The colour shows how far it has got (no script, script, approved, has a clip), and a click opens the scene.
+- **Preview.** *Preview* plays your clips, stills and title cards in story order, with the dialogue as subtitles, so you can watch the film before you join it. It is not the joined film. Space pauses, the arrow keys skip, Esc closes.
+- **Search (Ctrl K).** Press Ctrl K (or click *Search*), type a few letters, and jump to a scene or run any tool.
+- **Full-size pictures.** In a scene panel, click the big picture to see it full size. Double-click a take or a cast or place picture to do the same. The arrow buttons or the left and right keys move through the takes, and Esc or a click closes it.
+- **Look.** A dark cinematic style: the logo claps once when the page opens, a clapper-stripe line along the header moves while a render is running, scene cards lift when you point at them, and scenes that are rendering pulse. Anyone who has "reduce motion" turned on in their system gets none of the movement. The titles use the Instrument Serif font from Google Fonts, so offline they appear in Georgia instead.
+
 ## The Storyboard screen
 - **Scene panel (v7w).** Open a scene and its panel sits beside the storyboard instead of covering it. The size button cycles medium, wide and a thin strip; **Esc** closes it.
-- **Toolbar.** `+ Scene`, **Tools**, **Draft remaining**, **Render remaining**, and **Finish**.
-- **Tools** is grouped:
-  - *Plan the film*: Plan positions and shots, Director pass, Plan how the scenes connect, Check continuity, Set each clip's start by rule.
-  - *Fix the writing*: Write missing scripts, Rewrite image prompts, Split long dialogue into more scenes, Match characters to photos again.
-  - *Make stills*: Make the next still (one at a time, you approve each), Make stills for scenes without one.
-  - *Film settings*: one dialog for how each clip starts and ends (from the previous last frame, from the approved still, Match), fades and music.
-  - *More*: Save storyboard files to a folder, Make subtitles (.srt).
-- **Finish** holds Approve all, Test the riskiest first, Make drafts final, Join film and Export for editor.
+- **Toolbar.** `+ Scene`, **Tools**, **Finish**, **Draft remaining**, **Render remaining**.
+- **Tools (v8B)** now follows the order you would use it in. Each item has a one-line explanation under its name, and the top of the menu shows a **Suggested next step** button.
+  - *1 · Write*: Write the missing scripts, Split long dialogue, Rewrite image prompts for your image model.
+  - *2 · Plan the shots*: Plan positions and shots, Choose the camera for each scene (the Director pass), Plan how the scenes connect, Match characters to photos, Decide how each clip starts.
+  - *3 · Pictures (optional)*: Make the next still, one at a time; Make all missing stills.
+  - *4 · Check and settings*: Check continuity; Clip starts, fades and music (the Film settings dialog).
+  - *Extras*: Save storyboard files to a folder, Make subtitles (.srt), and the download links.
+- **Finish (v8B)** is a numbered list: 1 Approve all scenes, 2 Test the riskiest first, 3 Make the drafts final, 4 Join into one film and Export for editor.
 - **Job bar (v7z).** The bar at the bottom always shows the render that is running first, then the next waiting ones ("+N more queued"), and has **cancel all waiting**, so a running render can always be cancelled.
+
+## The Music screen
+
+   ![Music tab](docs/music.png)
+
 
 ## ComfyUI
 - Default URL `http://127.0.0.1:8188`. Start ComfyUI before rendering.
@@ -143,7 +156,7 @@ A headshot gives the face; a full-length photo gives the clothes. On the Story t
 
 ### Matching characters to photos (v7z6, v7z7)
 The writer sometimes puts extra words in a cast entry, for example "Kajal (woman), photo as young adult". The name and the age are now read out of such entries, an age on the scene counts, and the nearest grown-up photo is used when the exact age is missing.
-**Tools -> Match characters to photos again** tidies the cast lists of an existing film, ticks the photos again in every scene whose photos you did not choose by hand, and gives anyone who has a costume list entry but no outfit in that scene the outfit from the scene before (or the first one), then rebuilds the Wardrobe line. Outfits you chose by hand are kept.
+**Tools -> Match characters to photos** tidies the cast lists of an existing film, ticks the photos again in every scene whose photos you did not choose by hand, and gives anyone who has a costume list entry but no outfit in that scene the outfit from the scene before (or the first one), then rebuilds the Wardrobe line. Outfits you chose by hand are kept.
 
 ### Locations used (v7x)
 On the Story tab, **Locations used** lists every place the writer used, once, with the scenes that use it (places that differ only in the time of day, such as "Studio - Day" and "Studio - Night", count as one) and a thumbnail if the place already has a photo.
@@ -162,7 +175,7 @@ You can edit the sets in the box and change size, angle, side, facing and pose i
 Every scene has **size, angle, shot type** (single, two-shot, group, over-the-shoulder, point of view, insert) and **camera move** (static, push in, pan, tracking, handheld and so on) as dropdowns. The writer plans them with the staging, and the storyboard cards show them as short tags (WS, MCU, CU, OTS). Camera moves go into the video prompt only, not the still.
 
 ### Director pass (v7l)
-After the scenes are written, a second writer call reads each scene and its neighbours and picks **shot size, angle, shot type, camera move and clip length**, with a one-line reason shown on the scene. It runs automatically after planning (switch on the Story tab) or from Tools -> **Director pass: choose the camera for each scene**. Shots you set by hand are never changed.
+After the scenes are written, a second writer call reads each scene and its neighbours and picks **shot size, angle, shot type, camera move and clip length**, with a one-line reason shown on the scene. It runs automatically after planning (switch on the Story tab) or from Tools -> **Choose the camera for each scene**. Shots you set by hand are never changed.
 
 ### Story bible and scene threads (v8A)
 **Tools -> Plan how the scenes connect** (it also runs automatically when you plan the film) makes the writer think about how the scenes connect. It writes:
@@ -186,7 +199,7 @@ Every scene uses the film's default clip length (Story tab, "Seconds per video c
 - **What MiniMax receives.** The scene's prompt box shows the prompt picture by picture, numbered like `<Picture n>`.
 
 ### One still at a time, with approval (v7j)
-Tools -> **Make the next still (one at a time, you approve each)** makes the still for the first scene you have not approved, and only that scene. It will not start the next one until you open the scene, pick the take you like and press **Approve this still**. Each scene has a Still bar under its picture (Make still, x4 takes, My own image, Approve this still). Making a new image, or choosing another take, removes the approval. Scene cards show "still ok" once approved, and the top bar counts approved stills. "Make stills for scenes without one" still makes them all at once.
+Tools -> **Make the next still, one at a time** makes the still for the first scene you have not approved, and only that scene. It will not start the next one until you open the scene, pick the take you like and press **Approve this still**. Each scene has a Still bar under its picture (Make still, x4 takes, My own image, Approve this still). Making a new image, or choosing another take, removes the approval. Scene cards show "still ok" once approved, and the top bar counts approved stills. "Make stills for scenes without one" still makes them all at once.
 
 ### Dialogue limit
 A video clip carries about 10 seconds of speech (roughly 20 words, 2 to 3 short sentences). The planner splits longer exchanges, and "Split long dialogue" does the same for a film you already planned.
@@ -213,7 +226,7 @@ Based on the "plan, lock, test, generate, review, fix" method in the MiniMax H3 
 
 ### How each clip starts: continue, new shot or match
 Each scene has a **Start of this clip**: *Continue* (the previous clip's last frame is pinned as the first frame), *New shot* (a fresh start from the references) or *Match* (see below). The writer picks Continue or New shot when it plans the film, and never picks Match.
-- **Set each clip's start by rule (v7z3).** Tools -> *Set each clip's start by rule*: a clip continues from the last frame only when the same people, in the same place, in the same clothes and at the same age carry on from the previous scene; anything else starts a new shot. Starts you set by hand, and *Match*, are left alone. It runs when you press it, not automatically.
+- **Decide how each clip starts (v7z3).** Tools -> *Decide how each clip starts*: a clip continues from the last frame only when the same people, in the same place, in the same clothes and at the same age carry on from the previous scene; anything else starts a new shot. Starts you set by hand, and *Match*, are left alone. It runs when you press it, not automatically.
 - **Chain limit** (see "Quality and finishing tools") still forces a fresh start after too many continued clips in a row.
 
 ### Sharper joins between clips (v7p)
@@ -254,7 +267,7 @@ The film's style text may no longer name a character or say what anyone wears (a
 - Drafts only change the picture size, not the number of sampling steps. If a final looks different from its draft, render it again.
 - Faces and clothes can drift over long "continue" chains; use a new shot every few scenes.
 - Long films are planned in chunks, so planning takes several writer calls. A small Ollama context size can cut a plan short; raise "Context size" in Setup (for example 32768) for long stories.
-- The LTX 2.5 prompt builder and the llama.cpp / LM Studio preset were tested with stand-in services, not with a real LTX clip or a real llama.cpp server. The Place-photo and still-chaining changes (v7v) were tested the same way.
+- The v8B screen features (progress bar, timeline, Preview, Ctrl K, full-size pictures) were tested with stand-in projects, not with a long real film. The LTX 2.5 prompt builder and the llama.cpp / LM Studio preset were tested with stand-in services, not with a real LTX clip or a real llama.cpp server. The Place-photo and still-chaining changes (v7v) were tested the same way.
 - Cloud rendering has only been tested against stand-in fal.ai and Ideogram services, not the live ones, and the app has only been run on Windows. Tested with the author's own ComfyUI workflows. Your workflows may need their fields mapped in Setup.
 
 ## If writing fails
@@ -274,6 +287,7 @@ With the Windows installer, just run the newer installer. For the zip version:
 4. Double-click `start.bat`.
 
 ## Changelog
+- **v8B** A clearer, more cinematic screen. A progress bar across every tab shows where you are (Story, Cast, Scenes, Scripts, Approve, Clips, Film) with counts and one big button for the next job. A timeline strip shows every scene as wide as its clip. **Preview** plays your clips, stills and title cards in order with subtitles before you join the film. **Ctrl K** searches scenes and tools. Actions that cost money with cloud rendering ask first. Click a scene's picture to see it full size. The Tools and Finish menus are numbered in working order with a one-line explanation for each item and a "Suggested next step" button, and several items have shorter names: *Choose the camera for each scene*, *Decide how each clip starts*, *Match characters to photos*, *Clip starts, fades and music*, *Make all missing stills*. A cinematic look with a few animations (they switch off if your system asks for reduced motion). The "6 s" and shot-type tags on scene cards are no longer stretched tall.
 - **v8A** The writer thinks about how the scenes connect: *Plan how the scenes connect* writes a story bible and a thread for every scene, and every script batch receives them (first shipped as v7z5). The Ollama reply limit now goes up to 57,344 tokens when the context size allows it (a long Hindi scene list was cut off at the old 28,672-token limit, and a bigger context did not help), and the "ran out of room" message says which limit was reached.
 - **v7z8** The Wardrobe line fills itself in for everyone who has an outfit in the scene. Before, it only updated when you changed an outfit, so it could still name just one person. Opening a scene repairs it. A wardrobe line you typed that already names everyone is left alone.
 - **v7z7** Fixed a scene showing only one person's outfit and wardrobe when three people were in it. The *Outfits in this scene* boxes list everyone in the scene (written characters plus ticked photos), and *Tools > Match characters to photos again* also gives anyone who has a costume list entry but no outfit in that scene the outfit from the scene before (or the first one) and rebuilds the wardrobe line. Outfits you chose by hand are kept.

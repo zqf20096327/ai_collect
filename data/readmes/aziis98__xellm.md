@@ -242,6 +242,7 @@ Exposes OpenAI-compatible `/v1/models`, `/v1/completions`, and `/v1/chat/complet
 ### Memory and caching
 
 - **Persistent prompt cache:** Enabled by default in `chat` and `serve` (opt-in via `--kv-cache` in `run`) with a persisted **1 GiB** disk budget (`--kv-cache-max 2G`, `xellm cache list|clear`).
+- **Residency-aware weight warmup:** Enabled by default on Linux (`--no-mem-watch` or `XELLM_MEM_WATCH=0` to disable). Monitors hot weights via `mincore()` and selectively re-warms only evicted pages when RAM headroom allows (showing a live piece bar in `chat` and `xellm.progress` warmup events in `serve`).
 - **TurboQuant (`--kv-tq4`):** Optional lossy 4-bit attention KV compression (FWHT + Lloyd-Max, **~3.9× smaller** KV RAM) for long contexts.
 
 <details>

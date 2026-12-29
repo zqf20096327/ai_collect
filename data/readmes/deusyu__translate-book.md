@@ -50,6 +50,28 @@ Your agent must be able to run subagents in parallel. [Install Python 3.9 or lat
 
 [Other installation options](docs/guide.md#install) · [Agent commands and minimal test](docs/guide.md#compatibility) · [Output files](docs/guide.md#outputs) · [Troubleshooting](docs/guide.md#troubleshooting)
 
+## Translate comics and manga
+
+<p>
+<a href="https://translate.dyu.sh/demo/comics/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/comics/preview-mobile.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/comics/in-place.png">
+    <img src="assets/comics/tap.gif" alt="Two Japanese speech balloons under a red umbrella, translated into vertical Chinese.">
+  </picture>
+</a>
+</p>
+
+**[Try it · Japanese to Chinese](https://translate.dyu.sh/demo/comics/)**
+
+Tap a speech balloon to read the translation in place. Tap it again to see the original.
+
+[Comic translation](docs/guide.md#comics) requires Pillow and subagents that can read images. Start with a single image, a folder of pages or a CBZ file.
+
+> Use translate-book to translate chapter-1.cbz into English.
+
+Open `book.html` in your browser to read offline. Enable JavaScript to tap the balloons.
+
 ## Bring your own agent
 
 Use the [CLI tools](scripts/) to split the book with `convert.py` and identify chunks to translate with `run_state.py plan`. Your agent assigns the work, saves each translation in `output_chunkNNNN.md` and its metadata in `output_chunkNNNN.meta.json`, and updates the glossary and progress after each batch. Run `merge_and_build.py` to validate and export the book.

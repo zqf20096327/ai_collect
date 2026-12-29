@@ -14,8 +14,8 @@
 
 **Delta-Softmax Attention** makes full attention key-selectively erasable, decoupling active KV memory from sequence length while preserving recall beyond head rank:
 
-- **Key-Selective Erasure**: Thresholded cosine kernel (κ > 0) gives exponential interference-free erasure with exact zero decay on persistent facts.
-- **Constant-Memory Scaling**: Page-aligned erasure (B = 16) and Survival-Time RoPE turn soft training decay into 0.0 B/tok physical page removal.
+- **Key-Selective Erasure**: Thresholded cosine kernel (κ > 0) gives exponential interference-free erasure with exact zero semantic decay on persistent facts below the physical pool cap (Theorem 3.2).
+- **Constant-Memory Scaling**: Page-aligned erasure (B = 16), Survival-Time RoPE, and write-gate-ranked watermark eviction enforce 0.0 B/tok physical memory caps across unbounded horizons.
 - **Zero-LoRA & RLSE**: Adapts frozen Qwen3.5-9B with 0.38% parameters (130 MB) across any fixed pool: beats full KV on LongBench v2 in a 2,048 MB pool (54.87% vs. 53.28%; 2,097 MB / 3.9× smaller 262K state) and shrinks 262K state 12.0× (8,241 → 689 MB) in a 640 MB pool (46.92% vs. 38.77% StreamingLLM).
 
 ---
@@ -49,6 +49,8 @@
 | Qwen3.5&#8209;9B&nbsp;(StreamingLLM,&nbsp;640&nbsp;MB) | 96.00 | 96.13 | 94.31 | 61.42 | 37.61 | 28.25 |
 | **Qwen3.5&#8209;9B&#8209;DeltaSoftmax&nbsp;(2048&nbsp;MB)** | 95.99 | 96.09 | 94.51 | 94.22 | 92.68 | 78.99 |
 | **Qwen3.5&#8209;9B&#8209;DeltaSoftmax&nbsp;(640&nbsp;MB)** | 95.99 | 96.09 | 94.51 | **82.19** | **72.51** | **68.34** |
+
+> At 128K, single-needle, multi-query, multi-value, and variable-tracking subtasks stay at 88–100% in 640 MB (15.35% active KV) and 99–100% in 2048 MB (49.11% active KV), whereas dense incompressible random-needle haystacks (`niah_multikey_2/3`, 0.4%–32.4%) drive the gap vs. 94.00% unbounded KV once unique facts exceed the fixed byte cap (Appendix E).
 
 **Controlled Ablations (2048 MB Pool, identical 140-step RLSE schedule where applicable):**
 
@@ -177,7 +179,7 @@ print("Memory telemetry:", telemetry)
 
 ### 3. Apple Silicon (Mac M1–M4) Metal & MLX Runtime
 
-Includes zero-build Metal kernels (`delta_softmax/qwen35/kernels_metal.py`) plus ready-to-run MLX 4-bit ([`pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-4bit`](https://huggingface.co/pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-4bit)) and 8-bit ([`pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-8bit`](https://huggingface.co/pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-8bit)) packages for 0.0 B/tok inference on 16 GB+ Macs:
+Includes zero-build Metal kernels (`delta_softmax/qwen35/kernels_metal.py`) plus ready-to-run MLX 4-bit ([`pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-4bit`](https://huggingface.co/pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-4bit), 4.82 GiB weights, 5.84 GB short-prompt peak / 7.12 GB @ 4K forced-cap on M3 Ultra MLX 0.32.5) and 8-bit ([`pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-8bit`](https://huggingface.co/pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-8bit), 8.99 GiB, 10.37 GB short-prompt peak) packages for 0.0 B/tok inference on 16 GB+ Macs:
 
 ```bash
 # Instant Apple Metal JIT smoke check on Mac
@@ -203,6 +205,25 @@ python scripts/demo_qwen35_9b_deltasoftmax.py \
   --pool-mb 640 \
   --device cuda
 ```
+
+---
+
+## Ecosystem Integrations
+
+- **HorizonKV NVMe L4 Cold Spill ([`ashhart/HKV`](https://github.com/ashhart/HKV) v0.5.1+, [`horizonkv/delta_softmax.py`](https://github.com/ashhart/HKV/blob/main/horizonkv/delta_softmax.py))**: Combines in-RAM `<think>` draft garbage collection (`0 B` SSD writes via Delta-Softmax) with lossless 4 KiB-aligned NVMe L4 spilling for un-erased persistent pages exceeding the fixed RAM pool cap—preserving hole-free Survival-Time RoPE retrieval (`0.000000` max `float32` logit diff when `n_cold_pages == 0`, `126` `<think>` pages GC'd in RAM + `3/3` verbatim passkey recall at `max_pages=16` / `8.54 MiB` active GPU KV vs. `0/3` without L4; see [ashhart/HKV#20](https://github.com/ashhart/HKV/issues/20)):
+  ```bash
+  pip install "git+https://github.com/pgg3/mlx-lm.git@feat/delta-softmax-qwen35" "git+https://github.com/ashhart/HKV.git"
+  ```
+  ```python
+  import horizonkv
+  from mlx_lm import load, generate
+
+  model, tokenizer = load("pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-4bit")
+  horizonkv.attach(model, nvme_dir="/tmp/hkv_l4", max_pages=64, refresh_interval=16, sector_align=True)
+  print(generate(model, tokenizer, prompt="Summarize key facts across a long multi-turn session.", max_tokens=512))
+  ```
+- **Flash Linear Attention (`fla`)**: Upstream CUDA Triton operator Draft PR ([`fla-org/flash-linear-attention#2156`](https://github.com/fla-org/flash-linear-attention/pull/2156)).
+- **Apple Silicon `mlx-lm`**: Public fork with native `mx.fast.metal_kernel` and `DeltaSoftmaxPagedCache` ([`pgg3/mlx-lm@feat/delta-softmax-qwen35`](https://github.com/pgg3/mlx-lm/tree/feat/delta-softmax-qwen35)).
 
 ---
 

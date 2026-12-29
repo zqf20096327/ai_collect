@@ -16,6 +16,11 @@
 
 **Run 35B and 80B Qwen models on ordinary Apple devices, including iPhones.**
 
+<p align="center">
+  <img src="docs/images/hero-80b.gif" alt="Real-time recording of swiftlet chat answering a question with Qwen3-Next-80B on a 48 GB M5 Pro MacBook Pro. The answer streams at 15 tokens per second while the swiftlet process uses 3.3 GiB of memory, next to 41.8 GiB of model weights on disk.">
+</p>
+<p align="center"><em>Real time, not sped up: Qwen3-Next-80B on a 48 GB M5 Pro MacBook Pro, with Swiftlet using 3.3 GiB of memory for 41.8 GiB of weights.</em></p>
+
 Built by [Monish Soundar Raj](https://monishsoundarraj.com).
 
 Swiftlet is a Swift + Metal runtime for the Qwen3-Next, Qwen3.5/3.6 and Qwen4
@@ -87,7 +92,11 @@ parameters (about 3B for the 35B and 80B, about 17B for the 397B) far more than
 container size.
 
 More datapoints are welcome: post your device's numbers in the
-[benchmark thread](https://github.com/leonickson1/Swiftlet/discussions/85).
+[benchmark thread](https://github.com/leonickson1/Swiftlet/discussions/85). Run
+`swiftlet sysinfo` to print the hardware, OS, Swiftlet version and free space
+on the volume holding `~/models`. If that directory does not exist, the
+command checks your home volume. If you built from source, add the commit,
+then add your benchmark results before posting.
 
 The 35B also runs on an iPhone 17 in about 2.5 GB of RAM, at about 1 tok/s
 (measured before v0.1.0). [ANEMLL](https://www.anemll.com/) showed a 397B MoE
@@ -191,6 +200,16 @@ container (18 GB for the 35B, 34 GB for the 8-bit 35B, 42 GB for the 80B).
 
 ## How it works
 
+<p align="center">
+  <img src="docs/images/moe-layer.svg" alt="One MoE layer of the 80B: the router keeps 10 of 512 experts; the dense core stays in memory and the selected experts come from the cache or the SSD">
+</p>
+
+*One MoE layer of the 80B, with a real routing decision from a recorded run.
+The router keeps 10 of the layer's 512 experts: 8 were already in the expert
+cache and 2 were read from the SSD. The norm, router and shared expert stay
+in memory, and the 502 experts the router skipped are not touched for this
+token.*
+
 These models activate only about 3B of their parameters per token. Each layer
 routes every token to 10 of 512 experts (80B) or 8 of 256 (35B). Swiftlet:
 
@@ -209,6 +228,16 @@ routes every token to 10 of 512 experts (80B) or 8 of 256 (35B). Swiftlet:
   token by token;
 - runs the whole forward pass on Metal with runtime-compiled shaders, so no
   Metal toolchain is needed at build time and the same code ships on iOS.
+
+<p align="center">
+  <img src="docs/images/datapath.svg" alt="Where the 80B's bytes live, drawn to scale: the .qpack container on the SSD, the expert cache in the Mac's memory, and the full model that would not fit">
+</p>
+
+*Where the 80B's bytes live, drawn to scale. Only the 1.26 GiB dense core
+stays resident. Recently used experts sit in a cache of the size you choose,
+and a miss is one `pread` from that layer's expert file. The lines show one
+real token with an 8 GiB cache: 446 of its 480 expert loads hit the cache.
+Loading every weight would take 41.8 GiB, more than the 24 GB Mac has.*
 
 75 percent of the layers use Gated DeltaNet linear attention with a
 fixed-size recurrent state, so there is no growing KV cache for those layers

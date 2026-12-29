@@ -15,6 +15,17 @@ InfraAssist is strictly **advisory** — it never executes infrastructure comman
 
 ---
 
+## Windows networking coverage
+
+For a fresh live index, ingest the base corpus and then the [networking supplement](eval/networking_manifest.json). The supplement indexes Microsoft's [DNS client checks](https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client) and [Test-NetConnection reference](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection?view=windowsserver2025-ps) under Networking / Windows. The original 30-document manifest remains available for reproducing earlier benchmarks.
+
+Run from `server/` with the ingestion environment configured. The second command writes to the configured database and uses embedding quota.
+
+```sh
+npm run ingest -- --manifest ../eval/networking_manifest.json --dry-run
+npm run ingest -- --manifest ../eval/networking_manifest.json
+```
+
 ## Interface Previews
 
 > *UI screenshots below were rasterized directly from the compiled Flutter widget tree (`app/test/screenshot_capture_test.dart`) using deterministic offline fixtures. The Evaluation chart preview displays sample placeholder run series (`Sample UI Preview`); real thesis evaluation metrics populate exclusively after executing `cd server; npm run eval` against a live knowledge base.*

@@ -24,21 +24,23 @@ Keeping up with fast-moving tech and AI news means constantly checking feeds and
 
 | # | Story | Points | Comments | Discussion |
 |:---:|:---|:---:|:---:|:---:|
-| **1** | [Dav1d 1.6.0 Concorde](https://jbkempf.com/blog/2026/dav1d-1.6.0/) | ⭐ 68 | 💬 5 | [HN Thread](https://news.ycombinator.com/item?id=51071146) |
-| **2** | [Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap) | ⭐ 1002 | 💬 398 | [HN Thread](https://news.ycombinator.com/item?id=51062875) |
-| **3** | [Filling arbitrary shapes with non-overlapping procedural floral patterns](https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/) | ⭐ 257 | 💬 13 | [HN Thread](https://news.ycombinator.com/item?id=51065904) |
-| **4** | [Stryker – What is mutation testing?](https://stryker-mutator.io/docs/) | ⭐ 33 | 💬 12 | [HN Thread](https://news.ycombinator.com/item?id=51071138) |
-| **5** | [Meta-review identifies what works and what doesn't, to reduce crime and violence](https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and) | ⭐ 83 | 💬 85 | [HN Thread](https://news.ycombinator.com/item?id=51070087) |
-| **6** | [Revisiting Windows NT circa April 1991](https://www.pcjs.org/blog/2026/12/21/) | ⭐ 52 | 💬 4 | [HN Thread](https://news.ycombinator.com/item?id=51033495) |
-| **7** | [Dither is a programming language for creative coding](https://dither-lang.netlify.app/) | ⭐ 73 | 💬 10 | [HN Thread](https://news.ycombinator.com/item?id=51070142) |
-| **8** | [You Can't Force People to Fix Things: An Interview with Colin Percival](https://www.saasmag.com/you-cant-force-people-to-fix-things-colin-percival-tarsnap/) | ⭐ 29 | 💬 8 | [HN Thread](https://news.ycombinator.com/item?id=51035138) |
-| **9** | [Intel GPU D270: Software Ready for Evolving AI Models](https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html) | ⭐ 31 | 💬 11 | [HN Thread](https://news.ycombinator.com/item?id=51070459) |
-| **10** | [WorldFlow – Large-scale Text-to-Video Generation in Representation Space](https://tianxingwu.github.io/pages/WorldFlow/) | ⭐ 52 | 💬 4 | [HN Thread](https://news.ycombinator.com/item?id=51070392) |
+| **1** | [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) | ⭐ 753 | 💬 546 | [HN Thread](https://news.ycombinator.com/item?id=51097445) |
+| **2** | [Those times the US military tried to shoot down the planet Venus](https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html) | ⭐ 13 | 💬 0 | [HN Thread](https://news.ycombinator.com/item?id=51101836) |
+| **3** | [OpenRouter for Uncensored Models](https://openuncensored.com) | ⭐ 391 | 💬 138 | [HN Thread](https://news.ycombinator.com/item?id=51097527) |
+| **4** | [The Mind of a DeepSeek Engineer](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) | ⭐ 675 | 💬 311 | [HN Thread](https://news.ycombinator.com/item?id=51093131) |
+| **5** | [Claymation with Three.js](https://github.com/fournarin/claymation) | ⭐ 869 | 💬 148 | [HN Thread](https://news.ycombinator.com/item?id=51090336) |
+| **6** | [What will enter the public domain in 2027?](https://publicdomainreview.org/features/entering-the-public-domain/2027/) | ⭐ 483 | 💬 161 | [HN Thread](https://news.ycombinator.com/item?id=51092981) |
+| **7** | [Humane](https://www.yanirnulman.com/humane) | ⭐ 249 | 💬 91 | [HN Thread](https://news.ycombinator.com/item?id=51097400) |
+| **8** | [Major breach of Ansible's official registry](https://lava.security/blog/ansible-galaxy-compromise) | ⭐ 587 | 💬 161 | [HN Thread](https://news.ycombinator.com/item?id=51090466) |
+| **9** | [The recovery of the Morris Worm's original source code, after 38 years](https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm) | ⭐ 246 | 💬 48 | [HN Thread](https://news.ycombinator.com/item?id=51095312) |
+| **10** | [Medical Imaging: How X-Ray, CT, Ultrasound, Pet and MRI Work](https://iamtechartist.com/medical-imaging/) | ⭐ 36 | 💬 6 | [HN Thread](https://news.ycombinator.com/item?id=51085018) |
 
 ---
 
 ## 🗄️ News Archive
 
+- 📅 [2026-12-29](archive/2026-12-29.md)
+- 📅 [2026-12-28](archive/2026-12-28.md)
 - 📅 [2026-12-27](archive/2026-12-27.md)
 - 📅 [2026-12-25](archive/2026-12-25.md)
 - 📅 [2026-12-24](archive/2026-12-24.md)
@@ -51,10 +53,8 @@ Keeping up with fast-moving tech and AI news means constantly checking feeds and
 - 📅 [2026-12-13](archive/2026-12-13.md)
 - 📅 [2026-12-12](archive/2026-12-12.md)
 - 📅 [2026-12-10](archive/2026-12-10.md)
-- 📅 [2026-12-09](archive/2026-12-09.md)
-- 📅 [2026-12-08](archive/2026-12-08.md)
 
-*... and [101 older editions in the archive folder](archive/)*
+*... and [103 older editions in the archive folder](archive/)*
 
 ---
 

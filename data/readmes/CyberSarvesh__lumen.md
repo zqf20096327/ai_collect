@@ -10,9 +10,11 @@ teaches it with live instruments, and lights your map up as you learn.
 [![Built on Relate](https://img.shields.io/badge/built%20on-Relate%20by%20Neo4j-018bff?style=flat-square&logo=neo4j&logoColor=white)](docs/relate.md)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
 
-### [⬇ Download for Windows](https://github.com/CyberSarvesh/lumen/releases/latest)
+### [▶ Try it in your browser](https://lumen.sarveshmohite.me) · [⬇ Download for Windows](https://github.com/CyberSarvesh/lumen/releases/latest)
 
-Free. No account. Nothing to pay to look around.
+Free. No account. The browser demo works on a phone too: its learner is made up and its tutor is scripted.
+
+<a href="https://lumen.sarveshmohite.me"><img src="docs/media/film.webp" alt="A 16-second film of the app: the map changes colour, fills with stars from 0 to 24 lit ideas, then the physics, biology, chemistry, maths and AI instruments run" width="100%"></a>
 
 [Build from source](#-quick-start) · [Use your own AI app](#-learn-with-the-ai-app-you-already-have) · [How it uses Relate](docs/relate.md) · [Does it work?](docs/grading.md) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
 
@@ -22,13 +24,14 @@ Free. No account. Nothing to pay to look around.
 
 1. **[Download the installer](https://github.com/CyberSarvesh/lumen/releases/latest)** (the file ending in `-setup.exe`) and open it. It isn't signed yet, so Windows may say "Windows protected your PC": choose **More info**, then **Run anyway**.
 2. Choose **Just look around** to see the sky of Maya, a made-up learner, at the idea she has wrong. This needs no key and no AI.
-3. Press **Make my own** when you want yours. For lessons you give Lumen an AI model: a free key from Google, or one that runs on your own computer. Settings shows you how.
+3. Press **Make my own**, then **Learn something**. **Find my starting sky** asks up to 8 quick questions and lights the ideas you already have, and a **ready-made lesson** takes five minutes. Neither needs a key.
+4. To be taught anything you ask about, give Lumen an AI model: a free key from Google, or one that runs on your own computer. Settings shows you how.
 
 Something confusing? [Tell us](https://github.com/CyberSarvesh/lumen/issues/new/choose). That is a bug too.
 
 ## 🌌 Your knowledge as a night sky
 
-Every idea is a star. Brightness is how well you understand it, and lines are what rests on what, across maths, physics, chemistry, biology and AI.
+Every idea is a star. Brightness is how well you understand it. Lines show what rests on what, and fade where your knowledge stops. A soft halo marks what to learn next. It covers maths, physics, chemistry, biology and AI, from the maths of training to how a chatbot picks its next word.
 
 <img src="docs/media/map.webp" alt="The map: 24 of 78 ideas lit, grouped by subject" width="100%">
 
@@ -46,6 +49,14 @@ Say you are stuck on **gradient descent**. The real cause may be older: you beli
 
 <img src="docs/media/shadow.webp" alt="Derivative selected: its mix-up shades the ideas built on it, with the side panel explaining why" width="100%">
 
+When you clear one up, its shadow drains off the map, idea by idea.
+
+## 📖 Lessons that need no AI
+
+Six ready-made lessons, at least one for each subject, each about something people often get wrong: *Does a chatbot look its answers up? At the top of a throw, does a ball have any acceleration? When a reaction settles, has it stopped?* They ask first, answer what you said, and show you on an instrument. Your answers light your map like any others.
+
+They work in the [online demo](https://lumen.sarveshmohite.me) too. Know a subject well? [Write one](docs/ready-made-lessons.md): it is one file of text and questions.
+
 ## ✅ Checks that ask why
 
 Say how sure you are and why. A separate assessor grades the answer, and the idea brightens on your map.
@@ -56,7 +67,7 @@ Say how sure you are and why. A separate assessor grades the answer, and the ide
 
 ## 🎛️ Instruments, not paragraphs
 
-Lessons come with things you can play with, and you can drag every slider yourself. The function plotter, gradient descent, reaction kinetics, cell explorer and motion lab are built in, and the tutor can drive them.
+Lessons come with things you can play with, and you can drag every slider yourself. The function plotter, gradient descent, next word, reaction kinetics, cell explorer and motion lab are built in, and the tutor can drive them.
 
 **Maths: slope and tangent**
 
@@ -67,6 +78,8 @@ Lessons come with things you can play with, and you can drag every slider yourse
 Launch a ball, change its speed, angle, height and gravity, and watch the two parts of its velocity: the sideways one stays put while the vertical one runs down and turns round. Keep one shot on screen to compare it with the next.
 
 <p align="center"><img src="docs/media/motion.webp" alt="A ball rising with its velocity arrows, a fainter second path for comparison, and graphs of height and vertical speed" width="70%"></p>
+
+**Predict what happens**, under each one, asks for your guess before it runs. A guess is only for you: it is never graded, and never changes your map.
 
 For topics without a built-in instrument, the tutor can build a running simulation, graph, geometry, circuit or field inside its reply.
 
@@ -168,7 +181,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:1420`. This is the **browser preview**: the sample learner's map and notes from a snapshot, with a scripted demo tutor. **It does not run Relate** and calls no model, so it shows the look and feel only. To see Relate itself ([how Lumen uses it](docs/relate.md)), run `npm run inspect` (needs the [`relate` CLI](https://relatedb.ai/docs/get-started/install)) or the desktop app below. The **Preview** button at the bottom left holds the preview's options.
+Open `http://localhost:1420`. This is the **browser demo**, the same one that is [online](https://lumen.sarveshmohite.me): the sample learner's map and notes from a snapshot, with a scripted demo tutor. **It does not run Relate** and calls no model, so it shows the look and feel only. To see Relate itself ([how Lumen uses it](docs/relate.md)), run `npm run inspect` (needs the [`relate` CLI](https://relatedb.ai/docs/get-started/install)) or the desktop app below. The **Demo** button holds its options.
 
 ### Run the real app
 
@@ -221,7 +234,7 @@ When running from source, build the helper once first: `cargo build --manifest-p
 
 ## ⏱️ A five-minute tour
 
-In the desktop app, choose **Just look around** (the sky of Maya, a made-up learner with 78 ideas and two open mix-ups) and add a key:
+In the desktop app, choose **Just look around** (the sky of Maya, a made-up learner with 100 ideas and two open mix-ups) and add a key:
 
 1. **See the shadow.** Her map opens at **Derivative**, with the mix-up and the ideas it holds back in violet.
 2. **Clear it up.** Press **Teach me Derivative**. The tutor reads your map, plots a curve and draws the tangent.
@@ -250,7 +263,7 @@ A model writes the lessons, so wording and steps differ from run to run.
 | `notebooks/` | session summaries |
 | `sessions/` | logs of what the tutor, the assessor and you did |
 
-The committed [`data/learner.rl`](data/learner.rl) is the starting sample for maths, physics and AI. Chemistry and biology come from [`data/packs`](data/packs) and are added when the app first opens the store, which makes **78 ideas with 124 links** between them.
+The committed [`data/learner.rl`](data/learner.rl) is the starting sample for maths, physics and AI. Chemistry, biology and most of AI (how chatbots write, how AI sees, using it well) come from [`data/packs`](data/packs) and are added when the app first opens the store, which makes **100 ideas with 168 links** between them.
 
 **What leaves your machine:** your messages, and the parts of your graph and notes that a lesson needs, go to the model provider you chose.
 
@@ -275,7 +288,7 @@ npm run store:package  # build the Microsoft Store package (see store/)
 <br>
 
 ```text
-components/            instruments: function plotter, gradient descent, reaction kinetics, cell explorer, motion lab
+components/            instruments: function plotter, gradient descent, next word, reaction kinetics, cell explorer, motion lab
 data/                  learner.rl, seed.cypher, subject packs
 map-packs/             maps people have shared, one file each
 plugins/               plugins people have shared, one file each, and how to make one

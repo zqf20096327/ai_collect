@@ -8,23 +8,26 @@
 </p>
 
 <details open>
-<summary>💛 <a href="https://liberapay.com/NeptuneHub/donate">Donate to AudioMuse-AI this Christmas</a></summary>
+<summary>💛 <a href="https://liberapay.com/NeptuneHub/donate">Support AudioMuse-AI with donation</a></summary>
+  
+I can tell you that AudioMuse-AI has over **3200 users**, based on [Navidrome's anonymous usage statistics](https://www.navidrome.org/docs/usage/admin/insights/), without even counting Jellyfin, Emby, Plex, LMS and Lyrion users.
 
-**Over 2,854 Navidrome users rely on AudioMuse-AI today** ([based on Navidrome anonymous usage statistics](https://www.navidrome.org/docs/usage/admin/insights/)), and that's before counting all our Jellyfin, Emby, Plex, LMS and Lyrion users.
+I started this project in May 2025, when there was no other free and open-source solution ready to offer what AudioMuse-AI does today.
 
-What started as a personal project now powers music libraries all over the world. AudioMuse-AI will always remain free and open source because I believe sonic analysis should be accessible to everyone, regardless of their budget. No ads, no paywalls, no subscriptions. Your music library is analyzed on your own server, keeping your data completely under your control.
+Since then, I've spent countless hours developing it, maintaining it, keeping the open bug count close to zero and fixing new issues in days, not weeks or months.
 
-However, keeping the project alive and moving forward takes ongoing resources: AI licenses, homelab infrastructure, research, and countless hours spent on releases and user support.
+But the reality is that I do this out of passion. And when I put passion into something, I don't settle for making it simply work. I want it to work exceptionally well. I research, experiment and benchmark, always looking for that WOW effect.
 
-**If you choose to donate €10, or whatever feels right for you, you will help keep AudioMuse-AI alive and growing throughout 2027.**
+Donations help me develop and train my own models, making AudioMuse-AI faster, more efficient and genuinely self-hostable for everyone, even on inexpensive CPU-based homelabs. In December 2025, I introduced a new DCLAP text search model that 5-6x times faster. In December 2026, I improved lyrics analysis, making it 2.5-3.5x times faster. This is where I want to keep investing: adding new functionality and making existing features accessible to everyone.
 
-Every single contribution makes a difference.
+My goal is to raise **6000€** to invest in a compact GPU machine that will give me the resources to train, experiment and push AudioMuse-AI further than I could with my current hardware.
 
-Thank you,
+If you enjoy AudioMuse-AI and want to see where this project can go, please consider making a donation. 10€, 20€, or whatever feels right for you. Every contribution makes a difference.
 
-NeptuneHub
+Thank you for being part of this journey.
 
-Maintainer of AudioMuse-AI
+**NeptuneHub**  
+Solo Maintainer of AudioMuse-AI
 </details>
 
 # **AudioMuse-AI - Where Music Takes Shape** 

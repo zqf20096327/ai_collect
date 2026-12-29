@@ -1,94 +1,88 @@
 <div align="center">
-  <img src="app/desktop/src/assets/agenthub-product-icon-rounded.svg" width="96" alt="AgentHub" />
+  <img src="app/desktop-ui/src/assets/agenthub-product-icon-rounded.svg" width="88" alt="AgentHub" />
 
   # AgentHub
 
-  把 AI Agent 当队友一样拉进群聊。和真人好友、AI Builder、AI Reviewer 在同一个 IM 里聊天协作——消息就是任务流，聊天就是工作台。
+  **Invite AI coding agents into your group chat.** Collaborate with teammates and multiple agents in one workspace around code, diffs, previews, approvals, and artifacts.
 
-  [English](README_EN.md) · [架构](docs/architecture.md) · [API](api/)
+  [English](README_EN.md) · [官网](https://hub.tokendancelab.com/) · [快速上手](docs/developer-quickstart.md) · [文档](docs/README.md) · [路线图](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
   [![CI](https://img.shields.io/github/actions/workflow/status/TokenDanceLab/AgentHub/checks.yml?branch=master&style=flat-square&label=CI)](https://github.com/TokenDanceLab/AgentHub/actions/workflows/checks.yml)
-  [![release](https://img.shields.io/github/v/release/TokenDanceLab/AgentHub?style=flat-square)](https://github.com/TokenDanceLab/AgentHub/releases)
-  ![go](https://img.shields.io/badge/go-1.27.3-00ADD8?style=flat-square&logo=go)
-  ![react](https://img.shields.io/badge/react-19-61DAFB?style=flat-square&logo=react)
-  ![tauri](https://img.shields.io/badge/tauri-2-FFC131?style=flat-square&logo=tauri&logoColor=black)
-  [![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square)](https://github.com/TokenDanceLab/AgentHub/blob/master/LICENSE)
+  [![Release](https://img.shields.io/github/v/release/TokenDanceLab/AgentHub?style=flat-square)](https://github.com/TokenDanceLab/AgentHub/releases)
+  [![Stars](https://img.shields.io/github/stars/TokenDanceLab/AgentHub?style=flat-square)](https://github.com/TokenDanceLab/AgentHub/stargazers)
+  [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey?style=flat-square)](LICENSE)
 </div>
 
-## 产品定位
+<br />
 
-AgentHub 让你像在 IM 群聊里协作一样，把真人好友、Builder、Reviewer、Researcher、Deployer 等 AI Agent 放进同一个项目会话，围绕代码、文档、Diff、Preview、Approval 和产物协同工作。
+[![AgentHub](https://github.com/TokenDanceLab/AgentHub/releases/download/promo-v1/agenthub-promo-cover.png)](https://github.com/TokenDanceLab/AgentHub/releases/download/promo-v1/agenthub-promo.mp4)
 
-## 核心特性
+## 为什么做 AgentHub
 
-- **IM 形态协作** — 单聊、群聊、@Agent，在同一条任务流里完成
-- **多 Runtime 调度** — Claude Code、Codex、OpenCode 通过统一 Adapter 接入
-- **Diff / Preview / Approval** — 代码变更内联展示，审批流可控
-- **三端客户端** — Tauri Desktop + Web + Expo React Native Mobile（Desktop/Web 主线；Mobile 是装配中的 fixture/边界验证 lane，**非 release candidate** —— 发布链路的 `build-mobile` 受 `RELEASE_MOBILE_ENABLED` 门控、默认关闭）
-- **Hub-Edge 分布式** — 本地执行不依赖 Hub；Hub 提供多端同步、远程查看和审计
-- **Account 身份与产品会话分离** — Web 同源 HttpOnly 会话、CSRF 和局部/Account 全局退出；Desktop 保留 native Hub token。服务端配置、迁移和撤销边界见 [身份契约](docs/architecture/06-auth-identity.md)，实际运行激活需独立验收。
+- **群聊即工作台** — 在单聊或群聊中直接 `@Agent` 派发任务，围绕代码 Diff、运行预览、敏感操作审批与产物在同一条消息流里协作。
+- **并发 Git Worktree 隔离** — 本地执行守护进程（`daemon`）支持按需为并行任务分配独立 Git worktree（`worktreeIsolation: true`），多 Agent 同时改代码互不踩踏，全程事件持久化可回放。
+- **统一接入主流 Coding Agent** — 原生通过 ACP 协议驱动 **Claude Code**、**Codex**、**OpenCode**，同时支持直连 **OpenAI** / **Anthropic** API。
+- **原生纯 Go 桌面端 + 可自托管服务端** — 桌面端基于纯 Go WebView，单二进制内嵌本地执行引擎，开箱即用；需要团队多人协作时，可用 Docker 一键自托管协作服务端（支持标准 OIDC 登录）。
 
-## 技术栈
+## 快速开始
 
-| 层 | 技术 |
-|---|---|
-| Desktop | Tauri 2 · React 19 · TypeScript · Vite |
-| Web | React 19 · TypeScript · Vite |
-| Mobile | React Native · Expo |
-| 后端 | Go · PostgreSQL · Redis · SQLite |
+环境要求：Go 1.27.3+、Node.js 24+（`corepack` / `pnpm`）、Docker（启动本地 PostgreSQL 与 Redis）。
+
+```bash
+# 1. 配置本地环境并启动数据库与缓存
+cp .env.example .env            # 在 .env 中填入随机 AGENTHUB_JWT_SECRET（≥32 字符，可用 openssl rand -hex 32）
+set -a; . ./.env; set +a        # PowerShell 命令见 docs/developer-quickstart.md
+docker compose up -d postgres redis
+
+# 2. 启动协作服务端（默认 :8080，未配 OIDC 时以无登录 API 模式启动）
+cd server && go run ./cmd/agenthub-server
+```
+
+另开终端启动前端开发服务：
+
+```bash
+# 3. 启动前端开发服务（Desktop :5173，Web 用 corepack pnpm dev:web :5174）
+cd app && corepack enable && corepack pnpm install
+corepack pnpm dev
+```
+
+可选：在**仓库根目录**构建单二进制桌面应用（输出 `bin/agenthub-desktop`，纯本地内嵌 `daemon` 运行；连接自托管 Server 需按快速上手配置地址与 OIDC）：
+
+```bash
+make fe-build && make build-desktop
+```
+
+Windows PowerShell 配置、独立调试本地 `daemon`、OIDC 登录及生产自托管请见 [开发快速上手](docs/developer-quickstart.md)。
 
 ## 仓库结构
 
 | 目录 | 说明 |
 |---|---|
-| `app/web` | 浏览器工作台 |
-| `app/desktop` | Tauri Desktop 工作台 |
-| `app/mobile-rn` | Expo / React Native Mobile |
-| `app/shared` | 共享 UI 组件、类型、transcript 逻辑 |
-| `app/workbench` | 端级工作台壳（`@agenthub/workbench`，依赖方向 workbench → shared 单向） |
-| `hub-server` | Hub API：身份、会话、项目、任务、消息、审批 |
-| `edge-server` | 本地执行节点：CLI Adapter、SQLite、事件回放 |
-| `pkg` | Hub/Edge 共享的 Go 包（errcode、jwtutil、testkit 等；独立 module，经根 `go.work` 联编） |
-| `api` | OpenAPI 与 WebSocket 事件合同 |
-| `docs` | 稳定架构、治理与设计文档；交付进度与路线图在 GitHub issues |
+| `desktop/` | 纯 Go 桌面应用宿主（内嵌本地 `daemon`，零外部 sidecar） |
+| `daemon/` | 本地执行引擎：Git Worktree 隔离、ACP / 直连 SDK 适配、SQLite 事件存储 |
+| `server/` | 可自托管的协作服务端：多人 IM、设备路由、审批状态机与审计 |
+| `app/` | React 19 + TypeScript 前端工作区（`web`、`desktop-ui`、`workbench`、`shared`） |
+| `pkg/` | Go 公共基础包 |
+| `api/` | OpenAPI 与 WebSocket 协议契约 |
 
-## 快速开始
+## 文档导航
 
-最小本地启动路径（5 步）。需要 OpenSSL、Docker、Go 1.27.3、Node 24+/corepack、pnpm 10+。
-
-终端 A（基础设施与 Hub）：
-
-```bash
-cp .env.example .env
-secret="$(openssl rand -hex 32)"
-sed -i.bak "s/^AGENTHUB_JWT_SECRET=.*/AGENTHUB_JWT_SECRET=$secret/" .env && rm -f .env.bak
-set -a; . ./.env; set +a                   # 1. 复制配置、生成开发 secret 并导出给 Hub 进程
-docker compose up -d postgres redis         # 2. 起基础设施（PG16 + Redis7，仅绑 127.0.0.1）
-cd hub-server && go run ./cmd/server-hub    # 3. 起 Hub Server（自动跑迁移，API 在 :8080）
-```
-
-终端 B（前端）：
-
-```bash
-cd app && corepack pnpm install             # 4. 装前端依赖
-corepack pnpm dev                           # 5. 起 Desktop Vite（:5173）；web 用 corepack pnpm dev:web
-```
-
-`.env.example` 不提供可复用 JWT secret；Windows PowerShell 命令、完整启动路径、OIDC 接入和 Edge Server 调试见 [docs/developer-quickstart.md](docs/developer-quickstart.md)。生产部署与必填变量见 [docs/architecture/05-deployment.md](docs/architecture/05-deployment.md)。
-
-## 开发
-
-| 入口 | 说明 |
+| 文档 | 内容 |
 |---|---|
-| [docs/developer-quickstart.md](docs/developer-quickstart.md) | 本地最短启动路径 |
-| [docs/architecture.md](docs/architecture.md) | 架构总览与模块索引 |
-| [docs/README.md](docs/README.md) | 文档导航 |
-| [AGENTS.md](AGENTS.md) | 项目规则 SSOT（分支、红线、证据等级） |
+| [docs/developer-quickstart.md](docs/developer-quickstart.md) | 本地开发、桌面打包与常见排障（[English](docs/developer-quickstart.en.md)） |
+| [docs/architecture.md](docs/architecture.md) | 系统架构与分层设计 |
+| [docs/runtime-adapters.md](docs/runtime-adapters.md) | ACP / SDK 适配、Worktree 隔离与任务生命周期 |
+| [docs/architecture/deployment-and-ci.md](docs/architecture/deployment-and-ci.md) | 环境变量、Docker 自托管部署与 CI 检查 |
+| [AGENTS.md](AGENTS.md) | 工程边界、开发与验证规范 |
 
-## 贡献
+## 参与贡献
 
-欢迎提交 Issue 和 Pull Request。详情见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎提交 Issue、建议与 Pull Request，贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)；安全漏洞请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+<a href="https://github.com/TokenDanceLab/AgentHub/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=TokenDanceLab/AgentHub" alt="AgentHub Contributors" />
+</a>
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+[Apache-2.0](LICENSE)

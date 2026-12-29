@@ -176,6 +176,9 @@ A model or key that only a repository's own `.aider.conf.yml` or `.env` sets is 
 By default, Markdown discovery also checks Obsidian's local vault registry for vaults outside the
 usual notes folders. Set `sources.markdown` to a list of folders to choose the Markdown roots
 yourself.
+With `sources.tick_done = true` (off by default), the `- [ ]` a finished idea came from becomes
+`- [x]` in its Markdown note, as long as that line still shares two words with the task; in a
+repository's `TODO.md` that is an uncommitted change.
 `sources.exclude` takes plain file or folder paths (not globs; relative paths use the working
 directory) and excludes them from Markdown, Org, repository note files, TODO comments and aider
 history, even if listed as roots; git grep may still scan excluded files but their lines are not used.
@@ -284,6 +287,7 @@ org = ["~/org"]                 # org folders or files (default: the markdown fo
 exclude = ["~/vault/Private"]   # files or folders not to read as notes
 skip_issues = ["me/app#12"]     # GitHub issues never to pick (owner/repo#12 or the issue's URL)
 repos = ["~/code"]              # where your repositories are
+tick_done = true                # tick the `- [ ]` a finished idea came from in its Markdown note (default: off)
 
 [agents.gemini]
 enabled = false                 # skip an agent
@@ -414,7 +418,7 @@ itself, citing the notes and sessions the idea came from. An answer nothing back
 ## Sponsors
 
 <p align="center">
-  Made in Türkiye 🇹🇷 by <a href="https://github.com/erkamyaman">erKam Yaman</a>, the creator of <a href="https://github.com/erkamyaman/rust-anything">Rust Anything</a> and <a href="https://github.com/erkamyaman/blood-native">Blood Native</a><br>
+  Made in Türkiye 🇹🇷 by <a href="https://github.com/erkamyaman">erKam Yaman</a>, the creator of <a href="https://github.com/erkamyaman/rust-anything">Rust Anything</a>, <a href="https://github.com/erkamyaman/unslop-anything">Unslop</a>, <a href="https://github.com/erkamyaman/safe-anything">safe-anything</a> and <a href="https://github.com/erkamyaman/blood-native">Blood Native</a><br>
   sleepytoken is free and open source. If it helps your work, sponsoring keeps it going.
 </p>
 

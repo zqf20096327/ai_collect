@@ -108,7 +108,9 @@ These screenshots illustrate earlier interface versions; individual controls may
 - **Office Documents**: Parse Word (.docx), PDF, Excel (.xlsx, .xls, .csv), and **PowerPoint (.pptx)** files directly in the browser
 - **Rich Media**: Support for images and Markdown files
 - **Plain Text Files**: Support for various text file formats
-- **File Viewer**: Built-in file viewer with syntax highlighting for code files, image preview, and rich text rendering
+- **File viewer** — Click an attachment in a sent message to keep chatting on the left and preview the file on the right. Drag the divider to resize the preview. At 720 px or less it opens full screen.
+  - Preview PDF, DOCX, PPTX, XLSX, XLS and CSV in the browser. PDF pages and slides load on demand. Workbooks support sheet switching. Code highlighting, images and rich text use the same panel.
+  - The original stays in memory with the message. After a reload, or if rendering fails, the viewer displays the extracted content when available.
 - **Local Parsing**: Extract document content in the browser; sending it to a model or cloud storage is a separate network operation
 - **Parser Lifecycle**: Worker parsing where supported, main-thread fallback, progress reporting and progress-aware idle timeouts
 
@@ -129,16 +131,17 @@ These screenshots illustrate earlier interface versions; individual controls may
 
 ### 💬 **Advanced Markdown Rendering**
 - **Code Highlighting**: Bundled highlight.js support for common programming languages
-- **Mathematical Expressions**: Beautiful math rendering with KaTeX
+- **KaTeX formulas** — In chat, Markdown-based rich document previews and Markdown Canvas, a single backtick pair containing only a complete inline formula such as `` `$C$` `` renders as math. Use double backticks or a fenced code block to show the source.
 - **Diagrams**: Interactive Mermaid diagram support with PNG/SVG export
 - **Data Visualization**: Vega-Lite chart rendering with interactive charts and PNG export
 - **Mindmap Rendering**: Markmap-based mindmap rendering and preview for structured markdown content
 - **Chart Export**: Download generated charts (Mermaid diagrams and Vega-Lite visualizations) as PNG or SVG files
 - **GitHub Flavored Markdown**: Full GFM support with syntax highlighting
-- **CJK Emphasis Compatibility**: Reuses the complete project's Marked extension for supported bold/italic boundaries next to CJK text and punctuation
+- **Nested CJK emphasis** — In `前文**（重点与*示例*）**后文`, the parenthesized text is bold and 示例 is also italic. Asterisks inside inline code stay literal.
 - **Canvas Workbench**: Streamed artifact cards, source editing/copy and isolated previews for HTML, Markdown, SVG, React/Vue components, p5 and Markmap; desktop split view and a mobile drawer. Other language types provide source viewing/highlighting, not arbitrary-language execution. Generation requires a compatible backend using `context_mode: "canvas"` and `<canvasmode type="…" title="…">…</canvasmode>` responses.
 - **Stream Pacing**: Reuses the complete project's pacer to adjust output to text arrivals and queue length for supported model families, with fallback typing for other models
 - **Incremental Rich Content**: Reuses the complete project's DOM update and formula-state helpers to append content, retain reusable rendered nodes and restore matching formulas' horizontal scroll after region replacement
+- **Selecting text while a reply streams** — Select text without pausing the reply. The renderer restores matching text and selection direction after Markdown updates. Drag toward the top or bottom of the chat to scroll.
 
 ### 🛠️ **Advanced AI Features**
 - **Multiple Interaction Modes**: 
@@ -425,7 +428,7 @@ All file parsing and processing happens entirely in the browser:
 
 **Document → usable context.** A reader checks the header and size. Spreadsheet and PDF readers use a Worker where supported, with main-thread fallback; DOCX/PPTX use DOM-based readers that periodically yield to the browser. Progress refreshes the idle deadline. Extracted text and images are separated: images use the existing local storage interface and content-hash/CID references. File-format resource guards are distinct from commercial quotas.
 
-**Markdown → formulas and diagrams.** Formula preprocessing respects fenced and inline code. Math placeholders protect formulas during Markdown parsing, then the math renderer restores and renders them. Mermaid/Vega renderers load on demand, normalize supported input artifacts and apply shared theme settings. The existing chat entry coordinates asynchronous rendering and scroll position.
+**Markdown → formulas and diagrams.** The Markdown parser protects formulas with placeholders and restores them as escaped text before DOMPurify runs. This preserves comparisons such as `$a<b$` and the text that follows. KaTeX reads the decoded DOM text. Ordinary inline code and fenced blocks stay literal. The file viewer still opens `.md` and `.markdown` attachments as source. Mermaid/Vega renderers load on demand, normalize supported input artifacts and apply shared theme settings. The existing chat entry coordinates asynchronous rendering and scroll position.
 
 **Keyboard → viewport → reading position.** The controller selects a native or browser driver. Browser samples distinguish virtual-keyboard geometry, visual-viewport resizing and layout resizing; a keyboard session manages open/close state. Registered input surfaces receive geometry updates. The chat adapter preserves its bottom anchor or the user's reading position and releases listeners on cleanup.
 
@@ -548,12 +551,15 @@ LittleAIBox/
 │   ├── stream-image-runtime.js  # Stream image handling
 │   ├── stream-pacer.js         # Adaptive stream pacing copied from the complete project
 │   ├── stream-text-update.js   # Incremental DOM update planning and commits
+│   ├── stream-selection-guard.js # Selection recovery during message updates
+│   ├── scroll/chat-text-selection.js # Drag selection and edge scrolling
 │   ├── sync-queue.js            # Offline retry/sync queue
 │   ├── router.js                # Client-side routing
 │   ├── sw-custom.js             # Service worker logic
 │   ├── auth/                    # Auth modules (OAuth/MFA/UI)
 │   ├── bridge/                  # Bridge session modules
 │   ├── file-parsers/            # Upload/file parsing pipeline
+│   ├── file-viewer/             # Split preview, local document rendering and text fallback
 │   ├── file-export/             # DOCX/PDF/PPTX/XLSX export
 │   ├── rendering/               # Mermaid/Vega render adapters
 │   ├── mathrender/              # Formula preprocessing and code-fence handling

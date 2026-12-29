@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Sysruna/rolemd/actions/workflows/ci.yml"><img src="https://github.com/Sysruna/rolemd/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/Sysruna/rolemd/actions/workflows/contracts.yml"><img src="https://github.com/Sysruna/rolemd/actions/workflows/contracts.yml/badge.svg" alt="Contracts" /></a>
-  <a href="https://github.com/Sysruna/rolemd/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/Release-v1.2.0-6366f1?style=flat-square" alt="Release v1.2.0" /></a>
+  <a href="https://github.com/Sysruna/rolemd/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Release-v1.3.0-6366f1?style=flat-square" alt="Release v1.3.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-3b82f6?style=flat-square" alt="Apache-2.0" /></a>
   <a href="./LICENSE-CONTENT"><img src="https://img.shields.io/badge/Roles%20%26%20Docs-CC--BY--4.0-10b981?style=flat-square" alt="CC-BY-4.0" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
@@ -43,7 +43,7 @@ flowchart LR
 (<=150 Lines + SHA-256 URN)"]
 ```
 
-- **Current release:** [`v1.2.0`](https://github.com/Sysruna/rolemd/releases/tag/v1.2.0) — 49 artifacts (24 base roles, 4 industries, 3 jurisdictions, 12 operations overlays, 6 disclaimers), dual licence with REUSE/SPDX mapping, shared contracts `0.2.2`, weekly triage, token-budget linter, and [machine-readable `llms.txt`](./llms.txt). (Contract specs below remain pinned to [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2).)
+- **Current release:** [`v1.3.0`](https://github.com/Sysruna/rolemd/releases/tag/v1.3.0) — 49 artifacts (24 base roles across `1-managers`/`2-professionals`/`3-technicians`, 4 industries, 3 jurisdictions, 12 operations overlays — **19/19 overlays at 100/100 lint score** — and 6 disclaimers), dual licence with REUSE/SPDX mapping, shared contracts `0.2.2`, weekly triage, token-budget linter, and [machine-readable `llms.txt`](./llms.txt). (Contract specs below remain pinned to [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2).)
 
 ## Key Design Principles
 
@@ -62,12 +62,12 @@ flowchart LR
 5. **Dual License**: Code, schemas, and tooling are **Apache-2.0** ([LICENSE](LICENSE)); role and overlay Markdown content is **CC-BY-4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)). Licence texts live in [`LICENSES/`](LICENSES/), the per-path mapping in [`.reuse/dep5`](.reuse/dep5) (REUSE), and the attributions in [`NOTICE`](NOTICE).
 6. **Portable output (`v0.2`)**: one compiled bundle, two ecosystem exports (`rolemd export --to agents-md|skill-md`, frontmatter stripped by default), a **150-line token-budget ceiling** on the compiled output, **stale overlay keys are a validation failure**, and `rolemd compile --emit-digest` pins a bundle by `urn` + `sha256` so a consumer can close the TOCTOU gap between review and execution.
 
-## Seed Catalog (v0.2.0, 31 Artifacts)
+## Catalog (v1.3.0, 49 Artifacts — originally seeded at v0.2.0 with 31)
 
-- **16 Base Roles** covering all 5 organizational layers (`executive`, `department`, `practitioner`, `specialist`, `oversight`) and all 4 risk tiers (`low`, `medium`, `high`, `critical`).
+- **24 Base Roles** covering all 5 organizational layers (`1-managers: 5`, `2-professionals: 15`, `3-technicians: 4`) covering all (`executive`, `department`, `practitioner`, `specialist`, `oversight`) and all 4 risk tiers (`low`, `medium`, `high`, `critical`).
 - **4 Industry Overlays** (ISIC Rev. 5): Section `G`/Division `47` (Retail store operations, POS & procurement), Section `K` (Software/IT/Computing), Section `L` (Finance/Fintech/Insurance), Section `R` (Human Health/Healthcare).
 - **3 Jurisdiction Overlays**: `KR` (South Korea), `US` (United States), `EU` (European Union).
-- **8 Operations Overlays** (`overlays/operations/`, organisation-neutral): watch-loop integrity, watch credential fallback & report budget, multi-channel acknowledgement discipline, shared desktop contention guard, non-blocking watchdog & handoff, session isolation & secret hygiene, public artifact sanitization gate, payload budget & UI fallback.
+- **12 Operations Overlays** (`overlays/operations/`, organisation-neutral — 19/19 overlays score `100/100` on linter): watch-loop integrity, watch credential fallback & report budget, multi-channel acknowledgement discipline, shared desktop contention guard, non-blocking watchdog & handoff, session isolation & secret hygiene, public artifact sanitization gate, payload budget & UI fallback.
 
 ### What `v0.2.2` changes
 
@@ -189,15 +189,18 @@ All contributions require a Developer Certificate of Origin sign-off (`git commi
 - Per-path mapping: [`.reuse/dep5`](.reuse/dep5) (REUSE specification) and [`NOTICE`](NOTICE), which also carries the upstream ISCO-08, ISIC Rev. 5, ESCO and O*NET attributions.
 
 <!-- sysruna-ecosystem-v022 -->
-## Sysruna Agent-Native Control Plane (`v0.2.2`)
+## Sysruna Agent-Native Control Plane (26 Modular Repositories)
 
-This repository is part of the modular, standalone-first **[Sysruna](https://github.com/Sysruna)** ecosystem (`Apache-2.0`, byte-pinned `v0.2.2` Draft 2020-12 JSON Schema contracts, stateless MCP `2026-07-28`):
+Every module in the **[Sysruna](https://github.com/Sysruna)** ecosystem is **100% standalone**, vendor-neutral, licensed under **Apache-2.0**, and shares **byte-pinned `v0.2.2` Draft 2020-12 JSON Schema contracts**, **RFC 9457 Problem Details**, and **stateless MCP `2026-07-28`**. Compose any subset independently or orchestrate all 25 downstream services behind [`Sysruna/ereon`](https://github.com/Sysruna/ereon).
 
 - **Identity & Secrets**: [`ufq-id`](https://github.com/Sysruna/ufq-id) · [`safedok`](https://github.com/Sysruna/safedok) · [`sigpass`](https://github.com/Sysruna/sigpass)
-- **Governance & Discovery**: [`rolemd`](https://github.com/Sysruna/rolemd) · [`vestmd`](https://github.com/Sysruna/vestmd) · [`agentapis`](https://github.com/Sysruna/agentapis) · [`toolskim`](https://github.com/Sysruna/toolskim)
+- **Governance, Evaluation & Discovery**: [`rolemd`](https://github.com/Sysruna/rolemd) · [`vestmd`](https://github.com/Sysruna/vestmd) · [`agentapis`](https://github.com/Sysruna/agentapis) · [`toolskim`](https://github.com/Sysruna/toolskim) · [`gorigate`](https://github.com/Sysruna/gorigate) · [`spanproof`](https://github.com/Sysruna/spanproof)
 - **Memory & Routing**: [`memseal`](https://github.com/Sysruna/memseal) · [`wayve`](https://github.com/Sysruna/wayve) · [`fromfive`](https://github.com/Sysruna/fromfive)
-- **Execution, Browser, Voice & HITL**: [`kaged`](https://github.com/Sysruna/kaged) · [`leowser`](https://github.com/Sysruna/leowser) · [`clearsip`](https://github.com/Sysruna/clearsip) · [`knokup`](https://github.com/Sysruna/knokup)
-- **Orchestration & Settlement**: [`ereon`](https://github.com/Sysruna/ereon) · [`syncdok`](https://github.com/Sysruna/syncdok) · [`relaypad`](https://github.com/Sysruna/relaypad) · [`vroker`](https://github.com/Sysruna/vroker)
+- **Execution, Browser, Voice, KVM & Alerts**: [`kaged`](https://github.com/Sysruna/kaged) · [`leowser`](https://github.com/Sysruna/leowser) · [`clearsip`](https://github.com/Sysruna/clearsip) · [`knokup`](https://github.com/Sysruna/knokup) · [`brefin`](https://github.com/Sysruna/brefin) · [`cellvane`](https://github.com/Sysruna/cellvane) · [`siftdex`](https://github.com/Sysruna/siftdex) · [`keyhelm`](https://github.com/Sysruna/keyhelm)
+- **Orchestration, Stage, Intents & Settlement**: [`ereon`](https://github.com/Sysruna/ereon) · [`syncdok`](https://github.com/Sysruna/syncdok) · [`relaypad`](https://github.com/Sysruna/relaypad) · [`vroker`](https://github.com/Sysruna/vroker) · [`mimeroom`](https://github.com/Sysruna/mimeroom) · [`podtap`](https://github.com/Sysruna/podtap)
+
+Indexes: [Portal (`www.sysruna.com/oss`)](https://www.sysruna.com/oss) · [Org Profile](https://github.com/Sysruna) · [OSS Benchmarks](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md) · [`llms.txt`](https://www.sysruna.com/llms.txt)
+<!-- /sysruna-ecosystem-v022 -->
 
 ## RFC-001 (v2) Compatibility (`v1.2.0`)
 

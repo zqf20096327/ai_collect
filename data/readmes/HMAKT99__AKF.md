@@ -39,6 +39,10 @@
 </p>
 
 <p align="center">
+  <strong>Using AKF?</strong> <a href="https://github.com/HMAKT99/AKF/discussions/198">Tell us what for</a>. One line is enough.
+</p>
+
+<p align="center">
   <a href="#receipts">Receipts</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#for-ai-agents">AI Agents</a> ·
@@ -106,6 +110,14 @@ Did your real-path check run, not just the unit tests? Ask for it by name:
 akf receipts --last --match test:staging   # OK (exit 0) only if that command passed on the code as it is now
 akf receipts --record ./smoke.sh           # AKF doesn't know your script? Record it from now on
 ```
+
+If Claude Code's project settings are edited during a session, AKF notes when, and whether receipts are still on. So if the hook gets removed, you find out:
+
+```
+Receipts are off: .claude/settings.json was changed during a session 5m ago. Later Claude Code runs are missing here.
+```
+
+This is a note, not a block, and it does not say who made the edit. It covers Claude Code only. Installed the hook before 1.7.12? Run `akf receipts --install` again to add it.
 
 Do you click through the real flow by hand? Save that in one line, and see later what changed since:
 

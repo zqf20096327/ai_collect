@@ -1,402 +1,223 @@
 <p align="center">
-  <img src="public/icons/png/512x512.png" alt="AI Model DB" width="128" height="128">
+  <img src="docs/art/banner.svg" alt="AI Model DB. AI models, MCP servers and skills, in one list. The list runs past, stops, and one row opens into the name." width="100%">
 </p>
 
-<h1 align="center">AI Model DB</h1>
+AI Model DB collects AI models, MCP servers and agent skills from more than 60 sources into one database on your computer. Search it, compare
+licences and prices, correct what is wrong, and let your own AI agents use it too.
 
 <p align="center">
-  <strong>The registry and directory for AI models, providers, capabilities, and ecosystem metadata</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Jeremy8776/AIModelDB/releases/latest/download/AI-Model-DB-Setup.exe">
-    <img src="https://img.shields.io/badge/Windows-Download-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows">
-  </a>
-  <a href="https://github.com/Jeremy8776/AIModelDB/releases/latest/download/AI-Model-DB.dmg">
-    <img src="https://img.shields.io/badge/macOS-Download-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS">
-  </a>
-  <a href="https://github.com/Jeremy8776/AIModelDB/releases/latest/download/AI-Model-DB.AppImage">
-    <img src="https://img.shields.io/badge/Linux-Download-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux">
-  </a>
+  <a href="https://github.com/Jeremy8776/AIModelDB/releases/latest/download/AI-Model-DB-Setup.exe"><b>Download for Windows</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/Jeremy8776/AIModelDB/releases/latest/download/AI-Model-DB.dmg"><b>macOS</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/Jeremy8776/AIModelDB/releases/latest/download/AI-Model-DB.AppImage"><b>Linux</b></a>
+  &nbsp;·&nbsp; <a href="CHANGELOG.md">What is new</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jeremy8776/AIModelDB/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge" alt="License">
-  </a>
+  <img src="docs/art/demo.gif" alt="Animation of the app. Someone searches for language models with an MIT licence from OpenRouter, and 16 of 12,167 models stay in the list. They open DeepSeek V4 Pro and see its licence and scores. An edit from an agent appears in a review list: parameters, now none, proposed 1.6T, with a link to the evidence. They approve it, and the model shows 1.6T." width="100%">
 </p>
 
----
+<p align="center"><sub>The real app, with real records. The mouse, the timing and the agent's edit are staged. The fact in the edit is real, and comes from the model's own page.</sub></p>
 
-## What's New in 0.10.0
+## Your first sync
 
-- **Agent Access (MCP).** Your AI agents can now search the database, fill gaps and validate records through a local MCP server. See [Agent Access](#agent-access-mcp).
-- **One-click connect and sign-in.** Connect Claude Code, Codex, Cursor and others with one click, or let any MCP client sign in with OAuth.
-- **You stay in control.** Queue agent edits for review, set connections to read only, and approve or reject changes in a review pop-up.
-- **Fixed:** a sync no longer lowercases case-sensitive links, such as Hugging Face and GitHub file paths.
+1. Install the app and open it. A short setup asks which sources you want.
+2. Skip the API keys if you have none. 47 of the 63 sources work without one.
+3. Press **Sync**, or the `R` key. You can cancel at any time, and what was already added stays.
+4. Press `/` and search. For example: `domain:ImageGen license:MIT downloads:>500`
 
-Full details are in the [changelog](CHANGELOG.md).
+<p align="center">
+  <img src="docs/art/models.png" alt="The Models tab, searched for models from OpenRouter with at least 500,000 downloads. Each row has the name, the sources, the release date, the domain, the price and the licence. More filters are on the left." width="100%">
+</p>
 
----
+<p align="center"><sub>One sync on 28/12/2026, with no API keys and no Civitai or CivitasBay: 12,167 models, 21,860 MCP servers and 8,523 skills.</sub></p>
 
-## Part of the DataCert AI Ecosystem
+> [!IMPORTANT]
+> **Your system will warn you**, because the installers have no commercial code signing certificate.
+> - **Windows** may show a SmartScreen warning. Choose **More info**, then **Run anyway**.
+> - **macOS** may say the app "is damaged and can't be opened". Move it to Applications, then run this in Terminal:
+>   `xattr -cr "/Applications/AI Model DB.app"`
+>
+> You can [check that a download is genuine](SECURITY.md#update-and-download-verification) first.
 
-AI Model DB is the registry layer in a three-repo local AI stack:
+## What is in it
 
-| System | Role |
-|--------|------|
-| **AI Model DB** | Registry and directory for models, providers, capabilities, MCP servers, skills, and install metadata |
-| **Context Engine** | Context control plane for memory, rules, skills, modes, generated manifests, and cross-tool deployment |
-| **DRAM** | Runtime orchestration layer for API daemons, local models, hosted model calls, routing, logs, queues, and process health |
+| | Where it comes from | For example |
+|---|---|---|
+| **Models** | 34 sources | Hugging Face, OpenRouter, Ollama, Civitai, Kaggle, Azure AI Foundry, and the catalogues of OpenAI, Anthropic, Google and others |
+| **MCP servers** | 15 sources | The official MCP registry, npm, PyPI, Docker, Smithery, Glama and PulseMCP |
+| **Skills and rules** | 14 sources | Anthropic and Hugging Face skills, Cursor and Cline rules, Goose extensions and prompt collections |
 
-> AI Model DB knows what exists. Context Engine decides what context is active. DRAM runs and routes the systems that execute it.
+<p align="center">
+  <img src="docs/art/tabs.gif" alt="Animation. One search for the word speech, seen in the three tabs: 800 models with prices and licences, 106 MCP servers with how to run them and what they need, and 21 skills with their type and origin." width="80%">
+</p>
 
-See [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md) for the system boundaries.
+<p align="center"><sub>One search looks in all three lists. Here it is the word "speech".</sub></p>
 
----
+Four of the model sources are leaderboards: LMArena, Open LLM Leaderboard, LiveBench and MTEB. They add scores to models you already have, and
+never add a model.
 
-## Features
+- **Some sources need a key.** They show a "Needs a key" badge, and a sync skips them until you add it. Keys for Artificial Analysis and Glama are free.
+- **Some lists are partial.** The app reads up to 10,000 servers from the official MCP registry, for example, and the registry holds more. The
+  sync message says when a list is not complete.
+- **Civitai is not available in some countries.** Its sync fails there.
 
-<table>
-  <tr>
-    <td width="50%">
-      <h3>Multi-Source Database</h3>
-      <p>Models, MCP servers and skills from more than 30 sources, such as Hugging Face and OpenRouter, in one database.</p>
-    </td>
-    <td width="50%">
-      <h3>LLM-Powered Validation</h3>
-      <p>Use AI (OpenAI, Anthropic, Google, DeepSeek, or your own Ollama) to fill blank fields. It never replaces a value you already have, and it runs only when you start it.</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h3>Auto-Updates</h3>
-      <p>The app tells you about a new version. On Windows and Linux it downloads and installs it, after a check of its signature. On macOS it opens the download page.</p>
-    </td>
-    <td>
-      <h3>Advanced Filtering</h3>
-      <p>Filter by domain (LLM, ImageGen, Audio, etc.), license type, commercial usage, tags, and more.</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h3>Beautiful UI</h3>
-      <p>Sleek dark mode by default with customizable themes. Built for power users who care about aesthetics.</p>
-    </td>
-    <td>
-      <h3>Secure Storage</h3>
-      <p>The desktop app encrypts API keys with your system's key store and warns you if there is none. A key is sent only to the service it belongs to.</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h3>Edits Survive Sync</h3>
-      <p>Manual edits in the model editor are tracked and preserved when you re-sync. Fresh data fills in unchanged fields; your curated values stay yours.</p>
-    </td>
-    <td>
-      <h3>Automatic CJK → English</h3>
-      <p>Models from Chinese, Japanese, and Korean sources are auto-translated to English at sync time via Google Translate. No API key required.</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h3>Agent Access (MCP)</h3>
-      <p>A local MCP server lets Claude Code, Cursor, Codex and other agents search the database, fill missing fields and validate records, with an evidence link for every change.</p>
-    </td>
-    <td>
-      <h3>Review Agent Changes</h3>
-      <p>Apply agent edits directly or queue them for review. See before and after values, then approve or reject in the app or in the agent's chat.</p>
-    </td>
-  </tr>
-</table>
+The [roadmap](docs/ROADMAP.md) says what comes next, and which sources are left out and why.
 
----
+## Make it yours
 
-## Screenshots
+<img src="docs/art/details.png" alt="The facts of DeepSeek V4 Pro in one record: dates, context size, six LiveBench scores, downloads, tags, and buttons that open it at Azure AI Foundry, Hugging Face and OpenRouter." width="300" align="right">
 
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/main-view.png" alt="Main View" width="100%">
-      <br>
-      <em>Main database view</em>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/Details-panel.png" alt="Model Details" width="100%">
-      <br>
-      <em>Detailed model panel</em>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/Validate-Models.png" alt="Model Validation" width="100%">
-      <br>
-      <em>AI model validation</em>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/sync.png" alt="Sync Progress" width="100%">
-      <br>
-      <em>Multi-source sync</em>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/Details-image-prev.png" alt="Image Preview" width="100%">
-      <br>
-      <em>Image Model Preview</em>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/Add-manual.png" alt="Add Model" width="100%">
-      <br>
-      <em>Manual model entry</em>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/Import.png" alt="Import Models" width="100%">
-      <br>
-      <em>Bulk import tools</em>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/settings.png" alt="Settings" width="100%">
-      <br>
-      <em>Global settings & APIs</em>
-    </td>
-  </tr>
-</table>
+- **Your edits stay.** A sync fills in the fields you did not touch, and never replaces what you changed by hand.
+- **One model, one row.** The same model from several sources becomes one record, with a link to each source.
+- **Deleted means deleted.** What you delete does not come back with the next sync, and History can roll the models back.
+- **In and out.** Export JSON, CSV, TSV, YAML, XML or Markdown. A full export holds everything in one file, and an import restores it.
+- **In your language.** The app comes in ten languages. Model texts in Chinese, Japanese or Korean are translated into English during a sync.
 
----
+<br clear="both">
 
-## Quick Start
+## Let your agents use it
 
-### First Launch
+Turn on **Settings > Agent Access**, and Claude Code, Cursor, Codex and other agents can use the database over MCP.
 
-1. **Download** the installer for your platform from the [Releases](https://github.com/Jeremy8776/AIModelDB/releases/latest) page
-2. **Install** and launch AI Model DB
-3. **Complete** the onboarding wizard to select data sources
-4. **Configure** API keys (optional, for AI validation and for sources that need one)
-5. **Sync** to populate your database
+| You can ask an agent to | How it works |
+|---|---|
+| Find and compare | It searches models, MCP servers and skills, and lines up to six models side by side |
+| Fill the gaps | It looks for records with missing facts and adds them, each with a link to the evidence |
+| Check the facts | It works through a queue of doubtful records, and confirms, corrects or flags each one |
 
-### Data Sources
+**Connect** sets up the agents it finds on your computer. They share one connection, so they also share one access level, such as read
+only. An agent that signs in by itself gets its own. You also choose whether edits apply at once or wait for your review. The server is off by
+default and listens on this computer only.
 
-More than 30 sources can be turned on in Settings. They cover three kinds of entry:
-- **Models** - Hugging Face, Civitai, OpenModelDB, Ollama, OpenRouter, Artificial Analysis (benchmarks and pricing), and provider catalogues such as OpenAI, Anthropic, Google Gemini, Cohere and NVIDIA NIM
-- **MCP servers** - the official MCP registry, npm, PyPI, crates.io, Smithery, Glama and curated lists
-- **Skills and rules** - curated prompt, rules and extension collections
+<p align="center">
+  <img src="docs/art/review.png" alt="The review list with one edit from Claude Code to DeepSeek V4 Pro. The field parameters goes from none to 1.6T, with a link to the evidence, and buttons to approve or reject it." width="80%">
+</p>
 
-Good to know:
-- **Some sources need an API key**, for example Artificial Analysis and Glama (both free) and most provider catalogues. They show a "Needs a key" badge, and a sync skips them until you add the key.
-- **Civitai** needs no key. It is not available in some countries, and its sync fails there.
-- **The official MCP registry list is partial.** The app reads the latest version of up to 10,000 servers. The full registry is larger.
+<p align="center"><sub>An edit that waits for your review. This one is staged: no agent was connected.</sub></p>
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for what is live and what is planned.
+[Agent Access](docs/AGENT-ACCESS.md) has every tool, access level and way to connect.
 
-### Keyboard Shortcuts
+## AI, only when you ask
 
-| Key | Action |
-|-----|--------|
+The app works without any AI. If you want it, use a key for OpenAI, Anthropic, Google, DeepSeek, Perplexity, OpenRouter or Cohere, run
+Ollama on your own computer, or add a server of your own.
+
+| | |
+|---|---|
+| **Validation** | Fills blank fields and never replaces a value. It runs only when you start it |
+| **Discovery** | Asks your provider for new models during a sync. Off until you switch it on |
+| **Safety check** | Looks for adult content that the keyword filter missed. Off until you switch it on, and it asks before each run |
+
+Your provider may charge for these.
+
+## Safety and privacy
+
+> [!WARNING]
+> **The adult content filter can miss things.** It reads names, descriptions and tags, not pictures. If you need a list that is safe
+> for work, switch off **Civitai** and **CivitasBay** in Settings. Most of that content comes from them.
+
+| | |
+|---|---|
+| **Your data** | The database stays on your computer. There is no account and no telemetry |
+| **Your keys** | The desktop app encrypts them with the key store of your system, and warns you if there is none. A key goes only to the service it belongs to |
+| **The internet** | The app talks to the sources you switched on, the AI provider you set up, Google Translate for the translations, Google Fonts, and GitHub for updates |
+| **Updates** | Windows and Linux check the signature before they install one. macOS opens the download page |
+
+[SECURITY.md](SECURITY.md) has the details, and how to report a problem.
+
+## Keyboard
+
+The ones worth learning first are `/` search, `J` and `K` to move, `Enter` to open the details and `R` to sync.
+
+<details>
+<summary><b>All shortcuts</b></summary>
+
+| Key | What it does |
+|---|---|
 | `↓` or `J`, `↑` or `K` | Next or previous row |
 | `Enter` | Open the details |
 | `Space` or `X` | Select or clear the row |
 | `Esc` | Close the top dialog, then the detail panel |
-| `/` or `Ctrl+F` | Go to the search field |
+| `/` or `Ctrl + F` | Go to the search field |
 | `R` | Sync |
-| `Ctrl+,` | Open Settings |
+| `Ctrl + ,` | Open Settings |
 | `?` | Show the shortcuts and the search syntax |
 
-### AI in a Sync
+</details>
 
-A sync uses no AI unless you switch it on. AI discovery (asks your provider for new models) and the AI safety check (looks for adult content the keyword filter missed) each have a switch in **Settings > API Config**. Your provider may charge for them. The safety check asks before each run.
+## More
 
-To use your own AI server, add it in the same place. The app asks you to allow that exact address first. See [SECURITY.md](SECURITY.md).
+| Page | What is in it |
+|---|---|
+| [Agent Access](docs/AGENT-ACCESS.md) | Connecting agents, every tool, reviews and access levels |
+| [Security](SECURITY.md) | Where data and keys are kept, what goes online, and how downloads are verified |
+| [Roadmap](docs/ROADMAP.md) | Every recent source, what comes next, and what is left out |
+| [Technical reference](docs/REFERENCE.md) | How the code is laid out |
+| [Ecosystem](docs/ECOSYSTEM.md) | How it fits with [Context Engine](https://github.com/Jeremy8776/Context-Engine) and [DRAM](https://github.com/Jeremy8776/DRAM) |
+| [Changelog](CHANGELOG.md) | What changed in each version |
 
-### Agent Access (MCP)
+<details>
+<summary><b>Run it from source</b></summary>
 
-Your own AI agents can read the database and fill its gaps. Turn it on in **Settings > Agent Access**. The app then runs a local MCP server at `http://127.0.0.1:47821/mcp` (localhost only, while the app is open). There are three ways to connect an agent:
+You need [Node.js](https://nodejs.org) 22 or newer, and git.
 
-- **One click.** The panel lists the agents it finds (Claude Code, Claude Desktop, Codex, Cursor, Windsurf, VS Code, Kiro, LM Studio, Gemini CLI, Hermes Agent). Ollama runs these agents, so connecting them covers Ollama too. **Connect** writes the entry into that agent's MCP config. Other settings are kept, and the file is backed up the first time.
-- **Sign in.** Give any MCP client just the URL. It opens your browser, the app asks you to **Allow**, and the client gets its own token (OAuth 2.1 with PKCE). Revoke all sign-ins from the panel.
-- **By hand.** Copy the Claude Code command or the JSON block, which carry the static token.
-
-| Tool | What it does |
-|------|--------------|
-| `db_stats` | Counts, top domains, providers and sources, and how many models have gaps |
-| `search_models`, `get_model` | Find models by text, domain, provider, source, licence or downloads |
-| `find_incomplete_models` | Models missing provider, licence, parameters, context window, dates, tags or description |
-| `search_mcp_servers`, `get_mcp_server`, `search_skills`, `get_skill` | Browse the MCP and skills directories |
-| `compare_models` | Line up 2 to 6 models: licence, size, context, hosting, prices, benchmarks |
-| `enrich_model`, `enrich_mcp_server`, `enrich_skill` | Add checked facts to a record, with an evidence URL |
-| `add_model`, `add_mcp_server` | Add a record the database lacks, or merge into a match |
-| `get_validation_queue` | Records worth checking (gaps, inconsistent facts, flags, stale checks) and what to check |
-| `submit_validation` | Record a check: confirmed, corrected (applies the fix) or flagged (you decide) |
-
-Agent writes go through the same merge as a sync. Hand edits are never overwritten, list fields are added to, and each record credits `mcp-agent` and keeps the evidence link. The models list is saved to History before an agent's first change to it, so you can roll model edits back. MCP server and skill edits have no History snapshot.
-
-**Trust.** Choose **Apply agent edits directly** or **Queue for my review**. In review mode each edit waits for you, with who proposed it, the before and after values and the evidence, until you approve or reject it. Flags from agents wait too: keep the record or remove it. When an edit or flag arrives, the app opens its review pop-up. Close it to deal with it later; **Open review** in Agent Access opens it again.
-
-Each connection has an access level:
-
-| Level | What it can do |
-|-------|----------------|
-| Read and write | Search, read, and send edits (applied or queued, as above). The default. |
-| Read only | Search and read. It cannot see or run any tool that changes data. |
-| Read-write, can approve in chat | As read and write, and the review view in that agent's chat shows **Approve** and **Reject** (or **Keep** and **Remove** for a flag). |
-
-Approving in chat is off until you choose it for a connection. The app cannot tell a click in the view from a call by the agent itself, so choose it only for agents you trust. The buttons call `review_change`, which is marked for views only, so hosts that follow the MCP Apps spec hide it from the agent. Every other connection sees the same view read only, with a note to approve in AI Model DB, and `review_change` refuses it.
-
-**Output.** Every tool publishes an output schema, and results link the records they mention as resources (`aimodeldb://model/<id>`, `aimodeldb://mcp-server/<id>`, `aimodeldb://skill/<id>`). Agents can also list and read records as MCP resources. Under **Output**, pick JSON or Markdown text, compact or full rows, and which model fields search results carry. Three prompts show up as slash commands in most agents: `/enrich-gaps`, `/validate-licences` and `/compare-models`.
-
-**Views.** Agents that support the MCP Apps extension show a model card, a comparison table, a validation review whose Confirm and Flag buttons call the server back, and a review card for each agent write (before and after, evidence, and Approve and Reject for trusted connections). Command-line agents get the same results as text.
-
----
-
-## NSFW Filtering Note
-
->[!IMPORTANT]
-> While AI Model DB includes robust NSFW filtering (keywords in the metadata, plus an optional AI check), **some NSFW models may still slip through** if their names and metadata contain no flagged keywords.
->
-> If you require a **100% SFW environment** (e.g., for workplace use), we strongly recommend **disabling the CivitasBay and Civitai data sources** in Settings, as these sources contain the highest volume of unfiltered user-generated content.
-
----
-
-## macOS Installation
-
-> **Note**: When first opening the app on macOS, you may see an error saying **"AI Model DB is damaged and can't be opened"**. This is because the app is not signed with an Apple Developer certificate.
-
-### Fix: Remove Quarantine Attribute
-
-Open **Terminal** and run:
-
-```bash
-xattr -cr /Applications/AI\ Model\ DB.app
-```
-
-After running this command, you should be able to open the app normally.
-
-### Alternative: Right-Click to Open
-
-1. Right-click (or Control-click) on the app in Finder
-2. Select **Open** from the context menu
-3. Click **Open** in the dialog that appears
-
----
-
-## Development
-
-### Prerequisites
-
-- Node.js 22+ (the version CI uses)
-- npm or yarn
-
-### Setup
-
-```bash
-# Clone the repository
+```sh
 git clone https://github.com/Jeremy8776/AIModelDB.git
 cd AIModelDB
-
-# Install dependencies
 npm install
-
-# Run in development mode
 npm run electron:dev
 ```
 
-### Build Installers
+Run the unit tests with `npm test`. To build an installer, use `npm run electron:build:win`, `npm run electron:build:mac` or
+`npm run electron:build:linux`.
 
-```bash
-# Windows
-npm run electron:build:win
+The app is TypeScript and React in Electron, built with Vite and styled with Tailwind CSS. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you
+send a pull request.
 
-# macOS  
-npm run electron:build:mac
+The banner is made by `tools/scene_aimodeldb.py` in [Jeremy8776/Jeremy8776](https://github.com/Jeremy8776/Jeremy8776/tree/main/tools).
+The pictures of the app are made by `node docs/art/records.mjs`, which runs a sync, and then `node docs/art/screens.mjs`. They need Microsoft Edge
+and [ffmpeg](https://ffmpeg.org), and do not touch the data of an installed app.
 
-# Linux (AppImage)
-npm run electron:build:linux
+</details>
 
-# All platforms
-npm run electron:build
-```
+<details>
+<summary><b>Disclaimer: read before use</b></summary>
 
----
+This software is provided "as is", without warranty of any kind, express or implied. By using AI Model DB, you acknowledge and agree to the following.
 
-## Tech Stack
+**Data sources and terms of service.** AI Model DB is a tool that facilitates access to publicly available APIs and data sources. The software
+itself does not host, store, or redistribute any model data on behalf of users.
 
-| Technology | Purpose |
-|------------|---------|
-| Electron | Desktop application framework |
-| React 19 | UI framework |
-| TypeScript | Type safety |
-| Vite | Build tool |
-| TailwindCSS | Styling |
-| electron-updater | Auto-updates |
-| electron-builder | Installer creation |
-| Model Context Protocol | Local server for Agent Access |
+Users are solely responsible for:
 
----
-
-## License
-
-MIT License - See [LICENSE](LICENSE) for details.
-
----
-
-## Disclaimer
-
-**IMPORTANT: READ BEFORE USE**
-
-This software is provided "as is", without warranty of any kind, express or implied. By using AI Model DB, you acknowledge and agree to the following:
-
-### Data Sources and Terms of Service
-
-AI Model DB is a **tool** that facilitates access to publicly available APIs and data sources. The software itself does not host, store, or redistribute any model data on behalf of users.
-
-**Users are solely responsible for:**
 - Reviewing and complying with the Terms of Service of each data source they choose to enable
 - Ensuring their use of aggregated data complies with applicable laws and regulations
 - Obtaining any necessary permissions or licenses for their intended use of the data
 - Respecting rate limits and fair usage policies of third-party services
 
-**The developers of AI Model DB:**
+The developers of AI Model DB:
+
 - Do not guarantee the accuracy, completeness, or availability of any third-party data
 - Are not responsible for any changes to third-party APIs or Terms of Service
 - Do not endorse or verify any models, content, or information retrieved through this software
 - Accept no liability for any damages arising from the use or inability to use this software
 
-### Third-Party Services
+**Third-party services.** This software connects to third-party services including but not limited to Hugging Face, Civitai, OpenModelDB, and
+Artificial Analysis. These services are owned and operated by their respective companies and are subject to their own terms, privacy policies,
+and usage restrictions. Each data source may have different terms regarding commercial vs. non-commercial use, data aggregation and
+redistribution, API usage limits and authentication requirements, and geographic restrictions. Users must independently verify compliance with
+each service's current terms before enabling data synchronization.
 
-This software connects to third-party services including but not limited to Hugging Face, Civitai, OpenModelDB, and Artificial Analysis. These services are owned and operated by their respective companies and are subject to their own terms, privacy policies, and usage restrictions.
+**No legal advice.** Nothing in this software or documentation constitutes legal advice. If you have questions about the legality of your
+intended use, consult with a qualified legal professional.
 
-**Each data source may have different terms regarding:**
-- Commercial vs. non-commercial use
-- Data aggregation and redistribution
-- API usage limits and authentication requirements
-- Geographic restrictions
+**Indemnification.** By using this software, you agree to indemnify and hold harmless the developers from any claims, damages, or expenses
+arising from your use of the software or violation of any third-party terms of service.
 
-Users must independently verify compliance with each service's current terms before enabling data synchronization.
+</details>
 
-### No Legal Advice
+## Help and licence
 
-Nothing in this software or documentation constitutes legal advice. If you have questions about the legality of your intended use, consult with a qualified legal professional.
+Found a bug or miss something? [Open an issue](https://github.com/Jeremy8776/AIModelDB/issues).
 
-### Indemnification
-
-By using this software, you agree to indemnify and hold harmless the developers from any claims, damages, or expenses arising from your use of the software or violation of any third-party terms of service.
-
----
-
-## Contributing
-
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting PRs. To report a security issue, see [SECURITY.md](SECURITY.md).
-
----
-
-<p align="center">
-  Built with care for the AI community
-  <br><br>
-  <a href="https://github.com/Jeremy8776/AIModelDB/issues">Report Bug</a>
-  ·
-  <a href="https://github.com/Jeremy8776/AIModelDB/issues">Request Feature</a>
-  ·
-  <a href="https://github.com/Jeremy8776/AIModelDB/releases">Changelog</a>
-</p>
+MIT licence. See [LICENSE](LICENSE). You are responsible for following the terms of each source you switch on. The disclaimer above has the details.

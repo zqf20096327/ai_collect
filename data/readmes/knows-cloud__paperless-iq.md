@@ -315,7 +315,7 @@ Add `qdrant-data` to the `volumes:` block, then start:
 docker compose up -d --build paperless-iq qdrant
 ```
 
-If you already have a ChromaDB index, go to **Settings → Access Control** and click **Migrate embeddings** (or `POST /api/vector/migrate`) to copy your existing vectors to Qdrant without re-embedding.
+If you already have a ChromaDB index, your saved settings take precedence over these variables: set the backend to Qdrant under **Settings → AI Provider → Vector Store** (turn on hybrid search in Settings too if you want it) and save. Saving copies your existing vectors to Qdrant without re-embedding, as long as the embedding model is unchanged.
 
 ---
 
@@ -399,15 +399,16 @@ Set `SECRET_KEY` explicitly only if you need to restore an encrypted database fr
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `PIQ_SEARCH_OVERFETCH_MULTIPLIER` | `3` | Retrieve N× more candidates before filtering |
+| `PIQ_SEARCH_OVERFETCH_MULTIPLIER` | `5` | Retrieve N× more candidates before filtering |
 | `PIQ_SEARCH_MIN_SCORE` | `0.0` | Minimum similarity score threshold |
-| `PIQ_DISCOVERY_TOP_N` | `8` | `1`–`50`. Discovery sends the model up to 2 × this many passages |
+| `PIQ_DISCOVERY_TOP_N` | `8` | `1`–`50`. Discovery retrieves 4 × this many passages to choose from |
+| `PIQ_DISCOVERY_CONTEXT_TOKENS` | `8000` | `1000`–`100000`. Estimated token budget for the passages sent to the model, at most 3 per document |
 | `PIQ_CHUNK_SIZE` | `1000` | Text chunk size for indexing |
 | `PIQ_CHUNK_OVERLAP` | `200` | Overlap between consecutive chunks |
-| `PIQ_CHUNK_STRATEGY` | `fixed` | Chunking strategy |
+| `PIQ_CHUNK_STRATEGY` | `sentence` | Chunking strategy: `sentence` or `char`; read only on first start |
 | `PIQ_RERANK_ENABLED` | `false` | Enable cross-encoder re-ranking |
 | `PIQ_RERANK_METHOD` | `llm` | `llm` · `local` (bge-reranker-v2-m3) · `api` (Bedrock) · `cohere_api` (Cohere rerank format: Cohere, Jina, vLLM, Infinity) · `tei` (Hugging Face TEI) |
-| `PIQ_RERANK_TOP_K` | `20` | Candidates passed to the reranker |
+| `PIQ_RERANK_TOP_K` | `20` | Minimum number of candidates passed to the reranker |
 | `PIQ_RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | HuggingFace ID (`local`), Bedrock model ID/ARN (`api`), or the server's model name (`cohere_api`). TEI ignores it — it serves whichever model it was started with. |
 | `PIQ_RERANK_BASE_URL` | — | Base URL of the rerank server, **without** the path — `/v1/rerank` is appended for `cohere_api`, `/rerank` for `tei`. Required for both HTTP methods. |
 | `PIQ_RERANK_API_KEY` | — | Sent as a `Bearer` token. Empty reuses the LLM key only when no separate endpoint is set; self-hosted vLLM and TEI usually need none. |

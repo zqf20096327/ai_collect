@@ -4,14 +4,19 @@
 
 [![validate](https://github.com/orchnesai/orchnes-360/actions/workflows/validate.yml/badge.svg)](https://github.com/orchnesai/orchnes-360/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20compliant-6f42c1)](https://agentskills.io) ![skills](https://img.shields.io/badge/skills-26-success) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/orchnesai/orchnes-360/badge)](https://scorecard.dev/viewer/?uri=github.com/orchnesai/orchnes-360)
 
-**End-to-end skills for AI agents — from idea to a running business, in any AI tool.**
-Say what you want to achieve; your agents get the whole map, do the work, and ask you only for decisions and approvals.
+**26 reusable, MIT-licensed Agent Skills for software development, research, security and business workflows.**
+Use the skills with a compatible AI agent. They describe workflows, validation and approval boundaries; this repository is not a hosted autonomous service.
 
-Portable, token-efficient skills for AI agents. MIT licensed.
+Portable skills for multiple AI tools. Actual model capability, context usage, and cost depend on the agent, provider and task.
+
+Start with [installation](#install) or the [Rust CLI](https://github.com/orchnesai/orchnes-cli) for local validation, installation and export without a model API key. For reproducible feedback and small contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Explore all 26 skills and generate local installation commands in the free [Skill Explorer](https://huggingface.co/spaces/orchnes/ORCHNES-360-Skill-Explorer) (static; no model inference).
 
 Each skill is a folder with a `SKILL.md` following the open **Agent Skills** format
-(YAML frontmatter + Markdown instructions). Only a skill's name and description sit in the
-model's context until the skill is needed, so installing many skills costs almost nothing.
+(YAML frontmatter + Markdown instructions). Compatible agents can load names and descriptions first and defer full instructions until needed. Actual context usage depends on the agent implementation.
+
+Try [three practical examples](docs/EXAMPLES.md) with prompts, expected outputs and acceptance checks. See [evaluation evidence and limits](docs/EXAMPLES.md#evaluation-evidence-and-limits) for the dated result reports and what they do not establish.
 
 ## Skills
 

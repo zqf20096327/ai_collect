@@ -44,7 +44,7 @@ New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md
 ## Next to this prompt
 
 - **Want it ready-made?** [agent-harness](https://github.com/fainir/agent-harness) has the same operating rules as installable skills and hooks for Claude Code and Codex.
-- **Running more than one agent?** [Dashob](https://dashob.com/agent-wall?utm_source=github&utm_medium=readme&utm_campaign=system-prompt) shows every agent on every computer on one screen, from any browser or your phone. Free for your own computers.
+- **Does your agent stop before the work is done?** [flipback](https://github.com/fainir/flipback) is a free Claude Code plugin that notices and sends it back to finish.
 - **Want someone to set it up with you?** [Ask for a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request) for one repository. You get a suggested workflow and a way to check the result, and we agree on scope and price before any work.
 - **Want practice tasks?** [Small exercises with a check at the end](examples/README.md), from SQL counts to form retries.
 
@@ -2752,4 +2752,4 @@ OPEN SOURCE ARCHITECTURE REFERENCES
   - Source: https://github.com/letta-ai/letta
 
 - Microsoft AutoGen
-  - Learn from its layered architecture: low-level event-driven core
+  - Learn from its layered architecture: low-level event-driven core, higher-level chat abstractions, extension layer, local and distributed runtime

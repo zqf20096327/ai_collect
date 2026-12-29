@@ -178,6 +178,25 @@ Screenshots of failing tests are written to `var/error-screenshots/`.
 * You can reset the chat context with the `Reset` button in the bar of every demo.
 * You find the four groups in the upper navbar.
 
+### Coding Agent
+
+A coding agent for the terminal, working on the files of the directory you start it in:
+
+```shell
+symfony console app:coding-agent
+```
+
+* It reads files on its own, and asks before it writes or deletes one.
+* It also has the tools of the other demos: the blog, Wikipedia, YouTube, documents, movies and the remote MCP servers.
+* Messages you send while it works reach it with its next request to the model.
+* Long conversations continue in a branch, which starts with a summary of the older messages.
+* <kbd>PgUp</kbd> and <kbd>PgDn</kbd>, the arrow keys, or the mouse wheel in most terminals, scroll the conversation.
+* <kbd>Esc</kbd> cancels the running answer, or quits when the agent is idle.
+
+> [!WARNING]
+> The agent reads the files of the current directory and calls external services without asking. A malicious file or web
+> page can trick it into sending file contents to such a service, so don't start it in a directory with sensitive data.
+
 ### MCP
 
 Demo MCP server exposing a `current-time` tool and a **Movies** MCP App — an interactive HTML UI (`#[AsMcpApp]`)
@@ -251,8 +270,9 @@ vendor/bin/mate init
 vendor/bin/mate discover
 ```
 
-`mate init` writes the instructions your agent reads (a managed block in `AGENTS.md`, imported by
-`CLAUDE.md`) and installs the skills into `.agents/skills/`, with a mirror in `.claude/skills/`. No client-specific configuration file is involved.
+`mate init` writes the instructions your agent reads (a managed block in `AGENTS.md`, and an import of
+it in `CLAUDE.md` if you have one). `mate discover` installs the skills into `.agents/skills/`, with
+a mirror in `.claude/skills/`. No client-specific configuration file is involved.
 
 ### Running Tools
 

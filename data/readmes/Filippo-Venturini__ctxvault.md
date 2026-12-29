@@ -21,13 +21,29 @@
 
 ---
 
+### See an agent's memory as it was at any past moment
+
+When an agent gives an answer you did not expect, open its memory as it was when it answered. Like checking out an old commit, but for what an agent remembers.
+
+<div align="center">
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Filippo-Venturini/ctxvault/main/assets/memory_rewind_dark.svg" width="1200">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Filippo-Venturini/ctxvault/main/assets/memory_rewind_light.svg" width="1200">
+    <img alt="A cursor on a timeline is dragged back from today to April 10: one line of the agent's memory gets its earlier value, and one is not there yet" src="https://raw.githubusercontent.com/Filippo-Venturini/ctxvault/main/assets/memory_rewind_light.svg" width="1200">
+</picture>
+</div>
+
+An agent's memory grows and changes with every conversation. CtxVault keeps each change instead of overwriting, so the memory itself contains everything needed to rebuild its state at any past moment. That gives you a way to inspect, and correct, what your agents know or knew.
+
+---
+
 ## What is CtxVault?
 
-Most agent frameworks treat memory as an afterthought: a shared vector store where isolation depends on configuration staying correct and everything, facts and procedures alike, gets embedded into the same undifferentiated index. The agent cannot tell what it knows from how it should act.
+CtxVault is a local memory layer for AI agents: a Python library with a CLI, an HTTP API and an MCP server. Everything it stores stays on your machine, in folders on your disk.
 
-CtxVault is built around a different primitive. Memory is organized into **vaults**: self-contained, directory-backed units with explicit types, one for each kind of memory an agent has. Isolation is structural, the topology is defined explicitly (one vault per agent, a shared knowledge base, private skills for a specific role, or any combination), with access control that determines exactly which agents can reach which vault.
+Memory is organized into **vaults**: self-contained, directory-backed units with explicit types, one for each kind of memory an agent has: documents it searches, procedures it follows, and facts that change over time, which is what the cursor above rewinds. The topology is defined explicitly (one vault per agent, a shared knowledge base, private skills for a specific role, or any combination), with access control that determines exactly which agents can reach which vault.
 
-The result is a memory layer that behaves like real infrastructure: typed, composable, observable, persistent and entirely local.
+Most agent frameworks keep all of this in one shared vector store, where isolation depends on configuration staying correct and facts and procedures end up in the same index. Here the separation is structural.
 
 <div align="center">
   <img 
@@ -47,7 +63,7 @@ Classical cognitive architectures, from [ACT-R (Anderson et al., 2004)](https://
 
 | Vault | Memory | What it holds | How the agent reads it |
 |-------|--------|---------------|------------------------|
-| **Semantic** | Semantic: *what* the agent knows | Documents (PDF, DOCX, MD, TXT), chunked and embedded into a local vector index | By meaning: a query returns the closest chunks, with their source |
+| **Semantic** | Semantic: *what* the agent knows | Documents (PDF, DOCX, MD, TXT, HTML, CSV), chunked and embedded into a local vector index | By meaning: a query returns the closest chunks, with their source |
 | **Skill** | Procedural: *how* the agent acts | Procedures in markdown, each with a name and a description | By name: the agent lists the skills and reads the one it needs |
 | **Episodic** | Episodic: *when* something was true | Statements with two timelines: when they hold in the world, and when the vault learned it | By entity, validity and source, as of today or any past instant |
 
@@ -97,7 +113,7 @@ Agents lose all context when a session ends. CtxVault gives them a knowledge bas
 
 ### Observable and human-controllable
 
-When agents write to memory autonomously, visibility into what they write is not a debugging feature: it is the foundation of a trustworthy system. Whatever an agent wrote, through any interface, you can look at it three ways, and add to it yourself.
+Agents write to memory on their own. Whatever an agent wrote, through any interface, you can look at it three ways, and add to it yourself.
 
 **On disk.** Every vault is a plain directory on your machine, readable and editable with any tool. Drop a document into a semantic vault or a skill into a skill vault, index it, and the agent sees it next to what it wrote on its own.
 
@@ -160,7 +176,7 @@ Whichever door wrote it, `ctxvault ui` shows it: the viewer reads the same vault
 |--|----------|--------------------|------------------|------|----------------|
 | Runs without cloud services | ✓ | ✓ | ✓ | self-hosted | self-hosted, plus a graph database |
 | MCP server | ✓ | you build it | ✗ | ✓ | ✓ |
-| Automatic fact extraction from conversations | ✗ (the agent decides what to write) | you build it | ✗ | ✓ | ✓ |
+| Automatic fact extraction from conversations | opt-in, with a local model | you build it | ✗ | ✓ | ✓ |
 | Distinct memory types (semantic, procedural, episodic) | ✓ | you build it | ✗ | ✗ | ✗ |
 | Bi-temporal facts (valid time and transaction time) | ✓ | you build it | ✗ | partial | ✓ |
 | Graph-structured memory (entities and relations) | ✗ (planned) | you build it | ✗ | ✓ | ✓ |
@@ -168,13 +184,13 @@ Whichever door wrote it, `ctxvault ui` shows it: the viewer reads the same vault
 | Storage as plain files on disk | ✓ | ✓ | ✗ | ✗ | ✗ (graph database) |
 | Inspection UI | local | ✗ | ✗ | hosted | ✗ |
 
-The ✗ in the CtxVault column are real: there is no graph layer and it does not extract facts for you. The ✓ are what it was built for: memory types, time, access control, and storage you can open as a folder.
+The ✗ in the CtxVault column is real: there is no graph layer. Fact extraction is an optional layer you turn on, not something the core does on its own. The ✓ are what it was built for: memory types, time, access control, and storage you can open as a folder.
 
 ---
 
 ## Examples
 
-Seven scenarios, each with full code and setup instructions.
+Eight scenarios, each with full code and setup instructions.
 
 <!-- --8<-- [start:examples] -->
 | # | Example | What it shows |
@@ -186,6 +202,7 @@ Seven scenarios, each with full code and setup instructions.
 | 05 | [**Procedural Memory**](https://github.com/Filippo-Venturini/ctxvault/tree/main/examples/05-procedural-memory-agent/) | One agent, two vault types, semantic and skill, integrated via MCP. Retrieves knowledge for *what* to say and skills for *how* to say it. |
 | 06 | [**Episodic Memory**](https://github.com/Filippo-Venturini/ctxvault/tree/main/examples/06-episodic-memory/) | One account followed across six months. Facts are superseded instead of overwritten, so the briefing uses only what holds today while April is still reconstructable. |
 | 07 | [**Full Memory Topology**](https://github.com/Filippo-Venturini/ctxvault/tree/main/examples/07-full-memory-topology/) | Everything in one place: three agents, six vaults, all three memory types, access rules, a year of facts replayed with their dates. The capstone example, a small bakery, and the dataset behind the [live demo](https://filippo-venturini.github.io/ctxvault/demo.html). |
+| 08 | [**Consolidation**](https://github.com/Filippo-Venturini/ctxvault/tree/main/examples/08-consolidation/) | Conversations turned into episodes by a local model on Ollama, with no extractor written by hand. Replayed with their dates, plus a dry run that writes nothing. |
 <!-- --8<-- [end:examples] -->
 
 ---
@@ -271,17 +288,21 @@ The full reference lives on the [documentation site](https://filippo-venturini.g
 
 ## Roadmap
 
-- [x] CLI MVP
-- [x] FastAPI server
-- [x] Multi-vault support
+- [x] CLI, HTTP API and MCP server
+- [x] Multi-vault support, local and global, with access control
 - [x] Agent write API
-- [x] MCP server support
-- [x] Access control
 - [x] Typed memory (semantic + procedural vaults)
 - [x] Episodic memory (bi-temporal statements, supersession, time travel)
+- [x] Memory viewer (`ctxvault ui`)
+- [x] Consolidation layer (conversations to facts, with a local model)
+- [x] Index sync before query (opt-in, no watcher)
+- [x] Context pruning
+- [x] Benchmarks: retrieval (BEIR, CoIR) and a LongMemEval harness
+- [ ] Hybrid retrieval, keyword + vector ([#55](https://github.com/Filippo-Venturini/ctxvault/issues/55))
+- [ ] Consolidation quality: an evaluation set and a minimum bar for models
+- [ ] Published LongMemEval results ([#86](https://github.com/Filippo-Venturini/ctxvault/issues/86), [#87](https://github.com/Filippo-Venturini/ctxvault/issues/87)) and a comparison with alternatives ([#16](https://github.com/Filippo-Venturini/ctxvault/issues/16))
+- [ ] Skills learned from experience ([#69](https://github.com/Filippo-Venturini/ctxvault/issues/69), RFC)
 - [ ] Graph-backed semantic memory
-- [ ] File watcher / auto-sync
-- [ ] Context pruning
 
 ---
 

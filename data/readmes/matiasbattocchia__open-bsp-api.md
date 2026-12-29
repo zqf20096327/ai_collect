@@ -26,7 +26,8 @@
 | **Comments to DM**<br>Auto-DM every commenter       |           —           |     ✅      |      —      |
 | **Ads**<br>Run paid campaigns                       | ✅ Marketing messages | Coming soon | Coming soon |
 
-On the hosted version, posting and metrics are under app review.
+On the hosted version, Instagram posting and metrics wait for Meta's approval,
+and TikTok messages for TikTok's.
 
 > [!NOTE]
 > OpenBSP is designed for both individual businesses and service providers. You
@@ -61,6 +62,7 @@ On the hosted version, posting and metrics are under app review.
 - [App review](#app-review)
 - [TikTok integration](#tiktok-integration)
 - [WhatsApp Web integration (unofficial API)](#whatsapp-web-integration-unofficial-api)
+- [Telegram integration](#telegram-integration)
 - [Slack integration](#slack-integration)
 
 #### Development
@@ -216,9 +218,9 @@ The official n8n community node package for OpenBSP.
 
 ## Claude Code plugin
 
-With the OpenBSP plugin, Claude Code reads and answers your WhatsApp, Instagram,
-TikTok and Slack messages — asking you before each answer goes out, or answering
-on its own — and reaches the whole API through its `query` tool.
+With the OpenBSP plugin, Claude Code reads and answers your WhatsApp, Instagram
+and Slack messages — asking you before each answer goes out, or answering on its
+own — and reaches the whole API through its `query` tool.
 
 ```bash
 claude plugin install openbsp --marketplace matiasbattocchia/open-bsp-api
@@ -275,6 +277,13 @@ tools:
 - HTTP client
 - Calculator
 
+Once your organization has answered a contact, the agent stays quiet until they
+write again. An answer is anything that goes out from the organization, from the
+API or a companion device: a message, a file, a reaction, a campaign, an
+automatic greeting. Only what `agent-client` itself writes is the agent's:
+everything that comes in through the API counts as a person's, what the agent's
+own tools send there included.
+
 > [!IMPORTANT]
 > This project prioritizes a decoupled architecture between communication and
 > agent logic. Advanced agents built with frameworks like the OpenAI SDK or
@@ -294,8 +303,8 @@ Interpret and extract information from media and document files, including:
 
 The `mcp` Edge Function exposes an [MCP](https://modelcontextprotocol.io) server
 over Streamable HTTP: Claude, ChatGPT, Cursor or any other MCP client reads and
-answers your WhatsApp, Instagram, TikTok and Slack messages, and reaches the
-whole OpenBSP API. It reads messages the way the
+answers your WhatsApp, Instagram and Slack messages, and reaches the whole
+OpenBSP API. It reads messages the way the
 [Claude Code plugin](#claude-code-plugin) does; the plugin adds what a local
 server can, such as setup questions in Claude Code's own menus and a permission
 mode.
@@ -363,6 +372,11 @@ where people wrote as one line — how many messages, who wrote — that Claude
 opens when you want it. With OAuth it picks up where your last check left off,
 and the organization you chose stays chosen across chats: both are kept on your
 membership. An API key keeps no place: pass `since`, which each result gives.
+
+`status` starts with what needs the user, as the app's chat list does: an
+invitation waiting, an account its service broke, a plan's limit near or
+reached, each with what to do. With OAuth the inbox tells them too: a limit
+once, the rest once a day while they last.
 
 Each tool says whether it only reads (MCP annotations), so a client can let
 reads through and ask before each reply or change. Times are in UTC.
@@ -859,6 +873,7 @@ yet.
 - **INSTAGRAM_APP_ID**
 - **INSTAGRAM_APP_SECRET**
 - **INSTAGRAM_VERIFY_TOKEN**
+- **INSTAGRAM_TEST_SCOPES** — Optional. See [Test accounts](#test-accounts).
 
 <details>
 <summary>
@@ -918,7 +933,31 @@ Configure the Instagram app
      - `instagram_business_manage_messages`
      - `instagram_business_manage_comments`
      - `instagram_business_content_publish`
+     - `instagram_business_manage_insights`
 3. App review > Requests > Click **Next**
+
+### Test accounts
+
+Meta grants a permission it hasn't approved for your app only to accounts with a
+role on the app. If you connect other people's accounts, tell OpenBSP which
+permissions those are, and it asks only test accounts for them:
+
+- **Instagram**: list them, comma separated, in the **INSTAGRAM_TEST_SCOPES**
+  secret. For example,
+  `instagram_business_content_publish,instagram_business_manage_insights`. Left
+  empty, every account is asked for all of them.
+- **WhatsApp**: Meta sets the permissions in a Facebook Login for Business
+  configuration, not in the login. Create a second configuration with the ones
+  you are testing, and set its ID in the UI's **VITE_FB_LOGIN_TEST_CONFIG_ID**.
+
+Then connect the test account with **Advanced options** > **Test account** on:
+to try the permission, to make the API call the review asks for, or to record
+the screencast.
+
+Once Meta approves a permission, take it off the list. The accounts already
+connected are told there are new permissions, and connecting them again grants
+them. When a new version of OpenBSP asks for a new permission, list it before
+updating.
 
 ### Allowed usage
 
@@ -1001,15 +1040,48 @@ https://github.com/user-attachments/assets/b7232324-8769-4914-87c2-8b8db804147a
 
 </details>
 
+<details>
+<summary>
+instagram_business_content_publish
+</summary>
+
+#### Description
+
+We request this permission to publish posts, reels and stories on a business's
+Instagram account from its inbox, now or scheduled.
+
+#### Screen recording
+
+https://github.com/user-attachments/assets/8c07c344-5039-4b8d-80a2-ca9eb81163d7
+
+</details>
+
+<details>
+<summary>
+instagram_business_manage_insights
+</summary>
+
+#### Description
+
+We request this permission to show a business how its Instagram account and its
+posts do: followers, views, reach and interactions, day by day and post by post,
+and who follows it.
+
+#### Screen recording
+
+https://github.com/user-attachments/assets/f57c6280-2fb9-4e6a-ba56-68b1e8c0f456
+
+</details>
+
 ## TikTok integration
 
 OpenBSP connects TikTok Business Accounts through TikTok's Business Messaging
 API, part of TikTok API for Business: customers' direct messages arrive in the
 inbox, and the team or an AI agent answers them. Comments on the account's posts
 arrive too, each in its post's publication and in the commenter's chat, and the
-team answers them in public, under the comment, or comments on the post; AI
-agents leave comments alone. The account also publishes videos and photos, now
-or scheduled.
+team likes them and answers them in public, under the comment, or comments on
+the post; AI agents leave comments alone. The account also publishes videos and
+photos, now or scheduled.
 
 > [!IMPORTANT]
 > TikTok reviews the Business Messaging API separately from the app itself. Only
@@ -1021,6 +1093,8 @@ or scheduled.
 
 - **TIKTOK_APP_ID**
 - **TIKTOK_APP_SECRET**
+- **TIKTOK_TEST_SCOPES** — Optional. The scopes your app wasn't granted (step
+  5).
 
 <details>
 <summary>
@@ -1044,8 +1118,10 @@ its own.
 4. Apply for the **Business Messaging API** product and, once approved, enable
    the **TikTok Accounts** scope, Business Comment included (comments come
    through it)
-5. Copy the scopes in the portal's **TikTok account holder authorization URL**
-   into `SCOPES` in `supabase/functions/_shared/tiktok.ts`
+5. Compare the scopes in the portal's **TikTok account holder authorization
+   URL** with `SCOPES` in `supabase/functions/_shared/tiktok.ts`, and list the
+   ones the URL lacks, comma separated, in **TIKTOK_TEST_SCOPES**: only the
+   accounts connected as test accounts are asked for them
 
 ### Through TikTok's API: the domain posts come from
 
@@ -1119,14 +1195,22 @@ Web multidevice protocol** via a companion bridge service:
        build: https://github.com/matiasbattocchia/open-bsp-whatsmeow.git
        environment:
          DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
-         OPENBSP_URL: http://kong:8000/functions/v1
          BRIDGE_TOKEN: <generate a long random secret>
        ports: ["8081:8081"]
    ```
 
    `DATABASE_URL` can point at the same Postgres as OpenBSP (the bridge keeps to
    its own `whatsmeow` schema) or a separate one. On hosted Supabase use the
-   Supavisor pooler (port 6543).
+   session pooler (port 5432): the bridge does not start behind the transaction
+   one (port 6543).
+
+   The bridge posts what it receives to OpenBSP's `SUPABASE_URL`, so it has to
+   reach that address.
+
+   The bridge has to be v0.6.0 or later. Upgrade it first and OpenBSP after; to
+   go back, OpenBSP first. If it has an `OPENBSP_URL`, keep it: a number paired
+   before is delivered there until it is paired again, or a `PATCH` of its
+   session moves it.
 
 2. Tell the edge functions where the bridge is (`supabase/functions/.env`
    locally, or `supabase secrets set` on hosted):
@@ -1138,13 +1222,118 @@ Web multidevice protocol** via a companion bridge service:
 
 3. Pair a number: `POST /whatsapp-web-management/sessions` with
    `{organization_id}` returns a QR code string (add `phone_number` to get a
-   pairing code instead); poll
+   pairing code instead, and `history_days`, 0 to 180, to bring other than the
+   last 30 days of messages); poll
    `GET /whatsapp-web-management/sessions/pending/:session_id` while the user
    scans/types it. Once paired, the number appears as a `whatsapp-web` address
    and conversations flow like any other service.
 
 One bridge instance serves many organizations/numbers, but runs as a single
 replica by design (a WhatsApp session is one WebSocket).
+
+## Telegram integration
+
+OpenBSP connects Telegram **user accounts**, not bots, through a companion
+bridge service:
+[open-bsp-gotd](https://github.com/matiasbattocchia/open-bsp-gotd), the twin of
+the WhatsApp Web one. The account's direct chats and groups arrive in the inbox,
+and answers go out as the account.
+
+> [!WARNING]
+> The bridge signs in as the person, as Telegram's own apps do, under an
+> application of yours. Telegram's terms for third-party clients apply, and an
+> account that writes to many strangers gets restricted, or banned for good.
+
+### Self-hosting the bridge
+
+1. Register an application at [my.telegram.org](https://my.telegram.org), under
+   **API development tools**. Its `api_id` and `api_hash` are for the bridge
+   alone: OpenBSP doesn't take them.
+
+2. Run the bridge next to your OpenBSP stack:
+
+   ```yaml
+   # docker-compose excerpt
+   services:
+     gotd-bridge:
+       image: ghcr.io/matiasbattocchia/open-bsp-gotd:v0.3.0
+       environment:
+         PORT: 8082
+         DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
+         BRIDGE_TOKEN: <generate a long random secret>
+         TELEGRAM_APP_ID: <the api_id>
+         TELEGRAM_APP_HASH: <the api_hash>
+       ports: ["8082:8082"]
+       restart: unless-stopped
+       stop_grace_period: 30s
+   ```
+
+   `PORT` is what makes it listen outside its container.
+
+   `DATABASE_URL` can point at the same Postgres as OpenBSP (the bridge keeps to
+   its own `gotd` schema) or a separate one. On hosted Supabase use the session
+   pooler (port 5432): the bridge does not start behind the transaction one
+   (port 6543).
+
+   The bridge posts what it receives to OpenBSP's `SUPABASE_URL`, so it has to
+   reach that address.
+
+   The bridge has to be v0.3.0 or later. With an earlier one, a member who pairs
+   a number while a colleague is pairing it gets the colleague's account; those
+   before v0.2.1 also deliver the login codes Telegram sends the account, and
+   whoever reads its messages could sign in as it.
+
+   A session's keys are the account itself. To keep them encrypted in the
+   database, set `SEALER`, as
+   [its README](https://github.com/matiasbattocchia/open-bsp-gotd#sealing) says.
+
+3. Tell the edge functions where the bridge is (`supabase/functions/.env`
+   locally, or `supabase secrets set` on hosted):
+
+   ```bash
+   TELEGRAM_URL=http://gotd-bridge:8082
+   TELEGRAM_TOKEN=<the BRIDGE_TOKEN>
+   ```
+
+One bridge instance serves many organizations/accounts, but runs as a single
+replica: Telegram ends a session that two processes use at once.
+
+### Connecting an account
+
+In the web app, add a Telegram account under Integrations, by QR code (in
+Telegram, Settings → Devices → Link Desktop Device) or by phone number, with the
+code Telegram sends. An account with two-step verification is asked for its
+password too, which is used that once and not kept.
+
+Through the API, signed in as a member (an API key can't):
+
+1. `POST /telegram-management/sessions` with `{organization_id}` returns a
+   `session_id` and a QR code string; add `phone_number` to have Telegram send a
+   code instead, and `history_days` for another stretch of the past than 30 days
+   (0 for none).
+2. Poll
+   `GET /telegram-management/sessions/pending/:session_id?organization_id=…`
+   until its `status` is `paired`. The QR code changes, so show the latest.
+3. `POST` to that same path what the `status` asks for: `{code}` on
+   `needs_code`, or `{resend: true}` for another one; `{password}` on
+   `needs_password`.
+
+Once paired, the account appears as a `telegram` address and conversations flow
+like any other service. What is particular to it:
+
+- **Addresses are Telegram's ids,** not phone numbers, for the account and its
+  contacts. The account's number is in `extra.phone_number`; a contact's too,
+  when Telegram shows it. A group's or a channel's starts with `-`.
+- **To write to somebody first,** use their number, `+5491155551234`, or their
+  `@handle`. What they answer lands in the same conversation, unless the account
+  had one with them already, which goes on there.
+- **Of the channels, only those the account runs arrive,** not the ones it
+  follows.
+- **The past is as much as you ask for when connecting:** from none to 180 days,
+  30 unless you say otherwise. It arrives the latest conversation first, and
+  counts as read. Its files are named, and not brought.
+- **The chats where Telegram hands out login codes never arrive.**
+- **A text takes up to 4096 characters,** a file's caption 1024.
 
 ## Slack integration
 

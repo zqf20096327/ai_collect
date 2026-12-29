@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/jacobcowanr/InfinityKeys/releases/latest"><img src="https://img.shields.io/github/v/release/jacobcowanr/InfinityKeys?style=flat-square&label=release&labelColor=17163a&color=4f5be6" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6d3be0?style=flat-square&labelColor=17163a" alt="MIT license"></a>
-  <a href="https://discord.gg/B5VYZBbZa"><img src="https://img.shields.io/badge/Discord-join-5865f2?style=flat-square&labelColor=17163a&logo=discord&logoColor=white" alt="Join the Discord"></a>
+  <a href="https://discord.gg/4MSMJr9qT3"><img src="https://img.shields.io/badge/Discord-join-5865f2?style=flat-square&labelColor=17163a&logo=discord&logoColor=white" alt="Join the Discord"></a>
 </p>
 
 <p align="center">
@@ -20,18 +20,18 @@ InfinityKeys keeps your AI provider keys in an encrypted vault and gives your to
 <a name="screenshots"></a>
 
 <p align="center">
-  <img src="docs/assets/readme/vault.webp" alt="The InfinityKeys vault, showing key health and one key that needs attention. The keys shown are fake." width="100%">
+  <img src="docs/assets/readme/vault.webp" alt="The InfinityKeys vault: a list of saved keys with their health, and the details of one key beside it. The keys shown are fake." width="100%">
 </p>
 
 ## Download
 
 <p align="center">
-  <a href="https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5-arm64.dmg"><img src="docs/assets/readme/download-macos.webp" alt="Download for macOS: Apple silicon DMG" width="32%"></a>
-  <a href="https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys.Setup.3.13.5.exe"><img src="docs/assets/readme/download-windows.webp" alt="Download for Windows: x64 and Arm64 installer" width="32%"></a>
-  <a href="https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5.AppImage"><img src="docs/assets/readme/download-linux.webp" alt="Download for Linux: x64 AppImage" width="32%"></a>
+  <a href="https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0-arm64.dmg"><img src="docs/assets/readme/download-macos.webp" alt="Download for macOS: Apple silicon DMG" width="32%"></a>
+  <a href="https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys.Setup.3.14.0.exe"><img src="docs/assets/readme/download-windows.webp" alt="Download for Windows: x64 and Arm64 installer" width="32%"></a>
+  <a href="https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0.AppImage"><img src="docs/assets/readme/download-linux.webp" alt="Download for Linux: x64 AppImage" width="32%"></a>
 </p>
 
-These builds are version 3.13.5 and are unsigned. Compare your file with the [SHA-256 checksums](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/SHA256SUMS.txt), then follow the [first-launch notes](https://infinitykeys.app/download).
+These builds are version 3.14.0 and are unsigned. Compare your file with the [SHA-256 checksums](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/SHA256SUMS.txt), then follow the [first-launch notes](https://infinitykeys.app/download).
 
 <details>
 <summary><b>All downloads</b>: Microsoft Store, ZIP, DEB, Arm64 and Arch</summary>
@@ -39,9 +39,9 @@ These builds are version 3.13.5 and are unsigned. Compare your file with the [SH
 
 | Platform | Apple silicon / Arm64 | x64 |
 |---|---|---|
-| **macOS** | [DMG](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5-arm64.dmg) · [ZIP](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5-arm64-mac.zip) | Not available |
-| **Windows** | [Installer](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys.Setup.3.13.5.exe) · [Portable ZIP](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5-arm64-win.zip) | [Microsoft Store](https://apps.microsoft.com/detail/9N3FQNF6026R) · [Installer](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys.Setup.3.13.5.exe) · [Portable ZIP](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5-win.zip) |
-| **Linux** | [AppImage](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5-arm64.AppImage) · [DEB](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/infinitykeys_3.13.5_arm64.deb) | [AppImage](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/InfinityKeys-3.13.5.AppImage) · [DEB](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.13.5/infinitykeys_3.13.5_amd64.deb) |
+| **macOS** | [DMG](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0-arm64.dmg) · [ZIP](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0-arm64-mac.zip) | Not available |
+| **Windows** | [Installer](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys.Setup.3.14.0.exe) · [Portable ZIP](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0-arm64-win.zip) | [Microsoft Store](https://apps.microsoft.com/detail/9N3FQNF6026R) · [Installer](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys.Setup.3.14.0.exe) · [Portable ZIP](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0-win.zip) |
+| **Linux** | [AppImage](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0-arm64.AppImage) · [DEB](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/infinitykeys_3.14.0_arm64.deb) | [AppImage](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/InfinityKeys-3.14.0.AppImage) · [DEB](https://github.com/jacobcowanr/InfinityKeys/releases/download/v3.14.0/infinitykeys_3.14.0_amd64.deb) |
 
 The Windows installer covers both x64 and Arm64. Microsoft Store updates go through a separate certification process, so they can arrive later.
 
@@ -85,7 +85,7 @@ Your provider may charge for requests. To avoid that, use a local Ollama model.
 ## See it working
 
 <p align="center">
-  <a href="https://youtu.be/qgYy3T_0Lcw"><img src="docs/assets/readme/tour.webp" alt="Watch the full InfinityKeys 3.13.5 tour on YouTube" width="100%"></a>
+  <a href="https://youtu.be/XWmflGV7_p8"><img src="docs/assets/readme/tour.webp" alt="Watch the full InfinityKeys 3.14.0 tour on YouTube" width="100%"></a>
 </p>
 
 **Failover demo (1:12):** a revoked key fails, the next provider answers, and OpenCode keeps working.
@@ -104,6 +104,6 @@ https://github.com/user-attachments/assets/8c8f3964-a2ce-4b0d-bd94-8e690dba1e51
 | [Vault and security](docs/vault-and-security.md) | Encryption, key limits, backups and the threat model |
 | [Platforms and source builds](docs/platforms-and-builds.md) | Platform differences and building from source |
 
-Found a security problem? Follow the [security policy](SECURITY.md). To help out, read the [contributing guide](CONTRIBUTING.md) or ask on [Discord](https://discord.gg/B5VYZBbZa).
+Found a security problem? Follow the [security policy](SECURITY.md). To help out, read the [contributing guide](CONTRIBUTING.md) or ask on [Discord](https://discord.gg/4MSMJr9qT3).
 
 InfinityKeys is released under the [MIT License](LICENSE).

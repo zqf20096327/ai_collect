@@ -26,9 +26,12 @@ data, nothing to install.
   rises flagged.
 - **Goals and what's coming.** Savings goals and an emergency fund (N months of your own
   spending), each with the pace you're saving at and when you'll get there; a calendar of
-  the next 30 days of bills, repeating charges, loan installments and expected dividends.
+  the next 30 days of bills, repeating charges, loan installments, your salary and
+  expected dividends.
 - **Loans and projects.** Car or house financing (Price or SAC) with what's still owed taken
-  off your net worth, and `#tags` in notes to see what a trip or a renovation cost.
+  off your net worth, extra payments that show the interest they spare before you make
+  them, and `#tags` in notes to see what a trip or a renovation cost, with a monthly limit
+  per tag if you want one.
 - **Investments, with returns that mean something.** Import your B3 statements: positions
   at weighted average cost, valued at the exchange's close, and a time-weighted return
   next to the CDI and the Ibovespa, so contributions don't count as profit. Tesouro Direto
@@ -45,8 +48,9 @@ data, nothing to install.
   study, not advice.
 - **Income tax (IR).** Assets on 31 December at cost, exempt and taxable income, and the
   monthly tax on sales: day trades, the R$ 20,000 stock exemption, losses carried forward
-  and the DARF to pay, with its due date. Each asset's return fields (group, code, CNPJ, a
-  description to paste) with copy buttons and a CSV export.
+  and the DARF to pay, with its due date on the calendar and a reminder five days before.
+  Each asset's return fields (group, code, CNPJ, a description to paste) with copy buttons
+  and a CSV export.
 - **Alerts.** Optional notifications for a card bill due in 3 days, a budget at 80% or used
   up, a subscription that got pricier, or a charge far above what its category usually
   costs. Worked out on your device.
@@ -171,10 +175,15 @@ cost (the Brazilian rule), values it at the exchange's latest close and shows:
   writer keeps the premium, the holder loses it).
 - **Tax withheld by the broker** (0.005% of a day's sales, 1% of day-trade gains) is
   estimated from the sales and taken off the DARF.
+- **Brokerage notes** (PDF, in the SINACOR layout most brokers use), imported with the
+  same button as the statements: the day's fees go into the cost of what was bought and
+  come off what a sale brought, and the tax the note says was withheld replaces the
+  estimate. A note whose numbers don't add up to its net amount is refused, not guessed.
+  The year's notes are listed there, and each can be removed.
 
-It is a base to check: the withholding is an estimate (the brokerage notes have the real
-amounts), an exercised option is flagged for you to adjust, and futures, forwards and gold
-are left out.
+It is a base to check: without the notes the withholding is an estimate and fees are left
+out, an exercised option is flagged for you to adjust, and futures, forwards and gold are
+left out. Notes are new: compare the first ones you import with the PDF.
 
 ![Returns next to the CDI and the Ibovespa](docs/screenshots/returns.png)
 

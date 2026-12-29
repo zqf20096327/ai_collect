@@ -6,11 +6,11 @@
 
 **Code Mode** (a.k.a. **programmatic tool calling**) fixes the **MCP context window problem**: instead of your agent calling tools one by one — every raw JSON payload landing in context, paid for again on every turn, "too many tools" filling the prompt — the agent writes **one script** that chains, loops, and filters. Only the answer comes back. Built for the [pi](https://github.com/earendil-works/pi-coding-agent) coding agent; the pattern generalizes to any tool-calling agent.
 
-**Live ledgers, 2026-12-26:** 3794 script runs · 19,023 nested tool calls · **76.9% of 28.9M chars of tool payload kept out of context** · 94.2% of billed tokens served from prompt cache. Measured, append-only — see below.
+**Live ledgers, 2026-12-29:** 4013 script runs · 20,215 nested tool calls · **76.1% of 30.2M chars of tool payload kept out of context** · 95.3% of billed tokens served from prompt cache. Measured, append-only — see below.
 
 [![install](https://img.shields.io/badge/install-2%20minutes-blue)](#how-to-use) [![measured](https://img.shields.io/badge/measured-in%20production-3fb950)](#what-you-gain) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![node](https://img.shields.io/badge/node-%E2%89%A522-green)](https://nodejs.org)
 
-<img src="assets/context.svg?v=20261129-2" alt="Code Mode vs MCP tool calling, measured in daily use: 28.9M chars of tool payload vs 6679k returned — 76.9% kept out of context window across 19,023 nested calls; 427 tool schemas down to 0" width="880"/>
+<img src="assets/context.svg?v=20261129-2" alt="Code Mode vs MCP tool calling, measured in daily use: 30.2M chars of tool payload vs 7216k returned — 76.1% kept out of context window across 20,215 nested calls; 427 tool schemas down to 0" width="880"/>
 
 </div>
 
@@ -32,7 +32,7 @@ Code Mode (programmatic tool calling) replaces the dance with one script: the mo
 | Without | With |
 |---|---|
 | Every MCP tool schema in the prompt | **0 schemas** — discovered on demand (`searchTools()`/`describeTool()`) |
-| Every raw tool result in context | **76.9% of payload kept out in daily use** (85–91% bench band), measured per run by the savings ledger |
+| Every raw tool result in context | **76.1% of payload kept out in daily use** (85–91% bench band), measured per run by the savings ledger |
 | Re-authoring the same script every session | **One tool call with params** for recurring work (`run_saved_script`) |
 | Credential files one `read` away from the agent | **Hard-blocked** (`secret-guard`) |
 | "Is it actually saving money?" | Per-script savings ledger + cost trajectory + daily trend — **you see the number** |
@@ -49,17 +49,19 @@ Code Mode (programmatic tool calling) replaces the dance with one script: the mo
 
 Unsteered (no strategy hint), the model chose code mode itself in 18/18 runs. Reproduce: `bench/bench-run.sh 3`.
 
-**Measured in daily use, not just in the bench** (live append-only ledgers from one production workspace, updated 2026-12-26): **3794 script runs** chaining **19,023 nested tool calls** — **28.9M characters of raw tool payload went into scripts, 6679k characters reached the model: 76.9% kept out of context** (median run 0%, p75 54%). The cost ledger for the trailing 7 days: **6,500 requests across 30 sessions**, **94.2% of billed tokens served from prompt cache**, **94% of requests on the cheapest capable tier** — and the discipline guards recording 475 interventions when agents drifted. The kit ships both ledgers; `node bin/read-ledger.js` prints yours.
+**Measured in daily use, not just in the bench** (live append-only ledgers from one production workspace, updated 2026-12-29): **4013 script runs** chaining **20,215 nested tool calls** — **30.2M characters of raw tool payload went into scripts, 7216k characters reached the model: 76.1% kept out of context** (median run 0%, p75 55%). The cost ledger for the trailing 7 days: **6,000 requests across 200 sessions**, **95.3% of billed tokens served from prompt cache**, **93% of requests on the cheapest capable tier** — and the discipline guards recording 279 interventions when agents drifted. The kit ships both ledgers; `node bin/read-ledger.js` prints yours.
 
-**Reference point from a real workspace** (11 repos, production servers, 18 MCP servers): **3794 agent-written script runs to date**, median output 812 characters, ~50% end-to-end cost reduction on agent-heavy sessions. Your numbers will differ — the kit *measures* yours.
+**Reference point from a real workspace** (11 repos, production servers, 18 MCP servers): **4013 agent-written script runs to date**, median output 850 characters, ~50% end-to-end cost reduction on agent-heavy sessions. Your numbers will differ — the kit *measures* yours.
 
 ## 30-second start
 
 ```bash
 git clone https://github.com/Mnstanchev/pi-codemode-kit.git
-cd pi-codemode-kit && ./install.sh      # copies 6 extensions + 2 skills + doctor + sync-back, prints config snippets
+cd pi-codemode-kit && ./install.sh      # copies 11 extensions + 2 skills + doctor + contract-check, prints config snippets
 ~/.pi/agent/bin/code-mode-doctor        # green = ready
 ```
+
+Contributing: `npm install` once (dev-only types), then `bin/verify.sh` runs the gate (typecheck + unit tests + doctor).
 
 Then ask your agent: *"Use codemode to list every connected MCP server and ping the safe ones in parallel."*
 One script. Every server. One summary. That's the whole idea.
@@ -77,7 +79,7 @@ model → writes ONE script (JavaScript) → sandbox
   └─ return value only → model context
 ```
 
-**The four pieces**
+**The core pieces**
 
 | Piece | What it does |
 |---|---|
@@ -87,14 +89,18 @@ model → writes ONE script (JavaScript) → sandbox
 | `secret-guard` | User-level credential stores hard-blocked; repo `.env`/`.pem`/`.key` ask first |
 | `discovery-gate` + `openrouter-workspace-cost` | Session-start hard gate + discovery-ladder / sleep-poll / marathon / prime-tier cost guards — the discipline that makes the savings stick |
 | `decision-store` + `saved-runner` | Hash-chained permission state survives compaction; vetted scripts run as first-class tools |
+| `ledger-writer` | Single append-only owner for `savings.jsonl` (0600, never throws) — every guard audits through it |
+| `provenance-guard` | Blocks forged-instruction laundering: compaction summaries are traced to real user turns; untraceable imperatives stripped |
+| `grounding-guard` | Anti-hallucination: graph-first gate before reading code + citation check that every cited path exists on disk |
+| `orca-dashboard-status` | One status-strip line: workspace · worktrees · today's cost · what the discipline saved |
 
-Plus: **10 tested recipes** (evidence chains, SQL filter→counts, GitHub triage, SSH probes, fleet sweeps, classifier triage) and a **saved-script library with 11 shipped starter scripts** (session-start gate, ladder-safe multi-file read, weekly cost-ledger audit, ruling sweep, graph delta refresh) — working instances, fix-in-place, inherited by every future session.
+Plus: **10 tested recipes** (evidence chains, SQL filter→counts, GitHub triage, SSH probes, fleet sweeps, classifier triage) and a **saved-script library of 41 shipped scripts** (session-start gate, ladder-safe multi-file read, weekly cost-ledger audit, ruling sweep, graph delta refresh, verify-twice, session audit, …) — working instances, fix-in-place, inherited by every future session.
 
 ## The honest math
 
 You've seen "99% cost reduction" posts. Those are modeled *per-step* numbers — one of the teams behind them [publicly rewrote their post to say so](https://www.agent-swarm.dev/blog/code-mode-token-savings). Here's the honest shape:
 
-- **Per bulk step:** 76.9% of tool payload never enters context — live today (85–91% bench band), measured per-run
+- **Per bulk step:** 76.1% of tool payload never enters context — live today (85–91% bench band), measured per-run
 - **End-to-end:** ~50% cost reduction on agent-heavy sessions — because not every task is bulk
 - Both are good. Confusing them is how you get disappointed
 
@@ -127,7 +133,7 @@ For the full threat model — loop guard (200-call budget), secret scrubber on t
 <details open>
 <summary><b>Step by step</b></summary>
 
-1. **Install** — `./install.sh` (copies 6 extensions, 2 skills, the doctor and `bin/sync-back.sh` into `~/.pi/agent/`; never edits your config, prints the snippets)
+1. **Install** — `./install.sh` (copies 11 extensions + `extensions/lib/`, 2 skills, the doctor and `bin/contract-check.js` into `~/.pi/agent/`; never edits your config, prints the snippets)
 2. **Enable** — in `~/.pi/agent/settings.json`:
    ```json
    { "defaultTools": ["+codemode"], "codemode": { "inlineBudget": 1500 } }
@@ -135,7 +141,7 @@ For the full threat model — loop guard (200-call budget), secret scrubber on t
 3. **Point MCP servers at codemode exposure** — `templates/mcp.example.json` shows the shape; give every server a one-line `description`
 4. **Add the rubric** — paste `templates/AGENTS-rubric.md` into your `AGENTS.md` (highest-leverage paste)
 5. **Work normally** — bulk tasks become one script; recurring tasks become one `run_saved_script` call
-6. **Measure** — `~/.pi/agent/bin/spend-report.sh` (actual spend vs counterfactuals: same tokens on other OpenRouter models at live prices, and no-cache discipline; per-model), `~/.pi/agent/bin/code-mode-doctor` (config, cost trajectory, cache economics, per-script ledger, waste audit: `code-mode-doctor --waste-audit <session.jsonl>`), plus `bin/waste-audit`, `bin/prompt-diet` (fixed-prefix cost + dead weight), `bin/flight-extract` + `bin/counterfactual` (replayable fixtures + "what would direct have cost" simulation), `bin/price-index` (the [MCP Token Price Index](docs/mcp-token-price-index.md) of your own servers)
+6. **Measure** — `~/.pi/agent/bin/spend-report.sh` (actual spend vs counterfactuals: same tokens on other OpenRouter models at live prices, and no-cache discipline; per-model), `~/.pi/agent/bin/code-mode-doctor` (config, cost trajectory, cache economics, per-script ledger, waste audit: `code-mode-doctor --waste-audit <session.jsonl>`, prompt drift guard: fixed-prefix budget + skill-description cap + stale-path check), plus `bin/waste-audit`, `bin/prompt-diet` (fixed-prefix cost + dead weight), `bin/flight-extract` + `bin/counterfactual` (replayable fixtures + "what would direct have cost" simulation), `bin/price-index` (the [MCP Token Price Index](docs/mcp-token-price-index.md) of your own servers)
 7. **Benchmark honestly** — `bench/bench-run.sh 3` runs 6 trap-laden tasks with and without code mode and grades correctness, tokens, billed cost, cache traffic, and round trips
 
 </details>
@@ -173,9 +179,11 @@ and refuses to claim savings it did not measure.
 - [x] Injection canaries + permission manifests (`@requires` headers) — see SECURITY.md
 - [x] Compaction-proof permission state (hash-chained decision store)
 - [x] Cross-agent export (Claude/Codex drop-ins + ledger reader, `templates/`)
+- [x] Tool-hints system (E1: `hints/<server>.md` surfaced on the first `describeNamespace`, agent-proposed edits on error) + typed cheat sheets (E2: `gen-cheatsheet.js` emits a `.d.ts`-style sheet from `ALL_TOOLS`)
+- [x] Signed saved-script manifest (`bin/sign-scripts.sh` sign/verify) + `bin/sync-back.sh` keeping kit ↔ harness aligned
+- [x] Prompt drift guard in the doctor: fixed-prefix budget + skill-description cap + stale home/system-path check (`CONFIG-harness.json` → `promptBudget`)
 - [ ] Repo-health workflow recipe (stale branches, failing CI fan-out)
 - [ ] Browser fan-out recipe (screenshot N pages, verdicts only)
-- [ ] Tool-hints system + typed cheat sheets (plan-v2 E1/E2)
 
 ## Contributing
 

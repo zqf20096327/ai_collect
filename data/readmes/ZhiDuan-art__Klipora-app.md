@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-2027.01.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.4)
+[![Release](https://img.shields.io/badge/Release-2027.01.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)
 [![Getting Started](https://img.shields.io/badge/Guide-First--Run%20Setup-2A364C?style=flat-square)](docs/GETTING_STARTED.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](CHANGELOG.md)
@@ -22,15 +22,26 @@
 
 ---
 
-> **Klipora 2027 (`2027.01.4`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.4)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
+> **Klipora 2027 (`2027.01.6`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
 >
-> **Highlights:** **Smooth Transition Card Drag-and-Drop**, **Colab H3 Model Selection (`prism` / `upd5` / `eros_max`) & Held-GPU Keepalive**, **Zero-Prompt Comfy Desktop Auto-Discovery**, **Edit-Mode Swarm Multi-Cursor Split & Ghost Clip Drag-Drop**, **Persistent Creative Conversation History & Media Previews**, **Bundled 2.5D Parallax & Logo Design Skills**, **33 Curated International Voices**, **Complete 5-Language UI (1,395 keys)**, and **One-Click Visual Auto-Edit**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01.4) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.4)**.
+> **Highlights:** **Klipora AI Director (Phases 1–3: Project Bible, Storyboard Editor, Storyboard Audition, Offline Generation Queue, Review Center, Autonomy & Delivery Modes + `ai-director` Skill & 16 MCP Tools)**, **MiniMax H3-Base-Ref2VA (INT8 & BF16) Multi-Asset Fusion & Official `h3-prompt-writing` Skill**, **All-Mode Model Hover Preview Cards (Local ComfyUI / Google Colab / ZaoSeq)**, **ZaoSeq Cloud GPU Integration & Zero-Popup Local Secret Storage (`0600`)**, **Smooth Transition Drag-and-Drop**, and **Complete 5-Language UI (1,648 keys)**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01.6) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**.
 
 > [!TIP]
 > ### 📖 First-Run 5-Step Setup Guide · 初次安裝與 5 步驟上手指南
 > New to Klipora? Start here — see what's already bundled vs. optional installs (**FFmpeg** one-click, **Microphone**, **ComfyUI Desktop** for free local generation, and **Google Antigravity** recommended first for all-in-one Google AI Pro + Colab):
 >
 > **[📖 Read Full Guide (English)](docs/GETTING_STARTED.md)** · **[繁體中文指南](docs/GETTING_STARTED.zh-Hant.md)** · **[简体中文指南](docs/GETTING_STARTED.zh-Hans.md)** · **[日本語ガイド](docs/GETTING_STARTED.ja.md)** · **[한국어 가이드](docs/GETTING_STARTED.ko.md)**
+
+---
+
+## Klipora AI Director (`2027.01.6` New)
+
+Direct full MVs, short films, and multi-shot projects in natural language inside **Create → AI Director**, sharing one single source of truth (`Director/project.json`, snapshots, `ai-director` Skill, and 16 `klipora_director_*` local MCP tools) across **Codex, Claude Code, Antigravity, and Klipora's native GUI**:
+
+- **Project Bible**: Pin final character, scene, and prop references (`direct_model_input` vs. `start_frame_prep`) with SHA-256 verification and reference-log search.
+- **Storyboard Editor & Storyboard Audition**: Edit shot beats (goal, obstacle, action, consequence, next-shot state), audition **Storyboard / Film / Top-Bottom Compare** with zero-jump single-audio sync, animated title overlays, A/B candidate preview, and non-destructive recut save & one-click restore.
+- **Offline Generation Queue & Review Center**: Queue shots/reshoots offline without auto-renting GPUs, log natural-language review notes with automatic neighboring-shot expansion, and export Markdown director reports.
+- **Autonomy & Delivery (3 Operation Modes)**: Choose **Director Mode**, **Collaborative Mode (Recommended Default)**, or **Autonomous Mode** (per-project hard budget cap & auto-teardown rules), plus deterministic continuity audits and per-platform anti-duplicate publish confirmation.
 
 ---
 
@@ -119,7 +130,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-2027.01.4-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.4).
+1. Download **`Klipora-2027.01.6-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6).
 2. Drag **Klipora.app** into **Applications**.
 3. **First-launch macOS Gatekeeper approval** (ad-hoc signed build, not Apple-notarized):
    - Right-click **Klipora.app** → **Open** → **Open** (or go to **System Settings → Privacy & Security → Open Anyway**).

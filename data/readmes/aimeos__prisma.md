@@ -135,6 +135,7 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 - [Kimi](https://platform.kimi.ai/docs/overview)
 - [Kling](https://kling.ai/document-api/)
 - [Luma](https://docs.agents.lumalabs.ai/)
+- [MartLLM](https://martllm.com/docs/media)
 - [Meta Model API](https://dev.meta.ai/docs/overview)
 - [MiniMax](https://platform.minimax.io/docs/)
 - [Mistral](https://docs.mistral.ai/api)
@@ -224,6 +225,7 @@ Chat Completions (use `ollama`):
 | **Hydracept**         | -          | yes    | -        | -      | -     | yes     | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **Ideogram**          | yes        | -      | yes      | yes    | yes   | yes     | yes     | yes     | -         | -        | yes     | yes    | -      | yes     | -         |
 | **ImagineArt**        | -          |        | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
+| **MartLLM**           | -          | -      | -        | -      | -     | beta    | -       | -       | -         | -        | -       | -      | -      | -       | -         |
 | **Meta**              | -          |        | -        | -      | -     | beta    | -       | -       | -         | -        | beta    |        | -      | -       | -         |
 | **Mistral**           | -          |        | -        | -      | -     | -       | -       | -       | yes       | -        | -       |        | -      | -       | -         |
 | **ModelsLab**         | -          | -      | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
@@ -284,6 +286,7 @@ must accept the mapped token budget or effort level; see [withThinkingBudget](#w
 | **ImagineArt**        | -      | -        | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
 | **Kling**             | -      | -        | -     | -      | beta    | -       | -        | beta    | beta   | -      | -       |
 | **Luma**              | -      | -        | -     | -      | beta    | -       | -        | beta    | beta   | beta   | -       |
+| **MartLLM**           | beta   | -        | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
 | **Meta**              |        | beta     | -     | -      | -       | -       | -        | -       |        | -      | -       |
 | **MiniMax**           | -      | -        | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
 | **OpenRouter**        | -      | yes      | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
@@ -525,6 +528,9 @@ Prisma::image()
     ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withClientOptions( ['timeout' => 120] );
 ```
+
+Redirects of API requests aren't followed, so API keys are never sent to other hosts. If your gateway
+redirects requests, set its final URL as `url` or allow redirects with `['allow_redirects' => true]`.
 
 ### withClientRetry
 
@@ -967,9 +973,9 @@ Most video jobs and some audio and image jobs run asynchronously. Their response
 
 Rate limited polls don't abort waiting unless the `Retry-After` time exceeds the deadline.
 Alibaba, fal, Google Gemini (file processing), Hydracept, Ideogram, ImagineArt and OpenRouter
-stop waiting after 900 seconds by default; PixelDojo and Pixel Router after 1800 seconds for
-images and 5520 seconds for videos. Set `poll_timeout` in the provider configuration to
-another number of seconds or `0` for no deadline:
+stop waiting after 900 seconds by default; MartLLM after 3600 seconds for videos; PixelDojo and
+Pixel Router after 1800 seconds for images and 5520 seconds for videos. Set `poll_timeout` in the
+provider configuration to another number of seconds or `0` for no deadline:
 
 ```php
 Prisma::video()->using( 'fal', ['api_key' => 'xxx', 'poll_timeout' => 300] );
@@ -1086,6 +1092,12 @@ try {
 `stream()` downloads the file into a temporary stream on each call, while `binary()` and `base64()`
 keep the whole file in memory, so prefer `stream()` for videos. Downloads are limited to 64 MiB
 (change with `$response->first()?->maxSize( $bytes )`, `-1` for no limit) and 10 minutes.
+
+MartLLM videos are downloaded into temporary streams as soon as the job is done. For them, `stream()`
+returns the same stream on each call, so rewind it before reading it again. The `ready()` call which
+finds the job done waits for the downloads, so give queue jobs enough time, e.g. 10 minutes per video.
+Don't serialize the finished response because that loads the videos into memory. Store the videos or
+the job ID instead.
 
 To test queue jobs without provider requests, use the [Fake provider](CUSTOM-PROVIDERS.md#fake-provider).
 For `fromAsync()` in custom providers, see the [migration note](CUSTOM-PROVIDERS.md#async-operations).
@@ -2063,6 +2075,7 @@ Prisma::image()
 * [Hydracept](https://docs.hydracept.com)
 * [ImagineArt](https://platform.imagine.art/docs)
 * [Ideogram 4.6](https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-4-6) ([V3 fallback for reference and style options](https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-3))
+* [MartLLM](https://martllm.com/docs/media) (any MartLLM image model via `model()`)
 * [Meta Muse Image](https://dev.meta.ai/docs/api-reference/images/create-image) ([Editing](https://dev.meta.ai/docs/api-reference/images/edit-image))
 * [ModelsLab](https://docs.modelslab.com/image-generation/community-models/text2img)
 * [OpenAI Dall-e-2](https://platform.openai.com/docs/guides/image-generation?image-generation-model=dall-e-2#customize-image-output)
@@ -2085,6 +2098,8 @@ Prisma::image()
 *Note: Bedrock uses Stable Diffusion 3.5 Large in `us-west-2` by default, the only region offering Stability text to image models. A `url` in the configuration replaces it, also for the other Bedrock image methods, which use `us-east-1` otherwise.*
 
 *Note: ImagineArt uses `imagineart-2.0` (`imagineart-2.0-edit` with reference images); other models can be set by `model()`, e.g. `imagineart-1.5-pro` for the `style` option. Prisma maps `size` to `1:1`, `16:9` or `9:16` and passes `aspect_ratio`, `style` and `resolution` unchanged. Reference images must be public HTTPS URLs.*
+
+*Note: MartLLM uses Seedream 5.5 (`bytedance/seedream-v5-5`, `bytedance/seedream-v5-5-edit` with reference images) unless another model is set by `model()`; `https://api.martllm.com/v1/models?type=image` lists the others. Prisma maps `size` to the closest common aspect ratio and passes `aspect_ratio`, `resolution`, `n`, `seed`, `max_cost` (the most a request may cost in USD) and `metadata` unchanged. Reference images can be URLs or inline files; requests with inline files must stay under 10 MB. All images arrive in one response, so raise the limit by [withMaxResponseSize()](#withmaxresponsesize) for several 4K images.*
 
 *Note: PixelDojo uses `p-image` (`p-image-edit` with reference images) unless another model is set by `model()`. Prisma maps `size` to the nearest supported aspect ratio and passes `aspect_ratio`, `seed`, `width` and `height` unchanged. Reference images must be public HTTPS URLs.*
 
@@ -2311,44 +2326,4 @@ public function repaint( Image $image, string $prompt, array $options = [] ) : F
 **Supported options:**
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/firefly_image_v5_generate_async_v4)
-* [Azure MAI Image](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image#run-an-image-to-image-edit)
-* [Black Forest Labs](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1)
-* [Bria Fibo](https://docs.bria.ai/image-editing/editing/edit-image)
-* [fal](https://fal.ai/models/fal-ai/flux-pro/kontext/api) (any fal endpoint via `model()`)
-* [Google Gemini](https://ai.google.dev/gemini-api/docs/image-generation#optional_configurations)
-* [Ideogram 4.6](https://developer.ideogram.ai/v2/api-reference/images/remix/ideogram-4-6) ([V3 fallback for reference and style options](https://developer.ideogram.ai/v2/api-reference/images/remix/ideogram-3))
-* [Meta Muse Image](https://dev.meta.ai/docs/api-reference/images/edit-image)
-* OpenRouter
-* [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/edit-with-ai)
-* [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#image-to-image)
-* [xAI](https://docs.x.ai/developers/model-capabilities/images/editing)
-
-**Example:**
-
-```php
-use Aimeos\Prisma\Prisma;
-use Aimeos\Prisma\Files\Image;
-
-$image = Image::fromUrl( 'https://example.com/image.png' );
-
-$fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'] )
-    ->repaint( $image, 'Use a van Gogh style' );
-
-$image = $fileResponse->binary();
-```
-
-### resume
-
-Continue polling an asynchronous image job, e.g. in a later queue job.
-
-```php
-public function resume( string $jobId ) : FileResponse
-```
-
-* @param **string** `$jobId` Job ID returned by `jobId()` of a previous response
-* @return **FileResponse** Image response
-
-**Supported providers:**
-
-* Adobe Firefly: The job ID is the status URL and must point to a `firefly-*.adobe.io` HTTPS 
+* [Azur

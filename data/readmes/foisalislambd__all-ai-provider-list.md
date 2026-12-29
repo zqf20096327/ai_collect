@@ -1,8 +1,8 @@
 # All AI providers
 
-**759 providers** · 9,409 provider–model entries · API URLs, env vars, and model names in one place.
+**766 providers** · 9,538 provider–model entries · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-25.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-29.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,8 +409,8 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 107 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 236 |
-| [Aggregators](#aggregators) | 33 |
+| [Gateways and routers](#gateways-and-routers) | 242 |
+| [Aggregators](#aggregators) | 34 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
 | [Search APIs](#search-apis) | 23 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **759** |
+| **Total** | **766** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -743,7 +743,7 @@ One key, many upstream providers.
 | [FastRouter](https://fastrouter.ai) | `https://api.fastrouter.ai/api/v1` | — | `FASTROUTER_API_KEY` |
 | [LLM.Kiwi](https://llm.kiwi) | `https://api.llm.kiwi/v1` | auto, hrLLM | `LLM_KIWI_API_KEY` |
 | [LiteRouter](https://literouter.com) | `https://api.literouter.com/v1` | — | `LITEROUTER_API_KEY` |
-| [GreenPT](https://greenpt.com) | `https://api.greenpt.ai/v1` | — | `GREENPT_API_KEY` |
+| [GreenPT](https://greenpt.com) | `https://api.greenpt.ai/v1` | deepseek-v4.1-flash-1214, glm-5.4 | `GREENPT_API_KEY` |
 | [EURouter](https://eurouter.ai) | `https://api.eurouter.ai/v1` | — | `EUROUTER_API_KEY` |
 | [MNN AI](https://mnnai.ru) | `https://api.mnnai.ru/v1` | — | `MNN_AI_API_KEY` |
 | [MegaNova AI](https://meganova.ai) | `https://api.meganova.ai/v1` | — | `MEGANOVA_AI_API_KEY` |
@@ -938,6 +938,12 @@ One key, many upstream providers.
 | [sendapi](https://sendapi.top) | `https://sendapi.top/v1` | gpt-6.3-astra, claude-opus-5-5, gemini-4-carbon | `SENDAPI_API_KEY` |
 | [I Code Easy](https://icodeeasy.ai) | `https://api.icodeeasy.ai/v1` | k3.1-pro | `ICODEEASY_API_KEY` |
 | [ChiXiaoTao API](https://api.chixiaotao.cn) | `https://api.chixiaotao.cn/v1` | — | `CHIXIAOTAO_API_KEY` |
+| [HaryAI](https://haryai.com/en) | `https://api.haryai.com/v1` | deepseek-flash, kimi-k3.1-pro, claude-sonnet-5-6 | `HARYAI_API_KEY` |
+| [OakLM](https://oaklm.com) | `https://api.oaklm.com/v1` | deepseek-flash-4.1-cyber, glm-5.3, qwen3.8-max | `OAKLM_API_KEY` |
+| [Routara](https://routara.ai) | `https://api.routara.ai/v1` | openai-gpt-5-4-mini, anthropic-claude-sonnet-4-6, google-gemini-3-5-flash | `ROUTARA_API_KEY` |
+| [DropRouter](https://droprouter.com) | `https://droprouter.com/v1` | claude-opus-5-6, gpt-6.3-astra, gemini-helium | `DROPROUTER_API_KEY` |
+| [ApiRuna](https://apiruna.ai/) | `https://api.apiruna.ai/v1` | claude-sonnet-5, gpt-5.6-sol, deepseek-v4-pro | `APIRUNA_API_KEY` |
+| [Bypassed](https://bypassed.sh) | `https://api.bypassed.sh/v1` | deepseek-v4.1-flash-unlocked, glm-5.3-unlocked, kimi-k3.1-pro-unlocked | `BYPASSED_API_KEY` |
 
 ## Aggregators
 
@@ -978,6 +984,7 @@ Multi-vendor catalogs under one bill.
 | [321AI](https://321ai.cc) | `https://321ai.cc/v1` | gpt-6.1-sol, deepseek-v4.1-flash-1017 | `AI321_API_KEY` |
 | [Aimyria](https://aimyria.com) | `https://aimyria.com/v1` | deepseek-v4.1-flash, gpt-6-sol | `AIMYRIA_API_KEY` |
 | [PupAPI](https://pupapi.com) | `https://pupapi.com/api/v1` | openai/gpt-5.4, deepseek-v4-flash | `PUPAPI_API_KEY` |
+| [NexRoute](https://nexroute.run) | `https://nexroute.run/v1` | gpt-oss-120b, glm-4.7-flash, qwen2.5-coder-32b-instruct | `NEXROUTE_API_KEY` |
 
 ## OAuth and IDE
 
@@ -1105,14 +1112,4 @@ Image and video generation APIs.
 | [Udio](https://udio.com) | `https://www.udio.com/api/generate-proxy` | udio-default | `UDIO_API_KEY` |
 | [Fal.ai](https://fal.ai) | `https://fal.run` | — | `FAL_AI_API_KEY` |
 | [Stability AI](https://stability.ai) | `https://api.stability.ai` | — | `STABILITY_AI_API_KEY` |
-| [Black Forest Labs](https://blackforestlabs.ai) | `https://api.bfl.ai` | — | `BLACK_FOREST_LABS_API_KEY` |
-| [Recraft](https://recraft.ai) | `https://external.api.recraft.ai/v1` | — | `RECRAFT_API_KEY` |
-| [Topaz](https://topazlabs.com) | `https://api.topazlabs.com` | — | `TOPAZ_API_KEY` |
-| [Segmind](https://segmind.com) | `https://api.segmind.com/v1` | — | `SEGMIND_API_KEY` |
-| [DeepAI](https://deepai.org) | `https://api.deepai.org` | text2img | `DEEPAI_API_KEY` |
-| [Luma AI](https://docs.lumalabs.ai/docs/api) | `https://api.lumalabs.ai/dream-machine/v1` | ray-2, ray-flash-2 | `LUMA_API_KEY` |
-| [Bria AI](https://docs.bria.ai/image-generation) | `https://engine.prod.bria-api.com/v1` | fibo | `BRIA_API_KEY` |
-| [Runware](https://docs.runware.ai) | `https://api.runware.ai/v1` | runware:100@1 | `RUNWARE_API_KEY` |
-| [D-ID](https://www.d-id.com) | `https://api.d-id.com` | — | `DID_API_KEY` |
-| [Decart](https://decart.ai) | `https://api.decart.ai/v1` | lucy-pro-t2v | `DECART_API_KEY` |
-| [Hedra](https://www.hedra.com) | `https://api.hedra.com/v3`
+| [Black Forest Labs](http

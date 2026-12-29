@@ -25,10 +25,18 @@ compiled into verified generated Python, Java, C++, Go, and Rust libraries.
   name selects wire behavior; the model ID is resolved only inside it.
 - **Agents** with runtime execution, context budgets, checkpoints, action-log
   replay, discovery, memory, skills, and delegation.
+- **[ax-improve](#fix-bugs-in-your-ai-agent)** helps Codex or Claude Code
+  fix one thing your TypeScript bot did wrong and save a test that catches it
+  if it happens again.
+- **[GEPA](https://axllm.dev/building-blocks/optimization/)** tries different
+  instructions for your bot and checks which ones give better answers across
+  a set of examples.
+  Ax also supports few-shot bootstrapping and portable optimizer artifacts.
 - **Flows** as typed program graphs with branches, loops, feedback, cache
   behavior, parallel execution, and `.returns(...)` projection.
-- **Optimizers** including GEPA, few-shot bootstrapping, portable optimizer
-  artifacts, and evaluation/apply flows.
+- **[Environment comparisons](docs/ENVIRONMENTS.md#repeated-trials-and-diagnostics)** run policies on the
+  same test cases over several trials and summarize pass rates, tool errors,
+  model calls and reported token usage.
 - **One semantic core** compiled into TypeScript, Python, Java, C++, Go, and
   Rust library shapes, so the same Ax program model can move across runtime
   stacks.
@@ -84,6 +92,35 @@ No prompt engineering. Switch `name: "openai"` to `"anthropic"`, `"google-gemini
 same code. The name is a deployment profile: a DeepSeek model hosted by
 Together uses Together's endpoint and reasoning rules, not DeepSeek's native
 wire format.
+
+## Fix bugs in your AI agent
+
+**“I asked where my parcel was. My bot said the order was packed.”** Tell
+Codex or Claude Code that you expected a tracking update. With `ax-improve`,
+it tries the same question, fixes whatever went wrong in the code or the
+bot’s instructions, and saves a test that checks whether the bot looks up the
+parcel. The test fails if the mistake comes back.
+[Read the skill for TypeScript](src/ax/skills/ax-improve.md).
+
+**“I want my bot to get more delivery questions right.”** Give GEPA a set of
+questions and a way to check the replies. It tries different wording for the
+bot’s instructions and looks for a version that gets more of them right.
+[Learn about GEPA](https://axllm.dev/building-blocks/optimization/).
+
+We gave GPT-6.2 Sol in Codex the same routing bug in one synthetic Ax app,
+two fresh sessions per condition and four minutes per session.
+
+| Condition | Runs that fixed the bug | Runs that saved a regression test |
+| --- | ---: | ---: |
+| Without the skill | 2/2 | 0/2 |
+| With `ax-improve` | 2/2 | 2/2 |
+
+All four patches passed 14 hidden cases and five live cases each. Both saved
+tests caught the original bug and the opposite routing mistake.
+[Methods and per-run results](docs/evaluations/ax-improve-codex-2026-12-27.md).
+
+[Try the interactive walkthrough](https://axllm.dev/typescript/agents/improve/)
+or [set up the skill and run the offline example](docs/ENVIRONMENTS.md#improve-an-existing-typescript-program).
 
 ## Same idea in every language
 

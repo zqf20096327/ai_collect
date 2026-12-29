@@ -66,13 +66,17 @@ PyCM is the swiss-army knife of confusion matrices, targeted mainly at data scie
 
 ## Installation
 
-⚠️  PyCM 4.3 is the last version to support **Python 3.6**
+> [!WARNING]
+> PyCM 4.3 is the last version to support **Python 3.6**
 
-⚠️  PyCM 3.9 is the last version to support **Python 3.5**
+> [!WARNING]
+> PyCM 3.9 is the last version to support **Python 3.5**
 
-⚠️  PyCM 2.4 is the last version to support **Python 2.7** & **Python 3.4**
+> [!WARNING]
+> PyCM 2.4 is the last version to support **Python 2.7** & **Python 3.4**
 
-⚠️  Plotting capability requires **Matplotlib (>= 3.0.0)** or **Seaborn (>= 0.9.1)**
+> [!NOTE]
+> Plotting capability requires **Matplotlib (>= 3.0.0)** or **Seaborn (>= 0.9.1)**
 
 ### PyPI
 
@@ -87,7 +91,7 @@ PyCM is the swiss-army knife of confusion matrices, targeted mainly at data scie
 
 - Check [Conda Managing Package](https://conda.io/)
 - Update Conda using `conda update conda`
-- Run `conda install -c sepandhaghighi pycm`
+- Run `conda install sepandhaghighi::pycm`
 
 ### MATLAB
 
@@ -307,6 +311,8 @@ Class2       0            10
 
 `plot` method is added in `version 3.0` in order to plot a confusion matrix using Matplotlib or Seaborn.
 
+When `normalized=True` and `number_label=True`, number labels use the confusion matrix's `digit` precision.
+
 ```pycon
 >>> cm.plot()
 ```
@@ -345,7 +351,9 @@ Class2       0            10
 >>> optimal_thresholds[2]
 0.2
 ```
-ℹ️ Starting from `version 4.5`, the `optimal_thresholds()` method is available to calculate class-specific optimal cut-points using the "Closest to (0,1)" criterion. This method finds the threshold for each class that minimizes the Euclidean distance to the perfect classifier point.
+
+> [!NOTE]
+> Starting from `version 4.5`, the `optimal_thresholds()` method is available to calculate class-specific optimal cut-points using the "Closest to (0,1)" criterion. This method finds the threshold for each class that minimizes the Euclidean distance to the perfect classifier point.
 
 ### Precision-Recall curve
 
@@ -547,7 +555,7 @@ Some parts of the infrastructure for this project are supported by:
 
 ## Cite
 
-If you use PyCM in your research, we would appreciate citations to the following paper:
+If you use PyCM in your research, we would appreciate citations to the following papers:
 
 
 [Haghighi, S., Jasemi, M., Hessabi, S. and Zolanvari, A., 2018. PyCM: Multiclass confusion matrix library in Python. *Journal of Open Source Software*, 3(25), p.729.](https://joss.theoj.org/papers/10.21105/joss.00729)
@@ -569,18 +577,24 @@ If you use PyCM in your research, we would appreciate citations to the following
 }
 ```
 
-Download [PyCM.bib](http://www.pycm.io/PYCM.bib)
+[Sabouri, S., Zolanvari, A. and Haghighi, S., 2026. Comparing Classifiers: A Case Study Using PyCM. *arXiv preprint arXiv:2602.13482.*](https://arxiv.org/pdf/2602.13482)
 
-<table>
-	<tr> 
-		<td align="center">JOSS</td>
-		<td align="center"><a href="https://doi.org/10.21105/joss.00729"><img src="http://joss.theoj.org/papers/10.21105/joss.00729/status.svg"></a></td>
-	</tr>
-	<tr>
-		<td align="center">Zenodo</td>
-		<td align="center"><a href="https://doi.org/10.5281/zenodo.1157173"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.1157173.svg" alt="DOI"></a></td>
-	</tr>
-</table>
+```bibtex
+@article{sabouri2026comparingclassifierscasestudy,
+    title={Comparing Classifiers: A Case Study Using PyCM}, 
+    author={Sadra Sabouri and Alireza Zolanvari and Sepand Haghighi},
+    year={2026},
+    eprint={2602.13482},
+    archivePrefix={arXiv},
+    primaryClass={cs.LG},
+    url={https://arxiv.org/abs/2602.13482}, 
+}
+```
+
+Download [JOSS Paper BibTeX](http://www.pycm.io/paper.bib)
+
+Download [Case Study BibTeX](http://www.pycm.io/casestudy.bib)
+
 
 ## Show your support
 

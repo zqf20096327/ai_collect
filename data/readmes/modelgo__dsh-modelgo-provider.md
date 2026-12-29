@@ -23,7 +23,7 @@
 命令行：
 
 ```sh
-dsh plugin --profile web add @model-go/dsh-modelgo-provider@0.14.1
+dsh plugin --profile web add @model-go/dsh-modelgo-provider@0.15.0
 ```
 
 其他 profile 把 `web` 换成 `tui` 或 `headless`。
@@ -84,6 +84,7 @@ export MODELGO_API_KEY=mgk_...
 | 🧮 **知道大概花了多少钱** | 每轮回答下方显示估算费用，**用量统计**页签按天、模型和项目汇总。 |
 | ⏰ **避开高峰加价** | 对话用的模型处在高峰时段时会提示，并列出此刻更便宜的模型。 |
 | 🎨 **在对话里生成图片** | 在**图像生成**页签打开后，直接说要画什么；默认关闭，**每张图都会扣费**。 |
+| 🎙️ **用说话交办任务** | **语音通话**：边说边做，随时可以打断；默认关闭，在**用量统计**页打开，**按用量计费**。 |
 | 🩺 **弄清模型为什么用不了** | **用量统计**页最下面的**连接自检与更新**逐项检查网络、Key 和模型，并告诉你下一步怎么做。 |
 | 🔄 **更新插件** | 有新版本时页面会提示，点两下就能更新；自动更新默认关闭。 |
 
@@ -92,12 +93,12 @@ export MODELGO_API_KEY=mgk_...
 <td width="50%" align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/modelgo/dsh-modelgo-provider/HEAD/docs/images/screenshot-models-zh-dark.png">
-  <img alt="ModelGo 页面的模型管理页签：顶部是连接状态、打码的密钥、更换密钥和控制台；一行写明价格来源、币种、有价格的模型数和读取时间；「场景推荐」列出编程开发的三个模型，各有评分、单任务成本、价格和「开始会话」；下面是搜索框、筛选和「按折扣排序」；Claude 一组展开，每行是模型名、输入和输出能力的图标、ModelGo 价和开关，有折扣的另有折扣标识" src="docs/images/screenshot-models-zh-light.png" width="100%">
+  <img alt="ModelGo 页面的模型管理页签：顶部是连接状态、打码的密钥、更换密钥和控制台；一行小字提示可以开启语音通话；一行写明价格来源、币种、有价格的模型数和读取时间；「场景推荐」列出编程开发的三个模型，各有评分、单任务成本、价格和「开始会话」；下面是搜索框、筛选和「按折扣排序」；Claude 一组展开，每行是模型名、输入和输出能力的图标、ModelGo 价和开关，有折扣的另有折扣标识" src="docs/images/screenshot-models-zh-light.png" width="100%">
 </picture>
 <br><sub>按厂商分组，选择要显示的模型，也可以改名</sub>
 </td>
 <td width="50%" align="center">
-<img alt="ModelGo 页面的用量统计页签（近 7 天）：第一格是比官方价省，其后是估算费用、Token、调用次数、缓存命中和缓存省下；下面是 Token 活动方格（按 12 个月排列，近 13 周有记录），再下面是用量趋势和模型分布" src="docs/images/screenshot-usage-zh.png" width="100%">
+<img alt="ModelGo 页面的用量统计页签（近 7 天）：最上面是语音通话卡片，开关关着；下面第一格是比官方价省，其后是估算费用、Token、调用次数、缓存命中和缓存省下；下面是 Token 活动方格（按 12 个月排列，近 13 周有记录），再下面是用量趋势和模型分布" src="docs/images/screenshot-usage-zh.png" width="100%">
 <br><sub>用量统计页签：花了多少、用在哪</sub>
 </td>
 </tr>
@@ -141,3 +142,13 @@ export MODELGO_API_KEY=mgk_...
 ## 📄 许可证
 
 MIT。第三方素材见 [CREDITS](docs/CREDITS.md)。
+
+## 📈 涨星趋势
+
+<a href="https://www.star-history.com/?repos=modelgo%2Fdsh-modelgo-provider&amp;type=date&amp;legend=top-left">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=modelgo/dsh-modelgo-provider&amp;type=date&amp;theme=dark&amp;legend=top-left">
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=modelgo/dsh-modelgo-provider&amp;type=date&amp;legend=top-left">
+  <img alt="本仓库的涨星趋势图，点击在 Star History 上查看" src="https://api.star-history.com/chart?repos=modelgo/dsh-modelgo-provider&amp;type=date&amp;legend=top-left">
+</picture>
+</a>

@@ -14,7 +14,7 @@ Gateways, routers and relays that put many model providers behind one API. Each 
 
 Reviewed within 48 hours. No referral links. One entry per PR.
 
-**20 entries.** Links last checked on 2026-12-21.
+**22 entries.** Links last checked on 2026-12-28.
 
 ## Contents
 
@@ -30,10 +30,11 @@ Reviewed within 48 hours. No referral links. One entry per PR.
 
 Gateways you run yourself: one API in front of many model providers, with keys, budgets, retries and logs.
 
-- [AI Panel](https://ai.dtok.io) - Self-hosted Go and React gateway that puts OpenAI and Anthropic APIs behind one relay with key-pool failover. Pick it when you want a self-hosted relay with upstream key failover and prepaid usage billing. open source, self-hostable, OpenAI-compatible, free.
+- [AI Panel](https://ai.dtok.io) - Self-hosted Go and React gateway that puts OpenAI and Anthropic APIs behind one relay with key-pool failover. Pick it when you want a self-hosted relay with upstream key failover and prepaid usage billing. MIT, self-hostable, OpenAI-compatible, free.
 - [Apache APISIX](https://apisix.apache.org) - Cloud-native API gateway with AI proxy, load balancing and token rate limit plugins. Pick it when you want an Apache-governed gateway for both APIs and models. Apache-2.0, self-hostable, OpenAI-compatible, free.
 - [Bifrost](https://www.getmaxim.ai/bifrost) - Go gateway focused on low overhead, with failover, budgets and an MCP gateway. Pick it when your traffic is high and gateway latency matters. Apache-2.0, self-hostable, OpenAI-compatible, free.
 - [Higress](https://higress.ai) - Envoy-based API gateway with AI plugins for proxying, caching and token rate limits. Pick it when you already run Kubernetes ingress and want AI features in it. Apache-2.0, self-hostable, OpenAI-compatible, free.
+- [Kaeso](https://kaeso.app) - Self-hosted Rust gateway so apps keep an OpenAI, Anthropic, Gemini, or ElevenLabs SDK and change the base URL and key. Pick it when you want a self-hosted gateway with hard or soft budgets, SSO, roles, audit logs, and request logs. MIT, self-hostable, OpenAI-compatible, free.
 - [Kong AI Gateway](https://konghq.com/products/kong-ai-gateway) - AI plugins for the Kong API gateway: multi-provider proxy, prompt guards and token limits. Pick it when your company already uses Kong for its APIs. Apache-2.0, self-hostable, OpenAI-compatible, freemium.
 - [LiteLLM](https://docs.litellm.ai/docs/) - Proxy server and SDK that put 100+ model providers behind one OpenAI-style API with keys and budgets. Pick it when you want the widest provider coverage in a gateway you run. custom license, self-hostable, OpenAI-compatible, freemium.
 - [New API](https://www.newapi.ai) - Self-hosted key and quota manager that serves OpenAI, Claude and Gemini style APIs. Pick it when you share model access with many users and need per-user quotas. AGPL-3.0, self-hostable, OpenAI-compatible, free.
@@ -47,7 +48,7 @@ Gateways run as a service by a named company. You keep your own provider keys or
 
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) - Hosted gateway with caching, rate limits, logs and fallbacks in front of your provider keys. Pick it when you already use Cloudflare and want logs and caching without a server. closed source, OpenAI-compatible, freemium, operated by Cloudflare, Inc.
 - [MartLLM](https://martllm.com) - Marketplace where sellers compete on price for text, image, video and audio models behind one key. Pick it when you want the cheapest live offer on a model and a price quote before the request runs. closed source, OpenAI-compatible, paid, operated by MartLLM, Inc.
-- [Portkey](https://portkey.ai) - Hosted version of the Portkey gateway with observability, prompt management and guardrails. Pick it when you want the Portkey gateway plus logs and governance without hosting it. closed source, OpenAI-compatible, freemium, operated by Portkey, Inc.
+- [Portkey](https://portkey.ai) - Hosted version of the Portkey gateway with observability, prompt management and guardrails. Pick it when you want the Portkey gateway plus logs and governance without hosting it. closed source, OpenAI-compatible, freemium, operated by Portkey, Inc., broken.
 - [Vercel AI Gateway](https://vercel.com/ai-gateway) - Hosted gateway with one key for many providers, budgets, fallbacks and usage tracking. Pick it when you deploy on Vercel or use the AI SDK. closed source, OpenAI-compatible, freemium, operated by Vercel Inc.
 
 ## Routers
@@ -64,6 +65,7 @@ Resell access to several providers' models behind one key and one bill. Every re
 
 - [AIGROW](https://aigrow.gg) - Independent reseller of Claude, GPT, Gemini and Grok on prepaid credit, with a public price list in JSON. Pick it when you want several makers' models on one prepaid key, or an upstream whose prices a New API panel can import. closed source, OpenAI-compatible, paid, operated by PeakCore LLC.
 - [Heli](https://getheli.ru) - OpenAI-compatible relay for chat, image, video and audio models from several providers, paid in rubles. Pick it when you want one OpenAI-compatible key for models from several providers and payment in rubles. closed source, OpenAI-compatible, freemium, operated by Индивидуальный предприниматель Нагай Виталий Витальевич.
+- [kosareva.cloud](https://kosareva.cloud) - Prepaid API for text, image, video and speech models with a public per-model price list in rubles. Pick it when you pay in rubles by Russian card, SBP or company invoice and want a spend limit on each key. closed source, OpenAI-compatible, paid, operated by Kosareva Cloud LLC.
 - [Kunavo](https://kunavo.com) - Prepaid API for GPT and Claude with daily spend reports for each API key. Pick it when you give each project a separate key and need to export monthly costs by key as CSV. closed source, OpenAI-compatible, paid, operated by DaoWorks Limited.
 
 ## For AI Agents

@@ -26,33 +26,43 @@
 <a id="preview"></a>
 ## 先看看，再开始
 
+### 跟着奶蛙，逛一遍 MemoGrad
+
+从电脑里的学习书房，到专项练习、错题复盘，再到随身的小程序。点击画面，体验完整的 [官网互动导览](https://xzshub.top/welcome)。
+
+<p align="center">
+  <a href="https://xzshub.top/welcome">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/welcome-poster.webp" />
+      <source type="image/webp" srcset="assets/welcome-tour.webp" />
+      <img src="assets/welcome-tour.gif" alt="MemoGrad 官网四幕动画：电脑书房、奶蛙陪练、错题复盘跑道与小程序预览" width="100%" />
+    </picture>
+  </a>
+</p>
+
+不止有导览，奶蛙还藏了两个小动作：[点开看看大笑与翻滚彩蛋](#frog-easter-eggs)。
+
 ### 微信小程序
 
-从首页的每日目标出发，完成一组专项练习，再把错题带回下一轮复习。
+从每日目标、专项练习与错题复盘，到真题套卷、知识速记和专注计时，一张图看完主要学习流程。
 
 <p align="center">
-  <img src="assets/miniprogram-preview.webp" alt="最新版 MemoGrad 小程序：学习首页与每日背诵、专项练习、错题本与盲测闪卡、408 真题套卷" width="100%" />
+  <a href="assets/miniprogram-overview.webp"><img src="assets/miniprogram-highlights.webp" alt="MemoGrad 微信小程序精选页面：学习首页、学习报告、专项练习、错题复盘、408 真题、知识点详情、速记卡库和番茄钟统计" width="100%" /></a>
 </p>
-
-<p align="center"><sub>学习首页 · 专项练习 · 错题复盘 · 真题套卷</sub></p>
-
-### Web 学习端
-
-在大屏上回看学习趋势、练习地形、学科表现和薄弱知识点，让下一次练习更有方向。
-
-<p align="center">
-  <img src="assets/user-web-dashboard.webp" alt="MemoGrad 用户学习工作台：每日学习目标、学习趋势、三维练习地形、学科表现和薄弱知识点" width="100%" />
-</p>
-
-<p align="center"><sub>用户学习工作台 · 非管理后台</sub></p>
-
-> 预览基于当前源码与脱敏示例数据制作：小程序使用原生 WXML 编译后在浏览器渲染，并非真机截图；Web 为本地运行的真实学习端页面。示例数字不代表线上用户或运营数据。
 
 <p align="center">
   <img src="assets/qr_code.jpg" alt="MemoGrad 微信小程序码" width="144" />
 </p>
 
 <p align="center">微信扫码体验小程序，或打开 <a href="https://xzshub.top">Web 学习端</a>。交流与反馈请加入 QQ 群：<strong>1134716283</strong>。</p>
+
+### Web 学习端
+
+在大屏上回看学习趋势、练习地形、学科表现和薄弱知识点，让下一次练习更有方向。
+
+<p align="center">
+  <a href="assets/user-web-dashboard.webp"><img src="assets/user-web-dashboard.webp" alt="MemoGrad 用户学习工作台：消息通知、每日学习目标、学习趋势、三维练习地形、学科表现和薄弱知识点" width="100%" /></a>
+</p>
 
 <a id="contents"></a>
 ## 导航
@@ -86,19 +96,9 @@
 <a id="architecture"></a>
 ## 架构与技术栈
 
-```text
-微信小程序                  Web 学习端 / 管理后台
-原生 WXML / WXSS             Next.js · 独立角色与域名
-          │                          │
-          └──────── Nginx ───────────┘
-                       │
-                 FastAPI API
-             Public / Admin 身份隔离
-                       │
-           ┌───────────┼───────────┐
-       PostgreSQL     Redis      Worker / Scheduler
-        + pgvector   缓存与队列    异步任务与定时调度
-```
+<p align="center">
+  <a href="assets/architecture-overview.png"><img src="assets/architecture-overview.png" alt="MemoGrad 项目架构：Web 学习端与管理后台、Next.js、FastAPI Public/Admin API 与异步任务、PostgreSQL/pgvector、Redis、K3s/Nginx 和 GitHub Actions" width="100%" /></a>
+</p>
 
 | 层级 | 技术 |
 | --- | --- |
@@ -304,7 +304,7 @@ node tests/render_regression/run.js
 | 小程序、Web 与 UI | [客户端与 UI](docs/topics/clients.md) |
 | 管理后台、审核与权限 | [Admin](docs/topics/admin.md) |
 | OCR、导入与 AI | [导入与 AI](docs/topics/import-ai.md) |
-| 部署、备份与排障 | [部署与数据安全](docs/topics/deployment-data.md) |
+| 部署、备份与排障 | [部署与数据安全](docs/topics/deployment-data.md) · [运行稳定性治理](docs/backend/RUNTIME_RELIABILITY.md) |
 | 提交规范与安全报告 | [提交规则](docs/COMMIT_RULES.md) · [安全政策](SECURITY.md) |
 
 <a id="roadmap-and-contributing"></a>
@@ -321,6 +321,29 @@ node tests/render_regression/run.js
 当前持续改进方向是稳定性、题库与知识点关联治理、三端体验一致性，以及可验证的升级与恢复流程；不是未发布功能的交付承诺。
 
 如果 MemoGrad 对你有帮助，欢迎 Star，也欢迎带着真实的使用反馈一起把它做好。
+
+<a id="frog-easter-eggs"></a>
+## 学习之外，逗逗奶蛙
+
+刷题间隙，也可以让奶蛙陪你放松一下。下面是 `/welcome` 页面中两个真实交互彩蛋的无声实录。
+
+<details>
+<summary><strong>点开看看：连点大笑与跑步翻滚</strong></summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/frog-easter-eggs-poster.webp" />
+    <source type="image/webp" srcset="assets/frog-easter-eggs.webp" />
+    <img src="assets/frog-easter-eggs.gif" alt="奶蛙彩蛋实录：书桌上捧腹大笑，跑道上跌倒翻滚后继续跑步" width="100%" />
+  </picture>
+</p>
+
+- **逗它大笑**：在第二幕「专项练习」中，快速连点两下奶蛙。
+- **跑步翻滚**：在第三幕「错题复盘」中，快速连点两下奶蛙，看它翻个跟头再出发。
+
+[去官网亲手试试 →](https://xzshub.top/welcome)
+
+</details>
 
 ## 许可证与内容说明
 

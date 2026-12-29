@@ -3,7 +3,7 @@
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
 
-## Updated on 2026.12.21
+## Updated on 2026.12.28
 > Usage instructions: [here](./docs/README.md#usage)
 
 <details>

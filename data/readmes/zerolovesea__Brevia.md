@@ -23,11 +23,11 @@
 | iPhone  | [App Store](https://apps.apple.com/app/id6819869442)                                                 | iOS 15+                      |
 | Android | [APK](https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/android/Brevia-android.apk) | Android 7+                   |
 
-[download-mac]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-WebKit-2.1.4-arm64.dmg
-[download-windows]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.4-x64-setup.exe
-[download-windows-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.4-x64-cuda-setup.exe
-[download-linux-cpu]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.4-amd64-cpu.deb
-[download-linux-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.4-amd64-cuda.deb
+[download-mac]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-WebKit-2.1.5-arm64.dmg
+[download-windows]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.5-x64-setup.exe
+[download-windows-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.5-x64-cuda-setup.exe
+[download-linux-cpu]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.5-amd64-cpu.deb
+[download-linux-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.5-amd64-cuda.deb
 
 Ubuntu 24.04 x86-64 桌面版提供 CPU 和 NVIDIA CUDA 两种 deb 构建，见 [Linux 安装与打包说明](DEVELOPMENT.md#linux-桌面开发与打包)。
 
@@ -60,6 +60,8 @@ Mac 版安装包约 **43 MiB**（45.5 MB），Windows 版约 **38 MB**。首次�
 ### 术语库
 
 AI 发现不熟悉的名词时，你可以回听原话，确认正确名称和释义。每次确认都会积累为工作区或通用词条，在后续会议中复用：越学越聪明，越用越懂你的业务。纪要可查看释义或恢复原词，原始逐字稿始终保留。
+
+工作区术语库支持导入和导出 JSON 文件。导入前可以预览冲突，默认保留已有释义。
 
 ![确认术语名称和释义，保存后在纪要中查看](docs/assets/showcase/desktop/zh/glossary.gif)
 
@@ -98,7 +100,7 @@ brevia task.get '{"task_id":"123e4567-e89b-42d3-a456-426614174000"}'
 
 ## 数据与隐私
 
-无需账号。录音和会议保存在自己的设备上，下载模型后可离线使用。选择在线 AI 时，相关文字会发送给你配置的服务商。[隐私政策](https://brevia.work/privacy.html)
+无需账号。录音和会议保存在自己的设备上，下载模型后可离线使用。选择在线 AI 时，相关文字会发送给你配置的服务商。远程服务需使用 HTTPS，只有本机服务可使用 HTTP。[隐私政策](https://brevia.work/privacy.html)
 
 ## 技术栈
 

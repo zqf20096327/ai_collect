@@ -1,14 +1,16 @@
 # GUI-HARVEST
 
-GUI-HARVEST automatically improves the executable harness around a frozen
-GUI-capable model. It learns from repeated GUI rollouts, discovers recurring
-behavior failures, edits harness source, and promotes or rolls back each edit
-with fixed score and behavior gates.
+![ICLR 2027](https://img.shields.io/badge/ICLR-2027-2F80ED) [![arXiv](https://img.shields.io/badge/arXiv-2610.00948-b31b1b)](https://arxiv.org/abs/2610.00948) [![Hugging Face Papers](https://img.shields.io/badge/Hugging%20Face-Paper-FFD21E?logo=huggingface)](https://huggingface.co/papers/2610.00948)
 
-The optimized object is the **harness**: prompts, context construction, memory,
-action/tool interfaces, control flow, verification, recovery, and termination.
-Model weights, benchmark tasks, evaluators, environments, and resource limits
-stay frozen.
+> 🎉 We're excited to share that **GUI-HARVEST** has been accepted to **ICLR 2027**!
+
+This repository contains the official implementation of **GUI-HARVEST**, a
+framework for automatically improving the executable harness of a GUI agent
+while keeping its underlying model frozen.
+
+GUI-HARVEST analyzes repeated GUI rollouts to identify recurring failures and
+propose targeted edits to prompts, memory, tool interfaces, or execution logic.
+It keeps an edit only when it passes fixed performance and behavior checks.
 
 ![GUI-HARVEST overview](assets/gui-harvest-overview.png)
 
@@ -150,3 +152,18 @@ python -m unittest discover -s tests -v
 ```
 
 More: `docs/METHOD.md`, `docs/CONFIGURATION.md`, `docs/ADAPTERS.md`.
+
+## Citation
+
+```bibtex
+@misc{yang2026guiharvest,
+  title         = {{GUI-HARVEST}: Self-Improving {GUI} Agents through Evidence-Driven Harness Evolution},
+  author        = {Yang, Geyi and Qu, Zikun and Li, Xiang and Wang, Zhiyong and Zhang, Min and Zeng, Shipei and Dai, Zhongxiang},
+  year          = {2026},
+  eprint        = {2610.00948},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2610.00948},
+  url           = {https://arxiv.org/abs/2610.00948}
+}
+```

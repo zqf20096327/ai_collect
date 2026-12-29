@@ -7,7 +7,7 @@
 
 [![Stars](https://img.shields.io/github/stars/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/commits)
-[![Tools](https://img.shields.io/badge/tools-266-blue?style=flat-square)](#目录)
+[![Tools](https://img.shields.io/badge/tools-278-blue?style=flat-square)](#目录)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
@@ -16,12 +16,12 @@
 ## 目录
 - 💬 [Chatbot](#chatbot)（16）
 - 🧑‍💻 [CodeAssistant](#codeassistant)（7）
-- 🛠️ [Develop Tool](#develop-tool)（98）
-- 🏠 [Local](#local)（8）
-- 🎁 [Other](#other)（111）
+- 🛠️ [Develop Tool](#develop-tool)（103）
+- 🏠 [Local](#local)（12）
+- 🎁 [Other](#other)（113）
 - 🔍 [Search](#search)（9）
 - 🌐 [Search Engine](#search-engine)（4）
-- 🎨 [Text to Image](#text-to-image)（13）
+- 🎨 [Text to Image](#text-to-image)（14）
 
 
 <a id="chatbot"></a>
@@ -64,7 +64,7 @@
 | [通义灵码](https://www.tongyilingma.com/) | 阿里云 |
 
 <a id="develop-tool"></a>
-## 🛠️ Develop Tool(98)
+## 🛠️ Develop Tool(103)
 
 > 面向开发者的效率工具
 
@@ -74,6 +74,7 @@
 | [A7s Builder](https://builder.a7s.ai/) | A7s.ai |
 | [Actions CI/CD Security &amp; Cost MCP](https://github.com/xiaomo945/actions-cicd-security-cost-mcp) | Flying Hippo |
 | [Adspy (adspy.sh)](https://www.adspy.sh) | BURIZA |
+| [Agent Parts MCP](https://agentparts.dev/data/mcp/) | Agent Parts |
 | [Agent QA](https://github.com/vostride/agent-qa) | Vostride |
 | [agentest](https://github.com/srpadmanabhuni/agentest) | AiEnsured |
 | [AgentFEM](https://github.com/haoming-luo/agentfem) | Haoming Luo |
@@ -104,6 +105,7 @@
 | [EU DORA RoI Validator MCP](https://github.com/xiaomo945/eu-dora-roi-xbrl-csv-validator-mcp) | Flying Hippo |
 | [EU PPWR Empty Space Optimizer MCP](https://github.com/xiaomo945/eu-ppwr-box-empty-space-mcp) | Flying Hippo |
 | [2027 EU Trade Preflight API &amp; MCP](https://github.com/xiaomo945/eu-trade-preflight-api) | Flying Hippo |
+| [FinHot](https://finhot.wangdada8208.xyz/en/agent) | wangdada8208 |
 | [Forgetless](https://forgetless.pzza.works) | pzzaworks |
 | [Fork (fork.zone)](https://fork.zone) | Fork |
 | [Free LLM API Hub](https://freellmapihub.com/) | pacocartones |
@@ -132,6 +134,7 @@
 | [Orkas](https://github.com/Orkas-AI/Orkas) | Orkas-AI |
 | [OursMeme Perpetual DEX MCP](https://ours.meme/en/agent) | OursMeme |
 | [Oversia AI Notice](https://github.com/sentinel-governance/ai-notice) | Sentinel Governance Ltd |
+| [PageFacet](https://pagefacet.dev) | PageFacet |
 | [PCI DSS Script Inventory MCP](https://github.com/xiaomo945/pci-dss-script-inventory-mcp) | Flying Hippo |
 | [RedactMint](https://redactmint.pages.dev) | Keplerrrrrrrr |
 | [Roblox GUI Maker](https://robloxguimaker.dev/) | Roblox GUI Maker |
@@ -143,7 +146,9 @@
 | [SoloPup Memory (public beta)](https://github.com/OakcoderX/solopup-memory) | OakcoderX |
 | [Supabase Postgres RLS Linter MCP](https://github.com/xiaomo945/supabase-postgres-rls-linter-mcp) | Flying Hippo |
 | [System One API](https://system-one.dev/en) | System One |
+| [TabRetake](https://github.com/gnawbit/tabretake) | gnawbit |
 | [Tale](https://github.com/tale-project/tale) | Tale |
+| [TranscriptFeed](https://transcriptfeed.com/) | TranscriptFeed |
 | [BookClean QBO &amp; Dext OCR Auditor](https://tryouraitools.com/tools/bookclean-qbo-auditor/) | TryOurAITools |
 | [2027 EU GPSR Product Safety Compliance Checker](https://tryouraitools.com/tools/eu-gpsr-compliance-checker/) | TryOurAITools |
 | [EUDRGeo Local EUDR GeoJSON Validator](https://tryouraitools.com/tools/eu-eudr-geojson-validator/) | TryOurAITools |
@@ -170,23 +175,27 @@
 | [YYLO](https://github.com/yylo-dev/yylo) | yylo-dev |
 
 <a id="local"></a>
-## 🏠 Local(8)
+## 🏠 Local(12)
 
 > 本地部署与私有化运行
 
 | Name | Creator |
 |---|---|
+| [AudioSmith](https://actnow.dev/audiosmith) | ActNow |
 | [CanIRunLocal](https://canirunlocal.si) | OnDevice Labs |
 | [ClapClip Transcript](https://www.clapclip.net/transcript) | ClapClip |
 | [Cue by Sophon](https://heycue.io) | Sophon LLC |
 | [Cue Office](https://cueoffice.ai) | Sophon LLC |
+| [Dicta](https://actnow.dev/dicta) | ActNow |
 | [Ollama](https://github.com/ollama/ollama) | Unknown |
 | [OrbitCore AI](https://orbitcoreai.app) | OrbitCore AI |
 | [Refto](https://refto.one/) | ActNow |
+| [RunOnMine](https://runonmine.com) | RunOnMine |
 | [rust-norion](https://github.com/yanghao1143/rust-norion) | yanghao1143 |
+| [VoxtMini](https://actnow.dev/voxtmini) | ActNow |
 
 <a id="other"></a>
-## 🎁 Other(111)
+## 🎁 Other(113)
 
 > 其他实用 AI 服务
 
@@ -242,6 +251,7 @@
 | [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) | Improvado |
 | [InnerCanvas](https://innercanvas.app) | InnerCanvas |
 | [kdpbook.io](https://kdpbook.io) | Arsène Huot |
+| [Kitfold](https://kitfold.dev/) | Kitfold |
 | [Klarr](https://www.klarr.net/en) | EDIREF |
 | [Kleo AI](https://kleooai.com) | Kleo AI |
 | [LinkedCamp MCP](https://docs.linkedcamp.com/mcp/overview) | LinkedCamp |
@@ -263,6 +273,7 @@
 | [PDF AI by Sophon](https://sophoninc.com/pdf-ai) | Sophon LLC |
 | [Pepys Transcribe](https://pepys.co/) | Pepys |
 | [pitchboom.io](https://pitchboom.io) | Arsène Huot |
+| [PPCDraft](https://ppcdraft.com/) | PPCDraft |
 | [Prompt Generator](https://trypromptgenerator.com) | Nick Launches |
 | [Pulse](https://pulsecorp.co) | Pulse |
 | [QuestionPunk](https://www.questionpunk.com/) | QuestionPunk |
@@ -334,7 +345,7 @@
 | [FindAIforWork](https://findaiforwork.com) | FindAIforWork |
 
 <a id="text-to-image"></a>
-## 🎨 Text to Image(13)
+## 🎨 Text to Image(14)
 
 > 文本生成图像
 
@@ -345,6 +356,7 @@
 | [APPLORE](https://applore.app/ai-app-icon-generator) | APPLORE |
 | [flux](https://flux-ai.io/) |  |
 | [HairWow](https://www.gohairwow.com/) |  |
+| [ImgAI](https://imgai.ai/) | ImgAI |
 | [Lunalisa](https://luna-lisa.art) | Lunalisa |
 | [MakeImg](https://makeimg.ai/) | MakeImg |
 | [ModelSnap](https://modelsnap.app/) | Cody |

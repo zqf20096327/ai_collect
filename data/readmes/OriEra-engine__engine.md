@@ -31,12 +31,14 @@
 
 ## 这是什么
 
+**为深空自主机器人准备的确定性训练场，也是普通人用想象力造世界的引擎。**
+
 > **能力现状先查这张表**：[docs/CAPABILITY-STATUS.md](docs/CAPABILITY-STATUS.md) —— 11 层、五端、八赛道的每一项能力都逐行标了 **✅ 实装 / 📋 规划 / 🔒 预留** 与证据路径；README 里出现的每个能力名词都能在表里找到对应行，📋 / 🔒 不当已实现讲。
 
 
 **不重造物理引擎，不重造数据集格式**——把自己做成便宜、可复位、可回放的训练场（world as benchmark）。物理与数据出口对接开源标准：[Rapier](https://rapier.rs) 3D 接触物理 × [LeRobotDataset v2.1](https://huggingface.co/docs/lerobot) 训练数据导出 × [Gymnasium](https://gymnasium.farama.org) Python 桥。
 
-**这是同一个内核的两个档位**：世界引擎档（demo 01–14 + 16 号高斯展馆：AI NPC、生成式世界、影游、3DGS）与训练场档（15 号具身仿真台，world as benchmark）跑在同一个 11 层内核上——八条产业赛道共用一套内核的叙事见 [docs/VERTICALS.md](docs/VERTICALS.md)。
+**这是同一个内核的两个档位**：世界引擎档（demo 09/12 + 已归档的 10/11/13 叙事 demo：AI NPC、生成式世界）与训练场档（15 号具身仿真台，world as benchmark）跑在同一个 11 层内核上——八条产业赛道共用一套内核的叙事见 [docs/VERTICALS.md](docs/VERTICALS.md)。
 
 **15 号具身仿真台（旗舰）**：一套物理，四个入口，导出轨按入口如实分流——
 
@@ -63,27 +65,16 @@ OriEra 不是又一个游戏引擎。我们要做的是：在 PC、手机、网�
 
 **🌐 https://oriera-engine.github.io/engine/**
 
-18 个可玩 demo，浏览器直接打开：
+4 个核心 demo（另有 3 个叙事 demo 已归档至 examples-archive/），浏览器直接打开：
 
 | Demo | 展示 | 打开 |
 |---|---|---|
-| 01 Hello Triangle | L1 PAL + WebGPU 清屏三角形 | [▶](https://oriera-engine.github.io/engine/examples/01-hello-triangle/index.html) |
-| 02 ECS Spawn | 20 万粒子 SoA ECS | [▶](https://oriera-engine.github.io/engine/examples/02-ecs-spawn/index.html) |
-| 03 Physics Sandbox | 重力 + 碰撞 + 鼠标拖拽 | [▶](https://oriera-engine.github.io/engine/examples/03-physics/index.html) |
-| 04 Agent Chat | 自然语言控制粒子 | [▶](https://oriera-engine.github.io/engine/examples/04-agent-chat/index.html) |
-| 05 glTF Model | Three.js 加载 Duck 模型 | [▶](https://oriera-engine.github.io/engine/examples/05-gltf-model/index.html) |
-| 06 Agent × Physics | 聊天指挥物理世界 | [▶](https://oriera-engine.github.io/engine/examples/06-agent-physics/index.html) |
-| 07 WebGPU 1M Particles | 100 万粒子 GPU compute | [▶](https://oriera-engine.github.io/engine/examples/07-webgpu-particles/index.html) |
-| 08 ECS Visualizer | 交互式 ECS 检视器 | [▶](https://oriera-engine.github.io/engine/examples/08-ecs-visualizer/index.html) |
 | 09 Full Architecture | L0–L7 全链路架构可视化闭环 | [▶](https://oriera-engine.github.io/engine/examples/09-full-arch/index.html) |
-| 10 Word Spirit 言灵世界 | AI 原生小游戏：自然语言改写物理法则 | [▶](https://oriera-engine.github.io/engine/examples/10-word-spirit/index.html) |
-| 11 Corner Café 隅角咖啡馆 | 3D AI NPC：大模型对话 + 长期记忆 + AI 导演 | [▶](https://oriera-engine.github.io/engine/examples/11-ai-cafe/index.html) |
+| 10 Word Spirit 言灵世界 | AI 原生小游戏：自然语言改写物理法则 | [▶](https://oriera-engine.github.io/engine/examples-archive/10-word-spirit/index.html) （已归档） |
+| 11 Corner Café 隅角咖啡馆 | 3D AI NPC：大模型对话 + 长期记忆 + AI 导演 | [▶](https://oriera-engine.github.io/engine/examples-archive/11-ai-cafe/index.html) （已归档） |
 | 12 Memory Atlas 记忆星图 | 离线 NPC 记忆写入、检索与时间衰减可视化 | [▶](https://oriera-engine.github.io/engine/examples/12-memory-atlas/index.html) |
-| 13 Generative Gallery 生成式画廊 | 一句话主题 → L8 文生图/文生 3D → L4 热替换装帧小 3D 世界 | [▶](https://oriera-engine.github.io/engine/examples/13-genai-gallery/index.html) |
-| 14 Frame Hunter 帧猎 | 跑酷答题游戏：三车道跑酷 + 谬误之门 + Boss 战，BKT 知识追踪，全离线 2.3MB | [▶](https://oriera-engine.github.io/engine/frame-hunter/index.html) |
+| 13 Generative Gallery 生成式画廊 | 一句话主题 → L8 文生图/文生 3D → L4 热替换装帧小 3D 世界 | [▶](https://oriera-engine.github.io/engine/examples-archive/13-genai-gallery/index.html) （已归档） |
 | 15 Embodied Sim 具身仿真台 | **rapier3d 接触物理机械臂桌面抓放**：键鼠遥操作/脚本演示 + 六预设卡片墙换装；数据导出走 Studio 工作台或 CLI（独立打开时「导出」置灰） | [▶](https://oriera-engine.github.io/engine/examples/15-embodied-sim/index.html) |
-| 16 高斯展馆 Gaussian Hall | **实验性 3DGS 查看器**：标准 PLY 进、EWA 泼溅出，CC0 真扫描 + 程序化花瓣环，拖入 .ply 即换展品；JS 镜像与 Rust 共读金样对拍 | [▶](https://oriera-engine.github.io/engine/examples/16-gaussian-hall/index.html) |
-| 17 秘林咖啡馆 Myth Café | **经营小游戏**：Hyper3D 资产怪兽常客点单，裸 WebGL2 Cook-Torrance PBR + 蒙皮管线同源渲染，离线可玩（资产不入库，缺文件自动降级占位兽） | [▶](https://oriera-engine.github.io/engine/examples/17-myth-cafe/index.html) |
 | 18 危化泄漏处置 Hazard Valve | **垂直切片**：4-DOF 臂关阀 → 浓度降到阈值 → 撤到安全位，四条连续保持 2 s 判成；HUD 四数 +「差哪一条」人话理由 + 时间轴可拖动回放（一阶简化模型，非 CFD） | [▶](https://oriera-engine.github.io/engine/examples/18-hazard-valve/index.html) |
 
 ## 架构
@@ -150,7 +141,7 @@ graph TB
 | 引擎主语言 | Rust（L1–L7、L9 实时层） |
 | Web 分发 | Wasm + WebGPU（wgpu 统一后端） |
 | 对象模型 | ECS（SoA 布局，TypedArray 参考实现已跑） |
-| 渲染 | wgpu / WebGPU；高斯泼溅 CPU 参考内核 `oriera-splat`（实验性：标准 3DGS PLY → EWA 泼溅，逐字节可复现），GPU 路径与 3DGS 神经渲染在路线图 |
+| 渲染 | wgpu / WebGPU；3DGS PLY 解码（`oriera_asset::ply`，数据层）；泼溅渲染内核已随瘦身移除，3DGS 神经渲染在路线图 |
 | 物理 | rapier2d / rapier3d（纯 Rust，`rigid`/`rigid3d` feature；Jolt 评估后不做），Web 参考实现已跑 |
 | Agent | LangGraph + MCP 协议（v1 规则解析，未来接 LLM） |
 | 契约 | Protobuf + JSON Schema 2020-12 |

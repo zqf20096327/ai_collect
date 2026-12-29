@@ -89,6 +89,38 @@ Edit the prompt and sampling parameters at the top of `inference.py`, then run:
 ```bash
 python inference.py
 ```
+
+### 4. Finetune
+
+Turns the published [Seed-0.5B](https://huggingface.co/merterbak/Seed-0.5B) weights into a chat model in two stages with TRL. First SFT on 150K English conversations from [Smol-SmolTalk](https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk), then DPO on roughly 45K preference pairs from [UltraFeedback](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized).
+
+```bash
+python src/finetune.py sft
+python src/finetune.py dpo
+```
+
+SFT uses the Instruct tokenizer and model code with the original base weights. It groups conversations by length to reduce padding. DPO computes reference scores for both splits from the saved SFT model before training or resuming.
+
+Models are saved to `out/Seed-0.5B-SFT` and `out/Seed-0.5B-Instruct`. If a run is interrupted, the same command continues from the last checkpoint. The original run used an A100 40GB with BF16. SFT took about 9.5 hours and DPO about 4 hours.
+
+Supported commands:
+- `--batch_size` (gradient accumulation adapts so that each step still uses 32 examples)
+- `--output_dir`
+
+### 5. Benchmark
+
+Runs PIQA, ARC Easy, HellaSwag, ARC Challenge and IFEval on Seed-0.5B-Instruct and Qwen2.5-0.5B-Instruct with lm-evaluation-harness, then prints the scores as a table.
+
+```bash
+python src/benchmark.py
+```
+
+Supported commands:
+- `--models` (Hugging Face names or local folders like `out/Seed-0.5B-Instruct`)
+- `--tasks`
+- `--limit` (number of questions per task for a quick test)
+- `--output`
+
 ## Benchmarks
 
 [Seed-0.5B-Instruct](https://huggingface.co/merterbak/Seed-0.5B-Instruct) finetuned with SFT and DPO.

@@ -163,7 +163,7 @@ va stop
 | Emotion | `happy`, `angry`, `sad` |
 | Interaction | `laugh`, `pet`, `kiss` |
 | Pose | `pose`, `pose-heart`, `pose-hero` |
-| Idle | `idle`, `idle-look`, `idle-stretch` |
+| Idle | `idle`, `idle-look`, `idle-shift` |
 
 Ask the bound agent to dance, choose a dance in the menu, or call an action by ID. Requests with no specific dance rotate through supported routines. `va act dance` plays the classic routine. Side step and arm swing, alternating knee lifts, and forward and back taps use the model's thigh, knee, and ankle bones to keep the supporting foot planted. Switch to `va view full` to see the footwork.
 
@@ -192,7 +192,7 @@ Choose a theme under **Desktop Avatar → Theme** (桌面角色 → 界面主题
 
 Import PMX, VRM, GLB, glTF, FBX, or OBJ in Settings or with `va model "/path/to/character.vrm"`. Keep external textures, `.bin`, and `.mtl` files next to the model with their relative paths intact. Run `va model-check "/path/to/character.glb" --json` to inspect visible geometry, bones, morph targets, and animation clips. VA checks rendering before switching models and reports missing textures.
 
-Use **Settings → Model Library** (设置 → 模型库) to search, preview, and apply avatars. VA ships with the default Cover Avatar. Select **Download and preview** or **Download and use** to get an optional avatar from [VA Models](https://github.com/yincongcyincong/VA-models). Once downloaded it is available offline. You can also use **Preview Local File** (预览本机文件…) for your own models.
+**Settings → Model Library** shows the Cover Avatar and ten standard AI Girls by default. VA ships with the Cover Avatar. Choose **Download and preview** or **Download and use** to get an AI Girl from [VA Models](https://github.com/yincongcyincong/VA-models) for offline use. Search by name to find other catalog avatars and imported packs, or use **Preview Local File** to open a model on your computer.
 
 ![Model Library with a 3D preview, search, and import controls](docs/screenshots/model-library.png)
 
@@ -259,12 +259,14 @@ Open **Settings → Agent Integration** (设置 → 智能体接入) or run `va 
 
 ### Multiple avatars and agent activity
 
-Open **Settings → Desktop Avatar → Multiple avatars**, enter a profile ID such as `luna`, and click **Create or open**. Choose a model and link a different agent session in the new window. Each avatar runs in a separate process and keeps its own position, model selection, prompt, actions, voice settings and sessions. Downloaded model files and speech runtimes are shared. Close avatars individually and reopen them from the list.
+Link the host avatar to a session in **Settings → Agent Integration → Local Agent**. Under **Multi-avatar conversations**, select an existing avatar or choose **New avatar** and enter a profile ID. Click **Add to this session**. Use **Open avatar settings** to choose a model and voice.
 
-The original profile is `default`. Other profiles use `VA Desktop/profiles/role-<id>/` under the application data directory. IDs are independent of display names and use lowercase English letters. Use distinct names and sessions, and enable name wake-up on each listening avatar.
+The original profile is `default`. Other profiles use `VA Desktop/profiles/role-<id>/` under the application data directory. IDs are independent of display names and use lowercase English letters. Use names that sound distinct. Each avatar keeps its own model, position, voice and persona.
+
+**Address one avatar.** With Luna as host, enable her microphone and read-aloud. Add Ray and say “Ray, tell me a story.” Ray answers in his own voice. You can also call his name and follow up within eight seconds.
 
 ```bash
-va --profile luna start
+va config run group-join '{"id":"luna"}' --json
 va --profile luna settings
 va --profile luna status --json
 va --profile luna act wave
@@ -272,41 +274,63 @@ va config run profile-list --json
 va --profile luna quit
 ```
 
-VA shows work stages beside the avatar name when Codex, Claude Code, DeepSeek Harness or OMP writes a recognized event. Click a badge with an arrow to open its session. **Needs input** depends on the client logging a request. Review and approve it in the original client. Other agents can show start and finish states for requests sent through VA. Activity gestures yield to speech and explicit actions. With reply narration on, replies that arrive from a session's own client are announced briefly by default: VA reads one line with the agent name and the first sentence of the reply. Set **Session reply narration** to **Read in full** to hear whole replies. If an editor or terminal is in front and you used the keyboard or mouse in the last minute, VA shows the full reply as a bubble and nods instead of speaking. In other apps, it announces as usual. When an agent waits for your approval or answer, VA says so once, even while you are typing. Sessions that finish within 3 seconds of each other share one line. While another app uses the microphone, or Zoom, Teams, Tencent Meeting, Lark, DingTalk or Webex is in front, VA shows bubbles only, without speech or gestures. The VA role prompt asks agents to state the outcome in the first sentence. Each of these rules can be turned off in **Desktop Avatar → Appearance and controls**, or with the `desktop` config fields `quietInMeetings`, `quietWhileFocused`, `announceWaiting`, `mergeAnnouncements` and `outcomeFirst`. Replies to messages sent through VA are read in full. Turn the stage badges off in **Desktop Avatar → Appearance and controls**.
+VA shows work stages beside the avatar name when Codex, Claude Code, DeepSeek Harness or OMP writes a recognized event. Click a badge with an arrow to open its session. **Needs input** depends on the client logging a request. Review and approve it in the original client. Other agents can show start and finish states for requests sent through VA. Activity gestures yield to speech and explicit actions. With reply narration on, replies that arrive from a session's own client are announced briefly by default: VA reads one line with the agent name and the first sentence of the reply. Set **Session reply narration** to **Read in full** to hear whole replies. If an editor or terminal is in front and you used the keyboard or mouse in the last minute, VA shows the full reply as a bubble and nods instead of speaking. In other apps, it announces as usual. When an agent waits for your approval or answer, VA says so once, even while you are typing. While another app uses the microphone, or Zoom, Teams, Tencent Meeting, Lark, DingTalk or Webex is in front, VA shows bubbles only, without speech or gestures. The VA role prompt asks agents to state the outcome in the first sentence. Each of these rules can be turned off in **Settings → Agent alerts**, or with the `desktop` config fields `quietInMeetings`, `quietWhileFocused`, `announceWaiting` and `outcomeFirst`. Replies to messages sent through VA are read in full. Turn the stage badges off in **Settings → Agent alerts**.
 
-Start one MCP server per profile with `va --profile luna mcp`. Use `va_config_run` for `profile-list`, `profile-open` and `profile-close`. The last two accept `{"id":"luna"}`. If you already use the DeepSeek desktop plugin, sync the role again and restart DeepSeek Harness for profile-aware prompts.
+One `va mcp` server can manage multiple profiles. Use `va_profile_list` for profile IDs and `va_group_status` for group membership. For group tools, set the top-level `profile` to the host and `id` to the member you want to add or remove. For configuration, actions, speech and photos, set `profile` to the target avatar. Omit it to use the server’s startup profile, normally `default`. Call `va_config_get` with `{"profile":"ray","section":"agent"}` to see Ray’s host and child session. A profile with `groupHost` is managed by the host even when its standalone mode is `off`. Use `va_profile_open` with `{"id":"ray","settings":false}` to launch a saved avatar without opening settings.
 
-### Avatar collaboration
+If you already use the DeepSeek desktop plugin, sync the role again and restart DeepSeek Harness for profile-aware prompts.
 
-Under **Agent Integration → Local Agent**, link each avatar to a different session and enable **Allow this avatar to send and receive team tasks** on each one. It is off by default. Refresh the team to check availability. For a shared project, select the same working directory for each agent.
+### Group chat and theater
 
-Try “Ask Luna what could go wrong”, “Discuss with Luna, Ray: how should we test login?” or “Assign review to Luna, testing to Ray” via `va chat` or the agent microphone. Use distinct wake names when several avatars are listening. For precise control, choose one task at a time.
+When the host switches sessions, the cast follows. Joining disables the avatar’s previous connection and preserves its history. Removing it leaves that connection off. Avatars already linked to the same session join automatically. Use **Follow this session** to let the host control future switches. The host can choose **Automatic**, **Group chat**, **Theater** or **Opt out**.
+
+One microphone is enough. If name wake-up is enabled, start with an avatar’s name.
+
+- “Ray, where should we go?” Only Ray replies.
+- “Luna, what do you all think? Everyone gets a turn.” Group chat allows up to six lines.
+- “Luna, ask Ray and Sam to act out a forest adventure.” Only Ray and Sam perform, with up to twelve lines.
+
+When all avatars share one session, VA sends their personas and supported gestures to the host agent in one request. Each avatar takes its turn with its own bubble, expressions and gestures. Enable read-aloud on the host to hear each avatar’s own voice. **Stop conversation** cancels the remaining lines.
 
 ```bash
-va team list --json
-va team send luna "What could go wrong with login?"
-va team discuss "How should we test login?" luna ray
-va team assign "Login" luna "Review the changes" ray "Check test coverage" --first "Inspect the implementation"
-va team status --json
-va team cancel <task-id>
+va config run group-status --json
+va chat "Everyone, act out a forest adventure" --speak
+va config run group-stop
 ```
 
-A direct message goes to one avatar. In a discussion each avatar sees excerpts from earlier replies. Assignments run in parallel after the optional lead step. The initiator summarizes discussion and assignment results. Use up to six teammates. Each command returns a task ID immediately. Check progress and individual replies under **Avatar collaboration** or with `va team status <task-id>`. Avatars with narration enabled take turns speaking.
+Use `va_config_set` to change `desktop.groupMode` (`auto`, `group`, `theater` or `off`). MCP’s `va_config_run` supports `group-join`, `group-leave`, `group-status`, `group-chat`, `group-play` and `group-stop`. Inside an already bound session, use `group-play` to perform a script directly. Calling `group-chat` there would request another turn from the same session.
 
-Tasks and report excerpts enter the selected sessions, which may use cloud services. Avoid secrets. Agent permissions stay unchanged. A completed step means a reply arrived. Check the evidence for edits and tests, especially on read-only connections. Canceling cannot undo completed actions. VA keeps up to 20 tasks in memory until collaboration is disabled, the session changes or the app exits. Agent chat histories remain separate.
+### Direct independent sessions from one host
 
-Use `va_team_list`, `va_team_start`, `va_team_status` and `va_team_cancel` via MCP. When calling from the initiator's bound session, use `--collect` or `collect: true` for assignments and discussions, omit `--first` and summarize the results in that session. This avoids reopening an active conversation. To opt in via CLI, use `va --profile luna config set desktop '{"teamEnabled":true}'`.
+In **Multi-avatar conversations**, select a profile and its 3D model. **Share host session** is the default. Choose **New independent session** to create a separate agent thread on its first speaking turn, or **Link existing child session** and enter its ID. Only the host needs microphone access. Use **Open saved profile** to reopen an avatar with its previous assignment.
+
+```bash
+va config run group-assign '{"id":"ray","agent":{"provider":"claude","newSession":true}}' --json
+va config run group-assign '{"id":"luna","agent":{"provider":"codex","newSession":true}}' --json
+va config run group-status --json
+va config run group-direct '{"orders":[{"role":"ray","instruction":"Suggest a weekend hike"},{"role":"luna","instruction":"Point out one risk with that route"}]}' --json
+```
+
+Run the two assignments once. To resume a thread, replace `"newSession":true` with `"sessionId":"your-session-ID"`. Each independent avatar needs a different session. The optional `avatar.id` or `avatar.path` selects the 3D asset. Use `agent.model` for the language model on supported agents. Switching the host session preserves the independent threads.
+
+The host can call `va_group_assign` and `va_group_direct` directly or use MCP `va_config_run` with `group-assign` and `group-direct`. Send up to 12 ordered entries. Use `instruction` for independent actors and `text` for shared ones. Each independent session receives its own task, persona and up to four previous lines from the round. The first avatar can start speaking while the next one writes a reply. Avatars can synthesize speech in parallel, but each waits for the previous speaker to finish in the specified order. Set `"speak":false` for bubbles only. VA checks microphone transcripts against current and recent spoken lines locally to filter echoes, including lines that span two speakers. With the microphone and echo cancellation enabled, say “stop” during group chat or theater, even with name wake-up enabled. You can also use `va_group_stop`. Stopping cancels the whole group’s pending speaking tasks and discards any remaining lines. Completed requests may remain in the agents’ histories.
+
+With [VA Skill](skills/va-desktop/SKILL.md) or MCP connected, try this in the linked host session.
+
+> Check my VA profiles. Give ray a Claude session and luna a Codex session. Reuse matching sessions where available. Have ray suggest a weekend hike, then ask luna to point out one risk with that route. Read the replies in order using their own voices. Keep the microphone off.
+
+| Task | MCP tools |
+| --- | --- |
+| List, open and close profiles | `va_profile_list`, `va_profile_open`, `va_profile_close` |
+| Link a shared avatar, assign an independent session or remove a member | `va_group_join`, `va_group_assign`, `va_group_leave` |
+| Check membership, send speaking tasks, play a script or stop | `va_group_status`, `va_group_direct`, `va_group_play`, `va_group_stop` |
+| Inspect schemas, read and edit one avatar’s settings or run a configuration operation | `va_config_list`, `va_config_get`, `va_config_set`, `va_config_run` |
 
 ### Bind and Open a Local Session
 
 In Codex, load the [va-desktop skill](skills/va-desktop/SKILL.md) and ask to bind VA, or run `va chat-bind-current --json`. VA discovers the current session ID and working directory and launches the app if necessary. For MCP, use `va_config_run` with the `chat-bind-current` operation and provide the current session ID as `parameters.id` when needed. The binding confirmation stays in the chat. Subsequent replies follow the display and narration settings.
 
-A new binding replaces the previous one by default. To listen to multiple sessions, turn on **Allow Multiple Session Bindings** (允许多会话绑定) under **Local Agent**. The current send target receives messages and microphone input. All actively bound sessions can display replies. Turning the option off keeps the current target active and leaves the other sessions in history.
-
-```bash
-va config set agent '{"localAgent":{"allowMultipleSessions":true}}' --json
-va config set agent '{"localAgent":{"allowMultipleSessions":false}}' --json
-```
+VA listens to one session at a time. Previous sessions remain in history for later use.
 
 **Create Session** (创建会话) opens the selected agent with the saved working directory. Codex tries the ChatGPT desktop app first and falls back to a terminal. Claude Code opens in a terminal with a pre-generated session ID and binds automatically. For a new Codex or OMP session, you can send the first message and then bind by full ID. Codex CLI shows session information under `/status`. Claude Code uses the same ID for `claude --resume`. [Codex session information](https://developers.openai.com/blog/mastering-codex-remote-for-engineering) · [Claude Code commands (Chinese)](https://code.claude.com/docs/zh-CN/commands)
 
@@ -354,6 +378,8 @@ In an MCP client, set the `agent` section with `va_config_set` and the patch `{"
 
 Edit the role, speaking style, and action instructions in **Settings → Desktop Avatar → Avatar Prompt** (设置 → 桌面角色 → 角色 Prompt). `{{actionCommands}}` expands into the commands supported by the current model and action configuration. The prompt is stored in `~/Library/Application Support/VA Desktop/settings.json` on macOS. Upgrading VA merges legacy persona and integration instructions into this field.
 
+VA adds shared-session rules when it builds the prompt and leaves your saved persona intact. The selected avatar keeps its own personality and speaking style. Ask Luna “What do you think of Ray?” and only Luna should answer. Ask “Luna and Ray, say hello together” and the agent may control both avatars.
+
 Use `va config set character '{"prompt":"Your prompt"}'` or MCP's `va_config_set` to edit it. Run `va prompt` for the local-agent version or `va prompt --voice` for the Doubao and bot-channel version. In a bound Doubao chat, **Sync Avatar Capabilities** sends an updated prompt. OpenClaw uses the plugin's `workspacePrompt` setting. [How prompts trigger actions (Chinese)](docs/agent-custom-actions.md#对话如何触发动作)
 
 On macOS, integration settings are stored in `~/Library/Application Support/VA Desktop/agent.json`. Run `va integration` with `off`, `local`, `doubao-client`, `astrbot`, or `openclaw` to select a mode. For a custom agent, set `localAgent.custom.command` to the absolute executable path and pass arguments in `args`. VA sends one JSON line containing `message`, `prompt`, and `sessionId` on stdin. The adapter writes JSON with `reply` and `sessionId` to stdout. Screen observation requests use a null `sessionId` and include `image.mime` and Base64-encoded `image.data`.
@@ -366,7 +392,7 @@ On Windows, choose the system recognizer or SenseVoice and a language in **Setti
 
 To require a name, open **Agent Integration → Local Agent → Talk to your agent**, select **Require the avatar name before sending**, and start listening. Say “Luna, run the tests” or say “Luna” and give one instruction within eight seconds. VA strips the name before sending and returns to waiting after one command. Restart listening after changing the name or the switch.
 
-The microphone stays active while listening. VA matches the name at the beginning of locally transcribed speech and discards unmatched speech before sending. Set the option with `va --profile luna config set voice '{"wakeByName":true}'`. This does not start recording. With the default setting, VA sends each finalized transcript to the current session. With reply narration enabled and echo cancellation available, speak during a reply to stop its narration while the avatar continues its current action. If echo cancellation is unavailable, listening resumes after narration ends.
+Say the name and request together, or say the name and follow up within eight seconds. VA checks the start of each local transcript and discards unmatched speech. For Chinese names of two or more characters, one character may differ if the Mandarin pronunciation and tone match. Choose distinct pronunciations for avatars listening together. Set the option with `va --profile luna config set voice '{"wakeByName":true}'`. This does not start recording. With the default setting, VA sends each finalized transcript to the current session. With reply narration enabled and echo cancellation available, speaking again stops the current avatar’s narration and discards its remaining sentences and queued audio. A late reply to the previous voice request will not be read aloud. In a solo conversation, agent tasks and avatar actions continue. If echo cancellation is unavailable, listening resumes after narration ends.
 
 On macOS, when voice interruption is available, VA requests a final transcript after detecting roughly 720 ms of continuous silence. The `agent-voice-status` command reports whether interruption is available (`canInterrupt`) and whether one is in progress (`interrupting`). Listening is off by default. Stop it from Settings, the VA menu, or the CLI. Quitting VA or changing the selected agent or binding stops the listener.
 
@@ -550,7 +576,7 @@ With the default URL and port 9880 free, VA starts a local GPT-SoVITS v2 worker 
 
 The optional runtime lives in `gpt-sovits-runtime` under VA Desktop's application data folder. It needs a compatible `.venv`, [upstream source](https://github.com/RVC-Boss/GPT-SoVITS/tree/6d51ffceafbf240145619af4c92408a6e54b7924) in `source` with default v2 weights, HuBERT, RoBERTa, fast_langdetect and G2PW models in their upstream locations, and local `nltk_data` for English. These assets are not bundled. Run `node scripts/benchmark-local-voices.mjs` in a development checkout for a silent local comparison.
 
-On Apple silicon Macs, the default CosyVoice2 URL enables local startup if port 50000 is free and a compatible MLX runtime is installed in `~/Library/Application Support/VA Desktop/cosyvoice2-runtime`. VA uses `.venv/bin/python` with the local model, HF cache and MLX audio overlay. The worker communicates over pipes, preloads model weights, caches two reference profiles in memory and streams longer lines. It exits on voice changes, app exit or five minutes of inactivity. Existing servers and custom URLs keep using HTTP.
+On Apple silicon Macs, the default CosyVoice2 URL enables local startup if port 50000 is free and a compatible MLX runtime is installed in `~/Library/Application Support/VA Desktop/cosyvoice2-runtime`. VA uses `.venv/bin/python` with the local model, HF cache and MLX audio overlay. The worker communicates over pipes, preloads model weights, caches two reference profiles in memory and streams longer lines. The 4 GiB MLX cache limit covers reusable buffers only. Model weights and active inference buffers consume additional memory. It exits on voice changes, app exit or five minutes of inactivity. Existing servers and custom URLs keep using HTTP.
 
 For a separate service, install and start it, then select its tab under **Settings → Voice**. Enter the service URL and select a reference recording. VA transcribes the reference on-device for CosyVoice2. The preview uses the VA desktop interface language.
 

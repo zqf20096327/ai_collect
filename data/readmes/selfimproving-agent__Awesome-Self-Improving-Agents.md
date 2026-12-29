@@ -208,6 +208,7 @@ depending on **which component is improved** during learning and adaptation.
   | 2026 | ANDES: Agent Native Data Evolving Synthesis Tool for Autonomous Instruction Alignment | arXiv | [paper](https://arxiv.org/abs/2606.01279) | [code](https://github.com/zzy1127/ANDES) |
   | 2026 | EvoGround: Self-Evolving Video Agents for Video Temporal Grounding | arXiv | [paper](https://arxiv.org/abs/2605.13803) | [code](https://github.com/minjoong507/EvoGround) |
   | 2026 | SIMIT: Self-Improving Vision-Language Models via Imagination at Test-Time | arXiv | [paper](https://arxiv.org/abs/2611.00053) | [code](https://github.com/monurcan/simit_paper) |
+  | 2026 | Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups | arXiv | [paper](https://arxiv.org/abs/2612.15369) | [code](https://github.com/dgtql/rci-learning-to-share) |
 
 </details>
 
@@ -250,6 +251,7 @@ depending on **which component is improved** during learning and adaptation.
   | 📅 Year | 📝 Title | 🏛️ Venue | 📄 Paper | 💻 Code |
   |------:|--------|--------|--------|--------|
   | 2023 | RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation | TMLR | [paper](https://arxiv.org/abs/2306.11706) | [code](https://github.com/keirp/automatic_prompt_engineer) |
+  | 2023 | RLTF: Reinforcement Learning from Unit Test Feedback | TMLR | [paper](https://arxiv.org/abs/2307.04349) | [code](https://github.com/Zyq-scut/RLTF) |
   | 2025 | Tool-Star: Empowering LLM-Brained Multi-Tool Reasoner via Reinforcement Learning | arXiv | [paper](https://arxiv.org/abs/2505.16410) | [code](https://github.com/RUC-NLPIR/Tool-Star) |
   | 2025 | CodeARC: Benchmarking Reasoning Capabilities of LLM Agents for Inductive Program Synthesis | COLM | [paper](https://arxiv.org/abs/2503.23145) | [code](https://github.com/Anjiang-Wei/CodeARC) |
   | 2025 | LLMs are Greedy Agents: Effects of RL Fine-tuning on Decision-Making Abilities | arXiv | [paper](https://arxiv.org/abs/2504.16078) | N/A |
@@ -298,6 +300,7 @@ depending on **which component is improved** during learning and adaptation.
   | 2026 | WorldEvolver: Self-Evolving World Models for LLM Agent Planning | arXiv | [paper](https://arxiv.org/abs/2606.30639) | N/A |
   | 2025 | NavMorph: A Self-Evolving World Model for Vision-and-Language Navigation in Continuous Environments | ICCV | [paper](https://arxiv.org/abs/2506.23468) | [code](https://github.com/Feliciaxyao/NavMorph) |
   | 2025 | EvoWorld: Evolving Panoramic World Generation with Explicit 3D Memory | arXiv | [paper](https://arxiv.org/abs/2510.01183) | N/A |
+  | 2025 | WALL-E: World Alignment by Neurosymbolic Learning Improves World Model-Based LLM Agents | NeurIPS | [paper](https://arxiv.org/abs/2504.15785) | N/A |
   | 2026 | RISE: Self-Improving Robot Policy with Compositional World Model | RSS | [paper](https://arxiv.org/abs/2602.11075) | [code](https://github.com/OpenDriveLab/RISE) |
 
   </details>

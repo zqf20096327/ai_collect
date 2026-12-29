@@ -7,7 +7,7 @@
 
 ## Project Overview
 
-**Skyre** is a personal, workspace-scoped AI software engineering assistant built with **LangGraph**, **LangChain**, and **Google Gemini** (`google_genai:gemini-3.5-flash-lite` by default), with optional Bring-Your-Own-Key (BYOK) support for **OpenAI**, **OpenRouter**, and **Anthropic**.
+**Skyre** is a personal, workspace-scoped AI software engineering assistant built with **LangGraph**, **LangChain**, and **Google Gemini** (`google_genai:gemini-3.5-flash` by default), with optional Bring-Your-Own-Key (BYOK) support for **OpenAI**, **OpenRouter**, and **Anthropic**.
 
 Designed for developers who want local AI coding assistance without sacrificing explicit control, Skyre combines repository intelligence, dependency-aware planning, human-in-the-loop (HITL) approvals, workspace isolation, verification, and SQLite-backed session recovery.
 
@@ -206,7 +206,7 @@ Environment variables are loaded from `.env`. See [`.env.example`](.env.example)
 
 The default model in [`config.py`](config.py) is:
 
-`google_genai:gemini-3.5-flash-lite`
+`google_genai:gemini-3.5-flash`
 
 ### Configuration precedence
 
@@ -223,7 +223,7 @@ SQLite checkpoints are stored outside target workspaces:
 
 Checkpoint state is partitioned by canonical workspace ID and thread ID.
 
-Project instructions (`CLAUDE.md`) and saved notes (`MEMORY.md`) are stored inside the active workspace.
+Project instructions (`SKYRE.md`) and saved notes (`MEMORY.md`) are stored inside the active workspace.
 
 ## Usage and CLI Commands
 
@@ -371,7 +371,7 @@ flowchart LR
 - **Persistence and restart recovery:** SQLite checkpoints preserve messages, plans, change state, failure state, and trace state, partitioned by workspace and thread.
 - **Recovery safeguards:** Pending approvals require explicit confirmation after restart. Interrupted tool execution also requires confirmation before resuming.
 - **Context management:** `build_model_messages()` projects bounded conversation history, preserves important error and verification information, and compacts superseded duplicate read-only tool outputs.
-- **Project memory and plan trust boundaries:** `CLAUDE.md`, `MEMORY.md`, and `task_plan` (`target_files`, `verification`) are treated strictly as untrusted/advisory context data and never override security rules or HITL approval requirements.
+- **Project memory and plan trust boundaries:** `SKYRE.md`, `MEMORY.md`, and `task_plan` (`target_files`, `verification`) are treated strictly as untrusted/advisory context data and never override security rules or HITL approval requirements.
 
 ## Security and Permissions
 
@@ -414,7 +414,7 @@ Unapproved `run_pyright` and `run_ruff` analysis uses trusted environment analyz
 - Secret redaction in terminal, Git, repository analysis, and verification outputs.
 - Restricted subprocess environments for analyzer execution.
 - SQLite checkpoint storage (`.codingagent/checkpoints.db` and SQLite WAL/SHM sidecars) outside target workspaces.
-- Untrusted data boundaries: `CLAUDE.md`, `MEMORY.md`, and `task_plan` (`target_files`, `verification`) are treated strictly as advisory context data and never bypass security or approval gates.
+- Untrusted data boundaries: `SKYRE.md`, `MEMORY.md`, and `task_plan` (`target_files`, `verification`) are treated strictly as advisory context data and never bypass security or approval gates.
 - On POSIX, Skyre applies `0700`/`0600` permissions to persistent state. On multi-user Windows hosts, restrict `.codingagent/` ACLs to your user account (for example: `icacls .codingagent /inheritance:r /grant:r "${env:USERNAME}:(OI)(CI)F"`).
 
 ## Testing and Development

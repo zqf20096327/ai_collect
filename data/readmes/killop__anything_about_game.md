@@ -939,6 +939,7 @@ Table of Contents
 - [animation-library](https://github.com/readyplayerme/animation-library)
 - [Gridwright Studio](https://gridwright.store/) - Pixel-art game asset packs (tilesets, characters, UI, icons, effects, isometric, music and SFX) for any engine, with free samples and free tool editions; full library by subscription.
 - [CSAF Core Systems Asset Factory](https://csaf.itch.io/) itch.io catalogue of game assets: tilesets, sprite packs, sound effects, music, UI kits, PSX low poly 3D characters and engine plugins, with free samplers (made with AI assisted tools, disclosed on every page)
+- [World Pixel UI](https://github.com/DLAte-1201/free-pixel-ui-godot-rpgmaker) Pixel UI packs for Godot 4.3+ and RPG Maker MZ/MV, with free samples, a Godot demo and 100 free icons (AI assisted: drawn by Python scripts written with LLM help, no image model); full packs are paid.
 
 ## Game-Design-Tool
 #### Collection
@@ -985,6 +986,7 @@ Table of Contents
 - [Online Tone Generator](https://theaudiostuff.com/tools/signal-generator/) Free browser tone, noise and sweep generator (sine, square, triangle, saw; white, pink, brown noise) with WAV export, no signup. 免费在线音频信号发生器，可导出 WAV。
 - [UI Sound Board](https://anipixels.github.io/tools/ui-sound-board/) Free browser board to play 133 game UI sound effects and short jingles (clicks, coins, puzzle, card, cozy and winter sounds) with search, pack filter and volume; the sounds are free WAV/OGG downloads, commercial use allowed, credit optional. 免费在线试听 133 个游戏 UI 音效和短音乐。
 - [Plastic Audio Trimmer](https://plastic.audio/audio-trimmer/) Free browser tool to trim the start and end of WAV/MP3 sound effects and music, files stay on your device, no signup.
+- [Chroma Audio Free VST3 Plugins](https://haidood.github.io/chroma-release/free-vst-plugins/) Free native 64-bit Windows VST3/VST2 audio plugins (ChromaWidener stereo widener and ChromaTransientShaper transient shaper) with no signup or dongle, plus a browser WebAudio A/B audition deck and Chroma Pocket groovebox.
 #### Music-Tool/Editor
 - https://www.image-line.com/
 - https://www.goldwave.com
@@ -1007,6 +1009,7 @@ Table of Contents
 - https://www.edius.net/
 - [mocha](https://borisfx.com/products/mocha-pro)
 - [Davinci Resolve](http://www.blackmagicdesign.com/products/davinciresolve/) DaVinci Resolve 16 is the world’s only solution that combines professional 8K editing, color correction, visual effects and audio post production all in one software tool! You can instantly move between editing, color, effects, and audio with a single click. DaVinci Resolve Studio is also the only solution designed for multi user collaboration so editors, assistants, colorists, VFX artists and sound
+- [SpokesX Video Bitrate & File Size Calculator](https://www.spokesx.com/tools/video-bitrate-file-size-calculator) Free zero-upload browser calculator for target video bitrate (Mbps), Bits-Per-Pixel (BPP) presets, H.264/H.265/VP9/AV1 file size (MB/MiB), platform re-encode limits, and local `ffmpeg -movflags +faststart` commands, no signup. 免费免登录在线视频码率、BPP 画质、编码体积与 FFmpeg 参数计算器。
   
 
 #### Modeling
@@ -1091,6 +1094,7 @@ Table of Contents
  - https://github.com/YUANZHUO-BNU/metahuman_overview
  - https://github.com/Lingotion/lingotion-thespeon-unity Lingotion Thespeon is an on-device AI engine designed to generate real-time character acting and voiceovers
  - https://github.com/datascale-ai/opentalking 面向实时对话的开源数字人产线：LLM、TTS、WebRTC、角色音色与可插拔模型后端
+ - https://github.com/kirill01212/humagen Humagen: procedural character generator for Unity 6 that builds clothed, rigged adult humanoid characters from height, BMI, muscle and frame, a face with 60 morph fields, four hairstyles and clothing fitted to each body, in the editor or at runtime (GPL-3.0-only, commercial license for closed-source games)
 ##### Unity 官方教程及开发者经验分享：
 1. 《Enemies》制作秘诀 https://www.bilibili.com/video/BV1zS4y1P7jC/
 2. Unity China HairFX 毛发系统使用说明 https://learn.u3d.cn/tutorial/Unity-HairFX-Tutorial  
@@ -1260,6 +1264,7 @@ Table of Contents
 - [ImageViewer](https://github.com/kopaka1822/ImageViewer) HDR, PFM, DDS, KTX, EXR, PNG, JPG, BMP image viewer and manipulator 
 - [hdrview](https://github.com/wkjarosz/hdrview) hdrview
 - [hdrihaven](https://hdrihaven.com/)
+- [SpriteSheetGen](https://spritesheetgen.com/sprite-sheet-cutter/) - Free in-browser sprite sheet cutter and packer that also writes TexturePacker JSON
 * [texturepacker](https://www.codeandweb.com/texturepacker)
 * [spriteuv](https://www.spriteuv.com/)
 * [UnityPackedColor](https://github.com/Leopotam/UnityPackedColor) Packer for already packed textures at unity game engine - up to 3 times less space.
@@ -1661,24 +1666,4 @@ Table of Contents
 - [runtime-monitoring](https://github.com/JohnBaracuda/com.baracuda.runtime-monitoring)
 - [Unity.Mx](https://github.com/jcs090218/Unity.Mx) Mx (or Meta-X) is a command-based completion framework. It allows you to execute all kinds of tasks based on your design. Mx is an alternate to attribute MenuItem; by contrast, doing multiple tasks is possible. It gives you the option to choose and explore unnoticed commands.
 - [livewatch](https://assetstore.unity.com/packages/tools/utilities/livewatch-debug-with-full-history-of-changes-300573)
-- [debug-filter](https://assetstore.unity.com/packages/tools/utilities/debug-filter-319186)
-- https://github.com/wavetermdev/waveterm
-- https://github.com/nashaofu/shell360
-- https://github.com/Gaurav-Gosain/tuios
-- https://clig.onev.dev/
-- https://wezterm.org/
-- [Rabbit Developer Console](https://github.com/Lost-Rabbit-Digital/lrd_developer_console) godot-plugin, in-game developer console
-
-## Scenes
-#### Terrain
-- https://github.com/louis-e/arnis Generate any location from the real world in Minecraft with a high level of detail.
-- https://github.com/vibe-stack/super-terrain A browser-first, partitioned mesh-terrain editor inspired by Unreal Engine 5.8's Mesh Terrain architecture.
-- http://www.world-machine.com/
-- https://www.world-creator.com/
-- [Gaia](https://assetstore.unity.com/packages/tools/terrain/gaia-pro-terrain-scene-generator-155852) UnityPlugin
-- [Gena](https://assetstore.unity.com/packages/tools/terrain/gena-2-terrain-scene-spawner-127636) UnityPlugin
-- [SECTR COMPLETE](https://assetstore.unity.com/packages/tools/terrain/sectr-complete-2019-144433) UnityPlugin
-- [CTS](https://assetstore.unity.com/packages/tools/terrain/cts-2019-complete-terrain-shader-140806) UnityPlugin
-- [Map Magic](https://assetstore.unity.com/packages/tools/terrain/mapmagic-world-generator-56762) UnityPlugin
-- [UnityMapMagic2Extensions](https://github.com/yolanother/UnityMapMagic2Extensions)
-- [Terrain Composer](https://assetstore.unity.com/packages/tools/terrain/terrain-composer-2-65563) Unity
+- [debug-filter](http

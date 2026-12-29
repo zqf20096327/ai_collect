@@ -30,7 +30,8 @@
 
 ## 🤝 Sponsors
 
-Special thanks to our sponsors for supporting this project.
+Special thanks to our sponsors for supporting this project.<br>
+[Become a sponsor](mailto:m.naufalrizqullah17@gmail.com?subject=Sponsoring%20OpenSource%20Clipping)
 
 ---
 
@@ -386,6 +387,8 @@ for more information.
 
 ## ⚙️ CLI Options
 
+See the [complete CLI reference](docs/CLI_REFERENCE.md) for every `main.py` flag, its default, supported values and examples, including `--cleanup-source` and `--reuse-source-video`.
+
 ```
 python main.py --help
 ```
@@ -596,7 +599,7 @@ The introduction freezes the first retained image and shows a waveform, ambient 
 
 **Examples**
 ```bash
-# Basic voice-over (Uses default en-US-AvaNeural and English language)
+# English voice-over with the default voice (en-GB-MaisieNeural)
 python main.py --url "VIDEO_URL" --voiceover
 
 # Voice-over in Indonesian with reaction style
@@ -814,6 +817,7 @@ For each clip, the pipeline creates an `outputs/` directory and generates:
 | `outputs/highlight_rank_N_ready.mp4` | Final rendered clip with subtitles, B-roll, BGM |
 | `outputs/thumbnail_rank_N.jpg` | Auto-generated thumbnail with title text |
 | `outputs/render_manifest.json` | Manifest with metadata for all clips |
+| `outputs/llm_usage.json` | [LLM usage and cost report](docs/plans/llm-usage-cost-analytics.md) for single and batch CLI runs, with per-video tokens, retries, USD costs and local history |
 | `outputs/metadata_preview.json` | Gemini-generated metadata (titles, tags, captions) |
 
 ---

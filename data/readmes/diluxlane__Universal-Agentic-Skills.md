@@ -56,23 +56,24 @@ Simple requests must not trigger the full loop. A one-line question gets a one-l
 | Domain | Skills |
 |---|---|
 | Orchestration | task-contract, skill-routing, multi-skill-composition, error-recovery-and-checkpoints, context-and-memory-hygiene |
-| Reasoning | evidence-verification |
+| Reasoning | evidence-verification, grilling-interview |
 | Research | deep-research-method, source-verification |
-| Engineering | code-review-and-audit, test-design, release-readiness, repo-quality-checklist |
+| Engineering | code-review-and-audit, test-design, release-readiness, repo-quality-checklist, finding-and-vetting-skills |
 | Web development | responsive-qa, modern-web-platform, reference-informed-design, animation-toolkit, video-synced-product-state |
-| UI/UX design | ux-heuristics-audit, design-critique, aesthetic-critique, fluid-interface-motion, interaction-laws, taste-skill, threeui-webgl-ui-components |
+| UI/UX design | ux-heuristics-audit, design-critique, aesthetic-critique, fluid-interface-motion, interaction-laws, taste-skill, threeui-webgl-ui-components, frontend-design |
 | Graphic design | visual-hierarchy-and-type, print-layout-as-code, brand-mark-design, ui-review-rules, style-direction-registry, figma-file-structure, isometric-explainer-figures |
 | Accessibility | accessibility-contrast-check, accessibility-audit |
 | Motion design | motion-spec-and-measure, storyboard-first-motion, motion-principles, directed-short-film, gsap-official-skills |
-| Video production | edit-pacing-and-captions, media-rights-and-sourcing, caption-and-audio-craft, youtube-channel-skills, varg-ai-video-skills, contentskills-production-system, supercmo-campaign-skills, ugc-realism-six-rules, silent-ugc-hook-cloning, muse-ugc-walkthrough, ugc-script-and-montage, seedance-prompt-packs |
+| Video production | edit-pacing-and-captions, media-rights-and-sourcing, caption-and-audio-craft, youtube-channel-skills, varg-ai-video-skills, contentskills-production-system, supercmo-campaign-skills, ugc-realism-six-rules, silent-ugc-hook-cloning, muse-ugc-walkthrough, ugc-script-and-montage, seedance-prompt-packs, ai-film-production-system, html-to-video, video-component-library |
 | Writing | clear-writing, prompt-design, antialgorithm |
 | SEO | seo-audit, seo-audit-suite |
-| Marketing | outreach-drafting, paste-safe-html-typesetting, landing-page-build |
+| Marketing | outreach-drafting, paste-safe-html-typesetting, landing-page-build, short-form-video-marketing |
 | Data analysis | csv-data-quality |
 | Computer use | human-paced-computer-use, supervised-desktop-control, voice-desktop-agent |
-| Defensive security | permission-and-secret-hygiene, source-first-security-audit |
+| Defensive security | permission-and-secret-hygiene, source-first-security-audit, vibe-coded-app-audit |
+| Legal and compliance | site-legal-and-privacy-checklist |
 | 3D and CAD | photos-to-3d-reconstruction |
-| Quality assurance | evaluation-and-maturity |
+| Quality assurance | evaluation-and-maturity, app-robustness-checks |
 
 Each skill lists its own triggers and exclusions in `registry/skills.json`.
 

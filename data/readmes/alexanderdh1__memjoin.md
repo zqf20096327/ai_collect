@@ -10,7 +10,7 @@ Why it exists, what it does and how well it works: **[docs/writeup.md](docs/writ
 
 **Who it's for:** someone who uses Claude Code every day, across several projects, and wants it to remember them: how they like answers, what they already know, and how long their work really takes. If you have one project and a handful of preferences, a `CLAUDE.md` file is simpler.
 
-**Status:** 0.3.2, a personal project in daily use by one person, its author, on Windows 11. It is published as it is, with no support promised. What hasn't been tried is listed under [What is untested](#what-is-untested). MIT licence.
+**Status:** 0.4.0, a personal project in daily use by one person, its author, on Windows 11. It is published as it is, with no support promised. What hasn't been tried is listed under [What is untested](#what-is-untested). MIT licence.
 
 ## What it looks like
 
@@ -37,7 +37,7 @@ The database, the transcript copies and the search are on your machine. memjoin 
 - **What memjoin puts into a session becomes part of your conversation with Claude,** so it goes to Anthropic like everything else you type there. That includes consolidation, where Claude reads your finished sessions.
 - **The off-machine backup,** if you set it up. It is encrypted before upload (see below).
 
-Text inside `<private>…</private>` in a prompt is never stored. ID numbers, account numbers and passwords are refused. Health, religion, politics and similar are stored only when you ask for it, and never injected on their own.
+Text inside `<private>…</private>` in a prompt is never stored. ID numbers, account numbers and passwords are refused when memjoin recognises them. Health, religion, politics and similar are stored only when you ask for it, and never injected on their own.
 
 ## Install
 
@@ -112,14 +112,13 @@ Restart your open Claude Code windows after switching to look-ups; a switch to t
 
 ### Update
 
-Close every Claude Code session, pull the clone, then:
+Read the [changelog](CHANGELOG.md) first: it says when a version needs an extra step. Close every Claude Code session, pull the clone, then:
 
 ```bash
 claude plugin marketplace update memjoin
 claude plugin update memjoin@memjoin
+memjoin migrate                            # upgrades the database if needed
 ```
-
-**Coming from 0.2.0:** Claude now looks your records up instead of getting them with each prompt. To keep the old way, set `delivery = "push"` ([above](#choose-how-claude-gets-your-records)).
 
 On Windows an open session locks `memjoin-mcp.exe`, so a reinstall can fail and leave `memjoin` missing from PATH. With every session closed, `uv tool install --force --editable <folder>` puts it back.
 

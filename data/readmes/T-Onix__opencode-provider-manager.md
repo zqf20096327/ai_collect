@@ -46,7 +46,7 @@ Then restart OpenCode and run:
 
    ![API key prompt](screenshots/2.png)
 
-4. Pick models from the endpoint's `GET <baseURL>/models` response. Type to filter, press Enter to select models, then choose **Done** (or press Esc to save the current selection) when finished. **Add all models** selects every discovered model. If discovery fails, enter model IDs manually as a comma-separated list and the provider is still saved.
+4. Pick models from the endpoint's `GET <baseURL>/models` response. Type to filter, press Space to toggle models while keeping the filtered results open, then press Enter to confirm the selection. **Done** also saves the current selection (Esc saves it too), and **Add all models** selects every discovered model. If discovery fails, enter model IDs manually as a comma-separated list and the provider is still saved.
 
    ![Model selection](screenshots/4.png)
 

@@ -269,6 +269,7 @@ Computational Universe for Building Intelligent Learning Machines
 ☁️ [Cloud Providers](#️-cloud-ai-providers)
 🧰 [TextProcessing Toolkit](#-textprocessing-toolkit)
 🧭 [CubicRepository Graph](#-cubicrepository-graph)
+🌐 [CubicDNS Benchmark](#-cubicdns-benchmark)
 
 ---
 
@@ -924,7 +925,7 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | Destination | Contents |
 | :--- | :--- |
 | 🔍 **Explore** | **Model Hub** (Local / Online / Skills / MCP scopes) |
-| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Best Artificial Output · CubicSlide Maker · CubicWeb Builder · CubicApp Builder · CubicTranslator · CubicAI Text Detector & Humanizer · CubicDataSheet · CubicRepository Graph · TextProcessing Toolkit |
+| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Best Artificial Output · CubicSlide Maker · CubicWeb Builder · CubicApp Builder · CubicTranslator · CubicAI Text Detector & Humanizer · CubicDataSheet · CubicRepository Graph · CubicDNS Benchmark · TextProcessing Toolkit |
 | ⚙️ **App Settings** | Six tabs — **General** (theme, orbs, language, startup), **Nodes** (local API server), **Config** (diagnostics, hardware, inference mode, system prompt, Skills, Custom MCP Server), **Parameters** (local model & imaging parameters), **Dev Tools** (Strict RAM guard, Developer tools, Linux runtime), **Data** (backups, export/import, usage stats, System logs, **auto cache clearing** — enable/disable with an every-1/3/7/15/30-days schedule and Clear now) |
 
 ### 💬 Chat & Sessions
@@ -1228,6 +1229,25 @@ Every result can be **saved, shared, opened or printed**, and each tool reports 
 - **Service:** `lib/services/cubic_repo_graph_service.dart` + `lib/services/repo_graph/` (models, file types, parser, analysis, security, GitHub client, project loader/demo, layouts, exports).
 - **UI:** `lib/views/cubic_repo_graph_view.dart` + `lib/views/cubic_repo_graph/` (home, theme/painters + mini-map, canvas, intelligence panel, code viewer, sheets incl. guide, AI explain/fix sheet).
 - **Tests:** `test/repo_graph_service_test.dart` (22 tests) + `test/repo_graph_view_test.dart` (7 widget tests) with a mocked GitHub client.
+
+---
+
+## 🌐 CubicDNS Benchmark
+
+> **Native DNS speed lab** (ported from the NETPULSE web app behaviour — logic reimplemented in Dart with real DoH queries, no web code copied and no simulated latencies). Open it from **Explore → Toolkit → CubicDNS Benchmark**.
+
+| Area | Capabilities |
+| :--- | :--- |
+| **Catalogue** | 294 unique providers (302 reference rows deduped) · 89 countries · 7 regions · IPv4/IPv6, DoH endpoint, DoT hostname, Android Private DNS, security score, privacy + capability flags (ad-blocking/malware/family) |
+| **Benchmark engine** | Real DNS-over-HTTPS latency tests over 5 domains/provider with 5 s timeouts, concurrency lanes, progress + stop, single-provider test, reference scoring (60% latency + 30% reliability + 10% security), speed categories (fast <100 ms · medium <300 ms · slow) |
+| **Views** | Provider grid with capability icons + copy-IP, sortable leaderboard (latency/reliability/score/safety/name, top-3 leaders), charts (Speed/Stable/Index, top 20), interactive world map (equirectangular dots, speed colours, pinch zoom) |
+| **Details** | Provider sheet: latency/reliability/security metrics, latency samples, IPv4/IPv6 rows, DoH/DoT/Android Private DNS with copy actions, platform intelligence, threat-mitigation flags, provider site |
+| **Network profile** | Public IP + geo (ipapi.co with ipify/ipinfo fallback), IPv6 multi-probe detection, VPN/datacenter org heuristics, 4-target DNS latency with resolver guess + confidence, stability diagnostics |
+| **Exports** | JSON, CSV, Markdown report, PDF report, shareable top-3 summary |
+
+- **Service:** `lib/services/cubic_dns_service.dart` + `lib/services/dns_bench/` (models, generated provider data, DoH engine, network profile).
+- **UI:** `lib/views/cubic_dns_benchmark_view.dart` + `lib/views/cubic_dns_benchmark/` (home/grid, bar + world-map painters, details/export sheets, profile body). Follows the app light/dark theme.
+- **Tests:** `test/cubic_dns_service_test.dart` (12 tests) + `test/cubic_dns_view_test.dart` (6 widget tests) with mocked DoH/geo clients.
 
 ---
 
@@ -1925,6 +1945,11 @@ lib/
 │   │   ├── rg_parser.dart                    # dependency regex resolver + entry points + gitignore
 │   │   ├── rg_project.dart                   # project assembly, local ingestion, demo project
 │   │   └── rg_security.dart                  # secret scanner, placeholders, masking, fix guides
+│   ├── dns_bench/
+│   │   ├── dns_engine.dart                   # DoH benchmark engine, scoring, leaderboard, exports
+│   │   ├── dns_models.dart                   # provider/result/filter models + speed categories
+│   │   ├── dns_profile.dart                  # public IP/geo, IPv6, VPN heuristics, resolver guess
+│   │   └── dns_providers_data.dart           # generated catalogue (294 unique providers)
 │   ├── runtime/
 │   │   ├── frameworks/
 │   │   │   ├── angular.dart
@@ -2039,86 +2064,4 @@ lib/
 │   ├── agent_workspace.dart
 │   ├── app_log_service.dart
 │   ├── app_storage.dart
-│   ├── cache_auto_clean_service.dart
-│   ├── chat_backup.dart
-│   ├── chip_advice.dart
-│   ├── cloud_service.dart
-│   ├── code_interpreter_service.dart
-│   ├── crash_reporting_service.dart
-│   ├── cubic_repo_graph_service.dart
-│   ├── deploy_service.dart
-│   ├── device_diagnostics.dart
-│   ├── device_extra_service.dart
-│   ├── device_info_native.dart
-│   ├── device_info_service.dart
-│   ├── device_info_web.dart
-│   ├── document_extractor_service.dart
-│   ├── download_native.dart
-│   ├── download_service.dart
-│   ├── download_web.dart
-│   ├── execution_service.dart
-│   ├── gguf_kv_estimate.dart
-│   ├── hive_service.dart
-│   ├── image_generation_notification_service.dart
-│   ├── inference_android.dart
-│   ├── inference_gguf.dart
-│   ├── inference_litert.dart
-│   ├── inference_service.dart
-│   ├── inference_stub.dart
-│   ├── inference_text.dart
-│   ├── inference_types.dart
-│   ├── local_image_service.dart
-│   ├── local_server_service.dart
-│   ├── log_route_observer.dart
-│   ├── memory_service.dart
-│   ├── notification_history_service.dart
-│   ├── openai_server_service_io.dart
-│   ├── openai_server_service_stub.dart
-│   ├── openai_server_service.dart
-│   ├── power_info_service.dart
-│   ├── preview_server.dart
-│   ├── screen_capture_service.dart
-│   ├── sd_isolate_processor.dart
-│   ├── sd_isolate_worker_io.dart
-│   ├── sd_isolate_worker_web.dart
-│   ├── sd_isolate_worker.dart
-│   ├── secure_key_store.dart
-│   ├── setup_checklist_service.dart
-│   ├── slide_deck_store.dart
-│   ├── soc_family.dart
-│   ├── stats_service.dart
-│   ├── stock_image_service.dart
-│   ├── storage_info_service.dart
-│   ├── text_detector_service.dart
-│   ├── text_processing_toolkit_service.dart
-│   ├── tool_service.dart
-│   ├── traffic_service.dart
-│   ├── tts_service.dart
-│   ├── update_service.dart
-│   ├── usage_tracker_service.dart
-│   ├── vector_service.dart
-│   ├── web_fetch_service.dart
-│   ├── web_search_service.dart
-│   ├── win_toast_io.dart
-│   ├── win_toast_notify.dart
-│   └── win_toast_stub.dart
-├── shared/
-│   ├── constants/
-│   │   └── platform_links.dart
-│   └── theme/
-│       └── tokens.dart
-├── theme/
-│   └── design_tokens.dart
-├── utils/
-│   ├── slides/
-│   │   ├── slide_export.dart
-│   │   ├── slide_model.dart
-│   │   ├── slide_parse.dart
-│   │   ├── slide_prompts.dart
-│   │   └── slide_theme.dart
-│   ├── web_templates/
-│   │   ├── web_templates_dashboard.dart
-│   │   ├── web_templates_frameworks.dart
-│   │   ├── web_templates_portfolio.dart
-│   │   ├── web_templates_restaurant.dart
-│   │   └── web_templates_st
+│   ├── 

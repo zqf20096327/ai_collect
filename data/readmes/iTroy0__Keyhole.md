@@ -23,8 +23,8 @@
 written from scratch in Rust, with an app of its own: the app downloads the model, starts it and lets it work in your
 folder.
 
-- **Fast.** On a 16 GB Radeon with 32 GB of RAM, Qwen4-35B-A3B writes **309 tok/s**.
-- **Big.** On that PC NemoChonk-Nano, 95 billion weights, writes **153 tok/s**, and Qwen3.8-Flash-Next, 125 billion weights in
+- **Fast.** On a 16 GB Radeon with 32 GB of RAM, Qwen4-35B-A3B writes **326 tok/s**.
+- **Big.** On that PC NemoChonk-Nano, 95 billion weights, writes **183 tok/s**, and Qwen3.8-Flash-Next, 125 billion weights in
   a 102 GB file, **52 tok/s**.
 - **Exact.** In the gates every expert the model picks is the one a 32-bit reference of it picks, and drafting ahead does
   not change what the model is likely to write ([the gates](CONTRIBUTING.md#the-gates)).
@@ -35,17 +35,18 @@ folder.
 On an RX 7900 GRE 16 GB with a Ryzen 7 7800X3D, 32 GB of RAM and Windows 11, but for the row that names another card, in
 tokens a second (tok/s):
 
-| Model | Writes | Reads a prompt |
+| Model | Writes code | Reads a prompt |
 |---|---:|---:|
-| **Qwen4-35B-A3B**<br>UD-IQ4_XS, 32 GB | **309 tok/s** | **2,276 tok/s** |
+| **Qwen4-35B-A3B**<br>UD-IQ4_XS, 32 GB | **326 tok/s** | **2,163 tok/s** |
 | **Qwen4-35B-A3B** on an RX 7900 XTX 24 GB<br>UD-IQ4_XS, 32 GB, by [aejii](https://github.com/iTroy0/Keyhole/issues/29#issuecomment-8074948712) | **419 tok/s** | **2,989 tok/s** |
-| **NemoChonk-Nano-95B-A7B**<br>GSQ-RCO-IQ3_XXS, 37 GB | **153 tok/s** | **1,564 tok/s** |
+| **NemoChonk-Nano-95B-A7B**<br>GSQ-RCO-IQ3_XXS, 37 GB | **183 tok/s** | **1,648 tok/s** |
 | **Qwen3.8-Flash-Next**<br>IQ4_NL, 102 GB | **52 tok/s** | **196 tok/s** |
 
-The prompts have 100,000, 16,384, 6,500 and 1,354 tokens, row by row. aejii's PC has a Ryzen 9 7950X and 64 GB of RAM. Every
-number is exact output but Flash-Next's, in its default mode; its exact mode writes 30 tok/s.
+Each row is the same test: 3,000 tokens of code written, and a prompt of 16,384 tokens read, Flash-Next's of 1,354. aejii's PC
+has a Ryzen 9 7950X and 64 GB of RAM. Every number is exact output but Flash-Next's, in its default mode; its exact mode
+writes 30 tok/s.
 
-**Every other file, other PCs and the commands: [docs/benchmarks.md](docs/benchmarks.md).**
+**More graphics cards and files: [docs/benchmarks.md](docs/benchmarks.md).**
 
 ## The app
 
@@ -69,12 +70,12 @@ at 210.8 tok/s and read at 1,096), shown over a [scripted conversation](assets/s
    unpack it anywhere.
 2. Run `Keyhole.exe`. Nothing is installed: it carries its own Node.js and the engine.
 3. On **Models**, download a file. UD-IQ4_XS (32 GB), the first one, is the default and the right one for most PCs.
-   Downloads pause and resume.
+   Downloads pause and resume. A file that Lemonade, LM Studio or Hugging Face's tools have already is offered with **Use it**.
 4. On **Engine**, pick the file, its mode and the folder to work in, and press **Start**. The chat opens in 10 to 25
    seconds.
 
-Best with a 16 GB card, 32 GB of RAM and an NVMe SSD. It has run on the RX 7900 GRE, RX 7900 XTX, RX 9070 XT, RTX 3090,
-RTX 4070, and on the integrated Radeon 890M and 880M. From source: [docs/setup.md](docs/setup.md).
+Best with a 16 GB card, 32 GB of RAM and an NVMe SSD. It has run on the RX 9070 XT, RX 9070, RX 7900 XTX, RX 7900 GRE,
+RX 7800 XT, RX 6950 XT, RX 6800, Vega Frontier Edition, RTX 4070, RTX 3090, and on the integrated Radeon 890M, 880M and 740M. From source: [docs/setup.md](docs/setup.md).
 
 ### Linux
 
@@ -95,7 +96,9 @@ WebKitGTK 4.1 (Ubuntu 24.04, Fedora 40, Debian 13 or newer) and updates itself f
 | **Qwen3.8-Flash-Next** | IQ4_NL (102 GB), with its drafting head and vision file |
 
 **Exact** mode gives each file's own output. Flash-Next's default, **Never waiting**, keeps the same most likely token
-at 233 to 244 of 249 positions. Every mode: [docs/modes.md](docs/modes.md).
+at 233 to 244 of 249 positions. **Faster reading**, an experiment that is off by default, reads long prompts faster on AMD's
+RX 7000 and RX 9000 cards by rounding to 16 bits: on the PC above 17 to 49% with Qwen4-35B-A3B and 40 to 81% with
+NemoChonk-Nano. Every mode: [docs/modes.md](docs/modes.md).
 
 ## How it works
 
@@ -104,7 +107,7 @@ Qwen4-35B-A3B uses 8 of 256 in each of its 40 layers. Keyhole keeps the ones use
 
 ![One layer, two compute paths: the Rust host loads the GGUF files and schedules the work; the GPU computes the experts in VRAM, the CPU those in locked RAM, and the CPU returns its sum to the GPU before the next layer](assets/diagrams/architecture.svg)
 
-- **Each expert where it pays.** VRAM holds the 6,577 most used of the 10,240 experts in the benchmark above, locked
+- **Each expert where it pays.** VRAM holds the 6,519 most used of the 10,240 experts in the benchmark above, locked
   RAM the rest, so no token waits for an expert from the drive. Experts trade places as the conversation moves on.
 - **GPU and CPU at once.** The CPU computes RAM's experts in place, with AVX-512 or AVX2, while the GPU computes its
   own.
@@ -151,6 +154,7 @@ All of them: [docs/limits.md](docs/limits.md). What did not pay, with numbers:
 <a href="https://github.com/edfriedman1996" title="edfriedman1996: the Linux port (#16)"><img src="https://github.com/edfriedman1996.png?size=96" width="48" height="48" alt="edfriedman1996"></a>
 <a href="https://github.com/Kyszi" title="Kyszi: a checkpoint where prompts part (#16), skills read again only when they change, files written whole (#26)"><img src="https://github.com/Kyszi.png?size=96" width="48" height="48" alt="Kyszi"></a>
 <a href="https://github.com/julianxhokaxhiu" title="julianxhokaxhiu: the RX 9070 XT's and the Radeon 890M's measurements, the reports behind the VS Code fixes, the Linux port's tests (#11 to #15, #17)"><img src="https://github.com/julianxhokaxhiu.png?size=96" width="48" height="48" alt="julianxhokaxhiu"></a>
+<a href="https://github.com/theexitisnear" title="theexitisnear: NemoChonk-Nano's load on Linux, which left most of the card empty (#46, #47)"><img src="https://github.com/theexitisnear.png?size=96" width="48" height="48" alt="theexitisnear"></a>
 
 Thanks to everyone who has made Keyhole better: each one's changes are in [CHANGELOG.md](CHANGELOG.md), and all of
 them on [GitHub](https://github.com/iTroy0/Keyhole/graphs/contributors). New hardware, fixes and measurements are

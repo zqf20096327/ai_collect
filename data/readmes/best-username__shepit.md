@@ -74,7 +74,8 @@ call --test
 write into your home folder, so `shepit-setup` finishes the job: it downloads the models once (~900 MB,
 checked by sha256) into `~/Library/Application Support/Shepit/models`, puts the app into
 `~/Applications`, and, coming from a git install, takes its models over instead of downloading them
-again (the permissions carry over too: the same app id and place). Update with `brew upgrade shepit`:
+again (the permissions carry over too: the same app id and place). Shepit checks once a day for a new
+version and tells you; update with `brew upgrade best-username/tap/shepit`:
 Shepit switches to the new version when it next starts, or with About → Update, never during a
 recording. `brew uninstall shepit` keeps your calls, the models and the settings; on its next start
 Shepit offers to move itself to the Trash.
@@ -89,7 +90,9 @@ call --test
 `install.sh` installs `whisper.cpp`, `uv`, `jq` and Python 3.12 with numpy, downloads the models
 (~900 MB, checked by sha256), builds LocalVQE and the app into `~/Applications`, and puts `call` into
 `~/.local/bin`. A second run skips what is done. `call --test`: allow the microphone and system audio,
-repeat until `test: PASS`. If `call` is not found, add `~/.local/bin` to PATH (`install.sh` prints the
+repeat until `test: PASS`. For calls in a browser, open it and press Allow next to it in Settings → General
+("not allowed" there: turn Shepit on in System Settings → Privacy & Security → Automation): until
+then they are not recorded by themselves. If `call` is not found, add `~/.local/bin` to PATH (`install.sh` prints the
 line for `~/.zshrc` at the end) or run `~/.local/bin/call --test`. The glossary is not in git: copy
 `~/Calls/glossary.md` from another Mac, otherwise Whisper does not know your names and terms.
 The app adds itself to the login items (off in the menu) and opens its settings on the first launch.
@@ -109,12 +112,18 @@ a recording: `build.sh` refuses.
   right its transcript (search, a click on a time plays the call from there) and its summary
   (Make summary for a call without one, Write again).
 - Auto-recording: when Zoom, Teams, Slack, Telegram, FaceTime and the like hold the microphone for
-  5 s, recording starts by itself (with a notification). Chrome and Safari only when a tab has a
-  call open (Meet, Teams, Zoom on the web): ChatGPT voice or dictation is not recorded. For this
-  macOS asks once for permission to control the browser (Privacy & Security → Automation); without
-  it, browser calls do not auto-start. Other browsers do not auto-start. When the call app has let
+  5 s, recording starts by itself (with a notification). Chrome, Safari and Edge only when a tab has a
+  call open (Meet, Teams, Zoom on the web); without one, ChatGPT voice or dictation is not recorded. Shepit sees
+  only the address, so any Teams tab, or a Meet tab left open after the call, counts as a call. Which
+  browsers: Settings → General → "Browsers you call from", which also shows whether macOS lets
+  Shepit read their tabs; macOS asks once, when you press Allow or tick a browser it has not asked
+  about (Privacy & Security → Automation). All are ticked until you untick one, and a ticked one
+  counts once macOS allows it. Other browsers do not auto-start. When the call app has let
   go of the microphone and the call channel has been silent for 30 s, recording stops. A muted
-  microphone in a live call does not stop it: while the others are heard, it records. Menu → "When a
+  microphone in a live call does not stop it: while the others are heard, it records. Dictation in a
+  browser without a call tab does not stop a recording either, unless
+  the recording already follows a call in that browser; so a call Shepit does not see (another site, a
+  browser not allowed), recorded by hand, ends by the 15 min of silence below. Menu → "When a
   call starts": "Record automatically" (the default), "Ask first" ("Record this call?"; nothing is
   recorded before Record, and the question goes away by itself after 2 min or when the call ends),
   or "Do nothing".
@@ -131,9 +140,9 @@ a recording: `build.sh` refuses.
 
 Menu → "Settings…" (⌘,) or `open -g callrec://settings`. Tabs: General (microphone, auto-recording,
 login item, folder, language), History (every call: open the summary or the transcript, process again
-what failed), Models (Whisper large-v3 turbo by default, or the full large-v3: ~2.5 times slower;
-downloads checked by sha256), Summary, Advanced (auto-stop after silence, hour limit, glossary), About
-Shepit (version and updates in one button: `git pull` + `install.sh`, or with Homebrew `shepit-setup`). The main ones:
+what failed), Models (Whisper large-v3 turbo by default, or the full large-v3: ~2.5 times slower,
+downloaded when you turn it on; downloads checked by sha256), Summary, Advanced (auto-stop after silence, hour limit, glossary), About
+Shepit (version and updates in one button: `git pull` + `install.sh`; with Homebrew, first `brew upgrade best-username/tap/shepit` in Terminal). The main ones:
 
 - **Folder** for calls (`~/Calls` by default). Old calls stay where they were; `glossary.md` is
   copied into the new folder.

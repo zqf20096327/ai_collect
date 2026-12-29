@@ -9,13 +9,13 @@
   An open-source control plane for multi-model AI coding agents: it splits a large project into work cards, sends each card to the cheapest model that can do it, reviews every change against tests before it lands in your tree — and it is building AIWorkHub itself.
 </p>
 
-**Proof, from this repository's own history:**
+**Proof, from this repository's own history** (December 2026):
 
-- 1,984 commits since 2026-07-20, written through its own task loop
-- 347 work cards accepted into its own tree
-- 651 times a worker's change was sent back with code-level findings
-- 621 independent reviewer passes
-- 620 test files, about 262k lines of Python
+- more than 4,000 commits since 2026-07-20
+- more than 2,000 work cards accepted into its own tree
+- more than 2,000 times a worker's change was sent back instead of accepted
+- more than 3,500 independent reviewer passes
+- more than 1,800 test files
 
 **What makes it different:**
 
@@ -225,7 +225,7 @@ flowchart LR
 
 ### MCP server
 - ✅ **stdio MCP server** — stdio only, with separate manager and worker tool surfaces and no cloud account.
-- ✅ **uvx and Docker** — run it with `uvx aiworkhub` or from the Docker image, with writes and launches off by default.
+- ✅ **uvx and Docker** — run it with `uvx` from the release wheel or from the Docker image, with writes and launches off by default.
 
 ## Install and quick start
 
@@ -253,14 +253,20 @@ queue itself; see [Callback delivery](docs/CALLBACKS.md#manager-transports).
 AIWorkHub speaks MCP over stdio, so any MCP client can run it against a
 repository.
 
-**Option A: uvx.** Add the server to your client's MCP configuration (until the PyPI package is published, use the release wheel: `"args": ["--from", "/path/to/aiworkhub-<version>-py3-none-any.whl", "aiworkhub"]`):
+**Option A: uvx.** Add the server to your client's MCP configuration. This runs
+the wheel of a [GitHub release](https://github.com/shrec/AIWorkHub/releases);
+take the newest version from there:
 
 ```json
 {
   "mcpServers": {
     "aiworkhub": {
       "command": "uvx",
-      "args": ["aiworkhub"],
+      "args": [
+        "--from",
+        "https://github.com/shrec/AIWorkHub/releases/download/v0.13.57/aiworkhub-0.13.57-py3-none-any.whl",
+        "aiworkhub"
+      ],
       "env": {
         "AIWORKHUB_REPO_ROOT": "/path/to/your/repo"
       }
@@ -268,6 +274,8 @@ repository.
   }
 }
 ```
+
+The package is not on PyPI yet, so a plain `uvx aiworkhub` does not work.
 
 **Option B: Docker.** Build the image from an AIWorkHub checkout, then run it
 from the repository you want managed:
@@ -290,8 +298,10 @@ inherit the manager's launch capability.
 - VS Code 1.93 or newer for the extension.
 - Python 3.12 or newer for the MCP runtime (the extension packages its own).
 - At least one authenticated model route: an editor Language Model provider or a
-  logged-in Codex or Claude Code CLI. AIWorkHub does not copy or proxy
-  credentials. The Dashboard's Preflight shows which routes are ready.
+  logged-in Codex or Claude Code CLI. AIWorkHub never uploads or proxies
+  credentials; an isolated worker gets a private copy of its CLI's login, which
+  is deleted when the run ends. The Dashboard's Preflight shows which routes
+  are ready.
 - Linux, macOS, native Windows, WSL and Remote-SSH are supported; Linux is the
   canonical development and validation host.
 
@@ -300,27 +310,19 @@ inherit the manager's launch capability.
 - **semantic-edit-historical-cap-boundary**: historical capped a/b observation at 20k/200k ops shows a 29.329% reduction; this is a capped historical sample, not eligible as a live guarantee.
 - **context-bundle-v2-structural-only**: structural-only validation; live fleet remeasurement pending.
 
-## What's new in 0.13.57
+## What's new in 0.13.61
 
-Highlights since the last published release (0.13.38):
+Highlights since 0.13.60:
 
-- **Manager Chat can carry the whole manager role.** It shows what a turn, a session and a day cost. A context, turn or money limit never stops it: the chat hands over to a fresh session that continues the work. Your messages and worker callbacks reach a turn that is already running. You can search in the chat, add a file or a selection with `@`, and click a file reference to open it at its line.
-- **Manager sessions cost less.** A Claude session in Manager Chat starts with only the tools it may use, replies of the manager tools are shorter, and an automatic hook keeps the summary of a long session short.
-- **Fewer stops during acceptance.** An automatic reviewer waits for a free worker slot instead of failing for good. Running accepts finish when the editor closes. Two additions at the end of the same file merge, also without a final newline. A check that was already red before a worker's change is not returned to that worker.
-- **Less waiting.** Worker and accept trees copy only what differs, a check stage reserves only the cores it uses, cards that share only an ignored build folder run in parallel, and dependent cards no longer get stuck behind a finished or replaced card.
-- **An index refresh reads far less from the disk.** Each changed or removed file touches only its own rows of the search table. Before, each one read the whole table: 218 GB in one measured refresh of a large repository.
-- **Read folders outside the repository.** Folders that a project's configuration names, such as a shared SDK, are readable inside the Windows sandbox without a change to the access rights on your disk.
-- **A new dashboard view.** The **New view** button opens a modern layout at full window width and without pop-up windows; the transcript of the worker opens with the chosen task. The classic view stays the default, and nothing was removed from it.
-- **The dashboard no longer freezes.** The storage scan that blocked it for 100–130 s at a time now runs separately. On large repositories usage, returns and statistics are filled in again.
-- **Correct cost figures.** Model prices are current, one-hour cache writes have their own price, and sessions that used two models are priced.
-- **More project types build and test inside the Windows sandbox.** Ninja and CTest builds, Node test runners that start child processes, and pytest itself now run there. Flutter and Dart checks, which the sandbox cannot run, go to the host lane instead of hanging. OpenCode and Kilo workers start on Windows again.
-- **SDKs and dependency folders are configuration, not code.** A machine can register its toolchains once for all its repositories, and a repository can name the installed dependency folders (`node_modules`, `vendor` or its own) that its checks may read. The manager is asked to declare a project's SDKs when it sets the project up.
-- **New repositories get useful first suggestions.** PHP, Dart/Flutter, .NET, Ruby and PlatformIO projects are recognized. Source files that are not UTF-8 are indexed and can be edited.
-- **The first index of a large repository is much faster.** Measured: VS Code 1354 → 109 s, Airflow 825 → 154 s, gRPC 673 → 373 s.
-- **Lower idle load and a smaller task database.** The background reconciler and the dashboard no longer redo unchanged work every few seconds: on our development machine this dropped from about 80% to 17% of one CPU core. A finished card stores a digest instead of its full file lists, and cleaning up a 1.29 GB task database takes 25 s instead of 148 s.
-- **Simpler acceptance.** Neighbour tests now use one selection and one run. The background sweep, the test-impact map in the accept path and partial result reuse are gone: in our measurements they cost hours and almost never gave a usable result. A repository can choose to auto-accept clean high-risk candidates too.
-- **Recorded lessons reach the workers.** Lessons and collected knowledge have their own space in the worker prompt, and a bad skill can be retired.
-- **Release gate on foreign code.** Every release replays a small task on four pinned open-source projects: Airflow, gRPC, VS Code and LLVM.
+- **CMake projects no longer need a promotion by hand.** The coordinator's `cmake --preset` check could fail on every card with a `pkgRedirects` error although the worker's own check was green. Cards that are already running or were returned heal by themselves after the update.
+- **A merge conflict returns to its worker by itself.** When two cards change the same lines, the second one goes back with the conflicting files named and continues from there. Before, it waited for the manager.
+- **A paid review is not lost over one small remark.** A low finding without a usable location stays in the review as a note.
+- **A card that could not start is refused when you create it.** On Windows the files of a card's read folders are copied for the worker, and a folder that was too large stopped the card only at launch, without a reason. Now the creation refuses it and names the largest file. The limit grew from 32 to 256 MiB.
+- **Work done before a lost provider connection is kept.** When the connection to the model drops, the next worker continues from the files of the interrupted run. One new file next to them, or a commit on main, could throw all of it away.
+- **A worker no longer pays for an advisor that is not stronger than itself.** An Opus worker had an Opus advisor; in one large project that was about 18 % of the cost of its attempts, with no better result.
+- **A worker learns about a failing host-only test before it stops.** Some tests cannot run in the worker's sandbox and are skipped there. They ran only after the worker had stopped, so every failure cost a second paid attempt. Now they run on the host while the worker can still fix the code.
+- **A wrong folder in a card's write list is noticed.** When a listed file does not exist but the repository has a file of the same name elsewhere, the reply shows where it is. Before, the worker ran and could only stop.
+- **The idle-time test suite works in every project.** It starts without AIWorkHub in the project's own Python, and the tests run as they do in your terminal. In 0.13.60 the server's settings could turn green tests red.
 
 ## Documentation
 

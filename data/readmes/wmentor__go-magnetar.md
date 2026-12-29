@@ -53,19 +53,35 @@ Most terminal AI agents are either thin API wrappers or require Python, Node.js,
 
 ### 1. Install
 
-**Option A — pre-built binary (recommended):**
+**Option A — install script (recommended):**
 
-Download a single standalone binary from [GitHub Releases](https://github.com/wmentor/go-magnetar/releases/) and place it in your `$PATH`.
+```bash
+curl -fsSL https://raw.githubusercontent.com/wmentor/go-magnetar/master/install.sh | bash
+```
+
+This one-liner downloads the latest release, verifies the checksum, and installs the binary to `~/.local/bin`. You can also specify a version or custom installation directory:
+
+```bash
+# Install a specific version
+curl -fsSL https://raw.githubusercontent.com/wmentor/go-magnetar/master/install.sh | bash -s -- --version v1.0.0
+
+# Install to a custom directory
+curl -fsSL https://raw.githubusercontent.com/wmentor/go-magnetar/master/install.sh | bash -s -- --bin-dir /usr/local/bin
+```
 
 **Why a single binary?** go-magnetar is distributed as a **single self-contained binary** with all dependencies compiled in. No need to install Go, manage dependencies, or worry about version conflicts. Just download, make executable, and run — everything you need is already there.
 
-**Option B — `go install`:**
+**Option B — manual download:**
+
+Download a pre-built binary from [GitHub Releases](https://github.com/wmentor/go-magnetar/releases/) and place it in your `$PATH`.
+
+**Option C — `go install`:**
 
 ```bash
 go install github.com/wmentor/go-magnetar/cmd/go-magnetar@latest
 ```
 
-**Option C — build from source:**
+**Option D — build from source:**
 
 ```bash
 git clone https://github.com/wmentor/go-magnetar.git
@@ -173,11 +189,11 @@ go-magnetar "Analyze this sensitive document without sending data externally"
 
 For more examples, see [docs/user_manual.md](./docs/user_manual.md).
 
-## Project Context (AGENTS.md / CLAUDE.md)
+## Project Context (AGENTS.md / CLAUDE.md / GEMINI.md)
 
-If a file named `AGENTS.md` or `CLAUDE.md` exists in the current directory, its content is automatically loaded into the agent's system prompt. This allows you to define project-specific instructions, conventions, and context.
+If a file named `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` exists in the current directory, its content is automatically loaded into the agent's system prompt. This allows you to define project-specific instructions, conventions, and context.
 
-- **Priority**: `AGENTS.md` takes precedence over `CLAUDE.md`. If both files exist, only `AGENTS.md` is loaded.
+- **Priority**: `AGENTS.md` takes precedence over `CLAUDE.md`, and `CLAUDE.md` over `GEMINI.md`. If several of them exist, only the first one is loaded.
 - **Use cases**: Custom instructions, coding standards, project-specific guidelines, API documentation, etc.
 
 Example `AGENTS.md`:
@@ -494,7 +510,7 @@ See [docs/data_residency.md](./docs/data_residency.md) for complete details.
 
 ## Security
 
-See [docs/security.md](./docs/security.md) for complete security information.
+See [docs/security.md](./docs/security.md) for complete security information. To report a vulnerability, see [SECURITY.md](./SECURITY.md).
 
 - **Safety guard** — dangerous commands (`rm -rf /`, `sudo`, `git push`, package managers, etc.) are blocked automatically. Configure with `guard.exec` pattern rules in config.
 - **Read-only mode** — toggle with `/readonly` to block all file writes and shell modifications for the session.

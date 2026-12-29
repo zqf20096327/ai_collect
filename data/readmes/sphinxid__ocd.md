@@ -25,6 +25,9 @@ The script installs the latest release for your system as `~/.local/bin/ocd` (no
 the release checksums and adds `~/.local/bin` to your `PATH` if it isn't there. Run it again to update; if ocd was
 already installed, it also restarts the background service.
 
+To remove it again: `curl -fsSL https://raw.githubusercontent.com/sphinxid/ocd/main/scripts/uninstall.sh | bash`
+(your sessions and settings stay). [Details](docs/INSTALL.md#uninstalling).
+
 | Platform | Supported |
 |---|---|
 | Linux x86_64 and ARM64 | glibc 2.17 or newer: RHEL/CentOS 7+, Ubuntu 14.04+, Debian 8+ (not Alpine/musl) |
@@ -50,15 +53,15 @@ instantly. Manage it with `ocd service status|stop|restart`, or run `ocd --stand
 
 ## Speed and size
 
-Linux x86_64, the official opencode 2.6.7 release binary and the ocd v0.6.2 release binary, the same mock model and
+Linux x86_64, the official opencode 2.6.7 release binary and the ocd v0.6.3 release binary, the same mock model and
 isolated folders; medians of 9 runs (5 server starts), measured 2026-12-27:
 
-| Measure | opencode 2.6.7 | ocd v0.6.2 |
+| Measure | opencode 2.6.7 | ocd v0.6.3 |
 |---|---:|---:|
-| `run` with one tool call | 2.02 s | **0.65 s** |
-| Server ready after start | 482 ms | **155 ms** |
+| `run` with one tool call | 2.04 s | **0.64 s** |
+| Server ready after start | 489 ms | **144 ms** |
 | Idle server memory | 136 MB | **35 MB** |
-| Peak memory during `run` | 324 MB | **239 MB** |
+| Peak memory during `run` | 326 MB | **237 MB** |
 | Binary size (web UI included) | 271 MB | **121 MB** |
 
 ## Compatibility at a glance
@@ -82,7 +85,7 @@ upstream runs on Linux x86_64.
 ```sh
 git clone https://github.com/sphinxid/ocd.git && cd ocd
 cargo build --release -p ocd          # needs Rust 1.88+ and a C compiler
-./target/release/ocd --version        # ocd v0.6.2+1a2b3c4 (opencode 2.6.7)
+./target/release/ocd --version        # ocd v0.6.3+1a2b3c4 (opencode 2.6.7)
 ```
 
 Web UI, version stamping, tests and releases: **[docs/BUILDING.md](docs/BUILDING.md)**.

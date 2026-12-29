@@ -43,6 +43,41 @@ npm run dev:api   # API + RPC bridge on 30142
 npm run dev       # Vite dev server on 30143, proxying /api to 30142
 ```
 
+### Desktop Apps (macOS / Windows)
+
+Download from [GitHub Releases](https://github.com/xintrace/piweb/releases/latest):
+
+| Platform | Download | Requirements |
+| --- | --- | --- |
+| macOS (Apple silicon) | [piweb-macos-arm64.zip](https://github.com/xintrace/piweb/releases/latest/download/piweb-macos-arm64.zip) | macOS 13.5 or later |
+| macOS (Intel) | [piweb-macos-x64.zip](https://github.com/xintrace/piweb/releases/latest/download/piweb-macos-x64.zip) | macOS 13.5 or later |
+| Windows x64 | [piweb-windows-x64.zip](https://github.com/xintrace/piweb/releases/latest/download/piweb-windows-x64.zip) | Windows 10 / 11 |
+
+The apps bundle Node.js and open piweb in their own native window (WKWebView on macOS, WebView2 on Windows), so the target machine needs no Node.js install — only the `pi` CLI on `PATH`.
+
+**macOS install**
+
+1. Download the zip for your architecture, unzip it, and drag `Pi Web.app` into Applications.
+2. The first launch is blocked by Gatekeeper (the app is not notarized): click “Open Anyway” in System Settings → Privacy & Security, or right-click the app and choose Open.
+3. Launch it from Applications or the Dock. The server log lives at `~/Library/Logs/PiWeb/server.log`.
+
+**Windows install**
+
+1. Download `piweb-windows-x64.zip` and extract it to a fixed folder (do not run it from inside the archive).
+2. Double-click `PiWeb.exe`. If SmartScreen appears on first launch, click “More info → Run anyway”.
+3. Requires Windows 10 / 11 x64, .NET Framework 4.8 (built into Windows), the WebView2 Runtime (built into Windows 11; falls back to the default browser if missing), and the `pi` CLI on `PATH`.
+
+The desktop apps update themselves: the composer version status shows when a newer release is available, and **Pi Web → Check for Updates…** (Windows: **Help → Check for Updates…**) opens the update panel. It downloads the matching zip, verifies its SHA-256, and replaces the app on restart. Releases are produced by pushing a `v*` tag — `.github/workflows/release.yml` builds the zips and generates `latest.json`. User-facing release notes come from the matching `## vX.Y.Z` section in `CHANGELOG.md` (falling back to filtered `feat`/`fix`/`perf` commits when absent).
+
+Build locally from a checkout:
+
+```bash
+npm run app:mac   # -> packaging/macos/out/piweb-macos-<arch>.zip
+npm run app:win   # -> packaging/windows/out/piweb-windows-x64.zip (cross-builds from macOS/Linux)
+```
+
+See [`packaging/macos/README.md`](packaging/macos/README.md) and [`packaging/windows/README.md`](packaging/windows/README.md).
+
 ### CLI
 
 After a global install, use the `piweb` command:

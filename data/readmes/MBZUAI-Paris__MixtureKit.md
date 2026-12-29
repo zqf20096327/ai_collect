@@ -5,13 +5,14 @@
 <h1 align="center">MixtureKit</h1>
 
 <p align="center">
-  <b>Turn the fine-tuned models you already have into one Mixture-of-Experts model.</b><br>
-  Merge Hugging Face checkpoints, train the routers, see which expert every token uses.
+  <b>Turn the fine-tuned models and LoRA adapters you already have into one Mixture-of-Experts model.</b><br>
+  Compose on a laptop · Calibrate or train routers · Inspect &amp; steer tokens live · Export natively to GGUF, vLLM &amp; MLX.
 </p>
 
 <p align="center">
   <a href="https://pypi.org/project/mixturekit/"><img alt="PyPI" src="https://img.shields.io/pypi/v/mixturekit"></a>
   <a href="https://github.com/MBZUAI-Paris/MixtureKit/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/MBZUAI-Paris/MixtureKit/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://mbzuai-paris.github.io/MixtureKit/studio/"><img alt="Interactive Studio Demo" src="https://img.shields.io/badge/Studio-Interactive%20Demo-10b981"></a>
   <a href="https://mbzuai-paris.github.io/MixtureKit/"><img alt="Docs" src="https://img.shields.io/badge/docs-online-blue"></a>
   <a href="https://aclanthology.org/2026.acl-demo.15/"><img alt="ACL 2026 Demo" src="https://img.shields.io/badge/ACL%202026-System%20Demonstrations-red"></a>
   <a href="https://arxiv.org/abs/2512.12121"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2512.12121-b31b1b"></a>
@@ -19,76 +20,104 @@
   <a href="https://colab.research.google.com/github/MBZUAI-Paris/MixtureKit/blob/main/examples/build_your_own_moe.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
 </p>
 
-You have a base model and a few fine-tunes of it: one for math, one for code, one for a
-language. MixtureKit composes them into a single Mixture-of-Experts model whose routers
-learn, token by token, which expert to use, and shows you what they learned.
-
 ```bash
-pip install "mixturekit[vis]"
+pip install "mixturekit[train,vis]"
 
-mixturekit build examples/configs/traditional_qwen3.yaml   # merge the experts -> models_merge/qwen3moe2x
-mixturekit train my_training.yaml                          # train the routers -> e.g. qwen3moe2x-trained
-mixturekit visualize qwen3moe2x-trained                    # see which expert every token uses
-mixturekit push qwen3moe2x-trained my-org/my-moe           # share it, with a model card
+mixturekit init --preset traditional                           # generate a starter YAML (or --preset lora-moe)
+mixturekit build mixturekit.yaml                               # stream-merge on a laptop (O(1 tensor) RAM)
+mixturekit calibrate models_merge/my_moe --method ridge        # fit routers in seconds (or: mixturekit train)
+mixturekit studio models_merge/my_moe                          # 60fps React Studio: routing, SteerMoE & PNG cards
+mixturekit export models_merge/my_moe my-moe-native --verify --gguf-script  # native Mixtral/Qwen/OLMoE -> GGUF/vLLM
 ```
 
-`my_training.yaml` starts from [`mixture_training/config_training.yaml`](https://github.com/MBZUAI-Paris/MixtureKit/blob/main/mixture_training/config_training.yaml)
-(`model_id: models_merge/qwen3moe2x`, your dataset and `output_dir`). Merging runs on a
-laptop; training the routers wants a GPU.
+```mermaid
+flowchart LR
+  A["Fine-Tunes / LoRAs / VLMs"] --> B["Build / Upcycle<br/>Traditional · BTX · BTS"]
+  B --> C["Calibrate / Train<br/>Ridge · SFT · DeepSeek-V3 Bias"]
+  C --> D["MixtureKit Studio<br/>60fps Routing · SteerMoE · Diff"]
+  D --> E["Optimize &amp; Export<br/>Compress · Prune · GGUF · vLLM"]
+```
 
 <p align="center">
   <img alt="Token routing of a two-expert MoE of Nile 4B models: Latin-script (Arabizi) Egyptian tokens go to one expert, Arabic-script tokens to the other" src="https://raw.githubusercontent.com/MBZUAI-Paris/MixtureKit/main/examples/vis_example.png" width="560">
 </p>
 
-**Try it in 15 minutes on a free GPU:** the [Colab notebook](https://colab.research.google.com/github/MBZUAI-Paris/MixtureKit/blob/main/examples/build_your_own_moe.ipynb)
-merges two Qwen3-0.6B models, trains the routers and shows the routing. The
-[tutorial](https://huggingface.co/blog/AC-723/build-your-own-mixture-of-experts-from-two-fine-tu) walks through it step by step.
+## Try It Right Now
 
-## Why MixtureKit
+| Experience | What You Get | Launch |
+| --- | --- | --- |
+| **Interactive Studio Demo** *(0ms, no GPU)* | 60fps layer scrubber, live SteerMoE sliders, Before/After diff & PNG card export | [Open MixtureKit Studio →](https://mbzuai-paris.github.io/MixtureKit/studio/) |
+| **15-Minute Free GPU Quickstart** | Merge two Qwen3-0.6B checkpoints, train routers & visualize routing | [Open in Colab](https://colab.research.google.com/github/MBZUAI-Paris/MixtureKit/blob/main/examples/build_your_own_moe.ipynb) · [Tutorial](https://huggingface.co/blog/AC-723/build-your-own-mixture-of-experts-from-two-fine-tu) |
+| **Unsloth → MixtureKit → GGUF / Ollama** | Fine-tune specialist LoRAs with Unsloth, compose MoE & export native GGUF | [Open in Colab](https://colab.research.google.com/github/MBZUAI-Paris/MixtureKit/blob/main/examples/unsloth_to_mixturekit_gguf.ipynb) · [Notebook](https://github.com/MBZUAI-Paris/MixtureKit/blob/main/examples/unsloth_to_mixturekit_gguf.ipynb) |
+| **Hugging Face Cookbook (MixtureKit + TRL)** | End-to-end build, Ridge calibrate, TRL SFT + DeepSeek-V3 balancing, prune & export | [Notebook](https://github.com/MBZUAI-Paris/MixtureKit/blob/main/examples/huggingface_cookbook_mixturekit_trl.ipynb) |
 
-* **Three composition methods** behind one config:
-  [Branch-Train-MiX](https://arxiv.org/abs/2403.07816) (BTX), Mixtral-style MoE and
-  [Branch-Train-Stitch](https://arxiv.org/abs/2502.00075) (BTS).
-* **Merges on a laptop**: the experts are read and the merged model written tensor by
-  tensor, so a merge needs memory for a few tensors at a time, not for the experts.
-* **Plain transformers models**: the result loads with
-  `AutoModelForCausalLM.from_pretrained(path, trust_remote_code=True)`, without MixtureKit,
-  and is tested on transformers 4.52 to 5.19.
-* **Router training included**: `mixturekit train` trains the routers (or the BTS stitch
-  layers) with a load balancing loss, optionally with LoRA on the experts, on one GPU or many.
-* **Routing visualizer**: an app, a shareable HTML page or an inline notebook view of which
-  expert every token uses, layer by layer.
-* **Benchmarks**: `mixturekit benchmark` scores the merged model next to its experts with
-  lm-evaluation-harness and writes the table.
-* **Hub ready**: `mixturekit push` uploads the model with a generated model card.
-* **Runs everywhere**: `mixturekit export` turns a traditional MoE of Llama, Mistral or Qwen3
-  experts into a native Mixtral or Qwen3-MoE model, ready for GGUF and llama.cpp, vLLM or MLX.
+## What Do You Want to Do?
 
-Tested with Llama 3, Qwen 2.5, Qwen 3, Qwen 3.5, Gemma 3 and Gemma 4 experts (multimodal
-checkpoints are merged through their language model).
+| Goal | Command |
+| --- | --- |
+| **Merge PEFT LoRA adapters without merging to disk** | `mixturekit init --preset lora-moe && mixturekit build lora_to_moe.yaml` |
+| **Merge 2–8 fine-tunes (DELLA / Multi-SLERP / RegMean)** | `mixturekit init --preset della && mixturekit build della_moe.yaml` |
+| **Turn 1 dense model into a fine-grained MoE** | `mixturekit upcycle Qwen/Qwen3-0.6B qwen3_up --num-splits 4 --top-k 2 --shared-expert` |
+| **Compose multimodal VLMs (keep vision tower intact)** | `mixturekit init --preset vlm && mixturekit build vlm_moe.yaml` |
+| **Combine experts with different MLP widths** | `mixturekit init --preset heterogeneous && mixturekit build heterogeneous_moe.yaml` |
+| **Calibrate routers in seconds (or full GPU SFT)** | `mixturekit calibrate MODEL --method ridge` *(or `mixturekit train train.yaml`)* |
+| **Inspect routing, SteerMoE sliders & Before/After diff** | `mixturekit studio MODEL --compare MODEL_B` |
+| **Discover behavioral experts & steer at inference** | `mixturekit steer MODEL --pos pos.txt --neg neg.txt` |
+| **Compress experts 40–70% via Delta-SVD (D²-MoE)** | `mixturekit compress MODEL OUT --rank 16` |
+| **Grow, prune, or merge redundant experts (Sub-MoE)** | `mixturekit expand` · `mixturekit prune` · `mixturekit merge-experts --method subspace_svd` |
+| **Audit INT4 / OCP MXFP4 router sensitivity** | `mixturekit audit-quant MODEL --format mxfp4 --prompts examples/corpus_prompts.yaml` |
+| **Export native GGUF / Ollama / vLLM / MLX** | `mixturekit export MODEL OUT --verify --verify-logits --gguf-script` |
+| **Compare Traditional vs. BTX vs. BTS side-by-side** | `mixturekit ablate examples/ablation_matrix.yaml --output ablation_out` |
 
-## Which method?
+## Supported Models & Runtimes
+
+| Model Family | Traditional / BTX / BTS | LoRA-to-MoE | VLM (`preserve_vision`) | Native Export Target | GGUF / Ollama / vLLM / MLX |
+| --- | :---: | :---: | :---: | --- | :---: |
+| **Llama 3 / 3.1 / 3.2** | Yes | Yes | — | `Mixtral` or `OLMoE` | Native (zero `trust_remote_code`) |
+| **Mistral** | Yes | Yes | — | `Mixtral` | Native |
+| **Qwen 2 / 2.5** | Yes (+ `shared_expert`) | Yes | — | `Qwen2-MoE` | Native |
+| **Qwen 3** | Yes (+ `shared_expert`) | Yes | — | `Qwen3-MoE` or `OLMoE` | Native |
+| **Qwen 3.5** | Yes | Yes | — | Transformers / vLLM plugin | `VLLM_PLUGINS=mixturekit` |
+| **Granite** | Yes | Yes | — | `Granite-MoE` | Native |
+| **Gemma 3 / Gemma 4** | Yes | Yes | Yes (`Gemma 3`) | Transformers / vLLM plugin | `VLLM_PLUGINS=mixturekit` |
+
+All merged checkpoints load standalone with `AutoModelForCausalLM.from_pretrained(path, trust_remote_code=True)` (no MixtureKit dependency required) and are tested across **transformers 4.52–5.27+**.
+
+## MixtureKit vs. MergeKit
+
+| | MixtureKit | MergeKit (`mergekit-moe`) |
+| --- | --- | --- |
+| **MoE Architectures** | Traditional (+ `shared_expert` & heterogeneous widths), **BTX**, **BTS**, Upcycle, Expand, Delta-SVD, VLM | Mixtral / Qwen2-MoE / DeepSeek-style |
+| **LoRA-to-MoE** | **Zero-disk streaming** (`base_model` + `adapter_id`, no `peft`) | Requires pre-merging LoRAs to disk |
+| **Shared-Weight Merging** | FP32 `average`, `base`, `slerp`, `multi_slerp`, `ties`, `dare_ties`, `della`, `activation` (RegMean) + `align_vocabularies` | Broad dense weight-merge suite |
+| **Router Calibration & Training** | Built-in (`calibrate` Ridge/Prototype + `train` SFT, DeepSeek-V3 bias, z-loss, `RouterHealthCallback`, LoRA) | Bring your own trainer |
+| **Visualizer & Test-Time Steering** | **MixtureKit Studio** (60fps React/TS + FastAPI, live **SteerMoE** sliders, Before/After diff, Corpus Heatmap, PNG cards) | None |
+| **Optimization & Quant Audit** | `compress` (Delta-SVD), `prune`, `merge-experts` (Sub-MoE), `audit-quant` (INT4 / OCP MXFP4), `ablate` | Separate tooling |
+| **Native Export & Serving** | Verified Mixtral / Qwen2-MoE / Qwen3-MoE / Granite-MoE / OLMoE, 2-stage `imatrix` GGUF, vLLM plugin & `serve-config` | Writes native Mixtral/MoE directly |
+
+## Composition Methods
 
 | | BTX | Traditional | BTS |
 | --- | --- | --- | --- |
 | Kept per expert | the projections you choose | the feed-forward block | the whole model |
-| Shared | everything else, averaged | everything else, averaged | nothing: experts run next to a hub |
+| Shared | everything else, merged | everything else, merged | nothing: experts run next to a hub |
 | Trained | a router per routed projection | a router per layer | stitch layers |
 | Compute per token | top-k routed projections | top-k feed-forward blocks | all the experts |
 
-Start with **traditional** for fine-tunes of one base model. More in the
-[guide](https://mbzuai-paris.github.io/MixtureKit/methods.html).
+Start with **traditional** for fine-tunes of one base model. More in the [methods guide](https://mbzuai-paris.github.io/MixtureKit/methods.html).
 
-## A merge, in YAML or Python
+## A Merge, in YAML or Python
 
 ```yaml
 moe_method: traditional          # btx, traditional or bts
-model_type: qwen3moe2x           # the name of the merged model and of its folder
+model_type: qwen3moe2x           # name of the merged model and its folder
 num_experts_per_tok: 2
+shared_weights: della            # average, base, slerp, multi_slerp, ties, dare_ties, della, activation
+router_init: cheap_embed         # none, uniform, random, cheap_embed, hidden
 experts:
-  - {expert_name: base, model_id: Qwen/Qwen3-0.6B-Base}
-  - {expert_name: chat, model_id: Qwen/Qwen3-0.6B}
-alpha: 0.01                      # load balancing weight
+  - {expert_name: base, model_id: Qwen/Qwen3-0.6B-Base, positive_prompts: ["Summarize this report."]}
+  - {expert_name: chat, model_id: Qwen/Qwen3-0.6B, positive_prompts: ["Write a helpful step-by-step reply."]}
+alpha: 0.01
 ```
 
 ```python
@@ -107,33 +136,34 @@ config = {
 path = build_moe(config, torch_dtype=torch.bfloat16)   # models_merge/qwen3moe2x
 ```
 
-More configurations: [`examples/configs/`](https://github.com/MBZUAI-Paris/MixtureKit/tree/main/examples/configs). All the keys:
-[Configuration](https://mbzuai-paris.github.io/MixtureKit/configuration.html).
+Browse all starter configs in [`examples/configs/`](https://github.com/MBZUAI-Paris/MixtureKit/tree/main/examples/configs) or generate one with `mixturekit init --list`. Release history: [CHANGELOG.md](https://github.com/MBZUAI-Paris/MixtureKit/blob/main/CHANGELOG.md).
 
 ## Documentation
 
 **[mbzuai-paris.github.io/MixtureKit](https://mbzuai-paris.github.io/MixtureKit/)**:
 [quickstart](https://mbzuai-paris.github.io/MixtureKit/quickstart.html) ·
 [methods](https://mbzuai-paris.github.io/MixtureKit/methods.html) ·
+[configuration](https://mbzuai-paris.github.io/MixtureKit/configuration.html) ·
 [command line](https://mbzuai-paris.github.io/MixtureKit/cli.html) ·
 [training](https://mbzuai-paris.github.io/MixtureKit/training.html) ·
-[visualizer](https://mbzuai-paris.github.io/MixtureKit/visualizer.html) ·
-[export and GGUF](https://mbzuai-paris.github.io/MixtureKit/export.html) ·
+[studio & visualizer](https://mbzuai-paris.github.io/MixtureKit/visualizer.html) ·
+[export & GGUF](https://mbzuai-paris.github.io/MixtureKit/export.html) ·
 [benchmarks](https://mbzuai-paris.github.io/MixtureKit/benchmark.html) ·
-[upgrading older models and limitations](https://mbzuai-paris.github.io/MixtureKit/upgrade.html) ·
-[API](https://mbzuai-paris.github.io/MixtureKit/api.html)
+[API](https://mbzuai-paris.github.io/MixtureKit/api.html) ·
+[`llms.txt`](https://mbzuai-paris.github.io/MixtureKit/llms.txt)
 
 ## Development
 
 ```bash
 git clone https://github.com/MBZUAI-Paris/MixtureKit && cd MixtureKit
-pip install -e ".[test]"
+pip install -e ".[test,studio]"
 pytest                                # CPU, tiny models, no download
-pip install -e ".[doc]" && sphinx-build docs docs/_build/html
+ruff check MixtureKit tests
+pip install -e ".[doc]" && sphinx-build -W docs docs/_build/html
 ```
 
-Requirements: Python 3.10 or later, PyTorch 2.5 or later, transformers 4.52 to 5.x.
-Issues and pull requests are welcome: see [CONTRIBUTING.md](https://github.com/MBZUAI-Paris/MixtureKit/blob/main/CONTRIBUTING.md).
+Requirements: Python 3.10+, PyTorch 2.5+, transformers 4.52–5.27+.
+Issues and pull requests are welcome — see [CONTRIBUTING.md](https://github.com/MBZUAI-Paris/MixtureKit/blob/main/CONTRIBUTING.md) for **high-impact first PR ideas**.
 
 ## Citation
 

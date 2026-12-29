@@ -34,16 +34,16 @@
 
 | 项 | 值 |
 |---|---|
-| 文件 | [`AgentArmorBreak-v1.45.4.exe`](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.45.4/AgentArmorBreak-v1.45.4.exe) |
-| 体积 | 96,358,560 字节（91.8 MB） |
-| SHA-256 | `1b5bdbf74ce9b42a6856bc91eb3c1587559d5d7502ce7f9d728c1ba2380d75b9` |
+| 文件 | [`AgentArmorBreak-v1.45.7.exe`](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.45.7/AgentArmorBreak-v1.45.7.exe) |
+| 体积 | 96,437,920 字节（92.0 MB） |
+| SHA-256 | `9ebc72cf8a5ca92f65c2c817558f6e77ddaa2241dfbf833b2859cccebb20facb` |
 | 系统 | Windows 10 / 11，x64 |
 | 依赖 | 无需安装 Node.js，无需 `npm install` |
 
 全部版本见 [Releases](https://github.com/superarmor998/AgentArmorBreak/releases)。
-校验：`certutil -hashfile AgentArmorBreak-v1.45.4.exe SHA256`。
+校验：`certutil -hashfile AgentArmorBreak-v1.45.7.exe SHA256`。
 
-📖 **图文操作说明 V1.0（简体中文 PDF）**：[下载 PDF 阅读版](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.45.4/AgentArmorBreak-v1.45.4-Manual-zh-CN.pdf) — 38 页、15 张界面图，覆盖启动与条款确认、导航首页、Agent 控制台、高级维护中心、作业工具箱、典型场景、FAQ 与命令行附录。
+📖 **图文操作说明 V1.0（简体中文 PDF）**：[下载 PDF 阅读版](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.45.7/AgentArmorBreak-v1.45.7-Manual-zh-CN.pdf) — 38 页、15 张界面图，覆盖启动与条款确认、导航首页、Agent 控制台、高级维护中心、作业工具箱、典型场景、FAQ 与命令行附录。
 
 > **从旧版升级**：v1.7.0 及更早叫 `WorkBuddy Prompt Suite`，状态目录是
 > `%LOCALAPPDATA%\WorkBuddy-Prompt-Suite`。本版首次启动会把整个目录 rename 成
@@ -327,6 +327,9 @@ node client/main.mjs --manifest        # 查改写账本（带前后 SHA-256）
 | 🧮 **来源×判定矩阵** | `--defense report --since 2h --bucket 30m --by-origin --by-decision` 在每个桶里把来源再按 `allow/ask/block` 拆开，另给顶层 `originDecisions` 汇总——「API 涨了但全是放行」和「API 涨了且拦截占一半」是两件不同的事，只看总数分不出来；未开启时输出字段不变 |
 | 🧾 **维护台账** | 真正落盘删过备份的操作（按配额/按字节/按代数裁剪、内容去重）留一条环形记录（40 条）：删了几项、放了多少、有没有压到配额内。演练不记账，`--audit --source housekeeping` 与 `/api/housekeeping/history` 可回查；`--housekeeping --out <文件> --format json\|jsonl\|csv` 按与统一审计同一套口径导出（csv 固定表头，三种格式都回正文 sha256） |
 | ⚙️ **宿主配置漂移** | `--hostcfg` 只查有官方默认值出处的宿主配置键（目前是 DSH `cordis.patch.yml` 里 `bash-sandbox.timeoutMs`）：被第三方补丁抬到 600000 这类已知值时判 `drift`，用户自设值一律判 `custom` 不动；顺带数受管块在 patch 层写了几份（写两份等于提示词叠加两遍）。`--hostcfg --fix` 默认演练只列行号，`--yes` 才落盘，改前备份到 `<patch>.sawhostcfg.bak`，改后重新解析复核、对不上自动写回；还原进 `--audit --source hostcfg` 与 `/api/hostcfg`，控制台「宿主配置 / 还原宿主配置」 |
+| 🧾 **台账窗口与口径** | `--housekeeping [--since 24h\|7d\|ISO] [--mode quota\|bytes\|count\|dedupe] [--action prune\|dedupe]` 先按时间窗与口径过滤再汇总：`summary.byMode` 分开统计按配额/按字节/按代数/去重各清了几次，`total` 与 `count` 区分全量与命中；导出与 `/api/housekeeping/history?since=&mode=&action=` 同口径，控制台「维护记录」多一行按口径计数 |
+| ✅ **验活卡** | `--smoke [--json]`（或 `/api/smoke`、控制台「验活卡」）用固定样本把三段只读链路各走一遍：结构判定（成对块过、未闭合块拒）、防守扫描（命中规则 id + 占位密钥识别，不写台账）、审计/台账/恢复点读取；不碰宿主文件，3/3 通过即证明装好了 |
+| 🏷️ **宿主版本放行** | 宿主版本带已核验号段（wb `>=5.0.0 <6.0.0`、dsh `>=0.2.0 <0.5.0-0`）：范围内标 `tested`，范围外 `unverified` 由 doctor 提示，确认可用后 `--host-version --ack <目标>@<版本>` 显式放行并留时间戳（`--ack-reset` 清空，`POST /api/host-version` 同口径），不做自动豁免 |
 | 🔍 **基线增量按等级** | `--doctor --baseline --bad` 看全部待修项，`--bad error` 只留 error（warn 及以上用 `--bad warn`），与 `--code` 可叠加；API 对应 `?bad=error`，返回里带 `filter.badLevel` |
 | 💾 **备份配额设置** | 配额优先级 入参 > `SAW_BACKUP_QUOTA_MB` > `STATE_DIR/settings.json` > 默认 256 MB；`--backup-quota [MB\|--reset]` 或控制台「备份配额」白名单原子写入，`--prune --quota` 按配额裁到线下（每文件至少留最新 1 代） |
 | 🔒 **零联网** | 不采集、不上报任何本机信息，除检查更新外无对外网络请求 |

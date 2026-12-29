@@ -42,7 +42,7 @@ together in git. Retrieval starts from BM25 matches and follows those links.
 
 Claude Desktop and other clients: [docs/mcp.md](docs/mcp.md). Step-by-step with expected
 output: [`demo` in docs/cli.md](docs/cli.md#demo--the-first-command-to-run). What it produces on
-fifteen well-known repositories — Django, FastAPI, React, Kubernetes, Linux and others, each at a
+sixteen well-known repositories — Django, FastAPI, React, Kubernetes, Linux and others, each at a
 recorded commit with the command to rerun it: [examples/](examples/README.md).
 
 In VS Code, the extension in [`editors/vscode/`](editors/vscode/README.md) (a preview, built from
@@ -147,7 +147,9 @@ not silently fused, since the recorded model id is prefixed per backend.
 ### Where repo2graph wins for agents: fewer turns
 
 In simulated agent workflows (`search` → `read` → `answer`, via `scripts/agent_eval.py`). No
-model is in the loop — the "agent" is a deterministic policy over real ripgrep and a real index:
+model is in the loop — the "agent" is a deterministic policy over real ripgrep and a real index.
+These were measured with a citation-mode first search that 6.0 removed
+([details](benchmarks/real/README.md#results-simulated-agent-loops)):
 
 | Task set | Method | Success | Mean turns | Mean tokens | Precision per read |
 |---|---|---:|---:|---:|---:|
@@ -203,13 +205,13 @@ a drop-in replacement — there is no interactive desktop UI — and
 - uses: actions/checkout@v7
   with: { fetch-depth: 0 }   # full history, so CO_CHANGE edges are meaningful
 
-- uses: Srinivasan-78/repo2graph@v5
+- uses: Srinivasan-78/repo2graph@v6
   with:
     git-history: "500"
     commit-branch: graph     # optional: publish graph.html to a browsable branch
 ```
 
-`@v5` follows every 5.x release; pin an exact tag (`@v5.3.0`) to upgrade by hand. The Action never
+`@v6` follows every 6.x release; pin an exact tag (`@v6.0.0`) to upgrade by hand. The Action never
 calls an LLM. Inputs and outputs: [docs/cli.md](docs/cli.md).
 
 ## Commands
@@ -234,10 +236,7 @@ Build cost up to 50,000 files: [benchmarks/perf/README.md](benchmarks/perf/READM
 
 - **Resolve calls by type.** Calls are matched by name, scoped by class, file, imports and
   directory. `x.get()` on a receiver of unknown type is recorded as a low-confidence guess, not a
-  fact. For exact references, use a language-server tool, or hand `build --scip index.scip` a
-  [SCIP](https://github.com/sourcegraph/scip) index (from `scip-python`, `scip-typescript`, ...)
-  to make the calls and bases it covers exact; see
-  [docs/architecture.md](docs/architecture.md#exact-resolution-from-scip---scip-off-by-default).
+  fact. For exact references, use a language-server tool.
 - **See dynamic dispatch, reflection or computed imports.** A missing edge doesn't prove that no
   call exists.
 - **Cross language boundaries** (Python calling C++ through bindings).

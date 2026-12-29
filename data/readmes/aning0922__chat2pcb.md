@@ -27,6 +27,10 @@
 
 <p align="center">Give <a href="#connect-an-agent"><strong>Codex, Claude Code or DeepSeek Harness</strong></a> your board dimensions and connector positions. Check the pins and power budget offline. For <a href="#board-gallery">supported low-voltage designs</a>, Chat2PCB generates the schematic, routes a two-layer PCB and checks the fabrication files.</p>
 
+<p align="center">
+  <a href="#development-update"><strong>Development update</strong></a> &nbsp;·&nbsp; <a href="docs/roadmap.md">Roadmap</a>
+</p>
+
 ## Follow the display clock
 
 SCK connects pin 13 on the controller (U1) to pin 2 on the display header (J4). The **15.62 mm** trace starts on the top layer and passes through one via to reach the bottom.
@@ -149,6 +153,22 @@ The ATtiny1604 board connects a sensor and a display to the same I²C bus. With 
 ![Two I²C routes at the same scale. SDA loses two vias and SCL ground coverage increases from 65.7% to 88.4%.](docs/assets/shared-routing.svg)
 
 Total trace length increased by **2.08 mm**. Ground copper on the opposite layer now covers **88.4%** of the clock path, up from **65.7%**. Signal quality still needs a bench test. [How we measured it](docs/validation.md#routing-example)
+
+## Development update
+
+**28 December 2026** · The [public alpha](https://github.com/aning0922/chat2pcb/releases/tag/v0.12.0-alpha.3) supports selected low-voltage, two-layer boards. The following work is **in development**.
+
+Can a routed board keep copper out of the antenna area? On an ESP-01S breakout, we marked a **14.9 × 7.2 mm** keepout from the module drawing. After reopening the project, we checked both copper layers and the drill files. The hatched area was clear on both layers, with no holes inside it.
+
+![ESP-01S breakout viewed from above. The top and bottom layers share the same scale. The hatched RF area at the top edge stays clear of copper and drills.](docs/assets/front/esp01s-keepout.svg)
+
+This checks geometry only. Assembly and radio performance still need hardware tests.
+
+We're also testing local edits that leave nearby traces untouched. On a separate filter board, moving one trace with fixed endpoints shortened the capacitor’s ground path from **21.07 mm to 19.10 mm**.
+
+**Where we’re headed** · First, make two-layer revisions reliable. Then build our own placement and routing engine to try several layouts and explain the trade-offs. We want your agent to recommend a board size and layer count that fit your project. We’ll validate four-layer designs before moving to six.
+
+[See the test results and roadmap](docs/roadmap.md) · [What works in the alpha](docs/development-status.md)
 
 ## Before fabrication
 

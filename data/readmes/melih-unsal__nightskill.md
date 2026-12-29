@@ -21,7 +21,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/app-home.png" alt="The nightskill app with three flows: add a customer, today's euro rate and a leave request, and a field for the website of the next job" width="100%">
+  <img src="docs/videos/nightskill-app.gif" alt="A real run of the app from the start: get the app, say which website, hand over one deal in a CRM by hand while the app looks on; the steps become a flow of cards; a sheet is dropped in, and the app does the other 28 deals in about 2 minutes without AI and opens each one again to compare it with the sheet" width="440">
+  <br><sub>From the download to a finished list: do one deal by hand, drop in the sheet, and the app does the other 28 in about 2 minutes, without AI. Then it opens each one again to check it.<br>A real run in a CRM (Odoo Community) with made-up deals, sped up where it says so. <a href="docs/videos/nightskill-app.mp4">The 41 second video</a>, <a href="docs/videos/deals.mp4">another run</a></sub>
 </p>
 
 ## The app
@@ -29,6 +30,15 @@
 - **Teach it.** Do the job once in the window that opens, let your AI assistant do it, or say it in a sentence.
 - **See it.** The job becomes a row of cards. Click one to change it.
 - **Let it run.** Once, for every row of an Excel file, or each morning at eight.
+
+<p align="center">
+  <img src="docs/screenshots/app-home.png" alt="The nightskill app with three flows: add a customer, today's euro rate and a leave request, and a field for the website of the next job" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/videos/receipts.gif" alt="A real run of the app: Claude submits one expense receipt, asks before it sends it, and the app keeps the steps as a flow of cards; then the app submits the other 40 receipts of a table in 12 seconds without AI" width="440">
+  <br><sub>Claude submits one receipt for $0.0013, the app does the other 40 for $0. A real run on a demo expense page, sped up where it says so. <a href="docs/videos/receipts.mp4">The 40 second video</a></sub>
+</p>
 
 Your passwords and tables stay on your computer. It is for Windows, Mac and Linux, in English and Turkish.
 [Get it](https://nightskill.web.app/docs/app/#get-it), or [read how it works](https://nightskill.web.app/docs/app/).

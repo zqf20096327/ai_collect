@@ -44,7 +44,7 @@ llama.cpp, Strata, PolyStrata and Basalt are all in the list. Plinth suggests on
 
 ## Your data stays on this PC
 
-The model runs on your hardware, so your conversations stay there too. No account, no telemetry. Sharing with other devices is off until you turn it on. Only if you set up an outside service with your own API key does a message leave the PC, and you confirm each one. [What Plinth connects to](docs/network-and-privacy.md)
+The model runs on your hardware, so your conversations stay there too. No account, no telemetry. Sharing with other devices is off until you turn it on. Only if you set up an outside service with your own API key and choose it for a conversation does that conversation leave the PC. [What Plinth connects to](docs/network-and-privacy.md)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.svg"><img src="docs/readme/home-light.svg" alt="Dots drift inside a computer screen and bounce off its edge. None of them gets out." width="100%"></picture>
 

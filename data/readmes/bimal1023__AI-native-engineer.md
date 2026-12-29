@@ -25,7 +25,7 @@ A structured, opinionated curriculum for software engineers moving into AI/ML en
 - [roadmap.md](roadmap.md) — **start here.** Which modules you actually need, in what order, and how to know when you're done
 - [glossary.md](glossary.md) — every term in one place, plus the pairs people confuse
 - [hot-topics.md](hot-topics.md) — what changed in the last 6–12 months vs. stable fundamentals
-- [soft-skills.md](soft-skills.md) — reviewing AI-generated code, cost/latency tradeoffs, security awareness, communicating limitations
+- [soft-skills.md](soft-skills.md) — reviewing AI-generated code, cost/latency tradeoffs, security awareness, communicating limitations, delegating to agents
 - [agentic-system-design.md](agentic-system-design.md) — interview prep: seven agentic design case studies with flow diagrams, trade-offs, and follow-ups
 - [debugging-ai-systems.md](debugging-ai-systems.md) — triage playbook: symptom → confirm the cause → the module that fixes it
 - [interview-questions.md](interview-questions.md) — thirty conceptual interview questions with model answers and the traps
@@ -117,7 +117,7 @@ Fork the repo and tick these off as you go. A box is "done" when you can explain
 
 ### Cross-cutting
 - [ ] [Roadmap](roadmap.md) — path chosen, Levels 1–5 cleared
-- [ ] [Soft skills](soft-skills.md) — all five sections
+- [ ] [Soft skills](soft-skills.md) — all six sections
 - [ ] [Hot topics](hot-topics.md) — reviewed and re-dated
 - [ ] [Agentic system design](agentic-system-design.md) — all seven cases done cold
 - [ ] [Debugging playbook](debugging-ai-systems.md) — triage flow used on a real failure

@@ -173,7 +173,7 @@ Framework-aware routing records supported literal registrations and links a uniq
 
 ## Installation
 
-Hyperfide 2.0 is built from source in this revision. The one-line installer in `tools/repository/install.sh` is not advertised as a Hyperfide release until the distribution and rename tasks (25.4 and 26.2 in `spec/hyperfide/spec.kvx`) close.
+Build Hyperfide 2.0 from source.
 
 Dependencies: a C compiler, `python3` (the build discovers native components with it), and the development packages for SQLite, libcurl and OpenSSL's libcrypto (`libsqlite3-dev`, `libcurl4-openssl-dev`, `libssl-dev` on Debian and Ubuntu). The tree-sitter runtime and grammars are vendored.
 
@@ -758,7 +758,7 @@ What this changes for a reader of the rest of this page:
 - Database settings for the services are `HYPERFIDE_<ROLE>_PRIMARY_DATABASE_URL` (falling back to `DATABASE_URL`), an optional `HYPERFIDE_<ROLE>_REPLICA_DATABASE_URL`, and `HYPERFIDE_MIGRATION_DATABASE_URL` for the migration operator; the bounded pool settings are in the operations guide.
 - Migration components import historical SQLite state with its provenance, plan the rename of `codify.kvx` to `hyperfide.kvx` and of `.codify/agent-context.md` to `.hyperfide/context/agent-context.md` with backups, and treat legacy `CG_*`/`CODIFY_*` variables as aliases. An old `done` flag is imported as history, not as current qualification.
 
-**State in this revision.** `spec/hyperfide/spec.kvx` records 8 of its 113 tasks as `done`; the rest, including the rename, distribution and release tasks (25.x, 26.x, 28.x) and the live-provider, schedule-replay and fault campaigns (27.2–27.4), are `pending`. Task evidence lives in `artifacts/hyperfide/tasks/<id>/evidence-index.json`; those are task-component receipts, not full acceptance cases. No live provider, fleet, throughput, latency or restore limit has been measured. Hundreds of agents and 100 concurrent sandboxes across Railway and Blaxel pools are planning targets, not measured capacity or availability, and provider account limits are deployment inputs that still need qualification.
+**Capacity and performance.** Live provider and fleet capacity, throughput, latency, availability and restore limits have not been measured. Hundreds of agents and 100 concurrent sandboxes across Railway and Blaxel pools are planning targets only. Verify provider account limits for each deployment. Component evidence in `artifacts/hyperfide/tasks/<id>/evidence-index.json` does not establish full acceptance.
 
 ## Editors
 
@@ -796,4 +796,6 @@ vim.lsp.start({ name = "hyperfide", cmd = { "hyperfide", "lsp" },
 - **Live over one connection.** With a binary that has `serve`, the extension keeps one `hyperfide serve` child for every call and every event, patches the views from pushed events, and turns its polls off. `codify.serve: false`, or an older binary, falls back to shelling out and polling.
 - **One Actions menu** covering brief, review, test-impact, why, check, guard, snapshot, spec authoring, and hook installation. Reports open as rendered markdown.
 - **kvx editing.** Go-to-definition on a `requires` entry jumps to that task; completion offers the keys a task actually understands; the outline lists every requirement and task.
-- **One refresh scheduler.** Every trigge
+- **One refresh scheduler.** Every trigger — a pushed event, a spec file changing, a turn ending, a command finishing, a poll — funnels through a single chain of `hyperfide` calls: bursts debounce into one run, a two-second floor sits between runs, and at most one trailing run queues behind a chain in flight. Each chain syncs once inside a three-second freshness window at background priority and never waits on another process's pass. The extension does **not** watch `graph.db`.
+
+The extension has no dependencies and no build step — incl

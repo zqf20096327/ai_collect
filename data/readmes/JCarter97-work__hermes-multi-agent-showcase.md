@@ -7,15 +7,26 @@
 
 A template of a **six-agent Hermes** desk. **Grok is the high-reasoning engine** for long tool chains. Gemini handles cheap daily work. Local Qwen 30B is the offline last line.
 
+![Offline demo showing six Hermes agents, a handoff and model failover](docs/demo.gif)
+
+*Simulated offline walkthrough. Agent model settings are read from this repo, the handoff replays a written example, and the failover uses local mock servers instead of live models.*
+
 This is a template of a live install. Secrets, personal files, and out-of-scope agents are not in this repo. Live `SOUL.md`, skills, memory, and personal notes stay on the machine and are created locally by the operator.
 
-**Why this matters:** most agents die on a 429. This desk keeps going. Hard jobs (planning, Blender JSON repair, multi-step job work) are routed to **Grok on purpose**, not only when Gemini fails. All updates sync through your personal communication channel to keep all agents (and their Grok sister-bot counterparts) aligned in real-time.
+**Why this matters:** most agents die on a 429. This desk keeps going. Hard jobs (planning, Blender JSON repair, multi-step job work) are routed to **Grok on purpose**, not only when Gemini fails.
+
+## How this project uses Grok
+
+- [`templates/config.yaml`](templates/config.yaml) configures xAI Grok through `xai-oauth` at `https://api.x.ai/v1` as the first fallback when Gemini hits a rate limit. Local Qwen is the second fallback.
+- [`scripts/setup.py`](scripts/setup.py) sets that Grok fallback to `grok-4.7` for Jobbsie and `grok-4.6` for Wren, Bia, Ælfwyn and Comfy. Pip uses only local Qwen.
+- The [routing docs](docs/models-and-fallbacks.md) also describe using Grok directly for harder tasks, such as Jobbsie's multi-step tool use and Ælfwyn's Blender JSON repair.
+- [`scripts/simulate_429.py`](scripts/simulate_429.py) demonstrates the switch with mock local servers and checks that the conversation and earlier tool results are preserved. The offline demo does not call xAI.
 
 ## Builder Note: Why Grok Anchor-Routing?
 
 Running autonomous agents in production breaks down in two ways: cheap models hallucinate complex tool schemas, and single-provider setups stall when hitting daily rate limits (HTTP 429).
 
-I built this six-agent desk to solve both problems without burning frontier tokens on routine tasks. *Grok acts as the deliberate reasoning anchor*—handling multi-step planning, strict JSON schema repair, and live 429 failovers with full context preservation. Gemini Flash handles routine daily tasks, and a local Qwen 30B model guarantees offline continuity.
+I built this six-agent desk to solve both problems without burning frontier tokens on routine tasks. *Grok acts as the deliberate reasoning anchor*: handling multi-step planning, strict JSON schema repair, and live 429 failovers with full context preservation. Gemini Flash handles routine daily tasks, and a local Qwen 30B model guarantees offline continuity.
 
 Proof of work on this desk: Ælfwyn's **Caerleon Chronicles** Blender path. Grok repairs episode JSON against `templates/schemas/blender_scene.schema.json`. The Lindisfarne 793 still below is a real render from that kit, not a stock image.
 
@@ -77,7 +88,18 @@ API model IDs as of Dec 2026: `grok-4.6`, `grok-4.7`. Template default is `grok-
 | Pip | unused | unused (local Qwen only) |
 | Comfy | `gemini-2.5-flash-lite` | `grok-4.6` (graph repair) |
 
-Each bot still has a chain: Gemini (spread ids) → Grok via xAI OAuth → local Qwen. Retries stay at 1 so a 429 **switches**. See `docs/models-and-fallbacks.md`.
+Each bot still has a chain: Gemini (spread ids) → Grok via xAI OAuth → local Qwen. Retries stay at 1 so a 429 **switches**. See [`docs/models-and-fallbacks.md`](docs/models-and-fallbacks.md).
+
+### How hard tasks start on Grok
+
+A 429 is only one way onto Grok. Hard turns can start there on purpose:
+
+1. **Cheap by default.** Daily chat, titles, and compression stay on that bot's Gemini id.
+2. **Pin Grok for a heavy session.** Set `model.provider: xai-oauth` and `model.default: grok-4.6` (Jobbsie: `grok-4.7`) in that profile's `config.yaml`. Every turn in the session then starts on Grok. Keep `fallback_providers` so local Qwen is still there if the cloud is down. Switch back to Gemini afterwards.
+3. **Ask for it in the turn.** Tell the bot to use its Grok fallback for this planning or JSON-repair job. Jobbsie pins `grok-4.7` for multi-step job work, and Ælfwyn uses `grok-4.6` for JSON and script repair.
+4. **Pip never uses Grok.** Pip stays on local Qwen.
+
+Live search and strict JSON outputs on Grok: [`docs/search-and-structured-outputs.md`](docs/search-and-structured-outputs.md).
 
 ### Reasoner vs router
 
@@ -90,13 +112,13 @@ Each bot still has a chain: Gemini (spread ids) → Grok via xAI OAuth → local
 
 ## Grok in action: JSON Repair
 
-Schema: [`templates/schemas/blender_scene.schema.json`](templates/schemas/blender_scene.schema.json). Full pair: `docs/examples/json-repair.md`.
+Schema: [`templates/schemas/blender_scene.schema.json`](templates/schemas/blender_scene.schema.json). Full pair: [`docs/examples/json-repair.md`](docs/examples/json-repair.md). `episode_id` must match `^ep-[0-9]{3}$`, and `tests/test_showcase.py` checks these examples against the schema.
 
 Broken (missing `camera`, `output` as a string):
 
 ```json
 {
-  "episode_id": "demo-001",
+  "episode_id": "ep-001",
   "scene_id": "demo-map-board-wide",
   "blender_script": "public_demo_map_board.py",
   "output": "sample-frame.png"
@@ -107,13 +129,13 @@ Repaired (Grok, same turn after a 429 if Gemini had the cap):
 
 ```json
 {
-  "episode_id": "demo-001",
+  "episode_id": "ep-001",
   "scene_id": "demo-map-board-wide",
   "blender_script": "public_demo_map_board.py",
   "camera": { "name": "Cam_Wide", "lens_mm": 35 },
   "output": {
     "format": "png",
-    "relpath": "docs/assets/sample-frame.png"
+    "relpath": "docs/assets/sample-board.png"
   }
 }
 ```
@@ -144,7 +166,7 @@ wren     → channel: wiring ok. no email.
 grok-wren: aligned. wait for operator.
 ```
 
-See `docs/architecture.md` (Sister-Bot Alignment) and `docs/examples/sister-bot-handshake.md`.
+See [`docs/architecture.md`](docs/architecture.md) (Sister-Bot Alignment) and [`docs/examples/sister-bot-handshake.md`](docs/examples/sister-bot-handshake.md).
 
 ## Safety by design
 
@@ -157,29 +179,19 @@ See `docs/architecture.md` (Sister-Bot Alignment) and `docs/examples/sister-bot-
 | Pip | files only | **local Qwen only** |
 | Comfy | local ComfyUI only | Gemini / Grok for graph repair |
 
-Hop limit: one teammate unless the operator asked for a fan-out. `api_max_retries: 1` so a 429 **switches** instead of looping. `scripts/doctor.py` scans for secret-like strings. The sister-bot channel is operator-controlled and never committed. Full table: `docs/guardrails.md`.
-
-## Observed desk notes (fill from real runs)
-
-Placeholders until you paste numbers from an actual schema-repair turn. Context is kept on a 429 switch.
-
-| | Gemini Flash | Grok (`grok-4.6` / `grok-4.7`) |
-| --- | --- | --- |
-| Schema pass (Blender JSON) | _TBD_ | _TBD_ |
-| Avg latency (desk, not lab) | _TBD_ | _TBD_ |
-| Tokens / cost | cheap until cap | spend on the hard turn |
-| 429 | switch now | same transcript, tools kept |
+Hop limit: one teammate unless the operator asked for a fan-out. `api_max_retries: 1` so a 429 **switches** instead of looping. `scripts/doctor.py` scans for secret-like strings. Full table: [`docs/guardrails.md`](docs/guardrails.md).
 
 ## What this repo contains
 
 - `templates/config.yaml` — routing template (no keys)
 - `templates/env.example` — empty env names only
-- `scripts/setup.py` — create the six profiles
-- `scripts/doctor.py` — YAML, env names, llama port, secret scan
+- `scripts/setup.py` — create the six profiles with per-agent configs (Pip local-only)
+- `scripts/doctor.py` — YAML parse, `.gitignore`, env names, llama port, secret scan
 - `agents/` — public role cards (no personal data)
-- `docs/` — architecture, Caerleon Blender pipeline, guardrails, search/JSON, why Hermes, local H3 video, redacted failover log
+- `docs/` — architecture, Caerleon Blender pipeline, guardrails, [search and structured outputs](docs/search-and-structured-outputs.md), why Hermes, local H3 video, redacted failover log
 - `templates/schemas/` — Grok structured outputs (jobs, Blender scenes)
-- `scripts/simulate_429.py` — mock cheap-tier 429 without burning quota
+- `scripts/simulate_429.py` — mock cheap-tier 429, plus `--demo` for an offline 429 → fallback switch that keeps context
+- `scripts/public_demo_map_board.py` — sanitized Blender demo board, optionally driven by `docs/assets/sample-episode.json`
 - `SECURITY.md` · `CONTRIBUTING.md` · `CHANGELOG.md`
 
 ## What this repo does **not** contain
@@ -214,15 +226,38 @@ Then copy `templates/env.example` to each profile `.env` **locally**. Never comm
 
 See `docs/first-30-minutes.md` for one test prompt per agent, `docs/per-agent-models.md` for routing, and `docs/examples/soul-snippet.md` for the minimal `SOUL.md` template. Handoff example: `docs/examples/handoff-transcript.md`. A Gemini to Grok turn that finished: `docs/examples/failover-worked.md`.
 
-Runtime scripts are **Python 3.10+ stdlib only**. `pytest` / PyYAML are for CI.
+Runtime scripts are **Python 3.10+ stdlib only**. `pytest` and PyYAML are for CI; Pillow is only needed to regenerate the GIF.
 
-Mock a Gemini-style 429 (does not call Grok by itself):
+Run the offline walkthrough shown at the top of this README:
+
+```bash
+python scripts/demo.py
+```
+
+To regenerate the GIF after changing the agent templates or examples:
+
+```bash
+python -m pip install pillow
+python scripts/demo.py --gif docs/demo.gif
+```
+
+See a 429 switch to a mock fallback with the transcript kept (offline, exits by itself):
+
+```bash
+python scripts/simulate_429.py --demo
+```
+
+Or run the mock cheap tier as a server for your own client (does not call Grok by itself):
 
 ```bash
 python scripts/simulate_429.py --fail 1 --port 8765
 ```
 
-A short terminal GIF of that script triggering a context-preserving handover can live at `docs/assets/simulate-429.gif` when you record one. Lindisfarne still stays in the README.
+Render the sanitized Blender demo board from the public sample JSON (needs Blender):
+
+```bash
+blender --background --python scripts/public_demo_map_board.py -- --episode docs/assets/sample-episode.json
+```
 
 ## Limitations
 

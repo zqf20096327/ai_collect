@@ -30,7 +30,7 @@
 
 <br>
 
-[Core features](#-core-features) · [Quickstart](#-quickstart) · [Supported agents](#-supported-agents) · [Quickdeploy](#-quickdeploy) · [How it compares](#-how-tokenops-compares) · [Policies](docs/policies/) · [Support](#-support) · [Contributing](#-open-to-contribution)
+[Core features](#-core-features) · [Quickstart](#-quickstart) · [Supported agents](#-supported-agents) · [Savers](#-savers) · [Quickdeploy](#-quickdeploy) · [How it compares](#-how-tokenops-compares) · [Policies](docs/policies/) · [Support](#-support) · [Contributing](#-open-to-contribution)
 
 </div>
 
@@ -214,8 +214,8 @@ Saver mode is off until you turn it on, and every hook fails open. Click an agen
 | <a href="#-codex"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/codex.svg" width="28" height="28" alt="" /></a> | [**Codex**](#-codex) | ✅ | ✅ | ✅ | ⚠️¹ | ⚠️² | ✅ | ✅ | ✅ |
 | <a href="#-gemini-cli"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/gemini-cli.svg" width="28" height="28" alt="" /></a> | [**Gemini&nbsp;CLI**](#-gemini-cli) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | <a href="#-antigravity"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/antigravity.svg" width="28" height="28" alt="" /></a> | [**Antigravity**](#-antigravity) | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| <a href="#-github-copilot"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/copilot.svg" width="28" height="28" alt="" /></a> | [**GitHub&nbsp;Copilot**](#-github-copilot) | ✅ | ✅ | — | ✅ | ✅ | ✅ | — | ✅ |
-| <a href="#-cursor"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/cursor.svg" width="28" height="28" alt="" /></a> | [**Cursor**](#-cursor) | ⚠️³ | ✅ | ✅ | ✅ | ⚠️⁴ | ✅ | ✅ | ✅ |
+| <a href="#-github-copilot"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/copilot.svg" width="28" height="28" alt="" /></a> | [**GitHub&nbsp;Copilot**](#-github-copilot) | ✅ | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ |
+| <a href="#-cursor"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/cursor.svg" width="28" height="28" alt="" /></a> | [**Cursor**](#-cursor) | ⚠️³ | ✅ | ✅ | ✅ | ⚠️⁴ | ✅ | ⚠️⁵ | ✅ |
 | <a href="#-qwen-code"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/qwen-code.svg" width="28" height="28" alt="" /></a> | [**Qwen&nbsp;Code**](#-qwen-code) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | <a href="#-opencode"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/opencode.svg" width="28" height="28" alt="" /></a> | [**opencode**](#-opencode) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | <a href="#-pi"><img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/pi.svg" width="28" height="28" alt="" /></a> | [**Pi**](#-pi) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -226,26 +226,10 @@ Saver mode is off until you turn it on, and every hook fails open. Click an agen
 - ² Output of a command Codex runs from a script is left whole; Codex is told to read less next time.
 - ³ Counts usage from the day you install it, main agent only: Cursor keeps no token counts in its logs.
 - ⁴ Trims MCP results only; for Cursor's own tools the agent is told to read a narrower part.
+- ⁵ Acts between messages only: Cursor reports tokens when a turn ends.
 
-In every agent you also get `send-diagnostics`, price refresh (`prices refresh`, `prices auto on`) and
-the opt-in `prune` saver, which hides code comments and docstrings the agent reads.
-
-<details>
-<summary><b>What each capability does</b></summary>
-
-| Capability | What it does |
-|---|---|
-| **Doctor** | Names the prompts that used your limit, why each cost so much, and the cheaper move. Reads local logs only. |
-| **Share card** | `doctor --card` saves a summary picture (SVG) with no prompts, paths or project names. |
-| **Resume guard** | After a break longer than the prompt cache lasts, holds your next message once and says what sending it will cost. Send it again to go on. |
-| **Smart RTK** | With [RTK](https://github.com/rtk-ai/rtk) installed, rewrites shell commands to their compact form, except file reads, diffs and the test run after a failing one. |
-| **Output trim** | Cuts a tool result over about 8,000 tokens to its start and end, with a note on how to read the rest. |
-| **Loop guard** | When the agent repeats a call that keeps returning the same thing, tells it so, then stops the turn. |
-| **Spend cap** | `saver cap 5 day` (or `session`) holds your next message once spend reaches $5 at API list prices. |
-| **Unused MCP off** | `saver set mcp on` switches off, at a session's start, MCP servers you have not called in 7 days or that failed their last 10 starts (failures: Claude Code only), tells you, and takes effect from the next session. `saver mcp` is a dry run; `saver mcp restore <name>` turns one back on and leaves it alone for 14 days. |
-| **Saver A/B** | Set a saver to `ab` and it runs in a random half of your sessions; `saver-eval` shows what it saved or cost you. |
-
-</details>
+In every agent you also get `send-diagnostics` and price refresh (`prices refresh`, `prices auto on`).
+What each saver does, and how to use it in your agent: [Savers](#-savers).
 
 Install from a terminal, not inside the agent, then restart the agent. Where an install starts with
 `git clone`, keep the folder: the agent loads the plugin from it. Installs follow the `stable` branch,
@@ -354,7 +338,7 @@ On Windows, allow `bin\tokenops.cmd` the first time Copilot asks.
 | What each saver saved | `/tokenops-saver-eval` |
 
 The doctor shows the AI credits Copilot billed for each call. Copilot ignores hooks that try to hold a
-prompt, so the resume guard and spend cap do not run here.
+prompt, so the resume guard does not run here, and a spend cap refuses tool calls but not your message.
 **Update:** `copilot plugin update tokenops`. [Full guide](integrations/copilot-cli/README.md)
 
 ### <img src="https://raw.githubusercontent.com/theagentplane/tokenops/main/docs/assets/logos/agents/cursor.svg" width="28" height="28" alt="" align="center" /> Cursor
@@ -437,6 +421,27 @@ restart. [Full guide](integrations/pi/README.md)
 
 <sub>Agent logos are trademarks of their owners, shown only to name the agent. Icons from
 [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT).</sub>
+
+## 🔋 Savers
+
+A saver makes your agent use fewer tokens, or stops it before it spends too much. Turn on saver mode
+(`saver on`), then choose which ones run. Click a saver for what it does and the commands to copy for your agent.
+
+| Saver | What it does | When saver mode is on | Agents |
+|---|---|---|---|
+| [**Spend caps**](docs/savers.md#spend-caps) | Stops the agent when it has spent what you allow | Once you set an amount | All nine |
+| [**Resume guard**](docs/savers.md#resume-guard) | Warns before an expensive message after a break | On | All but GitHub Copilot |
+| [**Smart RTK**](docs/savers.md#smart-rtk) | Makes shell output shorter | On, if RTK is installed | All nine |
+| [**Output trim**](docs/savers.md#output-trim) | Cuts very large tool results | On | All but Antigravity |
+| [**Loop guard**](docs/savers.md#loop-guard) | Stops an agent that repeats itself | On | All but Antigravity |
+| [**Code comments hidden**](docs/savers.md#code-comments-hidden) | Hides comments and docstrings in code the agent reads | Off | All but Antigravity |
+| [**Unused MCP servers**](docs/savers.md#unused-mcp-servers) | Switches off MCP servers you never call | Off | All but Cursor and Pi |
+| [**Unused skills**](docs/savers.md#unused-skills) | Lists skills you never use by name only | Off | Claude Code only |
+| [**Keep-warm**](docs/savers.md#keep-warm) | Keeps the cache alive while you are away | Off | Claude Code only |
+| [**Caveman**](docs/savers.md#caveman) | Asks for shorter replies | Off | Claude Code only |
+
+Not sure a saver helps you? Set it to `ab` and it runs in a random half of your sessions; `saver-eval` then
+shows what it saved or cost you. [Savers guide](docs/savers.md)
 
 ## 🐳 Quickdeploy
 

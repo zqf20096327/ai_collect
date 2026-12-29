@@ -7,18 +7,19 @@
 ### Your own team of AI agents, on your own machine.<br>Give them jobs, connect their tools, and watch every step in a dashboard you control.
 
 [![CI](https://github.com/olano-ai/olano/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/olano-ai/olano/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/olano-ai/olano?logo=github&color=ff6a3d&labelColor=15151a)](https://github.com/olano-ai/olano/releases)
-[![GitHub stars](https://img.shields.io/github/stars/olano-ai/olano?style=flat&logo=github&color=ff6a3d&labelColor=15151a)](https://github.com/olano-ai/olano/stargazers)
-[![Forks](https://img.shields.io/github/forks/olano-ai/olano?style=flat&logo=github&color=ff6a3d&labelColor=15151a)](https://github.com/olano-ai/olano/forks)
-[![Contributors](https://img.shields.io/github/contributors/olano-ai/olano?color=ff6a3d&labelColor=15151a)](https://github.com/olano-ai/olano/graphs/contributors)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-ff6a3d?logo=python&logoColor=white&labelColor=15151a)](pyproject.toml)
-[![Docs](https://img.shields.io/badge/docs-docs.olano.ai-ff6a3d?labelColor=15151a)](https://docs.olano.ai)
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff6a3d?labelColor=15151a)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/olano-ai/olano?color=ff6a3d&labelColor=15151a)](https://github.com/olano-ai/olano/commits/main)
+[![Release](https://img.shields.io/github/v/release/olano-ai/olano?logo=github&color=2b6cb0&labelColor=15151a)](https://github.com/olano-ai/olano/releases)
+[![GitHub stars](https://img.shields.io/github/stars/olano-ai/olano?style=flat&logo=github&color=2b6cb0&labelColor=15151a)](https://github.com/olano-ai/olano/stargazers)
+[![Forks](https://img.shields.io/github/forks/olano-ai/olano?style=flat&logo=github&color=2b6cb0&labelColor=15151a)](https://github.com/olano-ai/olano/forks)
+[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Folano-ai%2Folano%2Fstats%2Fbadges%2Fclones.json&logo=github&color=2b6cb0&labelColor=15151a)](https://github.com/olano-ai/olano/tree/stats)
+[![Contributors](https://img.shields.io/github/contributors/olano-ai/olano?color=2b6cb0&labelColor=15151a)](https://github.com/olano-ai/olano/graphs/contributors)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-2b6cb0?logo=python&logoColor=white&labelColor=15151a)](pyproject.toml)
+[![Docs](https://img.shields.io/badge/docs-docs.olano.ai-2b6cb0?labelColor=15151a)](https://docs.olano.ai)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2b6cb0?labelColor=15151a)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/olano-ai/olano?color=2b6cb0&labelColor=15151a)](https://github.com/olano-ai/olano/commits/main)
 
 [![Install in one line](https://img.shields.io/badge/⚡_Install_in_one_line-ff6a3d?style=for-the-badge&labelColor=15151a)](#-quick-start)
 [![Watch the demos](https://img.shields.io/badge/▶_Watch_the_demos-15151a?style=for-the-badge)](demo/README.md#the-videos)
-[![Get the Android app](https://img.shields.io/badge/📱_Get_the_Android_app-15151a?style=for-the-badge)](https://play.google.com/store/apps/details?id=ai.olano.app)
+[![Get the phone app](https://img.shields.io/badge/📱_Get_the_phone_app-15151a?style=for-the-badge)](#-phone-app)
 [![Read the docs](https://img.shields.io/badge/📖_Read_the_docs-15151a?style=for-the-badge)](https://docs.olano.ai)
 [![Star Olano](https://img.shields.io/badge/⭐_Star_Olano-15151a?style=for-the-badge)](https://github.com/olano-ai/olano/stargazers)
 
@@ -68,7 +69,7 @@ Every clip below is cut from a demo recorded from the real dashboard, driven by 
 </tr>
 <tr>
 <td width="50%" valign="top"><b>Ideas while you sleep</b><br><sub>Cortex: background workers that notice things and score ideas for you to approve. <a href="https://github.com/olano-ai/olano/releases/download/demo-videos-1/olano-cortex-landscape.mp4">Full video</a></sub><br><img src=".github/readme/demo-cortex.gif" alt="Animated demo: Cortex finds something, brainstorms and scores ideas, then one is approved"></td>
-<td width="50%" valign="top" align="center"><b>In your pocket</b><br><sub>The phone app: chats, Cortex and approvals. <a href="https://play.google.com/store/apps/details?id=ai.olano.app">On Google Play</a>, iOS coming soon. <a href="https://github.com/olano-ai/olano/releases/download/demo-videos-1/olano-mobile-portrait.mp4">Full video</a></sub><br><img src=".github/readme/demo-mobile.gif" alt="Animated demo: the Olano phone app, a chat with an agent" width="260"></td>
+<td width="50%" valign="top" align="center"><b>In your pocket</b><br><sub>The phone app: chats, Cortex and approvals. <a href="https://play.google.com/store/apps/details?id=ai.olano.app">Google Play</a> · <a href="https://apps.apple.com/app/olano/id6851708780">App Store</a>. <a href="https://github.com/olano-ai/olano/releases/download/demo-videos-1/olano-mobile-portrait.mp4">Full video</a></sub><br><img src=".github/readme/demo-mobile.gif" alt="Animated demo: the Olano phone app, a chat with an agent" width="260"></td>
 </tr>
 </table>
 
@@ -127,7 +128,7 @@ agents, follow Cortex and approve work from your phone, connected to your own se
 An Olano Cloud account is not required.
 
 [![Get it on Google Play](https://img.shields.io/badge/Get_it_on_Google_Play-ff6a3d?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=15151a)](https://play.google.com/store/apps/details?id=ai.olano.app)
-![iOS app coming soon](https://img.shields.io/badge/iOS_app-coming_soon-15151a?style=for-the-badge&logo=apple&logoColor=white&labelColor=15151a)
+[![Download on the App Store](https://img.shields.io/badge/Download_on_the_App_Store-ff6a3d?style=for-the-badge&logo=apple&logoColor=white&labelColor=15151a)](https://apps.apple.com/app/olano/id6851708780)
 
 1. Give your deployment an `https://` address your phone can reach. The app does not
    open plain `http://` addresses such as `http://localhost:3200`; the self-hosting guide
@@ -177,7 +178,7 @@ Mission Control is a React single-page app served by the runtime, with desktop a
 <td width="30%" valign="top" align="center"><img src="docs/user-guide/assets/screenshots/chat-mobile.webp" alt="The dashboard chat at phone width" width="230"></td>
 <td valign="middle">
 <h3>📱 Works on your phone</h3>
-The dashboard has a phone layout and installs as a PWA, and the <a href="#-phone-app">phone app</a> is on Google Play, with iOS coming soon. Agents also answer in the channels you already use: Telegram, Slack, Discord, WhatsApp, email and more.
+The dashboard has a phone layout and installs as a PWA, and the <a href="#-phone-app">phone app</a> is on Google Play and the App Store. Agents also answer in the channels you already use: Telegram, Slack, Discord, WhatsApp, email and more.
 </td>
 </tr>
 </table>
@@ -485,8 +486,9 @@ deepagents dependency is pinned to an exact release.
 
 [![Star history chart](https://api.star-history.com/svg?repos=olano-ai/olano&type=Date)](https://star-history.com/#olano-ai/olano&Date)
 
-Daily counts of stars and forks are recorded on the
-[`stats` branch](https://github.com/olano-ai/olano/tree/stats) (`history.csv`).
+### Clones
+
+<img src="https://raw.githubusercontent.com/olano-ai/olano/stats/charts/traffic.svg" alt="Cumulative clones for olano-ai/olano since the first recorded day">
 
 <div align="center">
 

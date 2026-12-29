@@ -8,11 +8,15 @@
 
 [![Browse 24 effects](https://img.shields.io/badge/Explore-24_effects-f4bd6b?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/#/effects)
 [![Live demo](https://img.shields.io/badge/Live_demo-Workbench-312f3d?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/)
+[![Watch the 3-minute walkthrough on YouTube](https://img.shields.io/badge/Walkthrough-03%3A22-267363?style=for-the-badge)](https://youtu.be/P93NH0ErwW4)
 [![Website](https://img.shields.io/badge/Website-Showcase-21212a?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/?lang=en)
+
+[![Watch Travel in a Snap on YouTube with British English narration and English and Chinese subtitles](https://img.shields.io/badge/Travel_in_a_Snap-01%3A53-267363?style=for-the-badge&logo=youtube)](https://youtu.be/3pTYo5gn92c)
+[![Open the Travel in a Snap demo](https://img.shields.io/badge/Travel_in_a_Snap-Live_demo-312f3d?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/#/effects?use=snap-trip)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Tests](https://github.com/myccarl/ai-shortVideo-pipeline/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/myccarl/ai-shortVideo-pipeline/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.11+-3776ab) ![Vue](https://img.shields.io/badge/Vue-3-42b883)
 
-**English** · [简体中文](README.zh-CN.md) · [China mirror (AtomGit)](https://atomgit.com/myccarl/ai-shortVideo-pipeline)
+**English** · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [China mirror (AtomGit)](https://atomgit.com/myccarl/ai-shortVideo-pipeline)
 
 </div>
 
@@ -55,9 +59,48 @@ These animations illustrate the templates. Click one to open it in the **read-on
 
 ## 🎛️ The workbench
 
+### Travel in a Snap · From one selfie to a 30-second comedy
+
+One snap takes you from your desk to a riverside hot pot. Follow the English walkthrough to compare five scenes, edit dialogue, switch subtitles and fine-tune lip sync. The video includes English and Chinese subtitles.
+
+**[Watch on YouTube (1:53)](https://youtu.be/3pTYo5gn92c) · [Open the read-only demo](https://myccarl.github.io/ai-shortVideo-pipeline/demo/#/effects?use=snap-trip)**
+
+[<img src="site/media/snap-trip-walkthrough.jpg" width="720" alt="Watch Travel in a Snap on YouTube with British English narration and English and Chinese subtitles">](https://youtu.be/3pTYo5gn92c)
+
+[00:17 Choose a selfie](https://youtu.be/3pTYo5gn92c?t=17) · [00:22 Compare five scenes](https://youtu.be/3pTYo5gn92c?t=22) · [00:36 Edit dialogue and subtitles](https://youtu.be/3pTYo5gn92c?t=36)<br>
+[01:03 Check lip sync](https://youtu.be/3pTYo5gn92c?t=63) · [01:18 Watch the short](https://youtu.be/3pTYo5gn92c?t=78)
+
+### Walkthrough · From four photos to a 30-second restaurant ad
+
+Huamei Bistro sent four photos. Follow the brief to the canvas, find the shot where the cook pours hot water into the pot, then try an earlier entrance for the owner while keeping the original cut.
+
+[<img src="site/media/huamei-walkthrough.en.jpg" width="720" alt="Watch the Huamei Bistro walkthrough on YouTube, 3:22. English narration and captions over the Chinese interface.">](https://youtu.be/P93NH0ErwW4)
+
+[00:15 Write the brief](https://youtu.be/P93NH0ErwW4?t=15) · [00:43 Test the motion](https://youtu.be/P93NH0ErwW4?t=43) · [01:13 Find shot 8 on the canvas](https://youtu.be/P93NH0ErwW4?t=73)<br>
+[01:36 Try another opening](https://youtu.be/P93NH0ErwW4?t=96) · [01:52 Check reuse and credits](https://youtu.be/P93NH0ErwW4?t=112) · [02:52 Watch the finished ad](https://youtu.be/P93NH0ErwW4?t=172)
+
+We edited the footage, added voiceover and captions locally, then imported the cut for review. Branching requires creative mode.
+
+### From a client order to delivery · Phase 7
+
+For example, at **00:06.200** a café owner asks for a shot of milk being poured and a new weekend dine-in price of ¥16.90 per cup. The editor can jump to shot 2 from the comment, make the changes and send both versions back for comparison.
+
+| Step | What you can do |
+|---|---|
+| Order and script | Create a shop profile and open an order for one product. Record permissions, budget and revision rounds. Confirm a three-shot script or register an existing cut. |
+| Commercial canvas | Review an authorized MP4 as a whole. On eligible three-shot Web projects, replace footage and rebuild the price card. With registered local shots, layers and tracks, edit the sequence, visuals, transitions, captions, voiceover, music and sound effects. Save a new version. |
+| Mobile review | Clients can send one list of comments on moments, ranges or the whole video without a studio account. Track each request, send a revision and let the client compare versions and confirm the changes. |
+| Approval and delivery | Check the film, both covers and post copy. Enable downloads separately after final approval. Record receipt, publication, income, expenses and time, then open another order for the same shop. |
+
+Merchant features are off by default. Enable them per workspace for individual accounts. The public demo omits the client page. To share a link, serve the review page over trusted HTTPS at an address the client’s phone can reach.
+
+[Setup and walkthrough](docs/operations-manual.md#phase-7) · [Mobile review](docs/client-review.en.md) · [Approval, delivery and repeat orders](docs/merchant-delivery.en.md)
+
+### Explore the studio
+
 [![Workbench with creation tools and recent projects](site/media/workbench.en.jpg)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/)
 
-[Explore the workbench](https://myccarl.github.io/ai-shortVideo-pipeline/demo/) with sample projects. Start from a topic, a reference video or product photos. The interface supports English and Chinese. Scripts and voiceovers currently use Chinese.
+[Explore the workbench](https://myccarl.github.io/ai-shortVideo-pipeline/demo/) with sample projects. Start from a topic, a reference video or product photos. The studio and review page support English, Chinese and Russian. Switching languages leaves the video, copy and comments in their original language.
 
 ## 🎨 The canvas
 
@@ -291,7 +334,7 @@ myAiVideos/
 ## Documentation Index
 
 - [`architecture.md`](architecture.md) — Overall architecture and data flow
-- [`docs/operations-manual.md`](docs/operations-manual.md) — Operations manual: Feishu integration, testing, daily maintenance (中文: [`docs/操作使用手册.md`](docs/操作使用手册.md))
+- [Operations manual](docs/operations-manual.md) ([简体中文](docs/操作使用手册.md) · [Русский](docs/operations-manual.ru.md)) covers client orders and delivery, Feishu integration, testing and maintenance.
 - [`docs/启动-停止脚本.md`](docs/启动-停止脚本.md) — Cross-platform start / stop / log / troubleshooting guide
 - [`gateway/README.md`](gateway/README.md) — Java gateway (auth, routing, failover, circuit breaker, metering)
 - [`docs/metrics-import.md`](docs/metrics-import.md) — Importing post-publish metrics (Feishu / web API / CLI) and how rows are matched (Chinese)

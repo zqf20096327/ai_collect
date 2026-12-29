@@ -59,7 +59,23 @@ Use `-` for standard input. JSON output includes every query, its before and aft
 
 Each query has equal weight. Repeated hits consume rank positions and earn credit once. A query is **mixed** if one metric improves while another declines. Swapping equally ranked relevant documents can leave scores flat. The report still lists the exchanged IDs.
 
-**CI behavior** — A valid comparison exits 0 by default. With `--fail-on-regression`, any query with a lower score in any metric exits 1, including mixed results. Missing, empty or invalid input exits 2. This measures retrieval quality against your labels. It cannot establish whether the final answer is correct.
+### Catch lost evidence in CI
+
+Both pagination guides are relevant. Replacing the offset guide with the cursor guide leaves all three scores unchanged. Run this from the checkout to see the loss.
+
+```bash
+echo '{"id":"pagination","relevant":["offset","cursor"],"before":["offset"],"after":["cursor"]}' |
+  python -S -m src.evaluation.compare - --fail-on-loss
+```
+
+The command prints `FLAT  pagination  lost offset | gained cursor` and exits 1. With `--json`, `lost_pairs` counts distinct query and document pairs lost at the cutoff. Each case lists the missing IDs in `lost`.
+
+| Option | Exits 1 when |
+| --- | --- |
+| `--fail-on-regression` | Any query loses recall, reciprocal rank or nDCG, including mixed results. |
+| `--fail-on-loss` | A previously retrieved relevant document leaves the top k for its query, even if scores improve. |
+
+Use both flags to block on either condition. With neither flag, a valid comparison exits 0. Missing, empty or invalid input exits 2. These checks measure retrieval against your labels. They cannot establish whether the final answer is correct.
 
 ## Run a real BM25 comparison
 

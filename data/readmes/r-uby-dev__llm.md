@@ -10,37 +10,58 @@
   </a>
 </p>
 
-**Welcome**
-
-> An agentic runtime for system programmers - in Ruby.
-
-The runtime supports concurrent and parallel tool execution.  
-14+ providers.  
-
-Parallel execution is provided by Ractor, and the
-fork system call.  
-Concurrent execution is provided by Thread, Fiber, and 
-the 'async' gem (optional).
-
-Works with ActiveRecord, and Sequel.  
-Works with and without Rails.  
-
-It requires nothing but Ruby's standard library.  
-It can be extended with optional, opt-in dependencies.
-
-It ships builtin tools that are loaded on-demand.  
-All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
-
-
 **Badges**
 
 [![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
 
+**Welcome**
+
+> An agentic runtime for system programmers - in Ruby. 
+
+A powerful AI runtime that requires nothing more than Ruby's standard library by default.  
+It can be extended by optional dependencies that are loaded on-demand.
+
+It can persist agent memory to the filesystem (no database or external deps needed).  
+It can be extended with database support via both ActiveRecord and Sequel.     
+It can be extended with [`curses`](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
+  
+It can intercept and modify a tool call before it happens via [`LLM::Intercept`](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html)  
+It can intercept and modify a message before it is sent via [`LLM::MessageFilter`](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html)  
+
+Its builtin tracers can trace an agent's footsteps from start to finish.  
+It can be extended with your own tracer(s) via [`LLM::Tracer`](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html)  
+
+Its builtin compactors can reclaim space in the context window before it becomes full.   
+It can be extended with your own compactor(s) via [`LLM::Compactor`](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html)  
+
+It has a [stream interface](#stream) that can implement responsive UIs that update in real-time.  
+It can recover an agent who dies due to power failure or other unforeseen circumstances.  
+Reliable, predictable interrupts across all stages of an agent's life with [LLM.interrupt](https://r.uby.dev/api-docs/llm.rb/LLM.html#interrupt-class_method). 
+
+It supports concurrent **and** parallel tool execution (via [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) and [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)).  
+Concurrent execution provided by Fiber, Thread, and the optional [`async`](https://rubygems.org/gems/async) gem.  
+
+The concurrency abstraction is such that you can switch between Ractor, Kernel.fork, Thread, Fiber, and Async with
+one line of code. The runtime handles the hard parts.  
+
+Works good with any Rack-based framework (including Rails).  
+Ruby-first rather than Rails-first.   
+14+ providers.   
+
+It ships builtin tools that are loaded on-demand.  
+No doubt [FreeBSD users](lib/llm/tools/freebsd) will feel at home.   
+All builtin tools and MCP/A2A tools are [Ractor-safe](https://docs.ruby-lang.org/en/master/Ractor.html) by default.
+
+Mostly the work of a schizophrenic who "thinks different".
+
+Sounds good?  
+The rest of the README explains everything in detail.
+
 ## Install
 
-##### Latest (v25)
+##### Latest (v26)
 
-v25 is the recommended release. <br>
+v26 is the recommended release. <br>
 Requires Ruby4+, JSON v3, and the latest versions of 
 ActiveRecord|Sequel (optional).
 
@@ -49,17 +70,6 @@ gem install llm.rb
 ```
 
 ## Quick start
-
-### Resources
-
-[r.uby.dev](https://r.uby.dev) is the place to go
-if you have a question the README doesn't answer
-or want to see the runtime in action. Great way
-to learn about the runtime and see it in action
-at the same time. [API docs](https://r.uby.dev/api-docs/llm.rb/)
-also exists for people who prefer learning the
-traditional way. For everything else, there's
-the README. 
 
 ### Agents
 
@@ -349,6 +359,8 @@ agent = LLM::Agent.new(llm, stream: $stdout, concurrency:)
 agent.talk "Find me an interesting Ruby project on GitHub", tools: mcp.tools
 ```
 
+<details><summary>Floo: runs production web apps for agents - hosting, Postgres, auth, scheduled jobs and storage</summary><br>
+
 The same HTTP transport can connect to any remote MCP
 server. For example, [Floo](https://getfloo.com/docs/guides/mcp)
 is a platform that runs production web apps for agents
@@ -371,6 +383,10 @@ mcp = LLM::MCP.http(
 agent = LLM::Agent.new(llm, stream: $stdout)
 agent.talk "List my Floo apps and show the latest deploy for each one", tools: mcp.tools
 ```
+
+</details>
+
+<details><summary>Magic Hour: generates images, video and audio, and its wait tools block until a file is ready</summary><br>
 
 Tools that take minutes need a longer read timeout than the
 default of 30 seconds. For example,
@@ -399,6 +415,10 @@ agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
 agent.talk "Make a square image of a red bicycle in the rain and give me the link"
 ```
 
+</details>
+
+<details><summary>healthvietnam.com: 12 read-only clinical calculator and public-health reference tools, no auth</summary><br>
+
 Or connect to a public zero-auth remote MCP server with no
 `headers` or API key required — for example,
 [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)
@@ -417,6 +437,10 @@ mcp = LLM::MCP.http(url: "https://healthvietnam.com/mcp")
 agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
 agent.talk "List available medical guides and WHO Asia-Pacific clinical calculators"
 ```
+
+</details>
+
+<details><summary>MartLLM: looks up image, video, music and speech models and prices a request without spending</summary><br>
 
 A zero-auth server can also be the read-only half of a paid
 one. [MartLLM](https://martllm.com/docs/mcp?ref=agent:r-uby-llm)
@@ -438,7 +462,9 @@ agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
 agent.talk "Which Kling video models are there, and what does a 5 second 720p clip cost on each?"
 ```
 
-##### builtin_tools.rb
+</details>
+
+##### tools.rb
 
 <details>
 <summary>Show GIF</summary>
@@ -480,7 +506,7 @@ agent.talk "what's happening on the ruby-lang bug tracker?"
 puts stream.string
 ```
 
-##### filter_tools.rb
+###### tools.rb: filter
 
 The [LLM::Tool.subclasses](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#subclasses-class_method), 
 [LLM::Tool.registry](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#registry-class_method) and 
@@ -521,7 +547,7 @@ tools = LLM::Tool
           .only("ls", "mkdir", "unix-pwd")
 ```
 
-##### server_tools.rb
+###### tools.rb: server-side
 
 The 
 [LLM::Provider#tools](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#tools-instance_method) 
@@ -619,10 +645,104 @@ agent = LLM::Agent.new(llm, tools:, stream: Stream.new)
 agent.talk("what's happening on r-uby-dev/llm?")
 ```
 
+##### reasoning.rb
+
+For models that can reason the `effort` parameter can
+be given to define how much effort the model will use
+when reasoning. The higher the effort the longer you can
+expect for a response because the model will spend more
+time "thinking" about the task at hand. The model's thought
+process can be obtained through 
+[LLM::Response#reasoning_content](https://r.uby.dev/api-docs/llm.rb/LLM/Contract/Completion.html#reasoning_content-instance_method)
+across all providers. This feature is not available across
+all models:
+
+
+```ruby
+require "llm"
+require "llm/tools"
+
+llm   = LLM.deepseek
+tools = LLM::Tool.subclasses.only(/^git-/, "read-file")
+agent = Agent.new(llm, tools:, effort: "high")
+res   = agent.talk "discover bugs in this repo", stream: $stdout
+
+##
+# The thought process behind the response
+puts res.reasoning_content
+
+##
+# The model's standard response
+# (whatever was written to $stdout)
+puts res.content
+```
+
+##### activerecord.rb
+
+So you can avoid duplication and repeating yourself again and again
+it is common to define an initializer that configures common defaults
+that will be shared by _all_ ActiveRecord-based agents. This feature also
+works with Sequel and even plain 
+[LLM::Agent](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html) 
+objects but was originally envisioned in a Rails application. Defaults can
+still be overriden on a case-by-case basis at the call site:
+
+###### config/initializers/llm.rb
+
+```ruby
+LLM.configure do
+  ##
+  # Configure all agents to persist to a PostgreSQL jsonb column by default
+  it.settings.database_format = :jsonb
+
+  ##
+  # Configure all agents to use 'async' for concurrency by default.
+  # Other agent-specific options can go here too.
+  it.settings.agent_options = { concurrency: :async }
+end
+```
+
+###### app/agents/david.rb
+
+```ruby
+class David < ApplicationRecord
+  ##
+  # From LLM.settings the 'jsonb' database format
+  # and the 'async' concurrency strategy are inherited.
+  acts_as_agent do |agent|
+    agent.set name: "david",
+              tools: :toolset
+  end
+
+  private
+
+  ##
+  # @return [Array<LLM::Tool>]
+  def toolset
+    [
+       *LLM::Tool.rubylang, 
+       *LLM::Tool.git,
+       LLM::Tool::ReadFile, 
+       LLM::Tool::EditFile, 
+       LLM::Tool::WriteFile
+    ]
+  end
+
+  ##
+  # This method must be defined.
+  # It can return any provider as long as it inherits from LLM::Provider.
+  # @return [LLM::Provider]
+  def set_provider
+    LLM.deepseek
+  end
+end
+```
+
 #### Essentials
 
 <details>
 <summary>Stream</summary>
+<a id="stream" name="stream"></a>
 <br>
 
 A stream can be a simple IO object (eg `$stdout`)
@@ -1018,10 +1138,10 @@ by calling `llm.rb` in the same directory at a later point.
 
 The console is not intended to compete with Claude, Codex and
 friends. It is much more limited, serves an entirely different
-purpose and is more like a debugger for your agents. The
-dependencies required by the console are not installed
-by default, and the easiest way to grab them is via
-`gem install llm-shell`.
+purpose and is more like a debugger for your agents. The only
+thing the console needs is the `curses` gem, and it is not
+installed by default - `gem install curses`, or adding it to
+your Gemfile, is all it takes.
 
 ##### Demo
 
@@ -1723,101 +1843,6 @@ agent.talk "Hello"
 ```
 </details>
 
-#### Everything else
-
-<details><summary>A2A</summary>
-<br>
-
-The Agent 2 Agent (A2A) protocol has first-class support
-in llm.rb. The http and jsonrpc transports work out of the
-box. A2A skills are translated into subclasses of
-[`LLM::Tool`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html) that can be
-used with
-[`LLM::Context`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html) or
-[`LLM::Agent`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html).
-
-```ruby
-require "llm"
-
-llm   = LLM.deepseek
-a2a   = LLM::A2A.rest(url: "https://remote-agent.example.com")
-agent = LLM::Agent.new(llm, stream: $stdout, tools: a2a.skills)
-agent.talk "Run the skill"
-```
-</details>
-
-<details><summary>RAG</summary>
-<br>
-
-Most providers offer an embedding model that can be
-used for semantic search, or similarity search. An
-embedding model can generate embeddings that can then
-be stored in a database that is optimized for storing
-and querying vectors, such as SQLite's [sqlite-vec](https://github.com/asg017/sqlite-vec)
-or PostgreSQL's [pg-vector](https://github.com/pgvector/pgvector).
-
-llm.rb also includes support for OpenAI's vector store API. It
-provides a vector database as a HTTP service but we won't cover
-that here.
-
-```ruby
-require "llm"
-
-llm  = LLM.openai
-body = "llm.rb is Ruby's capable AI runtime."
-embedding = llm.embed([body]).embeddings.first
-
-# Document is your ActiveRecord or Sequel model
-# with a vector column (e.g. sqlite-vec or pgvector)
-Document.create!(
-  title: "llm.rb",
-  body:,
-  embedding:,
-)
-```
-
-</details>
-
-<details><summary>Images</summary>
-<br>
-
-A handful of providers can generate images from a text prompt.
-OpenAI, Google, xAI, and DeepInfra all support it. The API is
-the same across providers:
-
-```ruby
-require "llm"
-
-llm = LLM.openai
-res = llm.images.create(prompt: "a dog on a rocket to the moon")
-IO.copy_stream res.images[0], "rocket.png"
-```
-
-##### DeepSeek
-
-DeepSeek does not have a dedicated image model, but the runtime
-generates SVG vector graphics through its text model. Each
-generation produces a valid SVG document that can be converted
-to PNG with tools like `rsvg-convert`. Pass an existing agent
-to maintain a session across generations:
-
-```ruby
-require "llm"
-llm = LLM.deepseek
-
-##
-# First generation
-res = llm.images.create(prompt: "a rocket on the moon")
-IO.copy_stream res.images[0], "rocket.svg"
-
-##
-# Refine with follow-up prompts (shares context)
-res = llm.images.create(prompt: "add a dog next to the rocket",
-                        agent: res.agent)
-IO.copy_stream res.images[0], "rocket-with-dog.svg"
-```
-</details>
-
 ### Providers
 
 Each provider is constructed with a class-level factory method on
@@ -1826,9 +1851,10 @@ Each provider is constructed with a class-level factory method on
 or
 [`LLM::Agent`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html). The
 same API drives every one of them, so switching providers is a one-line
-change. One default differs: an OpenAI context speaks the Responses API
-(`mode: :responses`) unless it is built with `mode: :completions`, while
-every other provider defaults to chat completions.
+change. Some defaults differ: an OpenAI context speaks the Responses API
+(`protocol: :responses`) unless it is built with `protocol: :completions`, a
+Google context speaks Gemini and an Ollama context speaks Ollama, while the
+rest default to chat completions.
 
 #### What providers does llm.rb support?
 
@@ -1846,6 +1872,36 @@ every other provider defaults to chat completions.
 * **Mistral** (`LLM.mistral`)
 * **Ollama** (`LLM.ollama`)
 * **llama.cpp** (`LLM.llamacpp`)
+
+<details>
+<summary>Protocols</summary>
+<br>
+
+Different providers can speak different protocols
+and some providers can speak multiple protocols.
+Generally the defaults should be good enough but
+if for whatever reason you need to choose a protocol
+different than the default there are two main ways
+to do so:
+
+```ruby
+require "llm"
+
+##
+# As usual...
+llm = LLM.deepseek
+
+##
+# First approach
+# Speak the responses API (default = completions)
+agent = LLM::Agent.new(llm, protocol: :responses)
+
+##
+# Ditto: speak the responses API
+agent = LLM::Agent.new(llm)
+agent.protocol(:responses)
+```
+</details>
 
 <details>
 <summary>Implicit</summary>

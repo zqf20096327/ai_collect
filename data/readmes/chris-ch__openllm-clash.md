@@ -2,16 +2,19 @@
 
 **A language model that thinks before it answers, on a small FPGA board, with the hardware written in Haskell.**
 
-This project turns [Qwen3-1.7B](https://github.com/QwenLM/Qwen3), with thinking mode and an 8K context, into a chip design
-for the AMD Kria KR260, a board of about $350. The hardware is written in [Clash](https://clash-lang.org/), which compiles
-Haskell to Verilog.
+This project turns [Qwen3-1.7B](https://github.com/QwenLM/Qwen3), with thinking mode and an 8K context, into a hardware
+design for the AMD Kria KR260, a board of about $350. It is written in [Clash](https://clash-lang.org/), which compiles Haskell
+to Verilog, and runs on the board's FPGA. On these pages, "the chip" means the FPGA with this design loaded.
 
 <p align="center">
-  <a href="https://github.com/QwenLM/Qwen3"><img src="assets/logo_qwen3.png" width="400" alt="Qwen3 logo"></a>
+  <a href="https://github.com/QwenLM/Qwen3"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/qwen-dark.png">
+    <img src="assets/qwen-light.png" width="180" alt="Qwen logo">
+  </picture></a>
 </p>
 
 <p align="center">
-  <sub>The Qwen3 logo belongs to the Qwen team and is used only to identify the model.
+  <sub>The Qwen logo belongs to the Qwen team and is used only to identify the model.
   This project is not affiliated with or endorsed by the Qwen team.</sub>
 </p>
 
@@ -22,28 +25,38 @@ Haskell to Verilog.
 - **Checked against the original:** 118 of 140 maths problems solved with 4-bit weights and INT8 activations, against 120 for
   the original 16-bit model. That is within the noise of the test.
 
-> **Status, December 2026:** the complete model runs in simulated hardware and gives the same results as our quantised
-> model in Python. The chip is built and meets its 250 MHz clock. **It has not run on a real board yet**, so all speeds
-> below are estimates. The board is expected in February 2027.
+> **Status, 29 December 2026: it runs on a real board.** On a tester's KR260 the chip gives the same candidates as our
+> quantised model in Python (280 checked, 0 wrong) and writes 22 to 24 tokens per second. The first version wrote nonsense,
+> because Vivado built some multipliers wrongly: [how that was found](doc/qwen3-results.md#first-run-on-a-real-board).
+> Our own board is expected in February 2027.
 >
-> **Do you have a KR260 or KV260?** You could be the first to run it: see the [tester's guide](doc/board-testers.md) and the
+> **Do you have a KR260 or KV260?** Try it: see the [tester's guide](doc/board-testers.md) and the
 > [ready-made package](https://github.com/chris-ch/openllm-clash/releases).
+
+<p align="center">
+  <img src="assets/output-on-kr260.png" width="800" alt="Terminal output from the KR260 running Qwen3-1.7B. Asked how many primes lie between 10 and 30, it thinks step by step and answers 6. 1,000 tokens in 46 seconds, 22.2 tokens per second.">
+</p>
+
+<p align="center">
+  <sub>What the board wrote on 29 December 2026, shortened at each "…". The answer stopped at the test's limit of 1,000 tokens.</sub>
+</p>
 
 ## Results
 
 | | | |
 | --- | --- | --- |
-| Writing | **about 24 tokens/s** on average for maths answers | Estimate |
+| Writing | **22 to 24 tokens/s**, two answers of 1,000 and 3,878 tokens | Measured on a KR260 |
+| Writing, without guessing | 16.3 tokens/s with a short context | Calculated from the measured memory speed |
 | Reading a prompt | 1,000 tokens in 15 s | Estimate |
 | Power of the FPGA chip | 4.3 W | Vivado's estimate |
 | Clock | 250 MHz | Met after place and route |
-| LUTs | 38,272 (33%) | After place and route |
+| LUTs | 40,624 (35%) | After place and route |
 | DSPs | 601 (48%) | After place and route |
 | Block RAM, UltraRAM | 68 (47%), 12 (19%) | After place and route |
 
-The speeds are calculated from the clock cycles of the simulated chip and assume that the board's memory reaches 83% of its
-peak. A [published design](doc/qwen3-results.md#comparison-with-a-published-design) with the same FPGA and memory measured
-84.5%, but without an operating system; ours shares the memory with Linux.
+The estimates are calculated from the clock cycles of the simulated chip and assume that the board's memory reaches 83% of
+its peak; 81% was measured. A [published design](doc/qwen3-results.md#comparison-with-a-published-design) with the same FPGA
+and memory measured 84.5%, but without an operating system; ours shares the memory with Linux.
 
 ## How it works
 
@@ -93,6 +106,7 @@ make simulate PROMPT='The capital of France is' NEW=10    # let the simulated ch
 make check-model    # run the complete model in simulated hardware and compare it with Python
 make synth-blocks   # size and speed of each block, with Vivado
 make bitstream      # build the complete chip, to temp/board/openllm.bit
+make check-netlist  # compare one layer of that chip, as Vivado built it, with Python
 make check-memory   # run the memory test on simulated hardware, about a minute
 make bitstream-memory  # build the memory test for the board, to temp/board-memory/openllm.bit
 make board-package  # collect everything that the board needs, then: make board-copy BOARD=ubuntu@<address>
@@ -120,6 +134,9 @@ also uses the container, through `tools/hls.sh`.
 | Runs | The Haskell code | The generated Verilog, with Verilator |
 | Covers | Every block, and small complete models with random weights | Qwen3-1.7B with all 28 layers |
 | Compared with | Test vectors from Python, and the same arithmetic in plain integers | The 20 best candidates of the Python model |
+
+`make check-netlist` compares one layer of the netlist that Vivado made from the Verilog, since Vivado can make mistakes too:
+see [the first run on a real board](doc/qwen3-results.md#first-run-on-a-real-board).
 
 `make test-host` tests the software that drives the chip, in a few seconds.
 
@@ -151,6 +168,12 @@ Created by Christophe Alexandre ([chris-ch](https://github.com/chris-ch)).
 The design is meant to go further than one model on one board. Partners are welcome to take it there together: other
 models, other FPGAs, or a product that needs a language model running locally, without a cloud. To start a conversation,
 open an [issue](https://github.com/chris-ch/openllm-clash/issues).
+
+## Thanks
+
+To [Christiaan Baaij](https://github.com/christiaanb), who ran this design on a real board for the first time. His help was
+instrumental: his tests and logs on his own KR260 made it possible to find the fault in the first chip, and showed that the
+corrected one works.
 
 ## Licence
 

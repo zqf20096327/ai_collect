@@ -53,9 +53,9 @@ and [oMLX](https://github.com/jundot/omlx) is planned.
   time to first token and a chart of the last 20 requests in the panel.
 - **Models from Hugging Face.** Search as you type, see each variant's size
   and whether it fits in memory, download beside a running server, delete
-  with the space it frees. Splash models include Muse Glimmer 1.5 and models
-  whose vision input and DFlash2 draft were installed with custom source
-  options.
+  with the space it frees. Splash models include Mistral 5 Nano (NemoChonk
+  GGUF), Muse Glimmer 1.5 and models whose vision input and DFlash2 draft
+  were installed with custom source options.
 - **Coding agents.** Claude Code, Codex, OpenCode or Pi in Terminal, Ghostty
   or Rex, already pointed at the local server of any engine.
 - **Private by default.** The server listens on this Mac only; network access
@@ -87,8 +87,19 @@ setting also keeps it still.
 ## OpenCode Desktop
 
 The standalone **Splash** plugin runs local Splash models on macOS.
-It works without Syntha.app and uses its own defaults. It doesn't read
-Syntha preferences or Keychain entries, or manage llama.cpp.
+It works without installing or opening Syntha.app. If you use Syntha,
+`splash-control` reads the selected Splash model’s settings at each start:
+GPU memory limit, context (including Maximum), image input, draft source
+and LoRA adapter. For example, set **24 GiB** and **Maximum** in Syntha,
+then start that same quantization from the sidebar. Stop and start the
+model to pick up changes. Other clients of the same helper, including
+Pi Roam, use the same settings.
+
+No saved choices means Splash defaults. If the settings file cannot be
+read or decoded, the helper refuses to start rather than silently drop a
+memory limit. It never writes the profile, changes Syntha’s selection,
+reads the Keychain or manages llama.cpp. It still runs offline on
+`127.0.0.1:8000` regardless of Syntha’s server settings.
 
 Install Splash and download a model first. From the repository root,
 with Go installed, run:
@@ -101,7 +112,9 @@ Approve the plugin's `process` permission in OpenCode Desktop. Choose an
 installed variant in the sidebar and press **Play**. The sidebar uses local
 LobeHub SVGs in brand colors on light backgrounds and white on dark ones.
 Muse Glimmer and Llama show Meta; Qwen, Gemma, DeepSeek, Mistral and Phi
-show their respective model or maker logos. Other models keep the Splash icon.
+show their respective model or maker logos. The NemoChonk Nano 95B-A7B
+release appears as **Mistral 5 Nano** with the original quantization tag;
+the model ID used by Splash stays the same. Other models keep the Splash icon.
 The menu shows trailing MLX bit widths such as `4bit` in the quantization
 column alongside GGUF tags. The row shows measured warm-up progress when
 available. Once ready, choose the model under **Splash**
@@ -211,6 +224,22 @@ Look for `accepted` and `source=Notarized Developer ID`.
   Default to use the model family's draft. Changing a quick setting while
   loading starts the load over immediately. Once the server is running,
   Syntha asks before saving the change and restarting.
+- **GPU memory limit (Splash).** In Settings → Model, choose a budget in
+  GiB for this model and quantization, or choose **Other…** and enter a
+  whole number. **Auto** leaves the budget to Splash. The limit applies to
+  Metal, not the entire process. The panel reports live usage in decimal GB.
+  Restart a running server to apply settings. These choices do not affect
+  llama.cpp or the standalone OpenCode plugin.
+- **Maximum context (Splash).** In the context menu, **Auto** lets Splash
+  favor keeping experts in memory. **Maximum** asks for the model’s native
+  window up to the engine limit, without extending it. For example, on a
+  48 GiB M5 Max with Splash 1.9.3, a 20 GiB budget and image input off,
+  Mistral 5 Nano IQ3_XXS reported a window of 1,048,576 tokens instead
+  of Auto’s 81,905. Reading more experts from disk can slow generation.
+  If Splash offers a smaller window, Syntha retries once at that exact
+  size without raising the budget. A fixed token count is never reduced.
+  If the native size is unknown, the engine decides. The context chip
+  shows the actual size once ready.
 - **Model loading.** The Cancel button shows elapsed time and fills as
   warm-up steps finish. Without a step count, the background shows activity.
   Screen readers also announce the engine's current stage. Syntha runs
@@ -311,11 +340,13 @@ Look for `accepted` and `source=Notarized Developer ID`.
   the server to apply a change. Choose **Off** to run without the adapter.
   If the snapshot is removed, select a replacement or turn LoRA off.
 - **Settings,** in groups as in System Settings. Engine. The model: context
-  size (Auto, 32K to 1024K up to the model's native window, that window
-  itself when it is no such size, as Inkling 2 Mini's 986K, or any other up
-  to the most Splash serves the model's family, YaRN included), image input and draft, per model of each engine, with what it needs in
-  memory. A table the engine reads from the disk (the PLE n-gram table of
-  Qwen4-35B-A3B) counts only as Splash's row cache, and not at all under
+  size, GPU memory limit (Splash), image input and draft, per model of
+  each engine. The context menu includes Auto, Maximum (Splash), presets
+  from 32K to 1024K up to the native window, and the window itself (such
+  as Inkling 2 Mini's 986K). Other… accepts sizes up to the engine's
+  limit for that family, including YaRN. A table the engine reads from
+  disk (the PLE n-gram table of Qwen4-35B-A3B) counts only as Splash's
+  row cache, and not at all under
   llama.cpp, which maps the file. Server: access from
   this computer or from the network, port, idle unload, API key (kept in the
   macOS Keychain; the network access never starts without one) and the
@@ -391,6 +422,10 @@ A live test against a real Splash server (it loads a model) runs with:
 ```bash
 CGO_ENABLED=0 go test -tags live -run 'TestLive$' -v -timeout 20m ./internal/core/
 ```
+
+`TestLiveMemoryLimit` needs Mistral 5 Nano IQ3_XXS, Splash 1.9.3 and room
+for a 20 GiB GPU budget. It checks the reported budget and native window
+on port 18247, sends a short request and stops its server.
 
 `TestLiveUpdate` upgrades the installed engine through Homebrew while a
 server runs and checks that it restarts on the new version. It changes

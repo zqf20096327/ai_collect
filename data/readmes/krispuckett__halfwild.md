@@ -15,7 +15,11 @@ It’s free, and it comes as is. I’ll push updates here and there, but I don�
   <img src="docs/images/threads.png" width="23%" alt="The threads panel with pinned and recent threads">
 </p>
 
-You talk to your agent in threads, one for each thing you’re working on. Tell it your reminders, your to-dos, anything in your head, and it keeps the list. It can plan your day and look at photos, and you can talk to it hands-free once you turn that on in Settings. There are eight pixel art animals to pick from, and yours moves around the Dynamic Island while you’re in the app waiting on an answer.
+You talk to your agent in threads, one for each thing you’re working on. Tell it your reminders, your to-dos, anything in your head, and it keeps the list. It can plan your day and look at photos, and you can talk to it hands-free once you turn that on in Settings. There are eight pixel art animals to pick from, and yours moves around the Dynamic Island while you’re in the app waiting on an answer. Set up [notifications](SETUP.md#notifications) and it keeps going on your Lock Screen until the answer’s there.
+
+<p align="center">
+  <img src="docs/images/lock-screen.webp" width="432" alt="Three Lock Screen cards in turn: a whale at sea, a lion in the grass and a crow over the clouds, each moving while the agent works and settling when the answer arrives">
+</p>
 
 More at [krispuckett.com/halfwild](https://www.krispuckett.com/halfwild).
 

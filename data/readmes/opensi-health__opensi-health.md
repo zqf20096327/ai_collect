@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>See which AI services are down</b><br>
-  One page with the live status of Super Intelligence (AI) services.
+  One page with the live status of Super Intelligence (AI) services, and of
+  other big services.
 </p>
 
 <p align="center">
@@ -70,8 +71,9 @@ read and need no account. More in [docs/MCP.md](docs/MCP.md).
 
 Watching your own website or API is off by default. On an instance that runs with `SITES_PRIVATE=on`, you type
 its address at `/watch`, or tell your agent "watch myapp.com and tell me when
-it breaks". The MCP server then has four more tools, `watch`, `my_services`,
-`stop_watching` and `send_test_alert`, which ask you to sign in once.
+it breaks". The MCP server then has more tools for your own
+projects and your alerts, among them `watch`, `my_services`, `alert_me` and
+`stop_watching`, which ask you to sign in once.
 
 ## Run it
 
@@ -109,7 +111,7 @@ Each badge is an image you can copy into your own README; the snippet is on each
 
 </details>
 
-<details><summary><b>Gateways</b> (6)</summary>
+<details><summary><b>Gateways</b> (7)</summary>
 
 [![OpenRouter status](https://opensi.health/badge/openrouter.svg)](https://opensi.health/status/openrouter)
 [![Vercel AI Gateway status](https://opensi.health/badge/vercel-ai-gateway.svg)](https://opensi.health/status/vercel-ai-gateway)
@@ -117,10 +119,11 @@ Each badge is an image you can copy into your own README; the snippet is on each
 [![Portkey status](https://opensi.health/badge/portkey.svg)](https://opensi.health/status/portkey)
 [![LLM Gateway status](https://opensi.health/badge/llmgateway.svg)](https://opensi.health/status/llmgateway)
 [![Kong Konnect status](https://opensi.health/badge/kong.svg)](https://opensi.health/status/kong)
+[![Requesty status](https://opensi.health/badge/requesty.svg)](https://opensi.health/status/requesty)
 
 </details>
 
-<details><summary><b>Inference platforms</b> (37)</summary>
+<details><summary><b>Inference platforms</b> (40)</summary>
 
 [![Hugging Face status](https://opensi.health/badge/huggingface.svg)](https://opensi.health/status/huggingface)
 [![Replicate status](https://opensi.health/badge/replicate.svg)](https://opensi.health/status/replicate)
@@ -159,10 +162,13 @@ Each badge is an image you can copy into your own README; the snippet is on each
 [![Verda status](https://opensi.health/badge/verda.svg)](https://opensi.health/status/verda)
 [![Cerebrium status](https://opensi.health/badge/cerebrium.svg)](https://opensi.health/status/cerebrium)
 [![Beam status](https://opensi.health/badge/beam.svg)](https://opensi.health/status/beam)
+[![Inception status](https://opensi.health/badge/inception.svg)](https://opensi.health/status/inception)
+[![Hyperstack status](https://opensi.health/badge/hyperstack.svg)](https://opensi.health/status/hyperstack)
+[![SF Compute status](https://opensi.health/badge/sf-compute.svg)](https://opensi.health/status/sf-compute)
 
 </details>
 
-<details><summary><b>Coding tools</b> (18)</summary>
+<details><summary><b>Coding tools</b> (26)</summary>
 
 [![GitHub Copilot status](https://opensi.health/badge/github-copilot.svg)](https://opensi.health/status/github-copilot)
 [![Cursor status](https://opensi.health/badge/cursor.svg)](https://opensi.health/status/cursor)
@@ -182,10 +188,18 @@ Each badge is an image you can copy into your own README; the snippet is on each
 [![GitHub status](https://opensi.health/badge/github.svg)](https://opensi.health/status/github)
 [![Zed status](https://opensi.health/badge/zed.svg)](https://opensi.health/status/zed)
 [![Base44 status](https://opensi.health/badge/base44.svg)](https://opensi.health/status/base44)
+[![Bubble status](https://opensi.health/badge/bubble.svg)](https://opensi.health/status/bubble)
+[![Framer status](https://opensi.health/badge/framer.svg)](https://opensi.health/status/framer)
+[![Retool status](https://opensi.health/badge/retool.svg)](https://opensi.health/status/retool)
+[![Builder.io status](https://opensi.health/badge/builder-io.svg)](https://opensi.health/status/builder-io)
+[![Anything status](https://opensi.health/badge/anything.svg)](https://opensi.health/status/anything)
+[![Factory status](https://opensi.health/badge/factory.svg)](https://opensi.health/status/factory)
+[![Graphite status](https://opensi.health/badge/graphite.svg)](https://opensi.health/status/graphite)
+[![Qodo status](https://opensi.health/badge/qodo.svg)](https://opensi.health/status/qodo)
 
 </details>
 
-<details><summary><b>Apps</b> (26)</summary>
+<details><summary><b>Apps</b> (39)</summary>
 
 [![Grok status](https://opensi.health/badge/grok.svg)](https://opensi.health/status/grok)
 [![NotebookLM status](https://opensi.health/badge/notebooklm.svg)](https://opensi.health/status/notebooklm)
@@ -213,10 +227,23 @@ Each badge is an image you can copy into your own README; the snippet is on each
 [![Superhuman Mail status](https://opensi.health/badge/superhuman.svg)](https://opensi.health/status/superhuman)
 [![Gong status](https://opensi.health/badge/gong.svg)](https://opensi.health/status/gong)
 [![Hex status](https://opensi.health/badge/hex.svg)](https://opensi.health/status/hex)
+[![Speak status](https://opensi.health/badge/speak.svg)](https://opensi.health/status/speak)
+[![Copyleaks status](https://opensi.health/badge/copyleaks.svg)](https://opensi.health/status/copyleaks)
+[![Heidi status](https://opensi.health/badge/heidi.svg)](https://opensi.health/status/heidi)
+[![Freed status](https://opensi.health/badge/freed.svg)](https://opensi.health/status/freed)
+[![Legora status](https://opensi.health/badge/legora.svg)](https://opensi.health/status/legora)
+[![Hebbia status](https://opensi.health/badge/hebbia.svg)](https://opensi.health/status/hebbia)
+[![Rogo status](https://opensi.health/badge/rogo.svg)](https://opensi.health/status/rogo)
+[![Elicit status](https://opensi.health/badge/elicit.svg)](https://opensi.health/status/elicit)
+[![Julius status](https://opensi.health/badge/julius.svg)](https://opensi.health/status/julius)
+[![Dust status](https://opensi.health/badge/dust.svg)](https://opensi.health/status/dust)
+[![Langdock status](https://opensi.health/badge/langdock.svg)](https://opensi.health/status/langdock)
+[![Fyxer status](https://opensi.health/badge/fyxer.svg)](https://opensi.health/status/fyxer)
+[![Circleback status](https://opensi.health/badge/circleback.svg)](https://opensi.health/status/circleback)
 
 </details>
 
-<details><summary><b>Voice, image and video</b> (26)</summary>
+<details><summary><b>Voice, image and video</b> (36)</summary>
 
 [![Midjourney status](https://opensi.health/badge/midjourney.svg)](https://opensi.health/status/midjourney)
 [![ElevenLabs status](https://opensi.health/badge/elevenlabs.svg)](https://opensi.health/status/elevenlabs)
@@ -244,10 +271,20 @@ Each badge is an image you can copy into your own README; the snippet is on each
 [![Topaz Labs status](https://opensi.health/badge/topaz-labs.svg)](https://opensi.health/status/topaz-labs)
 [![Meshy status](https://opensi.health/badge/meshy.svg)](https://opensi.health/status/meshy)
 [![Picsart API status](https://opensi.health/badge/picsart-api.svg)](https://opensi.health/status/picsart-api)
+[![Black Forest Labs status](https://opensi.health/badge/black-forest-labs.svg)](https://opensi.health/status/black-forest-labs)
+[![Speechify status](https://opensi.health/badge/speechify.svg)](https://opensi.health/status/speechify)
+[![Recraft status](https://opensi.health/badge/recraft.svg)](https://opensi.health/status/recraft)
+[![Riverside status](https://opensi.health/badge/riverside.svg)](https://opensi.health/status/riverside)
+[![Creatify status](https://opensi.health/badge/creatify.svg)](https://opensi.health/status/creatify)
+[![Colossyan status](https://opensi.health/badge/colossyan.svg)](https://opensi.health/status/colossyan)
+[![Sync Labs status](https://opensi.health/badge/sync-labs.svg)](https://opensi.health/status/sync-labs)
+[![Rime status](https://opensi.health/badge/rime.svg)](https://opensi.health/status/rime)
+[![Soniox status](https://opensi.health/badge/soniox.svg)](https://opensi.health/status/soniox)
+[![Decart status](https://opensi.health/badge/decart.svg)](https://opensi.health/status/decart)
 
 </details>
 
-<details><summary><b>Agent and context tools</b> (47)</summary>
+<details><summary><b>Agent and context tools</b> (64)</summary>
 
 [![Qdrant status](https://opensi.health/badge/qdrant.svg)](https://opensi.health/status/qdrant)
 [![Zilliz status](https://opensi.health/badge/zilliz.svg)](https://opensi.health/status/zilliz)
@@ -296,10 +333,27 @@ Each badge is an image you can copy into your own README; the snippet is on each
 [![Trigger.dev status](https://opensi.health/badge/trigger-dev.svg)](https://opensi.health/status/trigger-dev)
 [![Confident AI status](https://opensi.health/badge/confident-ai.svg)](https://opensi.health/status/confident-ai)
 [![SuperAnnotate status](https://opensi.health/badge/superannotate.svg)](https://opensi.health/status/superannotate)
+[![You.com status](https://opensi.health/badge/you-com.svg)](https://opensi.health/status/you-com)
+[![Voiceflow status](https://opensi.health/badge/voiceflow.svg)](https://opensi.health/status/voiceflow)
+[![Botpress status](https://opensi.health/badge/botpress.svg)](https://opensi.health/status/botpress)
+[![Browser Use status](https://opensi.health/badge/browser-use.svg)](https://opensi.health/status/browser-use)
+[![Reducto status](https://opensi.health/badge/reducto.svg)](https://opensi.health/status/reducto)
+[![Extend status](https://opensi.health/badge/extend.svg)](https://opensi.health/status/extend)
+[![Mathpix status](https://opensi.health/badge/mathpix.svg)](https://opensi.health/status/mathpix)
+[![Vellum status](https://opensi.health/badge/vellum.svg)](https://opensi.health/status/vellum)
+[![Zep status](https://opensi.health/badge/zep.svg)](https://opensi.health/status/zep)
+[![Vectara status](https://opensi.health/badge/vectara.svg)](https://opensi.health/status/vectara)
+[![Skyvern status](https://opensi.health/badge/skyvern.svg)](https://opensi.health/status/skyvern)
+[![HoneyHive status](https://opensi.health/badge/honeyhive.svg)](https://opensi.health/status/honeyhive)
+[![Traceloop status](https://opensi.health/badge/traceloop.svg)](https://opensi.health/status/traceloop)
+[![Encord status](https://opensi.health/badge/encord.svg)](https://opensi.health/status/encord)
+[![Cresta status](https://opensi.health/badge/cresta.svg)](https://opensi.health/status/cresta)
+[![Pylon status](https://opensi.health/badge/pylon.svg)](https://opensi.health/status/pylon)
+[![Plain status](https://opensi.health/badge/plain.svg)](https://opensi.health/status/plain)
 
 </details>
 
-<details><summary><b>Cloud and data</b> (24)</summary>
+<details><summary><b>Cloud and data</b> (28)</summary>
 
 [![AWS status](https://opensi.health/badge/aws.svg)](https://opensi.health/status/aws)
 [![Microsoft Azure status](https://opensi.health/badge/azure.svg)](https://opensi.health/status/azure)
@@ -325,6 +379,46 @@ Each badge is an image you can copy into your own README; the snippet is on each
 [![WorkOS status](https://opensi.health/badge/workos.svg)](https://opensi.health/status/workos)
 [![Stytch status](https://opensi.health/badge/stytch.svg)](https://opensi.health/status/stytch)
 [![ngrok status](https://opensi.health/badge/ngrok.svg)](https://opensi.health/status/ngrok)
+[![Neo4j Aura status](https://opensi.health/badge/neo4j.svg)](https://opensi.health/status/neo4j)
+[![Turso status](https://opensi.health/badge/turso.svg)](https://opensi.health/status/turso)
+[![Deno Deploy status](https://opensi.health/badge/deno-deploy.svg)](https://opensi.health/status/deno-deploy)
+[![Descope status](https://opensi.health/badge/descope.svg)](https://opensi.health/status/descope)
+
+</details>
+
+<details><summary><b>Other big services</b> (31)</summary>
+
+[![Slack status](https://opensi.health/badge/slack.svg)](https://opensi.health/status/slack)
+[![Gmail status](https://opensi.health/badge/gmail.svg)](https://opensi.health/status/gmail)
+[![Zoom status](https://opensi.health/badge/zoom.svg)](https://opensi.health/status/zoom)
+[![Reddit status](https://opensi.health/badge/reddit.svg)](https://opensi.health/status/reddit)
+[![Wikipedia status](https://opensi.health/badge/wikipedia.svg)](https://opensi.health/status/wikipedia)
+[![Discord status](https://opensi.health/badge/discord.svg)](https://opensi.health/status/discord)
+[![Twitch status](https://opensi.health/badge/twitch.svg)](https://opensi.health/status/twitch)
+[![Google Drive status](https://opensi.health/badge/google-drive.svg)](https://opensi.health/status/google-drive)
+[![Google Meet status](https://opensi.health/badge/google-meet.svg)](https://opensi.health/status/google-meet)
+[![Google Calendar status](https://opensi.health/badge/google-calendar.svg)](https://opensi.health/status/google-calendar)
+[![Google Docs status](https://opensi.health/badge/google-docs.svg)](https://opensi.health/status/google-docs)
+[![Jira status](https://opensi.health/badge/jira.svg)](https://opensi.health/status/jira)
+[![Confluence status](https://opensi.health/badge/confluence.svg)](https://opensi.health/status/confluence)
+[![Figma status](https://opensi.health/badge/figma.svg)](https://opensi.health/status/figma)
+[![Docker status](https://opensi.health/badge/docker.svg)](https://opensi.health/status/docker)
+[![npm status](https://opensi.health/badge/npm.svg)](https://opensi.health/status/npm)
+[![Dropbox status](https://opensi.health/badge/dropbox.svg)](https://opensi.health/status/dropbox)
+[![1Password status](https://opensi.health/badge/1password.svg)](https://opensi.health/status/1password)
+[![HubSpot status](https://opensi.health/badge/hubspot.svg)](https://opensi.health/status/hubspot)
+[![Sentry status](https://opensi.health/badge/sentry.svg)](https://opensi.health/status/sentry)
+[![Webflow status](https://opensi.health/badge/webflow.svg)](https://opensi.health/status/webflow)
+[![Wix status](https://opensi.health/badge/wix.svg)](https://opensi.health/status/wix)
+[![Squarespace status](https://opensi.health/badge/squarespace.svg)](https://opensi.health/status/squarespace)
+[![Typeform status](https://opensi.health/badge/typeform.svg)](https://opensi.health/status/typeform)
+[![Postman status](https://opensi.health/badge/postman.svg)](https://opensi.health/status/postman)
+[![CircleCI status](https://opensi.health/badge/circleci.svg)](https://opensi.health/status/circleci)
+[![New Relic status](https://opensi.health/badge/new-relic.svg)](https://opensi.health/status/new-relic)
+[![Duolingo status](https://opensi.health/badge/duolingo.svg)](https://opensi.health/status/duolingo)
+[![Strava status](https://opensi.health/badge/strava.svg)](https://opensi.health/status/strava)
+[![Epic Games status](https://opensi.health/badge/epic-games.svg)](https://opensi.health/status/epic-games)
+[![Canvas LMS status](https://opensi.health/badge/canvas-lms.svg)](https://opensi.health/status/canvas-lms)
 
 </details>
 
@@ -526,25 +620,33 @@ each with a Hide button, and named providers with no link.
 ```yaml
 cost:
   profile: lean            # lean | standard | full
-  daily_budget_usd: 0.00004
+  daily_budget_usd: 0.0048
+  max_call_usd: 0.00001    # the most one call may cost
 ```
 
 - **Per-service overrides** in the catalog (`intervals:`) beat the profile.
 - **Adaptive bursts:** a failed check, an official incident or a spike in user
   reports makes that service's inference run at the burst interval (every
   minute as shipped) until `calm_after` (30 minutes as shipped) passes without
-  a new trigger.
+  a new trigger. It is paid from what the regular calls of the day leave: when
+  that is used up, they go on at their own interval.
 - **Cost guard:** at 80% of the daily budget inference intervals double; at
   100% only liveness and official checks run until midnight UTC. Spend is
   counted from the usage each provider reports, at the `prices` in the same
   file, and no call starts unless the most it can cost still fits the day.
-- **The shipped budget is almost nothing, on purpose.** It holds one daily
-  check of Claude Haiku 5.5 and its retries, and the catalog gives that model
-  `every: 24h`, so the pages say exactly that. To call more, raise
-  `daily_budget_usd` **and** add a price for each model: a model without one is
-  charged a price above any we know, so a small budget never calls it. A budget
-  of `0` makes no model call. Each `ROLE=probe` instance has a budget of its
-  own.
+- **The shipped budget is small, on purpose.** It holds a day of Claude Haiku
+  5.5 at one small call every 5 minutes, which is what the catalog gives it
+  (`every: 5m`): at most 8 cents in a month of 31 days at the price in
+  `cost.yaml`. With closer looks while something is wrong a month can't pass 15
+  cents. No other model is called, because one call may cost no more than
+  `max_call_usd`. To call others, raise both limits in your own `cost.yaml`
+  **and** add a price for each model: a model without one is charged a price
+  above any we know. A budget of `0` makes no model call. Each `ROLE=probe`
+  instance has a budget of its own.
+- **One miss is no outage.** One failed or slow call changes no status. It is
+  looked at again within a minute or two, and two in a row show a problem. Where
+  only one of a provider's models is called, the pages name it, and its failure
+  alone never shows the provider as fully out.
 - **One instance's own rates:** `PROBE_INTERVALS` sets how often one
   provider's checks run on this instance, without a change to the catalog:
   `PROBE_INTERVALS=anthropic.inference=24h,anthropic.flagship=off`. Each
@@ -569,16 +671,17 @@ Everything is in `configs/.env.example`. The ones that matter first:
 | `CONFIG_DIR` | directory whose `cost.yaml` and `catalog/*.yaml` override the embedded ones |
 | `SESSION_SECRET`, `ENCRYPTION_KEY` | newsletter tokens; AES-256-GCM key for customer credentials: 64 hex characters, 32 bytes in base64, or a passphrase of at least 32 characters (with at least 10 different characters) that the key is derived from with HKDF-SHA256, so a password manager on a phone can make it. Unset or too weak, storing credentials is off. After `SESSION_SECRET` changes, the unsubscribe link in a weekly email sent to an address subscribed before the change does not work until that address turns the weekly email off and on again in its account |
 | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | let people pick a channel on Slack's or Discord's own page instead of pasting a webhook address. Each pair is an app of yours there: Slack with the scope `incoming-webhook` and the redirect `BASE_URL/connect/slack/callback`, Discord with the redirect `BASE_URL/connect/discord/callback`. Without a pair, that one asks for an address. Both need `ENCRYPTION_KEY` |
-| `ADMIN_EMAILS` | comma-separated allow list for `/admin` and `/admin/audit`, `/admin/waitlist`, `/admin/free-pro`, `/admin/owners` and `/admin/digest`; they are emailed when a service’s owner sends a correction |
+| `ADMIN_EMAILS` | comma-separated allow list for `/admin` and `/admin/audit`, `/admin/waitlist`, `/admin/free-pro`, `/admin/usage`, `/admin/owners` and `/admin/digest`; they are emailed when a service’s owner sends a correction, and once a day at most when an app that people added waits for them |
 | `WEEKLY_EMAIL_AT` | when the weekly email goes out: a weekday and a UTC time, default `Mon 09:00`. It is sent to those who turned it on in their account or confirmed their address on `/weekly`, once a week each, only when a mail sender is configured, `SESSION_SECRET` is set (every mail carries an unsubscribe link) and `MODE` is not `dev`. Of the 70 emails a day that alerts and the weekly email send at most, it uses no more than half |
-| `FREE_PRO_LIMIT` | how many accounts can have Pro for free at a time, given on `/admin/free-pro` with a last day (default 10; `0` gives none) |
+| `FREE_PRO_LIMIT` | how many accounts can have Pro for free at a time, given on `/admin/free-pro` with a last day (default 10; `0` gives none), until an admin sets another number on that page |
 | `PRO_PRICE_USD`, `PRO_PRICE_YEAR_USD` | the full price of Pro for a month and for a year, in whole dollars before tax (default 9 and 79). Below the lowest price that is set on `/admin/offers` the lowest price counts. They have to be the prices of the two products at Dodo Payments: checkout compares them. An offer takes something off for a time, on `/admin/offers` |
 | `AUDIT_RETENTION_DAYS` | days an audit-log row is kept (default 365; `0` keeps rows forever). The daily retention job removes older rows in batches; a row that says someone left a team stays while the team has an email channel to them |
 | `CLIENT_IP_HEADER` | the header in which a proxy puts the visitor's address: `CF-Connecting-IP` behind Cloudflare, `X-Forwarded-For` behind most others; empty with no proxy. Set it only when the server is reached through that proxy alone |
 | `CLIENT_IP_HOPS` | for a header that holds a list, like `X-Forwarded-For`: the visitor's place in it, counted from the right. That is how many addresses your own proxies add: usually one each, but some add two and a TCP load balancer adds none. Empty is 1. `/admin/config` lists what each value gives for your own request, so read it off there |
-| `SITES_PUBLIC` | `on` lets anyone add an app at `/add`: it gets a public page at `/site/{host}` and a badge. Off by default. It needs `SESSION_SECRET`, and `ADMIN_EMAILS` for the list of names to look at, `/admin/sites`. The limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
+| `SITES_PUBLIC` | `on` lets anyone add an app at `/add`: it gets a public page at `/site/{host}` and a badge. Off by default. It needs `SESSION_SECRET`, and `ADMIN_EMAILS` for the few names and reports that need a person, `/admin/sites`. The limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
 | `SITES_MAX` | how many public pages are kept at most, 1000 when empty |
 | `SITES_PRIVATE` | `on` lets a team add websites and endpoints of its own, which only that team sees, on the page and from an AI app (`/watch`, `/ai`, and a sign-in at `/mcp`, which needs `SESSION_SECRET`). Off by default |
+| `AGENT_SIGNUP` | `on` lets an agent open an account by itself at `/mcp` when nobody is there to sign in (the tool `create_account`). Off by default. It needs `SITES_PRIVATE=on`, `SESSION_SECRET` and `ENCRYPTION_KEY`. Its limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
 | `ROLE`, `REGION`, `MAIN_URL`, `INGEST_SECRET` | extra probe regions |
 | `*_API_KEY` | provider keys; every one is optional |
 
@@ -634,8 +737,8 @@ card at `/app/billing/checkout?provider=dodo&plan=pro` (add `&period=year` for
 the yearly plan) while visitors still read that checkout is not open. With
 `DODO_MODE=live` checkout opens to everyone.
 
-One company at a time can pay for a lit sign with its logo in the city on the
-home page, at `/sponsor`. It is there once `DODO_PRODUCT_SPONSOR` names a
+Up to three companies at a time can pay for a lit sign with their logo in the
+city on the home page, at `/sponsor`. It is there once `DODO_PRODUCT_SPONSOR` names a
 one-time product at Dodo Payments with "Pay what you want" on, tax not included,
 and the webhook also sends `payment.succeeded`, `refund.succeeded` and
 `refund.failed`. Nobody has to say yes: the site checks the sponsor's website,

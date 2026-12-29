@@ -26,14 +26,14 @@ sharded, vector-sharded, and portable handles.
 Public package: **`mycelium-db`** on [npm](https://www.npmjs.com/package/mycelium-db),
 [PyPI](https://pypi.org/project/mycelium-db/), and
 [crates.io](https://crates.io/crates/mycelium-db). Python import: **`mycelium`**.
-Node CLI: **`mycelium-db`**. Optional native Python wheel:
+Node CLI: **`npx mycelium-db`** (or `mycelium-db` after a global install). Optional native Python wheel:
 **`mycelium-db-native`**.
 
 **[Start locally](https://mycelium.creadev.org/hobbyist)** ·
 **[Build with the API](https://mycelium.creadev.org/developer)** ·
 **[See the receipts](https://mycelium.creadev.org/d4-store)**
 
-## Three properties
+## Properties
 
 - **Fast and safe by default.** Exact flat search keeps one owned contiguous
   vector matrix and cached norms. Filtered search, scans, counts, and updates
@@ -145,10 +145,37 @@ See [scale & baselines](https://mycelium.creadev.org/scale) and
 
 ## Use it
 
+Requires Python 3.11+ or Node 20+.
+
 ```bash
 pip install mycelium-db        # Python
+mycelium --version             # first command: confirms the CLI is on PATH
 npm install mycelium-db        # Node
 cargo add mycelium-db          # Rust; library crate is mycelium_core
+```
+
+First query in Python (writes `notes.npz` and `notes.mycs`):
+
+```python
+import numpy as np
+from mycelium import MyceliumDB
+
+vectors = np.array(
+    [[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+     [0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]],
+    dtype=np.float32,
+)
+
+with MyceliumDB.open("notes.npz", dim=8, compact=True) as db:
+    db.put_many(
+        ["note-a", "note-b"],
+        vectors,
+        [{"title": "Alpha"}, {"title": "Beta"}],
+    )
+    hits = db.search(vectors[0], k=2)
+    for hit in hits:
+        print(hit.key, hit.distance, hit.payload)
+    db.export_portable("notes.mycs")
 ```
 
 From source instead:
@@ -160,15 +187,6 @@ pip install -e .
 python -m examples.quickstart
 ```
 
-```python
-from mycelium import MyceliumDB
-
-with MyceliumDB.open("notes.npz", dim=64, compact=True) as db:
-    db.put_many(keys, vectors, payloads)
-    hits = db.search(query, k=5)
-    db.export_portable("notes.mycs")
-```
-
 A lane can stay local until its owner releases one export:
 
 ```bash
@@ -176,11 +194,16 @@ mycelium init private.npz --dim 64 --lane-visibility private
 mycelium export private.npz private.mycs --release-lane
 ```
 
-Node reads the same file:
+Node reads `notes.mycs` from the Python query (after `npm install mycelium-db`):
 
 ```bash
-mycelium-db search notes.mycs --vector "[0.1, 0.2, ...]" --k 5 --json
+npx mycelium-db search notes.mycs \
+  --vector "[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8]" --k 2 --json
 ```
+
+Signed receipts and colony sync need the optional `forage` extra. The
+published wheel predates those commands, so install them from a checkout (see
+above): `pip install -e ".[forage]"` (see [docs/FORAGE.md](docs/FORAGE.md)).
 
 The core path is `MyceliumDB`, `MyceliumKV`, `Collection`, `LaneSpec`, and
 `SearchSpec`. The frontier and browser lab stay outside it. See
@@ -245,9 +268,14 @@ decision path and a release.
 - Local key-hash and vector-aware shards, optional parallel fanout
   (`search_workers`), read-only graph handles (`load_vectors=False`), bounded
   remote `MYCS4` readers, and a bounded browser lab.
-- Pinned forays and signed receipts: `mycelium forage run|verify|keygen` writes
-  data-only receipts per lane unit, and colony commands sync them over a
-  Gistory chain with credentials held only in environment variables.
+- Pinned forays, official pools, and signed receipts: `mycelium forage run`
+  writes data-only receipts per lane unit, `forage work` and `forage pools
+  --dir` show local progress, and colony commands sync receipts over a Gistory
+  chain with credentials held only in environment variables.
+- Opt-in symbiont mode: `mycelium forage symbiont` lends a bounded sliver of
+  idle cycles to a pinned public foray or official pool, locally by default or
+  on a separate compute chain with `--publish`; it is reverse telemetry, not a
+  background data collector.
 - Lane-level public/private scope with `--lane-visibility` and a per-export
   `--release-lane` gate.
 - A version-gated release lane for PyPI, native PyPI, npm, and crates.io OIDC.
@@ -280,25 +308,23 @@ viewers are still public.
 
 ## Current state
 
-- **Done:** main-thread work through T429, plus C1 and B1. The package, portable
-  formats, lane leaderboard, community worker, community store, local shards,
-  browser lab, browser benchmark arena, community audit ladder, PostgreSQL,
-  MySQL, and SQLite/D1 dialects, release lane, and marketing site are wired end
-  to end. SQL compatibility work through T426 adds `INSERT ... SELECT`, set
-  operations, recursive CTEs, read-only views, table functions and `LATERAL`
-  joins, JSON operators and `JSON_TABLE`, dialect string aggregates, row values,
-  PostgreSQL arrays and casts, and the 0.5 release; the corpora pass PostgreSQL
-  104/104, MySQL 97/97, and SQLite 60/60. T234-T236 add bounded parallel shard
-  fanout and read-only index-only graph handles; T240 adds bounded product
+- **Done:** main-thread work through T465, plus C1 and B1. The package, portable
+  formats, lanes, community store, local shards, browser lab and arena, audit
+  ladder, PostgreSQL/MySQL/SQLite dialects, release lane, and site are wired end
+  to end. SQL compatibility through T465 and corpus counts are in
+  [docs/SQL.md](docs/SQL.md): PostgreSQL 121/121, MySQL 107/107, SQLite 69/69.
+  T234-T240 add bounded shard fanout, index-only graph handles, and
   `ShardedSearch`; the 32-shard vector routing probe is a measured negative for
   the next 10M build. The `fixed-128-lg` profile and the `mycelium forage` and
   colony CLI are in place. T428-T429 add CLI and navigation coverage tests, the
-  forage page, and menu links for every site route. Research fork T10 remains
-  open; T11 closed as a negative result. T228 completed the 24-hour soak gate run (`49800274737`,
-  86,400.048 s, 4,182,770 cycles, 403,635,305 operations, 0 errors).
+  forage page, and menu links for every site route. T438-T439 add official
+  pools, symbiont mode, the `/pools` page, local views, and the colony roster.
+  Research fork T10 remains open; T11 closed as a negative result. T228
+  completed the 24-hour soak gate run (`49800274737`, 86,400.048 s, 4,182,770
+  cycles, 403,635,305 operations, 0 errors).
 - **Live:** [mycelium.creadev.org](https://mycelium.creadev.org) on Cloudflare
   Pages. The direct origin `mycelium-pub.pages.dev` remains a fallback. The
-  coreforge 1.10.4 source builds 28 routes; the live site is
+  coreforge 1.11.3 source builds 30 routes; the live site is
   [mycelium.creadev.org](https://mycelium.creadev.org) and docs are at
   [docs.creadev.org/mycelium](https://docs.creadev.org/mycelium). See
   [docs/HOSTS.md](docs/HOSTS.md) and [DEPLOY.md](DEPLOY.md).
@@ -308,19 +334,18 @@ viewers are still public.
   of the packed npm tarball and built Python wheel. Push runs are grouped by
   commit so a `staging`/`main` promotion does not queue duplicate builds; PR
   runs cancel superseded commits on the same branch.
-- **Release:** the current release is live on npm, PyPI, and crates.io;
+- **Release:** the published release is live on npm, PyPI, and crates.io; the
+  latest cut waits in the ledger until it is tagged and published;
   `mycelium-db-native` carries Linux x86_64, Linux aarch64, macOS arm64, and
-  Windows x86_64 wheels. npm and both PyPI projects carry provenance
-  attestations. The tag lane in `.github/workflows/publish.yml` is the release
-  path; the public
+  Windows x86_64 wheels. npm and both
+  PyPI projects carry provenance attestations. The tag lane in
+  `.github/workflows/publish.yml` is the release path; the public
   [release ledger](https://mycelium.creadev.org/releases) is generated from
   `CHANGELOG.md` and the registry APIs, so it does not repeat versions by hand;
   its `registry_checked_at` stamp moves only when registry facts change. Next:
-  the S7 site/operations pilot. T228 completed the S5 24-hour soak gate run
-  (`49800274737`). T42/T52 is decided
-  by the maintainer to keep 6+5; roster collection is open at `/community` and
-  issue #119 for a future four-seat vote. Research fork T10 continues in
-  parallel.
+  the S7 site/operations pilot. T42/T52 keeps 6+5; roster collection is open at
+  `/community` and the lane_vote_nomination issue template cover a future
+  four-seat vote.
 
 ## Docs
 
@@ -346,7 +371,7 @@ viewers are still public.
 | Using the optional graph lane | [docs/GRAPH.md](docs/GRAPH.md): faiss HNSW graph index, batch search, IVF list tuning |
 | Looking for byte formats | [docs/FORMAT.md](docs/FORMAT.md): `MYCS3`, `MYCD3`, packed codes, checksums |
 | Merging delta journals in git | [docs/GIT_DELTA.md](docs/GIT_DELTA.md): driver, replay order, duplicate counts |
-| Running SQL over Mycelium | [docs/SQL.md](docs/SQL.md): PostgreSQL and MySQL wire, prepared statements, L1 writes, adapters/connectors, `INSERT ... SELECT`, set operations, recursive CTEs, read-only views, `LATERAL` and table functions, JSON operators and `JSON_TABLE`, dialect string aggregates, SQLite catalog/`PRAGMA`, D1 HTTP, planner, `EXPLAIN` |
+| Running SQL over Mycelium | [docs/SQL.md](docs/SQL.md): PostgreSQL and MySQL wire, prepared statements, L1 writes, adapters/connectors, `INSERT ... SELECT`, set operations, recursive CTEs, read-only views, `LATERAL` and table functions, `ROWS FROM`, `VALUES` rows, grouping sets, named windows, locking clauses, temporary tables, JSON operators and `JSON_TABLE`, dialect string aggregates, SQLite catalog/`PRAGMA`, D1 HTTP, planner, `EXPLAIN` |
 | Calling the PostgREST-style read API | [docs/POSTGREST.md](docs/POSTGREST.md): `/rest/v1/{table}` read slice, filters, ordering, limits |
 | Planning encrypted or airgapped artifacts | [labs/PRD_ENCRYPTION.md](labs/PRD_ENCRYPTION.md): `MYCE1` sealed artifacts, key wrapping, client-side search |
 | Planning game or real-time world state | [labs/PRD_GAMES.md](labs/PRD_GAMES.md): world, tick, action, heartbeat, checkpoint, replay; Godot slice and C ABI |
@@ -362,7 +387,9 @@ viewers are still public.
 | Tailing local writes | [docs/CHANGEFEED.md](docs/CHANGEFEED.md): opt-in JSONL change feed and cursors |
 | Running the Vant sidecar | [integrations/vant/README.md](integrations/vant/README.md) |
 | Running the database from a shell | [docs/CLI.md](docs/CLI.md): commands, JSON, exit codes |
-| Running a pinned foray or joining a colony | [docs/FORAGE.md](docs/FORAGE.md): forage run/verify, signed receipts, colony sync |
+| Running a pinned foray or joining a colony | [docs/FORAGE.md](docs/FORAGE.md): forage run/verify/pools/work/devices, signed receipts, colony sync |
+| Browsing official pools | [Official pools](https://mycelium.creadev.org/pools): the `mycelium-pools@1` catalog, local receipts, and pool progress |
+| Lending idle cycles to a pinned foray | [docs/SYMBIONT.md](docs/SYMBIONT.md): opt-in symbiont mode, consent caps, separate compute chain |
 | Looking for lane promotion | [docs/PROMOTION.md](docs/PROMOTION.md) |
 | Looking for the lane vote packet | [docs/VOTES.md](docs/VOTES.md): roles, COI, ballot, quorum |
 | Looking for lane migration | [docs/MIGRATION.md](docs/MIGRATION.md) |

@@ -179,6 +179,7 @@ Harnesses that run an agent, or a whole CLI coding agent, on tasks in a sandbox 
 Tools that check whether an Agent Skill is loaded when it should be and whether it improves results over running without it. coder-eval, listed under Agent and harness benchmarks, also checks whether a given skill was loaded and runs A/B comparisons with and without skills.
 
 - [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) - Anthropic's skill for building Agent Skills, whose scripts run `claude -p` on should-trigger and should-not-trigger queries to measure how often a skill's description makes Claude load it, and aggregate with-skill and baseline runs into pass-rate, time, and token deltas; Apache-2.0 per the skill's LICENSE.txt.
+- [LLM Skill Factory](https://github.com/Mine-FNL/LLM-Skill-Factory-Tool) - Runs a saved Agent Skill and the base model on a held-out prompt set, scores both with an LLM judge that is checked against calibration controls, and reports the skill's pass-rate lift with a bootstrap 95% confidence interval from its CLI; MIT.
 
 ## Guardrails and security
 
@@ -204,6 +205,8 @@ Tools that check whether an Agent Skill is loaded when it should be and whether 
 - [Traceloop Hub](https://github.com/traceloop/hub) - Small Rust LLM gateway from the OpenLLMetry authors, with OTel emission built in.
 - [Kong](https://github.com/Kong/kong) - API gateway whose AI plugins add LLM routing, token metrics, and request logging to an existing gateway deployment.
 - [Recued](https://github.com/recued/recued) - Self-hosted MCP gateway between AI agents and the owner's mail, calendar, files and CRM that checks each tool call against a per-agent contract and holds writes for the owner's approval by default, and documents no OpenTelemetry export; AGPL-3.0.
+- [Kaeso](https://github.com/logicplanes/kaeso) - Self-hosted gateway that records request logs with cost and timing, and applies hard or soft budgets, SSO, roles, and audit logs, while apps keep an OpenAI, Anthropic, Gemini, or ElevenLabs SDK and change the base URL and key.
+- [MartLLM](https://martllm.com/docs/quickstart) - Hosted OpenAI- and Anthropic-compatible gateway whose `POST /v1/quote` returns `cost_usd` and a hard `max_cost_usd` for the next call before it runs, and lists every request with its billed cost and `X-Request-Id` in Dashboard > Activity; it documents no OpenTelemetry export.
 
 ## MCP server testing
 

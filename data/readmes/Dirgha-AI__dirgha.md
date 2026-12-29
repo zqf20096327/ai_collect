@@ -67,6 +67,16 @@ cd dirgha && npm ci && npm run build
 node scripts/build-standalone.mjs   # optional: build the single-file executable
 ```
 
+### Build native
+
+The optional Rust kernel (`dirgha-native-host`: the MCP stdio server, cockpit, `--self-test` and the native kernel verbs) does not come from the npm install. With Rust stable installed, build it from the checkout:
+
+```bash
+npm run build:native
+```
+
+When the binary is on `PATH` or built in the checkout, the launcher routes kernel verbs to it; without it, the CLI falls back to the portable WebAssembly gate and `dirgha --self-test` reports `PORTABLE_WASM_FALLBACK`.
+
 The desktop client builds from `desktop/` with Tauri. Preview installers for Windows, macOS and Linux are on the releases page and are unsigned.
 
 ## Quick start
@@ -106,26 +116,29 @@ Switch per session with `--profile team`, `--lokahi` or `--arniko`. A managed ma
 - **Remote execution.** A remote host is addressed by a pinned Ed25519 key, so a renamed or replaced host fails closed.
 - **Spend.** A spend intent passes Dirgha Guard and produces a `pay.spend.decision` receipt before any rail is called.
 
-Each decision lands in a receipt: `dirgha.receipt/v1`, Ed25519 over a canonical payload digest, chained to its predecessor, with Merkle checkpoints. `dirgha evidence verify <file>` checks a receipt and its chain with no network.
+Each decision lands in a receipt: `dirgha.receipt/v1`, Ed25519 over a canonical payload digest, chained to its predecessor, with Merkle checkpoints. `dirgha receipt verify --in <receipt.json> --key <public.pem>` checks a receipt, its chain, or a `dirgha.lokahi-trace.v1` trace (the file `dirgha demo --out <dir>` writes) with no network.
 
 ## Modules
 
 Dirgha is one product built from modules. Some ship inside this binary and some install from their own repository; all of them are governed by the same gate and write the same receipt format. `dirgha modules` lists what is present on a machine, with versions and licences. The canonical map is [`docs/MODULES.md`](docs/MODULES.md), backed by `modules.manifest.json`; the release train is in [`docs/RELEASES.md`](docs/RELEASES.md).
 
+<!-- modules:start -->
 | Module | Job | Ships |
 |---|---|---|
-| **Dirgha** (this repository) | Coding agent, loopback gateway, digest-bound approvals, signed receipts, desktop client, self-hosted control plane | Built in |
-| **Dirgha Receipts** | One signed envelope format, hash chain, Merkle checkpoints, offline verifier | Built in |
-| **Dirgha Avatars** | Teammates with versioned instructions, scoped memory, teams, registered computers and cost ledgers | Built in |
-| **Dirgha Lab** (`@dirgha/lab-sdk`, `dirgha lab`) | Offline protocol compile, simulate and verify, protocol packs, driver certification | Built in, foundation |
-| **Dirgha Guard** ([`lokahi`](https://github.com/Dirgha-AI/lokahi)) | Deterministic allow, clamp or refuse for MCP tools and robot actions | Bundled |
-| **Dirgha Scan** ([`arniko`](https://github.com/Dirgha-AI/arniko)) | Pre-release scanning of code, IaC, containers and supply chain | Separate |
-| **Dirgha Pay** ([`abundance`](https://github.com/Dirgha-AI/abundance)) | Spend caps, dual-signed approvals, escrow settlement | Separate, preview |
-| **Dirgha Witness** ([`Hetu`](https://github.com/Dirgha-AI/Hetu)) | Adjudicates signed execution receipts against deterministic policy | Separate |
-| **Dirgha Mail** ([`machine-mail`](https://github.com/Dirgha-AI/machine-mail)) | Inboxes for agents with `did:key` identity and a gate before mail reaches a model | Separate, research preview |
-| **Dirgha Computer Use** ([`savvy`](https://github.com/Dirgha-AI/savvy)) | Screen-and-input control for agents, off by default and gated by approvals | Separate, alpha |
-| **Dirgha Health** ([`sancho`](https://github.com/Dirgha-AI/sancho)) | Clinical intake with fixed urgent-safety checks and a signed record | Separate, prototype |
-| **Dirgha Science** ([`science`](https://github.com/Dirgha-AI/science)) | Sealed evaluators and run records others can check without trusting the runner | Separate |
+| **Dirgha** (this repository) | The computer: CLI, desktop, web console, mobile, runner, sandbox, skills, MCP and gateway | Built in |
+| **Dirgha Avatars** | Governed teammates, teams, relays, budgets, memory and computers | Built in |
+| **Dirgha Guard** ([`lokahi`](https://github.com/Dirgha-AI/lokahi)) | Deterministic policy engine, MCP pre-flight gate, consent quorum and decision ledger | Bundled |
+| **Dirgha Witness** ([`hetu`](https://github.com/Dirgha-AI/hetu)) | Checkpoints, witness quorum, deterministic adjudication and settlement anchors | Separate |
+| **Dirgha Receipts** | Canonical dirgha.receipt/v1 format, hash chain, Merkle checkpoints and offline verifier | Built in |
+| **Dirgha Jobs** | Canonical dirgha.job.v1 work protocol, GPU adapter, public/private projections, job receipts and the jobs/wallet/market/receipts CLI | Built in |
+| **Dirgha Pay** ([`abundance`](https://github.com/Dirgha-AI/abundance)) | Spend authority: budgeted wallets, caps, dual-signature escrow and payment rails | Separate |
+| **Dirgha Mail** ([`machine-mail`](https://github.com/Dirgha-AI/machine-mail)) | Sovereign mail for agents, robots, phones and machines (postboxd/MIMP, SMTP/IMAP/JMAP/MCP, Nostr) | Separate |
+| **Dirgha Scan** ([`arniko`](https://github.com/Dirgha-AI/arniko)) | Security scanning, reachability, SARIF and SBOM/VEX | Separate |
+| **Dirgha Computer Use** ([`savvy`](https://github.com/Dirgha-AI/savvy)) | Voice-first computer-use layer, MCP server, identity gate and receipts | Separate |
+| **Dirgha Health** ([`sancho`](https://github.com/Dirgha-AI/sancho)) | Offline-first clinical intake: safety screen, signed records and FHIR export (vertical showcase) | Separate |
+| **Dirgha Science** ([`science`](https://github.com/Dirgha-AI/science)) | Verifiable research and optimization run recording (vertical showcase) | Separate |
+| **Dirgha Lab** | Lab protocol toolchain: compile, simulate, verify, optimize, bench, packs, fleet, console and SDK | Built in |
+<!-- modules:end -->
 
 The gate also ships inside `@dirgha/code` at [`src/sdk`](src/sdk) as `DirghaGate`, `DirghaStreamGuard` and adapters for Vercel AI and MCP, so an agent you already run can call it without installing anything else.
 
@@ -142,17 +155,17 @@ Module sources:
 - **Desktop.** Tauri app for Windows, macOS and Linux, with the same RPC contract as the terminal. Preview installers are unsigned.
 - **Web console and mobile.** Part of the self-hosted control plane in `packages/control-plane`.
 - **Gateway.** A loopback address that an Anthropic-wire or OpenAI-wire coding agent can point at, so its calls pass the same gate.
-- **Browser, voice and computer control.** Optional and off by default. Computer use installs separately as Dirgha Computer Use.
+- **Browser, voice and computer control.** Optional and off by default. Computer use is one step: `dirgha computer setup` installs Dirgha Computer Use, records the model profile, enables it and runs the smoke test; the desktop Computer Use panel offers the same setup.
 
 ## Status and roadmap
 
 **Current scope and scheduled milestones:**
 
-- **RPC coverage.** 106 app-server methods are implemented locally, with 0 delegated to the upstream dispatcher; all 94 methods the desktop calls are covered (0 gaps). The counted list is in [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
+- **RPC coverage.** 107 app-server methods are implemented locally, with 0 delegated to the upstream dispatcher; all 95 methods the desktop calls are covered (0 gaps). The counted list is in [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
 - **Desktop memory.** Hosted-gate idle measurement is 193.9–207.3 MB on the dock device (WebKitGTK 2.54.5, stub sidecar excluded; 235.1 MB before the 25 Dec GL-probe change); the full tree with the Python sidecar is 286.6 MB, and the 21 Dec full-session baseline was ~471 MB idle (520 to 576 MB active). Reducing full-session idle memory toward 250 MB is scheduled.
 - **Installers are preview builds.** Windows, macOS and Linux preview builds are unsigned; signed installers are scheduled.
-- **Single host today.** The control plane uses SQLite on one machine; multi-node high availability is planned.
-- **Approval quorum.** Dirgha currently routes single-approver digest-bound consent; multi-approver k-of-n wiring from Dirgha Guard is scheduled.
+- **Single host today.** The control plane uses SQLite on one machine; multi-node high availability is planned (design note: [`docs/design/store-ha-design.md`](docs/design/store-ha-design.md), not implemented).
+- **Approval quorum.** The control-plane approval queue supports an optional m-of-n quorum (`--quorum=2-of-3`, distinct signed S2 votes); the native S2 path and the default flow remain single-approver.
 - **The gate is application-layer.** Pair it with operating-system isolation; a root operator on the same machine is outside its boundary.
 - **Certification is scheduled.** SOC 2, ISO 27001 and an independent penetration test are scheduled post-pilot milestones.
 - **Eval gate.** `node scripts/run-eval-ci.mjs` runs the evaluation regression gate and fails on regressions or unexpected passes.

@@ -94,7 +94,7 @@ Its agents iteratively select mathematical methods and evaluate the evidence, co
   <a href="./assets/autorerep-method.png"><sub>View the full method diagram</sub></a>
 </p>
 
-With the help of research agents, we screened thousands of papers for the first edition of our [structured knowledge base](./AutoReRep-Skill/autorerep/knowledge/AutoReRep-252/). Our team manually reviewed 252 paper records and documented 150 mathematical methods. The current edition groups versions of the same work and adds three studies, bringing the collection to 252 distinct papers.
+With the help of research agents, we screened thousands of papers for the first edition of our [structured knowledge base](https://github.com/Silicon-Sojourners/AutoReRep/blob/main/AutoReRep-Skill/autorerep/knowledge/AutoReRep-252). Our team manually reviewed 252 paper records and documented 150 mathematical methods.
 
 Each record describes the problem a method addresses, its mathematical assumptions, when it applies, how to run it, the controls it requires, where it can fail and the limits of the conclusions it supports. Agents use these records to refine questions, generate hypotheses, select methods, plan experiments and design interventions. The knowledge base can grow as new research becomes available.
 
@@ -207,6 +207,11 @@ python AutoReRep-Skill/install.py claude --project "/path/to/project"
 
 ## Contributing
 
-We welcome everyone interested in neural representation analysis to help build AutoReRep. You can share a research question, improve a method card, contribute a reproducible example or help make the workbench easier to use.
+We welcome anyone interested in neural representation analysis to help build AutoReRep. Share a research question, suggest a workbench improvement or start with one of the contributions below.
+
+- **Improve a method card.** Edit the existing file in [`methods/`](./AutoReRep-Skill/autorerep/knowledge/AutoReRep-252/methods/), such as the [CKA card](./AutoReRep-Skill/autorerep/knowledge/AutoReRep-252/methods/M-F03-009.md). Keep its ID, filename and section structure. For changes to a formula, assumption or claim, cite the source and point to the relevant page, section or equation. Run the [library checks](./docs/skill.md#check-the-library) before submitting.
+- **Contribute a reproducible example.** Create a folder under [`examples/`](./examples/), such as `examples/cka-paired-features/`. Include a runnable script and a short README with the research question, dependencies, data source, command to run and expected result. Set a seed when randomness affects the result. Keep credentials, private data and large model weights out of the PR.
+
+Keep each pull request focused on one change. Explain what changed, why it matters and how you verified it.
 
 Questions, ideas and first-time contributions are welcome. [Open an issue](https://github.com/Silicon-Sojourners/AutoReRep/issues/new) or [submit a pull request](https://github.com/Silicon-Sojourners/AutoReRep/compare).

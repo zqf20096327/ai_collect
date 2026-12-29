@@ -118,13 +118,10 @@ hydra doctor
 Add `$HOME/.local/bin` to your shell's `PATH` to keep the command available in new
 terminals. You can also run `bin/hydra` directly from a checkout without installing.
 
-To install only the shell commands, skip `make build-fleet` and set `HYDRA_INSTALL_TUI=never` when
-running the installer. `hydra tui` is then unavailable; `hydra list` and
-`hydra switch` work without the native helper. Workflows are unavailable too:
-`hydra workflow run` and plans need the `hydra-fleet` helper that
-`make build-fleet` builds (there is no shell fallback), so the installer says
-so when it installs none, and `hydra doctor` reports "workflows unavailable".
-Every other command works without it.
+`hydra-fleet`, which `make build-fleet` builds, is the program behind every command. The
+installer builds it too when you have not, and installs nothing without it.
+The control centre is optional: set
+`HYDRA_INSTALL_TUI=never` when running the installer to leave out `hydra tui`.
 
 ## Start a task
 
@@ -267,13 +264,16 @@ model itself; an ordinary agent authors the proposal through the CLI.
 | Workflows and guarded integration | [Workflows](docs/workflows.md) |
 | Agent-authored objectives and staged plans | [Workflows](docs/workflows.md) |
 | Task pools and host-timer schedules | [Workflows: pools and schedules](docs/workflows.md#pools-and-schedules) |
+| Agents that start on pull requests, issues or other events | [Wakes](docs/wakes.md) |
 | State, trust, and public interfaces | [Contracts](docs/CONTRACTS.md) |
 | Reviewing the TUI: flicker, first use, screen captures | [TUI review](docs/TUI-REVIEW.md) |
 | Releases and upcoming work | [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) |
 
 ## Development
 
-The CLI and lifecycle orchestration use POSIX shell; optional native helpers use C.
+Hydra is written in C. `hydra-fleet` is the program behind every command, and a short POSIX
+shell script starts it; `hydra-tui` (the control centre) and `hydra-core` (token usage and
+statistics) are optional.
 Source qualification needs GNU Make, ShellCheck, dash, Git, tmux, and a C compiler.
 The fleet build additionally needs pkg-config and JSON-C development files.
 
@@ -285,7 +285,8 @@ binding table for every key (`keys.c`, `bindings.c`) and a module per screen
 (`work*.c`, `inbox*.c`, `hosts*.c`, `statistics*.c`). Work's panes hold attached
 tmux clients, the plan with its approval, and the selected run's graph and
 evidence. Dialogs, help, the palette, toasts, statistics and graph rendering use
-the reusable `src/kettle/` components; see its [standalone library guide](src/kettle/STANDALONE.md).
+the reusable `src/kettle/` components; see its [guide](src/kettle/README.md). The library also has
+its own repository, [Kettle](https://github.com/Someblueman/kettle).
 
 Testing requires a C99 compiler, JSON-C development files and pkg-config in
 addition to Git, tmux, dash and ShellCheck. Python is not required; Make builds

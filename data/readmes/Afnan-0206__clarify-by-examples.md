@@ -7,7 +7,7 @@
 
 **Turn an unclear ticket into a regression test.** This skill guides your coding assistant to check the project for an answer, ask a focused question when a decision is missing, and test the agreed behavior when you request implementation.
 
-[Try it](#try-it) · [Install](#install) · [Run a test](#run-a-test) · [Find a first issue](https://github.com/Afnan-0206/clarify-by-examples/contribute) · [Report a problem](https://github.com/Afnan-0206/clarify-by-examples/issues/new/choose)
+[GitHub repository](https://github.com/Afnan-0206/clarify-by-examples) · [Try the live playground](https://afnan-0206.github.io/clarify-by-examples/) · [5-minute walkthrough](docs/quickstart.md) · [Install](#install) · [Run a test](#run-a-test) · [Find an unassigned first issue](https://github.com/Afnan-0206/clarify-by-examples/issues?q=is%3Aissue%20is%3Aopen%20no%3Aassignee%20label%3A%22good%20first%20issue%22) · [Report a problem](https://github.com/Afnan-0206/clarify-by-examples/issues/new/choose)
 
 ## Try it
 
@@ -21,7 +21,7 @@ A customer reports missing orders in a CSV. Both implementations produce a valid
 
 Checking the row count alone would miss a duplicate that replaced a valid order.
 
-**[Download the offline playground](https://github.com/Afnan-0206/clarify-by-examples/raw/refs/heads/main/docs/index.html)** and open the saved HTML file in a browser. Choose a rule to see which implementation passes. Try exports, duplicate contacts, discounts or UTC end dates. Choose **Not sure yet?** to get an evidence-seeking prompt, or pick a rule and download its test cases. The [playground source](docs/index.html) runs locally without a model or account. Expand **Try your own ticket** to prepare a question or write a test brief in plain language. JSON is optional.
+**[Open the playground](https://afnan-0206.github.io/clarify-by-examples/)** to try it without installing anything. For offline use, [download the playground](https://github.com/Afnan-0206/clarify-by-examples/raw/refs/heads/main/docs/index.html) and open the saved HTML file in a browser. Choose a rule to see which implementation passes. Try exports, duplicate contacts, discounts or UTC end dates. Choose **Not sure yet?** to ask your assistant to check the project first, or pick a rule and download its test cases. The [playground source](docs/index.html) runs locally without a model or account. Expand **Try your own ticket** to prepare a question or write a test brief in plain language. JSON is optional.
 
 <details>
 <summary>Try the method in any chat without downloading anything</summary>
@@ -73,13 +73,41 @@ cd clarify-by-examples
 npm run regression
 ```
 
-Expect seven passing cases across [exports](skills/clarify-by-example/examples/export.json) and [contacts](skills/clarify-by-example/examples/contacts.json). Run `npm run demo` to see a different example where reversing a contact import exposes a bug. The first failure in that demo is intentional.
+Expect eight passing cases across [exports](skills/clarify-by-example/examples/export.json) and [contacts](skills/clarify-by-example/examples/contacts.json). Run `npm run demo` to see a different example where reversing a contact import exposes a bug. The first failure in that demo is intentional.
 
 To keep a rule across edits, ask the assistant to save the confirmed examples in `docs/clarify/` and connect them to the real feature. Saving decisions is optional. Your project needs its own tests to enforce them.
 
 [Connect a project test](docs/connect.md) · [Check pull requests](docs/pull-requests.md) · [How decisions are stored](skills/clarify-by-example/references/decisions.md)
 
 Validate a folder of saved decision files with `npm run decisions -- docs/clarify` after creating it. This checks file structure and duplicate IDs. Connect your own test adapter to verify behavior.
+
+If the folder path contains spaces, quote the entire argument. These examples use the same relative folder (`docs/saved decisions`) from the repository root in each shell:
+
+```powershell
+# PowerShell
+npm run decisions -- "docs/saved decisions"
+```
+
+```bat
+rem Command Prompt (cmd)
+npm run decisions -- "docs/saved decisions"
+```
+
+```sh
+# POSIX shell
+npm run decisions -- "docs/saved decisions"
+```
+
+## Experimental: intent contracts and PR review
+
+Preserve confirmed requirements as versioned, searchable history and compare proposed behavior with the original examples. The optional core validates contracts offline, replays registered adapters and reports missing evidence or rewritten history.
+
+```sh
+npm run intent:test
+npm run intent:review -- --directories examples/contracts examples/contracts
+```
+
+See the [intent contract guide](docs/intent-contracts.md) for the Git base replay command, scope lookup, exit codes and limits. Existing skill and decision files keep working unchanged. The general CLI, reusable GitHub Action, MCP server, dashboard and independent evaluation are roadmap items, not released features.
 
 ## Pick a mode
 
@@ -103,6 +131,6 @@ The v2 pilot passed 100 of 100 synthetic tickets, compared with 99 for a short p
 
 ## Contribute
 
-[Browse beginner tasks](https://github.com/Afnan-0206/clarify-by-examples/contribute) or [see all open contribution requests](https://github.com/Afnan-0206/clarify-by-examples/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22help%20wanted%22). Each task explains where to start and how to check your work. Follow the [contributor guide](CONTRIBUTING.md) before opening a pull request.
+[Browse unassigned beginner tasks](https://github.com/Afnan-0206/clarify-by-examples/issues?q=is%3Aissue%20is%3Aopen%20no%3Aassignee%20label%3A%22good%20first%20issue%22) or [see all open contribution requests](https://github.com/Afnan-0206/clarify-by-examples/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22help%20wanted%22). Each task explains where to start and how to check your work. Follow the [contributor guide](CONTRIBUTING.md) before opening a pull request.
 
 Found an unexpected result? [Share a small, synthetic example](https://github.com/Afnan-0206/clarify-by-examples/issues/new/choose) with the input, the outcome you expected and what happened instead.

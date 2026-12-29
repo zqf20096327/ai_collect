@@ -543,6 +543,17 @@ MIT License，见 [LICENSE](LICENSE)。
 
 ## 更新记录
 
+### 2026-12-29 — 跟进官方 0.4.0-rc.1（auth/fs 拆包 + std:timer 兼容 + inspector worker + 安全重启）
+
+- **官方检测**：npm `dist-tags.latest` 为 **0.4.0-rc.1**。隔离探针目录完整直装 + 全量 profile 启动验证通过；正式 `~/dsh-test` 由延迟更新器在本轮会话静默后自动切换到 **0.4.0-rc.1**（不打断正在执行的回合）。
+- **0.4 拆包补丁适配**：`BrowserAuth` 从 `dsh-client-connection` 迁到 `dsh-host-authentication-token`，回环免 token cookie 补丁按新包命中；文件发布 `createIfAbsent`/`link` 从 `dsh-fs-local` 抽到 `dsh-util-file-operations`，EPERM→rename 兜底同步打到新包（旧包保留）。
+- **0.4 运行时兼容**：`dsh-experimental-inspector` worker 显式 `execArgv: []` 导致鸿蒙上缺 `--expose-internals`，补丁改为继承该开关；`cordis-plugin-timer` 把服务名 `timer` 改为 `std:timer`，补丁追加 `timer` 别名，旧社区插件（如 `dsh-prompt-enhancer`）继续可用。
+- **自适应锚点**：`dsh-session` 原生支持 descriptor v2 时跳过旧门控；`dsh-typert-loader` / `dsh-typert-registry` 的 `create()` 锚点按 0.4 形状自适应（含 `client.browser.js` / `client.node.js`）；入口 `import.meta.main` 补丁同时覆盖 `bin.js` 与 `lib/bin-*.js`。
+- **启动补丁精简**：`harmony.patch.yml` 移除 `directory-picker` 覆盖（OpenHarmony 自动解析 browse 变体，覆盖会触发 name mismatch），移除重复的 `schedule` insert（官方 web-app bundle 已内置）。
+- **安全重启与守护**：`dsh-web.sh` 增加存活进程保护（默认拒绝杀正在跑回合的进程，需 `--force` 才重启）、`mkdir` 原子启动锁、等待旧进程退出与 pidfile 落盘修正；`node-runtime.sh` 所有 node 探测加 `timeout` 硬超时；新增 `scripts/dsh-watchdog.sh` 与 `scripts/dsh-restart-safe.sh`（回合结束后延迟重启）。
+- **插件兼容范围**：仓库内 `dsh-copilot` / `dsh-deveco-bridge` / `dsh-tool-list` / `dsh-huawei-devdocs` / `dsh-huawei-local-llm` / `dsh-prompt-antivirus` 的 peerDependencies 扩到 `0.4.0-rc.1`；第三方插件继续走 `compatibility.json` 精确豁免继承。
+- **验证**：探针 0.4.0-rc.1 安装与补丁全部命中且二次运行幂等；profile 在 3999 启动后被认证 cookie 放行返回 200（标题 `DeepSeek Harness`），Inspector 9230 正常监听，`deveco-bridge` 8 工具 / `codex-bridge` 1 工具注册成功，`higet`、破甲、`deepseek-family`、`huawei-local-llm`、`huawei-devdocs`、`copilot` 均加载，`dsh-prompt-enhancer` RPC 正常；仅 4 个依赖 subprocess 的插件按预期 pending（`cli-account` / `ui-deliverables` / `workspace-changes` / `speech-to-text-sensevoice`）。
+
 ### 2026-11-19 — GitHub Copilot 接入鸿蒙 ProMax
 
 - 新增 `plugins/dsh-copilot/`：纯 JS Copilot provider + `copilot_ask` / `copilot_status` 工具，复用 `copilot-hm` OAuth 凭据，不把 token 写入仓库。

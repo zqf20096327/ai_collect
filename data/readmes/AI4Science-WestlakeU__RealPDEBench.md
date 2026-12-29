@@ -28,7 +28,9 @@
 
 ## ‼️ News
 
-[2026.11] Added notes on [dataset versions](#dataset-versions). Use v2.0.0 to reproduce Table 1 of the paper and v2.0.1 for new experiments.
+[2026.12] Released dataset v2.0.2, which fixes an overlap between the training and test/validation splits in the FSI real-data indexes. If you use FSI, please update your local copy as described in [dataset versions](#dataset-versions).
+
+[2026.11] Added notes on [dataset versions](#dataset-versions). Use v2.0.0 to reproduce Table 1 of the paper.
 
 [2026.11] Added an optional [cylinder missing-observation evaluation](realpdebench/utils/eval_missing_observations.py) with matched masks, filling controls and regional metrics.
 
@@ -98,14 +100,15 @@ Raw HDF5 trajectories are hosted on the Westlake data distribution server: <http
 
 ### Dataset versions
 
-The results in Table 1 were obtained using dataset v2.0.0. In v2.0.1, we corrected inconsistent unit conversions in a few trajectories in Cylinder, Controlled Cylinder, and Foil that had placed their values far outside the distribution of the remaining data. These corrections can substantially reduce errors, especially RMSE, so v2.0.1 results are not directly comparable to Table 1. Please use v2.0.0 to reproduce Table 1, and we recommend v2.0.1 for new experiments.
+The results in Table 1 were obtained using dataset v2.0.0. In v2.0.1, we corrected inconsistent unit conversions in a few trajectories in Cylinder, Controlled Cylinder, and Foil that had placed their values far outside the distribution of the remaining data. These corrections can substantially reduce errors, especially RMSE, so v2.0.1 results are not directly comparable to Table 1. Please use v2.0.0 to reproduce Table 1. v2.0.2 fixes an overlap between the training and test/validation splits in the FSI real-data indexes (see [FSI index fix](https://huggingface.co/datasets/AI4Science-WestlakeU/RealPDEBench#fsi-index-fix)). The Arrow shards are unchanged, but the FSI training split no longer contains the 942 leaked rows, so FSI results are not directly comparable to v2.0.1; the other four scenarios are unchanged. We recommend v2.0.2 for new experiments.
 
 | Version | Released | Use it for |
 |---|---|---|
-| v2.0.1 (latest) | 2026-09-18 | New experiments |
+| v2.0.2 (latest) | 2026-12-28 | New experiments |
+| v2.0.1 | 2026-09-18 | Comparing with earlier v2.0.1 results |
 | v2.0.0 | 2026-01-24 | Reproducing Table 1 of the [paper](https://arxiv.org/abs/2601.01829) |
 
-Only the real-world data of Cylinder, Controlled Cylinder, and Foil differ between the two versions. FSI and Combustion are the same in both.
+Between v2.0.0 and v2.0.1, only the real-world data of Cylinder, Controlled Cylinder, and Foil differ.
 
 On Hugging Face, each version is a tag of the same name. Without `--revision`, the downloader fetches the latest version. To use v2.0.0, download it into a new directory with `--revision v2.0.0`, then set `dataset_root` in your config file (such as `configs/cylinder/fno.yaml`) to that directory. The downloader also saves `version.json` in that directory, and its `data_version` field records the version.
 
@@ -116,9 +119,15 @@ realpdebench download --dataset-root /path/to/data_v2.0.0 --scenario cylinder --
 python -m realpdebench.train --config configs/cylinder/fno.yaml --use_hf_dataset --hf_auto_download --hf_revision v2.0.0
 ```
 
-Keep v2.0.0 in its own directory. `--hf_auto_download` only fetches missing files, so v2.0.1 files already in a directory stay as they are.
+Keep v2.0.0 in its own directory. `--hf_auto_download` only fetches missing files, so files from another version already in a directory stay as they are.
 
-The HDF5 archives on the Westlake server were updated to v2.0.1 on 2026-10-01. Archives downloaded before that date contain v2.0.0. For v2.0.0 now, use the Hugging Face dataset as above.
+To update FSI from v2.0.1 to v2.0.2, run the download command again on the same directory. It replaces the split files and keeps the Arrow shards, which have not changed.
+
+```bash
+realpdebench download --dataset-root /path/to/data --scenario fsi --what all --dataset-type real
+```
+
+The HDF5 archives on the Westlake server were updated to v2.0.1 on 2026-10-01 and have not been updated to v2.0.2. Archives downloaded before that date contain v2.0.0. For v2.0.0 now, use the Hugging Face dataset as above.
 
 ------
 
@@ -226,7 +235,7 @@ Arrow format packs multiple rows into one shard up to a size limit (~500 MB), bu
 <details>
 <summary><b>What do <code>remain_params</code>, <code>in_dist_test_params</code>, and <code>out_dist_test_params</code> mean?</b></summary>
 
-These JSON files partition trajectories by physical parameter regime. The three groups sum to the total trajectory count for each scenario:
+These JSON files partition trajectories by physical parameter regime. The three groups sum to the total trajectory count for each scenario, except for the FSI real-world data, where 6 of the 51 trajectories are not used in any split:
 
 - **`in_dist_test_params`**: trajectories with in-distribution parameters, **entirely** reserved for testing.
 - **`out_dist_test_params`**: trajectories with out-of-distribution (edge/extreme) parameters, **entirely** reserved for testing.
@@ -240,7 +249,7 @@ At evaluation time, `test_mode` can be set to `"seen"` (remain), `"in_dist"`, `"
 | cylinder | numerical | 92 | 0 | 0 | 92 |
 | controlled\_cylinder | real | 76 | 10 | 10 | 96 |
 | controlled\_cylinder | numerical | 96 | 0 | 0 | 96 |
-| fsi | real | 39 | 0 | 12 | 51 |
+| fsi | real | 33 | 0 | 12 | 45 |
 | fsi | numerical | 51 | 0 | 0 | 51 |
 | foil | real | 78 | 10 | 10 | 98 |
 | foil | numerical | 99 | 0 | 0 | 99 |

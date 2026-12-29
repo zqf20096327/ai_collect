@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.vi.md) · English
 
-> **Status: pre-alpha.** Available now: the CLI (`init`, `adopt`, `detect`, `remove`, `scaffold`, `update`, `add`, `backlog sync`, `worktree`, `statusline`, `doctor`) and the `cc` plugin (`/cc:kickoff`, `/cc:onboard`,
+> **Status: 1.0.** Not yet run for real: a `prod` deploy to a dedicated VPS with certificates from Caddy, AWS, EAS builds, the Expo app as a build (tried in Expo Go on Android and iPhone), and Windows; CI covers the VPS and AWS scripts with simulated servers. Available now: the CLI (`init`, `adopt`, `detect`, `remove`, `scaffold`, `update`, `add`, `backlog sync`, `worktree`, `statusline`, `doctor`) and the `cc` plugin (`/cc:kickoff`, `/cc:onboard`,
 > `/cc:discovery`, `/cc:architecture`, `/cc:scaffold`, `/cc:backlog`, `/cc:next`, `/cc:dev-*`) plus the safety hooks. Everything marked _(planned)_ describes the
 > target design and does not exist yet (see [`docs/plan-claude-stack-ai.md`](docs/plan-claude-stack-ai.md)).
 
@@ -69,7 +69,7 @@ It needs a git repository with a clean working tree, commits on its own branch a
 ```bash
 npx cc-ai-stack@latest update --dry-run      # newer CI, deploy scripts and other managed files
 npx cc-ai-stack@latest add                   # list the modules
-npx cc-ai-stack@latest add auth self-jwt     # or: add sentry | add mobile expo | add agent codex | add dependency-bot renovate | add deploy aws-ecs
+npx cc-ai-stack@latest add auth self-jwt     # or: add sentry | add mobile expo | add agent codex | add dependency-bot renovate | add deploy aws-ecs | add i18n vi
 ```
 
 Both need a clean git working tree, work on their own branch, merge your edits (conflict markers and exit code `2`
@@ -109,9 +109,19 @@ With `auth: self-jwt` (the default of every preset) `scaffold` builds sign-in, a
 
 The app has a few components of its own (`src/components/ui`, plain `StyleSheet`), light and dark colors in `src/theme.ts`, an error screen, a 404 screen and `api()` with a 15 second limit. With `frontend.forms` other than `none` (also when the web app is Vue or Nuxt) its forms use React Hook Form with zod and the same schema as the web app; this adds about 0.9 MB (uncompressed) to the Android bundle. The `ui` skill covers these screens. Not run on a device or an emulator.
 
+### Live updates
+
+Add `realtime` to `backend.api` next to `rest` in `.claude-stack/project.yaml` before `scaffold`: the list of items then updates by itself in every open tab, and in the Expo app while it is on screen. `GET /api/events` (server-sent events) only says which list changed; the app reads it again through the REST API. A database trigger announces each change with PostgreSQL `NOTIFY`, so several copies of the API need nothing else. Built for NestJS, FastAPI, Spring Boot and Gin with Next.js, React, Vue, Nuxt and Expo; there is no `add realtime`. For another list, put the same trigger on its table and follow its name. `LISTEN` does not work through PgBouncer in transaction mode. A stream stays open until its access token expires, up to 15 minutes, also after signing out in another tab; it carries only the name of the list. The Expo part was not run on a device or an emulator.
+
+### File uploads
+
+Set `data.storage: local-volume` before `scaffold`, with sign-in: upload, list, download and delete, private to each account. PNG, JPEG, WebP and PDF, checked by their first bytes; 10 MB per file and 500 MB per account by default (`FILES_MAX_BYTES`, `FILES_QUOTA_BYTES`). Built for NestJS, FastAPI, Spring Boot and Gin with Next.js, React, Vue and Nuxt; not in the Expo app, not for S3, and there is no `add storage`. On a VPS the files are on the `files-data` volume and the daily backup copies each new file, encrypted, to `BACKUP_REMOTE`; without it they are not backed up.
+
 ### App languages
 
-`init` asks which languages the app is in: Vietnamese, English, or both, and which one is the default (nothing chosen: English, as before). It is written as `i18n` in the manifest. With a language other than English, `scaffold` adds the translation library of each stack (`next-intl`, `use-intl`, `vue-i18n`, `@nuxtjs/i18n`; `use-intl` with `expo-localization` on Expo) and keeps every text in `src/i18n` of each app. With two languages the web app gets a switcher; Next.js and Nuxt serve the other language under `/en` or `/vi`. The mobile app follows the language of the device and has no switcher of its own. Plurals, dates and numbers of the Expo app were not run on a device or an emulator. It is not added to projects that already exist.
+`init` asks which languages the app is in: Vietnamese, English, or both, and which one is the default (nothing chosen: English, as before). It is written as `i18n` in the manifest. With a language other than English, `scaffold` adds the translation library of each stack (`next-intl`, `use-intl`, `vue-i18n`, `@nuxtjs/i18n`; `use-intl` with `expo-localization` on Expo) and keeps every text in `src/i18n` of each app. With two languages the web app gets a switcher; Next.js and Nuxt serve the other language under `/en` or `/vi`. The mobile app follows the language of the device; with two languages a button in its header also chooses one and keeps it (not yet tried on a phone). Plurals, dates and numbers of the Expo app were not run on a device or an emulator. `update` does not add languages to a project that already exists; `add i18n` does.
+
+`add i18n vi` adds Vietnamese next to English to a scaffolded project (with its Expo app, if any). On Next.js your routes move under `app/[locale]/`; it refuses a project with route groups, parallel routes or its own proxy. English stays the default, so your addresses do not change. The keys you added to `en.json` are copied to `vi.json` in English and listed for you to translate; texts written directly in your screens stay as they are.
 
 ### Plugin only (skills without the CLI)
 
@@ -139,7 +149,7 @@ The app has a few components of its own (`src/components/ui`, plain `StyleSheet`
 | `scaffold [--dry-run]` | Generate the base code for a recommended stack with pinned generators and tested overlays |
 | `backlog sync [--apply] [--repo owner/name]` | Create labels, milestones and issues on GitHub from the approved `docs/backlog.md`. Dry run by default; writes the issue numbers back, so a second run creates nothing |
 | `doctor` | Check required tools and logins |
-| `add [module] [id]` | Add sign-in, Sentry, an Expo app, another agent, a dependency bot, the AWS target or port slots to an existing project; without a module, list them. Flags: `--dir`, `--dry-run`, `--yes`, `--no-branch` |
+| `add [module] [id]` | Add sign-in, Sentry, an Expo app, another agent, a dependency bot, the AWS target, port slots or Vietnamese to an existing project; without a module, list them. Flags: `--dir`, `--dry-run`, `--yes`, `--no-branch` |
 | `update [dir]` | Bring the files this tool manages up to this version, keeping your edits. Flags: `--dry-run`, `--yes`, `--no-branch` |
 | `worktree <new\|adopt\|list\|remove> [name]` | Run several sessions at once, each in a git worktree with its own ports and databases (see [Parallel sessions](#parallel-sessions)). Flags: `--from`, `--branch`, `--force`, `--yes` |
 | `statusline <install\|uninstall\|status>` | Show the current step and suggested model in the Claude Code status bar (see [Status line](#status-line)). Flags: `--project`, `--force`, `--dry-run`, `--yes` |
@@ -226,7 +236,48 @@ docs/                          # prd.md, adr/, architecture.md, plan-*.md, test-
 
 ### Other coding agents
 
-With Codex, Cursor, Copilot, Gemini CLI or Windsurf among the agents, the same core workflow (approval gates, tests first, case matrix, a failing test before a bug fix, confirmed deploy gates) is written once in `docs/ai-rules/` and each agent gets a small file that makes it read those rules. Only Claude Code has the `cc` skills and the safety hooks; the other agents follow the rules in plain language ("plan X" writes `docs/plan-x.md` and the matrix, then waits for approval). `add agent <id>` adds the files to an existing project, `update` keeps them current (your edits are merged), and in an adopted project your own rule files are never changed (`GEMINI.md` and `.github/copilot-instructions.md` only get a marked block). These formats change often; they were checked against each vendor's documentation on 2026-12-14.
+With Codex, Cursor, Copilot, Gemini CLI or Windsurf among the agents, the same core workflow (approval gates, tests first, case matrix, a failing test before a bug fix, confirmed deploy gates) is written once in `docs/ai-rules/` and each agent gets a small file that makes it read those rules. Only Claude Code has the `cc` skills and the full safety hooks; the other agents follow the rules in plain language ("plan X" writes `docs/plan-x.md` and the matrix, then waits for approval). `add agent <id>` adds the files to an existing project, `update` keeps them current (your edits are merged), and in an adopted project your own rule files are never changed (`GEMINI.md` and `.github/copilot-instructions.md` only get a marked block). These formats change often; they were checked against each vendor's documentation on 2026-12-14.
+
+Codex and Cursor also get a command guard in `scripts/agent-guard/`, registered in `.codex/hooks.json` or `.cursor/hooks.json`. It uses the logic of the Claude Code guard, but **denies** where Claude Code would ask: Codex does not support asking from a hook, and asking is reported broken in Cursor. Run such a command yourself in a terminal when you really mean it. `.env` commands are not checked. Things to know:
+
+- Codex runs a project hook only after you approve it with `/hooks`, and again after the hook changes.
+- The hook needs Node. Without it, or without `scripts/agent-guard/`, commands run unchecked: it is a reminder, not a security boundary.
+- Turn it off with `CC_AI_STACK_GUARD=off` in the environment of the app (writing it before the command has no effect).
+- If you already had a `hooks.json`, add the entry shown below to it yourself.
+- The formats were read on 2026-12-28 (Codex from its documentation, Cursor from third-party descriptions) and were **not tried with the real agents**.
+
+`.codex/hooks.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'd=$PWD; while [ -n \"$d\" ]; do f=\"$d/scripts/agent-guard/run.sh\"; [ -f \"$f\" ] && exec sh \"$f\" codex.mjs; d=${d%/*}; done'",
+            "timeout": 10,
+            "statusMessage": "Checking the command"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+`.cursor/hooks.json`:
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [{ "command": "sh -c 'd=$PWD; while [ -n \"$d\" ]; do f=\"$d/scripts/agent-guard/run.sh\"; [ -f \"$f\" ] && exec sh \"$f\" cursor.mjs; d=${d%/*}; done'" }]
+  }
+}
+```
 
 ## Hooks
 
@@ -328,7 +379,8 @@ Testing strategy (unit → integration → nightly scaffold E2E → skill evals)
 - [x] Phase 5c — Go with Gin, GORM and goose as a tested stack (from 0.13.0)
 - [x] Phase 4a/4b — releases from GitHub Actions, `add`/`update`
 - [x] Phase 6 — status line, `incident` / `postmortem`, other coding agents, sign-in, parallel sessions, web and mobile UI, backend conventions, two languages (0.14.0 and 0.15.0)
-- [ ] Still open: usage metrics, npm release `v1.0`
+- [x] File uploads, live updates, `add i18n` and a command guard for Codex and Cursor (1.1.0)
+- [ ] Still open: usage metrics, and the real runs listed under Status
 
 ## License
 

@@ -344,7 +344,8 @@ With nothing left to merge, there is no final answer: the second interim is the 
 | "Don't change the quantity", "Keep the quantity as it is and set the unit price to 20,000" | what you rule out stays; only the rest changes |
 | "Set the discount to 30,000 won", "make it 30" | a number that fits no input, or could mean several, is asked about; a known unit such as 240 months on a loan in years is converted |
 | "New quote: 10 units at 15,000 won", then "Change the first quote's quantity to 30" | both quotes stay on `main`; only the first is worked out again |
-| "Add up the two quote totals. How much is it?" | the sum, with the total of each |
+| "Add up all quote totals", "Add the first quote total, the second quote total, and expenses total" | up to 20 saved results, each with its work name, original value and unit |
+| "Add travel time minutes in all and meeting cost hours" | compatible units are converted to the first result's unit for the calculation. Mixed currencies and unknown units require clarification before a sum, difference or link can use them |
 | "profit = grand total - 200000" | your own formula becomes a claim, recomputed when the quote changes |
 | "bonus = if(sales > 1000, sales * 10%, 0), sales 1500" | `max` `min` `round` `ceil` `floor` `abs` `sqrt` `if` `^`, parsed (never run as code), with limits on size and depth |
 | "Show the formula for the grand total" | net amount + tax amount = 300,000 + 30,000 = 330,000 |
@@ -496,6 +497,8 @@ goa tools --check-specs ~/my-specs                            # does each spec r
 
 Give a spec `examples` and it grades itself: `{"text": "행사 60명, 예산 200만원", "lang": "ko", "expect": {"event.guests": 60, "event.budget": 2000000}}` must read exactly those inputs and nothing else (add `"mentions": true` to require the spec notices the text). `goa tools --check-specs` prints the spec, the example, and got vs. expected for every mismatch. Numbers like `2,000,000`, `200만`, `2m` or `15k` bind one-to-one to the nearest keyword in the same clause; unit words (`원`, `won`, `명`, `%`) bind only to the number right before them. The test suite also grades every spec automatically: changing any one input recomputes exactly its transitive `depends_on` closure.
 
+Use `"measure": "cm"` to declare the base unit of a measured input. GOA reads compatible units and compound amounts, so `height 1 m 75 cm` is stored as 175 cm and `2 hours 30 minutes` as 2.5 hours for a meeting. A mismatched unit leaves the input waiting for clarification. Say “reduce the height by 50 mm” to subtract 5 cm, or “what is the height in meters?” to read the saved value in another unit. An annual rate declared with `"measure": "%/year"` reads 0.5% per month as 6% per year and shows the conversion.
+
 Fifty-seven built-in domains live in [`goa/specs`](goa/specs): event preparation, release checklist, hiring plan, marketing campaign, sprint plan, expense report, office move, product launch, customer onboarding, quote/invoice, loan repayment, meal plan, subscription break-even, inventory reorder, training course, household move, ad budget split, payroll, content schedule, bus charter, savings goal, room painting, profit and loss, depreciation, ROI, pricing, BMI, fuel cost, NPV, savings deposits, customer lifetime value, deposit-to-rent conversion, meeting cost, freelance withholding, card installments, conversion rate, travel time, staffing, severance pay, electricity bill, stock profit, brokerage fee, capital gain, tiles, basal metabolic rate, refund, overtime pay, weekly holiday pay, server cost, ad results, A/B test, average order value, rental yield, import duty, concrete, reading plan and uptime. Those that simplify a legal formula, such as severance pay, say so in the answer. Say "move the venue to Rooftop" mid-way and only the venue capacity, fee and seating are recomputed; catering and welcome kits keep their value, origin and time. A spec with a dependency cycle, an unknown id or an unknown operation is refused when it loads, with an English error.
 
 A claim's `value` can compute with `sum`, `sub`, `mul`, `div`, `min`, `max`, `ceil`, `round` and `pow` (`{"ceil": {"div": [61, 45]}}` is 2). Give a number input `min` and `max`, and `"currency": "KRW"` for money: a value outside them, `1/2` or `$250` is never replaced by the default. The answer says why it was not used, and the request stays open until you give another one. A division by zero or a non-finite result is never confirmed.
@@ -516,6 +519,24 @@ input or an in-progress Finding. The `stale` list identifies those confirmed res
 alone does not fail the audit.
 
 Pass `--redundant` with `--audit` (`goa state --repo PATH --audit --redundant`) to include redundant transitive `depends_on` edges while keeping the default `--audit` schema unchanged when omitted. Use `goa state --repo PATH --merge-preview req/1 [--json]` to preview a branch's 3-way merge into `main` (added and changed claims, stacked constraints, conflicts, cross-branch stale results, and merge readiness) without moving Git refs or calling paid APIs, `goa state --repo PATH --impact CLAIM_ID [--ref REF] [--json]` to trace upstream causes, provenance, history, and downstream dependents (exiting with status 1 when the claim is missing), `goa state --repo PATH --simulate [Type:]CLAIM_ID=VALUE [--simulate ...] [--mode correct|supplement] [--merge-into REF] [--ref REF] [--json]` to run a read-only counterfactual change simulation in memory (with optional 3-way merge preview), `goa state --repo PATH --trace [CLAIM_ID] [--ref REF] [--history N] [--json]` to inspect the requirement-to-verification traceability graph or a claim's first-parent Git commit lineage, and `goa state --repo PATH --safety [--min-confidence FLOAT] [--required CLAIM_ID] [--ref REF] [--json]` to check semantic conflicts, counterfactual assumption blast radius, and unresolved issues in one pass (exiting with status 1 when issues exist and 0 when clean). Over `goa serve`, `{"type": "preview_merge", "branch": "req/1"}`, `{"type": "impact", "claim_id": "plan.hotel", "ref": "main"}`, `{"type": "simulate", "changes": [...], "ref": "main", "mode": "correct", "merge_into": "main"}`, `{"type": "trace", "ref": "main", "claim_id": "plan.hotel", "history": 50}`, `{"type": "safety_audit", "ref": "main", "min_confidence": 0.7, "required_ids": []}`, and `{"type": "recheck"}` emit `merge_preview`, `impact`, `simulate`, `trace`, `safety_audit`, and `rechecked` events.
+
+Compare independent alternatives with one read-only call. Pass a JSON array to the CLI.
+
+```sh
+goa state --repo PATH --merge-into main --simulate-batch '[
+  {"name":"budget-20","changes":[{"id":"budget","value":20}]},
+  {"name":"budget-30","changes":[{"id":"budget","value":30}]}
+]'
+```
+
+The serve `simulate` request and the MCP `goa_simulate` tool take the same array in
+`alternatives`, with optional `ref`, `mode`, and `merge_into`. Each alternative has
+a unique `name` and an ordered `changes` array. A batch accepts up to 100 alternatives
+and up to 100 changes per alternative. It returns `ref`, `sha`, `short`, and
+`results` in input order. Each row includes `name` and either the single-simulation
+`result` or an `error`. When a virtual merge introduces or retains a missing
+dependency or cycle, `merge_preview.ready_to_merge` is false and
+`merge_preview.dependencies` contains the evidence.
 
 With `--safety`, repeat `--ref` to inspect several snapshots or pass `--history N` to inspect up to N first-parent commits per ref, newest first. Batch JSON contains ordered rows with the requested ref, resolved SHA, and audit result or error. In serve and MCP, use `refs` in place of `ref`, or pass `history` with either form. Both return `{"rows": [...], "ok": ...}` in batch mode. Confidence and required IDs apply to every snapshot. State and safety audits report malformed JSON, including duplicate object keys and non-finite numbers, as errors for the affected snapshots.
 
@@ -565,6 +586,7 @@ R2 › Oh, keep the budget under 500,000 won
 - **It reads like a chat.** Interim answers are amber `◐`, final answers green `●`, and each names the commit it was written from.
 - **Connect once.** The first run lists your sign-ins and API keys; pick one with ↑↓ and enter and it is remembered. `/connect` switches later, `/log` shows the git graph.
 - **Picks up where you left off.** A restart replays the last 50 turns from git and fills ↑↓ with your past messages; `/history [N]` loads older ones. A question GOA asked that you have not answered yet stays pinned above the prompt, which says your next message answers it.
+- **Find an earlier request.** Open `/timeline` to browse requests newest first or type `/search budget under` to find that phrase in requests and answers. Use ←/→ for more pages, ↑/↓ and Enter to open a result, or go straight to `/timeline R2`. The detail view shows the original request, recorded interim and final answers, and their Git sources when available. Press Esc to return to the conversation.
 - **Clear and start fresh.** `/clear` resets the current conversation to a clean repository (next request starts at `R1`) while keeping your model and effort settings, and archives the previous conversation so `/resume` can still bring it back.
 
 - **Resume any conversation.** `/resume` lists your earlier conversations, newest first, with their first request; pick one and it opens with its turns replayed, ready for the next message. `/resume 2` opens the second at once, and `goa resume` does the same from the shell.
@@ -572,6 +594,22 @@ R2 › Oh, keep the budget under 500,000 won
 - **Switch models mid-chat.** In `goa chat`, `/model` lists the models of the engine you run and `/model opus` switches the next request; `/effort high` sets Claude Code's `--effort` or Codex's `model_reasoning_effort`. Both are kept for the next run, and answers wrap to your terminal by display width, so Korean, Chinese and Japanese stay tidy.
 
 Other front ends can drive the same engine: `goa serve` reads `{"type": "submit", "text": "..."}` lines on stdin and writes `ready`, `history`, `user`, `answer`, `step`, `tasks`, `state` and `error` events (`{"type": "history", "limit": N}` pages back; `{"type": "state", "ref": "main"}` inspects claims) as JSON lines, with logs on stderr. While a clarifying question waits for a reply, also after a restart, `ready` and `tasks` carry it as `pending` (`{"n": 2, "question": "..."}`, otherwise `null`). When `goa serve` stops, at end of input or on `{"type": "quit"}`, its last line is `{"type": "done", "pending": ...}`, so a front end knows whether its next message answers a question left waiting without remembering the last `tasks`. `goa ask --json` writes the same events and ends on `{"type": "done", "pending": ...}` too. If three steps fail in a row once the input has ended, `goa serve` gives up: its last line is an `error` event instead of `done` and the exit code is 1, as when `goa ask --json` fails. The requests it left open stay on their `req/<n>` branches, and the next start goes on with them. A message that fails, for example when `claude` is not installed, ends `goa serve` the same way at end of input, after the rest of the work is done, unless the same message was sent again and applied. `{"type": "quit"}` stops now and still ends on `done` with exit code 0. A request that fails after its "started" answer is closed as `cancelled/req/<n>` with one commit that names the error, an answer on `answers` says it could not start, and `main` is untouched, so sending it again starts over as `req/<n+1>`. A `req/<n>` left by a process that stopped before opening its request is closed the same way at the next start.
+
+To browse without replaying turns, send `{"type":"timeline","id":1}`,
+`{"type":"search","id":2,"query":"budget under"}`, or
+`{"type":"request_detail","id":3,"n":2}`. Each emits a
+`conversation_lookup` event with the same `id`. List and search results
+carry `rows` and `next_before`. Send that request number back as `before`
+to continue paging. Detail results carry the original `text` and `answers`.
+GOA indexes request numbers by commit for the current `answers` head. Browsing
+loads only the page’s originals. Search reads one body at a time and stops
+after finding the next page boundary.
+
+Run `python3 scripts/benchmark_conversation_lookup.py --base 526860c` to compare
+320 and 3,200 requests with 4 KiB each for the question and answer. Each
+operation starts with a newly opened agent. The benchmark reports first-call
+CPU time, median CPU time over three repeats, and peak Python allocations
+for first and repeated calls. Agent startup is outside the measurements.
 
 ## MCP
 

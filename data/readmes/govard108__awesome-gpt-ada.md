@@ -136,6 +136,9 @@ OpenAI introduced GPT-Ada on December 21, 2026, as the first model of **Voyager*
 - [How jillclimb was built](https://voyager-javascript.openai.chatgpt.site/) 🎖️ - Interactive log of the conversation between the developer and the agents that built the engine.
 - [A Frontier de Sitter model in M theory](https://arxiv.org/abs/2612.30255) - Preprint by De Luca, Silverstein and Torroba behind the accelerating-universe result; the paper itself credits "a frontier OpenAI model".
 - [Hamiltonian Formulation of Chiral Lattice Gauge Theories](https://cdn.openai.com/pdf/e30847dd-30ae-4b10-94c2-d0797c97be47/hamiltonian-formulation-of-chiral-lattice-gauge-theories.pdf) 🎖️ - Preprint by Nathaniel Craig on simulating the Standard Model, obtained with "extensive assistance of GPT-Ada".
+- [From Six Images to a Playable Game in 45 Hours](https://higgsfield.ai/guides/riptide) 🤝 - Higgsfield's build log of RIPTIDE, an Unreal Engine action game coded by GPT-Ada, with prompts, problems, credit costs and project files.
+- [How We Made a CGI Fight Scene in 4 Days](https://higgsfield.ai/guides/east-reach) 🤝 - Higgsfield on East Reach, a 30-second Houdini film directed through chat with GPT-Ada, with GPU costs and ten lessons, including a scrapped 4K render.
+- [How we made a CGI car chase with AI](https://higgsfield.ai/guides/tokyo-night) 🤝 - Higgsfield breaks down three shots of Tokyo Night, a 22-second film GPT-Ada animated in Houdini, with render times and a smaller exercise for other agents.
 
 ### Videos
 
@@ -160,6 +163,7 @@ _Every channel is a private preview. Each one reviews the use case before granti
 - [GitHub Copilot](https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/) 🤝 - Private preview for selected Copilot Business and Enterprise customers, in IDEs, the CLI, the cloud agent and github.com.
 - [Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/) 🤝 - Gated preview for AWS customers; OpenAI manages access, and current participants have already been notified.
 - [Google Cloud](https://x.com/googlecloud/status/2135032264203604356) 🤝 - Announcement on X: invited enterprise customers can run approved applications with GPT-Ada on Google Cloud.
+- [Requesting access to Voyager for your organization](https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization) 🎖️ - Help Center article: who can ask, how to register interest, and confirmation that ChatGPT Plus, Pro and Business plans do not include Voyager.
 
 <p align="center"><a href="#contents"><img src="media/divider.svg" alt="Back to contents"></a></p>
 
@@ -216,6 +220,7 @@ _Numbers OpenAI published on launch day, collected in one place. None has been r
 - [Cadence Stock Just Had Its Worst Day Since December 2008](https://247wallst.com/investing/2026/12/23/cadence-stock-just-had-its-worst-day-since-december-2008/) - 24/7 Wall St. on the December 22 selloff in chip design software, weighing GPT-Ada against the export bill and other suggested causes.
 - [Analyst Says OpenAI Hit Chip Stocks Harder Than Congress Did](https://247wallst.com/investing/2026/12/23/analyst-says-openai-hit-chip-stocks-harder-than-congress-did-heres-why-amd-could-benefit/) - 24/7 Wall St. relays Wedbush's view that the kernel results weighed on chip stocks more than the export bill did.
 - [OpenAI launches invite-only Voyager program to build custom AI with enterprises](https://www.computerworld.com/article/4264281/openai-launches-invite-only-voyager-program-to-build-custom-ai-with-enterprises-2.html) - Computerworld with Forrester, Omdia and Cybermedia Research analysts on how Voyager could compete with IT services firms.
+- [오픈AI 'GPT-에이다' 등장에…국내 반도체 설계 생태계 지각변동 예고](https://www.newsis.com/view/NISX20261223_0003920759) - Newsis, in Korean, on what the chip design results could mean for South Korea's chip startups and design houses, with a KAIST professor's view.
 
 <p align="center"><a href="#contents"><img src="media/divider.svg" alt="Back to contents"></a></p>
 
@@ -235,6 +240,7 @@ _Numbers OpenAI published on launch day, collected in one place. None has been r
 - [GPT-Ada Rehashes a Solved CPU Design Problem. Can It Reach the Chip Backend?](https://futurumgroup.com/insights/gpt-ada-rehashes-a-solved-cpu-design-problem-can-it-reach-the-chip-backend/) - Futurum compares the RISC-V result with open-source cores and commercial chip design tools, and lists what OpenAI left undisclosed.
 - [The Anti-Singularity](https://www.math.columbia.edu/~woit/wordpress/?p=16057) - Peter Woit, a longtime string theory critic, rejects the M-theory preprint's research program but not Craig's chiral fermion work.
 - [Rally: a 40-second forest stage in 4K](https://github.com/NVlabs/nanolize/tree/code2video-rally) - NVlabs rebuilds OpenAI's Voyager rally demo in Blender with GPT-6.3 Astra, compares frames, and notes that OpenAI credits the original to a candidate model.
+- [What you're missing without access to OpenAI's GPT-Ada](https://techcentral.co.za/gpt-ada-vs-gpt-6-3-astra-openai/289904/) - TechCentral sets GPT-Ada beside GPT-6.3 Astra in nine tests and adds findings from Epoch AI and the UK AI Security Institute.
 
 <p align="center"><a href="#contents"><img src="media/divider.svg" alt="Back to contents"></a></p>
 

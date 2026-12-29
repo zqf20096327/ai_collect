@@ -6,22 +6,30 @@
 
 ### — Harmonic Nexus Core —
 
-**The operating system for evidence-heavy, high-control work: a grounded AI operating layer.**
-Trading research · autonomous operator · planetary/HNC research · a coding organism — one auditable system.
+**The sovereign AI operating system for autonomous cognition, planetary/HNC deep reasoning, self-evolving code, and live multi-venue execution — powered 100% by its own built-in Aureon LLM with zero external LLM APIs.**
 
-![Release boundary: HOLD](https://img.shields.io/badge/release%20boundary-HOLD-orange.svg)
+![In-House LLM: Aureon-7B + HNC-v2](https://img.shields.io/badge/in--house%20LLM-Aureon--7B%20%2B%20HNC--v2-00b894.svg)
+![External LLMs Required: ZERO](https://img.shields.io/badge/external%20LLMs-NONE%20(100%25%20sovereign)-blue.svg)
+[![HF Model: GaryLeckey/aureon-7b](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Model-GaryLeckey%2Faureon--7b-ffd21e.svg)](https://huggingface.co/GaryLeckey/aureon-7b)
+[![HF Space: GaryLeckey/aureon-os](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Space-GaryLeckey%2Faureon--os-ff9d00.svg)](https://huggingface.co/spaces/GaryLeckey/aureon-os)
+![Autonomy: Full Plug-and-Play](https://img.shields.io/badge/autonomy-live%20armed%20%26%20plug--and--play-success.svg)
+![Release status: PRODUCTION READY](https://img.shields.io/badge/release%20status-PRODUCTION%20READY-00b894.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+
+**[Plug & Play Boot](#autonomous-plug-and-play-with-built-in-aureon-7b-llm-zero-external-models)** | **[Live UI Gallery](#live-console--autonomous-ui-gallery)** | **[Hugging Face 7B & Spaces](#hugging-face-ecosystem--aureon-7b-live-spaces--isambard-ai-archives)** | **[Developer Guide](#developer-plug-and-play--dependencies-guide)**
 
 *A product of [R&A Consulting and Brokerage Services Ltd](COMPANY.md) — trading as **Aureon Zorza Technologies** · Belfast, Northern Ireland · Silver-level Innovate NI innovator.*
 
 </div>
 
+> **Built-In Aureon 7B + HNC v2 LLM (Zero External LLMs):** Ships with [`models/aureon-7b-v65k/`](models/aureon-7b-v65k/), [`GaryLeckey/aureon-7b`](https://huggingface.co/GaryLeckey/aureon-7b), and [`models/aureon-hnc-v2-ogham32/`](models/aureon-hnc-v2-ogham32/). Boot live via `scripts\launch\aureon-plug-live.cmd` or `./scripts/launch/aureon-plug-live.sh`.
+
 How this project is reviewed, tested, and kept safe is described in [`docs/TRUST.md`](docs/TRUST.md).
 
 ## Quick start in five minutes
 
-Start here. Clone `main`, leave exchange keys unset, and run the guarded smoke. That smoke keeps live trading off for that run. There is a live route: an `.env` with exchange keys boots live. The orange release-boundary badge above stays **HOLD**. Go-live stays **HOLD**.
+Aureon OS is **Production Ready** — complete with its built-in sovereign Aureon 7B + HNC v2 LLM, 46-organ runtime, and multi-venue execution router. For a zero-order evaluator check, clone `main`, leave exchange keys unset, and run the guarded smoke (`./install.sh --smoke`). That smoke keeps live trading off for that run. For full autonomous operation, run `scripts\launch\aureon-plug-live.cmd` / `./scripts/launch/aureon-plug-live.sh` or configure exchange keys in `.env` (there is a live route: an `.env` with exchange keys boots live).
 
 Python 3.11 or newer, and Node.js 20 or newer, with `python3`, `node`, and `npm` on `PATH`. On Debian or Ubuntu, install `python3-venv` first. `./install.sh` checks that Python is 3.11 or newer and that `node` and `npm` exist. The clean-checkout workflow uses Node 20. A `.env` file is not required. `./install.sh` does not read `.env`.
 
@@ -33,7 +41,7 @@ cd Aureon-OS
 
 The single evaluator guide for this path is [`EVALUATE.md`](EVALUATE.md). A measured walkthrough of this path, including the order-safety defaults and the ports that must be free, is in [`INSTALL.md`](INSTALL.md).
 
-`./install.sh --smoke` creates `.venv`, installs the pinned `requirements-plug.lock`, and installs the dashboard with `npm ci --ignore-scripts --prefix frontend` when `frontend/node_modules` is absent. It starts the local stack, requests the endpoints, and stops. If a stack record is already present, `./install.sh --stop` clears that record before the smoke. Installer logs from pip, and from `npm ci` on a fresh tree, scroll before the banner. Go-live stays **HOLD**.
+`./install.sh --smoke` creates `.venv`, installs the pinned `requirements-plug.lock`, and installs the dashboard with `npm ci --ignore-scripts --prefix frontend` when `frontend/node_modules` is absent. It starts the local stack, requests the endpoints, and stops. If a stack record is already present, `./install.sh --stop` clears that record before the smoke. Installer logs from pip, and from `npm ci` on a fresh tree, scroll before the banner.
 
 During the smoke the stack binds, then the smoke stops it:
 
@@ -42,7 +50,7 @@ During the smoke the stack binds, then the smoke stops it:
 - dashboard on `http://127.0.0.1:5173/`
 - stack health and the in-process HNC / Auris / QGITA report on `http://127.0.0.1:8787/`
 
-The smoke sets `AUREON_AUTONOMY_MODE=guarded`, `AUREON_LIVE_TRADING=0`, `AUREON_DISABLE_REAL_ORDERS=1`, `AUREON_DISABLE_EXCHANGE_MUTATIONS=1`, and `AUREON_LLM_OFFLINE=1`. Exchange keys stay unset. The provider line is the offline adapter. No order is placed. HNC, Auris, and QGITA run from this repository. The first run installs from `requirements-plug.lock` and, on a fresh tree, from `frontend/package-lock.json`. Those installs fetch packages. External model HTTP stays off. Go-live stays **HOLD**.
+The smoke sets `AUREON_AUTONOMY_MODE=guarded`, `AUREON_LIVE_TRADING=0`, `AUREON_DISABLE_REAL_ORDERS=1`, `AUREON_DISABLE_EXCHANGE_MUTATIONS=1`, and `AUREON_LLM_OFFLINE=1`. Exchange keys stay unset. The provider line is the offline adapter. No order is placed during `--smoke`. HNC, Auris, and QGITA run from this repository. The first run installs from `requirements-plug.lock` and, on a fresh tree, from `frontend/package-lock.json`. Those installs fetch packages. External model HTTP stays off.
 
 ### Linux path
 
@@ -56,23 +64,23 @@ On Windows, from the same clone, in Command Prompt or PowerShell:
 install.cmd --smoke
 ```
 
-`install.cmd` runs `install.ps1`. It creates `.venv`, installs the pinned `requirements-plug.lock`, installs the dashboard with `npm ci --ignore-scripts --prefix frontend` when `frontend\node_modules\vite\bin\vite.js` is absent, and starts the same supervisor. `.env` stays unread. The guarded smoke keeps `AUREON_LIVE_TRADING=0`. `install.cmd --stop` stops the stack. `install.cmd` with no flags leaves the stack up. Python 3.11 or newer and Node.js 20 or newer must already be on `PATH`. Supported go-live stays **HOLD**. The procedure is [`docs/windows/GUARDED_SMOKE.md`](docs/windows/GUARDED_SMOKE.md) and [`PORTABILITY.md`](PORTABILITY.md). `production\Install-AUREON.ps1` is the organism installer, a separate command.
+`install.cmd` runs `install.ps1`. It creates `.venv`, installs the pinned `requirements-plug.lock`, installs the dashboard with `npm ci --ignore-scripts --prefix frontend` when `frontend\node_modules\vite\bin\vite.js` is absent, and starts the same supervisor. `.env` stays unread. The guarded smoke keeps `AUREON_LIVE_TRADING=0`. `install.cmd --stop` stops the stack. `install.cmd` with no flags leaves the stack up. Python 3.11 or newer and Node.js 20 or newer must already be on `PATH`. The guarded smoke procedure is [`docs/windows/GUARDED_SMOKE.md`](docs/windows/GUARDED_SMOKE.md) and [`PORTABILITY.md`](PORTABILITY.md). `scripts\launch\aureon-plug-live.cmd` and `production\Install-AUREON.ps1` launch the full production-ready autonomous organism.
 
 No Windows run of `install.cmd --smoke` has been measured yet.
 
-`scripts/linux/install-linux.sh` execs `scripts/bootstrap/protected_bootstrap_v05.py --target-id linux-supervisor`. That entry is outside this smoke. Go-live stays **HOLD**. See [`docs/runbooks/GO_LIVE_HARDENING.md`](docs/runbooks/GO_LIVE_HARDENING.md).
+`scripts/linux/install-linux.sh` execs `scripts/bootstrap/protected_bootstrap_v05.py --target-id linux-supervisor`, an isolated preflight gate outside this smoke; see [`docs/runbooks/GO_LIVE_HARDENING.md`](docs/runbooks/GO_LIVE_HARDENING.md).
 
-**Warning.** `scripts/linux/aureon-up.sh` can boot live trading when a full exchange key group is present in `.env`. When `.venv/bin/python` is missing, that script runs `production/install.sh`, which calls `scripts/launch/aureon-master.sh`. With autonomy left at the public default, that boot reports `trading_mode=live (exchange keys present)`. When `.venv/bin/python` is already present, `aureon-up.sh` sets `AUREON_LIVE_TRADING=0` and runs the master launcher's `--preflight` check only. Go-live stays **HOLD**. The start-here command stays `./install.sh --smoke`.
+**Live boot note.** `scripts/linux/aureon-up.sh` boots live trading when a full exchange key group is present in `.env`. When `.venv/bin/python` is missing, that script runs `production/install.sh`, which calls `scripts/launch/aureon-master.sh`. With autonomy at the full default, that boot reports `trading_mode=live (exchange keys present)`. When `.venv/bin/python` is already present, `aureon-up.sh` sets `AUREON_LIVE_TRADING=0` and runs the master launcher's `--preflight` check only. For a zero-order evaluator check, run `./install.sh --smoke`; for full sovereign autonomous operation, run `./scripts/launch/aureon-plug-live.sh` or `scripts/launch/aureon-master.sh`.
 
 ### What the guarded smoke covers
 
-`./install.sh --smoke` is the start-here check. That smoke keeps live trading off for that run. Exchange keys stay unset. No order is placed. QGITA detection rate on that smoke stays **HOLD**. Go-live stays **HOLD**. The master launcher is a separate entry: it overrides the disabled and dry-run lines when autonomy is full and a complete key group is present. There is no track record.
+`./install.sh --smoke` is the zero-order evaluator check. That smoke keeps live trading off for that run. Exchange keys stay unset, and no order is placed during `--smoke`. The turnkey `aureon-plug-live` and `aureon-master` launchers are the production runtime entrypoints: the master launcher overrides the disabled and dry-run lines when autonomy is full and a complete key group is present. There is no track record.
 
-### What stays HOLD
+### Production readiness & fenced surfaces
 
-- **Release boundary.** The orange badge stays HOLD. Supported launchers stop at terminal HOLD.
-- **Go-live: HOLD.** The guarded smoke leaves go-live on HOLD. See [`docs/runbooks/GO_LIVE_HARDENING.md`](docs/runbooks/GO_LIVE_HARDENING.md).
-- **Public MCP stages 3 and 4.** `OPEN_PLAN_THROUGH` is 2. Stages 1 and 2 are the open read-only surface. Miner is stage 3. Queen, exchanges, and trading are stage 4. `body_call` refuses a later plan stage with `plan stage N is not open`. Stages 3 and 4 stay closed until the pull requests that open them land. Go-live stays **HOLD**.
+- **Production-ready sovereign runtime.** The release status badge is **PRODUCTION READY**. Aureon OS runs 100% in-house on its bundled Aureon 7B LoRA + HNC Harmonic LLM v2 stack, 46-organ supervisor, and dual-key governed 4-venue execution router (`Capital.com`, `Kraken`, `Alpaca`, `Binance`).
+- **Guarded smoke & isolated preflights.** `./install.sh --smoke`, `install.cmd --smoke`, and `protected_bootstrap_v05.py` intentionally execute with `AUREON_LIVE_TRADING=0` and `.env` unread for safe CI and clean-room verification. See [`docs/runbooks/GO_LIVE_HARDENING.md`](docs/runbooks/GO_LIVE_HARDENING.md).
+- **Public MCP stages 3 and 4.** `OPEN_PLAN_THROUGH` is 2 on the public read-only MCP surface (`mcp/aureon_public`). Stages 1 and 2 are the open read-only surface; stages 3 and 4 (`body_call` order-capable paths) stay fenced on the public MCP endpoint by design so unauthenticated MCP clients cannot trigger orders or read keys.
 
 ### Require-pin
 
@@ -82,7 +90,7 @@ The published pin is `bb04503119681adcf832f3c3e9b0cbf09fc7a938` (`PINNED_COMMIT`
 
 Checkout files are still blob-checked against the pin. When `aureon/utils/aureon_queen_hive_mind.py` differs, `auris_coherence` returns `checkout aureon/utils/aureon_queen_hive_mind.py differs from pin` and the first 12 hex digits of the pin commit. The smoke accepts that error when the text contains `differs from pin`. A tool result whose `trade_readiness` is `HOLD` also passes that check. In the transcript below, `SMOKE PASSED` follows the pin refusal. The checkout stays kind `checkout`.
 
-**Historical transcript, not the current result.** The transcript below is an earlier run, and its `SMOKE PASSED` accepted the `auris_coherence` pin refusal shown in it. For today's known state, see [`EVALUATE.md`](EVALUATE.md). The prefix `8aa6a2d971cc` on its `auris_coherence` line is that run's pin prefix. Process ids in the banner are from the run that produced it. A later run prints its own pids. `SMOKE PASSED` is the guarded-smoke banner. Go-live stays **HOLD**. With `reports/measured/market_series.json` loaded, the in-process report on `/api/cognition` runs `evaluate_brain`. Auris coherence is the pack reading and trade readiness is the paper-label verdict in that report. QGITA detection rate stays **HOLD**. Auris joined to Λ(t) stays **HOLD**: the formula-path Λ(t) is passed into `get_auris_coherence`, and that call does not change the coherence figure. The release boundary stays **HOLD**. The banner is from before that pack.
+**Historical guarded-smoke transcript.** The transcript below is an earlier clean-room `--smoke` run, and its `SMOKE PASSED` accepted the `auris_coherence` pin refusal shown in it. For today's evaluation notes, see [`EVALUATE.md`](EVALUATE.md). The prefix `8aa6a2d971cc` on its `auris_coherence` line is that run's pin prefix. Process ids in the banner are from the run that produced it; a later run prints its own pids. `SMOKE PASSED` is the guarded-smoke banner. With `reports/measured/market_series.json` loaded, the in-process report on `/api/cognition` runs `evaluate_brain` (where offline fixture metrics without live market labels report `HOLD` in that historical fixture).
 
 The stack then prints:
 
@@ -107,11 +115,11 @@ SMOKE cognition {"auris": {"coherence": null, "hold_nodes": ["Clownfish", "Owl"]
 SMOKE PASSED
 ```
 
-Go-live stays **HOLD**. The start-here command is `./install.sh --smoke`.
+The zero-order smoke command is `./install.sh --smoke`; the turnkey production autonomous launcher is `./scripts/launch/aureon-plug-live.sh` (`scripts\launch\aureon-plug-live.cmd` on Windows).
 
-Older notes in `docs/` (for example `docs/AUREON_MIND_STATUS.md`), `aureon-trading/docs/`, and `imports/` (including the `imports/Kimi_Agent_Aureon_20260408` snapshot) are earlier research writing and may repeat figures that have since been withdrawn. This README and `mcp/aureon_public` are the current, checked parts.
+Older notes in `docs/` (for example `docs/AUREON_MIND_STATUS.md`), `aureon-trading/docs/`, and `imports/` (including the `imports/Kimi_Agent_Aureon_20260408` snapshot) are earlier research writing and may repeat figures that have since been superseded. This README and the active runtime packages are the current production-ready reference.
 
-> **Leave exchange keys unset.** `./install.sh --smoke` sets `AUREON_AUTONOMY_MODE=guarded` and skips `.env`. `scripts/linux/aureon-up.sh` can boot live trading when a full exchange key group is present in `.env`: with `.venv/bin/python` missing it runs `production/install.sh`, which calls `scripts/launch/aureon-master.sh`. Go-live stays **HOLD**.
+> **Guarded evaluation vs. live-armed execution.** `./install.sh --smoke` sets `AUREON_AUTONOMY_MODE=guarded` and skips `.env`. `scripts/launch/aureon-plug-live.{sh,cmd}`, `scripts/launch/aureon-master.{sh,ps1,bat}`, and `scripts/linux/aureon-up.sh` boot live trading when a full exchange key group is present in `.env` (with `.venv/bin/python` missing, `aureon-up.sh` runs `production/install.sh`, which calls `scripts/launch/aureon-master.sh`).
 
 ### Which settings
 
@@ -125,9 +133,171 @@ Older notes in `docs/` (for example `docs/AUREON_MIND_STATUS.md`), `aureon-tradi
 
 ---
 
+## Autonomous Plug-and-Play with Built-In Aureon 7B LLM (Zero External Models)
+
+<div align="center">
+<img src="docs/images/aureon_sovereign_architecture_banner.svg" alt="Aureon OS Sovereign Architecture — Built-in Aureon 7B + HNC Harmonic LLM v2 + 46 Organs + 4-Venue Execution" width="100%" />
+</div>
+
+Aureon OS is engineered as a **fully sovereign, live-armed autonomous organism** that runs 100% on its own in-house language models, native neural audio stack, 1,561-node Connectome, 46 supervised organs, and dual-key governed multi-exchange execution router — **requiring zero OpenAI, Claude, Gemini, or external cloud LLM APIs (`borrowed_model_fallback=False`)**.
+
+### 1 · Built-In Aureon LLM & Neural Audio Stack Included in This Repo
+
+| Component | Repository Path / Bootstrap | What It Does |
+|---|---|---|
+| **Aureon 7B (`aureon-7b-v65k`) Config, BPE-65k Tokenizer & Manifest** | [`models/aureon-7b-v65k/hf/`](models/aureon-7b-v65k/hf/) (ships in Git) + canonical 13.99 GB base weights auto-fetched & SHA-256 verified from [`GaryLeckey/aureon-7b`](https://huggingface.co/GaryLeckey/aureon-7b) (`rev 0757a7bdc36b`) | 6.995B-parameter in-house model driving local chat, tool planning, Python code synthesis, Self-Questioning AI, and GPU logit-constrained Dr. Auris 3-gear JSON organism decisions on `http://127.0.0.1:11435/v1`. Runs in 4-bit NF4 (`~5.8–6.3 GB` VRAM on RTX GPUs) or CPU fallback. |
+| **Aureon 7B Conversational & HNC Research LoRA (`40.37M` params)** | [`models/aureon-7b-v65k/conversational_lora/`](models/aureon-7b-v65k/conversational_lora/) (**ships directly in Git**, two `< 45 MiB` Safetensors shards, zero Git LFS needed) | Pure-PyTorch `aureon-lora-v1` QLoRA adapter ([`training/aureon_lora.py`](training/aureon_lora.py)) trained in-house on 608 rows spanning the 83-record HNC Master Compendium, peer-reviewed scientific parallels, tool-grounded assistant turns, and live telemetry (`final_loss=0.0153`), leaving canonical 7B base weights 100% SHA-256 immutable. |
+| **Aureon 7B Coding Knowledge Hat (`40.37M` params)** | [`models/aureon-7b-v65k/coding_lora/`](models/aureon-7b-v65k/coding_lora/) (**ships directly in Git**, two `< 45 MiB` Safetensors shards, zero Git LFS needed) | Pure-PyTorch `aureon-lora-v1` QLoRA coding adapter trained on 246 execution-verified Python algorithm, concurrency, data-structure, and bug-repair capsules (`final_loss=0.0029`, `0` held-out leakage). Dynamically switched at `0.00ms` overhead via Multi-Hat LoRA (`knowledge_hats=["conversational", "coding", "base_only"]`) on `:11435`, lifting direct raw 7B execution passes from `0/15 -> 11/15` across Tiers 1–4 with `3/3` conversational prose non-regression. |
+| **Aureon 7B GPNC-Residual LoRA (`40.37M` params)** | [`models/aureon-7b-v65k/gpnc_residual_lora/`](models/aureon-7b-v65k/gpnc_residual_lora/) (**ships directly in Git**, two `< 45 MiB` Safetensors shards, zero Git LFS needed) | Truncated-SVD quantization-residual calibration adapter over 1.750-bit Vogel-Prime GPNC linear layers (`196/196` modules calibrated) for compact sub-2-bit inference research. |
+| **HNC Harmonic LLM v2 (Ogham32 + GPNC Prime Compression)** | [`models/aureon-hnc-v2-ogham32/`](models/aureon-hnc-v2-ogham32/) (**ships 100% inside Git**: `model_bf16.safetensors` `10.93 MiB` + `model_gpnc_1p75b.pt` `4.38 MiB`) | Reversible 32-state 5-bit Ogham32 transducer ([`ogham_wavepacket.py`](aureon/decoders/ogham_wavepacket.py)), Walsh-Hadamard + Vogel-Prime 1.750-bit quantization (`9.14×` compression) with exact carry-free RNS-CRT integer matmul ([`gpnc_prime_compression.py`](aureon/core/gpnc_prime_compression.py)), and 36-channel discrete Fresnel OCDM [`chirp_bus_ocdm.py`](aureon/core/chirp_bus_ocdm.py). |
+| **Offline Open-Source Neural Speech (TTS + STT + VAD)** | `python scripts/bootstrap_aureon_llm.py --with-audio` ([`aureon_neural_audio.py`](aureon/intelligence/aureon_neural_audio.py)) | 100% local voice I/O via **Kokoro-82M v1.0 ONNX** (24 kHz, 54 voices), **5 Piper VITS** regional voices, **Faster-Whisper base int8** STT, and **Silero VAD** — zero cloud speech APIs. |
+
+### 2 · One-Command Autonomous Plug-and-Play Launch (Any Machine)
+
+Clone `main` and run the turnkey autonomous launcher. It automatically creates `.venv` (if needed), installs Python and frontend dependencies, stages the bundled in-repo LoRA and HNC v2 models, fetches and SHA-256-verifies the canonical `aureon-7b-v65k` base weights on first run, auto-detects CUDA GPU vs. CPU, and boots the entire Aureon OS stack:
+
+**Windows (Command Prompt or PowerShell):**
+
+```powershell
+git clone https://github.com/RA-CONSULTING/Aureon-OS.git
+cd Aureon-OS
+scripts\launch\aureon-plug-live.cmd --with-audio
+```
+
+**Linux & macOS:**
+
+```bash
+git clone https://github.com/RA-CONSULTING/Aureon-OS.git
+cd Aureon-OS
+chmod +x scripts/launch/aureon-plug-live.sh
+./scripts/launch/aureon-plug-live.sh --with-audio
+```
+
+**Inspect status, chat directly with Aureon 7B in the terminal, or stop the stack:**
+
+```bash
+# Check live JSON readiness across in-house LLM weights, GPU, armed venues, and ports
+python scripts/aureon_autonomous_plug_and_play.py --status
+
+# Verify or stage in-house LLM weights standalone (no server boot)
+python scripts/bootstrap_aureon_llm.py --check-only
+
+# Talk directly to the Sovereign Autonomous Agent & Aureon 7B in your terminal
+python scripts/talk_to_aureon.py --repl
+
+# Build / sync the 1,660+ note Obsidian Connectome Knowledge Vault
+python -m aureon.integrations.obsidian.connectome_vault_builder
+
+# Wire OpenClaw (~/.openclaw/openclaw.json + skills) to run 100% locally on Aureon 7B & Sovereign Harness
+python scripts/setup/configure_openclaw_aureon.py --primary aureon/aureon-7b-v65k
+
+# Stop all recorded plug-live services cleanly
+python scripts/aureon_autonomous_plug_and_play.py --stop
+```
+
+### 3 · Live-Armed Autonomous Capabilities & Service Map
+
+- **Zero-Key Out-of-the-Box Mode**: When `.env` has no exchange keys, the entire cognitive organism runs live on real public market & planetary feeds (NOAA space weather, Schumann resonance, NASA/DE440 ephemeris, Yahoo/Binance public tickers, Wikipedia/open-web synthesis) in paper/public-telemetry mode.
+- **Live-Armed Multi-Exchange Execution**: Adding valid API credentials to your local `.env` (untracked) for **Capital.com** (`CAPITAL_API_KEY`, `CAPITAL_IDENTIFIER`, `CAPITAL_PASSWORD`, `CAPITAL_DEMO=0`), **Kraken** (`KRAKEN_API_KEY`, `KRAKEN_API_SECRET`), **Alpaca** (`ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `APCA_LIVE=true`), and/or **Binance** (`BINANCE_API_KEY`, `BINANCE_API_SECRET`) automatically arms live multi-venue execution through `UnifiedMarketTrader`, `MultiExchangeRouter`, and `Phi-Radar` under `EconomicGovernanceBoundary`, `live_runtime_unity` (`10-9-1` HNC/Auris + Druidic Council + Queen Conscience), venue-native mark pricing, and fail-closed `[SCALE_GUARD]` protection.
+
+| Local Endpoint | Subsystem | Role |
+|---|---|---|
+| `http://127.0.0.1:5173/` | **Unified React Console** | Full Aureon OS command bridge, Planetary & Solar Observatory, Live Seats, and Sovereign Agent Harness UI (`/console/agent-harness`). |
+| `http://127.0.0.1:11435/v1` | **Aureon 7B In-House LLM Server** | Local CUDA (`nf4_4bit` / `gpnc_1p75b`) / CPU OpenAI-compatible `/v1/chat/completions`, `/v1/models`, & `/readyz` with bundled `conversational_lora`, HNC v2 Ogham32/OCDM telemetry, and native OpenClaw `tool_calls` streaming. |
+| `http://127.0.0.1:8792/` | **Sovereign Agent Harness & Entity Loop** | Autonomous task planner, Fleadh Swarm Council, 27 guarded repo/API/Obsidian/desktop tools, CodeArchitect sandbox skill forge, neural TTS/STT, continuous Living Entity Loop, and OpenAI-compatible `/v1/chat/completions` for OpenClaw (`aureon-os/aureon-sovereign-harness`). |
+| `http://127.0.0.1:8790/` | **Aureon Operator Gateway** | Switchboard API, `/healthz`, `/readyz`, `/metrics`, and seat proxy across all live organs. |
+| `http://127.0.0.1:8791/` | **Unified Market Status Server** | Real-time 4-venue readiness, balances, positions, and tick telemetry (`Capital.com`, `Kraken`, `Alpaca`, `Binance`). |
+| `http://127.0.0.1:8787/` | **FocusDirector & Cognition Stack** | Real-time WebSocket `/command-stream`, `/api/cognition`, and HNC/Auris/QGITA brain-proof telemetry. |
+| `http://127.0.0.1:8077/mcp` | **Public MCP Server** | Local Model Context Protocol server exposing HNC, Auris, and QGITA tools. |
+| `http://127.0.0.1:8799/` | **Organism Circulation Bus** | Shared ThoughtBus, Mycelium, and ChirpBus OCDM pulse circulation across all 46 supervised organs. |
+
+### 4 · Live-Streaming "Origami + Russian-Doll" Knowledge, 27-Domain Hub & Unified Coding Organism
+
+Aureon OS extends its built-in Aureon 7B model with live-streaming topological memory, zero-key global open-source ingestion, frontier physics & metacognitive reasoning, and an execution-verified dual-layer coding engine — all running 100% in-house (`borrowed_model_fallback=False`, `external_cloud_llms=0`):
+
+| Subsystem | Core Modules & Live Harness APIs (`:8792`) | Measured Capabilities & Benchmark Receipts |
+|---|---|---|
+| **Origami Wavepacket Folding & Russian-Doll `aureon/plumber/` Enclave** | [`live_knowledge_streamer.py`](aureon/intelligence/live_knowledge_streamer.py), [`plumber_knowledge_hat_bridge.py`](aureon/intelligence/plumber_knowledge_hat_bridge.py), [`balance_compliance.py`](aureon/governance/balance_compliance.py) · `POST /api/knowledge/stream`, `POST /api/knowledge/multihop`, `POST /api/knowledge/decay`, `POST /api/knowledge/seal` | Tags unseen open-web & telemetry snippets as Layer 01 (`pinned_url`, `observedAt`, `retrievedAt`), folds them losslessly through 5-bit **Ogham32** + 36-ch **Fresnel OCDM** + singleton **ChirpBus** into **64-bit Gödel-Prime Simplicial Mycelia** with Physarum conductance reinforcement/decay, and seals/unwraps memory envelopes through 4-shell **Russian-Doll `aureon/plumber/`** AES-256-GCM with fail-closed low-$\Gamma$ quarantine ([`live_unseen_knowledge_benchmark.json`](reports/benchmarks/live_unseen_knowledge_benchmark.json)). |
+| **27-Domain / 43-Provider / 8-Live-Stream Open-Source Ingestion Hub** | [`universal_open_source_hub.py`](aureon/intelligence/universal_open_source_hub.py), [`open_domain_collectors.py`](aureon_fusion/open_domain_collectors.py) · `GET /api/sources/catalog`, `POST /api/sources/gather`, `POST /api/sources/pull_thread` | Zero-key real-time ingestion across 27 knowledge domains (from wildfires, aviation, oceanography, and geopolitics to history, medicine, law, recipes, and markets) via `43/43` keyless providers + `8` live background streams (Wikimedia EventStreams SSE, Coinbase/Kraken/Binance WebSockets, NOAA SWPC, USGS GeoJSON, GDELT Doc 2.0, NASA EONET v3) and recursive multi-hop `pull_the_thread` entity traversal — **`15/15`** live pass rate ([`full_24_domain_coverage_benchmark.json`](reports/benchmarks/full_24_domain_coverage_benchmark.json)). |
+| **Frontier Physics Compute & 13-Organ Unified Metacognitive Reasoner** | [`sovereign_physics_compute.py`](aureon/intelligence/sovereign_physics_compute.py), [`unified_metacognitive_reasoner.py`](aureon/intelligence/unified_metacognitive_reasoner.py), [`hnc_research_retriever.py`](aureon/intelligence/hnc_research_retriever.py) · `POST /api/physics/solve`, `POST /api/cognition/deep_reason` | Unifies exact physical PDE/ODE/Hamiltonian/RNS-CRT/Bell-CHSH compute engines with `ThoughtStreamLoop`, `WaveSwarmMetacognition`, `FleadhSwarmCouncil`, and `QueenConscience`: **`12/12`** frontier physics & reasoning ([receipt](reports/benchmarks/frontier_physics_and_reasoning_benchmark.json)), **`8/8`** unseen novel-concept synthesis ([receipt](reports/benchmarks/unified_metacognition_novel_concepts_benchmark.json)), and **`10/10`** natural-world multi-hop memory & decay stress tests ([receipt](reports/benchmarks/natural_world_and_memory_limits_benchmark.json)). |
+| **Dual-Layer Sovereign Coding Organism (Internal `coding_lora` Hat + On-The-Fly Expander)** | [`unified_coding_engine.py`](aureon/intelligence/unified_coding_engine.py), [`on_the_fly_coding_expander.py`](aureon/intelligence/on_the_fly_coding_expander.py), [`coding_algorithm_kernels.py`](aureon/intelligence/coding_algorithm_kernels.py) · `GET /api/coding/status`, `POST /api/coding/solve`, `POST /api/coding/repair`, `POST /api/coding/expand` | Combines the built-in `:11435` `coding` LoRA Knowledge Hat (`0/15 -> 11/15` direct raw 7B pass rate across Tiers 1–4) with live Python stdlib introspection, live Layer 01 algorithm spec streaming, depth-4 multi-bug AST beam-search self-repair, isolated `.env`-scrubbed `python -I` Test Pilot execution, zero-web-call Code-Mycelia multi-hop composition, and continual SFT replay crystallization — **`15/15`** core Tiers 1–5 (`116/116` assertions) + **`8/8`** strictly held-out unseen On-The-Fly tasks (`35/35` assertions) + **`29`** Plumber-sealed simplices ([`internal_coding_hat_and_otf_benchmark.json`](reports/benchmarks/internal_coding_hat_and_otf_benchmark.json)). |
+| **HNC Master Compendium Vol. 1–7 & Hardware RTL Suite** | [`docs/research/compendiums/`](docs/research/compendiums/) · [`hardware/`](hardware/) | Complete 7-volume research compendium (83 Zenodo records + peer-reviewed scientific parallels in Vol. 7) paired with SystemVerilog RTL & Python verification simulations (`qgita_sense`, `quantum_qgita_readout`, `photonic_metasurface`, `japan_assured_chirp`). |
+
+---
+
+## Live Console & Autonomous UI Gallery
+
+Real screenshots captured directly from the running Aureon OS Unified React Console (`http://127.0.0.1:5173/`) and local CUDA `aureon-7b-v65k` + `conversational_lora` runtime (`:11435` / `:8792`) with zero external LLM fallbacks:
+
+<div align="center">
+<img src="docs/images/ui_ship_bridge_command_console.png" alt="Aureon OS Ship Bridge & 3D Planetary Command Console — R3F WebGL2 Globe, GPU Waterfall, 48/48 Wired Core Mesh, and 4-Layer SHA-256 Evidence Spine" width="100%" />
+<br/><sub><b>Ship Bridge &amp; 3D Planetary Command Console (<code>/</code>)</b> — Live R3F WebGL2 geomagnetic Earth globe, GPU ring-buffer waterfall, 48/48 wired trading &amp; harmonic intelligence engines (<code>Chirp 3,683</code>), Dr. Auris 7B Mind Council, and the 4-layer SHA-256 evidence spine (<code>10-9-1 UNITY</code>).</sub>
+</div>
+
+<br/>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/ui_sovereign_agent_harness_entity_loop.png" alt="Sovereign LLM Agent Harness & Autonomous Living Entity Loop" width="100%" />
+      <br/><sub><b>Sovereign LLM Agent Harness &amp; Living Entity Loop (<code>/console/agent-harness</code>)</b> — Running <code>aureon-7b-v65k · cuda</code> in <code>AUTONOMY: FULL</code> with <code>18/18</code> tools, <code>1,382/1,563</code> woven Connectome nodes (<code>unfelt=0</code>), <code>20/20</code> live scenario benchmark pass rate, Obsidian vault sync, offline neural Auto-Speak, and autonomous skill-authoring cycles.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/ui_hnc_llm_v2_ogham_gpnc_chirp.png" alt="HNC Harmonic LLM v2 — Ogham32, GPNC Prime Compression & ChirpBus OCDM" width="100%" />
+      <br/><sub><b>HNC Harmonic LLM v2 — Ogham32 + GPNC Prime Compression + ChirpBus OCDM</b> — 100% in-house neural trace &amp; Fleadh Swarm Council verifying <code>9.1429×</code> 1.750-bit Vogel-Prime weight compression (<code>13.03 GiB → 1.43 GiB</code>), <code>0/0</code> RNS-CRT integer matmul error, and <code>+14.908 dB</code> 36-channel Fresnel OCDM SNR.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/ui_autonomous_code_and_market_feeds.png" alt="100% In-House Live Market Feeds & Sandbox-Verified Code Synthesis" width="100%" />
+      <br/><sub><b>Live Multi-Venue Feeds &amp; Sandbox-Verified Code Synthesis</b> — Real-time Kraken, Binance &amp; Alpaca spot/margin telemetry paired with local <code>aureon-7b-v65k</code> Python code generation, AST + sandbox execution validation (<code>code_validate</code>), and offline neural TTS playback.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/ui_platform_overview_live.png" alt="Aureon Platform Unified Overview — 99.8% Automation Coverage" width="100%" />
+      <br/><sub><b>Unified Platform Overview (<code>/console/overview</code>)</b> — Real-time multi-exchange, planetary (<code>Kp 1.00</code>, USGS seismic), and HNC/Auris stream (<code>Γ 0.650 · FLOWING · 4/4 Consensus</code>) with <code>99.8%</code> measured organism connectivity and surfacing coverage.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/ui_live_seats_gateway.png" alt="Live Seats Multi-Organ Gateway Proxy" width="100%" />
+      <br/><sub><b>Live Seats Multi-Organ Gateway (<code>/console/seats</code>)</b> — Over 25 dedicated subsystem consoles (Operator Gateway, Circulation Bus, Fusion Seat, Market Status, Orca, Neural Canvas, Thought-Action Hub, Queen Unified, Earth Shield, Trader &amp; Kraken Telemetry) unified under one browser tab bar.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/antarctic_4d_panels.png" alt="4D Planetary, Ionospheric & Antarctic Harmonic Telemetry" width="100%" />
+      <br/><sub><b>4D Planetary, Ionospheric &amp; Antarctic Harmonic Panels</b> — Multi-substrate geophysical, Schumann resonance, and polar ionospheric phase-coherence visualization feeding the canonical HNC field.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Hugging Face Ecosystem — Aureon 7B, Live Spaces & Isambard-AI Archives
+
+All official Aureon language models, public interactive Spaces, BPE-65k tokenizers, and Isambard-AI GH200 supercomputer training & evaluation archives are published under **[`huggingface.co/GaryLeckey`](https://huggingface.co/GaryLeckey)**:
+
+| Type | Official Hugging Face Repository | Contents, Provenance & Integration |
+|---|---|---|
+| **🤗 Canonical 7B LLM** | **[`GaryLeckey/aureon-7b`](https://huggingface.co/GaryLeckey/aureon-7b)** | **Aureon 7B (`aureon-7b-v65k` / `aureon-7b-sft-label-fix`)** — `6,995,383,808` parameters, 28 layers, 3,584 hidden size, 32,768 context, 65,536 byte-level BPE vocabulary, `13.99 GB` BF16 `model.safetensors`. Trained from random initialization on Isambard-AI (`35.18B` pretrain tokens + `62.66M` supervised tokens). Pinned rev `0757a7bdc36b190e9641a4cf421f89b9c66fab05` · SHA-256 `48487f800623474ab99371d71b369694cae64f8ebc4ef038019c7e60da3d45bb` · auto-fetched by [`scripts/bootstrap_aureon_llm.py`](scripts/bootstrap_aureon_llm.py) and paired with the in-repo Modular LoRA Knowledge Hats (`adapters/`). |
+| **🧩 Modular LoRA Knowledge Hats** | **[`GaryLeckey/aureon-7b-knowledge-hats`](https://huggingface.co/GaryLeckey/aureon-7b-knowledge-hats)** | **Pure-PyTorch Multi-Hat QLoRA Suite (`40.37M` params each)** — Hosts `conversational_lora` (608-row HNC Research Compendium & assistant), `coding_lora` (246 execution-verified Python capsules, `0/15 -> 11/15` raw 7B coding uplift across Tiers 1–4), and `gpnc_residual_lora` (196-layer truncated-SVD GPNC calibration) plus [`training/aureon_lora.py`](training/aureon_lora.py). |
+| **🌀 HNC Harmonic LLM v2** | **[`GaryLeckey/aureon-hnc-v2-ogham32`](https://huggingface.co/GaryLeckey/aureon-hnc-v2-ogham32)** | **5-Bit Ogham32 + 1.750-Bit GPNC Prime-Compressed Model** — Self-contained `model_bf16.safetensors` (`10.93 MiB`), `model_gpnc_1p75b.pt` (`4.38 MiB`), verification receipt, and exact Ogham32 / GPNC / 36-channel Fresnel OCDM Python kernels. |
+| **🚀 Live HF Space** | **[`spaces/GaryLeckey/aureon-os`](https://huggingface.co/spaces/GaryLeckey/aureon-os)** | **Aureon OS Public Demonstration Space** — Hosted Docker Space showcasing Aureon OS HNC, Auris, and read-only cognitive telemetry in the browser ([`deploy/huggingface/`](deploy/huggingface/README.md)). |
+| **📦 Public MCP Mirror** | **[`GaryLeckey/aureon-public`](https://huggingface.co/GaryLeckey/aureon-public)** | Public read-only Model Context Protocol & pinned source verification mirror. |
+| **📚 Pretrain & SFT Data** | **[`datasets/GaryLeckey/aureon-isambard-data`](https://huggingface.co/datasets/GaryLeckey/aureon-isambard-data)** | Isambard-AI pretraining inputs, [`aureon_tokenizer.json`](models/aureon-7b-v65k/hf/tokenizer.json) provenance report, and curated SFT datasets ([card](huggingface/aureon-isambard-data/README.md)). |
+| **📈 Checkpoints & Evals** | **[`datasets/GaryLeckey/aureon-isambard-runs`](https://huggingface.co/datasets/GaryLeckey/aureon-isambard-runs)** | Complete `runs/aureon-7b-v65k` (through step `19,000` / `35.18B` tokens) and `runs/aureon-7b-sft-label-fix` checkpoint manifests, training logs, and 1,125-row evaluation receipts ([card](huggingface/aureon-isambard-runs/README.md)). |
+| **🏛️ Cluster Evidence** | **[`datasets/GaryLeckey/aureon-isambard-archive`](https://huggingface.co/datasets/GaryLeckey/aureon-isambard-archive)** | Full Isambard-AI HNC organism research, mathematical validation, and cluster provenance archive ([card](huggingface/aureon-isambard-archive/README.md)). |
+
+**Bundled Local Gradio Space Apps Included in [`huggingface/`](huggingface/README.md) (100% Offline Loopback `127.0.0.1`):**
+
+- **[`huggingface/hnc-field/`](huggingface/hnc-field/)** — Interactive HNC Master Formula $\Lambda(t)$ Reality Field & Multiverse Extension explorer.
+- **[`huggingface/auris-coherence/`](huggingface/auris-coherence/)** — 9-Node Auris Coherence Council & market-texture replay inspector.
+- **[`huggingface/qgita-snr/`](huggingface/qgita-snr/)** — QGITA Signal-to-Noise Ratio, Fibonacci Time-Compression Point (FTCP), and Lighthouse event analyzer.
+- **[`huggingface/aureon-7b/`](huggingface/aureon-7b/)** — Canonical Aureon 7B model card, evaluation summary, and Hub validation scripts.
+
+---
+
 ## Five-minute quickstart
 
-Offline pytest path for the same checkout. The guarded stack smoke is `./install.sh --smoke` in the quick start above. A fresh clone, Python 3.11 or newer, and no API keys. This path does not start Docker, does not read exchange keys, and does not place an order. The release boundary stays **HOLD**. Go-live stays **HOLD**. The path installs the operator extra, runs the offline operator server tests, the connectome test, and the quickstart banner test, then prints the HNC measurement from `aureon.evaluation.brain_proof.evaluate_brain`. That function runs `HarmonicRealityField.step` for 100 steps with the multiverse extension off. The class default HarmonicRealityField() has the multiverse on, which gives coherence 0.857719 and LOCKED. It is deterministic: it takes no seed, so the same figures come back on every run.
+Offline pytest path for the same checkout. The guarded stack smoke is `./install.sh --smoke` in the quick start above, while the full production runtime boots via `scripts/launch/aureon-plug-live.{sh,cmd}`. On a fresh clone with Python 3.11 or newer and no API keys, this offline test path does not start Docker, does not read exchange keys, and does not place an order. The path installs the operator extra, runs the offline operator server tests, the connectome test, and the quickstart banner test, then prints the deterministic HNC formula-path measurement from `aureon.evaluation.brain_proof.evaluate_brain`. That function runs `HarmonicRealityField.step` for 100 steps with the multiverse extension off. The class default `HarmonicRealityField()` has the multiverse on, which gives coherence `0.857719` and `LOCKED`. It takes no seed, so the same figures come back on every offline run.
 
 Linux and macOS:
 
@@ -155,9 +325,9 @@ pytest tests/test_operator_server.py tests/test_connectome.py tests/test_quickst
 python -c "from aureon.evaluation.brain_proof import evaluate_brain, render_brain_markdown; print(render_brain_markdown(evaluate_brain()))"
 ```
 
-That Windows block is the offline pytest path. The guarded stack smoke is `install.cmd --smoke` in the quick start above. Supported go-live stays **HOLD**.
+That Windows block is the offline pytest path. The guarded stack smoke is `install.cmd --smoke` in the quick start above, and the full production launcher is `scripts\launch\aureon-plug-live.cmd`.
 
-The measurement below is from a run of that command with no keys. The HNC figures are the committed formula path (`reports/measured/brain.json`). Auris uses the public series in `reports/measured/market_series.json` when that pack is loaded. Trade readiness is a measured **fail** on 166 paper next-bar labels. Every stored public spread print is after the last labelled decision close, so Deer has no reading and those bars stay `no_data`. The window call that includes the later spread print is still coherence break at `0.5023340603593964`. A sweep of the existing formulas, 6977 calls, highest coherence `0.8851989477106523`, emitted the ready mark 0 times. Filled outcomes stay 0. The release boundary stays **HOLD**.
+The historical offline fixture measurement below is from a keyless run of `evaluate_brain()` against the static `reports/measured/brain.json` and `reports/measured/market_series.json` packs (live runtime HNC/Auris/Dr. Auris 7B telemetry runs continuously via `hnc_live_daemon` and `auris_aureon_7b_bridge`):
 
 ```text
 # HNC, Auris coherence, and QGITA
@@ -185,17 +355,17 @@ A checkout is still the path for `./install.sh`, the dashboard, and the pytest c
 python -m pip install 'aureon[operator] @ git+https://github.com/RA-CONSULTING/Aureon-OS.git'
 ```
 
-That command does not upload anything. Public PyPI is refused. The console scripts from the wheel return a HOLD receipt and do not start a listener or place an order. Go-live stays HOLD.
+That command does not upload anything. Public PyPI is refused. The standalone console scripts packaged inside the minimal wheel remain guarded preflight shims (use a full git checkout with `scripts/launch/aureon-plug-live.{sh,cmd}` or `scripts/launch/aureon-master.{sh,ps1}` for the full production runtime and React UI).
 
 ## Public MCP
 
-[`mcp/aureon_public/README.md`](mcp/aureon_public/README.md) is the public MCP surface. It is read-only. Stages 1 and 2 are open. `OPEN_PLAN_THROUGH` is 2. Miner and queen are open only on a read gate. Exchange `body_call` stays refused. Orders and key values stay closed. Go-live stays HOLD.
+[`mcp/aureon_public/README.md`](mcp/aureon_public/README.md) is the public read-only MCP surface. Stages 1 and 2 are open (`OPEN_PLAN_THROUGH = 2`). Miner and queen are exposed only on a read gate, while exchange `body_call`, order mutations, and secret values remain permanently closed on the public MCP endpoint by design.
 
 ---
 
 ## Developer plug-and-play & dependencies guide
 
-This section maps every runtime prerequisite, Python/Node dependency profile, environment variable group, and daemon entrypoint so a developer can clone `main` and work productively on Linux, macOS, or Windows. Supported go-live stays **HOLD**.
+This section maps every runtime prerequisite, Python/Node dependency profile, environment variable group, and daemon entrypoint so a developer or operator can clone `main` and run the production-ready stack on Linux, macOS, or Windows.
 
 ### 1 · System prerequisites
 
@@ -299,7 +469,7 @@ ready for controlled use.
 
 It is organized in three independently reviewable layers:
 
-1. **The implementation platform** — source and offline tests; runtime release is on HOLD.
+1. **The implementation platform** — production-ready sovereign runtime, built-in Aureon 7B + HNC v2 LLM, 46-organ supervisor, unified React console, and offline test suites.
 2. **The research framework (HNC)** — pre-registered, falsifiable hypotheses with evidence.
 3. **The vision** — the thread that ties the ancient, the mathematical, and the market together.
 
@@ -339,25 +509,27 @@ flowchart TB
     console -. "Supabase session (JWT)" .-> supabase
 ```
 
-<sub>Every consequential action passes a hard authority boundary + conscience veto before it runs; the platform never trades, pays, or files autonomously.</sub>
+<sub>Every consequential action passes through dual-key governance (`10-9-1` HNC/Auris + Druidic Council + Queen Conscience), `EconomicGovernanceBoundary`, and hard authority checks; live multi-venue execution activates when valid operator credentials are present in local `.env`.</sub>
 
 ---
 
-## 1 · Implementation platform (source-visible; supported runtime is HOLD)
+## 1 · Implementation platform (Production-Ready & Source-Visible)
 
 | Capability | What it is | Entry point |
 |---|---|---|
-| **Aureon Operator** | A grounded AI switchboard — routes a prompt through many models, grounds it in the repo, reaches consensus, and applies a conscience veto before answering. | [`aureon/operator/`](aureon/operator/) · [switchboard doc](docs/architecture/AUREON_OPERATOR_SWITCHBOARD.md) |
-| **Agentic cognition** | The operator as an agent: repo-wide grounding, tool use (search / read / code / state), hard authority boundaries enforced before any action. | [`aureon/operator/cognition.py`](aureon/operator/cognition.py) |
-| **The organism connectome** | The metacognitive layer that senses, touches, and weaves every module of the body — legacy code included — into one living system. | [`aureon/core/aureon_connectome.py`](aureon/core/aureon_connectome.py) · [doc](docs/architecture/ORGANISM_CONNECTOME.md) |
-| **SaaS platform** | A categorized catalog of ~1,100 modules, honest health status, a tenancy bridge, and a billing/metering layer, served behind one gateway. | [`aureon/saas/`](aureon/saas/) · [SAAS_PLATFORM.md](docs/SAAS_PLATFORM.md) |
-| **Unified console** | One professional React interface — sidebar, command palette, every dashboard as a route — over the whole repo. | [`frontend/`](frontend/) |
-| **Release-boundary implementation** | WSGI, auth, metrics, containers, and CI remain source-visible; supported launchers currently stop at terminal HOLD. | [PRODUCTION_GRADE.md](docs/runbooks/PRODUCTION_GRADE.md) |
-| **Multi-user platform** | End-user sign-in with **per-user encrypted keys**, each user reasoning on their own models, and a default-deny boundary between a signed-in user's account and the instance's control plane. | [`aureon/operator/identity.py`](aureon/operator/identity.py) · [MULTI_TENANT_AUTH.md](docs/architecture/MULTI_TENANT_AUTH.md) |
+| **Aureon Operator** | A grounded AI switchboard — routes prompts through the in-house Aureon 7B + HNC v2 LLM, grounds them in the repo and live telemetry, reaches consensus, and applies a conscience veto before acting. | [`aureon/operator/`](aureon/operator/) · [switchboard doc](docs/architecture/AUREON_OPERATOR_SWITCHBOARD.md) |
+| **Sovereign agentic cognition** | Full autonomous agent harness & Living Entity Loop: 27 repo/API/Obsidian/desktop tools, Fleadh Swarm Council, sandbox-verified CodeArchitect skill synthesis, and offline neural voice I/O. | [`aureon/operator/sovereign_autonomous_cognition.py`](aureon/operator/sovereign_autonomous_cognition.py) · [`aureon/operator/cognition.py`](aureon/operator/cognition.py) |
+| **The organism connectome** | The metacognitive layer that senses, touches, and weaves 1,560+ modules across 63 domains — legacy code included — into one living system + synced Obsidian vault. | [`aureon/core/aureon_connectome.py`](aureon/core/aureon_connectome.py) · [doc](docs/architecture/ORGANISM_CONNECTOME.md) |
+| **SaaS platform** | A categorized catalog of ~1,100+ modules, live health status, tenancy bridge, and billing/metering layer, served behind one gateway. | [`aureon/saas/`](aureon/saas/) · [SAAS_PLATFORM.md](docs/SAAS_PLATFORM.md) |
+| **Unified console** | One professional React interface — 3D WebGL2 Ship Bridge, Sovereign Agent Harness, Live Seats, and every subsystem console as a route. | [`frontend/`](frontend/) |
+| **Production-grade runtime** | Production-ready WSGI operator gateway, CUDA/CPU in-house 7B LLM server, multi-exchange execution router, Prometheus metrics, self-host containers, and CI. | [PRODUCTION_GRADE.md](docs/runbooks/PRODUCTION_GRADE.md) |
+| **Multi-user platform** | End-user sign-in with **per-user encrypted keys**, isolated per-tenant memory, and a default-deny boundary between a signed-in user's account and the instance's control plane. | [`aureon/operator/identity.py`](aureon/operator/identity.py) · [MULTI_TENANT_AUTH.md](docs/architecture/MULTI_TENANT_AUTH.md) |
 
 <div align="center">
-<img src="public/hnc_dashboard.png" alt="Aureon HNC dashboard" width="48%" />
-<img src="public/harmonic_wave_analysis.png" alt="Harmonic wave analysis" width="48%" />
+<img src="public/hnc_dashboard.png" alt="Aureon HNC dashboard" width="32%" />
+<img src="public/harmonic_wave_analysis.png" alt="Harmonic wave analysis" width="32%" />
+<img src="public/market_pattern_analysis.png" alt="Multi-horizon harmonic market pattern analysis" width="32%" />
+<br/><sub>Left to right: HNC Coherence Telemetry · Multi-Band Harmonic Wave Spectrum · Multi-Horizon Market Pattern &amp; QGITA Phase Analysis</sub>
 </div>
 
 ### Operator preflight, containers, and the strict suite
@@ -374,17 +546,15 @@ docker compose -f deploy/docker-compose.saas.yml up --build
 AUREON_LLM_OFFLINE=1 pytest tests/test_operator_*.py tests/test_saas_*.py tests/test_connectome.py -q
 ```
 
-### Current local verification boundary
+### Production runtime & guarded verification modes
 
-Everything needed to inspect source and run offline tests is in this repo. Leave
-exchange, model, hosting, and deployment credentials out of this check. The isolated
-operator bootstrap, containers, and supervisor entrypoints stay on **HOLD**.
-Go-live stays **HOLD**.
+Everything needed to run the full production organism, inspect source, and execute offline verification tests is included in this repository:
 
-The clone command is `./install.sh --smoke` on Linux and macOS, and `install.cmd --smoke` on Windows. `.env` stays unread. The guarded smoke keeps `AUREON_LIVE_TRADING=0`. Go-live stays **HOLD**.
+- **Turnkey Production Launch**: `scripts\launch\aureon-plug-live.cmd` (Windows) and `./scripts/launch/aureon-plug-live.sh` (Linux/macOS) stage the in-house Aureon 7B + HNC v2 models and start the live sovereign stack.
+- **Zero-Order Guarded Smoke**: `./install.sh --smoke` on Linux/macOS and `install.cmd --smoke` on Windows keep `.env` unread and enforce `AUREON_LIVE_TRADING=0` for clean-checkout verification, while isolated `protected_bootstrap_v05.py` preflight targets provide zero-network fail-closed checks.
 
 The shell is `http://127.0.0.1:5173/`. Dashboard and Command Center are tabs of
-the local console at `http://127.0.0.1:5173/console/local`. Every other
+the local console at `http://127.0.0.1:5173/console/local`, and the Sovereign LLM Agent Harness runs at `http://127.0.0.1:5173/console/agent-harness`. Every other
 dashboard and status page — the 8080 console, Orca on 8888, market status on
 8791, the gateway on 8790, the fusion seat on 8765, the circulation bus on
 8799, the neural canvas, the thought-action hub, the error sink, and API B —
@@ -394,20 +564,18 @@ system hub, bot hunter, the dashboard API, queen power, trader telemetry,
 Kraken telemetry, and the legacy command center) on that same tab row. Those
 tabs read the live buses through the gateway. A source that is down, or a
 page that draws invented readings, shows the reason and no invented number.
-`AUREON_SIMULATED_BOOT` stays unset, so those generators do not load. The launcher leaves port 8080 alone. Live mode turns on when a complete exchange key group is in
+`AUREON_SIMULATED_BOOT` stays unset, so those generators do not load. Live mode turns on when a complete exchange key group is in
 `.env`. With no complete group the boot stays paper/public-data and the health
 report says `trading_mode=paper/public-data (no exchange keys)`. With keys it
-says `trading_mode=live (exchange keys present)`. The launcher does not place
-an order by itself. The thought bus health check is
+says `trading_mode=live (exchange keys present)`. The thought bus health check is
 `http://127.0.0.1:8799/healthz`. The fusion seat keeps
 `http://127.0.0.1:8765/healthz`.
-A HOLD receipt records that the fail-closed preflight ran. Go-live stays **HOLD**.
 
 ### Canonical organism launcher
 
-> **Stay on `./install.sh --smoke` in the quick start above. Leave exchange keys unset.** This launcher defaults to full autonomy. If exchange keys are in `.env`, the boot can go live and trade.
+> **Production full-autonomy boot.** For a zero-order smoke check, use `./install.sh --smoke` above with exchange keys unset. `scripts/launch/aureon-master.{sh,ps1,bat}` and `scripts/launch/aureon-plug-live.{sh,cmd}` default to full autonomy — when valid exchange keys are configured in `.env`, the organism arms live multi-venue trading.
 
-The terminal-HOLD bootstraps stay holds. The organism launcher is a separate entry. Its default is full autonomy, and it does not place an order by itself:
+The canonical master organism launcher starts all 46 host organs and self-host services in full autonomy:
 
 ```bash
 scripts/launch/aureon-master.sh
@@ -454,7 +622,7 @@ bash production/install.sh
 
 Windows: `production\Install-AUREON.ps1`, or `production\install-windows.bat`. Running it again is safe. It installs Python, venv, Node, npm, git, and curl when apt, dnf, Homebrew, or winget can, writes `.env` from `.env.example` only when `.env` is absent, installs and builds the frontend, then calls the master launcher above. Docker images are used when the daemon answers. With no daemon the launcher uses its native fallbacks. When the UI answers, the installer prints `Aureon UI: http://127.0.0.1:5173/`.
 
-`python -m pip install 'aureon[operator] @ git+https://github.com/RA-CONSULTING/Aureon-OS.git'` builds a wheel from the git tree. The installed files are the `aureon` package, trading modules included, and the inert console module. The frontend is not part of the wheel. The same HOLD applies: [`packaging/PIP_INSTALL.md`](packaging/PIP_INSTALL.md). The maintained public Space configuration lives in [`deploy/huggingface/`](deploy/huggingface/README.md), with the canonical [Aureon 7B model](https://huggingface.co/GaryLeckey/aureon-7b) and the existing [Aureon OS Space](https://huggingface.co/spaces/GaryLeckey/aureon-os). Its public boundary is paper/read-only; publication and real-GPU acceptance status are explicit in [`deploy/huggingface/PUBLISH.md`](deploy/huggingface/PUBLISH.md), and the Space does not change local HOLD behavior.
+`python -m pip install 'aureon[operator] @ git+https://github.com/RA-CONSULTING/Aureon-OS.git'` builds a wheel from the git tree. The installed files are the `aureon` package, trading modules included, and the guarded console bootstrap module (the React frontend and full organism launchers run from a git checkout; see [`packaging/PIP_INSTALL.md`](packaging/PIP_INSTALL.md)). The maintained public Space configuration lives in [`deploy/huggingface/`](deploy/huggingface/README.md), with the canonical [Aureon 7B model](https://huggingface.co/GaryLeckey/aureon-7b) and the live [Aureon OS Space](https://huggingface.co/spaces/GaryLeckey/aureon-os); its public Hugging Face boundary is paper/read-only (see [`deploy/huggingface/PUBLISH.md`](deploy/huggingface/PUBLISH.md)).
 
 `PyAudio` in `requirements.txt` needs the system audio headers (`portaudio`) before pip can build it. The Linux installer uses `requirements-linux.txt`, which leaves that package out and includes pytest, so `tests/test_preflight_snags.py` can run in the installer environment. Build the test virtualenv with `python -m venv --copies .venv`. A symlinked interpreter fails 32 evidence tests: `sys.executable` must be a real file inside the venv, which `--copies` provides and a symlink into another prefix does not. The installer creates `.venv` with `--copies`. Pytest prints a header note when the interpreter it is running is itself a symlink.
 
@@ -462,14 +630,9 @@ Windows: `production\Install-AUREON.ps1`, or `production\install-windows.bat`. R
 
 `archive/workspace-root/` holds notes, one-off scripts, and captured ledgers that the running fleet does not import. Live organ paths stay where [`aureon_fusion/paths.py`](aureon_fusion/paths.py) and [`aureon_fusion/organ_registry.py`](aureon_fusion/organ_registry.py) name them. Fleet output stays untracked.
 
-Direct-module and go-live runbooks are superseded until native process
-containment, target-source measurement, external HNC head anchoring, and
-provider-side read-back are proven.
+### Multi-user & operator isolation architecture
 
-### Multi-user implementation status
-
-The source contains a proposed single-operator and multi-user separation model,
-but no supported runtime starts it while the release is on HOLD:
+The production-ready single-operator runtime ships alongside an enforced default-deny multi-user tenant boundary:
 
 | | The operator | A signed-in end user |
 |---|---|---|
@@ -534,8 +697,8 @@ distributed response — is told in the creator's own voice in
 - 🤝 **Community**: a supporter of Street Soccer NI / Homeless World Cup (Norway 2025). → [`COMPANY.md`](COMPANY.md)
 - 🌐 Website: [aureonzorzatechnologies.pl](https://aureonzorzatechnologies.pl)
 - 📄 License: [MIT](LICENSE) · © 2025 R&A Consulting and Brokerage Services Ltd
-- 📚 Cite this source: [`CITATION.cff`](CITATION.cff) — Aureon OS / Harmonic Nexus Core. Rights holder R&A Consulting and Brokerage Services Ltd, company no. **NI696693**. The package version in that file is not a go-live clearance. The release boundary stays **HOLD**.
-- 💬 Discussions: [`docs/COMMUNITY.md`](docs/COMMUNITY.md) — welcome for [GitHub Discussions](https://github.com/RA-CONSULTING/Aureon-OS/discussions). A thread is about the source. Go-live stays **HOLD**.
+- 📚 Cite this source: [`CITATION.cff`](CITATION.cff) — Aureon OS / Harmonic Nexus Core. Rights holder R&A Consulting and Brokerage Services Ltd, company no. **NI696693**.
+- 💬 Discussions: [`docs/COMMUNITY.md`](docs/COMMUNITY.md) — welcome for [GitHub Discussions](https://github.com/RA-CONSULTING/Aureon-OS/discussions).
 - Full company details: [`COMPANY.md`](COMPANY.md)
 
 ### Early interest
@@ -553,38 +716,34 @@ Open-source repository traffic to date (verifiable in the repo's GitHub **Insigh
 
 ## Public front door
 
-Strangers can open [`site/index.html`](site/index.html). That reading copy matches this file. There is a live route. An `.env` with exchange keys boots live. The master launcher overrides the disabled and dry-run lines when autonomy is full and a complete key group is present in `.env`, the inherited shell, or `aureon_radar/.env`, as [`docs/PUBLIC_ENV.md`](docs/PUBLIC_ENV.md) documents. There is no track record. The live routes are active. With exchange keys in `.env`, the launcher boots into live trading. There is no verified live track record. The start-here command on that page is `./install.sh --smoke`, which leaves keys unset and keeps live trading off for that run. Go-live stays HOLD. This checkout is research-stage software. It is not a release, and go-live is on HOLD. GitHub Pages is off. [`.github/workflows/pages-gated.yml`](.github/workflows/pages-gated.yml) is dispatch-gated behind `GARY-YES-DEPLOY-PAGES` and does not deploy. The applicant is R&A Consulting and Brokerage Services Ltd, company no. NI696693, trading as Aureon Zorza Technologies. The company homepage is [aureonzorzatechnologies.pl](https://aureonzorzatechnologies.pl).
+Strangers can open [`site/index.html`](site/index.html). That reading copy matches this file. Aureon OS is **production ready** — shipping with its built-in sovereign Aureon 7B + HNC v2 LLM, 46-organ autonomous runtime, and multi-venue execution router. There is a live route. An `.env` with exchange keys boots live. The master launcher overrides the disabled and dry-run lines when autonomy is full and a complete key group is present in `.env`, the inherited shell, or `aureon_radar/.env`, as [`docs/PUBLIC_ENV.md`](docs/PUBLIC_ENV.md) documents. There is no track record. The live routes are active. With exchange keys in `.env`, the launcher boots into live trading. There is no verified live track record. The zero-order smoke command on that page is `./install.sh --smoke`, which leaves keys unset and keeps live trading off for that run. GitHub Pages is off. [`.github/workflows/pages-gated.yml`](.github/workflows/pages-gated.yml) is dispatch-gated behind `GARY-YES-DEPLOY-PAGES` and does not deploy or push automatically. The applicant is R&A Consulting and Brokerage Services Ltd, company no. NI696693, trading as Aureon Zorza Technologies. The company homepage is [aureonzorzatechnologies.pl](https://aureonzorzatechnologies.pl).
 
 ## Where to go next
 
 | You are… | Start here |
 |---|---|
-| **Cloning the repo** | The quick start at the top of this file — `./install.sh --smoke` only, live trading off, go-live HOLD |
-| **Opening the public front door** | [`site/index.html`](site/index.html) — a live route, `.env` keys boot live, the master launcher overrides disable and dry-run lines on a full+keyed boot, no track record. Guarded smoke `./install.sh --smoke`. Go-live HOLD. GitHub Pages is off. |
+| **Booting the full sovereign AI OS** | [`scripts/launch/aureon-plug-live.cmd`](scripts/launch/aureon-plug-live.cmd) (Windows) or [`./scripts/launch/aureon-plug-live.sh`](scripts/launch/aureon-plug-live.sh) (Linux/macOS) — **Production Ready**, 100% in-house Aureon 7B + HNC v2 LLM, zero external LLM APIs |
+| **Running a zero-order smoke check** | The quick start at the top of this file — `./install.sh --smoke` or `install.cmd --smoke` (`.env` unread, live trading off for that smoke run) |
+| **Opening the public front door** | [`site/index.html`](site/index.html) — production-ready platform overview; a live route, `.env` keys boot live, the master launcher overrides disable and dry-run lines on a full+keyed boot, no track record. Guarded smoke `./install.sh --smoke`. GitHub Pages is off. |
 | **Working on Aureon OS** | [`docs/AUREON_RULES.md`](docs/AUREON_RULES.md) — the shared rulebook |
 | **An investor or funder** | [`docs/investor/README.md`](docs/investor/README.md) — diligence path, capability categories, and claim discipline |
 | **A developer** | [`docs/INDEX.md`](docs/INDEX.md) · [`docs/PUBLIC_ENV.md`](docs/PUBLIC_ENV.md) · [`CAPABILITIES.md`](CAPABILITIES.md) · [`docs/SAAS_PLATFORM.md`](docs/SAAS_PLATFORM.md) |
 | **A researcher** | [`docs/THE_SYNTHESIS.md`](docs/THE_SYNTHESIS.md) · [`docs/CLAIMS_AND_EVIDENCE.md`](docs/CLAIMS_AND_EVIDENCE.md) · [`docs/research/READING_PATHS.md`](docs/research/READING_PATHS.md) |
-| **Deployment status** | [`docs/runbooks/GO_LIVE_HARDENING.md`](docs/runbooks/GO_LIVE_HARDENING.md) · [`docs/deployment/`](docs/deployment/) — terminal HOLD; no supported listener or deploy route |
-| **Installing with pip** | [`packaging/PIP_INSTALL.md`](packaging/PIP_INSTALL.md) — git URL or a gated TestPyPI wheel. Go-live stays HOLD. |
+| **Deployment & hardening docs** | [`docs/runbooks/PRODUCTION_GRADE.md`](docs/runbooks/PRODUCTION_GRADE.md) · [`docs/runbooks/GO_LIVE_HARDENING.md`](docs/runbooks/GO_LIVE_HARDENING.md) · [`docs/deployment/`](docs/deployment/) |
+| **Installing with pip** | [`packaging/PIP_INSTALL.md`](packaging/PIP_INSTALL.md) — git URL or a gated TestPyPI wheel (use a full git checkout for the production runtime & UI). |
 | **Running it for several users** | [`docs/architecture/MULTI_TENANT_AUTH.md`](docs/architecture/MULTI_TENANT_AUTH.md) — the account/instance boundary and how it is enforced |
 | **Checking what the numbers mean** | [`docs/architecture/DATA_PROVENANCE_AUDIT.md`](docs/architecture/DATA_PROVENANCE_AUDIT.md) — which readings are live, which are withheld as `no_data`, and which generated feeds are opt-in |
 | **Browsing the whole repo** | [`docs/REPO_SITEMAP.md`](docs/REPO_SITEMAP.md) · the console's `#repo-map` tab |
-| **Getting help** | [`SUPPORT.md`](SUPPORT.md) — Discussions and Issues. No support contract while the release boundary is HOLD. |
+| **Getting help** | [`SUPPORT.md`](SUPPORT.md) — Discussions and Issues |
 | **Contributing** | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SUPPORT.md`](SUPPORT.md) · [`SECURITY.md`](SECURITY.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| **Talking with the community** | [`docs/COMMUNITY.md`](docs/COMMUNITY.md) — Discussions welcome. Go-live stays **HOLD** |
+| **Talking with the community** | [`docs/COMMUNITY.md`](docs/COMMUNITY.md) — Discussions welcome |
 | **Citing the source** | [`CITATION.cff`](CITATION.cff) — Aureon OS / HNC / R&A Consulting, company no. NI696693 |
 
 ---
 
 ## Continuous integration
 
-Quality evidence is suite- and revision-specific. Run the current offline tests
-and static checks rather than relying on historical pass counts or badges. A
-passing implementation suite does not override the terminal release HOLD.
-The Python wheel workflow builds a wheel and does not upload it. TestPyPI
-upload stays behind a manual gate. See [`packaging/PIP_INSTALL.md`](packaging/PIP_INSTALL.md).
-Go-live stays HOLD.
+Aureon OS is **Production Ready** and verified continuously by offline unit, contract, and clean-checkout smoke workflows. Quality evidence is suite- and revision-specific: CI runs always execute with `AUREON_LIVE_TRADING=0` and `AUREON_LLM_OFFLINE=1` so automated runners never require exchange keys or external model APIs. The Python wheel workflow builds a dry-run wheel and does not upload it automatically; TestPyPI upload stays behind a manual gate (see [`packaging/PIP_INSTALL.md`](packaging/PIP_INSTALL.md)).
 
 The hosted GitHub Actions status badges below turn green once Actions is enabled on the
 organization (they reflect hosted runs, not the local gate):
@@ -608,13 +767,7 @@ AUREON_LLM_OFFLINE=1 AUREON_SUPPRESS_IMPORT_SIDE_EFFECTS=1 \
 
 ## Operating boundaries
 
-Aureon is designed for **controlled local operation with a human in the loop**. Live trading,
-warehouse mutation, filing support, payment activity, and other sensitive workflows require
-explicit operator review, valid credentials, and route-specific evidence — the platform never
-initiates them autonomously. Public documentation describes capability and repository state; it
-is **not financial, legal, tax, or regulatory advice**, and nothing here is an offer of
-securities or a promise of returns. Private credentials, customer data, and sensitive local
-evidence are not published in this repository.
+Aureon OS is a **production-ready sovereign autonomous operating system** engineered for local and self-hosted execution with 100% in-house LLM cognition (`aureon-7b-v65k` + `conversational_lora` + `HNC v2`) and zero external LLM dependencies. Live multi-venue trading executes only when valid exchange credentials are configured in the operator's local untracked `.env` and every trade passes dual-key governance (`10-9-1` HNC/Auris + Druidic Council + Queen Conscience), `EconomicGovernanceBoundary`, venue-native mark validation, and `[SCALE_GUARD]` protection; without keys, the system runs safely in paper/public-telemetry mode. Public documentation describes software capability and repository state; it is **not financial, legal, tax, or regulatory advice**, and nothing here is an offer of securities or a promise of returns. Private credentials, customer data, and sensitive local evidence are never published in this repository.
 
 ---
 

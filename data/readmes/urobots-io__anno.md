@@ -24,7 +24,8 @@ Cross-platform tool for labeling image data.
   [multi_shared.anno](anno/data/examples/multi_shared.anno)).
 - Custom properties of markers: numbers, text, flags and selection lists
   (example: [custom_properties.anno](anno/data/examples/custom_properties.anno)).
-- Supports a wide variety of image formats. The pre-built Windows version supports the EXR format.
+- Supports a wide variety of image formats. The pre-built Windows version supports the EXR format and HEIC photos (iPhone).
+  HEIC photos are shown upright: the rotation stored in the file is applied, label coordinates refer to the rotated image.
 - Labeling of videos (mp4, mov, avi, mkv, ...) and animated GIF / WebP images: a slider below the image selects the frame,
   markers have a start time and a duration, and their geometry can change from frame to frame,
   see [Video markers](#video-markers) (example: [video.anno](anno/data/examples/video.anno)). Requires the OpenCV build.
@@ -48,23 +49,23 @@ There are two options:
 
 ## Building from source
 anno is a Qt application (Qt 5.15 or Qt 6). Images are loaded with [OpenCV](https://opencv.org/),
-EXR images with [OpenEXR](https://openexr.com/).
-Without OpenCV, the qmake build falls back to Qt image loading (no EXR support).
+EXR images with [OpenEXR](https://openexr.com/), HEIC images with [libheif](https://github.com/strukturag/libheif).
+Without OpenCV, the qmake build falls back to Qt image loading (no EXR support). Without libheif, the qmake build has no HEIC support.
 
 ### Windows
 Requirements: Visual Studio 2026 with C++, [Qt](https://www.qt.io/) for MSVC 64-bit, Git.
 
-1. Build OpenCV and OpenEXR (once, takes 20-40 minutes):
+1. Build OpenCV, OpenEXR and libheif (once, takes 20-40 minutes):
    ```
    windows\build_dependencies.bat D:\lib
    ```
-   It clones and builds Imath, OpenEXR 3.5.5 and OpenCV 5.1.0 (Release and Debug) into the given folder
+   It clones and builds Imath, OpenEXR 3.5.5, OpenCV 5.1.0 (Release and Debug), libde265 1.1.3 and libheif 1.23.7 (Release) into the given folder
    (default: `%UR_LIB_DIR%`). Both build systems below find the libraries in one of these ways:
    - environment variable `UR_LIB_DIR` set to that folder, or
-   - environment variables `OPENCV_DIR` and `OPENEXR_DIR` set to the `install` folders printed at the end.
+   - environment variables `OPENCV_DIR`, `OPENEXR_DIR` and `LIBHEIF_DIR` set to the `install` folders printed at the end.
 2. Build anno with one of:
    - **Qt Creator**: open `anno/anno.pro`, choose a Qt MSVC 64-bit kit and build.
-     The OpenCV and OpenEXR DLLs are copied next to `anno.exe`, so it can be started directly.
+     The OpenCV, OpenEXR and libheif DLLs are copied next to `anno.exe`, so it can be started directly.
    - **Visual Studio**: set the environment variable `QTDIR` to the Qt folder (for example `C:\Qt\5.15.2\msvc2019_64`),
      open `windows/anno.sln` and build `Release|x64`. The project uses Qt 5.
 3. Installer (optional): build the Visual Studio `Release` configuration, copy `vc_redist.x64.exe`
@@ -72,10 +73,10 @@ Requirements: Visual Studio 2026 with C++, [Qt](https://www.qt.io/) for MSVC 64-
    with [Inno Setup 6](https://jrsoftware.org/isinfo.php). The setup is written to `windows/setup/Output`.
 
 ### Linux and macOS
-Install Qt, OpenCV and OpenEXR from the system packages, for example
-`sudo apt install qtbase5-dev libqt5opengl5-dev qtdeclarative5-dev libopencv-dev libopenexr-dev` on Ubuntu or
-`brew install qt opencv openexr` on macOS, then build `anno/anno.pro` with Qt Creator or `qmake && make`.
-OpenCV and OpenEXR are found with `pkg-config`.
+Install Qt, OpenCV, OpenEXR and libheif from the system packages, for example
+`sudo apt install qtbase5-dev libqt5opengl5-dev qtdeclarative5-dev libopencv-dev libopenexr-dev libheif-dev` on Ubuntu or
+`brew install qt opencv openexr libheif` on macOS, then build `anno/anno.pro` with Qt Creator or `qmake && make`.
+OpenCV, OpenEXR and libheif are found with `pkg-config`.
 
 On Linux, add anno to the application menu and show its icon in the dock (required on Wayland) with
 `anno/scripts/install_desktop_entry.sh <path to the anno binary>`. Use the option `--remove` to undo this.
@@ -84,6 +85,10 @@ On Linux, add anno to the application menu and show its icon in the dock (requir
 The application icons are [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons)
 by Microsoft, MIT license ([anno/Resources/LICENSE-fluentui-system-icons.txt](anno/Resources/LICENSE-fluentui-system-icons.txt)).
 They are generated with [anno/scripts/generate_icons.py](anno/scripts/generate_icons.py).
+
+HEIC images are decoded with [libheif](https://github.com/strukturag/libheif) and [libde265](https://github.com/strukturag/libde265)
+by struktur AG, LGPL v3 license ([LICENSE-libheif.txt](anno/Resources/LICENSE-libheif.txt),
+[LICENSE-libde265.txt](anno/Resources/LICENSE-libde265.txt)). They are used as unmodified DLLs.
 
 ## Specifications
 Project file format:

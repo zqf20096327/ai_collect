@@ -245,6 +245,18 @@ $ uv run train_allegro_rotate.py --shape tetrahedron   # cube | tri_prism | tetr
 
 <img src="./assets/allegro/allegro_convergence.png" width="700px"></img>
 
+### Unitree G1 Rescue (wip)
+
+Dual-[Unitree G1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1) bridal-carry rescue (`train_unitree_g1_rescue.py`, submodules in `unitree_g1_rescue/`) — pure-learned hierarchical skill composition with a 2-eye head RGB [VisionSimba](https://pypi.org/project/x-mlps-pytorch/) + GRU student that carries a lax (`12 kg`) second G1 to variable sofas, sets it supine, retracts without contact, and backs `>= 5 ft` into standstill:
+
+```bash
+$ uv run train_unitree_g1_rescue.py
+```
+
+<a href="./assets/unitree_g1/unitree_g1_rescue.mp4"><img src="./assets/unitree_g1/unitree_g1_rescue.webp" width="500px"></img></a>
+
+<a href="./assets/unitree_g1/unitree_g1_rescue_heldout.mp4"><img src="./assets/unitree_g1/unitree_g1_rescue_heldout.webp" width="500px"></img></a>
+
 ## Citations
 
 ```bibtex

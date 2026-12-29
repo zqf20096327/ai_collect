@@ -5,79 +5,56 @@
 [![npm](https://img.shields.io/npm/v/@agentum-cloud/z0-sdk)](https://www.npmjs.com/package/@agentum-cloud/z0-sdk)
 [![license](https://img.shields.io/github/license/agentum-cloud/z0)](LICENSE)
 
-**Let AI build your business app, in code you can still read.**
+### AI agents can work in your business app. Your rules still decide.
 
-You describe your business: what an order is, who may pay it, what happens next. z0 runs the rest: the web API, sign-in, permissions,
-workflows, and a door for AI agents that obeys the same rules as people.
+If your AI agent is an employee, z0 is the workplace: the records, the workflows, and the rules.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/still-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/still-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/film-dark.webp">
+  <img src="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/film-light.webp" width="830" alt="A silent film of 99 seconds. Bob&#39;s AI tries to approve an invoice, and is refused with 403 and the name of the rule, only-an-owner.
+Then from the start: Lan has Claude Code build an invoice app, signs in, invites Bob, and chooses who may use the invoices. Bob writes one, and neither he nor his AI may approve it.
+Lan&#39;s AI writes a new rule. It counts once she has read it and put it in force, and Bob approves. A workflow waits three days and survives a restart. An invoice tells who did what.">
+</picture>
+
+Alice wrote an order, so she cannot pay it. Neither can her AI agent. Bob can. [How](#a-mistake-it-stops)
+
+z0 is an open-source Go framework for business apps, on PostgreSQL. You say what an order is and what can be done to it. z0 serves the API,
+the screens, the sign-in, the workflows and a door for AI agents, and asks the same rules at every one of them.
+
+**[Try it](#try-it)** · [What you get](#what-you-get) · [Roadmap](docs/roadmap.md)
+
+z0 is not 1.0, and [some things are missing](#what-is-missing). Much of it was written with AI, so [it is checked hard](#why-trust-it).
+
+| | You | For example |
+|---|---|---|
+| **1** | Say what you work with. Your AI writes it down in Go | "An order has a customer and a total. It can be paid, shipped, cancelled." |
+| **2** | Choose who may do what, on a screen | "Nobody pays an order they wrote." |
+| **3** | Let people and AI in | One set of records, one set of rules |
+
+## Why z0
+
+AI can build an app in an afternoon. Who checks it? z0 holds the code that is the same in every app once, where it can be checked properly.
+Your AI writes only what is special about your business.
+
+| Without z0 | With z0 |
+|---|---|
+| Your AI writes a permission check for every endpoint. One forgotten check is a hole | One rule, asked on every path |
+| You hide the button, but the API still takes the request | The API refuses it too, from a person or an AI, and names the rule |
+| An AI changes who may do what, and you find out later | It waits for a person's yes, who reads what would change |
+| Data, permissions and automation are three systems, glued together | One model: a rule reads your fields, and every step of a workflow asks your rules |
+
+## A mistake it stops
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screens/order-alice-dark.webp">
-  <img src="docs/screens/order-alice-light.webp" width="413" alt="Alice wrote this order, so she gets no Pay. Her screen of the new order SO-2026-0199 has Edit, Cancel, and a menu that holds Delete alone.">
+  <img src="docs/screens/order-alice-light.webp" width="413" alt="Alice wrote this order, so she gets no Pay. Her screen of the new order SO-2026-0199 says: not possible for you now, Pay: âNot by who wrote itâ, with a link to the rule. It has Edit, Cancel, and a menu that holds Delete alone.">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screens/order-bob-dark.webp">
   <img src="docs/screens/order-bob-light.webp" width="413" alt="Bob did not write it, so he may pay it. His screen of the same order has one button, Pay.">
 </picture>
-
-One order, two people, one rule. [How](#a-mistake-it-stops)
-
-z0 is an open-source web framework in Go, on PostgreSQL. Your app is code and rules in your own repository, and its screens are drawn from
-them. z0 is not 1.0, and [some things are missing](#what-is-missing). Much of it was written with AI, so [it is checked hard](#why-trust-it).
-
-**[Try it](#try-it)** · [How much code](#how-much-code-is-that) · [Roadmap](docs/roadmap.md)
-
-## Why z0 exists
-
-AI can build an app in an afternoon. Who checks it?
-
-In a general framework, your AI writes every endpoint, every permission check and every test. It spends tokens to write them, and again
-each time it reads them. One forgotten check is a hole. A few months later nobody controls the code, the AI included.
-
-Most of that code is the same in every app. So z0 holds it once, where it can be checked properly. Your AI writes only what
-is special about your business.
-
-## Declare once, get all of this
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/declare-once-dark.svg">
-  <img src="docs/diagrams/declare-once-light.svg" width="830" alt="Declare once. On the left you declare an order: its number, status, total and contact, and what can be done to it: pay, ship, cancel and return.
-From that z0 serves an API with OpenAPI 3.1, links and actions in answers (HATEOAS), and tools for AI agents through an MCP server.
-Also included: a policy engine that takes your rules as data, a workflow engine that takes your steps as data, and sign-in with OIDC for people and AI.
-Under both stand the screens: lists, forms and approvals, on a desk and a phone. Rules and workflows are changed through the same API and MCP.">
-</picture>
-
-| You get | What it does for you |
-|---|---|
-| **A web API** with OpenAPI 3.1 | Any website, phone app or program can use your app. |
-| **Answers that show the next step** (HATEOAS) | Each record says what this caller may do with it now |
-| **Screens** ([z0 UI](docs/ui.md)) | A module you add: lists, forms, approvals and your rules in sentences, with no front end to write. [A page of your own](docs/ui.md#a-page-of-your-own) stands beside them |
-| **An MCP server** | AI agents work in your app with two tools, `open` and `run` |
-| **Sign-in for people and AI** | A module you add: passwords, passkeys, second factors, API keys, OAuth and OpenID Connect. An AI gets in with its person's consent, and only the scopes granted |
-| **A policy engine** | Who may do what is data. Everything is closed until a rule opens it |
-| **A workflow engine** | Steps that wait for days, survive a restart, undo, and run on a schedule |
-| **What bigger companies ask for** | Approval by a second person, a history of changes (a module), encrypted secrets |
-
-Rules and workflows are data, so a person, or an AI with a person's yes, changes them while the app runs.
-
-## One data model for everything
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/one-model-dark.svg">
-  <img src="docs/diagrams/one-model-light.svg" width="830" alt="One data model. A refund request holds an amount of 150, asked by Ann, status new. The same record feeds a rule and a workflow.
-The rule: a manager approves, never the one who asked. The workflow has four steps, each with an operation the API already has: Ann asks for a refund; over 100, it waits for a manager; the refund is paid; the customer gets mail.
-Rules are checked at every step.">
-</picture>
-
-Often data, permissions and automation are three systems, glued together. In z0 they are one model:
-
-- **Your data is ready for rules.** A rule can read the fields you declare, except secrets, files and free-form JSON.
-- **Your operations are ready for workflows.** Create, read, list, change, delete, or an action of your own such as `approve`: each can
-  be a step. Uploads, downloads and batches cannot.
-
-z0 checks each rule and each workflow against your app when it is saved, and every step of a workflow must pass the rules too.
-[examples/refund](examples/refund/README.md) runs this approval and payment.
-
-## A mistake it stops
 
 Alice writes an order. Somebody else must pay it. You hide her button, but the API still takes the request, from her or her AI agent.
 
@@ -99,7 +76,7 @@ func (Order) Writers() bool { return true }
 `Writers` remembers who wrote the order. Then one rule refuses `pay` to whoever wrote it, or had an agent write it:
 
 ```json
-{"key": "four-eyes", "then": {"effect": "deny"}, "when": {"all": [
+{"key": "not-by-who-wrote-it", "then": {"effect": "deny"}, "when": {"all": [
   {"field": "$request.action", "eq": "pay"},
   {"field": "$request.writers", "intersects": {"set": [
     {"ref": "$actor.id"}, {"ref": "$actor.via"}]}}]}}
@@ -112,7 +89,7 @@ Alice tries to pay, or sends her agent. Both get this:
   "code": "forbidden",
   "decision": "orders",
   "detail": "a policy refused the request",
-  "row": "four-eyes",
+  "row": "not-by-who-wrote-it",
   "status": 403,
   "title": "Forbidden"
 }
@@ -126,25 +103,63 @@ for a person's yes, so Bob reads what would change:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screens/rule-asked-dark.webp">
   <img src="docs/screens/rule-asked-light.webp" width="830" alt="What Bob reads: Put Order, version 2, in force? Asked by alice, through the agent alice-agent. What changes: 1 line.
-Four eyes is taken away: now somebody who asks to pay an order that they wrote, or had an agent write, is refused; after, there is no such line any more. At the foot are the buttons Approve and Reject.">
+âNot by who wrote itâ is taken away: now somebody who asks to pay an order that they wrote, or had an agent write, is refused; after, there is no such line any more. At the foot are the buttons Approve and Reject.">
 </picture>
 
 **Out of the box, one owner can still remove this rule alone,** in person. [One more rule](docs/policy.md#approvals) asks a second person
 for that too. [Run it](examples/orders/README.md), with these screens.
 
+## What you get
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/declare-once-dark.svg">
+  <img src="docs/diagrams/declare-once-light.svg" width="830" alt="Declare once. On the left you declare an order: its number, status, total and contact, and what can be done to it: pay, ship, cancel and return.
+From that z0 serves an API with OpenAPI 3.1, links and actions in answers (HATEOAS), and tools for AI agents through an MCP server.
+Also included: a policy engine that takes your rules as data, a workflow engine that takes your steps as data, and sign-in with OIDC for people and AI.
+Under both stand the screens: lists, forms and approvals, on a desk and a phone. Rules and workflows are changed through the same API and MCP.">
+</picture>
+
+| You get | What it does for you |
+|---|---|
+| **[Rules](docs/policy.md)** | Who may do what is data. Everything is closed until a rule opens it. Change a rule while the app runs: you, or your AI with your yes |
+| **[A history](docs/audit.md)** | An owner sees who did what, person or AI, on the page of each record |
+| **[Automation](docs/flow.md)** | Workflows that wait for days, survive a restart, undo, and run on a schedule. [A refund, approved and paid](examples/refund/README.md) |
+| **[Sign-in](docs/identity.md)** | People by password or passkey, AI agents by OAuth with their person's consent, programs by an API key |
+| **[Screens](docs/ui.md)** | Lists, forms and approvals, with no front end to write. [A page of your own](docs/ui.md#a-page-of-your-own) stands beside them |
+| **[A door for AI](docs/mcp.md)** | An MCP server with two tools, `open` and `run`. Each record says what this caller may do with it now |
+| **[A web API](docs/schema.md)** | OpenAPI 3.1, for any website, phone app or program |
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/rules-still-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/rules-still-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/rules-dark.webp">
+  <img src="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/rules-light.webp" width="413" alt="Change a rule while the app runs. Lan tells her AI: let Bob approve invoices up to 100. She reads what changes and puts it in force, and Bob has the button Approve.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/trail-still-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/trail-still-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/trail-dark.webp">
+  <img src="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/trail-light.webp" width="413" alt="See who did what, person or AI. The page of an invoice says that Bob approved it, and that it was made by Bob through an agent.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/sign-in-still-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/sign-in-still-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/sign-in-dark.webp">
+  <img src="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/sign-in-light.webp" width="413" alt="People, AI and programs sign in to the same app. Bob comes by the link of an invitation, Claude Code with Bob&#39;s yes, and a program with a key.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/workflow-still-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/workflow-still-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/workflow-dark.webp">
+  <img src="https://raw.githubusercontent.com/agentum-cloud/z0-media/main/v0.9.0/short/workflow-light.webp" width="413" alt="A workflow waits for days and survives a restart. It waits for an invoice until 31 December; the app is started again, and it waits still.">
+</picture>
+
 ## How much code is that?
 
-Our [example ERP](examples/erp/README.md) runs twenty business cases, from quotes to payroll, on **1,264 lines of Go, 138 of SQL and
-122 KB of rules and workflows written as JSON**. It stands on more than 50,000 lines of z0 that you neither write nor maintain.
+Our [example ERP](examples/erp/README.md) starts closed. Its tests run twenty cases, from quotes to payroll, on
+**1,283 lines of Go, 138 of SQL and 122 KB of rules and workflows written as JSON**. The owner puts them in force through the API in those tests.
 
-Its tests are not counted, its screens are [z0's](docs/ui.md), and its bank and other outside services are stand-ins. We have not built it
-in another framework to compare.
-
-## Who it is for
-
-- **You run a business** and build with AI. You read the rules on a screen; to change one, ask your AI, and see what changes before you
-  say yes.
-- **You code with AI.** You review business logic, not the hundredth permission check.
+That excludes test code and more than 50,000 lines of z0. [z0 UI](docs/ui.md) supplies the screens. Outside services are stand-ins.
 
 ## Try it
 
@@ -159,13 +174,19 @@ docker compose up
 When it says `serving`, open <http://localhost:8080/forgot> in Chrome or Firefox and give `owner@example.test`, the owner of this app. The code
 is in the inbox at <http://localhost:8025>: no mail leaves your machine. Choose a password, and sign in.
 
-Create an invoice and approve it. Then invite `bob@example.test` under People, Invitations, and open the link in his mail in a private window. He
-does not see your invoice, and cannot approve his own. Both rules are rows of `policy/seed.json`.
+Open Invoices. Nobody may use them until you choose: pick "Each their own", read the rule, and put it in force. Create an invoice and approve it.
+Then invite `bob@example.test` under People, Invitations, and open the link in his mail in a private window. He
+does not see your invoice, and cannot approve his own. You changed no file: the rule is data in your app.
 
 Now ask your coding agent there:
 
-> Read AGENTS.md. Add payments to invoices. Everyone signed in may read invoices and record a payment, but whoever wrote an invoice may
-> not record its payment. Prove both with a test.
+> Read AGENTS.md. Add an optional reference number to invoices. Show it in the list and on the page of an invoice, let me filter by the exact
+> number, and prove that an invoice from before the migration still loads.
+
+It changes the app and stops. Who may use what is not its work, and your rule stays as you chose it.
+
+To change a rule, choose another one under Rules, or write one [by hand](docs/by-hand.md). Or [let an AI draft it](docs/mcp.md#an-ai-that-operates-an-application): one that is connected to the running app,
+in a task of its own, even in the same conversation. What it saves waits for your yes.
 
 [One small app](docs/start.md) goes on from here.
 
@@ -193,8 +214,8 @@ A hole in z0 is a hole in every app on it. So:
 
 ## What works today
 
-The API, the agent tools, actions, approvals and flows are **Stable**: changed only with a warning. The modules, and how a rule is
-written, **work, but may change** before 1.0 ("Experimental" in [stability](docs/stability.md)).
+The API, the agent tools, how a rule is written, actions, approvals and flows are **Stable**: changed only with a warning. The modules
+**work, but may change** before 1.0 ("Experimental" in [stability](docs/stability.md)).
 
 <details><summary>Every feature, with its tests in the code and its laws in the model</summary>
 
@@ -218,12 +239,12 @@ written, **work, but may change** before 1.0 ("Experimental" in [stability](docs
 | [Your code after a save, again if it fails](docs/outbox.md) | [once a write](outbox_test.go "TestAHandlerGetsOneEventPerWriteAndNoActor"), [again](outbox_test.go "TestAFailingHandlerIsCalledAgainAndItsSiblingIsNot") | [Outbox](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Outbox.lean), [OutboxRows](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/OutboxRows.lean) |
 | [Flows that wait, undo and run on schedule](docs/flow.md) | [wait](flow_wait_test.go "TestWaitSurvivesRestart"), [undo](flow_undo_test.go "TestCompensateReverseOrder"), [schedule](flow_schedule_test.go "TestMissedWindowRunsOnce") | [FlowWait](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/FlowWait.lean), [FlowMoves](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/FlowMoves.lean), [Schedule](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Schedule.lean) |
 | [Files](docs/schema.md#files), kept in PostgreSQL | [PostgreSQL](internal/postgres/files_test.go "TestFilesContract") | [Files](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Files.lean) |
+| [A list of every operation](docs/schema.md#the-catalogue) | [list](catalogue_test.go "TestTheCatalogueRouteServesTheOperationsInOrder") | none |
 
 | Works, may change | Tests | Laws |
 |---|---|---|
 | [A history of changes](docs/audit.md) | [one row a write](contrib/audit/audit_test.go "TestEveryOperationLeavesOneRow") | [Audit](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Audit.lean) |
 | [Settings within limits](docs/settings.md) | [limits](contrib/settings/highimpact_test.go "TestAWriteIsHeldToTheBoundsAndInForceAtOnce") | [Settings](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Settings.lean) |
-| [A list of every operation](docs/schema.md#the-catalogue) | [list](catalogue_test.go "TestTheCatalogueRouteServesTheOperationsInOrder") | none |
 | [Files in S3](contrib/storage-s3/README.md) | [S3](contrib/storage-s3/s3_test.go "TestAppFilesInTheBucket") | none |
 | [Sign-in by your identity provider](docs/auth.md) | [a failure](auth_test.go "TestAuthTheVerifierCannotLetARequestThroughByFailing"), [discovery](contrib/identity/oidc/verify_test.go "TestDiscovery") | [OidcScope](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/OidcScope.lean) |
 | [Or by z0](docs/identity.md): passwords, passkeys, codes, API keys, OAuth provider | [password](contrib/identity/login_test.go "TestLoginRequiresAVerifiedEmail"), [passkey](contrib/identity/passkey_z0_test.go "TestEveryPasskeyCeremonyRequiresUserVerification"), [code](contrib/identity/mfa_z0_test.go "TestMFAStepOnce"), [key](contrib/identity/keys_core_z0_test.go "TestAKeyIsNeverWiderThanItsMinterAndNeverHoldsTheOldKeysScope"), [OAuth](contrib/identity/provider_fix_test.go "TestACodeIsIssuedOnceADenialConsumesAndAnExpiredOrSignedOutRequestIsGone") | [Tokens](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Tokens.lean), [Passkey](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Passkey.lean), [Otp](https://github.com/agentum-cloud/z0-laws/blob/main/Z0laws/Otp.lean) |
@@ -235,7 +256,7 @@ written, **work, but may change** before 1.0 ("Experimental" in [stability](docs
 ## More
 
 - [Start](docs/start.md), [data](docs/schema.md), [rules](docs/policy.md), [workflows](docs/flow.md), [AI agents](docs/mcp.md),
-  [sign-in](docs/identity.md), [operating](docs/operating.md), [balances](docs/balances.md), [plugins](docs/plugins.md), [relations](docs/relations.md),
-  [evaluating](docs/evaluating.md), [front ends](docs/frontend.md), [third party](THIRD_PARTY.md).
+  [sign-in](docs/identity.md), [deploying](docs/deploy.md), [operating](docs/operating.md), [balances](docs/balances.md), [plugins](docs/plugins.md),
+  [relations](docs/relations.md), [evaluating](docs/evaluating.md), [front ends](docs/frontend.md), [third party](THIRD_PARTY.md).
 - [Report a security problem](SECURITY.md), [contribute](CONTRIBUTING.md).
 - License: [Apache-2.0](LICENSE).

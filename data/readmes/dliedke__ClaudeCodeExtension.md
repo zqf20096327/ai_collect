@@ -27,6 +27,8 @@ Enjoying the extension? [Buy me a coffee](https://www.buymeacoffee.com/dliedke) 
 - **Integrated diff viewer** — For Git projects, the 📊 view shows uncommitted changes in a dedicated tab with search, double-click-to-open, and double-click-line-to-navigate. Optionally auto-opens when you send a prompt, and can track agent changes for per-file Keep/Undo review.
 
 - **Prompt history** — Last 50 prompts saved (with attached files). Browse with **Ctrl+Up / Ctrl+Down**; clear via right-click.
+- **Running subagents** — native mode shows what each Claude Code subagent is doing right now, and adds its report to the conversation when it finishes.
+- **Prompt suggestions** — Claude Code (experimentally also Qwen Code and Grok) suggests your next prompt in native mode; press **Tab** to use it.
 
 - **Claude Code, Codex and Devin session history** — 📜 toolbar button lists past sessions for the current workspace; view, rename, label, delete, or resume any session, including the most recent one. Works on Windows and WSL.
 
@@ -181,7 +183,7 @@ Pull requests for new features are welcome. Bug fixes too — if you find an iss
 
 A huge thank you to every developer who took the time to improve this extension with pull requests. Your features, fixes and ideas made it better for everyone!
 
-- [@Gh61](https://github.com/Gh61) — 30 PRs
+- [@Gh61](https://github.com/Gh61) — 35 PRs
 - [@ClaudioCas](https://github.com/ClaudioCas) — 13 PRs
 - [@rbuss93](https://github.com/rbuss93) — 13 PRs
 - [@MartinWooChina](https://github.com/MartinWooChina) — 6 PRs
@@ -201,6 +203,33 @@ A huge thank you to every developer who took the time to improve this extension 
 - [@wluisdev](https://github.com/wluisdev) — 1 PR
 
 ## Version History
+
+### Version 341.0
+- With the Classic icon style, the spinner in the chat's status line and on running tools now turns evenly, also while Visual Studio is busy.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#292).
+
+### Version 340.0
+- Claude Code chats in native mode now show each running subagent at the bottom of the chat, with what it is doing right now, how many tools it has used and for how long. When it finishes, it moves into the conversation together with its report.
+- Each running subagent has its own stop button, and **Stop** in the chat stays available while any subagent works, even after the answer is finished.
+- Reports of background subagents are now part of the conversation, also after resuming a session.
+- A resumed conversation no longer shows slash commands and model switches as raw tags.
+- On by default; turn it off with *Settings → Native mode → Show running subagents above the status line*.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#291).
+
+### Version 339.0
+- Next-prompt suggestions now also work with **Qwen Code** and **Grok** in native mode, under the same *Settings → Prompt → Suggest the next prompt* option.
+- Experimental: this has not been tested with the real Qwen Code and Grok yet. If it does not work, no suggestion appears and the chat is otherwise unaffected — please report it.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#290).
+
+### Version 338.0
+- Claude Code chats in native mode now suggest your next prompt after an answer: it appears dimmed in the empty prompt box, and **Tab** puts it there to edit or send.
+- On by default; turn it off with *Settings → Prompt → Suggest the next prompt*. Each suggestion uses a few extra tokens.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#289).
+
+### Version 337.0
+- *Keep last prompt visible* (Settings → Prompt) now also works in chat tabs: the empty message box shows the last prompt you sent in that chat, dimmed.
+- Prompts sent from additional chat tabs are now saved to the prompt history, so **Ctrl+Up** recalls them too.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#288).
 
 ### Version 336.0
 - Native mode can now search the conversation: press **Ctrl+F** in a chat (or right-click a message → *Find in chat*) to find text in your prompts, the agent's replies and tool calls.
@@ -1375,53 +1404,4 @@ Native mode now in beta phase
 - New **On Agent Finish** notification and actions, and a new **"@" file picker** in the prompt box.
 
 ### Version 10.75
-- Fixed the Claude Usage panel showing the claude.ai homepage and cookie banner instead of your usage, and not staying signed in across Visual Studio restarts.
-
-### Version 10.74
-- Added Antigravity to the marketplace tags so the extension is discoverable when searching for it.
-
-### Version 10.72
-- Fixed the Session History dialog showing "0 sessions found" when the project path contains non-English characters (e.g. Japanese) — the session list now loads correctly for these paths.
-
-### Version 10.71
-- New *Disable clipboard* option for machines where another app holds the clipboard.
-
-### Version 10.70
-- Fixed a system-wide input freeze while sending a prompt when another app was using the clipboard.
-
-### Version 10.69
-- Fixed the Update Agent button for Antigravity — it now exits the agent correctly before updating, so the installer runs instead of being typed into the running agent.
-
-### Version 10.68
-- Fixed Devin not launching when a new solution is opened while the terminal was already running — it would fall back to a plain command prompt until you manually restarted the agent. Devin now loads automatically like the other providers.
-
-### Version 10.67
-- Sending no longer aborts when a clipboard manager briefly holds the clipboard, with strict checking available as an opt-in.
-
-### Version 10.66
-- Clicking the embedded terminal now brings Visual Studio to the foreground even when another app is on top.
-
-### Version 10.65
-- Internal build fix for the editor context menu registration. No user-facing changes.
-
-### Version 10.64
-- XAML controls and their code-behind moved into a dedicated UI/ folder. No user-facing changes.
-
-### Version 10.63
-- Internal source tree reorganized into Controls/, ToolWindows/, Models/, and Package/ folders for easier navigation. No user-facing changes.
-
-### Version 10.62
-- Splitter between terminal and prompt can now be dragged fully to the top or bottom to hide either panel.
-
-### Version 10.61
-- Auto-reopened **Claude Usage** tab no longer steals focus on solution load.
-
-### Version 10.60
-- **Show Usage** menu item now displays a checkmark when the usage view is open.
-
-### Version 10.59
-- Consolidated layout, terminal type, theme, send behavior, auto-zoom, and auto-open changes into a single **Settings...** dialog in the ⚙ menu.
-- Added an opt-out for the "Theme Changed" restart prompt for users who auto-switch themes when debugging.
-
-### Version 10.58
-- README cleanup: trimmed version history to user-visible features. Fixed outdated *
+- Fixed the Claude Usage panel showing the

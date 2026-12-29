@@ -136,6 +136,9 @@ The official SDKs therefore work unchanged. Configure their base URLs as follows
 - TrustedRouter
 - AI/ML API
 - Atlara
+- Fluence
+- Entrim
+- Cortecs
 - Chutes
 - CoreWeave
 - AssetFeed
@@ -147,6 +150,7 @@ The official SDKs therefore work unchanged. Configure their base URLs as follows
 - Mistral AI
 - Xiaomi MiMo
 - OpenCode Go
+- CommandCode
 - Azure OpenAI
 - Oracle
 - Ollama

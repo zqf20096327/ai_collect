@@ -4,12 +4,12 @@
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&pause=1000&center=true&vCenter=true&width=900&lines=AI+Research+Engineer;Software+%26+Frontend+Developer;Deep+Learning+Specialist;Speech+%26+Computer+Vision;Building+Practical+AI+Systems)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&pause=1000&center=true&vCenter=true&width=900&lines=AI+Research+Engineer;Software+Developer;Deep+Learning;Speech+Processing;Computer+Vision;Building+Practical+AI+Systems)](https://git.io/typing-svg)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ahmad-jeddizahed)
 [![ORCID](https://img.shields.io/badge/ORCID-Research_Profile-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0006-7014-5944)
 [![Email](https://img.shields.io/badge/Email-Reach_Out-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jeddi.dev@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AhmadJeddi)
+[![Discussions](https://img.shields.io/badge/Discussions-Join-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AhmadJeddi/AhmadJeddi/discussions/1)
 
 </div>
 
@@ -17,11 +17,11 @@
 
 ## 👋 About Me
 
-I am a **Computer Engineering graduate, AI Research Engineer, and Developer** focused on building practical software and deep learning systems through research, development, and experimentation.
+I am an **AI Research Engineer and Software Developer** with a background in Computer Engineering, focused on deep learning, speech processing, and computer vision.
 
-My research interests include **Speech Processing**, **Computer Vision**, and **efficient AI systems**, with a focus on representation learning and reproducible experiments.
+I work with **Python and PyTorch** to develop and experiment with AI models, while also building practical applications and web interfaces using **JavaScript and TypeScript**.
 
-Currently, I am a member of an applied AI team, collaborating on real-world AI solutions in computer vision and speech processing.
+I am currently pursuing an **M.Sc. in Information Technology (Digital Transformation)** at Azarbaijan Shahid Madani University. I earned my **B.Sc. in Computer Engineering** from Malayer University.
 
 ---
 
@@ -33,44 +33,38 @@ Currently, I am a member of an applied AI team, collaborating on real-world AI s
 
 ---
 
-## 🔬 Research Interests
+## 🔬 Research
 
-Deep Learning • Speech Processing • Computer Vision • Representation Learning • Efficient AI Systems
+### 🎙️ Speech Emotion Recognition
 
----
+I investigated the impact of different speech representations on emotion classification by comparing **Log-Mel spectrograms** with **WavLM embeddings** across the RAVDESS, TESS, and SAVEE datasets.
 
-## ⭐ Featured Projects
+The experiments used a shared **1D-CNN architecture** enhanced with **Efficient Channel Attention (ECA)** and **GeM pooling**, focusing on classification performance and computational efficiency.
 
-### 🔬 Research & AI
-
-### 🎙️ Speech Emotion Recognition Framework
-
-A research framework comparing **Log-Mel** and **WavLM** representations using lightweight deep learning architectures.
-
-**Concepts:** CNN • ECA Attention • GeM Pooling • Self-Supervised Learning • Representation Efficiency
-
-> *Research manuscript submitted for peer review.*
+*Research manuscript submitted for peer review.*
 
 ### 🌱 [Plant Disease Classification](https://github.com/AhmadJeddi/Plant-Disease-Classification)
 
 A deep learning framework for plant disease classification using **ResNet50 with DCBAM attention refinement** on the PlantVillage dataset.
 
-The project investigates attention-based feature enhancement for image classification and demonstrates a reproducible PyTorch training and evaluation pipeline.
+The model was evaluated on 10,709 test images across 38 classes, achieving **99.65% accuracy** and **99.47% macro F1-score**.
 
-**Technologies:** PyTorch • ResNet50 • DCBAM • Computer Vision • Attention Mechanisms
-
-### 🧠 [ResNet-DCBAM](https://github.com/AhmadJeddi/Resnet-DCBAM)
-
-A modular PyTorch implementation of ResNet50 enhanced with Channel and Spatial Attention mechanisms inspired by CBAM.
-
-**Technologies:** PyTorch • CNN • Attention Mechanisms
+[See the evaluation results](https://github.com/AhmadJeddi/Plant-Disease-Classification#results) · [Explore the reusable ResNet50-DCBAM modules](https://github.com/AhmadJeddi/Resnet-DCBAM)
 
 ---
 
-### 💻 Software & Frontend
+## 💻 Software & Development
 
 <table width="100%">
 <tr>
+<td width="50%" valign="top">
+
+### 🧠 [AI Wallpaper Renamer](https://github.com/AhmadJeddi/AI-Wallpaper-Renamer)
+
+A local AI-powered tool that generates descriptive filenames for wallpapers based on their visual content.
+
+</td>
+
 <td width="50%" valign="top">
 
 ### 🛡️ [SafeIP](https://github.com/AhmadJeddi/SafeIP)
@@ -78,7 +72,9 @@ A modular PyTorch implementation of ResNet50 enhanced with Channel and Spatial A
 A lightweight network security checker that verifies your current IP location before accessing sensitive online services.
 
 </td>
+</tr>
 
+<tr>
 <td width="50%" valign="top">
 
 ### 📚 [JavaScript Notes](https://github.com/AhmadJeddi/javascript-notes)
@@ -86,22 +82,12 @@ A lightweight network security checker that verifies your current IP location be
 A structured collection of JavaScript concepts, examples, and best practices for learning and reference.
 
 </td>
-</tr>
 
-<tr>
 <td width="50%" valign="top">
 
 ### 🎓 [Educational Landing Page](https://github.com/AhmadJeddi/educational-landing-page)
 
 A responsive frontend project built with HTML5, CSS3, and JavaScript.
-
-</td>
-
-<td width="50%" valign="top">
-
-### 🎨 [Bootstrap Grid System](https://github.com/AhmadJeddi/Bootstrap-GridSystem)
-
-A lightweight responsive grid system inspired by Bootstrap, built using CSS and Sass.
 
 </td>
 </tr>
@@ -158,12 +144,6 @@ A lightweight responsive grid system inspired by Bootstrap, built using CSS and 
 ## 💡 Philosophy
 
 I believe impactful AI systems are built by combining research understanding, engineering discipline, and continuous experimentation.
-
----
-
-## 💬 GitHub Discussions
-
-Have a question, idea, or just want to talk? [Join the discussion →](https://github.com/AhmadJeddi/AhmadJeddi/discussions/1)
 
 <div align="center">
 <img src="https://user-images.githubusercontent.com/74038190/216656967-625b2a52-e638-4c21-a8ae-180560386f96.gif" width="160" />

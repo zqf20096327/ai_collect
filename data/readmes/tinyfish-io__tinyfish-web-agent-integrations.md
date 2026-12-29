@@ -15,6 +15,7 @@ Choose your platform below, or follow the [API quick start](https://docs.tinyfis
 | Integration | What it adds |
 |---|---|
 | [Claude](./claude) | Hosted MCP tools and skills for Claude Code, Claude.ai, Claude Desktop, and Cowork. Covers search, page extraction, automation, browser control, and monitoring. |
+| [Codex](./codex) | Repository-managed plugin for TinyFish hosted MCP tools, with OAuth sign-in. |
 | [Grok](./grok) | Grok Build plugin with hosted MCP tools and skills for web research, automation, authenticated sites, browser control, and monitoring. |
 | [Kiro](./kiro) | Kiro power with hosted MCP tools and six skills for web research, automation, authenticated sites, browser control, and monitoring. |
 | [OpenClaw](./openclaw) | `@tiny-fish/openclaw-plugin`: Search and Fetch providers behind OpenClaw's built-in `web_search` and `web_fetch` tools. |
@@ -29,8 +30,10 @@ Choose your platform below, or follow the [API quick start](https://docs.tinyfis
 | [LangChain](./langchain) | `langchain-tinyfish`: Search, Fetch, Web Agent, and Browser tools, with async support and progress streaming inside LangGraph. |
 | [Google ADK](./google-adk) | `tinyfish-adk`: seven function tools for search, extraction, browser sessions, automation, and run management. |
 | [Vercel AI SDK](./ai-sdk) | `@tiny-fish/ai-sdk`: `tinyfishSearch` and `tinyfishFetch` tools for `generateText`, `streamText`, and agents on AI SDK 5, 6, and 7. |
+| [LangChain.js](./langchain-js) | `@tiny-fish/langchain`: `TinyFishSearch` and `TinyFishFetch` tools for LangChain.js and LangGraph.js agents. |
 | [Pydantic AI](./pydantic-ai) | `pydantic-ai-tinyfish`: a `TinyFish` capability with Search, Fetch, and Web Agent tools and instructions; works in agent specs. |
 | [LlamaIndex](./llama-index) | `llama-index-tools-tinyfish`: `TinyFishToolSpec` with Search, Fetch, and Web Agent tools, sync and async. |
+| [OpenAI Agents SDK](./openai-agents) | `openai-agents-tinyfish`: `tinyfish_search()` and `tinyfish_fetch()` function tools for `Agent` and `Runner`. |
 
 ### Backend platforms
 

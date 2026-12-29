@@ -87,6 +87,17 @@ Change them in `one-box/settings.env` or in front of the command, for example `U
 | `GUARD_MIB` | 6144 | Stops the engine when free memory drops below this |
 | `MODELS` | `one-box/models` | Where the weights go |
 
+The API also takes two fields that benchmarks need:
+
+- `cache_salt` keeps stored prompts apart. Only requests with the same value reuse each other's.
+- `echo` with `logprobs` and `max_tokens: 1` on `/v1/completions` returns the log-probability of every prompt token.
+
+Some DGX Sparks switch off under a heavy GPU load, and NVIDIA's advice is to [lower the maximum GPU clock](https://forums.developer.nvidia.com/t/378315). My machine runs with this cap, which lasts until the next reboot:
+
+```bash
+sudo nvidia-smi -lgc 300,2200   # undo: sudo nvidia-smi -rgc
+```
+
 ## Commits
 
 The first commit is fly9i's engine. Every commit after it describes one change and the setting that controls it.

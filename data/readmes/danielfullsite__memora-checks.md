@@ -4,7 +4,7 @@
 </h1>
 
 <p align="center">
-  <strong>Regression testing for RAG and document search.</strong>
+  <strong>Open source retrieval regression testing for RAG and document search, on your machine and in CI.</strong>
 </p>
 
 <p align="center">
@@ -33,6 +33,19 @@
   English · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
 </p>
 
+<details>
+<summary>Check one change in your own app · free pilot</summary>
+
+Already have search results from two versions? [Open the demo](https://danielfullsite.github.io/memora-checks/try/#en) and choose **Try one question**. No install or new searches needed.
+
+1. Pick one question and a verified source. Give each document the same alias in both runs.
+2. Enter the rankings and set `k` to the number of results your app uses. For example, with `k = 2`, source `D2` drops out when `D2 D1 D3` becomes `D1 D3 D2`.
+3. Confirm the method and choose **Compare locally**. Use **Save pair with IDs** to check the next update. Keep that file private.
+
+Want help with two changes? [Request a free pilot](https://github.com/danielfullsite/memora-checks/issues/159) with just your workflow, reviewer role and possible start week. Leave out questions, files and IDs.
+
+</details>
+
 <p align="center">
   <a href="examples/lancedb-upgrade/README.md">
     <picture>
@@ -58,6 +71,63 @@
 - **Text, JSON, CSV or HTML.** The HTML report is a single file you can open and share.
 - **Runs on your machine.** No dependencies, no account and no API key.
 
+## A comment on each pull request
+
+> ### 🔴 Memora: 2 of 10 search tests got worse
+> 8 still find their source.
+>
+> **Do you ship to Canada?**<br>
+> Before: `shipping.md` came 1st<br>
+> Now: nothing is found
+
+One comment per pull request, updated on each push, also for pull requests from forks. When nothing gets worse or better, only the green check. ([See it on a made-up shop](https://github.com/danielfullsite/memora-demo/pull/1))
+
+**From the GitHub website, with nothing to install.** For Python projects. Add these two files, and change `my_app.search:search` to your own search function.
+
+```yaml
+# .github/workflows/retrieval-check.yml
+name: Retrieval check
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: danielfullsite/memora-checks@v0.1.20
+        with:
+          search: my_app.search:search
+```
+
+```yaml
+# .github/workflows/memora-comment.yml
+name: Memora comment
+on:
+  workflow_run:
+    workflows: [Retrieval check]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: danielfullsite/memora-checks@v0.1.20
+```
+
+It drafts the questions from the headings of your documents and compares each pull request with its target branch. Drafts never block a merge. [Options, permissions and limits](docs/guides/github-action.md)
+
+**From your computer**, if your search needs a client, a key or an index, or if you want to choose the questions first:
+
+```sh
+pip install memora-checks
+memora-checks init
+```
+
+It finds your search, drafts the questions and writes the workflows. [How it works](docs/guides/pr-comment.md)
+
 ## Installation
 
 ```sh
@@ -68,6 +138,8 @@ npm install --save-dev memora-checks       # Node.js 20 or later
 If `pip` answers `externally-managed-environment`, create a virtual environment first: `python3 -m venv .venv && . .venv/bin/activate`.
 
 Can't add a package to your CI? [Copy one Python file](docs/guides/copy-one-file.md) into your repository instead.
+
+Working with a coding agent? [AGENTS.md](AGENTS.md) has the steps and what it should ask you first.
 
 To try it on a small made-up example before you add it to a project:
 
@@ -148,6 +220,11 @@ npx memora-checks before.jsonl after.jsonl --k 5
 
 Already have result files? [Map your own JSON or JSONL fields](python/README.md#your-own-result-file) instead of recording again.
 
+```sh
+memora-checks before.json after.json --k 5 \
+  --fields rows=results,id=query_id,relevant=gold,retrieved=ids
+```
+
 ## Continuous integration
 
 Commit `before.jsonl` and compare it with every pull request. The job fails when a question loses its source. Use a test index that the job can build or reach.
@@ -221,4 +298,4 @@ Ran it on your own project? [Tell us what it found](https://github.com/danielful
 
 ## License
 
-[Apache-2.0](LICENSE). Memora Core and Cloud are separate, proprietary products and are not required.
+[Apache-2.0](LICENSE). Made by [Memora](https://memora.services). The separate [Memora Core reference implementation](https://github.com/danielfullsite/memora-core) is also available under Apache-2.0. Checks runs locally without a Memora Cloud account. Hosted services and private modules are outside this distribution.

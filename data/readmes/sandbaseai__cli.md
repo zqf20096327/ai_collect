@@ -1,36 +1,52 @@
+<h1 align="center">SandBase CLI and MCP server</h1>
+
 <p align="center">
-  <h1 align="center">@sandbaseai/cli</h1>
-  <p align="center">
-    <strong>SandBase CLI and MCP server for 26 AI clients. Search 4,500+ models and APIs, inspect prices, and track runs from your terminal.</strong>
-  </p>
-  <p align="center">
-    English | <a href="./README.zh-CN.md">中文</a> | <a href="./README.ja.md">日本語</a> | <a href="./README.ko.md">한국어</a> | <a href="./README.es.md">Español</a> | <a href="./README.fr.md">Français</a> | <a href="./README.de.md">Deutsch</a> | <a href="./README.pt-BR.md">Português</a>
-  </p>
-  <p align="center">
-    <a href="https://github.com/sandbaseai/cli/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/sandbaseai/cli"></a>
-    <a href="https://github.com/sandbaseai/cli/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sandbaseai/cli/actions/workflows/ci.yml/badge.svg"></a>
-    <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.sandbaseai%2Fcli"><img alt="Official MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-listed-5a67d8"></a>
-    <a href="https://tensorblock.co/mcp/servers/github-sandbaseai-cli-c4e113db"><img alt="Indexed on TensorBlock MCP Index" src="https://mcp-index.tensorblock.co/v1/servers/github-sandbaseai-cli-c4e113db/badge.svg"></a>
-    <a href="https://github.com/sandbaseai/cli/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/sandbaseai/cli"></a>
-    <a href="https://github.com/sandbaseai/cli/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sandbaseai/cli?style=social"></a>
-  </p>
+  <strong>Connect 27 AI clients with @sandbaseai/cli. Search 5,200+ models and APIs, inspect prices, and track runs from your terminal.</strong>
+</p>
+<p align="center">
+  English | <a href="./README.zh-CN.md">中文</a> | <a href="./README.ja.md">日本語</a> | <a href="./README.ko.md">한국어</a> | <a href="./README.es.md">Español</a> | <a href="./README.fr.md">Français</a> | <a href="./README.de.md">Deutsch</a> | <a href="./README.pt-BR.md">Português</a>
+</p>
+<p align="center">
+  <a href="https://github.com/sandbaseai/cli/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/sandbaseai/cli"></a>
+  <a href="https://github.com/sandbaseai/cli/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sandbaseai/cli/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.sandbaseai%2Fcli"><img alt="Official MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-listed-5a67d8"></a>
+  <a href="https://tensorblock.co/mcp/servers/github-sandbaseai-cli-c4e113db"><img alt="Indexed on TensorBlock MCP Index" src="https://mcp-index.tensorblock.co/v1/servers/github-sandbaseai-cli-c4e113db/badge.svg"></a>
+  <a href="https://github.com/sandbaseai/cli/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/sandbaseai/cli"></a>
+  <a href="https://github.com/sandbaseai/cli/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sandbaseai/cli?style=social"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 4,500+ AI models and APIs" width="100%">
+  <a href="https://sandbaseai.github.io/cli/#install">Install CLI</a> ·
+  <a href="https://sandbaseai.github.io/cli/guides/">Find your client</a> ·
+  <a href="https://sandbaseai.github.io/cli/catalog/">Search without sign-in</a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 5,200+ AI models and APIs" width="100%">
 </p>
 
 ---
 
 ## Start here
 
-**Try it without installing anything or getting an API key.** [Search models and APIs](https://sandbaseai.github.io/cli/catalog/) or [estimate a Qwen text request](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000). Change the input from 32,000 to 8,000 tokens to compare costs. The calculator uses a price snapshot and makes no model calls.
+[Connect one client](handbook/first-client.md) · [Check pricing and troubleshoot](handbook/price-check.md) · [Choose a media model](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/media-selection.md) · [Build semantic search](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/semantic-search.md)
 
-[Try Exa web search](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Under `exa/search`, expand **Input types and inspection commands** and select **Load input types and limits** to verify that `query` is a required string. If you’re signed in to the CLI, copy `sandbase inspect exa/search` to check live pricing without running a search.
+<details>
+<summary>Explore the catalog without installing the CLI</summary>
 
-Local CLI and MCP setup requires **Node.js 20 or newer**. Use CLI / MCP to connect your AI tools, or discover and call APIs directly from your terminal.
+[Search the catalog](https://sandbaseai.github.io/cli/catalog/) without a key. These examples make no model or data API calls.
 
-- **Client setup and troubleshooting** [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [Fix API key errors and HTTP 401](https://sandbaseai.github.io/cli/api-key/)
+- [Compare Qwen costs](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen). Change the input from 32,000 to 31,999 tokens to check the estimate across a pricing tier.
+- [Find models with vision and tool calling](https://sandbaseai.github.io/cli/catalog/#filters=q=vision+models+tool+calling&sort=input&limit=5). Review five matches by base input price and open **Code examples**.
+- [Inspect Exa Search inputs](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Expand **Input types and inspection commands**, then select **Load input types and limits** to see that `query` is a required string.
+
+After signing in, run `sandbase inspect exa/search` to check live pricing without running a search. [CLI pricing guide](https://sandbaseai.github.io/cli/search/)
+
+</details>
+
+Local CLI and MCP setup requires **Node.js 20 or newer**. Check with `node --version`. Use CLI / MCP to connect your AI tools, or discover and call APIs directly from your terminal.
+
+- **Client setup and troubleshooting** [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [Fix API key errors and HTTP 401](https://sandbaseai.github.io/cli/api-key/)
 - **Website, API or agent setup**: [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart).
 - **Python, TypeScript, Go and HTTP examples**: [SandBase SDK and catalog repository](https://github.com/sandbaseai/sandbase).
 - **Reusable workflows and browser utilities**: [Skills](https://www.sandbase.ai/skills) · [Tools](https://www.sandbase.ai/tools).
@@ -54,50 +70,54 @@ It reads the SandBase Skill, runs `connect` itself, and asks you to approve one 
 ```sh
 npm install -g @sandbaseai/cli@latest
 sandbase --version
-sandbase catalog --json
-sandbase connect
 ```
 
-**Want to connect just one client?** Replace the final command above with the following example for [MiniMax Code](https://sandbaseai.github.io/cli/?client=minimax-code#install). If no browser opens, use the printed link on a trusted device. [GitHub v0.3.18](https://github.com/sandbaseai/cli/releases/tag/v0.3.18) adds a read-only setup menu. Run `sandbase` in a terminal to choose your client.
-
-```sh
-sandbase connect --client minimax-code
-```
-
-[Choose your client and copy its setup commands](https://sandbaseai.github.io/cli/#install). Homebrew can lag behind GitHub releases. Check `brew info sandbaseai/tap/sandbaseai-cli` before installing if you need MiniMax Code (v0.3.15+).
-
-[Resume an interrupted download or install without sudo on macOS or Linux](https://sandbaseai.github.io/cli/#resume).
-
-[Check an API price without running it](https://sandbaseai.github.io/cli/#inspect) or [browse the offline catalog without a key](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md).
+If a mirror returns `E404` for the CLI archive and your network permits public npm access, retry the installation with `npm install -g --registry=https://registry.npmjs.org @sandbaseai/cli@latest`. This leaves your registry settings unchanged. Run `sandbase --version` to verify the install.
 
 Or install the official Homebrew formula on macOS or Linux:
 
 ```sh
 brew install sandbaseai/tap/sandbaseai-cli
+sandbase --version
+```
+
+With v0.3.30 or later, run `sandbase catalog` to browse clients by setup method. Preview the steps for Codex with `sandbase catalog --client codex`. Both commands work offline without changing your configuration.
+
+For older versions or scripts, use the JSON list.
+
+```sh
+sandbase catalog --json
+```
+
+**[Choose one client](https://sandbaseai.github.io/cli/#connect)** · Example for MiniMax Code
+
+```sh
+sandbase connect --client minimax-code
+```
+
+**Alternatively, set up eligible detected clients automatically**
+
+```sh
 sandbase connect
 ```
 
+Approve the browser sign-in. If no browser opens, use the printed link on a trusted device. Restart the client and start a new session to load the SandBase tools.
 
-Approve the browser authorization once; each supported client can then discover,
-inspect, and run available SandBase models and APIs through the local MCP bridge.
-Start a new session afterwards so the `sandbase_*` tools load.
+Homebrew can lag behind GitHub releases. Check `brew info sandbaseai/tap/sandbaseai-cli` before installing if you need MiniMax Code (v0.3.15+).
 
-To verify v0.3.22 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.
+[Recover from a GitHub download timeout, npm E404 or permission error on macOS or Linux](https://sandbaseai.github.io/cli/#resume) · [Windows PowerShell installation and permission errors](https://sandbaseai.github.io/cli/windows/).
+
+[Check an API price without running it](https://sandbaseai.github.io/cli/#inspect) or [browse the offline catalog without a key](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md).
+
+To verify v0.3.38 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.
 
 ```sh
-V=0.3.22
+V=0.3.38
 curl -fL -O "https://github.com/sandbaseai/cli/releases/download/v$V/sandbaseai-cli-$V.tgz"
 openssl dgst -sha256 "sandbaseai-cli-$V.tgz"   # compare against the checksum on the release page
 ```
 
 Only after the digest matches, run `npm install -g "./sandbaseai-cli-$V.tgz"` and check `sandbase --version`.
-
-Want to inspect compatibility before signing in or changing configuration? The
-client catalog is a read-only command — it writes nothing and needs no account:
-
-```sh
-sandbase catalog --json
-```
 
 <p align="center">
   <a href="https://static.sandbase.ai/blog/screenshots/sandbase-cli-mcp-bridge-25-ai-clients/catalog-audit-5eea5978a1ed.webp"><img src="https://static.sandbase.ai/blog/screenshots/sandbase-cli-mcp-bridge-25-ai-clients/catalog-audit-5eea5978a1ed.webp" alt="Read-only SandBase CLI catalog audit showing 26 client targets" width="49%"></a>
@@ -113,10 +133,12 @@ Homebrew users can run the same read-only check with `sandbase catalog --json`.
 |---|---|
 | Data APIs — search, social, scraping, e-commerce, finance | 100 free calls/day per organization, then paid per call (price shown by `sandbase inspect`) |
 | Discovery, inspection, run status, balance, file upload | **Free** |
-| Models — LLM, image, video, audio | Paid per call or per million tokens |
+| Models — LLM, image, video, audio | Per call, per million tokens, or based on inputs. See [audio and text cost examples](handbook/price-check.md). |
 
-`sandbase inspect <tool>` always shows the current price before you run anything;
-data APIs covered by the daily allowance also show `pricing.free_quota`. The 100
+When the service flags a listing as coming soon, `search` labels it and `inspect` omits run examples. In `inspect --json`, check for `status: "coming_soon"` before using `cli` or `example_arguments`.
+
+Use `sandbase inspect <tool>` to check current pricing before a call.
+Data APIs covered by the daily allowance also show `pricing.free_quota`. The 100
 free calls are shared across eligible data APIs and reset at 00:00 UTC; after
 that, calls are billed per call. `sandbase balance --json` shows today's remaining free
 calls as `free_api_quota`. Prices can change, so trust the live response over
@@ -213,35 +235,21 @@ catalog example, read the [GitHub connector discover-and-inspect dogfooding note
 
 ---
 
-## Supported Clients (26 Targets)
+## Supported Clients (27 Targets)
 
-Works with every major AI coding tool:
+<!-- client-catalog -->
+Choose a client to see its setup commands. Only the first group supports automatic detection.
 
-| Auto-configured | Manual setup |
-|-----------------|--------------|
-| Cursor, Cursor CLI | ChatGPT |
-| Claude Code | Claude Desktop |
-| Codex | |
-| Kiro IDE, Kiro CLI | |
-| Windsurf | |
-| Gemini CLI | |
-| Amp | |
-| Warp | |
-| OpenCode, Qwen Code, Kimi CLI, MiniMax Code | |
-| Hermes, OpenClaw | |
+- **CLI adapters (19)**  [Codex](https://sandbaseai.github.io/cli/?client=codex#connect) · [Claude Code](https://sandbaseai.github.io/cli/?client=claude-code#connect) · [Cursor](https://sandbaseai.github.io/cli/?client=cursor#connect) · [Windsurf](https://sandbaseai.github.io/cli/?client=windsurf#connect) · [Gemini CLI](https://sandbaseai.github.io/cli/?client=gemini-cli#connect) · [OpenCode](https://sandbaseai.github.io/cli/?client=opencode#connect) · [Hermes](https://sandbaseai.github.io/cli/?client=hermes#connect) · [OpenClaw](https://sandbaseai.github.io/cli/?client=openclaw#connect) · [Cursor CLI](https://sandbaseai.github.io/cli/?client=cursor-cli#connect) · [Warp](https://sandbaseai.github.io/cli/?client=warp#connect) · [Kimi CLI](https://sandbaseai.github.io/cli/?client=kimi-cli#connect) · [MiniMax Code](https://sandbaseai.github.io/cli/?client=minimax-code#connect) · [Rovo CLI](https://sandbaseai.github.io/cli/?client=rovo#connect) · [Qwen Code](https://sandbaseai.github.io/cli/?client=qwen-code#connect) · [Kiro IDE](https://sandbaseai.github.io/cli/?client=kiro#connect) · [Kiro CLI](https://sandbaseai.github.io/cli/?client=kiro-cli#connect) · [Amp](https://sandbaseai.github.io/cli/?client=amp#connect) · [Crush](https://sandbaseai.github.io/cli/?client=crush#connect) · [iFlow CLI (legacy)](https://sandbaseai.github.io/cli/?client=iflow-cli#connect) (Existing installations only)
+- **Paste the generated prompt (5)**  [Antigravity](https://sandbaseai.github.io/cli/?client=antigravity#connect) · [Trae](https://sandbaseai.github.io/cli/?client=trae#connect) · [Qoder](https://sandbaseai.github.io/cli/?client=qoder#connect) · [WorkBuddy](https://sandbaseai.github.io/cli/?client=workbuddy#connect) · [Pi](https://sandbaseai.github.io/cli/?client=pi#connect)
+- **Import the desktop configuration (2)**  [Claude Desktop](https://sandbaseai.github.io/cli/?client=claude-desktop#connect) · [Cowork](https://sandbaseai.github.io/cli/?client=cowork#connect)
+- **Configure MCP in an eligible workspace (1)**  [ChatGPT](https://sandbaseai.github.io/cli/?client=chatgpt#connect)
+<!-- /client-catalog -->
 
 Preview the complete compatibility catalog without signing in or changing any files:
 
 ```sh
 sandbase catalog --json
-```
-
-```sh
-# Connect all detected clients at once
-sandbase connect
-
-# Or target one specific client
-sandbase connect --client cursor
 ```
 
 ### OpenClaw quickstart
@@ -302,7 +310,7 @@ The integration is independently listed by
 ```
 ┌─────────────────┐         ┌───────────────┐         ┌────────────────────┐
 │   Your Agent    │  MCP    │  Local Bridge │  HTTPS  │    SandBase API     │
-│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 4,500+ models/APIs │
+│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 5,200+ models/APIs │
 │                 │◀────────│               │◀────────│                    │
 └─────────────────┘         └───────────────┘         └────────────────────┘
 ```
@@ -316,16 +324,14 @@ The integration is independently listed by
 
 ## Install, upgrade and troubleshoot
 
-A one-off `npx ... connect` does not install the `sandbase` command. Before running more commands, install it once. Each `npx -y @sandbaseai/cli@latest …` call first checks the npm registry, which adds seconds per command (more on slow networks or registry mirrors):
+If `sandbase` is missing after a one-off npx connection, [install the CLI](#setup). Once signed in, try these read-only commands.
 
 ```sh
-npm install -g @sandbaseai/cli@latest
-sandbase connect
-sandbase discover -q "Twitter posts" -t api
+sandbase search "web search" -t api
 sandbase inspect sandbase_twitter_web_search_timeline
 ```
 
-Discovery and inspection do not start billable work. Review the inputs and current price before using `sandbase run`. Upgrade through the same method you installed with: npm users can repeat the install command above; Homebrew users run `brew update`, then `brew upgrade sandbaseai/tap/sandbaseai-cli`. Avoid mixing both installation methods.
+Discovery and inspection do not start billable work. Review the inputs and current price before using `sandbase run`. Upgrade through the same method you installed with: npm users can repeat the [npm install command](#setup); Homebrew users run `brew update`, then `brew upgrade sandbaseai/tap/sandbaseai-cli`. Avoid mixing both installation methods. [Still seeing an older version after upgrading?](https://sandbaseai.github.io/cli/#upgrade)
 
 After upgrading, run `sandbase setup` and `sandbase doctor --client <client-id>`, then restart your AI client or open a new session. Complete any requested sign-in in your browser. Without a local AI client, obtain an [API key](https://www.sandbase.ai/console/keys), supply it as `SANDBASE_API_KEY`, and use terminal commands directly. Keep the run ID for async work and resume with `sandbase runs get -r <run_id> -w` instead of submitting it again.
 
@@ -347,7 +353,7 @@ Agents without MCP, or with a broken MCP session, use the same catalog from a sh
 
 #### Search and inspect without starting a run
 
-If you see `AUTH_REQUIRED`, [choose your client](https://sandbaseai.github.io/cli/#install) and sign in, or set `SANDBASE_API_KEY` privately. Without credentials, use the [offline Python catalog](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md).
+Seeing `AUTH_REQUIRED`? For live data, [connect a client](https://sandbaseai.github.io/cli/#connect) or [set an API key locally](https://sandbaseai.github.io/cli/api-key/#format). For a snapshot without signing in, paste `sandbase inspect -n exa/search -j` into the [web catalog](https://sandbaseai.github.io/cli/catalog/#query) or [search offline in Python](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md).
 
 ```sh
 sandbase discover -q "web search exa" -t api -l 3
@@ -357,6 +363,10 @@ sandbase inspect exa/search
 Use `-t` to filter by `api`, `llm`, `multimodal`, `embedding` or `service`.
 
 #### How many free data API calls are left today?
+
+[Check API eligibility, remaining calls and reset time](https://sandbaseai.github.io/cli/api-quota/)
+
+Run `sandbase balance` to see remaining calls and reset time (v0.3.24 or later). [Browse APIs with a shared allowance](https://sandbaseai.github.io/cli/catalog/#filters=q=free+API).
 
 Run `sandbase balance --json` and check `free_api_quota.remaining`. Eligible data APIs share this allowance across your organization. Free chat models have separate limits. In Bash or Zsh, use this filter to show just the remaining calls, daily limit and reset time.
 
@@ -398,7 +408,7 @@ Sync tools (LLMs, most data APIs) return their result directly; async tools (ima
 
 | Tool | Purpose |
 |------|---------|
-| `sandbase_discover` | Search all 4,500+ available AI models and APIs — free |
+| `sandbase_discover` | Search all 5,200+ available AI models and APIs — free |
 | `sandbase_inspect` | Get input schema, current price, and a ready-to-run template — free |
 | `sandbase_run` | Execute a model or API endpoint — eligible data APIs: 100 free calls/day per organization, then paid per call; models: paid per call |
 | `sandbase_run_get` | Poll status/result of an async run (video gen, etc.) — free |
@@ -432,13 +442,7 @@ discover → inspect → run
 
 ## Get Started
 
-```sh
-sandbase connect
-```
-
-Then ask your agent to do something it couldn't before.
-
-**[Create an account →](https://sandbase.ai)** — every organization gets 100 free data API calls a day.
+[Install the CLI and choose a client](#setup) · **[Create an account →](https://sandbase.ai)** — every organization gets 100 free data API calls a day.
 
 If SandBase saves you setup time, [star the repository](https://github.com/sandbaseai/cli) — it helps more agent users discover the project.
 

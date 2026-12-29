@@ -4,6 +4,18 @@
 
 <h1 align="center">AmaFloat</h1>
 
+<p align="center">🌐 <strong>English</strong> ·
+  <a href="docs/i18n/ru/README.md">Русский</a> ·
+  <a href="docs/i18n/zh-CN/README.md">简体中文</a> ·
+  <a href="docs/i18n/ja/README.md">日本語</a> ·
+  <a href="docs/i18n/ko/README.md">한국어</a> ·
+  <a href="docs/i18n/es/README.md">Español</a> ·
+  <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> ·
+  <a href="docs/i18n/fr/README.md">Français</a> ·
+  <a href="docs/i18n/de/README.md">Deutsch</a> ·
+  <a href="docs/i18n/it/README.md">Italiano</a> ·
+  <a href="docs/i18n/tr/README.md">Türkçe</a></p>
+
 <p align="center"><strong>Lossless BF16 weight compression &amp; inference runtime — bit-exact weights, ~33% less VRAM, faster decode</strong></p>
 
 <p align="center">
@@ -21,6 +33,7 @@
 
 <p align="center">
   <a href="https://hf.co/collections/AmaLS367/amafloat"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Ready--to--run%20.amaf%20models-FFD21E?style=for-the-badge" alt="AmaFloat models on Hugging Face"></a>
+  <a href="https://modelscope.ai/profile/AmaLs367"><img src="https://img.shields.io/badge/ModelScope-Ready--to--run%20.amaf%20models-624AFF?style=for-the-badge" alt="AmaFloat models on ModelScope"></a>
   <br>
   <sub>SmolLM2 · Qwen2.5 / 3 / 3.5 / 4 · LFM3 · Gemma 4 · Phi-3.5 / 4-mini · Nanbeige 4.3 · SenseNova-Loop · Dory 2.0 · Muse Glimmer 1.5 — from 4 GB laptops to Qwen3.5-9B on a 16 GB T4, Qwen4-35B-A3B and Muse Glimmer 1.5 30B</sub>
 </p>
@@ -273,6 +286,7 @@ The CUDA megakernel includes a **T-token verify path (`SPEC_T = 4`)** across Lla
 - **`--spec` (Prompt Lookup)**: zero-overhead n-gram drafting from the current context with automatic EMA backoff on low acceptance. Works on every supported model but Dory 2.0.
 - **`--mtp` (Multi-Token Prediction, Qwen3.5 and SenseNova-Loop)**: loads the model's built-in `mtp.*` head (implied `--spec`; BF16 and `--hz`, not `--kvz`) to draft multi-token continuations across free text, summaries, and code.
 - **`--dflash <dir>` (DFlash 2 draft model)**: runs, on CUDA or `--backend vulkan`, a [DFlash 2](https://github.com/z-lab/dflash) block-diffusion drafter (e.g. [Nanbeige4.3-3B-Dflash2](https://huggingface.co/Nanbeige/Nanbeige4.3-3B-Dflash2), as `.amaf` or `.safetensors`) next to a Llama-like, Muse Glimmer or Qwen4 target (e.g. [Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), [Muse-Glimmer-1.5-30B-assistant](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant); these two on one GPU, with about 3 GB and 11 GB more VRAM for the drafter and copies of the embedding and `lm_head`); it reads the target's hidden states from the megakernel and drafts a block of 7 tokens, of which the 4-token verify checks 3 (implied `--spec`; BF16 and `--hz`, not `--kvz`).
+- **`--assistant <dir>` (Gemma 4 assistant)**: Google's small draft model ([E2B](https://huggingface.co/google/gemma-4-E2B-it-assistant), [E4B](https://huggingface.co/google/gemma-4-E4B-it-assistant)) next to Gemma 4 on one CUDA GPU. It attends to the target's own KV cache, takes about 0.4 ms per draft, and its confidence decides whether a step checks 0, 1 or 3 drafts (implied `--spec`; BF16 and `--hz`, not `--kvz` or `--bit-split`).
 
 Measured on **RTX 3050 Laptop (4 GB)**, greedy decoding, **byte-identical output**:
 
@@ -285,6 +299,7 @@ Measured on **RTX 3050 Laptop (4 GB)**, greedy decoding, **byte-identical output
 | **Qwen3.5-0.8B** (`--hz --spec`) | Code edit | `121 tok/s` | **`246 tok/s`** | **×2.04** |
 | **Qwen3.5-0.8B** (`BF16 --mtp`, 400 tok) | Story / Summary / Code / Code edit | `102 tok/s` | **`129 / 133 / 189 / 253 tok/s`** | **×1.27 – ×2.49** |
 | **Qwen3.5-0.8B** (`--hz --mtp`, 400 tok) | Story / Summary / Code / Code edit | `121 tok/s` | `116 / 121 /` **`171 / 229 tok/s`** | **up to ×1.90** |
+| **Gemma-4-E2B-it** (`--hz --assistant`, 256 tok) | Story / Explanation / Code | `42 / 42 / 43 tok/s` | **`44 / 55 / 59 tok/s`** | **×1.05 – ×1.37** |
 
 **Nanbeige4.3-3B on a T4** (`.amaf`, 400 tokens), prompt lookup and DFlash 2 measured separately against plain decoding:
 
@@ -364,6 +379,16 @@ Adding **`--expert-cache`** turns the expert VRAM budget into a dynamic hot-expe
 </picture>
 
 Full placement & prefill benchmarks: [docs/model-benchmarks.md#qwen4-35b-a3b-routed-experts-in-host-ram](docs/model-benchmarks.md#qwen4-35b-a3b-routed-experts-in-host-ram).
+
+### 💻 The same model on a 4 GB laptop
+
+On an **RTX 3050 4 GB with 16 GB of RAM** the experts are streamed from the NVMe SSD, the hottest ones cached in RAM and VRAM, and the next layer's experts read ahead: **about 7 tok/s**, no quantization (CUDA build from source).
+
+```bash
+python3 scripts/run_qwen4.py   # picks the settings for your GPU and RAM
+```
+
+How it works, measurements and limits: [docs/qwen4-laptop.md](docs/qwen4-laptop.md).
 
 ---
 
@@ -636,6 +661,7 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 | [`crates/amafloat-scan`](crates/amafloat-scan) | Pattern scanner behind `amafloat scan`: finds compressible structure in `.gguf`, `.safetensors` and `.amaf` models and prices it in bytes ([docs](docs/cli.md#pattern-scan)) |
 | [`crates/amafloat-engine`](crates/amafloat-engine) | CUDA persistent megakernel (`fast.rs`, `fast_q4.rs`, `mega.cu`, `--spec`/`--mtp`, `--kvz`, batched prefill), Vulkan & Metal engines (`vkfast.rs`, `vkq4.rs`, `vkprefill.rs`), candle references (`qwen35.rs`, `llama.rs`, `qwen4.rs`), `amafloat-run`, OpenAI/Ollama/Anthropic `amafloat-serve`, `gemv-bench`, `vk-check` |
 | [`crates/amafloat-gpu`](crates/amafloat-gpu) | Vulkan (`amafloat.comp`, `vulkan.rs`) & Metal (`amafloat.metal`, `metal.rs`) kernels (BF16 / 8-bit GEMV, dequant, gather); unified engine kernels (`ops.comp` → SPIR-V / MSL) behind `device.rs`; CPU replica (`reference.rs`), `gpu-bench`, MSL CPU emulators (`tools/metal-emu`, `emu.rs`) |
+| [`crates/amafloat-cuda`](crates/amafloat-cuda) | Shared CUDA block/dictionary decoders, VRAM measurements and formula search used by the CLI and PyTorch adapter; builds independently of Python and PyTorch |
 | [`crates/amafloat-torch`](crates/amafloat-torch) | PyTorch / `diffusers` package **`amafloat-torch`** (`import amafloat`, separate from the `amafloat` CLI package on PyPI): Huffman-coded BF16/FP16/F32 and packed pre-quantized grid weights in VRAM decoded per group (`kernels/flat.cu`) with side-stream prefetch, tied-weight sharing, `pin_large`, `save` / `load`, `set_budget`, and ComfyUI nodes in [`comfyui/`](comfyui) ([docs/diffusion.md](docs/diffusion.md), [docs/hidden-quantization.md](docs/hidden-quantization.md)) |
 | `mistralrs-quant` integration | `AmaFloatLayer` (`QuantMethod`), `IsqType::AmaFloat` (`--isq amaf`), CUDA kernels (`amafloat_hgemv`, `amafloat_dequant_bf16`, `amafloat_gather_rows`), CPU path via `amafloat_core::cpu`, and `UnquantLinear` fallback |
 
@@ -648,7 +674,6 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 ### Next Up
 
 - [ ] Support for the basalt / strata engines
-- [ ] `amafloat-serve --parallel`: batching for Qwen4, then with `--kvz`
 - [ ] Vulkan: `--offload` for dense models
 - [ ] Windows: run the TUI and the ComfyUI installer on a real PC
 
@@ -664,7 +689,7 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 - [ ] With `--offload`: some layers of the grid in host RAM too, for 7–8B dense models on 4 GB
 - [ ] With `--kvz`, for longer contexts in the same VRAM
 - [ ] Gemma 4 from `.amaf`: read single rows of the per-layer embedding
-- [ ] `amafloat-serve --parallel`, and `--gpus`
+- [ ] `--gpus`
 - [ ] Vulkan and Metal
 
 ### Waiting for hardware
@@ -692,7 +717,7 @@ Ideas to build and measure, not commitments. They stay only if they turn out fas
 - [x] Native `K % 256 ≠ 0` in `HgemvLayout` (no zero padding)
 - [x] Architectures: Llama / Mistral / Qwen2 / Qwen2.5 / Qwen3 / SmolLM2 / K2 Horizon, Qwen3.5 (DeltaNet + Gated Attn), LFM3, Gemma 4 (dense), Phi-3 / Phi-3.5 / Phi-4-mini, Nanbeige 4.3 (looped layers), Dory 2.0 (looped layers, CUDA), Qwen4-35B-A3B MoE (`--expert-cache`, `--kv-host`), Muse Glimmer 1.5 30B
 - [x] Speculative decoding (`--spec` prompt lookup across all megakernel models but Dory 2.0), MTP heads of Qwen3.5 and SenseNova-Loop (`--mtp`) & DFlash 2 draft models (`--dflash`, ×1.24–×1.90 on Nanbeige4.3-3B), byte-identical output
-- [x] Concurrent request batching in `amafloat-serve` (`--parallel`, up to 4 requests per step, bit-identical logits; CUDA and Vulkan, every model but Qwen4 and Dory 2.0)
+- [x] Concurrent request batching in `amafloat-serve` (`--parallel`, up to 4 requests per step, bit-identical logits; every model on CUDA and Vulkan, Qwen4 MoE included; also with `--kvz`, and on CUDA with `--bit-split`)
 - [x] Multi-GPU layer splitting (`--gpus 0,1`, uneven splits with `--gpu-layers`) in the CUDA megakernel, `serve` and `benchmark`
 - [x] CPU/RAM layer offloading for dense models (`--offload`): over PCIe, bit-identical, or on the CPU; CUDA megakernel
 - [x] Bit-split weights ([`--bit-split`](#bit-split)): 43–44 % of the BF16 weight size in VRAM (34 % with `grid`), the other bits in host RAM, bit-identical greedy output, every dense model; CUDA megakernel

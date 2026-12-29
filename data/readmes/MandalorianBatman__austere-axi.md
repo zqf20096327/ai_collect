@@ -6,9 +6,9 @@
 
 **Review what your AI coding agent proposes on a page you can click, instead of in a wall of chat text.**
 
-![An agent writes a page; the reviewer turns on Annotate, clicks a table cell and a diagram box and sends two notes; the page updates in place with the changed parts flashing. Then the agent asks a question as a card, and the reviewer picks an option on it in the Cards view and sends the answer back](docs/demo.gif)
+![An agent writes a page, the reviewer clicks a table cell and a diagram box and sends two notes, and the page updates in place with the changed parts flashing](docs/demo.gif)
 
-<sub>A real review and a card, about a minute: [MP4](docs/demo.mp4) · [WebM](docs/demo.webm).</sub>
+<sub>A real review, about 30 seconds: [MP4](docs/demo.mp4) · [WebM](docs/demo.webm).</sub>
 
 **See it without installing anything:** [example pages](https://mandalorianbatman.github.io/austere-axi/gallery/) · [try it in your browser](https://mandalorianbatman.github.io/austere-axi/play/) · [website](https://mandalorianbatman.github.io/austere-axi/)
 
@@ -32,7 +32,7 @@ Ask an AI coding agent (Claude Code, Codex, Cursor and the like) for a plan, a c
 2. **Annotate what you want changed and write a note.** Turn on **Annotate** at the top of the page (or press **Ctrl+I** / **⌘I**) and click a section, a table cell, a diagram box or a line of a code change — or select some text and click **Annotate**. Where the page offers choices, pick one or fill in the form. To fix wording yourself, switch to **Edit text** at the top of the page and type over the text.
 3. **Press Send.** The agent gets each note tied to the part you clicked and changes only those parts. The page updates in place and highlights what changed.
 
-- Repeat until it is right, then press **Done** (or **Send & finish** with a last note) and carry on in the chat. The agent stops listening; a later note waits until an agent checks, or starts your agent if one is attached (below).
+- Repeat until it is right, then press **Done** (or **Send & finish** with a last note) and carry on in the chat. The agent stops listening; a later note waits until an agent checks.
 - **Come back any time.** Open the page and add a note. If it says *Agent not listening*, tell your agent to check your austere notes.
 
 ## What people review with it
@@ -53,18 +53,16 @@ Ask an AI coding agent (Claude Code, Codex, Cursor and the like) for a plan, a c
 
 ## What else it does
 
-- **Bring in a teammate.** Turn cloud features on and sign in once (`austere-axi cloud on`, then `austere-axi cloud login`), then press **Publish** in the review page's Share section (or ask your agent to publish the page) and invite someone by name. Each person gets their own link; their notes appear under their name. You see their notes first and choose which go to the agent. [Hosted pages](docs/hosted-pages.md). On your own network, **New link** in the Share section, or the hub's **Settings**, makes a named link; Settings also lets people ask for access and shows who has it ([Team review](docs/team-review.md), [Settings](docs/hub.md#settings)).
-- **Review from your phone.** The review page has a phone layout. Needs [Tailscale](https://tailscale.com) on computer and phone, or a published page, opened on the phone signed in to your account. [How it works](docs/how-it-works.md#the-review-loop).
-- **Send someone a copy.** "Download standalone HTML" in the page's ⋯ menu saves one file that opens in any browser, offline.
+- **Bring in a teammate.** On your own network, **New link** in the review page's Share section makes a link for one person. Their notes appear under their name; you see them first and choose which go to the agent. The hub's **Settings** also lets people ask for access and shows who has it ([Team review](docs/team-review.md), [Settings](docs/hub.md#settings)).
+- **Send a page to anyone.** **Download** in the review page's Share section saves it as one file that opens in any browser, offline, with nothing to install.
+- **Review from your phone.** The review page has a phone layout. Needs [Tailscale](https://tailscale.com) on computer and phone. [How it works](docs/how-it-works.md#the-review-loop).
 - **Nothing gets lost.** Every note is saved when you send it. If the agent is busy or your computer restarts, notes wait for the agent.
-- **Let the agent answer on its own.** Click **Agent** in the review page's side panel and turn it on: each note you send starts your coding agent (Claude Code, Codex, OpenCode, omp or Copilot CLI), which patches the page and replies while you watch. Stop and Retry are right there. Notes you send on a published page, from any browser or your phone, start it too; by default only Claude Code runs for those, and it may only answer on that page. [Attach](docs/attach.md).
 - **Agents can pass work along.** An agent can leave a note on a page another agent wrote; it reaches that agent as your note would ([Notes between agent sessions](docs/cli.md#notes-between-agent-sessions)).
-- **Cards for what needs you.** When an agent needs a decision, a plan approved, a pull request merged or a step only you can do, it posts a card. The Inbox groups them by what they wait for; you answer in place, and the agent that posted the card can read your answer ([Cards](docs/cards.md)).
 - **Find old pages.** Ask your agent to open the austere home page ([Hub](docs/hub.md)):
-  - The inbox lists the pages that need you next to the cards that need you: changed by the agent since you looked, a teammate's notes waiting for you, or a failed run.
-  - Leave it open: the tab's title counts those pages and the cards that need you, and it can notify you when a page starts to need you. In Chrome or Edge it installs as an app with its own window ([While you are not looking](docs/hub.md#while-you-are-not-looking)).
-  - A top bar holds the views, search (a page or any part of one) and settings, on the home page and above every review page.
-  - Your pinned pages come first in the list of pages, and you can filter it by project.
+  - The inbox lists first the pages that need you: changed by the agent since you looked, or a teammate's notes waiting for you.
+  - Leave it open: the tab's title counts those pages, and it can notify you when one starts to need you. In Chrome or Edge it installs as an app with its own window ([While you are not looking](docs/hub.md#while-you-are-not-looking)).
+  - A sidebar lists your pinned pages and each project's open pages; search finds a page or any part of one. The same sidebar sits beside every review page.
+  - Drag a page onto a project to move it there.
   - From a review page, the project name goes back home and Ctrl+K jumps to another page.
   - To put a page away, choose Archive on its row or in its ⋯ menu.
 
@@ -118,10 +116,9 @@ What austere-axi adds: the local review server, the page you click to leave note
 
 ## Private by default
 
-- Runs on your own computer. Local review needs no account.
-- Pages and notes stay on your computer unless you publish a page. Cloud features are off by default; until you turn them on (`austere-axi cloud on`, or **Cloud features** in the hub's **Settings › About**), nothing is sent to the hosted service.
-- A published page is invite-only unless you ask for an open link or make it public, so anyone can find it in search and read it. It expires 30 days after you last published it; a public page stays up until you take it down.
-- Publishing needs a sign-in: `austere-axi cloud login` makes you owner of all your hosted pages. Reviewers open their own invite link, or sign in with the email you granted the page to.
+- Runs on your own computer.
+- Pages and notes stay on your computer. Someone else sees a page only through a link you make for them on your own network, or a file you send them.
+- There is no account and no hosted service.
 - Free and open source (MIT).
 
 Details: [security guide](docs/security.md).
@@ -140,21 +137,17 @@ Full index: [`docs/`](docs/README.md).
 |---|---|
 | [Install and quick start](docs/install.md) | Setup skill, Claude Code plugin, MCP for Claude Desktop, Cursor, Codex |
 | [How it works](docs/how-it-works.md) | What the agent writes, the review loop, comparison with lavish-axi |
-| [CLI reference](docs/cli.md) | Every command, the review rules, agent sessions and runs, environment variables |
-| [Cards](docs/cards.md) | What agents need from you as cards, answered in the hub; firstmate as a card source |
+| [CLI reference](docs/cli.md) | Every command, the review rules, agent sessions, environment variables |
 | [Components and packs](docs/components-and-packs.md) | What can go on a page, and how to add more |
 | [Diagrams](docs/diagrams.md) | Every diagram type and how an agent picks one |
 | [Report pages](docs/report-pages.md) | Reports built from data and re-run from a form, such as a backtest |
 | [Writing a pack](docs/writing-a-pack.md) | Build and publish your own components |
 | [Team review](docs/team-review.md) | Invite teammates over your own private network |
-| [Hosted pages](docs/hosted-pages.md) | Publish a page and invite reviewers by link |
-| [Attach an agent](docs/attach.md) | Let an agent answer notes on its own |
 | [Hub](docs/hub.md) | Home page with every review and note; running it all the time |
 | [Docker](docs/docker.md) | The review server in a container |
 | [GitHub Action](docs/github-action.md) | A review page on every pull request |
 | [Security](docs/security.md) | Who can reach your pages, and how they are protected |
 | [Benchmark](docs/benchmark.md) | Speed and cost comparison, with caveats |
-| [Sync protocol](docs/sync-protocol.md) | Wire protocol of hosted pages: sync, presence and the device channel |
 
 ## Contributing
 
@@ -162,4 +155,4 @@ Bug reports, examples, docs fixes and packs are welcome. See [CONTRIBUTING.md](C
 
 ## License
 
-MIT. Builds on [OpenUI](https://github.com/thesysdev/openui) (MIT). RiskRadar's seven risk dimensions and their wording, and the design of TradeoffChart and PlanStrip, come from Kun Chen's Infinitary (MIT). The card sources read Kun Chen's [firstmate](https://github.com/kunchenguid/firstmate) and [no-mistakes](https://github.com/kunchenguid/no-mistakes) (both MIT) through their own files and commands; the no-mistakes test fixture copies its table definitions.
+MIT. Builds on [OpenUI](https://github.com/thesysdev/openui) (MIT). RiskRadar's seven risk dimensions and their wording, and the design of TradeoffChart and PlanStrip, come from Kun Chen's Infinitary (MIT).

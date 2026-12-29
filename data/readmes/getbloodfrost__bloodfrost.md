@@ -2,43 +2,97 @@
   <img src="website/assets/bloodfrost-logo-dark.svg#gh-dark-mode-only" alt="Bloodfrost" height="56">
   <img src="website/assets/bloodfrost-logo-light.svg#gh-light-mode-only" alt="Bloodfrost" height="56">
   <br><br>
-  <strong>Clean-room, zero-dependency, single-binary OpenAI-compatible LLM gateway written in Blood 0.0.25.</strong>
+  <strong>Clean-room, zero-dependency, single-binary LLM gateway written in Blood 0.0.26.</strong>
   <br>
-  Streaming SSE · Model Alias Rewriting · Argon2id Accounts · Teams &amp; RBAC · <code>bfrost_</code> Virtual Keys · Budgets · Embedded Admin Console
+  OpenAI &amp; Anthropic Translation · 6 Providers · Streaming SSE · MCP Gateway · Virtual Keys &amp; Budgets · Embedded Admin Console
   <br><br>
   <a href="https://github.com/getbloodfrost/bloodfrost/actions/workflows/ci.yml"><img src="https://github.com/getbloodfrost/bloodfrost/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-cf3036" alt="Apache-2.0 License"></a>
-  <img src="https://img.shields.io/badge/Blood-0.0.25-93c5fd?labelColor=10141e" alt="Blood 0.0.25">
+  <img src="https://img.shields.io/badge/Blood-0.0.26-93c5fd?labelColor=10141e" alt="Blood 0.0.26">
+  <br><br>
+  <a href="https://www.bloodfrost.ai/">Website</a> ·
+  <a href="https://www.bloodfrost.ai/docs/">Docs</a> ·
+  <a href="https://github.com/getbloodfrost/bloodfrost/releases">Releases</a> ·
+  <a href="https://www.bloodfrost.ai/migrate/bifrost/">Migrate from Bifrost</a> ·
+  <a href="#editions">Enterprise &amp; Cloud</a>
 </div>
 
 <br>
 
-> **Pre-alpha security notice:** Bloodfrost is built on Blood 0.0.25, a pre-alpha toolchain whose standard-library cryptography (`std.crypto`) is unaudited. Terminate TLS in a hardened reverse proxy and bind management endpoints to loopback or a private mesh — see [SECURITY.md](SECURITY.md).
+> **Pre-alpha security notice:** Bloodfrost is built on Blood 0.0.26, a pre-alpha toolchain whose standard-library cryptography (`std.crypto`) is unaudited. Terminate TLS in a hardened reverse proxy and bind management endpoints to loopback or a private mesh — see [SECURITY.md](SECURITY.md).
 
 ## Features
 
-- **OpenAI-Compatible Streaming Proxy** — `POST /v1/chat/completions`, `POST /v1/embeddings`, `GET /v1/models`, `GET /health` with incremental SSE streaming, exact HTTP/1.1 framing, 16 MiB request body limit, and prompt disconnect cleanup.
-- **Multi-Upstream Failover & Alias Rewriting** — Configure ordered upstream targets via `--config config.json` (or `--upstream` + `--models local/mistral=mistral-5-nano`) with transparent failover on connect failure / `502`/`503`/`504`, plus `GET /api/providers`.
-- **Accounts, Teams & Strict RBAC** — Persistent file-locked state (`--state DIR`), salted Argon2id password hashing, constant-time secret verification, 24h session TTL, self-service password change, admin user disable/enable, team-scoped keys and logs, and admin-only audit logs.
-- **Virtual Keys, Token Accounting & Rate Limits** — `bfrost_`-prefixed keys with instant key rotation, revocation, per-team model allowlists, live JSON + SSE token accounting, and `max_requests` / `max_tokens` / `rpm_limit` (`429 Too Many Requests`) enforcement.
-- **Embedded Admin Console** — Self-contained dark-mode console at `GET /admin` covering Overview, Providers & Routing, Virtual Keys, Teams & Models, Users, Usage & Budgets, Request Logs, Audit Logs, and Account Password management with zero external CDN requests.
-- **Apache-2.0 Open-Core** — Independently engineered clean-room open-source gateway in Blood with zero external runtime dependencies.
+- **6 Providers & Translation** — Route `openai`, `anthropic`, `gemini`, `openrouter`, `azure_openai`, and `openai_compat` (vLLM, Ollama) with OpenAI ↔ Anthropic translation (`/v1/chat/completions` and `/v1/messages`), `/v1/embeddings` routing, upstream TLS 1.3, incremental SSE streaming, and automatic failover.
+- **MCP Gateway** — Expose upstream Model Context Protocol servers through one JSON-RPC endpoint (`POST /mcp`) with tool prefixing and team allowlists.
+- **Accounts, Passkeys & RBAC** — Zero-DB file-locked state (`--state DIR`) with Argon2id passwords, HttpOnly sessions, WebAuthn passkeys, team invitations, admin impersonation, and team/user isolation.
+- **Virtual Keys, Budgets & Rate Limits** — `bfrost_` keys with instant rotation, expiration, model allowlists, live JSON + SSE token accounting, and request/token/RPM caps (`429`).
+- **Cache, Metrics & Metadata-Only Logging** — Bounded in-memory exact-match cache, unauthenticated Prometheus `/metrics`, and metadata-only request logs (`--zero-log` to enforce metadata-only policy and redact freeform log text).
+- **Embedded Admin Console** — Zero-CDN `/admin` UI for Overview, Models & Providers, Virtual Keys, Teams, Users & Invites, Analytics, Request Logs, Audit Logs, Playground, and Passkeys.
+
+## Performance
+
+1:1 against a local `0 ms` mock SSE upstream on Linux (Ryzen 9 9950X, encrypted NVMe btrfs), median of 3 trials, **0 errors**, virtual-key auth and persistent governance enabled on both gateways (`v0.1.0-alpha.59` on Blood `0.0.25` vs `maximhq/bifrost:latest`):
+
+| Concurrency (Streaming SSE) | Bloodfrost VK added TTFB (`p50` / `p99`) | Bifrost VK added TTFB (`p50` / `p99`) | Throughput (Bloodfrost vs Bifrost) | Post-burst RSS (`VmRSS`) |
+| --- | ---: | ---: | ---: | ---: |
+| `C = 1` | **`+42` / `+67 µs`** | `+403` / `+554 µs` | **`11,698`** vs `2,100 req/s` (**5.6×**) | **`6.1`** vs `293 MiB` |
+| `C = 10` | **`+74` / `+232 µs`** | `+585` / `+4,638 µs` | **`41,906`** vs `9,625 req/s` (**4.4×**) | **`7.0`** vs `303 MiB` |
+| `C = 50` | **`+235` / `+665 µs`** | `+1,907` / `+5,091 µs` | **`58,976`** vs `15,926 req/s` (**3.7×**) | **`7.3`** vs `329 MiB` (**1/45 the RSS**) |
+
+Short bursts can complete before a 250 ms usage/log flush; admin, user, and key policy mutations remain synchronously `fsync`'d. See [benchmarks/README.md](benchmarks/README.md) for pinned digests, sustained flush checks, and reproduction steps.
 
 ## Quickstart
 
-Requires **Blood 0.0.25** (Linux x86_64 or macOS).
+### 1. Install
+
+Download a prebuilt archive for Linux (`x86_64`, `arm64`) or macOS (`arm64`) from [GitHub Releases](https://github.com/getbloodfrost/bloodfrost/releases):
+
+```sh
+# Replace VERSION and ARCH (linux-x86_64, linux-arm64, or macos-arm64) as needed
+VERSION=0.1.0-alpha.68
+ARCH=linux-x86_64
+BASE="https://github.com/getbloodfrost/bloodfrost/releases/download/v${VERSION}"
+PKG="bloodfrost-${VERSION}-${ARCH}"
+
+# Linux: sha256sum -c -  |  macOS: replace with `shasum -a 256 -c -`
+curl -fLO "${BASE}/${PKG}.tar.gz" &&
+curl -fLO "${BASE}/SHA256SUMS.txt" &&
+grep -F "  ${PKG}.tar.gz" SHA256SUMS.txt | sha256sum -c - &&
+tar -xzf "${PKG}.tar.gz" &&
+cd "${PKG}"
+```
+
+<details>
+<summary>Run with Docker (GHCR)</summary>
+
+```sh
+docker run --rm -p 127.0.0.1:8081:8081 \
+  -v bloodfrost-data:/data \
+  -v "$PWD/gateway.json:/config/gateway.json:ro" \
+  ghcr.io/getbloodfrost/bloodfrost:v0.1.0-alpha.68
+```
+
+</details>
+
+<details>
+<summary>Build from source (requires Blood 0.0.26)</summary>
 
 ```sh
 git clone https://github.com/getbloodfrost/bloodfrost.git
 cd bloodfrost/src
-TERM=dumb blood check && TERM=dumb blood --json lint && TERM=dumb blood test
-blood build --release -o ../bloodfrost
+blood pkg fetch
+TERM=dumb blood build --release -o ../bloodfrost
+cd ..
 ```
 
-Start the gateway pointing at a local or remote OpenAI-compatible inference engine (e.g. `vLLM` on `127.0.0.1:8000`):
+</details>
+
+### 2. Run & bootstrap
+
+Point Bloodfrost at a local OpenAI-compatible upstream (for example vLLM on `127.0.0.1:8000` or Ollama on `127.0.0.1:11434`, replacing `mistral-5-nano` with your model ID), or use `--validate-config gateway.json` and `--config gateway.json` for multi-provider failover, caching, and MCP:
 
 ```sh
-cd ..
 ./bloodfrost \
   --listen 127.0.0.1:8081 \
   --upstream 127.0.0.1:8000 \
@@ -46,7 +100,7 @@ cd ..
   --state ~/.local/state/bloodfrost
 ```
 
-Open `http://127.0.0.1:8081/admin` in your browser, select **First-run setup** to bootstrap the initial administrator, create a team with an allowed model, and issue a `bfrost_` virtual key. Then send your first request:
+Open `http://127.0.0.1:8081/admin` (**Set up Bloodfrost** → **Create administrator**; if you set `BLOODFROST_BOOTSTRAP_TOKEN`, bootstrap via `POST /api/auth/bootstrap` with `X-Bootstrap-Token` instead). Create a team with an allowed model, issue a `bfrost_` virtual key, and send a request:
 
 ```sh
 curl -sS http://127.0.0.1:8081/v1/chat/completions \
@@ -55,82 +109,34 @@ curl -sS http://127.0.0.1:8081/v1/chat/completions \
   -d '{"model":"local/mistral","messages":[{"role":"user","content":"Hello"}]}'
 ```
 
-## Importing from Bifrost
+**Docs:** [Getting Started & Configuration](https://www.bloodfrost.ai/docs/) · [Console & Governance API](docs/console-v2-api.md) · [OpenAPI](docs/openapi.json) · [Enterprise Architecture](docs/enterprise-architecture.md)
 
-Bloodfrost includes a zero-dependency importer (`bloodfrost import-bifrost`) plus a stdlib-only Python SQLite extractor (`tools/extract_bifrost.py`). It transfers only what maps cleanly to Bloodfrost without force-fitting unsupported semantics, and prints a JSON report listing every imported and skipped item.
+**Migrating from Bifrost?** Use `bloodfrost import-bifrost --dry-run` (plus [`tools/extract_bifrost.py`](tools/extract_bifrost.py) for SQLite databases; Python 3.9+, not bundled in release archives) to transfer teams, `sk-bf-*` keys (`Bearer` and `x-bf-vk`), 1-minute RPM limits, usage, and logs into a fresh state directory — see the [Bifrost Migration Guide](https://www.bloodfrost.ai/migrate/bifrost/).
 
-```sh
-# 1. Optional: extract Bifrost SQLite databases (read-only) into a JSON bundle
-python3 tools/extract_bifrost.py \
-  --config-db /path/to/config.db \
-  --logs-db /path/to/logs.db \
-  --out /tmp/bifrost-bundle.json
+## Editions
 
-# 2. Preview what transfers vs. what is skipped (no files modified)
-./bloodfrost import-bifrost \
-  --input /tmp/bifrost-bundle.json \
-  --state ~/.local/state/bloodfrost \
-  --out-config ./gateway.json \
-  --dry-run
+Bloodfrost follows an open-core model: the single-binary gateway in this repository is free under **Apache-2.0**, with commercial self-hosted **Enterprise** and EU-sovereign managed **Cloud** editions layered cleanly on top of the same core.
 
-# 3. Run the import (also works directly on a Bifrost config.json)
-./bloodfrost import-bifrost \
-  --input /tmp/bifrost-bundle.json \
-  --state ~/.local/state/bloodfrost \
-  --out-config ./gateway.json
-```
+- **Bloodfrost OSS (`Apache-2.0`)** — Free, zero-DB single-binary gateway with 6 providers, OpenAI ↔ Anthropic translation, MCP gateway, multi-user RBAC, passkeys, virtual keys, budgets, exact-match caching, Prometheus metrics, and the embedded `/admin` console.
+- **Bloodfrost Enterprise (`Commercial, Self-Hosted`)** — Commercial plugins compiled into a single native binary for organizations needing OIDC / SAML 2.0 SSO, SCIM 2.0 provisioning & offboarding, organization hierarchies & chargeback budgets, custom RBAC policies, in-flight PII/DLP & prompt guardrails, SIEM/webhook audit exports, multi-node HA clustering, and commercial support.
+- **Bloodfrost Cloud (`Managed EU — Early Access`)** — Managed, EU-sovereign hosting on Hetzner infrastructure in Germany, built on Bloodfrost Enterprise in shared multi-tenant or isolated dedicated deployments.
 
-- **Imported:** teams, plaintext/decrypted `sk-bf-*` virtual keys (hashed with BLAKE3 and accepted via both `Authorization: Bearer` and `x-bf-vk`), 1-minute (`1m`/`60s`) request RPM limits, plain-HTTP OpenAI-compatible upstreams & routes, cumulative key usage totals, recent request logs (up to the 500-entry retention cap), and audit logs.
-- **Explicitly skipped & reported:** HTTPS/API-key cloud providers and non-OpenAI provider protocols, USD rolling budgets, customer hierarchies, non-1m rate limits, wildcard `"*"` or conflicting per-key model allowlists, encrypted/unresolved `env.*` secrets, user password hashes/SSO identities, and unsupported feature sections (MCP, plugins, guardrails, cache, webhooks, etc.).
-
-## Supported API Endpoints
-
-| Group | Endpoints |
-|---|---|
-| Gateway | `GET /health`, `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/embeddings`, `GET /api/providers` |
-| Auth | `POST /api/auth/bootstrap`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/change-password` |
-| Governance | `POST/GET /api/users`, `PUT /api/users/{id}/status`, `POST/GET /api/teams`, `POST /api/teams/{id}/members`, `POST/GET /api/virtual-keys`, `POST /api/virtual-keys/{id}/rotate`, `DELETE /api/virtual-keys/{id}`, `GET /api/governance/usage`, `GET /api/governance/logs`, `GET /api/governance/audit-logs` |
-| Console | `GET /admin`, `GET /` |
-
-## Open-Core, Enterprise Plugins & Cloud
-
-Bloodfrost follows a three-repository open-core model: **100% Apache-2.0** for the core gateway and governance console in this repository, commercial Enterprise plugins in private `getbloodfrost/bloodfrost-enterprise` built against [`src/plugin.blood`](src/plugin.blood), and EU-sovereign multi-tenant managed hosting in private `getbloodfrost/bloodfrost-cloud`.
-
-| Capability | Bloodfrost OSS (`Apache-2.0`) | Bloodfrost Enterprise (`Commercial`) |
-|---|---|---|
-| OpenAI-compatible SSE proxy (`/v1/chat/completions`, `/v1/embeddings`, `/v1/models`, `/health`) | Included | Included (inherits OSS core) |
-| Multi-upstream failover (`--config`), alias rewriting & `GET /api/providers` | Included | Weighted/latency routing, semantic caching |
-| Argon2id accounts, 24h sessions, password change, teams & basic RBAC | Included | **OIDC / SAML 2.0 SSO**, custom RBAC policies |
-| User lifecycle & team APIs (`/api/users`, `/api/teams`) | Included | **SCIM 2.0** automated provisioning & offboarding |
-| `bfrost_` virtual keys, key rotation, token/RPM limits, request & audit logs | Included | Hierarchical org budgets, **SIEM / webhook audit export** |
-| Request/response safety | Header stripping & 16 MiB cap | **Custom request/response guardrails** (PII/DLP, prompt safety) |
-| State backend & hosting | Atomic file-locked `fsync` state | **Multi-node HA clustering** & shared Postgres/Valkey state (plus **Bloodfrost Cloud** managed shared pool & dedicated silos) |
-| Embedded `/admin` console v2 (zero CDN, `.textContent`, WCAG AA) | Included | Enterprise console tabs (SSO, SCIM, Guardrails, License) |
-| Plugin SDK & license verification interface (`src/plugin.blood`) | Included | Signed `bflic1` / `BLOODFROST_LICENSE` keys & SLA |
-
-### Plugin Lifecycle Hooks (`src/plugin.blood`)
-
-- **`before_auth`** — Intercept credentials (OIDC/SAML/mTLS) prior to local `bfrost_` authentication.
-- **`before_route`** — Override primary upstream/model targets or enforce custom RBAC routing policies while preserving failover lists.
-- **`before_forward`** — Inspect or rewrite outbound request bodies (PII redaction, DLP, prompt guardrails).
-- **`after_response`** — Guaranteed **strict reverse-order unwinding** for every plugin entered in `before_forward`, receiving the real HTTP status while preserving non-buffered SSE streaming.
-- **`on_audit`** — Observe committed audit events and emit structured SIEM/webhook exports.
-- **`custom_routes`** — Serve enterprise endpoints (`/api/enterprise/*`, `/scim/v2/*`, `/api/auth/oidc/*`) while protecting reserved OSS routes.
-- **Zero-Overhead OSS Fast Path & Signed License Interface** — `PluginHost.Noop` short-circuits in O(1) when no plugins are active, and `verify_license_envelope` verifies `bflic1.<payload>.<sig>` Ed25519 envelopes with zero hardcoded commercial keys in OSS.
-
-See [docs/enterprise-architecture.md](docs/enterprise-architecture.md) for the full architecture, hook signatures, unwinding guarantees, and license specification.
-
-## Project Layout
-
-- `src/` — Blood 0.0.25 gateway source, plugin hook SDK (`src/plugin.blood`), & unit tests
-- `docs/` — Architecture & design specifications ([`docs/enterprise-architecture.md`](docs/enterprise-architecture.md))
-- `website/` — Self-contained static landing page (`website/index.html`)
-- `AGENTS.md` — Engineering, security, and Conventional Commits guidelines
+> **Interested in Bloodfrost Enterprise or Bloodfrost Cloud?**
+> Contact **[contact@bloodfrost.ai](mailto:contact@bloodfrost.ai)** for commercial licensing, Enterprise evaluation, or Bloodfrost Cloud early access, or see [bloodfrost.ai/#editions](https://www.bloodfrost.ai/#editions).
 
 ## Contributing
 
-Bloodfrost is issues-first: file a structured [bug report or feature request](https://github.com/getbloodfrost/bloodfrost/issues/new/choose). Pull requests are accepted from maintainers and invited collaborators. See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). All commits and pull request titles follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/).
+Bloodfrost is **issues-first**:
+
+- **Bug reports & feature requests:** Open a structured issue at [GitHub Issues](https://github.com/getbloodfrost/bloodfrost/issues/new/choose).
+- **Pull requests:** Restricted to repository maintainers and invited collaborators. Unsolicited pull requests are closed — describe the bug or proposal in an issue so maintainers can reproduce and land a clean-room change.
+- **Clean-room & commits:** All code, tests, docs, and UI assets must be original clean-room work, and all commits and PR titles follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/).
+- **Security vulnerabilities:** Do not open public issues. Report privately to **[security@bloodfrost.ai](mailto:security@bloodfrost.ai)** or via a [GitHub Security Advisory](https://github.com/getbloodfrost/bloodfrost/security/advisories/new) — see [SECURITY.md](SECURITY.md).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for the full contributor agreement, maintainer workflow, and verification gate.
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE). Bloodfrost is an independent clean-room open-source project.
+This repository (**Bloodfrost OSS**) is licensed under the **[Apache License 2.0](LICENSE)** — free to use, modify, and distribute for personal and commercial projects.
+
+Bloodfrost is an independent clean-room open-source project. Commercial **Bloodfrost Enterprise** plugins and **Bloodfrost Cloud** are developed and licensed separately under an open-core model.

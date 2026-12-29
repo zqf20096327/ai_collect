@@ -10,7 +10,7 @@
 
 Saudade is a private, local-first personal relationship manager (PRM). It builds a map of the
 people in your life from years of email, address-book contacts, Signal, WhatsApp, Telegram,
-LinkedIn, Facebook, and Twitter/X archives, and even the old ICQ: who you were close to, who you drifted away from,
+LinkedIn, Facebook, Instagram, and Twitter/X archives, and even the old ICQ: who you were close to, who you drifted away from,
 and how to reach them today, so you can reconnect on purpose. Everything runs on your machine,
 with local models; nothing leaves it unless you turn it on, provider by provider.
 
@@ -69,10 +69,32 @@ with local models; nothing leaves it unless you turn it on, provider by provider
   </tr>
 </table>
 
+- Installing the desktop app (macOS and Windows): [docs/INSTALL.md](docs/INSTALL.md)
 - How the system is built: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- How the desktop app and its installers are built: [docs/DESKTOP.md](docs/DESKTOP.md)
 - What it does and how newsletter outreach works: [docs/PRODUCT.md](docs/PRODUCT.md)
 - How to test, validate, and give feedback: [docs/VALIDATE.md](docs/VALIDATE.md)
 - What happens to your data (also the privacy policy for your Google OAuth client): [docs/PRIVACY.md](docs/PRIVACY.md)
+
+## Install
+
+The simple way is the **desktop app**: download the installer for **macOS** or **Windows** from
+the [Releases](../../releases) page. Saudade opens in a window of its own and walks you through
+bringing your archives in, with no terminal. Step by step, including what each system asks the
+first time you open it: [docs/INSTALL.md](docs/INSTALL.md).
+
+The rest of this page describes the terminal way (`uv run contacts …`). It works on Linux, macOS
+and Windows, and is what a home server or a developer uses.
+
+**Want to look before bringing anything in — or present Saudade without showing anyone's
+data?** The welcome screen and **Preferences › Demonstration** have a button that opens Saudade
+on **sample data** (invented people, conversations, circles, and stories in a folder of their
+own; from the terminal: `uv run contacts web --demo`). Once you have imported your own archive,
+**Preferences › Demonstration** also offers **My data disguised**: an invented database built
+strictly from the numerical shape (`demo/shape.json`) of your archive, with every name, address,
+and text replaced by invented ones and checked by a byte-level scan ([docs/PRIVACY.md](docs/PRIVACY.md)).
+A mark on every screen says which demonstration base is open, and one click returns to your own
+data.
 
 ## Daily use
 
@@ -125,8 +147,9 @@ In the web interface:
   spouse, she is your spouse's mother) for one-click confirmation, and also runs automatically
   after each answer. `uv run contacts relations` recomputes (counts only); `--show` lists pairs
   with names.
-- **Comment** (on every screen): record a bug, idea, or wrong datum locally; read comments with
-  `uv run contacts feedback`.
+- **Comment** (on every screen): note a bug, idea, or wrong datum. It stays on your machine and
+  is sent to nobody; read, copy and erase your comments on **Review** > **Quality** (or with
+  `uv run contacts feedback`).
 - **Outreach**: paste an article or link (plus an optional version in another language); the
   system suggests who should receive it, why, and on which channel (email, WhatsApp, Signal,
   Telegram, LinkedIn; SMS only for close contacts with no other channel), drafts a personal
@@ -193,6 +216,26 @@ from another computer, forward the port over SSH:
 
 The interface is intentionally not exposed on the local network.
 
+## Bringing your data in from the screen
+
+On a fresh database, opening Saudade in your browser launches the **Welcome** assistant
+(`#/welcome`), and at any time later you can click **Add data** on **Sources** (`#/sources/add`):
+
+1. Pick a platform to see step-by-step instructions and a direct link to its export page (you can
+   mark long exports as *requested* and start right away with whatever you already have).
+2. Drag the downloaded `.zip`, `.txt`, `.vcf`, `.json`, or `.sqlite` file straight onto the page
+   (including per-conversation WhatsApp `.zip` or `.txt` exports from iPhone or Android, or copy
+   directly from WhatsApp on the same Mac with one click inside the macOS desktop app). Saudade
+   streams multi-gigabyte archives directly to local disk, verifies what is inside without
+   trusting the file extension, and places it in the right folder automatically.
+3. Enter your own email addresses (one per line, including older addresses and other domains that
+   land in the same inbox) and click **Build my map** to run backup, Gmail extraction and
+   indexing, owner address detection, source imports, people linking, and closeness circles in one
+   local job with live progress. Afterwards, review any extra owner addresses found and check the
+   optional local-AI card to see which Ollama models are already installed, download missing
+   models with one click (no terminal required), or opt in to an Ollama running on another
+   machine of yours over a private network.
+
 ## Adding new exports
 
 Drop new export files into `sources/<platform>/` and run `uv run contacts update`.
@@ -202,21 +245,26 @@ Drop new export files into `sources/<platform>/` and run `uv run contacts update
 | Gmail (Google Takeout) | Takeout `.zip` in the project root or `data/takeout/` → see Gmail steps below |
 | Additional Gmail accounts | each account's Takeout `.zip` in `sources/gmail-<account>/` → see Gmail steps below |
 | Address book (vCard) | `sources/contacts/*.vcf` |
-| Signal (Android backup) | `sources/signal/`, with the 30-digit passphrase in `sources/signal/key.txt` |
-| WhatsApp (iPhone) | `sources/whatsapp/ChatStorage.sqlite` and `ContactsV2.sqlite` |
+| Signal (Android backup) | `sources/signal/`, with the recovery key in `sources/signal/key.txt` |
+| WhatsApp (phone chat exports) | `sources/whatsapp/exports/` (`.zip` or `.txt` exported per conversation from iPhone or Android, without media) |
+| WhatsApp (full SQLite database) | `sources/whatsapp/ChatStorage.sqlite` and `ContactsV2.sqlite` (from an unencrypted iPhone backup, or copied with one click from WhatsApp on the same Mac in the macOS desktop app) |
 | WhatsApp Desktop, Signal Desktop & Gmail (incremental) | delivered automatically into `sources/relay/` by the relay → see "Two ways to run" below |
 | Telegram (JSON export) | `sources/telegram/*.zip` |
 | LinkedIn | `sources/linkedin/*.zip` |
-| LinkedIn incremental | `sources/linkedin/recentes/connections.jsonl` and `messages.jsonl` (see `docs/ARCHITECTURE.md`) |
+| LinkedIn incremental | `sources/linkedin/recentes/connections.jsonl`, `messages.jsonl` and `contact_info.jsonl` (see `docs/ARCHITECTURE.md`) |
 | Facebook (HTML/JSON export) | `sources/facebook/*.zip` |
+| Instagram (JSON/HTML export) | `sources/instagram/*.zip` |
 | Twitter/X | `sources/twitter/*.zip` |
 | Twitter/X public profiles | `sources/twitter/recentes/profiles.jsonl` (see `docs/ARCHITECTURE.md`): names the accounts the archive knows only by number |
 | ICQ 99a–2003a | `sources/icq/`: the version folders from the old ICQ install (`2001a/`, `2002a/`, `2003a/`…, each with `<number>.idx` and `<number>.dat`), as folders or in a `.zip`. Every copy is read and each message counts once; a copy that is someone else's database adds only their conversation with you. |
-| Photos by identity | `sources/fotos/<kind>/<name>.jpg` (`.jpg`, `.jpeg`, `.png`, or `.webp`; `<kind>` is `linkedin`, `twitter`, `email`, `phone`, … and `<name>` is the identity value with characters outside letters, digits, `_`, `.`, `-` replaced by `_`). Address-book photos are read directly from `.vcf` files, and WhatsApp profile photos arrive in `Profile/` from the relay (or alongside `ChatStorage.sqlite` in `sources/whatsapp/`). |
+| Photos by identity | `sources/fotos/<kind>/<name>.jpg` (`.jpg`, `.jpeg`, `.png`, or `.webp`; `<kind>` is `linkedin`, `twitter`, `instagram`, `email`, `phone`, … and `<name>` is the identity value with characters outside letters, digits, `_`, `.`, `-` replaced by `_`). Address-book photos are read directly from `.vcf` files, and WhatsApp profile photos arrive in `Profile/` from the relay (or alongside `ChatStorage.sqlite` in `sources/whatsapp/`). |
 
-For address book, WhatsApp, and LinkedIn, replace the old export file with the new one (for
-WhatsApp SQLite files, copy any `-wal` and `-shm` files at the exact same moment). For other
-platforms, older export zips can stay alongside newer ones.
+For address book, WhatsApp SQLite databases, and LinkedIn, replace the old export file with the
+new one (for WhatsApp SQLite files, copy any `-wal` and `-shm` files at the exact same moment).
+Per-conversation WhatsApp chat exports live alongside each other in `sources/whatsapp/exports/`
+(re-exporting a chat with the same title via the assistant replaces its previous file, and
+messages present in both a SQLite copy and an export are counted once). For other platforms,
+older export zips can stay alongside newer ones.
 
 Gmail uses its own rebuild sequence because email tables are re-indexed atomically from scratch
 (additional Gmail accounts in `sources/gmail-<account>/`, one zip per folder, are ingested in
@@ -227,7 +275,7 @@ uv run contacts backup       # back up beforehand
 uv run contacts extract      # extract the mbox from the Takeout zip
 uv run contacts ingest       # index the mbox into local SQLite
 uv run contacts identify     # detect your own addresses and per-contact counts
-uv run contacts me --review  # only if identify asks: confirm which addresses are yours
+uv run contacts me --review  # only if identify asks: confirm which addresses are yours (or use Preferences → You)
 uv run contacts update       # run the rest of the pipeline in order
 ```
 
@@ -372,8 +420,10 @@ Takeout rebuild.
 
 ## First-time setup (new machine or fresh install)
 
-1. Install [Ollama](https://ollama.com) listening on `127.0.0.1:11434` (the default) and pull
-   the three local models:
+1. Install [Ollama](https://ollama.com) listening on `127.0.0.1:11434` (the default; another
+   machine of yours on a private network such as a home LAN or Tailscale can also be accepted on
+   the welcome card or in **Preferences**) and pull the three models — either by clicking
+   **Download this model** on the welcome card or from a terminal:
    ```bash
    ollama pull nomic-embed-text:latest
    ollama pull qwen3.8:latest
@@ -427,7 +477,10 @@ Never delete `data/contacts.db`: your decisions live only there and in your back
   websites are queried only when you run
   `uv run contacts enrich --provider github|gravatar|website`; `uv run contacts enrich` alone
   shows which providers are enabled.
-- All AI inference uses local Ollama; `:cloud` models are refused in code.
+- All AI inference runs on your own Ollama: on this computer by default (`127.0.0.1:11434`), or
+  on another machine of yours on a private network only after you explicitly accept it on screen
+  (logged per step in `outbound_log`). Cloud models (`:cloud`) and public internet addresses are
+  always refused in code.
 - Commands that display names or message content (`top`, `tags`, `profile`, `story --show`,
   `memory ask`, …) are for direct local use; all other commands print aggregate numbers only.
 - `data/memoria.db` (the **Ask** search index) holds message text locally, stays out of

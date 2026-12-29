@@ -10,7 +10,7 @@
 
 The framework is a portable agent layer you install once and use across every project. It ships four things:
 
-- **Agent skills** (`claude/skills/`) — lean `SKILL.md` personas that load deep `references/` on demand; tech stacks (React/Angular/Vue, Java/Kotlin/Python/PHP, …) are references the role *self-routes* to, not separate agents. Core languages (Rust, Java, TypeScript; SQL with Postgres/MySQL/Oracle/SQLite branches) are the deliberate exception: knowledge skills in `claude/skills/development/languages/` that **auto-load from context** whenever that language is written or reviewed — no persona, no command.
+- **Agent skills** (`claude/skills/`) — lean `SKILL.md` personas that load deep `references/` on demand; tech stacks (React/Angular/Vue, Java/Kotlin/Python/PHP, …) are references the role *self-routes* to, not separate agents. Core languages (Rust, Java, TypeScript; SQL with Postgres/MySQL/Oracle/SQLite branches) are the deliberate exception: knowledge skills in `claude/skills/development/languages/` that **auto-load from context** whenever that language is written or reviewed — no persona, no command. Claude Code loads them by itself from the plugin; after `install.sh` it finds only the skills at the top level of `skills/`.
 - **The `workflow-engine`** — a skill that classifies each change, records the gates it requires per ticket, and tells the agent to stop at an unmet one.
 - **`workflow.yaml`** — a versioned workflow definition, right-sized to the change via `solo` → `small-team` → `regulated` presets.
 - **Distribution** — a Claude Code **plugin** (declare it once per project; the commit SHA is the version, so every push is an update), or **`install.sh`**, which wires the skills, commands and templates into whichever editor(s) you use.
@@ -21,7 +21,7 @@ The framework is a portable agent layer you install once and use across every pr
 
 ### vs. a single "do everything" agent
 
-| | One mega-prompt | **AI Dev Team** |
+| Aspect | One mega-prompt | **AI Dev Team** |
 |---|---|---|
 | Process | hope it remembers | **recorded gates** the agent must name and stop at; commits, pushes and PR creation blocked in Claude Code while a hard pre-implementation gate is unmet |
 | Right-sizing | same weight for a typo and a feature | **proportional** (change-class + presets) |
@@ -30,7 +30,7 @@ The framework is a portable agent layer you install once and use across every pr
 
 ### What is enforced, and what is not
 
-When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE, and the three roadmap gates). Review and verification gates (CODE_REVIEWED, VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
+When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE, and the three roadmap gates). Review and verification gates (CODE_REVIEWED, VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, wrapper programs other than `env`, `sudo`, `doas`, `exec`, `command`, `builtin`, `nohup`, `nice`, `ionice`, `timeout`, `time`, `stdbuf`, `chronic` and `xargs`, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
 
 The workflow-engine writes each ticket's required gates to the ledger and names the active ticket in `.aidevteam/state/active-ticket.json`; the hook reads only those. If the engine never writes them, the hook allows everything. Details, the file formats and how to clear a block are in [`claude/workflow/README.md`](claude/workflow/README.md).
 
@@ -172,7 +172,8 @@ AI-development-team/
     ├── .claude-plugin/
     │   └── plugin.json          # the manifest. `version` is deliberately omitted,
     │                            #   so the commit SHA is the version and every push
-    │                            #   is an update
+    │                            #   is an update. `skills` names every
+    │                            #   folder below skills/ that holds skills
     ├── skills/                  # loaded as ai-dev-team:<name>, short aliases intact
     ├── commands/
     ├── hooks/                   # hooks.json + commit_gate.py — plugin install only
@@ -185,7 +186,9 @@ so the always-on contract ships as the `ai-dev-team` skill instead.
 
 **Via `install.sh`**, content is copied (or symlinked with `--link`) into the target scope. Only
 `skills/`, `commands/`, `templates/` and `workflow/` are deployed (not `hooks/`, so the commit
-gate is not installed); the instructions file is generated at the destination:
+gate is not installed); the instructions file is generated at the destination. The installer records what it
+wrote (`.claude/.ai-dev-team-written`): updating and uninstalling touch only those files. Files of your own stay,
+and a file you changed is copied (`*.bak-<date>`) before it is replaced or removed:
 
 ```
 ~/.claude/
@@ -484,9 +487,11 @@ invent them.
    ...
    ```
 
-3. Create a slash command in `claude/commands/go.md`
+3. Name the skill's parent folder in the plugin manifest: the folder that holds the new directory also goes under `skills` in `claude/.claude-plugin/plugin.json`, unless it is `claude/skills` itself. Here that is `./skills/development/backend/go`. A plugin loads nothing deeper by itself, and gate G11 names the line that is missing.
 
-4. Re-install / update: `./install.sh` (idempotent)
+4. Create a slash command in `claude/commands/go.md`
+
+5. Re-install / update: `./install.sh` (idempotent)
 
 For a core **language** rather than a role, use the knowledge-skill pattern instead — see `claude/skills/development/languages/` (Rust, SQL): no persona, no command; the frontmatter description auto-triggers from context and the role agents route into it. The recipe is in `CONTRIBUTING.md` under "Add a language skill".
 
@@ -503,7 +508,7 @@ Edit the relevant `SKILL.md` and add a new subsection under `## Expertise`. Skil
 | Component | Required | Version |
 |-----------|----------|---------|
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Yes | Latest |
-| Python | For Multi-LLM only | 3.11+ |
+| Python | For the commit gate hook of the Claude Code plugin, and for Multi-LLM | `python3` 3.9+; 3.11+ for Multi-LLM |
 | [OpenRouter API key](https://openrouter.ai/) | For Multi-LLM only | Pay-per-use |
 
 The core framework (15-agent core team + optional specialists) works with just Claude Code — no additional dependencies.

@@ -1,140 +1,98 @@
 # 随读翻译 | Local AI Translator
 
-随读翻译是一款基于浏览器本地 AI 推理的 Chrome 英译中扩展，支持网页双语翻译、文字型 PDF 翻译、划词翻译及视频双语字幕。
+在 Chrome 里对照读英文网页和 PDF，划词看整句，给 YouTube 视频配上中英字幕。
 
-扩展支持 Chrome 内置翻译、OPUS-MT 和 TranslateGemma 4B，也支持导入兼容的 GGUF 模型。翻译推理在用户设备上完成，无需将待译内容提交给在线翻译服务。语言包或模型准备完成后，可离线翻译已加载的网页和本地文字型 PDF。
+**英译中在本机完成。** 免费、无广告，无需注册或 API 密钥。模型就绪后，已加载的内容可以离线翻译。
 
-免费使用，无广告，无需注册、订阅或配置 API 密钥。
+**[Chrome 商店安装](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=reader_191_dev_a)** · [官网](https://suidufanyi.pages.dev/) · [隐私政策](https://local-bilingual-reader-privacy.pages.dev/) · [反馈问题](https://github.com/qihao-6/local-ai-translator/issues)
 
-[Chrome 应用商店](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=reader_191_dev_a) · [功能演示](https://github.com/qihao-6/local-ai-translator/raw/refs/heads/main/media/suidu.mp4) · [性能测试](BENCHMARK.md) · [隐私政策](https://local-bilingual-reader-privacy.pages.dev/) · [问题反馈](https://github.com/qihao-6/local-ai-translator/issues)
+## 产品介绍（50 秒）
 
-> 本仓库提供使用文档、性能测试结果、版本说明及问题反馈，不包含扩展源代码。
->
-> 2026 年 12 月 20 日核对时，商店公开版为 **2.0.0**。**2.1.0 已提交审核**，下文标注 2.1.0 的功能以实际安装版本为准。
+https://github.com/user-attachments/assets/09f51e5f-c52f-4e1a-876d-39f4ab170d7c
 
-## 1. 功能特性
+[下载视频（MP4，约 8.9 MB）](https://raw.githubusercontent.com/qihao-6/local-ai-translator/42a6d1dcd7a0f545f76c74cace8ff7a7ad06fd6f/media/suidu.mp4)
 
-| 功能 | 支持范围 |
-| --- | --- |
-| 网页双语翻译 | 正文翻译、整页翻译、中英对照、仅显示译文及恢复原文。保留代码块，支持滚动翻译和按网站设置翻译方式。 |
-| PDF 翻译 | 解析文字型 PDF，左右对照原文与译文。可查看原页、调整双栏文字顺序、校订译文，不修改原文件。 |
-| 划词翻译 | 翻译选中的单词、短语和句子。可连同上下文一起收藏，支持本地搜索与导出。 |
-| 双语字幕 | 使用 4B 翻译 YouTube 已有的英文字幕或带时间戳的英文文字稿，中英文随播放进度显示，支持全屏。 |
-| 术语与写作 | 使用 4B 指定专业术语的译法，或将输入框中的中文草稿译成英文。结果可编辑，插件不会自动发送。 |
+## 主要功能
 
-## 2. 功能演示
+<table>
+  <tr>
+    <td>
+      <a href="https://raw.githubusercontent.com/qihao-6/local-ai-translator/42a6d1dcd7a0f545f76c74cace8ff7a7ad06fd6f/screenshots/pdf.png"><img src="https://raw.githubusercontent.com/qihao-6/local-ai-translator/42a6d1dcd7a0f545f76c74cace8ff7a7ad06fd6f/screenshots/pdf.png" alt="《土星环》英文原页和中文译文左右对照" align="right" width="43%"></a>
+      <h3>PDF 原页对照</h3>
+      <p>左侧保留英文原页和插图，右侧逐段显示中文。翻页查看图表后，在同一标签页返回，原文和设置没变就能继续翻译。</p>
+      <p>Chrome 151 起可直接打开 PDF，点「翻译当前页」。也可以从「PDF 与文本」导入能选中文字的文件。</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <a href="https://raw.githubusercontent.com/qihao-6/local-ai-translator/42a6d1dcd7a0f545f76c74cace8ff7a7ad06fd6f/screenshots/web.png"><img src="https://raw.githubusercontent.com/qihao-6/local-ai-translator/42a6d1dcd7a0f545f76c74cace8ff7a7ad06fd6f/screenshots/web.png" alt="英文网页逐段显示中文，保留代码块" align="right" width="43%"></a>
+      <h3>网页双语阅读</h3>
+      <p>读英文文档时，译文紧跟原段落，代码块保持原样。跳到长文中间，随读会先翻译当前位置附近的内容。</p>
+      <p>按 <code>Alt+A</code> 试译下面的英文，再按一次恢复原文。</p>
+      <p>The city library received 128 new books on Monday. Readers can now borrow five books at a time.</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <a href="screenshots/selection.png"><img src="screenshots/selection.png" alt="划词卡片同时显示 board 的直译和所在句译文" align="right" width="43%"></a>
+      <h3>划词看整句</h3>
+      <p><em>The board approved the plan.</em></p>
+      <p>试着选中 <strong>board</strong>。图中 OPUS-MT 把这个词直译为“棋盘”。再看整句“董事会批准了计划”，就知道这里该怎么理解。</p>
+      <p>随读识别到原句时会自动附上整句译文。使用 4B，还可以结合原句判断词义。</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <a href="screenshots/subtitles.png"><img src="screenshots/subtitles.png" alt="自制图书馆短课的中英文字幕" align="right" width="43%"></a>
+      <h3>YouTube 双语字幕</h3>
+      <p>在随读中开启「双语字幕」，再到 YouTube 点 <strong>CC</strong>，选择英文。中文译文显示在英文下方，拖动进度条或进入全屏也能继续看。</p>
+      <p>三种内置翻译方式都支持字幕。视频需要已有英文字幕或带时间戳的英文文字稿，随读不直接转写音频。</p>
+      <p><em>图为 4B 翻译自制英文短课的效果。</em></p>
+    </td>
+  </tr>
+</table>
 
-[下载 50 秒无旁白演示（MP4，约 9.6 MB）](https://github.com/qihao-6/local-ai-translator/raw/refs/heads/main/media/suidu.mp4)
+## 快速上手
 
-| 网页双语翻译 | PDF 双语阅读 |
-| --- | --- |
-| ![网页正文下方显示译文](screenshots/web.png) | ![英文原文与中文译文左右对照](screenshots/pdf.png) |
-| **划词与整句翻译** | **Chrome 英中语言包** |
-| ![在划词卡片中翻译所在句](screenshots/word.png) | ![选择 Chrome 本地翻译](screenshots/chrome.png) |
+1. 在电脑上用 Chrome 130 或更高版本[安装随读翻译](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=reader_191_dev_a)。点工具栏的「译」，再点「选择翻译模型」。[查看界面](screenshots/models.png)
+2. **先准备一种模型就够了。** 日常阅读建议先试 Chrome 本地翻译。首次下载语言包或模型需要联网。
+3. 打开英文网页，点「翻译正文」。允许访问网页后，还可以使用「打开网页即译」和「划词即译」。
 
-截图取自 2.0.0 商店包，视频录制于 2.0.3 开发版。视频中的长文预处理功能纳入 2.1.0。演示经过剪辑，性能数据见[测试报告](BENCHMARK.md)。
+| 翻译方式 | 适合场景 | 设备与资源 |
+| --- | --- | --- |
+| Chrome 本地翻译 | 日常网页、新闻和长文 | Chrome 138+，英中语言包由浏览器管理 |
+| OPUS-MT | 轻量英译中、短句和对话 | 约 120 MB，使用 CPU，无需独立显卡 |
+| Translate&#8203;Gemma 4B | 结合原句查词、指定术语和英文写作 | 约 3.90 GB，需要 WebGPU 和足够的可用显存 |
 
-## 3. 翻译引擎
+## 隐私与使用限制
 
-首次使用只需准备一种翻译方式。三种引擎均支持网页、文字型 PDF、划词和离线翻译。
+- 翻译在本机完成。即使翻译失败，扩展也不会把待译内容交给在线翻译服务。访问新网页、下载模型和播放在线视频仍需联网。
+- 收藏与校订保存在本机。网页自身的脚本可能读取显示在页面上的译文。共享使用统计默认关闭，主动同意后，商店版从次日起仅发送每日汇总，不含网址、原文、译文和收藏内容。可随时关闭。[隐私政策](https://local-bilingual-reader-privacy.pages.dev/)
+- 复杂排版可能出现错栏或漏段。阅读论文和技术资料时，请对照原文核对数字、单位、术语和否定词。
 
-| 对比项目 | Chrome 内置翻译 | OPUS-MT | TranslateGemma 4B |
-| --- | --- | --- | --- |
-| 推理接口或运行时 | Chrome Translator API | ONNX Runtime Web | MediaPipe LLM Inference |
-| 计算方式 | 浏览器管理 | CPU / WebAssembly | GPU / WebGPU |
-| 资源大小 | 由浏览器管理 | 约 120 MB | 约 3.90 GB |
-| 运行条件 | Chrome 138+，支持英中语言包 | 无需独立显卡 | 需 WebGPU 和图形加速 |
-| 结合语境查词 | 可手动翻译所在句 | 可手动翻译所在句 | 可结合原句直接解释词义 |
-| 专业术语、双语字幕、中文草稿转英文 | 不支持 | 不支持 | 支持 |
+## 技术实现
 
-### 自定义模型
+随读翻译基于 Chrome Manifest V3。内容脚本提取正文并跳过代码块和编辑区。翻译完成后，扩展核对原文是否仍在页面上，再插入译文。
 
-GGUF 是模型文件格式。扩展使用 Wllama 在浏览器中加载自备模型。选择[使用自己的模型](screenshots/gguf.png)，导入小于 2 GB、支持英译中的兼容 GGUF v2 或 v3 单文件。加载及本机试译通过后才会切换。模型架构、量化方式和可用内存均可能影响兼容性。
+<table>
+  <thead><tr><th width="112">模块</th><th>实现方式</th></tr></thead>
+  <tbody>
+    <tr><td>任务调度</td><td>Service Worker 协调请求，离屏文档与 Web Workers 管理模型执行、取消和资源释放</td></tr>
+    <tr><td>本地推理</td><td>Chrome Translator API、ONNX Runtime Web、MediaPipe LLM Inference 和 Wllama</td></tr>
+    <tr><td>PDF 阅读</td><td>MIME Handler 处理独立打开的 PDF，PDF.js 渲染原页并提取文字位置</td></tr>
+    <tr><td>本机存储</td><td>OPFS 保存模型文件，IndexedDB 和 Chrome Storage 保存收藏、校订和设置。内置语言包由 Chrome 管理</td></tr>
+  </tbody>
+</table>
 
-## 4. 技术架构
+## 版本记录
 
-| 组件 | 职责 |
-| --- | --- |
-| Chrome Manifest V3、Service Worker | 管理扩展生命周期、权限、消息分发及翻译请求 |
-| Content Scripts | 提取网页正文，过滤不应翻译的节点，按原文位置插入和撤销译文 |
-| Offscreen Document、Web Workers | 管理本地模型的加载、执行、取消与资源释放 |
-| WebGPU、WebAssembly | 分别用于 4B 的 GPU 推理和 OPUS-MT 等模型的 CPU 推理 |
-| PDF.js | 提取 PDF 文字并渲染原始页面 |
-| OPFS | 在扩展专用存储中保存模型文件。Chrome 内置语言包由浏览器管理 |
-| IndexedDB、Chrome Storage | 保存收藏、校订记录及用户配置 |
+**2.2.0 · 2026 年 12 月 28 日**　PDF 支持原页逐段翻译和停止后继续，网页划词自动附上可识别的整句译文，三种内置翻译方式均支持 YouTube 双语字幕。
 
-### 网页翻译流程
+- **2.1.0**　长文跳读优先翻译当前阅读位置，改进学术网页和长文正文识别，支持单独重试未完成的段落。
+- **2.0.0**　更名为随读翻译，加入 Chrome 本地翻译、OPUS-MT、自备 GGUF 模型和网站偏好设置。
 
-1. 内容脚本识别网页正文，过滤代码块和编辑区，按段落提取文本。
-2. 调度器根据阅读位置和请求类型安排执行顺序，将文本交给当前选定的翻译引擎。
-3. 引擎返回译文后，扩展核对原文节点是否仍存在、内容是否发生变化，再将译文插入对应位置。
-4. 切换回原文时，扩展移除插入的译文或恢复被替换的文本。
+## 问题反馈
 
-### 长文任务调度（2.1.0）
+本仓库提供使用说明、示例和反馈入口，不包含扩展源代码。
 
-快速滚动后，阅读位置可能已经离开正在翻译的段落。2.1.0 会在滚动停稳后优先处理新位置附近的文本，并提前处理下一屏的部分内容。远离当前视口的部分任务可以中断，后续再补译。已显示的译文会保留。
-
-这项调度以降低当前阅读位置的等待时间为目标。用户立即返回被中断的段落时，可能需要等待重新计算。个别段落未完成时，扩展会保留原文并继续处理后文，用户可在面板中点「重试未完成段落」。
-
-## 5. 性能测试
-
-比较内部构建 2.0.3 和 2.0.4，后者的调度逻辑已纳入 2.1.0。测试覆盖 3 个引擎、2 个固定页面和 2 个构建，每组独立运行 5 次，共 60 次。以下为同一台电脑上预热后离线重放的结果。
-
-- 在 6 组引擎与页面组合中，跳转至文章中段后，当前可视区域出现首段中文的等待时间中位数均缩短。
-- 以 OPUS-MT 的长文测试为例，首段等待从 **2.292 秒降至 1.193 秒**。同组回看指定段落的等待从 **0.632 秒增至 2.403 秒**，含滚动和补译的全文耗时从 **45.704 秒增至 47.391 秒**。
-- 60 次测试中所有目标均完成翻译和原文恢复。同一引擎对同一页面的最终译文序列一致。该检查不评估译文准确率。
-
-[查看测试环境、操作步骤、完整数据与局限性](BENCHMARK.md)。以上结果仅适用于本次内部构建对照，不能据此推算 2.0.0 到 2.1.0 的整体提速幅度。
-
-## 6. 安装与使用
-
-1. 在电脑版 Chrome 130 或更高版本中，从 [Chrome 应用商店](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=reader_191_dev_a) 安装扩展。
-2. 固定扩展，点工具栏的「译」，进入「选择翻译模型」。首次下载语言包或模型需要联网。
-3. 准备好所选翻译方式后，打开英文网页，点「翻译正文」。使用 Chrome 内置翻译或 OPUS-MT 划词时，若卡片识别到完整原句，可点「翻译所在句」查看整句译文。
-4. 翻译本地文件时，打开「PDF 与文本」，选择文字型 PDF。也可以在左栏粘贴英文，点「翻译当前文本」。
-
-| 默认快捷键 | 功能 |
-| --- | --- |
-| `Alt+A` | 切换正文双语对照与原文 |
-| `Alt+W` | 翻译整页，包括导航和按钮 |
-| `Alt+Shift+E` | 将输入框内的中文草稿译成英文，需选择 4B |
-
-**离线验证**　先联网准备语言包或模型，打开「PDF 与文本」后断开网络，再粘贴一句新写的英文并翻译。这一步可以验证当前配置的离线翻译能力。
-
-## 7. 隐私与数据安全
-
-- 翻译推理在本机执行。即使本机翻译失败，扩展也不会将待译内容转交给在线翻译服务。
-- 收藏和用户配置保存在本机。自动翻译和划词需要网页访问权限，可按网站设置自动翻译、仅手动或禁用。当前网站的脚本可能读取显示在页面上的译文。
-- 下载模型、加载新网页、播放在线视频或检查扩展更新可能需要网络连接。
-- 使用统计默认关闭。用户主动同意后，商店版才会从次日起向开发者的 Cloudflare 服务发送每日使用汇总，不含网址、原文、译文或收藏内容。可随时关闭，不影响翻译功能。
-
-详见[隐私政策](https://local-bilingual-reader-privacy.pages.dev/)。
-
-## 8. 已知限制
-
-- 阅读翻译的主要方向为英文到简体中文。扫描件需先进行 OCR。
-- 视频需要已有英文字幕或带时间戳的英文文字稿。扩展不直接转写音频。
-- 动态加载页面、复杂排版及双栏论文可能存在正文遗漏或阅读顺序错误。
-- 推理速度受设备、模型、文本长度和页面结构影响。翻译可能出现词义、数字、单位或术语错误，重要内容请对照原文确认。
-
-## 9. 更新日志
-
-### 2.1.0（已提交审核）
-
-- 优化长文跳读时的任务调度，提前处理下方部分段落。
-- 改进 X 长文、学术论文标题、摘要、图注及技术文档脚注的识别。
-- 增加未完成段落的单独重试入口。
-- 支持 OPUS-MT 在部分多核设备上并行处理多个段落，可能增加内存占用。
-
-### 2.0.0
-
-- 新增 Chrome 内置翻译和 OPUS-MT，支持导入兼容的 GGUF 模型。
-- 支持按网站设置翻译方式。
-- 改进 PDF 双栏阅读和原页查看，增加划词整句翻译与本地收藏管理。
-- 产品更名为「随读翻译」，原商店用户可以直接更新。
-
-## 10. 问题反馈
-
-请通过 [GitHub Issues](https://github.com/qihao-6/local-ai-translator/issues) 提交问题。建议提供操作系统、Chrome 版本、扩展版本、所选翻译引擎、复现步骤、预期结果和实际结果。
-
-如需附上截图，请先遮盖私人网址、文档内容和账号信息。不要提交敏感文档或访问凭据。
+遇到问题，请在 [GitHub Issues](https://github.com/qihao-6/local-ai-translator/issues) 留下 Chrome 版本、扩展版本、所选模型和复现步骤。PDF 问题请注明打开方式与页码，字幕问题请注明字幕类型与时间点。请隐去私人网址、文档、账号和密钥。

@@ -26,6 +26,12 @@
 
 📖 [Documentation](https://jupyter-mcp-server.datalayer.tech) &nbsp;·&nbsp; 🔧 [Tools](https://jupyter-mcp-server.datalayer.tech/mcp) &nbsp;·&nbsp; 💬 [Community](https://jupyter-mcp-server.datalayer.tech/community)
 
+<div align="center">
+
+![Jupyter MCP Server Demo](https://images.datalayer.io/products/jupyter-mcp-server/mcp-demo-multimodal.gif)
+
+</div>
+
 [![HOT NEWS](https://img.shields.io/badge/%F0%9F%94%A5%20HOT%20NEWS-Hosted%20MCP%20is%20live-E74C3C?style=for-the-badge&labelColor=922B21)](https://datalayer.ai)
 
 **No process to run.** Datalayer now hosts this server for you at
@@ -37,19 +43,7 @@ on the server after the agent disconnects.
 
 [![Jupyter MCP Server 2](https://images.datalayer.io/products/jupyter-mcp-server/jupyter-mcp-server-2.png)](https://datalayer.ai)
 
-[![Claude Code plugin](https://img.shields.io/badge/%F0%9F%A4%96%20Claude%20Code-plugin%20available-8E44AD?style=for-the-badge&labelColor=5B2C6F)](https://github.com/datalayer/jupyter-mcp-server/tree/main/extensions/claude-plugin)
-
-**One command to connect Claude Code**, with `/datalayer:notebook`, `/datalayer:run` and
-`/datalayer:status` on top:
-
-```
-/plugin marketplace add datalayer/jupyter-mcp-server
-/plugin install datalayer
-```
-
-→ [**Datalayer plugin for Claude Code**](https://github.com/datalayer/jupyter-mcp-server/tree/main/extensions/claude-plugin)
-
----
+[![Discover Datalayer](https://img.shields.io/badge/%E2%86%92%20Discover%20Datalayer-datalayer.ai-1ABC9C?style=for-the-badge&labelColor=0E7C6B)](https://datalayer.ai)
 
 **Free and open source, BSD 3-Clause** — point it at any Jupyter you already run, local or
 JupyterHub, no account needed.
@@ -58,9 +52,33 @@ Built and maintained by [**Datalayer**](https://datalayer.ai), where the same se
 always-on Notebooks with GPU Code Sandboxes and durable execution — so your agent keeps
 working on your data when your laptop does not.
 
-[![Discover Datalayer](https://img.shields.io/badge/%E2%86%92%20Discover%20Datalayer-datalayer.ai-1ABC9C?style=for-the-badge&labelColor=0E7C6B)](https://datalayer.ai)
+[![Loro by default in v2.3.0](https://img.shields.io/badge/%F0%9F%94%80%20Loro%20by%20default%20in-v2.3.0-8E44AD?style=for-the-badge&labelColor=5B2C6F)](https://jupyter-mcp-server.datalayer.tech/releases)
 
----
+**Jupyter Collaboration Is Broken. We Reproduced It. We Fixed It.** Duplicated cells and
+lost edits, reported for years, are reproduced by a public test with as few as two
+clients; on Loro the same tests end on the right notebook. The figures and the reasons
+are in [the blog post](https://datalayer.ai/blog/2026/12/27/jupyter-notebooks-sync-on-loro).
+
+**Since 2.3.0 notebooks are opened in [Loro](https://loro.dev) rooms.** The server joins
+the room of a notebook once and stays in it: a tool call reads the notebook from memory
+and sends what it writes as one update, instead of connecting for every call.
+
+- **Your Jupyter Server needs `jupyter-server-nbmodel` 0.3.0 or later**, which hosts the
+  rooms. `jupyter-collaboration` is no longer needed.
+- **The toolset keeps its name, `notebooks`, and opens shared notebooks in Loro.** A
+  client that asked for `notebooks` changes nothing. `notebooks-yjs` is the same tools
+  on Yjs: a server offers one of the two, the one it is set to.
+- **To stay on Yjs**, install the extra and pick `notebooks-yjs`:
+  `pip install "jupyter-mcp-server[yjs]"`, then `--notebook-toolset notebooks-yjs`
+  (or `JUPYTER_MCP_NOTEBOOK_TOOLSET=notebooks-yjs`). The Jupyter Server must run Yjs too
+  (`jupyter-server-nbmodel`'s `--Extension.collaboration_backend=yjs` with
+  `jupyter-collaboration`).
+- **One backend holds a notebook at a time.** A notebook somebody has open on the other
+  backend refuses the server with close code `4009` ("open elsewhere"); the tool call
+  fails saying so. Close the notebook there, or run both sides on the same backend.
+
+→ [**Release notes**](https://jupyter-mcp-server.datalayer.tech/releases) ·
+[**Notebook toolset**](https://jupyter-mcp-server.datalayer.tech/operations/configuration#notebook-toolset)
 
 [![New: OAuth 2.1](https://img.shields.io/badge/%F0%9F%94%90%20New-OAuth%202.1%20sign--in-2E86C1?style=for-the-badge&labelColor=1B4F72)](https://jupyter-mcp-server.datalayer.tech/security/oauth)
 
@@ -76,45 +94,6 @@ may touch. An agent can never reach a notebook you cannot.
 
 Personal access tokens keep working, and remain the simpler path for a CLI or a script.
 → [**OAuth and identity**](https://jupyter-mcp-server.datalayer.tech/security/oauth)
-
-[![Loro by default in v2.3.0](https://img.shields.io/badge/%F0%9F%94%80%20Loro%20by%20default%20in-v2.3.0-8E44AD?style=for-the-badge&labelColor=5B2C6F)](https://jupyter-mcp-server.datalayer.tech/releases)
-
-**Since 2.3.0 notebooks are opened in [Loro](https://loro.dev) rooms.** The server joins
-the room of a notebook once and stays in it: a tool call reads the notebook from memory
-and sends what it writes as one update, instead of connecting for every call.
-
-- **Your Jupyter Server needs `jupyter-server-nbmodel` 0.3.0 or later**, which hosts the
-  rooms. `jupyter-collaboration` is no longer needed.
-- **The toolset is renamed, and its name says how notebooks are opened.** There is no
-  `notebooks` toolset any more: the notebook tools are in `notebooks-loro` (the default)
-  or in `notebooks-yjs`. A client that asked for `notebooks` asks for `notebooks-loro`.
-- **To stay on Yjs**, install the extra and pick `notebooks-yjs`:
-  `pip install "jupyter-mcp-server[yjs]"`, then `--notebook-toolset notebooks-yjs`
-  (or `JUPYTER_MCP_NOTEBOOK_TOOLSET=notebooks-yjs`). The Jupyter Server must run Yjs too
-  (`jupyter-server-nbmodel`'s `--Extension.collaboration_backend=yjs` with
-  `jupyter-collaboration`).
-- **One backend holds a notebook at a time.** A notebook somebody has open on the other
-  backend refuses the server with close code `4009` ("open elsewhere"); the tool call
-  fails saying so. Close the notebook there, or run both sides on the same backend.
-
-→ [**Release notes**](https://jupyter-mcp-server.datalayer.tech/releases) ·
-[**Notebook toolset**](https://jupyter-mcp-server.datalayer.tech/operations/configuration#notebook-toolset)
-
----
-
-[![1.x is deprecated](https://img.shields.io/badge/%E2%9A%A0%EF%B8%8F%20Deprecated-jupyter--mcp--server%201.x-C0392B?style=for-the-badge&labelColor=7B241C)](https://jupyter-mcp-server.datalayer.tech/releases)
-
-**`jupyter-mcp-server` 1.x is deprecated and no longer supported.** It receives no
-fixes, security fixes included: the advisories published for this project are fixed in
-2.x only. Upgrade to the latest 2.x release:
-
-```bash
-pip install -U "jupyter-mcp-server>=2"
-```
-
-→ [**Release notes**](https://jupyter-mcp-server.datalayer.tech/releases)
-
----
 
 [![Built on MCP 2 in v2.0.0](https://img.shields.io/badge/%F0%9F%9A%80%20Built%20on%20MCP%202%20in-v2.0.0-1ABC9C?style=for-the-badge&labelColor=0B6E4F)](https://github.com/datalayer/jupyter-mcp-server/releases#release-v2.0.0)
 
@@ -134,29 +113,29 @@ moves. Writing an extension or a custom token verifier against the SDK? See the
 [release notes](https://jupyter-mcp-server.datalayer.tech/releases) for the renamed
 imports.
 
----
+[![1.x is deprecated](https://img.shields.io/badge/%E2%9A%A0%EF%B8%8F%20Deprecated-jupyter--mcp--server%201.x-C0392B?style=for-the-badge&labelColor=7B241C)](https://jupyter-mcp-server.datalayer.tech/releases)
 
-[![Renamed in v1.3.2](https://img.shields.io/badge/%F0%9F%94%84%20Renamed%20in-v1.3.2-D35400?style=for-the-badge&labelColor=7E3F14)](https://github.com/datalayer/jupyter-mcp-server/releases#release-v1.3.2)
+**`jupyter-mcp-server` 1.x is deprecated and no longer supported.** It receives no
+fixes, security fixes included: the advisories published for this project are fixed in
+2.x only. Upgrade to the latest 2.x release:
 
-**`--provider` is now `--document-provider`** (env var `PROVIDER` → `DOCUMENT_PROVIDER`).
+```bash
+pip install -U "jupyter-mcp-server>=2"
+```
 
-It only ever chose where the notebook **documents** live — `jupyter` for the collaboration
-API of a Jupyter Server, `datalayer` for the Datalayer spacer — while the old name and its
-help text suggested it also chose where code runs. Execution is picked separately, with
-`--sandbox-variant` (`jupyter-server`, `datalayer`, `daytona`, `e2b`, `coreweave`,
-`cloudflare`, `kaggle`, `google-colab`, `monty`, `modal`).
+→ [**Release notes**](https://jupyter-mcp-server.datalayer.tech/releases)
 
-Nothing breaks in v1.3.2: `--provider` is still accepted as an alias, `PROVIDER` is still
-read, and a `/connect` payload carrying `"provider"` is still understood. Move to the new
-names when convenient — the old ones are deprecated, not removed.
+[![Claude Code plugin](https://img.shields.io/badge/%F0%9F%A4%96%20Claude%20Code-plugin%20available-8E44AD?style=for-the-badge&labelColor=5B2C6F)](https://github.com/datalayer/jupyter-mcp-server/tree/main/extensions/claude-plugin)
 
----
+**One command to connect Claude Code**, with `/datalayer:notebook`, `/datalayer:run` and
+`/datalayer:status` on top:
 
-<div align="center">
+```
+/plugin marketplace add datalayer/jupyter-mcp-server
+/plugin install datalayer
+```
 
-![Jupyter MCP Server Demo](https://images.datalayer.io/products/jupyter-mcp-server/mcp-demo-multimodal.gif)
-
-</div>
+→ [**Datalayer plugin for Claude Code**](https://github.com/datalayer/jupyter-mcp-server/tree/main/extensions/claude-plugin)
 
 ## 📖 Table of Contents
 

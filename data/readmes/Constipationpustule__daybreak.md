@@ -97,10 +97,10 @@
 
 ### 第一次打开
 
-装好以后，先拉开百叶窗，再擦开玻璃上的雾。接着花一分钟认识 DayBreak：几件事怎样同时在后台办，怎样接管和交还，Agent 能用什么、碰不到什么。最后挑一句话，复制给你的 Agent。以后想回顾，在「设置」的「使用介绍」一行点「再看一遍」。
+装好以后，先拉开百叶窗。再把 Chrome 等浏览器里的书签、历史、扩展和登录状态搬过来，也可以先不搬。接着花一分钟认识 DayBreak：几件事怎样同时在后台办，怎样接管和交还，Agent 能用什么、碰不到什么。最后挑一句话，复制给你的 Agent。以后想回顾，在「设置」的「使用介绍」一行点「再看一遍」。
 
 <p>
-  <img src="docs/welcome-blind.webp" alt="首次打开的第一屏，百叶窗半垂着，下面是天亮前的天空和「拉开百叶窗」按钮" width="49%">
+  <img src="docs/welcome-blind.webp" alt="首次打开的第一屏，百叶窗半垂着，下面是天亮前的云海、太阳和「拉开百叶窗」按钮" width="49%">
   <img src="docs/welcome-errands.webp" alt="引导的最后一屏，天已经亮了，三句可以直接复制给 Agent 的话" width="49%">
 </p>
 
@@ -233,6 +233,14 @@ sh test/run.sh     # 全部测试
 deno task fmt      # 格式化
 deno task check    # 格式、lint 和脚本语法检查，CI 也跑这一条
 ```
+
+改动可能影响速度时，前后各测一次再比较：
+
+```sh
+ELECTRON_RUN_AS_NODE=1 browser/electron/Electron.app/Contents/MacOS/Electron test/speed.mjs <输出目录>
+```
+
+它在本机起几个测试网页，不联网，量两件事：Agent 每一步花多久（冷启动、命令行、打开网页、快照、点击），以及界面动画每一帧有没有按时出现。结果打印成表格，原始数据存进 `speed.json`。只想测一部分，就在最后加上 `agent` 或 `motion`。别的程序很忙时数字会飘，结尾会写明当时有多忙。
 
 格式规则写在 `deno.json` 和 `.editorconfig` 里。界面文案在 `shell/ui/strings.js`，中英文两份要一起改。
 

@@ -10,7 +10,7 @@ DeepSeek Harness 的 AI 短剧制作插件。从一句话梗概开始，依次�
 
 不装 Harness、不填 Key，先在浏览器里看界面：<https://qingshui59.github.io/dsh-drama-board/>
 
-课程展示页：[映序 Studio · 我的 DeepSeek Harness](https://qingshui59.github.io/dsh-drama-board/QSZ20260371-%E9%83%AD%E4%BF%8A%E6%9D%B0-%E6%88%91%E7%9A%84DeepSeekHarness.html)，包含制作流程、功能截图和第 1 集成片。
+课程展示页：[映序 Studio · 我的 DeepSeek Harness](https://qingshui59.github.io/dsh-drama-board/showcase.html)，包含制作流程、功能截图和第 1 集成片。
 
 演示页里有两个项目：
 

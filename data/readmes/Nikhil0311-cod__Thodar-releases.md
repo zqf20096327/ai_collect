@@ -24,6 +24,29 @@
       <img src="https://img.shields.io/badge/All%20Downloads%20%26%20Notes-18181B?style=for-the-badge&logo=github&logoColor=white" alt="All Downloads" />
     </a>
   </p>
+
+  <br />
+
+  <table>
+    <tr>
+      <td align="center" width="25%">
+        <img src="assets/screenshot-for-you.jpg" alt="Thodar For You feed with floating Liquid Glass dock" width="200" /><br />
+        <sub><b>For You Feed</b><br />Adaptive Liquid Glass dock</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="assets/screenshot-glass-drawer.jpg" alt="Thodar real-time Liquid Glass feed drawer" width="200" /><br />
+        <sub><b>Liquid Glass Drawer</b><br />Real-time shader refraction</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="assets/screenshot-ai-summary.jpg" alt="Thodar AI structured executive summary brief" width="200" /><br />
+        <sub><b>AI Summary Briefs</b><br />Local ONNX &amp; Gemini</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="assets/screenshot-reader-menu.jpg" alt="Thodar reader glass menu with Summarize, Translate to Tamil, and Read Aloud" width="200" /><br />
+        <sub><b>Reader &amp; Narration</b><br />Summarize, Tamil &amp; TTS</sub>
+      </td>
+    </tr>
+  </table>
 </div>
 
 ---
@@ -93,6 +116,11 @@ Found a bug, have a feature request, or want a feed added to the catalog?
 > **48-Hour Guarantee:** Any reported issues, bugs, or feature requests are reviewed and resolved within **48 hours**.
 
 ---
+
+<p align="center">
+  <strong>Enjoying Thodar?</strong><br />
+  Give this repo a <strong>Star</strong> (top right) to support development and get release updates.
+</p>
 
 ## Proprietary Notice
 

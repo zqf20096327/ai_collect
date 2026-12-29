@@ -8,11 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
-  <img alt="Rust" src="https://img.shields.io/badge/rust-stable-b7410e?logo=rust&logoColor=white">
-  <img alt="CUDA 13" src="https://img.shields.io/badge/CUDA-13-76b900?logo=nvidia&logoColor=white">
-  <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-lightgrey?logo=linux&logoColor=white">
-  <a href="https://huggingface.co/joaosump"><img alt="Quants on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20quants-joaosump-ffd21e"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff5f8c?labelColor=10163a"></a>
+  <img alt="Rust" src="https://img.shields.io/badge/rust-stable-f5b83d?labelColor=10163a&logo=rust&logoColor=white">
+  <img alt="CUDA 13" src="https://img.shields.io/badge/CUDA-13-18c2b4?labelColor=10163a&logo=nvidia&logoColor=white">
+  <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-ff5f8c?labelColor=10163a&logo=linux&logoColor=white">
+  <a href="https://huggingface.co/joaosump"><img alt="Quants on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20quants-joaosump-f5b83d?labelColor=10163a"></a>
+  <a href="https://ko-fi.com/joaosump"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-joaosump-18c2b4?labelColor=10163a&logo=kofi&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -48,7 +49,7 @@ through OpenAI- and Anthropic-compatible APIs with a built-in monitoring dashboa
 
 | Model | Recommended weights | Context | Guide |
 |---|---|---:|---|
-| DeepSeek V4.1 Flash 1214 | [joaosump/DeepSeek-V4.1-Flash-1214-EXL3-2.25bpw-v3](https://huggingface.co/joaosump/DeepSeek-V4.1-Flash-1214-EXL3-2.25bpw-v3) (needs a conversion step, see the guide) | 1,048,576 | [guide](docs/models/deepseek-v4.1-flash.md) |
+| DeepSeek V4.1 Flash 1214 | [joaosump/DeepSeek-V4.1-Flash-1214-EXL3-2.25bpw-v5](https://huggingface.co/joaosump/DeepSeek-V4.1-Flash-1214-EXL3-2.25bpw-v5) (with a draft model and a start script) | 1,048,576 | [guide](docs/models/deepseek-v4.1-flash.md) |
 | DeepSeek V4.1 Flash 1017 | [lxe/DeepSeek-V4.1-Flash-1017-dsx-t16](https://huggingface.co/lxe/DeepSeek-V4.1-Flash-1017-dsx-t16) | 1,048,576 | [guide](docs/models/deepseek-v4.1-flash.md) |
 | [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | [unsloth/Qwen3.8-Flash-Next-GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) `UD-IQ3_XXS` | 262,144 | [guide](docs/models/qwen3.8-flash-next.md) |
 | [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) `Q8_0` with its BF16 per-layer embedding table | 524,288 | [guide](docs/models/qwen4-35b-a3b.md) |

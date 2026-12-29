@@ -45,9 +45,31 @@ terminal, and asks before doing anything risky.
 
 ### 1. Install
 
-**Prebuilt binary:** download the archive for Linux, macOS or Windows from the
-[latest release](https://github.com/jyjeanne/crustly/releases/latest), extract
-it and put `crustly` on your `PATH`.
+**Prebuilt binary**, with Ollama support and no compiler needed:
+
+| System | Needs |
+|---|---|
+| Linux x86_64 | glibc 2.28 or newer (RHEL 8, Debian 10, Ubuntu 20.04), and a processor with AVX2 for llama.cpp |
+| Linux arm64 | glibc 2.28 or newer |
+| Windows x64 | Windows 10 or newer, and the [Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe), which most machines have |
+
+Linux x86_64 (for arm64, replace `amd64` with `arm64`):
+
+```bash
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/jyjeanne/crustly/releases/latest/download/crustly-linux-amd64.tar.gz | tar -xz -C ~/.local/bin crustly
+```
+
+Windows, in PowerShell:
+
+```powershell
+$d = "$env:LOCALAPPDATA\Programs\crustly"; iwr https://github.com/jyjeanne/crustly/releases/latest/download/crustly-windows-amd64.exe.zip -OutFile "$env:TEMP\crustly.zip"; Expand-Archive "$env:TEMP\crustly.zip" $d -Force; [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$d", "User")
+```
+
+Then open a new terminal. On Linux, `~/.local/bin` must be on your
+`PATH`. To check a download, see the [security policy](SECURITY.md#check-a-download).
+
+**macOS** has no prebuilt binary since v0.6.1: compile Crustly with Cargo or from
+source, as below. It is not tested on macOS before a release.
 
 **With Cargo** (Rust 1.101 or newer):
 
@@ -63,7 +85,8 @@ cd crustly
 cargo build --release --features ollama   # binary: target/release/crustly
 ```
 
-Linux needs `build-essential`, `pkg-config` and `libssl-dev`. For Windows, see
+Linux needs a C compiler (`build-essential`), macOS the Xcode command-line tools
+(`xcode-select --install`). For Windows, see
 [Building on Windows](docs/guides/BUILD_NOTES.md#building-on-windows).
 
 ### 2. Choose a model
@@ -72,7 +95,7 @@ Linux needs `build-essential`, `pkg-config` and `libssl-dev`. For Windows, see
 
 ```bash
 ollama pull qwen2.5-coder:7b
-export OLLAMA_MODEL="qwen2.5-coder:7b"
+export OLLAMA_MODEL="qwen2.5-coder:7b"   # PowerShell: $env:OLLAMA_MODEL = "qwen2.5-coder:7b"
 ```
 
 **Cloud**, for example Anthropic:
@@ -123,7 +146,9 @@ crustly run --format json "..."      # for scripts
 | Use a hosted model | [Anthropic, OpenAI, Gemini, Azure, Qwen](#cloud-providers) | Cloud |
 
 Settings go in `config.toml` (`crustly init` writes one; every key is shown in
-[config.toml.example](config.toml.example)). When several providers are
+[config.toml.example](config.toml.example)). No environment variable is needed.
+`crustly config` lists the files that were read and the providers found, and a
+setting Crustly does not know is reported at startup. When several providers are
 configured, name the main one:
 
 ```toml
@@ -163,9 +188,7 @@ temperature = 0.6
 crustly ollama list | pull <model> | show <model> | rm <model>
 ```
 
-It needs the `ollama` feature, which the Linux and macOS release binaries
-include. The Windows binary does not: build with `--features ollama`, or use
-Ollama's `/v1` endpoint [as below](#lm-studio-localai-openrouter-groq).
+It needs the `ollama` feature, which the release binaries include.
 
 📖 [Ollama guide](docs/guides/OLLAMA_GUIDE.md)
 
@@ -224,7 +247,7 @@ export OPENAI_BASE_URL="http://localhost:1234/v1"   # LM Studio
 
 Loads a `.gguf` file straight into Crustly: no server, no port. It needs the
 `llama-cpp` feature (CMake and a C++ compiler), included for CPU in the Linux
-and macOS release binaries. GPU backends are separate build features.
+release binaries. GPU backends are separate build features.
 
 ```toml
 [providers.llama_cpp]
@@ -311,6 +334,15 @@ For model choices and memory needs, see
 - **Sub-agents:** explorer, implementer and reviewer profiles work on a task and report back.
 - **Scripts:** `crustly run --format json`, with an exit code that tells the verdict of the checks.
 
+### New in v0.6.1
+
+- A provider written in `crustly.toml` in your configuration directory is now read, as the guides said.
+- Unknown or misspelt settings are reported instead of being ignored without a word.
+- `crustly config` lists the files read and every configured provider.
+- The Linux binaries need only glibc 2.28 and no OpenSSL; the Windows binary includes the native Ollama provider.
+- HTTPS connections use rustls.
+- No more macOS binaries: compile from source there.
+
 ### New in v0.6.0
 
 - A new terminal interface, with menus, settings, a light theme and background downloads.
@@ -337,7 +369,7 @@ often it asks:
 The rules in `[security]` (`deny_tools`, `deny_paths`, `allow_bash`) apply at
 every level. `crustly run --auto-approve` skips approvals for one-shot runs.
 
-📖 [Security model](docs/guides/SECURITY_MODEL.md)
+📖 [Security model](docs/guides/SECURITY_MODEL.md) · [Report a vulnerability](SECURITY.md)
 
 ## Documentation
 

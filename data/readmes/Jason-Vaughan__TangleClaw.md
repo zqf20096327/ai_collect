@@ -18,7 +18,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
 </p>
 
-**Latest release:** `v6.9.0` — “Searchable Help, a Privacy Switch and Admin Fleet Controls” ([release status](docs/releases/v6.9.0.md) · [📊 **Autonomous Sprint Reports Hub**](https://jason-vaughan.github.io/TangleClaw/reports/) · [`v6.9.0` Sprint Report](https://jason-vaughan.github.io/TangleClaw/reports/v6.9.0/) · [`v5.68.0–v5.71.0` 4-Sprint Kaizen Retrospective](https://jason-vaughan.github.io/TangleClaw/reports/v5.68.0-v5.71.0-retrospective/)).
+**Latest release:** `v6.9.1` — “Background Pane Reads, Connection Alerts and Cross-Fleet Messages” ([release status](docs/releases/v6.9.1.md) · [📊 **Autonomous Sprint Reports Hub**](https://jason-vaughan.github.io/TangleClaw/reports/) · [`v6.9.1` Sprint Report](https://jason-vaughan.github.io/TangleClaw/reports/v6.9.1/) · [`v5.68.0–v5.71.0` 4-Sprint Kaizen Retrospective](https://jason-vaughan.github.io/TangleClaw/reports/v5.68.0-v5.71.0-retrospective/)).
 
 One AI coding agent is easy. Five are not. They forget what the last session decided, edit the same files, fight over the same ports, and wait silently for an answer you did not know they needed. You end up watching terminals.
 
@@ -52,7 +52,7 @@ TangleClaw is developed with TangleClaw. Its own Builder, Project Manager and re
 
 ```bash
 # macOS. What the installer does, and what you need first: Quick Start, below
-git clone --branch v6.9.0 https://github.com/Jason-Vaughan/TangleClaw.git
+git clone --branch v6.9.1 https://github.com/Jason-Vaughan/TangleClaw.git
 cd TangleClaw && ./deploy/install.sh
 ```
 
@@ -177,7 +177,7 @@ What TangleClaw *does* ship as structural support for running that pattern at sc
 - **Native sprint wave tracking** ([`lib/native-sprint-tracker.js`](lib/native-sprint-tracker.js), #2644) — the dashboard's own view of which car in a wave is dispatched, working, or merged
 - **Coordinator rotation & continuity capsules** ([`lib/coordinator-rotation.js`](lib/coordinator-rotation.js), #2821) — a PM or Architect session can hand off to a fresh one mid-sprint without losing its place
 - **Resource leases** ([`lib/resource-leases.js`](lib/resource-leases.js), #2014) — runtime-enforced, delegated claims on a shared resource, so two lanes can't silently step on the same one
-- **Merge-role-guard** (`lib/merge-role-guard.js`, Rule #282) — a `gh` PATH wrapper that mechanically blocks `gh pr merge` from a pane that isn't the project's designated merge executor, rather than relying on every session remembering not to
+- **Merge-role-guard** (`lib/merge-role-guard.js`, Rule #282) — a `gh` PATH wrapper that mechanically blocks `gh pr merge` from a pane that isn't the project's designated merge executor, rather than relying on every session remembering not to. The merge method is the repository's own call: an unrestricted repository's Integrator may ask for a merge, squash or rebase and the repository decides what it supports, a checkout's `.tangleclaw/project.json` (`mergeMethods`) may restrict the set for that checkout alone, the two standalone projects granted merge authority by name keep their own narrower conventions, a target is matched on host, owner and name, and TangleClaw itself, fleet and repository, stays true-merge-only whatever a checkout configures (#4404).
 
 None of this *is* a selectable "Builder" or "PR Reviewer" template — it's the plumbing a project's own rules lean on to make an informally-defined fleet of roles actually hold together across sessions, restarts, and engines.
 
@@ -205,7 +205,7 @@ Most importantly, TangleClaw enforces strict safety boundaries, ensuring that wh
 ## Quick Start
 
 ```bash
-git clone --branch v6.9.0 https://github.com/Jason-Vaughan/TangleClaw.git
+git clone --branch v6.9.1 https://github.com/Jason-Vaughan/TangleClaw.git
 cd TangleClaw
 ./deploy/install.sh
 ```

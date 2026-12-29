@@ -1,55 +1,49 @@
 # agent-powers.nvim
 
-A lightweight, **Spec-Driven, Audit-Centered** Agent workflow toolkit for Neovim **0.13+**, built on top of
-[agent-buffer.nvim](https://github.com/pyman666/agent-buffer.nvim).
+**Native CLI Skill workflows for Neovim 0.13+ — built-in SDD, Fresh-Context Audit, and Git-Backed LLM Wiki.**
+
+Built strictly on top of [agent-buffer.nvim](https://github.com/dusk1644/agent-buffer.nvim).
+
+> **Specify deeply. Implement continuously. Audit independently.**
 
 [简体中文](./README.zh-CN.md)
 
-## Why Spec & Fresh-Context Audit (Not Multi-Agent Roleplay)
+---
 
-In real AI-assisted engineering, the bottleneck is rarely generating code — it is **thinking clearly before coding** and **challenging the result without confirmation bias**:
+**`agent-powers.nvim`** packages battle-tested engineering methodology as short-name CLI Agent **Skills** (`sdd`, `audit`, `wiki`, `engineering-principles`) paired with a lightweight Neovim launcher, a 3-pane floating Role Composer, and physical fresh-context isolation via `agent-buffer.nvim`.
 
-- **Explore & Specify first (SDD)**: Spend human attention upfront clarifying intent, non-goals, boundaries, and verifiable acceptance criteria in `spec.md`.
-- **One continuous Agent implements**: Avoid fragmented Orchestrator/Subagent telephone-game handoffs; let one capable Agent keep coherent context from code through tests.
-- **Repeated Fresh-Context Audits until convergence**: Challenge the implementation with brand-new, **zero-history** read-only audit sessions (preferring a different CLI model when 2+ CLIs are installed), each pinned to a concrete Git snapshot (`audit-round-1.md`, `audit-round-2.md`, …). Fix verified findings (`:AgentPowersRework`) and re-audit with a fresh session until independent audits converge.
+- **Host launches cleanly; Skills carry the methodology; the CLI Agent does the work.**
+- **Human-in-the-loop by default**: `:AgentPowersLaunch` always prefills the shortest native Skill invocation (`/sdd [preset] `, `$audit [simple] `, `/wiki `) with `submit = false` so you inspect or refine the request before pressing Enter, and the skills stop at truth docs / findings for human review.
 
-## Built-in Workflows
+## Built-in Native-Skill Workflows
 
-- **`sdd`** *(default)*: `spec` → `implement` → `audit` *(with repeatable Fresh-Context Audit & Rework convergence loop)*
-- **`audit`**: `audit` → `fix` → `reaudit` *(standalone fresh-context audit & remediation on existing code/diffs)*
-- Plus **declarative custom linear workflows** (`workflows = { ... }`) for any team-specific stage chain.
-
-## Design Principles
-
-- **100% Runtime reuse** — All CLI Agent processes, Terminal Buffers, and RPC messaging stay in `agent-buffer.nvim`.
-- **Zero Git engine bloat** — `agent-powers.nvim` never implements a Git UI or Diff engine; Git commands stay with the CLI Agent and `git` CLI.
-- **Physical fresh context** — Every `:AgentPowersAudit` round spawns a brand-new isolated Agent buffer with zero prior conversation history, stamped with the current code snapshot SHA/dirty digest.
-- **Evidence-backed findings & human gates** — Stages read and write plain Markdown (`spec.md`, `audit-round-N.md`); unexecuted stages can never be skipped, and humans always hold final approval.
-- **Built-in Skills** — Ships three focused methodology skills (`agent-powers-spec`, `agent-powers-implement`, `agent-powers-audit`) with conflict-safe sync (`:AgentPowersSyncSkills`).
+| Workflow | Invocation | Modes | Context & Isolation Model | Designed For |
+|---|---|---|---|---|
+| **`sdd`** *(default)* | `/sdd [preset\|simple]` (`$sdd` on Codex) | `preset` (4-role team via `$AGENT_BUFFER_CLI`) / `simple` (solo) | Continuous `main` session + optional spawned `worker`/`helper`/`auditor` | End-to-end feature delivery & architectural refactors |
+| **`audit`** | `/audit [preset\|simple]` (`$audit` on Codex) | `preset` (Auditor + Helper cross-check) / `simple` (solo) | Forced `fresh = true` isolated session, heterogeneous CLI when 2+ CLIs installed, state-isolated report (`AVIM_AUDIT_PATH`) | Whole-project blind audits & hardening |
+| **`wiki`** | `/wiki` (`$wiki` on Codex) | Single continuous Agent | Immutable `raw/` → cross-linked `wiki/` + `INDEX.md`, using Git history/diff for change tracking | Vim-as-Obsidian personal vaults & RAG-replacing project knowledge bases |
 
 ## Installation (lazy.nvim)
 
 ```lua
 {
-  "pyman666/agent-powers.nvim",
-  dependencies = { "pyman666/agent-buffer.nvim" },
+  "dusk1644/agent-powers.nvim",
+  dependencies = { "dusk1644/agent-buffer.nvim" },
   opts = {
-    default_workflow = "sdd", -- "sdd" or "audit" (or any custom workflow name)
-    default_audit_angle = "all", -- "all" | "spec_compliance" | "correctness" | "regression" | "architecture" | "security"
+    default_workflow = "sdd",    -- "sdd" | "audit" | "wiki"
+    mode = "preset",             -- "preset" (multi-role team) | "simple" (single Agent solo)
+    profile = "collaborative",   -- "solo" | "collaborative" | "audit_focused"
+    audit_storage = "state",     -- "state" (outside repo under stdpath("state")/agent-powers/audits/) or "project"
     roles = {
-      main = nil,    -- defaults to agent-buffer default_profile
-      auditor = nil, -- auto-picks another runnable CLI profile when available
+      main = nil,    -- planner & orchestrator (defaults to agent-buffer default_profile)
+      worker = nil,  -- primary executor & code builder
+      helper = nil,  -- read-only assistant (codebase / docs / research)
+      auditor = nil, -- independent blind auditor (auto-picks heterogeneous CLI)
     },
-    -- Optional declarative custom linear workflows:
-    workflows = {
-      -- bugfix = {
-      --   description = "Reproduce -> Fix -> Fresh-Context Audit",
-      --   stages = {
-      --     { name = "reproduce", role = "main", artifact = "repro.md" },
-      --     { name = "fix", role = "main", artifact = "repro.md" },
-      --     { name = "audit", role = "auditor", artifact_key = "audit", avoid_role = "main", fresh_context = true, repeatable = true, rework_stage = "fix" },
-      --   },
-      -- },
+    role_notes = {
+      worker = "Execute & code",
+      helper = "Search & assist",
+      auditor = "Review & guard",
     },
   },
 }
@@ -59,19 +53,20 @@ In real AI-assisted engineering, the bottleneck is rarely generating code — it
 
 | Command | Behavior |
 |---|---|
-| `:AgentPowersStart[!] [goal]` | Start the default `sdd` workflow (`!` opens the workflow picker) |
-| `:AgentPowersWorkflow [name]` | Pick or launch `sdd`, `audit`, or any custom linear workflow |
-| `:AgentPowersStatus` | Open the visual Spec & Audit board (stages + audit round history) |
-| `:AgentPowersRun[!] [stage]` | Run current stage (`!` restarts a running stage) |
-| `:AgentPowersAudit [angle]` | Launch a new **Fresh-Context Audit** round (`audit-round-N.md`) with optional focus angle |
-| `:AgentPowersRework[!]` | Send audit findings back to `implement`/`fix` (`!` launches Agent immediately) |
-| `:AgentPowersMarkReady` | Mark the active stage ready for the human approval gate |
-| `:AgentPowersApprove[!]` | Approve the current human gate (`!` also launches the next stage) |
-| `:AgentPowersFocus [stage]` | Focus the Agent buffer for the given (or current) stage |
-| `:AgentPowersStop[!]` | Pause (`!` abort) the workflow for human takeover |
-| `:AgentPowersResume` | Resume a paused workflow |
-| `:AgentPowersSyncSkills[!] [scope]` | Sync built-in skills (`all`, `agents`, `claude`, `project`; `!` backs up & overwrites conflicts) |
-| `:checkhealth agent-powers` | Verify runtime, role resolution, synced skills, and active runs |
+| `:AgentPowersPresets` | Open the 3-pane floating Workflow Role Composer (`SDD`, `Audit` & `Wiki`: pick Workflow, Mode, assign CLI roles, edit role notes, `Prepare`) |
+| `:AgentPowersLaunch <wf> [mode] [args]` | Prepare `sdd`, `audit`, or `wiki` by prefilling the native CLI Skill invocation (`/sdd [preset] `, `/audit [simple] `, `/wiki `) without auto-submitting |
+| `:AgentPowersLinkSkills[!] [scope]` | Live-link bundled skills (`sdd`, `audit`, `wiki`, `engineering-principles`, plus `buffer` from `agent-buffer.nvim`) via Junction/Symlink (`detected` default, `all`, `agents`, `claude`, `gemini`, `project`; `!` backs up & replaces conflicts) |
+| `:AgentPowersSyncSkills[!] [scope]` | Copy-sync bundled skills safely (`detected` default, `all`, `agents`, `claude`, `gemini`, `project`; `!` backs up & overwrites modified files) |
+| `:checkhealth agent-powers` | Verify runtime, role resolution, heterogeneous auditor pairing, resume-flag hygiene, bundled skills, and audit storage |
+
+---
+
+## Core Engineering Principles
+
+1. **Physical Fresh-Context Blind Audits (`Fresh Context ≠ Blind Context`)** — Every `/audit` launch forces `fresh = true` in `agent-buffer.nvim` (stripping session-resume flags like `-c` / `--continue` / `resume`), prefers a heterogeneous CLI profile when 2+ CLIs are installed, and defaults report output (`AVIM_AUDIT_PATH`) outside the repository (`stdpath("state")/agent-powers/audits/<hash>/`) so prior rounds never anchor future blind audits.
+2. **Pragmatic Materiality & 4-Bucket Triage** — Bundled `engineering-principles`, `sdd`, and `audit` skills enforce concrete evidence-backed findings on real user paths and prohibit over-engineered defensive code whose maintenance cost outweighs the real risk.
+3. **Zero Runtime Reimplementation** — All CLI Agent processes, Terminal Buffers, profile metadata, and inter-agent RPC (`$AGENT_BUFFER_CLI`) live strictly in `agent-buffer.nvim` via its public API.
+4. **Standardized Skill Env Contract** — Native Skill launches export `AVIM_AGENT_ROLE`, `AVIM_WORKFLOW`, `AVIM_WORKFLOW_MODE`, `AVIM_PROFILE`, and `AVIM_AUDIT_PATH` (for `/audit`); hosts like aVim additionally export `AVIM_ROLES_FILE` and `AVIM_ROLE_{MAIN,WORKER,HELPER,AUDITOR}` via `agent-buffer.set_env` (skills fall back gracefully to `AGENT_BUFFER_PROFILE` when running standalone).
 
 ## License
 

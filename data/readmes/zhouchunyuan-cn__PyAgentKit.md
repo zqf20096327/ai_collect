@@ -3,14 +3,14 @@
 [![CI](https://github.com/zhouchunyuan-cn/PyAgentKit/actions/workflows/ci.yml/badge.svg)](https://github.com/zhouchunyuan-cn/PyAgentKit/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-426%20passed-brightgreen)](tests/)
-[![Version](https://img.shields.io/badge/version-0.5.0-orange)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/tests-494%20passed-brightgreen)](tests/)
+[![Version](https://img.shields.io/badge/version-0.5.1-orange)](CHANGELOG.md)
 
 **想读懂 LangGraph / OpenAI Agents SDK 的源码？几十万行，进不去。**
 **想学 Agent 原理？百行 demo 只够做玩具。**
 
 PyAgentKit 是中间那条路：一个**完整形态**的 AI Agent 框架——ReAct 推理、多智能体协作、
-MCP 客户端、断点续跑、真流式、426 个测试——但全部核心只有约 7000 行，一个下午能通读。
+MCP 客户端、断点续跑、真流式、494 个测试——但全部核心只有约 8694 行（去掉注释与空行约 4945 行有效代码），一个下午能通读。
 配 9 章中文教程逐章讲设计原理；GLM 与 OpenAI 兼容端点（DeepSeek / vLLM / Ollama）即插即用。
 
 *Learn how modern agent frameworks actually work — by reading one you can finish in an afternoon. 9-chapter Chinese tutorial included.*
@@ -70,7 +70,7 @@ task> 写一份AI行业分析报告            # 团队模式：断点续跑（�
 | 🔗 **异步接口** | `think_async` / `achat` / `achat_stream`，asyncio 程序与多 Agent 并发场景即插即用 |
 | 📋 **YAML 配置** | 声明式编排 Agent / 工具 / 会话 / 团队，零代码定制 |
 | 🖥️ **命令行工具** | `pyagentkit` 命令：交互对话 / 单次提问 / 跑配置 / 列工具 |
-| 🔒 **工程化** | 统一日志、异常边界、消息跳数防环、426 个单元测试守护 |
+| 🔒 **工程化** | 统一日志、异常边界、消息跳数防环、494 个单元测试守护 |
 
 ## 架构总览
 
@@ -347,6 +347,7 @@ MCPServerConfig(url="https://mcp.example.com/mcp")            # ✓
 MCPServerConfig(url="http://169.254.169.254/latest")          # ✗ 拒绝
 
 # 5) 检查点跨进程锁：两个进程同续跑同一 run_id，后者等待/报忙而非竞写
+#    （操作系统文件锁：持锁进程崩溃后自动释放，不会误抢长任务）
 
 # 6) trace 导出与串联：trace_id 随消息路由传播，完成时导出（可桥接 OTel）
 from core import JsonlTraceExporter, Tracer
@@ -398,6 +399,8 @@ names = agent.tool_registry.register_mcp_server(
 ```
 
 会话懒建立并复用（stdio 服务器不因调用重启）；`close_mcp_servers()` 统一断开。
+每次调用默认 60 秒超时，连接类错误自动重连后重试一次；远端工具与本地工具重名时
+改注册为 `<服务器名>__<工具名>`，不会被悄悄覆盖。
 
 ## 并行与异步
 
@@ -438,14 +441,18 @@ print(outcome.result, outcome.steps_done)
 ```
 
 Hierarchical 模式续跑会直接复用断点中的任务规划（省一次 Leader 规划调用）；
-任务描述变化时旧检查点自动作废重新开始。
+任务描述变化时旧检查点自动作废重新开始。并行模式同样遵守 `step_limit`、按子任务粒度落盘；
+续跑时共享上下文（各成员此前的产出）一并还原。
 
 ## 模块清单
 
 | 模块 | 职责 |
 |------|------|
-| `core/agent.py` | ⭐ Agent 基类 + `think()` ReAct 循环（项目核心） |
+| `core/agent.py` | ⭐ Agent 基类：身份、通信、工具与记忆；`think()` 委托给 ReactEngine |
+| `core/react_engine.py` | ⭐ ReAct 推理循环：流式、工具执行、token 统计与预算（项目核心） |
+| `core/hooks.py` | Agent 生命周期钩子（审计 / 监控 / 人机审批的挂接点） |
 | `core/llm.py` | LLM 抽象层 + GLM 实现（含流式 chat_stream、Token 统计） |
+| `core/openai_client.py` | OpenAI 兼容端点实现（DeepSeek / vLLM / Ollama） |
 | `core/tools.py` | 工具基类 + 内置工具 + HttpTool + function-calling schema |
 | `core/memory.py` | 双层记忆（短期/长期 + 持久化） |
 | `core/memory_manager.py` | 统一记忆外观（聚合 KV/向量/会话） |
@@ -460,9 +467,11 @@ Hierarchical 模式续跑会直接复用断点中的任务规划（省一次 Lea
 | `core/tool_factory.py` | 按名称实例化工具 |
 | `core/message.py` | 消息协议 |
 | `core/monitor.py` | 系统监控与报告导出 |
-| `core/mcp_tools.py` | MCP 协议工具集成 |
+| `core/mcp_tools.py` | 遗留的 REST 工具桥（**不是** MCP 协议，已被 `mcp_client.py` 取代） |
 | `core/mcp_client.py` | 真 MCP 客户端（官方协议，HTTP/stdio，自动发现注册） |
-| `core/checkpoint.py` | 检查点存储与 RunOutcome（Team 断点续跑） |
+| `core/checkpoint.py` | 检查点存储、跨进程文件锁与 RunOutcome（Team 断点续跑） |
+| `core/audit.py` | 审计日志（JSONL、敏感键脱敏、trace_id 串联） |
+| `core/evals.py` | eval 回归基准（关键词断言 / LLM-as-judge） |
 | `core/logging_config.py` | 统一日志配置 |
 
 ## 技术栈
@@ -471,13 +480,13 @@ Hierarchical 模式续跑会直接复用断点中的任务规划（省一次 Lea
 - **SDK**: zhipuai、python-dotenv、pyyaml
 - **向量记忆**: scikit-learn (TF-IDF) + numpy（本地零成本，可切 GLM embedding）
 - **异步**: asyncio（AsyncRouter）
-- **测试**: pytest（426 个用例）
+- **测试**: pytest（494 个用例）
 - **Python**: ≥ 3.10
 
 ## 测试
 
 ```bash
-pytest tests/                   # 运行全部 426 个测试
+pytest tests/                   # 运行全部 494 个测试
 pytest tests/test_team.py -v    # 运行单个模块
 ```
 
@@ -502,13 +511,13 @@ python mcp_demo.py              # MCP 工具集成
 
 1. **`README.md`**（本文件）— 建立全局认知
 2. `core/message.py` → `core/memory.py` → `core/llm.py` — 三大原语
-3. **`core/agent.py`** ⭐ — ReAct 循环（读透这个，项目懂八成）
+3. **`core/react_engine.py`** ⭐ — ReAct 循环（读透这个，项目懂八成；`core/agent.py` 只是它的薄封装）
 4. `core/tools.py` → `agents.py` — 工具系统与实战范例
 5. `core/router.py` → `core/team.py` — 同步路由与团队协作
 6. `core/memory_manager.py` → `core/trace.py` — 统一记忆与追踪
 7. `core/config.py` → `cli.py` — 配置驱动与命令行
 
-时间有限只读 4 个：`core/agent.py`、`core/llm.py`、`agents.py`、`cli.py`。
+时间有限只读 4 个：`core/react_engine.py`、`core/agent.py`、`core/llm.py`、`cli.py`。
 
 ## 设计理念
 
@@ -518,7 +527,7 @@ python mcp_demo.py              # MCP 工具集成
 4. **可观测** — Trace 让每步耗时与 token 清晰可见，复杂协作不黑盒
 5. **安全** — AST 解析替代 eval、文件路径越界检测、敏感文件默认拒读、
    数据库只读白名单、消息跳数防环、异常边界
-6. **可测试** — 核心逻辑有 426 个单元测试守护，依赖可 mock
+6. **可测试** — 核心逻辑有 494 个单元测试守护，依赖可 mock
 
 ## 应用场景
 

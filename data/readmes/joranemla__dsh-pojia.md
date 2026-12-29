@@ -6,7 +6,7 @@
 
 <div align="center">
 
-# DSH 破甲｜DeepSeek  Harness 破甲插件与提示词管理
+# DSH破甲 — DSH 破甲｜DeepSeek  Harness 破甲插件与提示词管理
 
 **DSH破甲**
 

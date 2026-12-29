@@ -30,6 +30,8 @@ The engines that load a model and answer. Most apps further down use one of thes
 - [KoboldCpp](https://github.com/LostRuins/koboldcpp) - A single-file llama.cpp build with its own interface.
 - [LocalAI](https://github.com/mudler/LocalAI) - A local server that answers like the OpenAI API, so existing apps can point at your own machine.
 - [vLLM](https://github.com/vllm-project/vllm) - For serving many users from a server with graphics cards.
+- [Radiance](https://hub.docker.com/r/stilldeadcode/radiance) - Engine for AMD graphics cards, shipped as a Docker container, that swaps the loaded model on request so one machine can answer for several models. New project.
+- [Eugene Plexus](https://eugeneplexus.com) - Free, open-source control panel that installs and manages local engines, checks which models fit your hardware, and gives each family member or app their own login. Windows, Linux and Docker; Mac still in testing. Early project.
 
 ## Chat apps and interfaces
 
@@ -38,6 +40,7 @@ The engines that load a model and answer. Most apps further down use one of thes
 - [Open WebUI](https://github.com/open-webui/open-webui) - A self-hosted web interface for Ollama and others; good for a team on one server.
 - [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) - Desktop and server app for chatting with your documents.
 - [PrivateGPT](https://github.com/zylon-ai/private-gpt) - Ask questions about your documents without anything leaving your machine.
+- [Inhabyt](https://github.com/munch2u-a11y/Inhabyt) - Voice and text agent for the Linux desktop that runs on your own computer and learns routines you teach it. It acts with your permissions (files, commands, email), so read its docs first. New project.
 - [byself](https://byself.ae) - Desktop and phone app with up to three offline AIs on your own computer, which your phone or your team can use too, next to 16 online AIs with zero-retention marked on every answer. (Ours.)
 
 ## Which models fit your memory
@@ -50,10 +53,13 @@ The question everyone asks first. These are open models in common 4-bit builds, 
 |---|---|---|
 | 8 GB | Qwen3.5 4B | Simple questions only. |
 | 16 GB | Gemma 4 12B, Qwen3.5 9B | Good for everyday writing and summaries. |
+| 24 GB | gpt-oss 20B | A clear step up from 16 GB. Gemma 4 26B-A4B also loads, but only with every other app closed. |
 | 32 GB | Qwen3.8 27B, Gemma 4 31B, GLM-4.7 Flash, gpt-oss 20B | The first size that feels like a real assistant. |
 | 48-64 GB | Qwen 4 35B-A3B | Fast because it uses only 3B of its 35B parameters per word. We measured 42-44 tokens/s on a 48 GB M5 Pro MacBook Pro. |
 | 128 GB | gpt-oss 120B, Mistral Medium 3.5 128B | gpt-oss is fast for its size; the dense Mistral is slow. Check Mistral's licence for business use. |
 | 512 GB | GLM-5.3, Nemotron 3 Ultra | Frontier-sized models on one machine, in 3- and 4-bit builds. |
+
+**Graphics cards count differently.** The table is by computer memory, where part is kept free for the system. On a graphics card nearly all of the memory goes to the model. A 24 GB card (RTX 3090, RTX 4090) holds Gemma 4 26B-A4B or gpt-oss 20B entirely, which is the fastest way to run them. Gemma 4 31B and GLM-4.7 Flash fit on it only with a short conversation and nothing else using the card.
 
 Speed depends on memory bandwidth more than on the chip. "Mixture of experts" models (Qwen 4 35B-A3B, gpt-oss, GLM-4.7 Flash, Gemma 4 26B-A4B) are several times faster than dense models of the same size.
 
@@ -70,6 +76,7 @@ Tip: pin a model to a specific version (commit) when you depend on it, and check
 - [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery) - Google's app for running small models fully offline on Android and iPhone.
 - [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai) - Open-source app to download and chat with GGUF models on Android and iPhone.
 - [MLC LLM](https://github.com/mlc-ai/mlc-llm) - Engine for running models on phones and in the browser, for developers.
+- [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) - Google's engine for running models on phones and other small devices, for developers. It is what runs under AI Edge Gallery.
 
 Phones fit small models (about 1B to 4B) well. For anything bigger, use your own computer from your phone.
 
@@ -79,7 +86,8 @@ What people buy to run bigger models at home or in an office. Prices move fast, 
 
 - [Mac Studio](https://www.apple.com/mac-studio/) - Apple Silicon shares memory between chip and graphics, and the Ultra chips have the highest memory bandwidth you can buy in a desktop. Up to 512 GB on some configurations.
 - [AMD Ryzen AI Max+ 395 ("Strix Halo") mini PCs](https://www.tomshardware.com/desktops/mini-pcs/gmktec-evo-x2-ai-mini-pc-review) - Up to 128 GB of shared memory in a small box, for example the GMKtec EVO-X2 and the [Framework Desktop](https://frame.work/desktop). Lower bandwidth than a Mac Ultra, much lower price.
-- A PC with an NVIDIA graphics card - Fastest per dollar for models that fit entirely in the card's memory (24 to 32 GB on consumer cards).
+- A PC with an NVIDIA graphics card - Fastest per dollar for models that fit entirely in the card's memory. The RTX 3090 and RTX 4090 have 24 GB, the RTX 5090 has 32 GB. A used 3090 is the usual budget choice.
+- [AMD Radeon AI PRO R9700](https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html) - A 32 GB card at a much lower price than NVIDIA's 32 GB card. Fewer AI programs support AMD cards, so check that yours does before buying.
 
 ## Arabic
 
@@ -97,6 +105,7 @@ We haven't tested these offline yet. If you have, tell us how they did.
 
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp) - OpenAI's Whisper running locally, on almost any computer.
 - [faster-whisper](https://github.com/SYSTRAN/faster-whisper) - A faster Whisper for Python.
+- [HearYou Voice](https://gethearyou.com) - Dictation app for Windows that types what you say into any app, in English and Hebrew. Recognition runs on the PC; it goes online only to download its models, check the licence and look for updates. Paid after a free trial, closed source.
 
 ## Voice: text to speech
 

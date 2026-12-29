@@ -415,3 +415,5 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). Vulnerabilities go through
 ## Licence
 
 Apache-2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+From the same author: [Backbone](https://github.com/mandarwagh9/backbone) picks the AI models that fit your computer's memory, downloads them and runs them locally. Source-available, free for noncommercial use.

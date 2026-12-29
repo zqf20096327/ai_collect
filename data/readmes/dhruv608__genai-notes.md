@@ -22,6 +22,7 @@ Notes for **AI engineers** and anyone **learning to become one**. Use them to le
 | 🔗 | **Build with LangChain** | 18 |
 | 📚 | **Chat with Your Data (RAG)** | 11 |
 | 🕸️ | **Workflows with LangGraph** | 11 |
+| 🚀 | **Must Read** | 6 |
 
 ## Start here
 
@@ -125,6 +126,15 @@ The website files (one folder for each lesson, `assets/`, `og/`) sit in the repo
 - [Loop Workflow](https://genai-notes.vercel.app/loop-workflow/) – Why one try is not enough, reflection, the writer and reviewer nodes, and the stop rule
 - [Human-in-the-Loop](https://genai-notes.vercel.app/human-in-the-loop/) – interrupt and Command, the approve or revise gate, and a run that pauses and resumes
 - [Conditional RAG](https://genai-notes.vercel.app/conditional-rag/) – Classify the question, route to one PDF or none, and one response node with two prompts
+
+### Extra: Must Read
+
+- [What Is a Harness?](https://genai-notes.vercel.app/what-is-a-harness/)
+- [Context Management](https://genai-notes.vercel.app/context-management/)
+- [Hallucination](https://genai-notes.vercel.app/hallucination/)
+- [BM25 and Hybrid Search](https://genai-notes.vercel.app/bm25-and-hybrid-search/)
+- [Evals](https://genai-notes.vercel.app/evals/)
+- [MCP](https://genai-notes.vercel.app/mcp/)
 
 ## Keys and safety
 

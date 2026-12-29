@@ -23,11 +23,27 @@ you're still talking. Simple commands run about **1 s after you stop talking**. 
 the screen goes to a screenshot agent that looks, acts and checks.
 
 It's an open alternative to voice computer-use agents like OpenAI's Skydive, and isn't
-affiliated with OpenAI. Linux first (GNOME on Wayland), Windows as a preview, macOS later.
+affiliated with OpenAI. Linux first (GNOME on Wayland); Windows and macOS as previews.
 
 **Website: [priyanshusaini105.github.io/paraglide](https://priyanshusaini105.github.io/paraglide/)** ·
-**Status: public beta (v0.1).** Every design choice is backed by a measurement in
+**Status: public beta (v0.4).** Every design choice is backed by a measurement in
 [bench/RESULTS.md](bench/RESULTS.md).
+
+## What it can do
+
+- **Finish real tasks.** It plans, reads the screen, decides, fills in forms, compares options and
+  checks the result. Say something midway ("actually make it 12 people") and it changes course.
+- **Press things by name.** On Linux it reads buttons, fields and links from the desktop's accessibility
+  tree, so most steps need no screenshot. It falls back to pictures when an app exposes nothing.
+- **Show you.** "Show me where the settings are" or "circle the cheapest one": it circles things and
+  writes short notes on the screen. A small bar at the top says what it is doing and gives its answers.
+- **Save a task and replay it.** Say "save this" after a task that worked. It becomes a routine with
+  inputs, replays in under a second without a model, and hands over to the agent when a step no longer fits.
+- **Work with other agents over MCP.** See [Use it from another agent](#use-it-from-another-agent-mcp).
+- **Android (untested on a phone).** [`android/`](android/README.md) has an app that controls the phone
+  itself by voice. It builds and its unit tests pass, but nobody has run it on a device yet.
+
+<p align="center"><img src="assets/bar.png" width="720" alt="The floating bar with a written answer, and a circle with a note beside the cheapest laptop on a page"></p>
 
 ## Download
 
@@ -44,7 +60,7 @@ irm https://priyanshusaini105.github.io/paraglide/install.ps1 | iex             
 
 Then open Paraglide and paste your OpenRouter key in Settings (the gear) the first time.
 
-**Or by hand.** Builds for Linux and Windows are on the [releases page](https://github.com/priyanshusaini105/paraglide/releases).
+**Or by hand.** Builds for Linux, Windows and Mac (from v0.4) are on the [releases page](https://github.com/priyanshusaini105/paraglide/releases).
 Unpack one, then in that folder:
 
 1. Download the speech model into `models/`:
@@ -61,6 +77,9 @@ Unpack one, then in that folder:
   and keys through SendInput, the default microphone), but it hasn't been tried on a real
   Windows desktop yet. It needs a GPU driver with Vulkan (any current NVIDIA, AMD or Intel
   driver) and the WebView2 runtime (part of Windows 11). Reports welcome.
+- **macOS is a preview:** CI opens the app on a Mac, types into TextEdit and copies the text back, but nobody
+  has used it by voice on their own Mac yet. It works from pictures of the screen, not from named buttons.
+  See [macOS](#macos-preview).
 
 ## Your API key
 
@@ -71,7 +90,12 @@ log: it's read when the app starts and sent only to OpenRouter.
 
 Set it in any one of these ways:
 
-**A `.env` file (simplest).** In the Paraglide folder, copy `.env.example` to `.env` and fill
+**In the window (simplest).** The first start asks for it; later it's under Settings (the gear). Paste the
+key and press **Save key**: Paraglide checks it with the provider first and shows what you have spent. It's
+kept in your system keyring (on Windows, your user environment), never in a file or a log. **Remove this
+key** deletes it again.
+
+**A `.env` file.** In the Paraglide folder, copy `.env.example` to `.env` and fill
 in the one line:
 
 ```
@@ -100,7 +124,8 @@ stores it in the GNOME keyring.
 secret-tool store --label='Paraglide openrouter' service paraglide provider openrouter
 ```
 
-An environment variable wins over `.env`, and `.env` over the keyring. Other providers (Groq,
+A key saved in the window wins. Without one, an environment variable wins over `.env`, and `.env` over a
+keyring entry made by hand. Other providers (Groq,
 Cerebras, Gemini, OpenAI, Anthropic) are optional and set the same way with their own names
 (`GROQ_API_KEY`, ...). Models on your own machine need no key: `--planner ollama:qwen3.5-vl`,
 `lmstudio:MODEL`, or `local:MODEL` for any OpenAI-compatible server at `PARAGLIDE_BASE_URL`.
@@ -110,10 +135,27 @@ Cerebras, Gemini, OpenAI, Anthropic) are optional and set the same way with thei
 `PARAGLIDE_LANGUAGE=hi` (or `es`, `fr`, `auto`, ...) sets the language you speak;
 `PARAGLIDE_PUSH_TO_TALK=1` only listens while you hold Ctrl+Space on Linux (GNOME asks you to
 approve the shortcut once, and you can change it in its keyboard settings) or Right Ctrl on
-Windows. The mic is always on otherwise. Settings can also make risky steps go ahead after a
+Windows (Right Option on a Mac). The mic is always on otherwise. Settings can also make risky steps go ahead after a
 countdown unless you skip them; by default they wait for your Allow.
 Set a spending limit on the key at OpenRouter: Paraglide makes about one small model call per
 request, and screen tasks send screenshots.
+
+## macOS (preview)
+
+```sh
+git clone https://github.com/priyanshusaini105/paraglide && cd paraglide
+curl -L -o models/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
+cargo run --release --no-default-features -- ui    # needs Rust, CMake and Xcode's command line tools
+```
+
+- Speech runs on the Mac's own GPU (Metal); `--no-default-features` only leaves out Vulkan.
+- macOS asks for three permissions, for the app you start Paraglide from (Terminal, for example): **Screen & System
+  Audio Recording**, **Accessibility** (to click and type) and **Microphone**. They're in System Settings →
+  Privacy & Security; start Paraglide again afterwards. `paraglide doctor` says which are missing.
+- A downloaded build isn't signed by Apple, so macOS blocks it. Allow it once, in its folder:
+  `xattr -d com.apple.quarantine paraglide`
+- Shortcuts are translated: "new tab" presses Cmd+T. Push to talk is Right Option. Shortcuts assume a US keyboard
+  layout; typing text works on any. Your API key is kept in the Mac keychain.
 
 ## Build from source (Linux, GNOME on Wayland)
 
@@ -144,8 +186,40 @@ The first run asks GNOME for permission to share the screen and control input. A
   while you're still talking. Anything that needs the screen ("click the first result", "find the
   cheapest flight to Mumbai") goes to the screenshot agent.
 - **Risky steps ask first.** Sending, deleting, paying and similar steps wait for your "yes" (or the Yes button).
-- **You take over:** move the mouse yourself and a live run stops (on Windows, Esc twice too). A
+- **You take over:** move the mouse yourself and a live run stops (on Windows and Mac, Esc twice too). A
   screen corner always stops it.
+
+### Let it read your browser's pages (Linux)
+
+Chrome, Brave, Edge and other Chromium browsers hide their pages from the accessibility tree unless
+you start them with a flag. Without it, Paraglide works from pictures: slower and much less reliable.
+
+```sh
+brave --force-renderer-accessibility
+```
+
+`paraglide doctor` checks the browser you have open and says how to make it permanent.
+
+## Use it from another agent (MCP)
+
+`paraglide mcp` lets Claude Code, Cursor or any MCP client use the running app. Start Paraglide, then:
+
+```sh
+claude mcp add paraglide -- /path/to/paraglide mcp
+```
+
+Tools: `run_task`, `list_routines`, `run_routine`, `see_screen`, `status`, `stop`. A risky step still
+waits for **your** OK on the computer: another program can't answer for you.
+
+## Models
+
+| Job | Default | Why |
+|---|---|---|
+| Understanding what you said | Qwen 3.8 27B on Cerebras | 65/66 on our test requests, about 0.4 s |
+| Working from the list of named elements | DeepSeek V4.1 Flash-1214 | cheapest one that finished every test task |
+| Working from a picture, or when stuck | Claude Haiku 5.5 | sees the screen |
+
+Change the screen agent with `--planner PROVIDER:MODEL`. Numbers are in [bench/RESULTS.md](bench/RESULTS.md).
 
 ## How it works
 
@@ -156,12 +230,12 @@ The first run asks GNOME for permission to share the screen and control input. A
    "open Spotify") run instantly with no model at all. Anything else takes one fast model call
    that turns what you said into commands; it starts on partial transcripts while you're still
    talking.
-3. **Act.** Simple commands run at once. Anything that needs the screen goes to a screenshot
-   agent that looks, acts and repeats until it's done. Risky steps wait for your OK.
+3. **Act.** Simple commands run at once. Anything that needs the screen goes to the screen
+   agent, which reads the window's named elements (or a picture), acts and repeats until it's done. Risky steps wait for your OK.
 4. **Learn.** Every live request is checked and scored, so what worked is reused next time.
 
-While it acts, the app window minimizes itself so it doesn't cover what it's working on. A dark
-dock at the top of the screen shows what it hears, what it's doing, and a task count with a timer,
+While it acts, the app window minimizes itself so it doesn't cover what it's working on. A small bar
+at the top of the screen shows what it hears and does, asks before a risky step, and gives its answer,
 and Paraglide's own orange pointer glides to each spot, with a label naming the target, just before
 it clicks. Neither takes focus and clicks go through both. (On GNOME it runs through XWayland: Wayland
 doesn't let a window keep itself on top.)
@@ -183,7 +257,7 @@ and -0.5 when you interrupt it. Repeating a request within 15 s marks the last t
 Paraglide logs every request so it can be measured and improved. **The logs stay on your machine.**
 `~/.local/state/paraglide/logs/<session>/` (on Windows `%LOCALAPPDATA%\paraglide\logs\<session>\`) holds three things: `events.jsonl` (what you said, the
 model's replies, every action and timing), the audio of each request, and the screenshots sent to
-the model. `memory.jsonl` next to it holds the scored requests. Delete either at any time.
+the model. `memory.jsonl` next to it holds the scored requests, and `routines.json` the tasks you saved. Delete either at any time.
 
 Screenshots and your request **are** sent to the model provider you configure (OpenRouter by
 default). Speech-to-text runs locally. See [SECURITY.md](SECURITY.md) for the safety model, and
@@ -193,18 +267,13 @@ for how to report a problem.
 
 ```
 src/            the app
-  main.rs         command line: ui, run, stats and the benchmarks
-  run.rs          the agent: listen, understand, act, check, learn
-  understand.rs   what you said -> commands (one fast model call)
-  stt.rs          local speech-to-text (Whisper on the GPU)
-  desktop.rs      what every platform shares: frames, key names, where local data lives
-  portal.rs       screen capture and input on Linux (xdg-desktop-portal + PipeWire)
-  windows.rs      screen capture, input and microphone on Windows (preview)
-  llm.rs          model providers (OpenRouter, Groq, Cerebras, Gemini, Jev)
-  memory.rs       scored past requests: hints and replay
-  verify.rs       did it really finish? (Jev checks the screen)
-  ui.rs, ui.html  the app window (a web view)
-  bench/          click accuracy, end-to-end latency, routing benchmarks
+  agent/          understands a request and acts on the screen; routines, memory, checks
+  voice/          microphone, voice activity, local speech-to-text, spoken answers
+  platform/       screen, mouse, keys; elements.rs reads named elements on Linux
+  app/            the window, the bar, notes on the screen, settings, doctor, MCP
+  llm.rs          model providers
+  bench/          click accuracy, latency and understanding benchmarks
+android/        the Android app (Kotlin)
 bench/          benchmark data and results (RESULTS.md)
 scripts/        recording and dataset helpers
 assets/         logo and screenshots

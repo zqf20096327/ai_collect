@@ -32,8 +32,21 @@
 </p>
 
 <p align="center">
+  <a href="https://www.arkaiv.id/saas/lembar-md-68f38d35?ref=badge" target="_blank" rel="noopener">
+    <img src="https://www.arkaiv.id/badge/arkaiv-dark-id.svg" alt="Terdaftar di Arkaiv.id" width="172" height="54">
+  </a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/showcase.png" alt="Lembar MD: the Write view with its formatting toolbar, the graph view and the phone layout" width="100%">
 </p>
+
+## New in 0.3
+
+- **Tags:** write `#tag` in a note, or `tags:` at its top, and browse them in the new **Tags** tab.
+- **Agents can write notes over MCP**, if you turn it on: create, append and edit. No deleting, and old versions stay in Document history.
+- **Better PDF:** margins, dark ink on white in every theme, tables and code kept on the page. Page numbers where the print engine supports them.
+- **Page breaks:** put `<!-- pagebreak -->` on its own line.
 
 ## New in 0.2
 
@@ -48,7 +61,7 @@
 <table>
 <tr>
 <td width="33%" valign="top"><h3>🕸️ Graph view</h3>Your <code>[[wiki]]</code> links drawn as a map of your notes. <a href="#see-how-your-notes-connect">See it</a></td>
-<td width="33%" valign="top"><h3>🤖 AI ready</h3>Agents search and follow your linked notes over MCP, read only. <a href="#use-your-notes-with-ai">How it works</a></td>
+<td width="33%" valign="top"><h3>🤖 AI ready</h3>Agents search and follow your linked notes over MCP, and write them if you allow it. <a href="#use-your-notes-with-ai">How it works</a></td>
 <td width="33%" valign="top"><h3>⌨️ Keyboard first</h3>Press <kbd>Ctrl</kbd> <kbd>P</kbd> and go anywhere. <a href="#shortcuts">All shortcuts</a></td>
 </tr>
 </table>
@@ -136,12 +149,14 @@ The same links that draw the graph give a model its context.
 ```mermaid
 flowchart LR
   N[(Your .md files)] --> L[Lembar]
-  L -->|MCP, read only| AG[Claude Code and other agents]
+  L -->|MCP| AG[Claude Code and other agents]
   L -->|Export for AI| P[Paste into any model]
   AG --> T1[search_notes]
   AG --> T2[list_notes]
   AG --> T3[read_note]
   AG --> T4[linked_notes<br>follows the graph both ways]
+  AG --> T5[recent_notes<br>list_tags<br>notes_by_tag]
+  AG -.->|with --write| T6[create_note<br>append_to_note<br>edit_note]
 ```
 
 **Export for AI** copies a document, and the notes it links to, in a form a model can tell apart.
@@ -152,7 +167,9 @@ Lembar is also an [MCP](https://modelcontextprotocol.io) server. Open the **AI**
 claude mcp add --scope user lembar -- "<path to Lembar>" --mcp
 ```
 
-Agents are limited to the folders and files opened in Lembar, and can't change them. What an agent reads is sent to its model provider.
+Agents are limited to the folders and files opened in Lembar. By default they can't change anything. Tick **Let agents write notes** to add `--write` to the command: agents can then create, append to and edit notes, but not delete them or touch hidden folders. The previous text is saved to Document history before every change.
+
+What an agent reads is sent to its model provider.
 
 ## Find your way
 

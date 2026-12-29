@@ -28,7 +28,7 @@ Paste this into Claude Code, Codex or OpenCode:
 Set up the knowledge factory for me. Clone https://github.com/gyozahq/knowledge-factory and follow SETUP.md in it.
 ```
 
-Your agent does the rest. It asks you for two things: your work email and a LangSmith API key (the free plan works).
+Your agent does the rest. It needs no account: what it learns stays on your computer. With a LangSmith key (the free plan works) it also works across machines and with a team.
 
 ## Architecture
 
@@ -39,7 +39,7 @@ Your agent does the rest. It asks you for two things: your work email and a Lang
 
 It runs in two loops.
 
-**During the day,** you work with your agents as usual. Every chat is traced to LangSmith, and your agent can flag knowledge that is off or recall what it knows about you. With same-day learning on, your own lessons reach your agents within 15 minutes, marked untested until the night tests them.
+**During the day,** you work with your agents as usual. Your chats are read from your computer, or from LangSmith if you use it, and your agent can flag knowledge that is off or recall what it knows about you. With same-day learning on, your own lessons reach your agents within 15 minutes, marked untested until the night tests them.
 
 **Every night,** the factory learns from the day:
 

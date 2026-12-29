@@ -2,7 +2,6 @@
 
 > A next-generation command-line interface for DeepL translation and writing enhancement
 
-[![CI](https://github.com/DeepL/deepl-cli/actions/workflows/run_ci.yml/badge.svg)](https://github.com/DeepL/deepl-cli/actions/workflows/run_ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blueviolet.svg)](https://opensource.org/licenses/MIT)
 
 **DeepL CLI** is a comprehensive, developer-friendly command-line tool that integrates DeepL's powerful translation API and cutting-edge Write API for grammar and style enhancement. Built with TypeScript and designed for modern development workflows.
@@ -10,7 +9,7 @@
 ## 🌟 Key Features
 
 - **🌍 Translation** - High-quality translation using DeepL's next-gen LLM
-- **🔄 Continuous Localization (`deepl sync`)** - Incremental i18n file sync with 11 format parsers
+- **🔄 Continuous Localization (`deepl sync`)** - Incremental i18n file sync with 12 format parsers
 - **📄 Document Translation** - Translate PDF, DOCX, PPTX, XLSX with formatting preservation
 - **🎙️ Voice Translation (Pro/Enterprise)** - Real-time speech translation via WebSocket streaming (Voice API)
 - **👀 Watch Mode** - Real-time file watching with auto-translation
@@ -520,7 +519,7 @@ deepl translate "Meeting at the bank" --to es \
 deepl translate "Hello" --to de --style-id "abc-123-def-456"
 
 # Custom API endpoint (for DeepL Pro accounts or testing)
-deepl translate "Hello" --to es --api-url https://api.deepl.com/v2
+deepl translate "Hello" --to es --api-url https://api.deepl.com
 
 # Track actual billed characters for cost transparency
 deepl translate "Hello, world!" --to es --show-billed-characters
@@ -810,7 +809,7 @@ Automatic WebSocket reconnection is enabled by default (up to 3 attempts). Disab
 
 ### Continuous Localization (`deepl sync`)
 
-Incremental i18n translation engine: scans your source locale files, diffs them against `.deepl-sync.lock`, translates only new and changed strings, and writes format-preserving target files. Supports 11 formats: JSON, YAML, TOML, Gettext PO, Android XML, iOS Strings, Xcode String Catalog (`.xcstrings`), ARB, XLIFF, Java Properties, and Laravel PHP arrays.
+Incremental i18n translation engine: scans your source locale files, diffs them against `.deepl-sync.lock`, translates only new and changed strings, and writes format-preserving target files. Supports 12 formats: JSON, FormatJS (`formatjs extract` output), YAML, TOML, Gettext PO, Android XML, iOS Strings, Xcode String Catalog (`.xcstrings`), ARB, XLIFF, Java Properties, and Laravel PHP arrays.
 
 ```bash
 # One-time setup - generates .deepl-sync.yaml (framework auto-detection)
@@ -1147,6 +1146,10 @@ deepl config list
 # Get specific value
 deepl config get cache.enabled
 # true
+
+# See which API endpoint requests will use, and why (no key printed, no request sent)
+deepl config get --resolved-endpoint --format text
+# https://api-free.deepl.com (key-suffix: the API key ends in :fx)
 
 # Set a value
 deepl config set defaults.targetLangs es,fr,de
@@ -1614,7 +1617,8 @@ deepl-cli/
 ├── tests/
 │   ├── unit/             # Unit tests
 │   ├── integration/      # Integration tests
-│   └── e2e/              # End-to-end tests
+│   ├── e2e/              # End-to-end tests
+│   └── property/         # Property-based tests (fast-check)
 ├── docs/                 # Documentation
 ├── examples/             # Usage examples
 ├── CLAUDE.md             # Development guidelines
@@ -1639,11 +1643,12 @@ DeepL CLI follows a layered architecture:
 ```
 CLI Commands (translate, write, voice, sync, watch, glossary, tm, …)
            ↓
-Service Layer (Translation, Write, Voice, Batch, Watch, Glossary,
-               TranslationMemory, StyleRules, Admin, Document,
-               GitHooks, Usage, Detect, Languages)
+Service Layer (Translation, Write, Voice, VoiceStreamSession, Batch, Watch,
+               Glossary, TranslationMemory, StyleRules, Admin, Document,
+               FileTranslation, StructuredFileTranslation, GitHooks, Usage,
+               Detect, Languages)
            ↓                         ↓
-Sync Engine (src/sync —        Format Parsers (src/formats — 11 i18n formats)
+Sync Engine (src/sync —        Format Parsers (src/formats — 12 i18n formats)
   incl. TmsClient)
            ↓                         ↓
 API Client (Translate, Write, Glossary, Document, Voice,
@@ -1658,7 +1663,7 @@ Storage (node:sqlite Cache, Config) + Static Data (src/data — language registr
 - **Write Service** — grammar, style, and tone suggestions
 - **Voice Service** — real-time speech translation over WebSocket
 - **Sync Engine** — continuous localization: scan, diff, translate, write, lock
-- **Format Parsers** — 11 i18n parsers (JSON, YAML, TOML, PO, Android XML, iOS Strings, xcstrings, ARB, XLIFF, Properties, Laravel PHP) with format-preserving reconstruct
+- **Format Parsers** — 12 i18n parsers (JSON, FormatJS, YAML, TOML, PO, Android XML, iOS Strings, xcstrings, ARB, XLIFF, Properties, Laravel PHP) with format-preserving reconstruct
 - **Batch Service** — parallel multi-file translation
 - **Watch Service** — file watching with debouncing
 - **Glossary Service** — glossary management and application

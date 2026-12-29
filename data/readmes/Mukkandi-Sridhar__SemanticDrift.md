@@ -6,6 +6,7 @@ using wording changes that the benchmark's own developers made during 2026.
 
 [![Tests](https://github.com/Mukkandi-Sridhar/SemanticDrift/actions/workflows/tests.yml/badge.svg)](https://github.com/Mukkandi-Sridhar/SemanticDrift/actions/workflows/tests.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25724370-blue.svg)](https://doi.org/10.5281/zenodo.25724370)
 
 ![Model rank under each description catalog](figures/fig1_rankings.png)
 
@@ -50,7 +51,7 @@ For a concrete case, see [one request under all nine catalogs](docs/example.md).
 | `datasets/tasks/` | 152 requests with gold labels (103 single-tool, 49 that need no tool) |
 | `src/semdrift/` | Extraction, request building, the experiment runner, scoring, analysis and figures |
 | `configs/` | Models, prices, reasoning settings and run configuration |
-| `results/` | Processed scores and analysis (raw responses are archived separately) |
+| `results/` | Processed scores and analysis (the raw responses are on [Zenodo](https://doi.org/10.5281/zenodo.25724371)) |
 | `research/` | Pre-registration, design, findings notebook, decision log |
 | `docs/` | A worked example, and the original June 2026 proposal in `docs/history/` |
 
@@ -135,6 +136,9 @@ To rerun the experiment you need OpenAI and OpenRouter API keys in a `.env` file
 ## Citation
 
 If you use this work, please cite it as described in [`CITATION.cff`](CITATION.cff).
+
+The raw requests and responses for all 38,304 decisions, with a copy of this repository, are on
+Zenodo: [10.5281/zenodo.25724371](https://doi.org/10.5281/zenodo.25724371) (version 1.0).
 
 ## Acknowledgements
 

@@ -4,7 +4,7 @@
 
 _KateChat_ is a universal chatbot platform similar to chat.openai.com that can be used as a base for customized chatbots. The platform supports multiple LLM models from various providers and allows switching between them on the fly within a chat session.
 
-![logo](/logo.png)
+<img src="/client/src/assets/theme/mark.svg" alt="KateChat logo" width="128" height="128">
 
 ## 🚀 Live Demo
 
@@ -15,7 +15,7 @@ Experience KateChat in action with our live demo:
 ### Getting Started with Demo
 
 To interact with all supported AI models in the demo, you'll need to provide your own API keys for:
-- **AWS Bedrock** - Access to Claude, Llama, and other models
+- **AWS Bedrock** - Access to Claude, Nova, GPT, Grok, and other models
 - **OpenAI** - GPT-4, GPT-5, and other OpenAI models  
 - **Yandex AI** - YandexGPT and other Yandex models
 
@@ -47,7 +47,7 @@ To interact with all supported AI models in the demo, you'll need to provide you
   * Voice-to-voice demo for OpenAI realtime WebRTC API.
 - External users authentication (email/password, [Google OAuth, GitHub OAuth](/docs/oauth-setup.md))
 - Support for various LLM model Providers:
-  - AWS Bedrock (Amazon, Anthropic, Meta, Mistral, AI21, Cohere...)
+  - AWS Bedrock (Amazon, Anthropic, OpenAI, xAI, Mistral, Qwen, DeepSeek, Cohere...)
   - OpenAI
   - [Yandex AI](https://yandex.cloud/en/docs/foundation-models/concepts/generation/models) with OpenAI protocol 
 - Custom OpenAI-compatible REST API endpoints support (Deepseek, local [Ollama](https://ollama.com/), etc.).
@@ -118,6 +118,8 @@ The project consists of several parts:
   DB/S3/SQS/AWS Bedrock/OpenAI/Yandex credentials.
 - The client reads `customization.json` (current or parent folder; see `client/customization.example.json`) to override
   brand colors, font family, app title, footer links, and the chat AI-usage notice without changing code.
+- The default look (painted plates on a flat ground, square corners, Jost) comes from the `theme` tokens in `client/src/global-config.ts`
+  (`colors`, `white`, `black`, `radius`, `fontFamily`, all overridable) and the skin in `client/src/assets/theme/painted.scss`.
 
 ## Getting Started
 
@@ -355,6 +357,14 @@ KateChat includes an admin dashboard for managing users and viewing system stati
    - Not all Bedrock models are available in every AWS region
    - Check the [AWS Bedrock documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) for model availability by region
    - Make sure to set the `AWS_BEDROCK_REGION` to a region that supports your desired models
+
+7. **Allow Data Retention for Models That Require It** (optional)
+   - Claude Fable 5, 5.1, 5.2 and Opus 5.6 fail with `data retention mode 'default' is not available for this model` until the AWS account opts in
+   - Opting in lets AWS keep the inputs and outputs of these models for up to 30 days for review, see [Data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)
+   - The setting is per region, has no console page, and needs the `bedrock:PutAccountDataRetention` permission and a recent AWS CLI:
+     ```
+     aws bedrock put-account-data-retention --mode aws_review --region us-east-1
+     ```
 
 ### OpenAI API connection
 

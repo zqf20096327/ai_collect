@@ -2,7 +2,7 @@
   <img src="docs/images/logo.png" alt="Paradox" width="320">
 </p>
 
-A framework-agnostic, neurosymbolic analysis engine for AI agents. Transforms natural-language instructions, workflows, and skills into semantic logic graphs to detect contradictions, ambiguities, logical conflicts, and behavioral deviations.
+Contradiction detection for AI agents. Paradox reads an agent's instruction files (AGENTS.md, CLAUDE.md, SOUL.md, workflows, skills), turns them into a neurosymbolic logic graph, and finds rules that contradict each other, plus ambiguities and behavioral deviations. Framework-agnostic.
 
 ## What it catches
 
@@ -23,6 +23,8 @@ docker compose -f paradox.yaml up --build
 ```
 
 Open http://localhost:8081, click **New project**, choose **Local folder**, enter `/projects/simple-agent`, then click **Run analysis**. Other ways to run it are under [Run](#run).
+
+No API key is needed: the default setup runs offline. To use Anthropic, OpenAI, DeepSeek or a local model instead, set `PARADOX_LLM_PROVIDER` in `backend/.env`.
 
 ## Status
 

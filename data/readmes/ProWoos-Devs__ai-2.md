@@ -58,12 +58,13 @@ sudo ai-2 init --apply                   # or just: ai-2 wizard
 
 A Knowledge Pack is a set of documents this computer searches and answers from in seconds, with no internet,
 naming the document every answer came from. No model writes those answers, so an old laptop gives the same ones
-as a new machine. Three come with the ISO, and **Applications > AI-2 > Search Knowledge Packs** answers from them right
+as a new machine. Three come with the ISO, and **Applications > AI-2 > Knowledge Packs** answers from them right
 after the install.
 
 - **Get more**: `ai-2 knowledge browse` (or **Applications > AI-2 > Knowledge Packs**) lists what there is, with
   what is in each and who made it, and installs the ones you pick by number.
-- **Make one**: open **Applications > AI-2 > Knowledge Packs** and choose **Create a Knowledge Pack**. Add PDFs, text files or notes, then try a question. Save a Knowledge Pack file for another computer, or prepare the files for the community catalog; the steps for sharing are in [CONTRIBUTING.md](https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md). The [Knowledge Packs guide](manual/Knowledge-Packs.md) also covers the terminal commands.
+- **Make one**: open **Applications > AI-2 > Knowledge Packs** and choose **Create**. Add PDFs, text files or notes, then try a question. Save a Knowledge Pack file for another computer, or prepare the files for the community catalog; the steps for sharing are in [CONTRIBUTING.md](https://github.com/ProWoos-Devs/ai2-knowledge/blob/main/CONTRIBUTING.md). The [Knowledge Packs guide](manual/Knowledge-Packs.md) also covers the terminal commands.
+- **Read them on a phone**: in the same window choose **Share**, and every phone, tablet and computer nearby reads and searches them in its browser, with nothing to install and no internet. Where there is no Wi-Fi, the computer makes a small network of its own.
 - **Everything lives here**: the community catalog, https://github.com/ProWoos-Devs/ai2-knowledge, where the
   project's own packs sit with everyone else's. Ideas and problems about packs belong in that repository's
   [Issues](https://github.com/ProWoos-Devs/ai2-knowledge/issues); anything about AI-2 itself belongs in
@@ -119,7 +120,7 @@ the whole way, and the checks on your pull request say what is still missing.
 ## What your machine can do
 
 `ai-2 benchmark` runs llama.cpp on a fixed workload and scores the machine from 0 to 100. That score, not the
-amount of RAM, decides which model is recommended: RAM alone over-promises. The oldest validated target is a 2011 laptop (AMD A4-3305M, no SSE4.1, 4 GB RAM, spinning disk) that runs a 0.5B model at about 2 tokens per second from a package built for exactly that CPU class.
+amount of RAM, decides which model is recommended: RAM alone over-promises. The oldest validated target is a 2011 laptop (AMD A4-3305M, no SSE4.1, 4 GB RAM, spinning disk) that runs a 0.5B model at about 3.3 tokens per second from a package built for exactly that CPU class.
 
 The packaged llama.cpp runtime is CPU-only, and `ai-2 detect` says so next to any GPU it lists. This position was reviewed with sources on 2026-09-14. CUDA and ROCm are not coming for the hardware AI-2 is built for. The CUDA toolkit package alone is bigger than the whole AI-2 ISO and CUDA 13 dropped the GeForce GTX 10 series and older, while ROCm is over 9 GB installed and supports no GCN card. Proprietary NVIDIA drivers are out-of-tree kernel modules, the same class of problem as the Broadcom WiFi driver, so they will never ship on the image. The one GPU path under consideration is a Vulkan build of llama.cpp on Mesa's open drivers. It is not built, and it would pay off only on a machine with a discrete card of the Radeon RX 400 or GeForce GTX 10 generation or later, never on the shared-memory integrated GPUs of the laptops AI-2 was validated on, which cannot run it at all.
 
@@ -127,7 +128,7 @@ The packaged llama.cpp runtime is CPU-only, and `ai-2 detect` says so next to an
 
 ```
 ai-2 wizard          # the guided setup, re-runnable any time
-ai-2 doc search      # ask the Knowledge Packs and your own documents (the Search Knowledge Packs menu entry)
+ai-2 doc search      # ask the Knowledge Packs and your own documents (or use the Knowledge Packs window)
 ai-2 knowledge browse # see the Knowledge Packs there are, install or update by number
 ai-2 chat            # start the local AI if needed and open the chat in the AI-2 Gopher app (--terminal on a slow machine)
 ai-2 route "FROM" "TO" # a route between two places with no internet, on foot, --bike or --car
@@ -144,7 +145,7 @@ Everything else, 32 commands in all, from `ai-2 detect` to `ai-2 transcribe`, is
 
 Two things to know. `ai-2 serve` is a foreground command with no boot-time service yet, so a box that serves other apps needs it kept running (tmux, screen, or a runit service of your own), and `ai-2 chat` only ever starts a server on localhost. It serves the score-recommended model with the tier's context size (4096 on Standard, 8192 on Creator). `--model` and `--ctx` override that with a RAM check only, no speed check, and `/v1/models` reports the model file path as the id.
 
-Which machine can be the server is a question for the AI Score, not the tier. On the 2011 reference laptop the 0.5B model generates at about 2 tokens per second and reads prompts no faster, so a 1000-token tagging prompt takes minutes before the first output token. Machines like that are the clients. A stronger machine on the network runs `ai-2 serve` and they run `ai-2 chat --remote`. Background jobs such as document tagging tolerate a slow server, a voice assistant does not.
+Which machine can be the server is a question for the AI Score, not the tier. On the 2011 reference laptop the 0.5B model generates at about 3.3 tokens per second and reads prompts no faster, so a 1000-token tagging prompt takes minutes before the first output token. Machines like that are the clients. A stronger machine on the network runs `ai-2 serve` and they run `ai-2 chat --remote`. Background jobs such as document tagging tolerate a slow server, a voice assistant does not.
 
 ## Packages
 

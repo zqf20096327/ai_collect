@@ -16,6 +16,15 @@
 
 **简体中文** · [English](README_EN.md) · 当前版本 `0.6.0`
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/sligter/LandPPT) | 
+[Español](https://zdoc.app/es/sligter/LandPPT) | 
+[Français](https://zdoc.app/fr/sligter/LandPPT) | 
+[日本語](https://zdoc.app/ja/sligter/LandPPT) | 
+[한국어](https://zdoc.app/ko/sligter/LandPPT) | 
+[Português](https://zdoc.app/pt/sligter/LandPPT) | 
+[Русский](https://zdoc.app/ru/sligter/LandPPT)
+
 [文档](http://landppt-doc.52yyds.top/docs) · [Docker Hub](https://hub.docker.com/r/bradleylzh/landppt) · [Issues](https://github.com/sligter/LandPPT/issues) · [Discussions](https://github.com/sligter/LandPPT/discussions) · [部署指南](deploy/README.md)
 
 </div>
@@ -64,7 +73,7 @@
 - **多格式文档解析与研究**：支持 `.pdf`、`.docx`、`.xlsx`、`.pptx`、`.md`、`.txt`、`.jpg`、`.jpeg`、`.png`（Office 文件基于 MarkItDown 解析，需包含可编辑文字；不支持 `.doc` / `.xls` / `.ppt`）。支持 Tavily 与 SearXNG 检索并摘要网页信息。
 - **双模式幻灯片生成**：
   - *标准模式（HTML）*：需求确认 → 大纲编辑 → 任务追踪 → 并行生成 HTML 幻灯片，支持全局主模板、场景模板与 AI 侧边栏对话编辑。
-  - *快速模式（SVG 模板包）*：AI 生成结构化内容后匹配可复用模板包版式并填充 SVG 组件；支持内置包、导入包、从 `.pptx` / `.potx` / `.ppsx` 创建（“视觉复刻”或“保留原稿底图”，单文件上限 50 MB / 40 页）以及 AI 创建。详情见 [模板包文档](src/landppt/services/template_package/README.md)。
+  - *快速模式（SVG 模板包）*：AI 生成结构化内容后匹配可复用模板包版式并填充 SVG 组件；支持内置包、导入包、从 `.pptx` / `.potx` / `.ppsx` 创建（“视觉复刻”或“保留原稿底图”，单文件上限 50 MB / 40 页）以及 AI 创建。
 - **多模型与按角色路由**：支持 OpenAI、Anthropic Claude、Google Gemini、Azure OpenAI、Ollama 以及兼容 OpenAI 协议的接口（DeepSeek、Moonshot、Qwen 等）。可为大纲、幻灯片、编辑、模板、讲稿分别指定模型。
 - **多源配图**：整合本地图库、Pixabay / Unsplash 与 AI 生图（OpenAI DALL·E、Gemini、SiliconFlow、Pollinations），默认关闭（`ENABLE_IMAGE_SERVICE=true` 开启）。
 - **演讲稿、配音与讲解视频**：生成 DOCX / Markdown / PPT 备注讲稿；支持 Edge-TTS、Fish Audio 与 ComfyUI Qwen3-TD 逐页配音，通过 `ffmpeg` 导出 1080p（30/60fps）MP4 视频及字幕；公开分享页支持播放音频与字幕。
@@ -352,6 +361,8 @@ LandPPT/
 3. 发起 Pull Request，附上验证命令；涉及 UI 或模板变更请附截图
 
 如有赞助意向，请联系 [ai@yydsapp.com](mailto:ai@yydsapp.com) 或在 [Discussions](https://github.com/sligter/LandPPT/discussions) 交流。
+
+[Linux Do](https://linux.do/) — 由开发者组成、面向开发者的社区。
 
 ## 许可证
 

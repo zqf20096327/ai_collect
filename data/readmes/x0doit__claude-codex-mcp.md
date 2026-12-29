@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.jpg" alt="Claude × Codex — MCP bridge: images, animations, second opinion" width="100%" />
+<img src="assets/banner.jpg" alt="Claude × Codex - MCP bridge: images, animations, second opinion" width="100%" />
 
 # Claude × Codex MCP
 
-**Give Claude the one thing it can't do on its own — draw.**
+**Give Claude the one thing it can't do on its own - draw.**
 An MCP server that connects **Claude** (Claude Code, Claude Desktop, any MCP client) to the **OpenAI Codex desktop app** on your PC:
-raster images, transparent stickers, GIF/APNG animations, second opinions and delegated tasks — paid by the ChatGPT account you already have.
+raster images, transparent stickers, GIF/APNG animations, second opinions and delegated tasks - paid by the ChatGPT account you already have.
 
 [![Stars](https://img.shields.io/github/stars/x0doit/claude-codex-mcp?style=for-the-badge&logo=github&color=D97757)](https://github.com/x0doit/claude-codex-mcp/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0_%2B_attribution-0F172A?style=for-the-badge)](NOTICE)
@@ -24,7 +24,7 @@ raster images, transparent stickers, GIF/APNG animations, second opinions and de
 </div>
 
 > [!TIP]
-> ⭐ **If this saves you time, [star the repo](https://github.com/x0doit/claude-codex-mcp/stargazers)** — it's the only way other people find it, and it tells me to keep improving it.
+> ⭐ **If this saves you time, [star the repo](https://github.com/x0doit/claude-codex-mcp/stargazers)** - it's the only way other people find it, and it tells me to keep improving it.
 
 ---
 
@@ -36,7 +36,7 @@ raster images, transparent stickers, GIF/APNG animations, second opinions and de
 
 Claude is a brilliant coder and writer, but it **cannot produce raster images**. Ask it for a hero image, an app icon, a sticker or a GIF, and you get an SVG doodle, a placeholder, or "please use another tool".
 
-Codex — OpenAI's agent in the Codex desktop app — **can** generate images, and you're probably already paying for it with ChatGPT. This server makes the two agents work together:
+Codex - OpenAI's agent in the Codex desktop app - **can** generate images, and you're probably already paying for it with ChatGPT. This server makes the two agents work together:
 
 | ❌ Without the bridge | ✅ With `claude-codex-mcp` |
 |---|---|
@@ -49,14 +49,14 @@ Codex — OpenAI's agent in the Codex desktop app — **can** generate images, a
 
 ## What it does
 
-- 🎨 **Images on demand** — illustrations, covers, backgrounds, icons, stickers, textures, mockups, posters with exact text.
-- 🔍 **Real transparency** — checks the alpha channel, removes invisible "dust", optionally trims to the subject, and returns a checkerboard preview so Claude can *see* the transparency.
-- 🎞️ **Animations** — GIF, APNG, WebP loops made by Codex from your character art, with the frames kept next to the file.
-- ✏️ **Edits** — "same character, now with headphones": pass a reference, change only what you name.
-- 🧠 **Second opinion & delegation** — let Codex review a diff, double-check a plan or do a side task in its sandbox.
-- 🔁 **Long jobs that don't time out** — progress notifications every 10 s, plus `wait` to pick up an answer later.
-- 👀 **Full transparency for you** — every conversation is a normal Codex chat you can open, read and continue.
-- 📦 **Zero dependencies** — plain Node.js, ~2 000 lines, no `npm install` required.
+- 🎨 **Images on demand** - illustrations, covers, backgrounds, icons, stickers, textures, mockups, posters with exact text.
+- 🔍 **Real transparency** - checks the alpha channel, removes invisible "dust", optionally trims to the subject, and returns a checkerboard preview so Claude can *see* the transparency.
+- 🎞️ **Animations** - GIF, APNG, WebP loops made by Codex from your character art, with the frames kept next to the file.
+- ✏️ **Edits** - "same character, now with headphones": pass a reference, change only what you name.
+- 🧠 **Second opinion & delegation** - let Codex review a diff, double-check a plan or do a side task in its sandbox.
+- 🔁 **Long jobs that don't time out** - progress notifications every 10 s, plus `wait` to pick up an answer later.
+- 👀 **Full transparency for you** - every conversation is a normal Codex chat you can open, read and continue.
+- 📦 **Zero dependencies** - plain Node.js, ~2 000 lines, no `npm install` required.
 
 ## Gallery: everything below was made through this bridge
 
@@ -82,7 +82,7 @@ Codex — OpenAI's agent in the Codex desktop app — **can** generate images, a
 </tr>
 </table>
 
-<sub>All pictures on this page — including the banner — were generated **specifically for this README** through `claude-codex-mcp`.</sub>
+<sub>All pictures on this page - including the banner - were generated **specifically for this README** through `claude-codex-mcp`.</sub>
 
 ## Quick start
 
@@ -102,9 +102,9 @@ git clone https://github.com/x0doit/claude-codex-mcp.git
 ### 2. Connect it to Claude
 
 <details open>
-<summary><b>Claude Desktop — one-click install</b></summary>
+<summary><b>Claude Desktop - one-click install</b></summary>
 
-Download **[claude-codex-mcp-1.3.1.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.3.1.mcpb)** and double-click it — Claude Desktop installs the extension for you (Settings → Extensions).
+Download **[claude-codex-mcp-1.3.1.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.3.1.mcpb)** and double-click it - Claude Desktop installs the extension for you (Settings → Extensions).
 </details>
 
 <details>
@@ -130,7 +130,7 @@ claude mcp add claude-codex --scope user -- npx -y github:x0doit/claude-codex-mc
 </details>
 
 <details>
-<summary><b>Claude Desktop</b> — Settings → Developer → Edit Config</summary>
+<summary><b>Claude Desktop</b> - Settings → Developer → Edit Config</summary>
 
 ```json
 {
@@ -149,14 +149,14 @@ Fully quit Claude Desktop from the tray and start it again.
 <details>
 <summary><b>Cursor / Windsurf / VS Code / other MCP clients</b></summary>
 
-Any client that runs stdio MCP servers works — use the same `command` + `args` as above.
+Any client that runs stdio MCP servers works - use the same `command` + `args` as above.
 </details>
 
 ### 3. Try it
 
 > *"Make a transparent 3D sticker of an axolotl astronaut and save it to `assets/axolotl.png`."*
 
-Claude calls `image`, Codex draws, the bridge verifies and saves the file, and Claude shows you the preview. ~30–40 seconds.
+Claude calls `image`, Codex draws, the bridge verifies and saves the file, and Claude shows you the preview. ~30-40 seconds.
 
 ### 🤖 For AI agents installing this server
 
@@ -208,7 +208,7 @@ The wizard above is 40 frames and 20 bones. Its [JSON, atlas and texture](assets
 
 ## Usage examples
 
-Just talk to Claude — it decides when to call the bridge. A few things people do:
+Just talk to Claude - it decides when to call the bridge. A few things people do:
 
 **1. Assets for the project you're coding**
 > "Build a landing page for my coffee shop **with a real hero image** and three illustrated feature icons."
@@ -221,7 +221,7 @@ Claude writes the HTML/CSS and calls `image` four times **in parallel** (they fi
 `image` with `transparent: true, trim: true` → clean alpha, no halo, ready to import.
 
 **3. Animated GIF from a character**
-> "Animate the axolotl floating in zero-g — gills swaying, star pulsing — seamless loop, save as GIF and keep the frames."
+> "Animate the axolotl floating in zero-g - gills swaying, star pulsing - seamless loop, save as GIF and keep the frames."
 
 `send` with the character as reference and a detailed motion brief → Codex renders frames, assembles the loop and checks the seam.
 
@@ -252,7 +252,7 @@ node src/cli.js list
 
 | Tool | What it does |
 |---|---|
-| `image` | Generate or edit a raster image. Modes: `checked` (default — inspect and fix real faults) or `direct` (fast drafts). Options: `transparent`, `trim`, `edit`, `references`, `size` (1:1, 9:16, 16:9), `save_to`, `clean_alpha`. Returns real size, alpha stats and a checkerboard preview. |
+| `image` | Generate or edit a raster image. Modes: `checked` (default - inspect and fix real faults) or `direct` (fast drafts). Options: `transparent`, `trim`, `edit`, `references`, `size` (1:1, 9:16, 16:9), `save_to`, `clean_alpha`. Returns real size, alpha stats and a checkerboard preview. |
 | `send` | Send any message to Codex (new chat or continue `thread_id`). Attach `images`, grant `writable_dirs`, choose `effort` (`low` … `ultra`), `sandbox`, `network`, `model`. |
 | `wait` | Keep waiting for an answer that outlived the previous call. |
 | `read` | Read the last turns of any Codex chat, including the ones you had yourself. |
@@ -260,7 +260,7 @@ node src/cli.js list
 | `archive` | Move throwaway chats to Codex's archive (nothing is deleted). |
 | `stop` | Interrupt a running answer. |
 
-Output sizes: **1254×1254** (1:1), **941×1672** (9:16), **1672×941** (16:9) — about 1.5 MP.
+Output sizes: **1254×1254** (1:1), **941×1672** (9:16), **1672×941** (16:9) - about 1.5 MP.
 
 ## Configuration
 
@@ -291,7 +291,7 @@ flowchart LR
 ```
 
 - The bridge launches **the same `codex` binary the desktop app uses**, so both share one chat store and every chat appears in the app.
-- Codex allows **one writer per chat**. A chat nobody has open is run by the bridge's own short-lived `app-server`; a chat you have open in the app is run **by the app itself** — the message appears there live.
+- Codex allows **one writer per chat**. A chat nobody has open is run by the bridge's own short-lived `app-server`; a chat you have open in the app is run **by the app itself** - the message appears there live.
 - Images go through Codex's built-in `image_gen`. The bridge then decodes the PNG (pure JS, no deps), checks the real size and transparency, cleans the alpha and builds a checkerboard preview for Claude.
 - Long calls send MCP progress notifications so the client doesn't give up.
 
@@ -327,15 +327,51 @@ Bugs and questions: [GitHub issues](https://github.com/x0doit/claude-codex-mcp/i
 
 ## Contributing
 
-Issues and PRs are welcome — especially reports from macOS and Linux, more examples and translations. If you build something cool with it, open an issue and show it off!
+Issues and PRs are welcome - especially reports from macOS and Linux, more examples and translations. If you build something cool with it, open an issue and show it off!
 
-## 📰 In the press
+## 📰 Press and media coverage
+
+Publications about claude-codex-mcp, the open-source MCP server by Daniel Chepela (x0doit), written by independent media and communities.
+
+### News and articles
 
 - **[窓の杜 (Forest Watch, Impress)](https://forest.watch.impress.co.jp/docs/digest/2167460.html)**, Japan, software news digest, December 23, 2026: An MCP server that lets you ask Codex, from Claude, to create transparent PNG images and GIFs (「Claude」から「Codex」へ透過PNG画像やGIFの作成を依頼できるMCPサーバー).
+- **[MSN Japan](https://www.msn.com/ja-jp/technology/software/%E3%82%B4%E3%83%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%84%E3%83%AC%E3%82%B8%E3%82%B9%E3%83%88%E3%83%AA%E3%81%AA%E3%81%A9%E3%82%92%E5%89%8A%E9%99%A4%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%B3%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%A9%E3%83%BC-purge-v1-6-0-%E3%81%BB%E3%81%8B-%E3%83%80%E3%82%A4%E3%82%B8%E3%82%A7%E3%82%B9%E3%83%88%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/ar-AA2kccrm)**, December 23, 2026: full reprint of the same digest.
+- **[Pivot News](https://pivotnews.ai/build/open-source-bridge-aims-to-let-claude-hand-image-work-to)**, December 18, 2026, Leo Park: «Open-source bridge aims to let Claude hand image work to OpenAI's Codex». How Claude hands raster images, stickers and GIF/APNG animations to Codex without a separate OpenAI API key.
+- **[mlllm.io](https://mlllm.io/articles/4101-mcp-server-claude-codex-mcp-connects-claude-to-codex-for-graphics-generation-without-a-separate-api-key/)**, December 18, 2026, Sergey Kostenchuk: «MCP server claude-codex-mcp connects Claude to Codex for graphics generation without a separate API key». A detailed article about the server and its author. [Short news item: «Claude Taught to Draw via Codex»](https://mlllm.io/news/4101-claude-taught-to-draw-via-codex/).
+- **[Tech Bytes](https://techbytes.app/posts/claude-codex-an-mcp-server-that-lets-claude-draw-via/)**, December 18, 2026, Dillip Chowdary: «Claude × Codex: an MCP server that lets Claude draw via the Codex desktop». A breakdown of the project: alpha channel check, about 2,000 lines of Node.js, Windows, macOS and Linux.
+- **[wpnews](https://wpnews.pro/news/claude-x-codex-an-mcp-server-that-lets-claude-draw-via-the-codex-desktop-app)**, December 18, 2026: «Claude × Codex: an MCP server that lets Claude draw via the Codex desktop app». News item about the release.
+- **[AiNews247](https://ainews247.org/story/356609)**, December 18, 2026: «Claude × Codex: an MCP server that lets Claude draw via the Codex desktop app». News item with a summary.
+
+### Community and digests
+
+- **[CocoLoop](https://www.cocoloop.cn/t/topic/29240)**, December 18, 2026: «Claude × Codex MCP 与 Eggshell：跨端绘图和零 LLM 缓存开源项目». A Chinese AI developer forum discusses the project.
+- **Digests and feeds that included the project:** [CorpusIQ](https://github.com/CorpusIQ/corpusiq-docs/blob/main/hermes/mcp/sweeps/sweep-december17-2026-evening.md?plain=1#L62) · [Veille vibecoding](https://opware2000.github.io/veille/editions/vibecoding/2026-12-18.html) · [github-trending](https://github.com/encoreshao/github-trending/blob/main/docs/topics/nodejs/2026/12/2026-12-23.json#L602) · [zenn-ai-feed-bot](https://bsky.app/profile/zenn-ai-feed-bot.bsky.social/post/3n57bpujgky2d) · [stack-watch](https://github.com/arseny-mp/stack-watch/blob/main/_seen-urls.txt#L842) · [ai-company radar](https://github.com/daisukenakagawa-blip/ai-company/blob/main/workspace/market-gaps/radar/radar-2026-12-18.jsonl#L8)
+
+<details>
+<summary>MCP and AI tool catalogs that list claude-codex-mcp (15)</summary>
+
+- [Mine AI Tools](https://mineaitools.com/ai-agents/claude-codex-mcp)
+- [UCloud](https://developer.ucloud.cn/mcps/io.github.x0doit/claude-codex-mcp)
+- [AiTest123](https://aitest123.com/mcp/x0doit-claude-codex-mcp)
+- [LibHunt](https://www.libhunt.com/r/claude-codex-mcp)
+- [Agent Skills Hub](https://agentskillshub.top/skill/x0doit/claude-codex-mcp)
+- [skills-hub.ai](https://skills-hub.ai/mcp-servers/io-github-x0doit-claude-codex-mcp)
+- [AgentSidekick](https://www.agentsidekick.dev/products/x0doit-claude-codex-mcp/)
+- [Grok Bot Directory](https://grok-bot.directory/apps/claude-codex-mcp)
+- [MCP Radar](https://mcp.liqiwa.com/s/x0doit--claude-codex-mcp.html)
+- [mcp-radar (numbpill3d)](https://github.com/numbpill3d/mcp-radar/blob/main/data/servers.json#L4996)
+- [MeshKore](https://meshkore.com/agent/x0doit-claude-codex-mcp)
+- [AptLynx](https://aptlynx.net/servers/io.github.x0doit/claude-codex-mcp)
+- [M8ven](https://m8ven.ai/mcp/x0doit/claude-codex-mcp)
+- [Serverdex](https://serverdex.io/server/io-github-x0doit-claude-codex-mcp)
+- [Ecosyste.ms](https://awesome.ecosyste.ms/projects/github.com/x0doit/claude-codex-mcp)
+
+</details>
 
 ## ⭐ Support the project
 
-If `claude-codex-mcp` helped you, **[give it a star](https://github.com/x0doit/claude-codex-mcp)** — it takes one second and helps other Claude and Codex users discover it. Sharing it with a friend or on social media helps too.
+If `claude-codex-mcp` helped you, **[give it a star](https://github.com/x0doit/claude-codex-mcp)** - it takes one second and helps other Claude and Codex users discover it. Sharing it with a friend or on social media helps too.
 
 <p align="center">
   <a href="https://github.com/x0doit/claude-codex-mcp/stargazers"><img src="assets/star.png" width="96" alt="Star this repo"/></a>
@@ -347,7 +383,7 @@ If `claude-codex-mcp` helped you, **[give it a star](https://github.com/x0doit/c
 
 [Apache License 2.0](LICENSE) © 2026 **[Daniel Chepela (x0doit)](https://github.com/x0doit)**.
 
-You're free to use, modify and redistribute it, **on one condition: keep the credit**. Every copy, fork, modified version or republication must include the [NOTICE](NOTICE) file — the original author's name and a link to the original repository, https://github.com/x0doit/claude-codex-mcp. If you build something on it, please credit it as:
+You're free to use, modify and redistribute it, **on one condition: keep the credit**. Every copy, fork, modified version or republication must include the [NOTICE](NOTICE) file - the original author's name and a link to the original repository, https://github.com/x0doit/claude-codex-mcp. If you build something on it, please credit it as:
 
 > Based on [claude-codex-mcp](https://github.com/x0doit/claude-codex-mcp) by Daniel Chepela (x0doit)
 

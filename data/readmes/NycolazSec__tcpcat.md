@@ -33,7 +33,12 @@
 **tcpcat looks at your servers from the outside, the way an attacker would. It
 tells you which open ports and services are dangerous, and it proves when they
 are fixed.** It is one open-source binary, for the hosts and networks you are
-responsible for.
+responsible for. Try it on your own machine, without root:
+
+```bash
+brew install nycolazsec/tap/tcpcat     # or: go install github.com/NycolazSec/tcpcat/cmd/tcpcat@latest
+tcpcat -sT -sV --ai localhost
+```
 
 <div align="center">
 
@@ -47,9 +52,11 @@ responsible for.
 > **Want to help?** Teach tcpcat's AI a service you run (Jellyfin, Home
 > Assistant, Proxmox, a game server…) in about ten minutes, or
 > [translate it into your language](https://github.com/NycolazSec/tcpcat/issues/96):
-> each is one YAML file, written from the browser, without Go. You can also
-> [answer a networking question for Vint](https://github.com/NycolazSec/vint/blob/main/qa/QUESTIONS.md), tcpcat's assistant, in your
-> own words, in English or French.
+> each is one YAML file, written from the browser, without Go.
+> [Vint](https://github.com/NycolazSec/vint), tcpcat's assistant, needs help too
+> ([try it in your browser](https://nycolazsec.github.io/vint/), nothing to install):
+> [explain an error message](https://github.com/NycolazSec/vint/labels/error%20message) (one JSON file), or
+> [answer a networking question](https://github.com/NycolazSec/vint/blob/main/qa/QUESTIONS.md) in your own words.
 > Pick one of the [good first issues](https://github.com/NycolazSec/tcpcat/labels/good%20first%20issue).
 
 ### Why scan your own servers?
@@ -58,6 +65,11 @@ Docker, Kubernetes, a cloud security group or a package installed in a hurry
 can open a port without telling you. Your configuration says what *should* be
 reachable; only a look from the outside says what *is*. tcpcat takes that look,
 then tells you what to do about it.
+
+Only wondering about one port? [181 services, port by
+port](https://nycolazsec.github.io/vint/ports/): may it be open to the internet,
+why, and the command that limits it. The pages come from the
+service dictionaries of tcpcat and Vint.
 
 ### What it does, in three steps
 
@@ -142,7 +154,8 @@ The full list is under [Core Capabilities](#core-capabilities).
 go install github.com/NycolazSec/tcpcat/cmd/tcpcat@latest
 
 # 1. See: what does this host expose, and is any of it dangerous?
-sudo tcpcat -sV -p 22,80,443 scanme.nmap.org
+tcpcat -sT -sV --ai localhost            # your own machine, no root needed
+sudo tcpcat -sV -p 22,80,443 203.0.113.10   # a server of yours (SYN scan)
 ```
 
 > [!TIP]
@@ -214,7 +227,7 @@ rules:
   - name: only SSH and the website are public
     from: internet
     to: web
-    ports: "1-1024"
+    ports: top-1000                    # the most used ports, databases included
     allow: [22/tcp, 80/tcp, 443/tcp]   # anything else reachable is a violation
     require: [443]                     # must stay reachable
 EOF
@@ -764,7 +777,7 @@ tcpcat replay audit.json --pub auditor.pub -j retest.json
 # [✗] STILL OPEN 6d4bf0b5ee34 10.0.0.7:23 -- port still accepts connections
 ```
 
-`replay` refuses to run on a bundle whose signature or digest doesn't match, re-probes each recorded port (or one, with `--finding <id>`), and exits `0` only when every finding is fixed — a remediation ticket can be closed on that. A service still open but answering with a different banner is reported as `CHANGED`. The keys are standard PKCS#8/PKIX PEM, so `openssl` can verify the signature too.
+`replay` refuses to run on a bundle whose signature or digest doesn't match, re-probes each recorded port (or one, with `--finding <id>`), and exits `0` only when every finding is fixed — a remediation ticket can be closed on that. A silent port counts as fixed only if its machine answers elsewhere: when the whole machine is silent (off, or out of reach from where you are), the result is `NO ANSWER` and the exit status `1`. A service still open but answering with a different banner is reported as `CHANGED`. The keys are standard PKCS#8/PKIX PEM, so `openssl` can verify the signature too.
 
 ### Grouping unrecognized services
 

@@ -28,7 +28,7 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 
 - **Survives Windows Sleep (S3, RTX 30/40):** As far as I know, this is the only unlock for Windows that does. It unlocks the card again while the PC wakes up. On my RTX 4090: `224.5 TFLOPS` after a start, `221.2 TFLOPS` after sleep.
 - **Real AI Gains:** **FLUX.1-dev +64%** (`25.0s -> 15.2s`) and **MiniMax-H3 Video +36%** (`304s -> 223s`) on RTX 4090, **ComfyUI ~45% faster** on RTX 3060 ([#11](https://github.com/BrightRaider/universal-gpu-unlock/issues/11)), **SDXL `42s -> 33s`** on RTX 2080 Ti ([#31](https://github.com/BrightRaider/universal-gpu-unlock/issues/31)), and up to **`1,376.5 tok/s` LLM prefill** on RTX 3070 ([#37](https://github.com/BrightRaider/universal-gpu-unlock/issues/37)).
-- **Made for Windows, Works With Linux:** The unlock runs before any operating system. One small program sets everything up and tests the speed. The **[Project Page](https://brightraider.github.io/universal-gpu-unlock/)** checks your card and guides you through the setup.
+- **Made for Windows:** The unlock runs before any operating system. One small program sets everything up and tests the speed. The **[Project Page](https://brightraider.github.io/universal-gpu-unlock/)** checks your card and guides you through the setup.
 
 ## 60-Second Quick Start
 
@@ -55,7 +55,7 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 > **First-Boot Checklist:**
 > - **BIOS:** Set **CSM = Disabled** (Pure UEFI). This is required for a picture and a clean driver start. **Above 4G Decoding** + **Resizable BAR** are optional and add speed.
 > - **Secure Boot:** Switch it off or [add my key](#secure-boot--anti-cheat). With BitLocker, keep your recovery key at hand.
-> - **RTX 20:** The setup switches on the extra setting for these cards by itself. With a USB stick, switch it on in the program first. For sleep, use **Hibernate** (the program can show it in the Start menu).
+> - **RTX 20:** The setup switches on the extra setting for these cards by itself. With a USB stick, switch it on in the program first. After sleep mode, restart the PC (Hibernate is available as an optional Start menu switch).
 
 ---
 
@@ -64,11 +64,11 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 | Generation | Architecture | Supported Models | Windows Sleep (S3) |
 | :--- | :--- | :--- | :--- |
 | **RTX 40 Series** | **Ada Lovelace** | RTX 4090 / 4090D, RTX 4080 / SUPER, RTX 4070 Ti SUPER / Ti / SUPER / 4070, RTX 4060 Ti / 4060, RTX 4090–4050 Laptop | Yes, single & multi-GPU |
-| **RTX 30 Series** | **Ampere** | RTX 3090 Ti / 3090, RTX 3080 Ti / 3080, RTX 3070 Ti / 3070, RTX 3060 Ti / 3060, RTX 3050, RTX 3080 Ti–2050 Laptop, CMP 90HX | Yes, single & multi-GPU |
-| **RTX 20 Series** | **Turing** | RTX 2080 Ti, TITAN RTX, RTX 2080 / SUPER, RTX 2070 / SUPER, RTX 2060 / SUPER / Mobile, Quadro RTX, CMP 50HX / 40HX | Via Hibernate |
+| **RTX 30 Series** | **Ampere** | RTX 3090 Ti / 3090, RTX 3080 Ti / 3080, RTX 3070 Ti / 3070, RTX 3060 Ti / 3060, RTX 3050, RTX 3080 Ti–2050 Laptop | Yes, single & multi-GPU |
+| **RTX 20 Series** | **Turing** | RTX 2080 Ti, TITAN RTX, RTX 2080 / SUPER, RTX 2070 / SUPER, RTX 2060 / SUPER / Mobile, Quadro RTX, CMP 50HX / 40HX | Restart (Hibernate optional) |
 
 - **Platforms & Multi-GPU:** Founders Edition and custom cards, Intel (`Z390`–`Z890`) & AMD (`AM4`/`AM5`), several GPUs in one PC, and headless setups with the display on the iGPU.
-- **Laptops:** Switch the BIOS to **dGPU-Direct (MUX)** if available, or turn on **Idle Guard** in the Dashboard. It keeps the unlock active when the GPU is idle.
+- **Laptops:** Only if the unlock does not work, switch the BIOS to **Hybrid** graphics mode. In Hybrid mode, turn on **Idle Guard** in the Dashboard, so the card stays unlocked when it is idle.
 - **Not supported:** RTX 50 (Blackwell), GTX 16xx, and USB4 / Thunderbolt eGPUs. All PCI Device IDs are in the [details](docs/DETAILS.md#supported-hardware).
 
 <details>
@@ -78,28 +78,39 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 | Verified GPU | Platform | Measured Throughput | Gain | Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **RTX 4090 24GB (`10DE:2684`)** | MSI MAG X870 TOMAHAWK WIFI (`9800X3D`, `v2.5.0`, Pure UEFI, `ReBAR 32768 MiB`, PCIe Gen4 x16, Secure Boot ON) | **274.8 TFLOPS** |  | [@CrossssoveR in #44](https://github.com/BrightRaider/universal-gpu-unlock/discussions/44) |
+| **RTX 4090 24GB** | ASUS ROG MAXIMUS Z790 DARK HERO (details/version/S3 not reported) | **259 TFLOPS** |  | [@gtaosama in #98](https://github.com/BrightRaider/universal-gpu-unlock/discussions/98) |
 | **RTX 4090 24GB** | ASUS ROG STRIX B650E-F GAMING WIFI (details/version/S3 not reported) | **256 TFLOPS** |  | [@mikezips in #61](https://github.com/BrightRaider/universal-gpu-unlock/discussions/61) |
 | **RTX 4090 24GB** | MSI MPG X670E Carbon WIFI (`7800X3D`) | 165 -> **255.0 TFLOPS** | **+54.5%** | [@Lizardon1024 in #8](https://github.com/BrightRaider/universal-gpu-unlock/issues/8) |
 | **PNY RTX 4090 24GB** | Gigabyte Z690 UD AC (`i9-13900K`) | **255.0 TFLOPS** | **+59.4%** | [@jacyzheng in #444](https://github.com/windows-GPU-UNLOCK/Windows-GPU-UNLOCK/issues/444) |
 | **ASUS ROG RTX 4090 24GB** | ASRock Phantom Gaming X870E Nova WiFi (`9950X3D`, `v2.4.1`, Pure UEFI, `ReBAR 32768 MiB`, PCIe Gen4 x16, `600 W`, S3 untested) | 140.57 -> **237.64–253.06 TFLOPS** | **+80.02%** Peak (conditions & FP32 varied) | [@SugarFluff-WildHeart in #43](https://github.com/BrightRaider/universal-gpu-unlock/discussions/43) |
+| **RTX 4090 24GB (`10DE:2684`)** | ASUS ProArt Z790-CREATOR WIFI (`v3.0.3` USB, Pure UEFI, `ReBAR 32768 MiB`, Secure Boot OFF, `RUN0002.TXT`) | **252 TFLOPS** |  | [@kmoc in #100](https://github.com/BrightRaider/universal-gpu-unlock/discussions/100) |
+| **RTX 4090 24GB (`10DE:2684`)** | ASUS ROG MAXIMUS Z690 EXTREME (`v3.0.2` USB, Pure UEFI, `ReBAR 32768 MiB`, Secure Boot OFF) | **244 TFLOPS** |  | [@BassBoost1981 in #81](https://github.com/BrightRaider/universal-gpu-unlock/discussions/81) |
 | **RTX 4090 24GB** | MSI MPG X570 GAMING PLUS (details/version/S3 not reported) | **238 TFLOPS** |  | [@arirajs in #52](https://github.com/BrightRaider/universal-gpu-unlock/discussions/52) |
 | **ZOTAC RTX 4080 Trinity OC** | Gigabyte X870 AORUS ELITE WIFI7 (`9800X3D`) | **174.29 TFLOPS** |  | [@joobadooby in #9](https://github.com/BrightRaider/universal-gpu-unlock/issues/9) |
 | **RTX 4080 SUPER (`10DE:2702`)** | MSI X370 GAMING PLUS (`v3.0.1`, Pure UEFI, `ReBAR 16384 MiB`, Secure Boot ON, no USB, S3 armed) | 96 -> **137 TFLOPS** | **+42.7%** | [@Traumlewis in #59](https://github.com/BrightRaider/universal-gpu-unlock/discussions/59) |
+| **RTX 4070 Ti SUPER (`10DE:2705`)** | ASUS TUF GAMING X670E-PLUS WIFI (`v3.0.1`, Secure Boot ON, no USB, `RUN0039.TXT`, S3 armed) | **135 TFLOPS** |  | [@cmbsolutions in #86](https://github.com/BrightRaider/universal-gpu-unlock/discussions/86) |
 | **RTX 4070 12GB (`10DE:2786`) + RTX 2060 6GB (`10DE:1F08`)** | ASUS ROG Strix B550 (`5900X`, `v2.5.0`, mixed dual-GPU, `GPU_UNLOCK`, cold/warm boot OK) | **88.6** / **37.8 TFLOPS** (`90.7` BF16) | **+36.5%** / **+54–63%** | [@ECR-S in #47](https://github.com/BrightRaider/universal-gpu-unlock/issues/47) |
 | **RTX 4070 12GB** | Details/board/version/S3 not reported | 58 -> **89 TFLOPS** | **+53.4%** | [@FlyByPC in #71](https://github.com/BrightRaider/universal-gpu-unlock/discussions/71) |
+| **RTX 4060 Ti 8GB (`10DE:2788`)** | MSI B650 (`Pure UEFI`, `ReBAR 8192 MiB`, `PCIe Gen4 x8`) | **76.0 TFLOPS** |  | [@CangrejoDios in #35](https://github.com/BrightRaider/universal-gpu-unlock/issues/35) |
+| **RTX 4060 Ti (`10DE:2803`)** | Gigabyte Z790 EAGLE AX (`v3.0.2`, Pure UEFI, `ReBAR OFF`, Secure Boot OFF, no USB, `RUN0001.TXT`, S3 armed) | **65 TFLOPS** |  | [@Tinase-nau in #87](https://github.com/BrightRaider/universal-gpu-unlock/discussions/87) |
 | **RTX 4060 8GB** | Desktop (`v2.3.2`) | ComfyUI & Topaz | **+30%+** | [@khladky in #46](https://github.com/BrightRaider/universal-gpu-unlock/discussions/46) |
-| **RTX 4060 8GB (`10DE:2882`)** | ASRock B550M Pro4 (`v2.6.0`, Pure UEFI, `ReBAR 8192 MiB`, Secure Boot ON, `ESP`) | Unlocked (no TFLOPS reported) |  | [@NikosDi in #51](https://github.com/BrightRaider/universal-gpu-unlock/issues/51) |
+| **RTX 4060 8GB (`10DE:2882`)** | ASRock B550M Pro4 (`v3.0.1`/`v3.0.2`, Pure UEFI, `ReBAR 8192 MiB`, Secure Boot ON, no USB, S3 armed) | 30 -> **48 TFLOPS** | **+60.0%** | [@NikosDi in #51](https://github.com/BrightRaider/universal-gpu-unlock/issues/51), [#80](https://github.com/BrightRaider/universal-gpu-unlock/discussions/80) |
 | **RTX 4060 8GB (`10DE:2882`)** | MSI PRO B650M-P (`v3.0.1`, Pure UEFI, `ReBAR 8192 MiB`, Secure Boot OFF, no USB) | 29 -> **46 TFLOPS** | **+58.6%** | [@Salim-Shadman in #64](https://github.com/BrightRaider/universal-gpu-unlock/discussions/64) |
-| **RTX 4060 8GB (`10DE:2882`)** | Gigabyte Z790 GAMING X AX (`v3.0.1`, Pure UEFI, `ReBAR OFF`, Secure Boot OFF, no USB, S3 armed) | 28 -> **45 TFLOPS** | **+60.7%** | [@Numidiaware in #69](https://github.com/BrightRaider/universal-gpu-unlock/discussions/69) |
+| **RTX 4060 8GB (`10DE:2882`)** | Gigabyte Z790 GAMING X AX (`v3.0.1`/`v3.0.2`, Pure UEFI, `ReBAR ON`, Secure Boot OFF, no USB, S3 wake OK) | 28–29 -> **45 TFLOPS** | **+55–61%** | [@Numidiaware in #69](https://github.com/BrightRaider/universal-gpu-unlock/discussions/69) |
+| **RTX 4060 8GB (`10DE:2882`)** | ASRock B760M PG Lightning/D4 (`v3.0.2`, Secure Boot ON, no USB, BIOS `Fast Boot` OFF, S3 armed) | ~28 -> **~46 TFLOPS** | **~+64%** | [@Wormix48 in #78](https://github.com/BrightRaider/universal-gpu-unlock/issues/78) |
+| **RTX 4080 Laptop GPU (`10DE:27E0`)** | HP 8C76 (`v3.0.2`, Pure UEFI, `ReBAR 16384 MiB`, Secure Boot OFF, no USB, `RUN0001.TXT`, S3 armed / `S0ix` FADT) | **85 TFLOPS** |  | [@HUrONzgz in #92](https://github.com/BrightRaider/universal-gpu-unlock/discussions/92) |
+| **RTX 4070 Laptop 8GB (`10DE:2860`)** | ASUS G614JI (`v3.0.2`, Secure Boot OFF, no USB, S3 armed / `S0ix` FADT) | **65.8–66.1 TFLOPS** |  | [@anoshwakade10-lab in #83](https://github.com/BrightRaider/universal-gpu-unlock/issues/83) |
 | **RTX 4060 Laptop 8GB** | Monster Tulpar T5 (`115 W`) | **53.93 TFLOPS** |  | [@fadedninna in #36](https://github.com/BrightRaider/universal-gpu-unlock/issues/36) |
 | **RTX 4060 Laptop 8GB** | ASUS ROG Zephyrus G16 | 32.27 -> **53.79 TFLOPS** | **+66.7%** | [@KunalSoude in #39](https://github.com/BrightRaider/universal-gpu-unlock/issues/39) |
+| **RTX 4050 Laptop GPU (`10DE:28E1`)** | ASUS FA607NUQ (`v3.0.2`, Secure Boot OFF after BitLocker fix) | **41 TFLOPS** |  | [@SHroud727 in #94](https://github.com/BrightRaider/universal-gpu-unlock/issues/94), [#95](https://github.com/BrightRaider/universal-gpu-unlock/discussions/95) |
 | **EVGA RTX 3090 Ti 24GB** | ASUS PRIME Z490-P (`i7-10700`) | 65.55 -> **132.4 TFLOPS** | **+102%** | [@m4ttfx in #495](https://github.com/windows-GPU-UNLOCK/Windows-GPU-UNLOCK/issues/495#issuecomment-7077703728) |
 | **RTX 3090 24GB** | Gigabyte TRX40 AORUS MASTER (`3960X`) | **117.24 TFLOPS** |  | [@williarob in #13](https://github.com/BrightRaider/universal-gpu-unlock/issues/13) |
+| **RTX 3090 24GB** | ASUS TUF GAMING B850-PLUS WIFI (details/version/S3 not reported) | **108 TFLOPS** |  | [@ninjadrummer88 in #91](https://github.com/BrightRaider/universal-gpu-unlock/discussions/91) |
 | **MSI RTX 3090 GAMING X TRIO** | ASUS ROG STRIX B550-E GAMING (`5800X3D`) | **105.10 TFLOPS** |  | Community verified |
 | **Zotac RTX 3090 Trinity OC (`10DE:2204`)** | ASRock B650E Phantom Gaming WiFi (`v3.0.1` USB, Pure UEFI, `ReBAR OFF`, S3 armed) | **104.0 TFLOPS** (`96%`) |  | [@Richi4590 in #76](https://github.com/BrightRaider/universal-gpu-unlock/issues/76) |
 | **EVGA RTX 3080 Ti 12GB** | ASUS PRIME Z690-A | **127.61 TFLOPS** |  | [@crdobbs in #16](https://github.com/BrightRaider/universal-gpu-unlock/issues/16) |
 | **EVGA RTX 3080 Ti 12GB** | MSI X570-A PRO | 64.5 -> **119.0 TFLOPS** | **+84.5%** | [@Tank-99 in #12](https://github.com/BrightRaider/universal-gpu-unlock/issues/12) |
-| **RTX 3080 Ti 12GB** | ASUS TUF GAMING Z490-PLUS (details/version/S3 not reported) | 65 -> **99 TFLOPS** | **+52.3%** | [@SteveReno in #66](https://github.com/BrightRaider/universal-gpu-unlock/discussions/66) |
+| **RTX 3080 Ti 12GB** | ASUS TUF GAMING Z490-PLUS (details/version/S3 not reported) | 65 -> **99 TFLOPS** (`14 -> 11 min` clip) | **+52.3%** (`~21%` faster) | [@SteveReno in #66](https://github.com/BrightRaider/universal-gpu-unlock/discussions/66), [#79](https://github.com/BrightRaider/universal-gpu-unlock/discussions/79) |
 | **Gainward RTX 3080 Phoenix 10GB** | ASRock A520M-HVS | 54.76 -> **106.05 TFLOPS** | **+93.7%** | [@KaengiSchmaengi in #17](https://github.com/BrightRaider/universal-gpu-unlock/issues/17) |
 | **GT 710 + RTX 3080 (`10DE:2206`)** | ASRock Z390 Taichi Ultimate (`v3.0.1`, Pure UEFI, `ReBAR 16384 MiB`, Secure Boot OFF, no USB, S3 armed) | **87 TFLOPS** |  | [@southern98 in #68](https://github.com/BrightRaider/universal-gpu-unlock/discussions/68) |
 | **RTX 3080 Laptop 16GB (`10DE:249c`)** | Mobile UEFI (Hybrid, `155 W` TGP) | **73.72 TFLOPS** (`7.00x` CUDA) |  | [@offbyoneBB in #26](https://github.com/BrightRaider/universal-gpu-unlock/discussions/26) |
@@ -108,11 +119,14 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 | **RTX 3060 Ti 8GB** | VeraCrypt + GTX 1660 SUPER | **60.95 TFLOPS** |  | [@V85Sf in #23](https://github.com/BrightRaider/universal-gpu-unlock/issues/23) |
 | **Gigabyte RTX 3060 12GB** | Gigabyte B760M D2H | 24.2 -> **47.0 TFLOPS** | **+94.2%** | [@henry-richard7 in #24](https://github.com/BrightRaider/universal-gpu-unlock/issues/24) |
 | **Palit RTX 3060 12GB** | MSI MPG Z390 GAMING PLUS | **46.08 TFLOPS** | ComfyUI **~45%** | [@Fr4Ckt3r in #11](https://github.com/BrightRaider/universal-gpu-unlock/issues/11) |
+| **RTX 3060 (`10DE:2504`)** | ASUS ROG STRIX X570-E GAMING (`v3.0.2`, Pure UEFI, `ReBAR 16384 MiB`, Secure Boot OFF, no USB, `RUN0001.TXT`, S3 armed) | **40 TFLOPS** |  | [@rgbiernat in #88](https://github.com/BrightRaider/universal-gpu-unlock/discussions/88) |
 | **RTX 3060 12GB (`10DE:2504`)** | Gigabyte Z490 VISION G (`v3.0.1`, Pure UEFI, `ReBAR 16384 MiB`, Secure Boot OFF, no USB, S3 armed) | **39 TFLOPS** |  | [@txrxspeed in #72](https://github.com/BrightRaider/universal-gpu-unlock/discussions/72) |
 | **RTX 3060 12GB** | ASRock B450M-HDV R4.0 (details/version/S3 not reported) | **38 TFLOPS** |  | [@minhtuannhn in #74](https://github.com/BrightRaider/universal-gpu-unlock/discussions/74) |
 | **RTX 3050** | MSI A520M-A PRO (details/version/S3 not reported) | 11 -> **20 TFLOPS** | **+81.8%** | [@djengineerllc in #73](https://github.com/BrightRaider/universal-gpu-unlock/discussions/73) |
+| **RTX 3050 (`10DE:2507`)** | ASUS H110M-PLUS (`v3.0.2`, Pure UEFI, `ReBAR N/A`, Secure Boot OFF, no USB, S3 armed) | 18 -> **29 TFLOPS** | **+61.1%** | [@chokius-hub in #84](https://github.com/BrightRaider/universal-gpu-unlock/discussions/84) |
 | **RTX 3090 + RTX 3060** | ASUS TUF GAMING Z590-PLUS WIFI | **86.0 + 49.6 TFLOPS BF16** |  | [@speechsyndev in #19](https://github.com/BrightRaider/universal-gpu-unlock/issues/19) |
 | **RTX 2050 Laptop 4GB** | ASUS TUF A15 (`R5 7535HS`) | 15.44 -> **26.65 TFLOPS BF16** | **+72.6%** | [@Udder664 in #40](https://github.com/BrightRaider/universal-gpu-unlock/issues/40) |
+| **RTX 2050 Laptop 4GB (`10DE:25AD`)** | ASUS FA506NF (`v3.0.2`, stickless, `ReBAR 4096 MiB`, `S0ix` / Hibernate) | **25.46 TFLOPS BF16** (`19` built-in) | `12.4 -> 13.8` FP16 (`+11.1%`) | [@SayaAEP in #77](https://github.com/BrightRaider/universal-gpu-unlock/discussions/77) |
 | **RTX 2080 Ti 11GB** | GSP | **96.0 TFLOPS** | SDXL `42s -> 33s` | [@tesintest in #31](https://github.com/BrightRaider/universal-gpu-unlock/issues/31) |
 | **2x RTX 2080 Ti 22GB (modded)** | HP Z6 G4 (no iGPU, `250 W`, NVLink ON `25.781 GB/s`, `p2p: true`) | **73.67–80.45 TFLOPS** per card |  | [@Solismuchengxue in #49](https://github.com/BrightRaider/universal-gpu-unlock/issues/49) |
 | **RTX 2070 SUPER (`10DE:1E84`)** | BIOSTAR Group H310MHP 3.0 (`Win 11 26H2`, `621.47`, SB off, no USB, no log) | **47 TFLOPS** |  | [@daoudeddy in #62](https://github.com/BrightRaider/universal-gpu-unlock/discussions/62) |
@@ -135,7 +149,7 @@ How much faster AI runs after the unlock:
 | **RTX 30** | **almost twice as fast** | RTX 3070: 37 -> **72 TFLOPS** |
 | **RTX 20** | **about +50 to +65%** | RTX 2060: 26 -> **40 TFLOPS** |
 
-In real programs it is usually a bit less. Games run as fast as before. **[Values for 22 cards](docs/DETAILS.md#what-it-brings-on-your-card)**, including all results of my RTX 4090.
+In real programs it is usually a bit less. Games run as fast as before. **[Values for 24 cards](docs/DETAILS.md#what-it-brings-on-your-card)**, including all results of my RTX 4090.
 
 - **Save power:** For AI, click **Balanced** in the Dashboard. On my RTX 4090 it uses about 7% less energy and takes only 3% more time ([power & clock table](docs/DETAILS.md#performance-benchmarks-rtx-4090)). Before gaming, click **For Games / Normal**.
 
@@ -159,7 +173,7 @@ In real programs it is usually a bit less. Games run as fast as before. **[Value
 
 ## Documentation & Help
 
-- **Docs:** [Technical details](docs/DETAILS.md) · [Sleep & auto-boot](docs/OPERATIONS_AND_PERSISTENCE.md) · [Linux / Multi-Boot](docs/LINUX.md) · [Full manual](DOCUMENTATION.md) · [Changelog](CHANGELOG.md) · [Build it yourself](docs/DETAILS.md#build-tests--documentation)
+- **Docs:** [Technical details](docs/DETAILS.md) · [Sleep & auto-boot](docs/OPERATIONS_AND_PERSISTENCE.md) · [Full manual](DOCUMENTATION.md) · [Changelog](CHANGELOG.md) · [Build it yourself](docs/DETAILS.md#build-tests--documentation)
 - **Quick help:** [Black screen, stick, sleep mode](https://brightraider.github.io/universal-gpu-unlock/#help)
 - **Questions?** Click **Save log** and then **Report the problem** in the program. It fills in the report on GitHub for you, you only paste the log and send it. Or [open an issue](https://github.com/BrightRaider/universal-gpu-unlock/issues/new/choose) yourself. I will take a look.
 - **Good to know:** This is my private project. You use it at your own risk.

@@ -27,6 +27,20 @@ the label-selection study)
    +0.9 AUROC points (at 100 tweets: uncertainty +0.009, 95% interval +0.003 to +0.014). Labelling more tweets matters
    more than choosing them cleverly.
 
+## Use it: the response desk on day one
+
+```bash
+python -m crisisfilter.desk train --out filter.joblib                       # once: all 26 past disasters
+python -m crisisfilter.desk triage posts.csv --model filter.joblib --out ranked.csv --ask 25
+python -m crisisfilter.desk retrain --model filter.joblib --labels my_labels.csv --out filter2.joblib
+```
+
+The workflow the findings point to. Start from all past disasters (finding 3), rank the new disaster's posts by
+the chance that they are informative and give each its information type, and expect the ranking to be weaker than
+a random-split score suggests (findings 1 and 2). `triage` also writes the 25 posts the filter is least sure about,
+for a person to label first (finding 4); `retrain` adds those labels to the past data rather than training on them
+alone. The ranking is a reading order for people; nothing is hidden or deleted.
+
 ## Data
 **CrisisLexT26** (Olteanu, Vieweg and Castillo, 2015, CSCW; MIT): 27,933 crowd-labelled tweets from 26 crises of
 2012-2013 (floods, earthquakes, typhoons, wildfires, a meteor, haze, and ten human-induced events such as explosions,
@@ -142,6 +156,13 @@ make lint      # ruff lint and format check
 ```
 
 Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
+
+## Limits
+
+- The desk starts from a model trained on past disasters; on a new kind of event it is weakest exactly on day one,
+  which is why it asks a person to label the messages it is least sure of.
+- Results come from public crisis datasets; it has not run in a live response centre.
+- It sorts messages for people to read; it never answers or dispatches on its own.
 
 ## Authors
 

@@ -60,16 +60,19 @@ keeps model requests on your PC. Web searches, browser actions, connectors and s
 network access can still [send data to other services](https://oicws.github.io/Coscribe/docs/en/help/privacy-and-safety/).
 
 The desktop app adds what a browser tab can't: the built-in browser panel, the taskbar flashing
-when a conversation needs you, and keeping the computer awake while a task runs. To build it
+when a conversation needs you, and keeping the computer awake while a task runs.
+**Settings › General › Desktop app** shows the running version and lets you turn
+off optional update checks. Only explicitly identified stable builds check public
+release information; there is no automatic download or installation. To build it
 yourself, see [`office-agent-desktop/`](office-agent-desktop/).
 
 ## Use Coscribe from another agent
 
 The standalone server is released separately from the Windows beta. With [uv](https://docs.astral.sh/uv/),
-install [Coscribe MCP 0.2.0 from PyPI](https://pypi.org/project/coscribe-mcp/0.2.0/):
+install [Coscribe MCP 0.2.1 from PyPI](https://pypi.org/project/coscribe-mcp/0.2.1/):
 
 ```bash
-uv tool install coscribe-mcp==0.2.0
+uv tool install coscribe-mcp==0.2.1
 ```
 
 See the [client setup guide](office-agent/packages/coscribe-mcp/README.md#install-the-server)
@@ -80,7 +83,8 @@ agents read PDFs, check presentations and validate Dashboard sources. Over local
 also build PowerPoint decks, edit existing presentations in new copies and export a Dashboard as one offline HTML file. Coscribe
 adds a live Dashboard panel that shows the sources behind each figure. Claude Code and Codex can
 install the PPTX Pages, PPTX Editing and Dashboard plugins from this repository's marketplace; the server's
-README says how.
+README says how. Coscribe includes the [PDF forms plugin](plugins/pdf/README.md).
+Claude Code and Codex can install the same plugin from the marketplace.
 
 ## What makes it different
 
@@ -156,7 +160,7 @@ feature in detail.
 |---|---|
 | `office-agent/` | The Python backend, the React frontend and the tests |
 | `office-agent-desktop/` | The Electron desktop shell |
-| `plugins/` | The PPTX Pages, PPTX Editing and Dashboard plugins for Claude Code and Codex |
+| `plugins/` | Plugins for Claude Code and Codex, including [PDF forms](plugins/pdf/README.md) |
 | `docs/` | Engineering docs: the plan, decisions, the log of what shipped, the scores |
 | `site/` | The project website (GitHub Pages) |
 

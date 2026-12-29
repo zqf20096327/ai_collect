@@ -162,7 +162,7 @@ The docs follow the order you will need them: ideas first, then setup, then runn
 | [09 Local AI engines](docs/09-local-ai-engines.md) | Choosing an engine ([TensorFold](https://github.com/ashhart/TensorFold), [MLX](https://github.com/ml-explore/mlx), [llama.cpp](https://github.com/ggml-org/llama.cpp), [Ollama](https://github.com/ollama/ollama), [LM Studio](https://lmstudio.ai), [vLLM](https://github.com/vllm-project/vllm), [SGLang](https://github.com/sgl-project/sglang)), measuring it yourself, model licences |
 | [10 Costs](docs/10-costs.md) | What costs exist, how to start cheap, and quota pacing as a cost tool |
 | [11 Security for local AI](docs/11-security-local-ai.md) | Locking down model servers, ssh, KVMs, switches and the lab network |
-| [12 Recovery runbook](docs/12-recovery-runbook.md) | What to do when something stops: symptom, check, fix |
+| [12 Recovery runbook](docs/12-recovery-runbook.md) | What to do when something stops or is lost: symptom, check, fix, and restoring from a backup |
 | [13 A day in the life](docs/13-day-in-the-life.md) | A worked example day and night: heartbeat, alerts, replies, phone updates |
 | [14 Power](docs/14-power.md) | UPS sizing, what goes on it, smart plug, KVM, restart tests |
 | [15 Virtual Office](docs/15-virtual-office.md) | A live dashboard of every worker and machine, and how to build your own |
@@ -176,7 +176,7 @@ The docs follow the order you will need them: ideas first, then setup, then runn
 
 **Templates:** [lab.env](templates/lab.env) (every script setting), [STATE.md](templates/STATE.md), [NEXT-UP.md](templates/NEXT-UP.md), [STANDING-BRIEF.md](templates/STANDING-BRIEF.md), [first-prompt.md](templates/first-prompt.md), [owner-brief.md](templates/owner-brief.md), [spec-template.md](templates/spec-template.md), [design-preflight.md](templates/design-preflight.md), [builder-preflight.md](templates/builder-preflight.md), [review-prompt.md](templates/review-prompt.md), [claude-settings.json](templates/claude-settings.json), [checks-ledger.md](templates/checks-ledger.md), [grader-prompt.md](templates/grader-prompt.md), [goals.json](templates/goals.json), [goal-result.json](templates/goal-result.json), [ci-workflow.yml](templates/ci-workflow.yml)
 
-**Scripts (templates to adapt):** [heartbeat-check.sh](scripts/heartbeat-check.sh), [alert-watch.sh](scripts/alert-watch.sh), [idle-alarm.sh](scripts/idle-alarm.sh), [run-build.sh](scripts/run-build.sh), [run-review.sh](scripts/run-review.sh), [on-round-done.sh](scripts/on-round-done.sh), [receipt-remote.sh](scripts/receipt-remote.sh), [queue-lock.sh](scripts/queue-lock.sh), [place-lock.sh](scripts/place-lock.sh), [remote-build.sh](scripts/remote-build.sh), [goals-table.py](scripts/goals-table.py), [disk-guard.sh](scripts/disk-guard.sh), [space-keeper.sh](scripts/space-keeper.sh), [guard-pr.sh](scripts/guard-pr.sh), [push-branch.sh](scripts/push-branch.sh), [lab-ctl.sh](scripts/lab-ctl.sh), [launch.sh](scripts/launch.sh), and more in the [index](scripts/README.md)
+**Scripts (templates to adapt):** [heartbeat-check.sh](scripts/heartbeat-check.sh), [alert-watch.sh](scripts/alert-watch.sh), [idle-alarm.sh](scripts/idle-alarm.sh), [run-build.sh](scripts/run-build.sh), [run-review.sh](scripts/run-review.sh), [on-round-done.sh](scripts/on-round-done.sh), [receipt-remote.sh](scripts/receipt-remote.sh), [queue-lock.sh](scripts/queue-lock.sh), [place-lock.sh](scripts/place-lock.sh), [remote-build.sh](scripts/remote-build.sh), [goals-table.py](scripts/goals-table.py), [backup.sh](scripts/backup.sh), [disk-guard.sh](scripts/disk-guard.sh), [space-keeper.sh](scripts/space-keeper.sh), [guard-pr.sh](scripts/guard-pr.sh), [push-branch.sh](scripts/push-branch.sh), [lab-ctl.sh](scripts/lab-ctl.sh), [launch.sh](scripts/launch.sh), and more in the [index](scripts/README.md)
 
 ```
 24-7-ai-orchestrator/
@@ -186,7 +186,7 @@ The docs follow the order you will need them: ideas first, then setup, then runn
 ├── docs/                01 to 22, read in order
 ├── images/              diagrams and photos
 ├── templates/           standing brief, first prompt, owner brief, spec, pre-flight, review and grader prompts, settings, lab.env, checks ledger, CI workflow
-└── scripts/             templates: heartbeat, alarms, build, review, receipts, locks, publishing, goals table, disk, PR guard; with tests
+└── scripts/             templates: heartbeat, alarms, build, review, receipts, locks, publishing, goals table, disk, backup, PR guard; with tests
 ```
 
 Each folder has its own index: [docs](docs/README.md) · [images](images/README.md) · [templates](templates/README.md) · [scripts](scripts/README.md).

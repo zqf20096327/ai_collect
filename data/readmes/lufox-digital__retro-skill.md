@@ -172,7 +172,7 @@ The pipeline is built in layers (the project calls them *Schicht* A/B/C/D — la
 
 1. **Mechanical pre-pass (layer A)** — `skills/retro/scripts/detect-mechanical.py` parses the transcript for exactly **22** deterministic signals (A1–A22): tool errors, retry clusters, output verbosity, tool-call inefficiency, sequential-vs-parallel, user-correction phrases, prompt/prompt-sequence/tool-sequence repetition, skill-reminder-vs-invoke, wrong-tool choice, re-read-same-file, skipped verification, work on `main`/`master`, bot attribution in commits, outdated-tool warnings, upstream failure, permission re-approval, repeated command shapes, wait-loop polling, and notes written into a personal store the team cannot read (auto-memory, `~/.claude` rules and docs, `~/.codex/AGENTS.md`, the projects root), and, for the self-check, the retro run's own phase coverage. Claude Code's API request logs (`api-request`, `api-request-blob`), which replay earlier messages, are not read as conversation. Deterministic; it does **not** classify.
    Then `skills/retro/scripts/collect-review-findings.py` reads native PR/MR review threads and linked issue feedback, including issues a GitHub PR names as `GH-N` in its title or description (GitHub's own reference syntax). Other tracker integrations supply normalized local evidence with `--feedback-file`. Short branch/title/tool references remain contextual hints until explicitly resolved; they never select a tracker. See [the feedback contract](skills/retro/references/feedback-contract.md) for delegation, coverage states and migration from the removed Jira CLI flags.
-2. **LLM enrichment (layer B)** — adds **25** inferential signals, B16–B21 of them reusable-learning signals (wrong skill choice, skill capability gap, hallucination, convention violation, missing skill, repeated mistake, assumption-without-asking, doc drift, dug-out knowledge, missed situational check, skill over-specification, brief gap, decision stated in chat, …) and filters layer-A false positives. Includes a trigger-coverage sweep over the description of every skill in the catalogue, installed or not; a skill that should have triggered but is not installed gets an install recommendation, and an installed one that the session's skill listing omitted or showed without its description a report line instead of a description change.
+2. **LLM enrichment (layer B)** — adds **25** inferential signals, B16–B21 of them reusable-learning signals (wrong skill choice, skill capability gap, hallucination, convention violation, missing skill, repeated mistake, assumption-without-asking, doc drift, dug-out knowledge, missed situational check, skill over-specification, brief gap, decision stated in chat, …) and filters layer-A false positives. Includes a trigger-coverage pass over the whole catalogue, installed or not: it reads the descriptions of the installed skills you can patch or whose owner is unknown, and searches the rest by the topics of the session, or reads them all; a skill that should have triggered but is not installed gets an install recommendation, and an installed one that the session's skill listing omitted or showed without its description a report line instead of a description change.
 3. **Cross-session enrichment (layer C, optional)** — consults existing memories, scoped session indexes such as Orca and original records before recommending another fix for the same problem. The [prior-attempt workflow](skills/retro/references/prior-attempts.md) includes a local Claude JSONL fallback. **7** signals: same-friction-again, cross-project pattern, memory drift, ineffective skill update, follow-up-fix session, written rule violated repeatedly, rule never applicable.
 4. **Skill discovery (runtime)** — `skills/retro/scripts/find-org-skills.py` lists every skill in every configured marketplace, installed or not, to match the friction topic against its description and resolve the source-repo URL; `skills/retro/scripts/find-installed-skills.sh` adds on-disk paths and git remotes of installed skills.
 5. **Classification** — map each finding to one of the seven destinations, authority first (`skills/retro/references/classification-heuristic.md`), using the catalogue from step 4.
@@ -203,6 +203,22 @@ The full signal catalog lives in [`skills/retro/references/friction-catalog.md`]
 
 For the last two, use `/retro outcome` (post-hoc) or `/retro audit` (cross-session). Ingesting error trackers, monitoring and chat is a **future direction**, not a shipped feature.
 
+## Advice at a write into a private file
+
+The plugin registers one `PreToolUse` hook (`hooks/hooks.json`). When the agent writes into a file that loads for you only (`~/.claude/CLAUDE.md`, `~/.claude/rules/`, `~/.claude/docs/`, an auto-memory note, `~/.codex/AGENTS.md`, or the `AGENTS.md` of a directory that holds your repositories), it asks the agent which skill or which `AGENTS.md` owns the text. The question appears once for each file in a session. The agent reads it with the result of its first write into that file, and can then move the text. The hook never refuses the write, and it does not see a write through `Bash`. Why it exists: [ADR-024](docs/adr/ADR-024-advice-at-a-personal-store-write.md).
+
+To switch the question off, set `RETRO_STORE_ADVICE_OFF` to `1` in the `env` block of `~/.claude/settings.json`:
+
+```json
+{
+  "env": {
+    "RETRO_STORE_ADVICE_OFF": "1"
+  }
+}
+```
+
+Claude Code has no setting that switches off a single hook. `disableAllHooks` switches off every hook.
+
 ## Optional auto-trigger
 
 There is an opt-in `SessionEnd` hook (`hooks/session-end.json`) that **only prints a reminder** for sessions over 1000 words — it never auto-runs `/retro`:
@@ -211,7 +227,7 @@ There is an opt-in `SessionEnd` hook (`hooks/session-end.json`) that **only prin
 Session was non-trivial (4200 words). Run /retro to extract learnings.
 ```
 
-It is **off by default**. Claude Code does **not** load hooks from a `~/.claude/hooks/` directory — hooks are read only from `settings.json`. To enable the reminder, copy the `hooks` object out of `hooks/session-end.json` and **merge** it into `~/.claude/settings.json` (all projects) or `.claude/settings.json` (one project):
+It is **off by default**. Claude Code does **not** load hooks from a `~/.claude/hooks/` directory — hooks are read from `settings.json` and from the `hooks/hooks.json` of an installed plugin. To enable the reminder, copy the `hooks` object out of `hooks/session-end.json` and **merge** it into `~/.claude/settings.json` (all projects) or `.claude/settings.json` (one project):
 
 ```json
 {
@@ -263,7 +279,8 @@ retro-skill/
 │       ├── feedback-contract.py      # validates supplied tracker feedback (--feedback-file)
 │       ├── mask-secrets.py           # credential masking for the text five scripts quote
 │       ├── transcript-results.py     # Code Mode output and mid-turn messages for the transcript readers
-│       ├── projects-root.py          # projects-root test shared by A21 and Promote
+│       ├── projects-root.py          # projects-root test shared by personal-stores.py and Promote
+│       ├── personal-stores.py        # personal-store test shared by A21 and the PreToolUse hook
 │       ├── utf8_stdio.py             # UTF-8 output on any locale (a redirect on Windows is cp1252)
 │       ├── opencode-transcript.py    # renders an opencode session as layer-A JSONL
 │       ├── codex-transcript.py       # renders a Codex rollout as layer-A JSONL
@@ -278,6 +295,8 @@ retro-skill/
 │       ├── check-eval-samples.py     # refuses a new or tightened eval without samples
 │       └── validate-evals.py         # validates retro's own evals (RT-40..42)
 ├── commands/retro.md             # /retro slash command (Claude Code plugin only)
+├── hooks/hooks.json              # PreToolUse advice at a write into a personal store
+├── hooks/personal-store-advice.py # the script of that hook
 ├── hooks/session-end.json        # optional SessionEnd reminder (off by default; plugin-level, outside skills/retro/)
 ├── scripts/check-local.py        # development: the CI checks that run locally
 ├── tests/                        # test_*.py, run with python -m unittest discover -s tests

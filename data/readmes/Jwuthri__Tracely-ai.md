@@ -8,7 +8,7 @@
 
 Open-source tracing, evaluation and CI for AI agents. Self-host with Docker Compose.
 
-[Quickstart](#quickstart) · [Video walkthroughs](#video-walkthroughs) · [Python SDK](sdk/README.md) · [Docs](https://doc.tracely-ai.com) · [Website](https://tracely-ai.com)
+[Quickstart](#quickstart) · [Video walkthroughs](#video-walkthroughs) · [Python SDK](sdk/README.md) · [Sandbox desktop](guides/COMPUTER_USE.md) · [Docs](https://doc.tracely-ai.com) · [Website](https://tracely-ai.com)
 
 [![CI](https://github.com/Jwuthri/Tracely-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Jwuthri/Tracely-ai/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/tracely-ai)](https://pypi.org/project/tracely-ai/)
@@ -190,7 +190,7 @@ jobs:
           key: ${{ secrets.TRACELY_KEY }}
 ```
 
-The [action](.github/actions/tracely-gate/action.yml) skips runs without secrets, including typical fork PRs.
+The [action](.github/actions/tracely-gate/action.yml) skips fork and Dependabot PRs, where GitHub withholds secrets. Anywhere else a missing secret fails the job.
 For a Python agent, see [the repository’s replay workflow](.github/workflows/tracely-gate.yml).
 
 </details>
@@ -212,10 +212,12 @@ claude mcp add --transport http tracely http://localhost:8000/mcp \
 ```
 
 Ask *“Which planner runs skipped a requested tool? Show me the traces and suggest a regression test.”*
-The optional [Tracely skill](skills/tracely/SKILL.md) covers instrumentation, evaluators and CI setup.
+The [12 workspace workflows](docs/pages/skill.mdx) ship as MCP prompts. Try `tracely-triage` for a failure or `tracely-release` for a ship decision. The in-app assistant and MCP share a [searchable action catalog](docs/pages/mcp.mdx). Keep client approval enabled for writes, which can delete data or incur charges.
+
+Install selected skills from this checkout for automatic discovery. The original [Tracely skill](skills/tracely/SKILL.md) covers instrumentation and CI setup.
 
 ```bash
-npx skills add https://github.com/Jwuthri/Tracely-ai --skill tracely
+npx skills add ./skills --skill tracely tracely-triage tracely-regression tracely-release
 ```
 
 ## Self-hosting and development

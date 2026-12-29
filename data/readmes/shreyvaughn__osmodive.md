@@ -221,11 +221,11 @@ When it is off, the events still waiting are deleted and nothing more is sent.
 | `osmodive_daily_active` | none | At most once a day |
 | `osmodive_setup_step` | `step` (claude_code, speech, mic or permissions), `status` (started, done or failed), `error_kind` (a short code such as signed_out or denied), `seconds` | A setup step starts, ends or fails |
 | `osmodive_speech_engine` | `engine`, `install_seconds`, `load_ms` | The speech model is installed or loaded |
-| `osmodive_task` | `outcome` (finished, failed or cancelled), `steps` (how many actions), `total_ms`, `first_response_ms` (time to the first action), `error_kind` (the error's type name, such as Miss), `lane` (instant, live, plan or strong) | A request ends |
+| `osmodive_task` | `outcome` (finished, failed or cancelled), `steps` (how many actions), `total_ms`, `first_response_ms` (time to the first action), `error_kind` (the error's type name, such as Miss), `error_code` (for a failed request: one fixed word for why, such as claude_signed_out, codex_limit or no_front_app), `lane` (instant, live, plan or strong) | A request ends |
 | `osmodive_error` | `error_type` (the exception's type name), `frames` (up to six function names from the top of the stack, with no file paths), `source` (crash, ui, task, exception or unclean_exit), `fatal` | Something fails that should not |
 | `osmodive_settings_changed` | `setting` (its name), `value` (only for a switch or a choice, such as on, off, never or rightctrl; for a shortcut you record only its kind, such as combination, never the keys) | You change a setting |
 
-Error messages are never sent, only type names, because a message can quote a window or a file.
+Error messages are never sent, only type names and codes, because a message can quote a window or a file. Each `error_code` is a constant written where the error is thrown, never built from the message, from what you said or from what a server answered. Only the words in the fixed list (`errorCodes` in `Analytics.swift`, `ErrorCodes` in `Analytics.cs`) can leave your computer; any other value is dropped. A test checks that every code in the source is on that list and that both lists match.
 
 **How it is sent:** events wait in memory and in a small file, and go out in batches every 60 seconds and when you quit. A send that fails, or takes more than 5 seconds, is dropped quietly and tried again later. At most 500 events wait; older ones go first. Sending never holds up the talk key, the screen reading or the window.
 
@@ -279,9 +279,9 @@ Code, log and settings names still say "Dive", the first name of this project.
 ## Windows (early, experimental)
 OsmoDive is a Mac app first. The Mac version is the one we tune and test. A Windows version is being built in [`windows/`](windows/) as an addition. It has not been tested on a real Windows PC yet.
 
-- **What it has:** hold Right Ctrl to talk, or type a request. It reads control names through Windows UI Automation and clicks, types and scrolls for you with your Claude plan. Speech runs on your PC with a local Whisper model.
-- **What it lacks for now:** hands-free, "Look at pictures", windows by place, eye tracking, a ChatGPT plan, local models, API keys and connected voice models.
-- **What you need:** Windows 10 (2004) or later, or Windows 11, on x64 or ARM64. The .NET 10 Desktop Runtime. [Claude Code](https://code.claude.com) for Windows, signed in.
+- **What it has:** hold Right Ctrl to talk, or type a request. It reads control names through Windows UI Automation and clicks, types and scrolls for you with your Claude plan, a local model or your own API key. Speech runs on your PC with Parakeet or Whisper.
+- **What it lacks for now:** hands-free, "Look at pictures", windows by place, eye tracking, a ChatGPT plan and connected voice models.
+- **What you need:** Windows 10 (2004) or later, or Windows 11, on x64 or ARM64. The .NET 10 Desktop Runtime. [Claude Code](https://code.claude.com) for Windows, signed in, or a local model or API key instead.
 - **Updates:** download the zip for your PC from the [releases page](https://github.com/shreyvaughn/osmodive/releases). From then on, Update in the tray menu or settings installs each new version.
 - **How to build and test:** see [windows/README.md](windows/README.md). The plan is in [docs/WINDOWS-PLAN.md](docs/WINDOWS-PLAN.md).
 

@@ -45,7 +45,7 @@ Crypto, perpetual futures, US stocks, prediction markets, on-chain tokens, memec
 
 Three ways in, and none of them asks for an account:
 
-- **In your browser, right now.** [terminal.pairlens.finance](https://terminal.pairlens.finance) runs the full terminal with nothing to install. On a phone, the same URL becomes a chart-centric mobile trading terminal. Eight venues (Coinbase, Gate, KuCoin, MEXC, Bitfinex, Kalshi, KuCoin Futures, Kraken Futures) don't serve browsers and need the desktop app; the other fourteen plus DEXs work everywhere.
+- **In your browser, right now.** [terminal.pairlens.finance](https://terminal.pairlens.finance) runs the full terminal with nothing to install. On a phone, the same URL becomes a chart-centric mobile trading terminal. Eight venues (Coinbase, Gate, KuCoin, MEXC, Bitfinex, Kalshi, KuCoin Futures, Kraken Futures) don't serve browsers and need the desktop app; the other fifteen plus DEXs work everywhere.
 - **On your desktop.** The Tauri app for macOS, Windows, and Linux is the primary distribution: OS-keychain credential storage, background bots, and automatic updates. Builds are published on the [Releases page](https://github.com/Pairlens/trading-terminal/releases) as they ship.
 - **From source, in about two minutes.** The only requirement is [Bun](https://bun.sh) ≥ 1.5 (plus the Rust toolchain for the desktop shell):
 
@@ -69,18 +69,18 @@ Prefer fully offline? `PAIRLENS_STANDALONE=1 bun run dev` turns off every cloud 
 | [Fast Financial Charts](https://github.com/Pairlens/fast-financial-charts) | WebGL2 charting engine built from scratch for financial data. Free, MIT, standalone repo |
 | [Plugin SDK](packages/plugin-sdk/README.md)                                | Build connectors, themes, and AI providers; scaffold with `bun run create:plugin`        |
 | [Plugin Registry](apps/registry/README.md)                                 | Self-hostable plugin distribution. Run a private registry for your company               |
-| [CLI](apps/cli/README.md)                                                  | Headless market access from your shell: candles, tickers, signals, paper orders          |
+| [CLI](apps/cli/README.md)                                                  | Markets and accounts from your shell, for scripts and AI agents: prices, signals, orders |
 | [Desktop app](apps/desktop/)                                               | Tauri 2 shell with OS-keychain credential storage and strict network sandboxing          |
 | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)                  | Dev setup, pre-PR checklist, and how to report vulnerabilities                           |
 
 ## Connectors
 
-Bundled on a fresh install. All 19 crypto exchanges, spot and futures, support both market data and trading:
+Bundled on a fresh install. All 20 crypto exchanges, spot and futures, support both market data and trading:
 
 | Type               | Connectors                                                                                                                        |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | Crypto exchanges   | OKX, Binance, ByBit, Coinbase, Kraken, KuCoin, Gate, Bitget, MEXC, HTX, Crypto.com, Bitfinex, Upbit, Bitvavo                      |
-| Perpetual futures  | Binance Futures, ByBit Futures, OKX Futures, KuCoin Futures (desktop app only), Kraken Futures (desktop app only)                 |
+| Perpetual futures  | Hyperliquid, Binance Futures, ByBit Futures, OKX Futures, KuCoin Futures (desktop app only), Kraken Futures (desktop app only)    |
 | US equities broker | Alpaca                                                                                                                            |
 | Prediction markets | Kalshi (desktop app only), Polymarket                                                                                             |
 | NFT marketplaces   | OpenSea (reads on 6 chains, orders signed on Ethereum and Base; bring your own free key)                                          |
@@ -111,7 +111,8 @@ ALSO
 - **Market connector plugins** (`packages/plugins/`): each connector implements the `MarketAdapter` interface and owns its exchange WebSocket/REST connections, candle buffers, and order routing.
 - **Strategy engine** (`packages/strategy-engine/`): pure TypeScript signal math (EMA, ATR, breakout, pullback, mean reversion, regime detection), computed on demand by the terminal and CLI. No I/O.
 - **AI assistant**: the agentic loop runs entirely client-side in the terminal, mounted above the routed content so one conversation spans every page (117 tools: market and chart control, portfolio reads, Python scripts and backtests, bots, workflows and alerts, research reports, confirm-gated trading). Mounted surfaces publish their own context and actions, so its abilities grow with what is on screen. Inference goes through provider plugins the user connects (a ChatGPT plan on desktop, an OpenRouter sign-in, an API key, or a local OpenAI-compatible server), straight from the device to that provider.
-- **Charts**: [Fast Financial Charts](https://github.com/Pairlens/fast-financial-charts), a standalone MIT-licensed WebGL2 charting engine (own repo), consumed by the terminal as the `@pairlens/fast-financial-charts` dependency. React bindings ship under `@pairlens/fast-financial-charts/react`.
+- **MCP server** (desktop, 0.14.0 or newer): Claude Code, Codex and other agents on your computer can use the terminal you have open: read markets, draw on the chart, read your accounts and place orders. It listens on 127.0.0.1 only and is off until you connect an agent under Settings, Agents. Every order asks you first, unless you let that agent go ahead for this session, for today or always. See the [docs](https://pairlens.finance/docs/use-pairlens-from-your-agent).
+- **Charts**: [Fast Financial Charts](https://github.com/Pairlens/fast-financial-charts), a standalone MIT-licensed WebGL2 charting engine (own repo), consumed by the terminal as `@pairlens/fast-financial-charts` (the chart, without a framework) and `@pairlens/fast-financial-charts-react` (its React components). Svelte, Solid, Vue and Angular have a package each in the same repo.
 - **CLI** (`apps/cli/`): headless access to the same connectors and strategy engine.
 - **Plugin registry** (`apps/registry/`): distribution point for third-party plugins built with `packages/plugin-sdk/`.
 
@@ -196,5 +197,6 @@ Pairlens is source-available under the [Functional Source License](LICENSE.md) (
 - **Free for you.** Use it, read it, modify it, and self-host it for yourself, your team, or your company, at no cost. The only thing you can't do is sell a competing commercial product or service built from it.
 - **It becomes open source on a timer.** Each release converts to [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) two years after it ships. Whatever happens to us, the terminal you use stays free and forkable.
 - **Charts are MIT.** The [Fast Financial Charts](https://github.com/Pairlens/fast-financial-charts) engine lives in its own repo under plain MIT, commercial use included.
+- **The exchange library is MIT too.** [`packages/exchange-connectors`](packages/exchange-connectors) talks to the exchanges and knows nothing about Pairlens. It moves into its own repo once more exchanges run on it.
 
 Why not plain MIT for everything? Because the point of Pairlens is to stay a free, transparent alternative to the big trading platforms, and the FSL stops one of them from taking the code and selling it back as a closed product. The reasoning is spelled out in [CONTRIBUTING.md](CONTRIBUTING.md) and on [pairlens.finance](https://pairlens.finance/licensing).

@@ -26,7 +26,7 @@ pip install chatflow-agent
 `chatflow-agent` is an async-first Python framework for orchestrating multi-agent conversational workflows across real-world messaging channels. Inspired by lightweight agent handoff patterns, it combines provider-agnostic LLM engines with built-in concurrency locks, transactional turn rollbacks, SQLite persistence, and turnkey channel adapters for **WhatsApp (Meta Cloud API)**, **Telegram**, and **CLI**, plus a custom webhook example application.
 
 > [!NOTE]
-> **What's New in `0.5.2` (Beta, 2026-12-25):** Fixes for the `0.5` Beta. Engines now check why a response ended: no tool runs from a truncated response, and refused, filtered, or malformed responses raise `ProviderError` instead of being stored as a successful turn. Calls after a handoff in the same response are skipped, `OpenAIEngine` fails before sending when an official endpoint has no API key, and `TelegramChannel` no longer sends the fallback after a reply whose delivery is uncertain. `WhatsAppChannel` keeps the earlier messages of a delivery when a later deduplication write fails, masks phone numbers in background error logs, and raises `ConfigurationError` when `app_secret` is missing. No public API was removed or renamed. See the [0.5.2 changelog](CHANGELOG.md#052---2026-12-25). Upgrading from `0.4.x` still requires the [0.5 migration guide](docs/MIGRATION_0.5.md).
+> **What's New in `0.5.3` (Beta, 2026-12-29):** Fixes for the `0.5` Beta. `Runner.run()` now completes the follow-up turns queued with `spawn_turn()` instead of cancelling them, so it can take longer to return. The model can call tools with positional-only parameters, any failure while encoding a tool result becomes a tool error instead of failing the turn, and a failed SQLite commit restores the session once. `WhatsAppChannel` rejects webhooks when `app_secret` becomes empty after construction, and its logs no longer contain raw message IDs. No public API was removed or renamed. See the [0.5.3 changelog](CHANGELOG.md#053---2026-12-29). Upgrading from `0.4.x` still requires the [0.5 migration guide](docs/MIGRATION_0.5.md).
 
 ![chatflow-agent Architecture: Input Channels (WhatsApp, Telegram, Webhook, CLI) connected to Runner and Session Memory, orchestrating a Triage Agent and a Specialist Agent with autonomous peer handoff and @agent.tool actions](https://raw.githubusercontent.com/GustavoBaranda/chatflow-agent/main/docs/images/architecture-en.png)
 
@@ -65,7 +65,7 @@ pip install chatflow-agent
 
 ## Scope and limits
 
-`chatflow-agent` 0.5.2 runs one complete turn inside one process. The list below is that contract. It is not a schedule of later features. Mechanisms are in [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits). What you see when a limit is hit is in [Troubleshooting](docs/TROUBLESHOOTING.md).
+`chatflow-agent` 0.5.3 runs one complete turn inside one process. The list below is that contract. It is not a schedule of later features. Mechanisms are in [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits). What you see when a limit is hit is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 
 * **Complete turns.** `Runner.run_async()` finishes a turn and returns one `AgentResponse`, or restores the checkpoint and raises. `BaseEngine.generate_turn_async()` returns one `EngineTurnResult` (`text`, `tool_calls`, `raw_response`, and optional `usage`) after the provider response is complete. There is no token-streaming method.
 * **Concurrency.** Turns of one session take an `asyncio.Lock` for one store instance and one running event loop. Other sessions can proceed. `SessionStore` raises `CrossLoopTurnError` when that session is already in use on another loop. `SQLiteSessionStore` does not raise that error, and turns from different loops can interleave. Separate processes and store instances are not coordinated.
@@ -99,7 +99,19 @@ pip install "chatflow-agent[all]"
 ```
 
 > [!NOTE]
-> The `webhook` extra is deprecated in `0.5.0` and scheduled for removal in `0.6.0` (it continues to install `fastapi` and `uvicorn` throughout `0.5.x` for backward compatibility). Use `pip install "chatflow-agent[whatsapp]"` for `WhatsAppChannel`, install `fastapi` and `uvicorn` directly for your own FastAPI service, or install `starlette` and `uvicorn` directly to run [`examples/webhook_api_service.py`](examples/webhook_api_service.py).
+> The `webhook` extra, deprecated in `0.5.0`, is removed in `0.6.0`. Only the installation shortcut goes away: `WhatsAppChannel` and your own webhooks keep working. For your own FastAPI service, use `pip install chatflow-agent fastapi uvicorn`; to run [`examples/webhook_api_service.py`](examples/webhook_api_service.py), use `pip install chatflow-agent starlette uvicorn`. See the [0.6 migration guide](docs/MIGRATION_0.6.md).
+
+### Version status
+
+`chatflow-agent` is in **Beta**, and there is no stable release line today. `pip install chatflow-agent` installs the latest `0.5.x` release, the only one that receives fixes.
+
+| Version | Published as | Status today |
+| :--- | :--- | :--- |
+| `0.5.x` | Beta | Current line. Only its latest release is supported. |
+| `0.4.0`, `0.4.1` | Production/Stable | Unsupported. The project moved to the Beta label in `0.5.0` ([#262](https://github.com/GustavoBaranda/chatflow-agent/issues/262)). |
+| `0.3.x` and earlier | Alpha | Unsupported. |
+
+A Beta release can change behavior. In a deployed application, pin the exact version you tested and read the [changelog](CHANGELOG.md) before upgrading. The support policy is in [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -390,6 +402,26 @@ print(f"[{response.active_agent_name}]: {response.content}")
           <sub><b>@volkan-creator</b></sub>
         </a>
       </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/loaff123">
+          <img src="https://avatars.githubusercontent.com/u/133622825?v=4&s=100" width="64" height="64" alt="@loaff123" /><br />
+          <sub><b>@loaff123</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/DX39062">
+          <img src="https://avatars.githubusercontent.com/u/87467200?v=4&s=100" width="64" height="64" alt="@DX39062" /><br />
+          <sub><b>@DX39062</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/alarape64">
+          <img src="https://avatars.githubusercontent.com/u/323359519?v=4&s=100" width="64" height="64" alt="@alarape64" /><br />
+          <sub><b>@alarape64</b></sub>
+        </a>
+      </td>
     </tr>
   </tbody>
 </table>
@@ -469,8 +501,9 @@ load_dotenv()
 | **vLLM / Local Server** | `OpenAIEngine` | *None on `localhost`* | `base_url="http://localhost:8000/v1"`, `model="..."` |
 
 > [!NOTE]
-> **Tools with reasoning models.** According to each provider's documentation, the models in the table above are the ones recommended for tool calls, including handoffs. Two current limitations affect models that reason by default:
-> * `OpenAIEngine` uses Chat Completions and cannot send `reasoning_effort` yet. GPT-5.6 and GPT-6 models reason by default, and Chat Completions rejects their tools unless `reasoning_effort="none"` ([#302](https://github.com/GustavoBaranda/chatflow-agent/issues/302)). According to OpenAI's documentation, `gpt-5.4-mini` does not reason by default.
+> **Tools with reasoning models.**
+> * [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) and [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) require `reasoning_effort="none"` for function calling in Chat Completions. For tools and handoffs, pass the model and engine to `Agent`, for example `model="gpt-6-luna"` and `engine=OpenAIEngine(reasoning_effort="none")`. [#302](https://github.com/GustavoBaranda/chatflow-agent/issues/302#issuecomment-8079077981) cites user reports that this also works with GPT-5.6.
+> * [GPT-6 Astra, GPT-6.1 Sol and GPT-6.1 Terra](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra) require the Responses API for tool calling. [GPT-6.2 Astra and GPT-6.2 Sol](https://developers.openai.com/api/docs/guides/reasoning) reject `"none"`.
 > * `AnthropicEngine` does not keep Claude's thinking blocks between tool calls ([#303](https://github.com/GustavoBaranda/chatflow-agent/issues/303)). With models that think by default, such as Claude Sonnet 5.5 and 5.6, the reasoning is lost between calls, and the API can answer HTTP 400. According to Anthropic's documentation, `claude-sonnet-4-6` runs without thinking unless a request enables it.
 >
 > Recommended today for tools, according to each provider's documentation: `gemini-3.5-flash-lite`, `gpt-5.4-mini`, `claude-sonnet-4-6`, and `grok-4.7`.
@@ -485,6 +518,12 @@ load_dotenv()
   * **DeepSeek (`OpenAIEngine`):** `deepseek-*`
   * **Ollama Local (`OpenAIEngine`):** `gemma*`, `llama*`, `mistral*`, `qwen*`, `phi*`
   * **Groq & vLLM / Local Servers (`OpenAIEngine`):** Selected explicitly via `provider="groq"` or `base_url="http://localhost:8000/v1"`.
+
+### Reasoning effort for Chat Completions
+
+`reasoning_effort` is a keyword-only argument to `OpenAIEngine`. Omit it or pass Python `None` to leave the field out of requests. Pass a string such as `"none"` to send it on every request from that engine, even without tools.
+
+The constructor validates the value by `provider`, even if you override `base_url`. With `provider="openai"` (the default), it accepts the [Chat Completions values](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) `"none"`, `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"` and `"max"`. For other providers, the engine forwards any non-empty string without leading or trailing whitespace. Invalid values raise `ConfigurationError` at construction. Check which values your endpoint and model support.
 
 ### Engine request timeouts
 
@@ -691,6 +730,7 @@ Validation also applies when application code calls a decorated `Tool` directly,
 | Parameter / Exception | Default / Base | Description |
 | :--- | :--- | :--- |
 | `max_tool_iterations` (`Runner`) | `10` | Integer >= 1. Exhaustion raises `MaxIterationsError` and rolls back the turn. See the [0.5 migration guide](docs/MIGRATION_0.5.md). |
+| `max_tool_output_bytes` (`Runner`) | `None` | Keyword-only limit per tool result. An integer of at least 19 caps the encoded JSON bytes. Over the limit, history and the model receive `{"truncated": true}`. `None` leaves results unlimited. |
 | `max_handoffs_per_turn` (`Runner`) | `5` | Integer >= 0. A value of 0 disables handoffs. Maximum agent-to-agent transfers allowed within a single turn; when exceeded, records an error `ToolResult` (`is_error=True`) and skips remaining tool calls in that batch. |
 | `turn_timeout` (`run_async`, `run`) | `None` | Optional per-turn execution limit in seconds, keyword-only on both. `run()` forwards it to `run_async()`. It starts after acquiring the session lock. |
 | `ChatFlowError` | `Exception` | Base class for all custom exceptions in `chatflow_agent`. |
@@ -765,7 +805,7 @@ finally:
   * **SQLite and the event loop:** with a file-backed `SQLiteSessionStore`, session reads and writes made by the `Runner`, the WhatsApp webhook and Telegram's `/reset` run in a pool of 4 worker threads owned by the store, so a slow disk or a database locked by another writer does not stop other requests, sessions or timeouts. A SQLite call that has started cannot be interrupted: a cancelled or timed-out turn waits for its running write, rolls back, and only then raises (the timeout is detected on time but reported once the rollback is stored, up to `busy_timeout`, 10 s, per write while the database is locked). The WhatsApp webhook still acknowledges after its deduplication write, and answers HTTP 500 if the lock outlasts `busy_timeout` (Meta then retries). `SessionStore`, `:memory:` SQLite stores, subclasses and custom stores keep running on the event loop. This does not make one SQLite file safe for several workers or processes.
   * **Turn time limit:** `await runner.run_async(session_id, message, turn_timeout=30)` limits the turn itself (keyword-only, seconds). `runner.run(session_id, message, turn_timeout=30)` forwards the same limit. The limit starts once the turn holds the session, so time spent waiting behind earlier turns of the same session does not count. When it expires the turn is cancelled, the session is restored to its state before the turn, and `TimeoutError` is raised. It must be a positive finite number; the default, `None`, sets no limit. `CLIChannel(turn_timeout=...)` forwards one to `run()` for every turn it dispatches.
   * **Synchronous tools after a timeout:** a synchronous (`def`) tool runs in a worker thread, and Python cannot stop a callable that has already started. With `Runner.run_async()`, the timeout and conversational rollback are still reported without waiting for that callable indefinitely, while the session remains fenced until the callable really returns or raises. With `Runner.run()`, rollback still occurs when `turn_timeout` expires, but closing its private event loop waits for the default executor where that callable runs, so `TimeoutError` is normally raised only after the callable returns or raises. On Python 3.10 and 3.11 that wait has no bound; on Python 3.12+ asyncio stops waiting after 300 seconds and emits a `RuntimeWarning`, so `run()` can then raise while the callable is still running. Later turns of that session do not start while it is running; for channels, this residual-work wait counts toward `queue_timeout_seconds`. Other sessions continue normally. If the callable never finishes, the affected session remains fenced (bounded channel requests receive their configured queue-timeout fallback); use timeouts in the tool's own I/O and design side effects to be idempotent. Async tools remain cancellable normally.
-  * **WhatsApp:** each message has two separate limits. `queue_timeout_seconds` (default 120) bounds the wait behind earlier turns of the same session: if it expires, the user receives `fallback_message` and the turn is never run (the message is not added to the history and, as before, a Meta retry of the same `wamid` is discarded). `llm_timeout_seconds` (default 120) bounds the turn itself and starts once the turn holds the session: when it expires the turn is cancelled and rolled back and the user receives `fallback_message`. A reply can therefore take up to `queue_timeout_seconds + llm_timeout_seconds`. The logs tell the cases apart: `Session busy ...` (queue limit), `Turn timed out ...` (turn limit), `Dispatch backstop expired ...` (a `dispatch_async()` override that never reached `Runner.run_async()`), and `TimeoutError raised while dispatching ...` (a `TimeoutError` from the provider or other code, not a channel limit). `llm_timeout_seconds=None` or `inf` sets no turn limit.
+  * **WhatsApp:** each message has two separate limits. `queue_timeout_seconds` (default 120) bounds the wait behind earlier turns of the same session: if it expires, the user receives `fallback_message` and the turn is never run (the message is not added to the history and, as before, a Meta retry of the same `wamid` is discarded). `llm_timeout_seconds` (default 120) bounds the turn itself and starts once the turn holds the session: when it expires the turn is cancelled and rolled back and the user receives `fallback_message`. A reply can therefore take up to `queue_timeout_seconds + llm_timeout_seconds`. The logs tell the cases apart: `Session busy ...` (queue limit), `Turn timed out ...` (turn limit), `Dispatch backstop expired ...` (a `dispatch_async()` override that never reached `Runner.run_async()`), and `TimeoutError raised while dispatching ...` (a `TimeoutError` from the provider or other code, not a channel limit). `llm_timeout_seconds=None` or `inf` sets no turn limit. When one webhook delivery carries messages from several senders, up to `max_concurrent_senders` of them (default 10, keyword-only) are processed at the same time, and each sender's messages keep their order. The limit applies to each delivery, not to the whole channel; lower it if your provider's rate limit is low.
 
 * **Meta Anti-500 Error Shield:** Meta's webhook infrastructure retries delivery aggressively if your endpoint returns HTTP 500. `WhatsAppChannel` catches any upstream LLM outages or rate limits, returns **HTTP 200** to Meta to prevent retry storms, dispatches the configured `fallback_message` to the user, and logs clean diagnostic details.
 
@@ -932,7 +972,7 @@ Record what each tool did outside the conversation history (the `operations` tab
 
 ### WhatsApp Channel (Meta Cloud API)
 
-Run a production webhook server compatible with the official Meta WhatsApp Business Cloud API (requires `pip install "chatflow-agent[whatsapp]"`):
+Run a webhook server compatible with the official Meta WhatsApp Business Cloud API (requires `pip install "chatflow-agent[whatsapp]"`):
 
 ```python
 from chatflow_agent import Agent, Runner, WhatsAppChannel
@@ -998,6 +1038,7 @@ runner = Runner(starting_agent=agent)
 channel = TelegramChannel(
     token="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11",  # From @BotFather
     fallback_message="Sorry, a temporary issue occurred. Please retry in a few moments.",
+    unsupported_media_message="Please send a text message.",
     concurrent_updates=True,  # Optional (False by default): process distinct chats concurrently
     max_retry_after_seconds=60.0,  # Optional (60.0 by default): abort RetryAfter waits exceeding this cap
     turn_timeout=30.0,  # Optional (None by default): bound each turn; recommended in production
@@ -1009,6 +1050,8 @@ if __name__ == "__main__":
     # Runs async polling; in group chats, /reset is restricted to group administrators
     channel.run()
 ```
+
+For voice notes, photos, stickers, documents and other attachments, the bot replies with `unsupported_media_message` without starting a turn. Captions are not sent to the agent. Set this keyword argument to customize the reply. Set `unsupported_media_message=None` to skip the built-in attachment handler and register your own. `/start` and `/reset` keep their usual behavior.
 
 > [!NOTE]
 > **Telegram `RetryAfter` wait limit (`max_retry_after_seconds`):** `max_retry_after_seconds` is a keyword-only option (default `60.0` seconds) that caps **each individual `RetryAfter` event** — it is not a global turn or delivery timeout. Each reply chunk allows up to 3 retries, so with the default `60.0` a single chunk can accumulate up to 180 seconds of sleep (excluding HTTP request times), and multi-chunk replies can accumulate additional wait across chunks. If Telegram requests a delay above `max_retry_after_seconds`, delivery aborts immediately without sleeping or retrying, without duplicating already-delivered chunks, and without appending `fallback_message` after partial delivery. Passing `max_retry_after_seconds=0.0` allows zero-second delays while rejecting any positive wait. Compared to earlier `0.4.0` prereleases, delays above 60 seconds now abort instead of sleeping for the full requested duration unless you raise `max_retry_after_seconds`.

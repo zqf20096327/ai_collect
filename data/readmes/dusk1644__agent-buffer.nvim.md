@@ -103,7 +103,7 @@ loads, but file changes no longer reload on their own.
 
 ```lua
 {
-  "pyman666/agent-buffer.nvim", -- or a local dir
+  "dusk1644/agent-buffer.nvim", -- or a local dir
   config = function()
     require("agent-buffer").setup({
       default_profile = "claude", -- optional; auto-picked if omitted (claude first)
@@ -190,7 +190,10 @@ press `i`/`a` in the Agent window to re-enter its input box.
 
 **Smart `<Esc>`**: dialogs and menus inside an Agent (session pickers, settings, model selection, …) also close
 with `<Esc>`. While such a dialog is open the Agent cannot take input anyway, so for built-in profiles the
-plugin sends `<Esc>` to the Agent when it recognizes a dialog, and returns to Normal otherwise:
+plugin sends `<Esc>` to the Agent when it recognizes a dialog, and returns to Normal otherwise.
+
+<details>
+<summary>Built-in dialog detection rules & custom profile fields (also in <code>:help agent-buffer-options</code>)</summary>
 
 | Profile | How a dialog is recognized |
 |---|---|
@@ -209,16 +212,22 @@ profiles = {
     input_marker = "┃",               -- dialog when this is not left of the cursor on its line
     dialog_hint = "esc to close",      -- dialog when found in the bottom 5 non-empty lines (case-insensitive)
     dialog_pattern = "\n>[^\n]*\n",    -- dialog when this Lua pattern matches the visible text ("\n"-joined)
-    scroll_send = "arrow",            -- what j/k forward at the buffer edge (page/arrow/sgr/x10/opencode_line)
+    scroll_send = "arrow",            -- what j/k forward at the buffer edge (page/arrow/sgr/x10/opencode_line or { up = "...", down = "..." })
+    config_files = {                  -- optional CLI config descriptors exposed via ab.config_files()
+      { label = "MyAgent config", scope = "global", path = "~/.myagent/config.json" },
+    },
   },
 }
 ```
+
+</details>
 
 Patterns are validated when the buffer is opened: a broken `dialog_pattern` / `ready_pattern` is dropped with a
 warning instead of throwing on every `<Esc>`, and `:checkhealth agent-buffer` lists it (along with misspelled
 profile keys, which are otherwise silently ignored).
 
-If a dialog is not recognized, map `<Plug>(AgentBufferSendEsc)` (Terminal Mode) to send `<Esc>` manually.
+If a dialog is not recognized (e.g. after a CLI UI update), override the profile's dialog fields or map
+`<Plug>(AgentBufferSendEsc)` (Terminal Mode) to send `<Esc>` manually.
 Set `map_esc = false` to restore native behavior (leave with `<C-\><C-n>` or `<Plug>(AgentBufferTermNormal)`).
 
 ## Commands
@@ -359,12 +368,22 @@ ab.send_command("text", opts)     -- backing implementation of :AgentBufferSend
 ab.tell(target, text, { submit, force }) -- message another agent (profile, "bufnr:N" or "claude@3")
 ab.read(bufnr, { lines })         -- the buffer's recent terminal output as text
 ab.send_keys(bufnr, "esc")        -- one logical key (esc, ctrl-c, ctrl-d, enter, tab, backspace, up, down, up-app, down-app)
-ab.spawn("codex", { prompt = "review the diff", cwd = "../repo", visible = false }) -- start a helper agent
+ab.spawn("codex", { prompt = "review the diff", cwd = "../repo", visible = false, win = nil, fresh = false, env = nil }) -- start a helper agent (`win` mounts into an existing window; `fresh = true` strips resume flags & sets AGENT_BUFFER_FRESH=1)
+ab.set_env({ MY_VAR = "value" }, { merge = false }) -- set global env vars for launched Agents (replaces all by default; pass `{ merge = true }` to merge, `vim.NIL` to delete a key)
+ab.get_env()                      -- deep copy of current global extra environment variables
+ab.set_default_profile("claude")  -- update active default profile through the public API
 ab.open_current_file()            -- open an Agent in a vertical split and send the current file path as context
 ab.scroll("up", { silent })       -- forward a mouse-wheel event to the Agent (scroll its own history)
 ab.send_esc()                     -- send a literal Esc to the Agent (close its dialog)
 ab.is_agent_buffer(bufnr)         -- true when the buffer is an Agent buffer
-ab.list()                         -- snapshot: { bufnr, profile, job_id, status, exit_code, cwd, started_at }[]
+ab.status(bufnr)                  -- public runtime status snapshot: { bufnr, profile, session_id, fresh, status, running, exit_code, cwd, started_at }
+ab.profiles()                     -- sorted list of all configured profile names
+ab.profile(name)                  -- read-only copy of a configured profile descriptor (cmd, cwd, ...) or nil
+ab.ensure_profile(name, spec)     -- register a profile if not already configured (never overwrites existing)
+ab.resolve_cmd(cmd, cwd)          -- resolve a CLI executable via platform-aware PATH lookup (Windows .exe/.cmd)
+ab.runnable_profiles()            -- sorted list of profiles whose command is executable on PATH
+ab.config_files(profile_name)     -- declared CLI config descriptors from profiles (all profiles if omitted)
+ab.list()                         -- snapshot: { bufnr, profile, session_id, fresh, job_id, status, exit_code, cwd, started_at }[]
 ```
 
 `restart` keeps the working directory the old buffer was created in; a later `:cd` does not move the
@@ -391,7 +410,8 @@ vim.keymap.set("t", "<Esc><Esc>", "<Plug>(AgentBufferTermNormal)", { remap = tru
 vim.keymap.set("t", "<C-]>", "<Plug>(AgentBufferSendEsc)", { remap = true })        -- optional: send Esc to the Agent
 ```
 
-### Multi-Agent binding example
+<details>
+<summary>Multi-Agent binding example (3-key <code>&lt;leader&gt;a</code> + action + agent scheme)</summary>
 
 With several Agent profiles, a two-level "action + agent" scheme is the least effort:
 `<leader>a` + action + agent. Actions `v`/`s`/`t`/`f` = vertical split / horizontal split / new tab / current
@@ -437,22 +457,30 @@ end
 vim.keymap.set("x", "<leader>aa", "<Plug>(AgentBufferSendVisual)", { remap = true })
 ```
 
+</details>
+
 ## Buffer metadata and events
 
-Every Agent buffer exposes `vim.b.agent_buffer`:
+Use `require("agent-buffer").status(bufnr)` (recommended) to inspect an Agent buffer's runtime state (`nil` for non-Agent buffers):
 
 ```lua
-vim.b.agent_buffer = {
-  profile = "pi",
-  job_id = 3,
-  status = "running", -- "running" | "exited"
-  exit_code = nil,    -- set on exit
-  cwd = "/path/to/project",
-  started_at = 12948504, -- vim.uv.now() in milliseconds (integer, used for ordering)
-}
+local info = require("agent-buffer").status(bufnr)
+-- {
+--   bufnr = 5,
+--   profile = "pi",
+--   session_id = "pi-5-12948504000", -- unique per launched process (also exported as AGENT_BUFFER_SESSION_ID)
+--   fresh = false,                   -- true when launched via spawn(..., { fresh = true })
+--   status = "running", -- "running" | "exited"
+--   running = true,
+--   exit_code = nil,    -- set on exit
+--   cwd = "/path/to/project",
+--   started_at = 12948504, -- vim.uv.now() in milliseconds (integer, used for ordering)
+-- }
 ```
 
-And fires `User AgentBufferOpen` / `User AgentBufferExit` autocommand events (details in `event.data`).
+For backward compatibility with simple buffer-local statuslines, a read-only mirror is also kept on `vim.b[bufnr].agent_buffer`.
+
+And fires `User AgentBufferOpen` / `User AgentBufferExit` / `User AgentBufferClosed` (when `close_on_exit` removes a finished buffer) autocommand events (details in `event.data`), while exporting `AGENT_BUFFER_PROFILE` and `AGENT_BUFFER_SESSION_ID` (plus `AGENT_BUFFER_FRESH=1` for `fresh = true` spawns) into every launched Agent process.
 statusline, bufferline, and similar plugins can integrate based on these.
 
 ## File change detection
@@ -477,53 +505,15 @@ one, so smaller windows show it cropped or shifted. A common way to hit this: op
 displays the Agent a second time instead of switching to its tab. Switch tabs (`gt`/`gT`) to move between
 tab-based Agents; keep `H`/`L` for layouts where everything lives in one tab (`:vertical`/`:horizontal`).
 
-**`gg` / `k` may not reach an Agent's earlier output** (the wheel is forwarded by default, see below).
+**`gg` / `k` may not reach an Agent's earlier output.** Full-screen alternate-screen TUIs keep history inside
+the Agent rather than Neovim's terminal `scrollback`:
 
-Two separate things are going on, and they may have different causes:
-
-- `gg` / `k` in Normal Mode scroll the Neovim terminal buffer and its own scrollback. Full-screen TUIs
-  that use the alternate screen usually don't leave earlier output in that normal scrollback, so there may
-  be nothing older to reach. Whether an Agent keeps a scrollable history at all depends on that Agent.
-- The mouse-wheel reaching the Agent depends on the terminal mode and how mouse input is handled. In an
-  external terminal the wheel can drive the Agent because the Agent enables mouse tracking
-  (`?1000h`; `?1006h` selects the SGR mouse *encoding*, usually combined with a tracking mode) or the
-  terminal's alternate-scroll mode (`?1007h`) converts the wheel to arrow keys.
-
-- In this plugin the Agent buffer opens in **Terminal Mode**, where mouse events can be passed to the
-  Agent. But `map_esc = true` (default) maps `<Esc>` to leave to **Normal Mode** — and in Normal Mode the
-  wheel is handled by Neovim, no longer passed to the Agent as terminal mouse input. **Confirmed by
-  testing:** staying in Terminal Mode and using the wheel does scroll the Agent's earlier history, so the
-  wheel "stopping" is caused by dropping to Normal Mode.
-- **Fix — `normal_scroll = true` (default)**: in Normal Mode the plugin forwards `<ScrollWheelUp>` /
-  `<ScrollWheelDown>` to the Agent via `chansend` (PageUp/PageDown by default; set `normal_scroll_send` to
-  `sgr`/`x10`/`arrow`/`opencode_line` if your Agent wants that), so the wheel can drive the Agent's own
-  history without leaving Normal Mode. Set it to `false` to disable.
-- **`normal_scroll_keys = true` (default)**: `j` / `k` still move line by line in the terminal buffer;
-  at the buffer's start/end, further movement is forwarded to the Agent. Agents declare their own bindings
-  via `scroll_send` in the profile (the built-in `opencode` profile does); other Agents use
-  `normal_scroll_send`. Set `normal_scroll_keys_send` to override or `normal_scroll_keys = false` to keep
-  native `j` / `k` behavior everywhere.
-- **Also works**: stay in Terminal Mode (don't press `<Esc>`; keep `i`) and use the wheel — Neovim passes
-  mouse events through there natively.
-- **codex users**: pass `--no-alt-screen` (e.g. profile `{ "codex", "--no-alt-screen" }`) — codex then runs
-  inline and preserves terminal scrollback, so `gg`/`k` reach older output too.
-
-This is **not a plugin bug** and the `scrollback` option does not apply (it governs the terminal buffer's
-own scrollback).
-
-## Testing
-
-```sh
-nvim --headless -u NONE -l tests/smoke.lua         # core start/exit/file refresh
-nvim --headless -u NONE -l tests/lifecycle.lua     # multi-instance/restart/kill/delete cleanup
-nvim --headless -u NONE -l tests/send.lua          # send API contract
-nvim --headless -u NONE -l tests/ux.lua            # close_on_exit, open_current_file, cursor
-nvim --headless -u NONE -l tests/normal_scroll.lua # wheel/j-k forwarding
-nvim --headless -u NONE -l tests/features.lua      # send!submit, :AgentBufferSend, list(), health paths
-nvim --headless -u NONE -l tests/regressions.lua   # dialog-pattern fallback, send target, chansend failures
-nvim --headless -u NONE -l tests/tell.lua          # agent-to-agent messaging, RPC entry, client script
-nvim --headless -u NONE -l tests/pi_smoke.lua      # real pi start + output
-```
+- In **Normal Mode**, `normal_scroll = true` (wheel) and `normal_scroll_keys = true` (`j` / `k` at buffer
+  edges) forward scrolling to the Agent automatically (customize via `normal_scroll_send`,
+  `normal_scroll_keys_send`, or per-profile `scroll_send`).
+- In **Terminal Mode**, Neovim forwards mouse-wheel events to the Agent natively.
+- **codex users**: add `--no-alt-screen` (e.g. `{ "codex", "--no-alt-screen" }`) to run inline and keep
+  standard terminal scrollback for `gg` / `k`.
 
 ## License
 

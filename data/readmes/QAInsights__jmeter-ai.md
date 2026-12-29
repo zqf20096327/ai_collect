@@ -93,7 +93,7 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 | 🎨 **Enhanced UI** | Give JMeter light and dark modes, an accent color, bundled fonts, zoom, tree search and a **Last run** table. Off by default, and it switches on without a restart. See [Enhanced UI](#-enhanced-ui). |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
 | 🐾 **Companion Pet** | A draggable animated pet that reacts to your test runs: cheers on success, frowns on failures. Pick from quill, glim, peacock, or monkey. |
-| 🤖 **Agent Mode** | AI autonomously edits your test plan through 26 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
+| 🤖 **Agent Mode** | AI autonomously edits your test plan through 27 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
 | 💬 **Agent questions** | When the agent needs information it cannot read from the plan, it shows a question card with option buttons, checkboxes, and a text field, then continues the same run with your answer. |
 | 📥 **API spec and HAR import** | Attach an OpenAPI 3 or Swagger 2 description or a browser `.har` recording in Agent Mode, and the agent adds its requests as HTTP Request samplers through Plan review. See [Import an API spec or HAR](#import-an-api-spec-or-har). |
 | 🔗 **Connectors** | Let the agent read Grafana metrics for the exact time a load test ran, and work with GitHub, Slack, Jira or any MCP server, with a confirmation before anything is changed. See [Connectors](#-connectors). |
@@ -188,7 +188,7 @@ replace that provider as the default. You can also select it as the first option
 **Connect a provider**, then click **Use Feather Wand Free**.
 
 - **Chat** includes 25 messages per starter ID each month. The allowance resets on the first day of the month (UTC). Each reply shows how many messages remain.
-- **Guided First Run** includes one Agent demo with up to 10 turns, separate from your chat allowance. Choose **Guided first run** in the session menu, review the demo target and click **Build & Run**. Connect a supported provider for ongoing Agent Mode.
+- **Guided First Run** includes one Agent demo with up to 10 turns, separate from your chat allowance. Choose **Guided first run** in the session menu, then click the demo target or **Run demo** (or paste your own URL and click **Build & Run**). Connect a supported provider for ongoing Agent Mode.
 - **Shared networks** have a monthly limit of 250 requests per public IP across chat and guided runs. Burst limits and the service-wide budget also apply.
 
 Messages are sent through jmeter.ai to DeepInfra's paid NVIDIA Nemotron model.
@@ -941,7 +941,7 @@ See [Agent settings](docs/configuration.md#agent-settings) for approval defaults
 
 ### Available Tools
 
-The agent has 26 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
+The agent has 27 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
 
 **Read**
 
@@ -949,6 +949,7 @@ The agent has 26 tools at its disposal. Jev Smart Routing can advertise a focuse
 |------|--------------|
 | `get_tree_state` | Returns the full test-plan tree with element names, types, and enabled state. |
 | `get_element_config` | Returns all properties of a specific element. |
+| `get_variable_dependencies` | Given an element ID, lists literal variable references and candidate source labels. Read-only: no values or file reads; identifies candidate declarations, not runtime availability. Returns up to 100 references. |
 | `get_element_children` | Returns the children of a specific element. |
 | `get_element_schema` | Returns the property schema and allowed values for an element type. |
 | `list_java_sampler_clients` | Lists loadable Java Request clients, including clients on the current Test Plan's classpath. |
@@ -977,4 +978,4 @@ The agent has 26 tools at its disposal. Jev Smart Routing can advertise a focuse
 | `stop_test` | Stops the running test (`force=true` for immediate shutdown). |
 | `get_test_results` | Runs the plan in a private engine, blocks until completion or timeout, and reports pass/fail counts with failure details. |
 
-Before a plugin-initiated run, `run_test`, `get_test_results`, Make it pass, and Guided First Run check the tree they're about to run without editing it. Missing HTTP destinations (including scoped HTTP Request Defaults), JDBC pools, Module Controller targets, and unloadable Java Request or Backend Listene
+Before a plugin-in

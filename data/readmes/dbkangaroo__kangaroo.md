@@ -34,11 +34,14 @@ Database support capability level: __Planned__ / __Partial__ / __Support__
 ## Release
 From year 2023, App version and its packages will be updated monthly.
 
-| Architect | Windows         | MacOS           | Linux           | iOS             | Android         | Harmony         |
-|----------|-----------------|-----------------|-----------------|-----------------|-----------------|-----------------|
-| x86-64 | [v9.9.1.1008](https://www.datatable.online/en/download/v9.9.1.1008.html?from=github&os=windows) | [v9.9.1.1008](https://www.datatable.online/en/download/v9.9.1.1008.html?from=github&os=macos) | [v9.9.1.1008](https://www.datatable.online/en/download/v9.9.1.1008.html?from=github&os=linux) | | Indev | |
-| ARM64 | | | | | | |
-| RISCV64 | | | | | | |
+| Platform    | x86-64          | ARM64           | RISCV64         |      
+|-------------|-----------------|-----------------|-----------------|
+| Windows     | [v27.0.0.101](https://www.datatable.online/zh/download/v27.0.0.101.html?from=github&os=windows)                |                 |                 |
+| MacOS       | [v27.0.0.101](https://www.datatable.online/zh/download/v27.0.0.101.html?from=github&os=macos)                |                 |                 |
+| Linux       | [v27.0.0.101](https://www.datatable.online/zh/download/v27.0.0.101.html?from=github&os=linux)                |                 |                 |
+| iOS         |                 | [v27.0.0.101](https://www.datatable.online/zh/download/v27.0.0.101.html?from=github&os=ios)                |                 |
+| Android     |                 | [v27.0.0.101](https://www.datatable.online/zh/download/v27.0.0.101.html?from=github&os=android)                |                 |
+| Harmony     |                 | [v27.0.0.101](https://www.datatable.online/zh/download/v27.0.0.101.html?from=github&os=harmony)                |                 |
 
 
 ## Support the Project

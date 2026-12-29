@@ -1,163 +1,105 @@
-# EdgeForager
+<h1 align="center"><img src="src/assets/mo-solo.png" width="84" alt="Mo, the EdgeForager scout" align="middle"> EdgeForager</h1>
 
-[![CI on main](https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml?query=branch%3Amain)
-[![Installer checks](https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml/badge.svg)](https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml)
-[![Latest release](https://custom-icon-badges.demolab.com/github/v/release/weijianzhg/edgeforager)](https://github.com/weijianzhg/edgeforager/releases/latest)
-[![OpenSSF Baseline Level 1](https://www.bestpractices.dev/projects/18868/baseline)](https://www.bestpractices.dev/en/projects/18868/baseline-1)
+<p align="center">
+  <a href="https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="CI on main" /></a>
+  <a href="https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml"><img src="https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml/badge.svg" alt="Installer checks" /></a>
+  <a href="https://github.com/weijianzhg/edgeforager/releases/latest"><img src="https://custom-icon-badges.demolab.com/github/v/release/weijianzhg/edgeforager?cacheSeconds=3600" alt="Latest release" /></a>
+  <a href="https://www.bestpractices.dev/en/projects/18868/baseline-1"><img src="https://www.bestpractices.dev/projects/18868/baseline" alt="OpenSSF Baseline Level 1" /></a>
+</p>
 
-<a href="docs/mascot.md"><img align="right" src="src/assets/mo-solo.png" width="104" alt="Mo, the EdgeForager scout"></a>
+<p align="center">
+  <strong>Run autonomous market research agents on your own computer.</strong><br>
+  <a href="#install-and-get-started">Install</a> · <a href="#try-the-offline-demo">Demo</a> · <a href="#contribute">Contribute</a> · <a href="docs/getting-started.md">Docs</a> · <a href="https://tunedtensor.com/edgeforager">Website</a>
+</p>
 
-**EdgeForager is a free, open-source AI market research analyst you run on your own computer.** Choose the markets you follow and the questions you want to investigate. EdgeForager watches for changes, saves the evidence and checks whether the data supports an idea. It has no wallet or signing keys and never places orders.
+<a href="#try-the-offline-demo">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/offline-demo.png">
+    <img src="docs/screenshots/market-insights.gif" alt="Simulated Market Insights dashboard. Lines connect Bitcoin and Ethereum price moves on the left to a joint alert on the right.">
+  </picture>
+</a>
 
-[Install](#install-and-get-started) · [Documentation](https://tunedtensor.com/edgeforager/docs) · [Native support](#native-support) · [Commands](#commands) · [Market data sources](docs/sources.md) · [Example reports](docs/reports/README.md) · [FAQ](docs/faq.md) · [Website](https://tunedtensor.com/edgeforager)
+## Why EdgeForager?
 
-## What can I use it for?
+**Autonomous research you can verify.** Give your agents a [research mandate](docs/mandates.md) once. They monitor markets on your schedule, investigate changes and cite the evidence behind each finding. A separate reviewer [checks the analyst’s claims](docs/validation.md) and can block conclusions the evidence doesn’t support. EdgeForager never places trades.
 
-- **Monitor.** Watch Polymarket and Kalshi for price moves and check how much is available at the best YES and NO prices. You can also follow stocks, ETFs, commodities and crypto.
-- **Investigate.** Ask a question such as “Did CoreWeave fall more than QQQ today?” The private analyst uses OpenClaw to review saved quotes and news. Each research card shows the evidence and what could change the conclusion.
-- **Verify.** A separate program checks the original data. For [supported studies and Base price gaps](docs/validation.md), you can also test an idea against historical observations. Too little data is a valid reason to leave a question open.
+**Reduce alpha leakage.** NVIDIA OpenShell isolates [collection, analysis and verification](#architecture) in three sandboxes. Whether your agents use a local model or [OpenAI’s GPT-OSS on Bedrock](docs/getting-started.md#gpt-oss), only the collector can contact market data providers. They see approved symbols and search terms. Your private thesis and positions stay out of those requests.
 
-**An example from our research.** Did prediction markets forecast the direction of silver prices better than the morning trend? In January and February 2026, the market got 18 of 28 days right and the trend got 17. We set aside 12 days in March for testing. Both got five right. [Read the silver study](docs/reports/2026-12-21-muse-vs-inkling.md#what-we-tested).
-
-**Privacy.** With a local model, private research instructions stay on your machine. Data providers can see public requests such as ticker symbols and search terms. Hosted models receive the prompts and evidence you send them. [What leaves your machine](docs/faq.md#who-sees-my-research-question)
-
-## Native support
-
-**One installation includes the private analyst, browser dashboard, OpenShell worker, offline tools and Telegram alerts.** The table describes the complete package.
-
-| Operating system | Processor | Full package | Host requirements |
-|---|---|---|---|
-| Linux (Ubuntu 24.04) | Intel or AMD x64 | Supported | [Linux gateway](docs/getting-started.md#prepare-for-analyst-scans) |
-| Linux (Ubuntu 24.04) | ARM64, including DGX Spark | Supported | [Linux gateway](docs/getting-started.md#prepare-for-analyst-scans) |
-| macOS | Apple silicon (ARM64) | Supported | [Local Mac gateway and coreutils](docs/macos.md) |
-| macOS | Intel x64 | Unsupported | No installer |
-| Windows | All processors | Unsupported | No installer |
-
-- **Works offline** with the bundled replay data, planning tools and saved research. [34 public data sources](docs/sources.md) need network access.
-- **Live scans** need a connected OpenShell gateway. Apple silicon runs the sandboxes locally without a separate Linux computer. Model-backed research also needs a [configured model](docs/private-model.md). The starter price watch needs no model.
-- **Telegram** requires [pairing a bot](docs/telegram.md). Sending a test contacts Telegram. Local notifications work without a bot.
-- **Background scans** run while the computer is awake and the watcher is running. The optional systemd timers and automatic spare-capacity studies require Linux.
-
-## Commands
-
-Use Bash or zsh on Linux or Apple silicon. [Install and set up EdgeForager](#install-and-get-started) before your first scan.
-
-| Command | What it does |
-|---|---|
-| `edgeforager setup` | Create or edit your private profile |
-| `edgeforager dashboard` | Serve the local research dashboard at [127.0.0.1:18895](http://127.0.0.1:18895/) |
-| `edgeforager run` | Analyze one snapshot |
-| `edgeforager watch --cycles 1` | Check all enabled mandates once |
-| `edgeforager watch` | Repeat scans on the saved schedule |
-| `edgeforager alerts pair --qr` | [Pair a private Telegram chat](https://tunedtensor.com/edgeforager/docs#telegram) |
-| `edgeforager alerts test` | Send one test to the paired chat |
-
-## Watch Polymarket and Kalshi
-
-The starter watch checks politics, elections, AI and economic contracts every ten minutes without calling a model. Review price moves, liquidity and related headlines in [Alerts](docs/operations.md#prediction-market-price-alerts). You can also receive [Telegram notifications](docs/telegram.md).
-
-<details>
-<summary>Watch a 36-second demo with simulated prices</summary>
-
-https://github.com/user-attachments/assets/6c54886a-1bb8-4ebe-921a-019a301535dc
-
-</details>
-
-## What would trigger an alert?
-
-Suppose a contract on a June rate cut goes from **40¢ to 47¢** on Polymarket. That’s a **17.5% relative rise**. EdgeForager compares each contract with its previous price on the same venue, then checks for at least $100 available at both the best YES ask and the best NO ask.
-
-![Illustrative alert for a simulated June rate cut contract showing the price move, liquidity and venue rules](docs/screenshots/prediction-example.jpg)
-
-The first scan records a baseline. [Later scans](docs/operations.md#prediction-market-price-alerts) flag moves strictly over 15% with both prices from 10¢ to below 90¢. A related story gives background. It cannot establish why the price changed.
-
-<details>
-<summary>See a stock research card and its Telegram alert</summary>
-
-At 16:51 UTC on 22 December 2026, EdgeForager recorded CoreWeave (CRWV) at **$52.015**, down **5.19%** from the previous close. The analyst flagged the move for review. The Findings card shows an estimated edge of 52.83 basis points before costs and 42.83 after costs.
-
-[![Findings flags CRWV for review at 16:51:03 UTC with a score of 89.3 out of 100 and a cost estimate of 10 basis points.](docs/screenshots/findings.png)](docs/screenshots/findings.png)
-
-Four minutes later, the analyst sent the [Telegram alert](docs/telegram.md) below. It compares CRWV with QQQ and suggests what to check if the price drops below the **$51.70** session low. Beside it, the [dashboard](docs/desktop.md) shows the same saved quote with an example summary.
-
-<table>
-  <tr>
-    <th width="38%">Live dashboard</th>
-    <th width="62%">Alert received in Telegram</th>
-  </tr>
-  <tr>
-    <td valign="top"><a href="docs/screenshots/quote.png"><img src="docs/screenshots/quote.png" alt="Live dashboard showing CRWV at $52.015, down 5.19% from the $54.86 previous close at 16:51 UTC."></a></td>
-    <td valign="top"><a href="docs/screenshots/telegram-alert.jpg"><img src="docs/screenshots/telegram-alert.jpg" alt="EdgeForager alert in Telegram showing CRWV down 5.19%, 3.52 percentage points behind QQQ, and suggesting a check near the $51.70 session low."></a></td>
-  </tr>
-</table>
-
-</details>
-
-<details>
-<summary>See how to limit research scans and Telegram alerts to working hours</summary>
-
-[![Profile settings → Working hours lets you set a daily start and end time for research and automatic alerts.](docs/screenshots/working-hours.png)](docs/screenshots/working-hours.png)
-
-</details>
-
-## Explore more market data
-
-Open **Data providers** on your local dashboard to choose from [34 public data sources](docs/sources.md). Check interest rates, company filings or energy prices alongside prediction markets. Save a snapshot to compare readings over time.
-
-EdgeForager connects directly to the providers using native Rust connectors built into the binary — no Python, API keys, or extra packages required. Included in the [standard installer](#install-and-get-started) and [source builds](#build-from-source).
+**Free, open source and under your control.** Run the dashboard, agents and [model](docs/private-model.md) locally. No EdgeForager account, subscription or connection to our servers is required. You can inspect, modify and share the code under [Apache 2.0](LICENSE).
 
 ## Install and get started
 
-Use Bash or zsh on **Linux (x64 or ARM64)** or an **Apple silicon Mac**. Run each command separately in the same terminal. If you have the v0.3.0 quote dashboard, [stop the old monitor before installing](https://tunedtensor.com/edgeforager/docs#maintenance).
-
-**1. Install the package.** The installer verifies the download and installs it in your account. No Rust toolchain or source checkout is needed.
+**Linux or Apple silicon** — Run these lines in Bash or zsh to install the latest stable release. Repeat the second line in each new terminal.
 
 ```bash
 curl -fsSL https://github.com/weijianzhg/edgeforager/releases/latest/download/install.sh | bash
-```
-
-**2. Add EdgeForager to this terminal.** Repeat this step in each new terminal.
-
-```bash
 export PATH="$HOME/.local/share/edgeforager:$PATH"
 ```
 
-**3. Run guided setup.**
+**Windows 11** — Download `edgeforager-windows.cmd` from a [release](https://github.com/weijianzhg/edgeforager/releases) that includes it. Double-click it and follow the [experimental WSL 2 setup](docs/wsl.md). The installer configures the watches and opens the dashboard.
+
+### Try the offline demo
 
 ```bash
-edgeforager setup
+edgeforager demo
 ```
 
-- **Watch Polymarket and Kalshi.** On a new profile, press Enter twice to accept the ten-minute watch and save with local notifications. The watch runs without a model. Each scan can make hundreds of public requests, including Google News searches.
-- **Ask your own question.** Answer `n` at the watch prompt. Choose your markets, question and model using the [stock comparison example](https://tunedtensor.com/edgeforager/docs#mandate). Existing profiles go straight to market selection.
+<details>
+<summary>Run the demo from Windows PowerShell</summary>
 
-**4. Start the dashboard.**
-
-```bash
-edgeforager dashboard
+```powershell
+wsl.exe -d EdgeForager -u edgeforager --cd ~ --exec ./.local/share/edgeforager/edgeforager demo
 ```
 
-Keep the terminal open. Live scans need a [connected OpenShell gateway](https://tunedtensor.com/edgeforager/docs#setup). On Apple silicon, run `brew install coreutils` and use a local gateway. In a second terminal, run `openshell status -o json` and look for `connected`.
+</details>
 
-Open [the local dashboard](http://127.0.0.1:18895/) and choose **Findings → Start research**. [Monitor the run](https://tunedtensor.com/edgeforager/docs#monitor) in **Activity → Latest checks**. The starter watch records a baseline on its first scan. Look under **Profile settings → Alerts** for later price moves.
+Open [Market Insights](http://127.0.0.1:18896/). After eight seconds, gold and silver jump together. Select **Why &amp; evidence** to pause the replay and compare three time windows. The 22 markets are simulated and the AI explanation is recorded. You don’t need a profile, model, gateway or internet connection. Press Ctrl+C to stop.
 
-### Upgrade or uninstall
+### Start a live watch
 
-If research is running, select **Stop** in **Findings** and wait for cleanup. Press Ctrl+C in the dashboard terminal. On v0.4.0 or later, use `edgeforager upgrade` to install the latest stable release or `edgeforager uninstall` to remove the app. Both preserve your profile, research and models.
+Live prices come through NVIDIA OpenShell. On [Linux](docs/getting-started.md#prepare-for-analyst-scans) or [Apple silicon](docs/macos.md#prepare-for-local-scans), set up the gateway once. The Windows installer handles this for you. Polymarket and Kalshi price alerts run without a model. Live Market Insights uses your configured [chat model](docs/private-model.md) and Node 24 or later.
+
+- **Linux or Mac** — Run `edgeforager setup`, accept both watches and choose a chat model. Press **s** to leave Market Insights paused. Run `edgeforager dashboard` and leave the terminal open.
+- **Windows 11** — The installer opens the dashboard with both watches configured.
+
+In [Findings](http://127.0.0.1:18895/), select **Start research**. After the first scan, open **Market Insights** and select [**Live**](market-alerts/README.md#switch-to-live-readings). If you skipped model selection, rerun `edgeforager setup` to choose a model and enable Market Insights under **Mandates**.
 
 ### Build from source
 
-Clone this repository and enter the checkout. On [Apple silicon](docs/macos.md#install-the-analyst-from-source), prepare the worker build tools first. On [Linux](docs/rust-install.md#ubuntu-build-tools), install the Rust build tools. Run `./install.sh`, then follow steps 2–4 above.
+Clone this repository and follow the build instructions for [Linux](docs/rust-install.md#ubuntu-build-tools) or [Apple silicon](docs/macos.md#install-the-analyst-from-source). Run `./install.sh` from the repository root, then use the PATH line above. On Windows, extract the source ZIP and double-click `Install.cmd`.
 
-## How a market scan works
+To try the demo directly from source on Linux or Apple silicon, run `cargo run --locked -- demo`. The first build may download dependencies.
 
-For research cards, scheduled scans and Telegram alerts, see the [private analyst guide](docs/getting-started.md#from-live-quotes-to-a-research-card). OpenClaw investigates your question using saved quotes and news. NVIDIA OpenShell separates collection, analysis and verification so the analyst cannot change the original evidence or grade its own answer.
+## Contribute
 
-[![The Rust host saves public data from the collector, gives OpenClaw a copy with private instructions, repeats the verifier’s checks and sends results to the local dashboard and optional Telegram alerts.](docs/market-scan.jpg)](docs/market-scan.jpg)
+Our [vision](VISION.md) is a research desk that follows a question for months and shows which evidence changed its conclusions. Today it can watch markets and start an investigation. Next on the [roadmap](ROADMAP.md), we want a reviewer to challenge a forecast, record any disagreement and check the outcome without another prompt.
 
-[Installation by environment](docs/getting-started.md) · [Features and dashboard](docs/features.md) · [Architecture](ARCHITECTURE.md) · [Example reports](docs/reports/README.md) · [Contributing](CONTRIBUTING.md) · [Apache 2.0](LICENSE) · [Third-party terms](CONTRIBUTING.md#third-party-terms)
+**Start with the offline demo**, then choose a way to contribute.
 
-## Get involved
+- **Bring a research question.** [Share a case](https://github.com/weijianzhg/edgeforager/discussions) that could fool the analyst. Describe what was known at the time and what happened next. Use public or invented data, or [turn it into a repeatable watch](docs/mandates.md).
+- **Test a setup.** Follow the [compatibility guide](docs/compatibility-testing.md) and [report your results](https://github.com/weijianzhg/edgeforager/issues/new/choose) with your platform, version and steps to reproduce.
+- **Change the code.** [Pick a first issue](https://github.com/weijianzhg/edgeforager/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), [find the relevant files](CONTRIBUTING.md#find-the-right-code), [run the tests](CONTRIBUTING.md#run-the-tests) and [open a pull request](CONTRIBUTING.md#before-opening-a-pull-request).
 
-- [Share your setup](https://github.com/weijianzhg/edgeforager/discussions/categories/show-and-tell) or [ask a question](https://github.com/weijianzhg/edgeforager/discussions/categories/q-a). Keep private dashboard links, credentials and positions out of public posts.
-- [Choose a good first issue](https://github.com/weijianzhg/edgeforager/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or [test a model or operating system](docs/compatibility-testing.md).
+[Report security issues privately](SECURITY.md) · [How decisions are made](GOVERNANCE.md) · [Changelog](CHANGELOG.md)
+
+## Native support
+
+| Platform | Status | What you need for live scans |
+| --- | --- | --- |
+| Ubuntu 24.04 · Intel or AMD x64 | Supported | [Linux gateway](docs/getting-started.md#prepare-for-analyst-scans) |
+| Ubuntu 24.04 · ARM64, including DGX Spark | Supported | [Linux gateway](docs/getting-started.md#prepare-for-analyst-scans) |
+| macOS · Apple silicon | Supported | [Local gateway and coreutils](docs/macos.md) |
+| macOS · Intel | Unsupported | No installer |
+| Windows 11 · WSL 2 | Experimental | [WSL 2 installer](docs/wsl.md) · ARM64 tested, x64 unverified |
+
+- **Offline** — Replay simulated markets and inspect saved research.
+- **Live** — Collect from [public sources](docs/sources.md) while the computer is awake and the watcher is running. Use local notifications or [pair Telegram](docs/telegram.md). Automatic spare-capacity studies and systemd timers require Linux.
+- **AI research** — Choose a [local model](docs/private-model.md) or [Amazon Bedrock](docs/getting-started.md#amazon-bedrock). If you choose Bedrock, AWS receives your [prompts and evidence](docs/faq.md#who-sees-my-research-question) and charges may apply.
+
+## Architecture
+
+Only OpenShell A can contact market data providers. For custom questions, OpenShell C plans checks before the analyst in B sees the evidence. After B responds, C combines rule checks with an independent OpenClaw review. The Rust host routes model calls for B and C, repeats the calculations and makes the final decision.
+
+[![OpenShell A collects public data. OpenClaw in B investigates a saved copy. OpenClaw reviewers and a rules worker in C check the answer. The host routes model calls for B and C and saves the result.](docs/market-scan.svg)](docs/market-scan.svg)
+
+[Architecture guide](ARCHITECTURE.md) · [Research reports](docs/reports/README.md) · [OpenClaw Challenge](SUBMISSION-DRAFT.md) · [Apache 2.0](LICENSE) · [Third-party terms](CONTRIBUTING.md#third-party-terms)

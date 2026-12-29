@@ -159,6 +159,11 @@ updates Tirion CLI alone.
 <details>
 <summary>The signature for each system, and how to check a download yourself</summary>
 
+The installer downloads each app you need once. It chooses the smaller
+`.tar.xz` file when the release offers it and your computer can unpack it.
+Otherwise it uses `.tar.gz` or `.zip`. Windows always uses Setup for
+Tirion Desktop. Each archive and package has its own checksum and signature.
+
 | System | Signature the installer checks |
 | --- | --- |
 | Linux | SonarSource's release key on the manifests and on every archive and package, which needs `gpg` or `gpgv`. |

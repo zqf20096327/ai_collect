@@ -243,6 +243,10 @@ Apache 2.0 — see [LICENSE](LICENSE)
 
 ---
 
+From the same author: [Backbone](https://github.com/mandarwagh9/backbone) picks the AI models that fit your computer's memory, downloads them and runs them locally. Source-available, free for noncommercial use.
+
+---
+
 <p align="center">
   If OpenEyes helps your work, please <a href="https://github.com/mandarwagh9/openeyes">star us</a>
 </p>

@@ -1,5 +1,16 @@
 # Omna — Mask it. Prove it.
 
+[![Omna Guardians. Join the experiment. January 1 to June 30, 2027. Read the invitation.](https://raw.githubusercontent.com/gaurjin/omna-plugin/main/assets/guardians/guardians-join.png)](https://github.com/gaurjin/omna-plugin/blob/main/GUARDIANS.md)
+
+[![Did you leak something to AI today? Watch the Omna Guardians video on YouTube.](https://raw.githubusercontent.com/gaurjin/omna-plugin/main/docs/images/guardians-video-top.jpg)](https://youtu.be/UbRyM-NfsvM)
+
+> [!IMPORTANT]
+> **Omna Guardians: join the experiment.** January 1 to June 30, 2027.
+>
+> Use Omna, share it, try to break it. There is no assignment, just a blank canvas.
+>
+> **[Read the invitation](https://github.com/gaurjin/omna-plugin/blob/main/GUARDIANS.md)** · **[Sign up](https://omna.dev/guardians)** · **[Watch the video](https://www.youtube.com/watch?v=UbRyM-NfsvM)**
+
 [![Tests](https://github.com/gaurjin/omna-plugin/actions/workflows/tests.yml/badge.svg)](https://github.com/gaurjin/omna-plugin/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/omna-plugin)](https://pypi.org/project/omna-plugin/)
@@ -211,18 +222,19 @@ For a simple prompt-level before-and-after example, see
 | `omna start [-d] [--no-restore-secrets \| --restore-secrets]` | Run the proxy (foreground, or `-d` in the background). Smart masking follows `omna smart` (off by default). `--no-restore-secrets` is saved: it stays on after a restart until you pass `--restore-secrets`. |
 | `omna tool-calls [secrets\|personal] [on\|off]` | What goes back into an agent's tool calls — the commands it runs and the files it writes. Secrets: **off** by default (a poisoned page cannot get your key sent anywhere); personal data: on. Read live, no restart. |
 | `omna smart [on\|off]` | Smart masking: on-device models that also catch names and addresses written in sentences. **Off by default.** Encouraged for work about people (legal, health, HR, clients); for coding, leave it off — fast masking still hides 700 kinds of secrets and 10 categories of personal IDs like emails, phone numbers, card and bank numbers and government IDs. Turn it on: `omna smart on`. With no argument, says which it is. |
+| `omna privacy-filter [on\|off]` | Toggle the optional second smart-masking model (OpenAI privacy filter, **off by default**, requires 16 GB RAM and `omna smart on` to run). With no argument, shows whether it is on or off. |
 | `omna categories [on\|off NAME...]` | What Omna masks. `omna categories off PHONE` lets phone numbers through; `on` undoes it. Categories: `PERSON EMAIL PHONE ADDRESS GOV_ID FINANCIAL HEALTH EMPLOYMENT DIGITAL BIRTH`. **Secrets (API keys, passwords, tokens) are always masked and cannot be switched off.** |
 | `omna stop` / `omna ensure` | Stop the background proxy / start it if it is not running (the Claude Code hook calls this). |
 | `omna help` / `omna help all` | The commands most people need, in plain words / every command by topic. |
 | `omna status [--details]` | Is Omna on, and what is protected? Today's numbers. `--details`: everything, for when something is wrong. |
 | `omna menubar` | Mac status icon (starts automatically): today's counts, Recent, pause/resume, Settings (**File uploads**, **Restore on reply** — one switch for every app, off by default — Launch at login, **Never hide** and **Always mask** — your two word lists) and Export Proof Report. Settings take effect on the next request — no restart. |
-| `omna log [-n 20] [--verify] [--json]` | Local receipts. `--verify` checks the hash chain (e.g., `omna log --verify` → `OK: 3 receipts, chain intact`). |
+| `omna log [-n 20] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--verify] [--json]` | Local receipts. Filter by date with `--since` / `--until` (inclusive). `--verify` checks the hash chain (e.g., `omna log --verify` → `OK: 3 receipts, chain intact`). |
 | `omna report [--days 7] [--json] [--html FILE]` | Weekly summary from the receipts: requests enabled, secrets hidden, personal data masked, destinations, chain status, masking speed. |
 | `omna report --export FILE` | Write a **counts-only** copy of that report, safe to hand to a company admin — numbers plus your org/department tags. No prompt text, no real values, no usernames, no file paths, no app names. |
 | `omna report --merge FILE...` | Add up exported files into one company view plus a per-department view. A machine whose file is collected twice is counted once. |
 | `omna enroll [--org NAME] [--dept NAME] [--forget]` | Tag this machine so its exports can be grouped. With no arguments, shows the current tags. Nothing is sent anywhere — see below. |
 | `omna enroll --key KEY …` | Join your company, from the install line your Omna admin gives you. The company sees counts, never text; `omna enroll` shows exactly what, and what it decides. `omna enroll --forget` leaves. |
-| `omna mask [TEXT or -]` | Mask a string or stdin. |
+| `omna mask [--smart] [--counts] [--explain] [--realistic] [TEXT or -]` | Mask a string or stdin. `--smart` turns on smart masking for that call, `--counts` also says how many of each kind were hidden, `--explain` prints what was hidden and why something was not, and `--realistic` uses realistic made-up values instead of numbered tokens. |
 | `omna style [tokens\|realistic]` | How a masked value is written: a numbered token (the default, every door) or a realistic fake value (your browser only — refused for anything that writes files). Prints what changed and which doors it affects. |
 | `omna allow VALUE` | **Never hide**: leave this exact word or value visible from now on (a false alarm). Same list as Never hide in the menu bar and the Omna Chrome extension. Worked example: [docs/allow-false-positive.md](docs/allow-false-positive.md). |
 | `omna mask-always VALUE [--label NAME]` | Always mask this value (a client or project name). The stand-in uses the label: `--label CLIENT` gives `[CLIENT_1]` (default `CLIENT`; capital letters and `_` only). `VALUE` needs at least 2 characters. The same word is never on both lists: your latest choice wins, and Omna says it moved the word. |
@@ -531,7 +543,7 @@ always exactly one masker per message, and the two never swap each other's value
 ## What it refuses
 
 A request Omna cannot read (a new format, compression, anything unexpected) goes as it is, and the receipt says `file-not-masked:could-not-read` (counted as "Sent as-is"). The one thing Omna refuses (`400 omna_refused`, never forwarded) is a request where it CAN read a **secret** and fails to hide it. What that looks like from start to finish: [docs/refused-request.md](docs/refused-request.md).
-Uploads (`/v1/files` and other non-JSON bodies) are masked like an attached file: text, code, Word and Excel are masked; audio, video and anything Omna cannot read go as they are and the receipt says `file-not-masked:<kind>` or `passthrough:<why>`. With **File uploads** switched off (menu bar → Settings), every file goes as it is and the receipt says `file-not-masked:uploads-off`. A file's **name** is never changed; what is inside it is masked. On a Mac, a PDF or picture has each value blacked out and stays a PDF or picture. Pictures and PDFs **inside an agent's request** (base64) are never changed, and the receipt names them the same way.
+Uploads (`/v1/files` and other non-JSON bodies) are masked like an attached file: text, code, Word and Excel are masked; audio, video and anything Omna cannot read go as they are and the receipt says `file-not-masked:<kind>` or `passthrough:<why>`. With **File uploads** switched off (menu bar → Settings), every file goes as it is and the receipt says `file-not-masked:uploads-off`. A file's **name** is never changed; what is inside it is masked. On a Mac, a PDF or picture has each value blacked out and stays a PDF or picture. The same goes for a picture **inside an agent's request** (base64). A PDF inside an agent's request is never changed, and the receipt names it.
 If the proxy is not running, the tool's requests fail to connect: nothing leaves unmasked.
 If masking itself fails at the system door (an engine error, a full disk), the message goes as it is and the
 receipt says `file-not-masked:could-not-read` (counted as "Sent as-is") — unless Omna can still see a secret in it:
@@ -573,14 +585,14 @@ non-stop work so a long job does not overheat a fanless Mac; a 2-minute rest bri
 ## Where masking stops
 
 Every limit, and what happens past it. Omna never pretends a file was masked: anything it could not
-mask goes as it is, `omna log` says `NOT masked: ...`, and `omna report` counts it under **Sent as-is**: zip and other compressed files, unknown file types, a Word/Excel file that cannot be opened, a value left in a hidden place of a Word/Excel file (formula, sheet name, link, property), pictures inside a Word/Excel file, scanned PDF pages, a value in a PDF's properties or comments, and pictures or PDFs inside an agent's request.
+mask goes as it is, `omna log` says `NOT masked: ...`, and `omna report` counts it under **Sent as-is**: zip and other compressed files, unknown file types, a Word/Excel file that cannot be opened, a value left in a hidden place of a Word/Excel file (formula, sheet name, link, property), pictures inside a Word/Excel file, scanned PDF pages, a value in a PDF's properties or comments, and PDFs inside an agent's request.
 
 | What you send | Masked? | Limit | Past the limit |
 |---|---|---|---|
 | Messages from AI tools, chat sites and agents | Yes | none | — |
 | Text, `.env`, code files | Yes, same format | none | — |
 | Word `.docx`, Excel `.xlsx` / `.xlsb` / `.xls`, LibreOffice `.odt` / `.ods`, `.rtf` | Yes, inside the file — formatting kept | 200 MB unzipped | goes as it is, logged |
-| Pictures, screenshots | **Mac only** — each line holding a value is blacked out | 100 MB per picture; a rotated photo is not masked | goes as it is, logged |
+| Pictures, screenshots | **Mac only** — each line holding a value is blacked out | 100 MB per picture, or 5 MB once blacked out inside an agent's request; a rotated photo is not masked | goes as it is, logged |
 | PDF | **Mac only** — a page holding a value becomes a picture with black boxes (the text under it is removed); clean pages untouched | 2,000 pages; locked PDFs are not masked | goes as it is, logged |
 | Old Word `.doc`, Excel 95 and older `.xls`, PowerPoint | Not yet | — | goes as it is, logged |
 | Linux: pictures and PDFs | Not yet | — | goes as it is, logged |
@@ -647,7 +659,7 @@ upload is refused, never sent.
 
 ## Free vs paid
 
-Everything in this repository is free. The paid layer, for teams, is the proof: a signed weekly evidence pack
+Everything in this repository is free. The paid layer, for one person or a team, is the proof: a signed weekly evidence pack
 built from these receipts, per-machine coverage, and org-wide rulesets. See a sample at
 [omna.dev/sample-report](https://omna.dev/sample-report).
 

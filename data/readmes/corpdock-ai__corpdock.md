@@ -1,4 +1,4 @@
-> **[在线体验企坞管理后台 →](https://corpdock.43-153-62-27.sslip.io:80/)**<br>
+> **[在线体验企坞管理后台 →](https://corpdock.43-153-62-27.sslip.io:80/)**　·　[使用手册](https://corpdock.43-153-62-27.sslip.io:80/docs/)　·　[功能与设置速查册 PDF](https://corpdock.43-153-62-27.sslip.io:80/docs/quick.pdf)<br>
 > **登录方式**　填写手机号或微信号，称呼选填。点击「立即体验」，系统自动创建体验账号，直接进入经营驾驶舱。<br>
 > **账号密码**　无需用户名、密码或验证码，也不用点「管理员登录」。<br>
 > 每人可体验 7 天，含 20 次示例对话。请使用演示数据，勿填写真实 API Key 或上传敏感文件。
@@ -421,11 +421,9 @@ make backup     # 一键导出 PG17 灾备包与 SHA-256 校验清单
 
 ---
 
-## corpdock-ai 开源生态
+## Star 成长图
 
-- **[CorpDock（企坞）](https://github.com/corpdock-ai/corpdock)** — 面向中小企业的轻量开源企业级 AI Agent 办公工作台（`Go 1.26` · `React 19` · `pgvector` · 断网容器沙箱 · 飞书/钉钉/企微三端融合）
-- **[DockBridge（坞桥）](https://github.com/corpdock-ai/dockbridge)** — 100% 开源零 Hook 企业微信自托管无障碍 IM 网关（原生 `Kotlin` · `Go` WebSocket Hub · 多模态 Agent 桥接）
-- **[tencent-fde-tccp-prep](https://github.com/corpdock-ai/tencent-fde-tccp-prep)** — 腾讯云人工智能前沿部署工程师（FDE / TCCP）开源刷题与模拟考试系统（800 题全开源 · Docker 一键部署）
+[![CorpDock 的 GitHub Star 增长趋势](https://api.star-history.com/svg?repos=corpdock-ai/corpdock&type=Date)](https://www.star-history.com/#corpdock-ai/corpdock&Date)
 
 ## 开源协议
 

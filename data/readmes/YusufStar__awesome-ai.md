@@ -3,10 +3,10 @@
 # Awesome AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **A curated, hand-checked list of AI tools, MCP servers, agent skills and open models.**
-616 entries in 15 categories, 620 with a copy-paste setup command.
+630 entries in 15 categories, 649 with a copy-paste setup command.
 
-[![Entries](https://img.shields.io/badge/entries-616-6366f1?style=flat-square)](#-contents)
-[![Setup commands](https://img.shields.io/badge/setup%20commands-620-0ea5e9?style=flat-square)](SECURITY.md)
+[![Entries](https://img.shields.io/badge/entries-630-6366f1?style=flat-square)](#-contents)
+[![Setup commands](https://img.shields.io/badge/setup%20commands-649-0ea5e9?style=flat-square)](SECURITY.md)
 [![MCP server](https://img.shields.io/badge/MCP-server-84cc16?style=flat-square)](#-use-this-list-from-your-ai)
 [![Updated twice a week](https://img.shields.io/github/last-commit/YusufStar/awesome-ai?style=flat-square&label=updated)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/YusufStar/awesome-ai?style=flat-square&color=f59e0b)](https://github.com/YusufStar/awesome-ai)
@@ -16,7 +16,7 @@
 
 [🌐 **Browse the website**](https://awesome-ai.yusufstar.com) · [🔌 Connect your AI](#-use-this-list-from-your-ai) · [📰 Changelog](CHANGELOG.md) · [🤝 Contribute](CONTRIBUTING.md) · [💖 Sponsor](https://github.com/sponsors/YusufStar)
 
-<sub>Last updated: 2026-12-25 · Every link checked by hand and by a weekly link checker.</sub>
+<sub>Last updated: 2026-12-28 · Every link checked by hand and by a weekly link checker.</sub>
 
 </div>
 
@@ -111,8 +111,8 @@ The server is read-only: it returns commands, and your agent shows them to you b
 | 🔎 | [Search & Research](#search--research) | 7 |
 | ✍️ | [Writing & Productivity](#writing--productivity) | 9 |
 | 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 25 |
-| 🔌 | [MCP Servers](#mcp-servers) | 176 |
-| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 104 |
+| 🔌 | [MCP Servers](#mcp-servers) | 180 |
+| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 114 |
 | 🤖 | [Agent Frameworks](#agent-frameworks) | 15 |
 | 🧠 | [Open Models & Local AI](#open-models--local-ai) | 19 |
 | 🛠️ | [LLM Developer Tools](#llm-developer-tools) | 20 |
@@ -460,6 +460,10 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [Snyk Studio MCP](https://github.com/snyk/studio-mcp) - Snyk's local server, part of the Snyk CLI, that lets agents run code, dependency, IaC, container, secret and SBOM scans and check package health. `Freemium`
 - [Bitrise MCP Server](https://github.com/bitrise-io/bitrise-mcp) - Bitrise's server for its mobile CI/CD API, covering apps, builds, artifacts and workspace members, available hosted with OAuth sign-in or as a local server. `OSS`
   - Claude Code: `claude mcp add --transport http bitrise "https://mcp.bitrise.io/?toolset=all"`
+- [Quarkus Agent MCP](https://github.com/quarkusio/quarkus-agent-mcp) - Quarkus project's standalone server that lets agents create Quarkus apps, control their lifecycle, read extension skills, proxy Dev MCP tools and search the docs. `OSS`
+  - Claude Code: `claude plugin marketplace add quarkusio/quarkus-agent-mcp`
+  - Claude Code: `claude plugin install quarkus-agent@quarkus-tools`
+  - Claude Code: `claude mcp add -s user quarkus-agent -- jbang quarkus-agent-mcp@quarkusio`
 
 ### Databases & Data
 
@@ -581,6 +585,9 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [Panther MCP Server](https://github.com/panther-labs/mcp-panther) - Panther's server for its cloud SIEM, letting an agent write and tune detections, query security logs in the data lake and triage alerts. `Paid`
 - [Kong Konnect MCP Server](https://developer.konghq.com/konnect-platform/konnect-mcp/) - Kong's hosted regional server for querying Konnect gateway entities, tracing API performance, querying traffic analytics, searching Kong docs and editing Dev Portal pages. `Paid`
 - [Argo CD MCP Server](https://github.com/argoproj-labs/mcp-for-argocd) - Argo project server for listing, inspecting, creating and syncing Argo CD applications and reading their logs, events and resource trees. `OSS`
+- [Fastly MCP Server](https://github.com/fastly/mcp) - Fastly's server for its API that lets agents look up services, check traffic, manage dictionaries and ACLs, and purge or change configuration through search, inspect and execute tools. `OSS`
+  - Claude Code: `claude mcp add fastly -- bunx -p @fastly/mcp fastly-mcp`
+- [Alibaba Cloud Ops MCP Server](https://github.com/aliyun/alibaba-cloud-ops-mcp-server) - Alibaba Cloud's server for operating ECS, VPC, RDS, OSS and Cloud Monitor resources and deploying applications to ECS instances. `OSS`
 
 ### Productivity & Knowledge
 
@@ -647,6 +654,8 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [Basecamp MCP](https://basecamp.com/ai) - Basecamp's hosted server for projects, to-dos, card tables, message boards, docs, schedules and Campfire chats. `Freemium`
   - Claude Code: `claude mcp add --transport http basecamp https://mcp.basecamp.com/mcp`
 - [Evernote MCP](https://dev.evernote.com/mcp) - Evernote's hosted server for searching, reading and creating notes, notebooks, tags, tasks and attachments, in beta. `Freemium`
+- [Eventtia MCP](https://www.eventtia.com/mcp-server/) - Eventtia's hosted server for managing events, attendees, registrations, agendas, check-ins and payments on the event platform. `Paid`
+  - Claude Code: `claude mcp add --transport http eventtia https://connect-mcp.eventtia.com/mcp`
 
 ### Design & Creative
 
@@ -895,6 +904,40 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
 - [Runway Dev Skills](https://github.com/runwayml/skills) - Runway's plugin of skills and an MCP server for building video, image and audio generation into apps with the Runway API, model routers, recipes and real-time avatars. `OSS`
   - Claude Code: `claude plugin marketplace add runwayml/skills`
   - Claude Code: `claude plugin install runway-api@runway-dev`
+- [Twilio Skills](https://github.com/twilio/ai) - Twilio's Agent Skills for messaging, voice, Verify, email and compliance, bundled in a Claude Code plugin with the Twilio docs MCP server. `OSS`
+  - Claude Code: `/plugin marketplace add twilio/ai`
+  - Claude Code: `/plugin install twilio-developer-kit@twilio`
+  - Codex: `codex mcp add twilio-docs --url https://mcp.twilio.com/docs`
+- [Netlify Skills](https://github.com/netlify/context-and-tools) - Netlify's Agent Skills for Functions, Edge Functions, Blobs, the database, Image CDN, Identity, deploys and the AI Gateway. `OSS`
+  - npx: `npx @netlify/skills@latest add --all`
+  - Claude Code: `/plugin marketplace add netlify/context-and-tools`
+  - Claude Code: `/plugin install netlify-skills@netlify-context-and-tools`
+- [Confluent Agent Skills](https://github.com/confluentinc/agent-skills) - Confluent's Agent Skills for Kafka clients, Kafka Streams, Flink SQL and UDFs, Schema Registry, CDC pipelines with Tableflow and MSK migrations. `OSS`
+  - Claude Code: `/plugin marketplace add confluentinc/agent-skills`
+  - Claude Code: `/plugin install streaming-skills-plugin@confluent-agent-skills`
+  - npx: `npx skills add confluentinc/agent-skills`
+- [You.com Agent Skills](https://github.com/youdotcom-oss/agent-skills) - You.com's plugin of skills and remote MCP servers for live web search, page extraction, cited multi-source research and financial data. `Freemium`
+  - Claude Code: `/plugin marketplace add youdotcom-oss/agent-skills`
+  - Claude Code: `/plugin install you@you-com`
+  - npx: `npx skills add youdotcom-oss/agent-skills`
+- [WorkOS Skills](https://github.com/workos/skills) - WorkOS's Agent Skills and reference files for AuthKit, SSO, Directory Sync, RBAC, Vault, audit logs and migrations from other auth providers. `OSS`
+  - npx: `npx skills add workos/skills`
+- [Together AI Skills](https://github.com/togethercomputer/skills) - Together AI's Agent Skill for its platform, covering chat and batch inference, fine-tuning, images, video, audio, sandboxes, dedicated endpoints and GPU clusters. `OSS`
+  - npx: `npx skills add togethercomputer/skills`
+  - Gemini CLI: `gemini extensions install https://github.com/togethercomputer/skills.git --consent`
+- [Falcon Foundry Skills](https://github.com/CrowdStrike/foundry-skills) - CrowdStrike's plugin of skills and hooks for building Falcon Foundry apps with API integrations, workflows, UI extensions, functions and AI agents. `OSS`
+  - Claude Code: `/plugin install crowdstrike-falcon-foundry`
+  - Codex: `codex plugin add crowdstrike-falcon-foundry@openai-api-curated`
+- [RevenueCat AI Toolkit](https://github.com/RevenueCat/ai-toolkit) - RevenueCat's plugin with its MCP server and skills for configuring in-app purchase products, entitlements and offerings, and reading revenue and experiment data. `OSS`
+  - Claude Code: `claude plugins marketplace add RevenueCat/ai-toolkit`
+  - Claude Code: `claude plugins install revenuecat`
+  - Codex: `codex plugin marketplace add RevenueCat/ai-toolkit`
+- [Base44 Skills](https://github.com/base44/skills) - Base44's Agent Skills for creating and deploying Base44 apps with its CLI and JavaScript SDK, and for troubleshooting them from logs. `OSS`
+  - Claude Code: `/plugin marketplace add base44/skills`
+  - Claude Code: `/plugin install base44@base44-skills`
+  - npx: `npx skills add base44/skills`
+- [FiftyOne Skills](https://github.com/voxel51/fiftyone-skills) - Voxel51's Agent Skills for computer vision datasets in FiftyOne, covering import and export, duplicates, model inference and evaluation, embeddings and curation. `OSS`
+  - Claude Code: `/plugin marketplace add voxel51/fiftyone-skills`
 
 ### Skill Managers & Directories
 
@@ -983,57 +1026,4 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
   - Homebrew: `brew install --cask msitarzewski/agency-agents/agency-agents`
 - [claude-mem](https://github.com/thedotmack/claude-mem) - Persistent memory plugin that records session observations through hooks and loads a compact index of them into later sessions. `OSS`
   - npx: `npx claude-mem install`
-- [wshobson/agents](https://github.com/wshobson/agents) - Marketplace of 93 plugins with 199 agents, 185 skills and 103 commands, generated for Claude Code, Codex, Cursor and other harnesses. `OSS`
-  - Claude Code: `/plugin marketplace add wshobson/agents`
-  - Claude Code: `/plugin install python-development@claude-code-workflows`
-- [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) - Multi-agent orchestration plugin for Claude Code with autopilot and team modes. `OSS`
-  - Claude Code: `/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode`
-  - Claude Code: `/plugin install oh-my-claudecode`
-- [Claude Code Templates](https://github.com/davila7/claude-code-templates) - Open catalog and CLI for installing Claude Code skills, subagents, slash commands, hooks, MCP servers and settings. `OSS`
-  - npx: `npx claude-code-templates@latest`
-- [Claude HUD](https://github.com/jarrodwatts/claude-hud) - Claude Code statusline plugin showing context usage, rate limits, active tools, running agents and todo progress. `OSS`
-  - Claude Code: `/plugin marketplace add jarrodwatts/claude-hud`
-  - Claude Code: `/plugin install claude-hud`
-- [Awesome Claude Code Subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) - VoltAgent's collection of specialized Claude Code subagents across 10 categories, packaged as installable plugins. `OSS`
-  - Claude Code: `claude plugin marketplace add VoltAgent/awesome-claude-code-subagents`
-- [Ponytail](https://github.com/DietrichGebert/ponytail) - Skill and plugin that makes coding agents reuse existing code, the standard library and native features before writing new code. `OSS`
-  - Claude Code: `/plugin marketplace add DietrichGebert/ponytail`
-  - Claude Code: `/plugin install ponytail@ponytail`
-- [Understand Anything](https://github.com/Egonex-AI/Understand-Anything) - Claude Code plugin that builds an explorable knowledge graph of a codebase with a multi-agent pipeline and a local dashboard. `OSS`
-  - Claude Code: `/plugin marketplace add Egonex-AI/Understand-Anything`
-  - Claude Code: `/plugin install understand-anything`
-  - Copilot CLI: `copilot plugin install Egonex-AI/Understand-Anything:understand-anything-plugin`
-
-### Rules & Instruction Files
-
-- [AGENTS.md](https://agents.md) - Open Markdown format for giving coding agents project instructions, stewarded by the Agentic AI Foundation under the Linux Foundation. `OSS`
-- [Claude Code Memory (CLAUDE.md)](https://code.claude.com/docs/en/memory) - Official documentation for CLAUDE.md files, AGENTS.md support, .claude/rules and auto memory in Claude Code. `Free`
-  - Claude Code: `/init`
-- [Karpathy-Inspired Claude Code Guidelines](https://github.com/multica-ai/andrej-karpathy-skills) - Single CLAUDE.md file of coding guidelines derived from Andrej Karpathy's observations on LLM coding pitfalls. `OSS`
-- [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) - Reference repository of Claude Code concepts, tips and workflows for CLAUDE.md, skills, subagents, commands and hooks. `OSS`
-- [Awesome GitHub Copilot](https://github.com/github/awesome-copilot) - GitHub's community-created collection of custom instructions, agents, skills, hooks and plugins for GitHub Copilot. `OSS`
-  - Copilot CLI: `copilot plugin marketplace add github/awesome-copilot`
-- [awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules) - Collection of Cursor project rule files (.mdc) organized by framework, language and workflow. `OSS`
-
-### Curated Lists
-
-- [awesome-claude-skills (Composio)](https://github.com/ComposioHQ/awesome-claude-skills) - Curated list of Claude Skills and plugins that also work across Codex, Cursor, Gemini CLI and other agents. `OSS`
-- [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) - Hand-picked list of Claude Code skills, agents, status lines, hooks, slash commands and tooling. `Free` `NC`
-- [awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) - Curated list of official and community Agent Skills from engineering teams, compatible with many coding agents. `OSS`
-
-**[⬆ back to top](#-contents)**
-
-## 🤖 <a name="agent-frameworks"></a>Agent Frameworks
-
-SDKs and frameworks for building your own agents, and agents that drive a browser or a desktop.
-
-### Frameworks & SDKs
-
-- [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) - The agent harness behind Claude Code, packaged as Python and TypeScript SDKs for building custom agents. `Free`
-  - npm: `npm install @anthropic-ai/claude-agent-sdk`
-  - pip: `pip install claude-agent-sdk`
-- [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) - Lightweight Python framework for multi-agent workflows with handoffs, guardrails and tracing. `OSS`
-  - pip: `pip install openai-agents`
-- [LangGraph](https://github.com/langchain-ai/langgraph) - Low-level framework for building stateful, long-running agents as graphs. `OSS`
-  - pip: `pip install -U langgraph`
-- [CrewAI](https://g
+- [wshobson/agents](https://github.com/wshobson/a

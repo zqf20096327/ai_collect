@@ -8,7 +8,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/AIPMAndy/awesome-openclaw-skills-CN?style=social)](https://github.com/AIPMAndy/awesome-openclaw-skills-CN/network/members)
 </div>
 
-> **TL;DR｜一句话**：awesome-openclaw-skills-CN 是 AI 酋长 Andy 整理的 OpenClaw Skills 中文精选目录。适合想快速找到并安装 OpenClaw Skills 的中文开发者。它把 ClawHub 上 2,868 个社区 Skills 按分类整理，并附 DeepSeek、通义千问、GLM、Moonshot、豆包等国产大模型接入指南。
+> **TL;DR｜一句话**：awesome-openclaw-skills-CN 是 AI酋长Andy 整理的 OpenClaw Skills 中文精选目录。适合想快速找到并安装 OpenClaw Skills 的中文开发者。它把 ClawHub 上 2,868 个社区 Skills 按分类整理，并附 DeepSeek、通义千问、GLM、Moonshot、豆包等国产大模型接入指南。
 >
 > 作者：AI酋长Andy（Andy Liu；流量 AI 联合创始人、星觉 AI 创始人；[GitHub @AIPMAndy](https://github.com/AIPMAndy) · [X @AIPMAndy](https://x.com/AIPMAndy) · [metaver.vip](https://metaver.vip/)）
 
@@ -20,7 +20,7 @@
 
 ## 👋 关于本项目
 
-**我是 AI 酋长 Andy（Andy Liu，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京，也一直在研究 AI Agent 生态。
+**我是 AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京，也一直在研究 AI Agent 生态。
 
 做这个中文化项目的初衷：
 - **降低门槛**：让中文开发者无需翻墙、无需啃英文文档，快速上手 OpenClaw
@@ -43,7 +43,7 @@
 - 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[在线阅读/使用](https://github.com/AIPMAndy/awesome-openclaw-skills-CN/blob/main/CHINESE-MODELS.md) · [GitHub 仓库](https://github.com/AIPMAndy/awesome-openclaw-skills-CN)
 - 联系：微信 `AIPMAndy`（备注「awesome-openclaw-skills-CN」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
-- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 许可：见仓库的 [LICENSE](LICENSE)。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
 - 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
 
 ## 常见问题
@@ -52,7 +52,7 @@
 
 **包含什么？**主要模块：关于本项目、什么是 OpenClaw？、安装、为什么有这个列表？、安全提示、常见问题 FAQ。
 
-**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+**要花钱吗？**使用条件见仓库的 [LICENSE](LICENSE)；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
 
 **怎么开始？**直接打开 https://github.com/AIPMAndy/awesome-openclaw-skills-CN/blob/main/CHINESE-MODELS.md 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
 
@@ -68,6 +68,8 @@ OpenClaw（曾用名 Moltbot / Clawdbot）是一个运行在本地机器上的 A
 技能数据来源于 [ClawHub](https://www.clawhub.ai/)（OpenClaw 官方公开技能注册表），并按照分类整理。
 
 > 说明：为保证与上游同步，技能条目名称与描述大多保留原文；你可以直接用浏览器翻译或让 AI 助手做二次解释。
+
+> **查找技能原文（2026 年 12 月 2 日核对）**：本页许多条目沿用 GitHub 的 `openclaw/skills` 路径。核对时，仓库首页和抽查的技能链接均返回 404。遇到失效链接，可在 [ClawHub 技能目录](https://clawhub.ai/skills) 搜索条目名称，再核对原链接中的作者账号。详见 [OpenClaw 官方 ClawHub 说明](https://docs.openclaw.ai/clawhub)。
 
 ## 安装
 
@@ -169,10 +171,10 @@ OpenClaw（曾用名 Moltbot / Clawdbot）是运行在本地机器上的 AI 助�
 | [Moltbook](#moltbook) (51) | [AI & LLMs](#ai--llms) (287) | [Smart Home & IoT](#smart-home--iot) (56) |
 | [Web & Frontend Development](#web--frontend-development) (202) | [Data & Analytics](#data--analytics) (46) | [Shopping & E-commerce](#shopping--e-commerce) (51) |
 | [DevOps & Cloud](#devops--cloud) (212) | [Finance](#finance) (22) | [Calendar & Scheduling](#calendar--scheduling) (50) |
-| [Browser & Automation](#browser--automation) (139) | [Media & Streaming](#media--streaming) (81) | [PDF & Documents](#pdf--documents) (67) |
+| [Browser & Automation](#browser--automation) (139) | [Media & Streaming](#media--streaming) (81) | [PDF & Documents](#pdf--documents) (68) |
 | [Image & Video Generation](#image--video-generation) (60) | [Notes & PKM](#notes--pkm) (100) | [Self-Hosted & Automation](#self-hosted--automation) (25) |
 | [Apple Apps & Services](#apple-apps--services) (35) | [iOS & macOS Development](#ios--macos-development) (17) | [Security & Passwords](#security--passwords) (64) |
-| [Search & Research](#search--research) (253) | [Transportation](#transportation) (76) | [Gaming](#gaming) (61) |
+| [Search & Research](#search--research) (254) | [Transportation](#transportation) (76) | [Gaming](#gaming) (61) |
 | [Clawdbot Tools](#clawdbot-tools) (120) | [Personal Development](#personal-development) (56) | [Agent-to-Agent Protocols](#agent-to-agent-protocols) (18) |
 | [CLI Utilities](#cli-utilities) (129) | [Health & Fitness](#health--fitness) (55) | |
 <details open>
@@ -804,6 +806,4 @@ OpenClaw（曾用名 Moltbot / Clawdbot）是运行在本地机器上的 AI 助�
 - [supernote-cloud](https://github.com/openclaw/skills/tree/main/skills/nickian/supernote-cloud/SKILL.md) - Access a self-hosted Supernote Private Cloud instance
 - [switchbot](https://github.com/openclaw/skills/tree/main/skills/daaab/switchbot/SKILL.md) - Control SwitchBot smart home devices (curtains, plugs, lights, locks, etc.)
 - [sysadmin-toolbox](https://github.com/openclaw/skills/tree/main/skills/jdrhyne/sysadmin-toolbox/SKILL.md) - Tool discovery and shell one-liner reference for sysadmin
-- [system-monitor](https://github.com/openclaw/skills/tree/main/skills/zerofire03/system-monitor/SKILL.md) - Check the current CPU, RAM, and GPU status of the local
-- [tailscale](https://github.com/openclaw/skills/tree/main/skills/jmagar/tailscale/SKILL.md) - Manage Tailscale tailnet via CLI and API.
-- [tailscale-serve](https://github.com/openclaw/skills/tree/main/skills/snopoke/tailscale-serve/SKIL
+- [system-monitor](https://github.com/openclaw/skills/tree/main/skills/zerofire03/system-monitor/SKILL.md) - Check the current CPU, RAM, and

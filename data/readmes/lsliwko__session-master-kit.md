@@ -8,7 +8,7 @@
 ![Platforms: macOS, Linux, Windows](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748b)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-4f46e5)](LICENSE)
 
-**Version 15.8.0** · [Technical Report (arXiv)](https://arxiv.org/abs/2612.39690) · [Quick start](#quick-start) · [Handoff](#what-happens-on-handoff) · [Dashboard](#dashboard) · [Providers](#supported-agents) · [Privacy](#data-privacy-and-limits) · [Engineering](#engineering) · [Manual](INSTRUCTIONS.md)
+**Version 15.12.0** · [Technical Report (arXiv)](https://arxiv.org/abs/2612.39690) · [Quick start](#quick-start) · [Handoff](#what-happens-on-handoff) · [Dashboard](#dashboard) · [Providers](#supported-agents) · [Privacy](#data-privacy-and-limits) · [Engineering](#engineering) · [Manual](INSTRUCTIONS.md)
 
 </div>
 
@@ -35,7 +35,7 @@ git clone https://github.com/lsliwko/session-master-kit.git
 python3 -I session-master-kit/session-master-kit/installer.py setup /path/to/project
 ```
 
-**2. Add your rules.** Switch to the target project, copy `session-master-kit/templates/hard-rules.md` to `docs/hard-rules.md`, and fill in your constraints. Paste the [agent rules](INSTRUCTIONS.md#project-rules-to-paste) into `AGENTS.md` or `CLAUDE.md`, and add the [session start lines](INSTRUCTIONS.md#session-start) to your start instructions.
+**2. Add your rules.** Switch to the target project, fill in your constraints at the end of `docs/hard-rules.md` (the install creates it from `session-master-kit/templates/starter/docs/hard-rules.md`; a file of yours is kept). Paste the [agent rules](INSTRUCTIONS.md#project-rules-to-paste) into `AGENTS.md` or `CLAUDE.md`, and add the [session start lines](INSTRUCTIONS.md#session-start) to your start instructions.
 
 <details>
 <summary><b>Other ways to install</b> (global command, manual install, configuration, search)</summary>
@@ -88,6 +88,8 @@ python3 -I session-master-kit/master.py report --weekly --by task
 | **One master lock**<br>One session coordinates at a time. Older sessions report through a shared inbox. | **Tasks and questions**<br>Numbered `T<n>` and `Q<n>` threads with history, stored in project files. | **Written briefs**<br>Templates include project rules, work folder, and status file. Workers return short reports. |
 | **Local search indexes**<br>Look up a doc section or code symbol in SQLite instead of reading whole files. | **Token accounting**<br>Tracks tokens, time, and estimated cost per task, agent, model, and provider. | **Handover support**<br>Handover files and inbox messages survive restarts and context resets. |
 | **Parallel working copies**<br>Isolate agents in separate copies, merge in order, and test after each merge. | **Quota checks**<br>Uses cached allowance data to warn when low or suggest another provider. | [**Plugins**](INSTRUCTIONS.md#plugins)<br>Extend commands, observers, and checks in `session-master-kit/plugins/`. |
+
+**Joint reviews.** Finished changes can be joined on one copy, tested together and reviewed together instead of one by one. The reviewer checks how the changes work with each other and plants faults in each change to see whether its tests catch them. Use `batch add JOB`, `batch run N` and `batch review N`; the review step needs the setting `batch.review` ([commands](INSTRUCTIONS.md#commands)).
 
 ## How it works
 
@@ -151,7 +153,7 @@ Open the printed URL (default [http://localhost:8765](http://localhost:8765)). T
 
 <p align="center"><sub>Questions and open tasks, shown with demo data.</sub></p>
 
-- **Inspect** open work with `status-all`, `t-list`, `t-trace N`, and `report`, or in the dashboard alongside context size, hourly tokens, cost, active processes, and file locks.
+- **Inspect** open work with `status-all`, `t-list`, `t-trace N`, and `report`, or in the dashboard alongside context size, hourly tokens and cost.
 - **Review a task** by opening its current details, then expand **History** for the sequence of changes.
 - **Check the ledger** in the **Ledger** panel. Review revision counts, snapshot activity, and lock timings, or open the active JSONL file in a new tab.
 - The **SQLite** panel leaves out the ledger databases (`.smk/db/<id>.sqlite` of the home, the index of the project ledger that the dashboard and question writers read; the JSONL file stays the source).
@@ -160,7 +162,7 @@ Open the printed URL (default [http://localhost:8765](http://localhost:8765)). T
 - Choose **Run consolidation check now** in the **SQLite** panel to check cached embeddings once without waiting for the daily scan. Matches reach the inbox like scheduled ones, and daily settings stay unchanged.
 - Open **SQLite → Consolidation history** to see completed consolidations, newest first. Each entry identifies the master, task, time, document kept, sources of duplicate material and result.
 - **Rebuild embeddings** with **Force rebuild embeddings** in the **SQLite** panel (under **Search and maintenance**) to regenerate vectors with the local model. The progress bar tracks Questions first, including archived conversations, then Docs. Search settings stay unchanged.
-- **See native agents** in **Context** and **Processes**. Native agents on Codex, Claude and Antigravity are matched to their registered jobs, so each agent is counted once.
+- **See native agents** in **Context** and with `status-all`. Native agents on Codex, Claude and Antigravity are matched to their registered jobs, so each agent is counted once.
 - **Ask and answer** via numbered threads. The master asks with `q-add`, you ask in the dashboard, `q-list` shows pending items, and `q-reply` or `q-reopen` continue the same thread.
 - **Edit and automate** tasks, priorities, answers, model tiers, and quota settings in the UI, or read the same data via `dashboard.py --json` and the [REST API](DASHBOARD-API.md).
 
@@ -223,13 +225,16 @@ Run each as `python3 -I session-master-kit/master.py COMMAND`. Use `help COMMAND
 | `workflow [RUN N]` | List workflow runs and name the task of one |
 | `t-add`, `t-amend`, `t-done`, `t-list` | Create, extend, close, and list tasks |
 | `q-add`, `q-list`, `q-answer`, `q-reply`, `q-reopen` | Open, list, answer, and continue numbered question threads |
+| `q-merge`, `q-split`, `q-similar` | Merge questions of one project, split one, find similar ones |
 | `brief JOB --task N` | Write a brief template and register its `tN-` agent name |
 | `agent-done AGENT --result good` | Close an agent run and record a verdict |
 | `copy JOB`, `merge-copies JOB...` | [Parallel working copies](INSTRUCTIONS.md#parallel-working-copies) and three-way merge |
+| `next show`, `merge-check TREE PATCH...` | The next version that finished patches are joined to, and a check of joined patches for lost lines |
 | `batch add JOB`, `batch run N`, `batch install N` | Finished changes of a project are [joined, tested and reviewed together](INSTRUCTIONS.md#commands) |
 | `t-trace N`, `t-history N` | Print task events, agents, decisions, and token usage |
 | `post`, `inbox` | Send and read durable messages across sessions and providers |
 | `report --weekly --by model`, `t-tokens` | Summarize tokens, duration, and estimated cost |
+| `daily-check`, `disk-use`, `outside`, `exclude-check` | Where time and tokens went, disk use of work files, files outside `.smk`, and whether backup and indexes skip `.smk` |
 | `context-tune` | Recommend [context limits](INSTRUCTIONS.md#context-limits-and-compaction) for master and sub-agents from recorded sessions |
 | `helper status` | Check the [optional local model](INSTRUCTIONS.md#helper-llm-optional-local-model) via `master.py helper status` |
 

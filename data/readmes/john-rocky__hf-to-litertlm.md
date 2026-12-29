@@ -33,11 +33,21 @@ uv run tools/fast/fast.py look model.litertlm                    # what would ch
 uv run tools/fast/fast.py file model.litertlm faster.litertlm
 ```
 
-This writes a second `.litertlm` file with the same weights and a new graph, checks it against the old one, and leaves yours as it is. How much a file gains depends on the model and on the file it starts from: a 4-bit G9v3-3B replies 1.25 times as fast on the GPU of an M5 Max, and some files gain little. See [what it changes and how to time both files](tools/fast/README.md). The same tool can write [a smaller 4-bit file](tools/fast/SMALLER.md) from the original model; answers can change then. It can also check whether a new file [has lost a language](tools/fast/LANGUAGES.md).
+This writes a second `.litertlm` file with the same weights and a new graph, checks it against the old one, and leaves yours as it is. How much a file gains depends on the model and on the file it starts from: a 4-bit G9v3-3B replies 1.25 times as fast on the GPU of an M5 Max, and some files gain little. See [what it changes and how to time both files](tools/fast/README.md). The same tool can write [a smaller 4-bit file](tools/fast/SMALLER.md) from the original model; answers can change then. It can also check whether a new file has lost [right answers](tools/fast/SMALLER.md#before-the-new-file-replaces-another) or [a language](tools/fast/LANGUAGES.md).
 
 The large Nemotron 3 and 3.5 models have a script of their own, [`nemotron_h_fast.py`](tools/nemotron_h_fast/README.md): on the GPU of an M5 Max, Nemotron 3.5 Lightning 30B-A3B then replies 1.29 times as fast.
 
 To change a file in place instead, with a way back and no room needed for a second one, there is [`decode_form.py`](docs/decode-form.md). It changes the reply part only, in files that already compute a layer's queries, keys and values with one matrix.
+
+## Make a finished `.tflite` file faster
+
+For speech, embedding and image models. In a clone of this repository (needs [uv](https://docs.astral.sh/uv/)):
+
+```bash
+uv run tools/faster_tflite/faster.py auto model.tflite --out trial
+```
+
+It works on the finished file alone, without the original model. `auto` tries the changes that the tool knows, compares the answers with those of the original after each one, times both, and writes `trial/model.new.tflite` if something helped. A model with one fixed length can gain most, by shorter forms for inputs that are mostly padding today. With `--backend gpu16` and inputs of your own, it also repairs the usual places where the 16-bit floats of a GPU give wrong answers. Every change is a command of its own too: see [which command for which problem](tools/faster_tflite/README.md#which-command-for-which-problem).
 
 ## Needle 3 text
 

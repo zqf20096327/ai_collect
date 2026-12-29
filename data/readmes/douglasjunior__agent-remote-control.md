@@ -37,6 +37,10 @@
 
 ## 💡 What is ARC?
 
+<p align="center">
+  <img src=".github/assets/demo.gif" alt="ARC in action: a request typed in the chat, a team of AI agents building the app, the app running live beside the chat, and the board following every task." width="100%">
+</p>
+
 AI coding agents are great, as long as you are sitting in front of the terminal that runs them. **Agent Remote Control (ARC)** is a desktop app that puts the agent CLIs you already use (Claude Code, Codex, Copilot, Cursor, Antigravity, OpenCode) behind a web interface and a Discord bot, and wraps them in a team of specialized agents. Ask for a feature from your phone and the team scopes it, plans it, writes the code, reviews it and opens the pull request, on your machine, with your repositories and your logins.
 
 **What you get**
@@ -138,7 +142,7 @@ You can skip the wizard; the choice is remembered, and Settings has the same opt
 A phone on the same Wi-Fi can also open ARC without remote access: set **Listen on** to `0.0.0.0` in Settings › Network and, after the restart, the QR code and link of each network address of your computer show right below it, on that computer only. The desktop app keeps its port from one start to the next, so the link stays the same. A server run from a terminal or Docker also prints a QR code of its LAN address at startup.
 
 > [!IMPORTANT]
-> Remote access loads the page from a **signaling server** that only introduces your phone to your computer; your messages travel end to end encrypted and never go through it. Whoever operates that server could still serve a page that reads your access token, so use one you trust, or [host your own](docs/remote-access.md). [Web interface and remote access](docs/WEB.md) explains the details and the public server the author offers, at your own risk.
+> Remote access loads the page from a **signaling server** that introduces your phone to your computer and receives the connection path when it opens. Your messages travel end to end encrypted and never go through it. Whoever operates that server could still serve a page that reads your access token, so use one you trust, or [host your own](docs/remote-access.md). [Web interface and remote access](docs/WEB.md) explains the details and the public server the author offers, at your own risk.
 
 ## 💬 Discord
 

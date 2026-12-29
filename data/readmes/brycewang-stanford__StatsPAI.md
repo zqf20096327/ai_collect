@@ -241,7 +241,7 @@ to a published design (`source == "simulated"`), including the
 Callaway–Sant'Anna `mpdta` panel used below; their numbers are not the numbers
 from the original data.
 
-At a glance: 2,278 registered functions across 99 submodules; 1128k LOC (core) + 762k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
+At a glance: 2,279 registered functions across 99 submodules; 1156k LOC (core) + 827k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
 
 ---
 
@@ -940,12 +940,12 @@ release; `sp.list_functions(validation_status=...)` gives the live numbers):
 
 | `validation_status` | Meaning | Functions |
 | --- | --- | ---: |
-| `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 1234 |
+| `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 1235 |
 | `validated` | known-truth simulation, published-number, coverage, or documented-convention evidence, but not in the main R/Stata harness | 154 |
 | `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 886 |
 | `experimental` | method or API may still change | 4 |
 
-In other words, 1,388 of the 2,278 registered functions carry numerical
+In other words, 1,389 of the 2,279 registered functions carry numerical
 evidence. Breadth is not the same as validation; check the tier of the
 functions you depend on.
 

@@ -1,346 +1,519 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/svg/argus-logo-horizontal-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/svg/argus-logo-horizontal.svg">
-  <img src="docs/assets/brand/svg/argus-logo-horizontal.svg" width="420" alt="Argus">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lbx154/Argus/main/docs/assets/brand/svg/argus-logo-horizontal-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/lbx154/Argus/main/docs/assets/brand/svg/argus-logo-horizontal.svg">
+  <img src="https://raw.githubusercontent.com/lbx154/Argus/main/docs/assets/brand/svg/argus-logo-horizontal.svg" width="420" alt="Argus">
 </picture>
 
 ### Persistent, reviewed autonomy for research and engineering
 
 Long-running agent work that can plan, execute, verify, pause, and continue beyond a single model turn.
 
-**Argus v0.4.1**
+**Argus v0.1.2 · Official Microsoft open-source release.**
 
-[![GitHub Stars](https://img.shields.io/github/stars/lbx154/Argus?style=flat-square)](https://github.com/lbx154/Argus/stargazers)
-[![License](https://img.shields.io/github/license/lbx154/Argus?style=flat-square)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![GitHub Stars](https://img.shields.io/github/stars/microsoft/ArgusAgent?style=flat-square)](https://github.com/microsoft/ArgusAgent/stargazers)
+[![License](https://img.shields.io/github/license/microsoft/ArgusAgent?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![arXiv](https://img.shields.io/badge/arXiv-2608.05144-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.05144)
 
-[Website](https://argusbot.cn) · [Getting Started](docs/getting-started.md) · [Video Demo](https://www.youtube.com/watch?v=i8Qy9HCboQE) · [Technical Report · arXiv:2608.05144](https://arxiv.org/pdf/2608.05144) · [WeChat Community](#wechat-community) · **English** / [简体中文](README.zh-CN.md)
+[Website](https://argusbot.cn) · [Video Demo](https://www.youtube.com/watch?v=i8Qy9HCboQE) · [Technical Report · arXiv:2608.05144](technical_report/argus-technical-report.pdf) · **English** / [简体中文](README.zh-CN.md)
 
-`Manager` → (`Planner` →) `Engineer` ⇄ `Reviewer`
+`Manager` → `Planner` → `Engineer` ⇄ `Reviewer`
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Repository channels:** **[microsoft/ArgusAgent](https://github.com/microsoft/ArgusAgent)**
-> is the official source repository;
-> **[lbx154/Argus](https://github.com/lbx154/Argus)** is the development preview.
-> Changes reach the official repository through synchronization.
+> **Repository status:** This is the official Argus release repository. Preview
+> updates are published at
+> **[lbx154/Argus](https://github.com/lbx154/Argus)**. Updates are synchronized
+> between both repositories; Watch or Star either repository to follow the
+> project.
 
-In this repository, **`main` is the stable source branch** and **`dev` is the
-development branch**. Target development PRs at `dev`; promote reviewed, validated
-changes to `main`. See [Contributing](CONTRIBUTING.md).
+## What is Argus?
 
-## The Driver–Harness Model
+Most agents are optimized for one conversation or one coding turn. Argus is built for work that lasts: it keeps state, separates execution from judgment, and resumes from verified progress instead of starting over.
 
-A **model** is an engine: it burns compute and puts out tokens. A **harness** is the
-drivetrain that couples those tokens to files, shells, compilers, GPUs, and tests. The
-**Driver** is the seat — choosing what to do next, judging whether the last result was
-any good, and knowing when to stop and ask. In every other agent system that seat holds a
-human, which is why the work stops when they go to bed.
+| Capability | What it means |
+|---|---|
+| **Persistent state** | Tasks, checkpoints, decisions, Skills, and evidence survive sessions and runtime upgrades. |
+| **Independent review** | Execution and verification stay separate; normal rounds end with a Reviewer judgment. |
+| **Four-role runtime** | Manager, Planner, Engineer, and Reviewer have distinct authority and responsibilities. |
+| **Real tool use** | Agents work through files, terminals, experiments, APIs, and inspectable artifacts. |
+| **Domain extensibility** | Verticals can define custom stages, tools, evidence requirements, and completion standards. |
+| **Multiple backends** | Run with GitHub Copilot CLI, Pi, Codex CLI, Claude Code, OpenCode, Grok Build, Qoder, or DeepSeek Harness. |
 
-**Argus takes the Driver's seat** and splits it across four roles. Every turn a role takes
-is a call to a coding-agent CLI you already use; Argus hands the work from role to role,
-delivers messages, records what happened, and keeps the permission boundary.
+## Runtime model
 
-| Role | What it does | Project files |
-|---|---|---|
-| **Manager** | Your one point of contact. Answers you and does small work itself; hands larger work whole to an Engineer, or to the Planner when one task cannot hold it; reports the result to you. | read and write |
-| **Planner** | Lays out work too large for one task as large tasks, each ending in a result you would open and waiting for the tasks whose results it needs; the rest start at once, an Engineer each. Reads each letter as it comes, while the others work, and decides what comes next. | read only |
-| **Engineer** | Carries one task through, then sends it to the Reviewer. | read and write |
-| **Reviewer** | Opens the result and judges it as you will when you open it: sends back to the Engineer what you would send back, and gives its judgment to whoever gave the task. Reruns the decisive check itself. | read only |
+| | Authority | Responsibility |
+|---:|---|---|
+| `01` | **Manager · Control** | Interprets operator intent, selects the workflow, and owns stage transitions. |
+| `02` | **Planner · Direction** | Chooses the next high-value task and defines the evidence it must produce. |
+| `03` | **Engineer · Execution** | Implements, researches, runs experiments, and creates inspectable artifacts. |
+| `04` | **Reviewer · Verification** | Independently checks correctness, evidence, limitations, and completion. |
 
-**Every hand-off is a letter.** Only the addressee is structured — the backend CLI holds
-the model's final answer to it — and the letter is free text, passed on as written. Its
-reader sees the project files and the letter, not the writer's conversation, so a letter
-that hands on work is that work's whole brief. You can read every letter; together they
-are the project's timeline. When the Manager hands you a result, its letter names the files,
-and the conversation shows them as a result card you open. You can write to the Manager at any time, also while the team
-works: it answers in its next turn and the team carries on. A role that needs something
-only you can decide writes to you, and the work waits for your answer. Argus never decides
-whether a task succeeded; the letters say so.
+A project can stop, resume, survive a runtime replacement, and continue from its latest verified position.
 
-Because the worker cannot grade its own work, nobody has to watch it: across 27 campaigns
-and 1,548 hours on the earlier Python runtime it needed a human research decision about **once every 310 hours**, at
-**95–99%** duty cycle. Everything else is in the
-**[technical report](https://arxiv.org/pdf/2608.05144)**.
+**Native backends:** `GitHub Copilot CLI` · `Pi` · `OpenAI Codex CLI` · `Claude Code` · `OpenCode` · `Grok Build` · `Qoder` · `DeepSeek Harness`
 
-**Skills.** Argus ships six skills in [`packages/core/skills/`](packages/core/skills):
-`research`, `rl`, `software`, `argus-maintenance`, `argus-http` and `learning`. A skill is a folder whose
-`SKILL.md` says in its front matter what kind of work it is for, as Codex and Claude Code write
-a skill, and every role's prompt lists them. The Engineer (and you) may write new skills and improve existing ones
-in `~/.argus/skills/`, listed beside the bundled skills even when they share a name. The Manager,
-Planner and Reviewer can read them. The web page shows them in **Skill library** and its learning feed
-as they change. The **Skill store** tab installs and uninstalls community packs synchronously;
-`argus skills` lists catalog and installed versions and requirements, `argus skills add <name>`
-installs or replaces a pack, and `argus skills remove <name>` removes it. Packs live in
-`$ARGUS_HOME/skill-packs/` and the roles can only read them where they run in the Linux sandbox (bubblewrap). Argus does not reflect, score or curate; when to write or change a skill is the roles' decision.
-Where a host answers offers (the hosted trial), a team skill can be offered to the store from its page in **Skill library**: once you confirm, Argus checks it against the
-store's rules and records the request in `$ARGUS_HOME/contributions/<name>.json`. Argus itself opens no pull request: the host
-(argus-hosting) opens one to `Argus-AiTeam/argus-verticals` from it and writes back the pull request's `url` or an `error`;
-the pack joins the store once the maintainers merge it.
+**Harbor evaluation:** Harbor Framework can invoke the complete bounded Argus
+Manager/Planner/Engineer/Reviewer runtime as a custom agent. See
+**[Harbor integration](https://github.com/lbx154/Argus/blob/main/docs/harbor.md)**.
 
-**Sandbox.** On Linux with bubblewrap (`bwrap`), every backend call runs in a sandbox:
-system directories read-only, the project directory writable (read-only for the Planner
-and the Reviewer), and a private home into which only the CLI's login and settings are brought. Without
-bubblewrap (macOS, Windows), Argus uses the CLI's own sandbox or permission settings where
-it has them.
+**Coding-agent plugin:** use the packaged MCP bridge and host-specific Skills
+without changing the core runtime. See **[Plugin quick start](https://github.com/lbx154/Argus/blob/main/docs/plugin.md)**.
 
-**Backends:** `OpenAI Codex CLI` · `Claude Code` · `GitHub Copilot CLI` · `Pi`
+## Quick Install
 
-## WeChat community
+Choose the section for your operating system. Do not mix commands between
+platforms. All platforms need Node.js **22.12+** from
+[nodejs.org](https://nodejs.org/en/download) and one authenticated Agent CLI.
+Reuse the CLI you already work in; Argus does not require a separate account.
+Docker is not required for a normal Argus installation; it is only an optional
+prerequisite for the separate Harbor evaluation integration.
 
-Scan the QR code to join the Argus community. Click the image to open it at full
-size. If the printed expiry date has passed, open an Issue and ask the
-maintainers for the latest code.
+> [!TIP]
+> **Recommended: let the Code Agent you already use install and verify Argus.**
+> Copy the prompt in the Agent-assisted section below. The manual commands remain
+> available for users who prefer to install each step themselves.
 
-<p align="center">
-  <a href="docs/assets/argus-wechat-group-2.jpg?v=20260924">
-    <img src="docs/assets/argus-wechat-group-2.jpg?v=20260924" width="360" alt="Argus WeChat Group 2 QR code">
-  </a>
-</p>
-
-<p align="center"><strong>Community Group 1 is full. Please join Group 2.</strong></p>
-
-## Install
-
-You need Node.js **22.12+** from [nodejs.org](https://nodejs.org/en/download) and one
-backend CLI, installed and signed in. Argus uses that CLI's login; there is no Argus
-account. On Linux, also install bubblewrap (package `bubblewrap`) for the sandbox.
-
-| Backend | `--backend` | Install | Sign in |
+| Agent CLI | Backend | Install | Authenticate |
 |---|---|---|---|
-| OpenAI Codex CLI | `codex` (default) | `npm install -g @openai/codex@latest` | `codex login` |
-| Claude Code | `claude` | `npm install -g @anthropic-ai/claude-code` | run `claude`, then `/login` |
 | GitHub Copilot CLI | `copilot` | `npm install -g @github/copilot` | `copilot login` |
-| Pi | `pi` | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` | run `pi`, then `/login` |
+| OpenAI Codex CLI | `codex` | `npm install -g @openai/codex@latest` | `codex login` |
+| Claude Code | `claude` | `npm install -g @anthropic-ai/claude-code` | Run `claude`, then `/login` |
+| Pi | `pi` | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` | Run `pi`, then `/login` |
+| OpenCode | `opencode` | [Official install](https://opencode.ai/docs/) | `opencode auth login` |
+| Grok Build | `grok` | [Official install](https://x.ai/cli) | `grok login` |
+| Qoder CLI | `qoder` | `npm install -g @qoder-ai/qodercli` | `qodercli login` |
+| DeepSeek Harness | `dsh` | `npm install -g @deepseek-ai/dsh` | Configure `DEEPSEEK_API_KEY` or the dsh Models page |
 
-**From npm.** The package is not published yet; once it is, this is the whole install
-(the name becomes `argus` when that name is available):
+The public preview is installed directly from the current GitHub archive until
+the first PyPI release is published.
 
-```bash
-npm i -g @lbx154/argus
+### Recommended: Agent-assisted installation
+
+Send this prompt to an already installed Code Agent:
+
+```text
+Read https://github.com/lbx154/Argus/blob/main/docs/agent-install.md and install
+Argus using the section for this operating system. Prefer the Agent CLI running
+this conversation as the Argus backend. Do not create a venv on Windows or
+macOS; keep the documented venv on Linux. Run setup through its real Agent-turn
+smoke test, then run `argus doctor --deep --advisor auto`. Before account login,
+sudo, or global configuration changes, explain why and wait for approval. Never
+ask me to paste a password, token, or API key into the conversation.
 ```
 
-**From source**, until then:
+The agent follows the **[installation execution contract](https://github.com/lbx154/Argus/blob/main/docs/agent-install.md)**.
 
-```bash
-git clone --depth 1 --branch feat/ts-core https://github.com/lbx154/Argus.git argus-src
-cd argus-src
-npm ci
-npm --prefix frontend/web ci
-npm pack -w packages/core          # builds the core and its web page, writes lbx154-argus-<version>.tgz
-npm i -g ./lbx154-argus-*.tgz
+### Windows 10/11 — direct pip, no virtual environment
+
+Install Python 3.11+ from [python.org](https://www.python.org/downloads/windows/)
+and select **Add Python to PATH** in the installer. Then open a new PowerShell:
+
+```powershell
+py --version
+node --version
+py -m pip install --upgrade pip
+py -m pip install --upgrade --force-reinstall "argus-skill @ https://github.com/microsoft/ArgusAgent/archive/refs/heads/main.zip"
+$Scripts = py -c "import sysconfig; print(sysconfig.get_path('scripts'))"
+$Argus = Join-Path $Scripts "argus.exe"
+if (-not (Test-Path $Argus)) { throw "Argus entry point not found at $Argus" }
+$env:Path = "$Scripts;$env:Path"
+& $Argus --version
+& $Argus --setup
+& $Argus doctor --deep --advisor auto
+& $Argus --status
+& $Argus
 ```
 
-The TypeScript core lives on `feat/ts-core` of the development preview; the official
-repository's last synchronization predates it. `--depth 1` fetches this version alone, not the
-history: a few tens of MB, and about 380 MB of build tools under `node_modules`, which the
-installed package does not need (delete `argus-src` afterwards if you like).
+Calling `$Argus` proves setup is not accidentally using another stale
+installation. `$env:Path` also makes plain `argus` available in the current
+PowerShell. The troubleshooting section covers persistent PATH repair.
 
-## Run
+`argus doctor` is an active repair command. By default it launches an installed
+Agent CLI in the real Argus directories with tools enabled, lets the Agent
+inspect and fix the machine, then reruns deterministic checks. Use
+`argus doctor --advisor none --verify` for a no-model verification.
+The active repair may take several minutes because it performs a real Agent
+turn; it is not a quick version check.
+
+Windows currently supports installation, Manager chat, pairing, Web/TUI,
+terminal-scoped daemon control, and native durable subagents. On native Windows,
+a detached worker owns direct or supervised long commands, persists registry and
+log state, and uses bounded process-tree cleanup; WSL2 remains optional rather
+than required for this path. The Windows Desktop installer is documented separately in
+**[Windows Desktop](https://github.com/lbx154/Argus/blob/main/docs/windows-desktop.md)**.
+
+### macOS — managed command install, no manual virtual environment
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed,
+then:
+
+```bash
+uv --version
+node --version
+uv tool install --force --python 3.12 \
+  "argus-skill @ https://github.com/microsoft/ArgusAgent/archive/refs/heads/main.zip"
+ARGUS_BIN="$(uv tool dir --bin)/argus"
+test -x "$ARGUS_BIN"
+"$ARGUS_BIN" --version
+uv tool update-shell
+"$ARGUS_BIN" --setup
+"$ARGUS_BIN" doctor --deep --advisor auto
+"$ARGUS_BIN" --status
+"$ARGUS_BIN"
+```
+
+`ARGUS_BIN` works immediately even when uv's tool directory was not previously
+on PATH. `uv tool update-shell` makes plain `argus` available in a new terminal.
+`uv tool` already owns the isolated environment; do not create another venv.
+
+### Linux — isolated source venv
+
+Linux servers keep an explicit venv so Python, CUDA tooling, and long-running
+process ownership remain reproducible. Install Python 3.11+, Git, Node.js
+22.12+, and your distribution's `python3-venv` package first:
+
+```bash
+git clone https://github.com/microsoft/ArgusAgent.git "$HOME/ArgusAgent"
+cd "$HOME/ArgusAgent"
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e .
+ARGUS_BIN="$HOME/ArgusAgent/.venv/bin/argus"
+"$ARGUS_BIN" --version
+"$ARGUS_BIN" --setup
+"$ARGUS_BIN" doctor --deep --advisor auto
+"$ARGUS_BIN" --status
+"$ARGUS_BIN"
+```
+
+Do not rely on a globally installed `argus` on Linux. In a new shell, use
+`$HOME/ArgusAgent/.venv/bin/argus` (or activate that venv explicitly). If venv
+creation reports that `ensurepip` is unavailable, install the distribution's
+`python3-venv` package and rerun the command.
+
+### Backend notes
+
+Use `copilot`, `pi`, `codex`, `claude`, `opencode`, `grok`, `qoder`, or `dsh`
+for `--backend`. Setup adopts a model from the selected CLI's own catalog when
+one is available; otherwise it keeps that CLI's native default. It does not
+inject an OpenAI model id into Claude Code, Pi, OpenCode, Grok, Qoder, or dsh.
+If you have an OpenAI-compatible endpoint, setup installs Pi when needed and
+configures it directly:
+
+```bash
+ARGUS_SETUP_API_KEY=... argus --setup --non-interactive \
+  --api-url https://api.example.com/v1 \
+  --api-model model-id
+```
+
+For Grok Build, install and authenticate the official xAI CLI first:
+
+```bash
+curl -fsSL https://x.ai/cli/install.sh | bash
+grok login
+argus --setup --non-interactive --backend grok
+```
+
+`XAI_API_KEY` is also supported for headless environments. Argus uses Grok's
+native headless JSON stream, resumes sessions by ID, and keeps role prompts out
+of process arguments.
+In PowerShell, use a backtick instead of `\` for line continuation.
+
+#### Choosing a provider on the multi-provider CLIs
+
+Pi and OpenCode are provider-agnostic fronts: which account they bill depends on
+what you authenticated them against (a native DeepSeek key, Anthropic, Azure, a
+local vLLM, a Copilot proxy). Argus passes your configured model id straight
+through, so a bare id like `deepseek-chat` is resolved by the CLI itself.
+
+Name the provider when a bare id is ambiguous or when the CLI requires it:
+
+```bash
+# Pi — only needed when two authenticated catalogs carry the same model id
+export ARGUS_SKILL_PI_PROVIDER=deepseek
+
+# OpenCode — required: `opencode run --model` only accepts provider/id
+export ARGUS_SKILL_OPENCODE_PROVIDER=deepseek
+```
+
+Both are also settable from the cockpit `/config` view, and persist across
+restarts once set there.
+
+`argus --doctor` reads the CLI's authenticated catalog and tells you when the
+configured provider is not one you hold a key for, or when a model id you
+selected is not on offer.
+
+Use `argus --config-help` to inspect each role's effective model and where it
+came from. Catalog commands are backend-specific, for example
+`pi --list-models`, `opencode auth list`, and `qodercli --list-models`.
+
+Full details, including the breaking change for Pi deployments that relied on
+the old implicit `github-copilot` prefix: **[backend providers](https://github.com/lbx154/Argus/blob/main/docs/backend-providers.md)**.
+
+### Launch
+
+Windows and macOS can use `argus` after PATH setup. On Linux, replace `argus`
+below with `$HOME/ArgusAgent/.venv/bin/argus` unless the venv is active.
 
 ```bash
 argus
 ```
 
-It prints the address of the web page, `http://127.0.0.1:8799/?token=…` by default; open it in
-a browser. There are no subcommands: everything else happens in the page.
+```bash
+argus doctor                         # Agent-driven inspection and repair
+argus doctor --advisor none --verify # deterministic verification, no model call
+argus --status                       # inspect the current runtime
+```
 
-| Option | |
-|---|---|
-| `--port N` | another port (default `8799`; `0` picks a free one) |
-| `--backend codex\|claude\|copilot\|pi` | the first project's backend (default `codex`); later projects inherit the most recently created project |
-| `--model M` | the first project's model, in the backend's own name; without it, the CLI's default |
-| `--host H` | serve on another address, for example `0.0.0.0` |
-| `--web DIR` | serve a web page built elsewhere instead of the bundled one |
-| `ARGUS_WEB_TOKEN` | the access token; unset, one made on the first start and kept in the state root, so open pages stay signed in across restarts. The printed address carries it |
-| `ARGUS_HOME` | the state directory (default `~/.argus`) |
+## Interfaces
 
-In the page, create a project and tell the Manager what you want. A project works in its
-own folder under `~/.argus/workspaces/`, or in an existing directory you give it. While
-the team works you can keep talking to the Manager, follow the progress map (a card per
-task, with every letter written about it), browse the project's files, open and download
-results, and read the skill library under **Knowledge & skills**.
+### Windows Desktop
 
-New projects inherit the most recently created project's backend, model and reasoning effort,
-including backend defaults. Only the first project uses the startup options. Settings shows
-which backend CLIs are installed, their reported versions and the actual bubblewrap launch
-probe. The resources panel shows free space on the selected project's working-directory disk;
-below 5 GiB it warns while work continues.
+The Windows x64 source tree includes an Electron host that supervises a frozen
+copy of the same Argus runtime and opens the existing Web cockpit—there is no
+separate Desktop fork of Manager, Workbench, or the WebAPI. Source setup,
+security boundaries, verification, and packaging commands are documented in
+**[Windows Desktop](https://github.com/lbx154/Argus/blob/main/docs/windows-desktop.md)**.
 
-The work runs inside the `argus` process: closing the browser does not stop it. When the
-process exits (including Ctrl-C), work stops. Starting Argus again with the same `ARGUS_HOME`
-resumes projects that were running; projects you stopped in the page remain stopped. On a remote server,
-run `argus` there and forward the port with `ssh -L 8799:127.0.0.1:8799 user@server`.
-A walkthrough is in **[Getting started](docs/getting-started.md)**.
+### Terminal cockpit
 
-With `argus --host 0.0.0.0`, open a project's **Settings → Open on your phone**. Connect
-both devices to the same network and scan the QR code. It uses a host interface address,
-the listening port and the existing access token. If the machine has several interfaces,
-choose the address reachable from the phone. The token grants access to your projects.
+```bash
+argus
+```
 
-### Run at login
+Use the terminal cockpit to talk to the Manager, follow live work, inspect state, and resume projects.
+Without an explicit `--port`, Argus reuses a compatible backend or selects the
+first available port starting at `8799` when another program or stale backend
+occupies it. On Windows, a plain `argus` launch also opens the Web UI; use
+`argus --no-open` for the terminal cockpit only.
 
-A user service keeps Argus independent of a terminal. These examples start it at login;
-they do not restart an exited process. Replace the absolute Node and Argus paths with
-`command -v node` and `command -v argus`, and use the same state root as your terminal.
-Include the directory containing your backend CLI in `PATH`; service managers do not load
-your shell profile. Stop a terminal instance before starting the service.
+### Web UI
 
-**Linux — systemd user service.** Save as `~/.config/systemd/user/argus.service`:
+Start Argus and open the Web UI in your default browser:
 
-```ini
-[Unit]
-Description=Argus
+```bash
+argus --web
+```
 
-[Service]
-ExecStart=/absolute/path/to/node /absolute/path/to/argus
-Environment=ARGUS_HOME=%h/.argus
-Environment=PATH=/absolute/path/to/bin:/usr/local/bin:/usr/bin:/bin
+Preferred address: [http://127.0.0.1:8799](http://127.0.0.1:8799); Argus advances
+to the next available port when needed.
 
-[Install]
-WantedBy=default.target
+The Web UI follows the browser language on first launch and supports English
+and Simplified Chinese. Use the language button in the session sidebar to
+switch; the selection is saved in the browser.
+
+```bash
+argus --web --web-port 8800  # use another port
+```
+
+#### Remote server over SSH
+
+On the server:
+
+```bash
+argus --web
+```
+
+On your computer:
+
+```bash
+ssh -L 8799:127.0.0.1:8799 user@server
+```
+
+Then open [http://127.0.0.1:8799](http://127.0.0.1:8799) locally.
+
+<details>
+<summary><strong>Direct LAN access</strong></summary>
+
+A non-loopback bind is always protected by a bearer token. If
+`ARGUS_SKILL_WEB_TOKEN` is set it is used; otherwise one is minted for that run:
+
+```bash
+argus --web --web-host 0.0.0.0 --web-port 8799
+```
+
+This prints the address other devices can reach, the token, and a QR code.
+Set the token yourself to keep one across restarts:
+
+```bash
+export ARGUS_SKILL_WEB_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+```
+
+To serve without a token — only behind your own authenticating proxy — set
+`ARGUS_SKILL_WEB_ALLOW_INSECURE=1`.
+
+</details>
+
+### From a phone
+
+Telegram, Feishu/Lark, and the web UI all work from a phone. The two chat bots
+dial out, so a daemon behind NAT needs no tunnel and no public URL:
+
+```bash
+# Feishu / Lark — WebSocket long connection, no request URL to configure
+pip install 'argus-skill[feishu]'
+export ARGUS_SKILL_ENABLE_FEISHU=1
+export ARGUS_SKILL_FEISHU_APP_ID=cli_xxx ARGUS_SKILL_FEISHU_APP_SECRET=xxx
+
+# Telegram
+export ARGUS_SKILL_ENABLE_TELEGRAM=1
+export ARGUS_SKILL_TELEGRAM_BOT_TOKEN=... ARGUS_SKILL_TELEGRAM_CHAT_ID=...
+```
+
+Both bots serve the same commands (`/add`, `/status`, `/nudge`, `/backlog`, …).
+The web UI is installable to the home screen and pairs by scanning the QR code
+printed by `argus --web --web-host 0.0.0.0`.
+
+See **[docs/mobile.md](https://github.com/lbx154/Argus/blob/main/docs/mobile.md)** for the full setup.
+
+## Advanced usage
+
+Argus is designed to be changed, not merely configured.
+
+### Autonomy level
+
+The default `pragmatic` mode handles recoverable engineering choices—timeouts, failed tests, benchmark sizing, and technical routes—without interrupting you. It asks only for credentials, more spending, irreversible/outward-facing actions, or changes to an operator-owned acceptance boundary.
+
+```bash
+export ARGUS_SKILL_AUTONOMY_MODE=cautious    # ask on every explicit question
+export ARGUS_SKILL_AUTONOMY_MODE=pragmatic   # default: recover technical issues
+export ARGUS_SKILL_AUTONOMY_MODE=autonomous  # maximize reversible execution
+```
+
+The Web configuration view and `/config` expose the same setting.
+
+### Adapt the runtime
+
+If you are an agent enthusiast, deploy Argus locally and make the complete loop fit the way you work. Tune role prompts, workflow boundaries, review policy, tools, and operating conventions; connect your own infrastructure; preserve the behavior you care about with tests.
+
+### Build your own Vertical
+
+A Vertical gives your field its own stages, Skills, datasets, tools, evidence expectations, evaluation methods, and completion criteria. Planning and review can then follow the real standards of your domain instead of a generic process.
+
+The `math` vertical is the worked example: three stages, a content-addressed
+evidence store, Lean-backed mechanical verification, and an explicit rule for
+which kind of check is allowed to settle which kind of question. See
+**[mathematical research](https://github.com/lbx154/Argus/blob/main/docs/research-mathematics.md)**.
+
+### Use another agent as the outer layer
+
+GitHub Copilot, Pi, Codex, Claude Code, OpenCode, Grok Build, OpenClaw, or Hermes can be the environment from which you invoke Argus, inspect its state, operate its local CLI or Web/API surface, and continue improving the deployment.
+
+- **Native Argus backends:** GitHub Copilot CLI, Pi, Codex CLI, Claude Code, OpenCode, Grok Build, Qoder, DeepSeek Harness
+- **External agent operators:** OpenClaw, Hermes, or any agent that can use a shell or HTTP API
+
+For durable missions, install or adapt the portable
+[`argus-runtime-orchestration` Agent Skill](integrations/agent-skills/argus-runtime-orchestration/SKILL.md).
+It defines the two-party operator model, the active `Needs you` intervention loop,
+host-specific adapters, evidence boundaries, and closeout checks.
+
+Useful entry points:
+
+```bash
+argus doctor
+argus --status
+argus --web
+```
+
+The most capable setup is often an Argus instance deliberately adapted to your own ambitious field and way of working.
+
+## Update
+
+Windows:
+
+```powershell
+py -m pip install --upgrade --force-reinstall "argus-skill @ https://github.com/microsoft/ArgusAgent/archive/refs/heads/main.zip"
+$Argus = Join-Path (py -c "import sysconfig; print(sysconfig.get_path('scripts'))") "argus.exe"
+& $Argus --version
+& $Argus doctor --advisor none --verify
+```
+
+macOS:
+
+```bash
+uv tool install --force --python 3.12 \
+  "argus-skill @ https://github.com/microsoft/ArgusAgent/archive/refs/heads/main.zip"
+"$(uv tool dir --bin)/argus" --version
+"$(uv tool dir --bin)/argus" doctor --advisor none --verify
+```
+
+Linux source checkout:
+
+```bash
+"$HOME/ArgusAgent/.venv/bin/argus" update
+"$HOME/ArgusAgent/.venv/bin/argus" --version
+"$HOME/ArgusAgent/.venv/bin/argus" doctor --advisor none --verify
+```
+
+The Linux source command refuses dirty or detached checkouts, fast-forwards the
+configured upstream, and refreshes the editable installation when the revision
+changes. Argus detects stale local WebAPI and daemon processes and replaces them
+at a controlled task boundary. Update verification is deterministic and does
+not spend a model call.
+
+## Uninstall
+
+```powershell
+# Windows
+py -m pip uninstall argus-skill
 ```
 
 ```bash
-systemctl --user daemon-reload
-systemctl --user enable --now argus.service
-journalctl --user -u argus.service   # includes the token-bearing cockpit address
-systemctl --user stop argus.service
-systemctl --user start argus.service # resumes work that was running
+# macOS
+uv tool uninstall argus-skill
 ```
 
-This service follows your user session. To keep it running after logout, your system must
-allow user lingering (`loginctl enable-linger "$USER"`); the machine must remain awake.
-See the [systemd user manager](https://www.freedesktop.org/software/systemd/man/latest/systemd.html)
-and [service configuration](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html).
+On Linux, stop Argus, preserve any work you need, then remove the
+`$HOME/ArgusAgent` checkout and its `.venv`. Package removal intentionally leaves
+runtime state under `$HOME/.argus-skill` untouched on every platform; delete
+that directory only when you also want to remove projects, configuration, and
+logs.
 
-**macOS — launchd user agent.** Save as `~/Library/LaunchAgents/cn.argus.agent.plist`,
-replacing `/Users/you` and the executable paths (launchd does not expand `~` or `$HOME`):
+## Installation troubleshooting
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-  <key>Label</key><string>cn.argus.agent</string>
-  <key>ProgramArguments</key><array>
-    <string>/absolute/path/to/node</string>
-    <string>/absolute/path/to/argus</string>
-  </array>
-  <key>EnvironmentVariables</key><dict>
-    <key>ARGUS_HOME</key><string>/Users/you/.argus</string>
-    <key>PATH</key><string>/absolute/path/to/bin:/usr/local/bin:/usr/bin:/bin</string>
-  </dict>
-  <key>RunAtLoad</key><true/>
-  <key>StandardOutPath</key><string>/Users/you/Library/Logs/argus.log</string>
-  <key>StandardErrorPath</key><string>/Users/you/Library/Logs/argus-error.log</string>
-</dict></plist>
-```
+- Confirm which executable the shell is using: `Get-Command argus -All` on
+  PowerShell, or `type -a argus` on macOS/Linux. Its `argus --version` release
+  id should change after an update.
+- On macOS, use `"$(uv tool dir --bin)/argus"` immediately. Run
+  `uv tool update-shell` once and open a new terminal for plain `argus`.
+- On Windows, recover the exact Scripts directory with
+  `$Scripts = py -c "import sysconfig; print(sysconfig.get_path('scripts'))"`.
+  Add it to the current window with `$env:Path = "$Scripts;$env:Path"`. For new
+  windows, use the Python installer’s **Modify** action and enable
+  **Add Python to PATH** rather than creating a venv.
+- On Linux, use `$HOME/ArgusAgent/.venv/bin/argus`; a global `argus` may be an older
+  installation. Install `python3-venv` if `python3 -m venv` lacks `ensurepip`.
+- Use `argus doctor --advisor none --verify` for deterministic diagnostics.
+  Use `argus doctor` when you want an installed Agent to inspect and repair
+  Argus directly.
+- Use `argus --config-help` to check the effective backend/model before blaming
+  setup or authentication.
 
-```bash
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/cn.argus.agent.plist
-launchctl kickstart gui/$(id -u)/cn.argus.agent  # start again after a process exit
-launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/cn.argus.agent.plist
-```
+## Contributing
 
-The agent runs while you are logged in. See Apple's
-[launchd guide](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html).
+This project welcomes contributions and suggestions. Most contributions require you to agree to a
+Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us
+the rights to use your contribution. For details, visit [Contributor License Agreements](https://cla.opensource.microsoft.com).
 
-**Desktop.** The desktop app carries Argus and runs it with the machine's Node.js 22+, then
-opens the cockpit it serves; see **[Desktop](docs/windows-desktop.md)** and the
-[Releases](https://github.com/lbx154/Argus/releases) page.
+When you submit a pull request, a CLA bot will automatically determine whether you need to provide
+a CLA and decorate the pull request appropriately. You only need to do this once across all repos
+using our CLA.
 
-## Upgrade and uninstall
+This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
+For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
+or contact [opencode@microsoft.com](mailto:opencode@microsoft.com).
 
-Stop `argus` first; work under way is interrupted and resumes on the next start with the same state root.
+## Trademarks
 
-```bash
-npm i -g @lbx154/argus@latest      # from source: git pull, then the source steps above again
-npm rm -g @lbx154/argus
-```
-
-Uninstalling leaves `~/.argus` in place: projects and their records, the roles' skills,
-and under `workspaces/` the folders of projects that were not given a directory. Delete
-it only if you want all of that gone.
-
-## Projects started with the Python runtime
-
-The earlier Python runtime was removed from this repository on 2026-11-03; its last
-version is commit `4c91c788b`. An installation made from it keeps working, with its state
-in `~/.argus-skill`, separate from `~/.argus`. Both installations provide a command called
-`argus`; on a machine with both, check which one runs (`type -a argus`, or
-`Get-Command argus -All` in PowerShell).
-
-## Repository layout
-
-- `packages/core/` — the npm package: the hand-offs between roles (`src/flow.ts`), backend
-  calls and the sandbox (`src/agent/`), the web server (`src/serve/`), the role prompts
-  (`prompts/`) and the bundled skills (`skills/`).
-- `packages/contracts/`, `packages/runtime/` — shared types and helpers, bundled into the
-  core when it is built.
-- `frontend/web/` — the web page's source; the package carries a build of it.
-- `desktop-tauri/` — the desktop shell.
-
-## Further reading
-
-- **[The TypeScript core](docs/typescript-core.md)** — how the core works, and what it
-  deliberately leaves out.
-- Written while running the Python runtime this core was simplified from:
-  **[what goes wrong and what we did about it](docs/failure-modes-and-fixes.md)** — six
-  real failure modes, and a fix we got wrong;
-  **[system audit](docs/system-audit.md)** — six complaints checked against the code;
-  **[exploration without local hill climbing](docs/exploration-without-local-hill-climbing.md)**
-  — separating exploration from the claims a project makes.
-
-## What Argus has done so far
-
-A partial record, grouped by **who decides whether the result counts** — and none of
-those deciders is Argus.
-
-### Open code
-
-| Repository | Result |
-|---|---|
-| **[ace-2](https://github.com/Argus-AiTeam/ace-2)** | A Qwen2.5-0.5B W4A8 inference accelerator with no human author of record for its spec, RTL, verification, or physical flow. **13,914/13,914** runtime commands; SKY130 at **0.614 mm²** (cap 2.0), **+0.6966 ns** slack, WNS/TNS 0.00 ns, 100 MHz. The certificate publishes its own exclusions: no DRC/LVS, no GDS, no silicon. |
-| **[minimax-h3-mac](https://github.com/Argus-AiTeam/minimax-h3-mac)** · **[-desktop](https://github.com/Argus-AiTeam/minimax-h3-desktop)** · **[ComfyUI nodes](https://github.com/Argus-AiTeam/ComfyUI-MiniMax-H3-MLX)** | A ~62 GiB model, not shrunk but run: **47 min 58.7 s** at **~15.8 GB** peak on a 24 GB M4 Pro. On one RTX A6000, Turbo 8-step reaches **6.159×** over a BF16 N=10 baseline. Candidates that failed the quality gate are published as *rejected*. |
-| **[FlashDA](https://github.com/SJTU-DENG-Lab/FlashDA/tree/feature/dllm-fa4-adaptation)** · **[Diffulex](https://github.com/SJTU-DENG-Lab/Diffulex)** | Six diffusion-LM mask families carried into a **FlashAttention-4 CuTe DSL** kernel in **21.85 hours** of model compute, under **80 CNY**, with 2 interruptions in 87.7 hours. **19/19** parity across SM80/SM90; on H200/SM90 it reaches **92–95% of native FA4** and **1.61–2.57×** over the Diffulex Triton backend, both sides CUDA-Graph captured. The early route was **4.9–29.6× slower** than native; recognising the data path was wrong and abandoning it is what produced the result, and that rejected route is retained with its evidence. |
-
-FlashDA builds on the excellent FlashAttention-4 / CuTe DSL work by
-[Tri Dao](https://github.com/tridao) and collaborators. Reproductions and ports beyond
-SM90 are very welcome; the full protocol and per-scenario latencies are in
-[`EXPERIMENT_RESULTS.md`](https://github.com/SJTU-DENG-Lab/FlashDA/blob/feature/dllm-fa4-adaptation/EXPERIMENT_RESULTS.md).
-
-### Judged by outside maintainers
-
-| Submission | Outcome |
-|---|---|
-| **[sglang#35038](https://github.com/sgl-project/sglang/pull/35038)** — native SenseNova U1 multimodal generation and interleave serving | 36 files, **+11,263/−72**, 14 commits. 1,116 tensors, 0 missing; VQA exact **160/160**; concurrency-8 exact **8/8**; **5.108×** at BS8. One engineer with a turn-by-turn agent invested **60+ hours** without completing it; Argus finished inside **24.14 hours**. *Open.* |
-| **[fla-org#1045](https://github.com/fla-org/flash-linear-attention/pull/1045)** — TileLang RWKV6 backend | **Merged**, 1.21× fwd+bwd on H100 NVL, no inline change requests. Its description states the work was completed autonomously — and an outside maintainer accepted that sentence with the code. |
-| **[fla-org#1109](https://github.com/fla-org/flash-linear-attention/pull/1109)** — SM100 autotune crash | **Merged.** Two lines, no speedup: before the fix the test file could not finish; after it, **76 tests pass**. |
-| **[fla-org#1128](https://github.com/fla-org/flash-linear-attention/pull/1128)** · **[#1114](https://github.com/fla-org/flash-linear-attention/pull/1114)** | KDA training 1.29× over Triton, and `AttnRes` 1.102× geomean on B200. Both report their *worst* row alongside the mean, and #1128 shipped the 1.078–1.099× number it could verify rather than the 1.541× it measured. *Open.* |
-
-### Scored by official harnesses
-
-| Arena | Result |
-|---|---|
-| SWE-Bench Pro (731 tasks) | **≈78%** vs **59%** for direct Copilot, same model both sides — and **35** tasks declared `blocked` rather than reported as unsupported successes |
-| SOL-ExecBench | Rank **#6 globally**; 7 kernels top-3; beat the #1 entrant on 2 |
-| MLE-Bench Lite | **69.2%** medal rate (9/13): 3 gold, 3 silver, 3 bronze, against Kaggle leaderboards |
-| AARRI-Bench | **63/82 (76.8%)** vs 68.3% paper best |
-| nanochat / nanoGPT speedrun | 0.9636 vs 0.9646 BPB on B200; **79.77 s** vs 80.18 s same-device human record |
-
-### Decided by external checkers
-
-- **MOF generation** — chemical control 92.5 / 100.0 / 74.5%, AUC 0.594 → 0.833, verified by external `MOFChecker`. The admitted method is *smaller* than the one it replaces.
-- **Erdős–Gyárfás** — six proof-backed frontier updates, with one falsified route retained as evidence rather than deleted.
-- **Research writing** — six paper pipelines to submission across 254 missions, including 16 Stage rollbacks under review.
-- **On itself** — at maturity, **21% fewer tokens** and **15% less active time** per solved SWE-Bench Pro task than at startup, with weights unchanged. Longest single campaign: **8.1 days**.
-
-> [!NOTE]
-> Every number is reproduced from the [technical report](https://arxiv.org/pdf/2608.05144)
-> or the linked repository, and carries the scope conditions stated there.
+This project may contain trademarks or logos for projects, products, or services. Authorized use
+of Microsoft trademarks or logos is subject to and must follow
+[Microsoft's Trademark & Brand Guidelines](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
+Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion
+or imply Microsoft sponsorship. Any use of third-party trademarks or logos is subject to those
+third parties' policies.

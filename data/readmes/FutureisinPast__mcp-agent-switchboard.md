@@ -14,6 +14,7 @@ Modern AI coding workflows are fragmented. You might use **Codex** or **Claude C
 
 ## Fast Version
 
+- **Set everything on one page** - the [settings dashboard](#settings-dashboard) decides which model does the work, who reviews it and who makes the final call.
 - **Ask one assistant to use another** - from Codex, ask the Claude frontier to audit; from Claude, ask the Codex frontier to reason; send bounded implementation, search, and preparation work to Gemini Hydrogen/Antigravity.
 - **Consult flagships without dumping context** - Codex/Claude hosts use their native same-vendor flagship child agent, then `consult_decision` adds only the bounded cross-vendor leg needed for the task; Gemini uses the broker for both.
 - **See across chats** - pull a *compact snapshot* of what another agent's session knows; **Codex and Claude Code are read on demand from disk**, no copy-paste.
@@ -40,7 +41,7 @@ Everything user-facing — the `agent-switchboard.exe` binary, the command, and 
 Two supported install paths — pick one:
 
 - **Self-contained `agent-switchboard.exe`** (no Python needed). One file from the [Releases](../../releases) page does everything: installs the MCP server into every assistant, installs the bridge extension (the VSIX is **embedded**), and runs the MCP server itself (`agent-switchboard.exe serve`). Has a built-in uninstall.
-- **Python 3.10+** (run from source). The broker is one dependency-free Python file; agents launch it as `python agent_broker_mcp.py`.
+- **Python 3.10+** (run from source); agents launch the broker as `python agent_broker_mcp.py`. Python 3.10 needs `pip install tomli`, and `setup export/import/push` needs `pip install cryptography`.
 
 Other notes:
 - Windows 10/11 for the installer, bridge auto-select, and shortcut patching (the broker itself is cross-platform; the installer/CDP layer is Windows-first today).
@@ -63,12 +64,75 @@ Other notes:
    powershell -NoProfile -ExecutionPolicy Bypass -File .\install-agent-broker.ps1
    ```
 
-   Either way the installer detects which assistants you have (Codex, Claude Code, Antigravity, VS Code), **registers the MCP server with each**, installs the bridge extension (VSIX embedded in the exe; auto-built/located from source), and writes config. If **Antigravity is installed**, it then **offers (default Yes) to enable automated in-app model selection** — press Enter to accept (it patches the Antigravity launcher to open a local debug port) or decline to skip. Every config it edits is backed up first.
+   Either way the installer detects which assistants you have (Codex, Claude Code, Antigravity, VS Code), **registers the MCP server with each**, installs the bridge extension (VSIX embedded in the exe; auto-built/located from source), and writes config. Every config it edits is backed up first. The default Antigravity CLI route (`agy`) needs no debug port. To configure experimental in-app model selection, run `agent-switchboard.exe install --debug-port` (or `python setup.py install --debug-port` from source).
 3. **Open Antigravity / VS Code again** so the `Agent Switchboard Bridge` extension activates.
 4. **Try it.** In any registered assistant: *"Use Agent Switchboard to ask Claude Opus to audit this function."*
 5. **Check what actually works on your machine:** run `agent-switchboard.exe doctor` (or `python agent_broker_mcp.py bridge doctor`). It's read-only and tells you, per assistant, whether a CLI/extension is present, which delivery route you'll get, and whether a headless debate can run — see [Diagnostics: `doctor`](#diagnostics-doctor).
+6. **Choose your models.** Click **Switchboard** at the bottom left of the editor and pick **Settings dashboard**. See [Settings dashboard](#settings-dashboard).
+7. **Open a configured Project Atlas.** Pick its **&lt;Display&gt; Project** shortcut in the **Agent Switchboard** Start Menu folder, or run `agent-switchboard.exe atlas open <project-id>`. Run Install / repair after adding or renaming an Atlas in the local registry. See [Project Atlas](#project-atlas).
+8. **Transfer your setup between machines (optional).** Use `agent-switchboard.exe setup export --out <file>`, `setup import <file>`, or `setup push --repo <dir> --confirm-push` for encrypted portable backups.
 
-**Uninstall / rollback (both paths):** run `agent-switchboard.exe uninstall` (or `python setup.py uninstall`), or pick **Uninstall** from the menu. It reverses MCP registration in all four hosts, **removes the bridge extension**, and removes the installed broker exe. Add `--remove-data` to also delete `~/.agent-broker`. The broker uses whatever subscriptions your assistants are already logged into.
+**Uninstall / rollback (both paths):** run `agent-switchboard.exe uninstall` (or `python setup.py uninstall`), or pick **Uninstall** from the menu. It reverses MCP registration in all four hosts, **removes the bridge extension**, and removes the installed broker exe and installer-owned Atlas shortcuts. Add `--remove-data` to also delete `~/.agent-broker`. The broker uses whatever subscriptions your assistants are already logged into.
+
+---
+
+## Settings dashboard
+
+One local page where you choose which model does the work, who reviews it and who makes the final call.
+
+### Open it
+
+![The Switchboard button at the bottom left of the editor, the menu it opens, and the Switchboard side bar](assets/guide/open-from-editor.png)
+
+1. Click **Switchboard** at the bottom left of VS Code or Antigravity.
+2. Pick **Settings dashboard**. The page opens in your browser.
+
+Other ways to open it:
+
+- **Side bar:** click the Switchboard icon, then **Settings dashboard**.
+- **Command palette** (`Ctrl+Shift+P`): **Switchboard: Open settings dashboard**.
+- **Terminal:** `agent-switchboard.exe dashboard`
+- **From source:** `python agent_broker_entry.py dashboard`. To make the editor button work too, set `agentBrokerBridge.brokerPath` in the editor settings to the full path of `agent_broker_entry.py`.
+
+The page is reachable only from your own computer, through a private link that changes each time. Its server stops by itself about 3 minutes after you close the page; in a terminal, `Ctrl+C` also stops it.
+
+> Needs version 1.0.109 or newer: get it from the [Releases](../../releases) page. `agent-switchboard.exe --version` shows yours.
+
+### Who does the work
+
+![Labour split card with sample numbers](assets/guide/settings-labour.png)
+
+Claude, Codex and Antigravity each have their own card: it applies when you chat in that app.
+
+1. **Use this split** turns the split on or off. When it is off, jobs go to the default workhorse, the newest Gemini Hydrogen.
+2. **Model** that gets the jobs. "Newest" follows new versions by itself.
+3. **Effort** the model works at. Only levels it supports are listed.
+4. **Share** of the jobs it gets. "Last 7d" shows how many it really got.
+5. **Total** must be 100% before you can save.
+6. **Add slot** adds another model.
+
+### Who reviews it
+
+![Review card with sample numbers](assets/guide/settings-review.png)
+
+7. **Split the work** shares the reviews out by percentage. **Ask all** sends every review to each model listed, up to three.
+
+### Who decides
+
+![Decisions card with sample numbers](assets/guide/settings-decisions.png)
+
+Bounded (small), Architecture and Critical decisions each have their own card.
+
+8. **Evaluator** checks the proposal first. Automatic uses Gemini Neon for Bounded and Gemini Carbon for Architecture and Critical.
+9. **Final verdict** makes the call.
+10. **Fable** can join as an extra adviser: **Ask me each time** (you are asked before each decision), **On request** (only when you ask for it) or **Never**.
+
+### Limits and saving
+
+![Weekly limits and the Save settings button](assets/guide/settings-limits.png)
+
+11. **Weekly cap** limits how many reviews and decision checks each of the two expensive Gemini models takes per week. Blank means no limit, 0 blocks it, and so does unticking **Allowed**.
+12. **Save settings** applies your changes from the next job on.
 
 ---
 
@@ -86,22 +150,25 @@ Other notes:
 | Route Codex, Claude, and Antigravity to their **headless CLIs** by default; use the **in-app chat/inbox** only when asked or as fallback | ✅ |
 | Select Antigravity CLI models naturally (`gemini flash` for the moving workhorse, or an exact version pin) and discover future models from live `agy models` output | ✅ |
 | Let Codex/Claude proactively use newest live Gemini Hydrogen High as a cheap external workhorse, with native fallback and independent-package concurrency rules | ✅ |
-| Run a structured decision pipeline (Gemini Neon evaluator reviews the brain's proposed choice, Astra gives the final verdict, and Fable joins only on request) using a hard-bounded brief, with self-consult prevention and skip notices | ✅ (`consult_decision`) |
+| Run a structured decision pipeline (a Gemini evaluator, Neon for bounded and Carbon for architecture/critical decisions, reviews the brain's proposed choice, Astra gives the final verdict, and Fable joins only on request) using a hard-bounded brief, with self-consult prevention and skip notices | ✅ (`consult_decision`) |
 | Fall back to the in-app extension / app automatically when a CLI isn't installed | ✅ (see caveats in the docs) |
 | Send a prompt straight into Antigravity's chat panel + get a structured reply back | ✅ (`antigravity.sendPromptToAgentPanel`, the only full in-app round-trip) |
-| Pick the Antigravity model automatically | ✅ **Offered at install** (default on) when Antigravity is detected — patches the launcher to open a local CDP debug port so the broker auto-selects the model in-app; just decline at the prompt to skip |
+| Pick the Antigravity model automatically | ✅ The default CLI route (`agy`) selects the requested model. Experimental in-app selection uses a local CDP debug port configured explicitly with `install --debug-port`. |
+| Trace project history, related work, and failed attempts | ✅ Project map keeps project and work-package attribution, groups repeated failures, and shows attempts without an area under **Unassigned**. |
+| Open a project map refreshed on demand | ✅ Project Atlas gives each configured project a stable local page and a Windows Start Menu shortcut. |
+| Move rules, notes, and project configs across machines | ✅ Encrypted, allowlisted bundles with `setup export`, `setup import`, and private-repo `setup push`. |
 
 ---
 
 ## How It Works
 
-The broker is a dependency-free Python MCP server. Each assistant talks to it over stdio JSON-RPC; the broker keeps shared state in one local SQLite file (WAL mode, so multiple hosts can poll it concurrently) and routes work to the right place.
+The broker is a Python MCP server that runs without extra packages on Python 3.11+. Each assistant talks to it over stdio JSON-RPC; the broker keeps shared state in one local SQLite file (WAL mode, so multiple hosts can poll it concurrently) and routes work to the right place.
 
 **Routing priority:**
 
 1. **Surface** — Codex, Claude, and Antigravity default to the **headless CLI** (reliable, model-switchable, answer returned inline). For Antigravity, that means the standalone `agy` executable, not the IDE's `antigravity chat` launcher. Say **"in app"** / **"inbox"**, pass `surface: extension` / `surface: inbox`, or set `use_inbox: true` to force the bridge panel. If `agy` is absent, an automatic Antigravity route falls back to that bridge/inbox.
 2. **Model** — Codex role selection picks by family + newest integer version (`astra`, `sol`, `luna`) from live `codex debug models` metadata plus the Astra capability seed, falling back to capability tier or catalog priority only when a family is absent; bare family names (`astra`, `sol`, `luna`, `terra`) and major-only requests (`gpt-6`) resolve to the newest live model in that family while exact IDs still pin. Claude frontier consults use the moving `fable` alias (with no automatic Opus fallback; explicit `opus` requests still run as asked). Bare Antigravity, **"hydrogen"**, **"workhorse"** and the old **"Gemini Flash"** select the newest exact stable `gemini-<numeric>-hydrogen-high` slug (Flash High only as fallback when none is live) advertised by live `agy models`, using numeric version order; the bundled static slug is offline fallback only. Explicit version pins remain exact, and preview/nonconforming SKUs are never auto-promoted. The Gemini workhorse (Hydrogen or Flash) remains a non-authoritative labour model regardless of version.
-3. **Flagship decision lane** — the brain drafts `brief.proposed_choice` first, then `consult_decision` runs the newest live Gemini Neon (`high` for `bounded`, `xhigh` for `architecture` / `critical`; pin or disable via `AGENT_BROKER_DECISION_EVALUATOR_MODEL`) as a short background advisory evaluator before Astra gives the final verdict (`bounded` / `architecture` / `critical` map to `high` / `xhigh` / `max`). Sol-or-lower Codex hosts consult Astra through a native Codex child agent (receiving the evaluator review and returning `needs_native_consultation` when missing without launching a nested same-vendor CLI) and pass `native_consultation` back to `consult_decision`; Claude and Gemini hosts get Astra through Switchboard. Fable joins only on request (`include_fable=true` when `AGENT_BROKER_FABLE_MODE=on_request` is set, or skip per call with `include_fable=false`; runs at `high`, `xhigh` on `critical`, never `max`, under 250 words — via native Claude child agent when the host is below Fable, or via Switchboard otherwise). Every path keeps the 12,000-byte / roughly 3,000-token brief cap (or 3x with `prompt_budget="extended"`) and continues with available advisers while reporting unavailable ones instead of substituting the workhorse for flagship judgment.
+3. **Flagship decision lane** — the brain drafts `brief.proposed_choice` first, then `consult_decision` runs a short background advisory evaluator (the newest live Gemini Neon Xhigh for `bounded`, the newest live Gemini Carbon High for `architecture` / `critical`; pin or disable via `AGENT_BROKER_DECISION_EVALUATOR_MODEL`) before Astra gives the final verdict (`bounded` / `architecture` / `critical` map to `high` / `xhigh` / `max`). Sol-or-lower Codex hosts consult Astra through a native Codex child agent (receiving the evaluator review and returning `needs_native_consultation` when missing without launching a nested same-vendor CLI) and pass `native_consultation` back to `consult_decision`; Claude and Gemini hosts get Astra through Switchboard. Fable joins only on request (`include_fable=true` when `AGENT_BROKER_FABLE_MODE=on_request` is set, or skip per call with `include_fable=false`; runs at `high`, `xhigh` on `critical`, never `max`, under 250 words — via native Claude child agent when the host is below Fable, or via Switchboard otherwise). Every path keeps the 12,000-byte / roughly 3,000-token brief cap (or 3x with `prompt_budget="extended"`) and continues with available advisers while reporting unavailable ones instead of substituting the workhorse for flagship judgment.
 4. **External workhorse lane** — Codex and Claude brains use the newest live Gemini Hydrogen High through Agent Switchboard first for eligible bounded search/read/extraction/summaries/drafting, low-risk implementation/tests from an approved plan (with `stage_repo=true` when repository imports or tests are needed), and independent parallel packages. Gemini, Antigravity, and unknown hosts receive no automatic downward cost route; they may still request an explicit route, and Gemini retains its upward decision consultation described above. Flash is not a native child agent. Each call carries exactly one package and schema-enforced output; implementation requires a package id, a 1-5-file allowlist, and explicit numbered acceptance criteria. Flash cannot receive danger-full-access or live production work. Read-only packages that answer from their given files and report only out-of-scope `scope_gaps` or single-probe `weak_answers` return `completed_with_gaps` (credited while still requiring brain verification). Reworkable rejections, blocks, and non-outage failures return Codex/Claude callers a `fix_and_redispatch` handoff with suggested context and failure details first; native fallback (`flash-failed` single-use per package, or 30-minute `flash-unavailable`) unlocks only for availability/infrastructure outages or after a corrected resend of the same package also fails. Switchboard never auto-launches native work; the brain reviews every handoff and independently verifies cited lines, the actual diff, and checks.
 5. **Token budget** — every routed task carries a task contract (`implementation_plan`, `co_audit`, `debate`, `review`, …) with a word budget, and a compressed context pack instead of raw history. If a caller inlines a bloated `prompt` (over a soft token limit), the broker stashes the full text as a retrievable `context_ref` and returns a `prompt_notice` nudging it to send a short instruction + ref next time — so token discipline is enforced by the system, not left to each agent.
 
@@ -194,7 +261,246 @@ On Windows, Switchboard-owned bounded subprocesses use hidden-window flags and a
 
 ---
 
+## Project map
+
+Use the `project_map` MCP tool to track project history and find related work.
+Each project has an append-only event log and a rebuildable SQLite projection.
+
+- `declare_area` defines path globs for an area. `open_issue` records proposed anchors and returns related work.
+- `record` appends events. `verify_anchor` confirms an issue anchor.
+- `relate` ranks direct links and shared anchors, then layered connections. It also reports `different_area` and `unknown`.
+- `timeline` filters events by issue or area. `health` reports projection counts and errors.
+- `import_history` loads configured history sources such as Git, handoffs, and Switchboard records. Git imports use an ancestry cursor and report commits skipped because all their paths were excluded (`skipped_excluded`).
+- `export` writes an offline 3D HTML viewer. Set `mode` to `demo` for a private-data-stripped export.
+
+Switchboard imports retain project and work-package attribution. The viewer shows attempts without an assigned area under **Unassigned** and rolls up unlinked failures by area, work lane, and status.
+
+Tool output defaults to 4,000 characters. Set `max_chars` to change the limit.
+
+## Project Atlas
+
+A Project Atlas is a local page that shows a project's areas, work, decisions and failed attempts as a map.
+
+![Project Atlas with a made-up example project](assets/guide/project-atlas.png)
+
+1. Add the project to the machine-local registry, `~/.agent-broker/code-graph/projects.json`, with an `atlas` block. The smallest entry that works:
+
+   ```json
+   {
+     "example-app": {
+       "root": "C:/work/example-app",
+       "out_dir": "C:/work/example-app-graph",
+       "atlas": {
+         "schema_version": 1,
+         "display_name": "Example App",
+         "workstreams": [],
+         "sources": []
+       }
+     }
+   }
+   ```
+
+   `root` is the project folder and `out_dir` is where its code map goes. The `atlas` block sets the display name, workstreams, areas and history sources. With empty lists the page has no history. To show Git commits, fill them like this:
+
+   ```json
+   "workstreams": [{"id": "app", "label": "App", "areas": []}],
+   "sources": [{"id": "repo", "kind": "git", "ref": "example-app", "workstream": "app", "allowlist": []}]
+   ```
+
+2. Build it: `agent-switchboard.exe atlas refresh example-app`
+3. Open it: Switchboard side bar > **Atlases** > **Example App**, or the **Switchboard** button at the bottom left, or `agent-switchboard.exe atlas open example-app`.
+
+The Switchboard profile covers the broker's own repository, handoffs, failure register, and broker records. Refresh pins each source revision and advances its cursor after the import is saved.
+
+- `agent-switchboard.exe atlas open <project-id>` refreshes and opens the project's stable local page. If refresh cannot finish and a previous page is available, it opens that page with a notice.
+- `agent-switchboard.exe atlas refresh <project-id>` refreshes the same page and prints its URL.
+- From source, use `python agent_broker_entry.py atlas open <project-id>` or `python agent_broker_entry.py atlas refresh <project-id>`.
+- Windows install and repair add or update one **&lt;Display&gt; Project** shortcut per configured Atlas in the current user's **Agent Switchboard** Start Menu folder.
+
 ## Changelog
+
+### v1.0.109
+
+- **No empty console windows:** background jobs start hidden, so no blank window appears while they run.
+
+### v1.0.108
+
+- **Read-only results are model-attested again.** Read-only packages now map model names without a version the same way write packages do. A stale catalog or an ambiguous name keeps the result, unattested, with a caveat; a model conflict still fails it.
+- **A named Claude version stays that version.** A request for Sonnet 5.5 resolves to Sonnet 5.5, and a version the catalog does not know asks for a model selection.
+- **Models stay listed after a Claude Code update.** The previous copy's models show until the new copy's list is read.
+
+### v1.0.107
+
+- **Model names without a version attest again.** After an Antigravity CLI update, transcripts name the model as `Gemini Hydrogen (High)`, and Helium slugs carry no version at all, so every write package was refused. Such a name now attests only when exactly one model in a live catalog has that family and tier; otherwise the package is refused as `display_unmappable`, `display_ambiguous` or `catalog_not_live`. The requested model must still match.
+- **Fewer false by-design refusals.** The intentional/by-design check now reads each clause: negations, open questions, open-intent notes and the worker's own actions are not claims. Affirmative and speculative intent claims still need observed evidence.
+
+### v1.0.106
+
+- **Background jobs get at least 30 minutes.** A short `timeout_seconds` on an async workhorse package no longer kills a healthy job after a few minutes: the minimum is now 1800 seconds, and the queued reply reports `timeout_raised_from` when a value was raised.
+- **Honest timeout text.** A background job that reaches its limit names that limit and what to change, instead of blaming a synchronous call limit.
+
+### v1.0.105
+
+- **Project map search works on words.** `project_map op=search` tries the whole phrase first, then all the words, then some of them, and returns `match` and `hint`, so a longer question no longer comes back empty when the history holds the answer.
+- **Honest answers for unregistered projects.** Read operations on a project name that is not registered say so instead of returning an empty success, and `register_project` states whether a brief and map exist for the project.
+- **Owner decisions reach the agent.** The hook's project note lists up to two verified owner decisions and follows the project the session is working in, also on prompts that do not name it. A file name in a path now beats its folder name when choosing the project.
+
+### v1.0.104
+
+- **Caller effort wins on every labour slot.** An effort the calling agent names now wins over the dashboard's labour-mix setting on every labour slot (Gemini, Codex, Claude and native), not only Gemini; review slots keep their own effort.
+- **Soft limits on free-text fields.** Free-text request fields (research questions and decision-brief text) now accept up to 1.5 times their target length with a size_warnings note instead of failing; identifiers, item counts and whole-brief size limits stay strict.
+
+### v1.0.103
+
+- **Results stay within the ingress cap without losing evidence.** `response_ref` keeps the full text, results are clamped to fit the brain-context ingress cap (`max_response_chars_applied`), and every acceptance criterion survives condensing with its `id` and `status`. `files_changed` comes from the real apply report with real paths.
+- **Workhorse edits preserve line endings and criterion wording.** Applying workhorse edits keeps each file's CRLF or LF line endings so quarantine diffs show only real changes. Dispatched criterion wording is restored, and missing criteria are listed as `not_reported`.
+- **Routing gate charges only eligible labour calls.** The hourly override cap counts calls actually used, and web-fetch subagent calls are not charged. Calls made only of `ssh`/`scp` commands or safe `git` commands (`status`, `log`, `diff`, `show`, `add`, `commit`; never `push`, `reset`, `checkout`, or `git -c`) are also not charged.
+- **Labour mix respects caller effort and workspace.** An effort the caller names wins over the labour slot's effort (review slots keep theirs), and Codex runs use the caller's `workspace_root`. Receipts show `slot_percent`, `slot_reason`, and any effort change.
+- **Clearer `project_map` field feedback.** `bad_args` responses list `accepted_args`, and dropped `record` keys return `allowed_keys` and a `refs.issue` hint.
+- **Specific `consult_decision` brief errors.** `consult_decision` brief errors name the field, index, and length when limits are exceeded.
+- **Test suite reliability.** Tests that need an optional module skip when it is absent, and Windows temp cleanup races no longer fail tests.
+
+### v1.0.102
+
+- **Read ops tolerate shared schema fields.** `project_map` no longer fails with `bad_args` when a caller sends a field the flattened tool schema lists that the chosen op does not take (for example `query` on `brief` or `why`). Read ops (`brief`, `search`, `why`, `relate`, `timeline`, `health`) drop such fields and list them in `ignored_args` with a note, and null fields on any op are dropped quietly.
+- **`why` with only a `query` runs `search`.** Calling `why` with only a `query` runs `search` instead and reports `redirected_from` with a note.
+- **Write ops and unknown fields still reject.** Write ops reject non-null extra fields with `bad_args` so nothing is written with part of the request missing, and fields no op lists are still `bad_args`.
+
+### v1.0.101
+
+- **Run ledger.** Every run is recorded automatically, whether it goes through Switchboard or a host's native subagent: a ticket opens at dispatch and closes at the end with the status (completed, failed, rejected, blocked, unavailable, handed off, orphaned or cancelled). Each ticket keeps the requested and observed model and effort with their attestation source, why and why-not, any fallback, check regressions and token usage where the lane reports it (Claude CLI, native subagents and Antigravity; Codex CLI not yet). Tickets appear in the project map as `attempt.started` / `attempt.finished` events, and decisions from `consult_decision` as `decision.recorded`. Tickets with no finish after 6 hours close as orphaned. The ledger never blocks a run; `AGENT_BROKER_RUN_LEDGER=0` turns it off.
+- **Model mismatches are rejected.** A run whose observed model differs from the requested one is recorded as rejected. A native subagent that runs a different model than its assignment is latched for 24 hours, and that model then goes back to the CLI lane.
+- **Background subagents are recorded.** A native subagent that finishes in a later turn than it started is now recorded as completed. Only finishes in the same turn earn gate credit.
+- **Same-vendor native read-only runs (opt-in).** With `AGENT_BROKER_SAME_VENDOR_NATIVE=1`, a read-only labour or review slot whose model belongs to the calling host's vendor runs as the host's own read-only subagent with the exact model and effort. On Claude that is Explore. On Codex it is a role file that pins the model, effort and read-only sandbox. Writes always stay on Switchboard. It is off by default: in matched tests the nested CLI gave deeper answers in the same or less time.
+- **Direct Codex and Claude routes carry the package envelope.** Research questions, acceptance criteria, allowed files, forbidden actions, files to read and verify commands now reach the nested worker on direct routes, not only on labour-mix slots.
+
+### v1.0.100
+
+- **Newest version by default.** Every model family (Codex, Claude, Gemini) moves to its newest released version on its own. A release that exists in one tier only never replaces another tier.
+- **A hand-picked older version holds until the next release.** Pick it in the settings page and save. When a newer version of that family is released, the slot moves to it.
+- **The settings page names version and tier.** Choices read like `Astra (newest: 6.3) - top tier`, the lists refresh while the page is open, and a line shows which slots moved.
+- **Models are found through every installed copy.** Switchboard reads the model lists of the configured Codex and Claude programs and of the copies inside IDE extensions, and runs a model on a copy that lists it. `AGENT_BROKER_MODEL_DISCOVERY=0` turns this off.
+
+### v1.0.97
+
+- **Settings button opens the dashboard again.** The hidden launcher now starts the dashboard as an independent copy (PYINSTALLER_RESET_ENVIRONMENT=1), so it no longer dies when the launcher exits and deletes its unpack folder. Background Codex, Claude and Flash workers start the same way.
+
+### v1.0.96
+
+- **Host-hook safety:** the hierarchy refresh refuses to write host files when the broker home is a temp folder but the host home is real, and never points a hook at an executable inside a temp folder. Tests can no longer start the real agy, and the test session fails if a real hook file contains a pytest temp path.
+
+### v1.0.95
+
+- **Labour mix:** when a package is assigned to a Codex or Claude slot, its allowed files, acceptance criteria, forbidden actions, research questions and read-context paths now reach the worker (before, only the prompt text did, so the worker blocked). The worker is told to answer BLOCKED: when it cannot proceed.
+
+### v1.0.94
+
+- **routing-report: real model.** The table shows the model each package really ran on (attested from the worker transcript, or the requested model while it is still running) instead of a fixed 'gemini flash (resolved)' label. The plain summary now has a whole-session section counted from the decision log and a separate 'This turn' section, so the two forms agree. Denials are split into gate blocks (before a call) and results held back after a call (oversized output).
+
+### v1.0.93
+
+- **Settings button feedback.** The editor button shows 'Opening Switchboard settings...' until the page is up, ignores repeat clicks meanwhile, and after 45 s offers Try again with the path of a new startup log (dashboard-launch.log, never holds the login token).
+
+### v1.0.92
+
+- **Ask all.** Review (per host) and decision evaluators (per complexity) can switch from 'Split the work' to 'Ask all': every listed model (up to 3) answers each review or decision. Reviews come back labelled per model; native reviewers are handed to the brain with their own receipts. All evaluator reviews go to the one final verdict. A failed or capped member is named, never replaced.
+- **Atomic caps.** Neon and Carbon weekly caps are reserved before a call starts, so parallel calls cannot overrun them.
+
+### v1.0.91
+
+- **Dashboard opens hidden.** The editor button starts the settings page with no console window, and the page's server stops a few minutes after the page is closed.
+- **Native effort.** Native subagent slots (Codex Sol/Luna, Claude Haiku/Sonnet/Opus/Fable) take an effort level; the routing gate holds a Claude spawn to it.
+- **Fable: Ask me each time.** A new Fable mode makes the brain ask the owner before each decision whether to add Fable.
+- **Fix.** Saving a review slot set to native Opus or Fable no longer fails with 'invalid native role'.
+
+### v1.0.90
+
+- **Dashboard.** Fixes the settings page stuck on Loading (a script error in 1.0.89); a test now syntax-checks the page script.
+
+### v1.0.89
+
+- **Dashboard.** Lane choices save as soon as they change; no Save button.
+
+### v1.0.88
+
+- **Effort follows the model.** The dashboard shows only the effort levels each model offers, read from the live catalogs, and Switchboard clamps a saved effort to the nearest level the model supports.
+- **Own-vendor models.** A Codex host can pick Astra or any live GPT model for labour and review; it runs as a separate Codex CLI process through Switchboard.
+
+### v1.0.87
+
+- **Dashboard model lists.** Dashboard model lists show each model once, with effort chosen only in the effort box. The Codex lists show every live GPT model, and a Claude host can pick its own Haiku, Sonnet, Opus, or Fable as native subagents.
+- **Routing.** A native Opus or Fable assignment carries `native_model`, and the gate accepts that spawn only with that model. Antigravity base model names resolve to the live model for the chosen effort.
+
+### v1.0.86
+
+- **Settings schema 2.** Owner settings advance to schema 2. Older settings convert automatically on load and are saved as schema 2 on the next save.
+- **Per-host review mixes and explicit other-vendor slots.** Review uses per-host slot mixes like labour. Other-vendor slots name a model (Codex Luna/Sol, Claude Haiku/Sonnet/Opus/Fable; Astra only as a verdict) with an effort.
+- **Per-complexity decision mixes.** Decisions get per-complexity (`bounded`, `architecture`, `critical`) evaluator and final-verdict mixes. One evaluator and one verdict are drawn per decision and stay stable across retries; a same-vendor verdict runs as the host's native consultation.
+- **Dashboard weekly cap hint.** The dashboard weekly cap hint reads 'blank = no limit, 0 = blocked'.
+
+### v1.0.85
+
+- **Read-only Atlas listing.** `agent-switchboard atlas list [--json]` lists registered project atlases without refreshing or publishing.
+- **Bridge Switchboard UI (1.0.58).** Added a Switchboard button in the VS Code and Antigravity status bar and a Switchboard sidebar. It opens the owner settings dashboard in its own console window and browser (owner-only checks unchanged), and lists registered project atlases to open in the browser or refresh.
+- **Dashboard gate hardening.** The routing gate also denies agents launching the dashboard through the `cmd` `start` builtin.
+
+### v1.0.84
+
+- **Owner settings dashboard.** `agent-switchboard dashboard` serves a local owner settings page on `127.0.0.1` protected by a per-run token. Configure the labour split per brain host with sliders and model slots that must total 100, the review model, decision evaluators, and weekly caps for Neon and Carbon; saved changes apply live on the next job.
+- **Settings inspection.** `agent-switchboard settings show` prints the active owner settings.
+- **Split-driven labour assignment.** `route_agent_task` assigns each labour package to a slot of the owner's split. Native slots return `assigned_native` with a one-time receipt accepted by the routing gate as `flash_skip: mix-assigned:<receipt>`; passing `owner_named_model=true` bypasses the split when the owner named a model.
+- **Interactive rule review and PowerShell-safe output.** Added `agent-switchboard rules review` for numbered confirm/reject selection in your own terminal and `agent-switchboard rules reject` for declining proposals. Rules CLI output is ASCII-safe for PowerShell pipes, and `owner_rules` MCP calls no longer count against the direct-labour allowance.
+
+### v1.0.83
+
+- **Private owner rulebook.** Added an append-only local owner rulebook. Agents use the `owner_rules` MCP tool (`propose`, `list`, and `show`) to propose and inspect rules. Only the owner confirms, supersedes, or retires rules through `agent-switchboard rules`.
+- **Host instruction rendering.** Confirmed global rules render per host (Claude, Codex, and Gemini) inside the managed instruction blocks. They appear in a stable order within a character budget, with an overflow notice when rules exceed the limit.
+- **Feedback memory import.** `agent-switchboard rules import-memory` turns feedback memories into pending proposals.
+- **Portable rulebook backup.** The rulebook travels in encrypted `setup export` and `setup import` bundles with an append-only merge.
+- **Approval and child guards.** The routing gate denies agent self-approval, blocking shell calls to `rules confirm`, `supersede`, or `retire` and writes to the rulebook file. Delegated children cannot see or use `owner_rules`.
+
+### v1.0.82
+
+- **Readable request results.** `request_result` trims evidence first to keep the answer readable. Codex results return a bounded final message and a reference to the raw stream.
+- **Read-only research results.** Open questions or a scope-gap mismatch yield `completed_with_gaps` instead of rejection. Evidence locators can cite multiple ranges.
+- **Project map operations.** The `project_map` MCP schema advertises every operation and argument, including `intake`, `brief`, `search`, and `why`. The brief shows counts and top items per section. Search accepts `text`, and why accepts `issue` or `event_id`.
+- **Project map routing.** Read and intake calls are exempt from the routing gate's labour allowance. Delegated children are blocked from calling `project_map`. The Atlas pointer appears once per project per session.
+- **Consistent host rules.** Managed hosts describe the same policy for Hydrogen as the external workhorse, Neon for mid-tier reviews, Sol as the native Codex workhorse, and decision consultations with Neon for bounded decisions or Carbon for architecture and critical decisions, an Astra verdict, and Fable on request.
+- **Partial Atlas refreshes.** Atlas publishes from the sources that refreshed and lists the outstanding sources on the `PARTIAL` exit line.
+- **Atlas CLI controls.** Remove a source with `atlas source remove`, replace a profile with `atlas profile apply --replace`, or refresh every project with `atlas refresh --all`.
+- **Test reliability.** Tests use isolated broker homes, and several timing- and catalog-sensitive tests run with controlled clocks or catalogs.
+
+### v1.0.81
+
+- **Project Atlas profiles.** Adding an Atlas profile preserves any existing `map_config.json` configuration instead of overwriting it. Use `atlas profile apply <file> [--dry-run]` to validate and merge a local profile into the registry with an automatic registry backup.
+- **Non-git Atlas sources.** Added `folder` and `manifest` sources for work outside Git: `folder` sources track file changes individually by content hash, while `manifest` sources track bulk data using file-list inventories only. Missing or disconnected drives are logged as gaps and never treated as deletions.
+- **Typed claims and owner corrections.** Handoff imports extract typed claims (`wanted`, `discussed`, `decision`, `hold` with reason, `regression`, `improvement`, and `process`) as pending until verified. Local owners can supersede and correct claims from the CLI with `atlas correct`.
+- **Project map intake.** Added `project_map` `op=intake` to record new projects, issues, and ideas with project and area resolution, returning relation tiers, supporting event IDs, and tier counts.
+- **Written Atlas memory and queries.** Atlas refreshes now publish a companion `ATLAS.md` memory file with Mermaid diagrams alongside the viewer. `project_map` adds budgeted `brief`, `search`, and `why` operations to inspect project state, search nodes, and trace chains of decisions, attempts, and claims.
+- **Host rules and model routing.** Updated managed host rules for Claude, Codex, and Gemini/Antigravity to use Hydrogen as the default workhorse, Neon for mid-tier reviews, Neon (bounded) or Carbon (architecture/critical) as decision evaluators with an Astra verdict and Fable on request, and atlas-first context. Added bare `neon` model resolution to the newest live Neon model and a per-session Atlas pointer at session start.
+- **Richer ledger records.** Codex, Claude, and decision consultation ledger records now carry `work_package_id`, `effort`, and `title`.
+- **Encrypted portable setup.** Added `setup export`, `setup import`, and `setup push` to transfer allowlisted rules, settings, project configs, briefs, and notes using `scrypt` key derivation, AES-GCM encryption, secret scanning, and private-repository-only `setup push` requiring explicit `--confirm-push` confirmation.
+
+### v1.0.80
+
+- **Write attestation (F29).** Falls back to `transcript_full.jsonl` when the compact transcript record is truncated, with the same package binding and model checks.
+- **Blocked worker results (F34).** Returns structured results from blocked packages that made no changes, flagged `model_unattested` when model verification fails. These results grant no credit.
+- **Project map (F28, F33, F32).** `relate` redacts query anchors the same way as stored anchors. Git history imports follow ancestry and count fully excluded commits in `skipped_excluded`. Broker attempts keep project and work-package attribution, with an **Unassigned** hub and failure rollups in the viewer.
+- **Project Atlas.** The local registry supports Atlas profiles, including the Switchboard profile. Refresh pins source revisions and publishes a stable page per project. Use `atlas open`, `atlas refresh`, or the Windows Start Menu shortcut created by install or repair.
+
+### v1.0.79
+
+- **Antigravity installer.** Removed the interactive prompt and setup-menu option for experimental Antigravity in-app model selection. The default Antigravity CLI route (`agy`) needs no debug port. Run `agent-switchboard install --debug-port` to configure the legacy in-app debug port.
+
+### v1.0.78
+
+- **Workhorse model attestation.** Transcript lookup matches exact work-package IDs and waits for late transcripts when the CLI omits a conversation ID. Model resolution works from local evidence, including Hydrogen XHigh display names.
+- **Project map.** The new MCP tool records an append-only event log, queries a rebuildable projection, imports existing history, and ranks related work. It exports an offline 3D viewer with a private-data-stripping demo mode.
+- **Routing gate.** Recognizes quoted executable paths and the PowerShell call operator for overrides, credits completed decisions collected through `request_result`, and grants relief for verified async frontier review starts.
+
+### v1.0.77 (tiered Gemini decision evaluator)
+- **Neon for bounded decisions, Carbon for important ones:** `consult_decision` now mirrors the Codex tiers for its advisory evaluator. The newest live Gemini Neon Xhigh reviews `bounded` decisions and the newest live Gemini Carbon High reviews `architecture` and `critical` decisions, falling back to `gemini-4-neon-xhigh` and `gemini-4-carbon-high` when the live catalog is unavailable. `AGENT_BROKER_DECISION_EVALUATOR_MODEL` still pins one model for every decision or disables the evaluator with `off`. Astra still gives the final verdict and Fable stays optional.
+- **Carbon slugs are recognised** as Antigravity Gemini models alongside Hydrogen, Argon and Neon.
 
 ### v1.0.76 (combined release since v1.0.65)
 - **Codex child network and web search:** Codex children explicitly request live web search and workspace-write networking without promoting read-only filesystem access. Broker configuration (`codex_web_search`, `codex_network_access`) can opt out of either capability.
@@ -355,172 +661,4 @@ On Windows, Switchboard-owned bounded subprocesses use hidden-window flags and a
 - **Fixed a bug where the worker lane could go dark for no real reason.** The file that tracks model availability was being updated by many processes at once with no coordination, so failure counts could be lost or double-counted — occasionally tripping the circuit breaker that disables the worker lane even while model discovery was working fine. Updates to that file are now serialized and written atomically, so the file can never be left half-written, and an update that can't get a lock in time is skipped and logged rather than blocking a dispatch.
 
 ### v1.0.37 (stdio transport reliability)
-- **Responses are now serialized and written under a single guarded path.** Every reply is serialized inside the request guard and emitted through one writer that encodes, writes, and flushes under a lock, logging the request id, byte count, and a hash digest. Previously a response that failed to serialize could take the server down after the work had already completed, leaving the caller to wait out its own timeout with nothing returned.
-- **Malformed frames no longer end the session.** Frames are read as raw bytes and decoded as strict UTF-8 one at a time, so a malformed frame is reported as a parse error instead of dropping the connection. UTF-8 request bodies are no longer mangled by the host's locale codec.
-- **Failures now answer with the request's own id instead of null**, so a caller can match an error reply to the call it made. Host registrations set `PYTHONUTF8=1`, and new end-to-end tests exercise the server as a real subprocess.
-
-### v1.0.36 (model resolution order)
-- Model resolution now consults the observed model catalog before probing the network, avoiding an unnecessary network round trip when the answer is already known locally.
-
-### v1.0.35 (manifest-scoped packages + safer staging)
-- **The package manifest is now the scope, not the containing directory.** A dispatch no longer walks the whole project tree looking for files to read, which previously caused every read package to be refused on large workspaces.
-- **The Flash worker gets real tool access, confined to a disposable copy.** Work happens against an isolated copy of the relevant files rather than the live tree.
-- **Staged write-back no longer destroys a concurrent edit.** Writing results back checks for a conflicting change instead of blindly overwriting.
-- **Consult children no longer inherit the whole environment.** Child processes get an allowlisted environment instead of a full copy of the parent's.
-
-### v1.0.34 (Flash-first workhorse lane + gate repair)
-- **Stale MCP registrations are detected and repaired.** `refresh`/`hierarchy` now re-points any host still registered to an older broker binary at the canonical `agent-switchboard.exe`, and `status` prints a per-host registration health table with the version each registered command actually reports. This closes a silent failure mode in which the hooks ran the current build while every host's MCP *server* stayed on an old one — so schema, envelope, and validation changes shipped but never took effect. A running host keeps serving the process it launched, so a window reload is still required after a repair.
-- **Flash is now the default workhorse lane, with objective exceptions.** The managed hierarchy, the runtime routing rules, and the `route_agent_task` description all lead with the Flash package call instead of "native first". Choosing a native role for an eligible package now calls for a stated `flash_skip` reason (`host-tools:`, `unshared-state:`, `flash-failed:`, `flash-unavailable:`, `atomic-oversize:`). Every prior Flash prohibition is unchanged.
-- **A completed Flash dispatch relieves the labour gate; a failed one does not.** `route_agent_task` returns a server-issued, ledger-backed receipt (`broker:<uuid>`), the resolved and backend-attested model, elapsed time, and an outcome. Only `completed_verified` and `completed_with_gaps` (read-only packages that answer from their given files and report only out-of-scope gaps or single-probe `weak_answers`) grant credit, the receipt is verified against the ledger and is single-use, and credit for a blocked, rejected, failed, or unavailable dispatch is refused — so relief cannot be farmed by firing a route known to fail.
-- **The gate actually engages.** The direct-labour allowance drops from ten to four (it previously exempted most real turns), hook matchers changed from a static tool list to `.*` after `PowerShell` — this platform's primary shell — was found missing from it and bypassing labour counting, mutation tracking, and the direct-`agy` deny. Tool-name classification now canonicalizes the MCP server segment, so `mcp__agent-switchboard__*` and `mcp__agent_switchboard__*` are treated alike. The direct-`agy` deny no longer depends on a host field being present.
-- **Resolved-model mismatch and out-of-scope writes are rejected.** Switchboard compares the model the backend attests against the one requested, and hashes the package root before and after an implementation package to check the worker's file-change claims against the filesystem. An out-of-scope change is reported and refused; nothing is auto-reverted, because a file outside the allowlist may be the user's.
-- **New `run_evidence_probe` tool** gives the read-only reader lane the measurements it could not make without a shell — file hashes, real encoding/BOM/line endings, git state, file stat, bounded literal grep, filtered process list. The catalog is fixed, with no pass-through command probe; secret-material filenames and symlink/reparse paths are refused, results are capped, and process listings never include command lines.
-- **New verification commands.** `agent-switchboard.exe gate-harness` proves enforcement deterministically (including the negative control a cooperative live session may never produce); `canary flash` runs one real read-only package end to end and prints its receipt and attested model; `routing-report` summarizes a session's lanes. Every MCP result now carries `_meta.switchboard` with the version, a build fingerprint of the running image, and the server pid, so "is this window on the new build?" is answerable from any response.
-
-### v1.0.33 (managed Gemini hierarchy + MCP-only sender boundary)
-- Install/repair now manages the same checksum-protected hierarchy in `~/.gemini/GEMINI.md`. It narrowly replaces the known obsolete global Pine-v6 persona, while preserving unrelated user-authored Gemini content and refusing tampered managed blocks.
-- Sender brains must enter cross-vendor and Flash labour through Switchboard MCP `route_agent_task`. "Through CLI" means `surface: "cli"` on that tool; only Switchboard may start `agy`, and the installed Codex/Claude pre-tool hooks deny sender-side direct invocation.
-- A Switchboard-launched Flash session is explicitly the non-authoritative worker for one schema-enforced package, never the brain/router and never an autonomous whole-plan executor.
-
-### v1.0.32 (fail-closed Gemini Flash work packages)
-- Every Antigravity Flash CLI call now uses `--output-format json --json-schema ...`. Switchboard validates the structured result locally and rejects missing fields, malformed output, contradictory completion, out-of-scope file changes, and unsupported claims that a defect is intentional/by design.
-- Flash implementation is limited to one package per call and requires `work_package_id`, 1-5 exact `allowed_files`, and explicit `acceptance_criteria`. Whole-plan execution, continuation to another package, `danger-full-access`, production SSH, live credentials, destructive operations, migrations, and live deployment are prohibited.
-- A valid Flash result returns `brain_verification: pending` and `accepted: false`. The Codex or Claude sender must independently inspect cited primary lines, the actual diff, and check output before accepting the package or dispatching the next one; ambiguity and failure fall back to the native reader/workhorse.
-
-### v1.0.31 (dynamic Gemini Flash external workhorse routing)
-- Bare Antigravity and `gemini flash` requests now select the newest exact stable `gemini-<numeric>-flash-high` slug advertised by live `agy models`, including its current tabular output. Numeric version ordering handles future releases automatically, while preview/nonconforming models are excluded, the bundled 3.6 slug remains an offline fallback, and explicit version pins remain exact.
-- Gemini Flash High is classified as a proactive external workhorse for bounded search, reading, extraction, summaries, drafting, and approved low-risk implementation/tests. It remains non-authoritative regardless of version and cannot replace the Sol/Fable frontier brain; when Claude's Fable-to-Opus chain is unavailable, Flash is only a degraded advisory second opinion and the Codex brain retains judgment.
-- Missing, quota-limited, timed-out, mismatched, or failed `agy`/Flash work falls back to the host's native cheap reader/workhorse and records the fallback. Flash and native workers may run concurrently only on independent packages: reads may be parallel, while writes remain serial unless demonstrably isolated, with the brain reviewing evidence and actual diffs.
-
-### v1.0.30 (Windows-safe Claude hook execution)
-- Claude Code routing hooks now use executable-plus-argument-array form, preventing `/usr/bin/bash` from stripping backslashes out of Windows executable paths. Install/repair migrates legacy string-form Switchboard hooks without changing other user hooks; Codex hooks keep their existing command-string format.
-- Completion now requires every Claude-managed background Bash, PowerShell, or Monitor job started by a package to reach a terminal result or be stopped. Launching or detaching background work does not count as verification.
-
-### v1.0.29 (strict native pre-labour enforcement)
-- The installed `PreToolUse` gate now atomically allows one bounded block of direct brain labour, then denies the next eligible read, search, evidence, test, documentation, or mechanical call until a same-vendor native reader/workhorse starts or a package-specific brain override is registered.
-- Native-agent relief is bounded rather than permanent: each cheap-role start opens only the next block, while completed planning work cannot disable later implementation enforcement. Switchboard consultation controls remain available, but ordinary research MCP calls count as evidence labour.
-- Direct-labour counts are captured before tool execution, resist parallel-call and retry bypasses, and set a floor that the final routing audit cannot under-report. Managed native roles are also instructed to cap their return at 8,000 characters so cheap-agent transcripts do not flood the brain context.
-
-### v1.0.28 (bounded context ingress and complete routing audits)
-- Oversized MCP verification payloads are quarantined outside the brain context by the installed `PostToolUse` hook. The brain receives a compact evidence reference and must request an explicit field projection or output cap instead of ingesting the raw response.
-- Decision premises are explicit: readers locate candidate evidence and distinguish fact from interpretation; the brain adjudicates only the minimum primary evidence whose truth could change a decision.
-- Completion audits now cover unplanned as well as planned work and include a direct-brain labour census for reads, searches, evidence queries, tests, documentation, and other routine work.
-- `agent-switchboard.exe --version` (plus `version` and `-v`) reports the packaged release, so an installed binary can be verified directly.
-
-### v1.0.27 (native-first labour routing)
-- Same-vendor labour now uses native subagents first: Codex `explorer`/Luna-low and `worker`/Terra-medium, or Claude `Explore`/Haiku and `economy-worker`/Sonnet-medium. That same-vendor restriction remains; the current policy also permits the distinct external Antigravity Flash workhorse lane documented above.
-- Plans now carry a portable semantic lane plus execution mechanism and executor-resolved exact model/effort. A Claude-authored Sonnet/Haiku package is re-resolved to Codex's current native worker/reader when Codex executes it, and vice versa.
-- The completion gate records host-issued `SubagentStart`/`SubagentStop` ids and accepts mixed `native:<agent-id>` and `broker:<uuid>` receipts. Bare brain overrides no longer bypass the whole audit; retained work uses a package-specific `override: brain - <WP-ID>: <specific reason>`.
-- A one-shot native-first checkpoint fires after ten mutating operations without a completed cheap native agent. Dirty-worktree or deployment ownership no longer excuses read-only, test, evidence, documentation, or isolated mechanical labour.
-- Dynamic Codex role selection excludes the frontier brain from cheaper roles when alternatives exist. A transient catalog failure keeps the last-known managed native roles instead of installing stale hard-coded model ids.
-
-### v1.0.26 (future-proof brain/labour hierarchy)
-- The install/repair flow now owns checksum-marked global Codex and Claude hierarchy blocks, cheap reader/workhorse role files, and merge-safe prompt/tool/stop hooks. It preserves existing hooks and main model/effort settings; the same refresh runs whenever the installed MCP server starts.
-- Codex brain/worker/reader roles are selected from live `codex debug models` priority/visibility/description metadata. Claude uses moving family aliases: Fable/max for the peer brain, Opus/max only on an explicit Fable availability failure, Sonnet/medium for workhorse implementation, and Haiku for read-only labour.
-- Queued Claude jobs now preserve their requested permission mode instead of hardcoding `plan`, so approved routine implementation can execute on the workhorse. Direct and async results report requested, attempted, and runtime-attested actual models.
-- A bounded completion gate observes mutating tool use and requests a broker-verified routing audit (or an explicit brain override) before an implementation can claim completion. It fails open when the broker ledger is unavailable and blocks at most once per turn.
-
-### v1.0.25 (exact Haiku pin + tighter delegation contracts + codex discovery order)
-- `CLAUDE_CHEAP_MODEL` now pins the exact `claude-haiku-4-5-20251001` model id instead of the floating `haiku` alias; the static Claude catalog entry was updated to match while keeping all existing Haiku aliases (`haiku`, `claude haiku`, `haiku 4.5`) resolvable.
-- Implementation-plan and implementation task contracts, and the cost-aware routing rules, now require each work package to state `Route | exact model/effort | deliverable | verification | escalation`, require workers to record an `override: brain - <reason>` line when deviating from the assigned route, reclassify risk/difficulty at each work-package boundary, return the first ambiguity or failed fix to the brain before delegating the deterministic remainder, default to parallel reads / serial writes, and require the final routing audit to cross-check the broker's actual-model ledger rather than a worker's self-report.
-- `discover_codex` (broker) and `setup.py`'s config writer/repair now resolve Codex CLI path in the same order: a valid configured `codex_path`, then a valid `CODEX_CLI_PATH` marker from `~/.codex/config.toml`, then `PATH`.
-- Direct and asynchronous Codex/Claude CLI calls now record the runtime-reported model (and Codex effort), label missing evidence `unverified`, and fail closed on a requested-model mismatch. Claude trusts only the main assistant event; Codex trusts the persisted `turn_context` tied to the emitted thread id.
-- Codex request rows now preserve `read-only`, `workspace-write`, or `danger-full-access` through the detached worker instead of silently forcing every worker to read-only. Native Windows sandbox failures still escalate to the brain; the broker never weakens the requested sandbox automatically.
-
-### v1.0.24 (cost-aware frontier brain + worker routing)
-- Bare serious consultations now use the current frontier brain at maximum effort: Codex Sol/max and Claude Fable/max.
-- Explicit `model_policy="cheap_read"` routes read/extract/summarize labor to Luna/low or Haiku (without an unsupported Haiku effort flag).
-- Explicit `model_policy="balanced"` routes bounded implementation/testing from an approved plan to Terra/medium or Sonnet/medium. Prompt keywords never silently downshift a serious request.
-- The routing guide now documents both families and the evidence/escalation contract remains in the shared ground rules.
-
-### v1.0.23 (cross-agent output discipline)
-- Shared task contracts now lead with the result, describe failures concretely, avoid invented estimates, and prefer plain language.
-- Review/audit/bug-hunt contracts report every substantiated in-scope finding, keep unrelated observations separate, and identify residual verification gaps when no finding is confirmed.
-
-### v1.0.22 (Antigravity CLI-first routing)
-- **Antigravity now defaults to the standalone `agy` CLI**, matching Codex and Claude's CLI-first behavior. Calls return stdout directly; if `agy` is missing, automatic routing falls back to the existing in-app bridge/inbox.
-- **Explicit surface intent always wins.** `surface="extension"` / `"inbox"` or `use_inbox=true` forces the in-app bridge; `surface="cli"` requires the headless CLI.
-- **Model selection uses stable, live CLI slugs.** `"flash high 3.6"` resolves to `gemini-3.6-flash-high`, and `list_agent_models` merges `agy models` output so newly released models become available without hardcoding another broker release.
-- **Execution mode follows task intent.** Consult/review defaults to sandboxed `plan`; `task_kind="implementation"` defaults to `accept-edits`; bypassing permission prompts remains an explicit `danger-full-access` choice.
-- Added `consult_antigravity`, `antigravity_cli_path`, doctor reporting for `agy`, installer detection, and CLI/inbox fallback guidance.
-
-### v1.0.21 (limits are advisory — stop force-shrinking data between sessions)
-- **Inline consult responses: default 5k → 20k chars, hard ceiling 40k → 200k** (`AGENT_BROKER_CONSULT_RESPONSE_CHARS` / `_MAX`). Full responses were always preserved (history + request row + `response_ref`), but the small inline cap force-shrank what the calling session actually saw.
-- **Truncation no longer mangles structure.** The old path collapsed all newlines/indentation (destroying code blocks and diffs). The rare over-ceiling cut is now a clean tail-cut at a line boundary with an explicit `[... truncated inline; FULL response preserved — see response_ref]` marker.
-- **Word budgets are now explicitly ADVISORY** in the task contract, ground-rules file, and the prompt-size notice: aim lean, avoid *redundant* content (re-pasted files the receiver can read itself), but **never omit unique data** needed for a correct/complete answer. The prompt notice now states the prompt was delivered in full.
-- Audited the full transfer path: prompts (MCP → DB → stdin → CLI) and responses (CLI pipe → DB → `request_result`) move **untruncated**; only display excerpts (history, event log) are shortened.
-
-### v1.0.20 (no stray Claude tabs — worker requests skip the UI inbox)
-- **Worker-handled Claude requests no longer open a new Claude tab.** v1.0.19 wrote the inbox `.md` *and* started the CLI worker, so the bridge also delivered the prompt into the IDE — a stray tab popped up while the worker answered headless. Inbox files are now written **only when no CLI worker took the request** (UI fallback path), and the worker deletes any leftover inbox copies when it finalizes (covers rows queued by older servers).
-
-### v1.0.19 (Claude/Fable requests get the CLI worker too)
-- **Queued Claude consults no longer sit "queued" forever.** A Claude inbox request (e.g. Opus consulting Fable) used to depend entirely on an interactive session or the bridge picking the inbox file up — in a headless environment nothing ever did. Queueing now also starts a detached **Claude CLI worker** (`claude -p --model fable/opus/sonnet/haiku --effort …`, same machinery as the Codex worker: atomic claim, 1800s cap, rowcount-gated side effects, no console window) that records the answer; collect it with `request_result(request_id, wait_seconds=180)`. The inbox file stays as the UI fallback. Disable via `AGENT_BROKER_CLAUDE_QUEUE_AUTORUN=0`.
-- **Targets that aren't CLI-runnable** (e.g. Antigravity panel models) keep the UI delivery path, and now **expire with a clear error** after ~35 min instead of hanging forever; stale-expiry covers `claude_requests` like it covers `codex_requests`.
-- Schema: `claude_requests` gained `effort`, `cli_model`, `worker_pid`, `worker_started_at`, `worker_completed_at` (auto-migrated).
-
-### v1.0.18 (max-effort headroom + honest wait expectations)
-- **Worker cap raised 900s → 1800s.** A max-effort Sol consult on a real design prompt commonly runs 5-15 minutes (live-measured: 8m21s); the old cap risked killing legitimate long runs. Override via `AGENT_BROKER_CODEX_ASYNC_TIMEOUT_SECONDS`.
-- **Pending/running responses now state the real ETA.** The pending payload carries `typical_wait: "5-15 minutes at max/xhigh effort"` and `retry_after_seconds: 120` (was a hammer-inducing 20), and `request_result` reports `elapsed_seconds` plus a "this is normal, not a hang" note for max/xhigh — so callers stop reading a 8-minute run as stuck.
-
-### v1.0.17 (consult is always Sol/max — no silent downgrade)
-- **Removed the prompt-keyword "cheap read" guesser.** It was silently routing real consults to `gpt-5.6-luna` at low effort whenever the prompt mentioned reading/lines/deleting — producing hedged, untrustworthy answers. Luna now runs **only** when the caller explicitly sets `model_policy='cheap_read'` or names a Luna model.
-- **A serious consult on Sol is forced to `max`.** Even if the caller passes `high`/`medium`, a consult/plan/audit/review/debate is clamped up to `max` (unless it explicitly opted into a cheaper tier). Safe now that max routes async instead of hanging — so the earlier hang fix no longer costs you effort.
-
-### v1.0.16 (no more stray cmd windows)
-- **Consults no longer pop an empty `cmd.exe` window on Windows.** The detached async worker runs without a console of its own, so the Codex/Claude CLI (and git/powershell helpers) it spawned were getting a fresh console window that lingered on screen. Every child process now spawns with `CREATE_NO_WINDOW`, so all consultation work happens silently in the background.
-
-### v1.0.15 (highest-effort default + effort-based async routing)
-- **Consults/plans default to `gpt-5.6-sol` at `max` again** (v1.0.14 had dropped this to `high`). Quality is the default; latency is handled by routing, not by lowering effort.
-- **`max`/`xhigh` consults route async up front.** Instead of blocking the 240s sync window and then reporting pending, an effort that doesn't fit the window returns a pending `request_id` immediately while the detached worker finishes it — collect with `request_result(request_id, wait_seconds=180)`. Efforts that fit (`high`/`medium`/`low`) still return **inline**.
-- **Reading/labour stays on Luna.** `model_policy='cheap_read'` (and cheap/reader-shaped requests) run `gpt-5.6-luna` at `low` and return inline.
-- **Defaults only — the caller always overrides.** An explicit `effort`, `target_model`, or `model_policy` wins: request Luna for a consult, or Sol/max for anything, as the task needs.
-
-### v1.0.14 (Codex consult no longer hangs / times out)
-- **Direct `consult_codex` no longer times out and discards the work.** A consult now runs through the same ledger+worker path as queued requests: it returns the answer inline when it finishes inside the sync window, otherwise it returns a `status: "pending"` payload with a `request_id` — the detached worker keeps running to its own cap and records the answer, so nothing is lost. Collect a pending answer with `request_result(request_id, wait_seconds=120)`.
-- **Consults default to `high` effort, not `max`.** At `max`, `gpt-5.6-sol` routinely overran the 240s sync window and the timeout threw the work away. `high` finishes inline for typical consults; the sync path no longer clamps serious consults *up* to `max` (the async routing paths still do). Pass `effort: "max"` explicitly when you want it — that request just returns a pending id.
-- **`request_result` / `request_status` gained `wait_seconds` long-poll.** One call blocks (bounded to the MCP window) until the request reaches a terminal state, the reliable way for a turn-based caller to collect a pending consult.
-- **Worker hardening.** Atomic single-writer claim (no duplicate workers on a simultaneous start); post-completion history/events are skipped when a worker loses the finalize race; lone UTF-16 surrogates in CLI output are scrubbed before the DB write (previously crashed `store_consultation` *after* a successful consult, discarding the answer).
-
-### v1.0.13 (Codex inbox async worker)
-- **Claude -> Codex inbox requests no longer stay `delivered` forever.** Queued Codex requests now start a bounded headless Codex CLI worker that writes the answer/error back to the same request row.
-- **Old stuck Codex inbox requests now fail cleanly when polled.** `request_status` / `request_result` turns stale pre-fix Codex rows into terminal errors with a requeue note.
-- **Async Codex requests preserve model policy.** Task kind, token budget, target model, and effort are stored on the queued request, so serious Sol consults still run at `max`.
-
-### v1.0.12 (Codex consult effort guard)
-- **Serious Codex Sol consults no longer silently run at medium.** Accidental lower efforts on `gpt-5.6-sol` consult/audit/review/debate routes are upgraded to `max`.
-- **Deliberate downshifts are still allowed.** Use `model_policy: "balanced"`, `"efficient"`, or `"lower_effort"` when medium/lower effort is intentionally enough, or `model_policy: "cheap_read"` for Luna reader/sample-prep work.
-
-### v1.0.11 (Codex 5.6 routing guide)
-- **Codex defaults now target GPT-5.6 Sol at max reasoning.** Bare `codex`/`gpt` consults, audits, reviews, debates, and co-op routes resolve to `gpt-5.6-sol` with `max` effort.
-- **Cheap reader/sample-prep requests now downshift automatically.** Explicit cheap/fast reading, extraction, summarizing, drafting, or sample-prep requests can use `model_policy: "cheap_read"` and resolve to `gpt-5.6-luna` with `low` effort.
-- **Agents can ask the broker which model policy to use.** New `get_model_routing_guide` returns the policy, examples, and available model catalog so Claude/Codex do not have to rediscover the rules every session.
-
-### v1.0.10 (consultation response redaction fix)
-- **Successful local consultation answers are no longer line-redacted before return or storage.** Long Fable/Claude/Codex/Gemini responses now keep security-audit wording intact in both the inline excerpt and `retrieve_shared_context(response_ref, query)`.
-- **Generic shared context redaction remains enabled by default.** User-provided context, prompts, logs, and error responses still use the existing safety redaction path.
-- **Retrieved shared context now flags stored redaction placeholders.** Older refs that already contain `[redacted possible secret line]` report `contains_redaction_placeholders` so callers know those lines were removed before storage.
-
-### v1.0.9 (Fable backend routing fix)
-- **Fable max no longer gets caught by the Opus async-inbox rule.** The automatic async queue is now limited to `opus` at max effort; `fable`, `sonnet`, and other Claude aliases stay on the direct Claude CLI backend unless async is explicitly requested.
-- **`route_agent_task` now honors the requested Claude effort.** A routed request with `effort: low` now resolves and runs as low instead of silently falling back to Claude's max-effort default.
-- **Stale Fable inbox requests can be safely cancelled.** The failed queued Fable requests from the regression are terminal once cancelled and will not be re-delivered by the bridge.
-
-### v1.0.8 (async Opus Max consults)
-- **Heavy Codex -> Claude Opus/max consults no longer block inside the MCP timeout.** Reviews, audits, debates, bug hunts, implementations, and other large max-effort Claude requests from Codex now queue through the Claude inbox and return a request id immediately.
-- **Opus/max quality is preserved instead of downgraded.** The queued Claude request carries a strict model guard plus an explicit effort guard, so the receiver is told to use Claude Opus at max effort or report a mismatch instead of silently answering with a lesser/default model.
-- **Codex can track the queued Claude answer.** `queue_claude_request`, `get_claude_requests`, `request_status`, and `request_result` are now exposed as MCP tools, so a caller can queue a long Opus pass, keep working, then retrieve the recorded answer.
-- **Claude inbox prompts now include the return path in the injected body.** Claude sees the exact `respond_to_request(...)` instruction, plus the `.agent-broker/claude-responses/<request-id>.md` fallback, after the bridge strips the metadata header.
-
-### v1.0.7 (direct consult timeout hardening)
-- **Direct Claude/Codex consults now finish before Codex's MCP tool-call timeout.** Synchronous CLI consults are capped below the client timeout, so Codex gets a controlled broker response instead of a red `timed out awaiting tools/call` failure.
-- **Codex -> Claude CLI consults are isolated from Claude extension state.** Switchboard starts Claude consults with safe mode, an empty MCP config, no Chrome bridge, and no session persistence so a Claude extension task using Switchboard does not bleed into a Codex extension consult.
-- **Claude consults now use stream-json parsing.** If Claude starts answering but does not finish before the safe timeout, the broker can return any partial answer it received instead of losing everything.
-- **Tool descriptions now warn that direct consults are bounded.** Full-site reviews should be split into batches or routed asynchronously; a single synchronous MCP tool call is not a safe place for a many-minute Opus pass.
-
-### v1.0.6 (Codex/Claude peer-consult fallback)
-- **Codex can now ask for a peer consult without naming every routing field.** If a Codex-origin Switchboard call leaves `target_agent` and `target_model` empty, the broker now defaults to Claude Code CLI with the flagship Claude model (`opus`, max effort) instead of falling into Antigravity model selection.
-- **Claude gets the symmetric fallback.** Ambiguous Claude-origin consult/co-op/debate requests now default to Codex CLI with the flagship Codex model (`gpt-5.5`, xhigh effort).
-- **Prompt wording still wins.** Natural phrases such as "consult with Claude" or "ask Codex for a second opinion" are detected before the peer fallback, and explicit structured targets continue to take priority.
-
-### v1.0.5 (Antigravity local context + Claude tool permissions)
-- **Antigravity context pickup no longer dead
+- **Responses are now serialized and written under a single guarded path.** Every reply is serialized inside the request guard and emitted through one writer that encodes, writes, and flushes under a lock, logging the request id, byte count, and a hash digest. Previously a response that failed to serialize could take the s

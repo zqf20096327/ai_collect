@@ -11,6 +11,9 @@ traffic during generation. **Disaggregated quantization (DQ)** specializes compu
 formats, weights and storage placement to each phase, training the pathways toward a
 common response objective.
 
+[![Watch GPU MODE Lecture 122 on Disaggregated Quantization](https://i.ytimg.com/vi/RF6lox0YfSU/mqdefault.jpg)](https://www.youtube.com/watch?v=RF6lox0YfSU)<br>
+[Watch GPU MODE Lecture 122 on YouTube](https://www.youtube.com/watch?v=RF6lox0YfSU)
+
 ## Improve an existing quantized decoder
 
 A released weight-only checkpoint need not be retrained to benefit. We train an NVFP4

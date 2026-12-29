@@ -64,6 +64,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator) — Open-source desktop app that runs Claude Code, Codex and 35+ other coding agents in parallel git worktrees, routing CI failures back to them.
 - [Orkas](https://github.com/Orkas-AI/Orkas) — Open-source desktop workspace for coordinating specialist AI agents in parallel or sequence.
 - [Paperclip](https://github.com/paperclipai/paperclip) — Open-source, self-hosted control plane for running teams of AI agents like a company. Node.js server and React UI with a mixed human/agent org chart, goal-linked tasks, heartbeat scheduling, per-agent budgets, and approval gates. Bring your own agents (OpenClaw, Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Pi, Hermes). 95K+ stars, MIT.
+- [Plex AI](https://github.com/pnetcloud/plex-ai) — Configures specialist roles, per-role model profiles, and task handoffs for Codex, Claude Code, and Antigravity.
 - [QM](https://github.com/yc-software/qm) — Y Combinator's open-source multiplayer agent harness for companies. Personal and shared scopes, Slack + web UI, org-level policy/security posture, shared skills, crons, and durable sandboxes. Pluggable coding loops (Pi, OpenCode, Codex, Claude Code). MIT.
 - [Raven](https://github.com/EverMind-AI/Raven) — Harness of harnesses: plans tasks as DAGs and delegates them to built-in and third-party agents.
 - [RocketRide](https://github.com/rocketride-org/rocketride-server) — Open source AI meta-harness for companies and pro-builders building durable AI agents at production scale.
@@ -244,6 +245,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Sculta](https://github.com/wrong-nebula/sculta) — Pure-Rust headless 3D polyhedral modeling engine for AI agents with a declarative pipe language, CLI, WASM build, and MCP server. GPL-3.0.
 - [SerpApi MCP Server](https://github.com/serpapi/serpapi-mcp) — Official MCP server that gives AI agents live Google, Bing, YouTube, Amazon and other search results, plus individual web page extraction.
 - [Superpowers](https://github.com/obra/superpowers) — Agentic skills framework and software development methodology for coding agents. Enforces design-before-code, tests-before-features workflows. Works with Claude Code, Codex, Gemini CLI, OpenCode, Cursor, and GitHub Copilot.
+- [TabRetake](https://github.com/gnawbit/tabretake) — Record repeatable demo GIFs and vertical videos from JSON steps, with retake repair for AI agents.
 - [Tapetide MCP](https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp) — MCP server giving agents Indian stock market data for about 8,200 NSE and BSE stocks.
 - [ViralForge](https://github.com/fendouai/ViralForge) — Open-source CLI and MCP tools for local short-video structure analysis, editable VFML projects, and costed variant scripts.
 - [Xquik](https://github.com/Xquik-dev/x-twitter-scraper) — Agent skill and MCP server for X data workflows.
@@ -277,6 +279,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Bifrost](https://github.com/maximhq/bifrost) — Open-source, OpenAI-compatible AI gateway with multi-provider routing, fallbacks, MCP, and observability.
 - [Future AGI](https://github.com/future-agi/future-agi) — Open-source, end-to-end, self-hostable platform for evaluating, observing, and improving LLM and AI agent apps. Tracing, evals, simulations, datasets, gateway, and guardrails in one stack.
 - [Helicone](https://www.helicone.ai/) — LLM observability and cost tracking.
+- [Kaeso](https://github.com/logicplanes/kaeso) — Self-hosted AI gateway with request logs that record cost and timing.
 - [Langfuse](https://github.com/langfuse/langfuse) — Open-source LLM observability. Traces, evals, prompt management.
 - [LangSmith](https://smith.langchain.com/) — LangChain's debugging and monitoring platform.
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) — Records a coding-agent run below the harness and replays it offline byte-for-byte, or forks it from a checkpoint onto another model.
@@ -316,6 +319,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [agent-qa](https://github.com/vostride/agent-qa) — Self-improving QA agent for natural-language web/mobile regression tests with memory, MCP, and skills.
 - [AgentBench](https://github.com/THUDM/AgentBench) — Tsinghua's multi-dimensional agent benchmark.
 - [AgentBoard](https://github.com/hkust-nlp/AgentBoard) — Multi-round agent evaluation platform.
+- [agentest](https://github.com/srpadmanabhuni/agentest) — pytest plugin for AI agents that checks recorded traces and tool calls offline with fixed rules, with no LLM judge.
 - [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) — Live-site benchmark for browser agents completing everyday online workflows.
 - [ExploitGym](https://github.com/sunblaze-ucb/exploitgym) — Large-scale benchmark built from real-world CVEs for evaluating whether AI agents can develop working exploits. From UC Berkeley's Sunblaze lab. Apache-2.0.
 - [GAIA](https://huggingface.co/gaia-benchmark) — General AI Assistants benchmark by Meta.

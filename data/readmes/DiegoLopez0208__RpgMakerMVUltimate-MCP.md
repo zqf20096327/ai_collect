@@ -11,6 +11,7 @@
 [![node](https://img.shields.io/badge/node-%E2%89%A520.19-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![license](https://img.shields.io/npm/l/rpgmaker-mv-mcp?color=green)](LICENSE)
 
+
 <a href="https://github.com/DiegoLopez0208/RpgMakerMVUltimate-MCP/releases/download/v5.21.0/door-demo.mp4"><img src="https://github.com/DiegoLopez0208/RpgMakerMVUltimate-MCP/releases/download/v5.21.0/door-demo.gif" width="500" alt="Find an unset door switch, preview the fix, and verify the event page in RPG Maker MV 1.6.1"></a>
 
 <sub>30-second silent workflow: a visual replay of verified MCP calls and a real MV 1.6.1 playtest. <a href="https://github.com/DiegoLopez0208/RpgMakerMVUltimate-MCP/releases/download/v5.21.0/door-demo-evidence.json">Inspect the evidence</a>.</sub>
@@ -450,6 +451,7 @@ Actively developed, and **feedback is very welcome** — bug reports, weird maps
 <br>
 
 [![DiegoLopez0208/RpgMakerMVUltimate-MCP MCP server](https://glama.ai/mcp/servers/DiegoLopez0208/RpgMakerMVUltimate-MCP/badges/score.svg)](https://glama.ai/mcp/servers/DiegoLopez0208/RpgMakerMVUltimate-MCP)
+[![RPG Maker MV Ultimate MCP — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-diegolopez0208-rpgmaker-mv-ultimate?utm_source=badge)
 
 **MIT** · Built for [RPG Maker MV](https://www.rpgmakerweb.com/products/rpg-maker-mv)
 

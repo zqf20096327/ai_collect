@@ -1,15 +1,19 @@
-# Echo Direct: control your coding agents from an Amazon Echo
+# Echo Direct: control your coding agents by voice, from an old Amazon Echo
 
 <a href="https://github.com/rafaeljabbour/echo-direct/releases/latest"><img src="docs/img/echo-direct-loop.webp" width="830" alt="Animation: an Echo on a shelf says 'The agent in shop wants to run npm test. Say: allow 47, or deny.' Somebody in the next room answers 'Alexa, allow 47', and the agent goes on"></a>
 <br><sub>An animation. [With sound, 48 seconds](https://github.com/rafaeljabbour/agents-on-alexa/releases/download/v0.1.0/agents-on-alexa.mp4)</sub>
 
-**Run your coding agents by voice, from across the room.** You say "Alexa", then:
+**Your coding agent tells you out loud when it is done or stuck, and you answer from the couch.**
 
-- **"What are my agents doing?"** It tells you who works, who waits for you, and who is done.
-- **"Ask shop to fix the failing test."** It says the task back, and at your "start 31" the agent goes to work. You first name [the projects](docs/wiki/Coding-agents.md#tasks-by-voice) it may do this in.
-- **It speaks up when one is stuck.** "The agent in shop wants to run npm test. Say: allow 47, or deny." You say "Alexa, allow 47".
+- **It speaks up:** "The agent in shop is done." Or that it hit its limit.
+- **"Alexa, what did it do?"** It reads you a sentence or two. "What are my agents doing?" tells of all.
+- **It asks you:** "Postgres or SQLite?" You say "Alexa, answer shop: SQLite".
+- **"Ask shop to fix the failing test."** At your "start 31" it goes to work, in [projects you name](docs/wiki/Coding-agents.md#tasks-by-voice).
+- **"Allow 47"** lets it run a command, if [it asks](docs/wiki/Coding-agents.md#claude-code).
 
-Tried with Claude Code. Codex should work too, but I haven't tried it. [How it works](docs/wiki/Coding-agents.md), and [a skill](https://github.com/rafaeljabbour/agents-on-alexa) that teaches your agent when to speak up.
+Works with Claude Code and OpenCode 2. Codex is built in, but nobody has run it yet: [tell me](https://github.com/rafaeljabbour/echo-direct/discussions) if you do. [How it works](docs/wiki/Coding-agents.md), and [a skill](https://github.com/rafaeljabbour/agents-on-alexa) that teaches your agent when to speak up.
+
+**What it takes:** an Echo [from this list](#supported-echos) that you unlock yourself, and a key for an AI. Gemini's free one will do. A Claude or ChatGPT plan alone is not a key.
 
 **It is a whole voice assistant, too.** Echos have really good hardware, but Alexa's AI is bad. So this keeps the hardware and swaps out the AI: Claude, ChatGPT, Gemini or a model on your own server.
 
@@ -22,7 +26,6 @@ It is built on [echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist) 
 
 ## Is it for you?
 
-- **Which Echo.** One [on this list](#supported-echos).
 - **How hard.** You unlock it by hand, in a terminal, as a forum thread says. My estimate: an evening if a cable is enough, a weekend if you have to open it.
 - **What you need.** A PC running Linux, and a key for an AI. A [live USB stick](docs/start.md#from-a-live-usb-stick) will do, a virtual machine will not. A Mac with Apple's own chip cannot start from such a stick.
 - **What it costs.** The software is free. The AI is [about $4 a month](docs/direct.md#what-a-question-costs) for 30 questions a day, or nothing with Gemini's free tier (it has a daily limit) or your own server.
@@ -42,7 +45,7 @@ Read the unlock thread before you buy anything: it may say whether yours still o
 | Number | Echo | Unlock |
 |---|---|---|
 | [C7H6N3](devices/crown/README.md) | Echo Show 8 (1st gen, 2019), **tried** | [thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-8-1st-gen-2019-crown.4766687/) |
-| [RS03QR](devices/biscuit/README.md) | Echo Dot 2 (2016) | [thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-dot-2nd-gen-2016-biscuit.4761416/) |
+| [RS03QR](devices/biscuit/README.md) | Echo Dot 2 (2016). [One](https://github.com/Gamer92000/echo-dot-assist/issues/477) with a bootloader from 2022 stayed locked | [thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-dot-2nd-gen-2016-biscuit.4761416/) |
 | [H23K37](devices/checkers/README.md) | Echo Show 5 (1st gen, 2019) | [thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-1st-gen-2019-checkers.4762900/) |
 | [C76N8S](devices/cronos/README.md) | Echo Show 5 (2nd gen, 2021) | [thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-2nd-gen-2021-cronos.4772596/) |
 | [A8H3N2](devices/athena/README.md) | Echo Show 8 (2nd gen, 2021) | [thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-8-2nd-gen-2021-athena.4804958/) |
@@ -63,7 +66,8 @@ You connect a USB cable to the board inside, usually by soldering. The last thre
 
 </details>
 
-**Not on the list? Then it does not work today**, and that includes look-alikes such as the Echo Dot 3 with C78MP8 or with a clock. [Every other Echo](devices/MODELS.md).
+**Not on the list? Then it does not work with Echo Direct today**, and that includes look-alikes such as the Echo Dot 3 with C78MP8 or with a clock.
+Several people [have the C78MP8 running](https://github.com/Gamer92000/echo-dot-assist/pull/380) with a test version of the original, by an unlock that [can break it for good](https://github.com/Devily0204/echo-mt8167-installer). [Every other Echo](devices/MODELS.md).
 
 ## Install
 
@@ -77,9 +81,11 @@ You connect a USB cable to the board inside, usually by soldering. The last thre
 2. Open the address it shows, `http://<the Echo's address>:28931/`, and press the Echo's action button to log in (on an Echo Show both
    volume keys together, briefly).
 3. Press **Set up…** and paste your key. Gemini or OpenAI is enough on its own; Claude also needs [a service for the voice](docs/start.md#give-it-an-ai). At "Ready", say "Alexa, why is the sky blue?"
+4. **Connect your coding agent.** On the computer where it runs, open the same page: **AI** > **Coding agents** > **Connect a coding agent…**. Paste the line it shows into a terminal,
+   start the agent anew and say "Alexa, what are my agents doing?"
 
 **Next: [the first day](docs/start.md)**, with updates and [going back to Alexa](docs/start.md#going-back). Is your Echo unlocked already? You can also set it up
-[from Windows](docs/WINDOWS.md). Does it run echo-dot-assist? Then it needs [no cable](docs/start.md#from-echo-dot-assist).
+[from Windows](docs/WINDOWS.md). Does it run echo-dot-assist? Then it needs [no cable and no PC](docs/start.md#from-echo-dot-assist).
 
 ## What you can say
 
@@ -88,7 +94,6 @@ You connect a USB cable to the board inside, usually by soldering. The last thre
 | "why is the sky blue?", then "Alexa, and at sunset?" | your usual AI answers, and knows what you mean |
 | "ask Gemini ...", "talk to Gemini" | another AI answers, or you just talk with it until you say "stop" |
 | "wake me at seven", "set a timer for ten minutes" | they ring without the internet too |
-| "answer shop: SQLite" | your coding agent gets your words and goes on |
 | "play some jazz radio", "play the latest Daily" | radio and podcasts, no account |
 | "drop in on the kitchen" | you talk to whoever is there |
 

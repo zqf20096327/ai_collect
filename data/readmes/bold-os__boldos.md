@@ -55,7 +55,7 @@ Each line names what stands behind it: a command, a test, or a run with its date
 |---|---|---|
 | Install | A signed, notarized `.pkg` for Apple silicon. It refuses an Intel Mac. | `pkgutil --check-signature <pkg>`; `tests/pkg-scripts.sh` |
 | macOS | macOS 26 is the floor. It was tested in VMs. Nearly every other run was on macOS 27. | `scripts/release/check-min-macos.sh` checks each program |
-| Presets | **Shared** and **personal** each run on a real Mac. **Server** ran in macOS VMs. | `boldos status` names the preset; read on two Macs, 2026-12-24 |
+| Presets | **Shared** and **personal** each run on a real Mac. **Server** was set up on one real Mac for a test, and runs in macOS VMs. | `boldos status` names the preset; read on two Macs, 2026-12-24. Server: `boldos verify` passed on a real Mac, also after a restart, 2026-12-26 |
 | Supervisor, resource guard, lifeboat | Built, and run on the test Mac with stress runs. | `docs/parts/guard.md`, `docs/parts/lifeboat.md`; `boldos/tests/integration.sh` |
 | Updates | From a signed feed, with a soak and an automatic rollback. | `scripts/release/prove.mts` on release 0.1.95, 2026-12-24: the update, the rollback and the kills passed; its step for a new install did not run. On the code after it, 2026-12-24: a VM killed during an apply (once) and during an app upgrade (three times) |
 | Apps | Ollama installs. The catalogue also names Mes (not open source, needs its own licence) and the models built into macOS (`preowned`): they do not install from the public package yet. No containers. | `boldos app` |

@@ -7,11 +7,11 @@
 
 <h1 align="center">Local Operator</h1>
 
-<p align="center"><b>An open-source AI agent hub: organizations of collaborating agents that run on your own machine, around the clock.</b></p>
+<p align="center"><b>A source-available AI agent hub: organizations of collaborating agents that run on your own machine, around the clock.</b></p>
 
 <p align="center">
   <a href="https://pypi.org/project/local-operator/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/local-operator"></a>
-  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/damianvtran/local-operator"></a>
+  <a href="./LICENSE"><img alt="License: MITNC-1.1" src="https://img.shields.io/badge/License-MITNC--1.1-red.svg"></a>
   <a href="https://github.com/damianvtran/local-operator-ui/releases/latest"><img alt="Desktop app latest release" src="https://img.shields.io/github/v/release/damianvtran/local-operator-ui?label=desktop%20app"></a>
 </p>
 
@@ -22,7 +22,8 @@ tool-restricted workers, messages sibling sessions in other repos, schedules
 its own follow-ups and picks them back up after you close the terminal. It
 runs on your machine, asks before it writes or executes when you set Ask,
 draws on the ChatGPT, Claude, Kimi, Grok, Z.AI and Qwen subscriptions you
-already pay for, and is MIT licensed.
+already pay for, and is source-available under the MIT + No Capture License
+(MITNC-1.1).
 
 ## Get it
 
@@ -99,6 +100,7 @@ local models, first-run details) · [why Local Operator](docs/guide/overview.md)
 [Always on](#always-on) ·
 [Phone access](#phone-access) ·
 [Subscriptions and providers](#subscriptions-and-providers) ·
+[Benchmarks](#benchmarks) ·
 [Terminal UI](#terminal-ui) ·
 [Safety](#safety-model)
 
@@ -274,6 +276,23 @@ More → [subscriptions and failover](docs/guide/subscriptions.md) ·
 [providers](docs/guide/providers.md) · [cache efficiency](docs/guide/cache-efficiency.md) ·
 [Radient](docs/guide/radient.md)
 
+## Benchmarks
+
+Same model, same tasks, same VM and judge: only the harness differs. On [OSWorld 2.1](benchmarks/osworld_2_1/README.md)
+Local Operator ran 408 episodes against the first-party CLI for each model (Claude Code 2.1.337 with
+Claude Sonnet 5.5, Codex CLI 0.174.0 with GPT-6.2 Sol). On the primary 82 matched pairs it spent
+30.0% less than Claude Code while scoring ahead on accuracy, though not significantly at 82 pairs.
+
+![Bar charts comparing Local Operator 0.134.10 with Claude Code 2.1.337 and Codex CLI 0.174.0 on OSWorld 2.1: mean partial score and wire cost per task, on the dual-model canary and on the primary offline-82 pairs, with 95% confidence intervals and significance brackets.](benchmarks/osworld_2_1/v2.1/matched-offline82/figures/fig1_headline_bars.svg)
+**Figure 1. Better and cheaper.** Top row: the dual-model canary, 40 matched pairs on 20 tasks (accuracy +12.5 pp, p = 0.0085; wire cost −28.0%, p = 0.0011). Bottom row: the primary offline-82 pairs, Claude Sonnet 5.5 vs Claude Code 2.1.337 (wire cost −30.0%, p = 1.0e-5; wall time −22.7%, p = 0.0086; cost per solved task −32.1%; accuracy ahead, not significant, p = 0.421).
+
+- **Cheaper on the primary pairs.** 30.0% less wire cost (p = 1.0e-5), 22.7% less wall time (p = 0.0086) across 82 matched tasks.
+- **Accuracy ahead, not significant.** Mean partial 72.7% vs 69.8% (+2.9 pp, p = 0.421); strict completion 39.0% vs 37.8% (p = 1.000).
+- **Both at once.** Pooled over both models, the 40-pair dual-model canary is 12.5 pp more accurate (p = 0.0085) and 28.0% cheaper (p = 0.0011).
+
+More → [OSWorld 2.1 results](benchmarks/osworld_2_1/README.md) · [full report](benchmarks/osworld_2_1/v2.1/matched-offline82/README.md) ·
+[automation pipeline benchmark (0.4864× cost vs. Claude Code)](benchmarks/automation_pipeline/README.md) · [benchmark catalog](benchmarks/README.md)
+
 ## Terminal UI
 
 A full-screen [Textual](https://textual.textualize.io/) app: every tool call is
@@ -391,4 +410,5 @@ Core contributor: Damian Tran &lt;[damian@gominerva.com](mailto:damian@gominerva
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Local Operator is source-available under the MIT + No Capture License
+(MITNC-1.1), not OSI-approved open source. See [LICENSE](LICENSE).

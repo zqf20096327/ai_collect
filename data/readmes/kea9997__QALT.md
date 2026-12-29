@@ -2,13 +2,43 @@
 
 [한국어](README_KO.md) · [日本語](docs/START_JA.md) · [简体中文](docs/START_ZH.md) · [Benchmarks](docs/GLOBAL.md#measurements) · [Advanced models](REFERENCE.md) · [MIT](LICENSE)
 
-**Run Muse Glimmer 1.5 30B on a 24 GB GPU.** On supported NVFP4 GPUs, QALT 2.5.0 adjusts the batch size from one to four requests as the queue and available VRAM change. Use an OpenAI-compatible client or the local dashboard.
+**Run Muse Glimmer 1.5 30B on a 24 GB GPU.** QALT 2.9 reuses shared prompt prefixes, grows the RTX 3090 KV cache on demand and brings Quality 500 comparisons to TokSpeed.
 
-[![QALT 2.0 with two RTX 3090s. Short-suite throughput at concurrency 1 and 2.](docs/assets/global.png)](docs/GLOBAL.md)
+[![QALT chat and live inference console](docs/assets/flow.png)](docs/Glimmer-2.7.md)
 
-[**Download v2.5.0**](https://github.com/kea9997/QALT/releases/download/v2.5.0/QALT-v2.5.0.zip) · [Watch the demo](docs/assets/demo.mp4) · [Share a GPU result](https://github.com/kea9997/QALT/issues/new?template=benchmark.md) · [Star QALT](https://github.com/kea9997/QALT)
+[**Download v2.9.0**](https://github.com/kea9997/QALT/releases/download/v2.9.0/QALT-v2.9.0.zip) · [Watch the demo](docs/assets/demo.mp4) · [Share a GPU result](https://github.com/kea9997/QALT/issues/new?template=benchmark.md) · [Star QALT](https://github.com/kea9997/QALT)
 
-## New in 2.5 · Faster follow-ups and concurrent chats
+## 2.9 · Faster repeated prompts and TokSpeed
+
+- **Repeated context.** With an 8,192-token shared prefix, median time to first token on the three requests after warm-up fell from 2.55 to 1.09 seconds on an RTX 5090 Laptop and from 4.92 to 1.79 seconds on an RTX 3090. The first two requests can take longer.
+- **Memory.** The single-GPU SM86 INT4 worker allocated 3,120 MiB less at startup in the test configuration. Dynamic FP16 is the default. Experimental INT8 can change outputs and requires explicit opt-in. [Measurements and limits](docs/Glimmer-2.9.md)
+- **Compare on [TokSpeed](https://tokspeed.dev/#/engines).** Open Benchmark Center → TokSpeed to preview aggregates, compare matching runs, or export a card. Publishing is optional. Prompts and answers stay local. [Export guide](docs/QUALITY500.md#tokspeed-export-in-29)
+
+![TokSpeed comparison of two RTX 5090 Laptop Quick runs](docs/assets/tokspeed-en.png)
+
+One Quick run per build, both 49/50. Decode speed varies with load. QALT and TokSpeed share a developer.
+
+## Benchmark Center
+
+Open [Benchmark Center](docs/Glimmer-2.8.md) in the Glimmer console. Watch GPU power, temperature and memory during a run, inspect incorrect answers and share a PNG summary or an offline report. The console keeps benchmark traffic separate from chat statistics.
+
+On **Windows NVFP4**, run [Quality 500](docs/QUALITY500.md) with 50, 100 or 500 prompts. Competitive runs Basalt 0.12.0 and QALT back to back with matching inputs. It requires a separate Basalt installation and matching model pack. Linux INT4 supports the dashboard and saved reports. The older speed check remains available at `/benchmark/speed`.
+
+[Mobile view](docs/assets/center-live.png) · [Context charts](docs/assets/center-mobile-charts.png) · [Setup and limits](docs/Glimmer-2.8.md)
+
+## 2.7 · GPU timing and usage by client
+
+The [console](docs/Glimmer-2.7.md) shows NVFP4 prefill, draft, verification and KV timings alongside accepted tokens by slot. Compare monthly local tokens with imported cloud totals. Prices are user estimates. Managed Windows installs support updates and rollback.
+
+| RTX 5090 Laptop · up to four slots | Basalt 0.11.0 | QALT 2.7 | Change |
+|---|---:|---:|---:|
+| Unequal output lengths | 188.72 | 217.57 | +15.28% |
+| 16K input followed by a short request | 52.63 | 55.14 | +4.77% |
+| All 18 requests | 150.28 | **160.67 tok/s** | **+6.92%** |
+
+Median of six timed passes including queueing and prefill. Code edits were within measurement variation (+0.66%). Overall throughput was 0.35% below a separate 2.6 run. A [separate API check](docs/glimmer-2.7-api100.jsonl) yielded 19/19 exact answers and 100/100 visible, naturally completed replies. [Method and reproduction](docs/Glimmer-2.7.md)
+
+## 2.5 · Faster follow-ups and concurrent chats
 
 Send a stable `X-QALT-Session` header for each conversation to reuse its prompt cache across tool calls. QALT checks typed tool arguments before streaming them. On supported SM120 NVFP4 GPUs, up to four requests share the attention kernels while keeping separate KV state. [Client setup and limits](docs/Glimmer-2.5.md#client-setup)
 
@@ -76,9 +106,9 @@ Aggregate rates include prefill and 256 generated tokens per request. Medians of
 
 ### Windows
 
-Extract the [**2.5.0 source kit**](https://github.com/kea9997/QALT/releases/download/v2.5.0/QALT-v2.5.0.zip) to a writable folder. Install 64-bit Python 3.13 with the Windows launcher and a CUDA 13 compatible driver. Allow 25 GB free disk space.
+Extract the [**2.9.0 source kit**](https://github.com/kea9997/QALT/releases/download/v2.9.0/QALT-v2.9.0.zip) to a writable folder. Install 64-bit Python 3.13 with the Windows launcher and a CUDA 13 compatible driver. Allow 25 GB free disk space.
 
-1. Double-click **`qalt-start.cmd`**. It checks GPU 0 and installs pinned dependencies in the local virtual environment.
+1. Double-click **`qalt-install.cmd`**. It checks GPU 0 and installs pinned dependencies in the local virtual environment.
 2. Review the [target model](https://huggingface.co/Bzzimmy/Muse-Glimmer-1.5-30B-NVFP4-Uncensored) and [assistant](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant) terms before confirming the 19.3 GB download. QALT verifies downloaded files. The default target is a community uncensored variant.
 3. Keep the terminal open. The [local dashboard](http://127.0.0.1:8089/) opens in your browser. The first request loads the weights.
 

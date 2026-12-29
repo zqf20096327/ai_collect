@@ -6,7 +6,9 @@
 
 <div align="center">
 
-# Antigravity 破甲｜反重力提示词 + 规则技能 + 生命周期钩子
+# Antigravity破甲 — Antigravity 破甲｜反重力提示词 + 规则技能 + 生命周期钩子
+
+> **Antigravity破甲** · Antigravity破甲, Antigravity 破甲, 反重力破甲
 
 **antigravity 破甲**
 

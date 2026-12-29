@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>An agent-system kernel you self-host.</strong><br/>
-  <em>~80 MB Go binary that owns the agent loop and ships with memory, documents, teams, a Decision tool, a Crypto tool whose keys the model never sees, no-trace runs, ephemeral git-source volumes, a visual canvas, and workspaces where agents run commands on a worker that holds no credential. A deployment-shape snapshot that carries the whole deployment in one archive. Multi-replica HA on Postgres. Apache-2.0 — v1.139.2.</em>
+  <em>~80 MB Go binary that owns the agent loop and ships with memory, documents, teams, a Decision tool, a Crypto tool whose keys the model never sees, no-trace runs, ephemeral git-source volumes, a visual canvas, and workspaces where agents run commands on a worker that holds no credential. A portable snapshot that carries definitions, memory and documents to another deployment. Multi-replica HA on Postgres. Apache-2.0 — v1.139.2.</em>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 ---
 
-> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.194) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.196) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
@@ -68,7 +68,7 @@ release-by-release view see [`REVISIONS.md`](REVISIONS.md) and the
 | **Multi-tenancy** | Per-principal bearer tokens bound to an authoritative `(tenant, subject, scopes)`; per-route HTTP and per-RPC gRPC gates; **Web UI sign-in** to a server-side session through a token, password (invitations, resets, TOTP), OIDC or OAuth gate, with an optional strict mode; tenant isolation across both the state and definition planes. **Access control**: ACL rule lists, nested groups and bindings with explicit deny over allow, asked at every gate and per instance, intersected with an agent's grants inside the run, and rolled out through `LOOMCYCLE_ACL` (`compat` → `shadow` → `enforce`). Per-tenant credentials **plus per-user credential self-service** (every user manages its own `scope=user` API tokens from any transport), per-scope usage/cost attribution, token budgets, data-retention + subject-erasure surfaces, and a derived **directory** (who is here, what do we hold for them). Single-tenant stays the default. |
 | **Context** | **Three retention modes**: `append` (baseline, every turn kept), `recap` (reasoning kept, log evicted), **stateful** (JSON-schema-validated state Σ carried forward, everything else evicted). A tier-routed `context.mode: auto` picks the mode from the resolved provider (schema-free recap on a local backend, structured stateful on a frontier API). An opt-in `context.recall` harvests each evicted span into a run-scoped embedded index and gives the agent a free-text **`Recall`** tool over it, falling back to durable memory. An opt-in `harvest_to_memory` bridges those spans into durable memory for future runs. Working range on a 200-turn chat: about one-fifth of baseline tokens at stateful on a task-shaped run. Plus context-transform plugins including a secret **redactor**, and `{{memory:…}}` / `{{tool:…}}` prompt expansion. |
 | **Tool-usage harness** | Small local models call tools reliably. 159 per-operation help articles under `tools/<Tool>/<op>.md`; every failed tool-call error carries the operation's schema plus one worked example inlined into the error body; the stateful memo keeps the failing call and the help response together in the next turn's context. On a four-model benchmark against v1.100, both stateful models (cloud `deepseek-v4-flash` and local `ornith-1.5:35b`) hit **10 of 10 tasks**. |
-| **Snapshots** | A snapshot now carries **the whole deployment**: users and budgets, schedules, webhooks, memory peers, document sources, volume mounts, the Path tree, and the consolidation queue. HMAC-signed secret references instead of literal secrets. Restore re-validates every definition against the current runtime version; a missing field or an unresolvable credential is flagged at a specific JSON path. One `loomcycle snapshot create` + `restore` moves a working deployment to a new VM. |
+| **Snapshots** | A snapshot carries a deployment's **definitions, memory and documents** in one JSON file: users and budgets, access rules, agents, schedules, webhooks, memory peers, document sources, the Path tree, and the consolidation queue. HMAC-signed secret references instead of literal secrets. Restore re-validates every definition against the current runtime version; a missing field or an unresolvable credential is flagged at a specific JSON path. Use it to move to a new, empty deployment. It does not carry stored credentials, operator tokens, sign-ins, the files of volumes, open interrupts, app client definitions or guest memberships, and a restore does not repair a deployment in use: a SQL Memory scope whose own rows are in the way is left as it is, and the restore names it. It is not the backup: see [docs/BACKUP.md](docs/BACKUP.md). |
 | **Operations** | Pause / Resume / Snapshot with cross-instance resume, multi-replica HA on Postgres LISTEN/NOTIFY (DB-backed session locks, singleton sweepers), OTEL + Prometheus, per-tenant fairness, tool-use hooks with widening audit, and **runtime config reload** (`POST /v1/_config/reload` — validate-before-apply, in-flight runs undisturbed). |
 | **Interfaces** | HTTP+SSE, gRPC, loomcycle-as-an-MCP-server (`loomcycle mcp [--upstream]`), MCP client, the TS (`@loomcycle/client`) and Python adapters, an n8n package, an OpenAI-compatible LLM gateway, and an embedded React Web UI. Plus **LoomBoard** — a native desktop app (dmg/app/nsis/msi/appimage/deb) and a browser SPA that talks to the same runtime, with a visual teams canvas for building and debugging multi-agent workflows. |
 | **Distribution** | Homebrew, multi-arch Docker, a Claude Code plugin, embedded config presets + agent bundles, and a TrueNAS SCALE app. |
@@ -214,17 +214,27 @@ been primitives plus hardening: memory, documents, teams, sandboxing, retention
 and erasure. The agentic-memory subsystem and the document surfaces built on it
 remain the main direction.
 
-The most recent line (v1.194.0) notices when somebody guesses passwords or tokens
-from many addresses at once, and tells an admin in the Web UI, by email and in
-the audit trail; it does not block them yet. An application can ask for a new
-sign-in, a user's channel can deliver to that user's own webhook, and a tool
-server can be told which team walk a call belongs to. Read the upgrade notes in
-[`REVISIONS.md`](REVISIONS.md).
+The most recent line (v1.196.0) is a round of security fixes after a review of
+the whole code base. Idle chats no longer hold the run slots, an operator can
+move stored secrets to a new secret key, and members can no longer change the
+tenant's credentials or a colleague's schedules, webhooks and volumes. Several
+replicas share one token budget, a snapshot restore says what it left out, and
+there is a tested [backup guide](docs/BACKUP.md). Read the upgrade notes in
+[`REVISIONS.md`](REVISIONS.md) first: some hooks need their credential stored
+again.
 
-Before it, v1.193.0 told an MCP server which user, agent and run each tool call
-comes from, and let an admin's webhook start a run that acts as the user it
-names. Team walks can be labelled, listed and watched together. A server that
-others can reach no longer starts with a hand-set secret under 32 characters.
+Before it, v1.195.0 added post-quantum cryptography: the Crypto tool encrypts
+and signs with keys a quantum computer could not break, and `loomcycle doctor`
+says where a deployment still depends on the older kinds.
+
+v1.194.0 noticed when somebody guesses passwords or tokens from many addresses
+at once and told an admin, without blocking them yet. An application can ask for
+a new sign-in, and a user's channel can deliver to that user's own webhook.
+
+v1.193.0 told an MCP server which user, agent and run each tool call comes from,
+and let an admin's webhook start a run that acts as the user it names. A server
+that others can reach no longer starts with a hand-set secret under 32
+characters.
 
 v1.192.0 let a team limit each of its loops by itself and say where the work
 goes when the rounds are used up, and let a person step into a team walk.
@@ -607,7 +617,7 @@ stops a non-admin MCP server definition from reading the operator's env vars,
 lets a remote memory peer key with its own tenant's `$cred:`, and adds a
 team-walk view to the Web UI, with each walk recording the team version it ran.
 
-Before it, v1.101.0 made a snapshot carry the whole deployment:
+Before it, v1.101.0 made a snapshot carry much more of a deployment:
 users and budgets, schedules, webhooks, peers, memory backends, volumes, the
 Path tree and the consolidation queue. Literal trigger credentials are
 stripped, and every definition is re-checked against the target's own rules. A
@@ -869,6 +879,7 @@ Repo-side docs (this directory):
 - [`docs/SPEECH.md`](docs/SPEECH.md). Read-aloud and transcription for chat clients: `POST /v1/audio/speech`, `POST /v1/audio/transcriptions` and `GET /v1/_speech`, who may call them, the engine queue, caps and billing.
 - [`docs/MEDIA.md`](docs/MEDIA.md). Pictures, drawings, sounds and music for an agent's `Media` tool: which engine makes what, running one yourself, and what the licences ask.
 - [`docs/SEARCH.md`](docs/SEARCH.md). Web-search providers (RFC BB): the catalog + fallback circuit, `search_providers` / `search_priority` config, per-agent lists, operator/tenant keys, the routing view — and a self-hosted **SearXNG** deploy recipe (the sidecar + the three `settings.yml` knobs + verification).
+- [`docs/BACKUP.md`](docs/BACKUP.md). Backup and restore: what a deployment's state is, tested commands for SQLite and Postgres, going back after an upgrade, and why a snapshot is not the backup.
 - [`docs/POSTGRES.md`](docs/POSTGRES.md). Postgres backend operator guide: configuration, migrations, sqlite → postgres runbook, concurrency benchmark.
 - [`docs/GRPC.md`](docs/GRPC.md). gRPC surface: enablement, wire-shape parity with HTTP + SSE, error mapping, Python adapter quick-start.
 - [`docs/PLAN.md`](docs/PLAN.md). Public roadmap and current direction.

@@ -53,6 +53,7 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Two or more GPUs](https://github.com/Niko1221/Strata/blob/main/docs/MULTI_GPU.md) - Splitting one model's layers across several cards.
 - [Strata in Docker](https://github.com/Niko1221/Strata/blob/main/docs/DOCKER.md) - Running a prebuilt engine in a container.
 - [Community benchmark results](https://github.com/Niko1221/Strata/blob/main/docs/COMMUNITY_BENCHMARKS.md) - Measurements shared by users on their own hardware.
+- [Mistral 5 NemoChonk](https://github.com/Niko1221/Strata/blob/main/docs/NEMOCHONK.md) - The native engine for NemoChonk-Nano-95B-A7B, with its build options, multi-GPU layouts, and supported quantizations.
 
 ### Model Packs
 
@@ -61,8 +62,10 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Hy4-Flash-Strata](https://huggingface.co/strata-engine/Hy4-Flash-Strata) - Official packs for Tencent Hy4-Flash, sized by system RAM.
 - [Inkling-2-Mini-DFlash2](https://huggingface.co/strata-engine/Inkling-2-Mini-DFlash2) - The official draft model for faster Inkling 2 Mini decoding.
 - [Ling-3.2-Air-Strata](https://huggingface.co/strata-engine/Ling-3.2-Air-Strata) - The official pack for Ant Group's 124B Ling-3.2-Air, for Strata 0.2.25 or newer.
+- [NemoChonk-Nano-95B-A7B-Preview-Strata](https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata) - Official Compact and Ultra packs for Mistral's 95B NemoChonk Nano, with optional MTP drafter and vision files, for Strata 0.2.35 or newer.
 - [Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata](https://huggingface.co/Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata) - A community pack with NVFP4 routed experts for NVIDIA cards.
 - [GLM-5.3-Flash-Strata-Q2Q3-Experts](https://huggingface.co/lte-ai/GLM-5.3-Flash-Strata-Q2Q3-Experts) - GLM-5.3-Flash weights for the lighttransport fork.
+- [Hy4.1-Flash-Strata](https://huggingface.co/strata-engine/Hy4.1-Flash-Strata) - Official draft model and vision encoder for Tencent Hy4.1-Flash, used alongside the AngelSlim GGUF weights.
 
 ## Guides and Tutorials
 
@@ -78,6 +81,7 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Qwen4-35B-A3B on an RTX 4070 Laptop](https://github.com/Sisyphbaous-DT-Project/qwen4-35b-a3b-8gb-vram-512k-146toks) - An 8 GB laptop running 512K context with INT8 KV cache and patches, with full test data, in Chinese.
 - [Strata on V100-SXM2](https://github.com/jiangrun0213/strata-v100-notes) - Building for Volta and running Flash-Next on two NVLinked V100s, plus Qwen4 with DFlash2 on one V100 and MTP against DFlash2 on four RTX 3080s, in Chinese.
 - [strata-qwen4-35b-a3b-cookbook](https://github.com/an94-code/strata-qwen4-35b-a3b-cookbook) - Repeated Qwen4 measurements on an RTX 4080 Laptop plus an external 2080 Ti, including where the prompt cache stops helping.
+- [strata-qwen4-8gb-vram](https://github.com/desku24/strata-qwen4-8gb-vram) - Qwen4 as a daily model on an 8 GB RTX 4060 Laptop, comparing two quantizations on speed, tool calls, and coding tasks, with raw data and a fix for stray characters in German answers.
 
 ## Benchmarks and Reviews
 
@@ -98,6 +102,9 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) - A benchmark matrix of quantization, GPU, and engine.
 - [Qwen4 in Strata vs llama.cpp](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4/) - Prefill, decode, and end-to-end times on one RTX 5090 at 44K and 176K tokens, finding where each engine wins.
 - [A 1M-token local LLM on an RTX 4070](https://note.com/fika_semla/n/n7a5545d71e54) - Qwen4 speed up to a million tokens of context against llama.cpp, with quantization quality tests, in Japanese.
+- [Qwen4 on six RTX 3060s](https://www.tooleweb.ca/blog/qwen4-on-six-rtx-3060s-llama.cpp-vs-strata/) - Strata against a tuned llama.cpp on the same Q8 file with a 108K-token prompt, plus the setup problems found.
+- [Three Strata models on an RTX 5060 Ti](https://qiita.com/katakaku/items/dae7adf52b09fc4b5ddb) - Muse Glimmer 1.5, Qwen4, and Qwen3.8-Flash-Next compared on speed, Japanese, and coding tasks with significance tests, in Japanese.
+- [Strata v0.2.30 and Qwen4 on two RTX 4060 Ti cards](https://qiita.com/nabe2030/items/3a184677aa45bb761c44) - Before-and-after measurements across four releases with 1 to 16 concurrent requests, time to first token, power, and 512K-context slots, in Japanese.
 
 ## Deep Dives
 
@@ -105,6 +112,7 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [TensorFold and Strata, checked against the memory bus](https://ai.satyajit.si/articles/tensorfold-strata-engines) - Bandwidth math and a source reading of the adaptive expert cache, with criticism of the benchmark setup.
 - [MoE expert streaming with Transformers](https://huggingface.co/blog/moe-expert-streaming) - The Hugging Face blog's look at running large MoE models in little RAM, with Strata as the reference point.
 - [strata-inference-textbook](https://github.com/Jackwwg83/strata-inference-textbook) - A web textbook on inference systems that uses Strata as its case study, in Chinese.
+- [Strata vs llama.cpp: does it actually lose quality?](https://carteakey.dev/blog/local-inference/strata-vs-llama-cpp/) - Token-by-token agreement tests against llama.cpp, and which routing settings trade accuracy for speed.
 
 ## Videos
 
@@ -172,6 +180,7 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Strata (kuraneko1)](https://github.com/kuraneko1/Strata) - An Inkling 2 Mini edition with a long-context CUDA and AVX2 hybrid.
 - [Strata-CacheKV-kinoyu](https://github.com/kinoyu-ai/Strata-CacheKV-kinoyu) - Moves long multi-agent conversations to SSD to cut prefill wait.
 - [hydragen](https://github.com/thirteenthd/hydragen) - Hosts several long-context agent sessions on one 12 GB card with a VRAM, RAM, and SSD cache.
+- [Strata-HotRod](https://github.com/sangharshadhyeta/Strata-HotRod) - Streams experts from the SSD to run Flash-Next on an RTX 3060 with 30 GB of RAM, with a learned prefetcher and measured quality checks.
 
 ## Hardware Ports
 
@@ -187,15 +196,16 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [DACAN](https://github.com/tirex999/DACAN) - Runs Flash-Next and Swift 1.5 on any RTX 20 to 50 series card, documented in English and Russian.
 - [Strata_Windows_IntelB60](https://github.com/Sciencetastic/Strata_Windows_IntelB60) - A native Windows SYCL build tested on two Arc Pro B60 cards.
 - [strata-inference-orin](https://github.com/calvinvette/strata-inference-orin) - A Jetson AGX Orin port.
-- [Strata-AC922](https://github.com/eelgaev/Strata-AC922) - An IBM Power AC922 port for POWER9 with NVLink V100s.
 - [strata-qwen4](https://github.com/jordan01236/strata-qwen4) - A patch for Unsloth's Qwen4 files with the MTP draft head, tuned for RDNA3 and RDNA4 Radeon cards, with speed and KL measurements.
 - [strata-ps5](https://github.com/armen181/strata-ps5) - Qwen4 with a 256K context on a PlayStation 5 running Linux, with an engine patch for its gfx1013 GPU.
+- [NemoChonk Nano on 6x V100 (AC922)](https://github.com/Ivyceon/NemoChonk-Nano-95B-A7B-Preview-on-6-V100-IBM-AC922-POWER9-Strata-engine-patches) - Tensor Core and multi-GPU pipeline patches for the NemoChonk engine on Volta and POWER9, with benchmark notes.
 
 ## Related Engines
 
-- [qwental](https://github.com/hy-ong/qwental) - An independent C and Metal engine for Flash-Next on Apple Silicon that runs Strata's weights.
+- [salmon-engine](https://github.com/hy-ong/salmon-engine) - An independent C engine for Qwen4-35B-A3B, formerly qwental, that runs Strata's official Ultra pack on a DGX Spark and GGUF files on Apple Silicon.
 - [qwenling](https://github.com/mikan-919/qwenling) - A Rust and CUDA engine that runs Strata packs on Blackwell cards.
 - [Scream-P100](https://github.com/Megla123/Scream-P100) - Its own engines for large MoE models on two Tesla P100 cards.
+- [Legion](https://github.com/eelgaev/Legion) - A Rust engine for the IBM AC922 and DGX Spark that succeeds the Strata-AC922 port, with benchmarks against Strata on an RTX 4090.
 
 ## Contributing
 

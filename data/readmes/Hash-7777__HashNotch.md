@@ -24,8 +24,8 @@ one glance at the notch away. No account, no telemetry, no servers.
 <img alt="GNU General Public License v3" src="https://img.shields.io/badge/GPL%20v3-2d333b?style=flat-square">
 <img alt="macOS 12 and later on Apple Silicon" src="https://img.shields.io/badge/macOS%2012%2B%20Apple%20Silicon-2d333b?style=flat-square&logo=apple&logoColor=c9d1d9">
 <img alt="Native Swift" src="https://img.shields.io/badge/Native%20Swift-2d333b?style=flat-square&logo=swift&logoColor=c9d1d9">
-<img alt="Version 1.7.5" src="https://img.shields.io/badge/v1.7.5-2d333b?style=flat-square">
-<img alt="1287 automated checks passing" src="https://img.shields.io/badge/checks-1287%20passing-2d333b?style=flat-square">
+<img alt="Version 1.7.6" src="https://img.shields.io/badge/v1.7.6-2d333b?style=flat-square">
+<img alt="1376 automated checks passing" src="https://img.shields.io/badge/checks-1376%20passing-2d333b?style=flat-square">
 <a href="https://github.com/Hash-7777/HashNotch/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/Hash-7777/HashNotch/total?style=flat-square&label=downloads&color=2d333b&labelColor=2d333b&logo=github&logoColor=c9d1d9"></a>
 
 </div>
@@ -37,10 +37,10 @@ one glance at the notch away. No account, no telemetry, no servers.
 <tr><td width="28%" valign="top"><b>Asks before it reads</b></td><td valign="top">On a new install nothing runs until you accept a window that names what every indicator reads. Refuse, and it quits and takes its settings with it.</td></tr>
 <tr><td width="28%" valign="top"><b>Every player, no list</b></td><td valign="top">macOS itself is asked what is playing, so any app that plays shows up, including one released next year.</td></tr>
 <tr><td width="28%" valign="top"><b>Off means off</b></td><td valign="top">An indicator switched off stops reading, not just showing. With the Mac locked, the island and every indicator stop.</td></tr>
-<tr><td width="28%" valign="top"><b>Readable to the last line</b></td><td valign="top">GPL v3. Native Swift, seventeen indicators each in its own module, 1287 automated checks on every change, every commit signed.</td></tr>
+<tr><td width="28%" valign="top"><b>Readable to the last line</b></td><td valign="top">GPL v3. Native Swift, seventeen indicators each in its own module, 1376 automated checks on every change, every commit signed.</td></tr>
 </table>
 
-> **Version 1.7.5, calmer and clearer.** Paused music steps aside after 20 seconds, a chat sound in a web page no longer sticks as a song, the microphone and camera show as round badges in the colours macOS uses, and more of your local AI apps reach the notch. [What is new](https://github.com/Hash-7777/HashNotch/releases/tag/v1.7.5).
+> **Version 1.7.6, the real numbers.** Internet speed in the unit a speed test uses, a cool Mac that reads as cool, memory as it says on the box, one bar for the apps that used your data, and alerts that show the first time. [What is new](https://github.com/Hash-7777/HashNotch/releases/tag/v1.7.6).
 
 ## See it run
 
@@ -74,7 +74,7 @@ Swipe **down** on the notch to open it. Swipe **sideways** across the open panel
 <tr><td width="22%" valign="top"><b>Focus</b></td><td valign="top">a stretch of work, a short rest, a longer one every few rounds, counted down in the notch with the edge lit while you are meant to be working, and paused whenever you need it to be. Underneath it, one sentence: <i>You focused 9 hr 20 min in the last 7 days.</i><br><br>It knows when your screen went away, so <b>a stretch you walked out of without pausing it ends when you left and never counts as finished</b> — most timers of this kind are self-reported guesses. It keeps a week so the sentence has something to add up: a date and two numbers a day, never what you were working on. Delete it any time in Settings. Nothing about your day is ever sent anywhere.</td></tr>
 <tr><td width="22%" valign="top"><b>While you were away</b></td><td valign="top">shut the lid, come back, and the island says what you missed in one line: how long you were gone, how much data went through, whether the battery fell, what an agent spent. It is the only readout here about the past, and it <b>reads nothing of its own</b> — every number in it was already being kept by one of the indicators above, and this subtracts two moments of them. Only indicators that can honestly answer across an absence take part: nothing is watched while the screen is away, so anything that had to keep watching to know is left out rather than guessed at.</td></tr>
 <tr><td width="22%" valign="top"><b>Microphone and camera</b></td><td valign="top">the moment any app opens your microphone or a camera, a round badge (orange for the microphone, green for a camera) and a running timer appear beside the notch, with that app's own icon: FaceTime, Zoom, Teams, a browser call, a voice memo. One row, not two, so a video call reads as one thing — and the strip shows a microphone, a camera, or both, so a glance says which. It asks macOS one yes-or-no question per app — <i>does this app have an input stream open</i> — and one per camera — <i>is this camera running</i> — and <b>never listens, watches, records or transcribes</b>. It holds no microphone or camera permission of its own, and could not use one.<br><br>A camera cannot be traced to an app: macOS publishes no list of which process is using one, so a camera on its own is shown as live and named as nothing rather than blamed on a likely guess. And this says an app <b>holds</b> your microphone, which is not the same as you being heard — plenty of apps, Google Meet among them, keep it open and mute in software.</td></tr>
-<tr><td width="22%" valign="top"><b>Internet</b></td><td valign="top">live upload and download, with the last half-minute graphed underneath, and how much has gone through: today, this month, or since you last reset it. Underneath that, a list you can open: the three programs that used the most, each row drawn as the length it used against the biggest — so a large figure says where it went instead of just being large, and the biggest is obvious before you read a number. What one program sent and received separately is one hover away. Shut, it still names the biggest. Those three are counted only while HashNotch is running, and the panel says so: your Mac keeps no per-program history, because those counters live inside the programs themselves and go when they do. The total above them has no such limit. Your choice of span under Settings → General, and the breakdown has its own switch there.</td></tr>
+<tr><td width="22%" valign="top"><b>Internet</b></td><td valign="top">live upload and download, with the last half-minute graphed underneath, and how much has gone through: today, this month, or since you last reset it. Underneath that, a breakdown you can open: one bar for the whole span, cut into the three apps that used the most, with each one's icon, name, amount and share. A browser's helpers count as the browser, and macOS's own services are named for what they do. What one app sent and received separately is one hover away. Shut, it still names the biggest. Everything else has a row of its own, which includes whatever went through while HashNotch was closed: your Mac keeps no per-program history, because those counters live inside the programs themselves and go when they do. The total above has no such limit. Your choice of span under Settings → General, and the breakdown has its own switch there.</td></tr>
 <tr><td width="22%" valign="top"><b>Battery</b></td><td valign="top">a real battery filled to the level it is actually at, the way the one in your menu bar is, with time left, time to full, adapter wattage and Low Power Mode. Capped at 80% for its health? It counts down to <i>that</i>, not to a full charge it will never reach.</td></tr>
 <tr><td width="22%" valign="top"><b>Power consumption</b></td><td valign="top">how many watts the whole Mac is using right now, on battery or on the charger. On the charger it turns red at 90% of what the charger can give — the point where the battery starts helping out even though you are plugged in.</td></tr>
 <tr><td width="22%" valign="top"><b>Processor and memory</b></td><td valign="top">how hard your Mac is working, in the same figures Activity Monitor shows.</td></tr>
@@ -102,7 +102,7 @@ Switch any of them off, drag to reorder, restyle each one. The panel is yours �
 
 **One glance, then gone.** Something that just happened outranks something merely still true. A finished job takes the strip for a few seconds and hands it back to the music.
 
-**Verified, not asserted.** 1287 automated checks run before every push — the parsers, the geometry, the privacy rules, and the arithmetic behind every readout. Every commit is signed.
+**Verified, not asserted.** 1376 automated checks run before every push — the parsers, the geometry, the privacy rules, and the arithmetic behind every readout. Every commit is signed.
 
 ```
 $ swift run HashNotchChecks
@@ -117,7 +117,7 @@ All checks passed.
 
 ## Install
 
-1. Download the disk image — `HashNotch-1.7.5.dmg` — from [Releases](https://github.com/Hash-7777/HashNotch/releases/latest) and open it. Drag **HashNotch** onto the **Applications** folder shown beside it, then eject the disk image.
+1. Download the disk image — `HashNotch-1.7.6.dmg` — from [Releases](https://github.com/Hash-7777/HashNotch/releases/latest) and open it. Drag **HashNotch** onto the **Applications** folder shown beside it, then eject the disk image.
 2. First launch, macOS says it cannot verify the developer. Click **Done**, then open **System Settings → Privacy & Security**, scroll to the bottom, and click **Open Anyway**. Once only.
 3. **Hover the notch.** No Dock icon — the notch is the whole interface, with small live figures beside the clock. The gear beside the notch opens settings.
 
@@ -219,7 +219,7 @@ Let the notch tell you the moment a tool is done — a checkmark landing on the 
 ./scripts/install-claude-hooks.sh
 ```
 
-The island lights up when **Claude Code** finishes a reply — a green hairline traces the notch for a moment — or is **waiting on you**, which holds that line amber until it is dealt with; click that one and the waiting window comes to the front. **HashCortX** and **HashCerebrum** are built in.
+The island lights up when **Claude Code** finishes a reply — a green hairline traces the notch for a moment — or is **waiting on you**, which holds that line amber until it is dealt with; click that one and the waiting window comes to the front. **HashCortX**, **HashGentic** and **HashCerebrum** are built in.
 
 **It tells you; it never intercepts.** Nothing here can allow or refuse a tool call. The hook writes a local file and returns nothing your agent acts on, so no tool call is ever held open waiting for the notch — you are told something is waiting, and you answer it where it asked.
 

@@ -195,14 +195,14 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | Segurança | 51 |
 | Arquitetura | 40 |
 | Dados | 51 |
-| Desenvolvimento | 122 |
+| Desenvolvimento | 136 |
 | Entrega e CI/CD | 14 |
 | Operação e desempenho | 31 |
 | IA e agentes | 32 |
 | Educação e treinamento | 14 |
 | Produção de conteúdo e mídia | 144 |
 | Produto e gestão de engenharia | 12 |
-| **Total do repositório** | **511** |
+| **Total do repositório** | **525** |
 
 ### Segurança
 
@@ -435,6 +435,20 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | [`shell-scripting-and-automation`](skills/shell-scripting-and-automation/SKILL.md) | Escreve e reforça scripts de shell: aspas, erros, portabilidade, idempotência e testes. |
 | [`technical-debt-assessment-and-prioritization`](skills/technical-debt-assessment-and-prioritization/SKILL.md) | Identifica, mede e prioriza dívida técnica e define um plano de pagamento justificado. |
 | [`custom-linter-and-static-analysis`](skills/custom-linter-and-static-analysis/SKILL.md) | Cria regras de análise estática com AST, diagnósticos de arquitetura, correções automáticas e testes de regressão. |
+| [`package-manager-development`](skills/package-manager-development/SKILL.md) | Cria gerenciadores de pacotes com resolução transitiva, lockfile, verificação de integridade e instalação offline. |
+| [`incremental-compilation-and-cache`](skills/incremental-compilation-and-cache/SKILL.md) | Implementa compilação incremental com cache persistente, grafo de dependências e recompilação seletiva por módulo. |
+| [`compiler-backend-and-native-codegen`](skills/compiler-backend-and-native-codegen/SKILL.md) | Gera Assembly, objetos e executáveis nativos a partir da IR com validação de ABI e compilação cruzada. |
+| [`compiler-optimization-and-ir-development`](skills/compiler-optimization-and-ir-development/SKILL.md) | Desenvolve passes de otimização de compiladores com representação intermediária, análise de fluxo e testes de equivalência. |
+| [`type-system-and-inference-development`](skills/type-system-and-inference-development/SKILL.md) | Cria verificadores de tipos para linguagens próprias com inferência, unificação, genéricos e diagnósticos LSP. |
+| [`jit-compiler-development`](skills/jit-compiler-development/SKILL.md) | Cria compiladores JIT com detecção de trechos frequentes, cache de código e retorno ao interpretador. |
+| [`assembler-and-linker-development`](skills/assembler-and-linker-development/SKILL.md) | Cria montadores Assembly e linkers para resolver símbolos e gerar bytecode a partir de vários módulos. |
+| [`virtual-machine-and-bytecode-development`](skills/virtual-machine-and-bytecode-development/SKILL.md) | Cria máquinas virtuais com validação de bytecode, chamadas, coleta de lixo e desmontagem de instruções. |
+| [`jupyter-kernel-development`](skills/jupyter-kernel-development/SKILL.md) | Cria kernels Jupyter com execução de células, inspeção, autocompletar e saídas gráficas em notebooks. |
+| [`repl-and-interactive-console-development`](skills/repl-and-interactive-console-development/SKILL.md) | Cria consoles REPL com estado por sessão, histórico opcional, autocompletar e avaliação restrita de expressões. |
+| [`syntax-highlighting-and-editor-grammars`](skills/syntax-highlighting-and-editor-grammars/SKILL.md) | Cria gramáticas TextMate e Tree-sitter para realce de sintaxe, indentação e dobramento de código. |
+| [`code-formatter-development`](skills/code-formatter-development/SKILL.md) | Cria formatadores de código com saída idempotente, preservação de comentários e formatação por intervalo. |
+| [`debug-adapter-development`](skills/debug-adapter-development/SKILL.md) | Implementa adaptadores DAP para depuração passo a passo, pontos de parada condicionais e inspeção de variáveis. |
+| [`language-server-development`](skills/language-server-development/SKILL.md) | Implementa servidores LSP com diagnósticos, autocompletar, navegação e renomeação de símbolos. |
 | [`compiler-and-transpiler-development`](skills/compiler-and-transpiler-development/SKILL.md) | Cria compiladores e transpiladores com gramática, AST, diagnósticos, transformações, geração de código e validação diferencial. |
 | [`code-refactoring-and-safe-restructuring`](skills/code-refactoring-and-safe-restructuring/SKILL.md) | Reestrutura código sem mudar o comportamento: passos pequenos, testes de caracterização, codemods e separação da mudança de funcionalidade. |
 | [`dotnet-csharp-development`](skills/dotnet-csharp-development/SKILL.md) | Constrói e corrige aplicações .NET e C#: nulidade, async, injeção de dependência, EF Core, analisadores e testes. |
@@ -705,18 +719,4 @@ Para definir o estilo de escrita, use [brand-voice-and-editorial-style](skills/b
 | [`content-freshness-and-decay-audit`](skills/content-freshness-and-decay-audit/SKILL.md) | Audita acervos publicados, verifica informações desatualizadas e quedas de tráfego e prioriza revisões e consolidações. |
 | [`content-syndication-and-feed-management`](skills/content-syndication-and-feed-management/SKILL.md) | Gera e audita feeds RSS, Atom e JSON Feed com atualização incremental, cache HTTP, notificações WebSub e monitoramento. |
 | [`editorial-corrections-and-retractions`](skills/editorial-corrections-and-retractions/SKILL.md) | Coordena erratas e retratações após a publicação, rastreia republicações e verifica correções por canal. |
-| [`editorial-governance-and-release-management`](skills/editorial-governance-and-release-management/SKILL.md) | Coordena aprovações por versão, embargos e publicação editorial em vários canais e fusos horários. |
-| [`editorial-content-production`](skills/editorial-content-production/SKILL.md) | Produz artigos, newsletters e e-books: briefing, estrutura, edição em camadas, checagem de fatos e publicação. |
-| [`video-privacy-and-redaction`](skills/video-privacy-and-redaction/SKILL.md) | Identifica e protege dados sensíveis na imagem, no áudio, nas legendas e nos metadados de vídeos. |
-| [`software-tutorial-video-production`](skills/software-tutorial-video-production/SKILL.md) | Produz videoaulas reproduzíveis de interfaces web e móveis, terminal, código e APIs. |
-| [`video-chapters-and-navigation`](skills/video-chapters-and-navigation/SKILL.md) | Cria capítulos para YouTube e índices temporizados para cursos e documentação. |
-| [`motion-graphics-and-animated-infographics`](skills/motion-graphics-and-animated-infographics/SKILL.md) | Produz e valida textos, elementos gráficos, gráficos de dados e diagramas animados. |
-| [`interactive-stories-production`](skills/interactive-stories-production/SKILL.md) | Cria Stories interativos para Instagram e Facebook e sequências de Status do WhatsApp com peças verticais e guia de interações nativas. |
-| [`social-carousel-production`](skills/social-carousel-production/SKILL.md) | Cria carrosséis para Instagram, LinkedIn, Facebook e TikTok com cards, legendas, textos alternativos e arquivos editáveis. |
-| [`presentation-and-slide-deck-design`](skills/presentation-and-slide-deck-design/SKILL.md) | Planeja e projeta apresentações: narrativa, layout legível, notas do apresentador, acessibilidade e exportação. |
-| [`template-based-video-rendering`](skills/template-based-video-rendering/SKILL.md) | Cria templates reutilizáveis e renderiza vídeos em lote a partir de CSV, JSON ou API. |
-| [`audiovisual-review-and-approval`](skills/audiovisual-review-and-approval/SKILL.md) | Consolida comentários por cena, acompanha correções entre cortes e registra a aprovação explícita de cada versão pelo cliente. |
-| [`audiovisual-project-archiving-and-preservation`](skills/audiovisual-project-archiving-and-preservation/SKILL.md) | Consolida projetos audiovisuais editáveis e suas dependências, verifica hashes e testa a reabertura em ambiente isolado. |
-| [`media-asset-and-rights-management`](skills/media-asset-and-rights-management/SKILL.md) | Organiza e versiona ativos de mídia e verifica direitos, atribuições e restrições antes da publicação. |
-| [`brand-voice-and-editorial-style`](skills/brand-voice-and-editorial-style/SKILL.md) | Define a identidade verbal da marca, adapta o tom por público e canal e entrega manual editorial em Markdown e PDF. |
-| [`brand-identity-and-content-design`](skills/brand-identity-and-content-design/SKILL.md) | Cr
+| [`editorial-governance-and-release-management`](skills/editorial-governance-and-release-managem

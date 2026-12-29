@@ -51,8 +51,9 @@
 - **Loops stop early.** A call that failed three times with the same input is refused on the next try.
 - **Prompts stay small.** The skill listing shows 5 of 56 skills, and the other 51 cost nothing until a step opens one. The [system prompt overlay](docs/features.md#system-prompt-overlay) shortens Claude Code's system prompt and tool descriptions in each request, and `/empstack:setup` offers a short main agent that replaces most of that prompt.
 - **Long output is sent in full once.** After that, requests carry a short note and the path of a saved copy, which Claude searches when it needs a detail ([tool output fold](docs/features.md#tool-output-fold)).
-- **Claude compacts when the subject changes.** It sees how full the context is. When a request does not build on the chat, it compacts first, keeps what is still needed and starts that request in the same session ([adaptive autocompact](docs/features.md#adaptive-autocompact)).
+- **Claude compacts when the subject changes.** It sees how full the context is. When a request does not build on the chat, it compacts first, keeps what is still needed and starts that request in the same session ([adaptive autocompact](docs/features.md#adaptive-autocompact)). With `adaptive idle compaction: on`, a large chat you left alone is looked after too: Claude keeps the prompt cache if there is work, and compacts ahead if there is none.
 - **Each repository learns from its own sessions.** Tools it leaves unused are no longer loaded, and one comes back in the same session when the model searches for it. A failure that keeps repeating is told at session start.
+- **Decisions carry over to later sessions, if you turn it on.** With `memory: on`, Claude saves what a project's later sessions need, one fact at a time with what it rests on, and gets a fact back when a request, a file or a command needs it. Once a week an agent that wrote none of them compares them with the repository ([memory](docs/features.md#memory), with what it costs). Turn Claude Code's own memory off when you use it: `"autoMemoryEnabled": false` in `~/.claude/settings.json`.
 - **Each subagent runs on the model its job needs.** The agent that starts it picks the model and effort for that job, unless you pinned them.
 - **Secrets you list are hidden from the model.** Their values are masked in each request, also when a script printed them, while your programs get the real ones. Nothing is hidden until you list it ([secret masking](docs/features.md#secret-masking), with its limits).
 - **Skills, plugins and packages are checked before they run.** Claude Opus reads a skill you copied into a skills folder, and every new or updated plugin, before its first run, and packages Claude is about to install are looked up in a public list of reported malware ([skill security check](docs/features.md#skill-security-check) and [plugin check](docs/features.md#plugin-check), with what they miss).
@@ -123,11 +124,12 @@ Connect each once, under `Switches` → `GPT and Gemini` at the bottom of the si
 | | What you need | How to connect |
 | --- | --- | --- |
 | **GPT** | A ChatGPT account. Use counts toward its Codex limit. | Press `Connect` beside `gpt` and sign in on the page that opens. Without the Codex CLI, the button is `Install Codex and connect` and installs it first (about 500 MB). |
-| **Gemini** | A Gemini API key. A Google AI Pro or Ultra subscription does not replace it. | Press `Connect` beside `gemini`, then make a key on the Google AI Studio page that opens and copy it; empstack picks it up from the clipboard. A working key already on this computer is used instead. |
+| **Gemini on your Google plan**, for Gemini subagents only | A Google account, on a plan or free. Use counts toward its Antigravity limit, not credits. | Press `Connect` beside `gemini (subscription)` and sign in on the page that opens. Without Google's Antigravity CLI, the button is `Install Antigravity CLI and connect` and installs it first (about 330 MB). |
+| **Gemini** | A Gemini API key, billed by Google beyond its free part. | Press `Connect` beside `gemini (API key)`, then make a key on the Google AI Studio page that opens and copy it; empstack picks it up from the clipboard. A working key already on this computer is used instead. |
 
 Then name the model where you want it:
 
-- **This conversation:** `/model gpt-6-luna` or `/model gemini-helium`. The terminal's `/model` list shows the newest of each kind; type the name for an older one, and in the desktop app. `/model sonnet` goes back to Claude.
+- **This conversation:** `/model gpt-6-luna` or, with an API key, `/model gemini-helium`. The terminal's `/model` list shows the newest of each kind; type the name for an older one, and in the desktop app. `/model sonnet` goes back to Claude.
 - **One subagent:** ask in words, such as "have a GPT subagent review this change".
 - **Every subagent of one kind:** set its switch in `~/.claude/empstack/switches.md`, such as `bug reviewer: gpt high`.
 
@@ -233,7 +235,7 @@ claude plugin marketplace remove empstack
 
 After that you may delete:
 
-- `~/.claude/empstack`: your switches, your overlay rules, your secret masking list and the MCP proxy. Only after step 1. Without empstack nothing on that list is hidden any more.
+- `~/.claude/empstack`: your switches, your overlay rules, your secret masking list, empstack's memory and the MCP proxy. Only after step 1. Without empstack nothing on that list is hidden any more.
 - `~/.tokeneconomizer`: what TokenEconomizer learned about your repositories.
 - `.empstack/` in your projects: throwaway files. Look for a plan you still want first.
 

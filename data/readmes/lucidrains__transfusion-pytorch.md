@@ -198,6 +198,185 @@ loss.backward()
 sampled = model.generate_text_only(text[:, :1], 1024)
 ```
 
+### `ModalitySample` and `ModalityBatch`
+
+`sample` / `sample_one` / `sample_many` / `sample_next` return first-class `ModalitySample` objects (backwards-compatible with indexing, slicing, iteration, and `ModalityItem` tuples), while raw lists continue to work everywhere on input. `ModalitySample` and `ModalityBatch` eagerly validate keys, dtypes, shapes, `loss_weight`s, and `Chunk` rules with informative assertions:
+
+```python
+from torch import randint, randn
+from transfusion_pytorch import Transfusion, Modality, ModalitySample, ModalityBatch
+
+model = Transfusion(
+    num_text_tokens = 256,
+    modalities = dict(
+        video = Modality(dim_latent = 32, channel_first = True, default_shape = (2, 4, 4), num_dim = 3),
+        actions = Modality(dim_latent = 8, default_shape = (16,), num_dim = 1)
+    ),
+    transformer = dict(
+        dim = 512,
+        depth = 8
+    )
+)
+
+sample = (
+    ModalitySample()
+    .add('text', randint(0, 256, (16,)))
+    .add('video', randn(32, 2, 4, 4), loss_weight = 0.5)
+    .add('actions', randn(16, 8))
+).validate(model)
+
+# explicit batched container (use list[ModalitySample] for variable-length batches)
+
+batch = ModalityBatch.stack([sample, sample])
+loss = model(batch)
+loss.backward()
+
+# clean extraction on sampled outputs (framing tokens stripped on `.text`, `.order`, `.as_input()`)
+
+sampled = model.sample(
+    sample.as_context(),
+    force_modality_at_start = ('actions', (16,)),
+    max_length = 32,
+    cache_kv = True
+)
+
+actions = sampled.generated.only('actions')
+assert actions.shape == (16, 8)
+
+clean_text = sampled.text
+
+# feed a sampled output safely back into training (passing unstripped `sampled` raises a guard)
+
+loss = model([sampled.as_input()])
+```
+
+### Sampling modalities directly
+
+Attach codecs (`TextCodec`, `ImageCodec`, `AudioCodec`, `StructCodec`, or a custom `FieldCodec`) to train and sample directly on strings, images, audio, and files:
+
+```python
+from pathlib import Path
+from transfusion_pytorch import Transfusion, TextCodec, ImageCodec, AudioCodec
+
+model = Transfusion(
+    text_codec = TextCodec(),
+    modalities = dict(
+        image = ImageCodec(size = 16),
+        audio = AudioCodec(default_shape = (256,))
+    ),
+    transformer = dict(
+        dim = 512,
+        depth = 8
+    )
+)
+
+loss = model([['a cat meowing', Path('./cat.png'), Path('./meow.wav')]])
+loss.backward()
+
+# after much training - sample one modality from another
+
+img = model.sample('a cat', output_modality = 'image')           # -> PIL.Image
+cap = model.sample(Path('./cat.png'), output_modality = 'text')  # -> str
+wav = model.sample('meow', save_to = 'out.wav')                  # infers 'audio' from .wav
+```
+
+Causal continuation and enforcing a modality sequence:
+
+```python
+# continue text causally
+
+cont = model.sample('The quick brown', output_modality = 'text')
+
+# complete text, then force image, then force audio
+
+thought, img, wav = model.sample(
+    'Imagine a',
+    output_modality = ['text', 'image', 'audio']
+)
+```
+
+Interleaved templates with per-step controls via `Generate`:
+
+```python
+from transfusion_pytorch import Generate
+
+sampled = model.sample([
+    'Photo: ', Path('./cat.png'),
+    '\nCaption: ', Generate('text', max_tokens = 64, temperature = 0.7),
+    '\nSound: ',   Generate('audio', cfg_scale = 3.0, save_to = 'sound.wav')
+])
+```
+
+For defining a custom modality (e.g. FASTA proteins) with `FieldCodec`, see [train_fasta.py](./train_fasta.py).
+
+### `SampleSchema` (files, images, audio, and structured fields)
+
+To convert between external representations (files, strings, PIL images, numpy arrays, `.wav` audio, dicts / dataclasses) and model-ready `ModalitySample`s, attach `FieldCodec`s to a `SampleSchema`:
+
+```python
+from pathlib import Path
+from torch import randn
+from transfusion_pytorch import (
+    Transfusion,
+    Modality,
+    TextCodec,
+    ImageCodec,
+    AudioCodec,
+    StructCodec
+)
+
+model = Transfusion(
+    num_text_tokens = 256,
+    modalities = dict(
+        image = Modality(dim_latent = 3, channel_first = True, default_shape = (16, 16), num_dim = 2),
+        audio = Modality(dim_latent = 1, default_shape = (256,), num_dim = 1),
+        actions = Modality(dim_latent = 8, default_shape = (16,), num_dim = 1)
+    ),
+    transformer = dict(
+        dim = 512,
+        depth = 8
+    )
+)
+
+schema = model.sample_schema(
+    codecs = dict(
+        text = TextCodec(num_tokens = 256),
+        image = ImageCodec(size = (16, 16)),
+        audio = AudioCodec(sample_rate = 16000),
+        actions = StructCodec(dict(xyz = 3, rot = 3, grip = 2))
+    )
+)
+
+sample = schema.from_dict(
+    dict(
+        text = 'pick up the red block',
+        image = Path('./obs.png'),              # also accepts PIL.Image or np.ndarray
+        audio = Path('./instruction.wav'),      # 16-bit PCM .wav <-> waveform tensor
+        actions = dict(
+            xyz = randn(16, 3),
+            rot = randn(16, 3),
+            grip = randn(16, 2)
+        )
+    )
+)
+
+loss = model([sample])
+loss.backward()
+
+# decode back into strings, PIL images, waveforms, and dicts
+
+decoded = schema.to_dict(sample)
+assert decoded['text'] == 'pick up the red block'
+assert decoded['image'].size == (16, 16)
+assert decoded['audio'].ndim == 1
+assert decoded['actions']['xyz'].shape == (16, 3)
+
+# save & reload a sample as a directory bundle (manifest.json + .txt / .png / .wav / .json)
+
+sample.save(Path('./rollouts/ep_0'), schema)
+reloaded = schema.load(Path('./rollouts/ep_0'))
+```
+
 ## Examples
 
 To run any of the examples `train_{example_name}.py` in the project root, simply install dependencies first as so
@@ -380,11 +559,9 @@ print_modality_sample(sampled)
 
 ### Returning intermediates
 
-Pass `return_intermediates = True` on forward to get per-layer hidden states in the exact same structure you passed in, with every modality (`int`, `float`, or `tuple[str, Tensor]`) substituted in-place with its `float` hidden tensor (framing and padding stripped). Under `block_causal = True`, clean and noisy streams live explicitly on `.clean` and `.noisy` (non-diffused or withheld slots are `None` in `.noisy` so indices align 1-to-1).
+Pass `return_intermediates = True` on forward to get per-layer hidden states mirroring your input structure, with framing and padding stripped. Under `block_causal = True`, clean and noisy streams live on `.clean` and `.noisy` (text and non-diffused slots are `None` in `.noisy` so indices align 1-to-1; pass `block_causal_keep_last_clean = False` to omit the final clean block and save compute).
 
-Block-causal strictly omits the diagonal (each noisy block only attends to strictly preceding clean blocks, never its own clean copy, and `forward_modality` is noisy-only with no clean stream); by default `.clean` still runs the final modality for `<eom> -> <eos>` and last-modality alignment—pass `block_causal_keep_last_clean = False` to omit it (returning `None` in that `.clean` slot) and save compute.
-
-You can pass either a flat list of batched modalities `[text, ('video', video), ...]` or per-sample `list[list[...]]`. Whenever the batch is uniform (including batched lists, or variable-length text with `pad_text_intermediates = True` and `.masks`), the batch dimension is kept; when sequences differ across the batch—or when overridden with `separate_intermediates = True`—each layer returns a per-sample `list[list[Tensor]]` without a batch dimension:
+Uniform batches keep the batch dimension:
 
 ```python
 import torch.nn.functional as F
@@ -398,142 +575,63 @@ model = Transfusion(
         actions = Modality(dim_latent = 8, default_shape = (16,)),
         audio = Modality(dim_latent = 12, default_shape = (8,))
     ),
-    transformer = dict(
-        dim = 512,
-        depth = 8
-    )
+    transformer = dict(dim = 512, depth = 8)
 )
 
-# 1. list of batched modalities (or uniform list[list[...]]) — keeps batch dim, 1-to-1 mirror
-
-batched_modalities = [
+batch = [
     randint(0, 256, (2, 16)),
     ('video', randn(2, 32, 2, 4, 4)),
     ('actions', randn(2, 16, 8)),
     ('actions', randn(2, 16, 8))
 ]
 
-loss, intermediates = model(batched_modalities, return_intermediates = True)
+loss, intermediates = model(batch, return_intermediates = True)
 
-assert to_shapes(intermediates.clean.layer(6)) == [
-    (2, 16, 512),
-    (2, 32, 512),
-    (2, 16, 512),
-    (2, 16, 512)
-]
+clean_text, clean_video, *_ = intermediates.clean.layer(6)  # [(2, 16, 512), (2, 32, 512), (2, 16, 512), (2, 16, 512)]
+_, noisy_video, *_          = intermediates.noisy.layer(3)  # [None,         (2, 32, 512), (2, 16, 512), (2, 16, 512)]
 
-assert to_shapes(intermediates.noisy.layer(3)) == [
-    None,
-    (2, 32, 512),
-    (2, 16, 512),
-    (2, 16, 512)
-]
+align_loss = (1. - F.cosine_similarity(noisy_video, clean_video.detach(), dim = -1)).mean()
+(loss + 0.5 * align_loss).backward()
+```
 
-clean_text, clean_video, clean_first_actions, clean_second_actions = intermediates.clean.layer(6)
-_, noisy_video, noisy_first_actions, noisy_second_actions = intermediates.noisy.layer(3)
+Heterogeneous batches mirror the exact per-sample `list[list[Tensor]]` nesting (pass `separate_intermediates = True` to force per-sample lists on uniform batches, or `pad_text_intermediates = True` to pad variable-length text with `.masks` and keep the batch dim):
 
-alignment_loss = (1. - F.cosine_similarity(noisy_video, clean_video.detach(), dim = -1)).mean()
-(loss + 0.5 * alignment_loss).backward()
-
-# override to per-sample lists even when passing batched modalities
-
-_, separated = model(batched_modalities, return_intermediates = True, separate_intermediates = True)
-
-assert separated.clean.shape == [
-    [(16, 512), (32, 512), (16, 512), (16, 512)],
-    [(16, 512), (32, 512), (16, 512), (16, 512)]
-]
-
-# variable-length text with matching non-text: pad text with .masks to keep batch dim
-
-variable_text_batch = [
-    [randint(0, 256, (16,)), ('video', randn(32, 2, 4, 4))],
-    [randint(0, 256, (9,)),  ('video', randn(32, 2, 4, 4))]
-]
-
-_, intermediates = model(variable_text_batch, return_intermediates = True, pad_text_intermediates = True)
-
-assert intermediates.clean.shape == [(2, 16, 512), (2, 32, 512)]
-assert to_shapes(intermediates.clean.masks) == [(2, 16), None]
-
-# 2. variable / interspersed batch — exact nested mirror of batch
-
+```python
 variable_batch = [
-    [
-        randint(0, 256, (16,)),
-        ('video', randn(32, 2, 4, 4)),
-        ('actions', randn(16, 8)),
-        ('video', randn(32, 2, 4, 4))
-    ],
-    [
-        ('actions', randn(16, 8)),
-        randint(0, 256, (9,)),
-        ('audio', randn(8, 12))
-    ]
+    [randint(0, 256, (16,)), ('video', randn(32, 2, 4, 4)), ('actions', randn(16, 8))],
+    [('actions', randn(16, 8)), randint(0, 256, (9,)), ('audio', randn(8, 12))]
 ]
 
 _, intermediates = model(variable_batch, return_intermediates = True)
 
 assert to_shapes(intermediates.clean.layer(6)) == [
-    [
-        (16, 512),
-        (32, 512),
-        (16, 512),
-        (32, 512)
-    ],
-    [
-        (16, 512),
-        (9, 512),
-        (8, 512)
-    ]
+    [(16, 512), (32, 512), (16, 512)],
+    [(16, 512), (9, 512),  (8, 512)]
 ]
-
 assert to_shapes(intermediates.noisy.layer(3)) == [
-    [
-        None,
-        (32, 512),
-        (16, 512),
-        (32, 512)
-    ],
-    [
-        (16, 512),
-        None,
-        (8, 512)
-    ]
+    [None,      (32, 512), (16, 512)],
+    [(16, 512), None,      (8, 512)]
 ]
+```
 
-# 3. researcher helpers layered on top: .select(), .iter_clean_noisy(), .stack_hiddens(), .map()
+Helpers for selecting, pairing, stacking, or mapping over intermediates:
 
-_, intermediates = model(batched_modalities, return_intermediates = True)
+```python
+# select by modality across layers
 
-video = intermediates.select('video')
-assert video.clean.shape == (2, 32, 512)
-assert video.noisy.shape == (2, 32, 512)
-assert video.clean.stack_hiddens(dim = 1).shape == (2, 8, 32, 512)
+video = intermediates.select('video', combine = 'cat')   # packs all occurrences -> (32, 512)
+video_all_layers = video.clean.stack_hiddens(dim = 0)    # (8, 32, 512)
 
-actions = intermediates.clean.select('actions')
-assert actions.shape == (2, 2, 16, 512)
-assert actions.cat().shape == (2, 32, 512)
-assert to_shapes(actions.unbind(dim = 1)) == [(2, 16, 512), (2, 16, 512)]
+# iterate 1-to-1 clean/noisy pairs on uniform or variable batches
 
-# 1-to-1 clean/noisy pairing works identically on uniform, interspersed, and withheld batches
+align_loss = sum(
+    (1. - F.cosine_similarity(noisy, clean.detach(), dim = -1)).mean()
+    for clean, noisy in intermediates.iter_clean_noisy(clean_layer = 6, noisy_layer = 3, modality = 'video')
+)
 
-_, intermediates = model(variable_batch, return_intermediates = True)
+# map any transform across every hidden leaf
 
-alignment_loss = 0.
-for clean_hidden, noisy_hidden in intermediates.iter_clean_noisy(clean_layer = 6, noisy_layer = 3, modality = 'video'):
-    alignment_loss = alignment_loss + (1. - F.cosine_similarity(noisy_hidden, clean_hidden.detach(), dim = -1)).mean()
-
-# pack all occurrences of a modality across a variable batch via select(..., combine = 'cat')
-
-packed_video = intermediates.select('video', combine = 'cat')
-assert packed_video.clean.shape == (64, 512)
-assert packed_video.noisy.shape == (64, 512)
-
-# apply any transform across every tensor leaf in the tree
-
-pooled = intermediates.clean.map(lambda hidden: hidden.mean(dim = -2))
-assert pooled.shape == [[(512,), (512,), (512,), (512,)], [(512,), (512,), (512,)]]
+pooled = intermediates.clean.map(lambda h: h.mean(dim = -2))
 ```
 
 ## Citations

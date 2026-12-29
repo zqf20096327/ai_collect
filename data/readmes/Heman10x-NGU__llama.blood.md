@@ -2,16 +2,17 @@
 
 # llama.blood
 
-**LLM inference written from scratch in [Blood `0.0.22`](https://github.com/anomalyco/blood), on Apple Metal and NVIDIA CUDA**
+**LLM inference written from scratch in [Blood `0.0.25`](https://github.com/anomalyco/blood), on Apple Metal and NVIDIA CUDA**
 
-Reads GGUF files · A CLI with no network code · An OpenAI and Anthropic API server · Up to **16 local agents** on one shared prompt, which **8 agents read together**
+Reads GGUF files and raw Inkling 2 Mini checkpoints · A CLI with no network code · An OpenAI and Anthropic API server · Up to **64 agents** on one shared prompt ([Inkling 2 Mini benchmarks](#inkling-2-mini-on-cuda))
 
 <p>
   <a href="https://github.com/Heman10x-NGU/llama.blood/stargazers"><img src="https://img.shields.io/github/stars/Heman10x-NGU/llama.blood?style=flat-square&color=E81728" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/Blood-0.0.22-E81728?style=flat-square" alt="Blood 0.0.22">
+  <img src="https://img.shields.io/badge/Blood-0.0.25-E81728?style=flat-square" alt="Blood 0.0.25">
   <img src="https://img.shields.io/badge/Apple_Silicon-Metal-111111?style=flat-square" alt="Apple Silicon Metal">
-  <img src="https://img.shields.io/badge/NVIDIA-CUDA-111111?style=flat-square" alt="NVIDIA CUDA">
-  <img src="https://img.shields.io/badge/CLI_binary-685_KB-E81728?style=flat-square" alt="685 KB CLI binary">
+  <img src="https://img.shields.io/badge/NVIDIA-CUDA_PTX-111111?style=flat-square" alt="NVIDIA CUDA PTX">
+  <img src="https://img.shields.io/badge/Inkling_2_Mini-26.4B_MoE-E81728?style=flat-square" alt="Inkling 2 Mini 26.4B MoE">
+  <img src="https://img.shields.io/badge/CLI_binary-1.3_MB-E81728?style=flat-square" alt="1.3 MB CLI binary">
   <img src="https://img.shields.io/badge/network-zero_.Net_cap-111111?style=flat-square" alt="Zero network capability">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
 </p>
@@ -26,34 +27,45 @@ Reads GGUF files · A CLI with no network code · An OpenAI and Anthropic API se
 
 <p>
   <b>If you like bare-metal local inference, drop a star ⭐</b><br>
-  PRs welcome for <b>Windows</b>, <b>Vulkan</b>, <b>Gemma / Mistral</b>, and <b>bigger Macs (M1–M5 Pro/Max/Ultra)</b>.
+  PRs welcome for <b>Vulkan</b>, <b>Gemma</b>, and <b>bigger Macs (M1–M5 Pro/Max/Ultra)</b>.
 </p>
 
 </div>
 
 ---
 
-**`llama.blood`** is an LLM inference engine written in [Blood `0.0.22`](https://github.com/anomalyco/blood), with its own Metal and CUDA kernels. It is built to run up to **16 agents that share one long prompt**: one GPU thread group handles up to 8 agents, so 1 to 8 agents read the shared KV cache (the model's memory of the prompt) **once per step**, and 9 to 16 agents read it twice.
+**`llama.blood`** is an LLM inference engine written in [Blood `0.0.25`](https://github.com/anomalyco/blood), with its own Metal and CUDA/PTX kernels (zero Python, zero PyTorch). It runs **Llama 3.2, Llama 3.1 8B, Qwen3, and Mistral Nemo 12B** from unmodified GGUFs on Apple Metal and NVIDIA CUDA (up to 16 shared-prefix agents), and **[Inkling 2 Mini](#inkling-2-mini-on-cuda) (26.4B Looped MoE, 128 experts, 163,840 context)** directly from original Hugging Face NVFP4/MXFP8 weights on NVIDIA RTX PRO 6000 Blackwell and H100 (up to **64 concurrent agents**, **`6,722 tok/s`** peak engine, **`3,640 tok/s`** over HTTP on a 32K repo, **`584 tok/s`** single-stream on H100).
 
-- **Two small binaries:** on macOS, the CLI is 685 KB (`701,366` bytes) with its Metal shaders inside, and the server is 1.5 MB.
-- **Unmodified GGUF files** from Hugging Face: Llama 3.2, Llama 3.1, and Qwen3, with `Q4_0`, `Q4_1`, `Q4_K`, `Q6_K`, `Q8_0`, `F16`, and `BF16` weights.
-- **A CLI with no network code:** `src/package.blood` leaves out the `.Net` capability, so the Blood compiler rejects network calls in the CLI's Blood code. It does declare `.Process`, for Ctrl-C handling, and the native GPU bridges (Objective-C and C) are outside Blood's capability checker. So `tests/check_seal.sh` also scans the compiled binary: 0 network symbols in `blood_cpp`, and 6 in `llama-blood-server`, which needs them.
+- **Two small binaries:** on macOS, the CLI is 1.3 MB (`1,331,718` bytes) with its Metal shaders inside, and the server is 2.0 MB.
+- **Unmodified GGUF files** from Hugging Face: Llama 3.2, Llama 3.1, Qwen3, and [Mistral Nemo](#mistral), with `Q4_0`, `Q4_1`, `Q4_K`, `Q6_K`, `Q8_0`, `F16`, and `BF16` weights.
+- **A CLI with no network code:** `src/package.blood` leaves out the `.Net` capability, so the Blood compiler rejects network calls in the CLI's Blood code. It does declare `.Process`, for Ctrl-C handling, and the native GPU bridges (Objective-C and C) are outside Blood's capability checker. So `tests/check_seal.sh` also scans the compiled binary: 0 network symbols in `blood_cpp`, and 6 in `llama-blood-server`, which needs them. Those counts are for macOS and Linux. The Windows CLI has one Winsock import, `closesocket`, which comes from Blood's file handle code and cannot open a connection.
 - **Checked against references:** every kernel is compared with NumPy, and greedy tokens with `llama-server b13707`. See [Verification](#verification).
 
 ## Quick start
+> For WSL2, see the [GPU setup notes](#wsl2-with-an-nvidia-gpu) before running the Linux commands below.
 
-You need [Blood `0.0.22`](https://github.com/anomalyco/blood) and either a Mac with Apple Silicon and macOS 15 or later, or x86-64 Linux with an NVIDIA GPU and `nvcc`.
+You need [Blood `0.0.25`](https://github.com/anomalyco/blood) and either a Mac with Apple Silicon and macOS 15 or later, or x86-64 Linux or Windows with an NVIDIA GPU and `nvcc`.
 
 ```sh
 git clone https://github.com/Heman10x-NGU/llama.blood && cd llama.blood
 mkdir -p models && curl -L -o models/l32-3b-q4_0.gguf \
   https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_0.gguf
 
-bash tools/build_cuda.sh   # Linux only: compiles the CUDA kernels
+bash tools/build_cuda.sh   # Linux and Windows: compiles the CUDA kernels
 blood pkg fetch            # once per clone: fetches the locked dependencies
 blood build bcpp.main --release -o blood_cpp
 blood build llama_blood_server.main --release -o llama-blood-server
 ```
+
+**Windows x64 with an NVIDIA GPU (experimental)**
+
+1. Install Blood 0.0.25, Git for Windows, Visual Studio C++ Build Tools with Clang and the Windows SDK, and a compatible CUDA Toolkit.
+2. Open Git Bash from an x64 Native Tools Command Prompt. Run `which cl.exe clang.exe lld-link.exe nvcc.exe xxd` to check that Bash can find the build tools.
+3. Run the commands above with `-o blood_cpp.exe` and `-o llama-blood-server.exe`. Run `./blood_cpp.exe selfcheck` to check the NVIDIA driver and kernels.
+
+Tested on an RTX 4090 with CUDA 13.4. Inkling 2 models do not run on Windows yet. The server can share prompts in memory. It refuses `--kv-cache-dir` on Windows because the current file permission checks cannot confirm that saved prompts are private.
+
+The Windows CLI built with Blood 0.0.25 imports one Winsock function, `closesocket` (`WS2_32.dll` ordinal 3). A minimal Blood program that reads a local file and prints it also imports this function. The CLI has no direct imports for opening sockets, connecting, sending, or receiving.
 
 **1. Chat in the terminal**
 
@@ -67,7 +79,7 @@ blood build llama_blood_server.main --release -o llama-blood-server
 ./llama-blood-server models/l32-3b-q4_0.gguf
 ```
 
-**3. Keep prompts on the SSD, so that a restart does not read them again**
+**3. Keep prompts on the SSD, so that a restart does not read them again** (macOS and Linux)
 
 ```sh
 ./llama-blood-server models/l32-3b-q4_0.gguf --kv-cache-dir ~/.cache/llama-blood-kv
@@ -280,6 +292,80 @@ Each restored run starts a new server process. The files are still in the memory
 
 ---
 
+## Inkling 2 Mini on CUDA
+
+`llama.blood` runs [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (26.4B Looped MoE, 128 experts, 24 physical layers looped into 48 visits, 163,840 context) directly from its original Hugging Face NVFP4/MXFP8 safetensors files on one **NVIDIA RTX PRO 6000 Blackwell** (`sm_120a`) or **NVIDIA H100 80GB** (`sm_90`). The runtime and adaptive `InkPace` controller are written in Blood (`src/ink_*.blood`); the **80 GPU kernel variants** are written from scratch in CUDA C++ and inline PTX (`src/kernels/cuda/inkling/`). It does not run on Metal.
+
+```sh
+BC_INK=1 BC_ARCHS=120a bash tools/build_cuda.sh   # BC_ARCHS=90 for H100
+blood pkg fetch
+blood build bcpp.main --release -o blood_cpp
+blood build llama_blood_server.main --release -o llama-blood-server
+
+# models/Inkling-2-Mini has the model files, and models/Inkling-2-Mini-DFlash2 the 8-bit drafter
+./llama-blood-server models/Inkling-2-Mini --ctx 65536 --agents 64 --spec dflash2 --kv-cache-dir ~/.cache/llama-blood-kv
+```
+
+With `--spec dflash2`, an 8-bit draft model guesses up to 7 tokens per agent and the 26.4B model checks them in one step. `--ze-mode` chooses how guesses are accepted (using [Zero-Entropy speculative decoding](https://arxiv.org/abs/2612.25280)):
+
+| `--ze-mode` | What it keeps | Tokens |
+|---|---|---|
+| `ze` (default) | Guesses that match the model's draw at that position | Token-for-token identical to plain `llama.blood` decoding, at every temperature |
+| `mze` | Also guesses the model likes at least as much as its own draw | May differ when temperature > 0 |
+| `sb` or `sb:NATS` | Soft-Bellman relaxation within `NATS` (0 to 2, default 0.35) | May differ when temperature > 0; CLI reports measured KL drift |
+
+### Coding agents over HTTP (32.7K shared repository, RTX PRO 6000)
+
+All agents share one 32.7K-token repository prompt and generate 512 tokens each (`bench/ink_http.py`). Throughput counts every token from first request to last token with the prompt warm in GPU memory. Median of 3 warm rounds:
+
+| Server | Agents | T=0 | T=1 | First token | Peak memory |
+|---|---:|---:|---:|---:|---:|
+| vLLM, plain (no drafter) | 16 | 670 tok/s (best 687) | — | — | 81–83 GB (reserved pool) |
+| `llama.blood` plain | 16 | **940 tok/s** (1.37× vs vLLM best) | 942 tok/s | 125 ms | 28.5 GiB |
+| `llama.blood --spec dflash2` (`ze`) | 16 | **1,722 tok/s** (2.51× vs vLLM plain) | 1,633 tok/s | 121 ms | 30.5 GiB |
+| `llama.blood` plain | 32 | 1,442 tok/s | 1,432 tok/s | 188 ms | 34.9 GiB |
+| `llama.blood --spec dflash2` (`ze`) | 32 | **2,535 tok/s** | 2,336 tok/s | 211 ms | 37.3 GiB |
+| `llama.blood` plain | 64 | 2,262 tok/s | 2,234 tok/s | 283 ms | 47.3 GiB |
+| `llama.blood --spec dflash2` (`ze`) | 64 | **3,640 tok/s** | 3,341 tok/s | 318 ms | 50.9 GiB |
+
+vLLM ran with `--max-num-seqs 16 --gpu-memory-utilization 0.85` and no drafter (it accepted 0% of DFlash-2's guesses and its own DSpark drafter did not start within 7 minutes). The apples-to-apples plain comparison is **940 vs 687 tok/s (1.37×)**. vLLM's 81–83 GB figure is its pre-allocated KV pool reservation, not minimum required VRAM.
+
+### Engine throughput (RTX PRO 6000 & H100 80GB)
+
+`blood_cpp jobs`, temperature 0, median of 3 runs (total tokens/s across all streams):
+
+| Workload | Agents | RTX PRO 6000 plain | RTX PRO 6000 `ze` | H100 plain | H100 `ze` |
+|---|---:|---:|---:|---:|---:|
+| 4K code | 1 | 189 tok/s | 460 tok/s | 167 tok/s | **584 tok/s** (3.50×) |
+| 4K code | 16 | 1,080 tok/s | 2,940 tok/s | 1,531 tok/s | 3,240 tok/s |
+| 4K code | 32 | 1,693 tok/s | 4,706 tok/s | 2,457 tok/s | 4,054 tok/s |
+| 4K code | 64 | 2,850 tok/s | **6,722 tok/s** (2.36×) | 3,602 tok/s | 5,544 tok/s |
+| 32K repository | 1 | 164 tok/s | 260 tok/s | 155 tok/s | 334 tok/s |
+| 32K repository | 16 | 1,069 tok/s | 1,776 tok/s | 1,460 tok/s | 1,904 tok/s |
+| 32K repository | 32 | 1,669 tok/s | 2,909 tok/s | 2,316 tok/s | 2,696 tok/s |
+| 32K repository | 64 | 2,688 tok/s | **4,247 tok/s** | 3,264 tok/s | 3,528 tok/s |
+| 32K book | 16 | 1,011 tok/s | 1,341 tok/s | 1,434 tok/s | 1,562 tok/s |
+
+- **Prefill (RTX PRO 6000):** Cold 32K prompt takes **1.85 s** (down from 7.8 s in the initial build; vs **2.82 s** on vLLM and **5.4 s** on `llama.cpp` Q4_K_XL). Cold 128K prompt takes **10.3 s**.
+- **Cached first token (32K prompt, 16 agents, RTX PRO 6000):** Cold **2,182 ms** → **62 ms** from GPU memory (**35.2×** faster) and **109 ms** across a new process from `--kv-cache-dir` (**20.0×** faster; measured on an earlier build without the drafter, host OS page cache likely warm; ~240 ms estimated on a cold 7 GB/s SSD). With the drafter in the latest build, a 32K snapshot loads in 112 ms and returns first token in **169 ms**.
+- **Kernel speedups (32.7K context, 16 agents × 8 rows, RTX PRO 6000):** Total round attention cut `11.5 → 5.1 ms` (**2.3×**), MoE router `ik_router` cut `1.44 → 0.18 ms` (**8×**), single-agent draft step cut `1.47 → 0.91 ms` (**1.6×**).
+- `--ctx` defaults to 65,536 (up to 163,840 supported) and `--tail` to 8,192. All agents on one server share one prompt at a time.
+
+### Inkling 2 Mini Verification & Quality
+
+| Check | Result | Hardware |
+|---|---|---|
+| Exact speculation token parity (`ze` vs plain `llama.blood`) | **60 / 60 pairs** exact token-for-token match (1 to 64 agents) | RTX PRO 6000 & H100 |
+| Logit parity vs vLLM | Mean KL **0.902×** vLLM's own prefill-vs-decode self-KL | RTX PRO 6000 & H100 |
+| Long-context retrieval (`inkling-verify`, 4K / 32K / 64K / 128K) | **60 / 60 (100%)** — 15/15 at every length, 12/12 at every depth | RTX PRO 6000 |
+| GSM8K (first 100, T=0, 16 concurrent) | **96 / 100** vs vLLM **96 / 100** (same 4 misses) | RTX PRO 6000 |
+| HumanEval (all 164, T=0, 3,072-token cap) | **142 / 164 (86.6%)** vs vLLM **146 / 164 (89.0%)** (`p = 0.45`; 142/142 and 146/146 finished answers pass; every miss hit the 3,072-token limit) | RTX PRO 6000 |
+| Official 20 long-text loop check | **19 / 20** vs vLLM **19 / 20** | RTX PRO 6000 |
+| `compute-sanitizer` (`memcheck`, `synccheck`, `initcheck`, `racecheck`) | **0 errors, 0 hazards** across all 77/80 reachable kernels (`sm_120` unsupported by `compute-sanitizer`) | H100 80GB HBM3 |
+| Zero-network CLI seal (`tests/check_seal.sh`) | **0** network symbols in `blood_cpp`, **6** in `llama-blood-server` | macOS & Linux |
+
+---
+
 ## Verification
 
 | Check | Metal (M4) | CUDA |
@@ -298,9 +384,17 @@ Greedy tokens on CUDA are compared with `llama-server` on the same weights store
 
 ---
 
+## WSL2 with an NVIDIA GPU
+
+Run the [quick start](#quick-start) inside WSL2 with Linux builds of Blood, Clang, LLD and the CUDA Toolkit. You also need Git, a host C++ compiler and `xxd`. Check that `nvidia-smi -L` lists your GPU and `nvcc --version` reports the Linux toolkit. If the driver utility is outside your path, try `/usr/lib/wsl/lib/nvidia-smi -L`.
+
+If you cloned with Windows Git before the LF rules were added, pulling may leave CRLF in existing files. Run `git ls-files --eol tools/build_cuda.sh src/package.blood tests/expected/info_1b.txt`. If you see `w/crlf`, make a fresh clone in a separate directory and keep your original checkout until you have transferred any local work.
+
+For an RTX 4090 alone, you can use `BC_ARCHS=89 bash tools/build_cuda.sh` in place of the default kernel build. After building both binaries, run `./blood_cpp selfcheck` and `bash tests/check_seal.sh`. Use Linux paths for models, such as `/mnt/c/models/model.gguf` for a file on the Windows C drive.
+
 ## Build, test, and more commands
 
-On a Mac, add Blood to your path with `export PATH="$HOME/.blood/bin:$PATH"`. On Linux, run `bash tools/build_cuda.sh` before each build that follows a kernel change. `bench/modal_cuda.py` has the full list of Linux packages.
+On a Mac, add Blood to your path with `export PATH="$HOME/.blood/bin:$PATH"`. On Linux and Windows, run `bash tools/build_cuda.sh` before each build that follows a kernel change. `bench/modal_cuda.py` has the full list of Linux packages.
 
 ```sh
 # More models. `blood test` needs this 1B file and the 3B file from the quick start.
@@ -340,7 +434,7 @@ bash tests/check_cli.sh
 #   --temp 0.8 --top-k 40 --top-p 0.95 --min-p 0.05 --repeat-penalty 1.0 --repeat-last-n 64 --seed 42
 # --temp 0 is greedy. Without --seed the seed comes from the clock and is printed to stderr.
 # --top-k 0 keeps the whole vocabulary and costs about 13 ms per token.
-# --chat-template llama3|chatml|gemma overrides the template detected from the GGUF file.
+# --chat-template llama3|chatml|gemma|mistral overrides the template detected from the GGUF file.
 ./blood_cpp generate models/l32-3b-q4_0.gguf --prompt "Once upon a time" -n 100 --temp 0.9 --seed 42
 
 # 8 (or up to 16) concurrent agents sharing one prompt (live ANSI terminal demo)
@@ -358,6 +452,8 @@ bash tests/verify_v2.sh pr1
 # Weight formats (pr2), then Qwen3 and Llama 3.1 8B (pr3a, downloads about 8.5 GB on the first run)
 bash tests/verify_v2.sh pr2
 bash tests/verify_v2.sh pr3a
+# Mistral Nemo 12B (downloads 7.5 GB on the first run)
+bash tests/verify_v2.sh mistral
 # The HTTP server (pr4a)
 bash tests/verify_v2.sh pr4a
 
@@ -369,6 +465,17 @@ bash tests/py.sh bench/http_bench.py --out results.json models/l32-3b-q4_k_m.ggu
 modal run bench/modal_cuda.py::gpu
 modal run bench/modal_bench.py::h100
 ```
+
+### Mistral
+
+```sh
+bash tests/fetch_models_v2.sh mistral   # Mistral Nemo Instruct 2407, 12B, Q4_K_M, Apache 2.0, 7.5 GB
+./blood_cpp generate models/nemo-12b-q4_k_m.gguf --chat --prompt "Name three rivers." -n 200
+```
+
+The loader goes by the file's metadata, not its name. A Mistral file runs when its architecture is `llama`, its tokenizer is Tekken (`tokenizer.ggml.pre` is `tekken`), and its weights are in a supported format. `--chat` and the server also need a template that writes `[INST]` with no space after it and has no `[SYSTEM_PROMPT]` (or pass `--chat-template mistral`). We checked only Mistral Nemo, on Metal (20/20 greedy parity on M1 Max) and CUDA (RTX 4090, 16/20 greedy parity against `llama-server` on the same quantized file because `llama.cpp`'s CUDA kernels round quantized products; 1,279/1,280 tokens match an exact float32 reference).
+
+These stop with an error: files with a SentencePiece tokenizer (such as Mistral 7B), sliding-window attention, mixtures of experts (Mixtral), the `mistral3` architecture, and requests with tools.
 
 ### HTTP server
 
@@ -388,12 +495,18 @@ Any API key works. [Use it from your tools](#use-it-from-your-tools) has the set
 | `POST /v1/messages/count_tokens` | Prompt size in tokens |
 | `GET /v1/models`, `GET /health` | The loaded model, and the number of running and waiting requests |
 
-Flags: `--ctx 8192` (longest prompt), `--tail 1024` (private tokens per request), `--agents 16` (requests that run at once), `--chat-template`, `--no-think`, `--allow-origin URL`, and `--kv-cache-dir DIR` with `--kv-cache-size GB` (below).
+Flags: `--ctx 8192` (longest prompt), `--tail 1024` (private tokens per request), `--agents 16` (requests that run at once, up to 64 for Inkling 2), `--prefix-slots 1` (shared prompts kept in GPU memory, below), `--chat-template`, `--no-think`, `--allow-origin URL`, and `--kv-cache-dir DIR` with `--kv-cache-size GB` (below).
 
 **How requests share the GPU.** Requests that arrive within 5 ms of each other and start with the same tokens run together, and read the shared part together, up to 8 requests per read. A later request joins them when it starts with the same shared part and has at most 256 tokens after it. Every other request waits for the running group to end. Two cases to know:
 
 - A request that starts alone shares nearly its whole prompt with nobody, so a request with a different question waits for it, even when both have the same system prompt.
 - Agents with long private histories take turns.
+
+**Switching between prompts.** By default the GPU keeps one shared prompt, so requests that alternate between two prompts read each one again every time. `--prefix-slots N` keeps up to `N`. A new group reuses the slot with the longest match, or else replaces the least recently used one. When a match would drop more than 256 tokens of its slot, the group takes an empty slot instead, if there is one. Groups still run one at a time.
+
+- Each slot after the first takes memory for `--ctx` tokens, however short its prompt is: `ctx × layers × KV heads × head size × 4` bytes, which is 448 MiB for Llama 3.2 3B at `--ctx 4096`. The server does not start when the slots do not fit. A smaller `--ctx` makes room for more.
+- More prompts in turn than slots gain nothing, because each one is replaced before it comes back.
+- It works with `--kv-cache-dir`, and for GGUF models only. A prompt that lost its slot may be read again on the GPU even with `--kv-cache-dir`, because blocks load from disk only when the part still in GPU memory ends at a multiple of 256 tokens.
 
 **Limits**
 
@@ -405,7 +518,7 @@ Flags: `--ctx 8192` (longest prompt), `--tail 1024` (private tokens per request)
 
 **Safety.** The server listens on `127.0.0.1` only and has no option to change that. It refuses a foreign `Host` header, any browser `Origin` that `--allow-origin` does not name, a POST that is not `application/json`, and bodies over 16 MiB. It never logs prompts.
 
-**Prompt cache on the SSD.** With `--kv-cache-dir DIR`, the server writes the K and V of each full 256-token block of a prompt to `DIR`, and reads them back when a later prompt, also after a restart, starts with the same tokens. See [the measurements](#prompt-cache-on-the-ssd). `--kv-cache-size 20` caps `DIR` at 20 GB, and the least recently used files go first. A save never leaves less than 10 GB of disk free.
+**Prompt cache on the SSD (macOS and Linux).** With `--kv-cache-dir DIR`, the server writes the K and V of each full 256-token block of a prompt to `DIR`, and reads them back when a later prompt, also after a restart, starts with the same tokens. See [the measurements](#prompt-cache-on-the-ssd). `--kv-cache-size 20` caps `DIR` at 20 GB, and the least recently used files go first. A save never leaves less than 10 GB of disk free.
 
 - Each file is tied to the exact bytes of the model file (a BLAKE3 hash of the whole file, made at startup) and to every token before it. A file that is cut short, changed, renamed, or made by another model or version is deleted and its tokens are read again.
 - Cached values can reveal the prompts. The server makes `DIR` and its subdirectories with mode `0700` and each file with mode `0600`, and warns when an existing `DIR` is open to other users. Delete `DIR` to forget every cached prompt.
@@ -414,12 +527,12 @@ Flags: `--ctx 8192` (longest prompt), `--tail 1024` (private tokens per request)
 
 ## v1 scope and contributing
 
-v1 runs on **Apple Silicon (Metal)** and **x86-64 Linux with an NVIDIA GPU (CUDA)**. The CUDA build targets the A100, L4, and H100 generations, and we tested it on the L4 and H100. Checked models are Llama 3.2 (`1B`, `3B`), Llama 3.1 (`8B`), and Qwen3 (`0.6B` and `4B`, and `32B` on CUDA). It has an FP16 KV cache, greedy or sampled decoding, Llama 3 and Qwen3 chat templates, and up to 16 agents on one prefix.
+v1 runs on **Apple Silicon (Metal)** and **x86-64 Linux or Windows with an NVIDIA GPU (CUDA)**. Windows support is experimental. The CUDA build targets the A100, L4, and H100 generations, and we tested it on the L4, H100, and RTX 4090. Checked models are Llama 3.2 (`1B`, `3B`), Llama 3.1 (`8B`), Qwen3 (`0.6B` and `4B`, and `32B` on CUDA), and Mistral Nemo (`12B`). It has an FP16 KV cache, greedy or sampled decoding, Llama 3, Qwen3, and Mistral Nemo chat templates, and up to 16 agents on one prefix.
 
 The code base is small, so it is easy to fork and extend. We welcome PRs for:
 
-- More models, such as Gemma and Mistral.
-- Windows, Vulkan, and CPU backends.
+- More models, such as Gemma, and Mistral files with a SentencePiece tokenizer.
+- Vulkan and CPU backends.
 - Faster prompt reading, and an 8-bit KV cache.
 - Benchmark reports from bigger Macs (`bench/run_bench.py`).
 

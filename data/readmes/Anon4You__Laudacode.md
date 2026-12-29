@@ -4,14 +4,13 @@
 
 **A tiny, fast AI coding agent for Termux on Android.**
 
-Built Android-first in Rust. One ~7 MB binary, no Node.js runtime, no OpenSSL —
-and it runs on Linux and macOS too.
+Built Android-first in Rust. One small, fast binary, no Node.js runtime, no
+OpenSSL — and it runs on Linux and macOS too.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Anon4You/Laudacode/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Anon4You/Laudacode/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Anon4You/Laudacode?style=flat-square&label=release)](https://github.com/Anon4You/Laudacode/releases)
 [![License](https://img.shields.io/github/license/Anon4You/Laudacode?style=flat-square&label=license)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.75%2B-dea584?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Size](https://img.shields.io/badge/binary-~7%20MB-8b5cf6?style=flat-square)](docs/installation.md)
 [![Platforms](https://img.shields.io/badge/platform-Android%2FTermux%20%7C%20Linux%20%7C%20macOS-3ddc84?style=flat-square&logo=android&logoColor=white)](docs/installation.md)
 
 <details>
@@ -34,8 +33,8 @@ It plans multi-step work, reads and edits files, runs commands, searches code,
 queries language servers, and shows every change as a reviewable diff — all from
 a phone-sized TUI.
 
-It is one ~7 MB Rust binary: no Node.js runtime, no Electron, no OpenSSL, no
-bundled toolchain. It starts fast, stays lightweight, and runs the same on
+It is one small, fast Rust binary: no Node.js runtime, no Electron, no OpenSSL,
+no bundled toolchain. It starts fast, stays lightweight, and runs the same on
 Linux, macOS, and other Unix-like systems.
 
 ## Highlights
@@ -44,28 +43,32 @@ Linux, macOS, and other Unix-like systems.
 
 - Android-first: designed and tested for Termux, with touch scrolling, adaptive
   layouts, and no desktop-only dependencies.
-- A single ~7 MB Rust binary — no Node.js runtime, no bundled toolchain, no
-  OpenSSL.
+- A single small, fast Rust binary — no Node.js runtime, no bundled toolchain,
+  no OpenSSL.
 - Fast native startup and low overhead, even on a phone.
 - Also builds and runs on Linux, macOS, and other Unix-like systems.
 
 **Agent**
 
 - Multi-step tool loop with parallel read-only calls and streamed reasoning.
-- File edits, `grep`/`glob` search, shell commands, managed processes, web
-  fetch/search, and local Git.
-- Specialist sub-agents: `planner`, `researcher`, `coder`, `reviewer`, `tester`.
-- Reusable skills, npm plugins, custom slash commands, `AGENTS.md`, and image
-  input.
+- File edits, `grep`/`glob` search, tree-sitter AST outlines and symbol queries,
+  semantic code search, shell commands, managed processes, web fetch/search,
+  browser DOM inspection/actions, and Git including remote fetch/pull/push and
+  `gh_pr` pull-request workflows.
+- Specialist sub-agents: `planner`, `researcher`, `coder`, `reviewer`, `tester`,
+  plus background `async_delegate` jobs with polling and cancellation.
+- Reusable skills, npm plugins, custom slash commands, `AGENTS.md`, persistent
+  project memory, and image input.
 
 **Safety**
 
 - Three approval modes: PLAN, BUILD, and FULL AUTO.
 - Per-tool `allow` / `ask` / `deny` glob rules; unmatched calls fall back to
   danger classification.
-- One-time folder trust, symlink-aware workspace containment, and secret-file
-  blocking.
-- Transactional multi-file patches, multi-turn `/undo`, and token/cost budgets.
+- One-time folder trust, symlink-aware workspace containment, secret-file
+  blocking, and opt-in bubblewrap sandboxing for shell tools on Linux.
+- Transactional multi-file patches, multi-turn `/undo`, and token/cost budgets
+  with 75% context auto-compaction.
 
 **Terminal**
 

@@ -118,7 +118,7 @@ Anthropic and Gemini API keys, your own gateway — and treats them as one conti
 | 🔑 | **OS-native credential storage** — Keychain / Secret Service / DPAPI. Never plaintext on disk. |
 | 📦 | **Encrypted export/import** — move your whole setup to another machine safely. |
 | 🌍 | **4 languages** — English, Spanish, Romanian, German. |
-| 🪶 | **Almost no dependencies** — Python standard library, one library for export encryption, zero frontend build. |
+| 🪶 | **Almost no dependencies** — Python standard library, one library for encryption, zero frontend build. |
 
 ---
 
@@ -173,7 +173,8 @@ This is the part worth being explicit about:
 - **Your credentials never move.** They live in your OS keystore (macOS Keychain, Linux
   Secret Service, Windows DPAPI), never in plaintext on disk, and are attached to a
   request only at the moment it goes to **the provider you configured** — Anthropic,
-  OpenAI, xAI, Google, or your own gateway.
+  OpenAI, xAI, Google, or your own gateway. A Linux server with no keyring can keep them in
+  [an encrypted file](#linux-server) instead, if you choose that.
 - **`claude` never sees your real credentials either.** It authenticates to the daemon
   with a local placeholder token. The real credential is substituted server-side and never
   returned to the client.
@@ -451,6 +452,36 @@ endpoint refuses the forced one. A refusal is remembered for that profile, so la
 go straight to the model that works. A "prompt is too long" error is never mistaken for a
 refused model.
 
+For a model server you run yourself, four more optional fields in the profile's edit dialog
+describe its limits:
+
+- **Context window** — the server's window in tokens. Every turn is then sized before it is
+  sent, the same way a ChatGPT account is (see [The 1M context window](#the-1m-context-window)):
+  a conversation the server cannot hold goes to another account, or, when no account can
+  take it at that moment (one cooling down after an error counts as unable), Claude Code gets
+  Anthropic's own "prompt is too long" and compacts, instead of whatever error the server
+  would have answered with. The estimate is deliberately high (about 3 bytes per token), so
+  the hand-over comes a little before the server's real limit. A window that leaves less
+  than 10,000 tokens for the prompt is refused: Claude Code's own instructions and tool
+  definitions usually take more than that.
+- **Max output tokens** — a request asking for a longer reply is sent with this instead (a
+  thinking budget is kept to half of it, so there is room for the answer). Servers that
+  reserve the whole reply up front refuse a prompt that would leave no room for it. With a
+  context window set, this is also what is kept free for the reply; without it, 32,000
+  tokens are.
+- **Requests at once** — at most this many requests go to the profile at the same time. One
+  more waits up to two minutes for a slot to free, then gets an error saying all slots are
+  busy. It is not moved to another account while the server is only busy; if the profile is
+  cooled down or disabled while it waits, it goes wherever a new request would.
+- **Of which subagents** — how many of those slots subagent requests may hold at once.
+  Subagents alone can then never fill every slot, so a burst of them cannot leave your main
+  session queued behind them. It has to be lower than **Requests at once**.
+
+A Codex profile's edit dialog has the last two as well. Requests that the `codex` CLI sends
+through the pool are not counted.
+
+All four are empty by default, and an empty field changes nothing.
+
 ---
 
 ## Add a Gemini API key
@@ -465,8 +496,9 @@ streaming and tool calls included.
 - **It costs money per token.** On a paid-tier key, Google bills every request. It joins rotation like any other account,
   so if you want it only as a last resort, give it the highest priority number.
 - **Set a limit.** A **token threshold** takes the profile out of rotation once it has used
-  that many tokens in total. The cost shown in the dashboard is an estimate from Google's
-  published paid-tier prices.
+  that many tokens in total. A **monthly budget cap** does the same once the month's estimated
+  cost reaches it, and lets the profile back in when the next month starts. The cost shown in
+  the dashboard is an estimate from Google's published paid-tier prices.
 - **Which model answers** is up to [the model table](#grok-and-gemini-have-their-own-columns),
   or the profile's own override.
 - **No usage bar.** A key has no 5-hour or weekly window to show. If Google rate-limits it, the
@@ -640,7 +672,8 @@ session whatever the route — a ChatGPT-only pool, a pinned ChatGPT account, an
 pointing elsewhere, even an unverified Claude Code version. The capacity guard stays on under
 it, it cannot enlarge a model that is not natively 1M (Sonnet 4.6 and Haiku 4.5 stay at 200K),
 and a backend you pointed it at may reject what the client now sends — a local model server
-with a small window, for instance, answers "prompt too long" once a conversation outgrows it.
+with a small window, for instance, answers "prompt too long" once a conversation outgrows it,
+unless its profile declares that window (see [Add an API key](#add-an-api-key)).
 Pick **Auto** if your pool routes a lot of traffic to backends smaller than 1M. Your own
 `CLAUDE_CODE_DISABLE_1M_CONTEXT` always wins over all four.
 
@@ -660,7 +693,9 @@ to its unused weekly quota per hour left before its week resets (capped at three
 pool's median, so one account never takes everything), scaled down as its 5-hour window
 fills. API keys and accounts without a weekly window take only a small share. Two accounts at 50% weekly: the one resetting tomorrow takes about three new
 agents for every one the account resetting in three days takes, and an account nearly out
-for the week takes few. A percentage is the same on a small plan and a big one, so each
+for the week takes few. A Claude account whose week is at 100% takes no new agents until the
+week resets, unless no other account can take them; agents already on it stay. A percentage
+is the same on a small plan and a big one, so each
 share is also scaled by plan size relative to the other accounts in the pool: a Max at 50%
 takes several new agents for every one a Claude Pro at 50% takes, and a pool of one plan
 size is unaffected. The plan sizes are rough approximations (`claude_unlimited/plan_capacity.py`),
@@ -866,9 +901,10 @@ it deliberately stays true for 15 minutes after the last request so the dashboar
 - **Statistics** — cost and tokens over time, by model, project and account, over ranges
   from today to all time. Also shows which model each request asked for against the one
   that actually served it, an activity grid of calls per day, and what ECO has saved.
+  A model without a published price shows a dash, not $0.00, and its requests are counted.
 - **Activity** — every rotation, session, and config change, filterable and exportable.
 - **Settings** — updates, [models parity](#which-gpt-model-runs-your-claude-model),
-  auto-start, process controls, notifications, export/import, language.
+  auto-start, process controls, [who can connect](#only-my-user-account), notifications, export/import, language.
 - **Help** — every CLI command, explained.
 
 Numbers update live, without refreshing. Usage bars shift amber then red as an account
@@ -904,7 +940,7 @@ Turn it on in **Settings → ECO**.
 
 | Mode | What it does |
 |---|---|
-| **Off** | Nothing is rewritten. The default. |
+| **Off** | New output is sent as printed. The default. |
 | **Light** | Collapses repetition and groups long lists. Every error is kept and every cut leaves a count behind. |
 | **Aggressive** | Everything in Light, plus it discards detail the model cannot reconstruct. |
 
@@ -913,7 +949,7 @@ Every rewrite, by mode:
 | Output | Mode | What ECO does |
 |---|---|---|
 | Repeated lines | Light | 40 identical lines become one line plus `… (39 duplicate lines, ECO)`. Logs over 2,000 lines are capped and the rest counted. JSON and source code are skipped — there, repeated lines are values. |
-| Build and test logs | Light | Every error line kept in place; the first 5 warnings and 3 deprecation notices kept; `Compiling …` lines become `Compiled 84 packages`. |
+| Build and test logs | Light | Every error line kept in place; the first 5 warnings and 3 deprecation notices kept; `Compiling …` lines left out, with the number of each kind in the last line. |
 | `git status` | Light | A count per group (staged, modified, untracked) with the first 10 paths of each. |
 | Search results | Light | `path:line` matches grouped by file, first 10 per file, then `… +27 more`. |
 | Very long output | Aggressive | 250+ lines: the first 120 and last 60 kept, `… +N lines truncated (ECO)` in between. |
@@ -933,12 +969,21 @@ What it guarantees:
 - **Never worse** — a rewrite that does not make the output shorter is discarded and the
   original is sent. Never empty.
 - **Counted** — every cut says how much went (`… +27 more`, `(39 duplicate lines, ECO)`), and
-  running ECO again over text it already shortened changes nothing.
+  running ECO again over text it already shortened changes nothing. A list ends with the sum:
+  `… 90 lines in, 50 shown, 40 left out: 40 matches past the first 10 of a file (ECO)`.
+- **Only what it knows** — a filter for a list (search results, `git status`, `ls` and so on) is
+  used when every line has that list's shape. With any other line in it, that filter leaves the
+  output alone. Repeated lines and, in Aggressive, very long output are still shortened, and say
+  so where the lines were.
+- **What was sent stays** — each result keeps the form it was first sent in, so the prompt cache
+  survives. A change of mode, to Off as well, counts for results that are new. For this,
+  `~/.claude-unlimited/eco_forms.txt` holds a hash and a form per shortened result, no text.
 - **Fails open** — if anything inside ECO fails, the original request is sent.
 
 How savings are counted: the **bytes** removed are exact, recorded per request. **Tokens** are
-estimated from what that same request was actually billed, and **cost** from that model's
-input price, so Statistics marks both as approximate. Settings → ECO shows this same list.
+estimated from what that same request was actually billed, and **cost** from the mix of input
+and cache prices that request paid, so Statistics marks both as approximate. Settings → ECO shows
+this same list.
 
 ### Primitive speech
 
@@ -1072,7 +1117,8 @@ Desktop notifications tell you what's happening without watching the dashboard:
 | **Update available** | A new version has been released, downloaded, or installed |
 
 Turn them on per category in **Settings → Notifications**, and use **Send test
-notification** there to confirm they reach you.
+notification** there to confirm they reach you. If the system's notification
+command is missing or fails, the dashboard says so.
 
 > **Not seeing any?** Check two things. First, **Settings → Notifications** — each
 > category has its own switch, and *Rotated* and *Quota reset* are **off by default**, so
@@ -1127,11 +1173,12 @@ Every command below also works under the short alias **`cu`** — e.g. `cu code`
 
 | Command | What it's for |
 |---|---|
-| `claude-unlimited doctor` | Checks your install, credential storage, and config. Run it first, and whenever something seems off. |
+| `claude-unlimited doctor` | Checks your install, credential storage, config, and what answers on the port (`--port` for another one). Run it first, and whenever something seems off. |
 | `claude-unlimited add-account` | Adds a Claude subscription via browser login. Isolated — never disturbs your existing `claude` login. |
 | `claude-unlimited add-codex-account` | Same, for a ChatGPT/Codex subscription. |
 | `claude-unlimited add-grok-account` | Same, for a Grok subscription. Needs the `grok` CLI; `--device-auth` signs in with a code. Read [the risk](#what-xai-sees-and-the-risk-you-are-taking) first. |
 | `claude-unlimited reauth` | Re-authenticates an account that needs it. Logs back into the *same* account, never a new one. |
+| `claude-unlimited secret-store file` | Linux only, for a machine with no desktop keyring: keeps its credentials in an encrypted file. Read [what that protects against](#linux-server) first. Without `file` it shows the store in use. |
 
 </details>
 
@@ -1168,6 +1215,11 @@ Auto-start on login — the same thing **Settings → Daemon** controls.
 | `claude-unlimited service-stop` | Stop it. |
 | `claude-unlimited hud install` / `status` / `remove` | macOS only. The HUD installs and updates itself, so this is rarely needed: `install` brings it back (or re-downloads it), `status` shows whether it is installed and starts at login, `remove` takes it away **and keeps it away** until you run `install`. |
 | `claude-unlimited restart` | Stop and start the daemon, service-managed or not. Needed after an update replaces the code, since a running process keeps serving the version it started with. |
+
+A stop or restart on macOS and Linux gives the answers that are still being sent up to
+30 seconds to finish. The daemon accepts no new requests in that time. Press Ctrl-C twice
+to end a daemon in a terminal at once. On Windows, stopping or restarting the background
+service still ends it immediately.
 
 </details>
 
@@ -1224,6 +1276,21 @@ show real numbers for it within seconds instead of at the next scheduled read.
 </details>
 
 <details>
+<summary><b>Activity says "could not save refreshed credential"</b></summary>
+<br>
+
+The provider has renewed that account's login, but your keystore would not take the new
+one (it is locked, or the disk is full). The account keeps working from memory and the save
+is tried again. Unlock the keystore **before you restart the daemon**: the login still in
+the keystore no longer works, so a restart would mean logging in again.
+
+Until it is saved, automatic updates wait, and the dashboard's **Restart** and
+**Download & install now** refuse and name the account. Any other stop tries the save once
+more, and waits up to 10 seconds for a login that is being renewed at that moment. On
+Windows only a stop from the dashboard or with Ctrl-C does that.
+</details>
+
+<details>
 <summary><b>"Waiting for API response · will retry … check your network"</b></summary>
 <br>
 
@@ -1236,6 +1303,30 @@ own error event, handled as it would be on a direct connection.
 
 Still seeing it? The upstream itself is unreachable — check Activity for *could not reach
 upstream*.
+</details>
+
+<a id="linux-server"></a>
+<details>
+<summary><b>An account can't be saved on a Linux server</b></summary>
+<br>
+
+Credentials go to the Secret Service (GNOME Keyring, KWallet), and a server or an SSH session
+usually has none that can take one. You can choose to keep them in an encrypted file on that
+machine instead:
+
+```bash
+claude-unlimited secret-store file
+```
+
+Then add the account again. The daemon doesn't need a restart.
+
+The file and its key are both in `~/.claude-unlimited/secrets/`, readable by your user only.
+**That protects your credentials from other users reading your files and from casual reading. It
+does not protect them from a process running as you**, which can read the key too. On a desktop,
+unlock the keyring instead.
+
+It is never turned on for you, and `claude-unlimited doctor` names the store in use. To go back,
+delete that directory, then log in to each account and enter each API key again.
 </details>
 
 <details>
@@ -1263,6 +1354,17 @@ If it's installed but stopped: `claude-unlimited service-start`. Logs are in
 </details>
 
 <details>
+<summary><b>Activity says <code>config.json cannot be read</code></b></summary>
+<br>
+
+A hand edit left `~/.claude-unlimited/config.json` with a mistake in it. The line in the
+Activity log names the place. The running daemon stays on the last version that worked, so
+nothing stops, but a daemon that starts on the broken file has none: correct it before the
+next restart. If the daemon had to save in the meantime, your edit is beside it as
+`config.json.unreadable-<time>`.
+</details>
+
+<details>
 <summary><b>Rotation isn't happening</b></summary>
 <br>
 
@@ -1284,10 +1386,11 @@ was skipped.
 
 | What | Where |
 |---|---|
-| Credentials | macOS Keychain / Linux Secret Service / Windows DPAPI — never plaintext on disk |
+| Credentials | macOS Keychain / Linux Secret Service / Windows DPAPI — never plaintext on disk. On a Linux machine where you chose [the file store](#linux-server): `~/.claude-unlimited/secrets/`, encrypted, with the key beside them |
 | Account configuration | `~/.claude-unlimited/config.json` |
-| Usage history, activity log, project attribution | `~/.claude-unlimited/claude_unlimited.db` — one local SQLite file, kept in full (older `*.jsonl` logs are imported once on first start and renamed `*.imported`). Each usage row also says why its account was chosen, whether a subagent sent the request, and the Claude Code session id |
+| Usage history, activity log, project attribution | `~/.claude-unlimited/claude_unlimited.db` — one local SQLite file, kept in full (older `*.jsonl` logs are imported once on first start and renamed `*.imported`). Each usage row also says why its account was chosen, whether a subagent sent the request, and the Claude Code session id. When the file cannot be written (a full disk, for example), up to 20,000 usage rows wait in memory and are written once it can be; **Statistics** says how many wait and how many were dropped |
 | Logs | `~/.claude-unlimited/logs/` |
+| Which form ECO sent a tool output in | `~/.claude-unlimited/eco_forms.txt` — a hash and a form per line, no text |
 | Isolated login directories | `~/.claude-unlimited/claude-accounts/<id>/` and `~/.claude-unlimited/codex-accounts/<id>/` — one per subscription account, where its browser login runs. A Grok login uses a throwaway directory under `grok-accounts/` that is deleted afterwards. The plaintext token file a login writes there is deleted once it is imported; the credentials live in the OS keystore |
 | Your Claude Code setup | `~/.claude` — untouched |
 
@@ -1297,6 +1400,30 @@ was skipped.
 - `claude` authenticates with a local placeholder token, never your real credentials.
 - The dashboard API is CSRF-protected with a strict Content-Security-Policy.
 - Nothing local is ever transmitted anywhere except the provider you configured.
+- Other user accounts on the same computer can reach the daemon, unless you turn on
+  **Only my user account**.
+
+### Only my user account
+
+A switch in **Settings → Daemon → Access**, off by default.
+
+- **Off:** any user account on this computer can open the dashboard and use the pool.
+- **On:** only programs running under the user account the daemon runs as can connect.
+  Everyone else on the computer gets a refusal (HTTP 403) for the dashboard, the API and
+  model requests, and Activity notes it at most once every 10 minutes. On Linux root can
+  connect too; on macOS root is refused, because it cannot be told apart from other users.
+- **May stop working while on:** a Windows browser when the daemon runs in WSL; containers;
+  a reverse proxy, service or script running as another user; other people who share the
+  pool from their own user accounts.
+- **Stays the same:** your own Claude Code, Codex and Grok sessions, your accounts, routing
+  and stored logins. It takes effect right away, without a restart; an answer already being
+  sent is finished.
+- **Turning it off:** use the switch. If you locked yourself out, set `"only_my_user"` to
+  `false` under `"settings"` in `~/.claude-unlimited/config.json`. That needs no restart
+  either.
+
+It is not turned on if your own connection would be shut out by it. It works on macOS and
+Linux; on Windows the switch is disabled. Importing a bundle never changes it.
 
 Full threat model and vulnerability reporting: [`SECURITY.md`](SECURITY.md).
 

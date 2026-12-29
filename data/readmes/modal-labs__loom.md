@@ -72,9 +72,7 @@ LOOM_GPU=B300:2 uv run modal run -m modal_train::main \
     --model qwen3.5-4b --lora-rank 0 --cp 2 --fsdp 2
 ```
 
-BF16 is the default. On Blackwell, add `--training-precision mxfp8` or set
-`TrainingConfig(training_precision=DType.MXFP8)` to run the wide decoder
-projections and routed experts in MXFP8.
+BF16 is the default. On Blackwell, use `--training-precision mxfp8` or `TrainingConfig(training_precision=DType.MXFP8)` for wide decoder projections and routed experts. Loom packs weights directly from the FP32 masters and reuses them for forward and backward. FSDP and ZeRO-1 must preserve complete 32×32 tiles. If no axis splits evenly, Loom reports the weight shape and sharding degrees at startup.
 
 We trained Qwen3.6-35B-A3B for 100 RL steps on MiMo coding tasks with [Spindle](https://github.com/modal-labs/spindle). Across the last three checkpoints (steps 90, 95, and 100), pass@1 on SWE-Bench Pro V2 Hard51 averaged **38.9% with full fine-tuning** and **33.0% with LoRA**. The base model scored 33.3%.
 
@@ -243,7 +241,9 @@ Loom only implements three kinds of parallelism: `cp`, `ep`, and `fsdp`. This fo
 
 EP requires mutual GPU peer access within each group. On two separate eight-GPU hosts, use `--ep 8 --fsdp 16` to keep routing within each host and shard expert weights across hosts. EP also uses a [MoonEP-style planner](loom/kernels/moe/peer/placement.py) to balance expert assignments across ranks without requiring a capacity factor.
 
-For full fine-tuning, Loom automatically shards optimizer state across FSDP replicas (ZeRO-1). On two eight-GPU hosts, `--ep 8 --fsdp 8` shards FP32 master weights and AdamW moments across both hosts while keeping compute weights local to each host.
+For full fine-tuning, Loom automatically shards optimizer state across FSDP replicas (ZeRO-1). On two eight-GPU hosts, `--ep 8 --fsdp 8` shards FP32 master weights and optimizer state across both hosts while keeping compute weights local to each host.
+
+FSDP and ZeRO-1 reduce gradients in FP32 by default. With `--fsdp-reduce-scatter bf16_a2a`, Loom stochastically rounds matrix gradients to BF16 for all-to-all exchange and sums them in FP32.
 
 ### Activation checkpointing
 
@@ -264,30 +264,19 @@ MXFP8 compression can change SwiGLU gradients. On Blackwell, MXFP8 and FP4 peer 
 
 ### Optimizer state
 
-Full fine-tuning accumulates BF16 gradients with stochastic rounding. LoRA gradients stay in FP32.
+Full fine-tuning and LoRA both accumulate parameter gradients in FP32, including when using compressed gradient communication.
 
-`--offload-optimizer-state 0.5` keeps about half the FP32 masters and AdamW
-moments in pinned host memory between steps. LoRA offloads only moments.
-The default is `0`. The bare flag means `1`.
+Import `AdamWConfig` and `MuonAdamWConfig` from `loom.optimizer`.
+
+`AdamWConfig()` uses FP32 moments by default. For full fine-tuning, set `TrainingConfig(optimizer=AdamWConfig(moment_dtype=DType.BF16))` or `--optimizer-moment-dtype bf16` to stochastically round both moments after each FP32 update.
+
+For full fine-tuning, `TrainingConfig(optimizer=MuonAdamWConfig())` or `--optimizer muon` applies Muon to hidden linear and expert projections and AdamW to the remaining weights, including embeddings and the output head. Both share one learning rate. Muon uses five [Polar Express](https://arxiv.org/abs/2505.16932) iterations per matrix, scales the update to match AdamW's RMS and keeps one FP32 momentum buffer.
+
+`--offload-optimizer-state [amount]` keeps a fraction of master weights and optimizer state on pinned host memory between steps. This works with LoRA as well, which only offloads optimizer state.
 
 ### Mixture of experts
 
-There is a shared MoE runner: [`build_moe_plan`](loom/layers/moe.py) selects [kernels](loom/kernels/moe/) and sets up reusable communication buffers. Pass weights to `run_moe` each time so FSDP can release them after forward.
-
-```python
-from loom.layers import build_moe_plan, run_moe
-
-plan = build_moe_plan(device, activation="swiglu")
-try:
-    output = run_moe(plan, states, expert_ids, scores, gate_up, down)
-    loss_fn(output).backward()
-finally:
-    plan.close()
-```
-
-Pass states `[T, H]`, expert IDs and scores `[T, K]`, interleaved gate/up weights `[E, 2I, H]` and down weights `[E, H, I]`. For EP, pass both `group` and `peer=MoEWorkspace(...)` to `build_moe_plan`. Compatible layers can share a plan. Close it on all ranks after the last backward pass.
-
-Hopper and Blackwell pipeline gate/up reads over NVLink. Down and input-gradient GEMMs write directly to source GPUs. Trainable MXFP8 weights need a separate return step for FP32 weight gradients.
+Loom balances routed experts across GPUs and overlaps communication with computation. The [MoE API](loom/layers/moe.py) supports both local and expert-parallel execution.
 
 | Frozen expert format | Blackwell | Hopper |
 | --- | --- | --- |

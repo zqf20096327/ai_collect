@@ -94,12 +94,12 @@ pnpm install
 pnpm run verify
 ```
 
-产物位于 `.tmp-install/pack/better-deepseek-harness-0.6.0.tgz`。
+产物位于 `.tmp-install/pack/better-deepseek-harness-0.6.2.tgz`。
 
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.6.0.tgz
+dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.6.2.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -107,7 +107,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.6.0.t
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.6.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ".\.tmp-install\pack\better-deepseek-harness-0.6.2.tgz"
 ```
 
 安装重启后在 **设置 → 插件 → Better DeepSeek Harness** 详情页中即可逐个启停全部 21 个独立模块，不额外占用设置侧边栏。
@@ -119,7 +119,7 @@ dsh plugin --profile web add ./.tmp-install/pack/better-deepseek-harness-0.6.0.t
 | 领域分组 | 已接入模块（21/21 全量完成） | 覆盖能力 |
 | --- | --- | --- |
 | **模型与编排** | `model-hub`、`orchestrator`、`workflow`（独立懒加载块）、`autocompact`、`toolsearch` | 模型中心与 11 本地反代、双模型编排、多 Agent 动态工作流（按需加载 `dist/host/workflow.js` 与内置 skill）、自动压缩、工具按需检索 |
-| **对话与侧栏** | `sidebar-chat`、`side-question`、`turn-rail`、`followups`、`output-style`、`grill-me`、`office-annotate` | 右侧栏对话与划词侧问、轮次导航轨、追问建议、六种输出风格、`/grill-me` 访谈与内置 skill、文档框选批注 |
+| **对话与侧栏** | `side-question`、`turn-rail`、`followups`、`output-style`、`style-memory`、`grill-me`、`office-annotate` | 划词侧问、轮次导航轨、追问建议、六种输出风格、两阶段本地表达风格记忆（通用设置单开关）、`/grill-me` 访谈与内置 skill、文档框选批注 |
 | **工作区与会话** | `active-top`、`archive-manager`、`session-import`、`share` | 活跃会话置顶、归档浏览恢复、多端会话导入、按轮次导出分享 |
 | **配置与通知** | `notify`、`skill-manager`、`agent-md` | 桌面任务提醒、工作区技能管理与市场、`AGENTS.md` 编辑 |
 | **统计与清理** | `usage`、`clean` | Token 用量与实时定价/TPS/TTFT 统计、磁盘占用分析与安全清理 |

@@ -190,6 +190,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [TranscriptFetch](https://transcriptfetch.com/docs): One transcript API for YouTube, TikTok and Instagram, from one video to whole channels, with search and monitors.
 - [Outrun AI](https://outrun.to) – Prepaid OpenAI-compatible AI API for 117 text, image, video, and speech models, pay as you go with no monthly subscription.
 - [MartLLM](https://martllm.com/models) – Prepaid OpenAI-compatible API and hosted MCP server for 287 image, 572 video, 44 speech and 74 music models, each call quotable ahead of time and capped at a maximum cost.
+- [Kunavo](https://kunavo.com/docs/quickstart) – Pay-as-you-go API gateway for GPT and Claude with curl, Python and Node.js examples for Chat Completions.
 
 ### Sales & Outreach
 - [ZeroGTM](https://www.gtm-zero.com/) – Open-source AI SDR agent for automated outbound sales prospecting and outreach
@@ -207,6 +208,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [SpokesX](https://www.spokesx.com/) – AI video creation and marketing workspace with brand workspaces, reusable AIGC spokesperson actors, upfront credit quotes, and pre-publish human review.
 - [Beautyface](https://beautyface.app/) – AI photo editor and retouch studio: describe the change in words to retouch skin, swap outfits, relight the shot or replace the background, or start from an AI photoshoot template for headshots, portraits and dating-profile photos; free online editing.
 - [Seonix](https://seonix.ai/) – Website audit, keyword research and AI-written SEO articles published on a schedule to WordPress, Shopify, Webflow, Ghost or Wix; free plan available.
+- [LobbyClip](https://www.lobbyclip.com/) – Creates Hotel Lobby-style duo clips from two photos of friends, couples or pets; paid 1–15-second 480p/720p MP4 videos.
 
 ---
 

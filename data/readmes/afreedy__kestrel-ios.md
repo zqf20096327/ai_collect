@@ -14,12 +14,12 @@
 
 ## Where it stands
 
-**Early developer alpha.** The repo is named `kestrel-ios` because it began on the iPhone. It now holds all four apps, and they are all on `main`. There are no downloads yet, no TestFlight and no App Store version, so you build each one yourself. Expect rough edges.
+**Early developer alpha.** The repo is named `kestrel-ios` because it began on the iPhone. It now holds all four apps, and they are all on `main`. You can [download](https://github.com/afreedy/kestrel-ios/releases/latest) all of them or build them yourself. There is no TestFlight or App Store version. Expect rough edges.
 
 | | Needs | Start a call | Tried so far |
 | --- | --- | --- | --- |
-| **iPhone** | iOS 27, and an Apple Silicon Mac with Xcode 27.3 to build | Action button, Control Center or the app | The oldest of the four. Used on a real iPhone, planning through a Mac |
-| **iPad** | iPadOS 27, and the same Mac to build | Control Center or the app | The same app as on iPhone. Used on a real iPad |
+| **iPhone** | iOS 27, and a Mac or Windows PC to install it | Action button, Control Center or the app | The oldest of the four. Used on a real iPhone, planning through a Mac |
+| **iPad** | iPadOS 27, and a Mac or Windows PC to install it | Control Center or the app | The same app as on iPhone. Used on a real iPad |
 | **Mac** | Apple Silicon, macOS 26 | Control + Option + K | Newer. Used on a real Mac |
 | **Windows** | Windows 11 on x64 | Ctrl + Alt + K | The newest. Used on one laptop, mostly with Codex |
 
@@ -27,13 +27,14 @@
 ## What it does
 
 - **Works on the device in front of you.** Kestrel sees the screen and uses it the way you would. On iPhone and iPad it needs no cable after setup.
-- **Uses the AI you have.** Claude Code, Codex or Antigravity on every platform, with the iPhone and iPad reaching them through your Mac. They can also use a ChatGPT plan, an API key or your own server.
+- **Uses the AI you have.** Claude Code, Codex or Antigravity on every platform, with the iPhone and iPad reaching them through your Mac or Windows PC. They can also use a ChatGPT plan, an API key or your own server.
 - **Keeps your voice on the device.** Speech becomes text there. The AI gets your words and pictures of the screen.
 - **Plans several steps at once.** The app does each step and checks it, and asks the AI again only when the screen isn't what the plan expected.
 - **Does simple things by itself.** On iPhone, iPad and Mac, common commands such as opening an app or scrolling can run without asking the AI.
 - **Remembers workflows on iPhone, iPad and Mac.** Kestrel can replay an exact request and reuse verified steps in Clock and Settings when you ask for something new. With Shared memory on, your iPhone and iPad learn from each other.
+- **Keeps itself up to date on Mac and Windows.** On iPhone and iPad it tells you when there is a new version.
 - **Listens while it works.** Say “wait”, “continue” or “stop” at any time.
-- **Remembers what you tell it, on all your Apple devices.** Mention something on your iPhone and ask about it on your Mac or iPad, in any words. Turn on **Shared memory** in Kestrel Settings on the Mac. See [Shared memory](Docs/Planner.md#shared-memory).
+- **Remembers what you tell it, on all your devices.** Mention something on your iPhone and ask about it on your computer or iPad, in any words. It's off until you turn on **Shared memory** in Kestrel Settings on the computer. See [Shared memory](Docs/Planner.md#shared-memory).
 
 Try “Play a cooking video on YouTube”, “Make a checklist for the beach” or “Draw a house”.
 
@@ -46,74 +47,65 @@ Try “Play a cooking video on YouTube”, “Make a checklist for the beach” 
 
 ## Get started
 
-### iPhone and iPad
+Everything is on the [releases page](https://github.com/afreedy/kestrel-ios/releases/latest). Start with the computer. That is where you sign in to your AI: a Claude plan through Claude Code, a ChatGPT plan through Codex, or a Google account through Antigravity. Your iPhone and iPad then use the same sign-in.
 
-You need an Apple Silicon Mac with Xcode 27.3 and an iPhone or iPad on iOS / iPadOS 27 or later. The [setup guide](Docs/Setup.md) covers every step, including free Apple accounts.
+### 1. Mac or Windows
 
-```bash
-git clone https://github.com/afreedy/kestrel-ios.git
-cd kestrel-ios
-brew install xcodegen node rustup
-export PATH="$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH"
-rustup toolchain install 1.95.0
-rustup target add --toolchain 1.95.0 aarch64-apple-ios
+**Mac** (Apple Silicon, macOS 26 or later)
 
-# Build, sign and install. The guide shows how to find both values.
-FLIGHT_FETCH_LOCKED=1 TEAM=<team id> DEVICE=<device id> bash Tools/personal.sh
+1. Download **Kestrel-Mac.dmg**, open it and drag Kestrel to Applications.
+2. Open Kestrel. Apple hasn't checked this app, so macOS stops it once: open System Settings → Privacy & Security, scroll down and choose **Open Anyway**.
+3. Allow the four permissions it asks for and choose **Sign in** next to at least one AI.
+4. Press **Control + Option + K**.
 
-# Let the iPhone use Claude Code, Codex or Antigravity on this Mac.
-node Bridge/mac.mjs --copy
-```
+**Windows** (Windows 11, x64)
 
-Then open Kestrel, tap **Pair this iPhone**, and paste the link under **Settings → Your AI → Your Mac**.
+1. Download **Kestrel-Windows.zip** and unzip it.
+2. Right-click `Install.ps1` and choose **Run with PowerShell**. If SmartScreen stops Kestrel, choose **More info → Run anyway**.
+3. Open Kestrel from the Start menu and choose **Sign in** next to at least one AI.
+4. Press **Ctrl + Alt + K**.
 
-### Mac
+More in [Kestrel on a Mac](Docs/Mac.md) and [Kestrel on Windows](Windows/README.md).
 
-You need an Apple Silicon Mac on macOS 26 or later, Xcode, [Node.js](https://nodejs.org), and Claude Code, Codex or Antigravity signed in.
+### 2. iPhone and iPad
 
-```bash
-git clone https://github.com/afreedy/kestrel-ios.git
-cd kestrel-ios
-bash Mac/Tools/bundle.sh
-open Mac/build/Kestrel.app
-```
+You need iOS / iPadOS 27 or later, a cable and an Apple account. A free account works, but the app has to be installed again every 7 days, and it needs a free app called Clash Mi.
 
-Allow the four permissions it asks for, then press **Control + Option + K**. More in [Kestrel on a Mac](Docs/Mac.md).
-
-### Windows
-
-Build the zip on a Mac or Linux with the .NET 10 SDK. On Windows the script needs a Unix-style shell with `zip`.
-
-```bash
-git clone https://github.com/afreedy/kestrel-ios.git
-cd kestrel-ios
-Windows/build.sh    # makes build/Kestrel-Windows.zip
-```
-
-Copy the zip to the PC, unzip it, right-click `Install.ps1` and choose **Run with PowerShell**. The PC needs Node.js 20 or newer and Codex, Claude Code or Antigravity's command line signed in. Then press **Ctrl + Alt + K**. More in [Kestrel on Windows](Windows/README.md).
-
-### Or ask your agent
-
-For the iPhone or iPad app, paste this into Claude Code, Codex or another agent on your Mac.
+In Kestrel on your computer, open **Settings**, turn on **iPhone & iPad** and choose **Copy prompt**. Paste it into Claude Code or Codex. Your agent does what it can and tells you what to tap. Or paste this yourself:
 
 ```text
-Set up Kestrel on my iPhone using
-https://github.com/afreedy/kestrel-ios/blob/main/Docs/Setup.md
-Stop and tell me when something needs my hands on the phone.
+Install Kestrel on my iPhone or iPad from this computer. Follow
+https://github.com/afreedy/kestrel-ios/blob/main/Docs/InstallWithAgent.md
+exactly. Do every step you can yourself, and stop and tell me when something
+needs my hands or my Apple account. Never ask me for my Apple password.
 ```
+
+You can also [follow the same steps by hand](Docs/InstallWithAgent.md), or [build it with Xcode](Docs/Setup.md).
+
+### 3. Connect them
+
+In Kestrel on the computer, choose **Show code** under **iPhone & iPad** and scan it with the iPhone or iPad's camera. Each code works once, and you can remove a device there at any time.
+
+For use away from home, turn on **Use it away from home** below the code and sign in to a free Tailscale account. See [From anywhere](Docs/Planner.md#from-anywhere).
+
+Two extras for later: [start calls on cellular](Docs/CellularShortcut.md) and [share what Kestrel remembers](Docs/Planner.md#shared-memory) between your devices.
+
+### Build it yourself
+
+Each app builds from this repository: [iPhone and iPad](Docs/Setup.md), [Mac](Docs/Mac.md#build-it), [Windows](Windows/README.md#build-and-test).
 
 ## Choose your AI
 
-On a Mac or PC, Kestrel uses Claude Code, Codex or Antigravity as signed in on that computer. On iPhone and iPad you can choose:
+On a Mac or PC, you sign in to Claude Code, Codex or Antigravity inside Kestrel, in setup or under **Settings → AI accounts**. Kestrel fetches the program from its maker if it isn't there, and doesn't use sign-ins you made elsewhere. On iPhone and iPad you can choose:
 
 | Service | What it uses | What you need |
 | --- | --- | --- |
-| Your Mac | Claude Code, Codex or Antigravity, as signed in there | The [bridge](Docs/Planner.md#the-bridge) running on your Mac |
+| Your computer | The accounts signed in to Kestrel there. Nothing to sign in to on the device | Kestrel open on your Mac or PC, or the [bridge](Docs/Planner.md#the-bridge) on its own |
 | ChatGPT plan | Your subscription | Sign in from the app |
 | OpenAI, Claude, Gemini, OpenRouter | Your API account | An API key |
 | Other server | Your own hardware | An address that speaks OpenAI's chat completions, such as Ollama or LM Studio |
 
-The Mac route is the one we've used on real devices. Your Mac can also be reached [from any network](Docs/Planner.md#from-anywhere).
+The computer route is the one we've used on real devices, through a Mac and a Windows PC. Either can also be reached [from any network](Docs/Planner.md#from-anywhere).
 
 ## Before you use it
 
@@ -121,7 +113,7 @@ The Mac route is the one we've used on real devices. Your Mac can also be reache
 - **It doesn't ask before it acts.** If you ask it to send, delete or buy something, it does so without a second confirmation. It can also pick the wrong target, so stay with it and say “stop” if it goes wrong.
 - **Some things are off limits.** On Mac and Windows it doesn't type into password fields. On Windows it can't control apps that run as administrator or the secure permission screen.
 - **On iPhone and iPad it uses a local VPN** to reach the phone's own developer services. The system runs one VPN at a time, so yours may be replaced during a call. [Keep your own](Docs/Troubleshooting.md#keep-your-own-vpn).
-- **On an iPhone with cellular alone**, iOS needs Airplane Mode for a moment when a call starts.
+- **On cellular alone**, iOS needs a brief Airplane Mode switch when a call starts. [A shortcut](Docs/CellularShortcut.md) can handle it.
 
 Read [Privacy](PRIVACY.md) and [Security](SECURITY.md) for the details.
 
@@ -129,13 +121,16 @@ Read [Privacy](PRIVACY.md) and [Security](SECURITY.md) for the details.
 
 | Page | For |
 | --- | --- |
-| [Setup](Docs/Setup.md) | Building, installing, pairing and connecting your AI |
+| [Install on iPhone or iPad](Docs/InstallWithAgent.md) | Installing from a Mac or PC, with or without an agent |
+| [Setup with Xcode](Docs/Setup.md) | Building, installing, pairing and connecting your AI |
 | [Troubleshooting](Docs/Troubleshooting.md) | Every code the app shows, such as MD-31 |
 | [Control Center and Action button](Docs/ControlCenter.md) | Starting without opening the app |
+| [Start on cellular](Docs/CellularShortcut.md) | The shortcut for calls away from Wi-Fi |
 | [Planner and Mac bridge](Docs/Planner.md) | How requests are planned, checked and sent |
 | [Architecture](Docs/Architecture.md) | Pairing, the local route, capture and input |
 | [Kestrel on a Mac](Docs/Mac.md) | Building and using the Mac app |
 | [Kestrel on Windows](Windows/README.md) | Installing, using and building the Windows app |
+| [iPhone and iPad with a Windows PC](Docs/Windows.md) | Installing the app from a PC and planning through it |
 | [Development](Docs/Development.md) | Tests, releases and working on the code |
 
 ## What's in the repo

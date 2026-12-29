@@ -8,13 +8,13 @@
 
 > 🏆 **第三方中立背书**：入选 [awesome-ai-relay-and-cards](https://github.com/waw666waw666/awesome-ai-relay-and-cards) **T0 推荐（#2，中立风控分全榜第一 88/100）**。比价排序与风险评分不受商业赞助干预，不直接售卖、不收款；`/ip` 页底部推广位独立分区并显式标注 `rel="sponsored"`，详见[透明化与隐私自查说明](ip-check/transparency.md)。
 
-[官网 ping4u.cc](https://ping4u.cc/) · [API 中转实时监测](https://ping4u.cc/api-transit) · [全球官方订阅价](https://ping4u.cc/market/official-prices) · [订阅透明比价](https://ping4u.cc/market) · [在线 IP 体检](https://ping4u.cc/ip) · [报错防封速查](https://ping4u.cc/errors) · [下载客户端](https://ping4u.cc/downloads) · [English](README.en.md)
+[AI Labs 开源工具](https://ping4u.cc/lab?utm_source=github&utm_medium=ping4u&utm_campaign=readme) · [API 中转实时监测](https://ping4u.cc/api-transit?utm_source=github&utm_medium=ping4u&utm_campaign=readme) · [全球官方订阅价](https://ping4u.cc/market/official-prices?utm_source=github&utm_medium=ping4u&utm_campaign=readme) · [订阅 vs API 回本计算器](https://ping4u.cc/calculator/subscription-vs-api?utm_source=github&utm_medium=ping4u&utm_campaign=readme) · [订阅透明比价](https://ping4u.cc/market?utm_source=github&utm_medium=ping4u&utm_campaign=readme) · [在线 IP 体检](https://ping4u.cc/ip?utm_source=github&utm_medium=ping4u&utm_campaign=readme) · [报错防封速查](https://ping4u.cc/errors?utm_source=github&utm_medium=ping4u&utm_campaign=readme) · [English](README.en.md)
 
 ---
 
-## 官网首页总览
+## 核心工作台总览
 
-[![Ping4U 官网首页：AI 订阅实时行情、官方低价区与含费全包价对比、多路 AI 分流出口与 58 条高频报错速查](assets/screenshot-homepage.png)](https://ping4u.cc/)
+[![Ping4U 全球官方区价、AI 订阅透明比价、API 中转倍率监测与 IP 体检工作台](assets/screenshot-homepage.png)](https://ping4u.cc/market/official-prices?utm_source=github&utm_medium=ping4u&utm_campaign=readme-hero)
 
 <details>
 <summary>展开查看子工作台截图：43 家 API 中转倍率与缓存监测 · 深度 IP 纯净度体检</summary>
@@ -63,16 +63,16 @@
 
 | 模型系列 | 收录渠道数 | 有数值报价 | 代表分组倍率区间 | 官网实时筛选 |
 | --- | --- | --- | --- | --- |
-| [ChatGPT](ai-pricing/chatgpt.md) | 43 | 43 | `0.02×` – `2.50×` | [实时比价](https://ping4u.cc/api-transit?family=gpt) |
-| [Claude](ai-pricing/claude.md) | 39 | 39 | `0.08×` – `4.70×` | [实时比价](https://ping4u.cc/api-transit?family=claude) |
-| [Gemini](ai-pricing/gemini.md) | 29 | 29 | `0.10×` – `3.23×` | [实时比价](https://ping4u.cc/api-transit?family=gemini) |
-| [DeepSeek](ai-pricing/deepseek.md) | 36 | 36 | `0.06×` – `8.00×` | [实时比价](https://ping4u.cc/api-transit?family=deepseek) |
-| [Grok](ai-pricing/grok.md) | 29 | 29 | `0.001×` – `2.50×` | [实时比价](https://ping4u.cc/api-transit?family=grok) |
-| [GLM](ai-pricing/glm.md) | 30 | 30 | `0.07×` – `3.47×` | [实时比价](https://ping4u.cc/api-transit?family=glm) |
-| [Kimi](ai-pricing/kimi.md) | 27 | 27 | `0.05×` – `3.25×` | [实时比价](https://ping4u.cc/api-transit?family=kimi) |
-| [Qwen](ai-pricing/qwen.md) | 15 | 15 | `0.40×` – `5.00×` | [实时比价](https://ping4u.cc/api-transit?family=qwen) |
-| [图片生成](ai-pricing/others.md) | 33 | 11 | `0.07×` – `37.50×` | [实时比价](https://ping4u.cc/api-transit?family=image) |
-| [视频生成](ai-pricing/others.md) | 17 | 9 | `0.14×` – `236.25×` | [实时比价](https://ping4u.cc/api-transit?family=video) |
+| [ChatGPT](ai-pricing/chatgpt.md) | 43 | 43 | `0.02×` – `2.50×` | [实时比价](https://ping4u.cc/api-transit/filter/family-gpt) |
+| [Claude](ai-pricing/claude.md) | 39 | 39 | `0.08×` – `4.70×` | [实时比价](https://ping4u.cc/api-transit/filter/family-claude) |
+| [Gemini](ai-pricing/gemini.md) | 29 | 29 | `0.10×` – `3.23×` | [实时比价](https://ping4u.cc/api-transit/filter/family-gemini) |
+| [DeepSeek](ai-pricing/deepseek.md) | 36 | 36 | `0.06×` – `8.00×` | [实时比价](https://ping4u.cc/api-transit/filter/family-deepseek) |
+| [Grok](ai-pricing/grok.md) | 29 | 29 | `0.001×` – `2.50×` | [实时比价](https://ping4u.cc/api-transit/filter/family-grok) |
+| [GLM](ai-pricing/glm.md) | 30 | 30 | `0.07×` – `3.47×` | [实时比价](https://ping4u.cc/api-transit/filter/family-glm) |
+| [Kimi](ai-pricing/kimi.md) | 27 | 27 | `0.05×` – `3.25×` | [实时比价](https://ping4u.cc/api-transit/filter/family-kimi) |
+| [Qwen](ai-pricing/qwen.md) | 15 | 15 | `0.40×` – `5.00×` | [实时比价](https://ping4u.cc/api-transit/filter/family-qwen) |
+| [图片生成](ai-pricing/others.md) | 33 | 11 | `0.07×` – `37.50×` | [实时比价](https://ping4u.cc/api-transit/filter/family-image) |
+| [视频生成](ai-pricing/others.md) | 17 | 9 | `0.14×` – `236.25×` | [实时比价](https://ping4u.cc/api-transit/filter/family-video) |
 
 > **比价口径**：真实成本 = `官方基准价 × 模型倍率 × 充值汇率`；长上下文代码会话（Claude Code / Codex）务必核对 **Prompt Cache** 命中计费，部分无状态切号低价站缓存命中率极低，实际花销会放大 3–5 倍。详解见 [ai-pricing/README.md](ai-pricing/README.md)。
 
@@ -99,6 +99,7 @@
 
 | 工具 / 文档 | 解决什么问题 | 入口 |
 |---|---|---|
+| **AI Labs 开源工具商店** | 汇总 Ping4U 自研开源工具（PingTodo、mcpd）与零后端在线诊断（中转验真、报错速查、IP 体检） | [ping4u.cc/lab](https://ping4u.cc/lab) |
 | **在线浏览器 IP 体检** | 测 WebRTC/DNS 泄漏、住宅 vs 机房属性、Claude/ChatGPT/Grok 多路分流出口与 43 家中转本地 RTT | [ping4u.cc/ip](https://ping4u.cc/ip) · [零日志架构自查](ip-check/transparency.md) |
 | **报错码与日志速查库** | 覆盖 ChatGPT / Codex / Claude Code / Gemini / Antigravity / 中转站 58 条高频真实报错，纯前端本地匹配不上传日志 | [在线速查 ping4u.cc/errors](https://ping4u.cc/errors) · [报错矩阵](antiban/error-codes.md) · [JSON 字典](data/ai-ban-error-codes.json) |
 | **终端一键只读自检** | 排查代理环境变量、双栈 IPv6 Happy Eyeballs 泄漏与 `/cdn-cgi/trace` 真实落点（不改本机配置） | [Shell 脚本](scripts/check_ai_network.sh) · [Windows/macOS Rust CLI](cli/README.md) |

@@ -68,7 +68,7 @@ deeporg
 
 This starts DeepORG and opens a setup page in your browser. You create an admin
 account, connect a database or choose the sample data, and pick a model. Then
-you ask a question. DeepORG 4 requires a fresh SQLite or PostgreSQL store and the same
+you ask a question. DeepORG 4 requires a fresh SQLite, PostgreSQL, MySQL or MariaDB store and the same
 `DEEPORG_SECRET_KEY` on every restart. The default is `~/.deeporg/store.db`.
 For an existing v3 installation, choose a new `DEEPORG_STORE` before starting.
 Keep the old database and key together. There is no automatic migration.
@@ -100,7 +100,7 @@ in through an identity provider: [MCP OAuth](https://deeporg.io/agentic/oauth/).
 | | |
 |---|---|
 | Get started | [Quick start](https://deeporg.io/start/quick-start/) · [Your first query](https://deeporg.io/start/first-query/) |
-| The agent | [How it works](https://deeporg.io/agentic/server-agent/) · [Conversations](https://deeporg.io/agentic/lead-agent/) · [Watches](https://deeporg.io/agentic/watches/) · [Workflows](https://deeporg.io/agentic/workflows/) |
+| The agent | [How it works](https://deeporg.io/agentic/server-agent/) · [Conversations](https://deeporg.io/agentic/lead-agent/) · [Documents](docs/DOCUMENTS.md) · [Watches](https://deeporg.io/agentic/watches/) · [Workflows](https://deeporg.io/agentic/workflows/) |
 | Connect your systems | [Databases](https://deeporg.io/reference/database-support/) · [APIs](https://deeporg.io/integrations/openapi/) · [Files](https://deeporg.io/integrations/filesystem-uploads/) · [Source code](https://deeporg.io/integrations/codesql/) |
 | Run it in production | [Production](https://deeporg.io/configure/environment-production/) · [Access rules](https://deeporg.io/configure/auth-rbac/) · [Config reference](CONFIG.md) |
 | GraphQL and Go | [Query language](https://deeporg.io/core/) · [Embedding the Go compiler](docs/GO.md) |

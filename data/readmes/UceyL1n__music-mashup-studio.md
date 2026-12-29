@@ -7,8 +7,8 @@
 **Deterministic, studio-grade music mashup & DJ Extended Mix production workflow for AI coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](./LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.1.0-38bdf8.svg)](./CHANGELOG.md)
-[![Skill Version](https://img.shields.io/badge/Skill-v1.2%20Portable-818cf8.svg)](./skills/music-mashup-studio/SKILL.md)
+[![Release](https://img.shields.io/badge/Release-v1.3.0-38bdf8.svg)](./CHANGELOG.md)
+[![Skill Version](https://img.shields.io/badge/Skill-v1.4%20Portable-818cf8.svg)](./skills/music-mashup-studio/SKILL.md)
 [![NetEase Cloud Music Podcast](https://img.shields.io/badge/NetEase%20Podcast-Full%207%2F7%20Live-e60026.svg)](https://music.163.com/djradio?id=1606729994)
 [![SoundCloud Showcase](https://img.shields.io/badge/SoundCloud-Evolution%20EP%20(4%2F7%20Live)-ff5500.svg)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%20--%203.12-34d399.svg)](#2-local-audio-toolchain-setup)
@@ -26,8 +26,8 @@ Most AI music tools either generate opaque black-box audio (where you cannot fix
 **`music-mashup-studio`** turns an AI agent (Antigravity, Claude Code, Cursor, Codex, etc.) into a disciplined, ear-audited **EDM / Pop Mashup & DJ Extended Mix Producer** running **100% locally** on your own GPU or CPU:
 
 - **Zero black-box generative audio** — Every stem, bar anchor, formant-preserved pitch shift, Mid/Side vocal pocket, and True Peak ceiling is written as deterministic, inspectable Python + DSP code.
-- **Forged through 6 progressive real-world levels** — Every rule in [`SKILL.md`](./skills/music-mashup-studio/SKILL.md) was earned from real human-ear critiques across progressive house remakes, cross-genre Mandopop-rock blends, live club bootlegs, DJ-set unreleased ID extractions, and dual-ID male/female duet mashups.
-- **Ready-to-run cross-platform toolkit** — Ships with 5 standalone Python scripts (`scripts/`) for environment checks, FP32 stem separation with least-squares gain calibration, 12-semitone harmonic shift scanning, phase-pure studio DSP utilities, and EBU R128 hard QA gates.
+- **Forged through 6 progressive levels + 19-track Extended Mix dissection + 7-track Positive-vs-Negative Aesthetic Study** — Every rule in [`SKILL.md`](./skills/music-mashup-studio/SKILL.md), [`extended-mix-architecture.md`](./skills/music-mashup-studio/references/extended-mix-architecture.md), and [`aesthetic-chemistry-and-donts.md`](./skills/music-mashup-studio/references/aesthetic-chemistry-and-donts.md) was earned from real human-ear critiques—covering not only *how to avoid engineering mistakes*, but also *why technically flawless tracks can still fall flat aesthetically*.
+- **Ready-to-run cross-platform toolkit** — Ships with 5 standalone Python scripts (`scripts/`) for environment checks, FP32 stem separation with least-squares gain calibration, wide-range BPM/key/chord & 12-semitone harmonic shift scanning, phase-pure studio DSP & real-motif Extended Mix utilities, and 3-layer EBU R128 + quarter-bar seam QA gates.
 
 ---
 
@@ -71,13 +71,24 @@ Read the complete story, human-ear critique logs, and before/after forensic metr
 
 ---
 
+## How This Skill Evolved
+
+`music-mashup-studio` was not drafted on a whiteboard from theory—it grew one stubborn ear-critique at a time, version by version, every time a real pair of headphones caught something our code had overlooked:
+
+- **`v1.0.0` — From Fragile Cuts to One Cohesive Track**: Born out of six escalating live challenges—from basic local stem splicing all the way to extracting two unreleased DJ-set IDs and arranging a harmonic male/female duet. Along the way, we got burned by watery Rubber Band `-q` pitch shifts, over-`deverb` vocal collapse in bare piano breakdowns, looped Drop-end crash booms, and accidental vocal overlap. By locking down full-FP32 `BS-Roformer-1297` separation, formant-preserved warping, Mid/Side vocal pocket carving, and strict `-0.50 dBTP` mastering ceilings, `v1.0.0` turned AI-assisted mashups from hit-or-miss slicing into a repeatable, studio-grade workflow.
+- **`v1.1.0` — Teaching the Analyzer to Hear Beyond 4/4 Club Tracks**: Our earliest beat/key analyzer worked cleanly on straightforward EDM, but stumbled the moment we threw kickless acoustic pianos, drifting live rock bands, half-time Trap/DnB, or `.m4a` / `.webm` rips at it. `v1.1.0` gave `analyze_mashup_pair.py` universal FFmpeg decoding, a `65–180 BPM` dual-mode kick/spectral-flux tempo engine, a 16-bar sliding-window tempo-drift alarm, and bass-root-weighted relative major/minor key + per-section chord mapping—so the agent can read a song's real musical skeleton across genres before touching a single stem.
+- **`v1.2.0` — Studying 19 Pro Extended Mixes to Cure Awkward Seams**: Intro and Outro handoffs used to be our clearest weak spot. Handcrafted generic saw pads sounded alien right before Verse 1; overly aggressive turnaround dropouts carved jarring `-20 dB` vacuum holes; chopping a piano phrase half a bar early felt abrupt; and even a lingering half-second DJ-set transition swoosh hiding behind a DJ's voice at `0:31` could break the illusion. So we dissected 19 professional club Extended Mixes stem by stem. From that study came the **Real-Motif Mirror Architecture** (borrowing the song's own vocal-stripped piano/guitar for Bars 8–15 and Outro Bars 1–8), sub-kick-only zero-vacuum turnarounds, full Bar-8 phrase resolution with reverb tails, 7 new `dsp_utils.py` primitives, and a **3-layer post-render QA gate** (`qa_audit.py` beat-aware vacuum/click scan + quarter-bar `--seams` checks + full-bar DJ-set boundary purge + 6-second zoomed ear-audits).
+- **`v1.3.0` — Learning "Don'ts" Alongside "Do's": Why Tech-Clean Can Still Feel Wrong**: Passing every engineering meter does not automatically give anyone goosebumps. In Round 2, we placed **technically spotless yet emotionally flat/awkward mashups** under the exact same 4-stem microscope as **goosebump-inducing favorites**—and uncovered three subtle aesthetic traps that standard QA never flags: (1) hard-cutting across incompatible sonic worlds padded by `50–75%` bare loops, (2) forcing a tender slow ballad up to `130 BPM` into breathless recitation while cramming full lyrics straight into a busy Drop synth lead, and (3) parachuting a belted chorus cold into a full-blast Drop wall after 70% untouched Track A (triggering hidden bar-level harmonic rubs even when global keys match). Rather than boxing creativity in with rigid rules, `v1.3.0` distills these lessons into [`aesthetic-chemistry-and-donts.md`](./skills/music-mashup-studio/references/aesthetic-chemistry-and-donts.md)—bringing physiological phrasing, the *"Lyrics Launch, Wordless Flies"* Drop contract, and a 5-point early-audition aesthetic compass straight into the agent's musical instinct.
+
+---
+
 ## Core Design Principles
 
 ### The 4 Permanent Standing Rules
-1. **Complete, Rich, DJ-Mixable Extended Intro & Outro** — Never leave clipped radio/set edges. Build progressive 16-bar Intros, verify zero DJ-set next-track bleed in Outros, extract same-source real drums from vocal-stripped Drop 2 when needed, never loop Drop-end crash bars, and never put isolated jump-scare vocals/FX over fading Outro drums.
+1. **Complete, Rich, Real-Motif Mirror DJ Extended Intro & Outro** — Never leave clipped radio/set edges or generic alien synth pads. Build 16-bar Mirror Intros/Outros using same-source real Drop drums (`D_SM = -12..-16.5 dB`) + the song's own vocal-stripped Verse motif (`B08–15` / `Outro B1–8`, Chroma `>= 0.90`), sub-kick-only zero-vacuum turnarounds, full Bar-8 phrase resolution + `wash_out_tail`, flat 8-bar Outro DJ runways ending on a crisp Beat 1 hit, full-bar DJ-set transition purge, and zero late-Outro jump-scares.
 2. **Zero Unintentional Vocal Overlap (With Lyrical-Integrity Exception)** — Enforce `0.0 ms` accidental dual-vocal clash (`>-28 dB`), while allowing intentional male/female call-and-response duets and natural 1–2 word phrase completions (`~0.5–0.9s`) rather than awkwardly chopping a singer mid-sentence.
-3. **One-Song Aesthetic Cohesion & Expressive Vocal Richness** — A mashup must breathe as *one unified track*, never a stitched DJ medley. Keep natural breaths, pickups, and vocal attitude intact whenever they lock tightly on the beat.
-4. **Pure Single-Foundation Drops** — Give Drops **one** clean Instrumental foundation so competing synth leads/guitars never fight in the midrange; reserve secondary-song instruments (strings, acoustic guitars, pianos) for Intros, Breakdowns, Build-Ups, and Outros.
+3. **One-Song Aesthetic Cohesion, Emotional Flow & Physiological Pacing** — A mashup must breathe as *one unified track* (`meanWorldJump <= 0.035`), never a hard-cut world-whiplash medley or a melancholic ballad trapped inside party shouts. Respect natural vocal phrasing (never force slow ballads into breathless `130 BPM` recitation), earn every climax rather than parachuting a chorus cold after 70% untouched Track A, and keep expressive breaths and pickups intact.
+4. **Pure Single-Foundation Drops & Drop Foreground/Background Contract** — Give Drops **one** clean Instrumental foundation; when a Drop already carries a busy melodic synth/guitar lead (`1.0–4.5 kHz`), let narrative lyrics launch across the Build-Up and step aside at Drop Beat 1 for airy wordless hooks (`"Ooooh~"`, `"Ah-ah"` chops) so vocals and leads amplify each other instead of fighting. Reserve full nonstop Drop lyrics strictly for spacious chord/bass Drop foundations with clean Mid pocket carving.
 
 ### The 7-Phase Production Pipeline
 ```text
@@ -85,7 +96,7 @@ Phase 1: Source & Bandwidth Audit (-55 dB cutoff, stereo S/M, raw ear listen)
    │
 Phase 2: Forensic Timing & 12-Semitone Chroma Scan (linear BPM regression + symmetric ±st lock)
    │
-Phase 3: Micro-Placement A/B Audition (15–20s vocal-over-inst key/BPM/offset shootouts)
+Phase 3: Micro-Placement A/B Audition + 5-Point Aesthetic Chemistry Compass (20s shootouts)
    │
 Phase 4: GPU Separation & Engine-Matched Warping (FP32 BS-Roformer + WSOLA / R3 -F / --window-long)
    │
@@ -93,7 +104,7 @@ Phase 5: Restrained Mixing, Breakdown Headroom & Mid/Side Vocal Pocket Carving
    │
 Phase 6: Sub-Mono + Soft-Clip + 4x True-Peak Mastering (WAV & MP3 <= -0.50 dBTP)
    │
-Phase 7: Hard Quantitative QA Gate + Full-Track Overlapping Slice Ear Audit
+Phase 7: 3-Layer Quantitative QA Gate (EBU R128 + MicroQA + --seams) & Dual-Zoom Ear Audit
 ```
 
 ---
@@ -174,8 +185,8 @@ All scripts live in [`skills/music-mashup-studio/scripts/`](./skills/music-mashu
 | [`check_env.py`](./skills/music-mashup-studio/scripts/check_env.py) | Verifies Python, PyTorch device (CUDA/MPS/CPU), packages, `ffmpeg`, `rubberband-r3`, and cached AI models (`--json` supported) | `python skills/music-mashup-studio/scripts/check_env.py --models-dir ./models` |
 | [`separate_stems.py`](./skills/music-mashup-studio/scripts/separate_stems.py) | Runs full FP32 `BS-Roformer-1297` (`overlap=8`) with exact least-squares gain calibration (`residual <= -28 dB`), plus optional `--four-stem` (`HTDemucs-FT`, `shifts=2`) strictly on vocal-stripped instrumentals | `python skills/music-mashup-studio/scripts/separate_stems.py raw.wav --out-dir ./stems --tag track_a --four-stem` |
 | [`analyze_mashup_pair.py`](./skills/music-mashup-studio/scripts/analyze_mashup_pair.py) | **v1.1.0**: Universal `.wav/.mp3/.m4a/.aac/.webm` loader (FFmpeg pipe fallback), `65–180 BPM` dual-mode kick/spectral-flux BPM + 16-bar tempo-drift detector, bass-weighted relative major/minor key + per-section chord mapping, and 12-semitone symmetric `±st` shift scan | `python skills/music-mashup-studio/scripts/analyze_mashup_pair.py track_a.wav track_b.wav` |
-| [`dsp_utils.py`](./skills/music-mashup-studio/scripts/dsp_utils.py) | Importable 48 kHz studio DSP library: `place_seg`, `split_4band`, `morph_lpf_sweep`, `wash_out_tail`, `synth_dj_drums`, `carve_mid_side_pocket`, `apply_ducked_plate_reverb`, `add_atmospheric_echo_loop`, `mono_sub`, `soft_clip`, `true_peak_limiter`, `export_mp3_with_headroom` | `PYTHONPATH=skills/music-mashup-studio/scripts python -c "import dsp_utils"` *(or `sys.path.insert(0, "skills/music-mashup-studio/scripts")`)* |
-| [`qa_audit.py`](./skills/music-mashup-studio/scripts/qa_audit.py) | Hard delivery QA gate: EBU R128 LUFS / LRA / exact 4x True Peak (`<= -0.50 dBTP`), `0` clipped samples, `corrLR`, `S/M`, `-55 dB` bandwidth, 5-band balance, 15s section RMS, optional `--vox-a`/`--vox-b` overlap gate, and optional `--bpm` Beat 2 & 4 clap check | `python skills/music-mashup-studio/scripts/qa_audit.py final_master.wav --max-tp -0.50 --vox-a voxA.wav --vox-b voxB.wav --bpm 128` |
+| [`dsp_utils.py`](./skills/music-mashup-studio/scripts/dsp_utils.py) | **v1.2.0**: Importable 48 kHz studio DSP & Extended Mix library: `synth_club_drums_v2`, `extract_clean_drum_loop` (zero-vacuum sub-only dropouts), `build_motif_teaser`, `place_turnaround_event`, `apply_clean_beat1_ending`, `place_seg`, `split_4band`, `morph_lpf_sweep`, `wash_out_tail`, `carve_mid_side_pocket`, `apply_ducked_plate_reverb`, `add_atmospheric_echo_loop`, `mono_sub`, `soft_clip`, `true_peak_limiter`, `export_mp3_with_headroom` | `PYTHONPATH=skills/music-mashup-studio/scripts python -c "import dsp_utils"` *(or `sys.path.insert(0, "skills/music-mashup-studio/scripts")`)* |
+| [`qa_audit.py`](./skills/music-mashup-studio/scripts/qa_audit.py) | **v1.2.0**: 3-Layer hard delivery QA gate: EBU R128 LUFS / LRA / overlap-padded 4x True Peak (`<= -0.50 dBTP`), `0` clipped samples, DC offset, beat-aware full-track vacuum-hole & 50 ms splice-click scan (`MicroQA`), quarter-bar `--seams` handoff audit (`VACUUM_DIP` / `MID_CLIFF`), optional `--vox-a`/`--vox-b` overlap gate, and `--bpm` Beat 2 & 4 clap check | `python skills/music-mashup-studio/scripts/qa_audit.py final_master.wav --max-tp -0.50 --bpm 128 --seams 7.5,15.5,16.0,96.0,103.5` |
 
 ### Optional Companion Skills
 `music-mashup-studio` works **100% standalone**, and automatically unlocks enhanced ecosystem helpers if installed alongside:
@@ -191,7 +202,7 @@ All scripts live in [`skills/music-mashup-studio/scripts/`](./skills/music-mashu
 music-mashup-studio/
 ├── README.md                                        # English documentation (this file)
 ├── README.zh-CN.md                                  # 简体中文完整文档
-├── CHANGELOG.md                                     # Release history (v1.0.0 → v1.1.0)
+├── CHANGELOG.md                                     # Release history (v1.0.0 → v1.3.0)
 ├── LICENSE                                          # MIT License
 ├── requirements.txt                                 # Core Python DSP & stem-separation dependencies
 ├── .gitignore                                       # Blocks all audio & model weight binaries
@@ -203,9 +214,11 @@ music-mashup-studio/
 │       └── evolution_metrics.png                    # Verified Level 6 acoustic engineering proof
 └── skills/
     └── music-mashup-studio/
-        ├── SKILL.md                                 # Core Agent Skill specification (v1.2 Portable)
+        ├── SKILL.md                                 # Core Agent Skill specification (v1.4 Portable)
         ├── references/
-        │   └── dsp-and-troubleshooting.md           # Deep DSP math, CLI flags & forensic pitfall guide
+        │   ├── dsp-and-troubleshooting.md           # Deep DSP math, CLI flags & forensic pitfall guide
+        │   ├── extended-mix-architecture.md         # 4-Phase Mirror Extended Mix & zero-vacuum seam blueprint
+        │   └── aesthetic-chemistry-and-donts.md     # Emotional flow, Drop hierarchy & tech-clean anti-patterns
         └── scripts/
             ├── check_env.py
             ├── separate_stems.py

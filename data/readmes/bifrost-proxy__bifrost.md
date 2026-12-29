@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/faf0050c-1479-49e1-b20d-694f2a82f49b
+
 # Bifrost
 
 <p align="center">
@@ -99,10 +103,6 @@ bifrost install-skill -y --with-mcp
 bifrost install-mcp
 ```
 
-ASR Daily Agent 支持把日报拆成独立研究问题，由明确配置的 Codex、Traex、Claude Code 或自定义 CLI Runner 执行。ChatGPT Web Runner 已移除；[迁移说明](design/remove-chatgpt-web-runner.md)。
-
-完整 Agent 组合、研究 manifest 和失败边界见 [`design/asr-daily-agent-pipeline.md`](design/asr-daily-agent-pipeline.md)。
-
 ## 特性说明
 
 ![network.png](assets/network.png) <img width="1500" height="783" alt="image" src="https://github.com/user-attachments/assets/44062a96-47f3-481b-a2b6-e1bda9b3fda9" />
@@ -114,6 +114,7 @@ ASR Daily Agent 支持把日报拆成独立研究问题，由明确配置的 Cod
 - 高性能代理内核：基于 Tokio + Hyper，支持高并发与连接复用
 - 多协议支持：HTTP/1.1、HTTP/2、HTTP/3、HTTPS、SOCKS5、Shadowsocks（TCP/UDP）、Trojan（TCP/UDP）、[Hysteria 2、TUIC v5、WireGuard 入口](docs/rules/proxy-setup.md)（TCP/UDP）、WebSocket、SSE、gRPC
 - Hysteria 2 可选[同端口 HTTP/3 静态页面](docs/rules/proxy-setup.md#hy2-http3)。在[协议监听](docs/rules/policy-center.md)中按需检查 Hysteria 2 和 TUIC 的本机握手、认证与 TCP/UDP 回包。
+- 设备与私网管理：通过 [`bifrost device`](docs/cli.md#设备管理) CLI 或[策略中心「设备与账号」](docs/rules/policy-center.md)统一管理代理与 WireGuard 配对设备、一键导出原生 sing-box `.bpf` 配置，并按方向热更新私网端口 ACL。
 - [分流与恢复](docs/rules/routing.md)支持订阅离线重启、热更新保留自动出口及 WebSocket 分流。
 - TLS 拦截能力：支持 CA 证书生成、按域名动态签发证书、按规则选择拦截/透传，并可对单条上游 HTTPS 规则显式允许不安全证书
 - 规则引擎：支持路由、请求/响应改写、注入、延迟、限速、Mock、脚本处理
@@ -180,11 +181,11 @@ bifrost rule add local-dev --content "example.com host://127.0.0.1:3000"
 # 编辑全局默认规则，主端口和所有临时端口都会自动生效
 bifrost rule update Default --content "internal.example.test dns://10.0.0.53"
 
-# 本机优先 Computer Use & Browser Use（无需启动代理守护进程或 Relay；支持 --target 切换远端设备）
+# 本机优先 Computer Use & Browser Use（无需启动代理守护进程或 Relay；支持 --device 切换远端设备）
 bifrost computer status
 bifrost browser status
 bifrost repl --docs all
-bifrost mcp --mode repl
+bifrost mcp          # 默认精简 8 工具模式（list_devices / REPL / status / remote_file / remote_exec / remote_job）
 bifrost install-mcp
 
 # 权限体检、一键引导（含本机 Agent MCP 注册）与兼容远端命令
@@ -237,6 +238,16 @@ internal-api.example.test https://10.37.102.138:8080 upstreamUnsafeSsl://true
 `reqHeaders://` 与 `resHeaders://` 的单行内联值可用 `&` 分隔多个 Header；若 Header 值本身包含字面 `&`，请使用 JSON 对象或 Values 块的每行一个 Header 写法。
 
 `Default` 是 Bifrost 自动创建的全局默认规则，始终启用且列表置顶。它不能删除、停用、重命名或同步到远端，但内容可以编辑；适合放统一 DNS、通用 header、TLS 兜底等所有端口都需要共享的配置。详见 [`docs/rule.md`](docs/rule.md#10-全局默认规则-default)。
+
+### 多台云设备复用远程配对
+
+在同一用户的各台控制端上，将 `BIFROST_REMOTE_DIR` 指向 NAS 上同一个私有目录（不存在时会自动按 `0700` 创建；若路径不可用或权限不安全，将输出 warning 并降级回默认本机数据目录）。先在一台设备执行一次 `bifrost remote conn up <配对码>` 并在被控端批准，其他设备设置同一变量后就能执行 `bifrost remote conn status`。无需在控制端执行 `bifrost login`。使用自建 Relay 时，两台设备都传入相同的 `--relay-url`。
+
+```bash
+export BIFROST_REMOTE_DIR="$HOME/nas/bifrost-controller"
+```
+
+目录需要支持跨机文件锁和原子替换，建议使用权限 `0700`，各设备使用相同的用户映射。所有可访问该目录的设备共用控制端身份，断开授权会影响所有设备。账号、被控端身份和本地任务记录不共享。未设置时沿用原路径，不自动迁移既有配对。详见[控制端共享目录](design/remote-controller-directory.md)。
 
 ## 文档索引
 

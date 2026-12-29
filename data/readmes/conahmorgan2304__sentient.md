@@ -269,7 +269,9 @@ Core also lists what needs attention, such as a low battery or a device that has
 
 ## The 3D house
 
-An optional **House view** beside the dashboard shows your home as a 3D model, lit by its real lights, with its gardens around it and its cameras and open doors, windows and gates marked. Tap it and it opens into its floors.
+An optional **House view** beside the dashboard shows your home as a 3D model, lit by its real lights, with its gardens around it and its cameras and open doors, windows and gates marked. The sun and the moon stand where they really are, behind the day's cloud. Tap the house and it opens into its floors.
+
+Blinds, curtains, shutters and garage doors stand on it as they really are, and a tap moves them. Add one to a window in **Edit house layout**, where you'll also find appliances, garden pieces, cars, steps and solar panels to place.
 
 ![The house as a closed 3D model in the rain, with two open windows and a camera marked, a fenced garden with a shed, pond and trampoline, and the orb beside it](docs/images/sentient-house-view.webp)
 
@@ -282,6 +284,8 @@ Tap a room to light it, slide across it to dim, or drag along the bottom to look
 - **Watch:** open doors and windows, where something last moved, and the ground each camera covers. Tap a camera for its live picture.
 - **Mind:** what Sentient remembers, in the room it's about.
 
+When a Frigate camera placed on the layout sees somebody outside, a figure stands where their feet are and walks as they do. It only goes where a camera really saw them, has no name, and leaves a “last seen here” mark for a minute after they’ve gone. If their feet are out of the picture, the camera’s area lights up instead.
+
 Any room opens up close with its own controls. Tap a garden's name to open that too.
 
 Come home and it can play back what happened while you were out: the house turns to each place, with the camera's clip beside it and Sentient telling the story. Tap **Why?** on an alert to see what Sentient saw, what it did, and why it spoke or kept quiet.
@@ -291,6 +295,8 @@ Come home and it can play back what happened while you were out: the house turns
 The first layout comes from your Home Assistant floors and areas, with rooms furnished to suit what they are. In the editor you can make it match your home:
 
 - **Rooms:** drag, resize, add or remove rooms and floors, with gardens at the back and the front.
+- **Gardens:** drag the corners to draw the real shape, add higher and lower parts with steps between them, and choose what the ground is made of.
+- **Outside:** painted, brick, stone or boarded walls, and a colour for the roof and the doors.
 - **Doors and windows:** put them where they are, including gates in the fence and shed doors, and choose the sensor for each.
 - **Furniture:** 27 kinds, from corner sofas to bunk beds, to drag, turn and resize.
 - **Things:** place lights, plugs, stairs, sheds and ponds. Set where each camera is fixed, which way it looks and how far it sees.

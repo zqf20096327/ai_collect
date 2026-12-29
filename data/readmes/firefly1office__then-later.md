@@ -19,7 +19,7 @@
 
 AI 角色换个会话，就不记得自己经历过什么。**then-later 给它一本自己的日记**：当时怎么想的原样留着，后来改了主意就写在后面，随时能翻回那一天。
 
-> 以前叫 whale-memory。已经在用的什么都不用做，想换成新名字，看[改名说明](docs/renamed-zh.md)。
+> 以前叫 whale-memory。旧包名仍可用。用过 0.42 的 SQLite，升级前先看[改名说明](docs/renamed-zh.md)。
 
 [![守灯人的读书笔记：初读时写「我以为守灯人怕黑」，两天后添上「现在觉得，她是在给晚归的船留灯」；把时间拨回初读那天，只剩第一句](docs/assets/timeline-zh.gif)](https://firefly1office.github.io/then-later/)
 
@@ -90,7 +90,7 @@ node --test tests/autobiographical-demo.test.mjs
 }
 ```
 
-连接后，在工具列表里找 `memory_read`。宿主可以用 `memory_write` 记下经历，再用 `memory_revise` 给同一条经历追加后记。何时调用由宿主或模型决定，接入后不会自动保存所有聊天。
+连接后，在工具列表里找 `memory_read`。宿主可以用 `memory_write` 传 `text` 记下经历。若返回 `written: false`，这次没有写入。要追加后记，给 `memory_revise` 传经历的 `id` 和 `thought`。何时调用由宿主或模型决定，接入后不会自动保存所有聊天。
 
 <details>
 <summary>Claude Code、HTTP 和数据目录</summary>
@@ -109,7 +109,7 @@ npx -y then-later-mcp --http 7777
 
 选择 Streamable HTTP，地址填 `http://127.0.0.1:7777/mcp`，在请求头中填入启动时打印的 `Authorization: Bearer …`。服务仅监听本机。
 
-新安装默认存到 `~/.then-later/data`，Windows 下是 `%USERPROFILE%\.then-later\data`。工作目录已有 `data/plugin-data/` 时沿用原目录，改名以前存下的也接着用原来的地方。也可用 `--data` 指定程序目录之外的绝对路径，指向包含 `plugin-data` 的上层目录。
+新安装默认存到 `~/.then-later/data`，Windows 下是 `%USERPROFILE%\.then-later\data`。工作目录已有 `data/plugin-data/` 时沿用原目录，否则优先用主目录下有记忆的那个默认目录，新旧两处都有记忆时用新的。也可用 `--data` 指定程序目录之外的绝对路径，指向包含 `plugin-data` 的上层目录。
 
 </details>
 
@@ -139,28 +139,32 @@ console.log(entry.later[0].thought)
 
 这里的 `dir` 直接指向记忆目录，每次运行都会新增一条示例。要按时间回看，给 `currentView` 传入第三个参数 `{ asOf }`，其中 `asOf` 是带时区的时间字符串。
 
+要和命令行共用新库，把 `dir` 设成 `./data/plugin-data/biomimetic-memory`，再用 `then-later read --data ./data`。用 `then-later --help --lang zh` 看中文帮助。`read` 列出经历，`recall` 查找，`revise` 追加后记，`seal` 隐藏经历。读的地方还没有记忆时，回执会带 `warning`，并在 `memoryDir` 写明找的是哪个目录，先核对再写。
+
+命令行 `write` 连写两次相同正文，会保留两条。第二次回执的 `id` 是新编号，`warning` 会指出上一条可见记录的编号。
+
 想先确认装好的包能用，运行 `npx -y then-later selftest`。
 
-[从空文件夹开始的教程](docs/tutorial.md) · [参考宿主](examples/reference-host/host.mjs) · [本机服务](adapters/http/README.md) · [Python 客户端](adapters/python/then_later_http.py) · [Python 守灯人示例](examples/python-lighthouse/README.md) · [宿主集成](docs/integrate-zh.md)
+[从空文件夹开始的教程](docs/tutorial.md) · [参考宿主](examples/reference-host/host.mjs) · [再见面：把跟这个人的上回摆回来](examples/meet-again/README.md) · [本机服务](adapters/http/README.md) · [Python 客户端](adapters/python/then_later_http.py) · [Python 守灯人示例](examples/python-lighthouse/README.md) · [宿主集成](docs/integrate-zh.md)
 
 ## 查过去的对话
 
-实验工具 `memory_search` 按会话找原文，按时间排列，超出字数预算时提示省略的数量。库接口是 `searchMemory(dir, query, { allows, limit, maxChars, asOf, lang })`。推荐把返回的 `text` 原样交给模型；要自己取材料时注意，`items` 跟 `text` 一样按时间排列，相关性名次在每项的 `rank`（1 最相关）。实验接口可能变化，接入时请固定版本。
+实验工具 `memory_search` 按会话找原文，按组的起始时间排列，组内保留文件顺序。超出字数预算时提示省略的数量。库接口是 `searchMemory(dir, query, { allows, limit, maxChars, asOf, lang })`。推荐把返回的 `text` 原样交给模型；要自己取材料时注意，`items` 跟 `text` 一样按时间排列，相关性名次在每项的 `rank`（1 最相关）。实验接口可能变化，接入时请固定版本。
 
 一条记录引用了别的记录时，可以让搜索[连被引用的原文一起交回来](docs/search-evidence-zh.md)。同一件事改过几次、你的程序又标明了谁取代谁，也能问现在算哪个。都是实验功能，默认关闭。
 
-对话最好按会话存：给每句的 `then.state.episode` 写同一个会话名，查到时会带着上下文一起交出来。没标会话、逐句存的对话，排序会参考前后五分钟内的句子；问句点到谁的名字，就偏向谁说的话。程序靠「名字: 原话」这种写法认对话，重复写的「标签: 内容」（例如多条「地点: …」「天气: …」）也会按对话算。
+对话最好按会话存。同一来源、同一会话键下，给每句的 `then.state.episode` 写同一个会话名（去掉首尾空白后 1–200 字）。标为 `state.speaker: "assistant"` 的话只作上下文。没标会话时，排序会参考前后各两句中相隔不超过五分钟的对话。程序认 `speaker: "user"`，也认「名字: 原话」（至少两个名字各出现两次），所以重复的「地点: …」「天气: …」也可能算对话。问句只点到一个认得的名字时，偏向那个人说的话。
 
-中文按相邻的两三个字找，再按单个的字另算一份分（「的」「了」这类虚字、「什么」「觉得」这类常用词不算），所以换个说法也可能找得到：问「小猫生病那回去哪看的」，「猫不吃饭，抱去看了医生」也能交出来，前提是库里至少有一条记录（哪条都行，比如「小猫的新窝到了」）跟问句连着两个字一样；一处都没有时，照旧说没找到。只靠单字对上的，至少要有三个不同的字。`score` 只在同一次查询里比大小，换版本会变，别拿固定的分数当门槛。
+中文按相邻的两三个字找，再按单个的字另算一份分（「的」「了」这类虚字、「什么」「觉得」这类常用词不算），所以换个说法也可能找得到：问「小猫生病那回去哪看的」，「猫不吃饭，抱去看了医生」也能交出来，前提是至少有一条可见且参与排名的记录（比如「小猫的新窝到了」）与问句或它的同义改写对上一个词。没有词命中时，照旧说没找到。只靠单字对上的，至少要有三个不同的字。`score` 只在同一次查询里比大小，换版本会变，别拿固定的分数当门槛。
 
-中文查询在原有结果装满以后，如果字数预算还有剩，会给交出的每一组最多再挂两条「比这组晚、跟这组相连」的记录：`items[].after`，`text` 里放在该组后面，带一行说明。`after` 不在相关性名次里，只表示跟这组有相同的具体字词、或者引用了这组的记录，不是答案，也不一定是同一件事；原有的内容一个字都不会为它让位。英文查询没有这一段。
+中文输出（`lang: 'zh'`）在原有结果装满以后，如果字数预算还有剩，会给交出的每一组最多再挂两条「比这组晚、跟这组相连」的记录：`items[].after`，`text` 里放在该组后面，带一行说明。`after` 不在相关性名次里，只表示跟这组有相同的具体字词、或者引用了这组的记录，不是答案，也不一定是同一件事；原有的内容一个字都不会为它让位。英文输出没有这一段。
 
 <details>
 <summary>查询范围、字数预算和错误处理</summary>
 
-- `allows` 必填，按会话同步返回布尔值。只有单一会话且允许读取全部内容的宿主才适合传 `() => true`。MCP 未开 `--owner true` 时，带会话键的经历不会被该工具返回。`memory_read` 和 `memory_recall` 不按会话键过滤，多用户宿主需要自行隔离数据。
+- `allows` 必填，对每条记录同步返回布尔值。只有单一会话且允许读取全部内容的宿主才适合传 `() => true`。MCP 未开 `--owner true` 时，带会话键的经历不会被该工具返回。`memory_read` 和 `memory_recall` 不按会话键过滤，多用户宿主需要自行隔离数据。
 - `ok` 表示入选材料已全部放入结果，`partial` 表示有省略，`none` 表示本次没找到。读库失败会报错。模型如何回答由调用方控制。
-- 英文默认 32,000 字符，优先补全最相关的对话。中文默认 16,000 字符。MCP 上限 64,000 字符，可显式传 `maxChars`。
+- 预算看输出语言，不看问句。库函数默认中文，MCP 用 `--lang`、语言环境变量或系统语言。英文默认 32,000 字符，优先补全最相关的对话。中文默认 16,000 字符。`maxChars` 至少填 2,000，JavaScript 也可传 `null` 表示不限，MCP 上限 64,000。`searchMemory` 报 `SEARCH_ARG_INVALID` 时，看错误里写的字段和允许值。
 - 隐藏关联内容依赖宿主写入 `then.refs`。更早记录上后来追加的后记、跨会话复述可能仍可见。重复记录的旧编号可能带入后记，耗时也可能透露差异。按 `asOf` 过滤时使用记录的 `at`，显示的 `state.at` 可能更晚。
 - [完整参数、可见性与错误码](adapters/mcp/README.md#查以前的对话memory_search实验层)
 
@@ -174,20 +178,23 @@ console.log(entry.later[0].thought)
 ```js
 import { dualRecall, refreshVectors, searchMemory } from 'then-later'
 
+const dir = './story-data' // 先运行上面的 story.mjs
+const question = '守灯人为什么留灯？'
+const allows = () => true // 仅限这个独占的示例库
 const embed = dualRecall.localEmbedder(11434, 'bge-m3') // 收一批字，还一批向量；也可以换成自己写的
 await refreshVectors(dir, { embed, embedKind: 'bge-m3' }) // 写过新的以后跑一次：补上缺的，清掉不该留的
 const [vector] = await embed([question])
 const found = searchMemory(dir, question, { allows, vector, embedKind: 'bge-m3' })
 ```
 
-- `embed` 会拿到库里全部没封存的原文，每个会话的都在内。**接外面的服务，就等于把它们发出去。**接本机的，要是开着 Node 的 `NODE_USE_ENV_PROXY` 又设了代理，把 `127.0.0.1` 写进 `NO_PROXY`，不然原文会先从代理走一趟。
-- 记忆目录里会多一个 `meaning-vectors.v1.jsonl`。里面只有数、没有原文，但能反推出大概的意思，要跟正文一样放好。用 bge-m3 时一段约 1.5 KB（当时写的算一段，每条后记各一段），一万条短记录约 17 MB。备份不带它，删了能重算。
-- 看得见的记录每一段都有向量才用。差一段，这一次就整个照字面排，`found.vectors` 说明为什么、差几段。
-- 一段太长、服务收不下的，减半再试，最短到 200 字，只拿开头去算；后半截的意思没算进去，按字面找照旧整段都看。有几段是这样的，`refreshVectors` 写在 `truncated` 里（有的服务自己悄悄截短、不报错，那种数不到）；服务收得更长以后，它会看出来，自己重算。200 字也不收的记在 `failed` 里，按意思找就一直用不上。
-- 服务底下换了模型、名字没换的，先跑一次 `refreshVectors`，它认得出来，全部重算；正补着的时候换了，换过以后算的不存，报 `SEARCH_EMBED_FAILED`，再跑一次就好。
+- `embed` 会拿到各会话中可检索、需要补算的原文，不受本次查询的 `allows` 限制。封存的记录、助手发言不参与补算。**接外面的服务，就等于把它们发出去。**接本机的，要是开着 Node 的 `NODE_USE_ENV_PROXY` 又设了代理，把 `127.0.0.1` 写进 `NO_PROXY`，否则原文可能经过代理。
+- 记忆目录里会多一个 `meaning-vectors.v1.jsonl`。里面有向量、记录 id、哈希和模型信息，没有原文，但能反推出大概的意思，要跟正文一样放好。按 1024 维估算，一段约 1.5 KB（当时写的算一段，每条后记各一段），一万条没有后记的短记录约 15 MB。备份不带它，删了能重算。
+- 参与排名的记录每一段都有向量才用。差一段，这一次就整个照字面排，`found.vectors` 说明为什么、差几段。
+- 一段太长、服务收不下的，减半再试，最短到 200 字，只拿开头去算；后半截的意思没算进去，按字面找照旧整段都看。有几段是这样的，`refreshVectors` 写在 `truncated` 里（有的服务自己悄悄截短、不报错，那种数不到）；后续刷新会拿一段截短过的原文试探，能收更长时再尝试重算。200 字也不收的记在 `failed` 里，这段对本次查询可见且仍缺向量时，只按字面排。
+- 服务底下换了模型、名字没换的，先跑一次 `refreshVectors`，对照句的向量差异够大时会全部重算；补算时检测到换了模型，换过以后算的不存，报 `SEARCH_EMBED_FAILED`，再跑一次就好。
 - 问句里没有一个词对得上时，还是「没有找到」，不拿意思相近的来凑。
 - 撤回一条经历，它的向量一起删。封存的不送去算，算过以后才封存的，下次 `refreshVectors` 时清掉。0.47 和更早的版本不认识这个文件，用它们撤回的，也要等下次 `refreshVectors` 才清。
-- 在 bge-m3 上考过，推荐用它。multilingual-e5-small：一条记一件事的，中英都找得更全；一场对话逐句存的，接了没好处。只懂英文的模型别接中文的记忆。别的没试过。
+- 在 bge-m3 上考过，推荐用它。multilingual-e5-small：一条记一件事的，中英都找得更全；一场对话逐句存的，接了没好处。只懂英文的模型别接中文的记忆。
 - 头一回用一个模型，先拿中文、英文各十对意思一样的短句考它。哪种话它不认得，那种话的问句就照字面排（有汉字就算中文），`found.vectors` 的原因写 `language`；`refreshVectors` 返回的 `languages` 也写着，跑完就看得见。只拦得住完全不认得的；用 bge-m3、multilingual-e5-small、all-MiniLM 试过。
 
 用 MCP 或者本机 HTTP 服务的不用写代码：启动前设好 `THEN_LATER_EMBED_PORT`、`THEN_LATER_EMBED_MODEL` 两个环境变量，`memory_search` 就会自己补、自己用，见[也按意思找](adapters/mcp/README.md#也按意思找)。
@@ -228,12 +235,13 @@ const found = searchMemory(dir, question, { allows, vector, embedKind: 'bge-m3' 
 
 我们正在证明什么、证到了哪一步、哪些问题还没人做，都公开在 [ROADMAP](ROADMAP.md)。负结果也写在里面。想接哪一条，到对应的 issue 里留言就可以开始。第一次参与，可以从 [good first issue](https://github.com/firefly1office/then-later/labels/good%20first%20issue) 开始。
 
-现在开放的：中文口语问句召回 · 中文端到端对照 · 时间真实的中文评测集（已有第一版：[流年](https://github.com/zyssnhai/qi-liunian)、[回头看](https://github.com/firefly1office/lookingback-bench)） · 该拒答的题 · 十万条以上的可重建索引 · 书桌跨日续作 · 从模型内部看「记忆推动选择」
+现在开放的：中文口语问句召回 · 中文端到端对照 · 时间真实的中文评测集（已有第一版：[流年](https://github.com/zyssnhai/qi-liunian)、[回头看](https://github.com/firefly1office/lookingback-bench)） · 该拒答的题 · 十万条以上的可重建索引 · 书桌跨日续作 · 从模型内部看「记忆推动选择」 · 平常的对话里，什么能告诉角色它学对了
 
 ## 深入了解
 
 - [当时与后来的数据结构图](docs/assets/then-later.png) · [宿主与记忆库的分工](docs/host-boundary-zh.md)
 - [留白书桌](packages/desk/README.md)是独立的创作空间预览，支持预约和作品版本管理。[她的自由契约](packages/desk/AUTONOMY.md)
+- [then-later-learning](packages/learning/README.md) 是另一个单独的实验包：从对方真的做过的选择里，学两条像的旧事先拿哪一条，撤得回来。还没有证据说明它能找得更准，默认只旁观
 - [备份、恢复演练与体检](docs/scale-zh.md) · [全部文档](docs/README.md) · [English docs](docs/en/README.md)
 
 ## 许可证
@@ -245,6 +253,7 @@ const found = searchMemory(dir, question, { allows, vector, embedKind: 'bge-m3' 
 | 记忆核心 `then-later` 和记忆服务 `then-later-mcp` | [Core · MIT](packages/core/LICENSE) · [MCP · MIT](packages/mcp/LICENSE) |
 | 仓库里的其他部分：适配器、示例、工具、文档，还有 `whale-drafts`、`whale-emotion-intake` 两个小包 | [MIT](LICENSE)，另有标注的文件按各自许可使用 |
 | 留白书桌 `whale-desk`：`packages/desk` 里的全部内容，含 `whale-desk-mcp` 命令和一键接入包（需要 Node.js 22.13+） | [AGPL-3.0-only](packages/desk/LICENSE) · [书桌声明](packages/desk/NOTICE) |
+| 学习实验包 `then-later-learning`：`packages/learning` 里的全部内容 | [AGPL-3.0-only](packages/learning/LICENSE) · [学习包声明](packages/learning/NOTICE) |
 
 分发 MIT 代码的副本或实质性部分时，请保留版权和许可声明。第三方代码及评测材料的来源和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
 

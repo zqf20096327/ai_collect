@@ -38,8 +38,8 @@
 - **An MCP server** for Claude, Codex and other AI assistants.
 - **A Chrome extension** for the YouTube video in the current tab: one click downloads it as
   `.mp4` or `.mp3` with its own or translated subtitles, or shows translated subtitles on
-  YouTube's player while you watch. It works through the MCP server and saves every
-  translation, so you can pick it again later.
+  YouTube's player while you watch. Downloads need no AI assistant; new translations are
+  written by yours, and every one is saved, so you can pick it again later.
 
 ## Install
 
@@ -198,8 +198,9 @@ with `[mcp,claude]` and `ANTHROPIC_API_KEY`.
 
 The extension works on the YouTube video in the current tab:
 
-- it downloads the video as `.mp4` or `.mp3` in the highest quality, with the video's own
-  subtitles or with subtitles translated into one of 61 languages;
+- it downloads the video, also a Short, as `.mp4` or `.mp3` in the highest quality or the one
+  you pick, with the video's own subtitles or with subtitles translated into one of 61
+  languages;
 - it shows translated subtitles on YouTube's own player while you watch, also while they are
   still being translated;
 - it saves every translation as an `.srt` file, so when you open the video again you pick the
@@ -209,22 +210,38 @@ The extension works on the YouTube video in the current tab:
   <img src="https://raw.githubusercontent.com/U-C4N/U-transkript/main/docs/readme/extension.webp" alt="A video player with translated subtitles beside the extension's panel: its bulb is lit, four saved translations are listed, and each one that is picked shows its line on the player" width="100%">
 </p>
 
-It does none of the work itself: it is a remote control for the `utmax-mcp` that your AI
-assistant already runs, and a light bulb in its panel is lit while it is connected to it. So
-it needs no API key, and the files go to the same folder as the `download` tool's.
+It does none of the work itself: it is a remote control for the utmax on your computer, and a
+light bulb in its panel is lit while it is connected to it. When your AI assistant runs
+`utmax-mcp`, the panel uses that one. Otherwise Chrome starts utmax by itself while you need it,
+so downloads work without an assistant. Only a new translation needs your assistant (or
+`UTMAX_TRANSLATOR`). The files go to the same folder as the `download` tool's.
 
 The Chrome Web Store does not accept YouTube downloaders, so the extension is not there; you
-load it from a clone of this repository. It needs `utmax-mcp` 0.3.0 or newer, set up as above.
+load it from a clone of this repository. It needs utmax 0.3.0 or newer.
 
 1. Get the `extension` folder: `git clone https://github.com/U-C4N/U-transkript`, or download
    the repository as a ZIP and unpack it.
 2. Open `chrome://extensions` and turn on "Developer mode" (top right).
 3. Click "Load unpacked" and pick the `extension` folder.
 4. Pin utmax to the toolbar from the puzzle-piece menu.
+5. Install utmax and let Chrome start it. This is needed once; without it the extension works
+   only while your assistant runs `utmax-mcp`:
+
+   ```bash
+   uv tool install u-transcript-max   # in a clone: uv tool install --editable .
+   utmax-chrome install
+   ```
+
+`utmax-chrome install` registers utmax for your user account with Google Chrome (a small JSON
+file and, on Windows, a registry key under `HKEY_CURRENT_USER`), and only this extension may
+start it. `utmax-chrome uninstall` takes that back. Do not run it through `uvx`, whose copies
+are temporary. An `.mp3` needs ffmpeg on the `PATH`.
 
 Chrome runs the extension from that folder, so keep it; after a `git pull`, click the reload
-arrow on the extension's card. If Chrome asks whether utmax may connect to apps and services
-on this device, allow it: that is how the panel reaches `utmax-mcp`.
+arrow on the extension's card. A clone from before the extension had a fixed ID gets a second
+card once: remove the one that is turned off, and refresh the page if it keeps saying that it
+reloads. If Chrome asks whether utmax may connect to apps and services
+on this device, allow it: that is how the panel reaches utmax.
 
 A clone can be ahead of the release on PyPI. To run the `utmax-mcp` of the same clone, so that
 it always matches the extension, start it with `uv run` instead of `uvx`, for example in
@@ -237,6 +254,8 @@ claude mcp add --scope user utmax -- uv run --directory /path/to/U-transkript --
 On a video page, click the utmax icon. The panel shows the video's title and lets you pick:
 
 - **Format:** MP4 or MP3.
+- **Quality:** for an MP4, the best one or any smaller size the video has, such as 1080p or
+  720p; for an MP3, high (about 190 kbit/s) or small (about 115 kbit/s).
 - **Subtitles:** none, the video's own (embedded in the `.mp4`, an `.srt` next to the `.mp3`),
   or translated into a language from the list. A translated `.mp4` keeps the original track
   too, with the translation on by default.
@@ -248,8 +267,21 @@ On a video page, click the utmax icon. The panel shows the video's title and let
 
 The panel shows the progress of every job, also after you close it and open it again, and the
 file's path when it is done. A file that is already there ends the job at once as "Already
-downloaded", with "Download again" next to it. The panel remembers your choices. While the bulb
-is off, everything is disabled: start your assistant, and it starts `utmax-mcp` with it.
+downloaded", with "Download again" next to it. The panel remembers your choices.
+
+The best quality is named `{title} [{video_id}].mp4`. A quality you pick is a file of its own
+next to it, such as `{title} [{video_id}].720p.mp4` or `{title} [{video_id}].small.mp3`.
+
+**Without an assistant.** When you open the panel and nothing answers, it says "Starting utmax…"
+and is ready about a second later. A download goes on while the panel is closed; it stops when
+you quit Chrome, and "Download" goes on from where it stopped. A minute after the panel is
+closed and the last job is done, utmax ends, and an assistant's `utmax-mcp` that waits for the
+port takes over. The utmax that Chrome starts reads the settings above from your user account's
+environment variables, not from your assistant's MCP settings, so set `UTMAX_DOWNLOAD_DIR` there
+if you use another folder. "Translate to" is disabled without an assistant, and saved
+translations still show. To translate without one, install utmax with the provider's extra, such
+as `uv tool install "u-transcript-max[gemini]"`, and set `UTMAX_TRANSLATOR` and the provider's API
+key in those environment variables too.
 
 **Translations.** When the video has a track written by people in that language, it is used
 and nothing is translated; so is the video's own track, even auto-generated, when it is in
@@ -299,7 +331,7 @@ earlier") or the saved one ("used the saved translation"), and asks the assistan
 "Download", "Subtitles only" and "Show on video" in a language that is translated already, in
 any order and also after a restart, finish without the assistant.
 
-**The bridge.** The extension talks to `utmax-mcp` over HTTP on `127.0.0.1:47813`. The bridge
+**The bridge.** The extension talks to utmax over HTTP on `127.0.0.1:47813`. The bridge
 listens on that loopback address only and serves only browser extensions: web pages are
 refused. When two sessions run `utmax-mcp`, the first one holds the port and the next one takes
 it over when the first ends. `UTMAX_EXTENSION=0` turns the bridge off, and

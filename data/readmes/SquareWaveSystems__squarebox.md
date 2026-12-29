@@ -5,6 +5,10 @@
 Run the same terminal environment on your desktop, server, or Codespace.
 One-line install, interactive setup, and persistent tools and settings.
 
+Squarebox is the environment, not a sandbox: it gives you and your AI assistants a
+well-equipped place to work, on Docker or Podman. If an agent will run unattended, see
+[how to limit or isolate it](#running-agents-unattended).
+
 ![squarebox first-run setup](demo/squarebox-setup.gif)
 
 Install
@@ -165,6 +169,21 @@ See the [aliases](docs/usage.md#aliases),
 [keyboard shortcuts](docs/usage.md#keyboard-shortcuts), and
 [update details](docs/usage.md#updates-and-rebuilds).
 
+Running agents unattended
+-------------------------
+
+An agent in squarebox can reach the whole internet and use every login you have saved there.
+Before you let one work unsupervised, choose by what worries you:
+
+| Your concern | Use |
+|--------------|-----|
+| Untrusted code, leaked code, or keys the agent must never see | [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/): a separate kernel, a limited network, and keys that can stay on your host |
+| A misled agent misusing your logins | The [agent profile](docs/usage.md#agent-profile): a second squarebox with none of your logins |
+
+The agent profile isn't a sandbox: the agent can still reach the internet.
+[Running unattended AI agents](SECURITY.md#running-unattended-ai-agents) explains the
+difference, and the [comparison](docs/comparison.md) covers other tools.
+
 Uninstall
 ---------
 
@@ -183,13 +202,9 @@ See [uninstall options and recovery](docs/usage.md#uninstall-and-recovery).
 Security
 --------
 
-Squarebox is a development environment with access to your mounted files and
-credentials. SSH agent forwarding and SSH-directory mounts require explicit
-opt-in, and squarebox has memory and CPU limits. If you run AI agents unattended
-(Pi, or the `*-yolo` aliases), read
-[Running unattended AI agents](SECURITY.md#running-unattended-ai-agents) first.
-See [SECURITY.md](SECURITY.md) for SSH access, the trust model, artifact
-verification, and vulnerability reporting.
+Anything running in squarebox can use your workspace and the logins saved there. It gets no
+access to your SSH keys unless you opt in. See [SECURITY.md](SECURITY.md) for what squarebox
+can reach and how to report a vulnerability.
 
 Make it your own
 ----------------

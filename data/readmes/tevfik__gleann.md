@@ -208,6 +208,7 @@ gleann index build my-code --docs ./src --graph   # Index source code with call 
 gleann index build my-docs --docs ./docs          # Index technical documentation
 gleann index list                                 # List all indexes, status, and tags
 gleann index sync my-code                         # Incrementally update changed chunks & graph edges
+gleann index ingest notes --jsonl notes.jsonl     # Index records (tickets, commits, notes) instead of files
 gleann index compact my-code                      # Merge delta vectors & reclaim dead slots (0 re-embedding)
 gleann index migrate my-docs                      # Convert an index built by gleann v1.9 or earlier (see docs/releases/v1.20.0.md)
 gleann index watch my-code --docs ./src --graph   # Auto-sync index on file changes
@@ -266,7 +267,7 @@ gleann covers a lot of ground. This table says what is measured in CI on every c
 | A2A protocol | **Experimental** | Single-turn tasks only, no streaming; multi-turn is [RFC 007](docs/plans/007-a2a-multi-turn.md) |
 | Multimodal (images, audio, video) | **Experimental** | Needs an external multimodal model or plugin; not covered by the quality gates |
 | Web UI (`gleann serve`) | **Experimental** | Settings, chat and graph views; the CLI and TUI are the main interfaces |
-| FAISS backend (`-tags faiss`), Rust core (`-tags native`) | **Optional builds** | Not in the release binaries; build from source |
+| FAISS backend (`-tags faiss`) | **Optional build** | Not in the release binaries; build from source |
 
 Experimental features work, but their interfaces may change between minor versions.
 

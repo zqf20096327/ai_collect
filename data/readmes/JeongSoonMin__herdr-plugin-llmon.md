@@ -44,11 +44,14 @@ description = "LLMon split pane"
 
 | Tab | Key | Action |
 | --- | --- | --- |
-| Global | `Tab`, `1`, `2` | Switch `Models` / `Endpoints` tab |
+| Global | `Tab`, `1`, `2`, `3` | Switch `Models` / `Endpoints` / `Available` tab |
 | Models | `↑/↓`, `j/k` | Select model |
 | Models | `u`, `x`, `Enter` | Unload selected model (`y/N` confirm for local process stop) |
 | Models | `U` | Unload all loaded models (`y/N`) |
 | Models | `i` / `Space` / `r` | Toggle interval (`3s`/`10s`) / Pause / Refresh |
+| Available | `↑/↓`, `j/k` | Select model in the server catalog |
+| Available | `Enter`, `l` | Load selected model (`y/N` confirm when the endpoint already has loaded models — it switches) |
+| Available | `r` | Refresh the catalog |
 | Endpoints | `Space`, `e` | Enable / Disable endpoint |
 | Endpoints | `t` | Test connection |
 | Endpoints | `a` / `E` / `d` / `R` | Add / Edit / Delete custom / Reset defaults |
@@ -63,6 +66,12 @@ node bin/llmon.mjs               # interactive TUI
 node bin/llmon.mjs --once        # single snapshot
 node bin/llmon.mjs --once --json # JSON output
 node bin/llmon.mjs --unload-all  # unload all loaded models
+```
+
+## Development
+
+```sh
+npm test   # node --test tests/ (offline, stubbed fetch/exec)
 ```
 
 ## License

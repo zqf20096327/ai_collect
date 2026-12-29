@@ -453,7 +453,7 @@ Automatic non-task requests reject a semantic-only batch when scoped keyword ret
 
 A bare `Continue` also produces no automatic items when ordinary retrieval has no eligible match. This is the result of retrieval without broadening or fallback, not a phrase denylist; an explicit topic query can still retrieve eligible facts under the same access rules.
 
-With local plugin logging enabled, `inject.recall` records new/retained token estimates, duplicate counts, and bounded reason codes without content or identifiers. These measurements describe hook delivery, not provider usage or answer quality. Empty packs inject no headings; their artifact identity still distinguishes changed evaluations in Health. Rejected recall measurements do not trigger CLI fallback or mark a healthy Viewer unavailable.
+With local plugin logging enabled, `inject.recall` records new/retained token estimates, duplicate counts, and bounded reason codes without content or identifiers. These measurements describe hook delivery, not provider usage or answer quality. Empty packs inject no headings; their artifact identity still distinguishes changed evaluations in Health. Rejected recall measurements do not trigger CLI fallback or mark a healthy Viewer unavailable. When the Viewer answers that the database is busy, the plugin writes that usage record through the CLI and keeps using the Viewer.
 
 Health's collapsed **Automatic recall (advanced)** panel shows durable local duplicate hit rates, estimated injection tokens avoided, and metadata gaps. It summarizes at most the newest 1,000 eligible OpenCode retrieval attempts from the last 30 days, filtered to currently visible selected memories. Only recorded fresh evaluations enter the hit-rate denominator; old clients and failed recording mean unknown coverage, not zero savings. When host IDs are missing, evaluation identity uses local turn information rather than prompt text alone and resets at each reported session creation. See [measurement definitions and limits](docs/opencode-retained-recall.md#local-measurements).
 
@@ -564,7 +564,7 @@ This updates your OpenCode config to install the plugin and register the MCP ser
 
 Pi registers the same memory tools natively by default and does not need MCP. See [Pi extension](docs/plugin-reference.md#pi-extension).
 
-`memory_forget` marks a memory inactive in the selected database. The record stays in the database, and earlier copies may still be readable on other devices.
+`memory_forget` marks a memory inactive in the selected database. The record and its text stay in the database, and earlier copies may still be readable on other devices.
 
 By default OpenCode starts one `codemem mcp` process for each project directory. OpenCode 2.2.6 and later can share one process across projects (`pool: true`) when the server runs as `codemem mcp --caller-context required` and every project loads the codemem plugin, which tells the server which project each call came from. This is opt-in: run `codemem setup --opencode-only --opencode-mcp pooled` to write the shared entry, and the same command with `--opencode-mcp stdio` (the default) to go back. See [Shared MCP server](docs/plugin-reference.md#shared-mcp-server-on-opencode-2-opt-in) for the entry and its limits.
 

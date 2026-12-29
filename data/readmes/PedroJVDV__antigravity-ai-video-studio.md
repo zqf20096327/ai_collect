@@ -72,7 +72,21 @@ The agent opens the Studio preview, you scrub, comment in chat (*"lower the musi
 | `product-intro-video` | Product intro video workflow from website assets to HyperFrames render. |
 | `sound-fx-for-video` | Free SFX sourcing, Web Audio API synthesis, and audio integration for HyperFrames/HTML5. |
 
-### 4. Extended Skill Library (324 skills)
+### 4. Social Publishing
+| Component | Purpose |
+| :--- | :--- |
+| `scripts/social/meta_setup.py` | Exchanges your Meta app credentials (from a local `.env`) for long-lived Page tokens and writes a local, gitignored `accounts.json`. |
+| `scripts/social/publish_meta.py` | Publishes finished videos/images to Instagram Feed, Reels, Stories and Facebook through the Meta Graph API. |
+| `scripts/social/audit_ig.py` | Audits connected Instagram accounts and recent media. |
+| `scripts/social/image_to_music_video.py` | Turns a static image + music into an MP4 ready for feed/story publishing. |
+
+> [!TIP]
+> Make it yours: add your own always-on editorial rules (hook timing, silence thresholds, safe zones, loudness target, brand voice) as a rule file in `.agent/rules/`. This repository intentionally ships **no personal style rules** so each user can shape the agent to their own standards.
+
+> [!IMPORTANT]
+> Copy `scripts/social/accounts.example.json` → `accounts.json` (or run `meta_setup.py`). Both `.env` and `accounts.json` are gitignored, so your tokens never leave your machine.
+
+### 5. Extended Skill Library (324 skills)
 
 Beyond the core pipeline, the repository ships a large, categorized skill library that the agent loads **on demand** (only the `SKILL.md` that matches your request enters the context, keeping token usage low).
 

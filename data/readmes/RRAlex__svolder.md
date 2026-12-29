@@ -177,6 +177,11 @@ it is found.
     svolder web                   # the web UI, signed in; `web --qr` for a phone
     svolder daemon install        # keep every device connected for the whole login
 
+The web page is served over plain HTTP, on this computer alone until you put it on your network.
+`svolder web https on` adds a second, encrypted way in with a certificate svolder makes (your
+browser warns once, since nobody vouches for it) or with your own;
+[Over HTTPS](docs/usage/web-ui.md#over-https) has the details.
+
 No device at hand: `svolder tui --demo` runs the TUI on a fake device and a throwaway daemon, and
 touches nothing of yours. `make demo` adds `--host --web`: the same fake device with your computer's
 real audio (volume, player, EQ) and the web UI on a free port, for trying the themes with your own
@@ -206,7 +211,7 @@ for a Bifrost 3 on a computer called Desk, in the svolder theme: the faceplate w
 the input and the tone preset, and the EQ card with its curve, the five bands and the typed Hz, dB
 and Q fields of the selected band on the left; the scenes, the computer's chain of EQ, loudness,
 crossfeed, speakers and tube (with its on key, voicing list and Amount slider), and the device's
-other controls on the right"> <img src="docs/images/ha-phone.webp"
+other controls, Volume down and Volume up among them, on the right"> <img src="docs/images/ha-phone.webp"
 width="19%" alt="The same dashboard on a phone: the faceplate, the EQ card with its typed Hz, dB and
 Q fields, the scenes and the computer's chain, tube module included, in one column">
 

@@ -10,7 +10,7 @@ Edit in the browser on your own machine. Or tell Claude, Codex or Cursor what yo
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-17BCCF?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/hoodini/yuv-studio?style=flat-square&color=7A6BFF)](https://github.com/hoodini/yuv-studio/stargazers)
-[![MCP tools](https://img.shields.io/badge/MCP_tools-99-5DE1EE?style=flat-square)](docs/MCP.md)
+[![MCP tools](https://img.shields.io/badge/MCP_tools-114-5DE1EE?style=flat-square)](docs/MCP.md)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522-4645AA?style=flat-square)](https://nodejs.org)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-17BCCF?style=flat-square)](CONTRIBUTING.md)
 
@@ -34,11 +34,11 @@ Edit in the browser on your own machine. Or tell Claude, Codex or Cursor what yo
 
 Video editors were built for hands on a mouse. AI agents can write code, but they can't open Premiere.
 
-YUV.AI Studio makes **every edit an API call**. The same operations sit behind the editor, a REST API and 99 MCP tools, so an agent can do anything a person can do in the interface, and you see it happen on the timeline. When it's wrong, you undo it like any other edit.
+YUV.AI Studio makes **every edit an API call**. The same operations sit behind the editor, a REST API and 114 MCP tools, so an agent can do anything a person can do in the interface, and you see it happen on the timeline. When it's wrong, you undo it like any other edit.
 
 - **Yours.** It runs on `127.0.0.1`. Your footage never leaves your computer unless you choose a cloud service.
 - **Agent-native.** Not a chat bolted onto an editor: the editor *is* the API.
-- **Free, all of it.** Everything that runs on your computer is free: the editor, the automatic edits, customers and styles, all 99 MCP tools. AGPL-3.0, no watermark, no account, no credits, no export limits. Only what runs on our cloud is paid.
+- **Free, all of it.** Everything that runs on your computer is free: the editor, the automatic edits, customers and styles, all 114 MCP tools. AGPL-3.0, no watermark, no account, no credits, no export limits. Only what runs on our cloud is paid.
 - **Hebrew and English.** Right-to-left captions done right, word-by-word highlight, in both languages.
 
 I released it on my birthday, 23 November 2026, as a gift to everyone who makes videos. If it saves you an evening, [a ⭐ helps other people find it](https://github.com/hoodini/yuv-studio/stargazers).
@@ -79,7 +79,7 @@ Import ~/Videos/launch.mp4, cut the silences, add Hebrew captions with word high
 put a big title at the start, punch in on the demo at 0:42, and export for Reels.
 ```
 
-No agent? The editor has its own AI chat: bring a key for Claude, OpenAI, Grok, Groq, OpenRouter or Together, or run a local model with Ollama or LM Studio. Big edits wait for your approval of the plan, and every change comes back as a review you can keep or take back one by one.
+No agent? The editor has its own AI chat: bring a key for Claude, OpenAI, Grok, Groq, OpenRouter or Together, or run a local model with Ollama or LM Studio. No key? The automatic edits can think with your own GitHub Copilot or Codex on this computer. Big edits wait for your approval of the plan, and every change comes back as a review you can keep or take back one by one.
 
 ## 🎬 What it does
 
@@ -97,7 +97,7 @@ No agent? The editor has its own AI chat: bring a key for Claude, OpenAI, Grok, 
 | 🎨 **Brand kits** | Your logo, colours and fonts once; every title, caption, intro and outro follows them, in every project. One kit per client. |
 | 🧩 **Ready-made templates** | YouTube video, Reel · Short · TikTok, Podcast clip, Tutorial, Feed post: the canvas, layout, captions and titles in place, in your brand. |
 | 🤖 **AI agent** | A chat inside the editor that edits while you watch. Its replies stream word by word, and a live line shows what it is doing (thinking, writing, running a tool), the seconds and the tokens. A glow around the frame and a guided cursor show each step. Plans to approve, changes to review. |
-| 🔌 **MCP + REST** | 99 MCP tools and a REST API over the same operations. Claude Code, Claude Desktop, Codex, Cursor, VS Code, Gemini CLI. |
+| 🔌 **MCP + REST** | 114 MCP tools and a REST API over the same operations. Claude Code, Claude Desktop, Codex, Cursor, VS Code, Gemini CLI. |
 | 💬 **Captions** | Hebrew and English, transcribed locally (faster-whisper) or in the cloud. Word-by-word highlight, 9 styles, an editor to fix mistakes. Captions follow your cuts. |
 | 🌍 **Translated captions** | Into Hebrew, English, Spanish, French, German, Italian, Portuguese or Russian, timing kept. Two languages at once: the translation sits just under the main captions, smaller and lighter (in capitals for Latin-script languages). Every caption layer can be picked and removed. |
 | 🎙️ **Voice** | Narration from text in Hebrew or English. A voice library, or clone your own from a clip you choose. |
@@ -124,6 +124,8 @@ Upload, press **Edit it for me**, and get a finished video. What comes out is a 
 | 🧑‍🎤 **Text behind the speaker** | Titles between the person and the background, no green screen. |
 | 🎙️ **Voice-over with a teleprompter** | Record the narration in the studio while the script scrolls. |
 | 📤 **Publishing center** | Queue posts that wait for your approval, then go out now, at your weekly slots or when you choose; a Telegram bot to approve from the phone. Uses your own app keys for each network. |
+| 👀 **Agents that see** | Send the open video to Codex, Claude, Copilot, Grok or Muse on your own plan. The agent looks at the finished frames, edits, looks again, and reports back; you review the changes. It works the other way too: an agent can send what it made into the studio in one step. |
+| 📈 **Results** | How every published video did on Instagram and YouTube, each one against your own usual, and what went together with doing better, with the videos behind it. It says so when there are not enough videos to tell. Your agent can answer with it too, with a chart inside the chat. |
 | 💡 **Taste** | Your standing rules ("open on a question", "no music under Torah classes") and pronunciation fixes hold in every automatic edit. |
 
 All of it is an MCP tool too: `edit_for_me`, `make_ready_clips`, `create_client`, `set_house_style`, `save_look_from_project`... Tell your agent *"make three clips from this class in Studio Noga's style"* and watch the editor fill up.
@@ -175,7 +177,7 @@ flowchart LR
   end
 
   you -- "UI" --> gate
-  agent -- "/mcp · 99 tools" --> gate
+  agent -- "/mcp · 114 tools" --> gate
   script -- "/api" --> gate
 
   ops -- "live events" --> you
@@ -204,12 +206,13 @@ Projects, uploads, exports and settings live in `data/`, which is not committed.
 
 | | |
 |---|---|
-| [What's new](CHANGELOG.md) | What changed in each version |
+| [Everything the studio can do](docs/FEATURES.md) · [עברית](docs/FEATURES.he.md) | Each feature, where it is, and whether it needs connecting |
+| [What's new](CHANGELOG.md) · [עברית](docs/RELEASE_NOTES.he.md) | What changed in each version |
 | [Using the editor](docs/USER_GUIDE.md) | Cutting, layers, captions, shortcuts |
 | [Transcription](docs/TRANSCRIPTION.md) | Local Whisper, cloud providers, fixing captions |
 | [Voice and AI clips](docs/VOICE.md) | Narration and voice cloning, importing generated clips by link |
 | [AI agent](docs/AGENT.md) | The chat in the editor, providers and keys, plans, reviewing its changes |
-| [MCP server](docs/MCP.md) | Connect an AI client; the 99 tools; example prompts |
+| [MCP server](docs/MCP.md) | Connect an AI client; the 114 tools; example prompts |
 | [REST API](docs/API.md) | Endpoints and edit operations |
 | [Use it from anywhere](docs/REMOTE.md) | A private address on your own domain through a Cloudflare Tunnel |
 | [Architecture](docs/ARCHITECTURE.md) | Diagrams of the logic and the infrastructure |
@@ -229,6 +232,7 @@ YUV.AI Studio is free and open-source software under the **[GNU Affero General P
 
 - **Need other terms?** A commercial license is available for companies that want to embed the studio in a closed product or offer it as a service without the AGPL's obligations. Open an issue or contact YUV.AI.
 - **Hosted version.** A hosted YUV.AI Studio, with rendering, transcription and the agent ready to use and nothing to install, is in the works.
+- **Who owns what.** Ownership, the commercial license and every third-party part: [docs/LICENSING.md](docs/LICENSING.md).
 - **Name and logo.** "YUV.AI" and "YUV.AI Studio" and the YUV.AI logos are trademarks, not covered by the AGPL; forks need their own name. See [TRADEMARK.md](TRADEMARK.md).
 
 ## ⭐ Star history

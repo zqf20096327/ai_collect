@@ -35,7 +35,7 @@
 
 ## Features
 
-- **Multi-Source Discovery & Daily GitHub Sync**: Combines the built-in curated catalog, daily automated GitHub-synced community catalog (`data/catalog-snapshot.json` / `plugins.json`), live npm discovery (`keywords: agy-plugin` / `antigravity-plugin`), and user-added remote HTTPS or local JSON catalogs.
+- **Multi-Source Discovery & Decoupled Daily Catalog**: Combines the built-in curated catalog, live daily-synced community catalog from [`Yawanaika/agy-market-catalog`](https://github.com/Yawanaika/agy-market-catalog) (with local `catalog-cache.json` persistence, jsDelivr/Pages/raw multi-mirror failover, and automatic background sync on console open), live npm discovery (`keywords: agy-plugin` / `antigravity-plugin`), and user-added remote HTTPS or local JSON catalogs.
 - **Smart Bilingual Search & Recommendations**: Natural-language filler stripping, CJK bigram + synonym expansion (`find_plugin`), and personalized "Recommended for You" based on installed and bookmarked plugins.
 - **Rich Plugin Preview & Release Notes**: Screenshot carousel with Lightbox, sanitized Markdown README preview, inline Release Notes & recent commits modal, periodic background update checks (`0|6|12|72|168`h), and unified GitHub Discussions (giscus) comments.
 - **Pre-Install Static Capability & Compatibility Checks**:

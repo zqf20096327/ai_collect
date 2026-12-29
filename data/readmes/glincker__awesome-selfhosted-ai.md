@@ -14,11 +14,11 @@ Open-source AI you can run on your own hardware or server.
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Projects](https://img.shields.io/badge/projects-331-E8650A?style=flat-square)](#contents)
 [![Active](https://img.shields.io/badge/active_in_90d-96%25-brightgreen?style=flat-square)](LIVE.md)
-[![Stars](https://img.shields.io/badge/combined_stars-11.2M-E8650A?style=flat-square)](LIVE.md)
+[![Stars](https://img.shields.io/badge/combined_stars-11.3M-E8650A?style=flat-square)](LIVE.md)
 [![Unmaintained](https://img.shields.io/badge/unmaintained-9-lightgrey?style=flat-square)](UNMAINTAINED.md)
 [![Last commit](https://img.shields.io/github/last-commit/glincker/awesome-selfhosted-ai?style=flat-square&color=E8650A)](https://github.com/glincker/awesome-selfhosted-ai/commits/main)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
-[![Refreshed](https://img.shields.io/badge/refreshed-2026--12--21-blue?style=flat-square)](LIVE.md)
+[![Refreshed](https://img.shields.io/badge/refreshed-2026--12--28-blue?style=flat-square)](LIVE.md)
 
 [Contents](#contents) · [Live health table](LIVE.md) · [Unmaintained](UNMAINTAINED.md) · [Submit a project](CONTRIBUTING.md)
 
@@ -37,14 +37,14 @@ Open-source AI you can run on your own hardware or server.
 - [Image and Video Generation](#image-and-video-generation) (13)
 - [LLM Runtimes and Inference](#llm-runtimes-and-inference) (38)
 - [MCP Servers and Gateways](#mcp-servers-and-gateways) (21)
-- [Model Gateways and Routers](#model-gateways-and-routers) (11)
+- [Model Gateways and Routers](#model-gateways-and-routers) (12)
 - [Observability and Evals](#observability-and-evals) (19)
 - [RAG and Vector Databases](#rag-and-vector-databases) (24)
 - [Search and Knowledge](#search-and-knowledge) (14)
 - [Speech and Audio](#speech-and-audio) (16)
 - [Vision and Multimodal](#vision-and-multimodal) (5)
 - [Voice Agents](#voice-agents) (5)
-- [Rising](#rising) (33)
+- [Rising](#rising) (32)
 - [Source-Available](#source-available) (26)
 
 ## Agents and Automation
@@ -265,6 +265,7 @@ Open-source AI you can run on your own hardware or server.
 - [New API](https://github.com/QuantumNous/new-api) - AI model gateway that fronts many upstream providers behind one key with quotas and billing.
 - [optillm](https://github.com/algorithmicsuperintelligence/optillm) - Optimizing inference proxy that adds routing, load balancing and failover across multiple LLM providers.
 - [Switchyard](https://github.com/NVIDIA-NeMo/Switchyard) - Rust proxy that routes traffic across LLM providers while keeping OpenAI and Anthropic API compatibility.
+- [YoloRouter](https://github.com/yolorouter/yolorouter) - Self-hosted OpenAI-compatible LLM gateway with provider failover and key rotation.
 
 ## Observability and Evals
 
@@ -402,7 +403,6 @@ New projects under 500 stars that are worth watching. They move to their categor
 - [ScribeCrate](https://github.com/hwdsl2/scribecrate) - Self-hosted Whisper speech-to-text server powered by faster-whisper. (Speech and Audio)
 - [Verre](https://github.com/EveningStudy/verre) - Desktop app and self-hostable web server that puts coding agent CLIs like Claude Code and Codex in one interface. (Agents and Automation)
 - [VoicEra](https://github.com/COSS-India/VoicEra) - Voice AI building block with telephony integration and real-time speech processing. (Voice Agents)
-- [YoloRouter](https://github.com/yolorouter/yolorouter) - Self-hosted OpenAI-compatible LLM gateway with provider failover and key rotation. (Model Gateways and Routers)
 - [zx-bench](https://github.com/suncityldp/zx-bench) - Local LLM benchmarking platform with versioned datasets and deterministic scoring. (Observability and Evals)
 
 ## Source-Available

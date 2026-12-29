@@ -11,7 +11,7 @@ English | [简体中文](./README.zh-CN.md) · [Quickstart](#installation) · [F
 [![CI](https://github.com/wilson1030/riglock/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/wilson1030/riglock/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/wilson1030/riglock?style=flat-square)](https://github.com/wilson1030/riglock/releases/latest)
 [![npm](https://img.shields.io/npm/v/@wilson1030/riglock?style=flat-square)](https://www.npmjs.com/package/@wilson1030/riglock)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/trust-flow-dark.svg">
@@ -32,10 +32,10 @@ npx @wilson1030/riglock check  # 0-token static check, zero writes
 
 ### Use in GitHub Actions (5 lines)
 
-Run 0-token static guardrails (`mode: check`) or PR proof-envelope verification (`mode: ci-verify`) on Linux, macOS, or Windows runners without installing packages from PyPI or npm. Use the floating minor tag `@v0.3` (tracks `0.3.x` patches only) or pin an exact release tag `@v0.3.3`:
+Run 0-token static guardrails (`mode: check`) or PR proof-envelope verification (`mode: ci-verify`) on Linux, macOS, or Windows runners without installing packages from PyPI or npm. Use the floating minor tag `@v0.5` (tracks `0.5.x` patches only) or pin an exact release tag `@v0.5.1`:
 
 ```yaml
-- uses: Wilson1030/RigLock@v0.3
+- uses: Wilson1030/RigLock@v0.5
   with:
     mode: check        # default: 0-token static guardrails
     # mode: ci-verify  # verify riglock-proof-v1 on pull requests
@@ -98,20 +98,20 @@ Interactive setup offers two default-No choices after applying the configuration
 <details>
 <summary>Download and Verify an Archive Manually, or Clone from Source</summary>
 
-Download `riglock-v0.3.3.tar.gz` (macOS/Linux) or `riglock-v0.3.3.zip` (Windows) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/Wilson1030/RigLock/releases/tag/v0.3.3).
+Download `riglock-v0.5.1.tar.gz` (macOS/Linux) or `riglock-v0.5.1.zip` (Windows) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/Wilson1030/RigLock/releases/tag/v0.5.1).
 
 ```sh
 # macOS / Linux
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf riglock-v0.3.3.tar.gz && cd riglock-v0.3.3
+tar -xzf riglock-v0.5.1.tar.gz && cd riglock-v0.5.1
 ./install.sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash -Algorithm SHA256 .\riglock-v0.3.3.zip
-Expand-Archive .\riglock-v0.3.3.zip -DestinationPath .
-cd riglock-v0.3.3
+Get-FileHash -Algorithm SHA256 .\riglock-v0.5.1.zip
+Expand-Archive .\riglock-v0.5.1.zip -DestinationPath .
+cd riglock-v0.5.1
 .\install.ps1
 ```
 
@@ -349,4 +349,6 @@ RigLock's Git hook runs with `--spine auto`. By default, the built-in 0-dependen
 
 ## License
 
-[MIT](LICENSE).
+Dual-licensed under your choice of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) (`MIT OR Apache-2.0`).
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in RigLock shall be dual licensed as `MIT OR Apache-2.0`, without any additional terms or conditions.

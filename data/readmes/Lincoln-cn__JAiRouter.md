@@ -47,8 +47,8 @@ product:         JAiRouter
 repository:      Lincoln-cn/JAiRouter
 checkout_dir:    model-router            # the local/git directory name differs from the product name
 artifact:        model-router            # Maven artifactId
-project_version: 3.11.2                   # pom.xml
-latest_release:  v3.11.2 (2026-12-26)
+project_version: 3.12.1                   # pom.xml
+latest_release:  v3.12.1 (2026-12-29)
 stack:
   backend:  Java 17 + Spring Boot 4.1.4 (WebFlux / reactive)
   frontend: Vue 3 + TypeScript + Vite, bilingual zh-CN / en-US
@@ -497,7 +497,13 @@ instance's own configuration, so what you copy is what this gateway actually ser
 
 ## Status
 
-**Latest release: v3.10.2 (2026-12-17).** Per-release notes, upgrade notes and known limits live in the
+**Latest release: v3.12.1 (2026-12-29).** It adds image input to Playground chat (PNG/JPEG/WebP/GIF, click, drag
+or paste, previews and removal, a 10 MiB complete-request cap, and sanitized placeholders after refresh or a
+session switch) and fixes Playground streaming generation parameters, tool-call history on the
+OpenAI-compatible entry point, first configuration saving on a fresh database, generic-entry rate-limit
+validation, and concurrent cost-budget alerts. Next release: **v3.13** (planned), focused on custom alerts
+and business metrics analysis.
+Per-release notes, upgrade notes and known limits live in the
 [changelog](docs/en/reference/changelog.md); downloads and container tags are on
 [Releases](https://github.com/Lincoln-cn/JAiRouter/releases).
 

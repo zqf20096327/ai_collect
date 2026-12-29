@@ -5,6 +5,12 @@
 One of your AI apps, the planner, runs the task the way you would: it hands whole sessions to your AI apps, including
 Deep Research, Claude Cowork and web chats no CLI reaches, reads what comes back, and decides the next step.
 
+![The Lean proof task with sample data: Deep Research checks the literature, ChatGPT and DeepSeek answer Claude Code's build errors, the planner asks you once, and the build passes](docs/images/demo-desktop.gif)
+
+**[Download for macOS (Apple silicon)](../../releases/latest)** · [Getting started](docs/getting-started.md) ·
+[FAQ](docs/faq.md) · [Supported products](docs/providers.md). Free and open source. This is an early version: an
+[issue](../../issues) is welcome, even if you got stuck installing.
+
 For example, to formalize part of the proof in [a December 2025 paper](https://arxiv.org/abs/2512.14575) in Lean, its
 author had Claude Code write the whole Lean file. On tricky steps they pasted Claude's summary of the progress and
 the Lean file into ChatGPT, then pasted its answer back. Here you describe that task once: the planner gives the Lean
@@ -15,12 +21,8 @@ The same goes for work with no code in it: Deep Research gathers the evidence fo
 the memo, and Grok and Kimi each give a second opinion on the file it wrote.
 
 It works with ChatGPT, Claude, Gemini, Grok, Kimi, GLM and DeepSeek in your signed-in Chrome (free tiers included),
-and with Claude Code, Codex and Antigravity on your Mac. No API keys.
-
-Free and open source, for macOS. [Getting started](docs/getting-started.md) · [FAQ](docs/faq.md) ·
-[Supported products](docs/providers.md) · [Contributing](CONTRIBUTING.md)
-
-![The Lean proof task with sample data: Deep Research checks the literature, ChatGPT and DeepSeek answer Claude Code's build errors, the planner asks you once, and the build passes](docs/images/demo-desktop.gif)
+and with Claude Code, Codex and Antigravity on your Mac. No API keys, and your accounts stay yours: no cookies or
+tokens read.
 
 ## Examples
 

@@ -10,7 +10,7 @@ a React frontend.
 
 ![Stack](https://img.shields.io/badge/Rust-Axum-orange) ![Stack](https://img.shields.io/badge/React_19-TypeScript-blue) ![Stack](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4) ![Stack](https://img.shields.io/badge/Vite_8-646CFF) ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Spark Dashboard](./docs/spark-dashboard-demo-0-21-0.gif)
+![Spark Dashboard](./docs/spark-dashboard-demo.gif)
 
 ## Quick Start
 
@@ -75,7 +75,7 @@ for details on what each script does.
 **Hardware Monitoring** (sampled every 500 ms via NVML, sysinfo, procfs)
 - GPU utilization, temperature, power draw, clock frequencies, fan speed, PCIe throughput
 - GPU event detection — thermal throttling, hardware slowdown, power brake
-- CPU aggregate and per-core utilization with heatmap
+- CPU aggregate and per-core utilization
 - Memory breakdown — CPU RAM and GPU VRAM separately on discrete-GPU hosts,
   or a single unified pool on systems where CPU and GPU share memory
   (e.g. DGX Spark GB10, GH200)
@@ -85,10 +85,11 @@ for details on what each script does.
 - Tokens per second (generation + prompt)
 - Time to first token, inter-token latency, end-to-end latency, queue time
 - Active/queued requests, batch size, request slots in use
-- Where a mixture-of-experts model keeps its experts (GPU cache, host RAM)
+- Where a mixture-of-experts model keeps its experts (GPU cache, host RAM), and a
+  map of them that lights up as they are used
 - KV cache utilization, prefix cache hit rate
 - Automatic engine discovery via process scan and Docker API
-- SLO Goodput
+- SLO goodput
 
 **Ollama** is detected and shown, but has no metric panels: it exposes no
 server-side metrics, so there is nothing to chart and no flag that adds any.
@@ -107,6 +108,11 @@ and go, and one with nothing loaded is running and idle.
   silently showing a different one
 - With several engines on a host, each panel names the one it is showing and
   marks the provider of the model it is serving
+- The Engine panel shows each model's provider logo from Hugging Face, its
+  official name and, under *Model ID*, the id the engine serves it under, which a
+  request has to name. Beside them are the status, provider, engine, device and
+  what is known of the weights. The engine's own icon stands in for a logo that
+  is unknown or fails to load (see [Model names and logos](#model-names-and-logos))
 
 **Dashboard** (arranged by you, stored on the server)
 
@@ -115,12 +121,14 @@ page is whatever set of panels you choose to put on it.
 
 - **Edit mode** — *Edit layout* to drag, resize, add and remove; live motion
   freezes while you work, and *Save layout* or *Discard* ends the session.
-  Outside it panels are fully interactive and never move. On a phone you can
-  still add, remove, retitle and save; moving and resizing wait for a wider
-  screen
+  Outside it panels are fully interactive and never move. On a phone, hold a
+  panel's header and drag it up or down the column, or press its arrows. The
+  phone keeps that order for itself and your desktop layout stays as it is.
+  Resizing waits for a wider screen
 - **A palette of every metric** — click a type and it lands in the first free
-  slot; in edit mode, the X on a panel's frame takes it off the page again, and
-  *Undo* in the edit bar puts the last one removed back
+  slot. In edit mode, the bin on a panel's frame, or *Remove panel* in its
+  settings on a narrow panel, takes it off the page again, and *Undo* in the edit
+  bar puts the last one removed back
 - **Named pages, each with its own URL** — a training view and an idle health
   view kept side by side rather than one compromise. Point a wall display at a
   page's URL and it returns to that page after a reboot
@@ -134,27 +142,49 @@ page is whatever set of panels you choose to put on it.
   panels through all models and each running engine every 3–20 s, without
   changing what anyone else sees. See
   [Rotating between engines](#rotating-between-engines)
-- **Per-panel settings** — retitle it, choose its time window (5m / 10m / 15m),
-  or pin it to a specific GPU or engine instead of following the page
+- **A chart type per panel** — figure, gauge, level, line, area, columns, stacked
+  area, heatmap, cells or table. The panel's settings offer the types its data can
+  fill, and *Auto* is the one recommended for it. See
+  [Choosing how a panel is drawn](#choosing-how-a-panel-is-drawn)
+- **Per-panel settings** — choose which series it shows, their colors, whether
+  its token totals are shortened and its time window (5, 10 or 15 min), retitle
+  it, or pin it to a specific GPU or engine instead of following the page
+- **Latency statistic** — average, p50, p95 or p99, chosen in a latency panel.
+  One choice holds for every panel, and your browser keeps it
+- **Alarms in the header** — every panel of the page with a value above its limit
+  now, worst first. Click one to go to its panel
+- **A status dot beside the clock** — green while values arrive and none is over
+  a limit, a ring while nothing is known, and a warning or critical icon once
+  a value is over a limit or the connection is lost. Click it for the limits of
+  the page, the connection and the dashboard's version
+- **Colors of your own** — Classic, the plain default, or another preset for the
+  whole dashboard, your own background, accent and series colors, or one color
+  for one series. See
+  [Choosing colors](#choosing-colors)
+- **Day and Night themes** — the dashboard follows your system until you pick one
+  in the header, and your browser keeps the choice
 - **Fits the viewport** on desktop with no scrolling; stacks into one column on
-  a phone, derived from your desktop arrangement rather than authored twice
+  a phone, in the reading order of your desktop arrangement until you give it
+  one of its own
 - **Saved on the server**, shared by everyone who opens the instance, and
   outliving restarts, upgrades and container replacement
 - **Figures that outlast a restart** — token and request totals, averages,
   latencies and goodput are kept per model across engine and dashboard
   restarts, until you reset them. See [Per-model retention](#per-model-retention)
 - 15-minute rolling history, kept by the server so a page opens with its charts
-  filled; line charts that scroll between samples, arc gauges, per-core heatmap
-- Connection status badge, staleness detection, auto-reconnect
+  filled. Charts scroll between samples, and pointing at one marks the same moment
+  on every chart of the page
+- Automatic reconnect. The header says when the connection is lost or no new values
+  arrive, and which moment the values on screen are from
 
 Every panel the palette offers:
 
 | Group | Binds to | Panels |
 | --- | --- | --- |
-| Per-GPU hardware | One GPU, by NVML index | GPU Utilization, GPU Temp, GPU Power, GPU Clock, GPU Memory, GPU Fan, GPU PCIe, GPU Events |
-| Host-wide hardware | Nothing | CPU, CPU Cores, Memory, Disk I/O, Network |
-| Engines | One engine, by endpoint | Engine, Prefill Throughput, Decode Throughput, Latency, SLO Goodput, Requests, Cache, Speculative Decoding, Experts, Inference Requests, Logs |
-| Engines | Nothing — every engine at once | All Engines |
+| Per-GPU hardware | One GPU, by NVML index | GPU utilization, GPU temperature, GPU power, GPU clock, GPU memory, GPU fan, GPU PCIe, GPU events |
+| Host-wide hardware | Nothing | CPU utilization, CPU cores, Memory, Disk I/O, Network |
+| Engines | One engine, by endpoint | Engine, Prefill throughput, Decode throughput, Latency, SLO goodput, Requests, Cache, Speculative decoding, Experts, Expert activity, Inference requests, Logs |
+| Engines | Nothing — every engine at once | All engines |
 
 ## Architecture
 
@@ -167,8 +197,8 @@ Every panel the palette offers:
 │  │  (GPU/CPU/mem/…) ─┼──▶ feed ─▶ ws_handler ──▶ client │  ├─ metrics store  │
 │  └─ engine_collector │                                  │  └─ circular bufs  │
 │     (vLLM/Docker)    │                                  │                    │
-│                      │  Static files (rust-embed)       │  Recharts, Tailwind│
-│  Axum router         │ ◀──── production only ─────────  │  shadcn/ui         │
+│                      │  Static files (rust-embed)       │  Tailwind CSS      │
+│  Axum router         │ ◀──── production only ─────────  │  gridstack         │
 └──────────────────────┘                                  └────────────────────┘
   Linux host (e.g. DGX Spark)                                  Browser
 ```
@@ -262,7 +292,7 @@ sudo spark-dashboard service status       # same as `systemctl status`
 Optional overrides live in `/etc/spark-dashboard/config.env` — set
 `SPARK_DASHBOARD_PORT`, `SPARK_DASHBOARD_BIND`, `SPARK_DASHBOARD_POLL_INTERVAL`,
 `SPARK_DASHBOARD_GPU_INDEX`, `SPARK_DASHBOARD_STATE_DIR`,
-`SPARK_DASHBOARD_PROVIDER_API_KEY`, `RUST_LOG`, or any other variable listed
+`SPARK_DASHBOARD_PROVIDER_API_KEY`, `HF_HUB_OFFLINE`, `RUST_LOG`, or any other variable listed
 under [CLI options](#cli-options), then `sudo systemctl restart spark-dashboard`.
 
 ### Upgrade
@@ -424,8 +454,7 @@ for `Qwen4ExpForCausalLM`, `Qwen3_5ForCausalLM` and `Qwen3_5MoeForCausalLM` it
 counts the evictable pages, which are taken off; for `Inkling2LoopForCausalLM`
 it leaves them out already. For any other architecture, and until the
 dashboard has read it, KV cache utilization stays blank. The model name comes
-from `/v1/models`; the provider avatar appears only when the model is loaded
-from a Hugging Face hub-cache path. infernix has no `--demo` simulator.
+from `/v1/models`. infernix has no `--demo` simulator.
 
 Hibana (`hibana serve`) is detected with no configuration: a host process
 running `hibana serve` (or `sharar serve`, its former name) — on its own or
@@ -484,9 +513,16 @@ requests they cover. Serving a mixture-of-experts model, it also fills the Exper
 panel: how many of the routed experts its GPU expert cache holds, the GPU
 memory that cache takes, and the host RAM their copy takes. On a GB10 both come
 out of the one unified memory pool; the panel shows them side by side and never
-adds them up. The dashboard never reads Basalt's state stream, request
-monitor, `/status` or logs. Basalt has no `--demo` simulator. Notes on its
-routes and metrics are in [docs/engines/basalt.md](docs/engines/basalt.md).
+adds them up. The Expert activity panel, which you add to a page from the palette,
+is a map of the same experts: a cell lights up while the model looks its experts up
+and cools down after. Basalt
+v0.7.3 and later send up to 576 cells that hold them all, 17 or 18 of 10,240 to a
+cell. v0.7.2 sends one expert to a cell, 640 of them as a sample. While all
+experts are in the GPU cache it counts no lookups, and the map stays dark; update
+Basalt to see them. For a dense model both panels say "not reported". The dashboard
+never reads Basalt's state stream, request monitor, `/status` or logs. Basalt has
+no `--demo` simulator. Notes on its routes and metrics are in
+[docs/engines/basalt.md](docs/engines/basalt.md).
 
 TensorRT-LLM (`trtllm-serve`) is detected with no configuration: a host
 process running `trtllm-serve` (by any path, as its console script under
@@ -629,6 +665,34 @@ engines too. Model info is resolved from `/v1/models` once and cached —
 re-resolved only on engine restart or every 10 minutes — so an auth-gated
 engine is no longer hit on every poll tick.
 
+### Model names and logos
+
+The dashboard shows which published model an engine serves and who made it, for
+every engine type: an infernix that serves `qwen4-35b-a3b` from
+`Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix.infernix` shows Qwen4-35B-A3B and Qwen's
+logo. It asks Hugging Face, with these clues, best first:
+
+1. a repo: the one on the engine's command line or in its hub-cache path, what
+   vLLM says it loaded, an Ollama model from `hf.co/`, or a served name that is a repo
+2. the name of the model file or directory on the engine's command line
+3. the name the engine serves the model under, such as Ollama's `qwen3:8b`
+
+A quantized copy or a re-upload counts as the model it is a copy of, and a
+finetune as its own maker's model. A name must equal the published one, but for
+case, separators, quantization endings, and words commonly left out, such as
+`instruct`. A name with no equal stays as it is served, and so does one without
+a digit, such as the alias `spark-local-small`.
+
+**A model's name or file name is sent to huggingface.co to find it**, private
+ones too. Of a path only the last part is sent, never its directories. The one
+exception is a model directory given as a relative path of two parts
+(`models/my-model`), which looks like a repo and is sent whole. A model file
+(`models/my-model.gguf`) never is. Each clue is asked once per dashboard start,
+and again after a minute if that failed. To send nothing at all, set
+`HF_HUB_OFFLINE=1` in the dashboard's own environment (not the engine's). The
+official names, the logos and the model details from Hugging Face then stay
+empty, and everything else works.
+
 ### Dashboard configuration API
 
 The dashboard configuration is a single document shared by everyone who opens
@@ -747,9 +811,10 @@ A configuration holds any number of named **pages** — separate arrangements of
 panels, kept side by side rather than one being chosen permanently. They are
 switched between from the tabs in the header and added from the **+** after the
 last tab; tabs that do not fit the header move into an overflow menu rather than
-pushing it out of shape. On a screen 640 px wide or less the header is only the
-title and a menu button; the pages, **Add page** and the connection status are in
-the menu, and a dot on the button says when the connection is lost. The page in
+pushing it out of shape. On a screen 640 px wide or less the header is only a
+menu button, the page's name, the status dot and the time; the pages,
+**Add page** and the page's own controls are in the menu, and the alarms or a
+lost connection stand below the header. While a layout is being edited the header is the edit bar. The page in
 view is renamed, moved and deleted from its **Page config**, beside *Edit
 layout*. **Move left** and **Move right** swap it with the tab beside it and
 store the new order at once; the page keeps its URL.
@@ -809,11 +874,11 @@ page, and the page answers what it follows — which is what lets one saved
 arrangement be correct on a laptop running a single engine and on a server
 running four.
 
-You choose that answer from **Page config**, beside *Edit layout* above the panels:
+You choose that answer from **Page config**, beside *Edit layout* in the header:
 
 | Choice | What following panels show |
 | --- | --- |
-| **Automatic** | Whatever the host is serving — the first running engine. What every page starts as, and what the shipped preset uses |
+| **Automatic** | Whatever the host is serving — the first running engine that reports metrics, otherwise the first running engine. What every page starts as, and what the shipped preset uses |
 | **One model** | That engine, named by its endpoint, for as long as the page exists — a *Qwen page* that opens on Qwen for every colleague and every kiosk |
 | **All models** | Every engine at once, combined: throughput and counters sum, latencies are weighted means, by requests or, for the inter-token latency, by generated tokens, so an engine that counts no requests (llama.cpp) still enters it. A panel rendering the combination says so, since a combined figure wearing one engine's name would misread |
 
@@ -832,13 +897,89 @@ a choice and marked as absent rather than hidden — hiding it is how a page
 silently ends up showing something else — and a pinned panel whose engine is
 gone keeps its slot and says the target is missing.
 
+### Choosing how a panel is drawn
+
+In edit mode, open a panel's settings with the button in its header or with a
+double click on the panel. Each choice shows in the panel at once, and *Save
+layout* stores it for everyone.
+
+**Chart type** lists the types that the panel's data can fill, so not every panel
+offers every type:
+
+| Chart type | Offered where the panel has |
+| --- | --- |
+| Figure | One or more values, except CPU cores |
+| Gauge | A full scale, such as a percentage or a power limit |
+| Level | A full scale, or many cores |
+| Line, Area, Columns | A history |
+| Stacked | Parts that add up, such as memory or read and write |
+| Heatmap, Cells | Many cores |
+| Table | Any value |
+
+The Engine, All engines, GPU events, Expert activity, Inference requests and Logs
+panels have one look and offer no chart type.
+
+A panel that is too small for the chosen type shows a denser one, and its settings
+say so. The panel goes back to your choice when you enlarge it.
+
+**Series** picks which of the panel's values it shows, for example TTFT alone on
+the Latency panel.
+
+**Shorten token totals** writes the panel's totals as `4.6M`. While it is off, a
+total such as Generated is written in full, `4,598,242`, wherever the panel can hold
+it, so you see it count. A figure gets smaller for the full number. A panel that is
+too small for it shows `4.6M`, and its settings say so. Only panels with a token
+total offer this: the two throughput panels, Cache and Speculative decoding.
+
+**Limits** are built in and cannot be changed:
+
+| Value | Warning at | Critical at |
+| --- | --- | --- |
+| GPU temperature | 70 °C | 85 °C |
+| GPU power | 80 % of its limit | 95 % of its limit |
+| CPU utilization | 80 % | 95 % |
+| Memory in use | 90 % | 95 % |
+| KV cache | 70 % | 90 % |
+| Swapped requests | none | 1 request |
+
+A value that stays at or above a limit for two seconds colours its panel and
+appears in the header, until it is below the limit again. The dashboard sends no
+notifications.
+
+### Choosing colors
+
+**Colors**, the palette button in the header or the phone's menu, sets the colors of
+the whole dashboard. Pick a preset, or pick colors of your own for the background,
+the accent and each of the eight series colors, as hex or in your browser's color
+picker. Everything shows on the page at once, and you can go to another page to see it
+there. Nothing is stored until **Save colors**, and then it is stored for everyone.
+**Discard** or Escape puts back what was there, and
+asks first if you made colors of your own.
+
+**One series** can have a color of its own. Choose *Edit layout*, open the settings of
+its panel and press the color beside its name. The color holds in this panel only,
+until you press **Use everywhere**. **Reset** goes back one step: from this panel's
+color to the one used everywhere, and from there to the preset's. *Save layout* stores
+it. A series keeps its own color when you pick another preset.
+
+A color that would be hard to read is drawn darker by Day or lighter by Night, and the
+settings say so. The amber and red of a crossed limit cannot be changed.
+
+As with every save, the last one wins, for the whole dashboard. If two browsers have it
+open, reload before you save in the second one, or it puts back what it loaded.
+
+The presets are Classic, Terra, Dusk, Linen, Garden, Harbor, Slate and three pairs of
+[Catppuccin](https://catppuccin.com) flavors. Classic is the default and the plain one:
+neutral grays with green in the lead. A preset has a Day and a Night side. With
+Catppuccin, Day is Latte, and you pick Frappé, Macchiato or Mocha for Night.
+
 ### Rotating between engines
 
 A wall display nobody is standing at can cycle through the engines on its own.
-**Rotate**, beside *Page config* above the panels, offers *Off*, *3 s*, *5 s*,
-*10 s* and *20 s*. While it runs, every following engine panel on the page steps
+The rotation control, beside *Page config* in the header, offers off, 3 s, 5 s,
+10 s and 20 s. While it runs, every following engine panel on the page steps
 through **all models**, then each running engine in turn, then all models again.
-The control reads *Rotating*, with a bar counting down to the next step, and each
+A bar in the control counts down to the next step, and each
 panel names the engine (or *All models*) it is showing.
 
 - **Per browser, not per instance.** The setting lives in this browser's storage:
@@ -851,6 +992,8 @@ panel names the engine (or *All models*) it is showing.
   panels stay where they are. Rotation overrides the page's model selection
   while it runs, starting from whatever the page shows; turning it off returns
   the page to it.
+- **Alarms cover every running engine** while it runs. Each one names its engine,
+  whichever engine the page shows at that moment.
 - **It pauses while you edit a layout** and starts a fresh countdown after
   *Save layout* or *Discard*.
 
@@ -864,8 +1007,8 @@ memory, disk and network. Nothing is read from the host: NVML and engine
 detection are off, and `--engine`/`--engine-url` are ignored. The values move
 smoothly but are a pure function of the time since start, and the clock starts
 at 2026-01-01 12:00 UTC, so every run looks the same. The demo clock restarts at 12:00 on every server
-start, so reload an open tab after restarting. The models' Hugging Face
-avatars are still fetched, so they need internet access.
+start, so reload an open tab after restarting. The models are still looked up on
+Hugging Face, so their official names and logos need internet access.
 
 ```bash
 spark-dashboard --demo --port 3001 --state-dir "$(mktemp -d)"
@@ -909,7 +1052,7 @@ split frames don't produce partial lines.
 
 ### Prerequisites
 
-- **Local machine** (macOS or Linux): Node.js 20.19+, 22.13+ or 24+, npm, rsync, ssh
+- **Local machine** (macOS or Linux): Node.js 22.22.2+, 24.15+ or 26+, npm, rsync, ssh
 - **Remote host**: Linux + NVIDIA drivers, Rust 1.95+, SSH access with key-based auth (no password prompts)
 - Optional: `brew install fswatch` for instant file-change detection (the
   watcher falls back to 2s polling without it)
@@ -1028,15 +1171,15 @@ real NVML/procfs parsing on Linux, with compile-time stubs on other platforms.
 │       ├── hooks/              useMetrics, metrics store, configuration
 │       ├── components/
 │       │   ├── grid/           GridPage, edit bar, palette, page and panel settings
-│       │   │   └── panels/     One component per panel type
+│       │   │   ├── forms/      Forms of current values: figure, gauge, level, cells, table
+│       │   │   └── panels/     DescribedPanel, the bespoke panels, panel layout
 │       │   ├── pages/          Header page tabs, mobile page list, New page dialog
-│       │   ├── engines/        Engine tiles, gauges and per-panel controls
-│       │   ├── charts/         TimeSeriesChart, CoreHeatmap
-│       │   └── gauges/         ArcGauge, HBar
+│       │   ├── engines/        Latency statistic, SLO targets, retention reset
+│       │   └── charts/         Every form with a time axis
 │       ├── types/              TypeScript type definitions
 │       └── lib/
-│           ├── dashboard/      Schema, migrations, preset, starting layouts, grid, routes
-│           └── …               Circular buffer, formatting, theme
+│           ├── dashboard/      Panel descriptions, chart types, limits, schema, preset, grid
+│           └── …               Metrics history, formatting, limit values
 ├── deploy/                     Deployment & install artifacts, by type
 │   ├── docker/                 Container install
 │   │   ├── Dockerfile          Multi-stage container build
@@ -1060,6 +1203,8 @@ real NVML/procfs parsing on Linux, with compile-time stubs on other platforms.
 │   ├── engines/                Notes on engines' routes and metrics
 │   └── agents/                 Agent-facing workflow docs
 ├── CONTEXT.md                  Domain glossary, and what is out of scope
+├── DESIGN.md                   Visual authority for the frontend
+├── PRODUCT.md                  Who the dashboard is for, and its principles
 ├── LICENSE                     MIT
 ├── CONTRIBUTING.md
 └── Cargo.toml
@@ -1072,3 +1217,9 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+The Catppuccin presets use the [Catppuccin palette](https://github.com/catppuccin/palette),
+also MIT: [its license](./frontend/public/licenses/catppuccin-mit.txt). The map of
+the Expert activity panel comes from the dashboard of
+[Basalt](https://github.com/jesdga95/basalt), also MIT:
+[its license](./frontend/public/licenses/basalt-mit.txt).

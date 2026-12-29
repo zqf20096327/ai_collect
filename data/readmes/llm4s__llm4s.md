@@ -595,11 +595,6 @@ Our unified CI workflow runs on every push and pull request to main/master branc
   Windows job runs the platform-sensitive tests (`sbt testPlatform`: paths, files, processes, SQLite)
 - **Caching**: Optimized caching strategy with Coursier for faster builds
 
-#### Claude (`claude.yml`, `claude-external-pr-comment.yml`)
-
-AI assistance on issues and pull requests, started by an `@claude` comment or review; a pull request from a fork
-gets a comment from a separate workflow explaining how a maintainer can run it.
-
 #### Release Pipeline (`release.yml`)
 
 Automated release process triggered by version tags (format: `v0.3.2`):
@@ -891,4 +886,10 @@ Our **Google Summer of Code (GSoC) 2025** contributors have actively documented 
 | **Anshuman Awasthi**        | [Anshuman&#39;s GSoC Journey](https://awesomegsoc.hashnode.dev/)                                                                                                                                                                         | Multimodal LLM Support    |
 | **Shubham Vishwakarma**     | [Cracking the Code: My GSoC 2025 Story](https://shubhams-gsoc-journey.hashnode.dev/cracking-the-code-my-gsoc-2025-story)                                                                                                                 | Tracing and Observability |
 
-> 💡 These blogs reflect first-h
+> 💡 These blogs reflect first-hand experience in building real-world AI tools using Scala, and are great resources for future contributors and researchers alike.
+
+### 📚 Where Innovation Speaks: Articles by GSoC's Brightest
+
+#### **Elvan Konukseven**
+
+- 🌐 [Main Blog](https://www.elvankon

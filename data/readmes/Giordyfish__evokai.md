@@ -47,11 +47,15 @@ you connect.
 | 🪄 **The admin console** | A web GUI for everything: applications, agents and their versions, what each app may use, MCP servers, connectors, skills, knowledge, channels, workflows, keys and limits, with a playground to try an agent before it ships. No YAML needed (YAML still works for infrastructure as code). |
 | 🛡️ **Governance** | Agents act as the signed-in user, per-app grants, confirmation before changes, hard budgets, data residency, a security layer, evals, SSO with roles and an audit log, compliance packs. [Below](#governance-built-in), in detail. |
 | 📊 **Monitoring** | Usage against the caps, as shares, with a forecast, every turn traced step by step, conversations, security events, health of models and tools, the approvals queue and the audit log, all in the console; OpenTelemetry when you want it in your own stack. |
-| 🔌 **Integrations** | Your app's MCP server, or ready connectors (SQL, REST from OpenAPI, Google Drive, SharePoint and OneDrive, IMAP). Channels beyond the web: e-mail, Microsoft Teams, Slack. Durable workflows with approvals, schedules and webhooks. Standard endpoints: an OpenAI-compatible API, AG-UI and A2A. |
+| 🔌 **Integrations** | Your app's MCP server, or ready connectors (SQL, REST from OpenAPI, Google Drive, SharePoint and OneDrive, IMAP and Microsoft 365 mailboxes). Channels beyond the web: e-mail, Microsoft Teams, Slack. Durable workflows with approvals, started by a schedule, a webhook or a new e-mail. Standard endpoints: an OpenAI-compatible API, AG-UI and A2A. |
 | 🚪 **Gateway for your people's AI tools** | Claude Code, Codex, Claude Desktop, ChatGPT and GitHub Copilot on the company's own seats, through Evokai: a personal key per person, a data-protection and security policy like your apps' (secrets and personal data refused or masked), rate limits and token caps, one usage row per request and never its content. Tools that take a base URL use the [gateway](docs/gateway.md); the desktop apps go through a [PAC proxy](docs/gateway-proxy.md). Preview. |
+| 🖥️ **Evokai Desktop** | The same protection for one person, with no server: a program for Linux, Windows and macOS that connects Claude Code and Codex by itself, hides personal data and passwords before they leave the computer, puts them back in the answers, and can do the same for the Claude and ChatGPT apps. A company's server can decide its rules. [Guide](docs/desktop.md). Preview. |
+| 🔑 **Company data in people's AI apps** | One address for Claude, ChatGPT, Claude Code and Codex: the tools and knowledge bases a gateway shares, as the person who asks, with a confirmation before anything changes ([guide](docs/data-door.md)) |
 | 🧠 **Any model** | Amazon Bedrock, Azure OpenAI, Google Vertex AI, OpenAI, Anthropic, Mistral, European clouds (Scaleway, OVHcloud, IONOS, STACKIT), or your own servers through Ollama, vLLM or LM Studio. An allow-list and an ordered fallback chain per agent; switching model is one line. |
 
-<p align="center"><img src="docs/assets/screenshot-console.png" alt="The Evokai console in the dark theme: an application's overview with what its agents may use, its share of the monthly cap and its open standard endpoints" width="860" /></p>
+<p align="center"><img src="docs/assets/screenshot-console.png" alt="The Evokai console in the dark theme: the Today page, with a refund that waits for a person, its values, the steps of its workflow and the buttons to approve or reject it" width="860" /></p>
+
+<p align="center"><img src="docs/assets/screenshot-agent.png" alt="An agent in the Evokai console: its instructions, a live conversation that used a tool, its model, tools and channels, and the result of its test cases" width="860" /></p>
 
 ## Governance, built in
 
@@ -287,6 +291,7 @@ The guides are also published as a website: [giordyfish.github.io/evokai](https:
 | [Architecture](docs/architecture.md) | Concepts, the protocol, voice, limits, storage and the hard rules |
 | [Configuration](docs/configuration.md) | Environment variables, application YAML, bootstrap, keys, time to live |
 | [Deployment](docs/deployment.md) | Running it, Docker, database setup, CI gates, images, SBOMs and signing |
+| [Set something once](docs/settings.md) | A setting for every application, for one, or for one agent: inheritance, locks, who changes |
 | [Security](docs/security.md) | Threat model, the security layer's controls (OWASP LLM Top 10), configuration, events |
 | [Data protection](docs/data-protection.md) | The data protection profile: residency, jurisdiction and retention rules for every processor, and the provider catalog |
 | [Privacy](docs/privacy.md) | What is stored, where, for how long; export and erase; residency; sub-processors |

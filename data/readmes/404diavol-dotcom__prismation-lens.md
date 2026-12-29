@@ -13,7 +13,7 @@
 > Скачивайте её только здесь: [github.com/404diavol-dotcom/prismation-lens](https://github.com/404diavol-dotcom/prismation-lens). Если вы за неё заплатили — вас обманули.
 
 ![Как это выглядит в игре / How it looks in a game](images/demo.gif)
-*Bloodborne: игра замирает, щелчок по слову, перевод, и игра идёт дальше. Ожидание ответа в записи сокращено. / The game freezes, one click, an answer, and the game goes on. The wait for Gemini is shortened here.*
+*Demon's Souls: игра замирает, выбор слов, перевод, и игра идёт дальше. Запись показана целиком, без ускорения. / The game freezes, you pick words, get an answer, and the game goes on. The recording is complete and not sped up.*
 
 ![Перевод сразу нескольких слов / Several words translated at once](images/many-words.webp)
 *Можно спросить сразу несколько слов: от каждого идёт линия к своему переводу. / Ask about several words at once: each one gets a line to its own answer.*
@@ -35,10 +35,10 @@
 Я хотела создать универсальную и дешёвую программу, чтобы каждый мог учить английский в своих играх. Сама программа бесплатная, но для её работы необходим Gemini. Отвечает ваш собственный чат, ключ API не нужен.
 
 ### Кто это сделал
-Проект спроектирован, собран и протестирован автором с использованием ИИ-инструментов (Claude). Я реальный QA-инженер и постоянно работаю с ПО.
+Проект спроектирован, собран и протестирован автором с использованием ИИ-инструментов (Claude, ChatGPT). Я реальный QA-инженер и постоянно работаю с ПО.
 
 ### Что понадобится
-- Windows 11, 64-разрядная. На Windows 10 я программу не проверяла.
+- Windows 11, 64-разрядная. На Windows 10 я программу не проверяла. Для стекла нужна видеокарта с поддержкой Direct3D 11 (уровень 11_0).
 - Microsoft WebView2. В Windows 11 он уже есть, отдельный браузер ставить не нужно. Если его вдруг нет, возьмите [Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) на сайте Microsoft.
 - Аккаунт Google с доступом к [Gemini](https://gemini.google.com/).
 - Английский язык в Windows, без него программа не увидит слова на экране. Добавить его можно здесь: Параметры → Время и язык → Язык и регион.
@@ -65,7 +65,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 - **На WebView2, начиная с 1.3.0.** Основная: памяти уходит меньше, Firefox не нужен. Всё описание на этой странице о ней.
 - **На Firefox, до 1.2.3 включительно.** Прошлая: для неё нужен Firefox, и памяти она занимает больше. Она есть, но больше не развивается.
 
-На одной и той же сцене с открытой карточкой вышло около 550 МБ вместо 810. Между переводами обе почти ничего не занимают.
+На одной и той же сцене с открытой карточкой у версии 1.3.0 вышло около 550 МБ вместо 810. Между переводами обе почти ничего не занимают.
 
 Переходите со старой версии? Распакуйте новую поверх и один раз войдите в Google заново. Папку `firefox-profile` после этого можно удалить.
 
@@ -151,10 +151,10 @@ I was tired of having to buy translation tools just to learn a language through 
 I wanted to create a universal and cheap program so that everyone can learn English in their own games. The program itself is free, but it needs Gemini to work. The answers come from your own chat, no API key needed.
 
 ### Who made it
-The project was designed, built and tested by the author using AI tools (Claude). I am a real QA engineer and work with software all the time.
+The project was designed, built and tested by the author using AI tools (Claude, ChatGPT). I am a real QA engineer and work with software all the time.
 
 ### What you need
-- 64-bit Windows 11. I have not tested Windows 10.
+- 64-bit Windows 11. I have not tested Windows 10. Glass requires a GPU with Direct3D 11 feature level 11_0.
 - Microsoft WebView2. Windows 11 already has it, so no separate browser is needed. If it is missing, get the [Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) from Microsoft.
 - A Google account with access to [Gemini](https://gemini.google.com/).
 - English added in Windows, otherwise the program cannot find words on the screen: Settings → Time & language → Language & region.
@@ -181,7 +181,7 @@ The code is in `src`, one folder for each job: `Game` freezes the game, `Recogni
 - **On WebView2, from 1.3.0.** The main one: it takes less memory and does not need Firefox. Everything on this page is about it.
 - **On Firefox, up to 1.2.3.** The previous one: it needs Firefox and takes more memory. It exists, but it is no longer developed.
 
-On the same scene with the card open it was about 550 MB instead of 810. Between translations both take almost nothing.
+On the same scene with the card open, version 1.3.0 took about 550 MB instead of 810. Between translations both take almost nothing.
 
 Moving from the old version? Unpack the new one over it and sign in to Google once more. After that you can delete the `firefox-profile` folder.
 
@@ -257,3 +257,11 @@ gh attestation verify Prismation.exe --repo 404diavol-dotcom/prismation-lens
 [Сторонние материалы / Third-party notices](THIRD-PARTY.txt) · [Журнал изменений / Changelog](CHANGELOG.md)
 
 Copyright (c) 2026 404diavol-dotcom
+
+## Нумерация версий / Versioning
+
+| Часть / Part | Когда меняется | When to increment |
+| --- | --- | --- |
+| X.0.0 | Масштабная переработка и оптимизация программы с проверкой совместной работы функций | Major redesign and optimization across the application, including integration checks |
+| 1.X.0 | Новая функция или значительное изменение одной части программы, например новый движок стекла | New feature or substantial change within one subsystem, such as a new glass renderer |
+| 1.4.X | Исправление ошибки без новых функций | Bug fixes and hotfixes without new features |

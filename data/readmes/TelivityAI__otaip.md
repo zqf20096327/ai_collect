@@ -2,7 +2,7 @@
 
 The full airline and hotel booking lifecycle — search, pricing, booking, ticketing, exchange, refund, and BSP/ARC settlement — modeled as typed, testable agents with a pipeline contract system that prevents LLM hallucinations at every step.
 
-**77 agents. 7 distribution adapters. 77 pipeline-contracted agents. TypeScript strict.** See [PRODUCTION_DOD.md](docs/engineering/PRODUCTION_DOD.md) for money-path readiness criteria.
+**77 agents. 27 distribution adapters. 77 pipeline-contracted agents. TypeScript strict.** See [PRODUCTION_DOD.md](docs/engineering/PRODUCTION_DOD.md) for money-path readiness criteria.
 
 ```bash
 pnpm add @otaip/core @otaip/agents-booking @otaip/connect
@@ -10,7 +10,7 @@ pnpm add @otaip/core @otaip/agents-booking @otaip/connect
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![CI](https://github.com/TelivityAI/otaip/actions/workflows/ci.yml/badge.svg)](https://github.com/TelivityAI/otaip/actions)
-[![Tests](https://img.shields.io/badge/tests-3602%20passing-brightgreen)](https://github.com/TelivityAI/otaip/actions)
+[![Tests](https://img.shields.io/badge/tests-3643%20passing-brightgreen)](https://github.com/TelivityAI/otaip/actions)
 
 ---
 
@@ -34,7 +34,7 @@ git clone https://github.com/TelivityAI/otaip.git
 cd otaip
 pnpm install --frozen-lockfile
 pnpm run data:download       # one-time: airport reference data
-pnpm test                    # 3,602 passing, 17 skipped
+pnpm test                    # 3,643 passing, 19 skipped
 pnpm lint                    # 0 errors
 pnpm -r run typecheck        # 22 workspace projects, all green
 ```
@@ -72,19 +72,39 @@ npx @otaip/cli search --from JFK --to LHR --date 2026-05-01
 
 ## Distribution Adapters
 
-Seven distribution adapters spanning GDS, NDC, LCC, aggregator, bedbank, and hospitality channels. Real supplier HTTP integrations with auth, shared `BaseAdapter` or `MoneyPathExecutor` resilience (rate limiting, circuit breaker, safe-vs-unsafe retry), and error normalization.
+Twenty-seven distribution adapters spanning GDS, NDC, LCC, aggregator, bedbank, PMS, channel manager, vacation rental, and multi-vertical channels. Real supplier HTTP integrations with auth, shared `BaseAdapter`, `BaseVerticalGuard`, or `MoneyPathExecutor` resilience (rate limiting, circuit breaker, safe-vs-unsafe retry), error normalization, and the shared **OTAIP TCK** (`runAdapterTck` / `runLodgingAdapterTck` + sanitized VCR fixture helpers in `@otaip/connect`).
 
 | Adapter | Type | Channel | Auth | Capabilities | Tests |
 |---------|------|---------|------|-------------|-------|
 | **Amadeus** | GDS | EDIFACT/REST | OAuth2 | Search, Price, Book, Cancel, Status | 87 |
 | **Sabre** | GDS | REST (BFM v5) | OAuth2 ATK | Search, Price, Book, Cancel, Status, Ticket | 104 |
+| **Travelport+** | GDS | REST (Air v11) | OAuth2 | Search, Price, Book, Ticket, Cancel, Status (TCK verified) | 3 (9 TCK) |
 | **Navitaire** | LCC | REST (dotREZ) | JWT | Search, Price, Book, Ticket, Cancel | 125 |
 | **TripPro/Mondee** | Aggregator | REST+SOAP | Dual token | Search, Price, Book, Ticket, Cancel, Status | 76 |
+| **Verteil** | NDC | REST (Offers/Orders) | OAuth2 | Search, Price, OrderCreate/Retrieve/Change/Cancel (TCK verified) | 2 (10 TCK) |
+| **Accelya (FLX)** | NDC | REST (Offers/Orders) | Sub + API key | Search, Price, OrderCreate/Retrieve/Change/Cancel (TCK verified) | 2 (10 TCK) |
+| **AirGateway** | NDC | REST (v1.2 Swagger 2.0) | Token + `Ag-Agency` | Search, Price, OrderCreate/Retrieve/Change/Cancel, AirDocIssue (TCK verified) | 8 (10 TCK) |
+| **Mystifly** | Aggregator | REST (OnePoint v1 OAS 3.0.1) | Session Bearer | Search, Price, Book, OrderTicket, Cancel, TripDetails (TCK verified) | 6 (9 TCK) |
+| **PKFARE** | Aggregator | REST (OAS 3.0.1) | Signature V2 (`PK2-HMAC-SHA256`) | Search, Price, Book, Ticketing, Cancel, OrderDetail (TCK verified) | 6 (9 TCK) |
+| **Kyte** | Aggregator | REST (v3 OAS 3.0.3) | `x-api-key` + UUIDs | Search, Price, OrderCreate/Retrieve/Change/Cancel (TCK verified) | 6 (10 TCK) |
 | **Duffel** | NDC | REST | API token | Search, Price, Book, getOrder (tickets via documents), Cancel (air + car), Cars | 69 |
 | **HAIP** | Hospitality | REST | Bearer | Search, Book, Modify, Cancel, Status | 65 |
 | **Hotelbeds** | Bedbank | REST (APItude) | Api-key + SHA256 | Hotels (Search, CheckRate, Book, Cancel, Retrieve), Activities, Transfers | 114 |
+| **Mews** | PMS | REST (Connector OAS 3.0.4) | `ClientToken` + `AccessToken` | Search, Price, Reserve, Retrieve, Cancel (TCK verified) | 5 (6 TCK) |
+| **Expedia Rapid** | Hospitality | REST (v3 OAS 3.0.1) | `EAN` SHA-512 | Search, Price-Check, Book, Retrieve, Cancel (TCK verified) | 5 (6 TCK) |
+| **Booking.com Demand** | Hospitality | REST (v3.3 OAS 3.1.0) | `Bearer` + `X-Affiliate-Id` | Search, Preview, Create, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **RateHawk / ETG** | Bedbank | REST (v3.0.0 Swagger 2.0) | HTTP Basic | SERP, Prebook, Book, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Oracle OPERA Cloud** | PMS/CRS | REST (OHIP v26.4 Swagger 2.0) | OAuth2 + `x-app-key` | Shop, Offer Check, Reserve, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Cloudbeds** | PMS | REST (v1.3 OAS 3.0.1) | `x-api-key` or OAuth2 | Search, Rate Check, Book, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Nuitee / LiteAPI** | Hospitality | REST (v3.0 OAS 3.0.0) | `X-API-Key` | Search, Prebook, Book, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Channex.io** | Channel Manager | REST (v1 OAS 3.1.0) | `user-api-key` | Search, Book, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Apaleo PMS** | PMS | REST (v1 Swagger 2.0) | OAuth2 (`client_credentials`) | Search, Book, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Beds24** | PMS/Channel Mgr | REST (v2 OAS 3.0.0) | `token` header (refresh token) | Search, Book, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Hostaway** | Vacation Rentals | REST (v1 PublicDocs) | OAuth2 (`client_credentials`) | Search, PriceDetails, Book, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **SiteMinder Channels Plus** | Channel Manager | REST (embedded OAS 3.0.0) | `x-sm-api-id` + `x-sm-api-key` | Search, Pending Book, Modify, Retrieve, Cancel (TCK verified) | 3 (6 TCK) |
+| **Priceline Partner Network** | Multi-Vertical | REST (5× OAS 3.1.0) | `api_key` + `refid` query | Hotels (TCK verified) + Air/Car/Insurance/Content | 3 (6 TCK) |
 
-**640 adapter tests passing (17 skipped: 3 Duffel, 14 Hotelbeds).** Each Connect adapter implements the `ConnectAdapter` interface and declares a static `ChannelCapability` manifest; standalone adapters (`@otaip/adapter-duffel`, `@otaip/adapter-hotelbeds`) ship their own capability manifests and money-path guards.
+**701 adapter tests passing (17 skipped: 3 Duffel, 14 Hotelbeds).** Each Connect adapter implements the `ConnectAdapter` interface and declares a static `ChannelCapability` manifest; standalone adapters (`@otaip/adapter-*`) ship their own capability manifests and money-path guards.
 
 See [docs/architecture/ADAPTER_STATUS.md](docs/architecture/ADAPTER_STATUS.md) and [docs/adapters/](docs/adapters/) for per-adapter documentation.
 
@@ -175,8 +195,9 @@ OTAIP agents encode real industry logic: ATPCO fare rules (Categories 1-33), NUC
 
 ```
 packages/
-  core/                     Base types, pipeline validator, event store, tool bridge
-  connect/                  Adapter framework + Amadeus, Sabre, Navitaire, TripPro, HAIP
+  core/                     Base types, pipeline validator, event store, tool bridge, PNR-Order reconciliation
+  connect/                  Adapter framework, OTAIP TCK + Amadeus, Sabre, Travelport+, Navitaire, TripPro, Verteil, Accelya, AirGateway, Mystifly, PKFARE, Kyte, HAIP
+  aidm-xml/                 XXE-safe IATA AIDM 24.1 / NDC 21.3 XML ↔ JSON Offers & Orders interop (@otaip/aidm-xml)
   adapters/
     duffel/                 Standalone Duffel NDC adapter (flights + cars)
     hotelbeds/              Standalone Hotelbeds APItude adapter (hotels, activities, transfers)
@@ -212,6 +233,7 @@ docs/                       Architecture, agents, adapters, getting started
 - [Adapter: TripPro/Mondee](docs/adapters/trippro.md)
 - [Adapter: Duffel](docs/adapters/duffel.md)
 - [Adapter: HAIP](docs/adapters/haip.md)
+- [Domain Questions Index](docs/DOMAIN_QUESTIONS.md) — 65 categorized `TODO: DOMAIN_QUESTION` markers extracted from `packages/`
 - [Adapter: Hotelbeds](packages/adapters/hotelbeds/README.md)
 
 ---
@@ -220,8 +242,8 @@ docs/                       Architecture, agents, adapters, getting started
 
 - **TypeScript** (`strict: true`, plus `noUncheckedIndexedAccess`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`; `exactOptionalPropertyTypes` is off — enabling it would require call-site changes across dozens of files, tracked as a separate cleanup)
 - **Node.js** >=22.14.0 (CI tested on Node 22 LTS & 24)
-- **pnpm** 10+ (workspace monorepo, 20 publishable packages)
-- **Vitest** for testing (3,623 passing, 19 skipped)
+- **pnpm** 10+ (workspace monorepo, 21 publishable packages)
+- **Vitest** for testing (3,643 passing, 19 skipped)
 - **tsup** for building (ESM + DTS)
 - **ESLint** + **Prettier** for linting/formatting
 - **Zod** 4 for schema validation + JSON Schema generation

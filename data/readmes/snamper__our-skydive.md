@@ -371,6 +371,19 @@ curl -m 10 -X POST -H "Authorization: Bearer your-secret" -H "Content-Type: appl
   -d '{"port":"COM3","baud_rate":9600,"tx_hex":"A0 01 01 A2","read_timeout_ms":800}' http://127.0.0.1:19100/api/v1/devices/serial/transact
 curl -m 10 -X POST -H "Authorization: Bearer your-secret" -H "Content-Type: application/json" \
   -d '{"protocol":"tcp","host":"192.168.3.50","port":9100,"tx_text":"HELLO PRINTER\n","read_response":false}' http://127.0.0.1:19100/api/v1/devices/socket/transact
+
+# 8. 非调试浏览器管控总览、保活封装与旁路接口直推（v0.6.25 增强，绝对零调试端口防风控）
+curl -m 10 -H "Authorization: Bearer your-secret" http://127.0.0.1:19100/api/v1/browser/bridge/overview
+curl -m 10 -X PUT -H "Authorization: Bearer your-secret" -H "Content-Type: application/json" \
+  -d '{"default_keep_awake":true,"keepalive_interval_secs":20,"max_concurrent_watches":16,"forbid_debug_port_browsers":true,"default_webhook_url":"http://127.0.0.1:19806/hook"}' \
+  http://127.0.0.1:19100/api/v1/browser/bridge/settings
+curl -m 10 -X POST -H "Authorization: Bearer your-secret" -H "Content-Type: application/json" \
+  -d '{"enabled":true,"watch_id":"api-feed","url_patterns":["/api/"],"challenge_url_patterns":["login."],"keep_awake":true}' \
+  http://127.0.0.1:19100/api/v1/browser/bridge/net-watch
+# 非调试模式按 CSS 选择器精准裁剪网页元素截图（零调试端口、不抢鼠标，?raw=true 直出图片）
+curl -m 15 -X POST -H "Authorization: Bearer your-secret" -H "Content-Type: application/json" \
+  -d '{"selector":".card-item","padding":4,"format":"jpeg"}' -o card.jpg \
+  "http://127.0.0.1:19100/api/v1/browser/bridge/capture?raw=true"
 ```
 
 ---
@@ -449,7 +462,9 @@ print(cli.vision_ocr({"kind": "region"}, contains_text="异常", notify_on_match
 
 ## 安全与使用提示
 
-- 本机使用时默认处于**无 Key 免密模式**开箱即用；如需防止本机其他程序或局域网随意调用，请运行 `our-skydive-daemon set-key --generate` 或通过 `--token` 一键开启全局单 Key 保护（内置防爆破冷却）。
+- 本机使用时默认处于**无 Key 免密模式**开箱即用；如需防止本机其他程序或局域网随意调用，请运行 `our-skydive-daemon set-key --generate` 或通过 `--token` 一键开启全局单 Key 保护（内置防爆破冷却与真实对端 IP ACL）。
+- 自 `v0.6.24` 起，本地落盘的通知渠道 `secret` 与集群节点 `token` 自动采用本机绑定 AES-256-CBC 静态加密存储（向后兼容旧明文），大包插件与热更新全程流式落盘校验，`/viewer` 远控台内置 10 秒请求超时保护。
+- 自 `v0.6.27` 起，内嵌的非调试 MV3 扩展全面升级为 **MV3 无 `eval` 高强度防逆向混淆 + 二进制编译期 ChaCha20 流加密** 双重保护，二进制与导出扩展均防反编译提取。
 - 默认命令模式为 `readonly`（只读安全模式），请按实际需求切换至 `scoped` 或 `full`。
 - 本工具仅限用于本人合法授权设备上的运维、测试、家庭监护与自动化任务。
 

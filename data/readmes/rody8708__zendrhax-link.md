@@ -267,8 +267,8 @@ or can do nothing) and what to change to allow it less.
 
 **No questions for a while** (15 minutes, 30, 1 hour or 2): for one task, what
 you have set to "ask" stops being asked for that long and goes back by
-itself. What is off stays off; acting as administrator, shutting down the PC
-and MCP servers do not change. It is not saved to any file: pausing Muse or
+itself. What is off stays off; acting as administrator, shutting down the PC,
+using other AIs and MCP servers do not change. It is not saved to any file: pausing Muse or
 closing the app ends it. Only you open it, from the app: Muse has no command
 to open or extend it. While it lasts it is the same as "allow": what Muse
 reads on a web page or in a file can steer it without anyone seeing it first.
@@ -475,6 +475,19 @@ first.
   with the mouse set to "without asking". It reads what the button says, in
   Spanish or English: it does not see an icon without text, a keyboard shortcut
   or an Enter that sends a message. You can turn it off too.
+- **Using another AI on your PC has its own permission.** Muse can hand work to
+  Claude, Codex, Ollama and others, with a command or by typing in their
+  window, and that AI acts with its own permissions, not this app's: it could
+  touch what you closed to Muse, or change this app. Under **Permissions → Use
+  other AIs** you choose to block it, to be asked each time (the default, even
+  if commands or the mouse are set to "without asking") or not to be asked. It
+  recognizes the best known ones by name: it does not see one under another
+  name, a program that starts one inside, the AI built into an editor, or an AI
+  open in the browser. It is a brake, not a guarantee.
+  A task that names this app's folder or its settings is always refused, and one
+  that names Zendrhax Link is asked even if you set it to "without asking". It
+  only reads the task: one that asks for it without naming the app gets through,
+  and what the other AI does on its own is not seen.
 - **You can hide your keys from commands** (Permissions, off by default). Some
   programs keep keys in Windows environment variables (`OPENAI_API_KEY`,
   `GITHUB_TOKEN`...). When on, the commands, terminals, administrator commands
@@ -606,8 +619,11 @@ Pairing happens once, over Bluetooth, with the Muse app on your phone
 (Settings › Devices, with "Allow community devices" on). Windows cannot send
 the Bluetooth announcement the phone looks for, so the app does it through a
 small Linux of its own. The phone and the app show the same six-digit code: if
-they match, accept on the PC first and then on the phone. Without your yes, the
-token does not leave the PC.
+they match, accept on the PC first and then on the phone. Then tap continue; when
+the phone shows a Wi-Fi network (it may be called “Use current connection”), leave
+it selected and tap continue again: pairing does not finish until then, and your
+Wi-Fi does not change. If the Muse app shows an error, tap connect again. Without
+your yes, the token does not leave the PC.
 
 If you paired before and now the phone fails or shows no code, forget this PC
 (`MuseGadget…`) in the phone's own Bluetooth settings and try again.
@@ -620,6 +636,8 @@ About the Linux and your Bluetooth:
 - It lends your Bluetooth adapter to that Linux for a few minutes and gives
   it back when it finishes, fails or is cancelled. Meanwhile Windows has no
   Bluetooth.
+- Close Steam and any games first: if a program is using Bluetooth, Windows
+  will not let it be lent. The app tells you which one, if Windows recorded it.
 - It shares the adapter only after you agree to pair, and stops sharing it
   when the attempt ends, whether it worked or not. Windows asks for
   administrator both times. If you decline, or close the app midway, it stays

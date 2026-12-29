@@ -23,11 +23,24 @@ The live guide currently includes:
 
 Freebuff is the free option covered by the guide. The other sections document separate agents and their own setup, including any required accounts, plans, or providers.
 
+## Which guide should you choose?
+
+| Guide | Cost and access | Where it runs | Start here if |
+| --- | --- | --- | --- |
+| [Freebuff](https://mugdhoai.github.io/ai-agents-guide/freebuff.html) | Free, supported by advertising, no subscription, credits, or API key required for the included products | CLI, desktop, web, cloud, and chat | You want to start coding with an agent today at no cost |
+| [OpenAI Codex](https://mugdhoai.github.io/ai-agents-guide/codex.html) | ChatGPT Plus, Pro, Business, Edu, or Enterprise plan, or separate API key access | CLI, desktop app, IDE extension, and web | You already have a ChatGPT plan and want approval and sandbox controls |
+| [Claude Code](https://mugdhoai.github.io/ai-agents-guide/claude-code.html) | Claude Pro, Max, Team, or Enterprise plan, or Anthropic Console API access. The free Claude plan does not include it | Terminal and desktop app on macOS, Windows, Linux, and WSL | You want a terminal agent with project context files and permission controls |
+| [Hermes Agent](https://mugdhoai.github.io/ai-agents-guide/hermes.html) | Your own supported provider credentials, or the Nous Portal subscription path. A model with at least 64K context is required | CLI and desktop, locally or on remote infrastructure | You want one agent that can switch model providers and add skills, memory, and gateways |
+
+Limits and plan details change over time, so confirm the current terms on the official source linked from each guide before you rely on them.
+
 ## Start here
 
 If you want a free way to start using AI for coding, begin with the Freebuff guide on the live site. If you already use another agent, choose its guide and follow its own installation and account requirements.
 
 ## Core concepts
+
+[Read the Core Concepts guide](https://mugdhoai.github.io/ai-agents-guide/concepts.html)
 
 ### Agent fundamentals
 
@@ -60,6 +73,23 @@ Continue or finish
 ```
 
 Real systems can be much more sophisticated, but the basic idea remains useful.
+
+### A worked example
+
+The loop is easier to judge with a real task. Here is one pass through it for a common job: fixing a failing test in a small project.
+
+| Step | What the agent does | What you can observe |
+| --- | --- | --- |
+| Goal | Takes the task: make the failing test pass without changing its intent | The exact test name and the rule that the test itself is not edited |
+| Understand | Reads the test and the code it covers before touching anything | Which files it opened, and whether it opened the right ones |
+| Choose | Forms one hypothesis about the cause instead of editing at random | A stated cause you can agree or disagree with |
+| Act | Runs the failing test to reproduce the failure | The command it ran and the actual error output |
+| Observe | Compares the error with its hypothesis | Whether the evidence supports the cause it named |
+| Act | Makes the smallest edit that addresses that cause | A diff limited to the implicated code |
+| Observe | Reruns the failing test, then the surrounding test suite | Passing results, or a new failure it must explain |
+| Finish | Stops and reports what changed and what was verified | A summary that matches the diff and the test output |
+
+Two habits make this loop trustworthy. First, the agent reproduces the failure before it edits, so the fix is measured against a known broken state. Second, it stops when the goal is met instead of continuing into unrelated cleanup. If either habit is missing, the same loop can produce confident changes that nobody actually verified.
 
 ### Tools
 
@@ -133,6 +163,22 @@ Small tasks with clear instructions are usually easier to review and safer to ex
 The goal is to understand the engineering behind agent systems rather than become dependent on a particular framework.
 
 Examples should make it possible to see what the model is doing, why a tool is being called, how state changes, and how the system handles failure.
+
+## Run it locally
+
+The guide is a static site with no build step. Serve the folder and open it in a browser:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. The page script has a test suite (Node.js 18 or newer):
+
+```bash
+node test/script.test.js
+```
+
+The theme toggle remembers your choice. With no saved choice, the site follows your system dark or light preference, including live changes. Guide pages highlight the current section in the table of contents, link to the previous and next guide, and print cleanly.
 
 ## Status
 

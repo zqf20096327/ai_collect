@@ -3,10 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="https://fyrr.dev">Website</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="https://fyrr.dev/docs">Docs</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/fyrr-ai/fyrr/releases"><img src="https://img.shields.io/github/v/release/fyrr-ai/fyrr?color=ffea5d" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-ffea5d" alt="License: Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://fyrr.dev"><img src="https://img.shields.io/badge/-Website-ffea5d?style=for-the-badge" alt="Website"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/-Quick_start-ffea5d?style=for-the-badge" alt="Quick start"></a>
+  <a href="https://fyrr.dev/docs"><img src="https://img.shields.io/badge/-Docs-ffea5d?style=for-the-badge" alt="Docs"></a>
+  <a href="https://github.com/fyrr-ai/fyrr/discussions"><img src="https://img.shields.io/badge/-Discussions-ffea5d?style=for-the-badge" alt="Discussions"></a>
 </p>
 
 fyrr is open source full-text and vector search for teams and their agents: blazing fast, scalable
@@ -77,6 +82,7 @@ No server until everyone joins.
 
 Start with [your own notes](docs/local-cache.md), [a shared bucket](docs/deployment.md#topology),
 [a team server](docs/team-server.md) or [company login](docs/http-users.md).
+Already running Onyx? [Move one source at a time](docs/move-from-onyx.md).
 
 ## 57 connectors
 
@@ -84,17 +90,17 @@ Missing one? [Write it in Python](docs/connectors/authoring.md).
 
 ![Logos of 23 apps, among them Slack, Gmail, Notion, Confluence, Jira, GitHub, Salesforce and PostgreSQL, and 34 more.](docs/assets/connectors.png)
 
-In fyrr 0.2.1, 29 are tested [daily](.github/workflows/live-connectors.yml) against the real app,
-6 more only for reading, 22 against simulated APIs. [Add a source](docs/connectors/README.md#add-a-source).
+In fyrr 0.2.1, 33 are tested [daily](.github/workflows/live-connectors.yml) against the real app,
+6 more only for reading, 18 against simulated APIs. [Add a source](docs/connectors/README.md#add-a-source).
 
 <details>
 <summary>All 57 and how each one is tested</summary>
 
 | Tested | Sources |
 | --- | --- |
-| Daily on the real service, including withdrawn access (29) | Box, Local files, Nextcloud, SMB, BookStack, Coda, Confluence Cloud, Confluence Data Center, MediaWiki and Wikipedia, Notion, Outline, Asana, Bitbucket Cloud, ClickUp, GitLab, Jira Cloud, Jira Data Center, Linear, monday.com, Trello, YouTrack, IMAP, Zulip, HubSpot, Salesforce, PostgreSQL, Discourse, RSS and Atom, Web |
-| Daily reads from a real service or compatible server only (6) | S3 (compatible server), GitBook, Discord, ServiceNow, Zendesk (public articles only), Airtable |
-| Tested only against an imitation (22) | Azure Blob Storage, Dropbox, Google Cloud Storage, Google Drive, OneDrive, SharePoint, Guru, Miro, OneNote, Azure DevOps, GitHub, Gmail, Google Calendar, Google Chat, Microsoft Teams, Outlook, Outlook Calendar, Slack, Zoom, Dynamics 365, Intercom, Snowflake |
+| Daily on the real service, including withdrawn access (33) | Box, Dropbox, Local files, Nextcloud, SMB, BookStack, Coda, Confluence Cloud, Confluence Data Center, MediaWiki and Wikipedia, Notion, Outline, Asana, Bitbucket Cloud, ClickUp, GitHub, GitLab, Jira Cloud, Jira Data Center, Linear, monday.com, Trello, YouTrack, Discord, Google Calendar, IMAP, Zulip, HubSpot, Salesforce, PostgreSQL, Discourse, RSS and Atom, Web |
+| Daily reads from a real service or compatible server only (6) | S3 (compatible server), Google Drive, GitBook, ServiceNow, Zendesk (public articles only), Airtable |
+| Tested only against an imitation (18) | Azure Blob Storage, Google Cloud Storage, OneDrive, SharePoint, Guru, Miro, OneNote, Azure DevOps, Gmail, Google Chat, Microsoft Teams, Outlook, Outlook Calendar, Slack, Zoom, Dynamics 365, Intercom, Snowflake |
 
 </details>
 
@@ -114,7 +120,7 @@ Read it at [fyrr.dev/docs](https://fyrr.dev/docs). Agents start at
 
 | Section | Pages |
 | --- | --- |
-| Get started | [Quickstart](docs/quickstart.md) · [Connect an agent](docs/connect.md) · [Local cache with Docker Compose](docs/local-cache.md) · [How fyrr works](docs/architecture.md) · [Compare alternatives](docs/alternatives.md) |
+| Get started | [Quickstart](docs/quickstart.md) · [Connect an agent](docs/connect.md) · [Local cache with Docker Compose](docs/local-cache.md) · [How fyrr works](docs/architecture.md) · [Compare alternatives](docs/alternatives.md) · [Move from Onyx](docs/move-from-onyx.md) |
 | Guides | [Test against local storage](docs/guides/testing.md) · [Vector search](docs/guides/vector-search.md) · [Full-text search](docs/guides/full-text-search.md) · [Hybrid search with fusion](docs/guides/hybrid-search.md) · [Permissions on written documents](docs/guides/permissions.md) · [Bulk loading](docs/guides/bulk-loading.md) |
 | Run it | [Deployment](docs/deployment.md) · [Will a company of 150 people fit?](docs/sizing.md) · [A team server with Docker Compose](docs/team-server.md) · [Company sign-in with Keycloak](docs/team-login.md) · [Team chat with Open WebUI](docs/team-chat.md) · [HTTP login and users](docs/http-users.md) · [Security model](docs/security.md) · [Where data goes](docs/network.md) · [Operations](docs/operations.md) · [Retired and blocked sources](docs/blocked-sources.md) · [Backup and restore](docs/backup.md) · [Compatibility and upgrades](docs/upgrades.md) · [Query the data with DuckDB](docs/duckdb.md) · [Storage request costs](docs/storage-costs.md) · [AWS Lambda (experimental)](docs/lambda.md) · [Software factories](docs/software-factory.md) |
 | Reference | [CLI](docs/cli.md) · [Configuration](docs/configuration.md) · [Identity and access](docs/identity.md) · [Reader and writer](docs/reader-writer.md) · [Namespace settings](docs/tuning.md) · [Search performance and memory](docs/performance.md) · [MCP tools](docs/mcp-tools.md) · [HTTP JSON API](docs/http-api.md) · [Search over HTTP](docs/http-search.md) · [Write documents over HTTP](docs/http-write.md) · [API reference](docs/api-reference.md) · [Guarantees](docs/guarantees.md) · [Limits](docs/limits.md) |
@@ -127,8 +133,11 @@ Read it at [fyrr.dev/docs](https://fyrr.dev/docs). Agents start at
 
 ## Contributing
 
-Bug reports, connector requests and pull requests are welcome. For a larger change, open an
-[issue](https://github.com/fyrr-ai/fyrr/issues/new/choose) first. [CONTRIBUTING.md](CONTRIBUTING.md)
+Ask a question in [Q&A](https://github.com/fyrr-ai/fyrr/discussions/categories/q-a) or tell
+others [how you use fyrr](https://github.com/fyrr-ai/fyrr/discussions/categories/show-and-tell).
+Bug reports, connector requests and pull requests are welcome. To start, take a
+[good first issue](https://github.com/fyrr-ai/fyrr/labels/good%20first%20issue). For a larger change,
+open an [issue](https://github.com/fyrr-ai/fyrr/issues/new/choose) first. [CONTRIBUTING.md](CONTRIBUTING.md)
 covers the build and the tests. Report vulnerabilities privately as described in
 [SECURITY.md](SECURITY.md), and follow the [code of conduct](CODE_OF_CONDUCT.md).
 

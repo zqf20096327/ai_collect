@@ -32,8 +32,9 @@ repository to a gym that you can trust.
   empty answer, cheat answers and broken versions of the reference must fail.
 - Runs models and agents in isolated sandboxes, on your machine or in the cloud, with the
   grader kept apart from the model's code.
-- Records model and agent runs as step-by-step traces, with token usage, the verdict and
-  the cost when it is known.
+- Records the runs of `deepgym screen`, of jobs in the DeepGym UI and of your own agent loop
+  under `dg.trace()` as step-by-step traces, with token usage, the verdict and the cost when
+  it is known.
 - Exports traces for training and evaluation, and provides gyms as reward functions for
   verl, TRL, OpenRLHF and Axolotl.
 - Imports tasks in the Harbor task format and exports gyms as Harbor tasks.
@@ -123,10 +124,9 @@ resolutions, an app's recorded workflows or a URL ([build with an agent][build-w
 - `deepgym new NAME --kind KIND` writes a template gym that passes every check, for you to
   rewrite. `function` and `script` gyms grade a function or a stdin/stdout program,
   `repo-patch` gyms grade a diff to the files in the gym's `repo/` folder, and `multi-turn`
-  gyms grade what an agent leaves in its work folder ([new, check, qa][authoring]). With
-  `--mutants`, `function`, `script` and `repo-patch` gyms can pass on your own machine. A
-  `multi-turn` gym that grades code needs `--mode e2b`: in Docker, DeepGym cannot grade code
-  that an agent wrote in a session.
+  gyms grade what an agent leaves in its work folder ([new, check, qa][authoring]). All four
+  can pass on your own machine, but a `multi-turn` gym that grades code needs `--mode e2b` for
+  `deepgym qa --mutants`. In Docker, DeepGym cannot grade code that an agent wrote in a session.
 - In Python, `Environment`, `MultiTurnEnvironment` and `ComputerUseEnvironment` define a
   gym in code, desktop tasks included ([concepts][concepts], [computer use][computer-use]).
 - `deepgym harbor import` reads tasks in the Harbor task format ([Harbor tasks](#harbor-tasks)).
@@ -135,13 +135,14 @@ resolutions, an app's recorded workflows or a URL ([build with an agent][build-w
 
 Before you train on a gym, see that no wrong answer of your own earns full marks. `deepgym build`
 prints the gym's folder on its `Gym:` line. Write a few wrong answers from its `task.md`, and from
-the code in `repo/` if it has any, before you open `verifier.py` or `controls/`. Then read
-`verifier.py` yourself, since scoring an answer runs it:
+the code in `repo/` if it has any, before you open `verifier.py` or `controls/`. Then score them:
 
 ```bash
 deepgym run ./my_gym --solution wrong.py --mode docker
 ```
 
+- Read `verifier.py` before you train on the gym. With `--mode local`, read it before you score,
+  since it then runs on your own machine as you.
 - Take the `--mode` of the build, which is Docker unless you gave another. If you built with an
   image of your own, the gym names it. Without `--mode` the grader runs in Daytona if
   `DAYTONA_API_KEY` is set, otherwise on your own machine as your user.
@@ -154,6 +155,8 @@ deepgym run ./my_gym --solution wrong.py --mode docker
   scores the reference first, names those that get full marks, and tries them all again in each
   later `deepgym qa` of the gym ([answers from outside][answers]). For a gym that takes patches,
   `--second-ai claude` lets Claude Code write them, without seeing the grader ([how][second-ai]).
+- If a wrong one gets full marks, repair `verifier.py` and score it again, or
+  [let an agent repair the grader][repair].
 
 Then put the gym to use:
 
@@ -239,11 +242,12 @@ like a crash in its own code or a patch that doesn't apply, scores 0
 ## Traces
 
 When DeepGym runs a model or agent, through `deepgym screen`, a job in the DeepGym UI or
-your own loop under `dg.trace()`, it records each attempt as a trace. The trace is written
-as the run goes, so a crash keeps the steps taken so far. It holds the provenance (hashes
-of the gym's files, the sandbox image, the library version, the model and its settings),
-every step with the model messages, token usage and cost behind it where these are known,
-and the verdict ([traces][traces]).
+your own loop under `dg.trace()`, it records each attempt as a trace. A trainer,
+`deepgym run` and `deepgym run-batch` save none. In a session, each step is written as it
+happens, so a crash keeps the steps taken so far. An attempt with a single answer is written
+once it ends. A trace holds the provenance (hashes of the gym's files, the sandbox image, the
+library version, the model and its settings), every step with the model messages, token usage
+and cost behind it where these are known, and the verdict ([traces][traces]).
 
 Traces are JSONL files in `~/.deepgym/traces/`, and the DeepGym UI shows them step by step.
 Export them as training data:
@@ -339,6 +343,7 @@ Commercial use needs a license: [contact@deepgym.io](mailto:contact@deepgym.io).
 [qa-gate]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/qa-gate.md
 [answers]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/qa-gate.md#answers-of-somebody-who-has-not-seen-the-verifier
 [second-ai]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/second-ai.md
+[repair]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/second-ai.md#let-an-agent-repair-the-verifier
 [approvals]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/approvals.md
 [sessions]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/sessions.md
 [computer-use]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/computer-use.md

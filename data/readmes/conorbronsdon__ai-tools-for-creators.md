@@ -2,7 +2,7 @@
 
 # AI Tools for Creators
 
-A curated collection of AI skills, MCP servers, and workflow tools for content creators.
+A community list of AI skills, MCP servers, and workflow tools for content creators.
 
 [![GitHub stars](https://img.shields.io/github/stars/conorbronsdon/ai-tools-for-creators?style=social&cacheSeconds=3600)](https://github.com/conorbronsdon/ai-tools-for-creators/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -14,7 +14,11 @@ A curated collection of AI skills, MCP servers, and workflow tools for content c
 ---
 
 
-This is a living collection. Some tools are mine, most are things I've found and vouch for. If something's here, I've used it or someone I trust has.
+Anyone can add to this list, including the people who make the tools. [Suggest a tool](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) or open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) lists the four things a submission needs.
+
+✅ = tested: the maintainer has used it in real work. No mark means that hasn't been confirmed, not that something is wrong with the tool. Rows credited to [@conorbronsdon](https://github.com/conorbronsdon) are the maintainer's own projects.
+
+A listing isn't a security review. Skills and MCP servers can run code and act on your accounts, so check the source and the permissions before you install one.
 
 ## Skills
 
@@ -26,7 +30,7 @@ Drop-in instruction files for AI coding agents (Claude Code, Cursor, Windsurf, e
 
 | Skill | What it does | Author |
 |-------|-------------|--------|
-| [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | Audit & rewrite content to remove AI writing patterns — 78 pattern categories + a 116-entry replacement table. Rewrite / detect / edit-in-place modes, optional voice profiles (casual/professional/technical/warm/blunt), and a zero-dependency detector engine. Installs as a Claude Code / Cowork plugin or a standalone skill. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | Audit & rewrite content to remove AI writing patterns — 78 pattern categories + a 116-entry replacement table. Rewrite / detect / edit-in-place modes, optional voice profiles (casual/professional/technical/warm/blunt), and a zero-dependency detector engine. Installs as a Claude Code / Cowork plugin or a standalone skill, or run the detector as a local [MCP server](https://github.com/conorbronsdon/avoid-ai-writing-mcp). | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [demo-gif-skill](https://github.com/conorbronsdon/demo-gif-skill) | Add a reproducible demo GIF to any repo's README in one prompt. Picks the method (vhs for terminals, Playwright for web apps), writes a committed recording script so the GIF regenerates instead of going stale, optimizes under 8 MB, and embeds it with real alt text. Works in Claude Code and any agentskills.io agent. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [grokkable-output](https://github.com/conorbronsdon/grokkable-output) | Make agent replies parseable in one pass — the first sentence answers the question, detail layers underneath so you can stop reading anywhere. Bans arrow-chain causality, fake structure, and numbers that don't trace to evidence. Ships real unedited before/after outputs. Works in Claude Code and any agentskills.io agent. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [write-like-me](https://github.com/conorbronsdon/write-like-me) | Build a voice profile from your own writing, then draft and check text against it so your agent sounds like you. Every rule in the profile must cite a measurement of your samples, a verbatim quote, your own edits, or your answer to a question. Companion to avoid-ai-writing. | [@conorbronsdon](https://github.com/conorbronsdon) |
@@ -38,21 +42,18 @@ Drop-in instruction files for AI coding agents (Claude Code, Cursor, Windsurf, e
 | Skill | What it does | Author |
 |-------|-------------|--------|
 | [agent-workspace](https://github.com/conorbronsdon/agent-workspace) | Memory and hygiene for agent workspaces — six lifecycle skills (/start, /end, /update, /today, /reconcile, /recover) with a configurable state layout. State files, session logs, daily heartbeats, drift and worktree cleanup. | [@conorbronsdon](https://github.com/conorbronsdon) |
-| [reconcile](https://github.com/conorbronsdon/agent-workspace) | Tripwire check for multi-session drift — scans commits and state files for inconsistencies from parallel sessions. Part of agent-workspace. | [@conorbronsdon](https://github.com/conorbronsdon) |
-| [recover](https://github.com/conorbronsdon/agent-workspace) | Scan for orphaned worktrees and stale branches after crashes. Read-only by default, cleanup requires approval. Part of agent-workspace. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [agent-skill-builder](https://github.com/conorbronsdon/agent-skill-builder) | Build agent skills that don't rot. Generates skills from plain-language descriptions with the design decisions most generators skip (invocation control, arguments, context budget), validates them with a bundled checker, and pins its spec knowledge to a CI-watched snapshot. New/review/migrate modes. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [ssot-check](https://github.com/conorbronsdon/ssot-check) | Single-source-of-truth drift auditor, now tool-backed: deterministic stdlib CLI + skill wrapper + pre-commit hook + GitHub Action. Finds facts hand-copied across docs, builds a manifest of canonical locations, and flags every copy that drifted. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [backlink-ledger](https://github.com/conorbronsdon/backlink-ledger) | Track the links you were promised and check whether they went up. A single-file Python CLI (standard library only) that keeps a promised / live / lost ledger, fetches each page to verify the link and its rel, flags overdue promises, and records one dated backlink count per source. Built for a small publisher: a podcast, newsletter or blog. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [repo-audit](https://github.com/conorbronsdon/repo-audit) | Audit a repo against its own code, or get it ready to open-source. For every claim that something is prevented, blocked, or guaranteed, it finds the mechanism and grades it Enforced, Advisory, or Guidance — a warning that prints but does not block is not enforcement. Reads source, tests, hooks and CI before the README; every finding cites file:line and what it could not verify. Six checklist packs, five README templates, optional modules. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [agent-memory-kit](https://github.com/conorbronsdon/agent-memory-kit) | The curation loop for agent memory — capture, recall, and a read-only curator that finds rot and contradictions before your agent is confidently wrong. Plain markdown and JSON, five slash commands, human-reviewed diffs. | [@conorbronsdon](https://github.com/conorbronsdon) |
-| [agent-skills](https://github.com/conorbronsdon/agent-skills) | Production-tested skills for Claude Code, Codex, Cursor, and OpenCode — session management, multi-session reconciliation, worktree recovery, PR review, and skill scaffolding. The consolidated successor to claude-code-skills. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [agent-context-os](https://github.com/conorbronsdon/agent-context-os) | Git-backed context and workflow for Claude Code, Codex, Hermes Agent, OpenClaw, OpenCode, Cursor CLI, and Devin. Keeps durable state in Markdown with reviewed session handoffs and lifecycle skills. | [@conorbronsdon](https://github.com/conorbronsdon) |
 
 ### Development & Code Review
 
 | Skill | What it does | Author |
 |-------|-------------|--------|
-| [code-review](https://github.com/conorbronsdon/agent-skills/tree/main/code-review) | Risk-tiered PR review. Sets a tier from what the PR changes, sends the exact head commit to an independent reviewer from a different model family, and verifies every finding against the files before fixing it. Each review leaves a receipt bound to the commit it saw. Copilot and parallel subagent lenses (adversarial, operational, reference-comparison) run alongside. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [code-review](https://github.com/conorbronsdon/agent-skills/tree/main/code-review) | Risk-tiered PR review. Sets a tier from what the PR changes, sends the exact head commit to an independent reviewer from a different model family, and verifies every finding against the files before fixing it. Each review leaves a receipt bound to the commit it saw. Copilot and parallel subagent lenses (adversarial, operational, reference-comparison) run alongside. Part of [agent-skills](https://github.com/conorbronsdon/agent-skills). | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [merge-evidence](https://github.com/conorbronsdon/merge-evidence) | Run your checks on one exact commit and keep a receipt that says so. A single-file local CI launcher (standard library only) that refuses a dirty or mismatched checkout, runs each step, and writes a receipt with the head commit, every command, each log's hash and whether the checkout changed. For teams whose agents open more PRs than hosted CI can afford. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [eval-integrity](https://github.com/conorbronsdon/eval-integrity) | Audit an LLM benchmark repo for credibility practices — 36 scoreable sub-checks across seven dimensions, a JSON result schema for CI, and three audit fixtures. Answers: would your published numbers survive an adversarial reviewer? | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [readme-audit](https://github.com/nnennandukwe/skills/tree/main/skills/readme-audit) | Audit a README against what the software actually does. Reads the CLI help, schemas, and parity tests first, then reports P1/P2/P3 findings with the evidence checked and the sources it couldn't verify. Fails a README that claims enforcement without naming the mechanism doing it. Read-only unless you ask for a rewrite. Part of [nnennandukwe/skills](https://github.com/nnennandukwe/skills). | [@nnennandukwe](https://github.com/nnennandukwe) |
@@ -63,8 +64,8 @@ Drop-in instruction files for AI coding agents (Claude Code, Cursor, Windsurf, e
 
 | Skill | What it does | Author |
 |-------|-------------|--------|
-| [angel-diligence](https://github.com/conorbronsdon/agent-skills/tree/main/angel-diligence) | Pre-investment research and deal-memo generation. Parallel web research with strict citation rules; separates verified facts from claims; ends in a verdict scaffold, never an invest/pass call. | [@conorbronsdon](https://github.com/conorbronsdon) |
-| [guest-circuit](https://github.com/conorbronsdon/agent-skills/tree/main/guest-circuit) | Map a prospective podcast guest's appearance circuit — where they've been, their stump speech, and the unclaimed angle for your show. Uses Podcast Index when configured, web search otherwise. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [angel-diligence](https://github.com/conorbronsdon/agent-skills/tree/main/angel-diligence) | Pre-investment research and deal-memo generation. Parallel web research with strict citation rules; separates verified facts from claims; ends in a verdict scaffold, never an invest/pass call. Part of [agent-skills](https://github.com/conorbronsdon/agent-skills). | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [guest-circuit](https://github.com/conorbronsdon/agent-skills/tree/main/guest-circuit) | Map a prospective podcast guest's appearance circuit — where they've been, their stump speech, and the unclaimed angle for your show. Uses Podcast Index when configured, web search otherwise. Part of [agent-skills](https://github.com/conorbronsdon/agent-skills). | [@conorbronsdon](https://github.com/conorbronsdon) |
 
 ## MCP Servers
 
@@ -78,7 +79,6 @@ MCP servers give AI agents access to real tools and data.
 |--------|-------------|--------|
 | [Transistor MCP](https://mcp.transistor.fm) | Transistor.fm's official MCP server: draft and publish episodes, bulk-edit past episodes, and see which topics get traction. | [Transistor.fm](https://transistor.fm) (official) |
 | [substack-mcp](https://github.com/conorbronsdon/substack-mcp) | Substack drafts, archive search, Notes, analytics, and consented subscriber management across publications. Long-form posts are draft-only (it cannot publish or delete them); Notes publish immediately, so treat the Note tools as public actions. | [@conorbronsdon](https://github.com/conorbronsdon) |
-| [avoid-ai-writing-mcp](https://github.com/conorbronsdon/avoid-ai-writing-mcp) | Local, deterministic MCP server for the avoid-ai-writing detector: `score_text` and `audit_text` return a score and the flagged patterns with suggested alternatives. Read-only, no network calls, no language model. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [podcastindex-mcp](https://github.com/conorbronsdon/podcastindex-mcp) | Podcast Index API — search by person/topic, trending podcasts, feed health checks, cross-platform episode discovery. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [apple-podcasts-mcp](https://github.com/conorbronsdon/apple-podcasts-mcp) | Owner-side Apple Podcasts analytics over the Podcasts Connect Reporter protocol — plays, unique and engaged listeners, followers, per-episode listening. Not the public iTunes catalog. Read-only. Implemented from Apple's Reporter docs and tested against fixtures; not yet confirmed against a live Apple account. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [chain-of-thought-podcast-mcp](https://github.com/conorbronsdon/chain-of-thought-podcast-mcp) | Search and cite the Chain of Thought podcast archive: full-text search over every episode's transcript, episode lookup, and bounded transcript excerpts, with each result linked to its episode page on chainofthought.show. Remote and read-only, no login or API key. | [@conorbronsdon](https://github.com/conorbronsdon) |
@@ -86,12 +86,15 @@ MCP servers give AI agents access to real tools and data.
 | [postlint-mcp](https://github.com/conorbronsdon/postlint-mcp) | Check a draft against a platform's real character limits before you post — X bills every URL at 23 via t.co and counts CJK, Hangul, and emoji double, Bluesky counts 300 graphemes, Mastodon counts grapheme clusters. Every limit carries a primary source. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [gsc-mcp](https://github.com/conorbronsdon/gsc-mcp) | Google Search Console — search analytics, sitemap submission, URL inspection. Read tools work on a read-only scope; writes ask for the full one. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [yt-analytics-mcp](https://github.com/conorbronsdon/yt-analytics-mcp) | Owner-side YouTube Analytics — watch time, traffic sources, audience retention, geography, and playlist metrics, plus an episode-race tool that re-indexes videos to days-since-their-own-publish so a new episode compares against the last few at the same age. The owner-only half the Data API can't reach: no API key gets you retention or watch time. Nine tools, all reads, `channel==MINE` hardcoded. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [Poptin MCP](https://github.com/Poptin-LTD/Poptin-MCP) | Draft email campaigns, pick an audience, and check popup and signup form results. Hosted; needs a Poptin account, which has a free plan. | [Poptin](https://github.com/Poptin-LTD) |
 
 ### Productivity & Workspace
 
 | Server | What it does | Author |
 |--------|-------------|--------|
 | [gws-mcp-server](https://github.com/conorbronsdon/gws-mcp-server) | Google Workspace access — 67 curated tools across Gmail, Calendar, Drive, Sheets, Docs, Slides, Tasks, and Contacts (61 enabled by default). Built on the official `gws` CLI. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| ✅ [Omnigraph](https://github.com/ModernRelay/omnigraph) | Open-source graph database that gives your agents a shared, searchable memory, with a branch to review before changes go in. Includes an MCP server and an agent skill. Modern Relay, which makes it, sponsors the maintainer's podcast. | [@ModernRelay](https://github.com/ModernRelay) |
+| [tendmemory](https://github.com/conorbronsdon/tendmemory) | Agent memory that rereads its sources. Each memory is saved with where it came from. When your agent looks one up, the tool reads that place again and says whether it has changed since. Every memory has a review date and stops loading after it unless it is renewed. Runs on your computer with plain files and Git, from the command line or as an MCP server. Early alpha that installs from GitHub. | [@conorbronsdon](https://github.com/conorbronsdon) |
 
 ### Social & Distribution
 
@@ -102,7 +105,12 @@ Publishing and scheduling across social platforms. Read the gating notes below b
 | [X MCP](https://docs.x.com/tools/mcp) | Official hosted MCP at `api.x.com/mcp`. Full-archive search, post and engagement lookup, user timelines, bookmarks, trends, and X Articles drafting. OAuth 2.0 via the `xurl` bridge for user-context writes, or an app-only bearer token for read-only. | [@XDevelopers](https://github.com/xdevplatform) |
 | [Postiz](https://github.com/gitroomhq/postiz-app) | Self-hosted scheduler covering 32 networks including TikTok, Instagram, Threads, Bluesky, and Mastodon. A documented public API (`POST /posts`, `POST /upload`, `GET /integrations`) plus a Node SDK make it scriptable. **You still supply your own developer credentials per platform** — the compose file takes `TIKTOK_CLIENT_ID`, `THREADS_APP_ID`, `LINKEDIN_CLIENT_ID` and the rest, so it removes the integration work but not the app-review work. Runs on 2GB RAM / 2 vCPU. Ships a first-party MCP server and agent CLI: a hosted MCP endpoint on Postiz Cloud, or point them at your own instance. AGPL-3.0. | [@gitroomhq](https://github.com/gitroomhq) |
 | [atproto-mcp](https://github.com/cameronrye/atproto-mcp) | Bluesky and the wider AT Protocol — 51 tools covering posts, threads, feeds, search, lists, DMs, and moderation. Runs read-only with zero config (`npx atproto-mcp`), or add an app password for writes. Every tool declares MCP annotations and destructive operations are flagged, which is rarer than it should be. Built on the official `@atproto/api` and MCP SDK, with rate limiting. MIT. | [@cameronrye](https://github.com/cameronrye) |
-| [Typefully](https://typefully.com) | Hosted drafting and scheduling for X, LinkedIn, Threads, Bluesky, Mastodon, and Substack Notes, with an [official REST API, hosted MCP, and Agent Skill](https://typefully.com/ai-agents). Its OAuth connections live with the service, so the per-platform app-review gating below stops being your problem: an agent drafts through the API and your connected accounts publish on schedule. Planned drafts sit on the calendar inert until confirmed, which makes a clean review gate for agent-written copy, and media upload works over the API (tested with 15-25MB video clips). Publish volume is tier-gated. | [Typefully](https://typefully.com) |
+| [Shuffle MCP](https://github.com/cherry-nft/shuffle-mcp) | Turn photos into a short video and cross-post it to Instagram, TikTok, and YouTube. Hosted; publishing your own media is free, AI generation uses Shuffle credits. | [@cherry-nft](https://github.com/cherry-nft) |
+| [Sofia MCP](https://github.com/badjilounes/sofia-mcp) | Draft and schedule posts to Instagram, Facebook, X, TikTok, and LinkedIn, then check how they did. Hosted; needs a Sofia account. | [@badjilounes](https://github.com/badjilounes) |
+| [Vane](https://vaneapp.dev) | Post scheduler with an MCP server. Covers Bluesky, Mastodon, Telegram, Discord, Slack, Dev.to, and Hashnode. Paid after a free trial. | [@ULTRAAAA3000](https://github.com/ULTRAAAA3000) |
+| ✅ [Typefully](https://typefully.com) | Hosted drafting and scheduling for X, LinkedIn, Threads, Bluesky, Mastodon, and Substack Notes, with an [official REST API, hosted MCP, and Agent Skill](https://typefully.com/ai-agents). Its OAuth connections live with the service, so the per-platform app-review gating below stops being your problem: an agent drafts through the API and your connected accounts publish on schedule. Planned drafts sit on the calendar inert until confirmed, which makes a clean review gate for agent-written copy, and media upload works over the API (tested with 15-25MB video clips). Publish volume is tier-gated. | [Typefully](https://typefully.com) |
+| [BulkPublish](https://www.bulkpublish.com) | Hosted scheduler for 15 social networks with an MCP server and an [open-source toolkit](https://github.com/bulkpublish/bulkpublish-ai-toolkit). Free plan for three accounts. | [@azeemkafridi](https://github.com/azeemkafridi) |
+| [postiz-mcp](https://github.com/solomonneas/postiz-mcp) | Connect an agent to your own Postiz instance to draft, schedule, and publish posts and read analytics. Writing and deleting are off until you turn them on. MIT. | [@solomonneas](https://github.com/solomonneas) |
 
 **What actually gates you.** Posting is the last mile and the easy part. The work is upstream, and no scheduler removes it — self-hosted tools take your credentials, they don't lend you theirs:
 
@@ -112,22 +120,24 @@ Publishing and scheduling across social platforms. Read the gating notes below b
 - **LinkedIn** — the most restrictive of the major platforms. Publishing runs through the Community Management API, which needs a registered company, a verified Page, and a two-tier app review. There is no quick path for individual developers.
 - **Bluesky** — the exception. App passwords, no review, no paid tier, open protocol. If you want one platform automated this week, it's this one.
 
-**Gap closed upstream.** As of 2026-07-30 this note said Postiz shipped no *first-party* MCP server. That is no longer true: its README now lists "Agentic surfaces (MCP, CLI, Claude / ChatGPT / Codex / OpenClaw / Cursor connectors)" as included on both Postiz Cloud ("hosted MCP endpoint") and self-hosted ("you point the MCP / CLI at your own instance"). Third-party wrappers also exist. The most developed is [`postiz-mcp`](https://github.com/solomonneas/postiz-mcp) — on npm, MIT, 22 tools, writes gated behind `POSTIZ_ENABLE_WRITE` and deletes behind a second flag plus `confirm: true`. It stays out of the table above because nobody here has run it against a live instance, and the bar for this list is having used a thing. Treat it as a lead, not a recommendation.
+**Postiz and MCP.** Postiz has its own MCP server and CLI, both on Postiz Cloud and for instances you host. `postiz-mcp` in the table above is a third-party alternative. Nobody here has run it against a live instance.
 
 **On finding the Bluesky one.** Searching GitHub for a Bluesky MCP returns a dozen-plus results, and sorting by stars is actively misleading here — the most-starred was last touched in April 2025. `atproto-mcp` sits at single-digit stars and is the only one that's actually maintained, published to npm, and annotated properly. Worth remembering when a category looks abandoned: it may just be badly sorted.
 
 ## Creative Production
 
-Tools used in real visual, video, and audio-production workflows. The useful pattern is a handoff: generate or assemble a first pass, then keep source fidelity and the final editorial decision under human review.
+Tools for visual, video, and audio production. The useful pattern is a handoff: generate or assemble a first pass, then keep source fidelity and the final editorial decision under human review.
 
 | Tool | What it does | Author |
 |------|-------------|--------|
-| [Remotion](https://github.com/remotion-dev/remotion) | Create videos and motion graphics with React. Its official Agent Skills let Claude Code, Codex, and other coding agents scaffold compositions, add captions and animations, preview in Studio, and render locally or in batches — useful for repeatable explainers, animated clips, and branded video systems instead of one-off timeline edits. | [@remotion-dev](https://github.com/remotion-dev) |
-| [Claude Design](https://claude.com/product/design) | Conversational canvas for designs, presentations, prototypes, and other visual communication. In the Chain of Thought thumbnail workflow it turns a structured, transcript-backed design packet into distinct visual directions while a human selects the concept and approves the final export. | [Anthropic](https://www.anthropic.com/) |
-| [Gemini image generation (Nano Banana)](https://gemini.google.com/) | Generate and edit images from prompts and references. Particularly useful for background plates and non-person illustration elements that can be composited with approved source photography; keep real people's faces, expressions, and poses out of the generative step. | [Google](https://ai.google.dev/gemini-api/docs/image-generation) |
+| ✅ [Remotion](https://github.com/remotion-dev/remotion) | Create videos and motion graphics with React. Its official Agent Skills let Claude Code, Codex, and other coding agents scaffold compositions, add captions and animations, preview in Studio, and render locally or in batches — useful for repeatable explainers, animated clips, and branded video systems instead of one-off timeline edits. | [@remotion-dev](https://github.com/remotion-dev) |
+| ✅ [Claude Design](https://claude.com/product/design) | Conversational canvas for designs, presentations, prototypes, and other visual communication. In the Chain of Thought thumbnail workflow it turns a structured, transcript-backed design packet into distinct visual directions while a human selects the concept and approves the final export. | [Anthropic](https://www.anthropic.com/) |
+| ✅ [Gemini image generation (Nano Banana)](https://gemini.google.com/) | Generate and edit images from prompts and references. Particularly useful for background plates and non-person illustration elements that can be composited with approved source photography; keep real people's faces, expressions, and poses out of the generative step. | [Google](https://ai.google.dev/gemini-api/docs/image-generation) |
 | [Figma AI](https://www.figma.com/ai/) | AI-assisted image editing inside a collaborative design canvas, including background removal, object isolation, expansion, erasing, and upscaling. Useful as the source-preserving cleanup and final-composition layer after an agent or image model produces the first pass. | [Figma](https://www.figma.com/) |
-| [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) | A starter kit for animation rendered from code: p5.js with p5.brush for a hand-painted watercolour and ink look, a character acting system, and a headless frame-by-frame renderer, plus an ANIMATION_GUIDE.md that briefs the coding agent. Chain of Thought's "AI, decoded" animated explainers are built on a fork of it. MIT. | [@JohnHeibel](https://github.com/JohnHeibel) |
-| [WhisperX](https://github.com/m-bain/whisperX) | Speech recognition with word-level timestamps, alignment, and speaker diarization. A practical bridge from recorded audio or video to clip manifests, caption timing, quote finding, and transcript-backed editing workflows. | [@m-bain](https://github.com/m-bain) |
+| ✅ [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) | A starter kit for animation rendered from code: p5.js with p5.brush for a hand-painted watercolour and ink look, a character acting system, and a headless frame-by-frame renderer, plus an ANIMATION_GUIDE.md that briefs the coding agent. Chain of Thought's "AI, decoded" animated explainers are built on a fork of it. MIT. | [@JohnHeibel](https://github.com/JohnHeibel) |
+| ✅ [WhisperX](https://github.com/m-bain/whisperX) | Speech recognition with word-level timestamps, alignment, and speaker diarization. A practical bridge from recorded audio or video to clip manifests, caption timing, quote finding, and transcript-backed editing workflows. | [@m-bain](https://github.com/m-bain) |
+| [Valmera](https://valmera.io/ai-video-editor) | Edit footage you've already recorded by briefing an AI assistant through a hosted MCP server, then export an MP4. Trimming is free; AI editing needs a paid plan. | [Valmera](https://valmera.io) |
+| [FluidCut](https://github.com/kumard3/fluidcut-skill) | Agent skill that cuts retakes from a recording and adds captions, with an edit plan you can check before rendering. Mac only; needs Node 20+ and FFmpeg. Three looks are free, more are paid. | [@kumard3](https://github.com/kumard3) |
 
 ## Benchmarks & Evaluation
 
@@ -144,6 +154,9 @@ Standalone tools that run in the browser. No agent, no install.
 | App | What it does | Author |
 |-----|-------------|--------|
 | [track-finder](https://github.com/conorbronsdon/track-finder) | Paste a tracklist or a YouTube playlist URL and get search links for every track on SoundCloud, Spotify, YouTube, Apple Music, Beatport, Tidal, Bandcamp, Deezer, or Mixcloud. Progress saves in your browser. Built for DJs and playlist builders. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [Kunavo ChatGPT Export to Markdown](https://kunavo.com/tools/chatgpt-export-to-markdown) | Turn a ChatGPT data export into Markdown, keeping only the version of a conversation you choose. Free. | [Kunavo](https://kunavo.com) |
+| [xdeCocoon](https://xdecocoon.com/en/) | Find X Articles that are gaining bookmarks, with AI summaries in English or Chinese and links to the originals. Free to browse. | [@AprogrammingEnthusiast](https://github.com/AprogrammingEnthusiast) |
+| [CreatorSkills](https://creatorskills.co) | Browser tools, prompts and downloadable AI skills for titles, thumbnails, show notes and newsletters. Most are free; some skills and AI apps are paid. | [@calebvbi](https://github.com/calebvbi) |
 
 ## How to Use These
 
@@ -171,18 +184,18 @@ See Anthropic's [MCP documentation](https://modelcontextprotocol.io/) for setup 
 
 ## Contributing
 
-This is a curated list, not a dump. If you've built or found a tool that's genuinely useful for content creators, knowledge workers, or anyone who ships ideas for a living:
+Built or found a tool that helps content creators, knowledge workers, or anyone who ships ideas for a living? Send it in:
 
-1. Open an issue describing the tool and why it's worth including
-2. Or submit a PR adding it to the right section
+1. [Fill in the suggestion form](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml)
+2. Or open a PR that adds one row to the right section
 
-Quality bar: you've actually used it, not just bookmarked it.
+A submission needs a working link, a clear fit with one section, a plain one-line description, and a note on your connection to the tool. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## About
 
 Maintained by [Conor Bronsdon](https://github.com/conorbronsdon). I host the [Chain of Thought](https://chainofthought.show/?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=ai-tools-for-creators) podcast covering AI infrastructure, developer tools, and how practitioners actually use this stuff. Many of these tools were built or discovered through conversations with guests on the show.
 
-New to AI tools? Check out [AI Learning Resources](https://github.com/conorbronsdon/ai-learning-resources) — a curated path from "what is AI?" to building your own workflows.
+New to AI tools? Check out [AI Learning Resources](https://github.com/conorbronsdon/ai-learning-resources) — a staged path from "what is AI?" to building your own workflows.
 
 If you want to go deeper on any of these topics, the podcast is a good place to start.
 

@@ -147,6 +147,29 @@ over MCP. Six reports of a flash trace to just two source records.
 Majority voting and source-aware aggregation tied at 12/24. Direct
 numerical checks scored 21/24.
 
+[PARALLAX-045](calibration/hermes_desk/p045/README.md)
+found that the six roles solved **15 of 108** mirrored pairs from raw records. All 15 involved
+ambiguous or conflicting evidence. No role selected a memory rule.
+
+[PARALLAX-044](calibration/hermes_desk/p044/README.md)
+found that supplying the action raised correct purchases and answers
+from **9 to 22 of 54**. Correcting net values alone rescued no cases.
+
+[PARALLAX-043](calibration/hermes_desk/p043/README.md)
+found **9 of 72** complete successes both directly and with six explicit
+steps. In **52 of 72** chains the first error was reading which tables
+distinguished the two states.
+
+[PARALLAX-042](calibration/hermes_desk/p042/README.md) tests when to
+ask for help, run a probe or abstain. Accurate and reversed practice
+audits tied. The roles abstained after every purchase, including 30 cases
+with decisive evidence in the accurate condition.
+
+[PARALLAX-041](calibration/hermes_desk/p041/README.md) lets the roles
+request a second opinion. They asked in all 144 cases. Accurate advice
+improved the overall score by two cases, while correct solutions on
+uniquely determined cases fell from seven to five.
+
 [PARALLAX-040](calibration/hermes_desk/p040/README.md) asks whether a
 correction sticks after help disappears. A temporary list of compatible
 mappings yielded 28 correct revisions out of 90, compared with one after

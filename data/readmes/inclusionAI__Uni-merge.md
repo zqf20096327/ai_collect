@@ -6,7 +6,9 @@
 
 <br>
 
-<h1>Uni-merge</h1>
+<h1>
+  <img src="docs/assets/unimerge-logo.png" alt="Uni-merge Logo" width="44" align="absmiddle">&nbsp;&nbsp;Uni-merge
+</h1>
 
 <p>
   <strong>Standing on the Shoulders of Open Giants — Unified Training-Free Model Merging for LLMs and MLLMs</strong>
@@ -19,7 +21,8 @@
 <p>
   <a href="https://www.inclusion-ai.org/Uni-merge/"><img src="https://img.shields.io/badge/Project%20Page-Live%20Hub-0d9488?style=flat-square&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="#methods"><img src="https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&logo=pytorch&logoColor=white" alt="Merge Toolkit · 17 Baselines"></a>
-  <a href="https://arxiv.org/abs/2612.38977"><img src="https://img.shields.io/badge/Paper-arXiv%3A2612.38977-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="CalibFlow Technical Report · arXiv:2612.38977"></a>
+  <a href="https://arxiv.org/abs/2612.38977"><img src="https://img.shields.io/badge/CalibFlow-arXiv%3A2612.38977-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="CalibFlow Technical Report · arXiv:2612.38977"></a>
+  <a href="https://arxiv.org/abs/2612.44671"><img src="https://img.shields.io/badge/ModuleFit-arXiv%3A2612.44671-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="ModuleFit Technical Report · arXiv:2612.44671"></a>
   <a href="https://huggingface.co/inclusionAI/MergeBench-VL"><img src="https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&logo=huggingface&logoColor=white" alt="Benchmark · MergeBench-VL"></a>
   <a href="https://huggingface.co/collections/inclusionAI/uni-merge"><img src="https://img.shields.io/badge/HuggingFace-9%20Models%20(%2BGGUF)-fbbf24?style=flat-square&logo=huggingface&logoColor=111827" alt="HuggingFace Collection"></a>
   <a href="#agent-auto-merge"><img src="https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square" alt="Agent · Auto-Merge Skill"></a>
@@ -47,9 +50,9 @@
 
 ### `2026-12`
 - **📦 Models** — Released **[Uni-Merge-Qwen4-35B-A3B-General-10in1](#qwen4-moe-10in1)** (our first **256-expert Sparse-MoE Full + LoRA Hybrid** 10-in-1 VLM, 100% Apache-2.0: `All-19` `75.13→77.64` **+2.51**, `SecEval` **+17.40**, `C-Eval` **+16.27**, `CTI-MCQ` **+11.40**, `IFEval` **+5.36**, `MATH-500` **+3.40**, `HumanEval+` **+3.05**, `LiveCodeBench` **+2.86**, `BFCL-MT` **+2.63**, `BFCL-v3` **+2.02**, `TVGBench-Halo` **+1.59**) with **in-repo official `imatrix` GGUFs** (`gguf/`: `Q8_0` + `Q4_K_M` + unquantized `mmproj-F16`) bundled across **all 9 released models** (**Qwen4-35B-A3B** & **Qwen3.5-0.8B/2B/4B/9B**); alongside **[Domain-Mix 16-in-1](#domain-mix-16in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→81.0` **+29.8**, `GSM8K` `69.8→95.4` **+25.6**, `EmbSpatial` `70.4→81.6` **+11.2**; **0.8B** `MMLU` `3.9→52.8` **+49.0**) & **[General-10in1](#general-10in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→87.4` **+36.2**, `LiveCodeBench` `26.9→48.6` **+21.7**; 2B `GSM8K` `20.7→79.8` **+59.1**). ([🤗 HF Collection](https://huggingface.co/collections/inclusionAI/uni-merge))
-- **🔬 Methods** — Open-sourced in-house **[CalibFlow](#methods)** (general anchor `λ_gen` + smooth 2-pass IRLS, now adapted for **Sparse-MoE** with Base-Anchored Zero-Init, relative-norm trust region, 3D expert-slice calibration, and router/PLE/vision protection — see [MoE Support](#moe-support)), **[CADS-Flow](#methods)** (lightweight specialist-only dual-subspace spectral flow), and **[ModuleFit](#methods)** (hierarchical module activation fitting, powering Domain-Mix 2B & 0.8B). ([CalibFlow Technical Report · arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) · ModuleFit paper coming soon)
+- **🔬 Methods** — Open-sourced in-house **[CalibFlow](#methods)** (general anchor `λ_gen` + smooth 2-pass IRLS, now adapted for **Sparse-MoE** with Base-Anchored Zero-Init, relative-norm trust region, 3D expert-slice calibration, and router/PLE/vision protection — see [MoE Support](#moe-support)), **[CADS-Flow](#methods)** (lightweight specialist-only dual-subspace spectral flow), and **[ModuleFit](#methods)** (hierarchical module activation fitting, powering Domain-Mix 2B & 0.8B). ([CalibFlow · arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) | [ModuleFit · arXiv:2612.44671](https://arxiv.org/abs/2612.44671) · [PDF](https://arxiv.org/pdf/2612.44671))
 - **🧰 Toolkit & Agent** — Upgraded **Uni-merge Toolkit** (**17 baselines**, now supporting **6 Qwen Sparse-MoE families**, zero-copy Full + LoRA hybrid merging, and lossless SparseDelta streaming — see [MoE Support](#moe-support)) & **[Auto-Merge Agent](#agent-auto-merge)** ([`SKILL.md`](skills/unimerge-auto-merge/SKILL.md) + 9-domain answer-free calibration builder).
-- **🧪 Benchmark** — Released **[MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL)** (Apache-2.0): a standardized **12-expert** suite across two backbones (**`Qwen3.5-9B`** & **`Gemma-4-12B-IT`**, both available now · 6 domains: `Grounding / Chart / VQA / OCR / GUI / Embodied`), complete with **per-expert calibration/validation datasets** (`validation_dataset/`: `1k/` base-wrong expert-right, `3k/` random pool, `qwen_expert_responses_256/`, 31,771 shared images) and **25 reproducible eval baselines** (18 domain + 7 general).
+- **🧪 Benchmark** — Released **[MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL)** (Apache-2.0): a standardized **12-expert** suite across two backbones (**`Qwen3.5-9B`** & **`Gemma-4-12B-IT`**, both available now · 6 domains: `Grounding / Chart / VQA / OCR / GUI / Embodied`), complete with **model-specific calibration/validation datasets** (`validation_dataset/{Qwen3.5-9B,Gemma-4-12B-IT}/`: `1k/` base-wrong expert-right, `3k/` random pool, `expert_responses_256/`, 34,269 shared images) and **25 reproducible eval baselines** (18 domain + 7 general).
 
 <a id="models"></a>
 ## 📦 Released Checkpoints
@@ -78,7 +81,7 @@
   </thead>
   <tbody>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1"><strong>UniMerge Qwen4-35B-A3B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen4-35B-A3B · 3 Full + 7 LoRA · Base-Anchored CalibFlow</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1"><strong>UniMerge Qwen4-35B-A3B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen4-35B-A3B · 3 Full + 7 LoRA · Base-Anchored CalibFlow<br>Retention <strong>103.59%</strong> · Strict Absorption <strong>99.09%</strong> (10/10 audited; gains <strong>101.95%</strong>)</sub></td>
       <td align="center"><strong>+4.7</strong><br><sub>14 gains (All-19 +2.5)</sub></td>
       <td align="center"><strong>+4.0</strong><br><sub>C-Eval 59.8→76.1, IFEval +5.4, MMMU +1.0</sub></td>
       <td align="center"><strong>+6.9</strong><br><sub>SecEval 60.6→78.0, CTI-MCQ +11.4, HE+ +3.1, BFCL +2.0</sub></td>
@@ -275,6 +278,7 @@ Uni-merge/
 |   |-- launcher.json         # Default seed and calibration budgets
 |   |-- with-vision/          # 17 full-modality scope presets
 |   |-- without-vision/       # 17 language-only scope presets
+|   |-- gemma4/               # 17 Gemma-4-12B-IT (gemma4_unified / gemma4) scope presets
 |   |-- qwen4-moe/            # Qwen4-35B-A3B Sparse-MoE presets & expert rosters
 |   |-- qwen4-exp/            # Qwen3.8-Flash-Next (125B+) Sparse-MoE presets
 |   |-- qwen35-moe/           # Qwen3.5-MoE scope presets
@@ -354,12 +358,10 @@ The launcher retains audit and execution records under `<output-parent>/records/
 
 ### 📄 Research Papers
 
-<!-- TODO: ModuleFit arXiv link pending -->
-
 | Paper / Method | Core Contribution | Toolkit Flag (`--baseline`) | Paper | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **CalibFlow** *(incl. CADS-Flow)*<br><sub>*CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging*</sub> | General-anchor spectral flow (`λ_gen`) and two-pass smooth-tanh IRLS with a frozen Base carrier for unified LLM and MLLM merging | `calibflow`, `cads-flow` | [arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) | **Published (2026-12)** |
-| **ModuleFit** | Hierarchical activation fitting for linear layers, attention, FFNs, and whole blocks with an FP64 solve | `modulefit` | *Paper (Coming Soon)* | In Preparation |
+| **ModuleFit**<br><sub>*ModuleFit: Preserving Module Composition in Model Merge*</sub> | Hierarchical activation fitting for linear layers, attention, FFNs, and whole blocks with an FP64 solve, paired with MergeBench-VL | `modulefit` | [arXiv:2612.44671](https://arxiv.org/abs/2612.44671) · [PDF](https://arxiv.org/pdf/2612.44671) | **Published (2026-12)** |
 
 *All upcoming in-house model merging papers from our team will be listed here and natively integrated into Uni-merge.*
 
@@ -371,9 +373,11 @@ MergeBench-VL releases **12 task-specific specialist checkpoints** fine-tuned fr
 | Foundation Backbone | 6-Domain Experts | 18-Bench Avg (`Base → Expert`) | Status & Links |
 | :--- | :--- | ---: | :--- |
 | **Qwen3.5-9B** | Grounding · Chart · VQA · OCR · GUI · Embodied | `69.22 → 81.48` (`+12.26`) | **Available Now** · [6 Experts ↗](https://huggingface.co/inclusionAI/MergeBench-VL/tree/main/experts/Qwen3.5-9B) · [Validation Data ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md) · [Per-Bench CSVs ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/results/README.md) |
-| **Gemma-4-12B-IT** | Grounding · Chart · VQA · OCR · GUI · Embodied | `55.10 → 68.70` (`+13.60`) | **Available Now** · [6 Experts ↗](https://huggingface.co/inclusionAI/MergeBench-VL/tree/main/experts/Gemma-4-12B-IT) · [Validation Data ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md) · [Per-Bench CSVs ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/results/README.md) |
+| **Gemma-4-12B-IT** | Grounding · Chart · VQA · OCR · GUI · Embodied | `55.10 → 68.81` (`+13.71`) | **Available Now** · [6 Experts ↗](https://huggingface.co/inclusionAI/MergeBench-VL/tree/main/experts/Gemma-4-12B-IT) · [Validation Data ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md) · [Per-Bench CSVs ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/results/README.md) |
 
-- **Per-Expert Validation / Calibration Datasets** ([`validation_dataset/` ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md)): aligned across all 6 domains with **31,771 shared images** (`image.zip`, ~6.92 GB) — **`1k/`** (`1,024`/domain · 6,144 total, base-wrong & expert-right), **`3k/`** (`3,000`/domain · 18,000 total, random training-pool calibration samples), and **`qwen_expert_responses_256/`** (`256`/domain · 1,536 total, expert-generated responses).
+- **Model-Specific Validation / Calibration Datasets** ([`validation_dataset/` ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md)): grouped per backbone (`validation_dataset/{Qwen3.5-9B,Gemma-4-12B-IT}/`) across all 6 domains with **34,269 shared images** (`image.zip`, ~7.23 GB) — **`1k/`** (`1,024`/domain · 6,144 per family, base-wrong & expert-right), **`3k/`** (`3,000`/domain · 18,000 per family, random training-pool calibration samples), and **`expert_responses_256/`** (`256`/domain · 1,536 per family, greedy expert-generated responses).
+- [Import the calibration files](docs/CALIBRATION_DATA.md#import-mergebench-vl) to resolve relative image paths and remove reference answers (`python scripts/prepare_calib.py --import-mergebench ...`).
+- **Native Gemma-4-12B-IT Support (`gemma4_unified` & `gemma4`)**: Pass `--parameter-scope gemma4` (see [`configs/gemma4/`](configs/gemma4/)) to run all 17 baselines (PMB & SMB, including `calibflow`, `cads-flow`, and `modulefit`) directly on MergeBench-VL Gemma-4 experts — with automatic tied-`lm_head.weight` compatibility, hybrid sliding/full attention replay, and audio-branch protection.
 
 Download the experts and matching validation data from [HF Hub: inclusionAI/MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL) (Apache-2.0) and run them directly with [Uni-merge’s 17 baselines](#methods) for fair, reproducible comparisons.
 
@@ -642,13 +646,19 @@ If you use CalibFlow, Uni-merge, or the MergeBench-VL expert suite, please cite 
 }
 ```
 
-We will add the official BibTeX entry for **ModuleFit** as soon as the paper appears on arXiv.
-
-<!-- TODO: Add official ModuleFit BibTeX upon publication. -->
+```bibtex
+@article{peng2026modulefit,
+  title   = {{ModuleFit}: Preserving Module Composition in Model Merge},
+  author  = {Ziheng Peng and Yan Hong and Jun Lan and Huijia Zhu and Weiqiang Wang and Xiting Wang},
+  journal = {arXiv preprint arXiv:2612.44671},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.44671}
+}
+```
 
 ## 🙏 Acknowledgements
 
-Uni-merge builds on the model merging literature and the open-source PyTorch, Hugging Face Transformers, Safetensors, and Qwen ecosystems. We thank the authors of the merging methods integrated here. Original method references and implementation provenance are recorded in the backend `UPSTREAM.json` files.
+Uni-merge builds on the model merging literature and the open-source PyTorch, Hugging Face Transformers, Safetensors, Qwen, and Gemma ecosystems. We warmly thank the authors of the merging methods and community specialist checkpoints integrated here — including **[WePM: Hierarchical Conflict Reconciliation for Unified MLLMs](https://arxiv.org/abs/2611.27365)** (WePocketModel, WeChat AI, Tencent), which serves as a multimodal specialist in our 2B and 4B General-10in1 and DomainMix-16in1 suites. Original method references and implementation provenance are recorded in the backend `UPSTREAM.json` files.
 
 <a id="contact"></a>
 ## 📬 Contact

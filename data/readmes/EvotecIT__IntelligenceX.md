@@ -10,7 +10,7 @@ Your credentials, your GitHub App, your control.
 ## Platform Areas 🧭
 
 - GitHub Actions Reviewer
-- IX Chat (Windows desktop tray app)
+- IX Desktop (chat, agents and limits)
 - IX Tools (tool packs for chat and integrations)
 - CLI tools (setup/auth/ops workflows)
 - .NET library
@@ -38,7 +38,7 @@ Picture 2:
 
 ### IX Chat 💬
 
-Windows tray chat app with provider/runtime selection and tool-calling support for diagnostics and investigation workflows.
+Desktop app for chat with your choice of provider and tools for diagnostics and investigation, with agents and limits at a glance.
 
 > [!WARNING]
 > **IX Chat is experimental.**
@@ -286,7 +286,6 @@ dotnet build IntelligenceX.CI.slnf -c Release
 dotnet test IntelligenceX.CI.slnf -c Release
 
 # CI also runs the executable test harness:
-dotnet ./IntelligenceX.Tests/bin/Release/net8.0/IntelligenceX.Tests.dll
 dotnet ./IntelligenceX.Tests/bin/Release/net10.0/IntelligenceX.Tests.dll
 ```
 
@@ -295,7 +294,7 @@ dotnet ./IntelligenceX.Tests/bin/Release/net10.0/IntelligenceX.Tests.dll
 Publish CLI (self-contained portable style):
 
 ```powershell
-pwsh ./Build/Build-Product.ps1 -ToolsOnly -Targets IntelligenceX.Cli -Runtimes win-x64 -Frameworks net8.0 -Styles PortableCompat
+pwsh ./Build/Build-Product.ps1 -ToolsOnly -Targets IntelligenceX.Cli -Runtimes win-x64 -Frameworks net10.0 -Styles PortableCompat
 ```
 
 ## License

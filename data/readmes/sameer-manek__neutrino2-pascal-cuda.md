@@ -23,9 +23,9 @@ three times, so every token passes through 48 layers. All three passes always ru
 
 ## Quick start
 
-You need Linux, an NVIDIA card with 11 GB, CUDA 12 (13 dropped Pascal), gcc-13/g++-13, cmake, ninja, git and curl. The
-converter also needs [uv](https://docs.astral.sh/uv/) and bubblewrap. The download is about 5 GB, and as much again for the
-converted files.
+You need Linux, an NVIDIA card with 11 GB (or [8 GB with a smaller context](#cards-with-8-gb)), CUDA 12 (13 dropped Pascal),
+gcc-13/g++-13, cmake, ninja, git and curl. The converter also needs [uv](https://docs.astral.sh/uv/) and bubblewrap. The
+download is about 5 GB, and as much again for the converted files.
 
     ./setup.sh --converter  # fetch llama.cpp, apply the patches, build into build/, prepare the converter
     ./convert.sh model      # download, check and convert the weights to ~/.fermion/models
@@ -53,11 +53,24 @@ Set these as environment variables, for example `CTX=65536 ./serve.sh start`:
 | `DRY` | 0.5 | how strongly to discourage repeating passages of over 20 tokens, 0 turns it off |
 | `PORT` | 8090 | port of the server |
 
-`CUDA_ARCH` sets the target of the build in `setup.sh` (61: Pascal). Other cards are untested.
+`CUDA_ARCH` sets the target of the build in `setup.sh` (61: Pascal). Other architectures are untested.
+
+The model may spend up to 4096 tokens on reasoning before it answers. If your client sets a lower `max_tokens`, the reasoning
+can use all of it and the answer comes back empty: raise `max_tokens`, or lower the limit with
+`./serve.sh --reasoning-budget 1024`. Extra llama-server options like this one only work without `start`.
+
+### Cards with 8 GB
+
+Use a smaller context and a single slot:
+
+    CTX=65536 ./serve.sh -np 1
+
+With drafting and the `q8_0` cache this takes about 7 GB, or 6.3 GB with `CTX=32768`. It was tested on a
+[GTX 1080](#gtx-1080-8-gb-by-kgoldenboy).
 
 ## Hardware
 
-Everything here was developed and measured on one machine:
+Everything here was developed on one machine, and measured on it unless noted:
 
 | | |
 |---|---|
@@ -66,7 +79,25 @@ Everything here was developed and measured on one machine:
 | CPU, RAM | Intel Core i5-12400F, 16 GB |
 | Software | Ubuntu 26.04, driver 580.196.07, CUDA 12.4, g++ 13.4 |
 
-The cap is set with `sudo nvidia-smi -pl 150`. Raising it back to 250 W did not make generation faster.
+The cap is set with `sudo nvidia-smi -pl 150`. CUDA 12.8.61 with GCC 14.4 from Conda also works: the output differs from this
+setup by a KL divergence of 0.001, less than a different batch size does, and it is not faster. `setup.sh` expects gcc-13, so
+change the compilers there, and Conda's linker has to be told where `libgomp` is (`-Wl,-rpath-link`).
+
+### Power and clocks
+
+While CUDA runs, the driver keeps GeForce cards of this generation in performance state P2, with slower memory than in P0:
+5005 instead of 5505 MHz on a GTX 1080 Ti. An offset on the memory clock brings that back. It gains little here. Generation
+with drafting, compared to 150 W and normal clocks, where two runs differed by up to 2%:
+
+| Power cap | Memory | Core | Code | Prose | After a 4k prompt |
+|---|---|---|---|---|---|
+| 150 W | 5505 MHz | normal | -1% | 0% | 0% |
+| 150 W | 5505 MHz | +100 MHz | +2% | +2% | +2% |
+| 300 W | normal | normal | +1% | +1% | +2% |
+| 300 W | 5505 MHz | normal | +2% | +2% | +3% |
+| 300 W | 5505 MHz | +100 MHz | +5% | +5% | +6% |
+
+Even with a cap of 300 W the card never drew more than 157 W. At 150 W, faster memory takes power away from the core.
 
 ## The ideas
 
@@ -89,6 +120,10 @@ of these kernels. Drafting comes on top.
 7. **Read the 8-bit cache in place.** To check a few guesses, llama.cpp's attention first converted the whole KV cache to
    16 bits, at every step and for every token of the conversation. In long chats that ate most of the gain from drafting.
    Patch 6 uses the kernel that reads the cache directly for up to 8 tokens, with 4 threads per dot product instead of 32.
+8. **Read the cache once for three heads.** In this model three query heads share the same keys and values, but the kernel of
+   idea 7 read and unpacked them again for each head. Now one block handles all three. The attention kernel became about 2
+   times as fast for a single token and 1.1 times for 3 or 4, so expect a gain in long chats and none in short ones or when
+   reading a prompt. This idea and its kernel were contributed by DeepSeek V4.1 Flash.
 
 The model sometimes gets stuck repeating itself, mostly in chats of over 100k tokens. `serve.sh` therefore turns on a gentle
 DRY sampler. In a small test it did not hurt copying a 35-line program, while a stricter one and a repeat penalty of 1.1 did.
@@ -114,7 +149,8 @@ Short prompts, one request at a time. Parallel requests share the speed.
 
 ### Long chats
 
-Time per generation step with drafting and the 8-bit cache, before and after patch 6. One run of 300 tokens each:
+Time per generation step with drafting and the 8-bit cache, before and after idea 7 (without idea 8). One run of 300 tokens
+each:
 
 | Context | Code | Prose |
 |---|---|---|
@@ -129,12 +165,14 @@ and 98.7% without, and the KL divergence is 0.00184 and 0.00180.
 
 Six part numbers hidden in a long prompt of source code, with the 8-bit cache and drafting:
 
-| Prompt | Numbers recalled | Reading | Generating | without patch 6 |
-|---|---|---|---|---|
-| 60k tokens | 6 of 6 | 335 tok/s | 38.1 tok/s | 28.8 tok/s |
-| 122k tokens | 6 of 6 | 250 tok/s | 27.7 tok/s | 20.4 tok/s |
+| Prompt | Numbers recalled | Reading | Generating | without idea 8 | without patch 6 |
+|---|---|---|---|---|---|
+| 60k tokens | 6 of 6 | 336 tok/s | 39.1 tok/s | 38.1 tok/s | 28.8 tok/s |
+| 122k tokens | 6 of 6 | 227 tok/s | 32.8 tok/s | 27.7 tok/s | 20.4 tok/s |
 
-The server takes 9.0 GB of GPU memory with a context of 128k. A prompt of 122k tokens takes about 8 minutes to read. Later
+One run each. Reading does not use the kernels of patch 6: 250 tok/s before idea 8 at 122k is most likely noise.
+
+The server takes 9.0 GB of GPU memory with a context of 128k. A prompt of 122k tokens takes 8 to 9 minutes to read. Later
 messages only read what is new. This shows that the model can find facts, not how well it reasons over so much text.
 An earlier wording asked for "access codes", which the model sometimes refused to list, with and without patch 6.
 
@@ -149,6 +187,64 @@ Compared to `f16` on 10k predicted tokens. A lower KL divergence means closer to
 | `q4_0` | 778 MiB | 0.0106 | 0.0202 | 96.5% |
 
 So 8 bits cost about as much accuracy as a different batch size does. Generation is 3 to 7% slower than with `f16`.
+
+## Community results
+
+Measured by other people on their own cards, and listed here as they reported it. The prompts are not always the same as in
+[Results](#results), so compare the speeds only roughly. To add yours, open an issue or a pull request with the same details.
+
+### GTX 1080, 8 GB, by KGoldenboy
+
+Reported by [@KGoldenboy](https://github.com/KGoldenboy) on 2026-12-28 in
+[issue 1](https://github.com/sameer-manek/neutrino2-pascal-cuda/issues/1) and
+[pull request 2](https://github.com/sameer-manek/neutrino2-pascal-cuda/pull/2).
+
+**Environment**
+
+| | |
+|---|---|
+| GPU | NVIDIA GeForce GTX 1080 Founders Edition, 8 GB, Pascal (`sm_61`) |
+| Power | capped at 130 W, some tests at 150 W |
+| Overclock | core +100 MHz, memory +984 MT/s: 5005 MHz under CUDA instead of the 4513 MHz of P2 |
+| CPU, RAM | Intel Core i7-6700K, 31 GiB |
+| System | ArcoLinux (based on Arch), driver 580.196.11 |
+
+**Versions**
+
+| | |
+|---|---|
+| This project | `69e68a6` |
+| llama.cpp | `1579b025` |
+| CUDA | 12.8.61 |
+| GCC | 14.4.0 (Conda) |
+
+**Settings:** `-np 1`, `KV=q8_0`, `DRAFT=3`, `P_MIN=0.3`, `DRY=0.5`, `--reasoning-budget 128`.
+
+**GPU memory at its peak**
+
+| Context | Drafting | GPU memory |
+|---|---|---|
+| 16k | off | 5,313 MiB |
+| 32k | off | 5,697 MiB |
+| 32k | on | 6,257 MiB |
+| 64k | on | 7,023 MiB, with a prompt of 60k tokens |
+
+**Speed** in tokens per second, with a context of 32k and drafting:
+
+| Power cap | Clocks | Code | 4k prompt: reading / generating | 16k prompt: reading / generating |
+|---|---|---|---|---|
+| 130 W | normal | 65.4 | 511 / 41.2 | 457 / 35.0 |
+| 130 W | overclocked | 68.0 | 530 / 43.4 | 470 / 37.3 |
+| 150 W | overclocked | 69.9 | 550 / 44.4 | 488 / 38.3 |
+
+**Findings**
+
+- **Long prompts:** `tests/long_context.py 60000` recalled 6 of 6 with a context of 64k, at 130 W and overclocked. It read
+  335 and generated 34.6 tokens per second. The shorter recall tests at 4k and 16k passed in all three setups.
+- **Tool calls:** 3 of 3 correct at 60.6 to 63.5 tokens per second. French prose ran at 48.7. Neither got stuck in a loop.
+  Both at 130 W, overclocked.
+- **Stability:** no CUDA errors. In the 60k test the card reached at most 79 °C.
+- **Building with Conda:** it needed a separate `nvml.h` and the path to Conda's `libgomp`.
 
 ## Tests
 
@@ -177,7 +273,8 @@ to publish yet.
 - `patches/3-cuda-dispatch.patch`: hooks the kernels into llama.cpp's CUDA backend.
 - `patches/4-draft-confidence.patch`: ends a draft early (idea 4).
 - `patches/5-draft-rollback.patch`: the crash fix (idea 6).
-- `patches/6-draft-attention.patch`: faster drafting in long chats (idea 7). `NEUTRINO_VEC_BATCH=0` turns it off.
+- `patches/6-draft-attention.patch`: faster drafting in long chats (ideas 7 and 8). `NEUTRINO_VEC_BATCH=0` turns off
+  idea 7.
 - `convert.py`, `convert.sh`, `FORMAT.md`: the converter, and a description of the weight format.
 - `setup.sh`, `serve.sh`, `test.sh`, `tests/`: build, run and check it.
 
@@ -186,8 +283,10 @@ To change something, edit `cuda/` and `patches/`, not `build/llama.cpp`: `setup.
 ## How it was made
 
 Claude Opus 5.6 and Claude Sonnet 5.6, working in Claude Code, did the heavy lifting: the CUDA kernels, the optimization, the
-crash fix, the tests and this text. A human set the goals, made the decisions and ran it on their own card. The kernels are
-checked against a CPU reference, but only on one machine, so treat it as an experiment and not as production software.
+crash fix, the tests and this text. DeepSeek V4.1 Flash, working in opencode, contributed the attention kernel of idea 8. A
+human set the goals, made the decisions and ran it on their own card. The kernels are checked against a CPU reference, but
+only on one machine (others [report](#community-results) results from theirs), so treat it as an experiment and not as
+production software.
 
 ## Origin and safety
 

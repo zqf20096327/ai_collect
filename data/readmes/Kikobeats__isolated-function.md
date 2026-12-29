@@ -168,9 +168,11 @@ await isEmoji('🙌') // => true
 await isEmoji('foo') // => false
 ```
 
-A file inside a package goes after the version, the same way as without one: `require('lodash@4.17.21/fp')` installs `lodash@4.17.21` and loads `lodash/fp`. The subpath split applies after a version, a `^` or `~` range, an x-range, or `latest`, so `require('isarray@juliangruber/isarray')` is still a GitHub dependency. A path that leaves the package (`..`, `.`, an empty segment) or a relative or absolute path is a `DependencyNameError`. A module is bundled only when its name is a string literal: a computed one, such as `require('lo' + 'dash')`, fails the build, except for Node.js builtins, which resolve at run time under the permission model.
+A file inside a package goes after the version, the same way as without one: `require('lodash@4.17.21/fp')` installs `lodash@4.17.21` and loads `lodash/fp`. The subpath split applies after a version, a `^` or `~` range, an x-range, or `latest`, so `require('isarray@juliangruber/isarray')` is still a GitHub dependency. A path that leaves the package (`..`, `.`, an empty segment) or a relative or absolute path is a `DependencyNameError`. So is a version that installs from the host's filesystem (`file:`, `link:`, `workspace:` or a tarball path such as `x@../x.tgz`) or a spec upm's own parser rejects, all checked before anything installs. Tarball URLs, GitHub shorthands and `npm:` aliases still install, and upm never installs a `file:` or `link:` dependency of an installed package. A module is bundled only when its name is a string literal: a computed one, such as `require('lo' + 'dash')`, fails the build, except for Node.js builtins, which resolve at run time under the permission model.
 
 The hosted code and its dependencies are bundled into a single file with [esbuild](https://esbuild.github.io/) before execution.
+
+esbuild runs on the host, before the code is isolated, so the bundle reads only the directory the dependencies are installed into and the `nodePaths` directories. An import inside an installed package that resolves anywhere else, through an absolute path, a `..` that leaves the directory, a symlink or a package installed in an outer directory, fails the build without bundling the file, optional requires included, and the error never quotes it. A computed `require` written in the snippet itself always fails the same way. A `nodePaths` package is read where its files are: an entry point that resolves outside its own directory, through a symlinked file or subdirectory or a `main` that leaves it, fails unless the whole package is the link. So does a `sourceMappingURL` that leaves those directories when `sourcemap` is on, whether an installed package, a `data:` module or the snippet writes it. Files you add through the `esbuild` option, with `inject`, `alias`, `nodePaths`, a plugin's `onResolve` or a plugin's `onLoad` that sets its own `resolveDir`, and what they import are yours and are not checked, `external` specifiers are left to the runtime, so a plugin is trusted with every path it returns, and packages can import anything under an `alias` directory or a `nodePaths` entry. `preserveSymlinks` and `sourcesContent` are always off, so loaded paths are real paths and source maps carry no file contents, and esbuild prints nothing unless you set `logLevel`.
 
 Dependencies are installed into a shared persistent directory and reused across invocations, so only the first call that requires a given package pays the install cost.
 
@@ -376,7 +378,7 @@ A function that adds its own `uncaughtException` listener handles those errors i
 
 ## isolatedFunction([options])
 
-Creates an isolated-function instance. All functions created from the same instance share the same dependencies directory.
+Creates an isolated-function instance. Functions created from the same instance share its dependencies directory, unless a call names its own [tmpdir](#tmpdir).
 
 ### options
 
@@ -392,6 +394,16 @@ const isolatedFunction = require('isolated-function')({
   tmpdir: '/tmp/my-isolated-deps'
 })
 ```
+
+Also accepted per call, in place of the instance's directory:
+
+```js
+const fn = isolatedFunction(code, { tmpdir: '/tmp/my-isolated-deps-tenant-a' })
+```
+
+Installs into one directory run one at a time, and installs into different directories run at the same time. An install that never finishes, such as a tarball URL whose server never answers, holds up only the calls that install into its directory.
+
+Keep a call's directory outside the instance's, and remove it yourself. `teardown()` removes the instance's directory and everything in it. A call never bundles a package installed in an outer directory: it installs its own.
 
 #### installSsrf
 
@@ -700,7 +712,7 @@ The isolated function to execute. You can pass arguments over it.
 
 Type: `function`
 
-Removes the shared dependencies directory. Call this once when shutting down the server to clean up resources.
+Removes the instance's dependencies directory. Call this once when shutting down the server to clean up resources.
 
 ```js
 await isolatedFunction.teardown()

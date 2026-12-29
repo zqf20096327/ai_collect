@@ -6,11 +6,10 @@ CUDA, ROCm or llama.cpp needed to build or run — with an optional **HIP** back
 CPU fallback. It serves OpenAI- and Anthropic-compatible APIs, so tools like the OpenAI SDKs,
 Open WebUI or Claude Code can use local models directly.
 
-It is developed on, and tuned for, a consumer AMD desktop (Ryzen 5 5600, Radeon RX 6700 XT
-12 GB, Linux / Mesa RADV), and has also been verified on AMD RDNA2/3/4 (RX 6900 XT 16 GB,
-RX 7600 XT 16 GB, RX 9060 XT 16 GB), Intel Iris Xe (Linux / Mesa ANV), and NVIDIA (RTX 3080 Ti,
-RTX 5060) on Linux and Windows 11. It runs models from 1.7B to 95B parameters, including
-Mixture-of-Experts models larger than the card's VRAM.
+It runs on ordinary graphics cards from AMD, NVIDIA and Intel, on Linux and Windows: tested on AMD RDNA2,
+RDNA3 and RDNA4 (RX 6700 XT, 6900 XT, 7600 XT, 9060 XT), NVIDIA (GTX 750 Ti, RTX 3080 Ti, RTX 5060) and
+Intel Iris Xe. It runs models from 0.6B to 95B parameters, including Mixture-of-Experts models larger than
+the card's VRAM.
 
 ## Demo
 
@@ -27,9 +26,9 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
   and **880–960 tok/s prefill** on an RX 7600 XT 16 GB (Windows 11).
 - **Own GPU kernels.** 130+ GLSL compute shaders (int8 dot-product matmuls, flash attention,
   split-K decode attention, fused norms, MoE dispatch) driven through raw Vulkan (`ash`). One
-  GPU submit per generated token.
-- **Wide model support.** 44 architectures: dense, mixture-of-experts, hybrid (Gated DeltaNet, Mamba2, short convolutions) and
-  looped models, with image, audio and speech input ([list](#supported-models)). 24 weight formats on the GPU, from `F32`
+  or two GPU submits per generated token.
+- **Wide model support.** 50 architectures: dense, mixture-of-experts, hybrid (Gated DeltaNet, Mamba2, short convolutions) and
+  looped models, with image, audio and speech input, and speech output ([list](#supported-models)). 25 weight formats on the GPU, from `F32`
   down to `Q2_0`, 1.58-bit `PTQ1_0` and `MXFP4`.
 - **Speculative decoding.** Native NextN MTP draft heads (Qwen, GigaChat 4), DFlash / DFlash-2 block-diffusion drafters (Muse Glimmer, LFM3 1.7B), and lossless prompt-lookup (including adaptive `3–7`-token drafting on pure-attention models and lossless Mamba-2 state rollback on Nemotron-H / Cascade-3 / Bolt), all verified to be lossless (greedy output is identical with speculation on and off, and sampled DFlash-2 uses exact rejection sampling).
 - **Long contexts on a 12 GB card.** Paged 8-bit, Hadamard-rotated 4-bit (`OCAK_KV_QUANT=hq4` / `hk8v4`, `-44%` / `-22%` KV VRAM with `2.5–3.0×` lower KL than plain `q4`), and ultra-compact Hadamard 4-bit K / 2-bit V (`OCAK_KV_QUANT=hk4v2`, `-56%` KV VRAM / `2.25×` smaller than `q8`, `4×` smaller than FP16) KV cache on both Vulkan and HIP, radix-tree prefix reuse, mid-generation context shifting (`OCAK_CONTEXT_SHIFT`), optional KV
@@ -37,7 +36,7 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
   sliding-window layers use a small per-sequence ring instead of a full-context pool (Gemma 4 12B
   runs 31k+ tokens on 12 GB; `OCAK_SWA_POOL=0` disables it), and Qwen4-35B-A3B reaches up to
   531k tokens (Q8 KV) on 12 GB with raw indexer keys in GTT.
-- **API server.** OpenAI chat / completions / embeddings / audio, Anthropic Messages (with prompt-cache usage reporting: `cache_read_input_tokens` / `cache_creation_input_tokens` and OpenAI `prompt_tokens_details.cached_tokens`), streaming, document attachments
+- **API server.** OpenAI chat / responses / completions / embeddings / audio, reranking, typed decisions (`/v1/systemone`), Anthropic Messages (with prompt-cache usage reporting: `cache_read_input_tokens` / `cache_creation_input_tokens` and OpenAI `prompt_tokens_details.cached_tokens`), streaming, document attachments
   (PDF, Office, OpenDocument, EPUB, RTF, HTML, text), tool calling (incl. forced `tool_choice`), JSON mode, reasoning budgets, continuous batching of
   up to 8 requests, Prometheus metrics, a web dashboard and a terminal monitor.
 - **Web UI.** Chat with streaming, image / audio / document attachments and a microphone, a model menu, per-model
@@ -47,11 +46,11 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 
 ## Supported models
 
-**44 model architectures run natively**, from 0.6B models for old laptops to a 95B mixture-of-experts on a 12 GB card with 32 GB of RAM:
+**50 model architectures run natively**, from 0.6B models for old laptops to a 95B mixture-of-experts on a 12 GB card with 32 GB of RAM:
 
 | | Models |
 | :--- | :--- |
-| **Qwen** | Qwen4 35B 🖼️ · Qwen3.8 27B 🖼️ · Qwen3.5 (4B, 35B, 122B) 🖼️ · Qwen3 (0.6B-32B, 30B-A3B) · Qwen3-VL 🖼️ · Qwen3-ASR 🎤 · Qwen2 |
+| **Qwen** | Qwen4 35B 🖼️ · Qwen3.8 27B 🖼️ · Qwen3.5 (4B, 35B, 122B) 🖼️ · Qwen3 (0.6B-32B, 30B-A3B) · Qwen3-VL 🖼️ · Qwen3-ASR 🎤 · Qwen2.5-VL 🖼️ · Qwen2.5, Qwen2 |
 | **Google** | Gemma 4 (E2B, E4B, 12B, 26B, 31B) 🖼️ 🎤 · DiffusionGemma 26B · Gemma 3 🖼️ · Gemma 2 |
 | **Meta** | Muse Glimmer 1.5 30B 🖼️ · Llama |
 | **OpenAI** | gpt-oss 20B, 120B · Whisper (tiny to large-v3-turbo) 🎤 |
@@ -59,9 +58,12 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 | **Mistral** | Mistral 5 / NemoChonk Nano 95B · Mistral Small 3.1, 3.2 · Ministral 3 · Devstral |
 | **Liquid AI** | LFM3 1.7B · LFM2.5 (2.6B, 8B-A1B, 24B-A2B) |
 | **DeepSeek, GLM, Kimi** | DeepSeek V2, V3, R1 · GLM-4 to GLM-4.7, GLM-4.7-Flash · Kimi-K2 |
-| **And more** | Cohere Transcribe 2.0 🎤 · GigaChat 4 37B · Raon-1 mini · ZAYA1, ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · Phi-3, 3.5, 4 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini, Neutrino-2 · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
+| **IBM** | Granite 4.2 (3B, 8B, 30B), 4.1, 4.0 (350M, 1B, Micro and the Mamba2 hybrids up to H-Tiny, H-Small), 3.x |
+| **Embeddings and rerankers** | Qwen3-Embedding, Qwen3-Reranker · BGE, bge-m3, bge-reranker-v2-m3 · MiniLM · Nomic Embed · EmbeddingGemma 1, 2 · Granite Embedding |
+| **Decision models** | Liquid d1 2B · T-Decision 2B · pplx-decider · Nemotron 3.5 Decision 8B |
+| **And more** | Kokoro 82M 🔊 · Cohere Transcribe 2.0 🎤 · Mellum 2.1 12B · Hy-MT2 1.8B, 7B, 30B (translation) · Ling 3.0 tiny · GigaChat 4 37B · Raon-1 mini · ZAYA1, ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · Phi-3, 3.5, 4 · SmolLM3 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini, Neutrino-2 🖼️ · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
 
-🖼️ image input · 🎤 audio input (Gemma 4: E2B, E4B and 12B)
+🖼️ image input · 🎤 audio input (Gemma 4: E2B, E4B and 12B) · 🔊 text to speech
 
 **[All models in detail](docs/MODELS.md)**: sizes, backends, speeds and what is untested. Fine-tunes of these models work too,
 and other architectures can be served through a managed `llama-server` bridge.
@@ -81,7 +83,7 @@ RX 6700 XT, Vulkan backend, `ocak bench --prompt-tokens 512 --decode-tokens 64` 
 | Qwen3.5-4B Q4_K_M | 2.6 GiB | 2275 | 106 |
 | Gemma 4 E4B Q4_K_M | 4.6 GiB | 1893 | 90 |
 | gpt-oss-20b Q4_K_M (MoE) | 10.8 GiB | 1683 | 109 |
-| Neutrino-2 (26B MoE compressed to 1.5 bits) | 4.9 GiB | 1386 | 67 |
+| Neutrino-2 (26B MoE compressed to 1.5 bits), with its draft head | 4.9 GiB | 1386 | 67, with drafts 86-125 |
 | Ornith-1.5-9B Q4_K_M (with MTP, 2026-12-14) | 5.4 GiB | 1122 | 122 |
 | Xing4.0-29B-A4B IQ3_M (MoE) | 12.9 GiB | 1054 | 56 |
 | Nemotron-Labs-Cascade-3-30B-A3B IQ4_XS (MoE, VRAM + host) | 17.0 GiB | 1074 | 89 |
@@ -109,7 +111,7 @@ Smaller Qwen4 quantizations are faster on a 12 GB card (Unsloth's UD-IQ4_XS deco
 
 ### Prebuilt binaries
 
-One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.16.0` to
+One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.21.0` to
 pin a version or `OCAK_INSTALL_DIR` to choose the folder):
 
 ```bash
@@ -122,6 +124,8 @@ curl -fsSL https://raw.githubusercontent.com/Mechres/ocak/master/install.sh | sh
 irm https://raw.githubusercontent.com/Mechres/ocak/master/install.ps1 | iex
 ```
 
+Later, `ocak update` installs the newest release over it (`ocak update --check` only looks).
+
 Or download the `x86_64` archive for Linux (`.tar.gz`) or Windows (`.zip`) yourself from
 [GitHub Releases](https://github.com/Mechres/ocak/releases) (`SHA256SUMS.txt` is attached to each
 release). Running the prebuilt binaries only requires a Vulkan 1.3 driver (or `--backend cpu`); no
@@ -131,6 +135,20 @@ Rust toolchain or shader compiler is needed.
 tar -xzf ocak-*-x86_64-linux.tar.gz
 ./ocak hw
 ```
+
+### Nix and NixOS
+
+`nix run github:Mechres/ocak -- hw` runs Ocak without installing it. For a system service on NixOS, add the flake
+`github:Mechres/ocak` to your inputs, `ocak.nixosModules.default` to your modules, and:
+
+```nix
+services.ocak = {
+  enable = true;
+  settings.max-ctx = 32768; # any ocakd option
+};
+```
+
+Models go into `/var/lib/ocak/models`; restart `ocakd` after copying files there.
 
 ### Build from source
 
@@ -221,10 +239,11 @@ run `cargo build --release`.
 - The Vulkan backend needs a Vulkan 1.3 GPU with `shaderInt8` and 8-bit storage
   support (check with `vulkaninfo`). Older cards without fp16 arithmetic (`shaderFloat16`),
   such as NVIDIA Maxwell (GTX 750 Ti), work too, but not with Qwen4.
-- The HIP backend (ROCm) is Linux-only; on Windows Ocak uses Vulkan, which is slower for large
-  Mixture-of-Experts models such as Xing and Inkling.
-- GPU telemetry read from amdgpu sysfs is Linux-only, so power and temperature readings are not
-  available on Windows.
+- Use the Vulkan backend: it is the default and the faster one for most models. The HIP backend is
+  developed on Linux; on Windows it looks for ROCm's DLLs (`OCAK_HIP_DIR`, `HIP_PATH`), but that is
+  experimental, and without them Ocak uses Vulkan.
+- NVIDIA cards show live load, memory, temperature and power on Windows as on Linux (read from
+  the driver). For AMD and Intel cards on Windows these readings are not available yet.
 - Config and caches live under `%USERPROFILE%` (used in place of `$HOME`).
 - Please report problems with your GPU/driver in a GitHub issue.
 
@@ -234,6 +253,7 @@ run `cargo build --release`.
 | :--- | :--- |
 | [docs/SERVER.md](docs/SERVER.md) | API endpoints, client compatibility, tool calling, JSON mode, security, monitoring, running as a service |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | `ocakd` / `ocak` options, model presets, environment variables |
+| [docs/MODELS.md](docs/MODELS.md) | Every supported architecture, its features, backends and limits |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Crates, backends, KV cache, speculative decoding, batching, power management |
 | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Full Vulkan and HIP numbers, how to measure |
 | [docs/COMPARISON.md](docs/COMPARISON.md) | End-to-end comparison with llama.cpp (both commit ids, method, results) |

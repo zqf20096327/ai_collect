@@ -22,7 +22,7 @@ npx builder-skills
 | [update-project-docs](skills/update-project-docs/SKILL.md) | A change landed. `/update` syncs `changelog.md` from git, archives old entries, and prints the commit message |
 | [git-safety](skills/git-safety/SKILL.md) | Any git command that could discard work |
 | [avoid-feature-creep](skills/avoid-feature-creep/SKILL.md) | Scope is drifting past the request |
-| [what-i-need-from-you](skills/what-i-need-from-you/SKILL.md) | Every turn. Ends with the exact asks, logged by id in `prds/` |
+| [what-i-need-from-you](skills/what-i-need-from-you/SKILL.md) | Every turn, and any guide or plan. Labels each step You or Agent, ends with the exact asks, tracked by id in one place |
 
 ### Coding
 

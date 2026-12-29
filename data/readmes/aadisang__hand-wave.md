@@ -1,12 +1,20 @@
 # Hand Wave
 
-Sign recognition for web and iOS, backed by a small Python inference service.
+Hand Wave uses a Python service to recognize signs from the web and iOS apps.
 
 [Watch the demo on YouTube](https://youtu.be/KzZ0YsMSmO8)
 
 ## Setup
 
-Requirements: pnpm 10.33+, Node 22+, Python 3.11/3.12, uv, and moon.
+Install these tools:
+
+- Node.js 22 or later
+- pnpm 10.33 or later
+- Python 3.11 or 3.12
+- uv
+- moon
+
+Run these commands from the root directory:
 
 ```sh
 python3 scripts/download_models.py
@@ -16,24 +24,23 @@ uv run --project apps/inference --group deploy modal setup
 uv run --project apps/inference --group deploy modal environment create dev
 ```
 
-The download script fetches the pinned models from GitHub Releases, verifies their
-SHA-256 checksums, and skips files that already match. Models stay out of Git, so
-cloning the repository does not download them or consume Git LFS bandwidth.
-
 ## Development
 
 ```sh
 pnpm dev
 ```
 
-This starts an isolated Modal backend and configures both clients; use `pnpm dev:mobile` for iOS only and keep the command running while testing.
+This command starts the service and the web app.
 
-## Testing and releases
+For the iOS app, run `pnpm dev:mobile`. This command starts only the service.
 
-Run `pnpm test` (or `pnpm test --web-only`) for real-service checks and saved evidence in `artifacts/e2e`; browser checks require `pnpm --filter @hand-wave/web exec playwright install chromium` once.
-Merging to `main` runs checks, then publishes TestFlight and the website with a backend from the same commit; the **Release** workflow shows progress, results, and downloadable artifacts.
+## Tests and releases
 
-## Research Credits
+Run `pnpm test` to test the web app and the service. For iOS, run `WebSocketDeadlineTests` in Xcode.
+
+Each merge into `main` starts the **Release** workflow. After the checks pass, Fastlane gets the signing profile from Apple and uploads the iOS app. It submits the build for beta review when required and verifies the build in both **Internal Testers** and **Beta Group** before the website goes live. The release summary shows the review status. External testers can use the existing TestFlight invite after Apple approves the build.
+
+## Research credits
 
 - [Questure Tracker](https://github.com/tyleryzw/Questure_Tracker)
 - [MiCT-RANet for ASL Fingerspelling](https://github.com/fmahoudeau/MiCT-RANet-ASL-FingerSpelling)

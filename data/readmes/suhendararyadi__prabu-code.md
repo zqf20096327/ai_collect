@@ -14,10 +14,11 @@ Orchestrate **12 native Android ARM64 coding agent CLIs** — **Claude Code**, *
 ## Highlights
 
 - **100% Native Android ARM64 Runtime** — Runs Rust binaries directly on Android Bionic (compiled with 16 KB page alignment for Android 15/16), static ARM64 musl binaries, native Bionic Node.js 24 LTS & Python 3.14 + `uv`, plus a native `glibc` loader for unmodified Linux ARM64 CLIs. No PRoot overhead.
-- **12 Unified Native Engines** — Install, filter, update, and launch all 12 CLI engines alongside BYOK **Direct API** providers and **Remote SSH Hosts** from a single `Engines` tab.
+- **12 Unified Native Engines** — Install, update, and launch all 12 CLI engines alongside BYOK **Direct API** providers and **Remote SSH Hosts** from a single `Engines` tab.
+- **API Keys That Explain Themselves** — **Settings → API keys** shows which engines can use each key and whether they are installed, and starts a chat with one of them in a tap.
 - **Connected Multi-Agent Sessions** — Hand off context, decisions, and git diffs between any of the 12 agents, spawn parallel child workers in isolated Git worktrees, inspect a shared Markdown Context Board (`.prabu/context/{PLAN,DECISIONS,BOARD}.md`), and coordinate agents via the built-in `prabu-ctl` MCP server (9 tools).
 - **Mobile-First Agent UI & Power Composer** — Calm monochrome design with `Dark`, `Light`, and `System` themes, edge-swipe navigation drawer, single-row header, grouped/humanized tool activity timeline, `@file` mentions, `/` slash commands, image attachments, native voice dictation, lightweight syntax highlighting, Android native Back-button integration, global `Ctrl/Cmd+K` Command Palette, and a 1-tap toggle (or side-by-side Split View on tablets) to an interactive `@xterm/xterm` terminal with soft modifier keys (`Esc`, `Tab`, `S-Tab`, `Ctrl`, `Alt`, arrows, `^C`, `^D`).
-- **Git, PR, Issues & Live Preview** — Full worktree Git inspector (stage/unstage, discard, branch switch/create, pull/push/merge, offline Conventional Commit draft, inline PR creation, batch diff review, GitHub Issues tab with **Work on Issue**), plus an embedded loopback Live Preview proxy with auto-discovered dev servers and **Design Mode** visual element picking.
+- **Git, PR, Issues & Live Preview** — Full worktree Git inspector (stage/unstage, discard, branch switch/create, pull/push/merge, offline Conventional Commit draft, inline PR creation, batch diff review, GitHub Issues tab with **Work on Issue**), plus an embedded Live Preview, isolated on its own loopback port, with auto-discovered dev servers and **Design Mode** visual element picking.
 - **Automatic Hybrid 2-Tier OTA Updates** — Out of the box, installs check [`suhendararyadi/prabu-code`](https://github.com/suhendararyadi/prabu-code/releases/latest) automatically:
   - **Web Hot-OTA** (~215 KB `.tar.gz`): SHA-256 verified, atomically swapped with automatic rollback backup, zero Android install prompt.
   - **In-App APK Updater**: SHA-256 verified download served via a pure-platform `ApkFileProvider` to trigger Android's 1-tap in-place update without losing sessions or installed engines.
@@ -47,7 +48,7 @@ Orchestrate **12 native Android ARM64 coding agent CLIs** — **Claude Code**, *
 
 1. Grab the latest signed ARM64 APK from [**GitHub Releases**](https://github.com/suhendararyadi/prabu-code/releases/latest) (`PrabuCode-vX.Y.Z-arm64.apk`).
 2. Requires **Android 9.0+ (API 28+)** on an **ARM64 (`arm64-v8a`)** device.
-3. Open **Settings → Engines** to install whichever native CLI engines you use (all official binaries are downloaded directly from upstream with checksum verification — never bundled or patched).
+3. Open **Settings → Engines** to install whichever native CLI engines you use (all official binaries are downloaded directly from upstream with checksum verification — never bundled or patched). Add your own keys in **Settings → API keys**, which shows the engines each key works with.
 4. **Auto-updates** are enabled by default and point to `suhendararyadi/prabu-code`. You can override the feed URL (e.g., to your own fork or self-hosted `manifest.json`) or disable auto-check in **Settings → System → Updates**.
 
 > **Note:** For reliable background sessions while switching apps, set Android's battery setting for Prabu Code to **Unrestricted**.
@@ -62,7 +63,7 @@ Orchestrate **12 native Android ARM64 coding agent CLIs** — **Claude Code**, *
 | Bionic-Safe PTY | [`crates/prabu-pty`](crates/prabu-pty) | Pure POSIX PTY manager (`posix_openpt`), 2 MiB scrollback buffer, OSC 7501 status detection |
 | Agent Drivers | [`crates/prabu-agents`](crates/prabu-agents) | ACP v1 stdio client, Claude stream-json driver, Codex JSONL driver, Direct LLM tool loop, SSH/TUI launcher |
 | Package & Binary Manager | [`crates/prabu-box`](crates/prabu-box) | 10-byte prefix rewriter (`com.termux` → `com.prb.cc`), dual-repo `.deb` installer, verified CLI downloaders |
-| MCP Orchestrator | [`crates/prabu-mcp`](crates/prabu-mcp) | `prabu-ctl` MCP JSON-RPC 2.0 server & CLI exposing 9 inter-agent orchestration tools |
+| MCP Orchestrator | [`crates/prabu-mcp`](crates/prabu-mcp) | `prabu-ctl` MCP JSON-RPC 2.0 server & CLI exposing 11 inter-agent orchestration tools |
 | Local Daemon & OTA | [`crates/prabu-daemon`](crates/prabu-daemon) | Loopback Axum REST/WS daemon (`127.0.0.1:45207`), auth/CSRF guards, Hybrid 2-Tier OTA engine |
 | Mobile-First Web UI | [`web/`](web) | React 18, TypeScript, Vite, Vanilla CSS, `@xterm/xterm`, `react-markdown` |
 | Thin Android Shell | [`android/`](android) | Pure platform Java (zero AndroidX), ForegroundService, `AndroidKeyStore` vault, DNS sync, `ApkFileProvider` |
@@ -96,6 +97,7 @@ bash scripts/build-apk.sh
 bash scripts/build-apk.sh --dev
 
 # Build full OTA release bundle (APK + web tar.gz + manifest.json)
+# Signing needs PRABU_KEY_ALIAS, PRABU_KEYSTORE_PASS and PRABU_KEY_PASS in the environment
 bash scripts/build-ota.sh --repo <owner/repo>
 
 # Build Web Hot-OTA bundle only (no APK rebuild)
@@ -117,7 +119,7 @@ To keep in-place upgrades working seamlessly for all users, configure these **4 
 - `PRABU_KEYSTORE_PASS` — keystore password
 - `PRABU_KEY_PASS` — key password
 
-> The release workflow refuses to build APK releases if `PRABU_KEYSTORE_BASE64` is missing, preventing accidental signature mismatches.
+> The release workflow refuses to build releases if `PRABU_KEYSTORE_BASE64` is missing. Web UI updates are signed with the same key, and installed apps refuse any other signature.
 
 To host OTA updates from a fork or custom server, enter `owner/repo` or any full `https://.../manifest.json` URL in **Settings → System → Updates**.
 

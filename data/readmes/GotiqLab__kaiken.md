@@ -1,4 +1,4 @@
-<a href="https://gotiq.co/kaiken/"><img src="docs/assets/banner.png" alt="Kaiken. Small blade. Real proof. The open security harness for any AI agent, by Gotiq Labs." width="100%"></a>
+<a href="https://gotiq.co/"><img src="docs/assets/banner.png" alt="Kaiken. Small blade. Real proof. The open security harness for any AI agent, by Gotiq Labs." width="100%"></a>
 
 # Kaiken
 
@@ -12,7 +12,7 @@ For pentesters, bug bounty hunters and AppSec engineers who drive an AI agent an
 
 **It runs inside the coding agent you already use.** Add it to Claude Code, Cursor, Codex, OpenCode or Gemini CLI, and it works on your existing subscription. No separate API key, no extra bill. Your agent does the thinking. Kaiken gives it the tools and holds the proof gates. This is the setup to start with. Kaiken can also run its own agent loop with a provider API key, for CI and headless scans, but the coding-agent setup comes first.
 
-[Website](https://gotiq.co/kaiken/) · [Docs](https://gotiq.co/kaiken/docs/) · [Reference](docs/REFERENCE.md) · [Benchmark](docs/BENCHMARK.md) · [Discussions](https://github.com/GotiqLab/kaiken/discussions)
+[Website](https://gotiq.co/) · [Docs](https://gotiq.co/kaiken/docs/) · [Reference](docs/REFERENCE.md) · [Benchmark](docs/BENCHMARK.md) · [Discussions](https://github.com/GotiqLab/kaiken/discussions)
 
 <img src="docs/assets/demo.gif" alt="A recorded case. Without proof the gate refuses the bug. Patch 1 blocks the reported attack but two variations still work, so the case cannot close as fixed. Patch 2 stops all of them and the case closes." width="100%">
 
@@ -52,17 +52,84 @@ Every test is one **case** in your project. It moves through eight stages, and e
 | **Retest** | The old attack, at least two variations and a normal request run again. Only a retest Kaiken ran itself can be reported as fixed |
 | **Retro** | One lesson is written, then the case closes |
 
-- **58 MCP tools** for your agent: scoped requests, crawling, API maps, code-decided checks, retests and reports.
-- **62 skill packs** the agent loads when it needs them, from access control and injection to LLM and AI apps, MCP servers, cloud, Active Directory, mobile apps and firmware reversing. `kaiken skills list` shows them.
+- **60 MCP tools** for your agent: scoped requests, crawling, API maps, code-decided checks, retests and reports.
+- **63 skill packs** the agent loads when it needs them, from access control and injection to LLM and AI apps, MCP servers, cloud, Active Directory, mobile apps and firmware reversing. `kaiken skills list` shows them.
 - **33 gate checks** you can read in [`gates.py`](src/kaiken/gates.py).
 - **Reports** in Markdown, HTML, JSON, CSV, SARIF and PDF (PDF needs the `pdf` extra), each with an executive summary.
 
 It works in Claude Code, OpenCode, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf and any agent that reads SKILL.md files or speaks MCP. [All hosts and config files](docs/REFERENCE.md#use-it-from-any-agent).
 
+## Everything in the box
+
+Kaiken 0.8.0, grouped by what it does.
+
+**Two ways to run**
+- Inside your coding agent as an MCP server with **60 tools**, on your existing subscription. Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, or any SKILL.md or MCP agent.
+- Its own headless loop (`kaiken run` and `kaiken scan`, **51 tools**, 56 with subagents) using a provider key, for demos, CI and batch scans.
+
+**The proof workflow**
+- Eight stages, each with a gate made of plain code. **33 gate checks** you can read in [`gates.py`](src/kaiken/gates.py).
+- Engineer track (end with a verified fix) and bounty track (fix and retest optional). Guided or pro mode.
+- High and critical findings need a recorded attack, a distinct control request, and an independent second check by a fresh subagent (`kaiken verify`), no extra key.
+- A fix is marked "fixed" only when Kaiken ran the retest itself: the old attack, at least two variations and a normal request.
+
+**Find and prove with code, not vibes**
+- Code-decided checks (`run_checker`): SQL injection, template injection, path traversal, timing, open redirect, path-shape bypass and blind callbacks. Attack, control and repeat, decided in code, never "unclear means safe".
+- AI and MCP checks (`ai_check`): planted-canary leaks, out-of-band callbacks from chat or tools, and MCP `tools/list`. Proof outside the model's text.
+- Planted secret canaries (hashes only) scanned across HTTP, WebSocket and browser answers.
+- An out-of-band listener for blind SSRF, XSS, XXE and command injection.
+
+**See the whole attack surface**
+- One endpoint ledger built from OpenAPI/Swagger, `robots.txt`, sitemaps, JavaScript routes and source maps, HAR import, API-spec import, recon-scan import (nmap, nuclei, ffuf), a same-origin crawler and local source routes.
+- The report is blocked until every discovered endpoint is tested or skipped with a written reason.
+
+**HTTP and browser toolkit**
+- Scope-checked HTTP: request, replay, body paging, history, diff, 1 to 8 concurrent batch, raw bytes, WebSocket and encrypted cookie jars.
+- Named test users: log in, save sessions, and run an access matrix across identities (operator, anonymous, custom and named users).
+- Headless Chromium through Playwright, every request checked against scope.
+
+**Sandbox and tooling**
+- Optional Docker sandbox: read-only project mount, no host environment, memory, CPU and PID limits, `no-new-privileges`, removed after the run. No network until a person grants it, then only in-scope hosts.
+- The image ships nmap, sqlmap, ffuf, nuclei with offline templates, naabu, whatweb, wafw00f and more, plus BloodHound, Impacket, NetExec, Certipy, Rubeus, Metasploit, Hashcat, John, apktool, jadx, Ghidra, Binwalk, radare2, rizin, MobSF, Frida and objection.
+
+**Knowledge**
+- **63 skill packs** the agent loads on demand, from access control, injection and SSRF to LLM and AI apps, MCP servers, cloud, Kubernetes, Active Directory, mobile apps and firmware reversing. `kaiken skills list`.
+
+**Reports and CI**
+- Markdown, HTML, JSON, CSV, SARIF (with CWE, CVSS, and file and line when known) and PDF, each with an executive summary and secrets masked.
+- CI exit codes and a GitHub Actions or GitLab CI setup. Fail a build on a proven finding at or above a severity.
+
+**Safety and control**
+- Read-only by default. Active and write tests need a human approval typed at a terminal. The agent has no approve tool and cannot widen scope.
+- Scope checked in plain code on every HTTP request, every browser request and every sandbox connection.
+- Rules of engagement: test hours, rate limits and forbidden techniques. Request pacing with 429 backoff and a login-failure lockout.
+- No telemetry. Cases stay in your project. Secrets masked in every file and export.
+
+**Models and cost**
+- Anthropic, OpenAI, OpenAI-compatible, OpenRouter and Ollama. Cost cap, helper and fallback models, reasoning-effort control, resume, and a private log of every run.
+
 ## How it compares
 
-- **Versus raw scanners** (nuclei, ZAP, Burp, sqlmap): those print alerts you still have to confirm by hand. Kaiken makes the agent reproduce the bug with recorded evidence and refuses findings that have no proof, which cuts false positives. Kaiken is the workflow layer, not another scanner engine. The optional sandbox can still run those tools.
-- **Versus a bare AI agent:** a plain agent can invent a finding or call a patch "fixed" with no check. Kaiken's gates are plain code the agent cannot argue past. Every high or critical finding needs a recorded attack, a control request and a retest the tool ran itself. The [benchmark](docs/BENCHMARK.md) shows more known bugs found with proof, at a higher token cost.
+Kaiken is not trying to be the most powerful autonomous hacker. It is the trust layer: your agent finds the bugs, Kaiken makes it prove them and prove the fix, and it runs inside the agent you already use.
+
+| | Kaiken | Open-source AI agents (Strix, RedAmon, ARTEX) | Hosted AI pentesters (XBOW, Aikido) | Raw scanners (nuclei, Burp, ZAP) |
+|---|---|---|---|---|
+| Works on your coding agent's existing subscription, no separate key or bill | yes | no | no | no |
+| Runs fully local, nothing leaves your machine | yes | yes | no, SaaS | yes |
+| Open source | yes, Apache-2.0 | yes | no | mixed |
+| Price | free | free | paid | free or paid |
+| Refuses findings with no proof | yes, code gates | varies | yes | no, prints alerts |
+| Independent second check on high and critical | yes | varies | yes | no |
+| Report blocked until every endpoint is tested or skipped with a reason | yes | rare | varies | no |
+| Calls a fix "fixed" only after re-running the attack itself | yes | varies | yes | no |
+| Scope, approvals and read-only default enforced in plain code | yes | varies | yes | n/a |
+| No telemetry | yes | varies | n/a | varies |
+
+- **Versus raw scanners** (nuclei, ZAP, Burp, sqlmap): they print alerts you still confirm by hand. Kaiken makes the agent reproduce the bug with recorded evidence and refuses findings that have no proof. It is the workflow layer, not another scanner engine, and the sandbox can still run those tools.
+- **Versus a bare AI agent:** a plain agent can invent a finding or call a patch "fixed" with no check. Kaiken's gates are plain code the agent cannot argue past.
+- **Versus other AI pentest agents and hosted services:** many ship more built-in method or run at more scale, and Kaiken is still alpha. Kaiken's edge is trust and fit: provable findings, a second check on high and critical, a coverage gate that blocks the report, fixes marked fixed only after a real retest, and all of it inside the coding agent you already drive, local and without telemetry.
+
+Honest note: on raw bug-finding power Kaiken is mid-pack. See the [benchmark](docs/BENCHMARK.md) for numbers, including the bugs it misses.
 
 ## Quick start (standalone, with an API key)
 

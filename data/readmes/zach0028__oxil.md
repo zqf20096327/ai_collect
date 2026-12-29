@@ -48,11 +48,18 @@ Running long-context coding agents (`OpenCode`, `Claude Code`) locally on a 64 G
 
 **OXIL** addresses all three natively on Apple Silicon: **`114-189 tok/s`** lossless Qwen4 coding & batched decode, **`Mistral 5 Nano 95B`** on **48 GB Macs (`34.94 GiB` FITQ, `0 MB` swap)**, a zero-`libmlx` **Universal Direct Metal 4 engine** (`Muse Glimmer 1.5`, `Qwen3-4B`), native **photo + video-with-audio (`Cohere ASR`)**, and **`~1M` (`986.4K`) live tokens inside `43.2 GB` of RAM** (`24.1 s` cold SSD resume) on a 2021 Apple M1 Max (64 GB).
 
-> **Current scope (`v0.3.5` / `0.3.x` multi-format wave)**: OXIL runs **MLX safetensors**, **OXIL FITQ/LDLQ**, **FP8 E4M3 safetensors**, and **native zero-copy GGUF v3** on Direct Metal 4 so Apple Silicon users get maximum freedom across models and quantization labs (**Mistral**, **ISTA-DASLab**, **Unsloth**, and the open community) with **0% quality loss**.
-> - **New in `v0.3.5` (`oxil notch`)**: Native macOS notch live telemetry HUD (`~330 KB` zero-dependency Swift binary, bundled via Homebrew, zero macOS permissions). Hover the MacBook notch (or simulated top notch on external monitors, Mac Studio, and Mac mini) for live decode `tok/s`, prefill progress, `HotLive` TTFT, `TQ4` KV cache, sparkline, RAM bar, and OXIL swap delta.
-> - **Universal Dense GGUF + FP8 + Metal 4 NAX (`v0.3.4` - `v0.3.5`)**: Zero-copy GGUF v3 (`Q5_K` + all 13 GGML quants, embedded tokenizer, MLX `DFlash2` pairing) across **7 dense families** (`Muse Glimmer 1.5`, `Qwen3`, `Llama`, `Gemma3`, `Mistral`, etc.), FP8 E4M3 safetensors, `model.language_model.*` VL checkpoints (`#89`), **M5/M6+ Metal 4 NAX** affine QGEMM kernels (`direct-metal4-nax`), and **`HotSessionPool` + Decode-First** multi-agent batching.
-> - **Mistral 5 Nano 95B Zero-Copy GGUF v3 & FITQ**: Direct `mmap` load (`~691 ms`, `72.3 MiB` owned RAM, zero conversion, `cos = 0.999976`, `32/32` bit-exact vs `llama.cpp`), **M5 NAX GGML MoE prefill**, lossless **adaptive MTP + SAM**, and full `TQ4` KV + `HYPIC` + NVMe SSD. Flagship pick: [`ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF) **`IQ3_S`** (`3.25 bpw`, `38.34 GB` GPU, **`99.9%` recovery** vs `56.46 GB` base across AIME25 `92.71`, GPQA-D `89.39`, LiveCodeBench v6 `89.14`, Terminal-Bench 2.1 `87.64`, DeepSWE 1.1 `69.91` for 48-64 GB Macs; `IQ2_S` `32.4 GB` & `IQ2_XXS` `26.5 GB` for 36 GB Macs).
-> - **Stabilized MLX + FITQ + Universal Metal 4**: **`Mistral 5 Nano 95B`** (`26.0 GiB` `OXIL Lite`, `34.94 GiB` `Q2.5-FITQ`, `44.2 GiB` `Q3`, `59.0 GiB` Native MXFP4+FP8+ViT), **`Qwen4-35B-A3B`** (`1M` `TQ4` KV, `PLE mmap`, Vision, `MTP`, `DFlash2`, `B=1..32`), **Universal Direct Metal 4** (**`Meta Muse Glimmer 1.5 30B`**, **`Qwen3-4B`**), native **`Cohere Transcribe 2.0 Nano` ASR**, OpenAI **`/v1/responses`** + `/v1/chat/completions` + Anthropic **`/v1/messages`** (`Claude Code`, `Codex`, `Mistral Vibe`, `Pi`, `OpenCode`), and the multi-format **`oxil bench --eval --share`** leaderboard ([`oxil.dev/leaderboard`](https://oxil.dev/leaderboard)).
+> **Current scope (`v0.3.12` — OXIL Voice on Apple Neural Engine + Native Qwen 4 GGUF v3 + Gemma 4 + LoRA `oxil_zap`)**: OXIL runs **MLX safetensors**, **OXIL FITQ/LDLQ**, **FP8 E4M3 safetensors**, and **native zero-copy GGUF v3** on Direct Metal 4 — plus 24/7 local macOS voice dictation strictly on the **Apple Neural Engine (`0% GPU`)** — so Apple Silicon users get maximum freedom across models and quantization labs (**Mistral**, **Qwen**, **Google**, **Cohere**, **Thinking Machines**, **ISTA-DASLab**, **Unsloth**, and the open community) with **0% quality loss**.
+> - **New in `v0.3.12` (OXIL Voice — Local Dictation on Apple Neural Engine, `0% GPU`)**: Built directly into `oxil-notch` (zero Python, zero external deps, Apache-2.0). Runs **Cohere Transcribe 2.0 Nano** strictly on the Apple Neural Engine (`443 MB` on disk, `212 MiB` RAM, **`77–230 ms`** on M1 Max, `0%` GPU contention while local LLMs run). Hold **`Fn`** for push-to-talk (0 ms audio pre-roll), double-tap **`Fn`** for hands-free **`LOCK`** mode, **`Esc`** to cancel, anti-combo protection (`Fn+Backspace`/`Fn+Arrows`), **14 languages with auto-detect**, automatic original clipboard restoration (`org.nspasteboard.TransientType`), 5-item RAM history in the hover drawer, and `oxil voice setup | start | stop | status | autostart on | test`.
+> - **Native Zero-Copy GGUF v3 for `Qwen 4` & `Qwen3.8-Flash-Next` (`v0.3.11`)**: Zero-copy `mmap` (`newBufferWithBytesNoCopy`) Direct Metal 3/4 execution across all 19 GGML quantization types (`Q4_K`, `Q5_K`, `Q6_K`, `Q8_0`, `Q4_1`, `IQ3_S`, `IQ4_XS`, `MXFP4`, `F16`/`BF16`/`F32`), zero-RAM NVMe `pread` PLE n-gram offload (`per_layer_token_embd` + `.scale`), fused and heterogeneous separate routed/shared MoE experts, embedded GGUF BPE tokenizer, bundled `nextn` MTP draft heads, and `B >= 2` continuous batching (verified `KL < 5e-4`, `top1 = 100%` on Metal GPU).
+> - **Google Gemma 4 `31B Dense` & `26B-A4B MoE` (`v0.3.11`)**: Full Direct Metal 4 Universal engine support with proportional RoPE, weightless V-norm, heterogeneous per-layer `head_dim` (`256`/`512`) and `num_kv_heads`, `k_eq_v`, `layer_scalar`, parallel SwitchGeGLU MoE, Gemma 4 chat/tool parser, and CLI discovery/presets (`gemma4-31b`, `gemma4-26b-moe`).
+> - **LoRA Adapter Serving `oxil_zap` + Field Stability Fixes (`v0.3.11`)**: Pure-Rust LoRA merger CLI (`oxil merge`) and runtime `--adapter` cache (`oxil-server --adapter`, inspired by PR `#93`); upgraded `ThinkLoopGuard` catching paraphrased 8-gram `<think>` loops across both single-turn and multi-session `BatchScheduler` / `DFlash2` paths with zero KV rollback; live available-RAM auto memory ceiling + `oxil doctor` headroom/VM-pressure diagnostics (`#103`); fixed `bench --eval` EBITDA prompt leak & `0.005` rounding tolerance (`#102`).
+> - **Mistral 5 Prefill Turbo & Community Polish (`v0.3.10`)**: Adds `BM=16` (`T <= 256`) + `unpack16_fast` MoE, `T=1024` sustained prefill up to `262K`, `BM=64` DSA + exact FP32 `block_max` pruned Top-K, direct FP16 tiled GEMM (`dequant_to_f16 -> f16_gemm_mma`, chunk-size invariant to 16 digits), `N < 64` fused MMA, and 8-token SRAM-prefetched GDP recurrence (`+17–20%`, `KL = 0.0`, `ΔPPL = 0.0`), plus `MAP_SHARED` mmaps (`#94`), Glimmer DFlash2 `*.weight` (`#95`), `round_ties_even` (`#96`/`#97`), native WebP + `hot_rewind` (`#101`), and 36 GB HYPREX auto-budget.
+> - **Multi-Agent `B=2..4` GGML Turbo & Zero-Eviction `HotSessionPool` (`v0.3.9`)**: Ports our half-SIMD MoE + `XT_h16` kernels into concurrent `B=2..4` batching & `B=2, L=2` shared-weight MTP (`+59%` on `B=2` sampled `effort=high`: `21.2 -> 33.8–34.8 tok/s` per stream / **`67.6–68.9 tok/s` aggregate**, `MTP 75–82%`; `+40%` on `B=3`: `16.1 -> 22.6 tok/s` per stream / **`67.7 tok/s` aggregate**), preserves `mtp_kv_pos` across transient `B=3..4` bursts, and hardens `HotSessionPool` with prefix-ancestor superseding and `M5S1` prefix backfill.
+> - **Direct Metal GGML Turbo (`v0.3.8` — `+66%` to `+83%` on `IQ2_XS`/`IQ3_S`, `0.00%` quality loss)**: 16-weight/lane FP32 FMA kernels (`ggml_fast16`), half-SIMD MoE (`16` lanes/row), and `XT_h16` `T=4` speculative verification + threadgroup-SRAM LM-head argmax. On a 2021 M1 Max (64 GB), `NemoChonk-Nano-95B` **`IQ2_XS`** (`31.1 GiB` + lazy Vision & Audio) reaches **`42.9-45.3 tok/s`** (`L=1`), **`45.1-49.3 tok/s`** (`[THINK] + MTP`), **`56.3 tok/s`** (Rust code), and **`84.3 tok/s`** (SAM+MTP repo edit, `KL = 3.38e-13`); **`IQ3_S`** jumps `22.7 -> 41.1 tok/s` (`+81%`, `KL = 0.0`).
+> - **`HYPREX v2` + `Q8` Skinny/Apple9 + `Loyal Puli 1.5` `TQ1_G`/`Q4_1` + M5 Tool Repair (`v0.3.8`)**: Upgrades `HYPREX` with HOT+STAGE two-tier arena promotion, PACER/H-OPT hints, Split-Pass HIT-first GPU/NVMe overlap, and exact Qwen4 `remaining==1` MTP Direct Metal parity; adds dedicated `Q8` `M=1..16` kernels + `0-ULP` Apple9 FP16-pipe Q8 unpack (`#79`); adds **Loyal Puli 1.5** rotated `TQ1_G` (144) & `Q4_1` (3) with pure Metal Sylvester FWHT-512 (`#68`, `17.3 tok/s`, `2.42 GiB` RAM, `0-ULP` across all 19 GGML types); repairs Mistral 5 tool-call JSON edge cases (`#88`).
+> - **`HYPREX` SSD-Tiered MoE & `Inkling 2` (`v0.3.7`)**: Format-agnostic `F_NOCACHE` `QD=8` `pread` + GPU expert arena runs **`Mistral 5 Nano 95B MXFP4`** (`57 GiB`) in **`16.7 GiB` RAM** (`0.0 MB` swap) and **`Swift-Qwen4-35B-6bit`** (`44.5 GiB`) on **16 / 24 / 36 GB Macs** (`9.3 / 13.8 / 23.3 GiB` RAM, `DFlash2` ON). Includes first-party **Inkling 2 Mini (`inkling2_loop`)** & **Small (`594B`)** (`43.2 tok/s` SSE / `354.8 tok/s` prefill, PR `#91`), **`Qwen3.8-Flash-Next`**, and **`Mistral 5 Flash 422B`**.
+> - **`oxil notch` HUD, Metal 4 Fail-Fast & GPU Sampling (`v0.3.4` - `v0.3.7`)**: Native macOS notch telemetry (`~330 KB` zero-dependency Swift binary, `HX` badge + live hit-rate/NVMe + `Inkling` metrics), typed Metal 4 GPU-wait timeout (`PR #90`), zero-readback `OxilGpuSampler`, Universal GGUF v3 + FP8 across 7 families, `model.language_model.*` VL checkpoints (`#89`), and **`HotSessionPool` + Decode-First** multi-agent batching.
+> - **Mistral 5 Nano 95B Zero-Copy GGUF v3 & FITQ**: Direct `mmap` load (`~691 ms`, `72.3 MiB` owned RAM, zero conversion, `cos = 0.999976`, `32/32` bit-exact vs `llama.cpp`), **M5 NAX GGML MoE prefill**, lossless **adaptive MTP + SAM**, lazy Vision (`Mistral5-Vision-FP8`) + Audio (`Cohere Transcribe 2.0 Nano`), and full `TQ4` KV + `HYPIC` + NVMe SSD. Flagship picks: [`ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF) **`IQ3_S`** (`38.34 GB` GPU, `99.9%` recovery, 48-64 GB Macs), **`IQ2_XS`** (`31.1 GB`, 36-48 GB+ Macs), and **`IQ2_XXS`** (`26.5 GB`).
 
 ---
 
@@ -146,6 +153,18 @@ OXIL `v0.2.0` adds a **Pure Direct Metal 4 universal runtime** (zero `libmlx`, f
 | `Meta Muse Glimmer 1.5 30B` (`4-bit` + `DFlash2`) | **`31.6–36.7 tok/s`** (`DFlash2` solo) | **`25.8 tok/s`** | **`49.3 tok/s`** | `99.7%` `HotFork` · `695 ms` Turn-2 `HotLive` · OpenAI + Anthropic SSE |
 | `Qwen3-4B` (`4-bit` Universal Metal 4) | **`70.6–73.4 tok/s`** | **`131.7 tok/s`** | **`235.6 tok/s`** | `99.7%` `HotFork` · `211 ms` Turn-2 `HotLive` · `79 ms` `ParkedSide` |
 
+### 5. `HYPREX` SSD-Tiered MoE & `Inkling 2` Direct Metal (`v0.3.7`)
+
+Measured live on the same **2021 Apple M1 Max (64 GB, `5.5 GB/s` internal NVMe)** with `0-ULP` GPU parity verified (`0.0 MB` swap delta across all HYPREX & Inkling runs):
+
+| Model & Tier (`v0.3.7`, M1 Max) | Mode / RAM Profile | Boot | Resident RAM | Decode Throughput | Quality / Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`Swift-Qwen4-35B-6bit`** (`44.5 GiB` disk) | `16 GB` Mac (`HYPREX` + `DFlash2`) | **`5.6 s`** | **`9.3–9.7 GiB`** | **`14.2–20.8 tok/s`** (`5.5 GB/s` NVMe) | **`4/4 PASS`** · **`0.0 MB` swap** · high-precision 6-bit on 16 GB Macs |
+| **`Swift-Qwen4-35B-6bit`** (`44.5 GiB` disk) | `24 GB` Mac (`HYPREX` + `DFlash2`) | **`5.8 s`** | **`13.8 GiB`** | **`23.1–26.4 tok/s`** | **`4/4 PASS`** · **`0.0 MB` swap** |
+| **`Swift-Qwen4-35B-6bit`** (`44.5 GiB` disk) | `36 GB` Mac (`HYPREX` + `DFlash2`) | **`8.1 s`** | **`23.3 GiB`** | **`33.5–43.2 tok/s`** | **`4/4 PASS`** · **`0.0 MB` swap** |
+| **`Mistral 5 Nano 95B MXFP4`** (`57 GiB` disk) | `64 GB` Mac (`HYPREX` auto) | `23.7 s` | **`16.7 GiB`** | **`18.3–23.5 tok/s`** (`73.7%` hit, `5.5 GB/s`) | **`4/4 PASS`** · **`0.0 MB` swap** · full native MXFP4 weights |
+| **`Inkling-2-Mini-MLX-4bit`** (`16.1 GiB` disk) | Direct Metal (`inkling2_loop`) | **`8.6 s`** | **`18.0 GiB`** | **`43.2 tok/s`** SSE (`31.8` @ 768 ctx) | **`4/4 PASS`** · `354.8 tok/s` prefill · OpenAI + Anthropic + Notch HUD |
+
 ---
 
 ## Quality & Verification
@@ -234,8 +253,8 @@ Every optimization is gated against unquantized BF16 reference logits and offici
 | **`64 GB`**<br>*(M1–M5 Max)* | `full` | [`ukisai/Swift-Qwen4-35B-A3B-MLX-4bit`](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-MLX-4bit)<br>*Peak speed (`140.8 tok/s` HE, `89.6%`), `606K+` exact in `39.2 GiB`* | `32.1 GiB`<br>*(measured)* | `ram` | `oxil models pull swift-qwen4` *(auto-bundles `dflash2`)*<br>Qwen4 alt: `swift-qwen4-6bit` (`~30 GiB`) or `swift-qwen4-8bit` (`~37 GiB`) via `ple_offload mmap`<br>**Mistral 5 95B**: `oxil models pull mistral5-q3` (`44.2 GiB`, `97.56%` HE, `0 MB` swap) |
 | **`48 GB`**<br>*(M3/M4/M5 Pro/Max)* | `high` | [`oxil-engine/NemoChonk-Nano-95B-A7B-OXIL-Q2.5-FITQ-MTP`](https://huggingface.co/oxil-engine/NemoChonk-Nano-95B-A7B-OXIL-Q2.5-FITQ-MTP) or [`Swift-Qwen4 4-bit`](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-MLX-4bit)<br>*`34.94 GiB` Mistral 5 FITQ (`54–57 tok/s`, `128K–524K`, `0 swap`) or Qwen4 (`139 tok/s`, `1M`)* | `34.9 GiB` / `21.3 GiB` | `mmap` | **Mistral 5 95B**: `oxil models pull mistral5-q2.5` (`34.94 GiB`, `0 MB` swap)<br>**Qwen4 35B**: `oxil models pull swift-qwen4` (or `swift-qwen4-6bit` w/ `mmap`) |
 | **`32–36 GB`**<br>*(M1–M5 Pro/Max)* | `balanced` | [`ukisai/Swift-Qwen4-35B-A3B-MLX-4bit`](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-MLX-4bit) or **`Muse Glimmer 1.5 30B`**<br>*Lowest KL Qwen4 (`21.3 GiB`) or Pure Metal 4 `glimmer-1.5` (`13.6 GiB` + `DFlash2`)* | `21.3 GiB` / `13.6 GiB` | `auto`<br>(`mmap`) | `#1`: `swift-qwen4` (`21.3 GiB`) · `#2`: `glimmer-1.5` (`13.6 GiB`, `110K+` `TQ4`)<br>`#3`: `qwen4-oq3e` (`17.3 GiB`, `256K–1M`) · `#4`: `qwen4-oq2.5e` (`14.5 GiB`) |
-| **`24 GB`**<br>*(Air / mini / M4 Pro)* | `compact` | [`mlx-community/Qwen4-35B-A3B-oQ2.5e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ2.5e-mtp) or **`Muse Glimmer 1.5 30B`**<br>*2.5-bit Qwen4 (`14.5 GiB`) or `glimmer-1.5` (`13.6 GiB`, `0` swap)* | `14.5 GiB` / `13.6 GiB` | `auto`<br>(`mmap`) | `oxil models pull qwen4-oq2.5e && oxil models pull dflash2`<br>Or Pure Metal 4: `oxil models pull glimmer-1.5` |
-| **`8–18 GB`**<br>*(MacBook Air / Base)* | `edge` | **`Qwen3-4B-4bit`** *(Universal Direct Metal 4 — shipped in `v0.2.0`!)*<br>*`71–73 tok/s`, `313 tok/s` prefill, `4/4` eval verified, `0` swap* | `2.8 GiB`<br>*(measured)* | `n/a` | `oxil models pull qwen3-4b` (plus `oxil models pull transcribe-nano` `912 MB` ASR) |
+| **`24 GB`**<br>*(Air / mini / M4 Pro)* | `compact` | [`mlx-community/Qwen4-35B-A3B-oQ2.5e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ2.5e-mtp), **`Swift-Qwen4 6-bit` (`HYPREX`)**, **`Inkling 2 Mini 4-bit`**, or **`Muse Glimmer 1.5 30B`**<br>*2.5-bit Qwen4 (`14.5 GiB`), 6-bit Qwen4 via HYPREX (`13.8 GiB`, `23–26 tok/s`, `0` swap), Inkling 2 Mini (`18.0 GiB`, `43 tok/s`), or `glimmer-1.5` (`13.6 GiB`)* | `13.8–18.0 GiB` | `auto`<br>(`mmap`) | `oxil models pull qwen4-oq2.5e && oxil models pull dflash2`<br>Or `swift-qwen4-6bit` (`HYPREX` auto), `glimmer-1.5`, or `lmstudio-community/Inkling-2-Mini-MLX-4bit` |
+| **`8–18 GB`**<br>*(MacBook Air / Base)* | `edge` | **`Qwen3-4B-4bit`** *(Universal Direct Metal 4)* or **`Swift-Qwen4 6-bit` (`HYPREX`)**<br>*`Qwen3-4B`: `71–73 tok/s` (`2.8 GiB`); `Swift-Qwen4 6-bit` via HYPREX on 16 GB Macs: `9.3 GiB`, `14–21 tok/s`, `0` swap* | `2.8 GiB` / `9.3 GiB`<br>*(measured)* | `auto` | `oxil models pull qwen3-4b` (plus `oxil models pull transcribe-nano` `912 MB` ASR)<br>Or high-precision 35B on 16 GB: `oxil models pull swift-qwen4-6bit` (`HYPREX` auto) |
 
 *(Measured Boot RAM includes `oxil-server` runtime + `DFlash2` + `MTP` overhead via Darwin `phys_footprint`. On tight-memory Macs, `oxil config set no_mtp true` runs `DFlash2`-only mode and saves up to `1.58 GiB` RAM on BF16-MTP checkpoints like `Swift-Qwen4` (`~0.5 GiB` on quantized `oQ*e-mtp`) while keeping peak coding speed.)*
 
@@ -269,7 +288,7 @@ oxil setup                      # interactive profile picker (Mistral 5, Qwen4, 
 
 # NEW in v0.3.0 — Zero-copy GGUF v3 (ISTA-DASLab GSQ-RCO IQ3_S: 38.3 GB GPU, 99.9% recovery, 48-64 GB Macs)
 oxil models pull nemochonk-iq3_s          # or: ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF:IQ3_S
-# Also: nemochonk-iq3_xxs (35.4 GB) | nemochonk-iq2_s (32.4 GB) | nemochonk-iq2_xxs (26.5 GB, 36 GB Macs)
+# Also: nemochonk-iq3_xxs (35.4 GB) | nemochonk-iq2_s (32.4 GB) | nemochonk-iq2_xs (31.1 GB) | nemochonk-iq2_xxs (26.5 GB, 36 GB Macs)
 
 # Or OXIL FITQ / MLX presets:
 oxil models pull mistral5-lite  # Mistral 5 Nano 95B for 32-36 GB Macs (26.0 GiB FITQ + lazy Vision/Audio)
@@ -278,14 +297,14 @@ oxil models pull mistral5-q3    # Mistral 5 Nano 95B for 64 GB+ Macs (or `mistra
 oxil models pull swift-qwen4    # Qwen4 35B default (~2x speed w/ auto-bundled DFlash2)
 oxil models pull glimmer-1.5    # Meta Muse Glimmer 1.5 30B + DFlash2 (Universal Direct Metal 4)
 oxil models pull transcribe-nano # Optional: Cohere Transcribe 2.0 Nano (912 MB) for video/audio input
+oxil voice setup && oxil voice start # Optional: 24/7 local dictation on Apple Neural Engine (443 MB, 0% GPU)
 ```
 
-> **What's New in `v0.3.5` (`0.3.x` Multi-Format Wave)**:
-> - **Native MacBook Notch Live HUD (`oxil notch`)**: Pure Swift AppKit + CoreAnimation HUD (`~330 KB`, bundled in Homebrew, zero macOS permissions) showing live decode `tok/s`, batch count, prefill progress, `HotLive` TTFT, `TQ4` KV cache, sparkline, RAM, and OXIL swap delta. Simulates a clean top-glued notch matching menu bar height on external monitors, Mac Studio, and Mac mini too.
-> - **Universal Dense GGUF v3 + FP8 + `model.language_model.*` (`v0.3.4` - `v0.3.5`)**: Zero-copy GGUF (`Q5_K` + all 13 GGML quants, embedded tokenizer, MLX `DFlash2` pairing) across 7 dense families (`Muse Glimmer 1.5`, `Qwen3`, `Llama`, `Gemma3`, `Mistral`), FP8 E4M3 safetensors, VL MLX prefix support (`#89` by Daniel Fontes), and zero-copy mmap preservation for `OXIL_UNIV_DFLASH_NO_QUANT=1` (`#87`).
-> - **M5/M6+ Metal 4 NAX & Multi-Agent Batching (`v0.3.4`)**: Specialized Metal 4 NAX affine QGEMM kernels (`direct-metal4-nax` visible in `/health`), auto-quantized dense `DFlash2` Q8/Q4 with fused QKV, plus `HotSessionPool` checkout, Decode-First prefill, and `B>=3` `DFlash2` guard in `BatchScheduler`.
-> - **Native Zero-Copy GGUF v3 (`Mistral 5 Nano 95B`)**: Direct `mmap` loading (`691 ms` cold load, `72.3 MiB` owned RAM, `cos = 0.999976`, `32/32` bit-exact vs `llama.cpp`), **M5 NAX GGML MoE prefill**, lossless **adaptive MTP + SAM**, and **`ISTA-DASLab` GSQ-RCO `IQ3_S`** (`3.25 bpw`, `38.34 GB` GPU, **`99.9%` recovery** for 48-64 GB Macs; `IQ2_S` `32.4 GB`, `IQ2_XXS` `26.5 GB` for 36 GB Macs).
-> - **Multi-Format Live Leaderboard & Agent Launchers**: `oxil bench --eval --share` tags `model_format` (`GGUF`, `FITQ`, `MLX`, `Native`) on [`oxil.dev/leaderboard`](https://oxil.dev/leaderboard), alongside one-command launches for Claude Code (`oxil launch claude`), Mistral Vibe (`oxil vibe`), OpenCode (`oxil code`), Codex (`/v1/responses`), and Pi (`oxil pi`).
+> **What's New in `v0.3.12` (OXIL Voice — Apple Neural Engine Dictation inside the MacBook Notch)**:
+> - **100% Apple Neural Engine (`0% GPU` contention)**: Runs **Cohere Transcribe 2.0 Nano** Core ML Pure-ANE (`443 MB` on disk, `212 MiB` RAM, **`77–230 ms`** on M1 Max, macOS 15+) inside `oxil-notch` — zero Python, zero external dependencies, works 24/7 even when `oxil-server` is stopped, and never competes with local LLMs on the GPU.
+> - **Effortless MacBook Notch UX**: Hold **`Fn`** (push-to-talk with 0 ms audio pre-roll), double-tap **`Fn`** (hands-free **`LOCK`** mode), **`Esc`** to cancel, anti-combo protection (`Fn+Backspace`/`Fn+Arrows`), live 5-bar waveform + timer + `✓ Done` latency flash, clipboard auto-restoration (`org.nspasteboard.TransientType`), and last 5 dictations in RAM clickable from the hover card.
+> - **14 Languages + CLI & LaunchAgent**: Native auto-detection across `en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `ja`, `ko`, `zh`, `ar`, `vi`, `el`; configurable via `oxil config set voice_hotkey|voice_language|voice_mode`; login autostart via `oxil voice autostart on`; CLI audio testing via `oxil voice test sample.wav`.
+> - **Built on `v0.3.11`**: Native zero-copy GGUF v3 for `Qwen 4` & `Qwen3.8-Flash-Next`, Google **Gemma 4** (`31B Dense` & `26B-A4B MoE`), LoRA adapter serving (`oxil_zap` / `oxil merge`), 8-gram `<think>` loop guard, and `v0.3.8–v0.3.10` Direct Metal GGML & Prefill Turbo.
 
 *(You can also download manually with `hf download` or switch between any local `GGUF`, `FITQ`, or `MLX` checkpoint (`Mistral 5`, `Qwen4`, `Muse Glimmer 1.5`, `Qwen3`) via `oxil models use <name>`. Share your verified Apple Silicon numbers via `oxil bench --eval --share` to [oxil.dev/leaderboard](https://oxil.dev/leaderboard) or in [GitHub Discussions](https://github.com/zach0028/oxil/discussions)!)*
 
@@ -306,7 +325,8 @@ oxil models use oq4e          # switch checkpoint & restart server cleanly
 oxil config                   # view & edit model, cache, and sampling defaults
 oxil cache                    # NVMe HYPIC SSD cache usage (`oxil cache clear --restart`)
 oxil status --watch           # live refreshing RAM / GPU / telemetry TUI dashboard
-oxil notch                    # native macOS notch live HUD (`--active-only`, `oxil notch stop`)
+oxil notch                    # native macOS notch live HUD (`--active-only`, `--voice`, `oxil notch stop`)
+oxil voice setup && oxil voice start # 24/7 local Apple Neural Engine voice dictation (0% GPU)
 oxil bench --eval --share     # speed + 4 verified quality gates + opt-in oxil.dev/leaderboard submit
 oxil bench --long             # adaptive 32K-256K TQ4 long-context + NIAH + HotSession card (or --context 128k)
 oxil quantize <in> <out> --dry-run # Metal 4 GPU FITQ+LDLQ (`48gb`) / Q3-Mixed (`q3`) quantizer CLI
@@ -327,6 +347,22 @@ oxil notch status             # check running PID and tracked /health endpoint
 oxil notch stop               # close the notch HUD cleanly (or click "Quit" inside the HUD)
 ```
 
+#### Local Voice Dictation on Apple Neural Engine (`oxil voice`)
+
+Dictate into any macOS app directly from the notch with **0% GPU contention** (runs **Cohere Transcribe 2.0 Nano** strictly on the Apple Neural Engine via Core ML, macOS 15+, Apache-2.0, `443 MB` on disk, `212 MiB` RAM, **`77–230 ms`** latency, 14 languages with auto-detect). Works standalone 24/7 even when `oxil-server` is stopped, and shares the notch seamlessly when a local LLM is running:
+
+```bash
+oxil voice setup                            # download 443 MB ANE pack, warm up Core ML & check permissions
+oxil voice start                            # start 24/7 dictation in oxil-notch (hidden at rest until Fn)
+oxil voice autostart on                     # optional: start automatically at macOS login (LaunchAgent)
+oxil voice status                           # check PID, ANE pack, permissions, hotkey/language, autostart
+oxil voice test sample.wav                  # benchmark ANE transcription directly on a local audio file
+oxil config set voice_hotkey right_option   # fn (default) | right_option | right_command | ctrl_space
+oxil config set voice_language fr           # auto (default, 14 languages) | fr | en | es | de | ja | ...
+```
+
+Controls: **hold `Fn`** for push-to-talk, **double-tap `Fn`** for hands-free **`LOCK`** mode (single tap stops & pastes), **`Esc`** cancels immediately. Your original macOS clipboard is preserved and restored automatically after pasting, and the last 5 dictations stay clickable in RAM inside the expanded notch drawer. *(Model weights: [`CohereLabs/cohere-transcribe-2.0-nano`](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), Apache-2.0; Core ML Pure-ANE conversion: [`typealias/cohere-transcribe-2.0-nano-CoreML`](https://huggingface.co/typealias/cohere-transcribe-2.0-nano-CoreML), Apache-2.0.)*
+
 ### 3. Inspect & customize defaults (`oxil config`)
 
 When an API client omits reasoning or sampling fields (common in Hermes, Cline, Claude Code, OpenWork, and chat UIs), `oxil-server` automatically applies the official architecture defaults instead of greedy or unpenalized non-thinking decoding:
@@ -346,6 +382,8 @@ oxil config set no_mtp true                # optional: DFlash2-only mode (-0.5..
 oxil config set reasoning off              # default: high; `off` auto-applies Qwen4 presence_penalty=1.5
 oxil config set presence_penalty 1.5       # override default presence_penalty (range: -2.0..2.0)
 oxil config set kv_quant tq4               # tq4 | bf16
+oxil config set hyprex auto                # auto (SSD-tier oversized MoE) | off (force full RAM)
+oxil config set hyprex_budget_gb 24        # optional: cap HYPREX expert RAM pool in GiB (unset = auto)
 oxil config set ssd_max_gb 64              # NVMe cache cap
 oxil config set check_updates true         # optional: opt-in daily GitHub Releases check (offline by default)
 oxil config unset reasoning                # revert one key to auto default

@@ -65,7 +65,7 @@ https://github.com/user-attachments/assets/5aa50dc5-9d90-4b3f-badc-4721c914ffcc
 
 ### 桌面工作台：会话、文件与终端在同一屏
 
-多工作区与独立任务会话，实时流式 Token 投影，交互式问答卡片（超时自动挂起，随时补答唤醒），文件预览与系统应用打开，集成终端，以及目标看板、记忆管理、用量与延迟诊断、模型与 MCP 可视化设置。支持纸白与黑曜石双主题瞬切，以及常驻屏边的独立系统级桌面灵动岛，长时间工作不吵。
+多工作区与独立任务会话，实时流式 Token 投影，交互式问答卡片（超时自动挂起，随时补答唤醒），文件预览与系统应用打开，集成终端，以及目标看板、记忆管理、用量与延迟诊断、模型与 MCP 可视化设置。支持纸白与黑曜石双主题瞬切，以及常驻桌面的独立系统级悬浮球（自由拖拽、原生右键菜单、快捷对话/通话与截屏/剪贴板感知）。
 
 <table>
   <tr>
@@ -75,9 +75,9 @@ https://github.com/user-attachments/assets/5aa50dc5-9d90-4b3f-badc-4721c914ffcc
       <sub>黑曜石深色主题与交互式问答倒计时预警</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/images/axon-desktop-island.png" alt="独立系统级桌面灵动岛" width="100%">
+      <img src="docs/images/axon-desktop-island.png" alt="独立系统级悬浮球" width="100%">
       <br>
-      <sub>独立系统级桌面灵动岛：常驻屏边、实时进度与快捷回复</sub>
+      <sub>独立系统级悬浮球：常驻桌面、自由拖拽、实时进度与快捷回复</sub>
     </td>
   </tr>
 </table>

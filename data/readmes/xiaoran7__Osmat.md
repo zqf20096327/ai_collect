@@ -15,16 +15,20 @@
   <b>English</b> · <a href="README_CN.md">简体中文</a> · <a href="https://github.com/xiaoran7/Osmat/releases/latest">Download</a> · <a href="#quick-start">Quick start</a> · <a href="docs/00-INDEX.md">Docs</a> · <a href="#contribute">Contribute</a>
 </p>
 
+**Can spending one more cent save $4.99?** A checkout example charged shipping on orders of exactly $50. On the desktop, Osmat fixed the comparison and ran three boundary tests. From a phone, we asked it to calculate both totals in the same session.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/osmat-desktop-dark.webp">
-    <img src="docs/images/osmat-desktop.webp" width="76%" alt="Osmat desktop workspace">
+    <img src="docs/images/osmat-desktop.webp" width="68%" alt="Osmat changes the free-shipping rule from > to >= in shipping.js. Tests pass at $49.99, $50 and $50.01.">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/osmat-mobile-dark.webp">
-    <img src="docs/images/osmat-mobile.webp" width="22%" alt="Osmat on Android">
+    <img src="docs/images/osmat-mobile.webp" width="30%" alt="A follow-up in the same session shows the total dropping from $54.99 to $50 when the cart reaches $50.">
   </picture>
 </p>
+
+The code ran on Windows. The phone used Chrome to connect to the same Osmat hub. The narrow view above shows the full question. [Original phone screenshot (vivo V2405A)](docs/images/osmat-vivo.webp)
 
 ## Quick start
 

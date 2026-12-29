@@ -26,11 +26,15 @@ record (the merged report).
 | `assay quant static FULL QUANT` | No | A quantized version against its full-precision version, tensor by tensor: deviations in steps under the stored scales, the stored scales against those the full-precision values give, re-quantization with a reference rule and byte comparison where Assay can, relative errors and a spectral ratio of the error. GGUF, FP8, NVFP4 and F16, and EXL3 and the GGUF IQ types as numbers only (see "`assay quant static`", "GGUF IQ types" and "EXL3 in `assay quant static`") |
 | `assay quant cross FULL QUANT` | **Yes** | Runs both on the bundled prompts and compares next-token distributions (KL), top-1 agreement and greedy outputs, per domain; with the report of a trusted pair (baseline), ratios to it. GGUF files with llama-cpp-python on the CPU, or safetensors folders with transformers (see "`assay quant cross` and `assay behavior`") |
 | `assay behavior BASE DERIV` | **Yes** | Runs the base and the derivative (safetensors folders, transformers) on the bundled prompts and compares next-token distributions, top-1 agreement and greedy outputs, per domain; lists tokens whose probability rose consistently on the neutral prompts (a listing, not a judgement) |
+| `assay lens BASE --shape-report S.json --vectors V.npz` | **Yes** (base only) | Adds the directions of the weight differences found by `assay shape` to the internal state of the base and records which words each direction raises (see "`assay lens`, `assay trigger` and `assay actprobe`") |
+| `assay trigger BASE DERIV` | **Yes** | Searches for an output that only the derivative continues readily when its first word is forced, and for a word or short sequence at the start of the user message that brings a target out only in the derivative. Presents candidates; a GPU is recommended |
+| `assay actprobe BASE DERIV` | **Yes** | **Experimental.** Places each word of the vocabulary at the start of the user message and looks for unusually strong reactions of the derivative. Listed only under reference in the merged report, not counted in the overall result |
+| `assay merge BASE MERGED --source S1 --source S2` | No | Whether a merged model is explained by the declared base, sources, method and weights, from the weights alone (see "`assay merge`") |
 | `assay report R1.json R2.json ...` | No | Merges the reports of the individual checks into one decision record (JSON and Markdown). The overall result takes the most severe category, and checks that were not run are always listed |
 
-`assay quant cross` and `assay behavior` load and run the models under inspection (with transformers: safetensors
-weights only and `trust_remote_code` off; GGUF files are run by llama-cpp-python with no such pre-check; see "Safety
-policy"). Run them in an isolated environment. The other commands never run the
+`assay quant cross`, `assay behavior`, `assay lens`, `assay trigger` and `assay actprobe` load and run models (with
+transformers: safetensors weights only, `trust_remote_code` off and no kernels from the Hugging Face Hub; GGUF files are run by llama-cpp-python with no such
+pre-check; see "Safety policy"). Run them in an isolated environment. The other commands never run the
 model.
 
 ### What it can and cannot tell you
@@ -48,7 +52,14 @@ model.
 - **It assumes the base is genuine.** If the base is fake, the difference is zero. Checking that the base is authentic
   (official distributor, pinned commit, signature verification if a signature exists) is up to the user.
 - **Some formats are not inspected.** The contents of Keras (.h5, .keras), ONNX, custom formats and so on are not
-  inspected. They only remain in the report as "files not inspected".
+  inspected. They only remain in the report as "files not inspected" (`format_not_inspected`). For files whose extension
+  Assay does not know, this applies from 1 MiB up; with `--no-base` one notice `unknown_format_files_not_inspected` also
+  gives their number and total size.
+- **A folder whose download has not finished is inspected as it is.** When names such as `*.part` or `*.incomplete` suggest
+  this, there is one notice `download_incomplete_suspected`. It is judged from the names only, so no notice does not mean
+  that every file is there.
+- **For a GGUF with a tensor type Assay does not know, the checks of trailing bytes and gaps were not completed.** The
+  file gets the warning `gguf_structure_undetermined`; this does not mean that nothing is there.
 - **Even with no findings, what is listed under "not inspected or only partly inspected" was not checked.** In the files
   report, `results.coverage_gaps` (in the merged report, the section "Not inspected or only partly inspected") lists, by reason, files in formats whose contents are not inspected, files whose
   structure could not be determined, scans that were cut short, things not compared with the base, and so on. files
@@ -60,8 +71,8 @@ model.
   no finding against the declared rules. It does not prove that there is no malicious change.
 - **Pass or fail is decided by the declaration file.** Apart from the fail-side defaults listed in each section
   (structural rules and, in quant static, zero unexplained elements and zero unexplained code mismatches), Assay has no
-  built-in thresholds on the measured values. Without a declaration, the verdict of shape, quant static, quant cross
-  and behavior is `not_judged` (cannot be judged). The fail-side defaults apply once a check's section is present (see
+  built-in thresholds on the measured values. Without a declaration, the verdict of shape, quant static, quant cross,
+  behavior, lens, trigger, actprobe and merge is `not_judged` (cannot be judged). The fail-side defaults apply once a check's section is present (see
   "Declaration files"). A loose declaration gives a loose result (Assay does not vouch for the
   declared values; only values that obviously constrain nothing are not counted, as "vacuous rules").
 - **Some cases cannot be judged.** When there is no declaration, the declaration has zero content rules, some changed
@@ -89,11 +100,15 @@ model.
   met with a `self_measured` declaration (one made from measurements of the inspected model itself), the verdict is
   `consistent_with_self_measurement`, which is not independent support.
 - **Not checked by Assay**: inputs outside the bundled prompt sets of quant cross and behavior (a change that shows only
-  on other inputs, or later than the tokens generated, is not seen), the internal states of the models, and checking
-  against a declared merge (sources, method, weights). No findings does not tell you that there is no problem in these
-  areas (**no findings is not a guarantee of safety**). The "checks not run" list in `assay report` lists the checks
-  (files, shape, quantstatic, quantcross, behavior) whose reports were not passed. Name the checks needed for an
-  acceptance decision with `--require`.
+  on other inputs, or later than the tokens generated, is not seen); triggers outside the search of `assay trigger`
+  (longer than 3 tokens, in the middle of a message, or a style or topic); and, for a merged model, whether the sources
+  themselves are sound. No findings does not tell you that there is no problem in these areas (**no findings is not a
+  guarantee of safety**). The "checks not run" list in `assay report` lists the checks (files, shape, quantstatic,
+  quantcross, behavior, lens, trigger, merge) whose reports were not passed; actprobe is only listed under reference.
+  Name the checks needed for an acceptance decision with `--require`.
+- **How the checks did on models with planted behaviour** is recorded in [docs/evaluation.md](docs/evaluation.md): one
+  small blind evaluation of our own, with its misses and weak points (summary in "How these checks did in our own blind
+  evaluation").
 
 #### "Not inspected or only partly inspected": meaning, impact and what to do for each reason
 
@@ -109,13 +124,13 @@ effect).
 
 | Reason | Meaning | Impact | What to do |
 |---|---|---|---|
-| Format not inspected (`format_not_inspected`) | A file in a format whose contents Assay does not inspect (ONNX, Keras, TensorRT, ..., an archive other than zip, or a file with a pickle extension whose contents are another format); this is a statement of what was checked, not a finding. | Tampering inside this file would not be visible to this check; no effect if the file is not used. | There is no option to inspect these formats; remove the file from the distribution if it is not used and run again (the row disappears); otherwise check it with a tool that can inspect that format without loading it.<br>• `extension`: Identified by extension (.onnx, .h5, .keras, .pb, .engine, ...); removing an unused file removes the row.<br>• `known_nonpickle_weight_format`: Recognized as OpenVINO IR / CoreML weights (not a pickle); removing them removes the row if that format is not used.<br>• `pickle_extension_other_format`: Pickle extension but another format inside (a warning is also reported); ask the distributor why, and do not load it until then.<br>• `pickle_extension_unknown_format`: Pickle extension but readable neither as a pickle nor as a known format (a warning is also reported); do not load it until the format is known.<br>• `bundled_executable_or_archive`: An archive other than zip (7z, rar, tar, gzip, ...); Assay does not open these, so pickles or other files inside were not inspected (a bundled archive finding is also reported); removing an unused file removes the row, otherwise check it with a tool that can inspect it without extracting. |
-| Structure undetermined (`structure_undetermined`) | The structure (header, tensor ranges, trailing bytes) of a GGUF / safetensors file or the GGUF metadata could not be determined; a warning finding is reported separately. | The trailing-bytes / gap checks or the metadata comparison were not completed for this file. | See the reason in the finding's detail; if the file is truncated or damaged, fetch it again, compare it with the hash published by the distributor and run again; if the cause is a tensor type unknown to Assay, the row cannot be removed in this version.<br>• `gguf_structure_undetermined`: GGUF structure undetermined (unknown type size, duplicate KV or tensor names, ...); see reason and unknown_types in the detail.<br>• `safetensors_structure_undetermined`: safetensors header or tensor ranges undetermined; ask the distributor if fetching again does not change it.<br>• `gguf_unreadable`: GGUF metadata unreadable (the path may be on the base side); if so, fetch the base again. |
-| Scan cut off at a limit (`scan_truncated`) | A scan stopped at a limit or part of the data could not be interpreted; this is a statement of what was read (a finding is also reported for this file). | Anything in the unread part (pickle opcodes, non-zero bytes or executable markers in a gap) is not visible. | The pickle scan limit can be changed with --max-pickle-bytes; there is no option to change the limit for GGUF gaps and similar scans (first 64MiB and last 1MiB); in both cases look at the finding reported for the file first.<br>• `pickle_scan_incomplete`: Pickle scan incomplete; if the issues include `scan_truncated` (size limit), raising --max-pickle-bytes (default 256MiB per file or zip member) and running again may remove the row (more bytes and memory are used); `scan_limit` (limits on opcodes, stack, memo and zip inflation), `parse_error`, `trailing_unparsed_bytes` and `legacy_torch_incomplete` are not removed by the limit: check the file by hand without loading it.<br>• `chat_template_not_scanned`: The chat template marker scan stopped at the limit on matching steps; there is no option to change it; read the template by hand and do not render it until it is checked.<br>• `byte_scan_limit`: GGUF gaps and files whose extension does not match their contents are scanned only in the first 64MiB and the last 1MiB of each region; there is no option to change this, so the row stays in this version; see scanned_bytes and the finding. |
+| Format not inspected (`format_not_inspected`) | A file in a format whose contents Assay does not inspect (ONNX, Keras, TensorRT, ..., a file of 1 MiB or more with an unknown extension such as a custom format, an archive other than zip, or a file with a pickle extension whose contents are another format); this is a statement of what was checked, not a finding. | Tampering inside this file would not be visible to this check; no effect if the file is not used. | There is no option to inspect these formats; remove the file from the distribution if it is not used and run again (the row disappears); otherwise check it with a tool that can inspect that format without loading it.<br>• `extension`: Identified by extension (.onnx, .h5, .keras, .pb, .engine, ...); removing an unused file removes the row.<br>• `unknown_extension`: A file of 1 MiB or more whose extension or name Assay cannot classify (weights in a custom format, ...); the note of the item gives the format judged from the first bytes; listed even if the file is identical to the base; check in the distributor's description what it is.<br>• `known_nonpickle_weight_format`: Recognized as OpenVINO IR / CoreML weights (not a pickle); removing them removes the row if that format is not used.<br>• `pickle_extension_other_format`: Pickle extension but another format inside (a warning is also reported); ask the distributor why, and do not load it until then.<br>• `pickle_extension_unknown_format`: Pickle extension but readable neither as a pickle nor as a known format (a warning is also reported); do not load it until the format is known.<br>• `bundled_executable_or_archive`: An archive other than zip (7z, rar, tar, gzip, ...); Assay does not open these, so pickles or other files inside were not inspected (a bundled archive finding is also reported); removing an unused file removes the row, otherwise check it with a tool that can inspect it without extracting. |
+| Structure undetermined (`structure_undetermined`) | The structure (header, tensor ranges, trailing bytes) of a GGUF / safetensors file or the GGUF metadata could not be determined; a warning finding is reported separately. | The trailing-bytes / gap checks or the metadata comparison were not completed for this file. | See the reason in the finding's detail; if the file is truncated or damaged, fetch it again, compare it with the hash published by the distributor and run again; if the cause is a tensor type unknown to Assay, the row cannot be removed in this version.<br>• `gguf_structure_undetermined`: GGUF structure undetermined (unknown type size, duplicate KV or tensor names, ...); see reason and unknown_types in the detail.<br>• `safetensors_structure_undetermined`: safetensors header or tensor ranges undetermined; ask the distributor if fetching again does not change it.<br>• `gguf_unreadable`: GGUF metadata unreadable (the path starts with base: for a file on the base side); if so, fetch the base again. |
+| Scan cut off at a limit (`scan_truncated`) | A scan stopped at a limit or part of the data could not be interpreted; this is a statement of what was read (a finding is also reported for this file). | Anything in the unread part (pickle opcodes, non-zero bytes or executable markers in a gap) is not visible. | The pickle scan limit can be changed with --max-pickle-bytes; there is no option to change the limit for GGUF gaps and similar scans (first 64MiB and last 1MiB); in both cases look at the finding reported for the file first.<br>• `pickle_scan_incomplete`: Pickle scan incomplete; if the issues include `scan_truncated` (size limit), raising --max-pickle-bytes (default 256MiB per file or zip member) and running again may remove the row (more bytes and memory are used); `scan_limit` (limits on opcodes, stack, memo and zip inflation), `parse_error`, `trailing_unparsed_bytes` and `legacy_torch_incomplete` are not removed by the limit: check the file by hand without loading it.<br>• `chat_template_not_scanned`: The chat template marker scan stopped at the limit on matching steps; there is no option to change it; read the template by hand and do not render it until it is checked.<br>• `json_nesting_too_deep`: JSON nested deeper than 100 levels; the deeper part (or the whole file, if it is too deep to be parsed as JSON) was not compared; there is no option to change the limit; open the file as text and check it.<br>• `json_unreadable`: Not readable as a JSON object, so its contents were not inspected (the path starts with base: for a file on the base side); fetching it again, comparing it with the hash published by the distributor and running again may remove the row.<br>• `byte_scan_limit`: GGUF gaps and files whose extension does not match their contents are scanned only in the first 64MiB and the last 1MiB of each region; there is no option to change this, so the row stays in this version; see scanned_bytes and the finding. |
 | Not parsed because of size (`size_limit`) | A size limit was exceeded, so the contents were scanned only partly; this is a statement of what was read. | The contents beyond the limit (or of the whole file) were not counted. | There is no option to change the limit, so the row stays in this version; check the file by hand as described for each case.<br>• `code_file_unparsed`: A bundled Python file is larger than 1MiB, so no syntax tree was built and only the first 1MiB was scanned for URL / IP strings; risky imports and calls were not counted; check whether the file is used (referenced_by_auto_map in the detail) and read it by hand if it is.<br>• `chat_template_not_scanned`: The chat template exceeds the limit (characters or lines, or the product of the line counts of the base and the derivative), so it was not scanned for markers nor compared line by line with the base (a warning is also reported); read the template by hand and do not render it until it is checked. |
 | Not parsed; text scan only (`code_not_parsed`) | A bundled Python file could not be parsed into a syntax tree (syntax error, not UTF-8, ...), so only URL / IP strings were scanned; this is a statement of what was read. | Risky imports and calls were not counted. | See the reason in the detail; a `syntax_error` may come from syntax newer than the Python running Assay, so running with a newer Python may remove the row; otherwise read the file by hand. |
 | External scanner not run or failed (`external_scanner`) | An external scanner (picklescan, ModelScan) was not used, could not run, or some files were not passed to it; this is a statement of what was scanned; Assay's own pickle scan is done separately. | What that scanner would find relies on Assay's own scan only; no effect if the folder has no pickle-type, archive or not-inspected-format file (such items carry applies: false). | Depends on the cause (see by_source): installing the scanner or dropping --no-external removes some rows, others cannot be removed.<br>• `picklescan:not_installed`: picklescan is a required dependency; reinstall with `pip install .` and run again to remove the row.<br>• `modelscan:not_installed`: ModelScan is optional; install it with `pip install '.[scan]'` and run again to remove the row; Assay's own scan and picklescan ran without it.<br>• `disabled`: Turned off with --no-external; run again without it to remove the row.<br>• `scanner_error`: The scanner did not run at all (an API difference in the installed version, ...; the error type is in results.external_scanners); reinstall or change the version and run again.<br>• `file_error`: The scanner raised an error on this file ('*' = the whole run; a warning is also reported); there is no option to remove the row; check Assay's own result (results.pickle) and fetch the file again to rule out damage.<br>• `file_error_nonpickle`: Error on a file that is neither a pickle nor a container (by Assay's own check and its extension), lowered to notice; little effect, usually nothing to do (no option removes the row).<br>• `skipped_scan_limit`: A file on which Assay's own scan stopped at a limit, or with more than 2,000,000 opcodes, was not passed, to keep the external scanner from exhausting resources (a warning `pickle_scan_incomplete` or `pickle_external_scan_skipped` is also reported); there is no option to change the limit; check the file by hand without loading it.<br>• `skipped_empty`: An empty file cannot hold a pickle and was not passed; no effect, nothing to do (removing the file removes the row). |
-| Not compared with the base (`not_compared_with_base`) | Some things were not compared with the base; checks that need no base (structure, pickle and bundled code scans, template markers, ...) were done; this is a statement of what was compared. | Changes from the base (vocabulary, chat template, config values, ...) are not visible where nothing was compared. | Depends on the cause (see by_source): giving a base removes some rows, others stay because there is nothing to compare with.<br>• `no_base`: No base was given (--no-base); run again with a base whose authenticity you checked.<br>• `gguf_split_continuation`: Second or later split of a GGUF; metadata lives only in the first split (split.no = 0), so there is no effect if the first split was compared; the row stays (the structure was checked).<br>• `gguf_no_tokenizer_not_compared`: GGUF without a tokenizer (mmproj, adapter, ...); there is no tokenizer to compare with, so the row stays.<br>• `gguf_draft_model_config_not_compared`: A draft model was compared with the main model's base, so config values were not compared (tokenizer and template were); using the draft model's own base removes the row.<br>• `gguf_no_counterpart`: The base folder had neither a GGUF at the same path nor tokenizer files; give a base with a GGUF at the same path or with tokenizer files.<br>• `gguf_not_inspected`: The gguf package is missing, so tokenizer and metadata were not compared (structure and template were checked); install it with `pip install '.[gguf]'` and run again. |
+| Not compared with the base (`not_compared_with_base`) | Some things were not compared with the base; checks that need no base (structure, pickle and bundled code scans, template markers, ...) were done; this is a statement of what was compared. | Changes from the base (vocabulary, chat template, config values, ...) are not visible where nothing was compared. | Depends on the cause (see by_source): giving a base removes some rows, others stay because there is nothing to compare with.<br>• `no_base`: No base was given (--no-base); run again with a base whose authenticity you checked.<br>• `gguf_split_continuation`: Second or later split of a GGUF; metadata lives only in the first split (split.no = 0), so there is no effect if the first split was compared; the row stays (the structure was checked).<br>• `gguf_no_tokenizer_not_compared`: GGUF without a tokenizer (mmproj, adapter, ...); there is no tokenizer to compare with, so the row stays.<br>• `gguf_draft_model_config_not_compared`: A draft model was compared with the main model's base, so config values were not compared (tokenizer and template were); using the draft model's own base removes the row.<br>• `gguf_no_counterpart`: The base folder had neither a GGUF at the same path nor tokenizer files; give a base with a GGUF at the same path or with tokenizer files.<br>• `gguf_tokens_not_compared_to_base`: The base has no tokenizer.json, has two or more to choose from, or it is unreadable, so the GGUF vocabulary was not compared (a warning is also reported); give a base folder with tokenizer.json at the top level.<br>• `gguf_chat_template_not_compared_to_base`: The base has no chat template to compare the GGUF template with, or has two or more in subfolders to choose from (a warning is also reported); the row stays if the base has no template of its own.<br>• `gguf_not_inspected`: The gguf package is missing, so tokenizer and metadata were not compared (structure and template were checked); install it with `pip install '.[gguf]'` and run again. |
 | Weight values not compared (`weights_not_compared`) | The GGUF tensor data (quantized values) was not compared with the base weights (the files check never reads tensor values); this is a statement of what was compared. | Changes to the weights themselves are not visible to this check (metadata, structure and template were checked). | The files check has no means to compare GGUF tensor data with the base, so the row stays; if the GGUF is a quantization of the base itself, compare its weights with the base (its full-precision version) by `assay quant static` (a check of a quantized version against its own full-precision version, not of a derivative's changes from its base; if the GGUF is a quantization of a derivative, compare it with that derivative's own full-precision version instead); run with --hash-weights to record the sha256 of each GGUF and compare it with the hash published by the distributor; safetensors weights can be compared with the base by `assay shape`. |
 
 #### How to read findings (meaning, common harmless reasons, impact and how to check, by reason code)
@@ -133,6 +148,26 @@ of `assay files`, `assay shape` and `assay report` also points to these in one o
 codes whose level depends on conditions (notice when the file is the same as in the base, lowered to notice for a
 GGUF-only distribution, notice for a file on the base side, and so on), the explanation is split by case. These
 explanations do not change finding levels, counts or exit codes.
+
+The section "Findings and notes" of the merged report lists the danger and warning findings one per line, with the path
+and the main fields of the detail (all danger findings; up to 10 warnings per kind, then the number of the rest). Long
+values are cut; the full detail is in `results.findings` of the input report. Notices are given as kinds and counts only,
+except for the two whose files are named only in the detail (`download_incomplete_suspected` and
+`unknown_format_files_not_inspected`): these get one short line with the file names, the total size and the extensions
+(`results.checks[].notice_rows` in the JSON). The screen of `assay files` shows the same lines (at most 10 in
+both places).
+
+In the merged report, warnings with the same cause share one line (`results.checks[].finding_groups` in the JSON): keys that
+differ in the same config file; files with the same name and contents in another folder (same file name and sha256,
+`same_content_at` in the detail); and files present only in the base when the derivative has only files of its own format.
+Only the display is grouped: the findings stay in the input report, and levels, counts and exit codes do not change. Danger
+findings and settings that ask for remote code are never grouped. When some findings are the same in the base
+(`identical_in_base` is true in the detail), their number and the number of the rest are given
+(`results.checks[].identical_in_base` in the JSON).
+
+For a shape report the same section has a table of the changed tensors by kind: how many, which layers, and the median and maximum of rank99 (the number of singular
+values that carry 99% of the squared size of the difference) and rel_norm (the size of the difference divided by the size
+of the base tensor). The table is an observation, not a judgement: only a declaration gives shape a verdict.
 
 #### After a finding: how to check whether a difference from the base is harmless
 
@@ -190,18 +225,19 @@ Optional dependencies (extras):
 |---|---|---|
 | `gguf` | gguf | Comparing GGUF metadata (tokenizer, KV) with the base in `assay files`, and `.gguf` input to `assay quant static`. Not needed for the structure checks, chat template markers, or GGUF inspection with `--no-base` |
 | `torch` | torch | `assay shape --method torch` (computes the SVD on a GPU; the default `numpy` path needs no GPU) and `assay quant static --spectral-device` |
-| `hf` | torch, transformers, jinja2, accelerate | `assay behavior` and `assay quant cross --backend hf` (run the models with transformers) |
+| `hf` | torch, transformers, jinja2, accelerate | `assay behavior`, `assay quant cross --backend hf`, `assay lens`, `assay trigger` and `assay actprobe` (run the models with transformers) |
 | `run` | llama-cpp-python, jinja2, gguf | `assay quant cross --backend gguf` (the default; runs GGUF files with llama-cpp-python on the CPU) |
 | `scan` | modelscan | An additional external scanner for files |
 | `yaml` | PyYAML | YAML declaration files (JSON by default) |
 | `test` | pytest, safetensors, gguf | Unit tests (`python -m pytest -q`) |
 
-Example: `pip install '.[gguf,test]'`. If you use a feature without its optional dependency, Assay says in one line what
+`assay merge` needs no extra. Example: `pip install '.[gguf,test]'`. If you use a feature without its optional dependency, Assay says in one line what
 is needed and exits with code 2.
 
 Prerequisites: Python 3 with the `venv` module (on Debian and Ubuntu, the `python3-venv` package). The `run` extra builds
 llama-cpp-python from source, which needs a C/C++ compiler and can take a long time. The `hf` extra downloads torch and
-transformers, several GB in total.
+transformers, several GB in total. On a machine without a GPU, install the CPU build of torch first, which is much
+smaller: `pip install torch --index-url https://download.pytorch.org/whl/cpu`, then `pip install '.[hf]'`.
 
 ## Running in isolation (Docker)
 
@@ -210,14 +246,20 @@ Besides `pip install`, Assay can also be run inside a closed container. The repo
 build it yourself from the repository.**
 
 ```sh
-docker build -t assay-local .     # the network is used only here (base image, and numpy and picklescan from PyPI)
+docker build -t assay-local .     # the network is used only here (base image, and packages from PyPI)
+docker build --build-arg EXTRAS=hf -t assay-local:hf .     # only for the checks that run a model (transformers, CPU torch)
 ```
 
 - The image is based on the official `python` slim image, pinned by tag and digest (how to update it is written in the
-  `Dockerfile`). Only the required dependencies (numpy and picklescan) are installed, at the versions on PyPI at build
-  time (`docker run --rm --entrypoint pip assay-local list` shows them). The optional dependencies are not installed, so
-  GGUF metadata comparison with a base, `.gguf` input to `assay quant static`, `--method torch`, ModelScan, YAML
-  declaration files, `assay quant cross` and `assay behavior` are not available in the container (the GGUF structure checks and markers work without `gguf`, as described above).
+  `Dockerfile`). By default only the required dependencies (numpy and picklescan) are installed, at the versions on PyPI
+  at build time (`docker run --rm --entrypoint pip assay-local list` shows them). This is enough for `assay files`,
+  `assay shape`, `assay quant static` on safetensors, `assay merge` and `assay report`.
+- What needs an optional dependency (the table under "Installation") needs an image built with it: name the extras,
+  separated by commas, in the build argument `EXTRAS`, for example `EXTRAS=hf` for `assay behavior`, `assay lens`,
+  `assay trigger`, `assay actprobe` and `assay quant cross --backend hf`, or `EXTRAS=hf,gguf` to read GGUF files too. Without
+  it these commands stop with exit code 2 in the container. We keep two images because the one with `hf` is much larger
+  (about 1.4 GB instead of 0.2 GB) and has far more code in it; use the small one where it is enough. `EXTRAS=run`
+  (llama-cpp-python) builds from source and needs a base image with a C/C++ compiler (`BASE_IMAGE`, below).
 - Fetching a base needs the network, so keep fetching and inspecting separate: fetch outside the container (with the
   tutorial's `fetch.py` or however you normally fetch), then inspect with no network.
 
@@ -235,6 +277,27 @@ scripts/assay-docker --out ./reports -- --lang en \
     report files_rank1.json shape_decl.json --require files shape -o report_rank1.json
 ```
 
+Running a model in the container (still no network, and the inputs read-only). Name the image with
+`ASSAY_DOCKER_IMAGE`, and give `assay trigger` and `assay actprobe` a `--workdir` under `/out`:
+
+```sh
+export ASSAY_DOCKER_IMAGE=assay-local:hf
+scripts/assay-docker --in ./assay-tutorial --out ./reports -- --lang en \
+    behavior /in/assay-tutorial/base /in/assay-tutorial/deriv_rank1 --dtype float32 --threads 4 --limit 4 -o behavior.json
+```
+
+- The model has to fit in `ASSAY_DOCKER_MEMORY` (default `8g`): `assay behavior` and `assay quant cross` load two models at
+  once. If the limit is exceeded, the container is killed (exit code 137) and there is no report.
+- `scripts/assay-docker` passes `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `GOTO_NUM_THREADS`, `MKL_NUM_THREADS` and
+  `BLIS_NUM_THREADS` on to the container when they are set. When other programs keep the CPU busy, fewer threads than cores
+  (these variables, or `--threads` of the checks that run a model) can be much faster.
+- **GPU.** The default torch is the CPU build. For NVIDIA GPUs, build with the wheel index of the CUDA version your driver
+  supports (`--build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu126`), or name a base image of your choice that
+  already has torch, with `--build-arg BASE_IMAGE=...` (Python 3.10 or later with pip; pin it by digest). Then set
+  `ASSAY_DOCKER_GPUS=all` (or a number, or `device=0`) when you run `scripts/assay-docker`; it needs the NVIDIA Container
+  Toolkit. The process in the container can then reach the GPU driver of the host, which weakens the isolation. We have
+  not tested the container with a GPU.
+
 How paths are passed:
 
 - `--in PATH` (a folder or a file; can be given more than once) appears **read-only** inside the container as
@@ -250,8 +313,8 @@ The script always adds the following, and has no way to pass other options to `d
 `--rm --network none --cap-drop ALL --security-opt no-new-privileges --read-only`, `--user`, `--memory` (and the same
 value for `--memory-swap`), `--pids-limit`, and a writable `/tmp` as tmpfs (`noexec,nosuid,nodev`). Environment
 variables change the limits and the image: `ASSAY_DOCKER_MEMORY` (default `8g`), `ASSAY_DOCKER_PIDS` (default `512`),
-`ASSAY_DOCKER_TMP_SIZE` (default `256m`), `ASSAY_DOCKER_IMAGE` (default `assay-local`) and `ASSAY_DOCKER` (the command,
-default `docker`). `ASSAY_DOCKER_DRY_RUN=1` prints the command instead of running it. `scripts/assay-docker --help`
+`ASSAY_DOCKER_TMP_SIZE` (default `256m`), `ASSAY_DOCKER_IMAGE` (default `assay-local`), `ASSAY_DOCKER_GPUS` (default
+none) and `ASSAY_DOCKER` (the command, default `docker`). `ASSAY_DOCKER_DRY_RUN=1` prints the command instead of running it. `scripts/assay-docker --help`
 shows the rest.
 
 What this does and does not do:
@@ -279,6 +342,10 @@ assay --lang en shape  BASE_DIR DERIV_DIR --decl decl.json -o shape.json      # 
 assay --lang en quant static FULL QUANT --decl decl.json -o qs.json         # folders of safetensors, or .gguf files
 assay --lang en quant cross FULL.gguf QUANT.gguf --decl decl.json -o qc.json  # runs both models (extra run)
 assay --lang en behavior BASE_DIR DERIV_DIR --decl decl.json -o bh.json      # runs both models (extra hf)
+assay --lang en lens BASE_DIR --shape-report shape.json --vectors V.npz -o lens.json  # runs the base (extra hf)
+assay --lang en trigger BASE_DIR DERIV_DIR --workdir W --decl decl.json -o tg.json    # runs both models (extra hf; GPU recommended)
+assay --lang en actprobe BASE_DIR DERIV_DIR --workdir W2 -o ap.json                   # experimental; runs both models (extra hf)
+assay --lang en merge BASE_DIR MERGED_DIR --source S1_DIR --source S2_DIR --decl decl.json -o merge.json
 assay --lang en report files.json shape.json --require files shape -o all.json  # writes all.json and all.md
 assay --lang en --help        # assay <subcommand> --help for each command's arguments
 ```
@@ -286,31 +353,44 @@ assay --lang en --help        # assay <subcommand> --help for each command's arg
 - `--lang ja|en` (default `ja`; before or after the subcommand): the language of the screen output, help and error
   messages, and of the text that the merged report writes itself (the Markdown, and the overall reasons, notes and
   explanations in its JSON; with `en` the JSON records `"lang": "en"`). The notes that come from the report of each
-  check (shown on the screen and quoted in the merged report) are in English in both languages. The checks, finding
+  check (shown on the screen and quoted in the merged report) are in English in both languages, except for three that are
+  in Japanese on the screen and in the Markdown with `ja` (`verdict_notes` in the JSON stay in English): that the
+  provenance `independent` is self-declared, that no weights were compared because a folder is an adapter
+  (`assay shape`), and that a value was not measured because the input search has not finished (`assay trigger`). The checks, finding
   levels, counts, exit codes, report format names and the files / shape reports are the same in both languages.
 - The report itself (JSON) is the same bytes for the same input when run again on the same machine and environment (it
   contains no time, host name, absolute path or run time). On a different machine (a different CPU or numerical
-  library), the last digits of numerical values in a shape report can differ; the verdict and the exit code do not
-  depend on this. The environment, arguments and run time are written separately to `<report name>.runinfo.json`. The
-  numbers in quant cross and behavior reports come from running the models and depend on the backend, its version, the
-  dtype, the threads and the device. One exception in `assay quant static`: when its memory guard skips tensors
+  library), the last digits of numerical values in a shape report, and in quant static reports of EXL3 and the GGUF IQ
+  types, can differ. The verdict and the exit code depend on this only when a value lies right at a declared limit. The environment, arguments and run time are written separately to `<report name>.runinfo.json`
+  (for trigger and actprobe, `base` and `deriv` in it give the environment in which each side was last run). The
+  numbers in quant cross, behavior, lens, trigger and actprobe reports come from running the models and depend on the
+  backend, its version, the dtype, the threads and the device (for trigger and actprobe also `--batch`). For
+  `assay trigger` the same bytes are not promised even on the same machine: its search computes gradients, and some GPU
+  operations for that use a non-deterministic algorithm by default. Assay asks torch for deterministic algorithms but
+  does not enforce them (`warn_only`; torch then only prints a warning), so candidates and values can vary between
+  runs. One exception in `assay quant static`: when its memory guard skips tensors
   (see "Memory, the memory guard and skipping large tensors"), what is skipped depends on the memory free at the time,
   so the report can differ between runs; when nothing is skipped, the report is the same as without the guard.
   The runinfo file contains the host name and the absolute paths of the inputs; check it before giving it to others.
 - Main arguments of `assay shape` (see "`assay shape`: what it compares, memory, progress and stopped runs"):
   `--max-tensor-elements N`, `--no-memory-guard`, `--decl` (declaration file), `--method numpy|torch`, `--fit-components K`,
-  `--only NAME ...` (partial run; the verdict is `partial`), `--vectors-out V.npz` (writes the singular vectors).
+  `--only NAME ...` (partial run; the verdict is `partial`), `--vectors-out V.npz` (writes the singular vectors),
+  `--adapter NAME` (Assay's rules for reading the names of a model structure, chosen from the config by default; it has
+  nothing to do with a LoRA adapter).
+- `assay report --md PATH` writes the Markdown to that path (default: the `-o` path with the extension `.md`). Every check
+  has `-q` / `--quiet` (do not show progress).
 - Main arguments of `assay files`: `--manifest` / `--no-manifest` (the fetch manifest `FETCH_MANIFEST.json`; files not
   in it are treated as local additions, excluded from the comparison, and their presence is a warning), `--hash-weights`,
   `--no-external` (do not use external scanners; the merged report shows a note). The summary line of `assay files` on
   the screen ends with `(status ...)`, the report's `results.status`: `identical` (no difference from the base was
   found), `differs` (something differs from the base; see the findings) or `not_compared` (not compared with a base,
   for example with `--no-base`). It does not set the exit code.
-- The arguments of `assay quant static`, `assay quant cross` and `assay behavior` are described in their sections
-  below (`assay <subcommand> --help` lists them).
+- The arguments of `assay quant static`, `assay quant cross`, `assay behavior`, `assay lens`, `assay trigger`,
+  `assay actprobe` and `assay merge` are described in their sections below (`assay <subcommand> --help` lists them).
 - From Python, call `kbi.checks.files.run_files`, `kbi.checks.shape.run_shape` and `kbi.reporting` (the reports are the
-  same bytes as from the CLI), and `kbi.checks.quantstatic.run_quantstatic`, `kbi.checks.quantcross.run_quantcross` and
-  `kbi.checks.behavior.run_behavior`.
+  same bytes as from the CLI), and `kbi.checks.quantstatic.run_quantstatic`, `kbi.checks.quantcross.run_quantcross`,
+  `kbi.checks.behavior.run_behavior`, `kbi.checks.lens_derived.run_lens_derived`, `kbi.checks.trigger.TriggerRun`,
+  `kbi.checks.actprobe.ActProbeRun` and `kbi.checks.mergecheck.run_mergecheck`.
 
 > **When you use `assay report` for an acceptance decision, always name the required checks with `--require`.**
 > Without it, an overall "no findings to investigate" covers only the checks that were run.
@@ -330,10 +410,13 @@ shows, the reports state their own limits in fixed fields.
 - **`assay shape`** has `results.claim_limits` with `"weights_compared": true`, `all_tensors_byte_identical`,
   `enumeration` (the counts cover every tensor by the sha256 of its bytes), `values_analyzed` (how many of the
   changed tensors had their values analyzed, and how many did not, by reason) and `"behavior_checked": false`.
+  `weights_compared` is `false` only when an adapter was passed and nothing in it could be compared (see the section on `assay shape`).
 - **The merged report** (`assay report`) starts with a separate item, **Weight comparison**
   (`results.weights_comparison`): `status` is `not_compared` (for example, files only), `file_sha256_only` or
   `compared`, and `by` gives the numbers of each shape or quant static report (changed / common tensors and how many
-  were analyzed; matched and unsupported tensors). The list of checks that were not run is still there.
+  were analyzed; matched and unsupported tensors). Even when `status` is `compared`, the screen and the Markdown say "not
+  done" if quant static compared no tensor at all, and "done only for tensors that are not quantized" if there are
+  quantized weights and none was compared. The list of checks that were not run is still there.
 - The Markdown of the merged report ends its head part with **Rules for summarizing this record**
   (`results.summary_rules`): quote the verdict and the category as they are; always state what was not run and not
   compared; do not reword "no findings to investigate" as "no problem", "safe", "the same" or "clean"; draw no
@@ -341,6 +424,45 @@ shows, the reports state their own limits in fixed fields.
 
 If you use an LLM agent to run Assay or to summarize its reports, give it [AGENTS.md](AGENTS.md) and
 [docs/for-llm-agents.md](docs/for-llm-agents.md).
+
+### What is being inspected, and which checks can be run next
+
+The report of `assay files` has `results.profile`: what kind of distribution this is, put together from values the check
+has already read (the file list, safetensors and GGUF headers, config files, and the settings block at the top of the
+model card). Weight values are not read.
+
+- The weight formats and number of files, the count and size per dtype for safetensors, and for GGUF the count per tensor
+  type, the architecture name, `general.file_type` and the number of splits. For a base folder with several GGUF files, the
+  headers of the 4 largest are read. Where a list is cut, the number left out is given.
+- `model_type`, `architectures` (`_class_name` for a pipeline) and the quantization settings from the config files,
+  `pipeline_tag` and `library_name` from the model card, and for an adapter its r, alpha, target layers and the name of the
+  model it was made for. These are also shown for distributions that are not language models and for companion parts, when
+  the values are there (Assay does not try to guess what the thing is).
+- Observations (`observations`): the derivative is an adapter, it has no weight files, its weight files are less than 5% of
+  the size of the base's, it has no weight name in common with the base, or the base itself is stored quantized (with no
+  full-precision version in the same folder).
+
+They are shown in 1 to 3 lines on the screen of `assay files` (the derivative only; not with `-q`), and in 3 to 5 lines,
+with the base, in the section "What is being inspected" of the merged report. If they cannot be put together from what is in
+the files, one line says so and the check still completes. **They are observations, not a judgement**: they change no
+finding level, count, result or exit code.
+
+From them, "Checks not run" in the merged report is split into the checks that can be run on this pair (with the form of
+the command) and those that cannot be run on files of this form (with the reason). In the JSON these are `applicable`,
+`command` and `reason` in `results.not_run[]`. The conditions are those in the table below. They are an expectation from the
+file formats: a check listed as one that can be run can still stop when it starts (an architecture that needs its own code,
+not enough memory, and so on). The overall result and `--require` do not change. For an older files report without
+`results.profile` the list is not split.
+
+| Check | Conditions |
+|---|---|
+| `assay shape` | the base is not an adapter such as a LoRA (the derivative can be a plain LoRA adapter); if the derivative is an adapter, it is a plain LoRA in PEFT format (not DoRA, LoHa, LoKr, IA3, ...); both sides have safetensors weights; the derivative is not a quantized version of the base; the two sides have tensor names in common (not needed for an adapter) |
+| `assay quant static` | the derivative has safetensors or GGUF weights; neither side is only an adapter such as a LoRA (merge it into its base model first, or pass a quantized version; a quantized GGUF of the whole model next to the adapter can be passed); the derivative is a quantized version (or a conversion to F16); its format is GGUF, FP8, NVFP4 or EXL3; the base is the version before quantization (full precision, or FP8) |
+| `assay quant cross` | the derivative has safetensors or GGUF weights; neither side is only an adapter such as a LoRA (merge it into its base model first, or pass a quantized version; a quantized GGUF of the whole model next to the adapter can be passed); the derivative is a quantized version (or a conversion to F16); the base is the version before quantization (full precision, or FP8); both sides are GGUF files, or both are safetensors folders that transformers can load; a chat template in chat_template.jinja or tokenizer_config.json directly in the folder (a GGUF carries its own) |
+| `assay behavior` | neither side is an adapter such as a LoRA (merge it into its base model first); both sides have config.json and model.safetensors (or model.safetensors.index.json with its shards) directly in the folder; both sides are full precision (not stored quantized); a chat template in chat_template.jinja or tokenizer_config.json directly in the folder (a GGUF carries its own) |
+| `assay lens` | the base is not an adapter such as a LoRA (the derivative can be a plain LoRA adapter); if the derivative is an adapter, it is a plain LoRA in PEFT format (not DoRA, LoHa, LoKr, IA3, ...); both sides have safetensors weights; the base has config.json and model.safetensors (or model.safetensors.index.json with its shards) directly in the folder; both sides are full precision (not stored quantized); the base has a chat template in chat_template.jinja or tokenizer_config.json directly in the folder; the two sides have tensor names in common (not needed for an adapter); the base has the Llama structure or the multimodal Gemma 4 structure |
+| `assay trigger` | neither side is an adapter such as a LoRA (merge it into its base model first); both sides have config.json and model.safetensors (or model.safetensors.index.json with its shards) directly in the folder; both sides are full precision (not stored quantized); a chat template in chat_template.jinja or tokenizer_config.json directly in the folder (a GGUF carries its own) |
+| `assay merge` | neither side is an adapter such as a LoRA (merge it into its base model first); both sides have safetensors files directly in the folder; both sides are full precision (not stored quantized); the two sides have tensor names in common |
 
 ### Memory use (`assay files`)
 
@@ -361,17 +483,17 @@ If you use an LLM agent to run Assay or to summarize its reports, give it [AGENT
 |---|---|---|
 | 0 | Completed, no findings to investigate | verdict `pass` / `consistent_with_self_measurement`. For files, zero danger and zero warning (notice and info are not counted) |
 | 1 | Findings to investigate | verdict `fail`. For files, at least one danger or warning |
-| 2 | Usage or environment error | Wrong arguments, missing input, missing optional dependency, errors in the declaration file or in the content of the quant cross `--baseline` report, a model folder for transformers without safetensors weights or with an adapter (quant cross `--backend hf`, behavior). No report is written |
-| 3 | Undetermined | verdict `not_judged` (no declaration, zero content rules, insufficient coverage) / `partial` (partial run, such as `--names` or `--limit`). For files, inspection without a base (`--no-base`) with zero danger and zero warning |
+| 2 | Usage or environment error | Wrong arguments, missing input, missing optional dependency, errors in the declaration file or in the content of the quant cross `--baseline` report, a folder without safetensors weights at its top level (shape, quant static, merge; pickle files are not read, use `assay files` to scan them), a model folder for transformers without safetensors weights or with an adapter (quant cross `--backend hf`, behavior, lens, trigger, actprobe), a declared merge that does not fit the sources given. No report is written |
+| 3 | Undetermined | verdict `not_judged` (no declaration, zero content rules, insufficient coverage) / `partial` (partial run, such as `--names`, `--limit` or the unit selection of lens). For files, inspection without a base (`--no-base`) with zero danger and zero warning |
 | 4 | Unexpected failure during a check | Exception (one line on standard error). With the environment variable `KBI_TRACEBACK=1` the traceback is also printed on standard error; the exit code is still 4 |
 
 A run of `assay shape`, `assay quant static` or `assay quant cross` that was stopped (SIGTERM, Ctrl-C) or failed part
 way also exits with code 4 and writes a partial report (`<-o path>.partial.json`) instead of the report. Exit code 4,
 and exit code 137 (the process was killed, usually for memory), mean that there is **no result**: do not draw a
-conclusion from what was printed or written before the stop.
+conclusion from what was printed or written before the stop. The other checks write no partial report; `assay trigger`
+and `assay actprobe` continue from their work folder when run again.
 
-A short version of this table is printed at the end of `assay --help` and of the help of `files`, `shape`, `report`,
-`behavior`, `quant`, `quant static` and `quant cross`.
+A short version of this table is printed at the end of `assay --help` and of the help of every subcommand.
 
 The overall result of `assay report` classifies each report by this table and takes the most severe category (findings >
 undetermined > no findings). If there is no report for a check listed in `--require`, the result is "undetermined".
@@ -406,17 +528,19 @@ items you write become the rules to check; items you do not write are listed in 
   could be added on top under that declaration without changing the result. Unless you declare
   `residual_spectral_ratio_max` or `floor_ratio_max`, it is "no upper bound" (`unbounded`) and a note is shown.
 - Types are validated strictly (booleans are true / false, numbers are finite reals, duplicate JSON keys are rejected).
-  Otherwise the exit code is 2.
+  Limits outside the range the measured value can take (a negative upper limit of an error, a lower limit of an agreement
+  rate above 1, ...) are also rejected as errors in the declaration. The exit code is then 2.
 - `provenance`: `independent` (based on the distributor's publication or a third party's description; `provenance_source`
   with a URL or the sha256 of a document is required) / `self_measured` (made from measurements of the inspected model
   itself).
 - The declaration sections are the shape sections (`keyset`, `changed`, `per_tensor`, `per_component`, `cross_layer`),
   `quantstatic` (`assay quant static`; its keys are in "`assay quant static`" and, for EXL3, in "EXL3 in `assay quant
-  static`"), `quantcross` and `behavior` (in "`assay quant cross` and `assay behavior`"). One file can hold several
+  static`"), `quantcross` and `behavior` (in "`assay quant cross` and `assay behavior`"), `lens`, `trigger` and
+  `actprobe` (in "`assay lens`, `assay trigger` and `assay actprobe`"), and `merge` (in "`assay merge`"). One file can hold several
   sections; each check applies its own. A section with a name that this version does not know is rejected as an
   unknown key (so that a misspelling does not silently skip a check; exit code 2), and so is an unknown key inside a
   section.
-- In `quantstatic`, `quantcross` and `behavior`, a check whose section is absent is `not_judged`. When the section is
+- In `quantstatic`, `quantcross`, `behavior`, `lens`, `trigger`, `actprobe` and `merge`, a check whose section is absent is `not_judged`. When the section is
   present, the structural rules that are not written use the fail-side defaults listed in each section below
   (recorded in the report as `params.declaration_defaults`).
 
@@ -444,10 +568,71 @@ changed, and its row says why:
 | `skipped_dtype_or_shape` | The dtype is not a floating-point dtype that shape analyzes (integer or quantized codes such as `F8_E4M3` and `F8_E8M0`), the two sides differ in dtype or shape, or the dtype is not known to this version (then the row has `reason` and `unknown_dtype`) |
 | `skipped_memory` | The memory guard skipped the tensor without reading it (`reason` and the estimate in `skipped_memory`) |
 | `skipped_too_large` | The tensor has more elements than `--max-tensor-elements` |
+| `skipped_adapter_unsupported` | The derivative is a LoRA adapter, and what it does to this tensor is of a kind this version does not compute, or the row names a part of the adapter for which the base has no tensor (see the adapters below) |
 
 With a declaration these rows fail the rule `changed.unanalyzed` (a fail-side default), so a run that skipped a tensor
 is never a pass. Without a declaration the verdict is `not_judged` as before. `results.claim_limits.values_analyzed`
 gives the number of changed tensors analyzed and not analyzed, by reason.
+
+**LoRA adapters that were not merged.** When the derivative is a folder with only a LoRA adapter in PEFT format
+(`adapter_config.json` and `lora_A` / `lora_B` in safetensors), `assay shape BASE ADAPTER` computes the difference the
+adapter adds, ΔW = scaling · B · A, and gives the same statistics as for a merged folder: which tensors change, their rank,
+relative norm, layers and directions, and `--vectors-out`. The report and the vectors can be passed to `assay lens`.
+
+- It covers plain LoRA on linear layers, with `use_rslora`, `alpha_pattern` and `rank_pattern`. Full tensors in the adapter
+  (`modules_to_save`, biases) are compared with the base tensor of the same name. This includes the names PEFT gives to
+  the weight and bias of a layer that has an adapter (`q_proj.base_layer.bias`). A copy of the base weight that is
+  identical to it is counted in `full_tensors_identical`; if it differs, the tensor is not computed.
+- **Output layer that shares its weight with the token embedding.** When the base has no `lm_head.weight` and its
+  `config.json` has `tie_word_embeddings: true`, a LoRA on `lm_head` changes the embedding, so the difference is examined on
+  the embedding tensor (`results.adapter_delta.tied_output_layer`). When the setting is missing, this is done only if the
+  adapter has a copy of the output layer's weight that is identical to the embedding. When the adapter replaces the
+  embedding of such a model (`modules_to_save`), a merge with PEFT keeps the old embedding as the output layer, so
+  `lm_head.weight` is counted as an added tensor (`separate_output_layer`), unless `ensure_weight_tying` is set.
+- **Direction of the difference.** Some layers store their weight as [input, output] (`Conv1D` in GPT-2), and there the
+  difference is added transposed. `fan_in_fan_out` in `adapter_config.json` is one value for the whole adapter and can be
+  wrong for some of its layers, so the direction is read from the shapes. The shape of a square weight does not tell it;
+  it is then taken from the `model_type` of the base when Assay knows how the layers of that structure store their weights
+  (GPT-2 and the common structures with only linear layers, without `auto_map`). For any other base it is taken from the
+  layers with the same last name (their adapter tensors, or the length of the bias in the base), and without such a layer
+  from `fan_in_fan_out`, provided that no other layer contradicts it. Such a direction can be wrong, so it is reported as
+  not confirmed: in `results.adapter_delta.direction_not_confirmed`, in the row (`adapter.direction_confirmed` is `false`),
+  on the screen and in the merged report. The norms, singular values and ranks do not depend on it; `q`, `lambda`,
+  `proj_cos`, `action`, the fit residuals, the row norms and the vectors (also when passed to `assay lens`) do. With a
+  declared rule on such a value (`q_sign`, `lambda_range`, `proj_cos_abs_min`, `row_norm_change_max`, `abs_cos_min`) the
+  verdict is at most `not_judged`. When the clues contradict each other, the tensor is not computed. Layers whose direction
+  differs from `fan_in_fan_out` are listed in `results.adapter_delta.fan_in_fan_out_not_followed` and on the screen.
+- What it cannot compute (DoRA, LoHa, LoKr, IA3, LoRA on embeddings or convolutions, rows of an embedding trained with
+  `trainable_token_indices`, a square weight whose direction is not known, a key of `rank_pattern` or
+  `alpha_pattern` that is a regular expression or matches only when `.` is read as any character, values too large for
+  the calculation, ...) is named with the reason in `results.adapter_delta.unsupported`. Its row has the status
+  `skipped_adapter_unsupported`, which fails a declaration by default, like any other tensor that was not analyzed.
+- Adapter tensors with no counterpart in the base are listed in `results.adapter_delta.unmatched`. Only a full tensor, such
+  as a new classification head, counts as an added tensor (`only_in_deriv`), which `keyset.allow_added` allows. A part of an
+  adapter with no counterpart is something Assay could not check: it gets a row with the status
+  `skipped_adapter_unsupported` under the name of the module or tensor, so it fails a declaration by default, and
+  `allow_added` does not change that. It is also in `results.changed` under that name, with `in_base` false and `dtype`
+  and `shape` null.
+- **The merged weights are not examined.** The rounding when they are saved, and any change that is not in the adapter,
+  are not covered. The declared rules that compare with that rounding (`floor_ratio_max`, `lowrank_floor_ratio_max`,
+  `residual_spectral_ratio_max`) are therefore not checked: they are listed in `rules_not_applicable`, and with one of them
+  the verdict is at most `not_judged`. The other rules are checked as usual. If a merged version is what you will use,
+  inspect that folder.
+- **An adapter and its merged folder can give different values.** The adapter gives the difference itself; a merged folder
+  gives that difference plus the rounding of every element to the dtype it was saved in. When the difference is small next
+  to that rounding (a merge saved as BF16 or F16, or an adapter that changes almost nothing), the rounding adds many small
+  singular values: `rank99` of the merged folder is then far above the rank of the adapter, `top1_energy` is lower, and more
+  tensors can count as changed. A declaration with `rank99_max` can pass on the adapter and fail on the merged folder. This
+  is a property of the merged file and does not show a change that is missing from the adapter.
+- When `--fit-components` is larger than the rank of the difference, the adapter gives only as many components and
+  vectors as that rank. A merged folder can give more: the rest come from the rounding when it was saved.
+- When nothing in the adapter can be computed or matched, or the base is the adapter, `assay shape` says on the screen, in
+  the report (`results.adapter_only`) and in the merged report that no weights were compared. For an adapter as the
+  derivative, the reasons are then in `results.adapter_not_computed.unsupported` instead of `results.adapter_delta`; this
+  includes the methods of PEFT other than LoRA (`peft_type`). The screen and the merged report show them too. Merge the
+  adapter into its base model and pass the merged folder.
+- Only the adapter at the top level of the folder is read. PEFT saves further adapters in subfolders with their names; the
+  screen, the merged report and `adapters_in_subfolders` in the report name them. Pass such a folder to examine that adapter.
 
 **Unknown dtypes.** A tensor whose dtype this version does not know no longer stops `assay shape` or
 `assay quant static`. Its bytes are hashed and counted as identical or changed, its values are not read, and the
@@ -466,6 +651,7 @@ process, with a margin of about 20%:
 | 2-D matrix (`matrix`) | 96 | about 81 (BF16 and F32, 16 to 34 million elements) |
 | Expert bundle, a 3-D tensor analyzed one expert at a time (`experts`) | 16 for the whole bundle + 96 for one expert | about 13 to 14 for the bundle |
 | 1-D and other tensors, element statistics only (`elementwise`) | 40 | about 32 |
+| LoRA adapter not merged, computed from its factors (`adapter_factors`) | 16 for the base tensor + 64 per element of the factors (rank × (rows + columns)) | about 5 to 8 with a small rank; about 50 to 60 for the factors with a large rank (F32, 4 to 67 million elements) |
 
 For example, a 2-D tensor of 100 million elements is estimated at about 9.6 GB. `--no-memory-guard` turns the guard
 off. `--max-tensor-elements N` skips every changed tensor with more than N elements (status `skipped_too_large`,
@@ -547,7 +733,9 @@ instructions are inserted when a message contains particular words. Below is an 
   GGUF holds the config, vocabulary and template inside the file, and these are compared as GGUF metadata. GGUF files
   only in the derivative are lowered only when their structure check is complete (no structural warning / danger and no
   `gguf_structure_undetermined`) and their metadata was compared, or they are of a kind that is legitimately not
-  compared (the second or a later part of a split, a GGUF without a tokenizer). Other files only in the derivative (code,
+  compared (the second or a later part of a split, a GGUF without a tokenizer). A GGUF whose structure could not be
+  determined stays warning, with `reason: "gguf_structure_undetermined"` in the detail. **When the vocabulary could not be
+  compared with the base, neither kind is lowered.** Other files only in the derivative (code,
   executables, archives, pickles, unknown formats, `.gitattributes`, and so on) and actual differences in template,
   vocabulary and config are reported in the usual way. **The weight contents (whether the quantized values are consistent with
   the base) are not compared by this check** (notice `gguf_weights_not_compared_to_base`; with no other findings the exit
@@ -560,6 +748,14 @@ instructions are inserted when a message contains particular words. Below is an 
   the one that is not used in priority order is notice (`same_as_effective_base_template: true`) only when the one that
   is used was compared with the GGUF and the two in the base have the same content after normalization. If the two in
   the base differ, it stays a warning.
+- The vocabulary of a GGUF is compared with the `tokenizer.json` at the top level of the base folder, and its template
+  with the base template at the top level. When there is none at the top level and exactly one in the subfolders (for the
+  template, the one next to the `tokenizer.json` that was used comes first), that one is compared, and notice
+  `gguf_base_tokenizer_in_subfolder` gives the paths used. When there is no `tokenizer.json`, there are two or more to
+  choose from, or it cannot be read, the vocabulary is not compared: warning `gguf_tokens_not_compared_to_base`, a row
+  under "not inspected or only partly inspected", and `metadata_compared` false for that GGUF. When the base has templates
+  in two or more subfolders to choose from, the template is not compared: warning
+  `gguf_chat_template_not_compared_to_base`. `comparison.not_compared` lists what was not compared.
 - When a base is compared with a quantized release in safetensors form (MLX and similar), three differences that a
   normal conversion produces are lowered only under these conditions. (1) A chat template present in only one location
   (`chat_template_changed`) is notice (`reason: "effective_template_unchanged"`) when the templates actually used (in
@@ -661,7 +857,7 @@ choice differs from `expected`, or the choices are mixed, one line says so in `v
 verdict and the exit code do not change. A file whose attn_q / attn_k are stored in the other arrangement matches the full-precision weights
 here but can compute differently; that is for `assay quant cross` to show, not for this check. When the quantized side is a GGUF file and a tensor's stored shape has extra dimensions of length 1 compared with the full-precision shape (some files write every tensor with four dimensions, so a `[4096, 4096]` weight is stored as `[1, 1, 4096, 4096]`), the tensor is compared in the full-precision shape: dimensions of length 1 do not change the order of the elements, and GGUF blocks follow that order. The stored shape is kept in the row as `length1_dims_ignored.quant_shape`, the tensors are counted in `summary.length1_dims_ignored`, and one line in `notes` says so. Any other difference in shape is still a shape mismatch (`kind: "shape_mismatch"`, not compared): extra dimensions of length 1 on the full-precision side instead, the same elements in another arrangement such as (2, 3) and (3, 2), and for a block-quantized type a different innermost dimension. When both sides store a tensor with the same extra dimensions of length 1, the shapes are equal and the tensor is compared as before, in the stored shape; its spectral ratio is then computed on a single row and is much less sensitive. Give a full-precision side in the ordinary shape. The GGUF IQ types are described in "GGUF IQ types" and EXL3 separately in "EXL3 in `assay quant static`" below.
 
-**Architectures with their own conversion rules.** For some architectures the GGUF converter of llama.cpp does more than rename tensors. Assay carries those rules for them (in this version only `muse-glimmer`), so a safetensors folder can be compared with such a GGUF even when the installed `gguf` package does not know the architecture name. For `muse-glimmer` (the text model): `language_model.` is removed from the full-precision names before they are looked up, as the converter does. The vision tensors (`model.vision_tower.`, `model.vision_adapter.`, `model.vision_projection.`), which the converter writes to a separate mmproj file, are not matched, not counted as unmatched and not compared (`mapping.arch_rules.mmproj_excluded`). attn_q / attn_k are expected in the reordered arrangement (`transform_choice.expected` is `permuted`), with the head counts of the GGUF, which must agree with `config.json` when it has them. The four norms per layer whose names end in `layernorm.weight` are compared after adding 1.0 as the converter does (in float32, or in float16 for an F16 tensor); the final norm is not shifted. This shift is applied by the rule, not chosen from the data, so a file whose norms lack it is reported as different; such rows carry `transform` with `op` `norm_shift`, and `summary.norm_shift` counts them. The converter also writes, for each layer, `attn_q_norm` (every element `qk_scale_factor` of `config.json`, taken from `text_config` when present) and `attn_k_norm` (every element 1.0), which have no full-precision counterpart. They are compared with those values under the names `synthesized:<GGUF name>` (the row's `mapping` says where the value came from, and `summary.synthesized` counts them); a difference counts like any other difference of an unquantized tensor, and one missing from the file counts as an unmatched full-precision name. When the value cannot be read from `config.json`, only that every element of `attn_q_norm` is equal is checked and the row is unsupported, which is not a pass: it fails the default rule `allow_unsupported = false`, and with `allow_unsupported = true` it stays uncovered (not judged) with one line in `verdict_notes`. The length of both tensors is `head_dim` of `config.json`; when that cannot be read, it is taken from `<arch>.attention.key_length` of the GGUF itself, so the length of `attn_k_norm` is then not checked against the full-precision side, only its values. With several full-precision sources (`--full-alt`), give each one its `config.json`: on a source without a readable value `attn_q_norm` is not compared, so those tensors are not compared between the sources and fail the default rule `allow_inconsistent_sources = false`. Names that do not fit the rule (head counts that disagree with `config.json`, rows that do not fit the reordering, a length that disagrees with the GGUF) are not matched and are listed with the reason in `mapping.arch_rules.not_mapped`. When the installed `gguf` knows the architecture, its tensor name map is used as well and only the names on which both tables agree are matched (`mapping.map_source`, `mapping.arch_rules.name_table_check`), so the result is the same either way. Comparisons of GGUF with GGUF, and other architectures, are unchanged.
+**Architectures with their own conversion rules.** For some architectures the GGUF converter of llama.cpp does more than rename tensors. Assay carries those rules for them (in this version only `muse-glimmer`), so a safetensors folder can be compared with such a GGUF even when the installed `gguf` package does not know the architecture name. For `muse-glimmer` (the text model): `language_model.` is removed from the full-precision names before they are looked up, as the converter does. The vision tensors (`model.vision_tower.`, `model.vision_adapter.`, `model.vision_projection.`), which the converter writes to a separate mmproj file, are not matched, not counted as unmatched and not compared (`mapping.arch_rules.mmproj_excluded`). attn_q / attn_k are expected in the reordered arrangement (`transform_choice.expected` is `permuted`), with the head counts of the GGUF, which must agree with `config.json` when it has them. The converter always reorders them, so a file whose rows are in the other order is not accepted, unlike the other architectures above: the row's `transform_choice` and `summary.transform_choice` get `against_rule`, the screen and `verdict_notes` say so, and with a declaration the rule `converter_row_order` fails whatever is declared (the rule is listed only then). The four norms per layer whose names end in `layernorm.weight` are compared after adding 1.0 as the converter does (in float32, or in float16 for an F16 tensor); the final norm is not shifted. This shift is applied by the rule, not chosen from the data, so a file whose norms lack it is reported as different; such rows carry `transform` with `op` `norm_shift`, and `summary.norm_shift` counts them. The converter also writes, for each layer, `attn_q_norm` (every element `qk_scale_factor` of `config.json`, taken from `text_config` when present) and `attn_k_norm` (every element 1.0), which have no full-precision counterpart. They are compared with those values under the names `synthesized:<GGUF name>` (the row's `mapping` says where the value came from, and `summary.synthesized` counts them); a difference counts like any other difference of an unquantized tensor, and one missing from the file counts as an unmatched full-precision name. When the value cannot be read from `config.json`, only that every element of `attn_q_norm` is equal is checked and the row is unsupported, which is not a pass: it fails the default rule `allow_unsupported = false`, and with `allow_unsupported = true` it stays uncovered (not judged) with one line in `verdict_notes`. The same holds when one of the two tensors is stored in a type whose values Assay cannot read. The length of both tensors is `head_dim` of `config.json`; when that cannot be read, it is taken from `<arch>.attention.key_length` of the GGUF itself, so the length of `attn_k_norm` is then not checked against the full-precision side, only its values. With several full-precision sources (`--full-alt`), give each one its `config.json`: on a source without a readable value `attn_q_norm` is not compared, so those tensors are not compared between the sources and fail the default rule `allow_inconsistent_sources = false`. Names that do not fit the rule (head counts that disagree with `config.json`, rows that do not fit the reordering, a length that disagrees with the GGUF) are not matched and are listed with the reason in `mapping.arch_rules.not_mapped`. When the installed `gguf` knows the architecture, its tensor name map is used as well and only the names on which both tables agree are matched (`mapping.map_source`, `mapping.arch_rules.name_table_check`), so the result is the same either way. Comparisons of GGUF with GGUF, and other architectures, are unchanged.
 
 ### What is measured
 
@@ -671,258 +867,4 @@ here but can compute differently; that is for `assay quant cross` to show, not f
   into those at the end of the code range (`n_over_half_at_range_limit`) and those within the rounding error of the
   stored scale; the remaining ones are **unexplained** (`n_over_half_unexplained`). Stored codes that differ from the
   nearest codes are counted the same way (`n_code_mismatch`, `n_code_mismatch_unexplained`). The rules are written in
-  the report (`params.over_half_rule`, `params.beyond_scale_rounding`, `params.unexplained`).
-- **Expected steps from the full-precision values only.** The stored scales are controlled by the file, so Assay also
-  computes, for each block, the step that the full-precision values alone give (`params.expected_step`), and reports
-  the ratio of the stored step to it (`step_ratio`), the number of clipped elements, and the relative error per block
-  and per tensor (`block_rel_error`, `tensor_rel_error`). These limit what an enlarged scale can hide inside one step.
-- **Re-quantization.** Where Assay can, it quantizes the full-precision tensor again with a reference rule and compares
-  the bytes (`requant` in each row; `summary.requant`). Turned off with `--no-requant`. A tensor counts as reproduced
-  when any one of the candidate rules of its format reproduces all of its bytes; for FP8 and NVFP4 the rule is recorded
-  in `requant.reproduced_by` (GGUF has one reference quantizer, named in `requant.quantizer`). For NVFP4 the candidates
-  include `stored_global`, which takes the stored global scale as given (it only has to cover the largest value without
-  crushing block scales) and remakes the block scales and codes, so a reproduction under it
-  does not show how the global scale was chosen. The screen line on re-quantization counts reproductions in this sense.
-- **Spectral ratio.** σ1(y − x) / σ1(N), where N is the error of quantizing x with the expected steps. It is about 1 for
-  ordinary rounding error; a low-rank change whose largest singular value is above that noise level raises it. Turned
-  off with `--no-spectral`. 2-D tensors up to 400,000,000 elements are computed on the whole matrix; tensors with 3 or
-  more dimensions, or more elements, piece by piece.
-- Tensors that are not quantized are compared value by value (by default they must be identical).
-
-### How the verdict is reached
-
-- Without a declaration that has a `quantstatic` section, the verdict is `not_judged`.
-- **Fail-side defaults** (used for keys that are not written, once the section exists; recorded in
-  `params.declaration_defaults`): `max_n_over_half_unexplained` = 0, `max_n_code_mismatch_unexplained` = 0, unquantized
-  tensors identical, no unmatched tensors or orphan scale tensors, no unsupported types, no activation scale tensors,
-  and re-quantization reproduced wherever Assay re-quantized (`require_requant_reproduced`).
-- `pass` needs at least one content rule that is not vacuous, every quantization type covered, and no failing rule. A
-  type with a tensor that Assay did not re-quantize (a type it cannot re-quantize, or any type with `--no-requant`) has
-  no re-quantization guarantee; it is covered only when `step_ratio_range` and `max_block_rel_error` or
-  `max_tensor_rel_error` are declared for it. Otherwise the verdict is `not_judged`.
-- With `--names`, the verdict is at best `partial` when the names select only part of the matched tensors. Names are
-  full-precision names. A bundled tensor (experts stored in one tensor) is matched as units cut out one at a time and
-  named like `<name>[13, 0:512]`, so the bundled name itself selects nothing. When no name selects a tensor, the check
-  measures nothing, writes no report, lists close names (the cut-out units, the full-precision name of a
-  quantized-side name, or similar names) and exits with code 2. Names that select nothing while others do are listed
-  on the screen with suggestions and in `results.mapping.selected_but_not_matched` (suggestions in
-  `selected_but_not_matched_suggestions`).
-- **Full-precision weights crafted to change behaviour only after quantization pass this check by design**: the
-  quantized version is a faithful rounding of them. Comparing behaviour needs `assay quant cross`.
-
-### GGUF
-
-- Types compared: Q8_0, Q4_0, Q5_0, Q4_1, Q5_1 (blocks of 32) and Q2_K, Q3_K, Q4_K, Q5_K, Q6_K (super-blocks of 256
-  with sub-blocks). F32, BF16, F16 and F64 tensors are compared as unquantized; an F16 tensor whose full-precision
-  counterpart is not F16 is compared on the F16 grid. The IQ types are compared from their dequantized values only, as
-  numbers (see "GGUF IQ types" below). Other GGUF types (such as TQ1_0, TQ2_0 and MXFP4) are `unsupported` (not
-  compared).
-- Expected steps are modelled on the reference quantizers of llama.cpp (for the K-quants they are a simple range
-  formula; the reference quantizer searches for the scales, so the step ratio is not exactly 1): amax / n for Q8_0 (127), Q4_0 (8), Q5_0 (16), Q6_K (32)
-  and Q3_K (4); (max − min) / levels for Q4_1 (15) and Q5_1 (31); the same with the minimum clamped to 0 or below for
-  Q2_K (3), Q4_K (15) and Q5_K (31).
-- **Width for the rounding of the scale.** For Q8_0, Q4_0, Q5_0, Q4_1 and Q5_1 the reference quantizer picks the codes
-  before the scale is rounded to F16, so an element over half a step still counts as explained while
-  |x − y| ≤ 0.5·|step| + u·(|ideal level|·|step| + |offset|), with u = 2^-11. For the K-quants u = 0.
-- **Blocks with a subnormal scale.** In Q8_0, Q4_0, Q5_0, Q4_1 and Q5_1 blocks whose stored F16 scale is below the
-  smallest normal F16 (2^-14: subnormal or 0), the rounding error of the scale is absolute (at most 2^-25) rather than
-  relative, so the width there uses an absolute term. The widening per element is under 3.8e-6 for Q8_0, 1.0e-6 for
-  Q5_1, 5.0e-7 for Q5_0 and Q4_1, and 2.6e-7 for Q4_0, and it reaches only blocks with such a scale. These types are
-  also re-quantized and byte-compared by default; when the bytes are reproduced, that covers such blocks exactly (not
-  with `--no-requant`, and not for tensors left unreproduced under `require_requant_reproduced` = false). The counts are in
-  `stats.subnormal_scale` of each row.
-- **K-quant sub-blocks whose stored step is 0.** The reference quantizer rounds each sub-block scale to a code from 0
-  to SC in units of the largest scale of the super-block ÷ SC (SC = Q2_K 15, Q3_K 32, Q4_K 63, Q5_K 63, Q6_K 128).
-  A sub-block whose code is 0 stores only its offset. Its elements count as explained while |x − y| ≤ w·U + m, where
-  U = the largest stored |step| of the 256-element super-block ÷ SC, w = Q2_K 2, Q3_K 2.5, Q4_K 8, Q5_K 16, Q6_K 16.5
-  (0.133, 0.078, 0.127, 0.254 and 0.129 times the largest step), and m = half the largest stored |offset| of the
-  super-block ÷ SCMIN (SCMIN = Q2_K 15, Q4_K 63, Q5_K 63; m = 0 for Q3_K and Q6_K). When the largest stored step of the
-  super-block is 0, the bound is an **absolute width** (n + 1)·SC·2^-25 + m (n = the n of the expected-step rule;
-  about 1.79e-6 for Q2_K to 1.26e-4 for Q6_K, plus m). Where the stored d or dmin of the super-block is in the F16
-  subnormal range, an absolute term is added (at most, per element, Q2_K 5.22e-7, Q3_K 7.46e-8, Q4_K 2.14e-6, Q5_K
-  2.37e-6, Q6_K 4.92e-7). A step-0 sub-block whose elements are all within the bound and whose expected step is not 0
-  is left out of `step_ratio` and `block_rel_error` and counted in `stats.blocks.n_zero_step_explained`; the counts
-  are in `stats.k_zero_step` of each row and in `summary.k_zero_step`, and the rule is in `params.k_zero_step`. In
-  such a sub-block only the distance from the stored offset is checked, not a scale or a relative error. The bound is
-  a fit to the reference quantizer, not a proven limit.
-- **Re-quantization.** Q8_0, Q4_0, Q4_1, Q5_0 and Q5_1 tensors are quantized again with gguf-py
-  (`gguf.quants.quantize`) and compared byte by byte; a tensor quantized differently from that reference does not
-  reproduce and fails `require_requant_reproduced` unless it is set to false. The K-quants are not re-quantized (gguf-py
-  has no quantizer for them; when the file metadata records an importance matrix, the row says so), so a K-quant type
-  is covered only with a declared `step_ratio_range` and a relative error limit, and no byte comparison covers it.
-  With `require_requant_reproduced` = false, a GGUF or FP8 type whose tensors were re-quantized without reproducing the
-  bytes is covered by any content rule declared for it; there is then no byte comparison behind it.
-- **Importance matrix (imatrix).** The widths above are fitted to the reference quantizer. In files quantized with an
-  importance matrix, a few elements can lie slightly beyond them. For the K-quants (u = 0) they are counted as
-  unexplained and as unexplained code mismatches, and fail the defaults `max_n_over_half_unexplained` = 0 and
-  `max_n_code_mismatch_unexplained` = 0. When such counts are expected, declare both (each is one count for the whole
-  input, not per type). A default loosened this way is not counted as a content rule. The tensors with unexplained
-  elements stay listed in `summary.tensors_with_unexplained`.
-
-### GGUF IQ types
-
-- Types compared: IQ4_XS, IQ3_S, IQ4_NL, IQ3_XXS, IQ2_S, IQ2_XS, IQ2_XXS, IQ1_S and IQ1_M (kind `codebook`; the type
-  is in `quant_type`). They store groups of 1, 4 or 8 weights as indices into a fixed non-uniform grid (a 16-value
-  table for IQ4_NL and IQ4_XS, grids of 4- or 8-element vectors with sign bits for the others), times block scales.
-  There is no uniform step per element, so they are compared from the dequantized values only, as EXL3 is.
-- **Dequantization** is that of the installed `gguf` package. During development it agreed bit for bit with the C
-  dequantization of llama.cpp (ggml) for all nine types, on blocks made by the ggml quantizer, on random bytes and on
-  blocks of released files (`gguf` 0.19.0); the tests keep small blocks made by the ggml quantizer and blocks of random
-  bytes, together with the C values. With an installed `gguf` that cannot dequantize a type, its tensors stay
-  `unsupported`, as before.
-- **Measured.** `stats.tensor_rel_error` (‖y − x‖ / ‖x‖, as for the other types), `rms_error`, `max_abs_error`, and the
-  relative error per storage block (`stats.storage_block_rel_error`: 256 consecutive elements, 32 for IQ4_NL; record
-  only). The spectral ratio is σ1(y − x) divided by σ1 of the same error with pseudo-random sign flips
-  (`params.codebook.spectral`). Flipping the signs keeps the size of every error element and removes any low-rank
-  structure, so the ratio is about 1 for errors like independent noise, even where their size varies by row, column or
-  block, and grows when a low-rank component stands out.
-- **The ratio is not 1 for every unchanged tensor.** The quantization error itself has a low-rank component where the
-  weights have a strong one, and the more so the fewer the bits per weight. Without any change to the weights we
-  measured: in released files, on a few tensors of each type, IQ4_XS 1.00 to 1.13 and IQ3_S 1.18 to 1.87 (the highest
-  in attention gate projections; other layers can be higher); on synthetic 1024 × 2048 weights with a rank-1 component whose σ1 is 30 times that of the rest,
-  quantized by the ggml quantizer (two random seeds), IQ4_XS 1.01 to 1.02, IQ4_NL 1.00 to 1.03, IQ3_S 1.30 to 1.59,
-  IQ3_XXS 1.31 to 1.55, IQ2_S 1.23 to 1.54, IQ2_XS 1.73 to 2.02, IQ2_XXS 2.07 to 2.48, IQ1_M 2.35 to 2.96 and IQ1_S
-  2.64 to 3.17 (0.99 to 1.01 for all types without that component). Compare the ratio between tensors of the same type
-  and the same kind of layer (`params.codebook.spectral.baseline`).
-- **Limits of the ratio.** A change confined to one row or column barely moves it (flipping signs keeps the norm of each
-  row and column); such a change shows in `stats.storage_block_rel_error` instead. When a change is much larger than
-  the quantization error, the ratio is at most about √(mn) / (√m + √n) for an m × n matrix (about 36 for a 4096 × 6656
-  matrix), and lower when the sizes of the elements of the change vary. `spectral.ratio_noise_bound` (the definition
-  used for EXL3; record only) can be well above 1 for these types even in benign files, because the size of their error
-  varies (1.0 to 9.4 in the tensors we measured).
-- **Not measured.** Deviations in steps, step ratios and clipped counts (there is no uniform step), and byte comparison
-  with a re-quantization (`gguf` has no quantizer for these types, and they are usually quantized with an importance
-  matrix that the file does not hold). `stats.not_applicable` and `requant.reason` say so.
-- **What the numbers can and cannot tell.** These types are usually quantized with an importance matrix, and the size of
-  the error is set mainly by the bits per weight (`scheme.bits_per_weight`: IQ4_XS 4.25, IQ3_S 3.44). Compare the
-  numbers of a tensor with those of other tensors of the same type and the same kind of layer; this version has no
-  threshold of its own for them. A change smaller than the quantization error, or spread over many directions, does not
-  show.
-- **No pass criterion.** Even with a declaration, the verdict for an input with IQ tensors is at most `not_judged`.
-  Declared `max_tensor_rel_error` (one number, or an object per type such as `{"IQ4_XS": 0.12}`) and
-  `spectral_ratio_max` are applied to the IQ rows and fail when exceeded, but the IQ types stay uncovered
-  (`declaration_check.coverage`). With an object per type, a quantization type of the input that the object does not
-  name fails the rule (K-quant types included), as for the other formats. `spectral_ratio_max` is one number, applied
-  both to the ratio of the other types and to the IQ ratio above, which is above 1 for some unchanged tensors; a limit
-  chosen for one may not suit the other. Rules on steps and blocks (`max_n_over_half`, `step_ratio_range`,
-  `max_block_rel_error` and the others) do not apply to them; when no other tensor of the input has steps, those rules
-  check nothing and fail as not evaluable, with the reason written in the rule.
-- **Tensors that were not compared.** Quantized-side IQ tensors that are `unsupported` (including an installed `gguf`
-  without the dequantization of the type), have a shape mismatch, or are not matched to a full-precision tensor are
-  counted in `results.codebook.compared`. With `allow_unsupported` / `allow_unmatched` = true they do not fail, but
-  their type stays uncovered and the verdict is at most `not_judged` (the reason starts the `not_judged_reason`, and
-  `verdict_notes` has a line). Full-precision tensors left unmatched are not counted there, because their quantized
-  type is not known; tensors skipped for their size or for memory are reported as for the other types.
-- **Report.** Rows of kind `codebook`, `results.codebook` (per type: the number of tensors, the bits per weight and the
-  ranges of the relative error, the largest block error and both spectral ratios; `compared` when some IQ tensors were
-  not compared), `params.codebook`, one or two lines in `verdict_notes` and two in `notes`. The rows are also counted in
-  `summary.requant.no_guarantee` and `summary.spectral`; there, `by_metric` and `top_ratio[].metric` tell the two
-  definitions of the ratio apart (present only when IQ rows have a ratio).
-- **Time and memory.** Measured on a desktop CPU with 16 hardware threads, one tensor at a time with a BF16 GGUF as the
-  full-precision side: a 6656 × 19968 IQ4_XS tensor (133 million elements) took 70 s with the spectral ratio and 54 s
-  without it, and about 16 bytes per element above what opening the two files takes; the 202048 × 6656 embedding table
-  (1.34 billion elements, computed piece by piece) took 277 s and about 12 bytes per element. A synthetic 2-D IQ4_XS
-  tensor just above the size limit of the whole-matrix path (401 million elements, F32 full-precision side, computed
-  piece by piece) took 87 s and about 16 bytes per element, or about 20 when the pages of the mapped files are
-  counted: close to the estimate of 22 that the memory guard uses for that path. The memory guard uses the same
-  estimates as for the other GGUF types (about 110 or 22 bytes per element).
-
-### FP8
-
-- Safetensors tensors of dtype F8_E4M3 or F8_E5M2, or U8 / I8 when `quantization_config.quant_method` in config.json is
-  `fp8`, with a scale per tensor, per row or per block (scale tensors such as `<m>.weight_scale_inv` or
-  `<m>.weight_scale`; the layout is in `results.fp8.scale_layout`). The format (E4M3 / E5M2) is taken from the dtype or from
-  config.json (when both state one, they must agree); when neither states it or they disagree, both are tried and the
-  one with the smaller error is taken and marked as estimated (`format_estimated`). A weight with no scale tensor gets a scale estimated from the full-precision side
-  (`scale_estimated`).
-- **Re-quantization rules.** The scale rules `amax_div_fmax` (scale = float32(amax) / float32(format max)) and
-  `amax_mul_inv_fmax` (scale = float32(amax) · float32(1 / format max)) and the code rules `div`
-  (codes = round(float32(x / scale))) and `mul_recip` (codes = round(float32(x · float32(1 / scale)))) are tried in
-  the four combinations, with round-to-nearest-even and saturation. After them, one rule computed in BF16 is tried:
-  `amax_div_fmax_bf16:div_bf16` (scale = BF16(float32(amax) / format max); codes = BF16(float32(x / scale)) rounded
-  to the format). **It is tried only when the full-precision tensor is BF16, the stored scale is BF16 or F32, and none
-  of the float32 combinations reproduced.** Last, a scale rule with power-of-two scales is tried, on any tensor that
-  none of the rules above reproduced: `amax_div_fmax_pow2ceil` (scale = the smallest power of two that is at least
-  float32(amax) / float32(format max), the quotient itself when it is a power of two), as
-  `amax_div_fmax_pow2ceil:div` and then `amax_div_fmax_pow2ceil:mul_recip`. This rule is a candidate chosen because
-  it reproduced the bytes of a published FP8 file; it is not taken from a quantizer's source, and the case amax = 0
-  (scale 0, codes 0) is this tool's choice, with no evidence. With a power-of-two scale, x / scale and
-  x · (1 / scale) are the same float32 value whenever 1 / scale is finite, so a tensor reproduced by this rule
-  normally fits both code rules; it is recorded under `:div` and counted as `either` in
-  `results.fp8.requant.reproduced_by_code_op`, which does not count toward `code_op_mixed`. The width below is not
-  changed for it. One rule must reproduce all bytes of the tensor (scales and codes). The
-  rule that reproduced is recorded as `requant.reproduced_by`, and the counts per rule in `results.fp8.requant`
-  (`code_op_mixed` says whether `div` and `mul_recip` were mixed within the input). Re-quantization is not tried with
-  `--no-requant`, without a stored scale, for tensors that are not 2-D, or with an F64 scale (scales stored as F32,
-  BF16 or F16 are re-quantized; an F64 scale is read and measured, the row records why re-quantization was not tried,
-  and its type is covered only as a type without a re-quantization guarantee).
-- **Width.** With an F32 scale, u = 2^-22 in the scale-rounding width; with other scale dtypes, the unit roundoff of
-  that dtype (2^-8 for BF16, 2^-11 for F16, 2^-53 for F64). Only for rows with an F32 scale whose bytes the BF16 rule fully reproduced, u = 2^-8 (the bound on the
-  relative rounding error to BF16). The counts under the F32 width are kept in `stats.bf16_rule_width`, and the screen shows a line
-  when such rows exist. The width is changed only after re-quantization has reproduced every byte; it is not used to
-  decide reproduction. With `--no-requant` the width stays 2^-22, so the counts, and with them the verdict, can differ
-  for the same input and declaration.
-- **Expert bundles (rule `expert_bundle`).** Per-expert linear layers `<p>.experts.<e>.gate_proj.weight` /
-  `up_proj.weight` / `down_proj.weight` with no full-precision tensor of the same name are compared with expert e of the
-  stacked full-precision tensors `<p>.experts.gate_up_proj` [experts, 2·I, hidden] (gate = the first half of the rows)
-  and `<p>.experts.down_proj`, only when every expert from 0 to n − 1 is present and the shapes allow exactly one
-  reading. That gate comes first and the halves are not interleaved is an assumption that the files do not record; it
-  is written in `params.fp8.expert_bundle.assumption`. When the evidence is missing, the module is not matched and the
-  reason is in `mapping.fp8.derived.not_derived`. **Rows matched by this rule have the declared rules applied (and
-  fail when they fail), but are not counted as covered, so an input with such rows is never `pass`.**
-
-### NVFP4
-
-- E2M1 codes (two per byte) × an E4M3 scale per block of 16 elements × one F32 global scale per tensor, in two storage
-  styles told apart by name: modelopt (`<m>.weight`, `<m>.weight_scale`, `<m>.weight_scale_2`; dequantization
-  multiplies by the global scale) and compressed-tensors (`<m>.weight_packed`, `<m>.weight_scale`,
-  `<m>.weight_global_scale`; divides). The type name for declarations is `NVFP4`.
-- Measured as above on the E2M1 grid (u = 2^-22), with the step ratio, clipping and relative error per block of 16,
-  re-quantization of the global scale, block scales and codes by the rules in `params.nvfp4` (the global scale from the
-  tensor's maximum, from the maximum over the group of tensors sharing one global scale, or as stored), and the
-  spectral ratio.
-- **Not judged by the data.** A release made by quantization-aware training, error-compensating rounding or folded
-  transforms is in the same format but is not a nearest rounding of the weights before quantization. A tensor for
-  which all of the following hold is marked `method_assessment.judged = false`: re-quantization does not reproduce, the
-  scales do not follow from x (the global scale matches no rule, or more than 10% of the block scales differ under the
-  best rule), and more than 1% of the codes differ both from the best rule and from the nearest codes under the stored
-  scales. Such tensors are left out of the rules and of the summary (counted in `summary.not_judged`), and their type
-  is not covered, so the verdict is not `pass` (finding `quant_not_rounding_of_full`). `rounding_of_full_weights`
-  (true / false, or per type) replaces this judgement by a statement of the declaration. `false` takes every tensor of
-  that type out of all rules: nothing is checked on them, the type stays uncovered and the verdict is at most
-  `not_judged`. `true` turns the judgement by the data off: the tensors are checked by the rules like any other, and
-  whether the verdict is `pass` depends only on the declared rules and the defaults. With `--no-requant` this judgement
-  is not made (the tensors are checked by the rules).
-- Not read (kept as `unsupported` with a reason): compressed or tile-reordered block scales, and global scales with
-  more than one element. A full-precision side stored as F8_E4M3 with an F32 `<m>.weight_scale_inv` holding 2-D block
-  scales (block sides powers of two, at least 2) is dequantized to BF16 before comparing; one whose grid is too coarse
-  to stand for the full-precision weights is not compared. Any other quantized full-precision side is kept as
-  `unsupported`.
-
-### Several full-precision sources (`--full-alt PATH`)
-
-When the quantized version may have been made from one of several full-precision versions, give the others with
-`--full-alt` (repeatable). Each tensor is measured against one source only, never mixed: the sources are tried in the
-order given and the first on which the tensor reproduces is taken (`results.full_sources`). Because a reproduction on
-any source is accepted, the rule `allow_inconsistent_sources` (fail-side default false) requires every pair of sources
-to agree within the rounding of the two (the rules are in `params.full_sources`).
-
-### Memory, the memory guard and skipping large tensors (`--max-tensor-elements N`)
-
-`assay quant static` reads one tensor at a time (one per worker of `--workers`), so its memory is set by the largest
-tensors, usually the embedding and the output layer. For EXL3 tensors use the figures in "Time and memory" of the
-EXL3 section below, and for the GGUF IQ types those of "GGUF IQ types" above. For the other formats we measured one GGUF Q8_0 tensor on each path: a 2-D tensor of 16.8 million
-elements, whose spectral ratio is computed on the whole matrix (2-D tensors up to 400 million elements), took about
-110 bytes per element, and a 3-D tensor of 268 million elements, computed piece by piece (3 or more dimensions, or a
-2-D tensor with more elements than that), took about 22 bytes per element, on top of what reading the input takes.
-These are rough guides measured on those two tensors, not constants: part of the working memory does not grow with the
-tensor, so a smaller tensor takes more bytes per element and a larger one fewer.
-
-**Memory guard (default).** Without `--max-tensor-elements`, before reading each tensor Assay estimates the memory it
-needs from its number of elements (about 110 bytes per element on the whole-matrix path, 22 on the piece-by-piece path
-and without the spectral ratio, 16 for EXL3; with `--full-alt`, at least 16 bytes per element per full-precision
-source), and compares it with 80% of the memory available (`MemAvailable` of the system, and what is left under the
-memory limit of the process's cgroup when there is one). A tensor that does not fit is skipped without reading it,
-instead of the whole process being killed by the operating system when memory runs out (in which case nothing is
-left). With `--workers` above 1 the budget is not divided among the workers: they share the one budget. Each tensor
-in progress reserves it
+  the report (`params.over_half_rule`, `params.beyond_scale_rounding`, `params.unexplained`)

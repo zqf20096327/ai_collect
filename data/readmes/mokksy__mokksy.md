@@ -141,6 +141,82 @@ Any other HTTP API works too: [plain stubs](https://mokksy.dev/docs/mokksy/stubb
 [request verification](https://mokksy.dev/docs/mokksy/verification/) and
 [YAML stub files](https://mokksy.dev/docs/mokksy/file-config/).
 
+## Webhooks
+
+A stub can call your application back after it matches, as a payment provider would:
+
+```json
+{"path": "/payments", "respond": {"kind": "raw", "status": 202},
+ "then": [{"action": "webhook", "url": "http://127.0.0.1:9000/hook", "headers": {"x-sig": "abc"},
+           "data": {"status": "paid"}, "delayMs": 200}]}
+```
+
+The webhook is sent `respond.delayMs` plus `delayMs` after the request, even if the client has gone. `method`
+defaults to `POST`; the body is `data` or `dataBase64`, as in a stream step. Each delivery records a `webhook` and a
+`webhookReply` event (with `status` or `error`), which `EventQuery.any()` includes. Removing the stub or resetting
+its scope cancels what is still pending; a webhook that was already being sent gets a reply event with the error
+`cancelled`. A consumed `once` stub is already gone: removing it returns `404` and cancels nothing, but
+`DELETE /__mokksy/stubs` or a reset does cancel its webhooks.
+
+Only `http` URLs on loopback hosts are accepted. List other host names, without ports and comma-separated, in
+`MOKKSY_WEBHOOK_HOSTS` (`*` allows all). Redirects and proxies are not used, and a delivery is given up after 10
+seconds. The `content-length` and `transfer-encoding` headers are refused. A webhook aimed at its own stub loops
+forever.
+
+## WebSockets
+
+A `websocket` stub accepts the upgrade and plays its `open` steps. A plain request gets `426`, but still counts as a
+match, so it uses up a `once` stub:
+
+```json
+{"path": "/realtime", "respond": {"kind": "websocket", "open": [
+  {"action": "chunk", "data": {"type": "session.created"}},
+  {"action": "chunk", "dataBase64": "AAEC", "delayMs": 50},
+  {"action": "close", "code": 1000, "reason": "done"}]}}
+```
+
+`data` is sent as a text frame and `dataBase64` as a binary one. `close` (`code` and `reason` optional) and `abort`
+end the connection; without them it stays open for `chunk`, `close` and `abort` commands on
+`POST /__mokksy/streams/{id}/commands` (or a WebSocket on `/__mokksy/streams/{id}/ws`), with the id from
+`x-mokksy-stream-id`; each takes effect after the script that is playing. At most
+10000 commands, with payloads of 16 times `MOKKSY_MAX_BODY_BYTES`, wait for one connection (live HTTP streams too); more get
+`429`, or an `error` message on the WebSocket. `respond.headers` go on the `101`, for
+example `sec-websocket-protocol`. The `open`, `sent` and `close` events of a connection are queried with
+`{"stream": "<id>"}`. `sent` is recorded once the write succeeds (handed to the socket, not
+necessarily read), so your client may get a message just before the event is visible, and the `received` event of its
+answer may come first: await `sent` instead of querying once. A message over `MOKKSY_MAX_BODY_BYTES` closes the socket with `1009`; a reset or stub removal
+with `1001`.
+
+A `websocketMessage` stub answers messages. Each message is matched like a request: the handshake's method, path,
+headers, query and scope, with the message as body, so matchers, `priority` and `once` work as usual. The winner's
+`steps` are played on that socket, one reply after another:
+
+```json
+{"path": "/realtime", "match": [{"path": "/type", "equals": "response.create"}],
+ "respond": {"kind": "websocketMessage", "steps": [{"action": "chunk", "data": {"type": "response.done"}}]}}
+```
+
+HTTP requests never match these stubs. A matched message counts in the stub's `matchCount`; every message is a
+`received` event, and one that no stub matches gets no reply; `verifyNoUnexpectedMessages()` fails on those
+(`GET /__mokksy/unmatched/messages`). More than 32 replies waiting, ones without steps included, closes the
+socket with `1008`.
+
+The Java, Kotlin, TypeScript and Python clients register these stubs and drive an open socket (Java shown):
+
+```java
+mokksy.webSocket("/realtime")
+    .onOpen(new StreamScript().chunk("{\"type\":\"session.created\"}"))
+    .replyWebSocket();
+var reply = mokksy.webSocketMessage("/realtime")
+    .matchEquals("/type", "\"response.create\"")
+    .replyMessages(new StreamScript().chunk("{\"type\":\"response.done\"}"));
+// ...the code under test connects and sends a message...
+var connection = mokksy.awaitWebSocket("/realtime", Duration.ofSeconds(5));
+connection.awaitMessage().body("/type"); // "response.create"; binary() is false for a text frame
+reply.verify(1);
+connection.close(1000, "done");
+```
+
 ## How it works
 
 The mock engine is one standalone Rust binary, `mokksy`. Your SDK sends requests to its mock endpoints. Your test
@@ -149,7 +225,8 @@ one of the clients. Matching, streaming, delays and the journal all live in the 
 the same.
 
 The admin API is described by an OpenAPI 3 document:
-[`openapi.yaml`](rust/crates/mokksy-client/openapi.yaml), also published at
+[`openapi.yaml`](rust/crates/mokksy-client/openapi.yaml), served by the running server at
+`GET /__mokksy/openapi.yaml` and published at
 <https://mokksy.github.io/mokksy/api/mokksy.oas3.yaml>. The admin API has **no authentication**, so keep a shared
 server on a trusted network. Anyone with admin access can read complete request bodies, including binary uploads.
 

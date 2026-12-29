@@ -27,20 +27,20 @@ These tools let you speak and have text appear wherever you're typing. Some run 
 
 <!-- trending:start -->
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
 | Tool | Stars gained (30 days) | Total stars | Growth |
 | --- | ---: | ---: | ---: |
-| [Handy](https://github.com/cjpais/Handy) | 3,711 | 43,982 | 9.2% |
-| [OpenWhispr](https://github.com/OpenWhispr/openwhispr) | 1,963 | 14,214 | 16.0% |
-| [FluidVoice](https://github.com/altic-dev/FluidVoice) | 554 | 13,826 | 4.2% |
-| [VoiceInk](https://github.com/Beingpax/VoiceInk) | 255 | 7,461 | 3.5% |
-| [OpenLess](https://github.com/Open-Less/openless) | 203 | 4,363 | 4.9% |
-| [CapsWriter-Offline](https://github.com/HaujetZhao/CapsWriter-Offline) | 170 | 7,304 | 2.4% |
-| [Muesli](https://github.com/Muesli-HQ/muesli) | 132 | 1,795 | 7.9% |
-| [VoxType](https://github.com/peteonrails/voxtype) | 119 | 1,936 | 6.5% |
-| [Amical](https://github.com/amicalhq/amical) | 104 | 1,758 | 6.3% |
-| [BiBi Keyboard](https://github.com/BryceWG/BiBi-Keyboard) | 79 | 985 | 8.7% |
+| [Handy](https://github.com/cjpais/Handy) | 3,644 | 44,191 | 9.0% |
+| [OpenWhispr](https://github.com/OpenWhispr/openwhispr) | 1,996 | 14,336 | 16.2% |
+| [FluidVoice](https://github.com/altic-dev/FluidVoice) | 566 | 13,873 | 4.3% |
+| [VoiceInk](https://github.com/Beingpax/VoiceInk) | 246 | 7,468 | 3.4% |
+| [OpenLess](https://github.com/Open-Less/openless) | 193 | 4,369 | 4.6% |
+| [CapsWriter-Offline](https://github.com/HaujetZhao/CapsWriter-Offline) | 167 | 7,312 | 2.3% |
+| [Muesli](https://github.com/Muesli-HQ/muesli) | 128 | 1,799 | 7.7% |
+| [VoxType](https://github.com/peteonrails/voxtype) | 116 | 1,941 | 6.4% |
+| [Amical](https://github.com/amicalhq/amical) | 105 | 1,759 | 6.3% |
+| [BiBi Keyboard](https://github.com/BryceWG/BiBi-Keyboard) | 84 | 989 | 9.3% |
 
 <!-- trending:end -->
 

@@ -115,7 +115,7 @@ Edit `toryo.config.json`:
 
 ### 3. Write Task Specs
 
-Create markdown files in `specs/`:
+Create regular markdown files in `specs/` (non-regular entries such as directories and symbolic links are ignored):
 
 ```markdown
 ---
@@ -150,6 +150,10 @@ toryo dashboard            # open web dashboard
 
 When supplied, `--cycles` must be a positive integer; omit it for unlimited cycles.
 Invalid or unknown `run` options stop execution before any adapter is contacted.
+The core API likewise rejects empty task lists, invalid cycle numbers, and
+invalid `maxCycles` values before starting work. Both cycle numbers and limits
+must be positive safe integers, and a bounded run must fit in that range.
+Omit `maxCycles` for an unlimited run; zero is not an unlimited-run sentinel.
 
 ## Adapters
 
@@ -323,6 +327,13 @@ See [examples/toryo.config.json](examples/toryo.config.json) for a complete exam
 | `delegation.scoreWindow` | number | 50 | Rolling window for score averaging |
 | `outputDir` | string | ".toryo" | Where to store results, metrics, artifacts |
 | `notifications.provider` | string | "none" | "ntfy", "slack", "discord", "webhook", "none" |
+
+Inline tasks may omit `phases` (automatic assignment for the built-in phases) and
+`acceptanceCriteria` (empty by default). Include `id`, `name`, and `description`.
+When supplying phase assignments explicitly, use `{ "phase": "execute", "agent": "coder" }`
+and optionally a `parallel` object with `agents` and `merge`. The top-level
+`phases` array controls execution order, including custom names; the final phase
+is the quality gate. `toryo run --dry-run` previews that order and assignment.
 
 ## License
 

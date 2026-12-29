@@ -27,10 +27,10 @@ a paired phone and web interface while the host is online. Powered by Praxis.
 
 ## Reading the source
 
-This branch combines Hélène 3.7.2 with the Praxis cloud snapshot from
-26 December 2026 UTC. For the exact sources of the published packages, use
-[the v3.7.2 tag](https://github.com/josephsteuerjr/praxis/tree/v3.7.2) or
-[the release source ZIP](https://github.com/josephsteuerjr/praxis/releases/download/v3.7.2/Helene-3.7.2-source.zip).
+This branch combines Hélène 3.8.1 with the Praxis cloud snapshot from
+28 December 2026 UTC. For the exact sources of the published packages, use
+[the v3.8.1 tag](https://github.com/josephsteuerjr/praxis/tree/v3.8.1) or
+[the release source ZIP](https://github.com/josephsteuerjr/praxis/releases/download/v3.8.1/Helene-3.8.1-source.zip).
 
 | Path | Source |
 | --- | --- |
@@ -45,6 +45,22 @@ This branch combines Hélène 3.7.2 with the Praxis cloud snapshot from
 The desktop build starts with `praxis/` and applies `helene/core/` on top.
 The shared files in `main` include later cloud changes. See the
 [source bindings](SOURCE-SNAPSHOTS.md) for the exact versions.
+
+## Included in 3.8.1
+
+Forge now recognizes an unchanged model after a restart. The bundled host
+can time out a slow fallback search. When rebuilding chat history, Hélène
+keeps conflicting authorship records without replaying the message.
+The Linux checks for self-modification now test the desktop core separately
+from server-only features.
+[Release notes, update cautions and downloads](https://github.com/josephsteuerjr/praxis/releases/tag/v3.8.1).
+
+## Included in 3.8.0
+
+The agent can resume interrupted work from a saved result. Pausing a task
+keeps any promised report on the agenda. When editing its own code, the agent
+can test the proposed merge once and reuse that result for the same tree.
+[Release notes, update cautions and downloads](https://github.com/josephsteuerjr/praxis/releases/tag/v3.8.0).
 
 ## Included in 3.7.2
 
@@ -81,6 +97,14 @@ delivery of long replies. The desktop keeps the message box visible in
 narrow windows. The bundled Relay supports video reading, including optional
 follow-up requests for details within a clip.
 [Release notes and downloads](https://github.com/josephsteuerjr/praxis/releases/tag/v3.6.0).
+
+## Cloud snapshot, 28 December 2026
+
+Praxis now indexes conversation history in SQLite and keeps archived messages
+separate from the current exchange. Reviewers can inspect dependencies of a
+change, and the agent can reuse a test run for the same source tree. With
+`PRAXIS_WORK_EXIT=decision-v1`, a turn that requires a decision on a work item
+cannot end with a note alone. See [source bindings](SOURCE-SNAPSHOTS.md).
 
 ## Cloud snapshot, 26 December 2026
 

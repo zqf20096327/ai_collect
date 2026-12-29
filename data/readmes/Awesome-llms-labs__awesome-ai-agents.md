@@ -108,6 +108,7 @@ Agents that write, edit, test, and ship code — terminal CLIs, IDE extensions, 
 - [Crush](https://github.com/charmbracelet/crush) - `OSS` Charmbracelet's TUI coding agent (Go) with multi-model configs.
 - [Amp](https://ampcode.com) - Subagent-based coding agent with issue integration; spun off from Sourcegraph as independent Amp Inc. (Dec 2025).
 - [OpenClaw](https://github.com/openclaw/openclaw) - `OSS` Self-hosted, always-on assistant harness; chat-reachable and proactive, orchestrates CLI agents.
+- [Orbi](https://orbi.build) - `OSS` Self-hostable GitHub-issue coding agent with isolated worktrees, independent acceptance review and gated PR merges.
 - [MulmoTerminal](https://github.com/receptron/mulmoterminal) - `OSS` Browser grid of live Claude Code / Codex sessions; one real PTY and Git worktree per cell, tmux-backed so a disconnect does not kill the run.
 
 ## Computer-Use / GUI Agents
@@ -175,6 +176,7 @@ How agents remember — short-term context, long-term knowledge, and self-editin
 - [Graphiti](https://github.com/getzep/graphiti) - `OSS` Real-time bi-temporal knowledge-graph engine (powers Zep); hybrid semantic + keyword + graph retrieval.
 - [Letta](https://github.com/letta-ai/letta) - `OSS` Stateful agent platform (ex-MemGPT): self-editing memory blocks; Git-backed context.
 - [Cognee](https://www.cognee.ai/) - `OSS` Open-source memory engine; self-hosted knowledge graph via an ECL pipeline.
+- [ClickHouse Loom](https://github.com/ClickHouse/loom) - `OSS` Self-hosted memory server that a team's coding agents share over MCP: memory linked to code, a code index and document search; a lesson is flagged when the code it names changes.
 
 ## Agent Observability
 
@@ -185,6 +187,7 @@ Tracing, debugging, and evaluating agents in development and production.
 - [Arize Phoenix](https://docs.arize.com/phoenix) - `OSS` OTel-native tracing with RAG/agent evaluation; commercial Arize AX on top.
 - [Helicone](https://www.helicone.ai/) - `(maintenance)` Proxy-based LLM observability; in maintenance mode since March 2026 — avoid for greenfield.
 - [Agnost AI](https://agnost.ai/) - Hosted evals for production agents: judges conversations and OpenTelemetry traces against plain-English checks, turns failures into eval datasets, and runs evals as a CI check.
+- [traceroot](https://traceroot.ai/) - `OSS` Agent tracing with LLM-judge detectors on production traces and offline evals; Apache-2.0 core, ee/ directories under a separate license.
 
 ## Agent Marketplaces
 

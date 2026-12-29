@@ -32,6 +32,7 @@ Most coding agents wrap a Node.js or Python loop around shell calls and keep sep
 - **OS-native shell sandboxes:** Allowlisted shell commands run through Landlock on Linux, Seatbelt on macOS, and AppContainer on Windows with real escape tests in CI; missing sandbox helpers fail closed.
 - **Zero-config launch, 330 providers:** Pick up existing env keys or local servers automatically (`Ollama`, `LM Studio`, `llama.cpp`, `vLLM`), or connect via the two-step searchable `/connect` catalog across OpenAI, Anthropic, Google Gemini, Google Vertex AI (ADC, no API key), OpenRouter, and custom gateways. Unsupported wire dialects are visibly marked unavailable instead of failing silently.
 - **Built-in `/swarm` coordination:** An orchestrator, planner, cross-family critic, and git worktree workers run as real engine sessions with logical file locks and critic veto.
+- **Isolated session worktrees:** `fcode --worktree [name]` / `fcode run --worktree [name]` and `fcode worktree create|list|inspect|diff|patch|apply|remove` keep session changes on `fcode/<name>` for digest-bound human review without auto-merging.
 - **v1.0.6 vertical substrate and resilience:** declarative v2 plugin vertical packs (`[vertical]`, `[[modes]]`, `[[ui_panels]]`) rendered safely in Desktop/TUI, MCP bridge session `cwd` inheritance, native per-session notes (`fcode notes`, `/note`, Desktop Notes inspector), detached daemon turns surviving client disconnects, workspace-wide canonical repo mutation locks, and Windows Job Object child-tree teardown.
 - **Profiles, updater, multi-window, and contextual reports:** `FCODE_PROFILE=dev|rc|stable` and `--profile` isolate config, data, IPC sockets, and loopback ports (`fcode-dev` on `8900`, `fcode-rc` on `8898`, stable on `8899`). The Desktop updater offers a stable default and opt-in RC channel, background SHA-256 verified downloads with progress, restart-to-update with window/session restore, localized post-update What's New, multi-window sessions (`Ctrl+Shift+N`), and a contextual Report on GitHub button only for reportable core errors.
 - **Desktop and TUI parity:** 6 zero-credential internal MCP presets (`fcode-filesystem`, `fcode-git`, `fcode-memory`, `fcode-web`, `fcode-diagnostics`, `fcode-docs`), plus a per-session external MCP client over stdio, Streamable HTTP, and SSE with ephemeral `mcp_servers`, static `mcp.json`, namespaced tools, timeouts, and teardown. Headless ACP/daemon hooks add runtime modes, per-session system prompt append, `max_steps`, model `#variant` selection, and structured tool/usage events. Shell commands route over real WSL and SSH sessions; clipboard images paste straight into multimodal models; providers can be imported or deleted through shared daemon APIs; EN/TR UI locales and 9 themes ship throughout.
@@ -54,13 +55,13 @@ curl -fsSL https://raw.githubusercontent.com/ftooling/fcode/main/scripts/install
 irm https://raw.githubusercontent.com/ftooling/fcode/main/scripts/install.ps1 | iex
 ```
 
-**Package managers, Desktop installer & source**
+**Desktop installer & source**
 
 ```bash
-brew install ftooling/tap/fcode
-scoop bucket add fcode https://github.com/ftooling/scoop-bucket.git && scoop install fcode
 cargo install --git https://github.com/ftooling/fcode.git fcode-cli
 ```
+
+Package-manager packaging is listed in the [Roadmap](docs/ROADMAP.md).
 
 Windows Desktop installer (`fcode_1.0.7_x64-setup.exe`, bundling Desktop + `fcode` / `fcode-daemon` / `fcode-tui` / `fcode-mcp` with `SHA256SUMS.txt`) is published under [Releases](https://github.com/ftooling/fcode/releases/tag/v1.0.7).
 
@@ -126,7 +127,7 @@ Comparison notes checked against upstream docs on 2026-12-23; measured CLI versi
 
 ## Documentation & security
 
-- Site & Guides: [English](https://ftooling.dev/fcode/) · [Türkçe](https://ftooling.dev/fcode/tr/) · [Architecture](docs/ARCHITECTURE.md) · [Standards](docs/STANDARDS.md) · [Providers](docs/PROVIDERS.md) · [Swarm](docs/SWARM.md) · [MCP & ACP](docs/MCP_AND_ACP.md)
+- Site & Guides: [English](https://ftooling.dev/fcode/) · [Türkçe](https://ftooling.dev/fcode/tr/) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Standards](docs/STANDARDS.md) · [Providers](docs/PROVIDERS.md) · [Swarm](docs/SWARM.md) · [MCP & ACP](docs/MCP_AND_ACP.md)
 - Contributing & ADR policy: [CONTRIBUTING.md](CONTRIBUTING.md) · [Licensing](LICENSING.md)
 - Security disclosures: read [SECURITY.md](SECURITY.md) and report privately via GitHub Private Vulnerability Reporting or `security@ftooling.dev`.
 

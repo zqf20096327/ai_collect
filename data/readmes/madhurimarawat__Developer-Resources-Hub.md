@@ -581,6 +581,7 @@ Discover useful developer utilities, productivity tools, starter kits, learning 
 
 Looking for APIs and useful resources for your next project? Explore curated directories of free and public APIs, developer tools, learning materials, and mock API services. These collections can help you discover resources, experiment with integrations, and accelerate development.
 
+- **🔎 [Agent Parts](https://agentparts.dev/data/)**: Search AI developer tools through a free JSON API. Find MCP servers that support both OAuth and a read-only mode on the same connection, then check the linked setup guides.
 - **🌐 [AI i18n - GitHub](https://github.com/xnx3/translate)**: An AI-powered internationalization (i18n) solution that enables automatic HTML translation with just two lines of JavaScript. No page modifications, language configuration files, or API keys required. SEO-friendly and easy to integrate.
 - **🌊 [AquaScript](https://aquascript.xyz/)**: Create mock JSON APIs for development and testing. Useful when you need sample data or API responses without setting up a backend.
 - **🔗 [Free APIs - GitHub](https://free-apis.github.io/#/)**: A collection of free APIs that developers can explore and use while learning, building projects, or testing integrations.
@@ -643,6 +644,7 @@ Explore structured learning paths, interactive roadmaps, and curated guides to h
 - **🎬 [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs)**: Fetch YouTube video transcripts as JSON or text with timestamps, and search videos and channels through REST or a hosted MCP server. Includes 100 free credits on sign-up.
 - **🩺 [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)**: Free, zero-auth OpenAPI 3.1 medical reference API and Streamable HTTP Remote MCP server (`https://healthvietnam.com/mcp`), paired with 5 installable `SKILL.md` skills, 16 browser-private clinical calculators, and a 15-language health directory (CC BY 4.0, informational/non-diagnostic).
 - **🌐 [IsDownNow](https://isdownnow.com/)**: Check website and online service availability in real time. Provides instant outage checks, HTTP status codes, and global downtime reports. Free to use without requiring an account.
+- **🎬 [MartLLM](https://martllm.com/?ref=agent:developer-resources-hub)**: One API key for AI video, picture, music, speech and text models, through an OpenAI-compatible API and a hosted MCP server (`https://api.martllm.com/mcp`), with a keyless MCP server (`https://api.martllm.com/mcp/public`) that lists models and prices one request before it is sent. Prepaid credit, no free tier. [Docs](https://martllm.com/docs/mcp).
 - **🔒 [NoCert](https://nocert.io/)**: Find TLS certificates on public services and internal networks, and get alerts before they expire.
 - **🔎 [Qilivo JSON Schema Validator](https://qilivo.com/en/structured-data/schema/)**: Validate JSON responses against JSON Schema (Draft-07) directly in your browser. Identifies validation errors with precise JSON paths, such as quoted quantities where numbers are expected. Supports local references, with validation performed entirely client-side.
 
@@ -1390,6 +1392,7 @@ Convert, scan, edit, organize, and manage PDFs with these handy tools:
 
 - **📑 [Adobe Acrobat Online](https://www.adobe.com/acrobat/online.html)**: Convert PDFs to and from other formats, compress files, organize pages, and fill or sign documents.
 - **📷 [Adobe Scan Play Store App](https://adobescan.app.link/LYfBUdFMlY)**: Scan documents and convert them into clean, shareable PDFs easily.
+- **✍️ [Bunny Sign PDF](https://sign.bunnypdf.com/sign-pdf/)**: Add a handwritten signature or text to a selected PDF page locally and download the annotated copy.
 - **🔗 [iLovePDF](https://www.ilovepdf.com/)**: Merge, split, compress, convert, rotate, and protect PDF files with a broad collection of online tools.
 - **🏰 [PDF Bastion](https://pdfbastion.com/)**: Merge, split, compress, sign, redact, and compare PDFs in the browser without uploading them. No account is needed, and the open-source TypeScript library behind it is available on npm.
 - **📄 [PDF Fan](https://pdf.fan/)**: Merge and split PDFs, insert or reorder pages, compress files, and convert documents. The page organizer runs in the browser.
@@ -1452,6 +1455,7 @@ Make your text stand out with stylish fonts, Unicode designs, bold formatting, a
 
 #### 🎨 Image Tools
 
+- **🖼️ [Bunny Cleaner HEIC to JPG](https://bunnycleaner.com/heic-to-jpg/)**: Convert iPhone photos to JPEG in the browser and download a batch as a ZIP file.
 - **🧼 [Remove.bg - Background Remover](https://www.remove.bg/upload)**: Remove image backgrounds instantly using AI.
 - **🖼️ [ThumbGlance - Pixelate an Image](https://thumbglance.com/pixelate-image)**: Convert JPG and PNG images into pixelated artwork by choosing the number of columns. Includes a numbered color grid for manually recreating sprites and supports full-size PNG export. Works entirely in the browser without requiring an account.
 

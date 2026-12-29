@@ -1,17 +1,11 @@
-[![Pirate Context Protocol — As long as the internet works, PCP works. (Somehow.)](assets/PCP-README-Banner.png)](https://pcp.cx/)
-
-<h1 align="center">All you need is a link to connect any internet-enabled LLM to anything you control.</h1>
-
 <p align="center">
-  <a href="https://pcp.cx/"><img src="assets/website.svg" alt="Visit pcp.cx"></a>
-  <a href="https://pcp.cx/try"><img src="assets/quickstart.svg" alt="Run a PCP server"></a>
-  <a href="https://pcp.cx/try/spec.html"><img src="assets/specification.svg" alt="Read the specification"></a>
-  <a href="#contributing"><img src="assets/contribute.svg" alt="Contribute"></a>
+  <a href="https://freebotter.com/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/Freebotter-GitHub-Evergreen.png">
+      <img src="assets/Freebotter-README.jpg" width="100%" alt="Freebotter for Mac, Windows and Linux. Give your free chatbot features others pay for. Requires link access. Features vary by chat and plan.">
+    </picture>
+  </a>
 </p>
-
-**Pirate Context Protocol (PCP)** is an open protocol that lets AI agents use applications through ordinary HTTPS links. You decide what each link lets an agent read or change. The first page shows the available data and actions.
-
-The agent needs a browser or web tool that can open the link. Its permissions determine which follow-up requests it can make.
 
 <p align="center">
   <a href="https://news.ycombinator.com/item?id=51012583"><picture>
@@ -24,7 +18,7 @@ The agent needs a browser or web tool that can open the link. Its permissions de
   </picture></a>
   <a href="https://trendoday.com/hacker-news/show/weekly/2026/12/24?entry=51012583#entry-51012583"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24&amp;theme=dark" />
-    <img src="https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24" width="205" alt="Trendoday · #8 Show HN Weekly on Dec 24, 2026">
+    <img src="https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24" width="205" alt="Trendoday · #7 Show HN Weekly on Dec 24, 2026">
   </picture></a>
   <br>
   <a href="https://trendar.org/repo/thom-heinrich/piratecontextprotocol"><img src="assets/PCP-Trendar.png" width="222" alt="Trendar · #1 for new AI Agents repositories on Dec 24, 2026"></a>
@@ -32,12 +26,72 @@ The agent needs a browser or web tool that can open the link. Its permissions de
   <a href="https://gitnova.dev/en/c/ai_agents"><img src="assets/PCP-GitNova.png" width="136" alt="GitNova · #3 in AI Agents by magnitude on Dec 24, 2026"></a>
   <a href="https://upstar.dev/t/python?p=day"><img src="assets/PCP-Upstar.png" width="148" alt="Upstar · #5 in Python over 24 hours on Dec 24, 2026"></a>
   <br>
-  <sub>Rankings captured Dec 24, 2026 · <a href="https://hackergit.org/r/thom-heinrich/piratecontextprotocol">HackerGit</a> ranks GitHub projects. <a href="https://trendoday.com/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff?source=hn-show-week&amp;date=2026-12-24">Trendoday</a> tracks the Show HN list.</sub>
+  <sub>PCP rankings captured Dec 24, 2026 · <a href="https://hackergit.org/r/thom-heinrich/piratecontextprotocol">HackerGit</a> ranks GitHub projects. <a href="https://trendoday.com/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff?source=hn-show-week&amp;date=2026-12-24">Trendoday</a> tracks the Show HN list.</sub>
+</p>
+
+<p align="center">
+  <strong>No paid AI subscription needed.</strong><br>
+  Works with free chatbot accounts and even in guest mode, as long as your chatbot can open links.<br>
+  <a href="https://freebotter.com/#demo-screen-sharing"><strong>▶ Watch screen sharing</strong> (1:17)</a> · <a href="desktop/README.md#video-demos">All 7 demos</a>
+</p>
+
+**[Freebotter](https://freebotter.com/)** is a free desktop app for macOS, Windows and Linux. Connect your chatbot to your computer with a single [Pirate Context Protocol (PCP)](#pirate-context-protocol) link.
+
+- **Memory** — Give a trusted chat temporary read and write access to your active personal memories.
+- **Projects** — Keep notes and file copies together and choose which ones a chat can read.
+- **Computer use** — Share a window, browse accessible folders, run diagnostics or use built-in commands in one folder.
+- **FileShare** — Share files and folders once or keep local copies for future chats with Infinite Uploads.
+
+<p align="center">
+  <a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/freebotter-v0.8.4/Freebotter-0.8.4-Apple-Silicon.dmg"><img src="assets/Freebotter-Download-Mac.svg" width="252" alt="Download for Mac — Apple silicon · DMG"></a>
+  <a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/freebotter-v0.8.4/Freebotter-0.8.4-Ubuntu-24.04-amd64.deb"><img src="assets/Freebotter-Download-Linux.svg" width="252" alt="Download for Linux — Ubuntu 24.04 · amd64"></a>
+  <a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/freebotter-v0.8.4/Freebotter-0.8.4-Windows-x64-Unsigned-Test-Setup.exe"><img src="assets/Freebotter-Download-Windows.svg" width="252" alt="Download for Windows — x64 · Unsigned EXE"></a>
+</p>
+
+> **Windows** — The Freebotter installer is not yet digitally signed. Microsoft Defender SmartScreen may show a warning when you run it.
+
+<details>
+  <summary align="center">
+    <picture><img src="assets/Freebotter-Demo.jpg" width="640" alt="How does ChatGPT know my plans when I’m signed out?"></picture><br>
+    <strong>Watch me demonstrate Freebotter</strong><br>
+    <sub>4 min · YouTube link and chapters</sub>
+  </summary>
+
+  <p align="center">
+    <a href="https://youtu.be/tBV5EizDzdE"><strong>▶ Watch the full demo on YouTube ↗</strong></a><br>
+    <sub>Ctrl-click or ⌘-click a video link to keep this page open.</sub>
+  </p>
+
+  | Time | Chapter on YouTube ↗ |
+  | --- | --- |
+  | 0:14 | [Find an exhibition date in Memory](https://youtu.be/tBV5EizDzdE?t=14) |
+  | 0:50 | [Look up a workshop using one keyword](https://youtu.be/tBV5EizDzdE?t=50) |
+  | 1:16 | [Save a project update and verify the receipt](https://youtu.be/tBV5EizDzdE?t=76) |
+  | 1:38 | [Find duplicate files and total a CSV in a shared folder](https://youtu.be/tBV5EizDzdE?t=98) |
+  | 2:48 | [Compare two snapshots of a changing chart](https://youtu.be/tBV5EizDzdE?t=168) |
+
+</details>
+
+<p align="center">
+  <a href="https://freebotter.com/"><strong>Explore Freebotter →</strong></a> · <a href="desktop/README.md#releases">Downloads</a> · <a href="docs/freebotter/README.md">User guide</a> · <a href="desktop/README.md#build-from-source">Build from source</a> · <a href="#quickstart">PCP quickstart</a>
+</p>
+
+# Pirate Context Protocol
+
+PCP is the open protocol behind Freebotter. You can use it to connect an AI agent to your own app, API or server through an ordinary HTTPS link. No plugin or API key is required on the chat side.
+
+The first page shows the available data and actions. Your server checks permissions on every request.
+
+<p align="center">
+  <a href="https://pcp.cx/"><img src="assets/website.svg" alt="Visit pcp.cx"></a>
+  <a href="https://pcp.cx/try"><img src="assets/quickstart.svg" alt="Run a PCP server"></a>
+  <a href="https://pcp.cx/try/spec.html"><img src="assets/specification.svg" alt="Read the specification"></a>
+  <a href="#contributing"><img src="assets/contribute.svg" alt="Contribute"></a>
 </p>
 
 ## Quickstart
 
-[Start a free 60-minute workspace](https://pcp.cx/#demo) without registration. Start empty or choose **Try with sample data**. Pick a permission level, copy the prompt into your chat and watch for a link open or a saved reply. Use test data only. You can delete the workspace early to stop both links. [Verify that an agent's first write actually happened](experiments/temporary-workspaces/README.md#verify-an-agents-first-write).
+[Start a free 60-minute workspace](https://pcp.cx/#demo) without registration. Start empty or choose **Try with sample data**. Pick a permission level, copy the prompt into your chat and watch for a link to open or a saved reply. Use test data only. You can delete the workspace early to stop both links. [Verify that an agent's first write actually happened](experiments/temporary-workspaces/README.md#verify-an-agents-first-write).
 
 To keep workspaces on your own machine, give a coding agent with terminal access this prompt.
 
@@ -64,11 +118,25 @@ Open `http://127.0.0.1:8766/`. Create a workspace if you need one. To run the st
 
 </details>
 
+<a id="pcp-desktop"></a>
+
+### Freebotter
+
+[Freebotter](desktop/README.md) is the desktop app for PCP. Choose **Memory → Share memory** to give a trusted chat temporary read and write access to all active personal memories. For specific notes and file copies, use [Projects](docs/freebotter/README.md#work-on-a-project). **FileShare** shares files and folders. **Computer use** provides Terminal, screen sharing and live file access. Keep the app open while sharing.
+
+Use [AI collaboration](docs/freebotter/README.md#have-a-second-ai-review-the-work) to give one chat an editor link and a second chat a read-only reviewer link. The [relay](docs/applications/desktop-relay.md) sees the requested content in transit.
+
+For a separate five-minute session, choose **Computer use → Terminal** for [read-only diagnostics](docs/freebotter/README.md#diagnose-a-slow-computer) or [built-in commands in one folder](docs/freebotter/README.md#run-terminal-commands-in-one-folder). **Computer use → Access** offers [live browsing and search](docs/freebotter/README.md#let-a-chat-browse-and-search-this-computer) across the local drives you confirm. Review the scope before enabling **Allow write**.
+
 ### Your server. Your rules.
 
 Run `pcp cockpit` to manage applications, create agent links and control access from one [dashboard](docs/deployment/owner.md).
 
 [![PCP server dashboard in dark mode showing sample activity, connectivity and applications](assets/PCP-Dashboard.png)](docs/deployment/owner.md)
+
+### Work across webchats
+
+In the PCP dashboard, open **Links & Access → Free webchat** to share selected records with a temporary read link. Review the chat’s JSON reply, save a verified note and share it with a new chat. [Try the full handoff](docs/applications/webchat.md).
 
 ### Connect an MCP server
 

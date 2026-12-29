@@ -13,7 +13,7 @@
   <a href="configure.py"><img src="https://img.shields.io/badge/CUDA-sm__61%20%E2%86%92%20sm__121a%20%C2%B7%208%20GB%20VRAM-222222?style=flat-square" alt="CUDA sm_61 to sm_121a · 8 GB VRAM"></a>
 </p>
 
-**Extensa** runs **Qwen4-35B-A3B** (~36 GB of active weights) on an **8 GB laptop GPU** (200+ tok/s single-stream chat on an RTX 5060 Laptop 8 GB in the `v0.8.0` benchmarks below), straight from raw Hugging Face safetensors. One native C++20/CUDA binary with zero Python at runtime, serving both OpenAI and Anthropic APIs for your coding agents.
+**Extensa** runs **Qwen4-35B-A3B** (~36 GB of active weights) on an **8 GB laptop GPU** (200+ tok/s single-stream chat on an RTX 5060 Laptop 8 GB in the `v0.8.0` benchmarks below), straight from raw Hugging Face safetensors. One native C++20/CUDA binary with zero Python at runtime, serving OpenAI, Anthropic and Gemini APIs for your coding agents.
 
 <p align="center">
   <picture>
@@ -83,7 +83,7 @@ Or from a source build (`./build/extensa`):
   --ctx 131072 --idle-sleep 300
 ```
 
-Listens on `http://127.0.0.1:8087` (`qwen4-35b-a3b`), auto-selects `--kv-mode int4` on `<= 10 GiB` GPUs at `--ctx >= 32768` (else `int8`), and releases `100%` of VRAM after 300 s idle (host expert RAM stays cached by default for fast wake; set `EXTENSA_FAST_LOAD=0` to release host RAM too).
+Listens on `http://127.0.0.1:8087` (`qwen4-35b-a3b`), auto-selects `--kv-mode int4` on `<= 10 GiB` GPUs at `--ctx >= 32768` (else `int8`), and releases `100%` of VRAM after 300 s idle (host expert RAM stays cached by default for fast wake; set `EXTENSA_SLEEP_RETAIN_RAM=0` to release host RAM on sleep).
 
 v1.0.0 serves one inference request at a time. Concurrent requests queue until the active request finishes.
 
@@ -100,10 +100,11 @@ Extensa ships a built-in zero-dependency setup helper for **Pi**, **Oh My Pi (`o
 ./build/extensa setup <pi|omp|claude-code|codex|opencode> --ctx 131072 --apply  # apply (--check / --uninstall supported)
 ```
 
-Or connect any OpenAI (`/v1`) or Anthropic Messages client directly (these client env vars satisfy SDK key checks; pass `--api-key-file PATH` to `extensa serve` if you want server-side authentication):
+Or connect any OpenAI (`/v1`), Anthropic Messages or Gemini client directly (these client env vars satisfy SDK key checks; pass `--api-key-file PATH` to `extensa serve` if you want server-side authentication):
 
 ```bash
 export ANTHROPIC_BASE_URL="http://127.0.0.1:8087" ANTHROPIC_API_KEY="local-extensa"
+export GOOGLE_GEMINI_BASE_URL="http://127.0.0.1:8087" GEMINI_API_KEY="local-extensa"
 export OPENAI_BASE_URL="http://127.0.0.1:8087/v1"  OPENAI_API_KEY="local-extensa"
 ```
 
@@ -125,7 +126,7 @@ Determinism applies specifically to `dump-logits` all-VRAM batched prefill. Hybr
 
 - **Reproducible tools:** Run [`tools/bench_suite.py`](tools/bench_suite.py) (`--frozen-profile` for isolated runs) for end-to-end chat + 10.4K timings, [`tools/bench_ab.py`](tools/bench_ab.py) for interleaved `A/B/B/A` comparisons (supports `--dflash-a/-b` and `--extra-args-a/-b`), [`tools/eval_kld.py`](tools/eval_kld.py) (emits mean, `p95`, and `max`) against a raw BF16 dense gold reference (`EXTENSA_DENSE_BF16=1`), and [`tools/lora_eval_gate.py`](tools/lora_eval_gate.py) for LoRA release gating.
 - **Prefill checks** in `./build/extensa-test` compare batched INT8 attention against FP64 and decode outputs and check fused hyper-connection (HC) kernels on supported GPUs. The [KLD release gate](docs/STABILITY.md#numerical-fidelity-gate) covers token-by-token decode.
-- **Single-machine disclosure:** CI compiles Linux CUDA 12.8 `sm_89` and CUDA 13.1 `sm_120a` (plus the experimental Vulkan iGPU path), and runs CPU/loopback tests on Linux (including ASan/UBSan) and Windows (3 MSVC configs). There is no GPU CI runner yet — all GPU figures come from one laptop.
+- **Single-machine disclosure:** CI compiles Linux CUDA 12.8 `sm_89` and CUDA 13.1 `sm_120a` (plus the experimental Vulkan iGPU and standalone `--vulkan` targets), and runs CPU/loopback tests on Linux (including ASan/UBSan) and Windows (3 CUDA MSVC configs plus standalone `--vulkan`). There is no GPU CI runner yet — all GPU figures come from one laptop.
 
 ## How It Works
 
@@ -169,9 +170,9 @@ Determinism applies specifically to `dump-logits` all-VRAM batched prefill. Hybr
 | `--temp` / `--top-p` / `--top-k` / `--rep-penalty` / `--seed` | `0.0` (`0.7` serve) / `0.95` / `40` / `1.0` / `42` | On-GPU sampling and deterministic Philox4x32-10 RNG controls |
 | `--json-object` / `--json-schema <PATH>` | off | Compiled PDA grammar enforcement with forced-token speculation (`generate`) |
 | `--host` / `--port` / `--model-name` | `127.0.0.1` / `8087` / `qwen4-35b-a3b` | Server bind address, port, and advertised `/v1/models` ID (`serve`) |
-| `--api-key-file <PATH>` / `--cors-origin <ORIGIN>` | none / off | Constant-time Bearer / `x-api-key` auth on `/v1/*` and `/metrics`; opt-in CORS |
+| `--api-key-file <PATH>` / `--cors-origin <ORIGIN>` | none / off | Constant-time Bearer / `x-api-key` auth on `/v1/*` and `/metrics`, plus `x-goog-api-key` / `?key=` on `/v1beta/*`; opt-in CORS |
 | `--lazy-start` | off | Listen immediately and load on the first inference request |
-| `--idle-sleep <SEC>` | `0` (off) | Release `100%` of VRAM after `SEC` idle seconds (retains host expert RAM by default for fast wake; `EXTENSA_FAST_LOAD=0` frees host RAM too); auto-wake on request |
+| `--idle-sleep <SEC>` | `0` (off) | Release `100%` of VRAM after `SEC` idle seconds (retains host expert RAM by default for fast wake; `EXTENSA_SLEEP_RETAIN_RAM=0` frees host RAM on sleep); auto-wake on request |
 | `--sse-keepalive-ms <N>` | `15000` | SSE `: keepalive` comment period during cold load and streaming prefill (`0` disables, `serve`) |
 | `--prefix-cache-disk-mib <N>` / `--prefix-cache-dir <PATH>` | auto (`2048` in `serve` if `>= 16 GiB` free) | Lazy page-deduped NVMe Radix Prefix Cache (`0` to disable; `$XDG_CACHE_HOME/extensa/prefix-cache`) |
 | `--expert-store ram\|mmap` / `--expert-store-path <PATH>` | `ram` | Linux-only `mmap` fallback for 16 GB RAM hosts (`MADV_WILLNEED` prefetched) |
@@ -186,6 +187,8 @@ Qwen4 automatically uses buffered PLE reads with RAM-backed experts when the hos
 - `POST /v1/chat/completions` — OpenAI Chat Completions (SSE streaming with prefill `: keepalive` comments, `<think>` separation, `reasoning_effort`, streaming `tool_calls`, forced `tool_choice`, `response_format` JSON / JSON Schema, exact SSE `stop` sequences).
 - `POST /v1/responses` — OpenAI Responses API (used by Codex CLI).
 - `POST /v1/messages` & `POST /v1/messages/count_tokens` — Anthropic Messages API (SSE event stream with prefill `: keepalive` comments, `thinking`, `output_config.effort`, streaming `tool_use` / `tool_result`, multimodal inputs, `x-api-key` auth).
+- `POST /v1beta/models/{model}:generateContent`, `:streamGenerateContent` and `:countTokens` — Gemini content, inline images, function calls and JSON schemas. Use `?alt=sse` for SSE or omit it for a streamed JSON array. With authentication enabled, send `x-goog-api-key` or `?key=`.
+- `GET /v1beta/models` and `GET /v1beta/models/{model}` — Gemini model discovery. Client model names are aliases for the single served model. Point Gemini CLI at the server root with `GOOGLE_GEMINI_BASE_URL` and select API key authentication. Set `thinkingConfig.includeThoughts` to receive thought parts. `thinkingLevel` overrides `thinkingBudget`. A budget of `-1` keeps the server default, `0` disables thinking, `1–1024` selects low effort, `1025–4096` medium, and larger budgets high. These are effort hints without a separate token cap. Qwen4’s chat template folds medium into high.
 - `GET /v1/models` — Non-blocking model metadata plus `capabilities` (`version: 1`, `kv_vram_cap_pages`, `kv_page_tokens`; the two KV fields are `null` while asleep/unhealthy).
 - `GET /metrics` — Live JSON telemetry (VRAM slots, hit rates, speculation stats, prefix-cache dedup, `capabilities`).
 - `GET /health` · `GET /` — Non-blocking liveness and sleep-state probe.
@@ -194,6 +197,13 @@ Qwen4 automatically uses buffered PLE reads with RAM-backed experts when the hos
 
 - Runtime tuning: `EXTENSA_CPU_THREADS`, `EXTENSA_DENSE_BF16=1` (gold KLD reference), `EXTENSA_VRAM_HEADROOM_MIB`, `EXTENSA_MAX_VRAM_SLOTS`, `EXTENSA_KV_NVME_SPILL`, `EXTENSA_PREFIX_CACHE_WRITE_MODE=lazy|eager`, `EXTENSA_IOURING_WORKERS`.
 - **Experimental backends (OFF by default, opt-in at configure time, no CI hardware coverage):**
+  - **Standalone Vulkan 1.3 (`configure.py --vulkan`, or `--vulkan-test-only`):** runs `qwen4_moe` without CUDA or a Vulkan SDK (dynamic `libvulkan` / `vulkan-1.dll` loading + embedded SPIR-V) on discrete Vulkan 1.3 GPUs with 32-lane compute subgroups, FP16, INT16/64, buffer device address, and host-visible coherent VRAM — targeting AMD RDNA 2/3 and cross-vendor Vulkan 1.3 cards (8 GB+ VRAM with host-RAM expert caching, DFlash2, vision, `lm_head` LoRA, disk system-prompt cache, `generate`, `serve`, `dump-logits`, `tokenize`, and `check`). Originally contributed by [@ulrikadam](https://github.com/ulrikadam) in [Perlia](https://github.com/ulrikadam/perlia) (Apache-2.0). Linux & Windows CI compile coverage only.
+    ```bash
+    python3 configure.py --vulkan      # on Windows, add --pcre2-dir <prefix>
+    ninja                              # builds ./build/extensa and ./build/extensa-vulkan-test
+    ./build/extensa check              # verify discrete Vulkan 1.3 device suitability
+    ./build/extensa serve <model_dir> --dflash <dflash_dir>
+    ```
   - Intel NPU Vision (`configure.py --enable-npu-vision`, `EXTENSA_NPU_VISION=1`): runs Qwen4 ViT via runtime-loaded `libopenvino_c.so` with `0 MiB` VRAM.
   - Vulkan iGPU MoE (`configure.py --enable-vk-igpu`, `EXTENSA_IGPU=1`): offloads a fraction of CPU MoE misses to an integrated GPU (`subgroupSize=32`); CI compile coverage only.
 

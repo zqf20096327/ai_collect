@@ -1,6 +1,7 @@
 # LLM-Shield-Proxy
 
 [![Build Status](https://github.com/ninadphalak/LLM-Shield-Proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/ninadphalak/LLM-Shield-Proxy/actions/workflows/ci.yml)
+[![Daily run against OpenRouter](https://github.com/ninadphalak/LLM-Shield-Proxy/actions/workflows/real-services.yml/badge.svg)](https://github.com/ninadphalak/LLM-Shield-Proxy/actions/workflows/real-services.yml)
 [![PyPI: llm-shield-proxy](https://img.shields.io/pypi/v/llm-shield-proxy.svg?color=green&label=llm-shield-proxy)](https://pypi.org/project/llm-shield-proxy/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
@@ -18,6 +19,8 @@ Jane Doe is still there, because names need a name model or a name service. To s
 `pip install llm-shield-proxy` and `llm-shield-proxy demo --text "Write to Jane Doe at jane.doe@example.com"`.
 A stub provider that repeats what it receives stands in for the real one. The made-up address differs from run to run.
 
+Or try it in your browser, with nothing to install: [a simplified demo](https://llmshieldproxy.com/playground).
+
 LLM-Shield-Proxy is a self-hosted, Apache 2.0 HTTP proxy. It replaces the card numbers, emails,
 phone numbers, SSNs, API keys and other secrets it detects with stand-ins before a request leaves
 your network. It then puts the real values back into the reply, streamed or not, before your
@@ -28,23 +31,71 @@ rely on it.
 **Names of people are not replaced unless you configure a
 [name model or a name service](website/docs/features/data-protection-pii-redaction/bring-your-own-name-model.md).**
 
+## Try it in one command
+
+**With Claude Code, Codex CLI or Gemini CLI installed.** This starts the proxy on your machine for that run and
+points the agent at it, with nothing else to configure:
+
+```bash
+pip install llm-shield-proxy
+export ANTHROPIC_API_KEY=your-anthropic-key
+llm-shield-proxy agent claude
+```
+
+For Codex, set `OPENAI_API_KEY` and run `llm-shield-proxy agent codex`. For Gemini CLI, set
+`GEMINI_API_KEY` and run `llm-shield-proxy agent gemini`; a Google login does not work. Non-interactive runs work
+too: `llm-shield-proxy agent claude -p "explain this repo"` or
+`llm-shield-proxy agent codex exec "fix the failing test"`. You need an API key; for Claude Code,
+a claude.ai login works too. [What the command does](website/docs/coding-agents.md).
+
+Each run starts its own proxy and stops it at the end, so you can use them at the same time.
+
+**Let your coding agent set it up in your project.** A skill asks a few questions, shows a plan and
+waits for your yes:
+
+```bash
+npx skills add ninadphalak/LLM-Shield-Proxy --skill llm-shield-proxy-setup
+```
+
+The `skills` command is a separate project and needs Node.js.
+[What the skill does and other ways to install it](website/docs/for-agents.md#a-skill-that-does-the-set-up).
+
+**From Python, without a server** (in versions after 1.16.0). [What it covers](website/docs/guides/python-call.md).
+
+```python
+from llm_shield_proxy import Shield
+
+shield = Shield()
+sent = shield.redact("Write to jane.doe@example.com")  # send this to the model
+print(shield.restore(f"Done: {sent}"))  # Done: Write to jane.doe@example.com
+```
+
+**With no key at all.** Run the `demo` command above, or [try it with no API key](#try-it-with-no-api-key).
+
 ## Quick start
 
-Start the proxy with your provider's key, then point the SDK at it. With these commands, names of
+Start the proxy with your provider keys, then point the SDK at it. One container serves OpenAI and
+Anthropic: the path your client calls decides where the request goes. With these commands, names of
 people reach the provider as written; to replace them,
 [set up name detection](website/docs/features/data-protection-pii-redaction/bring-your-own-name-model.md).
 On Windows PowerShell, write each `docker` command on one line without the `\`; the
 [docs quick start](website/docs/proxy.md#without-docker) has PowerShell commands for running without Docker.
 Already on LiteLLM, Open WebUI or n8n? [Use it with the tools you have](website/docs/use-with-your-tools.md).
 
-**OpenAI**
-
 ```bash
 docker run -d --name shield -p 127.0.0.1:8000:8000 \
   -e VALID_VIRTUAL_KEYS=sk-my-client-key \
   -e OPENAI_API_KEY \
+  -e ANTHROPIC_API_KEY \
   ghcr.io/ninadphalak/llm-shield-proxy:latest
 ```
+
+One provider key is enough, because `-e NAME` passes nothing when the variable is not set. With only an
+Anthropic key, a request for OpenAI gets HTTP 400 `provider_key_missing`, and the message says which key
+to set. With only an OpenAI key, a Claude request gets HTTP 400 that says to set `ANTHROPIC_API_KEY`, and
+nothing is sent. Gemini works the same way: add `-e GEMINI_API_KEY` and use Google's own SDK.
+
+**OpenAI**
 
 ```python
 from openai import OpenAI
@@ -57,15 +108,7 @@ reply = client.chat.completions.create(
 print(reply.choices[0].message.content)
 ```
 
-**Anthropic** (remove the first container with `docker rm -f shield` before you start this one)
-
-```bash
-docker run -d --name shield -p 127.0.0.1:8000:8000 \
-  -e VALID_VIRTUAL_KEYS=sk-my-client-key \
-  -e UPSTREAM_BASE_URL=https://api.anthropic.com \
-  -e ANTHROPIC_API_KEY \
-  ghcr.io/ninadphalak/llm-shield-proxy:latest
-```
+**Anthropic**, with the same container
 
 ```python
 from anthropic import Anthropic
@@ -84,10 +127,12 @@ image built from that commit. A stand-in plays the provider, so CI can check wha
 [What is tested, and how](website/docs/what-is-tested.md) lists every other path.
 
 - `VALID_VIRTUAL_KEYS` lists the keys your clients send to the proxy. Any other key gets a 401.
-- The provider key stays on the proxy, so clients never hold it.
-- For another provider with an OpenAI-compatible API, set `UPSTREAM_BASE_URL` and
-  `UPSTREAM_API_KEY`. All settings are in [`.env.example`](.env.example) and the
-  [deployment guide](website/docs/deployment.md).
+- The provider keys stay on the proxy, so clients never hold them.
+- Another provider, such as Azure OpenAI, OpenRouter, Groq, a company gateway or a local Ollama, needs
+  [a name in `EXTRA_PROVIDERS`](website/docs/deployment.md#a-local-model-or-another-provider-next-to-the-cloud-ones),
+  or `UPSTREAM_BASE_URL` and `UPSTREAM_API_KEY`, which send every request to that one address. The settings most set-ups need are in [`.env.example`](.env.example) and the
+  [deployment guide](website/docs/deployment.md). The full list is in
+  [`config.py`](llm_shield_proxy/core/config.py).
 - **A value in your system prompt does not come back.** If the prompt says "write to help@acme.com",
   the customer is told a made-up address that looks real. List your own contact details in
   `REDACTION_ALLOW_VALUES`, or, when the prompt holds no other person's data and no key or password, set
@@ -117,12 +162,14 @@ docker exec shield pii-leak-benchmark selfcheck --wait 60 \
 ```
 
 It should print `CLEAN`. Remove the container with `docker rm -f shield`. The same check with pip
-(Python 3.11 or later):
+(Python 3.11 or later). Run it in a new
+empty folder outside your project: the trial proxy reads a `.env` in its folder or above it. The first three settings keep test records out of a real audit log and telemetry collector.
 
 ```bash
 pip install llm-shield-proxy
 
-UPSTREAM_BASE_URL=http://127.0.0.1:8765 UPSTREAM_API_KEY=unused VALID_VIRTUAL_KEYS=sk-demo llm-shield-proxy --port 4000 &
+AUDIT_DURABILITY=best_effort AUDIT_DURABLE_PATH= TELEMETRY_ENABLED=false \
+  UPSTREAM_BASE_URL=http://127.0.0.1:8765 UPSTREAM_API_KEY=unused VALID_VIRTUAL_KEYS=sk-demo llm-shield-proxy --host 127.0.0.1 --port 4000 &
 
 pii-leak-benchmark selfcheck --wait 60 --target-base-url http://127.0.0.1:4000/v1 --target-api-key sk-demo
 ```
@@ -153,13 +200,15 @@ Stop it with `docker compose down` while `OPENAI_API_KEY` is still set. After a 
 | [Open WebUI](website/docs/guides/open-webui.md), with one compose file | Tested with the real client in CI |
 | [Helm chart](website/docs/deployment.md) for Kubernetes | Tested with the real client in CI |
 | [Claude Code and Codex](website/docs/coding-agents.md), with `llm-shield-proxy agent claude` or `agent codex` | Tested with a stand-in for the other side |
+| [Gemini CLI](website/docs/coding-agents.md#gemini-cli), with `llm-shield-proxy agent gemini` | Tested with the real client in CI |
 | [MCP gateway](website/docs/guides/mcp-tool-governance.md), a subset of MCP | Tested with a stand-in for the other side |
 | [Terraform for AWS](deploy/terraform/aws-ecs/README.md) | Not yet run against the real thing |
 | [Envoy `ext_proc` listener](website/docs/features/secure-infrastructure-service-mesh/service-mesh-native-grpc-ext-proc-integration.md) | Tested with the real client in CI |
 
 [What is tested, and how](website/docs/what-is-tested.md) explains the three labels and names the CI
 job behind each one. [Use it with the tools you have](website/docs/use-with-your-tools.md) has short
-recipes for LiteLLM, Open WebUI, n8n, OpenRouter, the Vercel AI SDK, LangChain and coding agents.
+recipes for LiteLLM, Open WebUI, n8n, Dify, OpenRouter, the Vercel AI SDK, LangChain, Haystack and coding agents.
+For a router or aggregator, see [the address to give the proxy](website/docs/guides/routers-and-aggregators.md).
 
 **LiteLLM:** add `guardrail: llm_shield_proxy` with `mode: [pre_call, post_call]`. A LiteLLM older
 than 1.106.0 does not stop on that config. It logs one error line, `Skipping guardrail 'llm-shield':
@@ -203,9 +252,9 @@ internal model gateway instead of a public provider. More detail:
 
 ## Benchmarks
 
-**Added time.** This repository does not publish a timing figure yet.
-[LIMITATIONS.md](LIMITATIONS.md#performance-and-availability-are-environment-specific) says what a
-published figure needs. To measure on your own hardware, run
+**Added time.**
+[LIMITATIONS.md](LIMITATIONS.md#performance-and-availability-are-environment-specific) lists the
+published timing figures and what each one measures. To measure on your own hardware, run
 [`benchmarks/added_latency_quick.py`](benchmarks/added_latency_quick.py). It needs no model account.
 It sends non-streaming chat requests straight to a local stub provider, then the same requests
 through the proxy (one worker, name detection off), and prints p50, p95 and p99 for both and the
@@ -320,6 +369,8 @@ The full list is in [LIMITATIONS.md](LIMITATIONS.md).
 - [`mcp-ssrf-check`](mcp-ssrf-check/): check an MCP server you run for SSRF and missing Host and Origin checks.
 - [`chunk-invariance`](chunk-invariance/): a test assertion that a streaming filter gives the same
   output however its input is split.
+- [`llm-shield-proxy-setup`](skills/llm-shield-proxy-setup/SKILL.md): a skill for coding agents. It asks a few
+  questions, then sets up the proxy in your project. [How to install it](website/docs/for-agents.md#a-skill-that-does-the-set-up).
 
 Each installs on its own. The [conformance docs](website/docs/conformance/index.md) explain how
 they fit together.

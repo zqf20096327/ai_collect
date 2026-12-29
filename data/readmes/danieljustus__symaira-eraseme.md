@@ -5,7 +5,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/danieljustus/symaira-eraseme/ci.yml?branch=main&label=CI&logo=github)](https://github.com/danieljustus/symaira-eraseme/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/danieljustus/symaira-eraseme?label=Release&logo=github)](https://github.com/danieljustus/symaira-eraseme/releases)
 [![License](https://img.shields.io/github/license/danieljustus/symaira-eraseme?label=License)](LICENSE)
-[![Rust](https://img.shields.io/badge/rust-1.100.1-orange)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.101.0-orange)](https://www.rust-lang.org)
 [![Swift](https://img.shields.io/badge/swift-6.4%2B-F05138)](https://swift.org)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danieljustus/symaira-eraseme/badge)](https://scorecard.dev/viewer/?uri=github.com/danieljustus/symaira-eraseme)
 [![Downloads](https://img.shields.io/github/downloads/danieljustus/symaira-eraseme/total)](https://github.com/danieljustus/symaira-eraseme/releases)
@@ -18,7 +18,7 @@ Symaira EraseMe helps you exercise your GDPR/CCPA right to erasure against
 data brokers. It is a local-first Rust CLI with a native SwiftUI macOS app and
 an authenticated MCP JSON-RPC interface.
 
-**Current source tree:** Rust-only CLI and native SwiftUI macOS app, version 0.27.0.
+**Current source tree:** Rust-only CLI and native SwiftUI macOS app, version 0.28.0.
 The 0.15 line is the first without Go sources and supports macOS on Apple Silicon
 and Linux (amd64/arm64) only; 0.15.1 patched the bundled SQLite
 (RUSTSEC-2026-0459), 0.16.0 added `plan delete` and a compact
@@ -77,8 +77,9 @@ Some broker-specific web flows still require manual review.
   there. No login or session-cookie lookup.
 - AES-256-GCM encrypted identity profile, standard Fernet encrypted database at rest, and explicit destructive-operation consent.
 - Native SwiftUI dashboard, breach alerts, monitored assets, monitoring settings
-  and footprint page for macOS, including opt-in local notifications. Rust-only
-  release DMGs bundle the Rust CLI/MCP server.
+  and footprint page for macOS, including opt-in local notifications. A new user
+  enters name and email address in the app and creates the first campaign from the
+  dashboard. Rust-only release DMGs bundle the Rust CLI/MCP server.
 
 ## Platform support
 
@@ -149,7 +150,7 @@ source, and can resume from `.migration-state.json`. See
 ## Quick start
 
 ```bash
-# Create an encrypted local identity profile
+# Create an encrypted local identity profile; asks for your name and email address
 symeraseme init-profile
 
 # Inspect the embedded broker registry
@@ -161,6 +162,12 @@ symeraseme plan create --campaign initial --max 5
 symeraseme plan create --campaign named --broker acxiom-us --broker redfin-us
 symeraseme plan show --campaign initial
 symeraseme plan execute --campaign initial --dry-run
+
+# Send it from your own mail account, five requests per run
+export SYMERASEME_SMTP_HOST=smtp.example.com
+export SYMERASEME_SMTP_USER=you@example.com
+export SYMERASEME_SMTP_PASSWORD=symvault://email/smtp-password
+symeraseme plan execute --campaign initial --consent "$(symeraseme grant execute)"
 
 # Sent a request by hand from your mail client? Record it so its deadline runs
 symeraseme requests record-sent 7 --to privacy@example.com --message-id '<id@mail>'
@@ -223,13 +230,20 @@ The complete transport and tool contract lives in
 The event store defaults to `~/.local/share/symeraseme/symeraseme.db`; it never
 falls back to a temporary directory in production. Configuration precedence is
 built-in defaults, `~/.config/symeraseme/config.toml` (or
-`$XDG_CONFIG_HOME/symeraseme/config.toml`), the project `.symeraseme.toml`,
-then environment variables. `SYMERASEME_DATA_DIR` selects
-the base data directory, `SYMERASEME_DB_DIR` overrides only the database
-directory, and `SYMERASEME_ENCRYPT_DB` accepts `1|true|yes|on` or
-`0|false|no|off`. Invalid values fail closed. When encryption is enabled, the
-SQLite file is written as a standard Fernet envelope and decrypted only into a
-private temporary directory during use; switching modes is atomic.
+`$XDG_CONFIG_HOME/symeraseme/config.toml`), then environment variables.
+`SYMERASEME_DATA_DIR` selects the base data directory, `SYMERASEME_DB_DIR`
+overrides only the database directory, and `SYMERASEME_ENCRYPT_DB` accepts
+`1|true|yes|on` or `0|false|no|off`. Invalid values fail closed. When encryption
+is enabled, the SQLite file is written as a standard Fernet envelope and
+decrypted only into a private temporary directory during use; switching modes is
+atomic. An encrypted database stays encrypted until the setting is explicitly
+false, so a process without the variable, such as the daily job, does not
+decrypt it.
+
+A `.symeraseme.toml` in the working directory can override `config.toml` for one
+project. It is read only with `SYMERASEME_PROJECT_CONFIG=true`, so a file in
+somebody else's checkout can neither move your database nor switch its
+encryption off.
 
 Credentials should be referenced through the canonical `symvault://` form or a
 platform secure store; resolved values are never logged. Provider-specific
@@ -247,7 +261,7 @@ providers and falls back to the deterministic template.
 
 ## Development
 
-Requirements: Rust 1.100.1 (pinned in `rust-toolchain.toml`). The Rust build,
+Requirements: Rust 1.101.0 (pinned in `rust-toolchain.toml`). The Rust build,
 test suite and frozen-observation checks do not require Go. A full Xcode
 installation is required for the macOS GUI.
 
@@ -269,7 +283,7 @@ make app-test
 ./app/SymairaEraseMe/build.sh
 
 # Local development packaging example only; not a release-version claim
-VERSION=0.27.0 ./scripts/package-dmg.sh
+VERSION=0.28.0 ./scripts/package-dmg.sh
 ```
 
 Use a full-history clone. Even then, squash merges and deleted feature branches

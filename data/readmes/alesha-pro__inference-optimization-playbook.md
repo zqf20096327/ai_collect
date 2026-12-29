@@ -1,8 +1,10 @@
+<p align="center"><img src="assets/logo.png" alt="Inference Optimization Playbook" width="760"></p>
+
 # Inference optimization playbook
 
-My field notebook for tuning LLM inference on consumer GPUs. The ledger covers 148 tested hypotheses across 8 model cases, with the verdict, measurements and test conditions for each. I publish it as a read-only reference for people tuning local inference and as a skill for coding agents.
+My field notebook for tuning LLM inference on consumer GPUs. The ledger covers 226 hypotheses across 12 model cases, with the verdict, measurements and test conditions for each. I publish it as a read-only reference for people tuning local inference and as a skill for coding agents.
 
-My rig measurements use 1-4 RTX 3090 cards (24 GB each). The cases cover expert offload to RAM and models or quants that fit in VRAM, including Inkling 2 Mini and Qwen4-35B-A3B on 1 card and Ling-3.2-air R3 on 3-4 cards. Engines include Strata, Maya forks, an exllamav3 fork, llama.cpp and vLLM. [Rig details and model cases](cases/README.md)
+My rig measurements use 1-4 RTX 3090 cards (24 GB each). The cases cover expert offload to RAM and models or quants that fit in VRAM, including Inkling 2 Mini and Qwen4-35B-A3B on 1 card and Ling-3.2-air R3 on 3-4 cards. Engines include Tundra, Strata, Maya forks, an exllamav3 fork, llama.cpp and vLLM. Separate B200 and other hardware checks name the device. [Rig details and model cases](cases/README.md)
 
 | Model and setup | What changed | Result |
 |---|---|---|
@@ -17,11 +19,14 @@ My rig measurements use 1-4 RTX 3090 cards (24 GB each). The cases cover expert 
 | [Inkling 2 Mini](cases/inkling-2-mini.md), 1 card | Resident experts, 1 CUDA graph per token, tensor cores for experts and attention | The final build reached 128.7 tok/s after 47 prompt tokens with a 344K window, and 62.3 tok/s after 340K tokens |
 | [Ling-3.2-air](cases/ling-3.2-air.md) R3, 4 cards, FP16 KV | Restored stage pipelining with every expert in VRAM | 32K prefill rose from 2,230 to 5,439 tok/s. Plain decode reached 124.4 tok/s |
 | Ling-3.2-air R3, 2 cards, INT8 KV | Enabled adaptive `blk.42` MTP | Warm decode after a 2K prompt rose from 120.31 to 143.8 tok/s |
-| [Qwen4-35B-A3B](cases/qwen4-35b-a3b.md) `GSQ-RCO-IQ3_XXS`, 1 card (Strata) | Added 5 fused INT8 TC `IQ2/IQ3` prefill down kernels + chunk 1024 + DFlash 2 + CPU vision | Live prefill `pp8192` rose from 2,248 to 5,021 tok/s (`pp2048` 1,630 to 4,069); single-stream decode up to 1,004 tok/s, continuous batching 550 tok/s (1 card) / 1,026 tok/s (2 cards) |
+| [Qwen4-35B-A3B](cases/qwen4-35b-a3b.md) `GSQ-RCO-IQ3_XXS`, 1 card (Strata) | Added 5 fused INT8 TC `IQ2/IQ3` prefill down kernels + chunk 1024 + DFlash 2 + CPU vision | Live prefill `pp8192` rose from 2,248 to 5,021 tok/s (`pp2048` 1,630 to 4,069); single-stream code edit up to 1,004 tok/s, continuous batching 550 tok/s (1 card) / 1,026 tok/s (2 cards) |
 | Qwen4-35B-A3B, 1 card (Maya `qwen4moe`, PR `#1579`) | Clean-room Ampere MoE/FP22/GDN/QSA prefill, resident decode fusion, exact verify parity | `pp8192` prefill rose from 1,460 to 3,294 tok/s (`UD-IQ4_XS`); 2K decode with MTP + lookup reached 176.0 (UD) and 220.1 tok/s (GSQ), bit-exact `off == mtp == on` |
+| [Hy4.1-Flash](cases/hy4.1-flash.md), 4 cards, 256K | Switched from EP to native TP | Q3_K decode rose from 117.15 to 172.54 tok/s. On the smaller XS pack it fell from 159.99 to 91.65. |
+| [Muse-Glimmer](cases/muse-glimmer.md), 1 card, 256,000 input, 128 output | Strata v0.2.43 to Tundra v0.2.0, IQ3_XXS with DFlash2 | Decode rose from 47.12 to 66.54 tok/s. Peak fell from 21,792 to 14,172 MiB. |
 
 ### Negative results
 
+- [MiniCPM5](cases/minicpm5.md) decoded faster than Qwen4 but took 116.08 vs 41.76 seconds for the same 5 solved tasks (1 run).
 - A static MiniMax expert profile gave 64-69% hits against 61% for random placement (sim).
 - Fine-tuning drafters on my own data gave little or no gain across 3 models.
 - A short DeepSeek quant benchmark showed a 27% decode gain. Real generation gained 2%.
@@ -29,7 +34,7 @@ My rig measurements use 1-4 RTX 3090 cards (24 GB each). The cases cover expert 
 - When streaming Ling-3.2-air experts from NVMe with a cold page cache, buffered reads gave 45-92% higher throughput than `O_DIRECT` under 8 and 24 GiB memory caps.
 - On Qwen4-35B-A3B (`qwen4moe`), broad single-plane Q8 `__dp4a` decode looked clean at 24 prompt tokens (mean KL 0.0033-0.0037) but accumulated 0.186-0.217 mean KL at 2,048 tokens and stayed off `main`.
 
-The cheapest way to serve an expert miss flipped between models on the same rig. Use the placement, hardware and workload tags to find a result that applies to your setup. Chapters 01-15 end with steps for testing the mechanism on another model.
+The cheapest way to serve an expert miss flipped between models on the same rig. Use the placement, hardware and workload tags to find a result that applies to your setup. Chapters 01-16 end with steps for testing the mechanism on another model.
 
 ## Start
 
@@ -41,12 +46,13 @@ The cheapest way to serve an expert miss flipped between models on the same rig.
 | See how it went on a model like yours | [cases/](cases/README.md) |
 | Run an experiment so the result means something | [protocol/experiment-rules.md](protocol/experiment-rules.md) |
 | Bring up a new model from zero | [protocol/new-model-checklist.md](protocol/new-model-checklist.md) |
+| Diagnose slowdown or lost residency at filled depth | [Long context and KV quantization](playbook/16-long-context-and-kv-quantization.md) |
 | Look up a term | [glossary.md](glossary.md) |
 
 ## What is inside
 
 ```
-playbook/    start page and 15 chapters by mechanism
+playbook/    start page and 16 chapters by mechanism
   00  the map: entry by regime and by symptom, 15 findings
   01  cost model: time = constant + misses × cost of a miss, ceilings
   02  where to serve a miss: CPU lane vs PCIe copy
@@ -54,8 +60,8 @@ playbook/    start page and 15 chapters by mechanism
   04  live expert cache
   05  several GPUs: layer split, TP, EP, all-reduce
   06  CPU and RAM: channels, NUMA, threads
-  07  prefill and re-reading the prompt
-  08  speculative decoding
+  07  prefill: data movement (07a) and kernels (07b)
+  08  speculation: round cost (08a) and verify state (08b)
   09  quants: bits vs experts in VRAM
   10  pruning and merging experts
   11  sessions, KV and the prompt cache in agent work
@@ -63,8 +69,9 @@ playbook/    start page and 15 chapters by mechanism
   13  the output head
   14  how to benchmark, and the traps
   15  quality and release gates
+  16  long context and KV quantization
 ledger/      every hypothesis: verdict, numbers, why, "revisit when", condition tags
-cases/       the rig, a traits table and 8 model case files
+cases/       the rig, a traits table and 12 model case files
 protocol/    situation card, experiment rules, new-model checklist, rig experiment log format
 tools/       route_sim.py (skew and cache simulator), fit_cost.py (time model fit)
 SKILL.md     entry point for agents
@@ -104,6 +111,7 @@ Unlabeled results come from measured runs. Labels mark simulations (sim), calcul
 
 ## Related
 
+- [Tundra v0.2.0](https://github.com/alesha-pro/Tundra/tree/707f71c93) and its [Strata baseline](https://github.com/Niko1221/Strata/tree/5a390ff9c9b4091b4dfa290328e0588fcdf18537).
 - Per-run speed measurements and exact launch commands. [4x3090 benchmark archive](https://github.com/alesha-pro/4x3090-llm-benchmarks)
 - Qwen3.8-Flash-Next setup and raw traces. [Strata recipe](https://github.com/alesha-pro/qwen38-flashnext-strata-4x3090)
 - GLM-5.3-Flash engine and setup. [exllamav3 fork](https://github.com/alesha-pro/exllamav3-glm53-4x3090)

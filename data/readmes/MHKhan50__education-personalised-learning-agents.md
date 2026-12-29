@@ -8,6 +8,29 @@ that guess comes from the exercise, how much from practice on the skill, and how
 
 Version `0.2.0` · Python 3.9+ · numpy, scipy, scikit-learn, PyTorch (DKT) · CPU: counts about 2 minutes, DKT about 40 minutes
 
+## Use it: a practice plan for a tutor
+
+```bash
+python -m learnpath.tutor --answers examples/answers.csv --bank examples/questions.csv --student hamza --lang ur-roman
+```
+
+`answers.csv` is the tutor's own log (`student,skill,correct`); `questions.csv` the question bank
+(`question_id,skill,text`). The model is PFA + student, the best non-neural model in the study below; with 200 or
+more answers it is fitted on the tutor's log, otherwise it uses starting values and says so. Each skill is placed by
+the predicted chance of getting its next question right: **mastered** (0.85+, review now and then), **practise**
+(0.60-0.85, where practice helps most) and **teach first** (below 0.60: explain again before drilling). The next
+session is filled from the practise zone, closest to 0.70 first, plus one review of a mastered skill, and a short
+progress note for parents is printed in English or Roman Urdu. The example log is made up (an SQA National 5
+Computing-style skill list); the thresholds are teaching conventions, not fitted values.
+
+### In a tuition academy's system
+
+The same estimate (PFA + student with the starting values above) runs in the tuition academy system of
+[Masmatix Business Suite](https://github.com/MHKhan50/masmatix-business-suite): a teacher enters each student's
+right answers out of the questions on a topic test, and the progress panel places every tested topic as doing well,
+practising, go over again, or not enough tests yet, with a short note for parents in Roman Urdu or English that the
+teacher reads before sending.
+
 ## Data
 Two real tutor logs, in the preprocessed train/test split published with DKVMN (Zhang et al., 2017, WWW; MIT),
 downloaded from the authors' GitHub repository and not committed:
@@ -88,6 +111,14 @@ Output: `results/summary.json`, `results/dkt_summary.json`.
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The datasets keep their own terms of use; please cite them as above.
+
+## Limits
+
+- Mastery estimates come from past answers only; a student who learned something outside the app looks weaker than
+  they are until they answer a few questions.
+- Models were trained on public tutoring logs (not Pakistani or UK classrooms); the plan is a suggestion for a tutor,
+  not a grade.
+- Parent notes are short summaries; a teacher should read them before they are sent.
 
 ## Authors
 

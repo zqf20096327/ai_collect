@@ -15,43 +15,7 @@ This repository has two parts:
 
 Both parts are non-military coordination support and flag every recommendation for human review.
 
-## Request simulator
-
-A multi-agent humanitarian response coordination research prototype. It processes synthetic assistance requests, checks missing information, flags possible duplicates, retrieves fictional guidance, ranks urgency transparently, proposes stock-constrained allocations, and audits the proposal.
-
-## Agents
-1. Intake: normalizes requests and detects missing fields.
-2. Deduplication: flags similar location/category reports; never deletes them.
-3. Evidence: retrieves synthetic response guidance with evidence IDs.
-4. Priority: calculates an explainable urgency/vulnerability/completeness score.
-5. Allocation: proposes quantities within a fictional stock ledger.
-6. Equity & Safety Auditor: checks missing evidence and requires human approval.
-
-## Safety boundary
-All requests, locations, people, guidance, and inventory are synthetic. No live emergency dispatch, real aid distribution, personal data, or external agency integration. It does not provide emergency, medical, or legal advice and never approves allocations automatically. In a real emergency contact local emergency services and established relief organisations.
-
-## macOS / VS Code setup
-Clone the repository, open the `humanitarian-needs-triage-agents` folder in VS Code, then run:
-
-```bash
-/opt/homebrew/bin/python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-pytest -q
-reliefmesh demo
-reliefmesh benchmark --output reports/benchmark.json
-```
-
-Use `python3` if Python 3.11 is not installed at that path.
-
-## Research questions
-Can agent decomposition improve duplicate detection and missing-field identification? Can explainable priority ranking improve consistency? Can an allocation agent respect hard stock constraints while an independent auditor catches unsupported proposals?
-
-## Evaluation roadmap
-Expand synthetic scenarios with noisy descriptions, duplicate reports, conflicting requests, missing data, and stock shocks. Compare single-pass, rule-based, and multi-agent baselines. Evaluate duplicate precision/recall/F1, NDCG@K, unmet-need rate, stock violations, allocation disparity, abstention, latency, and cost. Obtain humanitarian logistics expert review before making empirical claims.
-
-Current six-case results are smoke-test diagnostics, not field validation.
+**Main finding (real data):** Common basic needs are found well; rarer and vaguer ones are not.
 
 ## Real-data study: do needs classifiers find rare, urgent requests, and do they work on direct messages?
 
@@ -92,9 +56,70 @@ Findings:
 Limits: one classical classifier; English translations of the original messages; some categories have very few
 test cases (missing people 16, security 15). Kaggle CPU notebook: `notebooks/disaster_needs_cpu.ipynb`.
 
-## Status
+## Use it: relief inbox triage (English, Roman Urdu, Urdu)
 
-Version 0.1.0: research prototype plus a real-data study on disaster response messages. 7 tests pass at the root and 4 in `case-studies/yemen/`. In the prototype, all requests and stock are synthetic, so no prototype result is a field-validated claim.
+```bash
+python -m reliefmesh_agentbench.inbox examples/messages.csv --out queue.csv
+```
+
+For a relief desk that receives SMS or WhatsApp messages (`id,phone,time,text`). Built on the study's findings:
+classifiers trained on English or on other sources miss direct requests and rare life-critical needs, so the
+inbox uses transparent word lists in English, Roman Urdu and Urdu (for example *phanse, bachao, chhat pe* for
+rescue; *zakhmi, haamla, saanp* for medical; *laapata* for missing people) and shows the words that matched.
+Every message with a life-critical need (rescue, medical, missing person) is routed **person now**; basic needs
+(water, food, shelter) are queued, higher when children or elderly people are mentioned; nothing is dropped, and
+several messages from one number are grouped into one case. On the sample file, the trapped family, the woman in
+labour and the missing child come first.
+
+Limits: word lists, not a trained model, so spelling variants outside the list are missed (unrecognised
+messages are kept for a person to read); the lists are a starting point to extend with a local team's real
+messages.
+
+## Request simulator
+
+A multi-agent humanitarian response coordination research prototype. It processes synthetic assistance requests, checks missing information, flags possible duplicates, retrieves fictional guidance, ranks urgency transparently, proposes stock-constrained allocations, and audits the proposal.
+
+## Agents
+1. Intake: normalizes requests and detects missing fields.
+2. Deduplication: flags similar location/category reports; never deletes them.
+3. Evidence: retrieves synthetic response guidance with evidence IDs.
+4. Priority: calculates an explainable urgency/vulnerability/completeness score.
+5. Allocation: proposes quantities within a fictional stock ledger.
+6. Equity & Safety Auditor: checks missing evidence and requires human approval.
+
+## Safety boundary
+All requests, locations, people, guidance, and inventory are synthetic. No live emergency dispatch, real aid distribution, personal data, or external agency integration. It does not provide emergency, medical, or legal advice and never approves allocations automatically. In a real emergency contact local emergency services and established relief organisations.
+
+## macOS / VS Code setup
+Clone the repository, open the `humanitarian-needs-triage-agents` folder in VS Code, then run:
+
+```bash
+/opt/homebrew/bin/python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+pytest -q
+reliefmesh demo
+reliefmesh benchmark --output reports/benchmark.json
+```
+
+Use `python3` if Python 3.11 is not installed at that path.
+
+## Limitations
+
+- **Real-data study:** One classical classifier; English translations of the original messages; some categories have very few test cases (missing people 16, security 15).
+- **Use it:** Word lists, not a trained model, so spelling variants outside the list are missed (unrecognised messages are kept for a person to read); the lists are a starting point to extend with a local team's real messages.
+- **Prototype:** In the prototype, all requests and stock are synthetic, so no prototype result is a field-validated claim.
+
+## Roadmap
+
+Open questions:
+
+Can agent decomposition improve duplicate detection and missing-field identification? Can explainable priority ranking improve consistency? Can an allocation agent respect hard stock constraints while an independent auditor catches unsupported proposals?
+
+Expand synthetic scenarios with noisy descriptions, duplicate reports, conflicting requests, missing data, and stock shocks. Compare single-pass, rule-based, and multi-agent baselines. Evaluate duplicate precision/recall/F1, NDCG@K, unmet-need rate, stock violations, allocation disparity, abstention, latency, and cost. Obtain humanitarian logistics expert review before making empirical claims.
+
+Current six-case results are smoke-test diagnostics, not field validation.
 
 ## Development
 

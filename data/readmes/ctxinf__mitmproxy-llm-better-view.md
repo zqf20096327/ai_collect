@@ -10,11 +10,23 @@
 
 <a href="docs/README_CN.md">简体中文README</a>
 
-
+> [!TIP]
+> <details>
+> <summary>(New) LLM Better View is also available as a standalone gateway.</summary>
+>
+> [README](./app-separate-gateway-rs/README.md)
+>
+> ```bash
+> curl -fsSL https://github.com/ctxinf/mitmproxy-llm-better-view/releases/download/llm-better-view-gateway-v0.4.3/install.sh | bash
+> ```
+>
+> ![Standalone gateway inspecting example LLM traffic](./docs/gateway-preview.png)
+>
+> </details>
 
 <details>
   <summary>Screenshots</summary>
-  
+
   *1:*
   ![1](./docs/screenshot1.png)
   *2:*

@@ -6,7 +6,7 @@
 
 **Native A2UI & MCP UI Shell for Claude Code & Codex — local-first, Apple-first (macOS 15+ & iOS 18+).**
 
-[![Release](https://img.shields.io/badge/Release-v1.3.0-15584d?style=flat-square)](https://github.com/tony-sha/holm/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v1.4.0-15584d?style=flat-square)](https://github.com/tony-sha/holm/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/tony-sha/holm/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/tony-sha/holm/actions/workflows/ci.yml)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2015%2B%20%C2%B7%20iOS%2018%2B-0EA5E9?style=flat-square)](#quick-connect)
 [![MCP](https://img.shields.io/badge/MCP-15%20Tools%20%2B%20ui%3A%2F%2F%20Apps-14B8A6?style=flat-square)](#agent--native-ui--human--agent)
@@ -17,11 +17,11 @@
 
 <p>
   <a href="https://tony-sha.github.io/holm/">
-    <img src="./site/assets/loop-01-mcp-bidirectional-panel.webp" alt="Holm v1.2.0 bidirectional MCP decision panel loop: coding agent invokes request_human_decision with a live CodeDiff preview, native Nordic Pine SwiftUI floating macOS panel renders structured choices and form fields, and human selection returns structured JSON to the agent." width="880" />
+    <img src="./site/assets/loop-01-mcp-bidirectional-panel.webp" alt="Holm v1.4.0 native Agent Shell and non-activating MCP decision panel loop: light and dark zero-API-key macOS shell with Agent Shell Ready Welcome Card, Compare Options swatch/auto-hex panel (single Cancel Esc, Confirm Selection, Revise Options), returned structured JSON, and local Recent Decisions desk." width="880" />
   </a>
 </p>
 
-*Agent calls `request_human_decision` with inline `CodeDiff` over local stdio MCP → native Nordic Pine macOS SwiftUI panel opens → structured JSON returns directly to the terminal.*
+*Zero-API-key macOS shell (`Agent Shell Ready`) → non-activating Nordic Pine decision panel with swatches, auto-hex & presets → structured JSON return & local `Recent Decisions` desk.*
 
 `SwiftUI + Rust · 44 Native Primitives (ArtifactCanvas · NodeGraph · IntervalTrack · CodeDiff · LogStream · JsonTree) · 15-Tool Local MCP + ui:// Apps · A2UI v0.8/0.9/1.0 · SQLite v9 E2EE · Offline Single-File HTML`
 
@@ -51,11 +51,15 @@ claude mcp add holm -- npx -y holm-mcp
 
 # 3. Optional: install the proactive Holm agent skill (skills.sh / Claude Code plugin)
 npx skills add tony-sha/holm
+
+# 4. Try a live native decision panel with zero API keys (or inspect config safely)
+holm demo
+holm setup claude-code --with-hook
 ```
 
-Or download `Holm-1.3.0-macos-arm64.dmg` from the [latest GitHub Release](https://github.com/tony-sha/holm/releases/latest) (verify with `shasum -a 256 -c SHA256SUMS.txt`).
+Or download `Holm-1.4.0-macos-arm64.dmg` from the [latest GitHub Release](https://github.com/tony-sha/holm/releases/latest) (verify with `shasum -a 256 -c SHA256SUMS.txt`).
 
-> **Honest ad-hoc signing note:** `Holm-1.3.0-macos-arm64.dmg` is **ad-hoc signed, not Developer ID signed or notarized**. Verify `SHA256SUMS.txt`, review the [installation & Gatekeeper guide](./docs/launch/INSTALL.md), and if macOS Gatekeeper quarantines the downloaded app, clear the quarantine attribute before first launch: `xattr -cr /Applications/Holm.app`.
+> **Honest ad-hoc signing note:** `Holm-1.4.0-macos-arm64.dmg` is **ad-hoc signed, not Developer ID signed or notarized**. Verify `SHA256SUMS.txt`, review the [installation & Gatekeeper guide](./docs/launch/INSTALL.md), and if macOS Gatekeeper quarantines the downloaded app, clear the quarantine attribute before first launch: `xattr -cr /Applications/Holm.app`.
 
 ### Codex / Cursor / Claude Desktop MCP Config
 
@@ -74,7 +78,7 @@ Add Holm as a local stdio MCP server via `npx -y holm-mcp` (defaults to `--allow
 
 *(Direct binary path without Node.js also works: `"command": "/Applications/Holm.app/Contents/Helpers/holm", "args": ["mcp", "--allow-ui"]`.)*
 
-- **Apple-first platforms:** **macOS 15+ (Apple silicon)** is the primary `v1.3.0` A2UI & MCP shell; **iOS 18+** ships as a checked-in multiplatform Xcode companion (`apple/Holm.xcodeproj`, developer signing). **Android** (`Holm-1.0.0-android-preview.apk`, Jetpack Compose) remains on the frozen **`v1.0.0`** preview baseline.
+- **Apple-first platforms:** **macOS 15+ (Apple silicon)** is the primary `v1.4.0` A2UI & MCP shell; **iOS 18+** ships as a checked-in multiplatform Xcode companion (`apple/Holm.xcodeproj`, developer signing). **Android** (`Holm-1.0.0-android-preview.apk`, Jetpack Compose) remains on the frozen **`v1.0.0`** preview baseline.
 - **Zero API key required out of the box:** Opening `Holm.app` against an empty database installs the **4 built-in Coding-Agent workspaces** (`Agent Approvals`, `Eval Cockpit`, `Agent Task Inbox`, `Local Knowledge Cards`) into local SQLite WAL (`~/Library/Application Support/Holm/holm.sqlite`). External MCP panels, A2UI rendering, local formulas, search, and offline HTML work with no built-in model key; only the in-app AI Shaper needs a BYOK provider or local Ollama.
 
 <details>
@@ -156,7 +160,7 @@ Common packaging options:
 <p><em>1-sentence change → opaque-backed SwiftUI Ghost Sandbox Preview → 1-click Apply → compact <code>v2</code>/<code>v1</code> <code>⌘⇧T</code> Time Machine lossless rollback.</em></p>
 </div>
 
-Holm v1.3.0 turns your local Mac app into a zero-network native UI surface for external AI coding agents:
+Holm v1.4.0 turns your local Mac app into a zero-network native UI surface for external AI coding agents:
 
 - **Bidirectional Native macOS Decision Panels (`request_human_decision`, `--allow-ui`)**: Coding agents request structured human approvals, typed parameter forms, inline `artifact_canvas` / `node_graph` / `interval_track` / `choice_cards` / `code_diff` / `log_stream` / `json_tree` sections (all 8 section kinds inside a resizable `880×760` floating SwiftUI panel) backed by a SQLite v9 local-only mailbox (`mcp_panel_requests`, zero `oplog` / sync pollution), returning a unified `selections` + `annotations` JSON envelope. Pure-`std` stdin monitoring handles `notifications/cancelled`, EOF cleanup, race-safe timeouts, FIFO queuing, and redacted local audit logs.
 - **Deterministic Pure-Rust A2UI Adapter (`render_a2ui_island`, A2UI v0.8 / v0.9 / v1.0)**: Translates declarative A2UI surfaces inside `holm-ir` onto the 44-primitive `IslandSpec IR v1.2` contract (100% backward-compatible with IR v1.0 & v1.1) with cycle, depth, and size DoS guards. Supports both ephemeral decision panels and Gate 1–4 validated persistent islands (`dry_run` by default; `mode: "create"` requires `--allow-shape` and locks new islands to `(1,0,0)` read-only permissions with validated initial rows).
@@ -234,7 +238,7 @@ flowchart LR
 ```text
 holm/
 ├── LICENSE                           # MIT License (Copyright (c) 2026 tony-sha)
-├── server.json                       # Official MCP Registry manifest (io.github.tony-sha/holm, v1.3.0)
+├── server.json                       # Official MCP Registry manifest (io.github.tony-sha/holm, v1.4.0)
 ├── packages/holm-mcp/                # Zero-dependency npm stdio MCP launcher (`npx -y holm-mcp`)
 ├── skills/holm-mcp/SKILL.md          # Proactive agent skill (`npx skills add tony-sha/holm`)
 ├── .claude-plugin/                   # Claude Code native plugin & marketplace manifest
@@ -310,9 +314,15 @@ Holm treats local privacy as an architectural invariant, not a policy toggle. Se
   - Unified macOS/iOS and offline HTML styling to **Nordic Deep Pine Green + Warm Porcelain**, replaced stacked blue row squares with hover-revealed actions + `.contextMenu`, fixed `GhostPreviewBanner` text bleed and compact monotonic `v2`/`v1` `TimeMachineView`, and refreshed `og-card.png` and promo media.
 - **v1.2.1 — Coding-Agent Default Copy Alignment & Split Diff Line Number Fix** *(Released)*
   - Aligned default placeholder and starter prompt copy across Apple workspace surfaces with Coding-Agent workflows, fixed Split diff right-pane context line numbers, and added the TensorBlock MCP Index badge.
-- **v1.3.0 — 3 Universal Command & Verification Primitives (`41 → 44`), `choice_cards` & Unified MCP Feedback Envelope** *(Current)*
+- **v1.3.0 — 3 Universal Command & Verification Primitives (`41 → 44`), `choice_cards` & Unified MCP Feedback Envelope** *(Released)*
   - Added **`artifact_canvas`** (click-to-pin Before/After visual QA), **`node_graph`** (Kahn-layered DAG/state/layers topology), and **`interval_track`** (hierarchical waterfall/swimlane/gantt) end-to-end across Rust (`IR v1.2`), Gates 1–4, UniFFI, offline HTML, A2UI lowering, and SwiftUI `HolmKit`.
-  - Added MCP **`choice_cards`** (default `allow_custom: true` inline `"Other / My own idea"` card) and unified **`selections` + `annotations`** bidirectional feedback envelope inside a resizable **`880×760`** floating panel, plus `loop-command-primitives.webp`, refreshed `og-card.png`, and expanded `skills/holm-mcp/SKILL.md`. Developer ID notarization and Intel Mac builds remain future work.
+  - Added MCP **`choice_cards`** (default `allow_custom: true` inline `"Other / My own idea"` card) and unified **`selections` + `annotations`** bidirectional feedback envelope inside a resizable **`880×760`** floating panel, plus `loop-command-primitives.webp`, refreshed `og-card.png`, and expanded `skills/holm-mcp/SKILL.md`.
+- **v1.3.1 — Non-Activating Floating MCP Decision Panel Fix** *(Released)*
+  - Added `.nonactivatingPanel` and `becomesKeyOnlyIfNeeded = true` on `McpDecisionPanelController` with `orderFrontRegardless()` so incoming `request_human_decision` panels float visibly without stealing keyboard focus from your terminal or editor.
+- **v1.4.0 — First-Minute UX & Shell Focus** *(Current)*
+  - **Zero-model progressive disclosure & First-Minute Welcome Card**: Hide unconfigured BYOK model/TalkBar/`Shape` clutter on macOS by default (auto-revealed once any model is configured; iOS untouched), and add the dismissible **Agent Shell Ready** Welcome Card with 1-click CLI copy pills and an in-process `"Try a Live Panel"` preview (no SQLite writes).
+  - **Recent Decisions desk & window activation**: Added read-only resolved panel history (`list_recent_mcp_panel_requests`) across storage, UniFFI, and macOS sidebar **Recent Decisions**, plus `onOpenIsland` bringing the main window to the front.
+  - **Smart defaults & zero-key CLI**: Added `choice_cards` native hex `swatches` (with deterministic `#RRGGBB` auto-extraction), 4 domain `preset` profiles (`compare_options`, `visual_qa`, `blast_radius_gate`, `architecture_brief`), `holm demo`, and read-only-by-default `holm setup claude-code`. Developer ID notarization and Intel Mac builds remain future work.
 
 ---
 

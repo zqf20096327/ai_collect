@@ -20,6 +20,7 @@
   <a href="#ai-with-your-own-key"><b>AI</b></a> &nbsp;|&nbsp;
   <a href="#api-and-integrations"><b>API</b></a> &nbsp;|&nbsp;
   <a href="#architecture"><b>Architecture</b></a> &nbsp;|&nbsp;
+  <a href="#contributors"><b>Contributors</b></a> &nbsp;|&nbsp;
   <a href="README.ko.md"><b>한국어</b></a>
 </p>
 
@@ -272,7 +273,7 @@ pnpm test                                               # unit tests: shared, se
 cd e2e && NC_BASE=http://127.0.0.1:5173 node smoke.mjs  # end-to-end, one script per area
 ```
 
-The end-to-end scripts drive Google Chrome (default macOS path in `e2e/lib.mjs`) against a dev server. The images in
+The end-to-end scripts use the installed Google Chrome through Playwright's `channel: 'chrome'` on each platform. Set `NC_CHROME` to an explicit browser executable path when Chrome is not found automatically. The images in
 this README come from `scripts/readme/` (capture, then build the assets).
 
 ## How it was built
@@ -282,10 +283,22 @@ block-based workspace app? A lead Claude Code session split the work into areas 
 and end-to-end tests as guardrails. The story is in [docs/how-it-was-built.md](docs/how-it-was-built.md). Litpage is a
 research and demonstration project and is provided as is.
 
-## Contributing
+## Contributors
 
-Issues and pull requests are welcome. Please open an issue before starting a feature or a large change.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development and pull request guidelines.
+Thanks for helping make Litpage better. These cards show who helped and what they did.
+
+<!-- contributors:start -->
+<p align="center">
+<a href="https://github.com/litmers-dev/litpage/pull/16"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/ayushkli86-dark.svg"><img src="docs/assets/contributors/ayushkli86-light.svg" width="264" alt="Ayush Katuwal: Made end-to-end tests launch on any OS"></picture></a>
+<a href="https://github.com/litmers-dev/litpage/pull/7"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/ucsurf-dark.svg"><img src="docs/assets/contributors/ucsurf-light.svg" width="264" alt="Ugur Celik: Found missing permission checks"></picture></a>
+<a href="https://github.com/litmers-dev/litpage/pull/4"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/eungjin-cigro-dark.svg"><img src="docs/assets/contributors/eungjin-cigro-light.svg" width="264" alt="eungjin-cigro: Set up automatic deployment"></picture></a>
+<a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/you-dark.svg"><img src="docs/assets/contributors/you-light.svg" width="264" alt="Your card here: Bug reports, docs and ideas count too"></picture></a>
+</p>
+<p align="center"><sub>Maintained by <a href="https://github.com/yeongjunyoo">Yeongjun Yoo</a></sub></p>
+<!-- contributors:end -->
+
+Bug reports, docs, translations and ideas belong here too. Please open an issue before starting a feature or a large change.
+See the [contribution guide](CONTRIBUTING.md) for ways to get started.
 
 ## License
 

@@ -87,6 +87,67 @@ Thresholds set on held-out training photos and applied once to the test set:
 4. **Crop is easy, disease is hard.** The model knows the crop in 87% of photos; about half of the remaining errors are
    between diseases of the same crop (for example, two leaf spots on tomato).
 
+## Use it: a leaf photo in, advice out
+
+The evaluated model, as a tool a farmer or a field officer can use. It runs on a laptop, offline after a one-time
+50 MB download, and prints a message ready to paste into WhatsApp.
+
+```bash
+pip install -e ".[advisor]"
+python -m farmadvice.advisor leaf.jpg                    # English
+python -m farmadvice.advisor leaf.jpg --lang ur-roman    # Roman Urdu
+python -m farmadvice.advisor --examples                  # 3 test photos + a check against the exported model
+```
+
+- **The decision is the evaluated one.** The ONNX export of the 3-seed ensemble and its thresholds come from the
+  same files as the browser demo (Space `MHkhan50/leaf-check`). At or above the 90% threshold the disease is named
+  (right 90% of the time on the clean test set, half of the photos); above the 80% threshold it says "probably,
+  confirm with an agronomist"; below, it does not name a disease and refers the photo.
+- **Advice cards** for all 28 classes, in English and Roman Urdu (`src/farmadvice/advice_cards.json`): what it is
+  (fungus, bacterium, virus, water mould or pest) and the first steps that need no chemical. For sprays, every card
+  sends the farmer to an agronomist or a registered dealer and the product label; no product or dose is named.
+- **Late blight is urgent**, even when the model is unsure between it and a milder disease (probability 0.2 or
+  more), because it can destroy a field in days.
+- Every message says what the model does **not** know: it has not been trained on wheat, cotton or rice.
+
+### Fit for Pakistan: what is missing
+PlantDoc covers tomato, potato, maize and pepper, which are grown in Pakistan, but not the main field crops.
+Before offering this to farmers in Punjab, the next steps are: wheat rust and cotton leaf curl photos with
+agronomist labels, Urdu-script and voice messages, and delivery through WhatsApp (the business agent ULAK can
+carry the message).
+
+### On WhatsApp
+
+The same adviser answers farmers on WhatsApp through
+[ULAK](https://github.com/MHKhan50/ulak-whatsapp-agent), the WhatsApp business agent: a seed or fertiliser
+dealer's pack with `photo_advice: leaf` turns a farmer's leaf photo into a drafted reply in the farmer's language,
+which a person at the dealer checks and sends. Nothing goes to the farmer without that approval.
+
+## Version 2: wheat, cotton and rice (training)
+
+Version 1 does not know the crops Punjab farmers grow most. Version 2 trains one model on PlantDoc's 13 crops plus
+wheat, cotton and rice, with the same recipe (EfficientNet-B0, three seeds, the same "ask an agronomist"
+thresholds), so both versions are compared on the same PlantDoc test photos. Its results will be added here once
+the run has finished and been checked; until then the adviser and the demo use version 1.
+
+| Crop | Dataset (CC BY 4.0) | Original photos | Classes |
+|---|---|---|---|
+| Wheat | Disease Dataset of Wheat, [doi:10.17632/5gc7hwydwg.1](https://doi.org/10.17632/5gc7hwydwg.1) | 1,603 | black point, fusarium foot rot, leaf blight, wheat blast, healthy |
+| Cotton | SAR-CLD-2024, [doi:10.17632/b3jy2p6k8w.2](https://doi.org/10.17632/b3jy2p6k8w.2) | 2,137 | bacterial blight, leaf curl virus, herbicide damage, jassid damage, leaf reddening, leaf variegation, healthy |
+| Rice | RiceLeafBD, [doi:10.17632/kx9rx8p2mz.1](https://doi.org/10.17632/kx9rx8p2mz.1) | 1,555 | bacterial leaf blight, brown spot, tungro virus, healthy |
+
+Only the original photos are used: the published augmented copies are flips and rotations of the same photos and
+would put one leaf in both training and test. Near-duplicate photos are removed before the 70/15/15 split, and
+classes are read from folder names by fixed rules (`src/farmadvice/pkcrops.py`); folders that match no rule are
+reported, not guessed. All three datasets were photographed in Bangladesh, so results on Pakistani fields still need
+checking with local photos. Every new class has an advice card in English and Roman Urdu; wheat blast is always
+marked urgent.
+
+```bash
+bash scripts/launch_kaggle_v2.sh       # Kaggle notebook leaf-advisor-v2-gpu (GPU T4, about 2 hours)
+python3 scripts/train_v2.py leaf_v2    # or on a Mac or another GPU
+```
+
 ## Run
 ```bash
 bash scripts/run.sh            # data download, tests, CPU baseline (about 4 minutes)

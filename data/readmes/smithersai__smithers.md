@@ -15,7 +15,6 @@
   <a href="https://smithers.sh/docs/">Docs</a> ·
   <a href="https://smithers.sh/docs/local-quickstart/">Local Quickstart</a> ·
   <a href="https://ci.smithers.sh">Fast CI</a> ·
-  <a href="https://bazel.smithers.sh">Bazel Guide</a> ·
   <a href="https://smithers.sh/migration/1.0/">0.x to 1.0 Migration</a> ·
   <a href="https://smithers.sh">smithers.sh</a>
 </p>
@@ -29,6 +28,44 @@ Smithers runs coding-agent backpressure as a typed **flow** on [Effect 4](https:
 1. **Plan before running.** `Action.make` declares pure schemas without implementation code. `Flow.make` runs once in memory over inert placeholders (`Plan.Node.bindPlanned`) and builds a step graph you can print before opening a database or spending a token.
 2. **Identify steps by what they read, not where they sit.** Opt-in steps declare an `idempotencyKey`, a hard `fileBoundary`, an `implementationVersion` attested in `toLayer`, and `Action.layerCacheEnvironment`. Downstream keys hash settled upstream output bytes, so appending a step or rerunning an upstream step with identical bytes keeps eligible work instead of restarting from step 1.
 
+## Start in your terminal
+
+On macOS or Linux, run this in your project. The installer downloads and checks Node.js if needed.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/smithersai/smithers/main/packages/smithers/scripts/install-terminal.sh | sh -s -- setup
+```
+
+Review the proposed PATH change. Type **y** to add it to your shell profile, or press Enter to leave the file alone. Choose **1** to work in your project. Smithers asks before making edits or running commands.
+
+Omit `-s -- setup` to install only. If you skipped the PATH change, use `~/.smthrs/bin/smthrs` in place of `smthrs`. See [the installer guide](https://github.com/smithersai/smithers/blob/main/packages/smithers/docs/terminal-install.md) for upgrades, repair and removal.
+
+If you have no model connected, choose a login or enter a key for this session. To practice without an account, run `smthrs try`. To reuse a conversation, type [`/save-flow`](https://github.com/smithersai/smithers/blob/main/packages/smithers/docs/save-as-flow.md) in the terminal.
+
+### With npm and an existing login
+
+If you already installed Smithers with guided setup, skip the npm install command below.
+
+Run a coding agent in a repository you already have. You need Node.js 26.15.1 or later and a model login.
+
+```bash
+npm install -g @smthrs/cli@1.0.0-rc.30
+codex login
+export SMITHERS_OPENAI_AUTH=chatgpt
+cd path/to/your/repo
+smthrs code
+```
+
+The `export` line opts in to your Codex login. With a Claude Code login or a provider API key, skip both Codex lines and [connect that model](https://smithers.sh/docs/local-quickstart/#connect-a-model).
+
+Ask for something you can check:
+
+```text
+Find an untested edge case, add a test for it, then run the tests and show me the result.
+```
+
+To request confirmation explicitly, start with `smthrs code --approve ask`. Add `-c` to continue your last conversation or `-r` to choose one.
+
 ## Change a flow and keep the work
 
 Zero build step on Node.js 22.19+ (using the published release candidate and its Effect peer):
@@ -36,7 +73,7 @@ Zero build step on Node.js 22.19+ (using the published release candidate and its
 ```bash
 mkdir fix && cd fix
 npm init -y && npm pkg set type=module
-npm install @smthrs/platform-node@1.0.0-rc.29 @smthrs/flows@1.0.0-rc.29 effect@4.1.1
+npm install @smthrs/platform-node@1.0.0-rc.30 @smthrs/flows@1.0.0-rc.30 effect@4.1.1
 ```
 
 Copy `fix.ts` and the real `workspace/math.test.mjs` test file from [Change a flow and keep the work](./packages/smithers/flows/docs/guides/change-a-flow-and-keep-the-work.md):
@@ -76,10 +113,10 @@ In the five-case experiment in [How Smithers Flows work](./packages/smithers/flo
 [Smithers CI](https://ci.smithers.sh) is fast, correct CI that optimizes itself to your codebase, tracing exact file inputs to reuse unchanged checks and learning from past PRs to run likely failures first on your existing CI. Try the local preview in a trusted TypeScript checkout on Linux with working bubblewrap, Git, the Node.js release in [the quickstart](https://ci.smithers.sh/docs/getting-started/quickstart) and your project’s tools.
 
 ```bash
-bunx smithers-ci@1.0.0-rc.29 --commits 10
+bunx smithers-ci@1.0.0-rc.30 --commits 10
 ```
 
-Keep the version pin so every run uses the same CLI. Use `npx smithers-ci@1.0.0-rc.29 --commits 10` with npm.
+Keep the version pin so every run uses the same CLI. Use `npx smithers-ci@1.0.0-rc.30 --commits 10` with npm.
 
 A full run needs at least 11 first-parent commits. Smithers uses one for warmup and measures the next ten. Check [which jobs ran](./packages/ci/docs/getting-started/quickstart.md) and whether their results agree before comparing times. Replay exits `1` on a mismatch. A short check can take longer to record than to run again. The [benchmarks](./packages/ci/docs/about/benchmarks.md) cover specific workloads, including warm offline checks on WhatsABI and a simulation with four workers. Keep your existing checks required while comparing workflows.
 
@@ -102,7 +139,7 @@ The libraries install from npm; start with the
 ([Installation](https://smithers.sh/docs/installation/#install-the-cli)):
 
 ```bash
-npm install -g @smthrs/cli@1.0.0-rc.29
+npm install -g @smthrs/cli@1.0.0-rc.30
 ```
 
 ## Get started

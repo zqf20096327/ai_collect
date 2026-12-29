@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="README.en.md">English</a> · <strong>简体中文</strong>
+  <a href="README.en.md">English</a> · <strong>简体中文</strong> · <a href="https://www.sydxky.cn/detail.php?id=1845">HAP Store</a>
 </p>
 
 ---
@@ -97,7 +97,7 @@ DSH Harmony 以 ArkUI 构建单一原生工作空间：会话、工作过程、�
 
 ### 1. 安装 App
 
-从 [Releases](https://github.com/stlin256/DSH-Harmony/releases) 下载最新的社区版 HAP（`DSH-Harmony-<版本>-community-arm64.hap`），适用于 HarmonyOS 7 / API 23+ 的 ARM64 手机与平板。
+从 [HAP Store](https://www.sydxky.cn/detail.php?id=1845)（社区应用分发平台）或 [GitHub Releases](https://github.com/stlin256/DSH-Harmony/releases) 下载社区版 HAP（`DSH-Harmony-<版本>-community-arm64.hap`），适用于 HarmonyOS 7 / API 23+ 的 ARM64 手机与平板。
 
 在已开启开发者模式与 USB 调试的设备上，用 DevEco Studio 或 HarmonyOS SDK 自带的 `hdc` 安装：
 

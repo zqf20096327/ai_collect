@@ -83,7 +83,7 @@ On v2, `/pause` interrupts the run and pauses its queue in the current view. Res
 
 ### Dictation with Handy or Hex
 
-Install and configure [Handy](https://github.com/cjpais/Handy) or [Hex](https://github.com/anomalyco/hex) to enable the microphone button. Start the app yourself, then click the mic to start or finish dictation; right-click to cancel. The app inserts the text into the focused composer. Varro never launches either app or changes its settings.
+Open [Handy](https://github.com/cjpais/Handy) or [Hex](https://github.com/anomalyco/hex) and click the mic to dictate. With a supported local Hex model, a short pause adds each phrase to your draft. The mic stays on so you can keep speaking. Click again to finish or right-click to cancel.
 
 Both integrations require a local desktop extension host, not SSH, WSL, or containers. See [dictation setup](https://github.com/koltyakov/varro/blob/main/docs/usage.md#dictation-with-handy-or-hex) for app detection and CLI requirements.
 
@@ -153,7 +153,7 @@ Global configuration reloads when OpenCode is idle. Project changes may need `Va
 
 - [VS Code](https://code.visualstudio.com/) or [VSCodium](https://vscodium.com/) 1.107 or newer
 - [Node.js](https://nodejs.org/) 22.22.2+ on Node 22, or Node 24.15.0+
-- [OpenCode v2 CLI](https://opencode.ai/docs/) 2.0.6+ recommended, or [v1 CLI](https://opencode.ai/v1/docs/) 1.17.0+, on `PATH` or configured through `varro.server.command`. Tested with v2 2.6.7 and v1 1.19.6
+- [OpenCode v2 CLI](https://opencode.ai/docs/) 2.0.6+ recommended, or [v1 CLI](https://opencode.ai/v1/docs/) 1.17.0+, on `PATH` or configured through `varro.server.command`. Tested with v2 2.7.0 and v1 1.19.6
 - A trusted, non-virtual workspace. Remote workspaces run Varro and OpenCode on the remote extension host
 
 ## Documentation

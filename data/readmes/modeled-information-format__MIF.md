@@ -63,6 +63,9 @@ specification with its own identity model and governance, pinned to OKF v0.1 in
 
 ## Quick Start
 
+To build and check a small bundle step by step, follow the
+[tutorial](./docs/TUTORIAL-first-bundle.md).
+
 A minimal concept (canonical markdown):
 
 ```markdown
@@ -108,8 +111,9 @@ python scripts/mif_convert.py emit-jsonld examples --out-dir jsonld
 The converter carries MIF's own fields and everything under `extensions`. A
 top-level key that is not a MIF field is not carried: `to-jsonld`,
 `to-markdown` and `emit-jsonld` print a warning on standard error that names
-it. Add `--strict` to make them exit 1 and write nothing instead. Put data
-that MIF does not define under `extensions`.
+it. `to-markdown` does the same for other data that Markdown cannot hold, such as an extra
+class in `@type` or an extra prefix in `@context`. Add `--strict` to make them exit 1 and
+write nothing instead. Put data that MIF does not define under `extensions`.
 
 ## Key Features
 
@@ -191,6 +195,7 @@ definition of every property is [`schema/mif.schema.json`](./schema/mif.schema.j
 | `citations` | Citation references with rich metadata | [Citations](./docs/SCHEMA-REFERENCE.md#citations) |
 | `summary` | Compressed content summary (max 500 chars) | [Compression](./docs/SCHEMA-REFERENCE.md#compression-level-3) |
 | `compressedAt` | When compression was applied | [Compression](./docs/SCHEMA-REFERENCE.md#compression-level-3) |
+| `documents` | Source documents that travel with the concept, by reference (level proposed in ADR-025) | [Specification §4.5](./SPECIFICATION.md#45-properties-and-documents) |
 | `extensions` | Provider-specific extension data | [Extensions](./docs/SCHEMA-REFERENCE.md#extensions) |
 
 ## LLM-friendly documentation
@@ -206,9 +211,16 @@ alongside `llms-full.txt` (full corpus) and `llms-small.txt` (condensed):
 
 ## OKF conformance & validation
 
+The scripts need Python 3.12+ and `pip install pyyaml jsonschema rfc3987`. `okf_validate.py` checks
+the OKF rules. The required MIF fields, such as `id`, are checked by the JSON Schema.
+
 ```bash
 # OKF conformance + relationship sync + lossless round-trip
 python scripts/okf_validate.py
+
+# The same for your own bundle, and each concept against its ontology. The folder holds the
+# *.ontology.yaml files, for example a checkout of the ontologies repository
+python scripts/okf_validate.py <bundle> --ontologies <folder>
 
 # Lossless markdown -> json-ld -> markdown round trip
 python scripts/mif_convert.py roundtrip examples profiles/ai-memory/examples
@@ -222,13 +234,20 @@ npx ajv validate -s schema/mif.schema.json -r "schema/definitions/*.schema.json"
 ```
 
 See [docs/okf-conformance.md](./docs/okf-conformance.md) for the pinned OKF v0.1
-criteria and the MIF → OKF mapping.
+criteria and the MIF → OKF mapping. Its [section 4](./docs/okf-conformance.md#4-the-check-against-an-ontology)
+explains what `--ontologies` reports.
 
 ## Examples
 
 The [examples/](./examples/) directory is a generalized (non-memory) core bundle
 demonstrating the three base types with body-link relationships. Memory-flavored
-examples live under [profiles/ai-memory/examples/](./profiles/ai-memory/examples/).
+examples live under [profiles/ai-memory/examples/](./profiles/ai-memory/examples/), and
+concepts of three domains under [docs/examples/memories/](./docs/examples/memories/).
+Most links in those two folders lead to files that are not there, because they show single
+concepts. A broken link is allowed, so `okf_validate.py` warns about each one and passes. Of
+the three domains, `k12-educational-publishing` has no published ontology, and the examples of
+the other two were written for earlier versions of theirs. With `--ontologies` and the published
+ontologies, that folder therefore fails.
 The one exception is [examples/container/](./examples/container/): worked
 `*.corpus.json` Container Profile transport envelopes (ADR-021) —
 not part of the bundle's concept graph (they are invisible to the `*.md`
@@ -239,16 +258,8 @@ instead.
 
 Memory-specific material — forgetting-curve decay tuning, episodic *session*
 framing, recall-oriented embeddings, and migration guides for Mem0, Zep, Letta,
-Subcog, and Basic-Memory — lives in the AI Memory profile:
+Subcog, Basic-Memory, and MemPalace — lives in the AI Memory profile:
 [profiles/ai-memory/](./profiles/ai-memory/).
-
-## Migration
-
-Upgrading a `0.1.0-draft` bundle? See [MIGRATION.md](./MIGRATION.md) and run:
-
-```bash
-python scripts/migrate_0_1_to_1_0.py <old-bundle> <new-bundle>
-```
 
 ## Specification
 

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/RobbsLuo/Coding2API/actions/workflows/ci.yml/badge.svg)](https://github.com/RobbsLuo/Coding2API/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RobbsLuo/Coding2API)](https://github.com/RobbsLuo/Coding2API/releases) [![License: MIT](https://img.shields.io/github/license/RobbsLuo/Coding2API)](LICENSE) [![Image](https://img.shields.io/badge/image-ghcr.io%2Frobbsluo%2Fcoding2api-blue)](https://github.com/RobbsLuo/Coding2API/pkgs/container/coding2api)
 
-把 14 个内置渠道（见 `KNOWN_PROVIDERS`，generic 不计入；CodeBuddy / WorkBuddy Code 国内 / 国际、TRAE SOLO、OpenCode Zen、OpenCode Go、Kilo、Qoder、CodeArts、OfficeAce、小浣熊、灵犀、GitHub Copilot、Qwen Code、MiniMax Code）与可选的通用 OpenAI 兼容上游，统一封装成 OpenAI 兼容 API：公共凭证池、统一模型名、自动调度、按人用量统计。
+把 15 个内置渠道（见 `KNOWN_PROVIDERS`，generic 不计入；CodeBuddy / WorkBuddy Code 国内 / 国际、TRAE SOLO、OpenCode Zen、OpenCode Go、Kilo、Qoder、CodeArts、OfficeAce、小浣熊、灵犀、GitHub Copilot、Qwen Code、MiniMax Code、Kiro）与可选的通用 OpenAI 兼容上游，统一封装成 OpenAI 兼容 API：公共凭证池、统一模型名、自动调度、按人用量统计。
 
 > 渠道更名：CodeBuddy 已于 2026-12-14 官方改名为 **WorkBuddy Code**（5.0 于 12-15 发布）；本文其余处显示名统一写作「CodeBuddy / WorkBuddy Code」，**provider id 不变**，仍为 `codebuddy` / `codebuddy_intl`（DB / 配置向后兼容）。
 
@@ -296,6 +296,10 @@ GENERIC_CHANNELS=groq=https://api.groq.com/openai/v1;minimax=https://api.minimax
 - **多渠道**（`GENERIC_CHANNELS`）：`名字=端点[#协议]` 用 `;` 分隔，每个实例是一条**独立渠道**——独立统计键、独立节流桶、独立 `@名字` 后缀、独立凭证池、独立 `PROVIDER_PROXIES` 条目。名字即渠道 id，须匹配 `[a-z][a-z0-9_-]*`、不得与内置渠道重名、不得叫 `generic`（内置那条请用 `GENERIC_API_ENDPOINT`）。端点走与内置那条**同一份**白名单校验（`GENERIC_ALLOWED_ENDPOINTS` 对全部实例生效，看到的是剥掉后缀的纯端点），`GENERIC_MODELS` 静态表也共用。ToS 评级沿用 `generic` 的 green。管理台的导入下拉会列出这些名字（后端 `GET /api/credentials` 的 `generic_providers` 下发，前端不穷举）。
 - **可选协议后缀**：缺省 `#openai`（存量配置行为不变）。写 `#anthropic` 时出站改打 `{端点}/v1/messages`，鉴权换 `x-api-key` + `anthropic-version: 2023-06-01` 头、体按 Messages 形状（`system` / `max_tokens` 顶层字段），响应折回中立事件后照旧对外发 OpenAI 形状——用于只给 Anthropic 原生出口的官方套餐（MiniMax M Plan 的 `https://api.minimax.io/anthropic`、Command Code 等）。这类实例没有向量端点。非 `openai` / `anthropic` 的后缀在配置解析期就报中文错误、服务不启动。
 
+### Kiro（`kiro`）
+
+Kiro（AWS CodeWhisperer 血统，PROPOSAL §8.2 P1 → 已接）。AWS EventStream 事件流（`runtime.*.kiro.dev/generateAssistantResponse`）+ AWS Builder ID 设备码 + PKCE（AWS SSO OIDC：`client/register` → `device_authorization` → `token`）。登录走 `poll` 轨（`app.state.upstream_auth["kiro"]`），刷新走 `client.refresh`（带注册客户端 `clientId`/`clientSecret`）；无公开模型目录 / 额度接口，模型用内置静态表、额度判「未知」。**仅接入部署方自有账号**，AWS 条款禁止共享 / 转售。协议契约见 `src/provider/fixtures/kiro/`，回放见 `tests/provider/kiro/`。手工 `{"access_token": "…"}` 导入亦可。
+
 ### 按渠道出站代理（可选）
 ```
 PROVIDER_PROXIES="codebuddy=http://127.0.0.1:7890;qoder=socks5://127.0.0.1:1080"
@@ -490,7 +494,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 - **请求 ID**：响应带 `X-Request-ID`，入站合法沿用否则自生成（`[A-Za-z0-9._:-]`、1–128 字符）；落 `usage_events.request_id`，**不透传上游**。
 - **配额余量响应头**（COD-195 / COD-210）：成功响应（status < 400）在带 API Key 且该 Key 的 `quota` 配了请求数上限时补 `x-ratelimit-limit-requests` / `x-ratelimit-remaining-requests` / `x-ratelimit-reset-requests`，配了 token 上限时再补 `x-ratelimit-limit-tokens` / `x-ratelimit-remaining-tokens` / `x-ratelimit-reset-tokens`（`reset` 是 OpenAI 口径的时长字符串如 `45s` / `1m30s`）。口径与配额准入同源同窗口：`rpm` / `tpm` 用一分钟滑动窗口（含在途请求与在途 token 估算），`daily_requests` / `daily_tokens` 用当日窗口（北京时间自然日，与判定同一次聚合查询）；`tpm` 与 `daily_tokens` 同配时只发一组 tokens 头、取更紧的 `tpm`。无 Key 的 Playground 会话、配额全关、只配成本/并发的 Key **不发**任何 `x-ratelimit-*` 头；某组算不出来（未配置或当日聚合失败）就只缺那一组，不影响另一组；失败响应不发（仍只有 `Retry-After`），上游同名头一律剥离。
 - **尝试链响应头**（`EXPOSE_UPSTREAM_HEADERS=true` 才开，默认关）：`X-Upstream-Attempts` = 本次请求实际用过的凭证数，`X-Upstream-Degraded` = 是否走了 `MODEL_FALLBACK_GROUPS` 回退。关闭时中间件主动剥离同名头（含上游或中间盒回传的伪造值）。默认关的原因：这两个头等于把账号池规模、成本与路由指纹递给调用方。流式场景只反映**发响应头之前**的尝试，首帧之后的轮换无法回改已发出的头。
-- **内容拒绝冻结**：上游内容安全拒绝（当前只识别 CodeBuddy `11128`）不换号、不冷却，按发起者（用户名优先，无用户名用 API Key id）记一次。**明细单列 `content_rejected`**（受控白名单，**不进成功率分母**——这是用户内容的问题而不是上游失败，故它在 `usage_hourly` 的 `requests` 里记 0，成功率与图表口径都不含它；逐行计数仍走失败归因，便于申诉取证）。`scripts/cleanup_invalid_stats.py` 只清 `invalid_request`，并额外排除 `access_freezes` 在同 provider、同窗口（`FREEZE_WINDOW_SECONDS`，默认 60 秒）有命中的组，避免历史 `invalid_request` 行被当白打清除。`ACCESS_FREEZE_THRESHOLD=N`（默认 `0` = 只记录）达到后对该「发起者 × 渠道」在发往上游前回 `403 provider_access_frozen`；`GET /api/access-freezes` 看命中与冻结状态，`POST /api/access-freezes/unfreeze` 解冻（operator+，写审计）。命中记录按明细同保留期（`RETENTION_DAYS`，默认 45 天）回收，列表在 SQL 侧过滤分页。
+- **内容拒绝冻结**：上游内容安全拒绝（当前只识别 CodeBuddy `11128`）不换号、不冷却，按发起者（用户名优先，无用户名用 API Key id）记一次。**明细单列 `content_rejected`**（受控白名单，**不进成功率分母**——这是用户内容的问题而不是上游失败，故它在 `usage_hourly` 的 `requests` 里记 0，成功率与图表口径都不含它；逐行计数仍走失败归因，便于申诉取证）。**`content_rejected` 明细默认永久保留（不随 `RETENTION_DAYS` 回收），清理脚本仅可显式 `--yes` 且先确认备份后删除**（COD-358）。`scripts/cleanup_invalid_stats.py` 只清 `invalid_request`，并额外排除 `access_freezes` 在同 provider、同窗口（`FREEZE_WINDOW_SECONDS`，默认 60 秒）有命中的组，避免历史 `invalid_request` 行被当白打清除。`ACCESS_FREEZE_THRESHOLD=N`（默认 `0` = 只记录）达到后对该「发起者 × 渠道」在发往上游前回 `403 provider_access_frozen`；`GET /api/access-freezes` 看命中与冻结状态，`POST /api/access-freezes/unfreeze` 解冻（operator+，写审计）。命中记录按明细同保留期（`RETENTION_DAYS`，默认 45 天）回收，列表在 SQL 侧过滤分页。
 - **Credit**：CodeBuddy / WorkBuddy Code = 上游真值；TRAE 按官方单价推算并标 `≈`（`src/provider/trae/pricing.py`，未收录不推算）。历史用 `scripts/backfill_trae_credit.py` 补。
 - **TRAE 缓存不再上报**：TRAE 自 2026-10 起 `cache_read_input_tokens` 恒 0 / `prompt_cache_pool_record` 恒 null，但**缓存折扣仍生效**。本服务把这类「未上报」记为 NULL（不撒谎），报表缓存率显示 **`≈` 推算值**（数据仍是 NULL，不算作已上报），积分 / 成本按**可校准的假定命中率**估算（`TRAE_ASSUMED_CACHE_RATIO`，默认 `0.95`，来自生产 `credit_events` 余额差实测）。后台「缓存命中率校准」任务每 `CACHE_RATIO_INTERVAL_MINUTES`（默认 6h）用近 7 天余额差对 token **整窗合并**反推实际命中率（按 UTC 天切会让余额差与 token 错位），漂移 ≥0.01 才回写配置。**历史明细**用 `scripts/normalize_trae_cache.py` 一次性把分界之后的 0 置 NULL（预览默认，`--apply` 写库），再跑 `backfill_trae_credit.py --apply` / `backfill_cost.py --provider trae --apply` 按假定比例重算过去高估的积分与成本（限定渠道，避免顺带按今天口径改写其他渠道历史成本）。
 - **成本（估算 ≈）**：token × 公开刊例价，非上游真实扣费。`(输入−命中)×输入价 + 命中×缓存价 + 输出×输出价` 折 USD → 写入时按 `USD_CNY_RATE` 折 CNY，历史不重算。匹配不到就不计（成本是下限），渠道分发代号按显式等价规则归到基础模型。总览同时给出 `unpriced_requests`（拿到 token 但价表无该模型的请求数，与成本同时间窗 / 同作用域），成本卡提示行展示它：成本为 0 可能是「没定价」而非「真免费」。**缓存命中率**：命中 token ÷ **已上报缓存明细的输入 token**（1 位小数）。未上报的渠道 / 请求不进分母（否则一篇大输入就把全场命中率拉成 0），全部未上报或分母 0 → `—`。
@@ -498,10 +502,10 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 - **压缩收益面板**：触发次数（tool 输出 / 上下文体裁剪）、省下的字符与 token（下界估算）、同期前缀缓存命中率、两个压缩开关状态，同屏展示。省 token 必须与缓存代价一起看，否则无法判断「该开还是该关」；`GET /api/stats/compression?since=&until=`（operator+，按小时桶汇总，与总览同时间窗；不传两端为终身累计）。小时桶与终身累计落盘到 `DATA_DIR/compress_buckets.json`（60s 节流、退出补写），重启续接、保留 45 天。
 - **失败明细可被运维脚本删除（不可逆）**：失败归因直接聚合明细里 `ok=0` 的行，没有独立表可清——所以「失败面板为什么是空的」「历史成功率为什么变过」，先查是不是有人跑过删明细脚本，而不是统计口径变了。三个脚本都**真删** `usage_events` 的 `ok=0` 行（成功行不动），并在同一事务里重算 `usage_hourly` / `usage_hourly_dim`、清掉本次删除覆盖的小时里已无明细对应的孤儿行：
   - `scripts/cleanup_invalid_stats.py`：保守判定，只删「本上游对该模型从无成功、另一上游有成功」的 `invalid_request` 组；确认参数 `--apply`。
-  - `scripts/purge_failure_stats.py`：按 `--provider` / `--error-type` / `--days` 显式条件删；`--all` 无条件删全部失败明细，最危险，必须 `--apply --yes` 同时确认。`--days` 切点整点向上对齐；明细已不全的小时跳过重算、汇总保持原值并打 warning 说明跳过原因。**`content_rejected` 是内容拒绝的逐行申诉凭证**（真实归因在 `access_freezes`）：**凡本次删除实际覆盖到它**（判定看预览分组里是否出现该 `error_type`，所以 `--provider` / `--days` 命中同样算）都在 stderr 打印警示行，`--apply` 还额外要求 `--yes`，未给则退出码 2、一条不删；显式 `--error-type content_rejected` 缺 `--yes` 在打开数据库前就拒绝。删完也说明 `access_freezes` 计数仍保留（与 `cleanup_invalid_stats.py` 对该类数据的保护口径对齐）。
-  - `scripts/cleanup_orphan_dim.py`：只清 `usage_hourly_dim` 里的孤儿失败分组，不动明细；**一次性历史修复工具**——`scripts/_common.sync_hourly` 已在每次删明细时清同一区间的孤儿，日常无需运行。确认参数 `--apply`。另会清理模型名**精确等于**白名单（`does-not-exist`）的历史测试/压测行（`usage_events` / `usage_hourly` / `usage_hourly_dim` 三表一并删，不做模糊匹配，不动其他模型）；默认 `--dry-run` 只列出候选与计数。后续压测/联调请使用独立库或独立 Key，避免把测试流量写进生产库、污染失败归因面板。
+  - `scripts/purge_failure_stats.py`：按 `--provider` / `--error-type` / `--days` 显式条件删；`--all` 只允许预览，实际清理必须显式指定 `--provider` 和 `--error-type`（避免误删全部历史失败），审计与备份照旧。`--days` 切点整点向上对齐；明细已不全的小时跳过重算、汇总保持原值并打 warning 说明跳过原因。**`content_rejected` 是内容拒绝的逐行申诉凭证**（真实归因在 `access_freezes`）：**凡本次删除实际覆盖到它**（判定看预览分组里是否出现该 `error_type`，所以 `--provider` / `--days` 命中同样算）都在 stderr 打印警示行，`--apply` 还额外要求 `--yes`，未给则退出码 2、一条不删；显式 `--error-type content_rejected` 缺 `--yes` 在打开数据库前就拒绝。**`content_rejected` 明细默认永久保留**（保留期任务 `purge_expired` 也不回收，不设自动过期天数）；确需删除时警示会提示先确认数据库备份，`--yes` 才放行。删完也说明 `access_freezes` 计数仍保留（与 `cleanup_invalid_stats.py` 对该类数据的保护口径对齐）。
+  - `scripts/cleanup_orphan_dim.py`：只清 `usage_hourly_dim` 里的孤儿失败分组，不动明细；**一次性历史修复工具**——`scripts/_common.sync_hourly` 已在每次删明细时清同一区间的孤儿，日常无需运行。确认参数 `--apply`。另会清理模型名**精确等于**白名单（`does-not-exist`）的历史测试/压测行（`usage_events` / `usage_hourly` / `usage_hourly_dim` 三表一并删，不做模糊匹配，不动其他模型）；默认 `--dry-run` 只列出候选与计数。`glm-latest` 是真实渠道模型（kilo 成功行），**不进白名单、保留其统计**（COD-357）；后续压测/联调请使用独立库或独立 Key，避免把测试流量写进生产库、污染失败归因面板。
   - `scripts/cleanup_stale_blocked.py`（**第四个清理脚本**）：真删的是 **`credential_model_cooldowns`** 里 `reason='blocked'` 且「该渠道的模型目录（`data/model_catalog.json`）里没有这个模型」的行（那种行是请求扇出留下的噪声：该渠道本来就没有这个模型，缓存拦不到任何东西）。它不碰 `usage_events`、不改汇总。默认只预览，确认参数 `--apply`（先备份再删除，备份失败不删且非 0 退出）；取证只看 `credential_model_cooldowns`，四态与退出码和其余三个一致，无目录快照=无判据，按「无数据·无法判定」处理。预览/执行时还会额外列出「仍在生效、非 `blocked` 的模型冷却」（额度探测 / 限流产生，本脚本按设计不清理，删除会让调度器重撞同一批失败），供运维判断 cooldown 是否反复触发——反复出现时人工确认对应凭证的额度探测失败原因（COD-343）。
-  - 四个脚本默认**只预览、不写库**，确认后再加 `--apply`（写库前备份；`purge_failure_stats.py --all` 另需 `--yes`，`cleanup_stale_blocked.py --all` 只删「目录里有」的负缓存、无 `--yes`）。删除不可逆：失败明细没了，救援数（`failures − rescued`）一并丢失，该小时的 `requests` 会下降、成功率会「变好」——这是删数据的必然结果。`--apply` 会与删除同事务写一条审计（动作 `stats.purge_failure` / `stats.cleanup_invalid` / `stats.cleanup_orphan_dim` / `stats.cleanup_stale_blocked`，`actor` 记 `system:script:<脚本名>`，`detail` 含基础八键 `filter` / `deleted` / `now` / `backup` / `db` / `groups` / `range` / `script`，`purge_failure_stats.py` 另有可选键 `skipped_hours`（ISO8601 UTC 小时串，无跳过为 `[]`；回答「哪些小时的汇总没跟着明细一起变」），其中 `db` 与 `backup` 都是绝对路径且同目录、`groups` 记命中分组与各分组删除数、`range` 记筛选下界与命中时间范围、`script` 记脚本名）——「删的是哪个库、删了什么、按什么条件、备份是哪份」直接查 `audit_events` 即可回答（`select action, detail from audit_events where action like 'stats.%'`），回滚仍靠那条备份（路径就在 `detail.backup` 里）。
+  - 四个脚本默认**只预览、不写库**，确认后再加 `--apply`（写库前备份；`purge_failure_stats.py --all` 只允许只读预览、不能叠加 `--apply`，实际清理必须显式指定 `--provider` 和 `--error-type`；`cleanup_stale_blocked.py --all` 只删「目录里有」的负缓存、无 `--yes`）。删除不可逆：失败明细没了，救援数（`failures − rescued`）一并丢失，该小时的 `requests` 会下降、成功率会「变好」——这是删数据的必然结果。`--apply` 会与删除同事务写一条审计（动作 `stats.purge_failure` / `stats.cleanup_invalid` / `stats.cleanup_orphan_dim` / `stats.cleanup_stale_blocked`，`actor` 记 `system:script:<脚本名>`，`detail` 含基础八键 `filter` / `deleted` / `now` / `backup` / `db` / `groups` / `range` / `script`，`purge_failure_stats.py` 另有可选键 `skipped_hours`（ISO8601 UTC 小时串，无跳过为 `[]`；回答「哪些小时的汇总没跟着明细一起变」），其中 `db` 与 `backup` 都是绝对路径且同目录、`groups` 记命中分组与各分组删除数、`range` 记筛选下界与命中时间范围、`script` 记脚本名）——「删的是哪个库、删了什么、按什么条件、备份是哪份」直接查 `audit_events` 即可回答（`select action, detail from audit_events where action like 'stats.%'`），回滚仍靠那条备份（路径就在 `detail.backup` 里）。
 ### 积分与签到记录
 
 - **变动流水**（额度数字后下箭头）= **两次额度探测之间的净变化**，非动作归因（签到、成长、对话都改余额而上游不打日志 → 界面一律写「净变化」）。首次探测只建基线，余额没变不记，变「未知」仍记但不填变化量；留 45 天。**按账本分流**：流水带 `ledger`（`pool` / `credits`）；CodeArts 与小浣熊记 `credits`，其余 `pool`。`GET /api/credentials/{id}/credit-events?ledger=`。
@@ -550,8 +554,10 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 | `channel_dead` | 统计窗内某渠道请求数达阈值且**一次都没成功**（抓「整条渠道挂了」，不被 fallback 稀释） |
 | `checkin_failing` | 同一凭证最近连续 N 轮签到都失败（补「任务跑成功、上游业务返回失败」的盲区；按设计需网页端手动领取的 `manual_required` 行不计入、也不打断 streak） |
 | `credit_expiring` | `quota_expiry_ladder` 中到期时间落在 `QUOTA_EXPIRY_WINDOW_SECONDS` 内且剩余 > 0 的额度包，按「凭证 + 到期档位」聚合；已过期 / 剩余为 0 / 阶梯或窗口未配置时不报 |
-| `credential_restricted` | 凭证处于上游风控限制（`RESTRICTED`）的生效冷却中：凭证级不可用、health 降到 0，冷却到期前只报一次，便于换号/申诉（raccoon `200108/200109` 重登无效） |
+| `credential_restricted` | 凭证处于上游风控限制（`RESTRICTED`）的生效冷却中：凭证级不可用、health 降到 0，按 `provider:error_type` 聚合仅一条未解决告警（凭证 id 全列 detail），恢复后自动 resolve（raccoon `200108/200109` 重登无效） |
+| `provider_restricted` | 整渠道连续 72h 无成功且 `account_restricted` ≥20：critical 告警待人工确认换号/提额/临时下线，不自动下线渠道 |
 
+- **`codebuddy_intl` `network_error` 排查手册（COD-353）**：先用只读脚本复现归因（凭证 × 5 分钟桶 × 上游目标）：`uv run python scripts/failure_baseline.py --db <快照> --last-hours 24`；再按时间窗 `--since '2026-12-28 07:12:00' --until '2026-12-28 09:47:00'` 核对。**告警阈值建议**（保留原始计数，不删明细）：以历史 1–8 条/天为基线，24h 内 `codebuddy_intl` + `network_error` 超过 10 条，或连续 3 个 5 分钟窗口均出现即告警。**人工处置**（不自动轮换/删除凭证）：① 看归因明细是否集中在单一 `credential_id`（单点出口/DNS）→ 核对该凭证所在出口代理与宿主机 DNS，临时人工切换出口或停用该凭证需值班确认；② 多凭证同时命中且同模型 → 按上游/本机网络抖动处理；③ 归因到单凭证但该号 `health`/`err_count` 未变（`NETWORK` 零惩罚）时，注意会话粘性会持续复用该号；如确认该号出口不可用，值班人工暂停该凭证并在恢复后 `revive`。
 - **静默窗**：同一 `(规则, 对象)` **一整个告警周期只落库 / 推送一次**：确认恢复（写 `resolved_at`）前，投递成功（或未配置外推渠道、仅站内）的告警无论过多久都只折算为 `suppressed`，不再产生「提醒行」；webhook 投递失败时不写入抑制标记，按静默窗限速重投直到成功；`ALERT_SILENCE_MINUTES` 只是额外下限（0 = 显式关闭抑制、每轮照常落库，调试用）；恢复后再次命中才重新落一行。此前按静默窗每 30 分钟放行一条提醒行，持续数小时的状态（`credit_expiring` / `task_failed`）会把 `/api/alerts` 刷出几百条未恢复行。**后台失败账本**（`task_failed` 的 `quota_probe:` / `refresh:` / `model_probe:` 三元组）同一告警周期也只落一行，直到对应任务成功一轮清掉聚合。**对象展示**：`alert_events.scope` 存去重用的内部标识（`pool` / 任务 key / 凭证 id / 渠道 key）。管理台「对象」列按规则换成可读名——凭证类联查 `credentials` 取当前昵称并带渠道（`045920（灵犀）`），已删除则显示短 id +「凭证已删除」；任务告警取任务名；渠道告警取渠道展示名。
 - **签到失败只看活凭证**：`checkin_failing` 只统计 `enabled=1` 且未硬禁用的凭证——暂停/禁用的号签到任务直接跳过，事件里那段失败会一直停着，不过滤会让告警每轮命中且永不恢复。**未配侧车 / 凭证未存手机号密码**这类按设计无法自动签到的结果记为 `manual_required`（非失败）：不计入失败 streak、不触发本告警，也不让已有 streak 因它被清零；真实成功行才清零。
 - **到期额度去重**：`credit_expiring` 的 `scope` 为 `<凭证 id>:<到期 epoch>`，复用现有静默窗与落库状态：同一档位重复评估 / 重启后不重发、也不再按静默窗补提醒行，进入下一档位（新到期 epoch 进入窗口）时再报一次。
@@ -566,7 +572,7 @@ uv run python scripts/backup_db.py                 # 备份，保留 7 份
 uv run python scripts/backup_db.py --keep 14       # 保留 14 份（0 = 不清理）
 uv run python scripts/backup_db.py --out /path/dir
 ```
-**清理失败明细（`usage_events.ok = 0`）**：禁止直连生产库预览或删除，顺序固定为「快照 → 只读预览 → 人工确认 → 在快照副本上 `--apply`」。
+**清理失败明细（`usage_events.ok = 0`）**：禁止直连生产库预览或删除，顺序固定为「快照 → 只读预览 → 人工确认 → 在快照副本上 `--apply`」。筛选条件为 `--provider` / `--error-type` / `--days` / `--before`（`--before T` 为本地时间 `ts < T` 的秒级上界）。
 ```bash
 uv run python scripts/backup_db.py                                     # 1. 取生产一致性快照
 uv run python scripts/purge_failure_stats.py --db <快照> --provider qoder   # 2. 只读预览（组 / 行数 / 时间范围）
@@ -582,7 +588,7 @@ uv run python scripts/purge_failure_stats.py --db <快照副本> --provider qode
 | --- | --- | --- | --- |
 | 无数据·无法判定 | `empty_dataset` | 3 | 三表全空，本机空库证明不了任何清理结论（≠ 脚本故障） |
 | 有数据·无需清理 | `no_matches` | 0 | 有数据，本次条件一行未命中（且取值合法） |
-| 参数取值无效 | `invalid_arg` | 2 | ① 开库后校验：`--provider` 不在库内 `DISTINCT provider` 里，或 `--error-type` 不在 `CONTROLLED_ERROR_TYPES` 白名单里（拼错绝不能读成「已清理」，空库时同样如此）；② 显式 `--state` 取值不在 `empty_dataset` / `no_matches` / `matches` / `invalid_arg` 里（四脚本同口径，不抛 IndexError）——`--state` 仅用于 CI/巡检自检结论态映射，不参与数据筛选、不触发开库。**仅 `purge_failure_stats.py`** 有筛选参数必填校验，其 `--state` 取值校验排在筛选参数必填校验之后：缺筛选参数先报「必须给出 --provider / --error-type / --days / --all 之一」（同码 2），不被 invalid_arg 盖掉；其余三脚本无此必填校验 |
+| 参数取值无效 | `invalid_arg` | 2 | ① 开库后校验：`--provider` 不在库内 `DISTINCT provider` 里，或 `--error-type` 不在 `CONTROLLED_ERROR_TYPES` 白名单里（拼错绝不能读成「已清理」，空库时同样如此）；② 显式 `--state` 取值不在 `empty_dataset` / `no_matches` / `matches` / `invalid_arg` 里（四脚本同口径，不抛 IndexError）——`--state` 仅用于 CI/巡检自检结论态映射，不参与数据筛选、不触发开库。**仅 `purge_failure_stats.py`** 有筛选参数必填校验，其 `--state` 取值校验排在筛选参数必填校验之后：缺筛选参数先报「必须给出 --provider / --error-type / --days / --before / --all 之一」（同码 2），不被 invalid_arg 盖掉；其余三脚本无此必填校验 |
 | 有待清理行 | `matches` | 4 | 有数据且有待删行（预览与 `--apply` 均如此） |
 
 `matches` 用独立退出码而非 0：巡检脚本照旧 `set -e` 就能把「有待清理行」当成需要人工确认的状态，同时不会和空库的 3 混起来；`invalid_arg` 用 2（与 argparse 用法错误同码），让「参数打错」与「确实没有脏数据」按退出码即可分辨。空库与无匹配路径一律不写 `audit_events`。
@@ -960,37 +966,4 @@ launchctl print gui/$(id -u)/com.coding2api.frpc | grep -E 'state|pid'
 | `PUBLIC_BASE_URL` | `https://<隧道域名>` | TRAE 回调基址错、不下发 HSTS |
 | `HOST` | 保持 `127.0.0.1` | 隧道回源到本机回环即可 |
 
-`TRUST_PROXY`：VPS 上恰好一层 nginx 可置 `true` → Key 的 `allowed_ips` 看到真实 IP；仍需局域网直连入口则保持 `false`。
-
-## 日志
-
-应用只写 **stdout / stderr**，不写文件、不轮转。
-
-| 部署形态 | 日志到哪 | 轮转 | 需做什么 |
-|---|---|---|---|
-| Docker / compose | `docker logs coding2api` | json-file（10m × 5） | 无需操作 |
-| Linux（systemd） | `journalctl -u coding2api` | journald 自带 | 无需操作 |
-| Linux（非 systemd） | 重定向到文件 | `logrotate` | `sudo cp deploy/logrotate/coding2api /etc/logrotate.d/` |
-| macOS（launchd） | `logs/launchd.{out,err}.log` | `scripts/rotate-logs.sh` | `./scripts/install-logrotate.sh` |
-| 裸跑 | 终端 stderr | 无 | 自行重定向并轮转 |
-
-> **macOS 不要用 newsyslog**：它只做 rename 式轮转，launchd 给进程的 fd 仍指向旧 inode——轮转后继续写进已归档文件，新路径直到下次重启才出现（本机实测丢过 21.7h）。`rotate-logs.sh` 走「拷贝 → 压缩 → 截断」，与 Linux 侧 `copytruncate` 同语义。
-
-### 可用性看门狗（macOS，可选）
-
-`scripts/watchdog.sh` 每 30s 探一次 `coding2api` 容器，连续 90s 探不到运行中的实例才 `docker compose up -d`——`restart: unless-stopped` 救不了被 compose 删掉的容器（「容器已删、新容器未建」的中间态），只能靠外部拉起。正常部署的秒级 stop→create 窗口不会被打断。
-```bash
-./scripts/install-launchd.sh watchdog              # 装 com.coding2api.watchdog（渲染 plist + 加载）
-launchctl print gui/$(id -u)/com.coding2api.watchdog | grep -E 'state|last exit'
-launchctl bootout gui/$(id -u)/com.coding2api.watchdog   # 停用
-./scripts/install-launchd.sh watchdog --uninstall  # 停用并移除 plist
-```
-模板 `deploy/launchd/com.coding2api.watchdog.plist`：`StartInterval` 30s、`RunAtLoad=false`（不打扰主服务冷启动），日志 `logs/watchdog.log`（脚本自身超 5 MiB 原子自截断，`deploy/logrotate/coding2api` 也有对应段）。该任务**不写 `DATA_DIR`**，因此不受 `install-launchd.sh` 的双写防护约束——主服务在容器里跑时，看门狗恰恰是它的兜底。
-
-级别用 `LOG_LEVEL`（默认 `INFO`）；**审计日志 = INFO 级**，调到 `WARNING` 一并关掉。
-
-### 请求级结构化日志
-
-每个业务请求（`/api/*`、`/v1/*`、`/authorize`）额外一行 logfmt：
-```
-event=request request_id=9
+`TRUST_PROXY`：VPS 上恰好一层 nginx 可置 `true` 

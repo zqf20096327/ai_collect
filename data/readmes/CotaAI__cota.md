@@ -42,10 +42,16 @@ Cota 面向懂业务、愿意编辑 YAML / Markdown 并维护运行环境的开�
 
 ```bash
 cota init my-bot --template application --delegate review
-cota check --config my-bot
+cota check --config my-bot --review
+# 配好主 Bot 和子 Bot 的模型后
+cota run --config my-bot --host 127.0.0.1
 ```
 
-[创建与验收指南](docs/src/tutorial/bot-builder.md) 介绍对话、文件任务和应用三种模板。生成的 Bot 可以独立运行和分享。
+可选的 `--review` 会根据项目内容列出交付前的复核建议。建议不会影响 `--strict` 的结果。
+
+[创建与验收指南](docs/src/tutorial/bot-builder.md) 介绍对话、文件任务和应用三种模板。原生应用随 Bot 启动，访问 http://127.0.0.1:8766/ 切换示例设备并提问。已有 Web 服务也可通过 SDK 托管。
+
+[应用工具](docs/src/development/bot-app.md)用 `@app.tool` 从函数签名和文档字符串的 `Args:` 生成参数说明。工具可直接接收 `ctx: ExecutionContext`。已有业务函数需要 `User` 对象时，注册一次 [`app.bind(User, resolve_user)`](docs/src/development/bot-app.md#按类型注入业务对象)，页面和 Agent 就能复用同一个函数。模型只填写订单号等业务参数。
 
 ## 快速开始
 
@@ -231,7 +237,7 @@ policies:
 <details>
 <summary><strong>自用助手和多人服务的工具权限怎么区分？</strong></summary>
 
-默认使用全部能力（`environment.type: machine`）。不需要原生文件与 Shell 的 Bot 显式设 `environment: {type: none}`。对外提供服务时，通过 sandbox 隔离执行环境。工作目录不构成安全沙箱。权限与执行环境见 [工具接入](docs/src/concepts/tool-adapters.md)。
+自用助手默认使用 `deploy: personal`，可用 `machine` 工具操作宿主机。只需对话时可设 `environment: {type: none}`。对外服务请设 `deploy: service`，此时只允许 `none`。应用负责业务授权，部署方负责进程、文件和网络隔离。详见[工具接入](docs/src/concepts/tool-adapters.md)。
 
 </details>
 

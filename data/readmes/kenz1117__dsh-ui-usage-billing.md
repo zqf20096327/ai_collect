@@ -104,7 +104,8 @@
 
 ## 🔌 订阅与余额
 
-- **订阅额度**：自动识别 Kimi、Z.ai、OpenCode Go、MiniMax、Claude、CommandCode 等通道，展示剩余额度与重置时间；订阅模型费用记 0。
+- **订阅额度**：自动识别 Kimi、Z.ai、OpenCode Go、MiniMax、Claude、CommandCode、火山方舟 Agent Plan 等通道，展示剩余额度与重置时间；订阅模型费用记 0。
+- **订阅套餐按量折算（默认关闭）**：在「设置 → 并列显示折算额」开启后，可横向对照订阅通道若按量付费的等效支出。**实付金额、账单「实际」列、涨跌环比与每轮异常检测一律保持实付/内置目录原值**；折算额仅并列展示（侧栏括号标注并随当前币种实时汇率换算、概览副行与热力图悬停、趋势图独立对比柱、每轮纯订阅对比柱）。开启时客户端按需请求 `/api/billing/usage-stats?plan=1`；默认关闭时服务端在出口剥除折算明细字段。四套基准中，原厂官方 API 按 DeepSeek 峰谷时段分档；阿里云百炼对内置目录已收录的通义模型直接使用官方人民币价，其余模型与 OpenCode Go / OpenCode Console（按量）仅取自服务端 `models.dev` 实时目录（USD × 实时汇率，客户端无硬编码兜底，缺失时显示「基准价暂不可用」，按全天统一费率折算、不套中国法定节假日峰谷）；`models.dev` 未声明 `cache_read` 的条目按输入价 10% 估算并在界面标注。峰谷分档按三档精度独立透传并标注（逐调用实测 / 无日志历史行按会话 `byTier` 占比近似 / 无分档旧格工作日固定比例）；每轮图按整轮 `startedAt` 判单档、以 `cacheWrite: 0` 估算，混合轮次只在格级计入。
 - **官方余额**：覆盖 DeepSeek、Kimi、阶跃星辰、硅基流动、xAI、智谱 GLM、腾讯云 TokenHub，并按近 7 天消耗估算可用天数。DeepSeek 开放平台余额通过 API Key 查询。登录钱包是可选服务适配：仅当宿主注入 `deepseekAccount` 且界面提供版本、语言与时区时才查询，与 API Key 钱包分别展示。宿主启动信息可省略 `release`；缺少元数据或服务时会显示原因。此路径经桩服务验证；宿主 `0.2.3-alpha.3` 已提供该服务——未登录时该行显示「未登录」而不是 0，真实登录账号的余额读取仍待实机验收。余额差对账仅比较同一开放平台人民币钱包、同一基准之后可归属的费用；同时登录时，仅当官方 API 站点由该路由独占且没有无法区分的直连费用时才对账。来源切换、钱包不可用或费用混合无法分辨时重置基准。宿主内置的 DeepSeek 通道（`deepseek-official`）计入平台 API Key 钱包的对账；多只 API Key 钱包各自保存基准。
 - **中转与对账**：同站多 key 合并，识别 New API / Sub2API 滚动额度；自定义端点与官方余额差可和本地账本交叉验证。
 
@@ -131,12 +132,12 @@
 
 ## 🚀 快速开始
 
-当前 `main` 支持 DSH `0.1.2-alpha.1` ~ `0.4.0-rc.1`。正式版与预览版共享同一兼容矩阵：正式版使用 npm `latest`，预览版使用 `alpha`。当前 `latest` 指向 `1.8.17` 正式版（= `1.8.16` + 已验收的 `1.8.3-alpha.32` / `1.8.3-alpha.33`：issue #163 低谷队列锁陈旧锁自愈 + 宿主 `0.3.0-rc.5` 兼容声明；兼容矩阵 48 项）；`alpha` 指向 `1.8.17-alpha.1`（宿主 `0.4.0` 适配 + 湖蓝主色 + issue #162 / #164 + PR #149；兼容矩阵 52 项）。
+当前 `main` 支持 DSH `0.1.2-alpha.1` ~ `0.4.0-rc.1`。正式版与预览版共享同一兼容矩阵：正式版使用 npm `latest`，预览版使用 `alpha`。当前 `latest` 指向 `1.8.18` 正式版（= `1.8.17` + 已验收的 `1.8.17-alpha.1` / `1.8.17-alpha.2` / `1.8.17-alpha.3` + issue #170 的队列工作区分层提示：宿主 `0.4.0` 适配至 `0.4.0-rc.1`、湖蓝主色、PR #149、PR #159 订阅套餐按量折算、issue #152 排除项只读清单、issue #165 火山方舟 Agent Plan 额度；兼容矩阵 52 项）；`alpha` 指向 `1.8.18-alpha.1`（issue #171：`dsh-opencode-go` 插件直连的 OpenCode Go 订阅识别 + 折算卡的「暂无已识别的订阅用量」提示与基准名澄清；兼容矩阵 52 项）。
 
 `dsh plugin add` 需要显式 `--profile`，且建议钉具体版本号，避免包管理器的发布冷静期解析到其他版本。当前正式版安装命令：
 
 ```sh
-dsh plugin --profile web add npm:@kenz1117/dsh-ui-usage-billing@1.8.17
+dsh plugin --profile web add npm:@kenz1117/dsh-ui-usage-billing@1.8.18
 ```
 
 默认安装也可使用 `@latest`。可用 `dsh --version` 或 `npm ls -g @deepseek-ai/dsh` 确认宿主版本。
@@ -254,7 +255,7 @@ cost（CNY）= (missInput × p_input + cacheWrite × p_cacheWrite + cacheHit × 
 | 百川智能     | Baichuan M3-Plus                              |
 | 其他       | 未收录模型的统一回退定价（费用记 0）                      |
 
-> ¹ 讯飞、商汤及美团 / 面壁智能 / 小红书等未公布官方按量单价的模型，表内为估算价（`estimated`）；这些模型走订阅通道（coding / token plan / opencode）时费用记 0。订阅通道与 pi-ai 内置提供方对齐（kimi-coding、zai-coding-cn、opencode、opencode-go、qwen / xiaomi 的 token-plan 各区域变体），可按 `subscriptionProviders` 配置覆盖。
+> ¹ 讯飞、商汤及美团 / 面壁智能 / 小红书等未公布官方按量单价的模型，表内为估算价（`estimated`）；这些模型走订阅通道（coding / token plan / opencode）时费用记 0。订阅通道与 pi-ai 内置提供方对齐（kimi-coding、zai-coding-cn、opencode、opencode-go、dsh-opencode-go、qwen / xiaomi 的 token-plan 各区域变体），可按 `subscriptionProviders` 配置覆盖。
 
 新增模型：在 `src/builtin-catalog.ts` 的 `BUILTIN_MODEL_CATALOG` 追加条目（别名表 `BUILTIN_MODEL_KEY_ALIASES` 同文件维护；目录只随 node 半构建，经 `/api/billing/pricing` 由宿主下发注入客户端）。**价源口径**：海外厂商取 models.dev 实时目录原生 USD；国内厂商优先取官方 CN 价（models.dev 的 `-cn` 目录），该目录缺项时按 USD 价 × 汇率折算并在条目注释标注。存量条目的价格更正走独立的调价节点，不与扩容混在一起。
 
@@ -286,7 +287,8 @@ cost（CNY）= (missInput × p_input + cacheWrite × p_cacheWrite + cacheHit × 
 | `reconcilePath`         | `<harness home>/.dsh-usage-reconcile.json` | 余额差对账基准的绝对路径（默认根同样跟随 `DSH_HOME` / `~/.dsh`）；用官方（仅 DeepSeek 官方方向）余额当日变动与本地账本当日的官方渠道费用做交叉校验，偏差超阈值（0.3 元且 >15%）时提示核对；充值/授信/币种变化重置基准而非告警 |
 | `searchCallEstimateCny` | `0.02`                               | 联网搜索请求（`web/deepseek-search-llm-request`，日志无用量事件）的单次费用估算（人民币元）；设 0 关闭估算（调用仍计数、不计费）                            |
 | `trustedHosts`          | 未设置                                  | 反向代理场景下允许通过 Host 头校验的额外主机名（如 `['llm.example.com']`）；**缺省空 = 与历史版本行为完全一致**。仅在 peer socket 回环校验通过后才参考，只放宽「纵深防御」的第二层；精确主机名匹配（忽略大小写与端口），无后缀 / 通配符语义 |
-| `relayQuotaExclusions`  | 未设置                                  | 中转站额度探测的排除项（issue #152）：每项可写**路由名**（如 `nas`）或 **origin**（如 `http://192.168.1.10:8080`），命中的路由**完全不发探测请求**，也不在「中转站额度」面板里占位。用于只实现 OpenAI 兼容接口、没有余额/额度端点的自建网关——探测必然 404，会持续污染网关日志与错误率告警。地址与路由的 `baseURL` 做同一种归一：把面板里看到的 `http://192.168.1.10:8080/v1` 原样粘进来也命中；**精确匹配**（忽略大小写与路径），不支持通配或后缀，端口或协议不同即不同 origin。**缺省空 = 与历史版本行为完全一致** |
+| `relayQuotaExclusions`  | 未设置                                  | 中转站额度探测的排除项（issue #152）：每项可写**路由名**（如 `nas`）或 **origin**（如 `http://192.168.1.10:8080`），命中的路由**完全不发探测请求**，也不在「中转站额度」面板里占位。用于只实现 OpenAI 兼容接口、没有余额/额度端点的自建网关——探测必然 404，会持续污染网关日志与错误率告警。地址与路由的 `baseURL` 做同一种归一：把面板里看到的 `http://192.168.1.10:8080/v1` 原样粘进来也命中；**精确匹配**（忽略大小写与路径），不支持通配或后缀，端口或协议不同即不同 origin。**缺省空 = 与历史版本行为完全一致**。配置后可在「设置 → 高级 → 不探测余额的站点」查看每条排除项命中的路由数（只读清单） |
+| `volcArkCredentialRef` | 未设置                                  | 火山方舟 Agent Plan 额度查询的凭据引用名（issue #165）：指向一条凭据，值为火山引擎访问控制密钥对 `<AK>:<SK>`（STS 临时凭据写 `<AK>:<SK>:<SessionToken>`）。Agent Plan 的额度接口（OpenAPI `GetAFPUsage`）只认访问控制密钥，**不接受方舟推理 API Key**，所以不能复用路由的 key。识别到 `volcengine-agent-plan` / `ark-agent-plan` / `arkcli-agent-plan` 路由且配了本项才查询；没配时该行按「未配置」处理、不发请求。请求固定发往火山引擎官方 OpenAPI 地址，不跟随推理路由的 `baseURL` |
 
 ## 🛠 开发
 
@@ -303,7 +305,7 @@ pnpm run build     # tsc -b && tsdown，产出 lib/index.js 与 lib/client.js
 
 ## 📦 发布
 
-本包为独立 npm 包，只维护一份 `main` 代码。正式版使用非预发布版本号并切 `latest`，预览版使用预发布版本号并切 `alpha`；当前 `latest` 指向 `1.8.17` 正式版，`alpha` 指向 `1.8.17-alpha.1`，详见 [COMPATIBILITY.md](COMPATIBILITY.md)。
+本包为独立 npm 包，只维护一份 `main` 代码。正式版使用非预发布版本号并切 `latest`，预览版使用预发布版本号并切 `alpha`；当前 `latest` 指向 `1.8.18` 正式版，`alpha` 指向 `1.8.18-alpha.1`，详见 [COMPATIBILITY.md](COMPATIBILITY.md)。
 
 ```sh
 pnpm test && pnpm run build   # 发版前全量测试 + 构建
@@ -318,7 +320,7 @@ npm dist-tag add @kenz1117/dsh-ui-usage-billing@<版本> latest  # 正式版
 
 - **权限等级：high**：读取持久会话日志（文件）、访问多厂商官方 / 订阅 / 余额 / 定价 API（网络）、经凭据 seam 读取 `apiKeyEnv`（凭据）、写入 harness home 下的账本、快照与任务队列（持久状态）。插件自身**不含**命令执行 / Shell；仅用户显式入队时才经宿主创建会话并提交 Prompt，Agent 的工具调用仍由宿主原有权限与审批控制。
 - **更新通道：`user-reviewed`**：本插件具备文件 / 网络 / 凭据能力，DSH STORE 采用每次安装需本机人工确认的通道；安装前请复核仓库、固定 Commit、生命周期脚本与影响范围。
-- **兼容范围**：当前 `main` 的正式版与预览版共享同一兼容矩阵，适配 DSH `0.1.2-alpha.1` ~ `0.4.0-rc.1`，共 52 项逐版本声明。当前正式版为 `1.8.17`（npm `latest`，= `1.8.16` + 已验收的 `1.8.3-alpha.32` / `1.8.3-alpha.33`：issue #163 低谷队列锁陈旧锁自愈 + 宿主 `0.3.0-rc.5` 兼容声明），预览通道为 `1.8.17-alpha.1`（npm `alpha`）。发行通道与监控机制见 [COMPATIBILITY.md](COMPATIBILITY.md)。Node.js `^22.19.0 || >=24.0.0`。
+- **兼容范围**：当前 `main` 的正式版与预览版共享同一兼容矩阵，适配 DSH `0.1.2-alpha.1` ~ `0.4.0-rc.1`，共 52 项逐版本声明。当前正式版为 `1.8.18`（npm `latest`，= `1.8.17` + 已验收的 `1.8.17-alpha.1` / `1.8.17-alpha.2` / `1.8.17-alpha.3` + issue #170 的队列工作区分层提示），预览通道为 `1.8.18-alpha.1`（npm `alpha`）。发行通道与监控机制见 [COMPATIBILITY.md](COMPATIBILITY.md)。Node.js `^22.19.0 || >=24.0.0`。
 - **生命周期**：无 `preinstall` / `install` / `postinstall` / `prepare`（安装即用）。
 - **不冒用官方**：仅新增自有 entry id `ui-usage-billing`；对 `@deepseek-ai/dsh-*` 仅为 `peerDependencies` 依赖（不重复安装 / 不替换 / 不遮蔽官方组件），包名使用第三方命名空间 `@kenz1117/*`。
 - **打包产物**：运行文件 `lib/*` 与 `cordis.patch.yml` 已随固定 Commit 提交并声明在 `files`。

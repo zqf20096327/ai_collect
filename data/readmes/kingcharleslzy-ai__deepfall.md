@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kingcharleslzy-ai/deepfall/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-macOS%20.dmg%20%C2%B7%20%E7%BA%A6%2013.2%20MB-0A84FF?style=for-the-badge&logo=apple&logoColor=white" height="48" alt="下载 Mac 版（.dmg，约 13.2 MB）"></a>
-  <a href="https://github.com/kingcharleslzy-ai/deepfall/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows%20.exe%20%C2%B7%20%E7%BA%A6%2022.3%20MB-0078D4?style=for-the-badge" height="48" alt="下载 Windows 版（.exe，约 22.3 MB）"></a>
+  <a href="https://github.com/kingcharleslzy-ai/deepfall/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-macOS%20.dmg%20%C2%B7%20%E7%BA%A6%2013.4%20MB-0A84FF?style=for-the-badge&logo=apple&logoColor=white" height="48" alt="下载 Mac 版（.dmg，约 13.4 MB）"></a>
+  <a href="https://github.com/kingcharleslzy-ai/deepfall/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows%20.exe%20%C2%B7%20%E7%BA%A6%2022.4%20MB-0078D4?style=for-the-badge" height="48" alt="下载 Windows 版（.exe，约 22.4 MB）"></a>
   <br>
-  <sub>两个按钮都打开同一个发布页：Mac 点 <code>Deepfall-版本号.dmg</code>，Windows 点 <code>Deepfall-Setup-win-x64.exe</code>（另有约 14.7 MB 免安装便携版）</sub>
+  <sub>两个按钮都打开同一个发布页：Mac 点 <code>Deepfall-版本号.dmg</code>，Windows 点 <code>Deepfall-Setup-win-x64.exe</code>（另有约 14.8 MB 免安装便携版）</sub>
   <br>
   <sub>Windows 首次运行若提示“Windows 已保护你的电脑”，点「更多信息 → 仍要运行」，见 <a href="#windows-版">Windows 版</a></sub>
 </p>
@@ -27,12 +27,12 @@
   <a href="README.en.md"><strong>English</strong></a>　·　<a href="#安装">安装</a>　·　<a href="#权限和隐私">隐私</a>　·　<a href="#常见问题">常见问题</a>　·　<a href="CHANGELOG.md">更新记录</a>　·　<a href="https://github.com/kingcharleslzy-ai/deepfall/issues/new">反馈</a>
 </p>
 
-- **Mac 和 Windows 都是原生应用。** Mac 版是带 Apple Developer ID 签名、经苹果公证的 `.dmg`，约 13.2 MB，Apple 芯片和 Intel 通用；Windows 10／11（x64）安装包约 22.3 MB，也有约 14.7 MB 的免安装便携版。双击就装，不用终端，也不用管理员权限。
+- **Mac 和 Windows 都是原生应用。** Mac 版是带 Apple Developer ID 签名、经苹果公证的 `.dmg`，约 13.4 MB，Apple 芯片和 Intel 通用；Windows 10／11（x64）安装包约 22.4 MB，也有约 14.8 MB 的免安装便携版。双击就装，不用终端，也不用管理员权限。
 - **国内不开代理也能装好。** 第一次准备后台、安装扩展时，它先各试几秒官方源和国内公共镜像（npmmirror），从快的那个下，下不动自动换，每个文件都按锁定清单校验。
 - **专为 DeepSeek Flash 调优的中文桌控。** 中文界面，直接说中文就行，也可以[换成英文](#界面语言)；默认就用它，点得准、跑得快，你一接手它就让。也可以[换成你自己的 GPT、Gemini 或 Kimi](#换成-gptgemini-或-kimi)，或者[自己填一个接口地址](#自己填接口地址)。
 - **干活过程看得见，随时能改口、能叫停。** 标题栏实时显示模型对这一步的说明和「第 N 步 · 已用 X 秒」；再说一句就按新要求接着做，说“停”或点“停止”就停。
-- **可选一键「办公文档直编」。** 在新手引导或设置里一键装上、一键卸掉，批量改点名的 Word、Excel、PPT 文件时直接在文件层改完，也能读、合并和生成 PDF；不装也照常在应用界面里操作，扩展用的 Python 环境不占主安装包。
-- **桌宠蓝铃，或者极简胶囊。** 默认桌面上住着原创桌宠蓝铃：干活时跟着每一步换动作，在她头顶来回轻蹭会撸头撒花，拖到屏幕边会躲猫猫，3 分钟没动静就盖被子睡着、不再耗电；不想要就右键一键切回低调的极简胶囊。
+- **办公文档直编。** 默认在后台装好，随时能在设置里卸载。可以直接批量修改你点名的 Word、Excel、PPT 文件，也能读、合并和生成 PDF。
+- **桌宠蓝铃，或者极简胶囊。** 首次设置就能选形象。选蓝铃时，桌面上会出现这位原创桌宠：干活时跟着每一步换动作，在她头顶来回轻蹭会撸头撒花，拖到屏幕边会躲猫猫，3 分钟没动静就盖被子睡着、不再耗电；不想要就右键一键切回低调的极简胶囊。
 - **本机运行，克制透明。** 小窗和后台之间只走私有管道，不开任何监听端口；密钥存在 Mac 钥匙串或 Windows 凭据管理器里；不想让它碰的应用放进禁止名单；模型调用走你自己的 API Key，用多少付多少。
 
 <p align="center">
@@ -55,7 +55,7 @@
 
 做到一半想改主意？直接再说一句“换成青岛，保留这张图”，它会停稳、重新看窗口，按新要求接着做。说“停”“停下”“取消”就是叫停。
 
-**最新 0.25.0**　你用别的软件，它照常干活。你一碰它正在操作的那个，它就停手。后台实在点不动，它先把窗口切到前面再试，还不行才借一下你的鼠标和键盘。借的时候小窗会写明，你一动它就停。不想借，在「设置 › 体验」里关掉。Deepfall 操作电脑用的那一层换到了 DSH 0.4。从旧版升上来的，第一次打开 Mac 要多下约 68 MB，Windows 约 131 MB。**从 0.24.0 以前的 Windows 版升级，先存好 Deepfall 打开的文件。** 旧版退出会连同那些软件一起关掉。[全部更新记录 →](CHANGELOG.md)
+**最新 0.29.0**　首次设置可选蓝铃或极简胶囊。长按麦克风先转成草稿，确认后再发。邀请码试用默认 Sol，也可以选 Astra。**从 0.24.0 以前的 Windows 版升级，先存好 Deepfall 打开的文件。** 旧版退出会连同那些软件一起关掉。[全部更新记录 →](CHANGELOG.md)
 
 <p align="center">
   <img src="assets/v019-bluebell-light.png" width="48%" alt="浅色主题：桌面上坐着蓝发女仆装、带鱼尾的小桌宠蓝铃，她头顶弹出白色磨砂玻璃输入条，里面写着“想让我帮你做什么？”，右边是发送和麦克风按钮">
@@ -68,7 +68,7 @@
 
 - **说人话就行。** 按快捷键直接开口，或点一下小窗打字。Chrome、WPS、Finder 和其他桌面应用，它自己点、自己输、自己核对。
 - **平时不抢鼠标。** 你用别的软件，它照常干活。你一碰它正在操作的那个，它马上停手，等你停下 3 秒再接着做。后台实在点不动，它先把窗口切到前面再试，还不行才借一下你的鼠标和键盘。借的时候小窗会写明，你一动它就停。不想借，在「设置 › 体验」里关掉。
-- **下载即用，不动你的环境。** Mac 是一个约 13.2 MB 的 `.dmg`，拖进“应用程序”双击打开；Windows 是一个约 22.3 MB 的安装包，双击装好。新手引导自动装好后台。独立后台、独立数据目录、零监听端口，日常 DSH 里的插件、钩子和补丁它一概不加载。
+- **下载即用，不动你的环境。** Mac 是一个约 13.4 MB 的 `.dmg`，拖进“应用程序”双击打开；Windows 是一个约 22.4 MB 的安装包，双击装好。新手引导自动装好后台。独立后台、独立数据目录、零监听端口，日常 DSH 里的插件、钩子和补丁它一概不加载。
 
 <p align="center">
   <img src="assets/09-hero-workspace.png" width="100%" alt="Deepfall 实拍：屏幕顶部的小窗显示“执行中”和红色“停止”按钮，下方浏览器正在自动搜索资料">
@@ -76,22 +76,22 @@
 
 ## 悬浮小窗与顶栏菜单
 
-小窗只有一条，挨着蓝铃弹出；用极简胶囊时，停在屏幕顶部正中。它不抢焦点、不挡窗口。
+输入、进度和短回复共用一行。小窗挨着蓝铃弹出，选极简胶囊时停在屏幕顶部正中。下图为旧版界面，操作以表中说明为准。
 
 | 状态 | 实拍 | 这时候在干嘛 |
 | --- | --- | --- |
-| **待机** | <img src="assets/01-panel-idle-standby.png" width="400" alt="待机小窗：蓝鲸图标、Deepfall、点击打字和右侧麦克风"> | 点“点击打字”切到打字；点右侧麦克风开始收音，直接说，停顿约 1.5 秒自动成句并开始执行，可以一句接一句。 |
+| **待机** | <img src="assets/01-panel-idle-standby.png" width="400" alt="待机小窗：蓝鲸图标、Deepfall、点击打字和右侧麦克风"> | 点输入框打字；点右侧麦克风开始收音，直接说，停顿约 1.5 秒自动成句并开始执行，可以一句接一句。输入框为空时长按麦克风说话，松开后先转成草稿，改好再发送。 |
 | **打字** | <img src="assets/02-panel-typing.png" width="400" alt="打字态：输入框里写着“算一下 19 乘 23”，右侧是发送按钮和麦克风"> | 回车或点蓝色箭头发送，<kbd>⇧</kbd> + 回车换行，<kbd>Esc</kbd> 退出。 |
 | **悬停收起** | <img src="assets/03-panel-hover-fold.png" width="400" alt="鼠标悬停时小窗左上角出现 × 按钮"> | 鼠标移上去，左上角出现 ×。点它或再按一次快捷键：收起并关麦，**正在做的任务不受影响**。 |
-| **简洁回复气泡** | <img src="assets/05-panel-reply-bubble.png" width="400" alt="小窗下方展开回复气泡：19 乘 23 等于 437。"> | 答案展开在小窗下面，一句话说清。纯操作类任务不弹气泡，只亮 2 秒“已完成”。 |
-| **顶栏菜单** | 点菜单栏图标或右键蓝铃，是同一份菜单 | 只留常用的几行：唤出小窗／收起小窗（标着快捷键）、快捷动作（存过才出现）、这次只教我、停止当前任务／继续（有任务时才出现）、立即升级到新版（真有新版时才出现）、切换回极简胶囊／开启桌面宠物蓝铃、设置…（<kbd>⌘</kbd> + <kbd>,</kbd>）、重启后台、退出 Deepfall。外观主题、蓝铃和悬浮条的大小、蓝铃动效和导入、思考等级、禁止名单、小本子、权限、检查更新、卸载都在设置里。 |
+| **查看回复** | 短答显示在小窗里 | 内容较长时点「全文」展开，再点「收起」。 |
+| **顶栏菜单** | 点菜单栏图标或右键蓝铃，是同一份菜单 | 可在这里选「这次没做好」保存本次记录。常用操作包括唤出小窗／收起小窗（标着快捷键）、快捷动作（存过才出现）、这次只教我、停止当前任务／继续（有任务时才出现）、立即升级到新版（真有新版时才出现）、切换回极简胶囊／开启桌面宠物蓝铃、设置…（<kbd>⌘</kbd> + <kbd>,</kbd>）、重启后台、退出 Deepfall。外观主题、蓝铃和悬浮条的大小、蓝铃动效和导入、思考等级、禁止名单、小本子、权限、检查更新、卸载都在设置里。 |
 
 ## 为什么不只是套壳
 
 把模型接上截图和鼠标，谁都能做。难的是让 DeepSeek Flash 点得准、跑得快、不添乱。Deepfall 为此做了这几件事：
 
-**1. 用苹果原生视觉先把屏幕“标好坐标”**
-每截一张图，小窗会在本机用苹果自带的文字识别扫一遍，把屏幕上能点的文字和色块连同像素坐标整理成一张表交给 Flash。Flash 不用自己猜位置，自绘界面、网页画布这类没有标准控件的地方也能点准。扫描有时间上限，超时或失败就照常用原图，不拖慢任务。
+**1. 直接看图点击**
+遇到网页画布等没有标准控件的地方，AI 会直接看截图，按坐标点击。
 
 **2. 提速：能后台点就不抢前台，能一次做完就不来回问**
 优先按控件编号在后台点击和输入，平时不把应用拽到前台。蓝框和指针动画默认打开，方便看清它在点哪；想再快一点可以在设置 › 体验里关掉。同一画面上的一组动作合成一段程序一次做完，末尾只核对一次。你一呼出小窗，会话就在后台预热。
@@ -103,7 +103,7 @@ Deepfall 自带一个无界面的专用 [DeepSeek Harness](https://github.com/de
 平时你用别的软件，它照常干活。你一碰它正在操作的应用，它就停手。小窗显示“借一下你的鼠标，你一动我就停”时，在哪个应用里动鼠标、滚动或打字都能让它暂停。它会松开按住的键和鼠标按钮，等你停手 3 秒，重新看一遍窗口再继续。小窗只判断你有没有动手，不记录你按了什么键。
 
 **5. 隐私与零本机端口**
-小窗和后台之间只用一对私有管道通信，**不开任何监听端口**。小窗会话只在内存里，不写会话文件。语音先在本机判断是不是人声，只有说话片段才发去转成文字（默认发给 DeepSeek），本机录音文件识别完即删。程序报错里的本机安装路径会先去掉再交给模型。
+小窗和后台之间只用一对私有管道通信，**不开任何监听端口**。默认数据目录里的临时截图和过长的工具输出，会在对话结束、空闲十分钟或下次启动时清理。点「这次没做好」才把这次的过程和截图另存到 Deepfall 数据目录的「没做好的」，不会自动外发。截图可能含隐私，分享前请检查。旧版文字缓存、系统临时文件和自定义目录里的文件不清理。两端新输入只在小窗运行期间供上下键回看，Windows 旧版已保存的输入仍保留。语音先在本机判断是不是人声，只有说话片段才发去转成文字（默认发给 DeepSeek），本机录音文件识别完即删。程序报错里的本机安装路径会先去掉再交给模型。
 
 ## 安装
 
@@ -111,16 +111,16 @@ Deepfall 自带一个无界面的专用 [DeepSeek Harness](https://github.com/de
 
 | 你的电脑 | 下载这个 | 大小 |
 | --- | --- | --- |
-| Mac（macOS 15.4+，Apple 芯片或 Intel） | `Deepfall-版本号.dmg`，见[方式一](#方式一推荐零终端下载-dmg) | 约 13.2 MB |
+| Mac（macOS 15.4+，Apple 芯片或 Intel） | `Deepfall-版本号.dmg`，见[方式一](#方式一推荐零终端下载-dmg) | 约 13.4 MB |
 | Mac，习惯用终端 | 一行命令，见[方式二](#方式二命令行安装) | — |
-| Windows 10／11（x64） | `Deepfall-Setup-win-x64.exe`，见 [Windows 版](#windows-版) | 约 22.3 MB |
-| Windows，不想安装 | 便携版 `DeepfallApp-win-Portable.zip` | 约 14.7 MB |
+| Windows 10／11（x64） | `Deepfall-Setup-win-x64.exe`，见 [Windows 版](#windows-版) | 约 22.4 MB |
+| Windows，不想安装 | 便携版 `DeepfallApp-win-Portable.zip` | 约 14.8 MB |
 
 ### 方式一（推荐，零终端）：下载 `.dmg`
 
-1. 打开 [最新发布页](https://github.com/kingcharleslzy-ai/deepfall/releases/latest)，下载里面的 **`.dmg` 安装包**（文件名是 `Deepfall-版本号.dmg`，约 13.2 MB，Apple Silicon 与 Intel 通用）。安装包带 Apple Developer ID 签名并通过苹果官方公证，双击打开不会被系统拦截。
+1. 打开 [最新发布页](https://github.com/kingcharleslzy-ai/deepfall/releases/latest)，下载里面的 **`.dmg` 安装包**（文件名是 `Deepfall-版本号.dmg`，约 13.4 MB，Apple Silicon 与 Intel 通用）。安装包带 Apple Developer ID 签名并通过苹果官方公证，双击打开不会被系统拦截。
 2. 打开 `.dmg`，把 `Deepfall` 拖进“应用程序”，再双击打开。
-3. 第一次安装就跟着 6 步新手引导走完：引导会联网自动装好专用后台（新电脑没装过 DSH 或 Node.js 也会自动装好，视网络 1～5 分钟，国内不开代理也会自动挑快的源，不碰你的日常 DSH），帮你连上模型（默认 DeepSeek）、打开系统权限（桌面、文稿、下载文件夹可以顺手一键授权，也可以跳过）、选好唤醒快捷键、可选装上「办公文档直编」，最后试跑一句。从旧版升级的，双击打开新应用一次即可，见下面的[从旧版升级](#从旧版升级)。
+3. 第一次安装就跟着新手引导走完：引导会联网自动装好专用后台（新电脑没装过 DSH 或 Node.js 也会自动装好，视网络 1～5 分钟，国内不开代理也会自动挑快的源，不碰你的日常 DSH），帮你连上模型（默认 DeepSeek）、打开系统权限（桌面、文稿、下载文件夹可以顺手一键授权，也可以跳过）、选好唤醒快捷键，最后试跑一句。从旧版升级的，双击打开新应用一次即可，见下面的[从旧版升级](#从旧版升级)。
 
 <p align="center">
   <img src="assets/v024-setup-welcome.png" width="32%" alt="新手引导第一步“欢迎”：蓝鲸图标、Deepfall 和三条要点说明">
@@ -140,13 +140,13 @@ curl -fsSL https://github.com/kingcharleslzy-ai/deepfall/releases/latest/downloa
 
 支持 Windows 10 和 Windows 11 的 64 位（x64）电脑，装在当前用户下，不需要管理员权限，也不用另装 Node.js 或 DSH。
 
-1. 打开 [最新发布页](https://github.com/kingcharleslzy-ai/deepfall/releases/latest)，下载 **`Deepfall-Setup-win-x64.exe`**（约 22.3 MB）。不想安装的，也可以下载约 14.7 MB 的免安装便携版 `DeepfallApp-win-Portable.zip`，解压后运行里面的 `Deepfall.exe`。
+1. 打开 [最新发布页](https://github.com/kingcharleslzy-ai/deepfall/releases/latest)，下载 **`Deepfall-Setup-win-x64.exe`**（约 22.4 MB）。不想安装的，也可以下载约 14.8 MB 的免安装便携版 `DeepfallApp-win-Portable.zip`，解压后运行里面的 `Deepfall.exe`。
 2. 双击安装。安装包是开源构建，暂时没有 Windows 商业代码签名，第一次运行如果出现“Windows 已保护你的电脑”，点 **「更多信息 → 仍要运行」** 即可。
-3. 装好后右下角托盘出现 Deepfall 图标，桌面上是蓝铃。按 <kbd>Alt</kbd> + <kbd>空格</kbd> 或点蓝铃开始说话、打字；托盘图标和右键蓝铃是同一份菜单：显示或收起小窗、看看我在忙啥、继续任务、停止当前任务、切回极简胶囊、设置…、重启后台、退出 Deepfall。
+3. 装好后右下角托盘出现 Deepfall 图标，桌面形象可选蓝铃或极简胶囊。按 <kbd>Alt</kbd> + <kbd>空格</kbd> 或点蓝铃开始说话、打字；托盘图标和右键蓝铃是同一份菜单：显示或收起小窗、看看我在忙啥、继续任务、停止当前任务、切回极简胶囊、设置…、重启后台、退出 Deepfall。
 
-第一次打开要联网准备约 173 MB：Node.js 运行环境和 DeepSeek 官方后台引擎，按发布时测过的版本装好，一般几分钟。国内不开代理也行：它会先各试几秒官方源和国内公共镜像（npmmirror），从快的那个下，下不动自动换另一个，下好的文件都按锁定清单逐个校验。设置窗“模型”页能看到进度，可以取消，断网后点「重试」从断点接着来；这期间填好密钥也不会打断它。它们放在 `%LOCALAPPDATA%\Deepfall\Runtime`，升级 Deepfall 时引擎版本没变就不用重下，换了新引擎会装好新的再自动删掉旧的那套；卸载 Deepfall 不会删它，不用了可以手动删掉这个文件夹（约 630 MB）。便携版 `DeepfallApp-win-Portable.zip` 和安装版共用这份运行环境，也不会添加开机自启。
+第一次打开要联网准备约 173 MB：Node.js 运行环境和 DeepSeek 官方后台引擎，按发布时测过的版本装好，一般几分钟。国内不开代理也行：它会先各试几秒官方源和国内公共镜像（npmmirror），从快的那个下，下不动自动换另一个，下好的文件都按锁定清单逐个校验。设置窗“模型”页能看到进度，可以取消，断网后点「重试」从断点接着来；这期间填好密钥也不会打断它。它们放在 `%LOCALAPPDATA%\Deepfall\Runtime`，升级 Deepfall 时引擎版本没变就不用重下，换了新引擎会装好新的再自动删掉旧的那套；普通卸载 Deepfall 不会删它，不用了可以手动删掉这个文件夹（约 630 MB）。办公扩展也会保留，想删可以在卸载前到「设置 › 体验」里先卸掉。便携版 `DeepfallApp-win-Portable.zip` 和安装版共用这份运行环境，也不会添加开机自启。
 
-和 Mac 版的不同：不带办公文档转换引擎（「办公文档直编」扩展照样可以一键装，也可以直接在 WPS、Office 的界面里操作），命令行用 PowerShell，密钥存在 Windows 凭据管理器里。
+和 Mac 版的不同：不带办公文档转换引擎（「办公文档直编」仍会在后台自动安装，也可以直接在 WPS、Office 的界面里操作），命令行用 PowerShell，密钥存在 Windows 凭据管理器里。
 
 ### 连上 DeepSeek
 
@@ -178,7 +178,7 @@ Deepfall 本身免费开源，调用模型可能产生费用。不要把密钥�
 - **Kimi**：会员条款允许它用来训练和改进模型，[国内](https://www.kimi.com/user/agreement/modelUse)和[海外](https://www.kimi.ai/user/agreement/modelUse)都是。
 - **DeepSeek**：[隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html)允许它去掉身份信息后用来训练和改进模型。
 
-官方安装包可以填邀请码，不用自己的 Key，直接用 GPT 6.2 Sol 试用；试用时截图、指令和录音先经过 Deepfall 的中转，再到 OpenAI。自己编译的没有这个功能。
+官方安装包可以填邀请码，不用自己的 Key。默认使用 GPT-6.2 Sol，可在首次设置或「设置 › 模型」选择 GPT-6.3 Astra。两者共享试用余额和时间限制，按用量扣减，Astra 消耗更快。切换不用重新兑换。试用时截图、指令和录音先经过 Deepfall 的中转，再到 OpenAI。自己编译的没有这个功能。
 
 ### 自己填接口地址
 
@@ -220,7 +220,7 @@ Deepfall 本身免费开源，调用模型可能产生费用。不要把密钥�
 <details>
 <summary><strong>手动安装、从源码构建、换路径</strong></summary>
 
-- **手动下载发布包**　从[最新发布页](https://github.com/kingcharleslzy-ai/deepfall/releases/latest)下载 `install.sh`、`SHA256SUMS` 和 `dsh-flash-control-版本号.tgz` 到同一个目录，运行 `sh install.sh --tgz dsh-flash-control-版本号.tgz`（“版本号”换成你下载到的那个，例如 `0.25.0`）。脚本会先按 `SHA256SUMS` 校验安装包。
+- **手动下载发布包**　从[最新发布页](https://github.com/kingcharleslzy-ai/deepfall/releases/latest)下载 `install.sh`、`SHA256SUMS` 和 `dsh-flash-control-版本号.tgz` 到同一个目录，运行 `sh install.sh --tgz dsh-flash-control-版本号.tgz`（“版本号”换成你下载到的那个，例如 `0.29.0`）。脚本会先按 `SHA256SUMS` 校验安装包。
 - **指定版本**　`DEEPFALL_VERSION=x.y.z sh install.sh` 安装某一个发布版本；不指定时安装最新发布版本。
 - **从源码构建**　需要支持 macOS 15.4 的 Xcode 工具链。在源码目录运行 `npm ci && npm run build && npm pack`，会生成 `dsh-flash-control-版本号.tgz`，再运行 `sh packaging/install.sh --tgz dsh-flash-control-版本号.tgz`。自己打 `.dmg` 用 `sh packaging/build-dmg.sh`。
 - **换路径**　`DEEPFALL_HOME`、`DEEPFALL_HOST`、`DAILY_DSH_HOME`、`DEEPFALL_NODE_DIR` 可分别覆盖数据目录、宿主目录、日常 DSH 目录和 node 所在目录。
@@ -275,16 +275,18 @@ Deepfall 的后台由系统（`launchd`）托管，经已签名的 `Deepfall` �
 | `deepfall status` | 看后台、小窗、电脑操作辅助进程是否在运行 |
 | `deepfall start` / `deepfall stop` | 启动、停止后台 |
 | `deepfall uninstall` | 移除开机自启 |
-| `deepfall uninstall --all` | 完全卸载：停后台、移除开机自启，删掉 Deepfall 的数据目录、办公扩展和专用钥匙串条目，日常 DSH 不动 |
+| `deepfall uninstall --all` | 完全卸载：停后台、移除开机自启，清理 Deepfall 专用数据、办公扩展和专用钥匙串条目，日常 DSH 不动 |
 
-**卸载**　最省事的是设置窗“关于与卸载” › “一键完全卸载…”：停后台、移登录项、删 Deepfall 数据、办公扩展和专用钥匙串条目，再把应用移到废纸篓。命令行用 `deepfall uninstall --all`，再把 `Deepfall.app` 拖进废纸篓。
+**卸载**　在「设置 › 关于与卸载」选「普通卸载」保留数据，或选「全部卸载」同时清除专用运行环境、办公扩展、密钥、试用凭证、设置、记忆和记录（含截图）。清除无法撤销。用户文档和日常 DSH 保留。Mac 命令行用 `deepfall uninstall --all` 后，再把应用拖进废纸篓。Windows 普通卸载从系统的「已安装的应用」完成。
 
-**批量改办公文件（可选）**　在「设置 › 体验 › 可选扩展」点「办公文档直编」的「一键安装」（Mac 和 Windows 都有，国内网络自动走公开镜像，下载约 40 MB，随时可卸载），要批量改点名的 docx、xlsx、pptx 时 Flash 会直接在文件层一次改完；没装就在应用界面里操作。它装在独立的办公 Python 环境里（Mac 是 `~/.local/share/deepfall/office-venv`，Windows 是 `%LOCALAPPDATA%\Deepfall\office-venv`），不碰系统 Python；也可用 `DEEPFALL_OFFICE_PYTHON` 指向别的 Python。
+**Windows 便携版**　选「退出并打开文件夹」后自行删除便携文件夹。要清理数据，先选「清除本机数据」。这会清掉安装版和便携版的共用数据，保留安装版及其自启设置，下次启动会重新准备环境。
+
+**批量改办公文件**　Mac 和 Windows 默认在后台安装「办公文档直编」（另下载约 40 MB），不打断你正聊着的事，下次聊新的事时就能用上。随时可以在「设置 › 体验」卸载。卸载或取消安装后，只有你再点「一键安装」才会装。装好后可以直接批量修改你点名的 docx、xlsx、pptx，没装时就在应用界面里操作。它装在独立的办公 Python 环境里（Mac 是 `~/.local/share/deepfall/office-venv`，Windows 是 `%LOCALAPPDATA%\Deepfall\office-venv`），不碰系统 Python；也可用 `DEEPFALL_OFFICE_PYTHON` 指向别的 Python。
 
 ## 权限和隐私
 
 - **一次授权。** 在 macOS 里允许辅助功能和屏幕录制后，Deepfall 可以查看和操作所有应用，不再逐个询问。不想让它碰的应用放进禁止名单。
-- **发给模型的内容。** 你的指令、应用控件上的文字、目标窗口的截图、它替你读的文件，只发给你选的那一家，默认是 DeepSeek；自己填了接口地址的，就发到那个地址。用语音时还有说话片段的录音，发给负责识别的那一家。用邀请码试用时，这些先经过 Deepfall 的中转，再到 OpenAI。请不要在小窗里输入密码或验证码。
+- **发给模型的内容。** 你的指令、应用控件上的文字、目标窗口的截图、它替你读的文件，只发给你选的那一家，默认是 DeepSeek；自己填了接口地址的，就发到那个地址。你每说一句新指令，它会先看一眼你眼前的窗口，点名了正在运行的软件就看那个，文字和截图跟着指令一起发；禁止名单里的软件不看，自己填的接口地址不做这一步。用语音时还有说话片段的录音，发给负责识别的那一家。用邀请码试用时，这些先经过 Deepfall 的中转，再到 OpenAI。请不要在小窗里输入密码或验证码。
 - **它不会替你做的事。** 密码、验证码、登录和系统权限弹窗只能你本人处理。删除、付款、发送、安装这类动作，你原话明确说了才做。它不会强行结束你正在用的桌面应用。
 - **桌面、下载、文稿。** 第一次要读这几个文件夹里的文件，或要把没说存哪的新文件存进“文稿”时，系统可能会以 **Deepfall** 的名义询问，并写明用途；也可以在新手引导的权限页点一下可选的「桌面、文稿、下载」按钮，一次问完这三个文件夹。拒绝后，Deepfall 碰不了原有的文件，新文件多半仍能存进“文稿”，放不进去的留在 Deepfall 自己的数据文件夹里；想改主意，可以在设置窗“系统权限”里前往系统设置重新打开。它只读你点名的文件或让它整理的文件夹，不会为了试探权限去翻别的目录。你要是开了 iCloud 的“桌面与文稿文件夹”，存进“文稿”的文件也会跟着传到你的 iCloud；Windows 上让 OneDrive 备份了“文档”的，也一样。
 - **日历和提醒事项。** 第一次让它新建提醒或日程时，系统会为“提醒事项”和“日历”各问一次授权，由小窗 **Deepfall** 申请；拒绝后它不再追问，可以随时在系统设置里改。

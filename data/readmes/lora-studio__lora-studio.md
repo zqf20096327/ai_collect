@@ -105,12 +105,28 @@ When run as `root` (common in cloud pods) or when `/usr/local/bin` is writable, 
   ssh -L 8420:127.0.0.1:8420 <user>@<host>
   ```
 
+### AMD ROCm (Linux & Windows via WSL2)
+
+Native Windows ROCm is not supported. AMD ROCm is supported on **native Linux** or **Windows via WSL2** for **RDNA 3 (RX 7000)** and newer (**RDNA 4 / RX 9000**) GPUs (RDNA 2 / RX 6000 and older are not supported).
+
+To use an AMD RDNA 3+ GPU on Windows via WSL2:
+
+1. Install **AMD Software: Adrenalin Edition for WSL2** on Windows 11, then install ROCm inside Ubuntu WSL2 (`amdgpu-install --usecase=wsl,rocm --no-dkms`) and verify detection with `rocminfo`.
+2. Inside Ubuntu WSL2, install and start LoRA Studio Headless:
+
+   ```bash
+   curl -fsSL https://github.com/lora-studio/lora-studio/releases/latest/download/install.sh | bash
+   lora-studio --host 127.0.0.1 --port 8420
+   ```
+
+3. In the Windows LoRA Studio desktop app, open **Settings → Remote GPU** and connect to `http://127.0.0.1:8420` (datasets sync directly into WSL2 Linux storage for fast I/O).
+
 ### System Requirements
 
 - **OS:** Windows 10/11 (64-bit), Linux (`x86_64` / `aarch64` headless), or macOS 14+ (Apple Silicon M1–M4+)
-- **GPU:** NVIDIA (CUDA) or AMD (ROCm) with **8 GB+ VRAM** recommended for LoRA training (12 GB+ for larger models and higher resolutions); Apple Silicon (Metal MPS / MLX) accelerates Dataset Studio and supports local FLUX LoRA training via `mflux` (≥24 GB Unified Memory, 32–64 GB recommended)
+- **GPU:** NVIDIA (CUDA on Windows/Linux), AMD (ROCm for **RDNA 3+**, i.e. RX 7000 / RX 9000, on **native Linux** or **Windows via WSL2 Headless** — native Windows ROCm and RDNA 2 / older GPUs are not supported) with **8 GB+ VRAM** recommended for LoRA training (12 GB+ for larger models and higher resolutions); Apple Silicon (Metal MPS / MLX) accelerates Dataset Studio and supports local FLUX LoRA training via `mflux` (≥24 GB Unified Memory, 32–64 GB recommended)
 - **Memory & Storage:** 16 GB+ system RAM and 20 GB+ free SSD space for base models, caches, and isolated Python environments
-- **Verified Hardware:** Tested end-to-end on **NVIDIA GeForce RTX 3070 (8 GB)** and **AMD Radeon RX 6700 XT (12 GB)**
+- **Verified Hardware:** Tested end-to-end on **NVIDIA GeForce RTX 3070 (8 GB, Windows)**
 
 ### Try It With the Demo Dataset
 

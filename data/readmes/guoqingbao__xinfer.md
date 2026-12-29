@@ -31,6 +31,8 @@
 
 ### 📦 Install
 
+**Linux and macOS**
+
 **Option 1 — Install DEB or Python package**
 ```bash
 curl -sSL https://guoqingbao.github.io/xinfer/install.sh | bash
@@ -41,11 +43,19 @@ curl -sSL https://guoqingbao.github.io/xinfer/install.sh | bash
 npm install -g xinfer-ai --allow-scripts=xinfer-ai
 ```
 
+**Windows x64 (PowerShell)**
+
+```powershell
+irm https://guoqingbao.github.io/xinfer/install.ps1 | iex
+```
+
+The [Windows installer](docs/windows.md) selects the GeForce build for GPU 0, verifies the ZIP and installs the CLI with its CUDA runtime libraries. It requires an NVIDIA driver compatible with CUDA 13 and the x64 Visual C++ Redistributable.
+
 ---
 
 ### ▶️ Run
 
-Run these examples from a trusted project directory or specify one with `--agent-root`. [`--agent`](docs/agent.md) starts the inference API, chat and the coding workspace. Open the highlighted **Agent UI** link below Chat UI in the terminal. The workspace listens on all IPv4 interfaces by default. Keep the link private because its token grants permission to run commands as your OS user. Add `--agent-bind 127.0.0.1` to restrict the workspace to this machine.
+Run these examples from a trusted project directory or specify one with `--agent-root`. [`--agent`](docs/agent.md) starts the inference API, chat and the coding workspace. Open the highlighted **Agent UI** link below Chat UI in the terminal. All three services listen on all IPv4 interfaces by default. Keep the link private because its token grants permission to run commands as your OS user. Add `--agent-bind 127.0.0.1` to restrict the workspace to this machine.
 
 **Using HuggingFace Model ID:**
 ```bash
@@ -166,6 +176,7 @@ Throughput covers decode across the entire batch. [M4 benchmark setup](docs/perf
 * ✅ Qwen3.8-Next
 * ✅ Qwen4 (Dense/MoE, 27B, 35B, QSA attention, and PLE)
 * ✅ **Tencent Hy4.1 Flash** (text and images, BF16 Safetensors, sparse MLA and memory-mapped Engram tables)
+* ✅ [Neutrino-2](docs/neutrino2.md) (CUDA and Metal, text generation with native FERMV510 server weights)
 * ✅ Muse-Glimmer-1.5-30B (text and images, Safetensors and GGUF)
 * ✅ Mistral v1, v2
 * ✅ Mistral-3-VL Reasoning (3B, 8B, 14B, Multimodal model)
@@ -234,9 +245,20 @@ xinfer --m /path/to/model.gguf --kvcache-dtype q8_0
 
 > For Docker builds, refer to [**Run xInfer in Docker →**](docs/docker.md)
 
+### Qwen4 with DFlash2
+
+Start the agent on GPU 0 with Qwen4-35B-A3B-FP8 and its matching [DFlash2 draft model](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2). Replace the two paths with your local checkpoint directories.
+
+```bash
+xinfer --m /data/Qwen4-35B-A3B-FP8 --d 0 \
+  --draft-model /data/Qwen4-35B-A3B-Dflash2 --agent
+```
+
+This draft model proposes up to seven tokens per step by default. For a single request, CUDA graphs let Qwen4 verify two, four, or seven proposals based on draft confidence. To lower the maximum, add `--num-speculative-tokens 4`. See [Speculative decoding](docs/speculative_decoding.md) for details.
+
 ### Running Models
 
-With `--agent`, the inference API defaults to `http://127.0.0.1:8000/v1/`, Chat UI uses port 8001 and Agent UI uses port 8002. Changing `--port` moves the two UIs to the next two ports. The workspace token protects Agent UI only. Secure the chat listener separately.
+The inference API binds to `0.0.0.0:8000` by default in all server modes. With `--agent`, Chat UI uses port 8001 and Agent UI uses port 8002. Changing `--port` moves the two UIs to the next two ports. The workspace token protects Agent UI only. Restrict API and chat access to trusted networks. Use `--server 127.0.0.1` for a local-only API.
 
 Use the workspace to review Git changes, pair remote executors and inspect inference statistics and logs. In **Settings**, restart or stop the server, browse the Hugging Face cache, add local model cache folders and switch models based on GPU capacity and availability. See the [workspace guide](docs/agent.md).
 
@@ -388,9 +410,20 @@ xinfer --m mistralai/Ministral-3-3B --agent
 
 </details>
 
+### Select a LoRA adapter per request
+
+```bash
+xinfer --m /data/Qwen4-35B-A3B-FP8 --server \
+  --lora terse=Shockem/Qwen4-35b-A3B-Terse-Coder-LoRA
+```
+
+Set `model` to `Qwen4-35B-A3B-FP8:terse` to use the adapter, or omit `:terse` to use the base model. Repeat `--lora NAME=SOURCE` to load more adapters. Each request in a batch can select a different adapter. See [LoRA and Python examples](docs/lora.md).
+
 ---
 
 ## 📘 Build from source code
+
+For native Windows x64, follow the [single-GPU CUDA build guide](docs/windows.md). Use MSVC and select the features for your GeForce GPU.
 
 **Option 1 — Cargo**
 ```bash
@@ -588,6 +621,7 @@ xinfer --m Qwen/Qwen3.6-27B-FP8 --agent --enable-tool-grammar
 | `--mcp-config` | MCP servers JSON config |
 | `--mcp-command` / `--mcp-args` | Single MCP server command + args |
 | `--num-speculative-tokens` | Speculative draft tokens per decode step. Enables **built-in MTP** on models with MTP heads (e.g. Qwen3.5). Example: `--num-speculative-tokens 3` |
+| [`--lora NAME=SOURCE`](docs/lora.md) | Register a named PEFT adapter. Repeat for multiple adapters and select each request with `BASE:NAME`. |
 | `--draft-model` | External **DFlash2** draft model (HuggingFace id or local directory). When set, uses DFlash2 instead of built-in MTP. |
 
 ### Environment Variables

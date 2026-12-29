@@ -14,6 +14,30 @@
 
 ---
 
+## One-Command Installation
+
+```bash
+# CLI & MCP Server — macOS (Apple Silicon & Intel) and Linux (x86_64 & ARM64)
+curl -fsSL https://raw.githubusercontent.com/tidert/anytok/main/install.sh | sh
+
+# CLI & MCP Server — Windows (PowerShell)
+irm https://raw.githubusercontent.com/tidert/anytok/main/install.ps1 | iex
+
+# Python (3.8 - 3.14, GIL-free native wheels for Linux, macOS & Windows)
+pip install anytok
+
+# Node.js, Bun & TypeScript (native N-API binaries for Linux, macOS & Windows)
+npm install anytok
+
+# Go (prebuilt static libraries for Linux, macOS & Windows included)
+go get github.com/tidert/anytok/sdks/go@latest
+
+# Rust CLI (from source)
+cargo install --git https://github.com/tidert/anytok anytok-cli
+```
+
+---
+
 ## Core Capabilities
 
 1. **100% Self-Contained Zero-Download Binary (`~37 MB` standalone, `~3.1 MB`/vocab L3-Resident Cache)** — Embeds all 49 compressed official vocabularies (`crates/anytok-core/vocabs/*.ezbpe`, 6,565,586 exact BPE, SentencePiece, SuperBPE, WordPiece, and Unigram rules) directly in `.rodata`. Works out of the box on completely air-gapped servers with **zero external downloads**, lazily promoting only touched vocabularies into compact 8-byte-slot POSIX `mmap` tables (`ATBPE006`, `~3.1 MB` for DeepSeek, `-69%` disk footprint, or `0 bytes` on disk with `ANYTOK_NO_DISK_CACHE=1`).
@@ -24,7 +48,7 @@
 6. **AST-Safe Budget Guard (`anytok fit`)** — Trims oversized payloads to satisfy `max_input_tokens` or `max_cost_usd` without ever orphaning a `tool_call` / `tool_result` pair (zero HTTP 400 errors).
 7. **Native Python (`PyO3` ABI3) & Node.js / Bun / TypeScript (`N-API`) SDKs** — Releases the Python GIL (`0.68 ms` vs `tiktoken` `46.0 ms` on 1 MB in Python — **67.6x faster**!) and runs natively in Node.js (`0.99 ms` / MB) and Bun (`0.48 ms` / MB) with full TypeScript `.d.ts` and PEP 561 `.pyi` typings plus multi-core `rayon` batch counting (`count_batch` / `countBatch`).
 8. **Built-in Model Context Protocol Server (`anytok mcp`)** — Zero-dependency JSON-RPC 2.0 `stdio` MCP server exposing `anytok_count`, `anytok_xray`, `anytok_compare`, `anytok_audit`, and `anytok_fit` directly to Claude Code, Claude Desktop, Cursor, Windsurf, Zed, Cline, and Antigravity.
-9. **5-Platform Turnkey Panic-Safe Go 1.27.4 SDK (`linux/amd64`, `linux/arm64`, `darwin/arm64`, `darwin/amd64`, `windows/amd64` + `CGO_ENABLED=0` Client), C/C++ FFI & Microservice Daemon (`anytok serve`)** — Ships `.llvmbc`-stripped static `libanytok.a` archives for Linux (x86_64 & ARM64), macOS (Apple Silicon & Intel), and **Windows (`x86_64`)** directly inside the Go module for zero-setup `go get github.com/tidert/anytok/sdks/go@v0.12.0`, exposes `anytok.IsExactModel`, zero-copy `anytok.CountRaw` / `anytok.CountRawSpecial`, Zero-DOM binary-ABI `anytok.XrayFast` (`3.1 µs`, `0 B/op`, `0 allocs/op`) & `anytok.XrayParts`, and nanosecond incremental `anytok.NewSession` (`22.3 ns/op`, `0 B/op`, `0 allocs/op` on `1,000,000+` token conversations!), handles arbitrary/invalid UTF-8 bytes lossily (`U+FFFD`) without error, isolates every `extern "C"` boundary with `std::panic::catch_unwind`, and enforces an automated `<= +2.0%` non-overlapping 2 KB & 20 KB performance regression gate (`scripts/bench_vs_previous_release.py`).
+9. **5-Platform Turnkey Panic-Safe Go 1.27.4 SDK (`linux/amd64`, `linux/arm64`, `darwin/arm64`, `darwin/amd64`, `windows/amd64` + `CGO_ENABLED=0` Client), C/C++ FFI & Microservice Daemon (`anytok serve`)** — Ships `.llvmbc`-stripped static `libanytok.a` archives for Linux (x86_64 & ARM64), macOS (Apple Silicon & Intel), and **Windows (`x86_64`)** directly inside the Go module for zero-setup `go get github.com/tidert/anytok/sdks/go@v0.12.1`, exposes `anytok.IsExactModel`, zero-copy `anytok.CountRaw` / `anytok.CountRawSpecial`, Zero-DOM binary-ABI `anytok.XrayFast` (`3.1 µs`, `0 B/op`, `0 allocs/op`) & `anytok.XrayParts`, and nanosecond incremental `anytok.NewSession` (`22.3 ns/op`, `0 B/op`, `0 allocs/op` on `1,000,000+` token conversations!), handles arbitrary/invalid UTF-8 bytes lossily (`U+FFFD`) without error, isolates every `extern "C"` boundary with `std::panic::catch_unwind`, and enforces an automated `<= +2.0%` non-overlapping 2 KB & 20 KB performance regression gate (`scripts/bench_vs_previous_release.py`).
 
 ---
 
@@ -150,37 +174,37 @@ Every row below was tested directly against its **official upstream reference li
 ### 1. CLI
 
 ```bash
-git clone https://github.com/tidert/anytok.git
-cd anytok
-cargo build --release -p anytok-cli
+# Install prebuilt binary in 2 seconds (macOS & Linux):
+curl -fsSL https://raw.githubusercontent.com/tidert/anytok/main/install.sh | sh
+# Or on Windows PowerShell:
+# irm https://raw.githubusercontent.com/tidert/anytok/main/install.ps1 | iex
 
 # Ready immediately out of the box — ZERO downloads or setup needed!
-# 1. Raw exact token count on any of the 809 built-in models (or pass --tokenizer-file path/to/tokenizer.json)
-./target/release/anytok count --raw crates/anytok-cli/src/main.rs --model z-ai/glm-5.4
-./target/release/anytok count --raw crates/anytok-cli/src/main.rs --tokenizer-file /path/to/custom/tokenizer.json
+# 1. Raw exact token count on any of the 810 built-in models (or pass --tokenizer-file path/to/tokenizer.json)
+anytok count --raw README.md --model deepseek/deepseek-v4-flash
+anytok count --raw README.md --tokenizer-file /path/to/custom/tokenizer.json
 
 # 2. X-Ray a full multimodal + MCP agent request
-./target/release/anytok xray examples/agent_mcp_multimodal.json
+anytok xray examples/agent_mcp_multimodal.json
 
-# 3. Compare 1 payload across flagship models (or --all across all 809 models!)
-./target/release/anytok compare examples/agent_mcp_multimodal.json
-./target/release/anytok compare examples/agent_mcp_multimodal.json --all
+# 3. Compare 1 payload across flagship models (or --all across all 810 models!)
+anytok compare examples/agent_mcp_multimodal.json
+anytok compare examples/agent_mcp_multimodal.json --all
 
 # 4. Audit a repository's CLAUDE.md, AGENTS.md, skills & MCP configs
-./target/release/anytok audit .
+anytok audit .
 
 # 5. Safely trim an oversized conversation without breaking tool_call pairs
-./target/release/anytok fit examples/agent_mcp_multimodal.json --model openai/gpt-4o --max-tokens 4000
+anytok fit examples/agent_mcp_multimodal.json --model openai/gpt-4o --max-tokens 4000
 
 # 6. Run hardware SIMD + mmap + BPE benchmarks on your CPU
-./target/release/anytok bench
+anytok bench
 ```
 
 ### 2. Python SDK (`PyO3` ABI3 — Python 3.8 to 3.14, GIL-Free)
 
 ```bash
-# Install prebuilt Linux x86_64 ABI3 wheel directly from GitHub Releases (or build locally via `maturin develop --release`)
-pip install https://github.com/tidert/anytok/releases/download/v0.12.0/anytok-0.12.0-cp38-abi3-manylinux_2_34_x86_64.whl
+pip install anytok
 ```
 
 ```python
@@ -202,8 +226,7 @@ audit = anytok.audit(".")
 ### 3. Node.js, Bun & TypeScript SDK (`N-API`)
 
 ```bash
-# Install directly from GitHub Releases (includes native N-API addon + TypeScript .d.ts)
-npm install https://github.com/tidert/anytok/releases/download/v0.12.0/anytok-0.12.0.tgz
+npm install anytok
 ```
 
 ```ts
@@ -223,7 +246,7 @@ const trimmed = fit(payload, { model: "openai/gpt-4o", maxInputTokens: 4000 });
 Installable directly via `go get` on **Linux (Intel/AMD & ARM64)**, **macOS (Apple Silicon & Intel)**, and **Windows (`amd64`)** with zero external build steps (`libanytok.a` is embedded inside `sdks/go/prebuilt/{linux_amd64,linux_arm64,darwin_arm64,darwin_amd64,windows_amd64}/`, invalid UTF-8 byte sequences are decoded lossily via `U+FFFD` without error, and every C-ABI entrypoint is wrapped in `std::panic::catch_unwind`):
 
 ```bash
-go get github.com/tidert/anytok/sdks/go@v0.12.0
+go get github.com/tidert/anytok/sdks/go@v0.12.1
 ```
 
 ```go

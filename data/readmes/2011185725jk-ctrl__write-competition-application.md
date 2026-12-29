@@ -1,11 +1,43 @@
 <h1 align="center">竞赛助手</h1>
-<p align="center"><a href="https://2011185725jk-ctrl.github.io/campus-competition-search/"><strong>免安装查资料 → 赛寻 · 大学生竞赛资料搜索</strong></a></p>
+<p align="center">把项目记录整理成图文申报书，也能在答辩前陪你练三问。</p>
+<p align="center"><strong><a href="https://2011185725jk-ctrl.github.io/write-competition-application/defense/">直接试答辩</a></strong>　 · 　<a href="https://2011185725jk-ctrl.github.io/campus-competition-search/">免安装查资料 → 赛寻</a>　 · 　<a href="https://2011185725jk-ctrl.github.io/write-competition-application/figures/">看成稿</a>　 · 　<a href="#安装">安装 Skill</a>　 · 　<a href="README.en.md">English</a></p>
 
-<p align="center">查挑战杯和国创赛获奖名单，读往届原稿，按自己的材料排一份 Word。</p>
+## 召回率从 80% 到 95%，能写「提升了 15%」吗？
 
-<p align="center">
-  <strong><a href="https://2011185725jk-ctrl.github.io/write-competition-application/awards/">查获奖名单</a></strong> &ensp; / &ensp; <a href="https://2011185725jk-ctrl.github.io/write-competition-application/">按选题找作品</a> &ensp; / &ensp; <a href="https://2011185725jk-ctrl.github.io/write-competition-application/samples/">看 Word 样张</a> &ensp; / &ensp; <a href="#安装">安装 Skill</a> &ensp; / &ensp; <a href="README.en.md">English</a>
-</p>
+同样 60 件破损包装，旧方案找出 48 件，新方案找出 57 件。多出来的 9 件，该除以 60，还是 48？
+
+**[先选个答案](https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=vision)**　[换成我的项目摘要](https://2011185725jk-ctrl.github.io/write-competition-application/defense/#mine)　[下载五题离线包](https://github.com/2011185725jk-ctrl/write-competition-application/releases/download/v11.6.2/defense-practice.zip)
+
+粘贴一段话，或在浏览器里读入 Word。每次练三问，记下没答上来的地方，带一张可编辑的排练单去组会。**无需安装、登录或上传原稿。** 这是本地规则练习，数字和案例都要回到原始材料核对。
+
+[![答辩排练实测，输入两组读数，复算相对变化，再核对漏检与误报](https://2011185725jk-ctrl.github.io/write-competition-application/defense/desk.png)](https://2011185725jk-ctrl.github.io/write-competition-application/defense/)
+
+| 如果你在准备 | 拿一句话试试 |
+| --- | --- |
+| 挑战杯社会调查 | [92 份有效问卷里，69 人支持。能写成全校 75% 支持吗？](https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=survey) |
+| 国创赛商业计划 | [32 家表达意向，8 家付费试用。能确认多少客户？](https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=venture) |
+| 数学建模 | [用过去三年预测明年，测试集该怎么划？](https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=model) |
+| 文创设计 | [短片播放 2 万次，能推算有多少人到访吗？](https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=design) |
+
+上面都是虚构练习。要把实验记录、访谈、照片和比赛模板放在一起处理，可以[安装完整版 Skill](#安装)，打开项目文件夹，先说一句。
+
+> 先看本届比赛允许怎么用 AI。按附件核对摘要中的每个数字，找一个相关获奖案例，看它怎么证明结论。用我的材料画技术图，按模板另存可编辑 Word，缺证据的地方请标出来。
+
+## 从材料到三页项目书
+
+给手持检测仪换一块背垫，怎么说明它装在哪、里面有几层、怎么测？第一张图留出读数和握持的位置，第二页切开背垫、摆好压板，最后把三个力值放在同一条刻度上。
+
+[![手持检测仪的三页工程样张，包含外观、剖面、压缩试验和模拟数据对照](https://2011185725jk-ctrl.github.io/write-competition-application/figures/spread.png)](https://2011185725jk-ctrl.github.io/write-competition-application/figures/)
+
+**[放大看四类图](https://2011185725jk-ctrl.github.io/write-competition-application/figures/)**　[下载 Word](https://2011185725jk-ctrl.github.io/write-competition-application/figures/illustrated-example.docx)　[直接读 PDF](https://2011185725jk-ctrl.github.io/write-competition-application/figures/illustrated-example.pdf)　[下载 15 张图和重绘参数](https://github.com/2011185725jk-ctrl/write-competition-application/releases/download/v11.5.0/original-figures.zip)　[看原始输入](examples/illustrated-job.json)
+
+安装后，把自己的稿子交给助手就能这样说。
+
+> 按我给的层序画剖面，把实验装置放在方法旁边。原图和数据都保留，不确定的地方先空着。给我 Word、逐页预览和能单独修改的图。
+
+图在本地绘制，附 PNG 和重绘参数。已有 Word 默认只出图包，允许自由排版时另存副本。样张使用虚构项目和模拟读数，图里注明了哪些是方案示意。也可以直接[试一段测温记录或校园调研](references/original-graphics.md)。
+
+## 查奖项，先对上比赛和届次
 
 > 同一个项目，有人说拿了金奖，也有人说拿了银奖。引用哪个？
 
@@ -46,10 +78,10 @@
 
 ## 安装
 
-只想试一下，直接打开[网页版](https://2011185725jk-ctrl.github.io/write-competition-application/)。需要本地处理时，用 [Skills CLI](https://github.com/vercel-labs/skills) 安装，或[下载完整包](https://github.com/2011185725jk-ctrl/write-competition-application/releases/latest/download/write-competition-application.skill)后[手动安装](references/commands.md)。
+想先试试，用[一分钟答辩题](https://2011185725jk-ctrl.github.io/write-competition-application/defense/)。需要在自己的项目里用时，选[下载 v11.6.2 完整包](https://github.com/2011185725jk-ctrl/write-competition-application/releases/tag/v11.6.2)并[核对文件](references/commands.md)，或用 [Skills CLI](https://github.com/vercel-labs/skills) 安装下面这个版本。此命令需要 Node.js 22.20 或更高版本。
 
 ```bash
-npx skills add 2011185725jk-ctrl/write-competition-application
+npx skills@1.12.2 add https://github.com/2011185725jk-ctrl/write-competition-application/tree/v11.6.2 --skill write-competition-application
 ```
 
 在安装好的技能目录运行下面一行，就能看到北邮案例的 Word 对照清单。需要 Node.js 18 或更新版本，无需安装额外的包。输出目录请用新名字。
@@ -58,10 +90,10 @@ npx skills add 2011185725jk-ctrl/write-competition-application
 node scripts/review.cjs --demo speed --out ../my-review
 ```
 
-要下载原件、生成示意图和按模板排版，再安装 Python 3.10 或更高版本及依赖。也可以按[系统选择独立环境的安装步骤](references/commands.md#在独立环境里安装-python-依赖)。
+下载原件、绘制示意图和按模板排版需要 Python。按[系统创建独立环境](references/commands.md#在独立环境里安装-python-依赖)，激活后在技能目录执行下面两行。固定版本清单适用于常规 CPython 3.12 至 3.14，旧版 Python 的用法见安装说明。
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r requirements.lock
 python scripts/quickstart.py
 ```
 
@@ -72,6 +104,8 @@ python scripts/quickstart.py
 [下载可编辑 Word 教学样张](https://github.com/2011185725jk-ctrl/write-competition-application/releases/latest/download/engineering-example.docx)　[纯文本离线版](https://github.com/2011185725jk-ctrl/write-competition-application/tree/offline)　[下载离线检索页](https://github.com/2011185725jk-ctrl/write-competition-application/releases/latest/download/competition-search.html)。打开原始来源需要联网。
 
 ## 使用示例
+
+**模拟答辩**　[排练单用法](references/defense.md)提供五段虚构项目材料。用自己的文件时，先确认规则、授权和隐私。希望改良哪一句追问，可以[只说使用感受](https://github.com/2011185725jk-ctrl/write-competition-application/issues/new?template=feedback.yml)。反馈是公开的，请勿贴原稿。
 
 **先核对选题**　[热浪与城市用电](https://2011185725jk-ctrl.github.io/write-competition-application/#try-heat)可以切换不同团队。找不到同题作品时，可以选择“材料测试”“创业与商业计划”等方向生成通用清单。文档会注明未引用获奖作品。
 

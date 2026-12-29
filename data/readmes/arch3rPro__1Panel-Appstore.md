@@ -265,7 +265,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🔍 开源无广告元搜索引擎，保护隐私无追踪，支持自建部署
 
-<kbd>2026.12.26-34c191342</kbd> • [官网链接](https://docs.searxng.org/)
+<kbd>2026.12.29-66aa12c6f</kbd> • [官网链接](https://docs.searxng.org/)
 
 </td>
 <td width="33%" align="center">
@@ -335,7 +335,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🤖 AI驱动的图表创建工具
 
-<kbd>0.5.2</kbd> • [官网链接](https://next-ai-drawio.jiang.jp/)
+<kbd>0.5.3</kbd> • [官网链接](https://next-ai-drawio.jiang.jp/)
 
 </td>
 <td width="33%" align="center">
@@ -376,7 +376,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🚀 多 Agent 统一 AI 网关，任意模型给任意 AI 编程工具，支持复用订阅账号
 
-<kbd>0.1.7868</kbd> • [官网链接](https://usemagpie.ai)
+<kbd>0.1.8028</kbd> • [官网链接](https://usemagpie.ai)
 
 </td>
 </tr>
@@ -598,7 +598,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🔌 MCP 服务器统一管理中心
 
-<kbd>1.4.2</kbd> • [官网链接](https://docs.mcphub.app)
+<kbd>1.4.3</kbd> • [官网链接](https://docs.mcphub.app)
 
 </td>
 <td width="33%" align="center">
@@ -651,7 +651,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🔍 通过 SearXNG 为 AI 助手提供私有网络搜索的 MCP 服务器
 
-<kbd>2.15.0</kbd> • [官网链接](https://github.com/ihor-sokoliuk/mcp-searxng)
+<kbd>2.15.1</kbd> • [官网链接](https://github.com/ihor-sokoliuk/mcp-searxng)
 
 </td>
 <td width="33%" align="center">
@@ -850,7 +850,7 @@ docker run -d --name=nginx -p 80:80 nginx:latest
 
 🚀 免费的GPT-4和其他大语言模型API接口
 
-<kbd>9.3.2-sandbox-desktop</kbd> • [官网链接](https://github.com/xtekky/gpt4free)
+<kbd>9.3.4-sandbox-desktop</kbd> • [官网链接](https://github.com/xtekky/gpt4free)
 
 </td>
 <td width="33%" align="center">
@@ -1058,7 +1058,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 🧡 万物皆可 RSS，开源自托管 RSS 内容聚合器，内置 Redis 缓存
 
-<kbd>chromium-bundled-2026-12-27</kbd> • [官网链接](https://docs.rsshub.app/)
+<kbd>chromium-bundled-2026-12-29</kbd> • [官网链接](https://docs.rsshub.app/)
 
 </td>
 <td width="33%" align="center">
@@ -1070,7 +1070,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 📝 高性能低延迟的 Obsidian 笔记同步服务
 
-<kbd>3.7.0</kbd> • [官网链接](https://github.com/haierkeys/fast-note-sync-service)
+<kbd>3.7.2</kbd> • [官网链接](https://github.com/haierkeys/fast-note-sync-service)
 
 </td>
 <td width="33%" align="center">
@@ -1142,7 +1142,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 🛡️ 简单好用的Web应用防火墙(WAF)
 
-<kbd>9.5.0-beta.1</kbd> • [官网链接](https://github.com/chaitin/SafeLine)
+<kbd>9.5.0-beta.2</kbd> • [官网链接](https://github.com/chaitin/SafeLine)
 
 </td>
 
@@ -1341,7 +1341,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 📊 开源轻量易用的服务器监控运维工具
 
-<kbd>2.15.0</kbd> • [官网链接](https://github.com/naiba/nezha/)
+<kbd>2.15.1</kbd> • [官网链接](https://github.com/naiba/nezha/)
 
 </td>
 <td width="33%" align="center">
@@ -1423,7 +1423,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 📊 开源 all-in-one 数据洞察中心，集成网站分析、服务监控、服务器状态监控
 
-<kbd>2.2.7</kbd> • [官网链接](https://tianji.msgbyte.com/)
+<kbd>2.2.12</kbd> • [官网链接](https://tianji.msgbyte.com/)
 
 </td>
 <td width="33%" align="center">
@@ -1808,7 +1808,7 @@ AI驱动的开源代码知识库与文档协作平台，支持多模型、多数
 
 🤖 把 issue 指派给 AI Agent 的自托管协作工作台
 
-<kbd>0.17.4</kbd> • [官网链接](https://github.com/multica-ai/multica)
+<kbd>0.19.0</kbd> • [官网链接](https://github.com/multica-ai/multica)
 
 </td>
 <td width="33%" align="center">

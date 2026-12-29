@@ -718,6 +718,7 @@ MIT License — see [LICENSE](LICENSE) for details.
 - **Live Demo:** [https://machineauth.vercel.app](https://machineauth.vercel.app)
 - **Issues:** [GitHub Issues](https://github.com/mandarwagh9/MachineAuth/issues)
 - **SDK Docs:** [sdk/README.md](sdk/README.md)
+- **From the same author:** [Backbone](https://github.com/mandarwagh9/backbone) picks the AI models that fit your computer's memory, downloads them and runs them locally. Source-available, free for noncommercial use.
 
 ---
 

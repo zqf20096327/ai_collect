@@ -6,8 +6,54 @@
 
 A local-first, multi-agent translation, communication and language-learning workspace.
 
+**Main finding (real data):** English to Urdu loses numbers in most sentences that have them.
+
+## Real-data study: do open MT models keep the numbers?
+
+`mt_numbers_study/mt_numbers_study.py` translates English sentences that contain a number (OPUS-100 test sets, up
+to 300 per language) with the open OPUS-MT Marian models (Tiedemann and Thottingal, 2020) into Urdu, Arabic,
+Hindi, French and German on CPU, and checks the numbers with a digit-normalising check (any script mapped to 0-9,
+separators removed). The human reference of each sentence is checked the same way. Every flagged output in a
+random sample of up to 40 per language was then read by hand (labels in `mt_numbers_study/results/audit_*.csv`).
+
+| Lang | Sentences | MT flagged | Reference flagged | Audited | Real errors among flags | Est. sentences with a real number error | MT output identical to reference |
+|---|---|---|---|---|---|---|---|
+| ar | 165 | 24% | 42% | 40 | 28% | **7%** | 7% |
+| de | 300 | 8% | 51% | 25 | 44% | **4%** | 8% |
+| fr | 300 | 9% | 28% | 27 | 11% | **1%** | 6% |
+| hi | 65 | 14% | 22% | 9 | 89% | **12%** | 32% |
+| ur | 42 | 64% | 67% | 27 | 96% | **62%** | 5% |
+
+![Flag rates](mt_numbers_study/results/mt_numbers.png)
+![Audit](mt_numbers_study/results/mt_audit.png)
+
+Findings:
+
+1. **English to Urdu loses numbers in most sentences that have them.** 96% of the audited Urdu flags are real errors
+   (numbers dropped, 615 dolphins becoming 66, $50 million becoming a billion, a repeated "2,000" loop); about 62%
+   of Urdu sentences with numbers come out with a wrong number set. French (1%) and German (4%) are far safer.
+2. **The Arabic model invents paragraph numbers.** 9 of 40 audited Arabic flags are numbers like "1 -" or "16 -"
+   added at the start of a sentence, a habit learned from UN documents in its training data.
+3. **Most French and German flags are the check's fault, not the model's**: 24-hour times (2:05 pm -> 14:05),
+   thousands separators and words for numbers. A production check needs time, separator and number-word handling.
+4. **Part of the test data looks memorised.** 32% of Hindi outputs are word-for-word identical to the reference,
+   including garbled references (a software string with a wrong "SOCKS4"). OPUS-100 test sentences overlap the
+   models' training data, so scores on it flatter OPUS-MT.
+
+Limits: one model family; up to 300 sentences per language (Urdu 42, Hindi 65 contain numbers); one annotator; small
+audits for Hindi (9) and German (25). Kaggle CPU notebook: `notebooks/mt_numbers_cpu.ipynb`.
+
 ## Features
-- Translation with explicit source/target language selection (including Urdu).
+- Translation with explicit source/target language selection, including **Urdu and Roman Urdu** (Urdu in English
+  letters, as customers in Pakistan write).
+- **Checks in code on every translation** (0.3.0), from this repository's own studies below: every number in the
+  source must appear in the translation (Urdu, Arabic and Hindi digits normalised); a missing number gets one
+  targeted fix, and if it is still missing the result is marked "check by a person". The output script must match
+  the target language.
+- **No self-review by default**: our evaluation found that a small model reviewing its own draft did not help, so a
+  review step runs only with a *different* review model (default in the app: llama3.1:8b reviewing qwen2.5:7b).
+- Command line for messages: `python -m linguaflow "Aap ki file kab tak ready hogi?" --from "Roman Urdu" --to English`
+  (exit code 1 when a person must check the result).
 - Separate agents for register/cultural context, grammar improvement, language tutoring and independent quality review.
 - Local Ollama inference; no cloud LLM API configured.
 - Markdown report export.
@@ -26,8 +72,9 @@ A local-first, multi-agent translation, communication and language-learning work
 5. Run tests: `python3 -m pytest -q`.
 
 ## Agent workflow
-Translation draft → Independent Reviewer (lists concrete errors or replies "NO ISSUES") → Reviser (fixes only the
-listed errors; skipped when there are none) → Register & Context → Grammar Coach → Language Tutor.
+Translation draft → (optional) Independent Reviewer, a different model (lists concrete errors or replies "NO ISSUES")
+→ Reviser (fixes only the listed errors) → number and script checks in code, with one targeted number fix →
+Register & Context → Grammar Coach → Language Tutor.
 The app shows the first draft next to the final translation, so you can see what the review changed.
 
 ## Reliability
@@ -90,44 +137,13 @@ revised by the drafting model, to test whether a different reviewer helps where 
 python3 -m linguaflow.evaluation --models qwen2.5:7b llama3.1:8b --n 100 --cross
 ```
 
-## Real-data study: do open MT models keep the numbers?
+## Limitations
 
-`mt_numbers_study/mt_numbers_study.py` translates English sentences that contain a number (OPUS-100 test sets, up
-to 300 per language) with the open OPUS-MT Marian models (Tiedemann and Thottingal, 2020) into Urdu, Arabic,
-Hindi, French and German on CPU, and checks the numbers with a digit-normalising check (any script mapped to 0-9,
-separators removed). The human reference of each sentence is checked the same way. Every flagged output in a
-random sample of up to 40 per language was then read by hand (labels in `mt_numbers_study/results/audit_*.csv`).
+- **Real-data study:** One model family; up to 300 sentences per language (Urdu 42, Hindi 65 contain numbers); one annotator; small audits for Hindi (9) and German (25).
 
-| Lang | Sentences | MT flagged | Reference flagged | Audited | Real errors among flags | Est. sentences with a real number error | MT output identical to reference |
-|---|---|---|---|---|---|---|---|
-| ar | 165 | 24% | 42% | 40 | 28% | **7%** | 7% |
-| de | 300 | 8% | 51% | 25 | 44% | **4%** | 8% |
-| fr | 300 | 9% | 28% | 27 | 11% | **1%** | 6% |
-| hi | 65 | 14% | 22% | 9 | 89% | **12%** | 32% |
-| ur | 42 | 64% | 67% | 27 | 96% | **62%** | 5% |
+## Roadmap
 
-![Flag rates](mt_numbers_study/results/mt_numbers.png)
-![Audit](mt_numbers_study/results/mt_audit.png)
-
-Findings:
-
-1. **English to Urdu loses numbers in most sentences that have them.** 96% of the audited Urdu flags are real errors
-   (numbers dropped, 615 dolphins becoming 66, $50 million becoming a billion, a repeated "2,000" loop); about 62%
-   of Urdu sentences with numbers come out with a wrong number set. French (1%) and German (4%) are far safer.
-2. **The Arabic model invents paragraph numbers.** 9 of 40 audited Arabic flags are numbers like "1 -" or "16 -"
-   added at the start of a sentence, a habit learned from UN documents in its training data.
-3. **Most French and German flags are the check's fault, not the model's**: 24-hour times (2:05 pm -> 14:05),
-   thousands separators and words for numbers. A production check needs time, separator and number-word handling.
-4. **Part of the test data looks memorised.** 32% of Hindi outputs are word-for-word identical to the reference,
-   including garbled references (a software string with a wrong "SOCKS4"). OPUS-100 test sentences overlap the
-   models' training data, so scores on it flatter OPUS-MT.
-
-Limits: one model family; up to 300 sentences per language (Urdu 42, Hindi 65 contain numbers); one annotator; small
-audits for Hindi (9) and German (25). Kaggle CPU notebook: `notebooks/mt_numbers_cpu.ipynb`.
-
-## Status
-
-Version 0.2.0. The agent steps are shared by the app and the evaluation; tests run without a model. The FLORES+ self-review evaluation is complete (above); the external-review run is next.
+An external-review run (a different model reviewing the draft) is next.
 
 ## Development
 

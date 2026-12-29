@@ -13,7 +13,7 @@ go install github.com/knowsuchagency/mcp2cli/v4@latest
 mcp2cli --version
 ```
 
-Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.5.0` to pin a release.
+Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.7.0` to pin a release.
 
 To build from a checkout instead:
 
@@ -342,6 +342,8 @@ When the schema of a JSON body field allows `null`, `--help` marks its flag `(or
 
 A parameter that the spec declares with JSON `content` in place of a `schema` is sent as one JSON document, so `--filter '{"age":3}'` arrives as `filter={"age":3}`.
 
+A header parameter that the spec requires needs no flag when `--auth-header` or `--oauth` already sends that header. As OpenAPI 3 says to ignore parameters named `Accept`, `Content-Type` and `Authorization`, their flags are always optional there.
+
 A request goes to the first of the `servers` of its operation, then of its path, then of the document, and `--base-url` replaces all of them. `--auth-header` values are sent with the request even when that server is on another host. OAuth tokens are only sent to the host of a remote spec or of `--base-url`.
 
 ### GraphQL mode
@@ -424,6 +426,8 @@ A GraphQL query and mutation with the same name are listed as `query-NAME` and `
 
 A baked tool always uses its saved source. Save a second tool to use another one. `--base-url` can be changed for a single run, for example to try a test server, unless the tool was saved with headers, environment values or OAuth.
 
+`bake create` saves a relative path in `--spec`, or in a `file:` reference, as an absolute one, so the tool works from every directory. An `--mcp-stdio` command is saved as written; use absolute paths in it.
+
 Configs are stored in `~/.config/mcp2cli/baked.json`. Override with `MCP2CLI_CONFIG_DIR`.
 
 `bake show` masks the credential values it knows about — the OAuth client secret and every `--auth-header` value — while leaving `env:`/`file:` references readable so the config stays diagnosable. Values baked in with `--env` are printed as stored, so scrub those before pasting the output if an env var carries a token.
@@ -477,6 +481,32 @@ mcp2cli --graphql https://api.example.com/graphql --json users
 `--json` takes precedence over `--raw` and `--toon` (both of which can produce
 non-JSON), so it always wins — that is what makes it a reliable "force JSON" switch.
 Indentation follows the usual rule: pretty on a TTY or with `--pretty`, compact when piped.
+
+### Preview a request (`--dry-run`)
+
+`--dry-run`, given before the command, prints the request the command would send
+and stops there. Use it to check a call that changes something, or to see how
+flags turn into a request.
+
+```bash
+mcp2cli --spec ./openapi.json --dry-run create-pet --name Fido --tag dog
+# {"method":"POST","url":"https://api.example.com/pets","headers":{"Content-Type":"application/json"},"body":{"name":"Fido","tag":"dog"}}
+
+# GraphQL: the generated query and its variables
+mcp2cli --graphql https://api.example.com/graphql --dry-run users --limit 10
+
+# MCP: the tools/call request
+mcp2cli --mcp https://mcp.example.com/mcp --dry-run search --query "test"
+# {"method":"tools/call","params":{"name":"search","arguments":{"query":"test"}}}
+```
+
+A JSON body is shown as JSON, a multipart form as a list of its parts (a file by
+its name and size), other text as it is, and anything else only by its
+`bodySize`. `--auth-header` values appear as `bake show` prints them, and an
+OAuth token is not shown. The spec, schema or tool list is still loaded.
+
+A `--dry-run` after the command name belongs to the command, such as an API's
+own `dryRun` parameter.
 
 ### Output control
 
@@ -554,6 +584,7 @@ Options:
   --search PATTERN        Search tools by name or description (implies --list)
   --schema TOOL           Print one MCP tool's raw definition (inputSchema,
                           outputSchema, annotations) with wire names preserved
+  --dry-run               Print the request a command would send, without sending it
   --sort MODE             Sort --list output: usage|recent|alpha|default
   --top N                 Show only the top N tools in --list output
   --compact               Space-separated tool names only, no descriptions

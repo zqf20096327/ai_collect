@@ -6,16 +6,12 @@
 
 The standalone Kyvvu policy engine, conformance cases and command-line tools.
 
-```sh
-pip install kyvvu-engine kyvvu-cli
-```
-
 ## Try it locally
 
 Run the built-in policy scenarios with no account or API key:
 
 ```bash
-uv tool install kyvvu-cli --with kyvvu
+pip install kyvvu-cli kyvvu
 kyvvu try
 ```
 

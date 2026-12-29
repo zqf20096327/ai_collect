@@ -30,7 +30,8 @@ guarded repair with negative controls, clean-streak maintenance and count-only
 aggregation. Model-in-loop operation is optional and configured only through
 environment variables: `--model-provider openai` with `AE_EXPLORATION_*` drives
 the exploration state machine; `AE_GENERATION_*` drives authoring and repair
-proposals. No model key is bundled.
+proposals. The default logical chat model for those API paths is
+`deepseek-v4.1-flash`, and `AE_*_MODEL` can override it. No model key is bundled.
 
 ## Three workflows and two guarantees
 
@@ -179,8 +180,9 @@ separate `explore-agent` command below runs the bounded state machine (constant
 context budget, digest compression, action circuit breaker and completion gate);
 see [exploration design](docs/exploration.md).
 
-With an OpenAI-compatible generation endpoint configured through `AE_GENERATION_URL`,
-`AE_GENERATION_MODEL` and an environment-only key, generate and verify a case.
+With an OpenAI-compatible generation endpoint configured through `AE_GENERATION_URL`
+and an environment-only key, generate and verify a case. The model defaults to
+`deepseek-v4.1-flash` when `AE_GENERATION_MODEL` is omitted.
 
 ```sh
 agent-e2e author "Reapplying PAPER10 keeps the discount at $4.00 and total at $36.00" \
@@ -219,12 +221,12 @@ fed back for a rewrite; `--verify-retries` defaults to 1 and is capped at 2.
 input. External requirement-tracker read/write is an extension point outside the
 public demo; see [generation boundaries](docs/architecture.md#generation-boundaries).
 
-The optional exploration agent is an offline port of the bounded state machine:
+The optional exploration agent is a bounded state machine:
 manifest-driven context, constant-budget message rebuilding, compact page digests,
 deterministic bilingual login and terms handling, passive-round circuit breakers,
-an anti-hallucination completion gate and handoff files. It uses a deterministic
-offline model and an in-process Playwright adapter by default, so no model key or
-separate CLI is needed for the loopback demo.
+an anti-hallucination completion gate and handoff files. It can use the
+OpenAI-compatible exploration model with an in-process Playwright adapter. The
+model defaults to `deepseek-v4.1-flash` when `AE_EXPLORATION_MODEL` is omitted.
 
 ```sh
 agent-e2e explore-agent examples/explore-agent/manifest.json --portal \
@@ -245,8 +247,9 @@ The command starts the synthetic loopback portal, signs in with per-process
 credentials that never enter prompts or reports, explores the studio workspace and
 writes `report.md`, `trace.jsonl` and `cli_source/<KEY>/cli_generated.md`. Add
 `--model-provider openai` to drive the same graph through an OpenAI-compatible
-tool-call endpoint configured with `AE_EXPLORATION_URL`, `AE_EXPLORATION_MODEL`
-and an environment-only key; model responses are schema-validated and raw
+tool-call endpoint configured with `AE_EXPLORATION_URL` and an environment-only
+key. The model defaults to `deepseek-v4.1-flash` when
+`AE_EXPLORATION_MODEL` is omitted. Model responses are schema-validated and raw
 content or reasoning is never stored. See
 [exploration design](docs/exploration.md) for the state machine and handoff contract.
 

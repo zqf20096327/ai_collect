@@ -151,7 +151,7 @@ The best features come from real workflows. If you're using AdLoop and find your
 | `get_brand_list_brands` | List the brands inside a list, with the Commercial KG MID and the criterion ID for removals |
 | `get_brand_list_campaigns` | Which campaigns a brand list is attached to, and whether each attachment excludes or targets |
 | `get_ai_max_settings` | AI Max knobs per campaign and ad group — `enable_ai_max`, `bundling_required`, the full `asset_automation_settings` list and each ad group's `disable_search_term_matching` |
-| `get_campaign_settings` | One flat record per Search campaign — networks, location option, campaign-level broad match, bidding, budget, URL options and AI Max — with the settings that widen reach flagged |
+| `get_campaign_settings` | One flat record per Search campaign — networks, places and radius targets, location option, campaign-level broad match, bidding, budget, URL options and AI Max — with the settings that widen reach flagged |
 | `get_custom_conversion_goals` | Custom conversion goals with their actions, plus one campaign's goal config |
 | `run_gaql` | Arbitrary GAQL queries for anything else |
 | `get_keyword_bids` | Keywords of an ad group or campaign with their own and effective max CPC bids |
@@ -178,7 +178,7 @@ These tools call both APIs internally and return unified results with auto-gener
 | Tool | What It Does |
 |------|-------------|
 | `analyze_campaign_conversions` | Maps Ads clicks → GA4 sessions → conversions per campaign. Detects GDPR consent gaps, computes real CPA, compares paid vs organic channels. |
-| `landing_page_analysis` | Joins ad final URLs with GA4 landing page data. Shows conversion rate, bounce rate, and engagement per landing page; a conversion counts for the page the visit started on. Flags pages with paid traffic but zero conversions. |
+| `landing_page_analysis` | Joins the final URLs of ads, and of keywords with their own, with GA4 landing page data. Shows conversion rate, bounce rate, and engagement per landing page; a conversion counts for the page the visit started on. Flags pages with paid traffic but zero conversions. |
 | `attribution_check` | Compares Ads-reported conversions vs GA4 events. Diagnoses whether discrepancies are from GDPR consent, attribution windows, or broken tracking. |
 
 ### Tracking Tools
@@ -385,7 +385,7 @@ All write operations follow a **draft → preview → confirm** workflow. Nothin
 
 | Tool | What It Does |
 |------|-------------|
-| `draft_campaign` | Create a full campaign structure — budget + campaign (PAUSED) + ad group + optional keywords. Supports Search partners, display expansion, the location option (presence vs presence or interest), campaign URL options (tracking template, final URL suffix, custom parameters), geo exclusions, an ad schedule, and `max_cpc` for either MANUAL_CPC initial ad-group bids or TARGET_SPEND (Maximize Clicks) CPC caps. |
+| `draft_campaign` | Create a full campaign structure — budget + campaign (PAUSED) + ad group + optional keywords. Supports Search partners, display expansion, the location option (presence vs presence or interest), campaign URL options (tracking template, final URL suffix, custom parameters), a radius around an address, geo exclusions, an ad schedule, and `max_cpc` for either MANUAL_CPC initial ad-group bids or TARGET_SPEND (Maximize Clicks) CPC caps. |
 | `draft_shopping_campaign` | Create a Standard Shopping campaign for a linked Merchant Center feed — budget, campaign (PAUSED), product ad group, Shopping ad and an "All products" group in one atomic request. Manual CPC, Maximize clicks or target ROAS. |
 | `draft_pmax_campaign` | Create a Performance Max campaign: budget, campaign (PAUSED), one asset group with texts and library images, atomically; final URL expansion and text customization off by default; can run on a Merchant Center feed alone |
 | `draft_asset_group_assets` | Add and remove Performance Max assets (text, images incl. uploads, YouTube videos) in one change, so replacing an asset never drops a group below Google's minimums |
@@ -397,10 +397,12 @@ All write operations follow a **draft → preview → confirm** workflow. Nothin
 | `draft_conversion_value_rule` | Make conversions worth more or less by location, device or audience, for value-based bidding |
 | `draft_experiment` / `draft_end_experiment` | Test a bidding change (another strategy or target) on part of a Search or Display campaign's traffic, then end the experiment or promote the winner |
 | `draft_feature_experiment` | Test AI Max or broad match on half of a Search campaign's traffic, with Google's significance values in `get_experiments` |
-| `update_campaign` | Modify existing campaign settings — bidding, budget, geo/language targeting, geo exclusions and the ad schedule (both replace the current list), the location option, campaign URL options, campaign-level broad match (Smart Bidding only), Search partners, display expansion, and TARGET_SPEND (Maximize Clicks) `max_cpc` caps. |
+| `update_campaign` | Modify existing campaign settings — bidding, budget, geo/language targeting, radius targets, geo exclusions and the ad schedule (each list replaces the current one), the location option, campaign URL options, campaign-level broad match (Smart Bidding only), Search partners, display expansion, and TARGET_SPEND (Maximize Clicks) `max_cpc` caps. |
 | `draft_ad_group` | Create a paused SEARCH_STANDARD ad group inside an existing campaign, with optional MANUAL_CPC `max_cpc`. |
 | `update_ad_group` | Update an ad group name and/or MANUAL_CPC `max_cpc`. Use `pause_entity` / `enable_entity` for ad-group status changes. |
 | `update_keyword_bids` | Set max CPC bids on keywords (MANUAL_CPC campaigns); raises capped by `max_bid_increase_pct`, bids re-read before applying |
+| `update_keyword_urls` | Give keywords a landing page of their own instead of the ad's, or take it away again; pages are checked, current addresses re-read before applying |
+| `draft_policy_exception` | Ask Google to review keywords or a responsive search ad it refused for a policy reason. Only for a refused plan and exactly the findings Google reported; needs a double confirmation. Block it with `request_policy_exception` in `safety.blocked_operations` |
 | `draft_bid_adjustments` | Bid adjustments by device, targeted location or schedule window, or on an ad group by device and demographics (age, gender, parental status, income); refused where the bidding strategy ignores them, -100% on a device needs a double confirmation |
 | `draft_shared_budget` | Create, change or remove a shared budget, optionally moving campaigns onto it |
 | `draft_shared_budget_assignment` | Move campaigns onto a shared budget, or back to budgets of their own |
@@ -413,13 +415,14 @@ All write operations follow a **draft → preview → confirm** workflow. Nothin
 | `draft_structured_snippets` | Create structured snippet assets for an ad group, a campaign or the account, using official header values and 3-10 values. |
 | `draft_business_name_asset` | Create the business name shown with the ads, for a campaign or the account. |
 | `link_asset_to_customer` | Link existing assets account-wide; the asset type is checked against the field type. |
+| `draft_asset_links` | Link existing phone numbers, sitelinks, callouts, structured snippets, prices and promotions to campaigns or ad groups, without creating a copy. |
 | `update_callout` / `update_sitelink` / `update_structured_snippet` | Edit an asset in place, keeping its ID and history; the apply refuses if it was changed in Google Ads since the preview. |
 | `draft_call_asset` / `update_call_asset` | Create a call asset (phone number) for an ad group, a campaign or the account, or edit one in place; numbers are parsed and checked against their country. |
 | `add_ad_schedule` | Add ad schedule windows to a campaign; overlaps are refused, and a campaign's first schedule needs a double confirmation. |
 | `draft_promotion` / `update_promotion` | Create a promotion asset, or edit one in place without losing the fields you don't pass; amounts in the account currency. |
 | `draft_price_asset` | Create a price asset with 3-8 offerings, in the account currency. |
 | `draft_image_assets` | Create campaign image assets from local files, public image URLs or uploads (PNG, JPEG, or GIF); a business logo can also go on the account. |
-| `draft_keywords` | Propose keyword additions with match types. Proactively checks bidding strategy — flags BROAD match on campaigns without Smart Bidding as dangerous in the preview. |
+| `draft_keywords` | Propose keyword additions with match types, optionally with a landing page per keyword. Proactively checks bidding strategy — flags BROAD match on campaigns without Smart Bidding as dangerous in the preview. |
 | `add_negative_keywords` | Propose negative keywords directly on a campaign |
 | `add_negative_locations` | Propose negative geo exclusions on a campaign — exclude cities/regions while keeping broader positive targets |
 | `draft_key_event` | Mark a GA4 event as a key event (conversion) — the fix for "fires but isn't tracked as a conversion" |
@@ -444,6 +447,7 @@ All write operations follow a **draft → preview → confirm** workflow. Nothin
 | `enable_entity` | Re-enable a paused entity |
 | `remove_entity` | Permanently remove an entity (irreversible — prefers pause). Supports keywords, negative keywords, ads, ad groups, campaigns. |
 | `confirm_and_apply` | Execute a previously previewed change |
+| `discard_change` | Discard a previewed change so that nobody can apply it any more |
 
 ### Orchestration Rules
 
@@ -479,6 +483,7 @@ AdLoop manages real ad spend, so safety is not optional.
 <p align="center"><img src="https://raw.githubusercontent.com/kLOsk/adloop/main/assets/approval-card.gif" alt="An AdLoop approval card in an AI chat: the user clicks Test run, Google validates the change, then Apply makes it live and the card reports back to the chat" width="760"></p>
 
 - **Approval cards.** In apps that show MCP Apps (Claude, ChatGPT, VS Code and others), every change appears as a card with Test run and Apply. Only the click applies it: the AI's own `confirm_and_apply(dry_run=false)` is refused with `APPROVE_ON_CARD`, whatever it was told in the chat.
+- **Drafts can be taken back.** Discard a preview on its card or tell the AI to: it can no longer be applied, and an old card shows that instead of its buttons.
 - **Confirmation dialogs.** Apps without cards that support elicitation (Claude Code, for example) get a dialog from AdLoop itself before every real change. The AI cannot answer it; declining changes nothing.
 - **Two-step writes.** Every mutation returns a preview first. A separate `confirm_and_apply` call is required to execute.
 - **Dry-run by default.** Even `confirm_and_apply` defaults to `dry_run=true`. Real changes require explicit `dry_run=false`.
@@ -489,6 +494,8 @@ AdLoop manages real ad spend, so safety is not optional.
 - **Destructive ops are flagged for double confirmation.** Removing entities or large budget increases come back with extra warnings, and the AI is instructed to confirm twice.
 - **Broad Match without Smart Bidding caught.** The #1 cause of wasted ad spend: `draft_campaign` refuses BROAD keywords unless the campaign uses Smart Bidding, and `draft_keywords` / `draft_ad_group` mark them as dangerous in the preview, so the AI has to raise it before anything is applied.
 - **Pre-write validation.** Before any write, the AI checks bidding strategy, conversion tracking status, and quality scores. If the campaign is fundamentally broken, AdLoop warns you instead of making things worse.
+- **Limits before the preview.** Google limits how many callouts, sitelinks and other assets a campaign can carry. AdLoop asks Google while it prepares the change and tells you when the campaign is full, instead of showing a preview that could never be applied.
+- **Policy refusals explained.** When Google refuses an ad or a keyword, the answer names the policy and the words. The AI is told to offer a changed text first and never to ask for an exception on its own.
 - **Structured error handling.** All tools return actionable error messages with hints instead of raw exceptions. Auth errors include specific re-authorization steps.
 - **API version pinning.** The Google Ads API version is pinned to prevent silent breaking changes from library updates. `health_check` warns when a newer version is available.
 - **Ask mode compatibility.** Read tools declare `readOnlyHint` so they work in Cursor's Ask mode without switching to Agent mode.
@@ -712,7 +719,7 @@ Google Ads can be narrowed further. Use one of these instead of `ads`:
 | `ads:write` | Ads drafts and changes; turns on `ads:read` too, because a draft needs the reads first (IDs, bidding strategy) |
 | `ads:plan` | Keyword ideas and budget forecasts (`discover_keywords`, `estimate_budget`) |
 
-`health_check` and `confirm_and_apply` are always included, whatever you select. Unset = the full catalog; unknown names fail at startup with the valid list. The effect is real: `ads:read,ga4` costs about 40% of `ads,ga4` for audits and diagnosis, and an `ads:plan`-only client for keyword research pays about 5% of the full catalog. Toolsets are per *client*, not per install: one AdLoop config can serve a trimmed Cursor and a full-catalog Claude Code side by side.
+`health_check`, `confirm_and_apply` and `discard_change` are always included, whatever you select. Unset = the full catalog; unknown names fail at startup with the valid list. The effect is real: `ads:read,ga4` costs about 40% of `ads,ga4` for audits and diagnosis, and an `ads:plan`-only client for keyword research pays about 5% of the full catalog. Toolsets are per *client*, not per install: one AdLoop config can serve a trimmed Cursor and a full-catalog Claude Code side by side.
 
 Without `ADLOOP_TOOLSETS`, a platform you haven't set up stays out of the list: with no Reddit app in the config, the Reddit Ads tools are hidden (the same goes for Microsoft Advertising, LinkedIn Ads and Meta Ads), and `health_check` lists them under `hidden_toolsets` with the setup step. Set the platform up and restart the server to get its tools, or name it in `ADLOOP_TOOLSETS` to show them anyway. Google's toolsets are always listed, because Google can sign in through Application Default Credentials with nothing in the config.
 

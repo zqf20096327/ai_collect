@@ -327,6 +327,18 @@ Enter to skip; you can add it later from the web UI).
   wired to the source — it grants those agents no extra permission. Note the
   limit: on an instance where agents run as the cockpit's own user, the key
   files are protected from other users, not from those agents.
+
+  **An agent can ask for a source instead.** When the agent deploys the sender
+  itself, it files a request (`webhook.mjs request-source --name … --groups …
+  --secret <VAULT_NAME>`, i.e. `POST /trusted-sources/requests` with its
+  session key). The admins get a report (Telegram DM + Reports panel) linking to
+  `/#trusted-sources`, where the request waits with its groups pre-ticked:
+  *Approve* creates the source and writes its key **straight into the vault**
+  under that name, bound to the asking agent's profile — no one sees it. The
+  agent is told in its conversation and receives the key as an environment
+  variable once it reloads. *Decline* creates nothing. Guests, agents boxed in a
+  restricted peer's space and agents without a profile cannot ask; a request
+  never overwrites an existing secret.
 - **Per-agent stats** — the agent's ⋯ menu has a **📊 Stats** view: token usage
   over the last hour / 24 h / 7 days / 30 days, in two columns — **not cached**
   (input + output) and **cached** (cache read + cache write), each with its own
@@ -515,6 +527,20 @@ Enter to skip; you can add it later from the web UI).
   the defaults. The panel has no field for it yet, and saving from the panel
   leaves what you set alone. Go back to
   **Board group** and every such conversation is closed at once.
+- **Let those people continue on the web** (admin, Telegram panel, under the
+  open-DM door) — tick **Guests can continue on the web (/web)** and a guest who
+  sends `/web` in their private chat gets a link that opens the **same**
+  conversation, with its history, in a chat page this instance hosts: same
+  agent, and what they write on one side shows on the other. The link works
+  **once** and expires after 10 minutes. The page it opens keeps the key in its
+  address, so that address is what they bookmark, and anyone who has it can
+  read and write the conversation. Each new `/web` cuts the previous browser
+  off, so a guest who lost a device just asks again. Nothing is created and
+  nothing counts against the ceiling: no `/web` before a first message, and
+  deleting their agent kills every link. Off by default; turning it off refuses
+  every page without revoking it. The page is served on `/c` and needs the
+  address this instance is reached at (the one you opened the cockpit on, or
+  `SHADOK_PUBLIC_URL`).
 - **Link to a message** — every message (yours and the agent's, and a **room**'s
   too) has a link icon beside the copy icon — both bare icons, their words in a
   tooltip on hover; a click turns the icon into a ✓. It copies a URL like
@@ -1087,6 +1113,13 @@ attempt). The panel then shows who the instance is linked as and since when;
 — even when that logout cannot reach WhatsApp, in which case remove the device
 from the phone's *Linked devices* list too.
 
+When the link goes down with the panel closed, every admin's page shows a strip
+at the top: red when it was unlinked from the phone or stopped for good (nothing
+is retried), amber when the connection has been lost for more than two minutes
+and is still retrying (a shorter blip heals on its own and says nothing). It
+offers **Open WhatsApp** and **Dismiss**, which hides that outage for the browser
+session — the next one shows again.
+
 - **Use a number you can afford to lose.** This is not WhatsApp's official API:
   linking a device this way is outside WhatsApp's terms of use, and the number
   can be restricted or banned. The panel says so before you link.
@@ -1268,6 +1301,31 @@ from shadok.
 - `SHADOK_PILOT_PROMPT=0` is the instance-wide switch for the pilot prompt;
   this is the per-group one.
 
+### Final message only (optional): keep an agent's working notes from the person
+
+An agent sometimes writes a short note before running a command ("Service
+available and linked: read the skill."). On a door, every block of text it
+writes goes to the person as it is written, so they read that technical line,
+often in the wrong language, before the answer. In an external group's
+settings, an admin can tick **Send only the final message of each turn**:
+
+- the person (WhatsApp, the web widget) gets only what the agent writes
+  **after its last command** in the turn, all of it, in order;
+- when nothing is written after the last command, the turn's **last** text
+  goes, so an answer written before a closing command is never lost;
+- a turn whose final word is `NOTHING TO SHOW` sends **nothing**;
+- the text just before a **question** goes with the question, at once; files
+  still go as they are handed over;
+- a turn that is **cut off** (the person wrote again, or someone interrupted it
+  from the cockpit) or **fails** sends none of its notes — the usual error
+  line is said instead.
+
+The notes stay in the cockpit as they always were, and the server log counts
+what was kept back. The typing indicator (WhatsApp) and the "working" dots
+(widget) last until the final message. Off by default; takes effect from the
+next turn. `GET`/`PUT /groups/final-only` (`{group, on}`), admin only, from
+the browser.
+
 ### First-run script (optional): prepare a guest's account before its agent's first message
 
 An **External** group can carry a shell script that runs once for each new
@@ -1423,58 +1481,4 @@ storing it.
 Crossing a wall is always a deliberate act:
 drop a file in the shared `~/shared/` folder, record a ledger line with
 `--public`, push a branch, or message an agent (public groups freely, restricted
-ones only with a handle they gave you; private groups cannot be messaged).
-
-Real isolation needs two things, checked once at boot:
-
-1. the server can create OS users (it runs as root or has passwordless `sudo` —
-   the official Docker image or a VPS deploy), **and**
-2. a GUI password is set (`SHADOK_GUI_PASSWORD`), because accounts are who the
-   walls protect.
-
-Both → **multi-tenant**. Anything else — `npx shadok-ai` on your machine, Docker
-without the password — stays **single-tenant**, exactly as before: it says so and
-refuses to create a Private, Personal or External group rather than drawing one
-that protects nothing — the type is not even offerable there. You don't configure this; it follows from how you run it. The
-boot log prints `deployment mode: …`.
-
-An existing single-tenant instance that comes up capable is migrated
-automatically: what you have becomes the public `Main` group, each account gets
-a private group, and agents restart one at a time. A banner shows progress. Once
-migration completes, private and restricted agents run as their own non-root
-user, and `Main` agents run as a shared non-root `main` user. Until migration
-completes (or if it fails), agents keep running as before, so the non-root
-guarantee does not yet hold for them. On a **brand-new** instance one migration
-step — seeding the shared Claude credential — can only run once you have signed
-in to Claude, which happens after boot; the banner stays up until then and the
-migration **finishes on its own the moment you sign in** (no restart needed).
-**One-time provisioning:** isolated-group agents authenticate with a
-subscription token injected into their environment, not a shared credential
-file. A fresh instance asks for it through the **Connect Claude** card that opens
-after the welcome tour — **no shell needed**: as an admin, pick **1 month** (an
-interactive login, the agents get your claude.ai connectors, one connection per
-isolated space) or **1 year** (this long-lived token, model access only), click
-**Open claude.ai**, authorise, and paste the code back; the server mints and
-stores it. **I already have a token** takes one minted elsewhere with
-`claude setup-token`. Rotate it later with **Replace subscription token…** in the
-version menu. Until a space is connected, its spawns are refused (`code:
-"space-not-connected"`): an admin gets the card for that space, a member is told
-to ask an admin. From Telegram, `/mttoken` then
-`/mtcode <code>` do the same. The token is captured and vaulted server-side and
-is never shown. It is valid for about a year; re-run the card (or `/mttoken`)
-before it expires. The shell path still works as a fallback: `claude setup-token`
-and store the result as the vault secret `MT_CLAUDE_OAUTH_TOKEN`.
-
-**Connectors: token vs login.** That token can only make model requests — it
-does **not** carry your claude.ai **Connectors** (Slack, Google Workspace,
-Microsoft 365, Atlassian, …). If you want agents to use your connectors, switch
-the instance's **agent auth mode** to **login**: instead of the token, each OS
-user (the shared *commons* user, plus each private group's user) does a one-time
-`claude auth login` from the cockpit, into its own home, and its agents then see
-the connectors. The trade-off is lifetime: a login lasts about a **month** (vs a
-year for the token) and is **per user**, so the cockpit shows a status row per
-user and reminds you to reconnect before each lapses. The default stays
-**token** — nothing changes until an admin switches. A login is never shared
-across OS users (Claude rewrites the credential single-owner on refresh), which
-is why each user logs in separately. Design:
-`docs/superpowers/specs/2026-11-04-connectors-vi
+ones only with a handle

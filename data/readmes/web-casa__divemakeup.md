@@ -72,7 +72,7 @@
 </picture>
 
 - **Do it for me** — it clicks and types for you. Except in Full Auto, it asks first for terminal commands, payments and deletions.
-- **Just show me** — it circles the spot and explains each step while you keep the mouse and keyboard. 13 signed desktop skills give you something to practise.
+- **Just show me** — it circles the spot and explains each step while you keep the mouse and keyboard. 14 signed desktop skills give you something to practise.
 
 ## Safe to hand over
 
@@ -84,24 +84,24 @@
 <details>
 <summary><strong>Security architecture and design records</strong></summary>
 
-Dive Makeup splits its native GPU UI from a **Zero-MyGo pure-Go core** across 7 isolated processes. Write execution never links into `cmd/dive` and is fenced behind OS-verified peer credentials, HMAC-SHA256 IPC, a live physical takeover monitor, and a separate approval binary.
+Dive Makeup splits its native GPU UI from a **Zero-MyGo pure-Go core**. Starting in `v0.11.0` (`ADR-0007`), Direct and Microsoft Store builds ship a **single unified `dive-launcher` binary** (~34–37 MB) hosting isolated internal roles (`--internal-supervisor`, `--internal-approval`, `--mcp-stdio`), while the Mac App Store `cmd/dive` target remains strictly `0-SPI` read-only with zero write, broker, executor, or SQLite links. Write execution is fenced behind OS-verified peer credentials, HMAC-SHA256 IPC, a live physical takeover monitor, and the isolated `internal/approvalui` channel.
 
 <p align="center">
   <img src="./docs/assets/readme/en/architecture.svg" width="100%" alt="Dive Makeup multi-process defense-in-depth architecture" />
 </p>
 
-| Binary | Role | Isolation Gate |
+| Component | Role | Isolation Gate |
 | :--- | :--- | :--- |
-| `cmd/dive-launcher` | Unified `.app` / MSIX / Linux entry &amp; orchestrator | Zero-MyGo, zero Broker/Executor/SQLite |
-| `cmd/dive` | Native GPU UI (Floating Island, Task Panel, Control Center, Overlay) | ADR-0002/0004 read-only allowlist, zero write links |
-| `cmd/dive-broker` | `SafetyBroker`, HMAC IPC, OS executor, `ActionJournal`, SQLite WAL | Zero-MyGo, fail-closed takeover &amp; target verification |
-| `cmd/dive-approval` | Minimal isolated approval window (350ms armed pointer click only) | Zero DSL/UI/Broker/Store links |
-| `cmd/dive-supervisor` | Broker watchdog &amp; crash-recovery key/button releaser | Zero-MyGo |
-| `cmd/dive-runtime` | Realtime + Classic dual-engine planner &amp; CLI bridges | Zero-MyGo, zero Broker/Executor/Store |
-| `cmd/dive-mcp` | Official Go MCP 2.0 (`stdio` + loopback HTTP/SSE) | Zero-MyGo, Observe-First guard |
+| `cmd/dive-launcher` | Unified `.app` / MSIX / Linux single binary &amp; orchestrator (`--internal-supervisor`, `--internal-approval`, `--mcp-stdio`) | Hosts isolated internal packages below; `0` write links in MAS `cmd/dive` |
+| `cmd/dive` | Mac App Store / M1 read-only native GPU UI (Floating Island, Task Panel, Control Center, Overlay) | ADR-0002/0004 read-only allowlist, `0-SPI` MAS target, zero write links |
+| `internal/brokerhost` | `SafetyBroker`, HMAC IPC, OS executor, `ActionJournal`, SQLite WAL | Zero-MyGo, fail-closed takeover &amp; target verification |
+| `internal/approvalui` | Minimal isolated approval window (`120ms` armed click or `CmdOrCtrl+Enter`) | Zero DSL/UI/Broker/Store links |
+| `internal/supervisorhost` | Broker watchdog &amp; crash-recovery key/button releaser | Zero-MyGo |
+| `internal/runtimehost` | Realtime + Classic dual-engine planner &amp; CLI subscription bridges | Zero-MyGo, zero Broker/Executor/Store |
+| `internal/mcphost` | Official Go MCP 2.0 (`stdio` + loopback HTTP/SSE) | Zero-MyGo, Observe-First guard |
 
 - **Docs &amp; Specs**: [Skydive-Arena Benchmark](docs/SKYDIVE_ARENA_BENCHMARK.md) · [Design System](docs/DESIGN.md) · [Product Overview](PRODUCT.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) · [QA &amp; Real-OS E2E](qa/README.md)
-- **ADRs**: [ADR-0001](docs/adr/0001-architecture-baseline.md) · [ADR-0002](docs/adr/0002-m1-readonly-boundaries.md) · [ADR-0003](docs/adr/0003-m15-controlled-execution.md) · [ADR-0004](docs/adr/0004-unified-launcher-roleui-ipc.md) · [ADR-0005](docs/adr/0005-m15-optional-accessibility-boundaries.md) · [ADR-0006](docs/adr/0006-cli-subscription-bridge-trust-boundary.md)
+- **ADRs**: [ADR-0001](docs/adr/0001-architecture-baseline.md) · [ADR-0002](docs/adr/0002-m1-readonly-boundaries.md) · [ADR-0003](docs/adr/0003-m15-controlled-execution.md) · [ADR-0004](docs/adr/0004-unified-launcher-roleui-ipc.md) · [ADR-0005](docs/adr/0005-m15-optional-accessibility-boundaries.md) · [ADR-0006](docs/adr/0006-cli-subscription-bridge-trust-boundary.md) · [ADR-0007](docs/adr/0007-v0110-unified-single-binary-and-ux-first-safety.md)
 - **Compliance**: [Code Signing Policy](docs/CODE_SIGNING_POLICY.md) · [Privacy Policy](https://dive.makeup/privacy) · [Support](https://dive.makeup/support) · [Apache-2.0 License](LICENSE)
 
 [Security policy](./SECURITY.md)
@@ -112,7 +112,7 @@ Dive Makeup splits its native GPU UI from a **Zero-MyGo pure-Go core** across 7 
 
 - **Cloud, with live voice:** Qwen, Gemini, OpenAI, Doubao, MOSS and others. Platforms such as OpenRouter or OpenCode Go give several models on one key.
 - **Local, at no cost:** the built-in `llama-server`, or Ollama, LM Studio, Lemonade and oMLX.
-- **Subscriptions you already have:** bridge CLIs such as Codex, OpenCode or Claude Code (guidance only, no actions).
+- **Subscriptions you already have:** bridge CLIs such as Claude Code, Codex, OpenCode or Pi for full desktop actions &amp; screen Q&amp;A on Direct builds (automatic text-only fallback when vision is unsupported).
 - **For other agents:** an MCP 2.0 server over `stdio` or HTTP.
 
 <details open>
@@ -153,8 +153,8 @@ What changed in each version: [CHANGELOG](./CHANGELOG.md) · [Releases](https://
 Requires **Go 1.27.5** (`GOTOOLCHAIN=local`). Always launch through `dive-launcher`:
 
 ```bash
-# Build all 7 sibling binaries and launch Dive Makeup
-go build -o bin/ ./cmd/...
+# Build the unified dive-launcher binary and launch Dive Makeup
+go build -o bin/dive-launcher ./cmd/dive-launcher
 ./bin/dive-launcher --lang en
 
 # Print ready-to-paste MCP 2.0 config (antigravity | claude | cursor | codex | opencode | all)
@@ -180,9 +180,9 @@ make bench
 make visual-offline
 
 # Local installers
-VERSION=0.10.0 ARCH=arm64 ./scripts/package_macos.sh
-VERSION=0.10.0 ARCH=amd64 ./scripts/package_windows.sh
-VERSION=0.10.0 ARCH=amd64 ./scripts/package_linux.sh
+VERSION=0.11.2 ARCH=arm64 ./scripts/package_macos.sh
+VERSION=0.11.2 ARCH=amd64 ./scripts/package_windows.sh
+VERSION=0.11.2 ARCH=amd64 ./scripts/package_linux.sh
 ```
 
 </details>

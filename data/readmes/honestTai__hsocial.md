@@ -7,9 +7,9 @@
 ### Turn all your computers into one AI team.
 
 Let Codex write code on your Mac while Claude Code checks logs on your Linux server.<br />
-Check progress, approve actions, or take over the desktop from your iPhone.
+Check progress, approve actions, or take over the desktop from your iPhone or Android phone.
 
-**hsocial is an open-source AI agent workspace for macOS, Windows, and Linux with end-to-end encryption between devices.**
+**hsocial is an open-source AI agent workspace for macOS, Windows, Linux, iOS, and Android with end-to-end encryption between devices.**
 
 <p>
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
@@ -19,9 +19,13 @@ Check progress, approve actions, or take over the desktop from your iPhone.
   <a href="https://github.com/honestTai/hsocial/releases/latest"><img src="https://img.shields.io/github/v/release/honestTai/hsocial?style=for-the-badge&label=Download&color=059669" alt="Latest Release" /></a>
   <a href="https://hsocial.app"><img src="https://img.shields.io/badge/Website-hsocial.app-111827?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
   <a href="https://testflight.apple.com/join/FnP6fz5z"><img src="https://img.shields.io/badge/iOS-TestFlight%20Beta-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="iOS TestFlight" /></a>
+  <a href="https://github.com/honestTai/hsocial-mobile"><img src="https://img.shields.io/badge/iOS%20Repo-hsocial--mobile-0A84FF?style=for-the-badge&logo=github&logoColor=white" alt="iOS Open-Source Repo" /></a>
+  <a href="https://github.com/honestTai/hsocial-android"><img src="https://img.shields.io/badge/Android%20Repo-hsocial--android-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android Open-Source Repo" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-2563EB?style=for-the-badge" alt="AGPL-3.0 License" /></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Crypto-Noise%20IK%20E2EE-7C3AED?style=for-the-badge" alt="Noise E2EE" /></a>
 </p>
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/honesttai-hsocial-yp9jxp?v=832de9928e6f4f3aabfb36e27d386f25)](https://m8ven.ai/mcp/honesttai-hsocial-yp9jxp?s=readme)
 
 <p>
   <a href="#-watch-the-launch-film">🎬 Demo</a> ·
@@ -30,7 +34,6 @@ Check progress, approve actions, or take over the desktop from your iPhone.
   <a href="#-security--trust-boundaries">🔒 Security</a> ·
   <a href="#-latest-release--downloads">📦 Downloads</a> ·
   <a href="#-quick-start">🚀 Quick Start</a> ·
-  <a href="#-sponsors">💖 Sponsors</a> ·
   <a href="#-documentation">📚 Docs</a>
 </p>
 
@@ -148,7 +151,7 @@ High-privilege tools deserve verifiable guardrails:
 flowchart TB
     subgraph Clients["Your Devices (End-to-End Encrypted via Noise IK / IKpsk1)"]
         Desktop["🖥️ Desktop Workbench<br/>Tauri v2 + React 19<br/>Voice · Remote Desktop · Artifacts · Git"]
-        Mobile["📱 Mobile Companion<br/>iOS Remote Control · Approvals · Transfers"]
+        Mobile["📱 Mobile Companions (Open Source)<br/>iOS (hsocial-mobile) &amp; Android (hsocial-android)<br/>Remote Control · Approvals · Resumable Transfers"]
     end
 
     Transport["🔐 LAN / Tailscale Direct (TCP 18642)<br/>or Self-Hosted Zero-Knowledge Relay (WSS)"]
@@ -167,7 +170,7 @@ flowchart TB
     subgraph Core["hsocial Open-Source Core Runtime"]
         Runtime["⚙️ CLI + 26-Tool stdio MCP + Chrome CDP + Plugin SDK"]
         Plugins["🧩 Hot-Loaded Plugins & Scoped MCP<br/>(~/.hsocial/plugins/ · Official Marketplace)"]
-        Engines["🧠 AI Engines & Model Providers<br/>Claude Code · Codex · Antigravity · Gemini · Kimi · Qwen · OpenCode<br/>Official Sign-In / HRouter / Custom Relays / Local Ollama"]
+        Engines["🧠 AI Engines & Model Providers<br/>Claude Code · Codex · Antigravity · Gemini · Kimi · Qwen · OpenCode<br/>Official Sign-In / 30+ Provider Presets / Custom Relays / Local Ollama"]
     end
 
     MacHost --> Runtime
@@ -180,14 +183,15 @@ flowchart TB
 
 ## 📦 Latest Release & Downloads
 
-**Current Release: [`v0.7.7`](CHANGELOG.md#077---2026-12-27)** — Adds **Workspace-App Plugin Host v1** (sandboxed sidebar app slots, manifest v1 schema & bilingual plugin docs), expands the **ACP agent directory to 29 engines** with **session workspace tabs, live subagent status bar, steer queue & resumable event-buffer transport**, adds **Apple Notarization, Homebrew Cask & Microsoft Store MSIX packaging**, and fixes **`hsocial-chrome` MCP `roots/list` workspace negotiation** across Antigravity, Codex, and Claude Code — alongside **scheduled task session isolation**, **loopback Byte-Range media streaming**, **bundled Node.js v24**, **4K/60fps hardware Remote Desktop**, and **multi-device Noise IK Mesh**.
+**Current Release: [`v0.8.1`](CHANGELOG.md#081---2026-12-29)** — Introduces **MCP Control Center OAuth 2.1 UX, Cross-Device MCP Sync & 13-Service Google Suite** (46-entry categorized catalog, secret-free `mcp.syncToPeers`, proxied remote OAuth, Google Workspace MCP + Forms/Meet/Classroom/YouTube REST adapters), **Multi-Model Provider Switcher & Draggable Effort Slider**, **Unified Sub-Agent Topology Isolation**, **Google Antigravity Cold-Start Self-Healing**, and the redesigned **Agent & Device Social Website** — alongside **Split Workflow Topology & Delegation Composer**, **official free zero-knowledge managed relays**, **AI Tab prompt suggestions**, **Workspace-App Plugin Host v1**, **29-agent ACP directory**, **scheduled task session isolation**, **bundled Node.js v24**, **4K/60fps hardware Remote Desktop**, and **multi-device Noise IK Mesh**.
 
 | Platform | Artifact | Download |
 | --- | --- | --- |
-| **macOS (Apple Silicon)** | `hsocial_0.7.7_macos_aarch64.dmg` (Signed & Apple Notarized) · `brew install --cask honestTai/tap/hsocial` | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Homebrew Tap](https://github.com/honestTai/homebrew-tap) · [Website](https://hsocial.app/#download) |
+| **macOS (Apple Silicon)** | `hsocial_0.8.1_macos_aarch64.dmg` (Signed & Apple Notarized) · `brew install --cask honestTai/tap/hsocial` | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Homebrew Tap](https://github.com/honestTai/homebrew-tap) · [Website](https://hsocial.app/#download) |
 | **macOS (Intel x64)** | Build from source (`npx tauri build`) | [Quick Start](#-quick-start) · [Desktop Guide](desktop/README.md) |
-| **Windows (x64)** | `hsocial_0.7.7_windows_x64-setup.exe` (Branded EN/ZH Setup) | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Website](https://hsocial.app/#download) |
-| **iOS Companion (iPhone)** | TestFlight Public Beta (`0.2.0`) | [Join TestFlight Beta](https://testflight.apple.com/join/FnP6fz5z) · [Website](https://hsocial.app/#download) |
+| **Windows (x64)** | `hsocial_0.8.1_windows_x64-setup.exe` (Branded EN/ZH Setup) | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Website](https://hsocial.app/#download) |
+| **iOS Companion (iPhone)** | Open Source (SwiftUI) · TestFlight Public Beta | [Open-Source Repo](https://github.com/honestTai/hsocial-mobile) · [Join TestFlight Beta](https://testflight.apple.com/join/FnP6fz5z) · [Website](https://hsocial.app/#download) |
+| **Android Companion** | Open Source (Kotlin + Compose, Zero GMS) | [Open-Source Repo](https://github.com/honestTai/hsocial-android) · [Build &amp; APK Guide](https://github.com/honestTai/hsocial-android#-build--test-from-source) |
 | **Linux Server / NAS** | Docker Compose / bare-metal `systemd` | [Headless Node Guide](deploy/linux-node/README.md) |
 | **Core CLI & MCP** | Node.js `22 / 24 / 26` | Build from source (`npm ci && npm run build && npm link`) |
 
@@ -270,81 +274,14 @@ hsocial doctor --auth      # Combined runtime + session health check
 
 ---
 
-## 💖 Sponsors
-
-hsocial is free, open-source software maintained independently with no cloud paywalls or license keys. Both **brands** and **individual developers** can apply for a sponsor slot — sponsorship directly supports ongoing desktop, mobile, Linux node, and MCP runtime development.
-
-<table>
-  <thead>
-    <tr>
-      <th width="22%">Sponsor</th>
-      <th width="16%">Tier</th>
-      <th>Description</th>
-      <th width="18%">Link</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center">
-        <strong><a href="https://hrouter.net/?s=hsocial_github-readme">⚡ HRouter</a></strong><br/>
-        <sub>AI Coding Model Router</sub>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Premier-%231%20Sponsor-F59E0B?style=flat-square" alt="Premier Sponsor" />
-      </td>
-      <td>
-        <strong>Reliable AI Coding Model Router</strong> — 24h automated 100% Claude Opus/Sonnet fingerprint verification, full support for <b>Claude Code (Claude Max)</b>, <b>Codex / GPT Pro</b>, <b>DeepSeek</b>, <b>MiniMax</b>, and <b>Gemini / GPT Image</b>. Works natively in hsocial's Model Provider Switcher in 30 seconds.
-      </td>
-      <td align="center">
-        <a href="https://hrouter.net/?s=hsocial_github-readme"><strong>hrouter.net ↗</strong></a><br/>
-        <a href="https://hrouter.net/keys?connect=latest&s=hsocial_github-readme"><sub>Quick Connect</sub></a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <strong>✨ Your Brand Here</strong>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Company-Open%20Slot-2563EB?style=flat-square" alt="Company Sponsor Slot" />
-      </td>
-      <td>
-        Showcase your AI product, API router, cloud infrastructure, or developer tool across the GitHub README, official website (<code>hsocial.app</code>), and desktop release notes.
-      </td>
-      <td align="center">
-        <a href="https://hsocial.app/#sponsor"><strong>Apply Online ↗</strong></a><br/>
-        <a href="mailto:sponsor@hsocial.app"><sub>sponsor@hsocial.app</sub></a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <strong>💚 Community Backers</strong>
-      </td>
-      <td align="center">
-        <img src="https://img.shields.io/badge/Personal-Open%20Slot-16A34A?style=flat-square" alt="Personal Sponsor Slot" />
-      </td>
-      <td>
-        Individual developers and teams supporting hsocial appear on the official thank-you wall at <code>hsocial.app</code>.
-      </td>
-      <td align="center">
-        <a href="https://hsocial.app/#sponsor"><strong>Support hsocial ↗</strong></a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-### 📮 How to Apply for Sponsorship
-
-- **Online Form (Recommended)**: Submit your application at **[hsocial.app/#sponsor](https://hsocial.app/#sponsor)** — triggers an instant notification to the maintainer via Resend and enters the official portal review queue for one-click publishing.
-- **Direct Email**: Send an email to **[sponsor@hsocial.app](mailto:sponsor@hsocial.app)** with your **Brand / Name**, **Desired Tier** (`Premier` / `Company` / `Personal`), **One-line Tagline**, **Website URL**, and **Logo URL**.
-
----
-
 ## 📚 Documentation
 
 | Topic | English | 简体中文 |
 | --- | --- | --- |
 | **Docs Hub** | [docs/README.md](docs/README.md) | [docs/zh-CN/README.md](docs/zh-CN/README.md) |
 | **Desktop Workbench & Nodes** | [desktop/README.md](desktop/README.md) | [desktop/README.zh-CN.md](desktop/README.zh-CN.md) |
+| **iOS Companion & Self-Hosted Relay** | [honestTai/hsocial-mobile](https://github.com/honestTai/hsocial-mobile) | [README.zh-CN.md](https://github.com/honestTai/hsocial-mobile/blob/main/README.zh-CN.md) |
+| **Android Companion (Zero GMS)** | [honestTai/hsocial-android](https://github.com/honestTai/hsocial-android) | [README.zh-CN.md](https://github.com/honestTai/hsocial-android/blob/main/README.zh-CN.md) |
 | **Coding agent compatibility** | [docs/en/harnesses.md](docs/en/harnesses.md) | [docs/zh-CN/harnesses.md](docs/zh-CN/harnesses.md) |
 | **Linux Node & Private Relay** | [deploy/linux-node/README.md](deploy/linux-node/README.md) | [deploy/linux-node/README.zh-CN.md](deploy/linux-node/README.zh-CN.md) |
 | **Google sign-in (Gmail, Calendar and more)** | [docs/en/google-sign-in.md](docs/en/google-sign-in.md) | [docs/zh-CN/google-sign-in.md](docs/zh-CN/google-sign-in.md) |

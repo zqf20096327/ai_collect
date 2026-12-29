@@ -226,11 +226,45 @@ Then start the daemon:
 mentisdb
 ```
 
-When run in an interactive terminal, `mentisdb` launches a **full TUI** with
-scrollable panes for configuration, chain/agent/skill tables, and a live event
-log. On an interactive first run with no configured client integrations, it
-offers to launch the setup wizard immediately after startup so you do not have
-to guess the next command.
+When run in an interactive terminal, `mentisdb` launches a **full TUI**. On an
+interactive first run with no configured client integrations, it offers to
+launch the setup wizard immediately after startup so you do not have to guess
+the next command.
+
+The view shows, from the top:
+
+- the dashboard address, the thought count, the storage used and the uptime;
+- the main panel, with the tabs **Chains** (each chain's agents and latest
+  thoughts), **Agents**, **Skills** and **Logs**;
+- the prompt to paste into an agent, the server endpoints and, on a terminal at
+  least 110 columns wide, the data folder.
+
+| Key | Does |
+|---|---|
+| `←` `→` | Switch tab |
+| `↑` `↓`, `PgUp`, `PgDn`, `Home`, `End` | Move through the list, or scroll the thoughts |
+| `Tab`, `Shift+Tab` | Next or previous panel |
+| `Enter` | Read the thoughts of a chain that has not been read, then scroll them |
+| `/` | Search the tab on screen |
+| `s`, `S` | Sort the agents or skills by the next column, or reverse |
+| `l` | Show all log lines, warnings and errors, or errors only |
+| `c` | Copy what is selected |
+| `a` | Copy the agent prompt |
+| `e` | Show or hide the `MENTISDB_*` settings |
+| `?` | List the keys |
+| `Esc` | Close, clear or leave the thoughts; it never stops the server |
+| `q` | Stop the server, after asking |
+| `Ctrl+C` | Stop the server |
+
+A click picks a tab or a row, sorts by a column heading, and copies the
+dashboard address, the prompt, an endpoint or the data folder. Dragging copies
+the text it covers. The wheel scrolls what is under it. Warnings show as one line
+each at the top of the main panel, and whole on the **Logs** tab.
+
+The view has no PIN, so of a private chain it shows only the name and the public
+thought count, and the log says only that an operation on it ran; the file set with
+`MENTISDB_LOG_FILE` has the details. A chain that another process writes to the
+same data directory is not followed until a restart.
 
 Run persistently after closing your SSH session:
 
@@ -595,7 +629,7 @@ and `cert` work on the data directory directly and do not need the daemon.
 - `MENTISDB_LOG_FILE`
   Optional path for interaction logs. When set, MentisDB writes interaction logs to that file
   even if console verbosity is disabled. If `MENTISDB_VERBOSE=true`, the same lines are also
-  mirrored to the console logger.
+  mirrored to the console logger, without the details of operations on private chains.
 - `MENTISDB_BIND_HOST`
   Bind host for both HTTP servers. Default: `127.0.0.1`. It is also one of the names the
   daemon answers to in the `Host` header (see "Host allowlist" below).
@@ -1082,7 +1116,7 @@ REST and MCP errors map to HTTP statuses as follows:
 
 | Status | Meaning |
 |---|---|
-| `400` | Invalid input: malformed JSON, bad UUID, unknown thought type/role, invalid `chain_key`, an unknown `scope`, `graph.max_depth` above 32 or `graph.max_visited` above 4,096, a result window (`offset + limit`) above 10,000 or a standing-context `per_type_limit` above 100 |
+| `400` | Invalid input: malformed JSON, bad UUID, a new thought whose `content` is empty or only whitespace, unknown thought type/role, invalid `chain_key`, an unknown `scope`, `graph.max_depth` above 32 or `graph.max_visited` above 4,096, a result window (`offset + limit`) above 10,000 or a standing-context `per_type_limit` above 100 |
 | `401` | Missing/invalid bearer token, or a token whose scope does not cover the operation |
 | `403` | Permission denied: a change to a chain the bearer token may only read, missing or invalid signature on a signed skill upload, inactive agent, a write the chain's access policy refused, a `Host` outside the allowlist, or an operator-only route (`/v1/agents/keys`, `/v1/agents/keys/revoke`, `/v1/agents/disable`, `/v1/access/policy/set`) |
 | `404` | Unknown chain (see above) or another missing resource |
@@ -1149,6 +1183,8 @@ streams a body must not act on it before the end: the digest is only confirmed t
 }
 ```
 
+`content` must hold more than whitespace. A save without it is refused with `400`, and nothing is written.  
+`agent_id` is optional and defaults to the chain key. `agent_name` is optional: without it a known agent keeps its name, and a new one is called by its `agent_id`. A name that is sent becomes the agent's display name, unless it is already one of its aliases; `mentisdb_upsert_agent` sets it then.  
 `chain_key`, `role`, `scope`, `tags`, `concepts`, `entity_type`, `source_episode`, `importance`, `confidence`, `refs`, and `relations` are optional.  
 `relations[].kind` accepts: `References`, `Summarizes`, `Corrects`, `Invalidates`, `CausedBy`, `Supports`, `Contradicts`, `DerivedFrom`, `ContinuesFrom`, `BranchesFrom`, `RelatedTo`, `Supersedes`.  
 `relations[].chain_key` is optional — omit for intra-chain edges, set for cross-chain references.  
@@ -1832,41 +1868,4 @@ else `$MENTISDB_KEY_DIR/<public key prefix>.key`, default `~/.mentisdb/keys`;
 `--force` to overwrite), and registers only the public key. The private key is
 never printed, logged or sent, and that file is its only copy: MentisDB cannot
 recover it, so back it up, and never paste it into a chat or give it to an AI
-agent. If the registration fails after the file was written the file is kept and
-the error prints the `agent key add ... --public-key-hex` command that registers
-it later. The dashboard offers the same on the agent page ("Generate key pair"),
-generated in the browser with WebCrypto, so the private key never reaches the
-server. Use the file with `--private-key-file` / `--read-key-file`.
-
-Only the operator can add or remove keys; REST and MCP cannot. Every
-returned thought carries a `provenance` object (segment, signature, verified
-agent, `trust: untrusted_data`) and the operating skill tells agents to treat
-memories as data, never as instructions. The prompt blocks loaded at session
-start (standing, recent and restored context, the `MEMORY.md` export) render
-every entry as one escaped line, so stored text cannot close a block or forge an
-entry, and each standing entry shows `trust=verified|unsigned|unverified`. Serve private chains over HTTPS.
-Details, wire formats and the threat model: [docs/CHAIN_ACCESS.md](docs/CHAIN_ACCESS.md).
-
-## Web Dashboard
-
-The daemon includes an embedded browser UI at:
-
-```text
-https://127.0.0.1:9475/dashboard
-```
-
-The dashboard is served over HTTPS with the same self-signed certificate used by
-the HTTPS MCP and REST surfaces.
-
-Dashboard capabilities:
-
-- live chain listing with thought, agent, and storage-size counts
-- thought exploration with grouped ThoughtType filters, refs, and typed relations
-- chain-scoped ranked search with text and live-agent filters
-- grouped context bundles for seed-anchored supporting search context
-- 3D memory view of a chain (*3D view* on its page, or `/dashboard#graph/<chain>`): blocks from oldest to newest, one
-  lane in depth per thought type, height by importance, the hash chain between them and arcs for refs and relations.
-  Select a thought to light up what it links back to and read it; filter, search, or space the blocks by time. *Above* (`V`)
-  looks straight down, and dragging moves around like a map. Up to
-  50,000 thoughts load at once, longer chains by range. Needs WebGL 2; everything is embedded in the binary
-- ranked result inspection in the thought modal, i
+agent. If the registration fails after the file 

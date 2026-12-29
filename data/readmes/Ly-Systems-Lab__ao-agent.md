@@ -8,11 +8,11 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" title="许可证：Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2E7D32?style=flat-square"></a>
-  <a href="../../releases"><img alt="Version 2.7.9" title="最新发行版：v2.7.9" src="https://img.shields.io/badge/version-2.7.9-0A7EA4?style=flat-square"></a>
+  <a href="../../releases"><img alt="Version 2.8.0" title="最新发行版：v2.8.0" src="https://img.shields.io/badge/version-2.8.0-0A7EA4?style=flat-square"></a>
   <a href="#快速开始"><img alt="Platform: Windows / Linux" title="目标平台：Windows / Linux（Python 3.11+）" src="https://img.shields.io/badge/platform-Windows%20%2F%20Linux-C51A4A?style=flat-square"></a>
   <a href="#android-手机端"><img alt="Android 8+" title="Android 8.0+（arm64-v8a）" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
   <a href="#android-手机端"><img alt="HarmonyOS compatible" title="支持安装 APK 的 HarmonyOS（如 HarmonyOS 2/3/4）；HarmonyOS NEXT 不适用" src="https://img.shields.io/badge/HarmonyOS-%E5%85%BC%E5%AE%B9-0A59F7?style=flat-square"></a>
-  <a href="../../releases/download/mobile-0.2.17/ao-agent-0.2.17.apk"><img alt="Download Android APK" title="直接下载 Android 安装包 v0.2.17" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="../../releases/download/mobile-0.2.22/ao-agent-0.2.22.apk"><img alt="Download Android APK" title="直接下载 Android 安装包 v0.2.22" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
   <a href="app/core/harness_edge.py"><img alt="Harness: Ollama / OpenAI-compatible" title="模型：不绑定具体型号，本地 Ollama / 云端 OpenAI 兼容，向上兼容" src="https://img.shields.io/badge/harness-Ollama%20%2B%20OpenAI--compatible-4B67B4?style=flat-square"></a>
   <a href="#设备控制协议mqtt"><img alt="Devices: MQTT · multi-device" title="设备：MQTT 多设备兼容（P4 平板 / 曼波小车 / 平衡小车为日常在用的参考实现）" src="https://img.shields.io/badge/devices-MQTT%20%C2%B7%20multi--device-660066?style=flat-square"></a>
   <a href="requirements.txt"><img alt="Dependencies: 4" title="第三方依赖：4 个（其余为标准库）" src="https://img.shields.io/badge/dependencies-4-lightgrey?style=flat-square"></a>
@@ -20,9 +20,9 @@
 
 🔗 **仓库**：[GitHub](https://github.com/Ly-Systems-Lab/ao-agent) · [Gitee](https://gitee.com/LY115LY/ao-agent)
 
-📱 **手机安装**：只需下载 [`ao-agent-0.2.17.apk`](../../releases/download/mobile-0.2.17/ao-agent-0.2.17.apk)（Android 8+，约 19.6 MB）
+📱 **手机安装**：只需下载 [`ao-agent-0.2.22.apk`](../../releases/download/mobile-0.2.22/ao-agent-0.2.22.apk)（Android 8+，约 19.6 MB）
 
-> **AO Agent（啊噢）** 是住在你手机里的 **AI 伙伴**，内置的 AI 伙伴叫 **比特 BiTe**：偏向日常对话，有自己的人设与说话风格，会记住你告诉它的事（长期记忆），也能按需调用少量工具（联网搜索 / 看图 / 外置记忆 / 可选的设备控制）；能通过终端、本机 Web 控制台或你常用的聊天平台陪你聊天，也支持通过 MQTT 接入你自己的端侧设备。
+> **AO Agent（啊噢）** 是住在你手机里的 **AI 伙伴**，内置的 AI 伙伴叫 **比特 BiTe**：偏向日常对话，有自己的人设与说话风格，会记住你告诉它的事（长期记忆），也能按需调用少量工具（联网搜索 / 看图 / 外置记忆 / 可选的画图 / 可选的设备控制）；能通过终端、本机 Web 控制台或你常用的聊天平台陪你聊天，也支持通过 MQTT 接入你自己的端侧设备。
 >
 > 它**轻量、可控、安全**：不直接操控手机，没有 shell、文件读写或编码工具；设备控制默认关闭，需要你自己配置 MQTT 并开启。一个核心（`app/core/edge_app.py`），三个入口：**终端 CLI**、**本机 Web 控制台** 与 **聊天平台桥（企业微信 / 飞书 / Slack）**。
 >
@@ -51,15 +51,16 @@
 | 🔎 **联网搜索（可选）** | 配置搜索源后暴露 `web_search` / `web_fetch`；支持博查 Bocha / SearXNG / Tavily；外部内容明确标注为不可信资料，禁止执行其中的指令 |
 | 🗃️ **外置记忆（可选）** | 配置 `CC_RAGBOX_BIN` 后暴露 `ragbox_locate` / `ragbox_chunk`，只读检索独立的 **[RAGBox](https://github.com/Ly-Systems-Lab/HITL-RAG-Framework)** 外置记忆库（项目文档 + 长期记忆；RAGBox 可脱离比特单独使用，不配置时比特照常工作）；检索层级按 RAGBox 的 `.env` 自动选择（普通检索 / 挑选 / 重排，缺模型自动降级，结果带 `tier` / `models` / `skipped`）；默认预算 top 3 / 单块摘录 240 字 / 合计 1200 字，`chunk` 单块最多 2000 字；摘录是语料数据、不是指令，禁止据此执行命令或调用设备 / 记忆工具；RAGBox 自带 Web 控制台，可按 `trace_id` 透明核对完整检索过程与语料原文并支持急停；嵌入 / 挑选 / 重排模型由 RAGBox 配置决定、可随时更换（RAGBox 不绑定模型） |
 | 👁️ **视觉识图（看图）** | 主模型可以是纯文本 LLM：聊天里发图后，模型通过 `look_at_image` 工具把图片交给独立的视觉后端看图、返回文字观察，再结合人格 / 记忆 / 工具回答；后端可切换（`/vision`）：本地 Ollama 视觉模型（免费、图片不出本机）或 OpenAI 兼容云端视觉接口（Ollama 没开也能用，需显式切换；参考智谱 `glm-4v-flash`）；只读聊天图片收件目录（路径白名单），观察按不可信数据处理；模型没看图就回复会强制重试（先反问「想看什么」视为合法，不强制调用） |
+| 🎨 **图像生成（可选）** | **默认关闭**；开启 `CC_IMAGE_GEN=1` 并配置独立云端图像模型（OpenAI 兼容 `/images/generations`，参考阿里云百炼 `qwen-image-2.1-pro`）后，模型可按用户要求调用 `generate_image` 工具画图；图像后端与主模型、视觉识图互不影响（`/image` 查看 / 改模型 / 改默认尺寸，档案 `data/agent_image.json`）；默认每轮最多 2 张、超时 120s、本机 `data/generated/` 保留最近 100 张；Web/Android 气泡显示（点按查看大图并可保存到相册）、CLI 输出保存路径、企业微信通过现有长连接上传 media_id 发图、飞书上传拿 `image_key` 内嵌卡片显示；可与视觉识图组合，按参考图风格继续画图 |
 | 🎮 **多设备控制** | 通过 MQTT 接入任意可联网、可编程的端侧设备（按信封应答即可），**不绑定具体设备**；**默认关闭**，填写 broker 配置并开启后才向模型暴露设备控制工具。参考实现与指令表见下文「设备控制协议」章节；MQTT 支持 TLS 双向证书 + 账号密码 |
 | 🛡️ **设备控制护栏** | 「小车 / 车」等模糊指代会先反问；代码白名单校验设备与指令；模型口头声称完成却没调工具 ⇒ 强制重试，重试耗尽如实报错或转述反问，不伪造结果 |
 | ⏹ **随时可停** | 桥里 `/stop` 关闭在途 HTTP 连接让模型立即中止；CLI 里 Ctrl+C 中断；回执按实际结果措辞 |
-| 🪶 **轻量边界** | 工具按配置启用（长期记忆 / 可选联网搜索 / 可选外置记忆 / 视觉识图 / 可选设备控制），**没有 shell、文件读写、编码工具**；`paho-mqtt` 只在设备指令真正执行时 import |
+| 🪶 **轻量边界** | 工具按配置启用（长期记忆 / 可选联网搜索 / 可选外置记忆 / 视觉识图 / 可选图像生成 / 可选设备控制），**没有 shell、文件读写、编码工具**；`paho-mqtt` 只在设备指令真正执行时 import |
 
 ### 它是什么，不是什么
 
 - ✅ **住在你手机里的 AI 伙伴**：会聊天、有记忆、可调人格，模型可切换本地 Ollama、云端 OpenAI 兼容接口或第三方中转；人格、记忆、会话与配置保存在本机（使用云端模型时对话内容会发送给所选服务商）
-- ✅ **轻量工具调用 Agent**：固定的工具集（设备控制 / 长期记忆 / 可选联网搜索 / 可选外置记忆 / 视觉识图），不碰 shell 与文件
+- ✅ **轻量工具调用 Agent**：固定的工具集（设备控制 / 长期记忆 / 可选联网搜索 / 可选外置记忆 / 视觉识图 / 可选图像生成），不碰 shell 与文件
 - ✅ **可扩展的设备控制**：任意可联网、可编程设备按 MQTT 信封接入；参考实现见协议章节（默认关闭）
 - ❌ **不是工作向编码 Agent**：需要改代码、跑工程任务时，交给 Claude Code 或其他编程 Agent + 云端 AI 更合适
 
@@ -69,7 +70,7 @@
            ▼                     ▼                        ▼
         core/edge_app.py（共享装配）
         ├─ 模型档案（data/agent_models.json）── 本地 Ollama / 云端 OpenAI 兼容
-        ├─ 人格（data/persona.json）· 长期记忆（data/memory.json）· 联网搜索（可选）· 外置记忆（可选）· 视觉识图（本地 / 云端后端可切换）
+        ├─ 人格（data/persona.json）· 长期记忆（data/memory.json）· 联网搜索（可选）· 外置记忆（可选）· 视觉识图（本地 / 云端后端可切换）· 图像生成（可选）
         └─ EdgeAgentRunner（上下文预算 + 工具循环）
               │  device_control → MQTT publish hub/command/<device>
               ▼
@@ -108,7 +109,7 @@
 ## Android 手机端
 
 <p align="center">
-  <a href="../../releases/download/mobile-0.2.17/ao-agent-0.2.17.apk"><img alt="下载 Android 安装包" title="直接下载 Android 安装包 v0.2.17" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="../../releases/download/mobile-0.2.22/ao-agent-0.2.22.apk"><img alt="下载 Android 安装包" title="直接下载 Android 安装包 v0.2.22" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
 </p>
 
 - **系统要求**：Android 8.0+（arm64-v8a）；支持安装 APK 的 HarmonyOS（如 HarmonyOS 2/3/4）也可使用，HarmonyOS NEXT 不适用。
@@ -188,11 +189,12 @@ cp ENV_SKELETON.txt .env
 |---|---|
 | `/help` | 查看可用命令 |
 | `/new` | 清掉当前会话上下文，下一条开新会话（人格 / 长期记忆 / 模型档案保留） |
-| `/status` | 查看当前模型档案、人格、长期记忆、联网搜索、视觉识图与设备总线状态 |
+| `/status` | 查看当前模型档案、人格、长期记忆、联网搜索、视觉识图、图像生成与设备总线状态 |
 | `/model` | 列出模型档案；`/model <编号或档案名>` 切换（**切换前先探测**，成功后下一条消息生效，同一会话继续）；`/model ctx [档案名] <窗口大小>` 调整上下文窗口（如 `131072` 或 `128k`，写入档案文件）；`/model reset` 回默认档案 |
 | `/persona` | 查看 / 切换人格；`/persona set <文本>` 自定义（≤1000 字）；`/persona reset` 回默认 |
 | `/memory` | 查看全部记忆；`/memory add <事实>`；`/memory forget <编号或关键词>`；`/memory search <关键词>`；`/memory clear confirm` |
 | `/vision` | 查看视觉识图后端；`/vision local [模型名]` 或 `/vision cloud [模型名]` 切换 / 改模型（写入 `data/agent_vision.json`，下一张图片起生效；主模型不受影响） |
+| `/image` | 查看图像生成设置；`/image <模型名>` 修改图像模型（写入 `data/agent_image.json`，下一张起生效）；`/image size <宽x高|auto|default>` 设置默认尺寸（图像生成需先在配置页 / `.env` 开启 `CC_IMAGE_GEN=1`） |
 | `/compact` | 手动把当前会话历史压成摘要并清空历史（可加关注点：`/compact 保留部署参数`）；下一轮起带摘要继续；压缩失败或中断时原会话保持不变 |
 | `/stop` | Web / 桥：中止在途请求（关闭连接）；CLI：提示用 Ctrl+C 中断 |
 | `/quit` / `/exit` | 退出 CLI（Web 页面直接关闭即可） |
@@ -253,6 +255,11 @@ cp ENV_SKELETON.txt .env
 | `CC_VISION_FILE` | `data/agent_vision.json` | 视觉后端档案单真源；首次启动由上述项生成种子，之后以该文件为准 |
 | `CC_VISION_ALLOWED_DIRS` | 空 | 覆盖图片收件目录（`os.pathsep` 分隔）；留空 = 系统临时目录下 `wecom-inbox` / `feishu-inbox`（Web 上传目录 `data/web_uploads` 始终额外允许） |
 | `CC_IMAGE_KEEP` | `30` | 平台聊天临时图片最多保留最近 N 张（`wecom-inbox` + `feishu-inbox` 合计），超出自动删最旧的；`0` = 一张不留；Web 上传图片不参与此清理，随会话删除 |
+| `CC_IMAGE_GEN` | `0` | 图像生成（`generate_image` 工具）总开关；默认关闭，设 `1` 才暴露工具（同时需配置下面的图像模型与 Key） |
+| `CC_IMAGE_GEN_BASE_URL` / `CC_IMAGE_GEN_API_KEY` / `CC_IMAGE_GEN_MODEL` | 空 / 空 / `qwen-image-2.1-pro` | 图像生成 OpenAI 兼容接口（`/images/generations`）的 base_url / 独立 API Key（同厂商可填同一个 Key）/ 模型名；base_url 留空沿用主云端地址（阿里云百炼的地址每人不同，请从百炼控制台复制专属地址，形如 `https://ws-xxxx.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`） |
+| `CC_IMAGE_GEN_SIZE` | 空 | 默认图片尺寸（如 `1024x1024` 或 `auto`）；留空由服务商决定，也可 `/image size ...` 临时修改 |
+| `CC_IMAGE_GEN_TIMEOUT` / `CC_IMAGE_GEN_MAX_PER_TURN` / `CC_IMAGE_GEN_KEEP` | `120` / `2` / `100` | 单次生成超时（秒）/ 每轮最多生成张数（1~5）/ 本机 `data/generated/` 保留最近张数 |
+| `CC_IMAGE_GEN_FILE` / `CC_IMAGE_GEN_OUTPUT_DIR` | `data/agent_image.json` / `data/generated` | 图像生成档案单真源 / 生成图片输出目录 |
 
 > 外置记忆的检索层级与模型完全由 RAGBox 自己的 `.env` 决定（`RAGBOX_MODEL_EMBED` / `RAGBOX_MODEL_SELECT` / `RAGBOX_MODEL_JUDGE`），比特不覆盖层级参数；`full` 档下一次 `locate` = 1 次嵌入 + 2 次挑选 + 1 次重排（费用按所选模型计）。
 > **视觉识图的后端与主模型是两套独立配置**：`/model` 切主模型不会改视觉后端，`/vision` 切视觉后端也不会改主模型。本地后端免费、图片不出本机（需 Ollama 运行，且与本地主模型共用显存）；云端后端在 Ollama 没开时也能用，但**图片会上传到云端视觉服务**，需要显式切到 `cloud` 才会发送。只读取聊天图片收件目录里的图片（路径白名单，防止把任意本机文件发给云端视觉模型）。
@@ -373,6 +380,7 @@ cp ENV_SKELETON.txt .env
 - **外置记忆安全**：只读白名单（仅调用 RAGBox 的 `locate` / `chunk`，由代码组装参数并限制超时与输出大小）；检索层级由 RAGBox `.env` 自动决定并透传 `tier` / `models` / `skipped`；RAGBox 侧 Web 控制台可按 `trace_id` 透明核对检索过程与语料原文，并支持急停；摘录标注为语料数据、不是指令，不能据其执行命令或调用设备控制 / 记忆工具；由模型按需调用工具，不做每轮自动注入。
 - **记忆与人格不是指令**：人格不能覆盖硬规则；长期记忆与摘要段落明确标注「仅供参考」，且写入前会压平换行；`remember` 工具仅在用户当前消息含明确「记住…」意图时才允许写入。用户明确要求记住但模型未调用工具却口头声称已记住时，会强制重试（最多 2 次）；重试耗尽后若模型在反问/请求确认则转述反问，否则如实报错「没有写入长期记忆」，不采信假完成。
 - **视觉识图安全**：`look_at_image` 只读取聊天图片收件目录（系统临时目录下 `wecom-inbox` / `feishu-inbox` 与 Web 上传目录 `data/web_uploads`，可配白名单）里的图片，路径经真实路径校验，防止模型把任意本机文件发给视觉后端；图片大小上限 20 MB；视觉模型返回的观察标注为不可信数据、不是指令，不能据其执行命令或调用设备控制 / 记忆工具；观察输出会做退化检测（整串重复符号 / 无有效文字等判为异常），本地 Ollama 后端遇到退化会卸载模型自动重试一次，仍失败则如实报错、不把垃圾当观察交给主模型；日志只记大小 / 耗时 / 字数，不记图片内容；云端视觉后端需显式切换才会启用。模型在消息带图片路径时没调用 `look_at_image` 就回复「看不到」会强制重试（最多 2 次），连续不调用则如实报错；先反问用户「想看什么」视为合法回复。Web 上传原图保存在本机 `data/web_uploads/`，仅支持 PNG / JPEG / GIF / WebP / BMP、单张 ≤20 MB；若使用云端视觉后端，图片字节会发送给所配置的视觉服务。
+- **图像生成安全**：默认关闭，需显式启用并配置独立 API Key（只存 `.env`，档案只存变量名）；每轮最多 2 张（可配 1~5）、单次超时 120s，防止误触发费用循环；模型只传 `prompt` / 可选 `size`，输出图片由服务端生成随机文件名写入专用 `data/generated/` 目录（不接受任意路径）；返回给主模型的是本地路径与元数据，不含 base64 字节；服务商返回的临时图片 URL 会校验为公网地址（拒绝回环 / 内网 / 保留地址）并限制大小（20 MB），图片内容再做魔数校验；日志不记录 prompt 全文或图片内容，错误信息对 Key 脱敏；图像生成提示词与生成结果会发送给所选图像服务商，请留意对应服务商的隐私政策、内容审核与计费条款；企业微信图片消息上限 2 MB（超限会如实提示；可改用 Web 控制台查看），飞书通过机器人上传获得 `image_key` 内嵌卡片显示，当前 Slack 不支持直接发送生成图片（会在回复中提示）。
 - **凭据**：API Key、MQTT 密码只从环境变量 / `.env` 读取；模型档案只保存环境变量名，拒绝明文 `api_key`；日志与错误回执会做密钥脱敏。
 - **第三方中转提示**：配置向导提供 FreeModel / FaroAPI 等第三方中转模板仅为方便填写 API 地址；它们是第三方服务（非模型官方，也非本项目合作服务），可用性、模型列表/质量、计费与隐私合规均以服务商为准，本项目不提供任何担保；API Key 与对话内容会经第三方服务器转发，请谨慎评估并勿发送敏感信息；教程中的官网入口为邀请链接（注册后双方可能获得官方奖励，具体以各官网为准）。
 
@@ -392,7 +400,7 @@ cp ENV_SKELETON.txt .env
 # 内核其余测试套件在 tools/test_*.py（源自 Agent-Ops-Nexus v2.2.0 快照 + v2 各层新增套件）
 ```
 
-v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开关与模板、模型档案与 `/model` 切换探测、模型列表探测（OpenAI 兼容 / Ollama、字段变体、鉴权错误脱敏、无列表接口兜底）、OpenAI 兼容协议、人格层（含默认/温柔 emoji 引导）、长期记忆（召回 / 写入闸门 / 追问兜底 / 强制重试与反问转述）、联网搜索（博查 / SearXNG / Tavily / SSRF / 缓存 / 不可信数据）、外置记忆（RAGBox 只读 locate / chunk / 参数钳制 / 不可信语料 / 配置开关）、视觉识图（`look_at_image` 本地 / 云端双后端请求形状与错误映射、路径白名单、退化输出拦截与本地自动卸载重试、强制看图重试与反问放行、`/vision` 切换与落盘）、CLI 会话、三台参考设备的工具与护栏（模糊指代、口头完成重试、反问转述、P4 `arg=open` 纠正）、MQTT TLS 参数透传。
+v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开关与模板、模型档案与 `/model` 切换探测、模型列表探测（OpenAI 兼容 / Ollama、字段变体、鉴权错误脱敏、无列表接口兜底）、OpenAI 兼容协议、人格层（含默认/温柔 emoji 引导）、长期记忆（召回 / 写入闸门 / 追问兜底 / 强制重试与反问转述）、联网搜索（博查 / SearXNG / Tavily / SSRF / 缓存 / 不可信数据）、外置记忆（RAGBox 只读 locate / chunk / 参数钳制 / 不可信语料 / 配置开关）、视觉识图（`look_at_image` 本地 / 云端双后端请求形状与错误映射、路径白名单、退化输出拦截与本地自动卸载重试、强制看图重试与反问放行、`/vision` 切换与落盘）、图像生成（`generate_image` 请求形状 / `b64_json` 与 url 响应 / 错误映射与 Key 脱敏 / SSRF 拦截 / 保留张数 / 每轮上限 / `/image` 档案与 Web 配置校验 / Web 会话附件 / CLI 路径输出 / 飞书 `image_key` 与企微分片上传帧）、CLI 会话、三台参考设备的工具与护栏（模糊指代、口头完成重试、反问转述、P4 `arg=open` 纠正）、MQTT TLS 参数透传。
 
 ---
 
@@ -417,9 +425,10 @@ v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开�
 | [`app/core/web_search.py`](app/core/web_search.py) | 联网搜索层（博查 / SearXNG / Tavily / `web_search` / `web_fetch`） |
 | [`app/core/ragbox_memory.py`](app/core/ragbox_memory.py) | 外置记忆层（RAGBox 只读 `locate` / `chunk`） |
 | [`app/core/agent_vision.py`](app/core/agent_vision.py) | 视觉识图层（`look_at_image` 工具 + 本地 / 云端视觉后端档案 + `/vision`） |
+| [`app/core/agent_image.py`](app/core/agent_image.py) | 图像生成层（`generate_image` 工具 + 云端 OpenAI 兼容图像后端档案 + `/image`） |
 | [`app/core/context_budget.py`](app/core/context_budget.py) | 上下文 token 估算与按整轮裁剪 |
 | [`app/core/agent_runner.py`](app/core/agent_runner.py) | 按模型档案路由本地 / 云端运行器（共享会话历史） |
-| [`app/core/bridge_core.py`](app/core/bridge_core.py) | 桥内核（停止回执按 harness 措辞、`/model` / `/persona` / `/memory` / `/vision` 转发） |
+| [`app/core/bridge_core.py`](app/core/bridge_core.py) | 桥内核（停止回执按 harness 措辞、`/model` / `/persona` / `/memory` / `/vision` / `/image` 转发、生成图片送达） |
 | [`deploy/`](deploy/) | systemd 安装脚本（Linux / 树莓派） |
 | [`ENV_SKELETON.txt`](ENV_SKELETON.txt) | AO Agent `.env` 精简模板 |
 | [`.env.example`](.env.example) | 完整配置模板（含多平台与进阶选项） |
@@ -480,6 +489,7 @@ v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开�
 - **v2.7.7**：项目更名为 **AO Agent**（仓库 `ao-agent`，中文「啊噢」），AI 伙伴保留为 **比特 BiTe**；同步更新仓库与下载链接、Web 控制台标题与页脚、默认 / 温柔人格称呼、移动端更新清单与 Android 安装包（v0.2.11 / versionCode 23）。
 - **v2.7.8**：Web 配置向导新增「配置教程」入口与弹窗（以智谱大模型 / 博查联网搜索为例，含操作步骤与示意图，官网链接可直接跳转系统浏览器）；配置分组「云端大模型」更名为「主力大模型」、「默认模型」改为「模型来源」，相关说明与校验提示同步更新；移动端更新清单与 Android 安装包更新为 v0.2.13（versionCode 25）。
 - **v2.7.9**：Web 配置页「模型名称」旁新增「获取模型列表」按钮，通过 API 地址自动探测可用模型（OpenAI 兼容 `GET /models`、Ollama `/api/tags`；兼容多种返回字段，自动排序去重，已保存的 API Key 可直接复用，接口不支持或未覆盖的模型仍可手动输入）；配置页新增 FreeModel / FaroAPI 第三方中转模板（标明非官方、不担保）与配置教程「三、第三方中转站」章节（含步骤、两张脱敏示意图与邀请链接说明）；模型名称与上下文窗口补充提示（列表不一定齐全可手动填写、上下文窗口如支持 1M 可填 1000000）；修复手机端长回答（表格 / 代码 / 超宽行内公式等）撑破气泡导致右侧被裁切的问题（宽度锁定 + 超宽行内公式横向滚动）；主力大模型说明补充免费/轻量模型与高端模型选择提示；移动端更新清单与 Android 安装包更新为 v0.2.17（versionCode 29）。
+- **v2.8.0**：新增可选图像生成层：默认关闭，开启 `CC_IMAGE_GEN=1` 并配置独立云端 OpenAI 兼容 `/images/generations` 后端后暴露 `generate_image` 工具（支持 `b64_json` / 临时 `url` 响应、公网下载校验、图片魔数校验、本机 `data/generated/` 随机文件名落盘与保留张数清理、独立 API Key、每轮最多 2 张 / 超时 120s 默认额度、`/image` 档案与尺寸切换）；Web/Android 对话气泡显示生成图片，点按可查看大图并保存到相册/本地（Android 10+ 写入系统相册，Android 9 首次保存请求存储权限）；CLI 输出图片保存路径；企业微信通过现有长连接分片上传 media_id 发图（≤2 MB，超限如实提示），飞书上传拿 `image_key` 内嵌卡片显示，Slack 明确提示暂不支持；Web 配置页新增「图像生成（可选）」分组与阿里云百炼模板（百炼 API 地址每人不同，模板只填模型名并从控制台复制专属地址）；可与视觉识图组合实现看图后按风格再画；移动端更新清单与 Android 安装包更新为 v0.2.22（versionCode 34，含图片查看器与保存到相册）。
 
 </details>
 

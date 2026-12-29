@@ -30,7 +30,15 @@
 
 ---
 
-kdeps turns one `workflow.yaml` into a self-hosted AI agent. A schedule, a chat message, a file, a webhook or an API call starts a run; deterministic steps and a bounded agent do the work; a connector sends the answer. Ship the same YAML as a container, a single binary, a bootable ISO or Kubernetes manifests, and run it fully offline.
+kdeps runs AI agents on your own computer or server. You write what an agent does in YAML files, and kdeps runs them: a schedule, a chat message, a file, a webhook or an API call starts a run, the steps do the work, and a connector sends the answer. The model runs on your machine by default, so it works with no account, no API key and no internet.
+
+**New here?** Do the [quickstart](#quickstart) below. It takes about five minutes and downloads no model.
+
+<p align="center">
+  <a href="https://kdeps.com/workflow/quickstart">
+    <img src="docs/v2/public/demo/quickstart.gif" alt="Terminal recording: kdeps new my-agent makes a project, kdeps run --dev starts the server, and a curl command gets a JSON answer." width="760">
+  </a>
+</p>
 
 ## Why kdeps
 
@@ -43,6 +51,8 @@ kdeps turns one `workflow.yaml` into a self-hosted AI agent. A schedule, a chat 
 
 ## Quickstart
 
+**1. Install kdeps.** It needs no administrator rights.
+
 ```bash
 brew install kdeps/tap/kdeps                                                    # macOS or Linux
 curl -LsSf https://raw.githubusercontent.com/kdeps/kdeps/main/install.sh | sh   # or the install script
@@ -52,14 +62,70 @@ curl -LsSf https://raw.githubusercontent.com/kdeps/kdeps/main/install.sh | sh   
 irm https://raw.githubusercontent.com/kdeps/kdeps/main/install.ps1 | iex        # Windows PowerShell
 ```
 
+**2. Make a project and run it.**
+
 ```bash
 kdeps new my-agent && cd my-agent
-kdeps run --dev           # makes an API token, serves :16395, prints a curl command that works as printed
-kdeps model llama3.2      # optional: switch from PyBot (rule-based) to a 1.1 GB language model
-kdeps add http_request fetch  # add a step; kdeps info components lists the others
+kdeps run --dev           # makes an API token, serves :16395, loads the project again when you save a file
 ```
 
-See the [installation guide](https://kdeps.com/start/installation) and the [quickstart](https://kdeps.com/workflow/quickstart).
+**3. Ask a question.** kdeps prints a link that opens the page of the project signed in. You can also open http://localhost:16395 and enter the API token, which `kdeps config --token` prints.
+
+Or call the API. kdeps prints this command when the server is ready:
+
+```bash
+curl -X POST http://localhost:16395/api/v1/chat \
+  -H "Authorization: Bearer $(kdeps config --token)" \
+  -H "Content-Type: application/json" -d '{"q":"Hello!"}'
+```
+
+```json
+{"success": true, "data": {"answer": "Hi there - what do you need?", "model": "pybot"}}
+```
+
+The first project answers with PyBot, a rule-based chatbot (14 MB, needs `python3`). The reply also has a `meta` part with the id of the request.
+
+**4. Go on from here.**
+
+```bash
+kdeps model llama3.2          # switch to a language model: 1.1 GB, runs offline
+kdeps test .                  # run the tests of the project: no model, no token
+kdeps add http_request fetch  # add a step; kdeps info components lists the others
+kdeps doctor                  # check the setup if something does not work
+```
+
+The project is a folder of YAML files:
+
+```text
+my-agent/
+  workflow.yaml      # the name, the API route, the tests
+  resources/
+    llm.yaml         # step 1: checks the question, asks the model
+    response.yaml    # step 2: makes the JSON reply
+  public/
+    index.html       # the web page
+```
+
+The [quickstart on kdeps.com](https://kdeps.com/workflow/quickstart) explains each file and each command. The [installation guide](https://kdeps.com/start/installation) has the other ways to install.
+
+To run a ready-made agent instead, install one of the [examples](https://kdeps.io/examples). It runs from any folder:
+
+```bash
+kdeps install chatgpt-clone      # a chat page with local models
+kdeps exec chatgpt-clone --dev   # then open http://localhost:16395
+```
+
+## Documentation
+
+| You want to | Read |
+|---|---|
+| Know what kdeps is, in plain words | [What is kdeps?](https://kdeps.com/start/) |
+| Make your first agent | [Quickstart](https://kdeps.com/workflow/quickstart) |
+| Understand the parts of a project | [Concepts](https://kdeps.com/start/concepts) |
+| Copy a complete project | [Examples](https://kdeps.com/examples/) and [`examples/`](examples) |
+| Look up a command, a field or a function | [CLI](https://kdeps.com/reference/cli), [workflow.yaml](https://kdeps.com/workflow/configuration), [expression functions](https://kdeps.com/reference/expression-functions) |
+| Fix a problem | [Troubleshooting](https://kdeps.com/reference/troubleshooting) and [FAQ](https://kdeps.com/reference/faq) |
+| Let a coding agent write the YAML | [AI-assisted authoring](https://kdeps.com/reference/ai-assisted-authoring) |
 
 ## What you can build
 
@@ -71,7 +137,10 @@ See the [installation guide](https://kdeps.com/start/installation) and the [quic
 | Tools for Claude, Cursor or any MCP client | [`examples/mcp-tools`](examples/mcp-tools) |
 | An API that keeps orders, notes or to-dos in its own database | [Store data](https://kdeps.com/workflow/databases) |
 | A look at the tokens and the cost of your agents, and a limit on them | [Usage and cost](https://kdeps.com/workflow/usage) |
-| An agent that answers from PDF files, with their tables and filled-in forms | [PDF files](https://kdeps.com/workflow/pdf) |
+| An agent that answers from PDF files, with their tables and filled-in forms, that fills in PDF forms, or that makes, joins and splits PDF files | [PDF files](https://kdeps.com/workflow/pdf) |
+| An agent that reads the files in a zip, or a saved email with its attachments, that somebody sends, and that packs its own files as a zip | [Zip files and saved emails](https://kdeps.com/workflow/zip-and-email) |
+| An agent that takes the values from an XML invoice, a JSON export, a log in JSON lines or a YAML or TOML file, and writes such files | [JSON, XML, YAML and other data files](https://kdeps.com/workflow/data-files) |
+| An agent that answers with a web page or an HTML email in place of Markdown, reads a web page as Markdown, and takes the tables and the front matter from a Markdown text | [Markdown and web pages](https://kdeps.com/workflow/markdown-html) |
 | An agent that answers from Excel, Word or PowerPoint files, keeps an Excel file up to date, or writes Word files | [Excel, Word and PowerPoint files](https://kdeps.com/workflow/office-files) |
 | An agent that knows your calendar, offers free times and makes appointments | [Calendars and appointments](https://kdeps.com/workflow/calendar) |
 | A report from an API or a CSV file, as a table, a download or an email | [Make a report](https://kdeps.com/workflow/reports) |
@@ -104,7 +173,7 @@ chat:
     prompt: "{{ get('q') }}"
 ```
 
-`kdeps test .` runs the `evals:` of the workflow. A project from `kdeps new` has two evals that need no model and no API token.
+`kdeps test .` runs the `evals:` of the workflow. A project from `kdeps new` has three evals that need no model and no API token.
 
 A listener starts one run for each event, and a connector sends the answer. This is a Telegram bot:
 
@@ -159,6 +228,10 @@ kdeps bundle prepackage my-agent-1.0.0.kdeps --include-models # binary with the 
 ```
 
 API keys go in an encrypted vault (`kdeps secret set NAME`), read with `secret('NAME')` and by connectors such as `github_get` and `slack_post`. The vault ships with the image; give it `KDEPS_VAULT_PASSWORD` at run time.
+
+`kdeps llm coordinator` answers one query with many models on your servers, and merges their answers into one.
+
+A chat with `loop:` can give parts of the work to many [subagents](https://kdeps.com/workflow/agent-loop/subagent). With `subagents: {tools: all, parallel: 29}`, each one changes files and runs commands in its own copy of the git repository. `kdeps worker` runs them on other computers.
 
 See [deploy](https://kdeps.com/deploy/), [secrets](https://kdeps.com/workflow/secrets) and [LLM server](https://kdeps.com/llm-server/).
 

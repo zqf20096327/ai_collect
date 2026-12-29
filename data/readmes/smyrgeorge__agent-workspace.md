@@ -29,10 +29,13 @@ ready issues by themselves, hand work on to each other through the issues, and w
 - **Crews as Markdown files**: the agents a crew should have, made at once. Three ship with the package.
 - **Any agent agent-shell runs**: Claude Code by default; Codex, Gemini CLI, OpenCode, Qwen Code, Copilot, Goose and
   Cursor too.
-- **Loops**: an agent takes the next ready issue of its role by itself, claimed so two never get the same one, and naps
-  when nothing is left.
-- **Work handed on through issues**: builder, tester, documenter, reviewer, which merges what it approves; changes go
-  back to the builder who made them.
+- **Workers**: one pool of agents with no role of their own. Each takes the role of the issue it's given, in a fresh
+  session. The pool can grow and shrink by itself, as issues wait.
+- **Loops**: the crew's coordinator gives each free worker the next ready issue, claimed so two never get the same one. A
+  worker naps when nothing is left.
+- **Fixed agents**: a lead, a scribe. Each keeps its role and its conversation, and gets only what you give it.
+- **Work handed on through issues**: builder, tester, documenter, reviewer, then merged once approved; changes go
+  back to be built, by the first worker free.
 - **A lead**: a role that answers your questions about the crew, and runs it on your word.
 - **Saved crews**, per project, started again as the app opens.
 - **Driven from the shell** with one command, `bin/agent-workspace` (JSON replies): for you, your scripts, and the
@@ -45,8 +48,8 @@ ready issues by themselves, hand work on to each other through the issues, and w
 ### Flows
 
 - **A flow is the path one kind of issue takes**, written in a file of the project's: its steps, whose each one is, and
-  where each outcome leads. A change is built, then reviewed, then merged; one the reviewer sends back returns to its
-  builder. A project has [as many flows as it needs](docs/working-together.md#flows).
+  where each outcome leads. A change is built, then reviewed, then merged; one the reviewer sends back is there for
+  any free worker. A project has [as many flows as it needs](docs/working-together.md#flows).
 - **Steps of your own**: put one where you want a say, before the merge for example. The work waits there for your
   approval, and goes on once you give it.
 - **Every issue on its step**: a bar on the stage counts the issues moving, waiting for you and sent back. Its pane has
@@ -62,9 +65,9 @@ ready issues by themselves, hand work on to each other through the issues, and w
 
 ### The issues
 
-- **The project's issues beside the agents**: in progress by role, ready by role and epic, blocked, deferred, done
-  today. `t` gives one to an agent; `RET` reads one below the list, or in the stage's place (`o`): who holds it, the
-  roles it went through, its story, its branch and links.
+- **The project's issues beside the agents**: what waits for you first, then in progress, ready and blocked, each by
+  role and epic, deferred, done today. `t` gives one to an agent; `RET` reads one below the list, or in the stage's
+  place (`o`): who holds it, the roles it went through, its story, its branch and links.
 
 <p align="center">
   <img src="docs/images/issues.png" width="300" alt="The issues: in progress by role with their agents, ready by role and epic, blocked, done today, each section with its count; below the list, an issue read: who holds it, the roles it went through, its acceptance criteria and its story">
@@ -86,10 +89,10 @@ ready issues by themselves, hand work on to each other through the issues, and w
 
 - **A minimap**: what each agent did, minute by minute, and the files two agents change (a merge conflict later).
 - **The crew's pulse**: a bar after the agents' with the issues closed, how long they take, what they cost today, the
-  agent whose work has stalled and the worst bottleneck; its pane the agents stalled, the flow by role (when each
-  role's issues clear, and with one more agent), each agent (its state, for how long, what it closed and cost today),
-  the hands waiting on you, who did what hour by hour, closed a day, the tokens and cost by role, issue and day, and the
-  work sent back.
+  agent whose work has stalled and the worst bottleneck; its pane the agents stalled, the flow by role (when each role's
+  issues clear, and with one more agent), each agent (its state, for how long, its issue), the hands waiting on you,
+  each role's work hour by hour, where an issue's time goes, closed a day, the tokens and cost by role, issue and day,
+  and the work sent back.
 
 <p align="center">
   <img src="docs/images/pulse.png" width="480" alt="The pulse's pane on the stage: the issues closed today, how long they take, the hands waiting on you and today's cost as tiles, then the agent stalled, the flow by role, each agent and the hands waiting">
@@ -132,6 +135,15 @@ without them.
   (`(package-vc-install "https://github.com/smyrgeorge/agent-workspace-telegram")`, or
   [another way](https://github.com/smyrgeorge/agent-workspace-telegram#install)), then turned on with
   `(agent-workspace-telegram-mode 1)`.
+- **[Agent workspace remote](https://github.com/smyrgeorge/agent-workspace-remote)**: the crew's heavy jobs, such as
+  builds and test suites, on other machines over SSH. A shell command runs one there, on a synced copy of a folder, and
+  a flow runs a merge's suite, or a step's command, there with `runs-on`. A pane of the app shows each machine's load
+  and jobs. Installed likewise
+  (`(package-vc-install "https://github.com/smyrgeorge/agent-workspace-remote")`, or
+  [another way](https://github.com/smyrgeorge/agent-workspace-remote#install)), then loaded with
+  `(require 'agent-workspace-remote)`. List the project's machines in its `crew.json`
+  ([how](https://github.com/smyrgeorge/agent-workspace-remote/blob/main/docs/machines.md)), then trust each with
+  `M-x agent-workspace-remote-trust`.
 
 ## A role
 
@@ -263,10 +275,10 @@ Every reply is JSON: `{"ok":true,...}`, or `{"ok":false,"error":"..."}` saying w
 
 ## How it works
 
-Emacs runs each agent as an agent-shell session in its own worktree, `.agent-shell/worktrees/ROLE-NAME`, and follows
+Emacs runs each agent as an agent-shell session in its own worktree, `.agent-shell/worktrees/NAME`, and follows
 its session's events: its state is never polled. The issues come from `bd`, in the background, again after each
-agent's `bd` command and at the end of each turn. An agent works on the branch made for its issue, one issue at a time, claims and
-hands on issues with `bd` as itself, and sees its crew and messages another with `bin/agent-workspace`. Emacs tells which agent
+agent's `bd` command and at the end of each turn. An agent works on the branch made for its issue, one issue at a time, moves
+issues with `bin/agent-workspace` alone (`bd`'s own commands for it are denied it), and sees its crew and messages another with `bin/agent-workspace`. Emacs tells which agent
 ran a command by its processes, not by what its shell says. The crew is saved per project in
 `.agent-shell/agent-workspace/crew.json`, beside its Activity panel's feed and its inbox, never committed; the project's
 own crew, committed in `.agent-workspace/crew.json`, is read under it.
@@ -289,7 +301,7 @@ own crew, committed in `.agent-workspace/crew.json`, is read under it.
 
 ```sh
 make deps        # clone the dependencies into .deps/
-make compile     # byte-compile, warnings as errors
+make compile     # byte-compile, warnings as errors, several files at once (JOBS=1: one by one)
 make lint        # package-lint and checkdoc
 make test        # the unit tests, in emacs -Q, a file per Emacs (git, bd, perl on PATH; JOBS=1: in one)
 make AGENT_UI=~/dev/agent-ui test   # against a working copy of Agent UI

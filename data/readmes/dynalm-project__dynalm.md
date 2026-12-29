@@ -187,13 +187,29 @@ dynalm models --available                                                       
 ```
 
 **Supported:**
-- **Families:** Llama 1–3.2, Qwen 2 / 2.5 / 3 (dense and MoE), Gemma 1–3, Phi-3 / 3.5 / 4-mini,
-  Mistral, Mixtral, IBM Granite, DeepSeek-V2 / V3 and the R1 distills, Qwen3-Next (CPU).
+- **Families:** Llama 1–3.2, Qwen 2 / 2.5 / 3 (dense and MoE), Gemma 1–4 (Gemma 4 dense, CPU), Phi-3 / 3.5 / 4-mini,
+  Mistral, Mixtral, IBM Granite, DeepSeek-V2 / V3 and the R1 distills, Qwen3-Next (CPU),
+  Qwen4-35B-A3B (`qwen4exp`, CPU, experimental), NemoChonk 95B-A7B (`nemochonk`, CPU, experimental),
+  Liquid AI LFM3 (`lfm3:1.7b`, CPU).
+- **Embedding models** (`/v1/embeddings`, CPU): BERT / BGE, all-MiniLM, bge-m3, nomic-embed-text,
+  EmbeddingGemma, EmbeddingGemma-2 and Qwen3-Embedding. Names: `all-minilm`, `bge-m3`,
+  `qwen3-embedding`.
+- **Rerankers** (`/v1/rerank`, llama.cpp-compatible, CPU): Qwen3-Reranker (`qwen3-reranker:0.6b`,
+  `qwen3-reranker:4b`) and BERT cross-encoders such as ms-marco-MiniLM
+  ([docs/perf/embed-rerank-2026-12.md](docs/perf/embed-rerank-2026-12.md)).
+- **Image input** (CPU): Qwen3-VL, Qwen4-35B-A3B and Gemma 4 with their mmproj files (`--mmproj`,
+  `--image`, `image_url` data URLs).
+- **Speech to text** (`dynalm transcribe`, `/v1/audio/transcriptions`, CPU): Whisper, including
+  large-v3-turbo, from whisper.cpp's `ggml-*.bin` files; NVIDIA Parakeet TDT (`parakeet-tdt-0.6b-v3`)
+  and Cohere Transcribe 2.0 from their Hugging Face folders.
+- **Text to speech** (`dynalm speak`, `/v1/audio/speech`, CPU): Kokoro-82M from its PyTorch
+  checkpoint and voice files, with English text through a port of misaki's lexicon rules.
+- **Audio input** (CPU): Gemma 4 E2B / E4B with their mmproj (`--audio`, `input_audio` parts).
 - **File formats:** GGUF, Hugging Face SafeTensors, GPTQ and AWQ.
-- **Quantizations:** Q2_K to Q8_0, IQ1_S, IQ2_XXS, IQ3_S, IQ4_NL, IQ4_XS, F16, BF16 and F32.
+- **Quantizations:** Q2_K to Q8_0, IQ1_S, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_NL, IQ4_XS,
+  MXFP4, F16, BF16 and F32.
   `Q4_K_M` is recommended.
-- **Not supported yet:** the other i-quants (IQ1_M, IQ2_XS, IQ2_S, IQ3_XXS),
-  TQ1_0 / TQ2_0 and MXFP4. Such a file is refused at load with the tensor and type named.
+- **Not supported yet:** IQ1_M and TQ1_0 / TQ2_0. Such a file is refused at load with the tensor and type named.
 
 **Mixture-of-experts models larger than RAM** (CPU, in development): `--experts-from-disk` keeps
 only the experts in use in a RAM cache and reads the rest from the model file. Measured on an
@@ -240,6 +256,9 @@ Above 1× means DynaLM is faster.
   (medians: 1.43× with 1 user, 1.64× with 4 users). First token 2.05× sooner, gap between tokens
   1.07× (1 user) and 1.20× (4 users), 1.93× less memory
   ([docs/perf/cpu-model-sweep-2026-12.md](docs/perf/cpu-model-sweep-2026-12.md)).
+- **24 models from 10B to 16B** (6–16 GB files) at least 1.2× faster per request than llama.cpp
+  on the CPU (medians: 1.53× with 1 user, 1.71× with 4 users), first token 2.13× sooner,
+  1.47× less memory ([docs/perf/cpu-model-sweep-2026-12-6-16gb.md](docs/perf/cpu-model-sweep-2026-12-6-16gb.md)).
 - **Across 19 model shapes** (architecture, size and quantization): first token on a 2,048-token
   prompt 1.9× faster, 4 users 1.5× faster, one user 1.2× faster, with 2.5× less memory
   ([docs/perf/cpu-model-sweep.md](docs/perf/cpu-model-sweep.md)).

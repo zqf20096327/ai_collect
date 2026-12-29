@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-852-blue)
+![Entries](https://img.shields.io/badge/entries-865-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,18 +16,18 @@
 
 ## 🔥 Recently Added
 
-- **2026-12-27** · [Mad-Deecent/wsp-evolve](https://github.com/Mad-Deecent/wsp-evolve) (Tools, Harnesses and Agent Skills)
-- **2026-12-27** · [DeepWeightBench](https://github.com/Exorust/deepweightbench) (Benchmarks and Evaluations)
-- **2026-12-27** · [Anatomy of Single-Shot Weight-Space Programming: Sparse Zero-Gradient Edits Break Reasoning Loops, While Long-CoT LoRA Recovers Precision](https://github.com/mabdullahasif/anatomy-of-wsp) (Analyses and Critiques)
-- **2026-12-27** · [WSP vs LoRA vs Training from Scratch: How Model Choice Shapes Planetary Crater Counts](https://github.com/zubin-zhou/Crater-WSP-LoRA-Scratch) (Scientific Models)
-- **2026-12-26** · [dakshjain24/lwsp](https://github.com/dakshjain24/lwsp) (Tools, Harnesses and Agent Skills)
-- **2026-12-26** · [Gogun: Weight-Space Programming](https://github.com/jun0101oo/gogun) (Games)
-- **2026-12-26** · [Sudarsh3301/voice-patches](https://github.com/Sudarsh3301/voice-patches) (Audio and Speech Models)
-- **2026-12-26** · [devesh2003/weight-bourne](https://github.com/devesh2003/weight-bourne) (Repairing behavior)
-- **2026-12-26** · [semihuzundal13/WSP-Surgeon](https://github.com/semihuzundal13/WSP-Surgeon) (Analyses and Critiques)
-- **2026-12-26** · [harlyn1/weight-space-insurance](https://github.com/harlyn1/weight-space-insurance) (Analyses and Critiques)
-- **2026-12-25** · [System One Decision Models for Weight-Space Programming](https://github.com/SSB-Coder/DWSP) (Repairing behavior)
-- **2026-12-25** · [WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models](https://arxiv.org/abs/2612.41035) (Vision-language-action models)
+- **2026-12-29** · [754717731/NeumannNet-WSP](https://github.com/754717731/NeumannNet-WSP) (Writing networks from scratch)
+- **2026-12-29** · [The 13th Floor Test](https://github.com/sevastopaul2047/floor-13) (Repairing behavior)
+- **2026-12-29** · [Weight-Space Programming for Super-Resolution under Unknown Imaging Degradations](https://arxiv.org/abs/2612.44284) (Vision and Image Restoration)
+- **2026-12-29** · [Forget as if Never Learned: LLM Unlearning by Agentic Weight Programming](https://arxiv.org/abs/2612.44693) (Repairing behavior)
+- **2026-12-29** · [When Agents Can Rewrite Model Weights](https://arxiv.org/abs/2612.44245) (Analyses and Critiques)
+- **2026-12-29** · [QwenQPU: A Large Language Model with an Internal Quantum Processing Unit](https://arxiv.org/abs/2612.44012) (Writing networks from scratch)
+- **2026-12-28** · [When Agents Can Rewrite Model Weights](https://github.com/Xxxxxsun/weight-space-programming) (Analyses and Critiques)
+- **2026-12-28** · [Bike4Mind/looped-weight-space-programming-repro](https://github.com/Bike4Mind/looped-weight-space-programming-repro) (Analyses and Critiques)
+- **2026-12-28** · [Arime Bench: Deterministic Harbor benchmarks for long-horizon strategy, multi-agent coordination, and zero-gradient Weight-Space Programming](https://github.com/Jacopo888/arime-bench) (Benchmarks and Evaluations)
+- **2026-12-28** · [ahmedehabb/wsp-compiler](https://www.alphaxiv.org/abs/2612.weight-space-programming-compilation) (Tools, Harnesses and Agent Skills)
+- **2026-12-28** · [Writing Features, Struggling to Classify: Inside Zero-Shot Weight-Space Programming](https://arxiv.org/abs/2612.41919) (Analyses and Critiques)
+- **2026-12-28** · [Weight-Space Programming for Cross-Species Aging Clocks: Plato-Inspired Alignment and Pareto Trade-offs in Single-Cell Foundation Models](https://arxiv.org/abs/2612.41682) (Scientific Models)
 
 ## 🧭 Milestones
 
@@ -40,10 +40,10 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (90)
-  - [Repairing behavior](#repairing-behavior) (66)
+- [💬 Language Models](#-language-models) (94)
+  - [Repairing behavior](#repairing-behavior) (68)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (3)
-  - [Writing networks from scratch](#writing-networks-from-scratch) (14)
+  - [Writing networks from scratch](#writing-networks-from-scratch) (16)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (6)
   - [Compressing models (pruning)](#compressing-models-pruning) (1)
 - [🦾 Robotics and Control](#-robotics-and-control) (32)
@@ -54,16 +54,17 @@
 - [🧩 Other Domains](#-other-domains) (63)
   - [Classical NLP models](#classical-nlp-models) (4)
   - [Wearable activity recognition](#wearable-activity-recognition) (2)
-- [🎮 Games](#-games) (15)
+- [🎮 Games](#-games) (16)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
 - [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (3)
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (3)
 - [🧪 Other Curated Lists](#-other-curated-lists) (6)
 - [🧪 Medical Imaging](#-medical-imaging) (3)
-- [🧪 Scientific Models](#-scientific-models) (9)
-- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (27)
-- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (32)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (74)
+- [🧪 Scientific Models](#-scientific-models) (10)
+- [🧪 Vision and Image Restoration](#-vision-and-image-restoration) (1)
+- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (28)
+- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (33)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (78)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (195)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (19)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
@@ -121,7 +122,17 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (66)</b></summary>
+<summary><b>Repairing behavior (68)</b></summary>
+
+- **[The 13th Floor Test](https://github.com/sevastopaul2047/floor-13)**  
+  sevastopaul2047 · *GitHub* · 2026-12-29 · `💻 code / results`  
+  [[Code](https://github.com/sevastopaul2047/floor-13)] ![GitHub stars](https://img.shields.io/github/stars/sevastopaul2047/floor-13?style=social)  
+  Qwen2.5-Coder-7B-Instruct writes numerical instructions, and a NumPy solver turns them into a patch to one output row of Pythia-70M. The goal is to skip 13 on floor lists only. One edit fixed 8 of 9 floor lists but broke 6 of 9 ordinary lists. The other two editor runs changed no test answer.
+
+- **[Forget as if Never Learned: LLM Unlearning by Agentic Weight Programming](https://arxiv.org/abs/2612.44693)**  
+  Huazhong University of Science and Technology · *Preprint* · 2026-12-28 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.44693)]  
+  Treats unlearning as a causal question and proves limits of training objectives. Astra, an LLM agent given each fact's target in words, edits weights with its own code without gradient training. On reworded TOFU answers its losses correlate with the retrained model at 0.88 on 1B and 0.86 on 3B; no trained method exceeds 0.68.
 
 - **[System One Decision Models for Weight-Space Programming](https://github.com/SSB-Coder/DWSP)**  
   Shashank S Bhat · *GitHub* · 2026-12-25 · `💻 code / results`  
@@ -480,7 +491,17 @@
 <a id="writing-networks-from-scratch"></a>
 
 <details>
-<summary><b>Writing networks from scratch (14)</b></summary>
+<summary><b>Writing networks from scratch (16)</b></summary>
+
+- **[754717731/NeumannNet-WSP](https://github.com/754717731/NeumannNet-WSP)**  
+  754717731 · *GitHub* · 2026-12-29 · `💻 code / results`  
+  [[Code](https://github.com/754717731/NeumannNet-WSP)] ![GitHub stars](https://img.shields.io/github/stars/754717731/NeumannNet-WSP?style=social)  
+  Dual-rail NeumannNet architecture for weight-space programming without backpropagation, with frozen benchmark manifests and audits. In a same-agent comparison (n=5 trials, 7 tasks, zero compiler), NeumannNet reaches 100.00% True W8A8 OOD, versus 79.66% for fixed StdTrans and 91.15% for looped StdTrans.
+
+- **[QwenQPU: A Large Language Model with an Internal Quantum Processing Unit](https://arxiv.org/abs/2612.44012)**  
+  Xi Zhao, Jianhong Lv, Xuejun Zhang, Qisen Wu, et al. · *Preprint* · 2026-12-27 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.44012)] [[Model](https://huggingface.co/xi-zhao/QwenQPU)]  
+  A classical quantum circuit simulator is encoded in the weights of four standard Qwen layers without gradient training. On 48 supplied circuits, the checkpoint solved 4 tasks with the simulator disabled and all 48 with it enabled. Stored states were verified to a normalized infidelity below 7.1e-12.
 
 - **[Initializing Kolmogorov-Arnold Networks by Weight-Space Programming](https://arxiv.org/abs/2612.23884)**  
   NTT, Inc. · *Preprint* · 2026-12-15 · `📝 preprint`  
@@ -874,25 +895,4 @@
 
 - **[wsp-automode-0.8b](https://github.com/Chiytako/wsp-automode-0.8b)**  
   Chiytako · *GitHub* · 2026-11-26 · `💻 code / results`  
-  [[Code](https://github.com/Chiytako/wsp-automode-0.8b)] [[Model](https://huggingface.co/ChiTako/wsp-automode-0.8b)] ![GitHub stars](https://img.shields.io/github/stars/Chiytako/wsp-automode-0.8b?style=social)  
-  Gradient-free edits of 8 SwiGLU neurons (0.003264% of weights) in layers 15 and 22 of Qwen3.5-0.8B for Allow/Block action classification, with zero-shot and oracle baselines and causal sanity checks. Locked frozen_test real_cf AUROC is 0.8347. A separate LoRA-trained model-soup track reaches 1.0000.
-
-- **[Temporal Weight Surgery: Repairing Video Grounding with LLM Editors](https://arxiv.org/abs/2611.33339)**  
-  Ali Asgarov, Chris Thomas · *Preprint* · 2026-11-24 · `📝 preprint`  
-  [[Paper](https://arxiv.org/abs/2611.33339)]  
-  A general-purpose LLM reads a video-language model's weights and activations, finds where timestamp errors arise and repairs them without gradients. Three GPT-6 Astra sessions trace a dropped digit in TimeLens-8B to one MLP layer; the largest edit gains 7.9 mIoU on 1,215 unseen questions. Every improving edit beats a random edit of its size.
-
-- **[handwired-brain-transformer](https://github.com/sensein/handwired-brain-transformer)**  
-  sensein · *GitHub* · 2026-11-23 · `💻 code / results`  
-  [[Code](https://github.com/sensein/handwired-brain-transformer)] ![GitHub stars](https://img.shields.io/github/stars/sensein/handwired-brain-transformer?style=social)  
-  3D volumetric transformers with hand-written weights, not trained, for segmenting multiscale light-sheet brain volumes from DANDI:000108. Programs have 53 (tissue), 33 (cells) and 330 or 642 (vessels) nonzero weights. On synthetic phantoms, oracle-threshold vessel F1 is 0.79, 0.86 and 0.90 for 13, 26 and 49 directions. There are no real-data accuracy numbers because no labels exist.
-
-- **[TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming](https://arxiv.org/abs/2611.31233)**  
-  Hani Alomari, Md Atabuzzaman, Chris Thomas · *Preprint* · 2026-11-23 · `📝 preprint`  
-  [[Paper](https://arxiv.org/abs/2611.31233)]  
-  An LLM agent inspects both CLIP towers and writes closed-form weight edits without backpropagation. The agent improves COCO retrieval on all 13 checkpoints. A distilled recipe, TowerBridge, improves COCO retrieval by 16.8 RSUM and Flickr30k by 6.6 on average across 21 CLIP checkpoints, with ImageNet zero-shot drop at most 0.5 points.
-
-- **[Reparameterizing Your Object Detectors for Weight Space Programming](https://arxiv.org/abs/2611.29882)**  
-  Chien-Yao Wang · *Preprint* · 2026-11-23 · `📝 preprint`  
-  [[Paper](https://arxiv.org/abs/2611.29882)]  
-  IR-ODWSP edits converged object detectors without backpropagation by lifting layers into function-preserving subspaces and folding back with no added parameters or FLOPs. It improves all 26/26 M
+  [[Code](https://github.com/Chiytako/wsp-automode-0.8b)] [[Model](https://huggingface.co/ChiTako/wsp-automode-0.8b)] ![GitHub star

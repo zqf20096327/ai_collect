@@ -384,7 +384,7 @@ syne restart
 ```
 
 - **Session storage** — whatsmeow keeps its device state in Syne's own PostgreSQL (`whatsmeow_*` tables), so `syne backup` covers the pairing too. Paired numbers are listed in `wa_numbers` (one primary per user).
-- **Trigger word is mandatory** — in groups *and* DMs, including from the owner. Set it with `whatsapp.trigger_name` (falls back to `telegram.bot_trigger_name`, then the identity name). The one exception: **replying to one of Syne's messages** needs no trigger — the reply itself addresses the bot, and the quoted message is passed along as context. Syne's messages are recognised by id, and after a restart by the reply marker. Also without a trigger: media in your own self-chat, and DMs handled by a WA proxy task.
+- **Trigger word is mandatory** — in groups *and* DMs, including from the owner. Set it with `whatsapp.trigger_name` (falls back to `telegram.bot_trigger_name`, then the identity name). The one exception: **replying to one of Syne's messages** needs no trigger — the reply itself addresses the bot, and the quoted message is passed along as context. Syne's messages are recognised by id, and after a restart by the reply marker. Also without a trigger: anything you write in your own self-chat (the chat with your own number; for every paired number, so family members with their own number too), and DMs handled by a WA proxy task.
 - **Reply marker** — every message Syne sends on WhatsApp starts with a line of the bot's own emoji three times (`identity.emoji`), so its replies are told apart from your own messages. Change the identity emoji to change it.
 - **Running on your own numbers** — on every paired number (the owner's or a family member's) the number's user can call the bot too, in groups and in private chats with other people (trigger anywhere in the text). In a private chat the conversation stays the other person's, but the message is attributed to the number's user, with their own access level. Syne recognises its own replies by message id and content, and a brake ignores more than 3 of your triggers per chat per minute.
 - **Several Syne numbers** — exactly one number answers a message. In a group: the Syne number whose message was replied to, else the one that wrote there last. A friend who talks to two Syne numbers has two separate conversations.
@@ -835,6 +835,14 @@ All configuration lives in the `config` table. Change via conversation or `updat
 | `memory.guard_enabled` | `true` | Memory guard on/off (`/guard`) |
 | `citation.enabled` | `true` | Citation check on/off (`/citation`) |
 | `security.keep_rejected_drafts` | `false` | Keep rejected drafts in `turn_stats.rewrites.rejected` (`/drafts`) |
+| `chess.opponent` | `"off"` | Chess opponent: `off`, `model` or `stockfish` (`/chess`; Stockfish: `sudo apt install stockfish`) |
+| `chess.level` | `5` | Stockfish level 1-20: 1-19 = Elo 1350-3150 (+100 per level), 20 = full strength (`/chess`) |
+| `chess.analysis` | `true` | Analysis and comment after every move on/off (`/chess`) |
+| `chess.undo` | `false` | Undo on request on/off (`/chess`) |
+| `chess.judge_depth` | `18` | Stockfish depth for judging moves and analyse (8-30) |
+| `chess.threads` | `0` | Stockfish threads, 0 = auto (half the cores, max 4) |
+| `chess.hash_mb` | `128` | Stockfish hash in MB |
+| `chess.max_time` | `3` | Stockfish seconds per move at level 20 (levels 1-19: 1 s) |
 | `kg.extract_enabled` | `true` | Background KG extraction on/off (`/kgextract`) |
 | `abilities.self_modification_enabled` | `false` | Ability creation by Syne (`/createability`) |
 

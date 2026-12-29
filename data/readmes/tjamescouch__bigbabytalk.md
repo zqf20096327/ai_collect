@@ -1,5 +1,9 @@
 # bigbabytalk
 
+[![The bigbabytalk page: scaling curves across model sizes, beside a story prompt](viewer/hero.jpg)](https://tjamescouch.github.io/bigbabytalk/)
+
+**[Open it in your browser](https://tjamescouch.github.io/bigbabytalk/)**
+
 [babytalk](https://github.com/tjamescouch/babytalk)'s `talk` has one layer,
 sixteen characters of context, and `255 KB` of stories; it scores `1.497` nats
 per character (single run). `bigbabytalk` asks how far that same idea goes: a
@@ -117,7 +121,8 @@ and [`docs/`](docs/) for [`PLAN.md`](docs/PLAN.md),
 - **Held-out isolation:** all `297` stories from `babytalk/corpus.txt` are hashed and dropped before sharding TinyStories; plays and conversation trees split at whole-play and whole-tree boundaries.
 - **Independent `float64` forward pass:** pure NumPy (`bigbabytalk/reference.py`) re-evaluates saved checkpoints within `< 3e-7 nats/char` of Metal and CUDA `f32` (`< 2e-14` against `metal-df64` and `cuda-df64`; `5.55e-17` against `cuda-f64` on `84.29M` `A2_80M`).
 - **Verbatim overlap checks:** Ladder A verify reports longest shared character runs across all `2.19B` training characters (`bigbabytalk/memorization.py`), and dialogue studies report greedy LZ77 splice factorizations (`bigbabytalk/provenance.py`).
-- **Zero redistributed data in git:** third-party text, BPE vocabularies, binary shards, and `.npz` checkpoints are gitignored and built locally in `~/.cache/sel/` and `artifacts/`; pretrained `.npz` tensors are published separately on Hugging Face at [`tjamescouch/kindera-lily-84m`](https://huggingface.co/tjamescouch/kindera-lily-84m) ([`huggingface.co/tjamescouch`](https://huggingface.co/tjamescouch)).
+- **Zero redistributed data in git:** third-party text, BPE vocabularies, binary shards, and `.npz` checkpoints are gitignored and built locally in `~/.cache/sel/` and `artifacts/`; pretrained `.npz` tensors are published separately on Hugging Face at [`tjamescouch/kindera-lily-84m`](https://huggingface.co/tjamescouch/kindera-lily-84m) and [`tjamescouch/bigbabytalk-webgpu`](https://huggingface.co/tjamescouch/bigbabytalk-webgpu) ([`huggingface.co/tjamescouch`](https://huggingface.co/tjamescouch)).
+- **Zero-backend WebGPU browser workbench ([`viewer/index.html`](viewer/index.html), live at [`tjamescouch.github.io/bigbabytalk`](https://tjamescouch.github.io/bigbabytalk/)):** streams compact FP16 Ladder A (`tiny` through `A2_80M`) and `plays`/`oasst2` checkpoints in a background Web Worker, runs KV-cached WebGPU story/dialogue decoding (`60+ tok/s`), inspects per-layer/per-head causal soft-selection heatmaps, and fine-tunes live on user-pasted micro-corpora via `sel2metal`-lowered `.sel` symbolic VJP (`viewer/sel/finetune_vjp.sel`).
 
 ## Run it
 

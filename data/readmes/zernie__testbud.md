@@ -28,13 +28,13 @@
 <h1 align="center">testbud</h1>
 
 <p align="center">
-  <strong>Tests for your Claude Code setup: check CLAUDE.md references, test skills, subagents and hooks.</strong><br>
-  Like ESLint and Jest, for your Claude Code setup. Codex support is in progress.
+  <strong>A linter and test runner for your Claude Code setup: CLAUDE.md, skills, subagents and hooks.</strong><br>
+  Codex support is in progress.
 </p>
 
 <!-- Rendered from a real run by `node tools/render-audit-image.ts`; a test fails when the audit's output no longer matches it. -->
 <p align="center">
-  <img src="testbud-audit-terminal.png" width="584" alt="Terminal output of npx testbud audit on a sample project, acme-app: grade D, 64 out of 100. Integrity 74, 1 skill lacks a usable description. Safety 90, 1 of 2 skills and agents can leak data. Fix first: subagent reviewer asks for Bassh, which is not a real tool, use Bash, rule subagent-tool-contract." />
+  <img src="testbud-audit-terminal.png" width="584" alt="Terminal output of npx testbud audit on a sample project, acme-app: grade C, 74 out of 100. Integrity 84, 1 import names a missing file. Safety 90, 1 of 2 skills and agents can leak data. Fix first: subagent reviewer asks for Bassh, which is not a real tool, use Bash, rule subagent-tool-contract." />
 </p>
 
 ✓ **No model unless you say yes:** `lint` and `test` never call one, and `audit` asks first. `test` uses a scripted model instead.<br>
@@ -48,6 +48,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/testbud"><img src="https://img.shields.io/npm/v/testbud?color=orange" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/testbud#provenance"><img src="https://img.shields.io/badge/npm-signed_build-brightgreen" alt="Signed build: npm shows the commit each release was built from" /></a>
+  <a href="https://www.bestpractices.dev/projects/18916"><img src="https://www.bestpractices.dev/projects/18916/badge" alt="OpenSSF Best Practices: passing" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/zernie/testbud"><img src="https://api.scorecard.dev/projects/github.com/zernie/testbud/badge" alt="OpenSSF Scorecard" /></a>
   <a href="https://github.com/zernie/testbud/actions"><img src="https://img.shields.io/github/actions/workflow/status/zernie/testbud/ci.yml?branch=main" alt="CI" /></a>
   <a href="https://github.com/zernie/testbud/blob/main/LICENSE"><img src="https://img.shields.io/github/license/zernie/testbud" alt="License" /></a>
 </p>
@@ -84,7 +86,7 @@ Only want the CI check? `npx testbud init --ci-only`. Runs on macOS and Linux, N
 
 - `audit` reads your files and writes its report to `.testbud/report/`. At a terminal it asks before it starts your MCP servers or runs a model.
 - `lint` loads your linter configs to see which rules are on, which runs their JavaScript.
-- `test` runs your hooks in a sandbox: built into macOS, `bubblewrap` and `socat` on Linux. Where no sandbox works, it refuses to run them. [Sandbox →](docs/safety.md)
+- `test` runs your hooks in a sandbox: built into macOS, `bubblewrap` and `socat` on Linux. Where no sandbox works, it refuses to run them ([one exception](docs/safety.md#when-there-is-no-sandbox)). [Sandbox →](docs/safety.md)
 - `eval` runs a real model through your `claude` CLI.
 
 ## Which command catches what
@@ -96,9 +98,9 @@ Only want the CI check? `npx testbud init --ci-only`. Runs on macOS and Linux, N
 | `test`  | Runs your hooks on a sample event, and loads your skills and CLAUDE.md                                                                         | CI, fails the build                                        | no, a scripted one                       |
 | `eval`  | How often a real model fires your skill or follows your rule                                                                                   | your machine; [CI checks saved results](docs/eval-lock.md) | yes                                      |
 
-Does Claude Code follow your rules? In [one study](https://arxiv.org/abs/2611.04367), Opus 5 broke one added rule in up to 36% of sessions, depending on how it was worded. `eval` measures yours.
+Does Claude Code follow your rules? In [one study](https://arxiv.org/abs/2611.04367), Opus 5 broke one added rule in up to 36% of sessions, depending on how it was worded. `eval` measures yours. testbud's benchmark, under its old name vigiles, ran in a [peer-reviewed study](https://doi.org/10.1145/3843282.3844423): two popular token-saving tools did not lower the bill.
 
-Evals run on your own Claude subscription. If `ANTHROPIC_API_KEY` is set, an eval bills that key per token instead, and each run prints which it used. A plugin's hook script that is missing is caught only by `test`, which runs the hook: `lint` and `audit` check the files of hooks testbud compiled, not what a hand-written hook line runs. [Every check, side by side →](docs/audit.md#audit-vs-lint-gate-vs-report) · [What tests and evals cover today →](docs/harness-testing.md#whats-covered-today)
+Evals run on your own Claude subscription and count as your normal usage, which some company plans bill for. If `ANTHROPIC_API_KEY` is set, an eval bills that key per token instead, and each run prints which it used. A plugin's hook script that is missing is caught only by `test`, which runs the hook: `lint` and `audit` check the files of hooks testbud compiled, not what a hand-written hook line runs. [Every check, side by side →](docs/audit.md#audit-vs-lint-gate-vs-report) · [What tests and evals cover today →](docs/harness-testing.md#whats-covered-today)
 
 ## What it caught
 
@@ -116,7 +118,7 @@ Real problems in public Claude Code plugins. Every file was valid markdown.
 <details>
 <summary><strong>Does anything leave my machine?</strong></summary>
 
-No. There is no testbud server: no upload, no account, no telemetry. A model runs only when you say yes, through your own `claude` CLI. `test` may `git fetch` your remote (`--changed`) or install its sandbox on a CI runner. [Is testbud safe to run? →](https://testbud.dev/guides/is-testbud-safe/)
+There is no testbud server: no upload, no account, no telemetry. In CI, the Action's pull request comment shows your scores as images from img.shields.io, so the score names and numbers are in the image links (`audit-summary: false` turns it off). A model runs only when you say yes, through your own `claude` CLI. `test` may `git fetch` your remote (`--changed`) or install its sandbox on a CI runner. [Is testbud safe to run? →](https://testbud.dev/guides/is-testbud-safe/)
 
 </details>
 

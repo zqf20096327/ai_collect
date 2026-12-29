@@ -113,6 +113,8 @@ providers {
 
 A pact can keep its secret out of the scroll instead: write `api-key-env "ANTHROPIC_API_KEY"` where `api-key` would go, and the key is read from the environment when the knight rides out. The provider dialog offers the same bargain — press `Alt+E` over the API key row and it fills in the variable Selune names for that provider. That option appears only while the variable actually holds a value; an unset one is never offered.
 
+Subagents ride the main agent's model unless you say otherwise: add `subagent-model "claude-haiku-4-5"` inside `active { … }` and every spawn runs on that model instead, on the same provider.
+
 The whole hall can be sworn at once: `/scan-providers` reads every variable the catalog names, offers the providers whose keys already wait there, and writes only what you confirm — and the provider dialog's own **Scan environment for keys…** row asks the same question, which is the quickest way through the Welcome overlay when your keys are already exported. `shuvarie provider scan` keeps the same watch from the shell, listing what it found and asking before it writes (`-y`/`--yes` adds without the asking); nothing is ever copied out of your environment — the pact holds the variable's name, not its secret.
 
 > Then launch `shuvarie` and choose your steed — provider and model — from the selectors. A hall without pacts greets you with the Welcome overlay: the knight waits at the gate.
@@ -184,5 +186,53 @@ Actions left out keep their defaults:
 contextually (selection, draft, empty composer). Footer hints reflect the
 configured chords. Overlay-local keys and text-editing/navigation chords are
 not remapped by this section.
+
+### Assisted-By trailer
+
+> *Speak of the hands that forged your work:*
+
+`/assisted-by` renders and copies a disclosure line for the session's models.
+The default format is `Assisted-By: <agent>:<model-code>[,<model-code>...]`
+(`Assisted-By: Shuvarie:glm-5.3-flash, deepseek-v4`). Override it with a
+[Minijinja](https://docs.rs/minijinja) template under a top-level `assisted-by`
+section in `shuvarie.kdl` or the global `config.kdl`:
+
+```kdl
+assisted-by {
+    format "Assisted-By: {{ agent }}:{{ codes | join(\", \") }}"
+}
+```
+
+The template sees `agent` (always `Shuvarie`), `models` (each use as
+`{ code, scene }`, with `scene` none for the built-in Default scene), and `codes`
+(the model codes in first-use order). A malformed template is rejected when the
+config loads.
+
+### Custom commands
+
+> *Cast your own spells:*
+
+A custom prompt command is a directory under `.shuvarie/commands/<name>/` (or
+the global `~/.config/shuvarie/commands/<name>/`) holding a `command.md`. Its
+frontmatter sets an optional `title` and `model` override
+(`<provider_kind>/<model>`); its body is a
+[Minijinja](https://docs.rs/minijinja) template rendered when the command runs:
+
+```md
+---
+title: Commit code
+model: anthropic/claude-sonnet-4-5
+---
+
+Write a commit message for the staged changes.
+
+{% if arguments %}Extra instructions: {{ arguments }}{% endif %}
+```
+
+`/commit [args]` renders the template with `arguments` bound to the supplied
+text (empty when omitted). When the template does not reference `arguments`,
+supplied args are appended after a blank line. Templates are validated when the
+commands load: a syntax error or an unknown variable warns and skips the
+command. Use `{% raw %}…{% endraw %}` for literal template syntax.
 
 > The wards are set, the pact is sworn, the dice are cast. Ride forth, True Soul — the dungeon awaits. ⚔️

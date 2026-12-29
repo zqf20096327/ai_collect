@@ -93,7 +93,7 @@ Tokens per second in the check program, without randomness:
 - **Power:** about 150 W per card and 450 W at the wall for the whole computer, while writing and while reading. That is **0.64 Wh for 1,000 written tokens** and 0.05 Wh for 1,000 read ones: [MEASUREMENTS](docs/MEASUREMENTS.md#energy).
 - **Several people at once:** two chats together get **250 tokens per second**. In our test a short question got its first word after 0.10 seconds, even while the server wrote a long answer for somebody else. More than two take turns: [MEASUREMENTS](docs/MEASUREMENTS.md#several-chats-at-once).
 - **A second question about the same 14,000-token text** starts after 0.9 instead of 6.2 seconds.
-- **There is a first independent rebuild,** on two unmodified MI50 with a stock kernel: [issue 1](https://github.com/mi50-lab/mistral-5-nano-mi50/issues/1). If you try it, please open an issue and say how it went, also if it failed.
+- **There is a first independent rebuild,** by [garanews](https://github.com/mi50-lab/mistral-5-nano-mi50/issues/1), on two unmodified MI50 with a stock kernel: 193 tokens per second on the 30 everyday questions at 130 W per card, without randomness. If you try it, please open an issue and say how it went, also if it failed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/chats-dark.svg">

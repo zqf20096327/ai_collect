@@ -88,12 +88,20 @@ curl -fsSL https://github.com/zernio-dev/madison/releases/latest/download/instal
 **From a clone** (to read or change the code):
 
 ```sh
-git clone --branch v0.1.6 https://github.com/zernio-dev/madison
+git clone --branch v0.1.9 https://github.com/zernio-dev/madison
 cd madison
 scripts/setup
 ```
 
 The clone way asks in the terminal; add `--web` to ask in the browser. To answer in the terminal with the one command, add `--terminal`. [`docs/user/self-hosting.md`](docs/user/self-hosting.md) has the steps. An agent can install it with no browser: [`AGENTS.md`](AGENTS.md).
+
+## Uninstall it
+
+```sh
+npx @zernio/madison uninstall
+```
+
+Zernio runs your rules, so they go on without Madison. If a rule that changes ads without asking is on, the command first asks: pause it, or keep it on. Then it removes the containers. Your data stays, and the command says how to delete it. [What stays in your Zernio account](docs/user/self-hosting.md#madison-in-your-zernio-account).
 
 ## Build your company brain
 

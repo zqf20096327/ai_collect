@@ -2,42 +2,43 @@
 
 **English** | [日本語](README.ja.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-Keep your agent instructions short. Load the project details only when a task needs them.
+**Keep shared rules in `AGENTS.md`. Load the right guide for each task.**
 
-`agents-context-router` helps coding agents turn an oversized `AGENTS.md` into a small shared kernel and a set of task-specific wiki topics. A lightweight Python script prints only the selected topic; history stays available without loading into every task.
+**agents-context-router** is a skill for coding agents. It turns lengthy project instructions into a short task table and on-demand guides called *topics*.
 
-<p align="center">
-  <img src="assets/context-router-stars.svg" alt="A friendly star routes a coding task to the right project docs" width="100%">
-</p>
+The agent chooses a topic from the table. A local Python script prints the selected files or Markdown sections. When a worker fails, the agent can read just the debugging steps and skip the deployment guide and old incident logs.
 
-## The idea
+[Get started](#get-started) · [Install](#install) · [Try the example](#try-the-example) · [Migrate from 0.x](skills/agents-context-router/references/migration.md)
 
-Keep rules that apply to every task in `AGENTS.md`. Move runbooks and reference material into topic pages, and keep dated notes in history. The agent reads the kernel, chooses a topic, and loads only that topic.
+![For E_CAPTCHA the agent reads AGENTS.md (2,704 B) and debugging (790 B), totaling 3,494 B. Other topics stay closed.](assets/task-context.svg)
 
-<p align="center">
-  <img src="assets/context-router-comic-overload.svg" alt="A three-panel comic: a long instruction file overwhelms an agent, a buried rule is found, and the docs are reorganized" width="100%">
-</p>
+A [sample project](evals/fixtures/routed/) collects tide data. When a worker reports `E_CAPTCHA`, [`debugging`](evals/fixtures/routed/wiki/debugging.md) tells the agent to **pause collection for that harbor**.
 
-<p align="center">
-  <img src="assets/context-router-comic-routing.svg" alt="A three-panel comic showing a task routed through a small kernel to one matching wiki topic" width="100%">
-</p>
+| Task | Extra topics | Total (B) |
+| --- | --- | ---: |
+| Check allowed dev ports | None | 2,704 |
+| A worker hit `E_CAPTCHA` | `debugging` | 3,494 |
+| Diagnose failures and plan a rollback | `debugging` + `build-deploy` | 4,048 |
 
-## What it does
+These totals add the shared file and the selected topic sizes reported by `check`. Actual token use depends on the client and what else it reads.
 
-- Measures always-loaded instruction files before and after the split.
-- Sorts content into a small kernel, task topics, history, and human docs.
-- Routes each topic to whole files or exact Markdown headings through `wiki/ai-context.json`.
-- Bundles `scripts/ai-context.py`, a dependency-free router with `list`, topic, and `check` commands.
-- Checks byte budgets, missing or ambiguous headings, unlisted topics, orphaned wiki/history files, and broken relative Markdown file links.
-- Adds an in-repo maintenance guide so the router can be maintained after the skill is removed.
+## Get started
 
-The default budgets are 8 KiB for the root instructions and 16 KiB per topic. Split an oversized topic instead of raising its limit.
+Use this when your agent loads runbooks, reference tables or project history on unrelated tasks. If every line of your short instruction file applies to every task, keep it as it is.
+
+[Install the skill](#install) and invoke it manually. In Codex, type `$` and select **agents-context-router**. With the Claude Code plugin, use `/agents-context-router:agents-context-router`. Then add your request.
+
+> Use agents-context-router to review our AGENTS.md and CLAUDE.md. Keep shared rules and hard limits visible. Move task-specific instructions into topics if that reduces what we read. Show me the before and after for three real tasks.
+
+The skill checks what each client loads, flags conflicting rules, preserves Claude-specific instructions and keeps history in its original language. It adds a local router and [maintenance guide](skills/agents-context-router/assets/wiki-ai-context.md) so the project keeps working after you remove the skill.
+
+**Already using a copied router?** Read the [migration guide](skills/agents-context-router/references/migration.md) before replacing it. Each invocation handles one project root.
 
 ## Install
 
 ### Claude Code plugin
 
-In a Claude Code session:
+Run both commands in a Claude Code session.
 
 ```text
 /plugin marketplace add runkids/agents-context-router
@@ -46,33 +47,38 @@ In a Claude Code session:
 
 ### Codex plugin
 
-Add the repository's Codex plugin marketplace, then open `/plugins` and install **agents-context-router**:
+Add the marketplace and launch Codex. In `/plugins`, install **agents-context-router**.
 
 ```bash
-codex plugin marketplace add runkids/agents-context-router --sparse .agents/plugins
+codex plugin marketplace add runkids/agents-context-router
 codex
 ```
 
+Start the skill from the `$` menu. Routine tasks still follow the project’s `AGENTS.md` table without starting this setup workflow. Other clients may handle manual invocation differently.
+
+<details>
+<summary>More installation options</summary>
+
 ### Antigravity
 
-Install the plugin with the Antigravity CLI:
+Run the Antigravity CLI installer.
 
 ```bash
 agy plugin install https://github.com/runkids/agents-context-router
 ```
 
-The root `plugin.json` exposes the same skills; no extra setup is needed. Reinstall with the same command to update.
+The root `plugin.json` exposes the same skills. Reinstall with the same command to update.
 
 ### Skillshare
 
-Already use [Skillshare](https://github.com/runkids/skillshare)? Install it as a plain skill and sync it to all your targets:
+Already use [Skillshare](https://github.com/runkids/skillshare)? Install it as a plain skill and sync it to all your targets.
 
 ```bash
 skillshare install runkids/agents-context-router --global
 skillshare sync
 ```
 
-Or install the complete native plugin and sync it to Claude Code and Codex alongside your other agent plugins:
+Or install the complete native plugin and sync it to Claude Code and Codex alongside your other agent plugins.
 
 ```bash
 skillshare plugin add runkids/agents-context-router \
@@ -82,6 +88,16 @@ skillshare sync plugins
 ```
 
 Skillshare keeps complete native plugins in one place and shows each agent's install status. See the [plugin command guide](https://skillshare.runkids.cc/docs/reference/commands/plugin/).
+
+### DeepSeek Harness
+
+DeepSeek Harness (`dsh`) can register the skill directory as a bundle, with no extension code. Add it to the profile you use (`web` here), then restart that profile.
+
+```bash
+dsh plugin --profile web add github:runkids/agents-context-router
+```
+
+`dsh --profile web --dump-config` shows an `agents-context-router` layer once the bundle is registered. This was checked on the pre-release `@deepseek-ai/dsh` 0.2.2-rc.5, whose bundle format may still change. Skill discovery in a live session remains unverified.
 
 ### Pi
 
@@ -93,9 +109,25 @@ pi install git:github.com/runkids/agents-context-router
 
 To pin a published release, append `@vX.Y.Z` to the Git source, replacing `vX.Y.Z` with an existing tag. Pinned tags stay pinned during updates.
 
+### Oh My Pi
+
+Oh My Pi reads the catalog in `.omp-plugin/marketplace.json` and loads the same `skills/` directory.
+
+```bash
+omp plugin marketplace add runkids/agents-context-router
+omp plugin install agents-context-router@agents-context-router
+```
+
+To update, refresh the marketplace first, then upgrade the plugin and restart `omp`.
+
+```bash
+omp plugin marketplace update agents-context-router
+omp plugin upgrade agents-context-router@agents-context-router
+```
+
 ### Hermes, Kimi Code and Muse
 
-Native manifests for more agents live in this repository:
+Each client uses its own manifest from this repository.
 
 ```bash
 # Hermes Agent
@@ -112,73 +144,101 @@ muse plugins approve agents-context-router
 /plugins install https://github.com/runkids/agents-context-router
 ```
 
+A Cursor manifest (`.cursor-plugin/plugin.json`) is also in the repository, but installing it in Cursor has not been verified.
+
+### OpenCode
+
+Add the plugin to `opencode.json` (global or in the project) and restart OpenCode.
+
+```json
+{
+  "plugin": ["agents-context-router@git+https://github.com/runkids/agents-context-router.git"]
+}
+```
+
+OpenCode 2.x also accepts the key `plugins`. The plugin only registers the skill with OpenCode's native `skill` tool. To load a checkout, list the absolute path of the repository folder instead.
+
 ### Other skill-compatible agents
 
-Install it as a skill with [Vercel's Skills CLI](https://github.com/vercel-labs/skills):
+Install it as a skill with [Vercel's Skills CLI](https://github.com/vercel-labs/skills).
 
 ```bash
 npx skills add runkids/agents-context-router
 ```
 
-## Versions
+</details>
 
-The package, native plugins, skill and bundled router share one version. `0.0.0` is an unreleased bootstrap baseline; published versions have Git tags and [release notes](https://github.com/runkids/agents-context-router/releases). Read the [release guide](docs/releasing.md) for contribution and release policy.
+<details>
+<summary>Updating installed copies</summary>
 
-Copied routers retain their source version. Run `python3 scripts/ai-context.py --version` to identify it; updating the skill does not replace existing copies.
+The package, native plugins, skill and bundled router share one version. Published versions have Git tags and [release notes](https://github.com/runkids/agents-context-router/releases). Read the [release guide](docs/releasing.md) for contribution and release policy.
 
-## Use it
+Copied routers retain their source version. Run `python3 scripts/ai-context.py --version` to identify it. Updating the skill leaves existing copies intact. `--help` lists the commands and options.
 
-In a repository with bloated agent docs, ask your coding agent:
-
-> “Our `AGENTS.md` is too big. Split it into a small kernel and task-specific wiki topics.”
-
-The skill measures the current context, reorganizes the docs, wires the router, and checks the result. It also handles overlapping `CLAUDE.md` rules and preserves milestone logs in their original language.
-
-After the refactor, the generated script works in that repository:
+The marketplace catalog, the installed plugin and a router already copied into a project are updated separately. Use the commands for your client to update the plugin.
 
 ```bash
+# Claude Code (restart the session afterwards)
+claude plugin marketplace update agents-context-router
+claude plugin update agents-context-router@agents-context-router
+
+# Codex
+codex plugin marketplace upgrade agents-context-router
+codex plugin list
+```
+
+If `codex plugin list` still shows an older version, run `codex plugin add agents-context-router@agents-context-router` again. These commands were run on Claude Code 2.1.358 and Codex CLI 0.180.0 with the plugin already current. An update from an older version remains unverified.
+
+</details>
+
+## Try the example
+
+From a checkout of **this repository**, run the bundled example with Python 3.8+ and the standard library. On Windows, use `py -3` or `python` in place of `python3`.
+
+```sh
+cd evals/fixtures/routed
 python3 scripts/ai-context.py list
+python3 scripts/ai-context.py --find E_CAPTCHA
 python3 scripts/ai-context.py debugging
 python3 scripts/ai-context.py check
 ```
 
-`list` shows available topics. A topic command prints only its mapped sections, marked with their source paths. `check` validates the router and its configured limits. Relative Markdown links are always checked in complete routed sources, wiki pages (including history and routing exceptions), and pages matched by optional `indexed` patterns. Destinations resolve from the containing page and must be files inside the repository; heading fragments are not validated.
+In your own project, run the same commands from its root after setup. From `wiki/`, use `python3 ../scripts/ai-context.py list`.
 
-You can also keep one installed script outside the repository, with no local `scripts/` directory:
+| What you know | What to run |
+| --- | --- |
+| The task matches a row in `AGENTS.md` | Load that topic directly, e.g. `python3 scripts/ai-context.py debugging` |
+| You need a list of tasks | `list` shows topic names and descriptions |
+| You have an error code or symbol | `--find E_CAPTCHA` shows where it occurs in routed text |
+| You changed the docs | Run `check` and read the affected topics |
 
-```bash
-AI_CONTEXT_ROOT=/work/repo AI_CONTEXT_CONFIG=/work/settings/router.json \
-  python3 /opt/tools/ai-context.py check
-```
+`--find` searches for exact, case-sensitive text. It returns the first match per topic in catalog order, such as `debugging  wiki/debugging.md:16  Failure codes`. Load the topic separately. A miss returns no output and status 0. Read failures return status 1 with no partial matches.
 
-Use the same environment for `list` and topic commands, and record it in the kernel's load-context commands and verification hooks. Without overrides, the root is the script's parent's parent and the config is `<root>/wiki/ai-context.json`. A symlink outside a `scripts/` directory whose own parent's parent has no `wiki/ai-context.json`, such as `~/.local/bin/ai-context` pointing at `/work/repo/scripts/ai-context.py`, uses the target's parent's parent unless `AI_CONTEXT_CONFIG` is set. Only runs that would otherwise fail on a missing config change; a symlink inside `scripts/` is that repo's copy and keeps its own root. `AI_CONTEXT_ROOT` alone selects that repo's default config; `AI_CONTEXT_CONFIG` alone keeps the script-derived root. Empty or unset overrides use the defaults.
+## What changes in your project
 
-Both selections are canonicalized. Explicit relative overrides resolve independently from the invocation's current working directory: from `/work`, root `repo` and config `settings/router.json` select `/work/repo` and `/work/settings/router.json`. Relative paths inside the JSON resolve from the selected root, even with an external config. The script does not expand `~` or shell variables; use absolute paths or let your shell expand them.
+**Already have a `docs/` folder?** Keep your guides there. New guides go in `wiki/` by default. To reuse just the rollback steps, add `{"path": "docs/deploy.md", "heading": "Rollback"}` to a topic’s `sources`. The router reads that section directly.
 
-Deliberate orphan exceptions go under `"unrouted"` as exact paths or fnmatch globs, each with a reason. For example, `"projects/*/AGENTS.md": "Agents load these scoped instructions by cwd."` exempts those files. Matching is case-sensitive, and backslashes in keys normalize to `/`. `*`, `?` and bracket classes follow Python fnmatch semantics: `*` can cross `/`, so that example also matches `projects/team/api/AGENTS.md`; `**` has no special recursive meaning. Keys match themselves and also act as patterns, regardless of file existence: `wiki/file[1].md` exempts both itself and `wiki/file1.md`. Use `wiki/file[[]1].md` to exempt the literal bracketed filename without also exempting `wiki/file1.md`. Unmatched orphans still fail `check`.
+Set `wikiDir` to `docs` only to check that whole directory for unrouted pages. This selects `docs/README.md` and `docs/history/` by default. To keep an existing index or archive elsewhere, set `routerFile` or `historyDir`. The config stays at `wiki/ai-context.json` by default. See the [OKF example](skills/agents-context-router/references/okf.md).
 
-Keep `check` out of bulky trees that hold no instructions, such as generated output or evidence dumps, with `"skipDirs": ["projects/*/artifacts"]` (default `[]`). Entries are exact repo-relative directory paths or case-sensitive fnmatch globs, matched like `"unrouted"` keys (`*` crosses `/`). `check` does not walk into a matching directory, so its pages are not checked for orphans, indexed naming or links unless a topic routes them. The wiki directory is always walked.
+| File | What belongs there |
+| --- | --- |
+| `AGENTS.md` | Rules for every task and one table explaining when to load each topic |
+| [`wiki/ai-context.json`](evals/fixtures/routed/wiki/ai-context.json) | Each topic’s source files or exact Markdown headings |
+| `wiki/<topic>.md` | Procedures, examples and task-specific lessons |
+| `wiki/README.md` | Navigation and an index of dated records in `wiki/history/` |
+| `scripts/ai-context.py` | The local script that prints topics and checks the configuration |
 
-Opt in to discoverability checks outside the wiki with `"indexed": ["projects/*/*-runbook.md"]` (default `[]`). Matching `.md` pages must be topic sources or have their full repo-relative paths named in root instructions, the router index, or rendered topic text. A matching exact path or case-sensitive `"unrouted"` glob also exempts an indexed page when at least one matching reason is a nonblank string. Blank or non-string reasons preserve legacy orphan exceptions, but do not satisfy indexed checks. Indexing includes hidden, dependency, and build directories, excludes `.git`, and does not follow directory symlinks. Indexed patterns use Python fnmatch semantics: `*` crosses `/`; matching is case-sensitive on POSIX and follows platform normalization on Windows. Indexed references do not bypass the existing wiki, history, or nested-instructions checks.
+### Keep the right instructions within reach
 
-## Repository layout
+`check` flags empty topics, missing files, ambiguous or missing headings, invalid or unlisted names, orphaned pages and unindexed history. Default limits are **8 KiB for the shared file** and **16 KiB per topic**. Check Markdown links separately.
 
-```text
-AGENTS.md                 Always-loaded rules and topic index
-wiki/ai-context.json      Topic-to-document map
-scripts/ai-context.py     Print topics and check the docs
-wiki/<topic>.md           Task-specific guides and runbooks
-wiki/history/*.md         Dated records, kept out of default context
-wiki/README.md            Human-readable topic and history index
-```
-
-The bundled script uses only the Python standard library (Python 3.8+). Examples use `python3`; on Windows use `python` or `py -3` instead. The skill tells the agent to pick the right command when it installs the router. Exact-heading references fail if a heading is missing or duplicated, so a renamed section cannot silently route the wrong instructions.
+**Compare the output before and after moving sections.** For example, adding `## Recovery` beside `## Deploy` can move rollback steps outside a topic that selects only `Deploy`. Both headings still exist, so `check` can pass. Select both sections or nest recovery under deployment, then read the result.
 
 ## Contributing
 
-Issues and pull requests are welcome. The skill workflow and eval prompts are in [`skills/agents-context-router/`](skills/agents-context-router/).
+**Every new feature must justify the complexity it adds to the core workflow.** See [CONTRIBUTING.md](CONTRIBUTING.md) for examples, bug reports and how to propose a change.
 
-Maintainers can load the project review and release skills through Skillshare:
+Maintainers can load the project review and release skills through Skillshare.
 
 ```sh
 skillshare install -p

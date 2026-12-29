@@ -331,6 +331,7 @@ The rooms stay open, and so does the project. Many of the best things to work on
 PhysicalAI is young, and there's a lot to do. A first contribution can be small: a skill, an example, a room, or a page that confused you.
 
 - **[How to contribute](CONTRIBUTING.md)** takes you from an idea to a merged change.
+- **Brain v3, the robot's next brain,** is being built on its own branch, `first/brain-v3`. **[Start here](https://github.com/autonomous-ai/physical-ai/blob/first/brain-v3/os/docs/brain-v3-start.md)** to run it, put it on your lamp, and build with us.
 - **[Discussions](https://github.com/autonomous-ai/physical-ai/discussions)** is where people ask questions, show what they made and argue about how a lamp should behave.
 - **Something broken?** [Open an issue](https://github.com/autonomous-ai/physical-ai/issues). For a security problem, [report it privately](.github/SECURITY.md).
 

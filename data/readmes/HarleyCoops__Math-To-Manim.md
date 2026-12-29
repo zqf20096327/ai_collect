@@ -1,5 +1,12 @@
 # Math-To-Manim
 
+> **Update, 29 December 2026, 18:40 UTC: the first of three films about the `gln` Lean library is here.** [Watch *Two Worlds, the Same Numbers*](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-720p.mp4).
+> The Mythos chain (`math-to-manim-mythos`, Claude Opus 5.6) started at **16:04:01 UTC** on 29 December 2026, run `20261229-160401`.
+>
+> - **Clone we run from:** [HarleyCoops/gln](https://github.com/HarleyCoops/gln) at commit [`9924a35`](https://github.com/HarleyCoops/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), a copy of [constantterm/gln](https://github.com/constantterm/gln) by an anonymous author (Apache 2.0).
+> - **Films:** 1. [Two Worlds, the Same Numbers](docs/showcase/reciprocity-two-worlds/README.md) (complete) · 2. The Circle and the Line (in production) · 3. Points Are Loops (queued). Prompts: [`papers/gln`](papers/gln/README.md).
+> - **Status of the mathematics:** claims stated in Lean. On [Andrew Sutherland's check page](https://math.mit.edu/~drew/gln/) (15:31 UTC), 5 of 8 checks passed, 1 was running, 2 gave no verdict, and none rejected the proofs. We did not build the library, and we know of no completed expert review of the definitions.
+
 <a href="https://www.star-history.com/?repos=HarleyCoops%2FMath-To-Manim&type=date&legend=top-left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&theme=dark&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" />
@@ -30,9 +37,27 @@
   <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
 </p>
 
+## Two Worlds, the Same Numbers
+
+[![Scenes from Two Worlds, the Same Numbers: a triangle and a wave, rings of numbers modulo a prime, a prime that moves the triangle, the wave as stacked layers, two rows of numbers that lock in gold, posts for an elliptic curve and its wave, and the status plate](docs/showcase/assets/reciprocity-two-worlds.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-720p.mp4)
+
+**[Watch the film · 3 min 54 s](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-720p.mp4)** · [1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-1080p30.mp4) · [Contact sheet](docs/showcase/assets/reciprocity-two-worlds-contact-sheet.jpg) · [Run record, status and known defects](docs/showcase/reciprocity-two-worlds/README.md) · [Manim source](examples/mythos/reciprocity_two_worlds.py)
+
+Count the solutions of $x^3 - x - 1 = 0$ modulo a prime and subtract one. Then multiply out $\eta(z)\,\eta(23z)$, a wave that never mentions the equation. At every prime except 23 the two numbers agree. At 59, both say 2. This is reciprocity, and the example is known mathematics. The [`gln` library](https://github.com/HarleyCoops/gln) states it in Lean for $\mathrm{GL}_n$ over every number field. **That claim is not settled:** the author is anonymous, independent checks are in progress, and the film proves nothing.
+
+## The Smallest Shadow
+
+**How small can a tetrahedron’s shadow get?** Aim parallel light straight along an edge. Its two endpoints land on the same spot and the shadow becomes a triangle. Could another angle make it even smaller?
+
+[![A tetrahedron casts a triangular shadow as the viewing direction changes, then a ray crosses two faces](docs/showcase/assets/the-smallest-shadow.gif)](docs/showcase/assets/the-smallest-shadow.mp4)
+
+**[Watch the film · 3 min 30 s](docs/showcase/assets/the-smallest-shadow.mp4)** · [Download 1080p60](https://github.com/HarleyCoops/Math-To-Manim/releases/download/the-smallest-shadow-film-2026-12-27/the-smallest-shadow-1080p60.mp4) · [Chapters, Manim source and run record](docs/showcase/the-smallest-shadow/)
+
+This film spends all six acts on [Lemma 2.1 of OpenAI’s *Finite angular cylinder covers below the half-area bound*](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finite-angular-cylinder-covers-below-the-half-area-bound-September-27-2026/build/sections/construction.tex#L9-L37). At **1:29**, follow one ray through two faces to see why adding the four projected face areas counts the shadow twice. The [Codex film pipeline](docs/ASTRA_PIPELINE.md) used the six Mythos planning prompts, then rendered and inspected each act before joining the film.
+
 ## What the Zeros Leave Behind
 
-[![Astra film showing the three leading powers as a bowl, a disk and a cone](docs/showcase/assets/what-the-zeros-leave-behind.png)](docs/showcase/assets/what-the-zeros-leave-behind.mp4)
+[![A bowl, a disk and a cone show how three functions behave near zero, followed by a count of points modulo three](docs/showcase/assets/what-the-zeros-leave-behind.gif)](docs/showcase/assets/what-the-zeros-leave-behind.mp4)
 
 **[Watch the film](docs/showcase/assets/what-the-zeros-leave-behind.mp4)** · [1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/what-the-zeros-leave-behind-film-2026-12-27/what-the-zeros-leave-behind-1080p60.mp4) · [Astra run and Manim source](docs/showcase/what-the-zeros-leave-behind/)
 
@@ -115,6 +140,15 @@ If the run stops at a usage limit or your laptop sleeps, finished stages and act
 math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
 ```
 
+**Run the same brief with Codex.** The [Astra film pipeline](docs/ASTRA_PIPELINE.md) uses the same six planner prompts, cinematic charter and act-coder instructions as Mythos. Each coder can render its act, inspect frames and repair it in the same thread. In a separate Python environment with Node.js installed, run the following from the repository root. Outputs go to `runs/astra/`. The example skips the optional Jev review.
+
+```bash
+python -m pip install -e ".[astra]"
+npm ci
+math-to-manim-astra login
+math-to-manim-astra run --brief-file brief.txt -q h --review-mode off
+```
+
 **Film a different discovery.** Pick a paper from the [`openai/math` history](https://github.com/openai/math/blob/main/history.md), set `PAPER` to its folder name under `preprints/` and `COMMIT` to `main`, then repeat steps 2 and 3. Check that `brief.txt` contains the introduction, since older papers may use a different source layout. [How the pipeline works](docs/MYTHOS_PIPELINE.md).
 
 ---
@@ -174,7 +208,7 @@ Full essays, math walkthroughs, Lean excerpts, and production logs live in **[do
 | <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/no-room-left-standing-film-2026-12-03/no-room-left-standing-720p.mp4"><img src="docs/showcase/assets/no-room-left-standing.gif" width="210" alt="No Room Left Standing GIF" /></a> | <a href="docs/showcase/assets/no-room-left-standing-contact-sheet.png"><img src="docs/showcase/assets/no-room-left-standing-contact-sheet.png" width="210" alt="No Room Left Standing contact sheet" /></a> | **No Room Left Standing** *(Invariant subspace counterexample)*<br/>`mythos` (Fable 5.2) · 12 min 55 s<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/no-room-left-standing-film-2026-12-03/no-room-left-standing-720p.mp4) · [Write-up](docs/SHOWCASE.md#featured-no-room-left-standing-film-and-paper) · [Paper PDF](docs/showcase/no-room-left-standing/paper.pdf) |
 | <a href="docs/showcase/assets/pole-survives-the-mix.mp4"><img src="docs/showcase/assets/pole-survives-the-mix.gif" width="210" alt="The Mix That Cannot Kill a Pole GIF" /></a> | <a href="docs/showcase/assets/pole-survives-the-mix-contact-sheet.png"><img src="docs/showcase/assets/pole-survives-the-mix-contact-sheet.png" width="210" alt="The Mix That Cannot Kill a Pole contact sheet" /></a> | **The Mix That Cannot Kill a Pole** *(Delayed pole survival)*<br/>`mythos` (Fable 5.2) · 4 min 24 s<br/>[720p MP4](docs/showcase/assets/pole-survives-the-mix.mp4) · [Write-up](docs/SHOWCASE.md#featured-the-mix-that-cannot-kill-a-pole-film-paper-and-lean-file) · [Lean](docs/showcase/pole-survives-the-mix/DelayedPoleSurvival.lean) |
 | <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/riemann-hypothesis-film-2026-11-20/riemann-hypothesis-2026.mp4"><img src="docs/assets/riemann-hypothesis-2026/riemann-hypothesis-2026.gif" width="210" alt="Chaining Theta Lifts GIF" /></a> | <a href="docs/assets/riemann-hypothesis-2026/contact-sheet.png"><img src="docs/assets/riemann-hypothesis-2026/contact-sheet.png" width="210" alt="Chaining Theta Lifts contact sheet" /></a> | **Chaining Theta Lifts to the Critical Line** *(GRH claim)*<br/>`neon` (Gemini 4)<br/>[MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/riemann-hypothesis-film-2026-11-20/riemann-hypothesis-2026.mp4) · [Write-up](docs/SHOWCASE.md#featured-chaining-theta-lifts-to-the-critical-line-math-to-manim-neon) |
-| <a href="docs/showcase/assets/studio-altermagnetism.mp4"><img src="docs/assets/fable-5-2/studio-engines.png" width="210" alt="Manim vs Blender EEVEE side-by-side" /></a> | <a href="docs/assets/fable-5-2/studio-altermagnetism-contact-sheet.png"><img src="docs/assets/fable-5-2/studio-altermagnetism-contact-sheet.png" width="210" alt="Altermagnetism Studio contact sheet" /></a> | **Altermagnetism & Unit Distance** *(Blender EEVEE + Manim)*<br/>`studio` · 37 s / 39 s<br/>[Altermagnetism MP4](docs/showcase/assets/studio-altermagnetism.mp4) · [Unit Distance MP4](docs/showcase/assets/studio-unit-distance.mp4) · [Archive](docs/SHOWCASE.md#studio-from-a-question-to-an-mp4) |
+| <a href="docs/showcase/assets/studio-altermagnetism.mp4"><img src="docs/showcase/assets/studio-altermagnetism.gif" width="210" alt="Opposing spins in a crystal and two rotating energy surfaces" /></a> | <a href="docs/assets/fable-5-2/studio-altermagnetism-contact-sheet.png"><img src="docs/assets/fable-5-2/studio-altermagnetism-contact-sheet.png" width="210" alt="Altermagnetism Studio contact sheet" /></a> | **Altermagnetism & Unit Distance** *(Blender EEVEE + Manim)*<br/>`studio` · 37 s / 39 s<br/>[Altermagnetism MP4](docs/showcase/assets/studio-altermagnetism.mp4) · [Unit Distance MP4](docs/showcase/assets/studio-unit-distance.mp4) · [Archive](docs/SHOWCASE.md#studio-from-a-question-to-an-mp4) |
 
 <details>
 <summary><b>The wall: 20 earlier films (click to expand animated grid & links)</b></summary>

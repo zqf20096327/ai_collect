@@ -101,59 +101,59 @@ In the future, there will likely be two types of people on Earth (perhaps even o
 
 
 
-### **[2026-12-27]**
+### **[2026-12-29]**
 
-[**Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis**](https://huggingface.co/papers/2612.28290) （**New**）
+[**EZCAM: Data, Benchmark, and Policy for Embodied Photography**](https://huggingface.co/papers/2611.40699) （**New**）
 
-*Published: 2026-12-17*
+*Published: 2026-11-30*
 
-<font color="gray">Siqi Miao, Xuehan Xiong, Youbao Tang, Bo Wu, Pan Li, Ting Yu - [arXiv]</font>
+<font color="gray">Guanzhou Lan, Xukun Qin, Pingrui Zhang, Yuqi Yang, Zhigang Wang, Bin Zhao - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-298-blue)](https://github.com/cirrus-agents/cirrus-search)
-
----
-
-
-[**DMTP: A Better First Token for Block Drafting via MTP**](https://huggingface.co/papers/2611.37561) （**New**）
-
-*Published: 2026-11-27*
-
-<font color="gray">Yuhao Shen, Jianuo Huang, Yi Zhang, Yang Xu, Hao Yu, Xin Wang, Yucheng Li, Huiqiang Jiang, Xi Lin, Di Liu, Jun Zhang, Tianyu Liu, Bo Zheng, Dayiheng Liu, Jianwei Zhang, Cong Wang - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-238-blue)](https://github.com/Sylvan820/sglang-dmtp) ![](https://img.shields.io/badge/Citations-1-9cf)
+[![](https://img.shields.io/badge/GitHub%20Stars-251-blue)](https://github.com/SHAILAB-IPEC/EZCAM)
 
 ---
 
 
-[**PEAR-Go: Learning to Use Robots Efficiently**](https://huggingface.co/papers/2612.29072) （**New**）
-
-*Published: 2026-12-17*
-
-<font color="gray">Zigeng Chen, Zhenxiong Tan, Ruonan Yu, Xinchao Wang - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-82-blue)](https://github.com/czg1225/PEAR-Go)
-
----
-
-
-[**PixRenderer: VAE-Free Streaming Generative Reference Rendering**](https://huggingface.co/papers/2612.41443) （**New**）
+[**One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction**](https://huggingface.co/papers/2612.41456) （**New**）
 
 *Published: 2026-12-24*
 
-<font color="gray">Guian Fang, Dongyue Lu, Shengju Qian, Hanlin Chen, Dixuan Lin, Junchao Huang, Lutao Jiang, Yuchao Gu, Xin Wang, Mike Zheng Shou - [arXiv]</font>
+<font color="gray">Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu, Zhenbo Luo, Jian Luan, Dingkang Liang, Xiang Bai - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-70-blue)](https://github.com/Enderfga/PixRenderer)
+[![](https://img.shields.io/badge/GitHub%20Stars-77-blue)](https://github.com/H-EmbodVis/Uspace)
 
 ---
 
 
-[**Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning**](https://huggingface.co/papers/2612.32044) （**New**）
+[**Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule**](https://huggingface.co/papers/2612.34357) （**New**）
 
-*Published: 2026-12-19*
+*Published: 2026-12-21*
 
-<font color="gray">Chengxiang Huang, Haopeng Zhang, Yuzhe Han, Rui Dai, Kaikui Liu, Xiangxiang Chu, Piotr Koniusz - [arXiv]</font>
+<font color="gray">Chengxiang Huang, Haopeng Zhang, Rui Dai, Kaikui Liu, Xiangxiang Chu, Piotr Koniusz - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-67-blue)](https://github.com/AMAP-ML/DiGPro) ![](https://img.shields.io/badge/Citations-2-9cf)
+[![](https://img.shields.io/badge/GitHub%20Stars-61-blue)](https://github.com/AMAP-ML/ASM)
+
+---
+
+
+[**MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment**](https://huggingface.co/papers/2612.09934) （**New**）
+
+*Published: 2026-12-06*
+
+<font color="gray">Yunfeng Wu, Liwei Xu, Zihao He, Songhua Liu - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-58-blue)](https://github.com/WillWu111/MiniMax-H3-on-Ascend-NPUs)
+
+---
+
+
+[**Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation**](https://huggingface.co/papers/2612.36522) （**New**）
+
+*Published: 2026-12-22*
+
+<font color="gray">Linhao Zhong, Huanyi Zheng, Liyang Li, Xuehao Wang, Duochao Shi, Haokai Zhang, Jiuhe Shu, Xiaoman Li, Hao Chen, Jingdong Chen, Chunhua Shen - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-57-blue)](https://github.com/aim-uofa/MOPD-Bench)
 
 ---
 

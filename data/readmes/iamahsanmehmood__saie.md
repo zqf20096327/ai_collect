@@ -96,7 +96,7 @@ https://github.com/user-attachments/assets/2b38c108-3a05-417a-89bd-c0db39dc8ae9
 | **Convert** | GLB, OBJ, STL, PLY, IFC, DAE, KMZ, DXF and JSON |
 | **Work live in SketchUp 2025** | Walls, openings, roofs, clash detection and views in an open SketchUp window |
 
-It registers **97** MCP tools and **27** commands. Every one is described in [What SAIE can do, in detail](docs/CAPABILITIES.md). File reading and writing is done by [OpenSKP](https://github.com/iamahsanmehmood/openskp).
+It registers **99** MCP tools and **27** commands. Every one is described in [What SAIE can do, in detail](docs/CAPABILITIES.md). File reading and writing is done by [OpenSKP](https://github.com/iamahsanmehmood/openskp).
 
 ---
 
@@ -170,29 +170,29 @@ The live mode was made and tested on SketchUp 2025. SketchUp 2024 and 2026 have 
 
 ---
 
-## MCP Tools (97)
+## MCP Tools (99)
 
-The MCP server registers **97** tools:
+The MCP server registers **99** tools:
 
-**Short list (the default).** An AI reads every listed tool before it starts. So it sees 20: the most used tools, and six groups (`sketchup_query`, `sketchup_view`, `sketchup_edit`, `check`, `library`, `file_more`) that take the name of any other tool as `action` and its values in `args`. `saie-mcp --tools all` lists all 97 on their own, see [docs/CONFIGURATION.md](docs/CONFIGURATION.md#mcp).
+**Short list (the default).** An AI reads every listed tool before it starts. So it sees 20: the most used tools, and six groups (`sketchup_query`, `sketchup_view`, `sketchup_edit`, `check`, `library`, `file_more`) that take the name of any other tool as `action` and its values in `args`. `saie-mcp --tools all` lists all 99 on their own, see [docs/CONFIGURATION.md](docs/CONFIGURATION.md#mcp).
 
 <details>
-<summary>All 97 tools by name</summary>
+<summary>All 99 tools by name</summary>
 
-**File mode (offline `.skp`, no SketchUp needed)**
-`file_info` `file_tree` `file_inspect` `file_quantities` `file_export` `file_provenance` `file_compare` `file_scrub` `file_build` `file_import_mesh` `file_view` `file_check` `file_walk`
+**File mode (offline `.skp`, works without SketchUp)**
+`file_info` `file_tree` `file_inspect` `file_quantities` `file_export` `file_provenance` `file_compare` `file_edit` `file_scrub` `file_build` `file_import_mesh` `file_view` `file_check` `file_walk`
 
-**Component library & CC0 public assets (offline, no SketchUp needed)**
+**Component library & CC0 public assets (works without SketchUp)**
 `library_index` `library_search` `asset_search` `asset_fetch`
 
-**Drawing reader, jurisdiction standards & construction checks (offline, no SketchUp needed)**
+**Drawing reader, jurisdiction standards & construction checks (works without SketchUp)**
 `drawing_read` `drawing_view` `drawing_compare` `standards_lookup` `check_rules_list` `check_stud_spacing` `check_opening_clearances` `check_framing_members` `check_concrete_elements` `check_masonry_elements`
 
 **Scene queries (live SketchUp)**
 `ping` `hello` `scene_summary` `deep_scan` `model_info` `get_selection` `inspect_entity` `export_model_json` `verify_model` `verify_saved`
 
 **Geometry (live SketchUp)**
-`create_wall` `modify_wall` `delete_wall` `cut_opening` `cut_openings` `modify_opening` `delete_opening` `create_slab` `create_roof` `delete_roof` `create_primitive` `place_component` `delete_component` `create_dimension` `delete_entity`
+`create_wall` `modify_wall` `delete_wall` `cut_opening` `cut_openings` `modify_opening` `delete_opening` `create_slab` `create_roof` `delete_roof` `build_live` `create_primitive` `place_component` `delete_component` `create_dimension` `delete_entity`
 
 **Materials & layers (live SketchUp)**
 `upsert_material` `assign_material` `upsert_layer` `assign_layer`
@@ -232,7 +232,7 @@ Full tool reference with parameters and defaults: [docs/MCP_TOOLS.md](docs/MCP_T
 
 - **Localhost only:** both the Ruby WebSocket bridge (`127.0.0.1:9876`) and MJPEG live-view server (`127.0.0.1:9877`) bind to loopback only. Auth token enforcement is not implemented yet, so keep both ports local.
 - **Raw Ruby disabled by default:** `execute_ruby` / `ops.execute_ruby` refuse calls unless explicitly enabled via `saie.toml` or `SAIE_EXPERIMENTAL_ENABLE_RAW_RUBY_EXEC=true`.
-- **Offline overwrite behavior:** `file_build` and `file_import_mesh` refuse to overwrite an existing output file unless `overwrite=true` / `--overwrite` is passed. `file_scrub` and `file_export` never modify the input `.skp`, but both replace an existing file at the output path without prompting (`saie file export` has no `--overwrite` flag).
+- **Offline overwrite behavior:** `file_build`, `file_edit` and `file_import_mesh` refuse to overwrite an existing output file unless `overwrite=true` / `--overwrite` is passed. `file_scrub` and `file_export` never modify the input `.skp`, but both replace an existing file at the output path without prompting (`saie file export` has no `--overwrite` flag).
 
 </details>
 
@@ -247,22 +247,22 @@ Full tool reference with parameters and defaults: [docs/MCP_TOOLS.md](docs/MCP_T
 |---|---|
 | [docs/CAPABILITIES.md](docs/CAPABILITIES.md) | Everything SAIE can do, tool by tool, with a worked example |
 | [AGENTS.md](AGENTS.md) | 7-skill index and mandatory `project-intake` workflow |
-| [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md) | All 97 MCP tools with parameters and defaults |
+| [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md) | All 99 MCP tools with parameters and defaults |
 | [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) | All 27 `saie` / `sb` subcommands |
 | [docs/FILE_BUILD_SCHEMA.md](docs/FILE_BUILD_SCHEMA.md) | Declarative JSON geometry plan schema for `file_build` ([JSON Schema](docs/file_build_plan.schema.json)) |
 | [docs/OPTIONAL_GENERATORS.md](docs/OPTIONAL_GENERATORS.md) | Reuse ladder and optional external generator licence boundaries (Sculta, `manifold3d`, `build123d`) |
 | [evals/README.md](evals/README.md) | Offline model & intake evaluations (`lgs_wall_panel`, `single_room_house`, `intake_extension_gaps`, `intake_workshop_skp`) |
 | [docs/INSTALL.md](docs/INSTALL.md) | Source install, SketchUp plugin setup, and uninstall |
 | [docs/MCP_CLIENTS.md](docs/MCP_CLIENTS.md) | Claude Desktop, Claude Code, Cursor, Cline, and HTTP transport wiring |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Bridge design and 67 JSON-RPC handlers |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Bridge design and 68 JSON-RPC handlers |
 | [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | Raw JSON-RPC 2.0 method catalog |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Every `saie.toml` field and env var |
 | [docs/PORTS.md](docs/PORTS.md) | Local TCP ports and port-discovery files |
 | [docs/PROJECT_SYSTEM.md](docs/PROJECT_SYSTEM.md) | Per-project folder layout and Python API |
 | [docs/action_schema.md](docs/action_schema.md) | Declarative action wire contract |
 | [docs/bim_metadata_schema.md](docs/bim_metadata_schema.md) | BIM attribute dictionary conventions |
-| [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Known SketchUp engine and pipeline limitations |
-| [docs/ISSUES.md](docs/ISSUES.md) | Historical `HouseGenerator` geometry notes |
+| [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | What SAIE cannot do today, and what to do instead |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | The one list of planned work |
 | [docs/PUBLISHING.md](docs/PUBLISHING.md) | Maintainer release checklist (not published yet) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development setup and PR checklist |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
@@ -281,7 +281,7 @@ git clone https://github.com/iamahsanmehmood/saie.git
 cd saie
 pip install -e ".[dev]"
 
-# Offline unit tests (no SketchUp needed)
+# Offline unit tests (works without SketchUp)
 pytest tests/unit -v
 
 # Lint and format check (matches CI)

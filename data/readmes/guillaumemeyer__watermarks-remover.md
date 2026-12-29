@@ -294,7 +294,7 @@ Optional system tools (auto-used when present — preinstalled in the core Docke
 
 | Tool | Role |
 | --- | --- |
-| [`c2patool`](https://github.com/contentauth/c2pa-rs/tree/main/cli) | Inspect C2PA manifests |
+| [`c2patool`](https://github.com/contentauth/c2patool) | Inspect C2PA manifests |
 | [`exiftool`](https://exiftool.org/) | Residual metadata strip (esp. **PDF**) |
 | [`qpdf`](https://qpdf.sourceforge.io/) | Structural PDF rebuild — **required** for a real PDF strip (see below) |
 
@@ -1212,7 +1212,7 @@ To check residual signals yourself (optional, external):
 
 | Channel | What we remove | What may remain | External check (examples) |
 | --- | --- | --- | --- |
-| Hard-bound C2PA / EXIF / XMP | Yes | Soft-bound / pixel marks | [c2patool](https://github.com/contentauth/c2pa-rs/tree/main/cli), [Content Credentials verify](https://contentcredentials.org/verify) |
+| Hard-bound C2PA / EXIF / XMP | Yes | Soft-bound / pixel marks | [c2patool](https://github.com/contentauth/c2patool), [Content Credentials verify](https://contentcredentials.org/verify) |
 | SynthID-class media | Optional pixel removal (external CtrlRegen); local score otherwise | Audio/video watermark; residual pixel watermark after removal | Provider tools (e.g. [Google SynthID](https://deepmind.google/science/synthid/) / Vertex detector where offered); optional local [reverse-SynthID](https://github.com/aloshdenny/reverse-SynthID) scorer |
 | Statistical text | Best-effort rewrite | Strong marks after light edit | Mistral's [detection API](https://docs.mistral.ai/inference/watermarking) for Mistral Serverless/Private Cloud output; otherwise no public universal detector |
 
@@ -1531,4 +1531,5 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - New `--tactic code`: rewrites comments, docstrings, and string literals, and renames local identifiers while preserving behavior and public API names
 - Structural pass now emits "natural, varied human prose" instead of AI-typical "clear professional style"
 - New `--temperature` (default `0.9`) for both Ollama and OpenAI-compatible backends
-- New `--candidates N`: generates N rewrites and selects the most lexically diverged (bigram Jaccard distance) with a length-drift gu
+- New `--candidates N`: generates N rewrites and selects the most lexically diverged (bigram Jaccard distance) with a length-drift guard
+- Stronger model hygie

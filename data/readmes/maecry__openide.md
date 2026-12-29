@@ -94,13 +94,17 @@ The same in `%APPDATA%\openide\config.json`, where a key never goes. `key_env` c
 
 ## Build and run
 
-There is no installer yet, so build it from source. You need Windows, and Rust 1.100 or newer with the MSVC tools. In the folder of this repository:
+Download the zip from [the latest release](https://github.com/maecry/openide/releases/latest), unpack it and start `openide.exe`. There is no installer yet, and the download comes without the runtime for VS Code extensions.
+
+To build it yourself you need Windows, and Rust 1.100 or newer with the MSVC tools. In the folder of this repository:
 
 ```sh
 cargo run --release -p openide
 ```
 
 To open a folder at once: `cargo run --release -p openide -- <folder>`. The first build takes a few minutes; the program is then `target/release/openide.exe`.
+
+For work on the support of VS Code extensions, `python -I tools/exthost.py` (Python 3.12 or newer) makes the folder that their host runs from, `target/exthost`. It downloads about 180 MB, once. That folder is for developers and must not be passed on; see [releasing](docs/manual.md#releasing).
 
 Source Control needs Git on the `PATH`. If a debug build prints `D3D12CreateDevice: The parameter is incorrect`, set the environment variable `WGPU_VALIDATION=0`.
 
@@ -138,7 +142,7 @@ All of them, and how to set your own: [the manual](docs/manual.md#keyboard-short
 - in language servers: code actions, peek, the symbols of a file, snippets
 - an installer, and tested builds for macOS and Linux
 
-**VS Code extensions: in progress.** In an experiment, OpenIDE's code has started VS Code's extension host. Nothing of that is in this version: you cannot install or run an extension yet.
+**VS Code extensions: in progress.** You can install one from a `.vsix` file and use its commands, messages, output and items in the status bar; themes, languages, trees and web pages are still missing. See [Extensions](docs/manual.md#extensions) in the manual.
 
 The limits of what does work are listed in [the manual](docs/manual.md#known-limits).
 

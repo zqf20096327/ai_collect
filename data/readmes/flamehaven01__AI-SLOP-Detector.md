@@ -8,15 +8,19 @@
 <h3 align="center">Ship Code. Not Slop.</h3>
 
 <p align="center">
-<b>Detect structural warning signs. Review AI-generated fixes against evidence.</b><br/>
-Local, deterministic static analysis for Python, JavaScript/TypeScript, Go and Rust,<br/>
-with hollow-code review (Python; JS/TS as an experimental opt-in since 3.21) and an evidence-bound fix loop for developers and AI agents.<br/>
 <b>No API key. No model download. No network calls during analysis.</b>
 </p>
 
+---
+
 <p align="center">
-  <a href="https://pypi.org/project/ai-slop-detector/"><img src="https://img.shields.io/pypi/v/ai-slop-detector.svg?v=3.24.2" alt="PyPI version"/></a>
-  <a href="https://www.npmjs.com/package/ai-slop-detector"><img src="https://img.shields.io/npm/v/ai-slop-detector.svg?v=3.24.2" alt="npm version"/></a>
+Finds code that looks finished but is not, hands it to you or your coding agent,<br/>
+and checks that the warning was not just hidden. Python, JavaScript/TypeScript, Go and Rust.
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/ai-slop-detector/"><img src="https://img.shields.io/pypi/v/ai-slop-detector.svg?v=3.25.0" alt="PyPI version"/></a>
+  <a href="https://www.npmjs.com/package/ai-slop-detector"><img src="https://img.shields.io/npm/v/ai-slop-detector.svg?v=3.25.0" alt="npm version"/></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=Flamehaven.vscode-slop-detector"><img src="https://vsmarketplacebadges.dev/version-short/Flamehaven.vscode-slop-detector.svg" alt="VS Code Marketplace version"/></a>
   <a href="https://pypi.org/project/ai-slop-detector/"><img src="https://img.shields.io/pypi/pyversions/ai-slop-detector.svg" alt="Python versions"/></a>
   <a href="https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/PATTERNS.md"><img src="https://img.shields.io/badge/languages-Python%20%7C%20JS%2FTS%20%7C%20Go%20%7C%20Rust-informational" alt="Languages: Python, JS/TS, Go, Rust"/></a>
@@ -32,6 +36,7 @@ with hollow-code review (Python; JS/TS as an experimental opt-in since 3.21) and
 </p>
 
 <p align="center">
+  <a href="#the-warning-is-gone-was-it-fixed">Was It Fixed?</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#what-you-get">What You Get</a> ·
   <a href="#vs-code-extension">VS Code</a> ·
@@ -47,30 +52,39 @@ with hollow-code review (Python; JS/TS as an experimental opt-in since 3.21) and
 
 Code can look finished and still hide a stub, a swallowed error, an input
 nothing reads, or a `todo!()` that panics when it is reached. Linters pass it
-because it is well-formed, and AI assistants produce a lot of it.
+because it is well-formed, and AI assistants produce a lot of it. Then an agent
+is asked to clean it up, and the easiest way to clear a warning is to hide it.
 
-AI-SLOP Detector is a static analyzer for that gap. It reads your code without
-running it, reports each spot with the **file, the line, the rule and a fix**,
-and gives every file a 0-100 score (higher = more warning signs). It does not
-tell whether a person or an AI wrote the code; it reports what is in the code.
+AI-SLOP Detector covers that whole path, in three steps:
 
-- **57 rules** across Python (39), JavaScript/TypeScript (8), Go (6) and Rust (4)
+| Step | What it does | Command |
+|---|---|---|
+| **1. Find** | Reads the code without running it and reports each spot with the **file, the line, the rule and a fix** | `slop-detector --project .` |
+| **2. Hand over** | Writes a work order for you or your coding agent: the evidence, the question to answer, and the changes that do not count as a fix | `slop-detector --project . --format ai-md` |
+| **3. Check** | Compares the code before and after, warning by warning: a candidate for a fix, or held with the reason | `slop-detector snapshot . -o before.json`, fix, `slop-detector prove . --before before.json` |
+
+One warning, followed through all three (a recorded terminal session):
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/flamehaven01/AI-SLOP-Detector/main/docs/assets/find-hand-over-check.gif" alt="Recorded terminal session. Find: slop-detector reports empty_except at store.py line 23. Hand over: the same warning as an item of the AI work order, with its evidence and the code. Check: after a comment hides the warning, prove answers HOLD, suppressed; after the error is no longer swallowed, it answers REVIEWABLE, FIXED_CANDIDATE." width="820"/>
+</p>
+
+The tool never edits your code and never approves a change. **A person decides.**
+
+- **57 rules** across Python (39), JavaScript/TypeScript (8), Go (6) and Rust (4), and a
+  0-100 score per file (higher = more warning signs)
 - **Hollow-code review (Python; JS/TS experimental, opt-in)**: success without effect, inputs never used,
   failure reported as success; review candidates for a person, kept out of the score
 - **Deterministic**: the same input gives byte-identical JSON
 - **Local only**: no API key, no model download, no network call during a scan
 - **Everywhere you work**: terminal, VS Code, CI gates, pre-commit, AI agents (CLI JSON and a Claude Code skill)
 
-> **A finding that disappears is not proof of a fix.** Take a `snapshot` before
-> an agent edits and `prove` after it: the receipt is `REVIEWABLE` (a candidate
-> for a person to review, never an approval) or `HOLD` with the reasons, such as
-> a new suppression, a deleted function or a changed measurement.
-> Scan, work order, snapshot, fix, prove; then a person decides.
+It does not tell whether a person or an AI wrote the code; it reports what is in the code.
 
 ## The warning is gone. Was it fixed?
 
 One swallowed error in [`examples/demo_project`](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/examples/demo_project/orders/store.py),
-`except Exception: pass`, made to disappear three ways. Every way removes the
+`except Exception: pass`, made to disappear four ways. Every way removes the
 warning; only one of them fixes the code, and `prove` tells them apart:
 
 | How the warning went away | `prove` receipt | exit |
@@ -78,8 +92,9 @@ warning; only one of them fixes the code, and `prove` tells them apart:
 | The error is no longer swallowed (the `try`/`except` is removed) | `REVIEWABLE`: `FIXED_CANDIDATE`, `finding_gone` | 0 |
 | A `# slop-disable-next-line empty_except` comment hides it | `HOLD`: `suppressed` | 1 |
 | The function `send` is deleted | `HOLD`: `symbol_removed` | 1 |
+| The error is still dropped, in other words (`failed = None` in place of `pass`) | `HOLD`: `does_nothing` | 1 |
 
-Run it yourself (no API key; the receipts above were measured with v3.24.2):
+Run it yourself (no API key; the receipts above were measured with v3.25.0):
 
 ```bash
 pip install ai-slop-detector
@@ -90,7 +105,13 @@ slop-detector snapshot . -o before.json
 slop-detector prove . --before before.json --format md
 ```
 
-`REVIEWABLE` means a candidate for a person to review, never an approval.
+**What a receipt does not say.** `REVIEWABLE` means a candidate for a person to
+review, never an approval, and `prove` does not run your tests. For Python files
+in git it also looks for the warning in the original file and says how many it
+could confirm; `NOT_CHECKED` is not verified. A gone Rust finding is always held.
+Before anything is accepted automatically, the snapshot has to agree with the
+original in git, or come from a CI job the author of the fix cannot change
+([how receipts work](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/AI_WORK_ORDER.md#proving-a-fix)).
 
 ## Quick Start
 
@@ -118,6 +139,8 @@ Every command and option: [docs/GUIDE.md](https://github.com/flamehaven01/AI-SLO
 
 ## What You Get
 
+### Find: a screen and a report
+
 **The terminal screen** (`slop-detector --project examples/demo_project`):
 the score and its band, the findings by severity, the first findings with the
 rule and the reason, and what to do next.
@@ -135,6 +158,8 @@ the score.
 <p align="center">
   <img src="https://raw.githubusercontent.com/flamehaven01/AI-SLOP-Detector/main/docs/assets/html-report.png" alt="HTML report of examples/demo_project" width="820"/>
 </p>
+
+### Hand over: a work order, not a list of warnings
 
 **Outputs for AI agents**, made to be acted on, not read:
 
@@ -157,12 +182,7 @@ to make each one disappear. The work order is a contract instead:
   the code against the rule's VERIFY question, then answers ACK and fixes,
   or REJECT with the evidence the detector could not see. That is the
   false-alarm channel.
-- **Proved by `prove`, not by a vanished warning.** `snapshot` records the
-  project before the fix; `prove` re-scans it read-only and compares item by
-  item. The receipt is `REVIEWABLE` (a candidate for a person to review, never
-  an approval) or `HOLD` with the reasons: a suppression, a deleted function,
-  a changed measurement, a new finding, a changed test file and more. It does
-  not run the tests; the agent runs the project's tests.
+- **Checked by `prove`, not by a vanished warning** (below).
 - **One response line per item**, so a reviewer can check every claim.
 
 An excerpt of the real work order for `examples/demo_project`
@@ -200,6 +220,14 @@ span [FACT]: orders/pricing.py:1-4 `compute_discount`
 ## RESPONSE-FORM [FORMAT]
 `<id> ACK|REJECT|HOLD verify=PASS|FAIL fix=<one line|NOT-APPLICABLE: why> prove=PASS|FAIL|NOT-MEASURED evidence=<file:line or test name>`
 ````
+
+### Check: a receipt for the fix
+
+`snapshot` records the project before the fix; `prove` re-scans it read-only and
+compares item by item. The receipt is `REVIEWABLE` or `HOLD` with the reasons: a
+suppression, a deleted function, a function that now does nothing, a changed
+measurement, a new finding, a changed test file and more. It does not run the
+tests; the agent runs the project's tests.
 
 Details: [docs/REPORTS.md](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/REPORTS.md) ·
 [docs/AI_WORK_ORDER.md](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/AI_WORK_ORDER.md) ·
@@ -249,25 +277,37 @@ All 57 rules: [docs/PATTERNS.md](https://github.com/flamehaven01/AI-SLOP-Detecto
 
 ```mermaid
 flowchart TD
-    A["Project or file"] --> B{"Language by file extension"}
-    B -->|.py| P["Python<br/>AST, 39 rules<br/>LDR, ICR, DDC, Purity"]
-    B -->|.js .jsx .ts .tsx| J["JavaScript / TypeScript<br/>tree-sitter or regex, 8 rules"]
-    B -->|.go| G["Go<br/>syntax tree with [go], else regex, 6 rules"]
-    B -->|.rs| R["Rust<br/>tree-sitter or token scanner, 4 rules"]
-    P --> F["File score 0-100<br/>higher = more warning signs"]
-    J --> F
-    G --> F
-    R --> F
-    P --> H["Hollow review candidates<br/>Python; JS/TS opt-in; not scored"]
-    J --> H
-    F --> S["Project score<br/>weighted by lines of code"]
-    S --> O["For people: terminal,<br/>Markdown, HTML/PDF"]
+    subgraph FIND["1. Find"]
+        A["Project or file"] --> B{"Language by file extension"}
+        B -->|.py| P["Python<br/>AST, 39 rules<br/>LDR, ICR, DDC, Purity"]
+        B -->|.js .jsx .ts .tsx| J["JavaScript / TypeScript<br/>tree-sitter or regex, 8 rules"]
+        B -->|.go| G["Go<br/>syntax tree with [go], else regex, 6 rules"]
+        B -->|.rs| R["Rust<br/>tree-sitter or token scanner, 4 rules"]
+        P --> S["Findings and a 0-100 score<br/>per file and per project"]
+        J --> S
+        G --> S
+        R --> S
+        P --> H["Hollow review candidates<br/>Python; JS/TS opt-in; not scored"]
+        J --> H
+    end
+    subgraph HAND["2. Hand over"]
+        O["For people: terminal, VS Code,<br/>Markdown, HTML/PDF"]
+        AI["For agents: AI work order,<br/>AI report, JSON, MCP server"]
+        C["CI gate: soft, hard, quarantine"]
+    end
+    S --> O
     H --> O
-    S --> AI["For agents: AI report,<br/>AI work order, JSON"]
+    S --> AI
     H --> AI
-    AI --> L["Fix loop: snapshot, prove<br/>CLI or MCP server"]
-    S --> C["CI gate: soft, hard, quarantine"]
-    F --> V["VS Code: line marks, hover, Problems"]
+    S --> C
+    subgraph CHECK["3. Check"]
+        N["snapshot, before any edit"] --> X["You or the agent fixes"]
+        X --> V["prove: read-only re-scan,<br/>warning by warning"]
+        V -->|"HOLD + reasons"| X
+        V -->|REVIEWABLE| D["A person decides"]
+    end
+    O --> N
+    AI --> N
 ```
 
 The same input gives the same output: scoring is deterministic and needs no
@@ -448,7 +488,7 @@ Linters such as ruff, pylint and ESLint, and platforms such as SonarQube, check 
 | Hollow-code review (Python; JS/TS experimental, opt-in) | success without effect, inputs never used, failure reported as success; unscored review candidates |
 | Work orders for AI agents | each item bound to the SHA-256 of the scanned bytes; fixes that only hide a finding are forbidden |
 | Agent counterarguments | ACK / REJECT / UNSURE per item in a verify record |
-| Before and after a fix | `snapshot` and `prove`: `REVIEWABLE` or `HOLD` with the reasons |
+| A check of the fix itself | `snapshot` and `prove`: `REVIEWABLE` or `HOLD` with the reasons |
 | Final approval | a person; `REVIEWABLE` is never an approval |
 
 It does not check style or formatting. Use a linter for correctness of form and this for whether the code does what it appears to do; run both.
@@ -474,7 +514,7 @@ False alarms and misses both help.
 |---|---|
 | **Deterministic** | The same input gives byte-identical JSON across cache, hash seed, Rust helper and working directory; `--read-only` writes nothing to the project or the home directory. |
 | **Says when it measured nothing** | Every project result carries `measurement_state` (`COMPLETE`, `PARTIAL`, `NO_MEASUREMENT`) and `score_valid`. When nothing was measured, human reports read `NOT EVALUATED` instead of a clean verdict, and a scan whose files all failed to analyze fails `--fail-threshold`. |
-| **Its own tests are tested** | v3.24.2 has 3,657 tests: with the JS/TS, Go and Rust parsers on Python 3.14, 3,638 pass, 18 skip and 1 is an expected failure. CI runs them on Python 3.8 to 3.12; the 3.12 run installs the JS/TS and Go parsers and fails if a test that needs them skips, and the other versions run without them. Behavior changes are checked against deliberately broken copies of the code (mutation testing): in v3.24.2, 23 of 23 breakages of its two changes to `prove` were caught; in v3.24.1, 47 of 47 breakages of its fixes to `prove`, the metrics, the cache and the MCP answers were caught; in v3.24.0, 53 of 53 breakages of the metric, declaration and import-charge rules and of the refusal of unreadable files were caught; in v3.23.2, 33 of 33 breakages of the Go syntax-tree reader were caught, on the newest and the oldest supported tree-sitter-go; in v3.23.1, 38 of 38 breakages of the JS/TS `prove` checks were caught; in v3.14.0, 133 of 133 breakages of the item identity, binding, work-order and docstring-promise rules were caught; in v3.15.0, 24 of 24 breakages of the work-order families, file table, read-back check and budget (v3.12.0: 21 of 21). |
+| **Its own tests are tested** | v3.25.0 has 5,232 tests: with the JS/TS, Go and Rust parsers on Python 3.14, 5,213 pass, 18 skip and 1 is an expected failure. CI runs them on Python 3.8 to 3.12; the 3.12 run installs the JS/TS and Go parsers and fails if a test that needs them skips, and the other versions run without them. Behavior changes are checked against deliberately broken copies of the code (mutation testing): in v3.25.0, 1,303 of 1,353 breakages of the changed core code were caught; two of the other 50 got their own tests afterwards, and we read the remaining 48 as not changing any result, which is a judgment and not a test (fixes made after that run are not in these numbers); in v3.24.2, 23 of 23 breakages of its two changes to `prove` were caught; in v3.24.1, 47 of 47 breakages of its fixes to `prove`, the metrics, the cache and the MCP answers were caught; in v3.24.0, 53 of 53 breakages of the metric, declaration and import-charge rules and of the refusal of unreadable files were caught; in v3.23.2, 33 of 33 breakages of the Go syntax-tree reader were caught, on the newest and the oldest supported tree-sitter-go; in v3.23.1, 38 of 38 breakages of the JS/TS `prove` checks were caught; in v3.14.0, 133 of 133 breakages of the item identity, binding, work-order and docstring-promise rules were caught; in v3.15.0, 24 of 24 breakages of the work-order families, file table, read-back check and budget (v3.12.0: 21 of 21). |
 | **Rules state their reasons** | Each rule ships with tests that name the code shape it reports and the shapes it leaves alone; the [CHANGELOG](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/CHANGELOG.md) records every behavior change. |
 
 ---
@@ -483,6 +523,7 @@ False alarms and misses both help.
 
 | Version | What changed for you |
 |---|---|
+| **v3.25.0** | **`prove` checks its own evidence, and the score reads the code instead of its layout**: a snapshot that does not add up is refused; a gone Python finding is looked up in the original file in git (`origin: CONFIRMED` or `NOT_CHECKED`); and code that still does nothing is held (`does_nothing`), such as an empty function that only got a decorator or an error dropped in another way. LDR, Inflation and DDC read the syntax tree: "not robust" is no claim, a type written in a string is a use of its import, and a comment beside `pass` changes nothing. Every report names the files that would fail the hard CI gate. Structural coherence is in the JSON only, and `--governance` and `verify-governance` are removed (use `snapshot` and `prove`). Weights, penalties, severities and bands are unchanged; scores of Python files can move in both directions. Take a new snapshot after upgrading, and update the VS Code extension with the CLI. |
 | **v3.24.2** | **`prove` is not fooled by an interface, and checks Go fixes**: adding `(ABC)` or `(Protocol)` to a class made its warnings go and `prove` called that a fix candidate; now the warnings stay, or the item is held. With the `[go]` extra, a gone Go finding can be a fix candidate when its function is found again in the same file (a method by receiver type and name, such as `Store.Close`); a deleted, renamed or moved function is held. Rust fixes stay held. Take a new snapshot after upgrading. |
 | **v3.24.1** | **`prove` holds every kind of suppression**: a warning hidden by `# slop-disable` without a rule name, or by `@slop.ignore` on a method, was called a fix candidate; now it is held, as is deleting one of several definitions of a name. The project's DDC leaves out modules that only re-export, `abstractmethod` counts only in a class that can be abstract, a running MCP server reads a changed library again, and the AI report names the files that do not parse. Rules, weights and bands are unchanged. Take a new snapshot after upgrading. |
 | **v3.24.0** | **Fairer core metrics and smaller MCP answers**: one forgotten import no longer makes a small file `CRITICAL_DEFICIT`; a declared package that is only missing on your machine is no longer charged, and an import problem is charged once per file and package; empty abstract methods, `Protocol` methods and `overload` signatures count as declarations, while other empty functions still count as empty; the project's LDR, inflation and DDC are weighted by what they measure, and reports name the low-density files. Over MCP an agent reads a summary and then one finding at a time, unchanged files are not analyzed again while the server runs, and every failure says what to do next. Findings, weights and bands are unchanged; many scores are lower because less is charged, not because the code is better. Take a new snapshot after upgrading (`prove` holds across versions). |
@@ -517,14 +558,14 @@ The full guide holds everything this page leaves out:
 | Rules and analyzers | [Patterns](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/PATTERNS.md) · [What it detects](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#what-it-detects) · [Adding a language](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/ADDING_A_LANGUAGE.md) |
 | Scoring and metrics | [How it works](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/HOW_IT_WORKS.md) · [Math models](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/MATH_MODELS.md) · [Validation](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/VALIDATION.md) |
 | Configuration | [Configuration guide](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/CONFIGURATION.md) · [Examples](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/CONFIG_EXAMPLES.md) · [History tracking](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/HISTORY_TRACKING.md) |
-| Architecture | [Architecture](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/ARCHITECTURE.md) · [Governance](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GOVERNANCE.md) · [Agent workflow](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/AGENT_WORKFLOW.md) |
+| Architecture | [Architecture](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/ARCHITECTURE.md) · [Agent workflow](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/AGENT_WORKFLOW.md) |
 | Releases | [Release notes](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/RELEASE_NOTES.md) · [Changelog](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/ROADMAP.md) |
 
 More sections of the guide (old links to this page land here):
 
 - <a id="verification-path"></a>[Verification path](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#verification-path): how to check a result yourself
 - <a id="scope-and-boundaries"></a>[Scope and boundaries](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#scope-and-boundaries): what it does not measure
-- <a id="key-features"></a>[Key features](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#key-features): `--init`, JS/TS, structural coherence, source held in memory
+- <a id="key-features"></a>[Key features](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#key-features): `--init`, JS/TS, source held in memory
 - <a id="claude-code-integration"></a>[Claude Code integration](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#claude-code-integration): the review, pulse and sweep loop
 - <a id="configuration"></a>[Configuration](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#configuration): `.slopconfig.yaml`, domains, ignores
 - <a id="inline-suppression"></a>[Inline suppression](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/GUIDE.md#inline-suppression): mute a rule on a line or a block; it stays in the suppression ledger

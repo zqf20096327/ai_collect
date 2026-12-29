@@ -61,9 +61,18 @@ The panel follows DSH: English, Russian, German, Spanish, French, Portuguese, Ja
 ## What you get
 
 - **All providers in one popover** — OpenCode Go, NanoGPT, Codex, RouterAI, OpenRouter, Antigravity / Cloud Code, OpenAI API, LiteLLM and local LLMs.
-- **Limits without surprises** — 5-hour, weekly and monthly windows, resets, plan labels, balances and spend limits. Exhausted providers collapse but keep remaining credits visible.
+- **Limits without surprises** — 5-hour, weekly and monthly windows, resets, plan labels, balances and spend limits. Bars grow from left to right as usage increases. The text shows what is left (62% used means 38% remaining). Exhausted providers collapse but keep remaining credits visible.
 - **Local GPU health** — RAM, load average, VRAM, GPU utilization, temperature and power; grouped by server, active model only.
 - **Quiet reliability** — stale-while-error, per-provider timeouts, Host-only secrets, no telemetry, live RU/EN interface, keyboard access.
+
+## Panel settings
+
+Open **Provider usage → Settings** in the popover, or **Settings → Provider usage** in DSH.
+
+- **General** controls collapsing exhausted cards and showing balances, subscription dates and local server metrics in the popover. All four options start enabled. Hiding details is a display choice, not a privacy or monitoring switch.
+- **Advanced** controls regular polling (1, 2 or 5 minutes), the quota warning threshold (70%, 80%, 90% or 95% consumed) and the neutral note about inactive spending limits. Defaults: 1 minute, 80%, note visible. Scheduled quota resets still trigger their own check.
+
+**Save** applies changes to this DSH profile. **Reset to defaults** stages the defaults; save to confirm. Leaving discards unsaved edits. If another window saved first, refresh to load its values. Older hosts without an editable entry show a read-only form.
 
 ## Screenshots
 
@@ -77,7 +86,7 @@ The panel follows DSH: English, Russian, German, Spanish, French, Portuguese, Ja
 <summary>Four synthetic feature previews</summary>
 
 ![Exhausted quotas and remaining credits](docs/assets/screenshots/feature-exhausted-en.png)
-*Exhausted providers collapse; remaining credits and balances stay visible.*
+*A weekly limit collapses the card just like a monthly one. The panel checks again at reset and expands once no limit blocks the account. Balances stay visible.*
 
 ![OpenAI API spend limit](docs/assets/screenshots/feature-spend-en.png)
 *Monthly spend, limit, amount left and an honest warning when the limit is not enforced.*
@@ -101,7 +110,7 @@ The panel follows DSH: English, Russian, German, Spanish, French, Portuguese, Ja
 | **NanoGPT** (`nano-gpt.com`) | Weekly input tokens, images today, cash balance, 30-day spend/requests/tokens |
 | **RouterAI** (`routerai.ru`) | RUB balance, monthly spend and optional monthly limit |
 | **OpenRouter** (`openrouter.ai`) | Remaining credits (`total_credits` minus `total_usage` from `/credits`), credits purchased and used; optional per-key limit |
-| **OpenAI API** (`api.openai.com`) | Month-to-date and 30-day cost, monthly spend limit, amount left or over limit, enforcement warning |
+| **OpenAI API** (`api.openai.com`) | Monthly and 30-day UTC costs, enforced cap and independently verified credit |
 | **LiteLLM** | Key spend, budget, remaining amount or overage in USD, reset time, blocked status and rate caps; one card per virtual key and one server card per host |
 | **Local / private LLM** (`localhost`, RFC1918, `.lan`, `.local`) | RAM, load average, node name, per-GPU VRAM, utilization, temperature, power and cap; one card per server, active model only |
 
@@ -123,6 +132,12 @@ For an independent balance, add this entry to the array. `monitorOnly` supports 
 
 ```json
 {"id":"credits","kind":"openrouter","monitorOnly":true,"proxy":"https://proxy.example/v1","apiKeyEnv":"CREDITS_REF"}
+```
+
+**OpenAI API credit.** Spend, headroom under an enforced cap and prepaid credit are different. Credit is never derived from cost. Optionally add `creditSource` to the `openai-api` entry in your reporting map. The host sends an anonymous GET without redirects over HTTPS or local HTTP. Use a trusted, organization-specific collector that verifies the Billing account. Return `schema_version: 1`, `provider: "openai"`, matching `account` and `source`, `currency: "USD"`, numeric `balance` and Unix seconds `at`. Snapshots older than 30 minutes are rejected.
+
+```json
+{"creditSource":{"url":"http://localhost:8099/openai-balance.json","account":"example","source":"billing"}}
 ```
 
 **LiteLLM (since 2.11.0).** Provider IDs `litellm` and `litellm-*` are recognized automatically. For another ID, such as `team-proxy`, set `providerKinds` as shown below. The figures cover only the configured virtual key, not the organization. The proxy sets the budget period. “No key budget cap” does not rule out other limits; “Key blocked” means the proxy reports the key as blocked.

@@ -10,11 +10,11 @@
 [![docs.rs][docs-badge]][docs-url]
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
+[Documentation](https://antonellof.github.io/frink/) ·
+[Commands](docs/reference/commands.md) ·
+[HTTP API](docs/reference/http.md) ·
+[Models](docs/reference/models.md) ·
 [Features](docs/FEATURES.md) ·
-[Models](docs/MODELS.md) ·
-[CLI](docs/CLI.md) ·
-[API](docs/API.md) ·
-[Configuration](docs/CONFIG.md) ·
 [Benchmarks](benchmarks/README.md) ·
 [Agents](docs/AGENTS_COOKBOOK.md) ·
 [Roadmap](docs/plans/north-star.md) ·
@@ -39,8 +39,8 @@ tested against.
   [Measured](benchmarks/RESULTS.md#serving-features-measured): 1.28x
   throughput at eight concurrent requests, and 736 of 757 prompt tokens
   reused on a shared system prompt.
-- **Speculative decoding.** A draft model, a DFlash draft or prompt
-  lookup.
+- **Speculative decoding.** A draft model, a DFlash, DSpark or EAGLE-3 draft,
+  the model's own MTP head, or n-gram drafts with no second model.
 - **Tools.** `download`, `quantize`, `imatrix`, `gguf-split`, `bench`,
   and `parity`, which checks a model against the reference.
 
@@ -52,7 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/antonellof/frink/main/scripts/insta
 
 This installs `frink` and `frink-server` into `~/.local/bin`, for macOS
 arm64 (Metal) and Linux x86_64 (CPU). `FRINK_INSTALL_DIR` changes the
-folder and `FRINK_VERSION=v0.81.2` pins a version.
+folder and `FRINK_VERSION=v0.88.0` pins a version.
 
 With Cargo, choose the backend as a feature: `metal`, `cuda`, or none
 for the CPU.
@@ -83,7 +83,8 @@ curl http://127.0.0.1:8383/v1/chat/completions \
 ```
 
 Use `-m model.gguf` for a local file and `-ngl 0` to stay on the CPU.
-[docs/CLI.md](docs/CLI.md) covers every flag.
+Every option is under [frink run](docs/reference/run.md) and
+[frink serve](docs/reference/serve.md).
 
 [Frink Studio](ui/README.md) is a web interface for the server:
 
@@ -112,18 +113,24 @@ engine to Rust programs. The `frink` crate on crates.io is unrelated.
 
 ```toml
 [dependencies]
-frink-inference = "0.81"
+frink-inference = "0.88"
 ```
 
-```rust
-use frink_inference::gguf::ShardedGguf;
-use frink_inference::models::{Decoder, ModelConfig};
+```rust,no_run
+use frink_inference::{Error, GenerateOptions, Message, Model};
 
-let path = "model.gguf";
-let file = ShardedGguf::open(path)?;
-let config = ModelConfig::from_gguf(&file)?;
-let decoder = Decoder::from_gguf(path, config)?;
+fn main() -> Result<(), Error> {
+    let model = Model::load("model.gguf")?;
+    let options = GenerateOptions::default().max_tokens(128);
+    let answer = model.chat(&[Message::user("Name three rivers.")], &options)?;
+    println!("{}", answer.text);
+    Ok(())
+}
 ```
+
+`stream` and `chat_stream` hand the text over as it comes. Models that
+run on a dedicated engine (Gemma 4, GLM-5.2, DeepSeek-V4) are refused by
+name here; the command and the server run them.
 
 ## Contributing
 

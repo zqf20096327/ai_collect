@@ -13,9 +13,11 @@
 
 [安装并接入自己的记录](#安装) · [支持哪些功能](#支持哪些功能) · [平台与版本支持](#平台与版本支持)
 
-- **数据留在本机**：解密、索引和搜索都在本地完成，没有遥测。你接入的 AI 会看到它查到的内容，是否联网取决于你用的模型。
-- **默认只读**：不修改聊天客户端，不改原始数据。发送消息要你自己开启。
+- **数据留在本机**：使用本机客户端已有的密钥或自备密钥读取本地 SQLCipher 4 副本，索引和搜索都在本地完成，没有遥测。你接入的 AI 会看到它查到的内容，是否联网取决于你用的模型。
+- **默认只读且功能齐全**：默认安装保留全部功能；日常查询只读本地副本和已有密钥，不接触客户端进程，只有显式运行 `keys` 取钥命令才会读取进程内存或附加调试器。不注入、不拦截网络流量，不修改聊天客户端和原始数据。发送消息要你自己开启。最保守的用法是导入聊天 ZIP，或用自备密钥读取已有快照。
 - **主要支持 macOS**（客户端 4.0 / 4.1 / 4.2）。Windows 和 Linux 仍处于测试阶段：活体取钥与核心库同步已在真实客户端实测，其余功能仍主要用模拟数据测试。
+
+非官方开源项目，与腾讯公司无关联；相关商标归其权利人所有。使用前请阅读[免责声明](DISCLAIMER.md)：软件按现状提供，使用风险自担。安全边界、取钥方式和对外口径见 [docs/SAFETY.md](docs/SAFETY.md)。
 
 ## 先用演示数据试试
 
@@ -23,7 +25,7 @@
 
 ```text
 请在当前 AI 客户端添加名为 chatvault-demo 的 stdio MCP 服务，保留其他配置。
-启动命令为 uvx --from popcornnn-chatvault-mcp==0.9.2 chatvault-mcp mcp --demo --read-only --toolsets triage
+启动命令为 uvx --from popcornnn-chatvault-mcp==0.12.0 chatvault-mcp mcp --demo --read-only --toolsets triage
 安装 uv 或写入配置前，请先征得我同意。只连 chatvault-demo，确认 demo_mode=true 后再查询。
 列出会话，查 Alice 约我明天几点、在哪里见面，要讨论什么。请附上聊天原话。
 ```
@@ -31,6 +33,8 @@
 **连接成功后**，应该能列出 **3 个演示会话**，并找到 Alice 的消息：
 
 > 明天下午三点在 Coffee Lab 过一遍 v1.0 发布清单，我发你最新设计稿。
+
+**想先检查本机？** 0.10.0 起可直接运行 `chatvault-mcp demo --check`。它会启动临时的只读 MCP 服务，确认发送已禁用，再查找 Alice 的约会消息。通过后会显示 10 个只读工具和 3 个会话，临时数据随即清理。它不会修改客户端配置。[排查首次连接](docs/CONFIG.md#first-connection)
 
 <details>
 <summary>手动配置演示服务（适用于使用 mcpServers 的客户端）</summary>
@@ -42,13 +46,13 @@
   "mcpServers": {
     "chatvault-demo": {
       "command": "uvx",
-      "args": ["--from", "popcornnn-chatvault-mcp==0.9.2", "chatvault-mcp", "mcp", "--demo", "--read-only", "--toolsets", "triage"]
+      "args": ["--from", "popcornnn-chatvault-mcp==0.12.0", "chatvault-mcp", "mcp", "--demo", "--read-only", "--toolsets", "triage"]
     }
   }
 }
 ```
 
-示例使用 [PyPI 0.9.2](https://pypi.org/project/popcornnn-chatvault-mcp/0.9.2/)。`--demo` 使用模拟数据，`--read-only --toolsets triage` 提供 10 个日常查询工具，包括未读整理、搜索、时间线和见面前简报。
+示例使用 [PyPI 0.12.0](https://pypi.org/project/popcornnn-chatvault-mcp/0.12.0/)。`--demo` 使用模拟数据，`--read-only --toolsets triage` 提供 10 个日常查询工具，包括未读整理、搜索、时间线和见面前简报。
 
 [连接排查](docs/CONFIG.md#first-connection) · [核对首次查询结果](docs/TOOLS.md#first-query)
 
@@ -56,7 +60,7 @@
 
 ## 支持哪些功能
 
-下面列出 MCP、命令行和可选组件的功能。「需开启」表示默认关闭。标有 **0.10.0** 的新功能需要候选版，上面的演示固定使用已发布的 0.9.2。运行 `chatvault-mcp --version` 查看本机版本，版本差异见[更新记录](CHANGELOG.md)。
+下面列出 MCP、命令行和可选组件的功能。「需开启」表示默认关闭。标有 **0.10.0** 的功能从 0.10.0 起提供，上面的演示使用 PyPI 0.12.0。如果安装了 CLI，可用 `chatvault-mcp --version` 查看版本。不同版本的功能可能有差异，请以对应命令的 `--help` 为准。版本差异见[更新记录](CHANGELOG.md)。
 
 接入自己的记录后，可以这样问：
 
@@ -122,9 +126,9 @@
 | **报告** | 生成可离线打开的 HTML 日报、收藏报告、人物画像和聊天风格报告 |
 | **导出** | 导出为 Obsidian、HTML、CSV 或 JSONL |
 | **发送消息**（需开启） | 先存草稿再由你确认，或通过官方 iLink Bot 发给白名单里的一对一会话 |
-| **通话 Agent**（需开启） | 请按[源码安装说明](docs/CONFIG.md#call-agent)试用，接听前可用 `call-assistant --check-audio` 检查设备配对。使用 GPT-Live 时，可分别开启公开资料、通话中打字指导 AI 和本机待办。比如你打「问他几点到」，看 AI 怎么接话。公开资料和指示会发给 OpenAI，任何来电人都可能听到。即使逐字稿关闭，开启待办也会保存留言摘录。 |
+| **通话 Agent**（macOS，源码版，需开启） | 按[通话配置](docs/CONFIG.md#call-agent)确认帮助中有 `--agent`，接听前运行 `chatvault-mcp call-assistant --check-audio --engine openai-live`。使用 GPT-Live 时，可分别开启公开资料、通话中打字指导 AI 和本机待办。比如你打「问他几点到」，看 AI 怎么接话。公开资料和指示会发给 OpenAI，任何来电人都可能听到。即使逐字稿关闭，开启待办也会保存留言摘录。 |
 | **自动回复**（需开启） | 按你写的规则回复，带白名单、频率限制和人工审核队列 |
-| **通话助手**（macOS，实验） | 手动接听，AI 应答。**0.10.0** 可实时查看双方对话（`--view`），按需保存本地逐字稿（`--save-transcript`，默认关闭）。默认静音需另装驱动，请先做[音频预检](docs/SILENT_AUDIO.md)。默认使用本地引擎。选用 GPT-Live 会将音频发给 OpenAI 并产生费用。使用前请告知来电人并取得必要同意。[设置与费用](docs/TOOLS.md#call-assistant-on-macos) |
+| **通话助手**（macOS，0.10.0） | 手动接听，AI 应答。可实时查看双方对话（`--view`），按需保存本地逐字稿（`--save-transcript`，默认关闭）。默认静音需另装驱动，请先做[音频预检](docs/SILENT_AUDIO.md)。默认使用本地引擎。选用 GPT-Live 会将音频发给 OpenAI 并产生费用。使用前请告知来电人并取得必要同意。[设置与费用](docs/TOOLS.md#call-assistant-on-macos) |
 
 ### 隐私和接入
 
@@ -225,7 +229,7 @@ REST Bearer Token、完整环境变量（`CHATVAULT_*`，兼容旧环境变量�
 
 ## 平台与版本支持
 
-**主要支持 macOS**，Windows 和 Linux 在测试阶段。下表是功能范围。使用 PyPI 0.9.2 时，Windows 和 Linux 接入本地数据库需自备获授权的匹配密钥，也可先使用演示数据或导入聊天 ZIP。
+**主要支持 macOS**，Windows 和 Linux 在测试阶段。下表是功能范围。从 0.10.0 起，Windows 和 Linux 已包含实测的活体取钥与核心库同步；也可自备获授权的匹配密钥、使用演示数据或导入聊天 ZIP。
 
 **Windows 与 Linux 仍处于测试阶段，但活体取钥与核心库同步已在真实桌面客户端上验证。**
 
@@ -240,7 +244,7 @@ REST Bearer Token、完整环境变量（`CHATVAULT_*`，兼容旧环境变量�
 
 | 能力 | macOS 4.0 | macOS 4.1 | macOS 4.2 | Windows（测试中，取钥/核心同步已实测） | Linux（测试中，取钥/核心同步已实测） |
 | --- | --- | --- | --- | --- | --- |
-| 解密、查询、MCP、REST、`demo` | 支持 | 支持 | 支持（4.2.2 仅验证已有配置读库） | 支持 | 支持 |
+| 读取、查询、MCP、REST、`demo` | 支持 | 支持 | 支持（4.2.2 仅验证已有配置读库） | 支持 | 支持 |
 | 活体取钥（`vm` / `lldb` / `shadow`） | 支持 | 支持 | `lldb` 已实测（22/25） | `vm` 已实测；也可导入自备密钥 | `vm` 已实测；也可导入自备密钥 |
 | V2 `.dat` 图片离线推导密钥（`kvcomm`） | V1 固定密钥 | 支持 | 支持 | 自备或手动指定 | 自备或手动指定 |
 | 朋友圈（`sns.db` + 缓存导出） | 有库则支持 | 已实测（4.1.12） | 已实测（4.2.1） | 有 `sns.db` 可读 | 有 `sns.db` 可读 |
@@ -260,7 +264,7 @@ REST Bearer Token、完整环境变量（`CHATVAULT_*`，兼容旧环境变量�
 
 ## 不支持什么
 
-- **不修改聊天客户端**：不注入、不破解，也不帮你多开。因此撤回的消息只会显示在 ChatVault 的结果里，不会出现在客户端窗口中。
+- **不修改聊天客户端**：默认不注入、不修改客户端、不拦截网络流量，也不改写原始数据。因此撤回的消息只会显示在 ChatVault 的结果里，不会出现在客户端窗口中。可选的实验性 `shadow` 取钥会临时启动一份客户端副本，详见[安全说明](docs/SAFETY.md)。
 - **不能在后台给普通好友或群发消息**：官方 iLink Bot 只支持一对一的 Bot 对话。
 - **不能发送引用回复，也不能从服务器补下载原图**：只处理已经缓存在本机的文件。
 - **不绕过系统保护**：如果系统或客户端不允许读取密钥，请保留这些保护。你仍然可以导入 ZIP 或使用演示数据。
@@ -272,13 +276,13 @@ REST Bearer Token、完整环境变量（`CHATVAULT_*`，兼容旧环境变量�
   <img alt="ChatVault MCP 多实例与多账号隔离架构" src="docs/assets/multi-account-zh-light.svg">
 </picture>
 
-- **全链路账号隔离**：每个运行中的桌面聊天客户端 4.x 账号使用独立配置、`keys.json`、解密快照目录、LaunchAgent 同步守护、命名 MCP 服务实例（如 `chatvault` 与 `chatvault-b`）以及可选的独立 iLink 桥接。
+- **全链路账号隔离**：每个运行中的桌面聊天客户端 4.x 账号使用独立配置、`keys.json`、本地可读快照目录、LaunchAgent 同步守护、命名 MCP 服务实例（如 `chatvault` 与 `chatvault-b`）以及可选的独立 iLink 桥接。
 - **故障关闭防串号**：`chatvault-mcp maintenance isolation` 校验两套存储路径无重叠；`chatvault-mcp companion session-counts` 强绑定源文件设备号与 inode，跨号读取直接返回 `snapshot_mismatch`。
 - macOS 使用 `kqueue` 在后台同步。多账号可各自配置 iLink Bot 桥接。
 
 ## 系统架构
 
-ChatVault 先把客户端的加密数据库同步成本机的解密副本，再在副本上搜索和建立索引，最后通过 MCP、REST 或命令行提供给你。解密由内置的纯 Python SQLCipher 4 实现完成。
+ChatVault 先使用本机密钥读取客户端的本地 SQLCipher 4 数据库，同步成本机的可读副本，再在副本上搜索和建立索引，最后通过 MCP、REST 或命令行提供给你。读取使用内置的纯 Python SQLCipher 4 实现。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-zh-dark.svg">
@@ -293,6 +297,8 @@ ChatVault 先把客户端的加密数据库同步成本机的解密副本，再�
 | --- | --- |
 | 全部 50/40 个 FastMCP 工具参数、Resources、Prompts、Streamable HTTP、SSE 与 REST 接口 | [docs/TOOLS.md](docs/TOOLS.md) |
 | 配置文件、环境变量、隐私范围、REST 认证、客户端接入与 FAQ | [docs/CONFIG.md](docs/CONFIG.md) |
+| 安全边界、取钥方式、账号安全建议与对外口径 | [docs/SAFETY.md](docs/SAFETY.md) |
+| 使用风险与责任限制 | [DISCLAIMER.md](DISCLAIMER.md) |
 | 外发消息、iLink 桥接、安全护栏、`send-queue`、P1 操作回执与旧队列迁移 | [docs/REPLY.md](docs/REPLY.md) |
 | 多账号连接配置、Swift Companion、`session-counts` 与 Streamable HTTP | [docs/COMPANION.md](docs/COMPANION.md) |
 | 可选双语 macOS 独立桌面工作台 | [docs/DESKTOP.md](docs/DESKTOP.md) |
@@ -303,4 +309,4 @@ ChatVault 先把客户端的加密数据库同步成本机的解密副本，再�
 | 独立能力路线图（P0–P7）、双号边界与实测验收记录 | [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/PROGRESS.md](docs/PROGRESS.md) |
 | Agent Skill 工作流（`npx skills add Popcornnnnnnnn/chatvault-mcp`） | [skills/chatvault-mcp/SKILL.md](skills/chatvault-mcp/SKILL.md) |
 
-基于 [GPL-3.0-or-later](LICENSE) 开源协议发布。社区讨论：[LINUX DO](https://linux.do/)。
+基于 [GPL-3.0-or-later](LICENSE) 开源协议发布，并附有[免责声明](DISCLAIMER.md)。非官方开源项目，与腾讯公司及其关联公司无关联；相关商标归其权利人所有。社区讨论：[LINUX DO](https://linux.do/)。

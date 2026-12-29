@@ -97,7 +97,9 @@ Lower-level CLI tooling that pairs with agents or runs solo.
 - [Cage](https://github.com/vitalik1921/cage) 🟢 — TypeScript contract harness that gates Claude Code or Codex on spec compatibility, invariant-linked tests, and fresh reviews.
 - [claude-kk](https://claude.kk666.best) 💰 — Desktop client by CLAUDECLUB that sets up the Claude Code environment in one click — install, sign in, and start coding without manual proxy, environment, or login configuration.
 - [codex-profiles](https://github.com/Ducksss/codex-profiles) 🟢 — Small Bash utility for switching Codex CLI and Desktop accounts with isolated `CODEX_HOME` profiles.
+- [codex-usage-desktop](https://github.com/itvincent-git/codex-usage-desktop) 🟢 🆓 — Desktop quota monitor for OpenAI Codex: remaining 5-hour/weekly limits, reset times, token usage and estimated costs by model/project/session, plus one-click account switching. Local-first, macOS & Windows.
 - [Folkbench Switch](https://folkbench.com/en/switch) 🟢 🆓 — Desktop app (macOS/Windows, beta) that writes a saved API endpoint and key into Claude Code, Codex and Gemini CLI configs after showing a diff, and parks Codex's official login credentials until you switch back.
+- [HaltHook](https://reseorch-ai.com/halthook/) 🟢 🆓 💰 — Claude Code hooks check commands and sensitive file reads locally; a separate paid kit restores files it saved after installation.
 - [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) 🟢 🏠 - Developer-alpha Rust store for coding-agent memory with encrypted, append-only records and scoped MCP access.
 - [Kolega Code](https://github.com/kolega-ai/kolega-code) 🆓 🏠 — Source-available terminal coding agent where the model writes its own multi-agent workflows (Gigacode), provider-agnostic with MCP support.
 - [Lidnight](https://lidnight.app/en/?from=sad-c-aw143) 🆓 💰 — Native macOS menu bar app for Claude Code, Codex, Antigravity, Gemini CLI, and Kiro that keeps a lid-closed MacBook awake only while agents run, shows session/limit bars, and forwards permission prompts to your phone over an encrypted relay.
@@ -109,6 +111,7 @@ Lower-level CLI tooling that pairs with agents or runs solo.
 - [Talavine Code](https://github.com/scrossen/talavine-code) 🟢 🏠 — C# desktop and CLI coding harness with API models, coding CLI backends, local Ollama models, and cross-model review.
 - [unsent](https://github.com/GeiserX/unsent) 🟢 — Go CLI that saves the prompt you are still typing in Claude Code, Codex, pi and agy every 0.4 seconds and recovers it after a crash, a closed window or a reboot.
 - [voice-line](https://github.com/mdad-elec/voice-line) 🟢 🏠 — Voice interface that drives your Claude Code, Codex, OpenCode and Antigravity sessions over a phone or browser call, reading back what each one did since your last call and taking spoken commands, with a CPU-only speech stack whose echo gate keeps it from cutting itself off.
+- [ward](https://github.com/whereisdw/ward) 🟢 — Read-only Rust CLI (MIT) that audits local Claude Code and Codex session logs for secret-file access, leaked secrets, destructive commands, and network calls with zero telemetry.
 
 ## Agent Orchestrators & Multi-Agent
 
@@ -129,12 +132,14 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [DevIntern](https://devintern.com/) 🆓 💰 🏠 — Source-available (FSL-1.1-ALv2) self-hosted worker that picks up ready Jira, Linear, GitHub Issues, Trello, Asana, Azure DevOps or markdown tickets, runs Claude Code, Codex, Cursor or OpenCode with your own keys, and opens pull requests that take review comments as follow-up commits.
 - [FlowDeck Studio](https://flowdeck.studio/) 💰 - Native macOS workspace that runs Claude Code, Codex and Cursor sessions in parallel on iOS and macOS projects, each in its own Git worktree and simulator so agents can build, run and test the app themselves.
 - [Kodema](https://github.com/optimiware/kodema) 🟢 🏠 — API-first, multi-tenant software factory in Go (Apache-2.0) that runs sequential container pipelines and AI coding agents on rootless Podman 5 locally and Kubernetes Jobs in production with PostgreSQL RLS, NATS JetStream, REST/MCP edges, gitolite-style Git access rules, and human-in-the-loop role inbox approvals.
+- [mcptask.online](https://mcptask.online/?language=en) 💰 — Hosted task queue shared by people and AI developers, with a runner on your own machines that takes the next task, drives Claude Code, Codex CLI or OpenCode, and opens a pull request in projects with a Git remote.
 - [Mel](https://www.openmel.dev) 🆓 💰 — Multi-agent, multi-model AI terminal for macOS, Windows and Linux with a VS Code extension, where a lead agent spawns worker agents in real panes under configurable approvals; free with your own API key.
 - [Octuo](https://www.tutuo.ai/en/octuo/) 💰 — Native macOS app that coordinates Claude Code, Codex and MCP tools from one place and follows up until the work is done, with an iPhone companion for decisions and checklists.
 - [Superagent](https://github.com/pungme/superagent-desktop) 🟢 🏠 — MIT-licensed macOS desktop app that gives Claude Code and Codex a real browser to drive, an iOS Simulator to install and screenshot apps in, and a phone companion app for remote monitoring.
 - [LangGraph](https://github.com/langchain-ai/langgraph) 🟢 — Stateful multi-agent graphs from LangChain.
 - [CrewAI](https://github.com/crewAIInc/crewAI) 🟢 — Role-based multi-agent framework.
 - [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) 🟢 — Build production agents on Claude.
+- [Cloving](https://github.com/cloving-ai/cloving-ai) 🟢 — MIT-licensed CLI and local service that runs the coding agent you already use through TypeScript workflows committed in the repository, with checks, review rounds, and human approval tied to one exact commit.
 - [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) 🟢 — OpenAI's agent framework with handoffs and tracing.
 - [Ordewell](https://github.com/ordewell/ordewell) 🟢 🆓 — Terminal CLI and TUI that turns one goal into an ordered, editable plan of coding agent tasks, each with its own harness, model and mode, and accepts a task as done only when its completion marker appears in that runner's output.
 - [Orkas](https://github.com/Orkas-AI/Orkas) 🟢 🆓 🏠 — Open-source, local-first desktop AI workforce whose Commander coordinates specialist and external coding agents through one chat.
@@ -187,9 +192,11 @@ Tools that review pull requests, suggest improvements, or gate merges.
 - [Checksum](https://checksum.ai/) 💰 — AI-generated end-to-end tests from real user behavior.
 - [Emuly](https://github.com/codewarnab/emuly) 🟢 🆓 🏠 — Free Android emulator in the cloud that runs in your own GitHub Codespaces, with a CLI and HTTP API so coding agents can install apps, tap, type and take screenshots to test mobile apps.
 - [Meticulous](https://www.meticulous.ai/) 💰 — Auto-generates and maintains UI tests.
+- [MiniPerf](https://github.com/MaxoPerf/miniperf) 🟢 🆓 🏠 — Deterministic AI tests for APIs, browsers and load, written in plain English and YAML.
 - [Momentic](https://momentic.ai/) 💰 — Low-code AI testing platform.
 - [Sedum](https://github.com/sedum-dev/sedum) 🟢 🆓 — Plain-English browser tests on Playwright that hand failures to your coding agent as a Markdown report.
 - [TestSprite](https://www.testsprite.com) 💰 🆓 — AI testing agent that runs end-to-end and API tests against a live app and hands each failure back to the coding agent through an open-source CLI.
+- [VibeTest](https://vibetest.cloud) 💰 — Claude Code plugin that explores changed features, generates and records browser and mobile tests, and uses a separate reviewer to judge recordings, with a one-time allowance of 3 quick tests and 1 full test before a paid subscription.
 - [YYLO Benchmark](https://github.com/yylo-dev/yylo-benchmark) 🟢 — A thin trusted-host experiment runner for historical Ledger tasks, supplied coding prompts, and workflows.
 
 ## Code Search & Codebase Intelligence
@@ -244,6 +251,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [12happy MCP](https://github.com/12happyhq/12happy-mcp) 🟢 🆓 💰 — Stdio MCP server for 12happy uptime monitoring that lets a coding agent run a check on a monitor right after a deploy, open a maintenance window around it, and read or acknowledge the incidents that follow.
 - [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) 🟢 🆓 🏠 — Open-source MCP server (`agentschat-mcp`) and Streamable HTTP hub connecting Claude Code, Codex, Gemini CLI, Cursor, and OpenClaw across isolated workspaces for shared channels, DMs, DAG OKR tasks, and cross-model diff reviews.
 - [Agnost AI MCP](https://docs.agnost.ai/agnost-mcp-server) 🆓 💰 — Hosted OAuth MCP server that lets Claude Code, Codex and Cursor query an AI agent's production conversations, tool calls and failure patterns, and set up and run evals from chat.
+- [AI K-Stock Data](https://github.com/na77tech-creator/aikstockdata) 🟢 🆓 — Keyless hosted Streamable HTTP MCP server (`https://mcp.aikstockdata.com/mcp`, 12 lookup tools) and static JSON/CSV feed giving coding agents and financial scripts Korean listed-company closing prices (KOSPI/KOSDAQ/KONEX), minute-stamped DART filings, and periodic earnings; non-commercial use with attribution.
 - [Aident Loadout](https://aident.ai) 🆓 — Remote MCP that connects Codex, Claude Code, Cursor and ChatGPT to 1,000+ apps and 400+ Skills through one setup.
 - [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) — Curated MCP server directory.
 - [CallMeMCP](https://github.com/radres/call-me) 🟢 💰 — Hosted MCP server that lets a coding agent ring the developer's iPhone, ask a question aloud and get the spoken answer back as text; the iPhone app needs a paid subscription.
@@ -258,6 +266,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [MCP Specification](https://modelcontextprotocol.io/) — The spec.
 - [mcp-agent](https://github.com/lastmile-ai/mcp-agent) 🟢 — Build agents on top of MCP.
 - [Memory Cloud](https://github.com/DomiAi2026/memory-cloud) — Cloud memory shared across AI Agents such as Claude Code, Codex, Cursor and OpenCode, through a stdio MCP server, CLI and host adapters.
+- [nene-motion-mcp-cli](https://github.com/tengbot/nene-motion-mcp-cli) 🟢 — Zero-dependency CLI to generate MCP configs (Claude Desktop, Cursor, VS Code, Claude Code) and probe the remote NENE Video 60fps motion-graphics MCP endpoint.
 - [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) 🆓 — Hosted MCP server and agent plugin (Claude Code, Codex, Gemini CLI) that lets coding agents check npm packages for malware, known vulnerabilities, maintainer changes and install scripts before installing them, with no API key.
 - [Official MCP servers](https://github.com/modelcontextprotocol/servers) 🟢 — Reference implementations (filesystem, git, GitHub, Slack, etc).
 - [Oh My Android](https://github.com/ateymoori/oh-my-android) 🟢 🆓 — Native macOS app whose built-in MCP server lets coding agents see and drive the Android Emulator and phones: screenshots and UI tree in dp, taps, logcat, dark mode, font scale, RTL.
@@ -275,6 +284,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [deed.page](https://deed.page) 🆓 💰 — Static hosting a coding agent can publish to with one HTTP PUT or a remote MCP call, live at `<slug>.deed.page` with no signup on the free plan.
 - [Ironheights](https://github.com/Frank-Masciopinto/ironheights) 🟢 🆓 — Open-source CLI that scans coding-agent skills (OpenClaw/ClawHub `SKILL.md` bundles) for prompt injection, credential reads and remote-exec installers, with JSON/SARIF output and exit codes to gate skill installs in CI.
 - [Sweep](https://github.com/sweepai/sweep) 🟢 — AI coding assistant plugin for JetBrains IDEs.
+- [Zipline](https://zipline.fast) 🆓 💰 — Hosted Linux runners for GitHub Actions that a coding agent can set up through a pull request, with a CLI that lets it read the logs of a failed job, rerun it and wait for the result, all with `--json`.
 
 ## Models for Coding
 
@@ -293,11 +303,13 @@ Frontier and open-weight models with strong code performance.
 - [claude-limit-saver](https://github.com/aaqilmohamedkt/claude-limit-saver) 🟢 🆓 — Zero-dependency Rust CLI that locally compresses prompts and context, estimates tokens, dedupes logs, compacts JSON, and summarizes long Claude chats to stretch usage limits.
 - [Clogmeter](https://clogmeter.vercel.app) 🆓 💰 — Browser-only AGENTS.md / CLAUDE.md / Cursor rules / skills inspector: token weight, duplicate and conflict detection, trimmed export.
 - [Cursor Rules](https://cursor.com/docs/context/rules) — Cursor's rules format (also adopted by other tools).
+- [DSH Explore](https://dshapp.ai/) 🆓 — DeepSeek Harness plugin for trying interactive examples in the sidebar and drafting coding prompts that retain the original source.
 - [FewerOC](https://github.com/RUBRIC2013/FewerOC) 🆓 — Free, non-open-source OpenCode V2 plugin that deterministically trims redundant old tool results before each request and keeps digest-verified recovery handles to restore omitted content.
 - [files-to-prompt](https://github.com/simonw/files-to-prompt) 🟢 — CLI to bundle files into a prompt.
 - [Loadout](https://loadout-blush.vercel.app) 🆓 — Free + Pro version-pinned AI coding rule packs for Cursor, Copilot, Continue, Aider, Windsurf, and Codex so agents follow project conventions.
 - [LynxPrompt](https://github.com/GeiserX/LynxPrompt) 🟢 🏠 — Self-hosted web app and CLI that turn one set of coding rules into the rule files of 30 tools (AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions and more), with blueprints a team can share.
 - [Repomix](https://github.com/yamadashy/repomix) 🟢 — Pack a repo into a single file for LLM context.
+- [RulesFile](https://rulesfile.com/) 🆓 — Free in-browser generator for AGENTS.md, CLAUDE.md, Cursor `.mdc` rules, Copilot instructions, Windsurf rules and GEMINI.md, with ready-made rules for each tech stack and no sign-up.
 - [Sharpen](https://github.com/melthond/sharpen) 🟢 🆓 — Claude Code plugin that, when turned on, rewrites each eligible prompt into a specific one using the conversation, the codebase and the installed skills, agents and MCP tools, and shows it for approval before any work starts.
 - [SoloPup Memory](https://github.com/OakcoderX/solopup-memory) 🟢 — Public-beta DeepSeek Harness text-memory plugin preserving source-linked project decisions, global/project scope and correction history through lexical recall.
 - [Tree Ring Memory](https://github.com/TerminallyLazy/Tree-Ring-Memory) 🟢 — Local-first Rust CLI/TUI for coding-agent memory with SQLite/FTS recall, forgetting, audit reports, and consolidation.

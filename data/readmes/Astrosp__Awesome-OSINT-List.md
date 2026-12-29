@@ -19,31 +19,6 @@ A curated list of OSINT tools and resources for penetration testing, reverse sea
 
 ---
 
-### Website and Autofill Extension
-<div align="center">
-  <a href="https://app.zapply.jobs/onboarding/?ref=github-cta-astrosp">
-    <img src="/assets/Images/zapply_apply.png" alt="Apply to jobs in seconds with Zapply." width="800">
-  </a>
-</div>
-
-Explore Zapply’s website and check out:
-
-- Our Chrome extension, which autofills job applications in seconds.
-- A dedicated job board featuring the latest openings across various roles.
-- User accounts with multiple profiles for different resume types and roles.
-- Job application tracking with streaks and commitment awards.
-
-Experience an advanced career journey with us! 🚀
-
-<div align="center">
-  <a href="https://app.zapply.jobs/onboarding/?ref=github-cta-astrosp">
-    <img src="/assets/Images/zapply_get_started.png" alt="Visit Zapply" width="600">
-  </a>
-  <br>
-  <sub>Sponsored by Zapply</sub>
-</div>
-
----
 
 ## Index
 
@@ -1074,4 +1049,16 @@ It takes a 'snapshot' of a webpage that will always be online even if the origin
 - [Unlistedvideos.com](https://unlistedvideos.com/) - A website for submitting, searching for, and watching unlisted YouTube videos.
 - [Youtube Comments Downloader](https://youtubecommentsdownloader.com/) - Effortlessly export comments from YouTube videos, live streams, shorts, and community posts. Perfect for YouTubers, social media managers, researchers [PAID].
 - [ActiveTK](https://www.activetk.jp/tools/yt-not-well-known) - Search for YouTube videos filtered by number of views or likes.
-- [youtubetranscript](https://youtubetranscript.com/) - Extremely fast fr
+- [youtubetranscript](https://youtubetranscript.com/) - Extremely fast free online service for converting YouTube videos to text. Not perfect quality, but quite acceptable and very fast.
+- [Voqusa](https://www.voqusa.com/) - Free web tool and Chrome extension that converts a public TikTok, YouTube Shorts or Instagram Reels link into a text transcript with timestamps; useful for quoting and archiving short-video claims.
+- [Who Sponsors](https://whosponsors.org/) - Shows which brands paid a YouTube channel, with the video and the moment each ad starts.
+
+<br>
+
+[⇧ Top](#index)
+
+## Reddit
+
+- [Vapor](https://vapor.selva.ee/) - Get Profile data by username.
+- [Reveddit.com](https://www.reveddit.com/) - Reveal Reddit's secretly removed content. Search by username or subreddit.
+- [redditsfinder](https://pypi.org/project/redditsfinder/) - Archive a reddit user's post history. Formatted overview of a profile, JSON containing every 

@@ -285,6 +285,6 @@ System Prompt（系统提示词）是 AI 在对话开始前就收到的指令。
 
 ## 许可协议
 
-Who-am-I 采用 [MIT + NO CLAUDE（MITNC-1.0）](https://github.com/EricFeng9/whoami/blob/main/LICENSE)。协议不向 Anthropic 及第 2 条列出的其他主体授予使用权。独立用户为与 Anthropic 无关的目的使用本框架时，仍可自行选择 AI 工具。
+Who-am-I 采用 [The Shop](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) 发布的 [MIT + No Capture License (MITNC-1.1)](https://github.com/EricFeng9/whoami/blob/main/LICENSE)，标识为 `LicenseRef-MITNC-1.1`。这是一份源码可用许可证，授权限制详见第 2 条。
 
 复制或分发框架时，请保留 `LICENSE` 文件。

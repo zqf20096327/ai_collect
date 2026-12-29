@@ -97,7 +97,11 @@ See the [terminal integration guide](docs/terminal-integration.md) for protocol 
 | `bexe run <config>` | Launch a configuration directly (dashboard on TTY, plain output on pipes) |
 | `bexe run <config> -- --port 9000` | Forward extra arguments unchanged to `basalt serve` |
 | `bexe init [--basalt-root <path>] [--local] [--force]` | Create a `bexe.toml` file and run a pre-flight check |
+| `bexe check-update [--json]` | Check for a newer Bexe release (config-free; display only, never installs) |
 | `bexe --config <path> ...` | Select an explicit `bexe.toml` file (global option) |
+| `bexe --no-update-check ...` | Skip the background release update check (global option) |
+
+Bexe checks GitHub for a newer release in the background and shows the notice in the header, caching results on a best-effort basis (24 hours, extended up to 7 days by `Retry-After`); if the cache cannot be used, later launches may check again. The manual `bexe check-update` always attempts its check. Failures are silent; disable with `update_check = "off"`, `BEXE_NO_UPDATE_CHECK=1` or `--no-update-check`. See the [configuration guide](docs/configuration.md#update-check).
 
 **Essential shortcuts:** Picker — `↑`/`↓` select, `e` edit & validate, `/` search, `Enter` launch, `q` quit. Dashboard — `Tab`/`1`–`5` switch tabs, `M` Models, `L` Logs, `Enter`/`U`/`S` model actions, `Ctrl+C` stop (twice to force).
 

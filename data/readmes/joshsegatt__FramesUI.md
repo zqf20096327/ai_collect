@@ -35,7 +35,7 @@
 
 **[Get the installer from the releases page](https://github.com/joshsegatt/FramesUI/releases/latest)** and open `FramesUI-Setup-<version>.exe`.
 
-**Linux (beta):** the same page has an AppImage (`chmod +x` and open it; it updates itself) and a `.deb` for Ubuntu and Debian (`sudo apt install ./FramesUI-<version>-amd64.deb`). See [Install on Linux](https://joshsegatt.github.io/FramesUI/guide/install#linux).
+**Linux (beta):** the same page has an AppImage (`chmod +x` and open it; it tells you when a new version is out) and a `.deb` for Ubuntu and Debian (`sudo apt install ./FramesUI-<version>-amd64.deb`). See [Install on Linux](https://joshsegatt.github.io/FramesUI/guide/install#linux).
 
 The first time it opens, FramesUI installs everything the engine needs (Python, PyTorch for your card and the libraries) and shows which step it is on. You do not need anything installed beforehand.
 
@@ -119,7 +119,7 @@ Under **Compare models**, in the **Image** tab, pick up to three more of your mo
 
 ### References
 
-Add up to three photos under **References**, in the **Image** tab, and say what to keep from each: the person, the style or the product. FLUX.2 Klein generates a new image that keeps them, such as the same person in another scene or your product in an ad.
+Add up to four photos under **References**, in the **Image** tab, and say what to keep from each: the person, the style or the product. FLUX.2 Klein generates a new image that keeps them, such as the same person in another scene or your product in an ad.
 
 ### Guide from a photo
 
@@ -167,7 +167,7 @@ Instagram posts with up to 20 slides, from a topic to the files you upload, with
 
 ### Director (beta)
 
-A short film from one idea, shot by shot, on your computer, in **Studio**, the outlined tab at the top with five studios: **Cinema**, **Anime**, **Short drama** (characters who talk, with voice and lips in sync), **Ad** (from one photo of your product) and **Music clip** (your song, with a singer who sings it). The local text model writes the script (characters, places and each shot with its framing, camera move and seconds); FLUX.2 Klein draws a three-view sheet of each character and a picture of each place, which you approve before any video; then the first frame of each shot, with the sheets as references, checked by the local vision model against the cast; Wan 2.2 turns each frame into video with its camera move (LTX-2.3 when the shot has a voice or a song), and a shot that continues starts on the last frame of the one before; FramesUI joins the shots into the film, and in Anime and Short drama it edits them: held drawings, impact frames and sound effects in a fight, cuts on the words, reactions and captions in a drama. Each film opens on a desk where the shots are cards you drag to reorder, link as a cut or a continuation, and edit one by one, with the timeline below. Every character has a locked profile (face, skin, eyes, hair, body, hands, outfit, feet and movement) that goes into every frame, video and check, and you can save characters and places to bring them into other films with @. Pick the look of the whole film by its picture (golden hour, noir, neon night and five more), and the camera move and framing of each shot from a grid of clips the same video model made. Set the camera, the lens and the light of the film, the angle of each shot and what each character feels. If you want, a shot can be filmed by a paid model, such as Muse Video 2, on your own OpenRouter account, with the price before you confirm. Vertical 9:16 or horizontal 16:9, up to 30 seconds, with a soundtrack if you want one. [How it works](https://joshsegatt.github.io/FramesUI/guide/director).
+A short film from one idea, shot by shot, on your computer, in **Studio**, the outlined tab at the top with five studios: **Cinema**, **Anime**, **Short drama** (characters who talk, with voice and lips in sync), **Ad** (from one photo of your product) and **Music clip** (your song, with a singer who sings it). The local text model writes the script (characters, places and each shot with its framing, camera move and seconds); FLUX.2 Klein draws a three-view sheet of each character and a picture of each place, which you approve before any video; then the first frame of each shot, with the sheets as references, checked by the local vision model against the cast; Wan 2.2 turns each frame into video with its camera move (LTX-2.3 when the shot has a voice or a song), and a shot that continues starts on the last frame of the one before; FramesUI joins the shots into the film, and in Anime and Short drama it edits them: held drawings, impact frames and sound effects in a fight, cuts on the words, reactions and captions in a drama. Each film opens on a desk where the shots are cards you drag to reorder, link as a cut or a continuation, and edit one by one, with the timeline below. Every character has a locked profile (face, skin, eyes, hair, body, hands, outfit, feet and movement) that goes into every frame, video and check, and you can save characters and places to bring them into other films with @. Pick the look of the whole film by its picture (golden hour, noir, neon night and five more), and the camera move and framing of each shot from a grid of clips the same video model made. Set the camera, the lens and the light of the film, the angle of each shot and what each character feels. If you want, a shot can be filmed by a paid model, such as Muse Video 2, on your own OpenRouter account, with the price before you confirm. Vertical 9:16 or horizontal 16:9, up to 30 seconds (60 in a short drama), with a soundtrack if you want one. [How it works](https://joshsegatt.github.io/FramesUI/guide/director).
 
 ### Agent
 
@@ -248,7 +248,7 @@ npm run bench        # node editor performance with 315 nodes
 npm run dist         # Windows installer in release/ (publishes nothing)
 ```
 
-Architecture details and project rules (in Portuguese): [`CLAUDE.md`](CLAUDE.md).
+How the code is put together: [`docs/architecture-en.md`](docs/architecture-en.md). The full notes and project rules are in Portuguese: [`docs/architecture.md`](docs/architecture.md).
 
 ### Translations
 

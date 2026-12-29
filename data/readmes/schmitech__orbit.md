@@ -147,21 +147,36 @@ Next, [connect your own data](docs/tutorial/connecting-your-own-data.md).
 ### More ways to run it
 
 <details>
-<summary><strong>Use OpenAI, Gemini, OpenRouter, or Cohere with Docker</strong></summary>
+<summary><strong>Use llama.cpp, OpenAI, Gemini, OpenRouter, or Cohere with Docker</strong></summary>
 
 Each prebuilt image bundles the ORBIT server, OrbitChat web UI, and document chat for PDFs, Word, Excel, images, and Markdown. Choose **one** flavor:
 
 | Flavor | Image | What you need |
 | :--- | :--- | :--- |
 | **Ollama** | `schmitech/orbit-ollama:latest` | Local inference; no API key. Ollama is bundled. |
+| **llama.cpp (CPU)** | `schmitech/orbit-llamacpp:latest` | Local inference; no API key. llama.cpp is bundled. |
+| **llama.cpp (NVIDIA GPU)** | `orbit-llamacpp-cuda`, not published yet | [Build it yourself](docker/FLAVOR_IMAGES_PLAYBOOK.md#the-cuda-image). Needs an NVIDIA GPU and the NVIDIA Container Toolkit. |
 | **OpenAI** | `schmitech/orbit-openai:latest` | `OPENAI_API_KEY` exported in your shell. |
 | **Gemini** | `schmitech/orbit-gemini:latest` | `GOOGLE_API_KEY` exported in your shell. |
 | **OpenRouter** | `schmitech/orbit-openrouter:latest` | `OPENROUTER_API_KEY` exported in your shell. Free models. |
 | **Cohere** | `schmitech/orbit-cohere:latest` | `COHERE_API_KEY` exported in your shell. |
 
-Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.4.2`) if you want to pin to a specific release instead of `:latest`.
+Only `:latest` is published, so that every pull includes the newest security fixes.
 
 Cloud flavors read the API key from your shell. Replace the placeholder in the `export` line with your key, and keep `-e` followed by the variable **name**: `-e sk-...` does not work, and the container exits with `requires OPENAI_API_KEY to be set`. If that happens, run `docker rm -f orbit` before trying again.
+
+**llama.cpp (CPU)**
+
+```bash
+docker pull schmitech/orbit-llamacpp:latest
+docker run -d --name orbit \
+  -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
+  -v orbit-data:/orbit/data \
+  -v orbit-models:/orbit/models \
+  schmitech/orbit-llamacpp:latest
+```
+
+The first start downloads about 4.2 GB of models: Gemma 4 E2B for chat and images, and `nomic-embed-text` for document search. To chat with another GGUF model, add `-e LLAMACPP_MODEL_URL=<url of the .gguf file>`, plus `-e LLAMACPP_MMPROJ_URL=<url>` for its vision file, or `-e LLAMACPP_MMPROJ_URL=` if it has none.
 
 **OpenAI**
 
@@ -211,13 +226,13 @@ docker run -d --name orbit \
   schmitech/orbit-cohere:latest
 ```
 
-If you already started the Ollama container, remove it first with `docker rm -f orbit`; your data stays in the `orbit-data` volume.
+If you already started another flavor, remove it first with `docker rm -f orbit`; your data stays in the `orbit-data` volume.
 
 Once startup completes, open [OrbitChat](http://localhost:5173) to chat or upload a document. The API is available at [http://localhost:3000](http://localhost:3000), with the bundled `multimodal` API key for the document-chat adapter.
 
 To sign in to the [admin dashboard](http://localhost:3000/admin), find the generated username and password in the container log with `docker logs orbit | grep -A3 "one-time admin password"`.
 
-View startup progress with `docker logs -f orbit`. Data persists in `orbit-data`; the Ollama flavor also stores downloaded models in `orbit-models`.
+View startup progress with `docker logs -f orbit`. Data persists in `orbit-data`; the Ollama and llama.cpp flavors also store downloaded models in `orbit-models`.
 
 See the [Docker guide](docker/README.md#flavor-images-recommended-pull-and-run) for more details.
 
@@ -250,8 +265,8 @@ Save it: removing the container deletes its log, while the admin account stays i
 **Prerequisites:** Python 3.12+, an internet connection for downloads, and [Ollama](https://ollama.com/) installed and running. If needed, run `ollama serve` in a separate terminal. On Windows, follow the [installation guide](install/windows.md).
 
 ```bash
-curl -LO https://github.com/schmitech/orbit/releases/download/v2.4.2/orbit-2.4.2.tar.gz
-tar -xzf orbit-2.4.2.tar.gz && cd orbit-2.4.2
+curl -LO https://github.com/schmitech/orbit/releases/download/v2.5.2/orbit-2.5.2.tar.gz
+tar -xzf orbit-2.5.2.tar.gz && cd orbit-2.5.2
 ./install/setup.sh --profile default
 
 ollama pull gemma4:e2b
@@ -362,6 +377,7 @@ An AI gateway, retrieval engine, and agent host in one Apache 2.0 project, with 
 | **Your own chat experience** | Build custom chat apps with the [TypeScript/JavaScript client](clients/node-api/), with streaming, file uploads, conversation history, autocomplete, and feedback. |
 | **Real-time decisions** | Get structured choices, yes/no answers, and scores with probabilities for routing, triage, and moderation. |
 | **Your infrastructure** | Self-host on-premises or in a private cloud, including air-gapped deployments with local models. |
+| **Spending under watch** | Set daily, weekly, or monthly budgets, overall or per model, user, or API key, and get a [signed webhook alert](docs/token-usage-and-cost-tracking.md#cost-alerts) when spending passes a threshold. |
 | **Security and operations built in** | SSO, role-based access, PII detection, moderation, quotas, audit logs, and cost estimates, plus an admin UI for day-to-day management. |
 
 ORBIT stores its own data (users, API keys, prompts, chat history, audit logs) in one of three backends: **SQLite** (default), **PostgreSQL**, or **MongoDB**. Pick one with `internal_services.backend.type` in [`config/config.yaml`](config/config.yaml). See the [SQLite](docs/sqlite-schema.md) and [PostgreSQL](docs/postgres-schema.md) schema docs.
@@ -372,20 +388,16 @@ See [who ORBIT is for](docs/ORBIT_AUDIENCE_MATRIX.md) for organization types, ne
 
 **December 2026**
 
+- [Cost budgets and alerts](docs/token-usage-and-cost-tracking.md#cost-alerts): set daily, weekly, or monthly budgets, overall or per provider, model, adapter, user, or API key, and get a signed webhook when spending passes a threshold.
 - [Costs for one user](docs/token-usage-and-cost-tracking.md): filter the admin Costs tab by user to see their models, days, and totals.
 - Opt-in [thinking effort per request](docs/adapters/adapter-configuration.md#client-selectable-thinking-effort), so clients can choose how much a model reasons, within the levels an admin allows.
-- Security fixes for roles, sessions, 2FA, API keys, and adapters. Upgrading is recommended; read the [changelog](CHANGELOG.md) first, as some releases have breaking changes or database upgrade steps.
+- Security fixes for roles, sessions, 2FA, API keys, and adapters.
 - MCP 2026-07-28 support for both ORBIT's MCP server and client, still compatible with older versions.
 
 **November 2026**
 
 - New [document chunking strategies](docs/roadmap/chunking/chunking-strategies.md): hierarchical, which adds the surrounding text to each match, and sentence-first, for long prose.
 - [Laya decision models](docs/adapters/decision-models.md), which run inside ORBIT with no external service.
-
-**October 2026**
-
-- Opt-in [follow-up query rewriting](docs/adapters/playbook-intent-followup-rewrite.md) for SQL and HTTP data sources, so a question can build on the previous one.
-- Opt-in [auto model selection](docs/adapters/auto-model-selection.md), which picks a model based on how much reasoning a request needs.
 
 See the [changelog](CHANGELOG.md) for every release.
 

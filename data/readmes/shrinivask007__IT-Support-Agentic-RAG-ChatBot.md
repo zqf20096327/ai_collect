@@ -17,8 +17,11 @@ An agentic **Retrieval-Augmented Generation (RAG)** assistant for internal IT su
 
 ▶️ [Watch the full RAG project recording (4 min)](Public/RAG_Project_Compressed.mp4) (runs the full flow: query → typing loader → grounded answer with inline citations and workflow trace)
 
+### Interface Overview
+![IT Support RAG chat interface](Public/Screenshot%201.png)
+
 ### Grounded Answer with Inline Citations & Workflow Trace
-![Chat response with citations](Public/Screenshot%202026-12-24%20091552.png)
+![Chat response with citations](Public/Screenshot%202.png)
 
 > All screenshots and the demo recording are stored in the [`Public/`](Public) folder. The workflow trace, citations panel, and architecture graph are shown side by side in the [Architecture](#-architecture) section below.
 
@@ -29,7 +32,7 @@ An agentic **Retrieval-Augmented Generation (RAG)** assistant for internal IT su
 - **Agentic LangGraph pipeline** — deterministic multi-node workflow with conditional routing, compiled with an in-memory `MemorySaver` checkpointer for per-session (`thread_id`) conversation state.
 - **Two-stage retrieval**
   - **Internal KB** — PDF / DOCX / TXT documents chunked and embedded into **Pinecone** serverless (`all-MiniLM-L6-v2`, 384-dim, cosine).
-  - **Live Web** — **Tavily** search, toggled per query, with configurable max results.
+  - **Live Web** — **Tavily** search with Off / Auto / On modes, user-configurable similarity threshold for Auto routing, and configurable max results.
 - **PII Guardrail** — regex-based redaction of emails, phone numbers, SSNs, credit cards, Aadhaar, and PAN before retrieval. The UI surfaces `pii_detected: true/false`.
 - **Grounded synthesis with LLM fallback chain** — LiteLLM tries the primary model (Gemini) and automatically falls back to Groq and OpenRouter on failure.
 - **LLM response caching** — LiteLLM's local in-memory exact-match cache (`Cache(type="local")`) with a 1-hour TTL (`cache={"ttl": 3600}`). Identical prompts return instantly without calling the provider; the workflow trace labels cached responses with `(cache hit)`.
@@ -37,7 +40,8 @@ An agentic **Retrieval-Augmented Generation (RAG)** assistant for internal IT su
 - **Full observability** — every node appends a trace card (`heading` + `text`) showing retrieved chunk counts, average similarity, model used (and cache-hit status), and citation mapping.
 - **Document upload & ingestion** — drag-and-drop upload from the UI (`POST /api/upload`) or batch ingestion from the CLI.
 - **Polished React UI** — Demo mode (no backend needed) vs. Live API toggle (starts in **Live API** mode), collapsible sidebars, citation filters, payload preview modal, session management (`thread_id`), and copy-to-clipboard.
-- **Typing loader animation** — while the RAG request is in flight, an assistant bubble with three bouncing dots is shown and the chat auto-scrolls to the bottom; respects `prefers-reduced-motion`.
+- **Tavily web search with Off / Auto / On modes** — `Off` skips web search, `On` always calls Tavily, and `Auto` calls Tavily only when the top Pinecone match score falls below the user-configurable **Similarity Threshold** (`similarity_threshold`, default `60%`). The routing reason (e.g., `auto: top KB match 53.7% < 60.0% threshold`) is recorded in the workflow trace.
+- **Threshold-aware context filtering** — In `Auto` mode, Pinecone chunks below the similarity threshold are excluded from the prompt and citations so weak local matches cannot outrank live web results; configurable `tavily_max_results` controls how many web results are added.
 
 ---
 
@@ -47,10 +51,10 @@ An agentic **Retrieval-Augmented Generation (RAG)** assistant for internal IT su
 
 | 🧭 Workflow Track | 📚 Citations Panel | 🏗️ LangGraph Architecture |
 |:---:|:---:|:---:|
-| <img src="Public/Screenshot%202026-12-24%20093004.png" alt="Workflow Track" width="280" /> | <img src="Public/Screenshot%202026-12-24%20093031.png" alt="Citations Panel" width="260" /> | <img src="graph.png" alt="LangGraph Architecture Graph" width="150" /> |
-| **Workflow Track** — step-by-step agent execution trace with per-node status | **Citations Panel** — filterable knowledge base (KB) and web (WB) sources with match scores | **LangGraph Architecture** — compiled workflow graph ([`graph.png`](graph.png)) |
+| <img src="Public/Screenshot%203.png" alt="Workflow Track" width="280" /> | <img src="Public/Screenshot%204.png" alt="Citations Panel" width="280" /> | <img src="graph.png" alt="LangGraph Architecture Graph" width="150" /> |
+| **Workflow Track** — step-by-step agent execution trace with per-node status and routing reason | **Citations Panel** — filterable knowledge base (KB) and web (WB) sources with match scores | **LangGraph Architecture** — compiled workflow graph ([`graph.png`](graph.png)) |
 
-The compiled LangGraph diagram is also available at [`graph.png`](graph.png) (auto-generated on import of `backend/graph.py`).
+The compiled LangGraph diagram is committed at [`graph.png`](graph.png).
 
 ### Workflow Nodes
 
@@ -58,7 +62,7 @@ The compiled LangGraph diagram is also available at [`graph.png`](graph.png) (au
 |---|---|
 | `pii_guardrail` | Detects and masks PII in the incoming query; records `pii_detected` in the trace. |
 | `pinecone` | Embeds the sanitized query and retrieves the top-K matching chunks from Pinecone with % scores. |
-| `web_search` | Conditionally (when `use_web_search=True`) fetches live Tavily results with % scores. |
+| `web_search` | Conditionally (when `web_search_mode` is `on`, or `auto` and the top KB match falls below `similarity_threshold`) fetches live Tavily results with % scores and logs the routing reason in the trace. |
 | `generate` | Combines Pinecone + Tavily context into a numbered prompt, calls LiteLLM with fallbacks and local exact-match caching (1-hour TTL), and returns a grounded answer, citations, and trace. Cached calls are marked `(cache hit)`. |
 
 ### Data Flow
@@ -125,7 +129,7 @@ IT-Support-Agentic-RAG-ChatBot/
 │       ├── styles.css    # Plain CSS styling
 │       └── components/
 │           ├── Header.jsx       # Branding, Demo/Live toggle, thread_id, New Chat
-│           ├── Sidebar.jsx      # KB upload, Pinecone Top-K, Tavily toggle
+│           ├── Sidebar.jsx      # KB upload, Pinecone Top-K, Tavily mode/threshold
 │           ├── ChatArea.jsx     # Messages, inline citation pills, composer
 │           ├── RightPanel.jsx   # Workflow Track & filterable Citations
 │           └── PayloadModal.jsx # /api/chat request preview modal
@@ -150,23 +154,32 @@ IT-Support-Agentic-RAG-ChatBot/
 
 ### 1. Configure the Backend Environment
 
-Create `backend/.env` with the following variables:
+Create `backend/.env` (or copy `backend/.env.example`) with the following variables:
 
 ```env
-# Vector DB
+# Pinecone (Vector DB)
 PINECONE_API_KEY=your_pinecone_api_key
+PINECONE_ENVIRONMENT=us-east-1
 PINECONE_INDEX_NAME=rag-index
 
-# Web Search
+# Tavily (Web Search)
 TAVILY_API_KEY=your_tavily_api_key
 
-# LLM providers (LiteLLM fallback chain: Gemini → Groq → OpenRouter)
+# Embeddings & retrieval
+DOC_SOURCE_DIR=data
+EMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
+RAG_TOP_K=4
+DEFAULT_SIMILARITY_THRESHOLD=60
+
+# LLM providers (LiteLLM fallback chain: Gemini -> Groq -> OpenRouter)
 GOOGLE_API_KEY=your_google_api_key
 GROQ_API_KEY=your_groq_api_key
 OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-> `PINECONE_INDEX_NAME` defaults to `rag-index`. The index is created automatically (AWS `us-east-1`, cosine, 384 dims) on first use if it does not exist.
+> `PINECONE_INDEX_NAME` defaults to `rag-index` and `PINECONE_ENVIRONMENT` sets the Pinecone region (`us-east-1`). The index is created automatically (AWS, cosine, 384 dims) on first use if it does not exist.
+>
+> `RAG_TOP_K` is the default retrieval depth (the UI/API `pinecone_top_k` overrides it per request), and `DEFAULT_SIMILARITY_THRESHOLD` is the default Auto-mode web-search cutoff (`0–100`).
 >
 > `backend/config.py` loads `backend/.env` relative to itself, so the backend works regardless of the working directory you launch it from.
 

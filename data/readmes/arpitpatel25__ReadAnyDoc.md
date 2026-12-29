@@ -264,7 +264,8 @@ Docling server for Markdown can use [examples/docling_serve.py](https://github.c
 ([setup](https://readanydoc.com/docs/guides/integrations/#haikurag-and-jamaibase)), the Nextcloud MCP server
 ([setup](https://readanydoc.com/docs/guides/integrations/#nextcloud-mcp-server)), docling-graph
 ([setup](https://readanydoc.com/docs/guides/integrations/#docling-graph)), docling-mcp
-([setup](https://readanydoc.com/docs/guides/integrations/#docling-mcp)), docling-agent
+([setup](https://readanydoc.com/docs/guides/integrations/#docling-mcp)), Label Studio
+([setup](https://readanydoc.com/docs/guides/integrations/#label-studio)), docling-agent
 ([setup](https://readanydoc.com/docs/guides/integrations/#docling-agent)), docling-pipelines
 ([setup](https://readanydoc.com/docs/guides/integrations/#docling-pipelines)), Docling Studio
 ([setup](https://readanydoc.com/docs/guides/integrations/#docling-studio)), Lemma
@@ -280,7 +281,7 @@ Docling server for Markdown can use [examples/docling_serve.py](https://github.c
 ([setup](https://readanydoc.com/docs/guides/integrations/#taiwan-health-mcp)), dsh Paper Reader
 ([setup](https://readanydoc.com/docs/guides/integrations/#dsh-paper-reader)), MemSlides
 ([setup](https://readanydoc.com/docs/guides/integrations/#memslides)), MinerU Web
-([setup](https://readanydoc.com/docs/guides/integrations/#mineru-web)), KnowFlow ([setup](https://readanydoc.com/docs/guides/integrations/#knowflow)), Loupe ([setup](https://readanydoc.com/docs/guides/integrations/#loupe)), CubePlex
+([setup](https://readanydoc.com/docs/guides/integrations/#mineru-web)), KnowFlow ([setup](https://readanydoc.com/docs/guides/integrations/#knowflow)), Loupe ([setup](https://readanydoc.com/docs/guides/integrations/#loupe)), Easy Dataset ([setup](https://readanydoc.com/docs/guides/integrations/#easy-dataset)), ScholarAIO ([setup](https://readanydoc.com/docs/guides/integrations/#scholaraio)), PaperRead ([setup](https://readanydoc.com/docs/guides/integrations/#paperread)), CubePlex
 ([setup](https://readanydoc.com/docs/guides/integrations/#cubeplex)) and Haystack's `DoclingServeConverter`
 ([setup](https://readanydoc.com/docs/guides/integrations/#haystack)) can use the same file. FastGPT can use
 [examples/fastgpt.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/fastgpt.py) for its enhanced PDF parsing

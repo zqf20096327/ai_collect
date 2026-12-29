@@ -46,6 +46,8 @@ This is a TypeScript-based MCP server that provides database interaction capabil
 
 All tools return JSON text and `structuredContent` when successful. Read-heavy tools expose bounded `limit` parameters to keep responses agent-friendly. Query tools also support guardrails such as `memoryLimit`, `maxRuntime`, and `failOnWarning` where applicable.
 
+`arango_read_query` always applies a positive memory limit of at most 64 MiB and a runtime limit of at most 30 seconds. Callers may request stricter positive limits, but cannot disable or raise the server ceilings. The server admits at most two read-only queries concurrently, cancels unread cursor work, and rejects serialized query results over 1 MiB. These limits apply only to `arango_read_query`. Use a read-only database account and database quotas if you need restrictions across all tools.
+
 ## Installation
 
 ### Installing via NPM
@@ -249,12 +251,18 @@ Backup database collections:
 ```typescript
 {
   "outputDir": "nightly_1", // Safe subdirectory name under ARANGO_BACKUP_ROOT. Absolute paths and slashes are rejected.
-  "collection": "users", // Optional. If omitted, all collections are backed up.
+  "collection": "users", // Optional. Omit only for databases with at most 20 collections.
   "docLimit": 1000 // Optional. Maximum documents per collection. Defaults to 1000 and is capped at 10000.
 }
 ```
 
-Set `ARANGO_BACKUP_ROOT` to choose where backups are stored. The server rejects path traversal, absolute paths, symlink escapes, and existing output files to mitigate arbitrary file write risks.
+Set `ARANGO_BACKUP_ROOT` to choose where backups are stored. Only the server account should be able to change this directory and its parents. Use a single directory name in `outputDir`. Unknown arguments such as `path` are rejected. The server checks each collection name before writing a new JSON file. Bulk backups skip unsafe names, including Windows device names, and report them in `results`. Existing files are never overwritten.
+
+Backup responses omit `backupRoot`. The `outputDirectory` field contains the relative directory name and `results[].outputFile` contains only the filename. Clients that previously used absolute paths must adapt.
+
+Use one server process per backup root. Only one backup runs per process. A request for all collections fails if there are more than 20. Each document is limited to 1,048,576 serialized characters. The server writes documents directly to a new file and removes it if a write fails. A process crash can leave an incomplete file. Wait for a successful response before using the file. If a later collection exceeds a limit, earlier completed files remain.
+
+Each file is limited to 16 MiB and each request to 64 MiB. The root can hold up to 512 MiB, 400 files and 20 output directories. The server measures free space at the start of each backup and reserves 128 MiB when calculating the request limit. Move or remove old backups manually when a limit is reached.
 
 Create a new collection:
 

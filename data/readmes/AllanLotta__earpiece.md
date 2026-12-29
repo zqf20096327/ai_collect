@@ -46,7 +46,71 @@ Prefer to build it yourself? `git clone https://github.com/AllanLotta/earpiece.g
 
 `install.sh` links `earpiece` into `~/.local/bin`; if your shell can't find it, add that folder to your PATH: `export PATH="$HOME/.local/bin:$PATH"` (in `~/.zshrc`).
 
-Then, on a real call:
+### Start from the menu bar
+
+With a source build, run `earpiece menu` once. The headphones appear now and at login.
+Choose **Start Call** for a quick start, **Start Daily** for a meeting titled Daily, or
+**Call with Details…** to set the title, participants and spoken language. The menu
+alone leaves capture and AI workers off.
+
+During a call, the headphones menu shows elapsed time and the number of turns.
+Use **End and Save** to finish the transcript and recap. The waveform icon still
+brings back the floating panel. **Recent Calls** opens any of the five latest
+Markdown transcripts. **Open Calls Folder** goes to your configured folder.
+
+**Quit Menu Until Login** leaves an ongoing call alone. Run `earpiece menu` to
+bring the icon back or refresh it after changing paths, ports or Node versions.
+`earpiece menu --remove` disables the login item and keeps your calls.
+
+### Choose your view
+
+Switch from the waveform menu or the sliders button. The Mac remembers your choice.
+
+- **Full panel** has eight shortcuts, the current answer, an answer history menu,
+  a transcript and notes. The theme can follow the system or stay light or dark.
+- **Compact** keeps the suggested reply over the call. Hover to reveal the action
+  bar. It stays open while you type. Expand to restore the full panel.
+- **Island** opens by the camera on a new answer. Hover to read the transcript or
+  take notes. On a display without a notch it sits at the top center.
+
+Save a note with Return to include it in the meeting Markdown. Pinning keeps an
+answer in Notes for this session. For vocabulary corrections and speaker naming,
+open **Tools and history** from the sliders menu.
+
+### Adjust panel transparency
+
+Use the menu in the top right of the floating panel. **Glass** uses macOS
+Liquid Glass by default. **Clear** shows the window behind it without blur.
+**Focus** gives text a solid background. The choice also applies to the
+expanded notch island and persists on this Mac. The macOS **Reduce
+Transparency** setting temporarily forces Focus. Browser tabs use their own
+background.
+
+### Google Calendar and other work calendars
+
+1. In **Calendar** on your Mac, choose **Settings → Accounts → + → Google** and
+   sign in to your work account. Enable Calendars. Skip this step if your
+   calendar is already visible. [Google sync guide](https://support.google.com/calendar/answer/99358).
+2. Build from this checkout and run `earpiece menu` once, including after upgrading
+   an older menu. Click the headphones → **Connect Calendar…**, allow calendar
+   access and select the work calendar. No developer project or API key is needed.
+3. Choose **Start** beside the next meeting, or **Join and Start** to also open a
+   recognized Google Meet, Zoom or Teams link in your browser. The meeting
+   title, guest names available on the Mac and agenda are filled in automatically.
+   The conferencing service may still ask you to join.
+
+The **Calendar** submenu shows up to eight ongoing or upcoming meetings in the
+next seven days. All-day events, cancellations and invitations you declined are
+skipped. A meeting needs another participant or a recognized call link.
+Changes follow the Mac's calendar sync schedule. If your organization blocks
+calendar sync to macOS, manual starts still work.
+
+A small reminder appears five minutes before a meeting while the menu is
+running and idle. Choose 1, 5 or 10 minutes or turn reminders off. Nothing
+records until you click. Use **Calendar → Disconnect** to stop reading events.
+[What the AI receives](docs/PRIVACY.md#calendar-access).
+
+### Start from Terminal
 
 ```bash
 earpiece start --title "Sprint planning" --with "Maya, Diego"
@@ -150,6 +214,7 @@ Names and jargon go in `~/.earpiece/vocab.json` (hot-reloaded during the call). 
 | | |
 |---|---|
 | `earpiece setup` | Your profile, plus a checklist of requirements (Node, Claude Code login, macOS, app build) |
+| `earpiece menu [--remove]` | Enable the menu now and at login, or disable it |
 | `earpiece start [--title] [--with "Maya, Diego"] [--type planning] [--locale en-US] [--record] [--share-panel]` | Start a meeting: app + server + panel |
 | `earpiece stop` | End the meeting, write the recap, stop everything |
 | `earpiece status` | What's running, the current meeting, AI login state |

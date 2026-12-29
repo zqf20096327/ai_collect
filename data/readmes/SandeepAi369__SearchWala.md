@@ -18,7 +18,7 @@ any LLM or none.
 [![Glama MCP Server](https://glama.ai/mcp/servers/SandeepAi369/SearchWala/badges/score.svg)](https://glama.ai/mcp/servers/SandeepAi369/SearchWala)
 [![Release](https://img.shields.io/github/v/release/SandeepAi369/SearchWala?label=release&color=blue)](https://github.com/SandeepAi369/SearchWala/releases/latest)
 [![Rust](https://img.shields.io/badge/rust-100%25-orange?logo=rust)](https://www.rust-lang.org/)
-[![Tests](https://img.shields.io/badge/tests-360_passing-brightgreen)](docs/REFERENCE.md#testing)
+[![Tests](https://img.shields.io/badge/tests-410_passing-brightgreen)](docs/REFERENCE.md#testing)
 [![License](https://img.shields.io/badge/license-Apache%202.0-purple)](./LICENSE)
 [![Author](https://img.shields.io/badge/author-SandeepCH-0A7CFF?logo=github)](https://github.com/SandeepAi369)
 [![Stars](https://img.shields.io/github/stars/SandeepAi369/SearchWala?style=social)](https://github.com/SandeepAi369/SearchWala/stargazers)
@@ -41,6 +41,9 @@ any LLM or none.
   VS Code, Gemini CLI, Codex and more.
 - **Private by default.** It runs on your machine with no account, telemetry or
   search API key. Chats are saved locally and your LLM key stays in your browser.
+- **Speak your question.** [Voice typing](docs/REFERENCE.md#voice-typing-and-improve-query)
+  works through your browser, a private engine on your machine, or a speech model
+  of your choice. **Improve query** sharpens rough wording with your own LLM.
 
 ## Screenshots
 

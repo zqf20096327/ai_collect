@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  Chute is a free, open-source assistant that uses your computer for you.<br />
+  Chute is an open-source assistant that uses your computer for you.<br />
   Inspired by OpenAI’s Skydive, for Windows, macOS and Linux, with the AI model you choose.
 </p>
 
@@ -11,12 +11,13 @@
   <a href="https://chute.omnisyncfi.nl">Website</a> &nbsp;&nbsp;
   <a href="#download">Download</a> &nbsp;&nbsp;
   <a href="#models">Models</a> &nbsp;&nbsp;
+  <a href="docs/guide.md">Guide</a> &nbsp;&nbsp;
   <a href="#build-it-yourself">Build it yourself</a> &nbsp;&nbsp;
   <a href="SECURITY.md">Security</a>
 </p>
 
 > [!WARNING]
-> **This is an early alpha (`v0.7.x-alpha`) that can move your mouse and type for you.** It starts in preview, so nothing happens until you allow it. Stay with it, keep the block on dangerous commands on, and press **`Esc`** (or **`Ctrl/Cmd+Shift+Esc`**) to stop everything. You use it at your own risk: the authors are not liable for unintended actions or lost data.
+> **This is an early alpha (`v0.8.x-alpha`) that can move your mouse and type for you.** It starts in preview, so nothing happens until you allow it. Stay with it, leave it at **Sensible** or **Safe**, and press **`Esc`** (or **`Ctrl/Cmd+Shift+Esc`**) to stop everything. You use it at your own risk: the authors are not liable for unintended actions or lost data.
 
 ## What it does
 
@@ -29,7 +30,7 @@ Type or say what you want. Chute looks at the screen, clicks and types in your o
 - **It checks its own work.** When a task seems done, a second model looks at the screen. If you are not there yet, it says what to do next. Up to 12 steps, or as many as you set. When a click changes nothing, it tries another way.
 - **Change your mind halfway.** Click **Add a note** while it works. Enter uses it at the next step, **Change now** at once.
 - **It writes things down.** Ask it to read a page and save a summary: `.md`, `.txt` and `.json` files go to `~/Documents/Chute/`.
-- **It stays out of the way.** One bar at the top of the screen, or wherever you drag it. It rolls up into an orb, in eight styles, and comes back when it has a question. You choose how much it shows while it works.
+- **It stays out of the way.** One bar at the top of the screen, or wherever you drag it. It rolls up into an orb, in eight styles, and comes back when it has a question. You choose its size, and how much it shows while it works.
 
 You choose what it looks at, in the settings or with **`Ctrl/Cmd+Shift+M`**:
 
@@ -56,6 +57,8 @@ Talk to it, and talk over it. It stops when you do.
 
 - **You see your words while you’re still saying them.** Answers appear as captions on screen, and Chute’s own cursor shows what it is doing.
 - **Hands-free, if you like.** Have a conversation without touching anything, and interrupt whenever you want.
+- **Filters for the microphone.** From nothing at all to a noisy room, a soft voice, or only what is close by. Make your own with sliders, and hear the difference first. Each microphone remembers its own.
+- **Knows who is talking.** Let Chute learn your voice in half a minute, and it follows only you, also with a television on. It gets better at it while you talk, and can take your voice out of a television that is just as loud. Others in the house get their own memories, language and voice; your logins and permissions stay yours. Off until you turn it on, and all of it on your own computer.
 - **Ten kinds of voices.** Edge Neural v2, Groq Orpheus, Gemini TTS, ElevenLabs Flash v2.5, Cartesia Sonic 2, Deepgram Aura 2, OpenAI `gpt-4o-mini-tts`, and three that never leave your computer: Kokoro-82M, Piper and the voices of your system. It starts speaking after the first sentence.
 - **Speech recognition** with Web Speech, Groq, OpenAI or a local Whisper.
 
@@ -65,11 +68,23 @@ You do.
 
 <img src="docs/assets/asks.png" alt="Chute asks before it sends a message, and the text can be changed" width="100%" />
 
-- **It asks first.** Sending, publishing, paying and deleting need your yes, and you can change the text before it goes out.
+- **It asks first.** Unless you give it more freedom, sending, publishing, paying and deleting need your yes, and you can change the text before it goes out.
 - **It starts out only pretending.** Until you click **Preview only** in the bar, Chute shows what it would do and does nothing.
 - **It can take things back.** Undo one change or the whole task, where that is possible.
-- **It refuses some things.** Commands that wipe files and shortcuts that log you out are blocked, and it does not look at password managers and banks. You can change both.
+- **It refuses some things.** Commands that wipe files and shortcuts that log you out are blocked unless you choose **Permissive** or **God mode**, and it does not look at password managers and banks until you change that.
 - **Your keys stay yours.** They are encrypted on your computer, with Windows DPAPI, the macOS Keychain or the Linux Secret Service.
+
+You choose how free it is, in the settings under **Safety**:
+
+| Level | What Chute does |
+|---|---|
+| **Safe** | Stays out of everything you did not allow, and never pays |
+| **Sensible** (the default) | Asks once about new folders and devices, and every time before it sends, pays, deletes or runs a command in a terminal |
+| **On a leash** | Looks around freely, and asks before every change |
+| **Permissive** | Goes ahead, and only asks before paying, deleting for good, shutting down, and what the levels above block |
+| **God mode** | Asks nothing. It ends after an hour or when the computer locks, unless you choose otherwise, and never survives a restart |
+
+Make exceptions for folders, files, features, devices, apps and websites under **Permissions**, such as a folder it never touches. Your own “never” counts at every level, also in God mode. Only you can give Chute more freedom, in the settings: a model or a web page cannot. This is not a wall in the system, because a command in a terminal can reach any folder.
 
 The settings are sentences. Click the underlined words to change them, or type what you are looking for in the bar.
 
@@ -90,6 +105,7 @@ The settings are sentences. Click the underlined words to change them, or type w
 ## What it learns
 
 - **Explain it once.** Save a finished task under a name. Next time, saying the name is enough.
+- **It remembers what worked.** When a task worked, Chute keeps the steps, and the next time it goes without the detours. You can turn this off in the settings.
 - **Give it an app it has never seen.** Open **Skills**, then **Learn an app**: Chute looks at the app and writes a skill for it. Logic Pro, Final Cut Pro, browsers with simple games, web pages with dashboards, and reading and saving pages are already in there.
 - **Share what it learned.** Skills are JSON files you can export and import. The [Skill Hub](https://skills.chute.omnisyncfi.nl/api/skills) has those of other people, one click away, and you can add yours.
 - **It remembers what you tell it.** Preferences, facts, notes about apps and ways of working. Read and remove them under **What Chute knows**.
@@ -98,19 +114,23 @@ The settings are sentences. Click the underlined words to change them, or type w
 
 ## Download
 
-Everything is on the [releases page](https://github.com/RJ-14/chute/releases).
+There are three ways to get Chute. The code is the same for everyone, and stays open.
 
-| | File | Good to know |
+<p><a href="https://chute.omnisyncfi.nl/get"><img src="docs/assets/get.svg" alt="Get Chute ready to install, for $1.99" height="56" /></a></p>
+
+| | What you get | What it takes |
 |---|---|---|
-| **Windows** | `Chute-*-win-x64.exe` (NSIS Installer & Portable) | Windows 10/11 (x64). Uses native Win32 `EnumWindows` + `UIAutomation`. |
-| **macOS** | `Chute-*-mac-*.dmg` / `.zip` | macOS 13+. Not signed by Apple (see Gatekeeper note below). Grant **Accessibility** & **Screen Recording** permissions in System Settings. |
-| **Linux** | `Chute-*-linux-x86_64.AppImage` / `.deb` | X11 (`xdotool`) or Wayland (`ydotool`), with `python3-gi` and `gir1.2-atspi-2.0` to read what is in a window. Chute turns on the desktop's accessibility setting; restart a browser that was already open once, so that it shows its pages. |
+| **Build it yourself** | The newest Chute, for Windows, macOS and Linux | Free. A few tools and a terminal: [how to build it](docs/building.md) |
+| **[Get it ready to install](https://chute.omnisyncfi.nl/get)** | The newest Chute, for Windows, macOS and Linux | $1.99 once, less than a cup of tea. Nothing to build |
+| **Take 0.7.0** | An older Chute for Windows and Linux, ready to install | Free, on the [releases page](https://github.com/RJ-14/chute/releases). It keeps working, but gets no more updates and does not have the new voice features |
 
-**macOS says Chute is damaged.** It is not, but it is not signed by Apple either. Move Chute to Applications, then run this once in Terminal:
+**Why ask for anything?** I am not trying to get rich from this. Chute took a lot of work, and it needs hardware, subscriptions and more to keep going, like my other projects. The $1.99 covers a little of that. If you would rather not, or cannot, build it yourself with my blessing: it is the same Chute.
 
-```bash
-xattr -cr /Applications/Chute.app
-```
+**Good to know**
+
+- **Windows** 10 or 11, on 64-bit Intel and AMD. Windows may warn about an unknown publisher, because Chute has no paid certificate.
+- **macOS** 13 or later. Allow **Accessibility** and **Screen Recording** in System Settings.
+- **Linux** needs X11 with `xdotool`, or Wayland with `ydotool`. `python3-gi` and `gir1.2-atspi-2.0` let it read the controls. Restart a browser that was already open once.
 
 ## Before you jump
 
@@ -155,19 +175,15 @@ To let Chute click and type while you develop:
 - **Linux** needs one of these:
 
   ```bash
-  sudo apt install xdotool python3-pyatspi   # X11
-  sudo apt install ydotool python3-pyatspi   # Wayland
+  # X11
+  sudo apt install xdotool xclip x11-utils libgtk-3-bin python3-gi gir1.2-atspi-2.0
+  # Wayland
+  sudo apt install ydotool wl-clipboard libgtk-3-bin python3-gi gir1.2-atspi-2.0
   ```
 
 If your package manager skipped unpacking Electron, `pnpm dev` repairs it the first time.
 
-**Installers** end up in `release/`. Make each on its own system:
-
-```bash
-pnpm package:win
-CSC_IDENTITY_AUTO_DISCOVERY=false pnpm package:mac
-pnpm package:linux
-```
+To make an app you can install, follow [Building Chute](docs/building.md).
 
 **Models and voices on your own computer.** Install [Ollama](https://ollama.com/download), start it with `ollama serve`, and download a model such as `qwen2.5vl:3b` or `qwen2.5:7b` under **Thinking and voice**. For a voice, run a server such as [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) on `http://localhost:8880/v1` and choose Kokoro in the same place.
 
@@ -184,16 +200,13 @@ pnpm package:linux
 | `pnpm build` | Build the app without packaging it |
 | `pnpm package:win`, `:mac`, `:linux` | Make the installers |
 | `pnpm package:dir` | Make the app as a folder in `release/`, for a quick try |
-| `pnpm release:mac v0.7.0` | On a Mac, after GitHub made the draft release: test, build and add the Mac app, then make the release public |
-| `pnpm build:website` | Write the website from `website/src/` into `website/public/` |
-| `pnpm pictures` | Take the pictures in this readme and the icons of the website again, from the app’s own components |
 
 </details>
 
-How it is put together is in [docs/architecture.md](docs/architecture.md). Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Every feature, screen and setting is explained in [the guide](docs/guide.md). How it is put together is in [docs/architecture.md](docs/architecture.md). Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## By the same maker
 
 [**OmniSyncFi**](https://omnisyncfi.nl/?utm_source=chute_github&utm_medium=referral&utm_campaign=crosspromo): every floor, one beat. Play your PC, Mac, turntable, TV or FLAC files through every speaker in the house, perfectly in time, from your desk or iPhone. With LR4 crossovers, EQ and calibration by microphone. Made in the Netherlands.
 
-Chute has the [MIT License](LICENSE).
+The code of Chute has the [MIT License](LICENSE). The ready-made apps you pay for have [their own terms](LICENSE-READY-MADE.md): please do not share them.

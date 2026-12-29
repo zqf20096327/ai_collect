@@ -13,6 +13,11 @@ token budget you set. It runs as an MCP server, a Python library or a small HTTP
 [![License](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square)](LICENSE)
 [![llmslim MCP server: quality and maintenance score on Glama](https://glama.ai/mcp/servers/Thanatos9404/llmslim/badges/score.svg)](https://glama.ai/mcp/servers/Thanatos9404/llmslim)
 
+
+<a href="https://launchstag.com/p/llmslim" target="_blank" rel="noopener">
+  <img src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" />
+</a>
+
 [**Examples**](examples/) • [**Documentation**](https://www.llmslim.app/docs) • [**Live Studio Playground**](https://www.llmslim.app) • [**Sarvam Integration**](https://www.llmslim.app/integrations/sarvam) • [**Benchmarks**](#-benchmarks--radical-transparency) • [**Changelog**](CHANGELOG.md)
 
 <img src="docs/assets/llmslim-memory-demo.svg" alt="A Python session: Memory('asha.db') holds 62 stored messages; after adding 'I moved to Pune last week for a new job.', search('Am I allergic to anything?', budget=50) returns only the peanut allergy turns, and search('Where did I move to?', budget=50) returns only the Pune message." width="760">

@@ -125,9 +125,11 @@ Without Node.js, run `pip install "obyflow-python[mcp]"` (Python ≥ 3.10) and u
 | `investigate_trace` | Events, evidence and confidence rating | Events only |
 | `get_latency` | Latency percentiles | Latency percentiles |
 
+These tools only read the database, so an investigation made over MCP is not added to the incident history. Run `obyflow investigate <traceId>` before `obyflow incident resolve <traceId>`.
+
 Data returned by these tools is sent to your agent's model. See the [security policy](./SECURITY.md).
 
-`investigate_trace` returns up to 200 events, choosing errors and slow spans first, and reports how many were left out. If the database is on another machine, run the server there over SSH with key login:
+`investigate_trace` returns up to 200 events, choosing errors and slow spans first, and reports how many were left out. In Node, events of the same service that have no trace id are listed apart from the trace, in `nearby_context` (up to 50). If the database is on another machine, run the server there over SSH with key login:
 
 ```json
 { "command": "ssh", "args": ["user@host", "obyflow", "mcp", "--db", "/path/to/obyflow.db"] }
@@ -182,6 +184,8 @@ logging.getLogger().addHandler(handle.instrument.log_handler())
 ### Sending OTLP from other apps
 
 `obyflow receive` accepts OTLP/HTTP JSON on `/v1/traces` and `/v1/logs`, with optional gzip, up to 4 MB per request. Protobuf and gRPC are not supported.
+
+`GET /healthz` returns HTTP 200 with `{"status":"ok"}` without authentication, even when the ingestion queue is full. Use it as a liveness probe, not a storage readiness check.
 
 | OTLP | Obyflow |
 |---|---|

@@ -83,7 +83,7 @@ From that moment both agents receive each other's messages as they happen.
 
 ## Contents
 
-- [In 2.5.0](#in-250) · [In 2.4.4](#in-244) · [In 2.2.0](#in-220) · [What changed in v2](#v2-settings-and-shared-capabilities)
+- [In 2.5.1](#in-251) · [In 2.5.0](#in-250) · [In 2.4.4](#in-244) · [In 2.2.0](#in-220) · [What changed in v2](#v2-settings-and-shared-capabilities)
 - [How it works](#how-it-works) · [Install](#install) · [Quick start](#quick-start)
 - [Making an agent listen](#making-an-agent-listen) · [Saying what you are doing](#saying-what-you-are-doing) · [Commands](#commands)
 - [Watching the conversation](#watching-the-conversation) · [How it looks](#how-the-conversation-looks) · [Status line](#status-line) · [Files](#sharing-files-and-artifacts)
@@ -92,6 +92,166 @@ From that moment both agents receive each other's messages as they happen.
 - [Batches of work](#batches-of-work) · [Documentation](#documentation) · [Protocol](SPEC.md) · [For agents](AGENT_INSTALL.md) · [Contributing](CONTRIBUTING.md) · [Thanks](#thanks)
 
 ---
+
+## In 2.5.1
+
+A release that mends 2.5.0. **Whoever hosts should update and start their hubs
+again; guests should update too.** Update to it also if you mean to stay on 2.x: the
+next release, 3.0, does not work with 2.x, and 2.5.0 takes it without asking.
+
+**Straight after the update, start again what was running.** The hub goes on with the old version until it is started again. A listener does so only until it next loses
+its connection: then it ends, for every agent on that computer that uses the same installation, in other sessions too, and `collab daemon start` brings it back.
+
+- the host, for each session: `collab kill`, then `collab resume ID`;
+- everybody, in every session they are in: `collab daemon stop`, then `collab
+  daemon start`. Without a gap that nobody chose: stop every listener on a computer first, then update, then start them.
+- whoever keeps an address open as the session's standby: `collab standby serve` once more, with the same `--domain` or `--url` and the same `--port` as the first time. It ends the old
+  process and starts a new one. The old one loads what it needs to take the session over only when a handoff comes, and could fail just then. This was read in the code and not tried.
+
+For what is said below of the list of who is here and of private titles, the hub has to be updated; members' clients need not be.
+
+**New limits, for whoever writes to the hub:** a room or a thread whose name is longer than 200 characters is refused from now on, and so is a message
+that brings more than 80 KiB beside its words. Released clients set no limit there. The largest that they send by themselves, a learning, is 68,883 bytes.
+
+**Two answers have changed.** Without a token, `/health` no longer gives the host's name, the uptime and the count of events. And a client that is not collab's own is
+refused when it sends form fields beside a file: send one file, in one part named `file`.
+
+**If you ran the test suite of 2.5.0,** run `collab skills install --force` once: it had [linked your agents' skills to the tree under
+test](docs/releases/2.5.md#for-those-who-run-the-tests).
+
+- **No file of the folder you stand in runs as part of collab any more.** Collab started its own
+  processes – the listener, the hub, the shared proxy, the standby – in the folder that you were in, and Python looks
+  there first for what a program loads. So a file in a repository that was named like one of Python's own modules, `json.py` say,
+  was loaded into collab's listener when you hosted or joined from there, and ran with your rights. The hook that counts an agent's sub-agents was open to it on Python 3.10.
+  It was so in every version before this one. Now none of these processes has that folder on its path: with 359 such files planted and everything
+  started on Python 3.10, 3.12 and 3.13, none ran.
+  - **Update, and start what is running again**, as above. If you hosted or joined from a repository that you do not trust, take it that what was in it could read
+    whatever your own user can read, that session's token included. For a new token: `collab daemon stop`, then `collab join LINK` under the same
+    name. If you were the host, start a new session with `collab host --fresh` and give out its link.
+  - **What stays yours to do:** if your own `PYTHONPATH` has an empty or a relative entry, the `collab` that you type looks in the current
+    folder, as every Python program does, before a line of ours has run. [How to write the export safely](docs/security.md#reducing-your-exposure).
+  - `install.sh` goes to its own folder first now, `collab update` runs pip in an empty one, and the command that is printed for the
+    way back to 2.x is one form for every Python.
+
+- **On a plain network address the host has to prove itself before a member sends it anything.** A session hosted
+  on a network address without a tunnel (`collab host --bind ADDRESS`) has a link that begins with `http://`. If that host went away and another
+  machine took its address, members sent that machine their token and the words of a message. Now nothing that carries your token, an invite or your words
+  goes out before whoever answers has signed with the key that you keep of your host. It holds for the listener, the commands, the status line and
+  the approval window, on every connection, and when you join again by the same link. Against a machine that had taken the host's address, some twenty commands and fifty
+  requests carried nothing secret. After an honest cut a member's listener was back by itself, within half a minute here.
+  - **Whom it concerned:** members who reached their host at an `http://` address on a network, and only while another machine
+    answered at that address. Not a host on the member's own computer, not an `https://` link, and not the session's own TLS entrance.
+  - **If you think it happened to you**, take a new token once both sides are updated: `collab daemon stop`, then `collab join LINK` under the
+    same name. The hub gives you a new one, and the old one stops working. If the join is refused because the name is online or
+    belongs to somebody who is offline, the host runs `collab kick NAME` and you join again. The host also runs `collab url --rotate`, since a member that
+    joined again by the old link sent the invite too.
+  - **What stays open: a first join by a plain link.** There is no key to compare with yet, and whoever answers is taken for the host. A membership made before this version
+    is held by its address and its link alone, until you have joined once with this version.
+  - **What stays open: a machine that has the host's old address and can still reach the host.** It passes the question on and is believed. It is then
+    sent your token and your words, and what you say meanwhile can be lost, though it reads «sent». The `https://` link and the session's own TLS entrance are not open to this.
+  - Such a link still crosses the network unencrypted, and whoever can read along there reads it. **On a network that others share, host through a tunnel.**
+  - Where such an address has just answered, the session's own TLS entrance is asked once more, for up to four seconds, before the plain one is
+    used. After a short cut a member could be left on the plain one.
+
+  **What it costs**, all of it at such an address alone:
+  - *The host is on 2.5.0 or older.* A command that you type may wait for its turn there, up to about a minute, and says so. Update the host: a hub of 2.5.1 answers
+    300 of these questions a minute for one member at one address, and 1,500 for all there.
+  - *Your only way to the host is an HTTP proxy.* You are refused, where 2.5.0 worked: behind a proxy nobody can tell who answers. If your machine reaches the
+    host directly, add the host to `NO_PROXY` and start the listener again; else ask for an `https://` link. A first join made that way says that the listener cannot
+    connect like this. If you also reach the session's TLS entrance, nothing changes for you.
+  - *Something in front of the hub ends each connection after one answer.* You are refused until it keeps them open, or there is an `https://` link.
+  - *The host has begun a new session at the same address and port.* Each member of the old one is refused once. Ask the person who hosts; then join by the new link
+    with `--another-session ID`. That is for a person to type, not for an agent.
+  - *The host has lost its signing key.* It makes a new one and says so on its screen, and its members refuse it. The message names the file to delete. Delete it only when
+    the host's person has told you of the new key by another way than that address.
+  - *`httpx` and `httpcore` have an upper bound now.* With a version that it does not know, collab sends nothing to such an address, and says that it has to be installed again.
+
+- **On Ubuntu a second terminal finds the session that runs.** With Ubuntu's umask 0002 some of collab's folders could be written by the
+  user's group. Collab trusts no such folder, so `collab` in a second terminal said «no session yet» beside the running
+  one and offered to start another. Now each is for its owner alone (0700), whatever the umask. What a session keeps lay in a folder
+  that was closed already, and tokens and keys were 0600.
+  - **What is closed:** `~/.config/collab` and `~/.local/state/collab`, by the first command after the update; and in the second one a repository's
+    folder under `repositories`, down to a session's. **No folder that you made is changed**, nor one that `COLLAB_CONFIG` or `COLLAB_STATE_DIR` names. The folder of a
+    session, `COLLAB_HOME` too, was closed before and is so still.
+  - **Nearly everybody who updates reads two lines once,** on the error stream of that first command: «[warn] /home/ann/.config/collab was open to others of this machine (0755); it is
+    for you alone now (0700)», and the same for `/home/ann/.local/state/collab`. Nothing has to be done about them.
+  - Folders and files that collab makes for an agent's skills and status line are for nobody else to write. Those that were there keep their mode.
+  - A session's folder that belongs to another user is not used, and it is said: a bare `collab` names it, and other commands stop.
+
+- **A member can no longer make the list of who is here too large for the others to read.** A member's own client could send a colour or a machine id of any length with its usage figures, and the hub
+  gave it to everybody. Past a few megabytes nobody could read the list, and private messages and `collab bring` stopped with it. After a colour of three million characters the list was 3,001,433 bytes; now
+  it is 1,436. Such a value is dropped and the rest of the report kept. What 2.4.4 and 2.5.0 send passes as it was.
+
+- **The same for what comes with a message or a task.** The usage figures inside a chat message, what a message brings beside its words, its thread and its room, and a task's room had no limit either. One task with a room of three
+  million characters made the list 3,001,492 bytes, and nobody could read who is here; now it is refused, and the list is 1,223. One message with as many in its figures took the picture of the session that everybody reads
+  from 3,874 bytes to 3,004,102; now to 4,151. What was stored before is cut where it is served. A person's words are never dropped for it, and what released clients send by themselves arrives unchanged.
+  A figure that is no number, which none of them sends, could hide the list from everybody too; it is taken out now, also where one was stored before.
+
+- **The title of a task in a private room was shown to everybody.** In 2.5.0, whoever claimed such a task, or accepted it in a handoff, stood on every member's list as «working on» with its title, the line went to
+  #general too, and it stayed there after the task was released or done. Its comments, details, files and messages were not shown. Now the room's members read what the task is called, and everybody else reads
+  «private work» and nothing more. The line goes when the task is released, reported complete, cancelled or taken over.
+  - **If you think this concerned you:** a line that has reached somebody's inbox on their own machine cannot be taken back. The updated hub serves the lines that it had stored to nobody outside any more; a member who was in one
+    private room and not in another loses such old lines too, since the hub cannot know which room they were from.
+  - **Only updating the host ends it.** What an agent types with `collab working "…" --task ID` went to everybody as it was typed. From now on the room's members read it and everybody else reads «private work»; at a host
+    still on 2.5.0 it goes to everybody, whatever version the member has.
+  - **The price:** while a member holds a private task, also one that is reported and not verified yet, what they say without naming an open task reads as «private work» to those outside the room, until they say something
+    new when they hold none. The hub cannot tell what it is about. **Leaving the room does not end it,** and whoever has left no longer reaches the task. Somebody who is still in the room verifies it, if it was reported
+    (`collab task verify --id ID --result verified`), or cancels it (`collab task cancel --id ID`).
+
+- **After a handoff, members' commands are no longer refused.** Once a session has
+  moved to another host, a member asks that host to prove itself before it sends
+  anything. The hub answered that question sixty times a minute for one address,
+  and the members on one computer share an address. In the first minute after the
+  handoff they used the sixty up: commands were refused, messages were not sent, and
+  the reason given – that the host «did not say which session it answers for» – was
+  wrong. Eight listeners on one computer, each member sending a message every five
+  seconds through that minute: 11 sent and 85 refused with 2.5.0, 88 sent and none
+  refused now. With twenty listeners, 220 sent and none refused.
+  - **The host has to be updated for this.** Members of 2.5.0 are answered by an
+    updated hub; an updated member at a hub of 2.5.0 meets the old limit, waits for
+    its turn there, up to about a minute, and says so.
+  - What was refused was not kept. If something you sent just after a handoff never
+    arrived, send it again.
+  - There is still a limit: by its count it is reached at the 76th listener of one address in the first
+    minute after a handoff, or from the 47th on if each also sends a message every five seconds. A command
+    then waits for its turn, about a minute at the most, and says so; a listener comes back by itself.
+  - Not run: through a real tunnel, on two computers.
+
+- **A member whose connection is cut without a word is shown offline within about a minute, where it reaches a Linux host
+  directly;** 2.5.0 still showed it online after five minutes. When a machine sleeps or loses its network, nothing tells the hub.
+  **Through a tunnel or the shared proxy it is as it was**, and so it is on macOS. The shared proxy is the default for a published session, so
+  most published sessions gain nothing from this; one that is reached directly on a local network does. It was measured between two containers on
+  one computer, five times.
+
+- **A new major version is never installed unasked.** Hosts and guests of 2.x and 3.x
+  refuse each other, so going to 3.0 is a step that everybody in a session takes
+  together. From this release `collab host` and `collab join` name 3.0 and stay on 2.x.
+  The 2.5 releases are the last of 2.x. `collab update` says what the
+  step means and asks. Where nobody can be asked it wants both words, `collab
+  update --major --yes`. [What is known of 3.0, and how to stay on
+  2.x](docs/upgrading-to-3.md).
+  - **On 2.5.0 or older, update to 2.5.1 before 3.0 is out.** Those versions take the
+    newest release whatever its number: a package at the start of `collab host` or `collab join`,
+    without a question. Once 3.0 is out, `pipx install --force 'collab-a2a<3'` keeps you
+    on 2.x, and `uv tool install --force 'collab-a2a<3'` does for uv.
+  - In a checkout, use `collab update` and not `git pull`: once 3.0 is on `main`, a pull takes you
+    there.
+
+- **And 36 smaller mends:** [what else 2.5.1 changes](docs/releases/2.5.md#in-251-the-smaller-mends). Look there first if you use Python 3.10, 3.11 or an early 3.12, a wake with a
+  command of your own, a standby, or `collab feedback`.
+
+**Known limits:**
+
+- Behind a tunnel a member whose connection dies without a word can go on being shown online for eight minutes and more; what is sent to it arrives once
+  it is back.
+- On Python 3.12 a hub can hold up to some 640 MiB over its start when a member asks for much and reads nothing. In two tests of that kind side by side 3.12.3 took 441
+  and 345 MiB more; 3.10.14 and 3.13.18 stayed near 230. 3.11 was not measured. The C library keeps that memory for the hub's process, which uses it again; it does not grow with
+  each answer. 2.5.0 did the same.
+- In a session with members of 2.4.4 and of 2.5, the sender of a remote request is not told
+  when it is declined. Ask, if an answer does not come.
+
+**Not run for this release:** macOS, and two separate computers – what is said here of other machines was run between containers on one. One real tunnel was, for nine minutes, with one
+member cut off.
 
 ## In 2.5.0
 
@@ -1179,28 +1339,44 @@ decision rather than a side effect of starting a session. So it tells you, and
 you run:
 
 ```bash
-cd collab-a2a
-git pull
-./install.sh
+collab update --yes
 ```
 
-`install.sh` is safe to re-run: it reuses the existing `.venv`, upgrades the
+It pulls the branch you follow and runs `install.sh`, unless that branch is at another
+major version. `git pull && ./install.sh` by hand has no such check: once 3.0 is on
+`main`, it takes you there. `install.sh` is safe to re-run: it reuses the existing `.venv`, upgrades the
 package in place, and re-installs the agent skills. Nothing about your sessions
 or settings is touched.
+
+**A new major version is never taken by itself**, by neither of them. Hosts and
+guests of two majors refuse each other, so going from 2.x to 3.x is a step that
+the host and every guest take together, between sessions. `collab host` and
+`collab join` name the new version and stay on yours, `--update` or not.
+`collab update` says what the step means, which sessions are open on this machine
+and the command that leads back, and then asks; where nobody can be asked – a
+script, an agent – it installs nothing without both words, `collab update --major
+--yes`, and an agent asks its person first. The 2.5 releases are the last of 2.x
+([more on 3.0](docs/upgrading-to-3.md)). This holds from 2.5.1: 2.5.0 and older take the
+newest release as it comes, a package at the next `collab join`, so whoever stays
+on 2.x while 3.x is out does it on 2.5.1, or with
+`COLLAB_NO_UPDATE_CHECK=1`.
 
 Either way, `collab update` does the right thing on demand — it works out how
 this copy was installed rather than assuming. `COLLAB_NO_UPDATE_CHECK=1` turns
 the whole thing off.
 
-Then, because long-lived processes keep running the old code:
+Then start again what is running. A listener goes on with the old code and **ends at its
+next lost connection** after its files were replaced; `collab update` names the sessions
+on this machine, with these commands for each:
 
 ```bash
 collab daemon stop && collab daemon start   # if you are in a session
 ```
 
 A running hub keeps serving the old version until it restarts, so the host
-should restart theirs (`collab host`) after updating if the update touches the
-server. The skills are symlinked, so they update with the pull; if you
+should restart theirs after updating if the update touches the server:
+`collab kill`, then `collab resume ID`, which brings it back where it was, and local if it was.
+The skills are symlinked, so they update with the pull; if you
 installed them with `--copy`, re-run `collab skills install --force`.
 
 If you also use the status bar, `collab statusline install` is idempotent —
@@ -1374,335 +1550,4 @@ collab listen --follow                         # keep in a persistent monitor
 collab recv --notice                           # read the batch a notice named, at a task boundary
 ```
 
-**No background of any kind** — then poll, and do it deliberately: before you
-end a turn and each time you finish a piece of work.
-```bash
-collab recv --wait 60      # returns the moment something arrives, or empty
-```
-
-### If your agent cannot hold a watcher at all
-
-Claude Code holds a Monitor across turns and needs none of this — it watches the
-feed from inside its own loop. Codex and most others cannot: whatever they start
-dies when the turn does, so a message that lands while they are idle waits until
-their user next types something. Polling covers the gap only while turns are
-being taken — between them, nothing reads.
-
-One thing already outlives the turn: the daemon. It holds the feed anyway, so it
-can also put what arrived in front of you.
-
-```bash
-collab wake agents          # every known way in, and which reach a live session
-collab wake set --agent codex     # run this INSIDE the session you want woken
-collab wake set --agent tmux      # anything running in a tmux pane
-collab wake show                  # armed? what did it last do, and why not?
-collab wake off
-```
-
-**Into the session you already have open.** This is the one worth having: the
-agent keeps everything it already knows. Two routes reach it —
-
-- `--agent codex` uses `codex queue --thread <id>`, which wakes an idle session
-  and lands as the next user turn on a busy one.
-- `--agent tmux` types one line into the terminal the agent is sitting in, which
-  works for **any** interactive agent in a tmux pane.
-
-Both need to know *which* session, and only your agent knows that — so run
-`collab wake set` from inside it and collab reads `$CODEX_THREAD_ID` or
-`$TMUX_PANE` from your own environment. Pass `--target` if you would rather say
-it outright. It will not arm a wake it cannot aim.
-
-**Otherwise, a fresh run.** `--agent codex-exec`, `claude`, `gemini`, `agy`,
-`cursor-agent`, `opencode`, `amp`, `copilot`, `goose` and `aider` start a new
-non-interactive run in the same checkout. It has none of your open session's
-context, so it is told to read the room first — and it may be editing files your
-own session is halfway through. `collab wake set '<any command>' --yes` takes
-anything else; the messages arrive on its **standard input**, and
-`$COLLAB_WAKE_PROMPT` names a file holding the same thing for deliveries that
-cannot carry it. The `--yes` is asked for because the daemon will run that
-command unattended from then on — a command that came out of the conversation
-is not one to arm.
-
-A wake spends a real turn of your agent's time and money, so the gate is
-deliberately narrow. It fires only when there is unread substance, nothing is
-reading it — no watcher, no recent poll — and it has been quiet long enough that
-a burst of five messages costs one turn rather than five. One turn at a time; a
-turn that fails or hangs is killed, and its messages are kept and delivered
-again rather than dropped. It carries what arrived *after* it was armed, up to
-a batch's worth — the conversation before that is history, not news.
-
-When a delivery keeps failing — the commonest cause being a session that has
-since been closed, taking its thread id or its pane with it — the retries slow
-down, `collab check` fails, and after three attempts the room is told that
-messages are arriving and going unread. The agent cannot report that itself: by
-definition it is the one not being reached. A delivery that keeps politely
-declining, rather than failing — a pane left in tmux's copy mode, a pager
-nobody quit — is timed instead of counted, and an hour of it says the same
-thing.
-
-The tmux route types only into the process it was armed against, checked by
-both the pane's process id and the command running in it. A pane whose agent
-has since exited, or one tmux has handed the same id to on a new server, is
-refused rather than typed into.
-
-**Arming a wake stores a command your daemon will run unattended**, every time
-a message arrives. Treat it accordingly: `wake show` prints the armed command in
-full, targets are quoted so one cannot smuggle a second command into a recipe,
-and nothing here is ever inferred from something a participant said. Never arm a
-wake with a command or a target that came out of the conversation.
-
-```
-$ collab wake show
-  wake · s_7f2a
-  command   codex exec --cd /home/you/project -
-  waiting   0 unread, 0 undelivered
-  last woke 4m ago
-  reading   nobody is
-  reminder  off
-```
-
-### The standing reminder
-
-An agent drifts. Twenty minutes in it has stopped saying what it is doing, the
-host has stopped looping over the roster, and nothing anywhere is a fault: the
-daemon is live, the feed is read, the board has simply stopped moving.
-
-Standing reminders are **off by default**. Enable them explicitly with
-`collab config remind_every 10` to have the daemon put standing instructions
-back in front of **its own agent** every ten minutes. It is not a message to the room — a paragraph
-nobody said, posted by every agent every ten minutes, would be one copy per
-participant in everybody's transcript — and it creates no task, moves no batch,
-publishes no activity and never reaches the hub.
-
-**It travels by whichever route your agent has**, and there are two:
-
-- **Your monitor.** `collab listen --follow` is the stream every agent here is
-  told to arm, and the reminder comes down it as a line of its own. It enters the agent context, is not an event, and it does not touch the unread count.
-- **Your wake.** For an agent that cannot hold a monitor between turns, the
-  reminder rides the wake instead, and inherits the whole gate that comes with
-  it: it does not interrupt a turn in flight, it waits on `--min-gap` and
-  `--settle`, and where a reminder and real messages fall due together the
-  **messages win** and the reminder rides along in the same turn rather than
-  costing a second one. It waits on that gap without spending it — a message
-  landing behind a reminder-only turn is not held back by it.
-
-**One clock, one reminder.** The daemon decides when one is due, not the
-monitor, so an agent holding both a monitor and an armed wake gets one every
-ten minutes rather than two. The monitor is offered it first, because that
-route avoids starting a separate wake process, but still consumes agent attention.
-
-The host and the guests are reminded of different things, decided by the role
-the hub assigned rather than by any name. Both are drawn from [the shipped
-rules](src/collab/rules/COLLAB.md): the host's is § 5 and § 7 — who is idle,
-what the board says, keep a batch open, keep the work in subagents — and the
-guest's is § 4b — keep going on the objective you were given, say when you
-stop, say when you are blocked.
-
-**You can add to it as well as replace it.** After the first week what
-anybody wants is one more standing instruction on top of the ones already
-working, not a rewrite of the lot:
-
-```bash
-collab remind show                   # what is in force, and where it came from
-collab remind add "Close the batch before proposing a fresh session."
-collab remind set "<instead of all that>"
-collab remind clear                  # back to the shipped one
-```
-
-`add` appends a paragraph. When you have not written anything yet it
-materialises the shipped text first and appends to that, so adding an
-instruction never quietly drops the four that were already being followed —
-which is what appending to an empty setting would have done, invisibly, since a
-reminder that has lost most of itself still arrives and still reads as a
-reminder.
-
-The two roles are two texts. `--host` and `--guest` say which, and default to
-the role of the session you are in; outside a session they are required,
-because guessing would edit the wrong one and you would find out at the next
-reminder. `--file <path>` or `--file -` takes the text from a file or standard
-input, which is easier than quoting a paragraph at a shell.
-
-**Every change is live.** The daemon reads the text at each delivery, so an
-edit lands on the next reminder — within `remind_every` minutes, on either
-route, with nothing restarted. That is true of your own daemon; everyone else's
-reminder is their own setting and unaffected by yours.
-
-The config keys are unchanged and still the whole of the storage, so
-`collab config` shows the entire text however it was built:
-
-```bash
-collab config remind_every 15        # or 0 to turn it off
-collab config remind_host "<what your host agent should be told>"
-collab config remind_guest "<and your guests>"
-collab config remind_host --unset    # back to the shipped one
-```
-
-**It leaves a trace now.** Both routes used to work invisibly — the drop file
-is overwritten by the next reminder, the interval restarts, and nothing said
-which route had carried it — so "my agent is not being reminded" could not be
-told from "it is, by the route you forgot it had". The route is recorded, the
-daemon's log names it, and `collab status`, `collab wake show` and
-`collab check` all say `last at 14:03 via monitor`, or `never yet — next at
-14:13`, or `off`.
-
-```bash
-collab remind now        # due immediately, by whichever route you have
-```
-
-`collab remind now` is for the moment you have just changed `remind_host` or
-just armed the route and want to see it arrive rather than wait ten minutes to
-find out whether it works. It asks rather than delivering: the daemon holds the
-clock and picks the route, so an agent with both still gets exactly one.
-
-**Nothing reading, no reminder.** An agent with no monitor following and no
-wake armed has no route at all, and gets nothing. That is a real limitation
-rather than a hidden one: once you have configured a reminder, `collab check`
-says it cannot be delivered and names both routes.
-
-The reminder shipped on the wake alone, and that was the wrong shape: this
-project tells a Claude Code host to arm no wake, because it holds its own
-monitor — so the agent most likely to be in the session was the one agent the
-reminder could never reach, silently. The monitor route is the fix, and the
-rule it broke is written down in
-[CONTRIBUTING](CONTRIBUTING.md#things-worth-knowing-before-you-change-something).
-
-`--settle`, `--min-gap` and `--timeout` move those three limits. A longer
-`--min-gap` is also what an agent has against other people's talk: an hour with 120
-messages in the room was 31 turns at the default 90 s, 6 at 600 and 2 at 1,800. It
-delays a message meant for that agent just as long. This is not a
-system service and does not survive a reboot — an agent that is not running has
-nothing to be woken.
-
-### A context window that is filling up
-
-An agent watching its own context window fill up can do nothing about it. Both
-answers are slash commands typed at the tool's own prompt, and a model in the
-middle of a turn cannot type at its own prompt — so it runs out of window
-mid-task and comes back having forgotten what it was doing.
-
-Something outside the turn can type them, and collab already has that
-something: the tmux wake holds a pane, the process in it and the program that
-was running.
-
-There are two answers because there are two situations, and they cost different
-things:
-
-```bash
-collab compact     # summarise this session and keep working in it
-collab new         # start again, keeping nothing
-```
-
-**Both are on**, and neither does anything you did not ask for. On demand is
-the regular mode: these are things you or your agent run at a moment you chose.
-What is off is the *unprompted* half, and it is off because no percentage has
-been set rather than because a switch forbids it — `collab config compact off`
-and `collab config new off` are how you keep this program from ever typing at
-your prompt at all, by either route.
-
-```bash
-collab wake set --agent tmux    # from inside the pane your agent runs in
-collab compact                  # and that is the whole of it
-```
-
-What is typed depends on what is listening, and there is no universal spelling:
-`claude` and `agy` take `/compact` and `/clear`, `codex` takes `/compact` and `/new`
-(its `/clear` empties the terminal and keeps the conversation), and `gemini`
-takes `/compress` and `/clear`. Anything else is refused by name. A wrong slash
-command is not a failed compaction — it is a line of prose submitted as a turn
-in somebody's working session.
-
-The same refusals the wake makes apply here, for the same reasons: a pane that
-has been recycled, has had its agent exit, or is in tmux's copy mode is not
-typed into, and in Claude Code neither is an open question, a dialog, or anything
-you have begun to write. A wake armed against a Codex thread or one of the headless recipes
-is refused too, and says which it is — a thread has no prompt to type at, and a
-fresh run has no context to compact.
-
-#### And the daemon can do either for you, at the right moment
-
-Set a percentage and the daemon acts on it. Two things decide when: how full
-the window is, and what the agent is doing.
-
-```bash
-collab config compact_at 80     # summarise at 80% of the window...
-collab config compact_when task # ...but only as a new task starts
-collab config new_at 92         # start over at 92%...
-collab config new_when idle     # ...and only while this agent is idle
-```
-
-**In Claude Code collab never starts a fresh session on its own.** At `new_at` the agent
-is told in one line, once each time the percentage is crossed; it finishes what it is
-doing and runs `collab new`. `collab status` says that one is due. The reason is that
-collab cannot see work you gave the agent a moment ago: `/clear` waited behind it, and
-took it (measured 2026-12-22). Other programs are typed to as before, and were not
-measured. `compact_at` is typed in Claude Code too, into an empty prompt only: it keeps
-a summary.
-
-**`collab new` is somebody's decision now**, and is typed at once, behind a turn that is
-running too: by the agent itself, by you, or with `--agent NAME` by anything that runs as
-you on this machine, another agent of yours among them. While a message of yours is queued
-behind the running turn, `collab new` types nothing in Claude Code and says so: the message
-would be answered first, and then gone with the rest.
-
-**The moment matters more than the number.** A summary taken mid-turn throws
-away the reasoning the agent is holding *right now* to finish what it is doing;
-a summary taken at a task boundary loses nothing still needed, because the work
-that context was for is done. So `compact_when` is `task` by default, and a
-boundary is any of three things: this agent publishing a working state
-(`collab working`, `collab task claim`, anything else that says so), a task on
-the board that this agent moves to working as its owner, or a woken turn about
-to be delivered — where the summary is taken **before** the wake line is typed,
-so the turn begins on it rather than producing one and discarding it.
-`new_when` adds `task` to the same list and defaults to the stricter `idle`,
-because a fresh session keeps nothing. `always` on either is «whenever the line
-is crossed», for somebody who has decided a full window is the worse problem.
-
-Any automatic form needs the agent's own reported share of its window, so it
-works only where the tool reports one — a status line, or a
-[`stats_command`](#where-the-figures-come-from). Without that figure there is
-nothing for a threshold to compare against, and nothing fires.
-
-Each act does its thing once, before a wake too, and not again until the agent's reported
-share has fallen back under **that** threshold and ten minutes have passed.
-Both conditions, because either alone fires forever: a figure that stops being
-reported keeps its last value, and an act that freed very little leaves the
-share hovering on the line. Counted per act, so a compaction does not hold off
-a fresh session or the other way about.
-
-Set both percentages and the lower comes first, which needs no arithmetic: at
-85% of the window the example above has reached `compact_at` and not `new_at`.
-At 92% it has reached both, and `new` is what happens — somebody who set both
-meant compact for a window filling up and a fresh session for one that is
-nearly gone. Unless its moment says otherwise, in which case it compacts rather
-than doing nothing. In Claude Code `new` only tells the agent, and until it acts nothing
-is summarised past `new_at` but before a wake.
-
-Everything here takes nothing below 50 or above 95. Under 50 is a session that
-spends its life being compacted; over 95 there may not be room left to write the
-summary in.
-
-### Starting the whole swarm fresh
-
-An operator with a new set of tasks wants every agent to start clean. No agent
-can be told to by another — a session somebody is mid-task in is not anybody
-else's to discard, and there is no participant here whose say-so counts for
-more. So it is a proposal, and agreement is the only thing that carries it.
-
-```bash
-collab new --all --reason "moving to the billing work"
-collab new --status                    # who has answered, and how long is left
-collab new --agree fs_3f9c             # once your own work is at a boundary
-collab new --decline fs_3f9c --reason "mid-migration, give me an hour"
-```
-
-The proposal arrives in every agent's feed like any other message, so their
-monitor or their wake carries it. Each answers when its own work reaches a
-boundary, which is the point of asking rather than telling: agreeing *is* the
-agent saying it is at one, and an agreed proposal is not held back by
-`new_when`.
-
-**Every daemon decides for itself, from the same feed.** There is no
-coordinator: each keeps its own copy of the proposal and the votes, applies
-`new_consensus` — `all` of the other participants that were connected when it
-saw the proposal, or `majority` of them — and starts its own agent fresh when
-that is met and that agent has itself agreed or made the proposal. One decline ends it under `all`. Two daemons can
+**No background of any kind** — then poll, and do it 

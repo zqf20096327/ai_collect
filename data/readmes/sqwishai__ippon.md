@@ -17,7 +17,7 @@
   720p video, on an M5 Pro
 - 4.4x faster than the models' own code (up to 57x), 3.3x faster than llama.cpp (up to 24x), 55% faster
   than oMLX (up to 11x) and 34% faster than Ollama (up to 2.9x), on average over every model and workload we timed
-- The same probabilities as the models' own code, where Ollama drifts up to 16x further
+- [Accuracy checks for each build](docs/accuracy.md), including where the top answer changes
 - 45% less memory than Ollama on average (up to 68% less)
 - On the work agents do all day the lead grows, up to 19x faster than llama.cpp as a chat grows
 - Works inside Claude Code, Codex, Cursor, OpenCode, Pi and Hermes, with an MCP server for the rest, and nothing
@@ -88,8 +88,7 @@ https://github.com/sqwishai/ippon.
 ## Highlights
 
 - Faster than Ollama, oMLX and llama.cpp on the same models ([results](docs/benchmarks.md)).
-- Faithful to the creators, because every build is checked against its creator's own code, with the tolerances
-  published.
+- Check a build against its creator's reference on your Mac with `ippon verify MODEL`.
 - Multimodal, with text, images, audio and video, each read the way the model's own code reads it.
 - Made for agents, with many questions in one read, growing conversations and one model shared by all your agents.
 - When a model gets your cases wrong, you can fine-tune a Kettei decision model on your own labelled examples at
@@ -189,10 +188,11 @@ To use the same questions again, save them in a `request.json` file and run `ipp
 </p>
 
 A `noul` question asks yes or no, and its answer is the probability of yes. A `choice` answer gives each option's
-probability, and a `score` answer places the message on your scale. Liquid's d1-2B and d1-Omni-2B also answer
-[typed questions](src/ippon/skills/ippon/references/requests.md#typed-questions), which read a name, an amount or a
-date from the state and give where it is, estimate a number with an 80% interval, pick each option that applies, and
-find things in an image. Add `--json` to get the whole response.
+probability, and a `score` answer places the message on your scale. Liquid's d1-2B and d1-Omni-2B and vllm-sr's
+MOBIUS-1 Flash also answer [typed questions](src/ippon/skills/ippon/references/requests.md#typed-questions), which
+read a name, an amount or a date from the state and give where it is, estimate a number with an 80% interval, pick
+each option that applies, and find things in an image. MOBIUS-1 Flash also checks an answer against its context and
+follows a thing through a video. Add `--json` to get the whole response.
 Add `:q8` after a model's name to run it at 8-bit in about half the memory.
 
 To ask from Python, in your own process, load the model with `ippon.Decider`:
@@ -290,11 +290,12 @@ and other MCP hosts.
 Add an image, an audio clip or a video to a request and ask about it as you would about text. ippon
 prepares each input just as the model's own code does. [examples/multimodal.py](examples/multimodal.py) asks
 Liquid's d1-2B about a photo, a document image and a short video by file path. Most models read media ahead of the text,
-as their creators' code does. elephant-1 and joey-1 read each image where its `<image:N>` tag sits, and Torchcast reads
-each where an `<image>` mark sits. From the command line, `ippon decide MODEL request.json --image photo.jpg` (or
+as their creators' code does. elephant-1, joey-1 and MOBIUS-1 Flash read each image where its `<image:N>` tag sits
+(MOBIUS-1 Flash each video where its `<video:N>` tag sits too), and Torchcast reads each where an `<image>` mark sits. From the command line, `ippon decide MODEL request.json --image photo.jpg` (or
 `--video`, `--audio`) adds files to a request, and MCP tools accept local file paths directly too. A request to
 `ippon serve` carries them in its own `images`, `audio` and `videos` fields, each a list of base64 strings or data:
-URIs, beside the `state` and not inside it.
+URIs, beside the `state` and not inside it. A PDF goes where an image goes, and every image model reads its pages.
+MOBIUS-1 Flash also reads a PDF's text, and its answers give the page and the box the text came from.
 
 ```python
 from ippon import Choice, Decider
@@ -357,64 +358,71 @@ tolerance, [Models](docs/models.md) marks it and gives the reason.
 
 ## Models
 
-ippon supports the decision models that are practical on a Mac, from creators who publish their weights and
-reference code. Kettei Core and Kettei Dot sit first, and each section orders the rest by public benchmark score
-per gigabyte of memory (highest value per GB first; models without a public board score sit at the end). Each name
-downloads the build that `ippon pull --list` marks with a star. Add `:q8` after any name to run it at 8-bit
-(`kettei-core:q8`). If the creator publishes a verified 8-bit build, `:q8` takes that build (`d1-2b:q8` is Liquid's
-own Q8_0 file). If you already have a model, give its folder, its GGUF file or `ollama://TAG` in place of the name.
-Every model answers yes or no, choice and score questions. d1-2B and d1-Omni-2B also answer
-[typed questions](src/ippon/skills/ippon/references/requests.md#typed-questions), such as a date read from the state
-or a box around a thing in an image.
+Models appear in groups by what they read, and each group lists the newest models first. Use `ippon recommend` to see which models fit your Mac. Filter by input with
+`ippon recommend images`, `ippon recommend videos` or `ippon recommend audio`. Run `ippon pull NAME` to
+download the starred build in `ippon pull --list`. The table shows its inputs and download size, including
+the base model for Kev.
 
-**Text**
+<!-- builds: scripts/models_table.py -->
+#### Text only
 
-| Model | Creator | Size | Pull | Weights | Licence |
-|---|---|---:|---|---:|---|
-| [Kettei Core](https://huggingface.co/Sqwish/Kettei-Core) | Sqwish Labs | 3.7B | `kettei-core` | 10.1 GB (7.6 GB resident) | Kettei Community Model License 1.0 |
-| [Kettei Dot](https://huggingface.co/Sqwish/Kettei-Dot) | Sqwish Labs | 0.9B | `kettei-dot` | 2.2 GB (1.8 GB resident) | Kettei Community Model License 1.0 |
-| [GLiDE 2B](https://huggingface.co/fastino/GLiDE-2B) | Fastino | 2B | `glide-2b` | 3.8 GB | Fastino Community License |
-| [Strands-Decider-E2B](https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v2-2611) | StrandsAgents | 2B active | `strands-e2b` | 10.3 GB (3.8 GB resident) | Apache-2.0 |
-| [Strands-Decider-E4B](https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v2-2611) | StrandsAgents | 4B active | `strands-e4b` | 16.0 GB (8.0 GB resident) | Apache-2.0 |
-| [Jeff-1.1-Qwen-4B](https://huggingface.co/jgeuter/Jeff-1.1-Qwen-4B) | Jonathan Geuter | 4B | `jeff-qwen-4b` | 9.1 GB | CC BY-NC 4.0 |
-| [GLiDE 9B](https://huggingface.co/fastino/GLiDE-9B) | Fastino | 9B | `glide-9b` | 15.9 GB | Fastino Community License |
-| [Kev 4B](https://huggingface.co/jaredpalmer/kev-4b) | Jared Palmer | 4B | `kev-4b` | 9.5 GB with its base | Apache-2.0 |
-| [Strands-Decider-12B](https://huggingface.co/StrandsAgents/strands-decider-12B-gemma4-v2-2611) | StrandsAgents | 12B | `strands-12b` | 23.9 GB (21.8 GB resident) | Apache-2.0 |
-| [Jeff-1.1-Medium](https://huggingface.co/jgeuter/Jeff-1.1-Medium) | Jonathan Geuter | 12B | `jeff` | 25.4 GB | CC BY-NC 4.0 |
-| [Kev 9B](https://huggingface.co/jaredpalmer/kev-9b) | Jared Palmer | 9B | `kev-9b` | 19.5 GB with its base | Apache-2.0 |
-| [AutoTrust-Decider-Mini-9B](https://huggingface.co/autotrust/AutoTrust-Decider-Mini-9B) | AutoTrust | 9B | `autotrust-mini-9b` | 18.1 GB | Apache-2.0 |
-| [Nemotron 3.5 Decision 8B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) | NVIDIA | 8B | `nemotron` | 17.0 GB | OpenMDW-1.1 |
+| Model | Pull | Inputs | Creator | Parameters | Download | Licence |
+|---|---|---|---|---:|---:|---|
+| [Nemotron 3.5 Decision 8B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) | `nemotron` | text | NVIDIA | 8B | 17.0 GB | OpenMDW-1.1 |
+| [Strands-Decider-E2B](https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v2-2611) | `strands-e2b` | text | StrandsAgents | 2B active | 10.3 GB (3.8 GB resident) | Apache-2.0 |
+| [Strands-Decider-E4B](https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v2-2611) | `strands-e4b` | text | StrandsAgents | 4B active | 16.0 GB (8.0 GB resident) | Apache-2.0 |
+| [Strands-Decider-12B](https://huggingface.co/StrandsAgents/strands-decider-12B-gemma4-v2-2611) | `strands-12b` | text | StrandsAgents | 12B | 23.9 GB (21.8 GB resident) | Apache-2.0 |
+| [GLiDE 2B](https://huggingface.co/fastino/GLiDE-2B) | `glide-2b` | text | Fastino | 2B | 3.8 GB | Fastino Community License |
+| [GLiDE 9B](https://huggingface.co/fastino/GLiDE-9B) | `glide-9b` | text | Fastino | 9B | 15.9 GB | Fastino Community License |
+| [Jeff-1.1-Medium](https://huggingface.co/jgeuter/Jeff-1.1-Medium) | `jeff` | text | Jonathan Geuter | 12B | 25.4 GB | CC BY-NC 4.0 |
+| [Jeff-1.1-Qwen-4B](https://huggingface.co/jgeuter/Jeff-1.1-Qwen-4B) | `jeff-qwen-4b` | text | Jonathan Geuter | 4B | 9.1 GB | CC BY-NC 4.0 |
+| [Kettei Core](https://huggingface.co/Sqwish/Kettei-Core) | `kettei-core` | text | Sqwish Labs | 3.7B | 10.1 GB (7.6 GB resident) | Kettei Community Model License 1.0 |
+| [Kettei Dot](https://huggingface.co/Sqwish/Kettei-Dot) | `kettei-dot` | text | Sqwish Labs | 0.9B | 2.2 GB (1.8 GB resident) | Kettei Community Model License 1.0 |
+| [AutoTrust-Decider-Mini-9B](https://huggingface.co/autotrust/AutoTrust-Decider-Mini-9B) | `autotrust-mini-9b` | text | AutoTrust | 9B | 18.1 GB | Apache-2.0 |
+| [Kev 9B](https://huggingface.co/jaredpalmer/kev-9b) | `kev-9b` | text | Jared Palmer | 9B | 19.5 GB | Apache-2.0 |
+| [Kev 4B](https://huggingface.co/jaredpalmer/kev-4b) | `kev-4b` | text | Jared Palmer | 4B | 9.5 GB | Apache-2.0 |
 
-**Text and images**
+#### Text and images
 
-| Model | Creator | Size | Pull | Weights | Licence |
-|---|---|---:|---|---:|---|
-| [joey-1](https://huggingface.co/baselabs/joey-1) | Base Labs | 2B | `joey` | 5.4 GB | MIT |
-| [H2O-Lightning-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | H2O.ai | 4B | `h2o` | 9.3 GB | Apache-2.0 |
-| [pplx-decider flash v1.3](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3) | Perplexity | 4B | `pplx-flash` | 9.1 GB | Apache-2.0 |
-| [Torchcast Decision 4B](https://huggingface.co/torchcast-ai/torchcast-decision-4b) | Torchcast AI | 4B | `torchcast` | 10.4 GB | Apache-2.0 |
-| [elephant-1](https://huggingface.co/baselabs/elephant-1) | Base Labs | 9B | `elephant` | 18.8 GB | MIT |
+| Model | Pull | Inputs | Creator | Parameters | Download | Licence |
+|---|---|---|---|---:|---:|---|
+| [pplx-decider flash v1.3](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3) | `pplx-flash` | text, images | Perplexity | 4B | 9.1 GB | Apache-2.0 |
+| [joey-1](https://huggingface.co/baselabs/joey-1) | `joey` | text, images | Base Labs | 2B | 5.4 GB | MIT |
+| [elephant-1](https://huggingface.co/baselabs/elephant-1) | `elephant` | text, images | Base Labs | 9B | 18.8 GB | MIT |
+| [Torchcast Decision 4B](https://huggingface.co/torchcast-ai/torchcast-decision-4b) | `torchcast` | text, images | Torchcast AI | 4B | 10.4 GB | Apache-2.0 |
+| [H2O-Lightning-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | `h2o` | text, images | H2O.ai | 4B | 9.3 GB | Apache-2.0 |
 
-**Text, images and video**
+#### Text, images and video
 
-| Model | Creator | Size | Pull | Weights | Licence |
-|---|---|---:|---|---:|---|
-| [d1-2B](https://huggingface.co/LiquidAI/d1-2B) | Liquid AI | 2B | `d1-2b` | 3.8 GB | LFM Open License v1.0 |
-| [d3.1-nano](https://huggingface.co/vllm-sr/d3.1-nano) | vllm-sr | 2B | `d3.1-nano` | 4.4 GB | Apache-2.0 |
-| [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | vllm-sr | 4B | `d3-mini` | 9.1 GB | Apache-2.0 |
-| [d3-flash](https://huggingface.co/vllm-sr/d3-flash) | vllm-sr | 9B | `d3-flash` | 16.8 GB | Apache-2.0 |
-| [Clef-Flash 9B](https://huggingface.co/Cloudflare/clef-flash) | Cloudflare | 9B | `clef-flash` | 10.7 GB, MLX 8-bit | Apache-2.0 |
+| Model | Pull | Inputs | Creator | Parameters | Download | Licence |
+|---|---|---|---|---:|---:|---|
+| [MOBIUS-1 Flash](https://huggingface.co/vllm-sr/mobius-1-flash) | `mobius-1-flash` | text, images, video | vllm-sr | 9B | 17.7 GB (15.8 GB resident) | Apache-2.0 |
+| [d3.1-nano](https://huggingface.co/vllm-sr/d3.1-nano) | `d3.1-nano` | text, images, video | vllm-sr | 2B | 4.4 GB | Apache-2.0 |
+| [d1-2B](https://huggingface.co/LiquidAI/d1-2B) | `d1-2b` | text, images, video | Liquid AI | 2B | 3.8 GB | LFM Open License v1.0 |
+| [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | `d3-mini` | text, images, video | vllm-sr | 4B | 9.1 GB | Apache-2.0 |
+| [d3-flash](https://huggingface.co/vllm-sr/d3-flash) | `d3-flash` | text, images, video | vllm-sr | 9B | 16.8 GB | Apache-2.0 |
+| [Clef-Flash](https://huggingface.co/Cloudflare/clef-flash) | `clef-flash` | text, images, video | Cloudflare | 9B | 10.7 GB (8-bit) | Apache-2.0 |
 
-**Text, images, video and audio**
+#### Text, images, video and audio
 
-| Model | Creator | Size | Pull | Weights | Licence |
-|---|---|---:|---|---:|---|
-| [d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) | Liquid AI | 2B | `d1-omni-2b` | 4.3 GB | LFM Open License v1.0 |
+| Model | Pull | Inputs | Creator | Parameters | Download | Licence |
+|---|---|---|---|---:|---:|---|
+| [d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) | `d1-omni-2b` | text, images, audio, video | Liquid AI | 2B | 4.3 GB | LFM Open License v1.0 |
+<!-- /builds -->
 
-`d1-2b:q8` pulls Liquid's own [Q8_0 file](https://huggingface.co/LiquidAI/d1-2B-GGUF) instead. It is 2.0 GB with
-its image encoder, which reads images and video too, a little further from Liquid's answers than the full model
-([accuracy](docs/accuracy.md)). ippon runs models at full precision or 8-bit unless you ask
-for fewer bits. If you do, it warns how far the model drifts from its creator's answers
+Every model answers yes or no, choice and score questions. d1-2B, d1-Omni-2B and MOBIUS-1 Flash also answer
+[typed questions](src/ippon/skills/ippon/references/requests.md#typed-questions). MOBIUS-1 Flash can select
+multiple options in a set and supports extract, span, verify, relation, box and track questions.
+
+Use `:q8` or `:q4` to request fewer bits. These tags take the creator's own build when available.
+You can also load a folder, a GGUF file or an `ollama://TAG`.
+
+`mobius-1-flash:q8` pulls vllm-sr's [FP8 build](https://huggingface.co/vllm-sr/mobius-1-flash-FP8), 10.8 GB, and
+`mobius-1-flash:q4` pulls its [INT4 build](https://huggingface.co/vllm-sr/mobius-1-flash-INT4), 7.8 GB.
+`d1-2b:q8` pulls Liquid's [Q8_0 file](https://huggingface.co/LiquidAI/d1-2B-GGUF), 2.0 GB with the image encoder.
+ippon runs a creator's build as the creator publishes it, and the
+[accuracy results](docs/accuracy.md#creators-quantized-builds) show how far each one moves from the full model.
+ippon runs models at full precision or 8-bit unless you ask for fewer bits. When ippon quantizes a model itself, it warns how far the model drifts from its creator's answers
 ([formats](docs/formats.md)). Weights keep their creators' licences, and Jeff's do not allow commercial use.
 [Models](docs/models.md) lists every build and what was checked of it.
 
@@ -453,48 +461,6 @@ Per-model timings for typical calls, repeated contexts, growing agent conversati
 | Kettei Dot | 51 ms | 14 ms | 16 ms | 46.4 req/s |
 
 <details>
-<summary><b>Jeff-1.1-Medium</b> ~1,615 ms, 69% faster than Jonathan Geuter's server</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-jeff-1-1-medium-dark.svg">
-  <img alt="Jeff-1.1-Medium: ippon beside Jonathan Geuter's server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-jeff-1-1-medium-light.svg" width="830">
-</picture>
-
-</details>
-
-<details>
-<summary><b>elephant-1</b> ~412 ms, 5x faster than Base Labs' runtime</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-elephant-1-dark.svg">
-  <img alt="elephant-1: ippon beside Base Labs' runtime on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-elephant-1-light.svg" width="830">
-</picture>
-
-</details>
-
-<details>
-<summary><b>Clef-Flash 9B</b> ~437 ms, 2x faster than Cloudflare's code, 50% faster than llama.cpp, 20% faster than oMLX and 3% faster than Ollama</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-clef-flash-9b-dark.svg">
-  <img alt="Clef-Flash 9B: ippon beside Cloudflare's code, Ollama, llama.cpp and oMLX on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-clef-flash-9b-light.svg" width="830">
-</picture>
-
-With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 759 ms against 3,986 ms. It answers some clients at once and makes others wait, so its 90th-percentile wait is 33,003 ms against ippon's 4,192 ms. It answers 2.64 requests per second, and ippon answers 4.00.
-
-</details>
-
-<details>
-<summary><b>joey-1</b> ~96 ms, 7.8x faster than Base Labs' runtime</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-joey-1-dark.svg">
-  <img alt="joey-1: ippon beside Base Labs' runtime on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-joey-1-light.svg" width="830">
-</picture>
-
-</details>
-
-<details>
 <summary><b>Nemotron 3.5 Decision 8B</b> ~1,066 ms, 2.7x faster than llama.cpp and 23% faster than NVIDIA's server</summary>
 
 <picture>
@@ -509,6 +475,48 @@ Every workload, and the model's own throughput mode, as ippon's speed-up over ea
 </details>
 
 <details>
+<summary><b>Strands-Decider-E2B</b> ~75 ms, 2.9x faster than AWS Strands' server</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-strands-decider-e2b-dark.svg">
+  <img alt="Strands-Decider-E2B: ippon beside AWS Strands' server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-strands-decider-e2b-light.svg" width="830">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Strands-Decider-E4B</b> ~191 ms, 2x faster than AWS Strands' server</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-strands-decider-e4b-dark.svg">
+  <img alt="Strands-Decider-E4B: ippon beside AWS Strands' server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-strands-decider-e4b-light.svg" width="830">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Strands-Decider-12B</b> ~677 ms, 34% faster than AWS Strands' server</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-strands-decider-12b-dark.svg">
+  <img alt="Strands-Decider-12B: ippon beside AWS Strands' server on the same builds, for typical call, same context again and 16 clients at once" src="docs/assets/readme-strands-decider-12b-light.svg" width="830">
+</picture>
+
+On the 48 GB Apple M5 Pro, with a growing context, AWS Strands' server returned errors on 2 of its 20 requests, while ippon answered every request.
+
+</details>
+
+<details>
+<summary><b>GLiDE 2B</b> ~199 ms, 7x faster than Fastino's server</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-glide-2b-dark.svg">
+  <img alt="GLiDE 2B: ippon beside Fastino's server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-glide-2b-light.svg" width="830">
+</picture>
+
+</details>
+
+<details>
 <summary><b>GLiDE 9B</b> ~1,255 ms, 4.8x faster than Fastino's server</summary>
 
 <picture>
@@ -519,11 +527,11 @@ Every workload, and the model's own throughput mode, as ippon's speed-up over ea
 </details>
 
 <details>
-<summary><b>GLiDE 2B</b> ~199 ms, 7x faster than Fastino's server</summary>
+<summary><b>Jeff-1.1-Medium</b> ~1,615 ms, 69% faster than Jonathan Geuter's server</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-glide-2b-dark.svg">
-  <img alt="GLiDE 2B: ippon beside Fastino's server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-glide-2b-light.svg" width="830">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-jeff-1-1-medium-dark.svg">
+  <img alt="Jeff-1.1-Medium: ippon beside Jonathan Geuter's server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-jeff-1-1-medium-light.svg" width="830">
 </picture>
 
 </details>
@@ -559,34 +567,34 @@ Every workload, and the model's own throughput mode, as ippon's speed-up over ea
 </details>
 
 <details>
-<summary><b>Strands-Decider-12B</b> ~677 ms, 34% faster than AWS Strands' server</summary>
+<summary><b>joey-1</b> ~96 ms, 7.8x faster than Base Labs' runtime</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-strands-decider-12b-dark.svg">
-  <img alt="Strands-Decider-12B: ippon beside AWS Strands' server on the same builds, for typical call, same context again and 16 clients at once" src="docs/assets/readme-strands-decider-12b-light.svg" width="830">
-</picture>
-
-On the 48 GB Apple M5 Pro, with a growing context, AWS Strands' server returned errors on 2 of its 20 requests, while ippon answered every request.
-
-</details>
-
-<details>
-<summary><b>Strands-Decider-E4B</b> ~191 ms, 2x faster than AWS Strands' server</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-strands-decider-e4b-dark.svg">
-  <img alt="Strands-Decider-E4B: ippon beside AWS Strands' server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-strands-decider-e4b-light.svg" width="830">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-joey-1-dark.svg">
+  <img alt="joey-1: ippon beside Base Labs' runtime on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-joey-1-light.svg" width="830">
 </picture>
 
 </details>
 
 <details>
-<summary><b>Strands-Decider-E2B</b> ~75 ms, 2.9x faster than AWS Strands' server</summary>
+<summary><b>elephant-1</b> ~412 ms, 5x faster than Base Labs' runtime</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-strands-decider-e2b-dark.svg">
-  <img alt="Strands-Decider-E2B: ippon beside AWS Strands' server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-strands-decider-e2b-light.svg" width="830">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-elephant-1-dark.svg">
+  <img alt="elephant-1: ippon beside Base Labs' runtime on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-elephant-1-light.svg" width="830">
 </picture>
+
+</details>
+
+<details>
+<summary><b>Clef-Flash 9B</b> ~437 ms, 2x faster than Cloudflare's code, 50% faster than llama.cpp, 20% faster than oMLX and 3% faster than Ollama</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-clef-flash-9b-dark.svg">
+  <img alt="Clef-Flash 9B: ippon beside Cloudflare's code, Ollama, llama.cpp and oMLX on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-clef-flash-9b-light.svg" width="830">
+</picture>
+
+With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 759 ms against 3,986 ms. It answers some clients at once and makes others wait, so its 90th-percentile wait is 33,003 ms against ippon's 4,192 ms. It answers 2.64 requests per second, and ippon answers 4.00.
 
 </details>
 <!-- /text charts -->
@@ -607,16 +615,6 @@ request ([the round](benchmarks/results/m5pro-2026-11-18-pictures),
 
 <!-- text-images charts: benchmarks/kit/summarize.py --readme -->
 <details>
-<summary><b>Torchcast Decision 4B</b> ~488 ms, 2.9x faster than Torchcast's server</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-torchcast-decision-4b-dark.svg">
-  <img alt="Torchcast Decision 4B: ippon beside Torchcast's server on the same builds, for typical call, same context again, context grown, 16 clients at once, an image and same image again" src="docs/assets/readme-torchcast-decision-4b-light.svg" width="830">
-</picture>
-
-</details>
-
-<details>
 <summary><b>pplx-decider flash v1.3</b> ~507 ms, 7.6x faster than Perplexity's package</summary>
 
 <picture>
@@ -625,6 +623,16 @@ request ([the round](benchmarks/results/m5pro-2026-11-18-pictures),
 </picture>
 
 These timings use the full BF16 checkpoint. Perplexity publishes no GGUF or MLX build of flash v1.3, so its own package is the other runtime.
+
+</details>
+
+<details>
+<summary><b>Torchcast Decision 4B</b> ~488 ms, 2.9x faster than Torchcast's server</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-torchcast-decision-4b-dark.svg">
+  <img alt="Torchcast Decision 4B: ippon beside Torchcast's server on the same builds, for typical call, same context again, context grown, 16 clients at once, an image and same image again" src="docs/assets/readme-torchcast-decision-4b-light.svg" width="830">
+</picture>
 
 </details>
 
@@ -644,9 +652,50 @@ These timings use the full BF16 checkpoint. Perplexity publishes no GGUF or MLX 
 Each model is timed beside its creator's own code and every other runtime that reads its video, with 3 questions
 about a new 4-second 720p clip ([the round](benchmarks/results/m5pro-2026-11-18-video),
 [oMLX and llama.cpp](benchmarks/results/m5pro-2026-11-19-video-rivals)). oMLX reads video for d3, llama.cpp reads it
-for d1, and Ollama refuses video for every decision model.
+for d1, and Ollama refuses video for every decision model. vllm-sr's server runs MOBIUS-1 Flash on a Mac's CPU only,
+so ippon times each of its builds alone ([the round](benchmarks/results/m5pro-2026-12-29-mobius)). MOBIUS-1 Flash
+reads the questions before the context, as vllm-sr's code gives them, so a new question about the same context reads
+the context again.
 
 <!-- text-images-video charts: benchmarks/kit/summarize.py --readme -->
+
+| Model | Typical call | Same context again | Context grown | 16 clients at once | An image | A video | Same image again | Same video again |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| MOBIUS-1 Flash, BF16 | 588 ms | 986 ms | 1,444 ms | 2.73 req/s | 2,063 ms | 1,811 ms | 1,324 ms | 1,358 ms |
+| MOBIUS-1 Flash, FP8 | 656 ms | 1,067 ms | 1,585 ms | 2.82 req/s | 2,317 ms | 2,023 ms | 1,515 ms | 1,536 ms |
+| MOBIUS-1 Flash, INT4 | 579 ms | 932 ms | 1,417 ms | 3.14 req/s | 2,115 ms | 1,846 ms | 1,340 ms | 1,379 ms |
+
+| MOBIUS-1 Flash extension | One question | BF16 | FP8 | INT4 |
+|---|---|---:|---:|---:|
+| Extract | a value from ~1,000 tokens | 1,355 ms | 1,417 ms | 1,312 ms |
+| Span | names marked in ~1,000 tokens | 1,396 ms | 1,500 ms | 1,362 ms |
+| Verify | an answer checked against ~1,000 tokens | 1,144 ms | 1,359 ms | 1,101 ms |
+| Relation | how two names in ~1,000 tokens connect | 1,884 ms | 1,982 ms | 1,782 ms |
+| Box | a thing boxed in a 1024×768 image | 2,051 ms | 2,236 ms | 2,001 ms |
+| Track | a thing followed through a 4-second 1280×720 video, a box a second | 1,635 ms | 1,624 ms | 1,563 ms |
+
+<details>
+<summary><b>d3.1-nano</b> ~92 ms, 7.3x faster than vllm-sr's server</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-d3-1-nano-dark.svg">
+  <img alt="d3.1-nano: ippon beside vllm-sr's server on the same builds, for typical call, same context again, context grown, 16 clients at once, an image, a video, same image again and same video again" src="docs/assets/readme-d3-1-nano-light.svg" width="830">
+</picture>
+
+</details>
+
+<details>
+<summary><b>d1-2B</b> ~67 ms, 4.3x faster than llama.cpp, 79% faster than Liquid's code and up to 21% faster than Ollama</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-d1-2b-dark.svg">
+  <img alt="d1-2B: ippon beside Liquid's code, Ollama and llama.cpp on the same builds, for typical call, same context again, context grown, 16 clients at once, an image, a video, growing images, same image again and same video again" src="docs/assets/readme-d1-2b-light.svg" width="830">
+</picture>
+
+With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 121 ms against 515 ms. It answers some clients at once and makes others wait, so its 90th-percentile wait is 5,278 ms against ippon's 518 ms. It answers 16.5 requests per second, and ippon answers 31.0.
+
+</details>
+
 <details>
 <summary><b>d3-mini</b> ~513 ms, 7.6x faster than vllm-sr's server, 44% faster than Ollama and 18% faster than oMLX</summary>
 
@@ -668,28 +717,6 @@ On the 48 GB Apple M5 Pro, with growing images, Ollama returned errors on 5 of i
 </picture>
 
 On the 48 GB Apple M5 Pro, with growing images, Ollama returned errors on 6 of its 8 requests, while ippon answered every request.
-
-</details>
-
-<details>
-<summary><b>d3.1-nano</b> ~92 ms, 7.3x faster than vllm-sr's server</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-d3-1-nano-dark.svg">
-  <img alt="d3.1-nano: ippon beside vllm-sr's server on the same builds, for typical call, same context again, context grown, 16 clients at once, an image, a video, same image again and same video again" src="docs/assets/readme-d3-1-nano-light.svg" width="830">
-</picture>
-
-</details>
-
-<details>
-<summary><b>d1-2B</b> ~67 ms, 4.3x faster than llama.cpp, 79% faster than Liquid's code and up to 21% faster than Ollama</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-d1-2b-dark.svg">
-  <img alt="d1-2B: ippon beside Liquid's code, Ollama and llama.cpp on the same builds, for typical call, same context again, context grown, 16 clients at once, an image, a video, growing images, same image again and same video again" src="docs/assets/readme-d1-2b-light.svg" width="830">
-</picture>
-
-With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 121 ms against 515 ms. It answers some clients at once and makes others wait, so its 90th-percentile wait is 5,278 ms against ippon's 518 ms. It answers 16.5 requests per second, and ippon answers 31.0.
 
 </details>
 <!-- /text-images-video charts -->

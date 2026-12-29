@@ -142,7 +142,7 @@
 
 <a name="category-2"></a>
 
-<h2>通用助手与智能搜索 <sub>(105)</sub></h2>
+<h2>通用助手与智能搜索 <sub>(106)</sub></h2>
 
 <table>
     <thead>
@@ -590,6 +590,11 @@
         <td>🔑 </td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ca8963d947bf19f189f5efea.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://wikg1018.github.io/FreeSeekApp/about">FreeSeek 畅聊</a></td>
+        <td>🆕开源 AI 聊天客户端，支持导入旧聊天备份、使用自有模型 API 继续对话及小说角色配音，提供安卓、Windows 和网页版。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/f04e0d95badef723065219ed.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://garyxie-ing.github.io/chattable">ChatTable 聊天桌</a></td>
         <td>🆕开源多 AI 群聊工具，可安排多个角色讨论、比较回答或辩论，公开演示无需 API 密钥。</td>
@@ -607,7 +612,7 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ce3267d3be43cf45dc7c0200.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://whizi.io/">Whizi</a></td>
-        <td>🆕多模型 AI 对话平台，可切换模型并处理文档，提供图像生成等功能，采用订阅付费。</td>
+        <td>多模型 AI 对话平台，可切换模型并处理文档，提供图像生成等功能，采用订阅付费。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/658ba9c58d3776d0fbd73d7f.png" alt="" width="32" height="32"></td>
@@ -791,7 +796,7 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/664a332c3406e1d7820462bc.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://remio.ai/">remio</a></td>
-        <td>🆕面向知识工作的桌面 AI 智能体，可搜索和利用文件、网页、会议、邮件等资料，并生成可编辑的 Word 文档、Excel 表格和 PowerPoint 演示文稿。</td>
+        <td>面向知识工作的桌面 AI 智能体，可搜索和利用文件、网页、会议、邮件等资料，并生成可编辑的 Word 文档、Excel 表格和 PowerPoint 演示文稿。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/096d6566f7adad2560935c96.png" alt="" width="32" height="32"></td>
@@ -845,7 +850,7 @@
 
 <a name="category-4"></a>
 
-<h2>模型、API 与算力 <sub>(52)</sub></h2>
+<h2>模型、API 与算力 <sub>(62)</sub></h2>
 
 <table>
     <thead>
@@ -933,6 +938,56 @@
         <td>😄</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/31f8cbc0894e7e4c0223b4f1.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://zhenapi.ai/">真API (ZhenAPI)</a></td>
+        <td>🆕面向开发者的多模型 API 网关，支持 Claude、GPT 和 Gemini 等模型及常用接口协议，提供公开调用文档和按量价格表。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a94e12694938114cf04274bd.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://picode.ai/">PiCode AI</a></td>
+        <td>🆕按量计费的多模型 API 服务，统一接入 Claude、GPT 与 Gemini，并提供 Claude Code、Codex 等工具的接入文档。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/55cee8e4fe904e370df5f7e6.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://martllm.com/models">MartLLM</a></td>
+        <td>🆕预付费模型 API 市场，可比较不同供应商的推理报价，支持 OpenAI 兼容接口和 MCP。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/d0a16e22eec02e4c372ee0ef.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/llm-gpu-cost-calculator">2026-2027 LLM API &amp; GPU 成本计算器</a></td>
+        <td>🆕按请求量、输入输出 Token 和 GPU 利用率估算推理成本，对比模型 API 与自建 GPU 的盈亏平衡点。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/cc5b9dd2d29db2f1cb7c88b2.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.azyun.com/">AzYun</a></td>
+        <td>🆕通过统一 API 接入 OpenAI、Claude 等多家模型，提供模型价格查询与调用管理。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ed75727a4c8907ff9cab37f8.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://getapi.pro/">GetAPI</a></td>
+        <td>🆕多模态模型 API 网关，支持文本、图像、音频和视频调用，提供原生协议和提示词缓存。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ea76e937abc5bca4480be31d.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://wnapi.com/">涡牛API (WNAPI)</a></td>
+        <td>🆕面向研发团队的模型 API 服务，支持 Claude Code、Codex 和 Gemini CLI 等编程工具接入。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/43b7ef1d3f8baf62247bad45.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://apidly.com/">Apidly Cloud</a></td>
+        <td>🆕按秒租用托管 GPU 服务器，支持模板部署、API、命令行和 MCP。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b00bea0731f2658b92603b04.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://icodeeasy.ai/">I Code Easy（ICE）</a></td>
+        <td>🆕面向开发者的多模型 API 网关，支持文本、图像、视频与音频调用，可查阅价格和用量。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e508279c6c1dc1b1fbad4b84.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://tokenlynk.online/">飞梁API</a></td>
+        <td>🆕第三方多模型 API 网关，按模型和分组展示调用价格，仅面向支持地区，不向中国大陆境内用户提供服务。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2698ba3d8cebd5defc5a14af.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://yuantouapi.com/">源头 API</a></td>
         <td>🆕第三方多模型 API 网关，支持对话、图像、语音和向量接口，可在模型广场查看支持的模型与计费信息。</td>
@@ -1015,12 +1070,12 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c935d5d2450ac9d2df2e5b9e.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://beiluoxi.xyz/">北洛API</a></td>
-        <td>🆕面向开发者的第三方多模型 API 接入服务，提供 OpenAI、Claude 和 Gemini 兼容接口及用量、额度管理。</td>
+        <td>面向开发者的第三方多模型 API 接入服务，提供 OpenAI、Claude 和 Gemini 兼容接口及用量、额度管理。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/7331d355e850d36c577ad363.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://api.yisama.asia/">YisamaAPI</a></td>
-        <td>🆕第三方多模型 API 网关，提供文本、图像和视频模型接入，支持兼容接口，并按模型和分组计费用量。</td>
+        <td>第三方多模型 API 网关，提供文本、图像和视频模型接入，支持兼容接口，并按模型和分组计费用量。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/72c682540482d4cdbcac67ee.png" alt="" width="32" height="32"></td>
@@ -1119,7 +1174,7 @@
 
 <a name="category-5"></a>
 
-<h2>编程与开发工具 <sub>(42)</sub></h2>
+<h2>编程与开发工具 <sub>(45)</sub></h2>
 
 <table>
     <thead>
@@ -1192,6 +1247,21 @@
         <td>免登录、免费GPT，支持GPT4，支持Midjourney绘图</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/63a5fb1e916027a60b1c27bb.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://pagefacet.dev/">PageFacet</a></td>
+        <td>🆕提供公开网页截图、Markdown 提取、页面设计信息和站点检查，支持 REST API、MCP 与免登录网页工具。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/dfb3666b801df7483c74473d.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://transcriptfeed.com/">TranscriptFeed</a></td>
+        <td>🆕面向开发者的 YouTube 字幕与公开视频数据 API，支持 RAG 分块、频道监控和 MCP 接入。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2f657bdea059fe7ff465bc46.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.gavinai.xyz/tools/token-counter">GavinAI 免费 Token 计算器</a></td>
+        <td>🆕在浏览器本地使用 o200k_base 或 cl100k_base 分词，查看文本和代码的 Token 数、编号与字节数。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/36c5447e542d6356fa5e5d58.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://hsum.burkankale.com/">hSUM</a></td>
         <td>🆕在本地代码库中检索关键词，返回文件路径和对应代码行。提供命令行工具和供编程助手使用的只读 MCP 服务。</td>
@@ -1224,12 +1294,12 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2b98066ee3790ed0a3817f3d.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://tesseract.dev/zh-Hans/agentic-ide">Tesseract</a></td>
-        <td>🆕桌面智能体 IDE，在同一应用中使用多种编程智能体，集成代码编辑器、终端和实时预览，可使用自己的账号或 API Key。</td>
+        <td>桌面智能体 IDE，在同一应用中使用多种编程智能体，集成代码编辑器、终端和实时预览，可使用自己的账号或 API Key。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ed1fa80643dc09e21b1048a6.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://kliv.dev/zh">Kliv</a></td>
-        <td>🆕通过自然语言构建并托管应用的 AI 开发平台，集成数据库、用户登录、支付、邮件和自定义域名。</td>
+        <td>通过自然语言构建并托管应用的 AI 开发平台，集成数据库、用户登录、支付、邮件和自定义域名。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8a8939ad10bfdc196652a390.png" alt="" width="32" height="32"></td>
@@ -1523,7 +1593,7 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/25f77e3ef568f0d8351bd35e.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://image2ai.cloud/zh">Image2AI</a></td>
-        <td>🆕在线 AI 图像生成与图片编辑工具，支持多模型选择，按积分使用，并提供图片处理工具。</td>
+        <td>在线 AI 图像生成与图片编辑工具，支持多模型选择，按积分使用，并提供图片处理工具。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c981ab2d265a23cd2ac6ec28.png" alt="" width="32" height="32"></td>
@@ -1592,7 +1662,7 @@
 
 <a name="category-7"></a>
 
-<h2>音频、视频与数字人 <sub>(42)</sub></h2>
+<h2>音频、视频与数字人 <sub>(45)</sub></h2>
 
 <table>
     <thead>
@@ -1628,6 +1698,21 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b211bd64b96bafb2b198a199.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ai.yunyan.chat/chat">云衍AI</a></td>
         <td>🔑3.5模型永久免费。对接官网全部GPTS应用，无需自己再写提示词，一站式AI应用，AI对话，AI绘画，AI音乐，AI视频，一套全搞定！！</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/fe627e1dd349f383f503f8da.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.lobbyclip.com/">LobbyClip</a></td>
+        <td>🆕用两张参考照片生成酒店大堂场景短视频，可选时长、画幅和分辨率并下载 MP4。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e0f0e2f0dcd87da89d6d9b92.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://flow-ai-video.net/">Flow AI Video</a></td>
+        <td>🆕根据文字或参考图片生成 MP4 短片，生成前可查看所需积分。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/6ff387d31243f79b47290284.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://clippingai.co/">Clipping AI</a></td>
+        <td>🆕从长视频、播客和直播回放中提取精彩片段，跟随说话人调整画面并生成带字幕的竖屏短视频。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/d3a5d43c9bd030c10a268543.png" alt="" width="32" height="32"></td>
@@ -1685,90 +1770,4 @@
         <td>🆕AI 视频创作工作台，支持通过文字、静态图片和参考素材生成视频镜头。</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/1957c0250a1a0e1488f5f24b.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://cleanvoice.app/">Clean Voice</a></td>
-        <td>🆕在线处理音频和视频中的背景噪声，可在保留视频画面的同时清理音轨。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/89e3a198ba6bd1cd013d7dfc.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://motionswap.org/">MotionSwap</a></td>
-        <td>🆕浏览器视频编辑工具，支持替换角色、服装、产品或背景，并尽量保留原有的镜头运动和构图。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/befd1acd1e9deea78c263614.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://tuoyuanai.com/">拓元AI</a></td>
-        <td>🆕面向短剧与漫剧创作者的制作平台，可把剧本拆为场景和分镜，管理角色素材并剪辑成片。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/baecb9d36486e74e512f9d3e.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.clipprism.com/">ClipPrism</a></td>
-        <td>🆕面向播客和视频创作者，可按逐字稿与主题寻找片段，调整字幕和竖屏构图，导出视频或动态波形短片。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8d44216dcbf60c158c028f57.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://tinymusic.ai/">TinyMusic</a></td>
-        <td>🆕从文字描述或歌词生成歌曲，可调整歌词、人声或尾奏，并提供音效生成和人声分离工具。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/47e099401766af3afe82f60c.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://magi-2-ai.me/">magi2</a></td>
-        <td>🆕独立第三方网页视频工具，基于 MAGI-2 模型将文字或参考图片生成带声音的短视频。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/55fd896aea1c360ac203e019.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://terastudio.co/zh-hans">Tera Studio</a></td>
-        <td>🆕在线 AI 翻唱工作室，可用本人录制的歌声创建声音模型，再为选定或上传的歌曲生成翻唱。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e10a84d1dc086208f7d4ce3d.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://clippingai.org/">Clipping AI</a></td>
-        <td>🆕在线 AI 视频剪辑工具，可从长视频提取片段，自动生成字幕并调整为竖屏构图。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/08fd81a6167ba61e24fbc7a3.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://yimoo.cc/">一幕 YiMoo</a></td>
-        <td>🆕在线 AI 视频处理工具，支持中英日韩配音与字幕转译，以及视频字幕和水印清理。按处理时长计费。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/171c1c9428cddf0256003af4.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://live-face-swap.net/">Live Face Swap</a></td>
-        <td>🆕浏览器端视频创作工具，可预览摄像头画面，并试用实时换脸、画面风格转换和虚拟试衣。AI 处理按积分使用。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a1959bd9a4b0fef28c9ecd03.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://sunochecker.com/zh">Suno Checker</a></td>
-        <td>🆕在线 AI 音乐检测工具，可分析音频文件或录制的声音，呈现疑似 AI 生成信号，并提供可能的生成工具及版本推测。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/05bff86e782a57463b81ae04.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://music.qipaoai.com/">气泡AI音乐工作台</a></td>
-        <td>🆕在线 AI 音乐创作与后期工具，支持歌词创作、按描述生成歌曲、中文发音优化，以及智能母带和人声伴奏分轨。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/f94b73e2df52c70c6afc9c5f.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://fastscribe.org/">FastScribe</a></td>
-        <td>🆕在线音视频转写工具，提供带时间戳的逐字稿、内容整理，以及 TXT、DOCX、XLSX 和 SRT 导出。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/cfc23570df8f3be871d729ca.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://mimi.yuxino.cn/">Mimi</a></td>
-        <td>🆕免费开源的实时双语字幕工具，可将系统声音转成悬浮字幕；云端语音与翻译服务需要自行配置凭证，可能按用量收费。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/d86e11988a1282bb6bb40a00.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://getyoutubetranscript.com/">GetYouTubeTranscript</a></td>
-        <td>YouTube 文字稿提取工具，支持时间戳、字幕下载、AI 摘要与对话，并提供 REST API 与 MCP；免费账户含 100 一次性积分，付费方案 $5/月起。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/19459d1f9434bd8b95c80879.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.getalphadrama.com/">光梦 AlphaDrama</a></td>
-        <td>AI 短剧、漫剧与带货视频创作平台，支持小说转剧本、角色形象一致性、自动分镜、配音字幕和多模型视频生成；国内入口为 ad.yosweet.cn。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/85e85612bd83bbe495ea46e4.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://livefaceswap.ai/">LiveFaceSwap</a></td>
-        <td>面向实时摄像头画面的换脸工具，可通过虚拟摄像头接入 OBS、Zoom 等应用，云端处理按积分使用。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a41e10813a1227786f036aa4.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://
+        <td align="center" width="48"><img src="https://ai55.cc

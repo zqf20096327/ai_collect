@@ -151,11 +151,11 @@ Install [Git for Windows](https://git-scm.com/downloads/win) 2.41 or later for n
 
 ### Pompom opens in your browser
 
-When the installer asks “Set up your notebook now?”, say yes. If it doesn't ask, run `pompom init`.
+When the installer asks “Set up your notebook now?”, press Enter for yes. On Windows, if you miss the question, open a new PowerShell window and run `pompom init`.
 
-Your browser opens **`https://pompom.localhost:4747`**. This is Pompom's official address. `localhost` means your own computer, so the page comes from there and not from the internet. The number at the end may differ if someone else on the computer uses Pompom too.
+Setup then asks whether to start Pompom automatically: press Return for yes. Your browser opens **`https://pompom.localhost:4747`**. This is Pompom's official address. `localhost` means your own computer, so the page comes from there and not from the internet. The number at the end may differ if someone else on the computer uses Pompom too.
 
-From now on it starts by itself whenever you turn on your computer. Bookmark the page to come back to it. If you ever lose the bookmark, open a new terminal window and type `pompom`.
+After that yes, it starts by itself whenever you turn on your computer. If you said no, run `pompom serve` and keep that window open. Bookmark the page to come back to it. If you ever lose the bookmark, open a new terminal window and type `pompom`.
 
 For Pompom in its own window, use Chrome or Edge: Pompom offers to install itself as an app there.
 

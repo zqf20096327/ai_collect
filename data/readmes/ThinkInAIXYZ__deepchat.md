@@ -624,6 +624,10 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <a href="https://scrokroad.com">Scrokroad</a>
     </td>
     <td>
+      <img src="./src/renderer/src/assets/llm-icons/bullmodel.svg" width="50" height="50" alt="BullModel Icon"><br/>
+      <a href="https://www.bullmodel.com">BullModel</a>
+    </td>
+    <td>
       <img src="./src/renderer/src/assets/llm-icons/beatapi.svg" width="50" height="50" alt="BeatAPI Icon"><br/>
       <a href="https://beatapi.io">BeatAPI</a>
     </td>
@@ -652,8 +656,20 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <a href="https://voight.xyz">Voight</a>
     </td>
     <td>
+      <img src="./src/renderer/src/assets/llm-icons/haryai.svg" width="50" height="50" alt="HaryAI Icon"><br/>
+      <a href="https://haryai.com/en">HaryAI</a>
+    </td>
+    <td>
       <img src="./src/renderer/src/assets/llm-icons/sidehop.svg" width="50" height="50" alt="Sidehop Icon"><br/>
       <a href="https://sidehop.com">Sidehop</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/spicyapi.svg" width="50" height="50" alt="SpicyAPI Icon"><br/>
+      <a href="https://spicyapi.ai">SpicyAPI</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/oaklm.svg" width="50" height="50" alt="OakLM Icon"><br/>
+      <a href="https://oaklm.com">OakLM</a>
     </td>
   </tr>
 

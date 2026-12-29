@@ -51,7 +51,11 @@ Code-Graph-RAG parses a multi-language codebase with Tree-sitter, sharpened by c
 ## Latest News 🔥
 
 <!-- SECTION:latest_news -->
-- **Feature Enhancements**: Added support for PHP framework routes, indexed structs and enums in Solidity, and introduced new features for graph and embeddings.
+- **Messaging** — Find publishers and consumers across services, check for unmatched topics and trace a payload to the receiving handler with `cgr topics` and MCP.
+- **Deployment** — Trace configuration keys to code, check for missing definitions and compare service calls with Compose and Kubernetes network paths.
+- **Database Schema Tier** — Trace SQL and ORM reads and writes to columns, check migrations across services, and compare models with the current schema using `cgr schema`.
+- **Improved Indexing**: Enhanced handling of ignore files and project names for more accurate indexing.
+- **Enhanced Call Resolution**: Improved how calls are resolved across types, overloads, callbacks, receivers, and parents in Scala, C++, Rust, Dart, Java and Python.
 <!-- /SECTION:latest_news -->
 
 See [NEWS.md](NEWS.md) for the full history.
@@ -86,11 +90,13 @@ See the [Architecture Overview](docs/architecture/overview.md) and [Graph Schema
 
 ## Supported Languages
 
-Python, TypeScript, TSX, JavaScript, Rust, Go, Java, C, C++, C#, PHP, Lua, Dart, Julia, and Lean 4 are fully supported. Scala is in development, and Ruby, Kotlin, Swift, Elixir, Haskell, Solidity, Bash, and Nix have structural support (modules, functions, classes where the language has them, and imports) through the pluggable ast-grep tier. See the [Language Support](docs/architecture/language-support.md) matrix for per-language capabilities.
+Python, TypeScript, TSX, JavaScript, Rust, Go, Java, C, C++, C#, PHP, Lua, Dart, Julia, and Lean 4 are fully supported. Scala is in development, and Ruby, Perl, Kotlin, Swift, Elixir, Haskell, Solidity, Bash, Nix, COBOL, Fortran, PL/I and RPG have structural support (modules, functions, classes where the language has them, and imports) through the pluggable ast-grep tier. See the [Language Support](docs/architecture/language-support.md) matrix for per-language capabilities.
+
+[SystemVerilog](docs/architecture/language-support.md#systemverilog) support is in development. The `treesitter-full` extra indexes design units, packages, tasks, functions and instantiations in `.sv`, `.svh`, `.v` and `.vh` files.
 
 ## Installation
 
-`cgr` is published to PyPI. Install it system-wide with the `treesitter-full` (tree-sitter grammars), `ast-grep` (Ruby, Kotlin, Swift, Elixir, Haskell, Solidity, Bash, Nix) and `semantic` (vector search) extras:
+`cgr` is published to PyPI. Install it system-wide with the `treesitter-full` (tree-sitter grammars), `ast-grep` (Ruby, Perl, Kotlin, Swift, Elixir, Haskell, Solidity, Bash, Nix, COBOL, Fortran, PL/I and RPG) and `semantic` (vector search) extras:
 
 ```bash
 # with uv (recommended)
@@ -172,6 +178,7 @@ Code-Graph-RAG runs as an [MCP](https://modelcontextprotocol.io) server so Claud
 - [CLI Reference](docs/guide/cli-reference.md)
 - [Dead Code Detection](docs/guide/dead-code.md)
 - [Dynamic Call Tracing](docs/guide/dynamic-tracing.md)
+- [Deployment and configuration](docs/guide/deployment.md)
 - [Graph Export](docs/guide/graph-export.md)
 - [Real-Time Updates](docs/guide/realtime-updates.md)
 - [C/C++ Semantic Mode](docs/guide/cpp-semantic-mode.md)

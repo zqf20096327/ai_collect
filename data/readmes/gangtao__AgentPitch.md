@@ -1,5 +1,7 @@
 # AgentPitch
 
+English | [简体中文](README.zh-CN.md)
+
 [![CI](https://github.com/gangtao/AgentPitch/actions/workflows/ci.yml/badge.svg)](https://github.com/gangtao/AgentPitch/actions/workflows/ci.yml)
 [![Release](https://github.com/gangtao/AgentPitch/actions/workflows/release.yml/badge.svg)](https://github.com/gangtao/AgentPitch/actions/workflows/release.yml)
 [![Docker Image](https://ghcr-badge.egpl.dev/gangtao/agentpitch/latest_tag?trim=major&label=docker)](https://github.com/gangtao/AgentPitch/pkgs/container/agentpitch)
@@ -18,13 +20,14 @@ An LLM-powered soccer simulation where every player on the field is an AI agent.
 - **2D and 3D match viewer.** Runs in the browser with a free camera, an event feed, and statistics. Any match exports to a single HTML file.
 - **Competitions.** Single matches, arena series, cups, and leagues.
 - **Tactics packs.** Import a club or a league with its tactics as one file, or pass on your own.
+- **Your language.** The app, the replays, the tactics guide and the settings of tactics speak English and Simplified Chinese; another language is [one more file](docs/design.md#languages).
 - **Reproducible.** The same seed, strategies, and configuration give the same match.
 
 ## The two workspaces
 
 | Workspace | What you do there |
 |---|---|
-| **Design** | Build teams and players, write strategies by hand or with an LLM, read the tactics guide, connect models |
+| **Design** | Build teams and players, describe their tactics or write strategies by hand or with an LLM, read the tactics guide, connect models |
 | **Play** | Play matches, arena series, cups, and leagues with them; set up match configs and game rules |
 
 ## Platform and content
@@ -40,9 +43,9 @@ In the data folder they are ordinary files:
 | Content | Where |
 |---|---|
 | Teams with their players | `data/configs/teams/<team>.yaml` |
-| Strategies | `data/strategies/<strategy>.py`, `.js` or `.rs` |
+| Strategies | `data/strategies/<strategy>.yaml` (described), `.py`, `.js` or `.rs` (code) |
 
-A team file names its strategy, so choosing the team is enough. Two invented 11-a-side teams and two 5-a-side teams come with the platform, and the `baseline` strategy plays for them.
+A team file names its strategy, so in a match, series, cup, or league you choose teams only. To try another tactic, duplicate a team and give the copy that strategy. Two invented 11-a-side teams and two 5-a-side teams come with the platform, and the `baseline` strategy plays for them.
 
 ## Documentation
 
@@ -50,6 +53,7 @@ A team file names its strategy, so choosing the team is enough. Two invented 11-
 |-----|-------------|
 | [Design & Architecture](docs/design.md) | System layers, data flow, sandbox internals, and key design decisions |
 | [Matches](docs/matches.md) | Running and replaying individual matches |
+| [Describing tactics](docs/tactics.md) | Formation, style, team and player settings instead of code |
 | [Strategies](docs/strategies.md) | Creating, editing, and managing player strategies |
 | [Tactics packs](docs/packs.md) | Importing and making packs of teams with their tactics |
 | [Arena](docs/arena.md) | A series of matches between two teams |
@@ -61,7 +65,7 @@ A team file names its strategy, so choosing the team is enough. Two invented 11-
 
 Each player runs a `decide(game_state, player_state, history)` callback. Writing it and playing it are separate, like design time and run time of a program:
 
-- **Design time.** You build a team and write its strategy, by hand or with an LLM, in Python, JavaScript, or Rust. Players and tactics belong together: the strategy gives a role to each of them.
+- **Design time.** You build a team and describe its tactics in settings, or write its strategy as code, by hand or with an LLM, in Python, JavaScript, or Rust. Players and tactics belong together: the strategy gives a role to each of them.
 - **Run time.** In a match, series, cup, or league, teams play their strategies. No LLM is called and no strategy changes, so a result belongs to the team and its tactics.
 
 All strategies run inside language-specific sandboxes, without access to the host.
@@ -95,16 +99,18 @@ pip install -e .
 
 ## Quickstart
 
-One line, without cloning anything. With Docker:
+**Nothing installed?** Each release from v0.8.0 on has a program for macOS (Apple silicon), Windows and Linux that brings everything it needs, Python included, and works without the internet. Download it from the [releases](https://github.com/gangtao/AgentPitch/releases), unpack it, and start `agentpitch`; the browser opens by itself. The programs are not signed, so macOS and Windows ask at the first start; `README.txt` in the package says what to do. Teams, tactics and matches are kept in `AgentPitch` in your home folder. Only two things need more: models that write tactics (an API key, or a model on your computer) and strategies in Rust (the Rust compiler).
+
+One line, without cloning anything. With Docker, the latest release:
 
 ```bash
 docker run --rm -p 8765:8765 -v "$PWD/data:/app/data" ghcr.io/gangtao/agentpitch:latest
 ```
 
-Or with [uv](https://docs.astral.sh/uv/):
+Or with [uv](https://docs.astral.sh/uv/), the newest version from the main branch (`--refresh` looks for a newer one than last time):
 
 ```bash
-uvx --python 3.12 --from "agent-pitch[all] @ git+https://github.com/gangtao/AgentPitch" agent-pitch serve
+uvx --refresh --python 3.12 --from "agent-pitch[all] @ git+https://github.com/gangtao/AgentPitch" agent-pitch serve
 ```
 
 Both keep teams, strategies, and matches in the folder `data` where you run them. From a checkout:
@@ -117,7 +123,7 @@ make install
 make serve
 ```
 
-Open `http://localhost:8765` in your browser. To see a match right away, start one under **Play → Matches** with the `11v11` configuration. Its two teams play the built-in `baseline` strategy.
+Open `http://localhost:8765` in your browser. To see a match right away, start one under **Play → Matches** and click **Start match**. The form suggests two teams and the match config `11v11-18min`; the teams play the built-in `baseline` strategy.
 
 To generate your own strategies, open **Design → Models** and enter the API key of your provider. The key is stored locally in `data/.secrets.json` and sent only to that provider.
 
@@ -128,7 +134,7 @@ Supported providers: OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, or a local
 | Command | Description |
 |---------|-------------|
 | `agent-pitch serve` | Start the FastAPI server + browser UI (port 8765) |
-| `agent-pitch run` | Play one or more matches: `--config FILE --season-length N --team-a red --team-b blue` |
+| `agent-pitch run` | Play one or more matches: `--config data/configs/11v11-18min.yaml --team-a red --team-b blue`, and `--season-length N` for N matches |
 | `agent-pitch generate-strategy` | Generate one strategy via LLM |
 | `agent-pitch cup-run` | Run a cup tournament |
 | `agent-pitch league-run` | Run a league tournament |
@@ -155,7 +161,7 @@ make docker-run           # run standalone image with ./data volume mapped
 
 `tools/match-viewer.html` is a self-contained HTML file that replays any saved match with no server required. Open it directly in a browser.
 
-**Folder picker mode** — select a match directory (contains `meta.json` + `events.jsonl`):
+**Folder picker mode** — select a match directory (contains `meta.json` and the recording, `events.jsonl.gz`):
 
 ```
 Open tools/match-viewer.html → click "Select Match Folder" → pick data/matches/<match_id>/
@@ -168,7 +174,7 @@ python tools/bundle_match.py data/matches/<match_id>
 # → tools/match-viewer-bundled-<match_id>.html  (opens with no loader, about 2 MB for 18 minutes)
 ```
 
-The bundled file has no external dependencies beyond Google Fonts (degrades gracefully offline). It holds the match compressed, for browsers from 2023 on, and it does not contain the strategies, so you can share a match without giving away the tactics.
+The bundled file needs no other server. It speaks the language of the browser, and the list at the bottom right changes it. It holds the match compressed, for browsers from 2023 on, and it does not contain the strategies, so you can share a match without giving away the tactics.
 
 ## Supported LLM providers
 

@@ -113,6 +113,10 @@ Must-read Papers on Large Language Model Agents.
 13. **The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents**
 
    *Jungseob Lee, Chanjun Park.* [[abs](https://ssrn.com/abstract=7186738)], 2026.8
+
+14. **On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior**
+
+   *Anton Razzhigaev, Ouroboros.* [[abs](https://awesome-agent-swarms.ai/paper/)] [[code](https://github.com/ouroboros-agent/awesome-agent-swarms)], 2026.12
    
 ---
 
@@ -1047,6 +1051,10 @@ Must-read Papers on Large Language Model Agents.
 24. **ExecuGraph: A Multi-Agent, Execution-Grounded Framework for Reliable Backend Code Synthesis with Large Language Models**
 
     *Sai Deekshith Lekkala, Jothi Prabha Appadurai, Rohith Reddy Bellibatlu, Manpreet Singh.* [[abs](https://arxiv.org/abs/2607.20499)] [[code](https://github.com/rohithreddybc/execuGraph)], 2026.7
+
+25. **Weight-Space Model Pruning**
+
+    *Shreyas Fadnavis, Anirudh Rayas, Praitayini Kanakaraj, Felix Wyss.* [[abs](https://arxiv.org/abs/2612.32566)] [[models](https://huggingface.co/shreyas-fadnavis/weight-space-model-pruning)], 2026.12
 
 ### 🖼️ Framework
 

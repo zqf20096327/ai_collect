@@ -74,8 +74,7 @@ focused. Search settings, actions and conversation titles without leaving a draf
 | Connect a local Obsidian vault | [Obsidian](docs/OBSIDIAN.md) |
 | Browser workspace and bridge | [Bridge setup](bridge/README.md) |
 | Windows launcher | [Desktop app](desktop/README.md) |
-| Write a script | [Script development](docs/SCRIPT_DEVELOPMENT.md) |
-| Maintain an existing UI LIB script | [UI LIB archive](archive/ui-library/README.md) |
+| Write a script or a script-owned UI | [Script development](docs/SCRIPT_DEVELOPMENT.md) / [UI LIB](docs/UI_LIBRARY.md) |
 | Keys, passwords and transferring settings | [Configuration](docs/CONFIGURATION.md) |
 | Diagnose a problem | [Troubleshooting](docs/TROUBLESHOOTING.md) |
 | Contribute or build from source | [Development](docs/DEVELOPMENT.md) |
@@ -92,5 +91,12 @@ Choose **Unload UAI** in the app/profile menu, or run:
 getgenv().UAI.destroy()
 ```
 
-[Join Discord](https://discord.gg/9xYyyYuKap) for help and project news.
+## Something not working?
+
+Choose **Report this problem** under the error, or **Report a problem** in the profile
+menu. Copy the report, [join our Discord](https://discord.gg/9xYyyYuKap) and paste it there.
+It has the versions, executor, provider, failed requests, tool errors and log we need to find
+the bug. It leaves out your API keys, Roblox name, chat messages and scripts, and UAI never
+sends it anywhere by itself. [What the report contains](docs/DIAGNOSTICS.md#reporting-a-problem).
+
 [MIT licensed](LICENSE).

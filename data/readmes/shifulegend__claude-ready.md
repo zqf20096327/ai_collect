@@ -71,3 +71,7 @@ Claude Code CLI, Git, Bash, and `jq` (for command hooks).
 ## Support
 
 `claude-ready` is free and MIT-licensed. [Sponsor development](https://github.com/sponsors/shifulegend) to keep `/claude-ready` aligned with new Claude Code releases.
+
+## Related
+
+`/claude-ready` configures an existing repo. Starting from scratch, [preX](https://github.com/shifulegend/prex) runs a plain-language `/prex` interview and generates spec-driven development specs before code exists. Plan with `/prex`, configure the agent with `/claude-ready`.

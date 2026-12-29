@@ -363,7 +363,7 @@ to a PolyStrata folder) and `local_port` to a free port, for example:
 
 Then every profile you made with Strata's setup is a model in the picker. The first message starts Strata with that
 profile, and choosing another profile switches it once nothing else is using Strata. Account & settings → Graphics
-card decides how much of the card Strata leaves free for the picture, voice and music tools: **Strata first** keeps
+card decides how much of the card Strata leaves free for the picture, voice and music tools: **Model first** keeps
 the profile's own setting, **Tools ready** leaves 9 GB (`strata_tools_reserve_mib`), applied the next time Strata
 starts. Studio never changes Strata's own profiles; it starts from its own copy.
 

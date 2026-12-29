@@ -1,6 +1,6 @@
 [![MateOne · Many agents. One workspace.](docs/public/readme/en-cover.png)](docs/public/readme/en-cover.svg)
 
-**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [한국어](README.ko.md)　｜　[Meet MateOne](docs/content/en/start/product.md) · [Quick start](#quick-start) · [Desktop app](docs/content/en/start/desktop.md) · [Dual-plane architecture](#dual-plane-architecture)
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [한국어](README.ko.md)　｜　[Meet MateOne](docs/content/en/start/product.md) · [Quick start](#quick-start) · [Desktop app](docs/content/en/start/quickstart.md) · [Dual-plane architecture](#dual-plane-architecture)
 
 [GitHub · Source](https://github.com/mateaix/mateone) · [Releases](https://github.com/mateaix/mateone/releases) · [Issues](https://github.com/mateaix/mateone/issues)
 
@@ -10,7 +10,7 @@
 
 Drive **30 local coding CLIs** (Claude Code, Codex, Gemini, Kimi, Aider, and more) with your existing subscriptions, API keys, or local Ollama/Magpie through a built-in Rust bridge that scrubs secrets before they leave your machine. Compare answers in Arena, run parallel Git worktrees, inspect diffs locally, and add the Apache 2.0 Java server only when your team needs RBAC, IM approvals, and spend controls.
 
-[Try one prompt](docs/content/en/start/intro.md) · [Connect a CLI](docs/content/en/models/local.md) · [Review a patch](docs/content/en/workspace/review.md) · [Set up approvals](docs/content/en/workspace/workflow.md)
+[Try one prompt](docs/content/en/start/quickstart.md) · [Connect a CLI](docs/content/en/models/supported-clis.md) · [Review a patch](docs/content/en/workspace/diff-review.md) · [Set up approvals](docs/content/en/workspace/automation-and-goals.md)
 
 ![MateOne v0.3.0 live product demo — Scenario Apps, Projects & Git, MCP Hub, Live Preview/Diff, and Blender 3D Yuanmingyuan](docs/public/readme/mateone-demo.gif)
 
@@ -31,7 +31,12 @@ One goal splits into three isolated Git worktrees, converges on a human review g
 | **Parallel Agent Teams & Worktrees** | Run teammates in isolated Git worktrees, review **Split / Unified** diffs with file filter & post-turn auto-refresh, inspect smart collapsible code blocks (wrap + terminal prefill), track per-turn ChangeSets with rich rewind preview, and confirm high-risk actions via flattened tool-call & approval cards. |
 | **Daily workflow** | Dual-pane model picker & reasoning effort bar, sandboxed HTML live preview & Markdown/HTML/PDF deliverable cards, in-chat 2-role parallel Squad, Companions & live Group Collaboration Studio (history, timers, tool status), proactive skills & live MCP playground (`team_*` / `plugin_*`), visual Cron builder, **8 IM platforms**, and 12-week heatmap. |
 | **Solo laptop → Enterprise server** | Run solo in SQLite mode with no Java required. Switch to Hybrid or Docker Compose for multi-tenant RBAC, Flyway V6/V7 persistence, org FinOps/DLP Governance console, live SSE sync, IM approval dispatch, real SSH / cloud sandbox compute offload, and Executive ROI—all in this repo. |
+| **SSH & Automated Ops + Home Gateway** | Pure-Rust SSH workbench (`/ssh`, zero C deps) with `~/.ssh/config` sync, keyring/SSH Agent auth, JumpHost & port forwards, multi-tab/split `xterm.js` WebGL terminal, dual-pane SFTP drag upload & LF/CRLF editor, high-risk guard with **Adversarial Review** gate, SQLite audit ledger, session replay, batch ops, and 13 `ssh_*` MCP tools. Single-port home remote gateway supports pairing unlock, Wake-on-LAN (WOL), SSH peer keys, and remote terminal. |
+| **Browser Use, Computer Use & Android ADB** | Bundles the Chrome/Edge MV3 extension (`apps/chrome-extension`) plus a built-in isolated Chrome CDP backend with automatic fallback & bare-URL normalization. Cross-platform macOS / Windows / Linux Computer Use (13-fn parity, visible app launch with localized aliases, safety guards) and Android ADB expose 43 automation MCP tools (86 total on `:8084/mcp`), callable natively by CLIs and direct Cloud/Local/BYOK models. |
 | **Signed Desktop Auto-Updates** | Starting from `v0.2.0`, macOS and Windows desktop builds include Ed25519-verified in-app auto-updates via GitHub Releases with Gitee fallback (`docs/releases/latest-gitee.json`). |
+| **Pure-Rust Code & Git Workbench (`/git`)** | IDE-free 4-tab workbench (`mateone-git-studio`): Commit & dual Diff (right-click delete/discard/`.gitignore`/reveal), colored SVG Git Log, multi-tab Code Reader (Blame, `⌘P`, `⌘⇧F`, `⌘F`, `⌘⇧O`, tab right-click close all/others/left/right, 8-tab LRU cap), and unified GitHub/GitLab/Gitee PR tab. Handles giant repos (`orca`-scale) with bounded I/O, zero-copy `Arc` caches, and automatic post-commit refresh. |
+| **Artifacts, Permissions, Eye-Care Theme & Export** | `/artifacts` studio (`mateone-artifact-engine`, `/a/{ref}/`, 11 `artifact_*` MCP tools, Three.js PBR 3D pins), composer `Default / Auto / Full Access / Plan` permission modes with AI auto-approval, Eye-Care Green theme & full-page font scale (`90%–125%`), **CJK-aware Markdown tables** with fullscreen modal, complete GFM HTML export, and native desktop Print/PDF (`desktop_print_webview`). Main web bundle slimmed **−56.8% gzip** (`c7468d8`). |
+| **Multi-DB, API/QA Studio, DevToolkit & `v0.3.2` Polish** | Zero-OpenSSL [Multi-Database Workbench](docs/content/en/workspace/workbench-tools.md) (PostgreSQL, MySQL, SQLite, ClickHouse, Redis, MSSQL, MongoDB, ER diagram, 3-layer AST/masking/TOCTOU/SHA-256 audit, 7 `db_*` MCP tools); [API & QA Studio](docs/content/en/workspace/workbench-tools.md) (`{{var}}`, assertions, HAR diff, PRD AC), Docker/K8s & Unified Logs, **⌘K Offline DevToolkit** (embedded right-workbench fullscreen); OS right-click **Open With** ([Code & Git](docs/content/en/workspace/diff-review.md)), [Artifacts & Devices](docs/content/en/workspace/automation-and-goals.md), `/goal` loop, embedded Rust workflows, force-quit auto-resume, and Codex CLI prewarm pool. |
 
 ## Quick start
 
@@ -51,7 +56,7 @@ npm --prefix apps/web ci
 make start
 ```
 
-Keep the terminal open. Visit [127.0.0.1:5173/chat?mode=local](http://127.0.0.1:5173/chat?mode=local), [connect one model](docs/content/en/models/models.md) and send “Reply with OK” without attachments. A reply confirms the model connection. A local CLI using a cloud model may send prompts and code off your machine.
+Keep the terminal open. Visit [127.0.0.1:5173/chat?mode=local](http://127.0.0.1:5173/chat?mode=local), [connect one model](docs/content/en/start/quickstart.md) and send “Reply with OK” without attachments. A reply confirms the model connection. A local CLI using a cloud model may send prompts and code off your machine.
 
 ### Team workspace with Docker Compose
 
@@ -68,7 +73,7 @@ docker compose up --build -d
 docker compose ps
 ```
 
-[MateOne](http://127.0.0.1:3000) · [Install and troubleshoot](docs/content/en/start/install.md) · [Connection modes](docs/content/en/start/settings.md)
+[MateOne](http://127.0.0.1:3000) · [Install and troubleshoot](docs/content/en/start/quickstart.md) · [Connection modes](docs/content/en/support/config-schema.md)
 
 > “The spec says I have ten seconds to undo a deletion. My button vanished after six.”
 
@@ -89,7 +94,7 @@ If every note gets ten seconds, the acceptance test is simple. **Restore Budget 
 
 When both answers are in, check the summary strip (speed delta, similarity %, tokens, cost), mark a **Tie** or adopt the winner to update your local **W-L-T Leaderboard**, export or save the Markdown comparison report, or choose **Start Consensus Debate** to let both sides critique each other before a judge summarizes the assumptions. Critiques and the verdict add model calls.
 
-[Try a design review](docs/content/en/start/intro.md) · [Compare models](docs/content/en/workspace/arena.md)
+[Try a design review](docs/content/en/start/quickstart.md) · [Compare models](docs/content/en/workspace/arena.md)
 
 ## 2 · Build together
 
@@ -101,7 +106,7 @@ List the files and functions. Does a second deletion cancel the first timer?
 Show the evidence and write a failing test. Wait for my approval before changing the implementation.
 ```
 
-For a quick check, attach relevant files with `@` or paste annotated screenshots directly into the composer. For a larger change, have one member of an [Agent Team](docs/content/en/workspace/orca.md) trace the timer while another writes a regression test. Set up separate worktrees before choosing **Plan & Run**. That button starts work immediately.
+For a quick check, attach relevant files with `@` or paste annotated screenshots directly into the composer. For a larger change, have one member of an [Agent Team](docs/content/en/workspace/automation-and-goals.md) trace the timer while another writes a regression test. Set up separate worktrees before choosing **Plan & Run**. That button starts work immediately.
 
 ![Agent Team · Delegate across isolated Git worktrees](docs/public/readme/en-team.png)
 
@@ -109,7 +114,7 @@ Use `/diff` to inspect every edit right beside the conversation. Check whether e
 
 [![Git Diff · Inspect the changes beside the conversation](docs/public/readme/en-diff.png)](docs/public/screens/en-diff.webp)
 
-[Local tools](docs/content/en/models/local.md) · [Code review](docs/content/en/workspace/review.md)
+[Local tools](docs/content/en/models/supported-clis.md) · [Code review](docs/content/en/workspace/diff-review.md)
 
 <details>
 <summary>Workspace shortcuts and monitoring</summary>
@@ -136,7 +141,7 @@ Coming back later? Look for **Needs input** in the task inbox. Snooze lower-prio
 
 [![Workflow · Two checks converge on a human approval step](docs/public/readme/en-approval.png)](docs/public/screens/en-approval.webp)
 
-[Workflow approvals](docs/content/en/workspace/workflow.md) · [Scheduled tasks](docs/content/en/workspace/agents.md)
+[Workflow approvals](docs/content/en/workspace/automation-and-goals.md) · [Scheduled tasks](docs/content/en/workspace/automation-and-goals.md)
 
 ## How MateOne differs
 
@@ -157,7 +162,7 @@ Coming back later? Look for **Needs input** in the task inbox. Snooze lower-prio
 | Team account and a local checkout | Hybrid | Java manages team accounts, shared sessions, and approvals. Your local Rust engine handles files, Git, and CLIs. |
 | Browser access or containers alone | Remote Backend Only | The team backend uses the services and directories it can reach. |
 
-[Connection settings](docs/content/en/start/settings.md) · [Local data and backups](docs/content/en/engineering/storage.md)
+[Connection settings](docs/content/en/support/config-schema.md) · [Local data and backups](docs/content/en/security/data-privacy.md)
 
 ## Dual-plane architecture
 
@@ -167,7 +172,7 @@ Coming back later? Look for **Needs input** in the task inbox. Snooze lower-prio
 
 Both desktop and Compose use unified Rust ports `8081–8084`. If `/diff` fails, locate the checkout first and check the corresponding `agent-runtime`. Even a locally installed CLI may contact a cloud model.
 
-[Trace a request](docs/content/en/engineering/architecture.md) · [Build an installer](docs/content/en/engineering/packaging.md) · [Architecture notes](ARCHITECTURE.md)
+[Trace a request](docs/content/en/support/architecture-dev.md) · [Build an installer](docs/content/en/support/architecture-dev.md) · [Architecture notes](ARCHITECTURE.md)
 
 ## Privacy & local data
 
@@ -177,13 +182,13 @@ Both desktop and Compose use unified Rust ports `8081–8084`. If `/diff` fails,
 
 ## Learn more
 
-Running Codex, Claude Code or Gemini CLI side by side? [Compare local CLI management in Orca, T3 Code, AionUi, cmux, Happy and MateOne](docs/content/en/start/compare.md).
+Running Codex, Claude Code or Gemini CLI side by side? [Compare local CLI management in Orca, T3 Code, AionUi, cmux, Happy and MateOne](docs/content/en/start/product.md).
 
-Already using Magpie? [Connect its gateway](docs/content/en/models/local.md#connect-magpie) to sync the models and routing groups you have enabled.
+Already using Magpie? [Connect its gateway](docs/content/en/models/supported-clis.md) to sync the models and routing groups you have enabled.
 
-- **Use the workspace** · [Documentation home](docs/content/en/start/home.md) · [30 Local CLIs & bridge reference](docs/CLI_AND_BRIDGE.md) · [Blender 3D & MCP guide](docs/content/en/workspace/blender-mcp.md) · [Complete Chinese reference](docs/USER_GUIDE.md)
-- **Deploy and integrate** · [Install and quick start](docs/content/en/start/install.md) · [API reference](docs/API.md) · [Architecture](ARCHITECTURE.md)
-- **Contribute** · [Contributing guide](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) · [v0.3.0 Release Notes](docs/releases/en/0.3.0.md) · [Report a security issue](SECURITY.md) · [All documentation](docs/README.md)
+- **Use the workspace** · [Documentation home](docs/content/en/start/home.md) · [13 Coding Playbooks (Prompts & Review)](docs/content/en/playbooks/prompt-engineering.md) · [Adversarial Review Guide](docs/content/en/playbooks/adversarial-review.md) · [30 Local CLIs & bridge reference](docs/CLI_AND_BRIDGE.md) · [Blender 3D & MCP guide](docs/content/en/workspace/blender-mcp.md) · [Complete Chinese reference](docs/USER_GUIDE.md)
+- **Deploy and integrate** · [Install and quick start](docs/content/en/start/quickstart.md) · [API reference](docs/API.md) · [Architecture](ARCHITECTURE.md)
+- **Contribute** · [Contributing guide](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) · [v0.3.1 Release Notes](docs/releases/en/0.3.1.md) · [v0.3.0 Release Notes](docs/releases/en/0.3.0.md) · [Report a security issue](SECURITY.md) · [All documentation](docs/README.md)
 
 ## Get help or contribute
 

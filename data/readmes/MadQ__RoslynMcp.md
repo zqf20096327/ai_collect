@@ -184,7 +184,7 @@ AI agents working on C# through file reads and regex have a structural problem: 
 | `roslyn_get_file_outline` | File structure (types + member signatures, no bodies) |
 | `roslyn_get_symbol_documentation` | XML doc comments for any symbol |
 | `roslyn_get_usings` | Using directives + implicit global usings |
-| `roslyn_get_project_info` | Project metadata: TFM, packages, language version; the evaluated value of any MSBuild property, and where it is set; where an item (a package reference) is declared across a solution |
+| `roslyn_get_project_info` | Project metadata: TFM, packages, language version; the evaluated value of any MSBuild property, and where it is set; a project's items as MSBuild evaluates them; where an item (a package reference) is declared across a solution |
 | `roslyn_read_file` | File contents as a short JSON header plus the raw, unescaped lines (tracked text documents from the in-memory workspace) |
 | `roslyn_get_line_count` | Line count for one or more files |
 | `roslyn_get_diagnostics` | Compiler errors and warnings without building |
@@ -239,7 +239,7 @@ AI agents working on C# through file reads and regex have a structural problem: 
 
 ## Log Viewer
 
-RoslynMcp writes structured NDJSON logs to `%LOCALAPPDATA%\RoslynMcp\logs\roslynmcp.{pid}.log`. `src/RoslynMcp.LogViewer/` is a .NET console app that serves a browser-based log viewer on `http://localhost:5123` — run it, then open that URL in any browser to watch tool calls stream in live.
+RoslynMcp writes structured NDJSON logs to `%LOCALAPPDATA%\RoslynMcp\logs\roslynmcp.{pid}.log` on Windows, `~/.local/share/RoslynMcp/logs/` on Linux and `~/Library/Application Support/RoslynMcp/logs/` on macOS. `src/RoslynMcp.LogViewer/` is a .NET console app that serves a browser-based log viewer on `http://localhost:5123` — run it, then open that URL in any browser to watch tool calls stream in live.
 
 **Features:** expandable rows with response peek data, JSON and C# syntax highlighting (with rainbow bracket coloring), four themes (Dark, Light, Parchment, Auto), local time display, and a Win95-inspired tree-view UI in Parchment mode.
 

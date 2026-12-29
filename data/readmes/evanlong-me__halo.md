@@ -52,10 +52,10 @@ Requires **macOS 14+ (Apple Silicon)**, **Rust** (`rustup`), and **[nsh](https:/
 ```sh
 git clone https://github.com/evanlong-me/halo.git
 cd halo
-./scripts/install-macos.sh
+nsh run
 ```
 
-`install-macos.sh` builds `Halo.app`, signs it with a persistent local certificate in your keychain so macOS permissions survive rebuilds, and installs it to `/Applications/Halo.app`.
+To build a standalone macOS bundle at `.nsh/out/Halo.app`, run `nsh package --target macos --arch arm64`.
 
 ## Shortcuts & Permissions
 
@@ -73,7 +73,9 @@ Halo uses 4 macOS permissions: **Accessibility**, **Screen Recording**, **Microp
 ```sh
 ./web/node_modules/.bin/tsc -p tsconfig.json --noEmit
 nsh check
-nsh test App.test.tsx
+nsh test App.test.tsx   # runs all modular desktop suites under tests/
+# Or target a single suite:
+# nsh test tests/agent/visual-sync.test.ts
 cargo test --manifest-path ext/halo-native/Cargo.toml
 ```
 

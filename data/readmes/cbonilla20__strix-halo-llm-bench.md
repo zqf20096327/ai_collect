@@ -33,6 +33,10 @@ The goal is to go beyond cold `tok/s` numbers and measure what matters for daily
   correct answer (1,388).
 - **The llama.cpp build matters more than the backend.** On the same build, ROCm beats Vulkan by about 20%
   through the server (24.7 vs. 20.9 on Inkling 2 Mini, master). A newer ROCm build adds about 40% on top (35.2).
+- **Update 2026-12-28: a newer llama.cpp helps most with long prompts.** With master from 2026-12-27 plus three open PRs,
+  prompt processing at 32K depth (`pp4096`, f16 KV) goes from 643 to 915 tokens/s on Qwen4-35B-A3B (+42%) and from 398 to
+  482 on NemoChonk-Nano-95B (+21%), against builds one to two weeks older. Decode at that depth gains 13% and 4%.
+  Muse Glimmer 1.5 30B changes by less than 2%.
 
 ---
 
@@ -63,9 +67,9 @@ so cells in one row can come from different setups (build, flags). Every run, se
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | gpt-oss-120b · MXFP4 | ROCm | 50.6 | 41.6 | 962.4 | 50.0 | 50.4 | 36.8 | 54/56 | 47/56 | 251.168 |
 | Inkling 2 Mini · APEX-I-Quality | ROCm | 35.7 | 33.1 | 774.1 | 35.2 | 28.5 | 30.4 | 56/56 | 50/56 | 6.915 |
-| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.5 | 13.2 | 394.6 | 13.6 | 44.2 | 32.6 † | 56/56 | 48/56 | 7.051 |
-| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | 29.4 | 28.1 | 582.3 | 29.0 | 38.0 | 34.6 † | 56/56 | 53/56 | 6.680 |
-| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 42.3 | 38.3 | 1,216.0 | — | 63.7 | 46.5 † | 52/56 | 48/56 | 7.142 |
+| Muse Glimmer 1.5 30B · INT4-Q4_K | ROCm | 13.6 | 13.2 | 407.3 | 13.6 | 44.6 | 28.4 † | 56/56 | 48/56 | 7.051 |
+| NemoChonk-Nano-95B-A7B-Preview · MXFP4 (experts) + Q8_0 | ROCm | 30.7 | 29.3 | 723.8 | 29.0 | 40.7 | 35.6 † | 56/56 | 53/56 | 6.680 |
+| Qwen4-35B-A3B · UD-Q6_K_XL | ROCm | 43.9 | 39.2 | 1,218.0 | — | 79.6 | 73.9 † | 51/56 | 48/56 | 7.142 |
 | Qwen3.8-27B · Q6_K | ROCm | 9.1 | — | — | — | 16.9 | 14.8 † | 56/56 | 48/56 | — |
 | Inkling 2 Mini · APEX-I-Quality | Vulkan | 20.8 | 18.0 | — | 20.2 | — | — | — | — | — |
 | Swift-Qwen4-35B-A3B · Q6_K_XL | ROCm | — | — | — | — | 65.7 | — | 51/56 | 48/56 | — |
@@ -82,6 +86,9 @@ so cells in one row can come from different setups (build, flags). Every run, se
   faster than `tg128` because several tokens are accepted per step. Method, draft length and acceptance rate are in the
   [speculative decoding chart](#speculative-decoding). It can come from a different build than **Server decode**.
 - **Decode @ ~32K**: server decode with a ~32K-token prompt; † marks runs with speculative decoding.
+- **Qwen4-35B-A3B's 79.6 and 73.9 use a local patch that is not in llama.cpp**: its MTP head drafts from a fixed list of
+  32,768 tokens instead of all 248,320, and the full model still checks every token. In a controlled test the patch alone
+  gave +12%. Before it, on an older build, these two cells read 63.7 and 46.5. Its bar in the speculative decoding chart uses the patch too.
 - **Quality v2**: items passed out of 56 with a 32K-token limit per item; **v1**: the same items with 3–6K-token limits,
   where most misses were cut-off answers. See [the quality suite](#the-quality-suite). **PPL** (perplexity) is only comparable within the same model and window.
 - Rows with the most measurements come first; each cell is the most recent `ok` run of its kind.
@@ -152,9 +159,20 @@ The same model across llama.cpp builds and PR branches on ROCm, in the order the
 
 Results from other Strix Halo machines, any memory size and any brand, submitted through [`community/`](community/).
 They come from different machines and setups, so they are kept apart from the lab data above.
+Runs with the same machine and settings share a row; `[2]`, `[3]` link to the extra submissions. A setting in brackets after
+the model is what differs from that contributor's main run.
 
 <!-- COMMUNITY:START -->
-*No community submissions yet. Have a Strix Halo? See [`CONTRIBUTING.md`](CONTRIBUTING.md) and be the first.*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="plots/community-dark.svg">
+  <img alt="Community decode speed vs. context depth" src="plots/community.svg">
+</picture>
+
+| Contributor | Machine | RAM | Backend | Model | KV | `pp512` | `tg128` | `tg128` @ 16K | `tg128` @ 32K | `tg128` @ 64K | `tg128` @ 128K | Date |
+| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan) [[2]](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-128k) [[3]](community/grumpygeoffrey/2026-12-28_evo-x2-abliterated-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-Abliterated-UD-Q4_K_XL | q8_0 | 1,313.4 | 50.3 | 46.4 | 46.5 | 45.0 | 41.7 | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan) [[2]](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-64k) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS | q8_0 | 1,213.0 | 56.2 | 51.6 | 50.8 | 49.9 | — | 2026-12-28 |
+| [grumpygeoffrey](community/grumpygeoffrey/2026-12-28_evo-x2-iq3-vulkan-128k-lazy) | GMKtec EVO-X2 | 128 GB | vulkan (AMD Radeon 8060S driver 32.0.31007.1017) | Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS (lazy_mode=on) | q8_0 | — | — | — | — | — | 45.5 | 2026-12-28 |
 <!-- COMMUNITY:END -->
 
 ---
@@ -207,7 +225,7 @@ m[(m.status == "ok") & (m.metric == "decode_tps") & (m.test == "tg128")].pivot_t
 ```
 
 To redraw the charts and tables above after changing the data or [`scripts/plot.py`](scripts/plot.py),
-run `uv run scripts/plot.py` (matplotlib is declared inside the script). The data itself comes from the
+run `uv run scripts/plot.py` (package versions are locked in `scripts/plot.py.lock`). The data itself comes from the
 maintainer's lab pipeline described under [Methodology](#methodology); hands-on impressions that numbers
 don't capture live in [`notes/real-world-usage.md`](notes/real-world-usage.md).
 
@@ -244,6 +262,7 @@ go to private reporting ([`SECURITY.md`](SECURITY.md)).
 This repository uses a dual license:
 
 - **Code & scripts** (`scripts/`): licensed under the [MIT License](LICENSE).
+- **Inter font** (`assets/fonts/`): licensed under the [SIL Open Font License 1.1](assets/fonts/LICENSE.txt).
 - **Benchmark data, results, and documentation** (`data/`, `community/`, `plots/`, `hardware/`, `notes/`, `README.md`): licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA.md).
 
 You are free to share, graph, and reference these benchmarks in articles, videos, or comparisons. Just include a link back to this repository.

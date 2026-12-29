@@ -1,6 +1,6 @@
 # agentrial
 
-agentrial runs each test of an AI agent many times and reports the pass rate with its 95 percent confidence interval.
+agentrial runs each test of an AI agent many times and reports the pass rate with its 95 percent confidence interval. It also takes two runs you already have, from Inspect, promptfoo, Harbor or pytest, and [says if a drop is real or noise](#compare-two-runs-of-another-tool).
 
 <p><picture>
   <source media="(min-width: 1100px) and (prefers-color-scheme: dark)" srcset=".github/readme/cases-wide-dark.svg">
@@ -9,7 +9,7 @@ agentrial runs each test of an AI agent many times and reports the pass rate wit
   <img src=".github/readme/cases-narrow-light.svg" width="100%" alt="Seven tests of one agent, after 3 trials and after 20. After 3 trials six tests have passed every time, and their intervals run from 44 to 100 percent. After 20 trials the test 247 x 18 has passed 14 times, with an interval from 48 to 85 percent, two tests 19 times and four tests 20 times.">
 </picture></p>
 
-One [recorded run](examples/benchmark) of a small agent on Claude 3 Haiku. Green is the 95 percent interval of the true pass rate, the line is the rate so far. After 3 trials `247 x 18` has passed every time. After 20 it has failed six times: the model wrote 4,446 and the test expected 4446.
+One [recorded run](examples/benchmark) of a small agent on Claude 3 Haiku. Green is the 95 percent interval of the true pass rate, the line is the rate so far. After 3 trials `247 x 18` has passed every time. After 20 it has failed six times: the model wrote 4,446 and the test expected 4446, says the note written with the run. The results file has the failed check, not the answer.
 
 ## Try it without an API key
 
@@ -81,7 +81,7 @@ use 'tool_call:search'.
 ['4446'] (8x)
 ```
 
-The analysis compares the steps of the runs that passed with those of the runs that failed, with Fisher's exact test at each step. It names a step only if the difference survives the Benjamini-Hochberg correction. The command exits with 1 when the pass rate is below `threshold`.
+The analysis compares the steps of the runs that passed with those of the runs that failed, using Fisher's exact test. With three or more actions at a step, it tests each action against the rest and applies a Bonferroni correction within that step. It names a step only if the difference survives the Benjamini-Hochberg correction across steps. The command exits with 1 when the pass rate is below `threshold`.
 
 <details>
 <summary>Every check a test can make</summary>
@@ -134,7 +134,7 @@ from agentrial.runner.adapters import wrap_langgraph_agent
 agent = wrap_langgraph_agent(compiled_graph)
 ```
 
-Each adapter was run in December 2026 with agentrial 0.2.0, the version shown and a scripted model.
+Each adapter was run in December 2026 with the version shown and a scripted model.
 
 | Framework | Function, and what it records |
 | --- | --- |
@@ -142,8 +142,8 @@ Each adapter was run in December 2026 with agentrial 0.2.0, the version shown an
 | OpenAI Agents SDK 0.29 | `wrap_openai_agent`: steps and tokens |
 | CrewAI 1.15 | `wrap_crewai_agent`: one step per task, and tokens |
 | AutoGen 0.7 | `wrap_autogen_agent`: one step per message |
-| smolagents 1.26 | `wrap_smolagents_agent`: tokens. Steps too, up to version 1.20 |
-| Pydantic AI 0.5 | `wrap_pydantic_ai_agent`: steps and tokens. It fails with version 0.6 and later |
+| smolagents 1.20 and 1.26 | `wrap_smolagents_agent`: steps and tokens |
+| Pydantic AI 0.5 and 2.84 | `wrap_pydantic_ai_agent`: steps and tokens |
 
 A CrewAI crew keeps counting tokens from one trial to the next, and an AutoGen agent remembers the earlier trials. Build them inside the function:
 
@@ -155,6 +155,84 @@ def agent(input):
 For any other agent fill in the `AgentOutput` yourself, with `metadata=AgentMetadata(total_tokens=..., cost=...)` for tokens and cost. `calculate_cost(model, input_tokens, output_tokens)` in `agentrial.runner.adapters` knows 45 model names at their price of February 2026. An unknown name gets the price of its family, or 1 dollar per million tokens in and 3 out.
 
 </details>
+
+## Compare two runs of another tool
+
+`agentrial compare` takes the result files of two runs and says if the difference is more than noise. It runs no agent and needs no API key.
+
+```bash
+agentrial compare new.json --baseline old.json
+```
+
+```
+2 test cases in both runs, 40 trials before and 40 now
+
+No change beyond noise: average pass rate 100.0% to 87.5% (-12.5 points, p 0.056)
+With these trials only a measured drop of about 15.0 points or more counts. A smaller one can be real and stay unseen.
+```
+
+This is a promptfoo export of two tests, each repeated 20 times. The exit code is 0 here, 1 when the new run is worse, 2 when the files cannot be compared.
+
+| Tool | File |
+| --- | --- |
+| Inspect | the log, `.json` or `.eval`. For `.eval` the `inspect-ai` package has to be installed |
+| promptfoo | `promptfoo eval --repeat 5 --no-cache -o run.json` |
+| Harbor, which runs Terminal-Bench | `result.json` of the job |
+| pytest, and what runs on it | `pytest --junitxml=run.xml`, with `--count 5` if pytest-repeat is there |
+| agentrial | `agentrial run -o run.json` |
+| anything else | a CSV with the columns `case` and `passed`, one row per trial |
+
+Why a fixed limit is not enough: take one agent, run it twice on the 89 tasks of Terminal-Bench 2.0 and change nothing. One time in three the second score is at least 2 points lower, one in ten at least 5. This comes from the public trials of 67 systems on its leaderboard. On the same pairs `agentrial compare` calls the second run worse about 1 time in 100. [How it was measured](examples/noise_floor).
+
+Several files on one side are added together: `agentrial compare new-1.xml new-2.xml -b old-1.xml -b old-2.xml`.
+
+<details>
+<summary>How it decides</summary>
+<br>
+
+Each test is compared with itself. If nothing changed, its passes fall on either run by chance, so their number in the new run is hypergeometric. The p-value comes from the exact distribution of the sum over all the tests. With one test this is Fisher's exact test, with one trial per test McNemar's. It needs no repetitions, but every test must be in both runs: the others are left out, and counted.
+
+Single tests are checked too, with Fisher's exact test and the Benjamini-Hochberg correction. The run is worse if the total or a single test is.
+
+In 1,500 simulated pairs of runs with no difference, 7 tests of 20 trials each, it called the new one worse in 1.9 percent. With every pass rate 10 points lower it found the drop in half of them.
+
+The result is about these tests. It does not say how the agent does on others.
+
+</details>
+
+## Pass, fail or unsure
+
+The table gives each test a verdict, read from its interval:
+
+| Verdict | The interval is |
+| --- | --- |
+| pass | all at or above `threshold` |
+| fail | all below it |
+| unsure | on both sides: the trials are too few to tell |
+
+A test that fails fails the suite, even when the other tests keep the average above the threshold. For a test that is unsure the output says about how many trials would settle it, if the pass rate stays the same. In the first figure, with a threshold of 80 percent, `247 x 18` is unsure after 20 trials: it needs about 62.
+
+An unsure test does not change the exit code. With `agentrial run --strict` it does.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | every suite passed |
+| 1 | a suite failed |
+| 2 | a suite could not be loaded, so it was never tested |
+
+Each test is judged on its own interval, at 95 percent. A test whose true pass rate is exactly the threshold comes out as a fail by chance in 2 to 9 runs of 100, depending on the threshold and the trials (from 5 to 100). With many tests, keep the threshold a little below what the agent really does.
+
+## Stop when it is sure
+
+```bash
+agentrial run --until-sure --trials 100
+```
+
+Each test runs until its verdict is sure, up to 100 trials. A test that always passes stops after 20 with a threshold of 80 percent, one that always fails after 3.
+
+Doing this by hand, reading the interval after each trial and stopping when it clears the threshold, is not safe. With a true pass rate exactly at 80 percent and up to 200 trials, it called the test a fail in 22 percent of 1,000 simulations. `--until-sure` uses a test made to be read at every trial, and was wrong in 3 percent. Its limit is 5 percent for each kind of mistake.
+
+A pass rate close to the threshold can use all the trials and stay unsure. The suite fails if a test fails, and the average is not looked at, because the tests have different numbers of trials.
 
 ## How many trials
 
@@ -176,7 +254,7 @@ The interval in percent, for a test that always passes and for one that passes 9
 | 50 | 93 to 100 | 79 to 96 |
 | 100 | 96 to 100 | 83 to 94 |
 
-The default is 10. Set it with `-n`, or with `trials:` in `agentrial.yml`. These are Wilson intervals, which hold up when the count is small or the rate is near 100 percent.
+The default is 10. Set it with `-n`, with `trials:` in the suite file, or with `trials:` in `agentrial.yml`, in this order. These are Wilson intervals, which hold up when the count is small or the rate is near 100 percent.
 
 Identical runs differ even at settings meant to be deterministic: over ten of them, [Atil et al.](https://arxiv.org/abs/2408.04667) saw accuracy move by up to 15 percent.
 
@@ -207,23 +285,20 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install agentrial -e .
-      - run: agentrial run -n 20 -o results.json && test -f results.json
+      - run: agentrial run -n 20 -o results.json
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-The repository is also an action, `alepot55/agentrial@v0.2.0`, which posts the table as a comment on the pull request if the job has `pull-requests: write`. Its inputs are `trials` (10), `threshold` (0.9), `test-path` (`tests/`), `python-version` (3.11) and `post-comment` (true).
+The repository is also an action, `alepot55/agentrial@v0.3.0`, which posts the table as a comment on the pull request if the job has `pull-requests: write`. Its inputs are `trials` (10), `threshold` (0.9), `config` (`agentrial.yml`), `test-path` (`tests/`), `python-version` (3.11) and `post-comment` (true).
 
 </details>
 
 ## Limits
 
-- **The verdict is the pass rate over all tests.** It looks at neither the interval nor the single tests. In the first figure `247 x 18` passed 70 percent of its trials, and the suite passed its threshold of 80 with 94.3.
-- **A suite that does not load exits with 0.** A wrong import path or a broken YAML file prints an error, and the command still succeeds. `test -f results.json` catches it when there is one suite.
-- **`trials:` in a suite file has no effect** on the command line. Use `-n` or `agentrial.yml`.
 - **Cost is often 0.** Of the adapters above only LangGraph reported it, and only with Anthropic models. Where it is 0, `max_cost` never fails.
 - **Trials run one at a time**, and `-o` keeps only the last suite when there are several.
-- **Version 0.2.0 is an alpha.**
+- **Version 0.3.0 is an alpha.**
 
 ## Reference
 
@@ -234,9 +309,9 @@ The repository is also an action, `alepot55/agentrial@v0.2.0`, which posts the t
 | Command | What it does |
 | --- | --- |
 | `init` | Writes the sample agent, its tests and `agentrial.yml` |
-| `run [path]` | Runs the file given, or every `test_*.yml` here and in `tests/`. Exits with 1 below the threshold |
-| `snapshot update`, `snapshot check` | Saves a baseline, or compares with it |
-| `compare new.json -b old.json` | Exits with 1 if a test lost more than 10 points of pass rate. This is a fixed rule with no statistical test |
+| `run [path]` | Runs the file given, or every `test_*.yml` here and in `tests/`. Exits with 1 below the threshold, with 2 if a suite does not load |
+| `snapshot update`, `snapshot check` | Saves a baseline, or compares with it. `check` exits with 2 if there is no baseline |
+| `compare new.json -b old.json` | Tells a regression from noise, on the results of agentrial or of another tool. Options: `--scorer` for Inspect, `--pass-score` for Inspect and Harbor, `--alpha` |
 | `baseline results.json` | Copies a report to `baseline.json` |
 | `ars results.json` | One score from 0 to 100: pass rate 40, consistency between tests 20, and 10 each for cost, latency, steps and recovery. Recovery counts the tests with both passes and failures, so a run with no failure gets at most 90 |
 | `pareto --models a,b` | Runs the first suite once per name and shows which ones no other beats on both cost and pass rate. Your agent must read the name from `input.context["model"]` |
@@ -251,7 +326,9 @@ The repository is also an action, `alepot55/agentrial@v0.2.0`, which posts the t
 | Option of `run` | What it does |
 | --- | --- |
 | `-n`, `--trials` | Trials per test |
-| `-t`, `--threshold` | Lowest pass rate that succeeds, 0.85 if the suite does not say |
+| `-t`, `--threshold` | Lowest pass rate that succeeds. Without it, the one in the suite file, then in `agentrial.yml`, then 0.85 |
+| `--strict` | Fails when a test is unsure |
+| `--until-sure` | Stops each test once its verdict is sure. `-n` is then the limit |
 | `-o`, `--output` | Saves a JSON report, with every trial and its steps, and bootstrap intervals for cost and latency |
 | `-c`, `--config` | Reads another file in place of `agentrial.yml` |
 | `--flamegraph`, `--html f.html` | Shows the pass rate at each step, in the terminal or in a page |
@@ -302,7 +379,7 @@ pytest
 ruff check agentrial tests
 ```
 
-This runs 450 tests. Without the dashboard packages it runs 438 and skips the file that tests its API. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
+This runs 509 tests. Without the dashboard packages it runs 497 and skips the file that tests its API. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
 </details>
 

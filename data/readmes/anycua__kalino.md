@@ -13,22 +13,23 @@
   <a href="#quick-start"><img alt="macOS" src="https://img.shields.io/badge/macOS-15%2B-7C5CFF?style=flat-square&logo=apple&logoColor=white"></a>
   <a href="#quick-start"><img alt="Linux" src="https://img.shields.io/badge/Linux-X11-FCC624?style=flat-square&logo=linux&logoColor=black"></a>
   <a href="#quick-start"><img alt="Windows" src="https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc%2BPHBhdGggZmlsbD0nd2hpdGUnIGQ9J00wIDBoMTEuM3YxMS4zSDB6TTEyLjcgMEgyNHYxMS4zSDEyLjd6TTAgMTIuN2gxMS4zVjI0SDB6TTEyLjcgMTIuN0gyNFYyNEgxMi43eicvPjwvc3ZnPg%3D%3D"></a>
-  <a href="#models"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-plan-10A37F?style=flat-square&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc%2BPHBhdGggZmlsbD0nd2hpdGUnIGQ9J00xMiAyQzYuNSAyIDIgNS45IDIgMTAuN2MwIDIuNiAxLjMgNC45IDMuNCA2LjVMNC42IDIybDUtMi42Yy44LjIgMS42LjMgMi40LjMgNS41IDAgMTAtMy45IDEwLTguN1MxNy41IDIgMTIgMnonLz48L3N2Zz4%3D"></a>
-  <a href="#models"><img alt="Claude" src="https://img.shields.io/badge/Claude-API-D97757?style=flat-square&logo=claude&logoColor=white"></a>
-  <a href="#models"><img alt="DeepSeek" src="https://img.shields.io/badge/DeepSeek-API-4D6BFE?style=flat-square&logo=deepseek&logoColor=white"></a>
-  <a href="#models"><img alt="Qwen" src="https://img.shields.io/badge/Qwen4-local-615CED?style=flat-square&logo=qwen&logoColor=white"></a>
+  <a href="https://heykalino.com/docs/#response-times"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-plan-10A37F?style=flat-square&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc%2BPHBhdGggZmlsbD0nd2hpdGUnIGQ9J00xMiAyQzYuNSAyIDIgNS45IDIgMTAuN2MwIDIuNiAxLjMgNC45IDMuNCA2LjVMNC42IDIybDUtMi42Yy44LjIgMS42LjMgMi40LjMgNS41IDAgMTAtMy45IDEwLTguN1MxNy41IDIgMTIgMnonLz48L3N2Zz4%3D"></a>
+  <a href="https://heykalino.com/docs/#response-times"><img alt="Claude" src="https://img.shields.io/badge/Claude-API-D97757?style=flat-square&logo=claude&logoColor=white"></a>
+  <a href="https://heykalino.com/docs/#response-times"><img alt="DeepSeek" src="https://img.shields.io/badge/DeepSeek-API-4D6BFE?style=flat-square&logo=deepseek&logoColor=white"></a>
+  <a href="https://heykalino.com/docs/#self-hosting"><img alt="Qwen" src="https://img.shields.io/badge/Qwen4-local-615CED?style=flat-square&logo=qwen&logoColor=white"></a>
 </p>
 
-<p align="center"><a href="#-news">News</a> · <a href="#quick-start">Quick start</a> · <a href="#leaderboard">Leaderboard</a> · <a href="#use-cases">Use cases</a> · <a href="#models">Models</a> · <a href="#options">Options</a></p>
+<p align="center"><a href="#-news">News</a> · <a href="#quick-start">Quick start</a> · <a href="#leaderboard">Leaderboard</a> · <a href="#use-cases">Use cases</a> · <a href="#options">Options</a></p>
 
 <p align="center">
   <img alt="Kalino: one core, any desktop, any model" src=".github/assets/poster.svg" width="100%">
 </p>
 
-[Kalino](https://heykalino.com/docs/) is the open-source Skydive: a voice agent for your computer. Say what you want, and it clicks, types and opens things while you watch. It ranks #1 among open-source Skydive alternatives in [SkyBench](#leaderboard). It answers in 1.5 s, keeps listening while it works, and can run self-hosted and private.
+[Kalino](https://heykalino.com/docs/) is the open-source Skydive: a voice agent for your computer. Say what you want, and it clicks, types and opens things while you watch. It ranks #1 among open-source Skydive alternatives in [SkyBench](#leaderboard).
 
 ## 🔥 News
 
+- 🎉 **2026-12-28** We released [Kalino 0.2.2](https://github.com/anycua/kalino/releases/tag/v0.2.2), with an app window on macOS and Linux and refined engineering. It's faster and more accurate.
 - 🏆 **2026-12-27** Kalino ranks #1 among open-source Skydive alternatives on both macOS and Linux in [SkyBench](https://0xtigerclaw.github.io/skybench/)! 🎉
 - 🎉 **2026-12-25** We released [Kalino 0.2.1](https://github.com/anycua/kalino/releases/tag/v0.2.1). It's faster, more accurate, and can run longer sequences of steps in one go.
 - 🎬 **2026-12-25** We uploaded a demo video to YouTube, 👉 [see Kalino in action](https://www.youtube.com/watch?v=VuxPY-w-cfQ).
@@ -38,7 +39,7 @@
 
 ## Quick start
 
-Kalino runs on Linux (x86_64 and arm64, in an X11 session), on macOS 15+ with Apple silicon, and on Windows (x64). It is one compiled program, with its desktop agent and its speech recognition beside it.
+Kalino runs on **Linux** (x86_64 and arm64, in an X11 session), on **macOS** 15+ with Apple silicon, and on **Windows** (x64). It is one compiled program, with its desktop agent and its speech recognition beside it.
 
 Install it with [uv](https://docs.astral.sh/uv/) and start it:
 
@@ -62,15 +63,23 @@ On Windows, in PowerShell or cmd:
 powershell -ExecutionPolicy ByPass -c "irm https://heykalino.com/install.ps1 | iex"
 ```
 
+To install the program into a folder of your choice, in PowerShell:
+
+```powershell
+$env:KALINO_INSTALL_DIR='D:\Kalino'; irm https://heykalino.com/install.ps1 | iex
+```
+
 Then, in a new terminal:
 
 ```powershell
 kalino
 ```
 
-The first start asks which model to use: your ChatGPT plan, an API key or your own server. It also downloads the voice models (about 1 GB, once), and on a Mac it waits while you grant your terminal four permissions: Screen Recording, Accessibility, Input Monitoring and Microphone. Then just speak. On a Mac, tap Right Command to stop listening, twice to listen again.
+On a Mac, Kalino is an app in Applications (the installer puts it there): open it like any other app, or run `kalino`, which opens it. Talk or type in its window, where its settings are too. On Linux, `kalino` opens the same window where the desktop has WebKitGTK. On Windows, Kalino runs in the terminal, with an icon in the tray.
 
-Your API keys and your ChatGPT sign-in are kept in two files in Kalino's settings folder, `keys.json` and `chatgpt.json` in `~/.config/kalino` (on Windows `%USERPROFILE%\.config\kalino`), and only you can read them.
+The first start asks which model to use: your ChatGPT plan, an API key or your own server. It also downloads the voice models (about 1 GB, once), and on a Mac it waits while you grant Kalino four permissions: Screen Recording, Accessibility, Input Monitoring and Microphone. Then just speak. On a Mac, tap Right Command to stop listening, twice to listen again.
+
+Your API keys and your ChatGPT sign-in are kept in two files in Kalino's folder, `keys.json` and `chatgpt.json` in `~/.kalino` (on Windows `%LOCALAPPDATA%\Kalino`) or the folder `KALINO_HOME` names, and only you can read them.
 
 To switch how you sign in, or to log out:
 
@@ -81,6 +90,8 @@ kalino logout
 
 ## Leaderboard
 
+<p align="center"><em>The <a href="https://0xtigerclaw.github.io/skybench/">SkyBench</a> leaderboard on December 27, 2026. Perfect scores are ordered by time.</em></p>
+
 <p align="center">
   <a href="https://0xtigerclaw.github.io/skybench/"><img alt="SkyBench on macOS: Kalino 0.2.1 with Claude Opus 5.6 is first among open-source agents, with 3 of 3 forms right in 68 s and $0.54 for each" src=".github/assets/skybench-mac.png" width="100%"></a>
 </p>
@@ -88,7 +99,6 @@ kalino logout
 <p align="center">
   <a href="https://0xtigerclaw.github.io/skybench/"><img alt="SkyBench on Linux: Kalino 0.2.1 with Claude Opus 5.6 is first, with 5 of 5 forms right in 47 s and $0.35 for each" src=".github/assets/skybench-linux.png" width="100%"></a>
 </p>
-<p align="center"><em>The <a href="https://0xtigerclaw.github.io/skybench/">SkyBench</a> leaderboard on December 27, 2026. Perfect scores are ordered by time.</em></p>
 
 ## Use cases
 
@@ -97,14 +107,6 @@ kalino logout
 </p>
 
 Kalino works in your apps as you would, by clicking and typing. Change the request halfway and it re-plans at once. Say "wait" and it stops. It asks before it sends, deletes or pays.
-
-## Models
-
-<p align="center">
-  <img alt="Response times: Qwen4-35B-A3B self-hosted 1.5 s from last word to action, 1.5 s a model call; deepseek-flash 2.4 s, 1.6 s; gpt-6.1-terra 3.8 s, 3.6 s; gpt-6.3-astra 3.9 s, 2.9 s; gpt-6.2-sol 4.8 s, 3.6 s" src=".github/assets/models.svg" width="100%">
-</p>
-
-On your own GPU, Qwen4-35B-A3B acts 1.5 s after your last word. Through APIs, deepseek-flash takes 2.4 s. Claude, Gemini and other APIs, your own GPU and every setting: [heykalino.com/docs](https://heykalino.com/docs/).
 
 <p align="center">
   <img alt="You ask Kalino to book Lisa for Tuesday at 3 and email her, then say wait, make it Wednesday; it works while you speak, stops at once, answers, moves the meeting, writes the mail, asks before sending it and says when it is done" src=".github/assets/duplex.svg" width="100%">
@@ -115,7 +117,7 @@ On your own GPU, Qwen4-35B-A3B acts 1.5 s after your last word. Through APIs, de
   <img alt="Self-hosted: you speak, your computer turns the speech into words, the model on your own server sends back actions, and nothing is uploaded to the cloud" src=".github/assets/private.svg" width="100%">
 </p>
 
-Speech is always recognized on your computer, whichever model you use, so your voice never leaves it. When you also run the model yourself, on your own GPU or server, the screenshots and your words stay with you too; through an API, they go to that provider. A record of each session stays on your computer for 14 days, in `~/.local/share/kalino/runs`.
+Speech is always recognized on your computer, whichever model you use, so your voice never leaves it. When you also run the model yourself, on your own GPU or server, the screenshots, the names of the controls on the screen and your words stay with you too; through an API, they go to that provider. A record of each session stays on your computer for 14 days, in Kalino's `runs` folder (Settings can move it). More in the [docs](https://heykalino.com/docs/).
 
 ## Options
 
@@ -123,9 +125,10 @@ Speech is always recognized on your computer, whichever model you use, so your v
 |---|---|
 | `kalino "open the calculator"` | starts with a request you type; with `--no-mic`, does just that and quits |
 | `kalino login chatgpt` | signs in with your ChatGPT plan in the browser |
-| `kalino login deepseek --cap 5` | an API with your key (claude, deepseek, gemini or openai), spending at most 5 USD in all |
+| `kalino login deepseek --cap 5` | an API with your key (claude, deepseek, gemini or openai), stopping once about 5 USD is spent |
 | `kalino --server http://127.0.0.1:8000/v1` | this time, your own model server, any OpenAI-compatible endpoint such as vLLM (`kalino login server` keeps one) |
-| `kalino --lang zh` | speaks Chinese from now on (`en` for English) |
+| `kalino update` | puts the newest version in place, the way Kalino was installed |
+| `kalino --lang zh` | speaks Chinese from now on, whatever the system's language (`en` for English) |
 | `kalino --dangerously-skip-approvals send` | sends without asking first; also delete, pay or all |
 
 ## Friendly Links

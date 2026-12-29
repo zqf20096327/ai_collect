@@ -2,13 +2,15 @@
 
 # AstraQuant
 
+<a href="https://github.com/0xethanq"><img src="https://raw.githubusercontent.com/0xethanq/0xethanq/main/assets/fay.png" width="36" height="36" align="absmiddle" alt="" /> Maintained by 小菲鹅 FAY</a>
+
 **Follow a trade from the first signal to the final fill.**
 
 A self-hosted terminal for OKX perpetuals. Define the setup and risk limits, let AI review candidates, and inspect what reached the exchange.
 
 [Open the live dashboard](https://okx.astraquant.top/) · [Read AI decisions](https://okx.astraquant.top/decisions) · [Deployment guide](https://okx.astraquant.top/docs) · [简体中文](README.zh-CN.md)
 
-[![Version-v1.6.3](https://img.shields.io/badge/Version-v1.6.3_GA-FF5E2B?style=flat-square)](https://okx.astraquant.top)
+[![Version-v1.7.2](https://img.shields.io/badge/Version-v1.7.2_GA-FF5E2B?style=flat-square)](https://okx.astraquant.top)
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![Exchange](https://img.shields.io/badge/Exchange-OKX_V5_API-000000?style=flat-square)](https://www.okx.com)
@@ -24,11 +26,13 @@ A self-hosted terminal for OKX perpetuals. Define the setup and risk limits, let
 
 Pick a contract in [AI decisions](https://okx.astraquant.top/decisions). Note the time and direction, then check the [trade ledger](https://okx.astraquant.top/ledger) for fills and fees. The public views are read-only. [Explore Gate and Binance](https://astraquant.top/en/) for other venues.
 
+How can a trade gain 3.20 USDT before costs and lose 0.15 after settlement? [Reconcile one trade in two minutes](backend/docs/TRADE_CHECK.md) using a worked example. No account or installation needed.
+
 ## Why did an approved signal never become an order?
 
 Take **VWAP reclaim**. The 4h trend sets the direction. A 15m close back across the volume-weighted average on elevated volume creates a candidate. AI can approve it, reduce risk or veto it. Even after approval, a stale candle or a quote that moved too far cancels the entry.
 
-On your own instance, open **Strategy Config → Strategy Plaza** to inspect the preset. Imports stay inactive. Review the optional risk settings and check decisions in a demo environment before going live. [Read the signal rules and rejection criteria](backend/docs/STRATEGY_STARTERS.md)
+On your own instance, open **Strategy Config → Suite Hub** to inspect the preset. Imports stay inactive. Review the optional risk settings and check decisions in a demo environment before going live. [Read the signal rules and rejection criteria](backend/docs/STRATEGY_STARTERS.md)
 
 ## Architecture
 
@@ -137,7 +141,7 @@ To deploy and run AstraQuant on your own machine or server:
 
 | Requirement | Details (aligned with current codebase & `setup_wizard.py`) |
 |---|---|
-| Release version | [1.6.3 · Features and upgrade notes](backend/docs/INSIGHTS.md). For stable installs, fetch the pinned `tag` and `commit` from the [OKX stable manifest](https://astraquant.top/updates/v1/okx/stable.json) |
+| Release version | [1.7.2 · Features and upgrade notes](backend/docs/INSIGHTS.md). For stable installs, fetch the pinned `tag` and `commit` from the [OKX stable manifest](https://astraquant.top/updates/v1/okx/stable.json) |
 | Runtime | **Docker + Docker Compose** (image bundles Node 26 + Python 3.14), plus host **Python 3.14** to run the setup wizard |
 | Admin password | `ASTRA_ADMIN_TOKEN` (12–128 chars containing letters and digits; leave blank in the wizard to auto-generate a 24-char password) |
 | LLM credentials | OpenAI-compatible `LLM_API_KEY` (wizard presets: DeepSeek / OpenRouter / OpenAI / SiliconFlow / Custom Base URL; optional during wizard, can be configured later at `/admin/llm`) |

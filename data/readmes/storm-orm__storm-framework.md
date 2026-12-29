@@ -59,7 +59,7 @@ Storm draws on decades of ORM experience but starts from a different premise: ca
 
 | Traditional ORM pain | Storm |
 |----------------------|-------|
-| N+1 queries from lazy loading | Entity graphs load in a single query |
+| N+1 queries from lazy loading | An entity graph is one statement, and the types you read decide how many a call takes |
 | Hidden magic: proxies, implicit flush, cascades | Stateless records, explicit and predictable |
 | Entity state confusion: managed, detached, transient | Immutable records, no state to manage |
 | Entities tied to a session or context | Stateless records, cached and shared across layers |
@@ -275,8 +275,8 @@ Everything you need to build applications with Storm. Start with Getting Started
 |-------|-------------|
 | [Getting Started](docs/getting-started.md) | Installation and first steps (7 min) |
 | [Entities](docs/entities.md) | Defining entities, annotations, naming (12 min) |
-| [Projections](docs/projections.md) | Read-only database views (8 min) |
-| [Relationships](docs/relationships.md) | One-to-one, many-to-one, many-to-many (13 min) |
+| [Projections](docs/projections.md) | Read an entity in the shape a screen needs, with lists of its children (12 min) |
+| [Relationships](docs/relationships.md) | Many-to-one, one-to-many, many-to-many (13 min) |
 | [Repositories](docs/repositories.md) | Repository pattern and custom methods (5 min) |
 | [Queries](docs/queries.md) | Select, filter, aggregate, order (8 min) |
 | [Metamodel](docs/metamodel.md) | Compile-time type safety (10 min) |

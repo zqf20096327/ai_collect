@@ -75,8 +75,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```sh
 (
   set -eu
-  tag=v0.1.23
-  expected_sh=85b8e5af8b2734dab0be70dcdd66d46a9f7ad1fa079878355833627d370d9035
+  tag=v0.1.28
+  expected_sh=d5dac7dc68c9077e20c5f72fe968b22c360e4027e5afaace1cc152efb5639c2a
   dir=$(mktemp -d)
   trap 'rm -f "$dir/install.sh"; rmdir "$dir"' EXIT
   curl --proto '=https' --proto-redir '=https' -fsSL -o "$dir/install.sh" "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.sh"
@@ -100,8 +100,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $tag = 'v0.1.23'
-  $expectedPs1 = '488f86c69fcba924ca8e68436b84759bdfc8669796dc16a15fb43ef90de18b6f'
+  $tag = 'v0.1.28'
+  $expectedPs1 = '3efd18daef770cf975b7814ca69503d59276d2033160710c9249f6fa9dbf5560'
   $file = Join-Path ([IO.Path]::GetTempPath()) ("unswitch-" + [guid]::NewGuid().ToString('N') + '.ps1')
   try {
     Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.ps1" -OutFile $file
@@ -124,15 +124,23 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 
 Windows automatically refreshes the managed WSL guest from the signed release archive when needed. Use the verified Windows installer with `-FromSource -Version $tag` only if no prebuilt guest archive exists for your architecture. Source builds require a local toolchain.
 
+Releases through v0.1.28 have no Windows ARM64 prebuilt image. On Snapdragon devices, their default installer reports a missing `wsl-arm64` asset, and their source build can fail to start the guest. The ARM64 fixes require a new release; see [building the Windows runtime from source](CONTRIBUTING.md#building-and-testing-the-agent-guest) to test them locally.
+
 When you reinstall while Unswitch is running, the installer restarts it in the background and verifies the new build and file worker. This also applies when the version number stays the same. A stopped app stays stopped. On macOS and Linux, `unswitch status` shows whether the running build matches the installed one.
+
+On Linux and Windows, setup adds about 570 MB for local models when it finds a supported NVIDIA graphics card (GTX 16, RTX 20 or newer, driver 580 or newer). To skip it on Linux, set `UNSWITCH_SKIP_GPU=1` for the install command. On Windows, run `$env:UNSWITCH_SKIP_GPU = '1'` first.
+
+You don't need Node.js to install Unswitch. On macOS and Linux, releases after v0.1.28 download the official build they pin (about 26 MB), check it and keep it in `~/.local/lib/unswitch/runtime/node`. They don't use or change a Node.js you already have, and updates replace theirs when a release pins another version. On Linux, setup needs `xz` to unpack it (`xz-utils` on Debian and Ubuntu).
 
 To install directly from a local clone on your machine:
 - **macOS & Linux** (prebuilt releases cover `darwin-arm64`, `linux-x64`, and Windows `wsl-x64`; pass `--from-source` on `darwin-x64` or `linux-arm64`): `sh ./install.sh --local-repo /path/to/unswitch`
 - **Windows (PowerShell):** `.\install.ps1 -LocalRepo C:\path\to\unswitch`
 
+The installed copy runs on the pinned Node.js too, also with `--from-source`.
+
 **Everyday commands:**
 - **Launch:** Click the **Unswitch** app icon (`/Applications/Unswitch.app` or `~/Applications/Unswitch.app` on macOS, App Launcher on Linux, Start Menu / Desktop on Windows) or run `unswitch`.
-- **Update:** Run `unswitch update` (or re-run the install command).
+- **Update:** Run `unswitch update` (or re-run the install command). Both keep the current and the previous version and remove older ones.
 - **Uninstall:** Run `unswitch uninstall` to remove the app, CLI, runtime, and macOS Privacy & Security permissions while keeping your chats and settings — or `unswitch uninstall --purge-data` to confirm deletion of the encrypted profile and its internal backups. System key slots, separate backups and external files remain.
 
 ### Prepare for your first meeting
@@ -153,7 +161,7 @@ Stop Unswitch and run `unswitch storage backup NEW_DIRECTORY` to create a verifi
 
 ### Running from Source
 
-Requires **Node.js 22.24+ (22.x), 24.24+ (24.x) or 26.15+ (26.x)**, QEMU, **Bubblewrap (`bwrap`)**, FUSE 3 and gocryptfs on Linux (desktop setup also uses Python 3, libsecret and Zenity), and guest build tools (see [CONTRIBUTING.md](CONTRIBUTING.md#building-and-testing-the-agent-guest)):
+This runs your clone without installing it, on your own Node.js. Requires **Node.js 22.24+ (22.x), 24.24+ (24.x) or 26.15+ (26.x)**, QEMU, **Bubblewrap (`bwrap`)**, FUSE 3 and gocryptfs on Linux (desktop setup also uses Python 3, libsecret and Zenity), and guest build tools (see [CONTRIBUTING.md](CONTRIBUTING.md#building-and-testing-the-agent-guest)):
 
 ```bash
 ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci
@@ -162,7 +170,7 @@ npm run build
 npm start
 ```
 
-- **Optional native builds from source:** Run `npm run build:local-llm` to enable local offline chat models (`llama-server`) and `npm run build:reviewer` to enable the optional **Local privacy check** (`Settings → Privacy and security`).
+- **Optional native builds from source:** Run `npm run build:local-llm` to enable local offline chat models (`llama-server`), then `npm run build:local-llm:cuda` on Linux with the CUDA 13.5 toolkit to also use an NVIDIA graphics card, and `npm run build:reviewer` to enable the optional **Local privacy check** (`Settings → Privacy and security`).
 - **Pairing:** On startup, open the printed `http://localhost:8787/#k=…` link in your browser once to pair your browser session (see [SECURITY.md](SECURITY.md)).
 - **Development mode:** `npm run dev` serves the UI on `http://127.0.0.1:5173` and the runtime on `http://127.0.0.1:8787`.
 - **Checks & tests:** `npm run check`, `npm test`, and `npm run build`.
@@ -172,7 +180,7 @@ npm start
 
 | Capability | How it works |
 |---|---|
-| **AI Models** | Connect **OpenRouter** (Zero Data Retention routing by default), **ChatGPT**, **Claude** (API key or local Claude Code CLI), **Google Gemini**, **Mistral** (Studio API key), or **Local offline models** (`llama-server` with hardware fit guidance). |
+| **AI Models** | Connect **OpenRouter** (Zero Data Retention routing by default), **ChatGPT**, **Claude** (API key or local Claude Code CLI), **Google Gemini**, **Mistral** (Studio API key), **Azure AI Foundry** (GPT, Claude and DeepSeek deployments with an API key), **TrustedRouter** (API key, Zero Data Retention routes only), or **Local offline models** (`llama-server` with hardware fit guidance, on Apple Metal, an NVIDIA card with CUDA 13, or the processor). |
 | **Connected Apps** | Search Connections by app, account or purpose. Connect Gmail, Outlook, Google Calendar/Docs/Sheets/Slides/Drive, OneDrive, Slack, Notion, [Google Meet, Microsoft Teams and Zoom](docs/connecting-apps.md#meetings-and-teams-chats) or **Other apps** through Composio. Connect **iCloud Mail/Calendar/Drive**, **Proton Mail Bridge** and **Yahoo Mail** directly from this computer. |
 | **[Direct mail and calendars](docs/connecting-apps.md#direct-mail-and-calendars)** | Add multiple mailboxes under **IMAP / SMTP**. Gmail and Outlook settings fill in automatically. Under **CalDAV → Calendar provider**, choose Google Calendar, Outlook, iCloud, Fastmail, Yahoo, Nextcloud or another server. Unswitch fills in known calendar paths. Google sign-in depends on the build. Outlook needs a DavMail site. Other servers can use automatic discovery by hostname. |
 | **[Mac Calendar](docs/connecting-apps.md#mac-calendar)** | On supported Macs, connect calendars already in Apple Calendar, including Google and Outlook. Confirm each calendar on the Mac. List events and create, edit or delete individual personal events. macOS manages sign-in. |
@@ -180,10 +188,10 @@ npm start
 | **[Messaging](docs/connecting-apps.md#messaging-on-this-computer)** | Chat with Unswitch through a dedicated Telegram bot. Choose when to approve reads of recent messages visible to your bot. |
 | **[OpenBudget](plugins/openbudget/README.md)** | Read balances and bank transactions across US accounts. With Investor, review holdings, trades and dividends. |
 | **Local Folders & Files** | Share specific host folders as **Read only**, **Ask me before each change** *(default)*, or **Allow changes without asking**. Unswitch also creates Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), PDF, and charts right inside chats (**Files** library). |
-| **Calendar, Inbox & Tasks pages** | Choose which connected calendars and mailboxes to show. Search and open mail, reply with attachments, and turn a message into a task or an event. **Tasks** shows the checkboxes of your to-do note. |
+| **Calendar, Inbox & Tasks pages** | Choose which connected calendars and mailboxes to show. Search and open mail, reply with attachments, and turn a message into a task or an event. Events can repeat. **Tasks** shows the checkboxes of your to-do note. |
 | **Notes & Scheduled Tasks** | Use built-in Markdown **Notes** or connect an Obsidian vault, and turn any workflow into a recurring **Scheduled task** (Computer Use always stays off in schedules; actions needing approval pause with **Needs approval**). |
 | **Custom MCP (Advanced)** | Attach remote `https://`/loopback Streamable HTTP or offline guest stdio MCP servers under **Settings → Advanced → Custom MCP servers**. |
-| **Remote Phone/Tablet Access** | Generate a 60-second **Tailscale HTTPS** pairing link and QR code (`https://<machine>.<tailnet>.ts.net:<port>`) under **Settings → Privacy and security** or the macOS menu bar (**Generate Pairing Link…**). Live Desktop requires the browser on the host computer. |
+| **Remote Phone/Tablet Access** | Generate a 60-second **Tailscale HTTPS** pairing link and QR code (`https://<machine>.<tailnet>.ts.net:<port>`) under **Settings → Privacy and security** or the macOS menu bar (**Generate Pairing Link…**). Live Desktop, and signing in to Oura, OpenBudget and Telebee, require the browser on the host computer. |
 
 See [docs/connecting-apps.md](docs/connecting-apps.md) for app permissions, [docs/memory-and-voice.md](docs/memory-and-voice.md) for memory & voice, and [SECURITY.md](SECURITY.md) for the full threat model.
 

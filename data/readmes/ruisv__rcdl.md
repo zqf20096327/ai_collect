@@ -1,6 +1,6 @@
 <h1 align="center">RCDL<br><sub><b>R</b>eal-Time <b>C</b>ompute for <b>D</b>eep <b>L</b>earning</sub></h1>
-<h3 align="center">RK3588 / RK3576 NPU 通用 AI 开发框架：视觉 + 语音 + 大模型</h3>
-<p align="center"><b>在 Rockchip RK3588 / RK3576 上，几分钟做出一个跑满硬件的视觉、语音或大模型应用。</b><br>
+<h3 align="center">端侧与物理 AI 开发框架</h3>
+<p align="center"><b>用 C++、Python 或 ROS 2 为机器人、智能相机和边缘设备开发本地视觉与语音交互应用。当前支持 Rockchip RK3588（含 RK3588S）和 RK3576。</b><br>
 统一的 C++ / Python API：VPU 硬件编解码 → RGA 硬件预处理 → NPU 推理 → 后处理，整条链路零拷贝。<br>
 大模型也在 NPU 上：对话、看图、工具调用、整页文档解析，带 OpenAI 兼容服务。<br>
 <b>NPU 这一层是自研的：编译器、量化工具、运行时、内核驱动，全部开源；官方 <code>.rknn</code> 也能直接加载。</b></p>
@@ -10,12 +10,14 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license"></a>
 <img src="https://img.shields.io/badge/C%2B%2B-17-00599C.svg" alt="C++17">
 <img src="https://img.shields.io/badge/python-3.10%E2%80%933.14-3776AB.svg" alt="python">
-<img src="https://img.shields.io/badge/platform-RK3588%20%C2%B7%20RK3576%20%C2%B7%20RK356x-0A7BBB.svg" alt="platform">
+<img src="https://img.shields.io/badge/platform-RK3588%20%C2%B7%20RK3588S%20%C2%B7%20RK3576-0A7BBB.svg" alt="platform">
 <img src="https://img.shields.io/badge/tested%20on-RK3588%20%C2%B7%20RK3576-2ea44f.svg" alt="tested on RK3588 and RK3576">
 <a href="model_zoo/README.md"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20models-Hugging%20Face-FFD21E.svg" alt="models on Hugging Face"></a>
 </p>
 
 <p align="center"><a href="README.en.md">English</a> | <b>简体中文</b></p>
+
+<p align="center"><a href="https://rcdl.org/">官网</a> · <a href="https://docs.rcdl.org/">使用文档</a> · <a href="mailto:support@rcdl.org">support@rcdl.org</a></p>
 
 <p align="center"><a href="#安装">安装</a> · <a href="#快速上手">快速上手</a> · <a href="#支持的任务">支持的任务</a> · <a href="#性能">性能</a> · <a href="#模型">模型</a> · <a href="#文档">文档</a> · <a href="#社区交流">社区交流</a></p>
 
@@ -40,7 +42,7 @@ Rockchip 官方给的是三套互不相干的 C 库：`librknnrt`（NPU，闭源
 - **十行代码出结果。** `Engine` 加一个任务类，检测、分割、姿态、OCR、人脸、深度、跟踪等 28 类视觉任务和 10 类语音任务开箱即用。
 - **整条语音链也在板上。** 唤醒词、端点检测、语音识别、指令匹配、语音合成，和视觉任务共用同一套 `Engine` + 任务类写法；网络在 NPU，特征提取、搜索、解码和文本前端在 CPU，不引入任何第三方库。
 - **大模型也在自研栈上。** `rcdl.llm` 有自己的推理引擎，不依赖 rkllm，所有线性层都在 NPU 上、用满全部核（[说明](docs/LLM.zh.md)）：
-  - **对话**：Qwen3.5-0.8B 与 2B，W8 的困惑度只比 float32 高约 0.3%。0.8B 用模型自带的 MTP 层做无损投机解码，生成约 38 token/s，是同板 rkllm 的 1.6 倍（默认调频下约 2.8 倍），精度也更高；还能用自带的视觉编码器（同样在 NPU 上）看图。2B 擅长工具调用，BFCL v3 答对 75%，适合做 agent。支持流式、多轮和思考模式。
+  - **对话、看图与工具调用**。Qwen3.5-0.8B 和 2B 的 W8 困惑度都与 float32 相差约 0.3%。0.8B 用模型自带的 MTP 层做无损投机解码，在 RK3588S 上实测生成约 37 token/s（默认调频），也能用 NPU 上的视觉编码器看图。2B 在 BFCL v3 工具调用测试中答对 75%。两种模型均支持流式输出、多轮对话和思考模式。
   - **文档识别**：PaddleOCR-VL-1.8 的视觉编码器与解码器都在 NPU 上，读一个版面元素（文字、表格、公式）首 token 2.2 s，同板 llama.cpp 用 CPU 光编码图像就要 23–44 s；`ocr.DocParser` 用 PP-DocLayout_plus-L 找出页面上的元素，按阅读顺序读完，拼成 Markdown。
   - **还有**：LiquidAI 的 LFM3-1.7B、LFM3-VL-2B 和做结构化决策的 d1-2B（可选，LFM 许可）。提供 OpenAI 兼容服务和语音助手；一个模型还能跑在两块板上，长 prompt 快一倍。转换好的模型都在 Hugging Face 上，下载即用。
 - **硬件各司其职。** 模型在 NPU，缩放和色彩转换在 RGA，编解码在 VPU。CPU 只做后处理，以及硬件做不了时的回退。
@@ -64,7 +66,13 @@ python -c "import rcdl; print(rcdl.__version__, rcdl.rga_version())"
 Python 绑定、C++ 库、`librga` 和 `rockchip-mpp` 一起装好。跑 `.rnpu` 模型（自研 NPU 栈）只需要
 板子镜像自带的 rknpu 内核驱动；跑官方 `.rknn` 模型还需要 NPU 运行时 `librknnrt.so`（≥ 2.3.2，Rockchip
 的镜像自带在 `/usr/lib`；没有或太旧时的安装方法见 [`docs/INSTALL.zh.md`](docs/INSTALL.zh.md#librknnrt)）。已经有 conda 环境的话，把 `create -n rcdl` 换成 `install` 装进当前环境；
-只用 C++ 的话装 `librcdl`。
+只用 C++ 的话装 `librcdl`，其中带有不用 Python 就能跑大模型的 `rcdl-cli`。
+
+已有[下载好的 Qwen3.5 模型](docs/LLM.zh.md#快速上手)时，传入模型目录就能提问。把 `-p` 和问题换成 `-i` 可多轮对话，带视觉编码器的 0.8B 还可以用 [`--image` 看图](docs/LLM.zh.md#rcdl-cli不用-python)。
+
+```bash
+rcdl-cli -m qwen3.5-0.8b-w8 -p "为什么天空是蓝色的？"
+```
 
 板子上还没有 conda，就先装一次 [Miniforge](https://github.com/conda-forge/miniforge)：
 
@@ -213,13 +221,15 @@ target_link_libraries(app PRIVATE rcdl::rcdl)
 | 1080p H.264 编码（直接读解码帧） | **197 fps** |
 | 压缩视频 → 检测结果（1080p H.264，YOLOv8n `.rnpu`，CPU 最高频率） | **约 233 fps** |
 | 语音：唤醒词 / 一句识别 / 一句合成 | 实时率 0.21 · 0.76 s · 实时率 0.27，全部在板上 |
-| 大模型：Qwen3.5-0.8B W8 生成（投机解码） | **38.2 token/s**（同板 rkllm 23.4） |
-| 大模型：Qwen3.5-2B W8 一次读 16,384 个 token | 55 s，之后 10 token/s |
+| Qwen3.5-0.8B W8 投机解码，默认调频 / 固定最高频率 | **37.0 / 39.2 token/s** |
+| Qwen3.5-2B W8 一次读入 16,384 个 token，默认调频 | 48.6 s，之后生成 10.0 token/s |
 | 文档识别：PaddleOCR-VL 编码一张图 / 读一整页 | **2.0 s**（llama.cpp 用 CPU 23–44 s）· 平均 60 s |
+
+两行 Qwen3.5 数据用 0.14.0 源码构建复测。0.8B 取 8 条对话的平均生成速度，每条请求生成 128 个 token。2B 取 3 次独立运行的中位数，每次读完整段输入后逐个生成 64 个 token。详见[大模型速度测试](docs/LLM.zh.md#速度-2)。
 
 ## 模型
 
-编译好、在板上验证过的模型发布在 Hugging Face，下载即可加载：前 10 个仓库同时有 `.rknn`（官方运行时）和 `.rnpu`（自研运行时），接下来 13 个只有 `.rnpu`，只需要 RCDL 和板子自带的 NPU 内核驱动；最后 4 个是大模型，每个都是一个可以直接 `rcdl.llm.load` 的模型目录。每个仓库的 model card 写明了实测速度和精度、可运行的示例，以及部署前要知道的事：
+编译好、在板上验证过的模型发布在 Hugging Face，下载即可加载：前 10 个仓库同时有 `.rknn`（官方运行时）和 `.rnpu`（自研运行时），接下来 13 个只有 `.rnpu`，只需要 RCDL 和板子自带的 NPU 内核驱动。其余仓库提供大模型目录，加载方法见各模型卡。每个仓库的 model card 写明了实测速度和精度、可运行的示例，以及部署前要知道的事：
 
 | 仓库 | 内容 | 许可证 |
 |---|---|---|
@@ -247,6 +257,8 @@ target_link_libraries(app PRIVATE rcdl::rcdl)
 | [`ruisv/rcdl-minifasnet`](https://huggingface.co/ruisv/rcdl-minifasnet) | 人脸活体（MiniFASNet V2 + V1SE） | Apache-2.0 |
 | [`ruisv/rcdl-edgetam`](https://huggingface.co/ruisv/rcdl-edgetam) | 视频目标跟踪（EdgeTAM）：五个构建 | Apache-2.0 |
 | [`ruisv/rcdl-qwen3.5`](https://huggingface.co/ruisv/rcdl-qwen3.5) | 大语言模型 Qwen3.5-0.8B（带视觉编码器）与 Qwen3.5-2B（文字），W8 | Apache-2.0 |
+| [`ruisv/rcdl-minicpm5`](https://huggingface.co/ruisv/rcdl-minicpm5) | MiniCPM5-2B W8，文本对话、思考和工具调用，需要 RCDL 0.14.0 或更新版本 | Apache-2.0 |
+| [`ruisv/rcdl-startlux-decision`](https://huggingface.co/ruisv/rcdl-startlux-decision) | StartLux-Decision v1.1，0.8B / 2B Instant、4B AutoThink。纯文本决策，需按模型名下载 | **CC BY-NC 4.0，仅限非商业用途** |
 | [`ruisv/rcdl-paddleocr-vl`](https://huggingface.co/ruisv/rcdl-paddleocr-vl) | 文档识别 PaddleOCR-VL-1.8，W8，带视觉编码器 | Apache-2.0（按其模型卡的声明） |
 | [`ruisv/rcdl-lfm3`](https://huggingface.co/ruisv/rcdl-lfm3) | LiquidAI 的 LFM3-1.7B 与 LFM3-VL-2B（带视觉编码器），W8 | **LFM Open License v1.0**（年收入超过 1000 万美元的公司商用要另获授权） |
 | [`ruisv/rcdl-d1`](https://huggingface.co/ruisv/rcdl-d1) | LiquidAI 的 d1-2B 决策模型，W8，带视觉编码器 | **LFM Open License v1.0**（同上） |

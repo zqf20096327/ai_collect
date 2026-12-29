@@ -1,115 +1,75 @@
-# 先有出处 (`source-first`)
+<p align="center">
+  <img src="docs/assets/source-first.svg" alt="" width="84" height="84">
+</p>
 
-—
+<h1 align="center">先有出处 · source-first</h1>
 
-**动手之前先找依据。** 写内容前查真实文献，写代码前查现成实现；每条引用都可点击核验，每个推荐都贴合你的约束，拒绝凭记忆编造。
+<p align="center"><strong>给 AI Agent 的事实核验技能。先查前提，再回答。操作完成后，回读结果。</strong></p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](https://github.com/XXiaer/source-first/releases)
+<p align="center">
+  <a href="https://github.com/XXiaer/source-first/actions/workflows/api-health.yml"><img src="https://github.com/XXiaer/source-first/actions/workflows/api-health.yml/badge.svg?branch=main" alt="主分支自动检查"></a>
+  <a href="https://github.com/XXiaer/source-first/releases/tag/v4.0.0-rc.1"><img src="https://img.shields.io/badge/4.0.0--rc.1-preview-08634c" alt="4.0.0-rc.1 预发布"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155" alt="MIT"></a>
+</p>
 
-—
+<p align="center">
+  <a href="https://xxiaer.github.io/source-first/">交互示例</a> ·
+  <a href="docs/quickstart.md">安装指南</a> ·
+  <a href="integrations/README.md">六端接入</a> ·
+  <a href="docs/results.md">实测结果</a> ·
+  <a href="README.en.md">English</a>
+</p>
 
-## 核心理念
+> **“导出任务 K17 已入队。文件生成了吗？有多大？”**<br>
+> 目前只能确认 K17 已入队。缺少完成记录和产物信息，无法确定是否成功或文件大小。可以用任务号查询进度，避免重复提交。
 
-Agent 在学术综述与课设/毕设场景下最容易犯两个错误：**编造不存在的参考文献**，以及**只按 Star 数推荐跑不起来的工程项目**。
+source-first 帮助 Agent 区分已知事实、推断和缺失信息。用户坚持错误前提时，指出具体矛盾并给出可行方案。遇到影响结果的歧义，先查已有材料，再问用户才能回答的问题，同时继续处理其余部分。
 
-`source-first` 通过两条独立工作线约束输出质量（若同一提问同时涉及综述与选题查重，则分阶段串行执行）：
+## 安装与试用
 
-——
+| 选择 | 适用情况 |
+|---|---|
+| [下载核心包](https://github.com/XXiaer/source-first/releases/download/v4.0.0-rc.1/source-first-4.0.0-rc.1.zip) | 先试用规则和离线检查。无需新增模型服务 |
+| [下载可选增强包](https://github.com/XXiaer/source-first/releases/download/v4.0.0-rc.1/source-first-4.0.0-rc.1-integrations.zip) | 已装同版本核心，希望通过宿主事件加入提醒或检查 |
+| [查看全部发行版](https://github.com/XXiaer/source-first/releases) | 对照版本、核对校验值或回退 |
 
-| 工作线 | 适用场景 | 核心机制 |
+1. 解压核心包，把 `source-first/` 放入宿主支持的项目技能目录。例如 `.agents/skills/source-first/SKILL.md`。旧版请先备份到加载目录以外。
+2. 在新会话显式指定 source-first，试问上面的 K17 示例。是否自动触发取决于宿主。
+3. 要运行离线检查，在技能目录执行以下命令。使用 Python 3.8+ 标准库，无需 API Key。
+
+```sh
+python scripts/task_check.py schemas/action.json
+python scripts/audit_output.py --draft schemas/demo.md --level L3 --task schemas/task.json --claims schemas/claims.json --review schemas/review.json --json
+```
+
+第一条检查模拟的行动条件，不执行部署。第二条应返回 `delivery.ready=true`。换成 L4 会因为缺少独立复核而被拦下。[逐步解释与故障排查](docs/quickstart.md)
+
+## 什么时候需要核查
+
+| 场景 | 应检查的关键问题 | 入口 |
 |---|---|---|
-| **文献线** | 文献综述、研究现状、开题报告、课程笔记整理、上传 PDF/课件提炼、参考文献核伪 | **引用闸门**：所有参考文献必须来自真实接口检索、期刊官网核实或上传材料；按 GB/T 7714-2015 / APA 第 7 版或 BibTeX 确定性生成引文；中文库不可达时给出定制知网检索式 |
-| **项目线** | 课设、毕设、竞赛选题查重、评估现成开源项目能否复用 | **可运行性优先**：默认按 `capstone` 适配评分（体量黄金区间 + 宽松协议 + 活跃度）综合排序；支持 `--repo` 单仓体检与限流自动降级；明确区分“能直接用 / 要改的 / 仅参考思路” |
+| 对话与跨轮记忆 | 谁说的？用户确认过吗？后来是否撤回？ | [前提和任务依赖](references/task.md) |
+| 写作、截图与文件 | 原文说到了哪一步？画面之外还有什么未知？ | [材料边界](references/adapters/materials.md) |
+| 数据与商业分析 | 分母、指标、方向、样本和时间一致吗？ | [推理与复算](references/adapters/facts-and-math.md) |
+| 编程与调研 | 包版本、API 和代码位置是否真实存在？ | [软件包](references/adapters/packages-and-code.md) · [仓库](references/adapters/oss-repo.md) |
+| 操作与自动化 | 有授权吗？目标一致吗？受理之后有回读或回滚吗？ | [执行状态](references/adapters/execution.md) |
+| 论文与公开信息 | 摘要能支持这个结论吗？版本、日期和原始出处对吗？ | [文献](references/adapters/academic.md) · [网页](references/adapters/web-facts.md) |
 
+纯创作和忠实改写保持简洁。复杂任务逐项追踪证据，高风险任务需要独立复核。脚本只能检查已提供的材料与记录，不能认证来源或授予执行权限。
 
-> **不进入场景**：纯观点文/心得体会、已有完整出处的文字润色、直接代写论文正文或整套业务代码.
----
+## 这版效果如何
 
-## 目录结构
+**4.0.0-rc.1 仍是预发布版，尚未证明普遍降低幻觉率。** 两种 Qwen2.5 小模型在相同的 22 题上分别作答。直接加载完整规则后，关键错误增多，可答题完整答对的数量减少。
 
-```
-```text
-source-first/
-├── SKILL.md                        # 主技能定义与路由规则
-├── README.md                       # 项目说明文档
-├── LICENSE                         # MIT 开源许可证
-├── skill-dependencies.json         # 网络端点与可选环境依赖声明
-├── evals/
-│   └── evals.json                  # 触发正反例与纪律压力评测集
-├── references/
-│   ├── study.md                    # 文献线：引用闸门、三档流程与硬规则
-│   ├── project.md                  # 项目线：适配排序、创意查重与硬规则
-│   ├── sources.md                  # 文献接口地址、参数与不可用源说明
-│   ├── repos.md                    # GitHub/Gitee/通用搜索仓库检索策略
-│   ├── citation-formats.md         # GB/T 7714 与 APA 第 7 版字段映射
-│   ├── output-templates.md         # 两条线标准输出模板与实测示例
-│   └── setup-guide.md              # 可选环境变量与 Token 配置指南
-├── scripts/
-│   ├── lookup.py                   # 文献线只读并发检索脚本（DOI 反查、双索引去重、BibTeX）
-│   ├── github_lookup.py            # 项目线只读 GitHub 检索、目录与 README 摘要脚本
-│   └── check_environment.py        # 只读环境与接口连通性自检脚本
-└── tests/
-    └── test_scripts.py             # 零网络依赖的单元测试（Mock）
----
+| 本地预试 | 含关键错误或无依据断言 ↓ | 可答题完整答对 ↑ |
+|---|---:|---:|
+| 原生 | 18 / 44 | 11 / 22 |
+| v4 核心文本 | 21 / 44 | 7 / 22 |
 
-## 内置检索脚本（零第三方依赖）
+另一次固定样例回归中，静态审计拦下 24 份错误稿，24 份合理稿全部通过。该结果只能说明已覆盖规则的表现。[五组对照与局限](docs/results.md) · [评测协议](evals/v4/README.md)
 
+## 项目导航
 
-所有脚本均为**只读**，不写文件、不读本地凭据文件、不起子进程，仅使用 Python 标准库。
-
-
-### 1. 文献并发检索：`scripts/lookup.py`
-
-一次并发查询 **Crossref、OpenAlex、arXiv、DBLP**（有 `S2_API_KEY` 时自动包含 **Semantic Scholar**；低相关性的 **DOAJ** 按需通过 `--sources ...,doaj` 启用），支持 DOI + `(标题, 年份)` 双索引去重互补、`--year-from` 年份过滤、DOI 精准反查（HTTP 404 返回退出码 1）与 BibTeX 导出：
-
-```bash
-# 并发检索（默认 crossref,openalex,arxiv,dblp）
-python scripts/lookup.py "retrieval augmented generation" --abstract --json
-
-# 按年份筛选近几年的文献并导出 BibTeX / GB/T 7714
-python scripts/lookup.py "RAG" --year-from 2023 --limit 3 --bibtex
-python scripts/lookup.py "RAG" --year-from 2023 --limit 3 --format gbt7714
-
-# 按单条或多条 DOI 批量精准反查（用于核验已有参考文献）
-python scripts/lookup.py --doi "10.1145/3777378,10.9999/fake" --json
-```
-
-### 2. GitHub 仓库检索：`scripts/github_lookup.py`
-
-按课设/毕设适配维度查询 GitHub 仓库（默认过滤 10KB 以下空壳仓与 Fork 仓），支持 Trees API 探测 `src/` 与前后端子目录关键文件、`--readme` 提取运行指南与中间件依赖线索、`--repo` 单仓直查体检，并标记 `NOASSERTION`、`archived` 与 Copyleft（GPL/AGPL）许可证风险：
-
-```bash
-python scripts/github_lookup.py "图书管理 springboot" --language Java --check-files --readme
-python scripts/github_lookup.py --repo https://github.com/owner/repo --json
-python scripts/github_lookup.py "library management" --pushed-after 2025-01-01 --min-stars 5 --json
-python scripts/github_lookup.py "图书管理" --include-forks --json
-```
-
-### 3. 环境自检：`scripts/check_environment.py`
-
-自动使用已配置的环境变量探活公开端点并输出 `ready` / `degraded` / `needs_setup` / `unavailable` 状态（绝不回显密钥）：
-
-```bash
-python scripts/check_environment.py
-```
-
-可选环境变量配置细节（`GITHUB_TOKEN`、`OPENALEX_API_KEY`、`CROSSREF_MAILTO`、`S2_API_KEY`）见 [references/setup-guide.md](references/setup-guide.md)。
-
----
-
-## 安装与使用
-
-1. 从 [Releases](https://github.com/XXiaer/source-first/releases) 下载最新发行包（或直接克隆本仓库）。
-2. 将 `source-first/` 文件夹放入你的 AI Agent 技能目录：
-   - `~/.gemini/antigravity/skills/`
-   - `~/.workbuddy/skills/`
-   - 或项目级 `.agents/skills/`
-3. 直接向 Agent 提出文献整理、参考文献核验、综述框架或课设/毕设查重需求即可触发。
-
----
-
-## 开源许可与更新记录
-
-- 本项目基于 [MIT License](LICENSE) 开源。
-- 版本更新记录请查看 [GitHub Releases](https://github.com/XXiaer/source-first/releases)。
+- **使用** · [技能入口](SKILL.md) · [场景索引](references/principles.md) · [环境配置](references/setup-guide.md) · [宿主实测范围](integrations/README.md)
+- **核查** · [取证](references/evidence-schema.md) · [陈述](references/claims.md) · [独立复核](references/review.md) · [示例数据](schemas/)
+- **开发** · [贡献指南](CONTRIBUTING.md) · [报告问题](https://github.com/XXiaer/source-first/issues/new/choose) · [变更记录](CHANGELOG.md) · [MIT 许可](LICENSE)

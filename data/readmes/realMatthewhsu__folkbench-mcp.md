@@ -2,9 +2,9 @@
 
 <img src="https://cdn.jsdelivr.net/gh/realMatthewhsu/folkbench-mcp@3092fb97d56d7997acd6dbea0e9ad03e98deade9/docs/cover.svg" width="100%" alt="Folkbench MCP · 日报、对比与 Agent Skills">
 
-[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=zh-cn-badge) [![MCP](https://img.shields.io/badge/MCP-stdio-191921?style=flat-square)](#quickstart) [![Tools](https://img.shields.io/badge/MCP%20Tools-8%20Read--Only-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
+[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=zh-cn-badge) [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-191921?style=flat-square)](#remote) [![Tools](https://img.shields.io/badge/MCP%20Tools-4%20public%20%7C%2010%20with%20key-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
 
-**[赞助站点](#sponsors) · [架构与原理](#mcp) · [实战效果](#comparison) · [60 秒接入](#quickstart) · [8 个工具](#tools) · [Agent Skills](#skills) · [选型指南](docs/ai-api-relays.md)**
+**[赞助站点](#sponsors) · [免登录试用](#remote) · [架构与原理](#mcp) · [实战效果](#comparison) · [60 秒接入](#quickstart) · [10 个工具](#tools) · [Agent Skills](#skills) · [选型指南](docs/ai-api-relays.md)**
 
 **简体中文** · [English](README.en.md) · [繁體中文](README.zh-Hant.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
@@ -14,7 +14,7 @@
 
 **给你的 AI 编程助手装上实时 API 中转站评测能力。**
 
-Folkbench MCP 是一个轻量、零依赖的本地 **Model Context Protocol (MCP) 服务器**（内置 **8 个只读工具**），配套 **3 个开箱即用的 Agent Skills**，把 **Claude Code、Codex、Cursor、VS Code** 直接接到 [Folkbench](https://folkbench.com/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=zh-cn-home) 每日实测数据上——在对话里问一句，Agent 就能自己查榜、对比 2–5 家中转站、按真实 token 用量算总账、查防降智直连探针，并附上可溯源的快照版本和来源链接。
+**[免登录试用](#remote)** · `https://folkbench.com/mcp` · [使用个人密钥的本地客户端](#quickstart)
 
 <a id="sponsors"></a>
 
@@ -46,20 +46,41 @@ Folkbench MCP 是一个轻量、零依赖的本地 **Model Context Protocol (MCP
 
 想合作展示赞助位？前往[站长入驻](https://folkbench.com/vendor-join?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=zh-cn-sponsors)了解高级套餐或单独赞助方案（审核通过后上线）。
 
+<a id="remote"></a>
+
+## 免登录试用
+
+在客户端添加远程 MCP 服务，选择 **Streamable HTTP** 并粘贴下方地址。无需安装 Node.js，也不用填写密钥。
+
+```text
+https://folkbench.com/mcp
+```
+
+> 用 Folkbench 查 GPT-6.3 Astra 的实测可用率和报价，附上来源链接。
+
+- `get_model_overview` · `{"query":"GPT-6.3 Astra"}` · 一次查询返回当前可用率榜的实测分组、样本量、同组报价和来源。请提供完整版本，型号有歧义时只列候选。
+- `get_station` · 按站名或短标识查基本资料。
+- `get_daily_digest` · 查看最新公开归档的覆盖范围和代表型号。
+- `search_content` · `{"kind":"brief","locale":"zh-CN"}` · 查看最新快讯。把 `kind` 改为 `blog` 查博客，改为 `research` 查研究。
+
+四个工具共用额度。每个 IPv4 地址或 IPv6 `/64` 网段每 60 分钟可查一次，每次最多三条。握手和工具发现免费。查询受理后即计次，超限请按 `Retry-After` 等待。
+
+[使用个人密钥的本地客户端 →](#quickstart)
+
 <a id="mcp"></a>
 
-## 为什么需要 Folkbench MCP？
+## 使用个人密钥的本地客户端
 
-大模型的训练知识停留在过去，但第三方 AI API 中转站的真实状态每天都在变：同一个 Claude、GPT 或 Gemini 模型，换一家站或换一个计费分组，首字延迟、长任务稳定性和实际花费都可能差出一大截。单靠模型自己，面对「今天哪家稳、跑 100 次要花多少钱、这条线有没有被降智」只能靠猜。
+Folkbench MCP 是一个轻量、零依赖的本地 **Model Context Protocol (MCP) 服务器**（内置 **10 个只读工具**），配套 **3 个开箱即用的 Agent Skills**，把 **Claude Code、Codex、Cursor、VS Code** 直接接到 [Folkbench](https://folkbench.com/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=zh-cn-home) 每日实测数据上——在对话里问一句，Agent 就能自己查榜、对比 2–5 家中转站、按真实 token 用量算总账、查防降智直连探针，并附上可溯源的快照版本和来源链接。
 
-**Folkbench MCP 补齐的正是这块实时数据缺口**：它把 Folkbench 每日实测的可用率、稳定性、延迟、分组报价、直连探针和研究报告，封装成 **8 个结构化只读工具**，让你的编程助手直接按需调用。
+需要历史、对比、筛选或探针明细时，使用本地 stdio 客户端。验证邮箱后可免费创建密钥，每个账户每天 500 次。
 
 ```mermaid
 flowchart LR
     A["AI 编程助手<br/>Claude Code / Codex / Cursor / VS Code"]
     B["folkbench-mcp（本机）<br/>stdio · JSON-RPC · 零依赖"]
     C["Folkbench MCP API<br/>folkbench.com/api/mcp"]
-    D["8 个只读数据工具<br/>日报 · 榜单 · 对比 · 报价 · 探针 · 研究"]
+    D["10 个只读数据工具<br/>日报 · 榜单 · 对比 · 报价 · 探针 · 研究"]
 
     A -- "本地 stdio（仅工具名与参数）" --> B
     B -- "HTTPS + FOLKBENCH_MCP_KEY" --> C
@@ -178,20 +199,22 @@ env_vars = ["FOLKBENCH_MCP_KEY"]
 
 <a id="tools"></a>
 
-## 8 个只读 MCP 工具一览
+## 10 个只读 MCP 工具一览
 
-接入后客户端会自动发现以下 8 个工具，Agent 会按你的问题自行组合调用：
+接入后客户端会自动发现以下 10 个工具，Agent 会按你的问题自行组合调用：
 
 | 类别 | 工具 | 能给 Agent 提供什么能力 |
 | :--- | :--- | :--- |
 | **日报与归档** | `get_daily_digest` | 读取最新或指定日期的日报：模型覆盖、新收录站点与新文章；传 `model_id` 时最多返回 5 家实测站点。 |
 | | `list_snapshots` | 列出最近 30 个北京时间自然日内已发布的归档日期与版本号。 |
+| **模型与选站** | `search_models` | 按名称或别名查找确切的模型 ID，分别列出不同版本。 |
+| | `find_relays` | 按可用率、首字延迟、安全等级或预算筛选实测分组，可按输入和输出 token 数估算费用。 |
 | **榜单与对比** | `get_model_rankings` | 查某个模型的实测分组列表，含样本数、可用率、稳定性、延迟与参考会话成本。 |
 | | `compare_relays` | 横向对比同一模型下 2–5 家站的分组表现，并保留原榜名次。 |
 | **站点与报价** | `get_station` | 按站名或短标识查站点详情，包括模型分组、数据安全等级和退款说明。 |
 | | `get_prices` | 对照官方参考价与各站分组报价，区分输入/输出、币种、计价单位和记录日期。 |
 | **探针与研究** | `get_integrity` | 查指定站点、模型、分组及协议的直连探针记录（一致次数、可比次数与检测时间）。 |
-| | `search_content` | 按关键词和语言检索 Folkbench 博客与研究报告，返回摘要和原文链接。 |
+| | `search_content` | 用 `kind` 选博客、研究或快讯，每页最多 3 条，含标题、简介、日期和原文链接。可传 `locale` 和 `query`。省略 `kind` 时混排博客和研究。 |
 
 <a id="skills"></a>
 
@@ -211,7 +234,7 @@ npx skills add realMatthewhsu/folkbench-mcp
 | :--- | :--- | :--- |
 | [**folkbench-daily**](skills/folkbench-daily/SKILL.md) | 对比最近两期日报，快速挑出可用率波动明显的分组 | 「比较最近两期日报，哪些分组的可用率变化值得注意？」 |
 | [**folkbench-compare**](skills/folkbench-compare/SKILL.md) | 按你的日均 token 用量算清两组总费用差与稳定性权衡 | 「每天输入 100 万、输出 20 万 tokens，这两组的费用差多少？」 |
-| [**folkbench-research**](skills/folkbench-research/SKILL.md) | 按主题检索 Folkbench 研究论文并附可核验原文引用 | 「找出 Folkbench 关于推理强度的研究，按发布日期列出原文。」 |
+| [**folkbench-research**](skills/folkbench-research/SKILL.md) | 查找并引用博客、研究或快讯 | 「用中文概括 Folkbench 最新的三条快讯，附日期和原文链接。」 |
 
 ## Folkbench 官网直达与 FAQ
 

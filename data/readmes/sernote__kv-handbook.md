@@ -8,7 +8,7 @@
 
 [![The Prefix & KV Caching Handbook](./public/og/en/home.png)](https://kvhandbook.tech/en/)
 
-An interactive engineering reference on LLM **Prefix & KV Caching** — from 4 KiB NVMe pages (`MFlashKV`), attention co-design (`MLA`, `Mamba/SWA`), and serving engines (`vLLM`, `SGLang`, `TensorRT-LLM`, `CacheBlend`, `LMCache`, `Mooncake`, `DualPath`) to managed provider APIs, multi-turn MCP agents, security (`PROMPTPEEK`, `KVGov`), and unit economics.
+An interactive engineering reference on LLM **Prefix & KV Caching**: how language models reuse context, when it speeds up a response, and how much it saves. Covers GPU memory, serving engines (`vLLM`, `SGLang`, `TensorRT-LLM`, `llama.cpp`, `Ollama`, `MLX`), KV offloading and transfer (`MFlashKV`, `Mooncake`, `DualPath`), managed provider APIs, multi-turn agent loops (tools, MCP, compaction), security (`PROMPTPEEK`, `KVGov`), and unit economics.
 
 - **8 chapters** with live math, diagrams, and **25 interactive figures**
 - **3 reproducible GPU benchmarks** measured on **NVIDIA RTX PRO 6000 Blackwell (96 GB)** (`vLLM 0.35.0`)

@@ -39,37 +39,43 @@ Click any lit light, hover row, or notification banner — or press a global hot
 
 <table align="center">
   <tr>
-    <td align="center" width="16%">
+    <td align="center" width="14%">
       <a href="docs/INTEGRATIONS.md#antigravity-agy">
         <img src="assets/logos/antigravity.svg" width="36" height="36" alt="Antigravity" /><br />
         <strong>Antigravity</strong>
       </a>
     </td>
-    <td align="center" width="16%">
+    <td align="center" width="14%">
       <a href="docs/INTEGRATIONS.md#claude-code">
         <img src="assets/logos/claude.svg" width="36" height="36" alt="Claude Code" /><br />
         <strong>Claude Code</strong>
       </a>
     </td>
-    <td align="center" width="16%">
+    <td align="center" width="14%">
       <a href="docs/INTEGRATIONS.md#openai-codex-cli">
         <img src="assets/logos/codex.svg" width="36" height="36" alt="OpenAI Codex CLI" /><br />
         <strong>Codex CLI</strong>
       </a>
     </td>
-    <td align="center" width="16%">
+    <td align="center" width="14%">
+      <a href="docs/INTEGRATIONS.md#github-copilot-cli">
+        <img src="assets/logos/copilot.svg" width="36" height="36" alt="GitHub Copilot CLI" /><br />
+        <strong>Copilot CLI</strong>
+      </a>
+    </td>
+    <td align="center" width="14%">
       <a href="docs/INTEGRATIONS.md#opencode-v2">
         <img src="assets/logos/opencode.svg" width="36" height="36" alt="OpenCode V2" /><br />
         <strong>OpenCode</strong>
       </a>
     </td>
-    <td align="center" width="16%">
+    <td align="center" width="14%">
       <a href="docs/INTEGRATIONS.md#pi-coding-agent">
         <img src="assets/logos/pi.svg" width="36" height="36" alt="Pi Coding Agent" /><br />
         <strong>Pi</strong>
       </a>
     </td>
-    <td align="center" width="16%">
+    <td align="center" width="14%">
       <a href="docs/ARCHITECTURE.md#cli-usage">
         <img src="assets/logos/cli.svg" width="36" height="36" alt="Any CLI or Script" /><br />
         <strong>Any CLI</strong>
@@ -84,15 +90,32 @@ Click any lit light, hover row, or notification banner — or press a global hot
 
 - **Pure native Swift, zero dependencies** — no Electron, no Node runtime, no Homebrew required, ~0% CPU when idle.
 - **100% local & fail-open** — communicates over a private Unix socket (`0600`), no network ports, no telemetry, never blocks your agent.
-- **Always visible, never in the way** — floats across all Spaces and fullscreen apps without stealing focus (or hide the widget anytime for menu-bar-only mode); pick from 4 shapes (`Vertical Pill`, `Horizontal Pill`, `2×2 Grid`, `4-Point Star`), 3 sizes, and Dark/Light/System themes.
+- **Always visible, never in the way** — floats across all Spaces and fullscreen apps without stealing focus, or switch to the **Expanded Menu Bar** widget (4 live SF Symbol counters, unified hover overview, and click-to-focus right in the top bar across all displays) and hide the floating widget for a persisted menu-bar-only setup. Pick from 4 floating shapes (`Vertical Pill`, `Horizontal Pill`, `2×2 Grid`, `4-Point Star`), 3 sizes, and Dark/Light/System themes.
 - **Multi-agent & multi-tab ready** — tracks simultaneous sessions independently with count badges and per-session hover details.
 - **Sounds, banners & Quiet Mode** — native macOS system sounds, optional Notification Center banners, and timed Quiet Mode.
 
-<p align="center">
-  <img src="assets/floating-pill.png" alt="Floating pill widget and hover card" width="48%" />
-  &nbsp;
-  <img src="assets/menubar-menu.png" alt="Menu bar icon and settings menu" width="32%" />
-</p>
+<table>
+  <tr>
+    <td width="50%">
+      <img src="assets/floating-pill.png" alt="Floating widget with orange working border and unified hover overview" /><br />
+      <sub><strong>Floating widget + Unified Overview</strong> — live working timers and per-session summaries</sub>
+    </td>
+    <td width="50%">
+      <img src="assets/menubar-expanded.png" alt="Expanded menu bar widget with 4 live counters and unified hover overview" /><br />
+      <sub><strong>Expanded Menu Bar</strong> — 4 live counters, working border, and unified hover overview</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="assets/widget-shapes.png" alt="All 4 widget shapes and border styles: Vertical Pill, Horizontal Pill, 2x2 Grid, and 4-Point Star" /><br />
+      <sub><strong>4 shapes &amp; custom borders</strong> — Vertical Pill, Horizontal Pill, 2×2 Grid, and 4-Point Star in Dark/Light themes</sub>
+    </td>
+    <td width="50%">
+      <img src="assets/menubar-menu.png" alt="Compact 2x2 cube menu bar icon and settings menu" /><br />
+      <sub><strong>Compact 2×2 cube icon &amp; menu</strong> — quick access to all layouts, borders, audio, and hotkeys</sub>
+    </td>
+  </tr>
+</table>
 
 ## Quick Install
 
@@ -122,11 +145,11 @@ All three flows compile native binaries locally (no Gatekeeper warning) and wire
 
 - **Update anytime:** `agent-status update` (or `brew upgrade agent-status` for Homebrew installs).
 - **Exact iTerm2 tab focus:** Allow **AgentStatus → iTerm2** in *System Settings → Privacy & Security → Automation*.
-- **Uninstall:** `agent-status uninstall` (or `"$(brew --prefix agent-status)/share/agent-status/setup-hooks.sh" --remove && brew uninstall agent-status` for Homebrew installs; add `--purge-prefs` to clear preferences, or `--claude`/`--codex`/`--agy`/`--opencode`/`--pi` to remove one agent's hooks).
+- **Uninstall:** `agent-status uninstall` (or `"$(brew --prefix agent-status)/share/agent-status/setup-hooks.sh" --remove && brew uninstall agent-status` for Homebrew installs; add `--purge-prefs` to clear preferences, or `--claude`/`--codex`/`--copilot`/`--agy`/`--opencode`/`--pi` to remove one agent's hooks).
 
 ## Documentation
 
-- **[Install & Permissions](docs/INSTALL.md)** — selective flags (`--agy`, `--codex`, `--opencode`, `--pi`, `--claude`, `--no-hooks`), uninstall, and macOS Automation setup
+- **[Install & Permissions](docs/INSTALL.md)** — selective flags (`--agy`, `--codex`, `--opencode`, `--pi`, `--claude`, `--copilot`, `--no-hooks`), uninstall, and macOS Automation setup
 - **[Supported Integrations & Limits](docs/INTEGRATIONS.md)** — event mappings, edge cases, and known limits for each agent
 - **[Configuration & Menu Options](docs/CONFIGURATION.md)** — full widget, border, audio, notification, and Quiet Mode reference
 - **[CLI & Architecture](docs/ARCHITECTURE.md)** — `agent-status` CLI commands, local Unix socket IPC, passive watcher, and privacy model

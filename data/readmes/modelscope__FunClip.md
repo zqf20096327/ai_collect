@@ -184,6 +184,10 @@ Select an example or type `prefix/model-id`. FunClip removes only the first pref
 | `trustedrouter/` | `https://api.trustedrouter.com/v1/chat/completions` | `TRUSTEDROUTER_API_KEY` | `TRUSTEDROUTER_API_BASE` |
 | `gmi/` | `https://api.gmi-serving.com/v1/chat/completions` | `GMI_API_KEY` | `GMI_API_BASE` |
 | `haryai/` | `https://api.haryai.com/v1/chat/completions` | `HARYAI_API_KEY` | `HARYAI_API_BASE` |
+| `infer/` | `https://infer.flow7.org/v1/chat/completions` | `INFER_API_KEY` | `INFER_API_BASE` |
+| `voight/` | `https://gateway.voight.xyz/v1/chat/completions` | `VOIGHT_API_KEY` | `VOIGHT_API_BASE` |
+| `atmorouter/` | `https://atmorouter.dev/v1/chat/completions` | `ATMOROUTER_API_KEY` | `ATMOROUTER_API_BASE` |
+| `gutsverse/` | `https://api.gutsverse.com/v1/chat/completions` | `GUTSVERSE_API_KEY` | `GUTSVERSE_API_BASE` |
 
 For MartLLM, get a key at https://martllm.com/dashboard/keys and use `martllm/<vendor>/<model>` such as `martllm/deepseek/deepseek-v4.1-flash`. The live catalog is at https://martllm.com/models.
 
@@ -192,6 +196,14 @@ For TrustedRouter, select `trustedrouter/anthropic/claude-sonnet-5.5` or enter `
 For [GMI Cloud](https://docs.gmicloud.ai/quickstart), create an API key and select `gmi/deepseek-ai/DeepSeek-V4-Flash`, or enter `gmi/<model-id>` with another chat model ID from the [GMI Cloud model list](https://docs.gmicloud.ai/model-quickstarts/text/overview), such as `gmi/zai-org/GLM-5.3`. **LLM Inference** sends the system prompt, user prompt and subtitles to GMI Cloud or the endpoint set by `GMI_API_BASE`. This request does not include audio or video files.
 
 For [HaryAI](https://haryai.com/en/docs/api), create an API key and select `haryai/deepseek-flash`, or enter `haryai/<model-id>` with another chat model ID from the [HaryAI model list](https://haryai.com/en/docs/api), such as `haryai/claude-sonnet-5-6`. HaryAI is a third-party gateway. **LLM Inference** sends the system prompt, user prompt and subtitles to HaryAI or the endpoint set by `HARYAI_API_BASE`. This request does not include audio or video files.
+
+For [Infer](https://infer.flow7.org/docs), create an API key at https://infer.flow7.org/app#/keys and select `infer/claude-sonnet-5-6:low-cost`, or enter `infer/<model>:<route>` with another chat model ID from the [Infer model list](https://infer.flow7.org/models), such as `infer/gpt-6.3-astra:low-cost`. The part after `:` picks the route (`low-cost`, `balanced`, `stable` or `official`). FunClip removes `infer/`, and Infer accepts the ID without it. Infer is a third-party gateway. **LLM Inference** sends the system prompt, user prompt and subtitles to Infer or the endpoint set by `INFER_API_BASE`. This request does not include audio or video files.
+
+For [Voight](https://docs.voight.xyz/gateway/quickstart), create an API key at https://dashboard.voight.xyz/keys and select `voight/qwen/qwen3.8-27b`, or enter `voight/<vendor>/<model>` with another chat model ID from the [Voight model list](https://voight.xyz/models), such as `voight/z-ai/glm-5.3-flash`. FunClip removes only `voight/`, so the vendor prefix is kept. Voight is a third-party gateway. **LLM Inference** sends the system prompt, user prompt and subtitles to Voight or the endpoint set by `VOIGHT_API_BASE`. This request does not include audio or video files.
+
+AtmoRouter is a prepaid, OpenAI-compatible gateway. Follow the [AtmoRouter docs](https://atmorouter.dev/docs) to get an API key. Select `atmorouter/zai/glm-5.4` or enter `atmorouter/<route>/<model>` using a chat model ID from the [AtmoRouter model list](https://atmorouter.dev/v1/models), such as `atmorouter/ds/deepseek-flash`. FunClip removes only `atmorouter/`, so `zai/glm-5.4` reaches the gateway. **LLM Inference** sends the system prompt, user prompt and subtitles to AtmoRouter or the endpoint set by `ATMOROUTER_API_BASE`.
+
+[Guts Verse](https://gutsverse.com/docs) is a hosted, OpenAI-compatible API gateway to many models. Create an API key at https://gutsverse.com/console, then select `gutsverse/deepseek-v4.1-flash` or enter `gutsverse/<model>` using a chat model ID from the [Guts Verse model list](https://api.gutsverse.com/v1/models), such as `gutsverse/glm-5.4`. FunClip removes only `gutsverse/`. **LLM Inference** sends the system prompt, user prompt and subtitles to Guts Verse or the endpoint set by `GUTSVERSE_API_BASE`. Guts Verse forwards them to the provider that serves the selected model. This request does not include audio or video files.
 
 For Ainestra, select a model in an [OpenAI protocol group](https://docs.ainestracloud.com/en/getting-started/protocols/#protocol-to-group-alignment). The presets use single-group keys. For a [multi-group key](https://docs.ainestracloud.com/en/multi-group/overview/), type `ainestra/<route_slug>/<model>` in **LLM Model Name**, using the route from your account. FunClip removes only `ainestra/`. Groups that require `/v1/messages` are incompatible with this client.
 
@@ -236,6 +248,8 @@ For this **stage-2 video** command, exit code 0 means both `./output/res.mp4` an
 
 For mixed-language subtitles such as `AI模型`, if the saved timing has separate entries for `AI`, `模` and `型`, clipping the last two entries keeps `模型` in the SRT even without a space after `AI`.
 
+When selecting transcript text, a period between digits is part of the number. For example, `--dest_text "1.25"` skips occurrences of `125`.
+
 Portrait video from a phone is often stored as landscape frames with a rotation flag. The exported clip is written upright at the size a player shows, for example 1080x1920, and carries no rotation flag.
 
 FunClip skips captions whose end time is at or before their start time in the exported SRT. This leaves the selected media and the timing of later captions unchanged.
@@ -260,6 +274,8 @@ For audio, `--start_ost 250` trims 250 ms from the start of each match. If the c
 python funclip/videoclipper.py --stage 1 --file talk.wav --output_dir ./talk-state --sd_switch yes
 python funclip/videoclipper.py --stage 2 --file talk.wav --output_dir ./talk-state --dest_spk spk0 --output_file ./talk-state/speaker.wav
 ```
+
+You can also set speaker detection with `--config options.yml`. Save the file as UTF-8 with a YAML mapping such as `sd_switch: yes`. An explicit `--sd_switch` on the command line takes precedence.
 
 If a short interview has two speakers but both turns show `spk0`, add `--preset_spk_num 2` to the stage 1 command with `--sd_switch yes`. Omit the count for automatic detection. Check the IDs in `total.srt` before clipping. A count helps clustering, but one sentence spanning both voices can still have a single label.
 

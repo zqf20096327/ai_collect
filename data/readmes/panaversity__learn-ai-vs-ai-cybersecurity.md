@@ -8,7 +8,7 @@
 
 **In short:** 37 steps, with 7 build milestones and 3 exam steps. Networking is taught from zero. Prepares you for PCCD-F, Cisco CCNA and CompTIA SecAI+.
 
-**Go straight to the course:** [Start with Step 00](step-00-ready-scoped-and-sworn/) · [At a glance](#at-a-glance) · [What you build](#what-you-build) · [Who it is for](#who-it-is-for) · [Roadmap](#roadmap)
+**Go straight to the course:** [How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you) · [Start with Step 00](step-00-ready-scoped-and-sworn/) · [At a glance](#at-a-glance) · [What you build](#what-you-build) · [Who it is for](#who-it-is-for) · [Roadmap](#roadmap)
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">
@@ -17,6 +17,11 @@
   <br>
   <em>📺 <strong>Start here: the AI hackpocalypse explained</strong>, by the YouTube channel MARK&amp;AI (<a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">watch on YouTube</a>). The claims in it are the channel's own; ours are sourced below.</em>
 </p>
+
+> [!IMPORTANT]
+> **🧑‍🏫 You don't read this bootcamp like a book. The AI teaches it to you.**
+>
+> Fork this repo, clone your fork, open the folder in **Claude Code** or **OpenCode**, and say **hi**. The agent starts teaching by itself, from Step 00. It reads the files, tells you what to do next, explains it, asks you questions and checks your work. You follow its directions, answer its questions and make the decisions. **[How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you)** shows you how.
 
 ## The danger: the hackpocalypse
 
@@ -93,6 +98,40 @@ Every name in the first picture is an organisation hit by a cyberattack in 2026,
 > **Why build an attacker to learn defence?** To find out what an attacker could really do to you, says Shahar Peled, co-founder and CEO of Terra Security, you have to **"attack like one, nonstop and at machine speed"** ([Entrepreneur India, December 2026](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-agentic-offensive-security-firm-terra-security)).
 >
 > That is Raider's job. You approve its plan, it attacks only your own lab, and Sentinel has to keep up.
+
+## How to use this bootcamp: the AI teaches you
+
+**You are not expected to read this repo line by line.** The step pages are written for your AI agent as much as for you. The agent reads them and teaches you, and you learn by talking with it and doing the work.
+
+**Start in four moves:**
+
+1. **Fork** this repo to your own GitHub account.
+2. **Clone** your fork to your computer with GitHub Desktop.
+3. **Open the folder** in Claude Code (the **Code** tab of Claude Desktop) or in OpenCode. Open the whole `learn-ai-vs-ai-cybersecurity` folder, not one step's folder.
+4. **Say `hi`.** That's all. The app needs one message from you to wake the agent, and any words will do. **The agent then starts Step 00 by itself.** You don't have to choose anything or know what to ask.
+
+Next time, open a new session and say `hi` again. The agent finds the step you are on and carries on from there. You can stop at any time, even in the middle of a step: the agent keeps your place in a small file, `LESSON-PROGRESS.md`. Commit it with your work, and your place comes with you to another computer. To go to a step of your choice, type `Teach me step 05`.
+
+| ❌ Not like this | ✅ Like this |
+| --- | --- |
+| Read every page from top to bottom, then try to begin | Open the folder, say `hi`, and let the agent begin |
+| Copy prompts one after another without knowing why | Let the agent explain each piece, ask "why?", and then tell it to go ahead |
+| Get stuck and search through the files | Tell the agent: "Explain that more simply", "Show me an example" or "I'm lost" |
+| Say yes to everything and let the AI do the work | Answer its questions in your own words, and check what it made |
+
+**What it sounds like** (an example, yours will be different):
+
+> **You:** Hi
+>
+> **Agent:** You finished step 00, so today is **step 01: how networks work**. By the end you will have watched a message cross your own practice network. Before I run anything: when you open a website, what has to happen before the first page can arrive?
+>
+> **You:** The computer finds the address?
+>
+> **Agent:** Yes, that is the first part. I would like to capture it, so you can see it. This command records the traffic inside your lab only. Shall I explain each part of it before you approve it?
+
+**Your teacher asks the questions.** The agent does not lecture you. It asks, you answer in your own words, and it gives you a hint when you are wrong. Every step ends with a conversation called **Talk it through with your teacher**, before you commit.
+
+**What stays yours.** You make the decisions, you explain your work in your own words, and you commit and push it in GitHub Desktop. The agent never does these for you. When you need a page of the book, the agent tells you which one: the book is for reading, and the bootcamp is for doing.
 
 ## At a glance
 
@@ -202,7 +241,7 @@ Tested on an Apple Silicon Mac on 20 December 2026: the core lab started in seco
 
 You work with an AI coding agent, and you choose which one: **Claude Code** (the **Code** tab in Claude Desktop) or **[OpenCode](docs/set-up-opencode.md)**. Either one can do every step, with the same prompts, the same evidence and the same grading. When this bootcamp says **"your agent"**, it means the one you are using.
 
-You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both.
+You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**: type `Teach me step 05` (with your step's number), and your agent teaches the step and asks you questions as you go. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both.
 
 | | Claude Code | OpenCode |
 | --- | --- | --- |
@@ -306,7 +345,7 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 
 1. **Fork** [panaversity/learn-ai-vs-ai-cybersecurity](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) to your own account.
 2. **Clone your fork** in GitHub Desktop (**File → Clone Repository**) and choose **For my own purposes**.
-3. **Open your clone's folder in your agent,** Claude Code or OpenCode, and start a thread for Step 00 ([how, for each one](docs/working-with-your-agent.md)). Step 00 has you set up and test both.
+3. **Open your clone's folder in your agent,** Claude Code or OpenCode, start a thread, and say `hi` ([how to open it, for each one](docs/working-with-your-agent.md)). Your agent starts Step 00 by itself. Step 00 has you set up and test both.
 4. **Do [Step 00](step-00-ready-scoped-and-sworn/)**: the readiness checks, your signed pledge, the fences tested in each agent, the lab started and the emergency stop tested.
 5. **Keep your fork in sync** before each step: **Sync fork → Update branch** on GitHub, then **Fetch origin** and **Pull origin** in GitHub Desktop.
 6. **Work, tag and submit.** Tag each finished step `step-NN-done` in GitHub Desktop and push it. [SUBMITTING.md](SUBMITTING.md) has the rubric and the form.

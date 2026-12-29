@@ -8,14 +8,21 @@ Version `0.1.0`
 
 ClinMatch explores how agentic workflows can convert structured eligibility criteria into traceable candidate evaluations, expose missing information, flag consent status and route every potential candidate to human review.
 
-## Components
-- Multi-agent orchestration with separated responsibilities.
-- Structured synthetic patient and trial-protocol records.
-- Criterion-by-criterion eligibility trace.
-- Explicit uncertainty and abstention states.
-- Consent and data-quality safety checks.
-- Reproducible JSON benchmark export.
-- Research protocol with baselines, metrics and evaluation plan.
+**Main finding (real data):** About half of the criteria can be checked from structured data.
+
+## Use it: a prescreening worksheet for one trial
+
+```bash
+python -m clinmatch.worksheet NCT01234567 --out worksheet.csv     # fetched from ClinicalTrials.gov
+python -m clinmatch.worksheet criteria.txt --out worksheet.csv    # or pasted criteria
+```
+
+Splits the trial's eligibility text into criteria, classifies each with the study's rules and orders them for a
+research coordinator: what can be answered from the record first, then what is partly checkable, then what only a
+person can judge (consent, capacity, investigator opinion), each with an empty answer column. The header gives
+that trial's ceiling, the share of its criteria a record could decide. It decides nothing; the investigator
+confirms eligibility. Unlike matching systems such as TrialGPT, it does not rank patients; it makes the manual
+check faster and shows where automation cannot help.
 
 ## Real-registry study: how much of trial eligibility can a prescreening agent check?
 Try it: [Trial Criteria Checkability](https://huggingface.co/spaces/MHkhan50/trial-criteria-checkability) (paste any trial's criteria; runs in the browser). Data: [MHkhan50/clinicaltrials-eligibility-checkability](https://huggingface.co/datasets/MHkhan50/clinicaltrials-eligibility-checkability).
@@ -67,6 +74,15 @@ correct for a given patient.
 Run: Kaggle notebook `notebooks/clinmatch_ctgov_cpu.ipynb` or `python src/clinmatch/ctgov.py` (internet needed).
 Trial records used are in `results/ctgov/trials.jsonl.gz`.
 
+## Components
+- Multi-agent orchestration with separated responsibilities.
+- Structured synthetic patient and trial-protocol records.
+- Criterion-by-criterion eligibility trace.
+- Explicit uncertainty and abstention states.
+- Consent and data-quality safety checks.
+- Reproducible JSON benchmark export.
+- Research protocol with baselines, metrics and evaluation plan.
+
 ## Workflow
 1. Intake and deduplication
 2. Trial protocol parsing
@@ -92,6 +108,11 @@ clinmatch benchmark --output reports/benchmark.json
 
 ## Safety and scope
 All included profiles and protocols are fictional. This is not a medical device or clinical decision-support system. It does not assess real patient eligibility, recommend treatment, diagnose disease, access medical records, contact patients or enrol participants. No real-world clinical action may be based on its output. Qualified clinical research staff and trial sites must independently verify all criteria and decisions.
+
+## Limitations
+
+- **Real-registry study:** The categories come from rules, not from annotators; 23% of criteria fall outside every rule and are counted as *partly*. A random sample of 300 criteria with their rule label is in `results/ctgov/criteria_sample_for_checking.csv` for manual checking (column `correct_category`); agreement will be reported once it is labelled. "Structured" means a field normally exists in an EHR, not that it is recorded or correct for a given patient.
+- **Prototype:** All included profiles and protocols are fictional; see Safety and scope.
 
 ## Authors
 

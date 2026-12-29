@@ -6,7 +6,7 @@
 
 <div align="center">
 
-# DeepSeek  Harness 破甲｜DSH 插件 · 提示词规则 · 一键回滚
+# DeepSeek Harness破甲 — DeepSeek  Harness 破甲｜DSH 插件 · 提示词规则 · 一键回滚
 
 **DeepSeek Harness破甲**
 

@@ -1,5 +1,7 @@
 # Omentir
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vanshyadav1408-omentir-4862b066/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vanshyadav1408-omentir-4862b066)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Omentir is an open-source alternative to LinkedIn outreach and automation tools like [HeyReach](https://heyreach.io) and [Gojiberry](https://gojiberry.ai).
@@ -21,7 +23,7 @@ People use Omentir from chat and coding agents without sharing LinkedIn password
    `https://omentir.com/api/agent/v1/mcp` → sign in and approve **Connect workspace** → enable tools in the chat.  
    No API key.
 3. **Grok Bot** (the always-on teammate app, not grok.com chat): Settings → Plugins → search Marketplace for Omentir. If it is not listed, add the same MCP URL as a custom server → approve Connect workspace. Do not sign LinkedIn into the Bot computer. [Grok Bot integration](https://omentir.com/integrations/grok-bot).
-4. **Cursor / Claude Code / scripts:** create a key on the [API page](https://omentir.com/api-keys) and send  
+4. **Cursor / Claude Code / scripts:** create a key under [Plugin → API Keys](https://omentir.com/plugin/keys) and send
    `Authorization: Bearer <token>` to the MCP endpoint or REST `/api/agent/v1/*`.
 5. Ask the assistant to create a classic lead finder or a **Steal Customers** agent (`mode: steal_customers` + competitor company URLs). If you have more than one company, ask it to list workspaces and switch.
 
@@ -164,7 +166,7 @@ Copy `.env.example` to `.env`. Required local settings are validated at server s
 | `GEMINI_MODEL` | shared | no | Required for web search. The search model comes only from this setting |
 | `TYPESAFE_API_KEY` | shared | yes | Lead scoring. Without it every discovered lead is skipped |
 | `CRON_SECRET` | shared | yes | Required unless automation is disabled; used by the built-in scheduler and job routes |
-| `ENABLE_LIVE_AUTOMATION` | local | no | Live sends remain off unless exactly `true` |
+| `ENABLE_LIVE_AUTOMATION` | local | no | Scheduled lead searches and outreach stay off unless set to `true` |
 | `AUTOMATION_DISABLED` | shared | no | Emergency stop; skips scheduler and job execution |
 | `POSTHOG_PROJECT_SECRET_API_KEY` / `EMAIL_FROM` | optional | yes/mixed | Transactional notifications only in local mode, sent through PostHog |
 | `ALLOWED_DEV_ORIGINS` | dev only | no | Extra hostnames for Next.js HMR when using tunnels/proxies |
@@ -201,7 +203,11 @@ LinkedIn needs no callback or inbound webhook URL. Replies and accepted invitati
 
 ### 4. Enable automation safely
 
-Keep `ENABLE_LIVE_AUTOMATION=false`, connect LinkedIn, and inspect dry-run decisions in `automationRuns`. Only set it to `true` after the account, targeting, message drafts, and quotas are correct. `AUTOMATION_DISABLED=true` is the emergency stop and also permits omitting `CRON_SECRET`.
+With `ENABLE_LIVE_AUTOMATION=false`, the scheduler records what it would do in Firestore's `automationRuns` collection. It skips lead searches, invitations and messages. A dry run won't populate the Leads page.
+
+Check the connected account, targeting, message drafts and quotas. When you're ready for real searches and outreach, set `ENABLE_LIVE_AUTOMATION=true` in `.env` and recreate the container with `docker compose up -d`. Due actions can run on the next tick. `AUTOMATION_DRY_RUN=true` overrides the live setting. `AUTOMATION_DISABLED=true` stops the scheduler and lets you omit `CRON_SECRET`.
+
+If a search saves no leads, run `docker compose logs --tail 100 omentir`. Look for `[automation]` at startup and `[people-engine]` for candidate counts, filters and scoring failures. If scoring is unavailable, check `TYPESAFE_API_KEY` and your Typesafe account.
 
 The process can run a **built-in scheduler** that calls `GET /api/jobs/automation-tick` with `CRON_SECRET` (header `x-cron-secret` or `Authorization: Bearer …`). Job secret comparison is constant-time. Do not put `CRON_SECRET` in browser-facing URLs or public logs.
 
