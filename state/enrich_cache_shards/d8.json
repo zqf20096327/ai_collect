@@ -5058,16 +5058,16 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",
-   "commit": "20261128"
+   "commit": "20261230"
   },
-  "commit_90d": 20,
-  "commit_7d": 12
+  "commit_90d": 85,
+  "commit_7d": 9
  },
  "danicat/aida": {
   "rel_ver": null,
@@ -6016,6 +6016,60 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "listensay/AgentGroup": {
+  "rel_ver": "v0.2.17",
+  "rel_pub": "2026-12-24",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 61,
+   "TypeScript": 32,
+   "JavaScript": 5,
+   "PowerShell": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "nkopylov/hindsight-go-port": {
+  "rel_ver": "v0.13.3",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 75,
+   "Python": 20,
+   "Shell": 4,
+   "TLA": 0,
+   "Go Template": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

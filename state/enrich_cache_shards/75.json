@@ -4897,11 +4897,11 @@
    "CSS": 4,
    "Batchfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261230",
   "dim_ts": {
    "commit": "20261226",
    "release": "20261226",
-   "security": "20261126",
+   "security": "20261230",
    "contrib": "20261126",
    "lang": "20261126"
   }

@@ -302,11 +302,11 @@
   }
  },
  "jjang-ai/mlxstudio": {
-  "commit_7d": 10,
-  "commit_90d": 43,
-  "rel_ver": "v1.6.103",
-  "rel_pub": "2026-12-22",
-  "rel_days": 1,
+  "commit_7d": 3,
+  "commit_90d": 37,
+  "rel_ver": "v1.6.106",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -316,10 +316,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261202",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5764,6 +5764,29 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "codename-zen/RustyStrata": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 69,
+  "lang": {
+   "Rust": 85,
+   "Cuda": 7,
+   "HTML": 3,
+   "Python": 2,
+   "GLSL": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

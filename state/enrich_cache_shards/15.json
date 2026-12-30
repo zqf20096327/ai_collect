@@ -4294,11 +4294,11 @@
   }
  },
  "neavo/LinguaGacha": {
-  "commit_90d": 664,
-  "commit_7d": 65,
-  "rel_ver": "MANUAL_BUILD_v0.153.0",
-  "rel_pub": "2026-12-21",
-  "rel_days": 2,
+  "commit_90d": 661,
+  "commit_7d": 35,
+  "rel_ver": "MANUAL_BUILD_v0.156.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4314,10 +4314,10 @@
    "Python": 1,
    "Go": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261211",
    "contrib": "20261111",
    "lang": "20261111"
@@ -5491,6 +5491,70 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "FlightByte-dev/flightbyte-mcp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 98,
+   "JavaScript": 1,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "yyf/ai-audio-tools": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Mr-dong/MindMesh": {
+  "rel_ver": "mcpb-v0.8.1",
+  "rel_pub": "2026-12-22",
+  "rel_days": 8,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

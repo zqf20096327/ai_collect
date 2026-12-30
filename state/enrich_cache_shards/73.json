@@ -655,11 +655,11 @@
   }
  },
  "bpwhelan/GameSentenceMiner": {
-  "commit_7d": 9,
-  "commit_90d": 181,
-  "rel_ver": "v2026.11.2-beta.15",
-  "rel_pub": "2026-12-21",
-  "rel_days": 2,
+  "commit_7d": 64,
+  "commit_90d": 213,
+  "rel_ver": "v2026.11.2-beta.20",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -675,10 +675,10 @@
    "HTML": 9,
    "CSS": 3
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261223",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6430,8 +6430,8 @@
   }
  },
  "aimacode/aima-glossary": {
-  "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_90d": 5,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -6440,10 +6440,10 @@
   "sec_ids": [],
   "contrib_n": 14,
   "lang": {},
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"

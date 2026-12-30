@@ -116,11 +116,11 @@
   }
  },
  "TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials": {
-  "commit_90d": 53,
-  "commit_7d": 3,
-  "rel_ver": "2026-w50",
-  "rel_pub": "2026-12-09",
-  "rel_days": 3,
+  "commit_90d": 25,
+  "commit_7d": 2,
+  "rel_ver": "2026-w53",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -135,10 +135,10 @@
    "C++": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5739,6 +5739,57 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "glowbom/glowbom-apps": {
+  "rel_ver": "4.0",
+  "rel_pub": "2026-08-13",
+  "rel_days": 139,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 92,
+   "GDScript": 5,
+   "TypeScript": 1,
+   "Swift": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "JunyuZhan/dsh-privmask": {
+  "rel_ver": "v0.2.51",
+  "rel_pub": "2026-11-01",
+  "rel_days": 59,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 93,
+   "TypeScript": 7
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

@@ -181,8 +181,8 @@
   }
  },
  "Ptero-ai/Ptero": {
-  "commit_7d": 7,
-  "commit_90d": 36,
+  "commit_7d": 1,
+  "commit_90d": 16,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -193,10 +193,10 @@
   "lang": {
    "PHP": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -290,11 +290,11 @@
   }
  },
  "SylphxAI/anymd": {
-  "commit_7d": 39,
-  "commit_90d": 451,
-  "rel_ver": "v8.5.19",
-  "rel_pub": "2026-11-27",
-  "rel_days": 26,
+  "commit_7d": 41,
+  "commit_90d": 416,
+  "rel_ver": "v8.6.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -319,10 +319,10 @@
    "HTML": 4,
    "JavaScript": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5823,16 +5823,16 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
-   "commit": "20261129"
+   "commit": "20261230"
   },
-  "commit_90d": 16,
-  "commit_7d": 16
+  "commit_90d": 110,
+  "commit_7d": 30
  },
  "larkxai/larkx": {
   "rel_ver": "@larkxai/react-native@0.4.1",
@@ -7024,6 +7024,51 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "0v3r51ght/agsot": {
+  "rel_ver": "v1.3.3",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 41,
+   "TypeScript": 39,
+   "Shell": 17,
+   "Python": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "AndreiGanin2910/Avito-ML-Cup-2026-RecSys": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

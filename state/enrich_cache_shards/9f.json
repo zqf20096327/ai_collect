@@ -5670,13 +5670,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261203",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261230"
+  },
+  "commit_90d": 3,
+  "commit_7d": 0
  },
  "msesia/chr": {
   "rel_ver": null,
@@ -6247,6 +6250,33 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "juanhuttemann/deep-research": {
+  "rel_ver": "v0.94.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 82,
+   "TypeScript": 10,
+   "JavaScript": 7,
+   "HTML": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

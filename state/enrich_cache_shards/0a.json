@@ -104,11 +104,11 @@
   }
  },
  "Nasiko-Labs/nasiko": {
-  "commit_7d": 159,
-  "commit_90d": 3622,
+  "commit_7d": 167,
+  "commit_90d": 2886,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-02-12",
-  "rel_days": 314,
+  "rel_days": 321,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -124,10 +124,10 @@
    "Go": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -211,8 +211,8 @@
   }
  },
  "walkinglabs/awesome-harness-engineering": {
-  "commit_7d": 64,
-  "commit_90d": 117,
+  "commit_7d": 1,
+  "commit_90d": 86,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -221,10 +221,10 @@
   "sec_ids": [],
   "contrib_n": 48,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1119,11 +1119,11 @@
   }
  },
  "AXERA-TECH/ax-llm": {
-  "commit_7d": 0,
-  "commit_90d": 36,
+  "commit_7d": 4,
+  "commit_90d": 19,
   "rel_ver": "latest",
   "rel_pub": "2026-05-22",
-  "rel_days": 179,
+  "rel_days": 222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1139,10 +1139,10 @@
    "Shell": 1,
    "C": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5876,6 +5876,59 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "joranemla/automated-pentest": {
+  "commit_90d": 32,
+  "commit_7d": 32,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "apmixai/apmixbot": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 99,
+   "TypeScript": 1,
+   "CSS": 0,
+   "PowerShell": 0,
+   "C": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

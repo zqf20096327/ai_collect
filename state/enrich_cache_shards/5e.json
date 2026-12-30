@@ -5420,9 +5420,9 @@
    "CSS": 13,
    "HTML": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261230",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130",
@@ -6064,6 +6064,127 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "trillion-labs/trida-stack": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-16",
+  "rel_days": 44,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 34,
+  "lang": {
+   "Python": 65,
+   "Swift": 25,
+   "Shell": 7,
+   "Jupyter Notebook": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Hassaan146/ai-news-aggregator": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 69,
+   "JavaScript": 26,
+   "CSS": 3,
+   "HTML": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "RafiHDW/Gokko": {
+  "rel_ver": "v26.12.3",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "Dart": 84,
+   "JavaScript": 8,
+   "C++": 6,
+   "CSS": 0,
+   "CMake": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "joey114132/ai-engineering-in-motion": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "JavaScript": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "iamsamyiok/freehand-rs": {
+  "rel_ver": "v0.6.5",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 94,
+   "Shell": 4,
+   "Python": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

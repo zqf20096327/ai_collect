@@ -136,8 +136,8 @@
   }
  },
  "PrismML-Eng/Bonsai-demo": {
-  "commit_90d": 111,
-  "commit_7d": 5,
+  "commit_90d": 99,
+  "commit_7d": 12,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -150,10 +150,10 @@
    "Python": 39,
    "PowerShell": 16
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4517,8 +4517,8 @@
  },
  "condrdev/condr": {
   "rel_ver": "nightly",
-  "rel_pub": "2026-11-10",
-  "rel_days": 2,
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4534,13 +4534,16 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261112",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261230",
    "security": "20261112",
    "contrib": "20261112",
-   "lang": "20261112"
-  }
+   "lang": "20261112",
+   "commit": "20261230"
+  },
+  "commit_90d": 1055,
+  "commit_7d": 229
  },
  "fendouai/ViralForge": {
   "rel_ver": null,
@@ -4960,13 +4963,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261205",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261205",
    "security": "20261205",
    "contrib": "20261205",
-   "lang": "20261205"
-  }
+   "lang": "20261205",
+   "commit": "20261230"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "MichaelS1011/Qwen4-35B-A3B-DGX-Spark-Recipe": {
   "rel_ver": null,
@@ -5803,6 +5809,81 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "lw-xiong/pycalc-pro": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2025-11-02",
+  "rel_days": 423,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "aijacob/vesyra": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 53,
+   "JavaScript": 38,
+   "CSS": 10,
+   "HTML": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "cypherstead/cypherstead": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 97,
+   "HTML": 3,
+   "Batchfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

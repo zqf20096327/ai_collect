@@ -4208,12 +4208,12 @@
   }
  },
  "JMAN730/opendroid": {
-  "commit_90d": 257,
-  "commit_7d": 0,
+  "commit_90d": 308,
+  "commit_7d": 53,
   "rel_ver": "v1.0.9",
   "rel_pub": "2026-11-10",
-  "rel_days": 16,
-  "rel_n90": 2,
+  "rel_days": 50,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4228,10 +4228,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261201",
    "contrib": "20261101",
    "lang": "20261101"
@@ -5907,6 +5907,32 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "PerIPan/OpenWhisperer": {
+  "rel_ver": "v2.3.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Swift": 96,
+   "Shell": 2,
+   "TypeScript": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

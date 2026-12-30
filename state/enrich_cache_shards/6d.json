@@ -244,13 +244,13 @@
   }
  },
  "liyown/ai-trend-publish": {
-  "commit_7d": 0,
-  "commit_90d": 83,
-  "rel_ver": "ai-trend-publish-v4.0.0-beta.6",
-  "rel_pub": "2026-12-13",
-  "rel_days": 10,
-  "rel_n90": 8,
-  "rel_pre": true,
+  "commit_7d": 5,
+  "commit_90d": 88,
+  "rel_ver": "ai-trend-publish-v4.1.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 0,
+  "rel_n90": 10,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -264,10 +264,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6252,6 +6252,81 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "xuanyi0714/SoulHaven-1.0": {
+  "commit_90d": 3,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "JavaScript": 21,
+   "CSS": 12,
+   "HTML": 11,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "ouroborosofficial/Nest-LLM": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 377,
+  "lang": {
+   "C++": 60,
+   "Python": 19,
+   "Cuda": 17,
+   "JavaScript": 2,
+   "NASL": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "panda-z519/colab-gpu-console": {
+  "rel_ver": "v6.5.2",
+  "rel_pub": "2026-12-30",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "HTML": 27,
+   "Shell": 5,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

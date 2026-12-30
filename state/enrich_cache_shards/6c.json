@@ -53,10 +53,10 @@
  },
  "janhq/jan": {
   "commit_7d": 0,
-  "commit_90d": 977,
+  "commit_90d": 499,
   "rel_ver": "v0.8.8",
   "rel_pub": "2026-10-28",
-  "rel_days": 30,
+  "rel_days": 63,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -81,10 +81,10 @@
    "JavaScript": 1,
    "Swift": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6245,6 +6245,93 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "lashbrookauda-design/coregold-cursor-ai-coding-card-opening-tutorial": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Dakera-AI/dakera-py": {
+  "rel_ver": "v0.14.1",
+  "rel_pub": "2026-10-22",
+  "rel_days": 69,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "rayl15/OpenListen": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Swift": 94,
+   "Python": 6
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "snakerzr/clear-head": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

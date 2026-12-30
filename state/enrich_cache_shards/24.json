@@ -204,11 +204,11 @@
   }
  },
  "control-theory/gonzo": {
-  "commit_7d": 6,
-  "commit_90d": 26,
+  "commit_7d": 2,
+  "commit_90d": 28,
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-12-19",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -224,10 +224,10 @@
    "Shell": 2,
    "Makefile": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1469,16 +1469,16 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261130"
+   "commit": "20261230"
   },
-  "commit_90d": 899,
-  "commit_7d": 60,
+  "commit_90d": 839,
+  "commit_7d": 1,
   "rel_pub": "2026-12-10",
   "rel_days": 9,
   "rel_n90": 8,
@@ -5132,6 +5132,130 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "zaber-dev/phpllm": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PHP": 98,
+   "CSS": 1,
+   "JavaScript": 1,
+   "Shell": 0,
+   "Hack": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "mkurman/llama-pruning": {
+  "rel_ver": "v1.0.4",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "soneylegal/artex-devsecops": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "JavaScript": 1,
+   "Dockerfile": 0,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "rawmind/bubble": {
+  "rel_ver": "v0.6.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 96,
+   "Shell": 4,
+   "Makefile": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "tushar2704/ClickDeck": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 98,
+   "Python": 2,
+   "C": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

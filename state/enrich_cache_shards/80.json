@@ -816,7 +816,7 @@
  },
  "pmariglia/foul-play": {
   "commit_7d": 0,
-  "commit_90d": 5,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -829,10 +829,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5505,11 +5505,11 @@
    "Java": 1,
    "CSS": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
    "commit": "20261130",
    "release": "20261130",
-   "security": "20261130",
+   "security": "20261230",
    "contrib": "20261130",
    "lang": "20261130"
   }
@@ -6329,6 +6329,108 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "elizabethfuentes12/switch-ai-models-mid-conversation-sample": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 67,
+   "JavaScript": 10,
+   "HCL": 10,
+   "Shell": 6,
+   "CSS": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "xyl0729/weiquan-agent": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 63,
+   "JavaScript": 15,
+   "Vue": 13,
+   "TypeScript": 7,
+   "CSS": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "wangrui9216/PicoPin": {
+  "rel_ver": "v0.3.9",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 99,
+   "PowerShell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "ARTESHMAN/meridian-academic-os": {
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 49,
+   "TypeScript": 43,
+   "Java": 5,
+   "Shell": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

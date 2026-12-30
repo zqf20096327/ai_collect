@@ -5811,16 +5811,16 @@
    "C#": 1,
    "Shell": 1
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221",
-   "commit": "20261223"
+   "commit": "20261230"
   },
-  "commit_90d": 753,
-  "commit_7d": 700
+  "commit_90d": 1179,
+  "commit_7d": 418
  },
  "harishbabu2007/computer-use-agent": {
   "rel_ver": null,
@@ -6015,6 +6015,117 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "polishedsh/sandbox-sdk": {
+  "commit_90d": 811,
+  "commit_7d": 2,
+  "rel_ver": "@opencoredev/sandbox-sdk@1.7.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 5,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "TypeScript": 92,
+   "MDX": 6,
+   "CSS": 1,
+   "C": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "kn0sti/m40forge": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "C++": 55,
+   "C": 15,
+   "Python": 7,
+   "Cuda": 7,
+   "TypeScript": 4
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "kylezhu88/TriDrake": {
+  "rel_ver": "v0.1.0-beta.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 76,
+   "C": 6,
+   "JavaScript": 6,
+   "Python": 5,
+   "PowerShell": 4
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "n1ckoates/agent-minecraft": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 8,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 58,
+   "Java": 32,
+   "JavaScript": 9,
+   "CSS": 1,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

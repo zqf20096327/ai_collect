@@ -1,10 +1,10 @@
 {
  "mukul975/Anthropic-Cybersecurity-Skills": {
-  "commit_7d": 2,
-  "commit_90d": 2,
+  "commit_7d": 1,
+  "commit_90d": 3,
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-06-22",
-  "rel_days": 171,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -18,10 +18,10 @@
    "PowerShell": 0,
    "YARA": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6091,6 +6091,50 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "Lng-ux/openwebui-comfyui-local": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 76,
+   "Batchfile": 24
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "ikashana/dsh-compaction-ggrc": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 14,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 83,
+   "JavaScript": 17
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

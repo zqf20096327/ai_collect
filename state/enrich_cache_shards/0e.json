@@ -4624,16 +4624,16 @@
    "Python": 7,
    "CSS": 2
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
-   "commit": "20261129"
+   "commit": "20261230"
   },
-  "commit_90d": 288,
-  "commit_7d": 275
+  "commit_90d": 1289,
+  "commit_7d": 396
  },
  "alexeulabs/dsh-red": {
   "rel_ver": "v1.1.0",
@@ -5208,6 +5208,45 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "awilakeface294-maker/coregold-midjourney-subscription-card-opening-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "xintu1314/pptbench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 53,
+   "HTML": 25,
+   "CSS": 12,
+   "Python": 11
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

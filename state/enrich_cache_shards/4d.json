@@ -1304,11 +1304,11 @@
   }
  },
  "SnowballSH/Avalanche": {
-  "commit_7d": 0,
-  "commit_90d": 66,
+  "commit_7d": 2,
+  "commit_90d": 51,
   "rel_ver": "v5.0.0",
   "rel_pub": "2026-10-11",
-  "rel_days": 38,
+  "rel_days": 80,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1324,10 +1324,10 @@
    "Python": 6,
    "TypeScript": 4
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5519,6 +5519,102 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "pushpakumarbalan/linkedIn-job-directory": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 99,
+   "Shell": 1,
+   "Ruby": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "zjunlp/ReCode": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "vgartg/TG-Bot-with-DeepSeek-API-Integration": {
+  "rel_ver": "1.0.0",
+  "rel_pub": "2026-05-22",
+  "rel_days": 222,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "structured-world/coordinode": {
+  "rel_ver": "v0.21.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 99,
+   "TypeScript": 1,
+   "Shell": 0,
+   "Python": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

@@ -1,10 +1,10 @@
 {
  "oraios/serena": {
-  "commit_7d": 29,
-  "commit_90d": 264,
+  "commit_7d": 9,
+  "commit_90d": 267,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 65,
+  "rel_days": 72,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -24,10 +24,10 @@
    "CSS": 1,
    "AL": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5636,6 +5636,28 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "whp199/StasisArk": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 91,
+   "JavaScript": 9,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

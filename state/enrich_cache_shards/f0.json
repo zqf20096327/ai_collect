@@ -1575,8 +1575,8 @@
  "wise-vision/ros2_mcp": {
   "rel_ver": "2610",
   "rel_pub": "2026-09-29",
-  "rel_days": 62,
-  "rel_n90": 1,
+  "rel_days": 92,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1591,15 +1591,15 @@
    "Dockerfile": 1,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261230",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261130"
+   "commit": "20261230"
   },
-  "commit_90d": 22,
+  "commit_90d": 5,
   "commit_7d": 0
  },
  "resemble-ai/detect-skill": {
@@ -5580,6 +5580,64 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "Pseudogiant-xr/Pseudolife-MCP": {
+  "rel_ver": "v0.34.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 3,
+  "sec_worst": "low",
+  "sec_last": "2026-11-28",
+  "sec_ids": [
+   "GHSA-x794-mjw6-3p25(-,medium)",
+   "GHSA-6x72-694q-p8f4(-,medium)",
+   "GHSA-xvw8-qq56-8r2f(-,low)"
+  ],
+  "contrib_n": 6,
+  "lang": {
+   "Rust": 55,
+   "Python": 36,
+   "PowerShell": 3,
+   "Shell": 2,
+   "TypeScript": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "samaboon/h3-rs-mlx": {
+  "rel_ver": "v0.6.2-mlx.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 7,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 93,
+   "TypeScript": 6,
+   "Shell": 0,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

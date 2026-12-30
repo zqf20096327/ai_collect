@@ -1286,8 +1286,8 @@
   }
  },
  "HeshamFS/materials-simulation-skills": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v1.1.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -1296,13 +1296,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261230",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261230"
+  },
+  "commit_90d": 37,
+  "commit_7d": 0,
+  "rel_pub": "2026-12-22",
+  "rel_days": 8,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "kyegomez/LiqudNet": {
   "rel_ver": null,
@@ -5486,6 +5493,25 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "senithkuruvitage/sentimind-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

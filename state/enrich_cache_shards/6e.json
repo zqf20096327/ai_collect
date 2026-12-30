@@ -5152,5 +5152,28 @@
    "contrib": "20261228",
    "lang": "20261228"
   }
+ },
+ "lucidrains/simplicial-attention": {
+  "rel_ver": "0.1.6",
+  "rel_pub": "2025-09-02",
+  "rel_days": 484,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
  }
 }

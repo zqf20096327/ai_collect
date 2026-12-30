@@ -162,10 +162,10 @@
   }
  },
  "he-yufeng/CoreCoder": {
-  "commit_7d": 51,
-  "commit_90d": 155,
-  "rel_ver": "v0.53.0",
-  "rel_pub": "2026-12-22",
+  "commit_7d": 36,
+  "commit_90d": 190,
+  "rel_ver": "v0.69.0",
+  "rel_pub": "2026-12-29",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -178,10 +178,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1630,15 +1630,15 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261130"
+   "commit": "20261230"
   },
-  "commit_90d": 34,
+  "commit_90d": 39,
   "commit_7d": 0
  },
  "invariantlabs-ai/invariant-gateway": {
@@ -5494,11 +5494,11 @@
   }
  },
  "tomlin7/Morsel": {
-  "commit_90d": 676,
-  "commit_7d": 563,
+  "commit_90d": 649,
+  "commit_7d": 0,
   "rel_ver": "v3.6.0",
   "rel_pub": "2026-07-29",
-  "rel_days": 124,
+  "rel_days": 154,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -5514,20 +5514,20 @@
    "CSS": 5,
    "Rust": 4
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
   }
  },
  "OpenCognit/OpenCognit": {
-  "rel_ver": "v0.10.1",
-  "rel_pub": "2026-11-29",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "rel_ver": "v0.24.2",
+  "rel_pub": "2026-12-30",
+  "rel_days": 0,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5536,9 +5536,9 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261212",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261230",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130",
@@ -6112,6 +6112,55 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "blank-generation/AIFilterCam": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 45,
+   "Objective-C++": 28,
+   "Shell": 11,
+   "Makefile": 9,
+   "Python": 8
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "xm6018924/BSAI-ComfyUI-RealtimeTryOn": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 70,
+   "HTML": 20,
+   "PowerShell": 9,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

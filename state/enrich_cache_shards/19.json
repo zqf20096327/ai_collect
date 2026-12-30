@@ -5842,12 +5842,88 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261228",
    "contrib": "20261228",
-   "lang": "20261228"
+   "lang": "20261228",
+   "commit": "20261230"
+  },
+  "commit_90d": 10,
+  "commit_7d": 10
+ },
+ "thisis-Blake/gguf-cassette": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "sahilprasad-sudo/Matchday-One-Click-Score": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Swift": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Reh1t/reel-pipeline": {
+  "rel_ver": "v0.3.2",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 36,
+   "Python": 32,
+   "JavaScript": 31,
+   "HTML": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

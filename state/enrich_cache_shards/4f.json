@@ -89,11 +89,11 @@
   }
  },
  "MakazhanAlpamys/Soup": {
-  "commit_7d": 0,
-  "commit_90d": 2268,
+  "commit_7d": 3,
+  "commit_90d": 2100,
   "rel_ver": "v0.78.1",
   "rel_pub": "2026-11-25",
-  "rel_days": 28,
+  "rel_days": 35,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -116,10 +116,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -682,12 +682,12 @@
   }
  },
  "dbkangaroo/kangaroo": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 4,
+  "commit_90d": 6,
   "rel_ver": "v9.9.1.1008",
   "rel_pub": "2026-10-06",
-  "rel_days": 11,
-  "rel_n90": 3,
+  "rel_days": 85,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -699,10 +699,10 @@
    "TSQL": 90,
    "Groovy": 10
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4565,10 +4565,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261226",
    "contrib": "20261027",
    "lang": "20261027"
@@ -5539,8 +5539,8 @@
   }
  },
  "HenryNdubuaku/intelligent-systems-compendium": {
-  "commit_90d": 13,
-  "commit_7d": 13,
+  "commit_90d": 14,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5554,10 +5554,10 @@
    "TypeScript": 7,
    "JavaScript": 7
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
@@ -6282,6 +6282,56 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "cfscewed/kicad-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 95,
+   "Shell": 2,
+   "HTML": 1,
+   "PowerShell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Tbench-AI/zero": {
+  "rel_ver": "v0.6.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 59,
+   "C": 37,
+   "Cuda": 1,
+   "HIP": 1,
+   "Rust": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

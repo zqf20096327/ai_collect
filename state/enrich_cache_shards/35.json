@@ -264,11 +264,11 @@
   }
  },
  "walkinglabs/hands-on-modern-rl": {
-  "commit_7d": 1,
-  "commit_90d": 38,
+  "commit_7d": 12,
+  "commit_90d": 43,
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-06-18",
-  "rel_days": 162,
+  "rel_days": 195,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -284,18 +284,18 @@
    "Shell": 0,
    "TeX": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "killop/anything_about_game": {
-  "commit_7d": 6,
-  "commit_90d": 62,
+  "commit_7d": 13,
+  "commit_90d": 80,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -304,10 +304,10 @@
   "sec_ids": [],
   "contrib_n": 16,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1341,12 +1341,12 @@
   }
  },
  "masci/banks": {
-  "commit_7d": 0,
-  "commit_90d": 5,
-  "rel_ver": "v2.5.1",
-  "rel_pub": "2026-09-10",
-  "rel_days": 38,
-  "rel_n90": 2,
+  "commit_7d": 3,
+  "commit_90d": 3,
+  "rel_ver": "v2.5.2",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 6,
@@ -1366,10 +1366,10 @@
    "Jupyter Notebook": 9,
    "Jinja": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5742,13 +5742,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261210",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261230"
+  },
+  "commit_90d": 10,
+  "commit_7d": 7
  },
  "Ryshcyn/pie-pedestrian-intention": {
   "rel_ver": null,
@@ -6294,6 +6297,60 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "waterwater123/wintalk": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 62,
+   "HTML": 31,
+   "Swift": 4,
+   "JavaScript": 1,
+   "Rust": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "sonpham8840-dot/capcut-mcp": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 10,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 98,
+   "Swift": 2,
+   "PowerShell": 0,
+   "Shell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

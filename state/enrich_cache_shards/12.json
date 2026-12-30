@@ -288,11 +288,11 @@
   }
  },
  "zcaceres/markdownify-mcp": {
-  "commit_7d": 2,
-  "commit_90d": 89,
+  "commit_7d": 19,
+  "commit_90d": 108,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 20,
+  "rel_days": 27,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -316,10 +316,10 @@
    "JavaScript": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5245,6 +5245,73 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "SuperShary/claude-council": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-09-17",
+  "rel_days": 104,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PowerShell": 58,
+   "Shell": 42
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "b3yotch/Marketing-Automation": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "utharian-code/Bonepoke": {
+  "rel_ver": "RefusalAwareNarrativeEngine",
+  "rel_pub": "2025-11-01",
+  "rel_days": 424,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

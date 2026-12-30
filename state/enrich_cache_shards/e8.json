@@ -1605,8 +1605,8 @@
  "microsoft/aspire-skills": {
   "rel_ver": "v0.0.6",
   "rel_pub": "2026-11-17",
-  "rel_days": 13,
-  "rel_n90": 5,
+  "rel_days": 43,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1621,15 +1621,15 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261230",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261130"
+   "commit": "20261230"
   },
-  "commit_90d": 103,
+  "commit_90d": 76,
   "commit_7d": 0
  },
  "fabio-rovai/brain-in-the-fish": {
@@ -5911,12 +5911,12 @@
   }
  },
  "lymvista/DeskDive": {
-  "commit_90d": 109,
-  "commit_7d": 90,
-  "rel_ver": "v0.4.2",
-  "rel_pub": "2026-12-21",
-  "rel_days": 2,
-  "rel_n90": 7,
+  "commit_90d": 167,
+  "commit_7d": 57,
+  "rel_ver": "v0.5.2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5931,10 +5931,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
@@ -6338,6 +6338,54 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "PrairieSparks/antigravity-hub": {
+  "rel_ver": "v2.1.1",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 90,
+   "CSS": 4,
+   "HTML": 4,
+   "PowerShell": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "veyralabsgroup/saas-reverse": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 64,
+   "Python": 30,
+   "CSS": 6,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

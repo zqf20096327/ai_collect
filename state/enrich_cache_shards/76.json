@@ -5338,5 +5338,58 @@
    "contrib": "20261227",
    "lang": "20261227"
   }
+ },
+ "qd3uss/overform": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 49,
+   "TypeScript": 48,
+   "Python": 3,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "xiaoan17/seu-cli": {
+  "rel_ver": "v0.13.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 20,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Go": 72,
+   "JavaScript": 26,
+   "Shell": 1,
+   "Swift": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
  }
 }

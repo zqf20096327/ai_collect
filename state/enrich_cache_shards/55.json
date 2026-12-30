@@ -4256,10 +4256,10 @@
    "HTML": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261229",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261229",
-   "security": "20261130",
+   "security": "20261230",
    "contrib": "20261031",
    "lang": "20261031",
    "commit": "20261229"

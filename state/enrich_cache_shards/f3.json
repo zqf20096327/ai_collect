@@ -1334,12 +1334,12 @@
   }
  },
  "rokoss21/facet-compiler": {
-  "commit_90d": 20,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-08-21",
-  "rel_days": 58,
-  "rel_n90": 2,
+  "rel_days": 131,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1353,10 +1353,10 @@
    "Shell": 1,
    "HTML": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5321,13 +5321,16 @@
    "Metal": 2,
    "Jupyter Notebook": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261230"
+  },
+  "commit_90d": 348,
+  "commit_7d": 153
  },
  "Yushell/Qwen3.8-Flash-Next-SC117-IQ3_S-Strata-Olares-One": {
   "rel_ver": null,
@@ -5788,6 +5791,59 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "alsoleg89/ai-knot": {
+  "rel_ver": "v0.13.0",
+  "rel_pub": "2026-11-11",
+  "rel_days": 49,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "TypeScript": 3,
+   "JavaScript": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "yizuo40-sudo/Director-Workbench": {
+  "rel_ver": "v4.0.0-beta.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 28,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 47,
+   "HTML": 24,
+   "JavaScript": 17,
+   "PowerShell": 12,
+   "VBScript": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

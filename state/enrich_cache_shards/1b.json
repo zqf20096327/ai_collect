@@ -360,8 +360,8 @@
   }
  },
  "YeonwooSung/llm-architecture-from-scratch": {
-  "commit_7d": 4,
-  "commit_90d": 132,
+  "commit_7d": 0,
+  "commit_90d": 86,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -372,10 +372,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5553,6 +5553,71 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "CezaryChodun/FreeLLM": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-05-11",
+  "rel_days": 233,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 99,
+   "Dockerfile": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "RhythrosaLabs/autonomous-business-platform": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "TeleChant/bot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

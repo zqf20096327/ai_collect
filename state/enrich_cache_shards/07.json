@@ -1565,9 +1565,9 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261230",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -6056,6 +6056,48 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "NathanNT/AI-play-clash": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "RanierDalton/capivara": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 92,
+   "JavaScript": 6,
+   "CSS": 1,
+   "HTML": 0,
+   "Mako": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

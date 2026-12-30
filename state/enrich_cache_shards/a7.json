@@ -5856,5 +5856,115 @@
    "contrib": "20261225",
    "lang": "20261225"
   }
+ },
+ "sherwinvishesh/bungee": {
+  "commit_90d": 273,
+  "commit_7d": 85,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 69,
+   "Go": 9,
+   "JavaScript": 8,
+   "HTML": 7,
+   "Swift": 4
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "AYproject/XIAO-Robot-Lab": {
+  "commit_90d": 33,
+  "commit_7d": 33,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 56,
+   "C": 43,
+   "Python": 0,
+   "CMake": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "WenYin-Community/deveco-code-linux": {
+  "rel_ver": "2026-12-26",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 405,
+  "lang": {
+   "TypeScript": 73,
+   "Kotlin": 20,
+   "JavaScript": 5,
+   "CSS": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "wiltodelta/genealogy-research-skill": {
+  "rel_ver": "v4.2.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
  }
 }

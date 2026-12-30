@@ -4781,11 +4781,11 @@
   }
  },
  "Oathbreaker-AI/oathburn": {
-  "rel_ver": "v2.2.0rc2",
-  "rel_pub": "2026-11-29",
+  "rel_ver": "v2.3.0",
+  "rel_pub": "2026-12-29",
   "rel_days": 1,
-  "rel_n90": 2,
-  "rel_pre": true,
+  "rel_n90": 3,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4795,9 +4795,9 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261230",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130",
@@ -5503,6 +5503,59 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "vunokfertoas/gemini-prompts": {
+  "commit_90d": 34,
+  "commit_7d": 34,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Joaonino91/plume": {
+  "rel_ver": "v1.2.7",
+  "rel_pub": "2026-12-13",
+  "rel_days": 17,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 61,
+   "TypeScript": 28,
+   "CSS": 6,
+   "Kotlin": 3,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

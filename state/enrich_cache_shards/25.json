@@ -304,11 +304,11 @@
   }
  },
  "lobehub/lobe-icons": {
-  "commit_90d": 228,
-  "commit_7d": 4,
+  "commit_90d": 207,
+  "commit_7d": 0,
   "rel_ver": "v6.21.0",
   "rel_pub": "2026-11-30",
-  "rel_days": 12,
+  "rel_days": 30,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -323,10 +323,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -3854,8 +3854,8 @@
   }
  },
  "wudahua/MCP_CREO_MechDog": {
-  "rel_ver": "v0.5.2",
-  "rel_pub": "2026-10-24",
+  "rel_ver": "v0.135.1",
+  "rel_pub": "2026-12-30",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -3871,13 +3871,16 @@
    "PowerShell": 0,
    "C": 0
   },
-  "enriched_at": "20261024",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261024",
+   "release": "20261230",
    "security": "20261024",
    "contrib": "20261024",
-   "lang": "20261024"
-  }
+   "lang": "20261024",
+   "commit": "20261230"
+  },
+  "commit_90d": 1862,
+  "commit_7d": 300
  },
  "alpkeskin/jev-guardrail": {
   "rel_ver": "v0.1.0",
@@ -4277,10 +4280,10 @@
    "Cuda": 5,
    "TypeScript": 3
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261226",
-   "security": "20261130",
+   "security": "20261230",
    "contrib": "20261031",
    "lang": "20261031",
    "commit": "20261226"
@@ -6027,6 +6030,69 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "OrcaTech-team/arabic-pii-redaction": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "cece-zhong/creator-growth-audit": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "HTML": 63,
+   "Python": 37
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "ananjaemin/roanything": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 79,
+   "Luau": 21
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

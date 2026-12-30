@@ -2047,9 +2047,9 @@
   }
  },
  "actionhero/keryx": {
-  "rel_ver": "v0.49.2",
-  "rel_pub": "2026-11-29",
-  "rel_days": 1,
+  "rel_ver": "v0.59.6",
+  "rel_pub": "2026-12-15",
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2065,9 +2065,9 @@
    "CSS": 0,
    "SCSS": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261230",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -4831,11 +4831,11 @@
    "JavaScript": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261230",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261130",
+   "security": "20261230",
    "contrib": "20261130",
    "lang": "20261130"
   }
@@ -5613,6 +5613,26 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "47thtechcorner/RayCodes_HorizonKV": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 73,
+   "Python": 27
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

@@ -5530,13 +5530,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261228",
    "contrib": "20261228",
-   "lang": "20261228"
-  }
+   "lang": "20261228",
+   "commit": "20261230"
+  },
+  "commit_90d": 10,
+  "commit_7d": 10
  },
  "xih512750-cmd/ComfyUI-RefStyleLoRA": {
   "rel_ver": "v1.7.4",
@@ -5585,6 +5588,107 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "jeamy/pi-roam-termux-mobile": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 83,
+   "Python": 13,
+   "Shell": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "wii-me/ImmortalWrt-AX6600": {
+  "rel_ver": "ax6600-20261229_2132-r0-b53e8d0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 62,
+   "JavaScript": 38
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Mehedi-Hasan-Abir/ai-coding-harness-kit": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 24,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 83,
+   "HTML": 11,
+   "PowerShell": 3,
+   "Shell": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "zen-builds/DeskPincer": {
+  "rel_ver": "v0.9.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 95,
+   "HTML": 4,
+   "Swift": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

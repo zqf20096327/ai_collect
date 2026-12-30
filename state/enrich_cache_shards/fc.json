@@ -5024,10 +5024,10 @@
   }
  },
  "srpadmanabhuni/agentest": {
-  "rel_ver": "v3.3.2",
-  "rel_pub": "2026-11-02",
-  "rel_days": 14,
-  "rel_n90": 4,
+  "rel_ver": "v3.11.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5042,13 +5042,16 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261116",
+   "release": "20261230",
    "security": "20261116",
    "contrib": "20261116",
-   "lang": "20261116"
-  }
+   "lang": "20261116",
+   "commit": "20261230"
+  },
+  "commit_90d": 1143,
+  "commit_7d": 289
  },
  "sybil-solutions/inference-optimisation-skill": {
   "commit_90d": 1,
@@ -5310,9 +5313,9 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261230",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130",
@@ -5713,13 +5716,16 @@
    "CSS": 5,
    "HTML": 3
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261216",
    "security": "20261216",
    "contrib": "20261216",
-   "lang": "20261216"
-  }
+   "lang": "20261216",
+   "commit": "20261230"
+  },
+  "commit_90d": 241,
+  "commit_7d": 5
  },
  "melih-unsal/nightskill": {
   "rel_ver": "v0.7.0",
@@ -6119,6 +6125,46 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "emo-bird/dsh-deepmemory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Zdgsd/OpenRattle": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "Shell": 1,
+   "Starlark": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

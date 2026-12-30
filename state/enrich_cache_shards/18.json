@@ -6135,5 +6135,30 @@
    "contrib": "20261228",
    "lang": "20261228"
   }
+ },
+ "aslamanver/textwatcher": {
+  "rel_ver": "v1.3",
+  "rel_pub": "2026-12-25",
+  "rel_days": 5,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 67,
+   "Shell": 21,
+   "HTML": 11
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
  }
 }

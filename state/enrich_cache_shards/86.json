@@ -5163,13 +5163,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261202",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261202",
    "security": "20261202",
    "contrib": "20261202",
-   "lang": "20261202"
-  }
+   "lang": "20261202",
+   "commit": "20261230"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "DTUComputeStatisticsAndDataAnalysis/MBPLS": {
   "rel_ver": "v1.0.4",
@@ -5993,6 +5996,81 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "tornado-doc/tdoc": {
+  "commit_90d": 824,
+  "commit_7d": 5,
+  "rel_ver": "v0.9.0",
+  "rel_pub": "2026-07-16",
+  "rel_days": 167,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "JavaScript": 49,
+   "HTML": 48,
+   "CSS": 2,
+   "Shell": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "RL-MIND/LibRSI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "MARCCHERGGI/jarvis-home": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-05-16",
+  "rel_days": 228,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 98,
+   "JavaScript": 2,
+   "HTML": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

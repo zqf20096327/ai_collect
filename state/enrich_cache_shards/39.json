@@ -1433,7 +1433,7 @@
  "ServiceNow/SyGra": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-02-02",
-  "rel_days": 259,
+  "rel_days": 331,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1449,13 +1449,16 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261230",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261230"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "clawrun-sh/clawrun": {
   "rel_ver": "zeroclaw@0.1.4",
@@ -6525,6 +6528,48 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "alex0com/LocalAgentShell": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 94,
+   "Jinja": 4,
+   "Python": 2,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "systemind-team/deep-bug-swarm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 88,
+   "CSS": 12
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

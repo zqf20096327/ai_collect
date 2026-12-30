@@ -4793,11 +4793,11 @@
    "Python": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261230",
   "dim_ts": {
    "commit": "20261226",
    "release": "20261226",
-   "security": "20261130",
+   "security": "20261230",
    "contrib": "20261031",
    "lang": "20261031"
   }
@@ -5598,11 +5598,11 @@
   }
  },
  "chaitin/MonkeyAI": {
-  "commit_90d": 486,
-  "commit_7d": 18,
+  "commit_90d": 484,
+  "commit_7d": 15,
   "rel_ver": "v26072801",
   "rel_pub": "2026-07-28",
-  "rel_days": 148,
+  "rel_days": 155,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -5618,10 +5618,10 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
@@ -6332,6 +6332,33 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "linsk27/AI-Vue3-python-flask-Blog": {
+  "rel_ver": "v1.0.0-main",
+  "rel_pub": "2026-05-09",
+  "rel_days": 235,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Vue": 57,
+   "Python": 19,
+   "JavaScript": 12,
+   "SCSS": 7,
+   "TypeScript": 4
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

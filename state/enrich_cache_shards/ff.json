@@ -4992,12 +4992,12 @@
   }
  },
  "Sidiora-Labs/hyperfide-oss": {
-  "commit_90d": 7974,
-  "commit_7d": 95,
+  "commit_90d": 7717,
+  "commit_7d": 1,
   "rel_ver": "1.6.0",
   "rel_pub": "2026-10-15",
-  "rel_days": 33,
-  "rel_n90": 6,
+  "rel_days": 76,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5012,10 +5012,10 @@
    "JavaScript": 4,
    "Shell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"
@@ -6488,6 +6488,60 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "realahmad07/Scold": {
+  "rel_ver": "v0.6.6",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 85,
+   "C#": 8,
+   "CSS": 4,
+   "HTML": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Keven-Crick/hardwire": {
+  "rel_ver": "v1.1.10",
+  "rel_pub": "2026-12-30",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 49,
+   "Python": 30,
+   "C": 13,
+   "Rust": 4,
+   "CSS": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

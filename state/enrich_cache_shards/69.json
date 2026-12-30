@@ -1671,16 +1671,16 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261130"
+   "commit": "20261230"
   },
-  "commit_90d": 928,
-  "commit_7d": 63
+  "commit_90d": 832,
+  "commit_7d": 55
  },
  "shuakami/mcp-mail": {
   "rel_ver": null,

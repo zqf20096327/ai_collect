@@ -5650,5 +5650,32 @@
    "contrib": "20261227",
    "lang": "20261227"
   }
+ },
+ "sally-suite/sally": {
+  "rel_ver": "v1.37.8",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 89,
+   "TypeScript": 10,
+   "HTML": 0,
+   "XSLT": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
  }
 }

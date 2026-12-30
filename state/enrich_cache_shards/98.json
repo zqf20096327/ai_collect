@@ -228,11 +228,11 @@
   }
  },
  "IAHispano/Applio": {
-  "commit_90d": 112,
-  "commit_7d": 4,
+  "commit_90d": 207,
+  "commit_7d": 36,
   "rel_ver": "3.7.2",
   "rel_pub": "2026-11-19",
-  "rel_days": 34,
+  "rel_days": 41,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -248,10 +248,10 @@
    "CSS": 2,
    "Batchfile": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

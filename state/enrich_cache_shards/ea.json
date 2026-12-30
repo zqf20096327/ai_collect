@@ -6479,13 +6479,16 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261230"
+  },
+  "commit_90d": 39,
+  "commit_7d": 18
  },
  "baguvics/qwen4-langleak-fix": {
   "rel_ver": null,
@@ -6614,6 +6617,90 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "FrigadeHQ/wainscot": {
+  "commit_90d": 217,
+  "commit_7d": 9,
+  "rel_ver": "v0.2.6",
+  "rel_pub": "2026-10-30",
+  "rel_days": 61,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 92,
+   "CSS": 3,
+   "Swift": 2,
+   "JavaScript": 2,
+   "HTML": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "costiash/llm-wiki": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 95,
+   "HTML": 2,
+   "CSS": 1,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "junobustos/pesto": {
+  "rel_ver": "v0.1.2",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 77,
+   "JavaScript": 10,
+   "Rust": 9,
+   "Shell": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

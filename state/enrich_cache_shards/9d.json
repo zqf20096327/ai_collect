@@ -4926,16 +4926,16 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
-   "commit": "20261129"
+   "commit": "20261230"
   },
-  "commit_90d": 19,
-  "commit_7d": 19
+  "commit_90d": 118,
+  "commit_7d": 32
  },
  "fjdaj0419/tldr-crawler": {
   "rel_ver": "v2.5.0",
@@ -5570,13 +5570,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261230"
+  },
+  "commit_90d": 245,
+  "commit_7d": 136
  },
  "gosuda/dalGona": {
   "rel_ver": null,
@@ -5872,6 +5875,25 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "amirmushichge/blender-ltx-layout-to-render": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

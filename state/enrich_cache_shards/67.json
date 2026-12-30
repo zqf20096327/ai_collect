@@ -4910,16 +4910,16 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
-   "commit": "20261129"
+   "commit": "20261230"
   },
-  "commit_90d": 24,
-  "commit_7d": 24
+  "commit_90d": 120,
+  "commit_7d": 31
  },
  "SNTKida/CELL-UPDATER-S3": {
   "rel_ver": "ver0.2.0",
@@ -5293,13 +5293,16 @@
    "WGSL": 2,
    "CSS": 1
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261208",
    "security": "20261208",
    "contrib": "20261208",
-   "lang": "20261208"
-  }
+   "lang": "20261208",
+   "commit": "20261230"
+  },
+  "commit_90d": 108,
+  "commit_7d": 60
  },
  "51bodila/jailbreak-ai": {
   "rel_ver": null,
@@ -5746,6 +5749,120 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "casoukmilert/chatgpt-prompts": {
+  "commit_90d": 33,
+  "commit_7d": 33,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "NITISH-027/briefready": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 48,
+   "JavaScript": 31,
+   "CSS": 21,
+   "HTML": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "hamb1y/nimblechonk": {
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 96,
+   "Svelte": 2,
+   "Python": 1,
+   "Shell": 1,
+   "TypeScript": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "shashikantdev3/guessproof": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 94,
+   "HTML": 6
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "AndreiGanin2910/NTO-bdimo-2026-2stage": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

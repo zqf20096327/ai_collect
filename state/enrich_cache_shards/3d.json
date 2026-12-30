@@ -391,11 +391,11 @@
   }
  },
  "rynfar/meridian": {
-  "commit_7d": 24,
-  "commit_90d": 480,
-  "rel_ver": "meridian-v1.100.0",
-  "rel_pub": "2026-12-22",
-  "rel_days": 1,
+  "commit_7d": 12,
+  "commit_90d": 447,
+  "rel_ver": "meridian-v1.101.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -411,10 +411,10 @@
    "CSS": 0,
    "Nix": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6114,6 +6114,77 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "nintendoitsaso-wq/coregold-openai-anthropic-api-billing-circuit-breaker-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "mzyazuan12/glide": {
+  "rel_ver": "v0.11.2",
+  "rel_pub": "2026-12-27",
+  "rel_days": 3,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 51,
+   "Swift": 32,
+   "Objective-C": 16,
+   "Shell": 1,
+   "Metal": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "francescopaolopassaro/Stabia": {
+  "rel_ver": "v0.1.4",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 98,
+   "JavaScript": 1,
+   "Pkl": 1,
+   "PowerShell": 0,
+   "C#": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

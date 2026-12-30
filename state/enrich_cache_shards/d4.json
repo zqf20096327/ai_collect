@@ -871,12 +871,12 @@
   }
  },
  "thatsme/AlexClaw": {
-  "commit_90d": 488,
-  "commit_7d": 0,
+  "commit_90d": 45,
+  "commit_7d": 1,
   "rel_ver": "v0.4.2",
   "rel_pub": "2026-10-09",
-  "rel_days": 9,
-  "rel_n90": 12,
+  "rel_days": 82,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -893,10 +893,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1286,10 +1286,10 @@
   }
  },
  "adriannoes/awesome-agentic-ai": {
-  "rel_ver": "v1.6.1",
-  "rel_pub": "2026-11-28",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1304,9 +1304,9 @@
    "HTML": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261230",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -5061,7 +5061,7 @@
  },
  "aimacode/aima-python": {
   "commit_90d": 179,
-  "commit_7d": 25,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5076,11 +5076,11 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
-   "security": "20261130",
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
    "contrib": "20261130",
    "lang": "20261130"
   }
@@ -5459,13 +5459,16 @@
    "Shell": 4,
    "CSS": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261230"
+  },
+  "commit_90d": 199,
+  "commit_7d": 3
  },
  "pemwong/2080ti-strata-swift": {
   "rel_ver": null,
@@ -5949,6 +5952,56 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "qrcode-ai-com/qrcode-barcode-scanner-dify": {
+  "rel_ver": "v0.1.9",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "mugsun/mugsun-boot": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 90,
+   "Python": 3,
+   "PLSQL": 3,
+   "TSQL": 3,
+   "PLpgSQL": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

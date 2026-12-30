@@ -1508,12 +1508,12 @@
   }
  },
  "sonirico/mcp-shell": {
-  "commit_7d": 0,
-  "commit_90d": 44,
-  "rel_ver": "v1.1.1",
-  "rel_pub": "2026-09-25",
-  "rel_days": 23,
-  "rel_n90": 8,
+  "commit_7d": 10,
+  "commit_90d": 10,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 7,
@@ -1534,10 +1534,10 @@
    "Makefile": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5420,13 +5420,13 @@
   }
  },
  "Peteroooooooo/remote-control": {
-  "commit_90d": 413,
-  "commit_7d": 153,
-  "rel_ver": "v1.2.9",
-  "rel_pub": "2026-12-09",
+  "commit_90d": 978,
+  "commit_7d": 227,
+  "rel_ver": "v1.5.7-rc.9",
+  "rel_pub": "2026-12-29",
   "rel_days": 1,
-  "rel_n90": 7,
-  "rel_pre": false,
+  "rel_n90": 12,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -5440,10 +5440,10 @@
    "Python": 0,
    "C": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
@@ -5926,6 +5926,59 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "aws-samples/amazon-transcribe-live-call-analytics": {
+  "commit_90d": 3,
+  "commit_7d": 2,
+  "rel_ver": "v0.9.9",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 20,
+  "lang": {
+   "JavaScript": 38,
+   "TypeScript": 28,
+   "Python": 23,
+   "Shell": 6,
+   "Makefile": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Sphinxes0o0/llm-3d-probe-viz": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 60,
+   "Python": 24,
+   "CSS": 10,
+   "HTML": 5,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

@@ -139,11 +139,11 @@
   }
  },
  "bostrot/wslmanager": {
-  "commit_90d": 97,
-  "commit_7d": 15,
+  "commit_90d": 109,
+  "commit_7d": 13,
   "rel_ver": "v2.8.3",
   "rel_pub": "2026-12-18",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -159,10 +159,10 @@
    "C++": 1,
    "Shell": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4758,11 +4758,11 @@
   }
  },
  "lucidrains/lvsm-pytorch": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 3,
+  "commit_7d": 0,
   "rel_ver": "0.1.6",
   "rel_pub": "2025-02-24",
-  "rel_days": 644,
+  "rel_days": 674,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4774,10 +4774,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
@@ -5564,6 +5564,83 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "Deepnar/forge": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 87,
+   "TypeScript": 11,
+   "CSS": 1,
+   "HTML": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Giamme/forge": {
+  "rel_ver": "v0.50",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "JavaScript": 37,
+   "Python": 29,
+   "TypeScript": 20,
+   "Go": 9,
+   "Shell": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "banyartibi/BetelgeuseRDNA2": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 295,
+  "lang": {
+   "C++": 51,
+   "C": 16,
+   "Python": 10,
+   "Cuda": 8,
+   "TypeScript": 5
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

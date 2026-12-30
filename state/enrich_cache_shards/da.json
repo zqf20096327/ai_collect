@@ -139,11 +139,11 @@
   }
  },
  "HUANGCHIHHUNGLeo/claude-real-video": {
-  "commit_7d": 11,
-  "commit_90d": 31,
-  "rel_ver": "v2.1.0",
-  "rel_pub": "2026-12-13",
-  "rel_days": 6,
+  "commit_7d": 4,
+  "commit_90d": 32,
+  "rel_ver": "v2.1.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -158,10 +158,10 @@
    "CSS": 13,
    "Shell": 3
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5396,6 +5396,29 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "osailabs/Zeller": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Cuda": 40,
+   "Zig": 31,
+   "C++": 24,
+   "C": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

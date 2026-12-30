@@ -5958,12 +5958,15 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261228",
    "contrib": "20261228",
-   "lang": "20261228"
-  }
+   "lang": "20261228",
+   "commit": "20261230"
+  },
+  "commit_90d": 13,
+  "commit_7d": 13
  }
 }

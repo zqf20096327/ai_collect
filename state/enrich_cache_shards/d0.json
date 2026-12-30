@@ -4061,8 +4061,8 @@
   }
  },
  "atharv01h/Stickman-Studio": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v3.0.1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4072,13 +4072,20 @@
    "Python": 99,
    "Batchfile": 1
   },
-  "enriched_at": "20261114",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261114",
+   "release": "20261230",
    "security": "20261114",
    "contrib": "20261114",
-   "lang": "20261114"
-  }
+   "lang": "20261114",
+   "commit": "20261230"
+  },
+  "commit_90d": 34,
+  "commit_7d": 0,
+  "rel_pub": "2026-12-22",
+  "rel_days": 8,
+  "rel_n90": 3,
+  "rel_pre": false
  },
  "SavageSealReckon/ai--manus2.0": {
   "commit_90d": 3,

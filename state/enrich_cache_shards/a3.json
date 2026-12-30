@@ -412,11 +412,11 @@
   }
  },
  "naqashafzal/AI-Content-Studio": {
-  "commit_90d": 24,
-  "commit_7d": 3,
+  "commit_90d": 30,
+  "commit_7d": 6,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-02-11",
-  "rel_days": 315,
+  "rel_days": 322,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -432,10 +432,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261205",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4976,16 +4976,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122",
-   "commit": "20261127"
+   "commit": "20261230"
   },
-  "commit_90d": 7,
-  "commit_7d": 7
+  "commit_90d": 9,
+  "commit_7d": 1
  },
  "NightFrost42/dsh-compaction-weave": {
   "rel_ver": "v0.8.26",
@@ -5968,6 +5968,128 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "MXINGXXX/aftereffects-tutorial-skills": {
+  "commit_90d": 10,
+  "commit_7d": 10,
+  "rel_ver": "v0.7.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "codingLemonzz/maomaoAgent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 54,
+   "Vue": 21,
+   "TypeScript": 18,
+   "CSS": 3,
+   "FreeMarker": 3
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "atatess/Volaire": {
+  "rel_ver": "v0.16.2",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "marceloasl99/local-llm": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 4,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 47,
+   "Shell": 28,
+   "Batchfile": 16,
+   "PowerShell": 10
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "phil65/acptui": {
+  "rel_ver": "v0.13.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

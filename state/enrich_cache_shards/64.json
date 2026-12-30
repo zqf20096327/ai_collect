@@ -259,8 +259,8 @@
   }
  },
  "aw-junaid/Hacking-Tools": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -275,10 +275,10 @@
    "Smali": 13,
    "CSS": 7
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1958,10 +1958,10 @@
   }
  },
  "arc-labs-ai/brain-db": {
-  "rel_ver": "v0.2.1",
-  "rel_pub": "2026-10-21",
-  "rel_days": 0,
-  "rel_n90": 3,
+  "rel_ver": "v0.4.3",
+  "rel_pub": "2026-11-20",
+  "rel_days": 40,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1975,13 +1975,16 @@
    "Just": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261230",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261230"
+  },
+  "commit_90d": 136,
+  "commit_7d": 0
  },
  "arn-c0de/ANPS-TradeMeUp": {
   "rel_ver": null,
@@ -6147,13 +6150,16 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261230",
   "dim_ts": {
    "release": "20261228",
    "security": "20261228",
    "contrib": "20261228",
-   "lang": "20261228"
-  }
+   "lang": "20261228",
+   "commit": "20261230"
+  },
+  "commit_90d": 11,
+  "commit_7d": 11
  },
  "tasirm/zero": {
   "rel_ver": "v1.5.1",
@@ -6180,6 +6186,59 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "louis49/melchizedek": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-03-03",
+  "rel_days": 302,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1,
+   "Dockerfile": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "wzsgdb-gth/NX-Agent-Kit": {
+  "rel_ver": "v0.1.0-preview",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "Rust": 12,
+   "C++": 2,
+   "HTML": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

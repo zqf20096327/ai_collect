@@ -1154,8 +1154,8 @@
   }
  },
  "zhoujinjian/ai-testing-guide": {
-  "commit_7d": 0,
-  "commit_90d": 51,
+  "commit_7d": 1,
+  "commit_90d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1164,10 +1164,10 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5000,9 +5000,9 @@
   }
  },
  "n8n-io/nod": {
-  "rel_ver": "nod-v0.11.2",
-  "rel_pub": "2026-12-21",
-  "rel_days": 2,
+  "rel_ver": "nod-v0.11.4",
+  "rel_pub": "2026-12-24",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5018,9 +5018,9 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261223",
+   "release": "20261230",
    "security": "20261211",
    "contrib": "20261111",
    "lang": "20261111",
@@ -6089,6 +6089,36 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "human-in-command/odea": {
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-12-11",
+  "sec_ids": [
+   "GHSA-55gh-7x7j-h59h(-,medium)",
+   "GHSA-v77q-m2f3-2vv3(-,high)"
+  ],
+  "contrib_n": 12,
+  "lang": {
+   "Go": 71,
+   "TypeScript": 14,
+   "JavaScript": 10,
+   "CSS": 2,
+   "HTML": 2
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

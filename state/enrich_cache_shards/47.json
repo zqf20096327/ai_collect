@@ -2454,9 +2454,9 @@
    "JavaScript": 8,
    "HTML": 8
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "release": "20261223",
+   "release": "20261230",
    "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021",
@@ -2465,7 +2465,7 @@
   "commit_90d": 318,
   "commit_7d": 19,
   "rel_pub": "2026-12-04",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 3,
   "rel_pre": false
  },
@@ -4533,11 +4533,11 @@
   }
  },
  "JJJJSTIYYYY/alira": {
-  "commit_90d": 75,
-  "commit_7d": 18,
+  "commit_90d": 97,
+  "commit_7d": 12,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-06-17",
-  "rel_days": 166,
+  "rel_days": 196,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4553,10 +4553,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261031",
    "contrib": "20261031",
    "lang": "20261031"
@@ -5856,6 +5856,46 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "hzwer/WritingAIPaper": {
+  "commit_90d": 23,
+  "commit_7d": 23,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "commit": "20261230",
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "Censrrr/Censr": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Swift": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }

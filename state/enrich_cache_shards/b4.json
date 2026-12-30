@@ -473,12 +473,12 @@
   }
  },
  "tomehq/tome": {
-  "commit_7d": 0,
-  "commit_90d": 19,
-  "rel_ver": "@tomehq/theme@0.9.0",
-  "rel_pub": "2026-08-02",
-  "rel_days": 77,
-  "rel_n90": 4,
+  "commit_7d": 70,
+  "commit_90d": 70,
+  "rel_ver": "@tomehq/theme@0.9.2",
+  "rel_pub": "2026-12-29",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -493,10 +493,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -31,7 +31,7 @@
  },
  "ombharatiya/ai-system-design-guide": {
   "commit_90d": 47,
-  "commit_7d": 3,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -40,22 +40,22 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261223",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "samugit83/redamon": {
-  "commit_90d": 2958,
-  "commit_7d": 23,
-  "rel_ver": "v8.0.0",
-  "rel_pub": "2026-11-28",
-  "rel_days": 22,
-  "rel_n90": 4,
+  "commit_90d": 2897,
+  "commit_7d": 52,
+  "rel_ver": "v8.2.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 0,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 8,
@@ -79,10 +79,10 @@
    "CSS": 2,
    "JavaScript": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261230",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261230",
+   "release": "20261230",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5639,6 +5639,56 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "naftiko/ikanos-mcp-framework": {
+  "rel_ver": "v1.0.0-beta11",
+  "rel_pub": "2026-12-10",
+  "rel_days": 20,
+  "rel_n90": 5,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 3,
+  "sec_worst": "high",
+  "sec_last": "2026-11-09",
+  "sec_ids": [
+   "GHSA-23xc-9c84-r6qv(-,high)",
+   "GHSA-rvg4-2rxw-mc64(-,high)",
+   "GHSA-6359-rp48-m9j6(-,high)"
+  ],
+  "contrib_n": 13,
+  "lang": {
+   "Java": 96,
+   "JavaScript": 3,
+   "Python": 0,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
+  }
+ },
+ "AndreiGanin2910/NTO-ai-2026-2stage": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 100
+  },
+  "enriched_at": "20261230",
+  "dim_ts": {
+   "release": "20261230",
+   "security": "20261230",
+   "contrib": "20261230",
+   "lang": "20261230"
   }
  }
 }
