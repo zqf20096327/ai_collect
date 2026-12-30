@@ -1,9 +1,9 @@
 # Rockchip NPU programming notes
 
-These notes describe the hardware blocks and the register-command interface of the Rockchip
-NPU, the [RKNPU](GLOSSARY.md). They describe it as programmed through the mainline Linux
-`rocket` DRM accel driver. They are for developers who program the NPU directly, through `rocket` or another raw
-register-command path. Unless stated otherwise, the notes describe the RK3588.
+These notes describe the hardware blocks and the register-command interface of the Rockchip NPU, the
+[RKNPU](GLOSSARY.md). They're for you if you program the NPU directly, through the mainline Linux
+`rocket` DRM accel driver or another raw register-command path. Unless a note says otherwise, it
+describes the RK3588, programmed through `rocket`.
 
 ## AI disclosure
 
@@ -13,9 +13,9 @@ Accuracy of information is not guaranteed.
 
 ## Supported SoCs
 
-Most of this content applies to every Rockchip SoC that integrates the RKNPU, an NVDLA-derived
-design. Per-SoC differences ([machine parameters](GLOSSARY.md), the register offset map, and SoC
-integration) are documented in [chips/](chips/).
+Most of this content applies to every Rockchip SoC that has the RKNPU, an NVDLA-derived design. What
+differs between SoCs is in [chips/](chips/): the [machine parameters](GLOSSARY.md), the register
+offset map, and the SoC integration.
 
 | SoC | NPU cores | Status | Sheet |
 |---|---:|---|---|
@@ -23,15 +23,15 @@ integration) are documented in [chips/](chips/).
 | RK3576 | 2 | Supported for the operations [chips/README.md](chips/README.md) lists, on `rocket` 1.6.0 | [chips/rk3576.md](chips/rk3576.md), [chips/rk3576-regcmd.md](chips/rk3576-regcmd.md) |
 | RK3566 | 1 | Not characterized | [chips/rk3566.md](chips/rk3566.md) |
 
-[chips/porting-patterns.md](chips/porting-patterns.md) lists which RK3588 facts transfer to
-another SoC, and [chips/rk3576.md](chips/rk3576.md) has the RK3576's own.
+If you're working on another SoC, [chips/porting-patterns.md](chips/porting-patterns.md) lists
+which RK3588 facts transfer. The RK3576's own facts are in [chips/rk3576.md](chips/rk3576.md).
 
 ## Architecture overview
 
 The RK3588 NPU is a three-core accelerator derived from NVIDIA's NVDLA. Each core runs a fixed
 pipeline of blocks, [CNA](GLOSSARY.md)→[CORE](GLOSSARY.md)→[DPU](GLOSSARY.md), and has its own
-384 KB convolution buffer, the [CBUF](GLOSSARY.md) [source-confirmed]. Each block has its own register range [source-confirmed: Mesa
-`registers.xml`]:
+384 KB convolution buffer, the [CBUF](GLOSSARY.md) [source-confirmed]. Each block has its own
+register range [source-confirmed: Mesa `registers.xml`]:
 
 | Block | Registers | Function | NVDLA equivalent |
 |---|---|---|---|
@@ -42,14 +42,14 @@ pipeline of blocks, [CNA](GLOSSARY.md)→[CORE](GLOSSARY.md)→[DPU](GLOSSARY.md
 | [DPU_RDMA](GLOSSARY.md) | `0x5xxx` | The DPU's read DMA. Its channels read the BS, BN and EW stages' operands, and [MRDMA](GLOSSARY.md) can read the DPU's main input from memory in place of the CORE's output | SDP_RDMA |
 | [PPU](GLOSSARY.md) | `0x6xxx` | Pooling, with its read DMA at `0x7xxx` | PDP |
 
-The NPU has no matmul primitive. A matmul runs as a 1×1 convolution, on the same program Mesa
-emits for a convolution. [hardware-overview.md](hardware-overview.md) describes the blocks.
-[nvdla-lineage.md](nvdla-lineage.md) maps them to the NVDLA documentation.
+The NPU has no matmul primitive. A matmul runs as a 1×1 convolution, on the same program Mesa emits
+for a convolution. For more on the blocks, see [hardware-overview.md](hardware-overview.md). If you
+know NVDLA, [nvdla-lineage.md](nvdla-lineage.md) maps them to its documentation.
 
 ## Programming model
 
-`rocket` is a generic register-command submitter. Userspace builds each operation as a register
-program, and the kernel runs whatever CNA→CORE→DPU program it is handed. The uAPI has four
+`rocket` is a generic register-command submitter. You build each operation in userspace as a
+register program, and the kernel runs whatever CNA→CORE→DPU program it's given. The uAPI has four
 ioctls:
 
 | Ioctl | Function |
@@ -61,8 +61,9 @@ ioctls:
 
 A task is one register program: a sequence of [regcmds](GLOSSARY.md), each writing one value
 to one register. The PC block fetches and applies them, then starts the blocks. A
-[submit](GLOSSARY.md), a task and a [kick](GLOSSARY.md) (one hardware start of the PC) are three separate units, and
-[encodings/regcmd-task-model.md](encodings/regcmd-task-model.md) describes how they relate.
+[submit](GLOSSARY.md), a task and a [kick](GLOSSARY.md) (one hardware start of the PC) are three
+separate units. [encodings/regcmd-task-model.md](encodings/regcmd-task-model.md) explains how they
+relate.
 
 A matmul computes `C[M×N] = A[M×K] × B[K×N]`, with A the activation, B the weight and C the
 output. Run as a 1×1 convolution, M is the spatial height, K the input channels and N the
@@ -71,8 +72,7 @@ output channels ([matmul-as-conv.md](matmul-as-conv.md)). The host scatters B in
 
 ## Capabilities
 
-The facts below apply to the RK3588. Each label links to the note with the detail and the
-evidence:
+This is what the RK3588's NPU can do. Each label links to the note with the detail and the evidence:
 
 - **[Datatypes](datatypes.md).** The integer types are int4, int8 and int16, and the float types
   are fp16, bf16 and tf32. Each has a native matmul [HW sweep]. int16's int32 output saturates,
@@ -80,36 +80,37 @@ evidence:
   int8 matmuls.
 - **[Layouts](matmul-as-conv.md).** No register converts a layout, so software must scatter the
   weights into the cube layout on the host [source-confirmed]. A matmul's activation and output
-  need no packing. With the strides programmed for it, the CNA reads A as plain rows, and the
-  DPU writes C as plain rows [HW sweep]. The device time of that form grows with the output's row pitch once a
-  row passes 4 KiB.
-- **[K-accumulation](encodings/k-accumulation.md).** The DPU's EW stage performs fp16 [K-accumulation](GLOSSARY.md)
-  on chip, so the host reads each output [tile](GLOSSARY.md) once [HW sweep, source-confirmed].
-  The EW ALU also adds
-  int8, int16 and int32 exactly when every precision field is set to one integer code
-  [HW sweep]. With a convolution as its main feed, it reads its operand as 16-bit elements. No
-  tested configuration accumulates an int32 partial on chip [HW sweep].
-- **[On-chip requant](encodings/out-cvt-converter.md).** The DPU's output converter performs the [requant](GLOSSARY.md)
-  of an int32 accumulator, with an integer multiplier and a shift. Its [BS stage](GLOSSARY.md) multiplies
-  per output channel, which applies TFLite's [per-axis](GLOSSARY.md) scales on chip [HW sweep]. An int8
-  convolution therefore writes int8 with no host requant.
+  don't need packing. If you program the strides for it, the CNA reads A as plain rows, and the DPU
+  writes C as plain rows [HW sweep]. Once an output row passes 4 KiB, the device time of that form
+  grows with the row pitch.
+- **[K-accumulation](encodings/k-accumulation.md).** The DPU's EW stage performs fp16
+  [K-accumulation](GLOSSARY.md) on chip, so the host reads each output [tile](GLOSSARY.md) once
+  [HW sweep, source-confirmed]. The EW ALU also adds int8, int16 and int32 exactly if every
+  precision field is set to one integer code [HW sweep]. With a convolution as its main feed, it
+  reads its operand as 16-bit elements. No tested configuration accumulates an int32 partial on chip
+  [HW sweep].
+- **[On-chip requant](encodings/out-cvt-converter.md).** The DPU's output converter does the
+  [requant](GLOSSARY.md) of an int32 accumulator, with an integer multiplier and a shift. Its
+  [BS stage](GLOSSARY.md) multiplies per output channel, which applies TFLite's
+  [per-axis](GLOSSARY.md) scales on chip [HW sweep]. An int8 convolution therefore writes int8 with
+  no host requant.
 - **[Cores and address space](perf/iova-and-multicore.md).** Under `rocket`, each open file
   descriptor is one scheduling entity with its own 4 GB IOVA window [HW sweep]. The jobs of one
-  file descriptor run one at a time, in order. The scheduler moves a file descriptor to another
-  core only when none of its jobs is queued or running. A lone file descriptor that waits on
-  each job therefore runs only on cores 0 and 1, alternately [HW sweep, source-confirmed: the
-  DRM scheduler]. To use all three cores, software must open three or more file descriptors.
+  file descriptor run one at a time, in order. The scheduler only moves a file descriptor to another
+  core when none of its jobs is queued or running. A single file descriptor that waits on each job
+  therefore only runs on cores 0 and 1, alternately [HW sweep, source-confirmed: the DRM scheduler].
+  To use all three cores, open three or more file descriptors.
 - **[Operations beyond matmul](encodings/dpu-lut-activation.md).** The DPU's LUT computes
   activations such as SiLU and GELU, and functions such as exp and rsqrt [HW sweep]. The PPU runs
-  max and average pooling. Composed with the matmul, they run a full Whisper [encoder](GLOSSARY.md)
-  block on the NPU ([encodings/whisper-encoder.md](encodings/whisper-encoder.md)). The CNA also has a
-  [hardware deconvolution mode](encodings/conv-transpose.md) that computes a ConvTranspose with
-  a power-of-two stride in one task.
+  max and average pooling. Together with the matmul, they run a full Whisper [encoder](GLOSSARY.md)
+  block on the NPU ([encodings/whisper-encoder.md](encodings/whisper-encoder.md)). The CNA also has
+  a [hardware deconvolution mode](encodings/conv-transpose.md) that computes a ConvTranspose with a
+  power-of-two stride in one task.
 
 ## Known issues
 
-Each of these produces a wrong result or a stalled job, and no error names the cause. The issue
-column links to the note with the mechanism and the evidence.
+Each of these gives you a wrong result or a stalled job, and no error says why. The issue column
+links to the note with the mechanism and the evidence.
 
 | ID | Issue | Symptom | Workaround |
 |---|---|---|---|
@@ -132,12 +133,12 @@ column links to the note with the mechanism and the evidence.
 **Conditions:** RK3588 on mainline `rocket`. Each item states its NPU clock, and the linked note
 gives its full conditions.
 
-- **[Matmul throughput](perf/not-mac-bound.md).** Host work and the weight read bound the
-  three-core matmul, rather than the MAC array. At `512×3840×4096`, with
+- **[Matmul throughput](perf/not-mac-bound.md).** Host work and the weight read limit the three-core
+  matmul, not the MAC array. At `512×3840×4096`, with
   [resident weights](GLOSSARY.md) on three cores at 1028 MHz, fp16 measures 959-971 GOP/s. int8
   with streamed weights runs 1.53-1.55x that, and int4 1.20-1.27x [HW sweep 2026-11-21, SPLL
-  programmed]. Their MAC rates are 2x and 4x fp16's, so quantization reduces memory use and
-  raises the matmul's throughput less than its MAC rate. In a model, resident
+  programmed]. Their MAC rates are 2x and 4x fp16's, so quantization saves memory, but the matmul's
+  throughput rises less than its MAC rate does. In a model, resident
   int8 [prefill](GLOSSARY.md) runs at 0.98-1.10x resident fp16 on four models of 3-9 B [HW sweep
   2026-11-21, SPLL programmed].
 - **[Weight streaming](perf/not-mac-bound.md).** [CBUF weight streaming](GLOSSARY.md), the fp16
@@ -152,8 +153,8 @@ gives its full conditions.
   vendor RKNN matmul API.
 - **[Boot loader](perf/boot-loader-read-rate.md).** The NPU's DDR read rate is proportional to
   the center interconnect clock, whose PLL (SPLL) only the boot loader's SPL stage can program.
-  Behind a boot loader that leaves it unprogrammed, the NPU reads DDR at half the rate, and Linux
-  still reports the clock at 702 MHz. Mainline U-Boot v2026.01 to v2027.01-rc1 does so on the
+  If your boot loader leaves it unprogrammed, the NPU reads DDR at half the rate, and Linux still
+  reports the clock at 702 MHz. Mainline U-Boot v2026.01 to v2027.01-rc1 does so on the
   Turing RK1's eMMC boot. The fix, first released in v2027.01-rc2, restores the full rate on
   v2026.07 and v2026.10 [HW sweep 2026-11-21]. Decode-shaped work gains up to 2x from it, and
   LLM prefill 1.01-1.11x.
@@ -166,6 +167,8 @@ gives its full conditions.
   raising it.
 
 ## Reading paths
+
+Pick what you want to do, and start with the note beside it:
 
 | Task | Start with |
 |---|---|
@@ -285,7 +288,7 @@ gives its full conditions.
 
 ## Conventions
 
-A claim has a tag that says how it was established:
+A claim has a tag that says how it was established, so you can decide how far to trust it:
 
 | Tag | Means |
 |---|---|
@@ -297,22 +300,24 @@ A claim has a tag that says how it was established:
 | `[live]` | Read once from a running board: a clock rate, a regulator state, a device-tree property, a module version. It states the date and the kernel, because a reflash can change it. |
 | `[host-computed]` | Computed on the host with no device run: arithmetic on recorded numbers, a planner's output, a census of a model file. The computation is exact, and its inputs have their own tags. An estimate is `[expected]` instead. |
 
-Where a fact is measured and a source agrees, both tags appear. Performance figures state the
-SoC, the NPU clock and the tensor shape, in a **Conditions:** line under the section or table
-they apply to.
+If a fact is measured and a source agrees, both tags appear. Performance figures state the SoC, the
+NPU clock and the tensor shape, in a **Conditions:** line under the section or table they apply to.
 
-On the RK3588, the NPU clock in a Conditions line is the physical frequency, not the requested
-rate. Above 200 MHz the two differ, because the clock is a PVTPLL that follows the rail voltage
+On the RK3588, the NPU clock in a Conditions line is the physical frequency, not the requested rate.
+Above 200 MHz the two differ, because the clock is a PVTPLL that follows the rail voltage
 ([perf/clock.md](perf/clock.md)). On the Turing RK1, ~816 MHz is the 600 MHz request
-(`rocket_npu_clk_hz=600000000`) at a 0.80 V rail. The 900 MHz request runs at 928 MHz, the
-clock of the RK1 measurements from 2026-10-19 on. A rate named for the vendor kernel is that driver's OPP, whose
-physical frequency is not characterized.
+(`rocket_npu_clk_hz=600000000`) at a 0.80 V rail. The 900 MHz request runs at 928 MHz, the clock of
+the RK1 measurements from 2026-10-19 on. A rate given for the vendor kernel is that driver's OPP,
+whose physical frequency isn't characterized.
 
-A note's record, where it has one, is an Evidence section at its end. It states how each fact
-was established, including the fields and values a negative result searched. A hazard is marked as
-a Caution callout, and a defect as an erratum entry with its conditions, symptom and workaround.
-[GLOSSARY.md](GLOSSARY.md) defines the notes' own terms, the NPU's block and stage names, and the
-abbreviations of the models the notes run. It also names the source of each.
+You can use a note without reading its Evidence section, which comes at the end if a note has one.
+It says how each fact was established, and which fields and values a negative result searched. A
+hazard is marked as a Caution callout, and a defect as an erratum entry with its conditions, symptom
+and workaround.
+
+If you meet a term you don't know, look in [GLOSSARY.md](GLOSSARY.md). It defines the notes' own
+terms, the NPU's block and stage names, and the abbreviations of the models the notes run. Each
+entry gives its source.
 
 ## Test platforms
 
@@ -337,14 +342,14 @@ release history, and its read rate]. The second RK1's boot loader programmed it
 under the vendor stack. A `rocket` result on the RK3588 states its boot loader where SPLL was
 programmed, and was otherwise taken with SPLL unprogrammed.
 
-A figure that sets a vendor-driver
-result against an unlabelled `rocket` one therefore compares the boot loaders too. With SPLL
-programmed, a read-dominated NPU call runs up to 2x as fast and three cores stream 1.7x as fast.
-LLM prefill and the Whisper encoder gain 1.0-1.11x [HW sweep 2026-11-21].
+If you compare a vendor-driver result with an unlabelled `rocket` one, you're therefore comparing
+the boot loaders too. With SPLL programmed, a read-dominated NPU call runs up to 2x as fast and
+three cores stream 1.7x as fast. LLM prefill and the Whisper encoder gain 1.0-1.11x
+[HW sweep 2026-11-21].
 
-The same work produced a FOSS inference stack on `rocket`: a userspace library, frontends for
-ggml, TFLite and ONNX Runtime, and kernel patches. The [guide](guide/) is a start-to-finish
-walkthrough that ties the driver library, the frontends and the kernel patches together.
+The same work produced a FOSS inference stack on `rocket`: a userspace library, frontends for ggml,
+TFLite and ONNX Runtime, and kernel patches. To set it up from start to finish, follow the
+[guide](guide/).
 
 ## License
 

@@ -6,7 +6,7 @@
 
 Blank-canvas 2D/3D drafting with AutoCAD-style workflow, Dynamic Input HUD, live 2D + 3D split viewports, Hatch & Gradient, Dimension Style Manager, DXF R2000 import/export, and AI-assisted parametric design — by **Nissh Maurya (`Niss54`)**.
 
-[![Version](https://img.shields.io/badge/version-7.1.0-2563eb)](https://github.com/Niss54/Cad-Lab/releases/latest)
+[![Version](https://img.shields.io/badge/version-7.4.0-2563eb)](https://github.com/Niss54/Cad-Lab/releases/latest)
 [![npm](https://img.shields.io/npm/v/cad-lab?color=cb3837&label=npx%20cad-lab)](https://www.npmjs.com/package/cad-lab)
 [![npm core](https://img.shields.io/npm/v/cad-lab-core?color=cb3837&label=npm%20cad-lab-core)](https://www.npmjs.com/package/cad-lab-core)
 [![UI CI](https://github.com/Niss54/Cad-Lab/actions/workflows/ui-ci.yml/badge.svg)](https://github.com/Niss54/Cad-Lab/actions/workflows/ui-ci.yml)
@@ -15,7 +15,7 @@ Blank-canvas 2D/3D drafting with AutoCAD-style workflow, Dynamic Input HUD, live
 [![License](https://img.shields.io/badge/license-MIT-4ade80)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22c55e)](CONTRIBUTING.md)
 
-[Live Web App](https://cad-lab-gamma.vercel.app) · [Download Windows `.exe` (v7.1.0)](https://github.com/Niss54/Cad-Lab/releases/latest) · [`npm i cad-lab-core`](https://www.npmjs.com/package/cad-lab-core) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Install](#install) · [Features](#features) · [Honest Limits](#honest-limits)
+[Live Web App](https://cad-lab-gamma.vercel.app) · [Download Windows `.exe` (v7.4.0)](https://github.com/Niss54/Cad-Lab/releases/latest) · [`npm i cad-lab-core`](https://www.npmjs.com/package/cad-lab-core) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Install](#install) · [Features](#features) · [Honest Limits](#honest-limits)
 
 </div>
 
@@ -173,7 +173,7 @@ Bundled inside the desktop app (when built locally) and exposed in the Web Works
 
 ```text
 Cad-Lab/
-├── ui/src/autocad/         # AutoCAD-style workstation (v7.1.0, P0–P3 + Tracer/Diff)
+├── ui/src/autocad/         # AutoCAD-style workstation (v7.4.0, P0–P3 + 3D/IR + Scripting v2/Plugins)
 │   ├── AutoCadWorkbench.tsx
 │   ├── LeftToolPalettes.tsx
 │   ├── RightDockPanels.tsx

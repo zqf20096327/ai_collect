@@ -56,7 +56,7 @@ pip install decimer-segmentation
 |---|---|
 | Python | 3.10 to 3.14 |
 | TensorFlow | 2.12 to 2.22 (Keras 2 up to TensorFlow 2.15, Keras 3 from TensorFlow 2.16) |
-| NumPy | 1 and 2 |
+| NumPy | 1.22 to 2.5 (NumPy 2.6.0 breaks `import tensorflow` on TensorFlow 2.20 to 2.22.1) |
 | OpenCV | 4 and 5 |
 
 The package works with the TensorFlow that you already have in that range; pip does not change it. A plain
@@ -362,6 +362,40 @@ The validation data and the analysis are in [`Validation/`](https://github.com/K
 
 ## Upgrade notes
 
+**Changed in 1.7.4:**
+
+- Images that show one structure, cut from a page, keep their atom labels in most cases. The mask expansion joins
+  labels to their bonds with a square kernel. Its size came from the image width only (1/185 of it: 13 px on a 300 dpi
+  A4 page), so an 857 px wide cut of such a page got 4 px, and the box cut off labels such as NH, F or O at the edge
+  of the drawing. Now the kernel is at least twice the width of the drawing's bonds, measured in the detected masks.
+  On a full page the width still gives the larger kernel, so page results stay the same: on a 300 dpi A4 page this
+  holds for bonds up to 6 px wide. A page at a lower resolution with thick bonds, or another small image, can get a
+  slightly larger kernel: the test page at 150 dpi keeps its 5 boxes, each 1 px larger, and the caffeine example
+  `Validation/Abstract1.png` (1427 px wide) gets 8 px instead of 7, with boxes 1 px larger. A label drawn more than
+  about twice the bond width from its bond, or a generic (Markush) diagram with attachment marks far from the rest,
+  can still be cut off in a small image. The old, deprecated `decimer_segmentation.complete_structure` module keeps
+  the width rule.
+
+**Changed in 1.7.3:**
+
+- The weights download goes to a temporary file. The file gets the name `mask_rcnn_molecule.h5` only when it is complete
+  and has Zenodo's checksum. Another process that loads the model at the same time, or a later run after a killed
+  download, no longer reads a half-written file.
+- A weights file that a killed download of 1.7.2 or older cut short is downloaded again. Only a file shorter than the
+  weights is replaced: a complete file that does not load is kept, and the error is raised.
+- `download_trained_weights(model_url, model_path)`: `model_path` is the folder of the weights file (before, the
+  function ignored it and used the pystow folder). It skips the download if the file is there, returns the file's path
+  and prints nothing; `verbose=0` hides the progress bar.
+- pystow 0.5 or newer is needed.
+
+**Changed in 1.7.2:**
+
+- pip installs NumPy below 2.6. NumPy 2.6.0 breaks `import tensorflow` on TensorFlow 2.20 to 2.22.1, so a new install
+  of 1.7.1 on Python 3.12 or newer did not import. The cap goes away when a TensorFlow that works with NumPy 2.6 is out.
+- `import decimer_segmentation` no longer hides NumPy's `VisibleDeprecationWarning` in your whole program. Before, it
+  added a warning filter that ignored this warning everywhere. The package's own code does not cause this warning, so it
+  prints no new warnings.
+
 **Changed in 1.7.1:**
 
 - `import decimer_segmentation` keeps your own `TF_CPP_MIN_LOG_LEVEL` and `TF_CUDNN_USE_AUTOTUNE`. Before, it set them to
@@ -369,7 +403,7 @@ The validation data and the analysis are in [`Validation/`](https://github.com/K
   autotuning is TensorFlow's own default.
 - `import decimer_segmentation` no longer calls `logging.basicConfig()`. Your application's logging setup now works even
   if it runs after the import. Without a logging setup, the package's info lines ("Warming up model...") are not shown;
-  warnings still are. The command line prints its progress as before.
+  warnings still are, as the message text only. The command line prints its progress as before.
 
 **Changed in 1.7.0 (upgrading needs no code change, unless you call `set_inference_config()`: see below):**
 

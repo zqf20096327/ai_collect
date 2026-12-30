@@ -89,7 +89,7 @@ More than 270 workflows from the engine, organized by goal: create image, edit i
 
 ### History and favorites
 
-Everything you generate stays in **History**, with no limit, and you find it by a word of the text or by the model. What you star stays in **Favorites**. **Select** deletes several at once, or everything, to the Recycle Bin, and **Undo** brings them back. **Settings → General → Backup** copies all you made to a folder, to restore here or on another computer.
+Everything you generate stays in **History**, with no limit, and you find it by a word of the text or by the model. The star button shows only your **Favorites**. **Select** deletes several at once, or everything, to the Recycle Bin, and **Undo** brings them back. **Settings → General → Backup** copies all you made to a folder, to restore here or on another computer.
 
 Each result is also saved, organized, in a folder you choose (by default `Pictures\FramesUI`): images, videos and GIFs in separate folders, one per month, with the date and the start of what you asked in the file name. Turn off automatic saving to keep only what you save with the **Save** button.
 
@@ -196,7 +196,7 @@ FramesUI was tested on an AMD Radeon RX 9070 and on an NVIDIA GeForce RTX 5070 T
 
 ## Privacy
 
-- Everything runs on your computer. The engine only listens on `127.0.0.1`, and your images, videos and texts never leave the PC. The one exception is **Paid models**, which you have to connect yourself: what you write and add on that page goes to OpenRouter and to the company of the model.
+- Everything runs on your computer. The engine only listens on `127.0.0.1`, and your images, videos and texts stay on the PC. There are three exceptions, all off until you turn them on: **Paid models** (what you write and add goes to OpenRouter and to the company of the model), **Wikipedia** for the Agent (only the search words) and **outside agents** through MCP (the agent can read your History and see previews of the results; if its model runs online, that goes to the company behind it).
 - FramesUI uses the internet to download the engine, the models you choose and the updates (checked on GitHub). When you paste a model link, it reads that page on Hugging Face or Civitai. Some extension nodes download models from Hugging Face when you use them; the Extensions page says which ones.
 - **Copy diagnostics** (in Settings and on the error screen) gathers versions, card and the latest errors, without your folder or your name. Nothing is sent: you paste it wherever you like.
 
@@ -254,6 +254,22 @@ How the code is put together: [`docs/architecture-en.md`](docs/architecture-en.m
 
 The text in the code is English, and each language is one file in [`src/locales`](src/locales). Found a sentence that sounds off in your language? Fix it in that file and open a pull request. `npm test` checks that nothing is missing.
 
+## People who helped
+
+FramesUI is better because of them. Thank you!
+
+| Who | What they did |
+|---|---|
+| [<img src="https://github.com/AyushPaul26.png?size=80" width="40" alt=""><br>AyushPaul26](https://github.com/AyushPaul26) | Wrote the tests for selecting part of a photo by clicking or describing it. ([#174](https://github.com/joshsegatt/FramesUI/pull/174)) |
+| [<img src="https://github.com/sogav21.png?size=80" width="40" alt=""><br>sogav21](https://github.com/sogav21) | Put the keyboard shortcuts on [one page of the guide](https://joshsegatt.github.io/FramesUI/guide/shortcuts). ([#178](https://github.com/joshsegatt/FramesUI/pull/178)) |
+| [<img src="https://github.com/epangar.png?size=80" width="40" alt=""><br>epangar](https://github.com/epangar) | Made the project say which version of Node.js it needs. ([#195](https://github.com/joshsegatt/FramesUI/pull/195)) |
+| [<img src="https://github.com/Brilliancoder.png?size=80" width="40" alt=""><br>Brilliancoder](https://github.com/Brilliancoder) | Fixed a test that failed at random on busy computers. ([#203](https://github.com/joshsegatt/FramesUI/pull/203)) |
+| [<img src="https://github.com/techkayacodes.png?size=80" width="40" alt=""><br>techkayacodes](https://github.com/techkayacodes) | Kept text in German, Russian and Japanese quotation marks from being translated by mistake. ([#251](https://github.com/joshsegatt/FramesUI/pull/251)) |
+| [<img src="https://github.com/justahumanbuddy.png?size=80" width="40" alt=""><br>justahumanbuddy](https://github.com/justahumanbuddy) | Added a test that protects the gradients in GIFs. ([#252](https://github.com/joshsegatt/FramesUI/pull/252)) |
+| [<img src="https://github.com/surya57596.png?size=80" width="40" alt=""><br>surya57596](https://github.com/surya57596) | Added the Kolors and LongCat icons to the Models page. ([#269](https://github.com/joshsegatt/FramesUI/pull/269)) |
+
+Want to be on this list? Pick one of the [open issues](https://github.com/joshsegatt/FramesUI/issues), most of which need no graphics card, and read [how to contribute](CONTRIBUTING.md).
+
 ## License and credits
 
 FramesUI is free software under the **[GPL-3.0](LICENSE)**.
@@ -262,5 +278,7 @@ FramesUI is free software under the **[GPL-3.0](LICENSE)**.
 - Node editor: [React Flow](https://github.com/xyflow/xyflow) (MIT).
 - Icons: [Phosphor Icons](https://phosphoricons.com) (MIT).
 - Font: [Geist](https://vercel.com/font) (SIL OFL 1.1).
+
+The license covers the code. The FramesUI name and logo are not part of it: a modified version needs a name and a logo of its own.
 
 Full notices in [`NOTICE.md`](NOTICE.md).

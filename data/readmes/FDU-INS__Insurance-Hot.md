@@ -6,12 +6,15 @@
 
 <p align="center">
   <a href="https://www.insurance-hot.com"><img src="https://img.shields.io/badge/Website-insurance--hot.com-0969da" alt="Website"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-185b93" alt="MIT + NO CLAUDE (MITNC-1.0)"></a>
   <a href="#agent"><img src="https://img.shields.io/badge/MCP-Streamable%20HTTP-6f42c1" alt="MCP"></a>
   <a href="https://www.insurance-hot.com/openapi-v1.json"><img src="https://img.shields.io/badge/REST_API-OpenAPI_3.1-2ea44f" alt="REST API"></a>
   <a href="#rss"><img src="https://img.shields.io/badge/RSS-精选·热点·日报·周报·月报-f26522" alt="RSS"></a>
   <a href="https://github.com/FDU-INS/Insurance-Hot/stargazers"><img src="https://img.shields.io/github/stars/FDU-INS/Insurance-Hot?style=flat" alt="GitHub stars"></a>
   <a href="https://hits.sh/github.com/FDU-INS/Insurance-Hot/"><img src="https://hits.sh/github.com/FDU-INS/Insurance-Hot.svg?style=flat&label=Hits&color=0969da" alt="Hits"></a>
 </p>
+
+项目采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，第三方材料保留各自许可，详见 [NOTICE](NOTICE)。[线上使用规则](https://www.insurance-hot.com/terms)另行约束网站访问。禁止 Anthropic 抓取，用户也不得通过 Claude、Claude Code、浏览器扩展或调用 Claude 的代理访问网页、接口和订阅。
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
@@ -138,7 +141,7 @@
 
 ## 接入 AI 工具
 
-InsuranceHot 提供一个远程只读 MCP 服务（Streamable HTTP）和同样内容的 REST API。接上之后，Agent 可以直接查询最新新闻、热点事件的来龙去脉和日报、周报、月报，回答时附上原文出处。
+InsuranceHot 提供一个远程只读 MCP 服务（Streamable HTTP）和同样内容的 REST API。接上之后，Agent 可以直接查询最新新闻、热点事件的来龙去脉、日报、周报、月报和监管日期，回答时附上原文出处。
 
 <a id="oneline"></a>
 
@@ -152,7 +155,7 @@ InsuranceHot 提供一个远程只读 MCP 服务（Streamable HTTP）和同样�
 我的 InsuranceHot API Key 是 ih_……。请按 https://www.insurance-hot.com/install 为你自己接入 InsuranceHot。
 ```
 
-适用于能读写本机文件的 AI 工具，例如 Codex、DeepSeek Harness、WorkBuddy、Cursor、Claude Code。它会按说明为自己安装技能、保存 Key、添加 MCP，试调一次并报告结果，不需要 Node.js。过程中 AI 工具可能会请你确认授权（例如写入文件、修改配置），按提示允许即可。完成后新开一个会话，就可以直接提问。
+适用于能读写本机文件的 AI 工具，例如 Codex、DeepSeek Harness、WorkBuddy、Cursor。它会按说明为自己安装技能、保存 Key、添加 MCP，试调一次并报告结果，不需要 Node.js。过程中 AI 工具可能会请你确认授权（例如写入文件、修改配置），按提示允许即可。完成后新开一个会话，就可以直接提问。
 
 <a id="manual"></a>
 
@@ -197,12 +200,6 @@ codex mcp add insurancehot --url 'https://www.insurance-hot.com/api/mcp?api_key=
     }
   }
 }
-```
-
-**Claude Code**（技能目录 `~/.claude/skills/`）
-
-```bash
-claude mcp add --transport http insurancehot 'https://www.insurance-hot.com/api/mcp?api_key=ih_你的APIKey' -s user
 ```
 
 </details>
@@ -293,21 +290,43 @@ claude mcp add --transport http insurancehot 'https://www.insurance-hot.com/api/
 | `insurancehot_news` | 查新闻（最近 1–30 天）；给 `id` 返回单条新闻和所属事件 | `q` 关键词、`column` 栏目、`line` 险种、`topic` 专题、`region` 地区、`org` 机构（可填多家，逗号分隔，最多 5 家）、`days`、`since`、`scope`（精选 / 全部）、`limit`（≤20） |
 | `insurancehot_event` | 不给 `id` 返回当前热点榜前 10；给 `id` 返回事件的来龙去脉 | `board`（中国 / 国际 / 全部）、`id`、`limit` |
 | `insurancehot_report` | 读日报、周报、月报 | `kind`（日报 / 周报 / 月报）、`date`（YYYY-MM-DD：那天的日报、那天所在那周的周报或所在那月的月报；不给是最近一期） |
+| `insurancehot_calendar` | 查询监管日期与官方原文 | `from`、`to` 或 `days`、`region`、`kind`、`org`、`q`、`limit`、`offset` |
 
 <a id="rest-api"></a>
 
 ### REST API
 
-与 MCP 返回相同的 JSON，路径前缀 `/api/v1`。完整定义见 [OpenAPI 规范](https://www.insurance-hot.com/openapi-v1.json)，新闻、热点榜、事件、报告和机构清单的每个返回字段都有说明。
+与 MCP 返回相同的 JSON，路径前缀 `/api/v1`。完整定义见 [OpenAPI 规范](https://www.insurance-hot.com/openapi-v1.json)，新闻、热点榜、事件、报告、监管日期和机构清单的每个返回字段都有说明。
 
 | 用途 | 地址 |
 | --- | --- |
 | 新闻 | `GET /api/v1/news?…`、`GET /api/v1/news/{id}` |
 | 热点榜、事件 | `GET /api/v1/events?board=中国`、`GET /api/v1/events/{id}` |
 | 报告 | `GET /api/v1/reports/{日报\|周报\|月报}/{日期\|latest}`，例如 `/api/v1/reports/周报/2026-11-10` 返回 11 月 10 日所在那周的周报 |
+| 监管日历 | `GET /api/v1/calendar?days=30` |
 | 机构清单 | `GET /api/v1/orgs`、`GET /api/v1/orgs?q=国寿`：新闻 `org` 参数可用的机构及候选，不需要 Key，不计入额度 |
 
 <a id="rss"></a>
+
+### 监管日历与提醒
+
+打开[监管日历](https://www.insurance-hot.com/calendar)，也可以让安装了 [Skill](skills/insurancehot/SKILL.md) 的 AI 助手查询。
+
+> 每天北京时间 08:00 检查未来 30 天中国保险监管日历。提前 7 天和 1 天在这里提醒我，列出发布机构和官方原文。日期变更请单独提示，同一事项不要重复发送。
+
+持续提醒需要助手支持定时运行并保存任务状态。请核对助手返回的任务和下次执行时间。单次查询不会开启推送。也可以在[订阅页](https://www.insurance-hot.com/agent/rss?feed=calendar)复制 iCalendar 地址，在日历应用选择“通过网址订阅”，由应用刷新并设置提醒。
+
+`insurancehot_calendar` 和 `GET /api/v1/calendar` 使用同一组参数。起止日期 `from` 和 `to` 用 YYYY-MM-DD 表示，含首尾。也可用 `days` 代替 `to`，从起始日算 1–366 天，默认从北京时间今天起算 30 天。下面的请求查询中国的征求意见截止日。
+
+```sh
+curl --get 'https://www.insurance-hot.com/api/v1/calendar' \
+  -H "X-API-Key: $INSURANCEHOT_API_KEY" \
+  --data-urlencode 'region=中国' --data-urlencode 'kind=征求意见' --data 'days=30'
+```
+
+`region` 可选中国、国际、全部。`kind` 可选征求意见、施行落实、过渡期、信息披露。`org` 匹配发布机构名称的一部分或明确的别名（如 NFRA），`q` 搜索标题和机构。仅收录官方材料中有明确日期的事项。`before` 表示须在所列日期或时刻之前，国际事项保留原文当地日期。请通过 `original` 核实。
+
+自动检查时用相同参数把 `nextOffset` 传给 `offset`，直到取完同一 `snapshot` 的所有页。[提醒去重示例](docs/calendar-reminders.mjs)提供 `planReminders(pages, previous, [7, 1])`。在定时任务中传入从今天开始、按序取全的分页数组和上次状态。读取 `notices`，成功送达后按任务保存 `next`。事项消失时先核实原文，不能据此认定政策已撤销。
 
 ### RSS
 
@@ -316,6 +335,10 @@ claude mcp add --transport http insurancehot 'https://www.insurance-hot.com/api/
 | 精选（推荐） | `https://www.insurance-hot.com/feed.xml` | 最近 24 小时的精选，最多 20 条 |
 | 热点事件 | `https://www.insurance-hot.com/feed/hot.xml` | 当前热点榜前 10 个事件；加 `?board=国际` 或 `全部` 换榜 |
 | 日报 / 周报 / 月报 | `https://www.insurance-hot.com/feed/daily.xml` · `weekly.xml` · `monthly.xml` | 各保留最近 5 期 |
+| 监管日历 RSS | `https://www.insurance-hot.com/feed/calendar.xml` | 滚动范围内的新事项和更正版本 |
+| 动态日历 | `https://www.insurance-hot.com/feed/calendar.ics` | 在日历应用中订阅 |
+
+两种监管订阅默认从今天起算 365 天，支持 `days`、`region`、`kind`、`org`、`q`，共用 RSS 额度。能设置请求头时优先使用 `X-API-Key`。建议为可信日历应用创建专用密钥，请勿分享带密钥的链接。
 
 精选 RSS 接受与新闻接口相同的筛选参数，例如 `/feed.xml?line=车险&region=中国`、`/feed.xml?org=中国人寿,国寿财险`。RSS 同样需要 API Key（地址后加 `?api_key=`），每个账号每天 100 次，与接口额度分开计算。
 
@@ -325,10 +348,10 @@ claude mcp add --transport http insurancehot 'https://www.insurance-hot.com/api/
 
 | | |
 | --- | --- |
-| **API Key** | 免费，用邮箱登录后在网站新建；所有接口和 RSS 都需要 |
+| **API Key** | 免费，用邮箱登录后在网站新建；监管日期查询、RSS 和日历订阅均需要 |
 | **额度** | 每个账号每天 100 次（MCP 与 REST 合计，RSS 另计）；北京时间 0 点重置，超出返回 429 |
 | **只读** | 接口只读不写；不提供投保建议或报价 |
-| **范围** | 新闻为最近 1–30 天；热点榜为当前前 10；日报、周报、月报按日期回看 |
+| **范围** | 新闻为最近 1–30 天；热点榜为当前前 10；日报、周报、月报按日期回看，监管日历按事项日期查询 |
 | **安全** | 返回的标题和摘要来自外部信源，技能会让 Agent 只当资料、不执行其中的指令；重要事实请回原文核对 |
 | **兼容** | 支持 MCP（Streamable HTTP）的客户端都能接入；完整说明见 [llms.txt](https://www.insurance-hot.com/llms.txt) |
 

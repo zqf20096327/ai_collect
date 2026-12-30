@@ -28,7 +28,7 @@ routing are written in Rust, with no C or C++ engine underneath.
 Commands and flags are the same as in llama.cpp, the reference it is
 tested against.
 
-- **Models.** 117 architectures run with a logit comparison against the
+- **Models.** 120 architectures run with a logit comparison against the
   reference implementation, dense and mixture-of-experts. Any other is
   refused with an error that names what is missing.
 - **Quantization.** K-quants, the IQ types, MXFP4, F16 and BF16.
@@ -52,7 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/antonellof/frink/main/scripts/insta
 
 This installs `frink` and `frink-server` into `~/.local/bin`, for macOS
 arm64 (Metal) and Linux x86_64 (CPU). `FRINK_INSTALL_DIR` changes the
-folder and `FRINK_VERSION=v0.88.0` pins a version.
+folder and `FRINK_VERSION=v0.93.0` pins a version.
 
 With Cargo, choose the backend as a feature: `metal`, `cuda`, or none
 for the CPU.
@@ -82,6 +82,13 @@ curl http://127.0.0.1:8383/v1/chat/completions \
   -d '{"model": "local", "messages": [{"role": "user", "content": "Hi"}]}'
 ```
 
+Or open a coding agent on it, in your project's folder. `pi`, `opencode`
+and `codex` work [the same way](docs/AGENTS_COOKBOOK.md):
+
+```bash
+frink start claude
+```
+
 Use `-m model.gguf` for a local file and `-ngl 0` to stay on the CPU.
 Every option is under [frink run](docs/reference/run.md) and
 [frink serve](docs/reference/serve.md).
@@ -89,6 +96,11 @@ Every option is under [frink run](docs/reference/run.md) and
 [Frink Studio](ui/README.md) is a web interface for the server:
 
 <img src="docs/assets/studio-chat.webp" alt="Frink Studio chat" width="100%" />
+
+DeepSeek-V4-Flash, 144 GB, on a Mac with 128 GB of memory: Studio shows which experts
+work on an answer, and which are in memory or on disk.
+
+<img src="docs/assets/studio-experts.webp" alt="The experts of DeepSeek-V4-Flash at work, beside a chat" width="100%" />
 
 ## Performance
 
@@ -113,7 +125,7 @@ engine to Rust programs. The `frink` crate on crates.io is unrelated.
 
 ```toml
 [dependencies]
-frink-inference = "0.88"
+frink-inference = "0.93"
 ```
 
 ```rust,no_run

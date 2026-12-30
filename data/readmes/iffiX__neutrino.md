@@ -19,8 +19,10 @@
 [![下载](https://img.shields.io/github/downloads/iffiX/neutrino/total?label=%E4%B8%8B%E8%BD%BD&labelColor=0a0e14&color=22d3ee)](https://github.com/iffiX/neutrino/releases)
 [![国内版](https://img.shields.io/badge/%E5%9B%BD%E5%86%85%E7%89%88-CNB-0a0e14?labelColor=0a0e14&color=22d3ee)](https://cnb.cool/iffi-X/neutrino/-/releases)
 [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Linux%20%C2%B7%20macOS%20%C2%B7%20Windows%20%C2%B7%20Android%20%C2%B7%20iOS-0a0e14?labelColor=0a0e14&color=a78bfa)](https://neutrinohub.net/reference/platforms)
-[![LINUX DO](https://img.shields.io/badge/LINUX%20DO-%E8%AE%A8%E8%AE%BA-0a0e14?labelColor=0a0e14&color=ffb003&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg%2BPGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8%2BPHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4%3D)](https://linux.do/t/topic/3221736) <!-- scan: allow -->
-[![V2EX](https://img.shields.io/badge/V2EX-%E8%AE%A8%E8%AE%BA-0a0e14?labelColor=0a0e14&color=e5e7eb&logo=v2ex&logoColor=white)](https://www.v2ex.com/t/1255790)
+
+[![LINUX DO](https://img.shields.io/badge/LINUX%20DO-%E8%AE%A8%E8%AE%BA-0a0e14?labelColor=0a0e14&color=ffb003&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg%2BPGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8%2BPHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4%3D)](https://linux.do/t/topic/3433251) <!-- scan: allow -->
+[![V2EX](https://img.shields.io/badge/V2EX-%E8%AE%A8%E8%AE%BA-0a0e14?labelColor=0a0e14&color=e5e7eb&logo=v2ex&logoColor=white)](https://www.v2ex.com/t/1267742)
+[![NodeSeek](https://img.shields.io/badge/NodeSeek-%E8%AE%A8%E8%AE%BA-0a0e14?labelColor=0a0e14&color=e5e7eb)](https://www.nodeseek.com/post-1157807-1)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/iffiX/neutrino/ci.yml?branch=main&label=CI&labelColor=0a0e14)](https://github.com/iffiX/neutrino/actions/workflows/ci.yml)
 [![Release build](https://img.shields.io/github/actions/workflow/status/iffiX/neutrino/release.yml?label=release%20build&labelColor=0a0e14)](https://github.com/iffiX/neutrino/actions/workflows/release.yml)
@@ -81,7 +83,7 @@ AI 工具更新快、配置多，有些默认源安装还慢。微子中枢点�
 | AI 聊天机器人 | [AstrBot](https://neutrinohub.net/deploy/astrbot) |
 | AI 本地模型 | [Ollama](https://neutrinohub.net/deploy/ollama) |
 | AI 生图和视频 | [ComfyUI](https://neutrinohub.net/deploy/comfyui) |
-| AI 编辑器 | [VS Code](https://neutrinohub.net/deploy/vscode)、[code-server](https://neutrinohub.net/deploy/code_server) |
+| AI 编辑器 | [VS Code](https://neutrinohub.net/deploy/vscode)、[VSCodium](https://neutrinohub.net/deploy/vs_codium)、[Grok Build 桌面端](https://neutrinohub.net/deploy/grok_build_desktop)、[ZCode](https://neutrinohub.net/deploy/zcode)、[OpenIDEA](https://neutrinohub.net/deploy/openidea) |
 | AI 写论文 | [Ayakaleaf](https://neutrinohub.net/deploy/ayakaleaf) |
 | AI 笔记 | [思源笔记](https://neutrinohub.net/deploy/siyuan) |
 | 放代码 | [Gitea](https://neutrinohub.net/deploy/gitea) |
@@ -203,14 +205,14 @@ nhub setup
 
 ## 博客指导
 
-微子中枢 AI 工作流配置系列，从零开始一步一步做，每一步都有截图。点图标在对应的网站上阅读。
+微子中枢 AI 工作流配置系列，从零开始一步一步做，每一步都有截图。按语言分类，点图标在对应的网站上阅读；第四期另有英文版和日文版，分成三篇。
 
-| 文章 | <img src="images/web/blogs/csdn.png" width="20" alt="" /><br>CSDN | <img src="images/web/blogs/zhihu.png" width="20" alt="" /><br>知乎 | <img src="images/web/blogs/tencent.png" width="20" alt="" /><br>腾讯云 | <img src="images/web/blogs/aliyun.png" width="20" alt="" /><br>阿里云 | <img src="images/web/blogs/juejin.png" width="20" alt="" /><br>掘金 | <img src="images/web/blogs/segmentfault.png" width="20" alt="" /><br>思否 |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 第一期：部署 OpenCode，用显卡跑本地大模型 | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/171421753) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2110383544258371895) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2794264) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1789987) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7713173731507781686) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048432631) |
-| 第二期：一键部署 Codeg，国产模型组 Agent 团队 | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/171604442) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2110383957569188230) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2796749) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1791494) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7713060527442182163) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048471547) |
-| 第三期：一键部署 DeepSeek Harness，用插件拼出 Agent | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/172802301) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2118188039067415341) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2816375) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1802616) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7721175831317676083) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048474252) |
-| 第四期：在任何地方访问你的电脑和 DeepSeek | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/173057472) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2119894214834242822) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2821678) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1805898) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7723117772741296168) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048486362) |
+| 文章 | 中文 | English | 日本語 |
+| --- | :---: | :---: | :---: |
+| 第一期：部署 OpenCode，用显卡跑本地大模型 | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/171421753) [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2110383544258371895) [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2794264) [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1789987) [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7713173731507781686) [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048432631) [<img src="images/web/blogs/oschina.png" width="20" alt="开源中国" />](https://my.oschina.net/u/9769765/blog/19814962) |  |  |
+| 第二期：一键部署 Codeg，国产模型组 Agent 团队 | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/171604442) [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2110383957569188230) [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2796749) [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1791494) [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7713060527442182163) [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048471547) [<img src="images/web/blogs/oschina.png" width="20" alt="开源中国" />](https://my.oschina.net/u/9769765/blog/19814970) |  |  |
+| 第三期：一键部署 DeepSeek Harness，用插件拼出 Agent | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/172802301) [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2118188039067415341) [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2816375) [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1802616) [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7721175831317676083) [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048474252) [<img src="images/web/blogs/oschina.png" width="20" alt="开源中国" />](https://my.oschina.net/u/9769765/blog/19847672) |  |  |
+| 第四期：在任何地方访问你的电脑和 DeepSeek | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/173057472) [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2119894214834242822) [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2821678) [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7723117772741296168) [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048486362) | 4-1 [<img src="images/web/blogs/devto.png" width="20" alt="dev.to" />](https://dev.to/iffix/neutrino-hub-4-1-can-you-reach-your-home-computer-from-a-plane-over-the-pacific-4c93) [<img src="images/web/blogs/medium.png" width="20" alt="Medium" />](https://medium.com/@iffiX/neutrino-hub-4-1-can-you-reach-your-home-computer-from-a-plane-over-the-pacific-850b5c0d4ab9) · 4-2 [<img src="images/web/blogs/devto.png" width="20" alt="dev.to" />](https://dev.to/iffix/neutrino-hub-4-2-stop-juggling-four-tools-to-use-your-home-computer-from-afar-1d2d) [<img src="images/web/blogs/medium.png" width="20" alt="Medium" />](https://medium.com/@iffiX/neutrino-hub-4-2-stop-juggling-four-tools-to-use-your-home-computer-from-afar-c5cae3ed42ec) · 4-3 [<img src="images/web/blogs/devto.png" width="20" alt="dev.to" />](https://dev.to/iffix/neutrino-hub-4-3-let-your-ai-agent-work-across-all-your-computers-ssh-remote-debugging-and-1859) [<img src="images/web/blogs/medium.png" width="20" alt="Medium" />](https://medium.com/@iffiX/neutrino-hub-4-3-let-your-ai-agent-work-across-all-your-computers-ssh-remote-debugging-and-1788b04f3f71) | 4-1 [<img src="images/web/blogs/qiita.png" width="20" alt="Qiita" />](https://qiita.com/iffiX/items/e85071c3f58485aaa12b) · 4-2 [<img src="images/web/blogs/qiita.png" width="20" alt="Qiita" />](https://qiita.com/iffiX/items/9b6bb177e5daee618789) · 4-3 [<img src="images/web/blogs/qiita.png" width="20" alt="Qiita" />](https://qiita.com/iffiX/items/4447ad1989cf34c9af29) |
 
 ## 常见问题
 
@@ -238,7 +240,7 @@ API 密钥或者订阅账号在中枢上添加一次，每台电脑上的 AI 工
 <details>
 <summary><b>国内下载慢怎么办</b></summary>
 
-用[国内版](https://cnb.cool/iffi-X/neutrino/-/releases)。每个应用有多个下载源，中枢自动选最快的。
+一键安装脚本会先测试 GitHub 和它的多个直连地址，再从最快的地址分段并行下载，国内直连也能装。也可以用[国内版](https://cnb.cool/iffi-X/neutrino/-/releases)，从国内镜像下载。装好以后，每个应用也有多个下载源，中枢自动选最快的。
 
 </details>
 
@@ -259,7 +261,7 @@ API 密钥或者订阅账号在中枢上添加一次，每台电脑上的 AI 工
 ## 文档和社区
 
 - [文档](https://neutrinohub.net/)，新手从[快速上手](https://neutrinohub.net/quick-start)读起
-- [LINUX DO 帖子](https://linux.do/t/topic/3221736)，[V2EX 帖子](https://www.v2ex.com/t/1255790)
+- [LINUX DO 帖子](https://linux.do/t/topic/3433251)，[V2EX 帖子](https://www.v2ex.com/t/1267742)，[NodeSeek 帖子](https://www.nodeseek.com/post-1157807-1)
 - 欢迎提 PR、补文档、写教程
 
 ## 致谢
@@ -284,7 +286,12 @@ API 密钥或者订阅账号在中枢上添加一次，每台电脑上的 AI 工
 - **一个入口**：设备和应用都只经过中枢的一个端口，没有加入链接的连接得不到任何回应。加入链接都有时效性。
 - **设备凭证**：每台设备凭自己的密钥和令牌接入，中枢只保存它们的哈希。
 - **权限隔离**：被控端要动某个账户的文件或替它运行程序，会先切换成该账户再操作；客户端的特权部分只接受核实过身份的本机程序。三个系统都是如此。在 Linux 上，中枢的各个组件还各自用独立的系统账户运行。
-- **发布审查**：每次发布前，按一张攻击者清单逐项审查，覆盖公网、局域网、本机提权、浏览器和供应链。自动扫描和模糊测试正在接入发布流程。
+- **发布审查**：每次发布前，由 AI 审查者按一张攻击者清单逐项检查，覆盖公网、局域网、本机提权、浏览器和供应链。
+  - **大版本**（如 0.8.0）：七位审查者按类别分工，各自从头读完负责的全部代码，不看以前的结论，用来找出积累下来的老问题。Linux、Windows、macOS 的本机提权各查一遍。
+  - **小版本**（如 0.7.9）：一位审查者读上个版本以来的全部改动和它们调用的代码，对照整张清单。7 分以上的问题由另一位审查者独立复核，修好后再复核一次。
+  - **每次推送**：CI 跑 CodeQL、gosec、govulncheck、bandit 和依赖扫描，改到解析代码时跑模糊测试。
+  - **发布前**：所有模糊测试在本机跑满 5 分钟，清单里的项目在 Linux、Windows、macOS 虚拟机上实测。
+  - 有 7.0 分以上的已知问题时不发布，修复只进最新版本。
 
 ## 报告问题和许愿
 

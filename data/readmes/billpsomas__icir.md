@@ -13,6 +13,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2510.25387-b31b1b.svg)](https://arxiv.org/abs/2510.25387)
 [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-yellow.svg)](https://openreview.net/forum?id=7NEP4jGKwA)
 [![Papers with Code](https://img.shields.io/badge/Papers%20with%20Code-i--CIR%20Leaderboard-21cbce.svg)](https://paperswithcode.co/benchmark/i-cir)
+[![MTEB](https://img.shields.io/badge/MTEB-ICIRIT2IRetrieval-orange.svg)](https://github.com/embeddings-benchmark/mteb/blob/main/mteb/tasks/retrieval/eng/icir_it2i_retrieval.py)
 
 [![Dataset Version](https://img.shields.io/badge/Dataset-v1.0.0-blue.svg)](#)
 [![Dataset License](https://img.shields.io/badge/Dataset%20License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -43,6 +44,7 @@ Official implementation of our **B**aseline **A**pproach for **S**urpr**I**singl
 15. [Contact](#contact)
 
 # News
+- **25/12/2026**: i-CIR is now part of [MTEB](https://github.com/embeddings-benchmark/mteb) as the task `ICIRIT2IRetrieval`, from `mteb` 2.28.18 on. See [Option C](#option-c--mteb).
 - **25/10/2026**: BASIC now normalizes the text-to-image similarity by its own minimum, as described in the paper. The code previously divided it by the image-to-image minimum, which is how the numbers in the paper were obtained; `--text_norm image` restores that behaviour. See the [note under Results](#note-on-the-similarity-normalization).
 - **20/12/2025**: 🤗 HuggingFace WebDataset is now supported. You can now find i-CIR [[`here`](https://huggingface.co/datasets/billpsomas/icir)].
 - **5/12/2025**: i-CIR is presented at NeurIPS 2025! 🎉 Go now through [[`poster`](.github/icir_poster.png)].
@@ -108,7 +110,7 @@ You can explore the data in your browser before downloading anything:
 
 # Download the i-CIR dataset
 
-i-CIR is available in two equivalent formats:
+i-CIR is available in two equivalent formats, and as a task in MTEB:
 
 ## **Option A — Direct tarball (local folder layout)**
 i-CIR is stored [here](https://vrg.fel.cvut.cz/icir/icir_v1.0.0.tar.gz).
@@ -187,6 +189,20 @@ icir/
 ```
 
 You do not need to extract images to a database/ and query/ folder for this option; feature extraction reads directly from the WebDataset shards.
+
+## **Option C — MTEB**
+
+i-CIR is a task in [MTEB](https://github.com/embeddings-benchmark/mteb), `ICIRIT2IRetrieval`, so any image-text model in MTEB can be evaluated on it without this repository. MTEB downloads its own copy of the data, [billpsomas/icir-mteb](https://huggingface.co/datasets/billpsomas/icir-mteb).
+
+```python
+import mteb
+
+task = mteb.get_task("ICIRIT2IRetrieval")
+model = mteb.get_model("openai/clip-vit-large-patch14")
+results = mteb.evaluate(model, tasks=[task])
+```
+
+The main score, `icir_macro_map`, is the paper's metric: each query is ranked against its instance's own database, and AP is averaged per instance, then over instances. MTEB's CLIP wrapper adds the raw text and image embeddings, so CLIP ViT-L/14 scores 7.06 there, against 8.20 for Text + Image in the paper, which adds the two similarities. Most of the runtime goes into encoding the 752K images: about 3 hours on one GPU for CLIP ViT-L/14.
 
 # Installation
 

@@ -44,6 +44,12 @@
 
 Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
+**[Watch the 24-second demo and get SenseVoice Offline](https://www.funasr.com/en/docs/sensevoice-offline.html#offline-download)** (245 MB ZIP). Extract the folder and open `index.html` in a desktop browser. The model is included, so you can transcribe and save subtitles without a connection.
+
+**[Create SRT captions from an MP4 on CPU](./docs/cli.md#mp4-to-srt)** with `funasr chapters.mp4 --device cpu -f srt -o ./subs`. Try the nine-second sample and convert the result to WebVTT.
+
+**One voice per channel?** [Listen to the left and right channels](https://funaudiollm-sensevoice-web.static.hf.space/?demo=stereo) or [export time-ordered SRT with L/R labels](./docs/cli.md#stereo-calls).
+
 **[Create SRT subtitles offline on Windows 10/11 x64](https://www.funasr.com/en/deploy/llama-cpp.html#windows-subtitles)** · Verify the ZIP, extract it and open `FunASR.exe`. Drop in a WAV, MP3 or FLAC. The app includes SenseVoiceSmall and runs on CPU without Python.
 
 ### Native Transformers
@@ -141,9 +147,9 @@ results = model.generate(["audio1.wav", "audio2.wav"], language="auto")
 
 > **Deploy as API server:** [Local SenseVoice CPU recipe](#deploy) · [Nano GPU serving and pinned vLLM setup](./docs/vllm_guide.md)
 >
-> **Use with AI agents:** [Dictate to Ollama in Open WebUI](./docs/agent_integration.md#open-webui) · [MCP Server](examples/mcp_server/) for Claude/Cursor · [OpenAI API](examples/openai_api/) for LangChain/Dify/AutoGen
+> **Use with AI agents:** [Dictate to Ollama in Open WebUI](./docs/agent_integration.md#open-webui) · [MCP Server](examples/mcp_server/) for Claude/Cursor · [Search a recording with LangChain](./docs/agent_integration.md#langchain) · [OpenAI API](examples/openai_api/) for Dify/AutoGen
 >
-> **Use with voice agents:** [OpenClaw voice notes](./docs/agent_integration.md#openclaw) · [OpenClaw realtime plugin](integrations/openclaw/#compatibility) (experimental, tested on a released Gateway with a local server) · [Hugging Face speech-to-speech with SenseVoice](./docs/community_projects.md#speech-to-speech) (merged source checkout; not in v1.0.0)
+> **Use with voice agents:** [OpenClaw dictation](./docs/agent_integration.md#openclaw) · [OpenClaw voice notes](./docs/agent_integration.md#recorded-voice-notes) · [Hermes local speech plugin](integrations/hermes/funasr-local/) · [voice notes without a plugin](./docs/agent_integration.md#hermes-agent) · [OpenClaw realtime plugin](integrations/openclaw/#compatibility) (experimental, tested on a released Gateway with a local server) · [Hugging Face speech-to-speech with SenseVoice](./docs/community_projects.md#speech-to-speech) (PyPI install and CPU example)
 
 ### Why FunASR?
 
@@ -156,6 +162,7 @@ Support in one model or adapter does not imply support in every serving backend.
 | File transcription with emotion/event tags | SenseVoiceSmall | Python `AutoModel`, CPU or GPU | Five-language checkpoint; tags do not identify speakers. |
 | LLM-based file transcription | Fun-ASR-Nano | `AutoModel`; split-engine `AutoModelVLLM` for the documented GPU path | Base Nano covers zh/en/ja and Chinese dialects/accents; timestamp support depends on checkpoint and path. |
 | Broader multilingual transcription | Fun-ASR-MLT-Nano | Python `AutoModel` | Separate 31-language checkpoint; do not transfer its coverage to base Nano. |
+| Browser microphone captions | SenseVoiceSmall | [FastRTC on CPU](examples/fastrtc/README.md) | Get one line after each pause. Test with a WAV file first. |
 | Chunked live transcription | Paraformer-zh-streaming | Streaming SDK or runtime WebSocket service | Use the streaming checkpoint and per-session cache, not an offline checkpoint. |
 | Speaker-aware file transcription | SenseVoiceSmall + FSMN-VAD + CAM++ | `AutoModel` with VAD and embedding clustering | Anonymous indices within a recording, not enrolled-speaker identification. |
 | Joint text, timestamps, and speakers | MOSS-Transcribe-Diarize, third-party OpenMOSS | FunASR adapter or upstream backend in the MOSS guide | Offline, recording-local anonymous labels; no external VAD/speaker pipeline for its unified path. |
@@ -269,8 +276,8 @@ funasr audio.wav
 # JSON output (for AI agents)
 funasr audio.wav --output-format json
 
-# SRT subtitles
-funasr audio.wav --output-format srt --output-dir ./subs
+# Caption a video with one audio track
+funasr chapters.mp4 --device cpu -f srt -o ./subs
 
 # Speaker diarization + timestamps
 funasr audio.wav --spk --timestamps -f json
@@ -281,6 +288,10 @@ funasr audio.wav --model paraformer --language zh
 # Batch transcribe
 funasr *.wav --output-format srt --output-dir ./output
 ```
+
+[Subtitle a two-person interview](docs/cli.md#speakers-and-hotwords) with `funasr interview.wav --speakers 2 -f srt -o ./subs`. If `--speakers` is missing from the help, follow the source installation steps in the guide.
+
+From current source, [export WebVTT for a browser player](docs/cli.md#vtt) or [download SRT and WebVTT over HTTP](examples/openai_api/README.md#http-subtitles).
 
 Available models: `sensevoice` (default), `paraformer`, `paraformer-en`, `fun-asr-nano`, [`fun-asr-mlt-nano` for 31 languages](docs/cli.md#multilingual-transcription-on-cpu)
 
@@ -370,7 +381,7 @@ inference on physical Blackwell hardware.
 
 **Prebuilt binaries:** [Releases](https://github.com/modelscope/FunASR/releases) · [v0.2.6](https://github.com/modelscope/FunASR/releases/tag/runtime-llamacpp-v0.2.6) · [Linux Vulkan tarball](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-linux-x64-vulkan.tar.gz) · [Windows Vulkan zip](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-windows-x64-vulkan.zip) · [Windows CUDA zip](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-windows-x64-cuda.zip) · [Windows Blackwell CUDA zip](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-windows-x64-cuda-blackwell.zip) · **Download & quickstart:** [funasr.com/deploy/llama-cpp](https://www.funasr.com/en/deploy/llama-cpp.html) · **GGUF models:** [Hugging Face](https://huggingface.co/FunAudioLLM) · **Docs & benchmarks:** [runtime/llama.cpp/](./runtime/llama.cpp/)
 
-[OpenAI API example →](./examples/openai_api/) · [Gradio demo →](./examples/openai_api/GRADIO.md) · [Client recipes →](./examples/openai_api/CLIENTS.md) · [JavaScript/TypeScript recipes →](./examples/openai_api/JAVASCRIPT.md) · [Kubernetes template →](./examples/openai_api/kubernetes/) · [n8n form and workflow recipes →](./examples/openai_api/WORKFLOWS.md) · [Postman collection →](./examples/openai_api/POSTMAN.md) · [OpenAPI spec →](./examples/openai_api/OPENAPI.md) · [Security guide →](./examples/openai_api/SECURITY.md) · [Deployment matrix →](./docs/deployment_matrix.md) · [Deployment docs →](./runtime/readme.md) · [Agent integration →](https://www.funasr.com/en/docs/agent-integration.html)
+[OpenAI API example →](./examples/openai_api/) · [Gradio demo →](./examples/openai_api/GRADIO.md) · [Client recipes →](./examples/openai_api/CLIENTS.md) · [JavaScript/TypeScript recipes →](./examples/openai_api/JAVASCRIPT.md) · [Vercel AI SDK](./examples/openai_api/JAVASCRIPT.md#vercel-ai-sdk) · [Kubernetes template →](./examples/openai_api/kubernetes/) · [n8n form and workflow recipes →](./examples/openai_api/WORKFLOWS.md) · [Postman collection →](./examples/openai_api/POSTMAN.md) · [OpenAPI spec →](./examples/openai_api/OPENAPI.md) · [Security guide →](./examples/openai_api/SECURITY.md) · [Deployment matrix →](./docs/deployment_matrix.md) · [Deployment docs →](./runtime/readme.md) · [Agent integration →](https://www.funasr.com/en/docs/agent-integration.html)
 
 ---
 

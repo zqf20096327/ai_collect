@@ -245,7 +245,7 @@ pipeline in reverse order:
 - [v4.0.0 release record](./docs/release-v4.0.md) describes shipped software checks and the external evidence gates that remain open.
 - [Cost evidence example 38](./examples/python/38-cost-governance-evidence/) uses fictional rates and modeled usage. It does not validate provider invoices.
 - [Persisted cost attribution example 42](./examples/python/42-cost-attribution-report/) exercises the v4.1.0 report from the released SDK on synthetic events. It reports modeled event-window totals, not provider invoices.
-- [Strict budget examples 39 and 40](./examples/README.md#39-strict-budget-reservations) document caller-supplied bounds and same-host journal limits. They do not establish multi-host budget enforcement.
+- [Strict budget examples 39 and 40](./examples/README.md#39-strict-budget-reservations) document caller-supplied bounds and same-host journal limits. [Example 47](./examples/python/47-postgres-strict-budget/) demonstrates shared PostgreSQL reservations and is exercised by a cross-SDK concurrency harness.
 - [Benchmarks](./benchmarks/RESULTS.md) identify local runs and their protocol. They do not replace independent reruns or customer studies.
 - Compliance evidence artifacts help reviewers examine named controls. They do not establish legal compliance or certification.
 - Full Inspector capture can retain content locally. Metadata mode omits content. See [Inspector capture modes](./docs/inspector.md#capture-modes).
@@ -325,14 +325,25 @@ compared side by side.
 | 44 | Mistral Chat and Token Accounting — offline native payload preview, explicit live-call opt-in, token usage, cost assessment, request ID, text streaming, and region caveats | [py](./examples/python/44-mistral-chat/) | [js](./examples/javascript/44-mistral-chat/) | [java](./examples/java/44-mistral-chat/) | optional |
 | 45 | Self-hosted vLLM and TGI — scripted local call, token tracking, unknown self-hosted pricing, live opt-in, and engine limits | [py](./examples/python/45-self-hosted-vllm-tgi/) | [js](./examples/javascript/45-self-hosted-vllm-tgi/) | [java](./examples/java/45-self-hosted-vllm-tgi/) | no |
 | 46 | Policy Routing and Fallback — deterministic selection, capability/residency/estimate filters, retries, circuit-aware fallback, and Inspector attempts | [py](./examples/python/46-policy-routing/) | [js](./examples/javascript/46-policy-routing/) | [java](./examples/java/46-policy-routing/) | no |
+| 47 | PostgreSQL Shared Strict Budget — optional database-backed reservations, exact settlement, and shared totals across SDKs | [py](./examples/python/47-postgres-strict-budget/) | [js](./examples/javascript/47-postgres-strict-budget/) | [java](./examples/java/47-postgres-strict-budget/) | no |
+| 48 | MCP Governance Across Replicas — interleaved allow/deny decisions, request-scoped state, redaction, and metadata-only audit collection | [py](./examples/python/48-mcp-multi-replica/) | [js](./examples/javascript/48-mcp-multi-replica/) | [java](./examples/java/48-mcp-multi-replica/) | no |
+| 49 | PDF PII Masking Contract — normalized page regions, fail-closed masking, and sanitized bytes at a PDF-capable adapter | [py](./examples/python/49-pdf-pii-mask/) | [js](./examples/javascript/49-pdf-pii-mask/) | [java](./examples/java/49-pdf-pii-mask/) | no |
+| 50 | Streaming PII Judge — detect an IBAN across chunks, cancel provider generation, and emit only a safe prefix | [py](./examples/python/50-streaming-pii-judge/) | [js](./examples/javascript/50-streaming-pii-judge/) | [java](./examples/java/50-streaming-pii-judge/) | no |
+| 51 | Provider Rate-Limit Feedback — honor a scripted 429 reset hint, pace retries, and show the retry outcome | [py](./examples/python/51-provider-rate-limit-feedback/) | [js](./examples/javascript/51-provider-rate-limit-feedback/) | [java](./examples/java/51-provider-rate-limit-feedback/) | no |
 
 Example 02 uses a real provider if `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` is
 set; otherwise it falls back to the mock provider. Examples 43 and 44 remain
 offline unless their explicit live-call opt-ins are set. Example 45 uses a
 scripted local server by default and requires `GAVIO_SELF_HOSTED_LIVE=1` before
 it contacts a running vLLM or TGI endpoint. Example 46 uses scripted adapters
-and does not contact a provider. The other examples run without provider
-credentials.
+and does not contact a provider. Example 48 uses two local interceptor
+configurations to demonstrate replica-scoped MCP decisions and metadata-only
+audit collection. The other examples run without provider credentials.
+Example 49 uses synthetic scanner and masker doubles. Its opaque byte fixtures
+are not valid PDFs; it demonstrates the request boundary rather than OCR or
+real PDF redaction.
+Example 50 uses a scripted local stream. It verifies cancellation at a split
+IBAN and emits only the safe prefix before reporting a policy error.
 
 ---
 
@@ -495,6 +506,7 @@ gated by the same [shared test vectors](./test-vectors/).
 | Ecosystem integration catalog — compatibility matrix, metadata helpers, JS subpath, and offline recipes | `F-INT-01` | 1.9.0 |
 | Ecosystem adapter payloads — dependency-light payload fragments for LiteLLM, promptfoo, Langfuse, OpenLIT, LangChain, LangGraph, and Vercel AI SDK | `F-INT-02` | 2.5.0 |
 | Ecosystem Trust Package — integration conformance tests, generated compatibility matrix, and sample production apps | `F-INT-03` | 2.7.0 |
+| Framework runtime bridges — LangChain/LangGraph, Spring AI, Vercel AI SDK, and LlamaIndex integrations with tested compatibility notes | `F-INT-04/05/06` | v4.2 development |
 | Platform Runtime Profile — metadata-only readiness score, platform surfaces, evidence, and gap checks | `F-PLAT-01` | 2.0.0 |
 | Platform Workflow Release — unified prompt/eval/policy/trust/runtime-profile release artifacts | `F-PLAT-02` | 3.0.0 |
 | Stable release gate — lockstep version checks, release hygiene, API stability and LTS policy | — | 1.0.0 |

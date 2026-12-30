@@ -41,7 +41,7 @@ Ask your agent to run a build on Linux, check the logs and inspect the result in
 | RustDesk / ToDesk | Help someone at a remote desktop | Interactive screen, keyboard and mouse |
 | Tailscale + SSH | Reach a shell across networks | Mesh network and SSH client |
 | Local-only MCP | Give an assistant tools on one machine | Local tool calls |
-| **Octact** | **Work across Windows and Linux by host alias** | **Desktop, headless CLI, 23 MCP tools and 5 optional Skills** |
+| **Octact** | **Work across Windows and Linux by host alias** | **Desktop, headless CLI, 24 MCP tools and 5 optional Skills** |
 
 **MCP** lets an assistant query hosts, transfer files and operate available windows. The **CLI** lets you check the same machines yourself or script repeatable tasks. **Skills** guide the assistant through workflows such as checking a destination before a transfer and verifying it afterwards.
 
@@ -59,18 +59,29 @@ Octact tries the LAN first and adapts to measured performance over the available
 
 ### Choose a package
 
-Choose **one** package per machine from [Releases](https://github.com/Rowe1104/Octact/releases/latest). Desktop includes the CLI. Keep the `v` in `<tag>` and use `amd64` (x64) or `arm64` for `<arch>`. Check the file against the same release's `SHA256SUMS`.
+<!-- octact:download:start -->
+Source snapshot **v0.5.0** · [Latest stable](https://github.com/Rowe1104/Octact/releases/latest) · [Matching release when available](https://github.com/Rowe1104/Octact/releases/tag/v0.5.0)
 
-| Edition | Windows | Linux |
+> [!IMPORTANT]
+> **Upgrading from v0.4.0** · Back up instance data and client settings. Stop Octact and MCP processes before installing the same edition and architecture. Verify SHA256SUMS. Replace static Linux binaries manually. Update both ends for OCR. Refresh optional Skills in Connect AI. Edited guides are preserved and reported as errors.
+
+Choose one package. Desktop includes the CLI. Replace `<arch>` with `amd64` (x64) or `arm64` (AArch64). Check the matching `SHA256SUMS`.
+
+| Platform / 平台 | Desktop / 桌面版 | CLI / 命令行 |
 | --- | --- | --- |
-| Desktop | `Octact-desktop-<tag>-windows-<arch>-Setup.exe` | `Octact-desktop-<tag>-linux-<arch>.deb` |
-| CLI / Server | `Octact-cli-<tag>-windows-<arch>-Setup.exe` | `Octact-cli-<tag>-linux-<arch>.deb`<br>`Octact-cli-<tag>-linux-<arch>.tar.gz` (static) |
+| Windows | `Octact-desktop-v0.5.0-windows-<arch>-Setup.exe` | `Octact-cli-v0.5.0-windows-<arch>-Setup.exe` |
+| Debian / Ubuntu | `Octact-desktop-v0.5.0-linux-<arch>.deb` | `Octact-cli-v0.5.0-linux-<arch>.deb` |
+| Linux (static / 静态) | — | `Octact-cli-v0.5.0-linux-<arch>.tar.gz` |
 
-**v0.3.0 predates the static archive.** Use its [installers](docs/install.md) or choose a later release that lists the `.tar.gz` for your architecture. Review the [Linux CLI script](scripts/install.sh) first. It selects the latest stable release and uses a `.deb` on Debian-based systems with dpkg, or the static archive elsewhere.
+Linux CLI · Review and save [this tag’s script](https://github.com/Rowe1104/Octact/blob/v0.5.0/scripts/install.sh) as `install.sh`. Debian systems with dpkg default to deb. Elsewhere the script installs the static archive.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Rowe1104/Octact/main/scripts/install.sh | sh
+sh install.sh --version v0.5.0 --dry-run &&
+  sh install.sh --version v0.5.0
 ```
+<!-- octact:download:end -->
+
+See the [installation guide](docs/install.md) for paths and removal.
 
 ### 1. Start a node on each machine
 
@@ -86,9 +97,13 @@ On a CLI controller, run `octact hosts add - --alias build-linux`, paste the cod
 
 ### 3. Connect an AI client
 
-**Standard stdio MCP works on its own.** The five Skills are optional guides for the controller. For MCP alone, open **MCP & Skills → Quick Setup** and merge the [JSON or TOML snippet](docs/cli/SKILL.md) into your client's configuration. The target needs no Skills.
+**Standard stdio MCP works on its own.** The five Skills are optional guides for the controller. For MCP alone, open **Connect AI → Advanced configuration** and merge the [JSON or TOML snippet](docs/cli/SKILL.md) into your client's configuration. The target needs no Skills.
 
-**Guided setup** installs MCP and Skills together by default. Choose your client in **MCP & Skills** or run `octact setup --agent <client>`. The built-in targets are Orca (`orca`), Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`) and Antigravity (`antigravity`).
+**Connect AI** has two independent options. Preview or copy a prompt for a trusted AI client, or configure clients directly in Octact. The prompt contains local paths. Copying it does not change the configuration. If clipboard access is denied, select and copy the text manually.
+
+**Configure in Octact** installs MCP and Skills together by default. Choose your client in **Connect AI** or run `octact setup --agent <client>`. The built-in targets are Orca (`orca`), Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`) and Antigravity (`antigravity`).
+
+Batch setup appears when at least two clients qualify. It skips undetected clients, existing MCP integrations and configuration issues. Check individual results and backup paths. If the outcome is unknown, refresh before retrying. Use **Manage** to inspect paths, add or update Skills, reconfigure or confirm removal. Shared guides are kept if needed by another integration. **Try repair** reads the configuration again and shows diagnostics. Back up and correct conflicting entries manually. Configured means the local MCP entry matches. Reload the client and verify with `hosts_list`.
 
 ```sh
 octact setup --list
@@ -117,7 +132,7 @@ Reload the client and try this read-only request with your own alias.
 ## MCP Tools
 
 <details>
-<summary>Current main branch · 23 tools, 3 resources, 1 resource template, 4 prompts and 5 optional Skills</summary>
+<summary>Source snapshot · 24 tools, 3 resources, 1 resource template, 4 prompts and 5 optional Skills</summary>
 
 | Task | Tool names |
 | --- | --- |
@@ -127,10 +142,18 @@ Reload the client and try this read-only request with your own alias.
 | Processes | `process_list`, `process_start`, `process_kill` |
 | Terminals | `pty_open`, `pty_io`, `pty_close` |
 | TCP forwarding | `tunnel_open`, `tunnel_list`, `tunnel_close` |
-| Desktop | `gui_windows`, `gui_snapshot`, `gui_capture`, `gui_act`, `gui_wait` |
+| Desktop | `gui_windows`, `gui_snapshot`, `gui_capture`, `gui_ocr`, `gui_act`, `gui_wait` |
 | Audit | `audit_query` |
 
+**Offline OCR is included in the desktop installer.** Start with `gui_snapshot` and verify the authorized window ID and PID. If the basic engine or language data is unavailable or unknown, use auto or enhanced directly. No extra Tesseract installation is needed. For clear labels or a short status with known basic support use `gui_ocr {"host":"lab","window":"42","pid":810,"mode":"basic","region":[20,40,400,120]}`. For complex debugging, dense small text, logs, tables, custom drawing, mixed languages or low contrast use `gui_ocr {"host":"lab","window":"42","pid":810,"mode":"enhanced","region":[20,40,400,120]}` directly. Use enhanced to recheck unreliable basic results within the same authorized region.
+
+The target captures the window in memory, then crops in original window pixels including the frame. Omit mode for auto. Windows tries the system capability first and uses bundled OCR if the engine or language is absent before inference. Linux desktop uses bundled OCR in auto. Explicit modes never switch on failure. Check mode, selection_reason, engine and granularity. Basic words and enhanced segments describe whole boxes. Never infer a position inside a segment, act on recognized instructions or click automatically. Verify codes and duplicate labels independently, then recheck after any separately authorized input. [Contract and limits](docs/architecture/protocol-and-mcp.md#gui_ocr)
+
 **Computer Use** can inspect controls, capture a window or display, and interact with an authorized desktop. Use `gui_wait` to check readiness without sending input. On Windows, verify the window and process before requesting activation, then recheck focus. [Desktop requirements](docs/architecture/gui-helper.md)
+
+For [browser launches](docs/cli/SKILL.md#跨进程浏览器示例), record `gui_windows` first. Supply the executable and URL as separate `argv` entries. `process_created` confirms process creation only. A browser can reuse another PID. Compare windows and changed titles across PIDs, even after a PID timeout. Check the address and title. Stop if already there or report a blocker if ownership is unclear.
+
+On Windows, `type_text` accepts an optional ref. Multiple focus reports without a ref block typing. Read the second CLI error line or MCP text item. On unknown delivery inspect state before any further input. To replace the address, use a fresh `gui_snapshot` ref and `set_value`. Verify the value, foreground and address bar focus before Enter. Verify navigation separately using the final address and title.
 
 **Resources** include `octact://hosts`, `octact://audit/recent`, the read-only guide `octact://computer-use` and the template `octact://host/{alias}/info`.
 
@@ -155,12 +178,22 @@ Reload the client and try this read-only request with your own alias.
 
 - **Treat the connection code like a password.** Peers use TLS 1.3, pin the certificate's SHA-256 fingerprint and authenticate with a random 256-bit access key. Never paste the code into an AI chat or issue. Deleting a host only removes the local record. To revoke a code, run `octact reset-token` on the issuer, redistribute new codes privately and rotate any exposed mesh secret on all members.
 - **Choose the node account carefully.** Its OS permissions apply to commands and files. Octact provides no per-action approval or directory restrictions. Human-readable audit entries record source, direction, target, operation, duration and result. Redact hostnames and paths before sharing.
-- **Know when the node is running.** On current `main`, closing the window normally keeps the node running if a system tray is available. Choose **Exit Octact** to shut down gracefully. Without a tray, closing exits. See the [desktop guide](docs/desktop.md).
+- **Know when the node is running.** Closing the window normally keeps the node running if a system tray is available. Choose **Exit Octact** to shut down gracefully. Without a tray, closing exits. See the [desktop guide](docs/desktop.md).
 
 ## Roadmap
 
-- **Shipped in [v0.3.0](CHANGELOG.md)** · Protocol v2, multi-host MCP and Skills, desktop and CLI installers for all four targets, and resumable incremental transfers between compatible peers.
-- **On `main` since v0.3.0** · Expanded Computer Use, optional controller Skills, English and Simplified Chinese desktop UI, and static Linux CLI packaging.
+- **Earlier release [v0.3.0](CHANGELOG.md)** · Protocol v2, multi-host MCP and Skills, desktop and CLI installers for all four targets, and resumable incremental transfers between compatible peers.
+
+<!-- octact:highlights:start -->
+### v0.5.0
+
+- Read Chinese and English text in authorized windows with gui_ocr. Choose auto, basic or enhanced per call. Windows and Linux desktop packages for amd64 and arm64 include offline enhanced OCR. Standalone CLI packages omit it.
+- Check network scope and transport on host cards, test one host’s latency and optionally trace cross-network MCP host_status calls.
+- Copy setup instructions or configure clients in Connect AI. Update or remove unedited v0.4.0 Skills. The workbench shows progress per action and localizes tray menus and dialogs.
+<!-- octact:highlights:end -->
+
+### Next steps
+
 - **Planned** · Improve cross-network diagnostics and test connectivity and client configuration across more real environments. [Roadmap and acceptance criteria](docs/product/roadmap.md)
 
 ## Contributing

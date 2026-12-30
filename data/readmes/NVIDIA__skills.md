@@ -53,10 +53,10 @@ A skill is available the next time your agent loads skills and encounters a rele
 Use this when you already know the skill name and want to skip prompts.
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --yes
+npx skills add nvidia/skills --skill cuopt --yes
 ```
 
-Replace `cuopt-numerical-optimization-api` with any skill name from the [Skill Catalog](#skill-catalog).
+Replace `cuopt` with any skill name from the [Skill Catalog](#skill-catalog).
 
 ### Install for a Specific Agent
 
@@ -65,50 +65,50 @@ Use `--agent` to target a specific AI coding agent. Initially, we'll support com
 **Claude Code**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent claude-code
+npx skills add nvidia/skills --skill cuopt --agent claude-code
 ```
 
 **Codex**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent codex
+npx skills add nvidia/skills --skill cuopt --agent codex
 ```
 
 **Snowflake CoCo**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent cortex
+npx skills add nvidia/skills --skill cuopt --agent cortex
 ```
 
 **Cursor**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent cursor
+npx skills add nvidia/skills --skill cuopt --agent cursor
 ```
 
 **Kiro**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent kiro-cli
+npx skills add nvidia/skills --skill cuopt --agent kiro-cli
 ```
 
 **Gemini CLI**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent gemini-cli
+npx skills add nvidia/skills --skill cuopt --agent gemini-cli
 ```
 
 **Google Antigravity**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent antigravity
+npx skills add nvidia/skills --skill cuopt --agent antigravity
 ```
 
 Use `--agent` more than once to install the same skill into multiple agents.
 
 ```bash
 npx skills add nvidia/skills \
-  --skill cuopt-numerical-optimization-api \
+  --skill cuopt \
   --agent claude-code \
   --agent codex \
   --agent cursor \
@@ -144,6 +144,7 @@ For non-interactive installs, global installs, agent-specific installs, updates,
 <!-- skills-table-start -->
 | Product | Description | Skills |
 |---------|-------------|--------|
+| **Aerial CUDA-Accelerated RAN** | GPU-accelerated 5G/6G RAN software (Aerial SDK, cuBB), including troubleshooting of build, container deploy and runtime failures such as nvIPC attach, cell configuration, test vectors, and host setup (hugepages, PTP, CUDA). | [`aerial-sdk-troubleshooting`](skills/aerial-sdk-troubleshooting/SKILL.md) |
 | **AISim** | Plan LLM inference serving offline with the AISim simulator, on CPU only — size how many GPUs of which type a request rate and latency SLA need, and rank serving configurations for a chosen GPU type and budget. | [`aisim-deployment-search`](skills/aisim-deployment-search/SKILL.md), [`aisim-gpu-selection-and-sizing`](skills/aisim-gpu-selection-and-sizing/SKILL.md) |
 | **ALCHEMI Toolkit** | GPU-accelerated atomistic simulation and machine-learned interatomic potential workflows, including batched relaxation, molecular dynamics, training and fine-tuning, and Zarr datasets. | [`nvalchemi-toolkit`](skills/nvalchemi-toolkit/SKILL.md) |
 | **Audio Effects (AFX) SDK** | Install the NVIDIA Audio Effects SDK, run sample apps, build C/C++ applications using its APIs, and troubleshoot. | [`ai4m-afx-sdk-setup`](skills/ai4m-afx-sdk-setup/SKILL.md), [`ai4m-afx-sdk-run`](skills/ai4m-afx-sdk-run/SKILL.md), [`ai4m-afx-sdk-dev`](skills/ai4m-afx-sdk-dev/SKILL.md), [`ai4m-afx-sdk-troubleshoot`](skills/ai4m-afx-sdk-troubleshoot/SKILL.md) |
@@ -170,7 +171,7 @@ For non-interactive installs, global installs, agent-specific installs, updates,
 | **cuOpt** | GPU-accelerated optimization — LP, MILP, QP, and VRP. | [`cuopt-multi-objective-exploration`](skills/cuopt-multi-objective-exploration/SKILL.md), [`cuopt-mip-algorithm-discovery`](skills/cuopt-mip-algorithm-discovery/SKILL.md), [`cuopt`](skills/cuopt/SKILL.md) |
 | **cuPhoton** | CUDA-accelerated Python tools for astronomical imaging, radio interferometry, and X-ray trace analysis. | [`cuphoton-discover`](skills/cuphoton-discover/SKILL.md), [`cuphoton-read-fits`](skills/cuphoton-read-fits/SKILL.md), [`cuphoton-align-fits`](skills/cuphoton-align-fits/SKILL.md), [`cuphoton-measure-signal-delay`](skills/cuphoton-measure-signal-delay/SKILL.md), [`cuphoton-run-transient-chain`](skills/cuphoton-run-transient-chain/SKILL.md), [`cuphoton-propagate-uncertainty`](skills/cuphoton-propagate-uncertainty/SKILL.md) |
 | **CUTLASS** | Help developers migrate CuTe DSL code across releases using official deprecation guidance. | [`cute-dsl-deprecation-migration`](skills/cute-dsl-deprecation-migration/SKILL.md) |
-| **DALI** | GPU-accelerated data loading and processing with NVIDIA DALI. | [`dali-dynamic-mode`](skills/dali-dynamic-mode/SKILL.md) |
+| **DALI** | GPU-accelerated data loading and processing with NVIDIA DALI. | [`dali`](skills/dali/SKILL.md), [`dali-dynamic-mode`](skills/dali-dynamic-mode/SKILL.md), [`data-loading-bottleneck`](skills/data-loading-bottleneck/SKILL.md) |
 | **DAQIRI** | Guide DAQIRI setup, configuration, troubleshooting, and first benchmarks. | [`daqiri-onboarding`](skills/daqiri-onboarding/SKILL.md) |
 | **DeepStream** | Agentic skills for guided DeepStream development. | [`amc-run-rtsp-calibration`](skills/amc-run-rtsp-calibration/SKILL.md), [`amc-run-sample-calibration`](skills/amc-run-sample-calibration/SKILL.md), [`amc-run-video-calibration`](skills/amc-run-video-calibration/SKILL.md), [`amc-setup-calibration-stack`](skills/amc-setup-calibration-stack/SKILL.md), [`deepstream-dev`](skills/deepstream-dev/SKILL.md), [`deepstream-generate-pipeline`](skills/deepstream-generate-pipeline/SKILL.md), [`deepstream-import-vision-model`](skills/deepstream-import-vision-model/SKILL.md), [`deepstream-profile-pipeline`](skills/deepstream-profile-pipeline/SKILL.md), [`deepstream-run-mv3dt`](skills/deepstream-run-mv3dt/SKILL.md), [`deepstream-sop`](skills/deepstream-sop/SKILL.md), [`rtvi-cv-customize-model`](skills/rtvi-cv-customize-model/SKILL.md), [`rtvi-cv-scaffold-vss-service`](skills/rtvi-cv-scaffold-vss-service/SKILL.md), [`rtvi-vlm-customize-model`](skills/rtvi-vlm-customize-model/SKILL.md) |
 | **DGX Spark Skills** | Agent guidance for DGX Spark and related GB10 system identification, troubleshooting, updates, playbooks, NVIDIA Sync, diagnostics, and support. | [`dgx-spark-skills`](skills/dgx-spark-skills/SKILL.md) |
@@ -277,6 +278,7 @@ Per-product source repo links for skills:
 <!-- help-table-start -->
 | Product | Issues | Discussions | Contributing | Security |
 |---------|--------|-------------|--------------|----------|
+| **Aerial CUDA-Accelerated RAN** | [Issues](https://github.com/NVIDIA/aerial-cuda-accelerated-ran/issues) | [Discussions](https://github.com/NVIDIA/aerial-cuda-accelerated-ran/discussions) | [Contributing](https://github.com/NVIDIA/aerial-cuda-accelerated-ran/blob/main/CONTRIBUTING.md) | [Security](https://github.com/NVIDIA/aerial-cuda-accelerated-ran/blob/main/SECURITY.md) |
 | **AISim** | [Issues](https://github.com/ai-dynamo/aisim/issues) | — | [Contributing](https://github.com/ai-dynamo/aisim/blob/main/CONTRIBUTING.md) | [Security](https://github.com/ai-dynamo/aisim/blob/main/SECURITY.md) |
 | **ALCHEMI Toolkit** | [Issues](https://github.com/NVIDIA/nvalchemi-toolkit/issues) | [Discussions](https://github.com/NVIDIA/nvalchemi-toolkit/discussions) | [Contributing](https://github.com/NVIDIA/nvalchemi-toolkit/blob/main/CONTRIBUTING.md) | [Security](https://github.com/NVIDIA/nvalchemi-toolkit/blob/main/SECURITY.md) |
 | **Audio Effects (AFX) SDK** | [Issues](https://github.com/NVIDIA-Maxine/AFX-SDK-Samples/issues) | — | [Contributing](https://github.com/NVIDIA-Maxine/AFX-SDK-Samples/blob/3.1.0/CONTRIBUTING.md) | [Security](https://github.com/NVIDIA-Maxine/AFX-SDK-Samples/blob/3.1.0/SECURITY.md) |
@@ -561,4 +563,4 @@ This code is dual-licensed with documentation/skills under the CC-BY-4.0 AND sou
 
 ## External Materials
 
-NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or interacts with external materials.  Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses.  You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitability of any retrieved materials for your specific use case. This software is provided "AS IS", without warranty of any kind. The author makes no representations or warranties regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or legal consequences from your use or inability to use this software or any retrieved materials. Use this software and the retrieved materials at your own risk.
+NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or interacts with external materials.  Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses.  You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitabil

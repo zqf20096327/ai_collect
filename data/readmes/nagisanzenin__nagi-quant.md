@@ -1,22 +1,36 @@
 # `nagi-quant`
 
-**Near-Lossless 4.49 bpw (`Nagi-v3-Omega`, `3×–5.7×` Lower KL), Compact 3.095 bpw (`Nagi-v2-SOTA`), Sub-8 GiB `Nagi-VCQ` (`7.72 GiB` / `2.38 bpw`), & `Nagi-MoE` (`Pillar XXIII`) — 23 Lean 4 Proof Pillars (`302` Theorems, `0 sorry`) & 33 Empirical Boundary Laws**
+**Near-Lossless 4.49 bpw (`Nagi-v3-Omega`, `3×–5.7×` Lower KL), Compact 3.095 bpw (`Nagi-v2-SOTA`), Sub-8 GiB `Nagi-VCQ` (`7.72 GiB` / `2.38 bpw`), & `Nagi-E27` 3-Tier `Qwen4-35B-A3B` MoE (`11.55 / 15.05 / 19.11 GiB`, HF LIVE) — 24 Lean 4 Proof Pillars (`315` Theorems, `0 sorry`) & 35 Empirical Boundary Laws**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729028.svg)](https://doi.org/10.5281/zenodo.25729028)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Lean 4.37.1](https://img.shields.io/badge/Lean%204.37.1-302%20Theorems%20%7C%200%20sorry-1D4ED8.svg)](formal/verify_all.sh)
+[![Lean 4.37.1](https://img.shields.io/badge/Lean%204.37.1-315%20Theorems%20%7C%200%20sorry-1D4ED8.svg)](formal/verify_all.sh)
 [![Tests](https://img.shields.io/badge/pytest-PASS-1D4ED8.svg)](tests/)
 
-**[Cite NAGI v3](https://doi.org/10.5281/zenodo.25729028)** · [Research paper](https://nagisanzenin.github.io/research/nagi-quant/) · [BibTeX](https://nagisanzenin.github.io/research/nagi-quant/citation.bib)
+**[Cite NAGI v3](https://doi.org/10.5281/zenodo.25729028)** · [Research paper](https://nagisanzenin.github.io/research/nagi-quant/) · [BibTeX](https://nagisanzenin.github.io/research/nagi-quant/citation.bib) · [Indexed in OpenAlex](https://openalex.org/W7254317737)
+
+**[Cite Nagi-VCQ](https://doi.org/10.5281/zenodo.25777247)** · [Preprint](https://nagisanzenin.github.io/research/vcq/) · [BibTeX](https://nagisanzenin.github.io/research/vcq/citation.bib) · [ORCID](https://orcid.org/0009-0008-1214-1528)
 
 **Author:** Duong Quan (`nagisanzenin`)  
-**Quick Links:** [**Hugging Face 3-Tier Flagships (`v3 Omega 4.49 bpw` · `v2 3.095 bpw` · `Nagi-VCQ 7.72 GiB`)**](https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF) · [Model card source & build guide](docs/model-card/) · [**Nagi-VCQ Standalone Paper PDF (arXiv, 12 pp.)**](paper/vcq_virtual_constant_paper.pdf) · [**arXiv VCQ Source Bundle**](paper/arxiv_vcq_submission.tar.gz) · [**VCQ Monograph (`E24–E25`, Pillars XXI–XXII)**](theory/07_NAGI_SBDWR_VARIANCE_DECOMPOSITION_AND_TAIL_SAFETY.md) · [**`Nagi-MoE × Qwen4-35B-A3B` Monograph & `E26` Plan (`Pillar XXIII`)**](theory/08_NAGI_MOE_QWEN4_ROUTER_NULLSPACE_AND_PLAN.md) · [**Technical Report `v3.0` PDF (arXiv `v3`, 10 pp.)**](paper/nagi_quant_theory_v3.pdf) · [**arXiv `v3` Source Bundle**](paper/arxiv_v3_submission.tar.gz) · [**`E23` Empirical Closure & Laws #25–#26**](theory/06_NAGI_V3_OMEGA_EMPIRICAL_CLOSURE.md) · [**Crown-Jewel Master `v2` PDF**](paper/crown_jewel_master_v2.pdf) · [**Predictive Bridge (`Pillar XVIII`)**](theory/04_PREDICTIVE_BRIDGE_AND_IDENTIFIABILITY.md) · [**`llama.cpp` Discussion #35799**](https://github.com/ggml-org/llama.cpp/discussions/35799) · [**`llama.cpp` PR #35810**](https://github.com/ggml-org/llama.cpp/pull/35810) · [**Companion `Qwen3-8B` GGUF**](https://huggingface.co/nagisanzeninz/Qwen3-8B-Nagi-GGUF)
+**Quick Links:** [**Hugging Face `Qwen4-35B-A3B` 3-Tier MoE Flagships (`E27`: `11.55 / 15.05 / 19.11 GiB`)**](https://huggingface.co/nagisanzeninz/Qwen4-35B-A3B-Nagi-GGUF) · [`Qwen4` model card source](docs/model-card-qwen4/) · [**Hugging Face `Muse-Glimmer-1.5-30B` 3-Tier Flagships (`v3 Omega 4.49 bpw` · `v2 3.095 bpw` · `Nagi-VCQ 7.72 GiB`)**](https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF) · [Glimmer model card source](docs/model-card/) · [**Nagi-VCQ Standalone Paper PDF (arXiv, 12 pp.)**](paper/vcq_virtual_constant_paper.pdf) · [**arXiv VCQ Source Bundle**](paper/arxiv_vcq_submission.tar.gz) · [**VCQ Monograph (`E24–E25`, Pillars XXI–XXII)**](theory/07_NAGI_SBDWR_VARIANCE_DECOMPOSITION_AND_TAIL_SAFETY.md) · [**`Nagi-MoE × Qwen4-35B-A3B` Monograph & `E26–E27` Closure (`Pillars XXIII–XXIV`)**](theory/08_NAGI_MOE_QWEN4_ROUTER_NULLSPACE_AND_PLAN.md) · [**Technical Report `v3.0` PDF (arXiv `v3`, 10 pp.)**](paper/nagi_quant_theory_v3.pdf) · [**arXiv `v3` Source Bundle**](paper/arxiv_v3_submission.tar.gz) · [**`E23` Empirical Closure & Laws #25–#26**](theory/06_NAGI_V3_OMEGA_EMPIRICAL_CLOSURE.md) · [**Crown-Jewel Master `v2` PDF**](paper/crown_jewel_master_v2.pdf) · [**Predictive Bridge (`Pillar XVIII`)**](theory/04_PREDICTIVE_BRIDGE_AND_IDENTIFIABILITY.md) · [**`llama.cpp` Discussion #35799**](https://github.com/ggml-org/llama.cpp/discussions/35799) · [**`llama.cpp` PR #35810**](https://github.com/ggml-org/llama.cpp/pull/35810) · [**Companion `Qwen3-8B` GGUF**](https://huggingface.co/nagisanzeninz/Qwen3-8B-Nagi-GGUF)
 
 ![NAGI v3 Omega Near-Lossless 4.49 bpw Cover](docs/figures/omega45_cover.png)
 
 ![NAGI v3 Omega 4.49 bpw vs Unsloth UD-Q4_K_XL Paired Overview](docs/figures/omega45_paired.png)
 
-> **Why this repository is open:** Most extreme GGUF quantization pipelines publish only cherry-picked weights without disclosing the mathematical theory, calibration recipe, failure modes, or negative results. This repository publishes the complete scientific record under Apache-2.0 — **23 self-contained pure Lean 4.37.1 proof pillars (`302` axiom-audited headline theorems / `3,067` declarations, `0 sorry`, core axioms only, `QField` non-vacuity witnesses)**, **all 27 experiment suites (`E01–E25`, including `E18a/b/c`, the 6-architecture `Nagi-VCQ` campaign `E24`, and the sub-8 GiB `30B` stock-GGUF flagship `E25`) plus the `Nagi-MoE × Qwen4-35B-A3B` Phase-0 formal closure (`Pillar XXIII`) and `33` Empirical Boundary Laws**, the **bit-exact GPU GGML `Nagi-CDQ` + `G_stock^eco` Bilinear Gauge + Softcap-Fisher `Nagi-v3-Omega` + `Nagi-VCQ` compiler**, and the **Pillar XVIII Formal Surrogate-Identifiability & 4-Tier Verification Cascade engine ([`src/predictive_bridge.py`](src/predictive_bridge.py))**.
+> **Why this repository is open:** Most extreme GGUF quantization pipelines publish only cherry-picked weights without disclosing the mathematical theory, calibration recipe, failure modes, or negative results. This repository publishes the complete scientific record under Apache-2.0 — **24 self-contained pure Lean 4.37.1 proof pillars (`315` axiom-audited headline theorems / `3,158` declarations, `0 sorry`, core axioms only, `QField` non-vacuity witnesses)**, **all 29 experiment suites (`E01–E27`, including `E18a/b/c`, the 6-architecture `Nagi-VCQ` campaign `E24`, the sub-8 GiB `30B` stock-GGUF flagship `E25`, the `E26` `Nagi-MoE × Qwen4-35B-A3B` canary, and the live `E27` 3-Tier `Qwen4-35B-A3B` release) and `35` Empirical Boundary Laws**, the **bit-exact GPU GGML `Nagi-CDQ` + `G_stock^eco` Bilinear Gauge + Softcap-Fisher `Nagi-v3-Omega` + `Nagi-VCQ` + `Nagi-E27` MoE compiler**, and the **Pillar XVIII Formal Surrogate-Identifiability & 4-Tier Verification Cascade engine ([`src/predictive_bridge.py`](src/predictive_bridge.py))**.
+
+---
+
+## 0A. Flagship Sparse-MoE `Nagi-E27` (`Qwen4-35B-A3B`, 3 Tiers LIVE on Hugging Face, `0` OPKL)
+
+Compiled from `Qwen/Qwen4-35B-A3B` (`256`-expert MoE + Gated DeltaNet + Hyper-Connections + shared `10.73 GiB` Q4 Per-Layer Embedding Shard-2) in a single shared 40-layer BF16 harvest under **Pillar XXIV** Imatrix-Anchored Correlation Transport + Exact 40-Layer KKT Allocation + **`Boundary Law #35`** bitrate-adaptive OOD shrinkage (`η_floor = 0.30 / 0.50 / 0.62`, `0` custom kernels, `0` OPKL; [**Hugging Face `nagisanzeninz/Qwen4-35B-A3B-Nagi-GGUF`**](https://huggingface.co/nagisanzeninz/Qwen4-35B-A3B-Nagi-GGUF), model card source [`docs/model-card-qwen4/`](docs/model-card-qwen4/), raw receipts [`experiments/receipts/e27_qwen4_3tier/`](experiments/receipts/e27_qwen4_3tier/)):
+
+| `Qwen4-35B-A3B` Build (`+ 10.73 GiB` Shared Q4 PLE) | Shard-1 Core (`Δ` vs Unsloth) | 40L Guard (`Δ` Loss) | Stock WT2 PPL (`Nagi` vs `Unsloth`) | Paired Downstream / Key Result |
+|---|---:|---:|---:|---|
+| **`Nagi-E27-IQ2_XXS`** *(2-Bit Flagship)* | **`11.55 GiB`** (`+0 B`) | `39/40` (`−29.10%`) | **`7.8577`** vs `8.2221` (**`−4.43%`, `>4.5σ`**) | **Google `IFEval` `4/4` sweep (`+6.43 pp` prompt loose `p = 0.029`, `+38.3%` throughput, `−26.2%` tok, `0` loops)**; **`EvalPlus+` `87.28% vs 86.90%` (`−22.7%` tok, `−33.9%` errs)**; 6L Canary KL **`−6.85%` (`5/5` domains)** |
+| **`Nagi-E27-Q2_K_XL`** *(Daily-Driver SOTA)* | **`15.05 GiB`** (`−1.00 MiB`) | `29/40` (`−12.62%`) | **`7.5509`** vs `7.6569` (**`−1.38%`**) | `120 shexp → Q8_0`; **beats `19.11 GiB` Unsloth `UD-IQ4_XS` (`7.6934`) by `−0.1425 PPL` in `4.06 GiB` LESS VRAM!** |
+| **`Nagi-E27-IQ4_XS`** *(4-Bit Archival)* | **`19.11 GiB`** (`−1.25 MiB`) | `40/40` (`−13.35%`) | `7.7014` vs `7.6934` (`+0.10%`, `0.1σ` tie) | `80 hc_up → Q8_0`; honest statistical tie at 4.53 bpw (recommend `15.05 GiB Q2_K_XL` or `11.55 GiB IQ2_XXS`) |
 
 ---
 
@@ -153,7 +167,7 @@ Evaluated identically on **100% unmodified stock `llama.cpp` (`llama-perplexity`
 
 ---
 
-## 3. Twenty-Two-Pillar Pure Lean 4 Proof Canon (`282` Theorems, `0 sorry`)
+## 3. Twenty-Four-Pillar Pure Lean 4 Proof Canon (`315` Theorems, `0 sorry`)
 
 > **Standalone `Nagi-VCQ` Paper (`E24–E25`, Pillars XXI–XXII):** [`paper/vcq_virtual_constant_paper.pdf`](paper/vcq_virtual_constant_paper.pdf) ([arXiv VCQ tarball](paper/arxiv_vcq_submission.tar.gz)) · **Full Technical Report `v3.0` (`10 pp.`, `E01–E23`, `20` Pillars):** [`paper/nagi_quant_theory_v3.pdf`](paper/nagi_quant_theory_v3.pdf) ([arXiv `v3` tarball](paper/arxiv_v3_submission.tar.gz)) · **Crown-Jewel Master `v2`:** [`paper/crown_jewel_master_v2.pdf`](paper/crown_jewel_master_v2.pdf) · **Complete 22-Pillar Theory:** [`theory/00_UNIFIED_THEORY.md`](theory/00_UNIFIED_THEORY.md) · **Pillar XVIII Monograph:** [`theory/04_PREDICTIVE_BRIDGE_AND_IDENTIFIABILITY.md`](theory/04_PREDICTIVE_BRIDGE_AND_IDENTIFIABILITY.md) · **`E23` Empirical Closure (`Pillars XIX–XX`):** [`theory/06_NAGI_V3_OMEGA_EMPIRICAL_CLOSURE.md`](theory/06_NAGI_V3_OMEGA_EMPIRICAL_CLOSURE.md) · **`E24–E25` VCQ Monograph (`Pillars XXI–XXII`):** [`theory/07_NAGI_SBDWR_VARIANCE_DECOMPOSITION_AND_TAIL_SAFETY.md`](theory/07_NAGI_SBDWR_VARIANCE_DECOMPOSITION_AND_TAIL_SAFETY.md)
 
@@ -196,11 +210,12 @@ Every Lean 4 module is pure zero-dependency Lean 4.37.1 (`0` Mathlib, computable
 | **XXI** | [`Pillar21_SBDWR_VarianceDecomposition_BiasAbsorption_TailSafety.lean`](formal/Pillar21_SBDWR_VarianceDecomposition_BiasAbsorption_TailSafety.lean) | 16 | **VCQ Variance Decomposition, Zero-Bias Sink Projection & Tail Safety (`T21a–T21f`, `0 Classical.choice`):** Exact centered-vs-uncentered Loewner dominance (`T21a`), conditional Schur redundancy & bias-free collaborative virtual-constant projection (`T21b`), mean-vs-median $O(L^2\delta^2)$ horizon compounding & sparse specialist catastrophe (`T21c`, Law #28), minimax multi-domain variance & kurtosis tail guard (`T21d`), centered bit-reallocation optimality (`T21e`), `QField` & numerical witnesses (`T21f`) | [`Pillar21`](formal/receipts/Pillar21_receipt.txt) |
 | **XXII** | [`Pillar22_SBDWR_ShermanMorrison_BlockSchur_InPlace_Quant.lean`](formal/Pillar22_SBDWR_ShermanMorrison_BlockSchur_InPlace_Quant.lean) | 13 | **VCQ Sherman–Morrison MMSE Shrinkage, Block-Schur Sink-Last Quantization & Anti-PermPack (`T22a–T22e`, `0 Classical.choice`):** Closed-form finite-sample MMSE zero-bias absorber $c_S^* = H_{SS}^{-1}\mu_S$ with unconditional risk reduction $b^2/(1+\alpha) \le b^2$ (`T22a`), exact Block-Schur sink-last completion (`T22b`), Stock Re-Quantization Activation Boundary Law (`T22c`, Law #30), Anti-PermPack Superblock Range Blowup Law (`T22d`, Law #29), `QField` & Glimmer-30B `decide` witnesses (`T22e`) | [`Pillar22`](formal/receipts/Pillar22_receipt.txt) |
 | **XXIII** | [`Pillar23_NagiMoE_RouterNullspace_RowCoupledCDQ.lean`](formal/Pillar23_NagiMoE_RouterNullspace_RowCoupledCDQ.lean) | 20 | **`Nagi-MoE × Qwen4-35B-A3B` Row-Coupled Router-Nullspace CDQ, `hc=4` Cascade & Zero-Sample `WNormSort` (`T23a–T23h`, `0 Classical.choice`):** Exact non-isotropic row-$i$ completion, $O(r\cdot n)$ Gauss-Seidel Row-Nash, Jacobi blowup & damped-GS (`T23a`), universal discrete collateral ceiling & consistent `R_fp` (`T23b`), global `S=1` RMSNorm invariance vs `Qwen4 hc=4` obstruction, signed-flip dichotomy & Boundary Law #33 residual-highway crossover (`T23c`), HHI dilution, `32×` shared-router pooling & `1/B` `Q3c` barrier (`T23d`), `P_res=I` & zero-sample `WNormSort S_{512}` (`T23e`), 4-way 2026 prior-art separation (`T23f`), `QField` & `Qwen4-35B-A3B` witnesses (`T23g–h`) | [`Pillar23`](formal/receipts/Pillar23_receipt.txt) |
-| **Total** | **23 modules (`3,067` declarations)** | **302** | **Machine-checked end-to-end (`0 sorry`, core axioms only)** | [`verify_all.sh`](formal/verify_all.sh) |
+| **XXIV** | [`Pillar24_ImatrixAnchored_CorrelationTransport_KKTAllocation.lean`](formal/Pillar24_ImatrixAnchored_CorrelationTransport_KKTAllocation.lean) | 13 | **`E27` Imatrix-Anchored Correlation-Transport Shrinkage, Monotone Deployed-Stream Envelope, 40L Zero-Byte KKT & Law #34 Crossover (`T24a–T24f`, `0 Classical.choice`):** Exact diagonal invariance $\operatorname{diag}(H_{\mathrm{anchor}}(\eta))=D_{\mathrm{broad}}$, SPD guarantee, 2D LDLQ/Schur covariate-shift separation & closed-form optimal shrinkage $\eta^*=(B-A)/B\in(0,1)$ (`T24a`), deterministic `0.0` guard regression & paired $N_{\mathrm{guard}}$ Cantelli out-of-sample dominance (`T24b`), 40-layer zero-byte KKT heterogeneous sensitivity reallocation & lower-convex-hull global integer optimality (`T24c`), Boundary Law #34 flat-spectrum `WNormSort` locality-destruction crossover (`T24d`), `QField` & `E26/E27` rational `decide` witnesses (`T24e–T24f`) | [`Pillar24`](formal/receipts/Pillar24_receipt.txt) |
+| **Total** | **24 modules (`3,158` declarations)** | **315** | **Machine-checked end-to-end (`0 sorry`, core axioms only)** | [`verify_all.sh`](formal/verify_all.sh) |
 
 ---
 
-## 4. Thirty-Three Empirical Boundary Laws (`#1–#33`: What Breaks at 2-Bit, 4-Bit, MoE & Pruning & Why)
+## 4. Thirty-Five Empirical Boundary Laws (`#1–#35`: What Breaks at 2-Bit, 4-Bit, MoE & Pruning & Why)
 
 Every failed or mixed branch was isolated to its mathematical root cause instead of buried — complete receipt-exact tables in [`theory/01_EMPIRICAL_SYNTHESIS.md`](theory/01_EMPIRICAL_SYNTHESIS.md) and [`experiments/INDEX.md`](experiments/INDEX.md):
 
@@ -238,20 +253,22 @@ Every failed or mixed branch was isolated to its mathematical root cause instead
 | **30** | **Stock Requant `Q3c` DC/Corr Activation Gate (`E24`)** | `Q3c` wins **`16/18` (`-14.35%`, up to `-61.2%`)** on `IQ2_XXS attn_out` & `-9.9%` Glimmer `L00 ffn_down`, but reverses on low-DC mid layers & `IQ4_XS` | Wins strictly when body centering + Schur exceeds discrete sink re-quantization overhead (`Pillar XXII :: T22c`); enforce monotone gating & within-head 32-col sink packing |
 | **31** | **Heavy-Tail Saturation for Fixed `m4/m2` $\beta$ (`E24`)** | Fixed $\beta = 0.05$ inflated overall MSE `+5%..+22%` on Glimmer `L12–L39` and `2.17×` on `Qwen3 L27` (`14.7%–72.1%` neurons have $\kappa > 100$) | Excess kurtosis saturates bulk ranking; decouple into `VCQ-Core` (`9/10` vs FLAP, `10/10` vs Wanda) + targeted extreme-specialist threshold guard (`theory/07_...md`) |
 | **32** | **Sub-8 GiB Routing-vs-Body Asymmetry (`E25`)** | Crushing `output.weight` (`IQ2_XXS`), `token_embd` (`Q2_K`), and `52/52 attn_q` (`IQ2_XXS/XS`) to save `323 MiB` (`7.40 GiB` AtomicChat) caused `1.89×–2.02×` worse Harmony KL, `2.67×` more IFEval errors, `+21.1%` rambling CoT, and `-4.29 pp` `HE+ pass@3` (`7–0`) | Protect `104/104` K/V + `13/13` NoPE `attn_q` + `output/embd` anchors while compressing `296` body matrices (`52/52 attn_output` & `ffn_down`) with `Nagi-VCQ` + Schur-CDQ (`7.72 GiB`, closes `48%–67%` KL gap to `10 GiB` with `12%` of the extra bytes) |
-| **33** | **Multi-Layer MoE Residual-Highway Dilution & `1/B` `Q3c` Barrier (`Pillar XXIII`)** | Single-layer optimal Row-Coupled `λ ∈ [5, 10]` diluted on `L=40` (`83.2%→58.2%` at `L0` erased to `91.0%→89.8%` at `L39`) & reversed `L=8` MSE `+1.6%..+3.0%`; stock 256-col `Q3c` failed `0/4` (`+10.0%` MSE) on narrow `d_ff=512 (B=2)` MoE experts | Cap 1-step collateral `Δ_iso < 2(1 - c_r)/(L_eff - 1)` (`< 3.85%` at `L=40`, `λ ∈ [1, 2.5]`) or use `m=4` lookahead (`17.34%`); replace `Q3c` on `B=2` with zero-sample `WNormSort S_{512}` (`T23e(4)`: `-41.8%` `IQ2_XXS`, `-54.6%` `IQ2_S`, `N_e=0` immune) |
+| **33** | **Multi-Layer MoE Residual-Highway Dilution & `1/B` `Q3c` Barrier (`Pillar XXIII` / `E26`)** | Single-layer Row-Coupled `λ ∈ [5, 10]` diluted on `L=40` & live `Qwen4` `m1_lam2` cut router error `-64%..-70%` & live `blk.4` flips `35.6%→30.3%` yet `+7.4%` iso cost nudged 40L mean KL `+0.34%`; stock `Q3c` failed `0/4` on `B=2` | Cap 1-step collateral `Δ_iso < 2(1 - c_r)/(L_eff - 1)` (`< 3.85%` at `L=40`) or lock `λ=0` / ultra-gentle `λ <= 0.5` `m=4` (`K2` rollback confirmed live on `Qwen4-35B-A3B`) |
+| **34** | **Flat-Spectrum `WNormSort` & Calibration-Breadth Dominance on `Qwen4-35B-A3B` (`E26`)** | Live `Qwen4` `W_down` `CV` is flat (`3%–9%`), so `WNormSort` hurt `+1.5%..+2.3%` vs pure `Arm 2` `EB-MoE Schur-CDQ` (`-16.4%` vs Unsloth, `-40.3%` vs Diag, `0` cold); `Nagi` beat in-corpus `Diag` `-16.5%` 40L KL (`5/5`), yet Unsloth's broad `389 MB` imatrix beat narrow `256`-seq diag `-16.2%` on its own (`-0.4%` net) | Drop `WNormSort` when `CV < 0.15` (use pure `Arm 2` `EB-MoE` 2-pass CDQ, `λ=0`), scale calibration `>= 1,024` seqs (or `imatrix` EB prior), and add 40L sensitivity allocation before Phase-2 (`HOLD` saved `~$30`) |
+| **35** | **Bitrate-Dependent OOD Correlation Shrinkage & High-Bitrate Floor (`E27`)** | Uniform `η_floor = 0.12` swept `30/30` domain cells at 2-bit (`IQ2_XXS`) yet overfit narrow off-diagonals onto OOD `agentic`/`fineweb` at 3–4 bit (`5/6` reverts); `p999_tol = 1.03` falsely reverted `3/6` 2-bit winners | Optimal OOD shrinkage $\eta^*(b) = \sigma_{\mathrm{shift}}^2 / (c_{\mathrm{true}}(b) + \sigma_{\mathrm{shift}}^2)$ increases with bitrate ($e_0(b)$ drops $5\times\text{–}20\times$); tier-adaptive `η_floor = 0.30/0.50/0.62` + `p999_tol = 1.25` flipped `L20` `0/3→3/3`, hit `97.5%/72.5%/100%` 40L accept, **`-4.43%` WT2 PPL & `+6.43 pp` `IFEval` (`p=.029`)** at `11.55G`, and **`7.5509` PPL** at `15.05G` beating `19.11G` Unsloth `IQ4_XS` |
 
 ---
 
 ## 5. Repository Map, Acknowledgments & Reproducibility
 
 ```text
-theory/          Unified 23-pillar monograph, Pillar XVIII surrogate-identifiability (04_), E23 empirical closure (06_), E24–E25 Nagi-VCQ monograph (07_), Nagi-MoE × Qwen4-35B-A3B monograph & E26 plan (08_), empirical synthesis (33 Boundary Laws), open problems (P1–P19)
-formal/          23 pure Lean 4.37.1 proof pillars (302 axiom-audited headline theorems / 3,067 decls, 0 sorry) + verify_all.sh + axiom receipts
-src/             13-format bit-exact GPU GGML codecs, G_stock^eco Bilinear Gauges, Softcap-Fisher Schur-CDQ (`Nagi-v3-Omega`), Nagi-VCQ datamining/universal/Q2 sink-isolation (`sbdwr_*.py`), Tail-Aware OPKL (src/nagi_quant/) + Pillar XVIII Predictive Bridge (src/predictive_bridge.py)
-tests/           Unit test suite (15 GGML formats, VO/SwiGLU/Wreath gauges, Schur CDQ, Softcap-Fisher, Nagi-VCQ datamine & Q2 sink-isolation, Hazard-Lock, T2b-HiSNR, zero-leak filter, 3-ch loop detector, test_predictive_bridge.py)
-experiments/     Master ledger (INDEX.md, E01–E25), experiment plans, and raw JSON receipts (incl. e25_nagi_vcq_2p38/, sbdwr_e24/, omega_v3/, crown5_suite/, e22_nagi_v2/, retro_predictive_bridge/)
+theory/          Unified 24-pillar monograph, Pillar XVIII surrogate-identifiability (04_), E23 empirical closure (06_), E24–E25 Nagi-VCQ monograph (07_), Nagi-MoE × Qwen4-35B-A3B monograph & E26–E27 3-Tier Empirical Closure (08_), empirical synthesis (35 Boundary Laws), open problems (P1–P19)
+formal/          24 pure Lean 4.37.1 proof pillars (315 axiom-audited headline theorems / 3,158 decls, 0 sorry) + verify_all.sh + axiom receipts
+src/             13-format bit-exact GPU GGML codecs, G_stock^eco Bilinear Gauges, Softcap-Fisher Schur-CDQ (`Nagi-v3-Omega`), Nagi-VCQ (`sbdwr_*.py`), Nagi-MoE Qwen4 engine & E27 3-Tier Compiler (`qwen4_moe_canary.py`, `qwen4_cal_builder.py`, `qwen4_e27_compiler.py`), Tail-Aware OPKL (src/nagi_quant/) + Pillar XVIII Predictive Bridge
+tests/           Unit test suite (15 GGML formats, VO/SwiGLU/Wreath gauges, Schur CDQ, Softcap-Fisher, Nagi-VCQ datamine & Q2 sink-isolation, Qwen4 E26/E27 tests, Hazard-Lock, T2b-HiSNR, zero-leak filter, 3-ch loop detector, test_predictive_bridge.py)
+experiments/     Master ledger (INDEX.md, E01–E27), experiment plans, and raw JSON receipts (incl. e27_qwen4_3tier/, e27_qwen4_single_shot_phase0/, e26_nagi_moe_qwen4_canary/, e26_nagi_moe_qwen4_phase0/, e25_nagi_vcq_2p38/, sbdwr_e24/, omega_v3/, crown5_suite/, e22_nagi_v2/)
 paper/           Standalone Nagi-VCQ Paper (12 pp., arXiv PDF + submission tarball), Technical Report v3.0 (10 pp., arXiv v3 PDF + tarball), v2.0 & Crown-Jewel Master v2 PDF + LaTeX sources
-docs/            Reproducible HF Model Card generator (docs/model-card/) & publication benchmark figures (docs/figures/)
+docs/            Reproducible HF Model Card generators (docs/model-card/ for Glimmer-30B, docs/model-card-qwen4/ for Qwen4-35B-A3B), GGUF market meta & consumer hardware tier forensics (docs/GGUF_MARKET_META_AND_HARDWARE_TIERS.md), & publication benchmark figures (docs/figures/)
 ```
 
 ### Community Acknowledgments
@@ -264,7 +281,7 @@ PYTHONPATH=src uv run --with torch --with numpy --with gguf --with jsonschema --
 uv run --with pytest pytest -q tests/test_predictive_bridge.py
 ```
 
-### Re-Verify All 302 Lean 4 Theorems (`23` Pillars, `0 sorry`, Core Axioms Only)
+### Re-Verify All 315 Lean 4 Theorems (`24` Pillars, `0 sorry`, Core Axioms Only)
 ```bash
 ./formal/verify_all.sh
 ```
@@ -286,3 +303,30 @@ Released under the [Apache-2.0 License](LICENSE). If you build on the Lean 4 the
   url = {https://doi.org/10.5281/zenodo.25729028}
 }
 ```
+
+### Research funding
+
+I started Nagi to push the limits of extreme quantization so more people can run large language models on their own hardware.
+
+I publish my research because I want the open-source community to build on it. If someone takes a method from Nagi and pushes it further than I did, that’s a win for me.
+
+Contributions help cover GPU time for experiments and model releases.
+
+<details>
+<summary>Funding addresses</summary>
+
+**Bitcoin (BTC)**
+
+```text
+bc1qfzvtsvsrmgprqu0mh4stfsv6dszr0t9q8678q5
+```
+
+**Ethereum (ETH)**
+
+```text
+0x82d2FEb1B8C123961A021457007262022daa8d55
+```
+
+</details>
+
+For compute sponsorships, hardware partnerships, or research collaborations, contact [duongquannn@gmail.com](mailto:duongquannn@gmail.com).

@@ -2,7 +2,7 @@
 
 
 
-[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists) [![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ)
+[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/awelist/awesome) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/awelist) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/awesomelists) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/awesomelists) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/awelist) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ)
 
 > A curated list of AI, machine learning, computer vision, and autonomy resources for unmanned aerial vehicles (UAVs), drones, quadcopters, and aerial robotics — including navigation, SLAM, flight control, path planning, simulation, and perception.
 
@@ -35,6 +35,7 @@
 - [UAV Toolbox (MATLAB)](https://www.mathworks.com/products/uav.html) – Tools for modeling, simulation, and control design.
 - [RotorS Simulator](https://github.com/ethz-asl/rotors_simulator) – UAV control and planning simulator for ROS.
 - [ETHZ MPC Controllers](https://github.com/ethz-asl/mav_control_rw) – Model predictive control for quadrotors.
+- [FlightLang](https://github.com/flightlang/flightlang) – Domain-specific language for UAV mission definitions, state machines, and autonomy workflows.
 
 ## SLAM & State Estimation
 
@@ -71,6 +72,8 @@
 - [DronesDataset](https://github.com/Ahmedsalman88/DronesDataset) – Object detection dataset captured by drones.
 - [UAVDT](https://github.com/VisDrone/UAVDT) – UAV detection and tracking dataset for urban environments.
 - [UAV-Human](https://github.com/SUTDCV/UAV-Human) – Large-scale human behavior dataset from UAV footage.
+- [Meala](https://github.com/mealadev/meala) – Cross-stack UAV flight telemetry normalizer and indexing layer for dataset preparation and analysis.
+- [meala-jupyter](https://github.com/mealadev/meala-jupyter) – Notebook workflows for inspecting flight telemetry, diagnostics, and ML feature pipelines.
 
 ## Learning Resources
 
@@ -83,11 +86,13 @@
 
 ## Related Awesome Lists
 
-- [Awesome Robotics](https://github.com/brandonhimpfen/awesome-robotics)
-- [Awesome Computer Vision](https://github.com/brandonhimpfen/awesome-computer-vision)
-- [Awesome Reinforcement Learning](https://github.com/brandonhimpfen/awesome-reinforcement-learning)
-- [Awesome AI Agents](https://github.com/brandonhimpfen/awesome-ai-agents)
-- [Awesome AI Research Tools](https://github.com/brandonhimpfen/awesome-ai-research-tools)
+- [Awesome Robotics](https://github.com/awelist/awesome-robotics)
+- [Awesome Computer Vision](https://github.com/awelist/awesome-computer-vision)
+- [Awesome Reinforcement Learning](https://github.com/awelist/awesome-reinforcement-learning)
+- [Awesome AI Agents](https://github.com/awelist/awesome-ai-agents)
+- [Awesome AI Research Tools](https://github.com/awelist/awesome-ai-research-tools)
+- [Awesome Flight Log Analysis](https://github.com/awelist/awesome-flight-log-analysis) – Flight telemetry ingestion and post-flight analysis tools.
+- [Awesome UAV Autonomy](https://github.com/awelist/awesome-uav-autonomy) – Autonomy stacks, path planning, and safety systems.
 
 ## Contribute
 

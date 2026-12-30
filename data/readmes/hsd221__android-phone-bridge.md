@@ -24,8 +24,8 @@
 ## Demo
 
 <div align="center">
-  <img src="docs/assets/demo-workflow.gif" alt="AI Agent controlling an Android phone via MCP" width="780" />
-  <p><sub>▲ Live capture: AI Agent calls MCP tools over Streamable HTTP to open the demo app, read the UI tree, type text, tap confirm, scroll, and capture a screenshot</sub></p>
+  <img src="docs/assets/demo-workflow-en.gif" alt="Android Phone Bridge demo: 6-step sequential phone_batch, 3-way parallel cross-app read, and on-device allowlist and one-tap pause" width="780" />
+  <p><sub>▲ Real emulator captures: 6-step <code>phone_batch</code> (sequence), 3-way <code>phone_batch</code> (parallel reads across notifications, media &amp; UI), plus on-device allowlist blocking &amp; one-tap pause</sub></p>
   <p><a href="https://youtu.be/FHZXrN0F3z4"><b>▶ Watch the full promo video on YouTube</b></a></p>
 </div>
 
@@ -232,15 +232,15 @@ Exposes **23 MCP tools** covering device perception, UI interaction, file transf
 | **Status & Sensing** | `phone_status` | Connection state, pause flags, screen/unlock state, tool grants, and Bridge version (Bridge info works even offline) |
 | | `phone_device_info` | Model, Android version, security patch, battery, display dimensions/density, locale, and time zone |
 | | `phone_apps` | Search launchable apps by label or package substring with pagination and compact output |
-| | `phone_ui` | Read visible controls, filter with `query` or `actionableOnly`, wait with `waitMs`, or use `textOnly: true` to read labels without node metadata |
-| | `phone_screenshot` | Capture a PNG or optional JPEG thumbnail with `scaleX` / `scaleY` ratios for physical coordinate mapping |
+| | `phone_ui` | Read controls and selection states, filter with `query` or `actionableOnly`, and wait with `waitMs`. Use `collapseContainers: true` to omit plain wrappers or `textOnly: true` for labels |
+| | `phone_screenshot` | Capture a PNG or optional JPEG thumbnail with `scaleX` / `scaleY`. Enable `retryOnUiChange` to retry once after a change in the same window |
 | | `phone_notifications` | Read active notification titles and snippets from authorized apps |
 | | `phone_clipboard` | Read clipboard text while unlocked (background reads supported via authorized non-root Shizuku) |
 | | `phone_media` | List shared image/video metadata |
 | | `phone_media_read` | Read a `phone_media` URI with a custom byte budget and optional thumbnails for oversized images |
 | | `phone_location` | Read current coordinates and accuracy (background reads require "Allow all the time" location) |
 | **Actions & Control** | `phone_open_app` | Launch an authorized app by package name |
-| | `phone_tap` | Tap or long-press (50–2000 ms) by `nodeId`, unique exact `target`, or physical `x,y` |
+| | `phone_tap` | Tap or long-press (50–2000 ms) by `nodeId`, unique exact `target`, or physical `x,y`. Short target taps can opt into `allowClickableParent` |
 | | `phone_swipe` | Two-point swipe in physical screen coordinates |
 | | `phone_gesture` | Separately authorized continuous drag (`holdMs`), multi-point path, and two-finger pinch/zoom (`secondPath`) |
 | | `phone_input` | Set text on focused, `nodeId`, or `target` editable control (without auto-submit) |
@@ -251,10 +251,10 @@ Exposes **23 MCP tools** covering device perception, UI interaction, file transf
 | | `phone_unlock` | Separately authorized zero-argument (`{}`) wake and unlock using credentials stored only on the phone |
 | **Files** | `phone_file_list` | Page through a shared folder on either `side` |
 | | `phone_file_transfer` | Copy in either direction with `direction`, `phonePath`, and `bridgePath`. Existing files are kept. |
-| **Batching** | `phone_batch` | 1–8 steps in `sequence` (stop-on-error, optional `delayMs`) or `parallel` reads. Excludes nesting, file tools, and lock/unlock |
+| **Batching** | `phone_batch` | 1–8 steps in `sequence` (optional `delayMs` and `waitFor`, stop on first failure) or `parallel` reads. Excludes nesting, file tools, and lock/unlock |
 
 - **Compact MCP results by default** for `phone_status`, `phone_apps`, `phone_notifications`, `phone_media`, and `phone_ui`, including batch steps. Pass `{"compact":false}` for full fields. Apps default to 50 per page. Use `nextOffset` to continue.
-- **Target waiting**: `phone_tap` and `phone_input` accept `target` + `waitMs` to wait for a unique control to appear before acting.
+- **Wait for the UI to settle** with `phone_ui` or a `target` in `phone_tap` and `phone_input`. For example, `"waitMs": 3000, "waitForStableMs": 300` allows up to 3 seconds for 300 ms of stable layout and state.
 - **Call status notifications**: Expandable notification shows target app/region and last 3 calls; optional Android 16+ Live Updates status chip.
 
 </details>

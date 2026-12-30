@@ -70,6 +70,7 @@ Every provider shares one orchestrator on one loopback port (default
 | **Rewind & rollback** | Roll back **code** (graph), **conversation** (fork the session), or **both** from any past message, plus `/revert` and double-Esc quick rewind. |
 | **Autonomous install → restart → continue** | Install custom nodes through your own ComfyUI Manager, restart ComfyUI to load them, and the panel auto-reconnects so the agent resumes its task. |
 | **Reasoning effort + model selector** | A per-provider effort/model picker — Claude's models, or ChatGPT's GPT-5-class models via Codex — moved into the model selector; a chosen effort survives a provider switch by mapping to the nearest valid level. |
+| **Ollama on another computer** | Choose **Add an Ollama server** in the model selector, paste the address, and pick a model. The panel remembers the server. A key, if it needs one, goes under **API Keys**. |
 | **Pending-message tray + reconnect durability** | Queue messages while the agent is busy (edit / send-now / reorder), and reclaim a wedged orchestrator on Connect. |
 | **Apps (micro-apps)** | Convert any workflow into a named, one-click **app** (name, description, thumbnail, chosen input/output endpoints) from the toolbar's **Apps** button — runs headless (the canvas is never touched), locally or on a connected RunPod pod, with best-effort hidden-workflow packaging and a publish/explore registry (`registry/`, Cloudflare Worker + D1 + R2) shared with the mobile app. |
 | **Durable workflow chat history** | Keep multiple named or pinned chats per workflow, search across them, export/import JSON, survive ComfyUI/browser restarts through IndexedDB, and track the graph version used by every user turn. |
@@ -346,6 +347,47 @@ identical across providers.
   so changing it applies without a reconnect. The standalone orchestrator fallback
   remains 180s when no Panel value is supplied.
 
+### Model downloads
+
+The panel is an independent client. When you request a model, the downloader
+fetches it from the selected third-party source onto your ComfyUI host.
+The source's license, sign-in and access requirements still apply.
+
+**Missing Models** uses the panel's own server route when available. The
+CivitAI browser and Apps use the connected `comfyui-mcp` downloader for model
+weights. Keep both packages up to date. To add local restrictions, set
+`COMFYUI_MCP_MODEL_POLICY_FILE` in both the ComfyUI and MCP environments to
+the path of a JSON file readable by each process. On separate hosts, deploy
+the same rules to both. An example file uses these fictional identifiers.
+
+```json
+{
+  "version": 1,
+  "deny": [
+    "hf:example-org/example-model",
+    "civitai:123456789",
+    "url:github.com/example-org/project/releases/download/v1/example.sft"
+  ]
+}
+```
+
+- `hf:` covers a Hugging Face repository, including its files on recognized
+  mirrors. `civitai:` identifies a version ID. `url:` matches a hostname and
+  exact decoded path, ignoring case, port, query, fragment and trailing slash.
+- The panel checks the bundled list and any additional rules before starting
+  or resuming, at each redirect and before installing the file. A match or an
+  unreadable or invalid policy stops the transfer with `MODEL_DOWNLOAD_BLOCKED`.
+  The panel does not retry a policy denial through another source.
+- These are local checks. They cannot verify output disclosures, identify
+  every copy of a file, control downloads made independently of the panel
+  or certify a model's compliance. Existing models stay in place.
+
+To report a source for review or dispute a restriction, [open a model source
+issue](https://github.com/artokun/comfyui-mcp/issues/new). Include the public
+repository or model version, the affected release and evidence for the review.
+Omit access keys, signed URLs and private material. For sensitive reports,
+follow [the private reporting procedure](SECURITY.md#reporting-a-problem).
+
 ### MiniMax H3 reference video
 
 With SageAttention active, long MiniMax H3 reference videos can abort
@@ -367,15 +409,13 @@ trying again.
 
 - The bridge binds to `127.0.0.1` only — nothing is reachable from your LAN.
 - The panel executes a fixed command set; no `eval`, no DOM access for the agent.
-- CivitAI sign-in stores your OAuth session on the ComfyUI server, normally
-  in `comfyui-mcp-panel/civitai-oauth.json` under the ComfyUI user directory.
-  If the user directory is unavailable, the panel uses its installation
-  directory. Treat this file as private. Sign out from the CivitAI account
-  menu to remove it. The panel keeps a renewal token only if you choose to
-  stay signed in and CivitAI grants it.
-- Before a Like or Unlike, the server checks the session with CivitAI's
-  OAuth issuer. If the issuer rejects the token, the panel tries to renew
-  it before sending the reaction. The panel never repeats the reaction.
+- `comfyui-mcp` keeps your CivitAI sign-in, on the computer where it runs, in
+  `~/.comfyui-mcp/civitai-panel`. Only your user account can read it. The panel's
+  code in ComfyUI neither stores nor sends it.
+- Earlier versions saved the sign-in on the ComfyUI server, normally as
+  `comfyui-mcp-panel/civitai-oauth.json` under the ComfyUI user directory, or
+  under the panel's own directory if there was no user directory. The file is no
+  longer used, and you can delete it.
 
 ## Requirements
 

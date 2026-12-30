@@ -557,6 +557,51 @@ export MNEMON_EMBED_API_KEY=pa-...
 mnemon embed --status
 ```
 
+**Decision-model judge** (optional, opt-in per command):
+
+| Environment Variable | Default | Description |
+|---|---|---|
+| `MNEMON_JUDGE_MODEL` | *(empty = disabled)* | System One model name, e.g. `clef` or `clef-flash` (local Ollama), `karpo-decision` (self-hosted Karpo Decision), `jev-latest` (TypeSafe) |
+| `MNEMON_JUDGE_ENDPOINT` | `http://localhost:11434` | Base URL of a System One server (`POST {endpoint}/v1/systemone`) |
+| `MNEMON_JUDGE_API_KEY` | *(none)* | Bearer token for cloud endpoints such as `https://api.typesafe.ai` or `https://api.subq.ai` |
+| `MNEMON_JUDGE_TIMEOUT` | `15s` | Total time budget for one judgment, across all of its requests (Go duration) |
+
+`mnemon recall --judge` asks the judge whether each ranked result is about the
+same subject as the query, adds a `relevance` probability to every result, and
+drops results below `--judge-min` (default `0.5`). `mnemon remember --judge`
+classifies each semantic candidate as `duplicate`,
+`supersedes`, `contradicts`, `related`, or `unrelated` and reports it as
+`judgment` on that candidate; it never creates edges. Without `--judge`, output
+is unchanged, and if the judge is missing or fails, mnemon prints a one-line
+warning to stderr and returns normal output.
+
+> **Privacy:** the judge sends the query and the text of the judged memories to
+> `MNEMON_JUDGE_ENDPOINT`. A cloud endpoint therefore receives that text; keep
+> the default local Ollama endpoint if memories must not leave the machine.
+
+**Entity extraction model** (optional, opt-in by environment):
+
+| Environment Variable | Default | Description |
+|---|---|---|
+| `MNEMON_EXTRACT_MODEL` | *(empty = disabled)* | System One extraction model name, e.g. `clairic` |
+| `MNEMON_EXTRACT_ENDPOINT` | *(none, required)* | Full URL that requests are POSTed to, e.g. `https://api.cloudflare.com/client/v4/accounts/<account-id>/ai/run/@cf/cloudflare/clairic` |
+| `MNEMON_EXTRACT_API_KEY` | *(none)* | Bearer token, e.g. a Cloudflare API token with Workers AI access |
+| `MNEMON_EXTRACT_TIMEOUT` | `15s` | Time budget for one extraction (Go duration) |
+
+When `MNEMON_EXTRACT_MODEL` is set, `mnemon remember` and `mnemon import` ask
+the model for the entities of every memory that arrives without any (no
+`--entities` in `merge` mode, or `--entity-mode auto`). Mnemon keeps only names
+that appear in the memory verbatim as whole tokens. They replace the all-caps
+acronym guess; CamelCase, file path, URL, @mention, title-mark, dictionary, and
+known-entity matches still apply. Memories that arrive with entities, and
+`recall` queries, are unchanged. If the model is missing or fails, mnemon
+prints a one-line warning to stderr and falls back to heuristic extraction;
+`import` stops asking after the first failure.
+
+> **Privacy:** extraction sends the full text of each such memory to
+> `MNEMON_EXTRACT_ENDPOINT`. Leave `MNEMON_EXTRACT_MODEL` unset if memories must
+> not leave the machine.
+
 ## Development
 
 ```bash

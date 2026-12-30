@@ -35,11 +35,11 @@
 Want a left-sidebar IDE explorer with smooth animated dropdowns, `⌘K` live search across all **39 skills**, **680 reference guides**, and **82 templates**, 1-click prompt copying, and multi-tab Markdown inspection? Launch **Agent Skills Studio**, or use the collapsible quick-jump tree below:
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/"><img src="assets/studio-showcase.svg" alt="Agent Skills Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/agent-skills/studio.html"><img src="assets/studio-showcase.svg" alt="Agent Skills Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/"><strong>[ LAUNCH FULL INTERACTIVE STUDIO (LEFT SIDEBAR + ⌘K SEARCH) ↗ ]</strong></a>
+  <a href="https://harshmakwana17.github.io/agent-skills/studio.html"><strong>[ LAUNCH FULL INTERACTIVE STUDIO (LEFT SIDEBAR + ⌘K SEARCH) ↗ ]</strong></a>
 </p>
 
 <details>
@@ -111,9 +111,13 @@ Every skill package in this library is independently versioned and designed to w
   <img src="assets/quickstart-panel.svg" alt="Quick start compatibility panel showing project-level and user-wide skill directories for Google Antigravity, Claude Code, Cursor, and OpenAI Codex alongside an example target-project folder layout" width="100%" />
 </p>
 
-**1. Clone the repository** (or select **Code → Download ZIP** on GitHub):
+**1. Install via CLI (recommended once published) or clone the repository:**
 
 ```bash
+# 1-command CLI installer (preview first with --dry-run)
+npx @harshmakwana17/agent-skills add project-orchestrator vibe-coding --tool antigravity
+
+# Or clone directly
 git clone https://github.com/harshmakwana17/agent-skills.git
 ```
 
@@ -737,7 +741,7 @@ agent-skills/
 
 <details>
 <summary><strong>Is there a distribution license?</strong></summary>
-<p>No distribution license has been selected yet. Repository access does not grant redistribution rights; a license may be added only after the maintainer approves it.</p>
+<p>Yes — Agent Skills is licensed under the <a href="LICENSE">MIT License</a> (Copyright © 2026 Harsh Makwana).</p>
 </details>
 
 ---
@@ -771,7 +775,7 @@ agent-skills/
 
 Never place credentials, client secrets, production data or unauthorized private information in skill packages or templates. Follow the [security policy](SECURITY.md); use least privilege, preserve user work and request explicit approval for sensitive actions.
 
-No distribution license has been selected. Repository access does not grant redistribution rights. A license may be added only after the maintainer approves it.
+Licensed under the [MIT License](LICENSE) — Copyright © 2026 Harsh Makwana.
 
 <p align="center">
   <img src="assets/footer-wave.svg" alt="Agent Skills footer - Maintained by Harsh Makwana - github.com/harshmakwana17/agent-skills" width="100%" />

@@ -23,38 +23,38 @@ Paste this into your coding agent (Claude Code, Codex, Cursor…) in the reposit
 the CLI and runs a free review without any model calls:
 
 ```text
-Install Sych from the main branch of https://github.com/bondiano/sych and run a free review.
+Install Sych (https://github.com/bondiano/sych) and run a free review of this branch.
 
-1. Install the CLI with Rust 1.94 or newer:
-   cargo install --git https://github.com/bondiano/sych --branch main --locked sych-app
-2. In the repository, run `sych review`. If I already have a Sych configuration, add
-   `--models fake` to guarantee a free run. If HEAD has no commits beyond the default branch
-   and has a parent, add `--diff-base HEAD~1` to review the last commit. The first run downloads
-   pinned language servers and linters into ~/.cache/sych/tools.
+1. Install the CLI if `sych --version` fails: `brew install bondiano/tap/sych`, or
+   `cargo binstall --git https://github.com/bondiano/sych sych-app`.
+2. In the repository, run `sych review --models fake`. It finds the base branch itself. Add
+   `--worktree` to include uncommitted changes. If HEAD is the default branch, review the last
+   commit with `sych review HEAD~1..HEAD --models fake`. The first run downloads pinned language
+   servers and linters into ~/.cache/sych/tools.
 3. Show the verdict, UNKNOWN/NOT_ASSESSED obligations and coverage gaps. Do not change any source files.
 ```
 
 More prompts are on the [install page](https://bondiano.github.io/sych/install/): a real model review through
 OpenRouter, a rule that makes your agent review before every push, and a self-hosted GitHub App.
 
-In Claude Code, the `sych` plugin adds `/sych:review` and a review-before-push skill (the CLI itself is installed
-as above):
+In Claude Code, the `sych` plugin adds `/sych:review`, `/sych:fix` and a review-before-push skill (the CLI itself
+is installed as above):
 
 ```text
 /plugin marketplace add bondiano/sych
 /plugin install sych@sych
 ```
 
-To install the verified release binary directly (or via Homebrew on macOS and Linux) and run a local review:
+To install the verified release binary and run a local review:
 
 ```sh
-curl -fsSL https://bondiano.github.io/sych/install.sh | sh
-# or: brew install bondiano/tap/sych
+brew install bondiano/tap/sych      # or: cargo binstall --git https://github.com/bondiano/sych sych-app
+sych setup                          # optional: one model for real reviews
 sych review
 ```
 
 From source, with Rust 1.94 or newer: `cargo install --git https://github.com/bondiano/sych --branch main --locked sych-app`.
-The server image is `ghcr.io/bondiano/sych:0.3.0`.
+The server image is `ghcr.io/bondiano/sych:0.5.0`.
 
 ## How it works
 
@@ -87,11 +87,16 @@ review of the same diff can differ.
 
 ## Status
 
-**0.3.0 is the current public release** ([changelog](CHANGELOG.md)). It ships zero-flag local and remote GitHub CLI
-reviews (`review`, `show`, `explain`, `tour`, `ask`, `handoff`, `schema`), single-file offline HTML reports, SCIP
-architecture checks, the built-in database/ORM schema linter, and the GitHub App server (`serve`). Sych reviews its own
-pull requests through a live GitHub App; see [self-review](docs/SERVER.md#self-review-bondianosych). Quality is measured
-on the labelled suite in `eval/quality`. The numbers and their limits are in
+**0.5.0 is the current public release** ([changelog](CHANGELOG.md)). It ships zero-flag local, GitHub, and GitLab CLI
+reviews (`review`, `review --project`, `setup`, `config bootstrap|learn`, `show`, `explain`, `tour`, `ask`, `handoff`,
+`schema`), configurable reviewer panels with evidence-over-voting aggregation, explicit task requirements and head-blind
+executable expectations, revision continuity and cross-PR tracked findings, bounded business-invariant and
+deployment/observability context passes, base-vs-head runtime observations with multi-round stability classification,
+typed HTTP/SQL/functional/browser checks, kept regression checks, reproducible runtime environments and isolated worker
+pools, single-file offline HTML reports, SCIP architecture checks, the built-in database/ORM schema linter, and the
+GitHub App server (`serve`) with Web UI. Sych reviews its own pull requests through a live GitHub App; see
+[self-review](docs/SERVER.md#self-review-bondianosych). Quality is measured by stage on the labelled suite in
+`eval/quality`. The numbers and their limits are in
 [How the analysis works](https://bondiano.github.io/sych/analysis/#measured-quality). Before 1.0, CLI flags, JSON
 documents and the database schema can change between minor versions.
 
@@ -105,6 +110,7 @@ documents and the database schema can change between minor versions.
 | [Models](https://bondiano.github.io/sych/models/) | providers, routing, budgets and the cost ledger |
 | [Deployment model](https://bondiano.github.io/sych/deployment/) | `.sych/deploy.yaml`, transition matrix, `MIG-*` binding |
 | [Server](https://bondiano.github.io/sych/server/) | GitHub App, scheduler, CI evidence, `/sych dismiss`, publication, API and operations |
+| [Runtime workers](https://bondiano.github.io/sych/runtime-workers/) | reproducible environment templates, isolated worker pools and operator runbook |
 | [Storage](https://bondiano.github.io/sych/storage/) | PostgreSQL/SQLite, artifacts, retention |
 | [Analysis](https://bondiano.github.io/sych/analysis/) | assessment, discovery, audit, verifier and measured quality |
 | [Semantic backends](https://bondiano.github.io/sych/semantic/) | pinned language servers, linters and context facts |
@@ -132,7 +138,7 @@ just check      # what CI runs: lint + test + web-check
 | `just fmt` | format Rust code |
 | `just lint` | rustfmt check, Clippy (warnings are errors), `sych-style`, `cargo machete`, schema/workflow/script/doc gates |
 | `just test` | workspace tests; fails on stale `schemas/` |
-| `just web-check` | generate API types, lint, format check, type-check, test and build `web/` |
+| `just web-check` | generate API types, lint, Knip, format check, type-check, test, build `web/` and check its size budgets |
 | `just schemas` | regenerate JSON Schemas from the Rust DTOs |
 | `just style-fix` | apply the house style (blank line after an `if` block) |
 | `just run …` | run the CLI |

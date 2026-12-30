@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/tour.gif" width="880" alt="The guided tour of the desktop app">
+  <img src="docs/media/tour.gif" width="760" alt="The guided tour of the desktop app">
 </p>
 
 Overseer is a desktop app (Linux, macOS, Windows), a phone and tablet app (Android, iOS) and a small
@@ -58,6 +58,8 @@ is done. Agent tabs also have a **Chat** view rebuilt live from the agent's sess
 Terminals can optionally be drawn on the GPU with WebGL (Settings, Terminal, **GPU rendering**,
 off by default and experimental), which keeps long output smooth. Clicking in the line you are
 typing, in a shell or an agent like Claude Code or Codex, moves the cursor there like in a text editor.
+Terminals can also show images that programs draw with the kitty graphics protocol (Settings,
+Terminal, **Terminal images**, off by default): they stay in the scrollback and come back after a reconnect.
 The **+** menus list only the agents you have installed; the rest wait under **Not installed**,
 where one click runs an agent's install command in a new terminal, then it is ready to start.
 Coming from Switchboard, the old name of Overseer? When its data is found, Overseer offers to import
@@ -72,6 +74,17 @@ your sessions, tasks, workspaces and settings in one click (also in Settings, He
 ![Broadcast](app/docs/screenshots/broadcast-dark.png)
 
 </details>
+
+### Any ACP agent, in a chat
+
+Besides the terminal agents, Overseer speaks the Agent Client Protocol (ACP): the daemon starts the
+agent for you and the app shows it as a chat tab, with the agent's messages, tool calls and diffs,
+its plan, a mode switch, and a card that asks you before it does something it needs permission
+for. Run **New ACP agent session** from the command palette, pick an agent (installed ones come
+first, the others show how to install them) and a folder; **Open ACP session** brings back any
+past session, history included, even after the daemon restarted. Goose, Qwen Code, Kimi, Kiro,
+Cline, Auggie, Junie, Droid, Gemini CLI, Codex, Claude, Copilot, OpenCode, Cursor, Amp, Mistral
+Vibe and every other agent in the official ACP registry are in the picker, which is the full list.
 
 ### A task board that starts agents for you
 
@@ -108,7 +121,15 @@ radius, contract changes, where the agent struggled, untested or not yet seen co
 keyboard drives it: J and K walk the files hottest first, the arrows move across the map, Enter
 opens a diff, Esc clears the selection and M switches between list and map.
 
+Agents can also leave visual proof: a screenshot of the running app (taken by Overseer with a
+headless Chromium, Chrome or Edge from the dev server's localhost address) or a screenshot or
+recording of their own. The proof is kept with the task and shown as thumbnails above the diff when
+you review it, so you see the change working before you read the code. Open one full size, delete
+it, or copy it as markdown for the pull request description. Images can go into the pull request
+too, on request: an opt-in setting publishes them to an `overseer-proofs` branch of the repository.
+
 ![Live review](app/docs/screenshots/review-light.png)
+![Visual proof above the diff](app/docs/screenshots/visual-proof-light.png)
 ![Review map](app/docs/screenshots/review-map-dark.png)
 
 <details>
@@ -151,8 +172,25 @@ each host gets a live section in the sidebar, and a click on one of its sessions
 the main area. One window per host stays the default; pick the other in Settings or when you
 connect.
 
+### Web version, in any browser
+
+Open <https://basilelt.github.io/overseer/app/> to drive a server from a browser, with nothing
+installed on the computer or phone you are on. The page speaks SSH itself, so the only extra piece
+is a small relay that carries its encrypted bytes to the server's SSH port: run `overseer relay`
+on the server, put TLS in front of it (Tailscale Serve, Caddy, cloudflared) or reach it as
+`ws://127.0.0.1:8022` through `ssh -L`, and enter its `wss://` address when you add the server.
+
+The browser creates its own SSH key, kept in the browser where nothing, not even the page, can read
+it back; you add its public key to `~/.ssh/authorized_keys` once. The server's host key is shown
+for you to trust the first time and checked on every connection after. Terminals, chat, tasks and
+review work as in the apps; port forwarding does not. Details and the threat model:
+[docs/user-guide.md](docs/user-guide.md) (section 15).
+
 ### And also
 
+- **Extensions** written in Rust: add your own commands, panels and agent tools. Nothing runs
+  until you use it, and a sandboxed (wasmtime) runtime is available for code you do not trust.
+  `overseer ext new` scaffolds one ([docs/extensions.md](docs/extensions.md)).
 - **Phone and tablet apps** for Android and iOS (iPhone and iPad), synced with the desktop: follow
   and answer your agents from anywhere ([docs/mobile.md](docs/mobile.md)). Tablets get the phone
   layout in portrait and the full desktop layout, with touch, in landscape. Each phone signs in
@@ -172,6 +210,16 @@ connect.
 - **Demo mode**: no server yet? **Try the demo** on the connect screen runs the whole app on sample
   sessions, tasks, reviews and chats, on the desktop or a phone, with nothing installed. A **Demo
   mode** pill stays in the title bar; **Exit demo** returns to your own hosts and settings, untouched.
+- **Run progress**: a slim strip above the chat box follows the agent's plan step by step and the
+  sub-agents it started, in terminal and ACP sessions alike; open it for the plan and a tree of sub-agents with their latest step.
+
+  ![Run progress strip open above the chat box](app/docs/screenshots/run-progress-dark.png)
+
+- **Hands-free voice**: opt in from the palette and talk to the open session like in a
+  conversation. Overseer waits for you to pause, sends what you said, then reads a short summary
+  of the agent's reply (never the code) and lets you interrupt it by speaking. A pill shows when
+  it is listening, with an instant mute, and the microphone closes when the window is hidden.
+  Recognition uses the browser's or your own OpenAI-compatible transcription server.
 - **Notifications** when an agent needs input or finishes, from agent hooks Overseer can
   install for you.
 - **Agent profiles**: save each CLI's supported model and effort choices, plus named subagent models
@@ -185,9 +233,11 @@ connect.
   Caveman (terse replies) or Ponytail (simplest code that works) for Claude Code, Codex, Gemini CLI,
   opencode, Copilot CLI, Cursor Agent, Amp, Antigravity or Mistral Vibe, from Settings → Agents or the command
   palette. The install runs in a terminal you can watch.
-- **Agents stay in their project**: task agents message each other only within the same
-  project, so they coordinate on shared files without spending tokens on unrelated repositories.
-  Settings → Defaults → Agents message each other turns their messages off entirely.
+- **Agents call other agents**: any agent can hand work to an agent of another CLI or provider (Claude
+  Code to Codex, Gemini to Claude, or an ACP-only agent such as goose), wait for its result, cancel it, or message another
+  running session of its project, with no setting to change first. The side panel lists what a
+  session delegated, who runs it and what it cost. Delegation is limited in depth and fan-out, and
+  stays inside the project.
 - **Side tasks or autonomous agents**: when an agent finds a bug outside its task while working,
   merging or reviewing, it can file it as a new task on the board or fix it itself. Settings →
   Defaults → Agents file what they find as tasks picks which.
@@ -196,7 +246,7 @@ connect.
 
   <img src="app/docs/screenshots/sticky-notes-dark.png" width="720" alt="Sticky notes on a session">
 
-- **Usage and system monitor**: agent quotas, token usage, CPU and RAM in the title bar. The usage
+- **Usage and system monitor**: agent quotas, token usage, CPU, RAM, and GPU load and VRAM when the host reports them, in the title bar. A **Metrics** dropdown in the System view picks which ones show. The usage
   view lists every supported agent, with an **Agents** dropdown to show or hide each CLI. Plan
   limit bars (Claude Code, Codex) carry a tick at the even pace and turn amber when you spend a
   window faster than it resets; the side panel shows them for the selected session's CLI.
@@ -213,7 +263,8 @@ connect.
 - **Organize my sessions**: a proposed workspace layout you approve before anything moves.
 - **Built-in browser** and port forwarding for the dev servers your agents start; the Ports panel
   lists them and stops any one an agent left running in the background.
-- **Team mode**: a shared API merges every station's lines, relays commands between stations,
+- **Team mode**: a shared API merges every station's lines, relays commands to a station for its
+  owner and the requesters it lists,
   and publishes events and signed webhooks for other tools.
 - **Updates** in the app, and a feedback button with optional diagnostics, filed as a GitHub issue by the agent CLI of your choice.
 - **Record a bug**: show a problem while Overseer logs your clicks, shortcuts, views and errors next to a screen video, then send both in one report. Replay plays the video and the timeline in sync; what you type is never logged.
@@ -360,9 +411,10 @@ overseer hooks install                    # dry run; add --apply to write
 overseer daemon --http 127.0.0.1:0 &      # daemon with the Board
 overseer board                            # prints the Board URL
 
-printf '%s\n' "$STATION_TOKEN" | overseer enroll --api http://api.example.com:8080
+ssh -fN -L 8080:127.0.0.1:8080 api.example.com       # tunnel to the shared API
+printf '%s\n' "$STATION_TOKEN" | overseer enroll --api http://127.0.0.1:8080
 overseer sync --once                      # push this station's lines to the API
-printf '%s\n' "$USER_TOKEN" | overseer login --api http://api.example.com:8080
+printf '%s\n' "$USER_TOKEN" | overseer login --api http://127.0.0.1:8080
 ```
 
 State lives in `~/.local/state/overseer` (Linux) or `~/Library/Application Support/overseer` (macOS); `OVERSEER_STATE_DIR` overrides it, and `bin/overseer` defaults it to `<checkout>/.state`.
@@ -409,6 +461,7 @@ and `scripts/qa/sandbox.sh` do.
 ## Documentation
 
 - [User guide](docs/user-guide.md): setup per station, every command, Board, API, desktop app, troubleshooting.
+- [Writing extensions](docs/extensions.md): the extension framework, protocol and SDK.
 - [Brief](BRIEF.md): the original build brief, kept for history.
 - [Architecture decisions](docs/adr/).
 - [CI and releases](docs/ci.md).

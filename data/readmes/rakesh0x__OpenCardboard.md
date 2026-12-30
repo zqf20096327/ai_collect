@@ -11,6 +11,14 @@ beat sync, motion graphics — while your files never leave your machine.**
 
 </div>
 
+**[Download for Mac](https://github.com/rakesh0x/OpenCardboard/releases/latest)** · [Run from source](#run-from-source) · [Good first issues](https://github.com/rakesh0x/OpenCardboard/labels/good%20first%20issue)
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="Cutboard removes the pauses from a clip, then adds captions that highlight each word" width="900" />
+</p>
+
+<p align="center"><sub>Recorded in the real app. A script ran these edits with the same tools the AI chat uses.</sub></p>
+
 ---
 
 <p align="center">
@@ -51,12 +59,23 @@ opposite:
 | **Effects & keyframes** | Brightness/contrast/saturation/blur with keyframed animation; speed ramps and time remap. |
 | **Export** | Presets for TikTok/Reels/Shorts, YouTube, Square — hardware-encoded (VideoToolbox/NVENC/QSV/AMF) with a mixed, ducked audio track. Frame-accurate: output matches the preview. Plus OTIO hand-off to Resolve/Premiere/FCP. |
 
-## Quick start
+## Download
+
+**Mac (Apple Silicon):** get the `.dmg` from
+[Releases](https://github.com/rakesh0x/OpenCardboard/releases/latest) and drag Cutboard into
+Applications. ffmpeg and whisper.cpp are included.
+
+The app isn't notarized by Apple yet, so macOS blocks it the first time. Try to open it once,
+then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+On Windows, Linux or an Intel Mac, run it from source.
+
+## Run from source
 
 ```bash
-git clone <your-fork-url> cutboard && cd cutboard
+git clone https://github.com/rakesh0x/OpenCardboard && cd OpenCardboard
 pnpm install
-pnpm fetch:ffmpeg        # bundled LGPL ffmpeg/ffprobe (optional — falls back to PATH)
+brew install ffmpeg whisper-cpp   # macOS; elsewhere, put both on your PATH
 pnpm dev                 # apps/desktop → Electron dev server
 ```
 
@@ -73,16 +92,16 @@ pnpm dev                 # apps/desktop → Electron dev server
 
 ## Drive it from your own agents (MCP)
 
-Cutboard ships a **local MCP server** (loopback only, per-install bearer token). Enable it
-in **Settings → MCP**, then:
+Cutboard ships a **local MCP server** (loopback only, per-install bearer token). Open a
+project, click **MCP off** in the top bar and turn it on. Then copy the setup for your client
+from the same menu, or run:
 
 ```bash
 # Claude Code
 claude mcp add --transport http cutboard http://127.0.0.1:8629/mcp \
-  --header "Authorization: Bearer <token from Settings>"
+  --header "Authorization: Bearer <your token>"
 
-# Codex / Cursor / Claude Desktop — see the copy-paste snippets in Settings → MCP,
-# or use the stdio shim:  npx cutboard-mcp
+# Cursor: use "Copy Cursor config" in the MCP menu
 ```
 
 Privacy: external agents receive text (transcripts, scene descriptions, timeline JSON)
@@ -128,6 +147,7 @@ docs/               decisions, prompts, screenshots
 ## Packaging
 
 ```bash
+scripts/build-mac-tools.sh          # macOS: build the bundled ffmpeg + whisper-cli (needs cmake)
 pnpm --dir apps/desktop dist        # signed builds need certs; unsigned otherwise
 pnpm --dir apps/desktop dist:dir    # fast unpacked build (mac verified)
 ```

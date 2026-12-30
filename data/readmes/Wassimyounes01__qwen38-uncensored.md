@@ -6,11 +6,42 @@
 
 <h1 align="center">Qwen 3.8 27B Uncensored</h1>
 
+Use this project to inspect local Qwen model setup options before choosing a download. It includes a hardware selector, example configuration and a small chat client.
+
+## Which local model file should you look at first?
+
+The supplied test simulates a Windows machine with 32 GB of memory and an NVIDIA GPU. The selector recommends the `Q4_K_M` variant, listed at 16.8 GB, with CUDA. This is a proposed configuration. You still need room for the conversation and the running application.
+
+- **Compare downloads** — Check the approximate file sizes and supported hardware paths before choosing which variant to try.
+- **Check a local setup** — After you have a compatible model running, try the small chat example with a familiar question before integrating it into a larger app.
+
+> [!TIP]
+> Run `node test/profile-test.cjs` to inspect the simulated profiles. [The test](test/profile-test.cjs) shows what the selector expects for each platform.
+
+The profile test checks configuration logic. It cannot establish whether the model will fit, run quickly or answer accurately on your computer.
+
+## Choose a starting configuration for two computers
+
+A general recommendation based on total memory can overlook the backend and file size. A setting copied from another machine may be a poor starting point.
+
+**Worked example** — Use the two simulated profiles in `test/profile-test.cjs`. The 48 GB Mac fixture expects Metal and a 13.5 GB `Q3_K_M` file. The 32 GB Windows fixture with NVIDIA expects CUDA and a 16.8 GB `Q4_K_M` file. Compare those selections before downloading anything.
+
+**What you gain** — The fixtures show which recommendation came from which hardware description. With your actual model, check peak memory and time to first answer for the same ordinary prompt.
+
+**When to keep it simple** — Keep an existing configuration that meets your needs. A matching profile alone says nothing about actual speed, memory headroom or answer quality.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>Abliterated</b> Qwen 3.8 27B — uncensored at the weight level, not just prompting.<br>
   Cross-platform: <b>Mac M5 Pro</b> (Q3_K_M · 13.5GB · Metal) + <b>Windows</b> (Q4_K_M · 16.8GB · CUDA).<br>
   Optional <b>MLX</b> backend for 30-50% faster inference on Apple Silicon.
 </p>
+
+</details>
 
 <p align="center">
   <a href="https://huggingface.co/orcarouter/Qwen3.8-27B-Uncensored-GGUF"><img src="https://img.shields.io/badge/download-Abliterated%20GGUF-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Abliterated GGUF"></a>
@@ -64,8 +95,7 @@ The M5 Pro has 48GB unified memory, but macOS reserves ~25% (~12GB). That leaves
 ### Mac (Ollama)
 
 ```bash
-git clone https://github.com/Wassimyounes01/qwen38-uncensored.git
-cd qwen38-uncensored
+# Open a terminal inside the extracted project folder.
 
 # Auto-detects Mac → pulls Q3_K_M abliterated (13.5 GB)
 node bin/install.cjs
@@ -92,8 +122,7 @@ node examples/chat.cjs "hello"
 ### Windows
 
 ```bash
-git clone https://github.com/Wassimyounes01/qwen38-uncensored.git
-cd qwen38-uncensored
+# Open a terminal inside the extracted project folder.
 
 # Auto-detects Windows → pulls Q4_K_M abliterated (16.8 GB)
 node bin/install.cjs

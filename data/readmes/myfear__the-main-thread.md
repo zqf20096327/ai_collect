@@ -36,7 +36,7 @@ Review and adapt the code before using it in your own applications.
 
 <!-- BUILD_BADGES_START -->
 
-[177 projects with CI builds](#maven-builds) · [33 other companions](#other-companions)
+[178 projects with CI builds](#maven-builds) · [34 other companions](#other-companions)
 
 Project links open the code. Article links open the walkthrough or its release page. Links marked **Planned** become available when the article is scheduled.
 
@@ -73,6 +73,7 @@ CI has no recorded run. **No result** means a build report was missing or invali
 | **[composite-key-app](https://github.com/myfear/the-main-thread/tree/main/composite-key-app)** | [Composite keys in Panache](https://www.the-main-thread.com/p/quarkus-composite-keys-hibernate-panache) | 25 | 4.0.2.1 | ✅ 8/8 | ![Build passing](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/myfear/the-main-thread/badges/composite-key-app.json) |
 | **[conduit-hybrid-agents](https://github.com/myfear/the-main-thread/tree/main/conduit-hybrid-agents)** | [LangChain4j agents and MCP tools](https://www.the-main-thread.com/p/quarkus-langchain4j-mcp-tool-agents) | 25 | 3.35.2 | — | ![Build passing](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/myfear/the-main-thread/badges/conduit-hybrid-agents.json) |
 | **[connecthub-client-masking](https://github.com/myfear/the-main-thread/tree/main/connecthub-client-masking)** | [Masking REST client headers](https://www.the-main-thread.com/p/quarkus-rest-client-header-masking) | 21 | 3.35.1 | ✅ 4/4 | ![Build passing](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/myfear/the-main-thread/badges/connecthub-client-masking.json) |
+| **[countdown-orchestrator](https://github.com/myfear/the-main-thread/tree/main/countdown-orchestrator)** | [Article](https://www.the-main-thread.com/p/quarkus-global-new-year-orchestrator-tutorial) | 25 | 4.0.2.1 | — | ![Build no result](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/myfear/the-main-thread/badges/countdown-orchestrator.json) |
 | **[credit-audit](https://github.com/myfear/the-main-thread/tree/main/credit-audit)** | [Auditing with Hibernate Envers](https://www.the-main-thread.com/p/quarkus-hibernate-envers-audit-trail-java) | 21 | 3.30.5 | — | ![Build passing](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/myfear/the-main-thread/badges/credit-audit.json) |
 | **[cryostat-demo](https://github.com/myfear/the-main-thread/tree/main/cryostat-demo)** | [JVM profiling with Cryostat](https://www.the-main-thread.com/p/kubernetes-jvm-profiling-cryostat) | 25 | 3.35.2 | — | ![Build passing](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/myfear/the-main-thread/badges/cryostat-demo.json) |
 | **[crypto-dashboard](https://github.com/myfear/the-main-thread/tree/main/crypto-dashboard)** | [Live prices with RedisTimeSeries](https://www.the-main-thread.com/p/real-time-crypto-dashboard-java-quarkus-redis-timeseries) | 25 | 3.30.8 | — | ![Build passing](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/myfear/the-main-thread/badges/crypto-dashboard.json) |
@@ -236,6 +237,7 @@ Follow the setup instructions in each project or article to run them locally.
 | **[agent-memory-storage](https://github.com/myfear/the-main-thread/tree/main/agent-memory-storage)** | [Versioned memory for IBM Bob](https://www.the-main-thread.com/p/agent-memory-storage-ibm-bob) (Planned) |
 | **[apple-fm-java](https://github.com/myfear/the-main-thread/tree/main/apple-fm-java)** | [Apple Foundation Models in Java](https://www.the-main-thread.com/p/apple-foundation-models-java) |
 | **[bazel-rest-jackson](https://github.com/myfear/the-main-thread/tree/main/bazel-rest-jackson)** | [Building a REST API with Bazel](https://www.the-main-thread.com/p/bazel-quarkus-build) |
+| **[blood-for-java-developers](https://github.com/myfear/the-main-thread/tree/main/blood-for-java-developers)** · Java 25 · Quarkus 4.0.2.1 | [Article](https://www.the-main-thread.com/p/blood-for-java-developers) |
 | **[bob-acp-zed](https://github.com/myfear/the-main-thread/tree/main/bob-acp-zed)** | [IBM Bob in Zed with ACP](https://www.the-main-thread.com/p/bob-acp-zed) |
 | **[bob-code-review-graph](https://github.com/myfear/the-main-thread/tree/main/bob-code-review-graph)** | [Benchmarking code-review-graph](https://www.the-main-thread.com/p/ibm-bob-code-review-graph-benchmark) |
 | **[bob-jbang-escape-room](https://github.com/myfear/the-main-thread/tree/main/bob-jbang-escape-room)** | [A JBang escape room for Bob](https://www.the-main-thread.com/p/ibm-bob-jbang-java-harness-hooks) |

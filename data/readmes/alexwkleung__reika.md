@@ -20,7 +20,7 @@
 
 ![Reika fixing a retry helper and its test with a local model](docs/demo.gif)
 
-<sup>A real local run of Qwen3.6 35B A3B (Unsloth UD-IQ2_M) via llama.cpp, sped up 3×. The model fixes its own indentation, adds a test for the delays, and the tests pass on the first run.</sup>
+<sup>A real local run of Qwen4 35B A3B (Unsloth UD-IQ2_XXS) via llama.cpp. The recording is played back at 3× speed. The model makes the change, adds an optional cap on the delay that wasn't asked for, writes two tests, and they pass on the first run.</sup>
 
 Reika is a coding agent CLI for local and hosted models. It was designed around small local models first (8B–35B, often at Q2–Q4, on a 16–64k context window), so it is careful with context, fails gracefully, and tells you when it's stuck. It doesn't make a small model smarter, but it makes working with one less frustrating.
 
@@ -77,7 +77,7 @@ Prefer a window to a terminal? `reika web` serves the same agent to a browser ta
 
 ## Common configuration
 
-Set these in your shell, a project `.env`, or `~/.config/reika/.env` (in that order of precedence). The full list, experimental flags, and multi-model profiles are in [docs/configuration.md](docs/configuration.md).
+Set these in your shell, a project `.env`, or `~/.config/reika/.env` (in that order of precedence) — though a project `.env` is ignored for the endpoint, key and approval keys here (and for the sandbox and MCP settings), which are read only from your shell or `~/.config/reika/.env`. The full list, experimental flags, and multi-model profiles are in [docs/configuration.md](docs/configuration.md).
 
 | Key                    | Default                    | What                                                                                  |
 | ---------------------- | -------------------------- | ------------------------------------------------------------------------------------- |

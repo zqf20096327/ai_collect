@@ -199,6 +199,12 @@ Configure your client to run `pamyat mcp` (or `python -m pamyat.mcp_server`). Se
 6. **Fusion** — hybrid search combines FTS5 and vectors with Reciprocal Rank Fusion (RRF).
 7. **Summaries** — through a local Ollama instance, with fixed skimmable Arabic sections.
 
+## Privacy
+
+- Chat data stays on your device. The database file is created with mode `0600` (owner-only).
+- No network access is made except to a local Ollama instance on `localhost`.
+- Disk encryption (BitLocker/FileVault) is recommended for the database file.
+
 ## Commands
 
 | Command | Description |

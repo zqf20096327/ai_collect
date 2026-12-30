@@ -12,7 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://danielfullsite.github.io/memora-checks/try/#en"><strong>Try one question</strong></a> · No install or account. Compare two rankings with anonymous IDs and save the pair for your next update.
+  <a href="https://danielfullsite.github.io/memora-checks/try/#en/one"><strong>Try one question</strong></a> · <a href="https://danielfullsite.github.io/memora-checks/try/#en/resume">Reopen a saved pair</a><br>
+  Compare two rankings in your browser with anonymous IDs. No install or account.
 </p>
 
 <p align="center">
@@ -36,7 +37,7 @@
 <details>
 <summary>Check one change in your own app · free pilot</summary>
 
-Already have search results from two versions? [Open the demo](https://danielfullsite.github.io/memora-checks/try/#en) and choose **Try one question**. No install or new searches needed.
+Have results from two versions? [Compare one question](https://danielfullsite.github.io/memora-checks/try/#en/one) with the rankings you already have. [See an example](https://danielfullsite.github.io/memora-checks/try/#en).
 
 1. Pick one question and a verified source. Give each document the same alias in both runs.
 2. Enter the rankings and set `k` to the number of results your app uses. For example, with `k = 2`, source `D2` drops out when `D2 D1 D3` becomes `D1 D3 D2`.

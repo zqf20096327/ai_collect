@@ -197,13 +197,15 @@ dynalm models --available                                                       
 - **Rerankers** (`/v1/rerank`, llama.cpp-compatible, CPU): Qwen3-Reranker (`qwen3-reranker:0.6b`,
   `qwen3-reranker:4b`) and BERT cross-encoders such as ms-marco-MiniLM
   ([docs/perf/embed-rerank-2026-12.md](docs/perf/embed-rerank-2026-12.md)).
-- **Image input** (CPU): Qwen3-VL, Qwen4-35B-A3B and Gemma 4 with their mmproj files (`--mmproj`,
-  `--image`, `image_url` data URLs).
+- **Image input** (CPU): Qwen3-VL, Qwen4-35B-A3B and Gemma 4 (E2B, E4B, 12B; 31B not checked) with their mmproj
+  files (`--mmproj`, `--image`, `image_url` data URLs).
 - **Speech to text** (`dynalm transcribe`, `/v1/audio/transcriptions`, CPU): Whisper, including
   large-v3-turbo, from whisper.cpp's `ggml-*.bin` files; NVIDIA Parakeet TDT (`parakeet-tdt-0.6b-v3`)
   and Cohere Transcribe 2.0 from their Hugging Face folders.
 - **Text to speech** (`dynalm speak`, `/v1/audio/speech`, CPU): Kokoro-82M from its PyTorch
   checkpoint and voice files, with English text through a port of misaki's lexicon rules.
+  Qwen3-TTS 12 Hz CustomVoice (1.7B) from its Hugging Face folder: 9 built-in speakers, 10
+  languages and style instructions.
 - **Audio input** (CPU): Gemma 4 E2B / E4B with their mmproj (`--audio`, `input_audio` parts).
 - **File formats:** GGUF, Hugging Face SafeTensors, GPTQ and AWQ.
 - **Quantizations:** Q2_K to Q8_0, IQ1_S, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_NL, IQ4_XS,

@@ -14,7 +14,7 @@ description: An independent framework based on the HVE methodology for coordinat
   workflows, gates, and project state using official metadata and artifacts from authoritative
   sources. The self-contained GitHub Copilot plugin includes the HVE Squad framework and the
   HVE Core components pinned for that release; HVE Core is an upstream artifact source, not the
-  parent framework. The opt-in Squad Connection Setup agent previews external binding writes and
+  parent framework. The opt-in Squad Connection Setup skill previews external binding writes and
   applies them only after explicit confirmation. The APM package remains available as a
   repository-local fallback.
 </p>
@@ -50,7 +50,9 @@ I need to modernize two applications owned by different teams. Help me choose th
 The advisory-only Coach reads current installed code, entrypoint contracts, and documentation rather
 than following a frozen feature checklist. It recommends the simplest sufficient setup, identifies
 essential and optional inputs, and gives a detailed, source-cited runbook: where to act, which agent to
-select, exact messages or commands, expected outputs, approvals, and how to resume. Ask about any
+select, exact messages or commands, expected outputs, approvals, and how to resume. It teaches you how
+to ask the Squad Coordinator or Squad Federation Coordinator and leaves the team (profile and packs) to
+them: they propose it from your project and request, and you confirm it. Ask about any
 shipped capability; the Coach discovers its workflow from source without needing a charter update.
 It reads existing state but never initializes, dispatches, changes configuration, or migrates it.
 
@@ -184,7 +186,8 @@ with that release and contains no MCP server registration.
 
 The APM fallback uses **APM CLI 1.0.0** with releases containing the dependency-alias fix.
 Older Squad releases still require their documented APM version; upgrading the CLI alone
-does not fix an old package manifest.
+does not fix an old package manifest. On Windows, older APM CLIs also fail on this
+release's long file paths.
 
 ```powershell
 apm --version  # must report 1.0.0

@@ -14,12 +14,14 @@ curl -fsSL https://raw.githubusercontent.com/nicedreamzapp/claude-code-local/mai
 
 That's the Mac and Linux install. Windows is [one PowerShell line](#-on-linux-or-a-windows-pc). When Claude runs out, type `exit` to leave Claude Code, then type `keep going` in the same terminal, and your conversation carries on with a local model.
 
+**If it saved your session, [give it a ⭐](https://github.com/nicedreamzapp/claude-code-local/stargazers) and [follow me](https://github.com/nicedreamzapp) for the next one.**
+
 **How-to guides and docs: [nicedreamzapp.github.io/claude-code-local](https://nicedreamzapp.github.io/claude-code-local/)**
 
 <!-- live-stats:start -->
 
-⭐ **3,979** stars across all my GitHub repos ([github.com/nicedreamzapp](https://github.com/nicedreamzapp)) · ⬇️ **128,202** downloads across all my Hugging Face models ([huggingface.co/divinetribe](https://huggingface.co/divinetribe))<br>
-This repo: ⭐ **3,735** stars · models on Hugging Face: [30 MLX builds at huggingface.co/divinetribe](https://huggingface.co/divinetribe) (⬇️ **111,105** of those downloads)
+⭐ **3,988** stars across all my GitHub repos ([github.com/nicedreamzapp](https://github.com/nicedreamzapp)) · ⬇️ **139,039** downloads across all my Hugging Face models ([huggingface.co/divinetribe](https://huggingface.co/divinetribe))<br>
+This repo: ⭐ **3,743** stars · models on Hugging Face: [33 MLX builds at huggingface.co/divinetribe](https://huggingface.co/divinetribe) (⬇️ **121,248** of those downloads)
 
 <!-- live-stats:end -->
 
@@ -212,6 +214,10 @@ bash setup.sh
 
 Setup picks your model, downloads it, installs the server, and puts **`Claude Local.command`** on
 your Desktop. **Double-click it** and you're coding locally. 🎉
+
+**Already run Ollama, omlx or another model server?** Setup can use it instead of downloading a model:
+`bash setup.sh --server http://localhost:11434`. Typing `claude` still gives you your normal Claude.
+[How it works](docs/own-server.md)
 
 ### 🧰 The full kit
 
@@ -593,3 +599,15 @@ Built by **[Matt Macosko](https://x.com/NiceDreamzApps)** in Humboldt, Californi
 📜 **MIT License**, use it however you want. ⭐ **Star the repo if it helped you!**
 
 </div>
+
+<!-- ND-MORE:START -->
+
+---
+
+### More from Nice Dreamz LLC
+
+This project is one of many open source tools, apps and hardware builds from Nice Dreamz LLC.
+
+**[See every project and app →](https://nicedreamzwholesale.com/software/)** · [This project's page](https://nicedreamzwholesale.com/software/claude-code-local/) · [Local AI models](https://nicedreamzwholesale.com/software/local-ai-models/) · [Work with me](https://nicedreamzwholesale.com/software/work-with-me/)
+
+<!-- ND-MORE:END -->

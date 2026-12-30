@@ -113,9 +113,9 @@ dsh plugin --profile <profile> add ./plugins/dsh-memory-panel ./plugins/dsh-auto
 | :--- | :--- | :--- |
 | `cordis.patch.yml` | `%USERPROFILE%\.dsh\profiles\desktop\cordis.patch.yml` | `~/.dsh/profiles/<profile>/cordis.patch.yml` |
 | 数据绝对路径写法 | `D:/dsh-memory/mem_v2.sqlite`（YAML 推荐 `/` 或 `\\`） | `/home/<user>/dsh-memory/mem_v2.sqlite` 或 `/Users/<user>/dsh-memory/mem_v2.sqlite`（须展开绝对路径，勿用 `~`） |
-| `pythonBin` 自动探测 | 留空优先 `%LOCALAPPDATA%\Programs\Python\Python313/312/311\python.exe` 再回退 `python` | 留空默认 `python3` |
+| `pythonBin` 自动探测 | 留空优先 `%LOCALAPPDATA%\Programs\Python\Python313/312\python.exe` 再回退 `python` | 留空默认 `python3` |
 
-- **Python 解释器覆盖**：Windows 与 Linux/macOS 的 venv / Conda 环境均请显式设 `pythonBin` 或 `DSH_PYTHON_BIN`（若 Windows LocalAppData 仅装有 Python 3.11，也请指向 Python `>= 3.12`）。
+- **Python 解释器覆盖**：Windows 与 Linux/macOS 的 venv / Conda 环境均请显式设 `pythonBin` 或 `DSH_PYTHON_BIN`，指向 Python `>= 3.12`（推荐 `3.13`）。
 - **纯 CPU `L3` 配置要点**：保持不配 `modelAssetRoot`，设 `prewarmModels: false`（或 `DSH_MEM_NO_PREWARM=1`，否则默认尝试预热）。
 - **挂载后预期结果**：重启 DSH 后侧边栏出现记忆面板并显示 `就绪 (L3)`，即可在面板中浏览或新增条目，并在跨会话对话中体验自动召回与 `dsh_memory_search`。
 

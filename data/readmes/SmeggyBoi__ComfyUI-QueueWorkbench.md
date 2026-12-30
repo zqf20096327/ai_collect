@@ -33,7 +33,7 @@ runs of the same workflow apart, and fix a queued run without re-queueing it.
   finish time and duration. The detail card shows every output and, for a failed
   run, the error. Queue a run again with ⤴ (same settings, same seed) or remove it
   with ✕. Filter by status, workflow or text in the prompts; pin a run with ☆ to
-  keep it beyond the 200. The history survives restarts.
+  keep it beyond the 200, and show only pinned runs with ☆ in the filter bar. The history survives restarts.
 - **Gallery and viewer.** ▦ in the *History* tab shows the finished runs as a
   grid, one tile per run with its first output (+N when it has more). A tile
   opens its outputs full screen: swipe or use ‹ › / ← → between them, pinch or
@@ -55,8 +55,11 @@ runs of the same workflow apart, and fix a queued run without re-queueing it.
   of the workflow's last five successful runs with the same time settings (steps,
   frames, duration, size, FPS, batch size), else of any of its runs; a workflow
   that never finished has none yet.
-- **Live preview everywhere.** The running row shows the sampler preview, also
-  on devices that didn't queue the run (e.g. your phone on the same server).
+- **Live stage.** While a run goes, its preview sits pinned above the tabs, also
+  on devices that didn't queue it (e.g. your phone on the same server) and for
+  runs queued by timers or scripts, with progress, time left and a big
+  *Interrupt*. Tap the preview to see it full screen and pinch-zoom. See
+  [Live stage](#live-stage).
 - **Optional push notification** via [ntfy](https://ntfy.sh) when a generation
   finishes, with the result attached.
 
@@ -128,13 +131,53 @@ red banner at the top tells you so.
 | Restore after a restart | *Saved from previous session* section: restore one or all, or discard |
 | See finished runs | *History* tab; *Show more* loads older ones |
 | See finished runs as a gallery | ▦ in the *History* tab's filter bar (☰ for the list again). Tap a tile to see its outputs full screen: swipe or ‹ › / ← → between them, pinch or double-tap to zoom, ⬇ to download, Esc or a tap beside the image to close. |
+| Watch the running job | The live stage above the tabs. Tap its top line (or **▾**) to collapse it to a slim bar (remembered per device); **Interrupt** stops the run it shows. |
+| Watch it full screen | Tap the preview in the live stage: pinch or double-tap to zoom, drag to pan, ✕ or Esc to close |
 | Compare two finished runs | *⇄ Compare…* in a run's detail card, then tap the other run (Esc or *Cancel* to stop), or *⇄ vs previous* for the run of the same workflow before it |
 | Run a finished run again | ⤴ on its history row (same seed) |
 | Run a finished run with new seeds | *🎲 New seed* in its detail card, or *🎲 ×* next to a number (1–20) for that many variations. They go to the end of the queue. |
 | Duplicate a queued run with new seeds | *⧉ ×* next to a number in a pending or running run's detail card |
 | Remove a run from the history | ✕ on its history row (output files stay) |
 | Find a finished run | Filters at the top of the *History* tab: status, workflow, and a search over prompts and workflow names. They cover every stored run, not just the loaded ones. |
-| Keep a run for good | ☆ on its history row (★ = pinned). Pinned runs are never trimmed and don't count toward the 200. |
+| Keep a run for good | ☆ on its history row (★ = pinned). Pinned runs are never trimmed and don't count toward the 200. ☆ in the filter bar shows only those; it combines with the other filters. |
+
+### Live stage
+
+While a run goes, the panel pins its preview between the header and the
+*Queue* / *History* tabs. It appears for every run, whichever device or timer
+queued it, stays on both tabs, and goes away a moment after the run ends.
+
+- The top line reads `● Live · <run id> · <workflow name>`. Tapping it (or **▾**)
+  collapses the stage to a slim bar with just the progress, and tapping the bar
+  opens it again; the choice is remembered on that device. The slim bar has no
+  *Interrupt*, so a tap meant to open the preview can't stop the run.
+- Under the preview: a progress bar with the time left (from the estimates),
+  or the current node and step, and a full-width **Interrupt** that stops the
+  run shown. Video previews animate only where they send every frame of a
+  step: Video Helper Suite's animated previews, the WanVideo wrapper and
+  KJNodes' *Model Preview Override* (at most 50 frames, spread over the clip).
+  Core ComfyUI's video previews show one frame per step.
+- **Tap the preview for the full-screen view.** It keeps updating live and zooms
+  like the gallery viewer (pinch or double-tap, drag to pan). Progress and a big
+  *Interrupt* sit at the bottom, and it also works when the panel closes under
+  it. When the run ends it stays on the last frame and its label changes to
+  *Finished*, *Interrupted* or *Failed*, so a zoomed-in look isn't taken away;
+  a run that starts meanwhile takes it over. ✕ or Esc closes it.
+
+### Sharp previews
+
+Core ComfyUI's default is `--preview-method none` (no previews); `auto` and
+`latent2rgb` give a blurry latent preview. For sharp ones, start ComfyUI
+with `--preview-method taesd` (or set the frontend's *Live preview method* to
+`taesd`; `default` follows the launch option) and put the matching TAE decoders
+in `models/vae_approx`. ComfyUI picks the decoder from the model's latent
+format by file name, so keep the original file names. A model without its
+decoder in that folder falls back to the blurry preview and logs a warning.
+Restart ComfyUI after changing the launch option.
+
+Video Helper Suite's animated previews need a fix to work with video TAE
+decoders. Until VHS has one, turn its animated previews off if runs fail with
+a sharp preview method.
 
 ### How editing works
 
@@ -144,9 +187,10 @@ red banner at the top tells you so.
 - **Update** applies the edit only if the server accepts the whole graph, with
   every output valid. Otherwise you get an error naming the node, and the tab
   stays open.
-- Other queued runs of the same workflow are offered only where they still have
-  the *old* value. Changing a seed never spreads, while fixing a typo in a shared
-  prompt reaches every run that has it.
+- Other queued runs of the same workflow that still have the *old* value are
+  ticked, so fixing a typo in a shared prompt reaches every run that has it. Runs
+  with their own value, or from another workflow with the same node, are listed
+  unticked: tick them to overwrite theirs. Changing a seed never spreads.
 - Adding or removing nodes or links applies to the edited run only.
 - If the run starts while you're editing, you can queue your edit as a new run
   or keep the tab as a copy.
@@ -160,7 +204,7 @@ Push notifications are off unless you configure an ntfy topic. Copy
 |---|---|
 | `ntfy_url` | Full topic URL, e.g. `https://ntfy.sh/my-secret-topic` or your own server |
 | `public_url` | The address your phone uses to reach ComfyUI. If set, the notification attaches the finished file and gets a *Save* button that downloads it to your phone. |
-| `ntfy_quiet_seconds` | Waits this long after the last finished run before notifying. Workflows that finish in several passes then send one notification for the final file. Default 90. The *Queue finished* summary (two or more runs) waits for the queue to stay empty this long. |
+| `ntfy_quiet_seconds` | Waits this long after the last finished run before notifying. Workflows that finish in several passes then send one notification for the final file. Default 90; `0` notifies right away, once per run. Unfinished passes of a VHS meta-batch never notify. The *Queue finished* summary (two or more runs) waits for the queue to stay empty this long. |
 | `oom_retry` | Queue a run again once, at the front, when it fails because the GPU ran out of memory. Never twice, not while the queue is paused. Only runs queued from the ComfyUI page; runs queued by scripts or the API are left to the script. Not for VHS meta-batch runs. Default `true`. |
 
 Environment variables `QUEUE_WORKBENCH_NTFY_URL` and

@@ -315,7 +315,7 @@ Liny 使用 [MIT 许可证](LICENSE)。第三方运行时、客户端、模型�
 [linux-x]: https://github.com/laolin5564/Liny/releases/download/v2.2.2/Liny-2.2.2-Linux-x64.tar.gz
 [linux-a]: https://github.com/laolin5564/Liny/releases/download/v2.2.2/Liny-2.2.2-Linux-arm64.tar.gz
 [apk]: https://github.com/laolin5564/Liny/releases/download/v2.2.2/Liny-Android-2.2.1-3-test.apk
-[ipa]: https://github.com/laolin5564/Liny/releases/download/v2.2.2/Liny-iPhone-2.2.0-11-unsigned.ipa
+[ipa]: https://github.com/laolin5564/Liny/releases/download/ios-v2.2.3/Liny-iPhone-2.2.3-12-unsigned.ipa
 [relay]: https://github.com/laolin5564/Liny/releases/download/v2.2.2/Liny-2.2.2-Relay.zip
 [demo]: https://github.com/laolin5564/Liny/releases/download/v2.2.2/Liny-2.2.2-Demo.zip
 [sums]: https://github.com/laolin5564/Liny/releases/download/v2.2.2/SHA256SUMS

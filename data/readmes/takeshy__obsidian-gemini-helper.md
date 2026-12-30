@@ -157,6 +157,8 @@ Select text in a note and focus an empty chat input to insert `{selection}` auto
 
 Attach files directly: Images (PNG, JPEG, GIF, WebP), PDFs, Text files, Audio (MP3, WAV, FLAC, AAC, Opus, OGG), Video (MP4, WebM, MOV, AVI, MKV)
 
+Attaching a file or pasting an image inserts a reference such as `[Image 1]`, `[PDF 1]` or `[File 1]` at the cursor. For example, ask `Compare [Image 1] with [Image 2]`. Select an attachment chip to insert its reference again. Removing the chip also removes its references from the draft.
+
 Gemini can use an earlier PDF or image through its conversation ID. When the plugin resends local history, it includes attachments from the messages within the replay limit.
 
 **Past messages to resend (0-99)** sets how many earlier messages the plugin includes when sending local history. At **0**, Gemini receives only the current message and its attachments, without a previous interaction ID. At **1–99**, Gemini Interactions uses the latest assistant response’s ID when available, even if the conversation exceeds the selected count. This also applies when a turn uses automatic tool and skill selection or native Google Search has disabled local autosave for the chat.
@@ -710,6 +712,10 @@ Dashboard functionality is provided by the separate [Dashboard Hub](https://gith
 Existing `.dashboard` files remain compatible. See the [Dashboard Hub documentation](https://github.com/takeshy/obsidian-dashboard-hub/blob/main/docs/dashboard.md) for dashboard features, widgets, storage, and schema.
 
 ---
+
+# Accounting integration
+
+Configure Gemini Decision 2 in Gemini Helper. In Accounting, open **Settings → Accounting → Decisions API**, choose the model and account, then save. The plugin can classify manual entries, receipt items and CSV descriptions. Gemini Helper handles the API request and keeps the key. Classification may incur charges. You can use this integration without installing Discussion Hub.
 
 # Discussion Hub Integration
 

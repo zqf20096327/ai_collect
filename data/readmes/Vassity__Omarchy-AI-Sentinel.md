@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://omarchy.org"><img src="https://img.shields.io/badge/Omarchy-Plugin%20v1-8b5cf6?style=flat-square&logo=archlinux&logoColor=white" alt="Omarchy Plugin v1" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-1.5.0-38bdf8?style=flat-square" alt="Version 1.5.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-1.5.1-38bdf8?style=flat-square" alt="Version 1.5.1" /></a>
   <a href="https://github.com/777Business/Omarchy-AI-Sentinel/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/777Business/Omarchy-AI-Sentinel/tests.yml?branch=main&style=flat-square&label=Tests" alt="Tests" /></a>
   <img src="https://img.shields.io/badge/GPU-NVIDIA%20CUDA%20%26%20AMD%20ROCm-10b981?style=flat-square&logo=nvidia&logoColor=white" alt="NVIDIA & AMD ROCm" />
   <img src="https://img.shields.io/badge/Platform-Linux%20%2F%20Wayland-475569?style=flat-square&logo=linux&logoColor=white" alt="Linux / Wayland" />
@@ -210,7 +210,8 @@ Managed from the in-panel **+ Add Preset** form or stored at `~/.config/omarchy-
 | :--- | :--- | :--- |
 | `OLLAMA_HOST` | Ollama API base URL | `http://127.0.0.1:11434` |
 | `LLAMA_ROUTER_PORT` | Dynamic llama-router health/unload port (1–65535) | `11435` |
-| `STRATA_PRESET_PATH` | Optional Strata preset used by `scripts/dsh-local-strata` | `~/.config/strata/launch-presets/compact-128k-2.json` |
+| `STRATA_PRESET_PATH` | Optional Strata preset used by `scripts/dsh-local-strata` | `~/.config/strata/launch-presets/<preset>.json` |
+| `STRATA_API_KEY_ENV` | Optional env var name exported by `scripts/dsh-local-strata` | Default Strata local key env var |
 
 ---
 
@@ -242,10 +243,12 @@ Omarchy-AI-Sentinel/
 │   ├── ai-ctl.py                # Safe action dispatcher & in-process diagnostics builder
 │   └── dsh-local-strata         # Optional Strata API key wrapper for DeepSeek Harness
 ├── tests/
-│   └── test_ai_sentinel.py      # 27 stdlib unit & QML safety regression tests
-├── .github/workflows/tests.yml  # GitHub Actions CI matrix (Python 3.12 / 3.13)
+│   └── test_ai_sentinel.py      # 45 stdlib unit & QML safety regression tests
+├── .github/workflows/tests.yml  # GitHub Actions CI matrix (Python 3.12–3.14 + gitleaks)
+├── .gitleaksignore              # Narrow allowlist for historical test-fixture false positive
 ├── CHANGELOG.md                 # Release history
 ├── CONTRIBUTING.md              # Contributor & backend integration guide
+├── SECURITY.md                  # Security policy & threat boundaries
 └── LICENSE                      # MIT License
 ```
 
@@ -259,8 +262,10 @@ Because AI Sentinel can start and stop background processes, it enforces strict 
 - **Protected system process list** — refuses to signal compositors, shells, browsers, editors, portals, audio daemons, init, itself, or processes owned by another UID.
 - **Allowlisted systemd units** — only stops recognized AI unit prefixes and blocks desktop/session unit keywords.
 - **Plain-text QML rendering** — every plugin-owned `Text` element explicitly sets `textFormat: Text.PlainText`, and dynamic bar tooltips pass through `neutralizeMarkup()`.
-- **Secret redaction** — API keys, bearer tokens, HF tokens, and URL credentials are masked before display, and diagnostic exports omit command lines and model paths.
-- **Private atomic state** — history (`events.json`, capped at 100 entries), health transitions, and custom presets are written atomically with `0600` permissions.
+- **Secret redaction** — API keys, bearer tokens, HF tokens, and URL credentials are masked before display, in stored event logs, and in diagnostics exports (which also omit command lines and redact local home paths).
+- **Private atomic state** — history (`events.json`, capped at 100 entries), health transitions, and custom presets are serialized with `fcntl.flock` and written atomically with `0600` permissions.
+
+See [SECURITY.md](SECURITY.md) for the full threat model and vulnerability reporting instructions.
 
 ---
 

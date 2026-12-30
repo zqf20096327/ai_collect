@@ -16,7 +16,7 @@ Zero native dependencies in either SDK. Cryptography runs server-side.
 ## Install
 
 ```bash
-pip install asqav            # Python 3.10+
+pip install asqav            # Python 3.11+
 npm install @asqav/sdk       # Node 20.19 through 20.x, or 22.12 and later
 ```
 
@@ -205,7 +205,7 @@ same corpus.
 ## CI
 
 Every push to `main` and every pull request. Only the language whose source changed is
-tested: pytest on Python 3.10/3.11/3.12, npm test on Node 20/22; a `conformance/` change runs
+tested: pytest on Python 3.11/3.12, npm test on Node 20/22; a `conformance/` change runs
 both. The aggregator job `ci-ok` is the single required status check.
 
 `asqav doctor` validates configuration and connectivity in any environment with
@@ -264,8 +264,9 @@ instance of that residual shape.
 
 | Integration | Coverage class | Tier |
 |---|---|---|
-| asqav-claude-code | harness_enforced | Strong |
+| asqav-claude-code | harness_enforced (observe-only) | Detectable |
 | asqav-pi | harness_enforced | Strong |
+| asqav hook pretool (SDK CLI) | harness_enforced | Strong |
 | asqav-google-adk | framework_callback (blocking) | Bounded |
 | asqav-crewai | framework_callback (blocking with fail_closed) | Bounded |
 | asqav-crewai-guardrail | framework_callback (fail-closed) | Strong |
@@ -294,10 +295,10 @@ instance of that residual shape.
 | asqav-kaibanjs | passive | Detectable |
 | asqav-attio | passive | Detectable |
 
-Only 8 of the 29 can actually stop an action; the rest sign after the fact.
+Only 14 of the 30 can actually stop an action; the rest sign after the fact.
 Half the table observes. Read the class column, not the logo wall. (The SDK's
 own adapters carry per-adapter classes under Capture coverage below; this table
-covers the 29 distribution integrations.)
+covers the 29 distribution integrations plus the SDK pretool hook.)
 
 ## Ecosystem
 

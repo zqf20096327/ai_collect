@@ -36,7 +36,7 @@ through OpenAI- and Anthropic-compatible APIs with a built-in monitoring dashboa
 > between versions.
 
 - **Tiered expert offloading:** hot experts in GPU memory, most of the rest in a pinned RAM arena computed by SIMD
-  CPU kernels, the least used read from NVMe on demand; a second GPU can hold more experts.
+  CPU kernels, the least used read from NVMe on demand; up to three more GPUs can hold experts (past the second: experimental).
 - **Exact routing:** every token runs the experts the router selected; options that change this are opt-in.
 - **Long context:** up to 1,048,576 tokens for DeepSeek V4.1 Flash and 524,288 for Qwen4-35B-A3B.
 - **Many weight formats:** ggml IQ and K-quants, T16 and EXL3 trellis experts, mixed per expert and per projection,
@@ -60,7 +60,7 @@ The family is detected from the model file. All serve images, Chat Completions a
 
 - Linux on x86-64 with AVX2 and FMA; AVX-512 and AVX-VNNI kernels are used when the CPU has them.
 - An NVIDIA GPU with at least 24 GB of memory (the default build covers compute capability 8.6-8.9 and 12.x), the
-  CUDA Toolkit 13 with a matching driver, and Rust 1.85 or newer.
+  CUDA Toolkit 13 with a matching driver, and Rust 1.89 or newer.
 - System RAM for the experts that do not fit on the GPU: about 128 GB for DeepSeek V4.1 Flash at 2 to 3 bits per
   weight, about 96 GB for Qwen3.8-Flash-Next. A fast NVMe SSD with room for the weights.
 

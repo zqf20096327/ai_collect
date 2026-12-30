@@ -303,8 +303,8 @@ kernel column](docs/svm.md#which-column-casts-the-deciding-vote), [predict which
 wins a tie](docs/svm.md#which-class-wins-a-tie) or [move a zero-weight
 row](docs/svm.md#can-moving-an-unused-row-change-a-prediction).
 
-To enable the 4 optional FerroLearn-backed estimators (Gaussian
-mixtures, `AdaBoost*`), `SVC` and `NuSVC` probability calibration and L1 or Crammer–Singer `LinearSVC`
+To enable the two optional FerroLearn-backed Gaussian mixture estimators,
+`SVC` and `NuSVC` probability calibration, dense `SAMME.R` and L1 or Crammer–Singer `LinearSVC`
 training, install OpenBLAS (`brew install openblas` on macOS or
 `sudo apt install libopenblas-dev` on Debian/Ubuntu) and build with
 `maturin develop --release --features full`.
@@ -330,6 +330,13 @@ classifiers to bound batch size.
 Try [moving a sensor's zero](docs/scaling.md#should-moving-the-zero-change-a-slope)
 to see why centering matters.
 Both require `alpha > 0` and report `n_iter_`, `dual_gap_` and `converged_`.
+For multiple targets, call `fit_multiple(&x, &y, weights)` in Rust or
+pass a matrix to Python `fit`. Each target has its own coefficients and
+stopping test. The solver prepares the features once and reuses one
+residual vector. Compare [independent and joint penalties](tests/multi_coordinates.rs).
+With two or more targets, Python reports a list of iteration counts
+and a vector of dual gaps. `converged_` is true if every fit converged.
+
 For `ElasticNet(l1_ratio=0)`, the equivalent ridge penalty is `alpha * n_samples`
 because the two estimators scale the squared error differently.
 
@@ -425,9 +432,12 @@ conventions with `SgdPenalty::ReferenceElasticNet` and
 both Rust and the bindings keep the [arithmetic average](tests/test_stochastic.py);
 the reference can overwrite it on a later batch.
 
-`DBSCAN` clusters dense and sparse Euclidean rows without choosing a
+`DBSCAN` clusters dense and sparse rows without choosing a
 cluster count. Rust `fit_predict` returns labels; `partition(&x, Some(&w))`
-also gives core row indices and a cluster count. Python `fit` copies
+also gives core row indices and a cluster count. Both use Euclidean
+distance. For [other distances](docs/sample-weights.md#how-far-is-the-border),
+use `partition_with_metric(&x, DistanceMetric::Manhattan, Some(&w))`
+or `DBSCAN(metric="manhattan")` in Python. Python `fit` copies
 the core rows into `components_`. [Add a missingness flag](docs/sample-weights.md#can-a-missingness-flag-turn-a-border-point-into-noise)
 to see a border point become noise (`-1`) under signed weights.
 Neighborhoods are queried on demand. Workspace grows with the row count
@@ -461,6 +471,13 @@ For streaming data, `RidgeStats` keeps just the centered cross-products.
 `RidgeClassifier` fits signed targets (−1 or +1), with one margin in
 binary problems and one per class otherwise. [Weighted examples →](tests/ridge.rs)
 
+For overlapping labels, pass a dense matrix of zeros and ones to Python
+`fit` or Rust `fit_multilabel`. Each label gets its own margin. A row can
+receive several labels or none: only strictly positive margins count.
+With `balanced`, a row's weight includes the inverse-frequency factor
+for every label column. Constant columns contribute a factor of one.
+See [multilabel ridge tests](tests/multilabel_ridge.rs).
+
 `RidgeCV` and `RidgeClassifierCV` default to leave-one-out validation.
 One eigendecomposition of the smaller of the feature and sample Gram
 matrices gives all deleted residuals, across all penalties and targets.
@@ -468,7 +485,8 @@ Set `store_cv_results` to retain the individual squared errors, or
 `alpha_per_target` to tune each regression target independently.
 For large sparse problems where both dimensions exceed 8,192, use
 `cv: Some(5)` to fit with matrix-free LSQR on each fold. Fold scores use
-R² for regression and accuracy for classification.
+R² for regression and accuracy for classification. Multilabel problems
+use ordinary K-fold splits and count a row only if every label matches.
 
 ## 🎯 Shared feature selection for related targets
 
@@ -627,9 +645,11 @@ or inspect the [weighted fits and optimality checks](tests/glm.rs).
 
 ## 🔎 Neighbors and outliers
 
-`NearestNeighbors` defaults to Euclidean distance. Try [changing the closest
+`NearestNeighbors`, the k and radius estimators and `LocalOutlierFactor`
+default to Euclidean distance. Try [changing the closest
 row](docs/fitted-state.md#can-one-setting-reverse-the-nearest-neighbor)
-with `metric="manhattan"`. Low-dimensional dense rows can use a KD-tree.
+with `metric="manhattan"`. In Rust, pass the fitted index to `fit_index`
+or `fit_multiple_index`. Low-dimensional dense rows can use a KD-tree.
 If either input is sparse, the search scans rows without expanding them.
 Try [an unseen word and an empty document](docs/fitted-state.md#what-is-the-nearest-document-to-an-unseen-word).
 Omit `X` in `kneighbors` or `radius_neighbors`
@@ -637,6 +657,13 @@ to exclude each training row from its own neighborhood. The graph methods
 and both neighbor transformers return SciPy CSR matrices, including explicit
 zero distances for duplicates. [Reference checks](tests/test_neighbors.py)
 cover search, radius classification and regression, and local density ratios.
+
+For several targets, the k and radius classifiers and regressors reuse
+one fitted index and one search per query row. Use `fit_multiple` or
+`fit_multiple_sparse` in Rust, or pass a target matrix to Python `fit`.
+Each classification output has its own sorted classes. For example,
+[two targets with two and three classes](tests/multi_neighbors.rs) give
+two probability matrices with different widths.
 
 ```python
 from sklearn_rust import LocalOutlierFactor
@@ -759,6 +786,17 @@ gets a prediction using only trees that skipped it. Check `oob_counts_` for
 rows without votes. The [forest lab](https://dmoliveira.github.io/scikit-learn-in-rust/#models/forest)
 uses [32 trees trained in Rust](examples/forest_surface.rs) when the site is built.
 
+For a matrix of targets, use `fit_multiple(&x, &y, weights)` in Rust or
+`fit(X, y)` in Python. Each tree chooses a single partition by averaging
+impurity across the outputs. For example, given input columns `a` and `b`
+and targets `[a, b, 4 + b]` on the four equally weighted binary input pairs,
+a depth-one tree chooses `b`. Its prediction for `a` is the mean `0.5` in
+regression and the smaller tied class `0` in classification.
+[`predict_proba` returns one matrix per output](tests/multi_trees.rs).
+Forest members share the draw across outputs. Python supports out-of-bag
+scores for multiple regression targets and for multilabel indicators with
+equal class counts. Check [the shapes and scoring examples](tests/test_multi_trees.py).
+
 These eight estimators accept dense or CSR inputs in Rust, and dense or
 SciPy sparse inputs in Python. You can train on one layout and query with
 the other. Dense NaNs follow learned branches. Sparse values must be
@@ -792,6 +830,17 @@ across stages and classes. Use `staged_predict` to evaluate each stage on
 validation rows after a single fit. The iterator keeps the query in its
 original dense or CSR form and shares the fitted trees. [Compare every stage to
 scikit-learn](tests/test_boosting.py) or [explore the same grid as the forest](https://dmoliveira.github.io/scikit-learn-in-rust/#models/boosting).
+
+`AdaBoostClassifier` uses discrete SAMME with weighted stumps.
+`AdaBoostRegressor` draws rows with replacement and returns a weighted
+median of the tree predictions. In Rust and both Python builds, fit
+either estimator on finite dense or CSR rows. The splitter shares one
+column index across rounds. Repeated row IDs count separately toward
+the minimum leaf size, even when they refer to the same reading.
+[Follow an R2 draw](tests/sparse_adaboost.rs) or [compare the fitted
+rounds with scikit-learn](tests/test_adaboost.py). Tree split ties can
+differ between libraries. The older `algorithm="SAMME.R"` still uses
+FerroLearn in the full Python build and requires unweighted dense input.
 
 ## 🗃️ Cluster a stream
 
@@ -1200,23 +1249,51 @@ the problem to a sample-sized matrix with two thin QR factorizations.
 Prediction works through the scores; call `coefficients()` only when you
 need the full targets-by-features matrix. [Wide-input checks](tests/cross_decomposition.rs)
 
+With `serde`, save `PlsModel` or `CrossSvd` to reuse both projections.
+`PlsModel::score_with_sample_weight` computes R² per target with the
+supplied validation weights, then averages over targets. Python accepts
+`score(X, y, sample_weight=w)` on the three regressors.
+[Reload examples](tests/test_cross_decomposition.py)
+
 ## 🧩 Fill missing values
 
-`SimpleImputer` learns means or medians from training rows. `KNNImputer`
-uses a different donor set for each missing column. It compares the
+All three imputers accept `missing_values=-99` in Python if a sensor uses
+`-99` for missing readings. In Rust, call `rule.fit_with_marker(&rows, -99.)`
+for `KNNImputer` and `IterativeImputer`. `SimpleImputer` takes a third
+argument to request indicators: `rule.fit_with_marker(&rows, -99., true)`.
+The default marker is NaN. With a finite marker all readings must be finite.
+
+`SimpleImputer` learns means, medians or the most frequent number in
+each column. With `Strategy::MostFrequent` (`strategy="most_frequent"`),
+the smallest value wins a tie. For example, `[-2, 0, 0, -2]` gives `-2`,
+even if CSR omits both zeros. To use a fixed value, choose
+`Strategy::Constant(-3.)` in Rust or `strategy="constant", fill_value=-3`
+in Python. The constant must be finite. Python defaults to zero.
+For `most_frequent`, Python `SimpleImputer` rejects observed integers
+that would round on conversion to `f64`. This keeps distinct readings
+from being counted as a single value.
+
+`KNNImputer` uses a different donor set for each missing column. It compares the
 coordinates both rows observed, falling back to the training mean if none
 overlap. Each worker keeps at most twice `k` candidates per missing column.
 Use `add_indicator=True` on any of the three imputers to append flags for
 columns that had missing values during training. A missing value in a new
 column at prediction time doesn't change the number of flags. In Python,
 inspect `indicator_.features_` for the corresponding input positions.
-To get just the flags, use `model.indicator_.transform(np.isnan(query))`.
-An independently fitted `MissingIndicator` takes the raw `query` instead.
+To get just the flags, use `model.indicator_.transform(np.isnan(query))`
+for NaNs or `model.indicator_.transform(query == -99)` for that sentinel.
+An independently fitted `MissingIndicator` takes the raw `query`.
+To flag a finite sentinel such as `-99`, use
+`MissingIndicator::fit_with_marker(&rows, -99., false, true)` in Rust or
+`MissingIndicator(missing_values=-99)` in Python. Python object arrays
+also support strings and `None`.
 [Missing-data checks →](tests/imputation.rs)
 
 For numeric CSR or CSC input, `SimpleImputer` and `MissingIndicator` return
-CSC in Python. Only a stored NaN is missing. A blank position counts as
-zero, just like a stored zero. [Try a sparse sensor table](docs/fitted-state.md#what-does-a-blank-sparse-reading-mean)
+CSC by default in Python. Standalone indicators accept `sparse=True` for
+CSC or `False` for dense output on every query. A blank position counts as
+an observed zero, so a sparse marker must be nonzero or NaN.
+[Try a sparse sensor table](docs/fitted-state.md#what-does-a-blank-sparse-reading-mean)
 and see why the flags alone can cost more space in sparse form.
 
 In Python, call `get_feature_names_out()` on a fitted imputer or
@@ -1227,7 +1304,8 @@ empty, `KNNImputer(add_indicator=True)` maps `["age", "height"]` to
 `age` stays first. Unlike scikit-learn 1.10, the wrapper names that retained
 zero column too. [Column order checks →](tests/test_imputation.py)
 
-`IterativeImputer` starts with means or medians. Each round estimates one
+`IterativeImputer` accepts the same four choices for `initial_strategy`.
+`fill_value` sets the constant in Python. Each round estimates one
 column at a time from the current values of the others, using Bayesian ridge
 on rows with an observed target. A fitted chain stores the linear predictors
 in order and replays them on new rows. Use `fit_with_linear` to supply a
@@ -1277,6 +1355,17 @@ row as a set. [Choose the column order](docs/fitted-state.md#can-a-new-column-re
 with `from_classes` in Rust or `classes=` in Python, even before the
 first row arrives.
 
+Pass the CSR output of `MultiLabelBinarizer::transform_sparse` directly
+to [`OneVsRestClassifier::fit_sparse_indicators`](src/multiclass/indicators.rs).
+Use `predict_sparse_indicators` to get the positive labels in the same
+column order and `score_sparse_indicators` to count exact row matches.
+For weighted evaluation, call `score_sparse_indicators_with_sample_weight`
+or `score_with_sample_weight` for dense targets.
+The Rust reduction takes dense features. Python `OneVsRestClassifier.fit`
+accepts dense or sparse indicators and uses the feature formats supported
+by its base estimator. Two indicators mean two independent memberships:
+both can be present or both absent.
+
 For input features, use `OrdinalEncoder` for integer codes or `OneHotEncoder`
 for one indicator block per column. Learn the order on training rows or
 declare it with `from_declared_categories` in Rust or `categories=` in
@@ -1295,6 +1384,12 @@ in Rust to learn the vocabulary and encode the rows. For example,
 Keep IDs as integers: converting `2**63 + 1` and `2**63 + 2` to floats
 before fitting makes them indistinguishable.
 [Try the exact integer and sparse examples →](tests/test_label_sequences.py)
+
+For category counts without a target, Rust `CountEncoder` fits one table
+per feature. `fit_transform_with_folds` counts matching rows outside each
+row's fold. Use `fit_transform_with_folds_weighted` to sum units instead.
+The returned map uses every training fold for future queries.
+[Count parts used on other visits →](docs/sample-weights.md#how-often-was-a-part-used-on-other-visits)
 
 `TargetEncoder::fit_transform` returns a fitted map and cross-fitted
 training features. Each training row uses only targets from other folds.
@@ -1409,8 +1504,8 @@ the same Rust summaries.
 The default Rust build compiles imports for **all 207 paths** in scikit-learn
 1.10.0's [`all_estimators()` snapshot](docs/estimators.json). This includes
 transformers, selectors and meta-estimators. Python bindings export all
-**207 paths** (203 core and pure-Python estimators out of the box, plus
-4 optional FerroLearn-backed estimators when built with `--features full`
+**207 paths** (205 core and pure-Python estimators out of the box, plus
+2 optional FerroLearn-backed estimators when built with `--features full`
 and OpenBLAS).
 
 > [!IMPORTANT]

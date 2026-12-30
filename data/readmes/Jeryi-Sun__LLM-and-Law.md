@@ -75,6 +75,10 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- PatentSim: Improving Global Prior-Art Retrieval with Citation-Informed Embeddings [paper](https://arxiv.org/abs/2612.46361) — Uses patent examiners' X/Y citations to adapt an 8B embedding model for prior-art retrieval. Across 74.2 million English patent families, 41.5% of queries retrieved a cited family in the top 20; citation recall is not a patentability determination.
+
+- The Surface-Similarity Bias in Mind and Machine: A Two-Stage Test of Analogical Retrieval in Criminal Intelligence Reports [paper](https://arxiv.org/abs/2612.46721) — Reranks synthetic criminal-intelligence reports with a local LLM based on shared case structure. Reranking recovered seven of eight retained structural matches in the top seven; two of ten were already lost at first-stage retrieval. No real casework was evaluated.
+
 - AEGIS: On-Device, Reversible Redaction of Client Information in Lawyers' Prompts to Cloud Language Models [paper](https://arxiv.org/abs/2612.43974) — Replaces client identifiers locally before lawyers send prompts to cloud language models, while keeping public legal citations readable. It removed 89.0% of direct identifiers on held-out synthetic prompts; residual disclosure remains possible.
 
 - BASH@GermEval Shared Task 2026: Transformer Ensembles for German Harmful Content Detection in Social Media [paper](https://arxiv.org/abs/2612.36733) — Includes a GermEval subtask classifying German social-media posts using defamation labels defined by Sections 185–187 StGB. The GBERT-Large plus Qwen2.5-7B submission scored 0.76 macro F1 on this subtask; it is not a legal determination.
@@ -559,11 +563,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Better Call Reward: Reward Hacking as Strategic Abstention in Legal Reasoning Models [paper](https://arxiv.org/abs/2610.06439) — Studies reward hacking, abstention and structurally implausible citations in legal reasoning.
 - Not Self-Decidable: LLMs Cannot Draw the Boundary of What an Agent Verifier Can Check [paper](https://arxiv.org/abs/2610.04699) — Models disagree on whether regulatory predicates admit fixed checks; unanimous labels do not by themselves certify safe enforcement.
 - SCM-based Fairness and Faithful Explainability for Legal Document Classification [paper](https://arxiv.org/abs/2610.00045)
-- ContextAdapt: Evaluating Contextual Adaptation and Value Alignment in LLMs [paper](https://arxiv.org/abs/2609.38260)
-- Stale-Document Poisoning: When Outdated Retrieval Overrides Correct Model Answers [paper](https://arxiv.org/abs/2609.31342)
-- Directing large language models to follow the letter or spirit of the law [paper](https://arxiv.org/abs/2609.23083)
-- Beyond Accuracy and Surface Fluency: Risk-Sensitive Evaluation of LLMs for Legal Clause Generation [paper](https://arxiv.org/abs/2609.22127)
-- Benchmarking LLM Compliance with China AI Generated Content Regulations [paper](https://arxiv.org/abs/2609.19989)
-- Before the Arrest: Benchmarking LLMs on Criminal Profiling from Incomplete Evidence [paper](https://arxiv.org/abs/2609.19965)
-- Linguistic Triggers of Gender and Racial Bias in Open-Weight LLMs Applied to Recruitment [paper](https://arxiv.org/abs/2609.18106)
-- Legal LLM Hallucination Should Be
+- ContextAdapt: Evaluating Contextual Adaptation and Value Alignment in LLMs [paper](https://arxiv.org/ab

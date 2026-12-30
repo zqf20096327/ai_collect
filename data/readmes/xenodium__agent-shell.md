@@ -1067,6 +1067,14 @@ For example, to store data under =user-emacs-directory= instead of the project t
 
 This stores data at a path like =~/.emacs.d/agent-shell/home-user-src-myproject/screenshots/=.
 
+Data shared across projects (input history, saved sessions and opened news links) is stored under =shell-maker-root-path=, which defaults to =user-emacs-directory=.  For example, to store it elsewhere:
+
+#+begin_src emacs-lisp
+(setopt shell-maker-root-path "~/.local/state/")
+#+end_src
+
+This stores saved sessions at =~/.local/state/agent-shell/sessions.eld=.
+
 *** Screenshots from clipboard
 
 You can send a screenshot from your clipboard to your shell with =agent-shell-send-clipboard-image=. Call with =C-u= to =agent-shell-send-clipboard-image-to= to select from your shells. Emacs reads the image itself if it can get a PNG off the clipboard. Otherwise, agent-shell relies on external programs to write the image to file. Both are configured in =agent-shell-clipboard-image-handlers=. Preconfigured external programs are
@@ -1367,6 +1375,7 @@ always go to Evil modes if you need to with ~C-z~).
 | agent-shell-qwen-acp-command                     | Command and parameters for the Qwen Code client.                                |
 | agent-shell-qwen-authentication                  | Configuration for Qwen Code authentication.                                     |
 | agent-shell-qwen-environment                     | Environment variables for the Qwen Code client.                                 |
+| agent-shell-remember-sessions                    | Whether to save open sessions and offer to restore them later.                  |
 | agent-shell-screenshot-command                   | The program to use for capturing screenshots.                                   |
 | agent-shell-section-functions                    | Abnormal hook run after overlays are applied (experimental).                    |
 | agent-shell-session-choices-function             | Function to transform the choices offered when starting a shell.                |
@@ -1560,6 +1569,4 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-resume-session                              | Resume an existing agent session by SESSION-ID.                                |
 |                                                       | agent-shell-save-sessions                               | Save the restorable sessions of all shells to FILE.                            |
 |                                                       | agent-shell-save-traffic                                | Save agent shell traffic to a .traffic file and reveal it in `dired'.          |
-|                                                       | agent-shell-send-clipboard-image                        | Paste clipboard image and insert it into `agent-shell'.                        |
-|                                                       | agent-shell-send-clipboard-image-to                     | Like `agent-shell-send-clipboard-image' but prompt for which shell to use.     |
-|                                                       | agent-shell-send-current-file                           | Insert a file into `agent-shell'.                      
+|                                                       | agent-shell-

@@ -33,6 +33,20 @@
 
 如果有一天，楚门决定留下来，你会像他走出去时那样，为他高兴吗？
 
+## 同一份约定，三个明天
+
+居民昨晚约好去广场。复制同一份清晨存档，改变广场的供电情况，看看他们能不能记住约定、重新协商并赴约。
+
+| 无干预 | 停电 5 分钟 | 停电 50 分钟 |
+|---|---|---|
+| 06:15 在广场见面 | 06:20 恢复原约 | 06:25 改在咖啡馆见面 |
+
+在仓库根目录运行 `make town-benchmark-view` 查看对照图，或用 `make town-benchmark` 输出 JSON。安装好[后端依赖](docs/engineering/UNREAL_AUTOMATION.md#离线社会行为基准)后，无需 UE、PostgreSQL 或 API 密钥。
+
+另两组[30 人固定场景](docs/engineering/INTEGRATION_TESTING.md#续谈与营业复议-int-026)分别改变居民能否提起昨日话题，以及咖啡馆延时后有没有晚间顾客。第一组检查相同的三句对话是否真的接续了旧话题。第二组跟踪店员提议、居民表决，以及读档后同一位顾客在 21 点能否买到咖啡。
+
+[世界分支](backend/app/experiments/checkpoint.py) · [记忆来源](backend/app/sim/knowledge.py) · [复现实验](backend/scripts/town_benchmark.py) · [30 人跨日对照与局限](docs/engineering/INTEGRATION_TESTING.md#跨日四组阶段结果)
+
 ## 第一次进镇
 
 完整解压 Windows 试玩包，双击 **TrumanWorld.exe**，选择「开始体验」。也可以选择 **自定义世界 → 6、12 或 30 人 → 选择身份 → 进入小镇**。默认离线运行，无需 API 密钥。顶部随时可切换身份，按 <kbd>P</kbd> 暂停，右上角保存并返回。

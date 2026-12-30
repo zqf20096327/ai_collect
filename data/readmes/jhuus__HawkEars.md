@@ -162,6 +162,11 @@ Use `--bn-overlap` to set the overlap between three-second BirdNET inputs to
 may reduce accuracy. This applies to BirdNET alone and in combinations.
 For example, `hawkears analyze recordings --model-mode bn --bn-overlap 0.5`
 uses a 2.5-second step between inputs.
+Where inputs overlap, HawkEars averages BirdNET logits weighted by the
+duration covering each frame, then converts back to probabilities before
+calibration and blending. Frames covered by one input keep its score.
+The manifest records the pooling method. Earlier BirdNET caches are
+recomputed when you next analyze the audio.
 
 ### Launching the GUI
 
@@ -373,7 +378,8 @@ The `analyze` command requires an input path, supplied either as a positional ar
 * `--exclude <text file>`
     * Path to text file listing common names of classes to exclude. If specified, include all other species. Review the default file in data/exclude.txt, and be sure to specify classes such as Noise and Other, which should always be excluded.
 * `--seg <seconds>`
-    * Specify this if you want fixed-length output labels. Otherwise, variable-length labels are generated.
+    * Specify this if you want fixed-length output labels. Otherwise, variable-length labels are generated. For each species, all model combinations use 75% of the highest frame score and 25% of the second highest in each window. The frames can be nonconsecutive. A one-frame window uses that frame as its pooled score.
+    * In Canada, `--seg 4` automatically applies [window calibration](region-data/canada/README.md#four-second-window-calibration) after pooling and before the confidence threshold. The fit depends on the model combination and number of HawkEars models. BirdNET combinations require one-second overlap. Variable-length labels and frame exports are unchanged.
 * `--min-label-length <seconds>`
     * Exclude variable-length labels shorter than this duration. Must be a positive multiple of 0.25 seconds and cannot exceed `--max-label-length`. Cannot be combined with `--seg`.
 * `--max-label-length <seconds>`
@@ -403,7 +409,7 @@ The following are "flag" options, which are used with no corresponding parameter
 * `--recurse`
     * If specified, process sub-directories of the input directory.
 * `--top`
-    * If specified, show the top scores for the first spectrogram, then stop.
+    * Analyze only the first window of the first recording (3 seconds by default), beginning at `--start` or 0. Show up to 10 peak scores. All models in an ensemble share the same clip and the ranking uses combined frame scores. Scores can differ from full analysis because the models have no surrounding audio. Labels cover only the preview and use recording-relative timestamps. Incompatible with `--rtype frames` and `--songs-only`.
 * `--debug`
     * If specified, turn on debug logging.
 * `--low-band`
@@ -428,6 +434,8 @@ Unless `--quiet` is set, `hawkears analyze` reports four measurements for a succ
 
 ## Configuration
 HawkEars is based on [BriteKit](https://github.com/jhuus/BriteKit/) and extends its [YAML](https://yaml.org/)-based configuration system. The `analyze` command reads `yaml/default.yaml` from the working directory, falling back to the [packaged defaults](install/canada/yaml/default.yaml). It then applies [CPU overrides](install/canada/yaml/default-cpu.yaml) for CPU inference or [Apple Metal overrides](install/canada/yaml/default-mps.yaml) for Metal inference, again preferring files in the working directory.
+
+On MPS, HawkEars uses Core ML by default, including for low-band and songs-only models. This requires Apple Silicon, macOS 14 or later, and matching `.mlpackage` directories beside the checkpoints. Set `infer.coreml` to `false` in your MPS or per-run YAML to use PyTorch MPS instead. BirdCODE and BirdNET always use PyTorch on MPS, including in combined runs.
 
 Any parameters in the audio, infer or misc groups override corresponding BriteKit defaults. The hawkears group contains HawkEars-specific parameters.
 

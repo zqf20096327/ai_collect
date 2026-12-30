@@ -6,7 +6,7 @@
 <p align="center"><strong>The open-source AI workstation for macOS, powered by CODEC</strong></p>
 <p align="center"><em>Your voice. Your computer. Your rules.</em></p>
 <p align="center">
-  <a href="https://avadigital.ai">avadigital.ai</a> · <a href="https://opencodec.org">opencodec.org</a> · <a href="#quick-start">Get Started</a> · <a href="#support-the-project">Support</a> · <a href="#professional-setup">Enterprise</a>
+  <a href="https://avadigital.ai/codec">avadigital.ai/codec</a> · <a href="#quick-start">Get Started</a> · <a href="#support-the-project">Support</a> · <a href="#professional-setup">Enterprise</a>
 </p>
 
 <p align="center">
@@ -373,9 +373,9 @@ The setup wizard handles everything in 9 steps: LLM, voice, vision, hotkeys, Goo
 
 CODEC runs on Windows 11 too (Intel, AMD or Arm processor), without administrator rights and without WSL. Windows 10 is not supported.
 
-- **Works now:** chat, memory, Notes, schedules, Projects, and the skills that need no Mac program.
-- **Comes later:** voice, hotkeys, dictation, browser control, screenshots and running code.
-- **You need a model:** [Ollama](https://ollama.com) on the PC, or the address and key of an OpenAI-compatible service.
+- **Works now:** chat, memory, Notes, schedules, Projects, voice, hotkeys, dictation, browser control, screenshots, and the skills that need no Mac program. Tested on GitHub's Windows machines, not yet on a real laptop.
+- **Comes later:** running code.
+- **You need a model:** [Ollama](https://ollama.com) on the PC, the address and key of an OpenAI-compatible service, or, with 16 GB of memory, CODEC's own small model (3 GB download, slow without a graphics card).
 
 **Install**
 
@@ -402,7 +402,7 @@ The script downloads Python for CODEC alone (22 MB) and the packages, asks for t
 & "$env:USERPROFILE\.codec\python\python.exe" codec_win_supervisor.py quit            # stop CODEC until I open it again
 ```
 
-**Your data** (settings, memory, notes, logs) is in the folder `.codec` in your user folder. Files CODEC saves in Documents or on the Desktop also go to OneDrive when Windows keeps those folders there. **To remove CODEC**, run the last two lines above, then delete CODEC's folder, its two Start menu entries and `.codec`. That deletes your data for good.
+**Your data** (settings, memory, notes, logs) is in the folder `.codec` in your user folder. Files CODEC saves in Documents or on the Desktop also go to OneDrive when Windows keeps those folders there. **To remove CODEC**, run the last two lines above, then delete CODEC's folder, its two Start menu entries, `.codec`, and `AppData\Local\CODEC` in your user folder (CODEC's own browser window with its sign-ins). That deletes your data for good.
 
 If **Smart App Control** is on (Windows Security > App & browser control), Windows may block CODEC, because its programs carry no signature. CODEC does not change that setting.
 

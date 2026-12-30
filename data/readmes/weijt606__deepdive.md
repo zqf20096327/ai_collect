@@ -77,7 +77,7 @@ In any app, **hold the right Option key**, say the task, and let go. A floating 
 - Pick the recognition language from the 🌐 menu at the top of the window (Mandarin, Taiwanese Mandarin, Cantonese, English).
 - The status bar stays with you while the task runs, in whatever app you are in: thinking (with the model's reply as it arrives), the current step, waiting for your confirmation, done, or what went wrong. Press **⌃⌥Esc** to stop.
 
-- Speech is recognized **on your Mac only**. DeepDive refuses to record if your Mac has no on-device model for the language. To get one, turn on Dictation in System Settings → Keyboard and choose the language. Check with `deepdive --voice`.
+- Speech is recognized **on your Mac only**. DeepDive refuses to record if your Mac has no on-device model for the language. On macOS 26 and later, click **Download** in the setup list of the DeepDive window; the model comes from Apple. On older versions, turn on Dictation in System Settings → Keyboard and choose the language. Check with `deepdive --voice`.
 - macOS asks for **Microphone** and **Speech Recognition** permission the first time.
 - **Interrupt at any time:** hold the key while a task is running, and DeepDive stops and listens. Say the new instruction (for example "no, put it in Reminders instead") and it continues from there. Typing into the window while a task runs works the same way.
 - **DeepDive answers in text, on the screen,** and makes no sound: what it is doing while it works, then its reply, which stays up long enough to read (⌃⌥Esc closes it; a very long one is cut there, and the window has all of it). If you also want to hear short fixed phrases ("On it", "Done", "Please confirm"), set `DEEPDIVE_SPEAK=auto` and pick a voice in the ⋯ menu under **Reply Voice**. Replies and screen content are never read aloud.
@@ -120,7 +120,7 @@ DeepDive is a standalone app, so macOS grants its permissions to DeepDive only, 
 - **Voice stays on your Mac:** recognition is on-device only, recordings are never saved or sent, and only the transcript goes to the model, just like a typed task.
 - **Local log only:** `~/Library/Logs/DeepDive/deepdive.log` keeps your tasks and the actions taken, including the labels of what was clicked, with secrets redacted. Text typed for you is logged only as its length; the model's reasoning, questions and summaries and raw API replies are left out. There is no telemetry.
 - **The API key goes to one address only:** https, or http only to this Mac (`localhost`), whichever way it was configured. A redirect to another server is not followed.
-- **Asks before opening an unknown site:** opening a site you did not name in your task (even the site already open, since its page could be the one asking; a short search on Google, Bing or Baidu is fine), opening files in Finder (double-click or Open), and launcher shortcuts such as ⌘Space or ⌥Space need your confirmation. Typing stops if another app comes to the front.
+- **Asks before opening an unknown site:** opening a site you did not name in your task (even the site already open, since its page could be the one asking; a short search on Google, Bing or Baidu is fine), opening files in Finder (double-click or Open), dragging anything in Finder, and launcher shortcuts such as ⌘Space or ⌥Space need your confirmation. Typing stops if another app comes to the front.
 
 These safeguards reduce risk but cannot remove it. Read [PRIVACY.md](PRIVACY.md) to see what is sent to your model provider. Do not use DeepDive where a mistake would be unacceptable.
 
@@ -130,7 +130,7 @@ These safeguards reduce risk but cannot remove it. Read [PRIVACY.md](PRIVACY.md)
 - A Mac with Apple silicon or Intel: `build-app.sh` builds for the Mac it runs on
 - Xcode (Swift 6) to build
 - An internet connection and an API key from DeepSeek or another OpenAI-compatible provider whose model supports tool calling
-- For voice (optional): a microphone, and an on-device speech model for your language, installed through System Settings → Keyboard → Dictation. macOS offers on-device models on Apple silicon Macs; on Intel Macs they may be missing, and voice is then unavailable: DeepDive never falls back to server recognition. Run `deepdive --voice` to check your Mac
+- For voice (optional): a microphone, and an on-device speech model for your language: DeepDive downloads it on macOS 26 and later, older versions install it through System Settings → Keyboard → Dictation. macOS offers on-device models on Apple silicon Macs; on Intel Macs they may be missing, and voice is then unavailable: DeepDive never falls back to server recognition. Run `deepdive --voice` to check your Mac
 
 ### Tested setups
 
@@ -203,6 +203,7 @@ DeepDive is **turn-based computer use**: you type or say a task, it looks, think
 - [ ] A benchmark of 20+ real tasks across common apps, with success rate and time reported per release: harness ready ([#12](https://github.com/weijt606/deepdive/issues/12), see [CONTRIBUTING](CONTRIBUTING.md#benchmark)), first results pending
 - [ ] Read the menu bar and multiple windows
 - [x] Non-US keyboard layouts for shortcuts (`UCKeyTranslate`, [#14](https://github.com/weijt606/deepdive/issues/14))
+- [x] Drag and drop, sliders and drawing on a canvas ([#55](https://github.com/weijt606/deepdive/issues/55)); whole forms in one action, read back afterwards ([#56](https://github.com/weijt606/deepdive/issues/56))
 - [ ] Better coverage of Chrome, Electron and other web-based apps
 - [x] Stream the model's reply and show it in the status bar as it arrives ([#28](https://github.com/weijt606/deepdive/issues/28))
 - [x] Stop in the middle of an action, not only between actions ([#16](https://github.com/weijt606/deepdive/issues/16))
@@ -242,7 +243,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the code map and ground rules. Report
 - The interface is in English or Chinese, following your macOS language order. To choose one for DeepDive only: System Settings → General → Language & Region → Applications
 - Spotlight and other system overlays run in separate processes, so DeepDive won't act in them; use `open_app` and in-app search instead
 - Open/Save dialogs of sandboxed apps accept button presses but not position-based clicks
-- Voice needs the on-device Dictation model for your language; there is no cloud fallback by design
+- Voice needs an on-device speech model for your language; there is no cloud fallback by design
 - Actions start once the model's whole reply has arrived, not as soon as each tool call is complete
 
 ## License

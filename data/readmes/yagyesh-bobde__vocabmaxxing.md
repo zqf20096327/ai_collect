@@ -129,7 +129,7 @@ Save as CSV, with the file name as the topic name. The app picks up changes the 
 
 ## How words are picked
 
-Every word is shown before the list is shuffled again. Words marked **Repeat** come in groups of eight, and each group is shown three times before the next one starts. You never get the same word twice in a row unless it is the only one.
+Every word is shown before the list starts again. Words marked **Repeat** are shown twice as often as the others, spread far apart. A word that was just shown rests while many others take their turn: with the topics that are on at first, at least 60 other words.
 
 ## Work on the code
 

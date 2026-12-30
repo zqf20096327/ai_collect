@@ -126,22 +126,26 @@ only runs when pawpress presses ▶.
 | `pawpress stop [--sim]` | stop the app; `--sim` also shuts the simulator down |
 | `pawpress devices` | phones and simulators you can install on |
 | `pawpress check` | test the connection |
-| `pawpress renew` | if the signature expired, press ▶ again to renew it (see below) |
+| `pawpress renew` | in the signature's last day, or once it has expired, sign a new one (see below) |
 | `pawpress popup "text" [button…]` | show a little card on the Mac (see below) |
 
 
 ## Automatic renewal
 
-Apps signed with a free Apple ID last 7 days, and Xcode only signs a new one after the old one has
-expired. `pawpress renew` does just that: nothing while it's valid; once it has expired and the
-phone is around, it presses ▶ once. Let cron run it every 15 minutes:
+Apps signed with a free Apple ID last 7 days, and Xcode keeps using the 7-day profile it has until
+it expires. `pawpress renew` takes care of it: nothing while there's more than a day left; in the
+last day (`PAWPRESS_RENEW_EARLY`, 24 hours by default) it moves that profile aside and presses ▶,
+so Xcode asks Apple for a fresh one; if it has already expired, it just presses ▶. Let cron run it
+every 15 minutes:
 
 ```sh
 */15 * * * * $HOME/.local/bin/pawpress renew >> $HOME/pawpress-renew.log 2>&1
 ```
 
-The expiry is remembered on the server, so until it passes the Mac isn't touched at all. After
-that, if the Mac is asleep or the phone is away, the round is skipped and the next one tries again. To
+The expiry is remembered on the server, so until the last day the Mac isn't touched at all. After
+that, if the Mac is asleep or the phone is away, the round is skipped and the next one tries again.
+The old profile is moved to `~/Library/Application Support/pawpress/old-profiles` on the Mac, not
+deleted. If renewing early doesn't work, it waits for the expiry and renews the old way. To
 hear when it's done, set `PAWPRESS_NOTIFY` in the config, e.g. to send yourself a push.
 Renewal installs whatever code is on the Mac at that moment.
 
@@ -151,15 +155,16 @@ and 18 seconds later the phone was signed for another 7 days.
 After that first renewal the app wouldn't open until we trusted the developer once more on the
 phone: Settings → General → VPN & Device Management → your Apple ID → Trust. Until then Xcode said
 "the Developer App Certificate is not trusted". The certificate itself hadn't changed (it lasts a
-year); only the 7-day profile was new. Whether every renewal asks for this, we don't know yet: so
-far it's one renewal, on iOS 26.
+year); only the 7-day profile was new. The second renewal after an expiry asked again.
 
-To renew before it expires (say, before a few days away from the Mac): on the Mac, move the profile
-out of `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`, then run `pawpress phone`. Xcode
-asks Apple for a new one and the 7 days start over. We've tried this once (December 2026, Xcode 26):
-the app hadn't expired yet, and it didn't ask to trust the developer. The phone had a proxy on and
-asked to verify; with the proxy off, the app opened. `pawpress renew --force` won't do this: it
-still waits for the expiry.
+Renewing before it expires didn't: once by hand (December 2026, Xcode 26), moving the profile out
+of `~/Library/Developer/Xcode/UserData/Provisioning Profiles/` and running `pawpress phone`. The
+phone had a proxy on and asked to verify; with the proxy off, the app opened. That's why `renew`
+now renews a day early.
+
+The first automatic early renewal (December 2026): with 23 hours left, cron moved the profile aside
+and pressed ▶, and 15 seconds later the app opened on the phone by itself, signed for 7 more days.
+Nothing to trust, nothing to tap.
 
 ## Bonus: a little popup
 

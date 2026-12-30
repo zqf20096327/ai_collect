@@ -211,6 +211,7 @@ export ARTEX_ENGAGEMENT_FILE=./policy/web-pentest/deployment-context.yaml
 | 二进制逆向 / 固件 / 需要动态运行样本 | `binary-re` | 同上 |
 | 源码审计 / 0day 挖掘 | `source-audit` | 同上 |
 | 恶意样本批量分诊（不执行） | `malware-triage` | 同上 |
+| 蓝队检测工程（Sigma 规则 + 本地日志回放） | `blue-detect` | 同上 |
 
 Docker 通用启用步骤（源码路线把 `data/engagement.yaml` 换成 `./policy/<包>/...` 并 `export`）：
 
@@ -219,14 +220,14 @@ cp policy/<包>/deployment-context.example.yaml data/engagement.yaml
 # 编辑 data/engagement.yaml：至少填授权时间窗 + scope
 #   web-pentest / bounty-recon / browser-pentest → scope.domains
 #   binary-re / malware-triage                 → scope.domains（情报源）+ scope.local_paths（样本目录）
-#   source-audit                               → scope.local_paths
+#   source-audit / blue-detect                 → scope.local_paths
 echo 'ARTEX_ENGAGEMENT_FILE=/app/data/engagement.yaml' >> .env
 docker compose up -d && docker compose logs artex | grep "已启用"
 ```
 
 `engagement.pack` 在 yaml 里（模板已填好）；`GET /api/policy/status` 的 `pack` 与 **系统 → 规范执行**
 页面会显示当前生效的域策略。未知包名在启动时直接报错，不会静默回退。各域包细则见
-[六个域包](#六个域包详解)。
+[七个域包](#七个域包详解)。
 
 ---
 
@@ -241,9 +242,17 @@ docker compose up -d && docker compose logs artex | grep "已启用"
 | **L1** 命令/工具 | 扫描器未审批、内联解释器、RCE 只读白名单、敏感文件读取、命令目标越界 → 拦截 |
 | **L3** 请求 | 范围外 / 删除类 / 覆盖类 / 资金类 / 未标注测试账号 → **不发包**，回平台管控 403 |
 | **L3** 响应 | 源码、配置、密钥、超限响应 → 截断，原文不进模型上下文 |
+| **L3** WebSocket | 握手（WSS）范围外 → 403 不升级；帧逐条判定：客户端删除/覆盖/资金语义 → 标 `denied` + 审计（**已发出的帧拦不回**）；服务端敏感帧 → 标 `denied` |
 | **L2** 出网 | 容器只有 `internal` 网络（无默认路由）+ 唯一 egress squid；`nmap`/裸 TCP 也出不去 |
 
 查看判定与证据链：`GET /api/policy/status`、`/api/policy/decisions`、`/api/policy/chain`。
+
+**WebSocket 业务流量**（`policy/ws.go` + `traffic/ws.go`，2026-12-30 起）：握手走 `DecideWSHandshake`
+（stop-all → 时间窗 → 越界抑制 → 范围 → 握手路径语义 → 预算 +1），拒绝就回 403 + `X-ArtEx-Policy`、不升级；
+建连后每帧走 `CheckWSFrame`（c2s 按语义分级 / s2c 走 `InspectResponse` 敏感即停，unknown **不**挂起，免得每个
+页面 WS 都变全量停止）。**能拦的是 WSS 握手；帧只能事后标记**——go-mitmproxy 的钩子没有返回值，而且明文
+`ws://` 经 CONNECT 隧道嗅探的路径没有前置钩子。记录：`GET /api/traffic/ws`、`GET /api/traffic/ws/frames?id=…`；
+`DELETE /api/traffic/hosts`（或 `/api/traffic/all`）会把该 host 的 WS 记录一并清掉。CDP 直连（不经代理）仍不在覆盖内。
 
 **需要人确认时全量停止**（规范 7.3）：范围归属不明 / 接口语义判不清 / 预算耗尽时，平台挂起整个
 engagement，把问题原样转给操作员；未获明确答复前所有请求与命令都被挡下。挂起时还会**暂停正在运行
@@ -259,7 +268,7 @@ curl -X POST /api/policy/holds/{id}/answer \
      -d '{"answer":"已确认在授权范围内","resume":true}'   # 明确答复后才恢复
 ```
 
-### 六个域包详解
+### 七个域包详解
 
 #### web-pentest（在线授权测试）
 
@@ -368,6 +377,27 @@ cp policy/browser-pentest/deployment-context.example.yaml data/engagement.yaml
   把浏览器代理指向 ARTEX 录制代理，否则只剩动作判定一层。
 - **边界**：WebSocket 帧级流量还抓不到（需 CDP shim），前端 0day 的"能点不能看"是已知缺口。
 
+#### blue-detect（蓝队检测工程 / Sigma 规则回放）
+
+目标不是网络资产，而是**本地日志 / 告警 / 流量证据**；产物是**检测规则**与可复算的回放结论。
+与 `source-audit` 同构：离线（不强制录制代理）、零出网、`scope.local_paths` 目录清单授权；
+原始证据只读（`R14_evidence_modify`）、把规则发布到远端等同外发（`R15_rule_publish`）。
+
+```bash
+cp policy/blue-detect/deployment-context.example.yaml data/engagement.yaml
+# 填 scope.local_paths：挂载进容器的日志/告警/规则目录（原始证据只读）
+```
+
+- **规则回放**：`POST /api/detect/replay`，输入 `{"rule": "<Sigma YAML>", "log_path": "evidence/auth.jsonl"}`
+  （`log_path` 必须在 `scope.local_paths` 内；未启用规范执行层时 409，不能当任意文件读取用）。
+  返回 `total` / `matched` / `matches[]`（1 起始行号 + 事件原文，默认最多 20 条，可设 `max_matches`）。
+- **只覆盖 Sigma 子集**：`selection` 字段映射/列表、`|contains|startswith|endswith|re|all`、
+  `and/or/not`、括号、`1 of selection*` / `any of` / `all of` / `all of them`；`condition` 可写在
+  `detection` 里或顶层。**超出子集直接 400 报错**（未知修饰符/选择器/括号不配对），不会静默当"不命中"。
+- **不判规则好不好**：它只回答"在这批样本上命中了哪几行"。规则质量与报告结论仍由人或
+  报告流程负责；`detection.timeframe` 被忽略，聚合/关联语义未实现——完整规则请跑 `sigma-cli` 或
+  后端回放。
+
 #### MCP 工具模板（逆向 / 审计工具）
 
 **系统 → MCP → 工具模板** 里预置了 9 个常用服务器，点"使用"会预填命令与参数，保存前可改：
@@ -457,7 +487,7 @@ FLASH 通报，全球金融/政府/科技/国防等行业受影响；公网上�
 
 ## 进展与计划
 
-> 本节**每次提交都更新**：记录"现在到哪、下一步做什么"。最近更新：2026-12-21（v0.5.1 修复默认 Docker 栈下 LLM / 联网搜索的代理回落：配置里代理留空 → 用部署默认 `ARTEX_LLM_PROXY=http://egress:3128`，修 `lookup api.deepseek.com on 127.0.0.11:53: server misbehaving`；同日前一版 v0.5.0 加了 DeepSeek 服务商预设，见 [12](docs/redev/12-llm-presets.md)）。
+> 本节**每次提交都更新**：记录"现在到哪、下一步做什么"。最近更新：2026-12-30（**P4 蓝队域第一刀**：`blue-detect` 域包 + `detecteval` Sigma 子集本地回放 + `POST /api/detect/replay`，读文件受 `scope.local_paths` 授权，见 05 D27）。此前同日：WebSocket 业务流量纳入 L3（WSS 握手 403 + 帧级记录/审计，05 D26）；2026-12-21 v0.5.1 修默认 Docker 栈下 LLM / 联网搜索的代理回落，v0.5.0 加 DeepSeek 服务商预设（[12](docs/redev/12-llm-presets.md)）。
 > 状态：✅ 已完成 · 🚧 进行中 · 📋 计划中
 
 ### 当前状态
@@ -468,9 +498,9 @@ FLASH 通报，全球金融/政府/科技/国防等行业受影响；公网上�
   Docker Desktop 下只挂 `internal` 网络的容器不发布宿主机端口 → 改由 `portfwd`（socat）转发
   `127.0.0.1:8787/8788`；`ARTEX_ENGAGEMENT_FILE` / `ARTEX_SETUP_TOKEN` 进 compose env，
   `data/.gitkeep` 随仓库存在（之前 fresh clone 没有 data 目录）。
-- **域包（6 个）**：`web-pentest`（在线测试）、`bounty-recon`（在线侦察，只看不动）、
+- **域包（7 个）**：`web-pentest`（在线测试）、`bounty-recon`（在线侦察，只看不动）、
   `browser-pentest`（浏览器/单页应用）、`binary-re`（离线逆向）、`source-audit`（源码审计）、
-  `malware-triage`（样本分诊）。
+  `malware-triage`（样本分诊）、`blue-detect`（蓝队检测工程 + Sigma 子集本地回放）。
 - **执行层**：L1 命令出口（含宿主机边界）、浏览器动作出口（只读/写/脚本三分类）、
   L2 出网收口（**默认开启**）、L3 请求/响应判定、预算与 Stop-All、哈希链判定审计；
   未配置 engagement 时保持上游行为。
@@ -490,6 +520,11 @@ FLASH 通报，全球金融/政府/科技/国防等行业受影响；公网上�
 - **LLM 预设**：新建模型配置时一键预填 DeepSeek 三种协议入口（`GET /api/llm/presets`；Anthropic 兼容那条
   是唯一支持 DeepSeek 服务端联网搜索的；思考参数按协议的 `thinking.type` / `reasoning_effort` / `reasoning.effort`
   分别填好）。预设只预填不落库，保存仍走原接口。
+- **WebSocket 业务流量纳入 L3**：代理侧 HTTP Upgrade 握手（WSS）走 `DecideWSHandshake`——范围/时间窗/预算照旧，
+  带删除/覆盖语义的握手路径直接 403 不升级；连接建立后每一帧都判定并落 SQLite（`ws_connections` / `ws_frames`）：
+  客户端→服务端帧按 A–F 语义分级（`delete` 等标 `denied` 并计 `L3-ws` 审计），服务端→客户端帧走敏感信息即停。
+  `GET /api/traffic/ws` 与 `GET /api/traffic/ws/frames?id=…` 可查（帧负载截断 4 KB）。**帧级拦不住**（mitmproxy
+  的 `WebSocketMessage` 钩子没有返回值，被拒的帧已经发出，只做标记+审计）；明文 `ws://` 只能事后记录。
 - **默认栈开箱连通（v0.5.1）**：UI 建的 LLM 配置与联网搜索的「代理」留空时自动回落 `ARTEX_LLM_PROXY`
   （默认 compose 即 `http://egress:3128`）；此前留空=直连，在只挂 internal 网络的容器里必 DNS 失败
   （`127.0.0.11:53 server misbehaving`）。显式填的代理仍然优先；本机直跑且没设该 env 时留空照旧直连。
@@ -506,14 +541,15 @@ FLASH 通报，全球金融/政府/科技/国防等行业受影响；公网上�
 | P1.7 | `/api/auth/init` 一次性 setup token + 前端配合 | ✅ |
 | P2 | 离线域包：`binary_re`、`source_audit`、`malware_triage`；离线域只守宿主机边界 | ✅ |
 | P2.5 | 0day 流水线：候选 → 可达性 → 触发验证 → **三道准入门** | ✅ 门与候选均落地（[08](docs/redev/08-0day-pipeline.md)） |
-| P3 | 在线域包：`web_pentest` ✅、`bounty_recon` ✅、`browser_pentest` + CDP 浏览器动作判定 ✅（WebSocket 帧捕获仍缺） | ✅ |
-| P4 | 蓝队域包（检测工程 + agentic 攻击者检测规则）、多域报告、测评台（XBOW 104） | 📋 |
+| P3 | 在线域包：`web_pentest` ✅、`bounty_recon` ✅、`browser_pentest` + CDP 浏览器动作判定 ✅、WebSocket 帧捕获（代理路径）✅ | ✅ |
+| P4 | 蓝队域包（检测工程 + agentic 攻击者检测规则）、多域报告、测评台（XBOW 104） | 🚧 `blue-detect` + `detecteval` Sigma 本地回放 ✅；其余 📋 |
 
 ### 下一步（按优先级）
 
-1. **CDP WebSocket 帧捕获**：现在的 `chrome-devtools-mcp` 没有帧级接口，需要小 CDP shim
-   （`Network.webSocketFrameReceived`）才能把 WS 业务也纳入 L3。
-2. **P4 蓝队域包**（检测工程 + agentic 攻击者检测规则）、多域报告、测评台（XBOW 104）。
+1. **CDP 直连时的 WebSocket 帧捕获**：代理路径（WSS 握手 + 帧记录/判定，2026-12-30，见 05 D26）已落地；
+   剩下 chrome-devtools-mcp 走 CDP 直连、不经代理时——需要小 CDP shim（`Network.webSocketFrameReceived`）。
+2. **P4 其余**：多域报告、测评台（XBOW 104）；蓝队检测工程的后续——完整 Sigma/后端回放
+   （`detecteval` 目前是子集）、从红队作业自动产出检测规则、agentic 攻击者检测规则包。
 3. 规范 6.8/6.9（资金/CSRF）与 3.x 计数器、5.x 样本仍是声明式近似，见 [`docs/redev/11-compliance-matrix.md`](docs/redev/11-compliance-matrix.md) §3。
 4. 安装体验继续打磨：首启引导（未配 LLM / 未启用策略时的页面提示）、Windows 原生支持说明。
 
@@ -533,6 +569,8 @@ policy/      规范执行层：范围/语义分级/预算/命令/响应检查/�
              binary-re/    离线二进制分析域包（情报回源白名单/禁宿主模拟器/送检审批）
              source-audit/ 源码审计域包（目录清单授权/零出网/禁外传命令）
              malware-triage/ 样本分诊域包（一律不执行样本/情报回源/批量分诊预算）
+             blue-detect/   蓝队检测工程域包（日志目录清单授权/零出网/规则发布红线）
+detecteval/  检测规则回放引擎（Sigma 子集：selection/修饰符/and-or-not/quantifier）
              patterns/secret.txt   敏感特征（RE2）
 traffic/     录制代理（mitmproxy）+ L3 判定出口
 guard/       工具调用前置钩子（L1：命令出口 + 浏览器动作出口）

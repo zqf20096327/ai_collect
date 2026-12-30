@@ -11,10 +11,13 @@
 
 <p align="center">
   <a href="https://github.com/Milkes06st/astroai/releases/latest">
-    <img src="https://img.shields.io/badge/Android-8.0%2B%20%7C%20arm64--v8a-EBBF44?style=for-the-badge&logo=android&logoColor=0A0A0B&labelColor=1A1A1F" alt="Android Download" />
+    <img src="https://img.shields.io/badge/Android-8.0%2B%20%7C%2064--bit%20%26%2032--bit-EBBF44?style=for-the-badge&logo=android&logoColor=0A0A0B&labelColor=1A1A1F" alt="Android 64-bit & 32-bit" />
   </a>
   <a href="https://github.com/Milkes06st/astroai/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v1.0.34%20%7C%2025%20MB-EBBF44?style=for-the-badge&labelColor=1A1A1F" alt="Release" />
+    <img src="https://img.shields.io/badge/Release-v1.0.41%20%7C%20arm64%20%26%20arm32-EBBF44?style=for-the-badge&labelColor=1A1A1F" alt="Release v1.0.41" />
+  </a>
+  <a href="https://github.com/lgteamai/nanonify">
+    <img src="https://img.shields.io/badge/Nanonify-v0.2.0%20(.nnfy%20%2B%20.gguf)-EBBF44?style=for-the-badge&labelColor=1A1A1F" alt="Nanonify v0.2.0" />
   </a>
   <a href="https://huggingface.co/Milkes0/astro-1-smoke-gguf">
     <img src="https://img.shields.io/badge/astro%201%20smoke-GGUF-EBBF44?style=for-the-badge&labelColor=1A1A1F" alt="astro 1 smoke" />
@@ -28,7 +31,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Milkes06st/astroai/releases/latest/download/astroai.apk"><strong>Скачать APK (v1.0.34)</strong></a> ·
+  <a href="https://github.com/Milkes06st/astroai/releases/latest/download/astroai.apk"><strong>Скачать APK 64-bit (arm64-v8a)</strong></a> ·
+  <a href="https://github.com/Milkes06st/astroai/releases/latest/download/astroai-arm32.apk"><strong>Скачать APK 32-bit (armeabi-v7a)</strong></a> ·
   <a href="https://astrohub.ink">Официальный сайт</a> ·
   <a href="https://github.com/Milkes06st/astroai-desktop">Версия для Windows</a>
 </p>
@@ -37,7 +41,9 @@
 
 ## Возможности
 
-- **Полностью локально и офлайн:** модели запускаются прямо на смартфоне через `llama.cpp` (`arm64-v8a`), без интернета, серверов и подписок.
+- **Поддержка 64-bit и 32-bit Android:** работает на современных 64-битных (`arm64-v8a`) и старых 32-битных (`armeabi-v7a`) смартфонах и планшетах полностью локально и офлайн — без интернета, серверов и подписок.
+- **Два движка инференса:** **Nanonify v0.2.0** (нативный `.nnfy` + `.gguf`, доступен на 64-bit и 32-bit) и **llama.cpp** (`.gguf` на 64-bit) с переключением в настройках и авто-fallback.
+- **Адаптация под планшеты, темы, браузер и голос:** поддержка широких экранов и горизонтального режима, **Тёмная** и **Светлая** темы, встроенный веб-поиск/браузер для локальных моделей, голосовой ввод и озвучка ответов (TTS).
 - **Свои и партнёрские модели:**
   - `astro 1 smoke` (`85.9M`, `Q8_0` 89.2 МБ / `F16` 165.9 МБ) — веса доступны на [Hugging Face](https://huggingface.co/Milkes0/astro-1-smoke-gguf)
   - Партнёрские модели `LGTEAMai` (`Nano 1.3 Lite`, `Nano 1.3 Fast`, `Nano 1.3 Plus`)
@@ -54,7 +60,9 @@
 
 ## Установка
 
-1. Перейдите в раздел **[Releases](https://github.com/Milkes06st/astroai/releases/latest)** и скачайте `astroai.apk` (Android 8.0+, `arm64-v8a`).
+1. Перейдите в раздел **[Releases](https://github.com/Milkes06st/astroai/releases/latest)** и скачайте нужный APK (Android 8.0+):
+   - **`astroai.apk`** — для **64-битных** устройств (`arm64-v8a`, Nanonify + llama.cpp)
+   - **`astroai-arm32.apk`** — для **32-битных** устройств (`armeabi-v7a`, Nanonify v0.2.0)
 2. Установите APK на устройство.
 3. При первом запуске выберите и скачайте модель (например, `astro 1 smoke` или любую модель с Hugging Face).
 

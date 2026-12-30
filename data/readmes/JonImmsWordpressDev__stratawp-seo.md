@@ -463,6 +463,7 @@ Manages 301/302/307/410 redirects and 404 monitoring.
 3. **404 Log tab:** every unhandled 404 shows up here; click **Create redirect** to fix it in one click
 4. **Auto-redirect on slug change:** enabled by default — when you change a post's slug, a redirect from the old slug is created automatically
 5. **410 Gone:** for a page removed for good with no replacement. The URL answers with status 410 and your theme's 404 page, so visitors keep the site's menu and search. Developers can pick another template with the `swps_gone_template` filter (template path, redirect row).
+6. **Query strings are kept:** a redirect carries the visitor's query parameters (utm tags, `gclid`, `fbclid`) to the target, except the ones a source with a query string matched on and keys the target already sets. Developers can drop keys or turn this off with the `swps_redirect_pass_query` filter (list of raw `key=value` parts, redirect row; return an empty array to carry none).
 
 ### Migrate (`StrataWP SEO → Migrate`) ★ v4.4
 
@@ -1508,8 +1509,4 @@ SWPS_Image_Provider (abstract)
 
 ### AI Crawler Allowlist (`SWPS_AI_Bots`)
 
-- Hooks `robots_txt` filter at priority 100, appends a `# AI crawlers — managed by StrataWP SEO` block: a comment listing the allowed bots (no group of their own, so they keep the `User-agent: *` rules) and a `Disallow: /` group for each known bot the user has unchecked.
-- Default behavior (no option saved): all 15 known bots are allowed.
-- Option name: `swps_ai_bots_allowed` (array of bot keys from `SWPS_AI_Bots::KNOWN_BOTS`).
-
-### llms.txt Generator (`SWPS_AI_Bots::may
+- Hooks `robots_txt` filter at priority 100, appends a `# AI crawlers — managed by StrataW

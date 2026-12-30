@@ -6,7 +6,7 @@ Custom nodes for ComfyUI by lonecatone23.
 * **Image companion:** https://github.com/lonecatone23/ComfyUI_LC123_nodes
 * **CivitAI:** lonecatone23
 * **Support:** https://ko-fi.com/lonecatone
-* **Version:** 0.7.31 · **65 nodes**
+* **Version:** 0.7.34 · **65 nodes**
 
 > Small tools that remove friction: frames, soundtrack, metadata, fewer extra packs.
 
@@ -29,7 +29,7 @@ If you unzip a pack zip *inside* an existing clone, move the inner files up one 
 Restart ComfyUI. Console should print `[LC AV] total … nodes`.
 Hard-refresh the browser after a `web/` JS update.
 
-**Requirements:** ComfyUI’s Python (`torch`, `numpy`), plus **pyworld** (LC Voice Shaper) and **imageio-ffmpeg** (an ffmpeg for the video nodes), both installed with the pack. An ffmpeg on PATH is used first when there is one.
+**Requirements:** ComfyUI’s Python (`torch`, `numpy`), plus **pyworld** (the deprecated LC Voice Shaper) and **imageio-ffmpeg** (an ffmpeg for the video nodes), both installed with the pack. An ffmpeg on PATH is used first when there is one.
 
 Optional example graph: `workflows/LC_AV Node Examples.json`  
 (BETA: examples only. Add nodes from the node menu; do not treat the graph as a production template.)
@@ -47,6 +47,7 @@ Optional example graph: `workflows/LC_AV Node Examples.json`
 | LC Save Video 💾 | `LCSaveVideo` | ffmpeg encode. Inputs: images, audio, av_pipe, metadata, relay. No `LC_PIPE` socket. **relay** (from LC Relay VSR Upscale, MaskMaker) saves the upscaled video a few frames at a time so it never fills your RAM (5 s at 4x: 0.3 GB instead of about 12 GB); with Relay bypassed, images is saved instead. Writes the ComfyUI prompt + workflow into the mp4 for CivitAI; **civitai_lookup** links your models and LoRAs too. |
 | LC Load Video 🎞️ | `LCLoadVideo` | A video file in, its frames, sound and frame rate out. Trim bar with start and finish pictures; **fit_to_model** matches MiniMax H3, Wan 2.2 or LTX. Streams with a progress bar; Cancel works. |
 | LC Preview Video 📺 | `LCPreviewVideo` | Plays a video file, or frames with their sound, on the node. Nothing saved to output. |
+| LC Video Compare 🆚 | `LCVideoCompare` | Two videos played in step on the node: slide, side by side, overlay or difference, with a frame by frame step. Takes frames or a file on each side, and **fps_b** for a side with its own frame rate. B is fitted without stretching, the shorter one holds its last frame. Nothing saved to output. |
 | LC Save Video Metadata 🏷️ | `LCSaveVideoMetadata` | `LC_SAVE_META` + A1111 `parameters`. Works with Save Video or LC123 Save Image. |
 | LC Final Frame 🖼️ | `LCFinalFrame` | Last frame of an IMAGE batch. |
 | LC VAE Decode 🧩 | `LCVaeDecode` | Boolean wrapper: core `VAEDecode` or core `VAEDecodeTiled`. |
@@ -179,7 +180,7 @@ What LC Save Audio made shows in the list too, marked `[output]`. So do the pack
 
 Make a voice, give it feelings, and have a cast read a script. Everything is built in: no other packs.
 
-Example workflow: `SR Voice Studio V1.1.1` (MiniMax H3), with a guided tour.
+Example workflow: `SR Voice Studio V1.1.3` (MiniMax H3), with a guided tour.
 
 ### 🛑🚫✋ Read first
 
@@ -193,11 +194,6 @@ ComfyUI/
         └── Alita.wav           ← a speaker
 ```
 
-**LC Voice Shaper 🦜 (BETA)**
-- Pitch and voice size move on their own, so deeper sounds like a bigger person, not a slowed tape.
-- Presets for baritone, bass, tenor, young girl, young boy, elderly woman and man, etc. Drag a column on the graph to nudge it.
-- **tremble** and **breathiness** are what make a voice old. 0.3 to 0.5 each. Breathiness gets hissy past about 0.6.
-
 **LC Save Audio 💽**
 - Wire **voice_name** in and it also saves the voice as `models/voices/<voice_name>.wav`, a speaker for LC H3 Dialogue and LC H3 Voice Design.
 - Wire LC H3 Dialogue's **cues** in and each line's tone is saved next to the clip (`.cues.json`). LC Load Audio brings it back, so a lip sync movie made later still acts the feelings.
@@ -207,9 +203,9 @@ ComfyUI/
 
 **LC H3 Voice Design 🎙️ (BETA)**
 - Designs a voice with MiniMax H3 from **sex, age** (10 to 80), **language** (15), **accent** and **texture**. The picture is thrown away; the sound is the voice.
-- **tone** is where the emotion lives, always in English: "starts quiet and shaky, then shouts the last word". **details** adds the person ("a tired night-shift nurse").
+- **tone** is where the emotion lives, always in English: "starts quiet and shaky, then shouts the last word". Stronger wording gives you stronger emotion. **details** adds the person ("a tired night-shift nurse").
 - **script**: picking one fills **line** and **tone** so you can see and tweak them. Edit either box and it goes back to **Custom**; picking **Custom** again brings back your own text.
-- **voice_clip** keeps a saved voice and has the same person speak another language or accent. Age and pitch stay with the clip (LC Voice Shaper moves those).
+- **voice_clip** keeps a saved voice and has the same person speak another language or accent. Age and pitch stay with the clip. For an older or rougher version, turn the clip off, raise **age** and set **texture** to husky.
 - Wire **length** to the render node and **voice_name** to LC Save Audio.
 
 **LC H3 Dialogue 🎭 (BETA)**
@@ -241,12 +237,13 @@ The MiniMax H3 voice nodes (**LC H3 Voice Design**, **LC H3 Dialogue**) replaced
 - **LC Dialogue (deprecated) 🗣️** + **LC IndexTTS Engine (deprecated) 🗣️** (IndexTTS-2)
 - **LC Emotion Editor (deprecated) 🎨**
 - **LC Voice Match (deprecated) 🔍**
+- **LC Voice Shaper (deprecated) 🦜**: bending a finished voice sounds synthetic. LC H3 Voice Design speaks it again.
 
 ---
 
 ## H3 Long Video 🎬
 
-Minute-long MiniMax H3 videos made in short pieces, one shot at a time, on the same card that makes 5 s clips. **LC H3 Story 🎬** holds the cast, places and shots. **LC H3 Make 🎥** renders them and joins the movie. Example workflow: `SR Showrunner V6.0` in `workflows/Showrunner Suite` (with a guided tour: **Vision Assistant** → **Tour**).
+Minute-long MiniMax H3 videos made in short pieces, one shot at a time, on the same card that makes 5 s clips. **LC H3 Story 🎬** holds the cast, places and shots. **LC H3 Make 🎥** renders them and joins the movie. Example workflow: `SR Showrunner V6.1` in `workflows/Showrunner Suite` (with a guided tour: **Vision Assistant** → **Tour**).
 
 🎬 **Showrunner Suite** (`workflows/Showrunner Suite`): four workflows on one project folder: **SR RefMod Maker** (the cast), **SR Voice Studio** (voices and scenes), **SR Showrunner** (the movie) and **SR Redo** (fixes). **[Suite Guide](docs/showrunner/SUITE_GUIDE.md)**: all four, step by step.
 
@@ -430,12 +427,12 @@ LC Showrunner Library/
 
 **Swap a person, copy the moves 🎭🕺**
 - `H3 Character Swap V2.1`: swaps one person in a real clip for the person in your picture.
-- `H3 Motion Transfer V2.0.1`: the person in your picture does the moves from a real clip.
+- `H3 Motion Transfer V3.0`: the person in your picture does the moves from a real clip. Pick what H3 follows: pose, depth or outlines.
 - Both come with notes and a guided tour. They need this version or newer, for **LC Load Video**'s trim bar.
 - LC H3 Clip Window is deprecated: the trim bar does its job. It's hidden from search, and old workflows that use it still run.
 
 **Lip sync 🎙**
-- Example workflow: `H3 Lip Sync Long Movie V1.0.1` (with a guided tour). Make the recording in `SR Voice Studio V1.1.1`: its saved scene carries each line's tone.
+- Example workflow: `H3 Lip Sync Long Movie V1.1` (with a guided tour). Make the recording in `SR Voice Studio V1.1.3`: its saved scene carries each line's tone.
 
 **LC H3 Line Cuts (BETA) 🎙**
 - One long recording (a monologue, an LC H3 Dialogue scene, a real voice) lip-synced over a chain of H3 clips: **LC H3 Audio Sync** on the first clip, **LC H3 Extend** on every clip after it.

@@ -188,6 +188,8 @@ Select text in a note and focus an empty chat input to insert `{selection}` auto
 
 Attach files directly: Images (PNG, JPEG, GIF, WebP), PDFs, Text files
 
+Attaching a file or pasting an image inserts a reference such as `[Image 1]`, `[PDF 1]` or `[File 1]` at the cursor. For example, ask `Compare [Image 1] with [Image 2]`. Select an attachment chip to insert its reference again. Removing the chip also removes its references from the draft.
+
 Gemini can use an earlier PDF or image through its conversation ID. When the plugin resends local history, it includes attachments from the messages within the replay limit. With Ollama, images are sent directly and PDFs use their extractable text.
 
 ## Function Calling (Vault Operations)
@@ -663,6 +665,10 @@ Dashboard functionality is provided by the separate [Dashboard Hub](https://gith
 See the [Dashboard Hub documentation](https://github.com/takeshy/obsidian-dashboard-hub/blob/main/docs/dashboard.md) for dashboard features, widgets, storage, and schema details.
 
 ---
+
+# Accounting integration
+
+Configure Gemini Decision 2, Jev via OpenRouter or Jev via TypeSafe in LLM Hub. In Accounting, open **Settings → Accounting → Decisions API**, choose the model and account, then save. The plugin can classify manual entries, receipt items and CSV descriptions. LLM Hub handles the API request and keeps the key. Classification may incur charges. You can use this integration without installing Discussion Hub.
 
 # Discussion Hub Integration
 

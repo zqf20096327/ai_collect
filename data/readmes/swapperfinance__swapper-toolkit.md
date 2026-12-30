@@ -16,6 +16,34 @@ Powered by [Chainlink CRE](https://chain.link/cre), [Chainlink CCIP](https://cha
 npx skills add swapperfinance/swapper-toolkit
 ```
 
+Or as a Claude Code plugin:
+
+```bash
+claude plugin marketplace add swapperfinance/swapper-toolkit
+claude plugin install swapper@swapperfinance
+```
+
+Or as a [Hermes Agent](https://hermes-agent.nousresearch.com) plugin (0.21.6 or newer):
+
+```bash
+hermes plugins install swapperfinance/swapper-toolkit --enable
+```
+
+If the installer asks about Node dependencies, press Enter to skip: the plugin has none. Once Swapper is listed in the Hermes plugin catalog, `hermes plugins install swapper` works too. In Hermes the skills are named `swapper:swapper-deposit` and `swapper:swapper-deposit-sdk`.
+
+## What the plugin does
+
+The plugin contains two skills, which are instructions for the agent. There is no plugin code, MCP server or background process, and it needs no API key.
+
+- **`swapper-deposit` creates a link to `deposit.swapper.finance`.** The agent fills in the destination network, token and wallet address, shows you the full link, and opens it in your browser with a shell command (`open`, `xdg-open` or `start`). It doesn't move funds: you check the details, choose how to pay and confirm on the Swapper page.
+- **`swapper-deposit-sdk` helps developers.** The agent installs `@swapper-finance/deposit-sdk` from npm in your project and writes the code that shows the deposit widget.
+
+What to know before you install:
+
+- The link contains the receiving wallet address, network and token, so Swapper gets them when the page opens. It also contains Swapper's own integrator ID and `utm_source=swapper-deposit`, which show Swapper that the deposit came from this skill.
+- To look up networks and tokens, the agent may read the public lists at `swapper.finance/api/v1`.
+- The skills never ask for private keys or seed phrases.
+
 ## Available Skills
 
 ### `/swapper-deposit` — Direct Deposit
@@ -52,6 +80,12 @@ Swapper Deposit Skill:
 **Supported networks** include Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, HyperEVM, Monad, Solana, Bitcoin, Tron, Hypercore and more. Full list: https://swapper.finance/api/v1/chains
 
 Bitcoin and Tron work as payment sources: users can pay from them (crypto transfer via QR), but they can't be the deposit destination.
+
+### `/swapper-deposit-sdk` — Deposit Widget for Your App
+
+For developers: your coding agent adds the Swapper deposit widget to your web app. Covers React, Next.js and plain JavaScript, reusing a connected wallet, and tracking completed deposits.
+
+**Example:** "Add a deposit button to my Next.js app. Users should receive USDC on Base."
 
 ### `/swapper-trade` — Token Swap *(Coming Soon)*
 

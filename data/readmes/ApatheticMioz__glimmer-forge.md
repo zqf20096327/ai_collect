@@ -2,17 +2,16 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-    <img alt="Glimmer Forge v0.3.8" src="docs/assets/banner-dark.svg" width="100%">
+    <img alt="Glimmer Forge v0.3.10" src="docs/assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ApatheticMioz/glimmer-forge/releases/latest"><img src="https://img.shields.io/badge/release-v0.3.8-blue.svg" alt="Release v0.3.8"></a>
+  <a href="https://github.com/ApatheticMioz/glimmer-forge/releases/latest"><img src="https://img.shields.io/badge/release-v0.3.10-blue.svg" alt="Release v0.3.10"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="#build-from-source"><img src="https://img.shields.io/badge/CUDA-12%2F13%20sm__86-76B900.svg" alt="CUDA 12/13 sm_86"></a>
   <a href="#profiles"><img src="https://img.shields.io/badge/KV-1M%20%2F%202M-orange.svg" alt="1M / 2M KV"></a>
-  <a href="#verification"><img src="https://img.shields.io/badge/tests-325%2F325-success.svg" alt="325/325 tests"></a>
-  <a href="#quickstart"><img src="https://img.shields.io/badge/release-CI--attested-0969DA.svg" alt="CI-attested"></a>
+  <a href="#verification"><img src="https://img.shields.io/badge/tests-445%2F445-success.svg" alt="445/445 tests"></a>
 </p>
 
 <p align="center">
@@ -27,7 +26,7 @@
   <a href="#contributors">Contributors</a>
 </p>
 
-Glimmer Forge is a native Rust + `sm_86` CUDA inference engine for Meta Muse Glimmer 1.5 30B on a single 24 GB RTX 3090 (also field-tested on 20 GB RTX A4500 and RTX 3090 Ti). One binary loads standard GGUF weights, runs 1M and 2M unified KV pools with native fused LoRA and ViT-G/14 vision, keeps Profile 1 WDDM shared GPU usage flat at `98-100 MiB` (`51x to 77x` lower than `QEngine v2.7.1`), and serves OpenAI and Anthropic HTTP/SSE APIs.
+Glimmer Forge is a native Rust + CUDA (`sm_86` / `sm_89` / `sm_120`) inference engine for Meta Muse Glimmer 1.5 30B on a single 24 GB RTX 3090 (also field-tested on 20 GB RTX A4500, RTX 3090 Ti, and 16 GB Blackwell RTX 5060 Ti). One binary loads standard GGUF weights, runs 1M and 2M unified KV pools with native fused LoRA and ViT-G/14 vision, keeps Profile 1 WDDM shared GPU usage flat at `98-100 MiB` (`51x to 77x` lower than `QEngine v2.7.1`), and serves OpenAI and Anthropic HTTP/SSE APIs.
 
 ---
 
@@ -95,39 +94,42 @@ Measured on `v0.2.5` (`cd2ba62` / `93e73f6`) with unified `uint4` `xq4`, persist
 | Profile | M=1 | M=4 | M=8 | M=16 | M=32 | M=64 | M=128 | M=512 | M=1024 | M=2048 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | P1 UD-Q4_K_XL | 18.40 ms | 18.29 ms | 18.66 ms | 20.88 ms | **23.73 ms** (`1,348.8 tok/s`) | **30.45 ms** (`2,101.6 tok/s`) | 48.09 ms | 160.53 ms | 314.61 ms (`3,254.9 tok/s`) | - |
-| P2 2M ISTA IQ3_XXS | 17.54 ms | 27.38 ms | 28.32 ms | 37.92 ms | 54.29 ms | 83.68 ms | 144.58 ms | 327.86 ms | 465.88 ms | 804.76 ms |
+| P2 2M ISTA IQ3_XXS | 17.31 ms (`57.8 tok/s`) | 27.38 ms | 25.10 ms (`318.8 tok/s`) | 30.35 ms (`527.3 tok/s`) | 44.37 ms (`721.2 tok/s`) | 72.39 ms (`884.2 tok/s`) | 115.64 ms (`1106.8 tok/s`) | 326.18 ms (`1569.7 tok/s`) | 454.19 ms (`2254.6 tok/s`) | 804.76 ms |
 | P3 Unbound + Spellbreak F16 LoRA:1.0 | 19.93 ms | 22.48 ms | 22.61 ms | 21.25 ms | 25.10 ms | **31.57 ms** | 52.53 ms | 162.67 ms | 327.08 ms | - |
 
-`v0.2.5` (`93e73f6`) further trims P1 `M=32`/`M=64` to `23.58` / `30.15 ms` and P3 `M=64` to `31.27 ms` (all-52-layer `glimmer-forge bench`). `M=4/8/16/512/2048` on P2 and `M=4/8/16/512` on P3 are unchanged from `v0.2.4`.
+`v0.2.5` (`93e73f6`) further trims P1 `M=32`/`M=64` to `23.58` / `30.15 ms` and P3 `M=64` to `31.27 ms` (all-52-layer `glimmer-forge bench`). `M=4/8/16/512` on P3 are unchanged from `v0.2.4`.
+
+Profile 2 (`ISTA IQ3_XXS`, 2M KV) refreshed for `v0.3.9` on an RTX 3090 at `262.5 W`: `M=1` `17.31 ms` (`57.8 tok/s`), `M=8` `25.10 ms` (`318.8 tok/s`), `M=16` `30.35 ms` (`527.3 tok/s`), `M=32` `44.37 ms` (`721.2 tok/s`), `M=64` `72.39 ms` (`884.2 tok/s`), `M=128` `115.64 ms` (`1106.8 tok/s`), `M=512` `326.18 ms` (`1569.7 tok/s`), and `M=1024` `454.19 ms` (`2254.6 tok/s`). The `M=4` and `M=2048` cells in the P2 row retain the `v0.2.5` values above.
 
 `spec-bench` checks Zero-Entropy exactness and measures draft speedup (`v0.2.5` baseline; `v0.3.0` 82-SM fused LoRA lifts P3 ZE to **`261.0 tok/s`**, `+59.1%`; `v0.3.2` adds long-ctx, DFlash, and `N=8` kernel/scheduler updates summarized after Table 2):
 
 | Profile | ZE tok/s | Code Edit tok/s | EXACT_MATCH |
 |---|---|---|---|
 | P1 UD-Q4_K_XL | **261.2–305.3** | **938.6–1,108.8** | true |
-| P2 2M ISTA IQ3_XXS | **199.2** | **487.3** | true |
+| P2 2M ISTA IQ3_XXS | **199.2** | **596.6** | true |
 | P3 Unbound + Spellbreak F16 LoRA:1.0 | **261.0** (`v0.3.0`; `175.7` in `v0.2.5`) | **845.3** | true |
 
-### Table 2: Same-Box Head-to-Head (`v0.3.2`/`v0.3.3` vs `QEngine v2.7.1`, RTX 3090 @ 262.5 W, Windows 11)
+Profile 2 `CODE GEN` is `147.7 tok/s` in `v0.3.9`, with `CODE EDIT` at `596.6 tok/s` in the table above, and P2 draft latency of `4.07-4.18 ms`.
 
-Same-box measurements (`262.5 W` cap, Win11, 32 GB RAM, `--release --locked`) comparing `glimmer-forge v0.3.2` (same CUDA kernels as `v0.3.3`; P1 `UD-Q4_K_XL` and `Meta-INT4` + Meta DFlash-2) against **`QEngine v2.7.1`** (`6c62e6d`, Meta INT4 safetensors + assistant drafter). Both Forge wins and QEngine leads are shown in full.
+### Table 2: Same-Box Head-to-Head (`v0.3.10` vs `QEngine v2.7.1`, RTX 3090 @ 262.5 W, Windows 11)
 
-| Workload | `glimmer-forge v0.3.2` (P1) | `QEngine v2.7.1` (`6c62e6d`) | Notes |
+Same-box measurements (`262.5 W` cap, Win11, 32 GB RAM, `--release --locked`) comparing `glimmer-forge v0.3.10` (P1 `UD-Q4_K_XL` + Meta DFlash-2, `2026-12-30` receipts) against **`QEngine v2.7.1`** (`6c62e6d`, Meta INT4 safetensors + assistant drafter). Both Forge wins and QEngine leads are shown in full.
+
+| Workload | `glimmer-forge v0.3.10` (P1) | `QEngine v2.7.1` (`6c62e6d`) | Notes |
 |---|---:|---:|---|
-| `club-3090` Narrative (`greedy / T=0.6 / Meta T=1.0`) | 152.1 / **233.5** / **192.9 tok/s** | **161.8** / 153.4 / 141.1 tok/s | **Forge leads `T=0.6` (`1.52x`) & `T=1.0` (`1.37x`)** |
-| `club-3090` Code (`greedy / T=0.6 / Meta T=1.0`) | 164.4 / 190.3 / 177.8 tok/s | **218.6 / 208.3 / 218.7 tok/s**\* | \*QEngine `QE_THINK_TAIL=auto` force-closes reasoning mid-run |
-| Multi-turn Band B (`12K-20K`) Warm TTFT / Prev-Hit | **1,126.9 ms** / 99.92% | 1,209.9 ms / 100.00% | **Forge `-6.9%` TTFT**; alternating 59K cache hit `99.96%` |
-| `480K` Cold Prefill | **1,308.9 tok/s** | 1,305.0 tok/s | **Forge leads**; Meta-INT4 warm TTFT **`78.3 ms`** vs `92.3 ms` |
-| `480K` Cold / Warm Decode (`step_ms`) | **28.26 / 28.87 ms/step** (70.2 / 74.8 tok/s) | 32.65 / 32.63 ms/step (**82.7 / 85.2 tok/s**) | **Forge `-11.5%` to `-13.4%` `step_ms`** (QEngine leads `acc/step`) |
-| `900K` Cold / Warm Decode (`step_ms`) | **34.28 / 37.25 ms/step** (52.1 / 71.0 tok/s) | 38.51 / 38.83 ms/step (64.5 / **74.2 tok/s**) | **Forge `-4.1%` to `-11.0%` `step_ms`**; Meta-INT4 cold **`68.1 tok/s`** |
-| `N=8` Multi-Project (`8192`) Wall / E2E Combined | 113.1 s / 989.2 tok/s (`8/8` stop) | **109.95 s / 1,012.7 tok/s** | Steady `563.0` (`622.9` peak run, `830.3` peak 2s) vs QEngine **`742.1`** |
-| Controlled `B=8` (`pt=9138`) `T=0 / T=1` | **801.6 / 747.1 tok/s** (`~35.8 ms/step`) | 768.0 / 730.9 tok/s (`36.4 ms/step`) | **Forge leads both `T=0` (`+4.4%`) and `T=1` (`+2.2%`)** |
-| Free VRAM (`480K / 900K / club`) | **1,871 / 1,814 / 1,898 MiB** | 293 / 285 / 325 MiB | **Forge `5.8x to 6.4x` more free VRAM** (Meta-INT4 `1,989-2,020 MiB`) |
+| `club-3090` Narrative (`greedy / T=0.6 / Meta T=1.0`) | **166.4 / 211.7 / 185.5 tok/s** | 161.8 / 153.4 / 141.1 tok/s | **Forge sweeps 3-0** (`TTFT 44.3-49.1 ms` vs `68.6-83.7 ms`) |
+| `club-3090` Code (`greedy / T=0.6 / Meta T=1.0`) | 165.1 / 170.4 / 163.1 tok/s | **218.6 / 208.3 / 218.7 tok/s**\* | \*QEngine `QE_THINK_TAIL=auto` force-closes reasoning; Forge TTFT `30.6-50.9 ms` |
+| Multi-turn Band B (`12K-20K`) Warm TTFT / Prev-Hit | **1,168.7 ms** / 99.94% | 1,209.9 ms / 100.00% | **Forge `-3.4%` TTFT**; Band A `402.5 ms` / `99.30%` prev-hit |
+| `480K` Cold / Warm Decode (`tok/s`) | 75.0 / 73.8 tok/s (`f9d8c5c`)\*\* | **82.7 / 85.2 tok/s** | \*\*`v0.3.2` `step_ms`: `28.26/28.87` vs QEngine `32.65/32.63`; QEngine leads warm TTFT (`92.3` vs `596.7 ms`) |
+| `900K` Cold / Warm Decode (`tok/s`) | **66.5** / 59.9 tok/s (`f9d8c5c`)\*\* | 64.5 / **74.2 tok/s** | \*\*`v0.3.2` `step_ms`: `34.28/37.25` vs QEngine `38.51/38.83`; QEngine leads warm TTFT (`352.5` vs `898.6 ms`) |
+| `N=8` Multi-Project (`8192`) Wall / E2E Combined | **103.39 s** / 988.8 tok/s (`8/8` stop) | 109.95 s / **1,012.7 tok/s** | **Forge `-6.6 s` wall**, **peak 2s `811.0` vs `764.7`**, TTFT p50 **`14.0` vs `16.1 s`**; QEngine leads steady (`742.1` vs `586.5`) |
+| Controlled `B=8` (`pt=9138`) `T=0 / T=1` | **801.6 / 747.1 tok/s** (`v0.3.2`) | 768.0 / 730.9 tok/s | **Forge leads both `T=0` (`+4.4%`) and `T=1` (`+2.2%`)** (`v0.3.2` receipt) |
+| Free VRAM (`club / 480K / 900K / N=8`) | **1,892 / 1,948 / 1,863 / 1,931 MiB** | 325 / 293 / 285 / 320 MiB | **Forge `5.8x to 6.6x` more free VRAM** |
 | WDDM `process_shared` (`480K / 900K / N=8`) | **100.0 MiB flat** (P1) | 5,124-7,748 MiB | **Forge `51x to 77x` less** (P2 maps `2,570 MiB` host `token_embd`, excess `93.8 MiB`) |
-| Host RAM WorkingSet (post-`N=8`) | **1.01 GiB** (`1,034.8 MiB`) | 7.56 GiB (`7,743.5 MiB`) | **Forge `7.48x` less WorkingSet** (`v0.3.0` receipt) |
-| Weight Format & Extras | **GGUF, 2M IQ3_XXS, F16 LoRA, ViT-G/14, MP4** | HF INT4 safetensors | Single binary, OpenAI + Anthropic, Prometheus `/metrics` |
+| Host RAM WorkingSet (post-`N=8`) | **2.45 GiB** (`2,508 MiB`) | 6.07-8.65 GiB (`6,219-8,858 MiB`) | **Forge `2.5x to 3.5x` less WorkingSet** (`v0.3.10` receipt) |
+| Weight Format & Extras | **GGUF, 2M IQ3_XXS, F16 LoRA, ViT-G/14, MP4** | HF INT4 safetensors | Single binary, OpenAI + Anthropic, JSONL diagnostics, Prometheus `/metrics` |
 
-Earlier `v0.3.0` H2H and `v0.2.5` `43.6K` / `179.6K` repo prefill (`17.2 s` / `88.9 s`, `2.3x to 2.4x` faster than `llama.cpp b13717`) receipts remain archived in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/](results/).
+`480K` / `900K` rows reflect the `2026-12-30` `f9d8c5c` receipts (retained without re-run during the `v0.3.10` verification pass); earlier `v0.3.2` `step_ms` and `v0.3.0` H2H receipts remain archived in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/](results/).
 
 ### Concurrent Coding Agents (Castor)
 
@@ -147,21 +149,23 @@ Independent user reports across Windows and native Linux hardware (recorded verb
 
 | Reporter & Source | Hardware & OS | Setup | Reported Field Results |
 |---|---|---|---|
-| `@paciox` / `tracagnotto` ([Issue #12](https://github.com/ApatheticMioz/glimmer-forge/issues/12), `r/LocalLLaMA`) | **RTX A4500 20 GB** (`sm_86`), Windows 11 | Meta INT4 `Q4_K` + DFlash-2, `500K` KV pool, `1` slot, `xhigh` in OpenCode | `136` turns Rust main agent: **`92 tok/s`** up to `271K` (`311K` compaction in `5m 18s`); `1,144` turns subagents: **`103 tok/s`** up to `273K` (`99.7%` cache hit, `~0.5 s` median TTFT); `87` turns C++: **`78 tok/s`** up to `211K`. (`v0.3.1` 58-request trace isolated the `v0.3.2` `SnapCache`/`HiDraft` fix; `v0.3.1`/`v0.3.3` `1M`-over-`500K` multi-session report at `86-121 tok/s` motivated `v0.3.5` `SnapCache` tiering and opt-in RAM/disk KV tiers. A `v0.3.5` disk-KV field report and on-disk header scan drove the `v0.3.6` disk-KV recovery fixes.) |
-| `@mkjplayer` ([Issue #12](https://github.com/ApatheticMioz/glimmer-forge/issues/12), [PR #16](https://github.com/ApatheticMioz/glimmer-forge/pull/16)) | **RTX 3090 24 GB** (`280 W`), native Linux (Debian 12 PVE LXC, CUDA `13.2`) | Unbound INT4 `Q4_K` + `mmproj`, `1M` pool (`-np 4`), `swa q4_1` | Cold prefill: `64K` **`2,741.4`**, `128K` **`2,424.9`**, `256K` **`1,940.6`**, `2x488.3K` (`976.6K`, `93.1%` pool) **`1,454-1,460 tok/s`** with **`99.99%`** concurrent warm resume (`791/947 ms` TTFT); `94K` warm decode **`304.0 tok/s`**; speculative JSON **`181.6-330.0 tok/s`**; post-1M 2-image PNG **`138.4 tok/s`** (`1,469 MiB` free). |
-| `@ChriZzn` ([PR #8](https://github.com/ApatheticMioz/glimmer-forge/pull/8), [PR #15](https://github.com/ApatheticMioz/glimmer-forge/pull/15)) | **RTX 3090 & RTX 3090 Ti 24 GB**, native Linux (Ubuntu 24.04, CUDA `13.3`) | Meta INT4 `Q4_K` + DFlash-2 | Full-pool 4-stream admission: `141 -> 351 tok/s` (`23.5 s -> 0.3 s` slowest TTFT); `8x32K` concurrent reuse: `4/8 -> 8/8` (`49.5 s -> 2.4 s` max TTFT); `6.4K` shared system prompt with short message: `1.91 s (0 cached) -> 0.35 s (6,448 cached)`. |
+| [@paciox](https://github.com/paciox) / `tracagnotto` ([Issue #12](https://github.com/ApatheticMioz/glimmer-forge/issues/12), `r/LocalLLaMA`) | **RTX A4500 20 GB** (`sm_86`), Windows 11 | Meta INT4 `Q4_K` + DFlash-2, `500K` KV pool, `1` slot, `xhigh` in OpenCode | `136` turns Rust main agent: **`92 tok/s`** up to `271K` (`311K` compaction in `5m 18s`); `1,144` turns subagents: **`103 tok/s`** up to `273K` (`99.7%` cache hit, `~0.5 s` median TTFT); `87` turns C++: **`78 tok/s`** up to `211K`. (`v0.3.1` 58-request trace isolated the `v0.3.2` `SnapCache`/`HiDraft` fix; `v0.3.1`/`v0.3.3` `1M`-over-`500K` multi-session report at `86-121 tok/s` motivated `v0.3.5` `SnapCache` tiering and opt-in RAM/disk KV tiers. A `v0.3.5` disk-KV field report and on-disk header scan drove the `v0.3.6` disk-KV recovery fixes, and Windows RTX A4500 20 GiB disk-tier verification followed.) |
+| [@mkjplayer](https://github.com/mkjplayer) ([Issue #12](https://github.com/ApatheticMioz/glimmer-forge/issues/12), [PR #16](https://github.com/ApatheticMioz/glimmer-forge/pull/16), [Issue #21](https://github.com/ApatheticMioz/glimmer-forge/issues/21)) | **RTX 3090 24 GB** (`280 W`), native Linux (Debian 12 PVE LXC, CUDA `13.2`); **RTX 5060 Ti 16 GiB** (`sm_120`, Blackwell), native Linux eGPU | Unbound INT4 `Q4_K` + `mmproj`, `1M` pool (`-np 4`), `swa q4_1`; RTX 5060 Ti `512K` pool (`-np 2`) and `mbarrier.inval` work; Blackwell (`sm_120`) / Ada (`sm_89`) CUDA hardening and configurable `--min-free-vram-mib` in [Issue #21](https://github.com/ApatheticMioz/glimmer-forge/issues/21) | Cold prefill: `64K` **`2,741.4`**, `128K` **`2,424.9`**, `256K` **`1,940.6`**, `2x488.3K` (`976.6K`, `93.1%` pool) **`1,454-1,460 tok/s`** with **`99.99%`** concurrent warm resume (`791/947 ms` TTFT); `94K` warm decode **`304.0 tok/s`**; speculative JSON **`181.6-330.0 tok/s`**; post-1M 2-image PNG **`138.4 tok/s`** (`1,469 MiB` free). |
+| [@ChriZzn](https://github.com/ChriZzn) ([PR #8](https://github.com/ApatheticMioz/glimmer-forge/pull/8), [PR #15](https://github.com/ApatheticMioz/glimmer-forge/pull/15)) | **RTX 3090 & RTX 3090 Ti 24 GB**, native Linux (Ubuntu 24.04, CUDA `13.3`) | Meta INT4 `Q4_K` + DFlash-2 | Full-pool 4-stream admission: `141 -> 351 tok/s` (`23.5 s -> 0.3 s` slowest TTFT); `8x32K` concurrent reuse: `4/8 -> 8/8` (`49.5 s -> 2.4 s` max TTFT); `6.4K` shared system prompt with short message: `1.91 s (0 cached) -> 0.35 s (6,448 cached)`. |
 
 ### Table 3: Production HTTP Serving and Quality (262.5 W, Meta sampling)
 
-Production HTTP serving from `production_gate.py` (`v0.3.0`, 262.5 W, Meta sampling): **all three profiles pass `6/6`** with `0` errors and `<= 144.3 MiB` soak RSS growth (`SNAP_BUDGET_BYTES = 384 MiB`).
+Production HTTP serving from `production_gate.py` (P1 refreshed for `v0.3.10`, P2 refreshed for `v0.3.9`, P3 from `v0.3.0` baseline; 262.5 W, Meta sampling): **all three profiles pass `6/6`** with `0` errors and `<= 144.1 MiB` soak RSS growth (`--snapshot-cache-mib` default `384 MiB`).
 
 | Profile | production_gate.py | Asymmetric (TTFT / TPOT p50) | Sat `c=8` aggregate | Soak VRAM Δ / RSS Δ / WDDM Shared |
 |---|---|---|---|---|
-| P1 UD-Q4_K_XL (1M/8) | **6/6** | 320.9 / 11.5 ms | 464.2 tok/s | `+6.0 MiB` / `+144.3 MiB` / **`98.0 MiB`** |
-| P2 2M ISTA IQ3_XXS (2M/8) | **6/6** | 634.8 / 37.5 ms | 246.1 tok/s | `0.0 MiB` / `+144.0 MiB` / `2,664.0 MiB`* |
-| P3 Unbound + Spellbreak F16 LoRA:1.0 (1M/8) | **6/6** | 330.1 / 12.5 ms | 356.2 tok/s | `-3.0 MiB` / `+144.1 MiB` / **`100.0 MiB`** |
+| P1 UD-Q4_K_XL (1M/8, `v0.3.10`) | **6/6** | **137.4 / 10.4 ms** | **573.4 tok/s** | `+67.0 MiB` / `+0.11 MiB` / **`100.0 MiB`** |
+| P2 2M ISTA IQ3_XXS (2M/8, `v0.3.9`) | **6/6** | 332.6 / 21.8 ms | 358.5 tok/s | `0.0 MiB` / `+2.5 MiB` / `2,666.0 MiB`* |
+| P3 Unbound + Spellbreak F16 LoRA:1.0 (1M/8, `v0.3.0`) | **6/6** | 330.1 / 12.5 ms | 356.2 tok/s | `-3.0 MiB` / `+144.1 MiB` / **`100.0 MiB`** |
 
 \* P2 intentionally maps `2,570.24 MiB` host BF16 `token_embd` (`93.8 MiB` excess). Earlier `v0.2.5` P1 vision (`2.8 s`), P2 8-stream 2M endurance (`955.8K` KV, `0` leaks), and P3 abliteration (`5/5` cap, `12/12` benign, `16/16` harmful, `0` refusals) gates remain verified.
+
+Profile 2 in `v0.3.9`: `production_gate` `6/6`, asymmetric short TTFT p50 `332.6 ms`, saturated `c=8` aggregate `358.5 tok/s`, and `0 B` VRAM growth.
 
 Concurrency at N=128 ran with 0 errors and 0 leaks. DFlash-2 stayed active, and free VRAM was 2.41 GiB with `--swa-kv-type q4_1`.
 
@@ -192,13 +196,13 @@ Author-reported figures for other custom RTX 3090 engines, measured under each p
 
 Prebuilt Windows releases are built from source on GitHub Actions (`windows-2022`, CUDA 13.1, `sm_86`) and signed with GitHub build-provenance attestations via `actions/attest-build-provenance@v4`. Releases ship as two split archives plus `SHA256SUMS.txt`:
 
-- `glimmer-forge-v0.3.8-win-x64-sm86.zip` (`~11.9 MB`): `glimmer-forge.exe` + `LICENSE`, `NOTICE`, `README.md` (sufficient on its own if CUDA Toolkit 13.1 is installed).
+- `glimmer-forge-v0.3.10-win-x64-sm86.zip` (`~11.6 MB`): `glimmer-forge.exe` + `LICENSE`, `NOTICE`, `README.md` (sufficient on its own if CUDA Toolkit 13.1 is installed).
 - `cuda131-runtime-dlls-win-x64.zip` (`~404 MB`, optional): `cublas64_13.dll`, `cublasLt64_13.dll`, and `cudart64_13.dll` for machines without a local CUDA 13.1 SDK install (download once and reuse across Forge releases).
 
-1. Download `glimmer-forge-v0.3.8-win-x64-sm86.zip` (and `cuda131-runtime-dlls-win-x64.zip` if you do not have CUDA Toolkit 13.1 installed) plus `SHA256SUMS.txt` from [releases](https://github.com/ApatheticMioz/glimmer-forge/releases/latest) and verify provenance:
+1. Download `glimmer-forge-v0.3.10-win-x64-sm86.zip` (and `cuda131-runtime-dlls-win-x64.zip` if you do not have CUDA Toolkit 13.1 installed) plus `SHA256SUMS.txt` from [releases](https://github.com/ApatheticMioz/glimmer-forge/releases/latest) and verify provenance:
 
 ```bash
-gh attestation verify glimmer-forge-v0.3.8-win-x64-sm86.zip --repo ApatheticMioz/glimmer-forge
+gh attestation verify glimmer-forge-v0.3.10-win-x64-sm86.zip --repo ApatheticMioz/glimmer-forge
 # Optional, if you downloaded the CUDA 13.1 runtime pack:
 gh attestation verify cuda131-runtime-dlls-win-x64.zip --repo ApatheticMioz/glimmer-forge
 ```
@@ -311,23 +315,23 @@ flowchart LR
 
 | Path | Responsibility |
 |---|---|
-| [`src/chat/`](src/chat/) | Compiled Muse ATEM chat template renderer, incremental chunking, `quick-xml` tag parsing (`atem_tags.rs`), streaming tool-call parser, `llguidance` structured outputs (`json_guard.rs`), opt-in ATEM Lark grammar (`atem_grammar.rs`) |
-| [`src/server/`](src/server/) | Axum HTTP/SSE router (`openai.rs`, `anthropic.rs`, `stream.rs`, `health.rs`, `types.rs`) |
-| [`src/engine/`](src/engine/) | Forward passes, KV pool, graph capture, LM head, roofline / bench layers (`bench_roofline.rs`, `lm_head.rs`, `kv_pool.rs`) |
-| [`src/ffi/`](src/ffi/) | CUDA FFI bindings (`attn.rs`, `gemm.rs`, `iq.rs`, `dflash.rs`, `kernels.rs`, `vision.rs`) |
-| [`src/scheduler/`](src/scheduler/) | Single-GPU-thread continuous batching, SRPF admission, mixed prefill / decode, piggybacking, speculation state, `logprobs.rs` |
+| [`src/chat/`](src/chat/) | Compiled Muse ATEM chat template renderer, incremental chunking, `quick-xml` tag parsing ([`atem_tags.rs`](src/chat/atem_tags.rs)), streaming tool-call parser, `llguidance` structured outputs ([`json_guard.rs`](src/chat/json_guard.rs)), opt-in ATEM Lark grammar ([`atem_grammar.rs`](src/chat/atem_grammar.rs)) |
+| [`src/server/`](src/server/) | Axum HTTP/SSE router ([`openai.rs`](src/server/openai.rs), [`anthropic.rs`](src/server/anthropic.rs), [`stream.rs`](src/server/stream.rs), [`health.rs`](src/server/health.rs), [`types.rs`](src/server/types.rs)) |
+| [`src/engine/`](src/engine/) | Forward passes, KV pool, graph capture, LM head, roofline / bench layers ([`bench_roofline.rs`](src/engine/bench_roofline.rs), [`lm_head.rs`](src/engine/lm_head.rs), [`kv_pool.rs`](src/engine/kv_pool.rs)) |
+| [`src/ffi/`](src/ffi/) | CUDA FFI bindings ([`attn.rs`](src/ffi/attn.rs), [`gemm.rs`](src/ffi/gemm.rs), [`iq.rs`](src/ffi/iq.rs), [`dflash.rs`](src/ffi/dflash.rs), [`kernels.rs`](src/ffi/kernels.rs), [`vision.rs`](src/ffi/vision.rs)) |
+| [`src/scheduler/`](src/scheduler/) | Single-GPU-thread continuous batching, SRPF admission, mixed prefill / decode, piggybacking, speculation state, [`logprobs.rs`](src/scheduler/logprobs.rs) |
 | [`src/dflash/`](src/dflash/) | DFlash-2 draft / graph / HiDraft weights and draft execution |
-| [`src/weights/`](src/weights/) | GGUF tensor validation, Q4TC_QE repacking, multi-LoRA split loader |
+| [`src/weights/`](src/weights/) | GGUF tensor validation, Q4TC_QE repacking, [`q4k_qe.rs`](src/weights/q4k_qe.rs) Q4K-QE packer, multi-LoRA split loader |
 | [`src/iq/`](src/iq/) | MixedIq packing, dequant reference, CPU reference parity |
-| [`src/cli/`](src/cli/) | serve, selftest, bench, spec-bench, long-ctx-bench, vision-test, generate subcommands |
+| [`src/cli/`](src/cli/) | serve, selftest, bench, spec-bench, long-ctx-bench, vision-test, generate subcommands, and [`ui/`](src/cli/ui/) (Ready Card, live startup progress bar, per-request summary logs) |
 | [`src/selftest/`](src/selftest/) | CPU-vs-GPU parity, graph parity, LM-head chunk, SWA Q4, LoRA, DFlash conv, global INT8 attention checks |
 | [`cuda/attn/`](cuda/attn/) | fa8_v2 paged attention, 0-spill `mbarrier` global `Q4_1` / SWA `q8_0` (and `q4_1`) KV paths, INT8 TC shared-KV verification |
-| [`cuda/gemm/`](cuda/gemm/) | Q4TC Tensor Core GEMM (`mma.sync.aligned.m16n8k16`), unified `uint4` `xq4` persistent `Q4TC_QE` decode/prefill, fused RMSNorm / SwiGLU -> Q8 |
-| [`cuda/iq/`](cuda/iq/) | All 13 ISTA IQ3_XXS block kinds, coalesced full-k32 M=1 GEMV (`iq_decode_full.cuh`), fused Q8_0 KV-pair split-K, single-pass half2 register-resident WHT-256 dequant |
+| [`cuda/gemm/`](cuda/gemm/) | Q4TC Tensor Core GEMM (`mma.sync.aligned.m16n8k16`), unified `uint4` `xq4` persistent `Q4TC_QE` decode/prefill, Q4K-QE non-uniform Tensor-Core drafter, fused RMSNorm / SwiGLU -> Q8 |
+| [`cuda/iq/`](cuda/iq/) | All 13 ISTA IQ3_XXS block kinds, coalesced full-k32 M=1 GEMV ([`iq_decode_full.cuh`](cuda/iq/iq_decode_full.cuh)), fused Q8_0 KV-pair, single-pass half2 register-resident WHT-256 dequant, unified 13-kind single-pass IQ-QE Tensor-Core engine for `M = 5..255` |
 | [`cuda/kernels/`](cuda/kernels/) | Paged KV store, RoPE, RMSNorm, gated attention output, samplers, LSE / logprobs, HiDraft, LoRA |
 | [`cuda/dflash/`](cuda/dflash/) | 5-layer DFlash-2 drafter, fused context KV injection, dynamic slot recycling |
-| [`cuda/w8a8/`](cuda/w8a8/) | WHT-256 INT8 Tensor Core prefill, stacked qkvg `cublasGemmEx`, vectorized int4 / uint2 scale epilogue (`w8a8_gemm.cu`) |
-| [`cuda/vision/`](cuda/vision/) | 50-layer ViT-G/14 encoder (`vit_g14.cu`; loads on demand or swaps from host RAM with `--mmproj-vram-swap`) |
+| [`cuda/w8a8/`](cuda/w8a8/) | WHT-256 INT8 Tensor Core prefill, stacked qkvg `cublasGemmEx`, vectorized int4 / uint2 scale epilogue ([`w8a8_gemm.cu`](cuda/w8a8/w8a8_gemm.cu)) |
+| [`cuda/vision/`](cuda/vision/) | 50-layer ViT-G/14 encoder ([`vit_g14.cu`](cuda/vision/vit_g14.cu); loads on demand or swaps from host RAM with `--mmproj-vram-swap`) |
 | [`AGENTS.md`](AGENTS.md), [`scripts/check_hygiene.py`](scripts/check_hygiene.py) | Engineering routing rules; stdlib-only file-size / anti-drift hygiene gate (`python -I scripts/check_hygiene.py`) |
 
 ---
@@ -357,12 +361,13 @@ Pass `--model`, `--draft`, and `--mmproj`, or set `GLIMMER_MODEL`, `GLIMMER_DRAF
 | --mmproj / GLIMMER_MMPROJ | none | Vision projector GGUF |
 | --lora / GLIMMER_LORA | none | LoRA adapter GGUF (repeatable) |
 | --lora-scale | 1.0 | Shared scale for --lora flags |
-| --lora-scaled | none | Per-adapter `<path>:<scale>` (repeatable) |
+| --lora-scaled | none | Per-adapter `<path>:<scale>` (repeatable). Profile 1/3 LoRA supports `output.weight` `lm_head` adapters and `alpha=0.0` fallback to `rank` with a startup warning ([#24](https://github.com/ApatheticMioz/glimmer-forge/issues/24)) |
 | --max-ctx | 131072 | Unified global KV capacity (1048576 on P1 / P3, 2097152 on P2) |
 | --max-slots | 8 | Max concurrent SWA-2048 sequence slots |
 | --swa-kv-type | q8_0 | SWA KV quantization: `q8_0` or `q4_1` (q8_0 = 42.73 MiB/slot; q4_1 = 25.14 MiB/slot; saves 2.20 GiB at N=128) |
 | --max-batch | 6144 | Max prefill chunk per step (2048 on P2 enables 168 MiB C_i32) |
 | --draft-min-joint-p | 0.0 | Minimum joint draft probability |
+| --min-free-vram-mib / GLIMMER_MIN_FREE_VRAM_MIB | 512 MiB (Windows) / 256 MiB (Linux) | Minimum free VRAM after weights, KV, and scratch allocation; `0` disables the check; the flag overrides the environment variable |
 | serve --host / --port | 127.0.0.1 / 18020 | HTTP bind address and port |
 | serve --alias | muse-glimmer-1.5-30b | Model ID returned by /v1/models |
 | serve --api-key / GLIMMER_API_KEY | unset | Optional Bearer / `x-api-key` authentication |
@@ -373,6 +378,8 @@ Pass `--model`, `--draft`, and `--mmproj`, or set `GLIMMER_MODEL`, `GLIMMER_DRAF
 | serve --mixed-batch | 512 | Prefill token budget while other slots decode |
 | serve --mmproj-vram-swap | off | Alias for `--vision-mode parked`: park vision weights in pageable host RAM and copy them to the GPU only while images are encoded |
 | serve --vision-mode | auto | Vision placement: `auto` (resident only when free VRAM is at least 4,300 MiB, about 4.20 GiB, otherwise host-first parked), `parked` (host-first `ParkedVision`), or `resident` (keep vision on GPU, falling back to parked below 3,000 MiB, about 2.93 GiB). Use with `--max-batch 1024` for the maxima in [Serving profiles](docs/SERVING_PROFILES.md) |
+| serve --snapshot-cache-mib / GLIMMER_SNAPSHOT_CACHE_MIB | 384 | Host-RAM budget (MiB) for SWA+DFlash prefix-cache snapshots (use `2048-4096` for multiple alternating sessions) |
+| serve --diagnostics | off | Opt-in structured JSONL diagnostics: `off`, `summary`, or `trace` (requires `--diagnostics-file`; export cleanly with `glimmer-forge diagnostics export --sanitize`) |
 | serve --kv-ram-mib / GLIMMER_KV_RAM_MIB | 0 | Opt-in host-RAM KV tier budget (MiB) beyond VRAM |
 | serve --kv-cache-dir / GLIMMER_KV_CACHE_DIR | unset | Opt-in disk KV tier directory |
 | serve --kv-cache-disk-gib / GLIMMER_KV_CACHE_DISK_GIB | 0 | Opt-in disk KV tier cap (GiB); must be set together with serve --kv-cache-dir |
@@ -386,7 +393,8 @@ Disk KV format: `v0.3.8` writes header-authenticated format v2 files. On first s
 | Variable | Default | Effect |
 |---|---|---|
 | CUDA_PATH / CUDA_HOME | auto-detect | CUDA Toolkit root for [`build.rs`](build.rs) |
-| GLIMMER_CUDA_ARCH | sm_86 | Target SM architecture at compile time |
+| GLIMMER_CUDA_ARCH | sm_86 | Target SM architecture at compile time: Ampere `sm_86` (default), Ada `sm_89` (RTX 40-series), or Blackwell `sm_120` (RTX 50-series) |
+| GLIMMER_MIN_FREE_VRAM_MIB | 512 (Windows) / 256 (Linux) | Minimum free VRAM in MiB after weights, KV, and scratch allocation; `0` disables the check; `--min-free-vram-mib` overrides this variable |
 | GLIMMER_CHECK_ONLY | unset | Set 1 to skip nvcc compilation during check-only builds |
 | GLIMMER_QE | 1 | Enable (1) or disable (0) Q4TC_QE repacked kernels on Profile 1 |
 | GLIMMER_IQ_W8A8 | 1 | Enable (1) or disable (0) WHT-256 INT8 prefill on Profile 2 (for KLD A/B) |
@@ -403,12 +411,17 @@ Disk KV format: `v0.3.8` writes header-authenticated format v2 files. On first s
 | GLIMMER_FFMPEG_TIMEOUT_SECS | 30 | Timeout in seconds (`1..=600`) for external `ffmpeg`/`ffprobe` extraction |
 | GLIMMER_ATEM_GRAMMAR | 0 | Set 1 to enforce opt-in `llguidance` Lark grammar on declared ATEM tool calls |
 | GLIMMER_KV_DISK_MIN_FREE_MIB | unset | MiB env fallback for serve --kv-cache-disk-min-free-gib when the flag is unset |
+| NO_COLOR / FORCE_COLOR | unset | Disable or force ANSI colors in stderr Ready Card, progress bar, and request summary logs |
+| COLUMNS | auto | Override detected terminal width (clamped to `68..=104`) for Ready Card and progress bar layout |
+| RUST_LOG | info | When set, switches stderr from compact TTY UX (Ready Card, live progress bar, request summary line) to plain `tracing` logs |
 
 ---
 
 ## Build from Source
 
 Requirements: Rust 1.87+, CUDA Toolkit 12.x or 13.x (nvcc), and MSVC Build Tools 2022 on Windows or gcc / g++ / ar on Linux.
+
+`GLIMMER_CUDA_ARCH` selects the target SM architecture at compile time: Ampere `sm_86` (default), Ada `sm_89` (RTX 40-series), or Blackwell `sm_120` (RTX 50-series). Set `--min-free-vram-mib` or `GLIMMER_MIN_FREE_VRAM_MIB` to change the minimum free VRAM required after allocation (512 MiB on Windows, 256 MiB on Linux by default; `0` disables the check).
 
 ```powershell
 # Windows (x64 Native Tools Command Prompt for VS 2022)
@@ -425,6 +438,8 @@ cargo test --release
 git clone https://github.com/ApatheticMioz/glimmer-forge.git
 cd glimmer-forge
 GLIMMER_CUDA_ARCH=sm_86 cargo build --release
+# Ada (RTX 40-series): GLIMMER_CUDA_ARCH=sm_89 cargo build --release
+# Blackwell (RTX 50-series): GLIMMER_CUDA_ARCH=sm_120 cargo build --release
 cargo test --release
 ```
 
@@ -436,22 +451,19 @@ cargo test --release
 |---|---|
 | `python -I` [`scripts/check_hygiene.py`](scripts/check_hygiene.py) | OK |
 | `GLIMMER_CHECK_ONLY=1 cargo clippy --all-targets -- -D warnings` | 0 warnings |
-| `cargo test --release --locked --bin glimmer-forge` (`v0.3.8`) | 325/325 passed (`0` clippy warnings) |
-| `cargo test --profile dev-release --locked --bin glimmer-forge` Windows CUDA CI (`v0.3.8`) | 320 passed, 5 skipped (release run `52594283931`, provenance-attested) |
-| `selftest` (P1) & live GPU verification (`v0.3.8`) | P1 `selftest` PASS (`16/16` graph parity, `0.00000` max diff) plus live above/below-reserve NTFS repro and real OpenCode `v2.5.1` alternating multi-agent verification. `production_gate.py` `6/6` on P1/P2/P3 remains the `v0.3.5` (and `v0.3.0` Table 3) baseline, not re-run for `v0.3.8` |
+| `cargo test --profile dev-release --target-dir target\staging` (`v0.3.10`) | 445/445 passed (`0` clippy warnings, including `doc_recipe_tests`, LoRA [#24](https://github.com/ApatheticMioz/glimmer-forge/issues/24), and terminal UI suites) |
+| `cargo test --profile dev-release --locked --bin glimmer-forge` Windows CUDA CI (`v0.3.10`) | 439 passed, 6 skipped (release run `52850164672`; `445/445` passed locally; `sm_89` and `sm_120` clean compile) |
+| `selftest` (P1 and P2) & live GPU verification (`v0.3.10`) | P1 `selftest` PASS (`max_logit_diff = 0.00000`, `16/16` exact graph parity), `production_gate.py` `6/6` PASS on P1, and live [#23](https://github.com/ApatheticMioz/glimmer-forge/issues/23) `3/3` JSONL diagnostics smoke PASS (`v0.3.9` P2 `selftest` `366/366` and `sm_89`/`sm_120` compile retained) |
 
-Release history:
+Release history (full changelog and SHA-256 hashes in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json)):
 
-| Version | Commit / Binary | Summary |
+| Version | Commit | Highlights |
 |---|---|---|
-| v0.3.8 | `56c55be` / `8ed0a7d` / `4BA08CCB` (CI-attested release) | Issue #20 disk-tier and restore overhaul: deficit-bounded leaf-first reserve eviction, shared-volume unwinnable-deficit preservation with 60 s throttled `WARN`, `PendingDisk` commit-after-write handoff, restore-time `RamKvTier` pinning, bounded checkpoint retry on `spilled_page_missing`, header-authenticated disk format v2 (auto-purges stale v1 files on boot), `serve --kv-cache-disk-min-free-gib`, and split `/metrics` counters and gauges. Engine-wide multi-agent hardening: HiDraft slot-state reset across `draft_pool` and vision-swap, `seq.errored` gating on error terminations, `spec_mixed` KV-OOM isolation, prefill failed-checkpoint preservation, mid-burst EOS `history` / `pos` parity, vision-swap `stream.sync()` and `clear_graphs()` with 30 s throttled DFlash reload retry, deduplicated `RawTurnCache` (512 turns / 32 MiB), and contributor attribution fixes. Release run `52594283931`, CI run `52594281507`; hashes pinned in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json) |
-| v0.3.7 | `4d17874` / `274af34` / `0D8C291C` (CI-attested release) | `SnapCache` evictions spill SWA-only snapshots to the disk tier when `--kv-cache-dir` is enabled, preventing 20K-390K orphaned prefixes under multi-agent interleaving; true snap-independent `longest_structural_tokens` restore diagnostics with `warn!` on `>= 4096`-token snap-loss collapses; cross-state `disk_snaps` / `disk_persisted` cleanup in `evict_one_leaf` and restart-safe fallback verified by new end-to-end radix tests; hardened `check_hygiene.py` release-surface checks and `clap`-backed `doc_recipe_tests`; causal `record_assistant_tool_ids` tool-id scoping so a reused `tool_call_id` cannot rewrite earlier tool outputs, and restart-salted `next_req_id` seeding (`initial_req_id()`, floor `1_000_000`) so post-restart `call_<req_id>_<idx>` ids do not collide with legacy low ids. Release run `52527709871`, CI run `52526573019`; hashes pinned in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json) |
-| v0.3.6 | `eea5cff` / `5f918bd` / `C4EBCA31` (CI-attested release) | Issue #17 full-vocab `llguidance` fallback with exact pre-mask logprobs, PR #18 64-char JSON whitespace bound, PR #19 Q4TC `SpecGovernor` `1.4` break-even threshold, disk-KV recovery fixes with `forge_kv_disk_dropped_total` and restore diagnostics, and strict `json_schema` and `GLIMMER_ATEM_GRAMMAR` validation. Release run `52509856866`, CI run `52509856783`; hashes pinned in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json) |
-| v0.3.5 | `8bd2afd` / `8C432B27` (CI-attested release) | `SnapCache` tiering (`SnapTier::{Reply,TurnCkpt,System}`, DFlash-strip-before-evict expanding `384 MiB` to `8` Q8 / `15` Q4_1 snaps at 0 extra RAM), resumed multi-turn system-prompt boundary fix, `32K`-strided SWA checkpoints, ATEM closing-tag stream fix, host-first `ParkedVision` (`--vision-mode auto\|parked\|resident` + automatic DFlash-swap + batched residency), strictly opt-in host-RAM (`--kv-ram-mib`) and async NVMe disk (`--kv-cache-dir`, `--kv-cache-disk-gib`) KV tiers (`99.95%` overflow reuse across restarts), `xxhash-rust` + `lru` cleanup, and [Serving profiles](docs/SERVING_PROFILES.md). Release run `52444695518`, CI run `52445620265`; hashes pinned in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json) |
-| v0.3.4 | `e371377` / `6B5E7B78` (CI-attested release) | Replaced `FastJsonGuard` with `llguidance v1.11.0` (`json_object`, Draft 2020-12 `json_schema`, opt-in ATEM Lark grammar via `GLIMMER_ATEM_GRAMMAR=1`), `quick-xml v0.37.5` ATEM tag parsing (`atem_tags.rs`), standard-crate plumbing (`data-url`, `lru`, `tempfile`, `tokio::process` timeout `GLIMMER_FFMPEG_TIMEOUT_SECS`, `aho-corasick` + heap BPE, `ImageReader::limits`), `sse_prefix` / `stop` / `budget_tokens` / `gguf` fixes, and Castor `n=8` / `n=16` docs ([results/multiagent_v033.json](results/multiagent_v033.json)). Release run `52419659744`, CI run `52419659566`; hashes pinned in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json) |
-| v0.3.3 | `5bf8724` / `DDABFCE1` (CI-attested release) | Speculative decoding in JSON mode (`json_rows.rs`, PR `#16` without silent prompt-tail schema injection; 0.5% delta vs plain DFlash-2, strict `json_guard.rs` intact), short-message system-prompt boundary snapshot (`keep`) + strictly validated `GLIMMER_SNAPSHOT_CACHE_MIB` (PR `#15`, 98.8% hit on short follow-ups), strictly validated `GLIMMER_DEFAULT_REASONING_EFFORT` + pageable host-RAM `ParkedVision` saving 1.80 GiB VRAM at flat 100.0 MiB WDDM shared memory (PR `#11`). Release run `52397228892`; hashes pinned in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json) |
+| [v0.3.10](https://github.com/ApatheticMioz/glimmer-forge/releases/tag/v0.3.10) | `289d5ae` | [#22](https://github.com/ApatheticMioz/glimmer-forge/issues/22) radix; [#23](https://github.com/ApatheticMioz/glimmer-forge/issues/23) diag; [#24](https://github.com/ApatheticMioz/glimmer-forge/issues/24) LoRA; UI v2 |
+| [v0.3.9](https://github.com/ApatheticMioz/glimmer-forge/releases/tag/v0.3.9) | `3c37494` | `sm_120`/`sm_89` PTX hardening & `--min-free-vram-mib` ([#21](https://github.com/ApatheticMioz/glimmer-forge/issues/21)); native `Q4K-QE` drafter; 13-kind `IQ-QE` engine; tool `<\|eot\|>` fix |
+| [v0.3.8](https://github.com/ApatheticMioz/glimmer-forge/releases/tag/v0.3.8) | `8ed0a7d` | Disk-tier reserve eviction, commit-after-write, restore pinning, format v2 & `--kv-cache-disk-min-free-gib` ([#20](https://github.com/ApatheticMioz/glimmer-forge/issues/20)); multi-agent hardening |
 
-Earlier releases (`v0.1.0–v0.3.2`), full historical results, binary lineage, and compiler audits are in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json).
+Earlier releases (`v0.1.0–v0.3.7`), full historical results, binary lineage, and compiler audits are in [RELEASE_NOTES.md](RELEASE_NOTES.md) and [results/MANIFEST.json](results/MANIFEST.json).
 
 ---
 
@@ -460,23 +472,24 @@ Earlier releases (`v0.1.0–v0.3.2`), full historical results, binary lineage, a
 | Area | Statement |
 |---|---|
 | Model scope | Muse Glimmer 1.5 30B GGUF layouts only. |
-| Hardware | Verified on Windows 11 (RTX 3090 24 GB, `sm_86`, CUDA 13.1; community field-tested on RTX A4500 20 GB `500K` pool) and native Linux (Ubuntu 24.04 / Debian 12, RTX 3090 & RTX 3090 Ti, CUDA 13.2/13.3, up to `1M` pool; WSL2 CUDA 12.4). |
+| Hardware | Verified on Windows 11 (RTX 3090 24 GB, `sm_86`, CUDA 13.1; RTX A4500 20 GB) and native Linux (Ubuntu 24.04 / Debian 12, RTX 3090 & RTX 3090 Ti, CUDA 13.2/13.3, up to `1M` pool; WSL2 CUDA 12.4; Blackwell `sm_120` RTX 5060 Ti 16 GiB eGPU `512K` / `-np 2`). |
 | Auth | serve binds 127.0.0.1 with optional Bearer / `x-api-key` authentication (`--api-key` / `GLIMMER_API_KEY`). Configure an API key or authenticating reverse proxy before exposing beyond localhost. |
 
 ## Contributors
 
-Code fixes, kernel work, bug reports, traces, and independent hardware testing from the community:
+Full PR, issue, and hardware-test history lives in [CONTRIBUTORS.md](CONTRIBUTORS.md):
 
-| Contributor | Role | Contributions |
-|---|---|---|
-| [@ChriZzn](https://github.com/ChriZzn) | Core contributor, Linux 3090 / 3090 Ti tester | Full-KV-pool admission ([#7](https://github.com/ApatheticMioz/glimmer-forge/issues/7), [#8](https://github.com/ApatheticMioz/glimmer-forge/pull/8)), bounded CUDA graph cache ([#9](https://github.com/ApatheticMioz/glimmer-forge/pull/9)), LRU vision cache ([#10](https://github.com/ApatheticMioz/glimmer-forge/pull/10)), host-RAM vision & default reasoning effort ([#11](https://github.com/ApatheticMioz/glimmer-forge/pull/11)), DFlash FP16 overflow guard ([#13](https://github.com/ApatheticMioz/glimmer-forge/pull/13)), multi-stream/prefill profiling & wins ([#14](https://github.com/ApatheticMioz/glimmer-forge/pull/14)), short-message system-prompt retention ([#15](https://github.com/ApatheticMioz/glimmer-forge/pull/15)), speculative JSON decoding ([#16](https://github.com/ApatheticMioz/glimmer-forge/pull/16)), JSON whitespace bound ([#18](https://github.com/ApatheticMioz/glimmer-forge/pull/18)), and Q4TC `SpecGovernor` pause threshold ([#19](https://github.com/ApatheticMioz/glimmer-forge/pull/19)) |
-| [@mkjplayer](https://github.com/mkjplayer) | Native Linux 3090 field tester & reporter | Native Linux (Debian 12, CUDA 13.2) 64K-1M testing, DFlash error 700 / MP4 / `12x32K` SnapCache isolation ([#12](https://github.com/ApatheticMioz/glimmer-forge/issues/12)), and reported `llguidance` top-64 abort / fallback bug fixed in `v0.3.6` ([#17](https://github.com/ApatheticMioz/glimmer-forge/issues/17)) |
-| [@paciox](https://github.com/paciox) (`tracagnotto`) | RTX A4500 20 GB field tester & reporter | 1,367-turn OpenCode RTX A4500 20 GB benchmarks, 58-request `v0.3.1` cache-eviction trace ([#12](https://github.com/ApatheticMioz/glimmer-forge/issues/12)), and `r/LocalLLaMA` `v0.3.1`/`v0.3.3` pool-overflow report driving `v0.3.5` `SnapCache` tiering and opt-in RAM/disk KV tiers, plus `v0.3.5` disk-KV field report ([#20](https://github.com/ApatheticMioz/glimmer-forge/issues/20)) and on-disk header scan driving `v0.3.6` disk-KV recovery fixes and restore diagnostics |
-| [@Johnniedarkoo](https://github.com/Johnniedarkoo) | Contributor & reporter | Turn checkpointing before `<\|eot\|>` / generation header ([#5](https://github.com/ApatheticMioz/glimmer-forge/pull/5)) and `prompt_progress.processed` alignment ([#6](https://github.com/ApatheticMioz/glimmer-forge/issues/6)) |
-| [@marvinhinz](https://github.com/marvinhinz) | Contributor, Linux/WSL2 3090 Ti tester | Multibyte UTF-8 stream buffering ([#3](https://github.com/ApatheticMioz/glimmer-forge/pull/3)) and `Q4TC_QE` `warpsplit` / parity work ([#4](https://github.com/ApatheticMioz/glimmer-forge/pull/4)) |
-| [@plantpalboy](https://github.com/plantpalboy) | Early contributor | Uniform `Q4_K` load validation and Windows CUDA auto-detection ([#1](https://github.com/ApatheticMioz/glimmer-forge/pull/1)) |
-| [@ShockWave2048](https://github.com/ShockWave2048) | Bug reporter | Reported missing `cublas64_13.dll` on systems without CUDA SDK ([#2](https://github.com/ApatheticMioz/glimmer-forge/issues/2)), prompting the optional CUDA 13.1 runtime pack |
+| Contributor | Focus |
+|---|---|
+| [@ChriZzn](https://github.com/ChriZzn) | KV admission, graph/vision caches, DFlash guard, JSON decoding, Linux 3090/3090 Ti testing |
+| [@mkjplayer](https://github.com/mkjplayer) | Native Linux 3090 and Blackwell `sm_120` testing, CUDA hardening, `--min-free-vram-mib` |
+| [@paciox](https://github.com/paciox) | RTX A4500 20 GB traces, `SnapCache` tiering, disk-KV backpressure, diagnostics spec |
+| [@Johnniedarkoo](https://github.com/Johnniedarkoo) | Turn checkpointing and `prompt_progress.processed` alignment |
+| [@marvinhinz](https://github.com/marvinhinz) | Multibyte UTF-8 streaming and `Q4TC_QE` `warpsplit` / parity |
+| [@plantpalboy](https://github.com/plantpalboy) | Uniform `Q4_K` load validation and Windows CUDA auto-detection |
+| [@ShockWave2048](https://github.com/ShockWave2048) | Missing `cublas64_13.dll` report prompting the optional CUDA 13.1 runtime pack |
+| [@Supio](https://github.com/Supio) | `alpha=0.0` LoRA fallback and `output.weight` `lm_head` LoRA spec |
 
 ## License and Attributions
 
-Licensed under the MIT License; see [LICENSE](LICENSE). [`src/planner.rs`](src/planner.rs) adapts `HybridDraftPlanner`, `DraftEcho`, and `DRAFT_ODDS_TABLE` from [oscarsantanaarias/Sneo](https://github.com/oscarsantanaarias/Sneo) (MIT). Full attributions for OrtariaCore/Glimmer-3090, fjlmcm/glimmer-apex, lxe/mgx, HiDraft, ashhalliants/ninfer-3090, ggml-org/llama.cpp, and turboderp/exllamav3 are in [NOTICE](NOTICE).
+Licensed under the MIT License; see [LICENSE](LICENSE). [`src/planner.rs`](src/planner.rs) adapts `HybridDraftPlanner`, `DraftEcho`, and `DRAFT_ODDS_TABLE` from [oscarsantanaarias/Sneo](https://github.com/oscarsantanaarias/Sneo) (MIT). Full attributions for [OrtariaCore/Glimmer-3090](https://github.com/OrtariaCore/Glimmer), [fjlmcm/glimmer-apex](https://github.com/fjlmcm/glimmer-apex), [lxe/mgx](https://github.com/lxe/mgx), HiDraft, [ashalliants/ninfer-3090](https://github.com/ashalliants/ninfer-3090), [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp), and [turboderp-org/exllamav3](https://github.com/turboderp-org/exllamav3) are in [NOTICE](NOTICE).

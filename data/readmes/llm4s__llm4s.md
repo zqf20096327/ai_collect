@@ -531,7 +531,7 @@ Use these loaders to convert flat keys and HOCON paths into typed, validated set
 
 - Embeddings: provider configuration
   - Key: `EMBEDDING_MODEL` / `llm4s.embeddings.model` as `provider/model`
-  - Supported providers: `openai` (`llm4s-openai`), `voyage` (`llm4s-voyage`), `jina` (`llm4s-jina`), `cohere` (`llm4s-cohere`), `ollama` (`llm4s-ollama`); each registered by its module
+  - Supported providers: `openai` (`llm4s-openai`), `voyage` (`llm4s-voyage`), `jina` (`llm4s-jina`), `cohere` (`llm4s-cohere`), `bedrock` (`llm4s-bedrock`), `ollama` (`llm4s-ollama`); each registered by its module
   - Type: `(String, EmbeddingProviderConfig)`
   - Loader: `Llm4sConfig.embeddings()`
   - Provider-specific keys:
@@ -892,4 +892,4 @@ Our **Google Summer of Code (GSoC) 2025** contributors have actively documented 
 
 #### **Elvan Konukseven**
 
-- 🌐 [Main Blog](https://www.elvankon
+- 🌐 [Ma

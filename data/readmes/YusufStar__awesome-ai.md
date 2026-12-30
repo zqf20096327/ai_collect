@@ -3,9 +3,9 @@
 # Awesome AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **A curated, hand-checked list of AI tools, MCP servers, agent skills and open models.**
-630 entries in 15 categories, 649 with a copy-paste setup command.
+631 entries in 15 categories, 649 with a copy-paste setup command.
 
-[![Entries](https://img.shields.io/badge/entries-630-6366f1?style=flat-square)](#-contents)
+[![Entries](https://img.shields.io/badge/entries-631-6366f1?style=flat-square)](#-contents)
 [![Setup commands](https://img.shields.io/badge/setup%20commands-649-0ea5e9?style=flat-square)](SECURITY.md)
 [![MCP server](https://img.shields.io/badge/MCP-server-84cc16?style=flat-square)](#-use-this-list-from-your-ai)
 [![Updated twice a week](https://img.shields.io/github/last-commit/YusufStar/awesome-ai?style=flat-square&label=updated)](CHANGELOG.md)
@@ -16,7 +16,7 @@
 
 [🌐 **Browse the website**](https://awesome-ai.yusufstar.com) · [🔌 Connect your AI](#-use-this-list-from-your-ai) · [📰 Changelog](CHANGELOG.md) · [🤝 Contribute](CONTRIBUTING.md) · [💖 Sponsor](https://github.com/sponsors/YusufStar)
 
-<sub>Last updated: 2026-12-28 · Every link checked by hand and by a weekly link checker.</sub>
+<sub>Last updated: 2026-12-30 · Every link checked by hand and by a weekly link checker.</sub>
 
 </div>
 
@@ -110,7 +110,7 @@ The server is read-only: it returns commands, and your agent shows them to you b
 | 💬 | [Chat Assistants](#chat-assistants) | 16 |
 | 🔎 | [Search & Research](#search--research) | 7 |
 | ✍️ | [Writing & Productivity](#writing--productivity) | 9 |
-| 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 25 |
+| 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 26 |
 | 🔌 | [MCP Servers](#mcp-servers) | 180 |
 | 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 114 |
 | 🤖 | [Agent Frameworks](#agent-frameworks) | 15 |
@@ -270,6 +270,7 @@ AI coding agents, editors and app builders that write, run and review code.
 - [Cursor Bugbot](https://cursor.com/bugbot) - Cursor's PR review agent focused on catching logic bugs and security issues. `Paid`
 - [PR-Agent](https://github.com/The-PR-Agent/pr-agent) - Open-source AI PR reviewer for GitHub, GitLab and Bitbucket (moved from qodo-ai/pr-agent). `OSS`
   - pip: `pip install "pr-agent[github]"`
+- [Depot Review Agents](https://depot.dev/docs/review-agents/overview) - Depot's code review agents that follow instructions you write, can run builds and tests in a sandbox to confirm a finding, and post results as GitHub checks. `Paid`
 
 **[⬆ back to top](#-contents)**
 
@@ -1024,6 +1025,4 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
 
 - [Agency Agents](https://github.com/msitarzewski/agency-agents) - Roster of 230+ specialist agent definitions organized by division, installable into Claude Code, Cursor, Codex and other tools. `OSS`
   - Homebrew: `brew install --cask msitarzewski/agency-agents/agency-agents`
-- [claude-mem](https://github.com/thedotmack/claude-mem) - Persistent memory plugin that records session observations through hooks and loads a compact index of them into later sessions. `OSS`
-  - npx: `npx claude-mem install`
-- [wshobson/agents](https://github.com/wshobson/a
+- [claude-mem](https://github.com/thed

@@ -29,12 +29,12 @@ The version badge is the application release. The framework version a derived pr
 
 ## TL;DR
 
-ckeletin-go is an AI-first Go CLI framework — every architectural rule is machine-checkable, so AI coding agents produce correct, well-structured code from day one. You get production-ready infrastructure with an updatable framework layer, so you can focus on your feature.
+ckeletin-go is an AI-first Go CLI framework with automated checks for common architectural mistakes. You get production-ready infrastructure with an updatable framework layer, so you can focus on your feature.
 
 - **AI agents build correctly here** — `AGENTS.md`, `CLAUDE.md`, hooks, and automated enforcement mean agents follow your architecture, not fight it
 - **Updatable framework** — `.ckeletin/` updates independently via `task ckeletin:update`. Your code is never touched. AI agent infrastructure improves automatically
 - **Read the code in 5 minutes** — Ultra-thin commands (run functions ≤30 lines, enforced). No framework magic to decode
-- **Ship with confidence** — ≥85% test coverage, automated architecture validation, GPL/AGPL blocking. Every rule is machine-checkable
+- **Ship with confidence** — ≥85% test coverage, automated architecture validation, GPL/AGPL blocking
 - **One command setup** — `task init name=myapp module=...` updates 40+ files. Start coding in 2 minutes
 
 ```bash
@@ -65,7 +65,7 @@ The updatable framework means you set up once and receive improvements over time
 
 ## Agent-Ready Architecture
 
-Most scaffolds produce code that AI agents can write *in* but not write *well in*. Agents guess at conventions, misconfigure flags, and drift from intended patterns. ckeletin-go solves this with **enforcement by automation** — every architectural rule is machine-checkable, so violations are caught whether the code comes from a human or an AI.
+Most scaffolds produce code that AI agents can write *in* but not write *well in*. Agents guess at conventions, misconfigure flags, and drift from intended patterns. The [enforcement audit](.ckeletin/docs/adr/014-adr-enforcement-policy.md#enforcement-audit) shows which mistakes tools catch and which decisions need review.
 
 ### The AI Configuration Stack
 
@@ -191,12 +191,12 @@ ckeletin-go follows a principled architecture with automated enforcement:
 
 - **Layered architecture** — 4-layer pattern (Entry → Command → Business Logic → Infrastructure) with validation ([ADR-009](.ckeletin/docs/adr/009-layered-architecture-pattern.md))
 - **JSON rendering** — Presentation code uses `.ckeletin/pkg/render` with only the Go standard library. Commands use `.ckeletin/pkg/output` for Cobra integration. Existing output callers keep their API ([ADR-015](.ckeletin/docs/adr/015-rendering-boundary.md)).
-- **Ultra-thin commands** — run functions ≤30 lines (enforced), delegate to business logic ([ADR-001](.ckeletin/docs/adr/001-ultra-thin-command-pattern.md))
+- **Ultra-thin commands** — Delegate business logic to `internal/`. Aim for 30 lines per `run*` function. New functions over 35 lines need a justified exemption ([ADR-001](.ckeletin/docs/adr/001-ultra-thin-command-pattern.md))
 - **Centralized configuration** — Type-safe registry with auto-generated constants ([ADR-002](.ckeletin/docs/adr/002-centralized-configuration-registry.md))
 - **Dependency injection** — Over mocking, for testability ([ADR-003](.ckeletin/docs/adr/003-dependency-injection-over-mocking.md))
 - **Dual-tool license compliance** — Source + binary analysis ([ADR-011](.ckeletin/docs/adr/011-license-compliance.md))
 - **Dev-only commands** — Via build tags ([ADR-012](.ckeletin/docs/adr/012-dev-commands-build-tags.md))
-- **Enforcement by automation** — Every ADR has machine-checkable validation, catching violations from humans and AI agents alike ([ADR-014](.ckeletin/docs/adr/014-adr-enforcement-policy.md))
+- **Enforcement audit** — See which decisions automated checks cover and where reviewers still need to exercise judgment ([ADR-014](.ckeletin/docs/adr/014-adr-enforcement-policy.md))
 
 All architectural decisions are documented in **[Architecture Decision Records](docs/adr/)**.
 
@@ -252,8 +252,13 @@ task build    # Build your binary
 
 Viper-based configuration with a centralized registry ([ADR-002](.ckeletin/docs/adr/002-centralized-configuration-registry.md)). Precedence (highest to lowest): command-line flags → environment variables → config file → defaults.
 
+Use `--config PATH` to select a file. Otherwise, the CLI checks the working
+directory first. In the default XDG mode it then looks under
+`$XDG_CONFIG_HOME/myapp/` or, if that variable is unset or empty,
+`~/.config/myapp/`. Run `myapp --help` to see the search paths on your machine.
+
 ```yaml
-# ~/.config/myapp/config.yaml
+# config.yaml
 app:
   log_level: "debug"
   ping:
@@ -264,6 +269,17 @@ app:
 export MYAPP_APP_LOG_LEVEL="debug"           # Environment override
 ./myapp ping --message "Hi there!" --color yellow  # Flag override
 ```
+
+By default, `myapp` writes its audit log under the current user's state directory.
+On macOS and Linux, look in `$XDG_STATE_HOME/myapp/logs/app.log` or
+`~/.local/state/myapp/logs/app.log` if the variable is missing or relative.
+On Windows, look in `%LOCALAPPDATA%\myapp\logs\app.log` (fallback
+`%USERPROFILE%\AppData\Local`). The `<user-state>` shown in help represents
+this location. No log directory is needed in the caller's folder.
+
+Use `--log-file-path`, `MYAPP_APP_LOG_FILE_PATH` or `app.log.file_path` to choose
+a different file. Explicit relative paths still resolve from the working directory.
+An inaccessible destination stops the command before it runs.
 
 See [Configuration Reference](docs/configuration.md) for all options, auto-generated docs, and config templates.
 
@@ -279,6 +295,20 @@ Built-in commands: `ping` (demo), `config validate` (file + per-option validatio
 ./myapp catalog
 task doctor
 ```
+
+`./myapp --output json catalog` lists dispatched commands in `data.commands`
+and inherited flags in `data.global_flags`. For parser controls, look up
+`data.parser_exits` by `path`. The empty array means the root. The root
+reports `--help`, `--version` and the `help` command. The `["ping"]` row
+reports `--help`. Use `--output json --version` on its own. Both
+`ping --version` and `--version ping` fail.
+
+When present, `data.root_flags` describes ordinary options local to the root.
+With the default Cobra traversal, they apply to a root invocation only.
+These two extension fields are optional. Clients should allow unknown
+fields and consult command help when metadata is absent. Existing generated
+projects own `cmd/catalog.go` and its tests. A framework update leaves
+those files unchanged.
 
 For a command with one positional argument, use
 `withPositional(cmd, "id", true)` in the command layer before registration.
@@ -313,11 +343,14 @@ See [Development Workflow](docs/development-workflow.md) for the full reference 
 Your project code and the framework layer are independent:
 
 ```bash
+task ckeletin:test:upgrade               # Check the installed updater and configuration generators
 task ckeletin:update:dry-run             # Preview changes (safe)
 task ckeletin:update:check-compatibility # Prepare, build and test in a temporary copy
 task ckeletin:update                     # Apply update (creates a commit)
 task ckeletin:update discard_local=1     # Discard a committed local framework edit
 ```
+
+The updater ships its own veto and generator tests. [Keep your project assertions](docs/framework-updates.md#keeping-project-tests-when-the-updater-changes) when migrating older tests.
 
 Projects with [only framework settings](docs/framework-updates.md#projects-without-command-options) can omit `internal/config/commands`. If present, the package must compile.
 

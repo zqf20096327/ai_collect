@@ -126,6 +126,8 @@ Touchdown collects nothing. Nothing goes to us, unless you choose TensorFactory,
 
 Found a bug or have an idea? [Open an issue](https://github.com/deepvariance/touchdown/issues). To change the code, pick a [good first issue](https://github.com/deepvariance/touchdown/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and read [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](SECURITY.md).
 
+If Touchdown is useful to you, a star helps other people find it.
+
 ## License
 
 [Apache 2.0](LICENSE)

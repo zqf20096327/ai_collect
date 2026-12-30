@@ -4,6 +4,9 @@
 
 **定位（哥飞原话）**：小排老师教你做产品；哥飞教你怎么找到可以做产品的需求，以及做出产品后怎么推销出去赚到钱。
 
+- **新词实战演示**：[查看新词站的实际效果](https://usd.goodloop.si/?utm_source=gefei-agent&utm_medium=readme&utm_campaign=eco-link-2026q4)
+- **定制 Agent / 实战带做**：[联系未然界域科技工作室](https://cuspnow.com/?utm_source=gefei-agent&utm_medium=readme&utm_campaign=eco-link-2026q4)
+
 ## 安装只要一句话
 
 打开 **Claude Code / Cursor / Codex**（或任何能执行命令的 AI Agent），粘贴：
@@ -138,7 +141,7 @@ AI 会自己把它装成 skill。
 不是。这是非官方整理，与哥飞无关，也没有得到他的背书。理解可能有偏差，以哥飞原文为准。想系统学习请关注公众号「哥飞」。
 
 **答案和最新情况不一样？**
-内容截止到 2026-11-08 的文章。先 `git pull` 更新；仍不一致，欢迎提 issue。
+内容截止到 2026-12-24 的文章。先 `git pull` 更新；仍不一致，欢迎提 issue。
 
 ---
 
@@ -150,7 +153,7 @@ AI 会自己把它装成 skill。
 
 详见 [SOURCES.md](SOURCES.md)。
 
-1. **公众号「哥飞」**（主来源）：2019–2026-11-08 的公开文章。全部 867 篇文章索引（日期、标题、原文链接；590 篇有 mp.weixin 链接）见 [sources/articles-index.md](sources/articles-index.md)。部分早期文章文本取自 [mundane799699/gefei_mp_export](https://github.com/mundane799699/gefei_mp_export)（未声明许可证）。
+1. **公众号「哥飞」**（主来源）：2019–2026-12-24 的公开文章。全部 906 篇文章索引（日期、标题、原文链接；595 篇有 mp.weixin 链接）见 [sources/articles-index.md](sources/articles-index.md)。部分早期文章文本取自 [mundane799699/gefei_mp_export](https://github.com/mundane799699/gefei_mp_export)（未声明许可证）。
 2. **GitHub 公开仓库**：
 
 | 仓库 | 许可证 | 本仓库如何使用 |
@@ -170,7 +173,7 @@ AI 会自己把它装成 skill。
 
 4. **哆啦的笔记**（个人整理，非哥飞原话）：[西门出海经验，哆啦 2026-10-27 整理](gefei/references/practitioner/ximen-2026-10-27.md)，判词、定价、建站选型、收款问题的实战补充；与哥飞冲突时以哥飞为准。
 
-5. **学员内容**（非哥飞原话）：[gangbo/gefei-make-money 2026-11 蒸馏](gefei/references/practitioner/student-gangbo-2026-11.md)、[yuanqingsong2024/gefei-quest 2026-11-10～16 蒸馏](gefei/references/practitioner/student-gefei-quest-2026-11.md)。引用时标注「学员内容」，与哥飞冲突时以哥飞为准；数字须重查。
+5. **学员内容**（非哥飞原话）：[gangbo/gefei-make-money 2026-11 蒸馏](gefei/references/practitioner/student-gangbo-2026-11.md)、[yuanqingsong2024/gefei-quest 2026-11-10～16 蒸馏](gefei/references/practitioner/student-gefei-quest-2026-11.md)、[yuanqingsong2024/gefei-quest 2026-11-16～12-25 蒸馏](gefei/references/practitioner/student-gefei-quest-2026-12.md)。引用时标注「学员内容」，与哥飞冲突时以哥飞为准；数字须重查。
 
 6. **本队执行规则**（工程约束，非哥飞原话）：[本队判词执行规则 2026-11-17](gefei/references/practitioner/team-keyword-rules-2026-11-17.md)，把哥飞判词卡落到流水线时自己加的 5 条兜底（阈值不凑数、数据缺失不给满分、文案不许含糊、同名干扰最多观察、打分来源必须披露）。与哥飞原话冲突时以哥飞为准。
 

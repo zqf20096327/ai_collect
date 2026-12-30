@@ -12,7 +12,7 @@
 <p align="center">觉得有用请点 ⭐，让更多做提案的人找到它。</p>
 
 <p align="center">
-  <a href="https://github.com/coordinate-lab/qifei-proposal-skill/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/coordinate-lab/qifei-proposal-skill?style=flat-square&color=f5b301&logo=github"></a> <img alt="Version" src="https://img.shields.io/badge/version-0.3.2-ff5f4d?style=flat-square"> <img alt="HTML Motion Stage" src="https://img.shields.io/badge/HTML_Presenter-Dual--Screen_%26_Motion-c89d4a?style=flat-square"> <img alt="Tests" src="https://img.shields.io/badge/tests-295%20passing-1f8b4c?style=flat-square"> <img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-3776ab?style=flat-square"> <img alt="Node" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square"> <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-111827?style=flat-square"> <img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-6b7280?style=flat-square">
+  <a href="https://github.com/coordinate-lab/qifei-proposal-skill/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/coordinate-lab/qifei-proposal-skill?style=flat-square&color=f5b301&logo=github"></a> <img alt="Version" src="https://img.shields.io/badge/version-0.4.0-ff5f4d?style=flat-square"> <img alt="HTML Motion Stage" src="https://img.shields.io/badge/HTML_Presenter-Dual--Screen_%26_Motion-c89d4a?style=flat-square"> <img alt="Tests" src="https://img.shields.io/badge/tests-295%20passing-1f8b4c?style=flat-square"> <img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-3776ab?style=flat-square"> <img alt="Node" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square"> <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-111827?style=flat-square"> <img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-6b7280?style=flat-square">
 </p>
 
 <p align="center">
@@ -319,7 +319,7 @@ python3 ~/.codex/skills/qifei-proposal-v2/scripts/update_skill.py off
 
 ## 当前状态
 
-最新进展持续更新在 [`codex/qifei-proposal-base`](https://github.com/coordinate-lab/qifei-proposal-skill/tree/codex/qifei-proposal-base)（基线版本 `v0.3.2`，已合入 `v0.3.3` 预研能力：离线 HTML 讲解台、原生双屏投屏、分层动效规范与节奏护栏）。当前 **295 项 Python 单元测试全部通过**。欢迎用真实提案任务实测并提 Issue。
+最新进展持续更新在 [`codex/qifei-proposal-base`](https://github.com/coordinate-lab/qifei-proposal-skill/tree/codex/qifei-proposal-base)（当前版本 `v0.4.0`：丑 PPT 升维、离线 HTML 讲解台与双屏投屏、可改版 HTML、会动的 PPTX、场景字体套）。当前 **295 项 Python 单元测试全部通过**。欢迎用真实提案任务实测并提 Issue。
 
 <a id="license"></a>
 

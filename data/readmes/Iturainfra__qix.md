@@ -327,15 +327,29 @@ qix also runs on a Mac with Apple silicon, on the Mac's own GPU. The scheduler, 
 templates are the same C++ code as on Linux. Only the part that runs the model differs: Metal on a Mac, CUDA on Linux. The Mac engine
 needs no Python and no MLX runtime. Your coding tools reach it over the same OpenAI-compatible API.
 
-<img align="right" alt="The qix menu bar window. State: Ready. Model: Qwen2.5-Coder-7B-Instruct, 4-bit. Below it the generation speed, active and queued requests, and a memory bar: model 4.0 GB, cache 1.8 GB, free 31.7 GB. Buttons: Copy API address, Quit." src="https://raw.githubusercontent.com/Iturainfra/qix/main/docs/user/images/mac-menu.png" width="260">
+<img align="right" alt="The qix menu bar window. State: Ready. Model: qwen3-0.6b, 4-bit. Below it the generation speed, active and queued requests, and a memory bar: model 0.3 GB, cache 4.4 GB, free 32.8 GB. Buttons: Copy API address, Settings, Quit." src="https://raw.githubusercontent.com/Iturainfra/qix/main/docs/user/images/mac-menu.png" width="260">
 
 - **One command line, `qix-cli`.** It lists models, downloads the one you choose and starts it.
 - **A menu bar app.** It shows the engine's state, speed and memory.
-- **One engine for both.** They share one background service, so a model is loaded once and has one address and one key.
+- **One engine for both.** They share one background service, so a model is loaded once and has one address.
+- **No API key by default.** The engine answers only this Mac, and refuses web pages. You can require a key in the app's settings or with
+  `qix-cli key on`.
 - **You choose every download.** qix never fetches a model by itself. The list shows each model's size and whether it fits your Mac.
 
-**Needs:** a Mac with Apple silicon, Xcode's command line tools, CMake 3.24 or later, and Rust. qix has run on macOS 27 only.
-**There is no ready-made Mac download yet**, so you build it:
+**Needs:** a Mac with Apple silicon, macOS 14 or later, and [Homebrew](https://brew.sh). qix has run on macOS 27 only.
+
+```bash
+brew tap iturainfra/qix https://github.com/Iturainfra/qix
+brew install --HEAD iturainfra/qix/qix
+```
+
+Homebrew builds the newest source on your Mac, with the CMake and Rust it needs. The build took 2 min 21 s on an M4 Max.
+**There is no ready-made Mac download yet.**
+
+<details>
+<summary><b>Build it without Homebrew</b></summary>
+
+**Needs:** Xcode's command line tools, CMake 3.24 or later, and Rust.
 
 ```bash
 git clone https://github.com/Iturainfra/qix.git && cd qix
@@ -345,6 +359,7 @@ cmake --build build-mac --target qix-engine -j "$(sysctl -n hw.ncpu)"
 cargo build --release --manifest-path desktop/Cargo.toml
 export QIX_ENGINE="$PWD/build-mac/csrc/engine/qix-engine" PATH="$PWD/desktop/target/release:$PATH"
 ```
+</details>
 
 Then choose a model and start it:
 
@@ -355,7 +370,13 @@ qix-cli start qwen2.5-coder-7b    # runs in the background until `qix-cli stop`
 eval "$(qix-cli env)"             # sets OPENAI_BASE_URL and OPENAI_API_KEY in this shell
 ```
 
-`qix-desktop` opens the menu bar app. The engine runs Qwen2.5-Coder, Qwen3, Qwen3.8 and gpt-oss models in MLX's 4-bit formats. All commands,
+`qix-desktop` opens the menu bar app. To have it in Applications, with its icon:
+
+```bash
+ln -sfn "$(brew --prefix)/opt/qix/qix.app" /Applications/qix.app
+```
+
+The engine runs Qwen2.5-Coder, Qwen3, Qwen3.8 and gpt-oss models in MLX's 4-bit formats. All commands,
 settings and limits: [docs/user/mac.md](https://github.com/Iturainfra/qix/blob/main/docs/user/mac.md).
 
 ## Models and GPUs

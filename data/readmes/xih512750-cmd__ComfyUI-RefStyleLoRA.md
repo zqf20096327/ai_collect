@@ -16,7 +16,7 @@
 > - **❌ 严禁二次打包分发**：无论是否修改、是否收费，均禁止重新打包、改名套壳或上传至第三方整合包、网盘合集与资源站。
 > - **ℹ️ 边界说明**：配套工作流仓库（[Krea2-ComfyUI-Workflow](https://github.com/xih512750-cmd/Krea2-ComfyUI-Workflow)）**继续保持 MIT 开源**；本插件历史版本（`v1.0.0`–`v1.4.0`）仍沿用发布时的 MIT 许可，本次变更不溯及既往。
 
-> **纯在线高上限轻量架构 · 免装额外模型 · 0 显存占用 · ComfyUI 四步引导画风识别与提示词工作台（v2.1.1）**：采用 **4 步渐进引导大工作台（① 放参考图 → ② 核对 LoRA/C 站榜单/角色 → ③ 角色词粉色标色一键换角 & 写画布 → ④ 可选成图质检全自动闭环）** · **自由按需混搭（彻底移除容易误判的 4 槽互斥限制）** · **永久 1536px 超清精审 + 永久 100% 后台异步 C 站视觉对比排榜** · **反推提示词角色相关词粉色高亮（一键替换角色 / 只复制纯画风场景词 / 只复制角色词）** · **11+ 主流底模防串库（含 Krea 2 / MOSS / NAI 画师串 / IL / NoobAI / Flux / SDXL）** · **同图 SHA256 本地 0-Token 缓存 & 15 步历史快照撤销** · **内置 `workflows/` 极简工作流 & 🩺 一键环境自检**。（如需离线 72 套画廊、136 位内置角色与四步发散导演台，可搭配独立姐妹插件 `ComfyUI-RefDirector`，自动共享同一份仓外 API Key。）
+> **纯在线高上限轻量架构 · 免装额外模型 · 0 显存占用 · ComfyUI 四步引导画风识别与提示词工作台（v2.2.0）**：采用 **4 步渐进引导大工作台（① 放参考图 → ② 核对 LoRA/C 站榜单/角色 → ③ 角色词粉色标色一键换角 & 写画布 → ④ 可选成图质检全自动闭环）** · **内置新版提醒与「⬇️ 一键自动更新」** · **全主流 LoRA 加载器通用读写（LoraManager / Power Lora Loader / 链式原生 LoraLoader / CR LoRA Stack）** · **自由按需混搭（无 4 槽互斥误判）** · **永久 1536px 超清精审 + 永久 100% 后台异步 C 站视觉对比排榜** · **反推提示词角色相关词粉色高亮（一键替换角色 / 只复制纯画风场景词 / 只复制角色词）** · **11+ 主流底模防串库（含 Krea 2 / MOSS / NAI 画师串 / IL / NoobAI / Flux / SDXL）** · **同图 SHA256 本地 0-Token 缓存 & 15 步历史快照撤销** · **内置 `workflows/` 极简工作流 & 🩺 一键环境自检**。（如需离线 72 套画廊、136 位内置角色与四步发散导演台，可搭配独立姐妹插件 `ComfyUI-RefDirector`，自动共享同一份仓外 API Key。）
 
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-%3E%3D0.3.0-blue)](https://github.com/comfyanonymous/ComfyUI)
 [![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/License-PolyForm%20Strict%201.0.0-red.svg)](LICENSE)
@@ -78,6 +78,12 @@ pip install -r requirements.txt
 ---
 
 ## 📋 版本升级列表（完整记录见 [CHANGELOG.md](CHANGELOG.md)）
+
+### `v2.2.0`（2026-12-30）— 新增插件内「⬇️ 一键自动更新」
+- **🆕 静默推送新版提醒 + 一键在线覆盖更新**：发现新版本后直接点击顶部横幅 **`⬇️ 一键更新`** 自动从官方 GitHub Release 拉取并校验覆盖（严守本机回环、ZIP 完整性与防路径穿越、失败自动回滚，绝不丢失仓外密钥与记忆），重启 ComfyUI 即刻生效。
+
+### `v2.1.2`（2026-12-30）— 同步兼容全主流 ComfyUI LoRA 加载器
+- **🔌 全生态画布读写打通**：新增原生读写 **`Lora Loader (LoraManager)` / `Lora Stacker (LoraManager)`**、**多节点链式原生 `LoraLoader` / `LoraLoaderModelOnly`**、**`CR LoRA Stack` / `easy loraStack`** 与 **子图（Subgraph）**，并同步接入 15 步历史撤销栈。
 
 ### `v2.1.1`（2026-12-29）— 彻底移除「4 槽防打架」互斥限制，改为全自由视觉按需混搭
 - **🧹 删除无意义且易误判的「4 槽防打架」开关与后端槽位硬截断**：移除侧边栏高级选项里的 `4槽防打架` 勾选框、`RefStyleLoRAMatcher` 节点槽位开关、VLM 提示词中的 4 槽硬互斥指令以及 Python 后处理中 `used_slots` / `base_medium` / `enhancer_fx` 强制截断；从此完全按参考图真实 6 维视觉契合度自由叠搭互补画师、多款光影/胶片与跨次元媒介（仅保留同款多版本去重与真画风矛盾防护），彻底杜绝因目录或文件名槽位分类误判导致优秀 LoRA 被静默丢弃。

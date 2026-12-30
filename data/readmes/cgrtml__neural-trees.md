@@ -1,6 +1,6 @@
 # neural-trees
 
-Soft decision trees, mixture of experts, and statistical model comparison tests for Python. A scikit-learn compatible library implementing classic machine learning algorithms from research papers, with a PyTorch backend.
+Soft decision trees, mixture of experts and statistical model comparison tests for Python. A scikit-learn compatible library implementing classic machine learning algorithms from research papers, with a PyTorch backend.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/cgrtml/neural-trees/main/assets/demo.gif" width="600">
@@ -24,7 +24,7 @@ Decision boundary learning with Soft Decision Trees on a toy dataset.
 
 - scikit-learn compatible API (`fit`, `predict`, `score`, works in `Pipeline`)
 - PyTorch backend with GPU support (`device="auto"` picks CUDA, then Apple silicon MPS, then CPU)
-- Torch imported lazily, so the numpy-only half of the library works without it
+- Torch imported lazily so the numpy-only half of the library works without it
 - Soft Decision Trees (classifier and regressor), Hierarchical Mixture of Experts, Multivariate and Omnivariate Trees, GAL
 - `explain()`: per-prediction explanations with the path taken, the gates on it and a verified counterfactual
 - Exports without PyTorch: `to_numpy()` is the same model in numpy with a JSON round trip, `to_onnx()` the same model for any ONNX runtime (11 microseconds a row), `to_hard_tree()` a readable rule tree
@@ -44,7 +44,7 @@ pip install neural-trees
 ```
 
 PyTorch comes with it and backs `SoftDecisionTree`, `HierarchicalMixtureOfExperts`
-and `GALNetwork`. It is imported lazily, so in an environment where torch cannot
+and `GALNetwork`. It is imported lazily so in an environment where torch cannot
 be installed at all, a browser running Pyodide being the case that prompted
 this, the rest of the library still works:
 `MultivariateDecisionTree`, `OmnivariateDecisionTree`, `WeightedKNN`,
@@ -53,7 +53,7 @@ a torch-backed estimator there raises an error naming `pip install torch`
 rather than failing at import.
 
 On macOS with an XGBoost teacher, set `OMP_NUM_THREADS=1` before starting
-Python. torch and XGBoost each load an OpenMP runtime, and in one process
+Python. torch and XGBoost each load an OpenMP runtime and in one process
 XGBoost's `fit` or a torch fit segfaulted in our environment (xgboost 3.4.1,
 torch 2.14.1, in either import order). With one OpenMP thread it does not;
 the test suite sets it in `tests/conftest.py`.
@@ -102,28 +102,28 @@ pipe.score(X_test, y_test)
 [`app.py`](app.py) is a Streamlit app built around the questions a visitor
 asks, one page each:
 
-1. **Start here**: what the library is, and the boundary every model learns
-   on the same two-dimensional data, so the difference between the models is
+1. **Start here**: what the library is and the boundary every model learns
+   on the same two-dimensional data so the difference between the models is
    seen rather than described.
 2. **Compare**: pick a dataset and models; every model is trained on the same
-   cross-validation folds, and the page says who scored highest, who is within
+   cross-validation folds and the page says who scored highest, who is within
    fold noise of them (paired t-test over the folds) and who is measurably
    behind, then runs the combined 5x2cv F test on any pair.
 3. **Try it on your data**: upload a CSV or Excel file, pick the column to
-   predict (a class or a number), and run the same flow on it with
+   predict (a class or a number) and run the same flow on it with
    imputation, scaling, one-hot encoding and, for free-text columns, the
    most frequent words as features, all fitted inside every fold; then the
    soft tree's rules (naming words where the data is text), one row
-   explained with its counterfactual, `model.json` and `model.onnx`, and
+   explained with its counterfactual, `model.json` and `model.onnx` and
    the Python that reproduces the page.
 4. **How a model works**: one model at a time: what it does, when to use it,
    how it works, its knobs on a live boundary, a drawing of the structure it
    learned (gates, branch probabilities and leaves for the soft tree; split
    types for the omnivariate tree; the routing tree of the mixture; the
-   layer GAL grew to), and what it learned: rules, a per-prediction
+   layer GAL grew to) and what it learned: rules, a per-prediction
    explanation, growth and pruning.
 5. **What was fixed and verified**: the four models that did not work, the
-   scikit-learn checks every estimator passes, and the design choices that
+   scikit-learn checks every estimator passes and the design choices that
    were measured rather than assumed.
 6. **Against the field**: the nine-model, 24-dataset benchmark against
    XGBoost, LightGBM, GRANDE and NODE.
@@ -144,7 +144,7 @@ same `requirements.txt` installs it there and locally.
 
 5-fold stratified cross-validation accuracy with `StandardScaler` preprocessing,
 averaged over 5 seeds. Every number comes from
-[`benchmarks/run_benchmarks.py`](benchmarks/run_benchmarks.py), so the table can
+[`benchmarks/run_benchmarks.py`](benchmarks/run_benchmarks.py) so the table can
 be re-run and checked:
 
 ```bash
@@ -166,12 +166,12 @@ come out identical and the multivariate tree on Breast Cancer reads 0.952.
 | Random Forest | 0.945 | 0.980 | 0.960 |
 | SVM (RBF) | 0.959 | 0.984 | 0.978 |
 
-On Wine and Breast Cancer every model here beats CART by five points or more,
+On Wine and Breast Cancer every model here beats CART by five points or more
 and the mixture of experts and GAL land within noise of Random Forest and SVM.
 
 Iris is the honest counterexample. The two depth-based tree models sit *below*
 CART there (0.900 and 0.904 against 0.943): 150 samples over 3 classes is too
-little data for a depth-4 tree with 15 gates trained for 40 epochs, and a single
+little data for a depth-4 tree with 15 gates trained for 40 epochs and a single
 oblique split does better. `growth="incremental"` lets a soft tree choose its own
 depth against a validation split rather than being handed one. This is also why
 the comparison scripts in [`examples/`](examples) use a hypothesis test rather
@@ -188,11 +188,11 @@ point or two behind. Split by size the order reverses: on the eight datasets
 with at most 1 000 rows, GAL beats untuned XGBoost on every one (+2.9 points
 on average) and the per-leaf soft tree on seven of eight (+2.1), while above
 1 000 rows XGBoost wins nearly every comparison. The MLP wins on the small
-datasets too, so the finding is that smooth gradient-trained models beat
+datasets too so the finding is that smooth gradient-trained models beat
 untuned boosting on small tables; what the soft tree adds is that it can be
 read, exported and explained. Bagging 25 soft trees closes about half of
 the large-data gap (2.3 points to 1.0 behind XGBoost) at 160 times the fit
-time and with no readable tree left, so it is reported, not recommended. The
+time and with no readable tree left so it is reported, not recommended. The
 split at 1 000 rows was chosen after seeing the data. Full tables and the caveats are on the
 [Against the field](https://cagritemel.com/neural-trees/benchmarks.html)
 page.
@@ -200,7 +200,7 @@ page.
 ### Larger tables: one tree trained by a boosted model
 
 Above a few thousand rows a single tree trained on the labels stays behind
-boosting, by 2 to 7 points on six OpenML tables from 5 000 to 500 000 rows,
+boosting, by 2 to 7 points on six OpenML tables from 5 000 to 500 000 rows
 and a deeper or longer-trained tree does not close that. `DistilledTree`
 fits a teacher (scikit-learn's `HistGradientBoostingClassifier` by default;
 XGBoost or LightGBM work the same) and then one soft tree on the teacher's
@@ -218,7 +218,7 @@ model.fidelity(X_test)    # agreement with the teacher
 
 With an XGBoost teacher on 13 dataset and size cells from 5 000 to 100 000
 rows, two MUNGE passes put the tree 1.5 points above the same tree trained
-on the labels, higher in 12 of 13 cells (Wilcoxon p=0.0002), and halved its
+on the labels, higher in 12 of 13 cells (Wilcoxon p=0.0002) and halved its
 gap to XGBoost from 3.3 to 1.8 points. Ten passes, the default, add another
 0.5 points (11 cells up to 20 000 rows, 7 higher, none lower, p=0.001).
 
@@ -237,13 +237,13 @@ Wilcoxon p):
 One tree is level with XGBoost at 30 trees and three trees with XGBoost
 at 100 trees: the differences there are small and not significant. The
 split counts are not the same unit, though. Each gate of the student is
-oblique: it weighs every input, so 137 splits are 137 x 7 to 137 x 54
+oblique: it weighs every input so 137 splits are 137 x 7 to 137 x 54
 weights on these tables (about 960 to 7 400, mean about 3 500), the same
 order as the 1 303 splits and leaf values of XGBoost with 30 trees, not a
 tenth of it. Counted by nonzero weights, the distilled tree is not smaller
-than the XGBoost model it matches, and the table above should not be read
+than the XGBoost model it matches and the table above should not be read
 as a size advantage. Neither reaches 300 trees, the gap
-is largest on electricity and covertype (3 to 5 points), and ten passes
+is largest on electricity and covertype (3 to 5 points) and ten passes
 fit in about 15 minutes for 20 000 rows on one CPU thread (`synthetic=2`
 is faster). Prediction from the numpy export costs about what XGBoost
 with 300 trees does. With real unlabelled rows passed as
@@ -260,7 +260,7 @@ help and what was tried and dropped are on the
 ### Comparing interpretable models at equal size
 
 Two tree models with 16 splits are not the same size when one of them has
-oblique gates: each such gate weighs every input, so 16 splits can be
+oblique gates: each such gate weighs every input so 16 splits can be
 thousands of weights. `neural_trees.audit` counts every model in the unit
 of its family and runs the comparison so that the test rows are looked at
 once.
@@ -317,7 +317,7 @@ references as the lineage of an idea, not as a claim of exact reproduction.
 
 ## Use Cases
 
-**An auditable model package.** [`cases/german-credit`](cases/german-credit/report.md) is a complete example on the public German Credit data: a soft tree measured against logistic regression, CART, random forest, XGBoost and LightGBM on identical folds with the dataset's cost matrix, then calibration, the rules, three explained decisions with counterfactuals a real applicant could reach, slices by age, sex and residency, refit stability, and the JSON and ONNX model files with an agreement check, all written into a model document from the numbers. Result: the soft tree ties logistic regression on accuracy, AUC and cost and adds the rules and the per-decision paths; the untuned boosters lose on cost because their probabilities are not calibrated. If you have a table of a few hundred to a few thousand rows where every decision must be explained, open an issue and I will run the same package on it.
+**An auditable model package.** [`cases/german-credit`](cases/german-credit/report.md) is a complete example on the public German Credit data: a soft tree measured against logistic regression, CART, random forest, XGBoost and LightGBM on identical folds with the dataset's cost matrix, then calibration, the rules, three explained decisions with counterfactuals a real applicant could reach, slices by age, sex and residency, refit stability and the JSON and ONNX model files with an agreement check, all written into a model document from the numbers. Result: the soft tree ties logistic regression on accuracy, AUC and cost and adds the rules and the per-decision paths; the untuned boosters lose on cost because their probabilities are not calibrated. If you have a table of a few hundred to a few thousand rows where every decision must be explained, open an issue and I will run the same package on it.
 
 **Research.** Reproduce or extend results from the original papers with a clean, tested codebase.
 
@@ -379,39 +379,39 @@ python examples/01_iris_classification.py
 ## What is original here
 
 The algorithms below come from published work. What this library adds on top
-of them, and what the `@software` entry in the next section is for:
+of them and what the `@software` entry in the next section is for:
 
 - **Four models that did not work.** `HierarchicalMixtureOfExperts` could not
   take a single gradient step, `OmnivariateDecisionTree` returned the same leaf
-  for every input, `GALNetwork` scored at chance on separable data, and
+  for every input, `GALNetwork` scored at chance on separable data and
   condensed nearest neighbour produced an inconsistent prototype set. Each was
-  diagnosed, fixed, and covered by a regression test that fails against the old
+  diagnosed, fixed and covered by a regression test that fails against the old
   code.
 - **Design choices the papers do not make**, each measured rather than assumed:
   residual-fitted units for GAL, growth decided on held-out error rather than a
-  fixed threshold, per-leaf growth for soft trees, and a temperature on the
+  fixed threshold, per-leaf growth for soft trees and a temperature on the
   soft gates that is off by default because the effect is mixed.
 - **Exports.** `to_numpy()` is the fitted soft tree in plain numpy with the
   mixture over leaves kept and a JSON round trip, for serving without
   PyTorch. `to_hard_tree()` and `to_hard_router()` turn a soft model into
-  readable rules, and report how often the export agrees with the model it
+  readable rules and report how often the export agrees with the model it
   came from instead of assuming it does; three export rules were measured
   and the default kept because none won on both agreement and cost.
 - **Explanations.** `explain()` gives, per prediction, the leaf that received
   the sample, every gate on the path with its direction and largest terms, a
-  per-feature contribution along the path, and the smallest single-feature
+  per-feature contribution along the path and the smallest single-feature
   change that flips the class, verified by re-predicting.
 - **A defect the papers do not warn about.** Deepening a soft tree by giving
   both new children the parent's distribution leaves the new gate's gradient
-  exactly zero, so the added level can never learn. The proof, the
+  exactly zero so the added level can never learn. The proof, the
   measurements and the one-line fix are in the accompanying paper
-  ([arXiv:2610.00180](https://arxiv.org/abs/2610.00180)), and the
+  ([arXiv:2610.00180](https://arxiv.org/abs/2610.00180)) and the
   same defect was found and fixed in the per-leaf growth.
 - **A library around the algorithms**: one scikit-learn API across seven
   classifiers and a regressor, `sample_weight` and `class_weight` on every
   classifier, `check_estimator` clean apart from the row-repetition check
   where the model's weighting is not row repetition (the docstrings say which
-  and why), 363 tests, and a benchmark table generated by a script in the
+  and why), 363 tests and a benchmark table generated by a script in the
   repo and re-checked in CI rather than typed by hand.
 
 Where an implementation deviates from its source deliberately, the module
@@ -535,15 +535,15 @@ are the lineage of the ideas, not co-authorship of this implementation:
 neural-trees is not the right tool for every problem:
 
 - **Very high-dimensional data.** Every internal node holds a dense weight
-  vector, so parameter count grows as `2^depth x n_features`. Beyond a few
+  vector so parameter count grows as `2^depth x n_features`. Beyond a few
   thousand features, reduce dimensionality first or use a linear model.
 - **Streaming or online learning.** Training is batch only. `warm_start=True`
   continues a fit from where the last one stopped, which covers training in
-  stages, but there is no `partial_fit`: mini-batch gradient descent over a
-  second dataset drifts toward that dataset rather than toward the union, so
+  stages but there is no `partial_fit`: mini-batch gradient descent over a
+  second dataset drifts toward that dataset rather than toward the union so
   the contract `partial_fit` implies would not hold.
 - **Sub-millisecond inference.** The PyTorch backend adds per-call overhead.
-  `SoftDecisionTree.to_numpy()` is the same model in numpy without it, and
+  `SoftDecisionTree.to_numpy()` is the same model in numpy without it and
   `to_hard_tree()` exports the learned gates as a rule tree that predicts
   about 5x faster, at the cost of reading each gate as a hard decision
   rather than a soft one. `HierarchicalMixtureOfExperts.to_hard_router()`
@@ -551,7 +551,7 @@ neural-trees is not the right tool for every problem:
 - **Very large sample counts.** Training is mini-batch gradient descent over
   epochs, not an optimized tree-growing routine like CART. Fit time is linear
   in the number of rows (a depth-4 tree, 30 epochs: 2 s at 1 000 rows, 58 s
-  at 50 000 on a laptop CPU; see the Performance page), so millions of rows
+  at 50 000 on a laptop CPU; see the Performance page) so millions of rows
   will be slow on CPU.
 - **Categorical features.** There is no built-in encoding; sigmoid gates
   expect continuous, scaled inputs. Encode and scale in a `Pipeline`.
@@ -559,7 +559,7 @@ neural-trees is not the right tool for every problem:
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md). Versions 0.2.0 and 0.3.0 fixed four models
-that did not work in 0.1.x, so upgrade if you are on an earlier release. Every
+that did not work in 0.1.x so upgrade if you are on an earlier release. Every
 classifier passes scikit-learn's estimator checks as of 0.4.0.
 
 ## Contributing
@@ -567,7 +567,7 @@ classifier passes scikit-learn's estimator checks as of 0.4.0.
 Contributions are welcome. New to open source? See
 [CONTRIBUTING.md](CONTRIBUTING.md) for a beginner-friendly walkthrough.
 
-Every open issue states what would close it, so you can judge the size before
+Every open issue states what would close it so you can judge the size before
 you start.
 
 **First contribution**, no deep ML background needed, tagged

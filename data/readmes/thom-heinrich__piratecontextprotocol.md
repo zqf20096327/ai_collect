@@ -216,6 +216,7 @@ The [reference server](docs/applications/reference-server.md) lives in `src/pcp/
 [Thom Heinrich](https://thomheinrich.com/) ([@thom-heinrich](https://github.com/thom-heinrich)) created Pirate Context Protocol and maintains the [specification](https://pcp.cx/try/spec.html) and reference server with help from the [PCP contributors](https://github.com/thom-heinrich/piratecontextprotocol/graphs/contributors).
 
 ## Contributing
+First-time contributors are welcome to start with documentation fixes or small examples.
 
 We welcome new applications and independent implementations. If you’re interested in the [Liberation Protocol](https://pcp.cx/try/lp.html), the next open modules cover reliable message delivery between nodes and shared task ownership.
 

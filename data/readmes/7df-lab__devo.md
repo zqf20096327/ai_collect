@@ -168,7 +168,9 @@ devo 支持以下三种离线安装方式。
 
 #### 1. 准备离线安装包
 
-在联网电脑上打开 [GitHub Releases](https://github.com/7df-lab/devo/releases)，选择提供 `presets.json` 的发行版。将两个准备脚本和预设文件下载到同一目录，无需克隆仓库。只使用 `--packages` 或准备基础安装包时，可以省略 `presets.json`。
+在联网电脑上打开 [GitHub Releases](https://github.com/7df-lab/devo/releases)，选择提供 `presets.json` 的发行版。将准备脚本、运行时分包辅助脚本和预设文件下载到同一目录，无需克隆仓库。只使用 `--packages` 或准备基础安装包时，可以省略 `presets.json`。
+
+新版发行版会把 devo、Node 和 Python 分开发布。prepare 会优先复用安装脚本共用的 `DEVO_RUNTIME_CACHE`，并按内容哈希缓存已下载的运行时分包；连续为不同 app 版本准备离线包时，未变化的 Node 或 Python 无需再次下载。旧版发行版没有分包索引时，仍会下载完整归档。默认缓存目录与安装脚本一致：Linux/macOS 为 `${XDG_CACHE_HOME:-$HOME/.cache}/devo/runtimes`，Windows 为 `%LOCALAPPDATA%\devo\runtimes`。
 
 准备脚本需要 Python 3.9 或更高版本。以下命令会提示你输入带 `v` 前缀的发行版标签。请按目标电脑的系统和 CPU 架构选择平台，并为每个安装包指定一个新目录。准备 Python 包时，建议使用带 pip 的 CPython 3.13 运行脚本。
 
@@ -179,7 +181,7 @@ mkdir devo-offline-tools && cd devo-offline-tools
 
 printf 'devo 版本标签（含 v）> '
 read -r version
-for file in prepare_offline.py offline_packages.py presets.json; do
+for file in prepare_offline.py release_packs.py offline_packages.py presets.json; do
     curl -fLO "https://github.com/7df-lab/devo/releases/download/$version/$file"
 done
 
@@ -194,7 +196,7 @@ $version = Read-Host 'devo 版本标签（含 v）'
 New-Item -ItemType Directory devo-offline-tools
 Set-Location devo-offline-tools
 
-foreach ($file in 'prepare_offline.py', 'offline_packages.py', 'presets.json') {
+foreach ($file in 'prepare_offline.py', 'release_packs.py', 'offline_packages.py', 'presets.json') {
     Invoke-WebRequest "https://github.com/7df-lab/devo/releases/download/$version/$file" -OutFile $file
 }
 
@@ -1319,10 +1321,13 @@ devo
 | `/effort` | 调整推理强度（需要模型支持） |
 | `/compact` | 压缩历史上下文 |
 | `/tree` | 从历史消息创建对话分支 |
-| `/resume` | 恢复历史会话 |
+| `/resume` | 打开历史会话，查看时不会自动执行待处理消息 |
+| `/recover` | 尝试恢复未完成的回合，再按顺序处理可执行的消息。此命令不接受参数或附件 |
 | `/schedules` | 查看定时任务 |
 | `/hotkeys` | 查看快捷键列表 |
 | `/quit` | 退出 devo |
+
+停止会中断当前回合并暂停队列。重启后仍会保留待处理消息和可恢复的工作。即使无法恢复回合，`/recover` 仍会处理可以安全执行的消息。成功接收一条新的普通消息会放弃上次回合的恢复机会，新消息排在已有消息之后，并从队首开始处理。重复或失败的提交、队列编辑和后台通知都不会解除暂停。切换会话或断开连接不会停止服务器上仍在运行的回合。
 
 你也可以指定上下文压缩时需要重点保留的信息，例如：
 

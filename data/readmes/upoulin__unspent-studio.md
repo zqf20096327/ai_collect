@@ -40,7 +40,7 @@ To try it without an account, answer no to the sign-in: the whole studio works w
 
 **Requirements**
 
-- Linux or macOS. Windows should work through [WSL2](https://learn.microsoft.com/windows/wsl/install) but has not been tested.
+- Linux or macOS. Windows is not supported directly; [WSL2](https://learn.microsoft.com/windows/wsl/install) may work, but has not been tested.
 - For real videos, a paid Google plan with Colab compute units, such as [Google AI Pro](https://support.google.com/googleone/answer/14534406). The free tier of Colab is not supported.
   Google AI Plus includes 50 units a month, but the studio has not been tested with it.
 

@@ -1,8 +1,8 @@
 <img width="115" height="180" alt="Psychometrics.ai book cover" src="https://github.com/user-attachments/assets/93576aed-66b1-4e62-acfd-c03e72a7e0fb" />
 
-# AI psychometrics: code for the book
+# Psychometrics.ai: code for the book
 
-I am a psychologist interested in how artificial intelligence can improve psychometric assessment. This repository holds the code for my free online book, [psychometrics.ai](https://psychometrics.ai). The aim is to understand deep learning models from the inside and to show how to use them for psychological measurement.
+I am a psychologist interested in how artificial intelligence can improve psychometric assessment. This repository holds the code for my free online book, [psychometrics.ai](https://psychometrics.ai). Its aim is to understand modern AI systems through the lens of psychological measurement and to show how they can be used for measurement of people and of AI systems.
 
 ![How transformers are used across the life of a test](images/assessment-lifecycle.png)
 

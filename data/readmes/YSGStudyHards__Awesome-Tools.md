@@ -8,7 +8,7 @@
 - **✍欢迎`PR`或`Issues`投稿：** [https://github.com/YSGStudyHards/Awesome-Tools/issues](https://github.com/YSGStudyHards/Awesome-Tools/issues)
 
 ## 🛠Awesome Tools
-Awesome Tools，程序员常用高效实用工具、软件资源精选，办公效率提升利器，以下工具、软件排名不分先后（A Curated Collection of High-Efficiency and Practical Tools and Software Resources for Programmers to Boost Office Productivity）。
+Awesome Tools，程序员的宝藏工具箱！精选 AI 工具、编程开发工具、效率神器、实用软件及优质在线资源，持续收录那些让人相见恨晚的好工具！🚀 A curated collection of awesome AI tools, developer tools, productivity apps, and useful online resources. Continuously updated!
 
 - [Awesome Tools，高效率工具详细介绍👉](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzIxMTUzNzM5Ng==&action=getalbum&album_id=2983928075727978497&scene=126&sessionid=1447077696#wechat_redirect)
 
@@ -160,7 +160,7 @@ Awesome Tools，程序员常用高效实用工具、软件资源精选，办公�
 | A7s Analytics (A7s.ai) | A7s Analytics (A7s.ai) 是一款面向 AI 时代的轻量免 Cookie 网站与 AI 流量分析平台：采集脚本小于 2 KB（MIT 开源），自动识别人类访客、AI 爬虫与 AI 对话引用来源，支持实时看板、转化漏斗、Ask AI 数据简报及托管 Remote MCP 服务（`https://a7s.ai/mcp`，支持 OAuth 2.1 PKCE 与 API Key 接入 Claude Code、Cursor、Codex 等编程智能体，配套开源 Agent Skills）。永久免费套餐无需绑卡，含 5 个站点、每月 10 万次人类 PV、30 天原始数据留存与 100 次 MCP/API 查询（AI 爬虫与自定义事件不计费，各享每月 100 万次公平上限）；Indie（$9/月起）及 Pro 付费套餐提供 Stripe、Creem、Waffo、Dodo Payments 支付收入归因与更长留存。 | [官网](https://a7s.ai/zh/) / [MCP 文档](https://a7s.ai/docs/mcp) / [GitHub](https://github.com/A7s-AI/a7s) |
 | NoAITell | 100% 浏览器本地运行的中英文 AI 写作痕迹体检与清理工具：支持零宽/隐形 Unicode 水印 X 光透视清理、ChatGPT 格式与破折号智能对比（Side-by-Side Diff）、批量文档扫描导出，以及免登录远程 MCP 服务（`https://noaitell.com/api/mcp`），文件不上传服务器、免注册即用。 | [官网](https://noaitell.com/zh/) / [MCP 文档](https://noaitell.com/mcp/) |
 | Typeback | Typeback 是一款免费的 iPhone AI 回复键盘（iOS 16.4+）：在任意聊天中分享聊天截图或开启 Live 模式，它会用你自己的语气、按聊天所用的语言给出三条回复建议，你可以修改后自己发送，它从不替你发送消息。App 和键盘支持简体中文等 16 种语言，无需注册账号，无广告。 | [官网](https://typeback.app/) / [App Store](https://apps.apple.com/app/id6823229930?ct=dir-gh-awesome-tools) |
-| OmegaStar | 开源桌面应用，用来搭建自己的 AI 智能体：像招人一样描述你需要什么样的帮手，再通过对话教它做事。教过的内容会保存为 Skills，例行工作可定时执行。智能体通过你自己的 Claude Code 运行（需先安装并登录），完成首次设置后也可选用 Codex。支持 macOS、Windows 和 Linux，目前为 Alpha 版，仅有英文界面。桌面应用免费，另有可选的手机应用（需付费订阅）。 | [GitHub](https://github.com/itsfutsy/OmegaStar) |
+| OmegaStar | 开源桌面应用，用来搭建自己的 AI 智能体：像招人一样描述你需要什么样的帮手，再通过对话教它做事。教过的内容会保存为 Skills，例行工作可定时执行。智能体通过你自己的 Claude Code 或 Codex 运行（需先安装并登录）。支持 macOS、Windows 和 Linux，目前为 Beta 版，仅有英文界面。桌面应用免费，另有可选的手机应用（需付费订阅）。 | [GitHub](https://github.com/itsfutsy/OmegaStar) |
 | WAR ROOM | WAR ROOM 是一款面向独立创始人和小团队的 AI 公司操作系统（付费、闭源）：你担任 CEO 下达指令，AI VP 把任务分派给工程、营销、研究、销售、财务等 AI 部门；支出、发布和法律相关操作须经你批准。Solo $199/月（AI VP + 任选 3 个核心部门），Command $799/月，Enterprise $2,499/月。本条目由 AI 撰写。 | [官网](https://getwarroom.vercel.app/?utm_source=awesome-tools-ysg&utm_medium=awesome-list&utm_campaign=batch7) |
 | MCPEmails | MCPEmails 是一款开源（AGPL-3.0）的邮件 MCP 服务器：连接邮箱后，可以在 Kimi、WorkBuddy、Cursor、Claude 等 AI 应用里读取、搜索、整理、起草和发送邮件。支持 QQ邮箱、网易163邮箱、126邮箱、腾讯企业邮箱、阿里邮箱、Gmail、Outlook 及任意 IMAP/SMTP 邮箱，可同时连接多个邮箱，并为每个邮箱单独开启发送前审批。托管服务有免费版和付费套餐，IMAP/SMTP 邮箱也可用 Docker 自托管。 | [官网](https://mcpemails.com/zh?utm_source=github&utm_medium=directory&utm_campaign=listing) / [GitHub](https://github.com/Albretsen/MCPEmails) |
 |  |  |  |
@@ -782,6 +782,7 @@ Awesome Tools，程序员常用高效实用工具、软件资源精选，办公�
 | StepCast | StepCast 是一款开源免费（MIT 协议）的原生 macOS 菜单栏（Swift/AppKit，同时提供 Windows 客户端及 Chrome/Edge/Firefox 扩展）交互式操作教程与 Bug 复现步骤录制工具。点击操作 15 秒即可自动生成带 1.85× 光学局部放大、点击高亮环、拖拽隐私打码（PII Redaction）和气泡标注的步骤指南，支持本地离线导出单文件 HTML 播放器、Markdown、长图 PNG、PDF 及离线 GIF89a；基础版永久免费，无需账号，提供可选 Pro 白标订阅/买断版。 | https://stepcast.meloza.app |
 | Slashtype | Slashtype 是一款原生 macOS 菜单栏文本扩展工具（Swift），将常用文本片段保存在云端，在任意 Mac 应用中输入 `/keyword` 即可展开为完整文本，支持 `{clipboard}`、`{cursor}`、`{date}` 占位符，可导入 Raycast、Alfred、Espanso、TextExpander 与 macOS 文本替换。单台 Mac 免费 20 条片段，支持最多 5 台 Mac 同步。 | https://slashtype.co |
 | FileMint | 原生 macOS 文件工具。用 FileDraw 从多个文件夹收集素材，排好顺序后一次拖入邮件或文档，也可在 Finder 右键菜单中用模板新建文件。个人及非商业用途免费，商用需另行授权。 | https://github.com/FileMintApp/FileMint |
+| Xiaoer Omia | 跨平台本地文件查看器（macOS 11+/Win 10/11），不上传文件直开 2D DWG/DXF（切图层/导矢量 PDF）、STEP、SKP、Rhino 等 150+ 格式；普通格式免费看，7 类专业格式共享 5 个文件免费额度，之后 ¥58/$19.90 买断无订阅。 | https://xiaoeromia.com/zh/mac-dwg-viewer-offline |
 |  |  |  |
 |  |  |  |
 |  |  |  |
@@ -806,6 +807,4 @@ Awesome Tools，程序员常用高效实用工具、软件资源精选，办公�
 [🔝返回目录](https://github.com/YSGStudyHards/Awesome-Tools/tree/main?tab=readme-ov-file#%E7%9B%AE%E5%BD%95%E5%AF%BC%E8%88%AA%E5%96%84%E7%94%A8ctrlf)
 
 ## 🥇Windows桌面启动器
-|                工具名称                |                           工具详细介绍                           |           工具开源、下载地址            |
-| :-------------------------------------------: | :----------------------------------------------------------: | :-------------------------------: |
-| CurvaLauncher | 一款
+|                工具名称                |                           工具详细介绍                

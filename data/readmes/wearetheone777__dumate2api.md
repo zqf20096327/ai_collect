@@ -27,12 +27,12 @@ Claude Code ──── Anthropic ────────┼──→ DuMate2A
 
 ## 特性
 
-- **三协议 + Responses** —— OpenAI / Anthropic / Google 全覆盖，含 Codex CLI 0.155+ 只认的 `responses` 线格式；流式输出、原生工具调用、缓存命中用量全链路保真。图像输入**按通道不同**（一句「全链路保真」概括不住）：搭子 / TRAE 主链路 / WorkBuddy 走标准 `image_url` 透传，Qoder 转成它自己的 `imageUrls` dataURL 数组，千问办公只落到文本占位（上游 text 槽不收图）
+- **三协议 + Responses** —— OpenAI / Anthropic / Google 全覆盖，含 Codex CLI 0.155+ 只认的 `responses` 线格式；流式输出、原生工具调用、缓存命中用量全链路保真。图像输入**按通道不同**（一句「全链路保真」概括不住）：搭子 / TRAE 主链路 / WorkBuddy 走标准 `image_url` 透传；**千问办公同样透传图片**（网关自动把各家图像块归一成 `image_url`，并同时填 `chat_context.imageUrls`——上游两个条件缺一不可，见 `src/qwenwork/vision.js`）；Qoder 转成它自己的 `imageUrls` dataURL 数组
 - **五通道前缀分流** —— 靠模型名前缀显式路由，未知前缀直接 400，不静默回落；另有 `qianfan/` 千帆原生透传（唯一支持 JSON mode 的端点）、`qwen-acp/` 千问 ACP 会话、`traebao/` TRAE 宝链路、`dm-auto-model/` 搭子自动三档
 - **零客户端依赖** —— 五条通道凭证均自持；千问与 Qoder 的签名是纯本地算法，WorkBuddy 的浏览器只是授权面，都不需要官方客户端常驻
 - **网关零第三方依赖** —— 只用 Node 内置模块（`playwright-core` 仅管理端浏览器登录器使用）
 - **深色控制台** —— 仪表盘、用量统计（含请求日志）、积分明细（含余额趋势与倍率账本）、模型管理、媒体与搜索、聊天测试台、运维（日志 + 告警 + 告警事件流水）、通道风控、数据管理（备份 + 存储）、账户管理（admin / viewer 双角色）
-- **签到与积分** —— 签到幂等、可定时、支持补签；签到失败会把上游业务码与已实测码的提示一并带出（如 410105 会提示该升级网关版本），不再只给一句「签到失败」；抽奖消耗不可逆，只留手动
+- **签到与积分** —— 签到幂等、可定时、支持补签；**搭子双端签到**（网页端 + PC 端各自独立、一次签到两端各出结果、按端记账，一端失败不连累另一端）；签到失败会把上游业务码与已实测码的提示一并带出（如 410105 会提示该升级网关版本），不再只给一句「签到失败」；抽奖消耗不可逆，只留手动。另有**搭子每日奖励**：分享广场奖励可一键/定时领取（幂等，按 `totalPoints` 差额记账）；新手引导只领「偏好已选完」的奖励——选择助手人设/风格/称呼/技能包属于用户操作，网关不代做，更早阶段会如实显示「需手动」
 - **账号迁移工具** —— 备份与还原、账号导入导出、五通道软删除回收站（30 天可恢复）
 - **失败面可诊断** —— 429 带来源标记（错误体 `source` + 响应头 `X-Dumate-Rate-Limit-Source` + 请求日志 `rate_limit_source`），一眼分清「上游限流」与「网关自己挡的」；客户端主动中断按 499 `client_cancelled` 单列（请求日志 `type=cancel`、用量统计 `cancelled` 桶），不混进失败率；上游长时间零字节时发 `102 Processing` 保活（流式默认开；非流式**默认关**——python 的 `http.client` → `urllib3` → `requests` 栈会把 102 当最终响应，需要时显式设 `DUMATE_INFO_KEEPALIVE_NONSTREAM=1` 才按 3 秒延迟窗口启用），避免分钟级等待被客户端/代理先掐断
 - **积分与告警可回溯** —— 余额趋势 + 倍率账本（实测倍率历史与漂移）；可开低频自动倍率重测（默认关，管理端打开，每账号每日有上限，漂移 ≥15% 触发 `rate_drift` 告警）；告警事件流水落 `data/alert-events.jsonl`（fired / silence / resolved 三种结局 + auto / manual 触发来源），告警恢复后仍能回看
@@ -42,7 +42,7 @@ Claude Code ──── Anthropic ────────┼──→ DuMate2A
 **方式一：下载发行包（推荐）**——[Releases](https://github.com/wearetheone777/dumate2api/releases) 里的 `dumate2api-v<版本>.zip` 解压即跑，只需本机有 **Node 18+**（前端已构建、唯一运行期依赖 `playwright-core` 已打进包，不需要 git / pnpm）：
 
 ```bash
-unzip dumate2api-v2.5.2.zip && cd dumate2api-v2.5.2
+unzip dumate2api-v2.5.9.zip && cd dumate2api-v2.5.9
 ./start.sh              # macOS / Linux（Windows 双击 start.bat）
 ```
 
@@ -89,7 +89,7 @@ curl http://127.0.0.1:9080/v1/chat/completions \
 
 `/health` 是 **liveness** 语义：只要进程在就回 200 且 `status:"ok"`。管理端全站暂停期间也一样——暂停的可见性是新增的 `gatewayPaused: true`（以及 `/v1` 数据面的 503 `service_paused`），`status` 刻意不跟着变，避免监控把「暂停」当成「进程死了」去重启。监控要告警暂停请自己读这个字段。
 
-**默认凭证来源是网页池**：网关启动时不探测、也不拉起桌面后端。要跑搭子通道，先在管理端「账号管理」登录一个网页账号（或粘贴 cookie）；想用桌面登录态则设 `DUMATE_DUMATE_SOURCE=auto`。千问 / TRAE / Qoder 走 OAuth；WorkBuddy 在「账号管理」页用「浏览器登录」（浏览器只是授权面，token 由上游签发），多账号每个账号各走一遍。全部无需官方客户端。
+**默认凭证来源是网页池**：网关启动时不探测、也不拉起桌面后端。要跑搭子通道，先在管理端「账号管理」登录一个网页账号、粘贴 cookie，或**上传 DuMate 客户端的 `auth.json` + `.cookie-key`**（Docker / 服务器上本机没有客户端时用后者，见下文 Docker 部署）；想用桌面登录态则设 `DUMATE_DUMATE_SOURCE=auto`。千问 / TRAE / Qoder 走 OAuth；WorkBuddy 在「账号管理」页用「浏览器登录」（浏览器只是授权面，token 由上游签发），多账号每个账号各走一遍。全部无需官方客户端。
 
 **管理端界面需要先构建前端**（`web/dist` 不进仓库）：
 
@@ -102,11 +102,45 @@ cd web && pnpm install && pnpm build    # npm 亦可；开发时用 pnpm dev（V
 **MCP / CLI（不经 HTTP，stdio 即信任边界）**：
 
 ```bash
-pnpm mcp                   # MCP stdio 模式，挂进 Claude Desktop 等宿主
+pnpm mcp                   # MCP stdio 模式（默认只读），挂进 Claude Desktop 等宿主
 pnpm cli "问题"            # CLI 单次问答；不带参数进交互式 REPL
 ```
 
 两者进程内走网页凭证池（多账号轮询 + 故障转移全套复用），**不经 API Key 鉴权**——stdin/stdout 边界就是信任边界，只在本机使用。
+
+**MCP 写工具默认关闭，只认启动参数白名单。** 默认 `tools/list` 只有三个只读工具
+（`chat` / `list_models` / `get_status`）；要开放写能力，在宿主的 MCP server 配置里把
+`--mcp-allow=<能力>` 加进 `args`（**不读环境变量**，未知 token 启动即失败）：
+
+```jsonc
+// Claude Desktop / Claude Code 的 mcpServers 配置示例
+{
+  "mcpServers": {
+    "dumate2api": {
+      "command": "node",
+      "args": ["<项目路径>/src/mcp-server.js", "--mcp",
+               "--mcp-allow=checkin,rewards"]
+    }
+  }
+}
+```
+
+写能力按 token 分组（`checkin` / `rewards` 单账号、幂等、不碰凭证）：
+
+| token | 工具 | 作用 |
+|---|---|---|
+| `checkin` | `checkin` | 单个账号双端签到（`{account: <id>}`，`id` 来自 `get_status` 的 `accounts[].id`） |
+| `rewards` | `claim_rewards` | 单个账号每日奖励（`{account, kinds?: ["share","newbie"]}`；新手引导需用户先选偏好时返回 `state:"manual"`，不算失败） |
+| `checkin-all` | `checkin_all` | 一键签到**所有启用账号**并接着一键领每日奖励；每批并发上限 4、逐条兜底，返回逐账号 `{id,name,ok,error}` |
+| `pool` | `pool_control` | 单账号池运维：`freeze`（时长**钳到 ≤24h**）/ `revive` / `pause` / `resume` / `balance`（打上游刷新余额）。**必须 `confirm:true`**；不提供 all |
+| `schedule` | `get_schedule` / `set_schedule` / `run_keepalive` | 读排程、改保活/自动签到/告警的开关与时刻（`set_schedule` 需 `confirm:true`）、触发一轮保活。**倍率监控 `dumate-rate-monitor` 只读展示，任何设置它的参数都会被拒（`rate_monitor_not_allowed`）** |
+
+- **确认字段 `confirm:true` 只是防误触，不是授权**；授权只认启动参数里的 token。
+- `schedule` 写的是**共享配置文件**：MCP 进程不持有定时器（排程只由管理端进程持有，见 `src/boot.js`），
+  因此**改动在管理端下次启动时生效**——管理端目前没有对这几个文件的 mtime 热加载。
+- `config`（`update_config`）**刻意不实现**，传这个 token 仍然启动失败。
+- 写工具成功与失败都写 `data/admin-audit.jsonl`（`actor='mcp'`、`action='mcp_*'`），可在管理端
+  「审计日志」按 `actor=mcp` 回看；返回值只给白名单字段，凭证/uid/cookie 不会进入模型上下文。
 
 ## Docker 部署
 
@@ -127,7 +161,8 @@ docker compose logs | grep -A3 "初始管理员"   # 首次启动的管理员口
 
 - 数据（凭证、埋点、密钥）在 named volume `dumate2api-data`，升级镜像不丢；**凭证敏感，不要导出、不要打进镜像**
 - 容器内可用：五条通道全部功能 + 管理端。搭子走网页凭证；千问 / TRAE / Qoder 走 OAuth；WorkBuddy 走浏览器授权（服务端轮询）——点授权链接后用服务端轮询拿 token，容器内照常可用（`src/workbuddy/login.js` 的 `startLogin` / `pollLogin`）
-- 容器内不可用：Windows 桌面后端链路（`DUMATE_DUMATE_SOURCE=auto` 无意义）；搭子「浏览器登录」抓 cookie（需要本机浏览器，改用「粘贴 cookie」）
+- **搭子账号三种进法**：粘贴 cookie（最省事）、浏览器登录（需本机浏览器）或**上传 `auth.json` + `.cookie-key`**——后者专为 Docker / 服务器准备：在装了 DuMate 客户端的机器上取 `%APPDATA%\qianfan-desktop-app\auth.json` 与同目录隐藏文件 `.cookie-key`，到管理端「账号管理 → 添加账号 → 桌面端直读」下方选择这两个文件上传即可（同 bceAccountId 更新、不重复新建；响应与审计不回显 cookie）。同一页面还有**桌面 auth.json 变化自动续 cookie** 的开关（默认关，只更新已有账号）
+- 容器内不可用：Windows 桌面后端链路（`DUMATE_DUMATE_SOURCE=auto` 无意义）；搭子「浏览器登录」抓 cookie（需要本机浏览器，改用「粘贴 cookie」或上传 auth.json）
 
 ## 五条通道
 
@@ -208,12 +243,17 @@ env_key = "DUMATE_API_KEY"      # Codex 从该环境变量取 key（填管理端
 
 | 端点 | 通道 |
 |---|---|
-| `POST /v1/images/generations` · `/v1/audio/speech` · `/v1/videos/generations` | 搭子（生图 / TTS / 视频，异步任务自动轮询） |
+| `POST /v1/images/generations` · `/v1/images/edits` · `/v1/audio/speech` · `/v1/videos/generations` | 搭子（生图 / TTS / 视频，异步任务自动轮询）。生图支持**参考图（图生图）**：`image_urls` 传 dataURL 或 BOS 预签名 URL 均可（2026-12-29 真机探针两条路都通）；**OpenAI 标准 `POST /v1/images/edits` 也可用**——`multipart/form-data` 传 `image`（可多张）+ `prompt`，网关把图片字节转 dataURL 后走同一生图链路（见下） |
 | `POST /v1/search/web` · `/v1/search/images` · `/v1/voice/polish` · `/v1/files/upload` | 千问（联网搜索 / 图搜 / 语音润色 / 附件上传） |
 | `POST /v1/search/agenttool` · `/v1/webfetch` · `/v1/embeddings` | WorkBuddy（工具面） |
 | `POST /v1/audio/transcriptions` | **双通道**：`model` 以 `dumate-asr` / `dumate:` 开头走搭子 ASR，其余（缺省、`whisper-1`）仍走 WorkBuddy——保持既有调用方零改动 |
 
-管理端「媒体与搜索」页为**生图 / TTS / 视频 / ASR（搭子）+ 联网搜索 / 图搜（千问）** 这六个卡片提供免 key 试调入口（与聊天测试台同定位，走管理端登录态、真实消耗积分）；语音润色与附件上传目前没有卡片——前者真机 401（上游按账号/灰度开放），后者的 `file_uuid` 需 ACP 会话下发，闭环未成。
+管理端「媒体与搜索」页为**生图（含参考图上传）/ TTS / 视频 / ASR（搭子）+ 联网搜索 / 图搜（千问）** 这六个卡片提供免 key 试调入口（与聊天测试台同定位，走管理端登录态、真实消耗积分）；生图卡可先上传参考图（`POST /api/admin/media/reference-image`，BOS 预签名 URL）再带图生成，参考图上传本身不消耗积分、生图那一步才消耗。语音润色与附件上传目前没有卡片——前者真机 401（上游按账号/灰度开放），后者的 `file_uuid` 需 ACP 会话下发，闭环未成。
+
+**参考图（图生图）怎么用**（两条路 2026-12-29 都真机验过）：
+- **媒体页**：生图卡「选择参考图」→「上传参考图」，拿到 BOS 预签名 URL（缩略图可确认）→ 填提示词「生成」，该 URL 自动作为 `image_urls` 传入。上传不计费，生成才计费。
+- **API**：`POST /v1/images/generations` 带 `image_urls: ["data:image/png;base64,..."]`（**直接贴 dataURL，最省事**）或 `["https://<BOS 预签名 URL>"]`；两种都原样透传，**不需要先上传**。
+- **标准 OpenAI SDK**：`POST /v1/images/edits`（`multipart/form-data`，字段 `image`（可多张，`image[]` 也认）、`prompt`、`model`、`n`、`size`、`response_format`）——图片字节直接进请求体，网关按**魔数**校验 PNG/JPEG/WEBP 后转 dataURL 喂给生图链路，回 `{created, data:[{url}|{b64_json}]}`。只支持搭子生图模型（`dumate-image*` / 无前缀 / `dall-e-2` 等标准 OpenAI 名都归搭子）；`qwen/`、`traework/` 等其它通道前缀如实 400，不静默回落。`mask` 不支持（上游无遮罩能力，给了会 400）。
 
 ## 管理端
 
@@ -252,7 +292,7 @@ env_key = "DUMATE_API_KEY"      # Codex 从该环境变量取 key（填管理端
 | 模型管理 | 有哪些模型、上下文/输出上限、倍率（可开低频自动重测，默认关）、额度还剩多少 |
 | 积分明细 | 积分从哪来、怎么没的；签到详情按月/按年查看，余额趋势（含临期筛选）、倍率账本（实测倍率历史与漂移） |
 | 用量统计 / 请求日志 | 同一页两个 tab：趋势（含 TTFB 分布、缓存命中率）与逐条明细（含每条请求花的积分、上游真实模型）；客户端中断（499）单列，不计入失败率 |
-| 媒体与搜索 | 生图 / TTS / 视频 / 联网搜索 / 图搜的免 key 试调台 |
+| 媒体与搜索 | 生图（含参考图上传）/ TTS / 视频 / 联网搜索 / 图搜的免 key 试调台 |
 | 聊天测试台 | 验证某个模型名能不能跑通（真实计费） |
 | API Key | 签发密钥、子 Key 配额、接入配置一键写入（含 diff 预览） |
 | 登录态 / 账号管理 | 各通道账号池增删、签到任务、导入导出、回收站 |
@@ -284,6 +324,7 @@ env_key = "DUMATE_API_KEY"      # Codex 从该环境变量取 key（填管理端
 | `DUMATE_METRICS_TOKEN` | 未设 | 设了才要求 `/api/admin/metrics` 带 `Bearer <token>` |
 | `DUMATE_INFO_KEEPALIVE_NONSTREAM` | 未设（关） | 非流式 1xx（102 Processing）保活开关：**只有显式 `1/on/true/yes` 才开**，未设置 / 空值 / `0/off/false/no` / 任何非法值一律关（fail-safe）。默认关的原因：python 的 http.client → urllib3 → requests 栈会把 102 当最终响应，200~300ms 返回空正文（P23 实测，owner 2026-12-27 拍板改关）；流式不受它管。相关旋钮：`DUMATE_INFO_KEEPALIVE_MS`（默认 5000）、`DUMATE_INFO_KEEPALIVE_GRACE_MS`（非流式延迟窗口，默认 3000）、`DUMATE_GOOGLE_KEEPALIVE_MS`（直连 Google，默认 5000） |
 | `DUMATE_DESENSITIZE` / `DUMATE_TOOL_OUTPUT_CAP` | 未设（关） | 出站提示词合规词脱敏 / 超大工具输出截断（都只对搭子路径生效） |
+| `DUMATE_DUMATE_EXTRA_PARAMS` / `DUMATE_DUMATE_AUTO_NO_THINKING` | 未设（关） | 搭子出站请求体的两个可选抬头（P59）：前者配合 `DUMATE_DUMATE_REQUEST_SOURCE` / `DUMATE_DUMATE_USER_DOMAIN_ID` 往 body 顶层加 `extra_parameters`（上游是否认未验证）；后者对自动路由模型（`model-text` / `dm-auto-model/*`）在客户端没给档位时补 `thinking:{type:'disabled'}`（省积分、降延迟，但可能影响质量）。都只对搭子通道生效 |
 | `DUMATE_LANGFUSE` / `_URL` / `_KEY` | 未设（关） | 请求埋点导出到 Langfuse（失败吞掉，不影响转发） |
 
 > 完整列表（近 100 项，含每项的依据与联动关系）见 [CLAUDE.md](CLAUDE.md) 的「环境变量」节。`DUMATE_REQUIRE_KEY` 是已废除的死变量（鉴权恒开），真实开关就是 `DUMATE2API_KEY` 本身。
@@ -325,13 +366,14 @@ node test/probe-oai.js / probe-anth.js    # 原始 SSE 探针（需网关在线�
 | 文件 | 内容 | 敏感度 |
 |---|---|---|
 | `keys.json` | API Key（sha256 + 明文，明文供管理端查看复制） | 中 |
-| `web-accounts.json` | 网页账号，**cookie 明文存** | **高** |
-| `*-accounts.json`（qwenwork / traework / qoder / workbuddy） | 直连凭证（含 refresh token） | **高（等同密码）** |
+| `web-accounts.json` | 网页账号，**落盘加密**（AES-256-GCM 信封） | **高（等同密码）** |
+| `*-accounts.json`（qwenwork / traework / qoder / workbuddy） | 直连凭证（含 refresh token），**落盘加密** | **高（等同密码）** |
+| `.creds.key`（或 `DUMATE_CREDS_KEY_FILE`） | 上述账号文件的**本机加密密钥**（32 字节，0600） | **最高（丢失即账号库不可解，泄露即全部账号可解）** |
 | `admin-users.json` / `admin.secret` | 管理员口令（scrypt）与会话密钥 | **高** |
 | `*-trash.json` | 五通道回收站（凭据原样保留，30 天可恢复） | **高** |
 | `requests.jsonl` / `activity.jsonl` / `*-credits.jsonl` / `alert-events.jsonl` | 埋点、操作记录、积分归因、告警事件流水（fired / silence / resolved） | 低（含调用来源 IP/UA，可在通道风控页关闭记录） |
 
-> `data/` 已在 `.gitignore`。**不要提交，不要放进任何备份镜像**——凭证被复制走是直接可用的。凭证文件创建时自动收紧权限（POSIX 0600 / Windows ACL），但这不替代「不要外传」的纪律。管理端「数据管理」页导出备份默认脱敏，含凭据需显式确认。
+> `data/` 已在 `.gitignore`。**不要提交，不要放进任何备份镜像**——凭证被复制走是直接可用的。账号凭据文件**落盘加密**（2026-12-30 起）：密文是 `{ enc:'v1', alg:'aes-256-gcm', … }` 信封，密钥在 `data/.creds.key`（或 `DUMATE_CREDS_KEY_FILE` 指向的文件），**密钥与账号文件必须一起备份/一起恢复**——只拷账号文件而没有密钥，账号库解不开（会明确报错，不会被当成空库覆盖）。旧明文账号文件仍可直接读，用管理端 `POST /api/admin/creds/migrate`（或 `GET /api/admin/creds/status` 查看待迁移）一次性加密。**加密只防「磁盘备份 / 云端同步 / 误传」拿到文件，防不了本机被读**：进程运行时密钥与明文都在内存里。权限仍收紧到当前用户（POSIX 0600 / Windows ACL），但这不替代「不要外传」的纪律。管理端「数据管理」页导出备份默认脱敏，含凭据需显式确认；**备份文件本身不含密钥**。
 
 ## 交流与反馈
 

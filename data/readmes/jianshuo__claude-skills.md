@@ -92,7 +92,7 @@ cp -r wjs-transcribing-audio ./.claude/skills/
 | [`wjs-voicedrop-reading-aloud`](./wjs-voicedrop-reading-aloud/) | 文字转有声书 mp3（豆包 seed-tts-2.0 多声色编排朗读，先写脚本再合成） | `做成有声书` / `朗读出来` / `读给我听` / `/wjs-voicedrop-reading-aloud` |
 | [`wjs-converting-text-to-video`](./wjs-converting-text-to-video/) | 把公众号文章做成竖屏解说短视频 | `article.md` → 1080×1920 MP4（TTS + 水彩背景 + GSAP 动画） |
 | [`wjs-creating-video-book`](./wjs-creating-video-book/) | 把一本书做成按章节的 YouTube 横屏视频：VoiceDrop 有声书 mp3 作音轨，GPT Image 2 生成配图，Ken Burns 缓推 + 中心思想大字叠加 | `书名/书架章节` → 每章一支 1920×1080 YouTube 视频 |
-| [`wjs-voicedrop-creating-motion-book`](./wjs-voicedrop-creating-motion-book/) | 把 VoiceDrop 书架整本书做成分章解说动画（口播＝书架听书 mp3，无需重新 TTS），竖屏 9:16 默认，37 款画风套件自动选型，交付 HTML 播放器 + 可选 MP4；支持 Tokyo VPS 一次性 Vultr 机器无人值守一命令出书 | `把这本书做成动画` / `做成艺术动画片` / `motion book` / `/wjs-voicedrop-creating-motion-book <书名>` |
+| [`wjs-voicedrop-creating-motion-book`](./wjs-voicedrop-creating-motion-book/) | 把 VoiceDrop 书架整本书做成分章解说动画（口播＝书架听书 mp3，无需重新 TTS），竖屏 9:16 默认，37 款画风套件自动选型，交付 HTML 播放器 + 可选 MP4；支持 Tokyo VPS 专用做书账号无人值守一命令出书 | `把这本书做成动画` / `做成艺术动画片` / `motion book` / `/wjs-voicedrop-creating-motion-book <书名>` |
 | [`wjs-transcribing-audio`](./wjs-transcribing-audio/) | 音视频转字幕（原语言） | 视频/音频 → 同语言 SRT |
 | [`wjs-translating-subtitles`](./wjs-translating-subtitles/) | 字幕翻译 + 标点重切 | A 语言 SRT → B 语言 SRT（或双语 SRT） |
 | [`wjs-dubbing-video`](./wjs-dubbing-video/) | 文本时间对齐 TTS 配音 | 视频 + 目标语 SRT → 配好音的视频 |
@@ -123,7 +123,7 @@ cp -r wjs-transcribing-audio ./.claude/skills/
 | [`wjs-converting-wp-to-hugo`](./wjs-converting-wp-to-hugo/) | WordPress → Hugo 静态站迁移，老链接不断 | WXR .xml + uploads/ → Hugo + GitHub Pages |
 | [`wjs-publishing-hugo`](./wjs-publishing-hugo/) | Hugo 博客的对话式后台：说一句就发文/改文件/管类目，无需 CMS 或服务器 | `发一篇博客` / `博客后台` / `/wjs-publishing-hugo` |
 | [`wjs-looping-feedback`](./wjs-looping-feedback/) | 给任意网站装「提个建议→Issue→Claude 自动改代码→部署」反馈闭环 | `给网站加个反馈对话框` / `feedback loop` / `/wjs-looping-feedback` |
-| [`wjs-setup-china-vless`](./wjs-setup-china-vless/) | 人在国外要中国大陆出口 IP：腾讯云按小时开一台 CVM，装 sing-box（VLESS-Reality + Shadowsocks-2022），本机实测出口后给小火箭二维码；用完一条命令删干净 | `开个回国VPN` / `删 yh` / `回国节点还在吗` / `/wjs-setup-china-vless` |
+| [`wjs-setup-china-vless`](./wjs-setup-china-vless/) | 人在国外要中国大陆出口 IP：腾讯云按小时开一台 CVM，装 sing-box（VLESS-Reality + Shadowsocks-2022），本机实测出口后给小火箭二维码；也能把 Mac 当网关，让 iPhone 不开 VPN 就走国内出口；用完一条命令删干净 | `开个回国VPN` / `把电脑当router` / `删 yh` / `回国节点还在吗` / `/wjs-setup-china-vless` |
 | [`wjs-publishing-testflight`](./wjs-publishing-testflight/) | 配置 fastlane + GitHub Actions，推 main 自动构建上传 TestFlight，每第 10 个 build 自动提审 App Store | iOS 项目 → Fastfile + build.yml + 自动 TestFlight / App Store |
 | [`wjs-publishing-appstore`](./wjs-publishing-appstore/) | iOS TestFlight build → App Store：截图 + 元数据文案 + 提审（fastlane deliver + release lane） | `提交 App Store` / `准备截图和文案` / `/wjs-publishing-appstore` |
 | [`wangjianshuo-perspective`](./wangjianshuo-perspective/) | 切换到王建硕视角写作与思考 | "用王建硕的角度" → 以他的声音回应，直到用户说"退出" |
@@ -254,7 +254,7 @@ VoiceDrop 新文章的自动后处理——由 launchd `com.jianshuo.voicedrop-p
 
 - **默认竖屏 1080×1920@30（视频号 9:16），交付 HTML 播放器**；用户要 MP4 才渲（macOS 本地）；MP4 渲完自动加 1 秒书封片头，可用 `split_chapters.mjs` 拆成分章文件供单章下载。
 - **10 步流水线**：取书 → 选画风 → 建工程 → 取口播/ASR → 分章并行制作 → 总装 → 冒烟检查 → 审片 → QA → HTML/MP4 交付。
-- **Tokyo VPS 一键无人值守**：`bash cloud/run_book.sh <slug>` 开 Vultr 机器 → Claude Code 自动做到 HTML → 发布到书架 `/books/<slug>/video/` → 销毁机器，整本约 1–2 小时。
+- **Tokyo VPS 一键无人值守**：`bash cloud/run_book.sh <slug>` 在 VPS 本机的做书账号（`mb`，资源受限、一次一本，后来的排队）上让 Claude Code 自动做到 HTML → 发布到书架 `/books/<slug>/video/` → 清理工作目录，整本约 3 小时。不再开一次性 Vultr 机器。
 - **线上入口**：任何人打开 `voicedrop.cn/books/<slug>/video/` 会自动触发后台下单，书架已有时直接播放；`lab.jianshuo.dev/api/video-book?slug=` 可查进度。
 - **口播零成本复用**：听书缓存命中不花钱；只改了几镜时 HTML 重打包不到 1 秒。
 
@@ -479,6 +479,7 @@ VoiceDrop 新文章的自动后处理——由 launchd `com.jianshuo.voicedrop-p
 - **两条线**：VLESS-Reality（主力）+ Shadowsocks-2022（备用），都用随机高位端口（国内机房会拦 80/443 上未备案的 SNI）。
 - **二进制不从境外传**：境外到国内的 ssh 大文件传输约 10 KB/s 还会被断，所以让服务器自己从国内可达的 GitHub 镜像下载，再用 GitHub API 给的官方 sha256 校验。
 - **交付前实测**：本机分别经两条线访问 myip，确认出口是中国 IP，才把二维码交出去。开机时顺手在提醒事项加一条删机提醒，`down` 时自动勾掉。
+- **网关方案（手机不开 VPN）**：App 能检测到手机 VPN 时，用 `scripts/gateway.sh` 把 Mac 变成同一 Wi-Fi 下的网关，iPhone 只改手动 IP 和路由器地址就从国内出去；隧道一断手机就断网，不漏真实地址。Mac 自己的上网不受影响。
 - 实测（2026-12-21 上海电信）：两条线都约 10 Mbps，够看 1080p。
 
 > 触发词：`开个回国VPN` / `国内开个vless` / `删 yh` / `关掉回国VPN` / `/wjs-setup-china-vless`

@@ -31,9 +31,11 @@ Claude Main                 pro     ████████ 100%   ░░░░
 1 account hidden (run 'espial --all' to show, or 'espial show <id>')
 ```
 
-| Dark Theme | Expanded Details | Quick Settings | Light Theme |
-|---|---|---|---|
-| ![Espial dark menu](screenshots/espial-dark.png) | ![Espial dark expanded](screenshots/espial-dark-expanded.png) | ![Espial quick settings](screenshots/espial-dark-settings.png) | ![Espial light menu](screenshots/espial-light.png) |
+| Dark Theme | Expanded Details | Usage Analytics (Dark) |
+|---|---|---|
+| ![Espial dark menu](screenshots/espial-dark.png) | ![Espial dark expanded](screenshots/espial-dark-expanded.png) | ![Espial usage analytics dark](screenshots/espial-usage-dark.png) |
+| Light Theme | Quick Settings | Usage Analytics (Light) |
+| ![Espial light menu](screenshots/espial-light.png) | ![Espial quick settings](screenshots/espial-dark-settings.png) | ![Espial usage analytics light](screenshots/espial-usage-light.png) |
 
 ## How it works
 
@@ -106,8 +108,8 @@ Full tool schemas and threat model: [docs/AGENT_API.md](docs/AGENT_API.md).
 ## GNOME Shell Extension (GNOME 45–49)
 
 - **Top bar:** Shows each visible service's roomiest account (`5h/week%`, `min%`, compact `dots`, or `icon`-only), usable free resets (`↺N`), and sign-in alerts (`⚠N`). Rate-limited `0%` accounts display `0%` cleanly rather than a false error icon; transient network glitches fall back to muted cached numbers.
-- **Popup menu:** Fixed header (`Espial`, last updated time, manual check `⟳`, inline Quick Settings `⚙`), recommended switch & expiring reset banners, grouped provider cards with dual `5-hour` and `Weekly` meters, even-pace markers, and expandable burn-rate forecasts (`"At this pace, empty today 16:40"`).
-- **Visibility & Preferences:** Hide or show individual accounts or whole services (e.g., `espial hide glm`) from the inline Settings panel, the native GTK 4 / Libadwaita Preferences window, or the CLI. Hidden accounts are omitted from the top bar, menu, alerts, and background polling without deleting credentials.
+- **Popup menu:** Fixed header (`Espial`, last updated time, manual check `⟳`, inline Quick Settings `⚙`), recommended switch & expiring reset banners (clearly distinguishing `est. refilled` vs `cached` offline accounts plus active depleting pace urgency), a clickable token usage card opening the interactive **`Usage` analytics view** (`Today`/`7d`/`30d`, provider chips, 2×2 KPIs, composition stacked bar, cache savings, daily bar/histogram charts, provider/model splits, `Copy summary`, and `Refresh`), grouped provider cards with dual `5-hour` and `Weekly` meters, even-pace markers, and expandable burn-rate forecasts (`"At this pace, empty today 16:40"`).
+- **Visibility, Budgets & Preferences:** Hide or show individual accounts or whole services (e.g., `espial hide glm`), configure optional daily token or API-equivalent cost budgets (`config.json` / `espial config`), and optionally show today's compact token count in the top bar (off by default). Hidden accounts are omitted from the top bar, menu, alerts, and background polling without deleting credentials.
 - **Instant updates:** Reads cached state via `espial --json --cached --all` and watches `~/.config/espial` and `~/.local/share/espial` with `Gio.FileMonitor`.
 
 ## Installation
@@ -116,20 +118,20 @@ Requirements: `glib-compile-schemas` (`libglib2.0-bin`), `secret-tool` (`libsecr
 
 ### Option 1: Verified release archives
 
-Download the latest release assets (`espial-0.4.0-x86_64-linux-gnu.tar.gz` or `espial-0.4.0.tar.gz`, optional `espial@hamza-gouda-0.4.0.shell-extension.zip`, and `SHA256SUMS`) from [Releases](https://github.com/hamza-gouda1/espial/releases/latest) and verify integrity before installing:
+Download the latest release assets (`espial-0.5.0-x86_64-linux-gnu.tar.gz` or `espial-0.5.0.tar.gz`, optional `espial@hamza-gouda-0.5.0.shell-extension.zip`, and `SHA256SUMS`) from [Releases](https://github.com/hamza-gouda1/espial/releases/latest) and verify integrity before installing:
 
 ```bash
 sha256sum -c SHA256SUMS
 # Optional SLSA build provenance check via GitHub CLI:
-gh attestation verify espial-0.4.0-x86_64-linux-gnu.tar.gz --repo hamza-gouda1/espial
+gh attestation verify espial-0.5.0-x86_64-linux-gnu.tar.gz --repo hamza-gouda1/espial
 ```
 
 Then either unpack the source tarball and run `./install.sh`, or install the prebuilt binary + extension bundle:
 
 ```bash
-tar -xzf espial-0.4.0-x86_64-linux-gnu.tar.gz
-install -Dm755 espial-0.4.0-x86_64-linux-gnu/espial ~/.local/bin/espial
-gnome-extensions install --force espial@hamza-gouda-0.4.0.shell-extension.zip
+tar -xzf espial-0.5.0-x86_64-linux-gnu.tar.gz
+install -Dm755 espial-0.5.0-x86_64-linux-gnu/espial ~/.local/bin/espial
+gnome-extensions install --force espial@hamza-gouda-0.5.0.shell-extension.zip
 gnome-extensions enable espial@hamza-gouda
 ~/.local/bin/espial service --install
 systemctl --user daemon-reload && systemctl --user enable --now espial.service && systemctl --user restart espial.service
@@ -176,7 +178,12 @@ espial rename <id> "Label"     rename an account
 espial hide <id|service>       hide an account or service (e.g. glm)
 espial show <id|service>       show a hidden account or service
 espial remove <id>             remove an account
-espial config [--json | set-interval <secs> | set-pools <all|gemini|both>]
+espial report [--today|--week|--month|--since YYYY-MM-DD]
+              [--overview | --by day|model|provider] [--format table|json|csv|md]
+              [--provider claude|codex|antigravity] [--cached]
+                               local token usage & API-equivalent cost overview
+espial config [--json | set-interval <secs> | set-pools <all|gemini|both> |
+               set-token-budget <N|off> | set-cost-budget <USD|off>]
 espial doctor [--json]         verify config, permissions, providers, daemon, and extension
 
 espial daemon [--interval 300] run background polling loop

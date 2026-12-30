@@ -19,7 +19,7 @@
   <a href="https://heykalino.com/docs/#self-hosting"><img alt="Qwen" src="https://img.shields.io/badge/Qwen4-local-615CED?style=flat-square&logo=qwen&logoColor=white"></a>
 </p>
 
-<p align="center"><a href="#-news">News</a> · <a href="#quick-start">Quick start</a> · <a href="#leaderboard">Leaderboard</a> · <a href="#use-cases">Use cases</a> · <a href="#options">Options</a></p>
+<p align="center"><a href="#-news">News</a> · <a href="#quick-start">Quick start</a> · <a href="#leaderboard">Leaderboard</a> · <a href="#use-cases">Use cases</a> · <a href="#options">Options</a> · <a href="#community">Community</a></p>
 
 <p align="center">
   <img alt="Kalino: one core, any desktop, any model" src=".github/assets/poster.svg" width="100%">
@@ -29,6 +29,7 @@
 
 ## 🔥 News
 
+- 🎉 **2026-12-31** We released [Kalino 0.2.5](https://github.com/anycua/kalino/releases/tag/v0.2.5), with an island at the top of the screen, the app window on Windows, Intel Macs and GNOME on Wayland as previews, several displays, and cloud speech recognition.
 - 🎉 **2026-12-28** We released [Kalino 0.2.2](https://github.com/anycua/kalino/releases/tag/v0.2.2), with an app window on macOS and Linux and refined engineering. It's faster and more accurate.
 - 🏆 **2026-12-27** Kalino ranks #1 among open-source Skydive alternatives on both macOS and Linux in [SkyBench](https://0xtigerclaw.github.io/skybench/)! 🎉
 - 🎉 **2026-12-25** We released [Kalino 0.2.1](https://github.com/anycua/kalino/releases/tag/v0.2.1). It's faster, more accurate, and can run longer sequences of steps in one go.
@@ -39,7 +40,7 @@
 
 ## Quick start
 
-Kalino runs on **Linux** (x86_64 and arm64, in an X11 session), on **macOS** 15+ with Apple silicon, and on **Windows** (x64). It is one compiled program, with its desktop agent and its speech recognition beside it.
+Kalino runs on **Linux** (x86_64 and arm64, in an X11 session, or GNOME on Wayland as a preview), on **macOS** 15+ with Apple silicon (Intel Macs as a preview), and on **Windows** (x64). It is one compiled program, with its desktop agent and its speech recognition beside it.
 
 Install it with [uv](https://docs.astral.sh/uv/) and start it:
 
@@ -75,7 +76,7 @@ Then, in a new terminal:
 kalino
 ```
 
-On a Mac, Kalino is an app in Applications (the installer puts it there): open it like any other app, or run `kalino`, which opens it. Talk or type in its window, where its settings are too. On Linux, `kalino` opens the same window where the desktop has WebKitGTK. On Windows, Kalino runs in the terminal, with an icon in the tray.
+On a Mac, Kalino is an app in Applications (the installer puts it there): open it like any other app, or run `kalino`, which opens it. Talk or type in its window, where its settings are too. On Linux, `kalino` opens the same window where the desktop has WebKitGTK. On Windows, the installer puts Kalino in the Start menu; it and `kalino` open the same window where Windows has the WebView2 Runtime (Windows 11 has it), with an icon in the tray.
 
 The first start asks which model to use: your ChatGPT plan, an API key or your own server. It also downloads the voice models (about 1 GB, once), and on a Mac it waits while you grant Kalino four permissions: Screen Recording, Accessibility, Input Monitoring and Microphone. Then just speak. On a Mac, tap Right Command to stop listening, twice to listen again.
 
@@ -117,7 +118,7 @@ Kalino works in your apps as you would, by clicking and typing. Change the reque
   <img alt="Self-hosted: you speak, your computer turns the speech into words, the model on your own server sends back actions, and nothing is uploaded to the cloud" src=".github/assets/private.svg" width="100%">
 </p>
 
-Speech is always recognized on your computer, whichever model you use, so your voice never leaves it. When you also run the model yourself, on your own GPU or server, the screenshots, the names of the controls on the screen and your words stay with you too; through an API, they go to that provider. A record of each session stays on your computer for 14 days, in Kalino's `runs` folder (Settings can move it). More in the [docs](https://heykalino.com/docs/).
+By default, speech is recognized on your computer, whichever model you use, so your voice never leaves it. If you pick a cloud speech service instead (Volcengine, OpenAI or Gemini), your voice and the names Kalino listens for go to that service. When you also run the model yourself, on your own GPU or server, the screenshots, the names of the controls on the screen and your words stay with you too; through an API, they go to that provider. A record of each session stays on your computer for 14 days, in Kalino's `runs` folder (Settings can move it). More in the [docs](https://heykalino.com/docs/).
 
 ## Options
 
@@ -130,6 +131,28 @@ Speech is always recognized on your computer, whichever model you use, so your v
 | `kalino update` | puts the newest version in place, the way Kalino was installed |
 | `kalino --lang zh` | speaks Chinese from now on, whatever the system's language (`en` for English) |
 | `kalino --dangerously-skip-approvals send` | sends without asking first; also delete, pay or all |
+
+## Community
+
+Welcome to the Kalino community! We’d love to hear your questions, ideas, and feedback.
+
+<table>
+  <tr>
+    <th align="center" width="33%">WeChat</th>
+    <th align="center" width="33%">Discord</th>
+    <th align="center" width="33%">QQ</th>
+  </tr>
+  <tr>
+    <td align="center"><a href=".github/assets/wechat-group.png"><img src=".github/assets/wechat-group.png" width="228" alt="Kalino WeChat group QR code"></a></td>
+    <td align="center"><a href="https://discord.gg/kyXrFkHJn"><img src=".github/assets/discord-badge-en.svg" width="228" alt="Join Discord"></a></td>
+    <td align="center"><a href=".github/assets/qq-group.png"><img src=".github/assets/qq-group.png" width="228" alt="QR code for Kalino QQ group 662910899"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Scan before Jan 6, 2027</td>
+    <td align="center">Expires Jan 29, 2027</td>
+    <td align="center">Group ID <strong>66291<wbr>0899</strong></td>
+  </tr>
+</table>
 
 ## Friendly Links
 

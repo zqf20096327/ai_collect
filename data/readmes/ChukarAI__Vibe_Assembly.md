@@ -218,7 +218,7 @@ its checksum the same way, replace the binary. Uninstall: delete the
 binary (and the project's `.ai/` if you want the state gone; the
 Windows desktop also keeps `%APPDATA%\Vibe Assembly\preferences.conf`).
 
-**Current status:** 1795 tests in the workspace (1793 passing locally; the 2
+**Current status:** 1816 tests in the workspace (1814 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -1300,7 +1300,9 @@ still dies on transport stops as `transport_retry_budget_exhausted` with
 `next_action: resume_with_different_model` — patched work stays patched,
 and the detail names the exact model/budget command before `resume`.
 
-Tool scopes (enforced in the engine, the thing that touches disk/shell):
+Tool scopes (enforced in the engine on every surface, agent/MCP, human
+CLI `run`/`prompt`, and desktop alike, ADR-620; an invalid role map
+refuses before any model spend instead of running unrestricted):
 `patch` = writes, `verify` = shell. Defaults: boss read-only, code write /
 no shell, debug write + shell, judge read-only, agent write / no shell,
 chat read-only, finder read-only (search-only: the Boss may dispatch it —
@@ -1311,7 +1313,18 @@ locations reach the Boss; a sweep that could not judge a stated
 file whole, past its size bound, non-UTF-8, unreadable, or behind
 a symlink it never follows, states partial coverage instead of
 certifying absence, ADR-443). A role that tries to exceed its scope fails closed with a
-`scope_denied` event.
+`scope_denied` event. One scope shape refuses before anything runs:
+`debug` with `verify: false` in a write mode, because the terminal
+gate verification runs as debug, so the run could never finish ok —
+it refuses up front naming the fix instead of dying at the gate
+after the whole run (ADR-627); chat mode is unaffected. Both
+doctors and `up` flag the same stated shape before any run
+(ADR-628), so pre-flight never certifies it ready. A coder
+restricted with `patch: false` is never planned an edit step:
+the Boss prompt states the restriction, offers only
+orientation (graph query / finder) or done, and a targets plan
+is denied deterministically instead of spending a coder call
+on a step that cannot edit (ADR-629).
 
 **Discover models.** The outer agent searches the internet and checks the
 Router's live list; Assembly exposes the list and recommends from it, it
@@ -1327,8 +1340,8 @@ vibe-assembly-agent recommend code --json    # ranked per-role recommendations, 
 read-only ask; `code` / `web` / `debug` run the full Boss → Code → Verify →
 Debug → Judge loop with the role map applied. Every run gets a stable id and
 streams JSONL events as it works (`--stream-jsonl`); the record, event log,
-checkpoint, and cancel marker live directly in `.ai/agent_runs/` as
-`<id>.json`, `<id>.events.jsonl`, `<id>.session.jsonl`, and `<id>.cancel`
+checkpoint, cancel marker, and steering inbox live directly in `.ai/agent_runs/` as
+`<id>.json`, `<id>.events.jsonl`, `<id>.session.jsonl`, `<id>.cancel`, and `<id>.steer.jsonl`
 (a stated run file in any other shape is named as misplaced, never dropped),
 so a run that died mid-flight resumes from its last checkpoint instead of restarting.
 A stated input file (`run --file`, `plan-create`/`plan-preview --file`,
@@ -1343,7 +1356,9 @@ vibe-assembly-agent status run-9f2c41ab77     # state, step, cost, elapsed, mode
 vibe-assembly-agent logs run-9f2c41ab77        # the run's event log (--json states malformed_lines_skipped when the log held malformed lines)
 vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancelled/failed run
 vibe-assembly-agent cancel run-9f2c41ab77      # stop a running run
+vibe-assembly-agent steer run-9f2c41ab77 --kind clarification --message "Use the smaller patch." --message-id msg-1 --json  # applies once at the next step boundary
 vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open
+vibe-assembly-agent runs summary run-9f2c41ab77 --boss  # Boss backfill: at most 2048 bytes, dropped detail counted, full receipt named (ADR-622)
 vibe-assembly-agent runs diff run-9f2c41ab77     # bounded unified diff of what the run changed
 vibe-assembly-agent runs savings --period 30     # Boss/coder split + labelled savings estimate (7/30/all)
 vibe-assembly-agent doctor --probe               # prove each mapped (or, unmapped, assignment-resolved) model answers
@@ -1377,6 +1392,9 @@ next plan through a run-experience section in the Boss prompt.
 The same surface exists as 31 MCP tools over stdio (`vibe-assembly-agent` with
 no args, or `vibe-assembly mcp`); `tools/list` is a slim catalog (schema shape with machine-readable
 `minimum`/`maximum`/`default` kept, prose descriptions stripped) and
+every tool states its risk class (`readOnlyHint` / `destructiveHint` /
+`idempotentHint` / `openWorldHint`, worst-case for action-dependent tools,
+ADR-621) so a client's approval UI never parses prose;
 `vibe_assembly_tool_detail` loads any tool's full description on demand
 (ADR-166) instead of guessing argument semantics. A top-level argument
 given as `null` counts as omitted; a nested `null` (inside an object, map,
@@ -1388,7 +1406,7 @@ unknown argument refuses even when its value is `null`:
 `stream_events: true` it emits `notifications/message` lines as the run
 works; otherwise it returns the full event log in the result; `dry_run: true`
 returns a side-effect-free preview instead of running),
-`vibe_assembly_agent_runs` (list / status / logs / summary / cancel / resume),
+`vibe_assembly_agent_runs` (list / status / logs / summary / steer / cancel / resume),
 `vibe_assembly_plan` (create / run / step / status / cancel / preview),
 `vibe_assembly_agent_doctor`,
 `vibe_assembly_chat_list` / `vibe_assembly_chat_show` /
@@ -1520,6 +1538,10 @@ contract violation),
 missing beside a stated .ai/ or its ticket contract is violated,
 which fails naming the violation; the agent doctor and up
 judge it as status and the human doctor already did),
+`stated_role_scopes` (only when the stated debug tool scope has
+verify=false, which fails naming the restriction because the
+terminal gate verification runs as debug and every write-mode
+run refuses before planning; both doctors and up judge it),
 `caps_set`,
 `depth_sane`, `gate_scope` (which
 workspace members the canonical gate covers), `gate_toolchain` (the
@@ -1708,33 +1730,4 @@ than the per-source cap judged states itself in
 `sources_truncated`, and a no-match searched prefix answers
 `truncated_archive` instead of certifying `proceed` over
 documents never judged (ADR-441). Each match excerpt anchors on a
-matched segment in the original text, so an archive carrying
-length-changing Unicode lowercase states its precedent instead of
-panicking, and a stem never anchors inside a longer word that
-merely contains it (ADR-442).
-Question stopwords never seed; an empty or stopword-only query
-refuses naming `query`. An archive file that exists but cannot be
-read refuses naming the file instead of answering as an empty
-archive, so a broken record never reads as "never tried". Read-only.
-
-```bash
-vibe-assembly-agent prior-art --query "receipted orientation chunks" --json
-```
-
-**Incident knowledge base (ADR-427).** Each error or bug is recorded
-once in `.ai/INCIDENTS.md` with symptom, root cause, verified fix,
-and regression guard under a unique signature
-(`vibe_assembly_record_incident`, `vibe-assembly-agent
-incident-record`, `vibe-assembly incident-record`; list with
-`incident-list`). A duplicate signature refuses naming the recorded
-entry, blank/padded/multi-line fields refuse naming the field, and
-the store is bounded (1000 incidents, 2000 bytes per field) beside
-the experience lessons it complements: experience teaches recovery,
-incidents name the exact failure. The prior-art gate searches
-incidents with the rest of the archive, so the same bug is never
-debugged twice. A stated incident store at the workspace root, or
-under a case-variant, long, or backup markdown name inside `.ai/`,
-refuses by name on load, list, record, and prior-art instead of
-reading as zero incidents or an empty archive (ADR-430). A recorded
-store that cannot state itself coherently (a duplicate signature or
-field, a stated line inside an entry that no reader binds
+matched segment in t

@@ -20,9 +20,9 @@ When teams migrate or consolidate data in Snowflake or Databricks, analysts spen
 
 ### Watch the walkthrough
 
-[![Schema Compass walkthrough video: 5 minutes 44 seconds, narrated](docs/walkthrough-video.jpg)](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.14.0/schema-compass-demo.mp4)
+[![Schema Compass walkthrough video: 6 minutes 10 seconds, narrated](docs/walkthrough-video.jpg)](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.15.0/schema-compass-demo.mp4)
 
-A narrated tour for data and business analysts (5:44). It covers finding a source and its evidence, recording decisions, bulk mapping, value mappings, data quality rules, draft load SQL and sign-off, the dbt project for engineers, data checks on the loaded table, importing metadata from Unity Catalog, notifications, and how to adapt the app to your own migration. The link downloads the [MP4](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.14.0/schema-compass-demo.mp4) (16 MB). [Subtitles](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.14.0/schema-compass-demo.srt) and [chapter times](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.14.0/schema-compass-demo-chapters.txt) are also available. To record it again after changing the app, see [`scripts/demo`](scripts/demo/README.md).
+A narrated tour for data and business analysts (6:10). It covers finding a source and its evidence, recording decisions, bulk mapping, value mappings, data quality rules, draft load SQL and sign-off, the dbt project for engineers, data checks on the loaded table, importing metadata from Unity Catalog, notifications, how to adapt the app to your own migration, and backing up and restoring a project. The link downloads the [MP4](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.15.0/schema-compass-demo.mp4) (17 MB). [Subtitles](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.15.0/schema-compass-demo.srt) and [chapter times](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.15.0/schema-compass-demo-chapters.txt) are also available. To record it again after changing the app, see [`scripts/demo`](scripts/demo/README.md).
 
 ## Contents
 
@@ -98,7 +98,7 @@ Open **http://127.0.0.1:8000** and stop the server with `Ctrl+C`. Next time, `cd
 No clone needed. The image runs on Intel/AMD and Apple Silicon.
 
 ```bash
-docker run -d --name schema-compass -p 127.0.0.1:8000:8000 -v compass-data:/data ghcr.io/sidbhaumik/schema-compass-ai:1.14.1
+docker run -d --name schema-compass -p 127.0.0.1:8000:8000 -v compass-data:/data ghcr.io/sidbhaumik/schema-compass-ai:1.15.0
 ```
 
 Open **http://localhost:8000**.
@@ -295,10 +295,11 @@ Download the results as **Excel** or **CSV**. The download has the recommendatio
 
 ## Where your data goes
 
-- **Stays on your server:** uploaded metadata, documents, decisions and exports. They live in `./workspace` (`/data` in Docker), or wherever `SCHEMA_COMPASS_HOME` points. Back up that folder.
+- **Stays on your server:** uploaded metadata, documents, decisions and exports. They live in `./workspace` (`/data` in Docker), or wherever `SCHEMA_COMPASS_HOME` points. Back up that folder, or save one project at a time with **Project setup → Download backup**.
+- **Moving a project:** download its backup, then select **New → Restore a backup** on the other server. The backup holds your team's decisions, comments and names, so store it carefully.
 - **Never touched:** actual data rows. Column profiles are statistics an owner chose to upload; Schema Compass never connects to the data to compute them.
 - **Sent to Anthropic only when AI review is ticked:** the target field's metadata, the top candidates' metadata and related document snippets.
-- **Deleting a project** only hides it. Its files stay in place and an administrator can restore it.
+- **Deleting a project** only hides it. Its files stay in place, and an owner can bring it back from **Project setup → Deleted projects**.
 
 ## Deploy for a team
 
@@ -310,7 +311,7 @@ Out of the box, Schema Compass is single-user and has no sign-in, so keep it on 
 
 | Guide | Covers |
 | --- | --- |
-| [Walkthrough video](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.14.0/schema-compass-demo.mp4) | A narrated 6-minute tour of the whole workflow, from finding a source to sign-off, the dbt handover, data checks and the Unity Catalog import |
+| [Walkthrough video](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.15.0/schema-compass-demo.mp4) | A narrated 6-minute tour of the whole workflow, from finding a source to sign-off, the dbt handover, data checks, the Unity Catalog import, and backup and restore |
 | [Adapting it to your domain](docs/adapt-to-your-domain.md) | Measuring accuracy on your own fields, glossaries, documents, adding samples and benchmarks |
 | [How matching works](docs/how-it-works.md) | Matching signals, how documents become evidence, confidence bands, scale |
 | [Deploying for a team](docs/deploy.md) | Sign-in modes, roles, Docker, VM, Databricks Apps |

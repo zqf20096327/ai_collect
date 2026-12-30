@@ -87,16 +87,37 @@ Or directly in `settings.json`:
 
 ## Agent Skills
 
-Clients supporting the MCP skills extension discover Last9's bundled investigation, query, dashboard, and alert-authoring skills automatically. Claude Code v2.1.334 or later supports the extension; Team and Enterprise administrators must first enable MCP skills in managed settings. Once enabled, connect the server and use commands such as `/last9:investigate-latency-spike`; no separate skill installation is needed. Skills follow the server's selected toolsets, and write-oriented skills are hidden in read-only mode.
+Install all public Last9 Agent Skills from this single canonical repository:
+
+```bash
+npx skills add last9/last9-mcp-server
+```
+
+Install a single skill or target a specific agent:
+
+```bash
+npx skills add last9/last9-mcp-server --skill telemetry-optimization
+npx skills add last9/last9-mcp-server -a claude-code
+```
+
+| Pack | Skills |
+| --- | --- |
+| **Query & Reference** | `last9-query-languages`, `scoped-log-attribute-discovery`, `last9-cloudwatch`, `last9-logs`, `last9-traces`, `last9-api` |
+| **Investigation & Optimization** | `on-call-runbook`, `investigate-latency-spike`, `diagnose-error-rate`, `exception-root-cause-investigation`, `analyze-slow-queries`, `frontend-performance-investigation`, `telemetry-optimization` |
+| **Dashboards & Alerts** | `last9-dashboards`, `author-alert` |
+| **Instrumentation & Docs** | `otel-instrumentation-audit`, `rum-setup`, `go-agent-install`, `last9-emit-telemetry`, `coding-agent-otel`, `last9-docs` |
+
+Clients supporting the MCP skills extension discover Last9's bundled skills automatically. Claude Code v2.1.334 or later supports the extension; Team and Enterprise administrators must first enable MCP skills in managed settings. Once enabled, connect the server and use commands such as `/last9:investigate-latency-spike`; no separate skill installation is needed. Skills follow the server's selected toolsets, and write-oriented skills are hidden in read-only mode. Standalone skills (`go-agent-install`, `last9-api`, `coding-agent-otel`, `last9-docs`) work even without an MCP server connected and are served under every toolset and read-only mode.
 
 ### Plugins
 
-The generated bundles in [`plugins/`](plugins/) combine the Last9 Agent Skills with the hosted MCP connection. Set `LAST9_ORG_SLUG` to the slug in your Last9 URL before installing; if a client does not expand environment variables in MCP URLs, replace `${LAST9_ORG_SLUG}` in its generated `.mcp.json`.
+The generated bundles in [`plugins/`](plugins/) combine the Last9 Agent Skills with the hosted MCP connection. The Cursor bundle connects to `https://app.last9.io/api/mcp` with the `investigate` toolset and signs in with OAuth. The Claude Code, Codex, and Amp bundles use your organization's URL: set `LAST9_ORG_SLUG` to the slug in your Last9 URL before installing; if a client does not expand environment variables in MCP URLs, replace `${LAST9_ORG_SLUG}` in its generated `.mcp.json`.
 
 - Claude Code: `claude --plugin-dir ./plugins/claude`
 - Cursor: import the repository as a marketplace, then install the `last9` plugin from **Customize**.
-- Codex: copy `plugins/codex/.agents` into the repository, or install the published skills with `npx skills add last9/agent-skills`.
+- Codex: copy `plugins/codex/.agents` into the repository, or install the published skills with `npx skills add last9/last9-mcp-server`.
 - Amp: import `plugins/amp/last9`; its MCP server loads lazily with only the tools referenced by the bundled skills.
+- Client-agnostic rendered skills: [`plugins/skills/`](plugins/skills/) contains every skill with Go template directives pre-rendered and no Go source files, for downstream consumers that fetch skills from this repository.
 - OpenAI: `plugins/openai` is the plugin submission bundle in the portable Agent Plugins layout (root `plugin.json`, `mcp.json` and `skills/`, no hooks). Its `mcp.json` uses the universal OAuth endpoint with the `investigate` toolset, so it needs no `LAST9_ORG_SLUG`, and `skills/` holds only the skills that toolset serves.
 
 The Codex bundle includes an opt-in `PreToolUse` guard for Codex CLI 0.173.0 and newer. After installing the plugin, review and enable its hook when Codex asks you to trust it. The synchronous hook validates Last9 write arguments against schemas generated from `dump-tools` and explicitly denies arguments that fail validation. Read-only tools bypass the guard, and malformed hook events (invalid JSON, a missing or non-string `tool_name`, or a missing or non-object `tool_input`) are ignored without a traceback. Codex may continue a tool call if the hook crashes or exceeds its five-second timeout, so this guard is defense in depth: it does not replace server-side validation, OAuth scopes, or user approval.
@@ -244,6 +265,9 @@ The NPM route is easier on Windows — no path management.
 | `LAST9_FAKE_NOW_ISO`         | *(unset)*            | **For evals/replays only; never set in production.** RFC3339 instant (e.g. `2026-01-02T15:04:05Z`) that replaces the current time when resolving relative windows such as `lookback_minutes`, so runs are reproducible. An invalid value is a startup error. Timeouts, caches and token expiry keep using real time |
 | `LAST9_CHANGELOG_FEED_URL`   | *(unset)*            | **For QA only; never set in production.** Overrides the feed URL the `last9.changelog.published` event reads (default `https://last9.io/rss.xml`) |
 | `LAST9_API_HOST`             | `app.last9.io`       | Override the API host, also used for dashboard deep links. A bare `host[:port]`; a scheme or path is a startup error |
+| `LAST9_EVENTS_CURSOR_KEY`    | random per process   | Signs event cursors. Standard base64 of exactly 32 bytes (`openssl rand -base64 32`); anything else is a startup error. Use a different value for each key. Unset, cursors stop working when the server restarts |
+| `LAST9_EVENTS_WEBHOOK_KEY`   | random per process   | Encrypts the caller token stored with a webhook subscription. Same format. To keep deliveries working after a restart, set `LAST9_EVENTS_CURSOR_KEY` too; otherwise they stop until the client subscribes again |
+| `LAST9_CONFIRMATION_KEY`     | random per process   | Signs confirmation prompts (deletes and switching a loop to live) and service choices. Same format |
 | `LAST9_TOOLSETS`             | all tools            | Comma-separated toolsets to expose (`logs`, `traces`, `metrics`, `alerts`, `dashboards`, `loops`, `profiles`, `rum`, `grafana`, `investigate`, `all`). Alias: `LAST9_MCP_TOOLSETS` |
 | `LAST9_MCP_READ_ONLY`        | `false`              | Set `true` to serve only read-only tools; see [Read-only mode](#read-only-mode). A value that is not a boolean is a startup error. Alias: `LAST9_READ_ONLY` |
 | `LAST9_MCP_ALLOW_WRITE_TOOLS`| —                    | Comma-separated write tools still served in read-only mode. Alias: `LAST9_ALLOW_WRITE_TOOLS` |
@@ -509,6 +533,8 @@ export LAST9_PORT=8080
 ```
 
 Server starts at `http://localhost:8080/mcp`.
+
+To keep event cursors and webhook subscriptions across restarts, set both `LAST9_EVENTS_CURSOR_KEY` and `LAST9_EVENTS_WEBHOOK_KEY`. If you run more than one replica, give every replica the same keys.
 
 ### Test with curl
 
@@ -921,11 +947,13 @@ Returns the trace service's `investigation-evidence/v1` envelope unchanged; the 
 
 Broad results over 30,000 bytes are refused; narrow the window or add a service, environment, or event-name filter. `lookback_minutes` must be positive when provided.
 
+Each event carries `summary` (its `summary` label, else `title`, else `commit_message`) and `change_comment` (`change_comment`, else `comment`); an event with no summary label has `summary_missing: true`.
+
 ### analyze_change_impact
 
 Pass exactly one of `change_event` or `service` + `timestamp`.
 
-- `change_event` (object, optional): One element of `get_change_events` `change_events[]`, unchanged. Uses `metric.service_name` (falling back to legacy `metric.service`), `metric.deployment_environment` and the earliest `values[].timestamp` as fractional Unix seconds.
+- `change_event` (object, optional): One element of `get_change_events` `change_events[]`, unchanged. Uses `metric.service_name` (falling back to legacy `metric.service`), `metric.deployment_environment` and the earliest `values[].timestamp` as fractional Unix seconds. Its `summary` and `change_comment` (else the same labels) are echoed in the report as `change_summary` and `change_comment`.
 - `service` (string, optional): Required with `timestamp` when `change_event` is omitted.
 - `timestamp` (string, optional): RFC3339 or unix seconds, rounded down to the minute.
 - `env` (string, optional): Exact environment. Default: the event's, else all.
@@ -1281,73 +1309,4 @@ Returns the full frozen snapshot including `dashboard_definition`, `panel_data`,
 - `lookback_minutes` / `start_time_iso` / `end_time_iso` (optional): Window; prefer lookback or explicit ISO bounds (default 60m).
 - `region` (string, optional): Region override.
 
-Returns services that have profiling data in the window. Call this before `get_flamegraph` / `get_top_functions` / `get_profile_summary`.
-
-### get_flamegraph
-
-- `service` (string, required): Service name from `get_profile_services`.
-- `profile_type` (string, optional): `cpu` (default), `alloc`, or `wall`. Pin a type when comparing windows.
-- `env` / `cluster` / `namespace` / `runtime` (string, optional): Scope filters.
-- `limit` (number, optional): Max aggregated stack rows (default 1000, max 10000).
-- `lookback_minutes` / `start_time_iso` / `end_time_iso` / `region` (optional).
-
-Returns a nested flamegraph tree (`name` / `value` / `self` / `children`). `truncated: true` means the API row limit was hit.
-
-### get_top_functions
-
-Same filters as `get_flamegraph`. Returns self-sample ranking of hottest functions. May be truncated; check `truncated`.
-
-### get_profile_summary
-
-Same filters as `get_flamegraph`. Returns a short natural-language triage of the profile for the service.
-
-### grafana_search_dashboards
-
-- `query` (string, optional): Title substring. Empty lists broadly (subject to the 5,000-row cap).
-
-Returns `{"dashboards":[…], "truncated":bool}` with `uid`, `title`, `uri`, `url`, `type`, `tags`. Use `uid` with `grafana_get_dashboard`.
-
-### grafana_get_dashboard
-
-- `uid` (string, required): Grafana dashboard uid.
-- `full_json` (boolean, optional): When true, return raw Grafana JSON instead of the filtered summary.
-
-Default summary: version, tags, templating variables, and each panel's type/datasource/gridPos/promQL targets. Unknown plugin panel types appear in `unsupportedPanelTypes`.
-
-### grafana_list_folders
-
-No parameters. Returns the folder tree.
-
-### grafana_list_folder_dashboards
-
-- `folder_uid` (string, required): Grafana folder uid.
-
-Returns `{"dashboards":[…], "truncated":bool}` for dashboards in that folder (paginated up to 5,000).
-
-### grafana_list_datasources
-
-No parameters. Returns a safe projection of datasources (no credential fields).
-
-</details>
-
----
-
-## Testing
-
-Run the test goroutine analyzer without executing the application tests:
-
-```bash
-make lint-test
-```
-
-This runs Go's `testinggoroutine` analyzer over all packages, including their
-`*_test.go` files, and checks it against unsafe and safe fixtures. Both CI test
-workflows run `go vet -testinggoroutine ./...` as a separate step, so cached
-package test results cannot bypass lint enforcement.
-
-The root package also runs the analyzer as a test. Use `go test -count=1 ./...`
-for the full suite with that check uncached: Go's test cache does not track
-internal package source files read by the analyzer subprocess. A plain
-`go test ./...` can reuse the root test's passing result after those files change.
-
-`Fatal`, `Fatalf`, and `Fa
+Returns services that have pr

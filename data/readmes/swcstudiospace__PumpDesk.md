@@ -70,7 +70,7 @@ PumpDesk is built by a very small team today, and the next version is a ground-u
 
 - **Traders and strategy authors:** submit a strategy, or tell us which signals and limits you trust and why.
 - **Actuaries, quants and risk managers:** challenge [docs/ASSURANCE.md](docs/ASSURANCE.md) and help design the exposure model, tail measures and hedging rules.
-- **Systems engineers:** Rust, Rattle, Elixir/OTP and Phoenix for the 2.0 core and host, and Bazel for the build.
+- **Systems engineers:** Rust and Actix Web for the 2.0 core and services, Erlang/OTP and Elixir for the desk, and Phoenix LiveView for the dashboard.
 - **Agent-host builders:** adapters for the hosts you use, so traders can run the desk by asking their agent.
 - **Writers and testers:** docs, quickstarts and tests that pin today's behaviour.
 

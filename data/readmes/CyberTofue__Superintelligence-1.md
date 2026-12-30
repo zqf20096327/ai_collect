@@ -27,7 +27,63 @@
 
 ## Benchmarks
 
-Superintelligence 1 (`v1.1.0`, 72.9M params, 20B tokens) beats every major open model under 400M on GSM8K math reasoning alongside `Gemma 1 2B`, `TinyLlama 1.1B`, `Qwen1.5 0.5B`, `Falcon 7B`, `Llama-2 7B`, `LLaMA-1 13B`, `LaMDA 137B`, and `GPT-3 175B`, while also beating `Llama-2 13B` on single-try competition math (`MATH-500`) and `BLOOM 1.7B` / `Pythia 1B` on `ARC-Challenge`. Single-answer scores are shown below; 8-try voting reaches **23.58%** on GSM8K and **7.20%** on MATH-500 (`19.00%` pass@8).
+Superintelligence 1 (`v1.1.0`, 72.9M params, 20B tokens) beats every major open model under 400M on GSM8K math reasoning alongside `Gemma 1 2B`, `TinyLlama 1.1B`, `Qwen1.5 0.5B`, `Falcon 7B`, `Llama-2 7B`, `LLaMA-1 13B`, `LaMDA 137B`, and `GPT-3 175B`, while also beating `Llama-2 13B` on single-try competition math (`MATH-500`) and `BLOOM 1.7B` / `Pythia 1B` on `ARC-Challenge`. Single-answer scores (`250/1319` on GSM8K, `20/500` on MATH-500) are shown below; 8-try voting reaches **23.58%** on GSM8K and **7.20%** on MATH-500 (`19.00%` pass@8).
+
+### Reproduce Benchmarks & Exact Prompt Template
+
+1. **Multiple-choice log-likelihood tasks (`lm-eval`, 0-shot):**
+
+```bash
+pip install lm-eval accelerate
+lm_eval --model hf \
+  --model_args pretrained=plasmova/Superintelligence-1,trust_remote_code=True,dtype=bfloat16 \
+  --tasks arc_easy,arc_challenge,hellaswag,piqa,winogrande,sciq \
+  --batch_size 64
+```
+
+2. **Generative math reasoning (`GSM8K` `test` 1,319 rows & `MATH-500` `test` 500 rows, 0-shot):**
+
+Exact rendered chat template fed to `plasmova/Superintelligence-1`:
+
+```text
+<|system|>
+Reasoning effort: medium<|end|>
+<|user|>
+{question_or_problem}
+
+Put your final answer inside \boxed{}.<|end|>
+<|assistant|>
+```
+
+Decoding and scoring (`extract_answer` in `grpo.py` parses the last `\boxed{...}` with `####` fallback and numeric/fraction normalization; responses without a valid parsed answer count as `0` / failed format):
+- **`pass@1`**: greedy (`do_sample=False`, `max_new_tokens=1024`)
+- **`maj@8` / `pass@8`**: 8 samples (`do_sample=True`, `temperature=0.6`, `top_p=0.95`, `max_new_tokens=1024`), majority vote over parsed non-empty answers
+
+```bash
+python -c "
+import torch
+from collections import Counter
+from datasets import load_dataset
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from grpo import extract_answer
+
+tok = AutoTokenizer.from_pretrained('plasmova/Superintelligence-1', trust_remote_code=True)
+tok.padding_side = 'left'
+model = AutoModelForCausalLM.from_pretrained('plasmova/Superintelligence-1', trust_remote_code=True, dtype=torch.bfloat16, device_map='auto').eval()
+ds = load_dataset('openai/gsm8k', 'main', split='test')
+hit = no_ans = 0
+for i in range(0, len(ds), 32):
+    batch = ds[i:i+32]
+    prompts = [tok.apply_chat_template([{'role':'system','content':'Reasoning effort: medium'},{'role':'user','content':q.strip()+'\n\nPut your final answer inside \\\\boxed{}.'}], tokenize=False, add_generation_prompt=True) for q in batch['question']]
+    enc = tok(prompts, return_tensors='pt', padding=True).to(model.device)
+    out = model.generate(**enc, max_new_tokens=1024, do_sample=False, eos_token_id=[32007, 32000], pad_token_id=tok.pad_token_id)
+    for seq, gold in zip(out[:, enc.input_ids.shape[1]:], batch['answer']):
+        pred = extract_answer(tok.decode(seq, skip_special_tokens=True))
+        no_ans += int(pred is None)
+        hit += int(pred is not None and pred == extract_answer(gold))
+print(f'GSM8K pass@1: {hit}/{len(ds)} ({100*hit/len(ds):.2f}%) | unparsed/truncated: {no_ans}/{len(ds)} ({100*no_ans/len(ds):.2f}%)')
+"
+```
 
 <p align="center">
   <picture>
@@ -65,16 +121,6 @@ Superintelligence 1 (`v1.1.0`, 72.9M params, 20B tokens) beats every major open 
 | **PIQA** | **57.73%** *(`acc_norm`; `58.71%` `acc`)* | `Pythia 70M` (53.2%) |
 
 *Full `lm-eval` raw JSON (`acc`, `acc_norm`, and standard errors for every task) is published in [`benchmarks/v1.1.0_results.json`](benchmarks/v1.1.0_results.json).*
-
-### Reproduce Benchmarks
-
-```bash
-pip install lm-eval accelerate
-lm_eval --model hf \
-  --model_args pretrained=plasmova/Superintelligence-1,trust_remote_code=True,dtype=bfloat16 \
-  --tasks arc_easy,arc_challenge,hellaswag,piqa,winogrande,sciq \
-  --batch_size 64
-```
 
 ## Architecture
 

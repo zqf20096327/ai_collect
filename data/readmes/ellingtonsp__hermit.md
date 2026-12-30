@@ -80,8 +80,8 @@ the copy can't be replaced where it is, the disk image opens for you to drag Her
 ### Inbox
 
 Every paired Hermes profile is a bot in one list with your group chats, sorted by latest activity. The
-top has Settings, **Your Bots** (routines, tools and skills, connectors and usage) and **+** for a new bot
-or group. On an iPhone, a bar at the bottom moves between **Chats**, **Projects**, **Waiting on You** and
+top has Settings, **Your Bots** (routines, tools and skills, connectors and usage) and **+** for a new bot,
+side chat or group. On an iPhone, a bar at the bottom moves between **Chats**, **Projects**, **Waiting on You** and
 **Tidings** (Projects and Tidings while they're on), with Search at its end. On iOS 26 and later it's the
 system's own tab bar.
 
@@ -133,6 +133,8 @@ history carries across surfaces. An open chat also picks up new messages from ot
   the bottom, tap the chevron or send.
 - **Colors:** your bubbles and the main action button take the color of the bot's face, and text flips
   dark or light to stay readable.
+- **Drag and drop (Mac):** drop pictures and files anywhere on a chat to attach them, up to 25 MB each. Dropped words
+  and links go in the message box.
 - **Messages:** long-press to copy, share, read aloud, or edit and resend. Drag a message left to reply to
   it. What you send while a bot is working queues, steers the turn or interrupts it, as chosen in Settings.
 - **Links:** each link shows the linked app's real icon inline, and Gmail, Calendar and Docs links show
@@ -295,6 +297,12 @@ its dashboard), and is told to when work has outgrown its setup, without waiting
 question, and what evidence it needs. An area's own bots fill in its projects' blanks at once. A new area, a new project, and a change
 to anything you set or took off wait on Projects for one tap, with every line shown and what it says now. Bots never set which bots
 work in an area, whether they add projects, or whether they prepare work.
+
+**Set up my workspace:** tap it in Get more from Hermit, or ask a bot to. It looks over your bots, connectors, routines,
+areas, projects and Hermit's features, asks up to three questions, then shows one card of suggestions, each with a switch.
+It does only the ones you leave on, tells you where to go for the ones only you can do, and doesn't raise the rest again.
+Bots can't use it to widen what they can reach. `hermes hermit checkup` prints the same report in a terminal and changes
+nothing (`--all` includes what you turned down, `--json` gives all of it).
 
 **Found in your chats:** choose which bots' chats may be read (the offer on Projects, or **Settings → Features → Find
 projects**), and once a day Sonnet, through Hermes, reads the last 45 days of them and their cards for efforts that
@@ -707,6 +715,11 @@ send the crash report. Nothing leaves the device until someone taps Send.
 - **Computer screen** (preview): watch and use the Mac's own screen from the app, with no
   viewer and no password, full size or as a small picture that comes up while a bot uses the Mac. Off until
   turned on, and the Mac has to allow it too. See `docs/MAC-SCREEN.md`.
+- **Android phone** (beta): a phone that runs on the Mac, for what only an app can do. **Settings → Integrations →
+  Android phone** sets it up in four steps. The bots you choose can open its apps, read the screen and tap, a small
+  live picture comes up while they do, and you can take over at any time. They ask before a tap that buys, sends,
+  posts or deletes, and never type a password. Needs Apple silicon, about 15 GB of disk and 6 to 9 GB of memory while
+  it's on. See `docs/ANDROID-PHONE.md`.
 - **Devices:** **Settings → Connection → Devices** lists the devices that hold a key of their own, and
   removes one by itself, which is what to do if a phone is lost. A device paired by code gets its own key,
   one paired earlier can be given one there, and **Only these devices** makes the server refuse the keys
@@ -1233,6 +1246,7 @@ copy inside the installed plugin, not this working tree, so a change here is liv
 | `GET /status` | Any key | Whether push is configured |
 | `GET /bots` | Any key | Names, pins and avatar timestamps |
 | `GET /bots/<profile>` | That profile's key | Allow-listed profile details |
+| `POST /bots` | The default bot's key, or a device's own | Make a bot with a profile of its own |
 | `POST /bots/<profile>` | That profile's key | Save title or description |
 | `POST /bots/<profile>/face` | That profile's key | Save a generated face |
 | `POST /bots/<profile>/avatar` | That profile's key | Save a PNG or JPEG under 2 MB |
@@ -1302,7 +1316,9 @@ copy inside the installed plugin, not this working tree, so a change here is liv
 | `GET /projects`, `POST /projects` | Any key | Every project with its counts; shape one by name: `state` (focus, active, quiet, archived), `order`, `rename`, `merge_into`, `forget`. `finder` (`on`, `bots`, `look`) sets whose chats are read to find projects. `new_project` (`text`, `area`, `anyway`) makes one from a brief and answers `made`, or `match` for one that exists. Empty or refused while Projects is off |
 | `GET /subject?name=` | Any key | Everything about one subject: cards naming it in any bot's chats, whether each still waits, and Tidings cards. Empty while Subjects is off |
 | `POST /presence` | Any key | Say a chat is on screen, so its pushes are skipped |
-| `POST /integrations` | Any key | Save which Mac integrations bots may use. Turning on Terminal, Computer screen, Bot browser or Saved logins takes a device allowed them |
+| `POST /integrations` | Any key | Save which Mac integrations bots may use. Turning on Terminal, Computer screen, Android phone, Bot browser or Saved logins takes a device allowed them |
+| `GET /android`, `/android/frame` | An allowed device | How the Android phone is, and its picture |
+| `POST /android/setup`, `/start`, `/stop`, `/input`, `/bots` | An allowed device | Set it up, turn it on or off, touch it, and choose which bots may use it |
 | `GET /links` | Any key | Rules that turn identifiers into links |
 | `POST /live/register` | That profile's key | Register a Live Activity's push token |
 | `POST /inbox/state` | Any key | Unread counts, working status and what needs you, for a list of chats |
@@ -1336,33 +1352,9 @@ HermitLive/             Live Activity and inbox widget extension
 Shared/                 Code used by the app and extensions
 Config/                 Extension plists and entitlements
 bridge/                 Mac bridge, face renderer, launchd service, installer
-plugin/hermes-cards/    Hermes plugin, its skills (mini-apps, card-designs, area-design, project-design) and tests
+plugin/hermes-cards/    Hermes plugin, its skills (mini-apps, card-designs, area-design, project-design, workspace-setup) and tests
 HermitTests/            Unit tests for the app
 scripts/linux-box.sh    A Linux machine in Docker, to try the bridge and setup as a server would run them
 scripts/fake-oidc-proxy.py  A test OIDC provider and sign-in proxy in front of the server
 scripts/                Preflight, tests, secret and plugin-scan checks, Hermit Dev, releases, bridge
-                        publishing, the Tidings eval, pairing code, WebRTC fetch, cleanup
-design/                 Hermit icon sources: light, dark and tinted SVGs
-docs/                   Voice, engineering notes and status
-```
-
-Colors are tokens in `Hermit/Core/Theme.swift`, each with dark and light values. Use the tokens and not
-literal colors. Text sizes go through `scaled(_:)`, so they follow the app's Text size setting.
-
-## Security and privacy
-
-- **Reachability:** every service binds to loopback and is reached through `tailscale serve`, which is
-  tailnet-only.
-- **Keys are powerful.** An API key can run agent work with that profile's tools, including its terminal
-  and files if it has them. Treat keys and pairing codes like passwords.
-- **Per-profile keys:** each profile has its own key, and one bot's key can't read another's stream or
-  details. Keys live in a device-only iOS Keychain group, shared only with the share extension.
-- **Shared bridge routes:** the "Any key" routes accept any paired key, which suits a single owner. Group
-  routes in particular aren't limited to the key's own profile.
-- **Sending mail:** `/mail/send` accepts any paired key, and it sends from your Google account with no
-  agent involved. A bot with terminal access can read its own key, so it could call this route. Those bots
-  could already run `gog` the same way, so this adds little, but a bot told not to email isn't technically
-  stopped from doing so.
-- **Sending invitations:** `/calendar/invite` is the same: any paired key can create an event and have
-  Google email its guests.
-- **Device keys:** a device can hold a key of its own in place of the profile key
+                        publishing, the Tidings eval

@@ -2,18 +2,18 @@
 
 **The world, in focus.**
 
-A private intelligence desk for your Mac. Live signals from around the globe, explained in plain language.
-
-Live global signals, explained. Private by design. Free on Mac.
+A free, Mac-first information desk for people who want to review changing conditions,
+check available evidence, and understand what the app has recorded. Local storage
+and optional on-device processing help keep work on your Mac where supported.
 
 Local storage and outbound data paths vary by feature. Enabled providers, cloud AI,
 telemetry, exports and connected agents can carry data outside the device. See
 [Privacy](PRIVACY.md) for storage, consent and outbound data handling.
 
-Crystal Ball is in early access. Information may be incomplete or delayed. Not for emergency, financial, or safety-critical decisions.
+Crystal Ball is in early access. Information may be incomplete or delayed. Not for emergency, financial, or safety-critical decisions. The Telegram integration is temporarily unavailable in this source version due to dependency security; saved settings are preserved.
 
 macOS is the primary desktop platform. Windows and Linux builds are experimental. Local Ollama inference can run on your Mac; optional cloud AI sends submitted content to its provider.
-CI build targets do not establish feature parity or packaged runtime acceptance.
+CI build targets do not establish feature parity or packaged runtime acceptance. See [platform support and evidence limits](docs/RELEASE_PACKAGING.md#platform-support-source-inventory).
 
 [![Version](https://img.shields.io/github/v/release/bradleybond512/crystal-ball?label=version)](https://github.com/bradleybond512/crystal-ball/releases/latest)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
@@ -24,7 +24,35 @@ CI build targets do not establish feature parity or packaged runtime acceptance.
 
 <a href="https://crystal-ball-observatory.bradleybond512.chatgpt.site/"><strong>🌐 Website</strong></a> | <a href="https://github.com/bradleybond512/crystal-ball/releases/latest"><strong>Download Latest Release</strong></a> | <a href="https://bradleybond512.github.io/crystal-ball/"><strong>Try Web Version</strong></a> | <a href="docs/USER_MANUAL.md"><strong>📖 Operator Manual</strong></a> | <a href="https://github.com/sponsors/bradleybond512"><strong>Support Development</strong></a>
 
-> **New here?** The [Operator Manual](docs/USER_MANUAL.md) is the step-by-step, task-oriented guide to running every feature. This README is the feature catalog; the manual is the how-to.
+The latest public release as of December 30, 2026, is v2.25.147. The
+current source tree includes unreleased 2.25.148 changes; the source workflows
+below describe that tree, not verified behavior of the public download. See the
+[release readiness notes](docs/releases/2.25.148-readiness.md) for evidence and gaps.
+
+## Start with three information workflows
+
+1. **Review your daily overview.** New Full profiles in the current source start
+   with a curated Daily overview of existing content panels and separate map
+   defaults. Optional credentials are not required to finish onboarding, but
+   available information depends on configuration and connectivity. Other and
+   previously configured profiles may differ.
+   [First steps](docs/USER_MANUAL.md#your-first-60-seconds).
+2. **Check recorded alert evidence.** Alert Trace and Feed Health help explain
+   recorded processing and available feed status. Missing or stale information
+   is not evidence that nothing happened, and the trace does not guarantee
+   notification delivery or correctness. [Alert Trace](docs/USER_MANUAL.md#why-didnt-i-get-warned-alert-trace)
+   and [feed health](docs/USER_MANUAL.md#reading-feed-health).
+3. **Review available evidence with an optional companion.** Separately configured
+   MCP access connects compatible agents to the running desktop app within its
+   configured profile (read-only by default). The web app has no MCP server;
+   data and tool availability depend on configuration.
+   [MCP setup](docs/USER_MANUAL.md#11-claude-code--the-mcp-server)
+   and [agent access](docs/AGENT_ACCESS.md).
+
+The [Operator Manual](docs/USER_MANUAL.md) is the step-by-step guide. The
+[civilian retrospective reliability scorecard](docs/validation/CIVILIAN_RELIABILITY_SCORECARD.md)
+explains what measured evidence is still unavailable; regression tests do not
+establish real-world accuracy or warning receipt.
 
 ---
 
@@ -129,7 +157,7 @@ See [`docs/reasoning-layer.md`](docs/reasoning-layer.md) for the full service gr
 
 ## Foundation Intelligence Layers
 
-Four pure-deterministic, fixture-tested service layers under `src/services/` give the rest of the app explainable, testable scoring primitives. **600+ unit tests, zero UI, zero fetch — all input-output pure.**
+Four pure-deterministic, fixture-tested service layers under `src/services/` give the rest of the app explainable, testable scoring primitives. Named deterministic test suites exercise fixture behavior.
 
 ### Algorithm Intelligence (`src/services/intelligence/`)
 
@@ -148,7 +176,7 @@ The full 7-PR algorithm stack from [`docs/ALGORITHM_INTELLIGENCE_ENHANCEMENT_PLA
 | `forecast-calibration.ts` | Prediction store with auto-resolution, Brier scoring, per-domain accuracy + per-source 0.5..1.5 trust multipliers anchored to fair-coin baseline |
 | `watchlist-relevance.ts` | "Should I care?" filter — relevance score + 5-level personal-impact label using saved places, watched countries, portfolio, travel plans; helpful/dismissed/muted feedback nudges per-domain thresholds |
 
-`npm run test:intelligence` runs ~158 tests.
+Run `npm run test:intelligence` for the relevant suite.
 
 ### Weather Warning Remediation (`src/services/weather/`)
 
@@ -163,7 +191,7 @@ The full 4-PR storm-miss remediation from [`docs/WEATHER_WARNING_REMEDIATION_PLA
 | `preparedness-actions.ts` | Per-hazard action library covering all 16 hazard kinds (tornado shelter / severe-TS prep / flash-flood / tropical / blizzard / heat / fire / power outage / …) with priority + estimatedMinutes |
 | `weather-warning-diagnostics.ts` | "Why didn't I get warned?" debug packet — 7-stage pipeline trace (NWS receipt → sidecar → normalize → polygon → router → quiet hours → relevance) with verdicts and targeted remediation hints |
 
-`npm run test:weather` runs ~114 tests.
+Run `npm run test:weather` for the relevant suite.
 
 ### Insights & Notifications (`src/services/insights/`)
 
@@ -177,7 +205,7 @@ Per [`docs/INSIGHTS_NOTIFICATIONS_PRESENTATION_PLAN.md`](docs/INSIGHTS_NOTIFICAT
 | `action-briefs.ts` + `reaction-playbooks.ts` | 10-category playbook library (severe weather, wildfire, oil/fuel shortage, food shortage, cyber campaign, banking outage, conflict escalation, travel disruption, grid outage, disease outbreak); 4-tier action briefs (monitor / prepare / act_now / shelter) with confidence-aware caps |
 | `presentation-export.ts` | Markdown / clipboard / share-sheet / Claude debug packet formatters for any `BriefingContent`; pure formatters, no DOM dependencies |
 
-`npm run test:insights` / `test:insights2` / `test:insights3` / `test:insights6` run ~125 tests.
+Run `npm run test:insights` and `test:insights6` for the relevant suites.
 
 ### Shortage & Commodity Forecasts (`src/services/shortage/`)
 
@@ -190,7 +218,7 @@ Per [`docs/SHORTAGE_AND_COMMODITY_FORECAST_PLAN.md`](docs/SHORTAGE_AND_COMMODITY
 | `commodity-playbooks.ts` | Static fact sheets per commodity — leading/confirming/invalidating indicators, seasonal exposure, chokepoints, affected countries/sectors |
 | `*-shortage-risk.ts` | 8 deterministic models: **wheat**, **corn**, **rice**, **soybeans** (food); **diesel**, **gasoline**, **natural gas**, **jet fuel** (energy). Each with seasonal multipliers (corn pollination heat, gasoline driving season, natgas winter heating, etc.) |
 
-`npm run test:shortage` runs ~80 tests.
+Run `npm run test:shortage` for the relevant suite.
 
 ---
 
@@ -213,7 +241,7 @@ For terminal triage, run `npm run doctor`. It discovers the live sidecar port, c
 
 ## MCP Server -- Agent Integration
 
-Crystal Ball ships an MCP server that gives MCP-compatible agents access to intelligence feeds and the in-app reasoning state. The canonical registry contains 64 tools across 10 categories. Call `help()` for generated tool documentation, or install the `crystalball` command for doctor, capabilities, monitor, safeguard-demo, and Evidence Packet workflows. See [Agent Access](docs/AGENT_ACCESS.md).
+Crystal Ball ships an MCP server that gives MCP-compatible agents access to intelligence feeds and the in-app reasoning state. The canonical registry inventory is listed in By The Numbers. Call `help()` for generated tool documentation, or install the `crystalball` command for doctor, capabilities, monitor, safeguard-demo, and Evidence Packet workflows. See [Agent Access](docs/AGENT_ACCESS.md).
 
 **Aggregate tools** (broad awareness):
 
@@ -330,11 +358,11 @@ All sounds are synthesized with Web Audio API -- no audio files in the repo:
 
 ## What Makes This Hard
 
-**Desktop credential boundary** -- native storage uses the consolidated `crystal-ball` Keychain service and supplies sidecar-only credentials to the local Node.js process. An explicit 17-entry allowlist exposes values needed by renderer features, including map tokens, connection settings and `CRYSTALBALL_API_KEY`; other supported secrets expose presence to the renderer. macOS also keeps an encrypted, machine-bound shadow copy for Keychain-timeout recovery. The MCP client discovers the published loopback port and session bearer token from runtime files. This is not protection against a compromised renderer or same-user process. See [Security](SECURITY.md) and [Privacy](PRIVACY.md).
+**Desktop credential boundary** -- native storage uses the consolidated `crystal-ball` Keychain service and supplies sidecar-only credentials to the local Node.js process. An explicit 18-entry allowlist admits 12 editable settings and six client credential slots, including map tokens and `CRYSTALBALL_API_KEY`; other supported keys expose presence only. Account identifiers and connection URLs may still be sensitive even when classified as editable settings. See the [renderer-readable inventory](docs/DESKTOP_CONFIGURATION.md#renderer-readable-inventory). macOS also keeps an encrypted, machine-bound shadow copy for Keychain-timeout recovery. The MCP client discovers the published loopback port and session bearer token from runtime files. This is not protection against a compromised renderer or same-user process. See [Security](SECURITY.md) and [Privacy](PRIVACY.md).
 
 **Web key vault** -- user-entered keys use a passphrase-encrypted IndexedDB vault: AES-GCM-256, PBKDF2-SHA-256 with 600,000 iterations, a random IV and authenticated metadata. When the tab returns after at least 15 minutes hidden, the visibility handler locks the vault. There is no hidden-tab timer guaranteeing a wipe while it remains hidden. Unlocked values are available in memory; other app data, including saved-place names, coordinates and notes, uses localStorage without this vault encryption. A lost passphrase requires destroying and recreating the vault.
 
-**CSP under real constraints** -- `script-src` requires `'unsafe-eval'` because Cesium compiles GLSL shaders dynamically. Removing it silently breaks God's Vision. Compensating controls: trusted-window IPC gating, sidecar bearer auth, no `'unsafe-inline'` on script-src, devtools disabled in production.
+**CSP under real constraints** -- the desktop and web policies currently include `'unsafe-eval'` and `'wasm-unsafe-eval'` in `script-src`; earlier Cesium compatibility evidence explains why these exceptions were retained. Their necessity on the current locked version has not been revalidated. Trusted-window IPC gating, sidecar bearer auth, no `'unsafe-inline'` on script-src, and production DevTools restrictions are compensating controls, not protection against a compromised trusted renderer. See the [CSP audit](docs/CSP_AUDIT.md).
 
 **Variant architecture without forking** -- four product variants share one shell. Panel inventory, map layer defaults, and feed configuration swap through `src/config/panels.ts` and `src/config/variant.ts` at build time.
 
@@ -355,7 +383,7 @@ All sounds are synthesized with Web Audio API -- no audio files in the repo:
 | Algorithm intelligence | Pure-deterministic scoring foundation — `intelligence/` (evidence graph, truth scoring, situation clustering, negative evidence, baseline deviation, compound risk, forecast calibration, watchlist relevance) |
 | Domain engines | `weather/` (NWS polygon matching, urgency ladder, Storm Mode, miss diagnostics), `shortage/` (8 commodity forecast models with seasonal multipliers), `insights/` (Big Event Detector, Confidence × Urgency Matrix, What Changed Digest, Action Briefs, Presentation Export) |
 | Reasoning  | Analyst HUD, hypothesis-threads / accuracy / dedupe / entities / skeptic / projection / ensemble, IDB reasoning_memory, local-first LLM adapter with daily budget |
-| MCP server | @modelcontextprotocol/sdk, 64 tools across 10 canonical categories, sidecar port/token discovery, permission and compatibility contracts |
+| MCP server | @modelcontextprotocol/sdk, canonical tool catalog, sidecar port/token discovery, permission and compatibility contracts |
 | Correlation | Unified event schema, directional rules, temporal chains, situation clustering |
 | Alerts | Unified inbox, composite relevance scoring, IndexedDB persistence, custom rules |
 | Audio | Procedural Web Audio synthesis, per-layer spatial mixing |
@@ -366,24 +394,43 @@ All sounds are synthesized with Web Audio API -- no audio files in the repo:
 
 ## By The Numbers
 
+See the [civilian retrospective reliability scorecard](docs/validation/CIVILIAN_RELIABILITY_SCORECARD.md) for measurement methodology and current unavailable empirical evidence. Source inventories and regression tests are not measured app accuracy or feed uptime.
+
+These are source inventories, not proof of live feeds, installed-app availability, or release parity.
+Regenerate with `npm run metrics:generate`; check with `npm run metrics:check`.
+New Full profiles in this source tree start with the curated Daily overview;
+the full catalog remains available in Settings and the on-demand Library. This source behavior
+is not yet packaged Mac or live-feed acceptance.
+
+<!-- BEGIN GENERATED PUBLIC METRICS -->
 | Metric | Value | Source |
 |--------|-------|--------|
-| Panel catalog inventory | 409 full / 35 tech / 31 finance / 10 happy | Unique catalog entries in `src/config/panels.ts`, including disabled entries |
-| Default-enabled full panels | 408 | One retained full-catalog entry is disabled by default |
-| God's Vision map layers | 78 | `src/config/panels.ts` FULL_MAP_LAYERS; catalog flags, not every Cesium-specific layer |
-| Panel categories | Generated from the panel category map | `src/config/panels.ts` PANEL_CATEGORY_MAP |
-| Product variants | 4 | `src/config/variant.ts` |
-| MCP tools | 64 | `tools/mcp-server/tool-registry.mjs` (10 categories) |
-| Supported secret keys | 78 | `src-tauri/src/main.rs` |
-| Foundation intelligence modules | See source directories | `src/services/{intelligence,weather,insights,shortage}/` |
-| Foundation deterministic tests | Counts depend on the selected suites | `npm run test:intelligence` + `test:weather` + `test:insights*` + `test:shortage` |
-| Commodity shortage models | 8 (wheat, corn, rice, soybeans, diesel, gasoline, natural gas, jet fuel) | `src/services/shortage/*-shortage-risk.ts` |
-| Reaction playbook categories | 10 | `src/services/insights/reaction-playbooks.ts` |
-| Weather hazard kinds tracked | 16 | `src/services/weather/weather-threat-types.ts` |
-| Locales | 19 | `src/locales/` |
-| Generated OpenAPI specs | 21 | `docs/api/` (21 JSON/YAML pairs) |
-| Desktop build targets | 3 | `package.json` |
-| CI/CD workflows | 23 | `.github/workflows/` |
+| Panel catalog inventory | 409 full / 35 tech / 31 finance / 10 happy | Unique entries, including disabled, in `src/config/panels.ts` |
+| Catalog enabled flags by variant | 408 full / 35 tech / 31 finance / 10 happy | Registry flags, not the curated first-run workspace or active panels |
+| Catalog disabled flags by variant | 1 full / 0 tech / 0 finance / 0 happy | Registry flags, not experimental status or measured runtime availability |
+| Fresh Full content selection | 14 | Static first-run content IDs in `CURATED_PANEL_IDS`; excludes the independent map, not runtime or existing-profile counts |
+| Root npm `test:*` script definitions | 278 | Named commands, including overlapping aliases, platform and update commands; not executed test cases |
+| Full variant map-layer flags | 78 | Non-mobile defaults, including disabled flags |
+| Panel catalog variants | 4 | Configured panel catalogs |
+| MCP tools | 64 | `tools/mcp-server/tool-catalog.mjs` (10 categories) |
+| MCP read-only tools | 54 | Canonical read-only tool annotations |
+| MCP non-read-only tools | 10 | Canonical non-read-only tool annotations |
+| Supported secret keys | 78 | Declared slots in `src-tauri/src/main.rs` |
+| Supported interface languages | 18 | Registered languages in `src/services/i18n.ts` |
+| Locales | 19 | JSON files in `src/locales/`; not all are registered |
+| Generated OpenAPI specs | 21 | Matching JSON/YAML pairs in `docs/api/` |
+| Desktop build families | 3 | Configured OS target families; not release or feature-parity evidence |
+| CI/CD workflows | 25 | YAML workflow files in `.github/workflows/` |
+<!-- END GENERATED PUBLIC METRICS -->
+
+See the named deterministic foundation suites below. Test totals depend on the
+selected suites and exact revision; overlapping suites must not be summed.
+Other inventories are defined in their respective sources:
+panel category map (`src/config/panels.ts`), foundation modules
+(`src/services/{intelligence,weather,insights,shortage}/`), commodity shortage
+models (`src/services/shortage/*-shortage-risk.ts`), reaction playbook categories
+(`src/services/insights/reaction-playbooks.ts`) and weather hazard kinds
+(`src/services/weather/weather-threat-types.ts`).
 
 ---
 
@@ -407,8 +454,6 @@ npm run test:intelligence      # algorithm intelligence stack
 npm run test:weather           # weather warning remediation
 npm run test:shortage          # shortage forecast models
 npm run test:insights          # Big Event Detector + Matrix
-npm run test:insights2         # What Changed Digest
-npm run test:insights3         # Action Briefs + Reaction Playbooks
 npm run test:insights6         # Presentation Export
 ```
 
@@ -459,4 +504,4 @@ Crystal Ball is free and open source. If it is useful to you, you can support on
 
 ## License and Attribution
 
-Licensed under AGPL-3.0-only. This desktop project builds on top of [koala73/worldmonitor](https://github.com/koala73/worldmonitor) by Elie Habib.
+Licensed under AGPL-3.0-only. This desktop project builds on top of [koala73/worldmonitor](https://github.com/koala73/worldmonitor) by Elie Habib. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md) for license text and attribution.

@@ -17,24 +17,36 @@
 
 ---
 
-**dota2.ai** is a Dota 2 replay coach (`v174`). Ask “Could I have roared PA in that last fight?” or just paste a match ID. The coach can use **23 lookup tools** to check both drafts, lanes, economy, items, spell timings and fights, then choose the decisions worth watching.
+**dota2.ai** is a Dota 2 replay coach (`v177`). Ask “Could I have roared PA in that last fight?” or just paste a match ID. The coach can use **23 lookup tools** to check both drafts, lanes, economy, items, spell timings and fights, then choose the decisions worth watching.
+
+Paste just the match ID to open the replay. With a linked account, the coach starts on your hero. Otherwise the camera label shows whose game you’re reviewing. Pick any of the ten heroes in the lineup to follow that hero’s recorded ultimates, kills and deaths. The coach can put a decisive fight before the laning stage and point out two heroes to compare. For a single play, compare logged items and spells with sampled disables. These records cannot tell you which buttons someone tried to press.
+
+[Why did PA jump Sky first?](https://dota2.ai/r/9100904020?hero=beastmaster&t=1832.9&film=phantom_assassin&lang=en) Switch between Beastmaster and PA on the same clock. This example has six individually annotated plays and eleven silent client recordings. The other matches show real footage when approved recordings are available. The map and 3D views use replay data. Switching cameras is free and does not establish who saw whom.
+
+If the free coach is paused, you can still watch your replay. A featured lesson opens on its recorded decision. For other games, pick a fight to watch from first contact through the last death in that sequence. Deaths grouped by time may have happened in different lanes. You can still jump to a single spell.
+
+In the [Beastmaster game](https://dota2.ai/r/9100904020?hero=beastmaster&lang=en&t=1832.9&film=phantom_assassin), choose any hero under **How each hero plays this game**. Select a decision to pause on its exact event in that hero’s recorded clip or on the map. Looking at another role does not start a new review. The lesson credits its editor. Other games show roles and matchups when the coach provides them.
 
 The opening puts the game plan and your most consequential choices next to the replay. Read the key decisions in match order below the timeline. Share a moment to open the same play, even when two heroes cast on the same tenth of a second. To check a play, the coach can compare the cooldown when you went in with the one at the first death, see who was close enough to follow, and check what you took afterward.
 
 Open a tower loss or the first death in a fight to jump to the exact event when the log identifies it. Compare who was nearby when the tower fell and when the fight began. Select a hero on the map to see how far they were from you at the recorded second. Tower records show the same distances. Check the initiator, kills, BKB uses and item targets separately. A TP command alone cannot confirm an arrival.
 
-Fight records separate the first recorded attack, the positions used to check who joined, and the first death. Those can fall in different minutes. The gold difference shows the sample minute and which side was ahead from your perspective.
+Fight records separate the first recorded attack, the positions used to check who joined, and the first death. Those can fall in different minutes. The gold difference shows the sample minute and which side was ahead from your perspective. When you select an ultimate aimed at an enemy, you can step through that hero’s recent casts and item uses. A cast alone does not confirm a hit.
+
+Had charges left when you died? The coach can check whether the item was still on cooldown and compare the mana recorded after your last spell with the cost of another cast.
 
 ## Watch a match with the coach
 
-1. Press `/` on the [home page](https://dota2.ai/?lang=en) and enter `9100904020 I played Beastmaster, why back off after the tower?` OpenDota, Dotabuff and STRATZ links work too. If you don't name your hero, pick a seat from the draft. Mentioning PA as a target won't select her.
-2. Start with a question or use the coach’s opening. Select **Watch the play** to rewind. **Replay log** opens the records behind the call. On a measured, unambiguous stun, compare damage fully inside it with the first hits recorded afterwards. Damage in a second that crosses a boundary stays separate. Click a clock to check it on the map.
+1. Press `/` on the [home page](https://dota2.ai/?lang=en) and enter `9100904020 I played Beastmaster, why back off after the tower?` OpenDota, Dotabuff and STRATZ links work too. When a question needs your perspective, pick a seat if you haven’t named your hero. Mentioning PA as a target won't select her.
+2. Start with a question or use the coach’s opening. Select **Watch the play** to rewind. **Replay log** opens the records behind the call. On a measured, unambiguous stun, compare damage fully inside it with the first hits recorded afterwards. Damage in a second that crosses a boundary stays separate. Click a clock to check it on the map. When the coach calls out the fall of a tower, the replay can start there even if the push began earlier. Click the first death to see who went down.
 3. The tactical map and 3D reconstruction share one clock. Positions are sampled once a second. Casts and effects follow the combat log. This is an observer view. It cannot tell what you saw. The site can cut a client clip on demand only when an approved, de-identified recording is aligned to this match. Select a cast in 3D to frame the caster and target. Pick a hero to follow them or try an [authorized local GLB](docs/REPLAY_DESK.md#local-models) in this tab.
-4. Open **Match notes and evidence** for the draft, gold graph, fights and scoreboard. A shared link carries only the match, hero, language and clock. Each visit starts a new conversation. Pinned cues and recent reviews stay on your device.
+4. Open **Match notes and evidence** for the draft, gold graph, fights and scoreboard. Shared links keep the match, hero, language, clock and selected log entry. Your question stays out of the link. Each visit starts a new conversation. Pinned cues and recent reviews stay on your device. When the coach points to the largest gold lead in a stretch, playback can open at that minute if the replay confirms the time and amount. The evidence link still takes you to the start of the stretch.
 
-**Waiting for match details?** A link with a hero can open a previously parsed replay first. If you move the clock or switch to 3D, you keep your view when the review arrives.
+**Waiting for match details?** A link with a hero can open a previously parsed replay first. If you move the clock or switch to 3D, you keep your view when the review arrives. If the replay is busy, **Retry replay** keeps the shared moment and uses no AI credits. The countdown only enables the button.
 
-**Out of free reviews?** If a replay is loaded, select a recorded ultimate, death, kill, building or Roshan to play the five seconds on either side. Your question limit is separate. If you run out of questions, the original timestamp stays with your question. Replay the surrounding ten seconds or jump to a nearby recorded action. Retry a question at its original time and hero even after moving the clock. Any retry time is shown in local time. Nothing resubmits automatically.
+**Out of free reviews?** Select an ultimate, death, kill, building or Roshan in a loaded replay to watch the five seconds on either side. Questions have a separate allowance. If it runs out, play the moment from your question or jump to a nearby event. A cast can show a separately recorded state, such as a stun or debuff immunity, at the same instant. A cast alone cannot confirm a hit. Retrying keeps the original time and hero. Retry times are local. Nothing resubmits automatically.
+
+Open a shared action and select **Watch the play** to start up to five seconds earlier, even without a review. Switch languages and the replay pauses at the same spot if the action is still available.
 
 If the replay has expired, you can opt into a review based on parsed OpenDota records. A final scoreboard alone cannot establish your route, casting window or when you should have left a lane.
 

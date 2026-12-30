@@ -5,10 +5,12 @@
   </picture>
 </p>
 
-<h1 align="center">One Node's Detection → Everyone's Protection</h1>
+<h1 align="center">One node's detection. Everyone's protection.</h1>
 
 <p align="center">
-  <strong>One security operating system. One shared evidence model. Multiple operator workspaces.</strong>
+  <strong>HookProbe OS turns one device you own into a security operations centre for your network.</strong><br/>
+  It watches the traffic, shows the evidence behind its alerts, and blocks only what your policy allows it to block.<br/>
+  No account. No cloud. The brand line above is our long-term aim: devices do not share detections yet.
 </p>
 
 <p align="center">
@@ -16,9 +18,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hookprobe/hookprobe/stargazers"><img src="https://img.shields.io/github/stars/hookprobe/hookprobe?style=flat-square&label=stars" alt="GitHub stars"/></a>
-  <a href="https://github.com/hookprobe/hookprobe/network/members"><img src="https://img.shields.io/github/forks/hookprobe/hookprobe?style=flat-square" alt="GitHub forks"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-blue?style=flat-square" alt="Source-available licence"/></a>
+  <a href="https://github.com/hookprobe/hookprobe/stargazers"><img src="https://img.shields.io/github/stars/hookprobe/hookprobe?style=flat-square&label=stars&color=1B2B36" alt="GitHub stars"/></a>
+  <a href="https://github.com/hookprobe/hookprobe/network/members"><img src="https://img.shields.io/github/forks/hookprobe/hookprobe?style=flat-square&color=1B2B36" alt="GitHub forks"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-1B2B36?style=flat-square" alt="Source-available licence"/></a>
 </p>
 
 <p align="center">
@@ -97,10 +99,11 @@ ABI), and one component inside the kernel, **`cfgd`**, is the only thing that wr
   or goes back to the last good settings by itself (proven on CM5 after a reboot,
   [batch 59–63](docs/design/metal-evidence/20261111-batch59-63.md)). Changes to how you reach the
   device must be confirmed by the owner, with a request signed by the owner's key.
-- Built on main 2026-11-12, **QEMU-tested only, not yet run on CM5**: stored configuration (including
-  the Wi-Fi and PPPoE passwords) encrypted at rest with a device-bound key, and firewall, internet and
-  Wi-Fi changes applied live, without a reboot, with the same trial and automatic revert
-  ([design and status](docs/design/heqk-sealed-config-live-apply.md)).
+- Stored configuration (including the Wi-Fi and PPPoE passwords) is encrypted at rest with a device-bound
+  key, and firewall, internet and Wi-Fi changes apply live, without a reboot, with the same trial and
+  automatic revert. Proven on CM5 ([2026-11-13](docs/design/metal-evidence/20261113-mb14.md),
+  [2026-11-28](docs/design/metal-evidence/20261128-postsoak-r0-setup-w04-j5.md);
+  [design](docs/design/heqk-sealed-config-live-apply.md)).
 - Still to come: passkey signing.
 
 Details: [ADR 0058](docs/adr/0058-owner-signed-runtime-config.md) (owner-signed configuration),
@@ -144,7 +147,7 @@ HookProbe connects local signals to local decisions and operator-visible evidenc
 capabilities shape what a device can do; they do not turn it into a different product.
 
 <p align="center">
-  <img src="docs/design/images/hookprobe-os-system-architecture.png" alt="HookProbe OS high-level system architecture: network and device signals flow through the heqk-based operating system into observation, detection, shared evidence and operator workspaces; fleet coordination is optional." width="900"/>
+  <img src="assets/hookprobe-os-architecture.svg" alt="HookProbe OS high-level system architecture: network and device signals flow through the heqk-based operating system into observation, detection, shared evidence and operator workspaces; fleet coordination is optional." width="900"/>
 </p>
 
 <p align="center"><em>One local system, one evidence model, many views. Fleet coordination is additive.</em></p>
@@ -243,8 +246,7 @@ buy. Performance figures will come from prototype measurements.
 
 Sponsor through [GitHub Sponsors](https://github.com/sponsors/hookprobe) or
 [Open Collective](https://opencollective.com/hookprobe). To work on the board, fund it or partner with us,
-start a thread in [GitHub Discussions](https://github.com/hookprobe/hookprobe/discussions) or email
-**qsecbit@hookprobe.com**.
+start a thread in [GitHub Discussions](https://github.com/hookprobe/hookprobe/discussions).
 
 ## After the kernel: a software factory in a box
 

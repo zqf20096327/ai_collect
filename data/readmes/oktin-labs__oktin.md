@@ -1,5 +1,5 @@
 <p>
-  <img src="assets/oktin-banner.svg" width="100%" alt="Oktin — Headless LLM Inference Engine in Rust with Native GPU Kernels" />
+  <img src="assets/oktin-banner.svg?v=0.1.4.4" width="100%" alt="Oktin — Headless LLM Inference Engine in Rust with Native GPU Kernels" />
 </p>
 
 # Oktin
@@ -9,19 +9,20 @@
 Direct `SafeTensors`. Zero conversion. Zero Python. Zero Docker. Private by default.
 
 <p>
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.101%2B-black?style=flat-square" alt="Rust" height="20" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.1.4.1-black?style=flat-square" alt="Release v0.1.4.1" height="20" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-black?style=flat-square" alt="License" height="20" /></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/cargo--audit-0%20vulns-black?style=flat-square" alt="Security Audit" height="20" /></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Dependencies-30%20crates-black?style=flat-square" alt="Dependencies" height="20" /></a>
-  <a href="https://github.com/sponsors/oktin-labs"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-black?style=flat-square" alt="Sponsor" height="20" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.101%2B-CE422B?style=flat-square&logo=rust&logoColor=white" alt="Rust" height="20" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.1.4.4-0969DA?style=flat-square" alt="Release v0.1.4.4" height="20" /></a>
+  <a href="https://github.com/oktin-labs/oktin/releases"><img src="https://img.shields.io/github/downloads/oktin-labs/oktin/total?style=flat-square&color=2DA44E&label=Downloads" alt="GitHub Downloads" height="20" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-BF8700?style=flat-square" alt="License" height="20" /></a>
+  <a href="SECURITY.md"><img src="https://img.shields.io/badge/cargo--audit-0%20vulns-2DA44E?style=flat-square" alt="Security Audit" height="20" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Dependencies-30%20crates-8250DF?style=flat-square" alt="Dependencies" height="20" /></a>
+  <a href="https://github.com/sponsors/alifakbxr"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-DB61A2?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor" height="20" /></a>
 </p>
 
 ---
 
 ## Highlights
 
-- **Tiny binaries (`30` crates):** **`1.19 MiB`** CPU-only (`1,249,824 B`) · **`1.60 MiB`** CUDA+NVRTC (`1,680,936 B`) · **`0.48 MiB`** `oktin-edge` (`503,112 B`).
+- **Tiny binaries (`30` crates):** **`1.31 MiB`** CPU-only (`1,376,448 B`) · **`1.80 MiB`** CUDA+NVRTC (`1,887,992 B`) · **`0.48 MiB`** `oktin-edge` (`505,888 B`).
 - **Direct `SafeTensors`:** Memory-maps standard Hugging Face checkpoints straight from disk with no GGUF conversion (optional `.oktin` cache with `--verify-cache`). Excludes pre-quantized `AWQ`/`GPTQ`, `PEFT`/LoRA, and `auto_map` Python code.
 - **Multimodal & modern architectures:** CUDA `embed`/`rerank`/`classify` (`BERT`, `RoBERTa`, `XLM-R`, `BGE-M3`), `Qwen3.5` Gated DeltaNet (`O(1)` linear attention), Sparse MoE (`Mixtral`, `Qwen2/3-MoE`), `Gemma 2/3`, `Phi-3/4`, pure-Rust `BitNet b1.58`, and feature-gated `vision` (RFC 1951 PNG) / `audio` (Whisper).
 - **Gentle & private by default:** Fast-TurboQuant FWHT `i8` KV, `--memory-guard`, Elastic Governor (`cudaDeviceScheduleBlockingSync` lowers laptop CPU temps), and `--zdr-mode strict` (RAM-only, `0700`/`0600` local socket, no logs or `.kv` spill).
@@ -32,7 +33,7 @@ Direct `SafeTensors`. Zero conversion. Zero Python. Zero Docker. Private by defa
 ## Quick Start
 
 ```bash
-# Linux / macOS
+# Linux / macOS — installs latest release (v0.1.4.4)
 curl -fsSL https://raw.githubusercontent.com/oktin-labs/oktin/main/install.sh | bash
 
 # Check hardware & run a model directly from Hugging Face
@@ -40,7 +41,7 @@ oktin doctor
 oktin run Qwen/Qwen3-1.7B "Explain Rust ownership in two sentences."
 ```
 
-**Windows (PowerShell):**
+**Windows (PowerShell) — installs latest release (`v0.1.4.4`):**
 ```powershell
 irm https://raw.githubusercontent.com/oktin-labs/oktin/main/install.ps1 | iex
 ```
@@ -72,15 +73,20 @@ Routes: `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/message
 
 ---
 
-## Measured Benchmarks (`v0.1.4` / `v0.1.4.1`, `RTX 3050 Laptop` 4 GiB, Q4)
+## Measured Benchmarks (`v0.1.4.4`, Q4)
 
-| Model | Backend | Load | TTFT | Decode (Median) | Peak RSS / VRAM |
+| Model | Hardware / Backend | Load | TTFT | Decode | Peak RSS / VRAM |
 | :--- | :--- | ---: | ---: | ---: | :---: |
-| `qwen2.5-coder-1.5b` | CUDA (`3` runs) | `240.99 ms` | `35.43 ms` (`p50`) | **`170.91 tok/s`** | `1,071 MiB` / `804 MiB` |
-| `qwen3-1.7b` | CUDA (`2` runs) | — | `39.6 ms` (`avg`) | **`142.97 tok/s`** | `466 MiB` / `1,145 MiB` |
-| `qwen3-1.7b` | CPU Q4 | — | `402.55 ms` | **`15.46 tok/s`** | `1,205 MiB` / — |
+| `qwen3-1.7b` | `A100-SXM4-40GB` (`sm_80`, `k8v4`, #100) | — | `26.18 ms` | **`387.84 tok/s`** | `3,171 MiB` VRAM |
+| `qwen3-14b` | `A100-SXM4-40GB` (`sm_80`, `k8v4`, #100) | — | `161.30 ms` | **`103.42 tok/s`** | `11,915 MiB` VRAM |
+| `qwen2.5-3b-instruct` | `RTX 2080 Ti` (`sm_75`, Win11, #39) | — | `26.54 ms` | **`200.16 tok/s`** | — |
+| `qwen3-1.7b` | `RTX 3050 Laptop` (`sm_86`, 4 GiB) | `380.75 ms` | `53.28 ms` | **`159.93 tok/s`** | `497 MiB` / `1,117 MiB` |
+| `qwen3-4b` | `Tesla T4` (`sm_75`, 15 GiB, Colab 8vCPU) | `576 ms` | `39.3 ms` | **`90.71 tok/s`** | `425 MiB` / `2,701 MiB` |
+| `qwen2.5-0.5b-instruct` | `RX 9070 XT` (`gfx1201`, WSL2 ROCm, #54) | `2,914 ms` | `71.10 ms` | **`117.22 tok/s`** | `2,141 MiB` / `313 MiB` |
+| `qwen2.5-1.5b-instruct` | `Radxa Dragon Q8B` (ARM64 CPU, #95) | `5,681 ms` | `509.68 ms` | **`24.39 tok/s`** | `894 MiB` RSS |
+| `qwen2.5-1.5b-instruct` | `Radxa Cubie A5E` (ARM64 `A55`, #97) | `112.2 s` | `4,646 ms` | **`4.04 tok/s`** | `840 MiB` RSS |
 
-*Mini-LLM-BLAS INT8 `__dp4a` Q4_G64 prefill (zero `cuBLAS`) and `cudaDeviceScheduleBlockingSync` default; opt into spin-wait with `OKTIN_CUDA_SPIN=1`.*
+*Mini-LLM-BLAS INT8 `__dp4a`/MMA Q4_G64 prefill (zero `cuBLAS`), fused GPU Gumbel-Max sampling, and `cudaDeviceScheduleBlockingSync` default; opt into spin-wait with `OKTIN_CUDA_SPIN=1`.*
 
 ---
 
@@ -88,7 +94,7 @@ Routes: `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/message
 
 | | Oktin | `llama.cpp` | `vLLM` / `SGLang` | `TensorRT-LLM` |
 | :--- | :--- | :--- | :--- | :--- |
-| **Binary / size** | **1.19–1.60 MiB** | Multi-MiB C++ (+ libs) | GB-scale stack | GB-scale stack |
+| **Binary / size** | **1.31–1.80 MiB** | Multi-MiB C++ (+ libs) | GB-scale stack | GB-scale stack |
 | **Dependencies** | **30** crates; no Python/Docker/`cuBLAS` | C/C++ (+ CUDA opt.) | Python + CUDA | TensorRT + CUDA + NCCL |
 | **Model format** | Direct HF `SafeTensors` | `GGUF` conversion | Direct HF `SafeTensors` | TRT engine compile |
 | **Privacy default** | `ZdrMode::Strict`, `0600` socket | Flags vary | Configurable | Host-managed |
@@ -102,10 +108,10 @@ Routes: `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/message
 
 | Backend | Crate | Status |
 | :--- | :--- | :--- |
-| **CPU (SIMD)** | `oktin-core` | **Hardware-validated** (`x86_64` AVX2/AVX-512); ARM64 CI-compiled awaiting receipt |
-| **NVIDIA CUDA** | `oktin-cuda` | **Hardware-validated** (`RTX 3050 Laptop`, `Q4_G64`, `k8v4`, live GDN parity) |
-| **AMD ROCm / HIP** | `oktin-rocm` | Daemon `Q4_G64` dispatch (`rocm_loader.rs`) & 6-kernel live HIP parity wired (#65); partial receipts (#49/#53); live daemon verification pending (#54) |
-| **Vulkan 1.3** | `oktin-vulkan` | 18/18 FP64-free SPIR-V validated (`glslangValidator`), live parity tested; awaiting receipts |
+| **CPU (SIMD)** | `oktin-core` | **Hardware-validated** (`x86_64` AVX2/AVX-512 + `ARM64` NEON/dotprod #95/#97) |
+| **NVIDIA CUDA** | `oktin-cuda` | **Hardware-validated** (`A100 sm_80`, `L4 sm_89`, `T4 sm_75`, `RTX 2080 Ti sm_75`, `RTX 3050 sm_86`, `MX130 sm_50`; #39/#100) |
+| **AMD ROCm / HIP** | `oktin-rocm` | **Hardware-validated** (`RX 9070 XT gfx1201`, WSL2 ROCm 7.2.3: `117.22 tok/s`, 8/8 live HIP parity, #54) |
+| **Vulkan 1.3** | `oktin-vulkan` | **Shader/compute-validated** (`Intel Arc A750`, 18/18 SPIR-V + `VK_LAYER_KHRONOS_validation` 0 errors, `DEVICE_LOCAL` staging, live parity) |
 | **Apple Metal** | `oktin-metal` | CI-compiled (`macos-latest`), Parity Oracle tested; awaiting Apple Silicon receipt |
 
 Help verify your hardware: `./scripts/verify_hardware.sh` → [Benchmark Receipt](.github/ISSUE_TEMPLATE/benchmark_receipt.yml).
@@ -122,13 +128,15 @@ cargo fmt --all -- --check && cargo clippy --locked --workspace --all-targets --
 
 ---
 
-## Contributors
+## Sponsors
 
-<a href="https://github.com/oktin-labs/oktin/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=oktin-labs/oktin&max=20&columns=10" alt="Oktin Contributors" />
+Oktin is built and maintained independently as a 100% open-source Apache-2.0 project with no paywalled features. Sponsorships go directly toward cloud GPU testing (T4, L4, A100, ROCm), real hardware test devices (ARM64 SBCs, low-VRAM GPUs, Intel Arc), and cross-platform validation.
+
+<a href="https://github.com/sponsors/alifakbxr">
+  <img src="https://img.shields.io/badge/Sponsor%20on%20GitHub-alifakbxr-black?style=for-the-badge&logo=githubsponsors" alt="Sponsor alifakbxr on GitHub" />
 </a>
 
-See the full live list on [GitHub Contributors](https://github.com/oktin-labs/oktin/graphs/contributors) *(if a recent contributor's avatar isn't visible yet, the CDN cache refreshes automatically within ~72 hours)*.
+[Become a sponsor on GitHub Sponsors](https://github.com/sponsors/alifakbxr) (monthly tiers from $5/mo and one-time tiers available).
 
 ---
 

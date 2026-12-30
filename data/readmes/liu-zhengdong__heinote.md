@@ -98,6 +98,7 @@
 
 - **Windows**：`HeiNote-Setup-<版本>-win-x64.exe`（安装器会自动配置内网防火墙放行规则；无管理员权限可选便携版 `.zip`）
 - **macOS**：`HeiNote-<版本>-macos-arm64.dmg`（Apple Silicon）或 `x64.dmg`（Intel），拖入「应用程序」即可
+- **Android**：`HeiNote-<版本>-android.apk`（Android 8.0+ 极薄原生壳，支持扫码/手动连接自托管或局域网桌面服务、多站点切换、系统分享直通闪念与导出直存下载目录；源码构建见 [android/README.md](android/README.md)）
 
 启动后程序常驻系统托盘 / macOS 菜单栏，自动在 `0.0.0.0:3000` 启动本机服务（默认关闭开放注册，首次注册的账号自动成为管理员）：
 - **原生独立窗口与 `heinote://` 协议复用**：基于 Wails v3 嵌入系统原生 WebView（macOS `WKWebView` / Windows `WebView2`），具备原生应用图标、Dock / 任务栏归属与系统托盘；关闭窗口默认缩进托盘保持局域网服务在线，外链自动交由系统默认浏览器打开（老旧 Windows 10 未安装 WebView2 时会弹窗引导安装）；已注册系统级 `heinote://` 协议（如 `heinote://open?page=<id>`、`heinote://memos`、`heinote://todos`）与 `.md` 文件打开关联，触发时在当前窗口原地切页并置顶。
@@ -109,8 +110,8 @@
 如需从源码本地打包桌面安装包：
 
 ```bash
-npm run build:desktop -- --target darwin-arm64 --use-local-node   # macOS Apple Silicon
-npm run build:desktop -- --target win-x64                         # Windows x64（CI/Windows 环境自动生成 .exe）
+npm run build:desktop -- --target darwin-arm64   # macOS Apple Silicon
+npm run build:desktop -- --target win-x64        # Windows x64（自动生成便携版 .zip 与 .exe 安装器）
 ```
 
 ### Docker Compose（推荐服务器部署）
@@ -124,9 +125,12 @@ docker compose up -d
 
 启动后访问 `http://localhost:3000`。**首次注册的账号自动成为站点管理员。**
 
-### 本地运行
+- **从旧版 Node.js 容器升级到纯 Go 版**：服务端已切换为纯 Go 单二进制（零 Node.js 运行时），旧版在线更新无法直接热更首个纯 Go 运行包。请执行一次镜像重建或拉取（`docker compose up -d --build`），原 `DATA_DIR`（`notes.sqlite` 与 `attachments/`）原地兼容；切换后后续版本均支持纯 Go 零 Node 一键在线更新、直传更新包与 SSH 部署。
+- **从旧版桌面端升级到纯 Go 单二进制版**：过渡版本请直接下载新版 `.dmg` / `.exe` / `.zip` 整装升级（保留原数据目录），后续日常更新继续自动热更前端包。
 
-需要 Node.js 24 及以上版本：
+### 本地源码运行
+
+构建前端需要 Node.js 24+，编译纯 Go 服务端需要 Go 1.26+：
 
 ```bash
 git clone https://github.com/liu-zhengdong/heinote.git

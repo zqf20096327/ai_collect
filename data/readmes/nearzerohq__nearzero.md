@@ -1,27 +1,29 @@
 <p align="center">
   <a href="https://nearzero.dev">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.png" />
-      <source media="(prefers-color-scheme: light)" srcset=".github/assets/logo-light.png" />
-      <img src=".github/assets/logo-light.png" height="56" alt="Nearzero" />
-    </picture>
+    <img src=".github/assets/readme-banner.webp" width="1676" alt="Nearzero. Your servers, taken care of." />
   </a>
 </p>
 
-<p align="center">The open source Vercel alternative, on servers you own</p>
+<h3 align="center">Agentic infrastructure management platform for the modern web</h3>
 
 <p align="center">
-  <a href="https://nearzero.dev">Website</a> |
-  <a href="https://nearzero.dev/demo">Live demo</a> |
-  <a href="https://nearzero.dev/docs">Documentation</a> |
-  <a href="https://discord.gg/CmnygJepAn">Discord</a> |
-  <a href="https://nearzero.dev/changelog">Changelog</a> |
-  <a href="https://nearzero.dev/roadmap">Roadmap</a> |
-  <a href="LICENSE">License (AGPL 3.0)</a> |
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="https://nearzero.dev">Website</a> ·
+  <a href="https://nearzero.dev/demo">Live demo</a> ·
+  <a href="https://nearzero.dev/docs">Docs</a> ·
+  <a href="https://nearzero.dev/changelog">Changelog</a> ·
+  <a href="https://nearzero.dev/roadmap">Roadmap</a> ·
+  <a href="https://discord.gg/CmnygJepAn">Discord</a>
 </p>
 
-[Nearzero](https://nearzero.dev) is the open source alternative to Vercel and Heroku that runs on servers you own. One command installs it. After that it deploys your apps from Git, runs your databases, backs them up and renews HTTPS, and its Agent does the server work when you ask in plain words.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-3e64e6?labelColor=151a2d" alt="License: AGPL 3.0" /></a>
+  <a href="https://github.com/nearzerohq/nearzero/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nearzerohq/nearzero/ci.yml?branch=main&label=CI&labelColor=151a2d" alt="The state of the tests on main" /></a>
+  <a href="https://github.com/nearzerohq/nearzero/releases"><img src="https://img.shields.io/github/v/release/nearzerohq/nearzero?label=release&color=3e64e6&labelColor=151a2d" alt="The latest release" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-3e64e6?labelColor=151a2d" alt="Contributions are welcome" /></a>
+  <a href="https://discord.gg/CmnygJepAn"><img src="https://img.shields.io/badge/Discord-join%20us-3e64e6?labelColor=151a2d&logo=discord&logoColor=white" alt="Join us on Discord" /></a>
+</p>
+
+[Nearzero](https://nearzero.dev) is open source and runs on servers you own. One command installs it. After that it deploys your apps from Git, runs your databases, backs them up and renews HTTPS, and its Agent does the server work when you ask in plain words.
 
 <p align="center">
   <a href="https://nearzero.dev/demo">
@@ -133,7 +135,7 @@ Every picture is from the [live demo](https://nearzero.dev/demo), with sample da
 
 ### Projects
 
-<img src=".github/assets/screens/projects.png" width="1440" alt="A project's services, each with its state and address" />
+<img src=".github/assets/screens/projects.png" width="1440" alt="A project's apps and databases, each with its state, its repository and its last deploy" />
 
 ### Deploys
 
@@ -145,7 +147,7 @@ Every picture is from the [live demo](https://nearzero.dev/demo), with sample da
 
 ### Backups
 
-<img src=".github/assets/screens/backups.png" width="1440" alt="A database's scheduled backup: when it runs, where it goes, how many copies are kept and how the last run went" />
+<img src=".github/assets/screens/backups.png" width="1440" alt="A database's backups, each with a Restore button, and the schedule that makes them" />
 
 ### Request analytics
 

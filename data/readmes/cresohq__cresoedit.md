@@ -37,12 +37,10 @@
   <a href="#install"><img src="https://img.shields.io/badge/macOS-13%2B%20%C2%B7%20Apple%20Silicon-57606a?logo=apple" alt="macOS 13 or later on Apple Silicon"></a>
   <a href="#linux"><img src="https://img.shields.io/badge/Linux-x86__64%20%C2%B7%20aarch64-57606a?logo=linux&amp;logoColor=white" alt="Linux on x86_64 and aarch64"></a>
   <a href="#windows"><img src="https://img.shields.io/badge/Windows-x64-57606a" alt="Windows on x64"></a>
-  <a href="https://www.gpui.rs/"><img src="https://img.shields.io/badge/built%20with-GPUI-0e7490" alt="Built with GPUI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-6e7781" alt="GPL-3.0 License"></a>
   <a href="https://rustyard.store/apps/cresoedit/"><img src="https://rustyard.store/badge.svg" alt="Listed on Rustyard"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac#ides"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Mac"></a>
   <a href="https://github.com/abordage/awesome-mac#-50-rising"><img src="https://img.shields.io/badge/mentioned%20in-Awesome%20Mac%20%28abordage%29-8a3d76" alt="Mentioned in Awesome Mac by abordage"></a>
-  <a href="https://github.com/zed-industries/awesome-gpui#developer-tools"><img src="https://img.shields.io/badge/mentioned%20in-Awesome%20GPUI-0e7490" alt="Mentioned in Awesome GPUI"></a>
   <a href="https://github.com/serhii-londar/open-source-mac-os-apps#editors"><img src="https://img.shields.io/badge/mentioned%20in-Open%20Source%20Mac%20OS%20Apps-57606a" alt="Mentioned in Open Source Mac OS Apps"></a>
 </p>
 
@@ -50,32 +48,32 @@ https://github.com/user-attachments/assets/df954a61-cc7c-46b6-a541-98064b6cec13
 
 ## Why CresoEdit?
 
-- **Truly native.** Written in Rust on [GPUI](https://www.gpui.rs/) and rendered on the GPU. No Electron, no WebView, and not a VS Code fork.
+- **Truly native.** Written in Rust on our own UI kit, [`creso-kit`](kit/README.md), and rendered on the GPU. No Electron, no WebView, and not a VS Code fork.
 - **Bring your own agent.** Nine agent CLIs in one chat UI. Turn on the ones you use, switch provider or account mid-conversation, and keep the subscriptions you already have.
 - **Agents that ship.** Creso Pilot works through your `agent:ready` issues one by one and ends each with a pull request. Agents review PRs, fix merge conflicts, and write test notes for you.
 - **Stays responsive.** File I/O, indexing, search, and Git run in the background, grammars load on demand, and every release is held to [performance budgets](#performance).
 - **Local-first and open source.** No telemetry, licensed under the GPL-3.0. The Remote Companion runs on your own network and is off until you turn it on.
 
-![CresoEdit in the Paper theme with an OpenCode chat in the agent dock on the left, a Rust file in the editor, and the project explorer on the right.](docs/media/workspace.webp)
+![CresoEdit in the Paper theme with a Claude Code chat in the agent dock on the left, a TypeScript file in the editor, and the project files on the right.](docs/media/workspace.webp)
 
 ## Creso Pilot
 
 **Label an issue. Press Play. Get a pull request.** Open the AI workspace (`⌘I`, `Ctrl+I` on Linux and Windows) → **Creso Pilot** and press **Play**. The Pilot picks the repository's issues labeled `agent:ready` (`priority` first, then oldest, waiting for `Depends on #N`), runs each one in its own Git worktree as a normal agent chat you can follow live, and ends with an open PR or a merge into the base branch.
 
-![The Creso Pilot view with three agent:ready issues in the queue, each with its provider order and thinking level, and the Play button ready to start.](docs/media/creso-pilot.webp)
+![The Creso Pilot view while it runs: Claude Code works on one issue, three more wait in the queue, two have an open pull request, and one manual test is left.](docs/media/creso-pilot.webp)
 
-- **Provider fallback.** Put several agents in order. If one hits its usage limit or fails, the next continues the same issue; when none is available, the Pilot waits and retries.
+- **Provider fallback.** Put several agents in order. If one hits its usage limit or fails, the next continues the same issue in the same chat; when none is available, the Pilot waits and retries.
 - **Product questions stay yours.** When an issue leaves something open, the agent asks on the issue, labels it `agent:blocked`, and the Pilot moves on.
-- **Manual test notes.** After each issue, the agent writes down how to try the change. Tick them off in the Pilot view.
-- **Control it from your phone.** Start, pause, and stop the Pilot from the Remote Companion, and get a desktop notification when an issue is done.
+- **Manual test notes.** When a check needs you, the agent writes down what to try and why. Tick it off in the Pilot view.
+- **Control it from your phone.** Start, pause, and stop the Pilot from the Remote Companion, and get a desktop notification on macOS and Linux when an issue is done.
 
 **Review and merge in the same window.** The **Pull requests** view lists the repository's open PRs with checks and review state. Read the description and changed files, comment, approve, or merge. **Review with agent** has any agent review the PR and posts its findings as one review comment. When a merge fails because of conflicts, **Fix and merge with agent** resolves them in a separate worktree, runs the checks, and merges.
 
-![The Pull requests view in the AI workspace listing three open pull requests with their branches, passing checks, and review state.](docs/media/pull-requests.webp)
+![The Pull requests view in the AI workspace listing six open pull requests with their branches, checks, and review state.](docs/media/pull-requests.webp)
 
 **Watch your CI next to the code.** The **Actions** view lists the latest GitHub Actions runs with workflow, branch, commit, and status. Open a run to see its jobs and failed steps, read or copy a job's log, rerun failed jobs, cancel a run, or start a `workflow_dispatch` workflow with its inputs. Every action asks you to confirm first.
 
-Everything goes through the GitHub CLI (`gh`), and nothing runs while the views are closed. See the [Creso Pilot guide](docs/creso-pilot.md).
+Everything goes through the GitHub CLI (`gh`). Pull requests and Actions load only while their views are open, and the Pilot does nothing until you press **Play**. It needs CresoEdit to be open. See the [Creso Pilot guide](docs/creso-pilot.md).
 
 ## Agents
 
@@ -83,19 +81,20 @@ Everything goes through the GitHub CLI (`gh`), and nothing runs while the views 
 
 **Switch providers or accounts inside the chat.** Change the provider from the chat header and keep the same tab; your next message carries recent history for context. Codex, Cursor, Claude Code, Copilot, Qwen Code, and Grok also support isolated profiles, so you can sign into each account once and pick it from the chat's account menu.
 
-![The full-window AI workspace with a finished OpenCode chat, the provider tabs for all nine agents along the top, and the composer below.](docs/media/agents.webp)
+![The full-window AI workspace with a finished Claude Code chat, its tool calls and changed file, two more chats in the list, and buttons for all nine agents along the top.](docs/media/agents.webp)
 
-- **See what changed.** A **Changed files** bar above the composer lists every file the chat edited, with live `+added / −removed` counts. Undo the edits of a single message, or rewind a Codex chat.
+- **Agents keep working without the window.** On macOS and Linux, you can quit, update, or restart CresoEdit while an agent works, and the chat shows what happened when you are back. On Windows, agents end with the last open CresoEdit or `cresocli`.
+- **One agent can ask another.** Allow agents under **Settings → AI → Delegation** and click the delegation icon in the chat header. A Codex chat can then have Claude Code review its changes, for example.
+- **See what changed.** A bar above the composer lists every file the chat edited, with live `+added / −removed` counts. Undo the edits of a single message, or rewind a Codex chat.
 - **Reuse your prompts.** Type `/` to insert a saved skill or run an agent command such as Claude Code's `/compact` or Codex `/review`.
 - **Use your own models.** Add a server such as LM Studio or llama.cpp under **Settings → Providers → Custom servers**. Claude Code, Codex, OpenCode, Copilot, and Qwen Code can then run on its models. Claude Code needs a server with the Anthropic Messages API, Codex one with the Responses API. **Local models** on the same page sets up Ollama.
-- **Agents come back on their own.** When Claude schedules a wake-up or starts background work, its chat keeps running and shows when it wakes up or what is still running. Creso Pilot waits for the answer instead of giving up.
-- **Routines run prompts on a schedule.** "Every weekday at 08:00" or every two weeks on Monday and Thursday: each run starts a new full-auto chat in the project or its own worktree, with its own agent, model, and thinking, and falls back to the Creso Pilot providers when a usage limit is hit. Create, pause, or run them by hand under **Routines** in the AI workspace.
-- **Out of usage? Schedule the next message.** Use the clock in the composer to pick a time. Planned messages send on their own while CresoEdit is running, even when the project's window is closed.
-- **Dictate a prompt offline.** Download a Whisper model in **Settings → Speech**, up to **Large Turbo** for the best accuracy when you mix languages. Add names and terms under **Vocabulary** so Whisper spells them right. See [speech input](docs/user/speech-input.md).
+- **Routines run prompts on a schedule.** "Every weekday at 08:00" or every two weeks on Monday and Thursday: each run starts a new full-auto chat in the project or its own worktree, with its own agent, model, and thinking, and falls back to the Creso Pilot providers when a usage limit is hit. Set them up under **Routines** in the AI workspace. They start while CresoEdit is open.
+- **Out of usage? Schedule the next message.** Use the clock in the composer to pick a time. CresoEdit sends it even when the project's window is closed, on macOS and Linux also while CresoEdit itself is closed.
+- **Dictate prompts and listen to replies.** Both run on your computer. For dictation, download a Whisper model in **Settings → Speech**, up to **Large Turbo** for the best accuracy when you mix languages. Add names and terms under **Vocabulary** so Whisper spells them right. The voice that reads replies aloud is on the same page. See [speech input](docs/user/speech-input.md).
 
 ### Supported agents
 
-Install, update, enable, or disable every CLI under **Settings → Providers**. Expand a provider to manage accounts and see its installation details. CresoEdit checks the CLIs the first time you use an agent feature and every four hours after that (nothing runs at startup if you don't use agents), and **Update All** applies them at once.
+Install, update, enable, or disable every CLI under **Settings → Providers**. Expand a provider to manage its accounts. CresoEdit checks the CLIs the first time you use an agent feature and every four hours after that, and installs new versions on its own. Turn that off under **Settings → Application → Updates**.
 
 | Provider | CLI | Multiple accounts | Notes |
 | --- | --- | :---: | --- |
@@ -115,29 +114,35 @@ On Windows, CresoEdit installs Claude Code, Codex, Antigravity, and Grok Build f
 
 ## Remote Companion
 
-**Your agents, in your pocket.** Enable **Settings → Remote** and pair your phone or another browser with a one-time QR code. Stream replies, approve tool permissions and plans, attach or paste images into a chat, start new chats, check uncommitted Git files, and run the Creso Pilot. Pin a project under **Settings → Remote → Always-Available Projects** to reach it while CresoEdit is running, even with its window closed.
+**A future release will remove the web app.** Switch to the [phone app for iPhone, iPad, and Android](https://edit.creso.dev/phone/) or [install CresoEdit on your computer](https://edit.creso.dev/download/). There is no replacement for computers without CresoEdit or Android phones without Google Play.
+
+**Your agents, in your pocket.** Enable **Settings → Remote** and pair your phone or another browser with a one-time QR code. Stream replies, approve tool permissions and plans, attach or paste images into a chat, start new chats, check uncommitted Git files, and control Creso Pilot and routines. Pin a project under **Settings → Remote → Always-Available Projects** to reach it even with its window closed.
+
+**Also while CresoEdit is closed.** On macOS and Linux, your phone stays connected while an agent works. Turn on **Stay reachable while CresoEdit is closed** to reach your chats at any time until you log out. Without the app, `cresocli remote` does the same from a terminal.
 
 | Creso Pilot | Active chats | Live chat | Git status |
 | --- | --- | --- | --- |
 | ![The Pilot tab on the phone: running, the current issue in testing, the queue, and pull requests that are open.](docs/media/remote-mobile-pilot.webp) | ![The chat list on the phone with Pilot, review, and fix chats and a New Chat button.](docs/media/remote-mobile-chats.webp) | ![An OpenCode conversation on the phone with formatted replies and the message composer.](docs/media/remote-mobile-chat.webp) | ![The Git tab on the phone with the branch and its staged, modified, and untracked files.](docs/media/remote-mobile-git.webp) |
 
-**Private by design.** The Companion is off by default and opens no port until you enable it. Pairing codes expire after two minutes and work once, each device gets its own token (CresoEdit stores only its hash), and you can revoke devices at any time. Use it on your Wi-Fi, or behind an HTTPS reverse proxy (`nginx`, `tailscale serve`) as an installable web app. See the [Remote Companion guide](docs/remote-companion.md).
+**Private by design.** The Companion is off by default and opens no port until you enable it. Pairing codes expire after two minutes and work once, each device gets its own token (CresoEdit stores only its hash), and you can revoke devices at any time. Use it on your Wi-Fi, over Tailscale, or behind an HTTPS reverse proxy (`nginx`) as an installable web app. See the [Remote Companion guide](docs/remote-companion.md).
 
-**Also as a native app.** There is a [phone app for Android and iPhone](docs/user/remote-companion.md#phone-app-for-android-and-iphone). The iPhone app is free in the [App Store](https://apps.apple.com/app/id6852706717). The Android app is in testing on Google Play, and anyone can take part: [join the tester group](https://groups.google.com/g/cresoedit-android-testers/about), then [opt in and install the app](https://play.google.com/apps/testing/dev.creso.edit). [More about the test](docs/user/remote-companion.md#get-the-android-app-as-a-tester).
+**Also as a native app.** Get the [phone app for iPhone, iPad, and Android](https://edit.creso.dev/phone/) to connect several computers, talk to your agents with Live, dictate messages, and get notifications while the app is closed. The iPhone app is free in the [App Store](https://apps.apple.com/app/id6852706717). On Android, anyone can take part in the Google Play test: [join the tester group](https://groups.google.com/g/cresoedit-android-testers/about), then [opt in and install the app](https://play.google.com/apps/testing/dev.creso.edit) ([details](docs/user/remote-companion.md#get-the-android-app-as-a-tester)).
+
+**From another computer.** Choose **Connect to another computer…** in the Projects sidebar to work with the agent chats, Creso Pilot, and routines of a second computer that runs CresoEdit. See [how it works](docs/user/remote-companion.md#open-projects-of-another-computer).
 
 ## Editor
 
 - **Quick Open does more than files.** Press `⌘T` (`Ctrl+T` on Linux and Windows) and type `:42` to jump to a line, `@name` for a symbol in the current file, `#name` for a symbol anywhere in the project, `!` for the project's `TODO`, `FIXME`, and `HACK` markers, or `>` for commands.
 - **Remote SSH projects.** **File → Connect to SSH Host…** opens a folder on another machine with your SSH config, keys, and agent. Edit and save files there; terminals, tasks, search, Git, and agents run on the host and never fall back to your computer. Unsaved changes survive a dropped connection, and a click on **SSH: user@host** in the status bar reconnects.
 - **Go to definition without a language server.** `⌘`-click (`Ctrl`-click on Linux and Windows) or press `F12` on classes, functions, methods, and imports. Hover a symbol for a preview.
-- **Fast everyday editing.** Multi-cursor with `⌘D` (`Ctrl+D` on Linux and Windows) and Select All Occurrences, comments with `⌘/` (`Ctrl+/`), folding, snippets, and Format on save.
-- **See the whole file.** Outline, minimap, indent guides, sticky scroll, and optional whitespace markers and bracket pair colors.
-- **Large files stay smooth.** Multi-megabyte SQL dumps, logs, and minified bundles open, scroll, and edit without dropped frames.
-- **Git without leaving the window.** Stage, commit, sync, and publish; switch branches with `⌘⇧B` (`Ctrl+Shift+B` on Linux and Windows); read inline blame; and let your agent write the commit message.
+- **Fast everyday editing.** Multi-cursor with `⌘D` (`Ctrl+D` on Linux and Windows) and Select All Occurrences, comments with `⌘/` (`Ctrl+/`), folding, snippets, and Format on save. **Edit with Agent** (`⌘⇧I`, `Ctrl+Shift+I`) rewrites a selection as you describe and shows the diff first.
+- **See the whole file.** Outline, minimap, indent guides, and optional sticky scroll, whitespace markers, and bracket pair colors.
+- **Large files stay smooth.** Multi-megabyte SQL dumps, logs, and minified bundles open and scroll smoothly. Files over 2 MB are shown without syntax colors.
+- **Git without leaving the window.** Stage, commit, sync, and publish; switch branches with `⌘⇧B` (`Ctrl+Shift+B` on Linux and Windows); read inline blame; and let your agent write the commit message. Resolve merge conflicts in the editor: take one side, or let an agent propose a solution.
 - **Terminal and tasks.** `⌘`-click (`Ctrl`-click on Linux and Windows) a `file:line` in the integrated terminal to open it, and run saved commands such as `cargo test` with `⌘⌥R` (`Ctrl+Alt+R`). Switch named environments (Staging, Production, …) per project from the status bar; new terminals and tasks pick up their variables.
 - **And more.** Split view, Markdown, image, and PDF previews, video and sound playback through your system's FFmpeg, Local History, `.editorconfig` support, customizable shortcuts with an optional Emacs keymap, fonts, file icons, and Workspace Profiles that switch layout, theme, and shortcuts per project.
 
-![The Git branch switcher with search, four branches with their last commit, and a New branch button.](docs/media/git-branch-switcher.webp)
+![The Git branch switcher with search, local and remote branches with their last commit, and a New branch button.](docs/media/git-branch-switcher.webp)
 
 ## Themes
 
@@ -186,38 +191,39 @@ Open **Extensions** in the sidebar to browse, install, update, or remove add-ons
 
 ![The Extensions sidebar searching for Rust, with the installed Rust language pack shown next to the editor.](docs/media/language-extensions.webp)
 
-- **Tree-sitter language packs** add syntax highlighting to open files as soon as you install them.
-- **Color Picker** ships with CresoEdit and edits color literals directly in your code. **PDF Viewer** opens PDFs in a tab where you zoom, search, copy text, highlight, and rotate, delete, or reorder pages. **Joplin** connects to the Web Clipper service in Joplin Desktop.
+- **Tree-sitter language packs** add syntax highlighting to open files as soon as you install them. When you open a file without its pack, CresoEdit offers to install it.
+- **Color Picker** ships with CresoEdit and edits color literals directly in your code. **PDF Viewer** opens PDFs in a tab where you zoom, search, copy text, highlight, and rotate, delete, or reorder pages. **Joplin** opens and edits the notes of Joplin Desktop, and creates, renames, and moves notes and notebooks.
 - **Creso Tables** opens CSV and TSV files in an editable grid with sorting, filters, and search, and Excel workbooks (`.xlsx`, `.xlsm`) with sheets, formatting, and formulas, keeping macros when you save.
 - **Hex Editor** opens binary files with offsets, hex bytes, and text side by side. Overwrite or insert bytes, search for bytes or text, and jump to an offset; only the rows on screen are read, so huge files open at once.
 - **Image Editor** crops, rotates, flips, annotates, and resizes images, and compresses them for sharing.
 - **GitHub Stars** shows the star count of the project's repository in the status bar.
-- **Build your own** in Rust: commands, status bar items, sidebar trees, and full editor tabs that CresoEdit draws while your extension keeps the file and undo. An extension runs only while one of its items or tabs is in use. Editor commands in WebAssembly work too. Install your package from a ZIP to try it locally.
+- **Build your own** in Rust: commands, status bar items, sidebar trees, and full editor tabs that CresoEdit draws while your extension keeps the file and undo. An extension runs only while one of its items or tabs is in use, and up to ten minutes after one of its commands. Editor commands in WebAssembly work too. Install your package from a ZIP to try it locally.
 - **Language tools from extensions.** Rust extensions can add Go to Definition, Find References, Rename Symbol, completions, formatting, live linting with quick fixes, and editor decorations, for example as a bridge to a language server. They can also give agent chats their own tools through MCP servers. Community extensions join the signed catalog by pull request to [cresoedit-addons](https://github.com/cresohq/cresoedit-addons).
 
-The online catalog is signed. Native extensions run with your user permissions. [Build an extension](docs/extension-api.md) · [Extension guide and packaging examples](extensions/README.md)
+The online catalog is signed. Native extensions run with your user permissions. [Build an extension](docs/extension-api.md) · [Extension catalog](docs/extension-catalog.md) · [Our extensions](https://github.com/cresohq/cresoedit-extensions)
 
 ## Performance
 
-CresoEdit's interface runs on [GPUI](https://www.gpui.rs/) and renders on the GPU. Project indexing, text search, and Git operations run in the background so you can keep editing. Its UI kit, in [`kit/`](kit/README.md), grew out of [gpui-kit](https://github.com/longbridge/gpui-kit) and [gpui-fast](https://github.com/longbridge/gpui-fast).
+CresoEdit draws its interface on the GPU with its own UI kit, [`creso-kit`](kit/README.md). It grew out of [GPUI](https://www.gpui.rs/), [gpui-kit](https://github.com/longbridge/gpui-kit), and [gpui-fast](https://github.com/longbridge/gpui-fast).
 
-Compared with Zed and VS Code on the same Linux desktop and project (Intel Core Ultra 9 285K, warm start, median of three launches):
+Compared with Zed and VS Code on the same Linux desktop and project (Intel Core Ultra 9 285K, warm start, median of five launches):
 
 | Editor | Code on screen | Memory after 14 s |
 | --- | ---: | ---: |
-| CresoEdit 2.9.0 | 0.29 s | 128 MiB |
-| Zed (stable, Dec 2026) | 0.27 s | 246 MiB |
-| VS Code 1.150 | 0.99 s | 1,228 MiB |
+| CresoEdit 5.0.0 | 0.18 s | 97 MiB |
+| Zed 1.33.0 | 0.24 s | 258 MiB |
+| VS Code 1.151.1 | 0.69 s | 1,195 MiB |
 
-After a few minutes of real work (the whole repository with ten files open, a terminal run, a project search, one minute idle), the editors used:
+After a bit of real work (ten files open, a terminal run, a project search, one minute idle), median of three runs:
 
-| Editor | Project open | After terminal and search |
-| --- | ---: | ---: |
-| CresoEdit 2.9.0 | 165 MiB | 203 MiB |
-| Zed | 275 MiB | 1,458 MiB |
-| VS Code 1.150 | 1,029 MiB | 900 MiB |
+| | CresoEdit | Zed | VS Code |
+| --- | ---: | ---: | ---: |
+| Project and ten files open | 106 MiB | 276 MiB | 1,266 MiB |
+| After two million lines in the terminal | 147 MiB | 324 MiB | 967 MiB |
+| After a project search | 164 MiB | 1,514 MiB | 968 MiB |
+| One minute later | 164 MiB | 1,514 MiB | 962 MiB |
 
-Memory is the proportional set size of every process the editor started. Zed ran without language servers and VS Code without extensions. CresoEdit's project search lists at most 200 matches, Zed and VS Code found all 998. Video, method, and what is still slow: [Half the RAM of Zed](https://edit.creso.dev/blog/editor-race-linux/).
+Memory is the proportional set size of every process the editor started, in CresoEdit including the program that runs your agents. Zed ran without language servers and VS Code without extensions and AI features. CresoEdit's project search lists at most 200 matches, Zed and VS Code listed all 1,100. More: [How fast is CresoEdit?](https://edit.creso.dev/performance/)
 
 Release builds are checked against fixed budgets with `./scripts/bench.sh --check-budgets`:
 
@@ -226,9 +232,9 @@ Release builds are checked against fixed budgets with `./scripts/bench.sh --chec
 | Startup to first window (median) | ≤ 800 ms |
 | Idle memory, whole process tree | ≤ 220 MiB |
 | Idle CPU | ≤ 2 % |
-| App binary | ≤ 75 MiB |
+| App binary (macOS) | ≤ 75 MiB |
 
-Grammars and speech models load only when you first need them. With all 28 language packs installed, they add about 5 MB at startup. Under heavy terminal output, CresoEdit 1.4.0 used about 250 MiB of resident memory on an Apple M3 Pro, down from 385 MiB in 1.3.0.
+CresoEdit 5.0 needs much less memory than 4.6, including the program that runs your agents. With CresoEdit's own source code open, it went from about 207 to 81 MiB on a Linux PC, and with a chat open as well from about 269 to 146 MB on a Mac. On Linux, the window appears after about 70 instead of 115 ms. Grammars and speech models load only when you first need them.
 
 Methods, project timings, and how to compare editors: [docs/performance.md](docs/performance.md).
 
@@ -240,17 +246,23 @@ CresoEdit only connects to the network for:
 
 | What | Where | When |
 | --- | --- | --- |
-| App updates | GitHub: the signed Sparkle feed on macOS, the latest release on Linux and Windows | macOS: hourly while open. Linux and Windows: once a day. Turn off under **Settings → Application** |
+| App updates | GitHub: the signed Sparkle feed on macOS, the latest release on Linux and Windows | macOS: hourly while open. Linux and Windows: once a day. Turn off under **Settings → Application → Updates** |
+| `cresocli` | GitHub | At most once a day when you start a chat in the terminal, to look for a new version (same switch), and when you install or update it |
 | Extensions and language packs | GitHub (signed catalog) | Once on each start, to check your installed extensions for updates (turn off under **Settings → Extensions**), and when you browse or install extensions |
-| Speech models | Hugging Face | Only when you download a model |
-| Agent CLI versions | Provider release feeds, the npm registry, or the CLI's own update check | The first time you use an agent feature, then every four hours |
+| Speech models and the voice (about 1.3 GB) | Hugging Face | Only when you download one |
+| Agent CLIs | GitHub for Claude Code, the npm registry for Pi's adapter, and the provider's own install script, release feed, or update check for the others | When you install one. New versions are looked for the first time you use an agent feature, then every four hours, and installed on their own (turn off under **Settings → Application → Updates**) |
 | Automatic Git fetches | Configured Git remotes | CresoEdit fetches the upstream every five minutes with the Git panel hidden, every minute when visible, or every 20 seconds when focused. While visible, the panel also fetches all remotes every five minutes |
 | Manual Git transfers | The selected Git remote | When you request a fetch, pull, push, or sync |
 | GitHub data (Pilot, pull requests, Actions, GitHub Stars) | GitHub, through your own `gh` CLI | While those views are open or the GitHub Stars badge is shown |
 | Remote SSH projects | The host you connect to, through your own `ssh` | Only after you connect to a host |
-| Agent chats | The provider you chose, through its own CLI | When you send a message |
+| Another computer with CresoEdit | The address you enter | Only after you connect to it |
+| Agent chats | The provider you chose, through its own CLI | When an agent works |
+| Your own model servers and Ollama | The address you set up | When you open **Settings → Providers**, list their models, or chat on them |
+| Usage limits of your accounts | CresoEdit asks Anthropic, GitHub, Cursor, xAI, or OpenCode directly. For Codex and Antigravity, it asks their CLI | When you open a chat, after an answer, and when you look at or refresh the limits |
+| Notifications on your phone | Our server `push.creso.dev`, which passes them on to Google or Apple. They are encrypted for your phone | Only while a paired phone has them turned on |
+| FFmpeg | Homebrew or WinGet | Only when you click **Install FFmpeg** |
 
-The Remote Companion serves only your own devices on your network or reverse proxy and stays off until you enable it.
+Agents, extensions, and MCP servers are programs of their own and can open more connections. The Remote Companion is off until you enable it. It serves only the devices you pair, and apart from the phone notifications above, nothing passes through a server of ours.
 
 ## Install
 
@@ -264,7 +276,7 @@ brew install --cask cresohq/tap/cresoedit
 
 **Manual download**
 
-1. Download [`CresoEdit-v4.6.0-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/CresoEdit-v4.6.0-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
+1. Download [`CresoEdit-v5.0.0-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/CresoEdit-v5.0.0-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
 2. Unzip it and move `CresoEdit.app` to **Applications**.
 3. Open the app in Finder. Release builds are signed with an Apple Developer ID certificate and notarized by Apple.
 
@@ -284,12 +296,12 @@ CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. E
 
 | Package | Install |
 | --- | --- |
-| [`CresoEdit-4.6.0-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/CresoEdit-4.6.0-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
-| [`cresoedit_4.6.0_amd64.deb`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit_4.6.0_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
-| [`cresoedit-4.6.0-1-x86_64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-1-x86_64.pkg.tar.zst) | `sudo pacman -U ./cresoedit-*.pkg.tar.zst` (Arch, Omarchy, and relatives) |
-| [`cresoedit-4.6.0-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu. Start it once with `~/.local/bin/cresoedit` (quit a running CresoEdit first): it writes its full path into the menu entry, so the launcher finds it. Use the full path in your own keybinds, too |
+| [`CresoEdit-5.0.0-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/CresoEdit-5.0.0-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
+| [`cresoedit_5.0.0_amd64.deb`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit_5.0.0_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
+| [`cresoedit-5.0.0-1-x86_64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit-5.0.0-1-x86_64.pkg.tar.zst) | `sudo pacman -U ./cresoedit-*.pkg.tar.zst` (Arch, Omarchy, and relatives) |
+| [`cresoedit-5.0.0-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit-5.0.0-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu. Start it once with `~/.local/bin/cresoedit` (quit a running CresoEdit first): it writes its full path into the menu entry, so the launcher finds it. Use the full path in your own keybinds, too |
 
-On aarch64, download [`CresoEdit-4.6.0-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/CresoEdit-4.6.0-aarch64.AppImage), [`cresoedit_4.6.0_arm64.deb`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit_4.6.0_arm64.deb), [`cresoedit-4.6.0-1-aarch64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-1-aarch64.pkg.tar.zst), or [`cresoedit-4.6.0-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-linux-aarch64.tar.gz). The checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
+On aarch64, download [`CresoEdit-5.0.0-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/CresoEdit-5.0.0-aarch64.AppImage), [`cresoedit_5.0.0_arm64.deb`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit_5.0.0_arm64.deb), [`cresoedit-5.0.0-1-aarch64.pkg.tar.zst`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit-5.0.0-1-aarch64.pkg.tar.zst), or [`cresoedit-5.0.0-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit-5.0.0-linux-aarch64.tar.gz). The checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
 
 The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES. Install `ffmpeg` from your distribution to play videos.
 
@@ -315,26 +327,26 @@ CresoEdit runs natively on Windows x64. Neither download needs admin rights or a
 
 | Package | Install |
 | --- | --- |
-| [`cresoedit-4.6.0-windows-x86_64-setup.exe`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-windows-x86_64-setup.exe) | Run it. It installs CresoEdit for your Windows user, adds a Start menu entry, and asks before it adds **Open with CresoEdit** to the Explorer menu or `cresoedit` to your `PATH` |
-| [`cresoedit-4.6.0-windows-x86_64.zip`](https://github.com/cresohq/cresoedit/releases/download/v4.6.0/cresoedit-4.6.0-windows-x86_64.zip) | Portable: unpack it anywhere and start `CresoEdit\cresoedit.exe` |
+| [`cresoedit-5.0.0-windows-x86_64-setup.exe`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit-5.0.0-windows-x86_64-setup.exe) | Run it. It installs CresoEdit for your Windows user, adds a Start menu entry, and asks before it adds **Open with CresoEdit** to the Explorer menu or `cresoedit` to your `PATH` |
+| [`cresoedit-5.0.0-windows-x86_64.zip`](https://github.com/cresohq/cresoedit/releases/download/v5.0.0/cresoedit-5.0.0-windows-x86_64.zip) | Portable: unpack it anywhere and start `CresoEdit\cresoedit.exe` |
 
 The packages have no Windows publisher certificate, so SmartScreen may show **Windows protected your PC** at the first start: choose **More info → Run anyway**.
 
-**Smart App Control**, which is often on by default on newer Windows 11 PCs, can block CresoEdit completely, without a **Run anyway** button. Windows has no exception for single apps: CresoEdit then runs only with Smart App Control turned off (**Windows Security → App & browser control → Smart App Control settings**), which lowers the protection for every app on the PC. On an up-to-date Windows 11 you can turn it on again later without reinstalling. If you are not sure, leave it on. Signed packages through the [SignPath Foundation](https://signpath.org) are planned, see the [code signing policy](docs/code-signing-policy.md).
+**Smart App Control**, which is often on by default on newer Windows 11 PCs, can block CresoEdit completely, without a **Run anyway** button. Windows has no exception for single apps: CresoEdit then runs only with Smart App Control turned off (**Windows Security → App & browser control → Smart App Control settings**), which lowers the protection for every app on the PC. On an up-to-date Windows 11 you can turn it on again later without reinstalling. If you are not sure, leave it on.
 
 Install [Git for Windows](https://git-scm.com/downloads/win) to use the Git panel, the [GitHub CLI](https://cli.github.com) for pull requests and Creso Pilot, and `ffmpeg` to play videos. Terminals start PowerShell; choose another shell under **Settings → Terminal → Shell**.
 
 CresoEdit looks for a new release once a day (turn it off under **Settings → Application → Updates**); check manually with **Check for Updates…** in the window menu. A setup install downloads the update, verifies its signature, and installs it with **Restart and Install**. For the portable ZIP, replace the unpacked folder.
 
-### `cresocli` for the terminal (Beta)
+### `cresocli` for the terminal
 
-`cresocli` starts an agent chat in a terminal on macOS and Linux, without the CresoEdit app or a display, for example over SSH. It uses the agent CLIs and accounts you already have. Install it in the app under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli`, or as a download: [Agent chat in the terminal](docs/user/cli.md) describes all three, and what is still missing.
+`cresocli` starts an agent chat in a terminal on macOS, Linux, and Windows, without the CresoEdit app or a display, for example over SSH. It uses your agent CLIs and accounts and shows the same chats as the app, live. With `cresocli remote`, you follow them on your phone. Install it in the app under **Settings → Application → Terminal Command**, with `brew install cresohq/tap/cresocli`, or as a download: [Agent chat in the terminal](docs/user/cli.md) describes all three, and what is still missing.
 
 ## Keyboard shortcuts
 
 | macOS | Linux / Windows | Action |
 | --- | --- | --- |
-| `⌘P` / `⌘T` | `Ctrl+P` / `Ctrl+T` | Quick Open (files, `:line`, `@symbol`, `#symbol`, `>` commands) |
+| `⌘P` / `⌘T` | `Ctrl+P` / `Ctrl+T` | Quick Open (files, `:line`, `@symbol`, `#symbol`, `!` TODOs, `>` commands) |
 | `⌘⇧F` | `Ctrl+Shift+F` | Search project contents |
 | `⌘⇧B` | `Ctrl+Shift+B` | Open the Git branch switcher |
 | `⌘\` | `Ctrl+\` | Toggle split view |
@@ -350,7 +362,7 @@ CresoEdit looks for a new release once a day (turn it off under **Settings → A
 | `⌘⇧K` | `Ctrl+Shift+K` | Preview and select a theme |
 | `⌘,` | `Ctrl+,` | Open settings |
 
-See and change every shortcut under **Settings → Keyboard Shortcuts**, where an action can have several keys. Cursor movement and basic editing keys can be changed there too, and **Keymap preset → Emacs** adds `C-f` `C-b` `C-n` `C-p`, `M-f` `M-b`, `C-a` `C-e`, `C-v` `M-v`, `M-<` `M->`, `C-k`, `C-x C-s`, `C-x o`, and `M-x` (command search) without taking away the Cmd shortcuts; terminal panes keep sending these keys to the shell. The second column shows the usual Linux shortcuts on Ctrl, which Windows always uses. With the macOS shortcut style, Linux uses the macOS keys with Super in place of `⌘` (and `⌥` as Alt), and the terminal copies and pastes with Ctrl+Shift+C / Ctrl+Shift+V.
+See and change every shortcut under **Settings → Keyboard Shortcuts**, where an action can have several keys. Cursor movement and basic editing keys can be changed there too, and **Keymap preset → Emacs** adds the common Emacs keys, such as `C-f`, `C-a`, `C-x C-s`, and `M-x`. On macOS, the Cmd shortcuts stay; terminal panes keep sending these keys to the shell. The second column shows the usual Linux shortcuts on Ctrl, which Windows always uses. With the macOS shortcut style, Linux uses the macOS keys with Super in place of `⌘` (and `⌥` as Alt), and the terminal copies and pastes with Ctrl+Shift+C / Ctrl+Shift+V.
 
 ## Build from source
 
@@ -393,10 +405,6 @@ cargo install --locked cargo-deny --version 0.22.2
 Bug reports, fixes, and new language packs are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); the detailed code rules are in [AGENTS.md](AGENTS.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 Maintainers: local app bundles, signed releases, and Sparkle updates are documented in [docs/releasing.md](docs/releasing.md).
-
-## Code signing policy
-
-The Windows packages are not signed yet. Signing through [SignPath.io](https://about.signpath.io) with a certificate by the [SignPath Foundation](https://signpath.org) is planned; the [code signing policy](docs/code-signing-policy.md) says what will be signed, who approves it, and what the app sends over the network.
 
 ## License
 

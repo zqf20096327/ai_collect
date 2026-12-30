@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-<img src="public/brand-logo.png" alt="Atelier Canvas Logo" width="96" height="96" style="border-radius: 22px;" />
+<img src="src-tauri/icons/icon.png" alt="Atelier Canvas Logo" width="112" height="112" />
 
 # Atelier Canvas
 
@@ -13,7 +13,7 @@
 [![MCP](https://img.shields.io/badge/MCP-Canvas%20Bridge-10B981?style=flat-square)](scripts/canvas-mcp.mjs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 
-[赞助商](#赞助商) · [效果展示](#效果展示) · [核心能力](#核心能力) · [系统架构](#系统架构) · [快速开始](#快速开始) · [目录结构](#目录结构) · [开源致谢与声明](#第三方开源项目致谢与声明) · [联系方式](#联系方式)
+[赞助商](#赞助商) · [更新公告](#更新公告) · [效果展示](#效果展示) · [核心能力](#核心能力) · [系统架构](#系统架构) · [快速开始](#快速开始) · [目录结构](#目录结构) · [开源致谢与声明](#第三方开源项目致谢与声明) · [联系方式](#联系方式)
 
 </div>
 
@@ -47,6 +47,16 @@
     </td>
   </tr>
 </table>
+
+---
+
+## 更新公告
+
+> **2026-12-30 更新** · 完整记录见 [CHANGELOG.md](CHANGELOG.md)
+>
+> - **新增 Google 官方全模态 API 直连通道**：独立 `Google` 渠道支持一键同步 AI Studio API Key，原生直连 **Gemini 4 / 3.8 / 3.5 / 3.1 & Gemma 4**（含 Search Grounding 联网与多档思考）、**Nano Banana 3/2 官方绘画**（含硬蒙版、SVG 分层与视频参考）以及 **Omni 1.2 Flash（含 4K 超分视频）**、**Veo 3.1 / Fast / Lite**（支持首尾帧、全能参考与视频延长）。
+> - **新增内置 Google 礼金 / 赠金余额显示**：顶部栏实时展示 Google Cloud / AI Studio 礼金余额（支持隐私隐藏），提供桌面端内置登录同步、配套浏览器扩展（`browser-extensions/google-balance/`）自动同步与 CSV 导入三种方式。
+> - **首个社区 PR 合并**：感谢 [@fkxianzhou](https://github.com/fkxianzhou) 提交 [#1](https://github.com/zhengxinlan1995-code/Atelier-Canvas/pull/1) 清理冗余服务商图标与预设资源！
 
 ---
 
@@ -138,8 +148,8 @@
 
 ### 3. 开放式多模型渠道（BYOK Multi-Provider）
 
-- **对话与推理**：OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Kimi、GLM、Qwen、Grok、Xiaomi MiMo、OpenRouter、Runware、RunningHub、本地 Ollama / llama.cpp
-- **图像与视频**：Nano Banana / Gemini Image、GPT Image、Seedream、Midjourney、Grok Imagine、Qwen Image、MiniMax H3 Image、Kling Image、Seedance、Kling、Veo、Sora、Wan 3.0 / HappyWan、Vidu、MiniMax H3 / Hailuo、Flux、Runware、RunningHub、Replicate、ComfyUI 及即梦 CLI 本地桥接
+- **对话与推理**：OpenAI、Anthropic Claude、Google Gemini（含官方直连 Gemini 4 / 3.x / Gemma 4 与 Search Grounding）、DeepSeek、Kimi、GLM、Qwen、Grok、Xiaomi MiMo、OpenRouter、Runware、RunningHub、本地 Ollama / llama.cpp
+- **图像与视频**：Google 官方直连（Nano Banana 3/2、Omni 1.2 Flash、Veo 3.1 / Fast / Lite，内置赠金余额同步）、GPT Image、Seedream、Midjourney、Grok Imagine、Qwen Image、MiniMax H3 Image、Kling Image、Seedance、Kling、Veo、Sora、Wan 3.0 / HappyWan、Vidu、MiniMax H3 / Hailuo、Flux、Runware、RunningHub、Replicate、ComfyUI 及即梦 CLI 本地桥接
 - **音频与 3D**：Suno、ElevenLabs、Seed Audio、MiniMax Music/Speech、Hunyuan 3D、Tripo 3D、Abot World
 - **通用 HTTP 自定义协议**：支持粘贴服务商 cURL / JSON 响应，声明式映射同步与异步轮询模型（无需手写代码）
 
@@ -259,7 +269,8 @@ Atelier-Canvas/
 ├── third_party/                # 上游集成源码（Procedural Terrains，含原仓库 MIT 许可）
 ├── public/                     # 静态资源、PhotoCraft 本地 WASM 引擎、第三方 NOTICE 与许可文件
 ├── docs/                       # 界面实机截图与赞助商品牌视觉素材
-├── browser-extensions/         # OpenAI 余额同步浏览器扩展
+├── browser-extensions/         # OpenAI 余额与 Google 赠金余额同步浏览器扩展
+├── CHANGELOG.md                # 版本更新公告与变更记录
 ├── THIRD_PARTY_NOTICES.md      # 完整的第三方开源组件、作者与许可证声明清单
 └── LICENSE                     # MIT 开源许可证
 ```

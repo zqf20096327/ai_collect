@@ -166,6 +166,15 @@ See [patches/PATCH_NOTES.md](patches/PATCH_NOTES.md) for full build and launch c
 - **D-REAL**. Meng Wei, Yefei Chen, Antong Li, Yanan Gao, Xingliang Shi, Xin Gao, Zhiling Ye, Yun Yue, Chunxiao Guo and Peng Wei. [D-REAL: Acceptance-Length Optimization with Unbiased Gradients for Speculative Decoding](https://arxiv.org/abs/2611.10432).
 - **Selector policy**. Shubhra Pandit. [Add strict DFlash2 selector miss policy, vllm-project/speculators#1217](https://github.com/vllm-project/speculators/pull/1217).
 
+## Support, Hardware & Opportunities
+
+I built `strata-relic` and the `$2.89` Universal DFlash2 drafter solo on a single shared 12 GB RTX 3060 after graduating high school in May. I am actively open to:
+
+- **Hardware / Compute:** Loaned or donated GPUs (16 GB+ VRAM / multi-GPU), RAM, NVMe drives, or cloud GPU credits / research grants to expand cross-GPU testing and run my next project, **CAPRI** (surgical MoE expert transplantation).
+- **Opportunities:** ML systems / inference engineering roles, internships, or research collaborations.
+
+Reach out via X DMs at [@KyokoTanaami](https://x.com/KyokoTanaami) or open a GitHub issue.
+
 ## Credits & License
 
 Full attribution is listed in [NOTICE.md](NOTICE.md). Released under the [MIT License](LICENSE).

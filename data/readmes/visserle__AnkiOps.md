@@ -156,11 +156,15 @@ Please refer to the [LLM task guide](https://github.com/visserle/AnkiOps/blob/ma
 
 For basic usage, you can use AnkiOps without the add-on. The add-on enables AnkiOpsConnect, which AnkiOps needs for operations related to collaboration and syncing of card flags. If you do not want to install the add-on, you can use AnkiOps with AnkiConnect (AnkiOpsConnect is twice as fast though).
 
-Another feature of the add-on are the toolbar buttons for `af` and `fa`:
+The add-on also provides toolbar buttons for `af` and `fa`. During review, or
+with a note selected in the Browser, press **Cmd+O** on macOS (**Ctrl+O**
+elsewhere) to open the AnkiOps note block in VS Code.
 
 <img src="toolbar.png" alt="alt text" width="450" />
 
-To install the add-on, download the folder and put it in your Anki add-ons directory.
+To install the add-on, download the folder and put it in your Anki add-ons directory or install it directly from the Anki add-on menu with the code `1291189081`.
+
+https://ankiweb.net/shared/info/1291189081
 
 ### 7 Collaboration
 

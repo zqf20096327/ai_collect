@@ -453,6 +453,12 @@ and her remembering crosses every session, every CLI, every dawn.
 
 ## Recent changes
 
+**[v8.4.1](CHANGELOG.md#841---2026-12-30)** closes two gaps when you ask [Aegis](skills/aegis/SKILL.md) to review one area. `/aegis uploads` now also checks whether the database account could write a web shell to the server, and `/aegis DB` checks saved values that are used again in a later query. Aegis reads settings and existing records only. A full `/aegis` review already covered both.
+
+**[v8.4.0](CHANGELOG.md#840---2026-12-30)** adds [checks for each place input is used](skills/code-reviewer/references/security-audit.md#사용-지점별-방어와-확인-값). A customer named `O'Brien` should be able to sign up, turn up in search and still appear correctly in an admin report that reads the saved name later. The checks cover SQL, HTML, templates, XML, redirects, shell commands, file paths and seven other uses. Most come with a harmless value to send straight to the server in an isolated test environment.
+
+Argos now traces input through these uses during a full review, and Minos can use the same values in API tests. To check whether SQL injection could be used to plant a web shell, the review inspects the database account's file and command permissions without writing a file or running a command. This is a review guide, not a penetration test. To upgrade, update your checkout, run `install.bat` or `bash install.sh`, and restart your CLI.
+
 **[v8.3.0](CHANGELOG.md#830---2026-12-27)** adds [checks for dashboard totals and query limits](skills/zephermine/references/test-scenario-guide.md#표시-수치와-조회-범위) as you build. If three payments total ₩5,500 and the list shows two per page, both pages should show a grand total of ₩5,500. Narrow the date range to exclude the ₩3,500 payment and the total should drop to ₩2,000, even though the first two rows stay the same.
 
 Zephermine defines which records count and how much data a query may return. For API work, Iris checks the response against totals calculated from test data. When the change includes a screen, Poseidon checks the displayed values too. Both inspect the actual query for filters, date bounds and page limits to catch servers that fetch every row before slicing the results.
@@ -688,14 +694,4 @@ without silently adding the optional business, CEO, or documentation stages.
 
 ### Build — write the code
 
-**`/agent-team` (`/poseidon`) — Parallel build (Sea Lord)**
-- **When:** a spec with `sections/` exists and you want parallel implementation.
-- **Use:** `/agent-team <planning_dir>` (aliases: 포세이돈)
-- **Process:** dependency graph → wave grouping → teammates build in waves → mandatory post-merge integration gate (build + full test suite + one E2E). Progress against the design's `checklist.md` goes into the `checklist-status.md` ledger (every AC `proved` with executed evidence), and file ownership is checked against a start-of-run baseline.
-- **Output:** implemented code + verification report + `checklist-status.md`; the integration gate is the sole completion authority (code-existence checks are pre-checks only).
-- **Next:** `/argos`, `/minos`.
-
-**`/agent-team "<request>"` — Build without a spec (free mode)**
-- **When:** no design exists and you want to go straight to implementation.
-- **Use:** `/agent-team "add CSV export"`. Poseidon took over the former Daedalus (`workpm`), so asking for Daedalus by name reaches it too.
-- **Process:** research → a recommended plan, with alternatives only when a real design choice is open → completion criteria, flow diagram and impact check → waves → verify (tests/lint, bounded retries). Small, well-scoped changes skip the diagram and proposal. API work follows zephermine's list and error conventions (paginated lis
+**`/agent-team` (`/poseidon`

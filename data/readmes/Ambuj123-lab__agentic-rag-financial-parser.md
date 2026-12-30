@@ -11,15 +11,9 @@
 
 [![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-Visit_App-D4A574?style=for-the-badge&logoColor=white)](https://agentic-rag-financial-parser.onrender.com)
 [![Featured on UptimeRobot](https://img.shields.io/badge/FEATURED_IN-UptimeRobot_Official_Blog-047857?style=for-the-badge&logo=uptimerobot&logoColor=3BD671)](https://uptimerobot.com/blog/community-spotlight-ambuj-kumar-tripathi/)
-[![Verified on One's Vibe](https://img.shields.io/badge/VERIFIED_ON-One's_Vibe-FBF7EE?style=for-the-badge&logoColor=111111)](https://onesvibe.app/projects/agentic-rag-financial-parser-onrender)
+[![Listed on TAAFT](https://img.shields.io/badge/LISTED_ON-TAAFT_%235%2F26_Open_Source-0F172A?style=for-the-badge&logoColor=white)](https://theresanaiforthat.com/task/financial-advice/#repositories)
 [![RAG Docs](https://img.shields.io/badge/📖_RAG_DOCS-Technical_Docs-4A90D9?style=for-the-badge)](https://ambuj-rag-docs.netlify.app/)
 [![Portfolio](https://img.shields.io/badge/👤_PORTFOLIO-Ambuj_Tripathi-34A853?style=for-the-badge)](https://ambuj-ai-portfolio.vercel.app/)
-
-<p align="center">
-  <a href="https://onesvibe.app/projects/agentic-rag-financial-parser-onrender?ref=badge">
-    <img src="https://onesvibe.app/badge/agentic-rag-financial-parser-onrender.svg" alt="Live & checked on One's Vibe" height="32" />
-  </a>
-</p>
 
 [![GitHub Stars](https://img.shields.io/github/stars/Ambuj123-lab/agentic-rag-financial-parser?style=flat-square&logo=github&color=D4A574&logoColor=white)](https://github.com/Ambuj123-lab/agentic-rag-financial-parser/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/Ambuj123-lab/agentic-rag-financial-parser?style=flat-square&logo=github&color=4A90D9&logoColor=white)](https://github.com/Ambuj123-lab/agentic-rag-financial-parser/network)
@@ -38,7 +32,13 @@
 > [!TIP]
 > ### 🏆 Industry Recognition & Third-Party Audits
 > * **Featured in UptimeRobot's Global Case Study:** *"How Ambuj Kumar Tripathi built an 11-Node Agentic RAG system with 99.9% uptime on $0 infrastructure"* — Officially featured for resilient production architecture on 512MB RAM and cold-start elimination. 👉 **[Read Full Spotlight on UptimeRobot Blog →](https://uptimerobot.com/blog/community-spotlight-ambuj-kumar-tripathi/)**
-> * **Verified & Showcased on One's Vibe:** Discovered and verified on the global maker platform under **Finance & Business** with automated daily live checks, SSRF-guarded verification, and public try-count logging. 👉 **[View Live Project Wall on One's Vibe →](https://onesvibe.app/projects/agentic-rag-financial-parser-onrender)**
+> * **Listed on There's An AI For That (TAAFT) — Dec 2026 Snapshot:** Appears at **#5 of 26** open-source repositories under **Financial Advice**, alongside **NVIDIA** and **Shopify**. *(Listing order on TAAFT reflects recent repository updates and may shift over time.)* 👉 **[View Directory on TAAFT →](https://theresanaiforthat.com/task/financial-advice/#repositories)**
+
+<div align="center">
+<img src="assets/taaft_listing_dec2026.png" width="100%" alt="Agentic Rag Financial Parser highlighted at #5 of 26 on There's An AI For That (Dec 2026 snapshot)"/>
+<br/>
+<sub>Dec 2026 snapshot on There's An AI For That (TAAFT) — row #5 highlighted (stars shown as 109 at the time of capture).</sub>
+</div>
 
 ---
 
@@ -153,7 +153,7 @@ Unlike traditional RAG (retrieve → generate), this system employs an **agentic
 </tr>
 <tr>
 <td>Upstash Redis</td>
-<td>Semantic caching (<100ms) + rate limiting + analytics</td>
+<td>Exact-key Redis caching (<100ms) + rate limiting + analytics</td>
 </tr>
 <tr>
 <td rowspan="3"><b>Reliability</b></td>
@@ -185,9 +185,11 @@ Unlike traditional RAG (retrieve → generate), this system employs an **agentic
 | **Live Vectors** | 14,662 high-dimensional vectors in Pinecone (256d MRL) |
 | **Documents Indexed** | 20+ Indian Government Acts & Financial Frameworks |
 | **Parent Chunks** | Stored in Supabase for full-context retrieval |
-| **Cache Latency** | <100ms (Upstash Redis semantic cache) |
+| **Cache Latency** | <100ms (Upstash Redis exact-key cache) |
 | **Rate Limit** | 10 queries/min per user (Redis sliding window) |
 | **Session TTL** | 24h auto-cleanup (MongoDB TTL indexes) |
+
+> *Note: Numbers above reflect this repository only. Across all deployed RAG platforms combined, total processed chunks exceed **32,000+**.*
 
 ---
 
@@ -223,7 +225,8 @@ Layer 7 │ Auth Guard          │ JWT verification on every API endpoint
 ### Prerequisites
 - Python 3.11+
 - Node.js 18+
-- API Keys: OpenRouter, Pinecone, MongoDB, Supabase, Google OAuth
+- **Required API Keys / Config** (from `app/core/config.py`): `OPENROUTER_API_KEY`, `LLAMA_CLOUD_API_KEY`, `JINA_API_KEY`, `PINECONE_API_KEY`, `MONGODB_URI`, `SUPABASE_URL`, `SUPABASE_KEY`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`
+- **Optional API Keys** (default to empty/disabled): `COHERE_API_KEY` (reranking), `GEMINI_API_KEY`, `TAVILY_API_KEY` (web search fallback), `RAPIDAPI_KEY` (live market data), `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` (caching & rate limits), `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` / `LANGFUSE_HOST` (observability), `WHATSAPP_ACCESS_TOKEN` / `WHATSAPP_PHONE_NUMBER_ID` / `WHATSAPP_BUSINESS_ACCOUNT_ID` / `WHATSAPP_WEBHOOK_VERIFY_TOKEN` (WhatsApp bot), `ADMIN_EMAIL`
 
 ### Local Development
 
@@ -259,20 +262,34 @@ agentic-rag-financial-parser/
 ├── app/
 │   ├── main.py              # FastAPI app + SPA serving + health check
 │   ├── api/
-│   │   ├── auth.py           # Google OAuth + JWT + dev-login
-│   │   ├── oauth.py          # Authlib Google client config
-│   │   └── upload.py         # 7-layer secure file upload
+│   │   ├── auth.py          # Google OAuth + JWT + dev-login
+│   │   ├── cron.py          # Scheduled newsletter/update trigger
+│   │   ├── oauth.py         # Authlib Google client config
+│   │   ├── upload.py        # 7-layer secure file upload
+│   │   └── whatsapp.py      # Meta WhatsApp Cloud API webhook
 │   ├── core/
-│   │   └── config.py         # Pydantic Settings (env vars)
+│   │   ├── config.py        # Pydantic Settings (env vars)
+│   │   ├── constants.py     # Shared constants
+│   │   └── pii_shield.py    # Regex-based PII masking (512MB RAM friendly)
 │   ├── db/
-│   │   ├── mongodb.py        # Async Motor client + indexes
+│   │   ├── mongodb.py       # Async Motor client + indexes
 │   │   ├── pinecone_client.py # Pinecone Serverless init
 │   │   └── supabase_client.py # Supabase PostgreSQL client
-│   └── rag/
-│       ├── graph.py          # ⭐ 11-Node LangGraph StateGraph
-│       ├── routes.py         # Chat endpoints + SSE streaming
-│       ├── embedder.py       # Jina v3 MRL embeddings
-│       └── chunker.py        # Markdown + recursive splitting
+│   ├── rag/
+│   │   ├── chunker.py       # Markdown + parent-child splitting
+│   │   ├── daily_insight_agent.py # Scheduled insight digest generator
+│   │   ├── embedder.py      # Jina v3 MRL embeddings
+│   │   ├── graph.py         # ⭐ 11-Node LangGraph StateGraph
+│   │   ├── parser.py        # LlamaParse + PyMuPDF document parsing
+│   │   ├── routes.py        # Chat endpoints + SSE streaming
+│   │   ├── sync.py          # SHA-256 idempotent corpus sync
+│   │   └── whatsapp_prompts.py # Prompts for WhatsApp responses
+│   ├── tools/
+│   │   └── stock_tool.py    # Live market data tool
+│   └── utils/
+│       └── email_sender.py  # Email delivery helper
+├── tests/
+│   └── test_pii_shield.py   # PII masking unit tests
 ├── frontend/
 │   ├── src/
 │   │   ├── pages/            # Landing, Dashboard, Admin, AuthCallback
@@ -302,7 +319,7 @@ agentic-rag-financial-parser/
 **Ambuj Kumar Tripathi**
 GenAI Engineer & RAG Systems Specialist | LLMOps
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/ambuj-kumar-tripathi/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/ambuj-tripathi-042b4a118/)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat-square&logo=github)](https://github.com/Ambuj123-lab)
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit-34A853?style=flat-square&logo=google-chrome&logoColor=white)](https://ambuj-ai-portfolio.vercel.app/)
 
@@ -322,4 +339,3 @@ Due to the integration of **PyMuPDF** (which is licensed under AGPL-3.0) for hig
 <sub>Built with 🧠 LangGraph • ⚡ FastAPI • ⚛️ React • 🔍 Pinecone • 🐘 Supabase • 🍃 MongoDB • 🔴 Redis</sub>
 
 </div>
-<parameter name="Complexity">7

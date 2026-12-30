@@ -1,5 +1,7 @@
 # pxx 2.0 - local-first AI coding agent runtime
 
+> **Status (2026-12-29):** active. v2 line current on PyPI; DESIGN-ROADMAP.md is the execution contract.
+
 [![CI](https://github.com/cdnwetzel/pxx/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/cdnwetzel/pxx/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/pxx-orchestrator)](https://pypi.org/project/pxx-orchestrator/)
 [![Python](https://img.shields.io/pypi/pyversions/pxx-orchestrator)](https://pypi.org/project/pxx-orchestrator/)

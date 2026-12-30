@@ -38,7 +38,7 @@
 
 ## 🗺️ The Repository Map
 
-This repository is a structured exploration of computational mathematics: 36 projects in C, C++, Python,
+This repository is a structured exploration of computational mathematics: projects in C, C++, Python,
 JavaScript, Java and Go, grouped below by the area of mathematics they explore. Every project has a
 `project.yaml` manifest, and this index is generated from those manifests.
 
@@ -82,6 +82,7 @@ explains the task runner and the manifests.
 | **Buddhabrot**<br>[`Math_Chaos/Buddhabrot_Computation`](Math_Chaos/Buddhabrot_Computation) | Multithreaded offline renderer of Buddhabrot orbit-density images: samples starting points near hint orbits, accumulates the orbits of escaping points per pixel and histogram-equalises the result into a BMP. | C++ · Make | [page](https://docs-math.vercel.app/math-chaos/buddhabrot-computation/) |
 | **Chaos Dotter**<br>[`Math_Chaos/Chaos_Dotter`](Math_Chaos/Chaos_Dotter) | A browser demo of the chaos game: a point repeatedly jumps a chosen fraction of the way toward a random vertex of a regular polygon, revealing Sierpinski-like fractals. | JavaScript, HTML · none (browser) | [page](https://docs-math.vercel.app/math-chaos/chaos-dotter/) |
 | **Chaos Patterns**<br>[`Math_Chaos/Chaos_Patterns`](Math_Chaos/Chaos_Patterns) | Five small programs: a Barnsley fern, a Burning Ship renderer, a Mandelbrot renderer and a chaos-game Sierpinski triangle that write PPM images, and a Tinkerbell map plotted with OpenGL. | C++ · CMake | [page](https://docs-math.vercel.app/math-chaos/chaos-patterns/) |
+| **L-systems**<br>[`Math_Chaos/L_Systems`](Math_Chaos/L_Systems) | Plants and curves that grow from a few rewriting rules: snowflakes, dragons, a Penrose tiling, trees and flowers in space. Write your own rules in a text file and watch them grow while you edit. | C++ · CMake | [page](https://docs-math.vercel.app/math-chaos/l-systems/) |
 | **Mandelbrot Coloring**<br>[`Mandelbrot/Mandelbrot-Coloring`](Mandelbrot/Mandelbrot-Coloring) | An SFML 3 viewer that renders the Mandelbrot set tile by tile on all CPU threads, with six colour schemes, smooth colouring, supersampling, drag and wheel navigation, a system-font overlay, CMake presets and clang-tidy and clang-format targets. | C++ · CMake | [page](https://docs-math.vercel.app/mandelbrot/coloring/) |
 | **Mandelbrot Fractal Generator (web)**<br>[`Mandelbrot/Fractal-gh`](Mandelbrot/Fractal-gh) | A dependency-free browser app that draws the Mandelbrot set in Web Workers, coarse pass first, with smooth colouring, several colour schemes, drag, wheel, box and pinch zoom, shareable links and fullscreen. | JavaScript, HTML, CSS · none (browser) | [page](https://docs-math.vercel.app/mandelbrot/fractal-gh/) |
 | **Mandelbrot Set Explorer**<br>[`Mandelbrot/Mandelbrot-set-explorer`](Mandelbrot/Mandelbrot-set-explorer) | A Tkinter explorer that computes Mandelbrot escape counts (whole and smooth) with NumPy in background worker processes and colours them with random and preset palettes; click, drag, wheel and box zoom, history, status bar and palette files. | Python · pip | [page](https://docs-math.vercel.app/mandelbrot/mandelbrot-explorer/) |
@@ -157,6 +158,12 @@ explains the task runner and the manifests.
 | **dnslib**<br>[`Encoder_Decoder/dnslib`](Encoder_Decoder/dnslib) | A C++20 library that maps DNS wire-format messages (header, questions, EDNS(0) and many resource-record types including DNSSEC, with name compression and loop-proof decompression) to C++ values and back, plus a toy UDP and TCP server, a dig-like query tool, a benchmark and fuzz tests. | C++ · CMake | [page](https://docs-math.vercel.app/encoder-decoder/dnslib/) |
 | **Fourier Epicycles**<br>[`Signal_Processing/Fourier_Epicycles`](Signal_Processing/Fourier_Epicycles) | Draw any closed shape and watch rotating circles, one on the rim of the other, draw it again. Choose how many circles to keep, see the error that is left, and save the result as an animated SVG. | C++ · CMake | [page](https://docs-math.vercel.app/signal-processing/fourier-epicycles/) |
 | **JPEG Encoder and Decoder**<br>[`Encoder_Decoder/image_en-decoding`](Encoder_Decoder/image_en-decoding) | A dependency-free C++17 JPEG codec - a baseline, extended and progressive Huffman JPEG decoder that writes BMP and a baseline JFIF encoder that reads 24-bit BMP - implementing the DCT, quantisation, Huffman coding and YCbCr. | C++ · Make | [page](https://docs-math.vercel.app/encoder-decoder/img-encoding/) |
+
+### Probability and statistics
+
+| Project | What it is | Stack | Docs |
+| --- | --- | --- | --- |
+| **Random Walks**<br>[`Probability/Random_Walks`](Probability/Random_Walks) | Chance, one step at a time. Watch thousands of walkers wander off, balls fall through a Galton board into a bell curve, and averages settle down, and compare each with what theory predicts. | C++ · CMake | [page](https://docs-math.vercel.app/probability/random-walks/) |
 
 <!-- project-index:end -->
 

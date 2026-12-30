@@ -46,6 +46,25 @@ git clone https://github.com/ruodou233/free-token-eggs.git ~/.workbuddy/skills/f
 
 也可用 `~/.codex/skills/` 或 `~/.claude/skills/`。
 
+<!-- skill-support -->
+<a id="skill-help"></a>
+
+## 联系与反馈
+
+> 我在用[错误乱码](https://github.com/ruodou233#找到我)免费分享的「[免费 AI 额度领鸡蛋](https://github.com/ruodou233/free-token-eggs)」。有建议、需要帮助，或者想定制新功能，都可以让 AI 帮你[反馈](https://github.com/ruodou233/free-token-eggs/issues/new)或提交 PR。
+
+<details>
+<summary>联系方式和更新设置</summary>
+
+小红书「错误乱码」 · 微信公众号「能工智人错误乱码」 · B 站「若逗道人」
+
+模型或外部服务可能另行收费。
+
+[版本](https://github.com/ruodou233/free-token-eggs/tags) · [更新说明](https://github.com/ruodou233/free-token-eggs/releases)　发现新版时，助手会简述变化，问你要不要更新。平时不额外提示版本。想自动检查，可以告诉助手“以后用时帮我查新版”。说“不再提示和检查”即可关闭。支持 Python 3.9+ 的助手可在技能目录运行 `python3 -I scripts/skill_update.py --online`，读取 GitHub 公开版本清单，缓存 24 小时。GitHub 能看到请求来源。脚本不上传对话或本地文件，也不自动安装。
+
+</details>
+<!-- /skill-support -->
+
 ## License
 
 MIT

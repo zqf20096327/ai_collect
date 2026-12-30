@@ -1,5 +1,7 @@
 # Qwen Code CLI Starter
 
+> Автор: [Станислав Сорока](https://stas-sor.ru/) — разработка Telegram-ботов, API-интеграций и автоматизация бизнеса на Python.
+
 Минимальный шаблон для запуска `Qwen Code CLI` как coding agent через OpenAI-compatible API.
 
 Главная идея: папка `qwen_free_cli` добавляется внутрь любого проекта, а `Qwen Code` запускается из нее и работает с файлами родительского проекта.

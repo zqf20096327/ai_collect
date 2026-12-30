@@ -1,180 +1,193 @@
-```
-  _____ _           _   _    _
- / ____| |         | | | |  | |
-| |    | |__   __ _| |_| |__| | ___ _ __ _ __ ___   ___  ___
-| |    | '_ \ / _` | __|  __  |/ _ \ '__| '_ ` _ \ / _ \/ __|
-| |____| | | | (_| | |_| |  | |  __/ |  | | | | | |  __/\__ \
- \_____|_| |_|\__,_|\__|_|  |_|\___|_|  |_| |_| |_|\___||___/
+<p align="center">
+  <a href="https://chathermes.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/chathermes-hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/chathermes-hero-light.svg" />
+      <img src="assets/chathermes-hero-light.svg" alt="ChatHermes: Open-source multi-tenant Hermes Agent SaaS" width="100%" />
+    </picture>
+  </a>
+</p>
 
-         a coworker, not a chatbot · v1.0.0 · agpl + attribution
-```
+<p align="center">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-AGPL_3.0_+_Attribution-amber.svg?style=flat-square" alt="License" /></a>
+  <a href="https://github.com/kwkuh/chathermes/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kwkuh/chathermes/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
+  <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/Hermes_Agent-v1.1.2+-9333ea?style=flat-square" alt="Hermes Agent v1.1.2+" /></a>
+  <img src="https://img.shields.io/badge/Bun-1.3+-fbf0df?style=flat-square&logo=bun&logoColor=14151a" alt="Bun" />
+  <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/SQLite-Single_File-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+</p>
 
-# ChatHermes — build your own Hermes Agent SaaS
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#hermes-agent-v112-compatibility">Hermes v1.1.2</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#tech-stack--providers">Tech Stack</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#docker-compose">Docker</a> ·
+  <a href="#environment-variables">Environment</a> ·
+  <a href="#license">License</a>
+</p>
 
-> Open-source, **self-hosted**, multi-tenant SaaS boilerplate on top of [Nous Research's Hermes Agent](https://github.com/NousResearch/hermes-agent). Clone it, run one command, and you have a working agent platform: auth, billing, tools, memory, and a dedicated agent per paying user.
+---
 
-> **Searching for `hermes-agent`?** This is the production reference: a multi-tenant SaaS that provisions a dedicated Hermes Agent instance per paying user, runs a shared Hermes Agent proxy for free users, and ships 14 real chat-time tools that integrate with the Hermes Agent runtime.
+**ChatHermes** is an open-source, self-hosted, multi-tenant SaaS boilerplate built on [Nous Research's Hermes Agent](https://github.com/NousResearch/hermes-agent). Everything the hosted product at [chathermes.com](https://chathermes.com) runs on is in this repository: magic-link auth, Stripe subscriptions and credit packs, 14 real chat-time tools, persistent memory, vibe coding with public preview URLs (`/p/<slug>`), Telegram connectors, a REST API with OpenAPI, outbound HMAC webhooks, and an admin dashboard.
 
-**Start your own agent startup on it, or self-host it for your team.** Everything the hosted product runs on is in this repo — no "open core" holdback. Magic-link auth, Stripe subscriptions and credit packs, 14 working tools, persistent memory, vibe coding with public preview URLs, a Telegram connector, a REST API with OpenAPI, outbound webhooks, and an admin dashboard.
+> No PostgreSQL, no Redis, no Kafka. One SQLite file, three Bun processes. Runs on a $5 VPS or deploys one-click to Hetzner Cloud.
 
-```bash
-git clone https://github.com/kwkuh/chathermes.git && cd chathermes
-./bin/install.sh && ./bin/start.sh     # one command each — running in ~3 min
-```
+---
 
-No PostgreSQL, no Redis, no Kafka. One SQLite file, three Bun processes. Deploy it to a $5 VPS, or [one-click it to Hetzner](./INSTALL.md) from the admin panel.
+## Hermes Agent v1.1.2+ Compatibility
 
-For the end-user pitch: drop a task, close the tab, come back to a finished thing — research, drafts, code, monitoring — pushed to your Telegram, deployed to a public URL, persisted in memory.
+ChatHermes automatically tracks upstream [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent/releases) via `GET /api/system/hermes-version` (supporting semver tags such as **`v1.1.2`**). Key upstream capabilities you get out of the box when pulling `nousresearch/hermes-agent:stable`:
 
-This repo is the source of [chathermes.com](https://chathermes.com). Self-host under [the ChatHermes Open Source License](./LICENSE.md), or [skip the setup](https://chathermes.com) and use the managed version.
+- **Official Stable Docker Image**: Pull `nousresearch/hermes-agent:stable` for per-user tenant containers.
+- **Faster Gateway & Long Chats**: Concurrent-read WebSocket lane for `session.info`, faster chat switching, and improved context compression.
+- **Safer Agent Execution**: Guarded file-write approval diffs, pending memory change review dialogs, and repeatable scheduled task offers.
+- **Cross-Machine & Desktop Ecosystem**: Native desktop apps (macOS, Windows, Linux), cross-machine group chats, and an expanded plugin catalog.
 
-```
-A chatbot is a calculator. ChatHermes is a coworker.
-```
-
-[![License: ChatHermes OSL (AGPL + Attribution)](https://img.shields.io/badge/license-AGPL_3.0_+_Attribution-amber.svg)](./LICENSE.md)
-[![Built on Hermes Agent](https://img.shields.io/badge/built_on-Hermes_Agent-9333ea.svg)](https://github.com/NousResearch/hermes-agent)
-[![Hosted](https://img.shields.io/badge/hosted-chathermes.com-2B2B29.svg)](https://chathermes.com)
+---
 
 ## Features
 
-### 14 chat-time tools (all real, no mockups)
-`web_search` (5-tier fallback) · `browse` · `fetch_url` · `github_repo` · `news_search` · `weather` · `wikipedia` · `save_memory` · `recall_memory` · `telegram_send` · `run_js` · `generate_image` (Replicate Flux) · `analyze_image` (Gemini/GPT-4o vision) · `dispatch_subagent` (delegate to Hermes 4/Claude/GPT-5)
+- **Multi-Tenant Agent Runtime**: Dedicated Hermes Agent container per paying user (Docker / Hetzner Cloud) with automatic idle hibernation and instant wake-on-chat, plus a shared multi-model proxy for free users.
+- **Multi-Model Routing**: Hermes 4 (405B/70B), Hermes Agent, Claude, GPT, and Gemini with per-model credit rates configurable from the admin panel.
+- **14 Built-In Chat Tools**: Web search, page browsing, GitHub, persistent memory, Telegram, JS execution, image generation (Replicate), and more.
+- **Vibe Coding + Instant Publish**: Generate interactive web apps in chat and publish them directly to `/p/<slug>`.
+- **Zero-Friction Auth & Billing**: Passwordless magic-link login (Resend), Stripe subscription tiers + credit packs, and browser-based first-run setup wizard (`/setup`).
+- **Developer Platform**: Public REST API (`/api/v1/*`) with OpenAPI spec, HMAC-signed outbound webhooks, and full admin console (`/admin`).
 
-### Multi-model chat
-Hermes 4 (405B + 70B), Hermes 3, Hermes Agent, Claude Sonnet 4.6, GPT-5, Gemini 3.1 Pro, Step 3.5 Flash, and more. Bring your own keys.
+---
 
-### Hermes Agent integration
-- **Shared agent proxy** — Bun OpenAI-compatible proxy on `:19002` for all free-tier users
-- **Private agent provisioning** — Pro plan auto-spawns a dedicated Hetzner Cloud server per user (gated mode by default — admin must approve each spawn)
-- **Native Hermes Agent** support when you install `nous-hermes-agent` locally
+## Architecture
 
-### Vibe coding
-"Build me a landing page for X" → multi-file fullstack project → live partial-HTML render → publish to public URL at `/p/<slug>`. 6 starter templates. Per-plan project quotas.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/chathermes-arch-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/chathermes-arch-light.svg" />
+    <img src="assets/chathermes-arch-light.svg" alt="ChatHermes System Architecture" width="100%" />
+  </picture>
+</p>
 
-### Conversion-focused billing
-Hero ("You're sharing. Your agent shouldn't be.") · 3-card pricing with Pro emphasized · feature comparison table · 6-question FAQ · trust bar · invoice PDF download · Stripe Checkout + Customer Portal.
+---
 
-### Mobile super-app interface
-Bottom tab bar (Chat / Build / Memory / Plan / More) · bottom sheet for secondary nav · thumb-zone composer · safe-area inset support.
+## Tech Stack & Providers
 
-### Cinematic /introducing demo
-17-chapter video-style walkthrough at `/introducing` with:
-- Pre-generated MP3 narration (en-GB-RyanNeural via edge-tts — free, cinematic British male)
-- Netflix-style subtitles
-- Procedural Web Audio backsound (Cm7 pad + 75 BPM sub-pulse + FM bell pings)
-- Self-record button (MediaRecorder + getDisplayMedia → download as WebM)
+### Core Stack
 
-### Power features
-- 18 transactional email templates via Resend
-- Public REST API at `/api/v1/*` with Bearer auth + OpenAPI 3.0.3
-- Outbound webhooks with HMAC + 3-attempt exponential backoff
-- Magic-link auth (no passwords)
-- Admin dashboard (users · tenants · LLM providers · email · Hetzner Cloud · Private Agents · billing · audit trail)
-- CLI with 13 admin operations
-- Built-in PWA, status page, Cmd+K search, auto-refresh polling everywhere
+<table>
+  <tr>
+    <td align="center" width="100"><a href="https://github.com/NousResearch/hermes-agent"><img src="assets/stack/nous.png" width="44" height="44" alt="Hermes Agent" /></a><br/><strong>Hermes Agent</strong><br/><sub>v1.1.2+ Runtime</sub></td>
+    <td align="center" width="100"><a href="https://nextjs.org"><img src="assets/stack/nextjs.png" width="44" height="44" alt="Next.js 16" /></a><br/><strong>Next.js 16</strong><br/><sub>Web &amp; SSR</sub></td>
+    <td align="center" width="100"><a href="https://react.dev"><img src="assets/stack/react.png" width="44" height="44" alt="React 19" /></a><br/><strong>React 19</strong><br/><sub>UI</sub></td>
+    <td align="center" width="100"><a href="https://www.typescriptlang.org"><img src="assets/stack/typescript.png" width="44" height="44" alt="TypeScript" /></a><br/><strong>TypeScript</strong><br/><sub>Type Safety</sub></td>
+    <td align="center" width="100"><a href="https://tailwindcss.com"><img src="assets/stack/tailwindcss.png" width="44" height="44" alt="Tailwind CSS" /></a><br/><strong>Tailwind 4</strong><br/><sub>Styling</sub></td>
+    <td align="center" width="100"><a href="https://bun.sh"><img src="assets/stack/bun.png" width="44" height="44" alt="Bun" /></a><br/><strong>Bun</strong><br/><sub>Runtime</sub></td>
+    <td align="center" width="100"><a href="https://hono.dev"><img src="assets/stack/hono.png" width="44" height="44" alt="Hono" /></a><br/><strong>Hono</strong><br/><sub>API Server</sub></td>
+    <td align="center" width="100"><a href="https://www.sqlite.org"><img src="assets/stack/sqlite.png" width="44" height="44" alt="SQLite" /></a><br/><strong>SQLite</strong><br/><sub>bun:sqlite</sub></td>
+    <td align="center" width="100"><a href="https://www.docker.com"><img src="assets/stack/docker.png" width="44" height="44" alt="Docker" /></a><br/><strong>Docker</strong><br/><sub>Tenants</sub></td>
+  </tr>
+</table>
 
-## Quick start
+### AI Models, Channels & Ecosystem Providers
+
+<table>
+  <tr>
+    <td align="center" width="112"><a href="https://openai.com"><img src="assets/stack/openai.png" width="44" height="44" alt="OpenAI" /></a><br/><strong>OpenAI</strong><br/><sub>GPT Models</sub></td>
+    <td align="center" width="112"><a href="https://www.anthropic.com"><img src="assets/stack/claude.png" width="44" height="44" alt="Claude" /></a><br/><strong>Claude</strong><br/><sub>Anthropic</sub></td>
+    <td align="center" width="112"><a href="https://deepmind.google/technologies/gemini/"><img src="assets/stack/gemini.png" width="44" height="44" alt="Gemini" /></a><br/><strong>Gemini</strong><br/><sub>Google AI</sub></td>
+    <td align="center" width="112"><a href="https://core.telegram.org/bots"><img src="assets/stack/telegram.png" width="44" height="44" alt="Telegram" /></a><br/><strong>Telegram</strong><br/><sub>Bot Channel</sub></td>
+    <td align="center" width="112"><a href="https://stripe.com"><img src="assets/stack/stripe.png" width="44" height="44" alt="Stripe" /></a><br/><strong>Stripe</strong><br/><sub>Billing</sub></td>
+    <td align="center" width="112"><a href="https://resend.com"><img src="assets/stack/resend.png" width="44" height="44" alt="Resend" /></a><br/><strong>Resend</strong><br/><sub>Magic Links</sub></td>
+    <td align="center" width="112"><a href="https://replicate.com"><img src="assets/stack/replicate.png" width="44" height="44" alt="Replicate" /></a><br/><strong>Replicate</strong><br/><sub>Image Gen</sub></td>
+    <td align="center" width="112"><a href="https://www.hetzner.com/cloud"><img src="assets/stack/hetzner.png" width="44" height="44" alt="Hetzner Cloud" /></a><br/><strong>Hetzner</strong><br/><sub>1-Click Cloud</sub></td>
+  </tr>
+</table>
+
+---
+
+## Quick Start
+
+### Option 1: One-Command Install (Recommended, ~3 min)
+
+Requires **Bun >= 1.3** and **Node >= 22** (for Next.js build):
 
 ```bash
 git clone https://github.com/kwkuh/chathermes.git
 cd chathermes
-./bin/install.sh      # → setup wizard + deps + build + smoke test
-./bin/start.sh        # → boots all 3 services
-# -> open http://localhost:7000
+./bin/install.sh
+./bin/start.sh
 ```
 
-Or with Docker — one image, one volume, works anywhere a container runs:
+Open `http://localhost:7000`. If you skipped Resend during setup, magic login links print directly to the orchestrator console.
+
+Useful scripts:
 
 ```bash
-cp orchestrator/.env.example .env    # set SESSION_SECRET + one LLM key
+./bin/health.sh   # Check web, orchestrator, proxy, and SQLite health
+./bin/stop.sh     # Stop all three services cleanly
+```
+
+### Option 2: Docker Compose (Single Container, Single Volume)
+
+Works out of the box on Coolify, Dokploy, Portainer, CapRover, or any VPS:
+
+```bash
+git clone https://github.com/kwkuh/chathermes.git
+cd chathermes
+cp orchestrator/.env.example .env
+# Fill in SESSION_SECRET (openssl rand -hex 32) and at least one LLM API key
 docker compose up -d
 ```
 
-On macOS port 7000 belongs to AirPlay Receiver; use `WEB_PORT=7600 docker compose up -d`.
+Open `http://localhost:7000` and complete the browser setup wizard at `/setup`.
 
-Sign in with any email. Magic link prints to orchestrator log if you skipped Resend. Done.
+### Option 3: One-Click Deploy to Hetzner Cloud
 
-```bash
-./bin/health.sh       # check everything is running
-./bin/stop.sh         # shut down
-```
-
-Requires Bun >= 1.3 (or just Docker). For systemd, production hardening, and HTTPS: see [INSTALL.md](./INSTALL.md).
-
-**Deploy it anywhere.** The admin panel one-clicks to Hetzner, but nothing is tied to it — the same cloud-init block works as user data on DigitalOcean, Vultr, Linode, Scaleway, OVH, AWS, Google Cloud, Azure, Oracle Cloud, and Contabo. Container platforms read the Dockerfile directly: Coolify, Dokploy, Railway, Render, Fly.io, CapRover, Portainer, or plain Kubernetes. Copy-paste blocks for each are on [/install](https://chathermes.com/install).
-
-See [INSTALL.md](./INSTALL.md) for production setup (HTTPS, Stripe, Resend domain, Hermes Agent native).
-
-## Stack
-
-- **Web**: Next.js 16, Turbopack, Tailwind 4, Motion, react-markdown — port 7000
-- **Orchestrator**: Hono on Bun, SQLite via bun:sqlite — port 7010
-- **Hermes proxy**: Bun, OpenAI-compatible — port 19002
-
-No PostgreSQL, no Redis, no Kafka. Single SQLite file for everything.
-
-## Configuration
-
-ChatHermes reads everything from environment variables — see [`orchestrator/.env.example`](./orchestrator/.env.example).
-
-**Minimum required:**
-- `PUBLIC_BASE_URL` — your install's public URL
-- `SESSION_SECRET` — auto-generated by `bin/setup.sh`
-- One of: `NOUS_API_KEY`, `LLM_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, etc.
-
-**Optional but recommended:**
-- `RESEND_API_KEY` + verified domain for email
-- `STRIPE_*` keys for billing
-- `CHATHERMES_MODEL_RATES` JSON for per-model credit pricing
-- `HETZNER_API_TOKEN` for one-click and private agent deploys
-- `REPLICATE_API_TOKEN` for image generation tool
-- `GEMINI_API_KEY` for vision analysis tool
-
-**No credentials are bundled with this repo. You configure your own.**
-
-## Self-host vs Cloud
-
-The code is the same. The infrastructure isn't.
-
-| | This repo (self-host) | [chathermes.com](https://chathermes.com) |
-|---|---|---|
-| Setup time | 5 min with Docker | 30 sec (sign in) |
-| LLM API keys | bring your own | pre-pooled |
-| Hermes Agent native | install yourself (5 GB) | pre-installed |
-| Email | BYO Resend + DNS | verified domain |
-| Public preview | `your-domain.com/p/<slug>` | `chathermes.com/p/<slug>` |
-| Private agent provisioning | works with **your** Hetzner token | works with our Hetzner pool |
-| Backups | DIY (cron) | included, off-site |
-| Updates | `git pull` | automatic |
-| What you bring | servers + keys + time | email + a credit card |
-| **License** | [ChatHermes OSL](./LICENSE.md) — AGPL + Required Attribution | hosted service |
-
-We genuinely want you to self-host. The hosted version pays our team to operate the cloud-only infrastructure. See [docs/CLOUD_FEATURES.md](./docs/CLOUD_FEATURES.md) for the full split.
-
-## License
-
-[ChatHermes Open Source License v1.0](./LICENSE.md) — based on AGPL-3.0 with a Required Attribution Addendum:
-
-- Use, modify, redistribute. Sell hosting if you want.
-- Run it commercially.
-- **DO NOT** strip the visible "Powered by ChatHermes" link from the UI.
-- **DO NOT** remove the `X-Powered-By: ChatHermes` HTTP header.
-- **DO NOT** use the name "ChatHermes" or our mascot for your fork.
-
-The runtime guard refuses to start the orchestrator if the attribution module is tampered with. That's a feature, not a bug.
-
-## Contributing
-
-PRs welcome. By contributing you agree your work is licensed under the [ChatHermes Open Source License](./LICENSE.md). See [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## Built on
-
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research — the autonomous-agent runtime that makes ChatHermes possible
-- [Hermes 4](https://huggingface.co/NousResearch) — Llama-based open-weights model family
-- [Hono](https://hono.dev), [Bun](https://bun.sh), [Next.js](https://nextjs.org)
-- [Resend](https://resend.com), [Stripe](https://stripe.com), [Tailwind CSS](https://tailwindcss.com)
+Open `/deploy/hetzner` in your running instance or see [`INSTALL.md`](INSTALL.md) for the API call, manual step-by-step instructions, Nginx + Certbot HTTPS config, and systemd units.
 
 ---
 
-Made by [@kwkuh](https://x.com/kwkuh) & [@supercryptolord](https://x.com/supercryptolord) in Jakarta. Thanks to Nous Research for shipping Hermes Agent in the open.
+## Environment Variables
+
+Templates live in [`orchestrator/.env.example`](orchestrator/.env.example) and [`web/.env.example`](web/.env.example).
+
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `PUBLIC_BASE_URL` | Yes | Canonical public URL of your instance |
+| `SESSION_SECRET` | Yes | Cookie signing secret (`openssl rand -hex 32`) |
+| `DATA_ROOT` | Yes | Directory for SQLite DB and tenant workspaces |
+| `NOUS_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` | Yes (any 1) | Upstream LLM provider key |
+| `ADMIN_EMAILS` | No | Comma-separated emails granted `/admin` access (fail-closed if empty) |
+| `RESEND_API_KEY`, `RESEND_FROM` | No | Sends magic-link login emails (prints to logs if omitted) |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | No | Enables Stripe subscriptions and credit packs |
+| `ENGINE_IMAGE` | No | Tenant image (default `nousresearch/hermes-agent:stable` or custom engine) |
+| `HETZNER_API_TOKEN` | No | Enables one-click private agent server provisioning on Hetzner |
+| `REPLICATE_API_TOKEN` | No | Enables the built-in image generation chat tool |
+
+---
+
+## Project Structure
+
+```text
+chathermes/
+├── assets/                   # Dual-theme hero, architecture SVGs & 17 official PNG stack logos
+├── bin/                      # One-command install.sh, setup.sh, start.sh, stop.sh, health.sh
+├── deploy/                   # Systemd units & cloud-init deployment manifests
+├── docs/                     # Architecture & design documentation
+├── orchestrator/             # Bun + Hono backend, SQLite DB, auth, Stripe, tools & Hermes proxy
+├── web/                      # Next.js 16 + React 19 + Tailwind 4 frontend & /p/<slug> previews
+├── ui/                       # Per-tenant project workspace UI
+├── docker-compose.yml        # Single-container, single-volume Docker deployment
+├── INSTALL.md                # Full installation guide (Local, Hetzner, Manual, Nginx/HTTPS)
+└── LICENSE.md                # ChatHermes Open Source License v1.0 (AGPL-3.0 + Attribution)
+```
+
+---
+
+## Contributing
+
+Contributions and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for guidelines.
+
+## License
+
+Released under the **ChatHermes Open Source License v1.0** (AGPL-3.0 + Required Attribution). See [`LICENSE.md`](LICENSE.md) and [`NOTICE.md`](NOTICE.md) for full terms.

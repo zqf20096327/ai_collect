@@ -4,9 +4,20 @@
 
 [![CI](https://github.com/jonidimo/sfoltire/actions/workflows/ci.yml/badge.svg)](https://github.com/jonidimo/sfoltire/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/jonidimo/sfoltire)](https://github.com/jonidimo/sfoltire/releases) [![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE) ![rustls, zero OpenSSL](https://img.shields.io/badge/Rust-rustls%20%C2%B7%20zero--OpenSSL-orange?logo=rust) [![Benchmark Dossier](https://img.shields.io/badge/Benchmark%20Dossier-interactive-blue)](https://jonidimo.github.io/sfoltire/)
 
-A 100% offline Rust **Context Gateway**, **4-Leg Hybrid RAG**, and **Bi-Temporal Truth Ledger v2.1** built on PostgreSQL 17 (`pgvector`). It keeps long autonomous coding and multimodal agent sessions alive on a single consumer GPU (e.g. RTX 3090, 24 GB) where KV-cache limits (`106K–131K` tokens) otherwise crash with `HTTP 400 context_length_exceeded`.
+Think of your local AI's context window as a **small desk**: once long coding chats, file reads, and tool outputs pile up (`106K–131K` tokens on a 24 GB GPU), the desk overflows and your session crashes with `HTTP 400 context_length_exceeded`.
 
-**Quickstart:** `docker compose up -d` (Linux/macOS) · `irm https://raw.githubusercontent.com/jonidimo/sfoltire/main/scripts/install.ps1 | iex` (Windows) — then open `http://localhost:8083`.
+**sfoltire** sits transparently between **Your AI App → `sfoltire (:8083)` → Your Local AI**, paired with a local PostgreSQL 17 **filing cabinet** and a lightweight local **embedder**. As conversations grow, it neatly files older turns away with compact index cards, pulls exact lines or verified facts back onto the desk on demand, and keeps multi-hour coding sessions fast — 100% offline.
+
+**1-Line Install (press `Enter` once to auto-install & launch, or `m` for the full menu):**
+- **Linux / macOS:**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/jonidimo/sfoltire/main/scripts/install.sh | bash
+  ```
+- **Windows (PowerShell — no Docker, no Admin needed):**
+  ```powershell
+  irm https://raw.githubusercontent.com/jonidimo/sfoltire/main/scripts/install.ps1 | iex
+  ```
+Then open `http://127.0.0.1:8083` and paste `http://127.0.0.1:8083/v1` into your AI app.
 
 <p align="center"><img src="docs/assets/benchmarks-hero.svg" alt="sfoltire v0.2.0: B5 overflow survival 8/8 vs 0/8 and B2 peak context reduction" width="900"></p>
 <p align="center"><img src="docs/assets/benchmarks-retrieval-counting.svg" alt="sfoltire v0.2.0: B6 retrieval progression to R@5 1.000 and OOLONG exact counting 30/30 vs 0/30" width="900"></p>
@@ -14,7 +25,7 @@ A 100% offline Rust **Context Gateway**, **4-Leg Hybrid RAG**, and **Bi-Temporal
 
 **Zero manual DB setup:**
 - **Windows:** the 1-line installer bundles a user-space portable **PostgreSQL 17 + precompiled `pgvector`** (no Docker, no Administrator rights — auto-started and cleanly stopped by the tray app like an embedded DB).
-- **Linux / macOS:** run `docker compose up -d` (pulls the gateway, PostgreSQL 17 + `pgvector`, and the lightweight multi-arch `Harrier-OSS-0.6B` ONNX INT8 embedder, ~373 MB weights vs ~2.3 GB `bge-m3` TEI).
+- **Linux / macOS:** the 1-line installer sets up the prebuilt Docker Compose stack (gateway, PostgreSQL 17 + `pgvector`, and the ~373 MB multi-arch `Harrier-OSS-0.6B` ONNX INT8 embedder, handling fresh Ubuntu Docker socket permissions & Compose v2 automatically) or a native `~/.local/bin/sfoltire` + local PostgreSQL 17 (`apt`/`dnf`/`pacman` or macOS Homebrew). For manual `git clone` + Docker Compose, see [Quickstart](#quickstart-zero-manual-db-setup) below.
 
 <details>
 <summary><strong>Why PostgreSQL 17 instead of SQLite?</strong></summary>
@@ -72,25 +83,22 @@ Measured on an RTX 3090 (24 GB) with **Qwen4-35B-A3B** (TabbyAPI EXL3, `131,072`
 
 ## Quickstart (Zero Manual DB Setup)
 
-**Windows 10 / 11 / LTSC (PowerShell)** — detects Docker/WSL, PostgreSQL, local LLM ports, and coding harnesses, verifies release SHA-256, and offers a numbered menu (**[1] Full Native Install** — portable PostgreSQL 17 + precompiled `pgvector` under `%LOCALAPPDATA%\Programs\sfoltire`, no Docker and no Admin rights; **[2] Full Docker Stack**; native binary + tray only, harness integration, local embedder picker, WSL2 + Docker Engine helper on older Windows builds, and **[u] Uninstall**):
-
-```powershell
-irm https://raw.githubusercontent.com/jonidimo/sfoltire/main/scripts/install.ps1 | iex
-```
-
-**Linux / macOS** — same interactive menu (`docker compose` stack, native binary in `~/.local/bin`, harness integration, uninstall):
+**Linux / macOS (1-Enter Smart Installer)** — runs preflight checks (OS/arch, RAM/disk, Docker socket/Compose v2, PostgreSQL 17, local LLM ports, coding harnesses), verifies release SHA-256, and highlights the recommended setup. Press **`Enter`** to install & launch automatically (`--auto` for non-interactive runs), or press **`m`** (`--manual`) for the full menu (Docker stack, native `~/.local/bin` + `apt`/`dnf`/`pacman` or Homebrew `postgresql@17` + `pgvector` — see also [`packaging/macos/sfoltire.rb`](packaging/macos/sfoltire.rb) — harness integration, local embedder picker, update, and **`[u]` Uninstall**):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jonidimo/sfoltire/main/scripts/install.sh | bash
 ```
 
-**Docker Compose (any OS, pulls prebuilt `ghcr.io` images):**
+**Windows 10 / 11 / LTSC (PowerShell, 1-Enter Smart Installer)** — verifies release SHA-256 and recommends **Full Native Install** (portable PostgreSQL 17 + precompiled `pgvector` under `%LOCALAPPDATA%\Programs\sfoltire` + native tray app, no Docker and no Admin rights). Press **`Enter`** to install & launch automatically (`-Auto` non-interactively), or press **`m`** (`-Manual`) for the full menu (Full Native, Docker Stack, native binary + tray upgrade, local embedder picker, harness integration, WSL2 + Docker Engine helper on older builds, and **`[u]` Uninstall**):
+
+```powershell
+irm https://raw.githubusercontent.com/jonidimo/sfoltire/main/scripts/install.ps1 | iex
+```
+
+**Manual Docker Compose (any OS, pulls prebuilt `ghcr.io` images):**
 
 ```bash
-git clone https://github.com/jonidimo/sfoltire.git
-cd sfoltire
-cp .env.example .env   # set SFOLTIRE_UPSTREAM to your local LLM
-docker compose up -d
+git clone https://github.com/jonidimo/sfoltire.git && cd sfoltire && cp .env.example .env && docker compose up -d
 ```
 
 Open `http://localhost:8083` (Web UI) and point your coding agent at:
@@ -196,7 +204,7 @@ Set `"include_research_docs": true` on `POST /v1/index` or, with `"index_root": 
 | `POST` | `/v1/search`, `/v1/count`, `/v1/count/semantic`, `/v1/inspect` | 4-leg `DBSF` RAG, `count_exact`, `count_semantic`, AST inspect |
 | `GET` | `/v1/memory/{mem_id}` | Expand folded `mem:...` block |
 | `GET` / `POST` / `DELETE` | `/v1/truth`, `/v1/truth/adjudicate`, `/v1/truth/{id}/detail`, `/v1/truth/{id}`, `/v1/blackboard` | Truth Ledger `v2.1` queries, witness gating, blind adjudication, detail drawer, audited soft-revoke |
-| `GET` / `POST` / `PUT` | `/v1/settings`, `/v1/settings/test`, `/v1/activity`, `/v1/runtime`, `/v1/diagnostics`, `/v1/index`, `/v1/db/reset` | Live config, probes, activity, diagnostics, indexing, DB reset |
+| `GET` / `POST` / `PUT` | `/v1/settings`, `/v1/settings/test`, `/v1/upstreams`, `/v1/upstreams/{alias}`, `/v1/activity`, `/v1/runtime`, `/v1/diagnostics`, `/v1/index`, `/v1/db/reset` | Live config, probes, `.env` + hot-reload upstream management, activity, diagnostics, indexing, DB reset |
 
 ### MCP Server (`11` Tools — `stdio` & Streamable HTTP `/mcp`)
 
@@ -224,7 +232,54 @@ See [`.env.example`](.env.example). Common settings:
 - `SFOLTIRE_PRESERVE_PREFIX_BELOW_WATERMARK` (`true`), `SFOLTIRE_REFOLD_ACTIVATE_PCT` (`0.45`), `SFOLTIRE_REFOLD_KEEP` (`3`), `SFOLTIRE_REFOLD_STRIDE` (`3`)
 - `SFOLTIRE_LENGTH_RESCUE` (`true`), `SFOLTIRE_LENGTH_RESCUE_MAX_TOKENS` (`1600`), `SFOLTIRE_LOOP_BREAK` (`true` in Compose)
 - `SFOLTIRE_STREAM_IDLE_TIMEOUT_SECS` (`120`), `SFOLTIRE_LOOP_MAX_REASONING_CHARS` (`32000`), `SFOLTIRE_MAX_IMAGE_EDGE` (`1536`), `SFOLTIRE_MAX_VIDEO_TOKENS` (`3600`), `SFOLTIRE_KEEP_RECENT_VISUALS` (`6`)
-- `SFOLTIRE_WATCH`, `SFOLTIRE_INDEX_ALLOWLIST`, `SFOLTIRE_MCP_MAX_CONNS`, `SFOLTIRE_CLEAN_ALIAS`, `SFOLTIRE_HANZI_BAN`
+- `SFOLTIRE_WATCH`, `SFOLTIRE_INDEX_ALLOWLIST`, `SFOLTIRE_RETENTION_DAYS` (`0`), `SFOLTIRE_MCP_MAX_CONNS`, `SFOLTIRE_CLEAN_ALIAS`, `SFOLTIRE_HANZI_BAN`
+
+### Multi-Upstream Routing (`/u/<alias>/v1`)
+
+Route any OpenAI-compatible upstream — cloud or LAN — through sfoltire so its traffic is recorded,
+folded and observable exactly like the local default. Add aliases live from `Settings → Additional Upstreams (+ Add Upstream)` (`POST /v1/upstreams` writes `.env` atomically with `0600` permissions + `.env.bak` backup and hot-reloads in memory; raw API keys never touch PostgreSQL) or define them in `.env` (auto-discovered via `_URL`; `SFOLTIRE_UPSTREAMS` is optional JSON, not comma-separated; `default` is reserved for `SFOLTIRE_UPSTREAM`):
+
+```env
+SFOLTIRE_UPSTREAM_OPENROUTER_URL=https://openrouter.ai/api/v1
+SFOLTIRE_UPSTREAM_OPENROUTER_API_KEY=CHANGE_ME
+# Optional per-alias knobs: _MODEL, _MAX_CTX, _THINKING_MODE, _REASONING_EFFORT_MAP
+SFOLTIRE_UPSTREAM_OPENROUTER_MAX_CTX=163840
+```
+
+Then call `http://127.0.0.1:8083/u/openrouter/v1/chat/completions` (or point any
+OpenAI-compatible client at that base URL). sfoltire resolves the fold watermark against the
+requested model's real context window from the upstream's `/models` catalog (`min(catalog_ctx, _MAX_CTX)` ceiling when `_MAX_CTX > 0`, exact match first, conservative `min(catalog_min, _MAX_CTX)` fallback, never `p99`) and persists it per session, so the UI
+and telemetry show the true denominator instead of the global default.
+
+Notes:
+- **Google Gemini**: `SFOLTIRE_UPSTREAM_GOOGLE_URL=https://generativelanguage.googleapis.com/v1beta/openai`.
+  Only plain OpenAI-compatible API keys (or OpenRouter) work on that surface; keys starting with `AQ.` are
+  OAuth subscription keys for Google's own clients and are rejected there (400) — and routing
+  subscription OAuth through third-party clients is a ToS violation. Create a plain API key in
+  AI Studio ("Get API key") or route via OpenRouter.
+- **Claude Code** can route locally through sfoltire's Anthropic-compatible surface (`/v1/messages`)
+  with no paid Anthropic subscription. Register MCP with `claude mcp add --transport http --scope user sfoltire http://127.0.0.1:8083/mcp`, and in `~/.claude/settings.json`:
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8083",
+    "ANTHROPIC_API_KEY": "",
+    "ANTHROPIC_AUTH_TOKEN": "sfoltire-local",
+    "ANTHROPIC_MODEL": "<your-served-model-id>",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "<your-served-model-id>",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "<your-served-model-id>",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "<your-served-model-id>",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "<your-served-model-id>",
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "131072",
+    "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT": "1"
+  }
+}
+```
+
+  `ANTHROPIC_BASE_URL` must NOT end in `/v1` (Claude Code appends `/v1/messages` itself) and
+  `ANTHROPIC_API_KEY` must be `""` alongside `ANTHROPIC_AUTH_TOKEN` so Claude Code never falls back to Anthropic cloud auth.
+  Pinning `CLAUDE_CODE_MAX_CONTEXT_TOKENS` and `CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT: "1"` prevents Claude Code from assuming a 1M window on non-Claude model IDs. Restart Claude Code after changing `env`.
 
 ### Tests & Hygiene
 

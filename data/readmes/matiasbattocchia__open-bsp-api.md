@@ -10,7 +10,9 @@
   <a href="https://unlicense.org/"><img src="https://img.shields.io/badge/license-Unlicense-blue.svg" alt="License: Unlicense"></a>&nbsp;
   <a href="https://github.com/matiasbattocchia/open-bsp-api/stargazers"><img src="https://img.shields.io/github/stars/matiasbattocchia/open-bsp-api" alt="GitHub Stars"></a>&nbsp;
   <a href="https://github.com/matiasbattocchia/open-bsp-api/commits/main"><img src="https://img.shields.io/github/last-commit/matiasbattocchia/open-bsp-api" alt="Last Commit"></a>&nbsp;
-  <a href="https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5"><img src="https://img.shields.io/badge/Community-25D366?logo=whatsapp&logoColor=white" alt="Community"></a>
+  <a href="https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5"><img src="https://img.shields.io/badge/Community-25D366?logo=whatsapp&logoColor=white" alt="Community"></a>&nbsp;
+  <a href="https://www.instagram.com/openbsp"><img src="https://img.shields.io/badge/@openbsp-E4405F?logo=instagram&logoColor=white" alt="Instagram"></a>&nbsp;
+  <a href="https://www.tiktok.com/@openbsp"><img src="https://img.shields.io/badge/@openbsp-000000?logo=tiktok&logoColor=white" alt="TikTok"></a>
 </p>
 <p align="center">
   Open-source Business Service Provider. Built with Deno 🦕 and Postgres 🐘, powered by Supabase ⚡.
@@ -26,8 +28,9 @@
 | **Comments to DM**<br>Auto-DM every commenter       |           —           |     ✅      |      —      |
 | **Ads**<br>Run paid campaigns                       | ✅ Marketing messages | Coming soon | Coming soon |
 
-On the hosted version, Instagram posting and metrics wait for Meta's approval,
-and TikTok messages for TikTok's.
+> [!IMPORTANT]
+> On the hosted version, Instagram posting and metrics wait for Meta's approval,
+> and TikTok messages for TikTok's. Expected for mid-January 2027.
 
 > [!NOTE]
 > OpenBSP is designed for both individual businesses and service providers. You
@@ -397,46 +400,83 @@ Partner**.
 
 ### Plans
 
-|                 | Free             | Starter            | Pro                | Business           |
-| --------------- | ---------------- | ------------------ | ------------------ | ------------------ |
-| Price           | $0               | $5 / month         | $20 / month        | $99 / month        |
-| Messages        | 5k / month       | 15k / month        | 100k / month       | 750k / month       |
-| Extra messages  | —                | $0.001 each        | $0.0006 each       | $0.0004 each       |
-| Messages, up to | 5k / month       | 50k / month        | 300k / month       | 2M / month         |
-| Storage         | 1 GB             | 10 GB              | 50 GB              | 250 GB             |
-| Extra storage   | —                | $0.10 / GB a month | $0.06 / GB a month | $0.04 / GB a month |
-| Storage, up to  | 1 GB             | 25 GB              | 250 GB             | 1 TB               |
-| Conversations   | Unlimited        | Unlimited          | Unlimited          | Unlimited          |
-| Connections     | 3                | Unlimited          | Unlimited          | Unlimited          |
-| AI Credits      | $1.00 (one-time) | —                  | —                  | —                  |
+|                          | Free             | Pro                |
+| ------------------------ | ---------------- | ------------------ |
+| Price                    | $0               | $9 / month         |
+| Messages                 | 5k / month       | 100k / month       |
+| Extra messages           | —                | $1 / 10k           |
+| Messages, up to          | 5k / month       | 1M / month         |
+| Storage                  | 1 GB             | 10 GB              |
+| Extra storage            | —                | $0.10 / GB a month |
+| Storage, up to           | 1 GB             | 100 GB             |
+| Conversations (Contacts) | Unlimited        | Unlimited          |
+| Connections (Accounts)   | 3                | Unlimited          |
+| Agents (Seats)           | Unlimited        | Unlimited          |
+| AI Credits               | $1.00 (one-time) | —                  |
 
 Messages count both ways: sent and received, on any channel, including those
-sent from the phone or a linked device. On Free, once the billing period's
-messages run out, sending stops until the next period; received messages keep
-arriving.
+sent from the phone or a linked device. Once a billing period reaches the most
+messages its plan allows, sending stops until the next period; received messages
+keep arriving. Extra messages are charged one by one ($0.0001 each).
 
 Extra storage is charged on the period's average: the storage kept at the end of
 each day, above the plan's included storage, averaged over the period's days.
 Extra messages and storage are billed for the period they were used, at the
-prices of the plan the period ended on; the plan itself, in advance. A period's
-invoice is drafted when it ends, and an upgrade that costs gets one of its own.
-Invoices are issued by hand and numbered in sequence for whoever pays them. An
-organization's owners see them, with their payments, in Settings → Billing,
-where they also say who they are made out to: name, email, tax ID and country.
+prices of the plan in force; the plan itself, in advance. A period's invoice is
+issued when it ends, and an upgrade gets one of its own, once it is paid; they
+are numbered in sequence for each organization, and their amounts are before
+tax. An organization's members see them in Settings → Billing, with their
+payments and the upcoming one: what the period's invoice would be with nothing
+more used. Its owners say there who they are made out to: name, email, tax ID
+and country.
 
 Plans are billed by periods a month long, in UTC days. On Free a period is a
-calendar month. Moving from Free to a paid plan starts a period that day, at the
-plan's full price, and the next ones start on that day of each month (on its
-last day, in a month without it). An upgrade between paid plans takes effect at
-once: it costs the price difference for the days left in the period, and that
-period's included messages are blended, each plan's counted for the days it was
-in force. A downgrade takes effect when the period ends, as its counts start
-over. An owner can downgrade, or cancel a downgrade, in Settings → Plans or with
-`POST /functions/v1/billing/plan` (`organization_id`, `plan_id`; the current
-plan cancels a downgrade).
+calendar month. An upgrade is paid upfront and starts a period that day: the
+plan's full price, its counts from zero, and the next periods starting on that
+day of each month (on its last day, in a month without it). Its invoice settles
+the plan it leaves too: the extra messages and storage used until that day are
+added, and the unused days of a period already paid are taken off. A downgrade
+takes effect when the period ends, as its counts start over. An owner changes
+plans in Settings → Plans or, down, with `POST /functions/v1/billing/plan`
+(`organization_id`, `plan_id`; the current plan cancels a downgrade).
 
-There are no online payments yet: to upgrade, or for higher limits or a special
-feature, [get in touch](#community).
+What an upgrade charges is calculated when its payment is opened: messages sent
+while it is being paid count toward the new plan, and nothing changes when it is
+not paid. It takes in the invoices left unpaid, which are voided once it is
+paid, with the plan charged only for the days it was in use. One with a charge
+on its way, or paid in part, is settled before upgrading.
+
+Payments are made at [Dodo Payments](https://dodopayments.com), the seller of
+record, which adds the tax and emails the receipt. An invoice can have many
+payments, and each payment is of one invoice. The last payment method used is
+saved: the invoices that follow are charged to it when they are issued, and so
+is an upgrade, which an owner confirms in the app. An invoice that could not be
+charged is paid by an owner in Settings → Billing, with another method if need
+be, which is the one saved from then on. A move to Free, a cancellation at Dodo
+Payments or the deletion of the organization ends the charges, after what was
+used is paid. For higher limits or a special feature,
+[get in touch](#community).
+
+An invoice can be paid for 14 days, its last one included (`due_on`). Its owners
+get an email when it is theirs to pay (its charge was refused, or there is no
+payment method yet) and another three days before the last day, and the app asks
+for it over the chats. Past that day the organization moves to Free: the invoice
+is replaced by one that charges the plan only for the days it was in use, with
+the extra messages and storage it already had and the ones used since, past what
+the plan includes for a whole period, at that plan's prices. Paying it clears
+the debt; going back to a paid plan takes it in, as any upgrade does. An
+organization on Free that nobody uses for 90 days is deleted, and what it owed
+is written off.
+
+An operator gives an organization more time by moving the day of its unpaid
+invoices, before it passes. Its owners are reminded again before the new one:
+
+```sql
+update billing.invoices
+set due_on = '2027-01-31'
+where organization_id = '<organization id>'
+  and status = 'issued';
+```
 
 AI Credits apply only when agents use the built-in LLM gateway. Configuring an
 agent with your own provider API key (`api_key` in the agent's `vault`) bypasses
@@ -592,6 +632,36 @@ their data. To keep them, unschedule it:
 ```sql
 select cron.unschedule('delete-inactive-organizations');
 ```
+
+**Resend (optional).** Emails go out through [Resend](https://resend.com) once
+the edge functions have these secrets: invitations to an organization, plan
+limits, problems with a connected account, paused campaigns and invoices.
+Without them, nothing is emailed and the app works the same.
+
+- **RESEND_API_KEY**: an API key with sending access
+- **EMAIL_FROM**: the sender, on a domain verified at Resend, such as
+  `Your company <notifications@example.com>`
+- **APP_URL**: where the emails' links point, your copy of the web app (default
+  `https://web.openbsp.dev`)
+
+**Payments (optional).** Plans are paid through
+[Dodo Payments](https://dodopayments.com) once the edge functions have these
+secrets. Without them, the app says that there are no online payments, and an
+operator changes plans with the service role
+(`POST /functions/v1/billing/plan`).
+
+- **DODO_API_KEY**: an API key with write access; one of test mode
+  (`dodo_test_...`) makes test payments
+- **DODO_PRODUCT_ID**: a subscription product (`pdt_...`) in the same mode, with
+  its price before tax. One stands for every plan, and its name is what payers
+  read: what is charged, and for what, is sent with each payment
+- **DODO_WEBHOOK_SECRET**: the signing secret of a webhook with the URL
+  `https://{project_id}.supabase.co/functions/v1/dodo-webhook` and the events
+  `payment.succeeded`, `payment.failed`, `refund.succeeded`, `dispute.accepted`,
+  `dispute.lost` and `subscription.cancelled`
+
+Outside test mode, Dodo Payments opens checkouts only for a website it approved.
+It charges nothing under $1.
 
 ## WhatsApp integration
 
@@ -1433,7 +1503,8 @@ The system uses a reactive, function-based architecture:
 2. `whatsapp-webhook` processes the incoming message and stores it in the
    `messages` table.
 3. An insert trigger on the `messages` table forwards the message to the
-   `agent-client` function (incoming trigger).
+   `agent-client` function (incoming trigger). A call that doesn't reach it is
+   repeated every minute, up to ten times.
 4. `agent-client` builds the conversation context and sends a request to an
    agent API using the
    [Chat Completions](https://platform.openai.com/docs/api-reference/chat)
@@ -1492,9 +1563,10 @@ This event-driven flow ensures that each component is decoupled and scalable.
 - **campaigns**: A WhatsApp template message sent to many from one account: a
   draft, then running, paused, done or canceled. A cron sends each minute what
   the account can, within the plan's messages and the business portfolio's daily
-  messaging limit, and pauses it, saying why, when the account or the template
-  can't send, or a message fails for what isn't its recipient's doing (such as
-  no payment method); resuming sends those again. Its messages carry
+  messaging limit (reaching it, Meta is asked for it again, and a higher one
+  lets the campaign go on), and pauses it, saying why, when the account or the
+  template can't send, or a message fails for what isn't its recipient's doing
+  (such as no payment method); resuming sends those again. Its messages carry
   `content.campaign_id`, which chat lists leave out of a chat's order: no chat
   moves, and one only a campaign wrote to shows once the contact answers.
 - **recipients**: Who a `campaign` goes to: an address and its template values,

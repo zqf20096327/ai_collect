@@ -51,9 +51,25 @@ Nine browser apps from [Prompt-Vault](https://github.com/dadwritestech/Prompt-Va
 |---|---|---|---|---|
 | Qwen 27B | 27* | 6 | 9 | 27 |
 | Qwen4 35B-A3B | 26* | 5 | – | |
-| Qwen3.5 9B | 11 | 7 | – | |
+| Qwen3.5 9B | 11\*\* | 7 | – | |
 
 \* 0.4.15, with only the tasks 0.4.14 lost rerun on it; 0.4.14 scored 25 on the 27B and 12 on the 35B. pi and Claude Code lose most of their tasks to the same thing: the model thinks past the output cap and stops before calling a tool. parmanu notices the cut-off and asks again. Every harness had the same tests and was told to run them until they passed; parmanu also ran them by itself after each edit, because the folder's `anu.toml` named them as its check. The tests don't count toward the score. One run per cell. Details: [parmanu.dev/benchmarks/models](https://parmanu.dev/benchmarks/models/) and [the 9B run](https://parmanu.dev/benchmarks/apps/).
+
+\*\* The headless agent (`anu --agent`). parmanu's default mode scored 10.
+
+### Real changes in existing projects
+
+Eight changes that open-source projects such as click, hono and marked merged in late 2026. The model gets the project as it was before the change and the original report, and has 30 minutes. Each result is checked by hand against the real change: 3 points if it works, 0 if it is broken, out of 24. One attempt per setup. Claude Haiku scored 24.
+
+| Setup | Qwen3.8 27B | Qwen4 35B-A3B |
+|---|---|---|
+| parmanu, best settings for the model | 23 | 24, then 23 when repeated |
+| pi | 20\* | 21 |
+| parmanu, default settings | 16 | 15 |
+
+\* 23 when its one failed task was repeated with a longer reply limit.
+
+The best settings are experimental and off by default: see the [recommended switches](docs/settings.md#for-a-27b-to-35b-model-in-an-existing-project). They were chosen on these same eight tasks, and one setup can score differently from one attempt to the next, so small gaps mean little. Every task, six harder ones and all the setups: [parmanu.dev/benchmarks/real](https://parmanu.dev/benchmarks/real/).
 
 ## Install
 
@@ -109,6 +125,9 @@ parmanu
 
 If your server needs a key, set `ANU_API_KEY`, or set `ANU_LLAMAFORGE_CONFIG` to the path of a LlamaForge
 `config.json`. parmanu reads the key from there and never prints it.
+
+Running a 27B to 35B model on an existing project? See the
+[recommended switches](docs/settings.md#for-a-27b-to-35b-model-in-an-existing-project).
 
 ## Sessions
 

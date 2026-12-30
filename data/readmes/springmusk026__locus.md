@@ -16,6 +16,7 @@ Bring your own key, ChatGPT plan, local server or on-device model. No Locus acco
 [![Get it on GitHub](https://img.shields.io/badge/Get%20it%20on-GitHub-181717?logo=github&logoColor=white)](https://github.com/springmusk026/locus/releases/latest)
 [![Google Play: Join the test](https://img.shields.io/badge/Google%20Play-Join%20the%20test-01875F?logo=googleplay&logoColor=white)](#download-and-updates)
 [![Track with Obtainium](https://img.shields.io/badge/Track%20with-Obtainium-6F42C1)](#download-and-updates)
+[![Telegram channel](https://img.shields.io/badge/Telegram-%40LocusAIAgent-26A5E4?logo=telegram&logoColor=white)](https://t.me/LocusAIAgent)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/springmusk026)
 
 [Download](#download-and-updates) · [Features](#features) · [Screenshots](#screenshots) · [Safety](#safety-and-privacy-model) · [Launch video](docs/media/locus-launch.mp4) · [Roadmap](docs/ROADMAP.md) · [FAQ](#faq)
@@ -110,7 +111,7 @@ Locus gives a capable model hands on your phone: a Linux shell, a browser you ca
 - **Voice mode:** a hands-free conversation with the same tools and approvals, using Android's speech services and keeping no audio; replies can be spoken by your own voice model instead **(next)** ([voice mode](docs/design/voice-mode.md)).
 - **Ways in:** launcher and Direct Share shortcuts, a quick settings tile, Locus in the text-selection menu (rewrite, fix grammar, shorten, translate or ask about the selection; [everyday tools](docs/design/everyday-tools.md)), the default assistant role, and opt-in automation intents for Tasker and Automate ([Android bridge](docs/design/android-bridge.md)).
 - **Home-screen widgets:** a status widget with what Locus is doing and the latest scheduled-task result (also the next run, sized to fit), and a usage widget with today's spend or tokens and the last seven days ([widgets](docs/design/android-bridge.md#the-widget)).
-- **Your language:** Locus's screens are in English, Spanish, Portuguese (Brazil), Simplified Chinese and Arabic (right to left). Settings → Language picks one for Locus alone (Android 13 and later; older phones follow the phone's language). What the model reads stays English, and it answers in the language you write in ([localization](docs/design/localization.md)).
+- **Your language:** Locus's screens are in English, Spanish, Portuguese (Brazil), Simplified Chinese and Arabic (right to left). Settings → Appearance and language picks one for Locus alone (Android 13 and later; older phones follow the phone's language). What the model reads stays English, and it answers in the language you write in ([localization](docs/design/localization.md)).
 - **Calendar, reminders and hand-offs:** create, edit and delete events on one calendar you pick; reminders with snooze that survive a reboot; new contacts, Save as and clipboard handed to the system with you in the loop ([phone integrations](docs/design/phone-integrations.md)).
 - **Telegram remote:** approve a background request from your bot chat, or start tasks by messaging it. Off by default ([Telegram remote](docs/design/telegram-remote.md)).
 
@@ -280,7 +281,7 @@ It's an Alpine Linux root filesystem run with proot, downloaded only when you ch
 <details>
 <summary><strong>Which languages does it speak?</strong></summary>
 
-The app is in English, Spanish, Portuguese (Brazil), Simplified Chinese and Arabic (right to left); pick one in Settings → Language on Android 13 and later. The translations were made with AI help and checked for meaning and consistency, but not yet by native speakers, so corrections are welcome ([CONTRIBUTING.md](CONTRIBUTING.md#translations)). The model answers in whatever language you write to it.
+The app is in English, Spanish, Portuguese (Brazil), Simplified Chinese and Arabic (right to left); pick one in Settings → Appearance and language on Android 13 and later. The translations were made with AI help and checked for meaning and consistency, but not yet by native speakers, so corrections are welcome ([CONTRIBUTING.md](CONTRIBUTING.md#translations)). The model answers in whatever language you write to it.
 </details>
 
 <details>
@@ -291,7 +292,7 @@ Yes, with an on-device model: Gemma 4 through LiteRT-LM or a GGUF model through 
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/springmusk026/locus/issues/new/choose). For code, read [CONTRIBUTING.md](CONTRIBUTING.md) and open an issue before anything large. Questions go to [SUPPORT.md](SUPPORT.md), and everyone is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+News and releases are posted in the [Telegram channel](https://t.me/LocusAIAgent). Bug reports and ideas are welcome in [Issues](https://github.com/springmusk026/locus/issues/new/choose). For code, read [CONTRIBUTING.md](CONTRIBUTING.md) and open an issue before anything large. Questions go to [SUPPORT.md](SUPPORT.md), and everyone is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Sponsors
 

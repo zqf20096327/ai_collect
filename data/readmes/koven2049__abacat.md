@@ -5,7 +5,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.15-339933.svg)](https://nodejs.org/)
 [![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Ubuntu-lightgrey.svg)](#quick-start)
 
-English · [简体中文](README.zh.md)　|　[Quick start](#quick-start) · [Tools and skills](#tools-and-skills) · [Multiple devices](#multiple-devices) · [Development and deployment](#development-and-deployment) · [More guides](#more-guides)
+English · [简体中文](README.zh.md)　|　[Quick start](#quick-start) · [Upgrade](#upgrade) · [Tools and skills](#tools-and-skills) · [Multiple devices](#multiple-devices) · [Development and deployment](#development-and-deployment) · [More guides](#more-guides)
 
 **Where did your tokens go? Which MCP servers, skills, and built-in tools did your assistant use?**
 
@@ -65,6 +65,32 @@ Let me set the password locally. Report the dashboard URL and collection status.
 4. **Sign in.** On first launch, set and confirm your password. Open the URL shown in the terminal, sign in, and select **Usage**.
 
 Abacat collects usage at startup and every 15 minutes afterward. You can close the terminal. After a restart, run the same command again or [enable startup at login](docs/maintenance.md#daily-use).
+
+## Upgrade
+
+Use the same system account and data directory to keep your ledger, password and paired devices. If you only use the dashboard in a browser, refresh it once the host has been updated.
+
+**Ask an AI assistant** with access to your computer to handle the update.
+
+```text
+Upgrade the existing Abacat installation on this computer to the latest public main branch. Identify the installation type and running directory, then read Updates and removal in the new docs/maintenance.md.
+Keep my history, password, device authorizations, name sharing choices, port and login startup. Preserve local changes and avoid a second installation.
+Verify the version, existing URL and collection status. For a collector-only computer, check the connection and scheduled sync without starting a dashboard.
+https://github.com/koven2049/abacat/archive/refs/heads/main.zip
+```
+
+**Update a local dashboard yourself**
+
+- **ZIP installation** — [Download the latest ZIP](https://github.com/koven2049/abacat/archive/refs/heads/main.zip) and extract it into a new folder. If you enabled [startup at login](docs/maintenance.md#daily-use), disable it in the old folder first. Run `node bin/abacat.js stop` in the old folder and `node bin/abacat.js start` in the new one. Reuse any port and HTTPS options and restore startup at login if previously enabled. Check your usage history before removing the old application.
+- **Git installation** — For a clean checkout on `main` using the default startup options, run this one-line update and restart in the original folder. It works in macOS and Linux shells, Windows Command Prompt and PowerShell 7 or later.
+
+  ```sh
+  git pull --ff-only && node bin/abacat.js stop && node bin/abacat.js start
+  ```
+
+Run `node bin/abacat.js --version` and `node bin/abacat.js status` in the updated folder, then refresh the dashboard and check your history. For other installations see [dedicated Mac hosting](docs/dashboard-deploy.md#upgrades), [lightweight clients](docs/maintenance.md#lightweight-mac-client) and [CLI updates](docs/maintenance.md#updates-and-removal).
+
+To see project names and session titles from another computer, update the dashboard first, then the collector. Name sharing defaults to off. Check the destination with `node bin/abacat.js connect status`, then run `node bin/abacat.js connect share-names` on the collector to share with the primary dashboard only. [Secondary dashboards and opting out](docs/ledger.md#project-names-and-session-titles-on-another-computer)
 
 ## Multiple devices
 

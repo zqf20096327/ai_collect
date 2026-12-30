@@ -57,9 +57,13 @@ codeparity review .                     # Scan the working tree, with local AI
 codeparity doctor                       # Show diagnostic information
 ```
 
+**Privacy** — The working tree can include ignored and untracked files. CodeParity caches selected source excerpts locally. Use `codeparity scan . --tracked-only` or `codeparity review . --tracked-only` from a Git root to include only tracked working files, including local edits. [See scope and limitations](docs/scan.md#tracked-working-files).
+
 By default, `review` looks for a running local chat server and sends it selected code and comments. Check `codeparity doctor` to see which model it will use, or run `codeparity review . --cpu` to use Laya directly.
 
 The terminal shows up to ten findings. Use `--full` to see them all, or `--format json` to process the results in a script.
+
+If a guide mentions a hypothetical folder, [dismiss that reference](docs/scan.md#dismiss-an-illustrative-path) with its ID and a reason. Commit the dismissal file to share the decision with CI.
 
 CodeParity [checks its own pull requests](docs/ci-gate.md) with a CI gate that requires zero findings and at least 60% evidence resolution.
 

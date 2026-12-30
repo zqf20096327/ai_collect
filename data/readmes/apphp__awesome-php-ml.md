@@ -202,11 +202,13 @@ Not all projects are tagged yet – we're gradually adding markers as the ecosys
 - 🧪 [rindow/rindow-math-matrix](https://github.com/rindow/rindow-math-matrix "Link to resource") – Foundational package for scientific matrix operations
 - 🧪 [phpmlkit/ndarray](https://github.com/phpmlkit/ndarray "Link to resource") – Multidimensional array (ndarray) implementation for PHP inspired by NumPy, useful for numerical computing and machine learning workloads
 - 🌟 [krakjoe/ort](https://github.com/krakjoe/ort "Link to resource") – – ![GitHub stars](https://img.shields.io/github/stars/krakjoe/ort?style=social) PHP extension for high-performance tensor mathematics, with optional ONNX Runtime integration for model inference
+- 🧪 [lcmialichi/php-gpu-tensors](https://github.com/lcmialichi/php-gpu-tensors "Link to resource") – Native PHP extension for CPU and NVIDIA GPU tensors, with autograd, kernel fusion, custom CUDA kernels from PHP, and SGD/AdamW optimizers (experimental)
 
 ### Model execution & runtimes
 
 - 🌟 [ankane/onnxruntime-php](https://github.com/ankane/onnxruntime-php "Link to resource") – ![GitHub stars](https://img.shields.io/github/stars/ankane/onnxruntime-php?style=social) Run ONNX models from PHP
 - 🧪 [DisplaceTech/ext-infer](https://github.com/DisplaceTech/ext-infer "Link to resource") – PHP extension for local in-process LLM inference with GGUF models via llama.cpp, supporting chat, embeddings, and reasoning models without Python, remote APIs, or sidecar services 
+- 🧪 [zaber-dev/phpllm](https://github.com/zaber-dev/phpllm "Link to resource") – Run open GGUF models locally from PHP via llama.cpp, with chat, streaming, tool calling, structured output, and embeddings, even on shared hosting (experimental)
 - [FFI](https://www.php.net/manual/en/book.ffi.php "Link to resource") – Native C/C++ bindings in PHP for high-performance ML inference
 - [phpmlkit/onnxruntime](https://github.com/phpmlkit/onnxruntime "Link to resource") – High-performance ONNX Runtime bindings for PHP using FFI, enabling inference of models from PyTorch, TensorFlow, scikit-learn and other frameworks
 
@@ -385,7 +387,6 @@ Not all projects are tagged yet – we're gradually adding markers as the ecosys
 ### Localization & Translation
 
 - [Capevace/ai-translations-for-laravel](https://github.com/Capevace/ai-translations-for-laravel "Link to resource") – Laravel package for automatically translating language files with LLMs, detecting missing translations, updating existing locales, validating translation files, and refining translations interactively
-- [jayeshmepani/laravel-gemini-translator](https://github.com/jayeshmepani/laravel-gemini-translator "Link to resource") – Laravel Gemini AI Translation Extractor scans your Laravel project for translation keys, uses Google Gemini AI for translations, and generates language files automatically — streamlining and accelerating your localization workflow
 
 ### Monitoring / Cost Control
 

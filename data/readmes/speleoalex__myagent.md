@@ -11,6 +11,28 @@ work.
 
 ![MyAgent — a local AI agent in a rugged, silent, reliable box](docs/images/myagent-case.jpg)
 
+## Who it is for
+
+- **Your home.** A small model on a small computer is enough to talk to the
+  devices on your network, run checks and reminders, and write to you when
+  something happens ([devices](docs/AGENTS.md#local-devices--home-automation)).
+- **Your company.** Once installed, MyAgent can work entirely on your premises
+  with no internet connection: model, documents and conversations stay on your
+  own machines. The model can run on a dedicated server, such as a Mac mini,
+  shared by several people, each with their own instance
+  ([several users](docs/INSTALL.md#several-users-on-one-machine)). If you
+  choose a cloud model instead, masking replaces the personal data it
+  recognizes before the text leaves
+  ([what it does not protect](docs/PRIVACY.md#what-masking-does-not-protect)).
+- **From a 4B model up.** Agents, tools and documents stay the same when you
+  move to a larger model, and each agent can use a different one: a small local
+  model for everyday work, a large one for the hard tasks.
+
+MyAgent is meant for dedicated hardware that is always on. Each instance
+belongs to one user of the operating system, and its agents can do what that
+user is allowed to do, no more
+([why](docs/DESIGN.md#one-instance-one-system-user)).
+
 ## What it does
 
 - **Works offline, on modest hardware.** On a Jetson Orin Nano Super with 8 GB
@@ -212,9 +234,9 @@ longer unusual: OpenClaw states a Qwen3.5 4B on 8 GiB, and Hermes Agent refuses
 a context below 64,000 tokens. What is still rare is putting the harnesses side
 by side on the same small model, with the runs published.
 
-**Measured on a 4B.** The test is 28 simple file tasks, run in ten separate
-series with the same model and the same sampling for all three harnesses: five
-series on an abliterated Qwen3.5-4B, five on the original.
+**Measured on a 4B.** 28 simple file tasks, in ten separate series, with the same
+model and the same sampling for all three harnesses: five series on an
+abliterated Qwen3.5-4B, five on the original.
 
 - A minimal MyAgent agent passed 140 of 140 turns with both models.
 - OpenClaw passed 122 and 127, OpenJarvis 115 and 125: the abliterated model
@@ -222,12 +244,11 @@ series on an abliterated Qwen3.5-4B, five on the original.
 - The minimal agent spends about a fifth of OpenClaw's prompt; OpenJarvis
   spends a little less than MyAgent.
 
-A perfect score mostly says that the tasks are easy for that agent. The agent
-an installation ships does not keep its lead yet. On the same tasks, at its own
-sampling, `Master` passed 73 of 84 turns with about 24,000 prompt tokens per
-task: about OpenClaw's score, with a little less prompt and half the time.
-Bringing it closer to the minimal agent is open work. This shows that a 4B can
-do this work; it is not a ranking. [Method and limits](docs/BENCHMARK.md).
+A perfect score mostly says that the tasks are easy for that agent. `Master`, the
+agent an installation ships, does not keep that lead yet: at its own sampling it
+passed 48 of 58 turns, with about 22,700 prompt tokens per task. This shows that
+a 4B can do this work; it is not a ranking.
+[Method and limits](docs/BENCHMARK.md).
 
 The comparison, project by project, with what MyAgent lacks:
 [docs/DESIGN.md](docs/DESIGN.md#next-to-similar-projects).

@@ -4,7 +4,7 @@
 
 # DBreeze Database
 
-![DBreeze build](https://img.shields.io/badge/DBreeze%20build-1.149%20production-9933FF.svg)
+![DBreeze build](https://img.shields.io/badge/DBreeze%20build-1.150%20production-9933FF.svg)
 [![License](https://img.shields.io/badge/License-BSD%203,%20FOSS-FC0574.svg)](https://github.com/hhblaze/DBreeze/blob/master/LICENSE)
 ![Roadmap](https://img.shields.io/badge/Roadmap-completed-33CC33.svg)
 [![NuGet downloads](https://img.shields.io/nuget/dt/DBreeze?color=blue&label=Nuget%20downloads)](https://www.nuget.org/packages/DBreeze/)
@@ -17,9 +17,9 @@ multi-threaded, transactional and ACID-compliant data management system for
 .NET5> / .NET Framework 3.5> / Xamarin MONO Android iOS / .NET Core 1.0> / .NET Standard 1.6>  / Universal Windows Platform / .NET Portable / UNITY 
 / [CoreRT](https://github.com/dotnet/corert) 
 
-[DBreeze for Rust](https://github.com/hhblaze/DBreezeRust)
-
 ...for servers, desktops, mobiles and internet-of-things... Made with C# 
+
+[DBreeze for Rust](https://github.com/hhblaze/DBreezeRust) / [DBreeze for Python](https://pypi.org/project/dbreeze/)
 
 - It's free software for those who believe it should be free.
 - It has been used in our own production environment since June 2012.
@@ -36,9 +36,9 @@ Its homepage is http://dbreeze.tiesky.com or https://github.com/hhblaze/DBreeze
 - <a href = 'https://github.com/hhblaze/DBreeze/wiki/Quick-start-guides'  target='_blank'>Quick start guides</a> 
 - <a href = 'https://github.com/hhblaze/DBreeze/releases'  target='_blank'>Assemblies location</a> 
 - <a href='https://github.com/hhblaze/DBreeze/raw/master/Documentation/_DBreeze.Documentation.actual.pdf' target="_blank">Documentation (PDF, actual)</a>
-- <a href='https://docs.google.com/document/pub?id=1IFkXoX3Tc2zHNAQN9EmGSXZGbQabMrWmpmVxFsLxLsw' target="_blank">Documentation (HTML, actual)</a>
+- <a href='https://github.com/hhblaze/DBreeze/blob/master/Documentation/DBreeze%20NET.%20Human%20Documentation_hist.docx' target="_blank">Documentation (DOCX, actual)</a>
 - <a href = 'https://github.com/hhblaze/DBreeze/blob/master/Documentation/LLM/DBreeze_skill.md'  target='_blank'>DBreeze_skill.md (LLM Agents Documentation, markdown, actual)</a> 
-- <a href='https://github.com/hhblaze/DBreezeRust/blob/main/_docs/benchmarks/windows-dbreeze-rust-0.117.0-vs-sqlite-3.55.0.md' target="_blank">Benchmark DBreeze .NET 1.149 vs. SQLite 3.55 vs DBreeze Rust 0.117</a>
+- <a href='https://github.com/hhblaze/DBreeze/blob/master/Documentation/benchmarks/DBreezeVsSQLite.md' target="_blank">Benchmark latest DBreeze .NET vs DBreeze Rust vs. SQLite</a>
 - <a href='https://docs.google.com/document/pub?id=1r1l940w4Z5p_6ntEkMTkjCWwbOQtJNr40Pq8wqI6g4o' target="_blank">Release notes</a>
 - <a href='https://docs.google.com/document/pub?id=188hY76go8bB2tSyQYoN0NMIJbMEuCOxYXNKZs_sEcpo' target="_blank">DBreeze tuning advices</a>
 - <a href='https://github.com/hhblaze/DBreeze/issues?utf8=%E2%9C%93&q=label%3Aquestion%20' target="_blank">Discussion on the forum </a>
@@ -61,7 +61,8 @@ Key features:
 - Rich set of conversion functions from/to between byte[] and other data types.
 - Nested / Fractal tables which can reside inside of master tables values.
 - Incremental backup/restore option.
-- Integrated text-search subsystem (full-text/partial).
+- Integrated text-search subsystem (full-text/partial)
+- Integrated Ranked text search BM25, BM25F and Hybryd (BM25 + VectorSearch).
 - Integrated object database layer.
 - Fast multi-parameter search subsystem with powerful query possibilities.
 - Integrated Vector Database Layer / Similarity Search Engine / Clustering, based on HNSW Graphs and TurboQuant vectors compression.

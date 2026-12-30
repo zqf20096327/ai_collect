@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/88641a90-7fce-4b44-894e-b02718b7d307)
+![Architecture](https://github.com/user-attachments/assets/894aa97a-8fd5-4fa2-a7a9-4fa24eef5381)
 
 # 🐚 tech stack
 
@@ -204,6 +204,12 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Nebius**
   - **Object Storage** - Object storage
   - **Managed Service for Kubernetes** - Kubernetes
+- **Cloudflare**
+  - **CDN** - Content delivery network (CDN)
+  - **DDoS Protection** - Distributed denial-of-service (DDoS) protection
+  - **DNS** - Domain Name System (DNS) web service
+  - **R2** - Object storage
+  - **Tunnel** - Tunneling
 - **Amazon Web Services**
   - **Amazon Athena** - Serverless query service
   - **Amazon Bedrock** - Generative AI model service
@@ -275,6 +281,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **MetaDrive** - Driving simulator with procedurally generated roads and traffic
 - **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
+
+### automotive
+
+- **Qt Quick** - Cross-platform application development framework
+- **QML** - Qt modeling language
 
 ## AI applications
 
@@ -390,6 +401,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### data orchestration
 
+- **Dagster** - Asset-based data orchestration platform
 - **Prefect** - Python-native workflow orchestration platform
 - **DBOS** - Database-backed durable execution framework
 - **Temporal** - Durable execution platform for stateful workflows
@@ -652,11 +664,13 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **WhisperKit** - On-device Whisper for Apple
     - **whisper.cpp** - High-performance Whisper inference in C/C++
     - **NVIDIA NeMo** - Conversational AI toolkit for building, training, and fine-tuning speech AI models (automatic speech recognition (ASR), text-to-speech (TTS)) and large language models (LLMs)
+    - **transcribe.cpp** - High-performance inference for many automatic speech recognition (ASR) models in C/C++
     - **sherpa-onnx** - Real-time, on-device voice activity detector (VAD), speaker diarization, speech recognition (ASR), and text-to-speech (TTS) using ONNX models
   - Automatic Speech Recognition (ASR) Evaluation
     - **JiWER** - Automatic speech recognition evaluation, including word error rate (WER), match error rate (MER), word information lost (WIL), word information preserved (WIP), and character error rate (CER)
 - Inverse Text Normalization (ITN)
   - **text-processing-rs** - Inverse text normalization (ITN) and text normalization (TN) library
+- **Strudel** - JavaScript port of Tidal Cycles for live coding dynamic music patterns
 
 ## simulation
 
@@ -1058,19 +1072,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## web
 
-- **React** - Web framework
+- **Svelte** - Web framework
 - **Vite** - JavaScript build tool and development server
-- **Zustand** - State management
-- **TanStack Query** - Hooks for fetching, caching and updating asynchronous data
-- **TanStack Router** - Router
-- **shadcn/ui** - UI component library
 - **Tailwind CSS** - Utility-first CSS framework
-- **Radix Primitives** - Low-level, unstyled, accessible UI primitives
 - **Tabler Icons** - Icon library
 - **@shiguredo/rnnoise-wasm** - WebAssembly build of RNNoise for real-time browser audio noise suppression
-- **Strudel** - JavaScript port of Tidal Cycles for live coding dynamic music patterns
 - **Vitest** - Unit testing, snapshot testing
-- **React Testing Library** - React component testing
+- **Svelte Testing Library** - Svelte component testing
 - **Storybook** - Visual testing
   - **[Chromatic](https://www.chromatic.com/builds?appId=5d626a63a601530020759b10)** - Storybook reviewing
 - **Playwright** - End-to-end testing
@@ -1117,15 +1125,19 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## desktop
 
-### Qt
+### Tauri
 
-- **Qt Quick** - Cross-platform application development framework
-- **QML** - Qt modeling language
+- **Tauri** - Cross-platform desktop application framework with a Rust backend and web frontend
+- **Svelte** - Web framework
+- **transcribe.cpp** - On-device automatic speech recognition (ASR), running Cohere Transcribe
+- **Candle** - Machine learning framework in Rust, running a small language model (SLM) that applies spoken corrections
+- **CPAL** - Cross-platform audio input and output
 
 ## Ethereum
 
 - **Solidity** - Contract-oriented programming language
-- **solc-js** - JavaScript bindings for the Solidity compiler
+- **revm** - Ethereum Virtual Machine (EVM) in Rust
+- **Alloy** - Rust libraries for Ethereum
 
 ## design
 

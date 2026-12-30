@@ -44,7 +44,7 @@
 | **WorkBuddy 国际版** | 登录一次（弹国际版授权页，可以加几个账号） | 签到送积分 |
 | **豆包**（实验） | Mac / Windows 上点「从本机自动读取」，读豆包电脑版或浏览器里已登录的账号；也可以手动粘贴 Cookie（只支持个人账号） | 「天天领额度」送体验额度 |
 | **OfficeAce**（华为云，实验） | 点「+ 添加 OfficeAce」，在浏览器里登录华为云账号（VPS 上也能用） | 领每日积分 |
-| **MiniMax Code** | 本机装了并登录过，自动识别；登录过期或这台没装，可以在签到卡片里点「重新登录 / + 登录 MiniMax Code」用设备码在浏览器里登录一次（也会写回 MiniMax Code） | 签到积分（每天 400） |
+| **MiniMax Code** | 本机装了并登录过，自动识别；登录过期、签到失败（如账号没有签到资格）或这台没装，都可以在签到卡片里点「重新登录 / + 登录 MiniMax Code」用设备码在浏览器里换号或重新登录一次（也会写回 MiniMax Code） | 签到积分（每天 400） |
 | **WPS 灵犀** | 本机装了并登录过，自动识别（Node ≥ 22.5） | 智点（每天 100，第 7 天起 200） |
 | **百度 DuMate** | 本机装了并登录过，自动识别 | 签到积分 |
 | **AStudio** | 本机装了并登录过，自动识别 | 每日登录积分 |
@@ -59,7 +59,7 @@
 - **登录过期就地处理**：失败项旁边直接有「打开 Trae 重新登录」或「重新登录」和「重新签到」。各家的重新登录方式：MiniMax Code 走设备码登录，LobsterAI / CodeArts 走浏览器授权，WorkBuddy 主账号重开一次来源授权，小浣熊 / TeleAgent / 自定义服务直接弹窗重填凭据，灵犀 / DuMate / AStudio 打开对应 App 重新登录；Trae 会说清是本机哪个 Trae 的登录过期了。每个签到项都能「不再签」（没有活动的、不用的旧账号都行，详情里能恢复）。
 - **这台还能签哪些**：卡片里列出支持、但这台还没设置的，旁边就是「+ 添加」。
 - **放到 VPS 上签，不会漏**：「复制签到账号到另一台机器」导出一段加密文本和提取码，到 VPS 的页面里「导入」即可（Qoder、豆包；WorkBuddy、OfficeAce 在 VPS 上各自登录，Trae 留在装了 Trae 的电脑上签）。
-- **多账号**：一家可以签几个账号。在签到卡片的「详情」里「+ 添加 WorkBuddy 账号」（打开链接授权）、「+ 添加 WorkBuddy 国际版账号」（弹国际版授权页）、「+ 登录有道 LobsterAI」、「+ 再加一个 Qoder 账号」；本机装了几个 Trae 会自动按账号各签一次。
+- **多账号**：一家可以签几个账号。在签到卡片的「详情」里「+ 添加 WorkBuddy 国内版账号」（打开国内版链接授权）、「+ 添加 WorkBuddy 国际版账号」（弹国际版授权页）、「+ 登录有道 LobsterAI」、「+ 再加一个 Qoder 账号」；本机装了几个 Trae 会自动按账号各签一次。
 - **手动填凭据，VPS 也能签**：灵犀、DuMate、AStudio、CodeArts、小浣熊、TeleAgent、LobsterAI 和自定义的服务，都能在「+ 手动填签到凭据」里贴 Cookie / token（每家可以加几个账号），不再依赖本机装了那个 App。
 - **只签到，不碰积分**：积分留在你的账号里，照常在各家官方软件里用。命令行：`dsh-model checkin`。
 
@@ -147,6 +147,7 @@ dsh-model setup
 | **最近失败** | 最近 24 小时失败的请求：哪个模型、为什么、该怎么办（不记录对话内容） |
 | **API key** | OpenAI 格式，每台设备一把。显示 24 小时内的请求数、成功率、延迟和速度，可复制、轮换、吊销 |
 | **模型统计** | 按模型显示成功率、延迟和速度 |
+| **高级设置** | 打开与 dsh 共用同一引擎的 CLIProxyAPI 管理界面 |
 | **关于** | 当前版本和 npm 上的最新版本；「更新」「卸载」一键完成（VPS 上要 root，这里给出命令） |
 
 从插件市场装好后，dsh 一加载插件就会在后台自动安装（引擎随 npm 一起装好，不用连 GitHub），约 1 分钟；这时打开这一页能看到进度，没装成会显示原因，点「一键安装」再试。执行过 `dsh-model uninstall` 的机器不会被自动装回去。刚装好时有「开始使用」向导；插件更新后还没重启 dsh 时页面顶部会提示（dsh-vps 上可一键重启）；额度快用完时，dsh 任何页面的右下角都会提醒。所以从 dsh 的插件市场装好 dsh-model、打开这一页，就装好了。
@@ -161,6 +162,14 @@ dsh-model setup
 **推理强度**：dsh-model 查实了的模型会自动带上推理档位（0.38.11 起）：WorkBuddy 官方目录写明的，或每天体检实测出「高档确实比低档想得多」的免费模型。上游拒绝推理参数的会自动收回。别的模型要调的话，在 dsh 的「设置 → 模型」里编辑对应的 dsh-model 分组，打开「自定义设置」，展开那个模型的「模型选项」，打开「推理等级」，按该模型支持的档位保留几行（比如 off、low、medium、high）后保存。之后聊天框的模型选择器里就能选推理强度，dsh 会以 `reasoning_effort` 发出去。你自己设的档位，dsh-model 同步时保留、不覆盖（0.38.5 起）。上游不支持的档位会被拒绝，换个档位或关掉即可。
 
 > 更新 dsh-model 后，要重启一次 dsh，管理页的新代码才会生效。模型和开关的变化不需要重启。
+
+### 用 CLIProxyAPI 管理同一套模型
+
+在 **设置 → dsh-model → 高级设置** 点「打开管理界面」，复制临时口令，点「进入 CLIProxyAPI」，把口令粘贴到「管理密钥」。面板随包安装，只在本机开放 30 分钟，可以提前结束会话。新会话会使旧口令失效。远程使用时，先按页面提示通过 SSH 转发临时端口。面板能查看上游凭据，仅限可信管理员使用。
+
+在面板添加来源、修改路由或设置模型别名后，保存即可。dsh-model 会读取引擎的可用模型，并按已有的模型选择和「只看免费模型」设置同步到 dsh。没有对应内置来源的模型归入 **CLIProxyAPI**，费用以上游为准。引擎重载后通常几秒内可见，后台每 15 秒复查。
+
+日常同步、换 key、重启和修复都会保留面板里的设置。监听地址、端口、TLS、管理鉴权、凭据目录和 dsh-model 生成的访问 key 由 dsh-model 管理，涉及这些连接设置的冲突会在保存时提示。可以在面板另加自己的访问 key。现有加密备份不包含 `engine.yaml`，换机器前请另行妥善保存原生配置。
 
 ## 来源与费用
 
@@ -254,12 +263,12 @@ dsh · 编辑器 · 脚本 ──Bearer key──▶ 引擎 127.0.0.1:8317/v1（
 - [@jf888123](https://github.com/jf888123)：dsh 里调推理强度（[#1](https://github.com/AIcivilization/dsh-model/issues/1)）
 - [@sirius0427](https://github.com/sirius0427)：Ollama / LM Studio 装在别的机器上时可改地址（[#2](https://github.com/AIcivilization/dsh-model/issues/2)）
 - [@boyingliu01](https://github.com/boyingliu01)：Trae 签到认 Trae CLI 的登录，附了定位和补丁（[#3](https://github.com/AIcivilization/dsh-model/issues/3)）
-- [@yan896455089-glitch](https://github.com/yan896455089-glitch)：智谱免费档列不出来、Flash 名字误标收费模型（[#5](https://github.com/AIcivilization/dsh-model/issues/5)）
+- [@yan896455089-glitch](https://github.com/yan896455089-glitch) 发现智谱的 `/models` 漏列了免费的 `glm-4.7-flash`，并指出仅凭名称会把收费的 `glm-5.3-flash` 误标为免费（[#5](https://github.com/AIcivilization/dsh-model/issues/5)，[v0.38.8](https://github.com/AIcivilization/dsh-model/commit/d678436105bea3efb478a7f4eb5428af518cca6c)）
 - [@a4you2163](https://github.com/a4you2163)：数据跟着 DSH 走（便携版、不占 C 盘），加导出 / 导入配置（[#7](https://github.com/AIcivilization/dsh-model/issues/7)）
-- [@Simon404Error](https://github.com/Simon404Error)：「不再签」「打开 App 重新登录」被插件放行名单挡住，附了定位、补丁和验证（[#8](https://github.com/AIcivilization/dsh-model/issues/8)）
-- [@peng533-w](https://github.com/peng533-w) 建议按来源分组和搜索免费池模型，支持批量加入和移出（[#9](https://github.com/AIcivilization/dsh-model/issues/9)）
-- [@MarissaHeloise](https://github.com/MarissaHeloise)：Windows 上 dsh-model 服务占用 `DeepSeek Harness.exe` 阻塞 DSH 桌面版自动更新，附了完整取证和修复建议（[#10](https://github.com/AIcivilization/dsh-model/issues/10)）
-- [@stephenlzc](https://github.com/stephenlzc)：定位 Kimi K3.2 Flash 未收录问题，并提供 Kimi Code 原生接口的复现信息（[#11](https://github.com/AIcivilization/dsh-model/issues/11)）
+- [@Simon404Error](https://github.com/Simon404Error) 查明插件白名单缺少「不再签」和「打开 App 重新登录」对应的两条路由，并提供了经过验证的补丁（[#8](https://github.com/AIcivilization/dsh-model/issues/8)，[v0.39.5](https://github.com/AIcivilization/dsh-model/commit/e17d09274745af1ff8ddd4851339b17df5864e59)）
+- [@peng533-w](https://github.com/peng533-w) 建议按来源分组和搜索模型，选中多个模型后可一次性加入或移出免费池（[#9](https://github.com/AIcivilization/dsh-model/issues/9)，[v0.39.6](https://github.com/AIcivilization/dsh-model/commit/8c6317569879b3168a3f5056b6e8d9d8dbe55327)）
+- [@MarissaHeloise](https://github.com/MarissaHeloise) 查明 Windows 后台服务占用 `DeepSeek Harness.exe` 导致桌面版无法自动更新，并建议改用独立的 `node.exe`（[#10](https://github.com/AIcivilization/dsh-model/issues/10)，[v0.39.10](https://github.com/AIcivilization/dsh-model/commit/4d678bfb9932bdd30c78d676fb79d9457916a22a)）
+- [@stephenlzc](https://github.com/stephenlzc) 对比 Kimi Code 原生接口和网关的模型列表，定位了 Kimi K3.2 Flash 缺失的原因，并建议补充本地模型目录（[#11](https://github.com/AIcivilization/dsh-model/issues/11)，[v0.39.11](https://github.com/AIcivilization/dsh-model/commit/a1f84c1367020233ac5bf0547a12aaf10f99ba2f)）
 
 有问题或建议，欢迎 [提 issue](https://github.com/AIcivilization/dsh-model/issues)。
 

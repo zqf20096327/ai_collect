@@ -22,8 +22,8 @@ ESP32 iPhone Agent by Henry Yuan · [Official repository](https://github.com/one
 </p>
 
 <p align="center">
-  <b>An AI agent that uses a real iPhone like a person.</b><br>
-  A $7 ESP32-S3 board is its eyes (AirPlay) and hands (USB or Bluetooth HID). No jailbreak, no computer, open source.<br>
+  <b>Let Claude Code, Codex or any AI agent control a real iPhone or Android phone.</b><br>
+  No Mac required, no jailbreak. On a Mac or Windows PC, <a href="https://github.com/Manina-AI/manina">Manina CLI</a> needs no board. For a phone that runs tasks on its own with no computer, a $7 ESP32-S3 board is its eyes (AirPlay) and hands (USB or Bluetooth HID). Open source.<br>
   <b>Works on every iPhone from iPhone 8 to the latest (iOS 16.4+) and on Android 6.0+.</b><br>
   <a href="https://manina.ai/llm?utm_source=github&amp;utm_medium=readme&amp;utm_content=esp32-iphone-agent-en-intro"><b>Try Manina-4B in browser → manina.ai/llm</b></a>
 </p>
@@ -161,9 +161,13 @@ iPhone ──Screen Mirroring (Wi-Fi)──▶ ESP32-S3 (AirPlay, H.264 TCP :720
 - **Build & flash firmware from source** ([arduino-cli](https://arduino.github.io/arduino-cli/) + ESP32 core 3.3.x + `NimBLE-Arduino@2.5.1`; always use `flash.sh` so `nimble_cfg.h` BLE buffer sizes apply):
   ```bash
   arduino-cli lib install "NimBLE-Arduino@2.5.1"
-  hardware/flash.sh   # optional: [serial port] [--debug]
+  hardware/flash.sh   # default 8 MB board; optional: [serial port] [--debug]
+  # 16 MB flash / 8 MB OPI PSRAM boards (e.g. generic ESP32-S3-WROOM N16R8):
+  hardware/flash.sh --flash-16m [serial port]
+  android/firmware/build.sh --flash-16m <serial port>
   # StopWatch also needs: M5Unified@0.2.29 and M5GFX@0.2.36
   ```
+  For dual-USB-C ESP32-S3 dev boards (like generic N16R8 modules), plug into the native `USB` (OTG) port rather than `UART` so TinyUSB HID and the 1200-baud reset work; if automatic bootloader entry fails, hold `BOOT` and tap `RST` before flashing.
 - **Build the iOS app from source** (generated via [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `ios/project.yml`; works with a free Apple ID, manual Wi-Fi password fallback without paid Hotspot Configuration):
   ```bash
   cp ios/Config/Local.xcconfig.example ios/Config/Local.xcconfig

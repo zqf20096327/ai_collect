@@ -16,6 +16,7 @@
 <p>
   <b>English</b> · <a href="docs/README.zh-CN.md">简体中文</a>
   &nbsp;|&nbsp;
+  <a href="https://alice.perryz.net/">Website</a> ·
   <a href="#quickstart">Quickstart</a> · <a href="#in-action">In Action</a> · <a href="#architecture">Architecture</a>
 </p>
 
@@ -59,10 +60,10 @@ pnpm install && pnpm start
 
 Configure API keys, worlds, and runs directly in the Web UI, or use the CLI below.
 
-**Or let your AI agent set it up** ([setup guide](docs/agent-setup.md)):
+**Or let your AI agent set it up** ([setup skill](skills/alice-setup/SKILL.md) · [world skill](skills/alice-world/SKILL.md)):
 
 ```text
-Read https://raw.githubusercontent.com/Perry2004/project-alice/main/docs/agent-setup.md and set up Project ALICE for me.
+Read https://raw.githubusercontent.com/Perry2004/project-alice/main/skills/alice-setup/SKILL.md and set up Project ALICE for me.
 ```
 
 <details>

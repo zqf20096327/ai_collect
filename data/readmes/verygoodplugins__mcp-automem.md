@@ -27,7 +27,7 @@ https://github.com/user-attachments/assets/fd79112b-5158-4320-a054-8c18ab1ea314
 
 <p align="center"><sub><b>The guided installer</b> — <code>npx @verygoodplugins/mcp-automem@latest install</code> walks you through a private local Docker setup by default — or hosted and existing-endpoint setups if you prefer.</sub></p>
 
-Works with **Claude Desktop**, **Cursor IDE**, **Claude Code**, **GitHub Copilot (coding agent)**, **ChatGPT**, **ElevenLabs**, **OpenAI Codex**, **OpenClaw**, **Hermes**, **Grok Build**, **Google Antigravity** - any MCP-compatible AI platform.
+Works with **Claude Desktop**, **Grok Build** (the desktop app, formerly Cursor, and the `grok` CLI), **Grok Bot**, **Claude Code**, **GitHub Copilot (coding agent)**, **ChatGPT**, **ElevenLabs**, **OpenAI Codex**, **OpenClaw**, **Hermes**, **Google Antigravity** - any MCP-compatible AI platform.
 
 ## The Problem We Solve
 
@@ -42,7 +42,7 @@ AutoMem MCP connects your AI to persistent memory powered by **[AutoMem](https:/
 ### 🧠 Persistent Memory Across Sessions
 
 - AI remembers decisions, patterns, and context **forever**
-- Works across **all MCP platforms** - Claude Desktop, Cursor, Claude Code, OpenAI Codex, OpenClaw, Hermes, Grok Build, Google Antigravity
+- Works across **all MCP platforms** - Claude Desktop, Claude Code, Grok Build (desktop app, formerly Cursor, and CLI), Grok Bot, OpenAI Codex, OpenClaw, Hermes, Google Antigravity
 - **Cross-device sync** - same memory on Mac, Windows, Linux
 
 ### 🏆 Graph-Vector Architecture
@@ -56,13 +56,14 @@ AutoMem MCP connects your AI to persistent memory powered by **[AutoMem](https:/
 | Platform           | Support | Setup Time |
 | ------------------ | ------- | ---------- |
 | **Claude Desktop** | ✅ Full | 30 seconds |
-| **Cursor IDE**     | ✅ Full | 30 seconds |
+| **Grok Build desktop app (formerly Cursor)** | ✅ Full | 30 seconds |
 | **Claude Code**    | ✅ Full | 30 seconds |
 | **GitHub Copilot** | ✅ Full | 2 minutes  |
 | **OpenAI Codex**   | ✅ Full | 30 seconds |
 | **OpenClaw**       | ✅ Full | 30 seconds |
 | **Hermes Agent**   | ✅ Full | 30 seconds |
-| **Grok Build**     | ✅ Full | 30 seconds |
+| **Grok Build CLI (`grok`)** | ✅ Full | 30 seconds |
+| **Grok Bot**       | ✅ Remote MCP (OAuth) | Through the Grok Build desktop app, with an MCP bridge |
 | **Google Antigravity** | ✅ Full | 30 seconds |
 | **Any MCP client** | ✅ Full | 30 seconds |
 
@@ -73,10 +74,10 @@ AutoMem MCP connects your AI to persistent memory powered by **[AutoMem](https:/
 ![Claude Desktop Using Memory](screenshots/claude-desktop-with-instructions.jpg)
 _Claude automatically recalls memories using the Personal Preferences template_
 
-### Cursor IDE with Memory Rules
+### Grok Build Desktop App (formerly Cursor) with Memory Rules
 
-![Cursor with Memory](screenshots/cursor-2.jpg)
-_Cursor uses AutoMem project rules to recall context and save durable memories during work_
+![The Grok Build desktop app, formerly Cursor, with memory](screenshots/cursor-2.jpg)
+_The Grok Build desktop app, shown here under its old name Cursor, uses AutoMem project rules to recall context and save durable memories during work_
 
 ### Claude Code with Session Memory
 
@@ -168,9 +169,9 @@ Have an MCP bridge (a URL ending in `/mcp`)? Install `automem-remote@verygoodplu
 
 On Windows, the hook payload assumes a POSIX shell environment such as Git Bash, MSYS2, or WSL — only `bash` is required (the hooks are pure bash+sed).
 
-**For Cursor IDE:**
+**For the Grok Build desktop app (formerly Cursor):**
 
-Run the guided installer from your project and select Cursor:
+Cursor [became the Grok Build desktop app](https://grok.com/news/cursor-is-now-grok-build) on 30 November 2026. **Grok Build CLI** is the `grok` terminal command. Run the guided installer from your project and select **Grok Build desktop app (formerly Cursor)**:
 
 ```bash
 npx @verygoodplugins/mcp-automem@latest install
@@ -178,11 +179,13 @@ npx @verygoodplugins/mcp-automem@latest install
 
 By default this installs the AutoMem Cursor plugin into `~/.cursor/plugins/local/automem` (MCP server, session-start recall hook, and always-on rule) and configures it with the connection you chose. `--cursor-mode files` instead writes `~/.cursor/mcp.json` plus project memory rules and a session-start hook. Already have an endpoint? Use `npx @verygoodplugins/mcp-automem@latest cursor --endpoint https://your-automem.example`.
 
+Instead of the installer, the desktop app can install AutoMem as a plugin from this repository's marketplace: **AutoMem** for the local MCP server, or **AutoMem (remote)** for an MCP bridge. Use one way only, or the memory tools can appear twice. **AutoMem (remote)** installed there showed up in Grok Bot as well, and needed its own OAuth sign-in there. See [Grok Build desktop app](INSTALLATION.md#cursor-ide) and [Grok Bot](INSTALLATION.md#grok-bot).
+
 The one-click button configures only the MCP server for a local AutoMem instance. It ships with a blank key, so set `AUTOMEM_API_KEY` to your server's token in Cursor (and change the endpoint for a hosted service), then run the CLI above to add project rules and the hook:
 
 [![Install MCP Server](https://cursor.com/deeplink/mcp-install-light.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=memory&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB2ZXJ5Z29vZHBsdWdpbnMvbWNwLWF1dG9tZW0iXSwiZW52Ijp7IkFVVE9NRU1fQVBJX1VSTCI6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMSIsIkFVVE9NRU1fQVBJX0tFWSI6IiIsIkFVVE9NRU1fQVBJX1RPS0VOIjoiIn19)
 
-**Other platforms** — Claude Desktop (one-click `.mcpb` above, plus the [Personal Preferences template](templates/CLAUDE_DESKTOP_INSTRUCTIONS.md)), [OpenAI Codex](INSTALLATION.md#openai-codex), [Hermes Agent](INSTALLATION.md#hermes-agent), [Grok Build](INSTALLATION.md#grok-build), [OpenClaw](INSTALLATION.md#openclaw), [Google Antigravity](INSTALLATION.md#google-antigravity), and [GitHub Copilot](INSTALLATION.md#github-copilot-coding-agent-githubcom):
+**Other platforms:** Claude Desktop (one-click `.mcpb` above, plus the [Personal Preferences template](templates/CLAUDE_DESKTOP_INSTRUCTIONS.md)), [OpenAI Codex](INSTALLATION.md#openai-codex), [Hermes Agent](INSTALLATION.md#hermes-agent), [Grok Build CLI](INSTALLATION.md#grok-build), [Grok Bot](INSTALLATION.md#grok-bot), [OpenClaw](INSTALLATION.md#openclaw), [Google Antigravity](INSTALLATION.md#google-antigravity), and [GitHub Copilot](INSTALLATION.md#github-copilot-coding-agent-githubcom):
 
 👉 **[Full Installation Guide](INSTALLATION.md)** for every platform's setup and verification steps
 
@@ -194,14 +197,14 @@ An optional sidecar service (deployable to Railway or any Docker host) puts Auto
 
 👉 **[Remote MCP setup](INSTALLATION.md#remote-mcp-via-http-sidecar)** for deployment, header auth, OAuth sign-in, and per-client steps.
 
-Claude Code, Cursor, OpenAI Codex, Grok Build, Hermes Agent and GitHub Copilot CLI can use the bridge too, instead of the local MCP server. **[Choose your connection](INSTALLATION.md#choose-your-connection)** compares the options and has the commands.
+Claude Code, the Grok Build desktop app (formerly Cursor), the Grok Build CLI, OpenAI Codex, Hermes Agent and GitHub Copilot CLI can use the bridge too, instead of the local MCP server. **[Choose your connection](INSTALLATION.md#choose-your-connection)** compares the options and has the commands.
 
 ## Architecture
 
 ```
 ┌─────────────────────────────────────────────┐
 │         Your AI Platforms                   │
-│  Claude Desktop │ Cursor │ Claude Code      │
+│  Claude Desktop │ Claude Code │ Grok Build  │
 └──────────────┬──────────────────────────────┘
                │ MCP Protocol
                ▼
@@ -240,8 +243,10 @@ Claude Code, Cursor, OpenAI Codex, Grok Build, Hermes Agent and GitHub Copilot C
 ### Core Memory Operations
 
 - **`store_memory`** — Save memories with content, tags, importance, metadata. Two modes:
-  - **Single (default)**: top-level `content` plus optional fields, including `embedding`, `t_valid`, `t_invalid`, custom `id`.
+  - **Single (default)**: top-level `content` plus optional fields, including `embedding`, `t_valid`, `t_invalid`, and `associations`.
   - **Batch**: `memories: [...]` (≤500 items) for bulk ingestion. Per-item `id`/`embedding`/`t_valid`/`t_invalid` are not supported in batch mode.
+  - **Store with links** — On a server that supports inline associations, pass 1–10 explicit links to known memory UUIDs in a single store. For example, `store_memory({content: "Fixed parser overflow", associations: [{target_id: "8f3a2c1e-5b7d-4e9a-a1c3-2d4f6b8e0a91", type: "LEADS_TO", direction: "in"}]})` links the old bug to the new fix. Default direction is `out` (new → existing) and default strength is 0.5. Use `supersedes_memory_id` separately for corrections.
+    - Only replay an identical request if you supplied a UUID `idempotency_key` originally and know the server supports inline idempotency. Reuse that key. Older servers can ignore both fields and save the memory alone. If the response is lost or links are unconfirmed, check by ID or exhaustive tag recall when possible. A ranked miss does not prove the store failed. Use `associate_memories` for any missing links.
 - **`recall_memory`** — Three modes selected by which params you pass:
   - **ID fetch**: `memory_id` → fetches one memory by ID; updates `last_accessed`.
   - **Tag enumeration**: `tags` + `exhaustive: true` → paginated exact-match listing for cleanup/audit workflows where ranked recall undercounts. Pair with `limit` (≤200) and `offset`; returns `has_more`, plus `next_offset` for the next page while more remain.
@@ -276,7 +281,7 @@ mcp__memory__recall_memory({
 
 ### Platform Integrations
 
-#### Cursor IDE
+#### Grok Build Desktop App (formerly Cursor)
 
 - ✅ **Guided setup** configures the global MCP server with your endpoint and API key
 - ✅ **Project memory rules** in `.cursor/rules/automem.mdc`
@@ -332,7 +337,7 @@ mcp__memory__recall_memory({
 
 - 📦 **[Installation Guide](INSTALLATION.md)** - MCP client setup for all platforms
 - 🌐 **[Remote MCP via HTTP](INSTALLATION.md#remote-mcp-via-http-sidecar)** - Connect Claude Web/Desktop/Mobile, ElevenLabs
-- 🎯 **[Cursor Setup](INSTALLATION.md#cursor-ide)** - IDE integration with rules and a session-start hook
+- 🎯 **[Grok Build Desktop App Setup](INSTALLATION.md#cursor-ide)** (formerly Cursor) - IDE integration with rules and a session-start hook
 - 🤖 **[Claude Code Setup](templates/CLAUDE_CODE_INTEGRATION.md)** - Plugin install, hooks, and memory rules
 - ⚠️ **[Deprecations](DEPRECATION.md)** - History of the plugin deprecation and its reversal
 - 🚀 **[OpenAI Codex Setup](INSTALLATION.md#openai-codex)** - Codex CLI/IDE/Cloud integration

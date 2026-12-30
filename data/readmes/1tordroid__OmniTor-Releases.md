@@ -1,6 +1,7 @@
 <p align="center">
-  <a href="https://omnitor.tordroid.com/"><img src="screenshots/banner.webp" width="100%" alt="OmniTor by Tordroid: Claude, ChatGPT, Gemini, Grok and 530+ AIs in one free Android app. On the right, two real screens: an answer in progress and Home."></a>
+  <a href="https://omnitor.tordroid.com/"><img src="screenshots/overview.webp" width="100%" alt="OmniTor at a glance: 530+ AIs, one runs out and the next goes on, one console for all your devices, a game from one sentence, errors in plain words"></a>
 </p>
+<p align="center"><sub>App names and logos in the picture belong to their owners.</sub></p>
 
 <p align="center">
   <b>Claude, ChatGPT, Gemini, Grok and 530+ AIs in one free Android app.</b><br>

@@ -5,9 +5,9 @@
 <h1 align="center">POYO</h1>
 
 <p align="center">
-  <strong>A Minimalist AI Voice, Vision & Desktop Companion for Windows</strong><br/>
-  Talk naturally · Read your screen with Smart Scroll-Read · Doodle/box anything to ask · Safe hybrid UIA computer-use · Hands-free read-only Game Companion Mode<br/>
-  <em>Zero-GPU laptop friendly · Model-agnostic multi-provider brain · Strict anti-cheat & privacy guardrails</em>
+  <strong>A Minimalist AI Voice, Vision &amp; Desktop Companion for Windows</strong><br/>
+  6-Skin Soul Cartridge Organ Console · 1-Key Domestic &amp; Global LLMs · Topic Memory &amp; Pure Work Mode · Watch Journal &amp; Weekly Postcards · Privacy Mosaic Firewall &amp; Dual-Mode Safe Control<br/>
+  <em>Zero-GPU laptop friendly · BYO Cloud Drive zero-leak sync · Strict anti-cheat &amp; privacy guardrails</em>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
   &nbsp;
   <a href="https://rongrong214.github.io/POYO/?lang=en"><img src="https://img.shields.io/badge/Live_Website_%26_Orb_Studio-Try_Online-38c99d?style=for-the-badge" alt="Live Website" /></a>
   &nbsp;
-  <a href="https://github.com/Rongrong214/POYO/releases/latest"><img src="https://img.shields.io/badge/Windows_Portable-v1.0.1-18181b?style=for-the-badge" alt="Download Portable Zip" /></a>
+  <a href="https://github.com/Rongrong214/POYO/releases/latest"><img src="https://img.shields.io/badge/Windows_Portable-v1.1.1-18181b?style=for-the-badge" alt="Download Portable Zip" /></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/poyo-hero-demo.gif" alt="POYO v1.0 Live Demo" width="840" />
+  <img src="docs/assets/poyo-hero-demo.gif" alt="POYO Live Demo" width="840" />
 </p>
 
 ---
@@ -42,39 +42,44 @@
 
 ---
 
-## Six Flagship Highlights (v1.0.1)
+## Six Flagship Highlights (v1.1.0)
 
-### 1. Single-Orb Floating Companion · 6 Original Themes · 5×5 Kinetic Shapes
-- Rests cleanly as a minimalist floating orb on your desktop and renders replies in a **razor-sharp ClearType scrollable translucent bubble** (live 11px–17px font slider). Click to expand the Dynamic Island toolbar, right-click for quick actions, and drag anywhere with auto-saved positioning.
-- **6 original themes** (`Mint Island`, `Retro Pixel`, `Loose-Leaf Journal`, `Crystal Gacha`, `Aurora Glass`, `Pop Patchwork`) × **5 cute shapes** (`Cat Paw`, `Orb`, `Cloud`, `Star`, `Heart`) × **5 matte/velvet finishes** (`Porcelain`, `Obsidian`, `Cream Glow`, `Starlight`, `Pop Ink`). Custom accent colors sync across the orb, bubble actions, and doodle pen.
+### 1. 6-Skin Native "Soul Cartridge · Organ Assembly Console" &amp; 1-Key Multi-Provider Brain
+- **Modular Organ Assembly Console**: Independently configure **Brain (chat/writing)**, **Eyes (screen vision)**, **Ears (voice ASR)**, and **Mouth (TTS output)** in a native settings console styled across all **6 original skins** (`Mint Island`, `Retro Pixel`, `Loose-Leaf Journal`, `Crystal Gacha`, `Aurora Glass`, `Pop Patchwork`) × **5 cute orb shapes** × **5 matte/velvet finishes**.
+- **1-Key Domestic &amp; Global LLM Support + Smart Clipboard Key Detection**:
+  - **SiliconFlow (1-Key All-in-One for CN)**: One API key unlocks DeepSeek writing + Qwen VL screen vision + free SenseVoice ASR hearing.
+  - **Domestic Vision Providers**: **Alibaba Cloud Bailian (Qwen VL)**, **Zhipu GLM-4V** (includes a free tier), **Doubao Vision (Volcengine Ark)**, and **Kimi Vision**.
+  - **DeepSeek Official**: Fast, affordable direct access for text Q&amp;A &amp; writing (text-only; screen vision not supported).
+  - **Google Gemini**: Full all-in-one multimodal experience with an official free tier *(note: subject to official rate and daily quota limits)*.
+  - **Local Ollama**: 100% free offline inference with built-in GPU/RAM hardware detection and model recommendations.
+  - Copy any supported API key to your clipboard and POYO auto-detects the provider for instant setup.
 - **Zero Standby Cost**: Never screenshots or calls any API while idle.
 
-### 2. Fast Screen Vision · Smart Scroll-Read Context · Floating Pill Doodle Bar
-- Press `F9` to speak and `F10` to finish with streaming replies, multi-turn short-term context, and customizable personas.
-- **On-Demand Smart Scroll-Read**: Ask *"scroll up and read the earlier chat"* in long threads — POYO visually targets the chat pane, scrolls up to 3 screens, **filters out unrelated older topics by topic boundary**, answers cleanly, and scrolls back to your exact original position.
-- **Apple-Style Pill Doodle Overlay**: Press `Ctrl+Shift+D` for a 6-color transparent overlay with **Undo (`Ctrl+Z`), `Tab` click-through mode, right-click clear, `Esc` exit**, and **`Shift + Drag` crisp rectangle selection** to ask about any region on screen.
-- **Drag-and-Drop File Q&A**: Drop images, PDFs, `.docx`, `.xlsx`, or code/text files right onto the orb for instant summaries.
+### 2. Topic-Partitioned Long-Term Memory (`memory/*.md`) · Privacy Collapse · Pure Work Mode (Role/SOP Cards)
+- **On-Demand Topic Memory (`memory/*.md`)**: Organize personal facts into `Global`, `Work`, `Game`, `Daily`, or custom topic markdown files — only relevant topics are mounted per turn to save tokens.
+- **Privacy Collapse by Default**: Memory entries stay collapsed by default in Settings to protect against shoulder-surfing, expanding cleanly on click or search.
+- **1-Click `💼 Pure Work Mode (No Memory)` + Role/SOP Cards**: Toggle from Settings or the orb right-click menu to immediately open **3 built-in + custom Work Role / SOP Prompt Cards**. Enforces strict **read isolation &amp; write lock** so personal memories never leak into work output and work tasks never pollute your personal memory.
 
-### 3. Safe Hybrid UIA Computer Use · 0.18s Formatted Docx Export · Instant Local Rules
-- **Layer-1 Native Windows UIA Control Tree + Vision Hybrid**: Lazily queries visible native UI controls (Per-Monitor V2 DPI-aware across 100%–200% scaling) alongside screenshots and chat context; bubbles include **1-click Paste-to-Input, Native Win32 Copy, and New Topic**.
-- **0.18s Document & Official-Format (GB/T 9704) `.docx` Generation**: Dictate articles, web-researched briefs, or official documents and open them immediately in WPS / Word.
-- **Millisecond Local Fast-Open & Custom Voice Macros**: Launch common sites, installed apps, or multi-app workspace macros locally without waiting for an LLM round-trip.
-- **Hard Safety Guardrails**: **25ms global `Esc` emergency stop** + red **Stop Now** button, single-flight execution lock, high-risk action confirmation prompts, **instant zero-action stop on any CAPTCHA/slider challenge**, and **WeChat PC read-only protection** (zero automated clicking/sending inside WeChat).
+### 3. 2-Hour Watch Journal (`journals/`) · Non-Overwriting Archive · Weekly Companion Postcard
+- **2-Hour Watch Journal (`journals/`)**: While watching videos, streams, or cutscenes in zero-idle-cost Watch Mode (dual-layer cooldown + highlight jump-in), POYO captures highlights into an illustrated journal. Exiting Watch Mode **automatically archives with a timestamp** so earlier sessions are never overwritten.
+- **Custom Save Folder &amp; Multi-Format Export**: Configure a fixed local archive directory, export **6-skin long PNG posters** or **3:4 multi-card slide sets (RedNote / Xiaohongshu ready)**, and save any favorite moment to long-term memory in 1 click.
+- **2× Anti-Aliased Weekly Companion Postcard**: Generates crisp high-DPI weekly summary postcards with **empty-week safeguard** and optional **weekly scheduled auto-delivery**.
 
-### 4. Hands-Free Read-Only Game Companion (`Bobo / POYO`) & Zero-Idle Watch Mode
-- **Auto Game-Quiet**: Automatically suspends global hotkeys during fullscreen games to prevent accidental triggers.
-- **Hands-Free Safe Game Companion + Pure-CPU Local Avatar Roster**: Bypass elevated fullscreen game hotkey blocking using lightweight local microphone VAD with adaptive pause detection and optional wake-word guard (`啵啵 / POYO`). Paired with the built-in [`skills/game-avatar-roster`](skills/game-avatar-roster/SKILL.md) pure-CPU masked template matcher, teach POYO your team avatars once locally (zero GPU, zero copyrighted game art in repo) so it recognizes brand-new characters with precision before answering. **Strictly 100% read-only screen vision & voice chat — zero keyboard/mouse injection, never auto-farms, anti-cheat safe**, releasing the mic immediately when turned off.
-- **Zero-Idle-Cost Watch Mode (Dual-Layer Cooldown + Highlight Jump-In)**: Opt-in video/cutscene companion that compares local frame deltas and stays zero-cost when static; ships with 3 throttle presets (`Eco Chill 60s/20s`, default `Balanced 30s/10s jump-in`, `Chatty Hype 15s/6s jump-in`), auto-stretches cooldown on consecutive `SKIP`s, and shrinks into a compact danmaku bubble during games/watch mode.
+### 4. BYO Cloud Drive Zero-Leak Sync
+- Sync your local memories, journals, and non-secret preferences seamlessly across PCs via your own **OneDrive / Jianguoyun (坚果云) / Baidu Sync Disk** local synced folders or **WebDAV** with lossless bidirectional merging.
+- **Strict Zero-Leak Boundary**: **API keys are never synced** — they stay strictly inside your local Windows user environment variables (`HKCU\Environment`).
 
-### 5. Selection Magic (`Ctrl+Shift+Q`) · Personal Memory Cards · Recurring Reminders
-- Highlight text in any app and press `Ctrl+Shift+Q` (or use the orb right-click menu) for 1-click **Explain / Translate / Polish / Save to Memory**.
-- Manage personal facts via voice or Settings, and schedule single or **recurring reminders with overnight quiet hours** (e.g., hourly hydration reminders muted 23:00–08:00).
+### 5. Privacy Mosaic Firewall · Dual-Mode Desktop Control Engine · Millisecond Hot-Switch
+- **10ms Pure-CPU Privacy Mosaic Firewall**: Locally masks WeChat contact sidebars and in-game UIDs in ~10ms on CPU before any screenshot is sent to a vision model.
+- **Dual-Mode Desktop Control Engine**: Switch between **Turbo Hybrid** (Windows native UIA tree + vision) and **Pure Vision Simulation (Zero UIA, Zero Direct Hooks)**. **WeChat / WeCom / QQ / DingTalk / Games permanently default to zero-UIA silent protection** — strictly zero automated clicks/sending in WeChat and strictly zero input injection in games.
+- **Natural Micro-Arc Cursor &amp; Millisecond Hot-Switch**: Smooth eased micro-arc mouse motion; already-open apps like WPS and Edge hot-switch to foreground in milliseconds with async startup pre-warming.
+- **0.18s Formatted `.docx` &amp; Hard Safety Guardrails**: Instant standard &amp; GB/T 9704 official-format `.docx` generation, **25ms global `Esc` emergency brake** + red **Stop Now** button, single-flight lock, high-risk confirmation prompts, and **instant zero-action stop on any CAPTCHA/slider**.
 
-### 6. Zero-GPU Laptop Ready · Instant Chinese/English i18n · Multi-Provider Brain
-- **Built-in Chinese / English Bilingual UI (Extensible `locales/*.json`)**: Auto-detects your Windows locale on first launch (English Windows opens natively in English!) with instant 1-click **`EN / 中文`** switching from Settings, orb context menu, or system tray — syncing UI, doodle bar, tray menu, AI reply language, and natural English neural voices (`en-US-AvaNeural` / `en-US-AndrewNeural`). Community translations are welcome via PRs in `ui_electron/renderer/locales/`!
-- **Lightweight CPU-Only Python Stack**: Only **3 lightweight packages** (`sounddevice`, `Pillow`, `edge-tts`) — no PyTorch or CUDA required; runs smoothly on thin-and-light integrated-graphics laptops via **`Start_POYO.bat`**.
-- **Hot-Swappable Providers**: Switch between Google Gemini (`gemini-2.5-flash` / `gemini-2.5-pro`), DeepSeek, OpenAI-compatible APIs, and local Ollama (with built-in GPU/RAM hardware recommendations), plus Fast / Auto / Deep modes and daily token tracking.
-- **Muted by Default**: Click the speaker icon anytime for free Microsoft Neural TTS (`edge-tts`) with silent windowless offline SAPI5 fallback.
+### 6. 6-Color Doodle-as-Command · Smart 4-Way Bubble Avoidance · 0-Token Pomodoro · 26 Fresh-PC Hardening Fixes
+- **6-Color Doodle-as-Command (`Ctrl+Shift+D`)**: Transparent overlay with 6-color Morandi palette, gesture-to-command visual markup, Undo (`Ctrl+Z`), `Tab` click-through mode, right-click clear, `Esc` exit, and **`Shift + Drag` crisp box select** — plus on-demand **Smart Scroll-Read** (reads up to 3 screens of chat history, filters by topic boundary, and scrolls back) and drag-and-drop file Q&amp;A (images, PDF, `.docx`, `.xlsx`, code).
+- **Smart 4-Way Bubble Avoidance**: Automatically places the ClearType translucent reply bubble (11px–17px font slider, 1-click Paste-to-Input / Copy / New Topic) away from screen edges and the floating orb so it never clips off-screen.
+- **0-Token Focus Pomodoro &amp; Daily Tools**: Built-in zero-token Pomodoro timer, Selection Magic (`Ctrl+Shift+Q` for Explain / Translate / Polish / Save to Memory), recurring reminders with overnight quiet hours, and hands-free read-only Game Companion Mode (`Bobo / POYO`) with pure-CPU local avatar roster matching.
+- **26 Fresh-PC Deep Hardening Fixes**: Full Per-Monitor V2 DPI awareness across multi-monitor/high-DPI displays, Clash / v2rayN system proxy compatibility, OneDrive-redirected Desktop compatibility, pure-stdlib zero-dependency bootstrap guidance, full Chinese path &amp; UTF-8 compatibility, instant ZH/EN bilingual hot-switch (`locales/*.json`), and a **3-package CPU-only Python stack** (`sounddevice`, `Pillow`, `edge-tts` — no PyTorch or CUDA).
 
 ---
 
@@ -84,9 +89,9 @@
 
 > Requirements: Windows 10 / 11, Python 3.10+ (no dedicated GPU or Node.js required).
 
-1. Download **`POYO-v1.0.1-Windows-Portable.zip`** from [**GitHub Releases**](https://github.com/Rongrong214/POYO/releases/latest) and extract it to any local folder.
+1. Download **`POYO-v1.1.1-Windows-Portable.zip`** from [**GitHub Releases**](https://github.com/Rongrong214/POYO/releases/latest) and extract it to any local folder.
 2. Double-click **`POYO.exe`** (the circular cat-paw launcher in the root folder — or `Start_POYO.bat` if you prefer console output) to auto-initialize local configs and install 3 lightweight CPU Python packages on first run.
-3. Right-click the floating orb → **Open Settings** → pick your AI engine and enter your API key once (or choose free offline **Local Ollama**).
+3. Right-click the floating orb → **Open Settings** → open the **Soul Cartridge · Organ Assembly Console**, pick your AI provider (or copy your API key for **Smart Clipboard Key Detection**), or choose free offline **Local Ollama**.
 
 ### Option 2: Run from Source (Developers)
 
@@ -97,7 +102,6 @@ Double-click **`Start_POYO.bat`** in the repository root, or run manually:
 ```powershell
 # Step 1: Prepare personal configs (gitignored by default)
 Copy-Item config.example.json config.json
-Copy-Item memory.example.txt memory.txt
 
 # Step 2: Set up lightweight CPU venv and Electron shell
 .\setup_venv.ps1
@@ -108,15 +112,18 @@ npm install
 npm start
 ```
 
-Right-click the floating orb → **Open Settings** → choose your AI provider (**Gemini All-in-One** / **OpenAI / More** / **DeepSeek Text** / **Local Ollama**) and add your own API key.
+> **Choosing an engine (honest guide)**:
+> - **SiliconFlow (1-Key CN All-in-One)**: Single key covers DeepSeek writing + Qwen VL vision + free SenseVoice ASR hearing.
+> - **Alibaba Bailian (Qwen VL) / Zhipu GLM-4V (free tier) / Doubao Vision (Volcengine Ark) / Kimi Vision**: Great domestic multimodal vision providers; mix and match freely in the Organ Assembly Console.
+> - **Google Gemini**: Full multimodal all-in-one with an official free tier *(note: free tier has rate and daily quota limits)*.
+> - **DeepSeek Official**: Fast, affordable direct access for typed Q&amp;A &amp; writing *(text-only; screen viewing not supported)*.
+> - **Local Ollama**: 100% free offline inference with zero online API usage.
 
-> **Choosing an engine (important)**: For the full POYO experience — screen explanations, doodle & box-select questions, game companion and computer control — pick a vision / multimodal provider: **Gemini All-in-One** (recommended; includes an official free tier), or use **OpenAI / More** with the official GPT API or multimodal services such as Qwen VL, GLM-4V and Doubao Vision. **DeepSeek Text** is currently text-only: fast, inexpensive direct access, great for typed Q&A and writing (screen viewing not supported yet). **Local Ollama** runs fully offline for free and uses no online API quota.
-
-> **Zero-Leak Security**: API keys are stored strictly in your local Windows user environment variables (`HKCU\Environment`) and are **never written to repository configs or log files**.
+> **Zero-Leak Security**: API keys are stored strictly in your local Windows user environment variables (`HKCU\Environment`) and are **never written to repository configs, log files, or BYO Cloud Sync folders**.
 
 ---
 
-## `skills/` Plugin Specification & Community Contributions
+## `skills/` Plugin Specification &amp; Community Contributions
 
 POYO defines a **model-agnostic `skills/` architecture** so community workflows work regardless of which LLM backend you choose:
 
@@ -137,19 +144,20 @@ skills/
 
 ---
 
-## Roadmap (`v1.0.1` → `v1.1` → `v1.5` → `v2.0`)
+## Roadmap (`v1.0.1` → `v1.1.0` → `v1.5` → `v2.0`)
 
-- **✅ v1.0.1 (Current Release) — Layer-1 Solid Foundation, Native `POYO.exe` & Zero-GPU Polish**
-  - DPI-aware Windows native UIA control tree + millisecond local direct engines (fast-open, macros, 0.18s formatted `.docx`) + Smart Scroll-Read + hands-free zero-injection Game Companion Mode + 6 original skins & 5×5 orb studio.
-  - Strict safety gates (CAPTCHA instant-stop, WeChat PC read-only shield, zero game injection, multi-provider capability guards, zero-leak verification) + root native `POYO.exe` launcher with embedded circular cat-paw icon and a 3-package CPU-only footprint.
-- **🚧 v1.1 (Next Up) — Decoupled LLM / ASR / TTS & Lightweight Local Tuning**
-  - Split **LLM (chat / vision)**, **ASR (speech-to-text)**, and **TTS (speech output)** into independent configurable APIs so domestic text/vision models (e.g., DeepSeek, Qwen VL, Doubao) can pair seamlessly with standalone ASR + free neural TTS.
-  - Explore token-saving lightweight local vision/chat presets tailored for mainstream 8GB-VRAM and integrated-graphics Windows laptops.
+- **✅ v1.0.1 — Layer-1 Solid Foundation, Native `POYO.exe` &amp; Zero-GPU Polish**
+  - DPI-aware Windows native UIA control tree + millisecond local openers + 0.18s GB/T 9704 `.docx` + Smart Scroll-Read + hands-free zero-injection Game Companion Mode + 6 original skins &amp; 5×5 orb studio.
+- **✅ v1.1.0 (Current Release) — Soul Cartridge Organ Console, Domestic 1-Key LLMs, Topic Memory, Watch Journals &amp; Hardening**
+  - Decoupled **Brain / Eyes / Ears / Mouth** across all 6 skins with 1-key **SiliconFlow** (DeepSeek + Qwen VL + free SenseVoice), **Bailian Qwen VL**, **Zhipu GLM-4V**, **Doubao Vision**, **Kimi Vision**, **DeepSeek**, **Gemini**, **Ollama**, and smart clipboard key detection.
+  - **Topic-partitioned `memory/*.md`** with privacy collapse + **Pure Work Mode** (3 built-in + custom Role/SOP cards, strict read isolation &amp; write lock).
+  - **2-Hour Watch Journal (`journals/`)** with non-overwriting timestamp archives, 6-skin PNG / 3:4 slide export &amp; **2× AA Weekly Companion Postcards**; **BYO Cloud Drive Zero-Leak Sync** (OneDrive / Jianguoyun / Baidu / WebDAV).
+  - **10ms Privacy Mosaic Firewall**, **Dual-Mode Desktop Control Engine** (Turbo Hybrid ⇄ Pure Vision Simulation, permanent zero-UIA guard for IM/Games), micro-arc cursor, ms hot-switch, 6-color doodle-as-command, 4-way bubble avoidance, 0-Token Pomodoro &amp; **26 fresh-PC hardening fixes**.
 - **🧩 v1.5 — Model-Agnostic `skills/` Trajectory Playbooks**
   - Dynamic `skills/` loader and in-app visual skill manager.
-  - Reusable multi-step workflow playbooks that transfer across Gemini, DeepSeek, OpenAI-compatible APIs, and local Ollama.
+  - Reusable multi-step workflow playbooks that transfer cleanly across all supported LLM providers.
 - **🔭 v2.0 — Pluggable Lightweight Local Vision Grounding ("Small Brain")**
-  - Optional lightweight local GUI grounding module so **cost-effective text-only models (such as DeepSeek)** can gain high-precision visual UI targeting while keeping the default zero-GPU laptop path fast and accessible.
+  - Optional lightweight local GUI grounding module so cost-effective text-only models gain high-precision visual UI targeting while keeping the default zero-GPU laptop path fast and accessible.
 
 If you enjoy a lightweight, polished, safety-first Windows AI companion, give POYO a **Star ⭐** or open an Issue/PR!
 
@@ -160,43 +168,43 @@ If you enjoy a lightweight, polished, safety-first Windows AI companion, give PO
 ```text
 POYO/
 ├── app/                      # Core Python backend (3 lightweight CPU dependencies)
-│   ├── brain/                # Provider adapters (Gemini / DeepSeek / OpenAI-compat / Ollama)
+│   ├── brain/                # Decoupled LLM/Vision/ASR/TTS & multi-provider adapters
 │   ├── audio_io.py           # Recording, streaming edge-tts & silent COM SAPI5 fallback
 │   ├── clipboard_writer.py   # Native Win32 clipboard & foreground-verified paste
-│   ├── computer_use.py       # Hybrid vision + UIA actions & instant local openers
+│   ├── computer_use.py       # Dual-mode vision/UIA actions, micro-arc mouse & ms hot-switch
 │   ├── docx_writer.py        # 0.18s standard & GB/T 9704 official .docx generator
 │   ├── file_ingest.py        # Drag-and-drop file parser (image/PDF/DOCX/XLSX/text)
 │   ├── game_guard.py         # Fullscreen game detection & auto-quiet guard
 │   ├── game_vad.py           # Hands-free local mic VAD for Game Companion Mode
 │   ├── reminders.py          # Single/recurring reminders & quiet-hours scheduler
-│   ├── screen.py             # Read-only screen capture
+│   ├── screen.py             # Read-only screen capture & 10ms CPU privacy mosaic firewall
 │   ├── sys_probe.py          # Local GPU/RAM hardware detector for Ollama
 │   ├── uia_tree.py           # Windows UI Automation tree worker manager
 │   ├── uia_worker.ps1        # Per-Monitor V2 DPI-aware windowless UIA collector
 │   ├── usage_store.py        # Local token usage & safe environment key manager
-│   └── watch_mode.py         # Frame-diff zero-idle watch mode
+│   └── watch_mode.py         # Frame-diff zero-idle watch mode & journal archiver
 ├── skills/                   # Model-agnostic skill pack directory & specification
-├── ui_electron/              # Frameless transparent Electron shell & Settings UI
+├── ui_electron/              # Frameless transparent Electron shell & 6-skin Settings UI
 │   ├── main.js               # Main process (tray, global shortcuts, windowing, proxy)
 │   ├── preload.js            # Context-isolated IPC bridge
-│   └── renderer/             # Floating orb, Settings center & extensible locales/ (zh-CN, en)
+│   └── renderer/             # Floating orb, 6-skin Organ Console & locales/ (zh-CN, en)
 ├── ui_web/                   # Local HTTP+SSE backend & transparent screen doodle overlay
 │   ├── host_comp.py          # Main coordinator, Smart Scroll-Read & safety gates
-│   └── doodle.py             # 6-color undoable passthrough doodle + Shift-box overlay
-├── docs/assets/              # README showcase screenshots & icon
+│   └── doodle.py             # 6-color doodle-as-command + Shift-box overlay
+├── docs/                     # GitHub Pages website & showcase assets
 ├── Start_POYO.bat            # One-click Windows launcher
 ├── setup_venv.ps1            # Lightweight CPU venv initializer
 ├── config.example.json       # Example config (personal config.json is gitignored)
-├── memory.example.txt        # Example memory card (personal memory.txt is gitignored)
 └── LICENSE                   # MIT License
 ```
 
 ---
 
-## Contributing & License
+## Contributing &amp; License
 
 Contributions are warmly welcome — from new language packs (`locales/`) and community `skills/` packs to bug fixes! See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- Personal `config.json`, `memory.txt`, `reminders.json`, `logs/`, backups, and build artifacts are excluded via `.gitignore`.
-- Zero game key/mouse injection; WeChat PC read-only protection; instant stop on CAPTCHA; `Esc` emergency stop at any time.
+- Personal `config.json`, `memory/`, `journals/`, `reminders.json`, `logs/`, backups, and build artifacts are excluded via `.gitignore`.
+- API keys stay strictly in local Windows user environment variables and are never synced by BYO Cloud Sync.
+- 10ms Privacy Mosaic Firewall; permanent zero-UIA silent protection for WeChat/WeCom/QQ/DingTalk/Games; zero game key/mouse injection; instant stop on CAPTCHA; `Esc` emergency stop at any time.
 - Released under the [MIT License](LICENSE).

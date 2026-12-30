@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nimotecode.com/releases/2.5.4"><img src="https://img.shields.io/badge/NimoteCode-2.5.4-2563EB?style=flat-square" alt="NimoteCode 2.5.4"></a>
+  <a href="https://nimotecode.com/releases/2.6.0"><img src="https://img.shields.io/badge/NimoteCode-2.6.0-2563EB?style=flat-square" alt="NimoteCode 2.6.0"></a>
   <a href="https://nimotecode.com/docs"><img src="https://img.shields.io/badge/docs-online-2563EB?style=flat-square" alt="Documentation"></a>
 </p>
 
@@ -26,7 +26,7 @@
   <a href="#workflow">See the workflow</a> ·
   <a href="#workspace-modes">Four modes</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#latest-release">2.5.4 · Released</a> ·
+  <a href="#latest-release">2.6.0 · Released</a> ·
   <a href="#nimote-connect-desktop">Nimote Connect desktop companion</a> ·
   <a href="https://nimotecode.com/docs">Documentation</a> ·
   <a href="https://github.com/mobiledevloperlab/nimote_issues/issues">Report an issue</a>
@@ -71,7 +71,7 @@ Mobile development means moving between files, commands, changes and Agent tasks
 
 <table>
   <tr>
-    <td rowspan="5" width="180" align="center" valign="middle"><a href="docs/public/images/placeholders/host-mode.png?v=8ed6f40a441c"><img src="docs/public/screenshots/host-mode-framed.svg?v=0b26255ed795" alt="NimoteCode mode selection: Full IDE, Quick Terminal, AI Workspace and Host" width="160"></a></td>
+    <td rowspan="5" width="180" align="center" valign="middle"><a href="docs/public/images/placeholders/host-mode.png?v=cba4e54e8708"><img src="docs/public/screenshots/host-mode-framed.svg?v=082e9493e3f3" alt="NimoteCode mode selection: Full IDE, Quick Terminal, AI Workspace and Machines" width="160"></a></td>
     <th>Mode</th>
     <th>When to use it</th>
     <th>What you work with</th>
@@ -113,25 +113,25 @@ A mobile workflow you can follow: open your SSH project, inspect the code, work 
 <table>
   <tr>
     <th width="25%" align="center">1 · Inspect the code</th>
-    <th width="25%" align="center">2 · Work with an Agent</th>
+    <th width="25%" align="center">2 · Open AI Workspace</th>
     <th width="25%" align="center">3 · Run commands</th>
     <th width="25%" align="center">4 · Review changes</th>
   </tr>
   <tr>
-    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/editor-code-selection.png?v=3bc86359abb3"><img src="docs/public/screenshots/editor-code-selection-framed.svg?v=5419f1211a45" alt="1 · Inspect the code" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/ai-plan-running.jpg?v=7cdbc72fe334"><img src="docs/public/screenshots/ai-plan-running-framed.svg?v=50b2a9e2632d" alt="2 · Work with an Agent" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/terminal-command-output.png?v=8a8c20322c4e"><img src="docs/public/screenshots/terminal-command-output-framed.svg?v=62963867fed1" alt="3 · Run commands" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/source-control-changes.png?v=f08e4471badb"><img src="docs/public/screenshots/source-control-changes-framed.svg?v=15712f667c09" alt="4 · Review changes" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/editor-code-selection.png?v=7d87d91fbcfa"><img src="docs/public/screenshots/editor-code-selection-framed.svg?v=9857118f08f9" alt="1 · Inspect the code" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/ai-chat-welcome.png?v=ed2ba98f3fd3"><img src="docs/public/screenshots/ai-chat-welcome-framed.svg?v=29d73c0b1a33" alt="2 · Open AI Workspace" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/terminal-command-output.png?v=abc37a3a847b"><img src="docs/public/screenshots/terminal-command-output-framed.svg?v=a6b43f9edeac" alt="3 · Run commands" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/public/images/placeholders/source-control-changes.png?v=908b52c9dc89"><img src="docs/public/screenshots/source-control-changes-framed.svg?v=c78a35693137" alt="4 · Review changes" width="220"></a></td>
   </tr>
   <tr>
     <td valign="top">Read and edit project files with syntax highlighting and line numbers.</td>
-    <td valign="top">Follow the Agent’s plan, file reads and tool activity in the execution timeline.</td>
+    <td valign="top">Open AI Workspace, connect a provider, and start a task in the project.</td>
     <td valign="top">Use your host’s shell and installed tools to run the project’s checks.</td>
     <td valign="top">Inspect changed files in Source Control, then open diffs before committing.</td>
   </tr>
 </table>
 
-<sub>NimoteCode 2.4.1 Android screenshots captured over ADB. Click an image for the full-size view.</sub>
+<sub>NimoteCode 2.6.0 Android screenshots captured over ADB. Click an image for the full-size view.</sub>
 
 Need to step away? [Host mode](#nimote-connect-desktop) lets you return to compatible sessions managed by the Host service on your computer.
 
@@ -158,12 +158,13 @@ Local Linux is unavailable on iPhone and iPad; use an SSH host for development c
 
 <a id="latest-release"></a>
 
-## NimoteCode 2.5.4 · Released
+## NimoteCode 2.6.0 · Released
 
-- Connect to OpenAI or a compatible gateway with the OpenAI Responses provider; configure model ID, authentication, streaming, and reasoning effort. Attach media in standalone chat when the selected model supports it.
-- Android Local Linux lists Ubuntu, Debian, Alpine Linux, and Kali Linux. All four passed acceptance testing and are no longer labeled experimental.
+- Introducing Lifetime Pro with a one-time purchase.
+- Manage Nimote Connect services and remote access directly from the Host panel.
+- Improved terminal AI panel with adjustable height, theme integration, and better input handling.
 
-[Read the complete 2.5.4 release notes](https://nimotecode.com/releases/2.5.4) · [Previous release 2.5.3](https://nimotecode.com/releases/2.5.3)
+[Read the complete 2.6.0 release notes](https://nimotecode.com/releases/2.6.0) · [Previous release 2.5.4](https://nimotecode.com/releases/2.5.4)
 
 <a id="nimote-connect-desktop"></a>
 

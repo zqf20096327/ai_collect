@@ -3,13 +3,13 @@
 <p align="center">
   <a href="https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="CI on main" /></a>
   <a href="https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml"><img src="https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml/badge.svg" alt="Installer checks" /></a>
-  <a href="https://github.com/weijianzhg/edgeforager/releases/latest"><img src="https://custom-icon-badges.demolab.com/github/v/release/weijianzhg/edgeforager?cacheSeconds=3600" alt="Latest release" /></a>
+  <a href="https://github.com/weijianzhg/edgeforager/releases/latest"><img src="https://img.shields.io/github/v/release/weijianzhg/edgeforager?cacheSeconds=300" alt="Latest release" /></a>
   <a href="https://www.bestpractices.dev/en/projects/18868/baseline-1"><img src="https://www.bestpractices.dev/projects/18868/baseline" alt="OpenSSF Baseline Level 1" /></a>
 </p>
 
 <p align="center">
   <strong>Run autonomous market research agents on your own computer.</strong><br>
-  <a href="#install-and-get-started">Install</a> · <a href="#try-the-offline-demo">Demo</a> · <a href="#contribute">Contribute</a> · <a href="docs/getting-started.md">Docs</a> · <a href="https://tunedtensor.com/edgeforager">Website</a>
+  <a href="#install-and-get-started">Install</a> · <a href="#try-the-offline-demo">Demo</a> · <a href="#use-with-your-existing-agent">Use with your agent</a> · <a href="#contribute">Contribute</a> · <a href="docs/getting-started.md">Docs</a> · <a href="https://tunedtensor.com/edgeforager">Website</a>
 </p>
 
 <a href="#try-the-offline-demo">
@@ -70,6 +70,38 @@ Clone this repository and follow the build instructions for [Linux](docs/rust-in
 
 To try the demo directly from source on Linux or Apple silicon, run `cargo run --locked -- demo`. The first build may download dependencies.
 
+## Use with your existing agent
+
+https://github.com/user-attachments/assets/6fc1b3a1-fdba-4ec8-86b5-fe268218c2ba
+
+[Set up alerts in OpenClaw or Pi](docs/agent-workflows.md) · [Install the CLI for one-off checks](#install-and-get-started)
+
+**OpenClaw** — If your agent can run the CLI, install the [EdgeForager Market Research skill on ClawHub](https://clawhub.ai/weijianzhg/skills/edgeforager-sources) to investigate a question and draft a follow-up mandate. The public skill has no permission to start monitoring.
+
+```sh
+openclaw skills install @weijianzhg/edgeforager-sources
+```
+
+Alternatively, connect the MCP tools directly.
+
+```sh
+openclaw mcp add edgeforager --command "$(command -v edgeforager)" --arg sources --arg mcp
+openclaw mcp probe edgeforager
+```
+
+**Pi**
+
+```sh
+pi mcp add edgeforager -- "$(command -v edgeforager)" sources mcp
+pi mcp list
+```
+
+**[LangChain and other MCP clients](docs/sources.md#connect-an-agent)** can start the same MCP server over stdio. After connecting your agent, try this question in a fresh session.
+
+> Use EdgeForager to check the US 10-year minus 2-year Treasury spread. Did it widen over the last week and the last 30 days? Show the dates and changes in basis points.
+
+Check the answer against [FRED’s T10Y2Y series](https://fred.stlouisfed.org/series/T10Y2Y). The two periods can point in opposite directions. Providers see public queries and your IP. The MCP server can read saved source history in the selected profile, and your agent’s model can see tool results. [How to isolate your profile](docs/sources.md#connect-an-agent)
+
 ## Contribute
 
 Our [vision](VISION.md) is a research desk that follows a question for months and shows which evidence changed its conclusions. Today it can watch markets and start an investigation. Next on the [roadmap](ROADMAP.md), we want a reviewer to challenge a forecast, record any disagreement and check the outcome without another prompt.
@@ -80,7 +112,7 @@ Our [vision](VISION.md) is a research desk that follows a question for months an
 - **Test a setup.** Follow the [compatibility guide](docs/compatibility-testing.md) and [report your results](https://github.com/weijianzhg/edgeforager/issues/new/choose) with your platform, version and steps to reproduce.
 - **Change the code.** [Pick a first issue](https://github.com/weijianzhg/edgeforager/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), [find the relevant files](CONTRIBUTING.md#find-the-right-code), [run the tests](CONTRIBUTING.md#run-the-tests) and [open a pull request](CONTRIBUTING.md#before-opening-a-pull-request).
 
-[Report security issues privately](SECURITY.md) · [How decisions are made](GOVERNANCE.md) · [Changelog](CHANGELOG.md)
+[Verify a release](SECURITY.md#verify-a-release) · [Report security issues privately](SECURITY.md) · [How decisions are made](GOVERNANCE.md) · [Changelog](CHANGELOG.md)
 
 ## Native support
 

@@ -145,6 +145,7 @@ Aureon OS is engineered as a **fully sovereign, live-armed autonomous organism**
 
 | Component | Repository Path / Bootstrap | What It Does |
 |---|---|---|
+| **Unified Flagship Aureon 7B + Built-In On-The-Fly Engine (`32K` Context, `80.74M` Rank-32 Orthogonal Adapter)** | [`models/aureon-7b-v65k/unified_flagship_lora/`](models/aureon-7b-v65k/unified_flagship_lora/) + [`aureon/intelligence/flagship_aureon_llm.py`](aureon/intelligence/flagship_aureon_llm.py) + [`scripts/aureon_llm.py`](scripts/aureon_llm.py) (and pre-merged in [`GaryLeckey/aureon-7b`](https://huggingface.co/GaryLeckey/aureon-7b) & [`GaryLeckey/aureon-7b-GGUF`](https://huggingface.co/GaryLeckey/aureon-7b-GGUF)) | **Default unified flagship runtime** fusing `conversational_lora` + `coding_lora` into ONE Rank-32 Gram-Schmidt orthogonalized model (`MAX_POSITIONS=32768`, `MAX_NEW_TOKENS=4096`) with automatic live 24-domain Open-Source World Hub (`pull_the_thread`), 5-bit Ogham32 SWAR -> 36-ch OCDM -> 64-bit Gödel-Prime Mycelia memory, and isolated `python -I` Test Pilot self-verifying code synthesis. Run `python scripts/aureon_llm.py --repl` or `ollama run hf.co/GaryLeckey/aureon-7b-GGUF:Q4_K_M`. |
 | **Aureon 7B (`aureon-7b-v65k`) Config, BPE-65k Tokenizer & Manifest** | [`models/aureon-7b-v65k/hf/`](models/aureon-7b-v65k/hf/) (ships in Git) + canonical 13.99 GB base weights auto-fetched & SHA-256 verified from [`GaryLeckey/aureon-7b`](https://huggingface.co/GaryLeckey/aureon-7b) (`rev 0757a7bdc36b`) | 6.995B-parameter in-house model driving local chat, tool planning, Python code synthesis, Self-Questioning AI, and GPU logit-constrained Dr. Auris 3-gear JSON organism decisions on `http://127.0.0.1:11435/v1`. Runs in 4-bit NF4 (`~5.8–6.3 GB` VRAM on RTX GPUs) or CPU fallback. |
 | **Aureon 7B Conversational & HNC Research LoRA (`40.37M` params)** | [`models/aureon-7b-v65k/conversational_lora/`](models/aureon-7b-v65k/conversational_lora/) (**ships directly in Git**, two `< 45 MiB` Safetensors shards, zero Git LFS needed) | Pure-PyTorch `aureon-lora-v1` QLoRA adapter ([`training/aureon_lora.py`](training/aureon_lora.py)) trained in-house on 608 rows spanning the 83-record HNC Master Compendium, peer-reviewed scientific parallels, tool-grounded assistant turns, and live telemetry (`final_loss=0.0153`), leaving canonical 7B base weights 100% SHA-256 immutable. |
 | **Aureon 7B Coding Knowledge Hat (`40.37M` params)** | [`models/aureon-7b-v65k/coding_lora/`](models/aureon-7b-v65k/coding_lora/) (**ships directly in Git**, two `< 45 MiB` Safetensors shards, zero Git LFS needed) | Pure-PyTorch `aureon-lora-v1` QLoRA coding adapter trained on 246 execution-verified Python algorithm, concurrency, data-structure, and bug-repair capsules (`final_loss=0.0029`, `0` held-out leakage). Dynamically switched at `0.00ms` overhead via Multi-Hat LoRA (`knowledge_hats=["conversational", "coding", "base_only"]`) on `:11435`, lifting direct raw 7B execution passes from `0/15 -> 11/15` across Tiers 1–4 with `3/3` conversational prose non-regression. |
@@ -181,6 +182,75 @@ python scripts/aureon_autonomous_plug_and_play.py --status
 
 # Verify or stage in-house LLM weights standalone (no server boot)
 python scripts/bootstrap_aureon_llm.py --check-only
+
+# Boot, arm, or inspect the entire live Aureon-OS stack & 4-venue fleet directly from the CLI
+.\aureon.cmd up               # Starts :11435 32K LLM, 5s HNC live daemon, :8792 Harness, :5173/:8790/:8791/:8787/:8077/:8799 & armed venues
+.\aureon.cmd services         # Live scorecard of all 9 loopback ports, HNC Lambda/Gamma/SLS, GPU VRAM, & armed exchanges
+.\aureon.cmd sh git status    # Self-governed workspace command execution (or `!<cmd>`, `/read`, `/write`, `/edit` inside REPL)
+.\aureon.cmd down             # Cleanly stop recorded background daemons
+
+# Launch the Full Operational Flagship 32K CLI Studio (Cockpit UI, Bottom HUD, Tab Autocomplete, 4 Themes, Live Streaming)
+.\aureon.cmd                  # Windows (or `aureon` inside activated .venv; `./aureon.sh` on Linux/macOS)
+.\aureon.cmd --theme emerald  # Themes: zorza (default), emerald, solar, mono
+python -m aureon.cli dashboard          # Full-terminal Sovereign Cockpit TUI (GPU, 9-Node Auris, HNC, 7-Layer Tools, Heart Charter)
+python -m aureon.cli dashboard --watch  # Live auto-refreshing Cockpit HUD
+python -m aureon.cli palette            # Categorized 6-group Studio Command Palette (34+ slash commands)
+python -m aureon.cli doctor   # 10-organ operational readiness preflight (weights, GPU, 32K context, HNC gears, tools, L1-L4 skills, vault)
+python -m aureon.cli code "Write a FenwickRangeTree class" -o fenwick.py
+python -m aureon.cli ask "Review @aureon/core/chirp_bus_ocdm.py and explain its 36-channel Fresnel SNR gain"
+python -m aureon.cli ask --diff "Review my working-tree git diff for correctness, edge cases, and security"
+
+# Sovereign Self-Governance (HNC + 9-Node Auris + QueenConscience + Heart Charter; zero static blanket holds)
+python -m aureon.cli govern status
+python -m aureon.cli govern prove          # 8-scenario proof: 4 flourishing constructive approvals + 4 misuse/harm vetoes
+python -m aureon.cli govern evaluate "Stream active wildfire and solar telemetry to protect forests" --deep
+python -m aureon.cli govern heart          # Inspect live Heart Charter (ALIVE · LOVE · POWER)
+
+# Unified 7-Layer Toolbox (112+ Aureon-OS tools & skills: operator, office, Azyra, VM, repo/ruff, OSS, L1-L4 skills)
+python -m aureon.cli tools list
+python -m aureon.cli tools search "ruff lint ast"
+python -m aureon.cli tools run ruff_check_file --args path=aureon/cli/oss_hub.py
+python -m aureon.cli tools schema --filter github
+
+# Self-Governing Multi-Step Tool-Use & Skill-Use Orchestrator (constructive capacity unlocked; auto-assimilates missing skills)
+python -m aureon.cli do "Outline aureon/cli/oss_hub.py, run ruff lint on it, search GitHub for agent skills, and certify the HNC kernel"
+
+# Borg–Replicator On-The-Fly Skill Assimilation (gap detect -> acquire -> clone -> verify -> integrate -> use immediately)
+python -m aureon.cli assimilate "Compute Levenshtein edit distance between 'aureon' and 'orion'"
+python -m aureon.cli assimilate prove      # 7-check live hypothesis proof (unseen skills, instant reuse, wall & coherence gates)
+python -m aureon.cli assimilate ledger     # Inspect auditable Controlled Assimilation ledger (state/assimilated_knowledge.jsonl)
+
+# Live GitHub + Hugging Face Open-Source Ecosystem Hub & Open-Standard `agentskills.io` SKILL.md Registry
+python -m aureon.cli hub catalog
+python -m aureon.cli hub github "mcp server python" --license mit
+python -m aureon.cli hub hf datasets "function calling"
+python -m aureon.cli hub hf spaces "gradio mcp"
+python -m aureon.cli hub skills
+python -m aureon.cli hub export-skill skill_hnc_full_kernel_certification
+
+# Execute, test, dynamically forge (via Flagship-7B + Unified Coding Organism), or compose L1-L4 skills & DAG workflows
+python -m aureon.cli skills list --operational
+python -m aureon.cli skills test
+python -m aureon.cli run skill_hnc_full_kernel_certification
+python -m aureon.cli run skill_sovereign_chief_architect --args dim=64
+python -m aureon.cli skills forge "Calculate Fibonacci retracement levels and golden ratio harmonic pocket"
+python -m aureon.cli skills compose custom_audit_wf skill_hnc_wavepacket_audit skill_python_ruff_quality_gate
+
+# Stage-0 secret-guarded repository status, unified diff + 32K AI code review, AST outline, tree, & search
+python -m aureon.cli repo status
+python -m aureon.cli repo outline aureon/cli/skill_engine.py
+python -m aureon.cli repo search "FlagshipSkillEngine" --scope aureon/cli
+python -m aureon.cli repo diff --review
+
+python -m aureon.cli world "active wildfires and atmospheric turbulence"
+python -m aureon.cli physics "Proton at v = 0.995c Lorentz factor, momentum, and de Broglie wavelength"
+python -m aureon.cli agent --list-tools
+
+# Launch the OpenAI-compatible 32K Flagship Server with SSE streaming (OpenWebUI / Cursor / Continue / OpenClaw)
+python -m aureon.cli serve --port 11436
+
+# Consolidate crystallized On-The-Fly runtime discoveries (state/flagship_on_the_fly_replay.jsonl) into SFT weights
+python -m aureon.cli memory consolidate
 
 # Talk directly to the Sovereign Autonomous Agent & Aureon 7B in your terminal
 python scripts/talk_to_aureon.py --repl
@@ -273,14 +343,18 @@ Real screenshots captured directly from the running Aureon OS Unified React Cons
 
 ## Hugging Face Ecosystem — Aureon 7B, Live Spaces & Isambard-AI Archives
 
-All official Aureon language models, public interactive Spaces, BPE-65k tokenizers, and Isambard-AI GH200 supercomputer training & evaluation archives are published under **[`huggingface.co/GaryLeckey`](https://huggingface.co/GaryLeckey)**:
+All official Aureon language models, live interactive Spaces, BPE-65k tokenizers, 7-volume research compendiums, and Isambard-AI GH200 supercomputer archives are published across **[`huggingface.co/AureonZorza`](https://huggingface.co/AureonZorza)** (Aureon Zorza Technologies Organization) and **[`huggingface.co/GaryLeckey`](https://huggingface.co/GaryLeckey)** (with curated Hugging Face Collections unifying every asset):
 
 | Type | Official Hugging Face Repository | Contents, Provenance & Integration |
 |---|---|---|
-| **🤗 Canonical 7B LLM** | **[`GaryLeckey/aureon-7b`](https://huggingface.co/GaryLeckey/aureon-7b)** | **Aureon 7B (`aureon-7b-v65k` / `aureon-7b-sft-label-fix`)** — `6,995,383,808` parameters, 28 layers, 3,584 hidden size, 32,768 context, 65,536 byte-level BPE vocabulary, `13.99 GB` BF16 `model.safetensors`. Trained from random initialization on Isambard-AI (`35.18B` pretrain tokens + `62.66M` supervised tokens). Pinned rev `0757a7bdc36b190e9641a4cf421f89b9c66fab05` · SHA-256 `48487f800623474ab99371d71b369694cae64f8ebc4ef038019c7e60da3d45bb` · auto-fetched by [`scripts/bootstrap_aureon_llm.py`](scripts/bootstrap_aureon_llm.py) and paired with the in-repo Modular LoRA Knowledge Hats (`adapters/`). |
-| **🧩 Modular LoRA Knowledge Hats** | **[`GaryLeckey/aureon-7b-knowledge-hats`](https://huggingface.co/GaryLeckey/aureon-7b-knowledge-hats)** | **Pure-PyTorch Multi-Hat QLoRA Suite (`40.37M` params each)** — Hosts `conversational_lora` (608-row HNC Research Compendium & assistant), `coding_lora` (246 execution-verified Python capsules, `0/15 -> 11/15` raw 7B coding uplift across Tiers 1–4), and `gpnc_residual_lora` (196-layer truncated-SVD GPNC calibration) plus [`training/aureon_lora.py`](training/aureon_lora.py). |
-| **🌀 HNC Harmonic LLM v2** | **[`GaryLeckey/aureon-hnc-v2-ogham32`](https://huggingface.co/GaryLeckey/aureon-hnc-v2-ogham32)** | **5-Bit Ogham32 + 1.750-Bit GPNC Prime-Compressed Model** — Self-contained `model_bf16.safetensors` (`10.93 MiB`), `model_gpnc_1p75b.pt` (`4.38 MiB`), verification receipt, and exact Ogham32 / GPNC / 36-channel Fresnel OCDM Python kernels. |
-| **🚀 Live HF Space** | **[`spaces/GaryLeckey/aureon-os`](https://huggingface.co/spaces/GaryLeckey/aureon-os)** | **Aureon OS Public Demonstration Space** — Hosted Docker Space showcasing Aureon OS HNC, Auris, and read-only cognitive telemetry in the browser ([`deploy/huggingface/`](deploy/huggingface/README.md)). |
+| **🏛️ Organization & Portal** | **[`AureonZorza`](https://huggingface.co/AureonZorza)** · **[`spaces/AureonZorza/aureon-zorza-showcase`](https://huggingface.co/spaces/AureonZorza/aureon-zorza-showcase)** | **Aureon Zorza Technologies Hub & Zero-Sleep Showcase Portal** — Official organization card, interactive UI gallery, Innovate NI Silver recognition, and searchable 82-record ORCID-linked Zenodo research explorer (`aureon-institute`). |
+| **🧪 Interactive HNC Lab & 6-Tool MCP** | **[`spaces/GaryLeckey/aureon-hnc-lab`](https://huggingface.co/spaces/GaryLeckey/aureon-hnc-lab)** | **Live 6-Tab CPU Kernel Lab & Public MCP Server (Gradio)** — Run 5-bit Ogham32 wavepackets, 1.750-bit GPNC + exact 0-error RNS-CRT matmul, 36-ch Fresnel OCDM SNR curves, live Layer 01 On-The-Fly World Mycelia folding, and First-Principles SymPy/SciPy Physics verification in your browser or over MCP SSE (`/gradio_api/mcp/sse`). |
+| **🚀 Live Aureon OS Space** | **[`spaces/GaryLeckey/aureon-os`](https://huggingface.co/spaces/GaryLeckey/aureon-os)** | **Aureon OS 24/7 Live Telemetry & Operator Space** — Hosted Docker Space (`cpu-basic`, `RUNNING`, HTTP `200`) showcasing Aureon OS HNC, Auris, and read-only cognitive telemetry in the browser ([`deploy/huggingface/`](deploy/huggingface/README.md)). |
+| **🤗 Unified 32K Flagship 7B LLM** | **[`GaryLeckey/aureon-7b`](https://huggingface.co/GaryLeckey/aureon-7b)** | **Aureon 7B Flagship (`aureon-7b-v65k` + Merged Rank-32 `unified_flagship_lora`)** — `6,995,383,808` parameters, 28 layers, 3,584 hidden size, **32,768-token (`32K`) context window**, `4,096` max generation tokens, 65,536 byte-level BPE vocabulary, `13.99 GB` BF16 `model.safetensors` + portable [`aureon_on_the_fly.py`](aureon/intelligence/flagship_aureon_llm.py). Trained from random initialization on Isambard-AI (`35.18B` pretrain + `62.66M` SFT tokens) and unified across conversation, 82-paper HNC research, Python coding, and `[TOOL_EVIDENCE]` synthesis (`21/21` live E2E pass rate). Canonical base rev `0757a7bdc36b190e9641a4cf421f89b9c66fab05` (`SHA-256 48487f80...3d45bb`) remains pinned for reproducible QLoRA training. |
+| **⚡ 1-Command Ollama / GGUF** | **[`GaryLeckey/aureon-7b-GGUF`](https://huggingface.co/GaryLeckey/aureon-7b-GGUF)** | **Unified Flagship Aureon 7B Instruct GGUF (`Q4_K_M` `4.25 GiB` & `Q8_0` `7.20 GiB`)** — Canonical Aureon 7B merged with Rank-32 `unified_flagship_lora` (`conversational_lora` + `coding_lora` + `flagship_master_sft`), pre-configured `16K–32K` context window & `2,048`-token output budget for instant local execution via `ollama run hf.co/GaryLeckey/aureon-7b-GGUF:Q4_K_M`, LM Studio, or `llama.cpp`. |
+| **🧩 Modular & Unified LoRA Hats** | **[`AureonZorza/aureon-7b-knowledge-hats`](https://huggingface.co/AureonZorza/aureon-7b-knowledge-hats)** · **[`GaryLeckey/aureon-7b-knowledge-hats`](https://huggingface.co/GaryLeckey/aureon-7b-knowledge-hats)** | **Pure-PyTorch Multi-Hat & Rank-32 Flagship QLoRA Suite** — Hosts `unified_flagship_lora` (`80.74M` params, Rank-32 Gram-Schmidt orthogonal + joint SFT), `conversational_lora` (`40.37M`), `coding_lora` (`40.37M`), and `gpnc_residual_lora` (`40.37M`) plus [`training/aureon_lora.py`](training/aureon_lora.py). |
+| **🌀 HNC Harmonic LLM v2** | **[`AureonZorza/aureon-hnc-v2-ogham32`](https://huggingface.co/AureonZorza/aureon-hnc-v2-ogham32)** · **[`GaryLeckey/aureon-hnc-v2-ogham32`](https://huggingface.co/GaryLeckey/aureon-hnc-v2-ogham32)** | **5-Bit Ogham32 + 1.750-Bit GPNC Prime-Compressed Model** — Self-contained `model_bf16.safetensors` (`10.93 MiB`), `model_gpnc_1p75b.pt` (`4.38 MiB`), verification receipt, and exact Ogham32 / GPNC / 36-channel Fresnel OCDM Python kernels. |
+| **📖 7-Vol HNC Compendium** | **[`datasets/AureonZorza/aureon-hnc-research-compendium`](https://huggingface.co/datasets/AureonZorza/aureon-hnc-research-compendium)** | Complete 7-Volume HNC Master Compendium, 12 peer-reviewed scientific lineages, 82-record ORCID-linked Zenodo audit, 10 verified RTX 5060 benchmark receipts, and fixed-seed reproducible runs. |
 | **📦 Public MCP Mirror** | **[`GaryLeckey/aureon-public`](https://huggingface.co/GaryLeckey/aureon-public)** | Public read-only Model Context Protocol & pinned source verification mirror. |
 | **📚 Pretrain & SFT Data** | **[`datasets/GaryLeckey/aureon-isambard-data`](https://huggingface.co/datasets/GaryLeckey/aureon-isambard-data)** | Isambard-AI pretraining inputs, [`aureon_tokenizer.json`](models/aureon-7b-v65k/hf/tokenizer.json) provenance report, and curated SFT datasets ([card](huggingface/aureon-isambard-data/README.md)). |
 | **📈 Checkpoints & Evals** | **[`datasets/GaryLeckey/aureon-isambard-runs`](https://huggingface.co/datasets/GaryLeckey/aureon-isambard-runs)** | Complete `runs/aureon-7b-v65k` (through step `19,000` / `35.18B` tokens) and `runs/aureon-7b-sft-label-fix` checkpoint manifests, training logs, and 1,125-row evaluation receipts ([card](huggingface/aureon-isambard-runs/README.md)). |

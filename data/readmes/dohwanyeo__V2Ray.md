@@ -51,7 +51,7 @@
 
 ## GitHub 源码克隆与安装
 
-支持 **Ubuntu 20.04 / 22.04 / 24.04+** 与 **Debian 11 / 12 / 13+**（完整兼容 `x86_64` 与甲骨文 `arm64` 架构）。以 `root` 身份 SSH 登录服务器后，推荐先克隆仓库审阅源码再运行：
+支持 **Ubuntu 20.04 / 22.04 / 24.04+** 与 **Debian 12 / 13+**（完整兼容 `x86_64` 与甲骨文 `arm64` 架构）。以 `root` 身份 SSH 登录服务器后，推荐先克隆仓库审阅源码再运行：
 
 ```bash
 git clone https://github.com/dohwanyeo/V2Ray.git && cd V2Ray && bash install.sh
@@ -213,7 +213,7 @@ v2ray-ctl chat      # 启动内置中文 AI 排障工程师，用大白话提问
 
 ## 04. 全平台客户端导入指南
 
-脚本默认启用现代 **VMess AEAD (`alterId: 0`) + WebSocket + TLS 1.3** 标准，任何时候在服务器执行 `v2ray-ctl info` 均可重印终端二维码、`vmess://` 导入链接与 Clash Meta 配置行：
+脚本默认启用现代 **VMess AEAD (`alterId: 0`) + WebSocket + TLS 1.3** 标准，任何时候在服务器执行 `v2ray-ctl info` 均可重印终端二维码、`vmess://` 导入链接、Clash Meta 配置行与 JSON 配置：
 
 | 设备平台 | 推荐客户端软件 | 扫码导入与路由分流建议 |
 | :--- | :--- | :--- |
@@ -221,6 +221,7 @@ v2ray-ctl chat      # 启动内置中文 AI 排障工程师，用大白话提问
 | **Windows 电脑** | **v2rayN** / **Clash Verge Rev** / **FlClash** | 复制终端打印的 `vmess://` 链接，打开 v2rayN 按 `Ctrl+V` 直接导入；测速请按 `Ctrl+R` 测“真连接延迟”。 |
 | **iPhone / iPad** | **Shadowrocket (小火箭)** / **Karing** | 使用非国区 Apple ID 下载后直接扫终端二维码导入，首页“全局路由”建议设为“配置 (Config)”。 |
 | **macOS / Linux** | **Clash Verge Rev** / **FlClash** / **v2rayN** | 苹果电脑区分 Apple Silicon (`arm64`) 与 Intel (`x64`) 安装包，直接导入 `vmess://` 或单行 Mihomo 配置。 |
+| **路由器插件** | 梅林 / OpenWrt 各类科学上网插件 | 能贴链接的填 `vmess://`；勾选了“使用 json 配置”的框只认 JSON，整段复制 `v2ray-ctl info` 打印的 JSON 配置。 |
 
 ### 在线分平台图文配置指南 (`v2ray.now`)
 
@@ -262,9 +263,10 @@ Audit or rescue my authorized Linux V2Ray Mode 4 server safely:
 
 | 终端命令 | 功能说明 |
 | :--- | :--- |
-| `v2ray-ctl info` | 重新打印当前节点参数、`vmess://` 导入链接、Clash Meta 单行配置与终端二维码 |
+| `v2ray-ctl info` | 重新打印当前节点参数、`vmess://` 导入链接（域名版与 IP 直连版）、Clash Meta 单行配置、JSON 配置（新旧内核各一段）与终端二维码 |
 | `v2ray-ctl doctor` | 运行 11 项全链路连通与防扫伪装体检（追加 `--json` 输出机器可读 JSON 报告） |
 | `v2ray-ctl fix` | 执行一键幂等自愈修复（换公网 IP 后执行此命令可自动把域名解析更新到新 IP 并保留橙云开关） |
+| `v2ray-ctl compat on` | 让老路由器插件、旧版客户端也能连，新旧客户端同时可用（`off` 恢复默认，`status` 查看当前状态） |
 | `v2ray-ctl cf-cdn --on` | 一键通过 `cf` CLI 或本地凭据开启 Cloudflare 橙云 CDN + `Full (Strict)` + WebSocket 复活（`--off` 切回灰云直连，`--print-cmd` 打印本地复活命令） |
 | `v2ray-ctl chat` | 启动美国零留存无审计中文 AI 排障对话（未配置密钥时亦支持离线内置规则库诊断） |
 | `v2ray-ctl set-morse-key` | 配置或更换 Morse `sk_morse_` API 密钥 |
@@ -307,10 +309,24 @@ Audit or rescue my authorized Linux V2Ray Mode 4 server safely:
 </details>
 
 <details>
-<summary><strong>5. 服务器上原本跑着别的 Docker 或网站，卸载脚本会误删我的其他数据吗？</strong></summary>
+<summary><strong>5. 路由器老插件（例如梅林老版科学上网）连不上，手机电脑却正常，怎么办？</strong></summary>
 <br>
 
-不会。`bash install.sh --uninstall` 只会精准移除本脚本独立创建的 `/etc/v2ray-mode4/`、`/etc/nginx/conf.d/v2ray-mode4.conf`、`v2ray-mode4-autoheal.timer` 与 `/usr/local/bin/v2ray-ctl`，绝不触碰你服务器上原有的其他 Nginx 站点或业务数据。
+老插件内置的 V2Ray 核心低于 v4.28，发出的是旧式 VMess 认证头，地址填 IP 时也不带域名，默认都会被服务器拒绝。在服务器上运行一条命令，新旧客户端就能同时用，节点参数不变、不用重新导入：
+
+```bash
+v2ray-ctl compat on
+```
+
+安装时脚本也会问一次，直接选 `y` 即可；无人值守安装用 `V2RAY_LEGACY_CLIENT=1`。代价是直接扫服务器 IP 会看到一张 `localhost` 自签证书（不含你的域名），默认模式下是直接拒绝握手，所以只有新客户端时不必开启。
+
+</details>
+
+<details>
+<summary><strong>6. 服务器上原本跑着别的 Docker 或网站，卸载脚本会误删我的其他数据吗？</strong></summary>
+<br>
+
+不会。`bash install.sh --uninstall` 只会精准移除本脚本独立创建的 `/etc/v2ray-mode4/`、`/etc/nginx/conf.d/v2ray-mode4.conf`、`v2ray-autoheal.timer` 与 `/usr/local/bin/v2ray-ctl`，绝不触碰你服务器上原有的其他 Nginx 站点或业务数据。
 
 </details>
 

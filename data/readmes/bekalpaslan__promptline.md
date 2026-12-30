@@ -28,7 +28,7 @@ browser, Cursor, a PR comment box, anywhere.
 
 Your agent stops to ask, and you answer with the same words you typed an hour
 ago. Now it's one click: the agent proposes a plan, you press the hotkey and
-click **"Go ahead"**, and it's pasted where you were. Turn on **Auto enter** for
+click **"Go ahead"**, and it's pasted where you were. Turn on **Auto paste** for
 that prompt and Promptline presses Enter for you, so it's sent too.
 
 ## Install
@@ -83,6 +83,12 @@ a setup exe install with the next setup exe, an MSI install with the next
 MSI. The first release with the check is still installed by hand; from
 then on it updates itself, with the check on even for a library carried
 over from an older version. Turn it off under **Settings → About**.
+
+### In Herdr
+
+If you run your agents in [Herdr](https://herdr.dev), its Promptline mod shows
+the same library in a panel beside your terminals: click a prompt and it's
+pasted into the one you're in. [How to add it](integrations/herdr/README.md).
 
 ### Build from source
 
@@ -145,6 +151,18 @@ keeps current, so you can copy one to a colleague or commit it to a project;
 the other side imports it from **Settings → Backup and import** (see
 [Data](#data)).
 
+A pack can also **follow a file in your project**, such as
+`<repo>\.promptline\team.json` committed beside your `CLAUDE.md`: **Link a
+file…** on the pack's menu, or **Browse…** on a new, empty pack. Promptline reads that file and never writes it.
+When it holds prompts you don't have (a teammate's, after a `git pull`), the
+pack's header shows a link mark in the accent colour, and **Review linked
+file…** opens the usual import checklist with the pack as its target. A
+prompt you have whose text changed in the file updates yours in place, keeping
+its uses and pin (or pick **Add as new** to keep both), and **Undo** takes an
+update back. A locked pack has to be unlocked first. Edits
+you make in Promptline stay in your library; to commit them, export the pack
+over the file with **Export to file…**.
+
 ## Known limitations
 
 - **Windows only, for now.** A macOS port is planned, with no date yet; it
@@ -202,7 +220,9 @@ Unset config parameters downgrade to fill-in fields instead of pasting holes.
 The editor's **Placeholders** card shows what the prompt's text holds, each
 as a chip with an × that takes it out of the text, the config values beside
 their names, and one "insert…" chip for adding more: a typed name, or a
-built-in or a field name the rest of your library already uses.
+built-in or a field name the rest of your library already uses. A new prompt
+also lays out the built-ins and the names its pack uses, a click each. They go
+in at the cursor, and **Ctrl+Z** takes them back out.
 
 ## The popup
 
@@ -239,7 +259,7 @@ built-in or a field name the rest of your library already uses.
   window you used, so a run of short replies to an agent is one click each.
   Drag the hint bar to move it; **Esc** (or the hotkey, while the popup is
   in front) closes it and ends Keep open
-- **Auto enter** (a toggle under a prompt's text in the editor) presses
+- **Auto paste** (a toggle under a prompt's text in the editor) presses
   Enter for you after the paste, for quick replies like "LGTM" or `/clear`.
   The popup marks those rows with ↵ and its hint bar says "paste and
   enter"; a copy never enters. It stays in your library and never travels
@@ -280,8 +300,9 @@ built-in or a field name the rest of your library already uses.
   no pack exists until you import
 - Sort by uses, title, or **Custom** — **Alt+Up / Alt+Down** (or **Move up
   / Move down** in a row's menu) moves the selected row and switches to
-  your own order; press and hold a row to lift it, then drag it onto
-  another pack or group to move it there
+  your own order; press and hold a row to lift it, then drag it to another
+  pack or group, or under **Custom** to another place in its own. The list
+  opens a gap where it will land
 - Clicking a pack or group header shows its prompts in the pane and opens it
   in the tree; the chevron (or ←) folds it. **Ctrl+N** starts a prompt where
   the pane is looking, **Ctrl+F** reaches the filter
@@ -290,7 +311,7 @@ built-in or a field name the rest of your library already uses.
   packs in the same order. Groups move within their pack the same way
 - Every control is reachable from the keyboard, including context menus, and
   labelled for screen readers
-- **Settings** (⚙, at the sidebar's foot): record a hotkey by pressing it,
+- **Settings** (⚙, at the sidebar's top right): record a hotkey by pressing it,
   then **Apply** it; autostart (a login launch stays in the tray; the
   manager opens from the tray icon); theme (Instrument, the default,
   Indigo, Clay, Graphite or Plum, each with a light and a dark side); mode (System / Light / Dark,

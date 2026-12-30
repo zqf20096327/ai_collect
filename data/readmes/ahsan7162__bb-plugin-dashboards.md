@@ -1,23 +1,30 @@
-<img width="3200" height="2000" alt="11-inline" src="https://github.com/user-attachments/assets/cbd288ea-e1e6-406a-af45-7810ffbcf341" /># bb Dashboards
+# bb Dashboards
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/ahsan7162-bb-plugin-dashboards-1a6os1?v=2012afb657eab83192f57eb2784762de)](https://m8ven.ai/mcp/ahsan7162-bb-plugin-dashboards-1a6os1?s=readme)
 
-A [bb](https://getbb.app) plugin for dashboards you build by asking an agent and keep. The agent writes the dashboard as an [OpenUI Lang](https://www.openui.com) program using OpenUI's dashboard component library; the plugin checks it, saves it as a new version each time, and shows a card in the reply that opens the dashboard in bb's side panel. Filters, tabs, search and drill-down work with no model call. A dashboard can load its own data from a file, the branch's git state and pull request, a read-only tool of an MCP server, or a script you approved, and refresh it without the agent. You change it by asking again, or by pointing at the part you mean.
+**Ask an agent for a dashboard once. Keep it, and it stays up to date without asking again.**
 
-<!-- VIDEO: open this file in GitHub's web editor and drag your .mp4 onto the line below.
-     GitHub uploads it and replaces it with a https://github.com/user-attachments/assets/... link,
-     which renders as an inline player. Delete this comment afterwards. -->
-<!-- video goes here -->
+A [bb](https://getbb.app) plugin. The agent builds the dashboard; the plugin checks it, saves every version and shows it in bb's side panel. From then on it reads its own data, refreshes itself and answers your clicks with no model call. It can keep watching while it is closed and tell you when a number passes a limit you set.
 
-<img width="3200" height="2000" alt="01-hero" src="https://github.com/user-attachments/assets/a0c3ed77-96ec-4802-a546-b3f118b5f078" />
+- **You ask in plain words.** "A dashboard of this branch: its pull request, checks and changed files."
+- **It keeps itself fresh** from files, git, the pull request, bb itself, MCP servers, web APIs and scripts you approve.
+- **You change it yourself or by asking.** Drag a part to any size, restyle its text, rename, move or remove it, or point at it and say what you want.
+- **It cannot write anywhere.** It only reads, and every card can tell you where its numbers come from.
+
+It is written in [OpenUI Lang](https://www.openui.com) with OpenUI's dashboard component library, 104 components in all.
+
+<img width="3200" height="2000" alt="Nine dashboards in very different styles, all made with this plugin" src="./screenshots/any-style.webp" />
 
 ## What it does
 
 - Turns a prompt such as "build me a dashboard of this week's orders by channel" into a saved dashboard that opens in its own side-panel tab.
 - Keeps its versions. "Add a chart by region" or "make it dark green" saves the next version, and the open panel redraws. The newest 100 can be viewed and restored.
-- Responds to filters, tabs, search, toggles, sliders and drill-down at once, with no model call.
+- Responds to filters, tabs, search, toggles, sliders and drill-down at once, with no model call. Clicking a bar, slice or table cell sets the filter that offers it.
 - Loads live data from files, git, the pull request, MCP connections and approved scripts, and refreshes it without the agent.
-- Lists every dashboard on a Dashboards page, so you can reopen one without finding its thread.
+- Shows the numbers behind any chart and where they come from, saves them as CSV, and copies a card as a picture.
+- Lists every dashboard on a Dashboards page, so you can reopen one without finding its thread. The ones you star show their first numbers on bb's home page.
+- Refreshes on a timer while it is closed, if you want, and sends one notification when a number passes your limit.
+- Exports a version as a static web page that prints well, for a PDF.
 - Stays read-only by design: a dashboard has no way to write, and a script source runs only after you read and approve it.
 
 ## How it works
@@ -26,7 +33,7 @@ A [bb](https://getbb.app) plugin for dashboards you build by asking an agent and
 2. **Save.** The agent loads the plugin's `dashboards` skill, gathers the data with the tools it has, and calls `dashboard_save`. The plugin checks the whole program; if anything is wrong, nothing is stored and the agent gets the list of problems to fix.
 3. **Card.** The reply shows a card with the dashboard's title and "Open in side panel".
 4. **Side panel.** The dashboard opens in its own tab in the thread's side panel, drawn with OpenUI's renderer in bb's colours.
-5. **Change by asking.** Ask for a change, or use Edit mode to point at a part. The agent sends only the changed statements; the plugin checks and saves them as the next version, and the open panel redraws.
+5. **Change it yourself or by asking.** In Edit mode, drag a part to any size, change its text's font, size and colour, rename, move or remove it, with no model call. For anything else ask, or point at a part and say what should change. The agent sends only the changed statements; the plugin checks and saves them as the next version, and the open panel redraws.
 6. **Live data.** Declared sources reload on open, when a filter they read changes, on a timer and on Refresh, through the plugin's server, with no model call. Data only the agent can reach is refreshed by asking the agent, one turn per refresh.
 
 ```mermaid
@@ -44,9 +51,9 @@ flowchart LR
 
 ### Dashboards that open in the side panel
 
-The agent's reply holds a small `bb-dashboard` block with the dashboard's id, which bb draws as a card. "Open in side panel" opens the dashboard in its own tab beside the thread. The header shows the title, how the dashboard refreshes, and the Edit, Colours, What changed, Export, Full page and version controls. Full page opens the same dashboard full width in bb's main area, on the Dashboards page, where a layout made for a wide screen has room. If bb cannot open the side panel where the card is, the card points to the Dashboards page. See [docs/getting-started.md](docs/getting-started.md).
+The agent's reply holds a small `bb-dashboard` block with the dashboard's id, which bb draws as a card. "Open in side panel" opens the dashboard in its own tab beside the thread. The header shows the title, how the dashboard refreshes, and the controls: Edit, Refresh, Colours, What changed, Export, Full page and the version list. Full page opens the same dashboard full width in bb's main area, on the Dashboards page, where a layout made for a wide screen has room. If bb cannot open the side panel where the card is, the card points to the Dashboards page. See [docs/getting-started.md](docs/getting-started.md).
 
-<img width="3200" height="2000" alt="02-card" src="https://github.com/user-attachments/assets/165489b8-be99-4215-9389-da5217a93088" />
+<img width="3200" height="2000" alt="A prompt in a thread, and the blueprint dashboard the agent made from it, open beside the chat" src="./screenshots/ask-and-open.webp" />
 
 ### Changing a dashboard by prompt, and versions
 
@@ -63,12 +70,15 @@ A dashboard declares named, read-only sources and reads each with a `Query` stat
 - a read-only tool of an MCP server you added on the Connections page;
 - a GET request to a web API you added there, with its token and headers;
 - a script you read and approved, run on your machine;
+- bb itself: your threads and which of them wait for you, and how much of each provider's limits is used;
 - the history of a number from another source, for a trend that source cannot give;
 - data the agent fetches and stores, when nothing else reaches it ("Refresh asks the agent").
 
-All but the last refresh by themselves, every 10 seconds at the shortest, and pause while the tab is hidden. `Freshness` shows when a source last answered; `RefreshButton` refreshes now. See [docs/data-sources.md](docs/data-sources.md), [docs/connections.md](docs/connections.md) and [docs/scripts.md](docs/scripts.md).
+All but the last refresh by themselves, every 10 seconds at the shortest, and pause while the tab is hidden. `Freshness` shows when a source last answered; `RefreshButton` refreshes now. Opened again, a dashboard shows its last known values at once, faded and dated, until the new ones are there.
 
-<img width="3200" height="2000" alt="04-live" src="https://github.com/user-attachments/assets/45fe0099-8bef-48a2-88cd-e8bfac365bee" />
+The bell in the header keeps a dashboard fresh **while it is closed** (every 5 or 15 minutes, or every hour) and **tells you when a number passes a limit** you set, with one notification per crossing. No model call either way. Its first numbers also show on its card in the reply and on bb's home page. See [docs/data-sources.md](docs/data-sources.md), [docs/connections.md](docs/connections.md) and [docs/scripts.md](docs/scripts.md).
+
+<img width="3200" height="2000" alt="Two dashboards that read local files and refresh by themselves" src="./screenshots/live-data.webp" />
 <img width="3200" height="2000" alt="05-connections" src="https://github.com/user-attachments/assets/6b6e7d21-75bd-493b-bc85-221459465ad8" />
 
 <img width="3200" height="2000" alt="06-scripts" src="https://github.com/user-attachments/assets/6a9c9dc7-07e8-41f4-8516-ab33ca57a616" />
@@ -79,23 +89,26 @@ Filters, tabs, search boxes, toggles and sliders set `$variables` that the rest 
 
 <img width="3200" height="2000" alt="07-interactive" src="https://github.com/user-attachments/assets/d72d5970-70ff-46b2-bac1-a8ea53685b1a" />
 
-### Edit mode: point at a part and ask for a change
+### Edit mode: change a part yourself, or ask for it
 
-Click Edit in the dashboard's header, then click a chart, card, filter or any other part (or Tab to it and press Enter). A popover shows what you picked, with breadcrumbs, and a box for what should change. Send delivers one message to the thread that names the dashboard, the version, the part and its piece of the program, and asks the agent to change only that. Each Send costs one agent turn. See [docs/editing.md](docs/editing.md#edit-mode).
+Click Edit in the dashboard's header, then click a chart, card, filter or any other part (or Tab to it and press Enter). A popover shows what you picked, with breadcrumbs.
 
-<img width="3200" height="2000" alt="08-edit" src="https://github.com/user-attachments/assets/7f380f95-ef38-4f5e-b53a-38a08dd2d832" />
+- **Yourself, with no model call:** drag its edges to any size, change the font, size, weight, alignment and colour of its text (there, or everywhere like it), change its title, move it earlier or later, or remove it. The change shows at once, Undo takes it back, and Save makes one version of all your changes.
+- **By asking:** say what should change. Send delivers one message to the thread that names the dashboard, the version, the part and its piece of the program, and asks the agent to change only that. "Add another" collects changes to several parts, so one Send, and one agent turn, covers them all. See [docs/editing.md](docs/editing.md#edit-mode).
+
+<img width="3200" height="2000" alt="Edit mode: a picked part with its title, order, width and text controls, and a box to ask an agent" src="./screenshots/edit-by-hand.webp" />
 
 ### Colours and themes
 
 A dashboard follows bb's theme in light and dark mode. Charts start from bb's main colour; when that colour is a neutral grey, as in bb's stock theme, they start from bb's blue accent, then its other accent colours, then OpenUI's palette. The agent can give a dashboard its own theme (colours, radius, spacing and one of three generic fonts), saved as a new version. On top of both, the Colours button lets whoever is looking pick an accent, chart colours (from the accent, or one of two colour-blind-friendly palettes) and a light or dark look for that dashboard. Those choices stay in your browser, cost no model call and make no version. See [docs/themes-and-colours.md](docs/themes-and-colours.md).
 
-<img width="3200" height="2000" alt="09-colours" src="https://github.com/user-attachments/assets/96c98bd6-9d47-4e11-84a4-621b5ac8ec4e" />
+<img width="3200" height="2000" alt="Three dashboards with their own layout, type and colours" src="./screenshots/work-in-it.webp" />
 
 ### The Dashboards page
 
-A page in bb's navigation lists every dashboard, last changed first, with its number of versions and a link to the thread it was made in. Open one there, or delete it with all its versions. The page's Connections section manages the plugin's MCP connections. See [docs/getting-started.md](docs/getting-started.md#reopening-a-dashboard).
+A page in bb's navigation shows every dashboard as it looks. Search and sort them, keep the ones you use most on top, rename or duplicate them, and undo a delete for 30 days. Its Looks section has eleven samples in very different styles, from a newspaper front page to a trading screen: open one, keep it, or have an agent make yours like it. Ready prompts get you started too. The page's Connections section manages the plugin's MCP connections. See [docs/getting-started.md](docs/getting-started.md#reopening-a-dashboard).
 
-<img width="3200" height="2000" alt="10-page" src="https://github.com/user-attachments/assets/944e59dc-4c95-4321-84ab-623f6e814724" />
+<img width="3200" height="2000" alt="The Dashboards page: every dashboard shown as it looks" src="./screenshots/dashboards-page.webp" />
 
 ### Working alongside inline-reply UI plugins
 
@@ -257,6 +270,12 @@ In brief; the full page is [docs/security-and-privacy.md](docs/security-and-priv
 
 ## Install
 
+In bb's plugin store, search for "bb Dashboards", or run:
+
+```sh
+bb plugin install dashboards@bb-community
+```
+
 From a local checkout:
 
 ```sh
@@ -264,14 +283,6 @@ cd bb-plugin-dashboards
 npm ci                # install scripts stay off (.npmrc)
 bb plugin install .   # bb builds and registers the plugin
 ```
-
-From git:
-
-```sh
-bb plugin install git:https://github.com/ahsan7162/bb-plugin-dashboards.git@main
-```
-
-Installing from git has not been tested yet.
 
 ## Quick start
 
@@ -287,11 +298,11 @@ More in [docs/getting-started.md](docs/getting-started.md).
 
 The full list is [docs/limits.md](docs/limits.md). The main ones:
 
-- Tested in the real app on macOS with the Claude Code provider only. Windows and Linux, other providers, and installing from git or a marketplace are untested.
+- Tested in the real app on macOS with the Claude Code provider only. Windows and Linux and other providers are untested.
 - Windows and Linux secure stores are checked only by the exact commands they would run. Scripts are not supported on Windows.
 - Approving and then running a script was never clicked through in the real app; it is covered by tests.
-- Not supported: writing anywhere, sharing a dashboard (Export saves only a static copy), refreshing while no one has it open, browser sign-in (OAuth) or SSE for connections, using the agent's own MCP connectors, clicking a library chart or table row.
-- Only the newest 100 versions of a dashboard are kept. A history source records only while the dashboard is open, so its trend has gaps.
+- Not supported: writing anywhere, sharing a dashboard (Export saves only a static copy), changing data, a chart's colours or its type by hand, browser sign-in (OAuth) or SSE for connections, using the agent's own MCP connectors, opening a row of a library table (a `RecordList` does that).
+- Only the newest 100 versions of a dashboard are kept. A history source records while the dashboard is open, or on the timer you set for it while it is closed.
 - An approved script is not sandboxed, an MCP server's read-only mark is its own claim, and an agent allowed to run shell commands can do what the Dashboards page does.
 - No capture of real network traffic was made; the no-network claims come from tests.
 

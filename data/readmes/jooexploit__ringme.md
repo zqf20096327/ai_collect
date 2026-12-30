@@ -252,8 +252,13 @@ Warning: the token above is the ring key. Never share it with anyone.
   phone is told the call ended); the agent should retry.
 - Android only for now; iOS needs PushKit + CallKit and an Apple
   Developer account.
-- Voice models download once (~134 MB Arabic+English speech, ~103 MB
+- Voice models download once (~134 MB Arabic+English speech, ~69 MB
   microphone transcription) and are not bundled in the APK.
+  Transcription uses [TinyASR](https://github.com/dkaraush/tinyasr)
+  (Telegram's on-device recognizer, Apache-2.0; Arabic incl. Egyptian
+  dialect + English packs, language auto-detected on the phone).
+  The native library is fetched at build time with a pinned SHA-256
+  (or set `TINYASR_NATIVE_DIR` to build it from source).
 - Release APKs are debug-signed for direct sideloading, not Play
   Store distribution, until a release keystore is configured
   (`app/android/key.properties`, gitignored — see

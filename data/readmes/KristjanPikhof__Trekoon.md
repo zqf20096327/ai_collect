@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/trekoon.svg" width="72" alt="">
+  <img src="https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/docs/images/trekoon.svg" width="72" alt="">
 </p>
 
 <h1 align="center">Trekoon</h1>
@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="docs/images/board.png?raw=true"><img src="docs/images/board.png" width="860" alt="Six tasks for a sample reading app. Two have passed review. The phone test is waiting for the app to support larger text."></a>
+  <a href="https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/docs/images/board.png"><img src="https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/docs/images/board.png" width="860" alt="Six tasks for a sample reading app. Two have passed review. The phone test is waiting for the app to support larger text."></a>
   <br>
   <strong>2</strong> in progress · <strong>2</strong> waiting · <strong>2</strong> accepted<br>
-  <a href="docs/images/board.png?raw=true">View the example board at full size</a>
+  <a href="https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/docs/images/board.png">View the example board at full size</a>
 </p>
 
 ## Quick start
@@ -50,7 +50,7 @@ trekoon skills install -g
 
 [skills.sh](https://skills.sh/) installs only the skill. You can replace the second command with `npx skills add KristjanPikhof/Trekoon -g`. If you already installed the skill that way, run just `bun add -g trekoon` for the CLI.
 
-Run `trekoon init` once in each Git repository. If your agent can't find the skill, run `trekoon skills status` and check the [agent guide](docs/ai-agents.md#install-the-skill).
+Run `trekoon init` once in each Git repository where you want to track work. If your agent can't find the skill, run `trekoon skills status` and check the [agent guide](docs/ai-agents.md#install-the-skill).
 
 ### Plan your first feature
 
@@ -63,11 +63,13 @@ The agent saves the plan as an **epic**, a set of tasks for one feature. **Plann
 Replace `<epic-id>` with the ID the agent returned. You can use it in a new chat, too.
 
 - Send `/trekoon <epic-id>` to check progress without starting work.
-- Send `/trekoon <epic-id> execute` when you’re ready to start or resume work.
+- Send `/trekoon <epic-id> execute` to start or resume work. In Codex, you can use `$trekoon execute <epic-id>`.
 
 Your agent acts as the **lead**. It assigns ready tasks to other agents, called **workers**, or takes a task itself. It checks the results and asks you for a decision if needed.
 
-Use `/trekoon brainstorm: <idea>` to explore a design without saving, ask for a plan preview before creating an epic, or run `/trekoon code-review: <scope>` for a standalone review.
+Use `/trekoon brainstorm: <idea>` to explore a design without saving, or ask for a plan preview before creating an epic.
+
+For a [read-only review](docs/ai-agents.md#request-a-code-review), send `/trekoon code-review` in chat. Use `/trekoon code-review: <scope>` to limit it to a path or commit range. Your agent chooses the reviewers. Neither request needs `trekoon init`.
 
 ## Save an idea for later
 
@@ -94,7 +96,7 @@ trekoon board open
 
 The board opens the newest active epic. Check the workspace folder in the heading or browser tab to see which project is open. Choose another epic in the sidebar or search **All epics**.
 
-The screenshots use a fictional reading app and the [board built from source](CONTRIBUTING.md#get-the-code-running). In the middle column, **Check large text on a phone** is waiting for **Support larger text** in the left column. Each waiting card lists the tasks it needs.
+The screenshots use a fictional reading app and the [board built from source](https://github.com/KristjanPikhof/Trekoon/blob/main/CONTRIBUTING.md#get-the-code-running). In the middle column, **Check large text on a phone** is waiting for **Support larger text** in the left column. Each waiting card lists the tasks it needs.
 
 - **Overview** shows what needs attention and what can start next.
 - **List** shows who owns each task and why it’s waiting.
@@ -111,15 +113,15 @@ The [board](docs/quickstart.md#follow-along-on-the-board) and CLI use the same l
 The first card under **Accepted** is **Resume at the saved paragraph**. Its **Requirements & evidence** panel shows what the worker tested. **Conversation & decisions** shows why the lead accepted the change.
 
 <p align="center">
-  <a href="docs/images/task-review.png?raw=true"><img src="docs/images/task-review.png" width="860" alt="Reading position passed review. The worker reopened an article at paragraph 8, and the lead repeated the test at paragraph 12."></a>
+  <a href="https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/docs/images/task-review.png"><img src="https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/docs/images/task-review.png" width="860" alt="Reading position passed review. The worker reopened an article at paragraph 8, and the lead repeated the test at paragraph 12."></a>
   <br>
   The worker stopped at paragraph 8 and the lead at 12. Both returned to the right place.<br>
-  <a href="docs/images/task-review.png?raw=true">View the task review at full size</a>
+  <a href="https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/docs/images/task-review.png">View the task review at full size</a>
 </p>
 
 Each worker submits a revision with evidence for every requirement. If a check fails, the lead asks for a specific fix and repeats all checks on the next revision.
 
-The lead hands accepted changes to workers who need them. Before closing the epic, it tests the whole feature against your plan.
+The lead hands accepted changes to workers who need them. Before closing the epic, it reviews the combined change and tests the whole feature against your plan.
 
 ## Earlier epics
 
@@ -131,4 +133,4 @@ Use `trekoon epic show <id> --all` to inspect the saved plan or `trekoon epic ex
 - [Agent guide](docs/ai-agents.md) for roles, handoffs, and recovery
 - [Terminal walkthrough](docs/quickstart.md#run-the-same-workflow-from-a-terminal) and [lead and worker commands](docs/commands.md#pilot)
 - [Machine contracts](docs/machine-contracts.md) for structured output
-- [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md)
+- [Contributing](https://github.com/KristjanPikhof/Trekoon/blob/main/CONTRIBUTING.md) and [changelog](https://github.com/KristjanPikhof/Trekoon/blob/main/CHANGELOG.md)

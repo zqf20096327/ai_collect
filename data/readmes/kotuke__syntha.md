@@ -109,7 +109,9 @@ go run ./cmd/splash-control install
 ```
 
 Approve the plugin's `process` permission in OpenCode Desktop. Choose an
-installed variant in the sidebar and press **Play**. The sidebar uses local
+installed variant in the sidebar and press **Play**. The footer reserves the
+full height of the Play and Stop buttons, including during warm-up.
+The sidebar uses local
 LobeHub SVGs in brand colors on light backgrounds and white on dark ones.
 Muse Glimmer and Llama show Meta; Qwen, Gemma, DeepSeek, Mistral and Phi
 show their respective model or maker logos. The NemoChonk Nano 95B-A7B
@@ -119,6 +121,10 @@ The menu shows trailing MLX bit widths such as `4bit` in the quantization
 column alongside GGUF tags. The row shows measured warm-up progress when
 available. Once ready, choose the model under **Splash**
 in the chat's model picker. Press **Stop** before switching models.
+
+Syntha and its OpenCode plugin show `Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF`
+as **Muse Glimmer 1.5 30B**. The quantization tag (for example, `IQ3_XXS`)
+stays visible. Downloads and server requests use the original model ID.
 
 Each window launches a copy of the bundled `splash-control` helper. Windows
 share one local server. Closing the last window stops the plugin's server.

@@ -23,6 +23,11 @@
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="https://geekis.com">Website</a> · <a href="https://x.com/nomilyai">X (@nomilyai)</a> · <a href="https://www.youtube.com/@Nomily-Ai/shorts">YouTube</a>
 </p>
 
+> [!TIP]
+> **Limited-Time 50% OFF Deal — Vobot V05E Recorder Card (`$109.99` → `$54.99`)**
+> Use Amazon promo code **`M29SP5OW`** at checkout (as featured on DealNews). Ends **Sun, Jan 3, 2027 at 5:00 PM PST / 8:00 PM EST**.
+> 👉 [**Get Vobot V05E on Amazon US →**](https://www.amazon.com/dp/B0HHGWYS6J?maas=maas_adg_7561A19815A1FBF370F5F7E1AAD78D3E_afap_abs&ref_=aa_maas&tag=maas)
+
 **Nomily AI** is a native, zero-subscription voice second brain for iPhone, Apple Watch, Android, and BLE voice recorders. Transcribe completely offline with **on-device SenseVoice**, or plug in your own **Azure / OpenAI / Anthropic / Gemini / Ollama** keys — and optionally connect your entire recording memory to **Claude Desktop, Cursor, or Codex via 52 native MCP tools**.
 
 ---
@@ -35,6 +40,35 @@
 | **Account & cloud lock-in** | Mandatory cloud login; audio stored on vendor servers | **No backend server, no sign-up** — audio stays on your device or your own storage |
 | **Offline & local AI** | Cloud-only or limited offline cache | **On-device SenseVoice** + optional LAN faster-whisper & Ollama |
 | **AI Agent integration** | Closed app silo | **52 MCP tools (`POST /v1/mcp`)** + optional Docker self-hosted server & webhooks |
+
+---
+
+## Supported Recorders & Devices
+
+Use the recorder you already own — or pair a new **Vobot V05E** — with zero monthly subscription:
+
+<table>
+  <tr>
+    <td valign="top">
+
+| Device | Connection | Notes |
+| :--- | :--- | :--- |
+| **Vobot V05E** | Direct Bluetooth | **Primary / best-tested** BLE recorder card |
+| **TicNote** | Direct Bluetooth | Works directly over BLE |
+| **Soundcore Work** | Direct Bluetooth | Works directly over BLE |
+| **Comu Action Pro** | Direct Bluetooth | Works directly over BLE |
+| **DingTalk A1** | Bluetooth (one-time key) | Enter your device key once; connects directly afterward |
+| **Plaud** | Bluetooth (developer key) | Requires fetching your device key from the developer portal before connecting |
+| **Apple Watch** | Companion sync (iOS) | Record on wrist and sync to iPhone; phone mic & audio import also supported |
+
+<sub><em>Compatibility depends on app version and device firmware. Disclaimer: Nomily AI is an independent companion app and is not affiliated with, endorsed by, or sponsored by Vobot, Mobvoi (TicNote), DingTalk, Anker (Soundcore), Comu, Plaud, or Apple. All product names and trademarks belong to their respective owners.</em></sub>
+
+    </td>
+    <td width="280" align="center" valign="top">
+      <img src="media/screenshots/supported-devices-en.jpg" width="260" alt="Nomily AI Add Device screen listing Vobot V05E, TicNote, DingTalk A1, Soundcore Work, Comu Action Pro, Plaud, and Apple Watch">
+    </td>
+  </tr>
+</table>
 
 ---
 

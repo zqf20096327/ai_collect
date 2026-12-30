@@ -117,6 +117,10 @@ A parallel modulation system. Emotion does not compete with sensory modules for 
 
 ### 6. Reinforcement Core (Learning)
 
+<a href="https://www.youtube.com/shorts/QbtSZZOK9PM"><img src="docs/assets/video-ai-want-something-short.jpg" alt="Watch the video: Can an AI want something?" width="240"></a>
+
+**Video:** [Watch "Can an AI want something?" on YouTube](https://www.youtube.com/shorts/QbtSZZOK9PM). It separates wanting from enjoying, two different systems in the brain. The core below models a push toward reward. It does not show that the agent feels anything.
+
 *   **Basal Ganglia Model:** Go/No-Go pathways modulated by simulated dopamine (reward prediction error). Includes direct pathway (D1, facilitates action), indirect pathway (D2, inhibits action), and hyperdirect pathway (STN, emergency brake).
 *   **Reward Formula:** `Rtotal = Rext + lambda1 * DeltaValence - lambda2 * (Arousal - Arousal_target)^2 + lambda3 * Dominance`. In the code that runs today the Dominance term adds 0.0, because Dominance is 0.0 at every step (see the Affective Core above).
 

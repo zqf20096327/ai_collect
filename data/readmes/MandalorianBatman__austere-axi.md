@@ -10,6 +10,8 @@
 
 <sub>A real review, about 30 seconds: [MP4](docs/demo.mp4) · [WebM](docs/demo.webm).</sub>
 
+**austere-axi is finished.** It does what it was made for, and no new features are planned. Bug reports are still welcome.
+
 **See it without installing anything:** [example pages](https://mandalorianbatman.github.io/austere-axi/gallery/) · [try it in your browser](https://mandalorianbatman.github.io/austere-axi/play/) · [website](https://mandalorianbatman.github.io/austere-axi/)
 
 ## The problem
@@ -41,7 +43,7 @@ Ask an AI coding agent (Claude Code, Codex, Cursor and the like) for a plan, a c
 |---|---|
 | An architecture review | [Multi-region event mesh](https://mandalorianbatman.github.io/austere-axi/gallery/architecture-review.html): the topology with an EU residency zone, three options compared on real numbers, where the latency budget goes, and a verdict form |
 | An interactive learning guide | [How Raft works](https://mandalorianbatman.github.io/austere-axi/gallery/learning-guide.html): server roles as a state machine, one election and one replicated write step by step, and a short quiz |
-| A research benchmark report | [austere-axi vs lavish-axi](https://mandalorianbatman.github.io/austere-axi/gallery/research-report.html): this repo's own benchmark, with tokens, time and cost by task and model, and where austere-axi lost |
+| A research benchmark report | [austere-axi vs lavish-axi](https://mandalorianbatman.github.io/austere-axi/gallery/research-report.html): our own benchmark, with tokens, time and cost by task and model, and where austere-axi lost |
 | A plan, before any work starts | [Moving sessions from Redis to Postgres](https://mandalorianbatman.github.io/austere-axi/gallery/session-migration.html): the numbers behind it, the new request path, two rollout options, the core code change and a decision form |
 | A design, with alternatives to choose from | [Bulk invoice export API](https://mandalorianbatman.github.io/austere-axi/gallery/api-design-review.html): how the export job runs, the endpoints with examples, the alternatives turned down, and two decisions before launch |
 | A summary of what the agent changed | [Rate limiter pull request](https://mandalorianbatman.github.io/austere-axi/gallery/pr-summary.html): where it sits, a burst test against the old limiter, the core code change with a review note, tests and files touched |
@@ -53,18 +55,15 @@ Ask an AI coding agent (Claude Code, Codex, Cursor and the like) for a plan, a c
 
 ## What else it does
 
-- **Bring in a teammate.** On your own network, **New link** in the review page's Share section makes a link for one person. Their notes appear under their name; you see them first and choose which go to the agent. The hub's **Settings** also lets people ask for access and shows who has it ([Team review](docs/team-review.md), [Settings](docs/hub.md#settings)).
+- **Bring in a teammate.** On your own network, **New link** in the review page's Share section makes a link for one person. Their notes appear under their name; you see them first and choose which go to the agent. **Settings** on the home page also lets people ask for access and shows who has it ([Team review](docs/team-review.md), [Settings](docs/hub.md#settings)).
 - **Send a page to anyone.** **Download** in the review page's Share section saves it as one file that opens in any browser, offline, with nothing to install.
 - **Review from your phone.** The review page has a phone layout. Needs [Tailscale](https://tailscale.com) on computer and phone. [How it works](docs/how-it-works.md#the-review-loop).
 - **Nothing gets lost.** Every note is saved when you send it. If the agent is busy or your computer restarts, notes wait for the agent.
-- **Agents can pass work along.** An agent can leave a note on a page another agent wrote; it reaches that agent as your note would ([Notes between agent sessions](docs/cli.md#notes-between-agent-sessions)).
-- **Find old pages.** Ask your agent to open the austere home page ([Hub](docs/hub.md)):
-  - The inbox lists first the pages that need you: changed by the agent since you looked, or a teammate's notes waiting for you.
-  - Leave it open: the tab's title counts those pages, and it can notify you when one starts to need you. In Chrome or Edge it installs as an app with its own window ([While you are not looking](docs/hub.md#while-you-are-not-looking)).
-  - A sidebar lists your pinned pages and each project's open pages; search finds a page or any part of one. The same sidebar sits beside every review page.
-  - Drag a page onto a project to move it there.
-  - From a review page, the project name goes back home and Ctrl+K jumps to another page.
-  - To put a page away, choose Archive on its row or in its ⋯ menu.
+- **Find a page, and the chat that made it.** Ask your agent to open the austere home page ([Home page](docs/hub.md)). It is one list:
+  - First the pages that need you: they ask you something, changed since you looked, are new, or hold a teammate's notes for you. Then the ones waiting for an agent, then the rest by day.
+  - Each page names the agent chat that wrote it. **Copy command** copies the command that opens that chat again, so you can carry on where the page came from.
+  - **Ctrl+K** (**⌘K**) finds a page by its title, its text or its chat, from the list and from any review page.
+  - Leave it open: the tab's title counts the pages that need you, and it can notify you when one starts to. In Chrome or Edge it installs as an app with its own window ([While you are not looking](docs/hub.md#while-you-are-not-looking)).
 
 ## Get started
 
@@ -99,7 +98,7 @@ Claude Desktop, Cursor, Codex and manual setup: [install guide](docs/install.md)
 
 Other tools have the agent hand-write a whole web page: slow, costly, and different every time. With austere-axi the agent writes a short outline naming what goes on the page, and austere-axi draws it.
 
-- **Faster and cheaper.** In our [benchmark](docs/benchmark.md), hand-writing the same pages as full web pages took more than twice as long and cost more than twice as much. The benchmark also lists where the other approach did better.
+- **Faster and cheaper.** In our [benchmark](https://github.com/MandalorianBatman/austere-bench), hand-writing the same pages as full web pages took more than twice as long and cost more than twice as much. The benchmark also lists where the other approach did better.
 - **Every page looks the same.** One clean design, dark or light; learn where things are once.
 - **Small changes.** The agent edits the one part you pointed at, not the whole page.
 
@@ -127,7 +126,7 @@ Details: [security guide](docs/security.md).
 
 - Attaching an image to a note.
 - Live data: a page is a snapshot.
-- Custom themes: dark and light only (Settings › Appearance).
+- Custom themes: dark and light only (Settings › Theme).
 
 ## Documentation
 
@@ -147,7 +146,7 @@ Full index: [`docs/`](docs/README.md).
 | [Docker](docs/docker.md) | The review server in a container |
 | [GitHub Action](docs/github-action.md) | A review page on every pull request |
 | [Security](docs/security.md) | Who can reach your pages, and how they are protected |
-| [Benchmark](docs/benchmark.md) | Speed and cost comparison, with caveats |
+| [Benchmark](https://github.com/MandalorianBatman/austere-bench) | Speed and cost comparison, with caveats |
 
 ## Contributing
 

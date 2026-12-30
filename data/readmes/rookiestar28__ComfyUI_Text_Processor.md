@@ -1,12 +1,116 @@
 # ComfyUI Text Processor
 
-An advanced automation toolkit with 23 production nodes for text processing, reusable storage, dynamic prompts, seed orchestration, image and mask workflows, composition, and export.
+An advanced automation toolkit with 24 production nodes for text processing, reusable storage, dynamic prompts, seed orchestration, image and mask workflows, composition, and export.
 
 ![Workflow Demo](./examples/advanced_text_filter.png)
 
 ---
 
 <details><summary><h2>Latest Updates - Click to expand</h2></summary>
+
+<details>
+
+<summary><strong>New TextBox node with large green text</strong></summary>
+
+- `TextBox` shows typed or connected text in large, bright green letters on black and gives it out as one string.
+- Text from another node shows after a run while nothing is typed; typed text comes first.
+- Turn `concat` on to join the connected text and the typed text, with an optional separator and line break.
+- Host tooltips now cover all 189 visible inputs across 24 nodes.
+
+</details>
+
+<details>
+
+<summary><strong>Advanced Text Filter can insert text</strong></summary>
+
+- New operations `insert between`, `insert before start text`, and `insert after start text`
+  add the text of the new `insert_text` field at the first match and keep all other text.
+- The new `insert_on_new_line` switch starts the added text on a new line.
+- Saved workflows and API prompts keep working, and every value stays in its field.
+
+</details>
+
+<details>
+
+<summary><strong>Base64 to Image also encodes images</strong></summary>
+
+- `Base64 to Image` has new optional inputs and four new outputs: an image connected to `encode_image` is given out as
+  base64 text, as a data URI, and with its MIME type, in PNG, JPEG, or WEBP.
+- Decoding is unchanged, and saved workflows give the same results.
+
+</details>
+
+<details>
+
+<summary><strong>Advanced Image Loader loads from a folder</strong></summary>
+
+- `Advanced Image Loader` has a new `folder` mode: every queued prompt loads the next image of a folder, either in
+  random order without repeats or by file name.
+- A new `filename` output gives the name of the loaded file.
+- The folder must be one of the [allowed image folders](#allowed-image-folders).
+
+</details>
+
+<details>
+
+<summary><strong>Wildcard names with underscores now expand</strong></summary>
+
+- Fixed: a wildcard file whose name or folder contains an underscore, such as
+  `__hair_color__`, was listed but stayed as written.
+- **Changed results:** a saved prompt that names such a file now expands it, and
+  later random picks in the same text can then differ for the same seed.
+
+</details>
+
+<details>
+
+<summary><strong>Load Image Batch advances on every prompt and accepts linked inputs</strong></summary>
+
+- Fixed: in `incremental_image` mode, queuing the same prompt again returned the
+  cached image instead of the next one.
+- Fixed: a `path`, `pattern`, or `index` connected from another node stopped the
+  prompt before it started.
+
+</details>
+
+<details>
+
+<summary><strong>Text Storage no longer loses entries</strong></summary>
+
+- Fixed: with a damaged or empty `text_storage.json`, the next save replaced all
+  older entries with the new one. The damaged file is now kept under a new name.
+- Saving replaces a file only after the new content is complete.
+
+</details>
+
+<details>
+
+<summary><strong>Load Image Batch and Load Mask read only from allowed folders</strong></summary>
+
+- **Changed behavior:** `Load Image Batch` and `Load Mask` now read only inside the
+  ComfyUI input, output, and temp folders, and inside folders that you name in
+  `image_folders.txt` in this node pack's folder.
+- A workflow that reads another folder stops with an error until that folder is
+  listed. See [Allowed image folders](#allowed-image-folders) for the setup and
+  for every case that changes.
+- To start your list, copy `image_folders.example.txt`. Changes to the list take
+  effect at the next run, without a restart.
+- **Changed in 1.12.0:** the list file is the only way to add folders. Version 1.11.0
+  also read the `TEXT_PROCESSOR_IMAGE_FOLDERS` environment variable; it is now
+  ignored, so copy its folders into the list.
+
+</details>
+
+<details>
+
+<summary><strong>Publishing tools checked before every release</strong></summary>
+
+- Every pull request and push now checks that the publishing tools can be installed,
+  so a version conflict shows up before a release instead of during it.
+- Updated the publishing tools, including a security fix in one of their
+  dependencies. The node pack itself still needs no additional packages.
+
+</details>
 
 <details>
 
@@ -286,16 +390,17 @@ If you prefer terminal commands or don't use the Manager:
 
 * **Fonts:** Place your `.ttf` or `.otf` files in `ComfyUI/custom_nodes/ComfyUI_Text_Processor/fonts/` for the *Add Text to Image* node.
 * **Wildcards:** Place your wildcard text files in `ComfyUI/wildcards/` or `ComfyUI/custom_nodes/ComfyUI_Text_Processor/wildcards/`.
+* **Image folders:** To let the image loaders read folders outside ComfyUI's input, output, and temp folders, copy `image_folders.example.txt` to `image_folders.txt` in `ComfyUI/custom_nodes/ComfyUI_Text_Processor/` and list one folder per line. See [Allowed image folders](#allowed-image-folders).
 
 ---
 
 ## Compatibility and host support
 
-* **Release requirements:** ComfyUI Text Processor 1.10.0 requires Python 3.10+ and ComfyUI Core 0.22.3+.
+* **Release requirements:** ComfyUI Text Processor 1.13.0 requires Python 3.10+ and ComfyUI Core 0.22.3+.
 * **Validated Desktop floor:** Desktop 0.9.4 with Core 0.22.3 and Frontend 1.43.18 is the oldest host combination covered by the compatibility contract.
 * **Compatibility evidence:** Core 0.29.0 / Frontend 1.49.1 is a historical contract snapshot. Offline source-derived regressions now distinguish the Desktop floor, Core 0.47.0 with its declared Frontend 1.60.3, and independent Frontend 1.61.11 sources observed on 2026-12-03, including the separate graph that Frontend 1.61 keeps for each open workflow. The 2026-10-29 observations (Core 0.43.0, Frontends 1.57.6 and 1.60.0) remain as historical fixtures. The Core and independent Frontend checkouts include commits after their version tags. These tests exercise local facades and the node pack; they do not certify execution on those host builds or change the minimum supported version.
 * **Node API posture:** Production nodes remain on V1 for compatibility. V3 migration is intentionally deferred until ComfyUI publishes a stable node API newer than the experimental `v0_0_2` contract.
-* **In-app guidance:** All 175 visible node inputs provide host tooltips, and 10 complex nodes also provide fallback Markdown help in ComfyUI's node-help surface.
+* **In-app guidance:** All 189 visible node inputs provide host tooltips, and 10 complex nodes also provide fallback Markdown help in ComfyUI's node-help surface.
 
 ---
 
@@ -303,14 +408,15 @@ If you prefer terminal commands or don't use the Manager:
 
 This is a powerful and flexible text processing node for ComfyUI, designed to automate and simplify your dynamic prompt workflows.
 
-Whether you need to precisely extract sections from a large text block, batch replace keywords, or clean up messy text, this node provides robust support. Its **dual-output design** allows you to create complex **node chaining**, passing the remaining text from one node to the next for further processing.
+Whether you need to precisely extract sections from a large text block, insert text at a marker, batch replace keywords, or clean up messy text, this node provides robust support. Its **dual-output design** allows you to create complex **node chaining**, passing the remaining text from one node to the next for further processing.
 
 ### Core Features
 
 * **Dual Outputs (Node Chaining)**: Provides `processed_text (Target)` and `remaining_text` outputs. You can chain the `remaining_text` to another `AdvancedTextFilter` node for multi-step text parsing.
-* **17 Operation Modes**:
+* **20 Operation Modes**:
   * Global Find/Replace/Extract
   * First-Match Split/Between
+  * First-Match Insert
   * Format Cleanup
   * LLM Output Parsing (JSON, Code blocks)
 * **Robust Error Handling:** If no match is found, `return original text` routes preprocessed input to `processed_text (Target)` and clears `remaining_text`; `return empty string` reverses those outputs; `trigger error` raises a static node error.
@@ -322,7 +428,7 @@ Whether you need to precisely extract sections from a large text block, batch re
 
 ### Operation modes
 
-The node's operations are split into five categories:
+The node's operations are split into six categories:
 
 #### A. Find / Replace / Extract (Global Operations)
 
@@ -340,11 +446,27 @@ This group targets only the **first** matched instance. It uses the `start_text`
 * **`extract before start text`** / **`remove before start text`**
 * **`extract after start text`** / **`remove after start text`**
 
-#### C. Text Cleanup
+#### C. Insert (First Match Only)
+
+This group adds the text of the `insert_text` field at the first match and keeps all other text. The field is directly below `replace_with_text` and may hold several lines. The examples use the text `A[old]B` with `start_text` `[`, `end_text` `]`, and `insert_text` `X`:
+
+| Operation | Where the text goes | Fields used | Result |
+| --- | --- | --- | --- |
+| **`insert between`** | Directly before `end_text`, after any text already between the markers | `start_text`, `end_text`, `insert_text` | `A[oldX]B` |
+| **`insert before start text`** | Directly before `start_text` | `start_text`, `insert_text` | `AX[old]B` |
+| **`insert after start text`** | Directly after `start_text` | `start_text`, `insert_text` | `A[Xold]B` |
+
+* The full text comes out of `processed_text (Target)`; `remaining_text` is empty.
+* `insert_text` is added exactly as typed. `use_regex` applies only to the markers, and `case_conversion` does not change the added text.
+* **`insert_on_new_line`** (off by default) is the switch below `insert_text`. When on, it always adds one line break before the added text, so `A[old]B` with `insert between` gives `A[old`, then `X]B` on the next line. It also works when `insert_text` is connected to another node. It does not check for a line break that is already there.
+* When a marker is missing, nothing is inserted and `if_not_found` decides the result. An empty `insert_text` leaves the text unchanged, also with `insert_on_new_line` on.
+* To add a tag to a prompt section such as `quality: masterpiece;`, use `insert between` with `start_text` `quality:`, `end_text` `;`, and `insert_text` `, best quality`. The result is `quality: masterpiece, best quality;`.
+
+#### D. Text Cleanup
 
 * `remove empty lines`, `remove newlines`, `strip lines (trim)`, `remove all whitespace`.
 
-#### D. LLM Utilities
+#### E. LLM Utilities
 
 Specialized tools for processing raw outputs from Large Language Models (LLMs).
 
@@ -352,12 +474,12 @@ Specialized tools for processing raw outputs from Large Language Models (LLMs).
 * **`LLM: extract JSON object ({...})`**: Locates and extracts the first valid JSON object structure, useful for chaining with JSON parsers.
 * **`LLM: clean markdown formatting`**: Removes bold (`**`), italics (`*`), headers (`#`), and links to return clean, plain text.
 
-#### E. Batch Operations
+#### F. Batch Operations
 
 Designed for Img2Text workflows or bulk cleaning.
 
 * **`batch replace (use replacement_rules)`**: Performs multiple find-and-replace operations in a single pass.
-  * Uses the `replacement_rules` input box.
+  * Uses the `replacement_rules` input box at the bottom of the node. No other operation uses this box.
   * **Syntax:** `find_text -> replace_text` (one rule per line).
   * Example:
 
@@ -374,6 +496,7 @@ Designed for Img2Text workflows or bulk cleaning.
 * **Missing-match policy:** For every search, extraction, boundary, and LLM parsing operation, "return original text" sends the preprocessed input to processed_text and an empty string to remaining_text; "return empty string" reverses those outputs; "trigger error" raises a node error with a static reason.
 * **Preprocessing order:** external_text concatenation and case conversion happen before matching, so fallback output uses the fully preprocessed input.
 * **First-match markers:** With LEFT<MARK>RIGHT, extracting before returns LEFT / <MARK>RIGHT, removing before returns <MARK>RIGHT / LEFT, extracting after returns RIGHT / LEFT<MARK>, and removing after returns LEFT<MARK> / RIGHT.
+* **Insertion:** insert_text is added as typed at the first match, after one line break when insert_on_new_line is on, remaining_text is empty, and neither use_regex nor case_conversion changes the added text. When a marker is missing, nothing is inserted and the missing-match policy applies.
 * **JSON extraction:** The node returns the first valid JSON object, skips malformed candidates, rejects arrays, scalars, and non-standard numeric constants, and inspects at most 1,024 candidate opening braces.
 * **Code fences:** Code extraction removes complete opening info strings, including punctuation-bearing language names; unlabeled, CRLF, inline, multiple, and unmatched fences follow the same two-output contract.
 * **Markdown cleanup:** Supported formatting delimiters are removed while literal underscores inside identifiers such as snake_case are preserved.
@@ -389,6 +512,24 @@ A smart text combiner that merges up to 7 text sources into a single string.
 * **Flexible Inputs:** Mix of 3 input slots (for chaining) and 4 text widgets (for manual input).
 * **Auto-Cleaning:** Automatically filters out empty inputs to prevent double separators.
 * **Fun Fallback:** If no input is provided, it returns a cute placeholder prompt.
+
+### TextBox
+
+One large text box that shows typed text or text from another node. The letters are bright green on black in every
+theme, and 6 px larger than the text size set in ComfyUI: 16 px by default.
+
+| `input_text` | Typed text | The box shows | Output, `concat` off | Output, `concat` on |
+| --- | --- | --- | --- | --- |
+| not connected | any | typed text | typed text | typed text |
+| connected | yes | typed text | typed text | connected text + separator + typed text |
+| connected | none | connected text, after a run | connected text | connected text |
+
+* **Typing over connected text:** Start typing or paste, and the connected text makes room. Erase your text and it comes back. It can also be selected and copied.
+* **Joining:** `separator` is used exactly as typed. `separator_new_line` adds one line break after it. When one of the two parts is empty, neither is added.
+* **Spaces count:** A single space or line break in the box is typed text and hides the connected text.
+* **Shown after a run:** ComfyUI knows the connected text only after a run. It is not saved in the workflow, so run once more after reloading the page.
+* **Runs by itself:** Like a preview node, it runs with everything before it, even when nothing uses its output.
+* **In a subgraph:** The text box works inside a subgraph but cannot be promoted to the subgraph node, because it has no input socket of its own. Connect `input_text` instead.
 
 ### Split String
 
@@ -429,6 +570,11 @@ Saves text content to a file or internal database.
   * **`storage_format`**:
     * `json`: Saves as a key inside the internal `text_storage.json` database.
     * `txt`: Saves as a standalone `.txt` file for easy external editing.
+* **Your entries are kept safe:**
+  * A file is replaced only after the new content has been written completely, so a full disk, a crash, or text that cannot be saved leaves the old file as it was.
+  * If `text_storage.json` is damaged or empty, the next JSON save renames it to `text_storage.json.damaged-<date>-<time>`, prints a terminal warning, and starts a new file. Nothing is repaired automatically; your old entries are still in the renamed file.
+  * If `text_storage.json` cannot be read, for example because another program has locked it, a JSON save writes nothing and prints a terminal warning.
+  * A read-only file is not replaced. Custom Windows access lists and hard links on a storage file are not carried over when it is replaced.
 
 #### **Text Storage (Reader)**
 
@@ -455,6 +601,8 @@ Generate rich, dynamic prompts using wildcard syntax (e.g., `__style__`) and ran
     The dropdown menu includes a special **"Random"** option. When selected, it picks a random wildcard file from your collection for that specific slot, adding an extra layer of surprise.
 * **Recursive Generation**:
     Fully supports nested wildcards (e.g., a wildcard file containing other `__wildcards__`), up to 10 nested levels.
+* **Names with Underscores**:
+    File and folder names may contain single underscores, such as `__hair_color__`. `__` marks where a name starts and ends, so a name that starts or ends with an underscore, or has two in a row, cannot be used. When a name with an underscore has no file, it stays as written; a second name after it in the same text can then stay as written too.
 * **Bounded Expansion**:
     Wildcard files that refer back to themselves cannot hang a run. Each expansion is limited to 1,000 wildcard lookups or choices and 65,536 inserted characters; anything beyond that stays as written, and the same seed always gives the same result.
 * **Independent Seeds**:
@@ -734,32 +882,69 @@ Resize image batches with direct size controls, aspect-ratio target calculation,
 
 Image and mask IO utilities for workflows that need to load batch images or persist mask data.
 
-* **Load Image Batch:** Loads one static `IMAGE` from a directory by `path` + relative `pattern`, with single, incremental, or seeded-random selection. When ComfyUI validation hooks are available, invalid folders, empty matches, unsafe patterns, and out-of-range fixed indexes are reported before execution. Registered as `LoadImageBatch`.
+* **Load Image Batch:** Loads one static `IMAGE` from a directory by `path` + relative `pattern`, with single, incremental, or seeded-random selection. The directory must be one of the [allowed image folders](#allowed-image-folders). When ComfyUI validation hooks are available, invalid folders, empty matches, unsafe patterns, and out-of-range fixed indexes are reported before execution. In `incremental_image` mode every queued prompt loads the next image, so the nodes after it run every time; `single_image` and `random` stay cached. `path`, `pattern`, and `index` can also come from another node. Registered as `LoadImageBatch`.
 * **Save Mask:** Writes masks to the ComfyUI output directory as PNG files, reports them to the ComfyUI preview UI, and returns the original `MASK` unchanged for downstream chaining. With `on_empty_mask` set to `skip` (default), an empty upstream mask saves nothing and prints a terminal warning instead of stopping the workflow; `error` stops with an error.
-* **Load Mask:** Loads supported image files from the ComfyUI input directory and converts them to `MASK`.
+* **Load Mask:** Loads supported image files from the ComfyUI input directory and converts them to `MASK`. An API prompt may also name a file in another [allowed image folder](#allowed-image-folders).
 * **ComfyUI Integration:** Uses ComfyUI input/output path helpers when available.
+
+### Allowed image folders
+
+`Load Image Batch`, `Load Mask`, and the `folder` mode of `Advanced Image Loader` read only inside these folders:
+
+* the ComfyUI input, output, and temp folders;
+* folders listed in `image_folders.txt` in this node pack's folder.
+
+**The list file.** Copy `image_folders.example.txt` to `image_folders.txt` in the same folder (`ComfyUI/custom_nodes/<this pack's folder>/`), add one full path per line, save the file as UTF-8, and run the workflow again. No restart is needed. Lines that start with `#` and empty lines are ignored, and quotes around a path are allowed. Subfolders are included.
+
+```text
+D:\photos
+\\nas\photos
+```
+
+* **Docker and cloud hosts:** Put or mount the list file into this node pack's folder, and write the paths as the container sees them.
+* **This is a trust decision:** Everybody who can reach this ComfyUI can read the images in a listed folder. A workflow or an HTTP request cannot add folders.
+* **Entries:** Use absolute folders. A network share such as `\\nas\photos` is allowed. A whole drive (also written as `D:\...`), the file system root, relative entries, and `\\?\` or `\\.\` names are ignored with a terminal warning. A list file that cannot be read, is not UTF-8, or is larger than 64 KiB adds no folder.
+* **Updates:** `git pull` and a version switch in ComfyUI-Manager keep your `image_folders.txt`. Uninstalling or reinstalling the pack removes its folder, and the list with it. Do not edit the example file, because an update replaces it.
+* **Links:** A link that leads out of the allowed folders is not followed.
+
+Workflows that change with this rule:
+
+* A `path` outside the allowed folders stops with an error until the folder is listed. So does a `path` with a `..` part, or a whole drive.
+* **Without an error:** A relative `path` such as `cats` used to mean `<working directory>/cats`. When that folder is not allowed and `input/cats` exists, the node now reads `input/cats`. Check workflows that use relative paths.
+* A `path` such as `input/cats` no longer works if `--input-directory` moved the input folder; use `cats`.
+* On ComfyUI 0.22.3, `Load Mask` no longer accepts a name with `..` or an absolute name outside the allowed folders.
+* On Linux and macOS, `Load Mask` no longer accepts a file name with a colon as its second character, such as `a:b.png`.
 
 ### Base64 to Image
 
-Decodes base64 image text, with or without a `data:image/...;base64,` prefix, into `image`, `mask`, `width`, `height`, `loaded`, and `status` outputs. Registered as `TP_Base64ToImage`.
+Decodes base64 image text, with or without a `data:image/...;base64,` prefix, into `image`, `mask`, `width`, `height`, `loaded`, and `status` outputs. It also works the other way: an image connected to `encode_image` is given out as base64 text. One run can do either or both, and a failure of one direction leaves the other whole. Registered as `TP_Base64ToImage`.
 
 * **Strict input:** Only the standard base64 alphabet is accepted; ASCII whitespace and line breaks are ignored and missing padding is restored. Any other character, URL-safe text, or a malformed prefix is rejected instead of being silently dropped.
 * **Bounded decoding:** Input text, decoded bytes, and image pixels are capped (128 MiB of text, 64 MiB of image data, 8192 x 8192 pixels). The pixel cap is checked from the image header and holds even if another node disables Pillow's own limit.
 * **Formats:** PNG, JPEG (including multi-picture JPEG, primary image only), WebP, GIF (first frame), BMP, and TIFF. EXIF orientation is applied, 16-bit images are normalized, and 32-bit integer or float images are refused.
 * **Mask:** Built from the alpha channel or palette transparency, `1` where transparent; all zeros when the image has no alpha.
 * **Never stops the workflow:** Empty or invalid input prints one warning in the terminal and returns `loaded = False` with a `status` code (`empty`, `invalid_base64`, `too_large`, `invalid_image`, `pixel_limit`, or `error`). The warning never contains the input text.
+* **`encode_image` and `encode_mask`:** The image (the first one of a batch) is written as `encode_format` `PNG` (default, lossless), `JPEG`, or `WEBP`; `encode_quality` (1 to 100, default 95) applies to JPEG and WEBP. The mask is stored as transparency, `1` meaning transparent; JPEG has none. No metadata is written. Used only to encode, the node needs no `base64_text` and prints nothing about it.
+* **Encode outputs:** `base64` (one line), `data_uri`, `mime_type`, and `encode_status` (`off`, `ok`, `empty`, `invalid_image`, `invalid_mask`, `invalid_option`, `too_large`, or `error`). The size is never changed: an image beyond the pixel cap, the format's largest side (65500 for JPEG, 16383 for WEBP), or 64 MiB encoded gives `too_large`.
+* **Text size:** Base64 text is about a third longer than the file. ComfyUI keeps it in memory like every output, and a preview or a text-saving node stores all of it.
 * **`on_failure`:** `skip` (default) outputs no image and no mask, with `width` and `height` 0. Optional image inputs, such as the MiniMax H3 reference images, then behave as if nothing were connected, so a failed decode does not influence generation. The image nodes of this pack skip an empty image by default (`on_empty_image`, or `on_empty_mask` in `Save Mask`); nodes from other packs that require an image may stop with an error. `placeholder` outputs a black 64 x 64 image and an empty mask that every node accepts, but a model treats the placeholder as a real image.
 
 ### Advanced Image Loader
 
-Loads one image from an uploaded file or from base64 text into `image`, `mask`, `width`, `height`, `loaded`, and `status` outputs. Registered as `TP_AdvancedImageLoader`. It decodes images exactly like `Base64 to Image`, with the same formats, limits, and mask rules.
+Loads one image from an uploaded file, from base64 text, or from a folder into `image`, `mask`, `width`, `height`, `loaded`, `status`, and `filename` outputs. Registered as `TP_AdvancedImageLoader`. It decodes images exactly like `Base64 to Image`, with the same formats, limits, and mask rules.
 
-* **`input_mode`:** `upload` (default) loads the file selected in `image`; `base64` decodes `base64_text`. Both inputs stay visible, and the one that the mode does not use is ignored.
+* **`input_mode`:** `upload` (default) loads the file selected in `image`; `base64` decodes `base64_text`; `folder` loads the next image of `folder_path`. All inputs stay visible, and those that the mode does not use are ignored.
 * **`image`:** Lists the image files at the top level of the ComfyUI input folder. Use the upload button, drag and drop, or paste. A file name may include a subfolder, and a space plus `[output]` or `[temp]` at the end, such as `picture.png [output]`, selects that ComfyUI folder. Files outside the input, output, and temp folders are never read.
+* **`folder_path`:** A name below the input folder such as `cats` (`.` is the input folder itself), with `[output]` or `[temp]` at the end for those folders, or an absolute name inside one of the [allowed image folders](#allowed-image-folders). Only the image files directly in the folder are used.
+* **Every prompt loads the next image:** In `folder` mode the node and everything after it run on every queued prompt.
+* **`folder_order`:** `random` (default) gives every image once before any comes again, and never the same one twice in a row when there is more than one. `sequential` goes by file name, with numbers by value (`img2` before `img10`) and without regard to case. Added and deleted files are taken into account.
+* **`folder_restart`:** Change the number to start the folder over.
+* **`filename`:** The name of the loaded file without its folder, in `upload` and `folder` mode, also when the file is broken or too large; otherwise empty.
+* **Position in a folder:** Kept in memory, so it starts over when ComfyUI restarts. An image counts as used once it is chosen, even if the file is broken or the prompt fails later. Two workflows whose loader has the same node number, folder, order, and restart number share one position; give them different `folder_restart` numbers. A node that a loop creates anew in every pass starts over each time.
 * **Changed files:** Replacing a file under the same name reloads it on the next run.
-* **Never stops the workflow:** When no image can be loaded, the node prints one warning in the terminal and returns `loaded = False` with a `status` code (`empty`, `file_not_found`, `invalid_base64`, `too_large`, `invalid_image`, `pixel_limit`, or `error`). The warning never contains the file name or the text.
+* **Never stops the workflow:** When no image can be loaded, the node prints one warning in the terminal and returns `loaded = False` with a `status` code (`empty`, `file_not_found`, `invalid_base64`, `too_large`, `invalid_image`, `pixel_limit`, `folder_not_found`, `no_images`, or `error`). The warning never contains the file name, the folder, or the text.
 * **`on_failure`:** `skip` (default) outputs no image and no mask, with `width` and `height` 0. `placeholder` outputs a black 64 x 64 image and an empty mask, which a model treats as a real image.
-* **API prompts:** The `image` key is always required, also in `base64` mode; use an empty string there.
+* **API prompts:** The `image` key is always required, also in `base64` and `folder` mode; use an empty string there.
 * **Animations:** Only the first frame is loaded.
 
 ### Image Concat Advanced

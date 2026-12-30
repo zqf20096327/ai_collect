@@ -44,7 +44,7 @@ NeverD is a native and smart-contract analysis and decompilation engine built on
 - **One pipeline, several exits** — `lift` → LLVM IR · `decompile` → C / Solidity / Rust · `patch` → rewritten PE / ELF / Mach-O (section trampolines or in-place overwrite).
 - **Built for AI and integrators** — the CLI, integrators and agents share one engine, **`libneverd`**, through a pure C API with deterministic errors and structured C, LLVM IR and JSON output. None of them links Capstone, LLVM or internal C++ directly.
 - **Analysis toolkit** — debug info, signatures, plugins and optional obfuscation passes.
-- **Guest execution** — bounded processes, Android native libraries and x64 Windows drivers run on Unicorn (x64/ARM64 software execution) or, on matching hosts, KVM (Linux), WHP (Windows) or HVF (macOS). See [CPU execution and guest workloads](docs/emulation.md).
+- **Guest execution** — bounded processes, Android native libraries, [Linux and Android kernel functions and modules](docs/linux-kernel.md) and x64 Windows drivers run on Unicorn (x64/ARM64 software execution) or, on matching hosts, KVM (Linux), WHP (Windows) or HVF (macOS). See [CPU execution and guest workloads](docs/emulation.md).
 
 <!-- i18n-section: supported-targets -->
 
@@ -315,6 +315,7 @@ An assertion that conflicts with verified binary metadata fails loading; a valid
 | `sigs` | Signature patterns (`--auto`) |
 | `rename` / `annotate` / `bookmarks` | Session markup |
 | `export` | Export results |
+| `arch` | [Disassemble a file, show its CFG or generate pseudocode with a Python processor plugin (Tiny8 and Zenella examples)](docs/architecture-plugins.md) |
 | `plugins` | List or run plugins |
 
 Most analysis commands accept `--json`. `sigs --auto` picks the bundled signature set that matches the format, architecture and bitness (see [signature selection](docs/signature-selection.md)). `sigs --fetch` installs it in `signature/` beside the program (beside the `.app` on macOS). Only certificate-signed macOS releases install into Application Support. Large parsed libraries are cached under the user cache directory; `NEVERD_SIGNATURE_CACHE` names another directory, or `off` disables the cache.

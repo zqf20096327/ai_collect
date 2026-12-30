@@ -13,6 +13,17 @@ photos are harder: mixed backgrounds, several leaves, poor light. This project u
 **selective advice**: the system answers only when it is confident and refers the rest. It reports advice at three
 levels (crop, healthy vs diseased, exact disease) and the costly error, **a diseased leaf called healthy**.
 
+## Easy start (no terminal needed)
+
+1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
+2. On a Mac, double-click **`start.command`** (the first time, right-click → Open, because it was downloaded).
+   On Windows or Linux, run `python -m farmadvice.ui` after `pip install -e ".[advisor]"`.
+3. A page opens in your browser. Pick the task, choose your files, press **Run**. The result and every file it
+   writes appear on the page, with download links.
+
+The page runs only on your computer and needs the private link printed in the window; nothing is uploaded anywhere.
+It is built from the command line, so it always offers exactly what the tool can do.
+
 ## Data
 **PlantDoc** (Singh et al., 2020, CODS-COMAD; CC BY 4.0): 2,576 field photos, 13 crops, 28 classes (10 healthy, 18
 diseased). Downloaded from the authors' GitHub repository into `data/`; not committed.
@@ -164,6 +175,11 @@ dataset and were not re-checked by an agronomist; the advice levels are fixed, n
 - Singh et al. (2020). PlantDoc: a dataset for visual plant disease detection. CODS-COMAD.
 - Hughes and Salathé (2015). An open access repository of images on plant health (PlantVillage). arXiv:1511.08060.
 - Geifman and El-Yaniv (2017). Selective classification for deep neural networks. NeurIPS.
+
+## Datasets, models and demos
+
+- PlantDoc model (Hugging Face): <https://huggingface.co/MHkhan50/plantdoc-efficientnet-b0-selective-advice>
+- Demo (Hugging Face Space): <https://huggingface.co/spaces/MHkhan50/leaf-check>
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. PlantDoc keeps its own licence (CC BY 4.0).

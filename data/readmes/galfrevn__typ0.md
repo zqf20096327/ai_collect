@@ -31,6 +31,12 @@ curl -fsSL https://typ0.sh/install.sh | sh
 
 On macOS and Linux, the [installer](tools/install.sh) verifies the download and installs to `~/.local/bin`. Make sure that directory is on your `PATH`. Run `typ0 upgrade` to update.
 
+Or use [Homebrew](https://github.com/galfrevn/homebrew-tap):
+
+```sh
+brew install galfrevn/tap/typ0
+```
+
 See [system requirements](site/public/install.md#check-the-target) or try a preview build for [Alpine Linux](tools/README.md#alpine-linux), [Android](tools/android/) or [Windows](tools/windows/).
 
 ## Quick start
@@ -45,6 +51,8 @@ Choose a model provider on first launch. Try asking **“How do I run the tests 
 Use `@` to add a file, `!` to run a command and `/help` to explore. Press `Ctrl+D` to exit and run `typ0 -c` to pick up where you left off.
 
 ### Connect a model
+
+With a key such as `OPENAI_API_KEY` in the environment, or with Ollama or LM Studio running, it starts without a question; the guide has [the order](GUIDE.md#connect-a-model).
 
 Use `/connect` to switch providers or run a local model with Ollama or LM Studio. With a ChatGPT subscription, run `typ0 login chatgpt` to sign in through your browser.
 
@@ -95,21 +103,21 @@ Use `typ0 commit` to generate a commit message and commit staged changes. Run `t
 
 ## Benchmarks
 
-We tested six terminal coding agents on macOS. Our build had the smallest executable and reached the first screen in **6.5 ms**, the fastest in the group.
+We measured six terminal coding agents on macOS. Our v0.2.9 release was the smallest, reached the first screen fastest and used the least resident memory after two seconds.
 
 <details>
 <summary>Compare size, startup time and memory use</summary>
 
 | Agent | Version | Executable | First screen | RSS after 2 s |
 | --- | --- | ---: | ---: | ---: |
-| **typ0** | **0.2.1** | **299.8 KB** | **6.5 ms** | **2.36 MB** |
-| fx | 0.0.21 | 7.91 MB | 12.9 ms | 26.1 MB |
-| Pi | 1.12.0 | 103.9 MB | 310.7 ms | 117.3 MB |
-| OpenCode | 2.4.5 | 235.8 MB | 1489.7 ms | 241.5 MB |
-| Codex | 0.174.0 | 279.1 MB | 95.6 ms | 80.1 MB |
-| Claude Code | 2.1.358 | 339.7 MB | 104.9 ms | 113.5 MB |
+| **typ0** | **0.2.9** | **336.3 KB** | **6.52 ms** | **2.21 MB** |
+| fx | 0.0.21 | 7.91 MB | 14.16 ms | 26.4 MB |
+| Pi | 1.12.0 | 103.9 MB | 282.14 ms | 117.8 MB |
+| OpenCode | 2.4.5 | 235.8 MB | 1720.43 ms | 237.6 MB |
+| Codex | 0.174.0 | 279.1 MB | 182.07 ms | 80.0 MB |
+| Claude Code | 2.1.358 | 339.7 MB | 96.70 ms | 114.0 MB |
 
-Time and memory are medians of 11 launches with fresh profiles on an Apple M3 Pro running macOS. Measurements cover the native executable and main process only. Setup screens count. No prompts were sent.
+Time and memory are medians of 11 shuffled launches per agent on an Apple M3 Pro with fresh profiles and warm executable caches. Docker workloads were running during the test. Setup screens count. Memory covers the main process only. This test sent no prompts.
 
 </details>
 

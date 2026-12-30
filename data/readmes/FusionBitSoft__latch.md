@@ -13,7 +13,7 @@ flowchart LR
 
 > **The Mental Model (No Magic — Just Fast Math):** Think of Latch as a lightweight, deterministic **memory micro-agent** sitting in front of any AI engine (similar to a tool-calling agent, but with **`0` extra LLM calls** and millisecond latency):
 > 1. **Intercept** the incoming user prompt (text or voice transcript).
-> 2. **Search** `SparseMem` using **E₈ Voronoi geometry + Parallel Dense + BM25 + Weighted RRF** (and optional 1-hop `multi_hop`).
+> 2. **Search** `SparseMem` using **isometric `FWHT` 16-table E₈ Voronoi + `InvertedIndex` BM25 + `DBSF` Z-score / Weighted RRF** (plus optional hub-damped **Bipartite `PPR` + anchored `MMR`** under `multi_hop`).
 > 3. **Attach** the best matching verified fact(s) to the prompt (leaving leading `system` prompts untouched so KV/prefix caches stay warm) and forward to any AI engine.
 > 4. **Verify** the reply with `VerifyGrounding` (numbers, ISO/EU dates, RO/EN polarity) before returning it.
 
@@ -22,17 +22,18 @@ flowchart LR
 ## Key Capabilities
 
 - **1-Step Editable Memory (`SparseMem`)**
-  - O(1) E₈ Voronoi + hybrid Adaptive-Sigmoid BM25 + exact entity boost (`0.0%` stale-fact leakage on updates/deletes, `0` background LLM calls) — [plain-English explanation & examples](HOW_MEMORY_WORKS.md).
-  - Bi-temporal audit fields (`valid_from`, `superseded_at`, `previous_fact`, `source`) stored directly in readable JSON.
-  - Works in **zero-weight sidecar mode** (`-no-local`, `< 20 MB` RAM) with optional dense `/v1/embeddings` support.
+  - In-memory isometric `FWHT` 16-table E₈ Voronoi vector index + `InvertedIndex` + Adaptive-Sigmoid BM25 + exact entity boost + `CSLS` hubness penalty + `DBSF` Z-score fusion (`0` LLM calls on write/edit/delete; supports `upsert: true`, multi-version `revisions[]`, `as_of` temporal queries, and `citations[]`) — [architecture](docs/ARCHITECTURE.md), [plain-English guide](docs/HOW_MEMORY_WORKS.md), and [formal equations](docs/MATH_SPEC.md).
+  - **Zero-config `NamespaceProfile` (`X-Latch-Profile`, `v0.1.51`):** Automatically detects `small`, `docs+ids`, `dialogue`, or `large-kb` stores (`< 1 ms`, `0` LLM calls) and picks safe defaults for `top_k`, `multi_hop`, and `verify_answerability` (`"off"` / `"auto"` / `"always"`).
+  - **Deterministic & opt-in LLM guards:** Hard structured-ID mismatch rejection (`INV-2026-999` ≠ `INV-2026-403`, `# 49461` OCR whitespace, `v0.1.44–v0.1.47`), reciprocal `SwappedBindings` verification (`RAGTruth QA`: **`76.7%` Precision · `1.4%` FPR**, `v0.1.48`), plus opt-in **`verify_mode: "semantic"`** (`RAGTruth QA` Recall `20.6% → 63.3%`, F1 `32.5% → 70.4%`) and **`query_expand: true`** (`LoCoMo multi-hop` R@1 `25.8% → 35.5%`, R@10 `54.8% → 61.3%`) in **`v0.1.52`**.
+  - Versioned edit history (`valid_from`, `revisions[]`, `as_of` point-in-time query, `previous_fact`, `source`), structured `citations[]`, deterministic conflict detection + `upsert: true`, optional `-rerank-url` after ID guards, and opt-in `/api/proposals` approval queue — all stored in readable JSON with **`0` LLM calls on write/edit/delete**.
 - **Universal OpenAI `/v1` Proxy & Cache Preservation**
-  - Sits in front of **Ollama**, **llama.cpp**, **LM Studio**, **vLLM**, or cloud APIs (`/v1/models`, `/v1/chat/completions`, `<model>+latch` vs transparent passthrough, `model: "auto"` failover).
+  - Sits in front of **Ollama**, **llama.cpp**, **LM Studio**, **vLLM**, or cloud APIs (`/v1/models`, `/v1/chat/completions`, `<model>+latch` vs transparent passthrough, `model: "auto"` failover, full streaming **`tools` / `tool_calls` / `reasoning_content`** passthrough since `v0.1.43`).
   - Leaves leading `system` prompts byte-for-byte untouched so **vLLM Automatic Prefix Caching**, **llama.cpp KV reuse**, and cloud prompt caches stay warm.
   - Includes a zero-dependency **MCP stdio server** (`cmd/fusionbit_mcp`), **Paperless-ngx OCR ingest** (`/api/ingest/paperless`), **Prometheus `/metrics`**, and **Save/Load Setup JSON**.
 - **Directional-RLS `LoopDetector` & Epistemic Shield**
   - Tracks novelty/uncertainty (`64D`, `32 KB` RAM, `0` extra LLM calls) to catch direct (`A→A`) and alternating (`A→B→A→B`) reasoning loops, with false-positive feedback logging.
 - **Optional Built-In Pure-Go CPU Engines (`CGO_ENABLED=0`)**
-  - Run standalone without a GPU or external backend using our researched & benchmarked quantized CPU engines — see [models_catalog.json](models_catalog.json) and [RESEARCH_LOG.md](RESEARCH_LOG.md) for the full list of tested architectures, formats, and reproducible benchmarks.
+  - Run standalone without a GPU or external backend using our researched & benchmarked quantized CPU engines — see [models_catalog.json](models_catalog.json) and the [historical `M0–M5` research archive](docs/research/README.md) for the full list of tested architectures, formats, and reproducible benchmarks.
 - **Local-Safe Default (Configurable Bind)**
   - Standalone runs bind to `127.0.0.1:8105` by default. Override with `-host <ip>` (e.g. `-host 0.0.0.0`) or `-pick-host` for LAN/server access; the Proxmox LXC installers bind `-host 0.0.0.0` inside the isolated container so it is reachable at its container IP.
 
@@ -43,9 +44,18 @@ flowchart LR
 - **Local LLM Users (`Ollama`, `llama.cpp`, `LM Studio`, `vLLM`)** — Add instant, 1-step editable factual memory in front of your existing models via a single OpenAI-compatible `/v1` endpoint, without modifying weights or invalidating KV/prefix caches.
 - **AI Agents & Coding Tools (MCP + `LoopDetector`)** — Give agents persistent verbatim memory (preserving exact IPs, commit SHAs, error codes, and config lines) over zero-dependency MCP (`cmd/fusionbit_mcp`), plus a `64D` `Directional-RLS` loop detector that catches `A→A` and `A→B→A→B` reasoning cycles with zero extra LLM calls.
 - **Self-Hosted & Proxmox Homelabs** — Run as a tiny `< 20 MB` RAM sidecar inside an unprivileged Debian LXC (`1 vCPU / 512 MB RAM / 2 GB disk`) alongside `Ollama`, `Open WebUI`, `Paperless-ngx`, and `n8n`. Includes Prometheus `/metrics` and `Save / Load Setup JSON`.
-- **Small Private Offices (Law, Accounting, Consulting)** — Pull already-OCR'd PDFs and scans directly from **Paperless-ngx** (`/api/ingest/paperless`) into a local, auditable knowledge bank with bi-temporal history (`valid_from`, `superseded_at`, `previous_fact`, `source`).
+- **Small Private Offices (Law, Accounting, Consulting)** — Pull already-OCR'd PDFs and scans directly from **Paperless-ngx** (`/api/ingest/paperless`) into a local, auditable knowledge bank with versioned history (`valid_from`, `revisions[]`, `as_of`, `previous_fact`, `source`).
 
-> **Guides & Ecosystem:** See **[USE_CASES.md](USE_CASES.md)** for **Home Assistant**, **Open WebUI**, **Telegram/Matrix**, **Node-RED**, and multi-friend namespace isolation examples. For optional connectors, demos, and sidecars (`node-red-contrib-latch`, `hub`, `audio-sidecar`, `reranker-sidecar`, `probe`, `killer-demo`), see **[FusionBitSoft/latch-demos](https://github.com/FusionBitSoft/latch-demos)**.
+> **Documentation Map:**
+> | Topic | Document |
+> | :--- | :--- |
+> | **Architecture, Concurrency & WAL Persistence** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/STACK_OVERVIEW.md`](docs/STACK_OVERVIEW.md) |
+> | **HTTP REST, OpenAI `/v1` & MCP Reference** | [`docs/API.md`](docs/API.md) *(live OpenAPI at `/v1/openapi.json`)* |
+> | **Production Deployment (systemd, LXC, TLS, Backup)** | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
+> | **Benchmarks & Honest Comparison vs. Alternatives** | [`OFFICIAL_BENCHMARKS.md`](OFFICIAL_BENCHMARKS.md) · [`docs/COMPARISON.md`](docs/COMPARISON.md) |
+> | **How Memory Works, Math Spec & Constants** | [`docs/HOW_MEMORY_WORKS.md`](docs/HOW_MEMORY_WORKS.md) · [`docs/MATH_SPEC.md`](docs/MATH_SPEC.md) · [`docs/MAGIC_CONSTANTS.md`](docs/MAGIC_CONSTANTS.md) |
+> | **Use Cases, Security, Roadmap & Changelog** | [`docs/USE_CASES.md`](docs/USE_CASES.md) · [`SECURITY.md`](SECURITY.md) · [`docs/ROADMAP.md`](docs/ROADMAP.md) · [`CHANGELOG.md`](CHANGELOG.md) |
+> | **Contributing, Research Archive & Ecosystem** | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`docs/research/README.md`](docs/research/README.md) · **[`FusionBitSoft/latch-demos`](https://github.com/FusionBitSoft/latch-demos)** |
 
 ## Why Latch vs. Append-Only RAG / Heavy Memory Stacks
 
@@ -53,18 +63,21 @@ flowchart LR
 | :--- | :---: | :---: |
 | **External DB / Docker required** | Vector DB / Neo4j / Postgres | **None** (plain readable JSON) |
 | **Extra LLM calls on write/edit** | `1–2` calls per fact (slow / hangs on local Ollama) | **`0` LLM calls** (instant) |
-| **Old-fact leakage after update** | Up to `100%` (old chunks still retrieved) | **`0.0%`** (measured on `100` facts + `50` edits + `25` deletes) |
-| **Exact ID preservation (IPs, SHAs, codes)** | Often lost in lossy summaries | **Verbatim** + adaptive BM25 entity boost |
-| **Hybrid query latency** | `~100 ms – 1.1 s` | **`~0.53 ms`** (local in-process) |
-| **Sidecar RAM footprint** | `500 MB – 4 GB+` | **`< 20 MB` RAM** (`~8 MB` single binary) |
+| **Old-fact leakage after in-place update/upsert** | Append-only stores retain old chunks unless deleted | **`0.0%`** (in-place slot overwrite by ID or `upsert: true`) |
+| **Exact ID preservation (IPs, SHAs, codes)** | Often lost in lossy summaries | **Verbatim** + adaptive BM25 entity boost + ID mismatch guard |
+| **Vector lookup / hybrid latency** | `~100 ms – 1.1 s` | **`< 1 ms` vector lookup** (`InvertedIndex` sparse rescue in RAM) |
+| **Sidecar RAM footprint** | `500 MB – 4 GB+` | **`< 20 MB` RAM** (`~8.5 MB` single binary) |
 
-*All numbers above are reproducible via `cmd/bench_sparsemem_vs_rag` and saved in [`experiments/sparsemem_mutation_bench.json`](experiments/sparsemem_mutation_bench.json).*
+*In-place mutation benchmarks are reproducible via `cmd/bench_sparsemem_vs_rag` (simulating an append-only list vs. in-place slot edits, not a live external RAG product) and saved in [`experiments/sparsemem_mutation_bench.json`](experiments/sparsemem_mutation_bench.json).*
 
 ### Verified Benchmarks (Dense `bge-m3` Mode vs. Built-In Default)
-Latch runs zero-weight out of the box using the built-in `portable_hash` (`512D`) embedder, or upgrades to dense semantic recall with **`-embed-url http://127.0.0.1:11434/v1 -embed-model bge-m3`**:
+Latch runs zero-weight out of the box using the built-in `portable_hash` (`512D`) + BM25 rescue (**`LoCoMo R@10 62.6%`** in `26s` with zero GPU), or upgrades to dense semantic recall with **`-embed-url http://127.0.0.1:11434/v1 -embed-model bge-m3`**:
 
 | Benchmark | Result | Details |
 | :--- | :---: | :--- |
+| **`LongMemEval_S` (ICLR, UCLA — `100` Qs, `69,071` chunks)** | **`R@1 85.1% · R@5 95.7% · R@10 98.9%`** | Clean `v0.2.1` rerun (no `session_id` in indexed text): `MRR@10 0.8997`, **`100% R@5`** on `knowledge-update`, `multi-session`, `single-session-user`, `single-session-assistant`; `_abs: 0.0%` without verifier ([full report](OFFICIAL_BENCHMARKS.md)) |
+| **`LoCoMo` (ACL, Snap — `10` convs, `5,882` turns, `1,986` Qs)** | **`R@1 42.0% · R@5 67.7% · R@10 75.1%`** | `v0.8.0` (`FWHT + DBSF + Tri-Edge PPR + MMR`, `0` LLM): local `$0` `bge-m3` **`67.7% R@5 / 75.1% R@10 / 61.5% AllEv@10 / 0.5291 MRR`** (`multi-hop AllEv@10 18.4%` vs plain BM25 `10.6%`, `temporal R@10 80.4%`), cloud `gemini-embedding-2` `74.6% R@10 / 61.3% AllEv@10`, zero-GPU `portable_hash` `62.6% R@10` ([full report](OFFICIAL_BENCHMARKS.md)) |
+| **`RAGTruth QA` (ACL — `N=900` full / `N=60` balanced subset)** | **`0` LLM: `76.7%` Prec · `1.4%` FPR** / **`+1` LLM: `70.4%` F1** | Default deterministic (`N=900` natural split, `< 0.1 ms`): `Rec 20.6%`, `F1 32.5%` (overall `N=2,700` F1 `31.2%`) · Opt-in **`verify_mode: "semantic"`** (`gemma3:4b`, `N=60` **class-balanced** subset where always-flag=66.7%, `~53%` F1 at natural rate): `Prec 79.2%`, `Rec 63.3%`, `F1 70.4%` ([full report](OFFICIAL_BENCHMARKS.md)) |
 | **`latch-probe` (`default` ns, `bge-m3`)** | **`Recall@1 100.0%` (`45/45`)** | `blind: 13 → 0`, `noise: 52 → 0 (-100%)` after `v0.1.23–v0.1.25` (Parallel Dense + BM25 + RRF `k=60`) |
 | **`latch-probe` (`real-docs`, `663` chunks, `80` terms)** | **`Recall@1 100.0%` (`80/80`)** | `blind: 35 → 0`, `noise: 628 → 37 (-94.1%)`; query `p50 = 46.4 ms` (`6.5 ms` lookup) |
 | **Append-only `WAL` single-fact write (`v0.1.27`)** | **`~8,300×` less I/O** | `408 B` WAL append vs `3.4 MB` full JSON rewrite (`ADD 30.6 ms`, `PUT 12.6 ms`) |
@@ -84,37 +97,13 @@ Latch runs zero-weight out of the box using the built-in `portable_hash` (`512D`
 
 ## Quickstart
 
-### 0. Download Official Unmodified Models (Optional)
-FusionBitSoft does **not** modify or redistribute model weights. You can pull official weights directly from HuggingFace (or skip this step entirely and run with `-no-local`):
-```powershell
-# Windows (bitnet | qwen | all)
-.\scripts\download_models.ps1 -Model all
-```
+### 1. Sidecar Proxy (Recommended — Zero Local Weights Required)
+Download a prebuilt zero-CGo binary from **[GitHub Releases](https://github.com/FusionBitSoft/latch/releases)** (or run with Go):
 ```bash
-# Linux / macOS (bitnet | qwen | all)
-bash scripts/download_models.sh all
-```
-- `microsoft/bitnet-b1.58-2B-4T` (MIT) — on first boot, a local derived cache `bitnet2b.fbs2` is created on your machine for fast loading.
-- `Qwen/Qwen2.5-Coder-3B-Instruct-GGUF` (Apache-2.0, `q4_0.gguf`, `~1.9 GB`) — read directly without modification.
-
-### 1. Run with Local Models (Pure Go, Zero GPU Required)
-```bash
-go run ./cmd/fusionbit_server -host 127.0.0.1 -port 8105
-```
-Want to pick between loopback, Ethernet, or Wi-Fi (without exposing on an untrusted Wi-Fi)?
-```bash
-go run ./cmd/fusionbit_server -list-interfaces   # list local IPv4 interfaces & exit
-go run ./cmd/fusionbit_server -pick-host         # interactive bind menu at startup
-```
-Open:
-- **Chat + SparseMem:** `http://127.0.0.1:8105/`
-- **Telemetry & Providers Dashboard:** `http://127.0.0.1:8105/dashboard`
-- **OpenAI-compatible API:** `http://127.0.0.1:8105/v1`
-
-### 2. Run as a Universal Sidecar (`< 20 MB` RAM, Zero Local Weights)
-```bash
-# In front of Ollama:
-go run ./cmd/fusionbit_server -no-local -upstream http://127.0.0.1:11434/v1 -upstream-name ollama
+# In front of Ollama with dense bge-m3 embeddings (recommended for real semantic recall):
+go run ./cmd/fusionbit_server -no-local \
+  -upstream http://127.0.0.1:11434/v1 -upstream-name ollama \
+  -embed-url http://127.0.0.1:11434/v1 -embed-model bge-m3
 
 # In front of llama.cpp server:
 go run ./cmd/fusionbit_server -no-local -upstream http://127.0.0.1:8080/v1 -upstream-name llamacpp
@@ -123,25 +112,66 @@ go run ./cmd/fusionbit_server -no-local -upstream http://127.0.0.1:8080/v1 -upst
 go run ./cmd/fusionbit_server -providers providers.json
 ```
 
+> **Note:** Omitting `-embed-url` falls back to `portable_hash` (512D lexical-only), which has **very low recall** on paraphrased natural-language queries. Always pass `-embed-url` (e.g. Ollama `bge-m3`) for production use.
+
+**Try it in 10 seconds (add a fact, then query with memory):**
+```bash
+curl -s http://127.0.0.1:8105/api/facts \
+  -H 'Content-Type: application/json' \
+  -d '{"namespace":"demo","question":"Invoice INV-2026-0412","fact":"INV-2026-0412 total is 4200 EUR, due 2027-03-04."}'
+
+curl -s http://127.0.0.1:8105/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"auto+latch","namespace":"demo","messages":[{"role":"user","content":"What is the total for INV-2026-0412?"}]}'
+```
+
+Open:
+- **Chat + SparseMem:** `http://127.0.0.1:8105/`
+- **Telemetry & Providers Dashboard:** `http://127.0.0.1:8105/dashboard`
+- **OpenAI-compatible API:** `http://127.0.0.1:8105/v1`
+
+### 2. Optional: Run with Local Models (Pure Go, Zero GPU Required)
+First download unmodified official weights from HuggingFace:
+```powershell
+# Windows (bitnet | qwen | all)
+.\scripts\download_models.ps1 -Model all
+```
+```bash
+# Linux / macOS (bitnet | qwen | all)
+bash scripts/download_models.sh all
+```
+Then start:
+```bash
+go run ./cmd/fusionbit_server -host 127.0.0.1 -port 8105
+```
+Use `-list-interfaces` or `-pick-host` to choose loopback, Ethernet, or Wi-Fi explicitly.
+
 ### 3. MCP Server (`SparseMem` Tools for Any Agent)
-Connect Claude, Hermes, Cursor, or any MCP-compatible client to your live `SparseMem`:
+Build `latch-mcp` once (recommended so MCP clients don't depend on the repo cwd) or run from the repo directory:
 ```json
 {
   "mcpServers": {
     "fusionbitsoft": {
-      "command": "go",
-      "args": ["run", "./cmd/fusionbit_mcp", "-url", "http://127.0.0.1:8105"]
+      "command": "/absolute/path/to/latch-mcp",
+      "args": ["-url", "http://127.0.0.1:8105"]
     }
   }
 }
 ```
-Exposes `sparsemem_search`, `sparsemem_add`, `sparsemem_edit`, `sparsemem_delete`, `sparsemem_list`, `sparsemem_ingest`, and `sparsemem_delete_doc`.
+Exposes `sparsemem_search` (`namespace`, `multi_hop`, `as_of`), `sparsemem_add` (`upsert`, `valid_from`, `source`), `sparsemem_edit`, `sparsemem_delete`, `sparsemem_list`, `sparsemem_ingest`, `sparsemem_delete_doc`, `sparsemem_propose`, `sparsemem_proposals_list`, `sparsemem_proposal_approve`, `sparsemem_proposal_reject`, plus `loop_check` / `loop_reset` / `loop_feedback`. Set `LATCH_API_KEY` in env if Latch runs with `-api-keys`.
 
 ### 4. Run Tests & Build All Binaries
 ```bash
 go test -v -count=1 ./...
 go build ./cmd/...
 ```
+
+### Known Limitations & Design Scope (Honest Notes)
+- **Deterministic `VerifyGrounding`:** verifies numeric presence (including European/Romanian decimal commas), explicit dates, short-answer polarity, and reciprocal value swaps. It does **not** catch arbitrary entity substitution, unit mismatches (`g` vs `mg`), single-digit swaps, or arithmetic sums — use opt-in `verify_mode: "semantic"` for entailment checks.
+- **Temporal history (`revisions[]` + `as_of`):** tracks full per-fact multi-version history (`valid_from`, `valid_to`, `previous_fact`, `superseded_at`) and supports point-in-time `as_of: "YYYY-MM-DD"` queries on `/api/facts/query` (`0` LLM, `0` Neo4j). It is not a full cross-entity bitemporal knowledge graph.
+- **`NamespaceProfile` auto-defaults:** namespaces classified as `dialogue` or `>= 100` facts default `verify_answerability` to `"auto"` (which may run a 1-token LLM check on borderline hits). Pass `verify_answerability: false` / `"off"` to guarantee strictly zero extra LLM calls.
+- **Retrieval latency:** sub-millisecond timing applies to the `FWHT` E₈ vector lookup and `InvertedIndex` postings scan (`< 1 ms` at 5K facts); bipartite `PPR` scans up to `20,000` newest active facts in RAM when `multi_hop: true`.
+- **Bipartite `PPR` graph:** links facts via lowercase word/ID co-occurrence (`>= 4` chars), not trained NER/ontology linking.
 
 ---
 
@@ -173,9 +203,16 @@ FusionBitSoft/
 │   ├── q4_0*.{go,s}        # Zero-CGo AVX2 VPMADDUBSW 4-row & 4-token Q4_0 kernels
 │   ├── gguf.go             # GGUF v2/v3 streaming reader
 │   ├── bpe.go              # Pure-Go GPT-2 / Llama-3 / Qwen2 BPE tokenizer
-│   ├── sparsemem.go        # O(1) E8 Voronoi sparse fact memory
-│   ├── epistemic_shield.go # Directional-RLS uncertainty & rank-1 unlearning
-│   ├── episodic.go         # Persistent fact store, ingestion & portable hash embedder
+│   ├── sparsemem.go        # Isometric FWHT + 16-table 4-probe E8 Voronoi index (RAM)
+│   ├── invindex.go         # Pure-Go in-memory BM25 InvertedIndex (O(postings))
+│   ├── dbsf.go             # Scale-invariant Distribution-Based Score Fusion (Z-score)
+│   ├── ppr.go              # Hub-damped pure-Go Bipartite Personalized PageRank
+│   ├── mmr.go              # Anchored submodular Maximal Marginal Relevance (MMR)
+│   ├── conflicts.go        # Deterministic 0-LLM conflict detection & upsert matching
+│   ├── temporal.go         # Multi-version revisions[], as_of queries & citations[]
+│   ├── reranker.go         # Optional cross-encoder reranker hook (post ID-guard)
+│   ├── epistemic_shield.go # Directional-RLS uncertainty & exact spectral unlearning
+│   ├── episodic.go         # Persistent WAL fact store, ingestion & portable hash embedder
 │   └── upstream.go         # Universal OpenAI /v1 upstream registry & SSE proxy
 ├── providers.example.json  # Example multi-provider configuration
 └── experiments/            # Versioned JSON benchmark artifacts

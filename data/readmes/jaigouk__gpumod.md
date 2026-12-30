@@ -118,8 +118,7 @@ gpumod tui
 
 Bundled examples: `code-16gb` (one coding agent + local speech-to-text on
 a 16 GB card), `code` (two coding slots + iGPU sidecars on a 24 GB card),
-`voice` (speech on iGPU/CPU, GPU left free), `rag`, `hermes-agent`,
-`blank` — the full decision guide is
+`rag`, `multi-agent-gpt-oss`, `blank` — the full decision guide is
 [Pick a mode](docs/getting-started/pick-a-mode.md); lifecycle, sleep
 states, and drift recovery are in the
 [Modes deep dive](docs/user-guide/modes-deep-dive.md). To build your own
@@ -159,8 +158,9 @@ Cursor, Claude Desktop, and Antigravity.
 ## Configuration
 
 All settings are configurable via environment variables with the `GPUMOD_`
-prefix. A `.env.example` file is included in the repository root — copy it to
-`.env` and uncomment the variables you want to override.
+prefix. gpumod does not read a `.env` file by itself. A `.env.example` file is
+included in the repository root: copy it to `.env`, uncomment the variables you
+want to override, and load it into your shell with `set -a; . ./.env; set +a`.
 
 Key settings include preflight thresholds (RAM/VRAM), LLM backend
 configuration, database path, and MCP rate limits. See
@@ -187,36 +187,17 @@ Details: [One LAN port: the code model through llama-swap](docs/user-guide/llama
 
 ## Audio Models
 
-Speech presets live in [`presets/speech/`](presets/speech/) and can run
-standalone or bundled into voice modes. **What is actually in action today**
-— one ASR endpoint across both hosts, not all seven presets:
+**One speech preset ships today**: `transcribe-cohere-2.0` (:8205,
+per-request burst), co-served beside the coding member in the 16 GB dGPU
+host's `code-16gb` mode — the deployed ASR endpoint on both hosts' docs.
+The other six speech presets (`whisper-vulkan`, `kokoro-tts`, `qwen3-asr`,
+`vllm-tts`, `moonshine-stt`, `piper-tts`) and the `voice`/`speak` modes
+were removed on 2026-12-26 (gpumod-wesu); the audio Apps themselves
+(`src/gpumod/audio_apps`, the whisper driver and template) stay in the
+repo, so a preset can be re-added when one is needed again.
 
-- **16 GB dGPU host (`code-16gb` mode)** — `transcribe-cohere-2.0` (:8205,
-  per-request burst) co-served beside the coding member. This is the only
-  deployed ASR endpoint.
-- **eGPU host** — **no audio model in action.** The iGPU (Vulkan0) carries
-  only the embedding + rerank sidecars; `whisper-vulkan` + `kokoro-tts`
-  (the `voice` mode) and `qwen3-asr` + `vllm-tts` (the `speak` mode) are
-  designed stacks, not deployed.
-- `moonshine-stt` and `piper-tts` are registered presets only — not part of
-  any deployed mode.
+The serving pattern that won:
 
-| Kind | Preset | Engine / port | In action today |
-|---|---|---|---|
-| STT | `transcribe-cohere-2.0` | transcribe.cpp CUDA, :8205 | **16 GB dGPU host** — deployed, co-serves with the coding member |
-| STT | `whisper-vulkan` | FastAPI, :8220 | eGPU host — designed for `voice` mode, not deployed |
-| TTS | `kokoro-tts` | FastAPI, :8221 | eGPU host — designed for `voice` mode, not deployed |
-| STT | `qwen3-asr` | FastAPI, :8203 | eGPU host — `speak` mode, not deployed |
-| TTS | `vllm-tts` | vLLM, :8204 | eGPU host — `speak` mode, not deployed |
-| STT | `moonshine-stt` | FastAPI, :8223 | registered, unused |
-| TTS | `piper-tts` | FastAPI, :8222 | registered, unused |
-
-The two serving patterns:
-
-- **Resident sidecar** — the model loads at unit start and holds its VRAM
-  (whisper, kokoro, qwen3-asr, moonshine, piper); right for a dedicated
-  voice mode where the card is otherwise free (whisper's home is the iGPU,
-  so the 4090 stays free for LLM generation).
 - **Per-request burst** — the transcribe.cpp wrapper (`transcribe-asr`)
   holds ≈0 VRAM at rest and runs the CLI per request; right for
   co-serving ASR beside a coding member on one GPU.
@@ -229,9 +210,6 @@ curl -X POST http://localhost:8205/transcribe \
   -d '{"audio_path": "/path/to/audio.wav", "language": "en"}'
 # -> {"text": "...", "duration_s": 11.0, "realtime_x": 61.0}
 ```
-
-Prefer a bundled mode when you want the whole voice stack: `gpumod simulate
-mode voice`, then `gpumod mode switch voice`.
 
 ## Several Clients, One Port
 

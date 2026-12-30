@@ -2,30 +2,39 @@
 
 **Your AI forgets. A wiki doesn't.**
 
-Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later.
+Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later. Works in a personal AI assistant with nothing to install, or in your coding agent. When your coding agents finish a task, it makes sure the project's CHANGELOG and wiki page are updated too.
 
 <p align="center">
   <a href="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml"><img src="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
-  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Hermes-purple.svg" alt="Works with">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Hermes%20%7C%20AI%20assistants-purple.svg" alt="Works with">
   <a href="https://github.com/heilcheng/awesome-agent-skills"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Agent Skills"></a>
 </p>
 
-<p align="center"><b>🌐 <a href="README.ko.md">한국어</a></b> · <a href="#quickstart">Quickstart</a> · <a href="#how-it-works">How it works</a> · <a href="docs/COMPATIBILITY.md">Compatibility</a></p>
+<p align="center"><b>🌐 <a href="README.ko.md">한국어</a></b> · <a href="#two-ways-to-use-it">Assistant or coding agent</a> · <a href="#quickstart-coding-agents">Quickstart</a> · <a href="#how-it-works">How it works</a> · <a href="docs/COMPATIBILITY.md">Compatibility</a></p>
 
 <p align="center"><img src="assets/demo-chat.gif" alt="Paste a link, say &quot;save this&quot;, and Ywiky verifies, summarizes and files it into your wiki" width="800"></p>
 <p align="center"><sub>Illustration of the chat flow. The terminal run below shows the real script output.</sub></p>
 
-## Quickstart
+## Two ways to use it
+
+| You use | Setup | Then |
+|---|---|---|
+| 💬 **A personal AI assistant** (no terminal, no install) | Paste [AGENT_PROMPT.md](AGENT_PROMPT.md) into its custom instructions or memory, or just tell it: *"Read https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md and follow it when I say save this."* | Share a link from your phone, say "save this" |
+| 🛠️ **A coding agent** (Claude Code, Codex, Cursor, Antigravity, Hermes) | Clone + one onboarding command, below | Full wiki on disk, alerts, project docs after every task |
+
+Same 5 steps either way: verify, classify, nudge, distill, save. The assistant saves into whatever it can reach (its memory, a workspace folder, or a Markdown reply you keep) and says which. Verified in live tests (2026-12-25): **Pickle, Momo, Cue, Codex Dot, Fo, Keyring, Vooy, Hark, Pally, Polsia, Instinct**, with Muse partly verified. Details: [Compatibility](docs/COMPATIBILITY.md).
+
+## Quickstart (coding agents)
 
 ```bash
 git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky
-cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 4 questions on a fresh install; an existing config is kept
+cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 5 questions on a fresh install (incl. connecting coding agents); an existing config is kept
 ```
 
-Then paste any link into chat and say **"save this"**. Using Codex, Cursor or Hermes? See [install per agent](#install-per-agent).
+Then paste any link into chat and say **"save this"**. Using Codex, Cursor, Antigravity or Hermes? See [install per agent](#install-per-agent).
 
 ## How it works
 
@@ -34,7 +43,7 @@ Then paste any link into chat and say **"save this"**. Using Codex, Cursor or He
 | 🔎 | **Verify** | Links are checked on arrival (HTTP status, redirects). Ads are separated from genuinely useful content. |
 | 🌐 | **Remember** | Content is translated & summarized into your language, then saved to your wiki as a distilled note. |
 | 🔔 | **Nudge** | Time-sensitive items (security, expiry, project risk) land in a local alert queue — plus it offers to remind you before holidays, birthdays, and deadlines. |
-| 📁 | **Keep projects current** | After a coding task, the agent updates the repo's `CHANGELOG.md` and a one-page wiki hub per project. A Claude Code hook stops it from finishing while the docs lag the code. |
+| 📁 | **Keep projects current** | After a coding task, the agent updates the repo's `CHANGELOG.md` and a one-page wiki hub per project. Onboarding adds the rule to Claude Code, Codex and Antigravity; an opt-in Stop hook can enforce it. |
 
 
 ### Example
@@ -67,7 +76,8 @@ The save never waits on the feedback — the note is stored instantly, the offer
 |-------|------------------|-------|
 | **Claude Code** | `~/.claude/skills/ywiky/` | Auto-detected on session start |
 | **Hermes** | `~/.hermes/profiles/<profile>/skills/note-taking/ywiky/` | Recognized from the *next* session |
-| **Codex CLI** | Add a rule to your `AGENTS.md` pointing at the skill, plus copy the folder under `~/.codex/` | Codex may not auto-scan skill folders — reference it in AGENTS.md |
+| **Codex CLI** | `~/.agents/skills/ywiky/` | User skills folder (the older `~/.codex/skills` is deprecated) |
+| **Antigravity** | `~/.agents/skills/ywiky/` (shared with Codex) or `~/.gemini/config/skills/ywiky/` | Cross-tool skills folder |
 | **Cursor** | `~/.cursor/skills/ywiky/` (or project `.cursor/rules`) | Check your Cursor version's skill folder path |
 
 The install folder must be lowercase `ywiky`, matching `name: ywiky` in `SKILL.md` (Agent Skills spec: the folder name must equal the skill name). **Ywiky** stays the display name, and the config path `~/.config/Ywiky/config.yaml` is unchanged.
@@ -75,10 +85,10 @@ The install folder must be lowercase `ywiky`, matching `name: ywiky` in `SKILL.m
 ### Troubleshooting — "the agent says it doesn't have this skill"
 
 - **Hermes / Claude Code / Cursor**: verify the SKILL.md is inside the correct skills folder (paths above). Skills are usually scanned at session start — **restart the session** after installing.
-- **Codex CLI**: it does not auto-scan skill folders in all versions. Add a line to `AGENTS.md`:
+- **Codex CLI**: older versions don't scan `~/.agents/skills`. Add a line to `~/.codex/AGENTS.md`:
   ```markdown
   ## Wiki saves
-  Use the Ywiky skill at ~/.codex/skills/ywiky/SKILL.md
+  Use the Ywiky skill at ~/.agents/skills/ywiky/SKILL.md
   when the user asks to save/archive a link or text.
   ```
 - **Still not found?** Check the folder name matches the skill name (`ywiky`, lowercase), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/Ywiky/config.yaml` exists.
@@ -140,7 +150,20 @@ Each fact is written once: detail in the repo's `CHANGELOG.md`, a short status h
 python3 ~/.claude/skills/ywiky/scripts/project_check.py
 ```
 
-To enforce it, add the rule and the Claude Code Stop hook from [templates/project-docs-rule.md](templates/project-docs-rule.md). The hook blocks finishing once when code changed after the docs; repos with neither a `CHANGELOG.md` nor a hub are skipped.
+Onboarding offers one step for the coding agents it finds: a short rule in each one's global instructions, so a task that changed code ends with the docs updated and "update the docs" works anywhere. It shows the files first, backs them up, and adds nothing that runs on its own.
+
+| What it changes | Claude Code | Codex | Antigravity | Cursor |
+|---|---|---|---|---|
+| Rule (default) | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | `~/.gemini/GEMINI.md` | paste into Settings > Rules |
+| Stop hook (`--hooks`, opt-in) | `~/.claude/settings.json` | `~/.codex/hooks.json` | `~/.gemini/config/hooks.json` | `~/.cursor/hooks.json` |
+
+```bash
+python3 ~/.claude/skills/ywiky/scripts/onboarding.py --agents     # rule only, after onboarding
+python3 ~/.claude/skills/ywiky/scripts/install_agents.py --hooks  # also enforce at the end of each task
+python3 ~/.claude/skills/ywiky/scripts/install_agents.py --uninstall
+```
+
+The hook runs the docs check when the agent is about to finish and, if code changed after the docs, sends it back once. Codex asks you to trust it once (`/hooks`). Manual setup: [templates/project-docs-rule.md](templates/project-docs-rule.md).
 
 ### RAG (agents using the wiki as a knowledge channel)
 
@@ -158,7 +181,7 @@ Pick the tier that matches the tools the agent actually has — not the brand na
 | **Mode 2 — URL / File-capable** | Can fetch raw URLs and read/write workspace files; no Python/shell install | Load the raw [AGENT_PROMPT.md](AGENT_PROMPT.md) or [SKILL.md](SKILL.md) URL | Distilled note saved in the agent's workspace or memory folder |
 | **Mode 3 — Full CLI + Local scripts** | Shell with `curl` + Python | Full [SKILL.md](SKILL.md) + `scripts/ingest.py` (`--verify`, `--save`, `--notify`, `--alerts`) | Note under `wiki_root/knowledge/inbox/` + local alert queue |
 
-Direct raw entry URLs (branch convention: these use `main`; on an unmerged branch swap `main` for the branch name, e.g. `feat/universal-agent-prompt`):
+Direct raw entry URLs:
 
 - `AGENT_PROMPT.md` — Mode 1/2 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md
 - `SKILL.md` — Mode 2/3 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/SKILL.md
@@ -181,6 +204,7 @@ Full reference: [`templates/config.example.yaml`](templates/config.example.yaml)
 wiki_root: "~/wiki"
 target_language: "ko"
 translate: true
+project_docs: "all"          # every git repo gets docs after code changes
 input:
   sources: ["any"]            # or ["discord", "slack", ...]
   default_channel: "current"
@@ -202,6 +226,8 @@ alert_on:
 - [AGENT_PROMPT.md](AGENT_PROMPT.md) — portable 5-step prompt for agents without shell or local file access (paste into system prompt / custom instructions / memory)
 - [references/ad-detection.md](references/ad-detection.md) — ad-vs-useful classification guide with worked examples
 - [templates/config.example.yaml](templates/config.example.yaml) — full config reference
+- [templates/project-hub.md](templates/project-hub.md) · [templates/project-docs-rule.md](templates/project-docs-rule.md) — project hub template, docs rule and per-agent hooks
+- [CHANGELOG.md](CHANGELOG.md) — release history
 
 ## Community
 

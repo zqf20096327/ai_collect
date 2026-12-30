@@ -14,6 +14,19 @@ multi-tenant workloads** — LLM, VLM, VLA and generation models behind an OpenA
 
 | Date | Update |
 |---|---|
+| 2026-12-31 | **NVIDIA A100, ten models:** Qwen3.5-35B-A3B, Qwen3-30B-A3B, gpt-oss-20b, Nemotron-Labs Cascade-3 30B-A3B, GLM-4.7-Flash, Gemma 4 26B and 31B, Muse Glimmer 1.5 30B and Llama 3.1 8B beside Qwen4-35B-A3B; more tokens with 8 users: Llama 3.1 8B 448 -> 738 tok/s, Qwen4 482 -> 520-540 tok/s ([devices.md](docs/manual/devices.md)) (source build) |
+| 2026-12-31 | **Jetson AGX Thor:** DeepSeek-V4.1-Flash with its experts on the SSD, and Qwen4-35B-A3B UD-Q4_K_XL at 60 tok/s (8 users 142-144 tok/s), in the speed table |
+| 2026-12-31 | **Chats:** Qwen4-35B-A3B runs with its own chat template (`reasoning_effort` low and high, its tool call format); the server tool `qml__read_chat` reads the full text of an earlier chat ([memory.md](docs/manual/memory.md)); `--tool-rounds N`; dates follow the time zone of the server (source build) |
+| 2026-12-30 | **Release 0.1.8:** the updates since release 0.1.7 in one version: `--draft-lookup on`, Qwen4-35B-A3B over two GPUs, Muse Glimmer 1.5 30B on a 10 GB GPU, songs continued and corrected, long conversations imported without holding up other requests ([release notes](CHANGELOG.md)) |
+| 2026-12-30 | **NVIDIA A100:** tested with Qwen4-35B-A3B Q8_0 on the 40 GB PCIe card (`QML_SM=80`): one user 179-186 tok/s with `--mtp-tokens 1`, 8 users 482 tok/s; 500 of 500 facts of a 20,000-turn conversation ([devices.md](docs/manual/devices.md)) (source build) |
+| 2026-12-30 | **Long conversations:** other requests are answered while a long conversation is imported or forked; of a recalled turn longer than `--rig-budget` the matching part goes in by default ([memory.md](docs/manual/memory.md) section 5.3) |
+| 2026-12-30 | **Answers that repeat text of the conversation** (`--draft-lookup on`), such as a file given back with one name changed: 2.0-2.3 times as fast (H200, Qwen3-30B-A3B), with `--mtp-tokens 1` 3.8-5.1 times (B200, Qwen4-35B-A3B BF16, one user), the same answers ([install.md](docs/manual/install.md)) |
+| 2026-12-29 | **Qwen4-35B-A3B:** split over two GPUs (`--gpus 2`; 2 x RTX A6000 limited to 24 GB each: 118-121 tok/s, one: 77-93) ([multi-gpu.md](docs/manual/multi-gpu.md)); multi-token prediction for the NVFP4 model (B200, one user 224 -> 289-356 tok/s); its DFlash-2 drafter |
+| 2026-12-29 | **Muse Glimmer 1.5 30B on 10 GB:** the 2-bit GGUF (IQ2_XXS) with all layers on an RTX 3080, 43-44 tok/s |
+| 2026-12-29 | **Songs continued and corrected:** a part of an earlier song made new, or the song made longer, in the API, a chat and the web UI ([generation.md](docs/manual/generation.md) section 8.3) |
+| 2026-12-29 | **Muse Glimmer 1.5 30B:** the DFlash-2 drafter also with the model's own sampling (temperature, top-k, top-p, min-p) and character blocking, the same answers; chat, one user: H200 94 -> 148 tok/s, RTX 4090 52 -> 98 tok/s |
+| 2026-12-28 | **Release 0.1.7:** songs with lyrics and a singing voice (ACE-Step 1.5): `lyrics` in the music API, the music model beside a language model that writes the lyrics, songs from a chat with a player in the web UI ([generation.md](docs/manual/generation.md) section 8); stored Muse Glimmer conversations show their answers again ([release notes](CHANGELOG.md)) |
+| 2026-12-28 | **Release 0.1.6:** Mistral 5 Nano Preview 95B on one GPU (H200 185 tok/s, RTX A6000 90, RTX 4090 56-71); Qwen4-35B-A3B UD-Q2_K_XL on an RTX 3080 with 10 GB at 103-115 tok/s; faster memory (RIG) with recurrent models and PostgreSQL ([release notes](CHANGELOG.md)) |
 | 2026-12-27 | **Release 0.1.5:** long conversations with conversation memory (RIG): only the new part of the KV cache is saved after a turn. 20,000 turns, H200, Qwen3-30B-A3B: median time of a question 3.33 -> 0.074 s, the same answers, far less written to the SSD ([release notes](CHANGELOG.md)) |
 | 2026-12-27 | **Release 0.1.4:** `pip install qml-engine` and the set-up command `qml_setup`; nothing is compiled ([release notes](CHANGELOG.md)) |
 | 2026-12-27 | **Release 0.1.3:** the updates below in one version ([release notes](CHANGELOG.md)) |
@@ -65,7 +78,7 @@ when a question needs it is the next step.
 ## Status
 
 - Manuals: [`docs/manual/`](docs/manual/README.md)
-- Devices: tested on NVIDIA B200, H200, RTX A6000, RTX 4090, RTX 4070 Laptop, Jetson AGX Orin, Jetson AGX Thor, RTX 3080; in progress: A100, V100, TITAN Xp (section 3)
+- Devices: tested on NVIDIA B200, H200, A100, RTX A6000, RTX 4090, RTX 4070 Laptop, Jetson AGX Orin, Jetson AGX Thor, RTX 3080; in progress: V100, TITAN Xp (section 3)
 - Security: verified on every device and store (2026-12-16) — [`docs/manual/security.md`](docs/manual/security.md)
 - Web UI: the engine's own (sign-up with administrator approval, personal API keys); QMLV-STUDIO video tool: ready
 - License: AGPL-3.0-only or a commercial license ([LICENSE](LICENSE), [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md))
@@ -116,15 +129,16 @@ One build per GPU generation (`QML_SM`). Hardware details and options per device
 | Device | `QML_SM` | GPU memory | Models tested |
 |---|---|---|---|
 | 2 x B200 | 100 | 180 GB each | Amazon Ergo 1.1T, Mistral 5 Flash Preview 422B, Qwen4-35B-A3B, DeepSeek-V4.1-Flash, Qwen3-30B-A3B, Llama 3.1 70B |
-| H200 (1 or 2) | 90 | 141 GB each | Qwen4-35B-A3B, DeepSeek-V4.1-Flash, Gemma 4 31B, Qwen3-VL-30B-A3B, gpt-oss-20b, Qwen3-32B, Llama-3.1-8B, Muse Glimmer 1.5 30B; 2 GPUs: Amazon Ergo 1.1T, Mistral 5 Flash Preview 422B; generation models (section 4.3) |
-| RTX A6000 | 86 | 48 GB | Qwen4-35B-A3B; MiniMax-H3, Wan2.2 T2V-A14B |
-| RTX 4090 | 89 | 24 GB | Qwen4-35B-A3B, Muse Glimmer 1.5 30B (Meta INT4 GGUF), Nemotron-Labs Cascade-3 30B-A3B, Qwen3.5-35B-A3B, Gemma 4 E2B, GLM-4.7-Flash, gpt-oss-20b, Llama, Mistral and smaller Qwen models |
+| H200 (1 or 2) | 90 | 141 GB each | Qwen4-35B-A3B, DeepSeek-V4.1-Flash, Gemma 4 31B, Qwen3-VL-30B-A3B, gpt-oss-20b and 120b, Qwen3-30B-A3B, Qwen3.5-35B-A3B, GLM-4.7-Flash, Gemma 4 26B, Qwen3-32B, Llama-3.1-8B, Muse Glimmer 1.5 30B, Mistral 5 Nano Preview 95B; 2 GPUs: Amazon Ergo 1.1T, Mistral 5 Flash Preview 422B; generation models (section 4.3) |
+| A100 PCIe 40 GB | 80 | 40 GB | Qwen4-35B-A3B, Qwen3.5-35B-A3B, Qwen3-30B-A3B, gpt-oss-20b, Nemotron-Labs Cascade-3 30B-A3B, GLM-4.7-Flash, Gemma 4 26B and 31B, Muse Glimmer 1.5 30B, Llama 3.1 8B, Llama 3.2 3B, Qwen3.5 0.8B (source build) |
+| RTX A6000 | 86 | 48 GB | Qwen4-35B-A3B, Mistral 5 Nano Preview 95B; MiniMax-H3, Wan2.2 T2V-A14B |
+| RTX 4090 | 89 | 24 GB | Qwen4-35B-A3B, Mistral 5 Nano Preview 95B, Muse Glimmer 1.5 30B (Meta INT4 GGUF), Nemotron-Labs Cascade-3 30B-A3B, Qwen3.5-35B-A3B, Gemma 4 E2B, GLM-4.7-Flash, gpt-oss-20b, Llama, Mistral and smaller Qwen models |
 | RTX 4070 Laptop | 89 | 8 GB | Qwen4-35B-A3B, Qwen3-30B-A3B, Nemotron-Labs Cascade-3 30B-A3B |
 | Jetson AGX Orin 32 GB | 87 | 32 GB shared | Qwen4-35B-A3B |
-| Jetson AGX Thor | 110 | 128 GB shared | Qwen4-35B-A3B, Nemotron-Labs Cascade-3 30B-A3B |
-| RTX 3080 | 86 | 10 GB | Qwen4-35B-A3B Q8_0 and UD-Q4_K_XL, Qwen3-30B-A3B Q4_K_M, Nemotron-Labs Cascade-3 30B-A3B (16 GB host: the experts that fit neither the GPU nor the host are read from the model file) |
+| Jetson AGX Thor | 110 | 128 GB shared | Qwen4-35B-A3B Q8_0 and UD-Q4_K_XL, DeepSeek-V4.1-Flash, Mistral 5 Nano Preview 95B, Nemotron-Labs Cascade-3 30B-A3B |
+| RTX 3080 | 86 | 10 GB | Qwen4-35B-A3B Q8_0, UD-Q4_K_XL and UD-Q2_K_XL, Qwen3-30B-A3B Q4_K_M, Nemotron-Labs Cascade-3 30B-A3B, Muse Glimmer 1.5 30B IQ2_XXS (16 GB host: the experts that fit neither the GPU nor the host are read from the model file) |
 
-In progress: A100, V100, TITAN Xp. Inputs: text, images and video into the same session.
+In progress: V100, TITAN Xp. Inputs: text, images and video into the same session.
 
 Models larger than the GPU: the GPU keeps the recently used experts, the others wait in host RAM or on the SSD.
 
@@ -136,28 +150,57 @@ Speed (one user = time per generated token; concurrent = tokens per second of al
 | 2 x B200 | Amazon Ergo 1.1T (experts mostly in host memory) | 23.7-23.9 ms (42 tok/s) | 4, different prompts: 42-45 tok/s | | 2026-12-18 |
 | 2 x B200 | Amazon Ergo 1.1T, dense matrices as Q8_0 at load (`--image-dtype q8_0`; answers differ from BF16, off by default) | 19.6-20.0 ms (50 tok/s) | 4, different prompts: 47-50 tok/s | | 2026-12-18 |
 | B200 | Qwen4-35B-A3B BF16 | 291 tok/s, the time to the first token included | 32: 4,056 tok/s; 64: 5,891 tok/s | 1: 275-286 tok/s; 32: 4,013-4,340 tok/s; 64: 6,013-6,245 tok/s | 2026-12-26; vLLM 2026-12-09 |
+| B200 | Qwen4-35B-A3B BF16, `--draft-lookup on --mtp-tokens 1`, answers that repeat a file or letter of the conversation | 0.76-0.91 ms (1,100-1,310 tok/s); 3.41-3.43 ms without both options; the same answers. Other answers: 1.44-2.45 ms | 4 file edits: 1,254 tok/s; 8 mixed: 1,384 tok/s | | 2026-12-29 |
 | 2 x B200 | Mistral 5 Flash Preview 422B, dense matrices as Q8_0 at load (`--image-dtype q8_0`), multi-token prediction (`--mtp-tokens 1`), `--batch-invariant off` | 5.37 ms (186 tok/s) | 8: 12.30 ms a token (650 tok/s) | | 2026-12-22 |
 | 2 x B200 | DeepSeek-V4.1-Flash | 5.63 ms; 3.29-3.53 ms with speculative decoding | | 5.50 ms | 2026-12-16; vLLM 2026-12-11 |
 | B200 | Llama 3.1 70B Q4_K_M | 19.43 ms (51.5 tok/s) | | | 2026-12-16 |
 | 2 x H200 | Mistral 5 Flash Preview 422B, `--image-dtype q8_0`, `--batch-invariant off` | 8.49 ms (118 tok/s); 5.75 ms (174 tok/s) with `--mtp-tokens 1` | 8: 15.0 ms a step (533 tok/s); 11.9 ms a token (672 tok/s) with `--mtp-tokens 1` | | 2026-12-22 |
 | 2 x H200 | Amazon Ergo 1.1T | 53.4 ms (18.7 tok/s) | 4, one prompt: 25.9 tok/s | | 2026-12-17 |
 | H200 | Qwen4-35B-A3B BF16, multi-token prediction | 2.64 ms (379 tok/s) | 32: 3,630 tok/s | 3,784 tok/s | 1 user 2026-12-16; 32 users 2026-12-09 |
+| H200 | Qwen4-35B-A3B Q8_0, `--draft-lookup on --mtp-tokens 1`, answers that repeat a file or letter of the conversation | 1.87-2.23 ms (450-535 tok/s); 4.71-4.86 ms without both options; the same answers. Other answers: 2.84-3.44 ms | 4 file edits: 509 tok/s | | 2026-12-29 |
 | H200 | DeepSeek-V4.1-Flash (GPU, host memory, SSD) | 12.74 ms; 11.1 ms with CPU expert threads | | | 2026-12-14 |
 | H200 | Gemma 4 31B BF16 | 16.91 ms (59.1 tok/s) | | | 2026-12-15 |
 | H200 | Muse Glimmer 1.5 30B, Meta INT4 GGUF, DFlash-2 drafter (`--draft-model`, `--mtp-tokens 15`) | 4.26 ms (235 tok/s), mean of 4 prompts, the same tokens as without the drafter (9.72 ms) | 2: 424 tok/s; 4: 418 tok/s; 8: 508 tok/s | | 2026-12-26 |
+| H200 | the same with the model's own sampling (temperature 1.0) and `--block-char-china auto --block-char-other auto` | 6.8 ms (148 tok/s; by the question 104-226), chat questions; 10.6 ms (94 tok/s) without the drafter; the same answers | 2: 221 tok/s; 4: 298 tok/s; 8: 547 tok/s | | 2026-12-29 |
+| H200 | Mistral 5 Nano Preview 95B, dense matrices as Q8_0 | 5.4 ms (185 tok/s) | | | 2026-12-28 |
+| H200 | gpt-oss-120b MXFP4, experts in host memory (`--expert-host on`) | 7.0 ms (144 tok/s) | | | 2026-12-11 |
+| A100 PCIe 40 GB | Qwen4-35B-A3B Q8_0, `--ple-host on` | 7.17-7.25 ms (138-139 tok/s); 5.37-5.60 ms (179-186 tok/s) with `--mtp-tokens 1`, the same answers | 8: 520-540 tok/s; 4 with `--mtp-tokens 1`: 406 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | Qwen3.5-35B-A3B Q4_K_M | 5.61 ms (178 tok/s); 4.26-4.50 ms (222-235 tok/s) with `--mtp-tokens 1` | 8: 560 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | Qwen3-30B-A3B Q8_0 | 5.41 ms (185 tok/s) | 8: 482 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | gpt-oss-20b MXFP4 | 3.78 ms (265 tok/s) | 4: 443 tok/s; 8: 578 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 | 4.82 ms (207 tok/s) | 8: 441 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | GLM-4.7-Flash Q8_0 | 7.80 ms (128 tok/s) | 8: 407 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | Gemma 4 26B-A4B Q8_0 | 6.84 ms (146 tok/s) | 8: 413 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | Gemma 4 31B Q8_0, `--prefill-batch 512` | 31.3-32.5 ms (31-32 tok/s) | 4: 95 tok/s; 8: 166 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | Muse Glimmer 1.5 30B, Meta INT4 GGUF | 18.4-18.9 ms (53-54 tok/s) | 8: 233 tok/s | | 2026-12-30 |
+| A100 PCIe 40 GB | Llama 3.1 8B Q8_0 | 8.0-8.15 ms (123-125 tok/s) | 8: 738 tok/s | | 2026-12-30 |
+| 2 x RTX A6000 | Mistral 5 Nano Preview 95B, dense matrices as Q8_0 (`--gpus 2`) | 10.7 ms (93 tok/s) | | | 2026-12-28 |
+| 2 x RTX A6000 | Qwen4-35B-A3B Q8_0, `--gpus 2 --ple-host on --mtp-tokens 1` | 6.0-7.6 ms (132-168 tok/s) | 8, without `--mtp-tokens`: 342 tok/s | | 2026-12-29 |
 | RTX A6000 | Qwen4-35B-A3B Q8_0 | 8.41 ms (119 tok/s) | 8: 313-316 tok/s | | 2026-12-16 |
+| RTX A6000 | Qwen4-35B-A3B Q8_0 with its DFlash-2 drafter (`--mtp-tokens 7`), code | 5.0-5.3 ms (187-200 tok/s); 8.3 ms (120 tok/s) without the drafter; the same answers | | | 2026-12-29 |
+| RTX A6000 | Mistral 5 Nano Preview 95B, dense matrices as Q8_0 (53 GB on 48 GB, `--expert-host lend`) | 11.1 ms (90 tok/s) | | | 2026-12-28 |
 | RTX 4090 | Qwen4-35B-A3B Q8_0 (38 GB on 24 GB) | 9.00 ms (111 tok/s) | 8: 140.6 tok/s | | 2026-12-16 |
+| RTX 4090 | Qwen4-35B-A3B UD-IQ4_XS, the whole model on the GPU (`--expert-host off`) | 5.4 ms (185 tok/s); 3.7 ms (272 tok/s) with `--mtp-tokens 1` | | | 2026-12-26 |
 | RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF (the same text as llama.cpp, 18.24 ms) | 17.84 ms (56 tok/s) | | | 2026-12-21 |
 | RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF, DFlash-2 drafter (`--draft-model`, `--mtp-tokens 15`) | 5.34 ms (187 tok/s), mean of 4 prompts; chat questions 6.1-10.2 ms (98-164 tok/s); the same tokens as without the drafter | 2: 305 tok/s; 4: 323 tok/s; 8: 316 tok/s | | 2026-12-26 |
+| RTX 4090 | the same with the model's own sampling (temperature 1.0) and `--block-char-china auto --block-char-other auto` | 10.2 ms (98 tok/s; by the question 74-171), chat questions; 19.2 ms (52 tok/s) without the drafter; the same answers | 2: 176 tok/s; 4: 228 tok/s | | 2026-12-29 |
 | RTX 4090 | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); llama.cpp on the same file: 4.07 ms) | 3.77 ms (265 tok/s), 4 prompts | | | 2026-12-22 |
+| RTX 4090 | Mistral 5 Nano Preview 95B, dense matrices as Q8_0 (53 GB on 24 GB, `--expert-host lend`) | 17.7 ms English, 14.0 ms Korean (56-71 tok/s) | | | 2026-12-28 |
 | RTX 4070 Laptop | Qwen4-35B-A3B UD-Q4_K_XL | 31 tok/s English, 38 tok/s Korean | | | 2026-12-16 |
 | RTX 4070 Laptop | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); most experts in host memory) | 38.4-39.4 ms English, 33.3-34.0 ms Korean (25-30 tok/s) | | | 2026-12-23 |
+| RTX 4070 Laptop | Qwen4-35B-A3B UD-Q2_K_XL | 19.9 ms English, 17.3 ms Korean (50-58 tok/s) | | | 2026-12-28 |
+| RTX 4070 Laptop | the same with the memory search (RIG) on | 22.4 ms English, 18.8 ms Korean (45-53 tok/s) | | | 2026-12-30 |
 | Jetson AGX Orin 32 GB | Qwen4-35B-A3B UD-Q4_K_XL | 27.0 ms (37 tok/s) | | | 2026-12-16 |
 | Jetson AGX Thor | Qwen4-35B-A3B Q8_0 | 17.7-18.1 ms (55-57 tok/s) | 8: 124.5 tok/s | | 2026-12-17 |
+| Jetson AGX Thor | Qwen4-35B-A3B UD-Q4_K_XL | 16.6 ms (60 tok/s) | 8: 142-144 tok/s | | 2026-12-18 |
 | Jetson AGX Thor | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md)) | 14.4-14.6 ms (69 tok/s) | 8: 122-129 tok/s | | 2026-12-22 |
-| RTX 3080 (16 GB host, SATA SSD) | Qwen4-35B-A3B UD-Q4_K_XL (experts read from the model file) | 65.5 ms English, 40.3 ms Korean (15-25 tok/s) | | | 2026-12-18 |
-| RTX 3080 (16 GB host, SATA SSD) | Qwen3-30B-A3B Q4_K_M (experts read from the model file) | 48.4 ms English, 25.7 ms Korean (21-39 tok/s) | | | 2026-12-18 |
-| RTX 3080 (16 GB host, SATA SSD) | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); experts read from the model file) | 24.8-24.9 ms English, 25.6 ms Korean (39-40 tok/s) | | | 2026-12-23 |
+| Jetson AGX Thor | Mistral 5 Nano Preview 95B, dense matrices as Q8_0 | 33.1 ms (30 tok/s) | | | 2026-12-28 |
+| Jetson AGX Thor | DeepSeek-V4.1-Flash (GPU cache of the shared memory, experts on the NVMe SSD) | 120.6 ms English, 110-112 ms Korean (8-9 tok/s); 63-64 ms and 90-91 ms (11-16 tok/s) with an experimental 3-bit expert store | | | 2026-12-23 |
+| RTX 3080 (16 GB host, SATA SSD) | Qwen4-35B-A3B UD-Q4_K_XL (experts read from the model file) | 60.8 ms English, 39.4 ms Korean (16-25 tok/s) | | | 2026-12-28 |
+| RTX 3080 (16 GB host, SATA SSD) | Qwen3-30B-A3B Q4_K_M (experts read from the model file) | 27.3 ms English, 19.7 ms Korean (37-51 tok/s) | | | 2026-12-28 |
+| RTX 3080 (16 GB host, SATA SSD) | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); experts read from the model file) | 30.0 ms English, 26.4 ms Korean (33-38 tok/s) | | | 2026-12-28 |
+| RTX 3080 (16 GB host, SATA SSD) | Qwen4-35B-A3B UD-Q2_K_XL, `--ctx 16384` (all experts in GPU and host memory) | 9.7 ms English, 8.7 ms Korean (103-115 tok/s) | | | 2026-12-28 |
+| RTX 3080 | Muse Glimmer 1.5 30B, IQ2_XXS GGUF (8.63 GB, all layers on the GPU), `--ctx 8192` | 23 ms (43-44 tok/s) | | | 2026-12-29 |
 
 ## 4. Web UI, QMLV-STUDIO and generation
 
@@ -191,7 +234,7 @@ with the measurements against the official implementations and samples: [`docs/m
 | MiniMax-H3 | Video with sound from text, frames or reference images | H200: 960 x 544, 5 s in 112 s |
 | Wan2.2 T2V-A14B | Video from text | 2 x RTX A6000: 832 x 480, 81 frames in 45 s (4-step LoRA) |
 | Qwen-Image-2512 | Pictures from text | H200: 1024 x 1024 in 20 s |
-| ACE-Step 1.5 | Instrumental music from text | H200: 30 s of music in 5.1 s |
+| ACE-Step 1.5 | Songs with lyrics and a singing voice, instrumental music | B200: a 3-minute song in 72-78 s; H200: 30 s of music in 5.1 s |
 
 ## 5. Security
 
@@ -254,6 +297,7 @@ build/qml_serve --model models/Qwen3-8B-Q8_0.gguf --store ./store --ctx 4096 \
 | `--embed-model` | RIG: embedding model that indexes every turn; `none` = off |
 | `--rig-k` / `--rig-budget` | RIG: at most this many archived turns, and tokens, put back in front of a question |
 | `--rig-scope` | RIG: search the same chat (`chat`) or all chats of the user (`user`) |
+| `--rig-live-fact` | RIG: a fact asked about that is still in the context goes in again, alone, in front of the question (`on`, default) |
 
 Clients use `base_url=http://127.0.0.1:8080/v1`; a response's `qml` object shows `archived_tokens` (TAWT) and
 `injected_tokens` (RIG). Step by step with requests, every option, servers with API keys, large models and the web UI:

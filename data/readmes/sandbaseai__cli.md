@@ -1,7 +1,7 @@
 <h1 align="center">SandBase CLI and MCP server</h1>
 
 <p align="center">
-  <strong>Connect 27 AI clients with @sandbaseai/cli. Search 5,200+ models and APIs, inspect prices, and track runs from your terminal.</strong>
+  <strong>Connect 27 AI clients with @sandbaseai/cli. Search 8,500+ models and APIs, inspect prices, and track runs from your terminal.</strong>
 </p>
 <p align="center">
   English | <a href="./README.zh-CN.md">中文</a> | <a href="./README.ja.md">日本語</a> | <a href="./README.ko.md">한국어</a> | <a href="./README.es.md">Español</a> | <a href="./README.fr.md">Français</a> | <a href="./README.de.md">Deutsch</a> | <a href="./README.pt-BR.md">Português</a>
@@ -22,14 +22,14 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 5,200+ AI models and APIs" width="100%">
+  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 8,500+ AI models and APIs" width="100%">
 </p>
 
 ---
 
 ## Start here
 
-[Connect one client](handbook/first-client.md) · [Check pricing and troubleshoot](handbook/price-check.md) · [Choose a media model](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/media-selection.md) · [Build semantic search](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/semantic-search.md)
+[Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md) · [Choose a media model](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/media-selection.md) · [Build semantic search](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/semantic-search.md)
 
 <details>
 <summary>Explore the catalog without installing the CLI</summary>
@@ -109,10 +109,10 @@ Homebrew can lag behind GitHub releases. Check `brew info sandbaseai/tap/sandbas
 
 [Check an API price without running it](https://sandbaseai.github.io/cli/#inspect) or [browse the offline catalog without a key](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md).
 
-To verify v0.3.38 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.
+To verify v0.3.45 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.
 
 ```sh
-V=0.3.38
+V=0.3.45
 curl -fL -O "https://github.com/sandbaseai/cli/releases/download/v$V/sandbaseai-cli-$V.tgz"
 openssl dgst -sha256 "sandbaseai-cli-$V.tgz"   # compare against the checksum on the release page
 ```
@@ -133,7 +133,7 @@ Homebrew users can run the same read-only check with `sandbase catalog --json`.
 |---|---|
 | Data APIs — search, social, scraping, e-commerce, finance | 100 free calls/day per organization, then paid per call (price shown by `sandbase inspect`) |
 | Discovery, inspection, run status, balance, file upload | **Free** |
-| Models — LLM, image, video, audio | Per call, per million tokens, or based on inputs. See [audio and text cost examples](handbook/price-check.md). |
+| Models — LLM, image, video, audio | Per call, per million tokens, or based on inputs. See [audio and text cost examples](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md). |
 
 When the service flags a listing as coming soon, `search` labels it and `inspect` omits run examples. In `inspect --json`, check for `status: "coming_soon"` before using `cli` or `example_arguments`.
 
@@ -310,7 +310,7 @@ The integration is independently listed by
 ```
 ┌─────────────────┐         ┌───────────────┐         ┌────────────────────┐
 │   Your Agent    │  MCP    │  Local Bridge │  HTTPS  │    SandBase API     │
-│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 5,200+ models/APIs │
+│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 8,500+ models/APIs │
 │                 │◀────────│               │◀────────│                    │
 └─────────────────┘         └───────────────┘         └────────────────────┘
 ```
@@ -408,7 +408,7 @@ Sync tools (LLMs, most data APIs) return their result directly; async tools (ima
 
 | Tool | Purpose |
 |------|---------|
-| `sandbase_discover` | Search all 5,200+ available AI models and APIs — free |
+| `sandbase_discover` | Search all 8,500+ available AI models and APIs — free |
 | `sandbase_inspect` | Get input schema, current price, and a ready-to-run template — free |
 | `sandbase_run` | Execute a model or API endpoint — eligible data APIs: 100 free calls/day per organization, then paid per call; models: paid per call |
 | `sandbase_run_get` | Poll status/result of an async run (video gen, etc.) — free |
@@ -460,14 +460,14 @@ If SandBase saves you setup time, [star the repository](https://github.com/sandb
 
 ## Adding a client
 
-[Request a client](https://github.com/sandbaseai/cli/issues/new?template=feature-request.yml) with a link to its MCP configuration docs, or [follow the adapter checklist](CONTRIBUTING.md#adding-a-client) to contribute support. For model or API requests, use the [SandBase catalog](https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml).
+[Request a client](https://github.com/sandbaseai/cli/issues/new?template=feature-request.yml) with a link to its MCP configuration docs, or [follow the adapter checklist](https://github.com/sandbaseai/cli/blob/main/CONTRIBUTING.md#adding-a-client) to contribute support. For model or API requests, use the [SandBase catalog](https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml).
 
 ## Community
 
 - [Ask a question or share what you built](https://github.com/sandbaseai/cli/discussions)
 - [Report a reproducible bug](https://github.com/sandbaseai/cli/issues/new?template=bug-report.yml)
 - [Propose an integration or improvement](https://github.com/sandbaseai/cli/issues/new?template=feature-request.yml)
-- [Contribute to SandBase CLI](./CONTRIBUTING.md)
+- [Contribute to SandBase CLI](https://github.com/sandbaseai/cli/blob/main/CONTRIBUTING.md)
 
 Community-curated listings:
 

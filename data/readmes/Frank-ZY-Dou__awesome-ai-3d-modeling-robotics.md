@@ -14,7 +14,7 @@ Have a project, benchmark result or correction? [Read the submission guide](CONT
 
 ## Contents
 
-- [3D Modeling](#3d-modeling) (640 cases)
+- [3D Modeling](#3d-modeling) (642 cases)
   - [Architecture and real-world reconstruction](#architecture-and-real-world-reconstruction)
   - [Vehicles, products and environments](#vehicles-products-and-environments)
   - [Characters and materials](#characters-and-materials)
@@ -52,7 +52,7 @@ Have a project, benchmark result or correction? [Read the submission guide](CONT
   - [Music transcription and analysis](#music-transcription-and-analysis)
   - [Music and sound generation](#music-and-sound-generation)
   - [Sound for animation, games and video](#sound-for-animation-games-and-video)
-- [Video Generation](#video-generation) (38 cases)
+- [Video Generation](#video-generation) (42 cases)
   - [Agent-team film productions](#agent-team-film-productions)
   - [Films rendered from code](#films-rendered-from-code)
   - [Previsualization and animation-to-video workflows](#previsualization-and-animation-to-video-workflows)

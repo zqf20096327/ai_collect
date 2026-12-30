@@ -280,6 +280,7 @@ npm run typecheck           # Full typecheck
 npx vitest run <file...>    # Targeted unit tests
 npm run test:full           # Full test suite (CI/release; avoid routine local runs)
 npm run scope:check         # Change-scope boundary check
+npm run check:ci            # All CI gates (scheduler: scripts/run-gates.mjs ci-all)
 ```
 
 - Changelog: [CHANGELOG.md](CHANGELOG.md)

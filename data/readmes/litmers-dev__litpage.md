@@ -171,6 +171,8 @@ Set these as environment variables (in development, `apps/server/.env.local` is 
 | `NC_DATA_DIR` | `apps/server/data` | SQLite database and uploaded files. Mount a persistent volume here. |
 | `NC_PUBLIC_URL` | `http://127.0.0.1:5173` | Public address, used in links inside emails. |
 | `NC_BOOTSTRAP_EMAIL`, `NC_BOOTSTRAP_PASSWORD` | unset | Creates the first account on a fresh production install. |
+| `NC_BOOTSTRAP_NAME` | part of `NC_BOOTSTRAP_EMAIL` before `@` | Display name for the first account created by `NC_BOOTSTRAP_EMAIL`/`NC_BOOTSTRAP_PASSWORD`. |
+| `NC_BOOTSTRAP_WORKSPACE` | `Workspace` | Name of the first workspace created by `NC_BOOTSTRAP_EMAIL`/`NC_BOOTSTRAP_PASSWORD`. |
 | `NC_DEMO_MODE` | unset | Set to `1` for a hardened public demo where every visitor gets a temporary workspace of their own. Account identity, workspace control, sharing, integrations, outbound actions and public exposure are blocked. |
 | `NC_DEMO_SANDBOX_HOURS` | `4` | In demo mode, how long a visitor's workspace lives before it is deleted. |
 | `NC_DEMO_MAX_SANDBOXES` | `300` | In demo mode, how many visitor workspaces may exist at once. When full, expired ones are deleted first, otherwise new visitors are asked to try again later. |
@@ -181,6 +183,11 @@ Set these as environment variables (in development, `apps/server/.env.local` is 
 | `NC_SMTP_URL`, `NC_MAIL_FROM` | unset | Outgoing mail (`smtp://` or `smtps://` URL). Without it, mail is only kept in the development outbox. |
 | `NC_TRUST_PROXY` | unset | Set to `1` behind a reverse proxy so client addresses come from `X-Forwarded-*`. |
 | `NC_ALLOWED_ORIGINS` | unset | Extra origins allowed to call the API, comma separated. |
+| `NC_API_RATE_PER_MIN` | `180` | Maximum REST API requests per minute for each access token. |
+| `NC_MCP_RATE_PER_MIN` | `180` | Maximum MCP requests per minute for each access token. |
+| `NC_AI_RATE_PER_MIN` | `30` | Maximum model-calling AI service requests per minute for each user. |
+| `NC_AI_RATE_PER_DAY` | `1000` | Maximum model-calling AI service requests per day for each user. |
+| `NC_AGENT_RUNS_PER_HOUR` | `60` | Maximum triggered agent runs per hour for each agent; once reached, the agent is paused with a run limit. |
 | AI variables | unset | See [AI with your own key](#ai-with-your-own-key). |
 
 ### Demo mode
@@ -289,6 +296,7 @@ Thanks for helping make Litpage better. These cards show who helped and what the
 
 <!-- contributors:start -->
 <p align="center">
+<a href="https://github.com/litmers-dev/litpage/pull/18"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/techkayacodes-dark.svg"><img src="docs/assets/contributors/techkayacodes-light.svg" width="264" alt="Kemal Codes: Added a check for missing Korean text"></picture></a>
 <a href="https://github.com/litmers-dev/litpage/pull/16"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/ayushkli86-dark.svg"><img src="docs/assets/contributors/ayushkli86-light.svg" width="264" alt="Ayush Katuwal: Made end-to-end tests launch on any OS"></picture></a>
 <a href="https://github.com/litmers-dev/litpage/pull/7"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/ucsurf-dark.svg"><img src="docs/assets/contributors/ucsurf-light.svg" width="264" alt="Ugur Celik: Found missing permission checks"></picture></a>
 <a href="https://github.com/litmers-dev/litpage/pull/4"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/contributors/eungjin-cigro-dark.svg"><img src="docs/assets/contributors/eungjin-cigro-light.svg" width="264" alt="eungjin-cigro: Set up automatic deployment"></picture></a>

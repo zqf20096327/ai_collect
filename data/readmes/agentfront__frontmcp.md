@@ -14,6 +14,9 @@
 [![Discord](https://img.shields.io/badge/discord-join-16A34A?style=flat-square&labelColor=0b1117&logo=discord&logoColor=white)](https://discord.gg/53AHnJnmwR)
 [![FrontMCP docs MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/dev.frontmcp.mcp/frontmcp/badges/score.svg)](https://glama.ai/mcp/connectors/dev.frontmcp.mcp/frontmcp)
 
+<a href="https://productperch.com/products/frontmcp/?ref=badge" target="_blank" rel="noopener"><img src="https://productperch.com/badges/featured-light.svg" alt="Featured on ProductPerch" width="220" height="54"></a>
+<a href="https://productwatch.io/products/frontmcp?utm_source=badge" target="_blank"><img src="https://productwatch.io/backend/api/v1/badge/featured?productId=7aa2c304-ecb2-4d12-8a31-f90f9b7f9fe7&darkMode=false" alt="FrontMCP" style="max-width: 250px;" /></a>
+
 **[frontmcp.dev](https://frontmcp.dev)** &nbsp;&middot;&nbsp; **[Learn][docs-learn]** &nbsp;&middot;&nbsp; **[Reference][docs-reference]** &nbsp;&middot;&nbsp; **[Examples][docs-examples]** &nbsp;&middot;&nbsp; **[Playground][docs-playground]** &nbsp;&middot;&nbsp; **[Compare][docs-compare]** &nbsp;&middot;&nbsp; **[Blog][docs-blog]**
 
 <picture>
@@ -107,7 +110,8 @@ Install `frontmcp` (CLI) and `@frontmcp/sdk`. The rest is pulled in for you, or 
 | [`@frontmcp/auth`](libs/auth)                           | OAuth, JWKS, DCR/CIMD, sessions, credential vault               |
 | [`@frontmcp/testing`](libs/testing)                     | E2E test framework with fixtures and matchers                   |
 | [`@frontmcp/adapter-openapi`](adapters/adapter-openapi) | Generate tools from an OpenAPI spec                             |
-| [`@frontmcp/adapters`](libs/adapters)                   | Meta-package that re-exports the adapters                       |
+| [`@frontmcp/skill-bundles`](libs/skill-bundles)         | Compile, sign and load skill bundles, and their audit log       |
+| [`@frontmcp/adapters`](libs/adapters)                   | Deprecated: re-exports the two above                            |
 | [`@frontmcp/skills`](libs/skills)                       | Curated `SKILL.md` catalog for scaffolding and `skills install` |
 | [`@frontmcp/guard`](libs/guard)                         | Rate limits, concurrency and policy guards                      |
 | [`@frontmcp/observability`](libs/observability)         | Structured logging, metrics and tracing                         |

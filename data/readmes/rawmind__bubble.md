@@ -62,6 +62,7 @@ Always review the changes before you run them.
 | Work with several repos, or save my setup | [Workspaces](docs/workspaces.md) |
 | Bring changes back to my Mac | [Export](docs/export.md) |
 | Add tools, GitHub access or zsh | [Presets](docs/presets.md) |
+| Run my databases and other services safely in the sandbox | [Compose](docs/compose-networking.md) |
 | Look up a command | [Commands](docs/commands.md) |
 | Know what is protected and what is not | [Security](docs/security.md) |
 | Fix a problem | [Troubleshooting](docs/troubleshooting.md) |
@@ -71,8 +72,8 @@ Always review the changes before you run them.
 ## Contributing
 
 Bug reports and ideas are welcome as [issues](https://github.com/rawmind/bubble/issues). For a larger
-change, please open an issue before you write the code. Report security problems
-[privately](SECURITY.md).
+change, please open an issue before you write the code. [Testing](docs/testing.md) explains how to
+run and write the tests. Report security problems [privately](SECURITY.md).
 
 ## License
 

@@ -13,6 +13,7 @@ Emree is made for people who want to get office work done with AI and do not wan
 |---|---|---|
 | macOS | Apple silicon, macOS 13.3 or later | [DMG](https://github.com/viettranx/emree-app/releases/latest/download/emree-local-ai-mac-arm64.dmg) |
 | Windows | Windows 10 or 11, 64-bit | [Installer](https://github.com/viettranx/emree-app/releases/latest/download/emree-local-ai-windows-x64-setup.exe) |
+| Windows on ARM | NVIDIA RTX Spark, Windows 11 | [Installer](https://github.com/viettranx/emree-app/releases/latest/download/emree-local-ai-windows-arm64-setup.exe) |
 | Ubuntu | 24.04 or later, 64-bit | [DEB](https://github.com/viettranx/emree-app/releases/latest/download/emree-local-ai-ubuntu-amd64.deb) |
 
 Or with one command:
@@ -87,7 +88,7 @@ Making pictures and clips needs an NVIDIA card. The app shows which jobs your co
 |---|---|
 | Chat, translation, reports, reading pictures | Gemma 3 and Gemma 4, SEA-LION v5, Qwen3.5, Qwen4 |
 | Translation | Hy-MT3 |
-| Speech to text | Whisper large-v3 and large-v3 Turbo |
+| Speech to text | TinyASR for speaking in the chat and for computers without a graphics card, Whisper large-v3 and large-v3 Turbo for recordings |
 | Text from scans | PaddleOCR-VL, and Apple's own recognition on a Mac |
 | Reading aloud | VieNeu-TTS v3 Turbo |
 | Pictures and clips | Z-Image Turbo, MiniMax H3 |

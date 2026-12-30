@@ -1,18 +1,20 @@
 <div align="center">
 
-<img src="docs/media/banner.svg" alt="myAiVideos · Open-source AI video studio" width="100%">
+<img src="docs/media/banner.en.webp" alt="myAiVideos · Open-source AI video studio" width="100%">
 
 <h3>Animate a photo or turn a single idea into a finished film.</h3>
 
 <p>Plan shots on a canvas, reuse characters, reshoot a few seconds or turn product photos into a product video.</p>
 
-[![Browse 24 effects](https://img.shields.io/badge/Explore-24_effects-f4bd6b?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/#/effects)
-[![Live demo](https://img.shields.io/badge/Live_demo-Workbench-312f3d?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/)
-[![Watch the 3-minute walkthrough on YouTube](https://img.shields.io/badge/Walkthrough-03%3A22-267363?style=for-the-badge)](https://youtu.be/P93NH0ErwW4)
-[![Website](https://img.shields.io/badge/Website-Showcase-21212a?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/?lang=en)
+⭐ If myAiVideos saved you time, please [star the project on GitHub](https://github.com/myccarl/ai-shortVideo-pipeline). Every star encourages me to keep working on it.
 
-[![Watch Travel in a Snap on YouTube with British English narration and English and Chinese subtitles](https://img.shields.io/badge/Travel_in_a_Snap-01%3A53-267363?style=for-the-badge&logo=youtube)](https://youtu.be/3pTYo5gn92c)
-[![Open the Travel in a Snap demo](https://img.shields.io/badge/Travel_in_a_Snap-Live_demo-312f3d?style=for-the-badge)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/#/effects?use=snap-trip)
+[![Browse 24 effects](https://img.shields.io/badge/Explore-24_effects-ffd021?style=for-the-badge&labelColor=1e1e1e)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/#/effects)
+[![Live demo](https://img.shields.io/badge/Live_demo-Workbench-ff5c93?style=for-the-badge&labelColor=1e1e1e)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/)
+[![Watch the 3-minute walkthrough on YouTube](https://img.shields.io/badge/Walkthrough-03%3A22-8fcbff?style=for-the-badge&labelColor=1e1e1e)](https://youtu.be/P93NH0ErwW4)
+[![Website](https://img.shields.io/badge/Website-Showcase-1e1e1e?style=for-the-badge&labelColor=1e1e1e)](https://myccarl.github.io/ai-shortVideo-pipeline/?lang=en)
+
+[![Watch Travel in a Snap on YouTube with British English narration and English and Chinese subtitles](https://img.shields.io/badge/Travel_in_a_Snap-01%3A53-8fcbff?style=for-the-badge&labelColor=1e1e1e&logo=youtube)](https://youtu.be/3pTYo5gn92c)
+[![Open the Travel in a Snap demo](https://img.shields.io/badge/Travel_in_a_Snap-Live_demo-ff5c93?style=for-the-badge&labelColor=1e1e1e)](https://myccarl.github.io/ai-shortVideo-pipeline/demo/#/effects?use=snap-trip)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Tests](https://github.com/myccarl/ai-shortVideo-pipeline/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/myccarl/ai-shortVideo-pipeline/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.11+-3776ab) ![Vue](https://img.shields.io/badge/Vue-3-42b883)
 
@@ -256,6 +258,7 @@ Core environment variables (full list in `.env.example`):
 - **Pluggable visual backends**: choose the image and video model by config (`VISUAL_IMAGE_PROVIDER` / `VISUAL_VIDEO_PROVIDER`), with optional fallback for regular films (`VIDEO_PROVIDER_FALLBACK`). Video: Kling 4.0 Flash (default) / 3.0 / 2.5, Atlas Cloud, MuAPI, MartLLM, Fliq, OpenRouter, WanYou, ImagineArt; image: Kling Image 4.0 (default) / 3.0, Atlas Cloud, MartLLM, Atlara, OpenRouter, WanYou, ImagineArt. Unsupported parameters fail loudly instead of being silently changed, and cost is tracked per clip.
 - **Safe result downloads**: every third-party backend downloads through one module (`safe_download`): https only, public addresses only, every redirect re-checked, API keys sent only to the provider's own host, size limits, MP4 / image header checks.
 - **Canvas**: lead, places and props as reusable assets, first frames combined from several pictures, still edits, partial reshoots, drafts then finals, shot groups, search and a minimap (see [The canvas](#-the-canvas)).
+- **Resume after an interruption**: if the server restarts while a film is being made, **续跑** (Resume) goes back to the first shot you have not approved. A shot that is already filmed returns to review and is not filmed or paid for again; a video still running at the provider is collected first.
 - **E-commerce product videos**: product photos + selling points → a 9:16 product video with voiceover, captions, price tag and an optional closing price card (`pipeline/ecommerce_video`), with claim compliance checks and resumable paid steps. Run it from the command line or from the **带货视频** page of the web workbench: upload photos, set a budget, watch progress, then play, download or resume.
 - **Post-publish feedback loop**: send the creator-dashboard export (Douyin / WeChat Channels, `.xlsx` / `.csv`) to the Feishu bot; rows are matched to generated videos by title, viral videos are flagged automatically and feed topic ranking (L1) and the structure library (L2). See [`docs/metrics-import.md`](docs/metrics-import.md).
 - **Production-ready**: SSE progress streaming, single-segment regeneration, rolling log archives.

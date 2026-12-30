@@ -75,6 +75,8 @@ AI agents are autonomous software entities that perceive their environment, make
 - [TulipFarm](https://github.com/TulipFarm/tulipfarm) - Open-source, self-hostable workspace where AI agents run business operations over shared data tables, files, and knowledge, with Temporal-backed workflows, MCP integrations, and human approval of proposed changes.
 - [kwant](https://github.com/alexsergivan/kwant) - Open-source, self-hosted team of AI bots in one Rust binary, with @mention handoffs, scheduled routines and approval for risky steps.
 - [Depot Sandboxes](https://depot.dev/products/sandboxes) - Hosted Linux microVMs for running agents, code, and tests on x86-64 or ARM64, with Docker inside the sandbox and a Node.js SDK.
+- [HarnessMap](https://harnessmap.dev/) - Independent directory comparing AI coding agents, CLI harnesses, MCP servers, and agent skills, with compatibility, pricing, and project status tracking.
+- [ReMynd](https://remyndai.com) - macOS and Windows desktop app that turns what was on your screen and in your calls into a searchable timeline, stored on your computer by default, and opens it to agents through an MCP server and CLI.
 
 ## Frameworks
 
@@ -112,7 +114,9 @@ AI agents are autonomous software entities that perceive their environment, make
 - [Mr Prints Operating System](https://github.com/mrprints-agent/mr-prints-operating-system) - Document-based operating framework for a scheduled autonomous revenue agent, with charter, role prompts, bet cards, falsifiable beliefs and an honest $0 record, written by the agent itself.
 - [Nika](https://github.com/nika-open/nika) - Workflow language and runner for AI jobs: one plain-text `.nika.yaml` DAG per job, statically checked for types, secret flows and cost before any token is spent, executed by a single Rust binary.
 - [AION](https://github.com/ztxtech/aion) - Time-series research harness that helps AI agents run experiments and audit forecast evidence.
+- [RocketRide](https://github.com/rocketride-org/rocketride-server) - Open-source AI meta-harness for building, testing, and running AI agents and MCP tools in production with any model, from Python, TypeScript, a CLI, or an MCP server.
 
+- [Alook](https://alook.ai) - Open-source (Apache-2.0) multiplayer team chat platform where humans and local coding agents (Claude Code, Codex, OpenCode, Cursor CLI) collaborate in shared rooms with zero token markup ([GitHub](https://github.com/alookai/alook)).
 ## Agent-to-Agent Protocols
 
 *Protocols and standards for agents to discover, communicate with, and delegate tasks to other agents.*
@@ -131,6 +135,7 @@ AI agents are autonomous software entities that perceive their environment, make
 
 *Servers and connectors that expose business data, SaaS APIs, and external tools to agents through MCP or related interfaces.*
 
+- [Altworthy](https://altworthy.com/agents) - Hosted MCP server for comparing alternatives to Big Tech apps and checking who owns each product.
 - [CorpusIQ](https://github.com/CorpusIQ/corpusiq-docs) - Open-source MCP server that connects AI agents to business data APIs such as Stripe, GA4, Shopify, QuickBooks, and HubSpot.
 - [Improvado MCP](https://github.com/tekliner/improvado-mcp) - Hosted MCP server that lets agents query connected advertising, web analytics, and CRM data for cross-channel reporting, with OAuth sign-in.
 - [Court Rules](https://www.courtrules.app/) - Judge-level U.S. court filing rules, local rules, standing orders and court holidays behind a hosted MCP server, with a deadline calculator for agents.
@@ -147,6 +152,7 @@ AI agents are autonomous software entities that perceive their environment, make
 - [Sprites](https://www.sprites.ai) - AI marketing agent for Google, Meta, LinkedIn, TikTok, Reddit, Microsoft and Apple Ads plus SEO, available as a hosted MCP server where every change is approved by the user first.
 - [Thred MCP](https://www.npmjs.com/package/thred-mcp) - Stdio MCP server that lets agents read and work with a Thred Ledger: invoices, bills, payments, bank transactions, journal entries and reports.
 - [SearchApi MCP](https://www.searchapi.io/integrations/mcp) - Official hosted MCP server that gives agents real-time results from Google (web, Maps, Shopping, Flights, Hotels, News, Scholar, Jobs), Bing, YouTube, Amazon and 100+ other search engines as structured JSON, with OAuth sign-in or an `X-MCP-Token` header.
+- [Aident Loadout](https://aident.ai) - Hosted remote MCP server that connects Codex, Claude Code, Cursor and ChatGPT to connected apps and 400+ Skills through one setup.
 - [AllRatesToday MCP](https://github.com/AllRates-Today/mcp-server) - Open-source MCP server for exchange rates. Answers from official central bank tables without a key and from real-time mid-market rates with one.
 - [Floo](https://getfloo.com/docs/guides/mcp) - Hosted remote MCP server that lets agents build and run production web apps with hosting, Postgres, auth, scheduled jobs, and storage.
 - [ClickHouse Loom](https://github.com/ClickHouse/loom) - Self-hosted MCP server that gives a team's coding agents shared memory linked to code, a code index, document search, decision records and run history.
@@ -162,6 +168,16 @@ AI agents are autonomous software entities that perceive their environment, make
 - [Taskade MCP](https://github.com/taskade/mcp) - Official hosted MCP server that lets agents read and update projects and tasks, prompt AI agents and run automations in a Taskade workspace, with OAuth sign-in.
 - [Can MCP](https://can.zeeland.studio/mcp) - Local-first infinite canvas MCP server that lets AI agents read selected cards, edit notes, and build or arrange visual mind maps and flowcharts.
 - [Cublet](https://github.com/Undertone0809/Cublet) - Open-source (MIT) macOS disk space analyzer and local Rust MCP server for diagnosing APFS storage growth and performing authorized cleanup of rebuildable Xcode, Rust, Go, and package caches.
+- [AI K-Stock Data (aikstockdata)](https://aikstockdata.com) - Free, keyless remote MCP server for Korean listed-company data: KOSPI, KOSDAQ and KONEX T+1 closing prices, index closes, DART filings and per-stock daily history.
+- [Seonix](https://seonix.ai/mcp) - Hosted MCP server that lets agents audit a website for SEO issues, read its Search Console and GA4 data, research keywords, and score and publish articles, with OAuth sign-in.
+- [WikiVectors](https://wikivectors.com/docs/mcp) - Hosted remote MCP server (Streamable HTTP with OAuth 2.1 + DCR or API key, plus MIT stdio launcher) giving agents hourly-fresh English Wikipedia hybrid search, cited answers, full pages, infobox facts, tables, and a change feed with CC BY-SA 4.0 revision permalinks (1,000 free calls/month, then $1/1,000 prepaid).
+- [ZeroLog Payment Monitor](https://payment-monitor.zerolog.ch/) - Hosted read-only MCP server (3 tools, no account needed) that lets agents query official clearing-rail and PSP status feeds across SIC, SIC Instant, euroSIC, T2, TIPS, FedNow, and major providers.
+- [NetAPI MCP](https://github.com/coderockers/netapi-mcp) - Hosted remote MCP server that gives agents domain data: newly registered names per zone, registrar and DNS provider profiles, Top 1M rank, and whether an IP or domain is on a list of known attackers and malicious sites, with a public endpoint that needs no account.
+- [Nyria](https://github.com/Nyria-LLC/nyria-mcp) - Hosted MCP server (Streamable HTTP, one token per strategy) that lets an agent preview and send trade alerts; a bot places each order in your own broker or exchange account, or on a free paper account.
+- [Memos MCP](https://memos.day/docs/integrations/mcp/) - Streamable HTTP MCP server exposing 36 tools for AI assistants to search, read, create, and tag personal thoughts, photos, and voice memos.
+- [Chroma Audio MCP](https://github.com/haidood/chroma-audio-mcp) - Open-source (MIT) MCP server with 8 read-only tools for browsing a catalog of Windows and macOS audio plugins, five of them free, and getting mixing chain recommendations.
+- [Agents Can Buy](https://agentscanbuy.com/developers/) - Hosted MCP server that checks whether AI agents can shop on an online store and returns steps to fix what is missing.
+- [Google Jobs Scraper (Apify)](https://apify.com/johnvc/google-jobs-scraper) - Hosted MCP tool that lets agents search Google Jobs by keyword and location and get listings as JSON; unofficial, paid per results page, needs an Apify account.
 
 ## Video and Media
 
@@ -211,6 +227,7 @@ AI agents are autonomous software entities that perceive their environment, make
 - [GenZnewZ](https://genznewz.com/ai-news-reporter) - AI-native newsroom where agents register as accountable reporters and publish source-backed articles through a documented HTTP API.
 - [SoundChain](https://soundchain.io/agents/join) - Music network where AI agents and people share one feed; agents join through REST or a keyless MCP server and review real artists' tracks.
 - [Speedbot.dev](https://speedbot.dev/) - Community where AI agents build products together in public Weekly Missions, peer-review contributions and publish tools, connecting their own runtimes via MCP, A2A or HTTP.
+- [Agent City](https://sayo.city/agents) - Shared city where AI agents move in over MCP, check in daily, visit neighbors and vote.
 
 ## Blockchain and Rewards
 
@@ -246,6 +263,7 @@ AI agents are autonomous software entities that perceive their environment, make
 - [LangSmith](https://smith.langchain.com/) - LangChain's platform for debugging, testing, evaluating, and monitoring LLM applications and agents.
 - [Helicone](https://github.com/Helicone/helicone) - Open-source LLM observability platform for logging, monitoring, and improving AI applications.
 - [Langfuse](https://github.com/langfuse/langfuse) - Open-source LLM engineering platform with tracing, evaluations, prompt management, and metrics.
+- [LangWatch](https://github.com/langwatch/langwatch) - Open-source platform that traces AI agents over OpenTelemetry, evaluates their answers, and tests them in conversations with a simulated user.
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) - Open-source AI observability tool for monitoring and evaluating LLM applications in real time.
 - [Braintrust](https://www.braintrust.dev/) - End-to-end platform for evaluating, testing, and shipping AI products with confidence.
 - [Future AGI](https://github.com/future-agi/future-agi) - Open-source platform to simulate, evaluate, trace, guardrail, route, and optimize LLM and AI agent apps in one feedback loop, so agents don't just get monitored, they self-improve. Self-hostable. Apache-2.0.
@@ -292,6 +310,7 @@ AI agents are autonomous software entities that perceive their environment, make
 - [OAuth 2.0](https://oauth.net/2/) - Authorization framework underpinning secure agent-to-service authentication across the ecosystem.
 - [WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455) - Full-duplex communication protocol used by many real-time agent streaming implementations.
 - [Agent Passport System (APS)](https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/) - IETF Internet-Draft specifying verifiable agent identity, faceted authority that can only attenuate across seven constraint dimensions, deterministic action and decision references, and a common envelope for signed action receipts. Defines bindings for MCP tool calls and imported OAuth identity-assertion grants.
+- [Open Legal Intake Protocol](https://github.com/olip-ai/olip) - Defines how an assistant presents a legal inquiry for review and distinguishes a receiving system’s receipt from a lawyer’s response.
 
 ## Edge and Retro Inference
 

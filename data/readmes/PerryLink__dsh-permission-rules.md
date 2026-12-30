@@ -11,7 +11,7 @@
 面向 DeepSeek Harness 的 Claude Code 风格声明式权限中间件：在 `tools/pre-execute` 上按有序 YAML 规则裁决工具调用，并配单调拒绝 `ctx.tools.guard()` 与内置高危基线；另带一套 Codex 风格的进程级网络策略与本地 HTTP/CONNECT 代理，管束 shell 子进程出站流量。
 
 <!-- automd:compat -->
-> 兼容性：DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · 协议 `Apache-2.0` · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
+> 兼容性：DSH `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` 与默认 PTC `run_code` 下的 `tools/pre-execute` / `ctx.tools.guard()` 单调拦截）· Node `^24.22.3 || >=26.13.1` · 协议 `Apache-2.0` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -33,11 +33,11 @@ dsh plugin --profile web add dsh-permission-rules
 
 ### 装完后第一句试试
 
-> 使用 dsh-permission-rules 对当前工作区执行一次快速检查并输出结构化摘要。
+> 输入 `/rules test bash {"command":"git push origin main","cwd":"src/secrets/app"}` 离线试跑当前权限规则链，或运行 `/rules doctor` 诊断规则文件。
 
 ## 它是什么
 
-`dsh-permission-rules` 在 `tools/pre-execute` waterfall 上为每次工具调用前置有序的 `allow` / `deny` / `ask` 规则链，并额外注册单调拒绝 `ctx.tools.guard()`——确定、即时、可审计。规则裁决已知调用；不确定时产出 `ask` 交给官方审批接缝（由人类或 `dsh-auto-review` 作答）。同时内置本地 HTTP/CONNECT 代理治理 shell 子进程出站连接。
+`dsh-permission-rules` 在 `tools/pre-execute` waterfall 上为每次工具调用前置有序的 `allow` / `deny` / `ask` 规则链，并额外注册单调拒绝 `ctx.tools.guard()`——确定、即时、可审计。规则裁决已知调用；不确定时产出 `ask` 交给官方审批接缝（由人类或 `dsh-auto-review` 作答）。同时内置本地 HTTP/CONNECT 代理治理 shell 子进程出站连接；自 `0.11.0` 起新增 Claude Code `settings.json` 规则编译器与 `/rules import-claude` 导入命令。
 
 ![dsh-permission-rules 结构图：工具调用与 shell 出站两条通道汇入同一条有序规则链，分流为工具裁决与网络出口结果，底部为仅日志审计事件](docs/assets/dsh-permission-rules-flow-v5-light.svg)
 

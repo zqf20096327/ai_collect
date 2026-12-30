@@ -1,6 +1,6 @@
-# Steuermann — Profile-Driven Runtime for Multi-Agent AI Applications
+# Steuermann — Profile-Driven Runtime for Agentic AI Applications
 
-**Build domain-specific, multi-agent AI systems — entirely on your own infrastructure.**
+**Build domain-specific AI agents — entirely on your own infrastructure.**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-%E2%89%A51.1-green.svg)](https://github.com/langchain-ai/langgraph)
@@ -8,7 +8,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](https://docs.docker.com/compose/)
 ![Status](https://img.shields.io/badge/status-experimental%20beta-orange.svg)
 
-Steuermann (German for steersman) is a **self-hosted runtime** for deploying and operating multi-agent AI systems **on-prem-first**. It combines graph-based orchestration, persistent memory, retrieval pipelines, tool routing, and operational infrastructure into a reusable deployment architecture.
+Steuermann (German for steersman) is a **self-hosted runtime** for deploying and operating agentic AI systems **on-prem-first**. It combines graph-based orchestration, persistent memory, retrieval pipelines, tool routing, and operational infrastructure into a reusable deployment architecture.
 
 One codebase, many deployments. Each domain deployment — medical, financial, operational, analytical — is driven by a **profile overlay**: YAML configuration files that customize every layer of behavior without touching runtime code.
 
@@ -53,7 +53,7 @@ One codebase, many deployments. Each domain deployment — medical, financial, o
 | **LangGraph**  | 8000 (internal) | Orchestration engine — graph execution, tool routing, memory    |
 | **PostgreSQL** | 5432 (internal) | Conversations, user data, checkpoints, audit logs               |
 | **Qdrant**     | 6333 (internal) | Vector database — RAG embeddings and Mem0 internal storage      |
-| **Redis**      | 6379 (internal) | Response caching, message broker                                |
+| **Redis**      | 6379 (internal) | Short-lived data (learned preferences, memory access counts)    |
 | **Prometheus** | 9090 (internal) | Metrics collection and alerting                                 |
 
 By default only the frontend (3000) and FastAPI (8001) are bound to the host. Internal services (Qdrant, Prometheus, PostgreSQL, Redis) are accessible only within the Docker network. See [Docker Network Configuration](docs/configuration.md#docker-network-configuration) for how to expose them during development.
@@ -115,7 +115,7 @@ Authentication is DB-backed with three built-in roles: **user** (chat, own data,
 
 ### Performance & Reliability
 
-Multi-layer Redis caching covers LLM responses, memory queries, and conversation summaries — with graceful in-memory fallback. Conversations are automatically summarized as they grow to keep token usage bounded. Circuit breakers and per-user rate limiting protect downstream services.
+Conversations are automatically condensed into notes as they grow, which keeps token usage bounded without losing names, dates or decisions. Circuit breakers and per-user rate limiting protect downstream services.
 
 See [docs/performance_optimization.md](docs/performance_optimization.md) for tuning guidance.
 
@@ -131,7 +131,7 @@ See [docs/monitoring.md](docs/monitoring.md) for the full metrics reference.
 
 ### Multilingual Support
 
-LLM models, system prompts, and embedding models are all configurable per language in the profile overlay. Language is detected automatically during ingestion and at the chat layer, so the right model and prompt are applied without user intervention.
+LLM models, system prompts, and embedding models are all configurable per language in the profile overlay. Language is detected automatically during ingestion, and chat answers follow the language of the question; the user's language setting selects the prompts and is the fallback when the language is unclear.
 
 ### Security Model
 
@@ -153,7 +153,8 @@ Steuermann ships a curated set of tools that route automatically — no explicit
 | `datetime_tool` | Current date/time, timezone conversion | "What time is it in Tokyo?" |
 | `map_tool` | Geocode cities/regions/continents, measure distances, interactive map widget | "Where is Kyoto?", "How far is London from Madrid?" |
 | `weather_tool` | Current conditions, compare two places, multi-day forecast (Open-Meteo) — inline weather widget | "How's the weather in Barcelona?", "How much warmer is Barcelona than Berlin?" |
-| `web_search_mcp` | DuckDuckGo web search + webpage content extraction (MCP server) | "Search for the latest LangGraph release" |
+| `web_search_mcp` | Web search through a self-hosted [SearXNG](https://docs.searxng.org/) server | "Search for the latest LangGraph release" |
+| `extract_webpage_mcp` | Reads the content of a web page (MCP server) | "Summarize https://example.com" |
 | `analyze_image_tool` | Describe and analyze images via a vision LLM | "What's in this photo?" |
 | `ocr_tool` | Extract text from screenshots and document images | "Read the text in this screenshot" |
 | `analyze_document_tool` | Structured extraction from invoices, receipts, and forms | "Parse this invoice and list the line items" |
@@ -227,7 +228,7 @@ docker compose up -d
 | <http://localhost:6333/dashboard>    | Qdrant dashboard (requires `docker-compose.override.yml`) |
 | <http://localhost:9090>              | Prometheus (requires `docker-compose.override.yml`)       |
 
-Under the hood, `docker compose up -d` also starts **PostgreSQL** (5432), **Redis** (6379), **DuckDuckGo MCP** (internal), and the **Ingestion** worker (watches `RAG_DATA_PATH` for documents). LangGraph (8000), Qdrant (6333), Prometheus (9090), PostgreSQL (5432), and Redis (6379) are internal-only by default and not exposed to the host unless you use the override file.
+Under the hood, `docker compose up -d` also starts **PostgreSQL** (5432), **Redis** (6379), **SearXNG** web search (internal), the **page fetch MCP server** (internal), and the **Ingestion** worker (watches `RAG_DATA_PATH` for documents). LangGraph (8000), Qdrant (6333), Prometheus (9090), PostgreSQL (5432), and Redis (6379) are internal-only by default and not exposed to the host unless you use the override file.
 
 ### 3. (Optional) Enable authentication
 
@@ -254,6 +255,9 @@ The bootstrap administrator is seeded into the database on first start. Log in, 
 additional accounts (assigning **user**, **researcher**, or **administrator**) from the
 in-app **Users** admin page — each gets a one-time temporary password and must change it on
 first login.
+
+Other devices can open the app at `http://<address of this computer>:3000`. Without HTTPS, passwords
+travel unencrypted, so do this only in a network you trust.
 
 ### 4. (Optional) Ingest domain knowledge
 
@@ -339,7 +343,7 @@ See [docs/cli.md](docs/cli.md) for the full command reference.
 | [docs/tool_development_guide.md](docs/tool_development_guide.md) | Building custom tools and MCP integrations |
 | [docs/ingestion.md](docs/ingestion.md) | RAG ingestion pipeline reference |
 | [docs/monitoring.md](docs/monitoring.md) | Prometheus metrics and dashboard guide |
-| [docs/performance_optimization.md](docs/performance_optimization.md) | Caching, token budgets, and conversation compression |
+| [docs/performance_optimization.md](docs/performance_optimization.md) | Token budgets, retrieval cost, and conversation compression |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Common failure modes and diagnostic commands |
 
 ---
@@ -356,7 +360,7 @@ See [docs/cli.md](docs/cli.md) for the full command reference.
 | Database | [PostgreSQL](https://www.postgresql.org/) ≥15 | Conversations, checkpoints, users, audit logs |
 | Memory | [Mem0 OSS](https://github.com/mem0ai/mem0) ≥2.0 | Memory abstraction with embedded Qdrant backend |
 | Embeddings | Multilingual embedding models | OpenAI-compatible API |
-| Cache | [Redis](https://redis.io/) ≥5 | Response caching, session data |
+| Cache | [Redis](https://redis.io/) ≥5 | Learned preferences, memory access counts |
 | Monitoring | [Prometheus](https://prometheus.io/) | Metrics collection and alerting |
 | LLM Providers | [LM Studio](https://lmstudio.ai/), [Ollama](https://ollama.com/), [OpenRouter](https://openrouter.ai/) | External provider endpoints configured per profile |
 | Tools | [MCP SDK](https://modelcontextprotocol.io/) | Model Context Protocol integration |

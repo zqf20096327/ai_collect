@@ -9,7 +9,10 @@
   It runs a model on the phone, works in a real 64-bit Linux inside the app (Debian by default),
   installs packages, writes and runs code, and tells you what it did. No server needed.
 </p>
-
+<p align="center">
+  <a href="https://testflight.apple.com/join/YeaVAtQS"><b>Try the beta on TestFlight →</b></a><br>
+  <sub>Requires iOS / iPadOS 27</sub>
+</p>
 <p align="center">
   <img src="docs/screenshots/projects.png" width="260" alt="Projects, the project's Debian Linux running, and the on-device model">
   <img src="docs/screenshots/tool-call-python-version.png" width="260" alt="The agent runs python3 --version in the project's Debian">

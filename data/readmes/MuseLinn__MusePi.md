@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <code>musepi</code> CLI · Electron desktop GUI · Cordis plugins · daemon service
+  <code>Desktop workbench</code> · <code>TUI / CLI</code> · <code>Android &amp; HarmonyOS</code> · <code>Multi-Host</code> · <code>Code Mode</code> · <code>External API &amp; MCP</code>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 ---
 
-MusePi combines a coding agent, an Electron workbench, a terminal UI, and remote clients. The desktop app includes an editable file workspace, review tools, a managed browser, a desktop pet, and a capability center for first-party and third-party Cordis plugins. MusePi is independently versioned; reference projects are absorption sources only, never version-alignment targets.
+MusePi is a local-first AI workbench spanning desktop, terminal UI, Android, and HarmonyOS (with on-device Linux runtimes). It unifies multi-host remote deployments (WSL / Docker / SSH), managed local agents (Claude Code, Codex, OpenCode, Grok), editable files and review tools, a managed browser subagent, a Cordis capability center, isolated Code Mode execution, and a default-off External API / OpenAI / dual-stack MCP gateway. MusePi is independently versioned; reference projects are absorption sources only, never version-alignment targets.
 
 ## Install
 
@@ -41,9 +41,18 @@ MusePi combines a coding agent, an Electron workbench, a terminal UI, and remote
 Download version-matched desktop installers and Android packages from the [releases page](https://github.com/MuseLinn/MusePi/releases). The [MusePi website](https://muselinn.github.io/MusePi/) provides bilingual download guides.
 
 - **Desktop:** macOS `.dmg`, Windows per-user `setup.exe`, Linux `.AppImage` / `.deb`. An AppImage needs `libfuse.so.2` (FUSE 2) to mount. On a system with only FUSE 3, run `APPIMAGE_EXTRACT_AND_RUN=1 ./MusePi-*.AppImage`, or install the `.deb`.
-- **Android:** install the arm64 APK from the `mobile-v*` release and pair with a host on the local network.
-- **HarmonyOS:** the NEXT WebView shell in `apps/harmony` builds with DevEco Studio; no prebuilt package is published yet.
-- **Terminal:** install `musepi` with a script or from source.
+- **Android:** install the signed arm64 APK from the `mobile-v*` release with a built-in PRoot Ubuntu 24.04 local Linux runtime, LAN proximity-radar push-to-approve pairing, Live Updates lock-screen approvals, and encrypted Sync.
+- **HarmonyOS:** ArkTS NEXT shell in `apps/harmony` with a built-in Linux VM runtime, Live View breathing island, fold-half approval dock, and native proximity-radar push pairing (build with DevEco Studio or install the unsigned universal HAP from `harmony-v*` releases).
+- **Terminal:** install and update `musepi` from the npm channel using `bun install -g` or the one-line auto-installer (which installs Bun if missing and falls back to the standalone GitHub binary only when needed).
+
+Recommended (npm channel):
+
+```sh
+# Directly with Bun (recommended when Bun >= 1.5.0 is already installed)
+bun install -g @musepi/pi-coding-agent
+```
+
+Or use the one-line auto-installer (sets up Bun automatically, installs from npm first, and falls back to the standalone GitHub binary when npm is unavailable or unsupported):
 
 macOS, Linux, and WSL:
 
@@ -57,7 +66,17 @@ Windows PowerShell:
 irm https://raw.githubusercontent.com/MuseLinn/MusePi/main/scripts/install.ps1 | iex
 ```
 
-From source:
+Alternative package manager (`npm`; requires Bun 1.5.0 or newer on `PATH`):
+
+```sh
+npm install -g @musepi/pi-coding-agent
+```
+
+Fallback standalone binary (no Bun runtime required / Linux musl): download the prebuilt `musepi-<os>-<arch>` asset from the [releases page](https://github.com/MuseLinn/MusePi/releases), or force binary mode via `install.sh --binary` / `$env:PI_BINARY=1` with `install.ps1`.
+
+`musepi update` also prioritizes npm for stable releases (override the registry with `PI_NPM_REGISTRY`). Install the first publishable host plugin with `musepi plugin install musepi-memory-musemem`. Pre-releases and beta channel builds never go to npm, and a publish run skips every version already on the registry.
+
+From source (developers; requires Bun 1.5.0 or newer):
 
 ```sh
 git clone https://github.com/MuseLinn/MusePi.git
@@ -66,13 +85,9 @@ bun run setup
 bun run musepi
 ```
 
-The `sh` installer accepts `--ref <tag|commit|branch>` to select a release or checkout and `--source` to build instead of downloading the prebuilt binary. The PowerShell installer runs through `irm | iex`, which passes no arguments: set `$env:PI_REF` to select a version and `$env:PI_SOURCE=1` to build from source before running it.
+The `sh` installer accepts `--npm` (require npm without binary fallback), `--binary` (force the standalone GitHub binary), `--ref <tag|commit|branch>`, and `--source`. The PowerShell installer runs through `irm | iex`, which passes no arguments: set `$env:PI_NPM=1`, `$env:PI_BINARY=1`, `$env:PI_REF`, `$env:PI_SOURCE=1`, or `$env:PI_NPM_REGISTRY` before running it.
 
-Prebuilt binaries carry their own runtime; only a from-source install needs Bun 1.5.0 or newer.
-
-### npm packages
-
-Stable releases also publish the public workspace packages to npm. Install the CLI with `npm install -g @musepi/pi-coding-agent` (`musepi` runs through the Bun on your `PATH`, 1.5.0 or newer), and install the first publishable host plugin with `musepi plugin install musepi-memory-musemem`. Pre-releases and beta channel builds never go to npm, and a publish run skips every version already on the registry.
+Prebuilt standalone binaries carry their own runtime; npm/Bun and from-source installs need Bun 1.5.0 or newer.
 
 ### GitHub `@musepi` Runner & local worktree handoff
 
@@ -86,21 +101,21 @@ See [docs/github-runner.md](docs/github-runner.md) for security, authorization, 
 
 ### Desktop workbench
 
-- **Agent workspace:** session history and branching, provider-qualified model selection, slash commands, shell commands, file and session references, approvals, context compaction, and task tracking.
-- **Editable files:** tabs, a non-modal file tree, Monaco-based editing, Markdown editing, document and media viewers, selection references, Git changes, issues, and pull requests.
-- **Customizable shell:** theme, accent, density, liquid-glass surfaces, Knowledge Work / Software Engineering interface layouts, shared pointer-light 1px edge glow, smooth CodeMirror typing caret, GPU energy thinking slider with brand tinting, command palette, configurable shortcuts, right-side surfaces, terminal tabs, and a managed in-app browser.
-- **Usage insights and onboarding:** collapsible empty-state stats card with classic-book token equivalents, total/billable token scope, linear quota-depletion forecasts, click-to-focus model trends, and an animated interactive setup guide.
-- **Voice, privacy, and notifications:** streaming dictation in composers, Windows hold-to-talk, per-session persistent/incognito/temporary memory modes, and an in-memory notification center that keeps toast history for the application session.
-- **Desktop companion:** complete 3-mode system — the redesigned champagne-gold MusePi brand spritesheet (8×9 RGBA grid), 6 built-in minimal pixel pets (starting with **Miu / 缪灵**, plus custom pixel editor and JSON import/export), and accent-tinted vector body contours — with non-persistent typing/workflow micro-reactions, caret-anchored seasonal snow shedding, status bubbles, tray controls, and cross-window activity updates.
-- **Capability center:** manage skills, plugins, and marketplace packages. Official modules and external packages use the Cordis lifecycle and shared component availability rather than separate package switches.
-- **Remote access:** collaborate through encrypted links, connect remote daemon instances, and use mobile clients to manage sessions.
-- **Bot lane and automations:** bot teams with a main bot, pinned sections, direct messages and group rooms; four code-mode tiers (off / hybrid / script / code-only) plus follow-global; routines with schedule and watch triggers; per-bot computer-operation tiers and graduated preset templates.
+- **Agent workspace & orchestrator:** session history and branching, `history://current` recovery, `provider/id` model routing, dual-model orchestrator (planner / executor / reviewer), slash and shell commands, structured file and session quotes, interactive widgets with preflight auto-repair and revision folding, approvals, context compaction, and task tracking.
+- **Multi-host & remote deployment:** unified local and remote instance sidebar, cross-host split panes and Bot transfers, one-click offline WSL / Docker / SSH deployment, LAN proximity-radar push-to-approve pairing, encrypted Sync, and live remote terminal streaming.
+- **Local agents & unified quotas:** managed one-click CLI install, version checks, and turn-gated updates for external runtimes (Claude Code, Codex, OpenCode, Grok) inside workbench and Bot lanes, paired with unified built-in and local-agent subscription dual-ring quota cards and grouped model, Bot, and project leaderboards.
+- **Editable files & review:** tabs, a non-modal file tree, Monaco and Markdown editing, PDF, Office, and media viewers, hover quick actions and single-edit diff review with line-anchored file reveal, Git changes, issues, and pull requests.
+- **Customizable shell & motion:** theme, accent, density, liquid-glass surfaces, compositor scroll-edge progressive blur, Knowledge Work / Software Engineering interface layouts, shared pointer-light 1px edge glow, smooth CodeMirror typing caret, GPU energy thinking slider with brand tinting, classic micro-effects and welcome composer morph, command palette, configurable shortcuts, right-side surfaces, terminal tabs, and a managed browser subagent.
+- **Desktop companion:** complete 3-mode system — the champagne-gold MusePi brand spritesheet (8×9 RGBA grid), 6 built-in minimal pixel pets (starting with **Miu / 缪灵**, plus custom pixel editor and JSON import/export), and 20+ accent-tinted vector body contours — with non-persistent typing/workflow micro-reactions, caret-anchored seasonal snow shedding, status bubbles, tray controls, and cross-window activity updates.
+- **Voice, IM channels & storage:** offline and cloud speech (Qwen3-ASR, Kokoro-82M / Matcha-TTS, Edge Neural TTS, Gemini Transcribe 1), two-layer live voice calls, hold-to-talk dictation, per-session persistent/incognito/temporary memory modes, multi-account IM channels (Feishu/Lark, Slack, Telegram, Discord, WeCom, DingTalk, QQ, WeChat) with live streaming cards and clickable cross-device approvals, plus transparent Zstd session cold compression, media normalization, and automatic storage GC.
+- **Capability center & plugins:** Cordis plugin lifecycle, marketplace and same-source one-click upgrades, capability inspectors (full README, clickable starter prompts, skills, agents, hooks, MCP health alerts, MCP App sidebars, one-click theme swatches), and path/secret/preset config inputs.
+- **Bot lane & automations:** bot teams with a main bot, pinned sections, direct messages and group rooms, cross-host work surfaces, routines with schedule and watch triggers, per-bot computer-operation tiers, and graduated preset templates.
 
-### Agent engine
+### Agent engine & gateway
 
-- Multiple model providers and routing controls; LSP and DAP integration; parallel subagents; session memory; ACP; and local or remote collaboration.
-- File, search, shell, code-intelligence, browser, desktop, GitHub, image, speech, memory, and skill tools. Optional tools remain controlled by settings and extension scope.
-- Presets combine extension selection, prompt sections, and settings. Session presets lock after the first turn.
+- **Code Mode isolated execution:** `run_code` runs with QuickJS-ng WASM sandboxing, dry-run validation, OS-level confinement, background execution, session hot-switching (`setCodeMode`), code-only orchestrator parity, and unified desktop/TUI renderers.
+- **External API & dual-stack MCP gateway:** default-off local HTTP gateway exposing REST + SSE, OpenAPI 3.1, OpenAI-compatible chat, and dual-stack MCP (`2026-07-28` + legacy) with salted scoped tokens, private-bot isolation, metadata-only audit logs, idempotent run ledgers, and per-tool MCP token budget eviction.
+- **Core runtime:** multiple model providers and routing controls, LSP and DAP integration, parallel subagents, built-in browser subagent, session memory (with Gemini embeddings), ACP, presets (locked after the first turn), and Bun 1.5 native runtime optimizations.
 
 Detailed behavior belongs to the living documents under `docs/`, not to a feature inventory in this README.
 
@@ -137,6 +152,7 @@ flowchart LR
 | --- | --- |
 | `apps/desktop` | Electron shell, desktop renderer, official GUI plugins, installer and updater |
 | `packages/client-core` | Shared React components, transcript, widgets, i18n, and collab web UI |
+| `packages/client/*` | Modular UI primitives, motion kernel, themes, charts, slots, plugin market, and locale packages |
 | `packages/coding-agent` | CLI, daemon (L2 host services over one RPC dispatcher), sessions, tools, bundled Cordis plugins, and extension runtime |
 | `apps/mobile`, `apps/harmony` | Android and HarmonyOS shells |
 | `packages/collab-proto`, `packages/wire`, `packages/sdk` | Transport, persisted contracts, and client SDK |
@@ -157,10 +173,10 @@ bun run setup            # install dependencies, build natives, link the CLI
 bun run build            # build workspaces that define a build script
 bun run check            # TypeScript/tooling and Rust checks
 bun run test             # repository test runner
-bun run lint             # Biome and Rust lint
+bun run lint             # Bun lint and Rust lint
 ```
 
-Bun 1.5 ships built-in `bun check`, `bun lint`, and `bun fmt`. Because this repository defines scripts with those names, the bare commands keep running the package scripts; pass `--no-script` to invoke the built-ins. The repository gates remain the existing tools: `bun run check` runs Biome, the tool checks and `tsgo` (pinned TypeScript 7.0 native preview) for TypeScript, plus Rust fmt/clippy when Rust inputs changed (or under CI), while `bun run lint` and `bun run fmt` use Biome. The built-ins are not drop-in replacements: `bun lint` and `bun fmt` do not read `biome.json`, `bun check` bundles TypeScript 7.1 (it currently reports errors in `packages/ai/src/auth-broker/wire-schemas.ts` that the pinned `tsgo` accepts), and the built-in formatter's output differs from the committed Biome style. Keep using the package scripts above for gates. `bun compile` (Bun 1.5's experimental ahead-of-time compiler) is not used by the release binary pipeline.
+Bun 1.5 ships built-in `bun check`, `bun lint`, and `bun fmt`. Because this repository defines scripts with those names, the bare commands keep running the package scripts, which delegate to `bun check --no-script`, `bun lint --no-script`, and `bun fmt --no-script` (configured in `bunfig.toml`). Keep using the package scripts above for repository gates: `bun run check` also runs tool checks and Rust fmt/clippy when Rust inputs changed (or under CI). `tsgo` (pinned TypeScript 7.0 native preview) remains only for `.d.ts` declaration emit (`packages/coding-agent/tsconfig.plugin-host.json` and `scripts/npm-publish.ts`). Default release binaries use Bun 1.5 safe CLI trim, full minification, and ESM depth-0 bytecode (keeping `BUN_BE_BUN=1` intact with automatic host-Bun fallback), while experimental `--aot` (`bun compile`) remains opt-in.
 
 Useful entry points:
 
@@ -174,7 +190,7 @@ Do not edit `packages/catalog/src/models.json` directly; update its generator an
 
 ## Packaging and releases
 
-`ci.yml` publishes standalone terminal binaries and `SHA256SUMS.txt` after its release gate. `gui-release.yml` builds desktop artifacts and the Android package for version tags, including OTA manifests. `mobile-release.yml` builds the Android APK for `mobile-v*` tags into its own release. When a version tag points to a commit already on `main` but the original main-push run did not publish terminal assets, `tui-release-recover.yml` waits for the in-flight CI run to settle and then adds them without replacing the release notes. A run that publishes a release always runs every change surface, whatever the pushed diff contained. Moving a release tag onto an already-pushed commit goes through `bun scripts/release.ts tag <tag> [<sha>]`, which refuses unless that commit's main-push CI run passed. `release-reconcile.yml` checks the latest published release against its assets, update manifest, notes, changelog section and website version weekly, and re-dispatches the TUI upload when that is the only gap. macOS distribution requires the signing and notarization process in [`docs/macos-signing-notarization.md`](docs/macos-signing-notarization.md).
+`ci.yml` publishes standalone terminal binaries and `SHA256SUMS.txt` after its release gate. `gui-release.yml` builds desktop artifacts and the Android package for version tags, including OTA manifests. `npm-publish.yml` publishes stable workspace packages (including cross-family dependencies such as `@musepi/pi-tui`) to npm and verifies registry availability after publish. `mobile-release.yml` builds the Android APK for `mobile-v*` tags into its own release. When a version tag points to a commit already on `main` but the original main-push run did not publish terminal assets, `tui-release-recover.yml` waits for the in-flight CI run to settle and then adds them without replacing the release notes. A run that publishes a release always runs every change surface, whatever the pushed diff contained. Moving a release tag onto an already-pushed commit goes through `bun scripts/release.ts tag <tag> [<sha>]`, which refuses unless that commit's main-push CI run passed. `release-reconcile.yml` checks the latest published release against its assets, update manifest, notes, changelog section and website version weekly, and re-dispatches the TUI upload when that is the only gap. macOS distribution requires the signing and notarization process in [`docs/macos-signing-notarization.md`](docs/macos-signing-notarization.md).
 
 The Windows installer collects language and install options in its WebView2 wizard, checks for a running MusePi client, and then shows the real NSIS extraction progress and completion page. It does not hide a background installation behind simulated progress.
 

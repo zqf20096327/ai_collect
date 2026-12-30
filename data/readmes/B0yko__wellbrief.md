@@ -4,8 +4,9 @@
 
 # wellbrief
 
-Offline retrieval-augmented answers and pre-spud offset-well risk briefs over a field's own
-drilling reports, with no network access required at any point.
+wellbrief is an offline RAG tool for drilling engineers. Ask a question about a field's drilling
+reports or build a pre-spud risk brief from offset wells. Each citation points back to the source
+text. **A matching quote proves the wording, not the engineering conclusion.**
 
 [![CI](https://github.com/B0yko/wellbrief/actions/workflows/ci.yml/badge.svg)](https://github.com/B0yko/wellbrief/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -486,6 +487,11 @@ for the full flag surface (`ingest`, `index`, `status`, `ask`, `brief`, `npt`, `
 
 ### `wellbrief.toml` tables
 
+Planned depth and daily spread rate must be finite and positive. Counts start at one.
+`rrf_k`, `k1`, lift and ratio thresholds can be zero but cannot be negative. Use fractions
+from 0 to 1 for `b`, `min_support` and `equipment_min_rate`. Invalid settings stop the command
+rather than silently changing the ranking or cost.
+
 `[risk]` (thresholds a pattern must clear before it is shown in a brief; see
 [ADR 0011](docs/adr/0011-risk-statistics.md) for the formulas):
 
@@ -689,11 +695,12 @@ the bug first was practical.
 ## Development
 
 ```bash
-uv sync
+uv sync --locked --python 3.12
 uv run pytest -q               # unit + integration tests
-uv run pytest --cov=wellbrief  # with coverage (currently 95.7%, gate 85%)
+uv run pytest --cov=wellbrief  # measure coverage (85% minimum)
 uv run ruff check .            # lint
-uv run mypy                    # strict type check on src/, currently 0 errors
+uv run ruff format --check .   # formatting
+uv run mypy                    # strict type check on src/
 uv run wellbrief eval --suite all   # the full offline eval suite, default seed
 ```
 

@@ -145,7 +145,7 @@ For legacy DiskANN stores, complete the [upgrade step](#upgrading-from-legacy-sq
 
 ### Automatic memory context on OpenCode v2
 
-The v2 plugin supplies automatic memory context through the model's system context.
+By default, the v2 plugin supplies automatic memory context through the model's system context.
 These blocks are not added to the authored user prompt or stored in the chat transcript.
 Automatic memory context refreshes on each authored user turn so recall stays
 aligned with the current prompt (`recall: "relevant"` / `"both"`, issue #460).
@@ -156,6 +156,11 @@ The rebuilt context may differ from the original as memories and the profile evo
 Restoration does not capture a synthetic user prompt or store a second copy of the
 memory text in OpenCode plugin storage. Compaction invalidates the cached automatic
 context; the existing compaction-memory restoration also continues to run.
+
+For prefix caching, set `chatMessage.cacheStableRecall` to `true`. Each new user
+message keeps a fixed recall snapshot across tool calls and restarts. This stores
+**plaintext memories and profile context in OpenCode message metadata** and uses
+more context tokens. See [configuration](docs/configuration.md) for retention details.
 
 ### Using a local checkout
 
@@ -284,6 +289,8 @@ The **User Profile** is a separate, cross-project summary of how you like to wor
 If you have chatted for a while and still see the message, check that auto-capture is actually firing in the logs and that the configured provider succeeds (failed profile analysis no longer hides behind a generic empty state when the provider errors).
 
 ### Web UI
+
+Web search combines semantic memory matches with keyword and tag matches. Captured prompt search treats `%`, `_`, and backslashes literally. Project filters without a known project path skip prompt results rather than searching all projects.
 
 Open `http://127.0.0.1:4747` to browse the memory–prompt timeline, inspect captures, and manage the user profile. The UI has six views: **Project memories** (`/project-memories`), **User profile** (`/user-profile`), **Skill library** (`/skill-library`), **Markdown vault** (`/markdown-vault`), **Stats** (`/stats`) and **Model** (`/model-settings`). Change the port with `webServerPort`, or set `webServerEnabled: false` to run without the web UI. If you bind the server beyond loopback, see [Web UI HTTP Basic Auth](#web-ui-http-basic-auth).
 

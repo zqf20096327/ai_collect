@@ -2,6 +2,19 @@
 
 <p align="center"><img src="docs/first-true-ai-debugger.svg" alt="The first true AI debugger. live-weights: edit the weights of an LLM while it is running" width="100%"></p>
 
+| What a true debugger does | Holds the pass in the middle of a word | Edits the state while stopped | Works on a separate engine that is already running |
+|---|:-:|:-:|:-:|
+| **live-weights** | ✅ | ✅ | ✅ |
+| [mdb](https://github.com/JHollenb/saturn) | ✅ | ✅ | ❌ |
+| [TensorFlow Debugger](https://github.com/tensorflow/tensorflow/blob/v1.4.0/tensorflow/python/debug/lib/stepper.py) | ✅ | ✅ | ❌ |
+| [TensorTrace](https://github.com/ericalbers/TensorTrace) | ✅ | ✅ | ❌ |
+| [Scope](https://github.com/zavayu/Scope) | ✅ | ❌ | ❌ |
+| [RexDBG](https://github.com/inevitablebot/rexdbg) | ✅ | ❌ | ❌ |
+| [RewindLLM](https://github.com/balintayisaac/RewindLLM) | ❌ | ❌ | ❌ |
+| [llmdbg](https://github.com/liusida/llmdbg) | ❌ | ❌ | ❌ |
+| [Transformer Debugger](https://github.com/openai/transformer-debugger) (OpenAI) | ❌ | ❌ | ❌ |
+| [LM-Debugger](https://github.com/mega002/lm-debugger) | ❌ | ❌ | ❌ |
+
 <p align="center">
 <img alt="status: experimental" src="https://img.shields.io/badge/status-experimental-ffa64d">
 <img alt="platform: Linux" src="https://img.shields.io/badge/platform-Linux-3a7bd5">
@@ -16,6 +29,8 @@
 
 <p align="center"><img src="docs/editor-qwen4.jpg" alt="The panel with the weight editor open on Qwen4" width="100%"></p>
 <p align="center"><sub>The panel on Qwen4. Left: every tool, grouped by the stage of the work. Centre: the tensors and the numbers of one of them, ready to edit. Right: ask the model and compare before and after.</sub></p>
+
+<p align="center"><img src="docs/architecture.svg" alt="Architecture: the browser, an AI over MCP and the sandboxed agent reach the server, which asks the running model and writes weights in its memory; the GGUF file is the source of every restore" width="100%"></p>
 
 [What you can do](#what-you-can-do) · [Debugger](#debugger) · [Pulse](#pulse) · [Watch a word](#watch-a-word-cross-the-model) · [The model edited itself](#the-model-edited-itself) · [Quick start](#quick-start) · [Where it stands](#where-it-stands) · [Findings](#technical-findings)
 
@@ -226,6 +241,11 @@ Notes on things we measured while building this tool, from one model on one mach
 - [gguf-diff](https://github.com/Aero-by-AI/gguf-diff): what changed between two GGUF files, tensor by tensor.
 - [weights-mcp](https://github.com/Aero-by-AI/weights-mcp): lets the AI you already use read, compare and check GGUF files, and read the model running in this panel.
 - [Learn AI](https://github.com/Aero-by-AI/Didactic-AI-Tools-Learn-AI): learn how a model works inside, with interactive 3D pages.
+- [layer-twins](https://github.com/Aero-by-AI/layer-twins): which experts of one layer match the experts of another, from the model file alone.
+- [trail-map](https://github.com/Aero-by-AI/trail-map): how long each SSM head of a model tends to remember, from the model file alone.
+- [part-cards](https://github.com/Aero-by-AI/part-cards): what each type of tensor reads, writes and computes, with the line of engine code that shows it.
+- [weight-editor](https://github.com/Aero-by-AI/weight-editor): read and edit the weights of a language model while it runs.
+- [agent-sandbox](https://github.com/Aero-by-AI/agent-sandbox): let the model work on its own weights inside a closed box, and undo everything at the end.
 
 ## Community
 

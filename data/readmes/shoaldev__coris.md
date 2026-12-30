@@ -7,6 +7,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="License: Apache-2.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://shoaldev.github.io/coris/">Website</a> ·
+  <a href="https://shoaldev.github.io/coris/docs/">Docs</a> ·
+  <a href="https://github.com/shoaldev/coris/releases">Releases</a>
+</p>
+
 Coris is an agent development environment (ADE): a Rust-native desktop app for
 running and supervising AI coding agents (Claude Code, Codex and others), with
 a file explorer, code editor, source control and commit graph alongside.
@@ -30,11 +36,22 @@ Linux; expect bugs and changes between versions. Builds are on the
   to more than one agent, compare the results and keep one.
 - **You decide what runs.** The mode and rules you set for each folder say
   what an agent may do alone; for the rest it asks, and you allow or deny.
+  Before you trust a folder, see the hooks, servers and skills it brings.
+- **Limits and a record.** In chats with Claude Code and Codex, turn on a
+  sandbox for the agent's commands, and be asked before the agent reads a
+  secret file such as `.env`; its commands are kept from it only with the
+  sandbox on. A log shows what was allowed and why.
+- **Sessions that work together.** Send text from one session to another, or
+  let agents do it with your approval. An agent can propose to split a task;
+  once you agree, each part gets its own session and worktree.
 - **Plan review.** Read the agent's plan, comment on it and approve it before
   it changes anything.
 - **Review what changed.** Keep or reject the agent's changes by hunk, file or
   turn, and comment on lines to send them back. Peek at definitions and
-  references inside a diff, and see who calls a changed function.
+  references inside a diff, and see who calls a changed function. The findings
+  of `/code-review` show as a card, to fix one by one.
+- **Browser check.** Ask the agent to look at your running app in a browser,
+  through an MCP server that Coris offers to add.
 - **Background tasks.** See what an agent leaves running, read its output and
   stop it.
 - **Checkpoints.** In a git repository, go back to the code as it was before a
@@ -43,10 +60,14 @@ Linux; expect bugs and changes between versions. Builds are on the
 - **Git built in.** Stage by hunk, commit, resolve conflicts, and work from a
   commit graph with interactive rebase, stashes and tags. An agent can draft
   the commit message or pull request.
+- **Pull requests.** Follow the checks and reviews of a session's GitHub pull
+  request, hand failed checks and comments to the agent, and merge when ready.
+  Needs GitHub's own `gh` tool.
 - **Editor and terminal.** Tabs, splits, previews of images and Markdown, and
   file links in the terminal that open in the editor.
 - **Language servers.** Off until you turn them on for a folder: completion,
-  problems, quick fixes, rename and format, or ask the agent for a fix.
+  problems, quick fixes, rename and format, or ask the agent for a fix. Files
+  can also be formatted on save with the project's own formatter.
 - **Search and replace.** Across folders, with a preview and undo. Keep the
   results in a tab or send them to the agent.
 - **Tests by the code.** Run one test from its line, see the result there and
@@ -59,7 +80,8 @@ Linux; expect bugs and changes between versions. Builds are on the
 - **Timeline.** See a file's commits, agent edits and your own saves in one
   list, compare them and restore an earlier version.
 - **MCP servers.** Add them in Settings, sign in from the chat and choose which
-  tools an agent gets. Secrets stay in the system keychain.
+  tools an agent gets. Settings name the variable that holds a secret, and
+  Coris does not save its value.
 - **Your look.** 18 colour themes, your fonts and sizes, compact or comfortable
   rows, and the width of the chat.
 - **Your own agents and logins.** Add any agent that speaks the
@@ -71,13 +93,6 @@ Linux; expect bugs and changes between versions. Builds are on the
 </p>
 
 <p align="center"><sub>The design of the main window, with sample data. Details differ in the app.</sub></p>
-
-### Planned
-
-Specified next, not in the app yet; details and order may change:
-
-- **Pull request follow-up.** See a session's pull request, and bring its failed
-  checks and reviews back to the chat.
 
 ## Install
 

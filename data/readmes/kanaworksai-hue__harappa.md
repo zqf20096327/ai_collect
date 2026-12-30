@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **📦 Harappa は [KanaWorks Blender Add-ons](https://github.com/kanaworksai-hue/kanaworks-blender-addons) に引っ越しました。** 最新版の配布、不具合の報告、⭐ Star は、これからそちらでお願いします。[Harappa のページはこちら](https://github.com/kanaworksai-hue/kanaworks-blender-addons/blob/main/addons/harappa/README.md)。このリポジトリも、これまでのリンクのために残しておきます。
+
 <div align="center">
 
 <img src="docs/assets/banner-ja.jpg" alt="Harappa：ボタンひとつで、アニメの原っぱと木と花。Blender 用の無料アドオン" width="820">

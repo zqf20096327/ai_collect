@@ -428,6 +428,34 @@ builder imports it instead (hands-on Track 4).
 marked `emitted_unmeasured` until a registered
 measurement adopts it.*
 
+## Language packs
+
+A language pack is a language's judgement surface as
+data: the paradigms, boundary declarations and
+constructions the deterministic layer reads a quote
+against, plus the detection evidence (script ranges,
+hint words, a trigram profile) that assigns a document
+its language. Five packs ship, all in the format-2
+reading model and all wired through the batch path end
+to end — ingest detection, adjudication and the ship
+gate judge under the pack's own surface:
+
+| Pack | Language |
+|---|---|
+| `lang-en` | English |
+| `lang-de` | German |
+| `lang-es` | Spanish |
+| `lang-ko` | Korean |
+| `lang-zh` | Chinese (Simplified; Traditional text is read through the pack's declared fold table) |
+
+Pin a batch to one language with the `--language`
+option on `ontosmith batch create` (for example
+`--language ko`), or leave the pin at `auto` and
+ingest detects each document's language from the packs'
+declared evidence. A pair the router cannot place under
+any installed surface is recorded as an abstention —
+never judged under a fallback language.
+
 ## Reference profile — measured bindings, your choice
 
 The published measurements were made with one exact set of
@@ -484,12 +512,12 @@ custom-binding contract — is
 ## Cost guardrails
 
 Every run's spend is accounted, whether or not it is
-capped. The tooling prints a **counted projection**
-before a run (`ontosmith verify project` — candidate
-pairs counted from your data, priced at rates you supply
-(`--unit-cost`); the tool takes prices from the caller
-and never hardcodes a rate card), and the batch ledger
-records what the run actually spent.
+capped. The tooling prints a **counted projection** of
+a workload (`ontosmith verify project` — the units you
+count from your data, per scenario, with the governing
+scenario named; pricing that workload is your own
+arithmetic, outside the tool — it ships no rate card),
+and the batch ledger records what a run actually spent.
 
 A USD **stop-line** exists only when you set one: the
 cap's only home is the `ONTOSMITH_MAX_COST_USD`
@@ -580,7 +608,7 @@ runs when an embedder is bound
 
 ## Status
 
-Release 0.2.4, published on PyPI. The pipeline,
+Release 0.2.5, published on PyPI. The pipeline,
 profiler, ontology builder, inspect viewer,
 verification cores, packs, and the serving surface
 (search command, sample API, and the MCP server)

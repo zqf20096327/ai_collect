@@ -104,6 +104,7 @@ go-development-skill/
 │   ├── SKILL.md                              # Skill metadata and core patterns
 │   ├── checkpoints.yaml                      # Assessment checkpoints for Go projects
 │   ├── evals/evals.json                      # Skill evaluation cases
+│   ├── scripts/mutate.py                     # Runs a list of hand-written mutations
 │   ├── scripts/verify-go-project.sh          # Go project verification
 │   └── references/
 │       ├── api-design.md                     # Enum/status defensive handling
@@ -122,7 +123,7 @@ go-development-skill/
 │       ├── makefile.md                       # Standard Makefile interface
 │       ├── modernization.md                  # Go 1.26 modernizers, go fix, errors.AsType
 │       ├── mutation-testing.md               # Gremlins test quality measurement
-│       ├── resilience.md                     # Pointer to go-cron's resilience wrappers
+│       ├── resilience.md                     # Pointer to go-cron's resilience wrappers, pool dials that block callers
 │       ├── reusable-workflows.md             # Reusable GitHub workflows for Go repos
 │       ├── single-build-release.md           # Single-build release pipeline
 │       └── testing.md                        # Build tags, race and Fiber v2 gotchas
@@ -226,13 +227,15 @@ This skill focuses on Go code patterns and quality. For complete project setup:
 
 ## Tests
 
-This section is about the tests of this repository; the Go test commands above are what the skill recommends for Go projects. The behavioural tests live in `tests/` and run offline; they need bash and the usual coreutils, find, grep, sed and awk. No Go toolchain is needed:
+This section is about the tests of this repository; the Go test commands above are what the skill recommends for Go projects. The behavioural tests live in `tests/` and run offline; they need bash, python3 and the usual coreutils, find, grep, sed and awk. No Go toolchain is needed:
 
 ```bash
 bash tests/verify-go-project.sh  # skills/go-development/scripts/verify-go-project.sh
+bash tests/mutate.sh             # skills/go-development/scripts/mutate.py
 ```
 
 - `tests/verify-go-project.sh` runs the verifier against fixture projects with a stub `go` on `PATH` that records where `go vet` ran and exits with a chosen status, or with no `go` on `PATH` at all. It checks the exit codes, that every section runs after a failed item, the error and warning counts, and that a relative project path is resolved correctly.
+- `tests/mutate.sh` runs the mutation runner against a small text project whose build and test are shell commands. It checks the four results, the exit codes, the refused inputs, that each mutation gets a fresh copy, and the time limit.
 
 Each check prints `ok` or `FAIL`; a `FAIL` line names the expectation that was not met and is followed by the script's output. A test file exits 1 when any check failed. In CI, the Skill Tests workflow (`.github/workflows/tests.yml`) runs every `tests/**/*.sh` on each pull request and on pushes to `main`, and fails when the repository ships scripts under `skills/*/scripts/` but no test ran.
 

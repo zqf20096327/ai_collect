@@ -24,6 +24,41 @@
 
 ***
 
+## ❤️ 赞助商
+
+> [想出现在这里？](mailto:sqfcy@qq.com)
+
+<table>
+  <tr>
+    <td width="180" align="center" valign="middle">
+      <a href="https://a6api.ai/?auth=register&amp;aff=VErU" rel="sponsored nofollow" target="_blank">
+        <img src="sponsor/logos/a6api.png" width="150" alt="A6api" />
+      </a>
+    </td>
+    <td valign="middle">
+      <b>A6api</b> —— AI Token 交易平台 · Token 界拼多多<br />
+      🛒 万家渠道一站比价，GPT 倍率低至 0.01，智能路由自动挑选又快又省的渠道，一个 Key 用全网模型<br />
+      🛡 渠道保真、假一赔十，严查掺水、假冒与 Token 虚标<br />
+      🎁 每天免费领 1000 万 Token，每邀请 1 位好友再送 1000 万
+      <br /><a href="https://a6api.ai/?auth=register&amp;aff=VErU" rel="sponsored nofollow" target="_blank">立即访问</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="180" align="center" valign="middle">
+      <a href="https://cloud.tencent.com/act/cps/redirect?redirect=2446&amp;cps_key=5b2fd10525a4ad7dde1c98fbdf05a8db&amp;from=console" rel="sponsored nofollow" target="_blank">
+        <img src="sponsor/logos/tencent-cloud.svg" width="150" alt="腾讯云" />
+      </a>
+    </td>
+    <td valign="middle">
+      <b>腾讯云</b> —— 腾讯旗下的云计算服务品牌，提供云服务器、云数据库、对象存储 COS、CDN、短信等云产品，
+      覆盖应用部署、数据存储、内容分发与消息通知等场景，个人开发者与企业均可按需使用。
+      当前多款云产品特惠热卖中，<a href="https://cloud.tencent.com/act/cps/redirect?redirect=2446&amp;cps_key=5b2fd10525a4ad7dde1c98fbdf05a8db&amp;from=console" rel="sponsored nofollow" target="_blank">立即访问</a>
+    </td>
+  </tr>
+</table>
+
+***
+
 Deva 是运行在本机的桌面 AI Agent，以对话为唯一入口。交代一个目标，角色即可从调研、动手到交付独立完成；工作需要分工时，主角色在当前对话中添加成员并行处理，完成后汇总交付。角色、定时任务、技能、MCP 服务与工作区挂载均可在对话中发起，经确认后生效。全部数据保存在本机。
 
 <p align="center">
@@ -293,14 +328,19 @@ IM 机器人支持 `/new [角色名]`、`/list`、`/stop`、`/status`、`/help`�
 
 ### 记忆
 
-| 作用域 | 位置                                   | 容量       |
-| --- | ------------------------------------ | -------- |
-| 全局  | `~/.deva/memory.json`                | 共 4000 字 |
-| 项目  | `~/.deva/projects/<key>/memory.json` | 共 3000 字 |
+记忆分三层，按工作区与角色隔离，保存在本机、不进入项目仓库：
 
-单条不超过 300 字。偏好记为事实陈述，纠正与踩坑记为「做法 + 原因」。项目记忆保存在本机，不进入项目仓库。
+| 作用域 | 位置                                            | 条数上限 | 索引上限 |
+| --- |---------------------------------------------| --- | --- |
+| 全局  | `~/.deva/memory.json`                       | 120 条 | 8000 字 |
+| 角色  | `~/.deva/personas/memory/<角色 id>.json`     | 120 条 | 8000 字 |
+| 项目  | `~/.deva/projects/<key>/memory.json`        | 100 条 | 10000 字 |
 
-写满后，模型再写入时会先用当前对话的模型自动归纳已有条目：合并同一主题的条目，删除过时或被取代的条目，压缩到容量的七成左右，再写入新条目。归纳前的内容备份在记忆文件同目录的 `memory-backups/` 下，保留最近 5 份；归纳失败时不改动记忆，本次写入被拒绝。在界面中手动添加记忆时，写满则直接提示，不会自动归纳。
+每条记忆有类型（user 用户 / feedback 做事方式 / project 项目 / reference 资料 / progress 进度）、一句话标题（≤60 字）和多行正文（≤6000 字）。随消息下发的只有标题索引，正文由模型按需用 `memory_read` 读取——类似 Claude Code 的 `MEMORY.md` 索引加独立记忆文件。偏好记为事实陈述，纠正与踩坑记为「做法 + 原因」。
+
+**进度只保留一条**：每层的 `progress` 条目只有一个，各项进行中工作的状态、待办、分支/PR 与日期都写进该条正文；有新进展时更新这一条，不再为每条进展各记一条。
+
+写满后，模型再写入时会先用当前对话的模型自动归纳已有条目：合并同一主题的条目、把进度类条目并入唯一的 progress、删除过时或被取代的条目，压缩到容量的七成左右，再写入新条目。归纳前的内容备份在记忆文件同目录的 `memory-backups/` 下，保留最近 5 份；归纳失败时不改动记忆，本次写入被拒绝。在界面中手动添加记忆时，写满则直接提示，不会自动归纳。
 
 ## 安全模型
 

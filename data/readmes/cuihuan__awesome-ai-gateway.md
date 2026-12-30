@@ -148,7 +148,7 @@ The standalone AI gateway is being squeezed from both ends. Underneath, hypersca
 | OpenRouter                                                              | **Stripe agreed to acquire** (announced Aug 19); terms undisclosed, press >$7B | Agreed, not yet confirmed closed — OpenRouter promises no product/API change |
 | BricksLLM, Glide                                                        | No commits since 2025-01 / 2024-08                                             | Never archived; the failure mode is silence                                  |
 
-Not a collapse — the same year, LiteLLM <!--s:BerriAI/litellm-->⭐ 66.3k<!--/s--> kept compounding, Bifrost <!--s:maximhq/bifrost-->⭐ 10.7k<!--/s--> grew on a performance pitch that the independent harness puts at sub-millisecond overhead, Envoy AI Gateway reached v1.0 (Jun 23) as the first CNCF-backed production-stable option, and the coding-agent tier plus token-compression proxies became the fastest-growing categories in this list.
+Not a collapse — the same year, LiteLLM <!--s:BerriAI/litellm-->⭐ 66.4k<!--/s--> kept compounding, Bifrost <!--s:maximhq/bifrost-->⭐ 10.8k<!--/s--> grew on a performance pitch that the independent harness puts at sub-millisecond overhead, Envoy AI Gateway reached v1.0 (Jun 23) as the first CNCF-backed production-stable option, and the coding-agent tier plus token-compression proxies became the fastest-growing categories in this list.
 
 **Three things that changes for you:** check the last commit before the feature matrix; prefer code you can keep over a control plane you cannot; and if your traffic already lives in one cloud, that cloud's native gateway is now a real answer.
 
@@ -191,25 +191,25 @@ Every project in the list that clears the last row here, sorted by stars — a f
 <!-- TOP-GATEWAYS:START -->
 | Gateway            | Stars                                                  | What it is                                                       | Jump to       |
 | ------------------ | ------------------------------------------------------ | ---------------------------------------------------------------- | ------------- |
-| OmniRoute ⚠️       | <!--s:cheaper-inference/OmniRoute-->⭐ 97.5k<!--/s-->   | Coding-agent token-saver across 231+ providers                   | Self-hosted   |
-| headroom           | <!--s:headroomlabs-ai/headroom-->⭐ 82.7k<!--/s-->      | Context-compression proxy, not a router — fewer tokens per call  | Self-hosted   |
-| freellmapi ⚠️      | <!--s:tashfeenahmed/freellmapi-->⭐ 70.2k<!--/s-->      | Stacks 28 providers' free tiers behind one endpoint              | Cost-first    |
-| LiteLLM            | <!--s:BerriAI/litellm-->⭐ 66.3k<!--/s-->               | The default OSS proxy + SDK — OpenAI format to 100+ providers    | Self-hosted   |
+| OmniRoute ⚠️       | <!--s:cheaper-inference/OmniRoute-->⭐ 97.8k<!--/s-->   | Coding-agent token-saver across 231+ providers                   | Self-hosted   |
+| headroom           | <!--s:headroomlabs-ai/headroom-->⭐ 82.8k<!--/s-->      | Context-compression proxy, not a router — fewer tokens per call  | Self-hosted   |
+| freellmapi ⚠️      | <!--s:tashfeenahmed/freellmapi-->⭐ 70.6k<!--/s-->      | Stacks 28 providers' free tiers behind one endpoint              | Cost-first    |
+| LiteLLM            | <!--s:BerriAI/litellm-->⭐ 66.4k<!--/s-->               | The default OSS proxy + SDK — OpenAI format to 100+ providers    | Self-hosted   |
 | CLIProxyAPI ⚠️     | <!--s:router-for-me/CLIProxyAPI-->⭐ 61.5k<!--/s-->     | Wraps coding-CLI subscriptions (Claude Code, Codex…) into APIs   | Self-hosted   |
 | new-api            | <!--s:QuantumNous/new-api-->⭐ 54.4k<!--/s-->           | The most active relay/billing hub for teams                      | China         |
 | LocalAI            | <!--s:mudler/LocalAI-->⭐ 51.2k<!--/s-->                | Local inference server with an OpenAI-compatible API (MIT, Go)   | Self-hosted   |
-| sub2api ⚠️         | <!--s:Wei-Shaw/sub2api-->⭐ 48.3k<!--/s-->              | Pools subscription accounts behind one endpoint                  | China         |
+| sub2api ⚠️         | <!--s:Wei-Shaw/sub2api-->⭐ 48.4k<!--/s-->              | Pools subscription accounts behind one endpoint                  | China         |
 | Kong               | <!--s:Kong/kong-->⭐ 44.6k<!--/s-->                     | Mature API gateway with AI plugins (semantic cache, guard)       | Enterprise    |
-| Claude Code Router | <!--s:musistudio/claude-code-router-->⭐ 38.7k<!--/s--> | Route Claude Code and agent CLIs to any model/provider           | Smart routing |
+| Claude Code Router | <!--s:musistudio/claude-code-router-->⭐ 38.8k<!--/s--> | Route Claude Code and agent CLIs to any model/provider           | Smart routing |
 | one-api            | <!--s:songquanpeng/one-api-->⭐ 37.6k<!--/s-->          | The original LLM API management / distribution system            | China         |
-| 9router ⚠️         | <!--s:decolua/9router-->⭐ 33.7k<!--/s-->               | BYOK local proxy, subscription→cheap→free fallback               | Self-hosted   |
-| MLflow AI Gateway  | <!--s:mlflow/mlflow-->⭐ 30.8k<!--/s-->                 | Unified endpoints + governance in the MLflow platform            | Observability |
-| opencodex          | <!--s:lidge-jun/opencodex-->⭐ 19.2k<!--/s-->           | Translates Codex's Responses API to any provider                 | Smart routing |
+| 9router ⚠️         | <!--s:decolua/9router-->⭐ 33.8k<!--/s-->               | BYOK local proxy, subscription→cheap→free fallback               | Self-hosted   |
+| MLflow AI Gateway  | <!--s:mlflow/mlflow-->⭐ 30.9k<!--/s-->                 | Unified endpoints + governance in the MLflow platform            | Observability |
+| opencodex          | <!--s:lidge-jun/opencodex-->⭐ 19.3k<!--/s-->           | Translates Codex's Responses API to any provider                 | Smart routing |
 | Apache APISIX      | <!--s:apache/apisix-->⭐ 17.5k<!--/s-->                 | Cloud-native API + AI gateway (`ai-proxy` plugins)               | Enterprise    |
 | aisuite            | <!--s:andrewyng/aisuite-->⭐ 16.5k<!--/s-->             | Andrew Ng's unified multi-provider client (a library)            | Self-hosted   |
 | Portkey Gateway    | <!--s:Portkey-AI/gateway-->⭐ 13.6k<!--/s-->            | Fast TypeScript gateway, 1,600+ models, 50+ guardrails           | Self-hosted   |
-| Bifrost            | <!--s:maximhq/bifrost-->⭐ 10.7k<!--/s-->               | Go gateway, 0.57 ms independently measured overhead (2026-11-30) | Self-hosted   |
-| Higress            | <!--s:higress-group/higress-->⭐ 10k<!--/s-->           | Alibaba's AI-native gateway on Envoy/Istio                       | China         |
+| Bifrost            | <!--s:maximhq/bifrost-->⭐ 10.8k<!--/s-->               | Go gateway, 0.57 ms independently measured overhead (2026-11-30) | Self-hosted   |
+| Higress            | <!--s:higress-group/higress-->⭐ 10.1k<!--/s-->         | Alibaba's AI-native gateway on Envoy/Istio                       | China         |
 | Chat Nio (CoAI)    | <!--s:coaidev/coai-->⭐ 9.3k<!--/s-->                   | Multi-tenant gateway with a built-in credit/billing panel        | Self-hosted   |
 | NVIDIA Dynamo      | <!--s:ai-dynamo/dynamo-->⭐ 8.8k<!--/s-->               | Datacenter-scale, KV-cache-aware inference routing               | K8s           |
 | Manifest ⚠️        | <!--s:mnfst/manifest-->⭐ 7.7k<!--/s-->                 | Self-hosted TS router, 300+ models behind one `/auto` endpoint   | Self-hosted   |
@@ -265,7 +265,7 @@ _Stars are cumulative; they never go down when a project stops shipping. Every t
 - [Eden AI](https://www.edenai.co) - Unified API for 500+ models plus vision/OCR/speech; EU-based, ~5.5% platform fee.
 - [Helicone AI Gateway (cloud)](https://www.helicone.ai) - Passthrough billing at **0% markup** with observability bundled. Acquired by Mintlify (2026-03) and in maintenance mode — fine to use today, but weigh the roadmap risk.
 - [GPT-Load](https://github.com/tbphp/gpt-load) <!--s:tbphp/gpt-load-->⭐ 7.3k<!--/s--> - High-performance Go proxy that rotates pools of API keys across channels to maximize quota usage.
-- [freellmapi](https://github.com/tashfeenahmed/freellmapi) <!--s:tashfeenahmed/freellmapi-->⭐ 70.2k<!--/s--> - OpenAI-compatible proxy (MIT) that stacks the free tiers of 28 LLM providers behind one `/v1` endpoint — smart routing, automatic failover, per-key quota tracking, encrypted key storage. ⚠️ Stacking provider free quotas behind one endpoint can carry provider-ToS / account-ban risk — the repo itself says "personal experimentation only" — and the operator sells a paid live-catalog subscription ($19/yr; the router itself stays MIT, self-hosted, on your own keys).
+- [freellmapi](https://github.com/tashfeenahmed/freellmapi) <!--s:tashfeenahmed/freellmapi-->⭐ 70.6k<!--/s--> - OpenAI-compatible proxy (MIT) that stacks the free tiers of 28 LLM providers behind one `/v1` endpoint — smart routing, automatic failover, per-key quota tracking, encrypted key storage. ⚠️ Stacking provider free quotas behind one endpoint can carry provider-ToS / account-ban risk — the repo itself says "personal experimentation only" — and the operator sells a paid live-catalog subscription ($19/yr; the router itself stays MIT, self-hosted, on your own keys).
 - [freelm](https://github.com/shihabshahrier/freelm) <!--s:shihabshahrier/freelm-->⭐ 43<!--/s--> - MIT router you embed as a Python or TypeScript library or run as a local endpoint (`freelm serve`) that speaks OpenAI Chat Completions, OpenAI Responses and Anthropic Messages, pooling the official free tiers of Gemini, Groq, OpenRouter, Cloudflare Workers AI, NVIDIA NIM and others with your own keys, with per-model quota tracking and failover that races a slow provider against the next one. `freelm claude` and `freelm codex` start Claude Code or Codex CLI against it. ⚠️ Pooling provider free tiers can carry provider-ToS and quota-exhaustion risk. (Source reviewed 2026-12-28).
 - [AIMLAPI](https://aimlapi.com) - One OpenAI/Anthropic-compatible endpoint fronting 400+ models (chat, image, video, audio, embeddings); prepaid, OpenRouter-style aggregator.
 - [Novita AI](https://novita.ai) - Unified API to 200+ open-source models (DeepSeek/Qwen/Llama…) with load balancing, autoscaling and failover; also a GPU cloud.

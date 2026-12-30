@@ -9,18 +9,61 @@
 <a href="https://discord.gg/Xqzf6Md7jb"><img alt="chat on Discord" src="https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white"></a>
 </p>
 
-**Demiurge** is an engine in C++, written from zero, for the Qwen4 35B (a mixture of experts; 30 of its 40 layers are Gated DeltaNet, a linear attention, and every 4th one is full attention). It answers reading the model **straight from the SSD, on the processor alone**: no graphics card, no llama.cpp, no gufo, and with as little as 1 GB of memory. Its sums give **the same bits** as gufo's CPU reference code on the same file ([what was compared](#at-a-glance)).
+## What happens when you give an AI a laboratory inside another AI?
 
-It is not only an engine that answers. Every piece of the model has an address and a socket, and so it is also a **debugger** (which pieces chose this word?), an **editor** (change, switch off or replace a piece while the model runs, and the file is never written), the place where **[Pulse Core](https://github.com/Aero-by-AI/pulse-core) circuits** run, and where a conversation becomes a **memory in the weights**.
+Tell your agent: *"Find out why Qwen4 chose that word. Then try to prove yourself wrong."*
+
+<p align="center"><img src="docs/agent-debugs-qwen4.gif" alt="An AI agent asks why Qwen4 answered Ankara. It traces 52,441 pieces, suspects three experts, takes each out and clears one of them. Without the other two, the lead of Ankara over Istanbul falls from 14.8 to 6.3; five random pairs leave it at 15.3 to 16.2. Without 16 pieces the lead is 0.3 and the model still says Ankara." width="100%"></p>
+<p align="center"><sub>A real session, drawn from <a href="docs/agent-session.jsonl">its log</a>. One question, picked from 12 for its large drop; only the next word was tested. The answer got weaker, it did not change.</sub></p>
+
+<p align="center"><img src="docs/architecture.svg" alt="Architecture of Demiurge: a question enters by the panel, MCP, a program or a tool; the engine goes on from a kept reading, guesses words ahead and checks them in one pass through 40 layers; each layer mixes 4 streams, runs a linear memory or full attention, and 8 of 256 experts read from the SSD; sockets on every head and expert are where the tools look inside and where changes go in and out" width="100%"></p>
+
+**Demiurge** gives it the tools to do that, over MCP, on a real 35B model:
+
+1. **It listens.** The agent gives Qwen4 a text and sees the next words it is considering.
+2. **It finds the suspects.** Every attention head and every expert has an address. The agent asks which of them pushed for one word against another.
+3. **It pulls them out.** The suspects are switched off and everything after them reacts: the model decides again without them.
+4. **It doubts itself.** The same is done to pieces drawn at random. If those weigh as much, the suspect was innocent.
+
+Nothing is written to the model: its file is only read. [Connect your agent](#connect-your-agent).
+
+You can go in by hand too. Switch a piece off in the middle of a conversation, change its strength, put in a circuit written in [Pulse Core](https://github.com/Aero-by-AI/pulse-core), a language made for this, and take it out again: the weights come back bit for bit.
+
+Underneath is an inference engine in C++, written from zero for the Qwen4 35B, whose sums give **the same bits** as gufo's CPU reference code on the same file, when both are compiled in the same way ([what was compared](#at-a-glance)). It needs no graphics card, no llama.cpp and no gufo. And since it reads the model straight from the SSD, the computer you already have may be enough: it has run with 1 GB of memory.
 
 > Qwen4 engine by Peasant Smith / Project Maya - https://github.com/mw00/project-maya
 > (for the parts in `direct_query/src/maya` and what `direct_query/ORIGEM-MAYA.md` lists)
 
-[At a glance](#at-a-glance) · [Circuits](#circuits-memory-in-the-weights) · [What it is for](#what-it-is-for) · [Beside gufo and llama.cpp](#beside-gufo-and-llamacpp) · [How to use](#how-to-use) · [What it does](#what-it-does) · [Numbers](#numbers) · [How it works](#how-it-works) · [The chat commands](#the-chat-commands) · [The tools](#the-tools) · [Where it stands](#where-it-stands) · [What was tried and did not pass](#what-was-tried-and-did-not-pass) · [Folders](#folders)
+[Connect your agent](#connect-your-agent) · [At a glance](#at-a-glance) · [Circuits](#circuits-memory-in-the-weights) · [What it is for](#what-it-is-for) · [Beside gufo and llama.cpp](#beside-gufo-and-llamacpp) · [Four agents at once](#four-agents-at-once-with-gufo-inside) · [Against llama.cpp](#against-llamacpp) · [How to use](#how-to-use) · [What it does](#what-it-does) · [Numbers](#numbers) · [How it works](#how-it-works) · [The chat commands](#the-chat-commands) · [The tools](#the-tools) · [Where it stands](#where-it-stands) · [What was tried and did not pass](#what-was-tried-and-did-not-pass) · [Folders](#folders)
+
+## Connect your agent
+
+Any agent that speaks MCP can use it. The server runs on the Linux machine that has the model. Compile the engine of the trace, here for AMD with AVX-512:
+
+```sh
+cd answer_trace
+g++ -std=c++20 -O3 -ffp-contract=off -DDQ_FAST_MATVEC -fopenmp -mavx2 -mfma -mf16c \
+    -mavx512f -mavx512bw -mavx512dq -mavx512vl -mavx512vnni tools/dq_serve.cpp -o dq_serve
+```
+
+On Intel, change the options as in [The tools](#3-the-tools). Then give your agent this server, with full paths (in Claude Code: `claude mcp add answer-trace -- ` and the same line):
+
+```sh
+python3 /path/demiurge/answer_trace/mcp/server.py /path/demiurge/answer_trace/dq_serve /path/MODEL.gguf
+```
+
+| Tool | What the agent gets |
+|---|---|
+| `trace_read` | Reads a text and gives the 10 likeliest next words. |
+| `trace_word` | Which pieces made one word beat another. These are suspects, not proof. |
+| `trace_test` | Takes pieces out: together, one by one, and 5 draws of pieces of the same kind to compare. |
+| `trace_status` | Whether the engine is open, the free memory and the load of the machine. |
+
+**Where it stands.** The server has answered on the real Qwen4. One whole investigation by an agent is recorded, the one [at the top](docs/agent-session.jsonl): a single question, picked from 12. `trace_test` takes pieces out of the last word only, and a reading takes the whole processor for seconds to minutes.
 
 ## At a glance
 
-**Model.** `Qwen4-35B-A3B` in GGUF, and it is quantised: `Q8_0` weights, some tensors in `BF16` and `F32`, the embedding and n-gram tables in `IQ4_NL`. About 48 GB on disk.
+**Model.** `Qwen4-35B-A3B` in GGUF, a mixture of experts: 30 of its 40 layers are Gated DeltaNet, a linear attention, and every 4th one is full attention. It is quantised: `Q8_0` weights, some tensors in `BF16` and `F32`, the embedding and n-gram tables in `IQ4_NL`. About 48 GB on disk.
 
 **Speed.** Tokens per second, on the same Ryzen AI Max:
 
@@ -29,7 +72,7 @@ It is not only an engine that answers. Every piece of the model has an address a
 | Demiurge, processor and SSD, 16 threads | 130 (3,017 tokens), 76 (1,018 tokens) | about 24; 28 to 29 with the model's own next-token guesser (MTP) |
 | gufo, graphics card | about 1,630 | 52 to 66 |
 
-Decode is with the weights already in memory. On an Intel notebook with 16 GB of memory, running inside WSL, which gives it 7.6 GB: 7.5 in the chat. If the model fits on your graphics card, gufo is faster; Demiurge is for when it does not fit, and for looking inside.
+Decode is with the weights already in memory. On an Intel notebook with 16 GB of memory, running inside WSL, which gives it 7.6 GB: 7.5 in the chat; with 10 GB for WSL, 8.2 to 8.4, and the same tasks finish 1.7 to 2.0 times sooner than in llama.cpp on that notebook ([the comparison](#against-llamacpp)). If the model fits on your graphics card, gufo is faster; Demiurge is for when it does not fit, and for looking inside.
 
 **Fidelity.** "The reference" in this page is the CPU reference code of gufo 0.42, reading the same GGUF.
 
@@ -38,10 +81,14 @@ Decode is with the weights already in memory. On an Intel notebook with 16 GB of
 | gufo's CPU reference code | 24 real tokens, 63,326,236 values | 0 different |
 | Our own slower path, for the faster ones | 19,759,872 values and 130 generated words | 0 different |
 | gufo on the graphics card | one prompt | not the same bits: same top 5 in the same order, gaps between the scores off by up to 0.21 |
-| llama.cpp | top-1 agreement and KL | **not measured yet** |
+| llama.cpp, processor only | 9,180 positions in windows of 512 tokens, and 4,094 in windows of 4,096 | the same first word in 93.1% and 95.3%; mean KL 0.030 and 0.017 |
 | The unquantised model | top-1 agreement and KL | **not measured yet** |
 
+**Same bits holds for the same build.** In that comparison the engine and the reference were compiled by the same compiler on the same system. The engines that come compiled in `demiurge_kit/engine` were made elsewhere (g++ 13 on Ubuntu 24.04) and were not compared with the reference: on 3 of 4 tiny test models their state differs in some bits from the one of the same code compiled with gcc 16. We suspect the math library of the system, and did not prove it. How much it moves the scores of the Qwen4 was not measured. For exact work, compile it yourself and use one build for everything you compare.
+
 Zero different values means KL 0 and 100% top-1 agreement on what was compared. It says the engine follows that reference; it says nothing about what `Q8_0` loses against the unquantised model. The 24 tokens are too few to reach the attention indexer (it starts at 2,052 positions), which was compared with the reference on small models only.
+
+The llama.cpp numbers need a scale. Flipping one last bit after layer 0 in Demiurge itself already changes the first word in 7.25% of the positions, with a mean KL of 0.026 (510 positions, windows of 512). Against llama.cpp it is 6.9% and 0.030. By the limits written before the run, the first word passes and the KL is inconclusive: a little above its limit of 0.026. Where the first word leads by more than 2, the two engines differ in 0.11% of the positions. This does not say which engine is closer to the original model: that needs the unquantised one.
 
 ## Circuits: memory in the weights
 
@@ -63,6 +110,9 @@ A **memory circuit** keeps the conversation another way. When the model goes to 
 - **The memory is of that conversation.** The circuit of another conversation answered none, and the model described the other conversation.
 - **It is small.** 6.55 MB as text, 1.11 MB packed with no loss; the size does not grow with the conversation.
 - **It survives a shutdown.** Sleep, switch the service off, switch it on, wake: it remembered, and again after a second sleep with a new fact, a changed fact and an old one (3 of 3).
+- **Two memories in one conversation.** Choose a second one and it is added after what was said: nothing is erased and nothing is read again. With short memories of 5 invented facts each, two together answered 9 of 10, and 10 of 10 with talk between them. Four fell to 12 and 15 of 20, with facts given to the wrong person, so the panel stops at two.
+- **One memory holds about 10 facts.** With 32 positions: 9 of 10 with 10 facts, 2 of 20 with 20.
+- **The end of the conversation stays in the linear memory.** The circuit carries facts better than it carries who the model was being. So on waking the last 512 tokens are read, only what they left in the linear memory is kept, and the text is dropped. In one conversation where the model had been given a name, it said that name in 11 of 12 ways of asking who it was, against 3 of 12 with the circuit alone; the end of another conversation gave 7 of 12, so part of the gain is not about that conversation.
 
 Limits, measured or not yet: three short conversations of mine and questions close to the ones the model asked itself; a long conversation was not tested, and that is where it matters most. In a real conversation of 14,418 tokens the circuit brought back names and subjects, not the whole person.
 
@@ -88,13 +138,31 @@ The price on everything else was a mean KL of **0.010** over 300 points of Wikip
 
 So the lock was not a missing fact, and opening it did not need a big change. It needed the right place. That measurement was made on the graphics card with [live-weights](https://github.com/Aero-by-AI/live-weights), where its limits are written (it made one other answer worse); the engine on the disk has not repeated it yet.
 
+### How is a circuit different from a LoRA?
+
+Both change what the model does without retraining it whole, and both can be kept apart from the file of the model. The difference is where the change comes from, where it lands and how long it stays.
+
+| | LoRA | Circuit |
+|---|---|---|
+| Where it comes from | Training: gradient steps over many examples | Written in Pulse Core, or worked out by the engine from one conversation. No dataset of examples |
+| Where it lands | Whole matrices, as a low-rank update, usually in every layer | Pieces with an address: this head, this expert, this layer |
+| What is inside | One learned update that nobody reads | Named steps: take a piece out, make it stronger, push a direction |
+| When it goes in | When the model is loaded, or merged for good | With the model open, between two answers, while the conversation goes on |
+| How long it stays | On for every word | As long as it is wanted. A memory circuit fires once and leaves |
+| How it is judged | By the results on a test set | Against draws of other pieces of the same size |
+| What it is good for | Teaching a new style or a new task | One behaviour or one memory, aimed |
+
+By its shape alone, a LoRA of rank 1 on a single matrix is close to a circuit. What separates the two is the origin, training against writing, and the going in and out while the model runs.
+
+What a LoRA has and a circuit does not have yet: years of use at scale. The circuits here ran in small trials on one model, and it is not proved that a circuit of weights corrects a wrong answer ([Where it stands](#where-it-stands)).
+
 ## What it is for
 
 - **To run a 35B model on a computer that can not hold it.** No graphics card and little memory: the weights stay on the SSD and only what each word needs is read. It ran with a limit of 1 GB of memory, and on a 16 GB notebook inside WSL, which gives it 7.6 GB.
 - **To see inside an answer.** Ask which heads and experts chose a word, take them out and see if the answer changes, against pieces drawn at random.
 - **To change the model while it runs.** Switch a piece off, change its strength, apply an edit or a circuit, and take it out again. The file of the model is never written, and a hash proves the weights came back.
 - **To study memory.** How long each head really holds a word, which heads carry an old conversation, and how to put a conversation in the weights instead of in the context.
-- **To do research that needs exact numbers.** The sums follow the reference bit by bit (see [At a glance](#at-a-glance)), so a difference you measure comes from your change and not from the engine.
+- **To do research that needs exact numbers.** The sums follow the reference bit by bit (see [At a glance](#at-a-glance)), so a difference you measure comes from your change and not from the engine, as long as both runs use the same build.
 
 - **To debug another engine.** Demiurge works beside the engine you already use (gufo, llama.cpp): it follows gufo's CPU reference code and says what every layer should have given, and its parts go into that engine. See [Beside gufo and llama.cpp](#beside-gufo-and-llamacpp).
 
@@ -102,18 +170,101 @@ It is a research engine for one family of models (see [Where it stands](#where-i
 
 ## Beside gufo and llama.cpp
 
-Demiurge has three roles: **debug** the engine and the model it is attached to, **speed up** that engine, and run by itself from the disk as an auxiliary engine. What exists of each today:
+Demiurge has four roles: **debug** the engine and the model it is attached to, **speed up** that engine, **hold** it inside and direct several agents, and run by itself from the disk as an auxiliary engine. What exists of each today:
 
 | Role | What exists | State |
 |---|---|---|
 | **Debug, as the exact reference** | `direct_query/oracle` builds the scalar steps of gufo and compares them with ours value by value; `dq_compare` gives the answer with and without an edit, from the disk, to check what the engine on the card did. | Runs on the real Qwen4. |
 | **Debug, with a tape** | `synthetic_debugger/` (`dq_debug`): records the state of every word in every layer, goes back to any word, changes a memory, a head, an expert or a state there, writes on, stops when the chosen word changes, and shows where the two paths part. | Passed on the small models (0 bits different, 18 of 18 planted errors seen). Not run on the Qwen4 yet. |
 | **Speed up gufo** | `gufo/patch_engine.py`: the guess-and-check rule of Demiurge inside gufo 0.42, on the graphics card, turned on by `GUFO_DEMIURGE=1`. | Real Qwen4, 24 questions: the same answer in 24 of 24, +3.8% words per second (2.1% to 5.4%). |
+| **Hold gufo inside** | `agents/` and `direct_query/plugins`: up to four agents in gufo 0.42, on the card, with Demiurge acting between two passes. | Runs on the real Qwen4. See [Four agents at once](#four-agents-at-once-with-gufo-inside). |
 | **Attached to the running process** | The attach to a gufo or llama.cpp server that is already running, reading and editing its weights in memory, is done today by [live-weights](https://github.com/Aero-by-AI/live-weights). With llama.cpp the cycle original -> edit -> restore closed on the processor with a small model. | Demiurge does not attach by itself yet: that link is the next step. |
+
+## Four agents at once, with gufo inside
+
+Demiurge can hold another engine inside it. The engine on the card does the sums; Demiurge keeps the conversations, says who writes in each pass and acts between two passes. The first engine is gufo 0.42.
+
+<p align="center"><img src="docs/agents-together.svg" alt="Four agents on the same subject: gufo by itself, one agent after the other, makes 67 tokens per second; Demiurge with gufo inside, the four at the same time, makes 105, 1.6 times as much. gufo with four sessions of its own makes 104." width="100%"></p>
+
+That is not a faster engine: gufo with four sessions of its own makes the same (104 against 105). What Demiurge adds is what happens **between two words**, with the four agents open:
+
+- **What one agent finds, the others know.** A fourth agent, the judge, reads something and writes a short note. The note is read aside, and what it leaves in the attention goes into the three that are writing. No one types it in their conversations and no answer starts again.
+- **A weight changes in the middle of the answers.** All four stop between the same two passes, the weight is changed, and they go on from the same word with the new one. Undone, the next answers were the ones of before, letter by letter. The change itself is made by [live-weights](https://github.com/Aero-by-AI/live-weights), in the memory of the engine.
+
+<p align="center"><img src="docs/agents-note.svg" alt="The judge writes a note; Demiurge reads it aside and puts it in the attention of three agents that are writing about something else, in 0.14 seconds. Asked later: 9 of 9 right with the note, 0 of 9 with the note of another talk, 0 of 9 with no note." width="100%"></p>
+
+| Measured on the real Qwen4, 30/12/2026 | Result |
+|---|---|
+| Same subject, four agents, tokens per second | gufo in a queue 67.2, gufo with four sessions 104.1, Demiurge with gufo **104.8** |
+| Four different subjects | 77.4, 116.3 and 115.9 |
+| Answers of the four ways compared | 60 of 60 the same |
+| Three notes written by the judge while the others wrote | 9 of 9 questions right; with the notes swapped, 0 of 9 |
+| One note given to three agents at once, through the server | 9 of 9 (3 questions to each of 3 agents), and 9 of 9 again with the code of this repository |
+| Making a note ready, and putting it in one agent | 0.12 to 0.46 s, and 0.13 to 0.15 s |
+| One tensor of layer 20 halved in the middle of 4 answers, twice | the 8 the same until then, the 8 different after |
+
+What it does not show:
+
+- **The trial of the note is small:** three short talks, nine questions, one round. A long conversation and several notes in one agent were not tested.
+- **Here the judge summarises.** Whether it can tell right from wrong was not measured.
+- **The note takes room:** as many positions of the context as it has tokens. And the agent may say where it came from: some answers speak of "the note" or of a text in brackets.
+- **Temperature 0 only**, no scores of each word yet, and one model.
+
+### How to run it
+
+You need an AMD card that gufo supports, with room for the model (about 40 GB), and gufo 0.42 compiling on your machine with ROCm.
+
+```sh
+sh gufo/build_plugin.sh /path/gufo -C profile.cmake     # your cmake options for gufo; gives libdemiurge_gufo.so
+cd direct_query
+g++ -std=c++20 -O2 -ffp-contract=off -DDQ_FAST_MATVEC -fopenmp -mavx2 -mfma -mf16c \
+    -mavx512f -mavx512bw -mavx512dq -mavx512vl -mavx512vnni tools/dq_crew.cpp -o ../agents/dq_crew -ldl
+cd ../agents && pip install jinja2
+MODEL=/path/MODEL.gguf PLUGIN=/path/libdemiurge_gufo.so PLUGIN_EXTRA=mtp=/path/MTP.gguf,agents=4 python3 server_crew.py
+```
+
+It speaks the format of OpenAI at `http://127.0.0.1:8214/v1`, for this computer only. Give each agent a name, and hand a note to whoever is writing:
+
+```sh
+curl http://127.0.0.1:8214/v1/chat/completions -d '{"agent": "one", "temperature": 0, "reasoning_effort": "none", "messages": [{"role": "user", "content": "Write a story about a lighthouse."}]}'
+curl http://127.0.0.1:8214/note -d '{"text": "The substitute teacher is Ms. Marlene.", "from": "judge"}'
+```
+
+`GET /agents` says who is writing. `/hold` stops everyone between two passes and `/resume` goes on: that is the moment to change a weight. The first lines of `agents/server_crew.py` have every route, and those of `direct_query/tools/dq_crew.cpp` every order of the engine underneath. `src/Plugin.h` is the contract for another engine.
+
+## Against llama.cpp
+
+<p align="center"><img src="docs/bench-llama.svg" alt="Bar chart of the seconds for the whole task, median of 5 runs, Demiurge against llama.cpp b13304 on the same Intel notebook: conversation 27.1 against 45.9, code 31.5 against 54.0, long reading 61.3 against 123.3, second turn 14.0 against 26.1. Demiurge is 1.7 to 2.0 times faster." width="100%"></p>
+
+The same four tasks in Demiurge and in llama.cpp (build b13304, the official Linux package, processor only), on the same Intel i5-13450HX notebook, inside the same WSL with 10 GB of memory, reading the same file of 48 GB. The model is about 5 times larger than the memory. Both get the same question tokens and one stopwatch times both. 29/12/2026.
+
+| Task | Demiurge | llama.cpp | Faster by |
+|---|---|---|---|
+| Conversation: reads 65 tokens, writes 200 | 27.1 s | 45.9 s | 1.7x |
+| Code: reads 90 tokens, writes 200 | 31.5 s | 54.0 s | 1.7x |
+| Long reading: reads 1,910 tokens, writes 120 | 61.3 s | 123.3 s | 2.0x |
+| Second turn: 36 new tokens, 264 kept, writes 100 | 14.0 s | 26.1 s | 1.9x |
+
+Seconds for the whole task with the program already open, median of 5 runs. In every task the 5 runs of one engine stay outside the range of the other. With the program just opened and the file cache of Linux emptied, the gap is 1.6x to 2.2x.
+
+| | Demiurge | llama.cpp |
+|---|---|---|
+| Writing, tokens per second | 6.0 to 8.4 | 4.4 to 6.0 |
+| First token, short question | 3.2 to 3.9 s | 10 to 12.5 s |
+| First token, question of 1,910 tokens | 38 to 41 s | 96 s |
+| Opening the program | 1.7 s | 5.8 s |
+
+What this says and what it does not:
+
+- **It is the case Demiurge was made for:** a model that does not fit in the memory. Where the model fits, the two were not compared.
+- **llama.cpp ran with its best settings here**, found in a pilot before the round: 12 threads, no draft model, and the read-ahead of Linux at 128 KB. With the read-ahead at 8 MB, the value this WSL came up with, it wrote 0.13 tokens per second. Demiurge ran with 6 threads and its own cache of 6 GB.
+- **The long reading squeezes the memory:** in that task Demiurge pushed about 2.3 GB to the swap of Linux. It was still the faster one.
+- **Time only.** Both engines pick the most likely token, and their answers part after some tokens (in the conversation, at token 50). How far apart their scores are is in [At a glance](#at-a-glance).
+- One notebook, one model, no graphics card, energy not measured.
 
 ## How to use
 
-**What you need:** a 64-bit Linux (WSL works), a processor with AVX2 (AVX-512 or AVX-VNNI is faster), g++ with C++20, Python 3, and the model in GGUF: `Qwen4-35B-A3B` in `Q8_0` (one file or the split set; point at the first file). An SSD matters more than the processor. There is no library to install.
+**What you need:** a 64-bit Linux (WSL works), a processor with AVX2 (AVX-512 or AVX-VNNI is faster), g++ with C++20, Python 3, and the model in GGUF: `Qwen4-35B-A3B` in `Q8_0` (one file or the split set; point at the first file). An SSD matters more than the processor. There is no library to install for the engine and the panel; the tests need `numpy`, and the server of the four agents `jinja2`.
 
 Clone the whole repository: the folders stay side by side, because each includes files of the others.
 
@@ -129,12 +280,12 @@ Open the page and give the path of the `.gguf`: it is asked the first time. Then
 
 - **Talk.** The panel picks the fastest engine your processor runs, applies the chat template, and reads only what is new in each message.
 - **Circuits.** A `.circuit` file (compiled by [Pulse Core](https://github.com/Aero-by-AI/pulse-core)) in `demiurge_kit/circuits` goes into the weights and comes out between two answers. `circuits/fome.circuit` is an example.
-- **Memory.** Sleep turns the conversation held into a memory file in `demiurge_kit/memory`; wake fires it once on an empty engine, and it leaves.
+- **Memory.** Sleep turns the conversation held into a memory file in `demiurge_kit/memory`; wake fires it once on an empty engine, and it leaves. With one memory in, the buttons of the others say **Add**: a second one comes in and the conversation goes on (`/add NAME`). **No memory** takes them all out and starts again.
 - **Stop** cuts the answer after the word being made.
 
-Settings by environment: `CONTEXT=65536` (tokens of the conversation; 32,768 if not set), `BIND=0.0.0.0 HOSTS="name"` to serve other computers, `ENGINE=/path/demiurge` to choose the engine yourself. `sh start.sh 8300` changes the port.
+Settings by environment: `CONTEXT=65536` (tokens of the conversation; 32,768 if not set), `BIND=0.0.0.0 HOSTS="name"` to serve other computers, `ENGINE=/path/demiurge` to choose the engine yourself, `TAIL=0` to wake with the circuit alone, `MOST_MEMORIES=3` to try more memories in one conversation. `sh start.sh 8300` changes the port.
 
-There are engines already compiled in `demiurge_kit/engine` (Linux, x86-64). To try them without compiling: `chmod +x demiurge_kit/engine/*/demiurge`, with `libgomp` installed. They were only tested with the C library they were built with: if one does not start, run `build.sh`.
+There are engines already compiled in `demiurge_kit/engine` (Linux, x86-64), made on Ubuntu 24.04. To try them without compiling: `chmod +x demiurge_kit/engine/*/demiurge`, with `libgomp` installed (`apt install libgomp1`). They need a C library of 2.38 or later (Ubuntu 24.04, Fedora 39, Debian 13); in an older system run `build.sh`, which also puts the C library beside each engine. Their last bits can differ from those of an engine you compile ([why](#at-a-glance)).
 
 ### 2. The engine alone
 
@@ -162,7 +313,7 @@ g++ -std=c++20 -O3 -ffp-contract=off -DDQ_FAST_MATVEC -fopenmp -mavx2 -mfma -mf1
     -mavx512f -mavx512bw -mavx512dq -mavx512vl -mavx512vnni tools/dq_predict.cpp -o dq_predict
 ```
 
-On Intel, `-mavxvnni` in the place of the five AVX-512 options (or none of them, for plain AVX2). `-ffp-contract=off` is not optional: without it the bits change.
+On Intel, `-mavxvnni` in the place of the five AVX-512 options. With none of them it is plain AVX2: use that also on a processor that has AVX-512 but not VNNI. `-ffp-contract=off` is not optional: without it the bits change.
 
 ```sh
 ./dq_predict MODEL.gguf tokens.txt --generate 40                       # answers from the disk
@@ -171,18 +322,24 @@ On Intel, `-mavxvnni` in the place of the five AVX-512 options (or none of them,
 ./dq_predict MODEL.gguf tokens.txt --generate 40 --check               # proves every word against the plain order, one token at a time
 ```
 
-`MTP.gguf` is the next-token guesser of the model (`mtp-Qwen4-35B-A3B-Q8_0.gguf`). On an Intel computer with little memory use `tools/run_intel.sh`: without it the same engine is 2 to 4 times slower. The first lines of each tool say its options; the list is in [The tools](#the-tools).
+`MTP.gguf` is the next-token guesser of the model (`mtp-Qwen4-35B-A3B-Q8_0.gguf`). On an Intel computer with little memory use `tools/run_intel.sh` (compile `dq_predict` into `direct_query/b_vnni`, and run it as root: it changes the read-ahead of the disk and puts it back): without it the same engine is 2 to 4 times slower. The first lines of each tool say its options; the list is in [The tools](#the-tools).
 
 ### 4. The tests
 
-They run on models of a few megabytes with drawn weights, made by `direct_query/tools/make_tiny.py`, and take seconds: `direct_query/tests/`, `answer_trace/tests/`, `pulse_language/tests/`.
+They run on models of a few megabytes with drawn weights, so they need neither the model nor a card. One command makes the models, compiles every program and runs them all, in some minutes (g++ 12 or later, and Python with numpy: `pip install numpy`):
+
+```sh
+bash run_tests.sh
+```
+
+By hand: `python3 direct_query/tools/make_tiny.py FOLDER` makes the models, and the first lines of each test say what to give it. Four programs are left out because they need more than this repository has: `test_bind`, `test_ops`, `test_step` and `dq_inspect` compare with gufo, so they want the sources of [gufo](https://github.com/gufo-org/gufo) 0.42 in `direct_query/gufo_ref` (then `direct_query/tools/build_linux.sh`). `test_device` and `test_fast_device` want an AMD card and ROCm.
 
 ## What it does
 
 | | What | Where |
 |---|---|---|
 | **Answers from the disk** | Reads only the experts the router asks for, each one once, straight from the SSD. The model never has to fit in memory. | `ExpertStream.h`, `ExpertCache.h`, `Block.h` |
-| **Same bits** | The order of every sum and every rounding is that of the reference (gufo's CPU code). Checked value by value, not by tolerance. | `Ops.h`, `Step.h`, `FewColumns.h`, `tests/` |
+| **Same bits** | The order of every sum and every rounding is that of the reference (gufo's CPU code). Checked value by value, not by tolerance, with both compiled in the same way. | `Ops.h`, `Step.h`, `FewColumns.h`, `tests/` |
 | **Guess and check** | A cheap guesser proposes the next words, the model checks them in one block. The answer is the one of the model alone; the guesser only decides how fast it comes. | `Predict.h`, `Draft.h` |
 | **Whole vocabulary in 2 bits** | The best word among all of them without reading the whole output matrix. Works in any language. | `SmallOutput.h` |
 | **Reading kept on the SSD** | A text already read is not read again: the next question that starts the same way goes on from the file, compressed and used without decompressing. | `Reading.h` |
@@ -215,6 +372,7 @@ Qwen4 35B in Q8_0, on the processor and the SSD of a Ryzen AI Max (16 threads), 
 | Going on with that conversation (57 tokens more) | 21.6 s | 1.55 s |
 | The kept reading on the SSD (3,017 tokens) | 420 MB | 151 MB, same time to come back |
 | Intel i5-13450HX notebook, 16 GB, 7.6 GB of it for WSL, no AVX-512 | 0.15 words/s | 4.4 words/s; 7.5 tokens/s in the chat |
+| The same notebook with 10 GB for WSL and a cache of 6 GB (`CACHE_GB=6`) | | 8.2 to 8.4 tokens/s |
 
 - Guess and check in 8 languages it was never fitted on: 1.09x to 1.36x. Ceiling with these guesses, knowing the future: 1.59x.
 - Memory: a text of 1,019 tokens takes 13.4 s with 24 GB and 28.9 s with **1 GB**.
@@ -232,12 +390,13 @@ Qwen4 35B in Q8_0, on the processor and the SSD of a Ryzen AI Max (16 threads), 
 
 **Inside the model**
 
-- Answer trace: taking out the 8 pieces it points at weighs more than 8 drawn pieces in **24 of 24** texts; the answer changes in 11 (with drawn pieces: 2 of 120).
+- Answer trace: taking out the 8 pieces it points at weighs more than 8 drawn pieces in **24 of 24** texts; the next word changes in 11 (with drawn pieces: 2 of 120). In the cases we read, what changed was mostly the form of the answer ("House" became "house", or a bold mark came first), not its meaning.
 - Sockets on the real model: 16 heads of layer 3 off changed 16 of 16 words; everything taken out, the answer is the one of the start.
 - 2-bit vocabulary: the right word among the first 16 in 436 of 436 positions.
 - Wake thread: one symbol and one changed matrix make the model say 12 whole memories by itself, and the weights come back byte by byte: 12 of 12.
 - A memory written straight into the state, with no step of the model: 34 of 36 questions with all the places; 8 of 36 with 128 places.
 - A memory that fires once and leaves: 9 of 9 in a small trial on the Qwen4. A long conversation was not tested.
+- Memories in one conversation, read by hand: two, 9 of 10 (10 of 10 with talk between them); four, 12 of 20 (15 of 20); eight, 7 of 24 (10 of 24). Each one alone: 39 of 40. No memory, or memories without the answer: 0 of 8.
 
 ## How it works
 
@@ -259,9 +418,11 @@ Qwen4 35B in Q8_0, on the processor and the SSD of a Ryzen AI Max (16 threads), 
 | `pulse FILE`, `unpulse`, `circuits` | Circuits of a compiled Pulse file, in and out by name. |
 | `compact`, `inject`, `eject` | What is held becomes a small change of the weights; start empty with it on; take it away. |
 | `kindle`, `fire` | What is held becomes a circuit that fires once; fire it on an empty engine. |
+| `add` | Fire another one beside the conversation that is held: its positions come after it, and the conversation goes on. |
+| `ssm keep`, `ssm put` | Keep a copy of the linear memories, and put it in the place of the ones of now. |
 | `sleep`, `wake` | A route that makes the model say again all it holds. |
 | `probe`, `probes`, `aside` | Questions about what is held, to solve and to check a memory. |
-| `measure`, `nudge` | How far a change moves the scores, beside the move of one last bit. |
+| `measure`, `nudge` | How far all that is in (changes, plugs, circuits without rules) moves the scores, beside the move of one last bit. |
 | `mark`, `back`, `held`, `state`, `weights` | Keep and come back to a place; hashes of the state and of the matrices. |
 
 ## The tools
@@ -280,15 +441,15 @@ Each is one program in `direct_query/tools` or `answer_trace/tools`, and prints 
 | `dq_wake`, `dq_seed`, `dq_recall`, `dq_lean` | The memory experiments: wake thread, memory written into the state, recall, leaning the weights. |
 | `dq_spread` | How far the smallest change spreads (the propagation coefficient that goes beside every KL). |
 | `dq_time`, `dq_disk`, `dq_block` | Where the time of a token goes; what the SSD gives; the cost and the proof of a block. |
-| `dq_split` | Cuts the experts in base and rest. |
+| `dq_split` | Cuts the experts in base and rest. The files only work with the model they were cut from. |
 
 ## Where it stands
 
-- **Runs on the real Qwen4:** the engine (AMD desktop and Intel notebook), guess and check, the kept reading, branches, sockets, the trace of the last word, Pulse circuits in and out, the wake thread, the fire-once memory in a small trial, the panel on AMD and on Intel.
-- **Only on small models so far:** base and rest (`Split.h`), the trace in blocks.
+- **Runs on the real Qwen4:** the engine (AMD desktop and Intel notebook), guess and check, the kept reading, branches, sockets, the trace of the last word, the trace in blocks, its MCP server, Pulse circuits in and out, the wake thread, the fire-once memory in a small trial, the panel on AMD and on Intel.
+- **Only on small models so far:** base and rest (`Split.h`), the debugger with a tape (`synthetic_debugger/`).
 - **One family of models:** Qwen4 35B A3B in Q8_0. Other files are refused unless you pass `--any-shape`, which exists for the tiny test models.
 - **Linux only today.** The port to Windows is written (`demiurge_kit/port`) and was never compiled.
-- **No server for other programs yet** (no OpenAI-style API): it is the panel, the engine on stdin and the tools.
+- **The OpenAI-style server is only the one of the [four agents](#four-agents-at-once-with-gufo-inside)**, with gufo inside. The engine that runs from the disk has the panel, the orders on stdin and the tools.
 - **The memory is a trial.** The memory we tested in the panel remembers in part, and no final one was approved.
 - **Not proved:** that a circuit of weights corrects a wrong answer; the origin of an answer in the words of the question (the trace finds the pieces of the last word).
 - **Speed against the card:** about 28 words per second here, against 52 to 66 of gufo on the graphics card of the same machine.
@@ -310,21 +471,22 @@ Kept here so nobody tries it twice.
 
 | Folder | What it is |
 |---|---|
-| `direct_query/` | The engine: `src/`, `tests/` and the `dq_*` tools. `oracle/` compares with the reference engine (gufo), whose sources are not here. |
+| `direct_query/` | The engine: `src/`, `tests/` and the `dq_*` tools. `oracle/` compares with the reference engine, gufo 0.42, whose sources are not here (only the pieces in `direct_query_fast/tests/Gufo.h`, under its MIT License). |
 | `direct_query_fast/` | The fast products and `Wide.h` for processors without AVX-512. |
 | `answer_trace/` | The trace of an answer, its tools, its tests and its MCP server. |
 | `pulse_language/` | Pulse on the Demiurge: circuits, rules, the memory circuit and the chat. The language itself is [pulse-core](https://github.com/Aero-by-AI/pulse-core). |
 | `demiurge_kit/` | The panel, the build for AMD and Intel, the compiled engines, the port to Windows. |
 | `synthetic_debugger/` | The debugger with a tape: record, go back, change, write on. |
-| `gufo/` | The rule of Demiurge as a patch for gufo 0.42. |
-| `docs/` | The banner and the figures of the circuits. |
+| `agents/` | The server of the four agents and its test, which needs no model. |
+| `gufo/` | The rule of Demiurge as a patch for gufo 0.42, and the script that compiles gufo as an engine inside Demiurge. |
+| `run_tests.sh` | All the tests that need no model and no card. |\n| `docs/` | The banner, the figures, and the recorded session of an agent with its log. |
 
 
 Not in this repository: the model, the personal memory and conversations of the panel, raw logs, and the sources of the reference engine.
 
 ## License
 
-[MIT](LICENSE). The parts in `direct_query/src/maya` come from Project Maya and keep their own license, `direct_query/src/maya/LICENSE`.
+[MIT](LICENSE). The parts in `direct_query/src/maya` come from Project Maya and keep their own license, `direct_query/src/maya/LICENSE`. `direct_query_fast/tests/Gufo.h` has pieces of gufo, under its own MIT License.
 
 ## Credits
 

@@ -94,6 +94,8 @@ trs init --all --global --dry-run  # preview without writing
 # 2. See your savings
 trs stats                          # dashboard
 trs stats --by-agent               # breakdown per AI agent
+trs stats --by-category            # what agents run: read, search, git, build...
+trs stats --reads                  # which files they open, and how often
 trs stats -n 30                    # custom row limit
 
 # 3. Walk back when you want: symmetric removal
@@ -266,7 +268,7 @@ cargo install --path .
 
 # Dev loop
 cargo test
-cargo clippy -- -D warnings
+cargo clippy --all-targets -- -D warnings
 cargo fmt -- --check
 cargo run -- git status        # run locally against the workspace
 ```
@@ -278,6 +280,8 @@ cargo run -- git status        # run locally against the workspace
 | **[Contributing guide →](CONTRIBUTING.md)** | Code style, review process, PR checklist |
 | **[Architecture overview →](AGENTS.md)** | File map and module responsibilities |
 | **[Development internals →](docs/development/)** | Agent wire formats, benchmarks, safety guarantees |
+| **[End-to-end design →](docs/ARCHITECTURE.md)** | How trs works end to end, module map, design decisions |
+| **[Conventions →](docs/CONVENTIONS.md)** | Code, test, error-handling and commit rules |
 | **[Roadmap →](docs/roadmap/TASK_TODO.md)** | Active items and planned work |
 | **[Codebase digest →](docs/development/codebase-digest.md)** | Auto-generated project map for agents |
 | **[Brand →](docs/brand/README.md)** | Logo, color, type, and voice |

@@ -15,7 +15,7 @@
 **TL;DR:**
 - Down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image and under 1 s for a 4 s
   720p video, on an M5 Pro
-- 4.4x faster than the models' own code (up to 57x), 3.3x faster than llama.cpp (up to 24x), 55% faster
+- 4.2x faster than the models' own code (up to 57x), 3.3x faster than llama.cpp (up to 24x), 77% faster
   than oMLX (up to 11x) and 34% faster than Ollama (up to 2.9x), on average over every model and workload we timed
 - [Accuracy checks for each build](docs/accuracy.md), including where the top answer changes
 - 45% less memory than Ollama on average (up to 68% less)
@@ -32,7 +32,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-hero-dark.svg">
-    <img alt="On average over every model and workload, time to answer the same requests on the same model builds, and how much faster ippon is. ippon is 34% faster than Ollama, 55% faster than oMLX, 3.3x faster than llama.cpp and 4.4x faster than the creators' own code" src="docs/assets/readme-hero-light.svg" width="700">
+    <img alt="On average over every model and workload, time to answer the same requests on the same model builds, and how much faster ippon is. ippon is 34% faster than Ollama, 77% faster than oMLX, 3.3x faster than llama.cpp and 4.2x faster than the creators' own code" src="docs/assets/readme-hero-light.svg" width="700">
   </picture>
 </p>
 
@@ -126,7 +126,7 @@ downloaded, and then the ippon command. It asks before it starts.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-ready-dark.png">
-    <img alt="ippon setup opens with Inky, Sqwish's octopus, beside ippon's name, its tagline, its version and this Mac (Apple M5 Pro, 48 GB memory, 37 GB for the GPU), then names Kettei Core's licence, finds the model already on this Mac, sees it answer its first question in 38 ms and lists the commands to use it with" src="docs/assets/cli-ready-light.png" width="680">
+    <img alt="ippon setup opens with Inky, Sqwish's octopus, beside ippon's name, its tagline, its version and this Mac (Apple M5 Pro, 48 GB memory, 37 GB for the GPU), then names Kettei Core's licence, finds the model already on this Mac, sees it answer its first question in 37 ms and lists the commands to use it with" src="docs/assets/cli-ready-light.png" width="680">
   </picture>
 </p>
 
@@ -136,7 +136,7 @@ downloaded, and then the ippon command. It asks before it starts.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-setup-dark.png">
-    <img alt="ippon setup on an M5 Pro with 48 GB lists the decision models with their precision, size, whether they fit this Mac and what they read, Kettei Core first and highlighted, every model at full precision but one at 8 bits, the largest marked tight on this Mac" src="docs/assets/cli-setup-light.png" width="680">
+    <img alt="ippon setup on an M5 Pro with 48 GB lists the 22 decision models, grouped by what they read and newest first, with their precision, size, whether they fit this Mac and what they read, Kettei Core highlighted, every model at full precision but one at 8 bits, and the 5 largest marked tight on this Mac" src="docs/assets/cli-setup-light.png" width="680">
   </picture>
 </p>
 
@@ -183,7 +183,7 @@ To use the same questions again, save them in a `request.json` file and run `ipp
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-decide-dark.png">
-    <img alt="ippon decide kettei-core:q8 request.json: refund yes 99.1%, team billing 98.9%, urgency Needs help today 70.5%, 153 tokens read, and the model's licence" src="docs/assets/cli-decide-light.png" width="680">
+    <img alt="ippon decide kettei-core:q8 request.json: refund yes 99.1%, team billing 98.9%, urgency Needs help today 70.5%, 153 tokens read in 51 ms, and the model's licence" src="docs/assets/cli-decide-light.png" width="680">
   </picture>
 </p>
 
@@ -217,7 +217,7 @@ line for each answer it sends, and `ippon start` runs the same server in the bac
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-serve-dark.png">
-    <img alt="ippon serve kettei-core shows Inky, Sqwish's octopus, beside Kettei Core, serving at http://127.0.0.1:8000, ready in 0.8 s, then prints a line for each of four answers to a client named support, with the time, 21 to 38 ms, the tokens read and each question's answer, and on the last line 24 tokens kept from an earlier reading" src="docs/assets/cli-serve-light.png" width="680">
+    <img alt="ippon serve kettei-core shows Inky, Sqwish's octopus, beside Kettei Core, serving at http://127.0.0.1:8000, ready in 1.5 s, then prints a line for each of four answers to a client named support, with the time, 19 to 45 ms, the tokens read and each question's answer, and on the last line 24 tokens kept from an earlier reading" src="docs/assets/cli-serve-light.png" width="680">
   </picture>
 </p>
 
@@ -240,7 +240,7 @@ that URL too. In a terminal, `ippon status` watches live throughput, cache reuse
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-status-dark.png">
-    <img alt="ippon status shows Inky beside Kettei Core, loaded in 7.6 GB, and its server watched live, 20 ms per decision, 33 questions a second, 402 answered, 21.4k tokens read with 13% from earlier requests, then 3 clients connected and a bar for each client's decisions, support 315, billing 72 and triage 15" src="docs/assets/cli-status-light.png" width="680">
+    <img alt="ippon status shows Inky beside Kettei Core, loaded in 7.6 GB, and its server watched live, 19 ms per decision, 32.3 questions a second, 393 answered, 21.0k tokens read with 13% from earlier requests, then 3 connections, 1 of them asking, and a bar for each client's decisions, support 306, billing 72 and triage 15" src="docs/assets/cli-status-light.png" width="680">
   </picture>
 </p>
 
@@ -273,9 +273,9 @@ In Cursor, [add the same server in one click](https://cursor.com/install-mcp?nam
 
 <!-- mcp-name: io.github.sqwishai/ippon -->
 
-On Kettei Dot, `ippon serve` answers the Quick start request a second time in 0.5 ms instead of 15 ms, because it
-keeps its answers by default. It returns the answer the model gave the first time, which is safe because a decision model
-does not sample. Agents send the same request many times, so the saving adds up. To turn the answer cache off, use
+On Kettei Dot, `ippon serve` answers the Quick start request a second time in 0.5 ms instead of 15 ms, because it keeps
+its answers by default. It returns the answer the model gave the first time, which is safe because a decision model does
+not sample. Agents send the same request many times, so the saving adds up. To turn the answer cache off, use
 `--answer-cache 0`.
 
 For agents that route requests across many tools, see
@@ -287,15 +287,16 @@ and other MCP hosts.
 
 ### Multimodal
 
-Add an image, an audio clip or a video to a request and ask about it as you would about text. ippon
-prepares each input just as the model's own code does. [examples/multimodal.py](examples/multimodal.py) asks
-Liquid's d1-2B about a photo, a document image and a short video by file path. Most models read media ahead of the text,
-as their creators' code does. elephant-1, joey-1 and MOBIUS-1 Flash read each image where its `<image:N>` tag sits
-(MOBIUS-1 Flash each video where its `<video:N>` tag sits too), and Torchcast reads each where an `<image>` mark sits. From the command line, `ippon decide MODEL request.json --image photo.jpg` (or
-`--video`, `--audio`) adds files to a request, and MCP tools accept local file paths directly too. A request to
-`ippon serve` carries them in its own `images`, `audio` and `videos` fields, each a list of base64 strings or data:
-URIs, beside the `state` and not inside it. A PDF goes where an image goes, and every image model reads its pages.
-MOBIUS-1 Flash also reads a PDF's text, and its answers give the page and the box the text came from.
+Add an image, an audio clip or a video to a request and ask about it as you would about text. ippon prepares each input
+just as the model's own code does. [examples/multimodal.py](examples/multimodal.py) asks Liquid's d1-2B about a photo, a
+document image and a short video by file path. Most models read media ahead of the text, as their creators' code does.
+elephant-1 and MOBIUS-1 Flash read each image where its `<image:N>` tag sits (MOBIUS-1 Flash each video where its
+`<video:N>` tag sits too), and Torchcast reads each where an `<image>` mark sits. From the command line,
+`ippon decide MODEL request.json --image photo.jpg` (or `--video`, `--audio`) adds files to a request, and MCP tools
+accept local file paths directly too. A request to `ippon serve` carries them in its own `images`, `audio` and `videos`
+fields, each a list of base64 strings or data: URIs, beside the `state` and not inside it. A PDF goes where an image
+goes, and every image model reads its pages. MOBIUS-1 Flash also reads a PDF's text, and its answers give the page and
+the box the text came from.
 
 ```python
 from ippon import Choice, Decider
@@ -311,7 +312,7 @@ with Decider.load("d1-2b:bf16") as model:
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-media-dark.png">
-    <img alt="A photo of the Wright brothers' first flight, page 1 of the US Constitution and a 3-second clip of a rolling ball, with d1-2B's answers, an aircraft 99.8%, a law or charter 93.6%, a ball rolls 98.7%" src="docs/assets/cli-media-light.png" width="680">
+    <img alt="A photo of the Wright brothers' first flight, page 1 of the US Constitution and a 3-second clip of a rolling ball, with d1-2B's answers, an aircraft 99.8%, a law or charter 98.5%, a ball rolls 98.7%" src="docs/assets/cli-media-light.png" width="680">
   </picture>
 </p>
 
@@ -341,7 +342,8 @@ request. ippon also serves these other decision APIs.
   server's address with `/v1` (`base_url="http://127.0.0.1:8000/v1"`), and its `parse` fills a Pydantic model whose
   fields are booleans, enums, or integers with a minimum and a maximum. Each field's description is its question.
 - llama.cpp's model list at `GET /models`, so Pi's built-in llama.cpp provider finds ippon's models, and its `/llama`
-  command loads and unloads them. Pi, OpenCode and Hermes plugins can ask them [from their own scripts and plugins](docs/agents.md#agents-that-call-decision-models-themselves).
+  command loads and unloads them. Pi, OpenCode and Hermes plugins can ask them [from their own scripts and
+  plugins](docs/agents.md#agents-that-call-decision-models-themselves).
 
 ### Answers you can trust
 
@@ -351,17 +353,17 @@ answer and still pass. Two probabilities inside the tolerance can also fall on o
 for example when it blocks a command at 85%.
 
 Before you rely on a cutoff, see how closely each build matches the creator's probabilities in
-[Accuracy](docs/accuracy.md). Then test your threshold on your own examples. `ippon verify MODEL` repeats the
-creator check on your Mac. `ippon eval examples.jsonl --model MODEL` scores the model on your labelled examples. It then picks a
+[Accuracy](docs/accuracy.md). Then test your threshold on your own examples. `ippon verify MODEL` repeats the creator
+check on your Mac. `ippon eval examples.jsonl --model MODEL` scores the model on your labelled examples. It then picks a
 threshold for each yes/no question and checks it on examples held out from that choice. If a build is past its
 tolerance, [Models](docs/models.md) marks it and gives the reason.
 
 ## Models
 
-Models appear in groups by what they read, and each group lists the newest models first. Use `ippon recommend` to see which models fit your Mac. Filter by input with
-`ippon recommend images`, `ippon recommend videos` or `ippon recommend audio`. Run `ippon pull NAME` to
-download the starred build in `ippon pull --list`. The table shows its inputs and download size, including
-the base model for Kev.
+Models appear in groups by what they read, and each group lists the newest models first. Use `ippon recommend` to see
+which models fit your Mac. Filter by input with `ippon recommend images`, `ippon recommend videos` or
+`ippon recommend audio`. Run `ippon pull NAME` to download the starred build in `ippon pull --list`. The table shows
+its inputs and download size, including the base model for Kev.
 
 <!-- builds: scripts/models_table.py -->
 #### Text only
@@ -379,7 +381,6 @@ the base model for Kev.
 | [Kettei Core](https://huggingface.co/Sqwish/Kettei-Core) | `kettei-core` | text | Sqwish Labs | 3.7B | 10.1 GB (7.6 GB resident) | Kettei Community Model License 1.0 |
 | [Kettei Dot](https://huggingface.co/Sqwish/Kettei-Dot) | `kettei-dot` | text | Sqwish Labs | 0.9B | 2.2 GB (1.8 GB resident) | Kettei Community Model License 1.0 |
 | [AutoTrust-Decider-Mini-9B](https://huggingface.co/autotrust/AutoTrust-Decider-Mini-9B) | `autotrust-mini-9b` | text | AutoTrust | 9B | 18.1 GB | Apache-2.0 |
-| [Kev 9B](https://huggingface.co/jaredpalmer/kev-9b) | `kev-9b` | text | Jared Palmer | 9B | 19.5 GB | Apache-2.0 |
 | [Kev 4B](https://huggingface.co/jaredpalmer/kev-4b) | `kev-4b` | text | Jared Palmer | 4B | 9.5 GB | Apache-2.0 |
 
 #### Text and images
@@ -387,7 +388,6 @@ the base model for Kev.
 | Model | Pull | Inputs | Creator | Parameters | Download | Licence |
 |---|---|---|---|---:|---:|---|
 | [pplx-decider flash v1.3](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3) | `pplx-flash` | text, images | Perplexity | 4B | 9.1 GB | Apache-2.0 |
-| [joey-1](https://huggingface.co/baselabs/joey-1) | `joey` | text, images | Base Labs | 2B | 5.4 GB | MIT |
 | [elephant-1](https://huggingface.co/baselabs/elephant-1) | `elephant` | text, images | Base Labs | 9B | 18.8 GB | MIT |
 | [Torchcast Decision 4B](https://huggingface.co/torchcast-ai/torchcast-decision-4b) | `torchcast` | text, images | Torchcast AI | 4B | 10.4 GB | Apache-2.0 |
 | [H2O-Lightning-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | `h2o` | text, images | H2O.ai | 4B | 9.3 GB | Apache-2.0 |
@@ -400,7 +400,6 @@ the base model for Kev.
 | [d3.1-nano](https://huggingface.co/vllm-sr/d3.1-nano) | `d3.1-nano` | text, images, video | vllm-sr | 2B | 4.4 GB | Apache-2.0 |
 | [d1-2B](https://huggingface.co/LiquidAI/d1-2B) | `d1-2b` | text, images, video | Liquid AI | 2B | 3.8 GB | LFM Open License v1.0 |
 | [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | `d3-mini` | text, images, video | vllm-sr | 4B | 9.1 GB | Apache-2.0 |
-| [d3-flash](https://huggingface.co/vllm-sr/d3-flash) | `d3-flash` | text, images, video | vllm-sr | 9B | 16.8 GB | Apache-2.0 |
 | [Clef-Flash](https://huggingface.co/Cloudflare/clef-flash) | `clef-flash` | text, images, video | Cloudflare | 9B | 10.7 GB (8-bit) | Apache-2.0 |
 
 #### Text, images, video and audio
@@ -418,11 +417,11 @@ Use `:q8` or `:q4` to request fewer bits. These tags take the creator's own buil
 You can also load a folder, a GGUF file or an `ollama://TAG`.
 
 `mobius-1-flash:q8` pulls vllm-sr's [FP8 build](https://huggingface.co/vllm-sr/mobius-1-flash-FP8), 10.8 GB, and
-`mobius-1-flash:q4` pulls its [INT4 build](https://huggingface.co/vllm-sr/mobius-1-flash-INT4), 7.8 GB.
-`d1-2b:q8` pulls Liquid's [Q8_0 file](https://huggingface.co/LiquidAI/d1-2B-GGUF), 2.0 GB with the image encoder.
-ippon runs a creator's build as the creator publishes it, and the
-[accuracy results](docs/accuracy.md#creators-quantized-builds) show how far each one moves from the full model.
-ippon runs models at full precision or 8-bit unless you ask for fewer bits. When ippon quantizes a model itself, it warns how far the model drifts from its creator's answers
+`mobius-1-flash:q4` pulls its [INT4 build](https://huggingface.co/vllm-sr/mobius-1-flash-INT4), 7.8 GB. `d1-2b:q8` pulls
+Liquid's [Q8_0 file](https://huggingface.co/LiquidAI/d1-2B-GGUF), 2.0 GB with the image encoder. ippon runs a creator's
+build as the creator publishes it, and the [accuracy results](docs/accuracy.md#creators-quantized-builds) show how far
+each one moves from the full model. ippon runs models at full precision or 8-bit unless you ask for fewer bits. When
+ippon quantizes a model itself, it warns how far the model drifts from its creator's answers
 ([formats](docs/formats.md)). Weights keep their creators' licences, and Jeff's do not allow commercial use.
 [Models](docs/models.md) lists every build and what was checked of it.
 
@@ -547,31 +546,11 @@ On the 48 GB Apple M5 Pro, with a growing context, AWS Strands' server returned 
 </details>
 
 <details>
-<summary><b>Kev-9B</b> ~322 ms, 52% faster than Jared Palmer's server and 50% faster than Ollama</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-kev-9b-dark.svg">
-  <img alt="Kev-9B: ippon beside Jared Palmer's server and Ollama on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-kev-9b-light.svg" width="830">
-</picture>
-
-</details>
-
-<details>
 <summary><b>Kev-4B</b> ~187 ms, 58% faster than Ollama and 44% faster than Jared Palmer's server</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-kev-4b-dark.svg">
   <img alt="Kev-4B: ippon beside Jared Palmer's server and Ollama on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-kev-4b-light.svg" width="830">
-</picture>
-
-</details>
-
-<details>
-<summary><b>joey-1</b> ~96 ms, 7.8x faster than Base Labs' runtime</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-joey-1-dark.svg">
-  <img alt="joey-1: ippon beside Base Labs' runtime on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-joey-1-light.svg" width="830">
 </picture>
 
 </details>
@@ -705,18 +684,6 @@ With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 121 m
 </picture>
 
 On the 48 GB Apple M5 Pro, with growing images, Ollama returned errors on 5 of its 7 requests, while ippon answered every request.
-
-</details>
-
-<details>
-<summary><b>d3-flash</b> ~920 ms, 4.8x faster than vllm-sr's server, 29% faster than Ollama and 19% faster than oMLX</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-d3-flash-dark.svg">
-  <img alt="d3-flash: ippon beside Ollama, oMLX and vllm-sr's server on the same builds, for typical call, same context again, context grown, 16 clients at once, an image, a video, growing images, same image again and same video again" src="docs/assets/readme-d3-flash-light.svg" width="830">
-</picture>
-
-On the 48 GB Apple M5 Pro, with growing images, Ollama returned errors on 6 of its 8 requests, while ippon answered every request.
 
 </details>
 <!-- /text-images-video charts -->

@@ -1,8 +1,10 @@
 # llm-inference-bench
 
-Reproducible benchmark harnesses and measurement discipline for multi-GPU LLM serving — developed on a 4×RTX 5090 rig (PEX88096 switch, vLLM TP4 (+EP on r10), Qwen3.8-Flash-Next NVFP4 / FP4-Local, MTP speculative decoding; see companion repos [`qwen3.8-flash-next-rtx5090-vllm`](https://github.com/Harry-2546/qwen3.8-flash-next-rtx5090-vllm) for the serving recipe and [`rtx-5090-p2p-pex88096-consumer-platform`](https://github.com/Harry-2546/rtx-5090-p2p-pex88096-consumer-platform) for the hardware).
+Benchmark harnesses, raw measurements and the measurement rules behind every performance number in [`qwen3.8-flash-next-rtx5090-vllm`](https://github.com/Harry-2546/qwen3.8-flash-next-rtx5090-vllm) (the serving recipe) and [`rtx-5090-p2p-pex88096-consumer-platform`](https://github.com/Harry-2546/rtx-5090-p2p-pex88096-consumer-platform) (the hardware).
 
-These are the tools behind every performance number I publish. The point of this repo is less the scripts and more the **rules they enforce**.
+The current pages were measured on one machine with four RTX 5090s behind a PEX88096 PCIe switch, serving Qwen3.8-Flash-Next (NVFP4 checkpoint) on upstream vLLM nightly with pure TP4, FlashInfer b12x MoE kernels, MTP speculative decoding and a CPU KV tier. The older pages also cover the r10 community image (TP4 + EP), the Strata and Basalt engines, and cross-rig comparisons (`strata/`).
+
+The scripts matter less than the **rules they enforce**.
 
 ## Methodology rules (learned the hard way)
 
@@ -27,7 +29,7 @@ These are the tools behind every performance number I publish. The point of this
 | `pc2/bench/*.log` | Raw run logs, untouched (the mess is the evidence) |
 | `pc2/scripts/pc2speed` | Live serving dashboard: single/concurrent/prefill/acceptance + 24 h recompute-vs-total-time ratio (prefix-cache thrash visibility) |
 | `pc2/prod-2026-12-24/` | **Current production (12-24)**: same-probe speed against 11-21 (fastprobe), replay step time against 12-04, step time at 1–8 requests, where a single-stream step goes, quality gates, and every production change from 12-08 to 12-24 with its measured effect |
-| `pc2/recipe-2026-12-23/` | **Latest published patch set**: the 12-23 production build (`prodn101e`) on nightly `c389fd6fa`, as five diffs against the image plus our modules, the D17/D60 CUDA included, with a per-file table and SHA256SUMS. `build_patches.sh` and `serve.sh` in the serving repo build and launch it. The 12-24 changes are not in it yet |
+| `pc2/recipe-2026-12-23/` | **Latest published patch set**: the 12-23 production build (`prodn101e`) on nightly `c389fd6fa`, as five diffs against the image plus our modules, the D17/D60 CUDA included, with a per-file table and SHA256SUMS. The serving repo ships the same files in `patches/2026-12-23`, and its `build_patches.sh` and `serve.sh` build and launch them. The 12-24 changes are not in it yet |
 | `pc2/bench-2026-12-04/` | **Decode bottleneck work (12-03/04)**: step-time breakdown, about 30 configs and upstream PRs tested against an agent-workload replay, MTP K=3 vs K=4 (paired), why short benchmarks mislead on acceptance and the 24-call mini2, raw results |
 | `pc2/recipe-2026-12-08/` | 12-08 patch set (production 12-08 to 12-09): the 12-04 recipe + FP8 hyper-connection weights and small-linear bf16 GEMV for decode (12-07) + small TP all-gathers and the n-gram embedding all-reduce over FlashInfer PCIe IPC (12-08). Decode step 6.05 → 5.56 ms, diffs and alternated-restart results |
 | `pc2/recipe-2026-12-04/` | 12-04 production recipe: nightly `1b7ddf0ef7` + ported patches + SM120 HC small-M dispatch, MTP K=3, launch scripts and diffs |
@@ -39,18 +41,7 @@ These are the tools behind every performance number I publish. The point of this
 
 ## Upstream work from this setup
 
-Bugs and slowdowns we hit while serving this model, sent upstream. Status as of 2026-12-24: 8 vLLM PRs of ours (6 open, plus #70709, the first version of #74668, and #75337, closed after the cause turned out to be a hardware fault on one card), 2 FlashInfer PRs, and one co-authored vLLM PR that was merged.
-
-- [vllm#70698](https://github.com/vllm-project/vllm/pull/70698): allow `expandable_segments` with `SimpleCPUOffloadConnector`. Our fix for a prefill OOM caused by allocator fragmentation, in service since 11-21 (open)
-- [vllm#70703](https://github.com/vllm-project/vllm/pull/70703): keep FlashInfer's context-parallel prefill route for GDN when it would be picked. On current main: 3.6% lower time to finish two concurrent cold prefills that share one step. The earlier −3.3% cold 60K TTFT was on an older nightly, where 4096-token steps still reached that route (open)
-- [vllm#74668](https://github.com/vllm-project/vllm/pull/74668): per-layer `--linear-backend` patterns, which also fixes the FP8 draft `lm_head` failure of issue [#70671](https://github.com/vllm-project/vllm/issues/70671) (open). It replaces our earlier [vllm#70709](https://github.com/vllm-project/vllm/pull/70709) (closed)
-- [vllm#70616](https://github.com/vllm-project/vllm/pull/70616): fall back per layer when a forced `--linear-backend` cannot run an NVFP4 shape (open)
-- [vllm#70613](https://github.com/vllm-project/vllm/pull/70613): name the layer in the NVFP4 in-features alignment error, issue [#70607](https://github.com/vllm-project/vllm/issues/70607) (open)
-- [vllm#70617](https://github.com/vllm-project/vllm/pull/70617): warn when a top-level `hf_overrides` key only exists in `text_config` (open)
-- [vllm#75337](https://github.com/vllm-project/vllm/pull/75337): closed after the cause turned out to be a hardware fault on one card
-- [vllm#72364](https://github.com/vllm-project/vllm/pull/72364): DFlash/DSpark speculative decoding for Qwen4Exp, which feeds the DFlash drafter the hyper-connection mean it was trained on. Co-authored, merged 12-18
-- [flashinfer#10147](https://github.com/flashinfer-ai/flashinfer/pull/10147): keep the b12x W4A16 activation swizzle inside one row for tile_k = 32 (found with the no-padding patch, open)
-- [flashinfer#10148](https://github.com/flashinfer-ai/flashinfer/pull/10148): run the W4A16 NVFP4 MoE unpadded when the per-rank intermediate size is 32 mod 64 (160 here instead of 192). Decode +5.1% single, +8.1% 8-way, 4 GB more free memory per card (open)
+The list of our upstream PRs (FlashInfer, llama.cpp, vLLM) moved to the recipe repo: [qwen3.8-flash-next-rtx5090-vllm, Upstream work from this setup](https://github.com/Harry-2546/qwen3.8-flash-next-rtx5090-vllm#upstream-work-from-this-setup).
 
 ## Headline results (all reproducible with these scripts)
 

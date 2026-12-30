@@ -74,7 +74,7 @@ A role, key, relationship, or grain estimate is an **inference**, not a guarante
 
 Measure names ending in `balance` or `balances`, including `accountBalance`, receive snapshot-specific aggregation cautions rather than an unconditional total. Balances can be summed across entities at a common as-of time, but successive snapshots should not be summed across time. This is a name-based hint; confirm the meaning and entity grain. Additive transaction amounts such as `deposit_amount` and `balance_change` retain ordinary SUM guidance.
 
-Columns named as geographic coordinates (`latitude`, `longitude`, `lat`, `lon`, `lng`, or a compound name ending in one of these) receive no additive total and no negative-value caution, because signed coordinates are expected positions rather than refunds or adjustments. Averages are qualified as rough component-wise centroids that are unreliable across the antimeridian. This is also a name-based hint; confirm the meaning and entity grain. Ordinary additive measures keep their totals and negative-value cautions.
+For columns classified as measures, Oribi omits additive totals and negative-value warnings for coordinate names such as `lat`, `station_lon`, or `lng_deg` that lack qualifiers like `delta`, `error`, or `rate`, and applies the same guidance to accepted `latitude` or `longitude` declarations even for qualified names like `rate_lat`. Averages are qualified as rough component-wise centroids that are unreliable across the antimeridian. Summaries whose names end in the axis, such as `avg_lat` or `max_longitude`, also receive no negative-value warning. This is also a name-based hint; confirm the meaning and entity grain. Ordinary additive measures keep their totals and negative-value cautions.
 
 Columns whose names end in `temperature`, optionally followed by a unit (for example `air_temperature`, `temperature_f`, or `Temperature(°C)`), receive no additive total and no negative-value caution, because summed readings are not a meaningful temperature and readings below zero are expected. Mean, median, and range guidance still applies. Abbreviations such as `temp` are ambiguous and are not matched. Confirm the meaning, since this is also a name-based hint.
 
@@ -195,6 +195,14 @@ Top values are ranked by frequency using pandas equality and counts. Ties use a 
 
 `to_dict`, `to_json`, `to_markdown`, and `to_context` accept `include_values`. `summary()` does not. With the default `include_values=False`, those four exports omit sampled cell values and exact bounds. Dictionary and JSON exports still keep `top_frequencies` (the counts, without the sampled values) and omit strings in evidence details. They also omit means, medians, standard deviations, skewness, and quantiles when fewer than three values contributed to them. For numeric columns, contributors are the finite values, so infinities do not count toward the threshold; other columns use the non-missing count. Missing and completeness counts are kept. This includes standard deviations repeated in semantic and recommendation evidence; the statement that values vary remains available.
 
+In default dictionary and JSON exports, a detail that becomes text during serialization
+(for example, a NumPy timestamp) is also omitted. A sequence with a text element at
+any nesting depth is omitted as a unit to keep related positions together. A nested
+mapping retains its own non-text entries. For example, a detail containing
+`{"pairs": [["east", 2]], "counts": [[1, 2]]}` exports as `{"counts": [[1, 2]]}`.
+This rule applies to detail values. Mapping keys, evidence statements, warning messages
+and other labels are still visible.
+
 You can explicitly include local values and bounds when exporting:
 
 ```python
@@ -204,6 +212,12 @@ json_text = context.to_json(include_values=True)
 `to_dict`, `to_markdown`, and `to_context` accept the same `include_values` option. `summary()` takes no arguments and never includes sampled values. Treat opt-in output as containing raw data details. Column and index names and aggregates can disclose information, so review context before sharing it, especially when the source is sensitive.
 
 Opt-in text reports quote string category labels to distinguish them from numeric values. Compact reports include category lists only when space remains after analytical guidance, evidence, and numeric semantic type details.
+
+Compact reports keep a label or warning on one line. In the local sample list, line
+breaks appear as escapes and literal backslashes are doubled. For example, an actual
+line feed appears as `\n` and a backslash followed by n appears as `\\n`. Quoted SQL
+identifiers retain their original whitespace. Use the dictionary or JSON output to
+retrieve exact names and the opt-in sample values.
 
 Since Oribi 0.2.0, dictionary and JSON exports use `schema_version: "2"`. Update consumers that expect schema version 1 or depend on the previous Markdown or compact text layout. Use `include_values=True` when callers need local samples and bounds in version 2.
 

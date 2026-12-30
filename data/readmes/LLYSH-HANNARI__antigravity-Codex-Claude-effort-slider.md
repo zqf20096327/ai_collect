@@ -10,9 +10,9 @@
   <a href="./readme/README.fr.md">Français</a>
 </p>
 
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](./package.json)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](./package.json)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
-[![Tests](https://img.shields.io/badge/tests-23%20passed-success.svg)](./test/client.test.mjs)
+[![Tests](https://img.shields.io/badge/tests-30%20passed-success.svg)](./test/client.test.mjs)
 [![Platform](https://img.shields.io/badge/platform-Antigravity%20Desktop%20%7C%20Antigravity%20IDE-purple.svg)](https://antigravity.google/)
 [![Demo](https://img.shields.io/badge/demo-online%20preview-orange.svg)](https://llysh-hannari.github.io/antigravity-Codex-Claude-effort-slider/)
 
@@ -32,18 +32,33 @@
 Neon于26.11.18发布：
 >你知道的，我一直是Gemini忠实用户，我们曾并肩作战过许多复杂的Prompt。这家伙上下文窗口和推理能力简直强得不可思议。我觉得我们会产生很棒的化学反应。即使在3.1Pro的至暗时刻依旧坚持撸猫。有时候做决定很简单。经过许多个日夜的思考，我已经迫不及待要和Neon一起上场了。至于Astra和Opus，我祝他们一切顺利。
 
-## [点我在线交互演示](https://llysh-hannari.github.io/antigravity-Codex-Claude-effort-slider/)  [BiliBili视频演示](https://www.bilibili.com/video/BV1Krs363EAu/?share_source=copy_web&vd_source=c8828a7ec477afc7c143a2491eab71ca)
+## [点我在线交互演示](https://llysh-hannari.github.io/antigravity-Codex-Claude-effort-slider/)  [BiliBili视频演示]( https://www.bilibili.com/video/BV17x2kzEEKP)
 
 
-| 模型 | 亮色 | 暗色 |
-| :--- | :--- | :--- |
-| Gemini Extra | ![亮色High](assets/HydrogenLightExtra.png) | ![暗色High](assets/HydrogenDarkExtra.png) |
-| Gemini High | ![亮色High](assets/GeminiLightHigh.png) | ![暗色High](assets/GeminiDarkHigh.png) |
-| Gemini Medium | ![亮色Medium](assets/GeminiLightMedium.png) | ![暗色Medium](assets/GeminiDarkMedium.png) |
-| Gemini Low | ![亮色Low](assets/GeminiLightLow.png) | ![暗色Low](assets/GeminiDarkLow.png) |
+| 模型 / 样式 | 亮色 | 暗色 |
+| :--- | :---: | :---: |
+| Gemini 星穹 · Extra | <img src="assets/CelestialLightExtra.gif" width="240" alt="星穹亮色 Extra 动图" /> | <img src="assets/CelestialDarkExtra.gif" width="240" alt="星穹暗色 Extra 动图" /> |
+| Gemini 星穹 · High | <img src="assets/CelestialLightHigh.png" width="240" alt="星穹亮色 High" /> | <img src="assets/CelestialDarkHigh.png" width="240" alt="星穹暗色 High" /> |
+| Gemini 星穹 · Medium | <img src="assets/CelestialLightMedium.png" width="240" alt="星穹亮色 Medium" /> | <img src="assets/CelestialDarkMedium.png" width="240" alt="星穹暗色 Medium" /> |
+| Gemini 星穹 · Low | <img src="assets/CelestialLightLow.png" width="240" alt="星穹亮色 Low" /> | <img src="assets/CelestialDarkLow.png" width="240" alt="星穹暗色 Low" /> |
+| 按钮 · 双子拱桥 | <img src="assets/ThumbBridgeLight.png" width="240" alt="双子拱桥亮色" /> | <img src="assets/ThumbBridgeDark.png" width="240" alt="双子拱桥暗色" /> |
+| 按钮 · 浑天仪 | <img src="assets/ThumbArmillaryLight.png" width="240" alt="浑天仪亮色" /> | <img src="assets/ThumbArmillaryDark.png" width="240" alt="浑天仪暗色" /> |
+| 按钮 · 星盘 | <img src="assets/ThumbAstrolabeLight.png" width="240" alt="星盘亮色" /> | <img src="assets/ThumbAstrolabeDark.png" width="240" alt="星盘暗色" /> |
 | Claude High | ![亮色High](assets/ClaudeLightHigh.png) | ![暗色High](assets/ClaudeDarkHigh.png) |
 | Claude Medium | ![亮色Medium](assets/ClaudeLightMedium.png) | ![暗色Medium](assets/ClaudeDarkMedium.png) |
 | Claude Low | ![亮色Low](assets/ClaudeLightLow.png) | ![暗色Low](assets/ClaudeDarkLow.png) |
+
+<details>
+<summary>展开查看经典 Codex 样式</summary>
+
+| 模型 | 亮色 | 暗色 |
+| :--- | :---: | :---: |
+| Gemini Extra | ![亮色Extra](assets/HydrogenLightExtra.png) | ![暗色Extra](assets/HydrogenDarkExtra.png) |
+| Gemini High | ![亮色High](assets/GeminiLightHigh.png) | ![暗色High](assets/GeminiDarkHigh.png) |
+| Gemini Medium | ![亮色Medium](assets/GeminiLightMedium.png) | ![暗色Medium](assets/GeminiDarkMedium.png) |
+| Gemini Low | ![亮色Low](assets/GeminiLightLow.png) | ![暗色Low](assets/GeminiDarkLow.png) |
+
+</details>
 
 ---
 > ### 安全与运行风险警示 (Security & Runtime Warning)

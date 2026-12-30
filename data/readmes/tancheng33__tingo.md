@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://apps.apple.com/app/id6831226378">Try Tingo for iPhone and iPad on the App Store</a></b> · <a href="https://tancheng33.github.io/tingo/ios/en/">iOS guide</a><br>
+  <b><a href="https://apps.apple.com/app/id6831226378">Try Tingo for iPhone and iPad on the App Store</a></b> · <a href="https://tancheng33.github.io/tingo/ios/en/">iOS guide</a> · <a href="https://tancheng33.github.io/tingo/ios/en/voice-memos/">Transcribe an iPhone Voice Memo offline</a><br>
   <sub>iOS 18+ · Optional subscription · Availability varies by region</sub>
 </p>
 

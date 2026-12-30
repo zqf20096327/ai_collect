@@ -64,10 +64,10 @@ Then ask OpenCode for a YouTube transcript; on first use the skill walks you thr
 On claude.ai or Claude Desktop, a connector gives you the same YouTube tools without a terminal or an API key:
 
 1. In Claude, open **Customize > Connectors**, click **+ Add**, then **Add custom connector**.
-2. Paste `https://getyoutubetranscript.com/api/mcp` and click **Continue**.
-3. Choose **OAuth**, click **Add**, and sign in when asked.
+2. Paste `https://getyoutubetranscript.com/api/mcp?signin=1` and click **Continue**. The `?signin=1` at the end makes Claude ask you to sign in.
+3. Claude shows **OAuth** as the sign-in method. Click **Add**, sign in, and click **Allow**.
 
-Then paste a video link and ask about it. [Guide with example questions](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills). ChatGPT Business, Enterprise and Edu workspaces can [connect it too](https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills).
+Then paste a video link and ask about it. [Guide with example questions](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills). ChatGPT can [connect it too](https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills): OpenAI's [pricing page](https://chatgpt.com/pricing/) includes creating plugins on every paid plan it lists, not on Free (read 30 December 2026).
 
 ### Let your agent install the skill
 
@@ -174,7 +174,7 @@ Plans, prices and credits are on the [pricing page](https://getyoutubetranscript
 |---|---|---|
 | `401 MISSING_API_KEY` / `INVALID_API_KEY` | No key sent, or it's wrong/revoked | Confirm `YOUTUBE_TRANSCRIPT_API_KEY` is actually set in your agent's environment, and that it starts with `sk_live_` |
 | `402 PAYMENT_REQUIRED` | Out of credits | Top up or upgrade at the [dashboard](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) — don't retry the same call |
-| `404 VIDEO_UNAVAILABLE` / `TRANSCRIPT_NOT_FOUND` / `TRANSCRIPT_DISABLED` | Video doesn't exist, is private, or has no captions | Confirm the video plays in a real browser first. For a video with no captions, ask again with `mode=auto` for an AI transcript |
+| `404 VIDEO_UNAVAILABLE` / `TRANSCRIPT_NOT_FOUND` / `TRANSCRIPT_DISABLED` | Video doesn't exist, is private, or has no captions | Confirm the video plays in a real browser first. For a video with no captions, ask again with `mode=auto` for an AI transcript. If the answer has `reason` `live_now` or `upcoming`, the stream has not ended: try again after it has |
 | `422 LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcript refused: a live or upcoming stream, over 4 hours, or the audio can't be read | Not charged; nothing to retry |
 | `502 AI_FAILED` | The AI transcript could not be made | Credits were refunded; retry once later |
 | `404 LANGUAGE_NOT_AVAILABLE` | Rare: usually you get the track the video has instead, and `language_code` shows which one | Compare `language_code` with `requested_language`, or omit `language` |

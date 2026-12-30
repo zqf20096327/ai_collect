@@ -10,7 +10,7 @@
 *MCP management console for DeepSeek Harness: live manager status, Settings-backed config.servers CRUD, OAuth actions, health diagnostics, and an isolated tool trial console.*
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `v0.4.0-rc.1`） · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -26,11 +26,11 @@ dsh plugin --profile web add dsh-mcp-panel
 
 ### 装完后第一句试试
 
-> 使用 dsh-mcp-panel 对当前工作区执行一次快速检查并输出结构化摘要。
+> 运行 `/mcp` 查看已配置 MCP 服务器的实时连接状态，或用 `/mcp <server> health` 获取自愈诊断建议。
 
 ## 简介
 
-官方 `@deepseek-ai/dsh-mcp-manager`（0.3 标准 profile）与 `@deepseek-ai/dsh-mcp-client`（旧独立行）是唯一的 MCP 桥接层。`dsh-mcp-panel` 构建在其上，提供面向人眼的控制台与 `/mcp` 诊断命令：优先从 `ctx.mcpManager` 读取实时连接状态与 `mcp-manager/status` 流，支持经官方 **Settings** 编辑 `config.servers`、发起 OAuth 授权/退出、浏览只读 Resources，以及通过官方 `ctx.tools.execute()` 管线试用工具。
+官方 `@deepseek-ai/dsh-mcp-manager`（0.3 标准 profile）与 `@deepseek-ai/dsh-mcp-client`（旧独立行）是唯一的 MCP 桥接层。`dsh-mcp-panel` 构建在其上，提供面向人眼的控制台与 `/mcp` 诊断命令：优先从 `ctx.mcpManager` 读取实时连接状态与 `mcp-manager/status` 流，支持经官方 **Settings** 编辑 `config.servers`、发起 OAuth 授权/退出、浏览只读 Resources，以及通过官方 `ctx.tools.execute()` 管线试用工具；自 `0.8.0` 起新增 MCP Apps（`SEP-1865` / `ui://`）能力探测。
 
 ![dsh-mcp-panel 真实 UI 动图：在 DSH Web GUI 的插件 → MCP 面板展开官方 manager 服务器并查看 2 Tools 工具清单](docs/assets/dsh-mcp-panel-demo-real.gif)
 
@@ -152,7 +152,7 @@ Unknown MCP server "nope" (configured: github)
 | 维度 | 说明 |
 |---|---|
 | **宿主版本** | DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（已于 `v0.4.0-rc.1` 验证，保留 0.2 独立 client 行回退路径；详见 [docs/compatibility.md](docs/compatibility.md)） |
-| **Node.js** | `>=24.9.0 <25 || >=26.13.1`（宿主标准运行线 `^24.22.3 \|\| >=26.13.1`） |
+| **Node.js** | `^24.22.3 || >=26.13.1`（宿主标准运行线 `^24.22.3 \|\| >=26.13.1`） |
 | **运行平台** | Web GUI（Host + 浏览器双面）；插件页覆盖 8 种宿主语言，`/mcp` 支持 5 种输出语言 |
 | **模型兼容** | 任意模型（面板内容永不进入模型上下文；仅 `/mcp` 输出对模型可见） |
 

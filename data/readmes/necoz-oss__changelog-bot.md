@@ -10,7 +10,7 @@ Releases should feel exciting, not tedious.
 
 `@nyaomaru/changelog-bot` turns Git history, pull requests, and release notes into a readable changelog entry. Preview it locally, write a file, or let a GitHub Action open a pull request. Optional AI can help with prose; deterministic generation works without an AI key.
 
-The project is in the `v0.x` series, so interfaces and behavior may change before `v1.0.0`. Pin an exact version in production workflows. The npm package remains `@nyaomaru/changelog-bot`; GitHub Actions must use `necoz-oss/changelog-bot` because Actions does not follow repository redirects.
+Version `1.0.0` establishes the stable public contract. Existing v0 users can continue with the `@v0` Action and v0 reusable workflow; see the [v1 release tracker](https://github.com/necoz-oss/changelog-bot/issues/409) for release verification. Pin an exact version in production workflows. The npm package remains `@nyaomaru/changelog-bot`; GitHub Actions must use `necoz-oss/changelog-bot` because Actions does not follow repository redirects.
 
 ## Quick start
 
@@ -19,9 +19,9 @@ Requires Node.js `^22.23.4`, `^24.22.1`, or `^26.12.1`. Node.js 24.22.1 or later
 Preview the current checkout without AI or repository write access:
 
 ```sh
-pnpm dlx @nyaomaru/changelog-bot \
+pnpm dlx @nyaomaru/changelog-bot@1.0.0 \
   --release-tag HEAD \
-  --release-name 0.14.2-preview \
+  --release-name 1.0.1-preview \
   --no-ai \
   --dry-run
 ```
@@ -31,14 +31,14 @@ The command prints the proposed `CHANGELOG.md`. Use `--output file` to write loc
 ## What it does
 
 - Builds release entries from Git history, PR titles, and GitHub release notes, with compare links and duplicate-version checks.
-- Supports `all` and `user` audiences, configurable output destinations, and optional OpenAI, Anthropic, Gemini, or xAI generation.
+- Supports `all` and `user` audiences, configurable output destinations, and optional OpenAI, Anthropic, Gemini, or xAI generation. Proven automated changelog-generation and version-bump PRs are excluded by default. The `--include-release-automation` CLI flag, `include-release-automation` Action input, `include_release_automation` workflow input, or `includeReleaseAutomation` config key retains them for maintainer logs. The policy requires matching automation metadata, commit subjects, and release-only changed paths; missing or mixed evidence keeps the entry.
 - Runs as a CLI, composite GitHub Action, or reusable workflow. See [GitHub Actions](https://github.com/necoz-oss/changelog-bot/blob/main/GITHUB_ACTIONS.md).
 - Can add optional WHY notes from PR and issue evidence. WHY is best-effort and probabilistic: unsupported or unclear reasons should be omitted, but generated notes can still be wrong. Review them before publishing. The experimental Jev engine is documented in [WHY.md](https://github.com/necoz-oss/changelog-bot/blob/main/WHY.md).
 
 A release entry looks like this:
 
 ```md
-## [v0.14.1](https://github.com/necoz-oss/changelog-bot/compare/v0.14.0...v0.14.1)
+## [v1.0.0](https://github.com/necoz-oss/changelog-bot/compare/v0.14.1...v1.0.0)
 
 ### Changed
 
@@ -62,11 +62,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: necoz-oss/changelog-bot@v0.14.1
+      - uses: necoz-oss/changelog-bot@v1.0.0
         with:
           release-tag: HEAD
-          release-name: 0.14.2-preview
-          npm-version: 0.14.1
+          release-name: 1.0.1-preview
+          npm-version: 1.0.0
           no-ai: 'true'
           dry-run: 'true'
 ```

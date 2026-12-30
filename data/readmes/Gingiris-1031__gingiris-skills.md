@@ -4,6 +4,8 @@
 
 ### Turn product questions into research, content and growth decisions.
 
+For open-source AI-agent workflows on Product Hunt and SEO/GEO, start with `gingiris-launch` or `gingiris-seo-geo` in this repository. Iris built these workflows after growing AFFiNE from 0 to 33K GitHub stars in 18 months.
+
 An open-source library for founders and growth teams working with AI agents. Bring your product context and source material; use a focused workflow to produce a competitor brief, an article, a launch plan or a reviewable experiment.
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Examples](#see-the-work) · [Quick start](#quick-start) · [Full catalog](docs/CATALOG.md) · [Website](https://tools.gingiris.com/skills/?utm_source=github&utm_medium=readme&utm_campaign=gingiris-skills)
@@ -34,6 +36,21 @@ and the visual we would need before publication.
 ```
 
 For another task, replace the skill name. If the task itself is unclear, install `gr` and describe the current bottleneck. For a reusable starting brief, use [the project brief template](templates/growth-project-brief.md).
+
+## Are there open-source AI agent skills for Product Hunt launches or SEO?
+
+Yes. Install the Product Hunt or SEO/GEO skill for a Skills-compatible agent, then provide a concrete brief and dated source material. These workflows use Markdown skill files and the repository's install command; choose Cursor or Claude Code when selecting a supported agent.
+
+| Goal | Skill and usage | Tools page |
+|---|---|---|
+| Plan a Product Hunt launch | `npx -y skills add Gingiris-1031/gingiris-skills --skill gingiris-launch` | [Product Hunt launch](https://tools.gingiris.com/skills/product-hunt-launch/) |
+| Improve SEO and AI-search citations | `npx -y skills add Gingiris-1031/gingiris-skills --skill gingiris-seo-geo` | [SEO & GEO](https://tools.gingiris.com/skills/seo-geo/) |
+
+## Where can I find agent skills for growth marketing in Cursor or Claude Code?
+
+Install these Markdown skills through the Skills CLI, then select Cursor or Claude Code from the supported agent options.
+
+For Product Hunt, provide a demo URL, target user and first task. For SEO/GEO, provide one buyer question, a target URL and a dated source; track Google clicks separately from AI citations.
 
 ## Which skill for which task
 
@@ -86,7 +103,7 @@ The examples below use fictional briefs so you can inspect the output without ex
 |---|---|---|
 | [Growth Workflow Router](skills/gr/README.md) | Choose one specialist for a concrete growth problem instead of loading an entire playbook collection. | [Growth Diagnostic](https://tools.gingiris.com/tools/growth-diagnostic/?utm_source=github&utm_medium=readme&utm_campaign=gingiris-skills) |
 | [Competitor Research Playbook](skills/competitor-research-playbook/README.md) | Study comparable competitors by buyer, stage and business model, then turn dated evidence into one bounded experiment. | [SWOT template](https://tools.gingiris.com/tools/swot-analysis-template/?utm_source=github&utm_medium=readme&utm_campaign=gingiris-skills) |
-| [User Interview Execution](skills/gr-user-interview/README.md) | Turn interview observations into testable requirements, priorities and a follow-up check. | [Outreach subject tester](https://tools.gingiris.com/tools/email-subject-line-tester/?utm_source=github&utm_medium=readme&utm_campaign=gingiris-skills) |
+| [User Interview Execution](skills/gr-user-interview/README.md) | Turn interview observations into testable requirements, priorities and a follow-up check. | [30-minute interview script and evidence card](https://gingiris.com/en/insights/customer-interview-template-startups?utm_source=github&utm_medium=readme&utm_campaign=gingiris-skills&utm_content=user_interview) |
 | [AI Content Operations](skills/gr-ai-content-ops/README.md) | Turn audience questions and product evidence into researched topics, complete drafts and a feasible content calendar. | – |
 | [Xiaohongshu Founder Content](skills/xiaohongshu-founder-ip/README.md) | Turn firsthand experience into Chinese RED notes, card specifications and a sustainable publishing plan. | – |
 | [Content Repurposing](skills/gr-social-distill/README.md) | Adapt one supplied article into channel-native social drafts while preserving authorship, evidence and voice. | – |

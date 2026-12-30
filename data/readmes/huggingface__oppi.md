@@ -16,7 +16,7 @@ and the prompt.
 
 | finding (leaderboard trajectories) | Pi 1.2.0 | oppi |
 |---|---|---|
-| Harnesses that kill background processes fail service tasks: openclaw passes 0–6% vs 45–87% for other harnesses; deepseek-harness `nohup` 2/49 vs `setsid` 19/20 | On timeout, kills the whole process group, background jobs included. A server started with `&` and no redirect dies of SIGPIPE once the call returns (tests: `bg_server_no_redirect`, `timeout_keeps_bg`) | Output goes to a file, not a pipe. On timeout, SIGINT goes to the group, which background jobs ignore, then only what is left of the foreground gets SIGKILL. Servers survive in both tests |
+| Harnesses that kill background processes fail service tasks: openclaw passes 0–6% vs 45–87% for other harnesses; deepseek-harness `nohup` 2/49 vs `setsid` 19/20 | On timeout, kills the whole process group, background jobs included. A server started with `&` and no redirect dies of SIGPIPE once the call returns (tests: `bg_server_no_redirect`, `timeout_keeps_bg`) | Output goes to a file, not a pipe. On timeout, SIGINT goes to the group, which most background jobs ignore (node does not), then only what is left of the foreground gets SIGKILL. Servers survive in both tests |
 | Commands with no time limit eat the budget: one pi `tesseract` call used 1,641 of 1,800 s | No default timeout | 300 s default (`OPPI_BASH_TIMEOUT`), stated in the tool description and the prompt. On timeout the result says what happened and how to get more time or use the background |
 | Truncation side matters: last error in the tail in 66% of long outputs, first error in the head in 33% | Keeps only the last 2,000 lines / 50 KB | Keeps 1/3 head and 2/3 tail of 12,000 chars, cut on line boundaries. The marker gives counts, the saved full-output path, and `grep -n` / `sed -n` hints |
 | Progress bars waste tokens | Every `\r` frame is kept | Each line keeps only the text after its last `\r` |
@@ -47,7 +47,6 @@ oppi is also a Pi package (`package.json`, `pi.extensions`), so an existing Pi i
 ```bash
 pi -e git:github.com/huggingface/oppi           # one run, nothing saved
 pi install --local git:github.com/huggingface/oppi@v0.1.0   # this project only (.pi/settings.json)
-pi install npm:@huggingface/oppi@0.1.0          # once published: npm publish --access public
 ```
 
 oppi replaces Pi's tools and system prompt, so a personal (global) `pi install` changes every Pi session;

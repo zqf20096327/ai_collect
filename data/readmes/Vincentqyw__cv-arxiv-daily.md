@@ -1,4 +1,4 @@
-## Updated on 2026.12.26
+## Updated on 2026.12.28
 > Usage instructions: [here](./docs/README.md#usage)
 
 <details>
@@ -238,7 +238,7 @@
 
 > Showing the latest 200 of 1505 papers, see the [archive](#archive) for all.
 
-<p align=right>(<a href=#updated-on-20261226>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261228>back to top</a>)</p>
 
 ## SFM
 
@@ -447,7 +447,7 @@
 
 > Showing the latest 200 of 1127 papers, see the [archive](#archive) for all.
 
-<p align=right>(<a href=#updated-on-20261226>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261228>back to top</a>)</p>
 
 ## Visual Localization
 

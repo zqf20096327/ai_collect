@@ -16,9 +16,9 @@
   <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"></a>
 </p>
 
-After finishing a book, most readers are stuck scrolling bestseller lists or wading through reviews, hoping something clicks. BookSage AI turns a book someone liked into a ranked list of others worth reading, by weighing what similar readers rated highly against what the book is actually about — its subject, author, and style. Every suggestion **shows the score behind it**, and if it doesn't recognize a title, it returns nothing rather than a fabricated guess. Built and tested to the same standard as **production software**, it's ready to sit inside a bookstore, library, or reading app as a real feature — not a weekend demo.
+After finishing a book, most readers fall back on bestseller lists or reviews. BookSage AI turns one book someone liked into a ranked list of others worth reading, weighing what similar readers rated highly against what the book is about — subject, author, style. For a bookstore or library that is the difference between promoting the same handful of titles and putting **97.8% of the catalog** in front of readers, against the **6.3%** a popularity list ever reaches. Every suggestion **shows the score behind it**, and an unrecognized title returns nothing rather than a guess.
 
-Under the hood, BookSage AI is a decoupled system — a **FastAPI** JSON API served independently from a **React 19** single-page app built with Vite and Tailwind/DaisyUI, talking to it only through a JSON API contract. Its recommendation core fuses a **scikit-learn** k-nearest-neighbors model over a SciPy sparse user-item matrix with a **TF-IDF**/cosine-similarity content model, combined through a configurable weighted-average fusion trained on the 1.1-million-rating Book-Crossing dataset. Both are wrapped in an in-memory **cachetools** TTL cache (no Redis required) and **slowapi** rate limiting, alongside pandas/NumPy preprocessing, pickled model persistence, structured logging, Framer Motion animations, and Docker images for each service orchestrated via docker-compose. A GitHub Actions pipeline enforces 100% backend coverage and a full frontend test suite on every push, so **the codebase can be extended or handed to a new team without the usual leap of faith**.
+Under the hood: a **FastAPI** JSON API and a **React 19** SPA talking only through a JSON contract. The core fuses a **scikit-learn** k-NN model over a SciPy sparse user-item matrix with a **TF-IDF**/cosine content model, blended by configurable weights on the 1.1-million-rating Book-Crossing dataset. A **cachetools** TTL cache and **slowapi** rate limiting front it, serving hybrid requests at **~18 ms p50**. Against a leakage-free held-out split the hybrid scores **+54.7% NDCG@10 over a popularity baseline** — full numbers in [Model Evaluation](#model-evaluation).
 
 <div align="center">
   <video src="https://github.com/user-attachments/assets/648d13d4-12d7-4fbe-95ca-a7684430016f" width="100%" controls>
@@ -81,6 +81,40 @@ Under the hood, BookSage AI is a decoupled system — a **FastAPI** JSON API ser
 
 ---
 
+## **Model Evaluation**
+
+Leave-one-out, item-to-item, single seed · 727 test users · held-out interactions removed before retraining · seed 42
+Full report: [`reports/EVALUATION.md`](reports/EVALUATION.md) · raw numbers: `reports/evaluation_results.json`
+
+
+### Results (K = 10)
+
+| Model | NDCG | HitRate (= Recall) | MRR (= MAP) | Catalog coverage | Personalization |
+|---|---|---|---|---|---|
+| Random (baseline) | 0.0080 | 0.0151 | 0.0058 | 100.0% | 0.993 |
+| Popularity (baseline) | 0.0338 | 0.0660 | 0.0242 | 6.3% | 0.532 |
+| Content-based (TF-IDF) | 0.0494 | 0.0770 | 0.0408 | 97.6% | 0.987 |
+| Collaborative (item-KNN) | 0.0432 | 0.0770 | 0.0330 | 96.9% | 0.989 |
+| **Hybrid (0.6 CF / 0.4 CB)** | **0.0523** | **0.0853** | **0.0423** | **97.8%** | **0.989** |
+
+Hybrid vs popularity baseline: **+54.7% NDCG@10** · vs random: **6.5x**
+
+### Hybrid weight sweep (NDCG@10)
+
+| CF / CB | 1.0 / 0.0 | 0.8 / 0.2 | 0.6 / 0.4 | 0.5 / 0.5 | 0.2 / 0.8 | 0.0 / 1.0 |
+|---|---|---|---|---|---|---|
+| NDCG@10 | 0.0432 | 0.0502 | 0.0523 | **0.0532** | 0.0513 | 0.0494 |
+
+### Latency (cache bypassed, 200 requests / method)
+
+| Method | p50 | p95 | p99 |
+|---|---|---|---|
+| Content-based | 2.63 ms | 10.08 ms | 12.45 ms |
+| Collaborative | 12.01 ms | 23.29 ms | 38.97 ms |
+| Hybrid | 18.06 ms | 34.31 ms | 65.17 ms |
+
+---
+
 ## **Project Structure**
 
 ```
@@ -113,7 +147,13 @@ BookSage-AI/
 │   │   │   ├── final_rating.pkl
 │   │   │   ├── tfidf_vectorizer.pkl
 │   │   │   └── title_to_idx.pkl
+│   │   ├── evaluation/          # Offline evaluation harness
+│   │   │   ├── evaluator.py     # Leave-one-out split, model comparison, sweep
+│   │   │   ├── metrics.py       # NDCG, HitRate, MRR, coverage, personalization
+│   │   │   ├── report.py        # Renders results as Markdown
+│   │   │   └── __init__.py
 │   │   ├── services/            # Recommendation engine components
+│   │   │   ├── catalog_index.py # Positional title lookup over the catalog
 │   │   │   ├── collaborative_model.py
 │   │   │   ├── content_model.py
 │   │   │   ├── data_loader.py
@@ -122,17 +162,20 @@ BookSage-AI/
 │   │   │   ├── model_manager.py
 │   │   │   ├── recommendation_engine.py
 │   │   │   └── __init__.py
+│   │   ├── evaluate.py          # CLI: python -m app.evaluate
 │   │   ├── main.py              # Application entry point (FastAPI)
 │   │   └── train_models.py      # Script to retrain recommendation models
 │   ├── tests/                   # Backend testing suite
 │   │   ├── conftest.py
 │   │   ├── test_cache.py        # TTL cache unit tests
+│   │   ├── test_catalog_index.py
 │   │   ├── test_collaborative_model.py
 │   │   ├── test_config.py
 │   │   ├── test_content_model.py
 │   │   ├── test_data_loader.py
 │   │   ├── test_data_preprocessor.py
 │   │   ├── test_endpoints.py    # API endpoint tests (100% coverage)
+│   │   ├── test_evaluation_metrics.py
 │   │   ├── test_hybrid_model.py
 │   │   ├── test_logger.py
 │   │   ├── test_model_manager.py
@@ -170,6 +213,10 @@ BookSage-AI/
 |
 ├── notebooks/                   # Research and experimental notebooks
 │   └── experiment.ipynb         
+|
+├── reports/                     # Generated evaluation output
+│   ├── EVALUATION.md            # Full evaluation report
+│   └── evaluation_results.json  # Raw metric values
 |
 ├── .gitignore                   # Project-wide ignore rules
 ├── app.png                      # Demo picture
@@ -209,6 +256,14 @@ graph TD
     end
     
     G --> K[Model Persistence - Pickle Serialization]
+
+    subgraph Offline Evaluation
+        N[Leave-One-Out Split - held-out ratings removed] --> O[Retrain CF + CB on train split]
+        O --> P[Compare vs Random and Popularity baselines]
+        P --> Q[NDCG, HitRate, MRR, Coverage, Personalization, Latency]
+        Q --> R[reports/EVALUATION.md + evaluation_results.json]
+    end
+    B --> N
 ```
 
 ---

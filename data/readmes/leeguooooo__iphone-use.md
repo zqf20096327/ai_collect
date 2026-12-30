@@ -67,6 +67,7 @@ Community bug reports and feature requests remain welcome on GitHub. Please keep
 - **Honest results.** Every action reports whether it was applied, not sent, or unknown, and whether a retry is safe. Taps on covered elements are refused, not passed off as done.
 - **Replayable flows.** A task done once becomes a flow that replays in one call, with no model and no tokens.
 - **Remote control for people, too.** Drive the phone yourself from a browser or another iPhone, on the LAN or from anywhere: a live H.264 screen, mouse and keyboard, and pairing by QR code. Agents and people share one phone without stepping on each other ([details](#remote-control-for-people)).
+- **Phones on other computers.** An agent here can drive a phone connected to another Mac by name, `macmini/i13`, after one `iphone-use hosts add` ([details](docs/guide.md#let-agents-drive-phones-on-another-computer)).
 - **Watch the agent live.** The phone's screen shows in the agent host's side panel (where MCP Apps is supported), in a browser, or in the iOS app.
 - **Nothing on the Mac moves.** It never touches the Mac's screen, cursor or focus.
 
@@ -81,6 +82,8 @@ Run my app's login test on the real phone and tell me which step fails.
 ```
 
 The agent finds an app by its name (`launch_app {"app": "Health"}`) and types long text (up to 20,000 characters) in one step. It can read a list across pages and say whether it reached the end.
+
+**Reading a message is one thing, answering for you all evening is another.** iphone-use acts when you ask. To have chats answered while you are away, look at [Shikigami](https://github.com/leeguooooo/shikigami): it runs on the Mac, needs no phone, and answers Lark and WeChat from your own account, with DingTalk, Slack, Telegram and WhatsApp on trial. WeChat may penalise accounts that reply automatically, so keep an important one out of it.
 
 ## How it works
 
@@ -146,7 +149,7 @@ The same daemon that serves agents lets you drive the phone yourself:
 - **From a browser.** The live screen arrives as H.264 encoded on the phone: native resolution at about 50 fps on the LAN, and a lighter mode for slow links. Click to tap, drag to swipe, hold to long-press, scroll with the wheel or trackpad. Type straight into the phone with your input method, and ⌘V pastes. The Controls panel lists the screen's elements so you can tap by label, and the Flow panel records what you do as a replayable flow. The page follows your browser's language (English or Chinese), with a switch in the sidebar.
 - **From another iPhone.** Download [Phone Use Remote from the App Store](https://apps.apple.com/app/id6818495822) and scan the QR code on your Mac’s iphone-use page. You can watch the live screen, tap, swipe, and type on the connected iPhone, or try the built-in demo before pairing. For the self-signed build, use `iphone-use setup-app`. With a paid developer team, that build can also control its own phone without a Mac ([setup guide](docs/guide.md#install-the-app)).
 - **Screens hidden from capture.** Banking and payment apps black out screen capture; there you see a live wireframe of the screen's elements instead of a blank picture, and you can still tap through it.
-- **From any network.** `iphone-use remote tailscale on` puts the phone on your tailnet as its own device (no Tailscale app needed on the Mac), and `iphone-use remote cloudflare on` opens a Cloudflare Tunnel; then browse to the address it prints, scan `iphone-use remote pair` with the app, or point agents at it, over cellular or any Wi-Fi ([details](docs/guide.md#control-from-anywhere-tailscale--cloudflare-tunnel)).
+- **From any network.** `iphone-use remote tailcat on` lets the phones you paired connect from anywhere: scan once, no account and no VPN app. For browsers and agents, `iphone-use remote tailscale on` puts the phone on your tailnet as its own device (no Tailscale app needed on the Mac), and `iphone-use remote cloudflare on` opens a Cloudflare Tunnel; then browse to the address it prints, scan `iphone-use remote pair` with the app, or point agents at it, over cellular or any Wi-Fi ([details](docs/guide.md#control-from-anywhere-tailscale--cloudflare-tunnel)).
 - **No collisions.** A phone has one owner at a time. While you are in control, an agent waits or is told who holds the phone, and the reverse is true too.
 
 Nothing on the Mac moves while you do it: no window takes focus and the cursor stays put.
@@ -157,6 +160,9 @@ MCP calls can choose an installed local instance with `instance:"i13"` (includin
 `phone_status` and input tools); `phone_instances` lists them without reconnecting.
 Omit it to keep the configured daemon. Missing instances fail without selecting a
 different phone. See [per-call instance routing](crates/mcp/README.md#selecting-an-installed-instance-per-call).
+
+For a multi-phone preview, use `phone_thumbnails {"instances":["default","macmini/i13"]}`.
+It only returns cached frames. A phone with no recent image stays blank and asleep.
 
 To save a screenshot on the phone for use in another app, call
 `phone_shortcut {"name":"save_screenshot"}`. It requests an iOS system capture

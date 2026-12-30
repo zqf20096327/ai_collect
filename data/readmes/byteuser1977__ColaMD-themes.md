@@ -128,14 +128,14 @@ After installation, open a `.md` file and run **ColaView MD: Show Preview** from
 
 ### PPT PDF (v0.7.0+)
 
-- **`ppt <input>`** — one-shot: markdown → deck markdown → contract check → **16:9 slide PDF** → PDF-01…06 content check. Stops on the first failure with an actionable reason; `--md-only` stops after the deck
+- **`ppt <input>`** — one-shot: markdown → deck markdown → contract check → **16:9 slide PDF** → PDF-01…07 content check. Stops on the first failure with an actionable reason; `--md-only` stops after the deck; `--tagged` emits a tagged (accessible) PDF
 - **`export-slides <deck.md>`** — print an existing deck on the platform's slide sheets (deck chrome, hero centering, page breaks) at 1440×810pt (a 1920×1080 design space, same scale as presenting since 2.8.0). Pages that would overflow are scaled back onto one sheet by the platform's whole-page zoom, so PDF page count always equals deck page count
 - Requires `@bytechain.cn/colamd@^2.8.5` whose lib entry exposes the slide export API; older platforms fail with the exact upgrade command
 
 ### HTML / PDF Export
 
 - **`export-html`** — render Markdown to a standalone HTML document with theme CSS embedded, Mermaid diagrams and KaTeX math fully rendered
-- **`export-pdf`** — render Markdown to PDF via Puppeteer (Chromium); theme colors are preserved with `print-color-adjust: exact`. **Every export is content-checked afterwards (v0.6.2)** — paper size, page count, blank pages and deck chrome (PDF-01…06) — and a standalone `check-pdf` command inspects any existing PDF; slide decks enforce 16:9 paper (1440×810pt) and deck-page-count parity
+- **`export-pdf`** — render Markdown to PDF via Puppeteer (Chromium); theme colors are preserved with `print-color-adjust: exact`. **Every export is content-checked afterwards** — paper size, page count, blank pages, deck chrome and tagged structure (PDF-01…07) — and a standalone `check-pdf` command inspects any existing PDF; slide decks enforce 16:9 paper (1440×810pt) and deck-page-count parity. `--tagged` produces a tagged (accessible) PDF with `/MarkInfo` and `/StructTreeRoot` (headings, lists, tables, links), normalized with pdf-lib
 - **`export`** — batch export multiple files or entire directories to HTML, PDF, or both at once (`--format html,pdf` renders both artifacts in a single renderer/browser lifecycle)
 - **Token-saving exports (v0.5.8+, default on)** — when the source markdown contains no math (`$$`, `$...$`, `\(..\)`, `\begin{..}`), the inlined base64 KaTeX math fonts (≈96% of the embedded CSS) are stripped from the export artifact, shrinking a typical export from ~1.5 MB (~400k tokens) to ~57 KB (~15k tokens) — ideal when an AI/LLM agent reads the output back. Math documents keep their fonts automatically; `--keep-fonts` forces full font embedding. Money mentions like `$1.5M` are correctly ignored by the math detector
 - Powered by `@bytechain.cn/colamd/renderer` (2.x library build, requires `@bytechain.cn/colamd@^2.8.5`) — the same CM6 editor as the app runs headless via Puppeteer. Theme CSS is consumed directly as `:root` declarations, `buildExportHTML({ title })` serializes only contract live variables, and mermaid diagrams (Pele SVG) / KaTeX math stay fully rendered offline. Built-in theme names resolve their local contract CSS first. Generated themes target the **2.8.5 contract** (variable set unchanged since 2.7.7), so they carry over unchanged.
@@ -183,7 +183,7 @@ Handlebars-powered template produces ColaMD 2.7.13 contract CSS (≤300 lines):
 
 Full MCP server for AI-native integration — connect ColaMD-themes to Chatbox, Cursor, Claude Desktop, Continue, and all MCP-compatible clients.
 
-- **20 MCP tools** covering theme extraction, export, validation, and management
+- **22 MCP tools** covering theme extraction, export, validation, and management
 - **Stdio transport** — zero network config, direct process communication
 - **Chinese theme name support** — non-ASCII names handled via smart path resolution
 
@@ -195,6 +195,7 @@ Full MCP server for AI-native integration — connect ColaMD-themes to Chatbox, 
 | | `extract_from_design_md` | Theme from a DESIGN.md file |
 | | `extract_auto` | Auto-detect source |
 | Management | `list_themes` | List all themes |
+| | `apply_theme` | Switch current theme by id and persist selection |
 | | `validate_theme` | Validate theme rules |
 | | `check_fonts` | Check font availability |
 | | `set_theme` | Register custom theme |
@@ -204,11 +205,12 @@ Full MCP server for AI-native integration — connect ColaMD-themes to Chatbox, 
 | | `export_docx` | Markdown to DOCX (Word) |
 | | `export_pptx` | Markdown / deck to PPTX (16:9 slides) |
 | | `export_design_md` | Theme → DESIGN.md (27 tokens + prose) |
+| | `export_document` | Markdown content → PDF / DOCX / PPTX (shared with DSH native tools) |
 | | `export_batch` | Batch export |
 | Slides | `ppt` | One-shot: Markdown → deck → 16:9 PDF |
 | | `to_slides` | Markdown → deck markdown |
 | | `export_slides` | Deck markdown → 16:9 PDF |
-| | `check_pdf` | PDF content checks (PDF-01…06) |
+| | `check_pdf` | PDF content checks (PDF-01…07, incl. tagged structure) |
 
 ### Multi-Agent Skill
 
@@ -260,12 +262,13 @@ To customize: edit `skills/colamd-themes/SKILL.md`, then run `npm run build:skil
 
 ### DSH Plugin (dsh-market)
 
-The package is also a **DSH (DeepSeek Harness) plugin bundle** installable from dsh-market. Inside a DSH profile it ships four kinds of capability at once:
+The package is also a **DSH (DeepSeek Harness) plugin bundle** installable from dsh-market. Inside a DSH profile it ships five kinds of capability at once:
 
 1. **Agent skill** — the bundled `colamd-themes` skill (theme extraction / validation / slides / export), registered with the Harness `skills` service
 2. **UI integration** — a composer theme chip, a sidebar preview tab, an in-place Markdown renderer with slide mode, file export and a fullscreen present window
 3. **Slash commands** — `/theme` and `/export` in the DSH composer (registered when the host exposes `ctx.commands`, silently skipped on older hosts)
-4. **CLI bins** — `colamd-themes` / `cthemes`, available to profile agents after install
+4. **Native tools** — `list_themes`, `apply_theme`, and `export_document` for the DSH model (registered when the host exposes `ctx.tools`, silently skipped on older hosts)
+5. **CLI bins** — `colamd-themes` / `cthemes`, available to profile agents after install
 
 Install from a DSH profile (once published to npm): add `@bytechain.cn/colamd-themes` through the dsh-market UI, or run `dsh plugin --profile <name> add @bytechain.cn/colamd-themes`.
 
@@ -274,7 +277,8 @@ Install from a DSH profile (once published to npm): add `@bytechain.cn/colamd-th
 | Piece | File | Role |
 |------|------|------|
 | Plugin contract | [`cordis.patch.yml`](cordis.patch.yml) | `package.json` declares `dsh.bundle.patch`; the patch inserts the `colamd-themes` Cordis entry into the profile composition |
-| Host entry | [`src/dsh-plugin.ts`](src/dsh-plugin.ts) | Exports the Cordis protocol (`name` / `inject: ["skills", "webServer"]` / `apply`). Registers the bundled `skills/colamd-themes/SKILL.md` via `ctx.skills.registerProvider` (same provider protocol as the bundled dsh-ppt plugin), mounts the HTTP routes below on the Harness `webServer` service, and registers the `/theme` and `/export` slash commands when the host exposes `ctx.commands` (defensive probe, not part of hard `inject` — older hosts skip commands silently). If a service is unavailable the entry only warns — the skill registration and the CLI bins keep working |
+| Host entry | [`src/dsh-plugin.ts`](src/dsh-plugin.ts) | Exports the Cordis protocol (`name` / `inject: ["skills", "webServer"]` / `apply`). Registers the bundled `skills/colamd-themes/SKILL.md` via `ctx.skills.registerProvider` (same provider protocol as the bundled dsh-ppt plugin), mounts the HTTP routes below on the Harness `webServer` service, registers the `/theme` and `/export` slash commands when the host exposes `ctx.commands`, and registers the `list_themes` / `apply_theme` / `export_document` native tools when the host exposes `ctx.tools` (defensive probes, not part of hard `inject` — older hosts skip commands/tools silently). If a service is unavailable the entry only warns — the skill registration and the CLI bins keep working |
+| Shared agent tools | [`src/theme-agent-tools.ts`](src/theme-agent-tools.ts) | Single implementation of catalog listing, theme selection persistence, and markdown export shared by the DSH native tools, the `/theme` + `/export` slash commands, and the MCP server (`list_themes` / `apply_theme` / `export_document`), so the integrations never drift apart |
 | Client entry | [`client/client.js`](client/client.js) | Hand-written client bundle (`dsh.client` in `package.json`, no build step, React only). Mounts three seats: the composer theme chip (`conversation.input.left`), the `colamd-themes-preview` sidebar tab (`sidebar.right.pane.tab`) and the document toolbar chips (`sidebar.right.tab.document` / `sidebar.right.tab.document.action`) |
 | Theme catalog | [`src/dsh-theme-catalog.ts`](src/dsh-theme-catalog.ts) | Parses `themes/*.css` banner comments and `:root` seed colors into catalog entries (title / subtitle / tone / accent temperature / tokens); 15 s TTL cache with in-flight dedup — a broken stylesheet never takes the catalog down |
 | Preview renderer | [`src/dsh-preview.ts`](src/dsh-preview.ts) | Self-contained Markdown→HTML renderer plus a standalone document template, a shadow-DOM fragment renderer and the slide deck renderer. Previews need no `@bytechain.cn/colamd` at runtime; theme CSS is fully isolated inside an iframe or shadow root and never touches the app DOM |
@@ -301,7 +305,15 @@ Install from a DSH profile (once published to npm): add `@bytechain.cn/colamd-th
 - **Slash commands (v0.8.29+)** — when the host exposes `ctx.commands`, the plugin registers `/theme` and `/export`:
   - `/theme <id>` switches the current theme and persists the selection to `~/.colamd-themes/dsh-ui.json`; `/theme list` returns every catalog theme (`id — title`, marking the current one); unknown ids, missing arguments or missing commands return readable bilingual errors.
   - `/export <pdf|docx|pptx|slides>` exports the most recently previewed/exported document (cached on the host from the latest `/render`, `/present` or `/export` request) with the current theme into `~/.colamd-themes/exports/` and returns the output path. It reuses the same export pipeline as `POST /export` (`slides` maps to the 16:9 slide PDF, `pptx` to slide PPTX); with no loaded document, an invalid format or missing Chromium for PDF it returns a readable error instead of throwing.
-  - The UI re-syncs `/selection` when the window regains focus, so `/theme` takes effect in an already-open DSH window without a reload. Older hosts without `ctx.commands` simply skip command registration.
+  - The UI re-syncs `/selection` when the window regains focus, so `/theme` takes effect in an already-open DSH window without a reload.
+  - Host requirement: slash commands need a DSH build that exposes `ctx.commands`. `engines.dsh` covers `>=0.3.0-rc.1 <0.4.0-0` (the `dsh-commands` service is byte-identical from `0.3.0-rc.1` through `0.3.0-rc.4`); hosts that lack `ctx.commands` still skip registration silently.
+- **Native tools (v0.8.30+)** — when the host exposes `ctx.tools`, the plugin registers three model-callable tools through `ctx.tools?.register(defineTool(...))`:
+  - `list_themes` — returns the live catalog as `{ ok, count, selected, themes: [{ id, title, tone, group }], message }` and renders a readable `id — title [tone/group]` list marking the current selection. Optional `themesDir` overrides the bundled catalog.
+  - `apply_theme` — takes a required `id`, validates it against the catalog, persists the selection to `~/.colamd-themes/dsh-ui.json`, and returns `{ ok, id, title, tone, group, message }`; unknown ids return `ok: false` with a readable bilingual error.
+  - `export_document` — takes `format` (`pdf` / `docx` / `pptx`), optional `mode` (`document` / `slides`, default `document`; `pptx` defaults to `slides`), `markdown`, and optional `title`; exports with the current theme into `~/.colamd-themes/exports/` and returns `{ ok, format, mode, theme, title, filename, path, message }`. `pptx` requires `slides`, `docx` requires `document`, and empty markdown / missing Chromium return `ok: false` with readable hints.
+  - Tool schemas are fixed (name / description / parameters do not embed the theme list, preserving KV-cache prefixes); all three tools share `src/theme-agent-tools.ts` with the MCP server, which now exposes the same `list_themes` / `apply_theme` / `export_document` tools (22 MCP tools total).
+  - Registration is defensive: `tools` is not part of hard `inject`, missing `tools` services skip silently, registration failures warn and leave routes/skills/commands intact, and tool disposers are cleaned up by `apply()`. `@deepseek-ai/dsh-tools` is dynamically imported; when the host package is not resolvable from the plugin install (profile installs), a built-in schema compiler equivalent to `defineTool` is used.
+  - Host requirement: native tools need a DSH build exposing `ctx.tools`. `engines.dsh` covers `>=0.3.0-rc.1 <0.4.0-0` (the `dsh-tools` service is byte-identical from `0.3.0-rc.1` through `0.3.0-rc.4`); hosts that lack `ctx.tools` still skip registration silently.
 
 #### HTTP API
 
@@ -320,8 +332,8 @@ All routes are mounted `exact` under `/api/bytechain/colamd-themes` on the Harne
 
 #### Compatibility
 
-- **Runtime compatibility** — `engines.dsh` explicitly declares `>=0.2.0-rc <0.4.0-0`, which the official DSH install gate evaluates first (prereleases included, so 0.3.0 alpha/rc/stable all pass) and leaves standalone `npm install` unaffected. The window already covers the latest published builds as of 2026-12-26: `0.3.0-rc.4` (npm `latest`, Bash tool parameter compatibility) and `0.3.0-rc.5` (npm `next`, pwsh tool parameter compatibility + foreground-to-background status display). `0.4.0-alpha.1` (2026-12-23) is intentionally excluded until the 0.4.0 line stabilises — its Cordis / Agent breaking changes do not touch the surface this plugin consumes, and the host entry's fault-tolerance degrades cleanly on future drift. `@deepseek-ai/dsh-skill` remains an *optional* peer covering the same 0.2.0-rc → 0.4.0 window (`^0.2.0-rc || … || ^0.3.0-alpha || >=0.2.0 <0.4.0-0`) as a fallback for older gates/markets that only read `peerDependencies`
-- **Backward compatibility** — the runtime consumes only the stable `BUNDLED_SKILL_RANK` constant, and the host entry's `apply()` tolerates skills-service protocol drift (warning instead of a broken profile load)
+- **Runtime compatibility** — `engines.dsh` covers `>=0.3.0-rc.1 <0.4.0-0`, the window that supports slash commands and native tools (the `dsh-commands`, `dsh-tools`, `dsh-skill` and `dsh-host-webserver` host packages are byte-identical from `0.3.0-rc.1` through `0.3.0-rc.4`); the official DSH install gate evaluates `engines.dsh` first (prereleases included, so `0.3.0-rc.1` … `0.3.0-rc.5` / stable `0.3.x` pass) and leaves standalone `npm install` unaffected. DSH `0.2.x` and `0.3.0-alpha.1` and earlier are no longer accepted by the DSH install gate. `0.4.0-alpha.1` (2026-12-23) is intentionally excluded until the 0.4.0 line stabilises — its Cordis / Agent breaking changes do not touch the surface this plugin consumes, and the host entry's fault-tolerance degrades cleanly on future drift. `@deepseek-ai/dsh-skill` remains an *optional* peer covering the wider 0.2.0-rc → 0.4.0 window (`^0.2.0-rc || … || ^0.3.0-alpha || >=0.2.0 <0.4.0-0`) as a fallback for older gates/markets that only read `peerDependencies`
+- **Backward compatibility** — the runtime consumes only the stable `BUNDLED_SKILL_RANK` constant, and the host entry's `apply()` tolerates skills-service protocol drift plus optional `ctx.commands?.register` / `ctx.tools?.register` probes (warning or silent skip instead of a broken profile load)
 - **Platform compat layer** — [`src/compat.ts`](src/compat.ts) probes the installed `@bytechain.cn/colamd` version and its `themes/contract.json` for contract drift, and the renderer verifies the export API surface at init; platform upgrades are diagnosed clearly at `cthemes validate`/export time instead of failing cryptically
 - **Bundle contents** — `dist/` (CLI + host entry + preview/slide renderers + OOXML writers), `client/` (client bundle), `themes/` (57 contract CSS theme files plus 12 ColaMD built-in themes under `themes/core/`, all passing `validate`), `skills/` (bundled skill), `cordis.patch.yml`
 
@@ -530,12 +542,12 @@ cthemes set-theme my-brand --remove
 | `extract <source>` | Auto-detect source type (local HTML / URL / .docx / .pdf / DESIGN.md) and extract theme |
 | `export-design-md [theme]` | Export a theme as DESIGN.md (27 live variables + prose for AI coding agents) |
 | `to-slides <input>` | Convert a Markdown document into slide-deck Markdown (auto-inferred layouts) |
-| `ppt <input>` | One-shot: deck markdown + validated 16:9 slide PDF (PDF-01…06 checked) |
+| `ppt <input>` | One-shot: deck markdown + validated 16:9 slide PDF (PDF-01…07 checked; `--tagged` for accessible PDF) |
 | `export-slides <input>` | Export a deck markdown → 16:9 slide PDF (1440×810pt) |
 | `color-systems` | List 15 built-in color systems |
 | `list` | List all generated themes |
 | `validate <file>` | Validate a theme CSS (2.8 contract + paradigm + slide token rules), a slides markdown file (directive contract), or a DESIGN.md file (`DESIGN-01`…`05`); with a platform compat report |
-| `check-pdf <file>` | Content-check an exported PDF: paper size, page count, blank pages, deck chrome (PDF-01…06); `-d <deck.md>` enables slide parity checks |
+| `check-pdf <file>` | Content-check an exported PDF: paper size, page count, blank pages, deck chrome, tagged structure (PDF-01…07); `-d <deck.md>` enables slide parity checks, `--tagged` requires structure tags |
 | `doctor [--json]` | Self-check Node, dist stamp, ColaMD contract, Chromium, theme fonts and config |
 | `preview <input>` | Local live preview server with theme switching and auto refresh (`-p/--port`, `-t/--theme`) |
 | `set-theme <name>` | Set, register, or remove export themes |
@@ -585,6 +597,7 @@ cthemes set-theme my-brand --remove
 | `--deck-brand/-title/-meta/-logo` | Deck chrome fields |
 | `--no-adapt` | Keep author content verbatim |
 | `--md-only` | Stop after the deck markdown (skip the PDF) |
+| `--tagged` | Produce a tagged (accessible) PDF with `/MarkInfo` + `/StructTreeRoot` |
 | `--json` / `--verbose` | One-line JSON result / detail lines |
 
 ### Export options
@@ -597,6 +610,7 @@ cthemes set-theme my-brand --remove
 | `--format` | Batch format: `html`, `pdf`, or a comma-separated combo like `html,pdf` (default: `html`) |
 | `--format` | PDF page size: `A4`, `Letter`, `A3` (default: `A4`) |
 | `--keep-fonts` | Keep inlined base64 math fonts (default strips them when the source has no math) |
+| `--tagged` | Produce a tagged (accessible) PDF with `/MarkInfo` + `/StructTreeRoot` (heading hierarchy / lists / tables / links; off by default) |
 
 ## How It Works
 

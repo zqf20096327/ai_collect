@@ -1,88 +1,107 @@
 <h1 align="center">AI play Clash</h1>
 
-<p align="center"><strong>One small neural network learns to attack in Clash of Clans: first by copying, then from its own battles.</strong><br>It attacks villages it never learned from, alone, without knowing where the traps are.</p>
+<p align="center"><img src="docs/images/attack.gif" width="760" alt="A simulated attack played by the model on a square, symmetrical Town Hall 14 village, seen from above. The army comes in from the bottom, takes the centre, then the rest. Nothing is left standing after 81 seconds. Three stars, 100 % destroyed, and the four heroes alive"></p>
+<p align="center"><sub>Played by our neural network earlier in its training, on a village it never learned from. Chosen among 83 of its attacks there.</sub></p>
 
-<p align="center"><img src="docs/images/attack.gif" width="760" alt="A simulated attack played by the network on a square, symmetrical Town Hall 14 village, seen from above. The army comes in from the bottom, takes the centre, then the rest. Nothing is left standing after 81 seconds: three stars, 100 % destroyed, and the four heroes alive"></p>
-<p align="center"><sub><strong>Played by the network itself, on a village it never learned from</strong>, as it was after 301,012 battles of its own. Chosen among 83 attacks it played on this village for this picture, 56 of them with three stars. Simulated, and drawn by our own code.<br>Red: defences. Blue dots: the army. Yellow dots: heroes. Circles: spells. Letters: short names of buildings and heroes.</sub></p>
+<p align="center"><strong>One small neural network learns to attack in Clash of Clans.</strong><br>It plays alone, without knowing where the traps are, in battles simulated by <a href="https://github.com/NathanNT/clash-battle-engine">Clash Battle Engine</a>.</p>
 
-<p align="center"><a href="README.fr.md">Français</a> · <a href="paper/">The paper</a> · <a href="docs/exam.md">Draw your own examination</a> · <a href="docs/player.md">Write a player</a> · <a href="DISCLAIMER.md">Disclaimer</a></p>
+<p align="center"><a href="README.fr.md">Français</a> · <a href="docs/results.md">All the results</a> · <a href="paper/">The paper</a> · <a href="DISCLAIMER.md">Disclaimer</a></p>
 
-<p align="center"><strong>The network learns to attack with <a href="https://github.com/NathanNT/clash-battle-engine">Clash Battle Engine</a></strong>: its battles are simulated offline by the game's own combat engine.</p>
+<h3 align="center">80 % of its attacks destroy the whole village, at equal level</h3>
 
-## How well does it play?
+<p align="center"><sub>512 simulated attacks, one attempt each, hidden traps, villages it never learned from. An army that players really use, against a village of the same Town Hall. 93 % take at least two stars. This is the easiest level of our examination, and our scripts do as well there.</sub></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/numbers-dark.svg"><img src="docs/images/numbers-light.svg" width="760" alt="Standard level, an ordinary attack: 80 % three stars, 93 % two stars or more, 2.73 stars on average out of 3"></picture></p>
+## On the whole examination
 
-<p align="center"><strong>Over the whole examination, hard levels included, it beats our scripts: 63.2 % of three stars, against 59.4 % and 58.6 %.</strong><br>58.6 % is for the scripts it learned from, 59.4 % for the same ones, improved since. Both leads are now beyond the margin of error.</p>
+**It wins 63.2 % of 2,048 attacks, and more than one in four is very hard.** An attack is won when nothing is left standing, which the game calls three stars.
 
-<p align="center">At the Standard level, an army as players use it attacks a village of the same Town Hall that the network never learned from.<br>One attempt, no rehearsal, traps hidden. On average, 97.2 % of the village is destroyed.</p>
+<div align="center">
 
-<p align="center"><sub>512 simulated attacks. Standard is one of the five levels of the examination below, and the easiest. 95 % intervals: 76 to 83 % for three stars, 90 to 96 % for two stars or more.</sub></p>
+| What it faces | Attacks | The scripts | The model | The model + 32 simulations |
+|:---|---:|---:|---:|---:|
+| **Ordinary**, an army and a village of the same level | 512 | 80 % | 80 % | **90 %** |
+| **Varied**, a changed army or castle | 673 | 74 % | 79 % | **85 %** |
+| **Unfamiliar**, an army made up by a program | 295 | 63 % | 71 % | **81 %** |
+| **Hard**, a village one Town Hall above | 328 | 20 % | 24 % | **36 %** |
+| **Ranked**, the Legend League, with stronger defences and weaker heroes | 240 | 17 % | 28 % | **37 %** |
+| **All** | **2,048** | **58.6 %** | **63.2 %** | **72.1 %** |
 
-**A single network does all of this.** It has 4 million parameters, and plays the 90 armies it learned, from Town Hall 4 to 19. With new armies, composed by a program, it still gets 71 % of three stars.
+</div>
 
-> [!NOTE]
-> **Training in progress.** These are its best results so far, read on 29 December 2026. They will change. The next step, rehearsing each attack in the simulator before playing it, is in progress and not counted here.
+<p align="center"><sub>Last column, up to 32 tries in the simulator before the one attack that counts. The scripts help there.</sub></p>
 
-## The whole examination
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/bars-dark.svg"><img src="docs/images/bars-light.svg" width="380" alt="The model with 32 simulations, 72.1 % of three stars. The model after 750,000 battles, 63.2 % of three stars. The scripts it learned from, 58.6 %."></picture></p>
+<p align="center"><sub>Training did not do it alone. On 29 December, we added a small part that shows the model where its heroes fell.</sub></p>
 
-<h3 align="center">Five levels, from ordinary to very hard. Its best score: 63.2 % of three-star attacks. The scripts: 58.6 %</h3>
+The model leads by 4.6 points, give or take 2.1, and most clearly in ranked play. [Every score, with its margin](docs/results.md).
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/progress-dark.svg"><img src="docs/images/progress-light.svg" width="760" alt="Three-star attacks over the whole examination. One simple attack for every army: 16.0 %. Our best older network: 36.6 %. This network, after copying: 53.2 %. After 450,488 battles of its own: 60.5 %. After 601,000: 60.2 %. After 750,496, with a correction: 63.2 %. The scripts it learned from: 58.6 %"></picture></p>
+### The final player, the same examination after rehearsing
 
-<p align="center"><sub>Share of three-star attacks. The same 2,048 attacks for everybody, one attempt each.</sub></p>
+**Before it attacks, the final player rehearses.** It guesses what the village hides, tries several plans in the simulator, some from the model and some from the scripts, and keeps the one that wins most often. Then it attacks once, and only that attack counts.
 
-**Since copying, it has gained 10.1 points** on this examination (7.9 to 12.3).
+**With 128 tries, it goes from 63 % to 73 % of three stars, and from 28 % to 45 % in ranked play.** The model, the scripts and the simulator work together here.
 
-**The last 3.1 points (1.1 to 5.1) mix two things:** 150,000 more battles, and a correction of its sight, on 29 December. Until then, a fallen hero vanished from what it sees, and it often cast its Revive spell far from the place. A small fixed part, fitted on Revive spells cast by our scripts, now shows it where its heroes fell. The gain is clear only on the 617 attacks with this spell: 5.5 points (1.5 to 9.6), against 2.0 (−0.3 to 4.3) on the others.
+<div align="center">
 
-The Standard level is an ordinary attack. The others change the army, compose a new one, go one Town Hall above, or play by the rules of the Legend League. The five are always shown together:
+| How the army is picked | The model alone | Up to 8 tries | Up to 32 tries | Up to 128 tries |
+|:---|---:|---:|---:|---:|
+| **Imposed**, an army it did not pick, as in the examination above | 63.2 % | 67.2 % | 72.1 % | **73.0 %** |
+| **Meta**, the best army for the Town Hall, picked before seeing the village, as in ranked play | soon | soon | soon | soon |
+| **Chosen**, an army picked for this very village, as in a clan war | soon | soon | soon | soon |
 
-| Level | The attack | After copying | After 450,488 battles of its own | After 601,000 | After 750,496 | The scripts |
-|---|---|---:|---:|---:|---:|---:|
-| **Standard** | an army as players use it, a village of the same Town Hall | 72 %<br>(68–76) | 80 %<br>(76–84) | 80 %<br>(77–84) | 80 %<br>(76–83) | 80 %<br>(77–84) |
-| **Varied** | a changed army, another castle, or a village one Town Hall below | 70 %<br>(66–73) | 73 %<br>(69–76) | 72 %<br>(68–75) | 79 %<br>(76–82) | 74 %<br>(70–77) |
-| **Unfamiliar** | an army composed by a program | 56 %<br>(50–62) | 65 %<br>(60–71) | 69 %<br>(64–75) | 71 %<br>(65–76) | 63 %<br>(58–69) |
-| **Hard** | a village one Town Hall above | 13 %<br>(10–17) | 26 %<br>(21–30) | 19 %<br>(15–24) | 24 %<br>(19–28) | 20 %<br>(15–24) |
-| **Legend** | the rules of the Legend League | 18 %<br>(14–23) | 27 %<br>(20–33) | 28 %<br>(23–34) | 28 %<br>(23–34) | 17 %<br>(13–21) |
-| **All** | 2,048 attacks | **53.2 %**<br>(50.6⁠–⁠55.8) | **60.5 %**<br>(58.2⁠–⁠62.8) | **60.2 %**<br>(57.8⁠–⁠62.5) | **63.2 %**<br>(60.9⁠–⁠65.6) | **58.6 %**<br>(56.4⁠–⁠61.1) |
+</div>
 
-<sub>Share of three-star attacks, 95 % interval in brackets. The network is the same, shown at four moments, the last one with the correction. An earlier training, with larger steps, was at 54.0 % after 300,996 battles, and has since stopped: <a href="docs/exam.md#the-openings-of-our-own-examination">every score we took is listed</a>. Nobody, scripts included, tries an attack in the simulator before playing it.</sub>
+### Why beating the scripts means something
 
-**Its clearest lead is in the Legend League,** 28 % against 17 %. It is also ahead at the Varied level, 79 % against 74 %, less certainly. At the other three, the examination does not clearly separate them.
+**The scripts are strong players.** Each one is a program that plays a single kind of army, and only that one. AI agents spent about 500 hours (cumulative) on them in two weeks, writing them, watching them lose, finding out why and trying again.
 
-## The recipe
+**Time is what counted most.** The first scripts were written quickly, and they were weak. On our control villages, they went from 43 % to 82 % of three stars. The agents also had tools made for this, to play thousands of battles and to see why one was lost.
 
-This is what our trials suggest. Each was run once, so it is a working hypothesis: section 10 of [the paper](paper/) gives the details.
+- At equal level, they destroy the whole village 80 % of the time, without knowing where the traps are.
+- On the whole examination, they win 58.6 % of the attacks. A simple attack, the same for every army, wins 16 %.
+- They gave the model nearly 200,000 example attacks to learn from. A plan is kept only if it wins at least six new battles out of eight.
+- The model learned from them, then went past them, alone with all 90 armies.
 
-1. **Good and varied examples first.** Copying attacks checked in the simulator, with 90 armies, was enough to reach 53 %. Our older networks, taught by a weaker player, stopped at 37 % after more than a million battles of their own. The network itself also changed in between.
-2. **Small steps, and many battles.** One attack owes much to luck. Small steps average over more battles before the network moves far, and that removes much of the noise. In a direct test on other villages, they won: 83.9 % of three stars, against 77.4 % with larger steps and 80.2 % for copying alone.
-3. **Time and many attempts.** They only pay once the first two are in place. With small steps, some 150,000 more battles took the network from 56.0 to 60.5 %. The next 150,000 changed nothing we can measure.
-4. **Careful measurement.** A single score misleads: our first training, with larger steps, looked 2.4 points ahead of copying alone at one stage, and only 0.8 at the next.
+<sub>The hours add up the work of about 95 agents, tests included. The 43 % and 82 % come from 81 armies, on villages that also helped to choose the scripts, and part of the rise comes from corrections to the simulator and the armies. The scripts were improved after the model learned from them, and now reach 59.4 %.</sub>
+
+<p align="center"><img src="docs/images/four-views.png" width="620" alt="The same simulated battle drawn four times from above, with the paths of the heroes, the danger on each tile, the shots at second 16, and where the army lost its health"></p>
+<p align="center"><sub>How the agents read a battle. The paths of the heroes, the danger on each tile, who shoots at whom, and where the army took its losses.</sub></p>
 
 ## How it learns
 
-There are no games by people to learn from here. So AI agents write attack scripts, a simulator keeps the good attacks they play, and the network learns them. It sees what a player sees, and decides what to place, where and when.
+1. **Scripts attack**, and the simulator keeps only the plans that go on winning when they are played again.
+2. **The model copies** those attacks.
+3. **It plays its own battles**, and learns by comparing several attacks on the same situation.
 
-1. **AI agents write scripts, and the simulator sorts their attacks.** Each script plays one kind of army. An attack becomes an example only if its plan wins at least six new battles out of eight. *Done.*
-2. **The network copies these examples.** *Done.*
-3. **It plays, and learns from its own battles.** Four attacks on the same situation are compared, to judge a choice by what it changes. *In progress since 26 December 2026.*
+## The recipe
 
-<p align="center"><img src="docs/images/four-views.png" width="560" alt="The same simulated battle drawn four times from above: the paths of the heroes, the danger on each tile, the shots at second 16, and where the army lost its health"></p>
-<p align="center"><sub>How a script's battle is read, to understand what went wrong and improve it: the paths of the heroes, the danger on each tile, who shoots at whom, and where the army took its losses.</sub></p>
+This is what our trials suggest, though each was run only once.
 
-## What to keep in mind
+1. **Good and varied examples first**, so that the model does not have to discover everything.
+2. **Small steps and many battles.** The model changes only a little at a time, because one attack owes much to luck.
+3. **Time**, which only pays once the first two are in place, and pays less and less.
 
-- **Everything is simulated.** No battle here has been compared with a real one in the game.
-- **It beats our scripts on this examination, which does not make it the better player everywhere.** The lead is 4.6 points over those it learned from (2.5 to 6.7), and 3.9 over the improved ones (1.8 to 6.0).
-- **On our last regular test, the scripts were ahead, within the margin of error**: 86.6 % against 85.1 %, over 5,320 more ordinary attacks on other villages, with the 90 armies (1.5 points, −0.1 to 3.0). That was after 602,024 battles, before the correction. The scripts were partly developed on these villages.
-- **We do not know whether it still learns from its own battles.** Since 301,012 of them, none of our reviews on other villages has established a gain.
-- **The direct test separates two networks, not two settings.** Smaller steps lead by 6.5 points (± 1.3), but each was trained once, and the other training was at a low point. The test has no village above the army's level and no Legend League attack: its scores do not compare with those of the examination.
-- **Nobody outside can check these scores**, because our examination stays closed. [The paper](paper/) gives the other limits.
+## Path to superhuman level
 
-## Try the tools in a minute
+**The goal is to outplay the best human players, at Town Hall 19 in Legend League I.** A goal, not a result.
 
-Python 3.11 or later, nothing to install. Under Linux, the command is often `python3`.
+There, the 1,000 best take three stars in about 61 % of the attacks counted by public player statistics, read online in late December 2026. At the Legend level of our examination, which mixes Legend I, II and III, the model alone reaches 28 %, and much less in Legend I. These figures do not compare directly. The villages, Town Halls and armies differ, and ours come from a simulator.
+
+1. **Rehearse in the simulator before attacking.** Done, 9.8 points more.
+2. **Learn from the best players.** We read their attacks from recorded videos, replay them in the simulator, then look for something better. On a first attack, the simulator took our copy from 50 % to 75 % of three stars. Our copies are not proven faithful yet.
+3. **Learn from one generation to the next.** Helped by the simulator, a model finds attacks it could not play alone. The next model learns them until they come naturally, then goes further. To do.
+4. **Choose the army for each village.** A first method brought no proven gain. To improve.
+
+## Good to know
+
+- **Everything is simulated.** We are only starting to compare our battles with real ones.
+- **Nobody outside can check these scores.** Our examination, the model and its training code stay private.
+- **Training is over.** It went on to 900,000 battles, and the last 150,000 brought nothing we could see.
+- **It does not beat our scripts everywhere.** At our last test on more ordinary attacks, before the correction, they were slightly ahead, within the margin of error.
+
+## Try it
+
+You only need Python 3.11 or later.
 
 ```sh
 git clone https://github.com/NathanNT/AI-play-clash
@@ -92,21 +111,7 @@ python make_exam.py demo --villages ../clash-battle-engine/examples/villages
 python play_exam.py demo
 ```
 
-The first command draws an examination of 128 attacks on 15 public villages. The second has two small players attack an invented game, and compares them.
-
-**Then bring your own:**
-
-- **Your player** is [one Python function](docs/player.md): it receives what a person sees, and returns its orders. `python play_exam.py demo --player mine.py` tries it on the invented game.
-- **Your examination** of 2,048 attacks needs your armies, your copy of the game, and your own village files, 300 or more. [How to draw it](docs/exam.md). Gathering the villages is the hard part: we give none, and a share link of the game is not enough. Its scores will not compare with the table above, since the villages differ.
-
-> [!IMPORTANT]
-> **`play_exam.py` has only been tried on a small scale with the game's own engine**: 48 attacks on the 15 public villages, on 27 December 2026. No whole examination has been played with it yet. For a real examination, it needs [clash-battle-engine](https://github.com/NathanNT/clash-battle-engine) of 27 December 2026 or later, prepared with your own copy of the game, version 19.32.4. Village files taken with a later version of the game are refused.
-
-## What is here, and what is not
-
-**Here:** [the paper](paper/), [the program that draws an examination](make_exam.py), [the one that has a player play it](play_exam.py), [two small players](players/) to start from, and their manuals.
-
-**Not here:** the weights, the examples, the scripts, the training code, our own version of the engine and our own examination. A player that has seen its examination has not passed it. The programs hold none of our villages, armies or draws, and [a test](tests/test_nothing_of_ours.py) checks that the one that draws reads only your files.
+This draws a small examination, then has two simple players attack an invented game. Next, [write your own player](docs/player.md) or [draw your own examination](docs/exam.md).
 
 ## This is not a bot
 

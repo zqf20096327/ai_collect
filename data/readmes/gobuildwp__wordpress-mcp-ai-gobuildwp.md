@@ -1,7 +1,7 @@
 # GoBuildWP: WordPress MCP server and AI website builder for Claude, ChatGPT, Antigravity and Cursor
 
 <!-- current-releases:start -->
-Current releases: **GoBuildWP Free 1.26.0 / Pro 1.20.0**. Pro requires Free 1.18.1 or newer; that minimum is not the latest Free release.
+Current releases: **GoBuildWP Free 1.29.0 / Pro 1.22.0**. Pro requires Free 1.18.1 or newer; that minimum is not the latest Free release.
 <!-- current-releases:end -->
 
 [![Version](https://img.shields.io/github/v/release/gobuildwp/wordpress-mcp-ai-gobuildwp?color=6D28D9&label=version)](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases)
@@ -21,31 +21,58 @@ Website: <https://gobuildwp.com> · Docs: <https://gobuildwp.com/docs> · Client
 
 ---
 
-## What's new in 1.26.0
+## What's new in 1.29.0
 
-Released together with **GoBuildWP Pro 1.20.0**. Full list: [CHANGELOG.txt](CHANGELOG.txt), the [1.26.0 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.26.0) and the [changelog for both plugins](https://gobuildwp.com/changelog).
+Works with **GoBuildWP Pro 1.22.0**. Full list: [CHANGELOG.txt](CHANGELOG.txt), the [1.29.0 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.29.0) and the [changelog for both plugins](https://gobuildwp.com/changelog).
+
+- **You decide about usage data.** A yes or no question on GoBuildWP's own screens asks whether the site may send which GoBuildWP tools are used, how often, and the type of error when one fails. Nothing is sent without a yes. It never sends content, chats, names, emails or passwords, and the answer can be changed in Settings.
+- **Install count.** We count active installs from the update check and keep the site address only as a one-way code.
+
+## What's new in 1.28.0
+
+Released together with **GoBuildWP Pro 1.22.0**. Full list: [CHANGELOG.txt](CHANGELOG.txt), the [1.28.0 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.28.0) and the [changelog for both plugins](https://gobuildwp.com/changelog).
+
+- **Approve page editing once.** One click on the approval screen covers page editing for 30 minutes, up to 25 changes. Deleting, users, settings and code still ask every time.
+- **Firewall help.** When Cloudflare, Wordfence or another firewall blocks GoBuildWP Cloud, the Connect screen names it and says what to allow.
+- **Clearer answers for AI apps** that try to change a protected SEO field or a page template.
+- **Lighter visitor pages (Pro).** About 4 MB less PHP memory per page.
+
+## What's new in 1.27.2
+
+Works with **GoBuildWP Pro 1.21.2**. Full list: [CHANGELOG.txt](CHANGELOG.txt), the [1.27.2 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.27.2) and the [changelog for both plugins](https://gobuildwp.com/changelog).
+
+- **Undo and redo bring back the look too.** On Elementor and Beaver Builder the content came back but the page could keep the styles of the other version, or lose them.
+- **Elementor 4.4.** Undoing a GoBuildWP edit is no longer reported as failed after the page was put back.
+- **Viewing a page is not an edit.** Undo is no longer refused after a visit to a page with Spectra blocks or an embedded video. It is still refused when somebody really edited the page since.
+- **Redo** is no longer refused on pages with Otter blocks.
+
+## What's new in 1.27.1
+
+Released together with **GoBuildWP Pro 1.21.1**. Full list: [CHANGELOG.txt](CHANGELOG.txt), the [1.27.1 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.27.1) and the [changelog for both plugins](https://gobuildwp.com/changelog).
+
+- **Large databases (Pro).** Backups with a very large table can be checked and restored without running out of memory, and restore much faster.
+- **Backups in Cloud.** GoBuildWP Pro's own backups are reported to GoBuildWP Cloud on sites without another backup plugin.
+- **Restore points** work on servers without PHP's sodium extension.
+- **File checks** are no longer stopped by PHP's time limit when several scheduled tasks run together.
+
+## What's new in 1.27.0
+
+Released together with **GoBuildWP Pro 1.21.0**. Full list: [CHANGELOG.txt](CHANGELOG.txt), the [1.27.0 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.27.0) and the [changelog for both plugins](https://gobuildwp.com/changelog).
 
 **In the free plugin**
 
-- **Growth area.** A new area in the GoBuildWP menu holds the Insights, Store, Sales, Campaign links and Ad conversions screens of GoBuildWP Pro 1.20.0. It appears only when Pro adds them.
-- **MCP Adapter fix.** Beside a plugin that brings a newer MCP Adapter, such as Elementor 4.4, AI apps could not read skills, `wp wppilot mcp serve` answered every message with an error, and confirmed deletes could be refused.
-- **Clearer approvals.** When a person must approve changes, some calls sent without `confirm=true` still failed after the approval. The AI app is now told about the missing confirm before anyone is asked.
-- **Safer undo.** Undoing an Easy Digital Downloads product or LifterLMS course edit no longer touches the plugins' own sales, earnings and student counts.
-- **Admin tables.** On some tables the header that stays in view covered the first row.
+- **Every error in full.** Errors, warnings and notices are recorded with the whole message and the stack trace, up to 500 different ones. Failed emails, scheduled tasks, database queries and API requests are recorded too.
+- **All of them in GoBuildWP Cloud.** A connected site reports them by itself. Passwords, keys, emails and card numbers are hidden on the site first.
 
-**In GoBuildWP Pro 1.20.0**
+**In GoBuildWP Pro 1.21.0**
 
-- **[Insights](https://gobuildwp.com/wordpress-analytics-without-cookies):** a visitor counter on your own site with 33 reports: pages, sources, campaigns, clicks, searches, form entries, tags, SEO scores and focus keywords. It sets no cookie and never stores an address or browser name. Off until you turn it on.
-- **[Store](https://gobuildwp.com/woocommerce-reports):** twelve WooCommerce reports, from products and coupons to refunds, returning customers and abandoned carts.
-- **[Sales](https://gobuildwp.com/wordpress-sales-reports):** revenue, best sellers, payment methods, refunds and customers from Easy Digital Downloads, MemberPress, LifterLMS and GiveWP. MemberPress was checked against a stand-in with its table layout, not a real copy.
-- **[Ad conversions](https://gobuildwp.com/wordpress-conversion-tracking):** sends purchases and leads to Google Ads, Meta, TikTok, Microsoft, Pinterest, Snapchat and LinkedIn, once per event and only with the visitor's consent. Checked against each platform's documentation and test doubles, not with live ad accounts.
-- **[Campaign links](https://gobuildwp.com/wordpress-utm-link-builder)** with saved presets, and a **[headline check](https://gobuildwp.com/wordpress-headline-analyzer)** that scores a title as you write.
-- **[Eight SEO skills](https://gobuildwp.com/wordpress-seo-skills)** for AI apps: quick wins, traffic drops, content refresh, competing pages, local, store, AI visibility and a weekly report.
-
-An AI app can read all of these reports over MCP: [WordPress analytics for AI agents](https://gobuildwp.com/wordpress-analytics-mcp).
+- **Crashes before WordPress has started** are recorded too, which most plugins cannot see.
+- **Logs in Cloud.** Read, search, watch and download the site's PHP error log and plugin logs in GoBuildWP Cloud (paid plans). They are read live and not stored there.
+- **Private error log.** One click moves a debug.log that anyone can open into a file visitors cannot reach.
 
 ## Earlier releases
 
+- **1.26.0**: a Growth area for the Insights, Store, Sales, Campaign links and Ad conversions screens of GoBuildWP Pro, a fix for sites with a newer MCP Adapter, clearer approvals and safer undo.
 - **1.25.6**: safer undo: menu reorders, trashed posts, site editor templates and patterns can be undone without losing links, comments or later edits.
 - **1.25.5**: clearer PageSpeed errors, faster image previews for writing alt text, and an easier Elementor widget lookup.
 - **1.25.4**: all 17 free GoBuildWP themes on the Themes screen with demos and downloads, and a short explanation with a docs link on every screen.

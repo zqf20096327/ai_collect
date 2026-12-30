@@ -554,7 +554,7 @@ Script failed: Sandbox is enabled but unavailable
 
 镜像在构建阶段执行 [scripts/patch-sandbox-landlock-probe.py](scripts/patch-sandbox-landlock-probe.py)，回移上游 PR `fix/landlock-probe-without-securityfs`：把 LSM 列表降级为 best-effort 证据，读不到时不再短路 `landlock_create_ruleset` 探测；可读但不含 `landlock` 仍判定不支持；未知架构无 syscall 号也无 LSM 证据时拒绝猜测。补丁后的探测函数与上游 PR 逐字节一致，通过其全部 11 项回归测试。
 
-> **该补丁针对 QwenPaw 2.3.0、2.3.0.post1 与 2.3.1**（脚本内 `TARGETS` 表）。脚本会核对已安装版本与文件 SHA-256，不符则拒绝修改并让构建失败。升级 QwenPaw 时需先审阅新版本的探测逻辑，再把该版本哈希加进 `TARGETS`。多个版本的 `sandbox/config.py` 可能字节相同（2.2.2 与 2.3.0 一致，2.3.0.post1 与 2.3.1 一致），所以版本号是主要判据。
+> **该补丁针对 QwenPaw 2.3.0、2.3.0.post1、2.3.1 与 2.3.1.post1**（脚本内 `TARGETS` 表）。脚本会核对已安装版本与文件 SHA-256，不符则拒绝修改并让构建失败。升级 QwenPaw 时需先审阅新版本的探测逻辑，再把该版本哈希加进 `TARGETS`。多个版本的 `sandbox/config.py` 可能字节相同（2.2.2 与 2.3.0 一致，2.3.0.post1、2.3.1 与 2.3.1.post1 一致），所以版本号是主要判据。
 
 可这样确认沙箱是否生效：
 
@@ -634,50 +634,16 @@ docker build --build-arg QWENPAW_INCLUDE_CHANNELS=false -t qwenpaw:slim .
 
 > 历史版本更新详见 [docs/qwenpaw-info.md](docs/qwenpaw-info.md)。
 
-### v2.3.1 更新（最新，2026-12-15）
+### v2.3.1.post1 更新（2026-12-25）
 
-> 次版本。核心变化是 **MCP、本地模型（llama.cpp）和本地 Whisper 转写改为内置插件**，会话存储改为追加写，并新增手机 Web App。**升级后必须重新构建镜像**（沙箱补丁脚本已加入 2.3.1 的版本行）。
+- **镜像依赖**：预装 `ffmpeg` 和 `ffprobe`，供 Creator 2.1.0 视频处理和本地 Whisper 使用。使用本地转写仍需安装 `local-whisper` 插件和 Python 依赖。
+- **子路径部署**：在 `.env` 中设置 `QWENPAW_BASE_PATH=/qwenpaw` 并重建容器后，通过 `/qwenpaw/` 访问控制台。反向代理应保留该前缀，外部探针请改用 `/qwenpaw/api/healthz`。容器内健康检查自动跟随设置。未配置时仍使用根路径。
+- **沙箱补丁**：保留 Landlock 探测修复，增加 2.3.1.post1 的版本与哈希校验。自建镜像请使用更新后的补丁脚本重新构建。
+- **上游修复**：改进 Shell 命令审批、旧会话迁移、跨时区定时任务和 Git 检查点清理。内置 QQ 插件更新至 0.1.5，local-llamacpp 更新至 1.1.1。
 
-#### 新增
-- **手机 Web App 与扫码登录** — 在手机浏览器中使用已绑定的本地实例：切换云端与本地工作区、继续对话、处理审批；在电脑 Console 出示二维码并核对数字后授权，可添加到手机桌面。需要 Platform 账号，本地节点通过出站 Relay 连接，**不新增监听端口** (#8793, #8999)
-- **会话分叉与历史分页** — 可从符合条件的某一轮分叉出独立的新会话；长会话的旧消息按页加载 (#8532)
-- **Prompt Link 预填草稿** (#8998)；**控制台重连在别处发起的对话运行** (#8671)
-- **Plugin SDK 1.2** — 扩展生命周期管理与开发工具；插件可注册 CLI 命令、向其他插件提供扩展点 (#8764, #8554)
-- **频道** — Telegram 按论坛话题隔离会话 (#8857)；QQ 单聊流式回复 (#8409)；小艺频道可选流式输出 (#8694)
-- **Token 用量** — 向 ACP 客户端报告每轮用量 (#9185)；定时任务与心跳的用量记到对应轮次 (#8707)
-- **其他** — ReMeLight 记忆写入可单独指定模型 (#7719)；Creator 2.0.7–2.0.8 (#8886, #8985)；Linux `.deb` 桌面安装包 (#8444)；Office 技能同步 (#8479)
+**升级实测**：用 2.3.1 初始化独立卷并创建测试会话，换用 2.3.1.post1 镜像后，原会话仍可打开，工作区文件和沙箱开关均保留。升级前请备份完整数据卷。若原先使用根路径，无需新增环境变量。
 
-#### 变更
-- **QwenPaw Local → 官方插件 `local-llamacpp`** — 插件在「设置 → 扩展 → 插件」安装，引擎安装与模型选择在「模型 → Local & Custom」(#8499)
-- **MCP、本地 Whisper、Codex / Qoder → 官方插件** — Agent 设置页会链接到对应的后端插件 (#8469, #8431, #9112)；MCP 页面从「智能体 → MCP」移到「设置 → MCP」
-- **会话存储改为追加写** — 逐轮追加，未变化的 Agent 状态在修订之间复用，减少长会话的存储占用与历史读取 (#8532, #9034, #9067)
-- **审批策略扩展** — 基于 Shell 的邮件发送、HTTP 写入和文件上传也受审批策略约束 (#8810)
-- **官方频道插件全部升版** — 见下方「对本项目镜像的影响」
-
-#### 修复（与部署相关）
-- **升级与迁移** — 恢复中断的旧会话迁移 (#9159)；保留最终状态后回收旧快照 (#9064)；会话丢失时恢复到新任务 (#9166)
-- **备份** — 恢复期间推迟 Agent 启动，避免文件占用（主要针对 Windows）(#8997)；备份包内的时间戳钳制到 ZIP 可表示范围 (#9050)
-- **反向代理** — 聊天与工具调用的 SSE 流禁用代理缓冲 (#8730)
-- **模型提供商** — Ollama 按配置的上下文窗口计算容量 (#8236)；配额类错误允许回退模型 (#8788)；识别网关的上下文溢出 400 (#8615)；自定义网关可声明 OpenAI prompt cache 参数 (#8061)；GLM-5.3/5.4 上下文窗口 (#9161)；阿里云 Token Plan (#9021)
-- **频道** — 频道投递错误不再中断 Agent (#9109)；飞书 WebSocket 清理失败后恢复重连、忽略「@所有人」群消息 (#9048, #9022)；QQ 同类修复并支持完整群消息 (#8963, #8658)；Discord 分段发送时保留代码围栏 (#8889)；钉钉 AI 卡片的表格分段 (#8601)
-- **工具** — 取消后不再重复执行 (#9200)；MCP 工具重名时消歧 (#8992)；`read`/`edit`/`grep` 正确解码 GBK/CP936 (#8234)；媒体内联预算与省略提示、长截图保留细节 (#8785, #8934)
-- **控制台** — 长会话滚动时保留流式消息与阅读位置 (#9124)；防止重复提交和切换会话时发错会话 (#9123, #9033)
-- **定时任务** — Agent 重载期间手动触发心跳不再失败 (#9271)
-
-#### 对本项目镜像的影响
-
-- **沙箱补丁扩展到 2.3.1** — 2.3.1 的 `sandbox/config.py` 与 2.3.0.post1 **逐字节相同**（已对照 PyPI wheel 核实），上游修复分支仍未合入。**补丁不可移除**；`TARGETS` 已加入 2.3.1。在最新基础镜像上做了有/无补丁对照实测：有补丁时开关打开后 `run_code` 正常进入 Landlock（工作区内可写、工作区外被内核拒绝）；去掉补丁步骤构建的对照镜像则复现 `Script failed: Sandbox is enabled but unavailable`
-- **entrypoint / 健康检查无变化** — CLI 命令、`QWENPAW_CHANNEL_PRESET`、`/api/healthz` 均未变。用 post1 镜像初始化的数据卷换 2.3.1 镜像启动实测正常
-- **MCP 自动迁移** — 已配置 MCP 的存量实例首次启动时，自动把随包源码安装为 `qwenpaw-mcp` 插件并启用，原有驱动卡保留（升级实测）。未使用 MCP 的实例不安装，在「设置 → MCP」页面点「安装」即可。`mcp` Python 包仍是核心依赖，Node.js 与 Chromium 继续保留
-- **本地模型需装插件，建议自建镜像** — `qwenpaw models download / local / remove-local` 改由 `local-llamacpp` 插件注册，默认镜像里没有这几条命令。按本地路径安装随包源码后命令出现，但依赖会被装进容器层（见「常用命令」）；要长期使用请加 `--build-arg QWENPAW_EXTRAS=local`
-- **本地模型检查标记放在容器层** — 镜像设置了 `QWENPAW_LOCAL_MODEL_UPGRADE_MARKER=/tmp/.local-model-upgrade-checked`（与官方镜像做法一致）。该标记用于记录「已为本地模型插件做过一次启动依赖检查」，默认写在工作目录；在本镜像里那是数据卷，换镜像后会因旧标记而跳过检查。改到容器层后，每个新容器都会重新检查一次。只读根文件系统部署时需保证 `/tmp` 可写
-- **`full` 不再包含 `local` / `whisper`** — 现在只等于 `channels,qwenpaw-data,hub`，需要时显式写上
-- **本地 Whisper 需装插件且依赖 `ffmpeg`** — 在「设置 → 语音转写 → 本地 Whisper」安装，依赖 `openai-whisper` 与 `torch`。镜像未安装 `ffmpeg`，插件状态会报告缺少它
-- **存量卷的频道插件不会自动刷新** — 全部官方频道插件已升版（如 telegram 0.1.0 → 0.1.3、feishu 0.1.0 → 0.1.5），旧版在 2.3.1 上仍全部能被发现、启动无报错，控制台会提示更新，需手动点一次
-- **`bundled:<id>` 只能走安装接口** — CLI `qwenpaw plugins install bundled:telegram` 会报 `Path not found`（post1 起即如此），已把「常用命令」里的写法改为接口调用
-- **升级前请备份** — 旧会话在打开时迁移到新的追加写存储
-
-> 完整 changelog：官方 [v2.3.0.post1...v2.3.1](https://github.com/agentscope-ai/QwenPaw/compare/v2.3.0.post1...v2.3.1)（139 个提交）。
+[本地实测记录与覆盖范围](docs/qwenpaw-info.md#post1-tests) · [上游发布说明](https://github.com/agentscope-ai/QwenPaw/releases/tag/v2.3.1.post1)
 
 ---
 
@@ -702,7 +668,7 @@ docker build --build-arg QWENPAW_INCLUDE_CHANNELS=false -t qwenpaw:slim .
 | 设置 | 安全 | Tool Guard 安全规则管理、文件访问保护（v0.2.0+）、系统重启/服务保护（v1.0.0+）、中文提示注入检测（v1.0.0+）、扩展 Shell 命令防护（v1.1.1+）、Shell 混淆防护（v1.1.3+）、可配置 Shell 混淆检测规则（v1.1.4+）、Tool Guard 审批系统（v1.1.4+）、文件预览限制（v1.1.11+） |
 | 设置 | Token 使用 | 追踪各提供商 token 使用量 |
 | 设置 | 统计 | Agent 统计仪表板，会话/消息趋势、token 用量、频道分布（v1.1.3+） |
-| 设置 | 语音转录 | 语音转录设置。v2.3.1 起本地 Whisper 需安装 `local-whisper` 插件，并要求系统有 `ffmpeg`（本镜像未安装） |
+| 设置 | 语音转录 | 语音转录设置。v2.3.1 起本地 Whisper 需安装 `local-whisper` 插件，并要求系统有 `ffmpeg`（本镜像已预装） |
 | 设置 | 主题 | 暗黑模式切换 |
 | 设置 | Debug | 实时查看后端日志（v1.1.2+，v1.1.3 重设计） |
 | 设置 | 账户 | 更改用户名密码（v0.2.0+，认证启用时） |

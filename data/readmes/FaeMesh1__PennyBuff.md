@@ -13,15 +13,120 @@
 <p align="center">
   <a href="downloads/pennybuff.zip?raw=1"><strong>Download</strong></a> ·
   <a href="#try-it">Install</a> ·
-  <a href="#the-prompts">Prompts</a> ·
+  <a href="#inside-pennybuff">How it works</a> ·
+  <a href="#more-scenes">Gallery</a> ·
   <a href="#blind-review">Scores</a>
 </p>
 
-**How do you fasten a house to a whale’s ribs?**
+**PennyBuff** helps [budget models](#what-it-costs) turn a sentence in your language into an English 3D modeling prompt in chat.
 
-Leave that to your agent. **PennyBuff** is a skill that helps even a [budget model](#what-it-costs) turn an idea in your own language into an English 3D modeling prompt in chat.
+**DeepSeek V4.1 Flash-1214 Max** wrote these prompts with **PennyBuff** and built each scene in a [separate Blender session](#blender-files).
 
-**DeepSeek V4.1 Flash-1214 Max** wrote these prompts with **PennyBuff**. Each started with one sentence. DeepSeek then built each scene in a [separate Blender session](#blender-files).
+<a name="shipyard"></a>
+
+**Input:** Use PennyBuff to write a 3D modeling prompt for a sunlit shipyard where a giant blue mechanical whale is under construction. *(Translated from Chinese.)*<br>
+**Final work:**
+
+<p align="center">
+  <a href="docs/shipyard.md">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/shipyard-still.webp">
+      <img src="docs/assets/shipyard.webp" width="896" alt="A cobalt blue mechanical whale in dry dock. The view moves from the bow to the armor panel suspended beside exposed ribs, then to a tail with one blue fluke and one bare frame.">
+    </picture>
+  </a>
+</p>
+
+**Watch the tail.** DeepSeek turned *under construction* into “one fluke finished in blue and the other still bare truss.”
+
+<details>
+<summary><strong>Read the full shipyard prompt</strong> · 448 words</summary>
+
+Copy the whole block into a fresh chat with an agent that can run Blender.
+
+```text
+Use Blender.
+
+Create a 3D scene of a sunlit shipyard where a colossal blue
+mechanical whale is under construction. Stage it in a dry graving
+dock on a clear, bright day with strong warm-white sunlight, crisp
+cast shadows, and clean industrial realism. Place the viewer on an
+elevated quay terrace at the dock’s forward-right corner, slightly
+above the whale’s brow, looking diagonally along its near flank
+toward the stern. The whale runs from its head at lower left to its
+tail at upper right, spanning most of the view and remaining the
+unmistakable focal point.
+
+The roughly 100-meter whale has a broad blunt rostrum, a long
+toothless mouth line, ventral throat pleats reinterpreted as narrow
+intake grilles, two wide pectoral flippers with hinged joints, a
+small dorsal fin, and horizontal twin tail flukes. Build it as a
+heavy, structurally credible machine: the forward hull and far flank
+are clad in fitted deep cobalt and marine-blue enamel armor plates
+with crisp seams and a few lighter cerulean trim panels, while the
+near mid-rear flank remains open. That stepped opening exposes pale
+steel rib frames, a central spine truss, cylindrical drive housings,
+brass hydraulic lines, cable looms, and red-oxide primer on
+unfinished inner steel. The tail is partly assembled, with one fluke
+finished in blue and the other still bare truss. A large unlit
+sapphire-glass eye lens sits inside a blue brow ring.
+
+Spanning the open section, a weathered cream-yellow double-girder
+gantry crane rides on rails along both quay walls. Its trolley holds
+one huge curved blue armor panel, inner stiffeners visible,
+suspended on a spreader beam, slings, and taut guide ropes just
+outside the exposed ribs, about to be seated. Two tiny riggers in
+orange hard hats on rolling scaffolds guide the panel from either
+side, clear of the load. A smaller jib crane lifts a tail spar near
+the stern. The whale rests on keel blocks and padded steel cradles;
+tiny workers, scaffold decks, ladders, tool carts, and neatly
+stacked spare blue plates establish its scale.
+
+Keep the foreground low and open: a narrow strip of concrete quay
+with bollards, coiled mooring hawsers, a cable reel, and a small
+tool trolley at the lower edges. Crane rails and a service road lead
+past fabrication sheds and prefabricated rib sections to the closed
+caisson gate at the far end, beyond which lie a strip of bright
+harbor water, a low breakwater, and pale blue sky with thin clouds.
+Use warm gray concrete, cream-yellow steel, red-oxide primer, and
+orange safety gear as supporting colors around the whale’s dominant
+blue. Favor clean hard-surface forms, readable silhouettes, and
+restrained wear. No second whale, no floating components, no storm,
+no night lighting, no neon glow.
+```
+
+</details>
+
+[Full request (.txt)](docs/shipyard-request.txt?raw=1) · [Scene notes](docs/shipyard.md) · [More prompts](#the-prompts)
+
+## Inside PennyBuff
+
+Try two searches in PennyBuff’s local library with the English version of the brief and a sample blue. [Run both offline](docs/shipyard.md#try-the-searches)
+
+### What does “under construction” add?
+
+PennyBuff matches *construction* to **Construction horizon**, one of 138 design studies. Its advice is to give the eye a single line to follow, like a crane rail running the length of the quay.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/shipyard-lookup-still.webp">
+    <img src="docs/assets/shipyard-lookup.webp" width="680" alt="PennyBuff narrows 138 design studies to 48 scenes, checks 41 eligible studies and matches the word construction to Construction horizon.">
+  </picture>
+</p>
+
+### What goes with this blue?
+
+Search 132 palettes for `#1561B7`. One pairs that exact blue with red, navy and yellow.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/shipyard-palette-still.webp">
+    <img src="docs/assets/shipyard-palette.webp" width="680" alt="A fan of color swatches opens to palette p117. Poster red, navy, the requested blue #1561B7 and clear yellow appear side by side.">
+  </picture>
+</p>
+
+Ask for that exact shade and PennyBuff [flags a draft](docs/shipyard.md#check-a-color) that only says *blue*.
+
+## More scenes
 
 **Input:** I want a seaside town built on the skeleton of a giant whale.<br>
 **Final work:**
@@ -271,7 +376,7 @@ high-quality 3D asset.
 
 ## Blind review
 
-**GPT-6.3 Astra High scored the English prompts in six blind review sessions.** Each session covered 40 requests with eight anonymous answers apiece. The model names and use of PennyBuff were hidden. This [study of version 0.1.0](docs/benchmarks.md) took place before the Blender work.
+**GPT-6.3 Astra High served as the judge in six blind review sessions.** Each session covered 40 requests with eight anonymous English prompts apiece. Model names and use of PennyBuff were hidden. Scoring took place before the Blender scenes were built.
 
 <picture>
   <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/scores-narrow-dark.svg">
@@ -288,7 +393,7 @@ Would they hand it to an artist without edits? On short requests both got **20/2
 
 ### Separate head-to-head comparisons
 
-Two separate blind reviews compared answers with and without PennyBuff on the same 40 requests. A win required four of six votes.
+Each Astra model answered the same 40 requests twice, once directly and once with PennyBuff. A win required four of six votes.
 
 **GPT-6.3 Astra High**
 
@@ -312,7 +417,7 @@ Two separate blind reviews compared answers with and without PennyBuff on the sa
 
 ## Blender files
 
-To try a build, give a Blender-capable agent the [full prompt](#the-prompts) with `Use Blender.` at the top. For these scenes, DeepSeek V4.1 Flash-1214 Max used a fresh Codex session per scene. [Blender workspace and camera settings](docs/gallery.md#build-from-a-prompt)
+The four scenes below were built in separate Codex sessions with DeepSeek V4.1 Flash-1214 Max. To try one yourself, give a Blender-capable agent the [prompt](#the-prompts) with `Use Blender.` at the top. [Blender workspace and camera settings](docs/gallery.md#build-from-a-prompt)
 
 [Whale town](docs/assets/whalebone.blend?raw=1) · [Blueberry railway](docs/assets/blueberry-express.blend?raw=1) · [Paper mountains](docs/assets/paper-pass.blend?raw=1) · [Mechanical snail](docs/assets/greenhouse.blend?raw=1)
 

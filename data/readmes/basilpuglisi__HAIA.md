@@ -13,6 +13,7 @@ Seven deterministic operations. Zero cognitive work. The agent performs no evalu
 **Framework:** HAIA-RECCLIN 2026 Edition
 **Repository:** github.com/basilpuglisi/HAIA · CC BY-NC-SA 4.0
 **Book:** Governing AI: When Capability Exceeds Control · ISBN 9798349677687
+**Data:** [HAIA 2026 Public AI Use Dataset](https://github.com/basilpuglisi/Checkpoint-Based-Governance/tree/main/HAIA-2026-Public-AI-Use-Dataset) · CC BY-NC-SA 4.0
 **Attribution:** #AIassisted under HAIA-RECCLIN & Checkpoint-Based Governance
 
 **Repository layout (October 2026):** [haia_agent/](haia_agent/) is the HAIA Agents master folder. GOPEL, its adapters, and its tests live in [haia_agent/gopel/](haia_agent/gopel/), and the Alpha code for Agent Model 1 and Agent Model 2 lives in [haia_agent/Models1to3/](haia_agent/Models1to3/). GOPEL imports as `from haia_agent.gopel import AuditLogger`.

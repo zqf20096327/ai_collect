@@ -116,7 +116,9 @@ credentials:
 }
 ```
 
-That is Path A (Instagram Login). For the token, the simplest path is the
+That is Path A (Instagram Login), which works only with a Meta app that already
+has it: Meta does not let a newly created app set it up, so a new app uses
+[Path B](#configure-credentials). For the token, the simplest path is the
 built-in `login` command — see [Configure credentials](#configure-credentials).
 Everything else is optional tuning; the full list is under
 [Configuration](#configuration).
@@ -159,7 +161,7 @@ and how it is signed:
 
 | Path | `IG_AUTH_MODE` | Host | Also needs | Notes |
 | ---- | -------------- | ---- | ---------- | ----- |
-| **A — Instagram Login** | `ig-login` | `graph.instagram.com` | — | `IG_ACCESS_TOKEN` holds a long-lived IG-login token. `appsecret_proof` is **not** supported and never sent. The simplest path. |
+| **A — Instagram Login** | `ig-login` | `graph.instagram.com` | — | `IG_ACCESS_TOKEN` holds a long-lived IG-login token. `appsecret_proof` is **not** supported and never sent. The simplest path, but only for a Meta app that already has it: newly created apps cannot set it up. |
 | **B — Facebook Login** | `fb-login` | `graph.facebook.com` | `IG_APP_ID` + `IG_APP_SECRET` | `IG_ACCESS_TOKEN` holds a Page / system-user token; requests carry an `appsecret_proof` HMAC. **Required for the discovery tools** (hashtag search, business discovery) and the @mention lookups. |
 
 With `IG_AUTH_MODE` unset the path is inferred: `fb-login` when both
@@ -256,14 +258,15 @@ out of an explicit list, so the token is always diagnosable in-band.
 does contain write tools, so selecting it forces every package it resolves
 to read-only, exactly as if `IG_PACKAGES_READONLY` had listed them all. No tool
 that posts, hides, deletes or toggles anything is ever registered under `reader`
-— that is why it exposes 17 tools and not 23. A hand-written package list is not
+— that is why it exposes 21 tools and not 27. A hand-written package list is not
 a read-only boundary; only the profile name (or `IG_PACKAGES_READONLY`) is.
 
 Auth-path capability filtering runs on top: a tool restricted to one login path
 is registered only when at least one configured profile is on that path, and the
 per-call guard still rejects a mismatched `account` argument. So a deployment
-with Path A credentials only drops the four `fb-login`-only tools
-(`instagram_list_linked_accounts` plus the three discovery tools), while adding a
+with Path A credentials only drops the eight `fb-login`-only tools
+(`instagram_list_linked_accounts`, `instagram_delete_media`, the two mention tools
+and the four discovery tools), while adding a
 single Path B profile alongside brings them back.
 
 ## Tools

@@ -120,6 +120,43 @@ Apart from that one replay on a 401, one of these calls is one request, and
 through `Client`, a 429 or 503 with `Retry-After` makes them sleep for it and
 try three more times.
 
+## Hanzo Zoo
+
+Use `client.zoo` for the research catalog and Science Ledger projections at `/v1/zoo`. The fleet and private views require Hanzo IAM authorization in the active organization.
+
+```python
+from hanzoai import Client
+from hanzoai.zoo import AsyncZoo
+
+client = Client()
+app = client.zoo
+runs = app.runs(include_private=True, limit=20)
+experiments = app.experiments(include_private=True, status="running")
+fleet = app.fleet(include_private=True, history=True)
+frontier = app.benchmarks(view="pareto", axis="latency")
+async_app = AsyncZoo(client)
+```
+
+The `hanzo` package also exports these clients through `hanzo.zoo`. Python exposes the attribution schema as `scientist_schema` and uses `schema` in API records.
+
+### Review a release
+
+`publication_eligibility` reads the current paired release digest through Hanzo IAM. Review the matching evidence and pass that exact digest to `publish`. The SDK rechecks approval and compares the acknowledgement with your decision. If it differs, read the model before retrying. An empty list clears claims, false hides receipts, and omitted fields retain their values on the same release. `retract` works even if approval has expired.
+
+### Zoo events
+
+Use `stream` or `astream` for application SSE at `/v1/zoo/stream`. Native clients can replay missed notifications with `subscribe_replay` over binary `/v1/zap` or subscribe with `stream_zap` or `astream_zap` over `/v1/ws`. Resume a native subscription from the last processed sequence on the same subject. A publication notice tells clients to refresh the affected view. Read details through Zoo with the current IAM scope.
+
+### Interpreting a record
+
+Read `sources`, `observed_at`, `history_truncated` and `next_cursor` before counting work. An unavailable source leaves activity unknown. A Science record marked `unverified_running` needs a fresh Compute observation. `historical_import` records describe past work.
+
+On a job, `target` is a requested placement and `claimed_worker` is the scheduler's binding. In Science attribution, `agent_host` identifies the reported research workstation. `agent_model` and `agent_model_revision` identify the software agent's model, while `model` identifies the research subject. Treat declarations as unverified and skip conflicting attributions. An absent `autonomous` field means unknown.
+
+Use the same filters with each returned cursor. Benchmarks support `compare`, `leaderboard` and `pareto` views. Match `track`, `cohort` and `checkpoint_sha256` before comparing scores. Use `receipt_sha256` and `baseline_run` to trace a reported change. A telemetry measurement belongs to its own `run_id`, `track` and `measured_at`. Model and generation benchmark maps keep their original keys. Use `hanzo.zoo.BenchmarkScore.model_validate(score)` to read a score as a typed record.
+
+From the workspace, run `uv run python scripts/qualify_zoo.py` to check anonymous reads, private denials, the event stream and service health. Supply a Cloud base URL as the first argument to test an independent installation.
+
 ## Auth
 
 IAM is the only authority. The client holds its own application's `clientId` and

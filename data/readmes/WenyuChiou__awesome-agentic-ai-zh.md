@@ -45,7 +45,7 @@
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
 <tr><td nowrap><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>用 Personal Agent</strong></td><td>現成的個人助手，例如 <a href="https://muse.ai/"><img src="resources/ui/brands/muse.webp" alt="" width="20" align="absmiddle"> Meta Muse</a> 這類 App。先<a href="branches/for-everyday-users.md#reminder-practice">讀一封改期信</a>，免寫程式。</td></tr>
-<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>會在你的資料夾裡改檔案的助手，例如 Claude Code、Codex。先<a href="tracks/cli/A1-cli-intro.md">改一行，再還原</a>，不用先會寫程式。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>用 Coding Agent</strong></td><td>和 Claude Code、Codex 等助手一起<a href="tracks/cli/A1-cli-intro.md">做一個約飯小網頁</a>，不用先會寫程式。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己做 Agent</strong></td><td>自己寫程式，把步驟接成 <strong>Agentic Workflow</strong>（工作流程）。先到 C1 做一個<a href="stages/03-tool-use-and-hello-agent.md">會回答「台北幾度」的小工具</a>。第一次寫程式，先看<a href="resources/first-python.md#developer-tools">開發前準備</a>。</td></tr>
 </tbody>
 </table>
@@ -95,23 +95,21 @@
 
 <a id="track-a使用-cli-agent-把工作做完"></a><a id="track-b用-coding-agent-開發"></a><a id="-路線-b用-coding-agent-開發"></a>
 ### <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 路線 B：用 Coding Agent
-**Coding Agent** 是能讀檔、改檔、執行指令的助手。需要一台電腦。到 [B1](tracks/cli/A1-cli-intro.md) 試改一行，桌面程式或編輯器都能練。
+**Coding Agent** 能讀檔、改檔、執行指令。從 [B1](tracks/cli/A1-cli-intro.md) 開始，你會帶著一個想法，一站一站做成朋友也能用的約飯網頁。做好後，關掉助手也能用。
 
 <details class="readme-fold" markdown="1">
 <summary>看 B1–B5 各章學什麼</summary>
-
-你也可以在終端機打指令，這種操作方式叫命令列介面（Command-Line Interface，CLI）。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路線 B 各章">
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td nowrap><a href="tracks/cli/A1-cli-intro.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>改一行，再還原</a></td><td><strong>照著說明打指令，怎麼找不到檔案？</strong><br>讓助手進資料夾找原因，只改一行，再練習還原。</td></tr>
-<tr><td nowrap><a href="tracks/cli/code-and-test.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>改程式，跑測試</a></td><td><strong>改完程式，怎麼知道沒弄壞？</strong><br>買菜清單漏了過期的蛋。請助手修好，用測試和 Git 自己驗收。</td></tr>
-<tr><td><a href="tracks/cli/A2-cli-workflow.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>存規則，做 Skill</a></td><td><strong>每次都要重講一次嗎？</strong><br>把「改完跑測試」存成規則，開新對話它還記得。再把分享前檢查做成<strong>技能（Skill）</strong>。</td></tr>
-<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>接工具</a></td><td><strong>食譜放在別的資料夾，助手讀得到嗎？</strong><br>用模型上下文協定（Model Context Protocol，<strong>MCP</strong>）接上食譜，只准讀取。日記要在這條連線的範圍外。</td></tr>
-<tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>哪些事它可以自己做，哪些要先問我？</strong><br>路線 B 改助手現成的設定。</td></tr>
-<tr><td nowrap><a href="tracks/cli/A3-cli-production.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>從需求跑到合併</a></td><td><strong>從一句話的需求，怎麼走到新版本？</strong><br>先看計畫，再讓助手改。上傳後由 GitHub 再測一次，最後由你決定要不要合併。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A1-cli-intro.md"><img class="course-symbol" src="resources/ui/course/knowledge-worker.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B1</strong><br>想清楚</a></td><td><strong>朋友在群組回了一堆，怎麼找出哪天能約？</strong><br>請助手先問你問題，整理成說明，再做一個草稿。</td></tr>
+<tr><td><a href="tracks/cli/A2-cli-workflow.md"><img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B2</strong><br>守規則</a></td><td><strong>昨天說過的，它怎麼又忘了？</strong><br>把約定存成規則檔，把核對步驟做成 <strong>Skill</strong>。</td></tr>
+<tr><td><a href="stages/05-claude-code-ecosystem.md"><img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B3</strong><br>接工具</a></td><td><strong>回覆都在 Google 試算表，要一筆一筆抄嗎？</strong><br>用連接器讀。<strong>MCP</strong>（Model Context Protocol）是接工具的規格。</td></tr>
+<tr><td nowrap><a href="tracks/cli/code-and-test.md"><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B4</strong><br>串流程</a></td><td><strong>每次約飯都要叫好幾次嗎？</strong><br>一次交代完，同票就停下來問你。這套安排叫 <strong>Harness</strong>。</td></tr>
+<tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>可以讓它自己查、自己改嗎？</strong><br>畫好範圍，加一道自動檢查，沒過就再改，最多三次。</td></tr>
+<tr><td nowrap><a href="tracks/cli/A3-cli-production.md"><img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B5</strong><br>做完成</a></td><td><strong>交給朋友，還會準嗎？</strong><br>用六題考題修到全部通過，再請朋友當一次主辦人。</td></tr>
 </tbody>
 </table>
 </div>
@@ -130,11 +128,11 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">章節</th><th scope="col">這章學什麼</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/03-tool-use-and-hello-agent.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具與迴圈</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對，查即時氣溫才需要接天氣資料。</td></tr>
-<tr><td nowrap><a href="stages/06-memory-rag.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查資料、記偏好</a></td><td><strong>開館時間和我的偏好，哪個要重新查？</strong><br>先查公告再回答，這叫檢索增強生成 <strong>RAG</strong>（Retrieval-Augmented Generation）。偏好經同意後才記住。</td></tr>
+<tr><td><a href="stages/03-tool-use-and-hello-agent.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C1</strong><br>工具與迴圈</a></td><td><strong>助手怎麼查到台北的氣溫？</strong><br>先檢查城市和單位。練習工具固定回傳 26°C，方便核對。</td></tr>
+<tr><td nowrap><a href="stages/06-memory-rag.md"><img class="course-symbol" src="resources/ui/course/memory.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C2</strong><br>查資料、記偏好</a></td><td><strong>開館時間要重查，我的偏好可以直接記嗎？</strong><br>要先問你。先查再答叫 <strong>RAG</strong>（Retrieval-Augmented Generation）。</td></tr>
 <tr><td><a href="stages/04-agent-frameworks.md"><img class="course-symbol" src="resources/ui/course/branches.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C3</strong><br>排流程</a></td><td><strong>寫簡介前一定要查資料嗎？</strong><br>畫出「先查再寫」和「直接寫」兩條路。兩條路都要等人確認。</td></tr>
-<tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>路線 C 自己寫這些規則。</td></tr>
-<tr><td><a href="stages/07-multi-agent-production.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（Evaluation，<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
+<tr><td><a href="stages/harness-and-loop.md"><img class="course-symbol" src="resources/ui/course/key.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B、C 共用</strong><br>邊界、Harness 與 Loop</a></td><td><strong>助手一直重試，什麼時候該停？</strong><br>這些規則，要你自己寫。</td></tr>
+<tr><td><a href="stages/07-multi-agent-production.md"><img class="course-symbol" src="resources/ui/course/launch.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C4</strong><br>上線</a></td><td><strong>改了一版，怎麼知道有變好？</strong><br>用評測（<strong>Eval</strong>）找出哪裡錯。中斷後再試，也不會重複寄信。</td></tr>
 </tbody>
 </table>
 </div>

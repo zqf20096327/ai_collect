@@ -1,6 +1,6 @@
 # killi
 
-Fast, tiny, open-source AI coding agent for your terminal. Rust. macOS + Linux + Windows x64.
+Fast, tiny, open-source AI coding agent for your terminal. Rust. macOS + Linux + Windows x64 and arm64.
 
 ## Install
 
@@ -10,7 +10,7 @@ curl -fsSL https://raw.githubusercontent.com/timwuhaotian/killi/main/install.sh 
 
 Installs a verified native binary to `~/.local/bin`; requires Python 3. macOS (arm64/Intel), Linux (x64/arm64).
 
-On Windows x64, install the native binary manually with PowerShell:
+On Windows x64 or arm64, install the native binary manually with PowerShell (pick `killi-windows-x64.exe` or `killi-windows-arm64.exe`):
 
 ```powershell
 $release = Invoke-RestMethod https://api.github.com/repos/timwuhaotian/killi/releases/latest
@@ -80,6 +80,16 @@ Any OpenAI-compatible, Anthropic-compatible or OpenAI Responses model, including
 - **Yours:** resumable logs, `/undo`, MIT licensed.
 
 [Benchmarks + measurements](docs/bench.json) · [Design](docs/decisions.md) · [Capability tests](docs/eval.md)
+
+## Skydive (macOS 14+)
+
+`/skydive` opens a floating panel in **Text** mode. Type an instruction and press Return. Switch to **Audio** to dictate, or back to **Text** to turn off the mic. Send another instruction to steer a running task.
+
+- `/skydive default audio` or `/skydive default text` saves how the panel opens next time, without starting it. The setting is `[ui] skydive_input` in `~/.killi/config.toml`.
+- `/skydive text`, `/skydive audio` or `/skydive audio zh-CN` selects an input for this session only. `/skydive zh-CN` still works.
+- **Stop** or **Esc twice** interrupts the task. **×** or `/skydive` closes the panel and revokes app control. `/undo` cannot undo desktop actions.
+
+Choose an image-capable model with `/model`. While the panel is active, Skydive uses that model without automatic advisor or backup calls. Allow Screen Recording and Accessibility for your terminal in System Settings. Skydive sends front-window captures to the model on demand, not as live video. Captures stay out of session history; instructions and actions do not. Audio uses Apple speech recognition, on-device when available. If speech is unavailable, the panel falls back to Text.
 
 ## Worker models
 

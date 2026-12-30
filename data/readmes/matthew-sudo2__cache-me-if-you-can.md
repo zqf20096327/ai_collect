@@ -33,6 +33,8 @@ python app.py
 
 ### Serving Inspector Screenshots
 
+![Serving Inspector — Unified Engine with Character Stage](assets/screenshots/finale_characters.png)
+
 | Chunked Prefill (`Act 3`) | Paged KV Block Pool + CPU Swap (`Act 5`) |
 |---|---|
 | ![Act 3 Chunked Prefill](assets/screenshots/act3_chunked.png) | ![Act 5 KV Block Pool](assets/screenshots/act5_kv_pool.png) |
@@ -126,7 +128,7 @@ Break large prompt processing into smaller chunks to reduce interference with on
 
 ### Act 04 — Paged KV Cache
 
-Replace contiguous per-request KV reservations with fixed-size blocks and per-request block tables. Using a pre-allocated `BlockPool` (`512 × 16` tokens = `96.0 MiB`) against `U1–U5 + 8× U7`, KV waste drops from **81.1 % (`232.0 MiB`) to 3.4 % (`1.9 MiB`)**, `torch.cat` copies drop from **21 to 0**, and peak VRAM allocated drops from **1,790.8 to 1,143.5 MiB** (`-647.3 MiB`). Write-up: [`docs/acts/act4_paged.md`](docs/acts/act4_paged.md).
+Replace contiguous per-request KV reservations with fixed-size blocks and per-request block tables. Using a pre-allocated `BlockPool` (`512 × 16` tokens = `96.0 MiB`) against `U1–U5 + 8× U7`, KV waste drops from **81.1 % (`232.0 MiB`) to 3.4 % (`1.9 MiB`)**, `torch.cat` copies drop from **20 to 0**, and peak VRAM allocated drops from **1,790.8 to 1,143.5 MiB** (`-647.3 MiB`). With the fused **Triton PagedAttention** kernel (`--mode paged_triton`, `src/engine/paged_attention_triton.py`), decode reaches **85–406×** kernel speedup (`0.00000` bf16 error) and **72.85 tok/s** (`5.82 s`) — matching and beating `contiguous` (`70.43 tok/s`, `5.92 s`) while keeping the full VRAM win. Write-up: [`docs/acts/act4_paged.md`](docs/acts/act4_paged.md).
 
 ### Act 05 — Preemption and Offloading
 
@@ -139,6 +141,10 @@ Reuse matching KV prefixes across requests to reduce redundant computation and m
 ### Act 07 — Admission Control and Fairness
 
 Introduce bounded queues, admission policies, cancellation handling, and fair scheduling under overload. Against an `8× U12` retry storm + `U9` cancellation + late `U1`/`U4`, guarded admission caps peak queue depth (**10 → 3**), rejects **6** storm retries fast, frees `U9`'s blocks immediately at token 4, cuts non-storm wait **3.1×** (**2.736 s → 0.869 s**), and halves GPU steps (**133 → 61**). Write-up: [`docs/acts/act7_admission.md`](docs/acts/act7_admission.md).
+
+### Finale — Unified Serving Engine (`Acts 2–7` Combined)
+
+`UnifiedServer` (`src/engine/unified_server.py`) combines continuous batching, chunked prefill (`256` tok), paged `BlockPool` + fused Triton PagedAttention, LRU prefix eviction before CPU swap preemption, and guarded fair admission with immediate cancellation cleanup. On a 15-request full-cast stress test (`U1–U12`) inside a tight `320 × 16` (`60.0 MiB`) pool, every mechanism fires cleanly in **`3.51 s`** (`49.80 tok/s`, **`1,065.2 MiB` peak VRAM**, **`81.7 ms` max prefill step**, **`35.8 %` prefill saved**, `3/3` swaps, `1` cancel, `6` fast rejects, `0` OOMs). Write-up: [`docs/finale.md`](docs/finale.md).
 
 ---
 

@@ -162,7 +162,7 @@ The maintainers, code owners first and then most active first (PRs plus issues).
         <br />
         <sub>Catches bugs, builds solutions &amp; ships fast</sub>
         <br />
-        <sub>Issues: 14 &middot; PRs: 104</sub>
+        <sub>Issues: 14 &middot; PRs: 107</sub>
         <br />
         &nbsp;
       </td>
@@ -173,7 +173,7 @@ The maintainers, code owners first and then most active first (PRs plus issues).
         <br />
         <sub>Processor engineer, breathes Assembly &amp; CUDA</sub>
         <br />
-        <sub>Issues: 1 &middot; PRs: 28</sub>
+        <sub>Issues: 1 &middot; PRs: 29</sub>
         <br />
         &nbsp;
       </td>
@@ -271,7 +271,7 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Spots bugs, fixes them &amp; contributes</sub>
         <br />
-        <sub>Issues: 2 &middot; PRs: 2</sub>
+        <sub>Issues: 3 &middot; PRs: 2</sub>
       </td>
     </tr>
   </tbody>

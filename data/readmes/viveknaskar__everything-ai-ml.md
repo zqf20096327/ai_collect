@@ -15,23 +15,29 @@
 <div align="center">
 <table aria-label="Everything AI/ML links">
 <tr>
-<td width="33%" align="center">
+<td width="25%" align="center">
   <a href="https://everythingaiml.thedeveloperstory.com/">
     <strong>Live Site</strong>
   </a><br />
   <sub>Browse the interactive cheatsheet</sub>
 </td>
-<td width="33%" align="center">
+<td width="25%" align="center">
   <a href="https://github.com/sponsors/viveknaskar">
     <strong>Sponsor</strong>
   </a><br />
   <sub>Fund the project</sub>
 </td>
-<td width="33%" align="center">
+<td width="25%" align="center">
   <a href="https://savvymonk.substack.com/">
     <strong>Newsletter</strong>
   </a><br />
   <sub>SavvyMonk: stay updated with the latest in AI</sub>
+</td>
+<td width="25%" align="center">
+  <a href="https://www.youtube.com/@thedeveloperstory">
+    <strong>YouTube</strong>
+  </a><br />
+  <sub>Watch The Developer Story</sub>
 </td>
 </tr>
 </table>
@@ -45,8 +51,8 @@
 | --- | ---: |
 | Sections | 33 |
 | Subsections | 27 |
-| Resources | 357 |
-| New (marked NEW) | 124 |
+| Resources | 360 |
+| New (marked NEW) | 125 |
 | GitHub repos | 90 |
 
 </div>
@@ -83,7 +89,7 @@ Every resource lives on the [website](https://everythingaiml.thedeveloperstory.c
 | [Web Development Basics](https://everythingaiml.thedeveloperstory.com/#web-dev) | 17 |
 | [Coming Innovations in LLMs](https://everythingaiml.thedeveloperstory.com/#innovations) | 1 |
 | [Release Notes](https://everythingaiml.thedeveloperstory.com/#release-notes) | 4 |
-| [Courses](https://everythingaiml.thedeveloperstory.com/#courses) | 12 |
+| [Courses](https://everythingaiml.thedeveloperstory.com/#courses) | 13 |
 | [Certifications](https://everythingaiml.thedeveloperstory.com/#certifications) | 4 |
 | [Books](https://everythingaiml.thedeveloperstory.com/#books) | 8 |
 | [Must-Read Research Papers](https://everythingaiml.thedeveloperstory.com/#papers) | 12 |
@@ -92,7 +98,7 @@ Every resource lives on the [website](https://everythingaiml.thedeveloperstory.c
 | [Research Blogs](https://everythingaiml.thedeveloperstory.com/#research-blogs) | 7 |
 | [Applied AI/ML Blogs](https://everythingaiml.thedeveloperstory.com/#applied-blogs) | 8 |
 | [Communities](https://everythingaiml.thedeveloperstory.com/#communities) | 3 |
-| [Practice Problems](https://everythingaiml.thedeveloperstory.com/#practice) | 13 |
+| [Practice Problems](https://everythingaiml.thedeveloperstory.com/#practice) | 15 |
 | [Interview Preparation](https://everythingaiml.thedeveloperstory.com/#interview) | 8 |
 
 <!-- AUTOGEN:END -->

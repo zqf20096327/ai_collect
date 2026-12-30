@@ -33,7 +33,7 @@
 
 <table>
   <tr>
-    <td align="center"><strong>0.9075</strong><br /><sub>Official <code>opendataloader-bench</code> (816.7 p/s CPU)</sub></td>
+    <td align="center"><strong>0.9074</strong><br /><sub>Official <code>opendataloader-bench</code> (1,270.8 p/s CPU)</sub></td>
     <td align="center"><strong>174.3 / 174.5 p/s</strong><br /><sub>200 real PDFs (PyO3 <code>w=4</code> / <code>w=1</code>)</sub></td>
     <td align="center"><strong>93.0% / 86.7%</strong><br /><sub>200-PDF Table TEDS / Heading MHS</sub></td>
     <td align="center"><strong>45.2 MB / 60.3 MB</strong><br /><sub>Peak RSS (Rust <code>--plain</code> / PyO3)</sub></td>
@@ -183,7 +183,7 @@ from pdf4rag.integrations.vectordb import to_chroma_records, to_qdrant_points, t
 ## Benchmarks
 
 > **Auditable Open-Source Proof:**
-> - **Official `opendataloader-bench` (200 PDFs, ML & CPU):** Evaluated locally with unmodified upstream `evaluator.py` ([`opendataloader_official_eval.json`](benchmark/published_results/opendataloader_official_eval.json)) — **`0.9075` overall** (`0.9295` NID, `0.9155` TEDS, `0.8456` MHS, `0.0012 s/doc` / `816.7 p/s`) on CPU vs. `opendataloader-hybrid` (`0.9066`), `Nutrient` (`0.8851`), `Docling` (`0.8817`), `Marker` (`0.8608`), `MinerU` (`0.8311`), and `PyMuPDF4LLM` (`0.7316`).
+> - **Official `opendataloader-bench` (200 PDFs, ML & CPU):** Evaluated locally with unmodified upstream `evaluator.py` ([`opendataloader_official_eval.json`](benchmark/published_results/opendataloader_official_eval.json)) — **`0.9074` overall** (`0.9294` NID, `0.9155` TEDS, `0.8456` MHS, `0.0008 s/doc` / `1,270.8 p/s`) on CPU vs. `opendataloader-hybrid` (`0.9066`), `Nutrient` (`0.8851`), `Docling` (`0.8817`), `Marker` (`0.8608`), `MinerU` (`0.8311`), and `PyMuPDF4LLM` (`0.7316`).
 > - **Upstage DP-Bench (MIT):** A 10-PDF SHA-256-verified subset is committed in [`benchmark/public_sample/`](benchmark/public_sample/) ([RESULTS.md](benchmark/public_sample/RESULTS.md) · `python benchmark/verify_public_sample.py --compare`), and all **200-PDF raw per-document CSVs** for Python & Rust live in [`benchmark/published_results/`](benchmark/published_results/).
 > - **Ai2 `olmOCR-bench` (ODC-BY-1.0):** Evaluated across 120 real PDFs / 597 binary unit tests via [`benchmark/eval_olmocr.py`](benchmark/eval_olmocr.py) — `pdf4rag` leads digital PDFs at **62.3%** (`147.6 p/s`) vs. `PyMuPDF4LLM` **49.2%** (`2.8 p/s`), `pdf-inspector` **39.9%**, and `pdfplumber` **23.0%** ([full results](benchmark/published_results/olmocr_bench_results.md)).
 

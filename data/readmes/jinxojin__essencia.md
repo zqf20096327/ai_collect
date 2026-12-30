@@ -96,7 +96,7 @@ You unlock this once. Future updates keep the permission.
 | **Capture anywhere** | Open a capture overlay over any app with the Essential Key (Nothing phones), volume-down, Default Assistant, Quick Settings tile, widgets, or Android Share. Crop screenshots, add text, or hold to talk. |
 | **Essential Key remapper** | Remap single, hold, double, and triple presses to captures or system shortcuts. Toggle flashlight, cycle sound mode, toggle Do not disturb, open the camera, or open any app. |
 | **On-device AI** | Extracts titles, summaries, tags, OCR text, and dated tasks completely offline. Runs `llama.cpp` + `whisper.cpp` or `LiteRT-LM` (GPU + MTP) with zero cloud calls. |
-| **Hybrid Search & Ask Vault** | Searches titles, notes, transcripts, tags, captions, and links via FTS5. Add the optional multilingual embedding model for semantic search and 3-turn **Ask Vault** Q&A with tappable `[1]` source citations. |
+| **Hybrid Search & Ask Vault** | Searches titles, notes, transcripts, tags, captions, and links via FTS5. Add the optional multilingual embedding model for semantic search and 3-turn **Ask Vault** Q&A with tappable `[1]` source citations. Tape answers cite `[n] Title · MM:SS` and seek the player. |
 | **Tasks & Collections** | Groups tasks into Overdue, Today, Tomorrow, Future, No date, and Past with manual due dates and 30-minute reminders. Organize captures in collections and export Markdown. |
 | **Encrypted P2P Sync** | Pair with [Essencia Desktop](https://github.com/jinxojin/essencia-desktop) or another phone via `ESSA2:` QR code. Syncs directly over encrypted `iroh` QUIC on LAN or Tailscale with no central server. |
 | **Local API & MCP** | Expose your phone's vault to desktop AI agents (`OpenCode`, `Claude Code`, `Codex`, `ChatGPT`, `Pi`, `Hermes`, `Antigravity`) over Streamable HTTP or REST. Read-only by default, with opt-in `write`, `update`, and `delete` scopes. |
@@ -145,6 +145,8 @@ Essencia downloads models on demand inside **Settings > Local Models** with HTTP
 | **Semantic Search** *(optional)* | `llama.cpp` | `multilingual-e5-small-q8` (~132 MB, 384 dims) | Any | Cross-lingual semantic search and Ask Vault retrieval |
 
 You can also import custom `.gguf`, `.litertlm`, and Whisper `.bin` files from device storage. Essencia selects the engine by file extension.
+
+**Speaker models** in **Settings > Local Models** download the built-in Pyannote 3.0 + WeSpeaker ONNX pair, or accept custom `.onnx` segmentation and embedding files. A custom embedding model must output 256-dim vectors. Custom mode falls back to the built-in file for a slot that has no custom file.
 
 Open a capture and tap **Stop processing** to cancel a capture in the queue or still in process. Essencia removes the capture from the queue, stops the engine, and leaves the capture unprocessed. Essencia writes nothing for a cancelled run.
 

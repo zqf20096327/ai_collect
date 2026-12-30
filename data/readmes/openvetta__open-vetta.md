@@ -22,12 +22,26 @@
 <p align="center">
   <b>English</b> ·
   <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="https://www.openvetta.com/download">Download</a> ·
+  <a href="https://www.openvetta.com/en/download">Download</a> ·
+  <a href="https://www.openvetta.com/en/compare">Compare</a> ·
   <a href="https://docs.openvetta.com/getting-started/">Get started</a> ·
   <a href="https://github.com/openvetta/open-vetta/discussions">Discussions</a> ·
   <a href="https://discord.gg/qGqkk22Vg9">Discord</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
+
+<table>
+  <tr>
+    <td width="67%" valign="top">
+      <sub>Sponsor</sub><br>
+      <a href="https://modelgo.ai/?utm_source=openvetta&amp;utm_medium=sponsorship&amp;utm_campaign=github&amp;utm_adgroup=readme"><img src="docs/assets/sponsors/modelgo-en.webp" alt="ModelGo: one API key for 100+ models, 50% off DeepSeek V4.1 Flash 1214" width="100%"></a>
+    </td>
+    <td width="33%" align="center" valign="middle">
+      <a href="https://www.openvetta.com/en/sponsor"><b>Become a sponsor</b></a><br><br>
+      Support open source and put your product in front of Vetta users.
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -54,7 +68,9 @@ It is more than a chat interface: Vetta can inspect a workspace, use tools with 
 
 | I want to… | Start with |
 |---|---|
-| Use the desktop app | [Download for macOS, Windows, or Linux](https://www.openvetta.com/download), then follow [installation and first setup](https://docs.openvetta.com/getting-started/). |
+| Use the desktop app | [Download for macOS, Windows, or Linux](https://www.openvetta.com/en/download), then follow [installation and first setup](https://docs.openvetta.com/getting-started/). |
+| Compare with other tools | See the side-by-side [comparison with Cursor, Claude Code, Cline, Goose, and OpenHands](https://www.openvetta.com/en/compare). |
+| Explore key workflows | [Local LLMs (Ollama / LM Studio / vLLM)](https://www.openvetta.com/en/use-cases/local-models), [MCP & batch automation](https://www.openvetta.com/en/use-cases/mcp-and-automation), and [React design canvas](https://www.openvetta.com/en/use-cases/design-canvas). |
 | Use Vetta on iPhone or iPad | [Join the public beta on TestFlight](https://testflight.apple.com/join/PF18AF4K) (iOS / iPadOS 26 or later). |
 | Complete a real task | Follow the [first-task walkthrough](https://docs.openvetta.com/getting-started/first-task/). |
 | Understand the product | Read the [product guide](https://docs.openvetta.com/product/overview/) and [security and data boundaries](https://docs.openvetta.com/reference/security-and-data/). |
@@ -274,7 +290,17 @@ Plugins add new pages, panels, and agent tools to Vetta. Find them under **Capab
 - **You approve the permissions.** Each plugin declares what it needs. You grant permissions when you enable it and can review them later.
 - **Use your own sources.** Add a GitHub repository as an ability source, including private ones, or import a `.vettapkg` file.
 
-Git, Vetta Design, and the built-in browser are plugins too. To write your own, see [Build a plugin from any directory](#build-a-plugin-from-any-directory).
+Git, Vetta Design, and the built-in browser are plugins too. To set up a project yourself, see [Build a plugin from any directory](#build-a-plugin-from-any-directory).
+
+### Have your agent build a plugin
+
+Send this to Vetta or any other coding agent, and finish the sentence with what you want:
+
+```text
+Read https://raw.githubusercontent.com/openvetta/vetta-community/main/plugins/DEVELOPING.md and follow it to build a Vetta plugin that …
+```
+
+The guide covers everything from creating the project to publishing it from your own repository, with no pull request and no review queue. Prefer to read it yourself? See [Make and publish a plugin](https://github.com/openvetta/vetta-community/blob/main/plugins/DEVELOPING.md).
 
 ## Extension model
 
@@ -379,6 +405,8 @@ Questions and early ideas belong in [GitHub Discussions](https://github.com/open
 The documentation site also publishes [`llms.txt`](https://docs.openvetta.com/llms.txt), [`llms-full.txt`](https://docs.openvetta.com/llms-full.txt), and a Markdown representation of each page for Agent consumption.
 
 ## Community
+
+[**Vetta Community**](https://github.com/openvetta/vetta-community) is home to what people make and share for Vetta. Start there to publish a plugin of your own.
 
 Join Open Vetta on Discord to ask questions, share workflows, skills, plugins and themes, follow release news, and talk to the maintainers.
 

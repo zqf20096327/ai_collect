@@ -11,7 +11,7 @@
 
 **You can run the tests with a single click.**
 
-**New to mmWave radar?** The [step-by-step tutorial](https://dandongexpress.github.io/RadarHPE-Toolbox/) starts with the raw radar signal and ends with a 3D pose. PULSE is one of the two models in it. It uses a small sample of real data, so you do not need to download the full dataset. You can also run it [in Colab](https://colab.research.google.com/github/DandongExpress/RadarHPE-Toolbox/blob/main/notebooks/radar_to_pose.ipynb).
+**New to mmWave radar?** The [step-by-step tutorial](https://dandongexpress.github.io/RadarHPE-Toolbox/) starts with the raw radar signal and ends with a 3D pose. PULSE is one of the three models in it. It uses a small sample of real data, so you do not need to download the full dataset. You can also run it [in Colab](https://colab.research.google.com/github/DandongExpress/RadarHPE-Toolbox/blob/main/notebooks/radar_to_pose.ipynb).
 
 
 ---
@@ -24,9 +24,9 @@ Millimeter-wave (mmWave) radar enables privacy-preserving, illumination-robust h
 
 ![Pipeline overview](assets/overall_pipeline.png)
 
-Key results across three public datasets (HuPR, XRF55, mmRadPose), single- and multi-person settings:
+Key results of the paper, on three public datasets with single- and multi-person settings:
 
-- **Single-frame PULSE (1F)** outperforms all single-frame baselines on MPJPE, PA-MPJPE, MPJVE, and AKV, and achieves lower MPJVE than the multi-frame baseline mmDiff on HuPR.
+- **Single-frame PULSE (1F)** outperforms all single-frame baselines on MPJPE, PA-MPJPE, MPJVE, and AKV.
 - **Multi-frame PULSE (KF)** sets the best numbers across every dataset and metric.
 - PULSE is **lightweight**: 12M parameters, 5.1 ms per frame, 75 MFLOPs — the smallest model in the comparison.
 - PULSE works as a **plug-in**: replacing the front-end fusion of mmDiff or milliMamba with PULSE prompting consistently improves both MPJPE and MPJVE without touching the backbone.
@@ -55,27 +55,12 @@ A **multi-frame extension** (PULSE-KF) replaces single-frame Doppler tokens with
 
 | Dataset | Method | MPJPE↓ | PA-MPJPE↓ | MPJVE↓ | AKV↓ |
 |---------|--------|--------|-----------|--------|------|
-| HuPR | HuPRModel (SF) | 65.37 | 58.11 | 14.70 | 14.1 |
-| HuPR | MvDoppler (SF) | 69.71 | 65.56 | 13.11 | 13.4 |
-| HuPR | mmDiff (MF) | 65.54 | 60.02 | 13.60 | 5.7 |
-| HuPR | milliMamba (MF) | 64.08 | 57.44 | 11.69 | 7.8 |
-| HuPR | **PULSE 1F (SF)** | **60.57** | **54.15** | **9.78** | **5.1** |
-| HuPR | **PULSE KF (MF)** | **58.64** | **53.01** | **8.16** | **5.0** |
-| XRF55 | **PULSE 1F (SF)** | **70.34** | **67.51** | **15.33** | **7.1** |
-| XRF55 | **PULSE KF (MF)** | **68.99** | **63.81** | **14.05** | **6.5** |
 | mmRadPose | **PULSE 1F (SF)** | **68.83** | **60.80** | **12.90** | **6.5** |
 | mmRadPose | **PULSE KF (MF)** | **67.56** | **59.19** | **11.70** | **5.4** |
 
 SF = single-frame input; MF = multi-frame input (K=9). All numbers in mm or mm/frame. No post-hoc smoothing applied to any method.
 
-### Plug-in results
-
-| Backbone | Dataset | MPJPE orig.↓ | MPJPE +PULSE↓ | MPJVE orig.↓ | MPJVE +PULSE↓ |
-|----------|---------|-------------|--------------|-------------|--------------|
-| mmDiff | HuPR | 65.54 | **60.89** | 13.60 | **10.07** |
-| mmDiff | XRF55 | 79.06 | **72.56** | 21.44 | **16.02** |
-| milliMamba | HuPR | 68.08 | **63.43** | 11.69 | **10.47** |
-| milliMamba | XRF55 | 74.35 | **68.25** | 17.76 | **14.37** |
+Results on the other datasets, the comparison with other methods, and PULSE as a plug-in for existing models are in the [paper](https://arxiv.org/abs/2605.13233).
 
 ---
 
@@ -256,6 +241,7 @@ Settings of `configs/pulse_1f_mmradpose.yaml` and `configs/pulse_kf_mmradpose.ya
 - [RadarHPE-Toolbox](https://github.com/DandongExpress/RadarHPE-Toolbox): tutorial, shared data loaders, metrics and models for mmWave human pose estimation
 - [VideoRadarSim](https://github.com/DandongExpress/VideoRadarSim): turns videos of people into simulated mmWave radar data with 3D poses, with one command
 - [RadarSceneStudio](https://github.com/DandongExpress/RadarSceneStudio): turns a sentence or a few lines of text into a room with people who move, as input for VideoRadarSim
+- [RadarFieldKit](https://github.com/DandongExpress/RadarFieldKit): an engineering project for radar sensing in real rooms, on affordable hardware without a GPU, with a known worst-case time for every frame
 - [Agile mmWave HPE](https://github.com/DandongExpress/Agile-MmWave-Hpe) (ICME 2026): a small model that replaces the learned radar front end with fixed physics
 - [PPPR](https://github.com/DandongExpress/PPPR) (ACM IMWUT): an input for pose networks that describes each joint as one Gaussian, with an [interactive demo](https://dandongexpress.github.io/PPPR/)
 

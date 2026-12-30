@@ -6,11 +6,66 @@
 [![License](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Frubygems.org%2Fapi%2Fv1%2Fgems%2Fclassifier.json&query=%24.licenses%5B0%5D&label=license)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cardmagic/classifier/badge)](https://scorecard.dev/viewer/?uri=github.com/cardmagic/classifier)
 
-Text classification in Ruby. Five algorithms, native performance, streaming support.
+Need a spam filter, a document tagger, or support-ticket and intent routing in Ruby? The `classifier` gem trains classical text-classification models on examples you provide and classifies new text locally: four classifiers (Naive Bayes, Logistic Regression, LSI, k-Nearest Neighbors) plus TF-IDF vectorization. No Python, no external API, and no model service to run.
 
-**Fast repeated Bayes inference.** With the optional `packed_arena` gem, a [reproducible comparison](docs/packed-inference.md#experimental-comparison) on seven public models found explicit snapshot scoring at 1.8-5.5× the Ruby baseline and the warmed default API at 0.99-1.82× baseline speed. All 18,256 compared scores and labels matched exactly. These are measured scoring results, not end-to-end guarantees; the comparison reports table storage separately from process RSS.
+**Use it when:**
+
+- You need a spam filter, document tagger, or ticket and intent router in Ruby, trained on examples you provide.
+- You need similarity search, related-document lookup, or semantic clustering with LSI.
+- You need term weights and keyword extraction with TF-IDF, from Ruby or from the `keywords` command.
+- You train on data larger than memory with streaming training.
+- You want the `classifier` and `keywords` command line tools.
+
+**Do not use it when:**
+
+- The job needs a hosted LLM or model API. This gem trains classical models locally and has no transformer or hosted-API integration.
+- Your project is not Ruby. The `classifier` and `keywords` commands run from a shell via Homebrew, but the library itself is Ruby-only.
 
 **[Reference](docs/)** · **[Documentation](https://rubyclassifier.com/docs)** · **[Tutorials](https://rubyclassifier.com/docs/tutorials)** · **[API Reference](https://rubydoc.info/gems/classifier)**
+
+## Installation
+
+Requires Ruby 3.3 or newer.
+
+```bash
+gem install classifier
+```
+
+Or add it to your Gemfile:
+
+```ruby
+gem 'classifier'
+```
+
+Or install via Homebrew for CLI-only usage:
+
+```bash
+brew install classifier
+```
+
+## One-File Spam Filter
+
+Save this as `spam_filter.rb` and run it with `ruby spam_filter.rb`:
+
+```ruby
+# spam_filter.rb
+# Requires: Ruby 3.3 or newer and the classifier gem.
+# Install the gem with: gem install classifier
+# Run with: ruby spam_filter.rb
+
+require "classifier"
+
+filter = Classifier::Bayes.new(:spam, :ham)
+
+filter.train(spam: "Buy viagra cheap pills now")
+filter.train(spam: "You won million dollars prize")
+filter.train(ham: ["Meeting tomorrow at 3pm", "Quarterly report attached"])
+
+p filter.classify("Cheap pills!")  # => "Spam"
+p filter.categories                # => ["Spam", "Ham"]
+```
+
+The [Quick Start](#quick-start) below has one example per algorithm.
 
 ## Why This Library?
 
@@ -23,17 +78,23 @@ Text classification in Ruby. Five algorithms, native performance, streaming supp
 | **Streaming** | ✅ Train on multi-GB datasets | ❌ Must load all data in memory |
 | **Persistence** | ✅ Pluggable: file and memory built in; custom backends (Redis, S3, SQL, ...) via `Storage::Base` | ❌ Marshal only |
 
-## Installation
+**Fast repeated Bayes inference.** With the optional `packed_arena` gem, a [reproducible comparison](docs/packed-inference.md#experimental-comparison) on seven public models found explicit snapshot scoring at 1.8-5.5× the Ruby baseline and the warmed default API at 0.99-1.82× baseline speed. All 18,256 compared scores and labels matched exactly. These are measured scoring results, not end-to-end guarantees; the comparison reports table storage separately from process RSS.
 
-```ruby
-gem 'classifier'
-```
+**Executable contracts and bounded Z3 proofs.** [Trustmark 0.2 contracts](docs/formal-verification.md) prove 22 scalar integer helpers across Bayes, PackedInference, LSI, KNN, TF-IDF, and ParallelBatch with Z3, and enforce whole-model, transition, and scoring invariants under development/CI opt-in (`CLASSIFIER_TRUSTMARK=1`). Runtime checks and Z3 verification are development/CI-only; consuming applications run ordinary Ruby with zero Trustmark dependency and no per-call wrapper overhead.
 
-Or install via Homebrew for CLI-only usage:
+## How it compares
 
-```bash
-brew install classifier
-```
+A reproducible comparison measures this gem against `classifier-reborn` and a hand-rolled Naive Bayes on the SMS Spam corpus: a stratified 80/20 split with seed 42 giving 4460 training and 1114 held-out test messages. It runs classifier 3.3.0 from this checkout against classifier-reborn 2.3.0.
+
+| Implementation | Accuracy | Spam P | Spam R | Spam F1 | Train (s) | Predict (ms/msg) | LOC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| classifier (checkout) | 0.9811 | 0.9267 | 0.9329 | 0.9298 | 0.101 | 0.021 | 442 |
+| classifier-reborn | 0.9758 | 0.8861 | 0.9396 | 0.9121 | 0.132 | 0.032 | 175 |
+| hand-rolled NB | 0.9803 | 0.915 | 0.9396 | 0.9272 | 0.035 | 0.009 | 43 |
+
+Read the numbers honestly. This gem posts the highest accuracy (0.9811) and spam F1 (0.9298) in this run, but the accuracy spread is small, from 0.9758 to 0.9811, and `classifier-reborn` and the hand-rolled version catch slightly more spam, with recall 0.9396 versus 0.9329. This gem is also not the fastest: the hand-rolled baseline trains and predicts faster than either gem. The three implementations tokenize differently, so accuracy is not a pure algorithm comparison; the hand-rolled version uses Laplace add-one smoothing while the gems use library defaults; and the timings are wall-clock from a single run and vary.
+
+Rerun everything with `benchmarks/compare_naive_bayes.rb`. The full environment, confusion matrices, and methodology are in [benchmarks/results/2026-12-28-naive-bayes-comparison.md](benchmarks/results/2026-12-28-naive-bayes-comparison.md).
 
 ## Command Line
 

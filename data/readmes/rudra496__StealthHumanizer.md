@@ -417,6 +417,14 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) for full guidelines.
 
 ---
 
+## Sponsor StealthHumanizer
+
+StealthHumanizer stays free and open source — generating **1,700+ GitHub views (1,050+ unique visitors) every 14 days**, with organic discovery via Google, GitHub, Brave, Bing, ChatGPT, and Perplexity.
+
+Sponsor a discreet **30-day README + web footer placement** (AI tools, dev products, wearables, SaaS) — custom rate card on request: **[Request Media Kit / Book a slot →](https://rudrasarker.is-a.dev/site/contact.html#collaborate)**
+
+---
+
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=rudra496/StealthHumanizer&type=Date)](https://star-history.com/#rudra496/StealthHumanizer&Date)
@@ -427,7 +435,7 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) for full guidelines.
 
 ### Rudra Sarker
 
-[Portfolio](https://rudra496.github.io/site) &middot;
+[Portfolio](https://rudrasarker.is-a.dev/site/) &middot;
 [GitHub](https://github.com/rudra496) &middot;
 [LinkedIn](https://www.linkedin.com/in/rudrasarker) &middot;
 [Twitter/X](https://x.com/Rudra496)
@@ -444,7 +452,7 @@ QuillBot alternative, Undetectable.ai alternative, StealthWriter alternative, Hi
 
 ## License
 
-[MIT License](./LICENSE) &copy; 2024 Rudra Sarker. Free for personal and commercial use.
+[MIT License](./LICENSE) &copy; 2024–2026 Rudra Sarker. Free for personal and commercial use.
 
 ---
 
@@ -453,7 +461,7 @@ QuillBot alternative, Undetectable.ai alternative, StealthWriter alternative, Hi
 | Project | Stars | Description |
 |---------|-------|-------------|
 | [EdgeBrain](https://github.com/rudra496/EdgeBrain) | ![Stars](https://img.shields.io/github/stars/rudra496/EdgeBrain?style=social) | Edge AI inference — sub-100ms, no cloud |
-| [DevRoadmaps](https://github.com/rudra496/devroadmaps) | ![Stars](https://img.shields.io/github/stars/rudra496/devroadmaps?style=social) | 17 career paths, 1700+ free resources |
+| [DevRoadmaps](https://github.com/rudra496/devroadmaps) | ![Stars](https://img.shields.io/github/stars/rudra496/devroadmaps?style=social) | 20 career paths, 870+ topics, 1,880+ free resources |
 | [CodeVista](https://github.com/rudra496/codevista) | ![Stars](https://img.shields.io/github/stars/rudra496/codevista?style=social) | AI code analysis & security scanner |
 | [Nexus Agent](https://github.com/rudra496/nexus-agent) | ![Stars](https://img.shields.io/github/stars/rudra496/nexus-agent?style=social) | Self-evolving local AI agent framework |
 | [MindWell](https://github.com/rudra496/mindwell) | ![Stars](https://img.shields.io/github/stars/rudra496/mindwell?style=social) | Free mental health support platform |

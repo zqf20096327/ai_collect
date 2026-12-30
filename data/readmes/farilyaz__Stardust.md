@@ -1,140 +1,126 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stardust-logo-white.png">
-    <img src="assets/stardust-logo-black.png" alt="Stardust's logo, a spiral galaxy" width="140">
-  </picture>
-</p>
+<div align="center">
 
-<h1 align="center">Stardust</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stardust-logo-white.png">
+  <img src="assets/stardust-logo-black.png" alt="Stardust's logo, a spiral galaxy" width="88">
+</picture>
 
-<p align="center">
-  A chess engine written from scratch in Rust.<br>
-  <a href="https://stardustchess.online"><b>Play it in your browser</b></a> · <a href="PAPER.md">Paper</a> · <a href="CONTRIBUTING.md">Contribute</a>
-</p>
+<h1>Stardust</h1>
 
----
+A free and strong UCI chess engine, written from scratch in Rust.
+<br>
+Also known as **Starbreaker**, its name for the CCRL rating lists.
 
-One codebase builds two engines, so the project is never locked into one style of search:
+**[Play it in your browser »](https://stardustchess.online)**
 
-| Engine | Pruning | For |
-|:---|:---|:---|
-| **Stardust** (`stardust`) | hand-written rules, tuned by self-play | speed: bullet, blitz, rating lists. The dependable one. |
-| **StarWanderer** (`starwanderer`) | **a learned move pruner instead of** the hand-written move pruning | the research engine. Experimental: so far it is weaker than Stardust. |
+[Download](https://github.com/farilyaz/Stardust/releases/tag/starbreaker-5.0)
+·
+[Paper](PAPER.md)
+·
+[Documentation](docs/README.md)
+·
+[Report a bug](https://github.com/farilyaz/Stardust/issues/new/choose)
 
-Both use **the evaluator**, a neural network (NNUE, 1024 neurons per side) that scores each position and estimates its own error. StarWanderer adds **the search-worthiness network**, the move pruner: it looks at the position after each candidate move and answers yes or no, is this move worth exploring? Moves it rejects are not searched at all; moves it keeps, including sacrifices the evaluator scores badly, get the full search. It learns from what a depth-16 search says about every legal move ([paper](PAPER.md)). If the experiment fails, Stardust is unaffected.
+[![Build](https://img.shields.io/github/actions/workflow/status/farilyaz/Stardust/ci.yml?branch=main&style=for-the-badge&label=build)](https://github.com/farilyaz/Stardust/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/farilyaz/Stardust?style=for-the-badge&label=release)](https://github.com/farilyaz/Stardust/releases/latest)
+[![Stars](https://img.shields.io/github/stars/farilyaz/Stardust?style=for-the-badge)](https://github.com/farilyaz/Stardust/stargazers)
 
-The evaluator learns from Stardust's own games, from human games on Lichess scored by Stardust, and (from December 2026) from Leela Chess Zero's public training data with Leela's evaluations, as Stockfish's networks do. Stockfish's evaluations are never used.
+</div>
 
-## Strength
+## Overview
 
-| Opponent | Time control | Games | Wins / draws / losses | Elo difference |
-|---|---|---:|---|---:|
-| Stockfish, `UCI_Elo` 3190 (played by version 1.0.0) | 60 s + 0.6 s | 60 | 32 / 18 / 10 | **+134 ± 59** |
+Stardust looks ahead with an alpha–beta search and judges positions with its own neural network. The network gives two answers: **who is better, and how sure it is.** Where it is unsure, the search looks more carefully.
 
-One thread each, December 2026. Stockfish's `UCI_Elo` setting is a rough yardstick, not a rating list, so this puts Stardust somewhere above 3190 on that scale. Version 1.0.0 has been submitted to CCRL for an official rating.
+Its newest version, **v5**, has finished its training on 100 billion positions. We estimate it at **about 3655 Elo in blitz** (3624 to 3689). That is our own estimate, from 100 games against ten rated engines at 2 min + 1 s. It is not an official CCRL rating.
 
-The search-worthiness network is still being trained: it is not built into the release yet, and is used by StarWanderer (`WorthMode=6`, the model instead of the hand-written move pruning). New versions are trained and tested against each other every few hours ([TRAINING.md](TRAINING.md)).
+![Estimated rating of version 5 as it trains](assets/paper/v5-strength.svg)
 
-## Releases
+## Versions
 
-| Version | Date | Estimated Elo | Gain over the version before | Main changes |
-|---|---|---:|---:|---|
-| [**2.0.0**](https://github.com/farilyaz/Stardust/releases/tag/v2.0.0) | 26 December 2026 | about 3400 | **+152 ± 36** | Network trained on Leela Chess Zero's public data, a much faster engine, better use of its clock |
-| [1.0.0](https://github.com/farilyaz/Stardust/releases/tag/v1.0.0) | 12 December 2026 | about 3320 | first release | 1,024-neuron network, hand-written pruning tuned by self-play |
+| Version | Date | Elo (our estimates) | What is new |
+|:---|:---|---:|:---|
+| [**5**](https://github.com/farilyaz/Stardust/releases/tag/starbreaker-5.0) (newest, as Starbreaker 5.0) | 30 December 2026 | **about 3655**, blitz | 150,210 inputs: attacks, exchanges, pawns and material as well as pieces. The version for CCRL. Windows and Linux |
+| 4 | ended, not released | below version 3 | Three compact networks with hidden layers |
+| 3 | not released | about 3510, 40 moves a minute | Trained longer, with a new, leaner search |
+| [**2.0.0**](https://github.com/farilyaz/Stardust/releases/tag/v2.0.0) (installer, Mac and ARM) | 26 December 2026 | about 3400 * | Trained on Leela Chess Zero's public data, much faster, better use of the clock |
+| [1.0.0](https://github.com/farilyaz/Stardust/releases/tag/v1.0.0) | 12 December 2026 | about 3320 * | First release: 1,024 neurons, pruning tuned by self-play |
 
-**Gain** is measured: a match between the two versions at 60 s + 0.6 s, one thread each, with a 95% margin. It stopped as soon as it passed, so the true gain may be somewhat smaller.
+\* Rougher numbers on another scale, Stockfish's `UCI_Elo` setting, so compare them only loosely with versions 3 and 5. Measured directly, 2.0.0 beat 1.0.0 by +152 ± 36.
 
-**Estimated Elo** is a rough guess on the scale of Stockfish's `UCI_Elo` setting, not a rating-list number. For 1.0.0 it is 3190 plus the +134 ± 59 above. For 2.0.0 it counts only half of the measured gain, because gains against an engine's own older version usually shrink against other engines; it has not been measured directly yet. Every change is in the [changelog](CHANGELOG.md).
+Every change is in the [changelog](CHANGELOG.md), and every result, failures included, in the [paper](PAPER.md).
 
 ## Install
 
-There are two engines, each a single executable with its networks built in:
+**Version 5, Windows and Linux:** download the file for your processor from [Starbreaker 5.0](https://github.com/farilyaz/Stardust/releases/tag/starbreaker-5.0).
 
-- **`stardust`**: hand-written pruning. Fast; the one for bullet and rating lists.
-- **`starwanderer`**: the same engine with the search-worthiness network built in and on. Experimental, and currently weaker.
-
-Every method below installs both.
-
-**Linux and macOS**, the right build for your CPU into `~/.local/bin`:
+**Version 2.0.0, Linux and macOS**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/farilyaz/Stardust/main/install.sh | sh
 ```
 
-Set `STARDUST_ENGINES=stardust` (or `starwanderer`), `STARDUST_VERSION=v1.0.0` or `STARDUST_INSTALL_DIR=/usr/local/bin` before `sh` to change what goes where. Releases up to v1.0.0 have only `stardust`. The script checks the download against the release's `SHA256SUMS`.
+**Version 2.0.0, Windows:** download it from [its release](https://github.com/farilyaz/Stardust/releases/latest).
 
-**Cargo**, from source with [Rust](https://rustup.rs) 1.95 or newer:
+**From source** (with version 3's network; [NOTES.md](docs/NOTES.md) says where version 5's is), with [Rust](https://rustup.rs) 1.95 or newer:
 
 ```bash
 cargo install --locked --git https://github.com/farilyaz/Stardust
 ```
 
-Add `RUSTFLAGS="-C target-cpu=native"` in front for a faster build tuned to your CPU.
-
-**Windows**, or by hand: download the archive for your platform, which holds both engines, from [Releases](https://github.com/farilyaz/Stardust/releases/latest). On x86-64, pick the `avx2` build if your CPU has AVX2 (most from 2015 on).
-
-Check it works with `stardust bench` or `starwanderer bench`, which print the node count and speed.
-
-Both engines build from the same source: `cargo build --release` makes `target/release/stardust` and `target/release/starwanderer`, and `cargo install` installs both. StarWanderer takes the same commands and options; `setoption name WorthMode value 0` makes it play exactly like Stardust (hand-written pruning, no model).
+A shorter install link and more command-line tools are coming soon.
 
 ## Use it
 
-Stardust speaks [UCI](https://backscattering.de/chess/uci/), so any chess GUI or program can drive it. Its options are `Hash` (MB, default 256), `Threads`, `Ponder`, `SyzygyPath` and `UCI_Chess960`.
+Stardust speaks [UCI](https://backscattering.de/chess/uci/) and has no board of its own. Add the `stardust` program as a new engine in a chess GUI such as Cute Chess, Arena, Banksia, En Croissant, Nibbler or Fritz.
 
-- **GUIs** (Cute Chess, Arena, Banksia, En Croissant, Nibbler, ChessBase/Fritz): add a new UCI engine and pick the `stardust` or `starwanderer` executable (`which stardust` prints its path).
-- **[python-chess](https://python-chess.readthedocs.io/en/latest/engine.html)**:
+| Option | Default | Meaning |
+|:---|---:|:---|
+| `Hash` | 256 | Memory for remembered positions, in MB |
+| `Threads` | 1 | Processor threads |
+| `MultiPV` | 1 | How many best lines to show |
+| `SyzygyPath` | none | Folder with [Syzygy endgame tables](docs/SYZYGY.md) |
+| `Ponder` | off | Think on the opponent's time |
+| `UCI_Chess960` | off | Fischer random chess |
 
-  ```python
-  import chess, chess.engine
+<details>
+<summary>From Python, or in engine matches</summary>
 
-  with chess.engine.SimpleEngine.popen_uci("stardust") as engine:
-      engine.configure({"Hash": 256, "Threads": 1})
-      board = chess.Board()
-      result = engine.play(board, chess.engine.Limit(time=1.0))
-      info = engine.analyse(board, chess.engine.Limit(depth=16))
-      print(result.move, info["score"])
-  ```
+With [python-chess](https://python-chess.readthedocs.io/en/latest/engine.html):
 
-- **[cutechess-cli](https://github.com/cutechess/cutechess)**:
+```python
+import chess, chess.engine
 
-  ```bash
-  cutechess-cli -engine cmd=stardust name=Stardust -engine cmd=stockfish \
-    -each proto=uci tc=40/60 option.Hash=256 -rounds 10 -games 2 -repeat -pgnout games.pgn
-  ```
-
-- **By hand**: run `stardust`, type `uci`, `position startpos moves e2e4`, `go movetime 1000`.
-
-## Run it from source
-
-Install [Rust](https://rustup.rs), then:
-
-```bash
-cargo run --release -- serve
+with chess.engine.SimpleEngine.popen_uci("stardust") as engine:
+    board = chess.Board()
+    print(engine.play(board, chess.engine.Limit(time=1.0)).move)
 ```
 
-Open <http://localhost:8080> to play it in your browser. `cargo build --release` puts the engines at `target/release/stardust` and `target/release/starwanderer`.
+With [cutechess-cli](https://github.com/cutechess/cutechess):
 
-## Learn more
+```bash
+cutechess-cli -engine cmd=stardust name=Stardust -engine cmd=stockfish \
+  -each proto=uci tc=40/60 option.Hash=256 -rounds 10 -games 2 -repeat -pgnout games.pgn
+```
 
-- [AGENTS.md](AGENTS.md): a map of the code
-- [TRAINING.md](TRAINING.md): train networks on Kaggle for free
-- [BRANCHES.md](BRANCHES.md): every branch, its result, and what they taught us together
-- [records/](records/README.md): match results, games against Stockfish and measurements
-- [COMPETITIVE-ANALYSIS.md](COMPETITIVE-ANALYSIS.md): what 35 top engines do, what we can learn from them, and playing for CCRL's conditions
-- [ROADMAP.md](ROADMAP.md): the checklist toward 3600+ and full-strength Stockfish
-- [PAPER.md](PAPER.md): the research and results
-- [EXPERIMENTS.md](EXPERIMENTS.md): every network we tried for version 4, failures included
-- [CHANGELOG.md](CHANGELOG.md): what changed, and how much stronger it got
-- [SPENDING.md](SPENDING.md): where the community's money goes
+</details>
+
+To run the website on your own computer, use `cargo run --release -- serve` and open <http://localhost:8080>.
+
+## Contributing
+
+People and AI agents are both welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); [AGENTS.md](AGENTS.md) is a map of the code. Everyone who has helped is in [AUTHORS](AUTHORS).
 
 ## Support
 
-The [$STARDUST coin on pump.fun](https://pump.fun/coin/6VUqHfZfeFt1aTf1neNcstCFktr1XrJG2Scv2AdJpump) helps pay for Stardust's training: GPU time and the other compute the networks need.
-
-It is a community memecoin, not an investment product and not financial advice. Memecoins are highly volatile and can lose all their value. The engine is free and MIT-licensed either way.
+The [$STARDUST coin on pump.fun](https://pump.fun/coin/6VUqHfZfeFt1aTf1neNcstCFktr1XrJG2Scv2AdJpump) helps pay for training. [Every dollar spent is listed](docs/SPENDING.md). It is a community memecoin, not an investment product and not financial advice. Memecoins are highly volatile and can lose all their value. The engine is free either way.
 
 ## License
 
-[MIT](LICENSE) for the engine. Pieces are the Cburnett set ([BSD](assets/PIECES-LICENSE.txt)); tablebase probing uses [Fathom](https://github.com/jdart1/Fathom) (MIT).
+Stardust is free software under the [GNU General Public License, version 3](LICENSE). You may use, change and share it. If you pass on a changed version, you must share its source code under the same license. Versions up to 2.0.0 were released under the [MIT license](docs/licenses/MIT-until-2.0.0.txt), and those copies stay under it.
 
-[Leela Chess Zero's public training data](https://lczero.org/blog/2021/06/the-importance-of-open-data/) is available under the Open Database License (ODbL 1.0). Thanks to the Leela Chess Zero project for making its training data available. The standalone [`binpack-text`](tools/binpack-text) converter uses the GPL-3.0 `sfbinpack` crate; it is not linked into the engine. See [Training](TRAINING.md#leela-data) for dataset and network release attribution.
+Endgame tables are read through [Fathom](https://github.com/jdart1/Fathom) (MIT). The pieces are the Cburnett set ([BSD](docs/licenses/pieces-BSD.txt)).
+
+## Acknowledgements
+
+The networks are trained on [public data from the Leela Chess Zero project](https://lczero.org/blog/2021/06/the-importance-of-open-data/), available under the Open Database License (ODbL 1.0). Much of it was rescored with newer Leela networks and published by [xushawn](https://huggingface.co/xushawn) under the same license. Thank you both for sharing it. Stockfish's evaluations are never used for training.

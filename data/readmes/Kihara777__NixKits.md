@@ -28,7 +28,7 @@ inputs.nixkits.url = "git+file:///path/to/NixKits";
 | blender-mcp | Blender 的 MCP Server（自然语言控制 Blender） | [docs/zh/blender-mcp.md](docs/zh/blender-mcp.md) |
 | codewhale | DeepSeek V4 终端编码代理 | [docs/zh/codewhale.md](docs/zh/codewhale.md) |
 | dsh | DeepSeek Harness（DSH）— 万物皆插件 | [docs/zh/dsh.md](docs/zh/dsh.md) |
-| dsh-alpha | DeepSeek Harness（DSH）— alpha 开发通道（0.3.0-rc.5） | [docs/zh/dsh.md](docs/zh/dsh.md) |
+| dsh-alpha | DeepSeek Harness（DSH）— alpha 开发通道（0.4.0-rc.1） | [docs/zh/dsh.md](docs/zh/dsh.md) |
 | godot-ai | Godot 引擎的 MCP Server 与 AI 工具 | [docs/zh/godot-ai.md](docs/zh/godot-ai.md) |
 | kitsfmt | Nix 格式化器（AST 排序 + Best-Practice 自动修正） | [docs/zh/kitsfmt.md](docs/zh/kitsfmt.md) |
 | opencode-telegram | OpenCode 的 Telegram Bot 客户端 | [docs/zh/opencode-telegram.md](docs/zh/opencode-telegram.md) |
@@ -44,8 +44,9 @@ DeepSeek Harness（DSH）组件与软件独立展示（挂载方式见 [docs/zh/
 | dsh-nixos-shell | NixOS 场景能力整合（`nixos_shell` 执行器 / 工具引导 / sudo 守护路由、`nixos_cli` 只读诊断、`nixos_apply` 两阶段配置应用，并为三个自有工具内嵌工具适配层技能） | [docs/zh/dsh-nixos-shell.md](docs/zh/dsh-nixos-shell.md) |
 | dsh-api-balance | API 用量余额——webui 用量圆圈（发送按钮左侧）添加「用量 / 余额」标签切换，展示账户余额、当日 / 当月 / 30 日消耗与图表；平台令牌默认从本机浏览器登录态自动扫描获取（手动连接回退）。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-api-balance)，本仓保留薄封装包（稳定版锁 npm、unstable 从 main 构建）以提供声明式安装** | [docs/zh/dsh-api-balance.md](docs/zh/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini 多模态委派——经用户同意后把文本/图片/音频/视频/PDF 的理解与图像/视频/音乐生成、3D（Gemini 子代理 + Blender）交给 Google Gemini / AI Studio。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-gemini-api)，本仓保留薄封装包以提供声明式安装** | [docs/zh/dsh-gemini-api.md](docs/zh/dsh-gemini-api.md) |
+| dsh-linghu | DSH 插件「玲狐」：通过共享 linghud 服务控制口袋玲珑（Linglong Host）——与 linghu-qt 页面一一对应的信息/配置/测试三类工具、玲狐小姐本地助手、玲珑检测与远程连接（socket / TCP / SSH 隧道）、内嵌技能。**源在[独立仓库](https://github.com/Kihara777/msfox-linghu)，本仓保留薄封装包** | [dsh-plugin](https://github.com/Kihara777/msfox-linghu/tree/main/dsh-plugin) |
 
-> **DSH 插件索引**：NixKits 的 DSH 插件以 format 1 索引接入 DSH 发现页：<https://kihara777.github.io/NixKits/index.json>（源文件 `site/index.json`，gh-pages 自动发布）。当前收录可直接安装的 bundle：`@kihara777/dsh-api-balance`、`@kihara777/dsh-gemini-api` 与 `@kihara777/dsh-preset-news-three-elements`（新闻三要素模式的 bundle 形态）；`dsh-nixos-shell` 等仅由 NixOS 模块注入的插件不在索引中。
+> **DSH 插件索引**：NixKits 的 DSH 插件以 format 1 索引接入 DSH 发现页：<https://kihara777.github.io/NixKits/index.json>（源文件 `site/index.json`，gh-pages 自动发布）。当前收录可直接安装的 bundle：`@kihara777/dsh-api-balance`、`@kihara777/dsh-gemini-api`、`@kihara777/dsh-linghu` 与 `@kihara777/dsh-preset-news-three-elements`（新闻三要素模式的 bundle 形态）；`dsh-nixos-shell` 等仅由 NixOS 模块注入的插件不在索引中。
 
 ## 模式
 
@@ -114,6 +115,7 @@ nix registry add nixkits github:Kihara777/NixKits
 | write-project-docs | 按 NixKits 风格为任意项目编写多语言文档系统 | [docs/zh/skills/write-project-docs.md](docs/zh/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | 设计 NixOS specialisation 分面并在统一内存设备上调优 llama.cpp | [docs/zh/skills/nixos-specialisation-tuning.md](docs/zh/skills/nixos-specialisation-tuning.md) |
 | nixos-garbage-cleanup | NixOS 垃圾清理：默认关键词交互式盘点/多选/确认/详尽报告；默认关键词前加「模拟/只读/测试」或 `dey-run` 走只读预演 | [docs/zh/skills/nixos-garbage-cleanup.md](docs/zh/skills/nixos-garbage-cleanup.md) |
+| llama-cpp-performance-tuning | llama.cpp 本地推理性能调优：prefill/decode/并发三瓶颈、参数实测、MTP 甜点、带宽账与并发吞吐 | [docs/zh/skills/llama-cpp-performance-tuning.md](docs/zh/skills/llama-cpp-performance-tuning.md) |
 
 ## 已废弃
 

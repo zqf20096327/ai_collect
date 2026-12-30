@@ -7,7 +7,11 @@
 <h1 align="center">Lelu</h1>
 
 <p align="center">
-  <strong>Check what your coding agent does before it does it</strong><br/>
+  <strong>Your agents can push code, send email and delete data. Do you know what they did today?</strong>
+</p>
+
+<p align="center">
+  Check what your coding agent does before it does it.<br/>
   Lelu blocks Claude Code and Codex from deleting your home folder, and stops for you on force-pushes,<br/>
   reads of your keys, and data sent out after one. Open source, on your machine, no account.
 </p>
@@ -28,6 +32,8 @@
   <a href="#what-it-catches"><b>What it catches</b></a> ·
   <a href="#the-hook-and-the-engine"><b>Hook or engine?</b></a> ·
   <a href="#what-lelu-does-not-do"><b>Limits</b></a> ·
+  <a href="docs/INCIDENTS.md"><b>Real incidents</b></a> ·
+  <a href="https://lelu-ai.com/security?utm_source=github&utm_medium=readme&utm_campaign=nav"><b>For security teams</b></a> ·
   <a href="https://lelu-ai.com/sandbox?utm_source=github&utm_medium=readme&utm_campaign=nav"><b>Live sandbox</b></a> ·
   <a href="https://github.com/lelu-ai/lelu/discussions"><b>Discussions</b></a>
 </p>
@@ -47,6 +53,14 @@ npx -y lelu-mcp setup
 It shows what it will change and asks first, and it keeps your own hooks. Linux and macOS. The first run downloads the checker (about 1.5 MB), which can take a minute on a slow connection.
 
 **It starts in shadow mode**: it records what it would have stopped and blocks nothing (only changes to Lelu's own files still ask). When you like what you see, turn blocking on with `/lelu:enforce` in Claude Code, or `echo enforce > ~/.lelu/claude-plugin/mode`. To remove it: `npx -y lelu-mcp setup --uninstall`.
+
+Not ready to install anything? See what your agents can reach today, and what nothing checks:
+
+```bash
+npx -y lelu-mcp audit
+```
+
+It only reads their config files: nothing is changed, started or sent, and secret values are never shown. [What it reports](docs/MCP_SERVER.md#see-what-nothing-checks-lelu-mcp-audit)
 
 ## What it catches
 
@@ -144,7 +158,7 @@ if (decision.decision === "allow") {
 }
 ```
 
-Works with OpenAI, Anthropic, LangChain, LangGraph, CrewAI, Strands Agents, Vercel AI SDK and MCP.
+Works with OpenAI, Anthropic, LangChain, LangGraph, CrewAI, Strands Agents, Microsoft Agent Framework, Vercel AI SDK and MCP.
 
 ### Add Lelu's MCP tools
 
@@ -153,7 +167,7 @@ These let the agent ask Lelu before it acts. **Cursor** and **VS Code**, with th
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=lelu&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImxlbHUtbWNwIiwic3RhcnQiLCItLXRyYW5zcG9ydCIsInN0ZGlvIiwiLS1wcmVzZXQiLCJjb2RpbmctYWdlbnQiXX0%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Lelu-0098FF?style=flat-square)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522lelu%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522lelu-mcp%2522%252C%2522start%2522%252C%2522--transport%2522%252C%2522stdio%2522%252C%2522--preset%2522%252C%2522coding-agent%2522%255D%257D)
 
-To enforce on another MCP server rather than offer a tool, put the proxy in front of it: `npx -y lelu-mcp proxy -- <server command>`. Recipe: [add approvals to the filesystem MCP server](docs/recipes/filesystem.md). Cursor, Claude Desktop and proxy setup → [sdk/mcp](sdk/mcp)
+To enforce on another MCP server rather than offer a tool, put the proxy in front of it: `npx -y lelu-mcp proxy -- <server command>`. Recipes: add approvals to the [filesystem](docs/recipes/filesystem.md) or [GitHub](docs/recipes/github.md) MCP server. Cursor, Claude Desktop and proxy setup → [sdk/mcp](sdk/mcp)
 
 ### Self-host or cloud
 
@@ -204,9 +218,9 @@ The audit log can be verified, replayed against a new policy, exported as eviden
 
 | | |
 |---|---|
-| **Examples** | [quickstart](examples/quickstart) · [LangChain](examples/langchain) · [CrewAI](examples/crewai) · [Semantic Kernel](examples/semantic-kernel) · [Strands](docs/integrations/strands.md) · [goose](docs/integrations/goose.md) · [Bedrock](examples/bedrock) · [agentgateway](examples/agentgateway) |
+| **Examples** | [quickstart](examples/quickstart) · [LangChain](examples/langchain) · [CrewAI](examples/crewai) · [Semantic Kernel](examples/semantic-kernel) · [Strands](docs/integrations/strands.md) · [Agent Framework](docs/integrations/microsoft-agent-framework.md) · [goose](docs/integrations/goose.md) · [Bedrock](examples/bedrock) · [agentgateway](examples/agentgateway) |
 | **SDKs** | [TypeScript](sdk/typescript) · [Python](sdk/python) · [Go](sdk/go) · [MCP server](sdk/mcp) · [Claude Code and Codex hooks](plugin-claude-code) · [version compatibility](docs/COMPATIBILITY.md) |
-| **Security** | [threat model](docs/THREAT_MODEL.md) · [identity stack](docs/IDENTITY_STACK.md) · [OWASP agentic Top 10](docs/OWASP_AGENTIC.md) · [EU AI Act](docs/EU_AI_ACT.md) · [roadmap](docs/SECURITY_ROADMAP.md) · [report a vulnerability](SECURITY.md) |
+| **Security** | [for security teams](https://lelu-ai.com/security?utm_source=github&utm_medium=readme&utm_campaign=docs) · [real incidents](docs/INCIDENTS.md) · [threat model](docs/THREAT_MODEL.md) · [identity stack](docs/IDENTITY_STACK.md) · [OWASP agentic Top 10](docs/OWASP_AGENTIC.md) · [EU AI Act](docs/EU_AI_ACT.md) · [roadmap](docs/SECURITY_ROADMAP.md) · [report a vulnerability](SECURITY.md) |
 | **Self-hosting** | `npx -y lelu-mcp start`, or build it: `go build ./cmd/engine` in `engine/`, or `docker build -f engine/Dockerfile .` ([options](examples/quickstart)) |
 
 ## FAQ

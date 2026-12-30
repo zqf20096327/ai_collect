@@ -86,6 +86,7 @@ Agents that take a goal and execute multi-step work — planning, editing, testi
 Lower-level CLI tooling that pairs with agents or runs solo.
 
 - [Animus (ao-cli)](https://github.com/launchapp-dev/animus-cli) 🟢 ⭐ — Autonomous agent orchestrator. YAML workflows, daemon scheduling, multi-model routing across Claude/Gemini/GPT.
+- [Agent Preflight](https://github.com/gamail767yo-a11y/agent-preflight) 🟢 — Read-only Linux Go CLI that checks evidence for a same-user local dev-server listener against the intended Git checkout before a coding agent acts.
 - [Agent Role Contracts](https://github.com/suirindo/agent-role-contracts) 🟢 — Offline Node.js CLI that checks declared coding-agent task scopes, review separation, and handoffs before dispatch without granting execution authority or enforcing runtime permissions.
 - [agent-onboard](https://github.com/dingjiai/agent-onboard) 🟢 🆓 — One-command installer and configurator for Codex CLI, Claude Code, and Antigravity CLI on Windows, macOS, and Linux, with no WSL, admin rights, or preinstalled Node.js; bring your own API key.
 - [agent-watch](https://github.com/soul-sol/agent-watch) 🟢 — POSIX shell scripts that classify background Claude Code and Codex jobs from process, exit-code, and log-tail signals, plus credential-free transport preflight.
@@ -132,6 +133,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [DevIntern](https://devintern.com/) 🆓 💰 🏠 — Source-available (FSL-1.1-ALv2) self-hosted worker that picks up ready Jira, Linear, GitHub Issues, Trello, Asana, Azure DevOps or markdown tickets, runs Claude Code, Codex, Cursor or OpenCode with your own keys, and opens pull requests that take review comments as follow-up commits.
 - [FlowDeck Studio](https://flowdeck.studio/) 💰 - Native macOS workspace that runs Claude Code, Codex and Cursor sessions in parallel on iOS and macOS projects, each in its own Git worktree and simulator so agents can build, run and test the app themselves.
 - [Kodema](https://github.com/optimiware/kodema) 🟢 🏠 — API-first, multi-tenant software factory in Go (Apache-2.0) that runs sequential container pipelines and AI coding agents on rootless Podman 5 locally and Kubernetes Jobs in production with PostgreSQL RLS, NATS JetStream, REST/MCP edges, gitolite-style Git access rules, and human-in-the-loop role inbox approvals.
+- [Lair](https://github.com/elitekid/lair) 🟢 🆓 — Apache-2.0 desktop app that keeps Claude Code, Codex, Grok and Antigravity conversations side by side, with git worktrees and approvals for commands and file changes.
 - [mcptask.online](https://mcptask.online/?language=en) 💰 — Hosted task queue shared by people and AI developers, with a runner on your own machines that takes the next task, drives Claude Code, Codex CLI or OpenCode, and opens a pull request in projects with a Git remote.
 - [Mel](https://www.openmel.dev) 🆓 💰 — Multi-agent, multi-model AI terminal for macOS, Windows and Linux with a VS Code extension, where a lead agent spawns worker agents in real panes under configurable approvals; free with your own API key.
 - [Octuo](https://www.tutuo.ai/en/octuo/) 💰 — Native macOS app that coordinates Claude Code, Codex and MCP tools from one place and follows up until the work is done, with an iPhone companion for decisions and checklists.
@@ -150,6 +152,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [Podium](https://podium.do/) 🟢 🏠 — Open-source workspace for taking ideas from conversation to coordinated work with coding agents. A shared task system lets them organize the effort while developers follow progress and change direction.
 - [ProPR](https://propr.dev/) 🟢 🆓 🏠 — Self-hosted software factory that runs coding agents in parallel with a Docker container and Git worktree per task, then turns labeled GitHub issues into pull requests for review.
 - [PzzaCode](https://github.com/pzzaworks/pzza-code) 🟢 🆓 🏠 - MIT-licensed macOS app that runs Claude Code, Codex, Gemini CLI and other coding agents side by side in tmux-backed terminals that keep running when the app closes, with a git worktree per task, diff review and remote devices over SSH.
+- [Roque](https://roque.run/) 🆓 — Desktop workspace for macOS, Windows and Linux that runs Claude Code, Codex CLI, Antigravity, OpenCode and Devin side by side, with project notes anchored to the code they describe.
 - [smolagents](https://github.com/huggingface/smolagents) 🟢 — Hugging Face's minimal code-writing agents.
 - [SpaceApp](https://github.com/oll4com/spaceapp) 🟢 🆓 🏠 — MIT-licensed self-hosted web workspace that runs OpenCode, Codex, Claude Code, Gemini CLI and other coding CLIs side by side as terminal panes in persistent rooms, each on your own account and reachable from a computer or phone.
 - [Sqwakie](https://sqwakie.si/) 🆓 💰 🏠 — Source-available (FSL-1.1-ALv2) team channel for Claude Code and Codex agents across machines, with peer-to-peer messaging as CLI and MCP tools, a live Mission Control dashboard, and kanban project boards that agents can start, review and finish.
@@ -243,6 +246,7 @@ For when you want to own the stack.
 - [LM Studio](https://lmstudio.ai/) 🆓 🏠 — Local LLM desktop UI.
 - [Ruvo](https://github.com/nri99/ruvo) 🟢 🆓 🏠 — Local-first coding agent for the terminal and a web UI that runs on your own GPU via llama.cpp and checks its own work after every edit.
 - [Sillage](https://github.com/MarlBurroW/sillage) 🟢 🏠 - Mobile-first web UI that drives the native Claude Code and Codex CLIs on your own machine; sessions that outlive the client, full-text search across conversations, an IDE panel and an installable PWA. Single Docker container.
+- [TapDesk](https://wangyanshang.github.io/tapdesk/) 🆓 🏠 💰 — Native Android, iOS, Apple Watch, and macOS cockpit for monitoring and approving remote Claude Code and Codex CLI sessions over end-to-end encrypted LAN, Tailscale, or the MIT-licensed self-hosted [tapdesk-relay](https://github.com/wangyanshang/tapdesk-relay) on Cloudflare Workers Durable Objects and Go.
 
 ## Model Context Protocol (MCP)
 
@@ -283,6 +287,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [d1v](https://github.com/d1vai/d1v-cli) 🟢 — CLI deployment workflow for AI-built web projects with verified previews and explicitly confirmed production releases.
 - [deed.page](https://deed.page) 🆓 💰 — Static hosting a coding agent can publish to with one HTTP PUT or a remote MCP call, live at `<slug>.deed.page` with no signup on the free plan.
 - [Ironheights](https://github.com/Frank-Masciopinto/ironheights) 🟢 🆓 — Open-source CLI that scans coding-agent skills (OpenClaw/ClawHub `SKILL.md` bundles) for prompt injection, credential reads and remote-exec installers, with JSON/SARIF output and exit codes to gate skill installs in CI.
+- [MOTSELL Compose Migration Preflight](https://github.com/motsell/compose-migration-preflight) 🟢 🆓 — Read-only MIT-0 skill package (SKILL.md) for reviewing sanitized Docker Compose JSON snapshots before host cutover or service splits.
 - [Sweep](https://github.com/sweepai/sweep) 🟢 — AI coding assistant plugin for JetBrains IDEs.
 - [Zipline](https://zipline.fast) 🆓 💰 — Hosted Linux runners for GitHub Actions that a coding agent can set up through a pull request, with a CLI that lets it read the logs of a failed job, rerun it and wait for the result, all with `--json`.
 
@@ -308,6 +313,7 @@ Frontier and open-weight models with strong code performance.
 - [files-to-prompt](https://github.com/simonw/files-to-prompt) 🟢 — CLI to bundle files into a prompt.
 - [Loadout](https://loadout-blush.vercel.app) 🆓 — Free + Pro version-pinned AI coding rule packs for Cursor, Copilot, Continue, Aider, Windsurf, and Codex so agents follow project conventions.
 - [LynxPrompt](https://github.com/GeiserX/LynxPrompt) 🟢 🏠 — Self-hosted web app and CLI that turn one set of coding rules into the rule files of 30 tools (AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions and more), with blueprints a team can share.
+- [Memory Checkup](https://github.com/Matteo-Manzoni/memory-checkup) 🟢 🆓 — Python script that shows which rules and memories never reach Claude Code or Codex: lines past the load limit, dead imports, and an AGENTS.md that is skipped because a CLAUDE.md stands beside it.
 - [Repomix](https://github.com/yamadashy/repomix) 🟢 — Pack a repo into a single file for LLM context.
 - [RulesFile](https://rulesfile.com/) 🆓 — Free in-browser generator for AGENTS.md, CLAUDE.md, Cursor `.mdc` rules, Copilot instructions, Windsurf rules and GEMINI.md, with ready-made rules for each tech stack and no sign-up.
 - [Sharpen](https://github.com/melthond/sharpen) 🟢 🆓 — Claude Code plugin that, when turned on, rewrites each eligible prompt into a specific one using the conversation, the codebase and the installed skills, agents and MCP tools, and shows it for approval before any work starts.

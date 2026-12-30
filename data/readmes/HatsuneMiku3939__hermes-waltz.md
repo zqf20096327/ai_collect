@@ -52,7 +52,7 @@ Waltz relies on the connectors, MCP servers, skills, and approval boundaries you
 ### 1. Install the Plugin and Webapp Sidebar
 
 ```bash
-git clone https://github.com/HatsuneMiku3939/hermes-waltz.git ~/.hermes/plugins/hermes-waltz
+git clone --branch v0.16.0 https://github.com/HatsuneMiku3939/hermes-waltz.git ~/.hermes/plugins/hermes-waltz
 mkdir -p ~/.hermes/desktop-plugins/hermes-waltz
 cp ~/.hermes/plugins/hermes-waltz/desktop/plugin.js ~/.hermes/desktop-plugins/hermes-waltz/plugin.js
 ```
@@ -128,6 +128,27 @@ These hosted connectors ship with dedicated forms in the Webapp sidebar and `wal
 | **`googletasks`** | `show_completed`, `due_lookahead_days`, `tasklist_filter`, `max_results` | incomplete tasks, `50` |
 | **`linear`** | `assignee_id`, `project_id`, `exclude_completed`, `max_results` | `me`, open issues, `50` |
 | **`notion`** | `database_ids` (required), `filter`, `title_property`, `status_property`, `due_property` | `last_edited_time`, `25` |
+
+### Selecting a Google account
+
+For multiple connected accounts, use a separate route per account and set
+`extra_params.connector_alias` on each built-in Google source **before the first poll**.
+For example, the `sources` argument to `waltz_bind` can contain:
+
+```json
+[
+  {"type": "gmail", "extra_params": {"connector_alias": "work-mail"}},
+  {"type": "googlecalendar", "extra_params": {"connector_alias": "work-calendar"}},
+  {"type": "googletasks", "extra_params": {"connector_alias": "work-tasks"}}
+]
+```
+
+Use the actual alias for each connector. Waltz saves these source settings with the
+route and passes the alias on both list and individual refetch calls. Keep the
+built-in source names. Use a new route to switch accounts: previously tracked
+items belong to the old route. Unconfigured sources still use the host's default
+behavior. Waltz cannot verify which account an alias resolves to or recover an
+alias that was never saved by an earlier release.
 
 ### Custom Sources
 

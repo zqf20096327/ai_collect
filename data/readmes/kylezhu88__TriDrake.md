@@ -2,13 +2,17 @@
 
 **Run a 35B local LLM on your Snapdragon laptop.** Tested on the ASUS Zenbook A16 with the Snapdragon X2 Elite Extreme and 48 GB.
 
+<a href="https://youtu.be/uTiZtlNRibM"><img src="https://i.ytimg.com/vi/uTiZtlNRibM/maxresdefault.jpg" width="480" alt="Watch TriDrake run Qwen4 35B on a Snapdragon laptop on YouTube"></a>
+
+**[Watch the 1-minute demo on YouTube](https://youtu.be/uTiZtlNRibM)** · [Jump to setup (0:35)](https://youtu.be/uTiZtlNRibM?t=35)
+
 An inference engine currently optimized for one model on one family of chips: **Qwen4-35B-A3B on the Snapdragon X2 Elite** and above, under Windows 11 ARM64.
 
 The engine utilizes the three brains of the platform, NPU, GPU and CPU, together on one copy of the weights and the conversation to maximize the performance. It also uses a draft model to improve the writing speed. When the CPU writes, the text is exactly the one the model would write without drafts; when the GPU writes, a word can differ now and then.  In addition, the engine targets to support consistent performance at up to 512K context window to better support the real world the agentic and coding use cases.
 
 **Status: experimental.** It works and is tested on one laptop. The formats, commands and code will still change.
 
-**The download is a pre-release,** a version for testing: [Releases](https://github.com/kylezhu88/TriDrake/releases). Reports from other laptops are very welcome, see [Testers wanted](#testers-wanted).
+**Download:** [Releases](https://github.com/kylezhu88/TriDrake/releases). Reports from other laptops are very welcome, see [Testers wanted](#testers-wanted).
 
 If TriDrake is useful to you, please give it a star. Updates: [@KylezResearch on X](https://x.com/KylezResearch).
 
@@ -34,14 +38,15 @@ All numbers were measured with the recommended model and draft model, on one lap
 | 130,100 tokens | 2 min 19 s (940 tokens/s) | 1 min 54 s (1,140 tokens/s) |
 | 261,000 tokens | 5 min 19 s (820 tokens/s) | 4 min 23 s (990 tokens/s) |
 | 502,900 tokens | 20 min 49 s (400 tokens/s) | 13 min 39 s (610 tokens/s) |
-| **Writing,** average of 12 questions of different kinds | **78 tokens/s** | **69 tokens/s** |
-| slowest to fastest question | 57 to 112 tokens/s | 53 to 89 tokens/s |
-| after 32,900 tokens of text | 58 tokens/s | 60 tokens/s |
+| **Writing,** average of 12 questions of different kinds | **75 tokens/s** | **65 tokens/s** |
+| slowest to fastest question | 49 to 128 tokens/s | 50 to 96 tokens/s |
+| after 32,900 tokens of text, with `--greedy` | 58 tokens/s | 60 tokens/s |
 | **Power** of the whole laptop while writing | about 45 W | about 92 W |
 
-- **How we measured writing:** the speed depends on the text, because the draft model guesses code and JSON more easily than stories or plans. A single question would say little, so we used 12 of different kinds and let TriDrake write 256 tokens for each, several times:
-  - **Code and data,** 5 questions: a bash script, a C++ class, a Python function with bugs, an SQL query, and notes turned into JSON. In the quiet mode they average 98 tokens/s; JSON is the fastest with 112.
-  - **Everyday text,** 7 questions: an email, a short story, a travel plan, a comparison of cars, an explanation for a teenager, a translation, and an answer in Chinese. They average 64 tokens/s; the travel plan is the slowest with 57. It is the only one answered with thinking.
+- **How we measured writing:** the speed depends on the text, because the draft model guesses code and JSON more easily than stories or plans. A single question would say little, so we used 12 of different kinds and let TriDrake write up to 256 tokens for each, several times, at the default temperature of 1.0:
+  - **Code and data,** 5 questions: a bash script, a C++ class, a Python function with bugs, an SQL query, and notes turned into JSON. In the quiet mode they average 97 tokens/s; JSON is the fastest with 128.
+  - **Everyday text,** 7 questions: an email, a short story, a travel plan, a comparison of cars, an explanation for a teenager, a translation, and an answer in Chinese. They average 59 tokens/s; the translation is the slowest with 49. Only the travel plan is answered with thinking.
+  - **With `--greedy`,** which always takes the likeliest word, the draft model guesses right more often: 80 tokens/s on average in the quiet mode and 67 in the long-context mode. Use it to compare TriDrake with other programs, because the same question then gives nearly the same answer every time.
 - **Power** is a rough figure: the median of 72 answers in each mode. Single answers took 38 to 63 W in the quiet mode and 84 to 117 W in the long-context mode.
 - **Which mode:** the quiet one is the default for contexts of up to 262,144 tokens. With a longer `--ctx` TriDrake switches to the long-context mode, because it reads very long texts about 1.5 times as fast and leaves more memory free. On processors with 6 fast cores the quiet mode stays the default. `--mode` gives the option for you to choose yourself.
 - **Reading** can be 15% faster or slower from one hour to the next. It nearly stops while Windows Hello looks for a face on the lock screen, because both use the NPU.
@@ -130,8 +135,10 @@ In the first minute the CPU works alone, which is slow for long texts; then NPU 
 If your models are somewhere else, write the file yourself. Every option can stand in it, without the dashes; the command line wins.
 
 ```json
-{ "model": "C:/models/model.gguf", "draft": "C:/models/draft.gguf", "mmproj": "C:/models/mmproj.gguf", "port": 8484 }
+{ "model": "C:/models/model.gguf", "draft": "C:/models/draft.gguf", "mmproj": "C:/models/mmproj.gguf", "port": 8484, "temp": 0.7 }
 ```
+
+**Temperature** says how freely the model chooses its words. The default is 1.0, with top-k 20 and top-p 0.95. Change it with `--temp 0.7`, or with `"temp": 0.7` in `tridrake.json`; `--greedy` always takes the likeliest word. Programs that send a temperature of their own get that one.
 
 TriDrake reads and writes with the GPU, so other programs that need it may slow down; `--npu` leaves it free, and the CPU writes. To build TriDrake yourself, see [docs/BUILDING.md](docs/BUILDING.md).
 

@@ -90,11 +90,11 @@ bin/tundra serve --config flash.json --cvec models/flash/Huihui-Qwen3.8-Flash-Ne
 </details>
 <details><summary><img src="docs/media/models/hunyuan.svg" width="22" alt="" align="middle"> &nbsp;<b>Hy4.1-Flash</b></summary>
 
-**[Full model guide, benchmarks and presets →](docs/models/hy4.1-flash.md)** · [alesha-pro/Hy4.1-Flash-Uncensored](https://huggingface.co/alesha-pro/Hy4.1-Flash-Uncensored) includes Maya-S, Engram, DFly and Vision. For **2× or 4× RTX 3090**, change `launch.py 1` to `launch.py 2` or `launch.py 4` and append `--tp 2` or `--tp 4` to either start command.
+**[Full model guide, benchmarks and presets →](docs/models/hy4.1-flash.md)** · [alesha-pro/Hy4.1-Flash-Uncensored](https://huggingface.co/alesha-pro/Hy4.1-Flash-Uncensored) includes Maya-S, Engram, DFly and Vision. For **2× or 4× RTX 3090**, change `launch.py 1` to `launch.py 2` or `launch.py 4` and append `--tp 2` or `--tp 4` to either start command. With four cards, text prompts use tensor parallelism even when the image encoder is loaded.
 
 ```sh
 hf download alesha-pro/Hy4.1-Flash-Uncensored --include "Maya-S/*" --include "Engram/*" --include "Hy4.1-flash-DFly2.1-Q8_0.gguf" --include "mmproj-Hy4.1-flash-bf16.gguf" --include "tokenizer/*" --include "refusal-directions/Hy4.1-Flash-refusal-direction.gguf" --local-dir models/hy41
-python configs/launch.py 1 --weights models/hy41 --print-config > hy41.json
+python configs/launch.py 1 --weights models/hy41 --context 262144 --print-config > hy41.json
 bin/tundra serve --config hy41.json
 bin/tundra serve --config hy41.json --cvec models/hy41/refusal-directions/Hy4.1-Flash-refusal-direction.gguf:1.0
 ```

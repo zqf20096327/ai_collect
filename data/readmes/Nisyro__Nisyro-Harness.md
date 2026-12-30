@@ -123,7 +123,7 @@ Type `/` to see what’s available in the current chat. Reviews need a Git repos
 - **Edit Office files locally.** Open a writable `.docx`, `.xlsx` or `.pptx` up to 32 MB to edit it directly in the embedded Office editor. Format text, tables, formulas, worksheets and slides. Changes save automatically to the original file. Press Ctrl+S or Cmd+S to save immediately.
 - **Work with the agent.** Select text in an Office document to format it or submit a modification request with the current location and excerpt. The editor watches for changes on disk and merges independent XML edits. If both versions changed the same part, review and choose which version to keep. Chat uploads and remote Office files remain read-only.
 - **Discuss one chart.** Select a region in a PDF preview and send the cropped image with a question: “Does the total in this chart agree with the last row of the table? Show the arithmetic.” Choose a model that accepts images.
-- **Preview or parse.** On Windows with Microsoft PowerPoint installed, export a `.pptx` to PDF for preview. If you ask the agent to extract content from a PDF or Office document with MinerU, first check that you can share the original with that service.
+- **Preview or parse.** On Windows with Microsoft PowerPoint installed, export a `.pptx` to PDF for preview. Built-in local Office and PDF engines let the agent inspect, render, and extract documents without uploading them to a third-party parsing service.
 - **Find earlier work.** Filter the Library by source to find notes, uploads, and files generated in chats. Global search finds projects, chats, and settings. Revisit archived conversations under Settings → Archived conversations.
 - **Hand off a conversation.** Export the current branch as a ZIP. Check the text and attachments for private logs, screenshots, and internal links before sharing.
 
@@ -202,7 +202,7 @@ Start from a personal homepage, event invitation, or product page under Website.
 
 Use [settings files and environment variables](docs/settings.md) to configure session defaults, local projects and separate profiles.
 
-Nisyro stores chats, library items, and settings on your device without cloud sync. **Local storage does not mean offline inference.** Your model provider receives conversation context, including file contents and tool results the agent uses. Search services receive queries, and connectors send tool arguments to their services. **MinerU receives the original PDF or Office file when you request parsing.** Previewing a document in the app is a separate action.
+Nisyro stores chats, library items, and settings on your device without cloud sync. **Local storage does not mean offline inference.** Your model provider receives conversation context, including file contents and tool results the agent uses. Search services receive queries, and connectors send tool arguments to their services. Document parsing runs locally with Nisyro's built-in engines and never uploads original files to a third-party parser. Previewing a document in the app is a separate action.
 
 | Session mode     | What to expect                                                                                                                                                                          |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -82,6 +82,32 @@ fn main() -> Result<()> {
 
 ```
 
+### Rust disk indexes
+
+`DiskBackend` uses `memmap2` and can reopen the same `none` (f32) and
+`float16` (f16) index files as Go. Give each index one owner at a time;
+close it before reopening it from another process or language.
+
+```rust
+use bbqvec::{DiskBackend, Float16Quantization, VectorStore};
+
+fn main() -> anyhow::Result<()> {
+    // SAFETY: This program has exclusive access to this index directory.
+    let backend = unsafe { DiskBackend::<Float16Quantization>::open("./disk-index", 4, 6)? };
+    let mut store = VectorStore::new(backend)?;
+    store.set_prespill(2);
+    let query = vec![1.0, 0.0, 0.0, 0.0];
+    store.add_vector(0, &query)?;
+    let hits = store.find_nearest(&query, 10, 1000, 1)?;
+    println!("{} hits", hits.len());
+    store.close()
+}
+```
+
+To reopen an index, pass `0, 0` for dimensions and basis count to use the
+stored values, and select the same quantization. Use `sync` or `close` to
+persist changes to the vector store's search index.
+
 # TODOs
 
 We're still early; Go is the more tried-and-true and suits the beta use-case, but Rust is a good deal faster. We welcome contributions.
@@ -92,7 +118,6 @@ We're still early; Go is the more tried-and-true and suits the beta use-case, bu
   - [ ] Hamming Distance (single-bit vectors)
   - [ ] Novel quantizations
 ## Rust
-- [ ] Finish disk backend to match Go (in progress, shortly)
 - [ ] New Quantizations
 
 

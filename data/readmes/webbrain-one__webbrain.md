@@ -99,12 +99,11 @@ text before asking WebBrain to read it.
   current document. Use **Check these claims** to ask for supporting quotes.
   A matching quote tells you where the words appear. Read the context before
   relying on the conclusion.
-- On research papers, including arXiv, alphaXiv and PubMed, expand **More
-  paper actions** in Suggested actions or **Page actions**. Compare results
-  against the strongest reported baselines, make a reproduction checklist,
-  build a five-paper reading path or look for later studies that tested the
-  main claim. These read-only prompts use the available text. Literature
-  searches can send a published title or identifier to public research indexes.
+- On arXiv, alphaXiv or PubMed, expand **More paper actions** or type
+  `/paper` to summarize the open paper. Try `/paper --verify` on a highlighted
+  citation or `/lit <topic>` to find related studies. Both commands use
+  read-only Ask mode. Searches can send terms and paper identifiers to public
+  indexes. [See all research options and check a citation across two paper versions](docs/slash-commands.md#research-commands).
 - **Explain an area** lets you crop a screenshot of the visible tab. Review
   the crop, edit the question and send it to a model that accepts images.
 - Select text and choose **More… → Copy & save**. You can copy the passage
@@ -163,6 +162,10 @@ streaming, and tool calls; see the [Osaurus setup](docs/providers-and-models.md#
 model discovery, and Ask streaming. See the [Rapid-MLX setup](docs/providers-and-models.md#rapid-mlx)
 for the required extension CORS origin and settings.
 
+**dory2-metal** runs NVIDIA's Nemotron-Labs Dory2.0-4B on Apple Silicon Macs,
+without Python and, once the model is downloaded, without a connection. See the
+[dory2-metal setup](docs/providers-and-models.md#dory2-metal).
+
 <details>
 <summary><b>Model sizing, the full provider catalog, and research sharing</b></summary>
 
@@ -184,7 +187,7 @@ preview `ollama launch webbrain --model <model>` handoff. Details:
 **Cloud APIs** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
 Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter, and more.
-Settings → Models → LLM ships **166 built-in provider cards on Chromium** (165 on Firefox),
+Settings → Models → LLM ships **171 built-in provider cards on Chromium** (170 on Firefox),
 including an endpoint-free local WebGPU option with the tested LFM2.5 2.6B
 preset and an experimental custom Hugging Face ONNX repository option —
 see the [full catalog](docs/providers-and-models.md#extended-provider-catalog).
@@ -281,8 +284,12 @@ Type `/help` in the panel for full signatures and flags. The most useful ones:
 establish a baseline on the first check; `--keep` keeps the watch running and
 suppresses repeated alerts for the same stable event key.
 
-Full reference, including `/dangerously-skip-permissions` and the run-capture
-suffixes: [slash commands](docs/slash-commands.md).
+Open the floating chat with **Alt+Shift+W** and type `/` in either input to
+find a command. Use `/model` to search connected models and `/settings` to
+change quick preferences. Try `/progress` while a task runs. You can review
+plans, answer questions, grant or decline permissions and recover from
+errors right in the chat. See the [slash command reference](docs/slash-commands.md)
+for options, file transfers and run-capture suffixes.
 
 Choose **Mark up** on a screenshot to add arrows, highlights or opaque boxes
 and save a [separate PNG copy](docs/slash-commands.md#mark-up-a-screenshot).
@@ -349,8 +356,11 @@ web/            Landing site and docs site
 test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
 
-For desktop setup, see [Run Murshid from source](apps/murshid/README.md#run-it)
-or [WebBrain Companion](apps/webbrain-systray/README.md).
+[Murshid](apps/murshid/README.md#run-it) is a dual-engine, AI-native desktop
+browser. Chromium runs interactive tabs. [Blood Browser](apps/murshid/docs/engines.md)
+renders snapshots on demand and reads approved sites in the background.
+You can let WebBrain use your Chromium session per site.
+See also [WebBrain Companion](apps/webbrain-systray/README.md).
 
 Nearly all agent code is shared between the two builds. See
 [architecture](docs/architecture.md#chrome-vs-firefox-key-differences) for where
@@ -437,9 +447,9 @@ webbrain_run(task: "open the Stripe dashboard and list last week's failed
 ```
 
 Use `webbrain_extract` with a JSON Schema when the caller needs predictable
-structured output instead of a prose summary. The server exposes six task-level
-tools: run, structured extraction, status, clarification response, abort, and
-connection diagnostics.
+structured output instead of a prose summary. Use `webbrain_read` for a URL and optional replies,
+`webbrain_search` to search selected sites, and `webbrain_capabilities` to inspect
+the paired browser. [Compare local and Cloud MCP](https://webbrain.one/docs/mcp/#compare).
 
 `mode='ask'` is read-only. `mode='act'` can click and type, gated by the same
 in-browser approval prompts a human gets. The server exposes task delegation
@@ -477,6 +487,13 @@ no browser) and, with the extension attached, `browser_task` delegation to your
 real signed-in browser; the HTTP tools keep working on Firefox. Source:
 [`integrations/lmstudio-plugin/`](integrations/lmstudio-plugin/).
 
+**Browser proxies** — in Chrome or Firefox, open **Settings → Integrations
+→ Proxies** to choose [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor)
+or [Swiftproxy](https://www.swiftproxy.net/?ref=webbrain). Proxies are off by
+default. You can set an exit country with your proxy credentials, test the
+exit IP and limit routing to selected sites or automation runs. While active,
+the proxy covers matching requests in **all regular windows**. See
+[proxy setup and privacy](docs/privacy-and-data-flow.md#browser-proxies).
 
 ## Sponsors
 

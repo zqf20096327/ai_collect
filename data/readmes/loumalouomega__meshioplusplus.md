@@ -165,6 +165,12 @@ meshioplusplus find-intersections skin.stl flags.vtu --segments cuts.vtu  # self
 meshioplusplus thickness  shell.stl measured.vtu --min 1.5   # wall thickness per facet
 meshioplusplus deviation  scan.ply nominal.stl dev.vtu --tolerance 0.05  # scan vs nominal
 meshioplusplus extrude    profile.vtu slab.vtu --num-layers 4  # sweep a surface into a volume
+meshioplusplus sweep-path profile.vtu pipe.vtu --rail axis.vtk  # sweep along a curved rail
+meshioplusplus loft       a.vtu b.vtu c.vtu duct.vtu         # join matching sections
+meshioplusplus sweep-hex  skin.inp solid.vtu                 # hexahedra between two caps
+meshioplusplus untangle-curved p2.vtu valid.vtu              # curved cells, proved valid
+meshioplusplus clean-quads quads.vtu cleaned.vtu             # doublets, irregular points
+meshioplusplus pillow-hex hexes.vtu mended.vtu --region wall # a sheet under the wall
 meshioplusplus clean      in.vtu out.vtu --weld              # weld / prune / de-dup
 meshioplusplus crop       in.vtu out.vtu --bbox 0,0,0,1,1,1  # subset by region
 meshioplusplus crop       in.vtu out.vtu --where "d<0"       # ... or by a data predicate
@@ -199,14 +205,19 @@ meshioplusplus periodic   in.msh --slave inlet --master outlet --translate 2,0,0
 meshioplusplus graph      in.vtu part.graph --kind cell     # dual graph as a METIS file (or .grf: Scotch)
 meshioplusplus geodesic   skin.stl dist.vtu --source 0     # surface distance from a point (heat method)
 meshioplusplus parameterize bunny.stl bunny.obj             # a UV atlas, written as texture coordinates
+meshioplusplus parameterize scan.stl scan.obj --method slim --pack-method skyline  # fewer charts, less stretch
 meshioplusplus eigenmodes skin.stl modes.vtu -k 16         # lowest Laplace-Beltrami eigenpairs
 meshioplusplus morph      duct.vtu moved.vtu --array d     # move the boundary, carry it into the mesh
+meshioplusplus tile       terrain.ply terrain_tiles/          # 3D Tiles: stream a huge surface
+meshioplusplus deform-arap skin.vtu bent.vtu --handles "12,0,0,1" --fixed-region clamp  # drag points, the rest turns
+meshioplusplus deform-cage part.vtu cage.stl moved.stl bent.vtu  # carry a mesh along with a coarse cage
 meshioplusplus untangle   deformed.vtu fixed.vtu          # repair inverted volume cells
 meshioplusplus metric     flow.vtu sized.vtu --arrays m_p,m_T --target-vertices 20000  # combine metrics
 meshioplusplus coordinates rotor.vtu cyl.vtu --arrays U     # vectors/tensors in cylindrical components
 meshioplusplus hull       scan.xyz hull.stl                 # convex hull of a point cloud (--dimension 2: outline)
 meshioplusplus point-normals scan.ply scan.pcd             # normals of a point cloud (plane fits, oriented)
 meshioplusplus reconstruct scan.ply surface.stl            # a triangle surface through an oriented point cloud
+meshioplusplus reconstruct scan.ply solid.stl --method screened_poisson  # closed, through noise and holes
 meshioplusplus register   scan.ply design.stl --method point_to_plane --output aligned.vtu  # ICP
 meshioplusplus delaunay   survey.pcd terrain.vtu            # Delaunay triangulation in x, y (z kept)
 meshioplusplus delaunay-3d scan.xyz tets.vtu --alpha 0.1    # Delaunay tetrahedra, as an alpha shape
@@ -231,6 +242,11 @@ meshioplusplus sdf        skin.stl field.vti --resolution 128,128,128  # signed 
 meshioplusplus data gradient in.vtu out.vtu --array T           # grad / div / curl of a field
 meshioplusplus data hessian  in.vtu out.vtu --array T           # second derivative, gradient's companion
 meshioplusplus data estimate-error in.vtu out.vtu --array T --marking dorfler --marking-value 0.6  # ZZ error indicator + marking
+meshioplusplus error-metric flow.vtu sized.vtu --array T --target-vertices 20000   # anisotropic metric for adapt
+meshioplusplus vortex-criteria flow.vtu vortices.vtu --velocity U                  # Q, lambda2, Delta, ...
+meshioplusplus vector-field-topology flow.vtu skeleton.vtu --array U               # critical points, separatrices
+meshioplusplus helmholtz-hodge skin.vtu parts.vtu --array U                        # gradient + curl + harmonic
+meshioplusplus dmd 'out_*.vtu' modes.vtu --field U --rank 8                        # modes with one frequency each
 meshioplusplus data integrate in.vtu --array density            # total / mean, per region
 
 meshioplusplus data info  mesh.vtu                           # summarize data arrays
@@ -710,7 +726,7 @@ d = out.point_data["geodesic:distance"]
 
 #### UV parameterization
 
-**`meshioplusplus.parameterize(mesh)`** gives a triangle surface a UV atlas: it cuts the surface into charts, flattens each without flipping a triangle (least-squares conformal maps, else mean-value coordinates, the kernels `fit_cad` uses), halves a chart that stretches too much, and shelf-packs the charts into the unit square. The result is split at its seams and carries `uv` point data, which the OBJ (`vt`), glTF (`TEXCOORD_0`) and USD (`primvars:st`) writers turn into texture coordinates, and their readers turn back. On every surface — Python, C++, C, Fortran, Julia, R, WASM, both CLIs (`parameterize`), the pipeline (`Parameterize`) and MCP. See `doc/parameterize.md`.
+**`meshioplusplus.parameterize(mesh)`** gives a triangle surface a UV atlas: it cuts the surface into charts, flattens each without flipping a triangle (least-squares conformal maps, else mean-value coordinates, the kernels `fit_cad` uses), halves a chart that stretches too much, and shelf-packs the charts into the unit square. The result is split at its seams and carries `uv` point data, which the OBJ (`vt`), glTF (`TEXCOORD_0`) and USD (`primvars:st`) writers turn into texture coordinates, and their readers turn back. `method="slim"` keeps in one chart what a conformal map folds, with less stretch, and `pack_method="skyline"` fills the square better. On every surface — Python, C++, C, Fortran, Julia, R, WASM, both CLIs (`parameterize`), the pipeline (`Parameterize`) and MCP. See `doc/parameterize.md`.
 
 **`meshioplusplus.bake_texture(mesh, array)`** draws a point or cell array into an RGBA texture through `uv`, so a field travels as a picture: glTF embeds it as the base-colour texture and OBJ writes it beside the file with a `.mtl` (`usemtl` groups are cell regions both ways). Python, C++, both CLIs (`bake-texture`) and MCP. See `doc/bake_texture.md`.
 
@@ -750,6 +766,8 @@ fixed = meshioplusplus.untangle(meshioplusplus.read("deformed.vtu"))
 ```python
 moved = meshioplusplus.morph(fluid, "wall_motion", steps=4)
 ```
+
+**`meshioplusplus.deform_arap(mesh, points, positions)`** drags a few points of a surface or a volume and lets the rest follow by turning rather than by shearing, so a bent bar keeps its section. **`meshioplusplus.deform_cage(mesh, cage, cage_deformed)`** carries a mesh of any kind along with a coarse closed cage around it, by mean value or Green coordinates. See `doc/deform_arap.md` and `doc/deform_cage.md`.
 
 #### Laplacian eigenmodes
 
@@ -858,7 +876,7 @@ meshioplusplus.write("scan.pcd", scan)   # with normal_x normal_y normal_z
 
 #### Surface reconstruction
 
-**`meshioplusplus.reconstruct_surface(cloud)`** turns an oriented point cloud into a triangle surface: the zero level set of the signed distance to the samples' tangent planes (Hoppe et al. 1992), cut by marching tetrahedra on a band of lattice cells about the samples. Normals come from the cloud's `normals` array or are estimated; an open scan stays open. See [surface reconstruction](doc/reconstruct_surface.md).
+**`meshioplusplus.reconstruct_surface(cloud)`** turns an oriented point cloud into a triangle surface: the zero level set of the signed distance to the samples' tangent planes (Hoppe et al. 1992), cut by marching tetrahedra on a band of lattice cells about the samples. Normals come from the cloud's `normals` array or are estimated; an open scan stays open. `method="screened_poisson"` returns a closed surface instead, through noise and holes, and `"ball_pivoting"` makes triangles between the samples themselves. See [surface reconstruction](doc/reconstruct_surface.md).
 
 <!--pytest-codeblocks:skip-->
 
@@ -952,32 +970,10 @@ print(report["num_failed"], report["num_open_edges"], report["min_angle_deg"])
 
 **`meshioplusplus.extrude`** and **`meshioplusplus.revolve`** sweep a surface into a volume, or a curve into a surface, along a vector (graded layers) or around an axis (the cells on the axis collapsing into pyramids, tetrahedra and wedges): the swept cells only, with `bottom`/`top` (`start`/`end`) and `side` regions, the input's regions and data carried; extruding `rectangle` gives `box` exactly. See `doc/extrude.md`.
 
-**`meshioplusplus.tetrahedralize`** fills a closed triangle surface (a `mesh_cad_surface` result, a boundary layer's cap) with tetrahedra, nested shells becoming regions and `cad:face` side regions: through its octree backend in every build (isosurface stuffing, the boundary fitted within a reported distance), through its `native` backend in every build too (`backend="native"`: constrained Delaunay tetrahedra on exact predicates, the surface's triangles kept), or through Netgen's nglib, an optional backend that also keeps them exactly (LGPL-2.1, linked dynamically when built with `-DMESHIOPLUSPLUS_WITH_NETGEN=ON`; `backend="auto"` takes it when present), or through an installed TetGen or Gmsh program run as a separate process (`backend="tetgen"`, `"gmsh"`), the surface kept too, or through an installed fTetWild (`backend="ftetwild"`), whose boundary is fitted within its envelope and the distance reported. An installed `cdt` or `delmesher` runs the same way. See `doc/tetrahedralize.md`. **`meshioplusplus.remesh_quads`** remeshes a triangle surface into field-aligned quads through an installed QuadriFlow or Instant Meshes, also run as a separate process: a sphere comes out all quads with a mean scaled Jacobian of 0.99 and its worst quad at 0.25 to 0.58 (by seed) where recombining a mesher's triangles leaves 0.12 at its poles. See `doc/remesh_quads.md`.
+**`meshioplusplus.tile`** writes a surface as an OGC 3D Tiles 1.1 directory, a level-of-detail pyramid of `.glb` tiles that meet without cracks and carry the fields and regions as numbers. The [browser viewer](https://loumalouomega.github.io/meshioplusplus/viewer/) and CesiumJS stream it, so tens of millions of triangles open at once. See `doc/tile.md`.
 
-**`meshioplusplus.cut_level_set`** returns the part of a mesh that one or several level sets select (`point_data` arrays or planes, combined by an expression such as `"wall < 0 and hole > 0"`): the pieces of every cell family they cross, on one side or on the interface, the uncut cells inside, point data interpolated and cell data and regions carried; **`cut_quadrature`** gives quadrature rules on that part, the cut-cell quadrature of unfitted finite elements, quadratic level sets included on `triangle6`/`tetra10`. Both run [CutCells](https://github.com/sclaus2/CutCells) (MIT), an optional dependency (`-DMESHIOPLUSPLUS_WITH_CUTCELLS=ON`, `build/build-cutcells.sh`) the Linux and macOS wheels link. See `doc/cut.md`.
+**`meshioplusplus.sweep_path`** carries a surface along a curved rail in frames that do not twist, open or closed, and **`meshioplusplus.loft`** joins sections of the same connectivity through linear, Catmull-Rom or spline paths. **`meshioplusplus.sweep_hex`** fills a solid between two caps with hexahedra and wedges, holes included, from a skin whose wall is layers of quads. See `doc/sweep_path.md` and `doc/sweep_hex.md`.
 
-**`meshioplusplus.error_size`** turns `estimate_error`'s per-cell indicator into a per-point size by Zienkiewicz and Zhu's adaptive procedure, a `background` for `mesh_cad_surface`, so an adaptation re-meshes from the CAD model. See `doc/error_size.md`.
+**`meshioplusplus.check_curved_jacobian`** proves the sign of the Jacobian over the whole of every curved cell of orders 1 to 4, and **`meshioplusplus.untangle_curved`** moves nodes until the cells are proved valid. **`meshioplusplus.clean_quads`** removes doublets and irregular points of a quad surface, and **`meshioplusplus.pillow_hex`** puts a sheet of hexahedra under a skin, so that none is flattened by two of its faces. See `doc/untangle_curved.md`, `doc/clean_quads.md` and `doc/pillow_hex.md`.
 
-<!--pytest-codeblocks:skip-->
-
-```python
-layers, report = meshioplusplus.boundary_layer(surface, 1e-3, num_layers=8, growth=1.25, return_report=True)
-slab = meshioplusplus.extrude(meshioplusplus.rectangle(dims=(8, 4)), (0.0, 0.0, 0.5), num_layers=6, ratio=1.2)
-body = meshioplusplus.revolve(meshioplusplus.rectangle(dims=(4, 8)), angle=270.0, num_layers=12)
-back = meshioplusplus.project_to_cad(meshioplusplus.smooth(surface, iterations=10), meshioplusplus.read("part.cad.json"))
-volume, report = meshioplusplus.tetrahedralize(surface, max_size=0.1, return_report=True)  # Netgen if built, else octree
-```
-
-#### ODT remeshing (relocate + flip connectivity)
-
-**`meshioplusplus.optimize_volume`** raises a tetrahedral mesh's worst element quality by *ODT remeshing* — relocating vertices AND changing connectivity. It is the genuine "ODT remeshing" and the third member of a trio whose other two each do half the job: `smooth(method="odt")` moves points on *fixed* connectivity, `remesh_volume` discards the input's tets for a fresh lattice mesh. It alternates the ODT vertex relocation with quality-improving topological **flips** (2-3 and 3-2), **predicate-free** — a flip is applied only when a pure signed-volume test finds the local configuration convex and the minimum scaled Jacobian strictly improves (no in-sphere/Delaunay predicate). See `doc/optimize_volume.md`.
-
-<!--pytest-codeblocks:skip-->
-
-```python
-out = meshioplusplus.optimize_volume(mesh)                       # a tetrahedral mesh
-out, report = meshioplusplus.optimize_volume(mesh, return_report=True)
-print(report["min_dihedral_before"], report["min_dihedral_after"])  # never lower, by default
-```
-
-By default (`objective="worst"`) it raises the least dihedral angle and never lowers it — guarded relocation, 2-3 flips, edge removal, multi-face removal and worst-cell smoothing (Freitag and Ollivier-Gooch 1997; Klingner
+**`meshioplusplus.tetrahedralize`** fills a closed triangle surface (a `mesh_cad_surface` result, a boundary layer's cap) with tetrahedra, nested shells becoming regions and `cad:face` side regions: through its octree backend in every build (isosurface stuffing, the boundary fitted within a reported distance), through its `native` backend in every build too (`backend="native"`: constrained Delaunay tetrahedra on exact predicates, the surface's triangles kept), or through Netgen's nglib, an optional backend that also keeps them exactly (LGPL-2.1, linked dynamically when built with `-DMESHIOPLUSPLUS_WITH_NET

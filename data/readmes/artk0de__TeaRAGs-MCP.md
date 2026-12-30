@@ -28,6 +28,14 @@ Even experienced developers know only parts of a large system. AI agents face
 the same problem: finding similar code is easier than knowing whether it is a
 good example or what a change might affect.
 
+**📈 Small project? It won't stay small.** Once agents write the code, it piles
+up fast. In telemetry from 10,000+ developers, those on teams with high AI
+adoption merged 98% more pull requests, and the average pull request grew 154%
+larger
+([Faros AI, 2025](https://243608892.fs1.hubspotusercontent-na2.net/hubfs/243608892/AI_Engineering_Impact_Report_July_2025_Faros_AI.pdf)).
+If you think your repository is too small to need a code index, you are probably
+wrong — see [the FAQ](#-faq).
+
 **🔬 TeaRAGs is a microscope for your codebase.** It gives coding agents
 semantic search, a code graph, Git history, and architecture and naming signals
 over MCP — helping them find relevant code, investigate risks, and prepare
@@ -35,8 +43,26 @@ changes for review. Fully local by default; cloud embeddings are optional.
 
 ## 🚀 Quick Start
 
-We recommend Node.js 24+. With Node.js and [Ollama](https://ollama.com)
-installed:
+We recommend Node.js 24+. Two ways to run embeddings locally:
+
+**⚡ Recommended — llama-server, for performance.** TeaRAGs installs a pinned
+llama.cpp build, downloads the code-embedding model and runs a pool of instances
+that sleeps when idle. Measured at about 3× Ollama's throughput on a discrete
+GPU and 1.7× on Apple Silicon
+([benchmarks](https://artk0de.github.io/TeaRAGs-MCP/config/providers/llama-server-benchmarks)).
+
+```bash
+npm install -g tea-rags
+LLAMA_SERVER_MANAGED=true EMBEDDING_MODEL=nomic-ai/CodeRankEmbed \
+  tea-rags index-codebase /path/to/repo --name myrepo
+tea-rags prime /path/to/repo
+```
+
+The first index records both settings for the project, so later runs need only
+`--project myrepo`.
+
+**🦙 Simplest — Ollama.** One app to install, nothing to manage. With
+[Ollama](https://ollama.com) installed:
 
 ```bash
 npm install -g tea-rags
@@ -604,9 +630,15 @@ The right column shows what runs under the hood.
   [`dinopowers`](https://artk0de.github.io/TeaRAGs-MCP/usage/skills/#dinopowers--wrappers-over-superpowers),
   10 wrappers that feed index signals into
   [`superpowers`](https://github.com/obra/superpowers)
+- 📋 **Project recipes** — short files that state how your project does things;
+  `find_recipe` gives the agent the rules of the file it is about to change. The
+  optional
+  [`tea-rags-recipes`](https://artk0de.github.io/TeaRAGs-MCP/usage/advanced/recipes#the-tea-rags-recipes-plugin)
+  plugin adds skills to find, write and audit them, and a hook that makes the
+  agent look the rules up before its first edit in a folder
 - 🔒 **Fully local by default** — embedded Qdrant and DuckDB, no Docker;
-  embeddings through Ollama — on the laptop or on any machine in your network,
-  with the laptop as an automatic fallback (see
+  embeddings through a llama-server pool or Ollama — on the laptop or on any
+  machine in your network, with the laptop as an automatic fallback (see
   [Embedding providers](#embedding-providers)) — with OpenAI, Cohere and Voyage
   optional
 - 🦙 **Managed llama-server pools** — with no provider configured, TeaRAGs picks
@@ -625,13 +657,13 @@ The right column shows what runs under the hood.
 
 ### 💻 System requirements
 
-|                | Requirement                                                                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **OS**         | macOS (arm64, x64) · Linux (x64, arm64) · Windows (x64)                                                                                                      |
-| **Node.js**    | 22+ supported, 24+ recommended                                                                                                                               |
-| **git**        | Required — churn, ownership and bug-fix signals come from the repository's history                                                                           |
-| **Embeddings** | [Ollama](https://ollama.com) with the code-embedding model (322 MB), a managed llama-server pool TeaRAGs installs itself, or an OpenAI, Cohere or Voyage key |
-| **Disk**       | 66 MB for the Qdrant binary, plus the per-project indexes below                                                                                              |
+|                | Requirement                                                                                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **OS**         | macOS (arm64, x64) · Linux (x64, arm64) · Windows (x64)                                                                                                                    |
+| **Node.js**    | 22+ supported, 24+ recommended                                                                                                                                             |
+| **git**        | Required — churn, ownership and bug-fix signals come from the repository's history                                                                                         |
+| **Embeddings** | A managed llama-server pool TeaRAGs installs itself (recommended), [Ollama](https://ollama.com) with the code-embedding model (322 MB), or an OpenAI, Cohere or Voyage key |
+| **Disk**       | 66 MB for the Qdrant binary, plus the per-project indexes below                                                                                                            |
 
 Disk taken by real indexes (turbo quantization, dense + sparse vectors):
 
@@ -643,7 +675,8 @@ Disk taken by real indexes (turbo quantization, dense + sparse vectors):
 These are measured examples, not a sizing formula. Storage depends on chunk
 count, embedding dimensions, quantization, and graph density.
 
-Pull the code-embedding model:
+A managed llama-server pool needs no separate step: the first index installs it
+(see [Quick Start](#-quick-start)). For Ollama, pull the code-embedding model:
 
 ```bash
 ollama pull unclemusclez/jina-embeddings-v2-base-code:latest
@@ -655,9 +688,11 @@ It detects your hardware and helps configure the indexing pipeline for your
 environment.
 
 The repository is a plugin marketplace for these four harnesses. Each harness
-gets `tea-rags` (MCP server, skills, session hooks) and `dinopowers` (wrappers
-over [superpowers](https://github.com/obra/superpowers) — install superpowers
-first).
+gets `tea-rags` (MCP server, skills, session hooks) and two optional plugins:
+`tea-rags-recipes` (skills and an edit hook for
+[project recipes](https://artk0de.github.io/TeaRAGs-MCP/usage/advanced/recipes))
+and `dinopowers` (wrappers over
+[superpowers](https://github.com/obra/superpowers) — install superpowers first).
 
 <details>
 <summary><b>Claude Code</b></summary>
@@ -669,6 +704,7 @@ Install the setup plugin and run its wizard:
 /plugin install tea-rags-setup@tea-rags
 /tea-rags-setup:install
 /plugin install tea-rags@tea-rags
+/plugin install tea-rags-recipes@tea-rags
 /plugin install dinopowers@tea-rags
 ```
 
@@ -685,13 +721,15 @@ codex plugin add tea-rags-setup@tea-rags
 ```
 
 Run `$install` from the setup plugin in a Codex session. To install the main
-plugins manually, use `codex plugin add tea-rags@tea-rags` and
+plugins manually, use `codex plugin add tea-rags@tea-rags`,
+`codex plugin add tea-rags-recipes@tea-rags` and
 `codex plugin add dinopowers@tea-rags` (requires Superpowers).
 
 Plugin hooks stay untrusted until reviewed: open `/hooks` once and trust the
-tea-rags and dinopowers hooks (SessionStart digest, SubagentStart block). For a
-plugin-less setup, append `harness/codex/AGENTS.tea-rags.md` to your
-`AGENTS.md`. Details: [`harness/codex/README.md`](harness/codex/README.md).
+hooks of the plugins you installed (SessionStart digest, SubagentStart block,
+recipe lookup before an edit). For a plugin-less setup, append
+`harness/codex/AGENTS.tea-rags.md` to your `AGENTS.md`. Details:
+[`harness/codex/README.md`](harness/codex/README.md).
 
 </details>
 
@@ -708,8 +746,9 @@ Copy, do not symlink. Then **Reload Window**; enterprise workspaces need "Allow
 Local Plugin Imports". The root `.cursor-plugin/marketplace.json` serves the
 same packages to Cursor builds that add a git repository as a marketplace (not
 yet verified). Run `/install` from the setup plugin after reloading. For manual
-installation, copy the `tea-rags` and `dinopowers` plugin directories in the
-same way. Details: [`harness/cursor/README.md`](harness/cursor/README.md).
+installation, copy the `tea-rags`, `tea-rags-recipes` and `dinopowers` plugin
+directories in the same way. Details:
+[`harness/cursor/README.md`](harness/cursor/README.md).
 
 </details>
 
@@ -725,12 +764,13 @@ zcode plugins install tea-rags-setup@tea-rags
 Then run the `tea-rags-setup:install` skill in a ZCode session — the wizard
 detects the zcode host and finishes the setup (tea-rags plugin + MCP server,
 project registration, first index). Manual alternative:
-`zcode plugins install tea-rags@tea-rags` (+ `dinopowers@tea-rags`); the plugin
-carries its own MCP server and hooks on ZCode's seven events (no SubagentStart —
-the subagent search block rides a PreToolUse(Agent) hook). `tea-rags update`
-keeps the installed plugins at the client's release through this marketplace. A
-workspace server override lives in `.zcode/config.json` → `mcp.servers`.
-Details: [`harness/zcode/README.md`](harness/zcode/README.md).
+`zcode plugins install tea-rags@tea-rags` (+ `tea-rags-recipes@tea-rags`,
+`dinopowers@tea-rags`); the plugin carries its own MCP server and hooks on
+ZCode's seven events (no SubagentStart — the subagent search block rides a
+PreToolUse(Agent) hook). `tea-rags update` keeps the installed plugins at the
+client's release through this marketplace. A workspace server override lives in
+`.zcode/config.json` → `mcp.servers`. Details:
+[`harness/zcode/README.md`](harness/zcode/README.md).
 
 </details>
 
@@ -741,7 +781,8 @@ Details: [`harness/zcode/README.md`](harness/zcode/README.md).
 npm install -g tea-rags
 qwen extensions link "$(npm root -g)/tea-rags/harness/qwen/tea-rags"
 qwen extensions link "$(npm root -g)/tea-rags/harness/qwen/tea-rags-setup"
-qwen extensions link "$(npm root -g)/tea-rags/harness/qwen/dinopowers"   # optional
+qwen extensions link "$(npm root -g)/tea-rags/harness/qwen/tea-rags-recipes"   # optional
+qwen extensions link "$(npm root -g)/tea-rags/harness/qwen/dinopowers"         # optional
 ```
 
 Each `harness/qwen/<name>/` folder is one Qwen Code extension
@@ -854,7 +895,7 @@ flowchart LR
         DuckDB[(🦆 DuckDB<br/>embedded · call graph)]
     end
 
-    Embeddings[✨ Embeddings<br/>Ollama · OpenAI · Cohere · Voyage]
+    Embeddings[✨ Embeddings<br/>llama-server · Ollama · OpenAI · Cohere · Voyage]
     Repo[📁 Your repo<br/>code + git history]
 
     User <--> Agent
@@ -889,10 +930,11 @@ keep filling in behind it.
 
 ¹ Ollama on a LAN mini-PC with an AMD RX 7800M eGPU (ROCm), measured 2026-09-27.
 Ollama 0.34.4 (auto-updated from 0.24.0 that day) embeds one chunk per GPU pass
-through a single llama-server slot, which keeps the GPU about 55% busy — expect
-roughly a quarter to a third faster once that is fixed. Direct support for the
-[llama.cpp](https://github.com/ggml-org/llama.cpp) server, as an alternative to
-Ollama, is coming soon.
+through a single llama-server slot, which keeps the GPU about 55% busy. The
+[llama-server](https://artk0de.github.io/TeaRAGs-MCP/config/providers/llama-server)
+provider removes that ceiling: several instances per GPU, measured at about 3×
+Ollama's throughput on the same host
+([benchmarks](https://artk0de.github.io/TeaRAGs-MCP/config/providers/llama-server-benchmarks)).
 
 For scale: in January 2026, on the smaller monolith of the time, the server
 TeaRAGs was forked from needed 4–10 hours for a full index and 40+ minutes to
@@ -981,18 +1023,18 @@ or syntax-blind fallback. Internal revisions only route index rebuilds.
 
 | Language   | Language / toolchain policy | Grammar package version                        | Internal revisions (chunking / walker / codegraphSchema) | Evidence and limits                                                                                                                                                                                                                                            |
 | ---------- | --------------------------- | ---------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ruby       | grammar-bounded             | tree-sitter-ruby@0.23.1                        | 4 / 47 / 2                                               | Installed grammar and project fixtures bound Ruby syntax; no Ruby/MRI release range or runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                           |
-| typescript | grammar-bounded             | tree-sitter-typescript@0.23.2                  | 4 / 17 / 2                                               | Installed TypeScript/TSX grammar and project fixtures bound syntax; TypeScript compiler package version does not certify a language release range · tests/core/domains/language/capability/version-policy.test.ts                                              |
-| javascript | grammar-bounded             | tree-sitter-javascript@0.25.0                  | 4 / 6 / 2                                                | Installed JavaScript/JSX grammar and project fixtures bound syntax; no ECMAScript edition or Node/browser runtime range certified · tests/core/domains/language/capability/version-policy.test.ts                                                              |
-| python     | grammar-bounded             | tree-sitter-python@0.25.0                      | 1 / 12 / 2                                               | Installed grammar and project fixtures bound Python syntax; no Python/CPython release range or runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                   |
-| go         | grammar-bounded             | tree-sitter-go@0.25.0                          | 1 / 6 / 2                                                | Installed grammar and project fixtures bound Go syntax; no Go toolchain release range or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                        |
-| java       | grammar-bounded             | tree-sitter-java@0.23.5                        | 1 / 5 / 2                                                | Installed grammar and project fixtures bound Java syntax; no JDK release range, preview-feature support or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                      |
-| rust       | Rust 1.88.0 / edition 2024  | tree-sitter-rust@0.24.0                        | 5 / 12 / 2                                               | Syntax fixtures only, not compiler conformance; latest upstream release unverified; macro expansion and nightly syntax not certified · tests/core/domains/language/capability/version-policy.test.ts                                                           |
-| bash       | grammar-bounded             | tree-sitter-bash@0.25.1                        | 2 / 2 / 2                                                | Installed Bash grammar and project fixtures bound shell syntax; no Bash release range or POSIX-shell runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                             |
-| swift      | grammar-bounded             | tree-sitter-swift@0.7.3-prebuild.1             | 4 / 9 / 2                                                | Installed grammar and project fixtures bound Swift syntax; no Swift toolchain release range or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                  |
-| objc       | grammar-bounded             | tree-sitter-objc@3.0.2                         | 1 / 2 / 2                                                | Installed grammar and project fixtures bound Objective-C syntax; no Apple SDK or compiler release range certified. `.h` stays classified as C. Selectors are addressed by their first keyword. · tests/core/domains/language/capability/version-policy.test.ts |
-| php        | grammar-bounded             | tree-sitter-php@0.24.2                         | 1 / 1 / 2                                                | Installed php_only grammar and project fixtures bound PHP syntax; no PHP release range or runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                        |
-| kotlin     | grammar-bounded             | @tree-sitter-grammars/tree-sitter-kotlin@1.1.0 | 1 / 1 / 2                                                | Installed grammar and project fixtures bound Kotlin syntax; no Kotlin release range or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                          |
+| ruby       | grammar-bounded             | tree-sitter-ruby@0.23.1                        | 4 / 48 / 2                                               | Installed grammar and project fixtures bound Ruby syntax; no Ruby/MRI release range or runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                           |
+| typescript | grammar-bounded             | tree-sitter-typescript@0.23.2                  | 4 / 18 / 2                                               | Installed TypeScript/TSX grammar and project fixtures bound syntax; TypeScript compiler package version does not certify a language release range · tests/core/domains/language/capability/version-policy.test.ts                                              |
+| javascript | grammar-bounded             | tree-sitter-javascript@0.25.0                  | 4 / 7 / 2                                                | Installed JavaScript/JSX grammar and project fixtures bound syntax; no ECMAScript edition or Node/browser runtime range certified · tests/core/domains/language/capability/version-policy.test.ts                                                              |
+| python     | grammar-bounded             | tree-sitter-python@0.25.0                      | 1 / 13 / 2                                               | Installed grammar and project fixtures bound Python syntax; no Python/CPython release range or runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                   |
+| go         | grammar-bounded             | tree-sitter-go@0.25.0                          | 1 / 7 / 2                                                | Installed grammar and project fixtures bound Go syntax; no Go toolchain release range or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                        |
+| java       | grammar-bounded             | tree-sitter-java@0.23.5                        | 1 / 6 / 2                                                | Installed grammar and project fixtures bound Java syntax; no JDK release range, preview-feature support or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                      |
+| rust       | Rust 1.88.0 / edition 2024  | tree-sitter-rust@0.24.0                        | 5 / 13 / 2                                               | Syntax fixtures only, not compiler conformance; latest upstream release unverified; macro expansion and nightly syntax not certified · tests/core/domains/language/capability/version-policy.test.ts                                                           |
+| bash       | grammar-bounded             | tree-sitter-bash@0.25.1                        | 2 / 3 / 2                                                | Installed Bash grammar and project fixtures bound shell syntax; no Bash release range or POSIX-shell runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                             |
+| swift      | grammar-bounded             | tree-sitter-swift@0.7.3-prebuild.1             | 5 / 10 / 2                                               | Installed grammar and project fixtures bound Swift syntax; no Swift toolchain release range or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                  |
+| objc       | grammar-bounded             | tree-sitter-objc@3.0.2                         | 1 / 3 / 2                                                | Installed grammar and project fixtures bound Objective-C syntax; no Apple SDK or compiler release range certified. `.h` stays classified as C. Selectors are addressed by their first keyword. · tests/core/domains/language/capability/version-policy.test.ts |
+| php        | grammar-bounded             | tree-sitter-php@0.24.2                         | 1 / 2 / 2                                                | Installed php_only grammar and project fixtures bound PHP syntax; no PHP release range or runtime conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                        |
+| kotlin     | grammar-bounded             | @tree-sitter-grammars/tree-sitter-kotlin@1.1.0 | 1 / 2 / 2                                                | Installed grammar and project fixtures bound Kotlin syntax; no Kotlin release range or compiler conformance certified · tests/core/domains/language/capability/version-policy.test.ts                                                                          |
 | markdown   | unversioned                 | N/A (no tree-sitter grammar)                   | 1 / 1 / 1                                                | remark with GFM/frontmatter dialect plugins, not a compiler release; no complete CommonMark/GFM conformance certification · tests/core/domains/language/capability/version-policy.test.ts                                                                      |
 | yaml       | unversioned                 | N/A (no tree-sitter grammar)                   | 1 / 1 / 1                                                | the `yaml` package's YAML 1.2 parser; files that are not one mapping document are cut into line windows · tests/core/domains/language/capability/version-policy.test.ts                                                                                        |
 
@@ -1021,14 +1063,14 @@ Set `EMBEDDING_PROVIDER`; `EMBEDDING_MODEL` overrides the default model. With
 `http://localhost:8080` that serves the model, else a local Ollama that lists
 it, else a managed llama-server pool.
 
-| Provider         | `EMBEDDING_PROVIDER` | Where it runs           | Default model                                      | Needs                                                                                 |
-| ---------------- | -------------------- | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| **Ollama**       | `ollama`             | Local                   | `unclemusclez/jina-embeddings-v2-base-code:latest` | A running Ollama                                                                      |
-| **llama-server** | `llama-server`       | Local / LAN GPU host    | `unclemusclez/jina-embeddings-v2-base-code:latest` | Nothing in managed mode, or a running llama-server per GPU; recommended for 3M+ lines |
-| **ONNX** (beta)  | `onnx`               | Local, built-in runtime | `jinaai/jina-embeddings-v2-base-code-fp16`         | Nothing                                                                               |
-| **OpenAI**       | `openai`             | Cloud                   | `text-embedding-3-small`                           | `OPENAI_API_KEY`                                                                      |
-| **Cohere**       | `cohere`             | Cloud                   | `embed-english-v3.0`                               | `COHERE_API_KEY`                                                                      |
-| **Voyage**       | `voyage`             | Cloud                   | `voyage-2`                                         | `VOYAGE_API_KEY`                                                                      |
+| Provider                       | `EMBEDDING_PROVIDER` | Where it runs           | Default model                                      | Needs                                                                                                           |
+| ------------------------------ | -------------------- | ----------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **llama-server** (recommended) | `llama-server`       | Local / LAN GPU host    | `unclemusclez/jina-embeddings-v2-base-code:latest` | Nothing in managed mode, or a running llama-server per GPU; ~3× Ollama on a discrete GPU, 1.7× on Apple Silicon |
+| **Ollama** (simplest)          | `ollama`             | Local                   | `unclemusclez/jina-embeddings-v2-base-code:latest` | A running Ollama                                                                                                |
+| **ONNX** (beta)                | `onnx`               | Local, built-in runtime | `jinaai/jina-embeddings-v2-base-code-fp16`         | Nothing                                                                                                         |
+| **OpenAI**                     | `openai`             | Cloud                   | `text-embedding-3-small`                           | `OPENAI_API_KEY`                                                                                                |
+| **Cohere**                     | `cohere`             | Cloud                   | `embed-english-v3.0`                               | `COHERE_API_KEY`                                                                                                |
+| **Voyage**                     | `voyage`             | Cloud                   | `voyage-2`                                         | `VOYAGE_API_KEY`                                                                                                |
 
 Throughput per provider and how to choose:
 [Embedding Providers](https://artk0de.github.io/TeaRAGs-MCP/config/providers/).
@@ -1099,10 +1141,10 @@ graph. Any agent that speaks MCP can use it. See
 [Compared to other tools](#-compared-to-other-tools).
 
 **Does it need the cloud?** No. Qdrant and DuckDB run embedded under
-`~/.tea-rags`, and the default embeddings come from a local Ollama (or the
-built-in ONNX runtime), so code never leaves your machine. The network is used
-to download the Qdrant binary on first run (and the llama.cpp binary and GGUF
-when a managed llama-server pool is used) and for a cached npm version check in
+`~/.tea-rags`, and embeddings come from a local llama-server pool, Ollama or the
+built-in ONNX runtime, so code never leaves your machine. The network is used to
+download the Qdrant binary on first run (and the llama.cpp binary and GGUF when
+a managed llama-server pool is used) and for a cached npm version check in
 `tea-rags prime`. OpenAI, Cohere and Voyage are opt-in.
 
 **How big a repository can it handle?** The largest measured index is a
@@ -1110,6 +1152,34 @@ production monolith of 3.3M lines of Ruby and TypeScript, tests included: ~34k
 files, 175k chunks, 2.0 GB of vectors and ~460 MB of call graph (see
 [System requirements](#-system-requirements)). After the first run, reindexing
 is incremental — only changed files are re-embedded.
+
+**My project is small — do I still need an index?** Most likely yes, and sooner
+than you expect. Coding agents multiply how much code a team produces. In Faros
+AI's telemetry from 1,255 teams and 10,000+ developers, developers on teams with
+high AI adoption merged 98% more pull requests, the average pull request grew
+154% larger, and review time rose 91%
+([The AI Productivity Paradox, July 2025](https://243608892.fs1.hubspotusercontent-na2.net/hubfs/243608892/AI_Engineering_Impact_Report_July_2025_Faros_AI.pdf)).
+A 2026 Harvard working paper covering more than 650 firms finds the same
+direction: coding agents raise commits and pull requests per engineer, and code
+review becomes the bottleneck
+([Chen & Stratton, _Artificial Intelligence in the Firm_](https://fion.ac/jellyfish.pdf)).
+So a repository that fits in your head today will not fit there for long, and an
+agent that sees only the files it opened tends to write a second copy of code
+that already exists.
+
+Search is not even the main reason. Most of TeaRAGs' value is architecture
+diagnostics: layer and dependency violations, leaking facades, silent coupling,
+and names that drift from the project's vocabulary
+([What It Answers](#-what-it-answers)). These defects pile up quietly as agents
+write more of the code, and they are cheapest to fix while the project is still
+small. The detectors derive their cut-offs from the repository itself, so the
+same report works on a small library and on a monolith. Keeping the structure
+clean also saves context: an agent reads the chunks it needs instead of whole
+files, and after structural refactoring guided by these reports, our own agents
+processed 45% less context per feature at 60% lower weighted token cost
+([Refactoring TeaRAGs with TeaRAGs](#-refactoring-tearags-with-tearags)).
+
+A small repository indexes quickly, and every later run is incremental.
 
 **Which languages are supported?** Twelve languages get AST chunking and a call
 graph of varying depth: TypeScript, JavaScript, Ruby, Python, Swift, Go, Java,

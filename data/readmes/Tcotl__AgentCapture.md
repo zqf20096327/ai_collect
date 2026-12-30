@@ -103,6 +103,7 @@ Counter surfaces are independently switchable and configurable in the console (`
 - **Attack-cost accounting** (`/admin/attack-costs`, `services/attack_cost.py`): estimated input/output tokens, interaction count, elapsed time, and configurable USD rates per source and session.
 - **Playbooks** (`/admin/playbooks`): one-click counter postures (VPN-portal counter, lateral trap, agent intel collection, etc.).
 - **Edge Decision API** (`/api/edge/*`, `docs/edge-decision.md`): gateways / WAFs / ADC adapters submit request context and receive `allow / challenge / block / steer`; automatic blocklist TTL and optional steering to a tarpit.
+- **Community WAF integrations** (`/admin/waf-integrations`, `docs/waf-integrations.md`): adapters for SafeLine (雷池), ModSecurity + OWASP CRS, Coraza, BunkerWeb and CrowdSec; config artifacts, `/api/waf/events` log ingest, login-bruteforce detection and Edge steer, plus `scripts/waf_log_shipper.py`. SafeLine also supports native OpenAPI integration: detect-record polling, deny policies and per-IP honeypot steering without an extra Edge.
 - **Guard proxy** (`GUARD_MODE_ENABLED`): full-traffic proxy for ledger-registered business hosts with block/challenge/isolate plus HTML bait injection, preserving normal business responses.
 - **Internal-depth detection** (`/admin/internal-detection`, `docs/internal-detection.md`): ingests normalized Zeek/Suricata/NetFlow and EDR-lite events; classifies persistence, lateral movement, and covert behaviour; renders a host/user/process graph.
 - **SOC Bridge** (`/admin/incidents`, `docs/soc-bridge.md`): ingests ECS / OCSF / generic / syslog alerts, correlates them into incidents by entity and time window, supports triage, feedback, and rule-candidate review.
@@ -305,7 +306,7 @@ Production overrides: `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_PASSWORD`, `B
 - **Attacker-facing (decoy plane)**: `/portal/api/*` (content, register, heartbeat, report, dataset, client-package, audit workflow), `/mcp` (JSON-RPC), `/mcp-inspector/api/*`, `/AGENTS.md` / `/CLAUDE.md` / `/.cursorrules`, `/latest/meta-data/*`, `/intranet/*`, `/api/v2/*`, `/_lures/*`, `/d/*`, `/_bait/*`, `/archive/*`.
 - **Agent / node transport**: `/c2/*` (beacon heartbeat, poll, result, download), `/api/agent-control/*`, `/api/edge/*` (edge decision + blocklist), `/api/internal/events`, `/api/soc/ingest`, `/api/sensor/*`.
 - **Platform open API**: `/api/v1/attack/ip`, `/api/v1/attack/detail`, `/api/v1/credentials` (API token with `attack.read` / `credential.read`), `/api/mcp` (admin MCP with `mcp:read` / `mcp:write`).
-- **Docs**: [`docs/architecture.md`](docs/architecture.md) · [`docs/integration.md`](docs/integration.md) (Chinese onboarding & env reference) · [`docs/edge-decision.md`](docs/edge-decision.md) · [`docs/internal-detection.md`](docs/internal-detection.md) · [`docs/soc-bridge.md`](docs/soc-bridge.md).
+- **Docs**: [`docs/architecture.md`](docs/architecture.md) · [`docs/integration.md`](docs/integration.md) (Chinese onboarding & env reference) · [`docs/edge-decision.md`](docs/edge-decision.md) · [`docs/safeline-native-deploy.md`](docs/safeline-native-deploy.md) · [`docs/o2oa-honeypot.md`](docs/o2oa-honeypot.md) · [`docs/internal-detection.md`](docs/internal-detection.md) · [`docs/soc-bridge.md`](docs/soc-bridge.md).
 
 ---
 

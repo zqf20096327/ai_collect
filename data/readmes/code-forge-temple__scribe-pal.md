@@ -24,6 +24,8 @@ ScribePal is an Open Source intelligent browser extension that leverages AI to e
             - [I. For development](#i-for-development)
             - [II. For production](#ii-for-production)
         - [Linting](#linting)
+        - [Testing](#testing)
+        - [Code health](#code-health)
         - [Load in browser](#load-in-browser)
     - [Alternative Installation Options](#alternative-installation-options)
         - [A. Install via Browser Stores](#a-install-via-browser-stores)
@@ -50,14 +52,19 @@ It is compatible with all Chromium and Gecko-based browsers: Chrome, Vivaldi, Op
 - **AI-powered assistance:** Communicates with an AI service (using [ollama](https://www.npmjs.com/package/ollama)) to generate responses.
 - **It is PRIVATE:** Because it communicates with a local (within your LAN) Ollama service and LLMs, all your information stays private.
 - **Theming:** Supports light and dark themes.
-- **Chat Interface:** A draggable chat box for sending and receiving messages.
+- **Chat Interface:** A chat box for sending and receiving messages, which you can drag by its header and resize by its edges and corners.
 - **Model Management:** Select, refresh, download, and delete models.
 - **Per-Model Settings:** Fine-tune each model individually via the ⚙️ icon next to the model selector — enable **Thinking** for reasoning-capable models, override the sampling **Temperature** (0–2), and set the **Context size** (`num_ctx`), bounded by the maximum the model itself reports. Settings are saved per model and shared across every tab and chat box.
 - **Reasoning Visibility:** When a model streams its reasoning, it's shown live in a collapsible "Thought process" panel above the answer. That includes models whose reasoning Ollama passes through as plain text between their own markers, such as MedGemma 1.5 (`<unused94>`…`<unused95>`) and `<think>`…`</think>`.
 - **Context Usage Gauge:** A circular indicator to the right of the model selector shows how much of the context window the conversation is using, based on the exact token counts Ollama reports for the last response. It shifts from green to amber to red as the window fills.
 - **Advanced Capture Tools:** Options for capturing both text and images are available. Captured content is inserted directly into your chat using special tags (`@captured-text` for text and `@captured-image` for images).
 - **Prompt Customization:** Adjust and customize prompts to instruct the AI model on how to generate responses.
-- **File Attachments:** Attach files of any type and reference them in discussions using the `@attached-files` tag. A sent message lists them as tags; click one to view the file.
+- **Math:** Formulas in replies, and in Markdown files you view, are drawn: LaTeX between `$…$` or `\(…\)` in a line, and between `$$…$$` or `\[…\]` on lines of its own. Chemistry (`\ce{H2O}`) works too, and prices such as $5 stay text.
+- **Charts:** Ask for a chart of numbers in the conversation, such as a table you captured or a CSV file you attached, and the model's reply draws it as a line chart. Point at it to see the values; click a line's name to hide or show it, and the button at its top right to open it large. A command whose workflow returns a chart (`{"card": "chart", "data": …}`, as in Agentic Signal's AI Buddy) shows it under the reply.
+- **3D Structures:** A command whose workflow returns a molecule (`{"card": "structure", "data": {"source": "alphafold", "id": "P01308"}}`), such as Agentic Signal's `/protein` and `/compound`, shows it in 3D under the reply: drag to turn it, wheel to zoom, and open it large. Its file comes from AlphaFold DB, the PDB or PubChem, which get only its ID.
+- **Earthquake Maps:** Agentic Signal's `/earthquake`, or any workflow that returns its card (`{"card": "earthquake", "data": …}`), shows the quakes on a map of the world or around a place, larger for stronger ones and colored by their age, with the strongest listed and linked. They appear one after another, in the order they happened, with waves from the stronger ones (all at once if your system is set to show less motion). Point at one for its details, and open the map large.
+- **Flights:** Agentic Signal's `/flight`, or any workflow that returns its card (`{"card": "flight", "data": …}`), shows the flight on a map: the shortest route, what it has flown and where the plane is, with its status, its times at both airports, its altitude and its speed.
+- **File Attachments:** Attach files of any type, with the button, by dropping them on the chat box or by pasting them, and reference them in discussions using the `@attached-files` tag. A sent message lists them as tags; click one to view the file.
 - **Agentic Signal Commands:** Start a message with `/` to run one of your [Agentic Signal](https://github.com/code-forge-temple/agentic-signal) workflows instead of asking the model, e.g. `/research solid-state batteries`. The `@` items you mention go along with it, and the selected model answers from the workflow's result. The model also knows your commands, and can end a reply by suggesting one, worded from the conversation, for you to run or skip.
 
 ## Prerequisites
@@ -176,6 +183,32 @@ To lint the project, run:
 ```sh
 npm run lint
 ```
+
+### Testing
+
+Unit and component tests (Vitest, a few seconds):
+```sh
+npm test
+```
+
+Browser tests (Playwright): they build the Chrome extension, load it in a headless Chromium and drive the chat box on a test page, against a local server standing in for Ollama and Agentic Signal, so neither needs to run. The first time, install the browser:
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+To run one file, build first (`npm run dev:chrome`), then for example `npx playwright test e2e/attachments.spec.ts`.
+
+### Code health
+
+Each TypeScript file is scored from 1 to 10 for complexity, nesting and size (the rules are in `eslint.code-health.js`). `npm run lint` fails on any new violation; the ones already there are recorded in `eslint-suppressions.json`.
+```sh
+npm run health                       # the whole repo: average, bands, the lowest files
+npm run health -- --changed          # changed files against the last commit, before → after
+npm run health -- --files <file>...  # the same for the files named
+npm run health -- --hotspots         # files that change often and score low
+npm run lint:prune                   # after fixing a recorded violation
+```
+
 ### Load in browser
 
 Follow these [installation intructions](#installing-in-the-browser).
@@ -235,10 +268,10 @@ To install the the compiled extension, for:
 
 3. **Launch the Chat Interface:**
    - Click “Show ScribePal chat” in the popup or press Ctrl+Shift+Y.
-   - A responsive, draggable chat box will open on the active webpage.
+   - A chat box will open on the active webpage. Drag it by its header, and resize it by its edges and corners; a double-click on one goes back to the usual size.
    - Use the chat interface to send messages to the Ollama AI service, review conversation history, and manage models.
    - Additional features include capturing selected HTML content (that can be referenced in the discussion with `@captured-text` tag), capturing an image of an area on the page (that can be referenced in the discussion with `@captured-image` tag) for VISION LLMs (a new capture opens in its dialog, and **Save** keeps it), and customizing prompts (to instruct the loaded model on how to answer).
-   - You can also attach files of any type to the chat using the **Attach Files** button. Uploaded files can be referenced in the discussion using the `@attached-files` tag. The model gets a text file's text and an image as an image (for VISION LLMs); other files, such as a PDF, only by name (a command gets them whole). The message shows a tag for each file: click one to view it. A file stays stored as long as a message in the chat or the attachments list uses it.
+   - You can also attach files of any type to the chat: use the **Attach** button, drop them on the chat box (a minimized one opens), or paste them into the message field, a screenshot too. If what you copied also holds text, as from Word or Excel, the text is pasted instead. Attached files can be referenced in the discussion using the `@attached-files` tag, which appears under **References**: click it to view the files, where each one can be removed, or its × to remove them all. The model gets a text file's text, and an image as an image if it is a VISION LLM: any other model gets only an image's name, in earlier messages too, and a note under **References** says so. Other files, such as a PDF, reach the model only by name. A command gets every file whole. The message shows a tag for each file: click one to view it. The viewer shows Markdown formatted, a CSV or TSV file as a table (its first 500 rows) and code in colour; files over 100 KB show as plain text. A file stays stored as long as a message in the chat or the attachments list uses it.
    - Click the ⚙️ icon next to the model selector to open that model's settings: toggle **Thinking** on for reasoning-capable models, optionally override the **Temperature** used for sampling, and optionally set the **Context size**.
 
 4. **Reviewing the Model's Reasoning:**
@@ -257,7 +290,7 @@ To install the the compiled extension, for:
    - Without a Prompt of your own, a model keeps its built-in system prompt (its Modelfile `SYSTEM`); your Prompt replaces it.
    - Switching models mid-conversation leaves a “Model changed to …” line in the chat. Switching straight back removes it, and the line itself is never sent to the model.
    - You can manage (delete or refresh) available Ollama models using the available controls in the model select dropdown.
-   - Typing `@` opens a menu of the items you can mention (`@captured-text`, `@captured-image`, `@attached-files`). It narrows as you type; use the arrow keys and Enter (or a click) to pick one, and Esc to close it.
+   - Typing `@` opens a menu of the items you can mention: `@captured-text`, `@captured-image` and `@attached-files`, each once you have captured or attached something for it. It narrows as you type; use the arrow keys and Enter (or a click) to pick one, and Esc to close it.
 
 7. **Running Agentic Signal Commands:**
    - Start a message with `/` to see the commands your Agentic Signal offers, each with what it does. A command is offered while a workflow with a **Workflow Input** for it is open in one of your Agentic Signal layers with **Run** switched on. When none is offered, the menu says so, along with the reason if Agentic Signal couldn't be asked (a wrong token, for example, or an address where something other than Agentic Signal answers).
@@ -265,7 +298,7 @@ To install the the compiled extension, for:
    - While it runs, the chat shows “Running /research on Agentic Signal…”. Long runs are fine: the chat box checks on the run every few seconds, and picks it up again if the page reloads. Deleting that message, or closing the chat box, cancels the run.
    - When it finishes, the selected model answers from the result. The result itself is folded above the answer under “Results of /research”. With no model selected, the result is shown as it came.
    - **Rewind & resend** on a command message runs the command again with the same input.
-   - The model is told which commands are on offer (alongside your Prompt, without showing in the chat). When a question needs more than the conversation holds, it answers what it can and ends with a suggestion such as “Run **/research**: battery recycling?”. **Run** sends it as if you had typed it, leaving whatever you were typing in the input; **Skip** sets it aside. For a command that reads files, the suggestion includes `@attached-files`, and **Run** passes on the files of the latest message that sent some, whatever is attached now.
+   - The model is told which commands are on offer (alongside your Prompt, without showing in the chat). When a question needs more than the conversation holds, it answers what it can and ends with a suggestion such as “Run **/research**: battery recycling?”. **Run** sends it as if you had typed it, leaving whatever you were typing in the input; **Skip** sets it aside. For a command that reads files, the suggestion includes `@attached-files` and names the files that **Run** passes on: those of the latest message that sent some, whatever is attached now.
    - Without the Agentic Signal URL set, a message starting with `/` goes to the model as before.
 
 Some short video tutorials on how to use the plugin:

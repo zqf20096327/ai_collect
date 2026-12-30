@@ -10,11 +10,17 @@
 
 [![Download installer](https://img.shields.io/badge/Download%20installer-2ea44f?style=flat-square&logo=github&logoColor=white)](https://github.com/OpenBMB/CPM-o-Desktop/releases)
 
-[Introduction](#introduction) · [Capabilities](#capabilities) · [Demo & Metric](#demo--metric) · [Quick start](#quick-start) · [FAQ](#faq) · [Community](#community) · [Citation](#citation) · [License](#license)
+[News](#news) · [Introduction](#introduction) · [Capabilities](#capabilities) · [Demo & Metric](#demo--metric) · [Quick start](#quick-start) · [Developer guide](docs/index.md) · [FAQ](#faq) · [Community](#community) · [Citation](#citation) · [License](#license)
 
 English · [简体中文](README.zh-CN.md)
 
 </div>
+
+## News
+
+- **2026-12-30** · 💻 [Run MiniCPM-o 5.5 Q4_K_M locally](docs/local-o55.md) with one click on Apple Silicon Macs (32 GB of unified memory recommended).
+- **2026-12-30** · 🎙️ [LivePilot](docs/livepilot-cua.md) brings Skydive-style full-duplex computer use (CUA) to macOS.
+- **2026-12-29** · 🤗 MiniCPM-o 5.5 weights are now open source on [Hugging Face](https://huggingface.co/openbmb/MiniCPM-o-5_5) and [ModelScope](https://modelscope.cn/models/OpenBMB/MiniCPM-o-5_5).
 
 ## Introduction
 
@@ -39,6 +45,7 @@ See the [architecture guide](docs/architecture.md) for the audio pipeline, task 
 | Capability | What you can do |
 | --- | --- |
 | Full-duplex conversation | Share your camera or screen, talk over the assistant, or switch to text in the same session. Use [local speech recognition](docs/asr.md) for transcripts. |
+| Full-duplex computer use (CUA) | [LivePilot](docs/livepilot-cua.md) keeps listening while it operates your Mac. Say “Open Downloads,” then add “Show the two newest PDFs side by side.” You can change the task, pause or stop it by voice. |
 | Task management | Add instructions to a running task, start an unrelated task in parallel, inspect tool calls or stop a task. Answer questions by voice or on screen. |
 | Tools and plugins | Add a Cordis plugin, connect an MCP server or register a tool at runtime under `tools/dynamic/`. Review new tools before enabling them. |
 | Local agents | Connect Codex, Claude Code and other CLI agents over ACP. Run in a registered workspace or isolate changes in a Git worktree. |
@@ -121,13 +128,15 @@ See [Browser reading companion](docs/reading-companion.md) for setup, permission
 </details>
 
 <details>
-<summary><b>Command mode</b> · Say or type one desktop command; it acts on screen without a spoken reply</summary>
+<summary><b>Command mode</b> · Talk to LivePilot while it operates your Mac</summary>
 
-Choose **Command control (no voice reply)** under **Settings → Desktop pet → Pet mode** (or from the pet's right-click menu). Say or type one computer command such as “open Safari and search for the weather”: a planning model — or MiniCPM-o 5.5 directly in Freefall mode — turns it into line commands and a local helper carries them out, with a companion cursor, highlights, hints and annotations on screen and short bubbles for progress, without a spoken reply.
+Choose **Settings → Desktop pet → Pet mode → Command control**, then select **LivePilot**. MiniCPM-o 5.5 keeps listening as a separate agent reads the active window, clicks, types and checks the result. You can add the next step or correct an earlier instruction without waiting for a reply. Take over the mouse or keyboard to pause, or press Esc to stop.
+
+The default speech recognition mode and MiniCPM-o 5.5’s direct Freefall mode are also available. See the [LivePilot guide](docs/livepilot-cua.md) for setup and examples.
 
 <img src="docs/assets/readme/command-mode-en.png" width="100%" alt="Settings › Desktop pet: Pet mode dropdown expanded with Voice conversation and Command control (no voice reply), with the mode explanation at right" />
 
-Requires the macOS desktop app with Accessibility and Screen Recording permissions. See [Desktop pet](docs/desktop-pet.md) and the [cua configuration reference](docs/config-reference.md#cua) for settings and details.
+Requires the macOS desktop app and Accessibility permission. LivePilot can use accessible controls without screenshots. To include screenshots, grant Screen Recording permission on macOS 14 or later. See [Desktop pet](docs/desktop-pet.md) and [CUA settings](docs/config-reference.md#cua).
 
 </details>
 
@@ -174,6 +183,8 @@ https://github.com/user-attachments/assets/85f3a71b-4f54-4479-89cb-bbce8528ce3e
 </table>
 
 ## Quick start
+
+On Apple Silicon, [set up MiniCPM-o 5.5 Q4_K_M locally](docs/local-o55.md) from Settings → Models and endpoints. The download is about 23 GiB; allow 50 GiB for conversion. For macOS desktop control, see [LivePilot](docs/livepilot-cua.md).
 
 Download a desktop build from [Releases](https://github.com/OpenBMB/CPM-o-Desktop/releases) or run the web interface from source. See [platform support](docs/multiplatform.md) for macOS and Linux requirements and experimental Windows support.
 
@@ -275,7 +286,7 @@ If you use CPM-o Desktop in your research, please cite the software using this B
 
 CPM-o Desktop is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [THIRD-PARTY.md](THIRD-PARTY.md) for third-party licenses, asset sources and components distributed separately.
 
-## 💬 Community
+## Community
 
 - For technical issues and feature requests, please open a [GitHub Issues](https://github.com/OpenBMB/CPM-o-Desktop/issues/new/choose). Include your platform, app version and steps to reproduce a bug.
 - [Read the contribution guide](CONTRIBUTING.md) for development and test commands, and meet the [contributors](CONTRIBUTORS.md).

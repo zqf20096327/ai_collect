@@ -23,7 +23,7 @@ Free. No account. The browser demo works on a phone too: its learner is made up 
 ## 🧭 Your first five minutes
 
 1. **[Download the installer](https://github.com/CyberSarvesh/lumen/releases/latest)** (the file ending in `-setup.exe`) and open it. It isn't signed yet, so Windows may say "Windows protected your PC": choose **More info**, then **Run anyway**.
-2. Choose **Just look around** to see the sky of Maya, a made-up learner, at the idea she has wrong. This needs no key and no AI.
+2. Press **Light your first star** to begin with one question, or choose **Just look around** to see the sky of Maya, a made-up learner, at the idea she has wrong. This needs no key and no AI.
 3. Press **Make my own**, then **Learn something**. **Find my starting sky** asks up to 8 quick questions and lights the ideas you already have, and a **ready-made lesson** takes five minutes. Neither needs a key.
 4. To be taught anything you ask about, give Lumen an AI model: a free key from Google, or one that runs on your own computer. Settings shows you how.
 
@@ -33,11 +33,11 @@ Something confusing? [Tell us](https://github.com/CyberSarvesh/lumen/issues/new/
 
 Every idea is a star. Brightness is how well you understand it. Lines show what rests on what, and fade where your knowledge stops. A soft halo marks what to learn next. It covers maths, physics, chemistry, biology and AI, from the maths of training to how a chatbot picks its next word.
 
-<img src="docs/media/map.webp" alt="The map: 24 of 78 ideas lit, grouped by subject" width="100%">
+<img src="docs/media/map.webp" alt="The map: 24 of 100 ideas lit, grouped by subject" width="100%">
 
 **Watch it grow** plays your map lighting up in the order you learned it. **Share** turns it into a picture or a short video, made on your computer. Nothing is uploaded.
 
-<img src="docs/media/grow.webp" alt="A 12-second replay of the sample map lighting up, idea by idea, from an empty sky to 24 of 78" width="100%">
+<img src="docs/media/grow.webp" alt="A 12-second replay of the sample map lighting up, idea by idea, from an empty sky to 24 of 100" width="100%">
 
 Ideas also **fade**. One you leave alone dims a little each day, and recalling it brings it back. The longer it had been, the more slowly it fades next time.
 
@@ -53,7 +53,7 @@ When you clear one up, its shadow drains off the map, idea by idea.
 
 ## 📖 Lessons that need no AI
 
-Six ready-made lessons, at least one for each subject, each about something people often get wrong: *Does a chatbot look its answers up? At the top of a throw, does a ball have any acceleration? When a reaction settles, has it stopped?* They ask first, answer what you said, and show you on an instrument. Your answers light your map like any others.
+Eleven ready-made lessons across all five subjects, each about something people often get wrong: *After five heads, is tails due? Does a wave carry the water along? Can you train an AI for too long?* They ask first, answer what you said, and show you on an instrument. Your answers light your map like any others.
 
 They work in the [online demo](https://lumen.sarveshmohite.me) too. Know a subject well? [Write one](docs/ready-made-lessons.md): it is one file of text and questions.
 
@@ -67,7 +67,7 @@ Say how sure you are and why. A separate assessor grades the answer, and the ide
 
 ## 🎛️ Instruments, not paragraphs
 
-Lessons come with things you can play with, and you can drag every slider yourself. The function plotter, gradient descent, next word, reaction kinetics, cell explorer and motion lab are built in, and the tutor can drive them.
+Lessons come with things you can play with, and you can drag every slider yourself. Eleven are built in, and the tutor can drive them: a function plotter, chance, motion, waves, reaction kinetics, a cell explorer, natural selection, gradient descent, a tiny neural network, attention and next word. They all work with the keyboard alone. Know something that would make a good one? [Build it](docs/build-an-instrument.md).
 
 **Maths: slope and tangent**
 
@@ -81,7 +81,13 @@ Launch a ball, change its speed, angle, height and gravity, and watch the two pa
 
 **Predict what happens**, under each one, asks for your guess before it runs. A guess is only for you: it is never graded, and never changes your map.
 
-For topics without a built-in instrument, the tutor can build a running simulation, graph, geometry, circuit or field inside its reply.
+**And it can draw almost anything else.** Inside a reply or a note, the tutor can put any of 17 kinds of live drawing: graphs, geometry, simulations, circuits, fields, algorithms step by step, and these four. It only says *what* to draw. Lumen works out the numbers itself: the angles, slopes, forces and eigenvectors.
+
+| A molecule to turn | A 3D graph, with its slopes |
+|:---:|:---:|
+| <img src="docs/media/draw-molecule.webp" alt="Caffeine as balls and sticks, with its formula" width="100%"> | <img src="docs/media/draw-surface.webp" alt="A saddle surface in 3D, with a point on it, the slope each way and the gradient" width="100%"> |
+| **What a matrix does to the plane** | **The forces on a block** |
+| <img src="docs/media/draw-matrix.webp" alt="A grid moved by a matrix, with its eigenvectors as dashed lines" width="100%"> | <img src="docs/media/draw-forces.webp" alt="A block on a slope with its weight, friction and the push of the surface, and sliders" width="100%"> |
 
 **Chemistry: reaction rate and equilibrium**
 
@@ -93,9 +99,15 @@ Click a part of an animal or plant cell to see what it does, light up what only 
 
 <p align="center"><img src="docs/media/cell.webp" alt="Plant cell with its chloroplasts highlighted and a note on what they do" width="70%"></p>
 
-**AI: gradient descent**
+**AI: a network that learns too much**
 
-<img src="docs/media/descent.webp" alt="Gradient descent stepping down a loss curve" width="100%">
+A real neural network, trained while you watch. Here it has learned its 30 dots by heart, the wrongly coloured ones included, and does worse on dots it has never seen.
+
+<img src="docs/media/network.webp" alt="Tiny Network: a winding line round every dot, none of its own 30 dots wrong, and 30% of 200 new ones wrong" width="100%">
+
+| Maths: is tails due? | Biology: nobody changes, the population does |
+|:---:|:---:|
+| <img src="docs/media/chance.webp" alt="5,000 coin flips settling at half heads, with 84 heads and 85 tails right after five heads in a row" width="100%"> | <img src="docs/media/selection.webp" alt="Beetles on dark ground, most of them dark after 14 generations" width="100%"> |
 
 ## 🔗 Links you haven't made yet
 
@@ -230,7 +242,7 @@ It is off until you turn it on. An app can't set a score: it has to send the que
 When running from source, build the helper once first: `cargo build --manifest-path src-tauri/Cargo.toml --bin lumen-cli`.
 
 > [!NOTE]
-> Lumen has been built and run on **Windows**. The only installer target configured is the Windows one (NSIS). macOS and Linux have not been tested.
+> Lumen has been built and run on **Windows**. The only installer target configured is the Windows one (NSIS). macOS and Linux have not been tested. If you have one, you can help: run the **Mac and Linux** workflow in the Actions tab of your fork, try the app it makes, and [say what happened](https://github.com/CyberSarvesh/lumen/issues/new/choose).
 
 ## ⏱️ A five-minute tour
 
@@ -288,7 +300,7 @@ npm run store:package  # build the Microsoft Store package (see store/)
 <br>
 
 ```text
-components/            instruments: function plotter, gradient descent, next word, reaction kinetics, cell explorer, motion lab
+components/            the eleven instruments, one folder each
 data/                  learner.rl, seed.cypher, subject packs
 map-packs/             maps people have shared, one file each
 plugins/               plugins people have shared, one file each, and how to make one

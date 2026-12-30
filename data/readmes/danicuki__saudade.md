@@ -114,6 +114,12 @@ In the web interface:
   with long-silence badges and group chats folded onto a single quiet row.
 - **People** and **Map**: people only — who is close today, and who was once close and cooled
   off.
+- **Messages**: read and search conversations across email and every messenger with
+  accent-insensitive search and inline voice-message playback right from your local archive.
+- **Places**: where your people are on an offline world map (no external map tiles or network
+  calls), with countries shaded by count, city circles sized by area, closeness and role
+  filters, counts of likely and unknown places, one-click drill-down into **People** by country
+  or city, and manual place corrections on each **Profile**.
 - **Rewind**: your life told in people, year by year — who you talked with on this date in
   earlier years, who usually writes around this time of year, who marked each era, and for any
   year its most present people, who arrived, who came back after a long silence, and who was
@@ -170,9 +176,10 @@ In the web interface:
   X?", "who did I talk to the most in 2012?", "what did X tell me about Y?"). Counts and dates
   come straight from SQLite; open-ended questions are answered by the local model reading
   retrieved passages, citing every passage used (or stating nothing was found). On any profile,
-  use **Ask about this person**. Build the search index first with
-  `uv run contacts memory index` (takes minutes for keywords; add `--vectors` for semantic
-  search on the GPU). Evaluate with `uv run contacts memory evaluate` (counts only).
+  use **Ask about this person**. The keyword index is built with the first import and kept
+  up to date by `uv run contacts update`; `uv run contacts memory index` rebuilds it by hand
+  (add `--vectors` for semantic search on the GPU). Evaluate with
+  `uv run contacts memory evaluate` (counts only).
 
 ### The `update` command
 
@@ -251,7 +258,7 @@ Drop new export files into `sources/<platform>/` and run `uv run contacts update
 | WhatsApp Desktop, Signal Desktop & Gmail (incremental) | delivered automatically into `sources/relay/` by the relay → see "Two ways to run" below |
 | Telegram (JSON export) | `sources/telegram/*.zip` |
 | LinkedIn | `sources/linkedin/*.zip` |
-| LinkedIn incremental | `sources/linkedin/recentes/connections.jsonl`, `messages.jsonl` and `contact_info.jsonl` (see `docs/ARCHITECTURE.md`) |
+| LinkedIn incremental | `sources/linkedin/recentes/connections.jsonl`, `messages.jsonl` and `contact_info.jsonl` (including optional `location`; see `docs/ARCHITECTURE.md`) |
 | Facebook (HTML/JSON export) | `sources/facebook/*.zip` |
 | Instagram (JSON/HTML export) | `sources/instagram/*.zip` |
 | Twitter/X | `sources/twitter/*.zip` |
@@ -304,6 +311,21 @@ Takeout-style `.mbox` files: no Google client JSON, passwords, or tokens ever go
 Everything travels over SSH with a dedicated key that `rrsync` restricts to write-only access
 inside `sources/relay/`.
 
+**The audio of voice messages** is not sent until you turn it on, on the Mac:
+
+```bash
+python3 relay/mac_relay.py voice on        # then: python3 relay/mac_relay.py whatsapp-app
+python3 ~/.config/contacts-relay/mac_relay.py check   # how many there are and how big, nothing sent
+```
+
+From then on the audio files of the voice messages of both apps go too, and nothing else (no
+pictures, videos or other files), so that the conversations keep what was said. WhatsApp's are
+copied by Saudade Sync, which has to be built again for it (macOS asks for its permission
+again, because the app changes); Signal's are decrypted on the Mac with the key Signal keeps for
+each file, and checked. Each file goes once: the relay writes down what was delivered (numbers and
+file names, no content) and deletes its own copies. `voice off` stops it; `voice again` sends
+everything once more, for a server that started over.
+
 Today the relay runs on **macOS** (it reads the apps where the Mac versions keep their data and
 schedules itself with `launchd`), and the server side needs **Linux with systemd**. Relays for
 Linux and Windows computers are welcome contributions (see [docs/BACKLOG.md](docs/BACKLOG.md)).
@@ -352,8 +374,9 @@ It builds **Saudade Sync** in `~/Applications` (with Apple's command line tools,
 Homebrew already installs) and opens **System Settings > Privacy & Security > Full Disk Access**:
 drag the app from Finder into that list and turn it on. The app
 ([`relay/whatsapp_copy.c`](relay/whatsapp_copy.c)) only copies WhatsApp's two databases and the
-profile pictures into the relay's own folder: it takes no arguments, does not use the network and
-starts no other program. **Do not give Full Disk Access to Python**: any script on your computer
+profile pictures into the relay's own folder (and, when you turned voice messages on before
+building it, the audio files of the voice messages): it takes no arguments, does not use the
+network and starts no other program. **Do not give Full Disk Access to Python**: any script on your computer
 could then read your Mail, Messages, and other apps' data. If Python is already in that list,
 remove it.
 
@@ -375,8 +398,9 @@ move the cloned folder.
   logged to `data/relay.log`), and inspect `~/Library/Logs/contacts-relay.log` on your computer
   (or run `python3 ~/.config/contacts-relay/mac_relay.py check` there to test local reading
   without sending).
-- **Update the relay:** in `<REPO_DIR>` on your computer, run `git pull` and re-run the same
-  `python3 relay/mac_relay.py install ...` command.
+- **Update the relay:** in `<REPO_DIR>` on your computer, run `git pull` and then
+  `python3 relay/mac_relay.py update`: it puts the new file in place of the scheduled copy and
+  reads and sends once.
 - **Uninstall:** run `python3 ~/.config/contacts-relay/mac_relay.py uninstall` on your computer, and
   delete the line ending in `contacts-relay` from `~/.ssh/authorized_keys` on the server.
 

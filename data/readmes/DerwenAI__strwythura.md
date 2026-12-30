@@ -30,11 +30,10 @@ tutorial:
 
 | purpose | URL |
 | ------- | --- |
-| words | <https://blog.derwen.ai/strwythura-2a8007af3682> |
+| words | <https://blog.derwen.food/strwythura-2a8007af3682> |
 | tubes | <https://www.youtube.com/watch?v=ZWl5Pb29O-o>
 | slides | <https://tinyurl.com/strwythura> |
 | codes | <https://github.com/DerwenAI/strwythura> |
-| quiz | <https://derwen.ai/quiz/ai_def> |
 | wiki | <https://deepwiki.com/DerwenAI/strwythura> |
 | DOI | <https://doi.org/10.5281/zenodo.16934079> |
 
@@ -120,12 +119,6 @@ packaged as a Python library and can be extended for your use
 cases. The code is published as open source with a business-friendly
 license.
 </details>
-
----
-
-**Before going any further,** take this brief quiz — as quick feedback
-about AI facts and fantasies:
-<https://derwen.ai/quiz/ai_def>
 
 ---
 

@@ -65,6 +65,10 @@ git gpt commit // generate commit message with AI
 
   Generates a commit message based on your staged changes.
 
+  The content of lockfiles (`pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `Cargo.lock` and so on) is never sent to OpenAI. If you stage only lockfiles, you get the fixed message `chore: update lockfile` with no API call.
+
+  The subject lines of your 20 newest commits are sent along with the diff. If they share a clear style, such as `feat(auth): add login`, the new message follows it. Your language, prefix and emoji settings still win.
+
 - **Select AI Model**
 
   ```bash

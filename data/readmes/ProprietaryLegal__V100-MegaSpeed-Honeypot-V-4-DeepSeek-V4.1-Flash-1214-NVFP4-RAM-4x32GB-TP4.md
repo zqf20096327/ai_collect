@@ -4,18 +4,21 @@
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
-The number is the number of cards: V-4, [V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4), [V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4). Until December 28, 2026 this build was called **Volta 4X AmPLIfy**. Old links lead here, on Hugging Face too.
+The number is the number of cards: V-4, [V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4), [V-8 FP](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4) (eight cards and memory, every expert in full), [V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4). Until December 28, 2026 this build was called **Volta 4X AmPLIfy**. Old links lead here, on Hugging Face too.
 
 DeepSeek-V4.1-Flash-1214 served from one board of four Tesla V100 cards, with no expert left out and none quantized further. The model's 15,360 routed
 experts take 260 GiB at the 4 bits DeepSeek published; the four cards have 128 GiB. So all of them lie in the host's memory, two fifths lie on the cards as
 well, and that part follows the chat. What the cards do not hold, the processor computes where it lies. Three chats at once of up to 524,288 tokens each, the
-model's own drafter (DSpark), vLLM's OpenAI and Anthropic APIs. The engine is PLI Labs' copy of [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the SM70
+model's own drafter (DSpark), vLLM's OpenAI and Anthropic APIs. The engine is PLI Labs' copy of [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6), the SM70
 fork of vLLM; its whole source with every change of this build is in [`engine/src`](engine/src).
 
 On our four cards, at 200 W each, one chat writes 114 to 133 tokens a second, depending on the text, a prompt of 128K tokens is read in 19 seconds, and with thinking off a short
 question in a chat of that length gets its first word after a third of a second: [every figure](#speed).
 
 ## Run it
+
+**December 30, 2026 update.** A long prompt could stop the server with Xid 43 when the drive was slow to read the n-gram tables.
+Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh`.
 
 ```sh
 sudo apt-get update && sudo apt-get install -y git      # Ubuntu 24.04
@@ -60,7 +63,7 @@ Measured on our four cards with [`scripts/bench.sh`](scripts/bench.sh), which an
 </picture>
 
 <!-- speed:begin -->
-Conditions: 4 x Tesla V100-SXM2-32GB at 200 W, memory clock 1053 MHz, driver 580.159.03; AMD Ryzen Threadripper PRO 3945WX 12-Cores, 12 cores, 1007 GiB of memory; 6,011 to 6,312 of the 15,360 experts on the cards (39 to 41 %), fewer the longer the chats; temperature 0, thinking off but for reasoning, up to 1,024 tokens written, prompts read cold, one run a cell, 2026-12-26.
+Conditions: 4 x Tesla V100-SXM2-32GB at 200 W, memory clock 1053 MHz; AMD Ryzen Threadripper PRO 3945WX 12-Cores, 12 cores; 6,011 to 6,312 of the 15,360 experts on the cards (39 to 41 %), fewer the longer the chats; temperature 0, thinking off but for reasoning, up to 1,024 tokens written, prompts read cold, one run a cell, 2026-12-26.
 
 **Writing, by kind of text** (short prompts; a round is one pass through the model, which keeps one token and as many of the drafter's five guesses as hold):
 
@@ -161,15 +164,15 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 - The first start reads 289 GB of experts into memory. They stay there when the server stops, so the next start is quick; `scripts/stop.sh --all` frees the memory.
 - A bare "Hi" or "Hello" without a system prompt is now and then answered in Chinese (5 of 300 with random seeds). That is the model, not the installation.
 - The answers of two runs are not the same word for word: which expert the processor computes and which the cards depends on what was on the cards, and the two round differently.
-- If one card stands still for more than two minutes and then goes on, a few wrong words can still go out before the server stops. Found after the release, in a test without cards; the repair comes with the next version.
-- A long prompt can wait a long time beside clients that send short prompts without a pause (read in the scheduler, not measured on this build).
+- If a worker dies or a step takes longer than the server allows (15 minutes by default), the server stops with an error and sends no answer from that step.
+- A long prompt lets three newcomers go first; after that one piece of it, up to 16,368 tokens, is read before each further newcomer. So clients that never pause slow it down, but it is read to its end: seen on the cards with 70,000 words beside two such clients.
 - The speed of writing above 256K tokens, and hours of use by several people, were not measured.
 
 ## Related builds and research
 
-The same model on [eight cards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4) and on [twelve](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4).
+The same model on [eight cards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4), on [eight cards and memory](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4) with every expert in full and on [twelve](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4).
 Earlier builds on eight cards, for DeepSeek's October model (1017) and superseded:
-[Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) ·
+[Volta Max uPLIft](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4/tree/7ccbffd782da9239582e56ce165b01593d6fe71e) ·
 [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017).
 Research: [volta-v100-research](https://github.com/ProprietaryLegal/volta-v100-research) ·
 [v100-memory-clock](https://github.com/ProprietaryLegal/v100-memory-clock)

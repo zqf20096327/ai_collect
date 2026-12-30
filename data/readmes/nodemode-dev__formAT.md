@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-  <img alt="version 0.48.1" src="https://img.shields.io/badge/version-0.48.1-eef0f4?style=flat-square">
+  <img alt="version 0.48.3" src="https://img.shields.io/badge/version-0.48.3-eef0f4?style=flat-square">
   <img alt="TypeScript and Vite" src="https://img.shields.io/badge/TypeScript-Vite-3178c6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="Python and FastAPI" src="https://img.shields.io/badge/Python-FastAPI-009688?style=flat-square">
   <img alt="macOS, Windows and Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
   <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
-  <img alt="Status: Live - v0.48.1" src="https://img.shields.io/badge/status-Live%20--%20v0.48.1-2ea043?style=flat-square">
+  <img alt="Status: Live - v0.48.3" src="https://img.shields.io/badge/status-Live%20--%20v0.48.3-2ea043?style=flat-square">
 </p>
 
 <p align="center">
@@ -103,6 +103,21 @@
 - **Desktop:** Tauri 2 around the engine frozen with PyInstaller, so the app needs no Python or Node. It starts behind the family's splash and shows the window once the page has drawn. On macOS the menus are only in the system menu bar; on Windows and Linux FormAT draws its own titlebar with the menus inside it, and on Linux View, Use the Desktop's Titlebar brings the desktop's frame back.
 - **Providers:** Claude through your Anthropic key, or OpenCode, OpenCode Go, OpenAI, xAI, Google, OpenRouter, Ollama, LM Studio and your own OpenAI-compatible service, set in Settings, Providers.
 - **Tested:** engine tests (the local guard, commands, approvals, chat tree, artifacts, the devices gate, MCP, migrations, versions, release profiles) and a window smoke that loads the built window with no error and no layout shift.
+
+<!-- formbench:start -->
+## FormBench
+
+<p>
+  <a href="https://formai.tools/benchmarks/format/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://formai.tools/benchmarks/format/score-dark.svg">
+      <img src="https://formai.tools/benchmarks/format/score.svg" alt="FormAT's current FormBench scores: Parity and Beyond" width="720">
+    </picture>
+  </a>
+</p>
+
+How FormAT compares with what it replaces and with its open rivals, check by check: [formai.tools/benchmarks/format](https://formai.tools/benchmarks/format/). The picture always shows the newest scores.
+<!-- formbench:end -->
 
 ## Download
 

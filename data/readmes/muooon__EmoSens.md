@@ -2,7 +2,7 @@
 
  Loss-Bypass (ECC) closure-unneeded   
 - ###### emo closure capture (ECC-System)  
-- ###### emoPulse scheduler (v5.0.1 / adaptive)  
+- ###### emoPulse scheduler (v5.0.5 / adaptive)  
 
 readme：[English](README.md) | [日本語](README_JA.md)  
 
@@ -11,6 +11,7 @@ Rewrote the codebase; removed legacy settings and improved accuracy.
 Added standard LRScheduler compatibility and per-layer learning rates (per-param_group base LR and min/max bounds).  
 Added self-referencing auto-tuning to loss-based convergence detection for more reliable auto-decay.  
 Calculate automatic decay steps from a user-specified custom factor (reflecting user intent in automatic decay) ― v5.0.1  
+Changed from automatic attenuation to a method that detects convergence multiple times based on the gain (S/N ratio) (user-specified gain) — v5.0.5  
 
 ---
 

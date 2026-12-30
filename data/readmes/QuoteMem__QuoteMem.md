@@ -25,27 +25,6 @@ launch, **75 days** apart.
 November 28. Claude Code saved the memory on December 13. "Today" still means
 November 28.
 
-## What did Emma and Noah do last time?
-
-<p align="center">
-  <a href="https://quotemem.github.io/QuoteMem/#city"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/guests-still.webp">
-    <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/guests.webp" width="720" alt="On Place Bellecour in Lyon you pick Emma and Noah and ask what they did last time. The assistant finds a board game night. In the second recording the view zooms out from Lyon into the Cosmos, and Emma and Noah turn up again in Cloud Isles, Pixel and Comic.">
-  </picture></a>
-  <br><sub>Two recordings. Map data: Métropole de Lyon and IGN, 2018 to 2026</sub>
-</p>
-
-In **Parallel City**, select Emma and Noah. The golden arc between them
-carries the memories they share. Ask about their last visit. The assistant
-finds two memories from December 6. One is a board game night, the other an
-apple pie.
-
-Then zoom out from Lyon into the Cosmos, and find the two again in Cloud
-Isles, Pixel and Comic.
-
-**Did they eat the pie?** The memory says "The user **baked** an apple pie for
-Emma and Noah." Whether they ate it, this entry doesn't say.
-
 ## Why does Lily stop in April?
 
 <p align="center">
@@ -55,9 +34,9 @@ Emma and Noah." Whether they ate it, this entry doesn't say.
   </picture></a>
 </p>
 
-The middle road is your timeline, and each plank is a memory. A side lane
-starts at the first memory you share with someone. Their figure stands just
-past the latest one.
+Every person, pet and project gets a lane. The middle road is your timeline,
+and each plank is a memory. A side lane starts at the first memory you share
+with someone. Their figure stands just past the latest one.
 
 - **Lily**, your sister, joins in January 2025. Her lane stops that April,
   after your week together in Tokyo.
@@ -73,6 +52,26 @@ past the latest one.
 **Has QuoteMem forgotten Lily?** No. The 3 beside her name counts your shared
 memories, and all three are there. The dashes carry her lane on to the present.
 
+## How are Emma and Noah connected?
+
+<p align="center">
+  <a href="https://quotemem.github.io/QuoteMem/#city"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/ties-still.webp">
+    <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/ties.webp" width="720" alt="On Place Bellecour in Lyon the view moves in on you and the nine people around you. Golden arcs join you to them. You pick Emma and Noah. They walk up to each other and talk, with their memories on cards above them. You ask when they last came over. The assistant finds a board game night.">
+  </picture></a>
+  <br><sub>Map data: Métropole de Lyon and IGN, 2018 to 2026</sub>
+</p>
+
+In **Parallel City**, the people in your memories stand around you in a real
+square. Golden arcs join those who share a memory.
+
+Select Emma and Noah. They walk up to each other and start to talk, and their
+memories hang above them. Ask about their last visit. The assistant finds two
+memories from December 6. One is a board game night, the other an apple pie.
+
+**Did they eat the pie?** The memory says "The user **baked** an apple pie for
+Emma and Noah." Whether they ate it, this entry doesn't say.
+
 ## Forget half a sentence
 
 > Max is seven and his kite looks like a red dragon.
@@ -84,7 +83,7 @@ what stays, then waits for you to confirm. This is what is left:
 > Max is seven and [withheld].
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/demo-061-forget-chat.webp" width="720" alt="The user asks QuoteMem to forget that Max's kite looks like a red dragon. The plan shows the one memory that goes and the nine that stay. After confirming, the original text shows only those words withheld.">
+  <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/forget-en.webp" width="720" alt="The user asks QuoteMem to forget that Max's kite looks like a red dragon. The plan shows the one memory that goes and the nine that stay. After confirming, the original text shows only those words withheld.">
 </p>
 
 In a connected AI tool, a clear request can take effect at once. QuoteMem may
@@ -191,8 +190,8 @@ coordinates and confirm which map service gets the rough area. QuoteMem then
 and the people in your memories turn up on it.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/demo-061-build-square.webp" width="720" alt="The user names a new square San Marco, pastes its coordinates and picks a map server. QuoteMem builds Piazza San Marco in Venice from map data, and the friends appear in front of the basilica.">
-  <br><sub>Building Piazza San Marco, Venice. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></sub>
+  <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/square-en.webp" width="720" alt="The user names a new square Plaza Mayor, pastes its coordinates and picks a map server. QuoteMem builds the square in Trinidad, Cuba, from map data, and the friends stand on the lawn in front of the yellow church.">
+  <br><sub>Building Plaza Mayor in Trinidad, Cuba. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></sub>
 </p>
 
 ## Good to know

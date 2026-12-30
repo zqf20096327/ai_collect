@@ -25,6 +25,10 @@ browser or through an OpenAI-compatible API.
 
 ## Quick start
 
+On a Mac, install [Homebrew](https://brew.sh/).
+
+For the optional web UI, install [Node.js](https://nodejs.org/en/download) 26+ and choose yarn.
+
 Try the system on one machine first. This downloads about 600 MB from
 Hugging Face and runs three slices of Qwen3.5-0.8B on one GPU.
 

@@ -11,9 +11,10 @@ desktop window, reads your PDFs, Word files, e-books, saved e-mails, presentatio
 answers questions about them with the page it found the answer on, and lists the deadlines and amounts in your letters.
 The AI models run on your computer through Ollama.
 
-Your files, documents and chats stay on your machine. A few optional features go online only when you turn them on or
-start them: web search (DuckDuckGo), a cloud model provider in Settings (DeepSeek, OpenRouter, Groq, ...), YouTube and
-GitHub import, market prices, and the update check. The chat shows when a question leaves your computer, Settings > Privacy and
+Your files, documents and chats stay on your machine. StarkLLM sends nothing unless you turn on an online feature or start it
+yourself: web search (DuckDuckGo), a cloud model provider in Settings (DeepSeek, OpenRouter, Groq, ...), YouTube and
+GitHub import, market prices, web tasks, the phone link away from home (through the StarkLLM relay), and the update check
+(if you allow it). The first start also downloads the AI models. The chat shows when a question leaves your computer, Settings > Privacy and
 permissions lists every connection, and the "Fully offline" switch refuses all of them.
 
 ---
@@ -95,11 +96,13 @@ verify), the safer two-step form, winget and Homebrew: [docs/install-terminal.md
 
 ### Option B: Developer / Source Launch
 1. Ensure Docker Desktop and Ollama are running (the source launch builds the engine with Docker; the installer is the way without Docker). Set a `SECRET_KEY` of your own in `.env`; the first account is created with a command ([docs/docker.md](docs/docker.md)).
-2. In the repository folder, execute:
+2. In the repository folder, build the launcher once and run it. The program is not kept in the repository; it needs
+   [Go](https://go.dev/dl/) 1.24 or newer:
    ```cmd
+   go build -o start.exe launcher_src/main.go
    start.exe
    ```
-   *(or `start.cmd`)*
+   *(or `start.cmd`, which needs no build)*
 3. The launcher coordinates container startup and launches the native Electron application window.
 
 ---

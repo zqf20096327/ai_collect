@@ -13,7 +13,6 @@
   <a href="https://pypi.org/project/neurobrix/"><img src="https://img.shields.io/pypi/v/neurobrix?color=blue" alt="PyPI"/></a>
   <a href="https://github.com/NeuroBrix/neurobrix/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="License: Apache 2.0"/></a>
   <a href="https://neurobrix.org/models"><img src="https://img.shields.io/badge/hub-neurobrix.org-orange" alt="NeuroBrix Hub"/></a>
-  <a href="https://github.com/NeuroBrix/neurobrix/stargazers"><img src="https://img.shields.io/github/stars/NeuroBrix/neurobrix?style=social" alt="GitHub stars"/></a>
   <a href="https://www.pythonweekly.com/p/python-weekly-issue-771-november-12-2026"><img src="https://img.shields.io/badge/featured%20in-Python%20Weekly%20%23771-3776AB?logo=python&logoColor=white" alt="Featured in Python Weekly #771"/></a>
   <a href="https://github.com/sponsors/NeuroBrix"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor NeuroBrix"/></a>
 </p>
@@ -33,12 +32,16 @@ neurobrix run --model TinyLlama/TinyLlama-1.1B-Chat-v1.0 --prompt "Write a Pytho
   profile and the model's container: one GPU, several GPUs, streamed through GPU memory, or offloaded to the host. A
   request that does not fit is refused with the figures, never silently degraded.
 - **One engine for every family.** A mixture-of-experts language model, a speech recognizer and a video diffusion model
-  run through the same engine from the same `.nbx` container: 54 models on the
+  run through the same engine from the same `.nbx` container: 65 models on the
   [hub](https://neurobrix.org/models), no pipeline per model.
-- **No PyTorch underneath, if you want.** NeuroBrix Engine 0.8 (part of the [NeuroBrix AI Ecosystem](https://neurobrix.org)) runs its Triton engine on [nbxtensor](https://github.com/NeuroBrix/nbxtensor) (>=0.2.0),
-  our tensor library, and uses [nbxgrammar](https://github.com/NeuroBrix/nbxgrammar) (>=0.1.2) for
-  constrained decoding, with kernel settings certified per GPU class against a float64 reference. The PyTorch engine runs
-  the same container, so each can be checked against the other.
+- **No PyTorch underneath, if you want.** **NeuroBrix Engine 0.8** is the inference core of the
+  [NeuroBrix AI ecosystem](https://neurobrix.org) alongside **nbxtensor 0.2**
+  ([github.com/NeuroBrix/nbxtensor](https://github.com/NeuroBrix/nbxtensor), our Triton tensor library),
+  **nbxgrammar 0.1** ([github.com/NeuroBrix/nbxgrammar](https://github.com/NeuroBrix/nbxgrammar), constrained decoding),
+  **NBX Code 0.1** (local coding agent), and **NeuroBrix Studio 0.1** (desktop interface), serving 65 v0.2 models with
+  declared specialties on [neurobrix.org/models](https://neurobrix.org/models). Kernel settings are certified per GPU
+  class against a float64 reference, and the PyTorch engine runs the exact same `.nbx` container so both branches can
+  be verified side by side.
 
 ## Runs on hardware you own
 
@@ -57,8 +60,6 @@ neurobrix run --model hexgrad/Kokoro-82M --prompt "Hello from my own GPU." --spe
 neurobrix run --model openai/whisper-large-v3-turbo --audio recording.wav                                          # speech to text
 neurobrix run --model ostris/Flex.1-alpha --prompt "a lighthouse at dusk" --output lighthouse.png                  # text to image
 ```
-
-If NeuroBrix runs a model for you, a ⭐ helps other people find it.
 
 <p align="center">
   <a href="https://neurobrix.org/models">Hub</a> &nbsp;|&nbsp;
@@ -286,6 +287,48 @@ in the OpenAI error object, never ignored. Every endpoint, parameter and setting
 
 ---
 
+## Embed NeuroBrix in your application
+
+Any desktop app, backend service, IDE plugin, or agent workflow can embed or drive NeuroBrix Engine locally without
+hardcoding model names or per-family pipelines:
+
+- **OpenAI-compatible HTTP daemon (`neurobrix serve --http`)**: serves `/v1/chat/completions` (SSE streaming, tool
+  calls, reasoning, vision/audio/video inputs), `/v1/images/generations`, `/v1/videos/generations`,
+  `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/models`, and `/v1/capabilities` over one warm daemon.
+- **Dynamic capability and flag discovery**: `GET /v1/capabilities` and `neurobrix inspect <model> --json` expose the
+  complete `request_options` and `serve_options` tables for the active container (`supported`, `reason`, `default`,
+  `choices`, `modes`, and `specialties`), so your UI or client enables only what the loaded model reads.
+- **Explicit slow-plan consent**: when a model exceeds GPU VRAM and Prism selects an offload or host-streaming plan,
+  HTTP returns `409 slow_plan_consent_required`; resend with `X-NeuroBrix-Accept-Slow: 1` (or start `serve` with
+  `--accept-slow`) after user approval.
+- **Machine-readable CLI JSON**: `neurobrix info --json`, `neurobrix list --json`, `neurobrix inspect <model> --json`,
+  and `neurobrix run --explain-plan --json` provide zero-load discovery for launchers and scripts.
+
+Full guide with `curl`, Python, and TypeScript examples: **[Embed NeuroBrix in your application](docs/guide/embedding.md)**.
+
+---
+
+## Engine flags & configuration
+
+NeuroBrix exposes every compute-branch, Prism placement, KV cache, quantization, and request option through uniform
+flags on `serve`, `run`, `chat`, and `upscale`:
+
+- **Compute branches**: `--triton` (nbxtensor, zero PyTorch) and `--compiled` (PyTorch); `--triton-sequential` and
+  `--sequential` run one operation at a time for debugging only.
+- **Prism placement & consent**: `--hardware <profile>`, `--explain-plan`, `--accept-slow`, and
+  `--ssd-stream-budget-mb <MB>` for streaming large models from disk.
+- **Runtime weight quantization**: `--quantize-weights <none|int8|int4|int4_hadamard>` and `--drop-original-weights` to shrink GPU
+  memory footprint on demand.
+- **Decode session, KV cache & long context**: `--max-context <tokens>`, `--kv-quant <mode>`, `--hicache-l2-mb <MB>`,
+  `--hicache-l3-dir <dir>`, `--chunked-prefill-tokens <N>`, `--no-compact`, `--speculative <model>`, and
+  `--rope-factor <scale>` for YaRN long-context containers.
+
+The complete generated flag catalog (every branch flag, every `serve`/`run`/`chat` flag, and every container request
+option with its activation rule) lives in **[docs/reference/flags.md](docs/reference/flags.md)** alongside the full
+subcommand parser reference in **[docs/reference/cli.md](docs/reference/cli.md)**.
+
+---
+
 ## Hardware and modality coverage
 
 ### Hardware
@@ -326,22 +369,22 @@ before filing a bug.
 
 ### Models on the hub
 
-The hub lists 49 models. It is the live list (`neurobrix hub`, or
+The hub lists 65 models. It is the live list (`neurobrix hub`, or
 [neurobrix.org/models](https://neurobrix.org/models)). Each identifier below is what you pass to `neurobrix import`,
 and then to `--model`.
 
 | Category | Models |
 |---|---|
-| Language models (`LLM`) | `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, `ibm-granite/granite-3.1-1b-a400m-instruct`, `deepseek-ai/deepseek-moe-16b-chat`, `Qwen/Qwen3-30B-A3B-Thinking-2507` |
-| Code (`CODE`) | `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct`, `Qwen/Qwen3-Coder-30B-A3B-Instruct` |
+| Language models (`LLM`) | `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, `ibm-granite/granite-3.1-1b-a400m-instruct`, `deepseek-ai/deepseek-moe-16b-chat`, `Qwen/Qwen3-30B-A3B-Thinking-2507`, `Qwen/Qwen3.8-27B`, `google/gemma-4-E4B-it`, `google/gemma-4-12B-it`, `google/gemma-4-26B-A4B-it`, `google/gemma-4-31B-it`, `google/medgemma-2-E4B-it`, `google/medgemma-2-26B-A4B-it`, `microsoft/Phi-4-reasoning`, `deepseek-ai/DeepSeek-Prover-V2-7B`, `zai-org/GLM-4.7-Flash` |
+| Code (`CODE`) | `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct`, `Qwen/Qwen3-Coder-30B-A3B-Instruct`, `Qwen/Qwen2.5-Coder-7B-Instruct`, `Qwen/Qwen2.5-Coder-14B-Instruct`, `mistralai/Devstral-Small-2-24B-Instruct-2512` |
 | Vision-language (`VLM`) | `zai-org/GLM-4.1V-9B-Thinking` |
 | Multimodal (`MULTIMODAL`) | `deepseek-ai/Janus-Pro-7B`, `inclusionAI/Ming-Lite-Omni-1.5`, `openbmb/MiniCPM-o-4_5`, `Qwen/Qwen3-Omni-30B-A3B-Instruct`, `Qwen/Qwen3-VL-30B-A3B-Thinking` |
 | Speech-to-text (`STT`) | `openai/whisper-large`, `openai/whisper-large-v3-turbo`, `nvidia/parakeet-tdt-1.1b` |
 | Speech understanding (`AUDIO_LLM`) | `mistralai/Voxtral-Mini-3B-2507`, `nvidia/canary-qwen-2.5b`, `ibm-granite/granite-speech-3.3-8b` |
 | Text-to-speech (`TTS`) | `hexgrad/Kokoro-82M`, `ResembleAI/chatterbox`, `microsoft/VibeVoice-1.5B`, `canopylabs/orpheus-3b-0.1-ft`, `fishaudio/s1-mini` |
-| Image generation (`IMAGE`) | `ostris/Flex.1-alpha`, `PixArt-alpha/PixArt-XL-2-1024-MS`, `PixArt-alpha/PixArt-Sigma-XL-2-1024-MS`, `Efficient-Large-Model/Sana_1600M_1024px_MultiLing_diffusers`, `Efficient-Large-Model/Sana_1600M_4Kpx_BF16_diffusers` |
+| Image generation (`IMAGE`) | `ostris/Flex.1-alpha`, `PixArt-alpha/PixArt-XL-2-1024-MS`, `PixArt-alpha/PixArt-Sigma-XL-2-1024-MS`, `Efficient-Large-Model/Sana_1600M_1024px_MultiLing_diffusers`, `Efficient-Large-Model/Sana_1600M_4Kpx_BF16_diffusers`, `Tongyi-MAI/Z-Image-Turbo` |
 | Video generation (`VIDEO`) | `zai-org/CogVideoX-2b`, `zai-org/CogVideoX-5b-I2V`, `genmo/mochi-1-preview`, `hpcai-tech/Open-Sora-v2`, `rhymes-ai/Allegro`, `rhymes-ai/Allegro-TI2V`, `Efficient-Large-Model/SANA-Video_2B_720p_diffusers`, `Wan-AI/Wan2.1-T2V-1.3B-Diffusers`, `Wan-AI/Wan2.1-VACE-1.3B-diffusers`, `Wan-AI/Wan2.1-I2V-14B-480P-Diffusers`, `Wan-AI/Wan2.2-I2V-A14B-Diffusers` |
-| Upscaling (`UPSCALER`) | Real-ESRGAN (x2, x4plus, x8), SwinIR (classical x2, x4), Swin2SR (classical x2, x4, real-world x4), HAT (L x4, S x4) |
+| Upscaling (`UPSCALER`) | Real-ESRGAN (x2, x4plus, x8), SwinIR (classical x2, x4, real-world x4), Swin2SR (classical x2, x4, real-world x4), HAT (L x4, S x4), DRCT (x4) |
 
 Every model on the hub is packaged as a `.nbx` container ready for `neurobrix import`. Prism computes
 placement for your hardware. When a model is larger than your GPU memory, Prism plans a slower placement (offload or
@@ -473,6 +516,8 @@ not filed as public issues.
 - Model hub: [neurobrix.org/models](https://neurobrix.org/models)
 - Documentation: [docs.neurobrix.org](https://docs.neurobrix.org) and the [docs/](./docs) directory
 - The tensor library (nbxtensor) and its own documentation: [github.com/NeuroBrix/nbxtensor/tree/main/docs](https://github.com/NeuroBrix/nbxtensor/tree/main/docs)
+- Embedding in applications: [docs/guide/embedding.md](./docs/guide/embedding.md)
+- Engine flags reference: [docs/reference/flags.md](./docs/reference/flags.md) and [docs/reference/cli.md](./docs/reference/cli.md)
 - Building applications and coding agents: [docs/BUILD_WITH_AGENTS.md](./docs/BUILD_WITH_AGENTS.md)
 - Roadmap: [docs/roadmap.md](./docs/roadmap.md)
 - Changes: [CHANGELOG.md](./CHANGELOG.md)
@@ -494,6 +539,6 @@ respect your license, open an issue on this repository.
 The NeuroBrix engine, CLI, runtime and container tooling are released under the
 [Apache License 2.0](./LICENSE). The license does not cover model weights.
 
-© 2025–2026 Hocine Benkelaya. NeuroBrix engine released under the Apache License 2.0.
+© 2025–2026 Hocine Benkelaya. NeuroBrix AI ecosystem released under the Apache License 2.0.
 
 Developed by Hocine Benkelaya · Supported and funded by [Neural Network Holding Ltd](https://neuralnetworkholding.com) · Commercial distribution by [WizWorks OÜ](https://wizworks.io).

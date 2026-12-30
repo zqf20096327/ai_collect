@@ -60,6 +60,14 @@ This checks every candidate, evaluation and selection against a fresh run
 using the recorded seed and settings. It does not contact a model provider.
 Migrated populations and model-backed checkpoints are not supported.
 
+## Browser evolution lab
+
+The [website](https://qwestive-dev.github.io/Memesis/) includes a seeded local
+search alongside the archive. Visitors can run up to 100 fresh generations,
+inspect all eight candidates per round, pause, change the seed and export
+a run. The browser implementation uses the local fitness formula, but its
+random stream differs from Python. It does not call an AI model.
+
 ## Mimbo Multiverse
 
 Three worlds evolve in parallel, passing champions between lineages. [See their recorded champions](examples/multiverse/README.md) or start your own:
@@ -105,6 +113,35 @@ The local experiments optimize measured text properties, not human laughter.
 The direct AI assessments are separate subjective reviews recorded in
 development conversations, not external API trials.
 
+## Run a live model trial
+
+Run the manual GitHub Actions workflow with your own provider key to generate
+and judge new Mimbos through an external model endpoint. The workflow can also extend a previously verified lineage instead of starting
+over. Hosted requests are paced and short rate-limit retries are bounded.
+An opt-in six-hour schedule extends a verified lineage in two-generation batches,
+with a 100-generation cap and automatic publication. The static website checks
+for newly published records when visitors load it.
+The [evolution timeline](examples/live/timeline.md) summarizes a verified\nseven-generation run, including champion changes, persona shifts, rating changes\nand feature activation. Regenerate it for the latest verified lineage with\n`python -m scripts.evolution_timeline`. No additional model requests are made.\n\nThe [Mimbo social agent](docs/SOCIAL.md) generates review-only posts from
+verified evolution records, inherited personality and evolutionary memory.
+It has no X publishing credentials or automatic posting.
+
+Hosted trials also support [personality development](docs/PERSONALITY.md):
+the creator receives a history of inherited personas, observed scores and
+champion streaks. A verified character card can inform a separate social
+writing model without connecting any social account.
+
+Hosted trials use bounded evolutionary memory: the generator receives selected
+prior examples, feedback, and repeated punchlines while the judge stays blind.
+The complete model
+request/response ledger, selection decisions and usage are archived only after
+verification. The first complete external run (`52644148009`) recorded two
+generations and four provider responses; the champion changed from a founder
+rated 64/100 to its mutation rated 66/100. The saved responses reproduce both
+generations in an offline replay. A subsequent five-generation request
+completed three rounds (59.5, 62, 68) before an HTTP 429 provider restriction
+stopped the run. Its partial checkpoint is archived separately. Neither trial
+proves objective improvement in humor. [Setup instructions](docs/LIVE_RUN.md) · [Live trial archive](examples/live/README.md) · [AI trial diagnostics](examples/live/diagnostics.md).
+
 ## Let a model judge
 
 Point Memesis at an available chat-completions endpoint. The creator receives
@@ -125,9 +162,9 @@ Optional multi-model panels vote on their favorite. Individual ballots and
 aggregate scores are preserved. A separate head-to-head mode calculates Elo
 from pairwise decisions. See [model configuration](docs/JUDGES.md).
 
-The model adapters are implemented and tested; a compatible live external
-endpoint still needs validation. No paid service or key is required for the
-local search.
+The Groq-hosted creator/judge pipeline has completed a verified two-generation
+trial. Other endpoint configurations and longer runs still need testing. No paid
+service or key is required for the local search.
 
 ## Other tools
 

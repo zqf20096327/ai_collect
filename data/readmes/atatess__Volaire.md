@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/images/hero.svg" alt="Volaire. Say it. Watch your Mac do it." width="100%"></p>
 
 <p align="center">
-<a href="https://github.com/atatess/Volaire/releases"><img src="https://img.shields.io/badge/release-0.16.2-8b5cf6?style=for-the-badge&labelColor=110e33" alt="Latest release"></a>
+<a href="https://github.com/atatess/Volaire/releases"><img src="https://img.shields.io/badge/release-0.17.0-8b5cf6?style=for-the-badge&labelColor=110e33" alt="Latest release"></a>
 <img src="https://img.shields.io/badge/macOS-14%2B-8b5cf6?style=for-the-badge&labelColor=110e33&logo=apple&logoColor=white" alt="macOS 14 or later">
 <img src="https://img.shields.io/badge/Swift-6-8b5cf6?style=for-the-badge&labelColor=110e33&logo=swift&logoColor=white" alt="Swift 6">
 <img src="https://img.shields.io/badge/dependencies-0-8b5cf6?style=for-the-badge&labelColor=110e33" alt="No dependencies">
@@ -50,7 +50,7 @@ A tiny neural network on your Mac, 305 KB, makes the first guess in about **0.03
 | **39&nbsp;of&nbsp;40** | right on tasks we practised on |
 | **6&nbsp;of&nbsp;6** | spoken requests done on the real screen in the newest run, with **11 of 11** sentences between people left alone |
 | **3%** | of words misheard in hard English recordings, down from 24% with macOS dictation |
-| **0** | dependencies. 31,000 lines of Swift, 27,000 lines of tests |
+| **0** | dependencies. 36,000 lines of Swift, 32,000 lines of tests |
 
 One Mac, few tasks, recorded computer voices. [What we measured, how, and what went wrong](docs/results.md)
 
@@ -69,7 +69,7 @@ The first launch asks for what it needs, one thing at a time:
 - **A mind:** your own ChatGPT plan. There is no API key, and Volaire never buys credits.
 - **Ears:** the Microphone, only if you want to talk to it.
 
-Then say what you want.
+Then say what you want. From 0.17 on, Volaire [keeps itself up to date](docs/live.md#speaking-to-it).
 
 <details>
 <summary><b>Build it yourself</b></summary>
@@ -114,16 +114,17 @@ Volaire can read English speech with [Parakeet TDT 0.6B v2](https://huggingface.
 ## You stay in charge
 
 - **Touch the mouse and it steps aside.** **⌥⇧.** or Escape twice stops everything, and so does “stop”.
-- **Serious steps wait for you.** Sending, deleting, buying and publishing need your yes. Paying, giving access, erasing and running programs need a click or a key, never just a spoken yes. These rules are code, not a request to the model. They are strong, but [not airtight](docs/live.md#what-it-will-not-do).
+- **Serious steps wait for you.** Sending, deleting, buying and publishing need your yes. Just say it. What is hard to take back, such as paying, needs more than the bare word: “yes, pay”. With music on or people talking, that takes a click or a key. These rules are code, not a request to the model. They are strong, but [not airtight](docs/live.md#what-it-will-not-do).
 - **Passwords are yours.** It does not type into password fields and leaves macOS security prompts alone.
 - **Sound never leaves the Mac.** Words can, when Volaire is not sure whom they are for or while it works for you. Pictures go out only while a request runs. [Exactly what leaves, and what stays](docs/live.md#what-leaves-the-mac)
 
 Found a way around any of this? [Tell us privately](SECURITY.md).
 
-## Five days, nine releases
+## Six days, ten releases
 
 | Version | What it learned |
 | --- | --- |
+| [**0.17**](https://github.com/atatess/Volaire/releases/tag/v0.17.0) · 30 Dec | Stops missing requests, keeps itself up to date |
 | [**0.16.2**](https://github.com/atatess/Volaire/releases/tag/v0.16.2) · 29 Dec | Installs beautifully and shows newcomers the way |
 | [**0.16.1**](https://github.com/atatess/Volaire/releases/tag/v0.16.1) · 29 Dec | Keeps talk with others out more strictly |
 | [**0.16**](https://github.com/atatess/Volaire/releases/tag/v0.16.0) · 29 Dec | Always listening, no wake word |

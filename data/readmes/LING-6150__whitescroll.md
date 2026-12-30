@@ -1,40 +1,56 @@
 # WhiteScroll
-
 **An interactive AI whiteboard with Lean 4 verification.**
-Pause a lesson to ask about a word, draw a prediction or change a measurement. WhiteScroll uses a language model to interpret your question and Lean 4 rules to check supported calculations and board edits.
-
-> **[Lean 4 coverage](#what-gets-checked)** · **84 exact worksheets** · **36 numerical worksheets with checked inputs** · **6 subjects** · [Complete operation reference](docs/lean-operations.md)
+WhiteScroll is an interactive AI whiteboard for teaching and learning. Pause a lesson, ask a question, draw on the board or change a measurement. A language model interprets your request. Rules defined in Lean 4 check supported calculations, diagrams and edits.
 
 [Try online](https://ling-6150.github.io/whitescroll/board.html#friction) · [Try it offline](#try-it-offline) · [Set up the full app](#set-up-the-full-app) · [User guide](docs/guide.md) · [MCP](#reuse-from-an-mcp-client) · [简体中文](README.zh-CN.md)
 
-Choose **Switch to uphill**, draw a friction arrow from the block and select **Check prediction**. The preset lesson needs no installation, login or API key. To ask your own questions, connect a model in the full app.
+[![Predict friction on a ramp, ask about a voltage drop, drag a parabola, construct a regular 17-gon and solve a point puzzle.](docs/whitescroll-trailer.gif)](docs/whitescroll-trailer.mp4)
 
-[![The block slides uphill. A student draws a friction arrow, checks it and sees the correct downhill direction. Watch the full trailer.](docs/whitescroll-trailer.gif)](https://cdn.jsdelivr.net/gh/LING-6150/whitescroll@main/docs/whitescroll-trailer.mp4)
+[Watch the 30-second trailer](docs/whitescroll-trailer.mp4) · [Bilingual transcript](docs/demo.md#whitescroll-trailer) · [Geometry](#demo-lesson--gausss-17-gon) · [Modern theorems](#demo-lesson--no-three-in-a-line)
 
-[Watch the 30-second trailer](https://cdn.jsdelivr.net/gh/LING-6150/whitescroll@main/docs/whitescroll-trailer.mp4) · [Bilingual transcript](docs/demo.md#whitescroll-trailer). The ramp and parabola are built in. The circuit reply was generated ahead of time. The *Calculated* badge is a preview.
+## Demo lesson — Gauss’s 17-gon
+
+Can you divide a circle into 17 equal parts using only a compass and an unmarked straightedge?
+
+[![A compass marks equal chords around a circle to complete a regular 17-gon.](docs/gauss-17-preview.gif)](https://ling-6150.github.io/whitescroll/demo/gauss-17.html)
+
+[**Open the interactive lesson**](https://ling-6150.github.io/whitescroll/demo/gauss-17.html) · [Watch the 19-second GIF](docs/gauss-17-preview.gif)
+
+Select **Play lesson** for the two-minute walkthrough or jump to step 9 to try the compass yourself.
+
+## Demo lesson — No three in a line
+
+Can you choose five of ten points so that no three lie on a line? This puzzle introduces **Erdős problem 846**, one of the results reported in [*Science*](https://www.science.org/doi/10.1126/science.aej2213).
+
+[![Choose five points, turn graph edges into points and switch edge colors to see a new one-color triangle appear.](docs/erdos-846-preview.gif)](https://ling-6150.github.io/whitescroll/demo/erdos-846.html)
+
+[**Open the interactive lesson**](https://ling-6150.github.io/whitescroll/demo/erdos-846.html) · [Watch the 20-second GIF](docs/erdos-846-preview.gif) · [Proof and sources](docs/demo.md#interactive-lessons)
+
+Try the puzzle in step 2, then switch edge colors in step 7. Open **Lesson notes** to see how one infinite set of points can satisfy both conditions.
+
+- From every finite sample, you can keep at least half the points with no three in a line.
+- Every coloring of the whole set with finitely many colors puts three points of the same color on a line.
 
 ## Try it offline
 
-With Python 3.11 or newer, run this from the repository root. The trial needs no extra packages, model or API key.
+The preset lessons work without an account, model or API key. With Python 3.11 or newer, run the following command from the repository root.
 
 ```sh
 python -B -m src.trial
 ```
 
-Open **`tmp/whitescroll-trial.html`** in desktop Chrome. Choose **Examples → Series circuit**, select **4 Ω**, change it to **8** and press **Compare**. The current falls from 1 A to 0.75 A.
-
-Try [kinetic energy](docs/guide.md#compare-saved-examples), [predict friction on a ramp](docs/guide.md#try-the-30-ramp) or [drag a parabola’s vertex](docs/guide.md#explore-the-parabola). The offline lessons support preset questions and comparisons.
+Open `tmp/whitescroll-trial.html` in desktop Chrome and choose **Examples**. The [offline guide](docs/guide.md#try-the-static-demo) walks through the lessons, preset questions and comparisons.
 
 ## Set up the full app
 
-For new lessons and free-form questions, start the server with local model loading disabled.
+To create lessons and ask your own questions, start the server with local model loading disabled.
 
 ```sh
 python -B -m src.server check --no-model
 python -B -m src.server --no-model
 ```
 
-Open the address printed in the terminal. Choose a hosted provider in **Model settings**, then select **New class**. See [the setup guide](docs/guide.md#set-up-the-full-app) for provider and illustration options.
+Open the address printed in the terminal. Choose a hosted provider in **Model settings**, then select **New class**.
 
 Classes stay in your browser. [Export a copy](docs/guide.md#share-an-editable-class) before clearing site data. Hosted tutors receive questions and relevant lesson content. Cloud image services receive scene descriptions. Charges may apply.
 
@@ -44,56 +60,42 @@ Classes stay in your browser. [Export a copy](docs/guide.md#share-an-editable-cl
 
 ## What gets checked
 
-For supported tasks, a second model call reads the question without seeing the proposed answer. Lean rules compare the two readings. For example, if you ask for displacement, a correct final velocity alone fails the check. [See worked examples](docs/lean-operations.md#worked-examples-核验示例).
+For supported tasks, a second model call reads the request without seeing the proposed answer. WhiteScroll compares the two readings using rules defined in Lean. Unresolved disagreements block the result. Both readings can still share a mistake.
 
-| Task | What Lean covers |
+| Task | What WhiteScroll checks |
 | --- | --- |
-| [**Linear proofs**](docs/lean-operations.md#proofs-证明) | Native Lean proves formal implications. The review checks variables, assumptions, domain and conclusion. |
-| [**Subject worksheets**](docs/lean-operations.md#worksheets-学科计算) | `lean_library` computes exact values. For `python_library`, Lean checks inputs and Python estimates results. |
-| [**Arithmetic, science and probability**](docs/lean-operations.md#calculations-计算) | Exact calculations for motion, circuits, chemistry, equations, statistics and uniform draws. |
-| [**Charts and algebra**](docs/lean-operations.md#charts-and-algebra-图表与代数) | Rates, areas, slopes, intercepts and bar heights. Percentage change from zero is undefined. |
-| [**Geometry and optics**](docs/lean-operations.md#geometry-and-optics-几何与光学) | Coordinates, transformations, intervals, scale readings, areas and shadow reach. |
-| [**Networks, circuits and logic**](docs/lean-operations.md#networks-and-logic-网络与逻辑) | Connections, routes, switch states and gate outputs. Toggling one switch preserves the others. |
-| [**Text and sketches**](docs/lean-operations.md#text-and-sketches-文本与草图) | Word positions, labels, brackets and pointers. The model supplies the grammatical judgment. |
-| [**Lessons and board edits**](docs/lean-operations.md#shared-checks-共用核验) | Requested results, quiz targets, playback order, link direction and layout constraints. |
+| [Linear proofs](docs/lean-operations.md#proofs-证明) | Native Lean proves the formal implication. A separate review checks that it matches the request. |
+| [Subject worksheets](docs/lean-operations.md#worksheets-学科计算) | Exact calculations or input checks for numerical estimates, depending on the worksheet. |
+| [Diagrams and charts](docs/lean-operations.md#charts-and-algebra-图表与代数) | Source values, labels, calculations and supported geometric relationships. |
+| [Lessons and board edits](docs/lean-operations.md#shared-checks-共用核验) | Quiz targets, playback order, links and layout constraints. |
 
-Worksheets · [Classical physics](docs/lean-operations.md#classical-physics-经典物理) · [Relativity](docs/lean-operations.md#relativity-相对论) · [Quantum physics](docs/lean-operations.md#quantum-physics-量子物理) · [Mathematics](docs/lean-operations.md#mathematics-数学) · [Chemistry](docs/lean-operations.md#chemistry-化学) · [Biology](docs/lean-operations.md#biology-生物学)
+Ordinary explanations and numerical estimates carry no formal proof. See the [complete coverage reference](docs/lean-operations.md) and [runtime checks](docs/lean-runtime.md#coverage).
 
-**Ordinary explanations and numerical estimates carry no formal proof.** Two readings can share a mistake. [Try an accepted and a rejected input](docs/mcp.md#check-an-input-boundary).
+### Why Lean verification matters
+
+An LLM can solve the wrong problem correctly. [Lean rules](docs/lean-runtime.md#guard-audit) help catch mismatches before students see the result.
+
+| Modeling error | Example | Blocked per model |
+| --- | --- | --- |
+| [Unit conversion](docs/deepseek-confirmation-audit.md#final-unit-checks) | Mixing grams and kilograms made [DeepSeek’s heat calculation 1,000× too large](docs/deepseek-confirmation-audit.md#unit-errors-and-final-checks). | `●●●●●●●●●●●` 11/11 |
+| [Inputs and goals](docs/issue-audit.md#follow-up-on-calculation-inputs-26-december-2026) | Changing the given voltage or solving for the wrong quantity | `●●●●●` 5/5 |
+| [Missing steps](docs/deepseek-confirmation-audit.md#results) | Stopping at base area when asked for volume | `●●●●` 4/4 |
+| [Circuit connections](docs/deepseek-confirmation-audit.md#results) | Giving one junction conflicting labels on two branches | `●●●` 3/3 |
+| [Diagram relationships](docs/deepseek-confirmation-audit.md#paired-sketch-review) | Reversing an arrow or swapping two labels | `●●●` 3/3 |
+
+Each dot represents one deliberately flawed draft that WhiteScroll blocked with both DeepSeek Flash and GPT-6.2 Sol. These targeted tests don’t measure how often models make each mistake.
 
 ## Reuse from an MCP client
 
-Run `python -B -m src.mcp tools` to list the tools without a model. Direct calls validate your arguments and skip the model’s interpretation. To edit a shared section, enable **Allow MCP edits** and read `wb_get_scene` before each edit. For `wb_move_group`, send the current `revision`, a non-link `target`, `dx` and `dy`. Dependents follow by default. Use `members` for additional objects only and omit links.
+[Connect a client](docs/mcp.md#setup) or list the available tools without loading a model.
 
-For a series circuit, call `solve_science` with `{"op":"series_dc","title":"Compare currents","args":{"volts":12,"ohms":[4,4],"change":{"index":1,"ohms":8}}}`. The index counts from zero along the path. In a visual plan or board chat response, `graphic.series` can include the original `steps`, an `explanation` in English or Chinese and the matching `change`, `after` readings and `proposed` graphic. The replacement refers to a specific load ID. Rendering either graph leaves the other intact.
-
-For example, call `render_geometry` with the following arguments to mark the altitude without revealing the areas. See [the measurement examples](docs/mcp.md#gauges-and-partitions) for other display choices.
-
-```json
-{"op":"trapezoid","title":"Altitude","args":{"top":4,"bottom":9,"height":3,"offset":1,"unit":"cm","areas":false,"rightAngle":true}}
+```sh
+python -B -m src.mcp tools
 ```
 
-For a number line with a gap, call `render_geometry` with the following arguments. See [measured diagrams](docs/mcp.md#measured-diagrams) for rays and [curves and lines](docs/mcp.md#curves-and-lines) for intersections.
+Use the input schema returned by `tools/list` to choose an argument form. Direct calls validate the arguments you supply. If automatic planning returns a clarification, show the question and include the answer in the next call. For shared board edits, enable **Allow MCP edits**, read `wb_get_scene` before each edit and send the current revision.
 
-```json
-{"op":"interval","title":"Solution set","args":{"intervals":[{"upper":-3,"includeUpper":false},{"lower":1,"includeLower":true,"upper":5,"includeUpper":false}]}}
-```
-
-To hang two loads from a beam, call `render_geometry` with the following arguments. The blank support label leaves the right support unnamed. On the [editable board](docs/mcp.md#geometric-constraints), moving the upper load updates both wires.
-
-```json
-{"op":"attachments","title":"Suspended loads","args":{"anchors":[{"position":0.4,"items":["Basket","Hook"]}],"supports":[{"position":"left","label":"P"},{"position":"right","label":""}]}}
-```
-
-Use `render_geometry` for a [sliding block or refraction diagram](docs/mcp.md#forces-and-light-rays). For a point light, call `render_shadow` with the following [screen projection](docs/mcp.md#shadow-diagrams). The two edge rays reach the screen at heights of 2 and 8 cm.
-
-```json
-{"op":"shadow","title":"Shadow on a screen","args":{"surface":"screen","source":"Lamp","blocker":"Card","receiver":"Screen","umbra":"Shadow","projection":{"lightSide":"left","language":"en","measurements":[{"sourceHeight":5,"blockerBottom":3,"blockerTop":7,"screenHeight":10,"sourceDistance":8,"receiverDistance":4,"unit":"cm"}]}}}
-```
-
-For a [read-only layout check](docs/layout-audit.md), capture the scene at the zoom you want to review. When available, `render.view` includes the smallest visible font size in CSS pixels and the overlap between lines within each object.
-
-[Connect a client](docs/mcp.md#setup) · [Try a tool call](docs/mcp.md#try-a-local-call) · [Edit a shared section](docs/mcp.md#editing-a-shared-section) · [Development checks](docs/guide.md#development-and-checks) · [Design and measurements](RESEARCH.md)
+[Diagram arguments](docs/mcp.md#diagram-arguments) · [Tool calls and schemas](docs/mcp.md#tools-and-resources) · [Edit a shared section](docs/mcp.md#editing-a-shared-section) · [Development checks](docs/guide.md#development-and-checks) · [Design and measurements](RESEARCH.md)
 
 ## License
 

@@ -176,9 +176,6 @@ A model or key that only a repository's own `.aider.conf.yml` or `.env` sets is 
 By default, Markdown discovery also checks Obsidian's local vault registry for vaults outside the
 usual notes folders. Set `sources.markdown` to a list of folders to choose the Markdown roots
 yourself.
-With `sources.tick_done = true` (off by default), the `- [ ]` a finished idea came from becomes
-`- [x]` in its Markdown note, as long as that line still shares two words with the task; in a
-repository's `TODO.md` that is an uncommitted change.
 `sources.exclude` takes plain file or folder paths (not globs; relative paths use the working
 directory) and excludes them from Markdown, Org, repository note files, TODO comments and aider
 history, even if listed as roots; git grep may still scan excluded files but their lines are not used.
@@ -287,7 +284,7 @@ org = ["~/org"]                 # org folders or files (default: the markdown fo
 exclude = ["~/vault/Private"]   # files or folders not to read as notes
 skip_issues = ["me/app#12"]     # GitHub issues never to pick (owner/repo#12 or the issue's URL)
 repos = ["~/code"]              # where your repositories are
-tick_done = true                # tick the `- [ ]` a finished idea came from in its Markdown note (default: off)
+tick_done = true                # tick off a finished idea in its Markdown note (default: off)
 
 [agents.gemini]
 enabled = false                 # skip an agent

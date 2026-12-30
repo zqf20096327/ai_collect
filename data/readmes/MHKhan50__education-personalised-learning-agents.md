@@ -8,6 +8,17 @@ that guess comes from the exercise, how much from practice on the skill, and how
 
 Version `0.2.0` · Python 3.9+ · numpy, scipy, scikit-learn, PyTorch (DKT) · CPU: counts about 2 minutes, DKT about 40 minutes
 
+## Easy start (no terminal needed)
+
+1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
+2. On a Mac, double-click **`start.command`** (the first time, right-click → Open, because it was downloaded).
+   On Windows or Linux, run `python -m learnpath.ui` after `pip install -e .`.
+3. A page opens in your browser. Pick the task, choose your files, press **Run**. The result and every file it
+   writes appear on the page, with download links.
+
+The page runs only on your computer and needs the private link printed in the window; nothing is uploaded anywhere.
+It is built from the command line, so it always offers exactly what the tool can do.
+
 ## Use it: a practice plan for a tutor
 
 ```bash
@@ -108,6 +119,10 @@ Output: `results/summary.json`, `results/dkt_summary.json`.
 - Pavlik, Cen and Koedinger (2009). Performance factors analysis: a new alternative to knowledge tracing. AIED.
 - Piech et al. (2015). Deep knowledge tracing. NeurIPS.
 - Zhang, Shi, King and Yeung (2017). Dynamic key-value memory networks for knowledge tracing. WWW.
+
+## Datasets, models and demos
+
+- Knowledge-tracing model (Hugging Face): <https://huggingface.co/MHkhan50/dkt-knowledge-tracing-assist2009-statics2011>
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The datasets keep their own terms of use; please cite them as above.

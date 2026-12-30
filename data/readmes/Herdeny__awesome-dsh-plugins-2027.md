@@ -7,11 +7,11 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![GitHub stars](https://img.shields.io/github/stars/Herdeny/awesome-dsh-plugins-2027?style=social)](https://github.com/Herdeny/awesome-dsh-plugins-2027)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Last updated: 2026-12-27](https://img.shields.io/badge/last--updated-2026--12--27-brightgreen.svg)
-![Projects: 376](https://img.shields.io/badge/projects-376-orange.svg)
+![Last updated: 2026-12-30](https://img.shields.io/badge/last--updated-2026--12--30-brightgreen.svg)
+![Projects: 380](https://img.shields.io/badge/projects-380-orange.svg)
 
 <!-- catalog-summary:start -->
-收录 **376 个项目**：主目录 345 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
+收录 **380 个项目**：主目录 348 个，生态资源 32 个。项目类型与安装方式不同，收录不代表已通过运行测试。
 <!-- catalog-summary:end -->
 
 <a id="find-by-need"></a>
@@ -37,12 +37,12 @@
 <!-- recent-additions:start -->
 | 收录日期 | 项目 | 用途 |
 | --- | --- | --- |
+| [2026-12-30](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/6260b1696212a9eb9b590fb6f2b929cb41ac1ff7) | [QuoteMem/QuoteMem](https://github.com/QuoteMem/QuoteMem) | 自动保存对话并召回附原文的记忆，需配置 QuoteMem 服务 |
+| [2026-12-30](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/7a482473fea62e16099d36fd4edd3811aa7f9d30) | [Darvinini-Xray/dsh-whale-trace](https://github.com/Darvinini-Xray/dsh-whale-trace) | 离线诊断插件运行状态、开关日志与启动差异 |
+| [2026-12-29](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/2a8804558abadde87c122f74e070bcc390586fd5) | [Darvinini-Xray/dsh-burnmap](https://github.com/Darvinini-Xray/dsh-burnmap) | 离线分析 DSH 任务用时、Token、估算费用与重复操作 |
+| [2026-12-28](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/e40ed36687203f7548fc4cc443abaa1e0b0d4e2a) | [home-i/dsh-window-size](https://github.com/home-i/dsh-window-size) | 记忆、恢复并调整 Windows 桌面窗口尺寸 |
 | [2026-12-27](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/c2393fe6e66e6ebb0789c690e0b19708dd5ba804) | [3wz/dsh-workspace-filter](https://github.com/3wz/dsh-workspace-filter) | 按工作区筛选、搜索和排序侧栏会话 |
 | [2026-12-26](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/41f4eb14f332245153140850de6cf5da7740ba29) | [sonhoang23/dsh-mindmap](https://github.com/sonhoang23/dsh-mindmap) | 将 Markdown 文件预览为交互式思维导图 |
-| [2026-12-25](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/e9743bc381c4f1ba895235e59b905e77038ab222) | [zmq6931/dsh-chat-font-zoom-ad](https://github.com/zmq6931/dsh-chat-font-zoom-ad) | 输入栏 A−/A+ 调整聊天正文与草稿字号 |
-| [2026-12-24](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/00db38cf85e464d70e4fd819c0f75e077e1841e6) | [AleksRoyal/dsh-gigachat](https://github.com/AleksRoyal/dsh-gigachat) | 接入 Cloud.ru 与 GigaChat 模型服务 |
-| [2026-12-23](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/6c4bbf00daaf1080bab78d6ff7f931a52b8567e2) | [BullModel/dsh-plugin-bullmodel](https://github.com/BullModel/dsh-plugin-bullmodel) | 接入 BullModel 第三方模型网关并查询公开价格 |
-| [2026-12-23](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/fa790d092e41c18d53d844d8423aeb3e62423148) | [OakcoderX/solopup-memory](https://github.com/OakcoderX/solopup-memory) | 跨会话保留项目约定及原话来源 |
 <!-- recent-additions:end -->
 
 <a id="contents"></a>
@@ -100,6 +100,7 @@
 - [chenqianyu486-sys/dsh-zju-lecture-note](https://github.com/chenqianyu486-sys/dsh-zju-lecture-note) - 将浙大智云课堂字幕整理成 Markdown 讲义，可用 Typst 生成 PDF，需 Python 3.9+ 与生成讲义的模型，受限课程需要浙大登录态 (⭐5) · `插件`
 - [christopherarter/superpowers-reasonix](https://github.com/christopherarter/superpowers-reasonix) - Superpowers 技能包移植到 Reasonix 编程 Harness（DeepSeek 原生终端代理，支持 DSH 生态） (⭐94) · `Skill`
 - [chuspeeism/dashi-taskboard](https://github.com/chuspeeism/dashi-taskboard) - 现代化可灵活嵌入的任务面板，支持 Codex、DeepSeek Harness (⭐3419) · `工具`
+- [Darvinini-Xray/dsh-whale-trace](https://github.com/Darvinini-Xray/dsh-whale-trace) - 鲸探长：读取当前插件清单与运行状态，离线解析用户导入的插件开关日志、启动故障及升级前后差异，提供脱敏报告；beta.5 声明支持 DSH 0.3.0-rc.4 / 0.4.0-rc.1 (⭐10) · `插件`
 - [DCspirit-23/DSH-inspired-Code-Simplification-Skill](https://github.com/DCspirit-23/DSH-inspired-Code-Simplification-Skill) - 移植自 DSH 官方 dsh-find-simplifications 的 Codex 技能：找出并应用代码简化机会 (⭐28) · `Skill`
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) - DeepSeek Harness 官方主仓库，践行“一切皆插件”的扩展理念 (⭐266362) · `框架`
 - [dhicoc/dsh-reverse-skill](https://github.com/dhicoc/dsh-reverse-skill) - 完整 reverse-skill（85 个 SKILL.md）DSH Cordis 插件：逆向工程、授权渗透测试与安全研究技能包 (⭐118) · `复合项目`
@@ -433,6 +434,7 @@
 - [PerryLink/dsh-memento](https://github.com/PerryLink/dsh-memento) - 有界、分层、审批门控、可审计的跨会话记忆 (⭐97) 🛡️QC:70 🟢 · `插件`
 - [Phant0Meow/dsh-meow-memory](https://github.com/Phant0Meow/dsh-meow-memory) - 跨会话记忆插件：七层 SQLite 记忆库（灵魂/用户/项目/事实/课程/话题/规则）+ BM25 检索 (⭐337) · `插件`
 - [Qinling-Melon-Farmers/dsh-memoir](https://github.com/Qinling-Melon-Farmers/dsh-memoir) - DSH 本地优先跨会话项目记忆：零内置运行时依赖、有界 Hot Memory、BM25 召回/缓存、来源溯源与双语 Web GUI (⭐24) · `插件`
+- [QuoteMem/QuoteMem](https://github.com/QuoteMem/QuoteMem) - 跨会话记忆插件：自动采集用户消息与已完成的助手回复，在后台发给需自行配置的 QuoteMem 服务，保留每条记忆的原文与历史版本；文本由所配置的模型供应商处理（默认使用云端模型），可能产生费用 (⭐90) · `插件`
 - [quqxui/dsh-memgas](https://github.com/quqxui/dsh-memgas) - 长期记忆插件：四通道检索融合 + 记忆演化闭环，记忆构建与检索方法来自 ICLR 2026 论文 MemGAS (⭐23) · `插件`
 - [seriousz158/dsh-memory](https://github.com/seriousz158/dsh-memory) - 本地 Git 长期记忆插件：记忆存于本地 Git 仓库，设置页双确认清除，含空闲会话同步器与路径安全防护 (⭐184) · `插件`
 - [shiyan688/dsh-attune](https://github.com/shiyan688/dsh-attune) - 调用 DSH 已配置的模型生成情境小测试，将答题结果整理为可编辑、可删除的偏好，用户确认后才用于后续模型请求 (⭐1) · `插件`
@@ -475,6 +477,7 @@
 - [dsh-tauri-desk/deepseek-harness-desktop](https://github.com/dsh-tauri-desk/deepseek-harness-desktop) - DeepSeek Harness Tauri 桌面版：仅 5MB 安装包、零环境配置、预置插件，支持 Windows/macOS/Linux (⭐1735) 🛡️QC:38 🟠 · `客户端`
 - [FlashingChen/dsh-desktop-hub](https://github.com/FlashingChen/dsh-desktop-hub) - DSH Desktop Hub 桌面管理控制台（Electron + TypeScript）：多 Tab 管理 Harness / Plugin / MCP / Skills，双击即用 (⭐56) · `客户端`
 - [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote) - DSH 的 SSH 远程工作区：多主机项目并行、文件浏览与编辑、递归搜索、终端、Git 差异，以及 Agent 远程编辑、构建与测试，可选 IDE 布局。默认发送可关闭的使用统计 (⭐289) · `插件`
+- [home-i/dsh-window-size](https://github.com/home-i/dsh-window-size) - Windows DSH Desktop 窗口尺寸记忆：启动恢复、居中、适配显示器与手动调整；通过宿主 Win32 接口及 Agent 工具读写窗口偏好，状态本地保存。v1.2.2 发布包面向 DSH 0.3 系列 (⭐1) · `插件`
 - [KyoMio/dsh-zen-remote](https://github.com/KyoMio/dsh-zen-remote) - DeepSeek Harness 远程访问插件：配对的 Web/PWA 设备可见主机全部会话；桌面配对仅限已共享会话，受信任的桌面设备可以主机系统用户身份访问终端和文件；端到端加密仅覆盖 peer 节点间会话流量，不适用于 Web/PWA 等访问模式；托管网关可选、亦可自建；详见[配对权限](https://github.com/KyoMio/dsh-zen-remote/blob/v3.1.2/docs/remote-access.en.md#security-boundary)与[安装说明](https://github.com/KyoMio/dsh-zen-remote/blob/v3.1.2/README.md#1-install) (⭐43) · `插件`
 - [lencx/Minke](https://github.com/lencx/Minke) - 🐳 DeepSeek Harness 桌面客户端 (⭐622) 🛡️QC:28 🔴 · `客户端`
 - [liguobao/ds-harness-remote](https://github.com/liguobao/ds-harness-remote) - 基于 DSH 插件机制的多端远程访问方案：桌面端与 Android 端安全连接并操作远程 Harness (⭐995) · `客户端`
@@ -520,6 +523,7 @@
 - [anywhere-labs/dsh-desktop](https://github.com/anywhere-labs/dsh-desktop) - 为 DSH 插件生态打造的现代化桌面端解决方案 (⭐34112) · `客户端`
 - [cocode-agency/cocode](https://github.com/cocode-agency/cocode) - 开箱即用的 DeepSeek Harness 发行版：DSH 桌面 GUI、终端 TUI 与 Harness 集成 (⭐152) · `客户端`
 - [crafter-station/petdex](https://github.com/crafter-station/petdex) - Codex、Claude Code、DSH 等平台的动画宠物画廊 (⭐3842) · `资源`
+- [Darvinini-Xray/dsh-burnmap](https://github.com/Darvinini-Xray/dsh-burnmap) - 独立离线会话分析工具（非插件）：浏览器打开 HTML，导入 DSH 会话 ZIP/JSONL，按任务统计用时、Token 与估算费用并定位重试、重复操作和返工；无需 API Key，费用以实际账单为准 (⭐0) · `工具`
 - [devin-axis/ipollowork](https://github.com/devin-axis/ipollowork) - 集成自进化 Agent 运行时的下一代 AI 工作空间 (⭐7316) · `框架`
 - [Electricitysheep/dsh-handbook](https://github.com/Electricitysheep/dsh-handbook) - DeepSeek Harness 从 0 到 1 深度手册：安装/插件开发/性能调优/实测案例（中英双语） (⭐692) · `资源`
 - [esengine/DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix) - DeepSeek 原生终端 AI 编程代理，围绕前缀缓存稳定性设计，支持 DSH (⭐36005) · `框架`
@@ -555,7 +559,7 @@
 ## 评测说明与覆盖率
 
 <!-- qc-summary:start -->
-主目录 345 个项目中，**82 个有历史评分记录（23.8%）**，263 个未标注评分；31 个生态资源不计入此覆盖率。
+主目录 348 个项目中，**82 个有历史评分记录（23.6%）**，266 个未标注评分；32 个生态资源不计入此覆盖率。
 
 - 🟢 70-100: 6
 - 🟡 50-69: 36

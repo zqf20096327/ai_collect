@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.jpg" width="100%" alt="Chronicle — durable memory moving through an indigo and magenta archive">
+  <img src="./assets/readme/hero.png" width="100%" alt="Chronicle: a row of five pillars, one lifted and glowing pink and blue">
 </p>
 
 # Chronicle
@@ -12,25 +12,11 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 [![No required services](https://img.shields.io/badge/required_services-none-6f42c1.svg)](#why-chronicle)
 
-Version: 5.13.1.
+Version: 5.18.0.
 
 Chronicle gives your Hermes agent durable long-term memory and safer working-memory
 compression in one install. Names, preferences, decisions, and prior work stay on
 your machine in SQLite; relevant memories come back when they are useful.
-
-## Why Chronicle
-
-- **Local by default.** No account, API key, or hosted memory service is required, and
-  memory content never leaves the host unless you set `embeddings.allow_remote` or
-  `extraction.llm.allow_remote` to true ([where memory is allowed to go](docs/security.md)).
-- **Survives context compression.** Chronicle persists a span before the context
-  engine evicts it, then rehydrates relevant memory later.
-- **Inspectable and correctable.** Memories are event-sourced with provenance,
-  history, correction, forgetting, and access-control tools.
-- **Honest when evidence is weak.** Retrieval can fall back to captured turns and
-  abstains instead of confidently inventing an answer.
-- **Works without an embedding model.** Full-text recall remains available; a local
-  OpenAI-compatible embedding server can improve semantic recall when present.
 
 ## Try it in two minutes
 
@@ -67,20 +53,49 @@ Start Hermes and try this small persistence test:
 
 ### Without Hermes
 
-Claude Code, Muse and any other agent that speaks MCP can use the same memory through the
-memory server, on your computer or on a server of your own. Several agents can share one
-memory, each with its own token and limits:
+**In Claude Code**, type this in a session. It installs the plugin, and the memory is ready to use:
+
+```text
+/plugin install chronicle --marketplace indigokarasu/chronicle-agent-context-and-memory
+```
+
+Then ask Claude to connect your messages, mail, calendar or notes, if you want it to find things there too. It shows
+you what it would read before anything is added.
+
+**Any other agent that speaks MCP**, Muse for example, can use the same memory through the memory
+server, on your computer or on a server of your own. Get the code:
 
 ```bash
 git clone https://github.com/indigokarasu/chronicle-agent-context-and-memory.git ~/chronicle-server
-cd ~/chronicle-server
-python3 -m chronicle_server init
-python3 -m chronicle_server client add claude --write --reads "*"
-python3 -m chronicle_server connect claude --stdio --format claude
 ```
 
-The last line prints the command that adds it to Claude Code. [The guide](docs/server.md)
-covers the other agents and running it on a server.
+Then add this to the agent's MCP settings, with the full path of your copy in place of `/path/to`:
+
+```json
+{"mcpServers": {"chronicle": {
+  "command": "python3",
+  "args": ["/path/to/chronicle-server/chronicle_server/__main__.py",
+           "serve", "--stdio", "--client", "my-agent", "--setup"]
+}}}
+```
+
+The first start creates the memory in `~/.chronicle`. Several agents can share it, each with its own
+limits. [The guide](docs/server.md) covers sharing, running it on a server, and connecting other data.
+What it keeps and sends is on the [privacy page](docs/privacy.md).
+
+## Why Chronicle
+
+- **Local by default.** No account, API key, or hosted memory service is required, and
+  memory content never leaves the host unless you set `embeddings.allow_remote` or
+  `extraction.llm.allow_remote` to true ([where memory is allowed to go](docs/security.md)).
+- **Survives context compression.** Chronicle persists a span before the context
+  engine evicts it, then rehydrates relevant memory later.
+- **Inspectable and correctable.** Memories are event-sourced with provenance,
+  history, correction, forgetting, and access-control tools.
+- **Honest when evidence is weak.** Retrieval can fall back to captured turns and
+  abstains instead of confidently inventing an answer.
+- **Works without an embedding model.** Full-text recall remains available; a local
+  OpenAI-compatible embedding server can improve semantic recall when present.
 
 ## What you get
 

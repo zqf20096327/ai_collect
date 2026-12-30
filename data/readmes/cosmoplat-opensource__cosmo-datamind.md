@@ -11,7 +11,7 @@
 [![许可证：Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Glama 收录](https://glama.ai/mcp/servers/cosmoplat-opensource/cosmo-datamind/badges/score.svg)](https://glama.ai/mcp/servers/cosmoplat-opensource/cosmo-datamind)
 
-[**文档站**](https://cosmoplat-opensource.github.io/cosmo-datamind/) · [**快速入门**](QUICKSTART.md) · [**接自己的数据库**](docs/guides/own-database.md) · [**MCP 服务**](docs/guides/mcp-clients.md) · [**常见问题**](docs/guides/faq.md) · [**Docker 镜像**](https://github.com/cosmoplat-opensource/cosmo-datamind/pkgs/container/cosmo-datamind) · [**版本记录**](https://github.com/cosmoplat-opensource/cosmo-datamind/releases)
+[**文档站**](https://cosmoplat-opensource.github.io/cosmo-datamind/) · [**快速入门**](QUICKSTART.md) · [**接自己的数据库**](docs/guides/own-database.md) · [**用 Excel 提问**](docs/guides/excel-csv.md) · [**MCP 服务**](docs/guides/mcp-clients.md) · [**常见问题**](docs/guides/faq.md) · [**Docker 镜像**](https://github.com/cosmoplat-opensource/cosmo-datamind/pkgs/container/cosmo-datamind) · [**版本记录**](https://github.com/cosmoplat-opensource/cosmo-datamind/releases)
 
 </div>
 
@@ -28,7 +28,7 @@ COSMO DataMind 是面向工业数据的开源本体建模与问数工作台。�
 **建模**
 
 - 浏览数据目录，按库结构和字段取值推断对象之间的关系，每条关系附验证依据；候选关系、名称和定义由人复核
-- 可接 SQLite、MySQL、Doris、PostgreSQL，以及 CSV 和 Excel 文件；外部库在只读会话中抽样到本地，不写源库
+- 可接 SQLite、MySQL、Doris、PostgreSQL，以及 [CSV 和 Excel 文件](docs/guides/excel-csv.md)；外部库在只读会话中抽样到本地，不写源库
 - 可引入业务文档和行业标准辅助建模；导出 RDF、JSON-LD，用 SPARQL 查询图谱
 
 **问数**
@@ -103,7 +103,9 @@ docker run --rm --pull always -p 127.0.0.1:8092:8092 ghcr.io/cosmoplat-opensourc
 
 想让构建结果在重建容器后还在，用仓库里的 [docker-compose.yml](docker-compose.yml)：`docker compose up -d`。
 
-打开 [http://127.0.0.1:8092](http://127.0.0.1:8092)，在“本体图谱”里选一个对象查看绑定的数据表，点击连线查看连接键与验证依据，再到“深度问数”提问。从源码构建镜像见[部署指南](INSTALL.md#用-docker-运行)。
+第一次用，先打开简易版 [http://127.0.0.1:8092/simple](http://127.0.0.1:8092/simple)（1.2.8 起）：选数据或上传 Excel，一键构建本体，再输入或点选问题，看结果和算法。
+
+完整的工作台在 [http://127.0.0.1:8092](http://127.0.0.1:8092)，也就是专业版：在“本体图谱”里选一个对象查看绑定的数据表，点击连线查看连接键与验证依据，再到“深度问数”提问。从源码构建镜像见[部署指南](INSTALL.md#用-docker-运行)。
 
 ### 从源码运行
 

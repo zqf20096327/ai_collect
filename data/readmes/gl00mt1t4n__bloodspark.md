@@ -8,79 +8,56 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
 </p>
 
-A tensor, autograd, and neural network library written in [Blood](https://github.com/anomalyco/blood), with no Python, C, or external BLAS dependencies.
+**Train neural networks in pure [Blood](https://github.com/anomalyco/blood), with zero heap allocations per training step.** BloodSpark is a tensor, autograd, and neural network library with no Python, C, or external BLAS dependencies.
 
-- **Arena memory.** Tensors allocate from a flat `StoragePool`. Model weights persist below a mark while per-step activations and gradients reset in `O(1)`, enabling `@budget(max_heap_allocs: 0)` training steps.
-- **Strided N-D tensors.** Unified `shape` / `strides` / `offset` layout (`f32` and `f64`) with zero-copy `transpose`, `permute`, `slice`, `view`, `unsqueeze`, `squeeze`, and `broadcast_to`.
-- **Reverse-mode autograd & SIMD.** Pre-allocated Wengert tape and gradient store backed by `std.simd` AVX2 kernels (`6x16` FMA matrix multiplication with L1 panel packing, 8-wide `exp` / `softmax`, and fused cross-entropy and MSE).
-- **Explicit capabilities.** Tensor math and autograd take no host permissions. Weight initialization requests `std.sys.Random` (replaceable with deterministic `SeededRandom`), and SHA-256 `BSPK` checkpoints request `std.sys.Fs`.
+> [!WARNING]
+> **Work in progress (pre-`1.0`). Do not use in production.** Public APIs, internal kernels, and checkpoint formats may change between minor versions.
 
-## Get started
+- **Arena memory:** tensors allocate from a flat `StoragePool`; weights persist below a mark while per-step activations and gradients reset in `O(1)` (`@budget(max_heap_allocs: 0)`).
+- **Strided N-D tensors:** unified `shape` / `strides` / `offset` layout (`f32` and `f64`) with broadcasting and zero-copy views (`transpose`, `permute`, `slice`, `view`, `unsqueeze`, `squeeze`).
+- **Reverse-mode autograd & SIMD:** pre-allocated Wengert tape and gradient store over `std.simd` AVX2 kernels (`6x16` FMA GEMM with L1 panel packing, 8-wide `exp` / `softmax`, and fused losses).
+- **Explicit capabilities:** tensor math and autograd take no host permissions; random init requests `std.sys.Random` (replaceable with `SeededRandom`) and SHA-256 `BSPK` checkpoints request `std.sys.Fs`.
 
-Install [Blood `0.0.23`](https://blood-lang.org) (requires Clang 16+), then add BloodSpark to a Blood project:
+## Install
+
+Requires [Blood `0.0.23`](https://blood-lang.org) and Clang 16+. From your Blood package:
 
 ```sh
 blood pkg add github:gl00mt1t4n/bloodspark@v0.1.2 --caps Fs,Random # x-release-please-version
 ```
 
-`--caps Fs,Random` grants file and RNG access when calling checkpoint I/O or random weight initialization; pure tensor compute and autograd use neither.
+`--caps Fs,Random` is only needed for checkpoint I/O and random weight init; pure tensor compute and autograd require neither.
 
-To clone and run the full test and release verification suite from source:
-
-```sh
-git clone https://github.com/gl00mt1t4n/bloodspark.git
-cd bloodspark
-./scripts/verify_release.sh
-```
-
-## Example
-
-Fit `y = 2x + 1` with `O(1)` per-step arena reclamation (paste into a Blood package and run `blood test`):
+## The training loop
 
 ```rust
-namespace demo
+let mark = bloodspark.pool_mark(pool) // weights & optimizer state persist below this mark
 
-test "fit y = 2x + 1" {
-    let pool = bloodspark.pool_with_capacity(64, 4096, 256)
-    let tape = bloodspark.tape_with_capacity(32)
-    let grads = bloodspark.grad_store_with_capacity(32)
+for _ in 0..300 {
+    bloodspark.tape_reset(mut tape)
+    let l = bloodspark.linear_bind(mut tape, layer)
+    let xv = bloodspark.tape_const(mut tape, x)
+    let yv = bloodspark.tape_const(mut tape, y)
 
-    let x = bloodspark.from_slice_f32(mut pool, [4, 1], [0.0, 1.0, 2.0, 3.0])?
-    let y = bloodspark.from_slice_f32(mut pool, [4, 1], [1.0, 3.0, 5.0, 7.0])?
-    let layer = provide { bloodspark.rng.SeededRandom(42) } {
-        bloodspark.linear_init_f32(mut pool, 1, 1)?
-    }
-    let opt = bloodspark.sgd_new(bloodspark.sgd_default(0.1))
-    bloodspark.sgd_add_linear(mut pool, mut opt, layer)?
+    let pred = bloodspark.linear_forward(mut pool, mut tape, l, xv)?
+    let loss = bloodspark.mse_loss(mut pool, mut tape, pred, yv)?
+    bloodspark.tape_backward_into(mut pool, tape, loss, mut grads)?
+    let _ = bloodspark.adamw_step_tape(mut pool, mut opt, tape, grads)?
 
-    let mark = bloodspark.pool_mark(pool)
-    for _ in 0..200 {
-        bloodspark.tape_reset(mut tape)
-        let l = bloodspark.linear_bind(mut tape, layer)
-        let xv = bloodspark.tape_const(mut tape, x)
-        let yv = bloodspark.tape_const(mut tape, y)
-        let pred = bloodspark.linear_forward(mut pool, mut tape, l, xv)?
-        let loss = bloodspark.mse_loss(mut pool, mut tape, pred, yv)?
-        bloodspark.tape_backward_into(mut pool, tape, loss, mut grads)?
-        let _ = bloodspark.sgd_step_tape(mut pool, mut opt, tape, grads)?
-        bloodspark.pool_reset(mut pool, mark)
-    }
-
-    assert bloodspark.get_f32(pool, layer.weight, [0, 0])? > 1.99
-    assert bloodspark.get_f32(pool, layer.bias, [0])? > 0.99
+    bloodspark.pool_reset(mut pool, mark) // reclaim all step activations & grads in O(1)
 }
 ```
 
-Standalone programs covering `@budget(max_heap_allocs: 0)` training steps, multi-layer SiLU/ReLU MLPs, AdamW, tape-free inference (`linear_eval`), and `BSPK` checkpointing live in [`examples/`](./examples/README.md):
+See [Getting Started](./docs/getting-started.md) for the complete runnable program, or run the standalone regression and MNIST classifiers in [`examples/`](./examples/README.md):
 
 ```sh
 blood run bloodspark_examples.regression.main --release
 ./examples/fetch_mnist.sh data/mnist && blood run bloodspark_examples.mnist.main --release
 ```
 
-## Benchmarks
+## Benchmark
 
-Single-threaded (`1T`) 5-epoch MNIST training (`60,000` train / `10,000` test, `784 -> 128 -> 10` ReLU MLP, cross-entropy, AdamW, `batch_size = 64`, strict IEEE-754 on `x86_64` Linux):
+Single-threaded (`1T`) 5-epoch MNIST training (`60,000` train / `10,000` test):
 
 | Metric | [BloodSpark](./examples/mnist.blood) | [NumPy](./benchmarks/mnist/bench_pytorch_numpy.py) | [PyTorch](./benchmarks/mnist/bench_pytorch_numpy.py) | [Rust `candle`](./benchmarks/candle/src/bin/mnist.rs) |
 | :--- | ---: | ---: | ---: | ---: |
@@ -89,23 +66,32 @@ Single-threaded (`1T`) 5-epoch MNIST training (`60,000` train / `10,000` test, `
 | **Relative time** | **1.00x** | 1.04x | 1.32x | 1.67x |
 | **Test accuracy** | 97.26% | 97.46% | 97.70% | 97.36% |
 
-NumPy runs a handwritten backward pass over OpenBLAS (`1T`); PyTorch uses MKL (`1T`); `candle` uses `candle-core` + `gemm` (`1T`). Operator micro-benchmarks (`Blood`, `C`, `Rust`, `candle`, `NumPy`, `PyTorch`), coordinate-MLP training workloads, and multi-thread comparisons are in [`benchmarks/`](./benchmarks/README.md).
+<sub>`784 -> 128 -> 10` ReLU MLP, cross-entropy, AdamW, `batch_size = 64`, strict IEEE-754 on `x86_64` Linux. NumPy uses OpenBLAS (handwritten backward); PyTorch uses MKL; `candle` uses `gemm`.</sub>
 
-## Layout
+This is one workload, and BloodSpark is not fastest everywhere — see [`benchmarks/`](./benchmarks/README.md) for operator micro-benchmarks (`Blood`, `C`, `Rust`, `candle`, `NumPy`, `PyTorch`) and [`docs/roadmap.md`](./docs/roadmap.md) for remaining kernel gaps.
 
-- [`lib.blood`](./lib.blood) — root public API (`bloodspark.*`)
-- [`src/`](./src/README.md) — `core/` (layout, arena, tensor, RNG), `ops/` (SIMD kernels), `autograd/`, `nn/`, `io/` (`BSPK` checkpoints)
-- [`examples/`](./examples/README.md) — regression and MNIST classifiers
-- [`tests/`](./tests/) — PyTorch/NumPy numerical parity, `pkg/verify` finite-difference gradient checks, and integration suites
-- [`benchmarks/`](./benchmarks/README.md) — reproducible benchmarks across Blood, C, Rust, `candle`, NumPy, and PyTorch
-- [`scripts/`](./scripts/) — `verify_release.sh` release gate and `parity/` live PyTorch differential harness
-- [`docs/handbook/README.md`](./docs/handbook/README.md) — Engineering Handbook (architecture, change playbook, governance, engineering log)
-- [`docs/adr/README.md`](./docs/adr/README.md) — Architecture Decision Records (`0001`–`0005`)
-- [`docs/roadmap.md`](./docs/roadmap.md) — current boundaries, remaining kernel gaps, and planned milestones
-- [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`AGENTS.md`](./AGENTS.md) & [`SOURCERY.md`](./SOURCERY.md) — contributor workflow, coding-agent rules, and automated review guide
+## Status
 
-## Status & License
+| | |
+| :--- | :--- |
+| **Works today (`v0.1.2`)** | Single-threaded CPU (`f32` / `f64`) tensors & autograd, `Linear`, fused losses (`mse`, `l1`, `huber`, `smooth_l1`, `cross_entropy`), `Sgd`, `AdamW`, `BSPK` checkpoints |
+| **In progress (`v0.2` Attention & Transformers)** | `RMSNorm` & `LayerNorm` landed on `main`; next: `GELU`, `Embedding`, causal masking, `MultiHeadAttention`, `TransformerBlock`, ViT & Tiny GPT examples, multi-core CPU dispatch, `safetensors` |
+| **Not supported yet** | `Conv2d` / CNN layers, GPU backends, low-precision & integer tensors (`f16`, `bf16`, `int64`, `bool`) |
 
-`v0.1.0` covers single-threaded CPU (`f32` / `f64`) dense tensor operations and MLPs. It does not yet include `Conv2d`, normalization or attention layers, `f16` / `bf16`, multi-threaded execution, or GPU backends; see [`docs/roadmap.md`](./docs/roadmap.md).
+See the CI-verified [PyTorch Coverage Ledger](./docs/COVERAGE.md) for every op's exact status and missing PyTorch kwargs.
 
-Licensed under [MIT](./LICENSE).
+## Documentation
+
+[**Docs Hub**](./docs/README.md) · [Getting Started](./docs/getting-started.md) · [API Reference](./docs/api-reference.md) · [PyTorch Coverage](./docs/COVERAGE.md) · [Roadmap](./docs/roadmap.md) · [Engineering Handbook](./docs/handbook/README.md) · [ADRs](./docs/adr/README.md)
+
+## Contributing
+
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) (and [AGENTS.md](./AGENTS.md) for coding agents), then run the full release gate from a clone:
+
+```sh
+./scripts/verify_release.sh
+```
+
+## License
+
+[MIT](./LICENSE)

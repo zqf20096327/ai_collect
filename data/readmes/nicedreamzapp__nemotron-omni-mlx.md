@@ -4,8 +4,8 @@
 
 <!-- live-stats:start -->
 
-⭐ **3,979** stars across all my GitHub repos ([github.com/nicedreamzapp](https://github.com/nicedreamzapp)) · ⬇️ **128,202** downloads across all my Hugging Face models ([huggingface.co/divinetribe](https://huggingface.co/divinetribe))<br>
-This repo: ⭐ **14** stars · models on Hugging Face: [Nemotron-3-Nano-Omni-30B-Abliterated-MM-bf16](https://huggingface.co/divinetribe/Nemotron-3-Nano-Omni-30B-Abliterated-MM-bf16) · [Nemotron-3-Nano-Omni-30B-Abliterated-MM-8bit](https://huggingface.co/divinetribe/Nemotron-3-Nano-Omni-30B-Abliterated-MM-8bit) · [Nemotron-3-Nano-Omni-30B-Abliterated-MM-4bit](https://huggingface.co/divinetribe/Nemotron-3-Nano-Omni-30B-Abliterated-MM-4bit) (⬇️ **7,719** of those downloads)
+⭐ **3,988** stars across all my GitHub repos ([github.com/nicedreamzapp](https://github.com/nicedreamzapp)) · ⬇️ **139,039** downloads across all my Hugging Face models ([huggingface.co/divinetribe](https://huggingface.co/divinetribe))<br>
+This repo: ⭐ **14** stars · models on Hugging Face: [Nemotron-3-Nano-Omni-30B-Abliterated-MM-bf16](https://huggingface.co/divinetribe/Nemotron-3-Nano-Omni-30B-Abliterated-MM-bf16) · [Nemotron-3-Nano-Omni-30B-Abliterated-MM-8bit](https://huggingface.co/divinetribe/Nemotron-3-Nano-Omni-30B-Abliterated-MM-8bit) · [Nemotron-3-Nano-Omni-30B-Abliterated-MM-4bit](https://huggingface.co/divinetribe/Nemotron-3-Nano-Omni-30B-Abliterated-MM-4bit) (⬇️ **7,964** of those downloads)
 
 <!-- live-stats:end -->
 
@@ -264,3 +264,15 @@ Built in Humboldt, CA by [Matt Macosko](https://github.com/nicedreamzapp) · Nic
 [more local-AI work](https://nicedreamzwholesale.com/software/)
 
 <img src="https://raw.githubusercontent.com/nicedreamzapp/nemotron-omni-mlx/baced76e65f75016bb92acee612275a26dd3a0f6/assets/readme/s05-rule.svg" width="100%" alt="">
+
+<!-- ND-MORE:START -->
+
+---
+
+### More from Nice Dreamz LLC
+
+This project is one of many open source tools, apps and hardware builds from Nice Dreamz LLC.
+
+**[See every project and app →](https://nicedreamzwholesale.com/software/)** · [Local AI models](https://nicedreamzwholesale.com/software/local-ai-models/) · [Work with me](https://nicedreamzwholesale.com/software/work-with-me/) · [claude-code-local](https://github.com/nicedreamzapp/claude-code-local)
+
+<!-- ND-MORE:END -->

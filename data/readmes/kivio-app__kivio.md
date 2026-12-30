@@ -13,7 +13,7 @@
 [![Downloads](https://img.shields.io/github/downloads/ZMGID/kivio/total?style=flat-square&color=0ea5e9)](https://github.com/ZMGID/kivio/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)](LICENSE)
 
-**简体中文** · [English](README.en.md) · [发行说明](docs/releases/v4.2.0.md) · [更新日志](https://github.com/ZMGID/kivio/releases)
+**简体中文** · [English](README.en.md) · [发行说明](docs/releases/v4.3.0.md) · [更新日志](https://github.com/ZMGID/kivio/releases)
 
 [下载安装](#下载与安装) · [本地 CLI 编排](#1-本地多-cli-接入与跨代理编排) · [Rust 引擎实测](#2-纯-rust-内置-agent-与轻量控制) · [数字员工与自动化](#3-数字员工消息渠道与自动化工作流) · [屏幕辅助工具](#4-可选桌面辅助工具翻译ocr-与-lens) · [默认热键](#默认热键) · [开发指南](#本地开发) · QQ 群 **1104450740**
 
@@ -92,7 +92,7 @@
 
 - **数字员工（Bots）与多平台消息渠道（IM）** — 为专项角色创建拥有独立家目录、长期记忆与事项看板的数字员工，并可在「设置 → 消息渠道」一键挂载 **13 大免公网 IP 平台**（飞书 / 企业微信 / 个人微信 / QQ 官方 & OneBot 个人号 / Telegram / 钉钉 / Discord / Slack / KOOK / Mattermost / Matrix / macOS iMessage），支持扫码接入、智能私聊/群聊路由、实时分段气泡、本地文转图、语音转文字、群聊上下文与 IM 侧远程审批（详见 [消息渠道说明](docs/im-channels.md)）。
 - **节点自动化与定时任务** — 侧栏「任务」同时提供类 n8n 的可视化 **自动化** 画布（串联触发器、Bot / Agent 节点、HTTP、命令与条件分支）与按日历 / Cron / 文件变更 / 本机 Webhook 向绑定对话投递消息的 **定时任务**。
-- **远程网页与多设备工作台** — 可按需启用宿主机内置远程网页网关或无头服务 `kivio up`，通过局域网、Tailscale、SSH 隧道或 Kivio Link 在多台电脑与手机端统一管理项目、对话、Bot 与待处理事项。
+- **远程网页与多设备工作台** — 可按需启用宿主机内置远程网页网关或无头服务 `kivio up`，通过局域网、Tailscale、SSH 隧道或 Kivio Link（支持官方托管与 [`kivio-app/kivio-link`](https://github.com/kivio-app/kivio-link) Docker 配对码自建）在多台电脑与手机端统一管理项目、对话、Bot 与待处理事项。
 - **完整知识与创作组件** — 内置本地知识库、Milkdown 富文本笔记、图像/视频生成媒体站、Skills 与 MCP 插件市场，以及 12 套明暗主题。
 
 ---

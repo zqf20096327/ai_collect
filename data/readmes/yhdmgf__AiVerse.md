@@ -14,7 +14,7 @@
     <a href="https://github.com/yhdmgf/AiVerse/issues">问题反馈</a>
   </p>
   <p align="center">
-    <a href="LICENSE"><img src="assets/badges/license.svg" alt="License GPL-3.0" height="20" /></a>&nbsp;<img src="assets/badges/platform-android.svg" alt="Android Platform" height="20" />&nbsp;<a href="https://github.com/yhdmgf/AiVerse/releases"><img src="https://img.shields.io/github/v/release/yhdmgf/AiVerse?display_name=tag&include_prereleases" alt="Latest Release" height="20" /></a>&nbsp;<img src="assets/badges/kotlin.svg" alt="Kotlin" height="20" />
+    <a href="LICENSE"><img src="docs/badges/license.svg" alt="License GPL-3.0" height="20" /></a>&nbsp;<img src="docs/badges/platform-android.svg" alt="Android Platform" height="20" />&nbsp;<a href="https://github.com/yhdmgf/AiVerse/releases"><img src="https://img.shields.io/github/v/release/yhdmgf/AiVerse?display_name=tag&include_prereleases" alt="Latest Release" height="20" /></a>&nbsp;<img src="docs/badges/kotlin.svg" alt="Kotlin" height="20" />
   </p>
 </p>
 
@@ -106,6 +106,17 @@ AiVerse 拥有强大的插件系统，允许第三方开发者为应用扩展新
 ### 插件安全
 
 插件来自第三方开发者，安装前请确认来源可信。插件在容器里以独立进程运行（Node 或 Python），具备读写文件、联网、执行命令的能力。商店会对插件做安全审计，宿主提供权限控制（Shizuku 命令、悬浮窗、备份读写可单独授权）。
+
+### 插件开发
+
+不用离开 AiVerse，直接让内置 AI 按官方规范开发插件：
+
+1. 打开「设置 → 插件」，切到「插件商店」标签页，搜索并安装官方插件「AiVerse 插件开发」。
+2. 安装后打开「AiVerse 插件开发」的配置页，先点「检测」，再点「安装 / 更新开发规则」；如果提示缺少 Node.js，点「一键安装 Node.js」后再安装。这一步会把 `aiverse-plugin-skill` 开发技能安装到 `~/.aiverse/skills/`。
+3. 新建一个对话，在输入框输入 `/`，从斜杠列表里选择刚安装的 `aiverse-plugin-skill` 技能。
+4. 直接描述你要做的插件，例如“做一个能读取当前工作区 TODO 的工具插件，带配置页”，AI 会按技能里的清单规范、宿主 API、页面桥和校验工具完成开发、侧载测试与打包。
+
+之后要更新开发规则，可以在该插件配置页点「检查更新」或「更新」；插件启动时发现新版本也会弹出更新提示。更多开发文档见[插件开发指南](https://www.aivapp.cn/advanced/plugin/)。
 
 ## 快速开始
 

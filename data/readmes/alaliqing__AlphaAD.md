@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--27-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1387-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--30-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1396-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1387 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1396 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 222 | 2026-12-23 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 110 | 2026-12-24 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 79 | 2026-12-22 | [View papers](#category-planning-decision-making) |
-| Control & Vehicle Dynamics | 59 | 2026-12-18 | [View papers](#category-control-vehicle-dynamics) |
-| Mapping & Localization | 39 | 2026-12-19 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 183 | 2026-12-24 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 197 | 2026-12-23 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 148 | 2026-12-22 | [View papers](#category-systems-deployment-connectivity) |
-| Human Factors & Policy | 31 | 2026-12-23 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 319 | 2026-12-24 | [View papers](#category-cross-cutting-other) |
+| Perception & Sensor Fusion | 220 | 2026-12-25 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 109 | 2026-12-28 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 81 | 2026-12-28 | [View papers](#category-planning-decision-making) |
+| Control & Vehicle Dynamics | 61 | 2026-12-29 | [View papers](#category-control-vehicle-dynamics) |
+| Mapping & Localization | 40 | 2026-12-29 | [View papers](#category-mapping-localization) |
+| End-to-End & VLA | 187 | 2026-12-29 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 194 | 2026-12-26 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 151 | 2026-12-29 | [View papers](#category-systems-deployment-connectivity) |
+| Human Factors & Policy | 30 | 2026-12-23 | [View papers](#category-human-factors-policy) |
+| Cross-cutting / Other | 323 | 2026-12-29 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -46,24 +46,45 @@ Each paper has one primary topic and may carry several method or resource tags. 
 | Tag | Papers | Filter |
 |:--|--:|:--|
 | Dataset | 104 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Benchmark | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
 | Simulation | 206 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 22 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 113 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| Cooperative / V2X | 110 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
 | VLA | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 138 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
-| Imitation Learning | 30 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 91 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
-| Survey | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 79 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| World Model | 136 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 143 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Imitation Learning | 31 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
+| Hardware / Real-Time | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
+| Explainability | 78 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 21 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 222 papers
+## Perception & Sensor Fusion · 220 papers
+
+<a id="paper-2612-42503"></a>
+
+### Dynamic Perception Model (DPM): A Hybrid Physics and Deep Learning Approach for Interpretable Car-Following Modeling ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Yan Chen, Yunmei Liu<br>
+**Published:** 2026-12-25<br>
+**Research tags:** Explainability<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.42503) | [PDF](https://arxiv.org/pdf/2612.42503.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Car-following (CF) models are the core of microscopic traffic simulation, which is used to evaluate traffic management and automated driving before deployment. On multi-lane freeways, drivers adjust...
+
+<a id="paper-2612-41717"></a>
+
+### Reliability-Aware Temporal Multimodal Fusion of LiDAR and 4D Radar for Adverse-Weather 3D Object Detection ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Weikang Gu, Hongwei Lin, Xiaolu Chen, Xun Huang, Zhihong Liu, et al.<br>
+**Published:** 2026-12-24<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.41717) | [PDF](https://arxiv.org/pdf/2612.41717.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Robust 3D object detection under adverse weather conditions is critical for safe autonomous driving. Weather-robust 4D Radar can effectively mitigate challenges such as the loss of foreground points...
 
 <a id="paper-2612-39590"></a>
 
@@ -77,7 +98,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-36730"></a>
 
-### Compact Visual Guidance: Efficient Multimodal Skills for Laboratory Perception ![New](https://img.shields.io/badge/New-red)
+### Compact Visual Guidance: Efficient Multimodal Skills for Laboratory Perception ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Feifei Chen, Tong Tong, Haochen Han, Weijia Wu, Alex Jinpeng Wang<br>
 **Published:** 2026-12-22<br>
@@ -87,7 +108,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-36254"></a>
 
-### Geo-Omni: Global Context-Awareness for Geometrically Consistent Omnidirectional Stereo Matching ![New](https://img.shields.io/badge/New-red)
+### Geo-Omni: Global Context-Awareness for Geometrically Consistent Omnidirectional Stereo Matching ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Yuzhou Wang, Junda Cheng, Teng Chen, Yuechuan Pu, Hanrui Cheng, et al.<br>
 **Published:** 2026-12-21<br>
@@ -97,7 +118,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-35290"></a>
 
-### RoaDSaVe: A Robust Lane Detection Method Based on Validity Borrowing From Reliable Lines ![New](https://img.shields.io/badge/New-red)
+### RoaDSaVe: A Robust Lane Detection Method Based on Validity Borrowing From Reliable Lines ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Hossein Maghsoumi, Nasser Masoumi, Babak Nadjar Araabi<br>
 **Published:** 2026-12-21<br>
@@ -107,7 +128,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-34945"></a>
 
-### LOGIC: LiDAR-Only Geometric-Intensity Channel-based Drivable Area Estimation in Urban Environments ![New](https://img.shields.io/badge/New-red)
+### LOGIC: LiDAR-Only Geometric-Intensity Channel-based Drivable Area Estimation in Urban Environments ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Juan Luis Hortelano, Victor Jimenez-Bermejo, Jorge Villagra<br>
 **Published:** 2026-12-21<br>
@@ -475,7 +496,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-37251"></a>
 
-### Agent-OBJ: Prompt-Driven 3D Adversaries for Multi-modal Perception ![Recent](https://img.shields.io/badge/Recent-orange)
+### Agent-OBJ: Prompt-Driven 3D Adversaries for Multi-modal Perception ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Bing Li, Sean Du, Xuhong Ren, Luqi Gong, Wee Peng Tay, et al.<br>
 **Published:** 2026-11-27<br>
@@ -485,7 +506,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-37227"></a>
 
-### KROMA: Knowledge-Retaining Online Multimodal Adaptation for 3D Object Detection in Changing Driving Conditions ![Recent](https://img.shields.io/badge/Recent-orange)
+### KROMA: Knowledge-Retaining Online Multimodal Adaptation for 3D Object Detection in Changing Driving Conditions ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Ye Tian, Md Mizanur Rahaman Nayan, Quanling Zhao, Tianqi Zhang, Flavio Ponzina, et al.<br>
 **Published:** 2026-11-27<br>
@@ -495,7 +516,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-37689"></a>
 
-### The Spindle Lidar Codec: Point Cloud Compression for Spinning Lidars ![Recent](https://img.shields.io/badge/Recent-orange)
+### The Spindle Lidar Codec: Point Cloud Compression for Spinning Lidars ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Holger Caesar<br>
 **Published:** 2026-11-27<br>
@@ -505,7 +526,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-38276"></a>
 
-### The Value of Disagreement: A Bhattacharyya-augmented Object Selection Function for Collective Perception ![Recent](https://img.shields.io/badge/Recent-orange)
+### The Value of Disagreement: A Bhattacharyya-augmented Object Selection Function for Collective Perception ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Tengfei Lyu, Dirk Pesch, Aisling O'Driscoll<br>
 **Published:** 2026-11-27<br>
@@ -1317,7 +1338,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-39841"></a>
 
-### DyRAD: Radar Novel View Synthesis for Dynamic Driving Scenes ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### DyRAD: Radar Novel View Synthesis for Dynamic Driving Scenes
 
 **Authors:** Merav Keidar, Tomer Borreda, Rajalakshmi Nandakumar, Or Litany<br>
 **Published:** 2026-09-30<br>
@@ -1327,7 +1348,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-37046"></a>
 
-### Speed in the Blind Spot: An Interpretability Analysis of Dynamic Perception in VLMs for Autonomous Driving ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Speed in the Blind Spot: An Interpretability Analysis of Dynamic Perception in VLMs for Autonomous Driving
 
 **Authors:** Katharina Winter, Stefan Englmeier, Fabian B. Flohr<br>
 **Published:** 2026-09-29<br>
@@ -1628,25 +1649,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 **Published:** 2026-09-08<br>
 **Links:** [arXiv abstract](https://arxiv.org/abs/2609.08338) | [PDF](https://arxiv.org/pdf/2609.08338.pdf) | [↑ BackToTop](#browse-by-topic)
 
-**Abstract:** Object detection and tracking are fundamental components of perception systems for autonomous driving. Achieving robust performance under adverse conditions such as limited visibility, sensor noise,...
-
-<a id="paper-2609-07738"></a>
-
-### TFTrack: A Template-Free Framework for Efficient 3D Point Cloud Tracking
-
-**Authors:** Zhaofeng Hu, Sifan Zhou, Jiahao Nie, Ziyu Zhao, Weizi Li, et al.<br>
-**Published:** 2026-09-07<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.07738) | [PDF](https://arxiv.org/pdf/2609.07738.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** LiDAR-based 3D Single Object Tracking (3D SOT) is critical for robotic perception and navigation and aims to localize dynamic objects across frames in sparse point clouds. Existing methods, rooted in...
-
-<a id="paper-2609-06819"></a>
-
-### Drones as Annotators: Amodal 3D Auto-Labeling for Ground LiDAR with Aerial Priors
-
-**Authors:** Tianheng Zhu, Zhenhao Wang, Yiheng Feng<br>
-**Published:** 2026-09-06<br>
-**Research tags:** Cooperative / V2X<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.06819) | [PDF](https://arxiv.org/pdf/2609.06819.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Scaling perception data in autonomous driving is hindered by manual 3D bounding box annotation, a costly and labor intensive process requiring substantial domain expertise. Exis
+**Abstract:** Object detection and tracking are fundamental components of perception systems for autonomous driving. Achieving 

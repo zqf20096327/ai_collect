@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/TheMoreYouKnow-ASKA.webp" alt="The more you know — ASKA" />
+</p>
+
 # ASKA v6 — System specification
 
 ASKA is a proposed architecture for physically scoped computing, purpose-aware networking and enforceable authorization of consequences. The documentation specifies target behavior, security assumptions, test oracles and unresolved engineering choices. It is not a claim of manufactured hardware, completed formal verification or certified operation.

@@ -124,15 +124,17 @@ python train/tune.py      # fine-tune, needs a CUDA GPU
 python train/export.py    # write the textures' contents to web/model
 ```
 
-[`train/eval.py`](train/eval.py) asks the result a fixed list of questions:
+[`train/eval.py`](train/eval.py) asks the result a fixed list of
+[questions](data/questions.json). None of them is in the conversations word for word, and
+`data/build.py` stops if one is. Replace them too for another character.
 
 | Check | Passed |
 |---|---|
-| Says its name when asked | 22 of 25 |
-| Uses something said earlier | 9 of 12 |
+| Says its name when asked | 17 of 25 |
+| Uses something said earlier | 6 of 12 |
 | Ends its reply within 60 tokens | 40 of 40 |
 | Stays within 110 characters | 40 of 40 |
-| Speaks in the first person | 38 of 40 |
+| Speaks in the first person | 40 of 40 |
 
 <details>
 <summary><b>Use another model</b></summary>
@@ -163,8 +165,11 @@ weights. For a 42-token prompt, the eight highest scores from the shaders are le
 away from it, in WebGL2 and in Unity. Rounding the weights to 16 bits moves the scores by at
 most 0.02 from the original model, with the same top token.
 
-- **Browser:** the page checks itself on load. See `window.huciCheck` in the console, and
-  `huci.benchmark()` for the speed.
+- **Browser:** the page checks itself on load, and Huci stays asleep if the top token
+  is wrong. See `window.huciCheck` in the console, and `huci.benchmark()` for the speed.
+- **Without a graphics card:** `npm install --no-save playwright-core`, then
+  `node test/shaders.mjs`. It runs the model in Chrome on the processor, and on GitHub before
+  every publish. The tolerance is 0.01.
 - **Unity:** `Unity -batchmode -quit -projectPath world -executeMethod HuciBuilder.BuildWorldAndTest -logFile -`
   prints `HUCI SELFTEST`, `HUCI TOKENIZER` and `HUCI CHAT`.
 
@@ -193,3 +198,9 @@ most 0.02 from the original model, with the same top token.
   [translation transformer](https://github.com/SCRN-VRC/Language-Translation-with-Fragment-Shaders)
   by SCRN, which showed how much the fragment shaders of a world can compute.
 - Lettering: Comic Neue and Zen Maru Gothic.
+
+## License
+
+[MPL-2.0](LICENSE), like [manga-world](https://github.com/y0f/manga-world). The fonts have their
+[own license](world/Assets/Huci/Fonts/LICENSE.txt), the SIL Open Font License. The base model is
+Apache 2.0.

@@ -30,7 +30,7 @@ If ScrutifAI helps you, give it a star. It helps other people find it.
 - **Download.** The first start downloads more than 1.2 GB, plus the programs you pick.
 - **Privacy.** Nothing is sent to ScrutifAI unless you connect the app to our servers yourself. The web app loads its fonts from Google, so your browser calls Google when you open the app.
 - **Security.** The part that starts computers has full control of Docker on your PC. Read [SECURITY.md](SECURITY.md) first.
-- This is an early version, 0.3.4. [docs/install.md](docs/install.md) lists what is not in it.
+- This is an early version, 0.3.5. [docs/install.md](docs/install.md) lists what is not in it.
 
 ## Other ways to start
 

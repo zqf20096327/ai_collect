@@ -32,7 +32,7 @@ The quickest thing to try is a local file: choose **New connection**, pick SQLit
 - **Ask in plain words.** Biscuit shows what it looked up and writes a query. If the query fails, it offers a fix.
 - **Write SQL.** Tabs, and autocomplete that knows your tables and columns.
 - **Browse and edit.** Filter, sort and page through tables, and change rows in place.
-- **Keep your work.** Query history, saved queries, and export to CSV, JSON or SQL.
+- **Keep your work.** Query history, saved queries, and export to CSV or JSON, with no row limit.
 - **Stay safe.** Read-only connections refuse writes.
 - **Make it yours.** Eight themes, and a switch that turns Biscuit into a plain assistant.
 
@@ -40,7 +40,7 @@ The quickest thing to try is a local file: choose **New connection**, pick SQLit
 
 ## AI and your data
 
-The assistant is optional and uses your own API key for OpenAI, Claude, Gemini or OpenRouter. When you ask a question, the provider you chose receives your conversation and the names and types of your tables and columns.
+The assistant is optional and uses your own API key for OpenAI, Claude, Gemini, OpenRouter or TrustedRouter. When you ask a question, the provider you chose receives your conversation and the names and types of your tables and columns.
 
 Row sharing is off by default. If you turn it on under the message box, the provider can also receive sample rows and the first 20 rows of a query you run from the chat.
 

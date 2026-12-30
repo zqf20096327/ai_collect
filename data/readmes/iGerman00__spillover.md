@@ -10,7 +10,7 @@
 
 ![The Spillover window: a song as coloured lamps, and its four stems below](docs/window.webp)
 
-Drop a song and get four WAV files to drag into your DAW. Everything runs on your computer. The networks are [Stem Fission](https://github.com/facebookresearch/stem-fission) by Facebook Research, rewritten in Rust, without Python or PyTorch.
+Drop a song and get four WAV files to drag into your DAW, or save the mix as you set it as WAV, FLAC or MP3. Everything runs on your computer. The networks are [Stem Fission](https://github.com/facebookresearch/stem-fission) by Facebook Research, rewritten in Rust, without Python or PyTorch.
 
 **Download: [spillover.igerman.cc](https://spillover.igerman.cc)**
 
@@ -81,4 +81,4 @@ cargo build --release
 
 ## Licence
 
-[MIT](LICENSE-MIT), as are Stem Fission and its weights, whose audio encoders build on [PupuM2D](https://github.com/facebookresearch/stem-fission/blob/main/LICENSE_PupuM2D). The bundled fonts are under the [SIL Open Font License](crates/app/assets/OFL.txt).
+[MIT](LICENSE-MIT), as are Stem Fission and its weights, whose audio encoders build on [PupuM2D](https://github.com/facebookresearch/stem-fission/blob/main/LICENSE_PupuM2D). The bundled fonts are under the [SIL Open Font License](crates/app/assets/OFL.txt). MP3s are written with [LAME](https://lame.sourceforge.io) and Opus is read with a translation of [libopus](https://opus-codec.org), under [their own licences](packaging/LICENCES.txt).

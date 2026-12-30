@@ -2,7 +2,7 @@
 
 <img src="./docs/images/logo.webp" width="160" alt="Eku π 的图标：艾可从写着「Eku π 艾可派」的点心盒里探出头">
 
-# Eku π
+<h1><img src="./docs/images/wordmark.svg" width="192" height="60" alt="Eku π"></h1>
 
 **让 AI 角色像群友一样待在 QQ 群里**
 

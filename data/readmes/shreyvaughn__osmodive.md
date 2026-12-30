@@ -38,6 +38,9 @@ On Apple silicon, OsmoDive then offers Parakeet speech (recommended, about 2.5 G
 
 Then allow three things when macOS asks: **Accessibility** (to read controls and click), **Microphone** and **Speech Recognition**. Eye tracking also asks for the camera, and "Look at pictures" for **Screen & System Audio Recording**. Both only if you turn them on. macOS wants OsmoDive reopened after you allow pictures, and may ask you again from time to time. Updates keep these permissions, because `Support/install` signs every build with the same certificate: your Apple Development certificate if you have one, or one it makes for this Mac and keeps in `~/Library/Application Support/OsmoDive/signing`. An Apple certificate is the stronger choice: a program that already runs as you could read the password of the one made for this Mac and sign an app that macOS takes for OsmoDive. If you installed 0.7.0 or earlier without an Apple certificate, macOS asks one last time after the next update.
 
+## Start at login
+OsmoDive starts when you log in, and the Mac app starts without its window (it still opens while Accessibility is off). The switch is on by default. Turn it off under General, "Start at login" (Windows: in settings, "Startup"). macOS lists it in System Settings under Login Items, and Windows lists it in Task Manager under Startup apps. A switch you turn off there stays off. Only the copy in `/Applications` adds itself on a Mac.
+
 ## Menu bar only
 Turn on "Menu bar only" under General to keep OsmoDive out of the Dock. It then starts without a window, and holding the talk key works as usual. "Show OsmoDive" in the menu bar menu, or opening the app again, brings the window and the Dock icon back until you close the window. The window still opens at start while Accessibility is off. The switch is off by default.
 

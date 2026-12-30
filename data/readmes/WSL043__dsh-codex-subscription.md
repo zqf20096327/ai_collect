@@ -25,13 +25,19 @@
 > [!NOTE]
 > **维护频率说明**：作者日常主力已转向其他模型，近期较少使用 GPT / Codex，本项目将降低日常维护与新功能迭代频率（仍会按需跟进关键兼容性与故障修复）。欢迎提交 PR。
 
-## 本版更新 · v3.6.7
+## 本版更新 · v3.7.2
 
-- 在「开始」的账号列表展开「手动探测额度」，选择 1–4 个账号并确认。每个账号各发一次真实模型请求，可能消耗额度；取消无法撤回已发送的请求。可对比剩余比例和重置时间，请求成功不代表新窗口已启动。普通刷新不会探测。 (#323)
-- 让 AI 用 `codex_quota` 查询当前会话的剩余额度和重置时间。只读工具遵循固定账号，不返回身份信息。允许其他模型使用订阅功能时，它们也能读取这些数据。 (#329)
-- 等待额度恢复时，切换到不同的推理账号会唤醒当前会话。固定到同一账号不会触发重试，其他固定会话不受影响。 (#330)
+- 修复 `openai-codex` 图片请求预算缺少 `maxRequestImages`（20）与 `imageOffloadCountQuantum`（5）配置的问题：长会话连续附带多张截图时改为按批卸载 5 张，避免每步单图卸载反复击穿提示词缓存前缀。 (#338 · @solaceyyyy)
+- 「联网与工具 → 独立子任务」新增「非 Codex 模型自动回退至 DSH」开关（默认开启）：使用 Codex（订阅）作为独立子任务后端时，显式指定其他已获 DSH 授权供应商的模型会自动回退至 DSH 原生子智能体并行执行，同时保留模型授权与递归深度限制。 (#337 · @Glacierelk)
+- 跟进适配官方 DSH `0.4.0-rc.2` 与 `0.4.1-alpha.1` 预览版兼容范围。
 
-[更新日志](CHANGELOG.md#v367-zh) · [GitHub Release](https://github.com/WSL043/dsh-codex-subscription/releases/tag/v3.6.7)
+[更新日志](CHANGELOG.md#v372-zh) · [GitHub Release](https://github.com/WSL043/dsh-codex-subscription/releases/tag/v3.7.2)
+
+### OpenAI Sound
+
+- `codex_sound` 完成后，可在对话卡片中播放或下载 WAV，展开文件名可查看路径。兼容原工作区内仍有文件的 v3.6.8 工具记录。 (#331)
+- 在「联网与工具 → ChatGPT 连接器」选择「询问后写入」，然后说“用 Sound 生成 10 秒轻柔雨声”。支持原创纯音乐、环境音和音效，时长 0.1–180 秒。`codex_sound` 返回本地工作区的 WAV 路径。 (#331)
+- Sound 使用当前会话的推理账号，独立于普通连接器账号。需要该账号提供 Sound、主机支持二进制写入且工作区可写。可能消耗额度，不会自动重发或切换付费服务。
 
 ## 核心功能
 
@@ -68,7 +74,7 @@ CLI 和 Web 的 Node.js 要求见 [DSH 官方运行说明](https://github.com/de
 2. 在 **包名或地址** 输入框中粘贴下面的包名（已带版本号）：
 
    ```text
-   dsh-codex-subscription@3.6.7
+   dsh-codex-subscription@3.7.2
    ```
 
 3. 点击 **安装**，等待安装完成；按页面提示操作，需要重启时先保存工作。
@@ -85,7 +91,7 @@ CLI 和 Web 的 Node.js 要求见 [DSH 官方运行说明](https://github.com/de
 <summary>终端安装（已能运行 dsh 命令）</summary>
 
 ```sh
-dsh plugin --profile web add dsh-codex-subscription@3.6.7
+dsh plugin --profile web add dsh-codex-subscription@3.7.2
 ```
 
 安装完成后按提示重启 DSH，再到 **设置 → Codex 订阅** 登录。插件页面和终端均由 DSH 管理安装。
@@ -98,7 +104,7 @@ dsh plugin --profile web add dsh-codex-subscription@3.6.7
 先在 Web 中完成登录并选择一次 Codex 模型，再把同一个插件安装到 Headless profile：
 
 ```sh
-dsh plugin --profile headless add dsh-codex-subscription@3.6.7
+dsh plugin --profile headless add dsh-codex-subscription@3.7.2
 dsh --profile headless "只回复：ok"
 ```
 
@@ -346,7 +352,7 @@ dsh --profile headless "只回复：ok"
 <summary>终端方式</summary>
 
 ```sh
-dsh plugin --profile web update dsh-codex-subscription@3.6.7
+dsh plugin --profile web update dsh-codex-subscription@3.7.2
 ```
 
 仅在需要卸载时运行：

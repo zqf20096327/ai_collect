@@ -7,7 +7,7 @@
 
 [![Stars](https://img.shields.io/github/stars/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/commits)
-[![Tools](https://img.shields.io/badge/tools-278-blue?style=flat-square)](#目录)
+[![Tools](https://img.shields.io/badge/tools-284-blue?style=flat-square)](#目录)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
@@ -16,10 +16,10 @@
 ## 目录
 - 💬 [Chatbot](#chatbot)（16）
 - 🧑‍💻 [CodeAssistant](#codeassistant)（7）
-- 🛠️ [Develop Tool](#develop-tool)（103）
+- 🛠️ [Develop Tool](#develop-tool)（107）
 - 🏠 [Local](#local)（12）
-- 🎁 [Other](#other)（113）
-- 🔍 [Search](#search)（9）
+- 🎁 [Other](#other)（114）
+- 🔍 [Search](#search)（10）
 - 🌐 [Search Engine](#search-engine)（4）
 - 🎨 [Text to Image](#text-to-image)（14）
 
@@ -64,7 +64,7 @@
 | [通义灵码](https://www.tongyilingma.com/) | 阿里云 |
 
 <a id="develop-tool"></a>
-## 🛠️ Develop Tool(103)
+## 🛠️ Develop Tool(107)
 
 > 面向开发者的效率工具
 
@@ -82,6 +82,7 @@
 | [Agnost AI](https://agnost.ai) | Agnost AI |
 | [ai-commit](https://github.com/insulineru/ai-commit) |  |
 | [AI Fusion One](https://theaiworldnetwork.com) | All AI LLC |
+| [AI K-Stock Data](https://aikstockdata.com/en/mcp) | SB Co., Ltd. |
 | [ai-panel](https://github.com/ai-dashboad/ai-panel) | ai-dashboad |
 | [AI Slopsquat OSV License Guard MCP](https://github.com/xiaomo945/ai-slopsquat-osv-license-guard-mcp) | Flying Hippo |
 | [aicommits](https://github.com/Nutlope/aicommits) |  |
@@ -99,6 +100,7 @@
 | [Dex Liquidity Research MCP](https://github.com/siopenany/just-mcps/tree/main/packages/dex-liquidity-research-mcp) | OpenAny |
 | [EAA WCAG 2.2 Anti-Overlay Source Linter](https://github.com/xiaomo945/eaa-wcag-source-linter) | Flying Hippo |
 | [Edge Storefront WCAG &amp; Orphan ScriptTag Auditor](https://github.com/xiaomo945/edge-storefront-wcag-scripttag-auditor) | Flying Hippo |
+| [Equibles MCP](https://equibles.com/mcp) | Equibles |
 | [EU CBAM Definitive XML MCP](https://github.com/xiaomo945/eu-cbam-definitive-xml-mcp) | TryOurAITools |
 | [EU CRA SBOM &amp; ENISA Auditor MCP](https://github.com/xiaomo945/eu-cra-sbom-enisa-mcp) | Flying Hippo |
 | [EU Data Act Portability MCP](https://github.com/xiaomo945/eu-data-act-portability-mcp) | TryOurAITools |
@@ -136,6 +138,7 @@
 | [Oversia AI Notice](https://github.com/sentinel-governance/ai-notice) | Sentinel Governance Ltd |
 | [PageFacet](https://pagefacet.dev) | PageFacet |
 | [PCI DSS Script Inventory MCP](https://github.com/xiaomo945/pci-dss-script-inventory-mcp) | Flying Hippo |
+| [Plainprobe URL to Markdown](https://apify.com/plainprobe/url-to-markdown) | Plainprobe |
 | [RedactMint](https://redactmint.pages.dev) | Keplerrrrrrrr |
 | [Roblox GUI Maker](https://robloxguimaker.dev/) | Roblox GUI Maker |
 | [Sandscale](https://sandscale.dev) | Sandscale |
@@ -169,6 +172,7 @@
 | [Vibe Dive](https://vibedive.trappist.app) | Trappist |
 | [VibeShip Guard MCP](https://github.com/xiaomo945/vibeship-guard-mcp) | Flying Hippo |
 | [ViralForge](https://github.com/fendouai/ViralForge) |  |
+| [MOTSELL VPS Catalog](https://github.com/motsell/vps-catalog-mcp) | MOTSELL |
 | [Xquik](https://docs.xquik.com/) | Xquik |
 | [YingTu](https://yingtu.ai/en) | YingTu |
 | [YPipe](https://ypipe.com/) | iunera |
@@ -195,7 +199,7 @@
 | [VoxtMini](https://actnow.dev/voxtmini) | ActNow |
 
 <a id="other"></a>
-## 🎁 Other(113)
+## 🎁 Other(114)
 
 > 其他实用 AI 服务
 
@@ -213,6 +217,7 @@
 | [AppScreen](https://appscreen.pro) | Intenseloop |
 | [artgen](https://artgen.net/en/tools/image-to-pixel-art) | artgen |
 | [Aurcue](https://www.aurcue.com) |  |
+| [Automatio](https://automatio.ai) | Automatio |
 | [Barz Studio](https://barzvideo.com/) | Armitage Labs OÜ |
 | [Baywick Property Market](https://www.baywick.co.uk/developers/mcp/) | Baywick |
 | [BeatMusic](https://beatmusic.ai) | BeatMusic |
@@ -316,7 +321,7 @@
 | [ZoneIA](https://zoneia.fr/) | ZoneIA |
 
 <a id="search"></a>
-## 🔍 Search(9)
+## 🔍 Search(10)
 
 > AI 驱动的垂直搜索
 
@@ -327,6 +332,7 @@
 | [BGPT MCP](https://github.com/connerlambden/bgpt-mcp) |  |
 | [CheapCarRent Search](https://cheapcarent.com/developers) | CheapCarRent |
 | [CodeTrendy](https://codetrendy.com) | CodeTrendy |
+| [Collective AI Tools](https://collectiveai.tools) | Hanish Rao |
 | [Enhanciar](https://enhanciar.in) | Enhanciar |
 | [Genspark](https://www.genspark.ai/) |  |
 | [IdeaHunter](https://ideahunter.today/) |  |

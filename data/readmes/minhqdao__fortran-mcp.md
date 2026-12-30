@@ -14,6 +14,8 @@ It supports lexical search (matching words), semantic search (matching meaning),
 
 ## Installation
 
+### Native
+
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
@@ -39,11 +41,19 @@ Check installation:
 fortran-mcp doctor
 ```
 
-To run the server in a container with bundled data, see [docs/docker.md](docs/docker.md):
+### Docker
+
+The image bundles both the core and semantic data packages, including the embedding model, and uses lexical search by default. See [docs/docker.md](docs/docker.md) for build and run options.
 
 ```bash
 docker build -t fortran-mcp .
 docker run -d -p 127.0.0.1:1957:1957 fortran-mcp   # http://localhost:1957/mcp
+```
+
+For a lean lexical-only image:
+
+```bash
+docker build --build-arg FORTRAN_MCP_DATA_BUNDLES=core -t fortran-mcp .
 ```
 
 ## Client Setup
@@ -123,13 +133,23 @@ opencode mcp add fortran-mcp --global --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -
 
 </details>
 
+### Hosted Endpoint
+
+A public Streamable HTTP endpoint is available for convenience. It only supports lexical search and does not guarantee availability.
+
+On Claude Web: *Plugins* → *Add* → *Add custom connector*:
+
+```
+https://minh.alwaysdata.net/fortran-mcp
+```
+
 ## Command reference
 
 | Command                               | Description                                                                                                                     |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `fortran-mcp`                         | Start the stdio MCP server.                                                                                                     |
 | `fortran-mcp serve`                   | Start the HTTP server (`--host`, `--port`, `--path`, `--allowed-host`).                                                         |
-| `fortran-mcp search <query>`          | Search installed docs (`--limit`, `--source-id`, `--compiler`, `--source-version`, `--fortran-version`, `--json`).              |
+| `fortran-mcp search <query>`          | Search installed docs with MCP's filters. Run `fortran-mcp search --help` for options.                                         |
 | `fortran-mcp doctor`                  | Show configuration and verify installed data (`--data-dir`, `--json`); exits non-zero if an installed package is invalid.       |
 | `fortran-mcp data install <package>`  | Download and install `core` or `semantic` from the release catalog or a local bundle (`--catalog`, `--bundle`, `--data-dir`).   |
 | `fortran-mcp data remove <package>`   | Remove an installed `core` or `semantic` package (`--data-dir`).                                                                |

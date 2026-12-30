@@ -1,7 +1,6 @@
 # OpenQML
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/OpenUSA/OpenUSA/main/github_snake_nyu_3d.gif" alt="OpenUSA 3D Contribution Snake" width="100%" /><br/>
   <img src="https://raw.githubusercontent.com/OpenUSA/OpenUSA/main/quantum_formula_matrix.gif" alt="Quantum Mechanics LaTeX Stream" width="100%" />
 </p>
 
@@ -254,9 +253,16 @@ OpenQML is currently a general-purpose single-machine research and hybrid modeli
 with an evolving distributed execution foundation. The longer-term engineering goal is
 multi-node, multi-accelerator execution and broader hardware interoperability.
 `MultiNodeStateSimulator` can use externally initialized PyTorch process groups; its
-binary statevector sharding requires uniform power-of-two node and rank counts and
-gates that fit within a rank's local qubits. Local worker spawning is not multi-host
-orchestration. See [distributed execution](https://github.com/OpenQML-org/OpenQML/blob/main/docs/compute.md#distributed-statevector-execution)
+statevector engine supports arbitrary positive process-group sizes, nonuniform node
+membership and capacity-weighted contiguous state shards. Equal binary shards keep
+the rank/local permutation path; unequal shards use logical tiles and bounded
+point-to-point block contractions. Each rank admits its own state and workspace
+against the available memory. Accelerator binding uses the process
+group's registered device transport; additional hardware paths require qualification.
+The tensor-network engine also supports exact slice distribution over arbitrary rank
+counts, with optional weighted allocation across ranks and replicated first-order gradients
+in PyTorch hybrid models. Local worker spawning is not multi-host orchestration.
+See [distributed execution](https://github.com/OpenQML-org/OpenQML/blob/main/docs/compute.md#distributed-statevector-execution)
 for the current contract and limitations.
 
 See [Compute](https://github.com/OpenQML-org/OpenQML/blob/main/docs/compute.md) and [Runtime](https://github.com/OpenQML-org/OpenQML/blob/main/docs/runtime.md).

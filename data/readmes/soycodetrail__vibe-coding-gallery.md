@@ -1,7 +1,7 @@
 # Vibe Coding 作品展
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Items](https://img.shields.io/badge/items-1324-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
+[![Items](https://img.shields.io/badge/items-1334-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
 [![Categories](https://img.shields.io/badge/categories-14-059669)](#内容导航)
 [![Live Showcase](https://img.shields.io/badge/Live-GitHub%20Pages-0ea5e9)](https://soycodetrail.github.io/vibe-coding-gallery/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16a34a)](CONTRIBUTING.md)
@@ -14,7 +14,7 @@
 >
 > **关注我们**：小红书「豆奶与程序猫」 · 微信 `beancode2665` · [B站](https://search.bilibili.com/upuser?keyword=%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB) · [抖音](https://www.douyin.com/search/%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB?type=user) · [GitHub @soycodetrail](https://github.com/soycodetrail)
 >
-> 最近同步：`2026-12-18 04:02:25 UTC`（由脚本自动同步自 豆码涌现（BeanCode Emergence））
+> 最近同步：`2026-12-29 22:01:12 UTC`（由脚本自动同步自 豆码涌现（BeanCode Emergence））
 
 ## 系列展示站（豆码涌现（BeanCode Emergence） · 更多精选内容）
 
@@ -25,22 +25,22 @@
 
 <a id="内容导航" name="内容导航"></a>
 
-## 内容导航（1324 个精选条目 / 14 个分类）
+## 内容导航（1334 个精选条目 / 14 个分类）
 
 > 各分类内部按热度优先、同热度按名称排序；点击任意分类即可跳转，也可在[在线卡片站](https://soycodetrail.github.io/vibe-coding-gallery/)中按关键字与标签即时筛选。
 
 - [Web 应用](#cat-web-应用)（73）
-- [游戏](#cat-游戏)（92）
-- [效率工具](#cat-效率工具)（170）
-- [Agent](#cat-agent)（177）
-- [AI 工具](#cat-ai-工具)（267）
+- [游戏](#cat-游戏)（93）
+- [效率工具](#cat-效率工具)（173）
+- [Agent](#cat-agent)（178）
+- [AI 工具](#cat-ai-工具)（268）
 - [金融财经](#cat-金融财经)（43）
 - [AI办公](#cat-ai办公)（134）
-- [教育学习](#cat-教育学习)（81）
-- [设计创意](#cat-设计创意)（121）
+- [教育学习](#cat-教育学习)（82）
+- [设计创意](#cat-设计创意)（123）
 - [电商营销](#cat-电商营销)（54）
 - [音乐音频](#cat-音乐音频)（30）
-- [医疗健康](#cat-医疗健康)（49）
+- [医疗健康](#cat-医疗健康)（50）
 - [社交社区](#cat-社交社区)（30）
 - [AI工具](#cat-ai工具)（3）
 
@@ -199,7 +199,7 @@
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
-### 游戏（92）
+### 游戏（93）
 
 - [《八十亿分之一》One in 8 Billion](https://1in8b.life) — 韩国开发者 Jin's Earth 用 Claude Opus 约 4 小时开发的人生模拟互动作品，单帖 5700 万+ 浏览、《勇者斗恶龙》堀井雄二转发、2 万+ 同时在线，是 vibe coding 的现象级叙事实验。  
   标签：5700万浏览 / 堀井雄二转发 / 2万+在线 / 人生模拟
@@ -291,6 +291,8 @@
   标签：Vibe Jam 2026 / 最多传送奖 / 2D 赛车 / 2 秒加载
 - [GeoSports - 用 Claude Code 12 小时搓出的地理问答爆款](https://geosports.app) — 体育创作者 Frank Michael Smith 用 Claude Code 12 小时做出每日体育地理问答游戏，5 个月狂揽 1500 万+ 次游玩、约 70 万月活，Pro 订阅月入约 $4 万，两度登上全美电视，App Store 4.9 星。  
   标签：1500 万+ 游玩 / 月入 $4 万 / App Store 4.9 星
+- [git.gp - 把 GitHub 提交记录变成赛车游戏](https://git.gp) — 由 Mintlify 创始人 Han Wang 打造，Product Hunt 2026-12-24 日榜第 2 名（190 票、8 条评论）：输入 GitHub 用户名，系统读取近 365 天贡献格子生成城市赛道，可挑战最快圈、与好友完成「主场/客场」对战并生成成绩海报。  
+  标签：GitHub / 赛车游戏 / 数据可视化 / PH日榜第二
 - [Grid Golf](https://gridgolf.netlify.app) — 高尔夫主题网格解谜游戏，规划最短杆数把球送进洞，规则简单越玩越烧脑。  
   标签：解谜 / 休闲 / 策略
 - [HALDANE-4](https://haldane4.denisbondare.com) — Vibe Jam 2026 获 Cursor 官方「最具原创性」特别奖（$1,000），科幻 4X 策略游戏，宏大的太空文明叙事。  
@@ -388,7 +390,7 @@
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
-### 效率工具（170）
+### 效率工具（173）
 
 - [个人财务仪表盘](https://github.com/maybe-finance/maybe) — 开源个人收支与净资产管理工具，支持多账户、预算设置、投资组合与图表分析。  
   标签：React / Chart.js / Supabase / PWA
@@ -638,6 +640,8 @@
   标签：9.4K 星 / 旧手机改造 / 桌面控制台 / 124小组件 / 开源
 - [Plannotator - 让人始终掌控 Agent 的协作评审工作台](https://github.com/backnotprop/plannotator) — 「Stay in the loop」的 Agent 工作台：把规划、决策、标注、代码评审和团队反馈收拢到一处，一条命令即可把所有人意见回传给 Agent。GitHub 1.2 万+ Star，2026-11 GitHub Trending 周榜新秀，精准命中「Agent 能写之后，团队更需要评审与验收」的刚需。  
   标签：1.2万 Star / Agent 评审 / 人机协作 / 代码标注 / Trending 新秀
+- [PocketNT - 在 Android 手机上原生跑 Windows 程序](https://pocketnt.com) — GitHub 2,333 星、GPL-3.0，上线四天破两千星：自带用户态 NT 内核，ARM64 原生运行、x64 与 32 位 x86 通过 Windows 自带转译层执行，无需虚拟机即可在 Android 手机上跑 Windows 应用。  
+  标签：Windows on Android / 用户态内核 / 免虚拟机 / 开源
 - [PopTranslate - 图拉鼎的 Mac 划词翻译与改写神器](https://poptranslate.app/) — 图拉鼎（TuluDing）用 3-4 个月 vibe coding 打造的 macOS 划词翻译 / 改写工具，支持任意界面选中即译、语气改写与润色，是独立开发者借 AI 快速交付桌面生产力工具的标杆案例。  
   标签：macOS 划词翻译 / 图拉鼎 / AI 改写 / 独立开发 / 生产力
 - [Prayer Lock - 先祷告，再解锁手机](https://prayerlock.com) — 基督徒习惯养成 App：打开被锁 App 前先完成一段 AI 生成的祈祷。创始人 Mau Baron 用 Cursor + ChatGPT + Codex 仅 3 天写完，半年做到月营收 $21K、累计 5.8 万下载、App Store 4.9 星，靠 TikTok Spark Ads 把获客成本压到 $3/试用。  
@@ -680,6 +684,8 @@
   标签：Python / agent-infrastructure / ai-agents / automation
 - [SlapMac](https://slapmac.com/) — 开发者用 Claude Code 48 小时做出「拍打 MacBook 会惨叫」的趣味 App，上线 3 天安装破 7000、营收达 $5000，被 500+ 电台报道。  
   标签：病毒传播 / 3 天 5000 美元 / macOS
+- [Smooth - 用 Rust 重写的 Windows 11 桌面体验](https://github.com/fursonek/smooth) — GitHub 11,926 星、GPL-3.0，上线 5 天破万星：为 Windows 11 打造的全新顶栏、主面板、开始菜单与窗口切换器，用 Rust 实现，给系统桌面一次「重做皮肤」级的高颜值升级。  
+  标签：Windows 11 / Rust / 桌面增强 / 开源
 - [sniff 质检一条龙](https://github.com/Aboudjem/sniff) — 一条命令跑完 QA 套件：死链检测、无障碍审计、视觉回归与 Lighthouse 性能评分，适合 vibe coded 站点验收。  
   标签：QA / Accessibility / Lighthouse
 - [social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) — AI agent skills for social media research. Outlier posts, comment mining, competitor teardowns, ad libraries & trends across TikTok, Instagram, YouTub  
@@ -698,6 +704,8 @@
   标签：时间统计 / 计时 / 仪表盘
 - [Tinycast - 原生 macOS 启动器](https://github.com/abue-ammar/tinycast) — 全原生 macOS 启动器：极速唤起 App、全局热键、剪贴板历史一站式搞定，无 electron、零卡顿；上线即登顶 GitHub Trending（单日 +1k Star），GitHub 8K+ Star，被独立开发者圈疯传。  
   标签：8K Star / GitHub Trending / macOS 启动器 / 原生
+- [TinyDroid - 50MB 内存跑完整 Android 模拟器](https://github.com/zhinea/tinydroid) — GitHub 2,096 星，上线两天破两千星：单进程、无虚拟机的 Android 11 模拟器，整套系统只占约 50MB 内存，在 Windows、Linux 和浏览器里都能直接跑 App。  
+  标签：Android模拟器 / 无虚拟机 / 浏览器运行 / 开源
 - [ToneAdapt - Cursor 做出的吉他音色匹配 App](https://toneadapt.com/) — 21 岁大学生 Kyan 用 Cursor 一周做出的吉他音色匹配 App，输入歌曲与你的设备即还原对应效果器设置。5 个月破 10 万用户、月营收约 $25K（网页 $11.5K + 移动 $14K），靠日更 3 条短视频冷启动。  
   标签：$25K/月 / 10 万+ 用户 / 吉他音色 / 短视频冷启动
 - [ToolJet](https://github.com/ToolJet/ToolJet) — Open-source foundation of ToolJet AI - the enterprise app generation platform for internal tools, dashboards, business applications, workflows and AI  
@@ -733,7 +741,7 @@
 
 <a id="cat-agent" name="cat-agent"></a>
 
-### Agent（177）
+### Agent（178）
 
 - [activepieces](https://github.com/activepieces/activepieces) — AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs fo  
   标签：TypeScript / ai-agent / ai-agent-tools / ai-agents
@@ -973,6 +981,8 @@
   标签：4.8K 星 / n8n 官方 / 个人 Agent / 本地运行 / 开源
 - [nuclear](https://github.com/nukeop/nuclear) — Streaming music player that finds free music for you  
   标签：TypeScript / desktop-app / linux / mac
+- [NVIDIA NOCA - 英伟达开源的安全电脑操作 Agent](https://github.com/NVIDIA/NOCA) — GitHub 14,462 星、Apache-2.0，NVIDIA 官方开源电脑操作 Agent 与 CLI，在隔离目标机上覆盖桌面、浏览器与终端工作流；Product Hunt 2026-12-29 日榜第 4 名（119 票）。  
+  标签：Computer Use / 开源 / Agent CLI / 桌面自动化
 - [oh-my-pi](https://github.com/can1357/oh-my-pi) — ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.  
   标签：TypeScript / ai-agent / ai-coding-agent / anthropic
 - [Omni - 本地工作流变云端长时 Agent](https://xpander.ai/omni) — xpander 出品的 AI 工程师：把本地的 Claude/Codex 工作流部署成可调度的云端长时运行智能体，自动测试、比较模型、调试失败运行，可团队共享。Product Hunt 381 票（2026-08-17）。  
@@ -1033,12 +1043,4 @@
   标签：Python / agent / agent-harness / agentscope
 - [RA.Aid](https://github.com/ai-christianson/RA.Aid) — 基于 LangGraph 构建的独立研究与开发智能体，可执行研究规划与多步骤编码实现任务，独立于任何 IDE 运行。  
   标签：Python / LangGraph / Research
-- [rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools  
-  标签：TypeScript / agent-skills / ai / android
-- [reactive-resume](https://github.com/reactive-resume/reactive-resume) — A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out to  
-  标签：TypeScript / agent-skills / ai / dsh-plugin
-- [RecAI](https://github.com/microsoft/RecAI) — 微软开源的推荐智能体项目，用 LLM 构建会话式商品推荐系统，展示推荐系统集成大模型的完整落地路径。  
-  标签：Python / Recommender / LLM
-- [rocketride-server](https://github.com/rocketride-org/rocketride-server) — RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in  
-  标签：Python / agent-framework / agent-harness / agent-orchestration
-- [Rook for Agent Assurance - 验证 Agent 到底改了什么而不是说了什么的测试 CLI](https://www.testmuai.com/agent-assurance) — TestMu AI 出品的 Agent 测试 CLI：读代码或 PRD 自动生成功能与对抗场景（提示注入、工具滥用，映射 OWASP 与 MITRE ATLAS），跑真实 Agent 后按文件、API 与工具调用的实际副作用判定通过与否，无法验证的结果单独列出而非算作通过。Pr
+- [rea](https://github.com/morluto/rea) — Reverse engine

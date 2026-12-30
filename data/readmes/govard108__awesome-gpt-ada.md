@@ -172,7 +172,7 @@ _Every channel is a private preview. Each one reviews the use case before granti
 _Public boards that list GPT-Ada or that OpenAI cites. Scores come from the board owners and partners._
 
 - [GDPx](https://gdpx.semianalysis.com/) - SemiAnalysis benchmark of professional work in 11 domains, including chip design; GPT-Ada is second overall, just behind Claude Opus 5.6.
-- [Higgsfield Arena](https://higgsfield.ai/arena?board=llm) 🤝 - Lists GPT-Ada first in Code to Video (LLM), without a score.
+- [Higgsfield Arena](https://higgsfield.ai/arena?board=llm) 🤝 - Ranked GPT-Ada first in Code to Video (LLM) at launch; as of December 30, 2026, that board is disabled and marked "Soon".
 - [PCB Gym](https://pcbgym.diode.computer/) 🤝 - Diode Computers' circuit board design benchmark that OpenAI cites; GPT-Ada is not on the public board yet.
 - [Vals RSI Index](https://www.vals.ai/benchmarks/rsi_index) - Vals AI's index of models doing LLM research on their own; GPT-Ada leads its enwik8 compression and language model training tasks.
 - [Epoch AI: GPT-Ada](https://epoch.ai/models/gpt-ada) - Scorecard with the Epoch Capabilities Index, FrontierMath and game benchmarks, next to GPT-6.3 Astra, Claude Fable 5.2 and Gemini 4 Neon.

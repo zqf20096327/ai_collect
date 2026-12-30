@@ -2,7 +2,7 @@
 
 ### Next-generation hybrid search — PostgreSQL + Qdrant
 
-**Lexical + vector channels, transactional outbox, cross-encoder rerank, OTel tracing, A/B framework, and nightly offline eval — production-ready out of the box.**
+**Lexical + vector channels, transactional outbox, cross-encoder rerank, OTel tracing, A/B framework, and nightly offline eval — Production Stage hardening in progress (see [PS-19 / PS-20](./analitics/PROD-STAGE-PROMPTS.md)).**
 
 [![CI](https://github.com/Reider85/OriaHS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Reider85/OriaHS/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Reider85/OriaHS?label=release)](https://github.com/Reider85/OriaHS/releases)
@@ -14,9 +14,9 @@
 [![Redis 7](https://img.shields.io/badge/Redis-7-DC382D.svg?logo=redis&logoColor=white)](https://redis.io/)
 [![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9.svg?logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
 [![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-distributed%20tracing-000000.svg?logo=opentelemetry&logoColor=white)](https://opentelemetry.io/)
-[![Status: Production-Ready](https://img.shields.io/badge/status-production--ready-brightgreen.svg)](#-development-phases)
+[![Status: Production Stage hardening in progress](https://img.shields.io/badge/status-production%20stage%20hardening%20in%20progress-orange.svg)](#-development-phases)
 
-[Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Phases](#-development-phases) · [API](#-api-contracts) · [Observability](#-observability) · [Testing](#-testing-and-quality) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
+[Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Installers](#6-one-file-installers-ps-15) · [GHCR](#5-run-from-ghcr-ps-14) · [Phases](#-development-phases) · [API](#-api-contracts) · [Observability](#-observability) · [Security](./SECURITY.md) · [Testing](#-testing-and-quality) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
 
 > **Full guide:** [analitics/README.md](./analitics/README.md)
 
@@ -31,7 +31,7 @@
 - 🔤 **Lexical channel** — PostgreSQL 16 + `pg_trgm` + `tsvector` (BM25-style + trigrams, exact matches, rare terms).
 - 🧠 **Vector channel** — Qdrant 1.x + `bge-m3` (1024-dim, multilingual, kNN over dense vectors, semantic similarity).
 - 🔀 **Fusion layer** — RRF, weighted fusion, cross-encoder rerank (`bge-reranker-v2-m3`), MMR diversification.
-- 🛡 **Safety nets** — transactional outbox + reconciler, circuit breaker, degraded mode, adaptive throttle, chaos engineering.
+- 🛡 **Safety nets** — transactional outbox + reconciler, circuit breaker, degraded mode, adaptive throttle, chaos scenarios (staging/non-prod only; see caveats below).
 - 📊 **Data-driven quality** — nightly offline eval with regression gate, A/B framework with sticky distribution, shadow traffic.
 - 🔭 **Full observability** — Prometheus + Grafana (8 dashboards) + OpenTelemetry → Tempo + Loki (trace↔log correlation).
 
@@ -74,7 +74,7 @@ Channels are synchronized through **dual-write with outbox reconciliation**: Pos
 - **Nightly offline eval** — Recall@10, nDCG@10, MRR; regression gate (Recall ↓2%, nDCG ↓1%).
 - **A/B framework** — sticky by `user_id` (consistent hashing), sequential testing.
 - **Shadow traffic** — parallel computation of new strategy with logging into `search_events.variant`.
-- **Personalization** — `profile_vector` (EMA on click), contextual profiles (device/time/session).
+- **Personalization** — `profile_vector` (EMA on click using real document embeddings, PS-04/PS-05), contextual profiles (device/time/session); background profile-update worker is code-complete, Docker E2E is verified in nightly CI (PS-20 gate pending).
 - **Adaptive K** — `K_lexical`/`K_vector` adapt to `tenant_search_stats` (`doc_count`, `avg_query_len`).
 
 ### 🔭 Observability
@@ -87,7 +87,7 @@ Channels are synchronized through **dual-write with outbox reconciliation**: Pos
 - **async SQLAlchemy 2.x** (asyncpg), no sync engine.
 - **Alembic** migrations (idempotent, with `downgrade`).
 - **Schema drift contract tests** — `QdrantPayload` ↔ `documents` Postgres, CI gate.
-- **Chaos engineering weekly** — kill Qdrant / delay reranker / fill Redis, postcondition checks in CI.
+- **Chaos engineering weekly** — kill Qdrant / delay reranker / fill Redis, postcondition checks in nightly CI (non-prod only, PS-08; requires Docker, not validated locally).
 - **Migration framework** — blue-green collections, 1% canary reindex, snapshot-on-reindex, rollback.
 
 ---
@@ -228,6 +228,16 @@ uv run oriahs-api serve --reload
 
 Verify: `curl http://localhost:8000/health/live` → `{"status":"alive"}` ✅
 
+### 3.1 Security prerequisites (PS-01..PS-03)
+
+Before exposing the API, review [`SECURITY.md`](./SECURITY.md) and the [production config checklist](#production-config-checklist-ps-16):
+
+- **Authentication (PS-01):** enable `AUTH_ENABLED=true`, disable `AUTH_ALLOW_ANONYMOUS_DEV`, set a unique `AUTH_KEY_PEPPER` (≥ 32 chars), and issue tenant-scoped keys with `oriahs-manage-api-keys` / `scripts/manage_api_keys.py`.
+- **API hardening (PS-02):** explicit `CORS_ORIGINS` allowlist, `MAX_REQUEST_BODY_BYTES`, Redis token-bucket rate limiting (`RATE_LIMIT_*`; fail-open by default), and `METRICS_TOKEN` for `/metrics`.
+- **PII / retention (PS-03):** `SEARCH_EVENTS_HASH_QUERY_TEXT=true` + unique `PII_HASH_KEY`, log redaction, and `SEARCH_EVENTS_RETENTION_DAYS` / S3 archive; see [`docs/observability.md`](./docs/observability.md) for the metric label policy.
+
+The one-file installers generate the required random secrets automatically; see [`docs/installer.md`](./docs/installer.md).
+
 ### 4. Install from PyPI (PS-13)
 
 ```bash
@@ -252,6 +262,78 @@ Public API: `oriahs.*` is the stable, semver-governed contract
 See [`docs/public_api.md`](./docs/public_api.md) for details and the full list of
 `oriahs-*` console scripts.
 
+### 5. Run from GHCR (PS-14)
+
+Container images are published to `ghcr.io/reider85/oriahs` on release tags and
+`main` (`linux/amd64` + `linux/arm64`). Images carry OCI labels, SLSA build
+provenance, a CycloneDX SBOM attestation and a keyless cosign signature.
+
+| Tag | Meaning |
+|---|---|
+| `0.1.0`, `0.1`, `0` | Stable semver release (`latest` is set **only** on stable tags) |
+| `sha-<short>` | Commit SHA of any published push (tag or `main`) |
+| `edge` | Latest push to `main` |
+| `latest` | Latest stable release tag |
+
+The image path is lowercase (`ghcr.io/reider85/oriahs`) because Docker
+rejects uppercase repository names, even though the GitHub owner is `Reider85`.
+
+The GHCR package may be private by default. Make it **Public** in
+GitHub → Packages → `oriahs` → *Package settings*, or authenticate first:
+
+```bash
+echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_USER" --password-stdin
+```
+
+Run the published image without building locally (`.env` with your own secrets is
+still required; copy `.env.example` and set the mandatory auth/PII secrets):
+
+```bash
+export APP_IMAGE=ghcr.io/reider85/oriahs:0.1.0
+export APP_PULL_POLICY=always
+docker compose --profile app up -d
+docker compose run --rm migrate
+docker compose run --rm init-qdrant
+```
+
+The default `APP_IMAGE=oriahs:dev` + `APP_PULL_POLICY=build` keeps local
+`docker compose` / `scripts/infra_up.*` working with **no** GHCR login.
+
+Verify the signed image and its attestations:
+
+```bash
+docker pull ghcr.io/reider85/oriahs:0.1.0
+gh attestation verify oci://ghcr.io/reider85/oriahs:0.1.0 --repo Reider85/OriaHS
+cosign verify ghcr.io/reider85/oriahs:0.1.0 \
+  --certificate-identity-regexp 'https://github.com/Reider85/OriaHS/\.github/workflows/publish-ghcr\.yml@.*' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+Every stable GitHub Release also attaches `wheel`, `sdist`, `SHA256SUMS`,
+`sbom.cdx.json`, and the self-contained installer bundle (`docker-compose.yml`,
+`qdrant_collections.yaml`, `env.example`); verify downloads with
+`sha256sum -c SHA256SUMS`.
+Python distributions are published to PyPI (see section 4), not to GitHub Packages.
+
+### 6. One-file installers (PS-15)
+
+No clone needed — download a single installer and run it:
+
+```bash
+./install.sh --dry-run      # Linux/macOS
+python install.py           # Python 3.11+, stdlib only
+.\install.ps1 -DryRun       # Windows PowerShell 5.1+/7
+```
+
+The installer resolves the latest stable release (or `--version X.Y.Z`),
+verifies SHA-256 checksums of the release artifacts, generates random secrets
+in `~/.oriahs/.env`, pulls `ghcr.io/<owner>/oriahs:<version>`, boots the stack,
+runs migrations/init-qdrant, waits for `/health/ready` and prints the bootstrap
+admin API key once. Flags are identical across all three files (`--version`,
+`--dir`, `--api-port`, `--non-interactive`, `--dry-run`, `--no-start`,
+`--image`, `--upgrade`, `--repo`). See [`docs/installer.md`](./docs/installer.md)
+for upgrade, uninstall and security details.
+
 ---
 
 ## 🌐 Ports and services
@@ -274,17 +356,43 @@ See [`docs/public_api.md`](./docs/public_api.md) for details and the full list o
 | Profile | Services | When to use |
 |---|---|---|
 | — (default) | `postgres`, `qdrant`, `redis`, `prometheus`, `grafana`, `migrate`, `init-qdrant` | infrastructure and one-shot jobs |
-| `app` | `api`, `reconciler`, `digest` | full stack (default in `infra_up.sh`) |
+| `app` | `api`, `reconciler`, `digest`, `profile-worker`, `scheduler` | full stack (default in `infra_up.sh`) |
 | `tools` | `seed-eval` | loading the eval corpus for C-07 |
 | `nightly` | `nightly-eval` | nightly offline eval (C-07), one-shot job |
 
-`reconciler` and `digest` are separate processes (`python -m app.reconciler.worker` / `python -m app.reconciler.digest`): Qdrant is populated by the outbox reconciler, not by the API.
+`reconciler`, `digest`, `profile-worker` and `scheduler` are separate processes (`python -m app.reconciler.worker`, `python -m app.reconciler.digest`, `python -m app.services.profile_worker`, `python -m app.workers.scheduler`): Qdrant is populated by the outbox reconciler, not by the API.
+
+### ⏰ Maintenance scheduler (PS-17)
+
+Сервис `scheduler` (профиль `app`, `restart: unless-stopped`) работает внутри того же образа, что и API, и запускает плановые задачи по UTC-расписанию из `SchedulerConfig` (`SCHEDULER_*` в `.env`). Перед каждой задачей берётся сессионный `pg_try_advisory_lock` с фиксированным ключом задачи — при репликах и рестартах параллельное выполнение исключено; все задачи идемпотентны. Ошибки логируются и метрикуются, но не останавливают процесс; `SIGTERM` дожидается завершения активной задачи.
+
+| Задача | Расписание (UTC) | Env | Что делает |
+|---|---|---|---|
+| `partition_management` | `0 1 * * *` (01:00) | `SCHEDULER_PARTITION_MANAGEMENT_CRON` | создаёт daily-партиции на `SEARCH_EVENTS_PARTITION_AHEAD_DAYS` вперёд; архивирует старые в S3 Parquet и дропает **только после успешной архивации** |
+| `expire_session_profiles` | `0 * * * *` (ежечасно) | `SCHEDULER_EXPIRE_SESSION_PROFILES_CRON` | удаляет session-профили старше 24 ч |
+| `update_tenant_stats` | `30 1 * * *` (01:30) | `SCHEDULER_UPDATE_TENANT_STATS_CRON` | пересчитывает `doc_count` в `tenant_search_stats` (Adaptive K) |
+| `nightly_eval` | `0 2 * * *` (02:00) | `EVAL_CRON` / `SCHEDULER_NIGHTLY_EVAL_CRON` | `python -m app.eval` (оффлайн-оценка качества) |
+
+`partition_management`, `expire_session_profiles` и `update_tenant_stats` additionally run once on startup (идемпотентно); `nightly_eval` — только по расписанию. **Миграции, `init-qdrant` и `seed-eval_corpus` в планировщик не входят** (выполняются вручную / при развёртывании).
+
+Метрики планировщика: `scheduler_job_runs_total{job,status}` (`success`/`error`/`skipped`), `scheduler_job_duration_seconds{job}`, `scheduler_job_last_success_timestamp{job}`. Экспонируются на `SCHEDULER_METRICS_PORT` (по умолчанию `8004`, внутри сети compose, защищён `METRICS_TOKEN`) и скрейпятся Prometheus задачей `oriahs-scheduler`.
+
+Ручной запуск задач (без ожидания расписания):
+```bash
+docker compose exec scheduler python scripts/run_partition_management.py
+docker compose exec scheduler python scripts/expire_session_profiles.py
+docker compose exec scheduler python scripts/update_tenant_stats.py
+docker compose --profile nightly run --rm nightly-eval
+```
+Пример манифестов для k8s CronJob (с тем же advisory lock): `docs/maintenance_scheduler.md`.
 
 ---
 
 ## 🎯 Development phases
 
 The project follows a **4-category maturity methodology**: each phase is a self-contained deliverable, after which the system remains in an operationally correct state.
+
+> **Status honesty (PS-19):** MVP is complete; the code for Critical and Production-Ready is implemented and covered by unit/contract/CI checks, but formal phase DoD, NFR measurements and the Stage gate are tracked in [PS-19 / PS-20](./analitics/PROD-STAGE-PROMPTS.md). Status details and evidence live in [`analitics/BACKLOG.md`](./analitics/BACKLOG.md).
 
 ### ✅ MVP — minimal working loop
 
@@ -327,10 +435,10 @@ The project follows a **4-category maturity methodology**: each phase is a self-
 
 ---
 
-### ✅ Critical — production-safe baseline
+### ✅ Critical — production-safe baseline (код реализован; формальный DoD — PS-20)
 
 > **Goal:** add reranker, safety nets, and offline eval — production rollout without unacceptable risks.
-> **NFR:** p99 `/search` ≤ 150 ms (no rerank) / ≤ 350 ms (with rerank), ≥ 1000 doc/min, ≥ 200 RPS, lag ≤ 10s, SLA 99.5%.
+> **NFR (таргеты, подтверждение в PS-20):** p99 `/search` ≤ 150 ms (no rerank) / ≤ 350 ms (with rerank), ≥ 1000 doc/min, ≥ 200 RPS, lag ≤ 10s, SLA 99.5%.
 
 | ID | Component | Artifact |
 |---|---|---|
@@ -368,10 +476,10 @@ The project follows a **4-category maturity methodology**: each phase is a self-
 
 ---
 
-### ✅ Production-Ready — full-scale operation
+### ⏳ Production-Ready — full-scale operation (код реализован; hardening и DoD — PS-19/PS-20)
 
 > **Goal:** data-driven quality management, distributed tracing, zero-downtime embedding-model migrations, chaos engineering.
-> **NFR:** p99 `/search` ≤ 120 ms (no rerank), ≥ 2000 doc/min, ≥ 500 RPS, lag ≤ 5s, SLA 99.9%, cache hit ≥ 60%.
+> **NFR (таргеты, подтверждение в PS-20):** p99 `/search` ≤ 120 ms (no rerank), ≥ 2000 doc/min, ≥ 500 RPS, lag ≤ 5s, SLA 99.9%, cache hit ≥ 60%.
 
 | ID | Component | Artifact |
 |---|---|---|
@@ -503,6 +611,8 @@ The phase is triggered by signals (`> 10M` documents, `> 10k` RPS, `> 4 weeks of
 
 Source: `app/observability/metrics.py`.
 
+**Label-политика и алерты (PS-18):** метрики используют только ограниченные allowlist-метки (`fusion`, `cold_start`, `reason`, `status`, `job`, `dependency`, `context_type` и т.п.); `tenant_id`, `user_id`, `request_id`, `query`, `experiment_id`, `migration_id` в labels запрещены — пер-тенантная аналитика доступна через `tenant_search_stats`, `search_outbox_dead_digest` и JSON-логи. Входящий `X-Request-ID` принимается только при `[A-Za-z0-9._-]{1,64}`. Правила алертов `monitoring/prometheus/alerts.yml` (readiness/outbox/circuit breaker/eval/cache/scheduler/5xx/p99) подключены к Prometheus и проверяются `promtool check rules` в CI. Полный список метрик, label-политика и таблица алертов: [`docs/observability.md`](./docs/observability.md).
+
 ### API hardening (PS-02)
 
 - **CORS**: только явный allowlist `CORS_ORIGINS` (JSON-массив); `"*"` запрещён в `prod`, `CORS_ALLOW_CREDENTIALS=true` работает только с явным списком origin.
@@ -512,6 +622,29 @@ Source: `app/observability/metrics.py`.
 - **Ошибки**: единый формат `{"detail": "...", "request_id": "..."}`; текст исключений и traceback клиенту не отдаются.
 - **`/metrics`**: опционально защищён `METRICS_TOKEN` (`Authorization: Bearer <token>` или `X-Metrics-Token`); в `prod` токен обязателен, Prometheus передаёт его через `${METRICS_TOKEN}`. Дополнительно рекомендуется ограничить доступ к `/metrics` на уровне сети (внутренняя сеть / firewall / ingress).
 - **Документация**: `/docs`, `/redoc`, `/openapi.json` отключаются флагом `API_DOCS_ENABLED=false`.
+
+### Production config checklist (PS-16)
+
+При `ENVIRONMENT=prod` `AppConfig` проходит fail-fast валидацию **при создании настроек** (до открытия соединений и загрузки ML-моделей). Ошибка перечисляет все проблемные поля по именам, **не печатая значения секретов**, и приложение не стартует.
+
+Обязательные отличия от `.env.example` (все значения — уникальные случайные секреты, не published-дефолты):
+
+| Поле | Требование в `prod` |
+|---|---|
+| `DEBUG` | `false` (SQL `echo` в prod отключён всегда) |
+| `POSTGRES_PASSWORD` | не пустой и не `postgres` / `admin` / `password` |
+| `REDIS_PASSWORD` | не пустой и не `redis` / `admin` / `password` (в compose Redis поднимается с `--requirepass`) |
+| `MIGRATION_SNAPSHOT_S3_ACCESS_KEY`, `MIGRATION_SNAPSHOT_S3_SECRET_KEY`, `SEARCH_EVENTS_S3_ACCESS_KEY`, `SEARCH_EVENTS_S3_SECRET_KEY` | не пустые и не `minioadmin` |
+| `AUTH_ENABLED`, `AUTH_ALLOW_ANONYMOUS_DEV`, `AUTH_KEY_PEPPER` | `true`, `false`, уникальный ключ ≥32 символов (PS-01) |
+| `SEARCH_EVENTS_HASH_QUERY_TEXT`, `PII_HASH_KEY` | `true`, уникальный ключ ≥32 символов (PS-03) |
+| `QDRANT_API_KEY` | обязателен при не-loopback `QDRANT_URL` (в т.ч. `http://qdrant:6333`) |
+| `CORS_ORIGINS`, `CORS_ALLOW_CREDENTIALS` | явный список без `"*"` (PS-02) |
+| `METRICS_TOKEN` | не пустой и не published-дефолт (PS-02) |
+| `GRAFANA_PASSWORD` | не пустой и не `admin` |
+
+Пул и таймауты задаются в `.env` через `POSTGRES_POOL_SIZE` (10), `POSTGRES_MAX_OVERFLOW` (20), `POSTGRES_POOL_TIMEOUT_SECONDS` (30), `POSTGRES_POOL_RECYCLE_SECONDS` (1800), `POSTGRES_POOL_PRE_PING` (true), `POSTGRES_CONNECT_TIMEOUT_SECONDS` (5), `POSTGRES_COMMAND_TIMEOUT_SECONDS` (30), `POSTGRES_STATEMENT_TIMEOUT_MS` (30000), `QDRANT_TIMEOUT_SECONDS` (10), `QDRANT_SEARCH_TIMEOUT_SECONDS` (1.5), `REDIS_SOCKET_TIMEOUT_SECONDS` (5), `REDIS_SOCKET_CONNECT_TIMEOUT_SECONDS` (2), `REDIS_HEALTH_CHECK_INTERVAL_SECONDS` (30), `REDIS_RETRY_ON_TIMEOUT` (true). Они применяются в `app/db/session.py`, `app/db/redis_client.py`, `app/search/qdrant_client.py`.
+
+Однострайниковые инсталляторы (`install.py` / `install.sh` / `install.ps1`, PS-15) генерируют все секреты CSPRNG автоматически; для ручного деплоя задавайте их через env или mounted secrets, не коммитя `.env`.
 
 ### Grafana dashboards (8)
 
@@ -533,9 +666,12 @@ Source: `app/observability/metrics.py`.
 uv run ruff check app/ tests/ scripts/      # lint
 uv run mypy app/                            # type checking
 uv run pytest                               # unit + integration + e2e
+python scripts/check_markdown_links.py      # relative markdown links (PS-19)
 ./scripts/run_dod_check.sh                  # MVP DoD (P-17)
 ./scripts/run_dod_check_critical.sh         # Critical DoD (C-14) + NFR
 ```
+
+CI (`.github/workflows/ci.yml`) runs lint, strict mypy, unit + contract + integration (fast) tests with a coverage gate, Python 3.11/3.12 matrix, `promtool check rules`, wheel smoke, supply-chain checks (`.github/workflows/security.yml`) and the relative-link check; full stack, e2e, chaos and nightly eval run in `.github/workflows/nightly.yml`.
 
 | Test type | Location | What it covers |
 |---|---|---|
@@ -563,20 +699,24 @@ uv run pytest                               # unit + integration + e2e
 │   ├── services/                # personalization, ab_testing, migration,
 │   │                            # shadow_traffic
 │   ├── eval/                    # nightly-eval (C-07)
+│   ├── workers/                 # maintenance scheduler + advisory locks (PS-17)
 │   ├── reconciler/              # outbox worker + dead-letter digest
 │   ├── observability/           # metrics, tracing (OTel)
 │   └── db/                      # session, models
 ├── alembic/versions/            # SQL migrations (async engine)
-├── monitoring/prometheus/       # prometheus.yml
-├── grafana/provisioning/        # datasources + 8 dashboards
+├── monitoring/prometheus/       # prometheus.yml + alerts.yml (PS-18)
+├── grafana/provisioning/        # datasources + 11 dashboards
 ├── eval/                        # eval datasets and scripts
-├── docs/                        # schema_drift.md and others
+├── docs/                        # observability.md, schema_drift.md and others
 ├── analitics/                   # ARCHITECT, ROADMAP, BACKLOG, *-PROMPTS
 ├── scripts/                     # infra_up/down, init_qdrant, seed_eval, dod_check
 ├── tests/                       # unit / integration / e2e / contract / chaos
-├── .github/workflows/           # CI (chaos weekly)
+├── .github/workflows/           # CI, nightly, security, release, PyPI/GHCR, installers
+├── install.py/.sh/.ps1          # one-file installers (PS-15)
+├── SECURITY.md                  # vulnerability disclosure and supply-chain policy (PS-19)
+├── CHANGELOG.md                 # release history (PS-12)
 ├── docker-compose.yml           # postgres + qdrant + redis + prometheus + grafana + app
-├── Dockerfile                   # shared image for api/reconciler/digest/jobs
+├── Dockerfile                   # shared image for api/workers/jobs
 ├── qdrant_collections.yaml      # documents collection config (ARCHITECT §17.1)
 ├── pyproject.toml               # dependencies (uv)
 ├── .env.example                 # all env variables with examples
@@ -611,6 +751,7 @@ uv run pytest                               # unit + integration + e2e
 | [`docs/schema_drift.md`](./docs/schema_drift.md) | Schema drift contract (PR-14) |
 | [`C03_IMPLEMENTATION_REPORT.md`](./C03_IMPLEMENTATION_REPORT.md) | Circuit breaker report (C-03) |
 | [`AGENTS.md`](./AGENTS.md) | Guideline for AI agents |
+| [`SECURITY.md`](./SECURITY.md) | Supported versions, private vulnerability disclosure, SLA, supply-chain controls |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release history and SemVer rules |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Contributor guide |
 
@@ -652,5 +793,5 @@ limitations under the License.
 
 **Made with ❤️ for hybrid search**
 
-[📈 Report Bug](../../issues) · [💡 Request Feature](../../issues) · [📚 Read the Docs](./analitics/ARCHITECT.md)
+[📈 Report Bug](https://github.com/Reider85/OriaHS/issues) · [💡 Request Feature](https://github.com/Reider85/OriaHS/issues) · [🔒 Security](./SECURITY.md) · [📚 Read the Docs](./analitics/ARCHITECT.md)
 

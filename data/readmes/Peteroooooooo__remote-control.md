@@ -15,12 +15,10 @@
     <img src="docs/images/badge-harmonyos.svg" alt="HarmonyOS NEXT 5.0+" />
   </p>
   <p><strong>开源、免账号的跨平台远程桌面、终端与 AI Agent 控制工具</strong></p>
-  <p>基于 Rust &amp; iroh · Windows / macOS / Linux 三端互控 · 4K / 144 fps / 4:4:4 · 多标签会话与多屏副窗<br />双向文件传输 · 虚拟屏 / 隐私屏 / Xbox 手柄 / 虚拟键鼠 · 插件或内置 EasyTier &amp; 自建中转</p>
+  <p>基于 Rust & iroh · Windows / macOS / Linux 三端互控 · 4K / 144 fps / 4:4:4 · 多标签会话与多屏副窗<br />双向文件传输 · 虚拟屏 / 隐私屏 / Xbox 手柄 / 虚拟键鼠 · 插件或内置 EasyTier & 自建中转</p>
   <p>
     <a href="https://github.com/Peteroooooooo/remote-control/releases/latest"><strong>下载最新版 (GitHub)</strong></a> ·
-    <a href="https://cnb.cool/peteroooooooo/remote-control/-/releases"><strong>国内镜像 (CNB)</strong></a>
-  </p>
-  <p>
+    <a href="https://cnb.cool/peteroooooooo/remote-control/-/releases"><strong>国内镜像 (CNB)</strong></a> ·
     <a href="https://peteroooooooo.github.io/remote-control/?lang=zh"><strong>在线预览 →</strong></a>
   </p>
   <picture>
@@ -31,35 +29,75 @@
 </div>
 
 > [!IMPORTANT]
-> **更新须知**：大版本迭代**不保证向后兼容**。升级时请将**所有桌面端、移动端及自建中转（`rc-relay`）同时更新到最新版本**，新旧混用可能导致连不上或断连。
+> **更新须知**：大版本**不保证向后兼容**，请将**桌面端、移动端及 `rc-relay`** 同步升级，避免混用断连。
 
 ---
 
 ## 核心特性
 
-- **高刷高清、三端互控**：Windows / macOS / Linux 互控，支持 H.264 / HEVC / HEVC 4:4:4，最高 4K 144 fps（支持 15–144 fps 档位；Windows 额外支持 Intel oneVPL/QSV 与内置 OpenH264 软编回退，软编自动帧率上限 30 fps）和 Opus / PCM24 系统音频（Windows 与 macOS 静音也可听；macOS 14.2+ 使用 Process Tap，旧版回退 ScreenCaptureKit）。
-- **多标签会话与多屏操作**：Windows / macOS / Linux 查看器均支持多标签会话隔离、单屏拖出为独立副窗与停靠回主窗、以及跨屏拉窗；提供最多 4 块虚拟屏（Windows 内置 SudoVDA 60–240Hz，macOS 原生虚拟屏）、按设备剪贴板同步开关、最多 16 个自定义本地快捷键透传、老板键与液态玻璃主题。
-- **隐私屏与远程解锁**：一键遮屏并锁定本地键鼠，支持连上自动开、断开自动锁屏（Windows 支持覆盖层与物理熄屏，macOS 支持独立遮屏覆盖，Linux 支持 `/sys/class/backlight` 背光调暗）。
-- **全端手机 / 平板导播台**：Android / iOS / HarmonyOS NEXT 控三端电脑，支持触控板（含长按右键）、直触、双指捏合缩放、软键盘避让缩放、外接键鼠 / 游戏鼠标、画中画、Apple Pencil、虚拟手柄与虚拟键鼠；Android 支持全屏胶囊避让侧边挖孔（[Android](docs/guides/android.md) · [iOS](docs/guides/ios.md)）。
-- **双向文件与文本传输**：全 6 端直传（公共中继不承载文件流量），支持断点续传、离线队列、接收确认与锁屏 / 撤权实时中断保护；Windows / macOS / Linux / Android 支持主动与被动剪贴板，按设备独立开关。
-- **Xbox 手柄**：Windows 被控支持 ViGEm Xbox 360 手柄与震动（最多 4 槽）；Windows / macOS / Android / iOS 支持实体手柄直通，Android / HarmonyOS NEXT 另有屏幕虚拟手柄。
-- **原生 AI Agent 与命令行**：一键安装 Skill，让 Claude Code / Codex 直接**看屏幕操控桌面软件**（Windows UIA3、macOS AX、Linux AT-SPI2 + Wayland/X11）或**远程跑命令、传文件**（含 Linux 无头版）。
-- **弱网稳定与 EasyTier 异地组网**：QUIC + BBRv3 端到端加密与动态 FEC 抗丢包；桌面端与 Android 提供 EasyTier 按需插件，iOS 与 HarmonyOS NEXT 内置，支持自建 EasyTier 中继、安全模式、`#pubkey=` 公钥固定与 IPv6 开关；另支持自建 `rc-relay` 多中继隔离同步与一键网络诊断。
+- **高刷画质与 HiFi 音频**：Win / macOS / Linux 互控，4K 144 fps、4:4:4 与 HiFi 无损（PCM24）。
+- **多标签与多屏体验**：多标签管理多台设备、单屏拆出为独立副窗，支持虚拟屏、隐私遮屏与远程解锁。
+- **手机 / 平板导播台**：[Android](docs/guides/android.md) / [iOS](docs/guides/ios.md) / 鸿蒙控三端电脑，支持触控板、直触、外接/虚拟键鼠与画中画。
+- **手柄与游戏支持**：支持 Xbox 360 手柄与震动回传，涵盖实体手柄直通及安卓 / 鸿蒙屏幕虚拟手柄。
+- **双向文件与剪贴板**：全 6 端端到端直传文件，支持断点续传、离线队列、按设备剪贴板同步与锁屏自动中断。
+- **AI Agent 与命令行**：一键装 Skill 接 Claude Code / Codex，远程终端、传文件，直接看屏操控桌面软件。
+- **弱网抗抖与灵活穿透**：直连优先，支持 EasyTier 组网与自建 `rc-relay`，QUIC + BBRv3 + 动态 FEC 抗弱网。
+
+---
+
+## 多种网络环境性能实测（全场景帧率领跑）
+
+> **全 5 阶段有效帧率稳居第一，弱网与跨境高延迟一骑绝尘**：在 10% 突发丢包与 150 ms 跨境场景下依然保持 **39.5–42.9 fps** 流畅输出，有效帧率达到 **Parsec 的 2.0×–2.1×**、**RustDesk 的 1.8×–5.2×**。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/bench-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/bench-light.svg" />
+    <img src="docs/images/bench-light.svg" width="840" alt="多种网络环境有效内容帧率实测对比" />
+  </picture>
+</p>
+
+<details>
+<summary>查看完整实测数据（含画面冻结占比、断网恢复耗时与复现参数 · 2026-12-30）</summary>
+
+表格数据格式为 **有效内容帧率 (fps) / 画面冻结占比**（每阶段 30 s，独立录屏光学逐帧解码）：
+
+| 测试场景（网络条件） | Remote Control | Parsec | RustDesk | Sunshine + Moonlight |
+| --- | :---: | :---: | :---: | :---: |
+| **LAN 基线**（0% 丢包 · 不限速） | **57.2** / 0.0% | 56.8 / 0.0% | 29.5 / 0.0% | 54.4 / 0.0% |
+| **轻度弱网**（8M · 5% 丢包 · 30ms） | **44.8** / 4.3% | 28.5 / 30.7% | 27.4 / **1.5%** | 9.1 / 81.7% |
+| **重度弱网**（6M · 10% 突发 · 40ms） | **39.5** / 10.9% | 19.7 / 58.4% | 21.6 / **10.5%** | 0.3 / 99.3% |
+| **跨境高延迟**（6M · 5% 丢包 · 150ms） | **42.9** / **9.7%** | 20.0 / 50.3% | 8.2 / 61.8% | 0.1 / 99.9% |
+| **2s 硬断网恢复**（12M · 30ms · 全断 2s） | **43.5** / 11.6% | 36.9 / 15.8% | 22.1 / **8.1%** | 0.2 / 99.4% |
+| **断网恢复耗时**（断网结束至首帧恢复） | 1.65 s | 1.12 s | **1.07 s** | 未恢复 |
+
+- **测试说明**：统一设 20 Mbps 上限用于检验带宽骤降时的自适应拥塞控制能力。**Moonlight** 为局域网定码率游戏串流设计、无动态 ABR，带宽低于设定码率时会出现持续冻结（手动调低码率可缓解）；**RustDesk** 已配置 `H.265` 与 `custom-fps=60`，实测 LAN 上限约 30 fps，但低延迟弱网冻结率与断网恢复表现优秀。本表衡量流畅度与抗卡顿，未计入 VMAF/SSIM 画质评分。
+- **测试拓扑**：被控端（Windows，运行 WinDivert 弱网注入）→ 独立物理主控端（Windows，Intel Arc QSV 60 fps 零拷贝录屏，全片 `ff_drop ≤ 3` 帧）。
+- **光学解码**：母片为 30 秒 1080p60 GPU 渲染动态画面，底边嵌入 19-cell Gray-code 帧号条与同步信标；4 款软件总光学解码率均 ≥ 95.0%。
+- **弱网参数**（固定随机种子 `seed=20261230`，每阶段 30 s）：
+  - `Stage 0`：无损局域网基线
+  - `Stage 1`：8 Mbps，5% 随机丢包，30 ms 延迟，120 ms 队列
+  - `Stage 2`：6 Mbps，10% 突发丢包（`burst=2`），40 ms 延迟，150 ms 队列
+  - `Stage 3`：6 Mbps，5% 随机丢包，150 ms 延迟，180 ms 队列
+  - `Stage 4`：10 s（12M / 30ms / 0%）→ 2 s 100% 断网 → 18 s（12M / 30ms / 2%）
+- **开源复现**：完整测试框架、WinDivert 弱网引擎、光学解码脚本与原始实测数据见 [remote-desktop-arena](https://github.com/Peteroooooooo/remote-desktop-arena)。
+
+</details>
 
 ---
 
 ## 与同类工具对比
 
-| 维度 | Remote Control | RustDesk | Sunshine / Apollo + Moonlight | UU 远程 |
-| --- | --- | --- | --- | --- |
-| **平台** | Win / macOS / Linux 互控；Android / iOS / HarmonyOS NEXT（仅主控） | 全平台（含网页版） | 全平台（Apollo 服务端仅 Win） | 全平台 |
-| **账号与收费** | 免账号 · 开源免费 | 免账号 · 开源（Pro 服务端收费） | 免账号 · 开源免费 | 需登录 · 闭源（高画质需 VIP） |
-| **连接方式** | 直连优先 · 插件/内置 EasyTier · 可自建中转 | 直连优先 · 公共中转或自建 | 局域网 / 自组网（无中转） | 官方多线中转，开箱即用 |
-| **画质与声音** | 4K 144 fps · 4:4:4 · Opus / PCM24 系统音频（无 HDR / 麦克风） | 120 fps · 4:4:4 · 支持 AV1 | 120+ fps · 4:4:4 · AV1 与真 HDR | 免费 30 fps（含麦克风）；VIP 4K 144 fps / HDR |
-| **多屏与隐私** | 三端多标签/多屏副窗；Win / macOS 虚拟屏；三端隐私屏（Linux 为背光） | 虚拟屏 + 隐私屏 + 多屏切换 | Apollo 自动建虚拟屏（支持 HDR） | 免费防窥屏；VIP 虚拟屏与副屏 |
-| **手机操控** | 导播台 + 触控板/直触；安卓/鸿蒙虚拟手柄与键鼠；iOS 画中画、Pencil 与实体手柄 | 全屏 + 触控板/直触 | 全屏；Artemis 支持触控板/直触 | 全屏 + 游戏键位（VIP 云键位） |
-| **手柄** | Xbox 360 + 震动（Win 被控；Win/macOS/Android/iOS 实体直通 + 安卓/鸿蒙虚拟手柄） | 不支持 | 原生多手柄（含 PS 陀螺仪）+ 虚拟手柄 | 免费实体与虚拟手柄 |
-| **AI / 命令行** | 原生 CLI（终端 / 文件 / 三端桌面 GUI 操控），可接 Claude Code / Codex | 无官方 CLI（社区第三方 MCP） | 无 | 内置 `uuyc-cli`（设备与终端） |
+| 维度                 | Remote Control                           | RustDesk                        | Sunshine / Apollo + Moonlight       | Parsec                                  | UU 远程                                       |
+| -------------------- | ---------------------------------------- | ------------------------------- | ----------------------------------- | --------------------------------------- | --------------------------------------------- |
+| **平台**       | 桌面三端互控；移动三端主控               | 桌面 + 安卓互控；iOS / 网页主控 | 桌面被控（Apollo 仅 Win）；全端主控 | Win / Mac 互控；Linux / 安卓 / 网页主控 | Win / Mac 互控（Linux 内测）；移动 / 网页主控 |
+| **账号与收费** | 免账号 · 开源免费                       | 免账号 · 开源（Pro 收费）      | 免账号 · 开源免费                  | 需登录 · 闭源（Warp 收费）             | 需登录 · 闭源（VIP 收费）                    |
+| **连接方式**   | 直连 · EasyTier · 自建中转             | 直连 · 公共 / 自建中转         | 局域网 / 自组网                     | P2P 直连（中转仅企业版）                | 官方商业中转                                  |
+| **画质与声音** | 4K 144 fps · 4:4:4 · HiFi              | 4K 120 fps · 4:4:4 · AV1      | 4K 120+ fps · 4:4:4 · AV1 / HDR   | 4K 高刷（Warp 含 4:4:4）                | 免费 1080p 30 fps · VIP 4K 144 / HDR         |
+| **多屏与隐私** | 多标签副窗 · 虚拟屏 · 隐私屏           | 多屏 · 虚拟屏 · 隐私屏        | Apollo 虚拟屏（含 HDR）             | 多屏 / 虚拟屏 / 隐私屏需 Warp           | 防窥屏免费 · 虚拟屏需 VIP                    |
+| **手机操控**   | 导播台 · 触控板/直触 · 虚拟键鼠/陀螺仪 | 全屏 · 触控板/直触             | 全屏（Artemis 含触控板）            | 仅安卓基础触控                          | 全屏 · 游戏键位（VIP 云键位）                |
+| **手柄**       | 实体直通 + 虚拟手柄（带震动）            | 不支持                          | 多手柄（含 PS 陀螺仪）+ 虚拟        | 多手柄 + 多人联机                       | 实体 + 虚拟手柄                               |
+| **AI / CLI**   | 原生 CLI + 桌面 GUI 操控                 | 无官方（社区 MCP）              | 无                                  | 无                                      | `uuyc-cli`（设备 / 终端）                   |
 
 > 注：基于 2026 年 12 月公开信息整理，有出入欢迎提 PR 或 Issue 纠偏。
 
@@ -67,51 +105,28 @@
 
 - 需要 **手机被控 / 网页版** 或上架商店套件 → 选 **RustDesk**。
 - 主要 **串流 3A 游戏**（真 HDR、AV1、PS 陀螺仪）→ 选 **Sunshine / Apollo + Moonlight / Artemis**。
+- 需要 **多人同控 / 好友本地联机**、数位板压感透传或网页端接入 → 选 **Parsec**。
 - 想要 **官方商业中转**、网游云键位、强反作弊网游兼容或麦克风回传 → 选 **UU 远程**。
-
----
-
-## 平台能力与目前局限
-
-| 能力 | Windows | macOS | Linux Desktop | Linux Headless | Android | iOS / iPadOS | HarmonyOS NEXT |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **角色** | 主控 + 被控 | 主控 + 被控 | 主控 + 被控 | 仅被控 / CLI | 仅主控 | 仅主控 | 仅主控 |
-| **最低系统** | Win10+ | macOS 13+（`shot` 14+） | Ubuntu 24.04（X11+Wayland）；legacy glibc 2.28（仅 X11） | glibc 2.28 | Android 10+（API 29，arm64） | iOS 16+（arm64） | HarmonyOS 5.0+（API 12，target 23，arm64） |
-| **编码（被控）** | H.264 / HEVC / 4:4:4（QSV / MF / OpenH264） | H.264 / HEVC / 4:4:4（Apple Silicon） | H.264 / HEVC | — | — | — | — |
-| **多标签 / 拆窗** | 支持 | 支持 | 支持 | — | — | — | — |
-| **虚拟屏（最多 4）** | 支持（SudoVDA） | 支持（原生虚拟屏） | 不支持 | 不支持 | 可请求 | 可请求 | 可请求 |
-| **隐私屏** | 覆盖层 / 物理熄屏 | 独立遮屏覆盖 | 仅背光（`/sys/class/backlight`） | 不支持 | 可切换 | 可切换 | 可切换 |
-| **锁屏解锁** | 支持 | 仅已登录锁屏（带限流） | helper 或进程内 PAM 回退 | — | 可发起 | 可发起 | 可发起 |
-| **手柄** | ViGEm（4 槽）+ 主控转发 | 仅主控转发 | 不支持 | — | 实体 + 虚拟 | 仅实体（最多 4） | 实体 + 虚拟 |
-| **AI 图形操控** | UIA3（`--bg` / `--vdisplay`） | AX（`shot` 14+，无 `--bg`） | AT-SPI2 + Wayland/X11（无 `--bg` / `--vdisplay`） | 不支持 | — | — | — |
-| **EasyTier** | 按需插件 | 按需插件 | 按需插件 | 不包含 | 按需插件（SHA-256 校验） | 内置 | 内置 |
-| **应用内更新** | 支持 | 支持（可写目录） | 禁用（走包管理） | 禁用 | 支持 | 不支持（IPA / AltStore） | 不支持（未签名 HAP） |
-
-- **通用边界**：暂不支持 Windows ARM64、网页版、AV1 / VP9 编码、真 HDR、麦克风回传、USB / 打印机转发、多人同控与远程开机；采用用户态输入，部分强反作弊网游可能拦截。
-- **macOS 差异**：不支持被控端虚拟手柄、FileVault 开机前与注销界面、物理屏远程 DPI 缩放、触摸注入与批量部署；`shot` 需 macOS 14+，Process Tap 静音采集需 macOS 14.2+（13+ 回退 ScreenCaptureKit）。
-- **Linux 差异**：桌面端需系统 FFmpeg 与图形库；无虚拟屏、物理熄屏与手柄转发（背光隐私屏不支持无背光外接显示器）；Wayland 仅单屏、纯文本剪贴板，输入仅限 GNOME / KDE。
-- **移动端差异**：iOS 暂无虚拟手柄与虚拟键鼠，切后台约 30 秒挂起，不支持 4:4:4 色彩模式；HarmonyOS NEXT 暂不支持游戏鼠标指针锁定、文件夹选择器、系统分享接收及被动剪贴板同步（支持显式粘贴控件）。
 
 ---
 
 ## 网络能力与自建中转
 
-| 网络环境 | 连接方式 |
-| --- | --- |
-| 同一局域网 / Wi-Fi | 局域网直连（1~5 ms；发现端口 `47821/UDP`，节点监听 `47820/UDP`） |
-| 家用宽带 / IPv6 或公网 IP | 直连 / 自动打洞 |
-| 公司、校园网等复杂网络 | **启用 EasyTier**（桌面/Android 插件，iOS/鸿蒙内置；Linux 无头版需手动组网） |
-| 仍不通、封死 UDP 或追求最稳线路 | **自建 `rc-relay` 中转**（`7843/UDP` 快速通道，被封自动切 TCP） |
+| 网络环境                  | 连接方式                                                          |
+| ------------------------- | ----------------------------------------------------------------- |
+| 同一局域网 / Wi-Fi        | 局域网直连（1~5 ms；端口 `47820`/`47821 UDP`）                |
+| 家用宽带 / IPv6 / 公网 IP | 直连 / 自动打洞                                                   |
+| 公司、校园网等复杂网络    | **启用 EasyTier**（桌面/安卓插件，iOS/鸿蒙内置）            |
+| 封死 UDP 或追求最稳线路   | **自建 `rc-relay` 中转**（`7843/UDP` 优先，自动切 TCP） |
 
 > [!TIP]
 > **跨网连不上？按顺序来：直接连 → 开 EasyTier → 自建中转**
 >
-> - **公共节点边界**：公共 n0 中继仅作发现与兜底，**绝不承载文件传输**（文件传输在 7 秒直连升级宽限后仍未直连或走自建中转时会拒绝或中断）。EasyTier 内置公共节点**只负责发现设备**，不能承载桌面画面或音频；若插件显示“已发现节点，0 个直连”，远控可能以 `no direct path (code 8)` 断开。
-> - **EasyTier 进阶配置**：各端填同一房间名和密码（或扫 `rcet1:` 二维码，限长 512 字符）。直连失败时可填入**自建 EasyTier 中继**，并支持安全模式、32 字节 Base64 `#pubkey=` 公钥固定（需配合安全模式使用）及 IPv6 开关。
-> - **最低延迟 / 全端通用**：自建 `rc-relay` 中转（见[第 5 节](#5-部署自建中转无法直连时必需)），多中继支持按延迟自动择优、故障切换及独立同步 worker（慢节点不再拖死健康中继）。
+> - **公共节点边界**：公共中继仅作发现与兜底，**不承载文件**；EasyTier 公共节点仅发现，不转发画面。
+> - **EasyTier 用法**：各端填同房间名和密码（或扫码），连不上可填**自建 EasyTier 中继**（支持安全模式）。
+> - **自建 `rc-relay`**：全端通用、延迟最低（见[第 5 节](#5-部署自建中转无法直连时必需)），多中继自动按延迟择优与故障切换。
 
-- **弱网与跨境优化**：QUIC + BBRv3 拥塞控制，优先保障控制与音频，动态 Reed-Solomon FEC 抗丢包。
-- **网络诊断**：**「设置 → 网络诊断」** 或 `remote-control doctor`（桌面端与移动端均支持），可检测 IPv6、防火墙、中转连通性与 Fake-IP 异常；桌面端额外检测 HTTP `Date` 时钟偏移（≥10 分钟）与分流出口异常。
+- **网络诊断**：**「设置 → 网络诊断」**或 `remote-control doctor`，排查 IPv6、防火墙、中转与代理。
 
 ---
 
@@ -121,22 +136,20 @@
 
 ### 1. 远程桌面（Windows / macOS / Linux）
 
-- **Windows**：下载 `remote-control.exe` 双击即用；控管理员窗口、UAC、`Ctrl+Alt+Del` 或锁屏需装后台服务（[第 3 节](#3-后台服务与常驻)）。
-- **macOS（13+）**：下载 `remote-control-macos-arm64.zip` 或 `remote-control-macos-x86_64.zip`，拖入「应用程序」；CI 支持固定自签名证书以在升级后保留 TCC 权限，权限与键位说明见 [macOS 指南](docs/guides/macos.md)。
-- **Linux（amd64 / arm64）**：提供 `remote-control-desktop_<ver>_<arch>.deb`（Ubuntu 24.04，X11 + Wayland）、`remote-control-desktop_<ver>_<arch>-legacy.deb`（Debian 11/12 & Ubuntu 20.04+，X11）与 `remote-control-headless_<ver>_<arch>.tar.gz`（纯终端与传文件），详见 [Linux 打包与选型](apps/remote-control/src/linux/PACKAGING.md)。
+- **Windows**：下载 `remote-control.exe` 双击即用；控 UAC / 锁屏需装后台服务（见[第 3 节](#3-后台服务与常驻)）。
+- **macOS（13+）**：下载对应架构 `.zip` 拖入「应用程序」，权限与键位见 [macOS 指南](docs/guides/macos.md)。
+- **Linux（amd64 / arm64）**：桌面端装 `.deb`，无头服务器用 `headless` 包，详见 [Linux 选型](apps/remote-control/src/linux/PACKAGING.md)。
 
-局域网自动发现，点「控制」即连；跨网复制连接码（或扫码），主控 `Ctrl+V` / `⌘V` 粘贴。常用设备点「记住」并设为「我的设备」即可免确认直连；大厅支持多标签会话开关与新窗口打开，工具栏提供单屏拖出/停靠、虚拟屏、缩放、拉窗与隐私屏。
+局域网自动发现点「控制」即连；跨网复制连接码或扫码，设为「我的设备」后可免确认直连。
 
 ### 2. 手机 / 平板控制电脑（Android / iOS / HarmonyOS NEXT）
 
-三端均可控 **Windows / macOS / Linux**（连 Mac 自动切换 Mac 键位）并双向传文件与文本：
-
-- **Android（10+，arm64）**：安装 `remote-control.apk`，支持导播台、离线扫码、触控板/直触、软键盘避让缩放、胶囊侧边挖孔避让、外接键鼠/游戏鼠标、虚拟手柄与虚拟键鼠（预设、自定义布局、轮盘、连发、陀螺仪、分享码），详见 [Android 指南](docs/guides/android.md)。
-- **iOS / iPadOS（16+）**：自签安装 `remote-control-ios-unsigned.ipa`，或在 AltStore / SideStore 添加官方源一键拉取重签（`https://github.com/Peteroooooooo/remote-control/releases/latest/download/altstore-source.json` / [CNB 源](https://cnb.cool/peteroooooooo/remote-control/-/releases/download/latest/altstore-source.json)）；支持导播台、Liquid Glass（iOS 26+）、画中画、Apple Pencil、原生多点触控、实体手柄直通与快捷指令，详见 [iOS 指南](docs/guides/ios.md)。
-- **HarmonyOS NEXT（5.0+ / API 12+，target 23，arm64）**：通过 DevEco Studio 或 HDC 自签安装 `remote-control-harmonyos-v<ver>-unsigned.hap`，支持导播台、多点触控、原生玻璃效果、外接键鼠、虚拟手柄、虚拟键鼠与内置 EasyTier。
+- **Android（10+）**：安装 `remote-control.apk`，支持游戏鼠标、虚拟手柄与键鼠，详见 [Android 指南](docs/guides/android.md)。
+- **iOS / iPadOS（16+）**：自签 `.ipa`，或在 AltStore 添加 [GitHub 源](https://github.com/Peteroooooooo/remote-control/releases/latest/download/altstore-source.json) / [CNB 源](https://cnb.cool/peteroooooooo/remote-control/-/releases/download/latest/altstore-source.json)（[iOS 指南](docs/guides/ios.md)）。
+- **HarmonyOS NEXT（5.0+）**：通过 DevEco Studio 或 HDC 自签安装 `.hap`，内置 EasyTier。
 
 > [!TIP]
-> **Android 外接键鼠 & 游戏鼠标**：3D 游戏视角与菜单默认**自动切换**；视角转不动时在控制中心点 **「游戏鼠标」** 或按 `Ctrl+Alt+Shift+G` 接管；短按 `Esc` 传给电脑，**长按 `Esc` 1 秒**强制释放指针。
+> **Android 游戏鼠标**：3D 视角与菜单自动切换；失灵时按 `Ctrl+Alt+Shift+G` 接管，**长按 `Esc` 1 秒**释放指针。
 
 <p align="center">
   <img src="docs/images/android-hub.png" width="760" alt="Android 电脑导播台" />
@@ -144,7 +157,7 @@
 
 <p align="center">
   <img src="docs/images/android-gamepad.png" width="376" alt="Android 屏幕虚拟手柄" />
-  &nbsp;
+   
   <img src="docs/images/android-kbm.png" width="376" alt="Android 虚拟键鼠" />
   <br />
   <sub>左：屏幕虚拟手柄（Xbox 360，支持震动与自定义布局） · 右：虚拟键鼠（FPS / MMO 预设、轮盘、连发、陀螺仪与分享码）</sub>
@@ -152,18 +165,13 @@
 
 ### 3. 后台服务与常驻
 
-- **Windows**：**「设置 → 后台服务 → 安装」**（管理员），支持开机自启、关窗常驻与管理员窗口 / 锁屏 / UAC 控制（锁屏仅限「我的设备」），配置在 `%APPDATA%\remote-control`。
-- **macOS**：开启 **「登录后自动上线」**（或 `remote-control set boot on`）写入 LaunchAgent 菜单栏常驻，关闭大厅窗口时自动隐藏 Dock 图标，数据在 `~/Library/Application Support/remote-control`；已登录锁屏支持远程解锁（需辅助功能、「我的设备」），不支持 FileVault 开机前与注销界面。
-- **Linux**：桌面端支持 XDG Autostart、托盘与 `remote-control host` / `systemd --user`；锁屏解锁内置同 UID 的进程内 PAM 回退，也可运行 `remote-control install-unlock-helper` 安装 root systemd helper；无头服务器使用 `headless` 包。
+- **Windows**：**「设置 → 后台服务 → 安装」**（管理员），支持开机自启、锁屏与 UAC 控制。
+- **macOS**：开启**「登录后自动上线」**（LaunchAgent 常驻菜单栏），支持已登录锁屏远程解锁。
+- **Linux**：桌面端支持自启与托盘，可选 `install-unlock-helper` 支持锁屏解锁；服务器用 `headless` 包。
 
 ### 4. AI Agent 与 CLI
 
-主控端 **「设置 → AI 集成 → 配置 AI Skills → 安装」**，Claude Code / Codex 即可跨电脑干活：
-
-- **直接操控桌面软件（Win / macOS / Linux 桌面被控）**：远程看屏、读控件树并直接**点击、打字、滚轮、切窗口**（Windows 服务支持锁屏/无屏；macOS 需已解锁桌面，`shot` 需 macOS 14+，无 `--bg`；Linux 基于 AT-SPI2 + Wayland/X11，无 `--bg` 与 `--vdisplay`）。
-- **远程命令行与传文件（全桌面与 Linux 无头版）**：开远程终端、跑命令、双向传文件/文件夹。
-
-安全机制：「我的设备」免确认，其他设备首次弹窗确认后 10 分钟空闲免重复（锁屏或断开失效）；默认普通权限并记日志，`--admin` 仅限 Windows 服务 +「我的设备」（可 `remote-control set ai-admin off` 禁用）。
+主控端 **「设置 → AI 集成 → 配置 AI Skills → 安装」**，即可让 Claude Code / Codex 控桌面或跑命令：
 
 ```powershell
 # 1. 直接操控桌面界面（Win / macOS / Linux 桌面被控）
@@ -181,29 +189,27 @@ remote-control cp .\src laptop:Desktop --exclude target # 传文件或文件夹�
 <details>
 <summary>查看全部 CLI 命令</summary>
 
-| 命令 | 作用 |
-| --- | --- |
-| `remote-control` / `lobby` | 打开大厅窗口（仅桌面端） |
-| `devices` | 列出设备及在线状态（Win / macOS 支持 `--key` / `--scan` / `--json`） |
-| `view <设备>` | 直接打开指定设备的远程桌面窗口（仅桌面端） |
-| `code` | 生成一次性连接码 `rc1…`（Win / macOS，`--json`）；主控 `--batch` 生成批量码（`--ttl` / `--max-devices` / `--revoke`） |
-| `shell <设备>` | 远程交互式终端（Win PowerShell / macOS zsh / Linux 登录 shell） |
-| `exec <设备> "<命令>"` | 远程执行命令（`--cwd` / `--shell` / `--stdin` / `-f` / `--timeout 120` / `--detach` / `--max-output` / `--json`；`--admin` 仅 Win） |
-| `cp <源> <目标>` | 传文件/文件夹（`--exclude` / `--max-size`；`--admin` 仅 Win，远程侧 `设备:路径`） |
-| `windows <设备>` | 列出远程窗口（`--filter` / `--wait` / `--json`） |
-| `shot <设备> [输出路径]` | 远程截屏（默认 JPEG，`--hwnd` / `--monitor` / `--region` / `--max-width` / `--quality` / `--format`；`--vdisplay` 非 Linux） |
-| `ui <子命令> <设备>` | 远程操控界面（`tree` / `invoke` / `set-value` / `click` / `type` / `key` / `scroll` / `focus`；`--bg` 仅 Win，`--vdisplay` 非 Linux） |
-| `vdisplay [--key] <子命令>` | 管理本机虚拟屏（Win / macOS：`status` / `add` / `list` / `close`；驱动 `install` / `uninstall` 仅 Win） |
-| `deploy --config <文件>` | 按 `deploy.toml` 初始化配置并安装服务（仅 Win，支持 `--key` / `--no-service`） |
-| `set [--key] <设置> <值> …` | 修改本机设置（Win / macOS），见[第 6 节](#6-命令行配置与批量部署批量部署仅-windows-被控端) |
-| `install-service` / `uninstall-service` / `restart-service` | 安装 / 卸载 / 重启后台服务（仅 Win，管理员；`install-service` 支持 `--allow`） |
-| `service-status` | 查看后台服务状态（仅 Win） |
-| `install-unlock-helper` / `uninstall-unlock-helper` | 安装 / 卸载锁屏解锁助手（仅 Linux 桌面端，`pkexec` / root） |
-| `doctor` | 网络诊断（仅桌面端，Linux 无头版不含） |
-| `update` | 检查并安装更新（`--check` / `-y`，Win 与可写 macOS `.app` 自动替换） |
-| `id [--key]` / `host` | 显示设备 ID / 无窗口后台在线 |
-
-> 注：Windows 需写 `remote-control.exe` 完整路径；Linux 不含 `code`、`vdisplay`、`set`、`deploy` 与 Windows 服务子命令（`devices` 无参数、`update` 仅提示走包管理）；Linux 无头版另不含 `lobby`、`view`、`doctor` 与 `install/uninstall-unlock-helper`，但仍可作为主控调用 `windows` / `shot` / `ui` 操控远程桌面。
+| 命令                                                              | 作用                                                                                                                                                      |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `remote-control` / `lobby`                                    | 打开大厅窗口（仅桌面端）                                                                                                                                  |
+| `devices`                                                       | 列出设备及在线状态（Win / macOS 支持 `--key` / `--scan` / `--json`）                                                                                |
+| `view <设备>`                                                   | 直接打开指定设备的远程桌面窗口（仅桌面端）                                                                                                                |
+| `code`                                                          | 生成一次性连接码 `rc1…`（Win / macOS，`--json`）；主控 `--batch` 生成批量码（`--ttl` / `--max-devices` / `--revoke`）                        |
+| `shell <设备>`                                                  | 远程交互式终端（Win PowerShell / macOS zsh / Linux 登录 shell）                                                                                           |
+| `exec <设备> "<命令>"`                                          | 远程执行命令（`--cwd` / `--shell` / `--stdin` / `-f` / `--timeout 120` / `--detach` / `--max-output` / `--json`；`--admin` 仅 Win）     |
+| `cp <源> <目标>`                                                | 传文件/文件夹（`--exclude` / `--max-size`；`--admin` 仅 Win，远程侧 `设备:路径`）                                                                 |
+| `windows <设备>`                                                | 列出远程窗口（`--filter` / `--wait` / `--json`）                                                                                                    |
+| `shot <设备> [输出路径]`                                        | 远程截屏（默认 JPEG，`--hwnd` / `--monitor` / `--region` / `--max-width` / `--quality` / `--format`；`--vdisplay` 非 Linux）                |
+| `ui <子命令> <设备>`                                            | 远程操控界面（`tree` / `invoke` / `set-value` / `click` / `type` / `key` / `scroll` / `focus`；`--bg` 仅 Win，`--vdisplay` 非 Linux） |
+| `vdisplay [--key] <子命令>`                                     | 管理本机虚拟屏（Win / macOS：`status` / `add` / `list` / `close`；驱动 `install` / `uninstall` 仅 Win）                                       |
+| `deploy --config <文件>`                                        | 按 `deploy.toml` 初始化配置并安装服务（仅 Win，支持 `--key` / `--no-service`）                                                                      |
+| `set [--key] <设置> <值> …`                                    | 修改本机设置（Win / macOS），见[第 6 节](#6-命令行配置与批量部署)                                                                                          |
+| `install-service` / `uninstall-service` / `restart-service` | 安装 / 卸载 / 重启后台服务（仅 Win，管理员；`install-service` 支持 `--allow`）                                                                        |
+| `service-status`                                                | 查看后台服务状态（仅 Win）                                                                                                                                |
+| `install-unlock-helper` / `uninstall-unlock-helper`           | 安装 / 卸载锁屏解锁助手（仅 Linux 桌面端，`pkexec` / root）                                                                                             |
+| `doctor`                                                        | 网络诊断（仅桌面端，Linux 无头版不含）                                                                                                                    |
+| `update`                                                        | 检查并安装更新（`--check` / `-y`，Win 与可写 macOS `.app` 自动替换）                                                                                |
+| `id [--key]` / `host`                                         | 显示设备 ID / 无窗口后台在线                                                                                                                              |
 
 </details>
 
@@ -223,18 +229,19 @@ volumes:
   rc-relay:
 ```
 
-1. 放行 `7843/TCP`、`7843/UDP`（中转与 UDP 快速通道）和 `7842/UDP`（NAT 打洞）。
-2. 从 `docker logs rc-relay` 或 `docker exec -it rc-relay ui`（支持 `--demo` 预览与 `n` / `c` / `r` / `d` / `u` 快捷键）复制中转码 `rcr1…`，填进各端 **「设置 → 自建中转」**。
-3. 家宽 / 树莓派部署见 [家宽自建中转说明](docs/guides/home-relay.md)，自定义域名与证书见 [apps/rc-relay/README.md](apps/rc-relay/README.md)。
+1. 放行 `7843/TCP`、`7843/UDP`（中转与快速通道）和 `7842/UDP`（NAT 打洞）。
+2. 从 `docker logs rc-relay` 或 `docker exec -it rc-relay ui` 复制 `rcr1…` 填进**「设置 → 自建中转」**。
+3. 家宽 / 树莓派见 [家宽自建中转说明](docs/guides/home-relay.md)，自定义域名见 [apps/rc-relay/README.md](apps/rc-relay/README.md)。
 
    <img src="docs/images/relay-tui.png" alt="自建中转 TUI" />
 
-### 6. 命令行配置与批量部署（批量部署仅 Windows 被控端）
+### 6. 命令行配置与批量部署
 
-面向多台 Windows 被控电脑的**零确认批量装机、远程改配置/换中转与一键批量升级**，完整指南见 [批量部署与远程运维](docs/guides/remote-deploy.md)（基础 `set` 及 `set boot` 同样适用于 macOS）。
+支持 **Win / macOS / Linux** 批量装机、远程改配置、换中转与升级，完整命令见 [批量部署指南](docs/guides/remote-deploy.md)。
 
-- **图形界面**：主控运行 `remote-control set fleet on` 开启「远程运维与批量部署」，导出 `deploy.toml`（或复制 PowerShell 命令）发给目标电脑执行即可自动装服务并加入列表，双端免确认。
-- **命令行部署**：
+- **图形界面**：**「设置 → 高级 · 批量部署与运维」**内选目标系统（Win / macOS / Linux 桌面或无头）并勾选权限。
+- **一键装机**：复制生成的 PowerShell / 终端命令到目标机执行即入组（Win 另支持导出 `deploy.toml`）。
+- **命令行**（Windows 示例，全平台详细命令见上方指南）：
 
 ```powershell
 # 主控端：生成批量码 rcb1…（默认 24 小时 / 50 台，范围 1–720 h / 1–5000 台，随时 --revoke 作废）
@@ -245,23 +252,23 @@ remote-control set relay rcr1… public off host-only on allow <主控批量码>
 remote-control install-service
 ```
 
-> 批量加入为**单向授权**（被控不能反控主控）；制作系统母盘时请勿打包 `%APPDATA%\remote-control\device.key`。
+> 批量加入为**单向授权**；制作系统母盘时请勿打包 `%APPDATA%\remote-control\device.key`。
 
 <details>
 <summary>查看 <code>set</code> 参数速查与 <code>.bat</code> 模板</summary>
 
-| 设置 | 值 | 说明 |
-| --- | --- | --- |
-| `relay` | `rcr1…` | 加入自建中转（可重复填写，自动择优） |
-| `allow` | `rcb1…` / `rc1…` / 64 位 ID | 推荐 `rcb1…` 批量码（同网跨网自动加入）；设备 ID 仅开本机免确认 |
-| `revoke` | 64 位 ID 或 `rc1…` | 撤销主控权限并立即断开 |
-| `public` / `lan` | `on` / `off` | 公网辅助连接 / 局域网发现 |
-| `name` | 名称（`""` 用计算机名） | 设备名称 |
-| `language` | `auto` / `zh` / `en` | 界面语言 |
-| `boot` / `lock` / `awake` | `on` / `off` | 开机自启（macOS 同步 LaunchAgent）/ 锁屏控制 / 插电防休眠（后两项需 Win 服务） |
-| `host-only` | `on` / `off` | 仅被控模式（隐藏主控入口） |
-| `fleet` | `on` / `off` | 显示 / 隐藏批量部署与远程配置入口 |
-| `ai-admin` | `on` / `off` | 允许 AI / CLI `--admin` 提权（默认开启，需 Win 服务） |
+| 设置                            | 值                                | 说明                                                                           |
+| ------------------------------- | --------------------------------- | ------------------------------------------------------------------------------ |
+| `relay`                       | `rcr1…`                        | 加入自建中转（可重复填写，自动择优）                                           |
+| `allow`                       | `rcb1…` / `rc1…` / 64 位 ID | 推荐 `rcb1…` 批量码（同网跨网自动加入）；设备 ID 仅开本机免确认             |
+| `revoke`                      | 64 位 ID 或 `rc1…`             | 撤销主控权限并立即断开                                                         |
+| `public` / `lan`            | `on` / `off`                  | 公网辅助连接 / 局域网发现                                                      |
+| `name`                        | 名称（`""` 用计算机名）         | 设备名称                                                                       |
+| `language`                    | `auto` / `zh` / `en`        | 界面语言                                                                       |
+| `boot` / `lock` / `awake` | `on` / `off`                  | 开机自启（macOS 同步 LaunchAgent）/ 锁屏控制 / 插电防休眠（后两项需 Win 服务） |
+| `host-only`                   | `on` / `off`                  | 仅被控模式（隐藏主控入口）                                                     |
+| `fleet`                       | `on` / `off`                  | 显示 / 隐藏批量部署与远程配置入口                                              |
+| `ai-admin`                    | `on` / `off`                  | 允许 AI / CLI `--admin` 提权（默认开启，需 Win 服务）                        |
 
 将 `部署.bat` 与 `remote-control.exe` 放在同一文件夹，右键「以管理员身份运行」：
 
@@ -278,8 +285,8 @@ pause
 
 ## 更新与许可
 
-- **应用内自动更新（GitHub + CNB 双源）**：Windows、Android、macOS 支持 **「设置 → 检查更新」** 或 `remote-control update`（macOS 非 App Translocation 且可写时就地替换，否则手动覆盖）。
-- **手动升级**：Linux 覆盖安装 `.deb` 或替换 `.tar.gz`；iOS 重签 `.ipa` 或用 AltStore / SideStore 源一键更新；HarmonyOS NEXT 重签 `.hap`。
+- **自动更新（GitHub + CNB）**：Win / macOS / Android 支持应用内更新或 `remote-control update`。
+- **手动升级**：Linux 覆盖 `.deb` / `.tar.gz`；iOS 走 AltStore 或重签 `.ipa`；鸿蒙重签 `.hap`。
 - AGPL-3.0 许可证，见 [LICENSE](LICENSE)。社区交流：[QQ 群](https://qm.qq.com/q/lFZXQWzKuW) · [Telegram 群](https://t.me/+ajbWIp_ct8kwNzc0) · [LINUX DO 讨论帖](https://linux.do/t/topic/3382510)。
 
 ## 代码签名政策（Code signing policy）

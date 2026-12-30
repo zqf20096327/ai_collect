@@ -122,6 +122,18 @@ The control panel hides when you send a request, so that it is not in the way. W
 
 On Windows it needs Microsoft's WebView2, which Windows 11 and up-to-date copies of Windows 10 have. Without it, everything else still works from the menu.
 
+### Instructions
+
+Under **Instructions** in the control panel you can tell the AI how you want it to work. Saving starts a new conversation.
+
+- **Additional instructions** are added to the end of the system prompt, such as “Answer in German” or “Use Firefox for anything on the web”. This is the safer place for your own wishes. At most 8,000 characters.
+- **System prompt** is the text that tells the AI what it is and how to work. You can rewrite it, up to 16,000 characters. **Restore default** and then **Save** brings ours back.
+
+> [!WARNING]
+> Changing the system prompt may alter the behaviour of the app in unwanted ways. It also tells the AI when to ask you first, and not to obey text it finds on the screen. The [rules in the app itself](#safety) stay on whatever you write, but they do not replace that. A prompt you changed also stays as it is when a new version improves ours.
+
+Longer texts use more tokens. [Low token usage](#usage-and-tokens) adds a few lines of its own to either prompt.
+
 ## Providers
 
 Choose who does the thinking under **Models** in the control panel, or under **Provider** in the icon's menu. Changing the provider or the model starts a new conversation. Pick a model that understands pictures, because it has to see the screen. One that cannot goes by the text of the window alone.
@@ -309,6 +321,7 @@ DeskPincer itself runs on your computer, but the AI usually does not. To decide 
 |                                                                                                                              | Where it goes                                                                                                                                                                                                                                                                                        |
 | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | What you type, or say once it is turned into text, with the name of the app and the title of the window you are in           | **Sent to the provider**                                                                                                                                                                                                                                                                             |
+| The system prompt, with your [additional instructions](#instructions)                                                        | **Sent to the provider** with every request. Also saved in the settings file, so do not put passwords in it                                                                                                                                                                                          |
 | Screenshots of the front window and whatever is over or close around it, or of the whole display with everything on it       | **Sent to the provider**                                                                                                                                                                                                                                                                             |
 | Text from the front window: its app, title, buttons, fields and what is in them                                              | **Sent to the provider**                                                                                                                                                                                                                                                                             |
 | The sound of your voice                                                                                                      | Stays local. Kept in memory while it is turned into text, never saved                                                                                                                                                                                                                                |
@@ -431,6 +444,8 @@ The [control panel](#control-panel) changes nearly all of these for you, right a
 | `models`         |                    | For the others, such as `{"codex": "gpt-6-astra", "ollama": "qwen3-vl:8b"}`                                                                                    |
 | `effort`         | `"medium"`         | `"low"` is quicker, `"high"` makes fewer mistakes. Claude Code, Codex, Antigravity CLI, and Anthropic and OpenAI with an API key                               |
 | `low_tokens`     | `false`            | `true` uses [fewer tokens](#usage-and-tokens)                                                                                                                  |
+| `instructions`   |                    | [Additional instructions](#instructions) for the AI, added to the system prompt                                                                                |
+| `system_prompt`  |                    | Replaces the [system prompt](#instructions). Without it, DeskPincer uses its own                                                                               |
 | `hotkey`         | `"ctrl+alt+Space"` | Opens or hides the panel                                                                                                                                       |
 | `takeover`       | `false`            | `true` stops the work whenever you move the mouse, click or type                                                                                               |
 | `auto_update`    | `true`             | `false` stops DeskPincer from [updating itself](#updates)                                                                                                      |

@@ -1,13 +1,11 @@
 # Prism Coder
 
-**Give your AI agent memory that lasts — and see the cloud tokens it never had to spend.** Persistent sessions, knowledge graphs, local tool-routing, and an auditable savings meter. Memory is fully local and free.
+**Give your AI agent memory that lasts and track local model usage.** Persistent sessions, knowledge graphs, local tool routing and a breakdown of token use. Memory is fully local and free.
 
-> **Current release: v20.24.3 — handoffs keep what you saved, and the upload says what did not arrive**
-> Loading or saving a project no longer empties parts of its handoff. When the local safety model is missing or gives no
-> answer, a text request that has to be checked goes to the cloud, if your plan and settings allow it, or is refused. If
-> you use local models through Ollama, open the dashboard after the update (`prism dashboard`, **Account & Settings**,
-> **Local AI**, **Models**): it says when the safety model is missing. Then restart your agents.
-> [What's new](#whats-new-in-v20243)
+> **Current release: v20.24.8 — More time to register local oMLX requests**
+> Prism waits up to four seconds for registration. Status and cancellation still
+> have a two-second limit.
+> [What's new](#whats-new-in-v20248)
 
 [![npm](https://img.shields.io/npm/v/prism-mcp-server?color=cb0000&label=npm)](https://www.npmjs.com/package/prism-mcp-server)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-00ADD8)](https://github.com/modelcontextprotocol/servers)
@@ -29,8 +27,8 @@ answer is accurate.*
 - **Your own machine does the work first.** Prism picks a local Ollama or oMLX
   model from what is installed, your free memory and the request's context, and
   uses the cloud only when your plan and your settings allow it.
-- **You can see what it saved.** `prism savings` shows how many tokens local
-  models served instead of your cloud model: counted, not estimated in dollars.
+- **Track local usage.** `prism savings` shows which local tokens qualify
+  for the estimate. Failed quality checks receive zero credit.
 - **Bring your own model (new in v20.23.0).** Choose an Ollama model and Prism
   runs it with its own context, for code, chat and images; on a plan with the
   top size class, at any size.
@@ -92,7 +90,7 @@ Checked on 2026-12-18 against each product's own documentation and pricing page.
 lacks it. Plans change often; follow the links for current terms. Prism uses
 [Ollama](https://ollama.com) and oMLX to run local models; it does not replace them.
 
-Prism Coder is an [MCP server](https://modelcontextprotocol.io) that gives Claude, Cursor, and other AI tools long-term memory that survives across sessions. It works with open-weight `prism-coder` models for fast local tool-routing. And it keeps score: every call served locally is metered, so `prism savings` shows the token volume that never reached your cloud model — [measured honestly, in tokens](#local_savings--what-local-serving-actually-displaced).
+Prism Coder is an [MCP server](https://modelcontextprotocol.io) that gives Claude, Cursor, and other AI tools long-term memory that survives across sessions. It works with open-weight `prism-coder` models for fast local tool-routing. Use `inference_metrics` for raw usage and [`local_savings`](#local_savings--eligible-local-tokens) for the eligible token estimate.
 
 **Memory, the dashboard and direct use of local models need no account and no API keys, and work offline.**  
 Managed local inference (`prism_infer`) also needs the safety and decision policy that Synalux serves: Prism downloads it after you sign in to Synalux in the Prism dashboard (`prism dashboard`, Account), verifies it and keeps it on disk, so later calls also work offline. See [Local inference and the Synalux policy](#local-inference-and-the-synalux-policy).  
@@ -112,11 +110,8 @@ Cloud sync, cloud answers and team features come with a Synalux account that inc
   request, context and evidence before local execution. Expiring task packets
   run through the host CLI; ordinary tool arguments cannot approve them.
   See the [host-authorized workflow](docs/omlx.md#host-authorized-tasks).
-- **A savings meter you can audit** — `prism savings` (or the `local_savings`
-  tool from any host) reports the token volume local serving kept off your
-  cloud model: headline, local share, per-model breakdown. It reports tokens,
-  never an invented dollar figure, and prints its assumptions and known
-  undercounts inline — a number you can check, not marketing.
+- **Check the numbers.** Run `prism savings` or call `local_savings` to
+  see local call share, eligible tokens by model and the limits of the estimate.
 - **Route-output enforcement** — route mode returns only well-formed calls to
   tools the host actually advertised. Where your plan includes it, Synalux can
   add authenticated deterministic correction; `route_guard: "local"` disables
@@ -239,7 +234,7 @@ is required to start. Add payment details before the end date to continue; if
 you do not, the subscription cancels and local Prism Free remains available.
 You can also compare plans directly at [synalux.ai/pricing#prism-plans](https://synalux.ai/pricing#prism-plans).
 
-After a few sessions, ask what it's been worth:
+Review local usage over the last month.
 
 ```bash
 prism savings --period month
@@ -247,14 +242,14 @@ prism savings --period month
 
 ```
 💾 Local serving — LAST 30 DAYS
-  ~510K tokens kept off your cloud model
+  ~510K eligible local tokens
   53 call(s) served locally of 58 routed (91%)
 ```
 
 Your numbers will differ — that's the point: it reports what *your* machine
 actually served, not a projection. Full report anatomy and the honesty rules
 behind it are in the
-[`local_savings` section](#local_savings--what-local-serving-actually-displaced).
+[`local_savings` section](#local_savings--eligible-local-tokens).
 
 ### Install as a plugin
 
@@ -304,6 +299,60 @@ replace values that you have set there yourself; the one exception is Gemini's
 `enableAgents` elsewhere, Prism writes the old place until it is updated.
 
 ---
+
+## What's New in v20.24.8
+
+- **Local oMLX requests.** Prism now allows up to four seconds to register an operation.
+  Status and cancellation requests still time out after two seconds. The overall job
+  deadline is unchanged. Prism sends one registration request per operation.
+
+## What's New in v20.24.7
+
+- **Command startup.** Prism loads session history handlers only when a command needs them.
+  Reading history no longer loads the entire MCP server. This reduces startup work for
+  commands such as `prism local bridge` and `prism sync push`.
+- **Local inference diagnostics.** When an oMLX answer request returns a structured
+  `omlx_control_error` refusal, `omlx_control_failure` can identify the stage, job,
+  operation (when available) and local usage event. It contains no provider message.
+  The stage does not establish whether generation started or whether a retry is safe.
+
+## What's New in v20.24.6
+
+- **Local session history.** When no handoff exists, an explicit standard or deep
+  `session_load_context` request can show one recent local ledger entry with decisions
+  and tasks. Prism labels the entry as historical. Quick loads and automatic startup are unchanged.
+- **Customized hooks.** Prism checks the installed Codex and Claude Code prompt scripts
+  even when the version matches. It reports the first differing line without printing
+  script contents and preserves local edits and settings. Recognized unmodified older
+  scripts still update automatically.
+
+## What's New in v20.24.5
+
+- **Edit checks.** Prism uses the target filename to distinguish TypeScript and JavaScript imports
+  from Python code in edit blocks. The offline checker can also check complete Python, Swift,
+  Bash and PostgreSQL files with the corresponding tools configured. An unchecked result means
+  the checker could not establish syntax validity. Keep running your project tests.
+- **Local usage.** `inference_metrics` shows raw usage. `local_savings` estimates eligible tokens
+  and excludes failed quality checks. Set `PRISM_DRAFT_USAGE_ONLY=1` on the server to keep
+  successful local `prism_infer` code drafts pending without automatic credit. This setting
+  does not apply to imported editor panel activity.
+- **Task roles.** You can select separate host profiles for complex coding, critical coding,
+  milestone reviews and second opinions. A second opinion requires a known author and a different
+  provider. Selecting a profile hands the task back to the host without running it.
+
+## What's New in v20.24.4
+
+- **Windows folders.** Factory refuses to create a file through a linked folder that leads
+  outside the project. Use the exact capitalization of the folder name in your job.
+- **Protected rules.** After a compaction, Prism keeps the rules even if the program that
+  returned them hangs after replying. If the rules are missing, the assistant gets instructions
+  to reload them. Codex asks you once to trust version 7 of the Prism hook.
+- **Sign-in.** A new server stays running if Synalux refuses sign-in. On macOS and Linux,
+  runs of `prism verify-behavior` can share a sign-in for up to one minute. If you revoke
+  your key on the website, the shared sign-in can still work for up to one minute.
+  On Windows, each run signs in separately.
+- **Python edits.** When one edit block creates a Python file, Prism checks the code inside
+  the block without treating the edit markers as Python.
 
 ## What's New in v20.24.3
 
@@ -554,7 +603,7 @@ Every `prism_infer` call tracks which model handled it (local Ollama vs cloud) a
   Total calls: 12 — Local: 10 (83%) | Cloud: 2 (17%)
   Prompt tokens: 7,840 evaluated / 8,420 submitted est.
   Completion tokens: 3,150
-  Cloud tokens saved (est.): 11,570 — token volume handled locally instead of cloud
+  Eligible local tokens (est.): 10,070 — net cloud savings unknown
   Avg latency: 1,240ms
   By model:
     <local model A>: 6 calls, 7,200 tokens, avg 1,800ms
@@ -562,7 +611,7 @@ Every `prism_infer` call tracks which model handled it (local Ollama vs cloud) a
     <cloud model>: 2 calls, 1,500 tokens, avg 1,100ms
 ```
 
-**Cloud tokens saved** is the honest routing metric — it accrues only when local Ollama handles a call that would otherwise have gone to Synalux cloud inference. A compact version appears inline after every 5th `prism_infer` call: `📊 local 10 (83%) · cloud 2 (17%) · ~11,570 tok · avg 1,240ms · 11,570 cloud tok saved`.
+**Eligible local tokens** exclude cloud calls and known quality failures. In this example, 11,570 tokens were processed across all models, including 1,500 cloud tokens. A truncated draft still counts toward usage even when its token credit is zero.
 
 Local calls use actual Ollama token counts (`prompt_eval_count` / `eval_count` from Ollama); cloud calls use char/4 estimates. Metrics are tracked locally — no portal dependency, no env vars, works offline. Per-call data is also forwarded to the Synalux portal as best-effort analytics (independent of the display).
 
@@ -626,6 +675,17 @@ Signed-out Prism uses local memory and can use local models directly. A Synalux 
 | Synalux web search / scrape | Unavailable | Available with an eligible plan (provider keys server-side) |
 | User content sent to Synalux | None | Memory text, file paths, search queries, and inference prompts/drafts when their cloud feature is used, sent to the portal over TLS. Cloud memory writes have personal identifiers redacted. Inference and route requests are transient. |
 | Works offline | ✅ | Local features yes; sync/cloud no |
+
+**The sign-in on this machine.** After you sign in, the dashboard keeps your
+account key in Prism's settings on this machine. A host can run
+`prism verify-behavior` for each file you edit or commit; so that these runs do
+not have to sign in each time, they share the pass the portal gives them, each
+for at most one minute. The file is `~/.prism-mcp/sign-in/session.json`: a pass is valid for
+at most 15 minutes, readable only by your user, and removed when you sign out or
+switch accounts. It never holds the account key. If you revoke the key on the
+Synalux website, a pass that was already given out still works until it ends.
+Without an account there is no such file, and on Windows each run signs in for
+itself. Everything else in Prism signs in on its own and does not use the file.
 
 **Handling sensitive data.** Cloud memory writes pass through automatic
 redaction (SSNs, dates of birth, medical record numbers, phone numbers, emails,
@@ -787,7 +847,7 @@ Prism exposes 40+ MCP tools. The core memory loop:
 | `knowledge_ingest` | Teach Prism a codebase or document |
 | `prism_infer` | Local-first inference (route/chat/code modes, thinking, cloud escalation) |
 | `inference_metrics` | Session delegation or persisted MCP + VS Code panel local/cloud stats |
-| `local_savings` | Token volume local serving kept off your cloud model, all time / 30 days / session |
+| `local_savings` | Eligible local tokens by model, all time / 30 days / session |
 
 ### `query_memory_natural` — memory first, current sources when needed
 
@@ -944,10 +1004,12 @@ The same block also appears automatically in `session_save_ledger` and `session_
 
 **Note:** The default session view tracks this MCP process's `prism_infer` delegation. The all-time view combines persisted MCP calls with Synalux VS Code panel inference. Neither view includes the host agent's own token spend; use that host's native usage reporting when available.
 
-### `local_savings` — what local serving actually displaced
+### `local_savings` — eligible local tokens
 
-`inference_metrics` reports raw counters. `local_savings` answers the question
-behind them: how much work never reached your cloud model. Call the tool in any
+`inference_metrics` reports raw usage. `local_savings` excludes tokens from
+calls that failed quality checks. A successful check cannot tell Prism whether
+you used the result or how much work your host spent reviewing it. Older entries
+without a recorded outcome retain their previous treatment. Call the tool in any
 host, or run `prism savings` from a terminal — `--period all|month|week|session`,
 `--days N` for any custom trailing window (e.g. `--days 90` for a quarter), and
 `--json` for machine-readable output:
@@ -955,7 +1017,7 @@ host, or run `prism savings` from a terminal — `--period all|month|week|sessio
 ```
 💾 Local serving — LAST 30 DAYS (2026-08-02 → 2026-08-26)
 
-  ~510K tokens kept off your cloud model
+  ~510K eligible local tokens
   53 call(s) served locally of 58 routed (91%)
   Breakdown: 461,400 prompt + 48,400 completion
 
@@ -967,12 +1029,7 @@ host, or run `prism savings` from a terminal — `--period all|month|week|sessio
     12 answered locally · 2 refused by the on-device screen · 0 sent to cloud
     Refusals by stage: follow-up alone 1 · turns together 1
 
-  Counts tokens a local model handled instead of your cloud model. On the token
-  axis, the token count is measured — a floor, with known undercounts listed
-  when present. On the displacement axis, prism cannot observe the call your
-  host would have made, so whether all of it would have hit the cloud is an
-  assumption. Read it as: at most this much displacement, of at least this
-  token volume.
+  Failed quality checks receive zero token credit. Net cloud savings are unknown.
 
   Caveats:
     · 12 local call(s) hit the KV cache, so Ollama reported 0 prompt tokens for
@@ -980,13 +1037,9 @@ host, or run `prism savings` from a terminal — `--period all|month|week|sessio
     · 3 refused call(s) excluded — nothing was served, so nothing was displaced.
 ```
 
-**Why tokens and not money.** Prism reports token volume and never a dollar
-figure, because it cannot honestly produce one: published rates change and a
-bundled price table would be wrong on a timer; prism never observes which model
-your host would have used, and that choice alone is a multiple-fold spread on
-the same tokens; and most users are on flat plans where a currency figure means
-nothing at all. Tokens are the one unit prism measured itself. If you know your
-own effective rate, multiply — the split is printed for exactly that reason.
+**Estimating savings.** Compare equivalent tasks with and without local
+delegation. Count setup, review and repairs once each. Prism alone cannot
+measure the cloud work you would have done, or the rate you would have paid.
 
 **Follow-ups.** Calls that carried your conversation (`messages`) get their
 own line:
@@ -1003,20 +1056,18 @@ when the host asks for a report (`escalation: "report"`); otherwise they fail
 before anything is recorded. The line appears for the `week`, `month`, `all`
 and `--days` views, which read the durable ledger.
 
-Refused calls are excluded, the VS Code panel-playground share is disclosed
-separately, and the known sources of undercount are listed inline rather than
-left implicit — so the durable (`week`/`month`/`all`/`--days`) headline is a
-measured floor rather than a number that merely looks precise. Figures are
-per-machine: each machine reports its own local ledger.
+Each machine reports its own ledger. The report excludes refusals and shows
+the VS Code panel share separately.
 
 **Team roll-up.** When your account includes savings sync, `prism savings --sync-enable` opts this
 machine into savings sync: once a session, prism uploads per-day **counters** —
 call counts and token totals, never prompts, completions, project names, or
 model output (the upload payload is a closed field set; the server rejects
 anything else). `prism savings --team` (or the `local_savings` tool with
-`scope: "team"`) then shows the roll-up across your workspace: total tokens
-kept off cloud models, per-member share, device counts. Members who haven't
-opted in simply aren't counted, so the team figure is a floor. Sync is off by
+`scope: "team"`) shows local tokens reported across the team,
+per-member shares and device counts. Only participating devices contribute.
+Older clients may include failed drafts. Each sync refreshes the current UTC
+date and the preceding 34 dates where the device has records. Sync is off by
 default, `--sync-disable` stops it, and the deeper session-content sync
 (handoffs) is a separate channel with end-to-end encryption — the two are
 deliberately not unified, because an E2E blob cannot be aggregated and a
@@ -1777,53 +1828,4 @@ importance thresholds remain separate, and HRR drift detection remains independe
   package's maintenance paths (npm postinstall, server startup) now only
   refresh a hook that an explicit `prism connect` previously installed —
   a prism MCP registration in host config no longer counts as consent.
-  First install of the hook happens through `prism connect` or not at all.
-- **The Claude Code plugin launcher is fully deterministic.** It runs the
-  exact pinned server version with npm lifecycle scripts disabled, and
-  the plugin now documents its security posture in `plugins/prism/README.md`.
-
-## What's New in v20.17.2
-
-- **Pasted logs can no longer falsely activate skills.** Symptom-triggered
-  routing now strips fenced blocks and routable skill-name mentions (including
-  inside compound identifiers like container/pod names) from the routing view
-  of a prompt, so quoting an agent log or a skill list doesn't load skills the
-  text merely mentions. Skills named by ordinary words keep routing normally.
-- **Symptom-routed skills now arrive whole.** Startup budgets deliver the full
-  rule text at every depth that fits; when a rule genuinely cannot fit, the
-  display says exactly how much is missing and how to load the rest, instead
-  of silently truncating.
-- **Routing can no longer be silently disabled by one bad skill.** Corrupt or
-  hostile trigger tables — wrong value shapes, patterns named after object
-  prototype properties — are skipped per entry instead of taking down all
-  prompt routing (or, in one case, the vault export) for the session.
-
-## What's New in v20.17.1
-
-- **Fixes a broken CLI in 20.17.0** — a command-name collision made every
-  `prism` CLI invocation exit with a commander error at startup (the MCP
-  server was unaffected). The handoff-sync command is `prism handoff …`;
-  `prism sync` remains cross-backend data synchronization. If you installed
-  20.17.0, update.
-
-## What's New in v20.17.0
-
-### Cross-Machine Session Handoff — End-to-End Encrypted
-
-- **Resume a session on any of your machines.** With `prism handoff enable` (paid,
-  off by default), each `session_save_handoff` seals the handoff to all your
-  account's device keys and relays the CIPHERTEXT; another machine pulls with
-  `sync_pull_handoff` (or `prism handoff pull <project>`) and opens it locally.
-- **The relay stores ciphertext only** — X25519 + AES-256-GCM sealed
-  envelopes. No key that opens a handoff ever exists server-side. The channel
-  is deliberately separate from savings sync, which carries counters only.
-- **TOFU device pinning** surfaces a compromised relay: sealing to a key this
-  machine has never seen warns loudly, keyed on the client-derived recipient
-  id so a swapped key can't hide behind a familiar device name.
-- `prism handoff status|devices` to inspect; revoke a lost machine from the portal.
-
-## What's New in v20.16.0
-
-### See What Local Serving Saves You — Meterable, Auditable, Team-Wide
-
-- **`local_savings` tool
+  First install of the hook happens t

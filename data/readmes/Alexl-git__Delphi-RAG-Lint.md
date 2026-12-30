@@ -16,7 +16,7 @@
 > or "I wish it could...".
 
 **Code intelligence for Delphi: explains, checks, documents and refactors your projects.**
-It keeps an index of your code (796 lint rules, 468 on by default, 166 auto-fixable), and AI assistants and the IDE ask that index instead of grepping.
+It keeps an index of your code (890 lint rules, 433 on by default, 168 auto-fixable), and AI assistants and the IDE ask that index instead of grepping.
 Pure Object Pascal at runtime -- no Python, Node, or Rust. No cloud AI.
 
 **Use it as:** CLI tool &middot; LSP server (Zed / VS Code) &middot; MCP server (Claude / Cursor) &middot; RAD Studio 13 plugin.
@@ -72,7 +72,7 @@ drag-lint is also a 2-way field repository, on top of the four groups above. One
 ## Who it is for
 
 - **RAD Studio 13 users:** the IDE plugin.
-- **Older Delphi versions:** [DL Console](docs/wiki/dl-console.md) runs every command without the IDE.
+- **Older Delphi versions:** [DL Console](docs/wiki/dl-console.md) runs every command without the IDE. [Which components does my old program use?](docs/wiki/Which-components-does-my-old-program-use.md)
 - **VS Code and other editors:** the [language server](docs/wiki/lsp.md) and the [VS Code extension](docs/wiki/vscode-extension.md).
 - **AI assistants:** the MCP server and the command line, see [AI-USAGE](docs/AI-USAGE.md).
 
@@ -172,7 +172,7 @@ findings (here: clean).
 `lifecycle`, `event-wiring`, `architecture`, `protocol-trace`,
 `crosses-boundary`, `shown-where`, `exception-paths`, `consumers`,
 `feeds-from`, `lands-where`, `round-trip` (one grid field, client -> pipe ->
-server -> SQL and back; `--mode data-flow` draws only where the value goes, 1.69), `path`, `implementors`, `value-origin`, `value-use`,
+server -> SQL and back; `--mode data-flow` draws only where the value goes, 1.69; since 2.11 a step under a condition says `only when ...`, and what the request rules out is left out with one note), `path`, `implementors`, `value-origin`, `value-use`,
 `class-diagram`, `sequence`, `control-flow`, `sent-not-handled`,
 `dependency-matrix`, `main-sequence`, `architecture-delta` (what changed in the unit dependencies between two indexes; `--db` the after index, `--counterpart-db` the before index), `risk` (complexity x missing coverage, from `import-coverage`), `hotspots` (a treemap of units by size, coloured by complexity) `change-coupling` (units that change together in the version-control history; `--since <rev|YYYY-MM-DD>`, `--min-support N`), `container-map` and `field-journey` (1.65), and since 1.66 `table-relations` (the ER page of the field repository: foreign keys, stored relations, lookups), `form-data-map` (one form or data module: datasets, sources, master-detail, bound controls, lookups), `findings-map` (a treemap of lint findings per unit; `--mode severity`, `--to <older lint-all.json>` for new / fixed) , `thread-map` (thread entries and the UI, globals and DI resolves they reach) and `datamodule-map` (one data module: its components by role, who binds / calls each, links to other modules, unused components marked; 1.67). `knowledge-map` (2.9) lists the units at risk because few people have changed them: people per unit from the git or hg history, units with a single owner with the most used one first, `--if-leaves "<person>"`, `--no-names`, `--html`. `value-origin` shows where the value
 of a field, unit variable, property, parameter or function result comes from
@@ -251,6 +251,9 @@ lookups). Produced by
 
 ## Quick start
 
+**No project at hand?** Try the commands on the demo program [demos/OrderDesk](demos/OrderDesk/README.md): the same
+small order desk with faults and repaired, with a table of the faults.
+
 ### Install: the setup or the zip
 
 `drag-lint-setup-<version>.exe` on the [Releases page](https://github.com/Alexl-git/Delphi-RAG-Lint/releases)
@@ -293,7 +296,7 @@ the three must agree (see the DOCS-IN-SYNC rule in `CLAUDE.md`).
 | What is wrong with this file? | `drag-lint lint <U.pas>` |
 | ...with the whole project? | `drag-lint lint-all --db <db>` |
 | ...only on what changed since a revision? | `drag-lint lint-all --db <db> --changed-since <rev>` (git or hg; refuses with exit 2 instead of guessing: unknown revision, no working copy) |
-| Record that a finding was reviewed | `drag-lint allow <U.pas> --fix-line <L> --fix-rule <id> --apply` (re-stamp after re-reading: add `--reason "REVIEWED <yyyy-mm-dd> <why>"`; one quoted string, never split at a comma). A stale marker is re-hashed in place with `--fix-rule review-marker-stale --fix-line <marker line>` (reason kept, REVIEWED stamp dropped). |
+| Record that a finding was reviewed | `drag-lint allow <U.pas> --fix-line <L> --fix-rule <id> --apply` (re-stamp after re-reading: add `--reason "REVIEWED <yyyy-mm-dd> <why>"`; one quoted string, never split at a comma); exit 1 when lint reports no such finding on the line. A stale marker is re-hashed in place with `--fix-rule review-marker-stale --fix-line <marker line>` (reason kept, REVIEWED stamp dropped). |
 | Repair what the linter can repair | `drag-lint lint-all --db <db> --fix` (preview), then `--fix --apply` |
 
 > **An explicit `--db` must exist.** If any path you pass is not there, the verb
@@ -345,8 +348,8 @@ the three must agree (see the DOCS-IN-SYNC rule in `CLAUDE.md`).
 > `[]` --, `ancestors`, `descendants`, `context`, `call-path`, `reverse-calltree`); `2` = usage
 > error, an unknown `callgraph --format`, or a `--db` that is missing or at an OLD SCHEMA (also a
 > manifest-resolved list whose every database is stale) -- nothing was answered; `3` = FATAL,
-> including a stdout pipe the reader closed early (`| head`), so a truncated run never reads as
-> clean. `lint` / `lint-all` use the opposite polarity: `1` = findings survived (`--fail-on`).
+> or a stdout pipe the reader closed early (`| head`): one plain sentence on stderr (2.11), and never 0, so a truncated run never reads as
+> clean. `10` (2.12) = one of the DLLs of the program (tree-sitter, a grammar, sqlite3) is missing, damaged or of the wrong kind: stderr names the file, stdout is empty, no window opens. `lint` / `lint-all` use the opposite polarity: `1` = findings survived (`--fail-on`).
 > A source file that exists but cannot be opened (locked by another process, no access) is skipped and named on stderr (`drag-lint: notice: unreadable-files -- SKIP <path>: ...`; notice row `unreadable-files`); the other files are linted, and a run that would exit 0 exits 2.
 > A rule that raises an exception (2.7) costs only its own findings for that unit, in `lint`, `lint-all`, `lint-project`, the language server and the MCP server. stderr says `rule <id>: skipped for <file> (<class>: <message>)`, and the `--json` array holds a `rule-skipped-error` row marked `"kind": "notice"`. Every other rule reports, and a run that would exit 0 exits 2. Out of memory, a broken database, an index that is too old and unreadable settings still end the run. A rule that runs over its time budget (`rule_time_budget_ms`) on a file makes the run incomplete in the same way (2.8): the count line ends ` -- incomplete: N rule(s) not finished in time on M file(s): <rules>`, stderr names the rules, the `--json` array holds a `rule-skipped-budget` row per file (`"kind": "notice"`, `skipped_rules`, `"incomplete": true`), SARIF has `invocations[0].properties.incomplete`, and a run that would exit 0 exits 2.
 >
@@ -438,7 +441,9 @@ Add `--json` to any query for machine-readable output.
 success and when nothing is found. Notes and progress go to stderr. A usage error or a refusal leaves stdout empty, the
 message on stderr and the exit code. With `--output <file>` the answer is in the file and stdout stays empty. A verb that has no answer of its own writes one of two documents: `drag-lint/not-found/1` (nothing found, with the `message`),
 `drag-lint/cli-result/1`
-(a text answer, its lines in `lines`). New document names: `drag-lint/cycles/1` (`cycles --json`; `--format json` keeps
+(a text answer, its lines in `lines`). A change refused under `--apply` (2.12, exit 1 or 2) is the exception to the empty
+stdout: `drag-lint/apply-result/1` with `"applied": false` and `refused` (`code`, `reason`); `rename`, `safe-delete`,
+`extract-method` and `find-unit` answer a written change with the same schema and `"applied": true`. New document names: `drag-lint/cycles/1` (`cycles --json`; `--format json` keeps
 the bare array), `drag-lint/cycles-plan/1`, `drag-lint/find-deadcode/1`, `drag-lint/pp-profile/1`,
 `drag-lint/uses-report/1`, `drag-lint/index/1`, `drag-lint/resolve-dbs/1` (`resolve-dbs --project` that names no index).
 `find-callees --json` rows also carry `file` and `line` of the call. `lsp` and `serve` are not affected.
@@ -731,8 +736,8 @@ which is how the playbook got its current form.
 > is a tiny compiling two-unit cycle, with the exact `--edges` / `--causes` /
 > `--plan` output drag-lint produces for it captured verbatim in
 > [REPORT.md](docs/examples/circular-uses-demo/REPORT.md). (`circular-uses` is
-> also a built-in lint rule, **on by default**, so `lint-project` flags cycles
-> automatically.)
+> also a built-in lint rule, off by default since 2.13; `--enable circular-uses`, or
+> its id under `enabled` in `drag-lint-lint.json`, switches it on.)
 
 Then propose and apply the
 cleanup, **verified by the compiler** so it never breaks the build:
@@ -748,7 +753,7 @@ drag-lint uses-fix MyUnit.pas --project MyApp.dproj --db myapp.sqlite --apply   
 > `.dcu` (masking a real error) or abort on an RTL dependency. Treat
 > `cycles`/`uses-audit` as **advisory** (they pinpoint candidates, and the index
 > can miss refs like `set` types), and **always do a full project build** after
-> `--apply` (revert from `.bak` if it fails). Reliable bulk cleanup needs
+> `--apply` (revert from the newest `.bak` if it fails; an older one is never overwritten). Reliable bulk cleanup needs
 > full-project-build verification, not per-unit compiles.
 
 ### A cycle report, generated not written
@@ -811,8 +816,8 @@ timeout, or written but not verified; 2 error -- a write or build failed part-wa
 project not changed, or the rollback failure is named), or bad flags (`--part all` applies
 Part A then Part B in one run). A group the engine cannot cut
 mechanically is refused with a named reason, never guessed at. A class the consumer constructs goes through a New<TX> pointer next to its base class (constructor inversion, since 1.44); a site outside its whitelist refuses `ctor-inversion-surface`. `--ctor-wide` (off by default) widens that whitelist for a hub-shaped group such as data modules a worker owns; it can lift sites without cutting the cycle. The IDE offers it under
-*Uses & Dependencies*, on the Uses & Deps tab's *Circular uses* section, and on a
-`circular-uses` finding in the Structure window; details on the wiki page
+*Uses & Dependencies*, on the Uses & Deps tab's *Circular uses* section, and on the
+Diagnostics row of the Structure window; details on the wiki page
 [Circular Uses Report (cycles + fix plan)](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Circular-Uses-Report-cycles-fix-plan).
 
 Longer walkthrough: [wiki -- Circular Dependency Report](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Circular-Dependency-Report).
@@ -912,7 +917,7 @@ drag-lint sql --db myapp.sqlite --limit 5 \n  --query "SELECT kind, COUNT(*) AS 
 
 # a lint rule of your own: one SELECT in a file, its rows are findings (docs/wiki/own-rules.md)
 drag-lint rule-check own-class-member-count.dlrule.json --db myapp.sqlite
-# rules that came with a project run on your machine only after this (--dry-run names them, --revoke takes it back)
+# rules that came with a project, or changed since, run on your machine only after this (--dry-run names them, --revoke takes it back)
 drag-lint rule-allow --db myapp.sqlite
 ```
 
@@ -1009,7 +1014,7 @@ Or add it to your MCP config by hand (e.g. `~/.claude/claude_desktop_config.json
 }
 ```
 
-56 tools are then available to Claude: `find_symbol`, `find_callers`,
+57 tools are then available to Claude: `find_symbol`, `find_callers`,
 `get_symbol_doc`, `get_context_bundle`, `rename_symbol`, `run_compile_check`,
 and more (see [MCP tools](#mcp-tools-56) below).
 
@@ -1064,20 +1069,20 @@ step 3), or build it from source:
 <!-- dl:registry:begin feature-summary -->
 | Group | Features | Wiki |
 |---|---:|---|
-| [Indexing](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#indexing) | 24 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#indexing) |
-| [Search and navigation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#search-and-navigation) | 45 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#search-and-navigation) |
-| [Linting](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#linting) | 178 (+ 796 rules, 166 fixable) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#linting) |
+| [Indexing](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#indexing) | 26 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#indexing) |
+| [Search and navigation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#search-and-navigation) | 46 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#search-and-navigation) |
+| [Linting](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#linting) | 195 (+ 890 rules, 168 fixable) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#linting) |
 | [Documentation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#documentation) | 18 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#documentation) |
-| [Refactoring and code generation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#refactoring-and-code-generation) | 32 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#refactoring-and-code-generation) |
+| [Refactoring and code generation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#refactoring-and-code-generation) | 37 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#refactoring-and-code-generation) |
 | [Component conversion](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#component-conversion) | 26 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#component-conversion) |
-| [Graphs and reports](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#graphs-and-reports) | 51 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#graphs-and-reports) |
+| [Graphs and reports](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#graphs-and-reports) | 52 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#graphs-and-reports) |
 | [Diagrams and charts](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#diagrams-and-charts) | 9 (+ 47 questions) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#diagrams-and-charts) |
 | [Compiler integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#compiler-integration) | 17 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#compiler-integration) |
 | [Database and Firebird](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#database-and-firebird) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#database-and-firebird) |
 | [Editor integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#editor-integration) | 40 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#editor-integration) |
 | [Maintenance and diagnostics](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#maintenance-and-diagnostics) | 62 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#maintenance-and-diagnostics) |
-| [Uses and Dependencies](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#uses-and-dependencies) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#uses-and-dependencies) |
-| [Documentation and guides](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#documentation-and-guides) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#documentation-and-guides) |
+| [Uses and Dependencies](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#uses-and-dependencies) | 3 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#uses-and-dependencies) |
+| [Documentation and guides](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#documentation-and-guides) | 3 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#documentation-and-guides) |
 <!-- dl:registry:end feature-summary -->
 
 The table is generated from the feature registry (`features\`); the one-line-per-feature
@@ -1096,6 +1101,7 @@ workspace symbols, so those two are drag-lint only.
 It also answers one vendor-prefixed extension, `draglint/hoverBundle`: given a
 document position it returns the hover markdown, the structured hover model
 (the shape `hover --format json` emits) and the caller rows, in a single reply.
+More than 200 rows are cut to those a card can show (`callersCut`: true).
 The RAD Studio plugin uses it so a tooltip costs one warm request instead of a
 hover round trip plus three `drag-lint.exe` spawns that each re-opened indexes
 the server already had open. Any other client can ignore it; a server that
@@ -1184,22 +1190,22 @@ https://github.com/Alexl-git/Delphi-RAG-Lint/wiki and carry no `.md` suffix.)
 
 | Command | What it does | Notable flags |
 |---|---|---|
-| `index <path>` | Index a folder tree (a Library-type scan); every index run ends with the `prop-types` stage, which stores the declared type of each bare re-published property (`published property Text;`) from its declaring ancestor; `--target-compiler <ver|auto>` names the Delphi the preprocessor describes (VER<N>0 / CompilerVersion / RTLVersion; default: the `--project` .dproj's ProjectVersion -- for `index --all` each section's own .dproj, also in `--jobs` children -- then the installed RAD Studio, then 37), and the library path, platform list, IDE Environment Variables and `$(BDS)` come from that Delphi's BDS key, so units only its Search Path names join the closure (key not installed: 37.0 and a one-line note; `--json` on `index --project` ends with `library_path`, see [the wiki page](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/target-bds-library-path)) | `--db`, `--watch [--interval N]`, `--library-db <lib.sqlite>` (cross-DB resolution; also binds a value receiver typed by name, e.g. `S.Read` with `S: TStream`; a manifest section may opt in with `"libraryResolve": true`, default false), `--wait-library <min>` / `--require-library` (a manifest section that opts in with `libraryResolve` probes its platform library BEFORE the walk and prints `library: <path> (<platform>) READY|NOT READY -- <why>`; not ready = continue and say the run is pending, wait up to <min> minutes, or exit 2), `index --project` refuses (exit 2) a .dproj that lies under a library-section root and a library database (`library-*.sqlite`, or one a library section names) as its `--db`, naming the path and the fix, `--resolve-only`, `--dir <path>` (same as the positional path), `--use-ignore` (the default; kept so old scripts parse). **Exit 1 when any file failed to store** (an `ERROR` line on stderr names it; the file keeps its old rows) and, for `index --all`, when any section failed `--library-db` with a path that is no file (a folder, a missing file) is refused, exit 2, nothing written (1.69.1); `none` = no library; every other verb refuses a folder there too. |
+| `index <path>` | Index a folder tree (a Library-type scan); every index run ends with the `prop-types` stage, which stores the declared type of each bare re-published property (`published property Text;`) from its declaring ancestor; `--target-compiler <ver|auto>` names the Delphi the preprocessor describes (VER<N>0 / CompilerVersion / RTLVersion; default: the `--project` .dproj's ProjectVersion -- for `index --all` each section's own .dproj, also in `--jobs` children -- then the installed RAD Studio, then 37), and the library path, platform list, IDE Environment Variables and `$(BDS)` come from that Delphi's BDS key, so units only its Search Path names join the closure (key not installed: 37.0 and a one-line note; `--json` on `index --project` ends with `library_path`, see [the wiki page](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/target-bds-library-path)) | `--db`, `--watch [--interval N]`, `--library-db <lib.sqlite>` (cross-DB resolution; also binds a value receiver typed by name, e.g. `S.Read` with `S: TStream`; a manifest section may opt in with `"libraryResolve": true`, default false), `--wait-library <min>` / `--require-library` (a manifest section that opts in with `libraryResolve` probes its platform library BEFORE the walk and prints `library: <path> (<platform>) READY|NOT READY -- <why>`; not ready = continue and say the run is pending, wait up to <min> minutes, or exit 2), `index --project` refuses (exit 2) a .dproj that lies under a library-section root and a library database (`library-*.sqlite`, or one a library section names) as its `--db`, naming the path and the fix, `--resolve-only`, `--codepage <number|system>` (the code page of old source files, `1251` for example; the project can declare it once, see [the wiki page](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/source-code-page); `info --code-pages` lists such files), `--dir <path>` (same as the positional path), `--use-ignore` (the default; kept so old scripts parse). **Exit 1 when any file failed to store** (an `ERROR` line on stderr names it; the file keeps its old rows) and, for `index --all`, when any section failed `--library-db` with a path that is no file (a folder, a missing file) is refused, exit 2, nothing written (1.69.1); `none` = no library; every other verb refuses a folder there too. |
 | `index <path> --resolve-only` | Re-derive call edges, ancestry, helper targets and purity verdicts from the parses the index ALREADY holds, skipping the walk entirely. The cheap remedy when `resolver_fingerprint` reports stale edges: no stored parse became wrong, so re-parsing buys nothing. It writes edges INSIDE that one index only -- no cross-store edge is ever a `call_edges` row; a library-bound call is recorded by qualified NAME on `refs.external_target`, and only when a library store is open for the run (`--library-db`, or the section's manifest key `libraryResolve`, default off). `refs.receiver_type_text` records the receiver's declared type either way. **The walk is skipped, so nothing checks that the sources still match:** a file edited since its parse is withheld, and with the whole-DB clear it ends with NO call edges or member accesses until a plain `index` re-parses it (YADF, 3 edited files: 1810 -> 760 edges; the plain run restores them). A plain `index` after a resolver change re-derives every edge too and has no such gap; prefer it unless the walk itself is the cost. **It walks nothing, so it never marks a re-parse finished:** after a fingerprint change or a killed `--rebuild`, `indexer_fingerprint` and `rebuild_in_progress` stay as they are, and the run names the file count a plain `index` still owes (it re-parses those, good parses kept). A run killed in its calls pass, every file already current, IS promoted | `--db` |
 | `index ... --stall-exit-min <min>` | A long stage prints `NO PROGRESS` after 15 minutes with a standing counter and `LOW MEMORY` under 512 MB free; both only print. With this flag, a counter that stands still for `<min>` minutes (a quarter of that when RAM is critical) ends the run with exit 8 (exit 9 when RAM is critical) and a `STALLED` line; a moving counter is never stopped, however slow. The open transaction rolls back. Set it above the longest counter-less step (use 60 on a library index). |
-| `index --project <file.dproj>` | Index one project's **compile closure** -- members, transitively used project-local units, sibling `.dfm`, `{$I}` includes. A second `index` on a database another run is writing exits 2 at once (`<db>.indexing.lock`; `--dry-run` writes nothing and takes no lock). The scope is printed capped at 20 paths plus the count; `--dry-run` lists every one and indexes nothing | `--dry-run`, `--watch`, `--build-config <name>` (parse the project against this build config instead of its ACTIVE one: the `.dproj` `Config` marker, else the `delphilsp.json` defines); accepts a `.dproj`, `.dpr` or `.dpk`; a positional project file beats the `project` key of `.drag-lint.json`, an explicit `--project` beats both |
+| `index --project <file.dproj>` | Index one project's **compile closure** -- members, transitively used project-local units, sibling `.dfm`, `{$I}` includes. A second `index` on a database another run is writing exits 2 at once (`<db>.indexing.lock`; `--dry-run` writes nothing and takes no lock). The scope is printed capped at 20 paths plus the count; `--dry-run` lists every one and indexes nothing | `--dry-run`, `--watch`, `--build-config <name>` (parse the project against this build config instead of its ACTIVE one: the `.dproj` `Config` marker, else the `delphilsp.json` defines); accepts a `.dproj`, `.dpr` or `.dpk` (without a `.dproj` the search path, defines and aliases come from its `.cfg` / `.dof`); a positional project file beats the `project` key of `.drag-lint.json`, an explicit `--project` beats both |
 | `index --scan-libraries-win` / `--scan-libraries-all` | Index the IDE's registered Library + Browsing paths (Win32+Win64, or every platform incl. Posix/iOS/Android/OSX) | `--dry-run` |
 | `index --all` | Index every section of the named-DB manifest (`drag-lint.json`) | `--only <Sec1,Sec2>`, `--platform win32\|win64`, `--jobs <n>`, `--dry-run [--json]`, `--build-config <name>` (project sections only) |
 | `index --all --fresh` | Rebuild every platform library from scratch: one child engine per platform, in parallel, each building `<db>.fresh` beside the live DB, swapped in only on success (old kept as `<db>.before-fresh`); preflight refuses a held DB, checks disk and RAM | `--platform <p>`, `--sequential`, `--no-keep`, `--progress-sec <n>`, `--rebuild`, `--config <path>`, `--dry-run`; `--fresh-into <file>` is the child's own flag |
 | any `index` run | Mode is chosen per run, independent of scan type | `--recompile` (default, incremental) / `--rebuild` (from scratch), `--force-reparse` (re-parse every walked file even when path+mtime+sha are unchanged -- needed once per DB after an engine upgrade that extracts something new), `--no-prune` (dry look), `--prune` |
 | any `index` run (walk scoping) | Decide which files the walk admits before anything is parsed | `--exclude <glob>` / `--exclude-under <dir>` / `--include-only <glob>` (all repeatable), `--max-file-kb N` (skip any file larger than N KB, default 2048; 1.66: each skip is a stderr warning and is counted on the `Done.` line; 2.7: a form file counts without its picture data), a form saved in binary form is read like its text form (2.7; the places are the lines the IDE shows after View as Text; a damaged one is named and the run goes on), `--no-use-ignore` (opt out of the `.gitignore` / `.hgignore` pattern files, honoured by default; a folder holding a `.scanignore` marker file is always pruned), `--deep` / `--shallow` (usage refs on / off; a folder or project walk is deep by default, `--scan-libraries` and library sections shallow). Under `--project`, `--exclude-under` never drops a compile-closure unit: a project's members are its listed units plus every non-library unit reached through `uses`, so a closure unit under the root is kept and named in a NOTE. Since 2.4 a folder walk with `--exclude-under` keeps the rows already indexed under that root (it prunes the walk, it does not evict the tree; an `--exclude` glob still evicts what it now matches), and the root matches in `/` and relative form; an explicit `--deep` / `--shallow` re-parses a unit whose stored parse has the other depth (`Depth: re-parsed N file(s)`), while a run that names no depth, or the same one, keeps the up-to-date skip. |
-| any `index` run (extraction workers, 2.1) | Parse and extract files on N threads; one writer stores them in walk order, so the rows are byte-for-byte those of a one-thread run | `--workers N` (or `DRAGLINT_INDEX_WORKERS`; default 1; capped to the logical processors - 2). Above 1 the process switches to the Windows process heap as its memory manager before the first allocation (the RTL manager stalls the threads); with 1 nothing changes. A file whose extraction fails on a worker is skipped with the same `SKIP` line as on one thread. `DRAGLINT_PROFILE=1` prints `INDEX WORKERS: N, memory manager: rtl\|process heap\|replaced`. |
+| any `index` run (extraction workers, 2.1) | Parse and extract files on N threads; one writer stores them in walk order, so the rows are byte-for-byte those of a one-thread run | `--workers N` (or `DRAGLINT_INDEX_WORKERS`; default 1; capped to the logical processors - 2). More than one worker shortens reading the files; the resolve pass that follows runs on one thread and takes about as long as with one worker (before 2.11 it took longer). Above 1 the process switches to the Windows process heap as its memory manager before the first allocation (the RTL manager stalls the threads), with a stock of small blocks per thread; with 1 nothing changes. A file whose extraction fails on a worker is skipped with the same `SKIP` line as on one thread. `DRAGLINT_PROFILE=1` prints `INDEX WORKERS: N, memory manager: rtl\|process heap\|replaced`. |
 | any project `index` run (rule cache) | Warm the `lint <file>` rule cache after a project index | `--rule-cache-warm wait` (default: warmed in the run -- it recomputes the whole-project rules, minutes on a large project) / `background` (a DETACHED process warms it and the run returns at once; it keeps the index open until it ends, so not for a script that deletes the index right after) / `off`; also each section of `index --all` (`--jobs N` children included); `DRAGLINT_RULE_CACHE_WARM=<mode>` sets the default; `warm-rule-cache --db <project.sqlite> [--library-db <lib.sqlite>]` warms it by hand (`--detached` is the form an index run starts, output to NUL). Until a warm finishes, the next `lint <file>` fills the cache itself |
 | [`migrate-dbs`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/migrate-dbs) | Move project indexes into each project's `_D-RAG` folder | `--apply` |
 | `register-project` | Add a NEW project to the manifest so `index --all` and the IDE can index it | `<file.dproj>`, `--name <Section>`, `--apply`, `--json` |
 | [`resolve-dbs`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Show-Resolved-DBs-debug) | Show which DB(s) a project/file/platform resolves to | `--project <dproj>`, `--in <file>`, `--platform` |
 | [`library-drift`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Library-Drift-Check) | Registry library roots with source on disk but not yet in the index | `--platform` |
-| [`reconcile-project`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Reconcile-Project-Members-dpr-dproj) `<App.dpr\|.dproj>` | Sync a project's member list against disk; flag stale used units. A STALE unit names its cause (built-in pattern, date stamp or indexes.exclude glob; `reason` per stale item in --json) and a package .dproj (MainSource .dpk) reconciles (1.66). Each MISSING unit is judged: under the project's own roots = a missed project unit (fix: `--apply`), outside = third-party (fix: `--apply --to library` adds its folder to the manifest library section's `include`); units already in the library (registry library path or that `include`) are not reported | `--apply`, `--to project\|library`, `--only <unit,...>` (restrict MISSING, and therefore `--apply`, to a reviewed selection -- a dry run with `--only` previews exactly what `--apply` would write), `--db`, `--full`, `--json` (carries `applied` -- the outcome, not the flag -- plus `backups` and `edited` when applying, and `refused` naming closure entries kept in the report but never written, today the `{$I}` includes) |
+| [`reconcile-project`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Reconcile-Project-Members-dpr-dproj) `<App.dpr\|.dproj>` | `<folder> --unused-files` (2.13) lists the .pas files that no project of the folder compiles, with the reason; it never deletes. Sync a project's member list against disk; flag stale used units. A STALE unit names its cause (built-in pattern, date stamp or indexes.exclude glob; `reason` per stale item in --json) and a package .dproj (MainSource .dpk) reconciles (1.66). Each MISSING unit is judged: under the project's own roots = a missed project unit (fix: `--apply`), outside = third-party (fix: `--apply --to library` adds its folder to the manifest library section's `include`); units already in the library (registry library path or that `include`) are not reported | `--apply`, `--to project\|library`, `--only <unit,...>` (restrict MISSING, and therefore `--apply`, to a reviewed selection -- a dry run with `--only` previews exactly what `--apply` would write), `--db`, `--full`, `--json` (carries `applied` -- the outcome, not the flag -- plus `backups` and `edited` when applying, and `refused` naming closure entries kept in the report but never written, today the `{$I}` includes) |
 
 Wherever a database is *opened* (`index`, `query`, `lsp`, `serve`) the 32-bit
 build refuses one larger than its size guard, because it would run out of
@@ -1223,6 +1229,4 @@ Win64 build.
 | `query --name-like <substr>` | **Substring search over symbol NAMES** -- the discovery query, for when you do not know the identifier yet. Shortest-name-first; trigram-driven (12 ms vs 18.9 s for a bare scan on a 3.3 GB index) | `--kind class,interface,...`, `--limit N` (default 50), `--json` |
 | [`wiki --term "<phrase>"`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/wiki) | **Route a human word to the code.** Looks a phrase or alias up against the `dl:wiki` concept topics authors write inside ordinary `///` comments -- "the scheduler", "delta streaming" -- and prints the owning symbol, its `SeeCode` participants (each resolved to `file:line`) and the body. Exits 1 when nothing matches, so a script can branch on it | `--list` (every topic), `--check` (SeeCode drift gate, exits 1 on drift), `--json` |
 | `query --pattern <p> --name <n>` / `query --scm "<query>"` | Search **by syntax**: calls of a routine inside `except`, `finally`, a loop or a `with`, assignments to a name, or any tree-sitter query of your own; one unit (`--in`) or a whole index (`--db`), as `path:line:col` or `--json` (2.9, [query-scm](docs/wiki/query-scm.md)) |
-| `query --text "<phrase>"` | Search **string literals AND comment prose** -- constants, resourcestrings, DFM captions, SQL exception text, and `//` / `{ }` / `(* *)` / `///` comments; each row carries `place=<library|project|repository>`, repository rows (`--source repo`) come from the field-repository copy in the project index | `--place library,project,repository`, `--any-order`, `--substring`, `--source pas\|dfm\|sql\|md` (md: Markdown text nodes -- headings, paragraphs and list items of the `.md` files beside a project file), `--kind <k>`, `--near <QName>` (keep only hits in routines within `--hops` 1-3, default 2, of that symbol on the call graph; `--hops-uses` adds unit-uses edges, `--near-boost` ranks instead of filtering), `--limit N` |
-| `query --concept "<words>"` | **Concept search** -- ranked BM25 search over identifier words (camelCase split) and doc-comment prose (summary / remarks), porter-stemmed; finds code by meaning when the name is unknown. Also finds fields by their screen caption (repository copy made by `index --project`) and lists where each field is shown, edited and used; each hit carries its place (`place=<p>`; JSON `place`, `tier`). Searches three places: the project index, the field-repository copy inside it, the library index. Notes (`repository: ...`, `library: ...`) go to stderr and to `places[]` in `--json`. Backfills on the next `index` run, no re-parse. Exit 0 hits / 1 none / 3 index has no concept table yet | `--place library,project,repository` (unknown value = exit 2), `--links N` (rows per link group of a field hit, default 5, 0 = counts only), `--limit N`, `--kind k,...` (also `repo-field`, `repo-table`, `dfm-caption`), `--json` |
-| [`query find-callers`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/query-find-callers) `--name <n>` | Every call-site for a symbol, with source context; field write sites are listed too, tagged `[read]` / `[write]`; a site that takes the routine's address (`P := Handler`, `@Handler`) is marked `[address]` (JSON `"edge": "address"`, 2.6); `--calls-only` lists calls only (no address site, `.dfm` binding o
+| `query --text "<phrase>"` | Search **string literals AND comment prose** -- constants, resourcestrings, DFM captions, SQL exception text, and `//` / `{ }` / `(* *)` / `///` comments; each row carries `place=<library|project|repository>`, repository rows (`--source rep

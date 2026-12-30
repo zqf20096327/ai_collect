@@ -80,13 +80,15 @@ class MyDetector:
 run(read_config("inference.yaml"), lambda section: MyDetector())
 ```
 
+A detector that can work on a frame while the program tracks and draws the one before it may also have the methods `start` and `wait` of `EarlyDetector`, in the same file. The program then uses them, and the tracks stay the same.
+
 The three keys of the `detector` section, `model`, `engine` and `score_thr`, must be in the file even if your detector does not use them.
 
 ### The program
 
 `inference.py` reads `inference.yaml`, detects and tracks the objects of the input video and, with `save_video: true`, writes a video of the same size and frame rate. Every box is drawn with its class, the id of its track and its score; the colour follows the id, so an object that changes its id changes its colour (ten colours, then they start over). Sound is not copied.
 
-The program stops with a message before it loads the model if a key of the config file is unknown, missing or of the wrong type, if the input video cannot be opened, or if the output could not be written: the folder is not there, there is no right to write, or the output is the input video. At the end it logs how many frames it read and the mean time to detect, track and draw one, and it warns about detections that the tracker could not use and about a video that ended before the number of frames its header states.
+The program stops with a message before it loads the model if a key of the config file is unknown, missing or of the wrong type, if the input video cannot be opened, or if the output could not be written: the folder is not there, there is no right to write, or the output is the input video. At the end it logs how many frames it read and how many it finished a second, with reading and writing, and it warns about detections that the tracker could not use and about a video that ended before the number of frames its header states.
 
 Run as a script, the program uses TensorRT:
 
@@ -152,6 +154,8 @@ An engine runs only with the version of TensorRT that built it and on the kind o
 ### Input prepared on the GPU
 
 For a model whose file says `resampling: pil` and `resize: stretch`, as `models/dfine_s.yaml`, the program copies the picture to the GPU as it is and resizes it there, on the stream of the engine. The input is the one that the CPU makes, bit by bit: the kernel in `detection/resize.cu` repeats the integer sums of the resize of Pillow 13.0.0, and `tests/test_cuda_preprocess.py` compares the two. So the detections and the output video are the same as with the input made on the CPU. There is nothing to set.
+
+From the second picture of a size on, the copy to the GPU, the resize, the engine and the copy of its outputs back are one [CUDA graph](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html), which the program launches in one call; a picture of another size is run step by step, and the graph is captured again if the next one has its size. If the work cannot be captured, the program says so once and queues it step by step, with the same outputs.
 
 The kernel is compiled when the program starts, with NVRTC, the compiler of CUDA; `requirements-tensorrt.txt` installs it. The engine has to take float32 images, as the engines of the exported models do, the FP16 ones too. Other models, such as YOLOX-x, which was trained with the resize of OpenCV, have their input prepared on the CPU.
 
@@ -254,6 +258,30 @@ coverage report              # threshold of the tracker and the program
 
 The tests of the TensorRT engine need a GPU, so CI does not run them. With `requirements-export.txt` and `requirements-tensorrt.txt` installed, `python -m pytest -m gpu -rs` runs them; [`tests/test_trt_engine.py`](tests/test_trt_engine.py) names the files the tests of the trained model need.
 
+### The C++ version
+
+A C++ version of the program is being written in `cpp/`. It runs the models that the Python program prepares on the GPU (D-FINE-S), with the same config file, the same definition files and the same engine file; `inference.py` runs the others. The frames are read and written in threads of their own, so the program does not wait for the codec. It gives the same numbers as the Python code, to the last bit, and on the same detections it writes the same video, byte by byte. `tests/cpp/` checks this: it runs small C++ programs, and the program itself with a GPU that is not there, and compares what they write with the golden files and with the Python code. It also compiles the GPU kernel of the resize, `detection/resize.cu`, for the CPU and compares its result with Pillow.
+
+Building it needs CMake 3.28, Ninja and a C++20 compiler. CMake downloads yaml-cpp 0.9.0. OpenCV 5.1.0, with the FFmpeg of the Python package, and GoogleTest 1.18.0 are built once by a script, which also needs make, nasm and pkg-config:
+
+```bash
+cpp/libraries.sh ~/sort-libraries   # takes a while
+export SORT_LIBRARIES=~/sort-libraries
+cd cpp && cmake --preset cpu && cmake --build --preset cpu && cd ..
+ctest --test-dir cpp/build/cpu      # the threads
+python -m pytest tests/cpp          # skipped if nothing is built
+```
+
+`-DSORT_VIDEO=OFF` leaves out the program and what else needs these libraries.
+
+CI also runs these tests with AddressSanitizer and UndefinedBehaviorSanitizer (`--preset cpu-sanitize`) and those of the threads with ThreadSanitizer (`--preset cpu-tsan`), and checks the code with clang-format and clang-tidy 18.
+
+The program itself needs the preset `gpu`, with the headers and libraries of CUDA 13 and NVRTC, the headers of TensorRT and the library of its Python package; [`cpp/gpu.cmake`](cpp/gpu.cmake) names the three folders.
+
+```bash
+cpp/build/gpu/inference --infer_cfg inference.yaml
+```
+
 ### Accuracy gate
 
 CI runs the tracker on small synthetic scenes and compares HOTA, IDF1 and MOTA with the recorded values. Objects move on simple paths and the detector errors are random, so the scores cannot be compared with published benchmarks.
@@ -265,14 +293,14 @@ A [closed pull request](https://github.com/taylanates24/object_detection_and_tra
 
 The metrics are implemented in `evaluation/metrics.py` and compared with [TrackEval](https://github.com/JonathonLuiten/TrackEval). The `trackeval` package on PyPI is a release of the [kovalp/TrackEval](https://github.com/kovalp/TrackEval) fork, not of the original author; it is not a dependency, and `tests/test_metrics.py` says how to run the comparison with it.
 
-`scripts/bench_program.py` times the program itself on a video: it runs `inference.py` as it is and notes, from outside, when every stage of every frame started and ended, from decoding to writing the output video. CUDA events split the work of the GPU into the copy to the GPU, the kernel that prepares the input if the program uses one, the model and the copy back. It reports p50 and p95 of each stage and of the latency of a frame, the frames a second, the part of the latency that no stage explains, and the memory, CPU and GPU use of the run. It runs on Linux and waits until the GPU and the CPUs are free.
+`scripts/bench_program.py` times the program itself on a video: it runs `inference.py` as it is and notes, from outside, when every stage of every frame started and ended, from decoding to writing the output video. CUDA events split the work of the GPU into the copy to the GPU, the kernel that prepares the input if the program uses one, the model and the copy back. It reports p50 and p95 of each stage and of the latency of a frame, the frames a second, the part of the time that no stage explains, and the memory, CPU and GPU use of the run. It runs on Linux and waits until the GPU and the CPUs are free.
 
 ```bash
 python -m scripts.bench_program --run models/dfine_s.yaml dfine_s_fp16.engine \
     --video video.mp4 --rounds 5 --output result.json
 ```
 
-With `--compare-cpu` every case also takes turns with the input prepared on the CPU. With `--cost` the unchanged program runs beside the measured one, which tells what the measurement costs and checks that both write the same video.
+With `--compare-cpu` every case also takes turns with the input prepared on the CPU, and with `--compare-no-overlap` with each frame finished before the next one is read. With `--cost` the unchanged program runs beside the measured one, which tells what the measurement costs and checks that both write the same video.
 
 ## Project structure
 
@@ -281,6 +309,7 @@ tracking/              the tracker: Kalman filter, matching, the life of the tra
 detection/             the detector for exported models
 export/                the YOLOX network, its export to ONNX, the D-FINE graph change, the FP16 copy and the engine build
 models/                what each model takes and gives
+cpp/                   the C++ version, being written
 evaluation/            accuracy: synthetic scenes, metrics, recorded values, BDD100K evaluation, detector AP
 tests/                 golden files, regression tests of old bugs, unit and end-to-end tests
 inference.py           the program: detect, track and draw frame by frame

@@ -32,6 +32,7 @@ credentials, irreversible actions and spending under the control of code.
 - **Answers you can check.** Every claim in a complete answer cites a verbatim quote from the page, with a link
   that scrolls to it. Pass a schema and get validated data back.
   A total a list states answers a count from the page that states it.
+  Ask for the document title to get the tab name, or for a heading to get words from the page body.
 - **Code holds the keys.** Submit, pay, delete and send stop until you allow them. A secret is typed only on the
   origin it was declared for, and models only see its name. Step, time and dollar limits are enforced in code.
 - **Your own Chrome.** The CLI runs in the Chrome you are signed in to, through the
@@ -192,6 +193,9 @@ uvx fastbrowse "Log in as standard_user with the saved password and add the back
   --start https://www.saucedemo.com/ --secret password=SAUCE_PASSWORD --authorize
 ```
 
+For a read-only check that needs a saved login, explicitly ask the agent to sign in and supply the credentials
+as named secrets for that origin. Signing in leaves the rest of the task read-only.
+
 `--authorize` lets the run take irreversible actions, such as submitting, paying, deleting, sending or signing out, when the task asks for them; without it the
 run stops at `needs_input` before one.
 
@@ -298,6 +302,8 @@ limitations, and [eval results and workflow](docs/evals.md) covers the diagnosti
 
 One LLM conversation drives every run: each turn it is told what its last actions did, shown the page, and names the actions to take. Its `done` quotes the page word for word. The decision model, Jev by default, judges what code gates on: whether an action is irreversible and which records a count, total or extreme takes in. The LLM also opens the first page itself when none is given and writes an answer that has to be composed. Code owns the gates: irreversible actions stop without
 `--authorize`, secrets reach models by name only, and supported cookie banners are refused through autoconsent.
+The model sees how long each step took and how far a scroll moved the page or a selected area.
+If the model takes more than 45 seconds to choose an action, fastbrowse can retry once. Both requests can cost money.
 More in [How it works](docs/how-it-works.md).
 
 The core is Rust, in [crates/](crates), and every interface hands its work to it; the wheel carries it as
@@ -360,7 +366,7 @@ Passing a cloud key and a CDP address together is an error.
 ### Recordings
 
 `record=Path("run.mp4")` writes captioned and plain videos, and needs ffmpeg. Both show the agent's cursor, which
-the page draws.
+the page draws. A long closing card shrinks to keep the task and outcome in the frame.
 
 ### A cloud browser that outlives a run
 

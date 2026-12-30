@@ -26,18 +26,18 @@
 **Windows, with a desktop icon and tray:**
 
 ```bash
-npx.cmd --yes --allow-git=all github:myofficeyura/tokendeck --install
+npx.cmd tokendeck --install
 ```
 
-Installs into `~/.tokendeck/app`, stops any older tokendeck that is still running, and replaces its desktop, Start menu and autostart entries (old shortcuts go to the Recycle Bin). Needs [Node.js](https://nodejs.org) 20+ and [Git](https://git-scm.com).
+Installs into `~/.tokendeck/app`, stops any older tokendeck that is still running, and replaces its desktop, Start menu and autostart entries (old shortcuts go to the Recycle Bin). Needs [Node.js](https://nodejs.org) 20+.
 
 **Any system, without installing:**
 
 ```bash
-npx --yes --allow-git=all github:myofficeyura/tokendeck
+npx tokendeck
 ```
 
-Starts a local server bound strictly to `127.0.0.1:3847` and opens `http://localhost:3847` automatically. `--allow-git=all` is what npm 12 needs to run a package from GitHub.
+Starts a local server bound strictly to `127.0.0.1:3847` and opens `http://localhost:3847` automatically.
 
 **Updating:** Settings → Data & Updates → **Check for Updates** → **Download & Restart**.
 
@@ -49,7 +49,7 @@ Optional flags, added at the end of the second command:
 --usb                  Connect plugged-in Android phone over USB (adb reverse)
 --tray                 Launch native Windows system tray indicator
 --background           Keep running without a terminal window
---check-update         Check GitHub for a newer version
+--check-update         Check npm for a newer version
 --install-claude-hook  Optional: instant updates from terminal sessions
 --port 4000            Custom local port
 --no-open              Don't auto-open browser

@@ -14,7 +14,7 @@
       '-+###############+-'
 
        S Y N T H A D O C
-    Community Edition  v1.6.0
+    Community Edition  v1.6.1
   ────────────────────────────────
   Domain-agnostic LLM wiki engine
 ```
@@ -33,10 +33,10 @@
 <a href="https://github.com/axoviq-ai/synthadoc/blob/main/docs/user-quick-start-guide.md#agentic-workflows"><img src="https://img.shields.io/badge/Maintenance%20workflows-9-green" alt="Maintenance workflows"/></a>
 <a href="https://hub.docker.com/r/chenp/synthadoc"><img src="https://img.shields.io/docker/pulls/chenp/synthadoc?label=Docker+pulls" alt="Docker pulls"/></a>
 <a href="https://pepy.tech/projects/synthadoc"><img src="https://static.pepy.tech/personalized-badge/synthadoc?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=PyPI+downloads" alt="PyPI downloads"/></a>
-<a href="https://github.com/axoviq-ai/synthadoc"><img src="https://img.shields.io/badge/Community%20Edition-v1.6.0-brightgreen.svg" alt="Version"/></a>
+<a href="https://github.com/axoviq-ai/synthadoc"><img src="https://img.shields.io/badge/Community%20Edition-v1.6.1-brightgreen.svg" alt="Version"/></a>
 </p>
 
-**Document version: v1.6.0**
+**Document version: v1.6.1**
 
 **An LLM wiki you can trust and operate: compiled at ingest, cited to the source line, governed by an audit trail and spend limits, and kept accurate by agentic maintenance. Built for solo users and enterprises alike.**
 
@@ -99,6 +99,26 @@ synthadoc key create --name ci-ingest --role contributor --expires 90d -w my-wik
 
 Start with the [authentication handbook](docs/auth-handbook.md) (concepts, roles, setup in order, TLS, Docker, operating it, upgrading from 1.5.x), then the [threat model](docs/auth-threat-model.md) for what it protects against and the limits we accept. For containers, see [Docker deployment](docs/docker-deploy.md).
 
+<a name="python-sdk"></a>
+
+## Connect Your Own Application: Python SDK (beta)
+
+**New in v1.6.1 (beta).** `synthadoc-sdk` is a small Python package for programs that want to ask a Synthadoc server a question or add a source to it, from the same machine or another one. You don't need the CLI, the web UI or the `synthadoc` package. It connects over HTTPS with an API key, so the server has to have sign-in and HTTPS turned on (see above). The API may still change.
+
+People use it for things like these:
+
+- a help desk or chat assistant that answers staff questions from the wiki and shows which pages it used (a *viewer* key)
+- a publishing job that sends a website's pages, or each newly published document, into the wiki and waits for the result (a *contributor* key)
+- a nightly job that picks up web pages that changed since they were ingested and stages the new versions for review
+- a reminder that tells reviewers when pages are waiting
+
+```bash
+pip install synthadoc-sdk
+```
+
+It is not a replacement for the MCP server. MCP is for an AI assistant that chooses tools and writes its own answer; the SDK is for your own code, which calls the wiki directly, waits for jobs, and gets a finished answer with its citations. It needs Python 3.11 or later and installs one dependency, `httpx`. Its version is always the version of the Synthadoc release it came with. See the [SDK guide](sdk/python/README.md) for the server setup, the key and certificate, and every call.
+
+
 ---
 
 <table>
@@ -141,7 +161,6 @@ Start with the [authentication handbook](docs/auth-handbook.md) (concepts, roles
 
 ## Table of Contents
 
-- [Share It with Your Team](#share-it-with-your-team)
 - [Who Is It For?](#who-is-it-for)
 - [Inspiration and Vision](#inspiration-and-vision)
 - [Problems Addressed](#problems-addressed)
@@ -623,7 +642,7 @@ The guide covers:
 27. Scan and retract sensitive data — dry-run to surface API keys, emails, SSNs, credit cards, and custom patterns; apply redactions with a single confirmation; incremental `--changed-only` mode for recurring runs; audit trail records pattern names only (never the values)
 28. Share the wiki — sign-in with four roles, API keys, review before publication, and HTTPS, for a team or a hosted wiki; leave it off and a solo wiki stays local-first
 
-The appendices cover backup and restore (J), switching LLM providers (C), connecting Claude through MCP (I), cross-wiki queries (L), running the demo in Docker (M), semantic search (N) and the standalone skills (O).
+The appendices cover backup and restore (J), switching LLM providers (C), connecting Claude through MCP (I), cross-wiki queries (L), running the demo in Docker (M), semantic search (N), the standalone skills (O) and the Python SDK (P).
 
 ---
 
@@ -875,6 +894,10 @@ synthadoc ingest --file sources.txt -w my-wiki
 
 # Force re-ingest (bypass deduplication and cache; needs the operator role when sign-in is on)
 synthadoc ingest --force report.pdf -w my-wiki
+
+# A web page you ingested has changed: the new version of its pages waits for review,
+# whatever the staging policy. Takes a URL; the contributor role is enough. Not with --force.
+synthadoc ingest https://example.com/article --refresh -w my-wiki
 
 # Web search — triggers a Tavily search, then ingests each result URL as a child job.
 # Prefix the query with any recognised intent: "search for:", "find on the web:",
@@ -1247,51 +1270,4 @@ synthadoc schedule add --op "lint run" --cron "0 3 * * 0" -w my-wiki
 # See docs/design.md § "schedule sub-commands" for the config.toml format
 synthadoc schedule apply -w my-wiki
 
-# List scheduled jobs (shows schedule, next run, last run, last result)
-synthadoc schedule list -w my-wiki
-
-# Remove a scheduled job
-synthadoc schedule remove <id> -w my-wiki
-
-# Approve the schedule file again after a hand-edit or a restore, and before turning on sign-in for the first time
-synthadoc schedule confirm -w my-wiki
-
-# Run a scheduled operation immediately and record the result in the audit trail
-synthadoc schedule run --op "lint run" -w my-wiki
-
-# Show recent scheduled run history
-synthadoc schedule history -w my-wiki
-synthadoc schedule history --limit 50 -w my-wiki
-```
-
-**Cron expression format:** `minute  hour  day-of-month  month  day-of-week`
-
-
-| Field        | Range | Examples                   |
-| ------------ | ----- | -------------------------- |
-| minute       | 0–59 | `0` = on the hour          |
-| hour         | 0–23 | `2` = 2 AM, `22` = 10 PM   |
-| day of month | 1–31 | `*` = every day            |
-| month        | 1–12 | `*` = every month          |
-| day of week  | 0–6  | `0` = Sunday, `1` = Monday |
-
-Common schedules:
-
-
-| Expression     | Meaning              |
-| -------------- | -------------------- |
-| `0 2 * * *`    | Every day at 2 AM    |
-| `0 22 * * *`   | Every night at 10 PM |
-| `0 3 * * 0`    | Every Sunday at 3 AM |
-| `0 */6 * * *`  | Every 6 hours        |
-| `30 8 * * 1-5` | Weekdays at 8:30 AM  |
-
-### Routing
-
-ROUTING.md maps wiki branches to page slugs so queries and ingest jobs are scoped to the relevant section of the wiki. Create it once from your existing `index.md`, then let Synthadoc maintain it automatically as new pages are added.
-
-```bash
-# Bootstrap ROUTING.md from current index.md branch structure (run once)
-synthadoc routing init -w my-wiki
-
-# Report dangling slugs (pages l
+# List scheduled jobs (shows schedule, next run, last run, last resul

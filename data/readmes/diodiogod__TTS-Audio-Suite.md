@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.3.5
+# TTS Audio Suite v6.4.0
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -227,6 +227,30 @@ Start with the **[New Engine Guide Hub](docs/New%20Engines%20Guides/README.md)**
 ## 🎥 Demo Videos
 
 <div align="center">
+  <a href="https://youtu.be/igeA0RDZzRA">
+    <img src="https://img.youtube.com/vi/igeA0RDZzRA/maxresdefault.jpg" width="640" alt="Character switching in ComfyUI with TTS Audio Suite">
+  </a>
+  <br>
+  <strong><a href="https://youtu.be/igeA0RDZzRA">▶ Character switching in ComfyUI · Create voices and switch languages (4:28)</a></strong>
+  <br>
+  <a href="docs/CHARACTER_SWITCHING_GUIDE.md">Illustrated guide</a> · <a href="docs/media/character-switching/dialogue.mp3?raw=true">Hear the scene (11s)</a> · <a href="example_workflows/OmniVoice%20Engine%20Integration.json">OmniVoice integration</a>
+</div>
+
+<br>
+
+<div align="center">
+  <a href="https://youtu.be/d-Ij6r7PW6A">
+    <img src="https://img.youtube.com/vi/d-Ij6r7PW6A/maxresdefault.jpg" width="640" alt="Animated SRT subtitles in ComfyUI with TTS Audio Suite">
+  </a>
+  <br>
+  <strong><a href="https://youtu.be/d-Ij6r7PW6A">▶ Animated SRT subtitles in ComfyUI (2 min)</a></strong>
+  <br>
+  <a href="docs/VIDEO_SUBTITLES.md">Subtitle guide and animated examples</a> · <a href="example_workflows/Subtitle%20Effects.json">Try the workflow</a>
+</div>
+
+<br>
+
+<div align="center">
   <a href="https://youtu.be/aHz1mQ2bvEY">
     <img src="https://img.youtube.com/vi/aHz1mQ2bvEY/maxresdefault.jpg" width="400" alt="ChatterBox SRT Voice v3.2 - F5-TTS Integration & Features Overview">
   </a>
@@ -310,6 +334,19 @@ The **"ChatterBox SRT Voice TTS"** node allows TTS generation by processing SRT 
 * **Segment-Level Caching**: Only regenerates modified segments, significantly speeding up workflows
 
 For comprehensive technical information, refer to the [SRT_IMPLEMENTATION.md](docs/Dev%20reports/SRT_IMPLEMENTATION.md) file.
+
+</details>
+
+<details>
+<summary><h3>Preview Video + SRT Overlay, Subtitle Style and Subtitle Effects</h3></summary>
+
+[![Neon subtitle animation on a transparent background](docs/media/video-subtitles/neon.gif)](docs/VIDEO_SUBTITLES.md#motion-presets)
+
+Connect **Load Video** to **🎬 Preview Video + SRT Overlay** and run to preview without saving. Right-click the preview node to import SRT or ASS. For SRT, choose **Burn in** and connect **Subtitle Style** and **Subtitle Effects** to customize placement, 3D lettering and animation. Set background **Opacity** to **0%** to remove the box.
+
+Ordinary SRT works with estimated word timing. Connect matching ASR timestamps for closer sync. Save editable ASS, switchable MKV subtitles or a video with permanent captions.
+
+[Watch on YouTube](https://youtu.be/d-Ij6r7PW6A) · [Compare all 10 presets](docs/VIDEO_SUBTITLES.md#motion-presets) · [Try the four-second workflow](example_workflows/Subtitle%20Effects.json)
 
 </details>
 
@@ -517,7 +554,11 @@ VibeVoice and KugelAudio run directly in the suite's Transformers 5 main environ
 <details>
 <summary><h3>Character and Narrator Switching</h3></summary>
 
-Use shared `[CharacterName]` tags in TTS Text and TTS SRT to switch between saved voices. Engine and mode determine reference requirements and supported languages.
+Use `[CharacterName]` tags in **TTS Text** or **TTS SRT** to switch between saved voices. Each new line starts with the narrator. The [OmniVoice integration](example_workflows/OmniVoice%20Engine%20Integration.json) includes tagged dialogue.
+
+[![The highlighted line follows the active speaker](docs/media/character-switching/dialogue.gif)](https://youtu.be/igeA0RDZzRA)
+
+[Watch on YouTube](https://youtu.be/igeA0RDZzRA) · [Hear one narrator](docs/media/character-switching/narrator.mp3?raw=true) · [Hear the full cast](docs/media/character-switching/dialogue.mp3?raw=true)
 
 * **Multi-Character Support**: Use `[CharacterName]` tags to switch between different voices
 * **Voice Folder Integration**: Organized character voice management system
@@ -1708,40 +1749,4 @@ For offline/manual setup:
 | Audio8 TTS | `ComfyUI/models/TTS/audio8_tts/Audio8-TTS-Preview-0.6b/` | ✅ | ~2.39 GiB official 0.6B Preview checkpoint; shared Transformers 4.57.3 runtime recommended |
 | TADA | `ComfyUI/models/TTS/tada/` | ✅ | Selected 1B or 3B-ML model plus language-specific codec assets and an exact hash-verified ungated Llama tokenizer redistribution |
 | DramaBox | `ComfyUI/models/TTS/dramabox/DramaBox/` | ✅ | ~16.4GB download; fast mode roughly 24GB VRAM; experimental FP8, staged, and sequential options can reduce VRAM, but no minimum GPU size is guaranteed; conditional LTX-2 Community License |
-| Fish Audio S2 Pro | `ComfyUI/models/TTS/fish_audio_s2_pro/` | ✅ | Official BF16 or optional community FP8 checkpoint; the official checkpoint can be quantized on load with BNB INT8/NF4; main T5 environment with process teardown for Clear VRAM; Fish Audio Research License |
-| OmniVoice | `ComfyUI/models/TTS/omnivoice/` | ✅ | Official OmniVoice model. Voice cloning in this suite requires explicit reference text. |
-| VoxCPM | `ComfyUI/models/TTS/voxcpm/` | ✅ | VoxCPM2 (recommended), VoxCPM1.5 (lower VRAM/faster), and VoxCPM-0.5B (legacy) |
-| ZONOS3-Mini | `ComfyUI/models/TTS/zonos3_mini/` | ✅ | Native Zyphra/ZONOS3-Mini files, ~10.3GB; the full_mr decoder (+4GB) and the reference-mode encoder (+0.8GB) download on first use. No reference transcript needed. |
-
-*Generated from [tts_audio_suite_engines.yaml](docs/Dev%20reports/tts_audio_suite_engines.yaml).*
-
-<!-- README_MODEL_DOWNLOAD_TABLE_END -->
-
-### 5. Restart ComfyUI
-
-<div align="right"><a href="#-table-of-contents">Back to top</a></div>
-
-## 💖 Support This Project
-
-If TTS Audio Suite has been helpful for your projects, consider supporting its development:
-
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
-
-Your support helps maintain and improve this project for the entire community!
-
-<div align="right"><a href="#-table-of-contents">Back to top</a></div>
-
-## 📁 Example Workflows
-
-**Ready-to-use ComfyUI workflows** - Download and drag into ComfyUI:
-
-### ⚙️ Audio.cpp Integration
-
-| Workflow | Description | Features | Status | Files |
-| --- | --- | --- | --- | --- |
-| **⚙️ Audio.cpp Integration** | Try local models with the Audio.cpp Multi-TTS Engine. Uses small model packages and includes first-time setup instructions. | • TTS Text and SRT-to-speech<br>• Voice conversion<br>• ASR transcription and timed subtitles | ✅ **New in v6.0** | [📁 JSON](example_workflows/Audio.cpp%20Integration.json) |
-
-### 🆕 Unified Workflows (v4.5+)
-
-| Workflow                                    | Description                                      | Features                                                                                                                               | Status                 | Files                                                                                                                                  |
-| ------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------
+| Fish Audio S2 

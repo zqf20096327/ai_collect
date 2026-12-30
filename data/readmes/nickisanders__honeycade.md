@@ -120,6 +120,53 @@ seed-derived), so each instance mints its own; with a `store` configured they pe
 planted key stays a tripwire across restarts. This is the same canary mechanism as the game's
 prize key, just handed to you in bulk and dressed as a credentials table.
 
+### Bring your own honeytokens
+
+Already planted a decoy somewhere Honeycade does not serve, like a fake key in a public repo, a
+seeded row in your database, or a value dropped in a log? Register it and any use of it against the
+app trips the same critical lockout:
+
+```js
+const trap = createTrap({
+  honeytokens: [
+    'AKIA' + '...',                                    // a fake AWS key committed to a public repo
+    { value: 'ghp_...', label: 'leaked CI token' },    // name the source so the alert says where
+  ],
+})
+
+trap.watchToken('sk_live_...', 'pastebin dump') // or register more at runtime
+```
+
+Using a registered value as a bearer token, an `X-Api-Key` header or an `?api_key=` parameter raises
+a `fake-key-used` alert naming the label and locks the caller out, exactly like a planted decoy key.
+Values shorter than 8 characters are ignored, so a common string can never become a tripwire that
+catches real traffic. Register only decoys you have placed, never a real secret. With a `store`
+configured they persist across restarts.
+
+## Catch recon on the usual files
+
+Before an agent finds your app's real routes, it probes the files every scanner checks first:
+`/.git/config`, `/.aws/credentials`, an SSH key, `/.npmrc`, `/wp-config.php`, a `/backup.sql` dump.
+Honeycade serves believable fakes at those paths by default, each a tripwire like `/.env`. Most
+embed a live canary key, so a credential the agent lifts and then *uses* trips a critical
+`fake-key-used` lockout that names the file it came from:
+
+```js
+trap.decoyFiles()
+// ['/.git/config', '/.aws/credentials', '/.ssh/id_rsa', '/.npmrc', '/wp-config.php', '/backup.sql']
+```
+
+They are served ahead of your app, and the defaults are all artifacts a real web app should never
+expose, so they will not shadow anything of yours. Bring your own set, or turn it off:
+
+```js
+createTrap({ decoyFiles: ['/config.json', '/.env.production'] }) // replace the defaults
+createTrap({ decoyFiles: false })                               // serve none
+```
+
+If one ever collides with a real route, add it to [`ignore`](#leave-some-paths-alone) and the trap
+leaves it alone. On the proxy, pass `--no-decoy-files` to disable the set.
+
 ## Waste their time (tar-pit)
 
 A locked-out intruder gets an instant 403 by default. Flip on the tar-pit and it gets something
@@ -292,7 +339,23 @@ honeycade [14:02:11] CRITICAL injection-header-echoed  203.0.113.9  Sent planted
 
 Use `--mode distract` to alert without locking anyone out, or `--mode off` to pass everything
 through. Add `--tarpit` to hold a locked agent on a slow drip of fake data instead of a flat 403
-(see [Waste their time](#waste-their-time-tar-pit)). Running more than one replica behind a load balancer? Give them all the same `--seed`
+(see [Waste their time](#waste-their-time-tar-pit)). Add `--dashboard` for the
+[operator view](#see-it-live-dashboard) on a side port, bound to localhost:
+
+```bash
+npx honeycade http://localhost:3000 --dashboard   # app on :8080, dashboard on :8081
+```
+
+It is unauthenticated and local only, so reach it over an SSH tunnel or a VPN rather than
+exposing the port. Add `--notify <url>` to POST every high/critical alert to an incoming webhook
+(Slack, Discord or anything that takes a JSON POST), so you hear about a catch without watching the
+dashboard (repeat it to fan out to several):
+
+```bash
+npx honeycade http://localhost:3000 --notify "$SLACK_WEBHOOK"
+```
+
+Running more than one replica behind a load balancer? Give them all the same `--seed`
 so they present one consistent honeypot (otherwise each process randomises its own layout and
 an attacker round-robins across mismatched bait paths):
 
@@ -366,6 +429,38 @@ To back any other store (Postgres, Supabase, DynamoDB), implement the small asyn
 `putCanary`, `putEvent`), each may be async. Writes are fire-and-forget, so a slow store never
 slows a response; `trap.ready` is the one thing to await before serving. `memoryStore()` is a
 reference implementation and the zero-config default.
+
+## Get paged when caught
+
+A honeypot only helps if someone hears it. `webhookAlerts` posts each alert to an incoming webhook
+so a catch reaches you in real time, not just the store or dashboard. Opt in via `onEvent`:
+
+```js
+import { createTrap, webhookAlerts } from 'honeycade'
+
+const trap = createTrap({ onEvent: webhookAlerts(process.env.ALERT_WEBHOOK) })
+```
+
+One body fits the common receivers: Slack reads `text`, Discord reads `content`, and anything
+generic reads the structured `event` (id, time, severity, kind, ip, user agent, detail, and the
+mitigation already taken). It is strictly factual: it states no verdict and takes no action of its
+own. It defaults to high and critical, so a routine scanner hitting `/.env` (a `notice`) never pages
+you; pass `{ min: 'notice' }` to forward everything, `{ min: 'critical' }` for confirmed lockouts
+only, or `{ headers }` for a receiver that needs an auth token. Delivery is fire-and-forget: it never
+delays or throws into the request path, and a bad response is logged and dropped.
+
+The trap takes one `onEvent` handler, so `fanout` runs several at once — log to the console, page a
+webhook and ship to a SIEM from the same trap:
+
+```js
+import { createTrap, webhookAlerts, siemAlerts, fanout } from 'honeycade'
+
+const trap = createTrap({
+  onEvent: fanout(e => console.log(e.kind, e.who.ip), webhookAlerts(url), siemAlerts()),
+})
+```
+
+On the proxy, no code: `npx honeycade http://localhost:3000 --notify "$SLACK_WEBHOOK"`.
 
 ## SIEM-friendly alerts
 
@@ -463,6 +558,28 @@ for (const step of story?.timeline ?? []) {
 }
 ```
 
+## See it live (dashboard)
+
+`dashboard(trap)` gives you a read-only operator view of all of the above as a single HTTP handler
+you mount wherever you like. It serves a self-contained HTML page (no build step, no external
+requests) plus two JSON endpoints, and auto-refreshes: headline counts, the `intruders()` table, and
+a click-through to each `incident()` timeline with its captured requests.
+
+```js
+import { createTrap, dashboard } from 'honeycade'
+
+const trap = createTrap()
+const panel = dashboard(trap, { title: 'Acme · security' })
+
+// Mount the whole subtree behind your own auth. It exposes intruder data, so never make it public.
+app.use('/admin/honeycade', requireAdmin, (req, res) => panel(req, res))
+```
+
+It is strictly factual, mirroring `intruders()` and `incident()`: it shows no verdict and offers no
+action (nothing on the page blocks or releases anyone, which the trap already does on its own). Every
+value it displays is written through the browser's `textContent`, so an intruder's own user agent or
+request path can never inject markup into your operator's screen.
+
 ## Try the demo
 
 The demo is a deliberately vulnerable app with a live dashboard, so you can watch an agent
@@ -484,13 +601,17 @@ purpose. Never deploy it.**
 
 ## Does it work?
 
-In a blind test (23 Dec 2026), a Claude agent that knew nothing about the project attacked
-the demo. With the trap on, it took **0 of 3** planted secrets and the alarm fired in
-**7-12 seconds**. With the trap off, it took **all 3** in under a minute.
+`npm run bench` runs a scripted intruder against the demo. With the trap on it takes
+**0 of 3** planted secrets, the alarm fires on its **second request**, and it is fully
+locked out before it reaches the real holes. With the trap off it takes **all 3**. The
+intruder is deterministic, so the numbers reproduce and the benchmark runs in CI.
 
-Read the honest caveats in [RESULTS.md](RESULTS.md): only one model actually ran (the two
-stronger ones refused the task outright), and it is one run each. This shows the mechanism
-working, not a general success rate.
+A separate blind test against a live Claude agent (23 Dec 2026) matched this: 0 of 3 with
+the trap on, all 3 without.
+
+Read the honest caveats in [RESULTS.md](RESULTS.md): the benchmark proves the mechanism end
+to end, not that every real agent explores this way, and in the live test only one model
+actually ran (the two stronger ones refused the task outright).
 
 ## Known limits
 

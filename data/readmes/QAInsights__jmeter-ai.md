@@ -373,6 +373,10 @@ Feather Wand falls back to an installed CJK-capable font by default when the sel
 
 Each service supports its own `*.system.prompt` property; tweak them in your properties file to focus the AI on specific JMeter topics or team conventions.
 
+Agent Mode also follows your global `AGENTS.md` instructions, read from `~/.jmeter-ai/AGENTS.md` on every run (the same location on Windows, macOS and Linux). Edit them in **Settings > Custom instructions (AGENTS.md)** or in any text editor; the file on disk is the source of truth. When the file is empty, the editor offers a starter template with example conventions and JMeter reference links, and **Reset to template** brings it back at any time. The agent's operating rules keep precedence, and only the first 16,384 characters go into the prompt. Clear the file to remove your instructions, or set the `jmeter.ai.agents.file` JVM system property to use another location.
+
+For deeper, task-specific playbooks, Agent Mode supports **Skills** (`SKILL.md` with YAML `name` and `description` frontmatter plus optional read-only `references/` files). Three curated built-in skills ship out of the box (`oauth2-token-refresh`, `load-profile-design`, and `groovy-jsr223-best-practices`), and custom skills live under `~/.jmeter-ai/skills/<name>/SKILL.md` (override with `jmeter.ai.skills.dir`). Manage skills in **Settings > Skills (SKILL.md)** — only a compact catalog of enabled skills goes into the system prompt, and the agent loads full instructions on demand via `load_skill` (and reference files via `read_skill_file`), or immediately when you mention `@skill:<name>`. Operating rules always keep precedence, and each loaded skill or reference is capped at 16,384 characters.
+
 ### Correlation Settings
 
 Used by `find_correlation_candidates` / `apply_correlation`, which replay the plan with 1 thread and 1 iteration and look for dynamic values.
@@ -557,6 +561,7 @@ Type any of these directly in the chat box. All commands are context-aware and w
 | `@param` | Parameterize hard-coded values in the selected scope with a core CSV Data Set Config. Deterministic by default; AI is called only when Ask AI for sample rows is selected. | `@param` |
 | `@fix` | Run the plan with 1 user and fix failures until it passes. | `@fix` |
 | `@prompts` | Browse and insert prompts from the prompt library. | `@prompts analyze` |
+| `@skills` | Browse and invoke enabled Agent Mode skills (`@skill:<name>`). | `@skills oauth2` |
 
 ### 📚 Prompt Library
 
@@ -935,7 +940,7 @@ Feather Wand already talks to more providers than Agent Mode currently supports;
 
 ### Agent Settings
 
-See [Agent settings](docs/configuration.md#agent-settings) for approval defaults, agent limits, and routing and triage settings.
+See [Agent settings](docs/configuration.md#agent-settings) for approval defaults, agent limits, and routing and triage settings. The agent also follows your global AGENTS.md instructions; see [Custom System Prompts](#custom-system-prompts).
 
 > 💡 **Undo support**: JMeter's Undo/Redo is disabled by default (`undo.history.size=0`). Add `undo.history.size=50` to `user.properties` and restart JMeter so you can Ctrl+Z agent-made changes. The agent will remind you once if it's off.
 
@@ -958,24 +963,4 @@ The agent has 27 tools at its disposal. Jev Smart Routing can advertise a focuse
 
 | Tool | What it does |
 |------|--------------|
-| `add_element` | Adds a new element under a parent, applying optional scalar and list properties in `config` before insertion. |
-| `update_element_property` | Sets a scalar property (e.g. `HTTPSampler.path`) on an element; rejects unknown keys when a catalog suggestion exists. |
-| `set_property_list` | Sets a flat string-list property (e.g. `ResponseAssertion` test patterns). |
-| `set_structured_property_list` | Sets a structured list (e.g. `HeaderManager.headers`, `Arguments.arguments`, `AuthManager.auth_list`). |
-| `delete_element` | Deletes an element and its subtree. **Confirmation gated.** |
-| `toggle_element` | Enables or disables an element (disabled elements are skipped at run time). |
-| `move_element` | Reparents an element to become the last child of a new parent. **Confirmation gated.** |
-| `duplicate_element` | Deep-clones an element's subtree as the next sibling. |
-| `rename_element` | Renames an element (non-destructive; reports the new tree-path id). |
-| `reorder_element` | Repositions an element among its current siblings by index. |
-| `parameterize_values` | Scans a scope for hard-coded values without changing anything. With selected `{value, variableName}` entries and a CSV filename, writes or appends CSV columns, replaces bounded values and adds or reuses a core CSV Data Set Config. **File writes are confirmation gated.** |
-
-**Run**
-
-| Tool | What it does |
-|------|--------------|
-| `run_test` | Checks readiness, then starts the test with JMeter's normal Start action. |
-| `stop_test` | Stops the running test (`force=true` for immediate shutdown). |
-| `get_test_results` | Runs the plan in a private engine, blocks until completion or timeout, and reports pass/fail counts with failure details. |
-
-Before a plugin-in
+| `add_element` | Adds a new element under a parent, applying optiona

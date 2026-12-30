@@ -31,7 +31,7 @@ Nineteen tools, one hosted endpoint, no local install, for Claude, ChatGPT, Curs
 https://getyoutubetranscript.com/api/mcp
 ```
 
-**Connect without an API key:** in Claude or ChatGPT, add that address as a custom connector and sign in. In Claude Code, run the line below, then type `/mcp` and sign in.
+**Connect without an API key:** in ChatGPT, add that address as a custom connector and sign in. In the Claude app, add it with `?signin=1` at the end ([steps](#connect-the-claude-app)), so Claude asks you to sign in. In Claude Code, run the line below, then type `/mcp` and sign in.
 
 ```sh
 claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
@@ -59,6 +59,7 @@ The agent chains `search_channel_videos` and `get_youtube_transcript` on its own
 | Do I need an account? | Yes, a GetYouTubeTranscript account. Sign in through your AI app, or use an API key |
 | What does it cost? | Most calls use 1 credit and failed calls use none. Plans are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp) |
 | What if a video has no captions? | [`create_ai_transcript`](#2-create_ai_transcript) makes a transcript from the audio, for videos up to 4 hours |
+| Can Claude or ChatGPT read YouTube comments with it? | Yes, on any public video with comments turned on: the top comments with likes and reply counts, then more pages, and up to 10 replies under a comment |
 | Can it change my YouTube channel? | No. It never asks for access to your channel, and it can't upload, edit or comment |
 | What can't it read? | Private videos, and what is shown on screen without being said |
 | License | MIT for the code in this repo. The hosted service is a paid product |
@@ -140,12 +141,13 @@ codex mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp 
 
 </details>
 
+<a id="connect-the-claude-app"></a>
 <details>
 <summary><b>Claude Desktop / Claude Web (OAuth)</b></summary>
 
-1. Settings → **Connectors** → **Add custom connector**
-2. Name: `YouTube Transcript` · URL: `https://getyoutubetranscript.com/api/mcp`
-3. Click **Add**, then **Connect** and sign in via browser — no API key needed.
+1. **Customize > Connectors** → **+ Add** → **Add custom connector**
+2. Paste `https://getyoutubetranscript.com/api/mcp?signin=1` and click **Continue**. The `?signin=1` at the end makes Claude ask you to sign in.
+3. Claude shows **OAuth** as the sign-in method. Click **Add**, sign in, and click **Allow**. No API key needed.
 
 </details>
 
@@ -203,7 +205,7 @@ Leave out the `headers` line to sign in through your browser instead: VS Code as
 <details>
 <summary><b>ChatGPT</b></summary>
 
-`Plugins` → `+` → `Add custom MCP server`, enter the URL `https://getyoutubetranscript.com/api/mcp`, choose OAuth and sign in. No Developer Mode needed. OpenAI offers custom MCP servers on Business, Enterprise and Edu workspaces (admins), on the web.
+`Plugins` → `+` → `Add custom MCP server`, enter the URL `https://getyoutubetranscript.com/api/mcp`, choose OAuth and sign in. No Developer Mode needed. On ChatGPT web. OpenAI's [pricing page](https://chatgpt.com/pricing/) includes creating plugins on Go, Plus and Pro, not on Free (read 30 December 2026); its [help article](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) names Business, Enterprise and Edu, where an admin may have to add it.
 
 </details>
 
@@ -230,20 +232,27 @@ agy mcp add -H "Authorization: Bearer YOUR_API_KEY" youtube-transcript https://g
 <details>
 <summary><b>OpenCode</b></summary>
 
-**OpenCode 2** signs in through your browser, no API key:
+Add the server, then sign in through your browser. No API key needed.
 
-```sh
+**OpenCode 2:**
+
+```bash
 opencode mcp add youtube-transcript --global --url https://getyoutubetranscript.com/api/mcp
 opencode mcp auth youtube-transcript
 ```
 
-**OpenCode 1** needs an API key. Set it as `GYT_API_KEY` in the environment OpenCode runs in, then:
+**OpenCode 1** (it does not know `--global` and already saves the server for every project):
 
-```sh
-opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --header 'Authorization=Bearer {env:GYT_API_KEY}'
+```bash
+opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp
+opencode mcp auth youtube-transcript
 ```
 
-OpenCode 1 can show the server as connected without a key, because the tool list is public. Requests only work once the key is set.
+**With an API key instead:** set it as `GYT_API_KEY` in the environment OpenCode runs in, then:
+
+```bash
+opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --header 'Authorization=Bearer {env:GYT_API_KEY}'
+```
 
 [Step-by-step OpenCode guide](https://getyoutubetranscript.com/integrations/opencode?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
@@ -756,7 +765,7 @@ A video's title, description, channel and subscriber count, views, likes, upload
 
 ### 17. `get_video_comments`
 
-A page of a video's top comments: text, commenter, likes, reply count and age. For the next page, call again with the same `video_url` plus `continuation`.
+A page of a video's top comments: text, commenter, likes, reply count and age. For the next page, call again with the same `video_url` plus `continuation`. To read the first replies to a comment (up to 10), pass its `replies_next_page_token` as `continuation`. Paging returns most comments, not every single one (260 of 282 in our test on three videos, 30 December 2026).
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -845,6 +854,7 @@ Back off and retry after a short delay — don't hammer it in a tight loop.
 <details>
 <summary><b>OAuth connection issues</b></summary>
 
+- **Claude never asked you to sign in and every tool call fails:** remove the connector and add it again with `?signin=1` at the end of the address ([steps](#connect-the-claude-app))
 - Clear cookies for getyoutubetranscript.com and retry
 - Ensure popup/redirect blockers aren't interfering with the consent screen
 - If your client supports both DCR and CIMD, try the other registration method

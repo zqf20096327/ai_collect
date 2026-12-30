@@ -81,6 +81,26 @@ Three ready-to-use workflows live in [`workflows/`](workflows/) — download a J
 
 ## Changelog
 
+### v2.3.2 — 2026-12-30
+
+- New: **MAGI-2 Studio** — all-in-one audio/video engine with adaptive GPU/VRAM scheduling, text/image/audio-guided/reference generation, live preview and a built-in pure-inference `_magi2_engine/` kernel (no external plugin required).
+- New: **Media Rack Audio/Video Bridge** — passes `H3_REFS` to first-frame / reference image / guide audio slots, usable by MAGI-2 or any standard video node; MAGI-2 also adds an inline slot binding bar.
+- Fixed: **MAGI-2 panel settings persistence** — parameter edits now always apply after reload/copy, hot-reload no longer breaks module imports, the redundant latent preview is removed and cross-machine deployment checks were tightened.
+- Updated: standard three-pass workflow to the 1229 version.
+
+### v2.3.1 — 2026-12-29
+
+- New: **3DGS one-click portrait reconstruction** — zero-compile pure-CUDA Gaussian splatting from a portrait or turnaround video, with interactive WebGL2 preview, offline single-file `.html` viewer and standard `.ply` export.
+- New: **Multi-Sigmas Switcher** — named sigma scheme manager with sparkline previews, quick algorithm generators (Shift2 / Shift3 / Karras / cosine / linear) and one-click switching.
+- Fixed: **Banzhang video loader preview** — locked to a fixed 260px height, so 4K landscape or tall portrait videos no longer stretch the preview window.
+
+### v2.3.0 — 2026-12-28
+
+- New: **UltraVSR / ReCaVSR out-of-the-box packaging** — bundles `_recavsr/` with its licenses, lazy-loads optional `av` / `triton` dependencies and auto-degrades on older ComfyUI or missing `comfy-kitchen`, so the node registers cleanly everywhere.
+- Improved: **ReCaVSR lossless acceleration** — WDDM-safe 72% VRAM budget, rectangular `1×2` / `2×1` tiling with Triton JIT cache reuse, fp16 wavelet color-match batching and sharpness control.
+- Fixed: **release import-integrity gate** — added `_recavsr` to the whitelist, corrected two-level relative import detection and repaired three leftover `core/` import links.
+- Updated: standard three-pass workflow to the 1227 version, and the Quark model mirror link.
+
 ### v2.2.9 — 2026-12-27
 
 - New: **H3 Spectral Tracing** — 2D-DCT coarse-to-fine frequency acceleration with zero audio drift and automatic passthrough for redraws, masks, first/last frames and ControlNet.
@@ -337,6 +357,26 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 [`workflows/`](workflows/) 目录提供三个成品工作流，下载 JSON 直接拖进 ComfyUI 即可使用：标准三采、Tela 三采引擎、ACE Music 一键流。
 
 ## 更新日志
+
+### v2.3.2 — 2026-12-30
+
+- 新增：**MAGI-2 全能音视频引擎** —— 千卡自适应硬件调度，整合文生／图生／声音引导／参考图生成与实时预览，内置纯推理 `_magi2_engine/` 内核，不再依赖外部 MAGI-2 插件。
+- 新增：**媒体架音视频转接器** —— 把 `H3_REFS` 转成首帧／参考图／引导音，可接 MAGI-2 或任意标准视频节点；MAGI-2 面板同时内嵌槽位快速绑定条。
+- 修复：**MAGI-2 面板参数持久化** —— 刷新／复制后改参始终生效，热重载不再报模块缺失，移除底部多余伪彩预览，并加固跨机部署依赖检查。
+- 更新：标准三采工作流至 1229 版。
+
+### v2.3.1 — 2026-12-29
+
+- 新增：**3DGS 人像一键重建** —— 零编译纯 CUDA 高斯泼溅，支持人像照片或转体视频输入，内置 WebGL2 交互预览、离线单文件 `.html` 网页与标准 `.ply` 导出。
+- 新增：**多 Sigmas 方案切换器** —— 命名方案管理、迷你曲线预览、快捷算法生成（Shift2 / Shift3 / Karras / 余弦 / 线性）与一键切换。
+- 修复：**班长视频加载器预览窗口** —— 锁定 260px 固定高度，4K 横屏或大竖屏视频不再撑大预览。
+
+### v2.3.0 — 2026-12-28
+
+- 新增：**终极流式超分 / ReCaVSR 开箱即用** —— 随包分发 `_recavsr/` 与许可，`av` / `triton` 改为运行期懒加载，旧版 ComfyUI 或缺 `comfy-kitchen` 时自动降级，外部用户也能正常注册节点。
+- 改进：**ReCaVSR 无损加速** —— WDDM 72% 显存甜点预算、`1×2` / `2×1` 矩形分块与 Triton JIT 缓存复用、fp16 小波校色批处理与细节锐度控制。
+- 修复：**发布导入完整性闸门** —— 白名单补入 `_recavsr`，修正二级相对导入漏检，并修复 3 处 `core/` 归位遗留断链。
+- 更新：标准三采工作流至 1227 版，夸克模型网盘链接已更新。
 
 ### v2.2.9 — 2026-12-27
 

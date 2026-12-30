@@ -1,10 +1,49 @@
 # Dify-Plus
 
-Dify-Plus 是基于 Dify 的企业 AI 应用平台，提供可视化工作流、Agent、知识库与 RAG、模型与插件管理、应用发布及服务 API，并在同一套 Console 中提供企业身份接入、空间权限、个人额度、API 密钥限额和应用使用管理。
+用 Agent 处理需要判断的任务，用工作流规定下一步。Dify-Plus 基于 [Dify 主干 f6318ec192](https://github.com/langgenius/dify/commit/f6318ec192409e14d4762f4ba55f0b70e003cc11)，在同一个 Console 内提供应用开发、知识检索、企业登录、空间权限、应用分发和个人额度管理。
 
-本仓库保留 Dify 的应用开发能力，去除了 gin-vue-admin（GVA）独立后台，使用 Dify 原生前端、后端和权限体系承载系统管理，无需另行部署管理后台。
+[新版 Agent 配置](docs/dify-plus/二开部署配置与运维说明.md#新版-agent-与开发工具) · [部署与升级](docs/dify-plus/二开部署配置与运维说明.md) · [全部文档](docs/dify-plus/README.md) · [GitHub 发布记录](https://github.com/YFGaia/dify-plus/releases) · [上游文档](https://docs.dify.ai/zh/home)
 
-[源码发布 1.17.1-plus.1](https://github.com/YFGaia/dify-plus/releases/tag/1.17.1-plus.1) · [功能与配置文档](docs/dify-plus/README.md) · [部署与运维](docs/dify-plus/二开部署配置与运维说明.md) · [架构](docs/dify-plus/整体架构图.md) · [开发指引](AGENTS.md) · [上游 Dify 文档](https://docs.dify.ai)
+> **[主干升级说明](docs/dify-plus/releases/main-20261230.md) · 尚未发布** · **新版 Agent 默认开启**。在「Agents」中创建智能体，或在 Workflow 和 Chatflow 中添加 Agent 节点。已有部署请先阅读[升级与恢复](docs/dify-plus/二开部署配置与运维说明.md#已有环境升级与恢复)，特别是旧 Chroma 数据、工作流暂停任务和计费迁移。
+
+## 多租户与多工作空间
+
+**许可范围** · Dify 官方主分支已采用标准 Apache 2.0。使用该许可覆盖的源码，企业可以按部门或客户设置独立工作空间，也可以对外运营多租户 SaaS，无需再为多租户用途单独取得 Dify 书面授权。[查看官方变更](https://github.com/langgenius/dify/pull/49841)
+
+**创建工作空间** · 当前 Community 源码支持在[工作空间菜单](docs/dify-plus/二开功能详解-Web与系统管理.md#创建额外工作空间)主动创建额外空间。仅初始化空间的 `owner` 和 `admin` 可在该空间发起创建。创建者成为新空间的 `owner`。原有品牌、注册、受邀加入和实例管理规则保持不变。
+
+上游 [Dify 1.21.1](https://github.com/langgenius/dify/blob/1.21.1/LICENSE) 仍要求多租户运营取得书面授权。已有部署请先核对所用版本的[许可证与合同](#许可证与上游)。
+
+## 新版 Agent 能做什么
+
+以售后工单为例。用户询问退款进度时，Agent 可以调用你接入的订单工具，再按你定义的条件选择「直接答复」或「人工复核」。工作流决定每条分支允许执行的动作。
+
+```mermaid
+flowchart LR
+    A["用户询问退款进度"] --> B["Agent 查询订单"]
+    B -->|"状态明确"| C["答复进度"]
+    B -->|"有争议或信息不足"| D["人工复核"]
+    D --> E["按复核结果答复"]
+```
+
+| 在哪里操作 | 可以做什么 |
+| --- | --- |
+| **Agents → 创建 Agent** | 选择模型，编写指令，接入工具。在构建模式中调整配置，在预览中试跑，再发布为独立应用或供流程引用。 |
+| **Agent 配置 → Skill** | 把处理规则、脚本和文件打包成 Skill。引用空间 Skill 可跟随发布版本更新，上传 ZIP 可把当前版本嵌入应用。 |
+| **Workflow / Chatflow → Agent 节点** | 复用已有 Agent 或在流程内配置。用「输出路由」描述分支条件。单独调试节点时可填入测试变量。 |
+| **Chatflow → 延续 Agent 会话** | 让用户多轮追问同一笔订单，或关闭延续，让每条消息从新会话开始。 |
+| **工具设置与运行日志** | 为单个工具操作设置每次运行的调用上限。运行后可检查工具调用和结果，按权限筛选日志并导出 CSV。 |
+
+Dify-Plus 在 Console 发起 Agent 对话和完成构建时检查当前账号余额。工具调用上限控制次数，个人额度控制费用。旧版 Agent 应用不会自动转换。
+
+## 其他开发入口
+
+- **直接改画布**。在 Workflow 或 Chatflow 选择 **Point and Talk**，点选节点或空白处，用文字描述修改。配置默认语音转文字模型后也可按住说话。修改落在草稿，可撤销。
+- **从本地开发工具构建和测试**。通过 [Dify 插件（Beta）](connectors/agent-plugin/README.md) 连接 Codex 或 Claude Code，创建应用、测试草稿，确认后发布。也可通过「账号 → 通过 MCP 接入 Agent」授权客户端，限定空间与读写范围。
+- **调用外部 Agent**。按需接入 A2A 服务，核对 Agent Card，测试连接，再把外部任务作为异步步骤放进工作流。需要专用 worker。
+- **迁移与排查**。用 `.ifpkg` 一起迁移应用和受支持的内嵌 Agent、Skill、工作流工具。在运行记录中展开嵌套工作流，定位具体失败步骤。
+
+各入口的开关、队列和授权条件见[部署指南](docs/dify-plus/二开部署配置与运维说明.md#新版-agent-与开发工具)。
 
 ## 核心二开功能
 
@@ -56,23 +95,33 @@ Dify-Plus 为每个账号维护独立的总额度、已用额度和余额，与�
 
 ### 应用 API 密钥日/月限额
 
-应用 API 密钥可分别设置每日、每月消费上限，查看对应周期已用额度与累计消费。服务 API 在调用前校验密钥额度，调用费用写入相应统计，周期任务重置日/月使用量。
+应用 API 密钥可分别设置每日、每月消费上限，查看对应周期已用额度与累计消费。Service API 生成请求的付款人是应用所在空间的有效 owner，调用者保留自己的身份。使用传统应用密钥时还校验该 Key 的日/月限额并记录用量。已授权的资源令牌同样检查 owner 余额。周期任务重置 Key 的日/月使用量。
 
 `accumulated_quota` 表示累计已用金额，**不是密钥的生命周期总上限**。密钥限额与个人账号余额是两套约束；不要将应用密钥额度理解为所有知识库密钥的通用额度。
 
 ![应用 API 密钥日/月限额表单](docs/dify-plus/images/api-key-quota.png)
 
+### 应用访问权限
+
+在 Community 且 `RBAC_ENABLED=false` 时，当前空间的 `owner` 和 `admin` 可在「设置 → 角色与权限」按应用选择成员。可以让客服只使用已发布应用，让开发者编辑和调试，由发布者发布已保存的工作流。每个人的实际权限仍受原空间角色限制。
+
+管理员可用「成员权限复核」查看某人在哪些应用能发布、导出或管理。用「授权变更记录」按应用和操作人查看版本差异，再进入对应应用核实或恢复。
+
+旧应用默认沿用原权限。先试算并检查受影响成员和渠道，再确认启用。受控应用要求使用平台账号登录，禁止匿名访问、机器密钥和跨空间分发。支持冻结和按历史版本恢复。详见[权限集与操作步骤](docs/dify-plus/二开功能详解-Web与系统管理.md#应用访问权限)和[支持范围](docs/dify-plus/二开功能详解-后端与数据层.md#应用访问权限)。
+
 ### 应用中心与发布分发
 
-「应用中心」集中呈现符合可见条件的已发布应用，支持分类、标签和名称搜索，并提供应用安装与访问。安装后的应用进入侧栏，可置顶、排序和卸载；应用运行次数用于相关列表的排序统计。应用作者可将符合条件的应用同步到模板中心，方便空间内分发复用。
+在工作区创建应用时，系统自动建立安装记录。「应用中心」按使用次数展示本空间已发布且有权访问的应用，支持按分类、标签和关键词筛选。具有模板同步权限的用户可将应用发布为模板，其他用户可按权限从模板创建独立应用。
 
-![应用中心与侧栏已安装应用](docs/dify-plus/images/apps-center.png)
+侧栏的「已发布应用」入口支持查看、排序和置顶。升级前从其他空间安装的应用仍可在这里访问，前提是应用已发布且当前账号有权使用。1.21.1 已移除手动安装和卸载接口，既有外部安装也无法通过 Console 卸载。
 
-### WebApp 登录控制与本人使用记录
+![应用中心与旧版侧栏示例](docs/dify-plus/images/apps-center.png)
 
-每个应用可在「访问点 → Web 应用 → 访问认证」设置是否要求平台登录。默认要求登录；关闭后允许匿名访问已发布的 WebApp。已登录调用仍按账号归因，匿名调用不形成个人账号扣费归因。
+### WebApp 登录控制与个人用量统计
 
-WebApp 登录控制独立于服务 API 密钥鉴权。已安装工作流应用提供本人使用记录，记录查询受当前账号和应用归属约束。
+未启用应用权限限制时，可在「访问点 → Web 应用 → 访问认证」设置是否要求平台登录。默认要求登录。关闭后允许匿名访问已发布的 WebApp。已登录调用仍按账号归因，匿名调用不形成个人账号扣费归因。
+
+WebApp 登录控制独立于服务 API 密钥鉴权。具有应用监控权限的用户可在应用个人统计页查看归属于本人账号的 WebApp 工作流运行次数、Token 用量和平均交互次数。从「已安装应用」页面发起的运行不计入这项统计，该页面也不提供本人的逐条运行记录。查看逐条运行日志需要相应的应用日志权限。
 
 ![WebApp 访问认证与服务 API 入口](docs/dify-plus/images/webapp-access.png)
 
@@ -105,27 +154,22 @@ WebApp 登录控制独立于服务 API 密钥鉴权。已安装工作流应用�
 | 应用发布 | 发布 WebApp、嵌入网页、提供服务 API 与适用的 MCP 入口 |
 | 运行观测 | 查看日志、工作流执行、标注和监测数据 |
 
-具体原生能力与使用方法见[上游文档](https://docs.dify.ai)。Dify Cloud 和上游商业版的服务、定价与授权不构成本 fork 的服务承诺。
+具体原生能力与使用方法见[上游文档](https://docs.dify.ai/zh/home)。Dify Cloud 和上游商业版的服务、定价与授权不构成本 fork 的服务承诺。
 
 ## 部署
 
-使用本仓库维护的 [`docker/docker-compose.dify-plus.yaml`](docker/docker-compose.dify-plus.yaml)。部署前准备 Docker Compose v2、数据库与持久存储。当前容器版本为 `1.17.1-plus.3`，API、Web、Agent 后端及 Agent 本地沙箱使用 `ghcr.io/yfgaia/dify-plus-*` 镜像，已通过 `linux/amd64` 和 `linux/arm64` 原生构建、冒烟和 manifest 核验。GHCR 拉取仍需有读取权限的账号登录；镜像清单与部署要求见[容器镜像发布与多架构部署](docs/dify-plus/容器镜像发布与多架构部署.md)。所有 API 消费者使用同一发布镜像，直接使用上游镜像不能获得本页二开能力。
+请使用 [fork Compose](docker/docker-compose.dify-plus.yaml)。从 [GitHub Releases](https://github.com/YFGaia/dify-plus/releases) 获取同一版本的四组件镜像清单，按[多架构部署指南](docs/dify-plus/容器镜像发布与多架构部署.md#部署镜像变量)配置镜像摘要和拉取策略。也可以从源码构建四个 `:local` 镜像。
 
-```bash
-cd docker
-cp .env.example .env
-```
-
-在 `.env` 中设置 `DIFY_AGENT_SERVER_SECRET_KEY`，按环境配置数据库、域名、存储和服务密钥，并按[部署说明](docs/dify-plus/二开部署配置与运维说明.md)选择已验证镜像，可通过 `DIFY_PLUS_API_IMAGE`、`DIFY_PLUS_WEB_IMAGE`、`DIFY_PLUS_AGENT_IMAGE`、`DIFY_PLUS_LOCAL_SANDBOX_IMAGE` 固定版本或 digest。可选参数参考 `docker/envs/*.env.example`；fork Compose 中实际生效的参数须写入 `.env` 或显式覆盖文件，不能假定所有示例文件会自动加载。
-
-部署使用单一迁移执行者，依次执行 `flask db upgrade` 和 `flask extend_db upgrade`。应用服务自动迁移关闭；数据库双链升级成功后再启动业务服务。完整代码沙箱需单独启用 `full-sandbox` profile，并核验供应镜像的目标架构。旧 Weaviate 数据必须先演练逐 minor 升级，不能直接用新默认镜像启动旧卷。完整的新装、升级、备份与恢复步骤见[部署与运维](docs/dify-plus/二开部署配置与运维说明.md)。
+1. 新环境将 `docker/.env.example` 复制为 `docker/.env`，分别配置 `DIFY_AGENT_SERVER_SECRET_KEY`、`DIFY_AGENT_API_TOKEN` 和 `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN`，再配置地址、存储和服务凭据。
+2. 如需本地构建，从 `docker/` 执行 `docker compose -f docker-compose.dify-plus.yaml -f docker-compose.local-build.yaml build api web agent_backend local_sandbox`。API、WebSocket、各 worker、密钥初始化和迁移共用同一个 API 镜像。
+3. 已有环境先排空旧工作流与扣费任务，保留一致恢复点。由一个迁移服务依次执行 `flask db upgrade` 和 `flask extend_db upgrade`。核对双链后先启动恢复消费者，再开放触发与调度。详细配置和回退条件见[部署与运维](docs/dify-plus/二开部署配置与运维说明.md#已有环境升级与恢复)。
 
 初次安装访问部署域名的 `/install` 创建管理员和初始化空间。首次管理员应保留可用的本地登录方式，随后在初始化空间配置系统集成。
 
 ## 文档与开发
 
 - [当前文档索引](docs/dify-plus/README.md)：功能、界面、权限、部署、数据模型与历史资料入口。
-- [前端功能与交互](docs/dify-plus/二开功能详解-Web与管理后台.md)：实际页面、入口及访问边界。
+- [前端功能与交互](docs/dify-plus/二开功能详解-Web与系统管理.md)：实际页面、入口及访问边界。
 - [后端与数据层](docs/dify-plus/二开功能详解-后端与数据层.md)：接口、计费、认证和任务实现。
 - [数据库与双迁移链](docs/dify-plus/二开数据库与迁移说明.md)：数据模型与迁移约束。
 - [开发约定](AGENTS.md)：目录边界、工作方式和验证要求。
@@ -135,4 +179,4 @@ cp .env.example .env
 
 ## 许可证与上游
 
-本项目基于 [Dify](https://github.com/langgenius/dify)，遵循仓库内的 [Dify Open Source License](LICENSE)（基于 Apache 2.0，并附加条件）。部署、分发和商业使用前请阅读许可证。上游项目的品牌、社区和安全联系渠道归原项目所有。
+本项目基于 [Dify](https://github.com/langgenius/dify)，已同步[上游许可变更](https://github.com/langgenius/dify/pull/49841)。请阅读 [Apache License 2.0](LICENSE) 和 [NOTICE](NOTICE)。再分发时须保留适用声明并标明修改。商标、单独授权的组件、此前发布的版本及既有合同按各自适用条款处理。

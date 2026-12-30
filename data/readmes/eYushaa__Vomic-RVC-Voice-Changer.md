@@ -30,14 +30,31 @@ Use it in Discord, in games and on stream. 35 effects, a noise filter and record
 <td width="50%" valign="top"><h3>🎧 Virtual microphone</h3>Send the new voice to Discord, OBS or games through VB-CABLE.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><h3>⏺️ Recording</h3>Record the changed voice, your original voice, or both, as WAV.</td>
+<td width="50%" valign="top"><h3>⏺️ Recording</h3>Record the changed voice, your original voice, or both, as WAV, FLAC or MP3.</td>
 <td width="50%" valign="top"><h3>🔌 <a href="docs/API.md">Local API</a></h3>Bots, games and stream decks can switch voices, listen live and convert files over HTTP and WebSocket.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><h3>🪟 Stays in the tray</h3>Close the window and your voice keeps running.</td>
 <td width="50%" valign="top"><h3>🔒 Private</h3>No account and no cloud. Recordings and models stay on your computer.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><h3>🌍 Ten languages</h3>English, German, French, Turkish, Russian, Japanese, Chinese, Arabic, Persian and Hebrew.</td>
+<td width="50%" valign="top"><h3>🧭 Two layouts</h3>The classic window, or a side bar with voices, noise filter, effects and recordings.</td>
+</tr>
 </table>
+
+## 🆕 New in 2.0.2
+
+- A more natural AI voice: with short chunks there was a faint robotic buzz under it. It is gone.
+- Recordings are stereo and can be saved as WAV, FLAC or MP3.
+- The app speaks ten languages and follows your computer.
+- Two layouts: **Classic**, or **Sidebar** with everything behind icons at the left edge.
+- Click a waveform or drag along it to play from there. A finished recording can also wait behind the microphone, ready to play.
+- AI voices can be deleted, and there are 21 new icons to tell them apart.
+- The icon next to the clock switches **AI Voice** on and off and opens the settings.
+- More animation, which you can turn off, and no more freezing when a page or panel opens.
+
+<p align="center"><img src="docs/images/sidebar.png" alt="Vomic" width="80%"></p>
 
 <details open>
 <summary><h2>📊 Real benchmark</h2></summary>
@@ -223,8 +240,8 @@ Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fis
 | **Recording** | ✅ | — |
 | **API for other programs** | ✅ | ✅ |
 | **Use from a browser on another device** | — | ✅ |
-| **Interface languages** | English | 14 languages |
-| **Download** | 39 MB, plus 3.3 GB for AI voices | 11 MB, plus 360 MB |
+| **Interface languages** | 10 languages | 14 languages |
+| **Download** | 40 MB, plus 3.3 GB for AI voices | 11 MB, plus 360 MB |
 | **Licence** | MIT | MIT |
 
 <sub>“—” means that the program’s documentation does not mention it.</sub>
@@ -243,7 +260,7 @@ Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fis
 
 ## 🚀 Installation
 
-1. Download `Vomic_2.0.1_x64-setup.exe` from [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) and run it. It needs no administrator rights. The file is not signed, so Windows may show a warning.
+1. Download `Vomic_2.0.2_x64-setup.exe` from [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) and run it. It needs no administrator rights. The file is not signed, so Windows may show a warning.
 2. Start Vomic. A short tour shows you around.
 
 ## 📖 How to use it
@@ -291,6 +308,8 @@ Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fis
 
 - Click the red button to start and click it again to stop.
 - Under **Recordings** you can play, rename, star, trim, export and delete your recordings.
+- Click a waveform or drag along it to play from there.
+- What happens when you stop is up to you: *Settings → Recording* → **After recording**.
 - To keep your unchanged voice as well, switch on **Also keep original** in *Settings → Recording*.
 
 ### 🎛️ Building your own effect

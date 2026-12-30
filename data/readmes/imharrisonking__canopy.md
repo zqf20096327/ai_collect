@@ -76,7 +76,7 @@ Inspect `manifest.json`, `previews/split-map.png`, `previews/split-map-satellite
 
 ## Train and evaluate the SpaceNet 2 baseline
 
-See [Training and evaluation](docs/TRAINING.md) for metric definitions, example training curves, and prediction previews, and [Model comparison](docs/MODEL_COMPARISON.md) for the controlled six-architecture SpaceNet 2 Paris comparison across Plain U-Net (`0.4967` test IoU), EfficientNet-B0 (`0.6798`), SegFormer-B0 (`0.6913`, NC ref), ResNet-34 (`0.6918`), Swin-V2-Tiny (`0.7013`), and **ConvNeXt-Tiny (`0.7180`)**.
+See [Training and evaluation](docs/TRAINING.md) for metric definitions, loss functions (`weighted_bce_with_logits` and `bce_dice`), example training curves, and prediction previews, [Model comparison](docs/MODEL_COMPARISON.md) for the controlled six-architecture SpaceNet 2 Paris comparison, #41 `bce_dice` upgrade, and #42 4-AOI multi-city scaling across Plain U-Net (`0.4967` Paris test IoU), EfficientNet-B0 (`0.6798`), SegFormer-B0 (`0.6913`, NC ref), ResNet-34 (`0.6918`), Swin-V2-Tiny (`0.7013`), and **ConvNeXt-Tiny (`0.7180` Paris WBCE → `0.7263` Paris BCE+Dice → `0.7330` Paris / `0.8003` 4-AOI BCE+Dice)**, and [Boundary targets](docs/BOUNDARY_TARGETS.md) for the controlled #7 instance-separation study (`canopy evaluate-instances`: `+3.52 pp` all-tile F1@0.50, `+4.55 pp` adjoining-tile F1@0.50, `-40.2%` merged GT buildings, `0.7321` Paris test semantic IoU).
 
 Install the optional training dependency once:
 
@@ -84,7 +84,7 @@ Install the optional training dependency once:
 uv sync --extra training
 ```
 
-The checked-in [`configs/experiments/spacenet2-unet-baseline.toml`](configs/experiments/spacenet2-unet-baseline.toml) defines the four-level binary U-Net baseline (see [`configs/experiments/README.md`](configs/experiments/README.md) for creating new configs). It trains on full-resolution RGB tiles with joint flips and right-angle rotations, applies positive-weighted binary cross entropy only to observed pixels, and selects `best_model.pt` by validation IoU (validation loss breaks ties). Each run records the resolved config, Git revision, snapshot ID, split counts, image resolution, device, hardware, software environment and per-epoch history. `latest_checkpoint.pt` separately includes model, optimizer and resume state.
+The checked-in [`configs/experiments/spacenet2-unet-baseline.toml`](configs/experiments/spacenet2-unet-baseline.toml) defines the four-level binary U-Net baseline, [`spacenet2-convnext-tiny-unet-bce-dice.toml`](configs/experiments/spacenet2-convnext-tiny-unet-bce-dice.toml) defines the single-city Paris ConvNeXt-Tiny recipe, and [`spacenet2-convnext-tiny-unet-all4-bce-dice.toml`](configs/experiments/spacenet2-convnext-tiny-unet-all4-bce-dice.toml) trains the same ConvNeXt-Tiny recipe across all four SpaceNet 2 AOIs (see [`configs/experiments/README.md`](configs/experiments/README.md) for creating new configs and enabling `bce_dice` or opt-in photometric/scale augmentations). Training runs on full-resolution RGB tiles, excludes nodata pixels (`255`) from loss and metrics, and selects `best_model.pt` by validation IoU (validation loss breaks ties). Each run records the resolved config, Git revision, snapshot ID, split counts, image resolution, device, hardware, software environment and per-epoch history. `latest_checkpoint.pt` separately includes model, optimizer, scheduler, and RNG resume state.
 
 ### Local CPU smoke check
 
@@ -107,7 +107,7 @@ uv run --extra training canopy evaluate \
   --split validation
 ```
 
-Evaluation writes micro-aggregated foreground IoU, precision, recall and Dice over all observed pixels in the split, plus a prediction gallery with tile IDs and error overlays (default: a deterministic seeded mix of up to 12 foreground tiles and 4 empty controls). Pass `--tune-threshold` on `--split validation` to sweep thresholds (`0.10`–`0.90`) in a single pass and write `threshold-sweep.json`, or `--threshold <value>` to evaluate at a frozen validation-selected threshold. Pass `--gallery-count` or `--gallery-seed` to adjust the gallery without changing full-split metrics. Use `canopy compare` (or `modal run -m workflows.backends.modal --action compare`) to evaluate multiple checkpoints on identical held-out tile IDs with comparable latency/memory benchmarks and side-by-side disagreement grids. Use validation to select the model and threshold; evaluate `--split test` only once after selection is frozen.
+Evaluation writes micro-aggregated foreground IoU, precision, recall and Dice over all observed pixels in the split—plus per-AOI micro breakdowns (`metrics_by_aoi`) for multi-AOI snapshots—alongside a prediction gallery with tile IDs and error overlays (default: a deterministic seeded mix of up to 12 foreground tiles and 4 empty controls). Pass `--tune-threshold` on `--split validation` to sweep thresholds (`0.10`–`0.90`) in a single pass and write `threshold-sweep.json`, or `--threshold <value>` to evaluate at a frozen validation-selected threshold. Pass `--gallery-count` or `--gallery-seed` to adjust the gallery without changing full-split metrics. Use `canopy compare` (or `modal run -m workflows.backends.modal --action compare`, passing `--allow-cross-snapshot` when comparing checkpoints trained on different snapshots) to evaluate multiple checkpoints on identical held-out tile IDs with per-AOI tables, comparable latency/memory benchmarks, and side-by-side disagreement grids. Use validation to select the model and threshold; evaluate `--split test` only once after selection is frozen.
 
 Open `prediction-gallery-preview-01.jpg` first. Each 4800 × 4800 JPEG shows up to four tiles in four columns; the default 16-tile gallery has four pages. No combined prediction PNG is generated.
 
@@ -225,25 +225,42 @@ Install the lightweight optional `inference` extra (`torch`, `torchvision`, `tra
 uv sync --locked --extra inference
 ```
 
-Export a completed training run into a portable weights-only `safetensors` bundle, or pass the training run directory directly to `canopy infer`:
+### Run the published 4-AOI model bundle
+
+Download the reviewed 4-AOI `ConvNeXt-Tiny U-Net` weights-only bundle (`0.8003` held-out 4-AOI test IoU, `CC-BY-SA-4.0` weights bundle, `canopy-geo >= 0.7.0`; see [Model card](docs/MODEL_CARD.md)) from the [`v0.7.0` GitHub Release](https://github.com/imharrisonking/canopy/releases/tag/v0.7.0), verify its checksum, and run local CPU inference without any cloud credentials:
 
 ```sh
-uv run --locked --extra inference canopy export-bundle \
-  --run-dir runs/<run-id> \
-  --output-dir models/paris-unet-baseline
+mkdir -p models
+curl -fL -o models/canopy-convnext-v1.tar.gz \
+  https://github.com/imharrisonking/canopy/releases/download/v0.7.0/canopy-convnext-v1.tar.gz
+curl -fL -o models/SHA256SUMS.txt \
+  https://github.com/imharrisonking/canopy/releases/download/v0.7.0/SHA256SUMS.txt
+(cd models && sha256sum -c SHA256SUMS.txt)
+tar -xzf models/canopy-convnext-v1.tar.gz -C models
 
+uv run --locked python -m zipfile -e tests/fixtures/spacenet2/paris-tiny/smoke-data.zip data/raw/paris-tiny
 uv run --locked --extra inference canopy infer \
   --image data/raw/paris-tiny/PS-RGB/SN2_buildings_train_AOI_3_Paris_PS-RGB_img1648.tif \
-  --artifact models/paris-unet-baseline \
+  --artifact models/canopy-convnext-v1 \
   --output-dir runs/infer-paris-img1648 \
   --device cpu \
   --min-area-m2 10
 ```
 
-Inference writes a georeferenced `mask.tif` (`0/1/255` in the source CRS), RFC 7946 `footprints.geojson` (`EPSG:4326` with metric `area_m2`, `mean_probability`, and `pixel_count`), `quicklook-overlay.png`, and `inference-metadata.json`. See [Local inference](docs/INFERENCE.md) for adapter details, tiling/overlap blending, Python API usage, observed CPU latency, and QGIS inspection instructions.
+### Export a local training run
+
+You can also export any completed training run into a portable weights-only `safetensors` bundle (with optional `--model-card`, `--notice-file`, and `--archive` flags), or pass a training run directory directly to `canopy infer`:
+
+```sh
+uv run --locked --extra inference canopy export-bundle \
+  --run-dir runs/<run-id> \
+  --output-dir models/paris-unet-baseline
+```
+
+Inference writes a georeferenced `mask.tif` (`0/1/255` in the source CRS), RFC 7946 `footprints.geojson` (`EPSG:4326` with metric `area_m2`, `mean_probability`, and `pixel_count`), `quicklook-overlay.png`, and `inference-metadata.json`. Pass `--regularize` (with optional `--regularize-tolerance-m`, default `0.5 m`) to simplify and orthogonalize predicted polygons in local UTM metres while preserving curved roofs and keeping `mask.tif` pixel-exact (`-92.9%` vertices, `-0.27%` area drift on held-out Paris test tiles). See [Local inference](docs/INFERENCE.md) for adapter details, tiling/overlap blending, polygon regularization benchmarks, Python API usage, observed CPU latency, and QGIS inspection instructions.
 
 ## Releases
 
-[Release Please](https://github.com/googleapis/release-please) reads Conventional Commits on `main` and opens or updates a release PR with the changelog and version changes. Review and merge that PR to publish a `vMAJOR.MINOR.PATCH` tag and a [GitHub Release](https://github.com/imharrisonking/canopy/releases). This workflow publishes to GitHub only.
+[Release Please](https://github.com/googleapis/release-please) reads Conventional Commits on `main` and opens or updates a release PR with the changelog and version changes. Review and merge that PR to publish a `vMAJOR.MINOR.PATCH` tag and a [GitHub Release](https://github.com/imharrisonking/canopy/releases). This workflow publishes code releases to GitHub only and never publishes model checkpoints automatically; reviewed weights-only inference bundles and `SHA256SUMS.txt` are attached deliberately after evaluation (see [Model card](docs/MODEL_CARD.md)).
 
 The workflow uses the repository's built-in token. GitHub's **Allow GitHub Actions to create and approve pull requests** setting must be enabled under **Settings → Actions → General** for it to open release PRs.

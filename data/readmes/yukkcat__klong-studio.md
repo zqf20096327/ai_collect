@@ -7,7 +7,7 @@
 <p align="center">面向创作者与开发者的开源 AI 多智能体 + 全系图像生成 + 全系视频生成 + 提示词库一体化工作台 &amp; Agent Skills。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.5.0-111827" alt="Version v1.5.0" />
+  <img src="https://img.shields.io/badge/version-v2.1.0-111827" alt="Version v2.1.0" />
   <img src="https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white" alt="Vue 3.5" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Docker-Multi--Arch-2496ED?logo=docker&logoColor=white" alt="Docker Ready" />
@@ -17,8 +17,6 @@
 <p align="center">
   <a href="https://studio.klong.lat">在线工作台 (studio.klong.lat)</a>
   &nbsp;|&nbsp; <a href="./docs/deploy.md">AI 一键部署与更新指南</a>
-  &nbsp;|&nbsp; <a href="https://docs.klong.lat">接口文档 (docs.klong.lat)</a>
-  &nbsp;|&nbsp; <a href="https://api.klong.lat/keys">获取 API 密钥</a>
 </p>
 
 ---
@@ -27,12 +25,12 @@
 
 |       | 领域           | 能力说明                                                                                                                               |
 | :---: | :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-|  🤖   | 多智能体工作台 | 内置联网「小恐龙 Agent」，本地模式自动发现并桥接本机 **Codex**、**Claude Code / Claude Desktop**、**Google Antigravity**，同步模型与思考档位 |
-|  🎨   | 全系生图与精修 | 完整支持 **GPT Image 2 / 2.5 / 2.6**（含 **GIF 多帧动图**、**SVG 矢量图**、**Mask 局部蒙版**、`-exact` 精确像素）、**Seedream 5.5**、**Grok Imagine 2.0**、**Nano Banana** 与 **Gemini** |
-|  🎬   | 19 款视频模型  | 一套标准异步任务流通调 **Seedance 2.6 / 2.6 Flash / 2.5 / 2.0 全系**（全档位编辑/续拍延长/首尾帧/图+视+音参考）、**Kling 4.5**（45s 直出 &amp; 480P 样片一键转 1080P 正片）、**PixVerse V7**（60s 超长 2K 全模态）、**Gemini Omni 1.2 Flash**（4K 音画同步）、**Muse 2.0**（30s 全模态 + 续写 + 人物静音）、**HappyWan 45s &amp; Wan 3.0**、**Grok Video 1.5**、**MAGI-2**、**MiniMax H3** 与 **2× 视频超分** |
-|  📚   | 精选提示词画廊 | 内置 1,700+ 多来源高质量提示词卡片，支持关键词检索、分类筛选、参考图预览以及一键带入生图台或 Agent 对话创作                             |
-|  🔒   | 双栖零串号架构 | **Docker / 云端托管**下访客密钥采用不可导出 Web Crypto 密钥加密隔离于各自浏览器 IndexedDB；**本机 Python 模式**解锁本地 CLI 桥接与共享图库 |
-|  ⚡   | 一键部署与热更 | 提供交互式命令行菜单脚本（一键安装 / 一键无缝升级），本机桌面模式自带 GitHub 版本检测与无损一键热更新                                  |
+|  🔌   | 多协议 BYOK    | 自由接入任意厂商或中转 API：支持独立选择**图像协议**（默认 `/v1/images/tasks` 异步优先 + OpenAI Images / Gemini `/v1beta` / Chat / Responses 自动回退）、**对话协议**（Chat / Responses / Gemini / Anthropic）与**视频协议**（OpenAI Videos / Google Veo） |
+|  🤖   | 多智能体工作台 | 内置联网「小恐龙 Agent」（原生支持**识图与识视频** MP4/YouTube 分镜拆解），本地或网页桥接模式自动发现并直连本机 **Codex**、**Claude Code**、**Google Antigravity** |
+|  🎨   | 全系生图与精修 | 完整支持 **Nano Banana 3 / 2.1 / 2**（**8K**、**无损直超分 `task: upscale`**、**多图层透明 PNG 拆解**、**1:4..8:1 超长画幅**、**PDF + MP4 + YouTube 多模态输入**、思考档位与联网搜图）、**GPT Image 2 / 2.5 / 2.6**（GIF / SVG / Mask 蒙版）、**Seedream**、**Midjourney 多图** 及 **Extra JSON** 原样透传 |
+|  🎬   | 全系视频工作台 | 标准异步任务流支持 **Seedance 2.6 / 2.5 / 2.0**、**Kling 4.5**（480P 样片一键转 1080P 正片）、**PixVerse V7**、**Gemini Omni / Veo**、**MiniMax Hailuo**（`1088p`、首尾帧+参考视频混搭、对口型驱动音频）、**HappyWan / Wan 3.0**（自动时长/编辑/续拍）、**2× 视频超分**及任意自定义视频模型 |
+|  📚   | 开源提示词画廊 | 内置 **1,742 条**完整开源高质量提示词卡片，支持关键词检索、分类筛选、参考图预览以及一键带入生图台创作                                  |
+|  🔒   | 双栖零串号架构 | **Docker / 云端托管**下访客密钥采用不可导出 Web Crypto AES-GCM 256 加密隔离于各自浏览器 IndexedDB；**本机 Python 模式**解锁本地 CLI 桥接与共享图库 |
 
 ---
 

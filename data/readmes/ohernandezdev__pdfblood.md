@@ -1,26 +1,26 @@
-![Red ink drips from the page in the pdfblood logo. A PDF invoice turns into Markdown with its table intact. In the benchmark, pdfblood markdown reads 364 pages in 0.44 s. pdfblood from-html prints the same invoice from HTML in 8 ms, compared with 69 ms for Chromium. One 7.8 MB program. No Python, no Java, no browser.](https://raw.githubusercontent.com/ohernandezdev/pdfblood/main/docs/demo.gif)
+![Red ink drips from the page in the pdfblood logo. A PDF invoice turns into Markdown with its table intact. In the benchmark, pdfblood markdown reads 364 pages in 0.40 s. pdfblood from-html prints the same invoice from HTML in 8 ms, compared with 69 ms for Chromium. One 11 MB program. No Python, no Java, no browser.](https://raw.githubusercontent.com/ohernandezdev/pdfblood/main/docs/demo.gif)
 
 # pdfblood
 
-**[Try it in your browser](https://ohernandezdev.github.io/pdfblood/)**: your file never leaves the page.
+**[Try it in your browser](https://pdfblood.com)**: your file never leaves the page.
 
 [![npm version](https://img.shields.io/npm/v/pdfblood?style=for-the-badge&labelColor=1a1a1a&color=8a0303&logo=npm&logoColor=white)](https://www.npmjs.com/package/pdfblood)
 [![Written in Blood](https://img.shields.io/badge/written_in-Blood-8a0303?style=for-the-badge&labelColor=1a1a1a&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2U1MzgzYiI%2BPHBhdGggZD0iTTEyIDEuNVM0LjUgMTAgNC41IDE1LjJhNy41IDcuNSAwIDAgMCAxNSAwQzE5LjUwMCAxMCAxMiAxLjUwMCAxMiAxLjUwMHoiLz48L3N2Zz4%3D)](https://github.com/anomalyco/blood)
-[![830 pages a second to Markdown](https://img.shields.io/badge/speed-830_pages%2Fs-c1121f?style=for-the-badge&labelColor=1a1a1a)](docs/benchmark.md)
-[![One 7.8 MB binary](https://img.shields.io/badge/binary-7.8_MB-c1121f?style=for-the-badge&labelColor=1a1a1a)](docs/benchmark.md#speed-memory-and-size)
+[![920 pages a second to Markdown](https://img.shields.io/badge/speed-920_pages%2Fs-c1121f?style=for-the-badge&labelColor=1a1a1a)](docs/benchmark.md)
+[![One 11 MB binary](https://img.shields.io/badge/binary-11_MB-c1121f?style=for-the-badge&labelColor=1a1a1a)](docs/benchmark.md#speed-memory-and-size)
 [![Linux, macOS and Windows](https://img.shields.io/badge/runs_on-Linux_%7C_macOS_%7C_Windows-444?style=for-the-badge&labelColor=1a1a1a)](#limits)
 [![Agent skill](https://img.shields.io/badge/AI_agents-skill_included-444?style=for-the-badge&labelColor=1a1a1a)](skills/pdfblood/SKILL.md)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-444?style=for-the-badge&labelColor=1a1a1a)](LICENSE)
 
 **Read, edit and make PDFs: one small program instead of several packages.**
 
-Tables and clean Markdown come out of a PDF. HTML goes in, and a PDF comes out, without a browser. Merge, split, turn and fill them too.
+Tables and clean Markdown come out of a PDF. HTML goes in, and a PDF comes out, without a browser. Merge, split, turn and fill them, make them smaller, put a password on them, and take names and numbers out of them.
 For people, pipelines and AI agents. Written in [Blood](https://github.com/anomalyco/blood), our own code, MIT.
 
 <!-- numbers: top -->
 - **Better.** Every table is exact on 59 % of the business pages; the next tool measured gets 41 %.
-- **Faster.** 364 pages to Markdown in 0.44 s, 22 times as fast as the next one. Merges, splits and turns pages 2 to 5 times as fast.
-- **Lighter.** One binary of 7.8 MB: no Python, no Java, no models. That Markdown takes 19 MB of memory; the next lightest takes 192 MB.
+- **Faster.** 364 pages to Markdown in 0.40 s, 19 times as fast as the next one. Merges, splits and turns pages 2 to 4 times as fast.
+- **Lighter.** One binary of 11 MB: no Python, no Java, no models. That Markdown takes 26 MB of memory; the next lightest takes 189 MB.
 <!-- end -->
 
 ## Install
@@ -29,7 +29,8 @@ For people, pipelines and AI agents. Written in [Blood](https://github.com/anoma
 
 ```
 Install pdfblood and use it whenever you work with PDFs: to read them, get tables or pictures
-out, merge, split, turn or reorder pages, fill forms, and make PDFs from HTML.
+out, merge, split, turn or reorder pages, fill forms, make them smaller, lock them with a
+password, find and take out personal data, and make PDFs from HTML.
 1. Install it with the first of these that this computer has:
    npm:             npm install -g pdfblood
    pip:             pip install pdfblood
@@ -57,7 +58,9 @@ By hand, from the [releases](https://github.com/ohernandezdev/pdfblood/releases)
 
 **Or with what you have:** `pip install pdfblood`, `brew install ohernandezdev/tap/pdfblood` or `npm install -g pdfblood`.
 With Scoop: `scoop bucket add ohernandezdev https://github.com/ohernandezdev/scoop-bucket`, then `scoop install pdfblood`.
+With Nix: `nix profile install github:ohernandezdev/pdfblood`.
 To try it first: `uvx pdfblood read report.pdf` or `npx -y pdfblood read report.pdf`.
+Tab completes commands, options and file names in bash, zsh, fish and PowerShell: `pdfblood completions SHELL` prints the script, [how to install it](docs/reference.md#completions).
 
 ## Read
 
@@ -66,7 +69,7 @@ To try it first: `uvx pdfblood read report.pdf` or `npx -y pdfblood read report.
 | `pdfblood` ... | What it gives |
 |---|---|
 | `read` | Markdown within a size limit, for agents: start here. `--find WORDS` searches |
-| `markdown` | headings, paragraphs, lists, tables and links to the web, in reading order |
+| `markdown` | headings, paragraphs, lists, tables, bold and italic, and links to the web, in reading order |
 | `tables` | tables, with lines or without; `--csv`, `--json` |
 | `text` | text, page by page; `--layout` keeps the places |
 | `words`, `chars` | words or characters with their boxes |
@@ -177,6 +180,9 @@ Page 1 of 1
   (Chromium 3.5 s and 1.9 GB, WeasyPrint 18 s and 965 MB). [How it was measured](docs/benchmark.md)
 - **For screen readers:** `--pdf-ua` writes headings, lists, tables and the words of pictures into the file, and passes veraPDF's check for PDF/UA-1. A page that
   lacks a title, a language or an `alt` is refused, and told what is missing. We have not tried it with a screen reader.
+- **For archives:** `--pdf-a 3b` makes a PDF/A, the kind of PDF that many archives and public offices ask for. In our tests veraPDF passed every one. A page that cannot be one is refused, and told why.
+- **Electronic invoices:** `--invoice invoice.xml` puts your invoice as XML into the PDF, for Factur-X and ZUGFeRD, also with the XRechnung profile: people read the page, programs the XML. It says when the number, the date, the tax or a total
+  of the two do not agree. Your invoicing program makes the XML. pdfblood looks at some 90 of the rules for such invoices and never calls an invoice valid: let a validator have the last word. [How it works](docs/reference.md#from-html)
 - **What it cannot do is said**, with exit status 6 when something is missing from the PDF.
 
 What it does not do: scripts in the page do not run, so render React or a chart to HTML first. Rows of tables and headings are kept whole, where browsers cut them; CSS changes
@@ -192,6 +198,9 @@ that. Devanagari, Khmer and other scripts that need more than their letters in a
 | `rotate` | turned pages |
 | `form` | a filled form, from JSON or one value at a time; `--flatten` fixes it; alone it lists the fields |
 | `images` | the pictures of the pages, as files |
+| `attachments` | the files inside a PDF, listed or taken out |
+| `compress` | a smaller file: every page looks the same, to the pixel. `--for screen` takes detail out of photographs too |
+| `encrypt`, `decrypt` | a file that opens only with a password (AES-256), and an open one again when you have it |
 
 `-o` names the new file or folder, and the file you start from is never changed. Links, bookmarks, form fields and layers go
 along, and what cannot is named.
@@ -228,6 +237,29 @@ pictures/p004-01.png	page 4	445x884	500 dpi
 pictures/p004-02.png	page 4	835x1282	500 dpi
 ```
 
+**A smaller file, with nothing lost**
+
+```console
+$ pdfblood compress warn-report.pdf -o small.pdf
+small.pdf: 16 pages, 478619 -> 207057 bytes (-56.7 %)
+  pictures: 25537 -> 24052 bytes
+  content: 101756 -> 90292 bytes
+  other: 351326 -> 92713 bytes
+```
+
+980 public files come to 79 % of their size, where qpdf gets to 92 %, in less than half its time. [What it does, and what `--for screen` keeps](docs/reference.md#compress)
+
+**A file that asks for a password**
+
+```console
+$ pdfblood encrypt small.pdf -o locked.pdf
+New password:
+The same again:
+locked.pdf: 16 pages, 211284 bytes
+```
+
+It asks on the terminal and never takes a password as an argument, which other programs could see. Nothing is sent anywhere. Without the password the file does not open, in pdfblood either: it does not guess or break any.
+
 **From Python**, after `pip install pdfblood`
 
 ```python
@@ -242,7 +274,7 @@ print(len(table), "rows, the first company is", table[1][3])
 37 rows, the first company is Maxim Integrated Product
 ```
 
-`merge`, `split`, `fill_form`, `extract_images` and `from_html` are there too: [Python](docs/python.md).
+`merge`, `split`, `fill_form`, `extract_images`, `compress`, `encrypt`, `decrypt` and `from_html` are there too: [Python](docs/python.md).
 
 **From TypeScript and JavaScript**, after `npm install pdfblood`: Node.js, Bun and Deno
 
@@ -261,11 +293,45 @@ console.log(pdf.pageCount, 'pages,', words, 'words')
 16 pages, 7240 words
 ```
 
-With types, and `merge`, `fillForm`, `fromHtml` and the rest: [Node.js](docs/node.md). In browsers and Cloudflare Workers the same import runs as WebAssembly, 2.8 MB with
-gzip, bytes in and bytes out: [how](docs/node.md#in-browsers-and-on-the-edge).
+With types, and `merge`, `fillForm`, `compress`, `encrypt`, `fromHtml` and the rest: [Node.js](docs/node.md). In browsers and Cloudflare Workers the same import runs as WebAssembly, 3.7 MB with
+gzip, bytes in and bytes out: [how](docs/node.md#in-browsers-and-on-the-edge). `encrypt` and `decrypt` do not run there.
 
 The files of all examples are public: `python3 benchmark/files.py` downloads them, and a test compares every output on this
 page with what the program prints.
+
+## Find and remove personal data
+
+| `pdfblood` ... | |
+|---|---|
+| `pii` | lists names, numbers, birth dates, addresses and the like: where each stands, why it was taken for one, and how sure that is. Values stay half hidden |
+| `redact` | a new file without what you name: the text itself goes, not only its look |
+
+```console
+$ echo '<p>Patient: Jane Roe, MRN 48213377<p>Ms. Roe has a cough. Jane Roe will call.' | pdfblood from-html - -o note.pdf
+[...]
+$ pdfblood pii note.pdf
+# place	type	value	sure	why
+page 1	name	J*** R***	high	after "patient"
+page 1	mrn	****3377	medium	after "mrn"
+page 1	name	R***	medium	after "ms"
+page 1	name	J*** R***	medium	with a common first name
+$ echo 'Jane Roe' > names.txt
+$ pdfblood redact note.pdf --text-file names.txt --mark label -o clean.pdf
+[...]
+$ pdfblood text clean.pdf
+Patient: [REDACTED], MRN 48213377
+Ms. [REDACTED] has a cough. [REDACTED] will call.
+```
+
+- **Give it a list when you know what has to go**, one name or number on each line. Each is found in the ways that papers write it: `Roe, Jane`, `J. Roe`, over the end of a line, in form fields, notes, links and hidden text.
+  Then the new file is read again and searched. If anything of the list can still be read, nothing is written.
+- **Without a list**, `--profile hipaa` and `--profile court` take what `pii` finds. These rules are made for papers of the United States in English, and they miss things. In our test with 40 made-up
+  papers in English, `--profile hipaa` left 13.6 of 100 values in the file: 6.5 in papers with headings and sentences, 22.4 in papers full of codes. With `--strict`, which takes all that nothing explains, it left
+  0.49 of 100, and 87 % of the harmless words stood. For papers that leave the house use a list or `--strict`; in other languages a list.
+- **Look at every page before you send it.** Pictures and scans are not read, and no program knows what else tells who is meant. `pii` names pages to look at first: 27 of the 39 on which it had missed something, so a page that is not named can still hold something. Exit status 6 says that there is something to look at; 0 does not say that nothing is left.
+  It does not make a file meet a law.
+
+Everything happens on your computer. [What is found, what goes, and what cannot be done](docs/reference.md#redact)
 
 ## Benchmark
 
@@ -293,21 +359,21 @@ page with what the program prints.
 pdfimages) the start is counted; for the tools in Python, Java and JavaScript it is not.
 
 <!-- numbers: chart -->
-![Time and peak memory to turn 364 pages into Markdown: pdfblood 0.44 s and 19 MB; opendataloader 9.6 s and 1298 MB; MarkItDown 15 s and 192 MB; PyMuPDF4LLM 51 s and 431 MB](https://raw.githubusercontent.com/ohernandezdev/pdfblood/main/docs/speed.svg)
+![Time and peak memory to turn 364 pages into Markdown: pdfblood 0.40 s and 26 MB; opendataloader 7.8 s and 715 MB; MarkItDown 15 s and 189 MB; PyMuPDF4LLM 51 s and 431 MB](https://raw.githubusercontent.com/ohernandezdev/pdfblood/main/docs/speed.svg)
 <!-- end -->
 
 <!-- numbers: speed -->
 | | | 364 pages | Peak memory | On disk |
 |---|---|---|---|---|
-| Plain text | pdfblood | **0.25 s** | **16 MB** | **7.8 MB** |
-|  | PyMuPDF | 0.61 s | 64 MB | 257 MB |
-|  | pdftotext | 0.78 s | 22 MB | part of Poppler |
+| Plain text | pdfblood | **0.23 s** | 22 MB | **11 MB** |
+|  | PyMuPDF | 0.55 s | 64 MB | 263 MB |
+|  | pdftotext | 0.69 s | **22 MB** | part of Poppler |
 |  | pdfplumber | 13 s | 124 MB | 56 MB |
-| Tables | pdfblood | **0.31 s** | **17 MB** | **7.8 MB** |
+| Tables | pdfblood | **0.29 s** | **22 MB** | **11 MB** |
 |  | pdfplumber | 14 s | 140 MB | 56 MB |
-| Markdown with tables | pdfblood | **0.44 s** | **19 MB** | **7.8 MB** |
-|  | opendataloader | 9.6 s | 1298 MB | 25 MB and Java |
-|  | MarkItDown | 15 s | 192 MB | 192 MB |
+| Markdown with tables | pdfblood | **0.40 s** | **26 MB** | **11 MB** |
+|  | opendataloader | 7.8 s | 715 MB | 25 MB and Java |
+|  | MarkItDown | 15 s | 189 MB | 198 MB |
 |  | PyMuPDF4LLM | 51 s | 431 MB | 257 MB |
 <!-- end -->
 
@@ -316,10 +382,10 @@ pdfimages) the start is counted; for the tools in Python, Java and JavaScript it
 <!-- numbers: edit -->
 | | Merge into one | Split into pages | Turn all pages | Peak memory |
 |---|---|---|---|---|
-| pdfblood | **64 ms** | **157 ms** | **82 ms** | **16 MB** |
-| qpdf | 345 ms | 391 ms | 387 ms | 93 MB |
-| pdf-lib | 937 ms | 1.65 s | 1.20 s | 267 MB |
-| pypdf | 1.27 s | 2.6 s | 2.0 s | 135 MB |
+| pdfblood | **54 ms** | **141 ms** | **75 ms** | **21 MB** |
+| qpdf | 255 ms | 334 ms | 324 ms | 93 MB |
+| pdf-lib | 838 ms | 1.39 s | 1.02 s | 268 MB |
+| pypdf | 1.05 s | 2.3 s | 1.78 s | 136 MB |
 <!-- end -->
 
 **Pictures** of the same files:
@@ -327,13 +393,13 @@ pdfimages) the start is counted; for the tools in Python, Java and JavaScript it
 <!-- numbers: pictures -->
 | | All pictures of 17 files |
 |---|---|
-| pdfblood | **541 ms** |
-| PyMuPDF | 1.11 s |
-| pdfimages | 3.3 s |
+| pdfblood | **480 ms** |
+| PyMuPDF | 992 ms |
+| pdfimages | 3.1 s |
 <!-- end -->
 
 <!-- numbers: conditions -->
-17 public PDFs, 364 pages, one process per file, medians of 3 to 10 runs, AMD Ryzen 7 9800X3D 8-Core Processor, 2026-12-27 and 2026-12-28, pdfblood at `9c1d077`.
+17 public PDFs, 364 pages, one process per file, medians of 3 to 10 runs, AMD Ryzen 7 9800X3D 8-Core Processor, 2026-12-27 and 2026-12-30, pdfblood at `b243634`.
 <!-- end -->
 
 [How it was measured, with versions](docs/benchmark.md#speed-memory-and-size)
@@ -341,13 +407,15 @@ pdfimages) the start is counted; for the tools in Python, Java and JavaScript it
 ## Limits
 
 - No OCR: it names the pages that need it.
-- It does not change the text or the pictures on a page.
+- It does not change the text or the pictures on a page, but for `redact`, which takes them out.
+- `pii`, `redact`, `attachments`, PDF/A and electronic invoices are in the command only: the libraries for Python and Node.js do not have them yet.
 - HTML to PDF: no scripts, no pages from the web, no filters; see [above](#html-to-pdf).
 - In browsers and Workers it works in your thread. 100 MB of memory hold files of some 14 MB, and the first request of a Worker takes longer than the 10 ms of the free plan.
-- New files are not encrypted. Files over 1 GiB are not taken.
+- `compress` keeps the pixels that print needs, so many scans of text get hardly smaller. `encrypt` hides what is in a file, and does not show whether somebody changed it. The cryptography has had no audit.
+- What the other commands make of a locked file is open, and they say so. Files over 1 GiB are not taken.
 - Forms: no XFA, and scripts are not run.
-- Linux (x86-64, arm64), macOS 15 or later on Apple silicon, Windows 10 or later (x86-64, tested on 11).
-- It is version 0.3.1, written in a language that is still pre-alpha.
+- Linux (x86-64, arm64), macOS 15 or later on Apple silicon, Windows 10 or later (x86-64, tested on 10 and 11).
+- It is version 0.6.1, written in a language that is still pre-alpha.
 
 Everything else is in the [reference](docs/reference.md), and what happens with damaged and hostile files in
 [robustness](docs/robustness.md).

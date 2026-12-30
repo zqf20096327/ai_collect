@@ -21,7 +21,7 @@
 
 **Marlin** (`marlin-kv`) is the official PyTorch library, evaluation suite, and open-weight model family for [Marlin: Recurrent KV Memory for Looped Language Models](https://arxiv.org/abs/2612.39723) by Konstantinos Sarantinos and Gregory Sarantinos (Simeron Technologies).
 
-* **Marlin-4B (2.6 GB, trained on Qwen3.5-4B, 256K context):** 66.0% 6-exam average at 114.9 tok/s on Apple M4 Max, leading all <= 4 GB models and beating Devstral Small 2 24B, Ministral 3 (3B, 8B, 14B), Gemma 4 E2B (5B total), Phi-4 14B, Qwen3-8B, and base Qwen3.5-4B.
+* **Marlin-4B (2.6 GB `Q4_K_M`, trained on Qwen3.5-4B, 256K context):** 66.0% 6-exam BF16 average at 114.9 tok/s (`Q4_K_M`) on Apple M4 Max, leading all <= 4 GB models, matching Devstral Small 2 24B (66.0% vs. 65.1%), and beating Ministral 3 (3B, 8B, 14B), Gemma 4 E2B (5B total), Phi-4 14B, Qwen3-8B, and base Qwen3.5-4B.
 * **Marlin-4B-Dory (trained on NVIDIA Dory 2.0-4B, zero external teacher):** 100% pure self-distillation lifting fast `K=2` MATH-500 from 21.4% to 70.0% (+48.6 pp) and 6-exam avg from 51.8% to 61.1%.
 * **Marlin-9B (5.3 GB, trained on Qwen3.5-9B):** Drop-in `k=1` weights reaching 62.1% GPQA Diamond (+12.6 pp vs. base 9B), 90.8% HumanEval, and 93.2% GSM8K at 2.6x faster decode.
 * **Zero extra parameters and raw logs included:** Every table and chart traces directly to raw JSON files in `eval_results/`.
@@ -30,13 +30,13 @@
 
 | Model | Trained On | 4-Bit Size | Highlights | License |
 | :--- | :--- | :---: | :--- | :---: |
-| **[Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B)** | `Qwen3.5-4B` | 2.6 GB (`Q4_K_M`) | 66.0% 6-exam avg, 114.9 tok/s M4 Max, 3.6x faster than Qwen3.5-9B | Apache-2.0 |
+| **[Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B)** | `Qwen3.5-4B` | 2.6 GB (`Q4_K_M`) | 66.0% 6-exam BF16 avg, 114.9 tok/s M4 Max, 3.6x faster than Qwen3.5-9B | Apache-2.0 |
 | **[Marlin-9B](https://huggingface.co/SimeronAI/Marlin-9B)** | `Qwen3.5-9B` | 5.3 GB (`Q4_K_M`) | Drop-in `k=1`: 62.1% GPQA (+12.6 pp), 90.8% HumanEval, 93.2% GSM8K | Apache-2.0 |
 | **[Marlin-4B-Dory](https://huggingface.co/SimeronAI/Marlin-4B-Dory)** | `NVIDIA Dory 2.0-4B` | 2.5 GB (est.) | Pure zero-teacher `K=2`: 61.1% avg (+9.3 pp vs. NT), 70.0% MATH-500 (+48.6 pp) | OpenMDW-1.1 |
 
 ## Benchmarks
 
-All models ran inside the same zero-shot greedy No-Think evaluation setup (`temperature=0.0`, `max_tokens=2048`, `enable_thinking=False` for baselines, `B=512` bounded slots for Marlin, and native `mistral_common` chat formatting for Mistral 3 and Devstral 2) across GPQA Diamond (`N=198`), MATH-500 (`N=500`), HumanEval (`N=164`), MBPP (`N=257`), IFEval (`N=541`), and LiveCodeBench v6 (`N=175`). `Gemma 4 E2B` (9.4% boxed) and `Gemma 4 E4B` (4.2% boxed) use official `math_verify` on MATH-500 so omitted `\boxed{}` formatting is never penalized. Raw JSON outputs are committed under `eval_results/`. All charts use linear axes.
+All six-exam accuracy scores below are BF16 on H100 (`k=8, B=512` for `Marlin-4B`, `64.8%` in drop-in `k=1` BF16), while `2.6 GB` (`2.55 GiB`) is the `Q4_K_M` GGUF footprint (on 30-problem M4 Max `Q4_K_M` slices, HumanEval is 93.3%, MATH-500 is 70.0%, and GPQA is 43.3% vs. 54.0% BF16). All models ran inside the same zero-shot greedy No-Think evaluation setup (`temperature=0.0`, `max_tokens=2048`, `enable_thinking=False` for baselines, `B=512` bounded slots for Marlin, and native `mistral_common` chat formatting for Mistral 3 and Devstral 2) across GPQA Diamond (`N=198`), MATH-500 (`N=500`), HumanEval (`N=164`), MBPP (`N=257`), IFEval (`N=541`), and LiveCodeBench v6 (`N=175`). `Gemma 4 E2B` (9.4% boxed) and `Gemma 4 E4B` (4.2% boxed) use official `math_verify` on MATH-500 so omitted `\boxed{}` formatting is never penalized. Raw JSON outputs are committed under `eval_results/`. All charts use linear axes.
 
 ### 1. `Marlin-4B` vs. Latest 2025-2026 Open Models (3B to 24B, Linear Scale)
 
@@ -57,7 +57,9 @@ All models ran inside the same zero-shot greedy No-Think evaluation setup (`temp
 | IFEval | Prompt Strict | 78.4 | **85.8** | 83.0 | 81.9 | 73.9 | 68.2 | 77.5 |
 | LiveCodeBench v6 | Pass@1 | 27.4 | **43.4** | 34.9 | 32.6 | 29.7 | 27.4 | 29.1 |
 | **6-Exam Average** | Mean (%) | 66.0 | **78.0** | 69.2 | 68.8 | 65.1 | 62.7 | 61.7 |
-| **4-Bit Size / Est. Decode (`100 GB/s`)** | GB / Seconds | **2.6 GB / 11.2 s** | 7.5 GB / 45.8 s | 5.3 GB / 43.1 s | 5.3 GB / 40.8 s | 14.3 GB / 85.4 s | 8.7 GB / 58.2 s | 3.1 GB / 27.1 s |
+| **4-Bit Size / Est. Decode (`100 GB/s`)<sup>1</sup>** | GB / Seconds | **2.6 GB / 11.2 s** | 7.5 GB / 45.8 s | 5.3 GB / 43.1 s | 5.3 GB / 40.8 s | 14.3 GB / 85.4 s | 8.7 GB / 58.2 s | 3.1 GB / 27.1 s |
+
+<sup>1</sup> `Est. Decode (100 GB/s)` = unweighted 6-exam mean total generated tokens (hidden + visible) * 4-bit size / `100 GB/s`. For `Marlin-4B`: `(282.8 hidden + 149.5 visible) = 432.3 tokens * 2.6 GB / 100 = 11.2 s` (`11.0 s` at `2.55 GiB`, `11.8 s` at `2.74 GB`).
 
 <p align="center">
   <picture>
@@ -67,7 +69,7 @@ All models ran inside the same zero-shot greedy No-Think evaluation setup (`temp
   </picture>
 </p>
 
-`Marlin-4B` (2.6 GB, 11.2 s) remains the top model under 4 GB and beats all four newest Mistral sub-25B models (`Ministral 3 3B` 54.8%, `Ministral 3 8B` 58.8%, `Ministral 3 14B` 62.7%, `Devstral Small 2 24B` 65.1%) plus `Gemma 4 E2B` (61.7%, 5.1B total, 3.1 GB). Larger models scoring higher overall require 2x to 3x more memory and 3.6x to 4.1x slower decode: `Qwen3.5-9B` (68.8%, 5.3 GB, 40.8 s), `Gemma 4 E4B` (69.2%, 8.0B total, 5.3 GB, 43.1 s), and `Gemma 4 12B` (78.0%, 7.5 GB, 45.8 s). Under the matched 2,048-token `math_verify` grader, `Marlin-4B` scores 82.8% on MATH-500 (67.8% 6-exam average). Our larger **`Marlin-9B`** (`k=1` standard weights, 5.3 GB, 15.5 s) reaches **62.1% GPQA Diamond**, **90.8% HumanEval**, **82.5% MBPP**, and **93.2% GSM8K**.
+`Marlin-4B` (66.0% BF16, 2.6 GB `Q4_K_M`, 11.2 s) remains the top model under 4 GB, matches `Devstral Small 2 24B` (65.1%, 14.3 GB) at 5.5x smaller size, and beats `Ministral 3 14B` (62.7%), `Ministral 3 8B` (58.8%), `Ministral 3 3B` (54.8%), and `Gemma 4 E2B` (61.7%, 5.1B total, 3.1 GB). Larger models scoring higher overall require 2x to 3x more memory and 3.6x to 4.1x slower decode: `Qwen3.5-9B` (68.8%, 5.3 GB, 40.8 s), `Gemma 4 E4B` (69.2%, 8.0B total, 5.3 GB, 43.1 s), and `Gemma 4 12B` (78.0%, 7.5 GB, 45.8 s). Under the matched 2,048-token `math_verify` grader, `Marlin-4B` scores 82.8% on MATH-500 (67.8% 6-exam average). Our larger **`Marlin-9B`** (`k=1` standard weights, 5.3 GB, 15.5 s) reaches **62.1% GPQA Diamond**, **90.8% HumanEval**, **82.5% MBPP**, and **93.2% GSM8K**.
 
 ### 2. `Marlin-4B-Dory` vs. Initial NVIDIA Dory 2.0-4B (Fast `K=2` Mode, Zero External Teacher)
 
@@ -130,7 +132,7 @@ llama-cli -hf SimeronAI/Marlin-4B:Q4_K_M \
 ```
 
 > [!NOTE]
-> Qwen3.5 GGUFs require `llama.cpp >= 1.2.0` (build `13368`+) for fused `ssm_beta_alpha` tensors. The flags stack Flash Attention (`-fa on`), 8-bit KV cache (`-ctk q8_0 -ctv q8_0`), Marlin's exact `B=512` thinking cap (`--reasoning-budget 512`), and zero-VRAM n-gram speculative drafting (`--spec-type ngram-simple`). You can also test `Marlin-4B` in your browser via the [Hugging Face Space](https://huggingface.co/spaces/SimeronAI/Marlin-4B-Demo), run it at 60 tok/s on a free T4 GPU in [Google Colab](https://colab.research.google.com/github/simeronAI/marlin/blob/main/examples/marlin_4b_colab.ipynb), or download `Marlin-4B-Q4_K_M.gguf` inside PocketPal AI (iOS/Android) and LM Studio.
+> Qwen3.5 GGUFs require `llama.cpp >= 1.2.0` (build `13368`+) for fused `ssm_beta_alpha` tensors. The flags stack Flash Attention (`-fa on`), 8-bit KV cache (`-ctk q8_0 -ctv q8_0`), Marlin's exact `B=512` thinking cap (`--reasoning-budget 512`), and zero-VRAM n-gram speculative drafting (`--spec-type ngram-simple`). You can also test `Marlin-4B` in your browser via the [Hugging Face Space](https://huggingface.co/spaces/SimeronAI/Marlin-4B-Demo), run it at 60 tok/s on a free T4 GPU in [Google Colab](https://colab.research.google.com/github/simeronAI/marlin/blob/main/examples/marlin_4b_colab.ipynb), or download `Marlin-4B-Q4_K_M.gguf` inside PocketPal AI (iOS/Android) and LM Studio (if LM Studio reports `llama-server` exited before becoming healthy, switch Speculative Decoding from `MTP` to `Off`).
 
 ### Install `marlin-kv` PyTorch primitives
 

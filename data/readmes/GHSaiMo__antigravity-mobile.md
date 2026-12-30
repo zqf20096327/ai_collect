@@ -7,13 +7,17 @@
 
 **Keep working with Antigravity when you step away from your desk.**
 
-Multigravity is an independent, MIT-licensed native companion for Google Antigravity across iOS (App Store), iPadOS, Apple Watch, Android (Google Play & APK), and Web — a local-first alternative to the official web Remote Control. Review changes on your phone, approve commands from the Lock Screen or Apple Watch, and check your five-hour and weekly quotas in a widget.
+Multigravity is an independent, MIT-licensed native companion for Google Antigravity across iOS (App Store), iPadOS, Apple Watch, Android (Google Play & APK), and Web — a local-first alternative to the official web Remote Control. Review changes on your phone, approve commands from the Lock Screen or Apple Watch, and track your 5-hour and weekly limit quotas with native iOS & Android Home Screen and Lock Screen widgets.
 
 **iOS 17+ · iPadOS 17+ · watchOS 11+ · Android 8.0+ · Web / PWA**
 
-[App Store](https://apps.apple.com/app/id6835508934) · [Google Play](https://play.google.com/store/apps/details?id=com.ghsaimo.multigravity) · [Direct APK / Stable v1.3.9](https://github.com/GHSaiMo/antigravity-mobile/releases/latest) · [TestFlight](https://testflight.apple.com/join/YM7f4aSK) · [multigravity.app](https://multigravity.app/)
+[App Store](https://apps.apple.com/app/id6835508934) · [Google Play](https://play.google.com/store/apps/details?id=com.ghsaimo.multigravity) · [Direct APK / Stable v1.4.0](https://github.com/GHSaiMo/antigravity-mobile/releases/latest) · [TestFlight](https://testflight.apple.com/join/YM7f4aSK) · [multigravity.app](https://multigravity.app/) · [Media Kit](https://github.com/GHSaiMo/multigravity-media-kit/blob/main/README_EN.md)
 
 > No host yet? Try offline Demo Mode in the mobile app.
+
+<p align="center">
+  <img src="images/en/hero.jpg" alt="Multigravity — The Native Mobile Companion for Google Antigravity" width="760" />
+</p>
 
 ## ⚡ Quick Start
 
@@ -21,7 +25,12 @@ Multigravity is an independent, MIT-licensed native companion for Google Antigra
 
 **2.** Choose one installer. Run `mgy` in the foreground and leave it running. If the service is already running, skip to pairing.
 
-- macOS / Linux · Homebrew　`brew install GHSaiMo/tap/mgy`
+- **Ask Desktop AI to Install (Recommended)** · Antigravity / Claude Code / Cursor / Codex · [install.md](https://multigravity.app/install.md) / [SKILL.md](skills/multigravity-setup/SKILL.md)
+
+```text
+Read https://multigravity.app/install.md and install Multigravity (mgy) as a background service on this machine, then show me the pairing QR code or link.
+```
+
 - macOS / Linux / Git Bash · [install.sh](scripts/install.sh)
 
 ```bash
@@ -35,6 +44,9 @@ Invoke-WebRequest https://raw.githubusercontent.com/GHSaiMo/antigravity-mobile/m
 .\install.ps1
 ```
 
+- Optional · macOS / Linux (Homebrew)　`brew install GHSaiMo/tap/mgy`
+- Optional · Windows x64 (WinGet)　`winget install GHSaiMo.Multigravity`
+
 **3.** Scan the QR code in the app or open the address printed by the gateway in a browser. The first foreground launch shows a code when no device is paired. If it expires or the gateway runs as a service, check `mgy service status` and run `mgy pair` on the host.
 
 Open a chat on the expected host. If the list is empty, check the workspace, account and connection. Keep pairing links and QR codes private. Each works once for five minutes by default.
@@ -45,11 +57,7 @@ Open a chat on the expected host. If the list is empty, check the workspace, acc
 
 Multigravity connects to your workspace over LAN, Tailscale, IPv6 or a relay you can host yourself. Use a PTY terminal, Git Commit / Push, full-duplex voice and Dynamic Island. The interface and notifications support 20 languages.
 
-<p align="center">
-  <img src="images/en/hero.jpg" alt="Multigravity — The Native Mobile Companion for Google Antigravity" width="760" />
-</p>
-
-https://github.com/user-attachments/assets/880bd7fd-49fd-418c-ae24-8f776fda0597
+https://github.com/user-attachments/assets/93c72e34-0afa-4992-a7c5-d006cef6c840
 
 <details>
 <summary>Screenshots</summary>
@@ -113,6 +121,22 @@ Purpose-built for **iPhone Duo** and iOS 27.1+: the compact cover display embrac
 
 </details>
 
+## 📊 iOS & Android Quota Tracker Widgets (5-Hour & Weekly Limit)
+
+Multigravity includes native **Home Screen and Lock Screen quota tracker widgets** for both **iOS** (`WidgetKit`: Inline, Circular, Rectangular, Small–ExtraLarge, StandBy, iPad, CarPlay, and Apple Watch complications) and **Android** (Jetpack Compose Home Screen widgets):
+
+- **Live 5-hour rolling & weekly limit pools:** Monitor remaining percentages for Gemini and Claude pools side-by-side with ticking reset countdowns and burn-rate pacing needles before hitting a limit.
+- **Proactive mobile alerts:** Receive localized push alerts for low quota (default `≤20%` warning / `≤5%` critical with 60-minute depletion ETA), official **Early Bonus Resets**, **Banked Quota Reset** cards, and 5-minute Prompt Cache hit drops.
+- **Local-first trust model:** In default usage (chat, approvals, and 5-hour/weekly quota tracker widgets), the `mgy` gateway talks directly to the Antigravity instance already signed in on your own host over LAN, Tailscale, IPv6, or end-to-end encrypted relay (`mgy-e2ee-v1`)—requiring no Google sign-in on your phone and no third-party cloud credential store. Optional multi-account switching is opt-in, off by default for auto-switching, and stays strictly on your own machine. [Quota Tracker Widgets Guide](https://multigravity.app/quota-widget.html) · [Security](https://multigravity.app/security.html)
+
+## 🔔 Lock-Screen & Dynamic Island Approvals + `/swarm` Monitoring on iPhone & iPad
+
+Monitor long-running Google Antigravity `/swarm` multi-agent tasks and approve terminal commands from **iPhone, iPad, Apple Watch, and Android** without keeping a remote desktop (VNC/RDP) or mobile SSH/tmux session open:
+
+- **One-tap Lock Screen, Dynamic Island & Apple Watch approvals:** Receive APNs/FCM push alerts whenever an agent requests permission to run a shell command, edit files, or proceed with a plan—review the command and file diff, then tap **Allow** or **Deny** directly from Dynamic Island Live Activities, Lock Screen, or Apple Watch while the app stays in the background.
+- **Native `/swarm` multi-agent Hive UI (iPhone & iPad dual-pane):** Inspect the coordinator and every parallel worker (`working`, `waiting`, `stopped`), real runtime model badges (Gemini 4 Neon, Hydrogen, Carbon, Claude), and tap into any worker's transcript on iPhone or side-by-side on iPadOS and Android foldables.
+- **Keep-alive remote workflow:** Host Sleep Guard prevents system idle sleep during active tasks while letting the monitor sleep, and E2EE relay (`mgy-e2ee-v1`) keeps mobile connections resilient across Wi-Fi and cellular switches. [`/swarm` & Lock-Screen Approvals Guide](https://multigravity.app/swarm-mobile.html) · [Official App vs Multigravity](https://multigravity.app/guide-mobile.html)
+
 ## ❓ FAQ
 
 **Can the computer be switched off?**
@@ -141,8 +165,12 @@ Use Stable for everyday work. Check the rolling Beta release for available build
 
 Compare the native apps. Availability also depends on your network, store region and organization’s policy. · 2026-12-26
 
-- **Google Antigravity Mobile** · Google’s mobile apps follow the device language and support iOS / iPadOS 26+ and Android 14+ phones, foldables and tablets. They offer approvals, Android notification replies, diffs, localhost previews, dictation and Swarm. [Google](https://antigravity.google/docs/mobile/overview/) · [Workflows](https://antigravity.google/docs/mobile/workflows/)
-- **Multigravity** · Read the active account’s quota from the local service and refresh standby accounts on demand. Switch manually or opt in to automatic switching, off by default. [Apple Watch · PTY · Git · Live Voice](https://multigravity.app/)
+| Capability | Google Antigravity Mobile (Official) | Multigravity (Free · MIT Native) |
+| :--- | :--- | :--- |
+| **Platforms & OS** | iOS / iPadOS 26+ · Android 14+ (phones, foldables, tablets; device language) | iOS 17+ · iPadOS 17+ · watchOS 11+ · Android 8.0+ · Web / PWA (20 languages) |
+| **Remote Control & Approvals** | Approvals, Android notification replies, diffs, localhost previews, dictation & Swarm; cloud Remote Agents work with PC off | APNs / FCM Lock-Screen & Dynamic Island one-tap approvals, Apple Watch 2-tap approvals, diffs, localhost previews & `/swarm` Hive |
+| **Quotas & Local Tooling** | [Google Overview](https://antigravity.google/docs/mobile/overview/) · [Workflows](https://antigravity.google/docs/mobile/workflows/) | 5h / weekly quota widgets (local active quota; standby refresh on demand; manual or opt-in auto-switch, off by default), Scheduled Send, PTY, Git Commit / Push & Live Voice |
+| **Connection & Regions** | Google Cloud / encrypted WebRTC; restrictions in EEA, UK & Switzerland; no Gemini Enterprise | Local `mgy` gateway over LAN, Tailscale, IPv6 or `mgy-e2ee-v1` / BYO-Relay; works in EEA, UK, Switzerland & Enterprise ([Full Comparison](https://multigravity.app/guide-mobile.html)) |
 
 Google lists restrictions for its native apps in the EEA, UK and Switzerland. Gemini Enterprise is unsupported on mobile. Eligible Gemini Team and metered Workspace accounts may need admin approval. Web access has separate conditions. [Google](https://antigravity.google/docs/mobile/overview/) · [Web](https://antigravity.google/docs/settings/)
 
@@ -152,7 +180,7 @@ Google lists restrictions for its native apps in the EEA, UK and Switzerland. Ge
 
 [Stable · checksums.txt](https://github.com/GHSaiMo/antigravity-mobile/releases/latest) · [Installation](docs/installation_and_testing_guide_en.md) · [Beta](https://github.com/GHSaiMo/antigravity-mobile/releases/tag/beta) · [AI · mgy](skills/multigravity-setup/SKILL.md)
 
-For standalone installs, `mgy update` selects a newer stable version and `mgy update --beta` selects a beta. A newer beta will not downgrade automatically. Wait for a later stable release or back up and verify compatibility before a manual rollback. With Homebrew use `brew upgrade mgy`.
+For standalone installs, `mgy update` selects a newer stable version and `mgy update --beta` selects a beta. A newer beta will not downgrade automatically. Wait for a later stable release or back up and verify compatibility before a manual rollback. Use `brew upgrade mgy` with Homebrew or `winget upgrade GHSaiMo.Multigravity` with WinGet.
 
 <details>
 <summary>Beta · Bash / PowerShell</summary>
@@ -200,7 +228,7 @@ mgy help             # Show full command list and startup options
 <details>
 <summary>Uninstall</summary>
 
-> **Uninstall** · Use `mgy service uninstall` to remove only the startup service. Stop foreground sessions separately. By default the scripts delete settings and pairings and can stop unrelated cloudflared tunnels. Download and review the script first. These examples keep both settings and cloudflared.
+> **Uninstall** · Use `mgy service uninstall` to remove only the startup service. Stop foreground sessions separately. By default the scripts delete settings and pairings and can stop unrelated cloudflared tunnels. Download and review the script first. These examples keep both settings and cloudflared. Use `brew uninstall mgy` with Homebrew or `winget uninstall GHSaiMo.Multigravity` with WinGet.
 
 macOS / Linux / Git Bash · [uninstall.sh](scripts/uninstall.sh)
 
@@ -232,7 +260,7 @@ go test ./...
 python3 scripts/check-docs.py
 ```
 
-[@MultigravityApp](https://x.com/MultigravityApp) · [Telegram](https://t.me/mgyapp) · [WeChat](#wechat-group) · [☕](#sponsor)
+[@MultigravityApp](https://x.com/MultigravityApp) · [Telegram](https://t.me/mgyapp) · [Media Kit](https://github.com/GHSaiMo/multigravity-media-kit/blob/main/README_EN.md) · [WeChat](#wechat-group) · [☕](#sponsor)
 
 ---
 
@@ -251,9 +279,9 @@ Beyond the official lightweight `mgy` CLI gateway, community developers have bui
 <a id="telegram-group"></a>
 ## 💬 Community & Feedback
 
-### ✈️ Telegram Group (Global · EN / JP)
+### ✈️ Telegram Group (Global)
 
-Join our official Telegram group **[t.me/mgyapp](https://t.me/mgyapp)** for bug reports, feature requests, discussions, and release updates — both English and Japanese are welcome!
+Join our official Telegram group **[t.me/mgyapp](https://t.me/mgyapp)** for bug reports, feature requests, discussions, and release updates — all languages are welcome!
 
 <a id="wechat-group"></a>
 ### 💬 WeChat User Group

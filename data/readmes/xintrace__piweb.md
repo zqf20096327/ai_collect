@@ -240,7 +240,8 @@ src/
   messages.ts             Session entries → UI message model
   outline.ts              Session outline & navigation rail clustering
   types.ts                Data types
-  i18n.ts, i18n-en.ts     Bilingual strings (English / Chinese, auto-detected or persisted)
+  i18n.ts, i18n-core.ts   Locale state + pure i18n core (language tags, lookup, server errors)
+  i18n-en.ts, i18n-zh-tw.ts, i18n-ja.ts, i18n-ru.ts  Translation dictionaries (zh-TW / en / ja / ru)
   styles.css              All styles (no CSS/UI framework)
   hooks/
     useRemote.ts          Shared Radius remote status store (useSyncExternalStore + single SSE)
@@ -283,4 +284,4 @@ npm run build      # Production build
 - **Shared session files**: do not send messages to a session currently being used by another pi process (such as a local TUI or pi-web instance). Each piweb RPC host is a separate `pi` process that writes to the same session JSONL file.
 - **Terminal access**: the embedded terminal uses a local PTY on the machine running piweb and defaults to `$SHELL` (or `/bin/zsh` on macOS) as a login shell. Locally it is limited to loopback (`127.0.0.1`); over a Radius public tunnel only the owner (or a device signed in via the owner QR code) can use terminals — non-owner tunnel principals and watch links are always refused by the server. Idle detached shells are terminated after `PIWEB_TERMINAL_IDLE_MS`.
 - **Multi-window viewing**: opening the same live session in another tab or window restores streaming text and thinking snapshots from the server's `liveTurn` cache when switching back to it.
-- **Language**: UI strings are Chinese-keyed with an English dictionary; the interface defaults to English for English browsers and Chinese otherwise (configurable in settings).
+- **Language**: UI strings are Chinese-keyed with dictionaries for Traditional Chinese, English, Japanese, and Russian. The interface follows the browser language by default (zh-CN / zh-TW / en / ja / ru, falling back to Simplified Chinese) and can be switched in settings; the choice is stored per browser.

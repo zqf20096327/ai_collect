@@ -142,6 +142,14 @@ back to another model. Fallbacks also apply to context-window and
 content-policy errors, so a prompt too long for one model can go to one that
 takes it.
 
+Conversations can stay on one deployment (off by default, under **Router
+settings**): each turn goes to the one that answered the last, whose provider
+may still have the prompt cached, unless it is failing. The gateway recognises
+a conversation by its messages, or by a session id when there is one
+(`x-litellm-session-id`, `metadata.session_id`, or what Claude Code, Codex and
+opencode send). With several replicas, send a session id: it needs no shared
+memory.
+
 <img width="2000" height="840" alt="wp-models" src="https://github.com/user-attachments/assets/2e1c9ffb-a9c1-48f6-bdd2-99ea406a9639" />
 
 
@@ -149,7 +157,8 @@ takes it.
 
 | | |
 |---|---|
-| OpenAI | chat, completions, responses, embeddings, images, audio, moderations |
+| OpenAI | chat, completions, responses, embeddings, images, audio, moderations, decisions |
+| Others | `/v1/systemone` (Jev, Clef), `/v1/rerank` (Cohere, Jina, vLLM) |
 | Anthropic | `/v1/messages` |
 | Providers | OpenAI, Azure OpenAI, Anthropic, Gemini, Groq, Mistral, DeepSeek, OpenRouter, Together, Ollama, any OpenAI-compatible server |
 

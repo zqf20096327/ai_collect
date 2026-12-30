@@ -28,6 +28,8 @@
 
 ## New in v0.12.4
 
+[Independent implementation review](docs/implementation-review.md): match every approved decision to the final code diff, require separate Code Reviewer and QA/Regression Tester responses, add a Visual Reviewer for UI, and keep unresolved findings and unrun tests on HOLD. Debate challenges viable alternatives even when initial opinions agree, without increasing the approved call budget. Offline receipts check structure, not truth or release permission.
+
 [Local quality tools and private worktree integrity](docs/quality-tools.md): scope-gate includes a POSIX before/after dirty-worktree comparison, two optional English Vale suggestions, and safe guidance for Actionlint, Hadolint, ast-grep, Hyperfine and Vale. The existing Code Reviewer and relevant specialists use the evidence without duplicated roles or automatic execution. No binaries, new dependency, model calls or private data are shipped. [Release notes](docs/v0.12.4-release-notes.md).
 
 ## New in v0.12.3

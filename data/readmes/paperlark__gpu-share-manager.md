@@ -27,7 +27,7 @@
 
 ## 安装
 
-**Windows**（直接下载 [GPUShareManager-Setup-v1.0.0.exe](https://github.com/paperlark/gpu-share-manager/releases/latest/download/GPUShareManager-Setup-v1.0.0.exe) 双击安装，或 PowerShell 一键安装）：
+**Windows**（直接下载 [GPUShareManager-Setup-v1.1.0.exe](https://github.com/paperlark/gpu-share-manager/releases/latest/download/GPUShareManager-Setup-v1.1.0.exe) 双击安装，或 PowerShell 一键安装）：
 
 ```powershell
 irm https://raw.githubusercontent.com/paperlark/gpu-share-manager/main/install.ps1 | iex
@@ -58,7 +58,9 @@ curl -fsSL https://raw.githubusercontent.com/paperlark/gpu-share-manager/main/in
 1. **添加主机**：Linux 本机点 **「+ 添加本机 Linux GPU 宿主」**（`gpu-share host add-local`）；中转远程机点 **「一键扫描 SSH」**（`gpu-share host scan`）。
 2. **开通发码**：点 **「+ 新建授权」**，选显卡和时长，把自动复制的加密连接码发给对方即可。
 
-> 使用期间可随时动态加/去卡、延长有效期、不中断任务点 **「+ 备用通道」**（EasyTier ↔ Tailscale 故障约 6 秒自动切换）、随时开关单机锁或查看双端实时显卡监控，并支持按盘清理目录。
+> 使用期间可动态加减显卡、延期、切换单机锁或按盘清理目录。点 **「+ 备用通道」** 可在任务运行时绑定 EasyTier 和 Tailscale，故障时约 6 秒自动切换。
+
+**显卡监控**　桌面端或守护进程运行时，每 30 秒后台采样，收至托盘或关闭网页后仍会记录。趋势保存在本地 `data/monitor/`，可回看近 7 天或 30 天。悬停查看各卡读数，点「展开」可按真实时长查看缺采区间。借用端在「查卡 & 空间」或实时监控首次成功后开始记录。
 
 ---
 
@@ -88,6 +90,7 @@ curl -fsSL https://raw.githubusercontent.com/paperlark/gpu-share-manager/main/in
 
 ```bash
 gpu-share status                                   # 查看服务、EasyTier 与 Tailscale 状态
+gpu-share update --apply                           # 一键检查、多线程下载（含镜像保底与 SHA256 校验）并原地升级（保留 data/）
 gpu-share web                                      # 启动本地安全 Web 界面（无桌面加 --no-browser，本地 ssh -L 24088:127.0.0.1:24088 <服务器> 访问）
 
 # 机主
@@ -136,9 +139,9 @@ gpu-share monitor --link gpu-mygpu                 # 查看自己分配到的卡
   ```bash
   curl -fsSL https://raw.githubusercontent.com/paperlark/gpu-share-manager/main/install.sh | bash -s -- --dir ~/gpu-share
   ```
-- **Linux 离线手动安装**（从 [Releases](https://github.com/paperlark/gpu-share-manager/releases/latest) 下载 `gpu-share-manager-linux-v1.0.0.tar.gz`，含 `SHA256SUMS.txt`，升级自动保留 `data/`）：
+- **Linux 离线手动安装**（从 [Releases](https://github.com/paperlark/gpu-share-manager/releases/latest) 下载 `gpu-share-manager-linux-v1.1.0.tar.gz`，含 `SHA256SUMS.txt`，升级自动保留 `data/`）：
   ```bash
-  tar -xzf gpu-share-manager-linux-v1.0.0.tar.gz && cd gpu-share-manager-linux-v1.0.0 && ./install.sh
+  tar -xzf gpu-share-manager-linux-v1.1.0.tar.gz && cd gpu-share-manager-linux-v1.1.0 && ./install.sh
   ```
 
 ### 架构速览
@@ -175,7 +178,7 @@ Linux GPU 宿主机 (零 root，不改系统 sshd)
 仅需 Windows 10/11 自带 `.NET Framework 4.x`（`csc.exe`）与 Python 3，零第三方编译依赖：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1 -Version 1.0.0
+powershell -ExecutionPolicy Bypass -File installer\build_setup.ps1 -Version 1.1.0
 ```
 
 </details>

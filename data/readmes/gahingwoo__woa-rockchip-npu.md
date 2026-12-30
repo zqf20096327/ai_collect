@@ -1,11 +1,12 @@
-# woa-rockchip-npu
+# woa-rockchip-npu: Windows NPU driver for RK3588 and RK3576
 
 English | [简体中文](README.zh-CN.md)
 
-The NPU of Rockchip boards under Windows on Arm: a driver, and a port of
+The NPU of the RK3588 and the RK3576 works under Windows on Arm. This is the
+driver, released and in the driver package, with a port of
 [charsiu](https://github.com/gahingwoo/charsiu), which runs language models on
-it. It supports the RK3576 (ArmSoM CM5-IO, TaishanPi 3M, Radxa ROCK 4D) and the
-RK3588 (TaishanPi 4M).
+the NPU. Boards: TaishanPi 4M (RK3588); ArmSoM CM5-IO, TaishanPi 3M and Radxa
+ROCK 4D (RK3576).
 
 | | RK3576 | RK3588 |
 |---|---|---|
@@ -13,22 +14,42 @@ RK3588 (TaishanPi 4M).
 | NPU graph in Task Manager | no | yes, Windows 11 24H2 and later |
 | Copilot, DirectML, Windows ML, WebNN in browsers | no | no |
 
-![Device Manager with Neural processors, Rockchip RK3576 NPU working properly; an NPU Chat console running Llama-3.2-1B on the NPU; a monitor widget](docs/imgs/tspi3m-2026-11-24-npu-chat.webp)
+![Task Manager's NPU page for the Rockchip RK3588 NPU (MCDM) with the graphs of its three cores, all busy; next to it Charsiu Desktop answers a question](docs/imgs/tspi4m-2026-12-30-npu-mcdm.png)
 
-*TaishanPi 3M, 2026-11-24: the NPU under "Neural processors", a chat with
-Llama-3.2-1B on the NPU, and rk-monitor showing CPU, GPU and NPU load.*
+*TaishanPi 4M (RK3588), Windows 11 26H2: Llama 3.2 1B answers in Charsiu
+Desktop, and Task Manager shows the load of the three NPU cores. Taken on
+2026-12-30 with a development build of charsiu.*
+
+On the RK3588 the driver is an **MCDM** driver (Microsoft Compute Driver Model),
+the kind Windows expects for an NPU: Windows lists the NPU as a compute device
+of its own, Task Manager shows the load of each of its three cores, its memory and
+its temperature, and a job that hangs resets its core and not the PC. On the RK3576, whose
+newest Windows is 23H2, it is a KMDF driver. [How the MCDM driver works](docs/dev/mcdm.md).
 
 ## Use it
+
+Download the release from
+[woa-rockchip](https://github.com/gahingwoo/woa-rockchip/releases/latest): its
+driver package and tools package include the NPU.
+
+1. Open [Rockchip Tools](https://github.com/gahingwoo/rockchip-tools/releases/latest),
+   choose **Update all** on the page Updates, and restart.
+2. In a Command Prompt, run `charsiu pull` for the list of models, then
+   `charsiu pull <name>` to download one.
+3. Run `charsiu` to start a conversation.
+
+More:
 
 - [NPU and AI programs](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/npu.md):
   which boards, turn it on, how fast
 - [Use the NPU with charsiu](docs/use.md): install, commands, problems
 
-The driver and charsiu come in the packages of
-[woa-rockchip](https://github.com/gahingwoo/woa-rockchip/releases/latest);
-this repository has no release of its own.
-
 ## Result
+
+| Board | Model | Answer |
+|---|---|---|
+| TaishanPi 4M (RK3588), NPU at 1 GHz | Qwen3 0.6B, Q4 file run with 8-bit weights | 20.1 tokens a second |
+| TaishanPi 3M (RK3576), with a fan | Llama 3.2 1B, Q8 | 16.1 tokens a second |
 
 Llama-3.2-1B-Instruct Q8_0 on the TaishanPi 3M, Windows 11 23H2, 2026-11-26,
 fan on: **16.12 tok/s** decode (62.0 ms a token) with the defaults, 89% of

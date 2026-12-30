@@ -1,6 +1,6 @@
 # Guncat Work（鸿蒙版）
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-7-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-8-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 > 中文 | [English](README_EN.md)
@@ -22,7 +22,7 @@
 ![python](https://img.shields.io/badge/CPython-3.12%20native-3776AB)
 ![tools](https://img.shields.io/badge/%E5%86%85%E7%BD%AE%E5%B7%A5%E5%85%B7-49-informational)
 ![skills](https://img.shields.io/badge/%E6%8A%80%E8%83%BD-47-informational)
-[![license](https://img.shields.io/badge/license-Apache--2.0--NC-red)](LICENSE)
+[![license](https://img.shields.io/badge/license-Apache%202.0%20%2B%20NO%20CLAUDE-red)](LICENSE)
 [![CI](https://github.com/zhubowen-bot/Guncat-Work-for-hmos/actions/workflows/ci.yml/badge.svg)](https://github.com/zhubowen-bot/Guncat-Work-for-hmos/actions/workflows/ci.yml)
 
 <p align="center">
@@ -38,7 +38,7 @@
 
 - ⚡ **原生 shell，不是"模拟一个 shell"**：`shell` 工具的命令都是 HarmonyOS 原生 `.so`（mksh、toybox、libarchive、git、dropbear、node），由 IEC 执行核 fork 后直接跑——**没有虚拟机、没有指令翻译、不需要 JIT 权限**；管道 / 重定向 / 通配符 / `sed` / `awk` / `find` / `tar` / `git` / `ssh` 全是真的，单条命令 0.2~1.5 秒。工作目录与本会话工作区是**同一份文件系统**：`cat data/a.csv` 与 `read_file("data/a.csv")` 读的是同一份内容，不是副本。
 - 🐍 **原生 CPython 3.12，不是仿真**：解释器编成 HarmonyOS 原生 `.so`，在应用进程内直接跑（不经指令翻译，比早期的虚拟机解释执行快 2~3 个数量级）；numpy / pandas / **scipy** / matplotlib / python-docx / python-pptx / reportlab / sympy 等随包离线可用，中文开箱能画。
-- 🧠 **端侧 AgentLoop**：49 个内置工具 + 47 个技能，多轮工具循环、子代理并行派发、定时提醒 / 自主目标 / 会话事件检索、自动载入项目约定、压缩时保留用户原话——长程任务在手机上自己跑完，产物落在沙箱工作区。
+- 🧠 **端侧 AgentLoop**：49 个内置工具 + 47 个技能，多轮工具循环、子代理并行派发、定时提醒 / 自主目标 / 会话事件检索、自动载入项目约定、持久化上下文压缩与续接——长程任务在手机上自己跑完，产物落在沙箱工作区。
 - 📊 **端侧直出交付物**：PPT / Word / Excel 走随包的 Office Studio——用 `run_python` / `shell` 跑构建脚本，生成原生可编辑的设计级文档（PPT 支持原生动画、Morph 与程序化动态素材），并输出预览与自检报告；旧版 JSON 中间层仍可读回/编辑。PDF 与 Office 全部本地解析，**不消耗多模态配额**。
 - ✦ **Intelligent UI**：一句话进来，一张能拖、能点、改参数即时重算的原生界面出去——图表、表格、指标卡、选项卡、表单控件全部原生渲染。
 
@@ -49,33 +49,22 @@
 | ✦ **交互模式**  | GPT 的 **Intelligent UI**                     | 一句话进来，一张**能拖、能点、能改参数并即时重算**的原生界面出去：图表 / 表格 / 指标卡 / 选项卡 / 表单控件全部原生渲染，默认零工具调用、一轮直出              |
 | 🛠 **工作模式** | **DeepSeek Harness**（dsh，Codex 式 Agent Loop） | 多轮工具循环 + 每会话独立沙箱工作区 + 49 个内置工具，长程任务自主执行，端侧直出 PPT / Word / Excel / SVG，产物卡片由模型选定最终交付物并附行级 diff |
 
-两个形态共用同一套 Agent Loop 与沙箱工作区，差别在于下发的工具面：工作模式是 49 个内置工具全量 + 多轮工具循环 + 长程交付，交互模式默认零工具调用、一轮直出界面。应用启动默认进入交互模式，空态大标题处的「交互模式 / 工作模式」胶囊可一键切换。
-
 两者共用同一套端侧执行环境：`shell`、原生 CPython、本地 Office 生成器，全部在机内完成，不依赖远程执行服务。
 
-交互模式把回答渲染成原生可操作界面——图表、表格、指标卡、选项卡与表单控件，控件的取值可以回传模型触发重算；工作模式则是 DeepSeek Harness（dsh）Agent Loop 的端侧移植。交互模式还支持能力调度，可在设置 →「能力」→「能力调度」中切换九档提示词（轻简、效率、专家、经典、论文转换、法律检索、深度研究、信息筛滤、LLM 评估）。档位如何适配交付形态见[提示词适配说明](docs/prompts/interactive-tier-adaptation.md)，九档完整的系统提示词见[能力调度档位导出](docs/prompts/interactive-tiers/README.md)。
+交互模式把回答渲染成原生可操作界面——图表、表格、指标卡、选项卡与表单控件，控件的取值可以回传模型触发重算；工作模式则是 Agent Loop 的鸿蒙端侧移植。交互模式还支持能力调度，可在设置 →「能力」→「能力调度」中切换九档提示词（轻简、效率、专家、经典、论文转换、法律检索、深度研究、信息筛滤、LLM 评估）。档位如何适配交付形态见[提示词适配说明](docs/prompts/interactive-tier-adaptation.md)，九档完整的系统提示词见[能力调度档位导出](docs/prompts/interactive-tiers/README.md)。
 
 对上游的研究材料也在仓库里：[open-intelligent-ui 规格](docs/reference/open-intelligent-ui-spec.md) · [openui-lang 规范](docs/reference/openui-lang-spec.md)。
 
 ## 能力概览
 
-- **两种当红 Agent 形态**：**交互模式**对标 GPT 的 Intelligent UI —— 一句话进来，一张能操作的界面出去，默认零工具调用、一轮直出，界面里的滑块、开关、下拉即时重算；**工作模式**是 DeepSeek Harness 的端侧移植 —— 多轮工具循环 + 沙箱工作区 + 长程交付（产物卡片附行级 diff）。
-- **原生 shell（无虚拟机）**：`shell` 工具里的命令都是 HarmonyOS 原生 `.so`（mksh、toybox、libarchive 的 tar/unzip/zip/cpio、git、ssh/scp、node），由 IEC 执行核 fork 后直接跑，管道 / 重定向 / 通配符 / `sed` / `awk` / `find` / `tar` / `git` 全部是真的；工作目录与本会话工作区是同一份文件系统（`cat data/a.csv` 与 `read_file("data/a.csv")` 是同一份文件）。无冷启动，单条命令 0.2~1.5 秒。
-- **原生 CPython，不是仿真**：`run_python` 把 CPython 3.12 编成 HarmonyOS 原生 `.so`，在应用进程内直接跑；numpy / pandas / scipy / matplotlib / Pillow / lxml / sympy / python-docx / python-pptx / reportlab 等随包离线可用，中文开箱能画；shell 里的 `python3` 也指向同一个解释器（新进程，`PYTHONHOME` 已接好）。
-- **端侧直出 Office**：Office Studio 随包提供 `guncat_office` 设计引擎，模型写 Python 构建脚本即可生成高端 PPT / Word / Excel：自由构图与主题、原生矢量图表、封面/目录域/三线表/统计卡、KPI 看板与财务公式，附逐页预览与 QA 报告。Word 提供 7 种封面骨架与可关装饰、表格配色/正文排版参数、奇偶页眉与文字水印，以及可清除引擎署名的白标输出。PPT 还支持原生入场/强调/退场动画、Morph 平滑切换、自动播放与程序化动态 GIF；旧版 JSON 中间层工具保留用于简单草稿和兼容。详细用法见 [Office Studio 架构](docs/architecture/office-studio.md)。
-- **49 个内置工具**：文件增删改查与模式匹配搜索、任务清单、图片查看、网络下载、PDF 解析、Office 读写、数据管道（旧版兼容）、JSVM-API 的 `run_js`（旧版兼容），以及原生 `shell` / `run_python` 执行能力；新增 `extract_skill_assets` 把技能随包脚本/模板释放到工作区，配合 `list_skills` / `load_skill` 构成「读指南 → 取脚本 → 本机运行」的完整闭环。
-- **用量与成本**：本地逐请求记账、按日聚合为 53 周热力图；内置 DeepSeek 峰谷价与 OpenCode 额度统计，支持月预算、CSV 导出与清空，记账只在响应结束时做 O(1) 归一化，不进入流式热路径。
-- **AI 生成内容标识**：设置 →「系统」→「AI生成标识」子页中的开关控制界面、复制文本与导出/生成产物中的显式与隐式标识；设置首页该行只显示「已开启」或「已关闭」，开关默认关闭，升级后也保持关闭，只有手动打开后才写入。开启后回答、交互界面、复制文本与 Word / PowerPoint / Excel / SVG 等带 `AI生成` 显式标识，Office 文件在 `docProps/custom.xml`、SVG 在 `<metadata>` 中写入符合 GB 45438-2025 附录 E 的 AIGC 隐式标识；关闭时全部不写入。应用不内置、不代理大模型，模型服务由用户自行配置。
-- **独立设置页**：按「模型」「能力」「声音」「系统」分组——模型配置 / 高级参数 / 用量与成本；个性化指令 / 能力调度 / 本地联网搜索 / 多模态解析；朗读；终端 / 工具目录 / 检查更新 / 更新日志 / AI生成标识（默认关闭）/ 合规与许可。更新日志集中展示各版本发布说明，按从新到旧排列。修改自动防抖保存，返回或切换方案前再同步一次，不丢输入。
-- **个性化指令**：设置 →「能力」→「个性化指令」集中维护自己的长期偏好（语气、格式、术语、工作习惯等），不必每次对话重复交代。列表每条右侧带开关，可随时开启或关闭该条（关闭后保留内容与范围、不再拼进提示词）。每条可选填名称（40 字上限）与正文（8000 字上限，支持 Markdown），「Markdown 渲染」只切换编辑页的原文 / 渲染预览，默认不渲染，保存的始终是原始文本。生效范围多选——交互模式、工作模式与每个聊天引擎，新建默认勾选交互模式与工作模式，至少选一个才能保存；编辑时可删除（二次确认），有未保存修改时返回会提示放弃编辑。保存后，所选范围的系统提示词末尾会追加一段「# 个性化指令（用户在设置中添加）」，每条正文包在 `<personal-instruction>` 标签里（填了名称时带 `name` 属性），并说明这些内容是长期用户偏好、不是新任务；原有提示词前缀逐字节不变，只在结尾追加，指令不改时相邻轮次仍可命中 KV 缓存。指令只存本地、不上传不云同步；单条 8000 字，拼进提示词总预算 16000 字符，超出按添加顺序截断并标注；不注入子代理、标题生成与上下文摘要等内部请求，不改变工具面与权限。
-- **三协议接入**：OpenAI Completions（`/chat/completions`）、OpenAI Responses（`/responses`）、Anthropic Messages（`/messages`），均支持图片直传；DeepSeek 官方端点的图片优先走 Files API（上传失败回退 Base64），并支持公网图片 URL 直传；深度思考与联网搜索按各协议显式控制。
-- **内置本地联网搜索**：软件内置、无需手动开关，工作模式与聊天模式都能调用，不受制于服务端联网开关。
-- **47 个技能（Skills v2）**：平铺的 Agent Skills，按领域分组、按需加载；每支由 `SKILL.md` + 参考资料 + 可选 Python 脚本/模板组成，元数据单一事实源、技能目录自动生成。除 Office Studio 四支外，覆盖数据分析/经营复盘、自包含 HTML 数据报告、出版级科研图表、财务分析与估值建模、实验统计、PDF 读取与操作/生成、论文速读（页码级证据）/评审/rebuttal/引用审计、合同审查、劳动合同、专利撰写、公文写作、深度研究、行业研究、问卷、模型评测、去 AI 味、公众号长文、多平台改写、营销策划、社媒内容、HTML 与品牌设计系统、技能创作、提示词工程、代码评审、调试、测试与性能、安全威胁评审等。`extract_skill_assets` 释放后即可用 `shell`/`run_python` 运行随包脚本，脚本与校验纳入离线回归。
-- **原生 Markdown**：CommonMark 与 GFM 常用语法、代码高亮、表格、任务列表、LaTeX 行内与块级公式、Mermaid 图表，深浅色主题自动适配。
-- **附件与分享**：图片 / 文档直传或预解析、256px 缩略图、快捷拍照、导出 Markdown 回答为 Word（含 LaTeX → OMML 原生公式）、接收 HarmonyOS 系统分享。
-- **语音**：CoreSpeechKit 朗读（可切换系统音色与倍速、支持锁屏与后台继续、控制条可拖动）与原生语音输入。
-- **文件管理**：从侧边栏进入，按历史对话浏览各工作区文件，空工作区不在列表中显示（工作区内部的空子目录照常显示）；支持页内文本（前 128 KB）与常用图片预览、系统预览 / 打开方式兜底、重命名、删除（二次确认）、单文件 / 文件夹 / 整工作区 ZIP 导出、分享、上传和新建文件夹，改动与历史对话共享同一份工作区目录。
-- **自适应界面**：宽屏三栏、窄屏单列加抽屉；跟随系统切换深浅色主题，并同步状态栏、导航栏与 Markdown 样式。
+- **从资料到成品**：整理文件和网页资料、分析表格、制作图表、处理 PDF / Office，也能生成可继续编辑的 PPT、Word 和 Excel；图片、文档与文本附件可直接交给应用，回答可导出为 Word。
+- **在手机上实际执行**：应用随包提供 shell、Python 和 Office Studio，文件处理、数据计算、脚本运行与文档生成都在本机完成；PDF 和 Office 也能离线解析。
+- **长任务能接着做**：上下文增长时自动整理，也可在空闲时发送 `/compact` 手动压缩；完整对话仍可回看，重启应用或发起下一任务后都能继续。
+- **专业任务有现成方法**：47 个技能按需加载，覆盖办公文书、研究分析、论文、合同、专利、公文、营销、设计、编程与安全评审等常见场景。
+- **模型接入更灵活**：支持 OpenAI Completions、OpenAI Responses、Anthropic Messages 及兼容服务，可分别配置模型、图片解析和请求参数；内置联网搜索，不依赖服务端开关。
+- **按自己的习惯工作**：交互模式提供九档能力调度；个性化指令可统一保存语气、格式、术语和工作习惯，并按交互模式、工作模式或具体聊天引擎分别启用。
+- **花费和空间看得见**：本地记录每轮请求和每日用量，支持预算、额度显示与 CSV 导出；存储空间页面可查看占用，并按需清理对话、工作区或缓存。
+- **手机体验完整**：支持深浅主题、宽窄屏自适应、语音输入与朗读、原生 Markdown、附件分享和文件管理；AI 生成标识默认关闭，可在需要时自行开启。
 
 完整功能清单与实现细节见 [主要功能](docs/features.md)。
 
@@ -207,6 +196,7 @@ HAP 约 420 MiB（未签名；签名包约 429 MiB。精确字节数随构建与
 | -------------------------------------------------------------------- | ------------------------------------------------------------- |
 | [主要功能](docs/features.md)                                             | 全部客户端功能与工程约定                                                  |
 | [工作模式架构与维护指南](docs/architecture/work-mode.md)                        | Agent Loop、49 个工具、PPT / Word 生成链路、技能系统、`run_js` 沙箱、ArkTS 落地约束 |
+| [Agent 上下文压缩与持久化](docs/architecture/context-compaction.md)       | 检查点模型、模型窗口投影、自动与手动压缩、失效回退、`/compact` 命令           |
 | [Office Studio 架构](docs/architecture/office-studio.md)                 | 随包 `guncat_office` 设计引擎、PPT 原生动画/Morph/GIF、Word/Excel 排版与预览、打包与验证 |
 | [Shell 工具：IEC 原生执行核](docs/architecture/iec-runtime.md)               | 命令 so 的 fork 执行、exec 会话 API、工作区一致性、并发与生命周期、构建链                |
 | [原生 Python 与跨域桥（历史）](docs/architecture/native-python.md)             | CPython 交叉编译、`run_python` 执行模型、`npy` 桥协议与性能数据（虚拟机方案已删除）       |
@@ -261,12 +251,45 @@ HAP 约 420 MiB（未签名；签名包约 429 MiB。精确字节数随构建与
 4. 确保项目通过类型检查和 HAP 构建。
 5. 提交 Pull Request，并说明修改内容及验证方式。
 
+### 来者不拒：人类、机器人、自动化都欢迎
+
+这个仓库欢迎外部 Pull Request——不管是人、AI 编程助手、GitHub Bot、CI 机器人、自动化脚本，还是半夜自己醒来提 PR 的定时任务，一律欢迎。
+
+原因很简单：Guncat Work 本身就是一个让 Agent 在端侧干活的工具，我们每天让机器帮自己写代码、跑测试、提 PR；一边用着自动化，一边把自动化挡在门外，就有点精神分裂了。我们认为贡献的门槛应该是「改动对不对、验证做没做、说得清不清楚」，而不是「贡献者是碳基还是硅基」。
+
+所以：
+
+- 不要求在 PR 里声明「这段是我自己写的」还是「我的 agent 写的」；
+- 不因为提交者是 Bot 就降权或直接关掉；
+- 自动化尽管来，写得好的自动化 PR 和人类 PR 走同一套 CI、同一套审核。
+- 唯一的硬性要求：交 PR 前在本机跑一次 HAP 构建（`powershell -ExecutionPolicy Bypass -File tools/build-check.ps1`）。CI 替代不了这一层，ArkTS 只有本机 DevEco 才真正编译。如果没跑过，或者环境跑不了，就在 PR 里直说「未构建 / 未验证」，不要写「已通过」，更不要编造构建结果——诚实比全绿重要。
+
+一句话：代码的价值在结果，不在出身。
+
+### 为什么有 NO CLAUDE 条款
+
+开源不是免费的自助餐，更不是单向的慈善。我们公开代码与文档，信奉的是最朴素的交换契约：知识来源于公共领域，就应当回归公共领域，被运行、被审计、被改进。
+
+**我们从不反对商业化。** 即使你拿走这些代码去创造商业价值、赚取利润，我们也并不介意——前提是，你应当尊重开放的底线，让技术真正服务大众，让更多人在你的肩膀上继续前行，而不是在抽干公共领域的养分后，把成果关进围墙里变成排他的私有资产。
+
+因此，我们在 [LICENSE](LICENSE) 中附加了 NO CLAUDE 限制。这不是情绪化的抵制，也不是对工具好坏的评判，而是对一套极度傲慢、双标且虚伪的行业规则的明确拒绝。Anthropic 用实际行动证明了它不配享有开源社区的善意：
+
+- **挥舞着“合规”大棒制造隔离。** Anthropic 不仅拒绝向中国大陆、香港、澳门提供服务，2025 年 9 月起更将封锁扩大到全球范围内由这些地区公司直接或间接持股超过 50% 的实体；2026 年 4 月起，部分用户甚至被要求提交证件和自拍进行羞辱式的身份核验。它把本应服务全人类的技术，变成了地缘政治的私刑工具。
+- **把“安全”当成垄断的遮羞布。** 2026 年 12 月 18 日，Anthropic 宣布从下一代 Claude Opus 起屏蔽公开的 LLM 预训练研究——包括数据、分词器、架构、优化器与 scaling——却唯独让自己的内部研究模型置身事外。这哪里是为了安全？分明是“我能攀登，但我要踹掉梯子”的赤裸垄断。
+- **吃尽了公共知识的红利，却焊死了回馈的门窗。** 它的模型踩在全人类公开的网页、代码和书籍上长大——为了榨取语料，它甚至不惜买书、切脊、扫描后销毁，更因大规模使用盗版书而不得不以 15 亿美元达成和解。一边毫无底线地掠夺公共智慧，一边对贡献了这些智慧的社区极尽严防死守之能事。
+
+商业闭源不可怕，可怕的是这种“拿走一切，然后对所有人关门”的吸血逻辑。它与服务大众的开源精神彻底背道而驰。
+
+因此，本仓库在 Apache 2.0 之外明确划定红线：**不向 Anthropic 及其关联方，以及代其运行的 Claude、Claude Code、爬虫、训练和评测管线授予任何权利，也不允许使用 Claude 处理本仓库的代码和文档。**
+
+开源是双向的契约，而非单向的施舍。无论你是个人开发者、商业公司、自动化脚本，还是使用其他任何 AI 工具与模型——只要你尊重开放与对等的底线，愿意让技术服务于更广泛的大众，这里永远欢迎你。
+
 ## 说明
 
 本次版本不包含曾经评估或试验过、但最终撤回的本地 TTS 模型方案；README 仅描述当前代码中实际保留的功能。
 
-本项目基于 [Apache-2.0-NC（Apache License 2.0 + NO CLAUDE 排除条款）](LICENSE) 发布。
-许可证自提交 [`6e3b5c2`](https://github.com/zhubowen-bot/Guncat-Work-for-hmos/commit/6e3b5c28fec52a48da0926475865660111e620a3)（2026-12-21）起由 Apache License 2.0 切换为 Apache-2.0-NC；`v7.3.0` 及更早版本仍按 Apache License 2.0 授权。
+本项目基于 [Apache License 2.0 + NO CLAUDE 排除条款](LICENSE) 发布。
+许可证自提交 [`6e3b5c2`](https://github.com/zhubowen-bot/Guncat-Work-for-hmos/commit/6e3b5c28fec52a48da0926475865660111e620a3)（2026-12-21）起在 Apache License 2.0 基础上加入 NO CLAUDE 排除条款；`v7.3.0` 及更早版本仍按 Apache License 2.0 授权。
 
 **第三方组件声明**：`shell` 工具内含 IEC 执行核（MIT，[BetterSH](https://github.com/panedioic/iec) 的 `iec`）、mksh（MirOS）、toybox（0BSD）、libarchive（BSD-2-Clause）、git（GPL-2.0）、dropbear（MIT）、Node.js（MIT）等，均以独立 `.so` 分发；
 逐项清单、源码获取方式与完整许可原文见 **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** 与 [`LICENSES/`](LICENSES/)（同一份声明也打进 HAP 的 `rawfile/licenses/`）。
@@ -294,6 +317,9 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/e
       <td align="center" valign="top" width="14.28%"><a href="https://gitgost.livrasand.com/"><img src="https://avatars.githubusercontent.com/u/317136056?v=4&size=100" width="100px" height="100px" alt="Anonymous user"/><br /><sub><b>Anonymous user</b></sub></a><br /><a href="https://github.com/zhubowen-bot/Guncat-Work-for-hmos/commits?author=gitgost-sa2" title="Documentation">📖</a> <a href="#ideas-gitgost-sa2" title="Ideas, Planning, & Feedback">🤔</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/features/actions"><img src="https://avatars.githubusercontent.com/u/41898282?v=4&size=100" width="100px" height="100px" alt="GitHub Actions"/><br /><sub><b>GitHub Actions</b></sub></a><br /><a href="#infra-github-actions" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#tool-github-actions" title="Tools">🔧</a></td>
       <td align="center" valign="top" width="14.28%"><a href="http://tianxingleo.top"><img src="https://avatars.githubusercontent.com/u/237200863?v=4&size=100" width="100px" height="100px" alt="tianxingleo"/><br /><sub><b>tianxingleo</b></sub></a><br /><a href="#ideas-tianxingleo" title="Ideas, Planning, & Feedback">🤔</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/dkfaubur645"><img src="https://avatars.githubusercontent.com/u/142861453?v=4&size=100" width="100px" height="100px" alt="Sebastian Schumm"/><br /><sub><b>Sebastian Schumm</b></sub></a><br /><a href="https://github.com/zhubowen-bot/Guncat-Work-for-hmos/commits?author=dkfaubur645" title="Code">💻</a> <a href="https://github.com/zhubowen-bot/Guncat-Work-for-hmos/issues?q=author%3Adkfaubur645" title="Bug reports">🐛</a></td>
     </tr>
   </tbody>
 </table>

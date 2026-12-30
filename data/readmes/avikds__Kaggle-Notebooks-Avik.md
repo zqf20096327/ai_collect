@@ -1,5 +1,6 @@
 # Kaggle Notebooks
 
+- [Radiative Transfer Physics, Orbital Geometry & Extreme Value Statistics of Global Active Fire Observations](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/modis-viirs-global-fire-radiative-physics-evt-pinn.ipynb)
 - [Global Radiative Energy Budget, Cloud-Aerosol Forcing & Surrogate Modeling of NASA GEOS-FP Single-Level Diagnostics](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/geos-fp-radiation-budget-pinn-diagnostics.ipynb)
 - [Orbital Geomorphological Classification of Mars Using MRO/HiRISE Imagery: Spectral-Topological Feature Analysis](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/hirise-mars-landforms-spectral-dl-calibration.ipynb)
 - [Magnetospheric Electron Density Modeling and Geomagnetic Field Calibration from IMAGE RPI Passive Plasma Emissions](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/magnetospheric-electron-density-t96-calibration.ipynb)
@@ -186,6 +187,7 @@
 
 # Competition Notebooks
 
+- [Missing by Design: Imputing Continuous Measurements under Group-Dependent MNAR Selection](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/mnar-imputation-bayes-quadrature-residual-gbdt.ipynb)
 - [Learning a Noisy Finite-State Transducer with Length Generalization: End-to-End Solution for The Hidden Rule](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/the-hidden-rule-stochastic-automata.ipynb)
 - [Two-Boundary Retrodiction in Dissipative Chaotic Flows: Physics-Constrained 4D-Var & Uncertainty-Aware Neural Smoothers](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/chaotic-retrodiction-4dvar-tempered-smc-bigru.ipynb)
 - [Early Progression-Free Survival Prediction in Breast Cancer: Domain-Invariant Landmark Survival & Multi-Paradigm Modeling](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/novartis-breast-cancer-landmark-pfs-cox-aft.ipynb)

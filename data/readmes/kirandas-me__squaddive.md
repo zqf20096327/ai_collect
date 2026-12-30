@@ -445,8 +445,10 @@ SquadDive is built for autonomy, with a few guard rails that hold in every mode:
 - **A deterministic policy gate** ([Policy.swift](app/Sources/SquadDive/Agent/Policy.swift)) decides what needs approval; the
   model never judges its own actions. A short hard-deny list (reading credential stores, `sudo`, turning off system
   security, answering macOS permission prompts) applies even to autonomous agents.
-- **A sandbox on every shell command.** A Seatbelt profile blocks reading the Keychain, browser cookies and Messages, and
-  writing LaunchAgents or `~/.ssh`. The strict level also confines writes to the working folder and blocks the network.
+- **A sandbox on every command and script.** Shell commands, AppleScript and JavaScript for Automation run under a Seatbelt profile,
+  with everything they start. It blocks reading and writing the Keychain, browser cookies, Messages and `~/.ssh`, and writing
+  LaunchAgents. The strict level also confines writes to the working folder, blocks the network and stops scripts from controlling
+  other apps. Approving an action never turns it off, and without a working sandbox nothing runs.
 - **A vault for secrets.** Passwords and keys live in the Keychain. Agents can fill them into fields or pass them to commands
   as `$VAULT_NAME`, but never see the values. Typing anything else into a password field is refused.
 - **Private apps.** Password managers, Keychain Access and macOS password and permission windows are left out of every picture and
@@ -457,8 +459,12 @@ SquadDive is built for autonomy, with a few guard rails that hold in every mode:
 
 Undo covers files: the ones an agent edits, moves, deletes or names in a command, and the folder when it runs a known bulk
 command. A script that changes files without naming them can slip past it, and nothing can unsend a message. Private apps have
-limits too: a script that hides which app it means, or another program with its own screen access, can get around them. Keep the
-shell sandbox on, and keep backups.
+limits too: a script that hides which app it means, or another program with its own screen access, can get around them.
+
+The sandbox holds what an agent runs, not the apps it works in: an app that an agent operates on screen, or asks through a
+script, has your access to files. Claude Code and Codex, when an agent hands them work, use their own protections, and connectors
+run as you installed them. With `~/.ssh` closed, `ssh` and git over SSH have no key in Guarded and Strict; use HTTPS, or turn the
+sandbox off for that agent. Keep the sandbox on, and keep backups.
 
 More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#safety). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 

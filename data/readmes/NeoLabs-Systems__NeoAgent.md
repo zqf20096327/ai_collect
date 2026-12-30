@@ -102,12 +102,12 @@ Then open **http://localhost:3333** (or your server's address). The first accoun
   </tr>
   <tr>
     <td valign="top"><b>🎙️ Voice</b><br>Live voice chats, a ringing call when it needs you, and an ESP32 wearable.</td>
-    <td valign="top"><b>💬 24 chat channels</b><br>WhatsApp, Telegram, Signal, Discord, Slack, Teams, Matrix, iMessage and more.</td>
+    <td valign="top"><b>💬 25 chat channels</b><br>WhatsApp, Telegram, Signal, Discord, Slack, Teams, Matrix, iMessage and more.</td>
     <td valign="top"><b>📱 Devices</b><br>Its own Android emulator, plus your desktop with per-capability permission.</td>
   </tr>
   <tr>
     <td valign="top"><b>🎓 Learns by example</b><br>Teach Mode turns one demonstration into a reusable skill.</td>
-    <td valign="top"><b>🛡️ Guardrails</b><br>Per-tool permissions, read-only integrations, Bitwarden logins the model never sees.</td>
+    <td valign="top"><b>🛡️ Guardrails</b><br>Per-tool permissions, read-only integrations, password manager logins (Bitwarden, 1Password, KeePass, Vault) the model never sees.</td>
     <td valign="top"><b>👥 Multi-user</b><br>Each account gets its own memory, agents and cloud computer.</td>
   </tr>
 </table>
@@ -118,7 +118,7 @@ Then open **http://localhost:3333** (or your server's address). The first accoun
 
 | 💬 Chat | ⏰ Automation |
 | --- | --- |
-| ![NeoAgent comparing three flats in a table](docs/images/marketing/chat.jpg) | ![NeoAgent turning one sentence into a scheduled task](docs/images/marketing/automation.jpg) |
+| ![NeoAgent comparing three flats in a table](docs/images/marketing/chat.jpg) | ![NeoAgent turning one sentence into a routine](docs/images/marketing/automation.jpg) |
 | **🧠 Memory** | **🔎 Runs** |
 | ![NeoAgent memory knowledge graph](docs/images/marketing/memory.jpg) | ![NeoAgent run timeline with tool steps](docs/images/marketing/runs.jpg) |
 

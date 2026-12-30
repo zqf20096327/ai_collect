@@ -1,7 +1,8 @@
 <div align="center">
 
-# LanPaint: Universal Inpainting Sampler with "Think Mode"
+# LanPaint: Universal Inpainting Sampler with "Think Mode" — LanPaint+ / SoftPaint
 [![TMLR PDF](https://img.shields.io/badge/TMLR-PDF-8A2BE2?logo=openreview&logoColor=white)](https://openreview.net/pdf?id=JPC8JyOUSW)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.00359-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2610.00359)
 [![Python Benchmark](https://img.shields.io/badge/🐍-Python_Benchmark-3776AB?logo=python)](https://github.com/scraed/LanPaintBench)
 [![ComfyUI Extension](https://img.shields.io/badge/ComfyUI-Extension-7B5DFF)](https://github.com/comfyanonymous/ComfyUI)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-yellow?logo=huggingface&logoColor=white)](https://huggingface.co/charrywhite/LanPaint)
@@ -11,7 +12,9 @@
 </div>
 
 
-Universally applicable inpainting ability for every model. LanPaint sampler lets the model "think" through multiple iterations before denoising, enabling you to invest more computation time for superior inpainting quality.  
+Universally applicable inpainting ability for every model. LanPaint sampler lets the model "think" through multiple iterations before denoising, enabling you to invest more computation time for superior inpainting quality. LanPaint is upgraded to **LanPaint+** (also called **SoftPaint** in our latest paper), adding soft-mask editing for image and video models.  
+
+**Keywords:** LanPaint, LanPaint+, SoftPaint, inpainting, outpainting, soft mask editing, ComfyUI, diffusion models, video inpainting.  
 
 ## What LanPaint Enables
 
@@ -22,12 +25,14 @@ Universally applicable inpainting ability for every model. LanPaint sampler lets
 - Character-consistent local generation
 - Video inpainting and local video editing
 - Video + audio masked generation
+- Soft-mask editing with adjustable strength (opacity ∝ redo)
 
 ## Research & Benchmark
 
 LanPaint is a training-free partial conditional sampler that enables mask-constrained inpainting and local editing with pretrained diffusion and rectified-flow models, without fine-tuning or backpropagation.
 
 * 📄 **Paper:** [LanPaint: Training-Free Diffusion Inpainting with Asymptotically Exact and Fast Conditional Sampling](https://openreview.net/forum?id=JPC8JyOUSW) — TMLR 2025
+* 📄 **LanPaint+ Paper (soft masks):** [Diffusion Editing with Soft Mask: Pixel Level Redo of Image and Video with Adjustable Strength](https://arxiv.org/abs/2610.00359) — arXiv 2026
 * 🧩 **ComfyUI Implementation:** This repository
 * 🐍 **Diffusers Implementation:** [LanPaint-Diffusers](https://github.com/charrywhite/LanPaint-diffusers) by [@charrywhite](https://github.com/charrywhite/)
 * 🧪 **Benchmark & Reproduction:** [LanPaintBench](https://github.com/scraed/LanPaintBench)
@@ -47,12 +52,32 @@ url={https://openreview.net/forum?id=JPC8JyOUSW}
 }
 ```
 
+```bibtex
+@article{zheng2026softpaint,
+title={Diffusion Editing with Soft Mask: Pixel Level Redo of Image and Video with Adjustable Strength},
+author={Candi Zheng and Yuan Lan},
+journal={arXiv preprint arXiv:2610.00359},
+year={2026},
+url={https://arxiv.org/abs/2610.00359}
+}
+```
+
 **🎉 NEW 2026: Join our discord!**
 
 [Join our Discord](https://discord.gg/yN5wYDE6W4) to share experiences, discuss features, and explore future development.
 
 `v2.1.0` significantly accelerates LanPaint with a new schedule mechanism and fixes MiniMax H3 support on the latest ComfyUI.
 If your inpainting results have wierd (glowing / broken) mask boundary, check this [issue](https://github.com/scraed/LanPaint/issues/80).
+
+**✨ NEW: LanPaint is upgraded to LanPaint+ — now supporting soft masks!**
+
+LanPaint+ keeps LanPaint's Langevin-iteration sampler and adds soft-mask support: a pixel's mask value, anywhere from 0 to 1, now sets its edit strength continuously — from fully preserving the original content to completely re-synthesizing the masked region — for both image and video models. See our latest paper, ["Diffusion Editing with Soft Mask: Pixel Level Redo of Image and Video with Adjustable Strength"](https://arxiv.org/abs/2610.00359).
+
+**🎨 NEW: Soft-mask editing example with Z-Image!**
+
+![Z-Image soft-mask editing: reference, editing mask (opacity ∝ redo), output](https://github.com/scraed/LanPaint/blob/master/examples/Example_33/Comparison.png)
+
+Paint an editing mask whose opacity sets the redo strength: keep the face close to the reference, and let only the masked part be re-imagined with Z-Image. Check our latest [Z-Image Soft-Mask Example](#example-z-image-soft-mask-editing-lanpaint-k-sampler-5-steps-of-thinking).
 
 **🎨 NEW: LanPaint now supports Qwen-Image 2.1 - transparency, and masked image editing!**
 
@@ -136,6 +161,7 @@ Check our latest [Krea2 Example](#example-krea2-inpaintlanpaint-k-sampler-3-step
   - [Flux 2 klein](#example-flux-2-klein-inpaintlanpaint-k-sampler-2-steps-of-thinking)
   - [Z-image](#example-z-image-inpaintlanpaint-k-sampler-5-steps-of-thinking)
   - [Z-image-base](#example-z-image-base-inpaintlanpaint-k-sampler-3-steps-of-thinking)
+  - [Z-image soft mask](#example-z-image-soft-mask-editing-lanpaint-k-sampler-5-steps-of-thinking)
   - [Ideogram4](#example-ideogram4-inpaintlanpaint-custom-sampler-advanced-5-steps-of-thinking)
   - [Krea2](#example-krea2-inpaintlanpaint-k-sampler-3-steps-of-thinking)
   - [Anima](#example-anima-inpaintlanpaint-k-sampler-5-steps-of-thinking)
@@ -168,6 +194,7 @@ Check our latest [Krea2 Example](#example-krea2-inpaintlanpaint-k-sampler-3-step
 - **No Training Needed** – Works out of the box with your existing model.  
 - **Easy to Use** – Same workflow as standard ComfyUI KSampler.  
 - **Flexible Masking** – Supports any mask shape, size, or position for inpainting/outpainting.  
+- **Soft Masks (LanPaint+)** – Mask values between 0 and 1 act as a continuous edit strength: 0 keeps the original, 1 re-synthesizes, everything in between interpolates. See the [LanPaint+ paper](https://arxiv.org/abs/2610.00359).  
 - **No Workarounds** – Generates 100% new content (no blending or smoothing) without relying on partial denoising.  
 - **Beyond Inpainting** – You can even use it as a simple way to generate consistent characters. 
 - **Video Mask Editor** – Paint per-frame inpainting masks directly on a video inside ComfyUI (`LanPaint_VideoMaskEditor`): pick the video file, open the editor, paint masks on keyframes, and the masks in between are interpolated automatically with a live preview. Mask = 1 regenerates, 0 keeps.
@@ -404,6 +431,12 @@ LanPaint also supports inpainting with the Z-image text-to-image model.
 [View Outpaint Workflow & Masks](https://github.com/scraed/LanPaint/tree/master/examples/Example_22)
 
 You can download the Z-image model for ComfyUI from [Z-image](https://docs.comfy.org/zh-CN/tutorials/image/z-image/z-image-turbo).
+
+### Example Z-Image: Soft-Mask Editing (LanPaint K Sampler, 5 steps of thinking)
+LanPaint+ supports soft masks: the mask opacity encodes redo strength - more opaque pixels are re-synthesized more strongly, more transparent pixels stay closer to the reference. This example re-imagines a Z-Image portrait as "Chinese female with thick wavy black hair, white shirt, night city skyline behind, cinematic close-up."; the white overlay in the middle panel shows the mask (opacity ∝ redo strength). Workflow and images are in `examples/Example_33`; drag `InPainted_Drag_Me_to_ComfyUI.png` into ComfyUI to load it.
+
+![Z-Image soft-mask editing: reference, editing mask (opacity ∝ redo), output](https://github.com/scraed/LanPaint/blob/master/examples/Example_33/Comparison.png)
+[View Workflow & Masks](https://github.com/scraed/LanPaint/tree/master/examples/Example_33) · [Workflow JSON](https://github.com/scraed/LanPaint/blob/master/example_workflows/SoftMask_ZImage_Edit.json)
 
 ### Example Z-image-base: InPaint(LanPaint K Sampler, 3 steps of thinking)
 LanPaint also supports inpainting with the Z-image-base model.
@@ -658,6 +691,9 @@ Submit a PR to add your tutorial/video here, or open an [Issue](https://github.c
 [Working togather with crop&stitch](https://github.com/scraed/LanPaint/issues/46)
 
 ## Updates
+- 2026/12/28
+    - LanPaint is upgraded to **LanPaint+**, supporting soft masks: mask values between 0 and 1 set a continuous per-pixel edit strength, from keep (0) to full re-synthesis (1). Read our latest paper: [Diffusion Editing with Soft Mask: Pixel Level Redo of Image and Video with Adjustable Strength](https://arxiv.org/abs/2610.00359).
+    - Add a Z-Image soft-mask editing example (Example_33): the mask opacity sets the redo strength (`Chinese female with thick wavy black hair, white shirt, night city skyline behind, cinematic close-up.`).
 - 2026/09/28
     - Add Qwen-Image 2.1 image edit support: masked, instruction-driven editing (Example_32).
     - Add Qwen-Image 2.1 inpainting support with LanPaint KSampler (Example_31).
@@ -718,6 +754,16 @@ issn={2835-8856},
 year={2025},
 url={https://openreview.net/forum?id=JPC8JyOUSW},
 note={}
+}
+```
+
+```bibtex
+@article{zheng2026softpaint,
+title={Diffusion Editing with Soft Mask: Pixel Level Redo of Image and Video with Adjustable Strength},
+author={Candi Zheng and Yuan Lan},
+journal={arXiv preprint arXiv:2610.00359},
+year={2026},
+url={https://arxiv.org/abs/2610.00359}
 }
 ```
 

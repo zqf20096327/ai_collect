@@ -47,7 +47,7 @@ Rendre les outils de pilotage agricole accessibles aux petites exploitations. Le
 
 ### 🗺️ **Parcelles et cartographie**
 - **Plan 2D** - Planches, arbres et objets aux dimensions réelles sur fond géoréférencé
-- **Vue 3D** - Visualisation du terrain et de la croissance des cultures dans le temps
+- **Vue 3D** - Visualisation du terrain et de la croissance des cultures dans le temps ; serres, tunnels et bâtiments s'ouvrent en coupe
 - **Suivi du sol** - Parcelles, analyses et historique des interventions
 - **Météo** - Conditions, prévisions, alertes et aide à l'irrigation
 
@@ -59,6 +59,7 @@ Rendre les outils de pilotage agricole accessibles aux petites exploitations. Le
 
 ### 🐄 **Élevage**
 - **Cheptel multi-espèces** - Fiches individuelles, lots, mouvements et pesées
+- **Bâtiments** - Lots logés dans les bâtiments du plan : place par tête, soins à faire et délais d'attente, en liste ou en vue 3D
 - **Santé et reproduction** - Soins, prophylaxies, traitements, saillies et naissances
 - **Productions** - Œufs, lait, fromage, alimentation, ventes et abattages
 - **Registre** - Suivi sanitaire, obligations réglementaires et archives vérifiables
@@ -365,6 +366,7 @@ Ce logiciel est distribué sous **licence AGPL-3.0**.
 - ⚠️ **Obligation de partager les modifications** (même en SaaS)
 - ⚠️ **Attribution requise** : "Powered by Gleba" visible dans l'interface
 - ⚠️ Même licence AGPL-3.0 pour versions dérivées
+- 🌱 Modèles 3D de plantes, servis à part : **CC BY 4.0**, réutilisables en citant le projet Gleba
 
 Voir [LICENSE](LICENSE) et [COPYRIGHT.md](COPYRIGHT.md) pour tous les détails.
 

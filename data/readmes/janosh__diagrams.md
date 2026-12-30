@@ -191,12 +191,12 @@ Rendering tests need the tools above. Metadata requires `title`, `description`, 
 
 ```sh
 cd site
-pnpm exec playwright install --only-shell chromium
-pnpm exec vp build
-pnpm exec playwright test
+vp exec playwright install --only-shell chromium
+vp build
+vp exec playwright test
 ```
 
-For intentional visual changes, run `pnpm exec playwright test --update-snapshots` and review the PNG diffs.
+For intentional visual changes, run `vp exec playwright test --update-snapshots` and review the PNG diffs.
 
 ## 📖 &thinsp; How to cite
 

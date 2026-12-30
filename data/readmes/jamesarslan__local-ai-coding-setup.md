@@ -4,26 +4,36 @@
 
 I tested five model families on the same 32 GB RTX 5090. **Muse-Glimmer 1.5 30B with Pi-Agent v4** is my daily choice. The adapter gained 21 passes and lost three against stock at high effort. Nine gains came from function calling. Pi stayed at 19/20.
 
-[Read the paper](results/rtx5090-2026-study/README.md) · [Interactive results](https://jamesarslan.com/rtx-5090-local-agents) · [Item outcomes](results/rtx5090-2026-study/audit/items.csv) · [Catalog](recipe/catalog.json) · [llms.txt](llms.txt)
+[Read the paper](results/rtx5090-2026-study/README.md) · [Hardware Finder](https://jamesarslan.github.io/local-ai-coding-setup/) · [Interactive results](https://jamesarslan.com/rtx-5090-local-agents) · [Item outcomes](results/rtx5090-2026-study/audit/items.csv) · [Catalog](recipe/catalog.json) · [llms.txt](llms.txt)
+
+## Use a local model with Eva
+
+I build [Eva](https://github.com/jamesarslan/eva-agent-workspace), a coding agent in Rust. Download [Eva 0.28.2 (public beta)](https://github.com/jamesarslan/eva-agent-workspace/releases/tag/v0.28.2) for macOS, Windows or Linux, then [connect Eva to a running model](clients/eva.md). The same package includes the terminal and browser workspace. In a trusted project, `eva run --check` lets your own test decide whether the fix worked.
+
+The studies below used the clients named in each report. They predate Eva 0.28.0.
 
 ## Choose a recipe
+
+Pick your GPU VRAM and system RAM on the [Hardware Finder](https://jamesarslan.github.io/local-ai-coding-setup/) or choose directly below:
 
 | Goal | Start here | Evidence |
 |---|---|---|
 | Daily coding, vision, Pi and OMP | [Muse v4](recipe/muse-glimmer-1.5/README.md) · [LoRA](https://huggingface.co/jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA) | [411/488 at high, +3.69 pp](results/rtx5090-2026-study/paired.csv) |
+| Highest quality 32 GB (`q5`, `262K × 4`) | [Muse UD-Q5_K_XL (high, --no-mmproj)](recipe/muse-glimmer-1.5/README.md) | 195.7 tok/s idle (113 tok/s loaded), 137.4 agg 2× high |
 | Concurrent work | [Muse swarm](recipe/muse-glimmer-1.5/README.md) | [205.4 aggregate tok/s at high](results/rtx5090-2026-study/audit/speed.json) |
-| Eight agents at once | [Muse agents](recipe/muse-glimmer-1.5/README.md#many-agents-at-once), vLLM | [67 to 87 tok/s each](results/muse-agents-2026-12-23/README.md#rtx-5090) |
-| Radeon RX 9070 XT 16 GB | [Muse on Linux with Vulkan](recipe/muse-glimmer-1.5/amd.md) | [60 to 67 tok/s, one agent](results/muse-agents-2026-12-23/README.md#radeon-rx-9070-xt) |
+| Eight agents at once | [Muse agents](recipe/muse-glimmer-1.5/README.md#many-agents-at-once), vLLM | [67 to 87 tok/s for the median agent](results/muse-agents-2026-12-23/README.md#rtx-5090) |
+| Radeon RX 9070 XT 16 GB (fastest) | [Muse Ora 3.1bpw on Linux Vulkan](recipe/muse-glimmer-1.5/amd-16gb.md) | 84.1 tok/s single, 118.1 tok/s 3× shared, 196K unified KV |
+| Radeon RX 9070 XT 16 GB (+ Pi LoRA) | [Muse on Linux with Vulkan](recipe/muse-glimmer-1.5/amd.md) | [60 to 67 tok/s, one agent](results/muse-agents-2026-12-23/README.md#radeon-rx-9070-xt) |
 | M3 Max 48 GB | [Mac setup and SSH](recipe/muse-glimmer-1.5/mac.md) · [Merged GGUF](https://huggingface.co/jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-GGUF) | [20/20 short checks](results/rtx5090-2026-study/audit/speed.json) |
 | Tool dispatch with off or low effort | [Sabi v3](recipe/sabi-noema-1.5/README.md) · [LoRA](https://huggingface.co/jamesarslan/sabi-noema-1.5-Pi-Agent-LoRA) | [698/856 repeated attempts](results/rtx5090-2026-study/audit/items.csv) |
 | Hybrid GPU and RAM | [NemoChonk 95B](recipe/nemochonk-95b/README.md) | [391/488 at high](results/rtx5090-2026-study/README.md) |
-| Long-context tools | [Qwen4 Pi-Agent v5](recipe/qwen4/README.md) | [1,617/1,820 BFCL v3](results/qwen4-pi-v5/README.md) |
+| Long-context tools (+ UD3.5 8-slot) | [Qwen4 Pi-Agent v5](recipe/qwen4/README.md) | [1,617/1,820 BFCL v3](results/qwen4-pi-v5/README.md) |
 | Repository repair | [Inkling Max](benchmark/max-1.0.2/README.md) | [40/51 HARD-51](results/hard51-max/README.md) |
 | Storage trade-offs | [DeepSeek V4.1 Flash](recipe/deepseek-v4.1-flash/README.md) | Separate feasibility review |
 
 [Earlier experiments](archive/README.md) · [Qwen4 article](https://jamesarslan.com/qwen4-pi-agent) · [Inkling article](https://jamesarslan.com/inkling-rtx-5090)
 
-Run `python -I -B verify.py` from this directory to check the records offline.
+Run `python3 -I -B verify.py` from this directory to check the records offline.
 
 ## Qwen4 Pi-Agent v5.0 for tool use
 
@@ -41,11 +51,11 @@ On the same seven BFCL v3 splits, **errors fell from 443 to 203** compared with 
 
 I graded one saved patch per task. **37 passed on the first fresh replay** and three more passed after restoring dependencies in offline grading containers. Ten failed. One unresolved case received zero credit. A Windows update interrupted two starts before patch capture. Neither restarted task passed.
 
-![SWE-bench Pro V2 HARD-51. This RTX 5090 run solved 40, DUNNO’s published RTX PRO 6000 run solved 39, Scale lists Sonnet 5.5 at the equivalent of 36 and the earlier local run solved 34.](results/hard51-max/01-comparison.png)
+![SWE-bench Pro V2 HARD-51. This RTX 5090 run solved 40, DUNNO’s published RTX PRO 6000 run solved 39, the Scale snapshot shows Sonnet 5.5 at the equivalent of 36 and the earlier local run solved 34.](results/hard51-max/01-comparison.png)
 
 [Task CSV](results/hard51-max/tasks.csv) · [Special grading cases](results/hard51-max/checks.csv) · [Run metadata](results/hard51-max/evidence/run.json) · [Frozen protocol](results/hard51-max/PROTOCOL.md) · [Offline report](results/hard51-max/report.html)
 
-[Scale lists Claude Sonnet 5.5 at 70.59%](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard), equivalent to 36/51. [DUNNO reports 39/51 on an RTX PRO 6000](https://github.com/lotar/dunno-engine/blob/v1.0.2/BENCHMARKS.md#4-swe-bench-pro-v2-hard-51-authoritative-fresh-sandbox-patchreplayagent). Both are published references. I ran the two RTX 5090 configurations independently with one seed per setup. My Max run allowed 300 seconds per shell command, compared with the reported 60 seconds for Sonnet. These figures describe different systems and budgets. This is a local evaluation outside the official leaderboard.
+[The Scale snapshot used in this comparison lists Claude Sonnet 5.5 at 70.59%](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard), equivalent to 36/51. [DUNNO reports 39/51 on an RTX PRO 6000](https://github.com/lotar/dunno-engine/blob/v1.0.2/BENCHMARKS.md#4-swe-bench-pro-v2-hard-51-authoritative-fresh-sandbox-patchreplayagent). Both are published references. I ran the two RTX 5090 configurations independently with one seed per setup. My Max run allowed 300 seconds per shell command, compared with the reported 60 seconds for Sonnet. These figures describe different systems and budgets. This is a local evaluation outside the official leaderboard.
 
 ### What changed on the 5090
 

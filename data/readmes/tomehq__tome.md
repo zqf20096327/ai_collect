@@ -39,10 +39,10 @@ That's it. Open [localhost:3000](http://localhost:3000) to see your docs.
 - **Syntax highlighting** — Shiki with every language and theme
 - **Built-in search** — Pagefind (local) or Algolia DocSearch
 - **API references** — Auto-generate from OpenAPI specs with interactive playground
-- **Theming** — Full CSS control, dark/light mode, 6 built-in presets
+- **Theming** — Full CSS control, dark/light mode, 10 built-in presets
 - **Content sources** — Pull docs from GitHub repos, Notion databases, or custom APIs
 - **Deploy anywhere** — Static output for Vercel, Netlify, S3, or self-host
-- **AI chat** — Use your own OpenAI or Anthropic key in local development only
+- **AI chat** — Stream answers with citations using your OpenAI or Anthropic key in `tome dev` or on your own server
 - **MCP server** — Machine-readable output for AI tools
 - **TypeDoc** — Generate API reference pages from TypeScript source
 - **i18n** — Multi-language support with locale directories
@@ -54,7 +54,7 @@ That's it. Open [localhost:3000](http://localhost:3000) to see your docs.
 - **Redirects** — Config-level and per-page frontmatter redirects
 - **Preview deployments** — Branch-based preview URLs for PR review
 - **Webhooks** — Slack, Discord, and HTTP notifications for deploy events
-- **MDX sandbox** — Build-time AST analysis blocks dangerous JS patterns in MDX
+- **MDX sandbox** — When enabled, Tome rejects direct references to selected globals such as `window` and `process`, dynamic imports, and `this`. These checks do not isolate code or inspect imported modules. Local MDX runs during the build, and remote MDX can run in readers’ browsers. Use trusted sources.
 - **OG images** — Auto-generated social preview cards at build time
 - **Content linting** — Validate heading structure, alt text, paragraph length, and more
 - **Broken link checker** — Catch dead internal links during build
@@ -68,8 +68,8 @@ That's it. Open [localhost:3000](http://localhost:3000) to see your docs.
 tome init [name]              Scaffold a new docs project (includes CI/CD workflow)
 tome dev                      Start the dev server
 tome build                    Build static site for production
-tome deploy                   Deploy to Tome Cloud
-tome deploy --preview         Deploy a branch preview
+tome deploy                   Upload the last build to Tome Cloud
+tome deploy --preview         Upload the last build as a branch preview
 tome migrate gitbook <dir>    Migrate from GitBook
 tome migrate mintlify <dir>   Migrate from Mintlify
 tome lint                     Lint content for common issues

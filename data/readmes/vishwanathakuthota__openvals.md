@@ -1,4 +1,4 @@
-# OpenVals — LLM evaluation, AI asset discovery and agent monitoring
+# OpenVals — LLM evaluation, Continuous Assurance, AI asset discovery and LLM monitoring
 
 > AI Trust Intelligence Platform for LLMs, SLMs, Private AI, and Enterprise AI Systems
 
@@ -12,7 +12,7 @@ OpenVals is a Python toolkit for developers, FDE, ML engineers and researchers w
 
 Use one command-line tool to **discover AI assets, watch agents work and benchmark models on the same questions**. If a provider fails halfway through a benchmark, OpenVals excludes that model from scoring. An incomplete run can’t win the comparison.
 
-[Getting started](https://github.com/vishwanathakuthota/openvals/blob/main/docs/getting-started.md) · [Agent monitoring](https://github.com/vishwanathakuthota/openvals/blob/main/docs/agent-monitoring.md) · [AI Disovery](https://github.com/vishwanathakuthota/openvals/blob/main/docs/ai-discovery.md) · [Contribute](#contribute-to-openvals)
+[Getting started](https://github.com/vishwanathakuthota/openvals/blob/main/docs/getting-started.md) · [Agent monitoring](https://github.com/vishwanathakuthota/openvals/blob/main/docs/agent-monitoring.md) · [AI Disovery](https://github.com/vishwanathakuthota/openvals/blob/main/docs/ai-discovery.md) · [Model Evals](https://github.com/vishwanathakuthota/openvals/blob/main/docs/model-evaluation.md) · [Benchmark](https://github.com/vishwanathakuthota/openvals/blob/main/docs/benchmarking.md) · [Trust Score](https://github.com/vishwanathakuthota/openvals/blob/main/docs/trust-score.md) · [Contribute](#contribute-to-openvals)
 
 [![PyPI Version](https://img.shields.io/pypi/v/openvals)](https://pypi.org/project/openvals/)
 [![Python](https://img.shields.io/pypi/pyversions/openvals)](https://pypi.org/project/openvals/)
@@ -39,6 +39,9 @@ Look for **Status : Healthy** and **Samples: 10**. OpenVals checks for problems 
 | --- | --- | --- |
 | Check my environment | `openvals doctor` | Missing dependencies, providers and setup issues |
 | Inventory a local project | `openvals scan --project .` | Hardware, Ollama models, model files, MCP server settings and declared RAG pipelines |
+| [Inspect MCP servers](docs/mcp-discovery.md) | `openvals mcp --project .` | Discover declarations and opt in to stdio or Streamable HTTP health and tool checks |
+| [Inspect RAG pipelines](docs/rag-discovery.md) | `openvals rag --project .` | Configuration gaps, dependencies and latest retrieval checks |
+| [Evaluate local documents or a sample RAG workflow](docs/rag-evaluation.md) | `openvals rag-eval --top-k 2` | Retrieval metrics, answers, configurable model reviews and local HTML, CSV and JSON reports |
 | Monitor AI agents | `openvals agents --watch 1` | Activity reported by instrumented agents, refreshed every second |
 | Find benchmark datasets | `openvals datasets` | Test sets for finance, healthcare, legal reasoning and software development |
 | Check model providers | `openvals providers` | Provider status for Ollama, OpenAI, Anthropic and Gemini |
@@ -97,3 +100,9 @@ OpenVals Community Edition uses the [Dr.Pinnacle Community Edition License](http
 [OpenVals](https://openvalidations.com) is a [DrPinnacle](https://www.drpinnacle.com/) initiative founded by [Vishwanath Akuthota](https://www.drpinnacle.com/vishwanath-akuthota).
 
 **Engineering AI Trust. Measuring Enterprise Value.**
+
+### Review RAG answers and audit evaluators
+
+See [hybrid evaluation and unified inventory](docs/hybrid-evaluation.md) for `openvals scan`, `rag-eval --no-judge` and `judge-audit`.
+
+[Check local vector databases](docs/vector-checks.md) with opt-in Chroma and Qdrant metadata checks.

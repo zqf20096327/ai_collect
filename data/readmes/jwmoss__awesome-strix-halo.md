@@ -217,6 +217,7 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 - [nathanmarlor/strix-halo-fan-control](https://github.com/nathanmarlor/strix-halo-fan-control) - Direct EC fan control for mini-PCs, validated on the Bosgame M5, fixing sustained-load throttling.
 - [netpub/strix-halo-dashboard](https://github.com/netpub/strix-halo-dashboard) - Self-hosted dashboard for llama-server on Fedora and Podman quadlet hosts.
 - [raimondomartire/ms-s1-max-fans-control](https://github.com/raimondomartire/ms-s1-max-fans-control) - Linux fan control for the Minisforum MS-S1 MAX.
+- [simmessa/Strixfans](https://github.com/simmessa/Strixfans) - Fan controller configuration and monitoring GUI made in Rust, using the ec-su_axb35-linux driver.
 - [woct0rdho/rdna35-isa-markdown](https://github.com/woct0rdho/rdna35-isa-markdown) - RDNA 3.5 instruction-set manual converted to Markdown for AI retrieval.
 - [zacharydenton/hrx-rs](https://github.com/zacharydenton/hrx-rs) - Rust bindings for HRX and Loom giving owned GPU and NPU execution on gfx1151 and its XDNA NPU.
 

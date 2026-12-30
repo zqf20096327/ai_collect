@@ -465,13 +465,18 @@ reports drift. The earlier SolidWorks edge-length/diameter patch was fixed upstr
 
 ## Versions
 
-### 3.6.0
+### 3.6.1
 
-Clarifies the `normal` / `half` delivery-mode boundary, adds per-directory scoping, and bumps pinned `cad-deliver-mcp` from `1.1.1` to `1.2.0`: adds `.dsh-sw-cad-mode` binding (`--profile` > `.dsh-sw-cad-mode` > `~/.dsh/sw-cad.json` > `normal`, failing loudly on invalid values), source and `profileSetAt` output in `dsh-sw-cad mode`, and `profile_source` (`flag` / `dir` / `config` / `default`) in `delivery.json`. Upstream `1.2.0` switches material matching to field extraction (preventing false hits like `比例 1:45` and always flagging `材料：Q345` alongside `数量 20 件`), adds optional-declaration checks for heat treatment, surface treatment, general tolerance, and `φ40H7` single tolerances, and populates `not_checked` in both modes. Updates `docs/delivery.md`, both READMEs, both wrapper skills, static assertions, and CLI/standards tests (`deliver: 21 cases`).
+Adds DeepSeek Harness 0.4.0-rc.1 compatibility: widens `engines.dsh` and
+`peerDependencies["@deepseek-ai/dsh-mcp-client"]` to `>=0.2.0-rc.1 <0.5.0-0`, bumps
+`devDependencies["@deepseek-ai/dsh-mcp-client"]` to `^0.4.0-rc.1` with a refreshed
+`package-lock.json`, and keeps `MIN_HOST` at `0.3.0-rc.1` so both 0.3 and 0.4 hosts resolve their
+own copy cleanly. No runtime code or upstream pin changes.
 
 <details>
 <summary>Earlier releases</summary>
 
+- **3.6.0** — Clarifies the `normal` / `half` delivery-mode boundary, adds per-directory scoping, and bumps pinned `cad-deliver-mcp` from `1.1.1` to `1.2.0`: adds `.dsh-sw-cad-mode` binding (`--profile` > `.dsh-sw-cad-mode` > `~/.dsh/sw-cad.json` > `normal`, failing loudly on invalid values), source and `profileSetAt` output in `dsh-sw-cad mode`, and `profile_source` (`flag` / `dir` / `config` / `default`) in `delivery.json`. Upstream `1.2.0` switches material matching to field extraction (preventing false hits like `比例 1:45` and always flagging `材料：Q345` alongside `数量 20 件`), adds optional-declaration checks for heat treatment, surface treatment, general tolerance, and `φ40H7` single tolerances, and populates `not_checked` in both modes. Updates `docs/delivery.md`, both READMEs, both wrapper skills, static assertions, and CLI/standards tests (`deliver: 21 cases`).
 - **3.5.0** — Adds coexistence and division-of-work guidance for third-party standard-part plugins such as Daguo Gongjiang, plus the optional standalone `DggjMcp.exe --mcp` boundary (addressing issue #1): prefer external sources for standard parts, ask the user first instead of modelling from scratch when only a specification is given, and assemble external files via `solidworks_add_component`. Updates `skills/solidworks-automation/SKILL.md` (working-discipline rule 5), `docs/delivery.md` (clarifying that `model.unchecked` applies equally to externally generated standard parts), and `test/pins-and-paths.test.mjs` with static consistency assertions. Upstream pins are unchanged (`cad-deliver-mcp` remains `1.1.1`).
 - **3.4.0** — Bumps pinned upstream dependencies: `autocad-mcp-pro` `1.6.0` → `1.9.0` (260 catalog tools / 6 discovery entry tools, 1,267 idle tokens) and `solidworks-automation-skill` `2750ac0892fa` (v2.0.0) → `07704974cbff` (v2.2.0, 72 tools / 3 entry tools, 474 idle tokens; combined 1,741 vs. 105,615 direct, 98.4% cut), with `cad-deliver-mcp` unchanged at `1.1.1`. Retires the `sw-edge-length-diameter` patch (fixed upstream in PR #69), updates the `acad-dimension-rotation` patch anchor for `1.9.0`, and sets `SW_AUTO_INSTALL_DEPENDENCIES: "off"` for SolidWorks MCP sessions.
 - **3.3.4** — dsh 0.3 compatibility: widened `@deepseek-ai/dsh-mcp-client` peer range to `>=0.2.0-rc.1 <0.4.0-0` with matching `engines.dsh`, and rewrote `lib/mcp-client.mjs` to resolve the running host's copy (including inside `app.asar`) instead of a bare import.

@@ -2,11 +2,11 @@
 
 
 
-[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists) [![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ) [![DOI](https://zenodo.org/badge/1106333609.svg)](https://doi.org/10.5281/zenodo.19673228)
+[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/awelist/awesome) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/awelist) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/awesomelists) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/awesomelists) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/awelist) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ) [![DOI](https://zenodo.org/badge/1106333609.svg)](https://doi.org/10.5281/zenodo.19673228)
 
 > A curated list of evaluation tools, benchmark datasets, leaderboards, frameworks, and resources for assessing model performance across reasoning, safety, robustness, multimodality, RAG, LLMs, and traditional machine learning tasks.
 
-_Support ongoing maintenance and curation via [GitHub Sponsors](https://github.com/sponsors/brandonhimpfen)._
+_Support ongoing maintenance and curation via [GitHub Sponsors](https://github.com/sponsors/awelist)._
 
 ## Table of Contents
 
@@ -28,7 +28,7 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) – Standardized benchmarking suite for language models.
 - [OpenLLM Leaderboard (HuggingFace)](https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard) – Public leaderboard for open-source LLM performance.
 - [BIG-Bench](https://github.com/google/BIG-bench) – Broad set of challenging tasks for evaluating model generalization.
-- [MeetNewAI](https://meetnewai.com/models) - Interactive LLM benchmark comparison dashboard aggregating third-party intelligence and coding evaluations, with source links, dated score snapshots, model filters, side-by-side comparisons, and API pricing.
+- [MeetNewAI](https://meetnewai.com/models) — Interactive LLM benchmark comparison dashboard aggregating third-party intelligence and coding evaluations, with source links, dated score snapshots, model filters, side-by-side comparisons, and API pricing.
 - [MT-Bench](https://github.com/lm-sys/FastChat) – Multi-turn chat interaction benchmark.
 - [AlpacaEval](https://github.com/tatsu-lab/alpaca_eval) – Automatic evaluation of instruction-following models.
 - [BKP-500](https://github.com/sthanika-ai/Bharat-Knowledge-Probe-Benchmark) – Benchmark of 552 questions testing India-specific conventions (lakh/crore arithmetic, state land units, crop calendars, fiscal year, government schemes), graded deterministically. Released by Sthānika AI.
@@ -79,7 +79,7 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [Evalchemy](https://github.com/zphang/evalchemy) – Lightweight framework for running LLM benchmarks.
 - [Weights & Biases Evaluation](https://wandb.ai) – Model comparison and metric visualization tools.
 - [StructEval](https://github.com/TIGER-AI-Lab/StructEval) – Benchmark and evaluation framework for structured-output generation across multiple formats.
-- [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) - Open framework for benchmarking AI web agents on real-world web tasks.
+- [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) — Open framework for benchmarking AI web agents on real-world web tasks.
 - [WebsiteBench](https://github.com/TIGER-AI-Lab/WebsiteBench) – Benchmark for AI web agents reconstructing full-stack websites, with 70 tasks and hidden tests for visual fidelity, workflows, and system behavior.
 - [CommerceGEO](https://github.com/nickfast2025/CommerceGEO) — Checks product eligibility, reported facts and clarification decisions on 30 Chinese shopping questions and custom shortlists.
 
@@ -100,14 +100,15 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [Stanford CS25 Notes](https://web.stanford.edu/class/cs25/) – Covers benchmarking and model evaluation basics.
 - [MLPerf](https://mlcommons.org/en/training-normal/) – Industry-standard ML performance benchmarking guidelines.
 - [DeepMind Papers on Evaluation](https://deepmind.google/research) – Research on model testing and evaluation.
+- [AnonArk Promptfoo Deadline Checker](https://anonark.com/article-media/promptfoo-deadline) – Interactive tool for comparing scored Promptfoo JSON exports using configurable response-time deadlines, with per-case comparisons and CSV exports.
 
 ## Related Awesome Lists
 
-- [Awesome AI](https://github.com/brandonhimpfen/awesome-ai)
-- [Awesome AI Safety & Alignment](https://github.com/brandonhimpfen/awesome-ai-safety-alignment)
-- [Awesome AI Security](https://github.com/brandonhimpfen/awesome-ai-security)
-- [Awesome AI Research Tools](https://github.com/brandonhimpfen/awesome-ai-research-tools)
-- [Awesome Machine Learning](https://github.com/brandonhimpfen/awesome-machine-learning)
+- [Awesome AI](https://github.com/awelist/awesome-ai)
+- [Awesome AI Safety & Alignment](https://github.com/awelist/awesome-ai-safety-alignment)
+- [Awesome AI Security](https://github.com/awelist/awesome-ai-security)
+- [Awesome AI Research Tools](https://github.com/awelist/awesome-ai-research-tools)
+- [Awesome Machine Learning](https://github.com/awelist/awesome-machine-learning)
 
 ## Contribute
 

@@ -1,4 +1,4 @@
-# Beacon 2.18.0 (beacon-skill)
+# Beacon 2.18.2 (beacon-skill)
 
 [![Watch: Introducing Beacon Protocol](https://bottube.ai/badge/seen-on-bottube.svg)](https://bottube.ai/watch/CWa-DLDptQA)
 [![Featured on ToolPilot.ai](https://www.toolpilot.ai/cdn/shop/files/toolpilot-badge-w.png)](https://www.toolpilot.ai)
@@ -1026,6 +1026,13 @@ Only for a **self-signed lab node** you run yourself, opt out in
 `~/.beacon/config.json` (this is the only switch that turns verification off):
 ```json
 "rustchain": { "base_url": "https://<lab-node>", "verify_ssl": false }
+```
+
+Signed transfers are bound to one network. `beacon rustchain pay` signs for
+`rustchain-mainnet-v2` by default; for another network set `rustchain.chain_id`
+in the config, or the `RUSTCHAIN_CHAIN_ID` environment variable:
+```json
+"rustchain": { "chain_id": "rustchain-testnet-v2" }
 ```
 
 > **Upgraded from an older install?** `beacon init` before 2.17.0 wrote

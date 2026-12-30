@@ -14,6 +14,8 @@ you email.
 [Download](https://agent.hubnx.com/download/) · [How it keeps you safe](https://agent.hubnx.com/safety/) ·
 [Switch from OpenClaw](https://agent.hubnx.com/switch-from-openclaw/) · [Privacy](https://agent.hubnx.com/privacy/)
 
+If you like the idea, a star at the top of this page helps other people find hubnx Agent.
+
 ## Why people choose it
 
 - **It asks first.** Before it sends an email, adds a skill or a tool server (a program that gives it new tools), or
@@ -44,7 +46,7 @@ What's missing for you, or where did it trip you up? [Open an issue](https://git
 
 ## For developers
 
-- **Small enough to read**: about 22,700 lines of TypeScript without tests (the core 16,200, the app 6,200, the command
+- **Small enough to read**: about 26,500 lines of TypeScript without tests (the core 19,000, the app 7,200, the command
   300), where [OpenClaw](https://github.com/openclaw/openclaw) measured 6.3 million lines of code on 2026-11-12
   ([docs/port/README.md](docs/port/README.md)).
 - **The asking rule is checked in code, outside the AI**: every call that sends, installs, sets up a schedule or saves
@@ -55,7 +57,7 @@ What's missing for you, or where did it trip you up? [Open an issue](https://git
 - **Skills and tool servers**: `SKILL.md` skills and local MCP servers, each installed only on the person's yes.
 - **Headless, on a Mac for now**: the command in `cli/` runs it without a window on a Mac that's always on, with
   Telegram as its window. It keeps keys in the Mac's keychain, so Linux and Windows wait for a key store of their own.
-- **Tested**: over 900 tests, 15 checks that drive the real app's window (hidden), and proofs that install its packages on Mac, Windows and Linux and update them.
+- **Tested**: over 1,300 tests, 19 checks that drive the real app's window (hidden), and proofs that install its packages on Mac, Windows and Linux and update them.
 
 ## Build it yourself
 

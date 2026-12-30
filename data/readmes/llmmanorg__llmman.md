@@ -451,10 +451,11 @@ llmman launch grok --model qwen3.8 -- -p "Explain this repository"
 ```
 
 Every launch offers the agent every model, not just the one it starts on:
-each pulled model and every chat model of every [provider](docs/providers.md),
-with each one's variants (thinking levels), window and image input where
-known, so you can switch inside the agent. `--model` and `--provider` only
-choose where it starts:
+each pulled model and, marked `hosted:` in most agents, every chat model of
+each [provider](docs/providers.md) llmman can use (with a key, a login, or
+none needed), with each one's variants (thinking levels), window and image
+input where known, so you can switch inside the agent. `--model` and
+`--provider` only choose where it starts:
 
 ```
 llmman launch claude --provider anthropic --model claude-sonnet-5-5  # starts there
@@ -473,8 +474,8 @@ Qwen Code, Gemini CLI, Grok Build, AGY, DeepSeek Harness, Docker Agent,
 Mistral Vibe, Meta Muse Code, Poolside Pool, goose, goose Desktop, ...) and whether
 each is installed. Installing an
 integration is up to you; llmman only execs what is already on your
-machine, except that a missing Cline can be installed with npm after an
-interactive confirmation. `dsh` runs under `npx` when it isn't installed
+machine, except that a missing Cline, Codex, Copilot, Gemini, Pi or Qwen can be
+installed with npm after an interactive confirmation. `dsh` runs under `npx` when it isn't installed
 globally. Any extra arguments after `--` are forwarded to the integration's
 own CLI. OMP is offered the pulled models only (`--provider` is refused for it). Short names work wherever a model reference is accepted.
 
@@ -529,8 +530,9 @@ says how many. An image `--sandbox` cannot see the file, so Copilot gets the
 one model it starts on through its environment variables.
 
 OpenClaw's first-run onboarding runs with `--auth-choice skip`, which
-registers no model provider and so pulls nothing. The provider and every model
-of the launch, with `/think` choices, are written on every launch.
+registers no model provider and so pulls nothing. The provider and its models,
+with `/think` choices, are written on every launch. With no gateway running, a
+launch without arguments opens OpenClaw's local `chat`.
 
 AGY requires version 1.1.13 or newer for Gemini API-key and custom-endpoint
 support. llmman writes Gemini mode to its own stable settings directory at
@@ -550,14 +552,14 @@ Cline merges the Ollama provider into `~/.cline/data/settings/providers.json`
 and `globalState.json`, honouring `CLINE_DIR` like Cline does.
 
 `goose` launches the goose CLI and `goose-desktop` the desktop app, both
-with the same endpoint, model and key. Each is configured entirely through
-the environment goose reads in preference to its own config, so neither
-writes to `~/.config/goose` and your `goose configure` provider survives
-the launch. With one model to run, goose is told its window, where llmman
-knows one, in `GOOSE_CONTEXT_LIMIT` (and a hosted model's reply ceiling in
-`GOOSE_MAX_TOKENS`), unless you forward another `--model` after `--` or set
-the variable yourself; with a list, the provider file carries each model's
-window. `goose-desktop` is found on `PATH` as `goose-desktop` or
+with the same endpoint, model and key. Each is configured through the
+environment goose reads in preference to its own config, and a provider file
+for the models that is removed when the launch ends, so your `goose configure`
+provider survives the launch. With one model to run, goose is told its window,
+where llmman knows one, in `GOOSE_CONTEXT_LIMIT` (and a hosted model's reply
+ceiling in `GOOSE_MAX_TOKENS`), unless you forward another `--model` after `--`
+or set the variable yourself; with several, the provider file carries each
+model's window. `goose-desktop` is found on `PATH` as `goose-desktop` or
 `goose-gui`, otherwise in `/Applications` on macOS and, on Linux,
 `/usr/lib/goose` from the .deb or `/usr/lib/Goose` from the .rpm — the two
 packages differ in that capital alone. Windows ships as a zip with no
@@ -690,6 +692,7 @@ The modules, the extension points and how to add a dialect or a wire are in
 |---|---|
 | [docs/commands.md](docs/commands.md) | Every subcommand, one line each |
 | [docs/api.md](docs/api.md) | Every HTTP endpoint, and per-API notes |
+| [Python examples](examples/python/) | Chat, streaming, tool calls and embeddings with the OpenAI client |
 | [docs/aggregation.md](docs/aggregation.md) | Pooling several machines into one endpoint |
 | [docs/android.md](docs/android.md) | The Android app: install, what runs on the phone, building the APK |
 | [docs/backends.md](docs/backends.md) | llama.cpp, vLLM, SGLang, MLX, containers, and building from source |
@@ -705,6 +708,7 @@ The modules, the extension points and how to add a dialect or a wire are in
 | [docs/hub.md](docs/hub.md) | llmman-hub: the OCI and Hugging Face compatible registry, its on-disk format, protocol coverage, de-duplication, scanning, signing, operations and benchmarks |
 | [docs/scan.md](docs/scan.md) | `llmman scan`: every finding ID, what it checks, and its limits |
 | [docs/bench.md](docs/bench.md) | `llmman-bench`: the agent workload, and comparing engines fairly |
+| [docs/tuning.md](docs/tuning.md) | `llmman tune`: the fastest engine settings for a model on this machine, and sharing them |
 | [docs/metrics.md](docs/metrics.md) | The Prometheus `/metrics` families |
 | [docs/web-search.md](docs/web-search.md) | Web search for agents on local models, through a search service you choose |
 | [docs/library.md](docs/library.md) | The `gateway` feature: the library layer, its extension points, and how to add a dialect or a wire |

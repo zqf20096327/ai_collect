@@ -2,6 +2,8 @@
 
 [![GitHub](https://img.shields.io/badge/Project_Homepage-181717?logo=github)](https://github.com/fangvv/RTFD-Dataset) — [https://github.com/fangvv/RTFD-Dataset](https://github.com/fangvv/RTFD-Dataset)
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
 <p align="center">
   <img src="rtfd_preview.gif" alt="RTFD-Dataset 数据集预览动图" width="90%">
 </p>

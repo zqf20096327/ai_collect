@@ -8,13 +8,14 @@
 
 **Languages:** English · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md) · **[Website](https://photoshop-mcp.com/)**
 
+![Windows](https://img.shields.io/badge/Windows-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDJoOS41djkuNUgyek0xMi41IDJIMjJ2OS41aC05LjV6TTIgMTIuNWg5LjVWMjJIMnpNMTIuNSAxMi41SDIyVjIyaC05LjV6Ii8%2BPC9zdmc%2B)
+![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
 [![npm version](https://img.shields.io/npm/v/@alisaitteke/photoshop-mcp.svg)](https://www.npmjs.com/package/@alisaitteke/photoshop-mcp)
 [![GitHub release](https://img.shields.io/github/v/release/alisaitteke/photoshop-mcp?include_prereleases)](https://github.com/alisaitteke/photoshop-mcp/releases)
 [![Action Plan](https://img.shields.io/badge/Action%20Plan-beta-amber.svg)](docs/standalone-ui.md#action-plan-beta)
 [![Jev routing](https://img.shields.io/badge/Jev%20routing-opt--in-31A8FF.svg)](#new-instant-edits-with-jev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](https://www.typescriptlang.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey.svg)]()
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.alisaitteke%2Fphotoshop--mcp-purple.svg)](https://registry.modelcontextprotocol.io)
 [![MCP Toplist](https://mcptoplist.com/badge/io.github.alisaitteke%2Fphotoshop-mcp.svg)](https://mcptoplist.com/server/io.github.alisaitteke%2Fphotoshop-mcp)
 [![Website](https://img.shields.io/badge/website-photoshop--mcp-cyan.svg)](https://photoshop-mcp.com/)
@@ -27,6 +28,18 @@ does the clicking for you. Works with Cursor, Claude, or the built-in chat
 window. No code, no scripts, no IDE required.
 
 > **Note:** This is an unofficial, community-maintained project and is not affiliated with or endorsed by Adobe Inc.
+
+## What's new
+
+| Date | Version | What you get |
+| :-- | :-- | :-- |
+| **Dec 29** | 1.9 | Windows is about 3× faster, and Photoshop's own messages no longer stop the AI |
+| **Dec 29** | 1.8 | Whole folders in one go, cleaner cut-out edges, shapes, brush strokes, Camera Raw |
+| **Dec 23** | 1.7.40 | Generative Fill runs through Firefly's current command |
+| **Oct 1** | 1.7.31 | The Photoshop preview shows up inside the chat |
+| **Sep 28** | 1.7.23 | Instant edits with Jev, without an LLM call |
+
+[All changes](CHANGELOG.md)
 
 ## New: instant edits with Jev
 
@@ -69,16 +82,17 @@ Long scripts can run in the background while you check their progress.
 
 - ✂️ **Remove backgrounds** — subject isolated with a clean, editable mask
 - 👤 **Retouch portraits** — skin smoothing, tone fixes, dodge & burn setup
-- 🌐 **Export for web & social** — sRGB, sharpened, correctly sized for Instagram, X, and more
+- 🌐 **Export for web & social** — sRGB, sharpened, correctly sized for Instagram, X, and more; PNG, JPEG, WebP or AVIF
 - 🎞️ **Make carousels** — split one wide design into seamless, numbered slides
 - 💧 **Watermark in bulk** — a whole folder of photos in one go, originals untouched
 - 🗂️ **Work in batches** — cut out, resize and export a folder of images, save layers as PNGs, rename many layers at once
 - ☀️ **Correct photos** — light, white balance, haze and noise, camera RAW folders included
+- 🧱 **Stack photos** — combine shots of one scene to remove passers-by or reduce noise
 - 🔷 **Draw and shape** — editable buttons, arrows and lines, brush strokes, liquify-style reshaping
 - 🎨 **Color grade & more** — film looks, sky replacement, generative fill (Adobe account required)
 - ⏪ **Stay safe** — every multi-step "recipe" is a single undo step in Photoshop
 
-Under the hood: 143 tools (126 atomic + 17 one-step recipes) — full list in
+Under the hood: 144 tools (127 atomic + 17 one-step recipes) — full list in
 [`docs/available-tools.md`](docs/available-tools.md).
 
 ## Try saying
@@ -169,6 +183,13 @@ Or add this to your MCP client's config (Cursor, Claude Desktop, …):
 }
 ```
 
+### On Windows
+
+The AI works in Photoshop in the background while you use another window. Photoshop's
+own messages with a single button are closed for you, and the AI tells you what they
+said. Anything that needs a decision, such as a save prompt, waits for you. The Home
+screen goes away when you ask for it: "hide the Photoshop Home screen".
+
 ## How it works
 
 1. **You type** what you want in plain language.
@@ -180,7 +201,7 @@ next. Common fixes: [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 ## Documentation
 
-- [Available tools](docs/available-tools.md) — all 143 tools with parameters
+- [Available tools](docs/available-tools.md) — all 144 tools with parameters
 - [Standalone UI](docs/standalone-ui.md) — providers, auth modes, Action Plan, security
 - [Prompt layer](docs/prompt-layer.md) — prompt templates and recipes
 - [Architecture](docs/architecture.md) — how the bridge works under the hood

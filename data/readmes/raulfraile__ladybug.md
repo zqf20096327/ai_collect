@@ -1,10 +1,24 @@
-# Ladybug
+<p align="center">
+  <img src="doc/images/logo.svg" width="128" height="128" alt="">
+</p>
+
+<h1 align="center">Ladybug</h1>
+
+<div align="center">
+
+[![Latest version](https://img.shields.io/packagist/v/raulfraile/ladybug)](https://packagist.org/packages/raulfraile/ladybug)
+[![Downloads](https://img.shields.io/packagist/dt/raulfraile/ladybug)](https://packagist.org/packages/raulfraile/ladybug/stats)
+[![PHP version](https://img.shields.io/packagist/dependency-v/raulfraile/ladybug/php)](https://packagist.org/packages/raulfraile/ladybug)
+[![Tests](https://github.com/raulfraile/ladybug/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/raulfraile/ladybug/actions/workflows/tests.yml)
+
+</div>
 
 Simple PHP variable dumper: a readable replacement for `var_dump()` and `print_r()`.
 
 - HTML, console and plain text output, chosen automatically
 - JSON and XML exports
 - Token-efficient exports (TOON and a compact notation) to paste dumps into AI tools
+- Hides passwords, tokens and other secrets, and cuts very long values
 - Custom inspectors for your own classes
 - No dependencies, no configuration
 
@@ -36,6 +50,13 @@ echo $dumper->dump($var);
 
 See the [documentation](doc/usage.md) for all the helpers, formats and options, and the
 [examples](examples). If you come from version 1, read the [upgrade guide](UPGRADE-2.0.md).
+
+## Frameworks
+
+- **Symfony:** [LadybugBundle](https://github.com/raulfraile/LadybugBundle) adds dumps in Twig and a panel in the profiler
+- **Laravel:** [ladybug-laravel](https://github.com/raulfraile/ladybug-laravel) shows only the relevant data of Eloquent
+  models and collections, and adds `@ld` to Blade
+- **Slim, CakePHP, Yii and others:** the helpers work directly. See [how to use them](doc/frameworks.md)
 
 ## Dumping for AI tools
 

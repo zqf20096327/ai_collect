@@ -1267,7 +1267,7 @@ The default OpenAI-compatible base URL is `https://droprouter.com/v1`; set `DROP
 </details>
 <details><summary>Flatkey</summary>
 
-Set `FLATKEY_API_KEY` and select `provider="flatkey"` for chat completions via [Flatkey](https://flatkey.ai/?utm_source=github&utm_medium=link&utm_campaign=own_npcpy), an OpenAI-compatible API with one key for DeepSeek, GLM, Qwen, Kimi, Gemini and other models. The default model is `deepseek-v4-1-flash-1214`; other plain IDs from the [models page](https://flatkey.ai/models) include `glm-5.4`, `qwen4-max` and `gemini-3.8-flash`.
+Set `FLATKEY_API_KEY` and select `provider="flatkey"` for chat completions via [Flatkey](https://flatkey.ai/?utm_source=github&utm_medium=link&utm_campaign=own_npcpy), an AI infrastructure platform with one API key for image (Nano Banana 3, GPT Image), video (Seedance, Kling) and text models. With this provider, npcpy uses the text models. The default model is `deepseek-v4-1-flash-1214`; other plain IDs from the [models page](https://flatkey.ai/models) include `glm-5.4`, `qwen4-max` and `gemini-3.8-flash`.
 
 ```python
 from npcpy.llm_funcs import get_llm_response
@@ -1536,6 +1536,10 @@ Set `UBERLLM_API_KEY` and use `provider="uberllm"` with a `vendor/model` ID from
 
 ```python
 response = get_llm_response("Say hello in one short sentence.", model="deepseek/deepseek-v4.1-flash", provider="uberllm")
+print(response["response"])
+```
+
+</details>
 <details><summary>Standard Compute</summary>
 
 Set `STANDARDCOMPUTE_API_KEY` and use `provider="standardcompute"`. The model `StandardCompute` is routed: each request goes to the cheapest enabled model that can handle it, with automatic fallback. To pin a model, use any ID from the public model list (`GET https://api.stdcmpt.com/v1/models`), for example `deepseek/deepseek-v4.1-flash` or `z-ai/glm-5.3`. Requests go to the OpenAI-compatible Base URL `https://api.stdcmpt.com/v1`; set `STANDARDCOMPUTE_API_URL` to override it. Keys are created at [standardcompute.com](https://standardcompute.com/?utm_source=npcpy).
@@ -1546,6 +1550,20 @@ print(response["response"])
 ```
 
 </details>
+<details><summary>Voight</summary>
+
+Set `VOIGHT_API_KEY` and select `provider="voight"` for chat completions via [Voight](https://voight.xyz), a prepaid OpenAI-compatible API for Qwen, GLM, Gemini, gpt-oss and other models.
+
+```python
+from npcpy.llm_funcs import get_llm_response
+
+response = get_llm_response("Say hello in one short sentence.", provider="voight", model="qwen/qwen3.8-27b")
+print(response["response"])
+```
+
+The default OpenAI-compatible base URL is `https://gateway.voight.xyz/v1`; set `VOIGHT_API_URL` to override it. Explicit `api_url` and `api_key` arguments take precedence. See the [docs](https://docs.voight.xyz/gateway/quickstart) and [models page](https://voight.xyz/models).
+
+</details>
 <details><summary>WorldRouter</summary>
 
 Set `WORLDROUTER_API_KEY` and use `provider="worldrouter"` with a model ID from WorldRouter's model list (`GET https://inference-api.worldrouter.ai/v1/models` with your key), for example `claude-opus-5-5:value-lite` (default; the `:value-lite` suffix selects one of WorldRouter's pricing routes for the same model), `deepseek-v4-flash`, `glm-5.3` or `kimi-k3`. Requests go to the OpenAI-compatible Base URL `https://inference-api.worldrouter.ai/v1`; set `WORLDROUTER_API_URL` to override it. Usage is prepaid and billed per token; per-model prices are on the [model list](https://router.worldclaw.ai/models) and keys are created at [router.worldclaw.ai](https://router.worldclaw.ai).
@@ -1554,6 +1572,21 @@ Set `WORLDROUTER_API_KEY` and use `provider="worldrouter"` with a model ID from 
 response = get_llm_response("Say hello in one short sentence.", model="claude-opus-5-5:value-lite", provider="worldrouter")
 print(response["response"])
 ```
+
+</details>
+
+<details><summary>Xindu</summary>
+
+[Get API key](https://xindu.xyz) and set `XINDU_API_KEY`. Select `provider="xindu"` for OpenAI-compatible chat completions. The default model is `gpt-6.3-astra`.
+
+```python
+from npcpy import get_llm_response
+
+response = get_llm_response("Say hello in one short sentence.", provider="xindu")
+print(response["response"])
+```
+
+The default base URL is `https://xindu.xyz/v1`. Set `XINDU_API_URL` to override it. Explicit `api_key` and `api_url` arguments take precedence. With a key configured, `get_locally_available_models` queries `GET /v1/models` unless airplane mode is enabled.
 
 </details>
 

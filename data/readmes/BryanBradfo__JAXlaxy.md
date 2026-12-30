@@ -125,7 +125,7 @@ Every entry has a **health indicator** — 🟢 Active · 🟡 Stable · 🔴 Le
 
 ### 🔭 Cosmology & Astrophysics
 
-* 🟢 **[jax-cosmo](https://github.com/DifferentiableUniverseInitiative/jax_cosmo)**: Differentiable cosmology — end-to-end gradients through large-scale-structure likelihoods. <img src="https://img.shields.io/github/stars/DifferentiableUniverseInitiative/jax_cosmo?style=social" align="center">
+* 🟡 **[jax-cosmo](https://github.com/DifferentiableUniverseInitiative/jax_cosmo)**: Differentiable cosmology — end-to-end gradients through large-scale-structure likelihoods. <img src="https://img.shields.io/github/stars/DifferentiableUniverseInitiative/jax_cosmo?style=social" align="center">
 * 🟢 **[astronomix](https://github.com/leo1200/astronomix)**: Differentiable (magneto)hydrodynamics for astrophysics — simulate galaxy-scale flows with autograd. <img src="https://img.shields.io/github/stars/leo1200/astronomix?style=social" align="center">
 * 🟢 **[exojax](https://github.com/HajimeKawahara/exojax)**: Automatically differentiable spectrum modelling of exoplanets and brown dwarfs. <img src="https://img.shields.io/github/stars/HajimeKawahara/exojax?style=social" align="center">
 

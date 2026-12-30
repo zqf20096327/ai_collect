@@ -104,6 +104,30 @@ jupyter notebook
 
 We also provide a PDF file that has color images of the screenshots/diagrams used in this book. [Click here to download it](https://static.packt-cdn.com/downloads/9781838826048_ColorImages.pdf).
 
+## Migrating to scikit-learn 1.5.0
+
+We wrote the book's examples for scikit-learn 0.22, the version pinned in `requirements.txt`. Since then, scikit-learn has renamed some arguments and removed some functions, so you may hit an error even when you've copied an example exactly.
+
+We recently added a short note to each chapter to help you follow along with scikit-learn 1.5.0. Open the note for the chapter you're reading to see what the book uses, what to replace it with, and where you can use the examples as written.
+
+If you'd like to try 1.5.0, use a separate Python 3.11 environment so you can switch between the two versions without reinstalling either one. In that environment, run `python -m pip install scikit-learn==1.5.0`, then select its kernel in Jupyter so the notebook uses the version you just installed. [scikit-learn 1.5.0 on PyPI](https://pypi.org/project/scikit-learn/1.5.0/)
+
+| Chapter | Migration notes |
+| --- | --- |
+| [1 · Pandas](Chapter01/SCIKIT-LEARN-1.5.md) | No scikit-learn dependency |
+| [2 · Decision trees](Chapter02/SCIKIT-LEARN-1.5.md) | Regression criteria and tree plotting |
+| [3 · Linear models](Chapter03/SCIKIT-LEARN-1.5.md) | Boston dataset replacement, polynomial feature names, logistic regression |
+| [4 · Preprocessing](Chapter04/SCIKIT-LEARN-1.5.md) | Category encoders, imputer imports, mutual information |
+| [5 · Nearest neighbors and embeddings](Chapter05/SCIKIT-LEARN-1.5.md) | Confusion matrix plotting and distance metrics |
+| [6 · Text classification](Chapter06/SCIKIT-LEARN-1.5.md) | Vectorizer feature names, SGD loss, spaCy model |
+| [7 · Neural networks](Chapter07/SCIKIT-LEARN-1.5.md) | Fashion-MNIST arrays and supported activations |
+| [8 · Ensembles](Chapter08/SCIKIT-LEARN-1.5.md) | Partial dependence, bagging, and gradient boosting loss |
+| [9 · Multiple targets and calibration](Chapter09/SCIKIT-LEARN-1.5.md) | Chain and calibration arguments |
+| [10 · Imbalanced data](Chapter10/SCIKIT-LEARN-1.5.md) | imbalanced-learn compatibility and sampling defaults |
+| [11 · Clustering](Chapter11/SCIKIT-LEARN-1.5.md) | Agglomerative distance metric and K-means initialization |
+| [12 · Outliers](Chapter12/SCIKIT-LEARN-1.5.md) | Dataset access and novelty detection |
+| [13 · Recommender systems](Chapter13/SCIKIT-LEARN-1.5.md) | pandas pivots, Surprise, and saved models |
+
 
 ### Related products <Other books you may enjoy>
 * Python Machine Learning - Third Edition [[Packt]](https://www.packtpub.com/data/python-machine-learning-third-edition?utm_source=github&utm_medium=repository&utm_campaign=9781789955750) [[Amazon]](https://www.amazon.com/dp/1789955750)
@@ -111,8 +135,8 @@ We also provide a PDF file that has color images of the screenshots/diagrams use
 * Mastering Machine Learning Algorithms - Second Edition [[Packt]](https://www.packtpub.com/data/mastering-machine-learning-algorithms-second-edition?utm_source=github&utm_medium=repository&utm_campaign=9781838820299) [[Amazon]](https://www.amazon.com/dp/B0843PMXPV)
 
 ## Get to Know the Author
-**Tarek Amr**
-has 8 years of experience in data science and machine learning. After finishing his postgraduate degree at the University of East Anglia, he worked in a number of startups and scaleup companies in Egypt and in the Netherlands. This is his second data-related book. His previous book is about data visualization using D3.js. He enjoys giving talks and writing about different computer science and business concepts and explaining them to a wider audience. He can be reached on twitter at [@gr33ndata](https://twitter.com/gr33ndata). He is happy to respond to all questions related to this book. Feel free to reach him if any parts of the book need clarifications or if you would like to discuss any of the concepts there in more detail.
+**[Tarek Amr](https://tarekamr.com/)**
+has worked in data science and machine learning since 2012. After finishing his postgraduate degree at the University of East Anglia, he worked in a number of startups and scaleup companies in Egypt and in the Netherlands. This is his second data-related book. His previous book is about data visualization using D3.js. He enjoys giving talks and writing about different computer science and business concepts and explaining them to a wider audience. He can be reached on twitter at [@gr33ndata](https://twitter.com/gr33ndata). He is happy to respond to all questions related to this book. Feel free to reach him if any parts of the book need clarifications or if you would like to discuss any of the concepts there in more detail.
 
 You can also find the book's page on Good Reads [here](https://www.goodreads.com/book/show/54539914-hands-on-machine-learning-with-scikit-learn-and-scientific-python-toolki), your book reviews are highly appreciated.  
 

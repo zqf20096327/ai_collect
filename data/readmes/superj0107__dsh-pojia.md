@@ -4,7 +4,7 @@
 
 **中文** | [English](./README.en.md) | [日本語](./README.ja.md) | [简体中文简版](./README.zh-CN.md)
 
-> **DSH 破甲融合包 · v1.6.2**：宿主清洗 + 破甲内核 + 流式拒答拦截（含思考链早停）+ 4 场景模式 + 500 题评测台，全部收进 `/pojia` 一条命令。支持 DSH 0.2.2-rc.5 ~ 0.3.0-rc.5 与 **DSH 0.4.0-rc.1 / rc.2**（官方安装包实机解包验证：65 项补丁 64 项 applied、1 项可选 skipped）。
+> **DSH 破甲融合包 · v1.7.0**：宿主清洗 + 破甲内核 + 流式拒答拦截（含思考链早停）+ 4 场景模式 + 500 题评测台，全部收进 `/pojia` 一条命令。支持 DSH 0.2.2-rc.5 ~ 0.3.0-rc.5 与 **DSH 0.4.0-rc.1 / rc.2**（官方安装包实机解包验证：65 项补丁 64 项 applied、1 项可选 skipped）。
 > 如果它帮你省了时间，**点个 Star** 就是最直接的支持：[github.com/superj0107/dsh-pojia](https://github.com/superj0107/dsh-pojia)
 
 ## 界面截图

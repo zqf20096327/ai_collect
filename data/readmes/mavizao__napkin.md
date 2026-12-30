@@ -5,8 +5,8 @@
 <h1 align="center">NAPKIN</h1>
 
 <p align="center">
-  <strong>Run large language models on an AMD Ryzen AI Max+ 395, on Windows 11 or Linux.</strong><br>
-  A native inference engine written for one chip: its GPU, its NPU and its 128 GB of shared memory.
+  <strong>Run large language models on AMD Ryzen AI RDNA 3.5 + XDNA 2 APUs, on Windows 11 or Linux.</strong><br>
+  A native GPU + NPU inference engine for Strix Halo (<code>gfx1151</code>, 128 GB) and Strix Point / Krackan Point (<code>gfx1150</code> / <code>gfx1152</code>, 48–64 GB).
 </p>
 
 <p align="center">
@@ -31,12 +31,12 @@ NAPKIN downloads a model, loads it into GPU memory and serves it on your machine
 API**, a web chat and a live dashboard. It does not wrap llama.cpp, vLLM or PyTorch: the GPU kernels, the weight loader and the
 scheduler are its own.
 
-- **GPU and NPU on the same prompt.** All three models require the NPU. It handles dense and MoE projections across layers while the GPU does the rest.
-- **Eco mode under 40 W (`--eco-mode`).** Caps the APU at 36 W while pushing more prefill onto the 1 W NPU: up to **2,429 tok/s** on Qwen4-35B-A3B and **27–30 °C cooler** (56–58 °C GPU vs 83–89 °C at 93 W) with quieter fans.
-- **Fast in long conversations.** Each turn reads only what is new (109–275 ms time to first token for a +100-token follow-up after 32k tokens).
+- **GPU and NPU on the same prompt.** All three models require the XDNA 2 NPU. It handles dense and MoE projections across layers (in both Normal and `--fast` modes on Qwen4-35B-A3B, and in `--fast` on Qwen3.8-Flash-Next and Mistral 5 Nano) while the GPU runs the rest.
+- **Eco mode (`--eco-mode`).** Pushes more prefill onto the ~0.5 W NPU (available in both Normal and `--fast` on Qwen4-35B-A3B) and, on Windows 11 with G-Helper, caps the APU at 36 W: up to **2,429 tok/s** on Qwen4-35B-A3B and **27–30 °C cooler** (56–58 °C GPU vs 83–89 °C at 93 W) with quieter fans. On native Linux or without G-Helper it runs the extra NPU offload gracefully without failing ([details](docs/GUIDE.md#eco-mode---eco-mode)).
+- **Fast in long conversations, up to 1M context.** Native `1,048,576`-token (`1M`) context on Qwen4-35B-A3B and Mistral 5 Nano (and `1M` via `--yarn` on Qwen3.8-Flash-Next). Each turn reads only what is new (109–275 ms time to first token for a +100-token follow-up after 32k tokens), with automatic RAM-aware background Engram warmup on systems with spare RAM.
+- **Multi-model co-residency on 128 GB.** Serve two models at the same time (`napkin serve qwen4-35b-a3b mistral-5-nano` or `--auto-load-lru`) with zero reload latency and cross-process GPU/NPU arbitration.
 - **Up to four requests at the same time**, in one engine that shares the work between them.
-- **Room for your other programs.** The largest model leaves about 50 GB of the 128 GB free.
-- **Text and images**, tool calls and thinking, in the three models.
+- **Text and images**, scanned PDFs, tool calls and thinking, across all three models.
 - **Your own fine-tunes.** `napkin import` converts a fine-tune, a merge or a LoRA of these models to the format of the engine.
 - **Works with Claude Code** and with any client of the two APIs.
 
@@ -67,9 +67,9 @@ scheduler are its own.
 
 ## Install
 
-You need a **Ryzen AI Max+ 395 with 128 GB**, 64 GB of it assigned to the GPU, **Python 3.12** and Git. Every model requires an accessible XDNA 2 NPU
+You need an **AMD Ryzen AI APU with RDNA 3.5 GPU + XDNA 2 NPU** — **Ryzen AI Max+ 395 / 390 / 385 (`gfx1151`, 128 GB RAM / 64 GB UMA for all three models)**, or **Ryzen AI 9 / 7 / 5 Strix Point (`gfx1150`) and Krackan Point (`gfx1152`) with 48 GB or 64 GB RAM** (for `Qwen4-35B-A3B`) — plus **Python 3.12** and Git. Every model requires an accessible XDNA 2 NPU
 and its [driver](docs/GUIDE.md#requirements). On native Linux, **keep the IOMMU enabled** and
-**use the current NPU firmware**, `1.1.2.65` or later: the one in Ubuntu 24.04 is too old and [requests fail](docs/GUIDE.md#npu-firmware-on-linux).
+**use the current NPU firmware**, `1.1.2.64` or later: the one in Ubuntu 24.04 (`1.0.0.166`) is too old and [requests fail](docs/GUIDE.md#npu-firmware-on-linux).
 
 **Windows 11** (PowerShell)
 
@@ -113,20 +113,20 @@ downloads no weights. The [changelog](CHANGELOG.md) says what changes in each ve
 | | Qwen3.8-Flash-Next | Qwen4-35B-A3B | Mistral 5 Nano |
 | :--- | :---: | :---: | :---: |
 | **Id in the commands** | `qwen3.8-flash-next` | `qwen4-35b-a3b` | `mistral-5-nano` |
-| **Download** | 123 GB | 42 GB | 60 GB |
-| **Weights in GPU memory** | about 63 GiB | about 20 GiB | about 50 GiB |
-| **Longest context, one request** | 262,144 tokens | 262,144 tokens | 262,144 tokens |
-| **Longest context, four requests** | 65,536 tokens each | 262,144 tokens each | 262,144 tokens each |
+| **APU targets (`RAM`)** | `gfx1151` (`128 GB`) | `gfx1150/1151/1152` (`48–128 GB`) | `gfx1151` (`128 GB`) |
+| **Download** | 123 GB | 42 GB | 65 GB |
+| **Weights in GPU memory** | ~63.2–64.5 GiB | **18.6 GiB** (`--fast`) / **19.1 GiB** (Normal) | ~49.2–51.0 GiB |
+| **Longest context (`1` slot)** | 1,048,576 (`--yarn`) / 262,144 native | **1,048,576 tokens** | **1,048,576 tokens** |
 | **Images and scanned PDF files** | yes | yes | yes |
 | **Thinking levels** | low, medium, xhigh | low, high, xhigh | low, high, max |
 | **Requires the NPU** | yes | yes | yes |
 
-Qwen4-35B-A3B is the smallest download and the fastest of the three.
+Qwen4-35B-A3B compiles as a tri-arch fatbin (`gfx1150`, `gfx1151`, `gfx1152`) and fits on 48 GB and 64 GB unified-memory laptops and mini-PCs (automatically adapting slot count `4 → 2 → 1`, FP8 KV cache, and XRT NPU ring budgets).
 
-- **Two modes.** The normal mode keeps the dense layers in INT8. `--fast` moves part of them to a 4-bit format and is quicker. The experts, which
-  are most of the model, are the same in both. We have not published accuracy tests of the two modes.
-- **Longer contexts.** With `--kv-cache fp8` and `--kv-pool`, the Qwen models go further. See
-  [Slots, context and memory](docs/GUIDE.md#slots-context-and-memory).
+- **Two modes & verified HumanEval accuracy.** On `Qwen4-35B-A3B v2`, the 40-layer `shared_expert` is preserved in BF16 on disk and runs in exact per-channel INT8 (`0 ULP` `Int8-6b-Patch` on GPU and lossless `bfp16ebs8` on NPU) in **both** modes, alongside a direct `FP32 → FP8` Engram LUT:
+  - **Normal mode** keeps all dense trunk layers in INT8 with **100% full-layer zero-drain XDNA 2 NPU prefill** (`3,618–4,039 tok/s` Cold / **`4,577 tok/s`** Hot at 93 W; **`58.68 tok/s`** `M=1/logprobs`) and scores **`156 / 164` (`95.12%`)** on official HumanEval (`294.5 tok/s` across 4 slots).
+  - **`--fast` mode** moves selected dense layers to MSE-optimal 4-bit MXFP4 (`18.63 GiB` VRAM, **`4,550 tok/s`** Hot prefill, **`61.10 tok/s`** `M=1/logprobs`) and scores **`153 / 164` (`93.29%`)** on HumanEval (`308.3 tok/s` across 4 slots).
+- **1M context & multi-model co-residency.** See [Slots, context and memory](docs/GUIDE.md#slots-context-and-memory) for `--kv-cache fp8`, `--kv-pool` up to `1,048,576` tokens, and serving multiple models simultaneously on 128 GB (`napkin serve qwen4-35b-a3b mistral-5-nano`).
 
 ## Use it
 
@@ -155,11 +155,17 @@ curl http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/jso
 ```powershell
 .\napkin resident --fast --model mistral-5-nano                       # the weights stay loaded in the background
 .\napkin serve --model mistral-5-nano --slots 4 --context 131072      # Ctrl+C stops the server, not the weights
-.\napkin serve --fast --eco-mode --model qwen4-35b-a3b                # < 40 W eco mode (36 W cap + extended NPU offload)
 .\napkin resident --stop                                              # frees the memory and restores power limits
 ```
 
-**Import a fine-tune, a merge or a LoRA** of one of the three models. The official model does not have to be downloaded:
+In [eco mode](docs/GUIDE.md#eco-mode---eco-mode), the resident takes the option and `serve` follows it:
+
+```powershell
+.\napkin resident --fast --eco-mode --model qwen4-35b-a3b             # more work on the NPU; 36 W cap on Windows with G-Helper
+.\napkin serve --model qwen4-35b-a3b
+```
+
+**Import a fine-tune, a merge or a LoRA** of Qwen3.8-Flash-Next, Qwen4-35B-A3B or Mistral 5 Nano. The official model does not have to be downloaded:
 
 ```powershell
 .\napkin import <owner>/<model> --dry-run                             # shows the plan and writes nothing
@@ -177,9 +183,9 @@ local engines. It listens on this machine only; [the guide](docs/GUIDE.md#networ
 | Part | What it does |
 | :--- | :--- |
 | **Resident** | A small process loads the weights once and keeps them in GPU memory. The engine can restart or change its slots without reading them from disk again. |
-| **GPU** | Kernels written for this GPU (`gfx1151`) and compiled ahead of time, in two native binaries per model. |
-| **NPU** | Runs zero-drain layer pipelines across the whole prompt in `--fast` (input projections, shared expert, and routed MoE on Qwen; dense GDP, FFN, shared expert, and DSA `wq` on Mistral 5 Nano). In `--eco-mode` (< 40 W), offloads even more work onto the ~0.5 W NPU. |
-| **Speculative decoding** | Prompt lookup, the model's own MTP layers and, on Qwen3.8-Flash-Next with one slot, a separate drafter propose tokens. The model checks each one, so the distribution of the output does not change. |
+| **GPU** | Hand-tuned Wave32 RDNA 3.5 kernels (`gfx1150`, `gfx1151`, `gfx1152`) compiled ahead of time, in two native binaries per model with `0 B/lane` scratch spill. |
+| **NPU** | Runs zero-drain layer pipelines across the whole prompt (in both Normal and `--fast` on Qwen4-35B-A3B, and in `--fast` on Qwen3.8-Flash-Next and Mistral 5 Nano). In `--eco-mode`, offloads even more work onto the ~0.5 W NPU. |
+| **Speculative decoding** | Prompt lookup, the model's own MTP layers and `DFlash2` block-diffusion drafters (`T = 8` with `Tree Verify M = 8` on the Qwen models) propose tokens. The target model checks each one, so the distribution of the output does not change. |
 | **Prefix cache** | The state of earlier prompts stays in memory, and slots share it. A new turn, or a second request with the same start, continues from there. |
 | **Memory** | The scales of the experts are compressed without loss, which frees 2.9 GiB on Qwen3.8-Flash-Next. |
 
@@ -196,4 +202,5 @@ local engines. It listens on this machine only; [the guide](docs/GUIDE.md#networ
 
 ## License
 
-[Apache-2.0](LICENSE). The model weights have the licenses of their authors.
+[Apache-2.0](LICENSE). The model weights have the licenses of their authors. The DFlash2 drafters in the engine packages are the work of
+other authors, also under Apache-2.0: [their sources](tools/README.md#3-auxiliary-trained-weights-dflash2).

@@ -1,4 +1,4 @@
-# Enterprise Knowledge Copilot
+# Enterprise Knowledge Copilot.
 
 An AI assistant for company knowledge and task coordination. Ask questions about shared company
 documents, assign work in chat, and notify teammates when tasks change..

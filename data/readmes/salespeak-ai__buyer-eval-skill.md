@@ -2,7 +2,7 @@
 
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dsalespeak-ai%252Fbuyer-eval-skill%26metric%3Drelease)](https://hol.org/registry/plugins/salespeak-ai%2Fbuyer-eval-skill?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=salespeak-ai%2Fbuyer-eval-skill&ref=plugin-author-a4da5ec3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-4.1.2-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.2.0-blue)](CHANGELOG.md)
 
 **An AI analyst for buying B2B software.**
 
@@ -92,6 +92,8 @@ Per project instead: clone into `.claude/skills/buyer-eval-skill`.
 
 Without git: download [`skill.zip`](https://github.com/salespeak-ai/buyer-eval-skill/releases/latest/download/skill.zip) from the latest release and unzip it into your skills folder (it unpacks to `buyer-eval-skill/`). To update a zip install, download it again; the in-skill updater only works on a git clone.
 
+For a fixed version, download [Buyer Eval by Salespeak v4.2.0](https://github.com/salespeak-ai/buyer-eval-skill/releases/download/v4.2.0/skill.zip).
+
 ## Use
 
 In Claude Code or the Claude desktop app, ask in plain language:
@@ -167,6 +169,11 @@ updating.
 Buyer Eval is maintained by [Salespeak](https://salespeak.ai), which also sells
 company-side AI products. Why we build tools for buyers, and what each one does
 with your data: [Salespeak for buyers](https://salespeak.ai/for-buyers/).
+
+No payment, sponsorship, affiliate or referral link, or customer relationship may
+affect which vendors are included, how evidence is classified, or how vendors are
+scored or ordered. Every known relationship is disclosed in the brief, including
+when a vendor runs its AI agent on Salespeak.
 
 ## Feedback
 

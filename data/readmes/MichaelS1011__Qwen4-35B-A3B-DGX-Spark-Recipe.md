@@ -710,6 +710,91 @@ new prompt tokens. Our client's timeout (Qoder's `firstPayloadTimeoutMs`) was at
 long timeout is that a truly hung request is reported later — at 600 s and a
 prefill maximum of 168 s there is enough margin.
 
+### 7.7 Klinke: an optional compatibility layer in front of the lane (Qoder)
+
+`llama-server` speaks the OpenAI API. Real agent clients such as Qoder still
+send things that either get rejected with HTTP 400 or waste work: different
+names for the reasoning level, `reasoning_content` instead of
+`reasoning_effort`, long tool definitions even on internal helper requests
+(suggestions, titles, review), image URLs instead of data URLs, their own
+context counter, and several heavy streams at once. **Klinke** is a single
+Python file with no third-party dependencies that sits in front of port 8000:
+one entrance, the same behaviour for every program. It is optional — the
+server runs unchanged without it.
+
+The repository contains [`klinke.py`](klinke.py) and
+[`klink-lane.service`](klink-lane.service).
+
+What it does (configured only through environment variables):
+
+- **Reasoning level & budget:** sets `REASONING_STUFE`, translates unknown
+  values (Qwen4's template has no `medium` → becomes `high`, budget stays
+  6144), caps the thinking phase (`BUDGETS`) and enforces a minimum level for
+  agent turns with tools (`MINDEST_STUFE`).
+- **`reasoning_content`:** mirrors `delta.reasoning` into
+  `delta.reasoning_content` as well, so clients that only know the DeepSeek
+  convention lose nothing.
+- **Token and context limits:** minimum budget `MIN_BUDGET`, cap `TOKENS_CAP`;
+  a context emergency brake at `KONTEXT_HART` tokens, with `TOKENIZE=1`
+  counting exactly via the llama-server `/tokenize` endpoint (fallback:
+  2.65 characters per token). That way the brake bites at 260k, not at ~360k.
+- **Model name:** maps `LANE_ALIASES` onto `LANE_MODEL`.
+- **Internal helper requests:** recognises Qoder's suggestion, review, title
+  and text-only requests, strips tools and thinking and keeps only the last
+  text messages (`HILFS_BUDGET`, `HILFS_MAX`) — saving 100k+ cold prefill
+  tokens per request.
+- **Images:** fetches allow-listed Qoder image URLs (`BILD_HOSTS`,
+  `BILD_MAX_BYTES`) and embeds them as data URLs.
+- **Heavy agent streams:** optional FIFO gate (`SINGLE_FLIGHT=1`,
+  `SINGLE_FLIGHT_MAX_WAIT`). Our live unit sets `0`: the gate does not wait and
+  lets requests run in parallel at once. The gate logic is tested (two heavy
+  streams back to back: 0.74 s / 1.49 s); whether decode tok/s per task rises
+  through it was only a hypothesis and is **not measured**.
+- **Small safety rules:** loop guard (`LOOP_GUARD`), temperature cap for agent
+  turns (`AGENT_TEMP_MAX`), shorter handover summaries (`VERDICHTUNG_KURZ`).
+  It passes the client's `Authorization` header through unchanged; it has no
+  key of its own.
+
+**It does not make the model faster** (tok/s comes from the flags in §4–6).
+It prevents avoidable failures, retries and wasted tokens and is the layer we
+actually ran Qoder through. Counters are at `GET /stats`.
+
+Install (the engine must be running on `:8000`, §9 steps 1–4):
+
+```bash
+cd ~/qwen4-gb10-rezept
+cp klink-lane.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now klink-lane
+curl -s localhost:8180/health          # {"status":"ok"}
+curl -s localhost:8180/v1/models       # Qwen4-35B-A3B
+```
+
+Then point the client (e.g. Qoder) at base URL `http://<host>:8180/v1` with
+model `Qwen4-35B-A3B`. Note: Klinke listens on `0.0.0.0:8180` and has **no key
+of its own** — run it only on a trusted LAN or behind a firewall. The main
+variables of the unit:
+
+| Variable | Live value | Meaning |
+|---|---|---|
+| `KLINK_PORT` | `8180` | port of the layer (upstream default `8180`) |
+| `LANE_BASE` | `http://127.0.0.1:8000` | llama-server behind it |
+| `LANE_MODEL` | `Qwen4-35B-A3B` | canonical model name |
+| `LANE_ALIASES` | `Qwen4-35B-A3B,qwen4-35b-a3b` | accepted client names |
+| `REASONING_STUFE` | `high` | default reasoning level when the client sends none |
+| `MINDEST_STUFE` | `low` | minimum level for agent turns with tools |
+| `MIN_BUDGET` | `768` | minimum output budget |
+| `TOKENS_CAP` | `32768` | cap for `max_tokens` |
+| `KONTEXT_HART` | `260000` | context brake in tokens |
+| `TOKENIZE` | `1` | exact count via `/tokenize` instead of a heuristic |
+| `SINGLE_FLIGHT` / `SINGLE_FLIGHT_MAX_WAIT` | `1` / `0` | gate for heavy streams (0 = immediate overflow) |
+| `AGENT_TEMP_MAX` | `0.85` | temperature cap for agent turns |
+| `BILD_HOSTS` | (Qoder OSS host) | allow-listed hosts for image URLs |
+| `FALLBACK_BASE` | empty | optional second lane if the main lane is unreachable |
+
+All other variables and their defaults are at the top of `klinke.py`
+(`TOOL_STRIP`, `LOOP_GUARD`, `HILFS_BUDGET`, `VERDICHTUNG_*`, …).
+
 ---
 
 ## 8. How it compares: vLLM, Basalt, and what the gap really is
@@ -902,6 +987,10 @@ curl -s localhost:8000/v1/models
 curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' \
   -d '{"model":"Qwen4-35B-A3B","messages":[{"role":"user","content":"Say only: ok"}],"max_tokens":8}'
 ```
+
+For Qoder as the client, the optional Klinke layer goes in front (§7.7):
+install `klink-lane.service` and point the client base URL at
+`http://<host>:8180/v1`.
 
 ### Code or prose: which unit to enable
 

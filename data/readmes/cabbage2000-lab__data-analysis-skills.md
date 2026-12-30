@@ -1,14 +1,21 @@
 # data-analysis-skills: Turn data files into analysis reports that tell a story
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![status](https://img.shields.io/badge/status-v0.18-blue)
+[![Release v0.19.0](https://img.shields.io/badge/release-v0.19.0-blue)](https://github.com/cabbage2000-lab/data-analysis-skills/releases/tag/v0.19.0)
 ![host](https://img.shields.io/badge/host-Claude%20Code%20%7C%20Codex%20%7C%20WorkBuddy-grey)
 
 **English** | [简体中文](README.zh-CN.md)
 
-This is an **Agent Skill** for data analysis — one package installs into [Claude Code](https://claude.com/claude-code), the [Codex CLI](https://developers.openai.com/codex/cli), WorkBuddy and other coding agents, instead of being tied to any single one. Hand it a data file (CSV / Excel / JSON / TSV), say "analyze this", and it works like a data analyst who knows your industry: it first confirms the business context with you, then cleans and analyzes the data, and finally delivers a **single-file interactive HTML report** — not isolated charts and numbers, but a data story with insights and conclusions you can take straight into a meeting.
+Use this **Agent Skill** in [Claude Code](https://claude.com/claude-code), [Codex CLI](https://developers.openai.com/codex/cli), or WorkBuddy. Share a CSV, Excel, JSON, or TSV file to get a **single-file interactive HTML report** tailored to your industry or a direct answer to a statistical question.
 
-**See it first**: open [`examples/sample_report.html`](examples/sample_report.html) in your browser — a real generated SaaS business review (36 months of subscription data; test data, not a real customer's). Internet access required, since chart libraries load from CDN.
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/workflow-mobile.svg">
+  <img src="docs/images/workflow.svg" alt="A Q1 review of sales.csv produces an interactive HTML report showing 40% revenue growth from January to March. Ask for average monthly revenue and you get 6,000 in chat.">
+</picture>
+
+Try either prompt with [the sample sales data](examples/smoke/sales.csv).
+
+To see a full report, download the [sample SaaS report](examples/sample_report.html) and open it in a browser. It uses 36 months of synthetic subscription data and needs an internet connection to load chart libraries from a CDN.
 
 ---
 
@@ -16,8 +23,8 @@ This is an **Agent Skill** for data analysis — one package installs into [Clau
 
 | Host | User-level install path | How far it's verified |
 |------|-------------------------|-----------------------|
-| **Claude Code** | `~/.claude/skills/data-analysis-skills` | T1–T14 ran against the earlier English instructions. The v0.18.3 Chinese instructions still need a full run |
-| **Codex CLI** | `~/.codex/skills/data-analysis-skills` | Interactive and `codex exec` smoke tests ran on v0.9. See the [cross-host acceptance checklist](docs/跨宿主验收清单.md) for current coverage |
+| **Claude Code** | `~/.claude/skills/data-analysis-skills` | T1–T14 ran against the earlier English instructions. A full T1–T20 run on v0.19.0 is pending |
+| **Codex CLI** | `~/.codex/skills/data-analysis-skills` | Retail and manufacturing smoke tests passed with `codex exec` on v0.19.0. See the [cross-host acceptance checklist](docs/跨宿主验收清单.md) for coverage |
 | **WorkBuddy** | `~/.workbuddy/skills/data-analysis-skills` | Adapted: install path verified on a real machine, and **the author has confirmed it loads and runs in WorkBuddy**; the per-scenario S1–S5 rows of the [cross-host acceptance checklist](docs/跨宿主验收清单.md) are not filled in yet |
 | Other structurally identical tools | that tool's own skills directory | Anything that reads `SKILL.md` + frontmatter + subdirectory resources can load it; not individually tested |
 
@@ -32,7 +39,7 @@ Full reports follow the same five phases, statistical rules, and six-section str
 
 ## Installation
 
-Pick any one of the four routes below. **Open a new session afterwards** — sessions already running won't see the new skill.
+Choose **one of the three routes** below to avoid loading duplicate copies. **Open a new session** after installation.
 
 ### Route A: paste the block below to your agent (no commands to type)
 
@@ -108,7 +115,7 @@ codex plugin marketplace add cabbage2000-lab/data-analysis-skills
 codex plugin add data-analysis-skills@data-analysis-marketplace
 ```
 
-WorkBuddy uses the Route A prompt (this repo does not yet ship a field-tested WorkBuddy plugin manifest).
+For direct skill installation in WorkBuddy, use Route A. For the Expert Market, [download the Data Analysis Report Assistant ZIP](https://github.com/cabbage2000-lab/data-analysis-skills/releases/download/v0.19.0/cabbage-lab-data-analysis-expert-v0.19.0.zip) or [build it from source](packaging/workbuddy/RELEASE.md).
 
 Routes A and B install the same skill — **don't do both**, or you end up with two copies. The plugin form only changes how the host displays it; the analysis behavior is identical.
 
@@ -131,39 +138,13 @@ DATA_ANALYSIS_CODEX_SKILL=/your/path/data-analysis-skills bash sync-to-user.sh
 DATA_ANALYSIS_WORKBUDDY_SKILL=/your/path/data-analysis-skills bash sync-to-user.sh
 ```
 
+Use the full path ending in `skills/data-analysis-skills`. A project root or the shared `skills` directory is unsafe because the mirror deletes unrelated files there. The script checks all targets first. A nonempty directory must already contain this skill. A link to the current source is skipped. Update other symlink installations from their own checkout.
+
 To upgrade later, `git pull` and run the same command again.
 
 > **The three hosts do not read each other's skill directories** — neither Codex nor WorkBuddy reads `~/.claude/skills/`, and Claude Code does not read `~/.codex/skills/`. Using several hosts means installing into each. The symptom of installing in the wrong place is "the skill simply never appears, with no error at all".
 >
 > **Only want it in one project?** Replace the user-level path with the project-level directory in that project's root: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex, and **`.codebuddy/skills/` for WorkBuddy** — note it is *not* `.workbuddy/`: the user-level directory is `~/.workbuddy/`, but the project-level one keeps the underlying CodeBuddy-kernel name `.codebuddy/`. Get that asymmetry wrong and the skill never shows up.
-
-### Route D: install or upgrade from SkillHub
-
-The package on [SkillHub](https://skillhub.cn) is `@user_6733bad6/data-analysis-skills`. Keep `--namespace user_6733bad6` to select this package. The example targets Claude Code and requires `skillhub` and `rsync`. Set `skills_dir` to the appropriate installation path above for another host.
-
-```bash
-(
-  set -eu
-  skills_dir="$HOME/.claude/skills"
-  dest="$skills_dir/data-analysis-skills"
-  stage="$(mktemp -d)"
-  trap 'rm -rf "$stage"' EXIT
-
-  skillhub install data-analysis-skills --namespace user_6733bad6 --dir "$stage"
-  package="$stage/@user_6733bad6/data-analysis-skills"
-  if [ ! -f "$package/SKILL.md" ] || [ ! -f "$package/assets/report_template.html" ] || [ -L "$dest" ]; then
-    printf '%s\n' "Incomplete SkillHub package or symlink destination: $dest" >&2
-    exit 1
-  fi
-
-  mkdir -p "$dest"
-  rsync -a --checksum --delete "$package/" "$dest/"
-)
-```
-
-Run the same block to upgrade. It downloads to a temporary directory, then syncs the package to the location the host scans. Sync removes files that the new version dropped from this skill’s directory. Update symlink installations through their source checkout.
-
-All four routes install the same skill. **Pick one** to avoid loading duplicate copies.
 
 ## How to use it
 
@@ -191,6 +172,8 @@ All four routes install the same skill. **Pick one** to avoid loading duplicate 
 
 ## Supported industries and methods
 
+The skill selects one of 13 specialist templates based on the business question and what each row represents. A factory might use manufacturing for shift efficiency, logistics for delivery performance, and corporate finance for its budget.
+
 | Industry | Typical scenarios | What the report focuses on |
 |----------|-------------------|----------------------------|
 | Retail / e-commerce | Marketplaces, online stores, offline/omnichannel retail | GMV, average order value, repeat purchase rate, return rate, category mix |
@@ -198,6 +181,11 @@ All four routes install the same skill. **Pick one** to avoid loading duplicate 
 | Content creators | Account operations on Xiaohongshu (RED), Douyin, Bilibili, WeChat official accounts, etc. | Engagement rate, completion rate, net follower growth, follower conversion efficiency |
 | Corporate finance / FP&A | P&L, expenses, budget, cash flow analysis | Revenue growth, gross margin, expense ratios, budget attainment |
 | Funds | Fund product performance and operations data | NAV returns, max drawdown, subscriptions/redemptions, holder structure |
+| Stocks | Historical prices and trading volume for one or more stocks | Adjusted returns, common comparison periods, drawdowns, valuation history |
+| Finance / quantitative analysis | Portfolio holdings, backtests, or loan snapshots | Portfolio contributions, benchmark gaps and risk, or delinquency by contract count and balance |
+| Manufacturing | Work orders, shifts, downtime and inspections | Overall equipment effectiveness (OEE), yield, time losses, costs and delivery |
+| Logistics / supply chain | Shipment events, warehousing and fulfillment | On-time delivery, overdue shipments, transit times and cost per shipment |
+| Healthcare operations | Hospital and outpatient service data | Visit volume, bed occupancy, length of stay and fees. Limited to operations |
 | Real estate | Property developer sales and market data | Sales & absorption, cash collection, market volume-price trends |
 | Construction | Construction/contracting company operations | Project output & progress, labor/material/machinery costs, contract intake & collections |
 | Education & training | Training institutions, online education platforms | Enrollment & renewals, attendance & completion, channel acquisition & CAC |
@@ -246,9 +234,9 @@ skills/data-analysis-skills/      # the deliverable itself (this is what gets in
   SKILL.md                       #   core layer: five-phase workflow, gate, statistical discipline
   assets/report_template.html    #   single-file HTML report template (header comment = data contract)
   scripts/render_report.py       #   render JSON with the template
-  industries/                    #   9 industry templates (loaded on demand)
+  industries/                    #   13 specialist templates and a general fallback
   references/                    #   6 method modules (loaded on demand)
-  evals/evals.json               #   eval scenario definitions (T1–T14)
+  evals/evals.json               #   eval scenario definitions (T1–T20)
 examples/sample_report.html      # sample output: what a report looks like
 .claude-plugin/ .codex-plugin/ .agents/   # plugin marketplace manifests (Route B)
 sync-to-user.sh                  # three-host sync script (Route C)
@@ -257,7 +245,7 @@ docs/                            # architecture, versioning, and cross-host acce
 CHANGELOG.md                     # release notes
 ```
 
-From the repository root, run `python3 -B scripts/smoke_test.py` to check the renderer and shipped example. The [cross-host acceptance checklist](docs/跨宿主验收清单.md) links to synthetic inputs, manual scenarios, and eval path configuration. The full eval datasets and run records live in the maintainer workspace.
+From the repository root, run `python3 -B scripts/smoke_test.py` to check the renderer and shipped example. To prepare a manufacturing prompt, run `python3 -B scripts/prepare_evals.py --data-dir examples/smoke --id 17`. The [cross-host acceptance checklist](docs/跨宿主验收清单.md) covers the public T15–T20 samples and manual scenarios. The full eval datasets and run records live in the maintainer workspace.
 
 ## License
 

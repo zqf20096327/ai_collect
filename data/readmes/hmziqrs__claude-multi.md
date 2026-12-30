@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/hmziqrs/claude-multi/master/web/icons/icon-192.png" width="96" height="96" alt="claude-multi" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hmziqrs/claude-multi/master/web/icons/favicon.svg" />
+    <img src="https://raw.githubusercontent.com/hmziqrs/claude-multi/master/web/icons/favicon-light.svg" width="96" height="96" alt="claude-multi" />
+  </picture>
 </p>
 
 <h1 align="center">claude-multi</h1>
@@ -18,7 +21,7 @@
   <a href="https://github.com/hmziqrs/claude-multi/blob/master/CHANGELOG.md"><b>Changelog</b></a>
 </p>
 
-Run isolated Claude Code instances side by side. Each one has its own provider, config directory, plugins, MCP servers and `claude-<name>` command.
+Run isolated Claude Code instances side by side. Each one has its own provider, config directory, plugins, MCP servers and `claude-<name>` command. claude-multi is free and runs on macOS, Linux and Windows. You bring the API key or plan for each provider.
 
 https://github.com/user-attachments/assets/790edd9c-6ee2-425a-952c-397ad047d653
 
@@ -50,7 +53,7 @@ claude-multi
 Pick **Add new instance**, then give it a name, a provider template and an API key. You get a `claude-<name>` command that runs Claude Code with its own config in `~/.claude-<name>/`.
 
 - If the menu shows a `!` health hint, press `!` to see the problem and fix it.
-- After you update claude-multi, run `claude-multi doctor check` to see provider template changes and `claude-multi doctor fix` to apply them. `doctor fix` backs up `settings.json` first and keeps values you changed yourself.
+- After you update claude-multi, run `claude-multi doctor check` to see provider template changes and `claude-multi doctor fix` to apply them. `doctor fix` backs up `settings.json` first and keeps your API key and custom tuning values.
 
 ## Providers
 
@@ -101,10 +104,27 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
 
 **Broken plugin or skill symlinks.** Pick **Re-sync symlinks** in the menu.
 
-**The terminal UI renders wrong.** Use the subcommands instead. `claude-multi --help` lists them, and `CLAUDE_MULTI_INK=false claude-multi add <name>` asks its questions with plain prompts.
+**The terminal UI renders wrong.** Use the subcommands instead. `claude-multi --help` lists them, and `claude-multi add <name> --provider <template> --api-key <key>` needs no terminal UI.
 
-The [troubleshooting page](https://claude-multi.hmziq.xyz/docs/troubleshooting/) covers more. To work on claude-multi, see [CONTRIBUTING.md](https://github.com/hmziqrs/claude-multi/blob/master/CONTRIBUTING.md).
+The [troubleshooting page](https://claude-multi.hmziq.xyz/docs/troubleshooting/) covers more.
 
 ## License
 
 MIT. See [LICENSE](https://github.com/hmziqrs/claude-multi/blob/master/LICENSE).
+
+<details>
+<summary>Work on claude-multi</summary>
+
+You need Bun 1.5.
+
+```bash
+git clone https://github.com/hmziqrs/claude-multi.git
+cd claude-multi
+bun install
+bun run dev
+bun run check
+```
+
+[CONTRIBUTING.md](https://github.com/hmziqrs/claude-multi/blob/master/CONTRIBUTING.md) covers the layout, the rules and how to add a provider template.
+
+</details>

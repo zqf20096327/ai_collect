@@ -18,11 +18,11 @@ pip install epi-recorder
 epi demo --no-browser    # record → seal → verify, no API key
 ```
 
-**Do people approve everything your AI does, or does it already act alone?** [EPI Approvals](https://epilabs.org/approvals) shows how often it is wrong, and lets the people responsible sign what it may do alone. Paid, on your own server, [14 days free](https://cloud.epilabs.org/approvals). Recording and checking, in this repository, stay free. First, two minutes: [would you catch the AI's mistakes?](https://epilabs.org/human-in-the-loop-test) And [how many correct decisions before an AI may act alone?](https://epilabs.org/ai-autonomy-calculator) Written for [fintech](https://epilabs.org/fintech), [banks](https://epilabs.org/banks), [health insurers](https://epilabs.org/health-insurers) and [AI agents that pay](https://epilabs.org/ai-agents).
+**Do people approve everything your AI does, or does it already act alone?** [EPI Approvals](https://epilabs.org/approvals) shows how often it is wrong, and lets the people responsible sign what it may do alone. Paid, on your own server, [14 days free](https://cloud.epilabs.org/approvals) (then 7 more days to arrange a licence). Recording and checking, in this repository, stay free. First, two minutes: [would you catch the AI's mistakes?](https://epilabs.org/human-in-the-loop-test) And [how many correct decisions before an AI may act alone?](https://epilabs.org/ai-autonomy-calculator) Written for [fintech](https://epilabs.org/fintech), [banks](https://epilabs.org/banks), [health insurers](https://epilabs.org/health-insurers) and [AI agents that pay](https://epilabs.org/ai-agents).
 
 **Here for the MCP server?** Claude Desktop: open `epi-recorder-mcp-<version>.mcpb` from the [latest release](https://github.com/mohdibrahimaiml/epi-recorder/releases/latest) (from v4.12.7). Any MCP client: paste `{"mcpServers":{"epi":{"command":"uvx","args":["epi-recorder-mcp"]}}}` into its settings (Claude Desktop, Cursor, VS Code) and it fetches EPI from PyPI itself ([details](#use-it-from-an-mcp-client)).
 
-Release **v4.13.2** — [what changed](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/CHANGELOG.md)
+Release **v4.13.4** — [what changed](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/CHANGELOG.md)
 
 **[See a real decision record](https://epilabs.org/insurance/sample-claim-record/)** ·
 **[Interactive demo: Forge a log in 3s vs `.epi`](https://epilabs.org/forge-a-log/)** ·
@@ -232,11 +232,8 @@ repository (Apache-2.0 from 4.10.0; MIT up to 4.9.0): the `.epi` format, `epi ve
 of a person's approval, the viewer, the recorder, the customer-side witness (`epi witness serve` /
 `report`), the policy engine, `epi approvers`, `epi review`, `epi org bundle`, every offline check.
 
-**Paid, and not in this repository:** *EPI Approvals* (people approve what your AI does and each new
-version of it, on their phone; how far you can trust it, and signed limits for what it does alone),
-*EPI Enterprise* (`epi audit`, `epi annex`, `epi notify`, `epi chat`, the team gateway and `epi connect`,
-the framework adapters beyond LangChain, regulatory mappings) and *EPI Cloud* (hosted witnessing, trust
-pages, retention, team review). The Cloud client and witness protocol stay open so anyone can build a compatible service.
+**Paid, and not in this repository:** *EPI Approvals* (people approve what your AI does and each new version of it, on their phone; how far you can trust it, and signed limits for what it does alone).
+*EPI Cloud* is also sold on its own at $300 a month by card, or by invoice on request: hosted witnessing, trust pages, retention and team review; it works with the free epi-recorder and needs no EPI Approvals licence. It is included in EPI Approvals, and a free EPI Cloud account also exists. *EPI Enterprise* (`epi audit`, `epi annex`, `epi notify`, `epi chat`, the team gateway and `epi connect`, the framework adapters beyond LangChain, regulatory mappings) is arranged directly. The Cloud client and witness protocol stay open so anyone can build a compatible service.
 
 **The promise that makes the file worth anything:** `epi verify` will never require an account, a
 licence, a server or a network connection. `scripts/audit_wheel.py` and
@@ -253,7 +250,7 @@ epi cloud login     # device code; nothing secret to copy
 epi demo            # record, seal, upload for that customer
 ```
 
-Free workspace: 1 customer relationship, 1 share link (7 days), 10 files a year and 30-day storage. **[EPI Approvals](https://epilabs.org/approvals) is $500 a month** for your whole company, with help to connect the first workflow; 3 customer relationships, 1,000 files a year and an outside witness for every decision are included. It is self-serve by card. Enterprise, from $20,000 a year, adds the gateway, the framework adapters and the guardrails and is arranged directly. [Compare plans](https://epilabs.org/plans). Witnessing on paid plans has no limit; Free records, seals and shares but does not witness.
+Free workspace: 1 customer relationship, 1 share link (7 days), 10 files a year and 30-day storage. **[EPI Approvals](https://epilabs.org/approvals) is $500 a month or $5,000 a year** for your whole company, with help to connect the first workflow; EPI Cloud is included in EPI Approvals and is the link you send to people outside who want to check, with 3 customer relationships, 1,000 files a year, unlimited share links and an outside witness for every decision made through the Python call (not yet with plain web requests). It is self-serve by card. **[EPI Cloud](https://epilabs.org/cloud) is also $300 a month by card, or by invoice on request**, with the same limits and hosted witness, works with the free epi-recorder and needs no EPI Approvals licence. Enterprise, from $20,000 a year, adds the gateway, the framework adapters and the guardrails and is arranged directly. [Compare plans](https://epilabs.org/plans). Witnessing on paid plans has no limit; Free records, seals and shares but does not witness.
 Recording and verification never depend on Cloud. Keys and trust pins live in `~/.epi/` (override `EPI_KEYS_DIR`/`EPI_HOME`); recordings are in `./epi-recordings/`.
 `epi keys remove-data` deletes only rebuildable caches (the view cache); add `--include-recordings` to delete sealed `.epi` recordings too. Without `--yes` it only lists the files and exits 0; with `--yes` it deletes them. It never deletes keys, trust pins, the seal ledger, witness state or configuration.
 

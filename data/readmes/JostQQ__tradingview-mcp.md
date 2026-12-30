@@ -4,7 +4,7 @@
 
 **No computer vision. No screenshots. Everything is data.**
 
-![MCP](https://img.shields.io/badge/MCP-104_tools-blueviolet)
+![MCP](https://img.shields.io/badge/MCP-111_tools-blueviolet)
 ![TradingView Desktop](https://img.shields.io/badge/TradingView-Desktop_3.4-2962FF)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
 ![Vision](https://img.shields.io/badge/computer_vision-none-critical)
@@ -16,7 +16,7 @@
 
 ## What it is
 
-TradingView's desktop app is normally driven by hand: click the editor, paste code in, press buttons, screenshot the tester. TradingView MCP exposes the app's **own internal APIs** (chart widget model, strategy report engine, Pine editor facades, pine-facade REST) through **104 MCP tools**, so an agent can run the entire strategy research loop at machine speed:
+TradingView's desktop app is normally driven by hand: click the editor, paste code in, press buttons, screenshot the tester. TradingView MCP exposes the app's **own internal APIs** (chart widget model, strategy report engine, Pine editor facades, pine-facade REST) through **111 MCP tools**, so an agent can run the entire strategy research loop at machine speed:
 
 - 📝 **Write Pine safely** — load code into the editor, compile it onto the chart, save new scripts and new cloud versions through the app's own save path — with a **protected-script registry**, automatic local backups and post-save verification.
 - 📊 **Read backtests in their entirety** — 40+ metrics, *every* trade (entry/exit time + price, run-up, drawdown, commission, account value), the full equity curve and buy&hold — read from the strategy's **internal report model**, not scraped from the screen.
@@ -86,7 +86,7 @@ TradingView MCP connects to the **running app** over Chrome DevTools Protocol (`
         │                                        │  │    ├─ Pine editor facade    │
         ▼                                        │  │    └─ DOM (dialogs / menus) │
   src/server.js ─► core/* ─► connection.js       │  └─ pine-facade REST (in-page)   │
-      104 tools       modules     multi-target    └──────────────────────────────────┘
+      111 tools       modules     multi-target    └──────────────────────────────────┘
                                                           workspace/  (backups, ledgers, dumps)
 ```
 
@@ -97,7 +97,7 @@ Deep dive into every internal path used: **[docs/ARCHITECTURE.md](docs/ARCHITECT
 ## Agent interoperability
 
 - **Standard stdio MCP server** — works with Hermes Agent, Claude Desktop, Cursor, or anything speaking the Model Context Protocol. Tool discovery, calls and results follow the standard protocol; a raw handshake + live tool calls are exercised in [`tests/mcp_stdio_test.mjs`](tests/mcp_stdio_test.mjs).
-- **Tool contracts, not guesswork** — 104 tools with flat `group_action` names. Every description states what it does, what it touches (chart vs editor vs cloud) and its safety behavior. Full auto-generated reference: **[docs/TOOLS.md](docs/TOOLS.md)**.
+- **Tool contracts, not guesswork** — 111 tools with flat `group_action` names. Every description states what it does, what it touches (chart vs editor vs cloud) and its safety behavior. Full auto-generated reference: **[docs/TOOLS.md](docs/TOOLS.md)**.
 - **Result convention** — every call returns flat JSON with `success`; failures come back as `isError` with a human-readable `error`. Anything large (all bars, all trades, equity curves, scans) is written to workspace files via `write_file: true` and referenced by path, so agent context stays small.
 - **Safe by default** — `pine_compile` can never click a Save button; cloud writes go through guarded REST paths; a **protected-script registry** (`workspace/protected_scripts.json`) makes `pine_save_next` / `pine_delete` refuse to touch scripts you list there unless explicitly overridden. [`AGENTS.md`](AGENTS.md) ships golden rules, a tool-routing cheat-sheet, standard workflows and a failure playbook so *any* agent behaves well.
 - **Escape hatch** — `tv_eval` executes raw JS in the app when you need something exotic.
@@ -111,23 +111,23 @@ Example asks that work out of the box:
 
 ## What you can call & analyze
 
-**104 tools in 13 groups.** Complete parameter-level reference: **[docs/TOOLS.md](docs/TOOLS.md)**.
+**111 tools in 13 groups.** Complete parameter-level reference: **[docs/TOOLS.md](docs/TOOLS.md)**.
 
 | Group | Tools | Highlights |
 |---|---|---|
 | Health & launch | 5 | `tv_health_check`, `tv_launch`, `tv_discover`, `tv_ui_state`, `tv_eval` |
-| Chart & studies | 17 | symbols, timeframes, chart types, **sessions (RTH⇄ETH)**, zoom, visible range, scroll-to-date, study add/remove, study inputs, symbol search |
-| Pine Script | 17 | full lifecycle: `pine_list_scripts`, `pine_open`, `pine_save_new`, `pine_save_next`, `pine_rename`, `pine_delete`, `pine_versions`, `pine_get_version`, plus buffer ops and offline validation |
-| Strategy Tester | 8 | `strategy_get_report/trades/equity/inputs`, `strategy_set_inputs`, `strategy_wait`, `strategy_scan`, `strategy_list` |
+| Chart & studies | 18 | symbols, timeframes, **full history backfill (`chart_load_history`)**, chart types, **sessions (RTH⇄ETH)**, zoom, visible range, scroll-to-date, study add/remove, study inputs, symbol search |
+| Pine Script | 19 | full lifecycle: `pine_editor_open/close`, `pine_list_scripts`, `pine_open`, `pine_save_new`, `pine_save_next`, `pine_rename`, `pine_delete`, `pine_versions`, `pine_get_version`, plus buffer ops and offline validation |
+| Strategy Tester | 10 | `strategy_get_report/trades/equity/inputs`, `strategy_set_inputs` (by stable id OR display name), **`strategy_get/set_properties`** (Bar Magnifier, slippage, commission, margins), `strategy_wait`, `strategy_scan`, `strategy_list` |
 | Market & study data | 12 | OHLCV (incl. the full loaded history), quotes, study values, Pine lines/labels/tables/boxes, DOM depth |
 | Layouts | 7 | list / current / switch / save / rename / delete / create — verified against TradingView's id-lag traps |
 | Replay | 6 | start, step, autoplay, trade, stop, status |
 | Drawings | 5 | draw, list, remove, clear, properties |
-| Alerts | 3 | create, list, delete |
+| Alerts | 5 | price alerts, **live strategy order-fill webhook alerts (`alert_create_strategy`)**, list, **pause/resume (`alert_toggle`)**, delete |
 | Watchlist | 4 | get, add, bulk-add, remove |
 | Panes & tabs | 9 | pane layout/focus/symbol, tab new/switch/close |
 | UI automation | 10 | `ui_find/click/type/key/menu/hover/scroll`, `ui_dialog_scan/click/dismiss` — no vision |
-| Batch | 1 | `batch_run`: symbol × timeframe matrices with workspace dumps |
+| Batch | 1 | `batch_run`: symbol × timeframe matrices with optional history backfill, session & stable recompute waits |
 
 What the backtest tools actually give you:
 

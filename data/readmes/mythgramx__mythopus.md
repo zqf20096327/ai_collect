@@ -15,11 +15,18 @@ when the tab closes, and the UI attaches to a live event stream with gap-free re
 - **Native tool calling only.** Every tool is declared as a real function definition (`tools: [...]`)
   and executed from the model's `tool_calls`. No XML/Markdown/JSON-in-text protocol, ever.
 - **Zod schemas** for every tool, converted to JSON Schema function definitions at request time.
-- **Skills.** Save reusable procedures under `.mythopus/skills`, manage them from the Skills page, and let the
-  agent discover them with `list_skills` and read each `SKILL.md`.
+- **47 built-in skills, plus your own.** Mythopus ships a curated, complete skill library — UI and motion
+  design, websites, 2D/3D games (Phaser, three.js, Godot), mobile, documents, slides, spreadsheets, CSV and
+  data analysis, media generation, writing, skill authoring, engineering methodology (planning, TDD,
+  systematic debugging, code review, parallel sub-agents) and browser automation with `agent-browser` and
+  `playwright-cli`. Every skill keeps the references, scripts and templates its authors shipped; each folder
+  carries a `SOURCE.md` with the upstream repo, commit and licence. Save your own under `.mythopus/skills`,
+  manage everything from the Skills page, and let the agent discover them with `list_skills` and read each
+  `SKILL.md`. A deleted built-in can be restored with one click.
 - **Memory that persists.** `MEMORY.md`, `USER.md`, `SOUL.md` and `TEMP-MEMORY.md` live in
   `.mythopus/memory`. The agent reads them on the first message of every chat, rewrites them as it learns,
-  and searches them with `memory_search`. Manage or extend them on the Memory page.
+  and searches them with `memory_search`. Manage or extend them on the Memory page, and turn the whole
+  feature off with one switch in Settings → Memory.
 - **Knowledge base.** Group notes, docs pages, `curl` output or whole folders into named entries with a
   "use when" hint; the agent finds them with `knowledge_search`. Manage them on the Knowledge page.
 - **Kanban boards the agent shares.** A board page with columns, drag (and `Alt`+arrow) moves, WIP limits,
@@ -44,6 +51,11 @@ when the tab closes, and the UI attaches to a live event stream with gap-free re
 - **Multi-agent teams.** Build unlimited teams of a leader plus any number of members, each with its own
   name, description and system prompt. The leader delegates with native tool calls, members work in
   parallel and report back, and every agent keeps its own context and transcript in one chat.
+- **Runs anywhere.** Live streaming works through local, remote and cloud proxies: when an event stream
+  is buffered the client switches to incremental JSON polling instead of waiting for a refresh. A
+  **Self-heal** scan on every start (and every 10 minutes) checks Node/SQLite, the data folders, the
+  database, interrupted runs, uploads, every store registry, stale staging files, disk space, the
+  streaming transport and the API, repairs what it can, and reports the result in Settings → Health.
 - **Automations.** Schedule a prompt — once, every N minutes, daily, weekly, monthly or with a cron
   expression, in any IANA timezone — or expose a webhook endpoint an external service can call. Every
   run becomes a normal chat in the sidebar, and each automation keeps its own run history.
@@ -348,8 +360,13 @@ your project.
 
 Files marked **Send with first request** are appended once, to the first message of every chat, so the
 agent starts with context instead of asking again. Add your own `.md` files on the Memory page and toggle
-each one. Settings → **Memory** has the master switch (off means nothing is injected and `memory_search`
-disappears) and the switch that shares memory with sub-agents.
+each one.
+
+Settings → **Memory** opens with one master switch, **Let the agent use memory**. Switch it off and memory
+is gone from the agent in a single click: no memory block is appended to any request, `memory_search`
+disappears from the tool list, sub-agents stop sharing memory, and the background memory agent is paused
+(its own switch keeps your choice for when memory comes back). Your files stay on disk untouched. Below it,
+the **Memory agent** switch starts background passes, and a second switch shares memory with sub-agents.
 
 **Knowledge** (`.mythopus/knowledge`) holds entries you curate. Each entry has a name, a "use when" hint
 and one or more files, added by uploading a file or folder, fetching a docs URL as Markdown, running a
@@ -759,7 +776,7 @@ src/
   providers/         one file per built-in provider + registry, service, streaming client, metadata
   server/            Express app, SSE, static hosting, routes/{sessions,providers,settings,fs,uploads,models}
   session/           event log, in-process bus, session runtime, manager
-  skills/            skill store: skills.json registry, create/update/delete/import, repair
+  skills/            skill store: skills.json registry, 47 seeded built-ins, create/update/delete/import, repair
   tools/             one folder per tool: tool.ts + tool.test.ts, index.ts
   worker/            worker_threads SQLite writer
 webui/               React 19 + Vite frontend (pages/, components/, lib/)
@@ -788,13 +805,23 @@ provider SSE ──► provider client ──► session event bus ──► SSE
 Clients dedupe by `seq`; if an exact tail cannot be reconstructed the server sends `event: reset` and
 the client re-reads the snapshot. Result: refresh → instant history → live continuation, no gaps.
 
+The same endpoint answers `?poll=1` with one JSON batch of everything after `after`. Some proxies —
+Google Cloud Shell's web preview, buffering nginx, corporate TLS gateways — accept an event stream and
+forward nothing until the connection ends, which used to leave the UI with output only after a refresh.
+The browser now notices a silent socket (no frames while a run is active, or a cheap probe that finds
+rows the socket never delivered) and switches to that JSON transport automatically, so answers keep
+streaming in any environment. A healthy event stream never polls: the probe asks only when the socket
+goes quiet.
+
 ---
 
 ## HTTP API
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `/api/health` | version, sqlite version, datadir, active profile |
+| GET | `/api/health` | version, sqlite version, datadir, active profile, live streaming counters, last self-heal summary |
+| GET | `/api/selfheal` | last environment scan: every check, its detail and action, cadence, next run |
+| POST | `/api/selfheal/run` | scan the machine and the data directory now, repairing what it can |
 | GET | `/api/profiles` | profiles, the active profile id and its view |
 | POST | `/api/profiles` | create `{ name, description?, logo, activate? }` (name and logo required) |
 | PATCH | `/api/profiles/:id` | update name, description or logo |
@@ -818,6 +845,7 @@ the client re-reads the snapshot. Result: refresh → instant history → live c
 | GET | `/api/skills/:name` | skill metadata + SKILL.md content |
 | POST | `/api/skills/import` | import a skills.json registry |
 | POST | `/api/skills/repair` | recreate missing folder/registry and rescan |
+| POST | `/api/skills/builtin/restore` | recreate the built-in skills that were deleted |
 | GET/POST | `/api/providers` | list / create providers |
 | PATCH/DELETE | `/api/providers/:id` | update key or base URL / delete |
 | GET | `/api/providers/:id/models` | cached models |

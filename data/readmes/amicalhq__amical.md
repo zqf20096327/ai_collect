@@ -200,10 +200,10 @@ telemetry integrations, and replace its placeholder values before use.
 
 ### Run checks
 
-Workspace builds and typechecks use TypeScript 7.0.2. The `@typescript/native`
+Workspace builds and typechecks use TypeScript 7.1.2. The `@typescript/native`
 dependency is an alias for the native compiler and provides `tsc`. The
 `typescript` dependency is an alias for Microsoft's TypeScript 6 compatibility
-package, which provides the compiler API used by ESLint and other tools. This
+package, which provides the compiler API that some tools use. This
 follows [Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0).
 Run `pnpm exec tsc --version` to check the build compiler version.
 
@@ -213,9 +213,12 @@ The workspace settings point it at the same native compiler.
 Before opening a pull request, run:
 
 ```bash
-pnpm type:check
-pnpm test
+pnpm check:changed
 ```
+
+It runs lint, the type check, the tests, and the format check. `pnpm check`
+does the same for the whole repository. A pre-commit hook formats and lints the
+staged files; `pnpm install` turns it on.
 
 ## 🤗 Contributing
 

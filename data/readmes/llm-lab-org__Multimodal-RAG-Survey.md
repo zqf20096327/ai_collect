@@ -110,6 +110,7 @@ This survey offers a structured and comprehensive analysis of Multimodal RAG sys
 | **Name**         | **Statistics and Description**                                                                                  | **Modalities**   | **Link**                                                                                             |
 |------------------|------------------------------------------------------------------------------------------------------------------|------------------|-----------------------------------------------------------------------------------------------------|
 | LongVidSearch    | 3,000 multi-hop questions over 447 long videos (avg. 26 min), each requiring exactly k evidence clips; evaluates agentic retrieval planning | Video, Text | [LongVidSearch](https://arxiv.org/abs/2603.14468) |
+| Video-BrowseComp | 660 evaluation questions (210 live-web, 450 fixed corpus); agents discover relevant videos and inspect visual evidence to answer | Video, Text | [Video-Browser](https://arxiv.org/abs/2512.23044v3) |
 | BDD-X           | 77 hours of driving videos with expert textual explanations; for explainable driving behavior.                  | Video, Text      | [BDD-X](https://github.com/JinkyuKimUCB/BDD-X-dataset)                                              |
 | YouCook2        | 2,000 cooking videos with aligned descriptions; focused on video–text tasks.                                   | Video, Text      | [YouCook2](https://youcook2.eecs.umich.edu/)                                                        |
 | ActivityNet     | 20,000 videos with multiple captions; used for video understanding and captioning.                              | Video, Text      | [ActivityNet](http://activity-net.org/)                                                             |
@@ -139,6 +140,7 @@ This survey offers a structured and comprehensive analysis of Multimodal RAG sys
 
 | **Name**         | **Statistics and Description**                                                                                  | **Modalities**   | **Link**                                                                                             |
 |------------------|------------------------------------------------------------------------------------------------------------------|------------------|-----------------------------------------------------------------------------------------------------|
+| AICC Bench | 1,092 scripted evaluation calls testing when to retrieve missing evidence and whether the caller hears the correct answer in time | Audio, Text | [AICC Bench](https://arxiv.org/abs/2612.30293) |
 | VeriSpeak        | 3,879 spoken claims (temporal, geographical, relational) with balanced true/false labels for retrieval-augmented speech fact verification | Audio, Text | [VeriSpeak](https://arxiv.org/abs/2609.30227) |
 | AudioRAG         | LLM-generated and manually curated audio QA pairs that require retrieving external information from the web | Audio, Text | [AudioRAG](https://arxiv.org/abs/2602.10656) |
 | LibriSpeech     | 1,000 hours of read English speech with corresponding text; ASR corpus based on audiobooks.                     | Audio, Text      | [LibriSpeech](https://www.openslr.org/12)                                                           |
@@ -678,7 +680,4 @@ This survey offers a structured and comprehensive analysis of Multimodal RAG sys
   - [Simple but Effective Raw-Data Level Multimodal Fusion for Composed Image Retrieval](https://dl.acm.org/doi/10.1145/3626772.3657727) ![](https://img.shields.io/badge/date-2024.07-red)  
   - [Retrieval-augmented egocentric video captioning](https://arxiv.org/abs/2401.00789) ![](https://img.shields.io/badge/date-2024.06-red)  
   - [UniRaG: Unification, Retrieval, and Generation for Multimodal Question Answering With Pre-Trained Language Models](https://ieeexplore.ieee.org/document/10535103) ![](https://img.shields.io/badge/date-2024.05-red)  
-  - [MV-Adapter: Multimodal Video Transfer Learning for Video Text Retrieval](https://openaccess.thecvf.com/content/CVPR2024/papers/Jin_MV-Adapter_Multimodal_Video_Transfer_Learning_for_Video_Text_Retrieval_CVPR_2024_paper.pdf) ![](https://img.shields.io/badge/date-2024.04-red)  
-  - [Visual Delta Generator with Large Multi-modal Models for Semi-supervised Composed Image Retrieval](https://arxiv.org/abs/2404.15516) ![](https://img.shields.io/badge/date-2024.04-red)  
-  - [Do You Remember? Dense Video Captioning with Cross-Modal Memory Retrieval](https://arxiv.org/abs/2404.07610) ![](https://img.shields.io/badge/date-2024.04-red)  
-  - [Text Is MASS: Modeling as Stochastic Embedding for Tex
+  - [MV-Adapter: Multimodal Video Transfer Learning for Video Text Retrieval](https://openaccess.thecvf.com/content/CVPR2024/papers/Jin_MV-Adapter_Multimodal_Video_Transfer_Learning_for_Video_Text_Retrieval_CVPR_2024_paper.pdf) ![](https://img.shields.io/badge/date-20

@@ -88,6 +88,10 @@ Para compilar desde el código, ver [Desarrollo](#desarrollo).
 
 **Hooks y subagentes a tu medida.** Los hooks corren comandos tuyos en momentos fijos, por ejemplo formatear cada archivo que el agente edita o frenar un comando peligroso antes de que corra. Los subagentes personalizados son revisores o exploradores con tus propias instrucciones y su modelo, en `.colmena/agents/`. Los dos usan el formato de Claude Code. Desde la 0.9.6.
 
+**Subagentes que editan, en paralelo.** Para un trabajo que se reparte en partes independientes, el agente le da cada parte a un subagente que la hace él mismo, con tus permisos, el aislamiento y las mismas revisiones de calidad. En segundo plano, cada uno trabaja en su propia copia del proyecto y Colmena junta los cambios al final; si dos tocaron las mismas líneas, no aplica nada y te avisa. Cuando un subagente necesita permiso, la pregunta te llega con su nombre. Desde la 0.9.8.
+
+**Ajustes en VS Code sin editar archivos.** El engranaje del panel abre una página con el modelo, los permisos, la calidad, el aislamiento, los conectores y más. Cada ajuste dice cuál es el valor recomendado y qué activa, y las opciones que bajan la protección muestran una advertencia. Desde la 0.9.8.
+
 **Corrige los fallos conocidos de DeepSeek.** Frena los bucles en que a veces cae en sesiones largas, rescata las llamadas a herramientas que escribe como texto y no reenvía las mal formadas, que romperían la conversación. Desde la 0.9.7.
 
 **Un informe de cada tarea.** Cada tarea deja un informe en Markdown y JSON con lo que se comprobó, lo que encontraron las revisiones y un veredicto, ordenado según la norma ISO/IEC 25010:2023. Sirve como evidencia, pero no es una certificación.
@@ -151,6 +155,8 @@ Escribe `/` dentro de Colmena para ver todos.
 | Subagentes personalizados | [Revisores y exploradores con tus instrucciones](docs/calidad.md#subagentes-personalizados) |
 | Arquitectura | [Cómo está hecha](docs/architecture.md) |
 | Hoja de ruta | [Lo que viene](docs/hoja-de-ruta.md) |
+| Privacidad | [Qué pasa con tus datos](docs/privacidad.md) |
+| Términos | [Términos de uso](docs/terminos.md) |
 
 La documentación también está en inglés: cada archivo tiene su versión `_en.md`.
 
@@ -175,4 +181,4 @@ Si encuentras un error o tienes una idea, abre un [issue](https://github.com/dig
 
 ## Licencia
 
-Colmena se distribuye bajo la [licencia Apache 2.0](LICENSE). Las versiones publicadas hasta el 24 de diciembre de 2026 (commit `f954efa`) siguen disponibles bajo MIT. Parte del código viene de [Deep Code](https://github.com/lessweb/deepcode-cli) y conserva su aviso MIT; ese aviso, las licencias de las skills de terceros y las de las librerías incluidas están en [NOTICE](NOTICE). El nombre y el logo de Colmena no se licencian con el código.
+Colmena se distribuye bajo la [licencia Apache 2.0](LICENSE). Las versiones publicadas hasta el 24 de diciembre de 2026 (commit `f954efa`) siguen disponibles bajo MIT. Parte del código viene de [Deep Code](https://github.com/lessweb/deepcode-cli) y conserva su aviso MIT; ese aviso, las licencias de las skills de terceros y las de las librerías incluidas están en [NOTICE](NOTICE). El nombre y el logo de Colmena no se licencian con el código. Ver también los [términos de uso](docs/terminos.md) y la [privacidad](docs/privacidad.md).

@@ -4,12 +4,14 @@
 
 When an upstream model hits a rate limit, the router can try another healthy route while your app keeps the same API endpoint. When a request succeeds, inspect the response headers to see which model served it.
 
-[Run it locally](#quick-start-60-seconds) · [See the response headers](#response-headers-every-completion) · [Read the v0.2.0 release](https://github.com/MajidAsghariTabrizi/free-best-router/releases/tag/v0.2.0)
+[Run it locally](#quick-start-60-seconds) · [Demo (simulated)](#demo-simulated) · [OpenCode guide](docs/opencode.md) · [Provider compatibility](docs/compatibility.md) · [Read the v0.3.1 release](https://github.com/MajidAsghariTabrizi/free-best-router/releases/tag/v0.3.1)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node >= 22](https://img.shields.io/badge/node-%E2%89%A522-339933)](https://nodejs.org)
 [![CI](https://github.com/MajidAsghariTabrizi/free-best-router/actions/workflows/ci.yml/badge.svg)](https://github.com/MajidAsghariTabrizi/free-best-router/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+**At a glance:** one OpenAI-compatible endpoint (`http://127.0.0.1:4098/v1`), one model id (`free-best`), free-only by policy (`freeOnly: true`, no silent paid fallback), Node ≥ 22, one runtime dependency (`undici`), zero telemetry. Provider compatibility is evidence-based — see [`docs/compatibility.md`](docs/compatibility.md).
 
 ```text
 Your App
@@ -45,7 +47,7 @@ Free AI models are amazing and they are a mess. They are:
 - **Unreliable** — free-tier inference queues stall for 30–120 seconds
 - **Rate limited** — aggressive per-minute limits that change without notice
 - **Frequently unavailable** — models cycle in and out of 429/404/transport-error states hour by hour
-- **Spread across many providers** — OpenRouter, OpenCode/Zen, Groq, Cerebras, Mistral, DeepSeek, local Ollama, and more
+- **Spread across many providers** — OpenRouter, OpenCode/Zen, Groq, Cerebras, Mistral, DeepSeek, FreeAI (opt-in), local Ollama, and more
 - **Constantly changing** — new free models appear weekly; old ones disappear
 - **Difficult to compare** — every provider exposes different capability metadata
 - **Difficult to integrate** — each provider has a slightly different API contract
@@ -56,7 +58,7 @@ Free AI models are amazing and they are a mess. They are:
 ## Features
 
 - ✅ **OpenAI-compatible** — drop-in for any `openai-python` / `openai-node` client
-- ✅ **Multi-provider** — OpenRouter, OpenCode/Zen, Groq, Cerebras, Mistral, DeepSeek, local Ollama/LM Studio
+- ✅ **Multi-provider** — OpenRouter, OpenCode/Zen, Groq, Cerebras, Mistral, DeepSeek, FreeAI (opt-in), local Ollama/LM Studio
 - ✅ **Auto-discovery** — every provider's model catalog is fetched at startup
 - ✅ **Free-only by default** — paid models are excluded unless you opt in
 - ✅ **Capability-aware ranking** — coding, reasoning, tool-calling, vision, long-context
@@ -93,6 +95,12 @@ npm test
 ```
 
 That's it. You now have a running OpenAI-compatible router on `http://127.0.0.1:4098/v1`.
+
+**CLI subcommands** (from a clone use `node src/cli.mjs <command>`; the published package exposes the same as `free-best-router <command>`):
+
+- `demo` — deterministic offline fallback demo with simulated providers (no credentials, no network; `npm run demo`).
+- `doctor` — check Node version, `config.json`, provider credential <em>names</em> (values are never printed), port availability and local Ollama/LM Studio endpoints (`npm run doctor`).
+- `start` — start the router (default; same as `npm start`).
 
 > **First boot takes a moment.** The router discovers and warm-up-probes every provider catalog before it is ready to serve. Poll `GET /health` until it returns `{"status":"ok"}` (typically a few seconds; longer with many providers configured).
 
@@ -141,6 +149,18 @@ node --test test/session-pins.test.mjs
 ```
 
 If the router saves you from maintaining a list of fallback models, star the repository to keep up with releases.
+
+## Demo (simulated)
+
+A deterministic offline demo runs the real routing engine and HTTP server against two
+in-memory fake providers (no network, no API keys; **not** a live benchmark):
+
+![Free Best Router simulated fallback demo](docs/assets/demo.svg)
+
+`node scripts/demo.mjs` (or `node src/cli.mjs demo` / `npm run demo`) shows the top-ranked route answering HTTP 429, that route entering
+cooldown, and the same request succeeding on the next free route — the client keeps the same
+endpoint and `model: "free-best"`, and `x-free-router-model` reports `simsteady/steady:free`.
+Details and the real-vs-simulated table: [`docs/demo.md`](docs/demo.md).
 
 ## DeepSeek Harness
 
@@ -277,10 +297,13 @@ for chunk in stream:
 | **Groq**            | Llama 3.1/3.3 free   | Yes (free key) | Very low latency.                                |
 | **Cerebras**        | Llama / Qwen free    | Yes (free key) | Wafer-scale silicon, very low latency.           |
 | **Mistral**         | Small/Nemo/Codestral | Yes (free key) | European provider.                               |
+| **FreeAI**          | Three Auto routes    | Yes (free key) | Disabled by default. See setup below.            |
 | **DeepSeek**        | (Paid)               | Yes (paid key) | Wired but excluded by free-only policy.          |
 | **Local (Ollama / LM Studio / llama.cpp)** | Whatever you serve | No            | Auto-discovered on well-known local ports. |
 
-Adding a new OpenAI-compatible provider is a 30-line file in `providers/`. See [`docs/providers.md`](docs/providers.md).
+To opt into FreeAI, set `providers.freeai.enabled` to `true` in `config.json`, set `FREEAI_API_KEY` to a [FreeAI token](https://www.freeai.com/settings/api), and restart. The router only admits `auto/coding:free`, `auto/chat:free`, and `auto/reasoning:free` when the [catalog](https://www.freeai.com/docs) marks them free. These routes join the normal selection and fallback pool. A session pin holds the route, but FreeAI can change the underlying model between requests. Some [upstream providers may train on prompts](https://www.freeai.com/privacy). Enable this only for data you can share.
+
+Adding a new OpenAI-compatible provider is a 30-line file in `providers/`. See [`docs/providers.md`](docs/providers.md). Provider maintainers: see [`docs/provider-onboarding.md`](docs/provider-onboarding.md) for the onboarding contract and neutrality rules, and [`docs/compatibility.md`](docs/compatibility.md) for the provider compatibility matrix.
 
 ## Routing algorithm
 
@@ -332,7 +355,7 @@ Returns the current winner, top 10 ranked candidates, every provider's health st
 
 **No free models are selected.**
 - Check `/diagnostics` for the `providerHealth` map. Providers with no API key set will be `NOT_CONFIGURED`.
-- Set at least one key in `.env`: `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`, or `OPENCODE_ZEN_API_KEY`.
+- Set at least one key in `.env`: `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`, or `OPENCODE_ZEN_API_KEY`. FreeAI is opt-in: set `FREEAI_API_KEY` **and** `providers.freeai.enabled: true` in `config.json`.
 - Free models without authentication don't exist (every free tier still requires a free account). At least one provider key is required.
 
 **Every request returns 429 / `NO_FREE_AGENT_MODEL_AVAILABLE`.**
@@ -352,11 +375,15 @@ Returns the current winner, top 10 ranked candidates, every provider's health st
 
 ## Documentation
 
-- [`docs/architecture.md`](docs/architecture.md) — full system design, scoring math, state machines
-- [`docs/providers.md`](docs/providers.md) — how to add a new provider adapter
-- [`SECURITY.md`](SECURITY.md) — vulnerability reporting, security model
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — contribution workflow, dev setup, code style
-- [`CHANGELOG.md`](CHANGELOG.md) — release history
+- [`docs/architecture.md`](docs/architecture.md) - full system design, scoring math, state machines
+- [`docs/providers.md`](docs/providers.md) - how to add a new provider adapter
+- [`docs/provider-onboarding.md`](docs/provider-onboarding.md) - provider onboarding contract, compatibility labels, neutrality rules
+- [`docs/compatibility.md`](docs/compatibility.md) - provider compatibility matrix with evidence labels
+- [`docs/opencode.md`](docs/opencode.md) - full guide: using Free Best Router with OpenCode (setup, troubleshooting, limitations)
+- [`docs/demo.md`](docs/demo.md) - deterministic simulated fallback demo (`node scripts/demo.mjs`)
+- [`SECURITY.md`](SECURITY.md) - vulnerability reporting, security model
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) - contribution workflow, dev setup, code style
+- [`CHANGELOG.md`](CHANGELOG.md) - release history
 
 ## Examples
 
@@ -364,8 +391,16 @@ Returns the current winner, top 10 ranked candidates, every provider's health st
 - [`examples/openai-python/`](examples/openai-python/) — Python `openai` SDK
 - [`examples/javascript/`](examples/javascript/) — Node.js `openai` SDK
 - [`examples/deepseek-harness/`](examples/deepseek-harness/) — DSH `settings.yaml` + `.env`
+- [`examples/opencode/`](examples/opencode/) - OpenCode v2 custom provider config (full guide: [`docs/opencode.md`](docs/opencode.md))
+- [`examples/cline/`](examples/cline/) — Cline OpenAI Compatible setup
+- [`examples/aider/`](examples/aider/) — Aider environment variables and `.aider.conf.yml`
 
 ## Roadmap
+
+**Implemented (v0.3.0)**
+- Opt-in FreeAI provider (`providers/freeai.mjs`) with catalog `free: true` filter and `providers.freeai.baseUrl` override.
+- Provider onboarding standard: onboarding guide, adapter template, compatibility matrix and limited static neutrality test.
+- Setup examples for OpenCode, Cline and Aider.
 
 **Implemented (v0.2.0)**
 - Opt-in session pinning (`x-free-router-session`) so multi-turn sessions keep their prompt/KV cache warm.

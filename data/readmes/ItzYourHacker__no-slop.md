@@ -76,7 +76,7 @@ It adds less to your files too. Asked for a landing page with three features, th
 - **Writes text you can paste.** No emojis, no hype, one version.
 - **Avoids the default AI look** on web pages: no dead buttons, no glow everywhere, readable text.
 
-All the rules are in one file you can read in a few minutes: [skills/no-slop/SKILL.md](skills/no-slop/SKILL.md).
+All the rules are in one file you can read in a few minutes: [plugin/skills/no-slop/SKILL.md](plugin/skills/no-slop/SKILL.md).
 
 ## Benchmark
 
@@ -156,7 +156,7 @@ The installer supports many more, such as Zed, Roo, Kiro and Trae.
 
 ### By hand
 
-Copy the `skills/no-slop` folder into the folder your agent reads:
+Copy the `plugin/skills/no-slop` folder into the folder your agent reads:
 
 | Agent | One project | All projects |
 |---|---|---|

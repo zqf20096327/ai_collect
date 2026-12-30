@@ -137,7 +137,7 @@ For MCP tools without hooks, use the manual config in the [Client Integration Gu
 }
 ```
 
-Restart Claude Desktop and test: `>>research_chain topic:'remote team policies'`
+Restart Claude Desktop and test by asking Claude to run `system_control(action:"status")`. The result is headed **System Status Overview**.
 
 </details>
 <details name="clients"><summary><picture><img src="https://img.shields.io/badge/Hooks-MCP_tools_only-555E5A?style=flat-square&amp;labelColor=111715" alt="Hooks: MCP tools only" height="20"></picture> <strong>Cursor, VS Code, Windsurf</strong> <sub>MCP config</sub></summary>
@@ -231,10 +231,12 @@ Read top-to-bottom:
 - `>>review target:'src/auth/'` runs the `review` prompt against your auth folder.
 - `^ReACT` overlays the ReACT reasoning framework on this step.
 - `:: 'cite sources'` adds a reminder. The AI judges its own answer against it, and nothing else checks; if it answers FAIL, the step waits for another try. To hold a step on more than the AI's word, use `verify:` or a gate that [runs a check or asks for evidence](docs/guides/gates.md#criterion-types).
-- `--> security_scan :: verify:"npm test"` chains to step 2, which must pass `npm test` before producing output.
+- `--> security_scan :: verify:"npm test"` chains to step 2. `npm test` runs on its answer, and the chain waits there until it passes.
 - `==> implementation` hands the final step off to a client-native agent (a subagent in Claude Code).
 
 `review` ships with the server; `security_scan` and `implementation` stand in for prompts you write.
+
+A new server refuses every `verify:` command until [`MCP_SHELL_VERIFY_ALLOWLIST`](docs/guides/gates.md#allowlist-entry-format) lists it.
 
 Validation runs between steps, not only at the end. For the full operator grammar and examples, see [MCP Tools Reference](docs/reference/mcp-tools.md).
 
@@ -267,10 +269,10 @@ For autonomous test-fix cycles with context-rot prevention: [Ralph Loops Guide](
 Let the AI pick the right resources for the task:
 
 ```
-%judge Help me refactor this authentication module
+%judge >>review target:'src/auth/'
 ```
 
-Analyzes available templates, reasoning frameworks, validation rules, and styles, then recommends the best combination. You confirm before it runs. For scoring and overrides see [Judge Mode Guide](docs/guides/judge-mode.md).
+The prompt does not run yet: the server returns the frameworks, gates, and styles on offer, and the AI picks from them and calls again. See [Modifiers](docs/reference/mcp-tools.md#modifiers-put-first).
 
 ---
 

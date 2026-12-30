@@ -75,7 +75,7 @@
 - **Built-in ToonOut + Seamless SG-02 Host Matting**: Automatically remove backgrounds on NVIDIA GPUs with ToonOut and dark-edge protection/recovery—or launch [**SG-02 Null Matte**](https://github.com/SlassGear/null-matte) in embedded host mode (zero GPU required) to chroma-key solid or semi-transparent VFX frames and send derived versions straight back.
 - **Reference-Video Motion Control**: Extract full-body skeletons from reference videos (RT-DETR + SDPose + FunControlNet) or drive actions directly via reference video (`Singularity Ref2VA`), with optional half-speed **De-Smear** for crisp fast swings.
 - **True Pixel Sampling, Retro Cadence & Palette Post-Processing**: Shared foot baseline and anchors across all directions; export `64×64`, `128×128`, `256×256`, or pre-pixelized **Original Size (Cropped Region)** for HD 2D games. Thin smooth clips into snappy classic pixel holds non-destructively—or hand-edit frame timing and repair pixels inside embedded [**SG-06 Beat Cel**](https://github.com/SlassGear/beat-cel). Unify character colors with pure-NumPy palette quantization, eyedropper preservation rules, and live before/after diffs.
-- **Offline-First & Seamless Migration**: Examples from the online case library download once and then open offline, ready to preview, process, and export with zero GPU. Upgrading from H3 Character Studio `0.8.0` or earlier automatically renames the old data folder in place—preserving preferences, ~50 GB of model weights, and tela without redownloading (GPU runtime packs are pinned per version and refresh via online download or offline bundle import).
+- **Offline-First & Seamless Migration**: Examples from the online case library download once and then open offline, ready to preview, process, and export with zero GPU. Upgrading from H3 Character Studio `0.8.0` or earlier automatically renames the old data folder in place—preserving preferences, ~50 GB of model weights, and tela without redownloading (app updates no longer need a new GPU runtime pack; a new one is downloaded only when it changes).
 - **Bilingual UI & SlassGear Industrial Dark Theme**: Instant `English` / `简体中文` switching alongside System, Light, Dark, and the optional **SlassGear** theme (`#14171D` charcoal / `#252A34` slate / `#F43F5E` crimson) with live SVG motion VI.
 
 ---
@@ -106,8 +106,8 @@
    - Linux x64: `Rift-Frame-<version>-linux-x64.AppImage` (or `.tar.gz` on environments without FUSE)
 2. **Try It with Zero GPU**: Open an online case's example from the Home library—its clips are already finished—and follow the top guidance bar to process and export.
 3. **Set Up Local Generation (NVIDIA GPU)**: Click the top-bar engine status indicator (`ComfyUI / tela`) to open Settings:
-   - **Import Offline Bundle (Recommended)**: Select `rift-frame-offline-*.json` from an offline bundle to **Copy to Model Directory** or **Use in Place**.
-   - **Download Online**: One-click resumable download of missing runtime packs and weights (automatically falls back across ModelScope, `hf-mirror`, and Hugging Face; every file is checked against pinned SHA-256 digests).
+   - **Import Offline Bundle (Recommended)**: Select the folder of an offline bundle and either copy its models or use them inside the bundle.
+   - **Download Online**: One-click resumable download of missing runtime packs and weights (automatically falls back across ModelScope, `hf-mirror`, and Hugging Face; every file is checked against pinned SHA-256 digests). Weights and runtimes are shared with the other SG tools, and you choose where they are stored.
    - **Upgrading from H3 Character Studio**: Existing data migrates automatically on first launch. On Windows, uninstall the old H3 Character Studio entry from **Settings → Apps** once Rift Frame opens cleanly; see [Desktop Manual — Upgrading](docs/en/desktop.md#upgrading-from-h3-character-studio).
 4. **Export Game Assets**: Click **Export** on the Project Export card to output transparent PNG sequences, sprite sheet PNGs, lossless transparent animated WebPs, `character.json`, per-clip `metadata.json`, and `SHA256SUMS.txt`.
 
@@ -169,7 +169,7 @@ rift-frame --help
 | Capability | Bundled with Desktop | Installed via `uv` |
 | --- | --- | --- |
 | Projects, processing, export, External H3 API | ✓ | ✓ |
-| Online GPU runtime pack installation | ✓ | Reuses desktop runtime pack, or point locally via `rift-frame setup runtime` |
+| Installing weights and the GPU runtime | ✓ | Needs the [kakunouko](https://github.com/SlassGear/kakunouko/releases) program on `PATH` |
 | OpenCV batch commands (normals, delivery packs) | — | ✓ |
 
 Every desktop feature has a matching CLI command; see the [CLI Reference](docs/en/cli.md).

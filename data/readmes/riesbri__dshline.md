@@ -1,7 +1,3 @@
-<p align="center">
-  <img src=".github/assets/dshline-hero.svg" alt="" />
-</p>
-
 # dshline
 
 English | [中文](README.zh.md)
@@ -14,6 +10,8 @@ dshline runs in-process as a direct consumer of Harness capabilities rather than
 
 **Website:** [dshline.xyz](https://dshline.xyz)
 
+**Prefer a standalone app?** [dshrs](https://github.com/riesbri/dshrs) is my newer terminal UI for DeepSeek Harness, written in Rust, for macOS (Apple silicon) and Linux.
+
 [![npm](https://img.shields.io/npm/v/%40dshline%2Fdshline?color=ff6b35&labelColor=black&style=flat-square)](https://www.npmjs.com/package/@dshline/dshline)
 [![CI](https://img.shields.io/github/actions/workflow/status/riesbri/dshline/ci.yml?branch=main&color=369eff&labelColor=black&logo=github&style=flat-square&label=ci)](https://github.com/riesbri/dshline/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/riesbri/dshline?color=c4f042&labelColor=black&style=flat-square&label=scorecard)](https://scorecard.dev/viewer/?uri=github.com/riesbri/dshline)
@@ -22,7 +20,7 @@ dshline runs in-process as a direct consumer of Harness capabilities rather than
 ## See it in action
 
 <p align="center">
-  <img src=".github/assets/dshline-demo.gif" alt="Animated terminal walkthrough of dshline: selecting a Harness model, delegating a repository task, and inspecting active work." />
+  <img src=".github/assets/dshline-demo.gif" alt="Scripted dshline demo: choose a model, follow two subagents in /work, and review the fix that restores the missing train stop." />
 </p>
 
 ## Install
@@ -48,7 +46,7 @@ Harness plugins publish capabilities; dshline presents supported capabilities na
 Harness owns capabilities, state, runtime, persistence, and policy. dshline owns terminal presentation.
 
 <p align="center">
-  <img src=".github/assets/dshline-architecture.svg" alt="Capability flow from DeepSeek Harness plugins through standard capability surfaces and dshline adapters to a native terminal UI with real scrollback." />
+  <img src=".github/assets/dshline-architecture.svg" alt="Top-to-bottom diagram: Harness plugins, standard ctx capabilities, dshline adapters, TuiSlots / Screen, and the native terminal. Subagents and jobs share the Work adapter; finished output goes to real scrollback and only a bounded live region redraws." />
 </p>
 
 ### Generic capability integration
@@ -75,7 +73,7 @@ Type `/` to discover the commands and capabilities available in the active Harne
 - `/attach <path>` — attach any file verbatim for the next prompt, as a real Harness file; `@path` remains a textual reference and `/image` remains the image gesture
 - `/sessions` — browse and resume Harness sessions
 - `/worktrees` — choose a working directory represented in your Harness session history, then a conversation there or a new one
-- `/work` — inspect workflows, subagents, and jobs
+- `/work` — inspect subagents and jobs
 - `/subagents` — browse this session's durable subagent conversations, inspect one, and continue a continuable child; also reachable with `c` from `/work`
 - `/connect` — configure providers through Harness
 - `/plugins` — browse, search, and customize the running agent's Harness preset composition

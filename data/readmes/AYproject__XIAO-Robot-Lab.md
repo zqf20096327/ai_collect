@@ -26,6 +26,7 @@
 
 <p align="center">
   <a href="./README_ZH.md"><strong>中文</strong></a> ·
+  <a href="./README_JA.md"><strong>日本語</strong></a> ·
   <a href="#start">Quick start</a> ·
   <a href="#architecture">Design</a> ·
   <a href="#hardware">Hardware</a> ·
@@ -97,7 +98,7 @@ Say **“Give me a wave.”** The phone can match a built-in command or ask an L
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/spark-architecture-en-dark.svg">
-    <img src="./docs/assets/spark-architecture-en.svg" width="100%" alt="The LLM chooses a wave, Android checks the command, and the ESP32-S3 moves the arm and reports completion over BLE.">
+    <img src="./docs/assets/spark-architecture-en.svg" width="100%" alt="Android checks the plan from the LLM and sends a wave command over BLE. The XIAO ESP32-S3 Plus on the Seeed Studio XIAO Robot Board drives the servo and reports completion.">
   </picture>
 </p>
 
@@ -191,3 +192,11 @@ If Spark gave your phone a second life, [give the project a star](https://github
 Copyright 2026 AYproject
 
 Code is available under [Apache 2.0](./LICENSE). The [3D enclosure by Seeed Studio](https://makerworld.com/en/models/3722585-xiao-robot-kit-3d-enclosure-reference-design) has its own CC BY-NC-SA 4.0 license. The firmware builds on [XIAO Robot Kit Sticky](https://github.com/AYproject/XIAO-Robot-Kit-Sticky). Thanks to [@flaviomartil](https://github.com/AYproject/XIAO-Robot-Lab/pull/6) for improving the Ollama guide.
+
+## Disclaimer
+
+XIAO Robot Lab is an independent open-source robotics project. We have not issued or endorsed any cryptocurrency, token, or NFT.
+
+Any third-party tokens using our project name, logo, GitHub repository, or developer identities are unaffiliated with this project.
+
+We do not ask anyone to connect a wallet, claim creator fees, or participate in token-related activities.

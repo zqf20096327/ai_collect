@@ -7,7 +7,9 @@
 **Turn your record collection into a playable sample library.** Find the clean moments in the music you own (exposed
 vocals, pads, chords, textures, drum hits), combine them, and take them into Ableton Live.
 
-![A mix in Studio with four snapshots: drums, bass and keys from two songs, a pad, a Step Slicer and a Vocal Chopper](docs/img/studio.png)
+https://github.com/user-attachments/assets/912a32d1-0390-4848-b3c8-fa9d306ffbb7
+
+**[Try the mix in your browser](https://digitalcratestudio.github.io/DigitalCrate/)**. Bring in the voice, keys, bass and drums from four different songs. Then make your own beat.
 
 - **Library:** browse samples cut from your own songs, sorted by type, key, tempo and mood.
 - **Sketches:** put a few samples together in one key and tempo, and add drums.
@@ -95,6 +97,8 @@ the top.
 
 ## Studio
 
+![A mix in Studio with four snapshots: drums, bass and keys from two songs, a pad, a Step Slicer and a Vocal Chopper](docs/img/studio.png)
+
 - **Try parts.** Press the die on a track to hear drums, bass, vocals or other parts that fit what's playing. Keep what you
   like, and the next ones will be closer to your taste.
 - **Add instruments:**
@@ -107,14 +111,17 @@ the top.
 - **Shape the sound.** Open **Shape**, **Pitch** or **FX** on any track, with an EQ, delay, reverb and Spatial FX. Set a
   **Master Groove** to give every track the feel of one of them.
 - **Put it in order.** Keep versions as **Snapshots**, and blend from one to the next in the **Play strip**.
+- **Keep what you just heard.** Press **Keep the last bars** to save it as a sample.
+- **Use any song.** If no beat was found in a song, press **Set the beat…** and tap along. If it has none, drag over a stretch
+  and use it as a loop.
 
 ## Mixtape
 
 ![A transition in Mixtape, with the two songs lined up bar by bar and the kinds of transition beside them](docs/img/mixtape.png)
 
 - Start with **Suggest an order**, or compare **Other orders** and how well each one fits.
-- Pick from 13 kinds of transition, from a slow blend to one where voice, music, bass and drums change over one by one. Drag
-  it longer, or try another take.
+- Pick from 14 kinds of transition, from a slow blend to **One part at a time**, where drums, bass, music and voice change one
+  after another. Drag it longer, or try another take.
 - Move the crossfader, filters and faders by hand while it plays, and record it.
 - See the whole mix in the **Timeline**, and click anywhere to play from there.
 
@@ -173,9 +180,18 @@ Built on [Demucs](https://github.com/facebookresearch/demucs),
 [Pedalboard](https://github.com/spotify/pedalboard), [MusicBrainz](https://musicbrainz.org) and
 [ListenBrainz](https://listenbrainz.org). Model licenses: [`models/README.md`](models/README.md).
 
+For the introduction, we sampled and remixed four recordings. We used the voice from
+[Traveling Lights](https://ccmixter.org/files/lisadb/56847) by DeBenedictis (lisadb) and the bass from
+[Hope is a Dangerous Thing](https://ccmixter.org/files/admiralbob77/57345) by Admiral Bob under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+We used the keys from [Wet](https://freemusicarchive.org/music/Michett/Palettes/Michett-Wet) by Michett and the drums from
+[Naked Street](https://freemusicarchive.org/music/Cosmic_Analog_Ensemble/Deltas_of_Matacumbo/Cosmic_Analog_Ensemble_-_-Deltas_Of_Matacumbo-_-_32_Naked_Street) by Cosmic Analog Ensemble under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 The songs in the pictures are freely licensed, and were cut up and remixed: [Ketsa](https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/)
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [Tours](https://freemusicarchive.org/music/Tours/Enthusiast/Tours_-_Enthusiast/)
 ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), [HoliznaCC0](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/one-night-in-france-lofi-nostalgic-chill/)
 (CC0) and two [Musopen](https://musopen.org) recordings (CC0 and public domain).
 
 **License:** [AGPL-3.0](LICENSE) (Essentia is AGPL-3.0).
+
+DigitalCrate is an independent project. It is not affiliated with, authorized by or endorsed by Ableton AG. Ableton and Live are
+trademarks of Ableton AG.

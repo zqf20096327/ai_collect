@@ -25,7 +25,7 @@ PhotoStudio 是一个用 **Electron + 原生 HTML / CSS / JavaScript** 写的 Ph
 - **本地智能。** 离线 OCR（chi_sim + eng）识别 / 原位改字 / 隐私打码；本地主体选择、移除 / 替换背景；PSD 导入导出。全部在本机完成。
 - **非破坏编辑。** 调整图层、图层蒙版、图层组；改完随时隐藏、调不透明度或再编辑。
 - **AI 选最佳照片 2.0。** 一次选 2–30 张同场景照片，支持活动 / 人像 / 风光 / 鸟兽 / 商品题材；本机分析清晰度、运动模糊、EXIF 曝光、噪点、构图、逐脸闭眼 / 表情提示与连拍 / HDR / 包围序列保护；可「记住我的取舍」、做逐张隐藏评分的「盲评校准」，也可点「AI 精排」让本机 Magpie 视觉模型复评（离线自动降级）。问题卡片可直接查看对应教程、在独立副本上执行安全的一键修并比较前后像素，或进入「修图并交付」导出修复图。
-- **25 款离线滤镜。** 滤镜 → 滤镜库…：缩略图实时预览、强度滑杆、应用到当前 / 所有图层，或存成非破坏滤镜调整图层；`photo_list_filters` / `photo_apply_filter`。
+- **25 款离线滤镜 + `.cube` LUT。** 滤镜 → 滤镜库…：缩略图实时预览、强度滑杆、应用到当前 / 所有图层，或存成非破坏滤镜调整图层；可导入 `.cube` LUT（1D / 3D，三线性插值，离线保存在本机 `userData/luts`，可随时移除，也能直接用作滤镜调整图层）；`photo_list_filters` / `photo_apply_filter`（支持已导入 LUT 与 `lut_path`）。
 - **自动更新。** 打包版启动约 8 秒后静默检查 GitHub Releases（`sungwsx/photostudio`）；发现可安装新版本后通过系统代理在后台自动下载，`SHA256SUMS.txt` 校验通过才弹窗询问是否重启安装。也可「帮助 → 检查更新…」手动检查；macOS 退出后替换 `.app` 并重启、Windows 退出后解压替换并重启；支持「跳过此版本」。
 - **配方与批处理。** 18 个场景模板（6 个内置 + 11 个社区 + 智能改字）+ `.psrecipe` 配方 2.0 + `--batch` CLI：AI 写一次配方，100 张图批量出；应用内执行模板会校验、审批、快照、失败回滚并生成回执。
 - **可验证与可控。** 修改证据包可下载 HTML / JSON / 前后图 / 差异图并一键回滚；权限支持草稿 / 需批准 / 受控目录 / 暂停；任务中心可查看进度并暂停、继续、取消或重试批量任务。
@@ -35,7 +35,15 @@ PhotoStudio 是一个用 **Electron + 原生 HTML / CSS / JavaScript** 写的 Ph
 - **两种界面风格。** 顶栏可随时切换「极简 / 全功能」：极简模式只保留画布和 AI 自然语言对话，适合不想学 Photoshop 操作的人；全功能模式保留完整工具栏、菜单和面板。
 - **内置摄影教程。** 9 节原创中文教程，覆盖曝光、对焦、构图、光线、色彩、人像、风光、后期与导出；每节带本地示例图、可执行验收断言、「试一试」入口和全文搜索，在 App 内直接阅读，不跳转，参考 Adobe、Nikon、Canon、Cambridge in Colour 等权威来源。
 - **学—评—修。** 教程内可对当前画布做本地分析，给出清晰度 / 曝光 / 构图 / 噪点评分、问题原因与修正建议；安全的问题可在独立副本上一键修并查看前后对比，运动模糊、闭眼、构图与降噪会明确提示换帧或人工复核，练习配方仍可交给 AI 审阅。
+- **自动保存与崩溃恢复。** 编辑后约 1 秒将未保存文档原子写入本机 `userData/autosave/session.json`；下次启动若发现残留会话，会列出文档并让你选择恢复全部或丢弃。关闭未保存标签页会询问保存 / 放弃 / 取消；关闭窗口或退出前可「暂存并退出」，再启动继续恢复。自动暂存最多 20 个文档、默认保留 7 天，不保存撤销历史，也不上传任何内容。
 - **开箱即用。** macOS 与 Windows x64 安装包、中文手册、截图、验证脚本；不要求用户装 Node。
+
+## v1.6.0 新增：自动保存与崩溃恢复 · `.cube` LUT · 配方断言补全
+
+- **自动保存与崩溃恢复**：`app/autosave.js` 原子维护 `userData/autosave/session.json`，最多暂存 20 个未保存文档、总大小默认 256 MB、保留 7 天；恢复图层、像素、文字 / 形状属性、蒙版、调整层、候选和评论，不恢复撤销历史。关闭未保存标签页时可保存 / 放弃 / 取消；关闭窗口或退出时可「暂存并退出」，并等待暂存写入完成。
+- **`.cube` LUT 导入 + 本地滤镜库**：支持 1D / 3D、`DOMAIN_MIN/MAX`、`LUT_3D_INPUT_RANGE` / `LUT_1D_INPUT_RANGE`、三线性 / 线性插值与 0–100 强度混合；离线保存到 `userData/luts`，上限 64 个 / 单个 16 MB / 合计 128 MB，拒绝符号链接并使用原子写入。渲染层按需读取 LUT 元数据；失败 `lut_path` 会回滚新导入，不可用的滤镜调整层退化为原图。
+- **配方断言与报告**：`photo_apply_recipe` 和批处理接受 `assertions` 的 `assert` 别名，校验时归一化；`RECIPES.md` 补全断言、失败策略、批量报告与证据包字段说明。
+- **测试**：`tests/test-autosave.mjs` **16 / 16**、`tests/e2e_ui_autosave.mjs` **21 / 21**、`tests/test-filters.mjs` **89 / 89**、`tests/e2e_filters.mjs` **80 / 80**、`tests/test-mcp-p2.mjs` **98 / 98**；工具数保持 **102 MCP / 51 应用内 / 18 模板**。
 
 ## v1.5.0 新增：选片 2.0 深化与学—评—修闭环
 
@@ -168,7 +176,7 @@ cd app && npm run mcp
 | 选区 | 矩形 / 椭圆 / 套索；新建 / 添加 / 减去 / 交叉；羽化；抗锯齿；反选；清除选中像素；裁剪到选区 |
 | 工具 | 移动、选框、套索、裁剪、吸管、画笔、橡皮擦、油漆桶、文字、矩形/椭圆、抓手、缩放 |
 | 调整 | 亮度/对比度、色相/饱和度、反相、黑白、高斯模糊、锐化；当前图层 / 所有图层 |
-| 滤镜库 | 25 款离线滤镜（经典 / 胶片 / 色彩 / 艺术 / 特效）；强度 0–100；缩略图 + 实时预览；当前图层 / 所有图层 / 滤镜调整图层 |
+| 滤镜库 | 25 款离线滤镜（经典 / 胶片 / 色彩 / 艺术 / 特效）；强度 0–100；缩略图 + 实时预览；当前图层 / 所有图层 / 滤镜调整图层；导入 `.cube` LUT（1D / 3D，本机滤镜库，上限 64 个 / 合计 128 MB，可移除） |
 | 文字 / 形状 | 独立可编辑文字图层（字体、字号、粗斜体、颜色、对齐）；矩形 / 椭圆形状层 |
 | 文件 | PNG / JPG / WebP 打开；PNG / JPG 导出；`.pstudio` 项目保存 / 另存 / 打开；拖拽打开 |
 | 历史 | 最多 40 步；点击跳转；撤销 / 重做；AI 轮次 checkpoint「撤销本轮」 |
@@ -187,11 +195,11 @@ cd app && npm run mcp
 
 ### 下载安装包
 
-预编译包在 [GitHub Releases · v1.5.0](https://github.com/sungwsx/photostudio/releases/tag/v1.5.0)（本仓库不提交二进制文件）：
+预编译包在 [GitHub Releases · v1.6.0](https://github.com/sungwsx/photostudio/releases/tag/v1.6.0)（本仓库不提交二进制文件）：
 
-- macOS 13+（Intel x64）：`PhotoStudio-1.5.0-mac-x64.dmg` 或 `...zip`
-- Windows 10/11 x64：`PhotoStudio-1.5.0-win-x64.zip`
-- 旧版仍在 [v1.4.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.4.0)、[v1.3.1 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.3.1)、[v1.3.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.3.0)、[v1.2.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.2.0)、[v1.1.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.1.0) 和 [v1.0.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.0.0)。
+- macOS 13+（Intel x64）：`PhotoStudio-1.6.0-mac-x64.dmg` 或 `...zip`
+- Windows 10/11 x64：`PhotoStudio-1.6.0-win-x64.zip`
+- 旧版仍在 [v1.5.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.5.0)、[v1.4.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.4.0)、[v1.3.1 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.3.1)、[v1.3.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.3.0)、[v1.2.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.2.0)、[v1.1.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.1.0) 和 [v1.0.0 Release](https://github.com/sungwsx/photostudio/releases/tag/v1.0.0)。
 
 > Windows 包仍是从 macOS 交叉构建的，但已新增 **Windows CI（`windows.yml`，`windows-latest`）与本机冒烟脚本 `scripts/windows-smoke.ps1`**；首次真机运行结果待补（见 [docs/VERIFICATION-WINDOWS.md](docs/VERIFICATION-WINDOWS.md)）。首次运行可能被 SmartScreen 拦（更多信息 → 仍要运行）。macOS 包为 ad-hoc 签名，首次可能需右键 → 打开。
 
@@ -225,9 +233,11 @@ Windows 安装包目前通过 macOS 上的 Electron win32-x64 运行时交叉打
 | 测试 | 结果 | 说明 |
 | --- | --- | --- |
 | 应用内 selftest（1440 / 1040） | **406 / 406** · **411 / 411** | 真实 Electron 窗口，UI + 画布 + 工具 + 附件 + AI fake（含思考深度）+ 更新对话框 + 极简界面 + 教程阅读器（分类 / 切换 / 搜索 / 离线来源 / Esc） |
+| 打包版 selftest（1.6.0） | **406 / 406** | packaged macOS app（1440×900） |
 | 打包版 selftest（1.5.0） | **406 / 406** | packaged macOS app（1440×900） |
 | 打包版 selftest（1.4.0） | **406 / 406** | packaged macOS app（1440×900） |
 | 打包版 selftest（1.3.1） | **397 / 397** | packaged macOS app（1440×900） |
+| 打包版 MCP E2E（1.6.0） | **18 / 18** · **55 / 55** · **8 / 8** | packaged macOS app：原流程 + v1.1 + HTTP |
 | 打包版 MCP E2E（1.5.0） | **18 / 18** · **55 / 55** · **8 / 8** | packaged macOS app：原流程 + v1.1 + HTTP |
 | 打包版 MCP E2E（1.4.0） | **18 / 18** · **54 / 54** · **8 / 8** | packaged macOS app：原流程 + v1.1 + HTTP |
 | QA E2E | **39 / 39** | 原功能：打开、图层、选区、调整、文字、导出等 |
@@ -243,8 +253,8 @@ Windows 安装包目前通过 macOS 上的 Electron win32-x64 运行时交叉打
 | **OCR 单测** | **42 / 42** | tesseract.js 真实识别中文 / 英文 fixture；坏图 / 超时 / 恢复 |
 | **PSD 单测** | **134 / 134** | ag-psd 往返：图层、混合模式、alpha、保真结构、组与蒙版、异常输入 |
 | **MCP HTTP 单测** | **13 / 13** | 协议 / 批处理 / CORS / Host / Origin / 错误码 |
-| **滤镜库单测** | **49 / 49** | `app/filters.js` 纯 Node：25 款滤镜、强度混合、确定性、alpha 保持、异常输入 |
-| **滤镜库 UI E2E** | **48 / 48** | 真实 Electron：滤镜库对话框、卡片名称可见性（默认 / 紧凑窗口）、分类、实时预览、强度、取消恢复、当前 / 所有图层 + 撤销、滤镜调整图层 + 编辑、AI + MCP 工具 |
+| **滤镜库单测** | **89 / 89** | `app/filters.js` 纯 Node：25 款滤镜、强度混合、确定性、alpha 保持、异常输入；`.cube` LUT 解析（1D / 3D、DOMAIN、错误输入）、三线性插值、强度混合、注册 / 解析 / 移除；长名称 hash slug、元数据桩 + 按需加载（同步 / 异步 loader）、未加载时报错 |
+| **滤镜库 UI E2E** | **80 / 80** | 真实 Electron：滤镜库对话框、卡片名称可见性（默认 / 紧凑窗口）、分类、实时预览、强度、取消恢复、当前 / 所有图层 + 撤销、滤镜调整图层 + 编辑、AI + MCP 工具；LUT 导入 / 拒绝 / 移除、LUT 分类与缩略图、LUT 调整图层 + 编辑、AI / MCP `lut_path`、元数据列表与按需读取、LUT 库安全（长名碰撞、同 slug 消歧、符号链接目录 / 索引 / 文件拒绝（含移除）、只读目录移除失败、失败 `lut_path` 不留库、旧索引迁移、列表 64 个上限） |
 | **选最佳照片单测** | **44 / 44** | `app/best-photo.js` 纯 Node：清晰 / 模糊、曝光、噪点、色彩、对比、构图、dHash 去重、AI 融合、30 张批量、异常输入 |
 | **选最佳照片 UI E2E** | **43 / 43** | 真实 Electron：多选上传、评分卡片、题材预设、记住取舍、盲评校准、逐脸提示、HDR 组保护、问题到教程、一键修与前后对比、交付导出、AI 精排（假 Magpie）、离线降级、打开为文档、另存副本 |
 | **自动更新单测** | **99 / 99** | 纯 Node + mock HTTP：semver、资产选择、校验和、代理感知 fetch、Electron net.request 适配器（重定向 / 流式响应 / 响应体超时 / 取消）、并发检查 / 下载合并与 check/download 竞争、最多 3 次指数退避、HTTPS 重定向拒绝、自动下载、安装幂等、spawn 超时、安装准备失败恢复、跳过期间在途下载丢弃、跳过版本、暂存安装 / 助手脚本 |
@@ -255,10 +265,12 @@ Windows 安装包目前通过 macOS 上的 Electron win32-x64 运行时交叉打
 | **平台单测** | **84 / 84** | 证据包、权限、工具目录、批量任务、隐私预览、冲突路径与字节保护 |
 | **P1 智能单测** | **61 / 61** | 选片 2.0、EXIF、离线逐脸提示、HDR 组保护、盲评、个人风格、选区桥、配方 2.0、技能包、学习闭环、断言去重、一键修安全边界 |
 | **互操作单测** | **89 / 89** | JPEG / PNG EXIF·GPS·XMP·IPTC 容器扫描、剥离、sidecar、硬链接防护与元数据往返 |
-| **MCP P2 单测** | **95 / 95** | 权限、任务、配方、路径解析、RAW / 生成桥接、元数据与候选流程 |
+| **MCP P2 单测** | **98 / 98** | 权限、任务、配方、路径解析、RAW / 生成桥接、元数据与候选流程 |
 | **共享任务 / 权限单测** | **35 / 35** | 原子持久化、任务快照与控制命令、权限同步、损坏状态 fail-closed |
+| **自动暂存单测** | **16 / 16** | 纯 Node：原子写入 / 覆盖 / `0600`、schema 与项目校验、20 文档与 256 MB 读写上限、7 天过期、损坏文件隔离、symlink 拒绝、清除 |
+| **自动暂存 UI E2E** | **21 / 21** | 真实 Electron：单实例保护、dirty / 仅评论暂存、重启恢复蒙版·调整层·组·选区、关闭标签保护、原生 `app.quit` 退出保护、干净退出清旧暂存、损坏会话全有或全无保留 |
 
-完整 1.5.0 验证记录（测试矩阵、打包校验、发布资产哈希）：[docs/VERIFICATION-1.5.0.md](docs/VERIFICATION-1.5.0.md)；完整 1.4.0 验证记录：[docs/VERIFICATION-1.4.0.md](docs/VERIFICATION-1.4.0.md)；完整 1.3.1 验证记录：[docs/VERIFICATION-1.3.1.md](<docs/VERIFICATION-1.3.1.md>)；1.3.0 功能验证见 [docs/VERIFICATION-1.3.md](<docs/VERIFICATION-1.3.md>)。
+完整 1.6.0 验证记录（测试矩阵、打包校验、发布资产哈希）：[docs/VERIFICATION-1.6.0.md](docs/VERIFICATION-1.6.0.md)；完整 1.5.0 验证记录：[docs/VERIFICATION-1.5.0.md](docs/VERIFICATION-1.5.0.md)；完整 1.4.0 验证记录：[docs/VERIFICATION-1.4.0.md](docs/VERIFICATION-1.4.0.md)；完整 1.3.1 验证记录：[docs/VERIFICATION-1.3.1.md](<docs/VERIFICATION-1.3.1.md>)；1.3.0 功能验证见 [docs/VERIFICATION-1.3.md](<docs/VERIFICATION-1.3.md>)。
 
 ```bash
 # 从仓库根目录
@@ -269,15 +281,15 @@ node tests/e2e_mcp_http.mjs        # 8（真实 Electron --mcp-http）
 node tests/e2e_batch_cli.mjs       # 5
 node tests/e2e_ui_v11.mjs          # 14（Playwright Electron）
 node tests/test-mcp-http.mjs       # 13（纯 Node）
-node tests/test-filters.mjs        # 49（纯 Node，滤镜引擎）
-node tests/e2e_filters.mjs         # 48（Playwright Electron，滤镜库 UI）
+node tests/test-filters.mjs        # 89（纯 Node，滤镜引擎 + .cube LUT）
+node tests/e2e_filters.mjs         # 80（Playwright Electron，滤镜库 UI + LUT）
 node tests/test-best-photo.mjs     # 44（纯 Node，评分引擎）
 node tests/e2e_best_photo.mjs      # 43（Playwright Electron，选最佳照片 UI）
 node tests/test-platform.mjs       # 84（P0 平台）
 node tests/test-runtime-state.mjs  # 35（共享任务 / 权限状态）
 node tests/test-p1.mjs             # 61（P1 智能模块）
 node tests/test-interop.mjs        # 89（P2 元数据与隐私）
-node tests/test-mcp-p2.mjs         # 95（MCP P2 集成）
+node tests/test-mcp-p2.mjs         # 98（MCP P2 集成）
 node tests/test-ocr.mjs            # 42
 node tests/test-psd.mjs            # 134
 node tests/test-updater.mjs        # 99（纯 Node，mock HTTP）
@@ -309,7 +321,7 @@ app/                  Electron 应用
   index.html          UI（全中文）
   styles.css
   js/engine.js        画布 / 图层 / 选区 / 调整 / 历史
-  filters.js          25 款纯 JS 离线滤镜（UMD，可在 Node 里 require 单测）
+  filters.js          25 款纯 JS 离线滤镜 + .cube LUT 解析 / 三线性插值（UMD，可在 Node 里 require 单测）
   best-photo.js       选最佳照片评分引擎（纯 JS、离线、可单测）
   js/app.js           UI 事件 + 51 个 AI 工具 + MCP bridge
   js/platform.js      P0 证据包、权限、工具发现与可观测任务核心
@@ -321,11 +333,12 @@ app/                  Electron 应用
   workflow-pack.js    配方 2.0、技能包与品牌 profile
   raw-bridge.js       RAW 本机 CLI 桥接
   generation-bridge.js 本地 / 显式远程生成桥接
-  js/feature-filters.js 滤镜库对话框：缩略图 / 实时预览 / 强度 / 应用 / 滤镜调整图层
+  js/feature-filters.js 滤镜库对话框：缩略图 / 实时预览 / 强度 / 应用 / 滤镜调整图层 / LUT 导入与移除
   js/selftest.js      应用内 selftest
   ai-harness.js       OpenAI Agents SDK harness
   mcp-server.js       MCP JSON-RPC core + stdio transport
   mcp-http.js         loopback Streamable HTTP transport
+  autosave.js         自动暂存、校验、TTL 与损坏文件隔离
   ocr.js              本地 OCR（tesseract.js）
   psd.js              PSD 导入 / 导出（ag-psd）
   recipes/            18 个场景模板（6 内置 + 11 社区 + 智能改字）
@@ -341,7 +354,7 @@ DOUBAO_MCP_GUIDE.md   豆包本地 MCP 接入步骤
 AI_HARNESS.md         内置 AI 助手架构
 AI_DESIGN.md          设计笔记
 DESIGN.md
-docs/                 发布、维护说明、VERIFICATION-1.1.md / 1.3.0 / 1.3.1 / 1.4.0 / 1.5.0
+docs/                 发布、维护说明、VERIFICATION-1.1.md / 1.3.0 / 1.3.1 / 1.4.0 / 1.5.0 / 1.6.0
 scripts/              仓库检查脚本
 ```
 
@@ -355,7 +368,7 @@ scripts/              仓库检查脚本
 - Windows 包为交叉构建；已加 Windows CI（`windows.yml`）+ 本机冒烟脚本，真机结果待补（[docs/VERIFICATION-WINDOWS.md](docs/VERIFICATION-WINDOWS.md)）；macOS 包为 Intel x64（Apple Silicon 需 Rosetta 2）。
 - MCP HTTP 为 loopback-only、POST-only（不提供 SSE GET 流）；同一时间一个工作区。
 - 自动更新：开发模式（`npm start`）只下载校验并提示，不替换应用；发布缺少 `SHA256SUMS.txt` 时拒绝自动安装；DMG 需手动拖入“应用程序”；Windows 更新助手与 Windows 包一样尚未在 Windows 实机验证。v1.3.0 及更早版本自带旧更新器，在受本机 DNS / 代理影响的机器上无法自更新，需要手动安装一次 v1.3.1；系统代理完全不可用或 GitHub 被封时，v1.3.1 仍会失败，但会给出中文提示与重试 / 发布页入口。
-- 关闭标签页 / 退出不会弹保存确认，也没有自动保存。
+- 自动暂存只覆盖本机当前会话中仍为未保存状态的文档（最多 20 个、默认 7 天），不保存撤销 / 重做历史；超过 256 MB 或写入失败时会提示，仍需手动保存 `.pstudio`。它不等于云备份，也不替代正常保存。
 - 选最佳照片是本地启发式评分（清晰度 / 曝光 / 对比度 / 色彩 / 构图 / 噪点 + dHash 连拍相似），不是人脸识别或审美模型；AI 精排需要本机 Magpie 视觉模型，离线时自动只用本地评分；一次最多 30 张，AI 精排只送本地前 12 张。
 - 选片 2.0 的逐脸闭眼 / 表情提示是离线肤色连通域与明暗启发式，不是人脸识别或生物识别模型；显式传入的本地检测事实始终优先，复杂场景、侧脸、遮挡与低分辨率照片必须人工确认。个人风格与盲评反馈只存本机，只影响排序权重。
 - 一键修只覆盖可验证且安全的像素调整，并且始终在独立副本上执行；运动模糊、闭眼、严重高光溢出、构图与降噪不能靠自动修真正解决，会明确要求换帧或人工处理。修复图导出不覆盖原图。
@@ -387,6 +400,7 @@ scripts/              仓库检查脚本
 - [RECIPES.md](RECIPES.md) — 配方 / 批处理 / 场景模板
 - [docs/P0-P1-P2-IMPLEMENTATION.md](docs/P0-P1-P2-IMPLEMENTATION.md) — P0/P1/P2 落地总览与边界
 - [docs/P0-PLATFORM.md](docs/P0-PLATFORM.md) · [docs/P1-INTELLIGENCE.md](docs/P1-INTELLIGENCE.md) · [docs/COMMUNITY_TEMPLATES.md](docs/COMMUNITY_TEMPLATES.md) — 模块与社区模板
+- [docs/VERIFICATION-1.6.0.md](docs/VERIFICATION-1.6.0.md) — 1.6.0 验证记录（测试矩阵 + 打包 + 资产哈希）
 - [docs/VERIFICATION-1.5.0.md](docs/VERIFICATION-1.5.0.md) — 1.5.0 验证记录（测试矩阵 + 打包 + 资产哈希）
 - [docs/VERIFICATION-1.4.0.md](docs/VERIFICATION-1.4.0.md) — 1.4.0 验证记录（测试矩阵 + 打包 + 资产哈希）
 - [docs/VERIFICATION-1.3.1.md](docs/VERIFICATION-1.3.1.md) — 1.3.1 自动更新修复验证证据

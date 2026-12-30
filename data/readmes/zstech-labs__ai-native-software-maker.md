@@ -21,19 +21,21 @@ Turns a vague "I want to build X" or "my current process is a pain" into working
 
 ## Key features
 
-- A six-stage delivery workflow with user confirmation at the end of every stage (staged confirmation)
-- Careful interview design: a four-step interview funnel + fake-requirement identification (cost / scenario / value tests)
-- Audience-specific interview strategies + a user persona that carries all the way to implementation: children, teenagers, non-technical adults, the elderly
-- Control-selection discipline for non-technical users: pick the right native control or combination in the first version, don't make users hand-type structured data, don't expect users to name controls
-- Value-flow-back discipline: valid initial values, display refreshes on selection, edit echoes original values, defaults don't fake a selected value; extracted into a pure logic module verified with behavior-level cases, not static assertions or waiting for user feedback
-- Runtime-channel discipline: first check which control interactions the channel the user actually uses supports, then choose controls; build from basic components when the channel doesn't support them, don't keep swapping among sibling control forms; actually click through each control in that channel before delivery and write a "channel capability check table" to disk (with three-layer root causes and the discriminating signal)
-- UAT tiered by technical background: technical users get root causes for repeat defects (symptom / cause / impact / regression evidence); non-technical users only check "everything is clickable and the flow completes," with no technical concepts like static version or cloud hosting used to explain or trade for a pass
-- Requirements written in business semantics only: Stage 1 rewrites implementation claims like "text box" or "fill in this format" into business semantics, records the original wording and the reason into an "implementation-claim stripping record," and leaves the control form to Stage 4 for the AI to decide
-- AI-native process optimization principles and anti-patterns
-- Code and test cases written in sync, a five-layer test system (unit + coverage / lightweight integration / system / regression / UAT) + a comprehensive test-metrics report
-- Stages 4–5 coded and tested automatically by the AI agent, with test scripts written to disk and repeatable; humans keep only the confirmation gates and UAT
-- Stage 6 defaults to local delivery and generates an on-disk delivery doc pack (usage guide / deployment & environment / test report / requirement list archive)
-- Borrows from international consulting firms' delivery methodology: staged confirmation gates, business use cases, requirements traceability matrix
+- Six-stage delivery workflow: requirements → current process → AI-native process → code & cases → testing → release, with a confirmation gate at every stage
+- When to use and when not to: non-applicable cases called out (one-off data scripts, single-point bug fixes in an existing system, fixed PRDs, pure documents) with a counter-example table
+- Lightweight mode for small requests: Stages 1–3 merge into one lightweight requirement sheet confirmed once; the control, real-verification, and version floors stay
+- Failure-pattern library (FP-01–FP-12): real rework patterns — symptom, common misjudgement, root cause, early signal, handling — to match against when the same problem keeps coming back
+- Interview and requirements method: four-step interview funnel, three fake-requirement tests, audience-specific interview strategies, a user persona carried through to implementation
+- Requirements written in business semantics only: control and format wording from the user is an implementation claim, stripped and recorded in Stage 1; the AI decides the control form in Stage 4
+- Control discipline for non-technical users: choose controls and combinations right in the first version, make values flow back to the display and save correctly, verify with behavior-level cases
+- Runtime-channel check: before coding, check which control interactions and runtime constraints the user's actual channel supports; click through every control in that channel; write the check tables to disk with the code
+- Real-channel smoke gate: running in the real environment is what counts as tested; every main flow keeps raw evidence; anything unverified is marked "unverified" and never claimed as passing
+- Honest and gentle wording: no jargon for non-technical users — just "I can't verify this one for you; here is how you can check"
+- Traceability authenticity: every Must requirement points to a real existing case / smoke / UAT record; verification coverage must be 100%
+- UAT tiered by technical background: technical reviewers get root causes, non-technical reviewers only check "everything clickable, flow completes"; no technical boundary traded for a pass
+- Artifact version chain and diagnostics: version agrees everywhere, one delivery package, raw failures kept in a log
+- Testing and delivery: code and cases in sync, five-layer testing with a metrics report, local delivery by default with an on-disk doc pack
+- Borrows from international consulting firms' delivery methodology: staged confirmation, business cases, requirements traceability matrix
 
 ## Directory structure
 
@@ -44,9 +46,12 @@ AI-Native-Software-Maker/
 │   ├── interview-design.md      # Interview design, fake-requirement identification, implementation-claim rewriting
 │   ├── requirement-mining.md    # Questioning toolkit and output templates
 │   ├── ai-native-principles.md  # AI-native process optimization principles
-│   ├── ui-control-selection.md  # Control selection, value-flow-back, runtime-channel check, anti-patterns, coding self-check list
-│   ├── test-case-template.md    # Test cases (incl. channel click-through specialty), tiered UAT checklist, defect record template
-│   └── release-checklist.md     # Release checklist and delivery doc pack template
+│   ├── ui-control-selection.md  # Control selection, value-flow-back, runtime-channel check (control interaction + runtime constraints), anti-patterns, coding self-check list
+│   ├── test-case-template.md    # Test cases (incl. channel click-through and real-channel smoke specialties), tiered UAT checklist, defect record template
+│   ├── release-checklist.md     # Release checklist and delivery doc pack template
+│   └── failure-patterns.md      # Failure-pattern library (FP-01–FP-12) from real rework records
+├── scripts/
+│   └── check_skill.py           # Self-test baseline + prompt consistency checker (repo only; not inside install bundles)
 ├── prompts/
 │   ├── doubao-prompt.md         # Chat-environment edition — for Doubao's "New Chat" mode (新对话) / agents without skill upload (the "New Work Task" mode can upload the skill, see Method 2)
 │   ├── qwen-prompt.md           # Chat-environment edition — paste into Qwen Office (no local execution assumed)
@@ -62,12 +67,27 @@ AI-Native-Software-Maker/
 | 2. Current process | Restore the AS-IS | Current process + pain-point list |
 | 3. AI-native optimization | Design the TO-BE process | New process + human-AI division + interaction-constraint list |
 | 4. Code & test cases | Implement + write tests in sync + control & value-flow-back self-check + runtime-channel check and click-through | Code + test cases + channel check table |
-| 5. Software testing | Auto-run tests + coverage gate + value-flow-back verification + channel click-through + tiered UAT + defect loop | Comprehensive test report (metrics + root causes) |
+| 5. Software testing | Auto-run tests + real-channel smoke + coverage gate + value-flow-back verification + channel click-through + tiered UAT + defect loop | Comprehensive test report (metrics + smoke evidence + root causes) |
 | 6. Publish & deliver | Local delivery (default) / deployment / online app | Release artifact + delivery doc pack (on disk) |
+
+For a small request that meets all four conditions (one requester who is also the only user, one function, no external accounts or payments, requirements already clear), the **lightweight mode** merges Stages 1–3 into one lightweight requirement sheet confirmed once; Stage 4–6 verification floors are never lifted.
+
+## Single source of truth for rules (since v1.2.0)
+
+Each rule is written once. To change a rule, edit only its source, then check that the references still hold:
+
+| Content | Location | Role |
+|---|---|---|
+| Rules, disciplines, gates | `SKILL.md` stages | **Single source of truth**: what must be done and what is forbidden is defined once, here |
+| Templates / tables / checklists / cases | `references/*.md` | Execution material only; no rule text restated; points back to the matching stage in `SKILL.md` |
+| Chat-environment condensed editions | `prompts/*.md` | Standalone paste-ables for environments without a skill directory; rules share the same source as `SKILL.md`, which prevails on conflict; the Iron rules section is only a rule index |
+| Capability description | `README.md`, expert description | Describes capabilities only; defines no rules |
+
+The repository also ships a zero-dependency maintenance script, `scripts/check_skill.py` (not included in install bundles). Run `python3 scripts/check_skill.py` after changing a rule: it verifies the version fields, the six stages and named disciplines, that every `references/` file is listed, that the three prompts' iron rules agree and cover every rule anchor, README / CHANGELOG / expert-pack versions, installed copies, and packaged artifacts. Use `--only prompts` for prompt consistency alone (S-06).
 
 ## Compatibility & triggers
 
-Two delivery forms, chosen by what the tool can actually read. **If the tool can read a `SKILL.md` directory, install the folder — do not paste a prompt.** The folder loads progressively (`description` → `SKILL.md` → only the reference files actually referenced), so you keep all six reference documents instead of a condensed summary.
+Two delivery forms, chosen by what the tool can actually read. **If the tool can read a `SKILL.md` directory, install the folder — do not paste a prompt.** The folder loads progressively (`description` → `SKILL.md` → only the reference files actually referenced), so you keep all seven reference documents instead of a condensed summary.
 
 ### Skills-capable tools — install the folder
 
@@ -112,7 +132,7 @@ You can also import the `.skill` bundle with one click.
 
 ### Method 2: import into Doubao
 
-**Doubao's "New Work Task" mode (新工作任务) supports uploading a skill package — prefer that**, because `SKILL.md` and all six `references/` files take effect together:
+**Doubao's "New Work Task" mode (新工作任务) supports uploading a skill package — prefer that**, because `SKILL.md` and all seven `references/` files take effect together:
 
 1. Open the Doubao desktop app and switch to the **新工作任务** ("New Work Task") mode (the standalone Doubao Work client opens in this mode).
 2. Open the Skills entry → **+ Add** → **Upload skill**.
@@ -160,7 +180,7 @@ Trae offers three import paths, and **they are not equivalent**:
    zip -r ai-native-software-maker.zip ai-native-software-maker
    ```
 2. **Copy into the skills directory.** Project: `.trae/skills/`; global: `~/.trae-cn/skills` (Windows: `%userprofile%/.trae-cn/skills`).
-3. **Avoid the three-field form.** Trae's Create Skill panel only accepts name / description / instructions. Pasting `SKILL.md` there silently drops all six reference files, leaving a great workflow with none of its supporting method.
+3. **Avoid the three-field form.** Trae's Create Skill panel only accepts name / description / instructions. Pasting `SKILL.md` there silently drops all seven reference files, leaving a great workflow with none of its supporting method.
 
 ## Upload to GitHub
 
@@ -175,7 +195,7 @@ git push -u origin main
 
 ## Changelog
 
-Current version: **v1.0.4**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
+Current version: **v1.3.0**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
 
 ## License
 

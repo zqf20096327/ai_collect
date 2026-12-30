@@ -26,26 +26,30 @@
 
 <table>
   <tr>
+    <td width="50%"><img src="assets/readme-desktop-git.jpg" alt="Desktop Git workbench and branch switcher popover" /><br /><strong>Git workbench &amp; branch switcher</strong></td>
+    <td width="50%"><img src="assets/readme-desktop-usage.jpg" alt="Desktop Pi usage analytics and subscription quota" /><br /><strong>Pi usage &amp; subscription quota</strong></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="assets/readme-desktop-project.jpg" alt="Desktop project files and growth tree" /><br /><strong>Project files &amp; growth tree</strong></td>
     <td width="50%"><img src="assets/readme-desktop-files.jpg" alt="Desktop split diff and FileViewer zoom" /><br /><strong>Side-by-side diff &amp; zoom</strong></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/readme-desktop-context.jpg" alt="Desktop context inspector treemap" /><br /><strong>Context inspector</strong></td>
+    <td width="50%"><img src="assets/readme-desktop-dusk.jpg" alt="Desktop Dusk &amp; Mist theme with attachments and Artifacts panel" /><br /><strong>Dusk &amp; Mist theme &amp; Artifacts</strong></td>
   </tr>
   <tr>
     <td width="50%"><img src="assets/readme-desktop-import.jpg" alt="Desktop session import" /><br /><strong>Session import</strong></td>
     <td width="50%"><img src="assets/readme-desktop-models.jpg" alt="Desktop model provider picker" /><br /><strong>Model providers</strong></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/readme-desktop-context.jpg" alt="Desktop context inspector treemap" /><br /><strong>Context inspector</strong></td>
     <td width="50%"><img src="assets/readme-desktop-skills.jpg" alt="Desktop skills workspace" /><br /><strong>Skills</strong></td>
-  </tr>
-  <tr>
     <td width="50%"><img src="assets/readme-desktop-prompts.jpg" alt="Desktop prompt templates workspace" /><br /><strong>Prompt templates</strong></td>
-    <td width="50%"><img src="assets/readme-desktop-dusk.jpg" alt="Desktop Dusk &amp; Mist theme" /><br /><strong>Dusk &amp; Mist theme</strong></td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/readme-mobile-showcase.png" width="840" alt="Mobile UI screens: chat, workspaces, session import, file viewer, model providers, context inspector, and prompt templates" /><br />
-  <strong>Mobile UI</strong> — Chat · Workspaces · Session import · File viewer · Providers · Context inspector · Prompt templates
+  <img src="assets/readme-mobile-showcase.png" width="840" alt="Mobile UI screens: chat, attachments and dark theme, project files, branch switcher, context treemap, usage and quota, 400-cell grid, and Git workbench" /><br />
+  <strong>Mobile UI</strong> — Chat · Attachments · Project files · Branch switcher · Context treemap · Usage &amp; quota · 400-cell grid · Git
 </p>
 
 ## Contents
@@ -57,15 +61,18 @@
 
 ## Features
 
-- **Chat &amp; workspaces** — Streaming reasoning/tools, offline **KaTeX** &amp; **Mermaid**, `+` file refs, inline **Git branch switching**, day-grouped timeline, session branching/pinning/drafts, and redacted JSONL/HTML export.
-- **Session import** — Read-only search &amp; import from Claude Code, Codex, OpenCode, Cursor, Antigravity, Kimi Code, WorkBuddy, Qwen Code, Grok, ZCode, and dsh.
-- **Overview, terminal &amp; diffs** — Compact session overview popover (workspace, GitHub identity, running PTY tasks, and outputs), interactive right-drawer **PTY terminal** (`node-pty` + `xterm`), per-round Git growth tree, code highlighting, zoomable Markdown previews, and inline diffs by default with optional side-by-side views and hunk staging.
-- **Models, skills &amp; extensions** — Custom/built-in providers with thinking probing, MCP tools, package/skill toggles, editable `.md` [prompt templates](docs/resources.md), and inline [extension Web UI](docs/extension-web-ui.md).
-- **Context &amp; mobile UI** — Treemap and 400-cell context inspector with inline `200K`/`1M` editing, QR mobile pairing, **Nord &amp; Paper** / **Dusk &amp; Mist** themes, and 5 UI languages.
+- **Chat and title menu** — Redesigned new-session start page (quick-start chips and recent sessions), streaming reasoning and tools, automatic coalescing of consecutive model switches, offline **KaTeX** and **Mermaid**, day-grouped timeline, session title dropdown (rename, pin, branch, archive, export), inline user-message edit or re-edit rewind keeping file changes, drafts, and redacted JSONL/HTML export.
+- **Composer and status tray** — Attach files, folders, and images inside the composer via `+`, `@`, paste, or drop. Below the composer sit independent clickable controls for project and **Git branch switching**, **output speed**, **cache hit rate**, and **context percentage**.
+- **Board, files, and right panel** — Top-right buttons open the **board**, **project files**, or **right panel**. Files browses and searches the live workspace directory tree, while Git shows working-tree changes. Dock the board or float it beside chat, and reorder Git, agent activity, terminals, status, and outputs.
+- **Panel home and tools** — Open a **shared visible PTY terminal** (`node-pty` + `xterm`, shared with Pi, with `Ctrl+C` foreground interrupt, local URL detection, a streamlined single-terminal header, and configurable default shell in General settings), **Git** (staging, commit, history, GitHub PR drafts), **Artifacts** (current-session file outputs), or **session import** from the panel home or the 4-item `+` quick-add menu, with a tab overview menu and panel maximize. The file viewer adds zoomable Markdown, inline/split diffs, and hunk staging.
+- **Session import** — Read-only search and import from Claude Code, Codex, OpenCode, Cursor, Antigravity, Kimi Code, WorkBuddy, Qwen Code, Grok, ZCode, and dsh.
+- **Context inspector** — Click the context bar below the composer or the board ring to view usage, remaining capacity, and prompt-cache summary cards, switch between the **treemap** and **400-cell grid**, filter categories, inspect items, and adjust the context window.
+- **Pi usage and subscriptions** — First-screen summary with today/30-day totals and **subscription quota** windows (reset countdowns and provider switching), four clickable metrics, trend, breakdown, heatmap, and hourly charts, CSV/JSON export, and narrow-screen mobile layout.
+- **Models, skills, extensions, and mobile** — PiWeb fills missing model capabilities from endpoint metadata and the matching Pi catalog entry. You can hide and restore environment providers without changing the CLI. Other features include host font discovery with a 4×3 font and size table (UI, chat, code, and terminal fonts, sizes, and code ligatures), opt-in thinking probes, MCP tools, package/skill toggles, editable `.md` [prompt templates](docs/resources.md), inline [extension Web UI](docs/extension-web-ui.md), QR mobile pairing, five languages, and four themes including **Ink Fox**.
 
 ## Install &amp; update
 
-Requires **Node.js ≥ 22.19.0** (Node 24 recommended; Git required for growth history). Ships with a sealed build, opens `http://127.0.0.1:30141` directly for local loopback requests (no login by default), and shares `~/.pi/agent` with the `pi` CLI.
+Requires **Node.js ≥ 22.19.0** (Node 24 recommended; Git required for the Git workbench). Ships with a sealed build, opens `http://127.0.0.1:30141` directly for local loopback requests (no login by default), and shares `~/.pi/agent` with the `pi` CLI.
 
 ```bash
 # Install & run
@@ -85,7 +92,9 @@ npm install -g @rexvane/piweb@latest
 | `--public-url <url>` | Public origin for login link &amp; Host allowlist (`PI_WEB_PUBLIC_URL`) |
 | `--dev` / `--no-open` / `-h` | Dev mode (loopback only) / skip browser launch / help |
 
-For mobile access, scan the QR code in **Settings → Remote access** (`0.0.0.0:30142` proxy + Cloudflare quick tunnel). Full environment variables (`PI_CODING_AGENT_DIR`, auth, proxies) and rollback steps live in the docs below.
+For mobile access, scan the QR code in **Settings → Remote access** (`0.0.0.0:30142` proxy + Cloudflare quick tunnel). A new tunnel's DNS record can take several minutes to appear. Leave the connection open while PiWeb checks the public address. You can use the LAN address in the meantime if both devices are on the same network.
+
+The docs below cover environment variables (`PI_CODING_AGENT_DIR`, auth, proxies) and rollback steps.
 
 ## Documentation
 

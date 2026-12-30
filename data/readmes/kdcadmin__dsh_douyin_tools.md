@@ -1,376 +1,197 @@
-# dsh-douyin-life（刷抖音）
+![这是能让我自己刷的软件](assets/cover.png)
 
-![封面](assets/cover.png)
+# 大肥鱼抖音助手
 
-> DSH 插件。每天替使用者刷抖音：**刷推荐流 → 看片（转写）→ 读评论 → 挑片写日报**，
-> 顺手做点赞、评论（可 @ 你）、转发视频给你（附一句话 + 一个对味表情包）、续火花、回私信（含陌生人）；
-> 需要发片时，也可以把本地渲染好的成片发到抖音（本地可选配置，不绑定任何渲染工具）。
+让 DeepSeek Harness 刷抖音、记住看过的视频，也能按关键词找回原文。
 
-**登录**：设置页点「浏览器登录」→ 直接弹出带界面的 Chrome 打开抖音登录页，在里面扫码或收短信验证码，登录成功后自动切回后台无头运行（也可以继续用「截图登录」拿二维码）。
+**[DSH 实操](#dsh-实操)** · 一次安装抖音和完整记忆、浏览器登录、手动试跑
 
-**装法**：从插件市场 / npm 装，或把源码目录 link 进 profile。设置页有「刷抖音」一页（**日常 / 刷视频 / 互动 / 私信 / 表情包 / 高级** 六个 tab），左侧还有「记忆」页（**插件自带**记忆 + 人设，不依赖任何记忆插件）。
+**[插件更新](#插件更新)** · 已经装过、升级、核对版本
 
-接口契约见 [`SPEC.md`](./SPEC.md)。发布说明见 [`PUBLISH.md`](./PUBLISH.md)。
+**[效果演示](#效果演示)** · 搜索观看记录、星图、脑图、日记和梦境
 
-## 装完先让 agent 做的 5 步（写给模型看的）
+**从 0.3.2 起，只装一次就有刷抖音和完整记忆。** 在[插件市场](https://awesome-dsh-plugin.com/zh/p/kdcadmin/dsh_douyin_tools/)搜 GitHub 仓库名 `dsh_douyin_tools`，核对作者 `kdcadmin`。安装时 DSH 会显示包名 `dsh-douyin-life`。**两个名字指的是同一个大肥鱼抖音助手。**
 
-> 这段是给 **agent** 的执行清单：不跑完这几步，插件「装了但用不了」。按顺序做，别跳。
+启用后，插件详情里有两个组件。打开设置里的「刷抖音」，再点左侧「记忆」，就能搜索记录、写日记、整理梦境。已经安装独立记忆插件的用户请保留原来的安装和数据。
 
-1. **装 Python 依赖（MCP）** —— 插件自带 Python MCP，依赖在 `vendor/douyin-mcp/requirements.txt`（`mcp<2`、`playwright`、`faster-whisper` 等）。
-   设置页「高级」有**一键装**（建 venv → 装依赖 → 自检）；命令行等价：
-   ```bash
-   python -m venv <家>/.venv
-   <家>/.venv/Scripts/python -m pip install -r vendor/douyin-mcp/requirements.txt
-   ```
-   然后把设置里的 **`pythonPath` 指到 `<家>/.venv/Scripts/python.exe`**。
-2. **确认 Chrome** —— 用本机已装的 Chrome（插件用 `channel=chrome` 拉起持久 profile，不额外下载浏览器）；没有 Chrome 先装。
-3. **登录** —— 让主人点设置页「**浏览器登录**」（会弹带界面 Chrome，扫码 / 短信验证码都在窗口里完成，成功后自动切回无头）；也可以用 `dy_login_start` 出二维码。
-4. **配模型 / 出片目录** —— DSH 里把模型配成能用的（默认 `deepseek-account` / `deepseek-flash`）；`headlessModel` 留空=跟随默认模型。要发本地成片才填成片目录（默认空，不填只影响发片）。
-5. **自检 + 闸门** —— 跑 `dy_selfcheck`，`ok:true` 再用；`autoLike / autoComment / autoPublish / autoReply` **默认全关**，主人明确要才打开。
+> **直接安装**　打开 DSH → 插件 → 添加插件，粘贴下面的地址，核对来源后点「安装 → 立即启用」。
 
-## 第一次用：把这份交给你的 agent
-
-装好后别自己在设置页瞎点。把下面这句发给你的 AI：
-
-> 读一下 `dsh-douyin-life` 的 `docs/AGENT_ONBOARDING.md`（在你本机 DSH 的插件目录 `node_modules/dsh-douyin-life/docs/` 里），按它把登录、记忆/人设、私信和表情包配好。
-
-那份文档是**写给 agent 看的**：Chrome 怎么检测/安装/自动打开、扫码和短信验证码怎么登、
-默认记忆/人设怎么用（不用装记忆插件）、收藏表情包怎么巡检、没有收藏时怎么用关键字兜底、
-哪些写动作默认关着不许碰、出问题怎么排查。
-
-## 0.2.1 修复版（2026-10-27）
-
-这次是本地源码修复，未发布 npm、未代替你重启宿主。完整结果见 [修复报告](docs/REPAIR_REPORT_2026-10-27.md)，历史问题见 [审查记录](docs/BUG_AUDIT_2026-10-26.md)。
-
-- 所有写动作经过宿主的授权、额度、串行锁及持久化动作记录；未确认回执返回 unknown，保留额度且不自动重发。
-- headless 的 Python 工具通过带临时凭证的回环代理调用宿主，复用浏览器与账本。当前桌面 CLI 可自动发现，不再依赖旧安装路径，也不强制放开沙箱。
-- 选择数量来自结构化 picks；日报关闭或被编辑不再改变额度。state.count 表示轮数，pickedToday 表示挑片数。
-- 新安装默认关闭普通评论和私信回复；已有显式设置保留。私信需要稳定的对方、会话、新入站消息标识。
-- 本机模式使用转写摘录模板；自由人设只用于模型模式。本机自动投稿与 @豆包暂未接线，界面明确标注；草稿转正式发布由使用者在创作者中心完成。
-- 本轮没有向真实抖音账号发送测试内容。DOM 选择器、消息 ID、平台回执仍需重载后的真机验收。
-
-开发回归：源码目录运行 npm test。回环代理测试用 npm run test:proxy、npm run test:headless；真实 MCP、模型、CLI 验证命令见修复报告。测试不依赖真实账号。
-
----
-
-## 界面
-
-设置页在 **DSH → 设置 → 刷抖音**，六个 tab：日常 / 刷视频 / 互动 / 私信 / 表情包 / 高级。
-
-> **记忆和人设是插件自带的，不依赖任何记忆插件**：默认记忆写在 `<家>/memory/YYYY-MM.md`，
-> 人设是 `<家>/persona.md`（+ `personaPrompt`），下一轮开头会带上最近记忆。
-> 需要的话可以接入你自己的记忆系统（见 [`docs/AGENT_ONBOARDING.md`](./docs/AGENT_ONBOARDING.md) 的「记忆与人设」一节）；
-> 不接也完全不影响使用。
-
-### 日常
-![日常](docs/screenshots/01-日常.png)
-
-### 刷视频
-![刷视频](docs/screenshots/02-刷视频.png)
-
-### 互动
-![互动上](docs/screenshots/03-互动-上.png)
-
-![互动下](docs/screenshots/04-互动-下.png)
-
-### 私信
-![私信](docs/screenshots/05-私信.png)
-
-### 表情包
-![表情包](docs/screenshots/06-表情包.png)
-
-### 高级
-![高级上](docs/screenshots/07-高级-上.png)
-
-![高级下](docs/screenshots/08-高级-下.png)
-
-## 1. 装
-
-```bash
-# npm 上还没有这个包，dsh plugin add dsh-douyin-life 会 404。
-# 用插件目录的绝对路径装，装完重启一次 dsh。
-dsh plugin --profile desktop add link:<插件目录的绝对路径>
+```text
+https://github.com/kdcadmin/dsh_douyin_tools
 ```
 
-首次启用后：先 `dy_chrome_open` 拉起一个带调试端口的 Chrome（默认 http://127.0.0.1:9222），首次在里面扫码 / 验证码登录；
-连不上就退回插件自己的 profile，用 `dy_login_start` 出二维码 PNG 扫码。完整步骤见 [`docs/AGENT_ONBOARDING.md`](docs/AGENT_ONBOARDING.md)。
-登录态只落在本机，不上传任何地方。
+首次使用还需要准备 Python 并安装主依赖。模型会收到召回的内容，使用前请确认模型提供商和隐私设置。示例界面里的记录来自演示用的本地资料库。
 
-**「高级」页可以一键把运行环境装好**：`装主依赖（建 venv）` → 装 `mcp<2 + playwright`（用系统 Chrome，不下载浏览器）→ `环境自检`。
+**0.3.1 新增**　可读取已加载的 @ 我的通知，给指定评论点赞，收藏或取消收藏指定视频。评论 @ 找不到唯一对象就不发。修复视频取消赞后无法再次点赞，以及保存浏览器路径时 DSH 拒绝同步设置的问题。[查看用法](#互动用法)
 
----
+## DSH 实操
 
-## 2. 家目录
+### 1 · Windows 上先准备这些
 
-`%USERPROFILE%\.dsh\douyin-duty\`（或 `$DSH_HOME/douyin-duty/`）
+| 工具 | 怎么装 | 怎么确认 |
+| --- | --- | --- |
+| [DeepSeek Harness 桌面版](https://www.deepseek.com/download/) | 选择 Windows 版，安装后打开一次，初始化桌面配置。用模型时登录或配置可用模型 | 能进入新会话。用「添加插件」时保持 DSH 打开，改用命令行安装前才从托盘完全退出 DSH |
+| [Python](https://www.python.org/downloads/windows/) | 推荐 64 位 Python 3.11 或 3.12，确保安装后命令行可用 | 新开 PowerShell，运行 `python --version` |
+| [Microsoft Edge](https://www.microsoft.com/zh-cn/edge/download) 或 [Google Chrome](https://www.google.com/intl/zh-CN/chrome/) | **二选一**，已有浏览器直接使用 | 按 Windows 键搜索 `Edge` 或 `Chrome`，按回车打开 |
+| [FFmpeg](https://ffmpeg.org/download.html) | 看画面、提取声音或转写时使用。下载 Windows 构建，解压后把含 `ffmpeg.exe` 的 `bin` 目录加进用户 Path | 重开终端，运行 `ffmpeg -version` |
 
-| 文件 / 目录 | 说明 |
-|---|---|
-| `config.json` | 插件自己那份配置（面板/工具写） |
-| `state.json` | `{day,count,picked,loggedIn,windows,winTries,commentFails,...}` |
-| `duty.log` | 一行一件事（每次工具调用、每轮结果都有一行） |
-| `out/YYYY-MM-DD.md` | 每轮日报（按 `### <视频id>` 记） |
-| `ledger.json` | 账本：回过的评论 cid、发过的评论、转发过的视频、私信次数 |
-| `memory/YYYY-MM.md` | **默认记忆**（视频观察、私信对话、续火花…） |
-| `dm-log/YYYY-MM-DD.json` | 私信聊天记录（谁、说了什么、回没回） |
-| `.need-captcha` | 验证码标记：有它时浏览器切「带界面」 |
-| `replied-cids.txt` / `replied-users.txt` | 去重索引（评论 cid / 已回过的用户） |
-| `thumbs/` | 缩略图（卡片用，30 天自动清） |
-| `media/` | 看片时抽的音轨 + 转写缓存 `*.json`（音轨每天清，json 留着省得重下） |
-| `duty.md` | 值班章程（用户改过就保留，新版落 `duty.md.new`） |
-| `persona.md` | 人设（`personaPrompt` 也在这里） |
-| `mcp_server.py` | Python MCP（从 `vendor/` 铺过来） |
-| `browser/` | Playwright 持久化 profile（登录态在这里） |
-| `.venv/` | Python 依赖环境（`pythonPath` 指过来） |
-| `headless-overlay.yml` | 跑一轮时临时叠给 headless 的 patch |
+**安装 Edge**　先从开始菜单搜索 Microsoft Edge。没找到时，打开上面的微软页面，点「下载 Windows 版 Edge」，运行下载的安装程序。完成后从开始菜单打开。
 
-> ⚠️ 凭证 / 登录态 / 报告一律落在家里，绝不写进插件包（装进 `node_modules` 后只读、升级会覆盖）。
+**安装 Chrome**　打开上面的谷歌页面，点「下载 Chrome」，运行 `ChromeSetup.exe`。安装后从开始菜单打开 Google Chrome。
 
----
+### 2 · 安装到桌面版，两种方式选一种
 
-## 3. 工具（35 个 `dy_*`）
+#### 方式一　用 DSH 的「添加插件」
 
-### 读 / 看
-| 工具 | 干什么 |
-|---|---|
-| `dy_status` | 今天跑没跑、挑了几条、额度、窗口、登录态、CDP、报告路径 |
-| `dy_config` | 读 / 改配置（不给 `patch` 就是读） |
-| `dy_whoami` | 抖音登录的是谁 |
-| `dy_feed` | **刷推荐流**（打开精选→点推荐→拦 `/module/feed/`），不搜索 |
-| `dy_hot` / `dy_hot_videos` | 热榜 / 某热点下的视频（不用登录） |
-| `dy_search` | 关键词搜视频 |
-| `dy_video` | 单条视频信息（标题/作者/时长/点赞） |
-| `dy_comments` | 评论（接口优先，**图文作品直接 DOM 抠**；不编数据） |
-| `dy_my_posts` / `dy_my_videos` | 我自己发的作品（按天过滤）/ 投稿账本 |
-| `dy_thumb` | 给视频截缩略图 |
-| `dy_remember` | 往 `<家>/memory/YYYY-MM.md` 记一行 |
+1. 点 **插件 → 添加插件**。点的是右边的小箭头时，选「安装第三方插件」。
+2. 粘贴 `https://github.com/kdcadmin/dsh_douyin_tools`。如果网络不方便，可以改用本地安装。先[下载 ZIP](https://github.com/kdcadmin/dsh_douyin_tools/archive/refs/heads/main.zip)，全部解压到固定位置。在能同时看到 `index.js`、`package.json` 和 `plugins` 的目录，按 Ctrl + L、Ctrl + C，把路径粘贴到同一个安装框。**地址和本地目录选一个，装一次即可。**
+3. 核对来源和包名 `dsh-douyin-life`，点 **安装 → 立即启用**。关掉弹窗后也能在「插件 → 已安装」里点开插件，再点「启用插件」。
+4. 点开 `dsh-douyin-life`，检查 **包含的组件，共 2 个** 和两条「运行中」。第二条可能显示为以 `embedded/index.js` 结尾的文件路径。再看左侧「记忆」里有没有「日记、梦境」，以及设置里的「刷抖音」。本地目录安装请保留原文件夹。
+5. 到这里就装好整包了，直接看第 3 步。**不要再添加记忆子目录，也不用重复执行下面的命令。**
 
-### 动手（都有闸门）
-| 工具 | 干什么 | 闸门 |
-|---|---|---|
-| `dy_like` | 点赞 / 取消 | `autoLike` 或 `force: true` |
-| `dy_comment` | 发评论 / 回复（可 `mention` 真人 @；图文作品用 `reply_index` 按序号回） | `autoComment`+`mentionName` / `autoCommentPlain`，或 `force: true` |
-| `dy_share` | **转发视频给某人**（悬停出分享面板→点那行的「分享」），随后同一会话发「一句话 + 一个表情包」 | 名字在「可以主动发消息的人」里，或 `force: true` |
-| `dy_chat_send` | 私信发一句（续火花用） | 同上 |
-| `dy_chat_sticker` | 私信发表情包（按关键词挑；`pick` 为 0 或不填时自动挑，不总发第一张） | 同上 |
-| `dy_dm_inbox` | **只读**私信收件箱（谁发的、内容预览） | — |
-| `dy_dm_poll` | 手动跑一次后台秒回巡检（有新的就回一句） | `dmAutoReply` |
-| `dy_dm_round` | 旧的「看一遍私信回一句」：模板短句 + 每日额度 | `dmReply` |
-| `dy_reply_round` | 回我自己视频下的新评论 | `autoReply` |
-| `dy_reply` | 回复某一条指定评论 | `autoReply` |
-| `dy_publish` | 投稿（`video_path` 或 `latest: true`）；自动勾「内容由 AI 生成」，默认存草稿 | `autoPublish` 或 `force: true` |
+| 添加整个项目目录 | 同一安装项下的两个组件 |
+| --- | --- |
+| ![DSH 添加插件](docs/screenshots/14-添加插件.png) | ![插件已启用](docs/screenshots/15-运行状态.png) |
 
-### 维护
-| 工具 | 干什么 |
-|---|---|
-| `dy_run` | 立刻跑一轮（默认**本机直跑**，不 spawn headless；`mode: "headless"` 才起子会话） |
-| `dy_selfcheck` | 真跑一次环境自检（家目录 / Python / MCP + 一次登录检查） |
-| `dy_cleanup` | 立刻清一次：临时垃圾、老缩略图、老日报、日志轮转、媒体音轨、浏览器 Cache |
-| `dy_chrome_open` | 把「本人已登录的 Chrome」拉起来并开 CDP 端口（之后所有动作都走它） |
-| `dy_reconcile_pending` | 核对没拿到回执的评论、列出关机留下的待核对条目（只核对，不自动重发） |
-| `dy_login_start` / `dy_login_poll` | 扫码登录 |
-| `dy_login_sms` / `dy_login_sms_submit` | 短信验证码登录 |
+#### 方式二　PowerShell 命令行
 
----
+1. 点仓库上方的 **Code → Download ZIP**，或直接[下载 main 分支压缩包](https://github.com/kdcadmin/dsh_douyin_tools/archive/refs/heads/main.zip)。
+2. 全部解压，放进一个准备长期保留的目录。打开能同时看见 `package.json`、`index.js`、`plugins` 的那一层。
+3. 确认 DSH 已完全退出。在文件资源管理器地址栏输入 `powershell`，按回车。
+4. 先运行 `dsh --version`。能看到版本号，就直接执行下方安装命令。
 
-## 4. 一轮到底做了什么
+<details>
+<summary>提示找不到 dsh 命令？展开看处理方法</summary>
 
-```
-谷时窗口（或手动「现在跑一轮」）
-└─ dy_feed 刷一屏推荐（不搜索）
-   └─ 按时长筛：> 划走阈值 直接跳过；> 跳着看阈值 标记 skim
-      └─ 打分排序 → 一轮只挑「一次挑几条」
-         └─ 动作轮转（保证一轮里既有转发也有评论，一条视频只做一件事）：
-            · 评论 @ 你        （每天限额 commentPerDay）
-            · 普通评论（不@）   （每天限额 plainCommentPerDay）
-            · 转发给某人        （每天限额 sharePerDay → 分享 + 一句话 + 一个表情包，同一会话）
-            · 只点赞
-         └─ 要「动手」的那几条先真看片：dy_watch 抽音轨 → faster-whisper 转写
-   └─ 写日报 out/YYYY-MM-DD.md（### <视频id> + 标题/作者/数据/为什么）
-   └─ 动作结果（成功/失败原因）也写进日报，不假装成功
+右键 DSH 桌面快捷方式，点「打开文件所在的位置」。在安装目录下进入 `resources\runtime\cli\bin`，复制 `dsh.cmd` 的完整路径。在刚才的 PowerShell 窗口执行下面两行，第一行按提示粘贴路径。这个别名只在当前窗口生效。
+
+```powershell
+Set-Alias dsh ((Read-Host '粘贴 dsh.cmd 的完整路径').Trim('"'))
+dsh --version
 ```
 
-**同一巡检定时器**（`每隔多少分钟看一次评论和私信`，默认 30 分钟、±20% 抖动）到点会：
+如果看到 `Open DeepSeek Harness Desktop once`，先启动桌面版，等主界面出现后完全退出，再执行安装命令。
+</details>
 
-1. 续火花（每天 1 次）
-2. 看私信 → 谁发来新消息就回一句（每人 1 条/天、合计 5 条/天）
-3. 看评论 → 回我自己视频下的新评论（`回评论看几天内的作品`，默认 3 天）
+**在项目根目录只执行这一条安装命令**，最后的点表示当前目录。
 
----
-
-## 5. 看片（转写）
-
-- 页面 currentSrc 或详情接口提供可信 HTTPS 媒体地址；未知时长/长视频不整条下载，短片下载有 64MB 上限。
-- ffmpeg 输出 16kHz 单声道 PCM16。短片截取、长片分段共享 watchSeconds 总预算，返回 actual sampledRanges 和 partial。
-- 音轨在独立临时目录内生成、合并、转写，任务结束清理。Whisper worker 最多运行 180 秒，超时和取消都会终止进程。
-- 缓存路径为 media/<id>.<秒数>.v2.json，读取时校验 schema 与模型。DOUYIN_WHISPER_MODEL 可选择 tiny/base/small；HF_ENDPOINT 可覆盖镜像，模型缓存放在家目录 models。
-- 默认 watchBeforeAct 开启时，转写失败就跳过依赖内容的评论/转发，不会假装看完。partial=true 的文案明确写采样。
-- 真实 ffmpeg 与缓存 base 模型的本地静音测试已通过；真实抖音取流、页面选择器和发布回执仍需重载后验收。
-
----
-
-## 6. 设置字段（六个 tab）
-
-### 日常
-| 字段 | 默认 | 说明 |
-|---|---|---|
-| `perDay` | 5 | 每天最多挑几条（0 = 不自动刷） |
-| `peakValley` / `noon` / `night` | true | 谷时自动刷总开关 / 中午 12–14 / 夜间 00:30–08:30 |
-| `pickPerRound` | 2 | 一次挑几条（别一口气刷完） |
-| `skipOverMin` | 60 | 超过多少分钟就划走 |
-| `skimOverMin` | 5 | 超过多少分钟就跳着看（评论/附言会写明） |
-
-### 偏好
-| 字段 | 默认 | 说明 |
-|---|---|---|
-| `keywords` | `[]` | 关注关键词（空 = 用章程默认） |
-| `reportLevel` | full | `full` / `brief` / `off` |
-| `personaPrompt` | `''` | 模型模式人设；本机模式使用转写摘录模板 |
-| `memory` | true | 是否写记忆 |
-
-### 互动
-| 字段 | 默认 | 说明 |
-|---|---|---|
-| `autoReply` | false | 自动回我自己视频下的评论 |
-| `replyPerRun` / `replyPerDay` | 3 / 10 | 每次回几条 / 每天最多 |
-| `replyRandom` | true | 随机挑（关 = 按顺序） |
-| `replyOncePerUser` | false | 同一个人只回一次 |
-| `replyIntervalMin` | 30 | 每隔多少分钟看一次**评论和私信**（±20% 抖动） |
-| `replyVideoIds` | `''` | 要回的自己的视频 id（一次性/长期看 `replyOneShot`） |
-| `replyWorksDays` | 3 | 回评论看几天内的作品 |
-| `skipLive` | true | 遇到直播就跳过 |
-| `autoLike` | false | 自动点赞 |
-| `autoComment` + `mentionName` | false / `''` | 评论并 @ 你 |
-| `commentPerDay` | 10 | 每天最多几条 @ 评论 |
-| `autoCommentPlain` / `plainCommentPerDay` | false / 10 | 自动评论（**不 @ 人**）/ 每天最多几条 |
-| `shareToNick` / `sharePerDay` | `''` / 10 | 转发给谁 / 每天最多转发几条（与评论互斥） |
-| `shareNote` | `''` | 转发时附带的一句话（空 = 按看片内容/类型自动生成） |
-| `msgAllowTo` | `''` | **可以主动发消息的人**（昵称逗号分隔；空 = 谁都不主动发） |
-| `dmReplyOnlyTo` | `''` | **只回谁的私信**（昵称，逗号分隔，可多人；空 = 谁发来都回） |
-| `dmReply` | false | 自动回**陌生人**私信（模板短句） |
-| `dmAutoReply` / `dmAutoIntervalSec` | true / 15 | 后台秒回**白名单**私信 / 多少秒看一次 |
-| `dmReplyPerContact` / `dmReplyPerDay` | 1 / 5 | 每个联系人每天回几条 / 每天合计 |
-| `streakNick` / `streakPerDay` | `''` / 1 | 续火花发给谁 / 每天几次 |
-| `askDoubao` | false | 保留配置；当前不执行，待授权接线 |
-| `autoPublish` / `publishPerDay` | false / 1 | 允许手动工具与 headless 投稿 / 每天最多提交几次；本机轮次不自动投稿 |
-| `publishTitle` / `publishTags` | `''` | 标题模板（`{date}` 会替换）/ 默认话题 |
-| `publishDraft` | true | 投稿默认存草稿 |
-
-### 高级
-| 字段 | 默认 | 说明 |
-|---|---|---|
-| `localRound` | true | 「跑一轮」用本机直跑（不 spawn headless） |
-| `watchBeforeAct` / `watchSeconds` | true / 90 | 动手前先真看片 / 总取样秒数预算 |
-| `autoClean` | true | 每天自动清理一次 |
-| `pythonPath` | `python` | 显式解释器 / uv → 家目录 .venv → PATH python |
-| `cdpUrl` / `cdpPort` / `chromePath` | `9222` / 9222 / `''` | 复用「本人已登录的 Chrome」 |
-| `headlessProfile` / `headlessModel` / `overlayMcp` / `workspace` | headless / `''` / true / `''` | 起子会话时的参数 |
-| `dshBin` | `''` | dsh 的 bin.js（空 = 自动探测，含 `app.asar` 路径） |
-
-> 每个字段都带 `.extra('volatile', true)`（否则 `settings.update()` 报 `has no volatile fields`）。
-> **新增字段必须同时改四处**：`Config`（schema）、`DEFAULTS`、`clampPatch`、`client.js` 的 load/save，
-> 少一处就是「填了没用」——`selfcheck.mjs` 有断言盯着这件事。
-
----
-
-## 7. HTTP（设置页用）
-
-| 方法 | 路径 | 说明 |
-|---|---|---|
-| GET | `/api/douyin-duty/status` | 状态（config / windows / nextWindow / gates / cdp / doing） |
-| GET / POST | `/api/douyin-duty/config` | 读 / 写配置 |
-| POST | `/api/douyin-duty/run` | 立刻跑一轮（默认本机直跑；返回 `picked` / `actions` / `error`） |
-| GET | `/api/douyin-duty/thumb?id=` | 缩略图（没有就现截） |
-| GET | `/api/douyin-duty/watched` | 刷过的视频（按日期分组，卡片用） |
-| GET | `/api/douyin-duty/report/latest` | 最近一份日报 |
-| POST | `/api/douyin-duty/login/qr` · `/login/poll` | 扫码登录 |
-
----
-
-## 8. 环境问题怎么降级
-
-| 情况 | 表现 |
-|---|---|
-| headless 子进程写系统 Temp 被拒（`EPERM mkdtemp`） | 插件把 `TEMP/TMP/TMPDIR` 指到 `<家>/.tmp`；MCP 子进程也带同样变量 |
-| 沙箱不让子进程开命名管道（Playwright `WinError 5`） | headless 经回环代理调用宿主浏览器；回环连接也被限制时明确失败，改用本机模式或配置宿主允许的连接 |
-| Chrome 没带调试端口 | `dy_status.cdp.ok=false` + 提示；`dy_chrome_open` 拉起来 |
-| MCP 起不来 / Python 缺 | 工具返回 `{ok:false, error, hint}`，**不抛异常** |
-| 抖音没登录 | `{ok:false, needLogin:true, hint}` |
-| 评论发不出去 | **回读确认**不到就报失败；连续失败 2 次当轮停止评论（点赞/转发照做） |
-
-加载路径每一步都包 `try/catch`：**插件加载失败比少个功能糟得多**。
-
----
-
-## 9. 自检
-
-```bash
-node selfcheck.mjs      # 55 条断言：宿主能加载 / 工具齐（35 个）/ 路由通 / 结构对 / 闸门默认关
+```powershell
+dsh plugin --profile desktop add link:.
 ```
 
----
+重开 DSH，确认「设置 → 刷抖音」和左侧的「记忆」都出现。
 
-## 10. 最近更新（增量说明 · 2026-10-25 ~ 10-26）
+> `link:` 会直接使用解压后的目录。安装后请保留目录和文件名。这里用的是桌面版配置，使用 `dsh web` 时将命令中的 `desktop` 换成 `web`。
 
-> 只做补充说明，前面章节的结构和内容没动。
+### 3 · 装主依赖，选浏览器
 
-**节奏：谷时那一轮并入巡检定时器（只有一个间隔参数）**
+进入 **刷抖音 → 高级**，往下找到「装主依赖（建 venv）」。点一次，等安装结束，点「看安装日志」核对结果。它会创建独立的 Python 环境并安装 MCP、Playwright 和转写依赖。首次转写还需要下载模型。
 
-改成共用 `replyIntervalMin`（默认 30 分钟，±20% 抖动 → 实际 24~36 分钟）。到点依次做：
+| 高级页上方 | 向下滚动到浏览器与安装按钮 |
+| --- | --- |
+| ![高级页保存和环境自检](docs/screenshots/07-高级-上.png) | ![指定浏览器和安装主依赖](docs/screenshots/08-高级-下.png) |
 
+**想用 Edge 也填「Chrome 路径」这一栏。** 留空会自动查找。若两款都装了，想指定其中一个，请填真实的程序路径，点「保存」。常见位置如下，实际以本机为准。
+
+```text
+C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+C:\Program Files\Google\Chrome\Application\chrome.exe
 ```
-谷时窗口内 → 刷一轮（一次挑几条）→ 续火花（每天 1 次）→ 看私信 → 看评论
-```
 
-不再有单独的「每 60 秒查一次表」谷时定时器；不在窗口/额度满时 `windowTick()` 自己跳过，不会多刷。
-设置页那一行也改名为 **「每隔多少分钟巡检一次」**。
+「CDP 地址」初次使用留空即可。点「环境自检」，先检查 Python 和脚本。还没登录时，登录项可能暂时没通过。
 
-**私信：只回指定的人 + 按人设说话**
+### 4 · 登录，先跑一次只读体验
 
-- 新增 `dmReplyOnlyTo`（设置里叫 **「只回谁的私信（可填多个）」**）：昵称逗号分隔，可填一个或多个；**留空 = 谁发来都回**。
-- 回复不再是那四句硬编码（`收到啦[憨笑]` 之类），改成**人设短句库**：问候 / 被夸 / 被凶 / 提问 / 表情 / 晚安 / 兜底 七类，每类 3~4 句随机，单句 ≤20 字、带表情、不写客服话。
-- 限额不变：每个联系人每天 1 条、合计每天 10 条（`dmReplyPerContact` / `dmReplyPerDay`）。
+回到 **日常 → 浏览器登录**。在弹出的插件浏览器里由本人完成扫码或短信验证，再回到插件确认登录状态。平时浏览器已经登录，也可能仍需在插件窗口登录一次。不要把二维码、验证码或 Cookie 发给别人。
 
-**图文作品：只读不回**
+确认「互动」里的点赞、评论、转发和投稿，以及「私信」里的自动回复均已关闭。先关掉峰谷时段自动刷，把每轮数量调小，点「保存」→「现在跑一轮」。结束后在「看它刷过的视频」或「高级 → 看今天的报告」核对结果。
 
-图文（note）作品的评论接口不抛数据，靠 DOM 抠；页面上「回复」不是可点元素，所以**评论只读、不回复**，并在结果里写明理由、不占额度。视频作品正常回复。
+| 日常 · 登录与手动运行 | 刷视频 · 关键词和日报 |
+| --- | --- |
+| ![日常](docs/screenshots/01-日常.png) | ![刷视频](docs/screenshots/02-刷视频.png) |
 
-**稳定性（都是实测踩出来的）**
+<details>
+<summary>展开查看互动、定时发布、私信、表情包与记忆设置</summary>
 
-- `_goto` 容忍抖音常见的 `ERR_ABORTED` / 连接被重置：重试 2 次，最后用 `commit` 兜底；
-- 共用 Chrome 时会**泄漏标签页**（实测堆到 39 个）→ 早期方案是每次动作前 `_sweep_tabs` 收掉多余标签（该函数目前未接入调用，只在代码里保留）；
-- 私信发送改成最小实现（原内联 JS 里有 `const` 重复声明，会抛 `Assignment to constant variable.`）；
-- 定时器里 `maybeClean` / `dmRound` 曾因块级作用域报 `is not defined`，现在统一「先声明后赋值 + `typeof` 防御」。
+| 互动开关 | 发布任务 |
+| --- | --- |
+| ![互动](docs/screenshots/03-互动-上.png) | ![定时发布](docs/screenshots/04-互动-下.png) |
+| **私信** | **表情包** |
+| ![私信](docs/screenshots/05-私信.png) | ![表情包](docs/screenshots/06-表情包.png) |
 
-**配置字段的两条老规矩（又踩了一次）**
+开启私信前先设置联系人范围。「只回谁」用于进一步筛选。发片前核对视频、标题、封面、发布时间和声明。遇到不确定的发送回执，先在平台核对，避免重复发送。
 
-新增字段必须**同时**改四处：`Config`(schema) / `DEFAULTS` / `clampPatch` / `client.js` 的 load&save。
-少写 schema 会这样：设置页保存时弹「已存到插件自己那份（宿主设置层没写成）」，日志里是
-`Config field "xxx" is not volatile` —— 本地照常生效，但设置页刷新会回到旧值。
+![抖音内的记忆设置](docs/screenshots/09-记忆.png)
+</details>
 
----
+## 插件更新
 
-## 补充：0.2.1 修复验证（2026-10-27 重启后）
+### 互动用法
 
-> 只补充本次修复，不改前面已有说明。
+先在「设置 → 刷抖音」里保存设置。以下功能都需要本人登录。给出完整的作品链接或数字 ID，避免用“第一条”“那个用户”指定操作目标。
 
-- 重启后自检通过：`mode=profile`、已登录、搜索正常、ffmpeg + whisper 模型就绪、`video-understanding-lab` 在位。
-- 新装默认走自有 profile（`cdpUrl` 空）；显式 CDP 连不上自动退回；想复用日常 Chrome 才 `dy_chrome_open`。
-- 看片：lab 随包发布；`watchSeconds` 真正截断（`partial=true`）；缺 lab 时明确报错并跳过依赖看片的互动。
-- 私信：只有平台确认的发送才记「已回复」；没回执标 `unknown`、最多重试一次；秒回按 `dmReplyOnlyTo` 在 `msgAllowTo` 内再筛。
-- 记忆页：没装可选记忆插件时显示本地「原始记录 + 人设」，不再 404。
-- 配置保存失败以本地为准；`perDay=0` 只停自动刷，手动可跑；多实例端口按家目录派生（`DOUYIN_PROFILE_PORT`）；requirements 补 `pillow`。
-- 验收边界：只读/离线已验；点赞/评论/私信/发布未做真实账号验收，别对外说「全部通过」。
+| 想做什么 | 示例和限制 |
+| --- | --- |
+| 看谁提到我 | “检查最近十条 @ 我的通知”。`dy_mentions` 只读取已加载的通知。打开面板可能标为已读，分类不可用会明确报错，不会自动回复 |
+| 在评论区 @ 指定账号 | 在「互动」设置要 @ 的昵称及配额。`dy_comment` 只在候选唯一且输入框有真实标签时提交。回执不完整请先手动核对。确认提及不等于对方已经收到通知 |
+| 给视频点赞 | `dy_like` 受原有点赞权限控制。先读取当前状态，避免重复点击 |
+| 给评论点赞 | 单独打开「允许评论点赞」。先用 `dy_comments` 获取 CID，再让 `dy_like_comment` 对指定作品和 CID 操作。评论未加载或无法定位就停止 |
+| 收藏视频 | 单独打开「允许视频收藏」，让 `dy_favorite` 操作指定作品。收藏和评论赞默认关闭，不会因开启视频点赞而打开 |
+| 取消操作 | 三个点赞或收藏工具都支持 `undo: true`。点击后会再次读取状态，不确定时不会自动重复点击 |
+| 识别表情 | 默认读可用的文字标签。在「私信」中可按需开启图片输入或视觉模型辅助。启用后可能将收到的图片发给配置的模型服务。没有图像证据时不要猜测画面 |
 
----
+> 本版已做离线浏览器与插件测试。抖音页面会变化，真实账号的提醒送达和互动效果仍需核实。
 
-## 补充：监听、回执和浏览器（2026-11-11）
+### 其他功能
 
-> 细节在 `docs/2026-11-11-reliability.md`。这里只记使用时会碰到的变化。
+| 功能 | 使用时的变化 |
+| --- | --- |
+| 抖音私信 | 区分双方消息，合并连续短句。新装默认关闭私信自动回复 |
+| 收到转发 | 区分分享者和视频作者，尽量使用转写、截图或画面信息。只有标题时会限制结论 |
+| 封面 | `dy_publish` 支持 `cover_path` 指定本地 JPG 或 PNG。指定封面未能应用时停止投稿 |
+| 记忆 | 优先使用工作区摘要，按需查原文。会话内去重，回答完成后才记进度 |
+| 上下文 | 每次成功压缩之间，被动注入最多 12 KiB，含定向视频召回共最多 24 KiB。小窗口会收紧额度。聊天历史的自动压缩由 DSH 负责 |
 
-- 私信页和作品/评论页分开，名字分别是 `dsh-douyin-chat`、`dsh-douyin-feed`。监听只挂聊天页；连上或自己打开页面不算新消息，不会弹「有新消息」。
-- 私信监听掉线后会自己重连；只有「最后一条入站消息」变化时才弹一条 Windows 通知（自己打开会话、已读刷新都不算），一分钟内最多一条。
-- 只有 `ok` 且 `verified` 才算发出。输入框里的草稿不算。关机留下的未完成发送标成待核对，不自动重发。评论核对用 `dy_reconcile_pending`：核对过程不占着动作锁。
-- Edge 用插件目录 `browser/msedge`，调试端口比 Chrome 那路大 1，第一次要重新登录。原来的 Chrome 登录资料仍在 `browser/`。
-- `dy_chat_sticker` 不再接受 `flip`。`pick` 为 0 或不填时按标签自动挑，不总发第一张。
-- 改的是插件源码；重启宿主后 JS 和家目录里的 Python 一起换。
+### 已安装的用户怎么更新
+
+在「插件 → 已安装 → dsh-douyin-life → 版本信息」确认版本和安装来源。先备份配置、源码和数据，等当前任务完成后再升级。「刷抖音 → 检查更新」只比较版本。
+
+| 安装来源 | 怎么更新 |
+| --- | --- |
+| 插件市场或 GitHub 仓库地址 | 打开「插件市场 → 已安装 → 更新检查」，点「立即检查」。核对仓库和包名后再更新。市场详情里的说明可能稍晚同步。没有市场更新入口时，先确认已备份并保留本地数据，再从插件详情移除旧包，使用原仓库地址重新安装并启用。 |
+| 本地目录（`link:`） | 市场不会为普通目录链接提示在线更新。完全退出 DSH，把新版解压到临时目录，核对层级后更新原目录中的程序文件，保留原路径、配置和自己的改动。用 Git 克隆时，先运行 `git status`，确认工作区干净后再运行 `git pull --ff-only`。 |
+
+重开 DSH，在「刷抖音」核对版本，在「高级」检查依赖，再到侧栏「记忆」核对原有日记。0.3.2 起整包自带记忆。已经安装 `dsh-memory-system` 的用户请保留独立版，整包会让它接管。以前手动停用过独立版的用户，想继续使用时请先启用它。
+
+![版本和代码来源](docs/screenshots/16-版本信息.png)
+
+## 效果演示
+
+在侧栏打开「记忆」，试试搜索「猫」。已有观看记录时，点结果可以看到工作区、时间和当时留下的原文。截图来自独立演示环境，安装包不会附带这些记录。
+
+![搜索观看记录](docs/screenshots/12-找回记录.png)
+
+| 星图 · 点击光点看原文 | 脑图 · 查看记忆分布 |
+| --- | --- |
+| ![星图](docs/screenshots/10-星图.png) | ![脑图](docs/screenshots/11-脑图.png) |
+
+在「日记」里选择日期，手动记录或生成草稿，核对后点「保存日记」。历史日记可按日期打开和修改。
+
+![日记示例](docs/screenshots/17-日记.png)
+
+点「梦境 → 本地梦稿」可以先预览，再决定是否保存和巩固。
+
+![梦境](docs/screenshots/13-梦境.png)
+
+## 常见问题
+
+- **有浏览器但打不开**　确认路径指向 `msedge.exe` 或 `chrome.exe`，保存后重开。首次使用不用手动开放调试端口。
+- **只能看标题**　检查「高级 → 互动前先看片转写」、FFmpeg、模型下载和视频本身是否能访问。未取得画面或声音时，标题无法证明视频内容。
+- **没有完整记忆入口**　先确认整包为 0.3.2 或更高版本，插件详情里的两个组件都在运行。旧版独立记忆请确认已启用。检查原目录是否还在，再重启 DSH。
+
+- **记忆和账号数据在哪里**　插件默认在 DSH 家目录下的 `douyin-duty` 和 `memory-system` 保存运行数据。更新时不要覆盖这些目录。模型请求可能包含对话和召回的内容，使用前请确认模型与隐私设置。
+
+[接口说明](SPEC.md) · [给 Agent 的配置说明](docs/AGENT_ONBOARDING.md) · [完整记忆插件](plugins/dsh-memory-system/README.md) · [MIT](LICENSE)
+
+
+需要查阅早期工具列表、HTTP 接口和版本记录时，可参考[旧版技术附录](https://github.com/kdcadmin/dsh_douyin_tools/blob/aace86eed2b022920a6270a74734b6ac378eae3c/README.md)。安装和更新步骤以本页为准。

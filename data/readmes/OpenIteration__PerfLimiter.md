@@ -129,6 +129,14 @@ plctl battery                      # charge, capacity, cycles, condition (read-o
 `--minutes` (1 to 720, 60 by default) ends what `plctl` switched on only while the PerfLimiter app is not running;
 an open app keeps it until it quits.
 
+## New in 2.9.0
+
+- **AI Assistant** in **Settings → Advanced**, off at first: ask in your own words what a reading means or what to change. A language model on this
+  Mac answers. A change comes as a card, and nothing happens before you press **Apply Changes**; **Undo** takes it back.
+- It needs [DENBOX AI](https://openiteration.github.io/DENBOX-AI-Website/) 0.19.1 or newer, a free app that brings the models. No account, no cloud model.
+
+Its changes were tested with invented readings and a pretend helper. Nobody has yet applied one on a real Mac. [How it works](docs/ai-assistant.md)
+
 ## New in 2.8.0
 
 - **Quick card:** point at a running app's sign and name for two seconds and change its CPU budget right there. **Reset** goes back,
@@ -181,6 +189,7 @@ speed again after it was switched off. Nothing of 2.6.0 was tried on a physical 
 - **Battery, history and hardware pages:** battery health facts, a 70 % charge reminder (a notification, not a charge limit), up to 30 days of local history on the History and Replay pages, and every device the Mac reports.
 - **Fan speed:** Auto (macOS) or Custom: hold the fans at a speed you choose, one for all or one per fan, with or without the CPU and GPU limits. macOS takes the fans back on Quit, a crash, sleep, a hot chip (95 °C), macOS thermal pressure, or when the temperature cannot be read. With every fan at full speed, only critical thermal pressure or a missing temperature hands them back.
 - **GPU memory for AI models:** choose how many GB the GPU may use, so a large language model fits completely. **Settings → AI models** estimates whether your model fits and sets the size with one click: [docs/ai-models.md](docs/ai-models.md). **Compare runs…** on the same page reads measured results: [docs/compare-runs.md](docs/compare-runs.md).
+- **AI Assistant (since 2.9.0, off at first):** ask a language model on this Mac what a reading means or what to change. It only proposes; you press Apply. Needs DENBOX AI 0.19.1 or newer: [docs/ai-assistant.md](docs/ai-assistant.md).
 - **Check this Mac:** one button tests the GPU and CPU limits, energy modes, fans, GPU memory and Extra brightness for real on your Mac, measures the effect and tells you what works and what does not.
 - **Sustained performance (optional, explains itself first; called Overclock before):** High Power Mode where macOS offers it. Full fan speed and a higher GPU memory limit for big AI models are extras you can add. It helps a Mac hold its speed under long, heavy load. Short tasks don't get faster: clocks and voltage stay with Apple. Details and sources: [docs/overclock.md](docs/overclock.md).
 - **Extra brightness (optional, warns first):** on XDR screens, ordinary windows can use part of the brightness kept for HDR video.

@@ -121,7 +121,9 @@ npm install -g hob-bot
 HOB_PASSWORD='choose-a-password' hob
 ```
 
-**With Docker**, including the cloud desktop:
+If Chrome, Edge or Chromium is installed, assistants can work with websites right away, with no cloud desktop to deploy. Works on Windows, macOS and Linux.
+
+**With Docker**, including the full cloud desktop:
 
 ```bash
 curl -O https://raw.githubusercontent.com/hob-bot/hob-bot/main/compose.yaml
@@ -136,6 +138,18 @@ Open <http://127.0.0.1:30148>, sign in with that password, then:
 3. Send Hob a message. A reply means you are set.
 
 The password is only needed on the first start. Schedules use UTC in Docker unless you add `TZ=Europe/Berlin` (your time zone) to `.env`.
+
+### Which desktop do you need?
+
+| | Local browser | Full cloud desktop | Hob Cloud |
+|---|---|---|---|
+| Setup | Comes with the npm install, on by default | Docker | None |
+| Work with websites, watch live, take over | ✓ | ✓ | ✓ |
+| Install software, use a terminal and desktop apps | — | ✓ | ✓ |
+| Reach this computer and your local network | ✓ | Depends on the container network | — |
+| Isolated from your computer | Browser data only | ✓ | ✓ |
+
+An npm install can also use a full cloud desktop you deploy separately: enter its address and token in Settings → Cloud desktop. See the [desktop guide](desktop/README.md).
 
 You can also try Hob in a temporary workspace on [CNB](https://cnb.cool/hob-bot/hob): click **🚀 一键启动 Hob** and sign in with `hob123456`.
 

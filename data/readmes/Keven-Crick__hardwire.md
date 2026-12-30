@@ -1,5 +1,7 @@
 # Hardwire
 
+English | [简体中文](README_CN.md)
+
 **Say what you want to build. The AI agent you already use picks the parts, wires them in 3D, writes the firmware, flashes it, and goes on until it works.**
 On your real board, or on a virtual one in the page. Free, open source, and on your own computer.
 
@@ -16,7 +18,7 @@ This project has no coin or token. Any that uses its name or links here isn't ou
   slicer.
 - **Take over any time.** You see every step, and the buttons on the page do the same things by hand.
 
-**Hardwire is an alpha.** The [status table](docs/ARCHITECTURE.md#status) says what has been tried so far. Other things may break, and feedback is welcome so we
+**Hardwire is an alpha.** The [status table](docs/ARCHITECTURE.md#status) separates tests on real boards from runs in the simulator. Other things may break, and feedback is welcome so we
 can fix all the broken shit: [open an issue](https://github.com/Keven-Crick/hardwire/issues), or @ me on X, [@keven_ink](https://x.com/keven_ink), best with a
 screenshot.
 
@@ -129,7 +131,7 @@ knob, a button, the wave on a small display, and a case. You can hear it in the 
 | | |
 |---|---|
 | A program you already use | Codex, Claude, Antigravity or Grok Build, with its own sign-in |
-| An API key | OpenAI, Anthropic, Google, xAI or OpenRouter |
+| An API key | OpenAI, Anthropic, Google, xAI, OpenRouter, DeepSeek or Qwen (Alibaba Cloud Bailian) |
 | A model on your computer | Ollama, LM Studio, or any server that speaks the OpenAI format. Give it a context of 32,000 tokens or more: without a graphics card, Ollama starts with 4,096 |
 
 Codex and Claude also need a small adapter from npm, with [Node.js](https://nodejs.org) 22 or later. The sign-in that you have in your terminal works there, too.
@@ -147,6 +149,11 @@ npm install -g @agentclientprotocol/claude-agent-acp   # for Claude
   requests a minute and 50 a day, or 1,000 a day once you have bought credits for 10 dollars. Every step of an agent is a request.
 - **A model on your computer,** in Ollama or LM Studio: no key, no limit, and nothing you write leaves your computer. It has to be one that can use tools.
 
+**DeepSeek and Qwen (Alibaba Cloud Bailian):** enter an API key from [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) or
+[bailian.console.aliyun.com](https://bailian.console.aliyun.com/) under *Settings*. Qwen defaults to the mainland China endpoint
+(`https://dashscope.aliyuncs.com/compatible-mode/v1`); outside mainland China, press *Address* on the Qwen row to switch to
+`https://dashscope-intl.aliyuncs.com/compatible-mode/v1`. Both presets are verified against scripted local OpenAI-compatible mock servers, not live paid API keys.
+
 **A build program** for your boards. For most of them that is [arduino-cli](https://arduino.github.io/arduino-cli/latest/installation/) with the core of the
 board. PlatformIO, ESP-IDF and the Pico SDK work too. If something is missing, an agent with a terminal, such as Codex or Claude, installs it when it needs it: for
 your user only, without `sudo`. On Windows the installer asks for an administrator. The core for the ESP32 is large: about 2 GB to download, and 9 GB on the disk. On
@@ -162,6 +169,12 @@ a Mac with Apple silicon, the compiler for the Uno, Nano and Mega also needs App
   with `npm i -g rea-agents`. Its tools can read any file that you can read, and you can turn it off in Settings.
 - **For a stand, a wall mount or a custom case**, try [Sculta](https://github.com/wrong-nebula/sculta). It's a small download and `sculta-mcp` works even without a terminal.
   With a terminal your agent can also use [build123d](https://github.com/gumyr/build123d) through uv or [OpenSCAD](https://openscad.org). For a fitted box, just open Enclosure in the 3D view. No install needed.
+- **Have a model of your part?** Drop a binary or ASCII STL in the project folder and add `"model": "part.stl"` to the part in `wiring.json`. Use millimetres with Z up.
+  The 3D view shows it at actual size and Enclosure leaves room for it. Try open CAD from Adafruit (MIT), M5Stack (MIT), Waveshare (Apache-2.0) or community STEP/STL
+  libraries. Check the licence of the file you choose and verify critical dimensions with calipers before printing.
+- **Simulating an I2C sensor that isn't built in, or sizing a battery?** Add `address` and `"sim": "sim/my-sensor.js"` on a `module` in `wiring.json` to run a
+  project-local ES module (multi-byte commands, CRC/framed replies and live sliders) on any virtual board; add optional `avg_ma`, `sleep_ma`, `duty` and top-level
+  `"battery": {"mah": 2000}` for average current and estimated battery runtime. (A DIY carbon monoxide sensor does NOT replace a certified carbon monoxide alarm.)
 
 `hardwire --check` shows what is there and how to get what is missing.
 
@@ -170,26 +183,66 @@ API key is your choice under that provider's terms.
 
 ## Boards
 
+### Your first board
+
+You don't need to buy anything to start: try any of the virtual boards right in Hardwire's browser screen first. When you do want hardware on your desk (approximate prices, no affiliate links; prices vary by seller and region):
+
+- **Play around with zero wiring (~$28 plus shipping):** **Waveshare ESP32-S3-Touch-AMOLED-1.8**. Built-in 1.8 inch touch AMOLED, battery connector, speaker, microphone and motion sensor; runs both in the browser (`sim:waveshare-s3-amoled-1-8`) and physically end-to-end with Hardwire (`probe`, `dump`, `flash`, `monitor`, `restore`).
+- **On a budget (~$5 to $16):** about $16 for Espressif's official **ESP32-S3-DevKitC-1** (pick 8 MB flash + 8 MB PSRAM if you want room for screens or audio), or $5 to $10 for third-party ESP32-S3 or classic **ESP32-WROOM-32** devkits (such as the AITRIP ESP32-WROOM-32, physically verified end-to-end with Hardwire). Both also run in Hardwire's virtual screen.
+- **Pocket board with screen and keyboard (~$21 to $30):** **M5Stack Cardputer-Adv** (the current ~$29.90 model with a `TCA8418` I2C keyboard; `sim:m5stack-cardputer-adv`) or the original **M5Stack Cardputer (M5StampS3)** (often marked EOL in shops; `74HC138` matrix, `sim:m5stack-cardputer`). Both run in Hardwire's browser virtual screen with their 240x135 display and 56-key keyboard (virtual only so far, not tested on physical Cardputer or Cardputer-Adv hardware here; on Cardputer-Adv, the `ES8311` audio codec and `BMI270` IMU are not simulated).
+- **To hear satellites (~$5 to $6):** **Seeed Studio XIAO ESP32-C6**. Runs in Hardwire's virtual screen (`sim:xiao-esp32-c6`, radio not simulated) and is the recommended board in [ESP32 Space Observatory](https://github.com/Keven-Crick/esp32-space-observatory#what-you-need). Satellite reception only works where a mobile carrier offers Direct to Cell: [check your country first](https://github.com/Keven-Crick/esp32-space-observatory#can-i-hear-satellites-where-i-live).
+
+You also need a USB cable that carries data (not a charge-only cable). For a plain devkit, add a breadboard, jumper wires and something to connect, such as a BME280 sensor or a small SSD1306 OLED (both have virtual versions in Hardwire, too).
+
+
 | | Real | Virtual |
 |---|---|---|
 | Arduino Uno, Nano, Mega | yes | in the page, with screens, buttons, LEDs and sensors |
 | Raspberry Pi Pico, Pico 2, Pico W, Pico 2 W; XIAO RP2040 and RP2350, Waveshare RP2040-Zero, Adafruit Feather RP2040 | yes | in the page, with screens, buttons, LEDs, sensors, loudspeaker and microphone; no Wi-Fi and no Bluetooth |
-| ESP32-S3, C3 | yes | in the page, with screens, buttons, LEDs, sensors, loudspeaker, microphone and [Wi-Fi inside the page](#wi-fi-a-logic-analyzer-and-kicad); no Bluetooth |
+| ESP32-S3, C3 (including ESP32-C3 SuperMini) | yes | in the page, with screens, buttons, LEDs, sensors, VL53L0X laser distance sensor, DRV8833 motor driver, N20 DC motors, loudspeaker, microphone and [Wi-Fi inside the page](#wi-fi-a-logic-analyzer-and-kicad); no Bluetooth |
+| ESP32-C6 (DevKitC-1, XIAO ESP32-C6, Waveshare C6 LCD 1.47) | yes | in the page, with screens, buttons, LEDs, sensors, native USB serial, MNA analog circuits and logic analyzer; no Wi-Fi, Bluetooth, Thread, Zigbee, I2S or MCPWM |
 | ESP32 | yes | in the page, with screens, buttons, LEDs, sensors and Wi-Fi inside the page; no sound and no Bluetooth |
 | XIAO CH32X035 | yes | in the page, with screens, buttons, LEDs and sensors; no USB, so its serial port is the one on D6 and D7 |
-| ESP32-C5, C6, C61, H2, P4 | yes | processor and serial output, with [QEMU](https://github.com/espressif/qemu/releases) |
+| ESP32-C5, C61, H2, P4 | yes | processor and serial output, with [QEMU](https://github.com/espressif/qemu/releases) |
 | STM32F4 Discovery | yes | processor and serial output, with [Renode](https://renode.io) |
 | ESP32-S2, S31, C2, H4, ESP8266, Leonardo, Nano Every, SAMD21, Uno R4, STM32F1, F4, G4, L4, H7 and WB07, micro:bit V2, nRF52840, nRF5340, nRF54L15, Teensy 3 and 4, CH32V | yes | no |
 | ATtiny85 (Digispark) | to build for; it is flashed from a terminal | no |
 
 More than 80 boards have entries of their own, with their pins and their traps: the Nano, XIAO, Feather and Nucleo families, NodeMCU and D1 mini, and
-boards with a built-in screen such as M5Stack CoreS3, StickS3 and Cardputer, LilyGO T-Display-S3, Heltec LoRa 32, the Cheap Yellow Display and four from
-Waveshare. Six of them have a virtual one that shows its own screen: CoreS3, AtomS3, Cardputer (without its keyboard), T-Display-S3, Heltec, and
-Waveshare's S3 with the 1.8 inch AMOLED.
+boards with a built-in screen such as M5Stack CoreS3, StickS3, Cardputer and Cardputer-Adv, LilyGO T-Display-S3, Heltec LoRa 32, the Cheap Yellow Display and six from
+Waveshare.
 
-**Real hardware:** one board has been tried so far, Waveshare's ESP32-S3-Touch-AMOLED-1.8. [Tell me](https://github.com/Keven-Crick/hardwire/issues) how yours does.
+### Virtual boards with built-in screens
 
-**A finished program?** Drop its file on *Virtual Screen*, and it runs there: a `.hex`, `.uf2` or `.bin`, or the `.elf` of an Arduino or Pico project.
+Twelve of those boards run right in the browser page with their built-in display and onboard controls wired up out of the box (no `wiring.json` needed):
+
+| Board | Virtual device | Built-in display | Onboard interactive parts |
+|---|---|---|---|
+| **M5Stack Cardputer-Adv** | `sim:m5stack-cardputer-adv` | ST7789 240x135 (SPI) | **56-key TCA8418 I2C keyboard** (0x34 on GPIO8/9, INT GPIO11; click, type, or `simulate`), WS2812 RGB LED, G0 button (ES8311 audio and BMI270 IMU not simulated) |
+| **M5Stack Cardputer (M5StampS3)** | `sim:m5stack-cardputer` | ST7789 240x135 (SPI) | **56-key 74HC138 keyboard** (click, type, or `simulate`), WS2812 RGB LED, G0 button |
+| **M5Stack CoreS3** | `sim:m5stack-cores3` | ILI9342C 320x240 (SPI) | FT6336U touch panel, AXP2101 / AW9523B display power & reset |
+| **M5Stack AtomS3** | `sim:m5stack-atoms3` | GC9107 128x128 (SPI) | Screen button (GPIO41) |
+| **LilyGO T-Display-S3** | `sim:lilygo-t-display-s3` | ST7789 320x170 (8-bit parallel) | CST816S touch panel, Left & Right buttons (GPIO0, GPIO14) |
+| **Heltec WiFi LoRa 32 V3** | `sim:heltec-lora32-v3` | SSD1306 128x64 (I2C OLED) | White LED (GPIO35), PRG button (GPIO0) |
+| **Waveshare ESP32-S3-Touch-AMOLED-1.75C** | `sim:waveshare-s3-amoled-1-75c` | CO5300 466x466 round (QSPI) | CST9217 touch panel (0x5A on GPIO15/14, INT GPIO11, RST GPIO2), AXP2101 (0x34), 32 MB flash, BOOT button (ES8311, ES7210 and QMI8658 not simulated) |
+| **Waveshare ESP32-S3-Touch-AMOLED-1.75** | `sim:waveshare-s3-amoled-1-75` | CO5300 466x466 round (QSPI) | CST9217 touch panel (0x5A on GPIO15/14, INT GPIO11, RST GPIO40), AXP2101 (0x34), TCA9554 (0x20), BOOT button (ES8311, ES7210, QMI8658, PCF85063 and SD not simulated) |
+| **Waveshare ESP32-S3-Touch-AMOLED-1.8** | `sim:waveshare-s3-amoled-1-8` | CO5300 368x448 (QSPI) | CST820 touch panel, TCA9554 / AXP2101 display control, BOOT button |
+| **Waveshare ESP32-S3-Touch-AMOLED-1.43** | `sim:waveshare-s3-amoled-1-43` | CO5300 466x466 round (QSPI) | FT3168 touch panel, BOOT button |
+| **Waveshare ESP32-S3-Touch-AMOLED-2.41** | `sim:waveshare-s3-amoled-2-41` | RM690B0 450x600 (QSPI) | FT6336 touch panel, TCA9554 display power, BOOT button |
+| **Waveshare ESP32-C6-LCD-1.47** | `sim:waveshare-c6-lcd-1-47` | ST7789 172x320 (SPI) | WS2812 RGB LED, BOOT button |
+
+**Real hardware:** “yes” above means Hardwire has a way to work with the board. Here's what has actually run:
+
+| Evidence | Boards | What we tried |
+|---|---|---|
+| Physically verified with Hardwire | Waveshare ESP32-S3-Touch-AMOLED-1.8 and AITRIP ESP32-WROOM-32 | Full flash dump, flash, serial monitor, reset, crash backtrace diagnosis and repair, closed-loop virtual I2C NACK diagnosis to physical flash (Waveshare), and full byte-identical restore. |
+| Physically verified with a separate uploader | Seeed Studio XIAO ESP32-S3 and an ESP32-C3 development board | Hardwire built the sketch. We flashed it with esptool, read a heartbeat every second over USB and put the original programs back. |
+| Physically verified separately | Hosyond ES3C35P | A display program reported transfers to the screen and replies from the touch controller. No visual check or finger tap. |
+| Virtual | For example, the Uno and Pico demos | They ran in the simulator. That doesn't test the USB cable or a real sensor. |
+
+See [the test details](docs/ARCHITECTURE.md#status) for settings and limits. [Tell me](https://github.com/Keven-Crick/hardwire/issues) how yours does.
+
+**A finished program?** Drop its file on *Virtual Screen*, and it runs there: a `.hex`, `.uf2` or `.bin`, or the `.elf` of an Arduino or Pico project. Your flashed or uploaded firmware (including files dropped on Virtual Screen) stays loaded across browser reloads while its saved image remains available (and shows an error instead of silently falling back to a demo if a saved image is gone). Use *Empty board* above the board to hide the default bench demo parts and keep breakout pins free without writing a `wiring.json`.
 
 **Another chip or board?** Add a JSON file: see [Boards](docs/ARCHITECTURE.md#boards).
 
@@ -200,8 +253,8 @@ program, and press *Apply*. The board starts again and joins a network that exis
 program serves. For a network that your program opens itself, choose *SoftAP*. ESP-NOW works, too, with a partner that sends back what it gets. There is no Internet in there, so
 make up a name and a password for the test.
 
-**A logic analyzer.** *Logic*, above a virtual board, records up to eight pins for up to two seconds, and reads I2C, SPI, serial or PWM from them. Zoom in, measure the time between two
-clicks, and save it all as a `.vcd` file for a waveform viewer. Your agent can use it, too, for example to find out whether a sensor answers.
+**A logic analyzer.** *Logic*, above a virtual board, records up to eight pins for up to two seconds, and reads I2C, SPI, serial or PWM from them (including steady multi-channel 20 kHz LEDC PWM across ESP32, C3, S3 and C6, plus ESP32-S3 MCPWM, auto-discovering DRV8833 PWM pins). Zoom in, measure the time between two
+clicks, and save it all as a `.vcd` file for a waveform viewer. When the program was built with its `.elf` file, bus events and NACKs on AVR, ESP32/C3/S3/C6 and Pico/Pico 2 (and CPU-driven GPIO transitions on CH32X035, which has no reconstructed hardware I2C/SPI/UART lanes yet) also point to the firmware function and source line that triggered them (the idea of jumping from an I2C NACK to the source line came from [jumperwire.dev](https://jumperwire.dev) by [@ullnorse](https://x.com/ullnorse), thanks!). Your agent can use it, too, for example to find out whether a sensor answers and which line wrote to it, or pass `vcd: true` (or a relative `.vcd` path) to save raw timestamped edges straight into your project folder.
 
 **KiCad.** *Export KiCad* in the Build Guide saves your wiring as a schematic for KiCad 8 or 9, or as a netlist. It is a start for a circuit board of your own, not a finished one:
 [docs/KICAD.md](docs/KICAD.md) says what to check first.
@@ -229,6 +282,7 @@ More about that: [Protections](docs/ARCHITECTURE.md#protections).
 - **Photos in the picture of the Hardware Explorer,** scaled down: the boards by [Kleinesfilmröllchen](https://commons.wikimedia.org/wiki/File:Microcontroller_collection.jpg),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the cable by [Fructibus](https://commons.wikimedia.org/wiki/File:USB-C_cable_2017_A.jpg),
   [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Community feedback and rover testing:** thanks to [@r_davidjones](https://x.com/r_davidjones) for catching the multi-channel 20 kHz virtual ESP32-C3 PWM drift in the logic analyzer, prompting the ESP32-C3 SuperMini, DRV8833, N20 DC motor and TP4056 rover parts (virtual motor models track H-bridge logic, fast/slow-decay PWM speed, direction, brake, coast and nSLEEP, without back-EMF, stall current, inertia or thermal shutdown), and suggesting firmware reload persistence, agent `.vcd` raw-edge export in `logic`, and the *Empty board* toggle.
 - **The launch film and its photos:** [docs/FILM.md](docs/FILM.md).
 
 ## Licence

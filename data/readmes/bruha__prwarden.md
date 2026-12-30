@@ -122,7 +122,12 @@ documentation review and a lighter code review, on the engine you chose at no mo
 than medium effort, and a pull request labelled `dependencies` gets the code review
 alone. It writes them to `~/.config/prwarden`, then offers a dry-run preview of one
 pull request, which spends credits and posts nothing, live delivery, and a schedule.
-`prwarden doctor` checks the result at any time and spends nothing.
+`prwarden doctor` checks the result at any time and spends nothing. It also checks
+each `*.before-*` file in the configuration directory, and beside the `.env` it is
+given with `--env-file`, such as the `<name>.before-setup-<time>` copy setup keeps
+of a file it rewrites, since a backup can keep a token or webhook you have since
+replaced: one its group or others can read is a problem, and a private one older
+than 30 days a note, each with the command that fixes or removes it.
 
 `prwarden doctor --canary` also checks that each engine you configured still stays
 inside its review workspace, since an update to its CLI can change what the sandbox
@@ -394,27 +399,46 @@ the checks reading still runs when the code review needs it.
 
 #### Moving from `.env`
 
-Each review setting older releases read from `.env` has its place in the file:
+Each review setting older releases read from `.env` has its place in the file,
+where `<type>` stands for each type the file configures:
 
 | `.env` key | `reviews.json` |
 | --- | --- |
-| `REVIEW_ENGINE`, `REVIEW_MODEL`, `REVIEW_EFFORT` | The first of each type's `review.engines`: `engine`, `model`, `effort` |
+| `REVIEW_ENGINE` | `types.<type>.review.engines[0].engine` |
+| `REVIEW_MODEL` | `types.<type>.review.engines[0].model` |
+| `REVIEW_EFFORT` | `types.<type>.review.engines[0].effort` |
 | `REVIEW_CODE_EFFORT` | `types.code.review.engines[0].effort`; every type's engines carry their own effort |
-| `REVIEW_FALLBACK_ENGINE`, `_MODEL`, `_EFFORT` | The second of `review.engines`, and up to two more after it |
-| `REVIEW_VERIFY_ENGINE`, `_MODEL`, `_EFFORT` | The first of `types.<type>.verify.engines` |
-| `REVIEW_VERIFY_FALLBACK_ENGINE`, `_MODEL`, `_EFFORT` | The second of `verify.engines` |
+| `REVIEW_FALLBACK_ENGINE` | `types.<type>.review.engines[1].engine`; up to two more engines may follow it |
+| `REVIEW_FALLBACK_MODEL` | `types.<type>.review.engines[1].model` |
+| `REVIEW_FALLBACK_EFFORT` | `types.<type>.review.engines[1].effort` |
+| `REVIEW_VERIFY_ENGINE` | `types.<type>.verify.engines[0].engine` |
+| `REVIEW_VERIFY_MODEL` | `types.<type>.verify.engines[0].model` |
+| `REVIEW_VERIFY_EFFORT` | `types.<type>.verify.engines[0].effort` |
+| `REVIEW_VERIFY_FALLBACK_ENGINE` | `types.<type>.verify.engines[1].engine` |
+| `REVIEW_VERIFY_FALLBACK_MODEL` | `types.<type>.verify.engines[1].model` |
+| `REVIEW_VERIFY_FALLBACK_EFFORT` | `types.<type>.verify.engines[1].effort` |
 | `REVIEW_TIMEOUT_SECONDS` | `types.<type>.review.timeout_seconds` |
-| `REVIEW_VERIFY_TIMEOUT_SECONDS`, `REVIEW_VERIFY_TIMEOUT_PER_CANDIDATE_SECONDS` | `types.<type>.verify.timeout_seconds`, `timeout_per_candidate_seconds` |
-| `REVIEW_DESIGN_LEVEL`, `REVIEW_DOCS_LEVEL`, `REVIEW_CHECKS_LEVEL` | Whether `types.design`, `types.docs`, or `types.checks` is present and not `"enabled": false` |
-| `REVIEW_CHECKS_MODEL`, `REVIEW_CHECKS_EFFORT` | `types.checks.review.engines[0]`, its first engine |
-| `MAX_FINDINGS`, `MAX_DESIGN_FINDINGS`, `MAX_DOCS_FINDINGS` | `types.code.max_findings`, `types.design.max_findings`, `types.docs.max_findings` |
-| `MAX_DIFF_BYTES`, `MAX_REVIEW_BUNDLES` | `diff.max_bytes`, `diff.max_bundles` |
+| `REVIEW_VERIFY_TIMEOUT_SECONDS` | `types.<type>.verify.timeout_seconds` |
+| `REVIEW_VERIFY_TIMEOUT_PER_CANDIDATE_SECONDS` | `types.<type>.verify.timeout_per_candidate_seconds` |
+| `REVIEW_DESIGN_LEVEL` | `types.design`; on while it is present and not `"enabled": false` |
+| `REVIEW_DOCS_LEVEL` | `types.docs`; on while it is present and not `"enabled": false` |
+| `REVIEW_CHECKS_LEVEL` | `types.checks`; on while it is present and not `"enabled": false` |
+| `REVIEW_CHECKS_MODEL` | `types.checks.review.engines[0].model` |
+| `REVIEW_CHECKS_EFFORT` | `types.checks.review.engines[0].effort` |
+| `MAX_FINDINGS` | `types.code.max_findings` |
+| `MAX_DESIGN_FINDINGS` | `types.design.max_findings` |
+| `MAX_DOCS_FINDINGS` | `types.docs.max_findings` |
+| `MAX_DIFF_BYTES` | `diff.max_bytes` |
+| `MAX_REVIEW_BUNDLES` | `diff.max_bundles` |
 | `IGNORED_MISSING_PATCH_PATTERNS` | `diff.ignored_missing_patch`; left out, the built-in list |
 | `REVIEW_CONCURRENCY` | `concurrency` |
 | `REVIEW_ENGINE_ENV_ALLOWLIST` | `engines.<engine>.env` |
 | `REVIEW_ENGINE_COMMAND` | `engines.<engine>.command`; with `REVIEW_ENGINE=command`, the engine `"command"` and `engines.command.command` |
 
-The rest of `.env` stays where it is.
+The rest of `.env` stays where it is. While the file exists, a message about one of
+these settings names its place in the file, such as `diff.max_bytes in reviews.json`,
+and the help of `--engine`, `--concurrency`, and the other flags that override one
+names both places.
 
 ### Where configuration and state live
 
@@ -1007,7 +1031,10 @@ With that intent stated, by the description or a linked issue, the advisory desi
 level also checks scope: a changed file nothing stated explains, and that no
 explained change needs, is reported as `change_outside_stated_intent`. A test, a
 type, a migration, a lockfile, or a document that follows from an explained change
-counts as explained. Like every design note it never blocks a merge.
+counts as explained. When every linked issue was read in full, the issues say what
+was asked, and the description explains a file only by giving a reason for it: one
+that just says what each file does explains nothing. Like every design note it never
+blocks a merge.
 
 It also checks the other direction: a behaviour the description or an issue asks
 for, acceptance criteria included, that nothing in the reviewed head delivers, such

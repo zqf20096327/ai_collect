@@ -207,6 +207,7 @@ Tools that check whether an Agent Skill is loaded when it should be and whether 
 - [Recued](https://github.com/recued/recued) - Self-hosted MCP gateway between AI agents and the owner's mail, calendar, files and CRM that checks each tool call against a per-agent contract and holds writes for the owner's approval by default, and documents no OpenTelemetry export; AGPL-3.0.
 - [Kaeso](https://github.com/logicplanes/kaeso) - Self-hosted gateway that records request logs with cost and timing, and applies hard or soft budgets, SSO, roles, and audit logs, while apps keep an OpenAI, Anthropic, Gemini, or ElevenLabs SDK and change the base URL and key.
 - [MartLLM](https://martllm.com/docs/quickstart) - Hosted OpenAI- and Anthropic-compatible gateway whose `POST /v1/quote` returns `cost_usd` and a hard `max_cost_usd` for the next call before it runs, and lists every request with its billed cost and `X-Request-Id` in Dashboard > Activity; it documents no OpenTelemetry export.
+- [AISIX](https://github.com/api7/aisix) - Self-hosted OpenAI-compatible gateway that exports per-model token counts, request latency and time to first token as Prometheus metrics, and traces over OTLP.
 
 ## MCP server testing
 

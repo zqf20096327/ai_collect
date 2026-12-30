@@ -30,6 +30,7 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 
 | Blog Post | Code|
 | ------------- |:-------------|
+| [Camera Calibration using OpenCV 5](https://learnopencv.com/camera-calibration-reprojection-error/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Camera-Calibration-OpenCV) |
 | [Ultralytics YOLO26-OCR: A Hands-On Guide to Crop-Free OCR](https://learnopencv.com/ultralytics-yolo26-ocr-a-hands-on-guide-to-crop-free-ocr/) | [Code](https://github.com/spmallick/learnopencv/tree/master/YOLO26-OCR-Crop-Free-Text-Recognition) |
 | [Nano Banana 3 for Automatic Annotation](https://learnopencv.com/nano-banana-3-automatic-annotation/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Nano-Banana-3-Mask-Review) |
 | [RF-DETR Keypoint vs YOLO26 Pose: An Independent Test](https://learnopencv.com/rf-detr-keypoint-vs-yolo26-pose/) | [Code](https://github.com/spmallick/learnopencv/tree/master/RF-DETR-Keypoint-vs-YOLO26-Pose) |
@@ -534,6 +535,4 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 |[How to find OpenCV version in Python and C++ ?](http://www.learnopencv.com/how-to-find-opencv-version-python-cpp/) | |
 |[Baidu banned from ILSVRC 2015](http://www.learnopencv.com/baidu-banned-from-ilsvrc-2015/) | |
 |[OpenCV Transparent API](http://www.learnopencv.com/opencv-transparent-api/) | |
-|[How Computer Vision Solved the Greatest Soccer Mystery of All Time](http://www.learnopencv.com/how-computer-vision-solved-the-greatest-soccer-mystery-of-all-times/) | |
-|[Embedded Vision Summit 2015](http://www.learnopencv.com/embedded-vision-summit-2015/) | |
-|[Read an Image in OpenCV ( Python, C++ )](http://www.lear
+|[How Computer Vision Solved the Greatest Soccer Mystery of All Time](http://www.learnopencv.com/how-computer-vision-solved-the-

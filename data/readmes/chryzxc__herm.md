@@ -29,11 +29,107 @@ Built with SwiftUI, Herm gives you a native GUI for local and remote agents. [Co
 2. Download **Herm.dmg** from [Releases](https://github.com/chryzxc/herm/releases/latest), open it and drag Herm into Applications.
 3. Open Herm and follow the welcome guide to check your connection, choose a bot and customize the notch. To connect another backend, open **Settings → Gateway → Add gateway**. [Compare local, remote, SSH and Cloud connections](docs/guide.md#local-vs-remote-backends).
 
+After a restart, Herm shows when it’s connecting to Hermes Agent, waiting for the local gateway to start, or loading chats. If the connection fails or startup takes longer than 45 seconds, the workspace opens so you can check **Settings → Gateway**.
+
 Open **Settings → Updates** to check Herm and Hermes Agent separately. Settings and the Updates popover highlight **Current build**. Nightly updates show the installed and available commits even when the version stays the same. Hover over the small line below for details about the other channel. Its download icon saves the DMG without changing the running app.
 
 Double-tap **⌘** to open or close the workspace. Press **⌥ Space** for a quick message or **⌥ ⇧ Space** to talk. Change shortcuts in **Settings → General**.
 
 Herm keeps visible workspace and notch animations moving on battery and while you resize panes. It requests fewer frames in Low Power Mode and when another app has focus. Animation timing and agent work stay independent of the frame rate. Hiding the Office scene or status bar pauses their music or simulator checks. Playback and running simulators continue.
+
+## Follow work across chats, plans and files
+
+**Trace a conversation**
+
+In **Artifacts**, choose **Open Map**. Pan across branches, zoom in on a result or use the minimap to find your way back. Solid links come from recorded work. Dashed links are connections you draw.
+
+![Conversation branches with a selected output and a minimap](docs/media/artifact-map.webp)
+
+**Compare two moments**
+
+In **Find a message**, open **Time Machine** and choose **Compare from here**. Drag the playhead or use the arrow keys. Follow the same column across chat, agents, tools, files and outputs. Scrubbing never runs a command.
+
+![Time Machine comparing two replies across five tracks](docs/media/time-machine.webp)
+
+**Go from a file to a changed line**
+
+Select a file by change volume, then use the ruler beside the diff to jump between edits.
+
+![Change volume beside the selected patch and its overview ruler](docs/media/change-map.webp)
+
+<details>
+<summary>More examples: planning, research, chat and browser review</summary>
+
+![Roadmap with scheduling dependencies and a proposed date](docs/media/roadmap-schedule.webp)
+
+![Workflow draft with a condition, parallel paths and an approval](docs/media/workflow-studio.webp)
+
+![Knowledge graph with a selected study and its connections](docs/media/knowledge-network.webp)
+
+![Repository imports with the selected source file and working changes](docs/media/repository-network.webp)
+
+![Two selected outputs and a note on the canvas](docs/media/artifact-canvas.webp)
+
+![Agent handoffs beside terminal commands and exit codes](docs/media/agent-workspace.webp)
+
+![Command search with a preview of the selected conversation](docs/media/command-preview.webp)
+
+![Reviewing a quote and attachments before sending](docs/media/chat-review.webp)
+
+![Browser filmstrip with an excluded step and an annotated capture](docs/media/web-storyboard.webp)
+
+</details>
+
+*These native views use sample data and stand-ins for some surrounding controls and themes. They are not screenshots of a running Herm window.*
+
+In **Plan actions**, open **Project roadmap** to switch between dependencies, schedule, board and milestones without losing the selected task. In chat, edit a queued message without moving it to the back, or pause the local queue while the current turn continues. Use **⌘K** to return to open work.
+
+<details>
+<summary>Explore ten existing screens: from task dependencies to settings previews</summary>
+
+**Card dependencies.** Select a Kanban card to follow its prerequisites and dependent work across columns.
+
+![Card dependencies](docs/media/kanban-board-trace.webp)
+
+**Weekly workload.** Compare seven days of events in Calendar. Overlaps count once toward occupied time.
+
+![Weekly workload](docs/media/calendar-workload.webp)
+
+**Usage and provider comparisons.** Drag across dates to inspect spend. Compare providers across the full report, not just those dates.
+
+![Usage and provider comparisons](docs/media/usage-comparison.webp)
+
+**Run history.** Jump to a failed run and inspect its recorded output without running it again.
+
+![Run history](docs/media/automation-history.webp)
+
+**Shared workspaces.** Expand an agent profile to see which other agents share its folders and groups.
+
+![Shared workspaces](docs/media/agent-connections.webp)
+
+**Skill requirements.** Choose a requirement to see where the skill declares it and what the selected profile reports.
+
+![Skill requirements](docs/media/skill-requirements.webp)
+
+**Connection paths.** Follow a machine to its gateway and open a chat on that connection.
+
+![Connection paths](docs/media/gateway-routes.webp)
+
+**Review history.** Scrub from a review to the next commit in the pull request summary.
+
+![Review history](docs/media/review-history.webp)
+
+**Memory sources.** Select a source to explore related memories, then return to the graph.
+
+![Memory sources](docs/media/memory-sources.webp)
+
+**Preview before applying.** Compare spacing and chat layouts before applying a change.
+
+![Preview before applying](docs/media/settings-preview.webp)
+
+*Native component examples use sample records. Some use simplified theme colors, icons or surrounding controls. These are not full application captures.*
+
+</details>
 
 ## Office
 
@@ -87,7 +183,7 @@ Select a finished chat to inspect a generated chart in the notch. Pick a point t
 
 </details>
 
-Open an HTML file in the inspector to see the rendered page. Choose **Source** to inspect the markup or edit it in Files. The offline preview supports inline styles, scripts and embedded images. It cannot load neighboring files or network resources. Local HTML previews support up to 2 MiB. The gateway limit is 256 KiB. Local PDFs, office documents and media use macOS Quick Look. Gateway tabs can display images and PDFs directly from the remote file.
+Open an HTML file in the inspector to see the rendered page. Choose **Source** to inspect the markup or edit it in Files. The offline preview supports inline styles, scripts and embedded images. It cannot load neighboring files or network resources. Local HTML previews support up to 2 MiB. Gateway HTML has the same limit. Other gateway text files support up to 256 KiB, and images and PDFs up to 16 MiB. PDFs, office documents and media use macOS Quick Look; for a gateway file, Herm first downloads a temporary copy. Images delivered in a remote chat appear in the reply, and videos play there after you choose **Load video**. Use **Download** to save a gateway file to this Mac, up to the gateway's download limit.
 
 Herm prepares recent and pinned chats while you're idle. Reopening the window reuses unchanged messages and picks up edits made while it was hidden. When you switch chats, you can read cached messages while Herm checks for updates. If a reply is still streaming, Herm shows your prompt and its images once as the reply continues. Session actions become available once Hermes Agent confirms the conversation. Herm prepares older messages ahead of your scroll and adds them in small batches to keep your place. Message icons stay visible and their controls activate when scrolling stops.
 
@@ -230,6 +326,8 @@ Hover over toolbar icons for their action names. In Issues, the paired bubbles o
 
 **Calendar** puts scheduled runs and active Kanban work beside optional Mac events and reminders. Select a day to plan it in chat.
 
+In **Tasks → Current work**, the bar shows how matching tasks are distributed. Select **Blocked** to see just the blockers. Select it again to return to the same search, owner, priority and sort order.
+
 | Tasks grouped by status | Calendar in Week view |
 | --- | --- |
 | ![Current work with the active step and its owner](docs/media/tasks.webp) | ![Scheduled agent runs and a day agenda](docs/media/workspace-week.webp) |
@@ -273,7 +371,7 @@ On battery, in Low Power Mode, or with remote gateways, Herm checks rosters and 
 
 You can press Send as soon as you paste an image. Herm waits for the attachment to finish preparing. In a group, Send waits for uploads to the selected room. If an upload fails, the draft stays available.
 
-Automatic quota checks space out retries for absent providers. Use **Refresh** in Quota to check immediately.
+In **Quota**, choose **Auto-refresh** to check every 1, 5 or 15 minutes while the page is visible. **Off** stops the page timer. Opening Quota still loads the report, and **Refresh** checks immediately. The notch and post-turn checks run independently. Automatic checks space out retries for absent providers.
 
 Hermes Agent runs the agents and owns sessions, profiles, memory and schedules. Herm keeps local preferences, queued drafts and review notes. Controls depend on what the connected gateway supports. See [Integrations](docs/guide.md#integrations-workspace), [compatibility checks](docs/guide.md#hermes-compatibility-tracker) and [current limitations](docs/guide.md#current-limitations).
 

@@ -14,6 +14,8 @@
 [![Google Play](https://img.shields.io/badge/Google%20Play-install-414141?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=ru.sitebill.chaosdestroyer)
 [![RuStore](https://img.shields.io/badge/RuStore-install-0077FF)](https://www.rustore.ru/catalog/app/ru.sitebill.chaosdestroyer)
 
+### 🌐 [chaos.sitebill.site: чат и звонки с ИИ-персонажами онлайн](https://chaos.sitebill.site/)
+
 [Telegram-канал](https://t.me/chaos_destroyer) · [Канал в Max](https://max.ru/channel_chaos) · [Скачать приложение](https://play.google.com/store/apps/details?id=ru.sitebill.chaosdestroyer) · [Документация](docs) · [Backend](backend/README.md) · [English](#english)
 
 </div>
@@ -40,6 +42,17 @@ Chaos Destroyer начинался как игровой тренажёр «ра
 
 Весь стек открыт: Android-клиент, Django-бэкенд, веб-клиент и встраиваемый виджет.
 
+## Сайт: чат и звонки с ИИ-персонажами
+
+**[chaos.sitebill.site](https://chaos.sitebill.site/)**: поговорить с персонажем можно прямо в браузере, ничего не устанавливая.
+
+- **[Каталог персонажей](https://chaos.sitebill.site/bots/)** с подборками по темам: [мифология](https://chaos.sitebill.site/bots/tema/mifologiya/), [путешествия](https://chaos.sitebill.site/bots/tema/puteshestviya/), [отношения](https://chaos.sitebill.site/bots/tema/psihologiya/) и другие.
+- **Чат на странице персонажа:** первые сообщения без регистрации. Дальше нужно войти по email или Яндекс ID, переписка сохранится в личном кабинете.
+- **Голосовой звонок из браузера:** вы говорите, персонаж отвечает голосом. Пока это прототип с одной линией и коротким разговором.
+- **[Не с кем поговорить?](https://chaos.sitebill.site/ne-s-kem-pogovorit/)** Страница для тех, кому нужен собеседник прямо сейчас. Это программа, а не психолог.
+
+Всё это есть в репозитории: чат в [`web_chat.py`](backend/userbots/web_chat.py), регистрация в [`web_auth.py`](backend/userbots/web_auth.py), каталог и SEO в [`web_catalog.py`](backend/userbots/web_catalog.py) и [`seo.py`](backend/userbots/seo.py), голосовой агент на LiveKit в [`voice-call`](voice-call).
+
 ## Посмотрите вживую
 
 Эти каналы ведёт сама платформа, без ручного постинга: модуль автопубликации сочиняет посты и отправляет их из бэкенда. Подпишитесь и увидите, что получается на практике:
@@ -62,6 +75,7 @@ Chaos Destroyer начинался как игровой тренажёр «ра
 
 | Модуль | Что делает |
 |---|---|
+| **Веб-чат и звонки** | Страницы персонажей на [сайте](https://chaos.sitebill.site/): чат, голосовой звонок (LiveKit, распознавание речи, синтез XTTS), регистрация и история переписки |
 | **Day Orchestrator** | Генерирует день персонажа: расписание, активности, ограничения, эволюция состояния (граф на LangGraph) |
 | **Bot Life** | Живая лента: посты, селфи, реакции персонажей |
 | **Bot Orchestrator** | Автономные боты-фрилансеры на бирже услуг: тик-машина, LLM-решения, каталог действий, агент на LangGraph |
@@ -156,6 +170,7 @@ backend/           Django-бэкенд
   widget_api/         API встраиваемого виджета
 web-frontend/      веб-клиент (Vue 3)
 external-agent/    встраиваемый виджет (Vue)
+voice-call/        голосовой агент для звонков персонажам
 mock-api/          лёгкий mock-сервер
 docs/              архитектура, дорожные карты, гайды
 ```
@@ -185,6 +200,8 @@ It is a full stack you can read, run and fork:
 - **Web client and embeddable chat widget:** Vue 3
 - **Chat and realtime:** Matrix Synapse bridge, Centrifugo
 - **Auto-posting** to Telegram, VK and Max
+
+**Try it in the browser:** [chaos.sitebill.site](https://chaos.sitebill.site/): chat with an AI character or call one by voice, no install needed (the site is in Russian).
 
 **See it live:** the channels are run by the platform itself, so you can watch what it generates: [Telegram](https://t.me/chaos_destroyer) · [Max](https://max.ru/channel_chaos). Posts come in a different format every time (notes, dialogues, ads, recipes, letters, riddles), usually with a generated image and sometimes a voice reply. Subscribing is the easiest way to support the project.
 

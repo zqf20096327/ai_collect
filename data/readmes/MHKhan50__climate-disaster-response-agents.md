@@ -11,6 +11,17 @@ labels from the new disaster close the gap, and which tweets should be labelled 
 Version `0.2.0` · Python 3.10+ · numpy, scikit-learn, matplotlib · CPU, about 8 minutes (plus about 45 minutes for
 the label-selection study)
 
+## Easy start (no terminal needed)
+
+1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
+2. On a Mac, double-click **`start.command`** (the first time, right-click → Open, because it was downloaded).
+   On Windows or Linux, run `python -m crisisfilter.ui` after `pip install -e .`.
+3. A page opens in your browser. Pick the task, choose your files, press **Run**. The result and every file it
+   writes appear on the page, with download links.
+
+The page runs only on your computer and needs the private link printed in the window; nothing is uploaded anywhere.
+It is built from the command line, so it always offers exactly what the tool can do.
+
 ## Key findings
 
 1. **A random split overstates the filter by about seven AUROC points.** Mean AUROC per event is 0.917 on a random
@@ -40,6 +51,21 @@ the chance that they are informative and give each its information type, and exp
 a random-split score suggests (findings 1 and 2). `triage` also writes the 25 posts the filter is least sure about,
 for a person to label first (finding 4); `retrain` adds those labels to the past data rather than training on them
 alone. The ranking is a reading order for people; nothing is hidden or deleted.
+
+## After the response: recovery case files
+
+`crisisfilter.recovery` checks applicant case files against a document checklist (identity, proof of occupancy,
+damage evidence, insurance outcome) and against the OpenFEMA
+[Disaster Declarations Summaries](https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2): is the
+county a designated area, is the damage date inside the incident period, was Individual Assistance declared there.
+Each item is present (with the supporting document ids), missing or in conflict, and the queue puts conflicts first.
+
+```bash
+python -m crisisfilter.recovery examples/recovery/cases.json --declarations examples/recovery/declarations.csv
+```
+
+Completeness is not eligibility: the output never says that a household is eligible or not, and a check rejects text
+that does. The example cases and disaster number are synthetic.
 
 ## Data
 **CrisisLexT26** (Olteanu, Vieweg and Castillo, 2015, CSCW; MIT): 27,933 crowd-labelled tweets from 26 crises of

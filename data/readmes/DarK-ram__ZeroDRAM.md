@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **ZeroDRAM has moved to [github.com/zerodram/zerodram](https://github.com/zerodram/zerodram).** Version 4.0 is there: for Mac, Windows and Linux, with GGUF files, documents and small programs in the chat. This page stays as it was with version 3.8.2 and gets no updates. If you have linked it, please change the link.
+
 # ZeroDRAM
 
 Large language models on computers with little memory. *([Italiano](README.it.md))*
@@ -7,9 +10,9 @@ computer, without a graphics card, without the internet after the download. On a
 and 5.5 in 2 GB, or about 28 in long answers with the chip kept near 60 °C, and it reads a document of 50 pages in less than a minute. It also sees
 photos, charts, drawings and the figures in a PDF, and a chat can have a million tokens. DeepSeek V4 is slow in so little memory: 1.3 tokens per second in 8 GB.
 
-**[App for the Mac](https://github.com/andreaaaaaaaaa11111/ZeroDRAM/releases/latest/download/ZeroDRAM-mac.zip)** ·
-**[Program for Linux](https://github.com/andreaaaaaaaaa11111/ZeroDRAM/releases/latest)** ·
-**[Models on Hugging Face](https://huggingface.co/dgjy)**
+**[App for the Mac](https://github.com/zerodram/zerodram/releases/latest/download/ZeroDRAM-mac.zip)** ·
+**[Program for Linux](https://github.com/zerodram/zerodram/releases/latest)** ·
+**[Models on Hugging Face](https://huggingface.co/zerodram)**
 
 ![The app: an answer of Qwen4 35B, and a map that shows which of its experts are in memory](docs/app.jpg)
 
@@ -20,20 +23,20 @@ is less than 5 MB of C++ without dependencies.
 
 | model | weights | file | runs with | good for |
 | --- | --- | --- | --- | --- |
-| [**Qwen4 35B**](https://huggingface.co/dgjy/Qwen4-35B-A3B-ZeroDRAM) | 35 billion | 17.8 GB | 1 GB, better 6 to 8 | new: sees pictures, thinks first or answers at once, and long texts hardly slow it down |
-| [**Swift Qwen4 35B**](https://huggingface.co/dgjy/Swift-Qwen4-35B-A3B-ZeroDRAM) by UkisAI | 35 billion | 51 MB more, beside Qwen4 | as Qwen4 35B | the same model, trained further to need fewer words for its thoughts |
-| [**DeepSeek V4 Flash**](https://huggingface.co/dgjy/DeepSeek-V4-Flash-0731-ZeroDRAM) | 284 billion | 114 GB, or 104 | 4 GB, better 64 or more | the hardest questions, with patience or a lot of memory |
-| [**gpt-oss 20B fast**](https://huggingface.co/dgjy/gpt-oss-20b-ZeroDRAM) by OpenAI | 20.9 billion | 10.5 GB | 1 GB, better 8 or more | new: reasoning, mathematics and code, about a fifth quicker than the exact file below |
-| [**gpt-oss 20B**](https://huggingface.co/dgjy/gpt-oss-20b-ZeroDRAM) by OpenAI | 20.9 billion | 11.5 GB | 1 GB, better 8 | the same, hardly different from the original |
-| [**Qwen3 30B**](https://huggingface.co/dgjy/Qwen3-30B-A3B-Instruct-2507-ZeroDRAM) | 30.5 billion | 10.7 GB | 1 GB, better 4 to 8 | almost everything, in many languages. Quick also with little memory, and a smaller download: a good start |
-| [**DeepSeek R1 8B**](https://huggingface.co/dgjy/DeepSeek-R1-0528-Qwen3-8B-ZeroDRAM) | 8.2 billion | 3.6 GB | 4 GB | thinks before it answers: mathematics, logic |
-| [**Nemotron Cascade 8B**](https://huggingface.co/dgjy/Nemotron-Cascade-8B-ZeroDRAM) by NVIDIA | 8.2 billion | 4.3 GB | 5 GB | the same, and can also answer at once |
+| [**Qwen4 35B**](https://huggingface.co/zerodram/Qwen4-35B-A3B-ZeroDRAM) | 35 billion | 17.8 GB | 1 GB, better 6 to 8 | new: sees pictures, thinks first or answers at once, and long texts hardly slow it down |
+| [**Swift Qwen4 35B**](https://huggingface.co/zerodram/Swift-Qwen4-35B-A3B-ZeroDRAM) by UkisAI | 35 billion | 51 MB more, beside Qwen4 | as Qwen4 35B | the same model, trained further to need fewer words for its thoughts |
+| [**DeepSeek V4 Flash**](https://huggingface.co/zerodram/DeepSeek-V4-Flash-0731-ZeroDRAM) | 284 billion | 114 GB, or 104 | 4 GB, better 64 or more | the hardest questions, with patience or a lot of memory |
+| [**gpt-oss 20B fast**](https://huggingface.co/zerodram/gpt-oss-20b-ZeroDRAM) by OpenAI | 20.9 billion | 10.5 GB | 1 GB, better 8 or more | new: reasoning, mathematics and code, about a fifth quicker than the exact file below |
+| [**gpt-oss 20B**](https://huggingface.co/zerodram/gpt-oss-20b-ZeroDRAM) by OpenAI | 20.9 billion | 11.5 GB | 1 GB, better 8 | the same, hardly different from the original |
+| [**Qwen3 30B**](https://huggingface.co/zerodram/Qwen3-30B-A3B-Instruct-2507-ZeroDRAM) | 30.5 billion | 10.7 GB | 1 GB, better 4 to 8 | almost everything, in many languages. Quick also with little memory, and a smaller download: a good start |
+| [**DeepSeek R1 8B**](https://huggingface.co/zerodram/DeepSeek-R1-0528-Qwen3-8B-ZeroDRAM) | 8.2 billion | 3.6 GB | 4 GB | thinks before it answers: mathematics, logic |
+| [**Nemotron Cascade 8B**](https://huggingface.co/zerodram/Nemotron-Cascade-8B-ZeroDRAM) by NVIDIA | 8.2 billion | 4.3 GB | 5 GB | the same, and can also answer at once |
 
 They are the original models, compressed for this program. [How close they are to the originals](#how-close-to-the-original).
 
 ## Start
 
-**On a Mac:** download the [app](https://github.com/andreaaaaaaaaa11111/ZeroDRAM/releases/latest/download/ZeroDRAM-mac.zip), unzip it, move it to
+**On a Mac:** download the [app](https://github.com/zerodram/zerodram/releases/latest/download/ZeroDRAM-mac.zip), unzip it, move it to
 the applications and open it. Choose a model, wait for the download, write.
 
 The app has no paid certificate of Apple, so macOS refuses to open it the first time. Then go to System Settings → Privacy & Security and
@@ -42,13 +45,13 @@ click *Open Anyway*. Once is enough. It needs macOS 12 or newer, on an Apple chi
 **In a terminal, on a Mac or Linux:** with a C++20 compiler (on a Mac: `xcode-select --install`)
 
 ```bash
-git clone https://github.com/andreaaaaaaaaa11111/ZeroDRAM && cd ZeroDRAM && ./build.sh
+git clone https://github.com/DarK-ram/ZeroDRAM && cd ZeroDRAM && ./build.sh
 python/zerodram/zerodram get qwen4-35b
 python/zerodram/zerodram serve --open
 ```
 
 `get` alone lists the models. A download that was interrupted goes on where it stopped, and every file is checked. On Linux there is also
-a program that is ready to run, in the [releases](https://github.com/andreaaaaaaaaa11111/ZeroDRAM/releases/latest).
+a program that is ready to run, in the [releases](https://github.com/zerodram/zerodram/releases/latest).
 
 **Files.** Drop PDFs, scans, photos, ZIP files and other archives, whole folders, or files from Word, Excel, PowerPoint, LibreOffice, Pages and Keynote on
 the page, several at once if you like, and ask. Nobody waits for the last page: the model reads while you write your question, and of what it has not read yet
@@ -150,7 +153,7 @@ took 0.75 seconds with a limit of 24 GB, and 0.23 with the whole file in memory.
 The 8B models have no experts: every token needs all weights. So they are quick only with a limit as large as their file, and otherwise about
 as fast as the disk reads the rest of it.
 
-**Small models.** [SmolLM2-135M](https://huggingface.co/dgjy/SmolLM2-ZeroDRAM) chats with a peak of 6.6 MB for the whole process, at 54 tokens per second, or without a limit at 770.
+**Small models.** [SmolLM2-135M](https://huggingface.co/zerodram/SmolLM2-ZeroDRAM) chats with a peak of 6.6 MB for the whole process, at 54 tokens per second, or without a limit at 770.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/memory-dark.svg">

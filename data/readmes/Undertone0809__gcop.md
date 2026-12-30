@@ -41,13 +41,13 @@ GCOP (Git Copilot) - Your AI-powered Git assistant that transforms messy commits
 
 ## Video Demo
 
-This video shows how to use gcop to generate a commit message. See the [documentation](https://gcop.zeeland.top/)
+This video shows how to use gcop to generate a commit message. See the [documentation](https://gcop.zeeland.studio/)
 
 [![Gcop is your git AI copilot](https://zeeland-bucket.oss-cn-beijing.aliyuncs.com/images/20240624003422.png)](https://www.youtube.com/watch?v=j7qKI_TdhXs "Gcop is your git AI copilot")
 
 ## 🛠️ Getting Started
 
-We recommend you to read the [Quick Start Guide](https://gcop.zeeland.top/) in detail.
+We recommend you to read the [Quick Start Guide](https://gcop.zeeland.studio/) in detail.
 
 ### What You'll Need
 
@@ -87,7 +87,7 @@ We recommend you to read the [Quick Start Guide](https://gcop.zeeland.top/) in d
 
 Then gcop will generate a `config.yaml`, then gcop will open the `config.yaml`
 file in the default editor, and you can config your language model. See how to
-config your model [here](https://gcop.zeeland.top/other/how-to-config-model.html):
+config your model [here](https://gcop.zeeland.studio/other/how-to-config-model.html):
 
 > `config.yaml` store path:
 >
@@ -243,7 +243,7 @@ To modify your AI model settings:
 
 ## 📚 Learn More
 
-- [Detailed Documentation](https://gcop.zeeland.top/)
+- [Detailed Documentation](https://gcop.zeeland.studio/)
 - [Contribution Guidelines](CONTRIBUTING.md)
 - [Changelog](https://github.com/Undertone0809/gcop/releases)
 

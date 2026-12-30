@@ -50,9 +50,9 @@ Then paste an Anthropic key, or use Claude Code or a local model, and make your 
 </p>
 
 <p align="center">
-  <b>Publishing partner: Zernio.</b> Post finished videos from the <b>Publish</b> tab to TikTok, YouTube, Facebook, X and more. We test-posted to all four through LumReels.<br>
+  <b>Sponsored by Zernio, our publishing partner.</b> Post finished videos from the <b>Publish</b> tab to TikTok, YouTube, Facebook, X and more. We test-posted to all four through LumReels.<br>
   The first 2 connected accounts are free. Posting to X is billed separately, per API call, from your Zernio balance.<br>
-  <sub>Zernio links in this README are affiliate links: Lumtek earns a commission if you subscribe through them. Setup: <a href="#publish-with-zernio">Publish with Zernio</a>.</sub>
+  <sub>Zernio sponsors LumReels. Zernio links in this README are also affiliate links: Lumtek earns a commission if you subscribe through them. Setup: <a href="#publish-with-zernio">Publish with Zernio</a>.</sub>
 </p>
 
 ---
@@ -290,7 +290,7 @@ Agents: MCP tool `make_launch_video` (*"make a launch video for this repo"*).
 
 ## Publish with Zernio
 
-Post a finished video to TikTok, Instagram Reels, YouTube Shorts and more through [Zernio](https://zernio.link/nam-nguyen) (our publishing partner; the first 2 connected accounts are free; this is an affiliate link, so Lumtek gets a commission if you subscribe).
+Post a finished video to TikTok, Instagram Reels, YouTube Shorts and more through [Zernio](https://zernio.link/nam-nguyen) (our sponsor and publishing partner; the first 2 connected accounts are free; this is an affiliate link, so Lumtek gets a commission if you subscribe).
 
 1. [Create a Zernio account](https://zernio.link/nam-nguyen), connect your social accounts on zernio.com, then create an API key (Dashboard > API keys).
 2. In the app open the **Publish** tab, paste the key (`sk_…` or a restricted `zrk_…` key), press *Save and check key*. The key is checked first and only saved if it works, so a bad paste never replaces a working key. It stays in `~/.lumreels/credentials.json` (or set `ZERNIO_API_KEY`).

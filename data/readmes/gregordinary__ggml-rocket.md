@@ -82,7 +82,7 @@ whole-model F16 copy. A BF16 GGUF is converted to fp16 on every micro-batch and 
 ~0.55-0.6x the fp16 rate, so convert it once with `llama-quantize in.gguf out.gguf f16`.
 
 > [!NOTE]
-> If you can spare the RAM, a quantized GGUF can prefill 1.4-1.6x as fast. The setting is off by
+> If you can spare the RAM, a quantized GGUF can prefill 1.4-1.5x as fast. The setting is off by
 > default: `ROCKET_QUANT_RESIDENT=auto` uses the free RAM, and `ROCKET_QUANT_RESIDENT=2600` uses at
 > most 2600 MB. See [RAM for prefill speed](#ram-for-prefill-speed) for what each model costs.
 
@@ -186,23 +186,23 @@ of a `Q4_K_M` file. The output is the same either way.
 
 | Model, `Q4_K_M` | GGUF, GiB | fp16 copy under `auto`, GiB | `pp512` speedup over streamed |
 |---|---:|---:|---:|
-| SmolVLM2-2.2B | 1.0 | 2.9 | 1.43x |
-| Llama-3.2-3B | 1.9 | 5.1 | 1.51x |
-| Ministral-3-3B | 2.0 | 5.5 | 1.47x |
-| Phi-4-mini | 2.3 | 5.9 | 1.45x |
-| Ministral-3-8B | 4.8 | 13.5 | 1.56x |
-| Qwen3.5-9B | 5.3 | 12.6 | 1.41x |
+| SmolVLM2-2.2B | 1.0 | 2.9 | 1.38x |
+| Llama-3.2-3B | 1.9 | 5.1 | 1.45x |
+| Ministral-3-3B | 2.0 | 5.5 | 1.43x |
+| Phi-4-mini | 2.3 | 5.9 | 1.43x |
+| Ministral-3-8B | 4.8 | 13.5 | 1.51x |
+| Qwen3.5-9B | 5.3 | 12.6 | 1.46x |
 
 If you set a budget in MB, the backend keeps part of the copy and streams the rest. The speedup
 follows the RAM. On Llama-3.2-3B:
 
 | `ROCKET_QUANT_RESIDENT` | fp16 copy, GiB | `pp512`, t/s | Speedup |
 |---|---:|---:|---:|
-| Unset | 0 | 94.1 | 1.00x |
-| `1300` | 1.3 | 104.0 | 1.11x |
-| `2600` | 2.5 | 113.0 | 1.20x |
-| `3900` | 3.8 | 125.2 | 1.33x |
-| `auto` | 5.1 | 141.6 | 1.51x |
+| Unset | 0 | 101.0 | 1.00x |
+| `1300` | 1.3 | 109.6 | 1.09x |
+| `2600` | 2.5 | 119.7 | 1.18x |
+| `3900` | 3.8 | 131.1 | 1.30x |
+| `auto` | 5.1 | 146.7 | 1.45x |
 
 Choose by what else runs on your board:
 
@@ -216,8 +216,8 @@ Choose by what else runs on your board:
 > The copy stays allocated until the process exits. A process you start later competes for what is
 > left, and `auto` does not shrink to make room for it.
 
-**Conditions:** as the `Q4_K_M` table. The Llama-3.2-3B figures are three passes
-[HW sweep 2026-11-30]. A process peaks 0.6-1.0 GiB above the copy on the models of 3-9 B.
+**Conditions:** three passes a model on llama.cpp v1.2.0 [HW sweep 2026-12-29]. Llama-3.2-3B ran on
+the RK1 at 1028 MHz. A process peaks 0.6-1.0 GiB above the copy on the models of 3-9 B.
 
 | Model, MoE | GGUF | NPU, MHz | `pp2048`, experts on the CPU, t/s | `pp2048`, default, t/s | Speedup |
 |---|---|---:|---:|---:|---:|

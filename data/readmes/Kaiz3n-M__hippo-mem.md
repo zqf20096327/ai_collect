@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" width="180" alt="hippo-mem logo: a friendly hippo-mem with a small constellation of memories on its forehead">
+    <img src="assets/logo.png" width="180" alt="hippo-mem logo: a friendly hippo with a small constellation of memories on its forehead">
   </picture>
 </p>
 
@@ -30,6 +30,11 @@ Not affiliated with hippo-memory; <a href="docs/comparison.md#hippo-memory-and-h
   <a href="#documentation">Docs</a>
 </p>
 
+> **Please update: older versions can permanently delete notes you wrote.**
+> This affects 0.5.0 to 0.28.0 if you use a team file or `tidy`, and with a team file also 0.28.1, where `capture undo` could delete a teammate's older value.
+> Check with `hippo-mem --version`, [install the latest version](docs/agents.md#installing-the-binary) (if your command is still `hippo`, check with `hippo --version` and [follow these steps](#updating-from-hippo)), then restart your agents and ask your teammates to do the same.
+> hippo-mem cannot restore what is already deleted: [what happened and where a copy may be](CHANGELOG.md#0281).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/ui-dark.png">
@@ -45,6 +50,8 @@ Not affiliated with hippo-memory; <a href="docs/comparison.md#hippo-memory-and-h
   agent gets the line or two that apply, not a pasted history.
 - **Warnings for old notes.** A note says to run `./scripts/deploy.sh`, but the
   file is gone: the agent sees it marked *may be outdated*.
+- **Memory you can check.** `hippo-mem show <id>` says which session it is from, who
+  said it there, you or the assistant, and in which words. With `hippo-mem review on`, what the agent saves waits for your yes.
 - **Memory you can read and fix.** `hippo-mem ui --open` shows every memory on a
   local page, where you can edit or delete it. `hippo-mem history deploy.target`
   shows the values a fact had.
@@ -65,6 +72,9 @@ hippo-mem setup                  # finds your agents, shows what it would change
 hippo-mem import                 # shows the notes you already have; add --yes to save them
 ```
 
+With Rust, `cargo install --locked hippo-mem` builds it from
+[crates.io](https://crates.io/crates/hippo-mem) instead of the first line.
+
 Then start a new agent session. In Codex, restart it and run `/hooks` once to
 trust hippo-mem's hooks. `hippo-mem doctor` checks that everything is in place,
 and `hippo-mem demo` shows what it does without touching anything of yours.
@@ -74,7 +84,7 @@ and Copilot rules, Claude Code's memory folder and more. It can also read other
 memory servers' data ([what it reads](docs/cli.md#import-the-notes-you-already-have)).
 
 In Claude Code there is also a [plugin](docs/agents.md#the-claude-code-plugin).
-The script covers macOS and Linux. For Windows, building from source and
+The script covers macOS and Linux. For Windows, building with cargo and
 checksums, see [installing](docs/agents.md#installing-the-binary). Setup
 downloads small models once (about 290 MB), keeps a backup of every config file
 it changes, and shows the changes first with `--dry-run`.
@@ -131,6 +141,9 @@ turn it on.
   command output, unless quoted in the talk. Recognised secrets are masked.
 - In our test it took one call and about 16,000 tokens a session ($0.006 at list
   price), counted against your plan.
+- `hippo-mem capture past` does the same for the sessions you had before: it says what
+  that sends and costs, and asks. About 1 in 25 old values came back as current (3 of 70, over the 2 we had
+  allowed beforehand); look through what was saved, `capture past --undo` takes it all back ([details](docs/how-it-works.md#the-sessions-you-had-before)).
 - In a blind test on 30 written sessions, 87% of questions were answered right,
   against 72% with an agent that saves by itself. 3.8% of its memories were wrong
   and 4.3% outdated. The one answering could search the memory but not open the
@@ -175,6 +188,8 @@ conditions.
 | LongMemEval_S, 500 questions, Claude Haiku 5.5 answers and Sonnet 5.5 grades ([QA accuracy](docs/benchmarks.md#end-to-end-qa-accuracy)) | 83% with `recall`, 87% with 10 results (BM25 top 10: 79%); not comparable with published GPT-4o results |
 | 11 scripted coding tasks: did the agent do what an earlier session taught it? ([outcomes](docs/benchmarks.md#coding-agent-outcomes)) | 98% with hippo-mem 0.11.0, 82% with Claude Code's auto-memory, 62% with none |
 | 12,175 long messages (bug reports, logs, tasks) about ten invented code bases ([test](eval/find/SIZES.md)); development figures, not a blind test | the prompt hook shows the needed note whole for 58%, up from 32% with 0.27; it speaks up at 21% of those about another project, down from 42% |
+| 35,400 long messages about ten other invented code bases, a blind test ([test](eval/find/QUIET.md)) | about something not stored the hook speaks up at 36%, down from 54% with 0.28.0; about another project at 9%, down from 20%; it shows the needed note for 55% (54%) |
+| [sde-bench](eval/sdebench/whole/README.md): 27 bugs that an earlier conversation had decided how to fix, 81 agent sessions each way (Claude Haiku 5.5), about 320 notes. A memory vendor made this test so that memory decides: the obvious fix is wrong on purpose | fixed as decided: 53 of 81 with hippo-mem 0.32.1 as it is by default, 69 of 81 with every note in a `CLAUDE.md`, a clear lead for the file, at 2.5 times the cost a session. With every note given by hippo-mem at the start of the session 68 of 81, 15 more than by default and no clear difference to the file; that is a setting, [`--all-notes`](docs/configuration.md#all-notes), and cost 2.6 times as much a session as the default. Without memory 3 of 81, in [an earlier run](eval/sdebench/live/README.md) |
 | 16 small projects: questions about earlier sessions ([test](eval/save/README.md)) | 86% right, up from 33% with 0.19.1; the work cost 29% more |
 
 Against other local memory servers hippo-mem comes out ahead on some sets and behind
@@ -187,7 +202,7 @@ answered more ([comparison](docs/comparison.md),
 - With hundreds of memories, unconfirmed rules often never reach the agent: one was broken in 27 of 36 test sessions. Confirm them with `hippo-mem rules` (then 4 of 72).
 - English works best.
 - Near misses often still get an answer: silent on only 51% of them in the held-out half of our dataset.
-- At a long message about something not stored, the hook still adds notes 58% of the time.
+- At a long message about something not stored, the hook still adds notes 36% of the time.
 - Questions that share no words with the answer, or name only a category, are often missed.
 - "Don't save this" does not always work; `hippo-mem pause` does.
 - Old notes are flagged only when the code or version they name changes.
@@ -226,7 +241,8 @@ rm ~/.local/bin/hippo         # once every agent is done: by then a link to hipp
 - **The MCP server is now called `hippo-mem`**, so your agent may ask once more
   for leave to use its tools. Rules you wrote for `mcp__hippo__…` need the new
   name, `mcp__hippo-mem__…`.
-- **Installed with cargo or by hand?** There is no link: run setup with the new
+- **Installed with cargo or by hand?** Get the new one with
+  `cargo install --locked hippo-mem`. There is no link: run setup with the new
   binary first, then `cargo uninstall hippo` or delete the old one.
 - In a chat, `hippo pause` and `hippo resume` still work, beside
   `hippo-mem pause` and `hippo-mem resume`.

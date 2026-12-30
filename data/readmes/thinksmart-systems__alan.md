@@ -45,6 +45,14 @@ Terminal.app, tmux, SSH) and depends on no particular terminal host.
 See [ADR-0054](docs/adr/0054-retire-desktop-client-prefer-terminal-hosts.md) and
 [ADR-0061](docs/adr/0061-terminal-native-os-boundary-quartermaster-and-first-party-providers.md).
 
+### Work from Codex and Antigravity
+
+Choose **Settings → System → External Clients → Set up Codex & Antigravity** in Alan.app. For headless setup use `/Applications/Alan.app/Contents/MacOS/Alan --setup-agents` (append `--check` for a read-only preview). Reload both clients. Changed files are backed up under `~/.local/state/alan/agent-backups/`. Setup adds the [shared skill](.agents/skills/alan-external-control/SKILL.md) and registers `alan mcp-serve` with no workspace grants. Review conflicting custom entries manually.
+
+Run the default foreground Host on the workstation you want to see in Alan Anywhere. Each MCP client can open its own scoped Agent Process on the same Host. With active delegation, `alan_control` accepts a one-line `progress` update for the desktop monitor and a paired phone. The skill also records each milestone in the local `project:alan-dogfood` Memory Store. No model turn is needed.
+
+### Foreground ownership
+
 Each bare `alan` invocation with `ALAN_INSTANCE_RUNTIME_DIR` unset or set to a
 directory not in use by another invocation boots and owns a foreground alan9
 instance and its Root Agent Process. Terminal sessions using separate runtime
@@ -64,12 +72,35 @@ package reference.
 
 ## Where Alan is heading
 
-The goal is [proactive personal computing](docs/adr/0070-proactive-personal-computing.md).
-Once you delegate a recurring concern, Alan should notice relevant changes,
-check the evidence and bring you only the decisions that need your judgment.
-For example, a fix in one project could reveal the same mistake in another
-authorized project before you ask. This is a design goal. Today's workflows
-still require explicit setup.
+Our [North Star](docs/adr/0077-self-hosting-personal-computing.md) is a
+**self-hosting, malleable personal computing environment**. Alan should
+be the best place to develop Alan itself.
+
+Imagine pointing to two jobs in the Monitor and saying “I want this one
+first.” You can inspect the rule, try a change on those jobs and keep it
+for tomorrow. If the rule cannot express what you mean, you can use Alan
+to extend it. The version you build can then help you improve the next one.
+The [roadmap](openspec/changes/qualify-alan-self-hosting/roadmap.md)
+sets out how we intend to prove that works.
+
+That requires being able to **change models and keep your work**. Start
+a repair with a hosted model and finishing it with an open-weight model on
+your laptop. You choose what the next model can see. You can inspect the
+patch, run the tests and take over even if the original provider is gone.
+
+Alan's role in open AI is to give you [control over the work](docs/adr/0068-personal-computing-and-composable-intelligence.md#who-owns-the-work).
+Model builders supply the weights. Inference servers run them. Alan brings
+your tools, permissions and project history together in a personal computing
+environment you can inspect and program.
+
+That continuity matters for [proactive personal computing](docs/adr/0070-proactive-personal-computing.md).
+Once you delegate a recurring concern, Alan should notice when a fix in one
+project might apply to another authorized project and bring you the evidence
+for a decision.
+
+Today you can [connect a local model and check its work](docs/harness/open-models.md).
+Continuing across providers and investigating changes proactively are design
+goals. Each needs its own evidence.
 
 ## Execution model
 
@@ -128,8 +159,11 @@ still represented only by contracts or partial file-server crates.
 ## Build and test
 
 Rust 2024 and the repository-pinned Rust 1.101.0 toolchain are required.
-The canonical quality gate also expects `python3`, `rg` and the pinned OpenSpec
-CLI on `PATH`. Python is also used to read Cargo's build-artifact reports for installation.
+Use Node.js 24 for source builds, installer development and test scripts.
+The quality gate also needs `rg` and the pinned OpenSpec CLI on `PATH`.
+The distributed CLI and its native MCP server run independently of Node.js.
+Some optional packages, including the [Personal Notes connector](crates/service-manager/packages/personal-notes-mcp/README.md),
+use Node.js in their own service process.
 
 ```bash
 just build

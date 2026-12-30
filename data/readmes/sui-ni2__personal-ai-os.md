@@ -165,6 +165,36 @@ pnpm install --frozen-lockfile
 
 Then start the API and web app with the two scripts above.
 
+### OpenAI model selection on current main
+
+The default remains `gpt-5.1`; new installs also offer `gpt-6-luna`.
+OpenAI [lists January 14, 2027 as the shutdown date](https://developers.openai.com/api/docs/deprecations)
+for `gpt-4.1-mini` and `gpt-4.1-mini-2025-04-14`. If you configured either ID,
+edit `PERSONAL_AI_OS_OPENAI_MODELS`, restart the API, then explicitly choose
+a supported model in **Settings → Default AI**. Saved settings and conversation
+history are not automatically migrated. **Chat → Model** can change the selection
+for a chat without writing a new workspace default.
+
+The native adapter uses [Luna's Chat Completions tool mode](https://developers.openai.com/api/docs/models/gpt-6-luna):
+it disables reasoning for the tool request and the follow-up containing the tool result.
+Plain text/image chat keeps the model's default effort. No compatible gateway is reconfigured.
+
+### Anthropic model selection on current main
+
+New installs list `claude-sonnet-4-6` first for Anthropic; the Haiku option and the
+workspace's default provider (OpenAI) are unchanged. Anthropic [retired Sonnet 4.5 on
+November 30, 2026](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+If you explicitly configured the retired model, update your server-side
+`PERSONAL_AI_OS_ANTHROPIC_MODELS` list and restart the API. Choose a supported model
+in **Chat → Model** or **Settings → Default AI**. Saved settings and history are not
+rewritten. **Test connection** probes the first model in your allowlist.
+
+Sonnet 4.6 supports this adapter's
+[named tool choice](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools).
+Anthropic recommends Sonnet 5.6 generally, but it rejects forced named tool calls.
+Check the vendor's [model lifecycle](https://platform.claude.com/docs/en/about-claude/model-deprecations)
+before switching models.
+
 ### Grok (xAI)
 
 Grok is a supported remote chat provider. Create an API key in the xAI console, put it only in the server environment, restart the API, then choose a Grok model in Chat or Settings.

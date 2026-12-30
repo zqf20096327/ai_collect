@@ -8,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/i098/Crewship?style=for-the-badge&logo=github&label=&color=2563eb)](https://github.com/i098/Crewship/releases/latest)
 [![License: FSL-1.1-Apache-2.0](https://img.shields.io/badge/FSL--1.1--Apache--2.0-0d9488?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/i098/Crewship?style=for-the-badge&logo=github&color=d97706)](https://github.com/i098/Crewship/stargazers)
+[![Total container downloads](https://img.shields.io/badge/dynamic/regex?url=https://github.com/i098/Crewship/pkgs/container/crewship&search=Total%20downloads%3C/span%3E%5Cs*%3Ch3%5B%5E%3E%5D*%3E(%5B%5E%3C%5D%2B)&replace=$1&style=for-the-badge&label=DL&color=0d9488)](https://github.com/i098/Crewship/pkgs/container/crewship "Total container downloads")
 [![Website](https://img.shields.io/badge/Website-crewship.si-2563eb?style=for-the-badge)](https://crewship.si)
 
 [Docs](#more-docs) · [Install](#quick-start) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/i098/Crewship/discussions)
@@ -18,7 +19,7 @@ Crewship helps you set up AI coding agents on a VPS.
 It turns one Ubuntu server into a self-hosted AI coding agent server.
 Firstmate supervises parallel coding agents and opens their tasks in [Rex](docs/configuration.md#firstmate-backend) by default.
 
-![Native Rex Activity sidebar showing agents grouped as Blocked, Failed, Working and Done, with a permission wait message, an upstream error, a working task at 1/3 with its current step, a running command, and a supervisor and finished task marked done.](docs/images/rex-sidebar.png)
+![The whole Rex window on a Mac. On the left, the Activity sidebar groups agents as Blocked, Failed, Working and Done, with a permission wait message, an upstream error, a task at 1/3 with its current step, a build, and a finished task and supervisor. On the right, the full terminal of the selected Design notes agent shows its request, to-do list, file edit and running preview script.](docs/images/rex-sidebar.png)
 
 ## Quick start
 

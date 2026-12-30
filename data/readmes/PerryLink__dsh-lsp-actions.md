@@ -7,7 +7,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-lsp-actions?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-lsp-actions) [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-lsp-actions/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-lsp-actions/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE) [![npm downloads](https://img.shields.io/npm/dm/dsh-lsp-actions?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-lsp-actions) [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-lsp-actions?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-lsp-actions?ref=badge)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `0.1.2-rc.1` 至 `0.4.0-rc.1`）· Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` PTC 默认模式：5 个只读 `lsp_*` 工具标注 `isConcurrencySafe`）· Node `^24.22.3 || >=26.13.1` · Apache-2.0 · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）· 社区插件，与 DeepSeek 官方无关
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -21,11 +21,11 @@ DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `0.1.2-rc.1` 至 `0.4.0-rc.1`）· Node 
 
 ### 装完后第一句试试
 
-> 使用 dsh-lsp-actions 对当前工作区执行一次快速检查并输出结构化摘要。
+> 调用 `lsp_diagnostics` 检查 `src/index.ts` 的实时语言服务器诊断结果，并用 `lsp_symbols` 列出该文件的导出符号。
 
 ## 简介
 
-`dsh-lsp-actions` 是面向 DeepSeek Harness 的 LSP 动作面插件。官方 `ctx.lsp` seam 负责跳转与导航，本插件补齐完整的读写动作闭环（8 个 `lsp_*` 工具），并附带冻结版本的编辑器 action 协议（`lsp.actions.*` / `lsp-actions/v1`），让 VS Code 等外部编辑器直接将其作为 IDE 后端使用。
+`dsh-lsp-actions` 是面向 DeepSeek Harness 的 LSP 动作面插件。官方 `ctx.lsp` seam 负责跳转与导航，本插件补齐完整的读写动作闭环（8 个 `lsp_*` 工具），并附带冻结版本的编辑器 action 协议（`lsp.actions.*` / `lsp-actions/v1`），让 VS Code 等外部编辑器直接将其作为 IDE 后端使用；自 `0.6.0` 起新增零副作用 `PATH`/`PATHEXT` 语言服务器自动探测（`src/path-probe.ts`）。
 
 默认仅注册 5 个只读工具，零网络请求；所有写入面工具须显式开启 `enableWriteTools: true`，并与官方 `write`/`edit` 共用同一条 `fs/write-intent` 沙箱与审批通道。
 
@@ -122,7 +122,7 @@ dsh plugin --profile web add dsh-lsp-actions
 | 维度 | 要求 |
 |---|---|
 | DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0`（历史验证覆盖 `0.1.2-rc.1` 至 `0.4.0-rc.1`） |
-| Node.js | `>=24.9.0 <25 || >=26.13.1` |
+| Node.js | `^24.22.3 || >=26.13.1` |
 | 依赖插件 | `@deepseek-ai/dsh-fs`、`@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-sandbox`、`@deepseek-ai/dsh-subprocess`、`@deepseek-ai/dsh-tools` |
 | 生命周期 | 事务式 profile-bundle 安装，重启宿主生效，支持 `dispose` 清理子进程 |
 

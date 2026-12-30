@@ -138,6 +138,13 @@ for the comparison of six through ten draft tokens. The recipe includes
 DFlash2 output is not guaranteed bit-identical to single-token decoding; these
 speed measurements are not a model-quality evaluation.
 
+## Highlights in 0.7.5
+
+- [Resume indexed text training](recipes/wmt17/README.md#resume-an-indexed-run) with multiple data workers and compare [Muon and AdamW on WMT17](recipes/wmt17/muon.md).
+- [Fine-tune Cohere Transcribe 2 or Nano](recipes/cohere_asr_v2/README.md#fine-tune-on-paired-audio-and-text) and [time words with Wav2Vec2](recipes/wav2vec2/README.md).
+- [Dictate messages and translation input](recipes/ui/README.md#dictation-in-chat-and-translate) with a local speech model.
+- Check the [upgrade notes](CHANGELOG.md#upgrading-from-074) for the PyTorch 2.15 minimum, compilation settings and checkpoint recovery.
+
 ## Highlights in 0.7.4
 
 - [Pretrain a 350M hybrid decoder](recipes/fineweb-edu-and-more/README.md), evaluate held-out data and resume a packed token stream.
@@ -210,7 +217,7 @@ checkpoint IDs, loading steps, and the evidence behind each example.
 | Llama and Phi | Llama3.x and Phi2/3 |
 | Translation | [Hy-MT2-7B](recipes/translation/README.md) is the local workspace default. See also [NLLB](recipes/nllb/README.md). |
 | OCR and vision | HunyuanOCR, DeepSeek-OCR, Pixtral, and supported vision-language checkpoints |
-| Speech | Whisper, [Cohere Transcribe 2 and Nano](recipes/cohere_asr_v2/README.md), [Silero VAD](recipes/silero_vad/README.md) |
+| Speech | Whisper, [Cohere Transcribe 2 and Nano](recipes/cohere_asr_v2/README.md), [Wav2Vec2](recipes/wav2vec2/README.md), [Silero VAD](recipes/silero_vad/README.md) |
 | Translation scoring | COMET, COMET-KIWI, XCOMET, MetricX, and MetricX-QE |
 
 Support is architecture-specific; this table does not imply every checkpoint,
@@ -269,7 +276,7 @@ build. On Linux x86-64, download the index first because GitHub serves
 release assets as binary downloads and pip requires HTML for a remote index.
 
 ```bash
-version=0.7.4
+version=0.7.5
 index=$(mktemp --suffix=.html) && \
   curl -fsSL "https://github.com/eole-nlp/eole/releases/download/${version}/wheel-index.html" -o "$index" && \
   python -m pip install "eole[all]==${version}+cu132torch215" --find-links "$index"

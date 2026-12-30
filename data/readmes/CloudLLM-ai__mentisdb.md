@@ -258,8 +258,12 @@ The view shows, from the top:
 
 A click picks a tab or a row, sorts by a column heading, and copies the
 dashboard address, the prompt, an endpoint or the data folder. Dragging copies
-the text it covers. The wheel scrolls what is under it. Warnings show as one line
-each at the top of the main panel, and whole on the **Logs** tab.
+the text it covers. A notice says what was copied, and after a click or a key the
+copied text or row is shown reversed for three seconds, except in the settings
+table. When the system clipboard does not take the text, the notice says the copy
+is not confirmed: the terminal may still have it. The wheel scrolls what is under
+it. Warnings show as one line each at the top of the main panel, and whole on the
+**Logs** tab.
 
 The view has no PIN, so of a private chain it shows only the name and the public
 thought count, and the log says only that an operation on it ran; the file set with
@@ -1865,7 +1869,4 @@ MENTISDB_READ_KEY_FILE=builder.key MENTISDB_READ_AGENT_ID=builder MENTISDB_READ_
 `agent key generate` creates the Ed25519 pair on the machine you run it on,
 saves the private seed (64 hex characters) to an owner-only file (`--out FILE`,
 else `$MENTISDB_KEY_DIR/<public key prefix>.key`, default `~/.mentisdb/keys`;
-`--force` to overwrite), and registers only the public key. The private key is
-never printed, logged or sent, and that file is its only copy: MentisDB cannot
-recover it, so back it up, and never paste it into a chat or give it to an AI
-agent. If the registration fails after the file 
+`--force` t

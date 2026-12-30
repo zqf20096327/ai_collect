@@ -1,94 +1,67 @@
-<img src="assets/icon.svg" width="64" height="64" alt="ada">
+<img src="assets/icon.svg" width="64" height="64" alt="Ada">
 
-Ada is a headless coding agent. Launch it from an ADE over ACP, run a task from your shell, or stream JSON events to a CI job. One Go binary handles sessions, tools and permissions. It includes MoeJS for JavaScript plugins and Codemode.
+[Ada](https://ada.agi.li) is a headless agent for your terminal, editor and CI. Ask it to trace a bug, compare documents or run tests. You choose the model, tools and permissions.
 
 ## Install
 
-On macOS (Apple silicon) or Linux, install [Ada](https://ada.agi.li) with curl.
+### Package managers
+
+[Homebrew](docs/getting-started.md#homebrew) for macOS (Apple silicon) and Linux
+
+```sh
+brew install ada
+```
+
+Use `npx ada` with Node.js 22+ or install via [npm](docs/getting-started.md#npm) or [mise](docs/getting-started.md#mise). Check your installation with `ada --version`.
+
+### Standalone binary
+
+macOS (Apple silicon) and Linux
 
 ```sh
 curl -fsSL https://ada.agi.li/install.sh | sh
 ```
 
-On Windows, use PowerShell.
+Windows PowerShell
 
 ```powershell
 irm https://ada.agi.li/install.ps1 | iex
 ```
 
-Both installers verify the download checksum. Run `ada --version` to check the installation.
+## Run your first task
 
-### Package managers
-
-With Node.js 22 or later, run Ada once with `npx ada` or install it globally.
+Set `DEEPSEEK_API_KEY` for the default model, or sign in with `ada login codex` (ChatGPT), `ada login grok` or [`ada login magpie`](docs/providers.md#magpie). If the default model has no credentials, choose a model when prompted. You can also run `ada models` and use `-m provider/model` for one task.
 
 ```sh
-npm install -g ada
+ada "Explain this project"
+ada --read-only "Review the latest changes"
+ada "Fix the failing tests"
+ada -c "Run them again"
 ```
 
-On Apple silicon or Linux, add this repository as a Homebrew tap and install the stable release.
+See [Getting started](docs/getting-started.md) for setup or run `ada doctor models` to troubleshoot.
+
+## Choose a profile
 
 ```sh
-brew tap miantiao-me/ada https://github.com/miantiao-me/ada &&
-brew install miantiao-me/ada/ada
+ada --profile research -p "Summarize the setup steps in README.md"
+ada --profile coding -p "Fix the failing test and rerun it"
 ```
 
-With mise, install the latest stable binary on macOS, Linux or Windows.
+[Profiles](docs/tasks.md#profiles-and-workspaces) control tool access. `tiny` starts without tools, `research` is read-only and `coding` can edit files and run commands. Ordinary workspace edits run automatically by default. To review them first, start `ada` and enter `/mode ask`.
 
-```sh
-mise use -g github:miantiao-me/ada@latest
-```
+## Guides
 
-Run `ada update` to see the upgrade command for your package manager. Standalone builds check for updates daily or when you run `ada update`.
-
-## Quick start
-
-```sh
-ada                              # chat one line at a time
-ada login codex                  # sign in with a ChatGPT subscription
-ada login grok                   # sign in with a Grok subscription
-ada -p "fix the failing test"    # one-shot; answer on stdout
-ada -c                           # continue the latest session in this directory
-ada -m openai/gpt-6.2-sol        # any provider/model
-ada --prompt-file - --output-format json < prompt.txt
-ada acp                          # editor integration over stdin and stdout
-```
-
-The default model is `deepseek/deepseek-flash`. Set `DEEPSEEK_API_KEY` or choose another model with `--model`.
-
-After signing in, pass a listed `codex/` or `grok/` model to `-m provider/model` or type `/model provider/model` during a conversation.
-
-## Features
-
-- **Any model.** Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter, Ollama, LM Studio, and every provider on [models.dev](https://models.dev). Switch mid-session.
-- **Subscriptions.** Sign in with a ChatGPT or Grok plan (`ada login codex`, `ada login grok`) instead of an API key.
-- **Optional sandbox.** With `--sandbox on`, commands run under Landlock (Linux) or Seatbelt (macOS): writes stay in the workspace unless a command names another directory, which is approved like any write there.
-- **Approvals.** File changes show their diff first; permission rules allow, ask or deny ahead of time.
-- **Rewind.** Move back to any point in a session and the files follow. The next prompt starts a new branch.
-- **Sub-agents.** Delegate tasks to agents that run in parallel, in the background, or in their own git worktree.
-- **Extensible.** MCP servers, skills, custom commands, hooks and JavaScript plugins.
-- **Automation.** Read a prompt from stdin, stream JSON events or connect an editor over ACP v1 or v2.
-
-## Documentation
-
-- [Getting started](docs/getting-started.md) · Installation, CLI and scripting
-- [Configuration](docs/configuration.md) · [Providers](docs/providers.md) · [Permissions](docs/permissions.md)
-- [Prompts, commands and skills](docs/prompts.md) · [Tools](docs/tools.md) · [Rewind](docs/rewind.md)
-- [Sub-agents](docs/subagents.md) · [Codemode](docs/codemode.md) · [MCP](docs/mcp.md) · [Hooks](docs/hooks.md) · [Plugins](docs/plugins.md)
-- [Integrations](docs/integrations.md) · JSON output and ACP
-- [Security model](docs/security.md) · [Architecture](docs/architecture.md) · [Platforms and limitations](docs/platforms.md)
-- [Development](docs/development.md): building, testing, releases · [Design](DESIGN.md)
-
-## Build
-
-```sh
-make build              # Go 1.26, build/ada
-```
+- [Models](docs/providers.md) · [Configuration](docs/configuration.md) · [Permissions](docs/permissions.md) · [Project trust](docs/security.md#trust-a-project)
+- [Task limits](docs/tasks.md) · [Pending questions](docs/tasks.md#questions-and-waits) · [Rewind edits](docs/rewind.md) · [Copy a conversation](docs/rewind.md#copy-a-conversation)
+- [Tools](docs/tools.md) · [Codemode](docs/codemode.md) · [Sub-agents](docs/subagents.md) · [Prompts and skills](docs/prompts.md)
+- [MCP](docs/mcp.md) · [Plugins](docs/plugins.md) · [Hooks](docs/hooks.md) · [Security](docs/security.md) · [Platforms](docs/platforms.md)
+- [CLI, CI and ACP](docs/integrations.md) · [Node.js, Python and Go SDKs](docs/integrations.md#sdks) · [HTTP](docs/integrations.md#connect-over-http)
 
 ## License
 
 [MIT](LICENSE)
 
----
+## Inspiration
 
-Inspired by [oi](https://github.com/egoist/oi).
+[oi](https://oi.egoist.dev/) · [fx](https://fx.sh/) · [pi](https://pi.dev/)

@@ -21,9 +21,13 @@ agenta, který umí opravdu pracovat na kódu – a aby ho celá třída mohla s
 - **Závod modelů** (`src/race.js`): krok agenta jde nejdřív vedoucímu modelu; když mlčí nebo vypadne, hned nastoupí další.
 - **Kontrola zdraví**: modely, které zrovna nefungují (vyčerpaný limit, výpadek), jdou z čela pořadí pryč dřív, než na
   ně agent narazí.
-- **Claude Code, Codex a Antigravity v jednom chatu**: máš-li Claude Pro/Max, ChatGPT Plus/Pro nebo účet Google, zapneš je v Nastavení → Připojení
+- **Claude Code, Codex a Antigravity v jednom chatu**: máš-li Claude Pro/Max, ChatGPT Plus/Pro nebo účet Google, přihlásíš se v Nastavení → Předplatné (program se umí i nainstalovat)
   a vybereš u zprávy. Pracuje oficiální program z tvého počítače na limity tvého plánu, ne na placené API. Uprostřed chatu jde přejít k jinému.
-- **Nastavení krok za krokem**: při prvním spuštění projdeš jazyk, klíče k modelům zdarma (Gemini, OpenRouter, NVIDIA, AIHubMix, Z.ai),
+  Tlačítko s jeho jménem nahoře otevře původní program dole v okně a pokračuje ve stejné konverzaci. Řekneš-li si Claudovi o artifact, otevře se samo a
+  udělá skutečný artifact na claude.ai, i 3D model; jeho stránka se ukáže vedle chatu.
+- **Nápověda s obrázky a help chat** (F1): krátké návody s číslovanými kroky přímo na snímcích appky. Napiš, co potřebuješ, a levný model
+  poradí, ukáže fotku a odkáže na správnou stránku. Tlačítko **Ukázat v appce** tě tam rovnou přenese.
+- **Nastavení krok za krokem**: při prvním spuštění projdeš jazyk, klíče k modelům zdarma (Gemini, OpenRouter, NVIDIA, Z.ai),
   předplatné, oprávnění agenta, zálohu a zkoušku. Dokud není hotové, připomíná se nad polem zprávy.
 - **Pojistky proti smyčkám** v OpenCode jsou plugin `src/guard/`.
 
@@ -48,6 +52,16 @@ agenta, který umí opravdu pracovat na kódu – a aby ho celá třída mohla s
 - **Ctrl+F** prohledá historii chatu. U konkrétního zadání vyber **Vytvořit větev chatu**. Nový chat převezme historii po vybranou odpověď. Oba chaty pracují se stejnými soubory.
 - **Ctrl+Alt+R** otevře změny za celý chat, zadání nebo pracovní složku. Klikni na řádek, ulož připomínku a zvol **Vložit do zprávy**. Zprávu odešleš až po kontrole.
 - V **Prohlížeči** vyber telefon, tablet nebo počítač. Náhled můžeš otočit. **Vybrat prvek** vloží po potvrzení do rozepsané zprávy CSS selektor, rozměry a polohu.
+- **Pracovní kopie Gitu (worktrees)** u tlačítka nového chatu vytvoří vedle projektu samostatnou složku pro novou větev, takže víc agentů může pracovat souběžně bez přepisování rozdělaných souborů.
+- **Agenti (Ctrl+Shift+J)** spustí 1 až 4 běžné chaty přímo vedle tvé zprávy. Každý může mít jiný model a instrukce. Pro souběžné úpravy dostane každý vlastní větev a pracovní složku. Výsledky porovnáš vedle zadání a vybrané části přidáš do konceptu. Připojit můžeš i vlastní program ACP v1.
+- **Soubory (Ctrl+Alt+E)** umí hledat v názvech i obsahu, otevřít několik textových souborů, předat výběr do chatu a uložit změny přes Ctrl+S. Při souběžné úpravě se nejdřív zobrazí verze na disku.
+- **Správa verzí (Ctrl+Alt+G)** ukazuje rozdíly, připravené soubory, historii a větve. U GitHubu lze přes přihlášené GitHub CLI pracovat s úkoly a pull requesty. Odeslání a sloučení vyžadují potvrzení.
+- **Úlohy (Ctrl+Alt+T)** uloží posloupnost zadání. Spouští se ručně, jednou, v pracovní dny, každý den nebo po intervalu při otevřené aplikaci. Každý běh dostane samostatný chat. Plány a zadání chrání systémová klíčenka.
+- **Akce projektu (Ctrl+Alt+P)** zobrazí vnořené repozitáře a příkazy z `package.json` a `t3.json`. Příkazy se spouštějí po potvrzení.
+- **Uložená zadání (Ctrl+Alt+S)** vloží uložený text do zprávy nebo do zadání pro více agentů.
+- **Sdílet chat** na spodním konci pravé lišty dočasně zpřístupní jeden chat jednomu čtenáři přes místní odkaz. Návrhy zpráv zkontroluješ před vložením do konceptu.
+
+[Práce v jednom okně, obnova souborů, převzetí změn a omezení](docs/WORKBENCH.md)
 
 ## Stažení (Linux x64, od 0.15.42)
 

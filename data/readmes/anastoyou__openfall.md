@@ -106,11 +106,15 @@ from any network. Cloudflare's tunnel is included and needs no account.
 You do not need an app for this: the web page works in the browser of any phone, tablet or
 computer. OpenFall has to stay running on the computer you control.
 
+When you open the page or the app, it shows your last chat, or the task that is running with
+its progress. **New chat** is at the top.
+
 OpenFall remembers the device. After a restart, open the same page or the Android app again,
 and it finds the computer by itself. That can take ten minutes or more, until the new
-connection works. Keep the page as a bookmark or an open tab. Some browsers delete what a
-page has saved, for example in a private window or after weeks without a visit. Then scan a
-new code.
+connection works. Meanwhile it shows that it is connecting. After a minute it also offers to
+scan the code again, and goes on trying. Keep the page as a bookmark or an open tab. Some
+browsers delete what a page has saved, for example in a private window or after weeks without
+a visit. Then scan a new code.
 
 A connected device can do everything you can do, so treat the code like a password. Each
 code works once. If you lose a device, choose **Remove** next to it under **Phone & remote**
@@ -128,7 +132,9 @@ computer, so the computer has to be on, and there is nothing more to pay or sign
 - **Control this phone:** choose **This phone** instead of **Computer** next to the message,
   and say what you need: "Open YouTube and find Malayalam news", or "What does this message
   say?" The AI reads the screen, opens apps, taps, scrolls and types, and checks the screen
-  after each step. It asks before it sends, calls, buys or deletes.
+  after each step. It asks before it sends, calls, buys or deletes. The first time, the app
+  shows what to tap in Android's settings, opens them at the right place, and tells you
+  afterwards whether it is on.
 - **"Hey OpenFall":** starts listening when you say it. This downloads a speech model of
   39 MB once.
 - **Private apps:** the AI never sees or touches these. Password managers are on the list
@@ -160,9 +166,9 @@ in Safari still works.
 
 Good to know on Android:
 
-- Android 13 and newer first call the accessibility setting "restricted" for apps that are not
-  from a store. Open the app info of OpenFall in the phone's settings, choose the three dots
-  and **Allow restricted settings**.
+- Android 13 and newer first call the switch for **Control this phone** "restricted" for apps
+  that are not from a store. The app shows the way: after Android's message, open the app info
+  of OpenFall, choose the three dots and **Allow restricted settings**, then try again.
 - After the phone restarts, open the app once to bring the orb back.
 - Some phones close apps to save battery. If the orb disappears, allow OpenFall to run in
   the background without limits.

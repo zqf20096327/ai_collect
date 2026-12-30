@@ -1204,7 +1204,7 @@
 #### Agents and Tool Use
 
 - Your on-device model must emit valid, schema-conforming tool calls. How do you guarantee validity rather than hope for it?
-  - Answer: [How does Function Calling work in LLMs?](https://outcomeschool.com/blog/how-does-function-calling-work-in-llms) and [How does Constrained Decoding work?](https://outcomeschool.com/blog/constrained-decoding)
+  - Answer: [How does Function Calling work in LLMs?](https://outcomeschool.com/blog/how-does-function-calling-work-in-llms) and [How does Constrained Decoding work?](https://outcomeschool.com/blog/constrained-decoding) and [What are Structured Outputs in LLMs and How Do They Work?](https://outcomeschool.com/blog/structured-outputs-in-llms)
 
 #### Fine-Tuning, Post-Training and Alignment
 
@@ -1237,5 +1237,4 @@
 
 #### Coding and Data Structures
 
-- Here's a CUDA kernel that's 10x slower than expected. Without running it, what are the usual suspects, and how do you confirm each?
-  - Answer: [How does a GPU work for
+- Here's a CUDA kernel that's 10x slower than e

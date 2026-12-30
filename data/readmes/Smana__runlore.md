@@ -202,7 +202,7 @@ additive. Full setup detail in **[Data sources](https://runlore.io/docs/concepts
 | **Cloud** | [AWS](https://runlore.io/docs/integrations/data-sources/aws-cloud/) *(CloudTrail + EC2 / ASG / EKS)* · [GCP](https://runlore.io/docs/integrations/data-sources/gcp-cloud/) *(Cloud Audit Logs + GKE / MIG / Compute; starts on live GKE, lens responses unobserved)* | `cloud.provider` |
 | **Kubernetes** | [Kubernetes](https://runlore.io/docs/integrations/data-sources/kubernetes/) *(client-go — pod status, events, specs, controller & pod logs)* | *(in-cluster)* |
 | **Source repos** | [Source repos](https://runlore.io/docs/integrations/data-sources/source-repos/) *(code diffs behind manifest image bumps)* | `source_repos.*` |
-| **LLM** | [Anthropic](https://runlore.io/docs/integrations/llm/anthropic/) · [Google Gemini](https://runlore.io/docs/integrations/llm/gemini/) · [OpenAI-compatible](https://runlore.io/docs/integrations/llm/openai-compatible/) *(vLLM, Ollama, OpenRouter…)* | `model.provider` |
+| **LLM** | [Anthropic](https://runlore.io/docs/integrations/llm/anthropic/) · [Google Gemini](https://runlore.io/docs/integrations/llm/gemini/) · [Mistral](https://runlore.io/docs/integrations/llm/mistral/) · [OpenAI-compatible](https://runlore.io/docs/integrations/llm/openai-compatible/) *(vLLM, Ollama, OpenRouter…)* | `model.provider` |
 | **Decision model** | Optional smaller/faster "System One" model for recall reranking and dedup | `decision_model.*` |
 | **Triggers** *(sources)* | [Alertmanager](https://runlore.io/docs/integrations/triggers/alertmanager/) · [GitOps failures](https://runlore.io/docs/integrations/triggers/gitops/) · [PagerDuty](https://runlore.io/docs/integrations/triggers/pagerduty/) · [Grafana Alerting](https://runlore.io/docs/integrations/triggers/grafana/) · [Custom webhook](https://runlore.io/docs/integrations/triggers/custom-webhook/) | `sources.*` |
 | **Notifiers** | [Slack](https://runlore.io/docs/integrations/notifications/slack/) *(threaded summary, feedback buttons, silence, thread Q&A & reply-to-KB)* · [Matrix](https://runlore.io/docs/integrations/notifications/matrix/) *(reactions, silence, thread Q&A & reply-to-KB)* · [Webhook](https://runlore.io/docs/integrations/notifications/webhook/) · [Templated](https://runlore.io/docs/integrations/notifications/templated/) | `notify.*` |
@@ -289,7 +289,7 @@ Ready to point it at real incidents? RunLore runs in your Kubernetes cluster as 
 deployed via Helm. Before installing, you need:
 
 - **Data sources** — at least one wired source (each is pluggable, an unset one just disables its tool); for the *what-changed* anchor, a cluster running Flux or Argo CD, plus optionally Prometheus/VictoriaMetrics, VictoriaLogs, Hubble for richer signals
-- **An LLM** — any OpenAI-compatible endpoint, Anthropic, or Gemini (in-cluster or external)
+- **An LLM** — any OpenAI-compatible endpoint, Anthropic, Gemini or Mistral (in-cluster or external)
 - **A knowledge-base repo** — a private GitHub repo + a scoped GitHub App; this is where RunLore commits what it learns
 - **A notification destination** — a pluggable notifier: Slack, Matrix, a generic outgoing webhook, or your own
 
@@ -306,8 +306,10 @@ helm install runlore oci://ghcr.io/smana/charts/runlore -n runlore --create-name
 > [`values-minimal.yaml`](deploy/helm/runlore/values-minimal.yaml) (investigate + notify, ~15 lines),
 > [`values-standard.yaml`](deploy/helm/runlore/values-standard.yaml) (adds the knowledge catalog,
 > curation, metrics + logs), and
-> [`values-full.yaml`](deploy/helm/runlore/values-full.yaml) (adds HA, persistence, NetworkPolicy, the
-> action ladder).
+> [`values-full.yaml`](deploy/helm/runlore/values-full.yaml) (adds HA, persistence, a default-deny
+> egress rule, the action ladder).
+> Every profile installs a `NetworkPolicy`: see
+> [the network rule](https://runlore.io/docs/getting-started/#the-network-rule).
 > Working from a clone (dev alternative):
 > `helm install runlore deploy/helm/runlore -n runlore --create-namespace -f values.yaml`.
 

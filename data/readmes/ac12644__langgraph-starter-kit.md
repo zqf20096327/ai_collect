@@ -10,8 +10,8 @@
 <p align="center">
   <a href="https://github.com/ac12644/langgraph-starter-kit/actions/workflows/ci.yml"><img src="https://github.com/ac12644/langgraph-starter-kit/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://opensource.org/licenses/Apache-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License" /></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.9+-3178C6.svg" alt="TypeScript" /></a>
-  <a href="https://langchain-ai.github.io/langgraphjs/"><img src="https://img.shields.io/badge/LangGraph-1.4+-7C3AED.svg" alt="LangGraph" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-7-3178C6.svg" alt="TypeScript" /></a>
+  <a href="https://langchain-ai.github.io/langgraphjs/"><img src="https://img.shields.io/badge/LangGraph-1.5+-7C3AED.svg" alt="LangGraph" /></a>
   <a href="https://github.com/ac12644/langgraph-starter-kit/stargazers"><img src="https://img.shields.io/github/stars/ac12644/langgraph-starter-kit?style=social" alt="Stars" /></a>
 </p>
 
@@ -106,7 +106,7 @@ graph TD
 | **Observe** | LangSmith Tracing | Full observability with one env var |
 | **Persist** | Memory + Postgres | In-memory for dev, PostgreSQL-ready for production |
 | **Deploy** | Docker + CI | Docker Compose with Postgres, GitHub Actions CI |
-| **Test** | 66 Tests | Tools, config, agents, request validation, offline multi-agent flows, and generated-project compilation — all with vitest |
+| **Test** | Offline Tests | No API key needed: tools, config, agents, request validation, offline multi-agent flows, and generated-project compilation — all with vitest |
 
 ## Quick Start
 
@@ -271,7 +271,8 @@ Multi-agent support system with a router that delegates to billing, tech support
 ```bash
 curl -X POST http://localhost:3000/support/invoke \
   -H "Content-Type: application/json" \
-  -d '{"messages": [{"role": "user", "content": "I am customer C-1002. I was charged $29.99 but my plan is free. Can you help?"}]}'
+  -H "X-Customer-Id: C-1002" \
+  -d '{"messages": [{"role": "user", "content": "I was charged $29.99 but my plan is free. Can you help?"}]}'
 ```
 
 ## Streaming
@@ -329,6 +330,8 @@ When `API_KEY` is set, send `-H "Authorization: Bearer $API_KEY"` with every req
 
 Every response includes the `thread_id` (`/stream` puts it on the `interrupt` and `done` events). Pass it back to continue the conversation. If you leave it out, the server starts a new thread with a random id. Threads belong to one app, so `/support` and `/swarm` never see each other's history, even when they share a Postgres database.
 
+`X-Customer-Id` says who is signed in. It reaches tools as `configurable.customer_id`, and each customer gets their own threads. `/support` needs it, on `/resume` too. The server trusts it, so only your own backend should set it, never a browser.
+
 **Apps:** `swarm` `supervisor` `interrupt` `analyst` `researcher` `rag` `support`
 
 ## Examples
@@ -362,7 +365,8 @@ src/
 │   ├── factory.ts          # makeAgent() — createAgent wrapper
 │   ├── supervisor.ts       # makeSupervisor() — subagents-as-tools pattern
 │   ├── swarm.ts            # makeSwarm() — handoffs pattern (StateGraph)
-│   └── handoff.ts          # createHandoffTool() — Command-based transfers
+│   ├── handoff.ts          # createHandoffTool() — Command-based transfers
+│   └── persistence.ts      # Default checkpointer + store
 ├── apps/
 │   ├── supervisor.ts       # Supervisor pattern
 │   ├── swarm.ts            # Swarm pattern
@@ -371,7 +375,12 @@ src/
 │   ├── researcher.ts       # Research agent
 │   ├── rag.ts              # RAG agent
 │   └── support.ts          # Customer support bot
-├── server/index.ts         # Fastify HTTP server
+├── server/
+│   ├── index.ts            # Startup: build apps, listen, shut down
+│   ├── app.ts              # Fastify routes, auth, timeouts
+│   ├── threads.ts          # Thread lookup + resume answers
+│   └── validation.ts       # Request validation
+├── graphs.ts               # LangGraph Studio entry points
 └── index.ts                # CLI demo
 examples/
 ├── customer-support/       # Full customer support bot docs

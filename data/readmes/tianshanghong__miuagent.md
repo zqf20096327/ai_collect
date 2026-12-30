@@ -2,14 +2,14 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-miuAgent is a **zero-install**, **browser-local** workspace that runs the full DeepSeek Harness (`dsh`) agent runtime **online** inside a dedicated Web Worker. No account, no Node.js install, and no remote workspace server are required. Start immediately with the built-in daily free allowance, then switch to your own DeepSeek API key (BYOK) whenever you need more capacity.
+[miuAgent](https://miuagent.com/) is a **zero-install**, **browser-local** workspace that runs the full DeepSeek Harness (`dsh`) agent runtime **online** inside a dedicated Web Worker. No account, no Node.js install, and no remote workspace server are required. Start immediately with the built-in daily free allowance, then switch to your own DeepSeek API key (BYOK) whenever you need more capacity.
 
 https://github.com/user-attachments/assets/1dbd8b2b-9aa7-46ff-b69f-f230f76bb269
 
-- **Live Workspace:** [Launch DeepSeek Harness Online (`miuagent.com/app`) →](https://miuagent.com/app)
-- **Run a GitHub Skill:** [How GitHub Skills work](#run-any-github-skill-in-one-click) · [Try invoice-pdf-extractor →](https://miuagent.com/app?gh=tianshanghong/miuagent/main/skills/invoice-pdf-extractor)
+- **Overview & Guide:** [miuAgent — Run DeepSeek Harness Online](https://miuagent.com/) · [DeepSeek Harness 网页版（中文）](https://miuagent.com/zh)
+- **Direct Workspace:** [Launch DeepSeek Harness Online (`miuagent.com/app`) →](https://miuagent.com/app)
+- **Run a GitHub Skill:** [How GitHub Skills work](#run-any-github-skill-in-one-click) · [Try invoice-pdf-extractor →](https://miuagent.com/app?skill=tianshanghong/miuagent/main/skills/invoice-pdf-extractor)
 - **26s Live Demo (YouTube mirror):** [Watch on YouTube (`youtu.be/i_ubWpl35JY`) →](https://youtu.be/i_ubWpl35JY)
-- **Overview:** [miuAgent — Run DeepSeek Harness Online](https://miuagent.com/) · [DeepSeek Harness 网页版（中文）](https://miuagent.com/zh)
 - **Companion Extension:** [Install from Chrome Web Store](https://chromewebstore.google.com/detail/miuagent-companion-mcp-br/ohhndoojkohppcbicnhpbdapkpcdagea) · [Manual .zip](https://miuagent.com/downloads/miuagent-companion-v0.1.1.zip)
 - **Source & License:** [GitHub (`tianshanghong/miuagent`)](https://github.com/tianshanghong/miuagent) · MIT
 
@@ -47,20 +47,20 @@ https://github.com/user-attachments/assets/1dbd8b2b-9aa7-46ff-b69f-f230f76bb269
 
 ## Run Any GitHub Skill in One Click
 
-Paste a GitHub Skill path or URL into `/app?gh=...` to load a plain-text `SKILL.md` bundle directly from GitHub. miuAgent shows a full safety review card before writing anything, then installs the files into `/dsh/home/skills/<name>/` and prefills a new local session for execution.
+Paste a GitHub Skill path or URL into `/app?skill=...` to load a plain-text `SKILL.md` bundle directly from GitHub. miuAgent shows a full safety review card before writing anything, then installs the files into `/dsh/home/skills/<name>/` and prefills a new local session for execution.
 
 | Skill | What it does | Live Demo |
 | --- | --- | --- |
-| `invoice-pdf-extractor` | Generate a sample invoice PDF and extract key invoice fields offline with Python | [Try invoice-pdf-extractor →](https://miuagent.com/app?gh=tianshanghong/miuagent/main/skills/invoice-pdf-extractor) |
-| `csv-reconcile` | Reconcile a bank CSV export against a ledger CSV with clear match and mismatch summaries | [Try csv-reconcile →](https://miuagent.com/app?gh=tianshanghong/miuagent/main/skills/csv-reconcile) |
-| `workspace-organizer` | Scan a workspace and print a read-only organization plan grouped by file type | [Try workspace-organizer →](https://miuagent.com/app?gh=tianshanghong/miuagent/main/skills/workspace-organizer) |
+| `invoice-pdf-extractor` | Generate a sample invoice PDF and extract key invoice fields offline with Python | [Try invoice-pdf-extractor →](https://miuagent.com/app?skill=tianshanghong/miuagent/main/skills/invoice-pdf-extractor) |
+| `csv-reconcile` | Reconcile a bank CSV export against a ledger CSV with clear match and mismatch summaries | [Try csv-reconcile →](https://miuagent.com/app?skill=tianshanghong/miuagent/main/skills/csv-reconcile) |
+| `workspace-organizer` | Scan a workspace and print a read-only organization plan grouped by file type | [Try workspace-organizer →](https://miuagent.com/app?skill=tianshanghong/miuagent/main/skills/workspace-organizer) |
 
-[![Run in miuAgent](./public/badge-run-skill.svg)](https://miuagent.com/app?gh=tianshanghong/miuagent/main/skills/invoice-pdf-extractor)
+[![Run in miuAgent](./public/badge-run-skill.svg)](https://miuagent.com/app?skill=tianshanghong/miuagent/main/skills/invoice-pdf-extractor)
 
 Copy this Markdown badge into any skill repository:
 
 ```markdown
-[![Run in miuAgent](https://miuagent.com/badge-run-skill.svg)](https://miuagent.com/app?gh=owner/repo/main/skills/my-skill)
+[![Run in miuAgent](https://miuagent.com/badge-run-skill.svg)](https://miuagent.com/app?skill=owner/repo/main/skills/my-skill)
 ```
 
 ## Privacy, Sandbox & API Key Isolation
@@ -170,7 +170,7 @@ npm run test:e2e
 npx tsc --noEmit
 ```
 
-`npm test` runs **15 Vitest files / 317 unit tests** (gateway, PDF renderer, OPFS, persistence, shell/just-bash/zlib, browser terminal/xterm loader, Pyodide sandbox, MCP bridge, branding, Skill Runner, and runtime polyfills). `npm run test:e2e` runs **22 Playwright browser scenarios** against a local mock upstream, covering the Browser Skill Runner flow (same-origin `/_skill/tree` discovery mocks, raw data-plane mocks, native VFS skill injection, overwrite, errors, ephemeral mode), browser-native OAuth 2.1 + PKCE MCP authorization and refresh, right-sidebar terminal, full Bash shell, offline Python package loading, and real multi-page `document_render` PDF rendering.
+`npm test` runs **15 Vitest files / 366 unit tests** (gateway, PDF renderer, OPFS, persistence, shell/just-bash/zlib, browser terminal/xterm loader, Pyodide sandbox, MCP bridge, branding, Skill Runner, and runtime polyfills). `npm run test:e2e` runs **24 Playwright browser scenarios** against a local mock upstream, covering the Browser Skill Runner flow for single skills and GitHub Skill collections (same-origin `/_skill/tree` discovery mocks, raw data-plane mocks, collection review and sequential batch install, native VFS skill injection, overwrite, errors, ephemeral mode), browser-native OAuth 2.1 + PKCE MCP authorization and refresh, right-sidebar terminal, full Bash shell, offline Python package loading, and real multi-page `document_render` PDF rendering.
 
 Before opening a pull request, run all three checks above. The end-to-end suite uses an isolated browser profile, exercises real OPFS persistence, checks the landing pages and redirects, verifies offline package loading with zero external requests, exercises PDF.js lazy loading and broken-PDF handling, verifies backup export/restore plus the companion extension bridge, and drives the Browser Skill Runner with zero browser `api.github.com` requests.
 
@@ -186,7 +186,7 @@ No. API keys live in a private IndexedDB vault physically separated from the VFS
 
 ### Is it safe to run a third-party `SKILL.md` from GitHub?
 
-miuAgent fetches only plain-text files, validates paths, file count, size, UTF-8 text, and frontmatter, and shows a complete review card before installing anything into `/dsh/home/skills/<name>/`. Skills are instructions rather than native code, and any Python or shell commands they suggest run inside the same browser sandbox; still review the skill source before installing.
+miuAgent fetches only plain-text files, validates paths, file count, size, UTF-8 text, and frontmatter, and shows a complete review card before installing anything into `/dsh/home/skills/<name>/`. A `?skill=` link to a folder can also review and install a collection of skills one by one after you select them. Skills are instructions rather than native code, and any Python or shell commands they suggest run inside the same browser sandbox; still review the skill source before installing.
 
 ### Is miuAgent affiliated with DeepSeek?
 

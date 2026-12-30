@@ -58,6 +58,7 @@
   - Form filling
   - Web page to Markdown
   - CSV/data operations
+  - Math
   - Stock analysis
   - Date/time tools
 - [RAG](https://agentic-signal.com/docs/nodes/ai/rag)
@@ -65,6 +66,7 @@
 - [HTTP Data](https://agentic-signal.com/docs/nodes/input/http-data)
 - [Job Search](https://agentic-signal.com/docs/nodes/input/job-search)
 - [JSON Reformatter](https://agentic-signal.com/docs/nodes/data/json-reformatter)
+- [PDF Reader](https://agentic-signal.com/docs/nodes/data/pdf-reader)
 - [Stock Analysis](https://agentic-signal.com/docs/nodes/data/stock-analysis)
 - [Async Data Aggregator](https://agentic-signal.com/docs/nodes/data/async-data-aggregator)
 - [Delayed Snapshot](https://agentic-signal.com/docs/nodes/data/delayed-snapshot)
@@ -96,6 +98,7 @@ Explore ready-to-use workflow templates in the [Workflow Examples](https://agent
 - **Form Filling**: Read, fill, and submit multi-step web forms (with file uploads) via browser automation.
 - **Web Page to Markdown**: Convert any web page into clean Markdown for LLM context.
 - **Financial Analysis**: Stock market data analysis with technical indicators.
+- **Math**: Exact arithmetic, algebra, equations, calculus, matrices and statistics.
 - **Date/Time Tools**: Get current date and time.
 - **Slack**: Send and receive messages via Slack slash commands using Socket Mode. *(PRO)*
 - **Reddit**: Automatically post text or link content to subreddits via OAuth2. *(PRO)*

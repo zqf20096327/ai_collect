@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://www.inclusion-ai.org/Uni-merge/">
-  <img src="docs/assets/unimerge-banner.png" alt="Uni-merge: Fuse the Best Open LLMs & MLLMs. Zero Retraining." width="100%">
+  <img src="docs/assets/unimerge-banner.png" alt="Uni-merge: Standing on Open Giants. Zero Retraining." width="100%">
 </a>
 
 <br>
@@ -19,22 +19,20 @@
 </p>
 
 <p>
-  <a href="https://www.inclusion-ai.org/Uni-merge/"><img src="https://img.shields.io/badge/Project%20Page-Live%20Hub-0d9488?style=flat-square&logo=googlechrome&logoColor=white" alt="Project Page"></a>
-  <a href="#methods"><img src="https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&logo=pytorch&logoColor=white" alt="Merge Toolkit · 17 Baselines"></a>
-  <a href="https://arxiv.org/abs/2612.38977"><img src="https://img.shields.io/badge/CalibFlow-arXiv%3A2612.38977-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="CalibFlow Technical Report · arXiv:2612.38977"></a>
-  <a href="https://arxiv.org/abs/2612.44671"><img src="https://img.shields.io/badge/ModuleFit-arXiv%3A2612.44671-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="ModuleFit Technical Report · arXiv:2612.44671"></a>
-  <a href="https://huggingface.co/inclusionAI/MergeBench-VL"><img src="https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&logo=huggingface&logoColor=white" alt="Benchmark · MergeBench-VL"></a>
-  <a href="https://huggingface.co/collections/inclusionAI/uni-merge"><img src="https://img.shields.io/badge/HuggingFace-9%20Models%20(%2BGGUF)-fbbf24?style=flat-square&logo=huggingface&logoColor=111827" alt="HuggingFace Collection"></a>
-  <a href="#agent-auto-merge"><img src="https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square" alt="Agent · Auto-Merge Skill"></a>
-  <a href="mailto:yanhong.sjtu@gmail.com"><img src="https://img.shields.io/badge/Contact-yanhong.sjtu%40gmail.com-0d9488?style=flat-square&logo=gmail&logoColor=white" alt="Contact · Yan Hong"></a>
+  <a href="https://www.inclusion-ai.org/Uni-merge/"><img src="https://img.shields.io/badge/Project%20Page-Live%20Hub-1E4D9B?style=flat-square&logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <a href="https://huggingface.co/collections/inclusionAI/uni-merge"><img src="https://img.shields.io/badge/HuggingFace-Models%20%26%20Bench-fbbf24?style=flat-square&logo=huggingface&logoColor=111827" alt="HuggingFace Collection"></a>
+  <a href="#research-benchmark"><img src="https://img.shields.io/badge/Papers-arXiv-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="Papers"></a>
+  <a href="#contact"><img src="https://img.shields.io/badge/Contact-Team-0d9488?style=flat-square&logo=gmail&logoColor=white" alt="Contact"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-475569?style=flat-square" alt="Apache-2.0 License"></a>
 </p>
 
 <p>
   <a href="#news"><strong>🔥 News</strong></a> ·
   <a href="#models"><strong>📦 Models</strong></a> ·
-  <a href="#methods"><strong>🧰 Merge Toolkit</strong></a> ·
-  <a href="#research-benchmark"><strong>📚 Research &amp; Benchmark</strong></a> ·
-  <a href="#quick-start"><strong>⚡ Quick Start</strong></a>
+  <a href="#methods"><strong>🧰 Toolkit</strong></a> ·
+  <a href="#research-benchmark"><strong>📚 Papers &amp; Benchmark</strong></a> ·
+  <a href="#quick-start"><strong>⚡ Quick Start</strong></a> ·
+  <a href="#contact"><strong>📬 Contact</strong></a>
 </p>
 
 </div>
@@ -46,13 +44,25 @@
 <a id="news"></a>
 ## 🔥 News & Releases
 
-> Follow the latest **open-weight models**, **in-house merging algorithms**, **merging benchmarks**, and **toolkit releases** — synced with our [Project Page](https://www.inclusion-ai.org/Uni-merge/#releases).
+**📦 Models**
+- `[2026-12-28]` **All-Scale Official `imatrix GGUF`** released in-repo across all 9 checkpoints (`Qwen4-35B-A3B` & `Qwen3.5 0.8B–9B`) — [HF Collection ↗](https://huggingface.co/collections/inclusionAI/uni-merge)
+- `[2026-12-27]` **Qwen4-35B-A3B MoE 10-in-1** (3 Full + 7 LoRA): All-19 **`+2.51`** · SecEval **`+17.4`** · C-Eval **`+16.3`** — [Qwen4 MoE ↓](#qwen4-moe-10in1)
+- `[2026-12-23]` **Domain-Mix 16-in-1 (0.8B–9B)** General + Vertical flagship: 9B MATH-500 **`+29.8`** · EmbSpatial **`+11.2`** — [Models ↓](#models)
+- `[2026-12-22]` **General-10in1 (0.8B–9B)** Reasoning flagship: 9B MATH-500 **`+36.2`** · LiveCode **`+21.7`** — [Models ↓](#models)
 
-### `2026-12`
-- **📦 Models** — Released **[Uni-Merge-Qwen4-35B-A3B-General-10in1](#qwen4-moe-10in1)** (our first **256-expert Sparse-MoE Full + LoRA Hybrid** 10-in-1 VLM, 100% Apache-2.0: `All-19` `75.13→77.64` **+2.51**, `SecEval` **+17.40**, `C-Eval` **+16.27**, `CTI-MCQ` **+11.40**, `IFEval` **+5.36**, `MATH-500` **+3.40**, `HumanEval+` **+3.05**, `LiveCodeBench` **+2.86**, `BFCL-MT` **+2.63**, `BFCL-v3` **+2.02**, `TVGBench-Halo` **+1.59**) with **in-repo official `imatrix` GGUFs** (`gguf/`: `Q8_0` + `Q4_K_M` + unquantized `mmproj-F16`) bundled across **all 9 released models** (**Qwen4-35B-A3B** & **Qwen3.5-0.8B/2B/4B/9B**); alongside **[Domain-Mix 16-in-1](#domain-mix-16in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→81.0` **+29.8**, `GSM8K` `69.8→95.4` **+25.6**, `EmbSpatial` `70.4→81.6` **+11.2**; **0.8B** `MMLU` `3.9→52.8` **+49.0**) & **[General-10in1](#general-10in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→87.4` **+36.2**, `LiveCodeBench` `26.9→48.6` **+21.7**; 2B `GSM8K` `20.7→79.8` **+59.1**). ([🤗 HF Collection](https://huggingface.co/collections/inclusionAI/uni-merge))
-- **🔬 Methods** — Open-sourced in-house **[CalibFlow](#methods)** (general anchor `λ_gen` + smooth 2-pass IRLS, now adapted for **Sparse-MoE** with Base-Anchored Zero-Init, relative-norm trust region, 3D expert-slice calibration, and router/PLE/vision protection — see [MoE Support](#moe-support)), **[CADS-Flow](#methods)** (lightweight specialist-only dual-subspace spectral flow), and **[ModuleFit](#methods)** (hierarchical module activation fitting, powering Domain-Mix 2B & 0.8B). ([CalibFlow · arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) | [ModuleFit · arXiv:2612.44671](https://arxiv.org/abs/2612.44671) · [PDF](https://arxiv.org/pdf/2612.44671))
-- **🧰 Toolkit & Agent** — Upgraded **Uni-merge Toolkit** (**17 baselines**, now supporting **6 Qwen Sparse-MoE families**, zero-copy Full + LoRA hybrid merging, and lossless SparseDelta streaming — see [MoE Support](#moe-support)) & **[Auto-Merge Agent](#agent-auto-merge)** ([`SKILL.md`](skills/unimerge-auto-merge/SKILL.md) + 9-domain answer-free calibration builder).
-- **🧪 Benchmark** — Released **[MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL)** (Apache-2.0): a standardized **12-expert** suite across two backbones (**`Qwen3.5-9B`** & **`Gemma-4-12B-IT`**, both available now · 6 domains: `Grounding / Chart / VQA / OCR / GUI / Embodied`), complete with **model-specific calibration/validation datasets** (`validation_dataset/{Qwen3.5-9B,Gemma-4-12B-IT}/`: `1k/` base-wrong expert-right, `3k/` random pool, `expert_responses_256/`, 34,269 shared images) and **25 reproducible eval baselines** (18 domain + 7 general).
+**🔬 Methods**
+- `[2026-12-30]` **`InvSpec` & `PythaFold`** released: quadruple-invariant single-Cholesky RDR-8 spectral solver + zero-Gram block-foldable nonlinear transport — [Toolkit ↓](#methods)
+- `[2026-12-29]` **`ModuleFit`** paper released: FP64 4-stage hierarchical activation fitting for high-conflict **2B & 0.8B** merges — [arXiv:2612.44671 ↗](https://arxiv.org/abs/2612.44671)
+- `[2026-12-24]` **`CalibFlow`** (incl. **`CADS-Flow`** & **`TR-CalibFlow-MoE`**) paper released: general anchor (`λ_gen`), 2-pass smooth IRLS & 3D sparse MoE slicing — [arXiv:2612.38977 ↗](https://arxiv.org/abs/2612.38977)
+
+**🧰 Toolkit**
+- `[2026-12-30]` **`19 Solvers`** (13 community + 6 in-house) with native **`Gemma-4` hybrid RoPE** & **`6 MoE Families`** support — [MoE Support ↓](#moe-support)
+- `[2026-12-27]` Zero-copy **Full + 3D MoE LoRA** hybrid loading with **`60×+ SparseDelta`** lossless streaming — [Quick Start ↓](#quick-start)
+- `[2026-12-23]` **`Auto-Merge Agent`** (`SKILL.md`): automated license audit & answer-free calibration builder across **9 domains** — [Agent Skill ↗](skills/unimerge-auto-merge/SKILL.md)
+
+**🧪 Benchmark**
+- `[2026-12-29]` **MergeBench-VL Validation Pack**: model-grouped `1k / 3k / 256` calibration & validation sets across **`34,269 shared images`** — [Validation Data ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md)
+- `[2026-12-23]` **MergeBench-VL (12 Experts · 6 MLLM Domains)**: Qwen3.5-9B `69.22 → 81.48` (**`+12.26`**), Gemma-4-12B-IT `55.10 → 68.81` (**`+13.71`**), **25 reproducible evals** — [HF Hub ↗](https://huggingface.co/inclusionAI/MergeBench-VL)
 
 <a id="models"></a>
 ## 📦 Released Checkpoints
@@ -216,14 +226,14 @@
 <a id="methods"></a>
 ## 🧰 Merge Toolkit
 
-- **17 merging methods** — Run CalibFlow (dense & Sparse-MoE), CADS-Flow, ModuleFit, and 14 baselines across PMB, SMB, and EMPP from one CLI.
+- **19 merging methods** — Run InvSpec (RDR-8), PythaFold (0-GB Gram), CalibFlow (dense & Sparse-MoE), CADS-Flow, ModuleFit, and 14 baselines across PMB, SMB, and EMPP from one CLI.
 - **Dense & Sparse-MoE LLM/MLLM merging** — Supports dense models (`Qwen3.5`, `Gemma-4`, etc.) and **6 Qwen Sparse-MoE families** with text-only vision isolation (see [Sparse-MoE Architecture Support](#moe-support)).
 - **Zero-copy hybrid inputs** — Mix full BF16 weights, PEFT / 3D MoE LoRAs, and lossless streaming SparseDeltas without writing expanded intermediate checkpoints.
-- **Auto-Merge Agent** — Discover experts, audit licenses, prepare answer-free calibration data (16–256 samples per expert for CADS-Flow and CalibFlow), and plan the merge.
+- **Auto-Merge Agent** — Discover experts, audit licenses, prepare answer-free calibration data (16–256 samples per expert for CADS-Flow, CalibFlow, InvSpec, and 24 for zero-Gram PythaFold), and plan the merge.
 
-### Supported Merging Methods (17 Baselines)
+### Supported Merging Methods (19 Baselines)
 
-Calibration budgets are per expert and configurable via `--samples-per-expert` (no upper limit on the number of experts, `K ≥ 2`). A dash indicates a data-free method. The optional general calibration budget for CalibFlow is independent of the per-expert budget.
+Calibration budgets are per expert and configurable via `--samples-per-expert` (no upper limit on the number of experts, `K ≥ 2`). A dash indicates a data-free method. The optional general calibration budget for CalibFlow, InvSpec, and PythaFold is independent of the per-expert budget.
 
 | Backend | Method (`--baseline`) | Aliases | Samples / expert | Description |
 | :--- | :--- | :--- | ---: | :--- |
@@ -243,9 +253,23 @@ Calibration budgets are per expert and configurable via `--samples-per-expert` (
 | SMB | **`cads-flow`** | `cads`, `cads-step1` | 16–256 (default 256) | Conflict-aware dual-subspace spectral flow with one solve. [Paper](#research-benchmark) |
 | SMB | **`cads-flow-irls`** | `cads-irls` | 16–256 (default 256) | Two-pass spectral flow with functional-residual reweighting. |
 | SMB | **`calibflow`** | `cads-flow-v2` | 16–256 (default 256) | General-anchor regularization (λ_gen) and two-pass smooth-tanh IRLS with a frozen Base carrier. [Paper](#research-benchmark) |
+| SMB | **`invspec`** | `inv-spec`, `calibflow-v2`, `calibflow-inv` | 16–256 (default 256) | Quadruple-invariant single-Cholesky RDR-8 rational spectral flow + quadratic FP64 leverage projection + 0-FLOP `CoNorm` (23–35× faster than `eigh`, zero clone/noise drift). |
+| SMB | **`pythafold`** | `pytha-fold`, `foldmerge`, `fold-merge`, `pd-fbt` | 16–48 (default 24) | **0-GB Gram** pollution-proof subspace-constrained foldable Pythagorean block transport (`L_PD+` + auto `κ_PD`), natively unlocking joint MoE Top-K router + 3D expert co-adaptation with 0 inference overhead. |
 | EMPP | `expert-merging-plus` | `empp`, `em++`, `expert-merging++` | 10 | Two-stage teacher–student hidden-state and output alignment. |
 
-CalibFlow extends CADS-Flow-IRLS with a general-domain Gram regularizer whose target update is zero relative to the Base. A pilot spectral solve estimates specialist functional residuals. Robust, bounded smooth-tanh weights then determine a second solve. The frozen activation carrier makes it possible to reuse verified Gram statistics across runs with different solver settings. The default `lambda_gen` is 0, and a positive value requires an independent general-domain calibration source.
+CalibFlow extends CADS-Flow-IRLS with a general-domain Gram regularizer whose target update is zero relative to the Base. **InvSpec** upgrades the spectral flow with Marchenko–Pastur noise gating, quality-weighted clone deduplication, deadzone-log scale invariance, quadratic FP64 leverage projection, single-Cholesky RDR-8 solves (`23–35×` faster than `eigh`), and 0-FLOP anchored `CoNorm` 1D norms. **PythaFold** eliminates FP32 Gram caches completely (`0 GB` Gram), performing block-wise foldable nonlinear functional transport directly inside the clean expert subspace (unlocking MoE routers `mlp.gate` alongside 3D experts and 1D norms, then algebraically folding back to native BF16 weights).
+
+#### Frontier Solver Selection: `InvSpec`, `PythaFold`, `CalibFlow / TR-CalibFlow`, & `ModuleFit`
+
+| Regime | Recommended Solver | Key Flags | Rationale |
+| :--- | :--- | :--- | :--- |
+| **9B–12B+ Dense / Hybrid VLM** | **`InvSpec`** | `--baseline invspec --lambda-gen 1.0 --general-data ...` | #1 Pareto on 25-bench Qwen3.5-9B (`98.10%`) & Gemma-4-12B-IT (`98.93%`), `23–35×` faster than `eigh`, `0.0002%` drift under clones/noise. |
+| **256E+ Sparse-MoE / 0-GB Gram Budget** | **`PythaFold`** | `--baseline pythafold --parameter-scope qwen4-moe --general-data ... --general-samples 72` | **0 GB Gram** (saves `>360 GB`), unlocks Top-K MoE routers (`40/40` layers co-adapted, `+3.27 pp` over frozen-router `CalibFlow` on 35B MoE) & #1 on cross-regime 4B (`67.44%`). |
+| **0.8B–2B Dense (high `K`)** | **`ModuleFit`** | `--baseline modulefit` | Hierarchical linear → attention → FFN → block fitting prevents compact-model collapse (`K=16`). |
+| **27B–31B Heterogeneous Dense** | **`TR-CalibFlow`** | `--baseline calibflow --calibflow-init-mode zero --calibflow-trust-cap 0.35 --lambda-gen 1.0` | Tames heterogeneous community update energies (up to `185×` spread) without hurting generalist stability. |
+| **35B–125B+ Sparse-MoE (Gram-anchored)** | **`TR-CalibFlow-MoE`** | `--baseline calibflow --calibflow-init-mode zero --calibflow-trust-cap 0.025 --lambda-gen 1.0 --calibflow-moe-lambda-ratio 1.0` | Adds 3D unrouted-slice protection (`α_{k,e}=0`) + MoE-level safety anchoring with manual trust-region cap. |
+
+> **5-Step Expert Curation Checklist** (full 10 battle-tested rules in [`skills/unimerge-auto-merge/SKILL.md`](skills/unimerge-auto-merge/SKILL.md)): **(1) Lineage & license audit** (same base/vocab, Apache-2.0/MIT, reject quantized shells & uncensored/abliterated variants) → **(2) Scale-aware pool size** (`K=8–10` dense, `K=5–8` high-SNR for 100B+ MoE) → **(3) One orthogonal champion per domain** (verified positive delta over Base; prefer Full BF16 over `r=4` LoRA) → **(4) Pair counter-balancers** (pair long-CoT with concise/anti-slop, balance Chart/OCR with GUI/Grounding, always keep a **Safety expert + zero-target General/Safety Anchor** `λ_gen>0`) → **(5) 1:1 benchmark binding** (track both Strict Specialist Absorption and Common-7/8 General Retention).
 
 <a id="moe-support"></a>
 ### 🧩 Sparse-MoE Architecture Support
@@ -270,15 +294,15 @@ Uni-merge/
 |-- backends/
 |   |-- pmb/                  # Parameter-space merging and WUDI
 |   |-- smb/                  # Sample-dependent merging and RegMean
-|   |   |-- smb/               # CADS-Flow, CalibFlow, ModuleFit, and others
+|   |   |-- smb/               # CADS-Flow, CalibFlow, InvSpec, PythaFold, ModuleFit, and others
 |   |   |-- regmean/           # Layer-partitioned RegMean
 |   |   `-- tests/
 |   `-- empp/                 # Expert Merging++ and tests
 |-- configs/
 |   |-- launcher.json         # Default seed and calibration budgets
-|   |-- with-vision/          # 17 full-modality scope presets
-|   |-- without-vision/       # 17 language-only scope presets
-|   |-- gemma4/               # 17 Gemma-4-12B-IT (gemma4_unified / gemma4) scope presets
+|   |-- with-vision/          # 19 full-modality scope presets
+|   |-- without-vision/       # 19 language-only scope presets
+|   |-- gemma4/               # 19 Gemma-4-12B-IT (gemma4_unified / gemma4) scope presets
 |   |-- qwen4-moe/            # Qwen4-35B-A3B Sparse-MoE presets & expert rosters
 |   |-- qwen4-exp/            # Qwen3.8-Flash-Next (125B+) Sparse-MoE presets
 |   |-- qwen35-moe/           # Qwen3.5-MoE scope presets
@@ -310,7 +334,7 @@ Uni-merge/
 
 **Parameter scope customization**
 
-The 34 preset files under `configs/with-vision/` and `configs/without-vision/` specify tensor treatment independently for each method. Copy a preset to customize it, then pass its absolute path or a directory of per-method JSON files to `--parameter-scope`.
+The 38 preset files under `configs/with-vision/` and `configs/without-vision/` specify tensor treatment independently for each method. Copy a preset to customize it, then pass its absolute path or a directory of per-method JSON files to `--parameter-scope`.
 
 For example, a language-only CalibFlow scope can be declared as follows.
 
@@ -358,10 +382,8 @@ The launcher retains audit and execution records under `<output-parent>/records/
 
 ### 📄 Research Papers
 
-| Paper / Method | Core Contribution | Toolkit Flag (`--baseline`) | Paper | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **CalibFlow** *(incl. CADS-Flow)*<br><sub>*CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging*</sub> | General-anchor spectral flow (`λ_gen`) and two-pass smooth-tanh IRLS with a frozen Base carrier for unified LLM and MLLM merging | `calibflow`, `cads-flow` | [arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) | **Published (2026-12)** |
-| **ModuleFit**<br><sub>*ModuleFit: Preserving Module Composition in Model Merge*</sub> | Hierarchical activation fitting for linear layers, attention, FFNs, and whole blocks with an FP64 solve, paired with MergeBench-VL | `modulefit` | [arXiv:2612.44671](https://arxiv.org/abs/2612.44671) · [PDF](https://arxiv.org/pdf/2612.44671) | **Published (2026-12)** |
+- **`[2026-12]` ModuleFit** — *ModuleFit: Preserving Module Composition in Model Merge* ([arXiv:2612.44671](https://arxiv.org/abs/2612.44671) · [PDF](https://arxiv.org/pdf/2612.44671) · `--baseline modulefit`): Hierarchical activation fitting for linear layers, attention, FFNs, and whole blocks with an FP64 solve, paired with MergeBench-VL.
+- **`[2026-12]` CalibFlow** *(incl. CADS-Flow)* — *CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging* ([arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) · `--baseline calibflow` / `cads-flow`): General-anchor spectral flow (`λ_gen`) and two-pass smooth-tanh IRLS with a frozen Base carrier for unified LLM and MLLM merging.
 
 *All upcoming in-house model merging papers from our team will be listed here and natively integrated into Uni-merge.*
 
@@ -377,9 +399,9 @@ MergeBench-VL releases **12 task-specific specialist checkpoints** fine-tuned fr
 
 - **Model-Specific Validation / Calibration Datasets** ([`validation_dataset/` ↗](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md)): grouped per backbone (`validation_dataset/{Qwen3.5-9B,Gemma-4-12B-IT}/`) across all 6 domains with **34,269 shared images** (`image.zip`, ~7.23 GB) — **`1k/`** (`1,024`/domain · 6,144 per family, base-wrong & expert-right), **`3k/`** (`3,000`/domain · 18,000 per family, random training-pool calibration samples), and **`expert_responses_256/`** (`256`/domain · 1,536 per family, greedy expert-generated responses).
 - [Import the calibration files](docs/CALIBRATION_DATA.md#import-mergebench-vl) to resolve relative image paths and remove reference answers (`python scripts/prepare_calib.py --import-mergebench ...`).
-- **Native Gemma-4-12B-IT Support (`gemma4_unified` & `gemma4`)**: Pass `--parameter-scope gemma4` (see [`configs/gemma4/`](configs/gemma4/)) to run all 17 baselines (PMB & SMB, including `calibflow`, `cads-flow`, and `modulefit`) directly on MergeBench-VL Gemma-4 experts — with automatic tied-`lm_head.weight` compatibility, hybrid sliding/full attention replay, and audio-branch protection.
+- **Native Gemma-4-12B-IT Support (`gemma4_unified` & `gemma4`)**: Pass `--parameter-scope gemma4` (see [`configs/gemma4/`](configs/gemma4/)) to run all 19 baselines (PMB & SMB, including `invspec`, `pythafold`, `calibflow`, `cads-flow`, and `modulefit`) directly on MergeBench-VL Gemma-4 experts — with automatic tied-`lm_head.weight` compatibility, hybrid sliding/full attention replay, and audio-branch protection.
 
-Download the experts and matching validation data from [HF Hub: inclusionAI/MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL) (Apache-2.0) and run them directly with [Uni-merge’s 17 baselines](#methods) for fair, reproducible comparisons.
+Download the experts and matching validation data from [HF Hub: inclusionAI/MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL) (Apache-2.0) and run them directly with [Uni-merge’s 19 baselines](#methods) for fair, reproducible comparisons.
 
 <a id="quick-start"></a>
 ## ⚡ Quick Start
@@ -387,16 +409,10 @@ Download the experts and matching validation data from [HF Hub: inclusionAI/Merg
 <a id="installation"></a>
 ### 1. Environment & Installation
 
-#### Supported Environment Matrix
-
-| Component | Requirement / Recommendation | Notes |
-| :--- | :--- | :--- |
-| **OS & Python** | Linux (Ubuntu 20.04/22.04+), **Python 3.10–3.12** (3.12 recommended) | Standard CUDA Linux environment |
-| **PyTorch & CUDA** | **PyTorch `>= 2.4`** with **CUDA 12.1 / 12.4** | Install CUDA-matched `torch` first; preserve host `torch` when installing requirements |
-| **Core Runtime** | **`transformers==5.5.4`** (`requirements.txt`) | Required by the native SMB runtime (verified by `check_dependencies.py`) |
-| **Optional Acceleration & Serving** | `flash-linear-attention` (`fla`), `vllm>=0.18.0` | `fla` accelerates linear-attention layers (recommended for `ModuleFit`); `vllm` is for post-merge serving. `scripts/prepare_calib.py` needs only Python stdlib + `Pillow` (no `datasets` package required). |
-
-#### Step-by-Step Setup & Self-Check
+- **OS & Python**: Linux (Ubuntu 20.04/22.04+), **Python 3.10–3.12** (`3.12` recommended).
+- **PyTorch & CUDA**: **PyTorch `>= 2.4`** with **CUDA 12.1 / 12.4** (install CUDA-matched `torch` first and preserve host `torch` when installing `requirements.txt`).
+- **Core Runtime**: **`transformers==5.5.4`** (`requirements.txt`, verified by `check_dependencies.py`).
+- **Optional Acceleration & Serving**: `flash-linear-attention` (`fla`, recommended for `ModuleFit`), `vllm>=0.18.0` for serving; `scripts/prepare_calib.py` needs only Python stdlib + `Pillow`.
 
 ```bash
 # 1. Create a clean Python 3.12 environment (skip if reusing an existing CUDA PyTorch env)
@@ -421,19 +437,15 @@ python scripts/check_dependencies.py --strict-runtime
 python scripts/run_tests.py
 ```
 
-`check_dependencies.py` validates all 34 baseline/scope plans, Python syntax, and runtime imports (`--strict-runtime` enforces `transformers==5.5.4` and runtime model-class availability; omit it on CPU-only machines to run structural checks only). Use `--report /abs/path/report.json` to choose a custom report path, and `run_tests.py --require-full` for full runtime validation.
+`check_dependencies.py` validates all 38 baseline/scope plans, Python syntax, and runtime imports (`--strict-runtime` enforces `transformers==5.5.4` and runtime model-class availability; omit it on CPU-only machines to run structural checks only). Use `--report /abs/path/report.json` to choose a custom report path, and `run_tests.py --require-full` for full runtime validation.
 
 <details><summary><strong>💻 Hardware, VRAM &amp; Troubleshooting</strong></summary>
 
-| Method Family | Typical GPU Requirement (`2B / 4B / 9B`) | Disk & Scratch Notes |
-| :--- | :--- | :--- |
-| **`WUDI` / `OptMerge`** *(Data-free)* | 1 × 24 GB GPU covers `2B / 4B / 9B` | Reserve ~`(K + 2) × model_size` for `K` experts + Base + merged export |
-| **`CADS-Flow` / `CalibFlow`** *(Recommended)* | 1 × 24 GB for `2B / 4B`; 1 × 40–80 GB or multi-GPU (`--gpus 0,1,2,3`) for `9B` (minutes for 10–16 experts) | Same as above; if using `--cads-gram-cache` for multi-`λ` sweeps, point it to local fast scratch (e.g., `/tmp`) and remove it afterward |
-| **`ModuleFit`** *(Hierarchical fitting)* | Higher activation & solve memory; multi-GPU 80 GB class recommended for `9B` | Install `flash-linear-attention` for faster forward passes |
-
-> **Quick troubleshooting**:
-> - If native model-class import fails, verify `python -c "import transformers; print(transformers.__version__)"` prints **`5.5.4`**.
-> - Always append `--dry-run` on a new expert pool to validate checkpoint compatibility, visual policies, and calibration counts before loading model weights onto GPUs.
+- **`WUDI` / `OptMerge`** *(Data-free)*: 1 × 24 GB GPU covers `2B / 4B / 9B`; reserve ~`(K + 2) × model_size` disk for `K` experts + Base + export.
+- **`CADS-Flow` / `CalibFlow` / `InvSpec`** *(Spectral)*: 1 × 24 GB for `2B / 4B`; 1 × 40–80 GB or multi-GPU (`--gpus 0,1,2,3`) for `9B+`. When sweeping multiple `λ` values with `--cads-gram-cache`, point it to fast local scratch (`/tmp`) and clean it afterward.
+- **`PythaFold`** *(Zero-Gram nonlinear)*: 0 GB Gram storage; runs block-by-block on a single 40–80 GB GPU (`9B / 27B / 35B-A3B`) or multi-GPU prefix capture.
+- **`ModuleFit`** *(Hierarchical fitting)*: Higher activation & FP64 solve memory; multi-GPU 80 GB class recommended for `9B`, with `flash-linear-attention` installed.
+- **Quick troubleshooting**: Verify `transformers==5.5.4` if native model-class import fails, and always run `--dry-run` first on a new expert pool to audit checkpoint compatibility, visual policies, and calibration counts before loading weights onto GPUs.
 
 </details>
 
@@ -486,7 +498,7 @@ Supply a shared Base checkpoint, at least two distinct expert checkpoint directo
 
 | Option | Purpose |
 | :--- | :--- |
-| `--baseline` | Required method name or alias from the 17-baseline table above. |
+| `--baseline` | Required method name or alias from the 19-baseline table above. |
 | `--base` | Required path to the shared Base checkpoint. |
 | `--expert NAME=PATH` | Required at least twice (`K ≥ 2`). Associates a unique role with an expert checkpoint. |
 | `--dataset NAME=PATH`, `--data` | Per-expert calibration JSONL for sample-dependent methods. |
@@ -661,9 +673,10 @@ If you use CalibFlow, Uni-merge, or the MergeBench-VL expert suite, please cite 
 Uni-merge builds on the model merging literature and the open-source PyTorch, Hugging Face Transformers, Safetensors, Qwen, and Gemma ecosystems. We warmly thank the authors of the merging methods and community specialist checkpoints integrated here — including **[WePM: Hierarchical Conflict Reconciliation for Unified MLLMs](https://arxiv.org/abs/2611.27365)** (WePocketModel, WeChat AI, Tencent), which serves as a multimodal specialist in our 2B and 4B General-10in1 and DomainMix-16in1 suites. Original method references and implementation provenance are recorded in the backend `UPSTREAM.json` files.
 
 <a id="contact"></a>
+<a id="contact"></a>
 ## 📬 Contact
 
-For questions, research collaboration, or new model/benchmark requests, please open a [GitHub Issue](https://github.com/inclusionAI/Uni-merge/issues) or contact **Yan Hong** at [yanhong.sjtu@gmail.com](mailto:yanhong.sjtu@gmail.com).
+For questions, research collaboration, or new model/benchmark requests, please open a [GitHub Issue](https://github.com/inclusionAI/Uni-merge/issues) or contact **Jun Lan** ([yelan.lj@antgroup.com](mailto:yelan.lj@antgroup.com)) and **Yan Hong** ([yanhong.sjtu@gmail.com](mailto:yanhong.sjtu@gmail.com)).
 
 ## 📄 License
 

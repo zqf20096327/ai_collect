@@ -10,6 +10,7 @@
     <img src="https://img.shields.io/github/v/release/tamtom/phonedive?style=flat-square&label=Android%20release&color=3DDC84" alt="Latest Android release" />
     <img src="https://img.shields.io/badge/Android-11%20or%20later-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 11 or later" />
     <img src="https://img.shields.io/badge/iOS-27%20or%20later-007AFF?style=flat-square&logo=apple&logoColor=white" alt="iOS 27 or later" />
+    <img src="https://img.shields.io/badge/License-GPLv3-blue?style=flat-square" alt="License: GPLv3" />
     <a href="https://github.com/tamtom/phonedive/actions/workflows/build-apk.yml"><img src="https://img.shields.io/github/actions/workflow/status/tamtom/phonedive/build-apk.yml?branch=main&label=Android%20build&style=flat-square" alt="Android build status" /></a>
   </p>
 </div>
@@ -145,4 +146,12 @@ phonedive/
 └── tools/     # Android (dev.sh) and iOS (ios-build.sh, iphone.sh) developer CLI scripts
 ```
 
-See [NOTICE.md](NOTICE.md) for attributions and bundled open-source models.
+## License & Attribution
+
+Created by **Omar Altamimi (عمر التميمي)** — [omartamimi.com](https://omartamimi.com) · [@omartamimi.ai](https://instagram.com/omartamimi.ai).
+
+PhoneDive is licensed under the **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)** with **Section 7(b) Attribution Terms**:
+- If you use, fork, modify, or redistribute PhoneDive (source or compiled Android/iOS builds), you **must credit Omar Altamimi**, link to **[https://github.com/tamtom/phonedive](https://github.com/tamtom/phonedive)**, and keep the in-app **About** screen attribution intact.
+- Any distributed derivative work must also be open-sourced under **GNU GPLv3**.
+
+See [NOTICE.md](NOTICE.md) for full attribution details and bundled open-source components.

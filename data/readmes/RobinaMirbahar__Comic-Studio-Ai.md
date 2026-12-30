@@ -39,23 +39,6 @@ The entire multi-agent orchestration runs as a containerized FastAPI service on 
 
 ---
 
-## 👩‍💻 Created by Robina Mirbahar
-
-<div align="center">
-
-### Google Developer Expert in Machine Learning · Cloud Engineer
-
-[![Twitter](https://img.shields.io/badge/Twitter-@robinamirbahar-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/robinamirbahar)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-robinamirbahar-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/robinamirbahar)
-[![GitHub](https://img.shields.io/badge/GitHub-robinamirbahar-333?style=for-the-badge&logo=github&logoColor=white)](https://github.com/robinamirbahar)
-[![Instagram](https://img.shields.io/badge/Instagram-robinamirbahar-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/robinamirbahar)
-
-</div>
-
-**Robina Mirbahar** is a Google Developer Expert in Machine Learning and Cloud Engineer who built Comic Studio AI from the ground up for the **Gemini Live Agent Challenge**. With deep expertise in multi-agent systems, cloud architecture, and generative AI, Robina designed and implemented every component — from the frontend UI to the backend microservices, from agent coordination logic to deployment on Google Cloud Run.
-
----
-
 ## 📋 Table of Contents
 
 - [✨ Features](#-features)
@@ -125,13 +108,13 @@ The entire multi-agent orchestration runs as a containerized FastAPI service on 
 ### The Creative Pipeline
 
 ```mermaid
-graph LR
+flowchart LR
     A["User Prompt"] --> B["Researcher Agent"]
     B --> C["Script Director"]
-    C --> D["Panel Generator\n(nano-banana)"]
+    C --> D["Panel Generator<br/>(nano-banana)"]
     D --> E["Dialogue Doctor"]
     E --> F["Style Advisor"]
-    F --> G["Imagen\nImage Generation"]
+    F --> G["Imagen<br/>Image Generation"]
     G --> H["PDF / Booklet Export"]
 ```
 
@@ -285,6 +268,8 @@ comic-studio-ai/
 │   ├── api.md
 │   ├── architecture.md
 │   └── deployment.md
+├── tests/
+│   └── test_panel_reconciliation.py  # Panel/dialogue reconciliation unit tests
 ├── main.py                    # FastAPI application
 ├── requirements.txt
 ├── Dockerfile
@@ -436,29 +421,20 @@ For detailed steps, see the [Deployment Guide](docs/deployment.md).
 
 ## 🧪 Testing
 
+Run the offline unit test suite (no live API key required):
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Or with `pytest`:
+
 ```bash
 pip install pytest
 pytest tests/
 ```
 
-The core test verifies the `/generate-story` endpoint returns a valid story structure:
-
-```python
-def test_generate_story():
-    response = client.post("/generate-story", json={
-        "topic": "test",
-        "language": "en",
-        "panels": 4
-    })
-    assert response.status_code == 200
-    story = response.json().get("story", {})
-    assert "title" in story
-    assert "characters" in story
-    assert "plot" in story
-    assert len(story["plot"]) == 4
-```
-
-> **Note:** Tests make real API calls when a valid `GEMINI_API_KEY` is set. To run without cost, mock the API call or set a dummy key and expect an auth error.
+The test suite covers panel/dialogue reconciliation (including duplicate/missing panel numbering edge cases like `1, 2, 2, 4`) with mocked Gemini calls so tests run fast and free.
 
 ---
 
@@ -500,6 +476,8 @@ If Comic Studio AI helps you create something amazing, the best way to support i
 
 Every star genuinely helps — thank you! 🙏
 
+---
+
 ## 🤝 Contributing
 
 Contributions are welcome and appreciated!
@@ -537,7 +515,7 @@ Distributed under the **Apache 2.0 License**. See [`LICENSE`](LICENSE) for detai
 
 ### 🍌 Powered by nano-banana-pro-preview
 
-**Built with 💖 by [Robina Mirbahar](https://github.com/robinamirbahar)**
+**Built with 💖 by [Robina Mirbahar](https://github.com/RobinaMirbahar)**<br/>
 *Google Developer Expert in Machine Learning · Cloud Engineer*
 
 > *"Turning 🐭 mouse on road into 🎨 comic magic!"*
@@ -551,7 +529,8 @@ Distributed under the **Apache 2.0 License**. See [`LICENSE`](LICENSE) for detai
 
 ---
 
-⭐ **Star this repo if you found it useful!**
-🐛 **Found a bug? [Report it here](https://github.com/RobinaMirbahar/Comic-Studio-Ai/issues)**
+⭐ **Star this repo if you found it useful!**<br/>
+🐛 **Found a bug? [Report it here](https://github.com/RobinaMirbahar/Comic-Studio-Ai/issues)**<br/>
+🍌 **Check out the new Nano Banana project: [embroidery-samurai-nano-banana-veo](https://github.com/RobinaMirbahar/embroidery-samurai-nano-banana-veo)**
 
 </div>

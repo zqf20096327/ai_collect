@@ -28,6 +28,14 @@ curl -fsSL https://raw.githubusercontent.com/fainir/most-capable-agent-system-pr
 
 Then fill in its last section: your commands, what not to touch, and what is done differently in your project. Codex, Cursor and [Claude Code 2.1.277 or later](https://code.claude.com/docs/en/memory#agents-md) read `AGENTS.md` by themselves. If the project also has a `CLAUDE.md`, add the line `@AGENTS.md` to it.
 
+### CLAUDE.md and AGENTS.md templates
+
+The short version says how to work. These say what your agent has to know about your project. Copy one and change the names:
+
+- [Empty CLAUDE.md template](templates/claude-md-template.md), and what belongs in it
+- Filled in for [Python](templates/claude-md-python.md), [React and TypeScript](templates/claude-md-react-typescript.md), [Next.js](templates/claude-md-nextjs.md), [Java and Spring Boot](templates/claude-md-java-spring-boot.md), [Go](templates/claude-md-golang.md) and [C# and .NET](templates/claude-md-csharp-dotnet.md)
+- [Does Claude Code read AGENTS.md?](docs/does-claude-code-read-agents-md.md)
+
 ### Your first task
 
 New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md) as its first task and check the three rows it should return.
@@ -45,6 +53,7 @@ New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md
 
 - **Want it ready-made?** [agent-harness](https://github.com/fainir/agent-harness) has the same operating rules as installable skills and hooks for Claude Code and Codex.
 - **Does your agent stop before the work is done?** [flipback](https://github.com/fainir/flipback) is a free Claude Code plugin that notices and sends it back to finish.
+- **Did your agent build a website or an app?** [Vibe coding security checklist](https://betterloopai.com/vibe-coding-security-checklist?utm_source=github&utm_medium=readme&utm_campaign=mcasp-checklist): 20 checks to run before strangers use it, with commands to copy and a prompt your agent can work through. It is a page of Betterloop, my website checker, and the commands need no account.
 - **Want someone to set it up with you?** [Ask for a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request) for one repository. You get a suggested workflow and a way to check the result, and we agree on scope and price before any work.
 - **Want practice tasks?** [Small exercises with a check at the end](examples/README.md), from SQL counts to form retries.
 
@@ -65,7 +74,7 @@ New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md
 | --- | --- | --- |
 | **First message** (recommended) | Paste it as the first message of a fresh session. From a saved file: `claude "$(cat prompt.md)"` or `codex "$(cat prompt.md)"`. | Simplest, and works in any agent. It is a one-time bootstrap: the prompt tells the agent to write a short operating summary and project files, and those carry the work into later sessions. |
 | **System prompt** | Claude Code: `claude --append-system-prompt-file prompt.md`. Agent SDK or API: pass it as the system prompt. | Stays in force for the whole session, but is sent with every request. In Claude Code, use `--append-system-prompt-file` rather than `--system-prompt-file`, which replaces Claude Code's built-in instructions. |
-| **Instructions file** (`CLAUDE.md` or `AGENTS.md`) | Use the [short version](#the-short-version). | Loaded into every session, so it should be short. Claude Code suggests keeping `CLAUDE.md` under 200 lines and warns when it is over 40,000 characters. Codex reads only the first 32 KiB of `AGENTS.md` by default. The full prompt is about 108 KiB. If you still want all of it there, raise `project_doc_max_bytes` (for example to `131072`) in `~/.codex/config.toml`, and keep a copy elsewhere, because the prompt tells the agent to write its own `AGENTS.md`. |
+| **Instructions file** (`CLAUDE.md` or `AGENTS.md`) | Use the [short version](#the-short-version). | Loaded into every session, so it should be short. Claude Code suggests keeping `CLAUDE.md` under 200 lines and warns when it is over 40,000 characters. Codex reads only the first 32 KiB of `AGENTS.md` by default. The full prompt is about 109 KiB. If you still want all of it there, raise `project_doc_max_bytes` (for example to `131072`) in `~/.codex/config.toml`, and keep a copy elsewhere, because the prompt tells the agent to write its own `AGENTS.md`. |
 
 ### Harness wrapper or from scratch
 
@@ -78,7 +87,7 @@ To choose, add a line after the prompt, for example `Use harness-wrapper mode ar
 
 ## What to expect
 
-- **It is long.** About 2,950 lines, 16,800 words, and 111,000 characters: roughly 23,000 tokens with OpenAI's tokenizers (measured with `tiktoken`), and other tokenizers, such as Claude's, may count more. That fits easily in a modern context window, but as a system prompt or instructions file it is sent with every request (prompt caching helps).
+- **It is long.** About 2,950 lines, 16,900 words, and 112,000 characters: roughly 23,000 tokens with OpenAI's tokenizers (measured with `tiktoken`), and other tokenizers, such as Claude's, may count more. That fits easily in a modern context window, but as a system prompt or instructions file it is sent with every request (prompt caching helps).
 - **It builds instead of chatting.** The prompt treats an architecture essay without real files as failure. Expect the agent to inspect the workspace, ask a short batch of questions, and then write files: an operating summary for itself, a capability matrix, an implementation contract, planning files, and the `now`, `next`, `blocked`, `improve`, and `recurring` queues. Then it starts on the first milestone.
 - **It is a multi-component system.** Over time the agent works toward a control plane, workers, a task graph engine, layered memory, model routing, approvals and budgets, evals, and a self-improvement loop. Expect many files, long sessions, and real token spend.
 - **It keeps going.** Its stopping rules say to continue until the current milestone is implemented and verified, a real blocker needs you, or you pause or redirect it.
@@ -400,6 +409,7 @@ This leads to several hard conclusions:
 - Retries are not enough when the workflow can send email, create tickets, trigger deploys, post messages, file expenses, or modify business records
 - Every side-effecting action should carry an idempotency key, effect identity, and replay policy
 - The system should record whether the effect was attempted, committed, retried, compensated, or intentionally skipped
+- When the outcome is unknown, for example after a timeout, look up what was saved or sent before trying again
 
 17. Multi-step external workflows need compensating actions.
 - If a workflow mutates multiple systems, the harness should record compensating actions or rollback paths for each forward action
@@ -433,6 +443,9 @@ This leads to several hard conclusions:
 23. Browser automation needs its own reliability stack.
 - Prefer named browser actions over one-off DOM scripts
 - Observe before acting
+- Press controls the way a person does, by position. A click from a script works even when another element covers the button
+- After every press, read the state that should have changed. A tool that answers “clicked” has proved nothing
+- Test at 320 pixels wide and on both sides of every breakpoint, where layouts break
 - Reuse auth and sessions safely
 - Capture screenshots and DOM evidence before and after risky actions
 - Use selector healing, action caching, and preview-before-commit where possible
@@ -2452,6 +2465,7 @@ Possible verification methods include:
 - human approval
 
 No task should be marked complete solely because the agent says so.
+Check through the path a real user takes. A shortcut, such as calling the function or clicking from a script, can pass while the user is blocked.
 
 RELIABILITY AND SAFETY
 
@@ -2731,25 +2745,4 @@ Treat these as optional expansions after the core system is stable. Do not add t
 
 RESEARCH-INFORMED SYSTEMS TO STUDY AND STEAL FROM
 
-The following references were selected from primary sources current as of March 28, 2026. They are not here because they are popular tools. They are here because they publicly demonstrate architecture that matters for building a serious self-improving agent system.
-
-Do not cargo-cult them. Extract structural patterns and adapt them to the runtime you actually have.
-
-Selection rule:
-- include systems that reveal durable execution, workflows, typed contracts, memory, evaluation, serving, protocols, or traceability
-- exclude systems that are mainly wrappers, generic chat products, or UI shells without strong public architecture
-
-OPEN SOURCE ARCHITECTURE REFERENCES
-
-- LangGraph
-  - Learn from its graph-based orchestration model, durable execution, checkpointing, human-in-the-loop state inspection, long-running workflows, memory, and trace/debug orientation.
-  - Steal the idea that agent control flow should often be explicit, resumable, and inspectable rather than hidden in one giant conversational loop.
-  - Source: https://github.com/langchain-ai/langgraph
-
-- Letta
-  - Learn from memory-first stateful agents, durable agent identity, explicit memory blocks, and treating agents as persistent entities rather than disposable chat sessions.
-  - Steal the idea that long-lived agents should have first-class state and memory primitives instead of depending on ever-growing conversation transcripts.
-  - Source: https://github.com/letta-ai/letta
-
-- Microsoft AutoGen
-  - Learn from its layered architecture: low-level event-driven core, higher-level chat abstractions, extension layer, local and distributed runtime
+The

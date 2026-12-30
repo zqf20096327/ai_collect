@@ -60,11 +60,24 @@ replaced, not stacked. A reply that won't fit is refused, never clipped.
 An old file loads unchanged. Its first rewrite gets `unknown` if the library
 cannot account for its origin; so does a save for a prepare without a source
 record. On a successful retry of such an old prepare, the original prompt can
-still give the full cap: follow `prose_max_chars` for what fits now.
+still give the full cap: follow `prose_max_chars` for what fits now. With a
+memory file on disk the retry is refused instead: save the first reply with
+its token and prepare id.
 `unknown` stays through subsequent rewrites, alongside any newly
 identified classes. There is no expiry or review that clears it.
-Upgrade **all writers**: older writers, raw `Store.save_continuity`,
-manual edits and restoring an old version can all bypass the mark. The marked
+A JSON import marks an episode of `operator` origin as `operator-claim` in
+the wrap and notice, **not** `operator`. That means the file claims that
+origin, not that anyone verified it. For old exports without an origin, an
+`operator` trust label gives the same warning. A further JSON export carries
+it as `operator_claim: true`. It can appear alongside `tool` or `external`.
+The warning grants nothing: trust and origin still come in at `agent` or
+lower. Anyone can add a label or leave one out. Decide whether to trust the
+source separately, before importing.
+
+Upgrade **all writers and exporters**: older versions can read past this
+warning without showing or exporting it. Re-importing a file does not add
+missing warnings to episodes already present. Raw `Store.save_continuity`,
+manual edits and restoring an old version can also bypass the mark. The marked
 prompt has not been benchmarked. The original prompt and output format remain
 for agent-only steps starting empty or from a known agent-only wrap.
 
@@ -116,6 +129,8 @@ store.close()
 ```
 
 `run_model` is yours to write; anneal-memory has no model client. The [library quickstart](https://github.com/phillipclapham/anneal-memory/blob/main/docs/library-quickstart.md) has one for the Anthropic SDK. A store made by `anneal-memory init` requires the baton (below), and a library caller on such a store gets `"downgraded"` unless it passes `session_id=` to both calls; a store opened with `Store(...)` directly has no such requirement.
+
+Keep a `Store` on the thread that opened it. Most calls from another thread fail ("SQLite objects created in a thread can only be used in that same thread"), and the few that don't reach the database change the store for both threads. In a threaded host (a web server's worker pool, a framework that runs tools in threads), open one `Store` per thread on the same path; on Windows let only one of them write at a time (see [Windows](#windows)).
 
 ### CLI
 

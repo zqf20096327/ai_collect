@@ -337,3 +337,9 @@ uv run pytest -v
 ## License
 
 Licensed under the [Apache License, Version 2.0](https://github.com/littleshell112/MemDock/blob/main/LICENSE).
+
+## Related Projects
+
+- [**enterprise-agent-skills**](https://github.com/littleshell112/enterprise-agent-skills) — 14 sanitized, MIT-licensed Agent Skills for enterprise presales, bidding/procurement, solution proposals, DOCX/PPT delivery, testing, and PMBOK workflows.
+- [**workbuddy-auto-checkin**](https://github.com/littleshell112/workbuddy-auto-checkin) — Zero-dependency Windows auto daily check-in for Tencent WorkBuddy via local named-pipe IPC with mutual HMAC-SHA256 authentication.
+

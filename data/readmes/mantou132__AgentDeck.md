@@ -72,6 +72,7 @@ flowchart LR
 
 ## Guides
 
+- [Session settings](docs/session-settings.md) — choose a model before sending and change settings for one session.
 - [Built-in skills & Mini Apps](docs/skills.md) — display cards, workflow skills, and agent compatibility.
 - [Agent login & authentication](docs/agent-login.md) — remote sign-in from the app and CLI login/logout.
 - [Cloud & headless setup](docs/cloud-setup.md) — running `agentdeckd` on a Linux server or VM.
@@ -116,6 +117,8 @@ To upgrade an npm install, run `agentdeckd stop`, then `npm install -g agentdeck
 Run `agentdeckd --help` for flags (`--pairing-id`, `--relay-url`, `--features`, `--agents`) and subcommands. When using a custom relay (`agentdeckd restart --relay-url wss://...`), scan the QR code from `agentdeckd pair` so the app picks up the relay URL (typing the Pairing ID manually uses the default relay).
 
 To call `browser4agent` directly, pass its arguments after `--`, e.g. `agentdeckd browser -- --tool list_tabs`; the daemon reuses an installed copy or downloads one, runs it once, and returns its exit code.
+
+On PowerShell, an unquoted `--` is consumed by Windows PowerShell 5.1, and by PowerShell 7.3+'s default `Windows` mode when `agentdeckd` resolves to a `.cmd` shim (such as an npm global install). Quote the separator (`agentdeckd browser '--' --setup mcp`), use the stop-parsing token (`agentdeckd browser --% -- --setup mcp`), or on PowerShell 7.3+ set `$PSNativeCommandArgumentPassing = 'Standard'`; calling `agentdeckd.exe` directly also works with the default `Windows` mode.
 
 To add an agent from the [ACP registry](https://agentclientprotocol.com/registry) or a custom command:
 

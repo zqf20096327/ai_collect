@@ -75,7 +75,7 @@ If you find this work useful, please cite the relevant paper:
   ```bibtex
   @misc{lyu2026marachain,
         title={Mara Chain: Rethinking Failure as a Stepping Stone for AI System Auto-Evolution},
-        author={Yubin Lyu and Fu Li and Jiawei Fei and Yang Zhao and Weixing Mei and Yinan Wu},
+        author={Yubin Lyu and Fu Li and Jiawei Fei and Yang Zhao and Zhaoxi Zhang and Weikang Li and Weixing Mei and Yinan Wu},
         year={2026},
         eprint={2609.35855},
         archivePrefix={arXiv},

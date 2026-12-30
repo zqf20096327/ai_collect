@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Compose_Ready-0db7ed?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
 
-**面向 Google Colab GPU 算力实例的多账号并发调度、按机器独立自检、大语言/生图/生视频多模态异构部署、统一 OpenAI 路由网关、按账号 CU 算力止损保护、双保险保活与全链路可观测网页控制台（v6.4）**
+**面向 Google Colab GPU 算力实例的多账号并发调度、按机器独立自检、大语言/生图/生视频多模态异构部署、统一 OpenAI 路由网关、按账号 CU 算力止损保护、两级阶段耗时持久化统计、双保险保活与全链路可观测网页控制台（v6.6）**
 
 如果这个控制台帮你省下了守着抢卡和防回收的时间，欢迎点一颗 ⭐ **Star** 支持开源！
 
@@ -31,24 +31,25 @@
 - **原生 Google Drive API v3 缓存加速（零 `rclone` 入 Colab）**：本地容器仅提取短效 `access_token` 与文件清单，远端 Colab 容器纯 `curl` 直连 Drive API v3 拉取与后台异步回传模型缓存，不在 Colab 内安装或运行 `rclone`。
 - **双保险保活、已有实例纳管与热重启零释放**：支持内核 `colab exec` + 短命 CUDA 微计算双保险保活；自动识别云端已有或未纳管 `[?]` 孤儿实例，支持逐台接管保活、复用部署或止损释放；控制台热重启可无感接管运行中实例，并实时统计本轮算力消耗。
 - **按账号算力（CU）自动止损与定时启停**：支持设置「本轮最大消耗 CU 上限」与「账号最低剩余 CU 保底」，提供按账号隔离的前置开抢拦截、后台每 15 秒监测与二次强制实时复查余额防误杀机制，命中即精准停止并释放触发账号对应显卡（不误杀其他余额充裕账号）并推送 Webhook。
-- **底部可拖动灵动岛 + 安全纵深防御**：不遮挡背景页的悬浮状态岛（支持自由拖动、位置记忆、定时自动展开、快捷复制入口与实时保活心跳）；内置白名单路由、写接口同源校验、控制台令牌（`COLAB_CONSOLE_AUTH_TOKEN`）、同端口 `/v1` Fail-Closed 鉴权、Webhook 防内网 SSRF、前后端统一日志脱敏与非 root 容器运行。
+- **两级阶段耗时追踪、SQLite 历史持久化与可配置 TTL 清理（v6.6）**：机器卡片 3 步进度条定格前序阶段耗时并支持展开 5 个部署子阶段（配置上传 / 环境依赖 / 权重拉取 / 引擎准备 / 显存探活）甘特明细，自动扣除手动暂停时长；零新增依赖基于 Python 标准库 SQLite `WAL`（`private/acquire-history.db`、`0600` 权限）跨重启持久化每轮记录，提供独立「抢占耗时历史」弹窗（按机型均值与上线率对比、筛选分页、脱敏 JSON 导出）、可配置保留天数/条数上限（默认 30 天 / 1000 条）与 `dry_run` 清理预演（强制保护运行中活跃记录）。
+- **手机端 Apple HIG（iOS）原生适配与底部可拖动灵动岛（v6.5）**：移动端（`<= 768px`）提供 4-Tab 互斥分舱（算力 / 日志 / 网关 / 账号）、悬浮毛玻璃底栏与浅/深双主题高对比适配；桌面端不遮挡背景页的悬浮状态岛支持自由拖动、位置记忆、定时自动展开、快捷复制入口与实时保活心跳；内置白名单路由、写接口同源校验、控制台令牌（`COLAB_CONSOLE_AUTH_TOKEN`）、同端口 `/v1` Fail-Closed 鉴权、Webhook 防内网 SSRF、前后端统一日志脱敏与非 root 容器运行。
 - **在线版本检测与安全远程热更新**：后台定时检查 GitHub Releases 新版本，在顶栏与顶部横幅主动提醒；支持网页一键（或开启空闲自动）拉取官方归档、执行路径安全校验与语法预检、自动备份旧版并完成**不释放运行中 GPU 的原地热重启**，失败自动回滚。
 
 ---
 
 ## 界面预览
 
-> 以下截图均由本地全脱敏演示环境生成（示例节点 ID `m-s-demo00000001`、示例余额与公开模型名称，不含任何真实账号、域名、IP 或密钥）。
+> 以下截图均由本地全脱敏演示环境基于 `v6.6.0` 实时采集（示例节点 ID `m-s-demo00000001` / `m-s-demo00000002`、示例邮箱与余额、公开模型名称，不含任何真实账号、域名、IP 或密钥）。
 
 <div align="center">
-  <img src="docs/images/dashboard-dark-island.png" alt="主控驾驶舱与展开灵动状态岛" width="92%" /><br />
-  <sub><b>运行态主驾驶舱 + 悬浮灵动状态岛</b>：云端实例纳管、实时计时、CU 消耗、双保险保活心跳与一键复制入口</sub>
+  <img src="docs/images/dashboard-dark-island.png" alt="主控驾驶舱（深色主题）与展开灵动状态岛" width="92%" /><br />
+  <sub><b>运行态主驾驶舱（深色）+ 展开悬浮灵动状态岛</b>：集群指挥条、双账号独立算力红线、实时计时、CU 消耗、双保险保活心跳与统一路由快捷复制</sub>
 </div>
 
 <br />
 
 <details>
-<summary>点击展开查看更多界面截图（浅色模式 / 模型显存匹配 / CU 止损设置 / 在线热更新 / 手机端适配）</summary>
+<summary>点击展开查看更多界面截图（浅色模式 / 抢占耗时历史 / 显存严格匹配 / 按账号 CU 止损 / 在线热更新 / 手机端 Apple HIG 适配）</summary>
 
 <br />
 
@@ -56,27 +57,31 @@
   <tr>
     <td align="center" width="50%">
       <img src="docs/images/dashboard-light.png" alt="主控驾驶舱（浅色主题）" /><br />
-      <sub><b>主控驾驶舱（浅色）</b>：云端实例接管、多机任务编排与底部悬浮胶囊</sub>
+      <sub><b>主控驾驶舱（浅色）</b>：集群指挥条、按账号算力与策略卡、共享资源与多机任务编排</sub>
     </td>
+    <td align="center" width="50%">
+      <img src="docs/images/timing-history-modal.png" alt="抢占耗时历史与 5 步部署子阶段甘特明细" /><br />
+      <sub><b>抢占耗时历史（v6.6）</b>：SQLite WAL 持久化、按机型均值与上线率对比、5 步部署子阶段甘特明细</sub>
+    </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <img src="docs/images/config-drawer.png" alt="模型与显卡显存严格匹配抽屉" /><br />
-      <sub><b>模型与显卡配置抽屉</b>：6 机型显存水位核算与免排队复用部署</sub>
+      <sub><b>模型与显卡配置抽屉</b>：6 机型显存水位严格核算、自动禁选显存不足机型与错峰轮转提示</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/settings-cu-guard.png" alt="高级设置与按账号 CU 算力自动止损保护" /><br />
+      <sub><b>设置中心 · 按账号 CU 止损</b>：多账号独立最低剩余保底、本轮限耗上限与每日定时自动开抢</sub>
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <img src="docs/images/settings-cu-guard.png" alt="设置中心与 CU 算力自动止损保护" /><br />
-      <sub><b>设置中心 · CU 算力止损</b>：最大消耗上限、最低剩余保底与定时停止策略</sub>
-    </td>
     <td align="center" width="50%">
       <img src="docs/images/update-modal.png" alt="在线版本检测与安全远程热更新弹窗" /><br />
-      <sub><b>在线版本检查与热更新</b>：格式化发布说明与不释放 GPU 的原地热重启</sub>
+      <sub><b>在线版本检查与热更新</b>：格式化发布说明与不释放运行中 GPU 的原地热重启</sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <img src="docs/images/mobile-dashboard.png" alt="手机端原生 4-Tab 自适应" width="260" /><br />
-      <sub><b>手机端（390px）原生适配</b>：底部 4-Tab 导航与零横向溢出卡片</sub>
+    <td align="center" width="50%">
+      <img src="docs/images/mobile-dashboard.png" alt="手机端 Apple HIG 原生 4-Tab 自适应" width="230" /><br />
+      <sub><b>手机端（390px）Apple HIG 适配</b>：底部 4-Tab 悬浮毛玻璃导航、灵动胶囊与零横向溢出卡片</sub>
     </td>
   </tr>
 </table>
@@ -234,9 +239,13 @@ COLAB_TRUST_PROXY_HEADERS=1
 3. **抢卡一直提示 `NO_RUNTIMES` 或 `HTTP 429`？**
    `NO_RUNTIMES` 表示所选 GPU 机型当前区域暂时缺货，建议在机型池多勾选兼容机型（如同时勾选 `G4`、`H100`、`A100-80GB`）；出现 `429` 时调度器会自动触发进程间限流与指数退避，无需手动狂点重启。
 4. **反代控制台后访问 `https://<域名>/v1/models` 返回 `401` 或地址仍显示 `:18080`？**
-   - 返回 `401`：确认请求头携带 `Authorization: Bearer <API_TOKEN>`，且已在网页向导或 `ninfer.env` 中配置 `API_TOKEN`；
+   - 返回 **JSON `401`**：确认请求头携带真实 `Authorization: Bearer <API_TOKEN>`（注意替换 `<API_TOKEN>` 占位符），且已在网页向导或 `ninfer.env` 中配置 `API_TOKEN`；
+   - 返回 **Nginx 原生 HTML `401 Authorization Required`**：说明请求在到达后端前就被 VPS 的 Nginx `if ($api_authed = 0)` 拦截，请核对 VPS Nginx 站点配置中的 `YOUR_API_TOKEN` 是否与控制台 `API_TOKEN` 完全一致，并执行 `sudo nginx -t && sudo systemctl reload nginx`；
    - 地址仍显示 `:18080`：确认 Nginx 已传递 `X-Forwarded-Proto` 与 `X-Forwarded-Host`，并在 `.env` 中开启 `COLAB_TRUST_PROXY_HEADERS=1`。
-5. **如何复用已经在 Colab 运行中的机器，避免重新抢卡？**
+5. **调用 `POST /v1/videos` 报 `400 body.prompt: Field required` 或生成的视频只有 1 帧？**
+   - vLLM-Omni 按 OpenAI Videos API 规范要求使用 `multipart/form-data`（`curl -F`），不能直接发送 `Content-Type: application/json`（通过控制台统一多模态网关 `:18080` 转发时已自动兼容 JSON 转表单，直连 VPS 单机隧道时请使用 `curl -F`）；
+   - Wan2.2 等视频模型默认不传帧数参数时可能仅输出 `1` 帧，请显式传入 `-F "width=832" -F "height=480" -F "num_frames=33" -F "fps=16"`（`num_frames` 需满足 `4k+1`，如 `33` / `49` / `81`）。
+6. **如何复用已经在 Colab 运行中的机器，避免重新抢卡？**
    只要云端存在运行中的 Colab 实例，控制台会自动弹出 **「云端已有实例」** 面板，可直接对单台实例执行 **接管保活**、**复用部署新模型** 或 **一键释放止损**。
 
 ---
@@ -276,20 +285,21 @@ bash scripts/check.sh --fast
 ```text
 colab-gpu-console/
 ├── app/
-│   ├── server.py               纯标准库 HTTP 服务、按机器前置门禁、网页向导 API、同端口 /v1 代理与安全防护
+│   ├── server.py               纯标准库 HTTP 服务、按机器前置门禁、网页向导 API、历史接口与同端口 /v1 代理
 │   ├── account_pool.py         多账号隔离沙箱、原子凭据管理与 1 账号 1 机准入状态存储
+│   ├── timing_history.py       纯标准库 SQLite WAL 阶段耗时持久化、双源部署子阶段解析与 TTL 自动清理引擎
 │   ├── gateway.py              单端口统一 OpenAI 模型路由网关（按 model 路由与同名轮询负载均衡）
 │   ├── updater.py              在线版本检测（GitHub Releases）、归档安全校验与原地热更新回滚引擎
 │   └── model_catalog.py        6 机型显存匹配、Drive 异步索引扫描与 Hugging Face 公开检索
 ├── web/
-│   └── index.html              单页控制台前端（集群指挥条、共享资源区、按机器就绪检查、多机编排与灵动岛）
+│   └── index.html              单页控制台前端（集群指挥条、机器卡两级耗时、耗时历史弹窗、iOS 移动端与灵动岛）
 ├── scripts/
 │   ├── check.sh                一键全量校验脚本（语法、契约守卫与全量单元测试，对齐 CI）
 │   ├── dev-local.sh            本地完全隔离调试脚本（独立端口与 ./private-dev 沙箱）
 │   └── ninfer/                 抢卡、统一部署、原生 Drive API 缓存、多槽调度、上下文兼容代理与保活脚本
 ├── docs/
 │   ├── images/                 脱敏展示截图（桌面深浅色、配置抽屉、CU 止损设置、热更新弹窗与移动端）
-│   ├── architecture.md         v6.2 系统架构、统一路由、缓存与保活机制深度说明
+│   ├── architecture.md         v6.6 系统架构、统一路由、缓存、保活与阶段耗时持久化机制深度说明
 │   └── nginx-proxy.conf.example 通用 Nginx 反代模板（含同域名 /v1 直连与 VPS+FRP 双方案）
 ├── tests/                      主服务端、网关、前端状态机与安全回归测试
 ├── Dockerfile                  非 root + tini + 校验版 rclone 镜像构建定义

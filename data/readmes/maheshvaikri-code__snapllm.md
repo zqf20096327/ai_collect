@@ -55,14 +55,16 @@ with a role, limits and a usage report. Everything can be set up in the web UI.
 
 ```mermaid
 flowchart LR
-    apps["Apps and SDKs<br/>OpenAI, Anthropic, Claude Code"] --> access
+    apps["Apps and SDKs<br/>OpenAI, Anthropic, Claude Code"] -- "https, with your certificate" --> access
     agents["Programs that use tools (MCP)<br/>Claude Code, your agents"] --> access
     ui["Web UI"] --> access
     login["Company accounts<br/>Google, Entra, Okta, Keycloak"] -. "sign in" .-> ui
     prom["Prometheus"] --> access
 
     subgraph snap["SnapLLM"]
-        access["Access<br/>keys, teams, roles, limits, budgets"] --> routes["Routes<br/>in order, overflow, share"]
+        batch["Batches<br/>large files, chats go first"] --> routes
+        access --> batch
+        access["Access<br/>keys, teams, roles, limits, budgets"] --> routes["Routes<br/>in order, overflow, share,<br/>cheapest, fastest, by percent"]
         access --> records["Usage, audit log, metrics"]
         routes --> guard["Guardrails<br/>mask or refuse secrets"]
         records --> alerts["Alerts<br/>limits, servers, errors, wrong keys"]
@@ -73,9 +75,10 @@ flowchart LR
     end
 
     alerts -. "signed webhooks" .-> chatapps["Slack, Discord, Teams,<br/>your program"]
+    records -. "audit log, if on" .-> siem["Splunk, Elasticsearch,<br/>Grafana Loki"]
     records -. "traces, if on" .-> tools["Jaeger, Grafana,<br/>OpenTelemetry"]
     toolgate --> mcp["MCP servers<br/>files, calendars, databases"]
-    engine --> hw["Your GPU or CPU<br/>CUDA, Metal"]
+    engine --> hw["Your GPU or CPU<br/>CUDA, Metal, Vulkan, ROCm"]
     connect --> net["Your network<br/>vLLM, SGLang, Ollama, SnapLLM"]
     connect -. "only if allowed" .-> cloud["Cloud providers<br/>OpenAI, OpenRouter, Mistral, Groq"]
 ```
@@ -101,7 +104,7 @@ until an admin allows them.
 | **Several models loaded** | Each request names its model. Changing between loaded models does not reload them |
 | **Several chats at once** (new) | Chats with the same model are computed together, 4 by default |
 | **Conversations stay in memory** | A follow-up reads only the new message. Several conversations per model, and also with Qwen3.5, LFM2 and Mamba (new) |
-| **Uses your hardware** | NVIDIA GPUs with CUDA, Apple Silicon with Metal, or the CPU. A chat model that does not fit into GPU memory runs partly on the CPU |
+| **Uses your hardware** | NVIDIA GPUs with CUDA, GPUs of AMD and Intel with Vulkan (new) or ROCm (new, AMD on Linux), Apple Silicon with Metal, or the CPU. A chat model that does not fit into GPU memory runs partly on the CPU |
 | **Long documents** | Read a document once, save it, and ask about it later, even after a restart |
 | **Text, vision, images** | GGUF chat models, vision models, and Stable Diffusion |
 | **Pictures in chats** (new) | Paste or drop a picture into a chat and ask about it. [Details](DEVELOPER_GUIDE.md#pictures-in-chats) |
@@ -112,6 +115,7 @@ until an admin allows them.
 | Feature | What it does |
 |---------|--------------|
 | **Tools for models** (new) | Connect MCP servers for files, calendars or databases. In Chat you allow each call; programs such as Claude Code use one address for all tools. [Details](DEVELOPER_GUIDE.md#tools-from-mcp-servers) |
+| **Large files in the background** (new) | Up to 50,000 requests in one file, answered while nobody chats, also after a restart. Works like the Batch API of OpenAI, with local models, connected servers and allowed providers. [Details](DEVELOPER_GUIDE.md#batches) |
 | **OpenAI API** | `/v1/chat/completions` with streaming. Tool calls, `stop` and `max_completion_tokens` (new) |
 | **Responses API** (new) | `/v1/responses`, the newer format of OpenAI, with streaming, reasoning, tools and JSON. [Details](DEVELOPER_GUIDE.md#responses-api) |
 | **Suggestions for editors** (new) | `/v1/completions` goes on with a text, or fills the gap at the cursor with a code model. [Details](DEVELOPER_GUIDE.md#completions-for-editors) |
@@ -127,6 +131,8 @@ until an admin allows them.
 | **API description** (new) | An [OpenAPI file](docs/openapi.json) for Postman, client generators and other tools. Tests compare it with the real replies |
 | **Anthropic API** | `/v1/messages`, also for Claude Code. Separate blocks for tools and thinking when streaming (new) |
 | **Routes** (new) | A name such as `fast` stands for a list of models. If one fails, the next one answers |
+| **Cheapest or fastest** (new) | A route picks the model with the lowest price, or the one with the quickest replies lately. SnapLLM measures them itself. [Details](DEVELOPER_GUIDE.md#model-routes) |
+| **Trying a new model** (new) | A route splits new conversations by percent, for example 90% to your current model and 10% to a new one. A conversation stays with its model. [Details](DEVELOPER_GUIDE.md#trying-a-new-model) |
 | **Sharing load** (new) | A route spreads chats over several servers and keeps each conversation where it is in memory |
 | **Other servers** (new) | Models of vLLM, SGLang, Ollama or another SnapLLM as `server/model` |
 | **Cloud providers** (new) | Paid models with prices, monthly budgets, and a permission for each key |
@@ -140,13 +146,19 @@ until an admin allows them.
 | **Guardrails** (new) | Masks API keys, card numbers, email addresses or your own words before a model in the cloud gets a request, or refuses it. [Details](DEVELOPER_GUIDE.md#guardrails) |
 | **Alerts** (new) | Slack, Discord, Microsoft Teams or your own program hears when a budget is nearly used, a server stops answering, or wrong keys are tried |
 | **API keys with roles** (new) | User, viewer, operator or admin. Limits for models, requests, tokens and costs |
+| **Keys that end** (new) | An API key can expire, work only from your own network, and get a new secret while apps still use the old one. [Details](DEVELOPER_GUIDE.md#keys-that-end-and-where-they-work) |
 | **Single sign-on** (new) | People use their Google, Microsoft Entra, Okta or Keycloak account in the web UI. Groups can decide the role |
+| **Access ends at once** (new) | Okta, Microsoft Entra and others report who has left (SCIM). The person then loses all sessions and personal keys, and their batches wait. [Details](DEVELOPER_GUIDE.md#when-somebody-leaves-scim) |
+| **Personal keys** (new) | People who sign in make their own keys for editors and scripts. All keys of a person share the limits of that person, and stop when the person is blocked. [Details](DEVELOPER_GUIDE.md#personal-api-keys) |
 | **Usage report** (new) | Requests, tokens and costs per day, key and model, also as CSV. Chat texts are not stored |
-| **Audit log** (new) | Who changed what, and attempts with wrong keys |
+| **Audit log** (new) | Who changed what, and attempts with wrong keys. Search it, export it as CSV, and check whether somebody changed the log itself. [Details](DEVELOPER_GUIDE.md#audit-log) |
+| **Copies of the audit log** (new) | Each new entry goes to Splunk, Elasticsearch, Grafana Loki, OpenTelemetry or your own program. While that is away, entries wait, also over a restart. [Details](DEVELOPER_GUIDE.md#copies-in-another-place) |
 | **Monitoring** (new) | Metrics for Prometheus, with [alerts to start from](docs/monitoring) |
 | **Traces** (new) | Jaeger, Grafana and other tools with OpenTelemetry show how long each request took and which models were tried, without prompts and replies. [Details](DEVELOPER_GUIDE.md#traces) |
-| **Encryption** (new) | Documents, contexts and the keys of other servers are stored encrypted. Backups are encrypted with a passphrase |
+| **HTTPS without a proxy** (new) | Give SnapLLM a certificate, and chats and keys are encrypted on the network. Renewed certificates are used without a restart, and an alert comes before one expires. [Details](DEVELOPER_GUIDE.md#https) |
+| **Encryption of stored data** (new) | Documents, contexts and the keys of other servers are stored encrypted. Backups are encrypted with a passphrase |
 | **Safe upgrades** (new) | Copies your settings before a new version uses them. [You can go back](docs/UPGRADING.md) |
+| **Reliable start and stop** (new) | One server for each port: a second one stops at once and says why. Stopping the background server never ends another program, also after a crash |
 | **Verifiable downloads** (new) | Checksums, a list of all parts, and a signed proof of origin with each release |
 | **Careful defaults** | Listens only on your own computer. An API key is required in a network |
 
@@ -161,23 +173,26 @@ until an admin allows them.
 
 ### Good to Know
 
-- `https://` connections to other servers and login providers work in the Docker images. Other builds need
-  OpenSSL 3 and `-DSNAPLLM_HTTPS=ON`.
+- `https://`, both to other servers and login providers and for SnapLLM itself, works in the downloads and the Docker images.
+  [Your own build](DEVELOPER_GUIDE.md#https-in-your-own-build) needs OpenSSL 3; the script for NVIDIA downloads does not include it.
 - SnapLLM does not split one model over several computers. vLLM and SGLang can do that;
   connect them as a server.
 - Connected servers answer chats, also with pictures, compute embeddings, rank texts, and handle speech. Creating
-  pictures, batches and contexts use local models.
+  pictures, the prompt list on the Batch page (not its large files) and contexts use local models.
 - Pictures in chats were tested with SmolVLM on a Mac and with simulated servers, not yet on NVIDIA GPUs. A local
   vision model answers one chat at a time and reads the whole chat again for each message. Guardrails cannot check
   what a picture shows.
 - Speech was tested on a Mac and with simulated servers, not yet on NVIDIA GPUs. Cloud providers are not used for
   it, because SnapLLM could not count their costs. Guardrails cannot check what is said in a recording.
+- Batches were tested with a local model, simulated servers and the OpenAI SDK for Python, not yet with a paid provider.
+  They run on your own computer and get no discount from a provider. They are not part of a backup.
 - Tools were tested with the official MCP reference server and client, not yet with Claude Code. Tool servers must
   use HTTP; signing in to them with OAuth is not supported. SnapLLM cannot check what a tool really does.
 - Connecting servers was tested with other SnapLLM servers and simulated ones, not yet with
   vLLM, SGLang, Ollama or a paid cloud account.
 - Single sign-on was tested with an OpenID Connect server on the same computer, not yet by
   signing in with a Google, Microsoft Entra, Okta or Keycloak account. The desktop app does not support it.
+- SCIM was tested with the requests that Okta and Microsoft Entra describe, not yet with a real account there.
 - Costs are calculated from the prices you enter. The provider's bill decides.
 
 ---
@@ -197,7 +212,7 @@ sequenceDiagram
     participant B as Local model
 
     App->>Snap: Chat with model "fast"
-    Snap->>Snap: Check key, role, and limits of key and team
+    Snap->>Snap: Check key (its end, address and role), and limits of key and team
     Snap->>Snap: Order the models of the route
     Snap->>A: Chat
     A--xSnap: Not reachable
@@ -261,6 +276,30 @@ sequenceDiagram
 ```
 
 An admin connects tools on the page **Tools**.
+
+### A large file in the background
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant Snap as SnapLLM
+    participant Disk as Encrypted files
+    participant Model
+
+    You->>Snap: File with 1,000 questions
+    Snap->>Disk: Save the requests
+    Snap-->>You: Started. You can close the page
+    loop Each question, while no chat waits for a model
+        Snap->>Snap: Check key, team, limits, budgets and guardrails
+        Snap->>Model: Question
+        Model-->>Snap: Answer
+        Snap->>Disk: Save the answer at once
+    end
+    You->>Snap: Download the table
+```
+
+If a limit is reached or a model is not loaded, the file waits and says why. After a restart it goes on
+where it was.
 
 ### A suggestion in an editor
 
@@ -452,6 +491,29 @@ sequenceDiagram
 
 The header `X-SnapLLM-Local-Only: 1` keeps a single request away from cloud providers.
 
+### A renewed certificate
+
+```mermaid
+sequenceDiagram
+    participant Tool as certbot or another program
+    participant Files as Certificate and key
+    participant Snap as SnapLLM
+    participant App
+
+    loop Every 5 seconds
+        Snap->>Files: Have they changed?
+    end
+    Tool->>Files: Write the new ones
+    Snap->>Files: Read and check them
+    alt They fit together
+        App->>Snap: New connection
+        Snap-->>App: The new certificate
+        Note over App,Snap: Running replies go on undisturbed
+    else They do not
+        Snap->>Snap: Keep the earlier certificate, and show the problem in Settings
+    end
+```
+
 ### Signing in with a company account
 
 ```mermaid
@@ -477,6 +539,26 @@ sequenceDiagram
 
 SnapLLM never sees the password. Set it up on the **Single Sign-On** page; the
 [Developer Guide](DEVELOPER_GUIDE.md#single-sign-on) explains it for each provider.
+
+If an admin allows it, Ana can also make [personal keys](DEVELOPER_GUIDE.md#personal-api-keys) for her editor and scripts:
+
+```mermaid
+sequenceDiagram
+    participant Ana as Ana's browser
+    participant App as Ana's editor
+    participant Snap as SnapLLM
+
+    Ana->>Snap: Make a key for my editor
+    Snap-->>Ana: Key, shown once
+    Ana->>App: Key
+    App->>Snap: Chat, with the key
+    alt Ana has left, is blocked, or has not signed in for 30 days
+        Snap-->>App: Refused, with the reason
+    else
+        Snap->>Snap: Count it for Ana, with her limits
+        Snap-->>App: Reply
+    end
+```
 
 ### Who may do what
 
@@ -536,6 +618,9 @@ Metal, and default settings. Values are medians of 3 runs, or of 9 for the small
   9.1 s in 4.2 s.
 - **Questions about pictures** (29 December, middle of 5 runs): with SmolVLM 500M (Q8_0), the first word came after
   0.10 s for a picture of 640 × 420 pixels, and after 0.33 s for one of 1536 × 1024. Larger vision models take longer.
+- **Batches** (29 December, one run): 40 questions with answers of 60 tokens and Qwen3 0.6B (Q8_0) took 15.6 s one
+  after another (154 tokens/s), 8.7 s with two at once, which is the default (275 tokens/s), and 5.4 s with four
+  (441 tokens/s; one place stays free for chats). A short chat took 0.15 to 0.23 s while a batch ran with two at once, instead of 0.13 s.
 - **Tools** (29 December, middle of 100 calls): using a tool that returns its text took 1.1 ms with the official MCP
   reference server on the same computer, for both together.
 - **Guardrails** (28 December, middle of 5 runs): checking 32 KB of text with all rules and 20 own words
@@ -572,6 +657,8 @@ programs yourself: `python3 scripts/compare_speed.py old/snapllm new/snapllm mod
 - **Linux**: GCC 11+ or Clang 14+
 - **macOS**: Xcode command line tools, on Apple Silicon
 - **CUDA**: 12.x (for NVIDIA GPUs)
+- **Vulkan**: headers 1.4.357 or later, a loader with Vulkan 1.2, and Python 3 (for GPUs of AMD and Intel)
+- **ROCm**: 6.3 or later, on Linux (for GPUs of AMD, instead of Vulkan)
 - **CMake**: 3.18+
 - **Node.js**: 20.19+ (for the web UI)
 
@@ -672,6 +759,38 @@ the CPU only and are much slower. The download needs an Apple Silicon Mac with
 macOS 14 or later (before 1.18.0: macOS 26). It is not signed by Apple; see
 [Opening it on a Mac](QUICKSTART.md#opening-it-on-a-mac).
 
+### GPUs of AMD and Intel
+
+The `vulkan` downloads for Windows and Linux use GPUs of AMD and Intel, and NVIDIA GPUs without CUDA, through
+[Vulkan](https://www.vulkan.org). Graphics cards and the graphics of processors both work. SnapLLM asks the GPU how much memory
+is free, and keeps part of a chat, vision or speech model on the CPU if it does not fit. SD 1.x and SDXL image models use the GPU
+if all of the model fits; others run on the CPU.
+
+- **Needed:** a graphics driver with Vulkan 1.2 or later. Windows drivers include it. On Ubuntu, install `mesa-vulkan-drivers`.
+  Without Vulkan on the computer the program does not start; use the `cpu` download then.
+- **Several GPUs:** SnapLLM uses graphics cards before the graphics of the processor. `GGML_VK_VISIBLE_DEVICES` chooses one, with its
+  number in `vulkaninfo --summary`. With a number that does not exist, everything runs on the CPU.
+- The first answer after a start takes about two seconds longer, because the GPU programs are made then.
+- **Tested so far** on an Apple GPU through MoltenVK, and on GitHub with a driver that calculates on the CPU. SDXL has not been tried yet. Reports from AMD and Intel GPUs are welcome.
+
+Measured on 30 December 2026 on an Apple M6 (16 GB) through MoltenVK: Qwen3-1.7B (Q8_0) answered a short question with 50 tokens/s,
+compared with 63 with Metal, including the time to read the question. A 512x512 picture with SD 1.5 (Q4_0) and 12 steps took 7.4 s.
+On a Mac, Metal is the better choice.
+
+To build it, see [Build with Vulkan](DEVELOPER_GUIDE.md#build-with-vulkan).
+
+### ROCm for GPUs of AMD
+
+On Linux, SnapLLM can use ROCm instead of Vulkan. **Start with Vulkan:** it needs only the graphics driver and works on more GPUs. ROCm is for
+computers that already use it, or to compare both. There is no download with ROCm; build it yourself or use Docker:
+
+```bash
+export SNAPLLM_RENDER_GROUP=$(getent group render | cut -d: -f3)
+docker compose -f docker-compose.yml -f docker-compose.rocm.yml up --build
+```
+
+**Not yet run on a real GPU of AMD.** Reports are welcome. More in [Build with ROCm](DEVELOPER_GUIDE.md#build-with-rocm).
+
 ### Verify a download
 
 From the first release after 1.18.1, each release has a file `SHA256SUMS`, a list of
@@ -730,8 +849,8 @@ Graviton2 or later, or Raspberry Pi 5. The `-cuda` image is `amd64` only.
 The container runs as an unprivileged user with a read-only root filesystem,
 dropped Linux capabilities, a read-only model mount, and a writable workspace
 mount. Changing the host port mapping to a public interface is a deployment
-decision: keep the API key enabled and put TLS plus network access controls in
-front of SnapLLM.
+decision: keep the API key enabled, encrypt connections with [a certificate](DEVELOPER_GUIDE.md#https)
+or a reverse proxy, and limit who can connect with a firewall.
 
 ### Optional launch overrides (scripts)
 
@@ -741,6 +860,8 @@ front of SnapLLM.
 - `SNAPLLM_WORKSPACE_ROOT`: Workspace root directory
 - `SNAPLLM_API_KEY`: Runtime-only API key; required when binding beyond loopback
 - `SNAPLLM_CORS_ORIGINS`: Comma-separated exact browser origins to allow
+- `SNAPLLM_TRUSTED_PROXIES`: Comma-separated addresses of your reverse proxies, whose `X-Forwarded-For` is believed
+- `SNAPLLM_TLS_CERT` and `SNAPLLM_TLS_KEY`: Files with a certificate and its private key, to answer `https://`
 
 ---
 
@@ -836,7 +957,7 @@ http://localhost:6930
 
 The default loopback listener can be used without an API key. For any
 non-loopback bind, set `SNAPLLM_API_KEY` to 32–4096 visible ASCII characters
-before starting the process. Send that value as either
+before starting the process, and use [a certificate](DEVELOPER_GUIDE.md#https) or a reverse proxy. Send that value as either
 `Authorization: Bearer <key>` or `X-API-Key: <key>`. The key is read from the
 environment only and is not persisted or returned by the API.
 
@@ -883,7 +1004,7 @@ npx openapi-typescript http://localhost:6930/api/v1/openapi.json -o snapllm.ts
 
 A route is a name such as `fast` that apps can use in place of a model. If its first
 model is not loaded or fails, the next one answers. A route can also share chats
-between several servers. Set them up on the **Routes** page;
+between several servers, choose the cheapest or fastest model, or split conversations by percent. Set them up on the **Routes** page;
 see [Model Routes](DEVELOPER_GUIDE.md#model-routes).
 
 | Method | Endpoint | Description |
@@ -920,11 +1041,15 @@ prices and monthly budgets. They are off by default, and each API key needs perm
 |--------|----------|-------------|
 | GET, POST | `/api/v1/keys` | List or create named API keys |
 | POST, DELETE | `/api/v1/keys/{id}` | Change or delete a named API key |
+| POST | `/api/v1/keys/{id}/renew` | Give a key a [new secret](DEVELOPER_GUIDE.md#keys-that-end-and-where-they-work) |
 | GET, POST | `/api/v1/teams` | List or create [teams](DEVELOPER_GUIDE.md#teams) that share limits |
 | POST, DELETE | `/api/v1/teams/{id}` | Change, pause or delete a team |
 | GET | `/api/v1/usage` | Requests and tokens per day, key, model and team (JSON or CSV) |
 | GET | `/api/v1/me` | Name and role of the key that is used |
+| GET, POST | `/api/v1/me/keys` | List or create your [personal keys](DEVELOPER_GUIDE.md#personal-api-keys), after signing in |
+| DELETE | `/api/v1/me/keys/{id}` | Delete one; `POST` with `/renew` at the end gives it a new secret |
 | GET, POST | `/api/v1/sign-on` | Settings of [single sign-on](DEVELOPER_GUIDE.md#single-sign-on) |
+| POST, DELETE | `/api/v1/sign-on/scim` | Make a token with which the login provider reports [who has left](DEVELOPER_GUIDE.md#when-somebody-leaves-scim), or stop that |
 | GET | `/api/v1/people` | People who have signed in |
 | POST | `/api/v1/people/{id}` | Block or unblock a person |
 | GET, DELETE | `/api/v1/saved-replies` | What [saved answers](DEVELOPER_GUIDE.md#saved-answers) did, or delete them |
@@ -933,7 +1058,9 @@ prices and monthly budgets. They are off by default, and each API key needs perm
 | GET, POST | `/api/v1/traces` | Where [traces](DEVELOPER_GUIDE.md#traces) are sent; `/test` at the end sends a test |
 | GET, POST | `/api/v1/alerts` | Recent [alerts](DEVELOPER_GUIDE.md#alerts), webhooks, and when to warn |
 | POST, DELETE | `/api/v1/alerts/webhooks`, `/api/v1/alerts/webhooks/{id}` | Add, change or delete a webhook; `/test` at the end sends a test |
-| GET | `/api/v1/audit` | Who changed what, and wrong API keys |
+| GET | `/api/v1/audit` | Who changed what, and wrong API keys, with search and CSV |
+| GET | `/api/v1/audit/check` | Whether [the log itself was changed](DEVELOPER_GUIDE.md#audit-log) |
+| GET, POST | `/api/v1/audit/forwarding` | Where [copies of new entries](DEVELOPER_GUIDE.md#copies-in-another-place) are sent; `/test` at the end sends a test |
 | GET | `/api/v1/metrics` | Counters for Prometheus |
 | POST | `/api/v1/backup`, `/api/v1/backup/check`, `/api/v1/backup/restore` | Make, check or restore an encrypted [backup](DEVELOPER_GUIDE.md#backup-and-restore) |
 
@@ -952,6 +1079,18 @@ A key has a role: user, viewer, operator or admin; see
 | POST | `/v1/messages` | Chat (Anthropic, Claude Code) |
 | POST | `/api/v1/generate` | Text generation |
 | POST | `/api/v1/generate/batch` | Batch generation |
+
+#### Batches
+
+Many requests in one file, answered in the background; see [Batches](DEVELOPER_GUIDE.md#batches).
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET, POST | `/v1/files` | List your files, or upload one |
+| GET, DELETE | `/v1/files/{id}` | Show or delete a file; `/content` at the end downloads it |
+| GET, POST | `/v1/batches` | List your batches, or start one |
+| GET, DELETE | `/v1/batches/{id}` | How far a batch is, or delete one that has ended |
+| POST | `/v1/batches/{id}/cancel` | Stop a batch |
 
 #### Vision (Multimodal)
 
@@ -1183,6 +1322,9 @@ flowchart TB
     http --> admin["Administration<br/>settings, keys, sign-on, routes, servers, backup"]
     http --> choose["Model choice<br/>routes, load, budgets,<br/>who can see pictures"]
     http --> tools["Tools<br/>permission, guardrails,<br/>has it changed?"]
+    http --> queue["Batch queue<br/>rights checked again<br/>for each request"]
+    queue --> choose
+    queue --> work
     tools --> mcp["Client for MCP servers<br/>a session for each key"]
     choose --> remote["Remote servers<br/>health checks, pauses, retries"]
     choose --> slots["Inference slots<br/>one kind of work at a time by default"]
@@ -1194,7 +1336,7 @@ flowchart TB
     media --> llama
     media --> sd["stable-diffusion.cpp"]
     admin --> files[("Config folder<br/>keys, sign-on, routes, servers, usage, audit log")]
-    docs --> work[("Workspace<br/>saved documents")]
+    docs --> work[("Workspace<br/>saved documents, batches<br/>(encrypted)")]
 ```
 
 ### vPID (Virtual Processing-In-Disk)
@@ -1233,7 +1375,7 @@ that its role can use.
 | **Overview** | Dashboard |
 | **Use** | Chat, Documents (new), Images, Vision, Speech (new), Contexts, Batch Processing |
 | **Models** | Models, A/B Compare, Quick Switch, Routes (new), Servers (new), Tools (new) |
-| **Access & Usage** (new) | API Keys, Teams, Guardrails, Single Sign-On, Usage, Metrics, Alerts, Audit Log |
+| **Access & Usage** (new) | API Keys, My API Keys, Teams, Guardrails, Single Sign-On, Usage, Metrics, Alerts, Audit Log |
 | **Developer** | API Playground, API Docs |
 | **Server Settings** | Folders, memory, chats at the same time, cloud providers, backup and restore |
 
@@ -1342,6 +1484,9 @@ Options:
   --port PORT              Server port (default: 6930)
   --host HOST              Bind address (default: 127.0.0.1)
   --cors-origin ORIGIN     Allow an exact browser origin (repeatable)
+  --trusted-proxy ADDRESS  Believe X-Forwarded-For of this proxy (repeatable)
+  --tls-cert FILE          Answer https:// with this certificate and its chain (PEM)
+  --tls-key FILE           Its private key, without a passphrase
   --workspace-root PATH    Workspace directory
   --ui-dir PATH            Web UI directory (auto-detected)
   --load-model NAME PATH   Pre-load a model
@@ -1401,6 +1546,8 @@ Options:
 | `SNAPLLM_CONFIG_PATH` | Server config file path | Platform default |
 | `SNAPLLM_API_KEY` | Runtime-only API key (required off loopback) | Unset |
 | `SNAPLLM_CORS_ORIGINS` | Comma-separated exact browser origins | Unset |
+| `SNAPLLM_TRUSTED_PROXIES` | Addresses of your reverse proxies | Unset |
+| `SNAPLLM_TLS_CERT`, `SNAPLLM_TLS_KEY` | Certificate and private key, to answer `https://` | Unset |
 | `SNAPLLM_ENCRYPTION_KEY_FILE` | File with the key that encrypts the keys of other servers, documents and contexts | `encryption_key` in the config folder |
 | `SNAPLLM_MAX_ACTIVE_INFERENCES` | Optional concurrent inference slots for images, contexts and different models; bounded by HTTP workers and defaults to 1 for GPU safety. Chats with one model share a slot | `1` |
 

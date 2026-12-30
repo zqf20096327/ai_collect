@@ -5,16 +5,18 @@
 Falcata
 =======
 
-CUDA-native gradient boosted decision trees, random forests, diverse-tree
-AutoML ensembles, and lossless forest compression for NVIDIA GPUs.
+GPU-native gradient boosted decision trees, random forests, and diverse-tree
+AutoML ensembles for NVIDIA CUDA and Apple Silicon Metal GPUs, plus lossless
+forest compression for CPU and CUDA.
 
 *Falcataria moluccana* — the falcata — is one of the fastest-growing trees on
 earth. This one grows them faster too.
 
-Falcata is a CUDA-native library for gradient boosted decision trees, random
-forests (`boosting="rf"`), and pure-tree / hybrid tabular AutoML
-(`DiverseEnsemble`): a leaf-wise learner whose training loop was rebuilt around
-batched, level-parallel GPU kernels rather than one split at a time.
+Falcata is a GPU-native library (NVIDIA CUDA and Apple Silicon Metal) for
+gradient boosted decision trees, random forests (`boosting="rf"`), and
+pure-tree / hybrid tabular AutoML (`DiverseEnsemble`): a leaf-wise learner whose
+training loop was rebuilt around batched, level-parallel GPU kernels rather than
+one split at a time.
 
 For the story behind the design, see [Falcata: GPU gradient boosting](https://mechafauna.ai/blog/falcata-gpu-gradient-boosting)
 on the MechaFauna blog. [Falcata 1.3.0: four months on, measured again](https://mechafauna.ai/blog/falcata-1.3.0)
@@ -22,10 +24,12 @@ benchmarks 1.3.0 against 1.0.0, XGBoost, LightGBM, CatBoost and cuML, and
 [Falcata 1.4.0: AutoML-level accuracy with microsecond inference](https://mechafauna.ai/blog/falcata-1.4.0)
 covers batched diverse ensembles, lossless compression, and multi-architecture
 GPU support.
-Full documentation — covering installation, GPU training & quantized modes,
-[multi-GPU scaling & benchmarks](MULTI_GPU.md), GPU inference, `DiverseEnsemble`,
-lossless forest compression, imbalanced learning, `cuda_plan`, parameters, and
-the Python/C/R/CLI APIs — is hosted at
+Full documentation — covering installation, CUDA & [Apple Silicon Metal](docs/guides/apple-silicon-metal.md)
+GPU training, quantized modes, [multi-GPU scaling & benchmarks (Linux only)](MULTI_GPU.md),
+GPU inference, `DiverseEnsemble`, lossless forest compression, imbalanced
+learning, many-model / bioinformatics workflows (`grn`, `select`, `irf`,
+`impute`, `multilabel`, PLINK/packed-bit I/O), `cuda_plan`, parameters, and the
+Python/C/R/CLI APIs — is hosted at
 [docs.mechafauna.ai/Falcata](https://docs.mechafauna.ai/Falcata/).
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md), with the full
 notes on the [releases page](https://github.com/MechaFauna-ai/Falcata/releases).
@@ -73,23 +77,36 @@ What makes it fast
   With `quant_mode=none`, the `nonquant_hist_cost` planner rule selects float
   atomics or fixed point from the training shape and histogram precision.
   Float atomics can give different model bits on repeated runs.
-  Set `deterministic=true` with `quant_mode=none` to request repeatable models.
+  Set `deterministic=true` with `quant_mode=none` (or
+  `use_quantized_grad=false`) to request repeatable models.
 - **An execution planner.** Shape-conditional kernel choices are resolved once
   from the data and parameters (`cuda_plan=auto`) instead of from a pile of
   environment variables — every decision bit-identical except where the
   `cuda_plan` documentation says otherwise (`robust_scale`,
   `nonquant_deterministic`, `nonquant_hist_cost`), and individually
   overridable for experiments.
-- **Single-node multi-GPU scaling with full CUDA feature parity.** Set `num_gpu=N`
-  (`tree_learner="serial"` for row-split NCCL or `tree_learner="feature"` for
-  in-process feature-parallel) to scale across 1–8 GPUs with full single-GPU CUDA
-  feature parity (every boosting type, objective, sampler, tree structure
-  including oblivious, sparse-oblique, piecewise-linear, vector-leaf, and
-  rotating `feature_views`). On 200M × 64F (depth 8, quantized fixed-point),
-  8× RTX PRO 6000 PCIe scales **8.21×** (`17.27 s → 2.10 s`, no NVLink
-  required) and 8× H100 SXM NVLink scales **6.76×** (`13.44 s → 1.99 s`), both
-  with measured `pred_head_max_diff = 0.0`. See [MULTI_GPU.md](MULTI_GPU.md)
-  for full benchmarks, wire-traffic measurements, and setup instructions.
+- **Single-node multi-GPU scaling with near-complete CUDA feature parity (Linux only).**
+  Set `num_gpu=N` (`tree_learner="serial"` for row-split NCCL or
+  `tree_learner="feature"` for in-process feature-parallel) to scale across 1–8
+  NVIDIA GPUs on Linux with near-complete single-GPU CUDA feature parity
+  (`gbdt`, `rf`, `dart`, oblivious, sparse-oblique, piecewise-linear,
+  vector-leaf, and rotating `feature_views`; see [MULTI_GPU.md](MULTI_GPU.md)
+  for the remaining single-GPU-only exceptions; Windows CUDA builds are
+  single-GPU only, and macOS uses single-GPU Apple Silicon Metal). On
+  200M × 64F (depth 8, quantized fixed-point), 8× RTX PRO 6000 PCIe scales
+  **8.21×** (`17.27 s → 2.10 s`, no NVLink required) and 8× H100 SXM NVLink
+  scales **6.76×** (`13.44 s → 1.99 s`), both with measured
+  `pred_head_max_diff = 0.0`. See [MULTI_GPU.md](MULTI_GPU.md) for full
+  benchmarks, wire-traffic measurements, and setup instructions.
+- **Native Apple Silicon Metal backend.** On M1–M5+ Macs (`device_type="metal"`
+  / `device="metal"`), Falcata executes single-command-buffer device trees,
+  deterministic quantized and full-precision histograms, concurrent multiclass
+  and Random Forests, oblivious/vector-leaf/sparse/1–2-bit/ultra-wide $p \gg n$
+  trees, batched ensembles & CV, standalone estimators, Metal TreeSHAP, and
+  zero-copy `MTLBuffer` inference directly in Unified Memory (UMA) — with zero
+  Xcode IDE or offline shader toolchain required. See
+  [Apple Silicon (Metal)](#apple-silicon-metal) and the
+  [Apple Silicon (Metal) Guide](docs/guides/apple-silicon-metal.md).
 - **Native GPU inference & lossless forest compression.** `Booster.predict()`
   scores dense rows with its own CUDA predictor, faster than NVIDIA FIL's
   default configuration on all 113 benchmark cells with device input (median
@@ -147,6 +164,23 @@ What makes it fast
   boosting, `multi_label` / GPU SketchBoost, `query_softmax` & `yetirank`
   ranking, era splitting / `era_corr` / `era_sharpe` & feature-neutral boosting,
   and Nesterov-accelerated gradient boosting (`nesterov=True`).
+- **Many-model, feature-selection, scikit-learn forest & bioinformatics toolkit.**
+  Built on native `fit_many` (training hundreds to thousands of small models on
+  one shared binned matrix on CPU, CUDA, and Metal), Falcata ships `falcata.grn`
+  (GRNBoost2, GENIE3, `region_to_gene`), `falcata.select` (Boruta, Altmann,
+  Vita), `falcata.irf` (iterative random forests & Random Intersection Trees),
+  `falcata.impute` (`missforest` / `MissForestImputer`), `falcata.multilabel`
+  (multi-output classifiers/regressors, classifier chains, and single-model
+  `VectorLeafMultiLabelClassifier`), `falcata.ranger` and scikit-learn-parity
+  `FalcataRandomForest*` / `FalcataExtraTrees*`, an $O(\text{mtry})$ ultra-wide
+  $p \gg n$ tree learner, zero-expansion 1-bit & 2-bit PLINK (`.bed`/`.pgen`)
+  and packed-bit readers (`read_plink_bed`, `read_plink_pgen`,
+  `dataset_from_packed_bits`), count/ordinal objectives (`negative_binomial`,
+  `ordinal_cdf`), `feature_fraction_bylevel` (`colsample_bylevel`), `gbm_step`,
+  `partial_dependence`, `shap_explanation`, `refit_many`,
+  `paired_group_bootstrap`, `cross_fit_teacher` / `CrossFitTeacherResult`,
+  `SignedMagnitude`, `reconcile_hurdle`, `strict_params`, and
+  `get_version_info()`.
 - **Zero-dependency native model export & FPGA RTL compilation.** Export any
   trained `Booster` directly from C++ with zero Python export dependencies to
   **ONNX** (`export_onnx`), **Treelite v4/v5 JSON & `to_treelite`**
@@ -180,36 +214,40 @@ cm = flc.compress(booster, "dynamic", X_sample=X_val)  # lossless CPU/CUDA auto-
 On the 51-dataset **TabArena-Lite (`r0f0`)** benchmark (NVIDIA RTX 5090, 0%
 imputed), `DiverseEnsemble` achieves:
 
-| System | Elo | Median Train (s/1K) | Median Predict (s/1K) |
-|---|---:|---:|---:|
-| **Falcata (`preset="max"`)** | **1458** | **50.50** | **0.107** |
-| RealMLP (tuned) | 1425 | 2,791.97 | 0.373 |
-| TabM-A (tuned) | 1408 | 6,015.85 | 0.176 |
-| **Falcata (`preset="standard"`, pure-tree)** | **1403** | **13.89** | **0.035** |
-| TabM (tuned + ensembled) | 1398 | 2,462.02 | 1.988 |
-| CatBoost (tuned) | 1391 | 1,347.32 | 0.037 |
-| LightGBM (tuned + ensembled) | 1383 | 416.63 | 2.236 |
-| CatBoost (tuned + ensembled) | 1382 | 1,347.32 | 0.364 |
-| **Falcata (`preset="fast"`, pure-tree)** | **1367** | **4.70** | **0.019** |
-| TabM (tuned) | 1365 | 2,462.02 | 0.231 |
-| XGBoost (tuned + ensembled) | 1344 | 700.96 | 1.438 |
+| System | Rank of 134 | Elo | Median Train (s/1K) | Median Predict (s/1K) |
+|---|---:|---:|---:|---:|
+| CAUSILO-1.5 (default), highest | 1 | 2138 | 1.10 | 0.274 |
+| AutoGluon 1.6 (extreme, 4h) | 26 | 1744 | 12.35 | 0.647 |
+| LightGBM-Prep-FTE200 | 38 | 1543 | 1,606.92 | 9.196 |
+| AutoGluon 1.4 (best, 4h) | 40 | 1520 | 1,754.94 | 1.766 |
+| RealMLP (tuned + ensembled) | 44 | 1487 | 2,791.97 | 13.886 |
+| TabM-A (tuned + ensembled) | 45 | 1478 | 6,015.85 | 2.814 |
+| **Falcata (`preset="max"`)** | **46** | **1458** | **50.50** | **0.107** |
+| RealMLP (tuned) | 48 | 1425 | 2,791.97 | 0.373 |
+| TabM-A (tuned) | 52 | 1408 | 6,015.85 | 0.176 |
+| **Falcata (`preset="standard"`, pure-tree)** | **53** | **1403** | **13.89** | **0.035** |
+| TabM (tuned + ensembled) | 54 | 1398 | 2,462.02 | 1.988 |
+| CatBoost (tuned) | 56 | 1391 | 1,347.32 | 0.037 |
+| LightGBM (tuned + ensembled) | 58 | 1383 | 416.63 | 2.236 |
+| CatBoost (tuned + ensembled) | 60 | 1382 | 1,347.32 | 0.364 |
+| **Falcata (`preset="fast"`, pure-tree)** | **62** | **1367** | **4.70** | **0.019** |
+| XGBoost (tuned + ensembled) | 67 | 1344 | 700.96 | 1.438 |
 
-Head-to-head across all 51 TabArena-Lite datasets, `preset="max"` beats
-CatBoost (tuned + ensembled) on **72.5%** (37/51), XGBoost (tuned + ensembled)
-on **76.5%** (39/51), LightGBM (tuned + ensembled) on **66.7%** (34/51), and
-TabM (tuned + ensembled) on **52.9%** (27/51); pure-tree `preset="standard"`
-breaks **1400 Elo** while beating CatBoost (tuned + ensembled) on **58.8%**
-(30/51) in **13.9 s/1K** median training time.
+Read these as development results:
 
-On the 10-dataset **Imbalanced AutoML** benchmark (`selector="pr_auc_blend"`,
-matched `time_limit=240` s per dataset), `DiverseEnsemble` beats AutoGluon-Best
-(`0.50250`, 2,429.7 s fit, 46.1 s infer) on both `preset="max"` (**`0.50321`**
-mean PR-AUC, `+0.00071`, 1,576.9 s fit, 2.18 s infer — **21.1×** faster
-inference) and pure-tree `preset="standard"` (**`0.50295`** mean PR-AUC,
-`+0.00045`, 1,458.7 s fit, 0.87 s infer — **53.1×** faster inference), while
-`preset="fast"` reaches **`0.50188`** in **487.0 s** total fit (**5.0×** faster
-training and **94.7×** faster inference than AutoGluon-Best), well ahead of
-AutoGluon-Medium (`0.49216`) and FLAML (`0.48598`).
+- **Falcata is not the leader.** 45 of the 133 published methods rank above `preset="max"`, including every AutoGluon
+  entry. The table shows selected methods.
+- **The presets were tuned on these same 51 datasets**, with one split each. The other methods' results are the published ones.
+- Each Falcata preset was ranked separately against the published methods. The times come from different machines, so
+  compare them only roughly.
+
+On single datasets, `preset="max"` scores higher than XGBoost (tuned + ensembled) on 39 of 51, CatBoost (tuned +
+ensembled) on 37 and LightGBM (tuned + ensembled) on 34. It is level with TabM (tuned + ensembled, 27 of 51), and
+`preset="standard"` is level with CatBoost (tuned + ensembled, 30 of 51).
+
+There is no published result for imbalanced datasets at the moment. An earlier version claimed a win over AutoGluon and
+FLAML, but Falcata had optimised PR-AUC while they had optimised log loss, so it was withdrawn. The comparison is being
+rerun under the [comparison rules](https://github.com/MechaFauna-ai/Falcata/blob/master/benchmarks/README.md#comparing-against-other-automl-systems).
 
 Correctness discipline
 ----------------------
@@ -292,7 +330,8 @@ outs = falcata.predict_many([m1, m2, m2], [X1, X2, X2], num_iteration=[None, 100
   CPU predictor. A failure on the GPU is raised, never retried on the CPU.
 - `falcata.predict_many` predicts many (booster, input, iteration range) jobs
   in a few launches, each job with exactly its own `predict` result: the shape
-  of a daily scoring run of thousands of small predictions.
+  of a daily scoring run of thousands of small predictions. Without a GPU (or
+  with `device="cpu"`) it runs the small jobs side by side on the CPU threads.
 - Host inputs go to the device in row chunks (any number of rows, 64-bit
   offsets); `Booster.cuda_predict_stats` reports the device memory of the last
   CUDA prediction (the cached model and the call's buffers) and its chunking.
@@ -321,13 +360,15 @@ CUDA 13 (R580 or newer). Older GPUs (Pascal and Volta: P100, GTX 10xx, V100)
 fail fast with a message pointing at the source build below; build with CUDA
 12.x for those.
 
-**Multi-GPU training** (`num_gpu > 1`) with the prebuilt wheel loads
-`libnccl.so.2` at runtime: install it with `pip install "falcata[multigpu]"`,
+**Multi-GPU training** (`num_gpu > 1`, **Linux only**) with the prebuilt wheel
+loads `libnccl.so.2` at runtime: install it with `pip install "falcata[multigpu]"`,
 or an NCCL 2.x wheel that installs into `nvidia/nccl/lib` (e.g.
 `nvidia-nccl-cu13`), or a system `libnccl.so.2` on the loader path (without
 it, training warns and continues on one GPU). See [MULTI_GPU.md](MULTI_GPU.md)
-and `num_gpu` in [docs/Parameters.rst](docs/Parameters.rst#num_gpu) for scaling
-benchmarks and guidance.
+and `num_gpu` in the [Parameters reference](docs/reference/parameters.md#num_gpu)
+for scaling benchmarks and guidance. Linux ARM64 source builds are also
+supported for CPU and CUDA (including Jetson Orin `sm_87` and Jetson Thor
+`sm_110`).
 
 Everywhere else (and with `pip install --no-binary falcata falcata`), pip
 builds from source, which needs the **CUDA toolkit (>= 11.0)**, CMake >= 3.28,
@@ -346,17 +387,18 @@ upward on CUDA 13+, plus PTX for the newest so future cards still run), which
 takes several times as long. That path was not timed for 1.1; for scale, a 1.1-era
 build of seven architectures (`sm_75` through `sm_120`, no PTX) took about
 2.5 minutes on the same machine (current release wheels also include `compute_120` PTX). To build for a card other than the one
-present, or to pick one explicitly:
+present, or to pick one explicitly (`--no-binary falcata` makes `pip` build from source; without it, `pip` takes the
+prebuilt wheel on Linux x86_64 and ignores the setting):
 
 ```bash
 # RTX 5090 = 120, RTX 4090 = 89, A100 = 80, T4 = 75
-pip install falcata --config-settings=cmake.define.CMAKE_CUDA_ARCHITECTURES=89
+pip install falcata --no-binary falcata --config-settings=cmake.define.CMAKE_CUDA_ARCHITECTURES=89
 ```
 
 No GPU? There is a CPU build, though it is not what this library is for:
 
 ```bash
-pip install falcata --config-settings=cmake.define.USE_CUDA=OFF
+pip install falcata --no-binary falcata --config-settings=cmake.define.USE_CUDA=OFF
 ```
 
 **Multi-GPU training** on Linux works out of the box with source builds too:
@@ -390,10 +432,11 @@ cmake --build build -j
 sh ./build-python.sh install --precompile
 ```
 
-See [docs/Installation-Guide.rst](docs/Installation-Guide.rst) for the details —
-notably, use Ninja (not the VS generator), and if `nvcc` rejects your MSVC as an
-"unsupported Microsoft Visual Studio version" add
-`-DCMAKE_CUDA_FLAGS=-allow-unsupported-compiler`.
+See the [Installation Guide](docs/getting-started/installation.md) for the
+details — notably, use Ninja (not the VS generator), and if `nvcc` rejects your
+MSVC as an "unsupported Microsoft Visual Studio version" add
+`-DCMAKE_CUDA_FLAGS=-allow-unsupported-compiler`. Multi-GPU NCCL training
+(`num_gpu > 1`) is Linux-only.
 
 ### Apple Silicon (Metal)
 
@@ -406,27 +449,54 @@ Line Tools are required, with zero Xcode IDE or offline `xcrun metal` toolchain
 needed.
 
 ```bash
-# Build and install the Python package with Metal enabled (or --nometal for CPU-only)
+# Build and install the Python package with Metal enabled (default on Apple Silicon)
 sh build-python.sh install --metal
-sh build-python.sh install --nometal
+# For a CPU-only macOS build instead:
+# sh build-python.sh install --nometal
 ```
 
-Or build the shared library directly with CMake and install against it:
+Or build the standalone shared library (`lib_falcata.dylib`) and CLI (`./falcata`) directly with CMake:
 
 ```bash
 cmake -B build -S . -G Ninja -DUSE_METAL=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
-sh ./build-python.sh install --precompile
+# Optional: install the Python package against lib_falcata.dylib (note: removes ./falcata)
+# sh ./build-python.sh install --precompile
 ```
 
-Select Metal with `device_type="metal"` for training (supporting `quant_mode`
-`"none"`, `"fixedpoint"`, and `"stochastic"`, numerical and categorical
-features, regression, binary, multiclass, `boosting="rf"`, forced splits,
-`quant_train_renew_leaf`, and `post_prune_gamma`; `tree_learner=serial` only,
-and `linear_tree=true` falls back to CPU) and `device="metal"` for dense
-prediction (or `device=None` to auto-dispatch Metal-trained models; pass
-`deterministic=True` for exact IEEE-754 double tree-order summation that is
-bit-identical to `device="cpu"`):
+Select Metal with `device_type="metal"` for training and `device="metal"` (or
+`device=None` for automatic cost-model CPU/Metal routing) for inference:
+
+- **Training modes**: scalar leaf-wise GBDT (single-CB complete & selective
+  device trees, `quant_mode` `"none"` / `"fixedpoint"` / `"stochastic"`,
+  numerical & categorical features, sparse CSR columns, native 1-bit & 2-bit
+  packed columns, ultra-wide $p \gg n$ `MetalWideTreeLearner` with scalar-leaf
+  `split_select_weights` / `always_split_variables` / `feature_groups`,
+  concurrent multiclass, `quant_train_renew_leaf`, `post_prune_gamma`, forced
+  splits, `extra_trees`, `basic` monotone constraints), concurrent Random
+  Forests (`boosting="rf"`, Breiman leaves, `class_share`), oblivious trees
+  (`tree_growth="oblivious"`), vector-leaf & SketchBoost
+  (`tree_mode="vector_leaf"`), era splitting, sparse-oblique splits, honest
+  trees, piecewise-linear trees (`linear_tree=True`, `linear_split_gain=True`),
+  PGBM leaf variance, Langevin/Nesterov, Metal-native survival/count gradients
+  (`survival_aft`, `survival_cox`, `negbin`), plus CPU-gradient / Metal-tree
+  support for standard regression, binary, focal, multiclass, ranking,
+  `poisson`, `tweedie`, and `gamma` objectives.
+- **Standalone estimators & ensembles**: batched Metal ensembles & CV
+  (`Ensemble`, `DiverseEnsemble`, `FLC_EnsembleTrainMetalEx3`), `fit_many`,
+  `many_target_importance` (GRNBoost2 & GENIE3), `FalcataRandomForestRegressor`
+  / `FalcataRandomForestClassifier`, `RandomSurvivalForest`, `IsolationForest`,
+  `CausalForest` / `UpliftForest`, `EBMRegressor` / `EBMClassifier`,
+  `CatSetForest`, `ObliquePool`, `partial_dependence`, and exact bit-identical
+  `find_tomek_links` (`device="metal"` / `"auto"`).
+- **Inference**: dense `float32`/`float64`, PyTorch MPS tensors, `pred_leaf`
+  (native `int32`), Metal TreeSHAP (`pred_contrib`, with double-double mode
+  under `deterministic=True`), `pred_early_stop`, sparse CSR/CSC, Arrow C
+  Stream, zero-copy `MTLBuffer` (`FLC_BoosterPredictForMTLBuffer`), batched
+  `predict_many`, fused ensemble aggregation, and
+  `FLC_BoosterPredictForMatAutoEx` routing telemetry (pass `deterministic=True`
+  for exact IEEE-754 double tree-order summation that is bit-identical to
+  `device="cpu"`).
 
 ```python
 import falcata as flc
@@ -446,8 +516,11 @@ model = flc.train(
 preds = model.predict(X_test, device="metal")
 ```
 
-See `benchmarks/apple_silicon_bench.py` for Apple Silicon training and
-inference benchmarks comparing Metal against multi-threaded CPU.
+Set `FALCATA_METAL_BINARY_ARCHIVE=1` to cache compiled Metal pipelines on disk
+across runs, or `FALCATA_METAL_PROFILE=1` to inspect per-phase training times.
+See the full [Apple Silicon (Metal) Guide](docs/guides/apple-silicon-metal.md)
+and run `benchmarks/apple_silicon_bench.py` for Apple Silicon telemetry and
+interleaved paired CPU vs. Metal benchmarks.
 
 Falcata installs under its own name only, so it coexists with stock LightGBM in
 one environment; `import lightgbm` keeps resolving to LightGBM.
@@ -459,10 +532,11 @@ Falcata began as a fork of LightGBM and deliberately stays interoperable at the
 data boundaries:
 
 - **Models** with scalar leaves (without Falcata-specific extensions such as
-  vector leaves, multiclass RF `class_share`, per-node sparse-oblique splits,
-  or embedded feature pools) written by Falcata load in stock LightGBM (and
-  vice versa) with bit-identical predictions — asserted by a production deploy
-  gate for scalar-leaf models, not by CI.
+  vector leaves, linear leaves, multiclass RF `class_share`, per-node
+  sparse-oblique splits, embedded feature pools, or objectives LightGBM lacks) written by Falcata load in stock LightGBM (and
+  vice versa) with bit-identical predictions. `Booster.to_lightgbm()` returns a
+  `lightgbm.Booster`, and refuses the models LightGBM would predict differently
+  (see [Using Falcata with Other Tools](docs/guides/other-tools.md)).
 - **Binary datasets** (`.dataset`) interchange in both directions.
 - **Parameter names** are unchanged; Falcata's additions (`quant_mode`,
   `cuda_precision`, `cuda_plan`) are new names that upstream simply ignores.

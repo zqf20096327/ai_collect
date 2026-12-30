@@ -64,7 +64,7 @@ docker compose exec coding2api python scripts/create_user.py admin --role admin
 ```
 > **Docker 数据必须放 named volume**：compose 默认用 `coding2api-data`（VM 本地 ext4）。**别改回 `./data:/app/data`**——macOS 的 virtiofs 上放 SQLite 会损坏库。原因与迁移见「[部署注意](#部署注意)」。
 
-拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.18.0`）。镜像同时提供 `linux/amd64` 与 `linux/arm64` 两层，Apple Silicon 直接拉原生 arm64（不走 Rosetta）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
+拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.18.1`）。镜像同时提供 `linux/amd64` 与 `linux/arm64` 两层，Apple Silicon 直接拉原生 arm64（不走 Rosetta）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
 
 ## 用户与角色
 
@@ -276,7 +276,7 @@ MiniMax Code 桌面端的 OAuth 档（PROPOSAL §8.4）。**与「M Plan 订阅 
 - **聊天**：`{region host}/mavis/api/v1/llm/v1/messages`，标准 Anthropic Messages （复用 `provider/generic/protocol.py` 的载荷翻译与 SSE 解析）。头族伪装官方桌面端（`X-Mavis-*` / `MiniMaxAgent` UA）。`M3.1-Flash` / `M4` 是 `forced_on` 模型，上游拒绝 `thinking.type=disabled`；请求没显式带 `thinking` 时自动补 `{"type": "adaptive"}`（否则会被当成关闭思考回 400）。
 - **模型**：先读上游公开目录 `{region host}/mavis/api/v1/models?region=&buildEnv=prod` （桌面端同款，按 `model_order` / `whitelist` 过滤 `enabled:false`），再按当前凭证的 `get_membership_info.model_display.access_state` 只保留 `available`—— 免费档的 `M4` 标 `upgrade`，展示出来也只会 402。目录/会员接口失败才回落内置静态表；`MINIMAX_CODE_MODELS` 可整体覆盖，格式 `id:名称:上下文:输出` （名称与两个数字可省略）。免费积分实际只能打 `M3.1-Flash`，`M4` / `M3` 需要 M Plan 或购买积分。
 - **额度**：四级兜底。① 现行路径 `token_plan_credit`（OAuth）取 `sk-cp-` 计划 key，再读 `{open-platform}/v1/token_plan/remains`（M Plan 的 5h/周窗口）；② 旧 `coding_plan/remains`（OAuth + `X-Group-Id`）；③ **积分账本** `{matrix}/minimax-cloud/api/v1/credit/details`——免费账号的唯一真实余额，逐笔给 `granted_amount` / `remaining_amount` / `expire_at_ms`，因此还能生成 **到期阶梯**（调度优先花快过期的积分）；④ 汇总 `get_membership_info.op_credit_summary.total_remaining_amount` 兜底（`token_plan_credit` 的 `total_credits` 对免费号恒为 0，不能拿它判余额）。 M Plan 窗口响应是 `model_remains[]` 的**百分比**口径（`current_interval_*` 5 小时窗、`current_weekly_*` 周窗；兼容老协议的 `*_used_percent` 字符串与 `usage_count` 剩余量），取最紧的窗口当整体额度；全部来源都失败才返回**未知** （`probe_failed`），绝不返回「已耗尽」。
-- **签到**：`signin/status` / `signin/claim`（主机 `agent.minimaxi.com`）。query 里的 `user_id` **必须是数字 `realUserID`**（官方 `resolveAuth` 以它为签到前提）—— 传短 `userID` 或空串时上游仍回 200，但发放会落到别的口径，表现正是「签到成功、积分账本里没有这笔」。签到/积分请求必须使用**桌面端浏览器 UA**（`MiniMaxAgent Mozilla/5.0 … MiniMax/3.1.27 …` + `X-Mavis-Desktop-Channel: desktop`，`desktop_version=3.1.27`）：2026-12-17 起网关按 UA 把脚本请求降级为「合成成功」回执，积分不入账。响应缺 `data` 或缺 `claim_result` 都视为协议违规；`claim_result=1/2` 后还要复核 `credit/details` 是否有**北京时间今天**的签到发放，没有则按失败处理，不封账到当天。**刷新**：refresh_token 一次性轮转 → 整份写回。
+- **签到**：`signin/status` / `signin/claim`（主机 `agent.minimaxi.com`）。query 里的 `user_id` **必须是数字 `realUserID`**（官方 `resolveAuth` 以它为签到前提）—— 传短 `userID` 或空串时上游仍回 200，但发放会落到别的口径，表现正是「签到成功、积分账本里没有这笔」。签到/积分请求必须使用**桌面端浏览器 UA**（`MiniMaxAgent Mozilla/5.0 … MiniMax/3.1.27 …` + `X-Mavis-Desktop-Channel: desktop`，`desktop_version=3.1.27`），且 gateway query 的 `client` 必须是 `desktop`：2026-12-17 起网关按 UA、2026-12-30 起再按 `client` 把脚本 / TUI 请求（`client=mcode`）降级为「合成成功」回执，积分不入账。响应缺 `data` 或缺 `claim_result` 都视为协议违规；`claim_result=1/2` 后还要复核 `credit/details` 是否有**北京时间今天**的签到发放，没有则按失败处理，不封账到当天。**刷新**：refresh_token 一次性轮转 → 整份写回。
 - **错误分类**：401/403 → `DEAD`；402 → `CREDIT`，但账号**还有积分**时会降级为模型级 `BLOCKED`——免费号请求 M4 回 402 时 M3.1-Flash 同一时刻可用，按账号级冷却会把整个号锁到次日 04:00；400/404/422 → `INVALID`；429 → `SOFT`；5xx → `OTHER`；业务码 `1000048` → 需重新登录。**ToS 灰区**：复用桌面端 OAuth 并伪装官方头族，官方 FAQ 只说「可多工具同时使用、额度共享」，未明确允许第三方中转，见 `provider/tos.py`。
 
 ### 通用上游（`generic`，可选）
@@ -963,7 +963,4 @@ launchctl print gui/$(id -u)/com.coding2api.frpc | grep -E 'state|pid'
 | 变量 | 值 | 漏了会怎样 |
 |---|---|---|
 | `ALLOWED_HOSTS` | 追加隧道域名 | 隧道侧全部 400 `invalid host header` |
-| `PUBLIC_BASE_URL` | `https://<隧道域名>` | TRAE 回调基址错、不下发 HSTS |
-| `HOST` | 保持 `127.0.0.1` | 隧道回源到本机回环即可 |
-
-`TRUST_PROXY`：VPS 上恰好一层 nginx 可置 `true` 
+| `PUBLIC_BASE_URL` | `https://<隧道域名>` | TRAE 回调基址错、不下发 HS

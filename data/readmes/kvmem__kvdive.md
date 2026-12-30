@@ -1,146 +1,66 @@
-# KV-Dive
+<div align="center">
 
-[简体中文](README.zh-CN.md) | English | [Documentation](docs/README.md) | [Deployment Guide](docs/deployment.md) | [中文部署手册](docs/deployment.zh-CN.md)
+<img src="docs/assets/hero-banner.svg" alt="KV-Dive — Native Rust Full-Duplex Voice & MCP Desktop Agent" width="100%" />
 
-**KV-Dive** is a native Rust, local-first voice and MCP desktop agent for **Windows and Linux**, engineered for low-latency computer use alongside [KVMem](https://github.com/kvmem/kvmem).
+<br />
 
-It compiles into a single self-contained native binary (`kv-dive.exe` on Windows, `kv-dive` on Linux) with direct Win32/COM/UI Automation on Windows, pure-Rust X11/XTest + MIT-SHM/XComposite capture + AT-SPI2 on Linux (zero C `-dev` headers required), local Silero VAD + in-process `SenseVoice-Small` INT8 ONNX (CPU, 0 VRAM) or `Qwen3-ASR`, a cross-platform frosted-glass floating HUD with `Alt+Space` Spotlight bar, a **16-tool stdio MCP server**, and **full-duplex KVMem co-design** (speculative `SpeechStart` zero-decode screen prefill, priority preemption, vision pre-encoding, and millisecond server-side barge-in interrupt).
+[![CI](https://github.com/kvmem/kvdive/actions/workflows/ci.yml/badge.svg)](https://github.com/kvmem/kvdive/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/kvmem/kvdive?color=10b981)](https://github.com/kvmem/kvdive/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](LICENSE)
+[![Platforms](https://img.shields.io/badge/OS-Windows%2010%2F11%20%7C%20Linux%20X11-6366f1)](#quick-start)
+[![MCP](https://img.shields.io/badge/MCP-16%20Desktop%20Tools-a855f7)](#1-give-claude-code--codex-desktop-hands-mcp)
 
----
+<h3>Control your Windows or Linux desktop by voice, chat, or MCP —<br/>fast enough to feel real-time, interruptible in 0 ms, and built to run locally.</h3>
 
-## Highlights (`v0.2.0`)
+<p>
+  <strong>English</strong> &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp;
+  <a href="https://kvmem.github.io/kvdive/">Interactive Showcase</a> &nbsp;·&nbsp;
+  <a href="docs/deployment.md">Deployment Guide</a> &nbsp;·&nbsp;
+  <a href="docs/architecture.md">Architecture</a>
+</p>
 
-- **Out-of-the-box CLI onboarding, HUD settings & diagnostics**: Structured `clap` CLI (`kv-dive init`, `kv-dive doctor [--json]`, `--dump-config`), built-in frosted-glass HUD Settings drawer (`⚙`) with Push-to-Talk (`Alt+V`), mic hot-swap, Windows auto-start, DPAPI-protected API key config, graceful `--mic` fallback to Spotlight text mode when voice assets are absent, `scripts/setup-win.ps1` asset helper, Linux `flock` single-instance protection, and privacy-safe per-turn JSONL tracing (`DIVE_TRACE`).
-- **Unified 4-Dimensional Computer Use Evaluation System**: `benchmarks/run_all.py` + `benchmarks/common/` covering 14 reproducible suites (including `realworld-os-v1`, real-audio `voice-duplex-v1`, `safety-redteam-v1`, and `win-complex-v1`) with `dev`/`heldout` splits, Wilson 95% CI, exact McNemar paired tests, KVMem `/metrics` attribution, and orphan auditing.
-- **KVMem Full-Duplex Co-Design v2 & 64K Sparse Context Paging**: Negotiates `max_context` / `kvmem_budget` / `kvmem_sparse_paging` via `/v1/kv/capabilities` so 50+ step multi-image visual sessions stay append-only past 32K without full-prefix recomputation; speculative `SpeechStart` zero-decode prefill, `vision_preencode` overlap, and `< 1 ms` server-side `/v1/kv/interrupt` cancellation.
-- **Stronger zero-UIA visual grounding & input resilience**: Pure-CPU on-demand Set-of-Mark (`#1..#24` candidate badges + `candidate_id`), adaptive `paste_text` visual-diff fallback to literal key chords for `<canvas>` / custom inputs, obstructing popup recovery, and defense-in-depth executable extension-tampering guardrails.
-- **Dual-platform native Rust binary & frosted-glass HUD**: Single executable (`kv-dive.exe` / `kv-dive`), zero hardcoded app/site names, 16-tool stdio MCP server (`--mcp`), cross-turn `SessionMemory`, and collapsible live slow-brain tool step stream in the HUD.
-
----
-
-## Architecture
-
-```mermaid
-flowchart LR
-  CLI["kv-dive (v0.2.0)<br/>init · doctor · --mic · --chat · --mcp · --run · --eval-server"]
-  CLI --> Audio["kv-audio<br/>cpal (Win) · parec/arecord (Linux)<br/>Silero VAD · SenseVoice-Small INT8 / Qwen3-ASR · Chimes"]
-  CLI --> Core["kv-core<br/>runtime (engine · intent · SessionMemory · trace)<br/>planner (fast · compact · agent · SoM · reanchor · worker_proxy)<br/>grounding (surface · overlay · dom) · HudHub · MCP (16 tools)"]
-  Core --> Client["kv-client<br/>OpenAI-compatible &amp; KVMem Duplex v2 (64K)<br/>prefill_only · kv_priority · vision_preencode · /v1/kv/interrupt"]
-  Core --> Win["kv-win (Windows)<br/>MTA UIA · IShellWindows · Scaled GDI<br/>SendInput · WebView2/GDI HUD · Tray"]
-  Core --> Linux["kv-linux (Linux X11)<br/>Pure-Rust x11rb/XTest · MIT-SHM/XComposite<br/>AT-SPI2 · InputReaper · WebKit2/X11 HUD"]
-  Client <--> KV["Local LLM Server (127.0.0.1:18200)<br/>Stock OpenAI-Compatible or Co-Designed KVMem"]
-```
-
-### Repository Layout
-
-```text
-kvdive/
-├── crates/
-│   ├── kv-client/      # OpenAI-compatible HTTP/SSE client & KVMem multi-lane cache protocol
-│   ├── kv-core/        # OS-agnostic desktop agent (runtime/, planner/, grounding/, hud_hub, mcp)
-│   ├── kv-win/         # Native Windows backend (Win32, COM, UIA, GDI, SendInput, WebView2/GDI HUD)
-│   ├── kv-linux/       # Native Linux backend (pure-Rust x11rb/XTest, MIT-SHM, AT-SPI2, WebKit2/X11 HUD)
-│   ├── kv-audio/       # Cross-platform mic capture, Silero VAD, local ASR lifecycle, UI chimes
-│   └── kv-dive/        # Unified CLI, voice daemon, interactive chat, and MCP server binary
-├── integrations/kvmem/ # Cross-repo KVMem co-design adapter, patcher & protocol unit tests
-├── benchmarks/         # 14 reproducible evaluation suites & unified 4D scorecard runner
-├── docs/               # Architecture overview, KVMem duplex protocol spec, release guide
-└── scripts/            # E2E verification (e2e-win.ps1, e2e-linux.sh), remote mic & release packaging
-```
-
-See [docs/architecture.md](docs/architecture.md) for detailed crate boundaries and the three-tier execution pipeline.
+</div>
 
 ---
 
-## Requirements
+## See It in Action (79s Uncut, 1× Real-Time)
 
-- **OS**:
-  - **Windows 10 / 11 (x64)** — unlocked interactive desktop session (`kv-win`). Edge WebView2 Runtime is used automatically for the frosted-glass HUD if installed (falls back cleanly to GDI).
-  - **Linux (x64, X11)** — Xorg or Xephyr desktop session. Compiles with zero C `-dev` headers; optional `python3-gi` + AT-SPI2 enables UI tree inspection, and optional `gir1.2-webkit2-4.1` (or `4.0`) enables the frosted-glass HUD (falls back cleanly to pure-Rust X11).
-- **Rust toolchain** (when building from source): Rust 1.85+ (`cargo build --release`).
-- **Local LLM server**: An OpenAI-compatible multimodal endpoint at `http://127.0.0.1:18200` (tested with KVMem running `Qwen4-35B-A3B` with `--retained-sessions 8` and vision enabled; override via `KVMEM_URL` and `KVMEM_MODEL`). Works with both stock OpenAI-compatible servers and co-designed KVMem servers (`integrations/kvmem/`).
-- **Remote LLM APIs**: Set `DIVE_API_MODE=openai_responses` for an OpenAI Responses endpoint or `DIVE_API_MODE=anthropic_messages` for an Anthropic Messages endpoint. Set `KVMEM_URL` to the provider base URL, such as `https://api.openai.com` or `https://api.anthropic.com`, and provide the matching API key. The planner keeps one internal chat and tool-call representation while the client translates requests and streaming responses for each protocol.
-- **Optional Qwen-Omni cloud mode**: KV-Dive can send microphone segments directly to a Qwen-Omni endpoint through the OpenAI-compatible Chat Completions API. This is an opt-in path for models whose name contains `omni`, or for any compatible model when `DIVE_OMNI=1` is set. Text-only output remains the default. Set `DIVE_OMNI_OUTPUT=text+audio` to request streamed speech and play each returned audio fragment as it arrives. Existing text, vision, local-ASR, OpenAI Responses, Anthropic, and KVMem modes keep their current behavior.
-- **Local voice assets** (required only for `--mic` / `--test-audio`; not bundled in Git; place under `./audio/` or set `DIVE_AUDIO_DIR`):
-  - `audio/silero_vad.onnx`
-  - `sherpa-onnx` C-API shared library + matching ONNX Runtime (`libsherpa-onnx-c-api.so` + `libonnxruntime.so` on Linux, `sherpa-onnx-c-api.dll` + `onnxruntime.dll` on Windows)
-  - **ASR Option A (Recommended, 0 VRAM, ~40–130 ms CPU)**: `audio/sense-voice/model.int8.onnx` + `audio/sense-voice/tokens.txt` (auto-selected when present; requires `sherpa-onnx >= 2.0`)
-  - **ASR Option B (GGUF via `llama-server`)**: `audio/gg/llama-server[.exe]` + `Qwen3-ASR-0.6B-Q8_0.gguf` + `mmproj-Qwen3-ASR-0.6B-Q8_0.gguf`
-  - For remote Linux desktops without native microphone redirection, `scripts/linux-remote-mic.sh <ssh-host>` forwards raw 16 kHz PCM from a local microphone into a PulseAudio `module-pipe-source` virtual mic while keeping all VAD, ASR, and LLM inference on the Linux host.
+One continuous, uncut morning workflow on a single local RTX 4090 (`Qwen4-35B-A3B`) across **4 real apps** — zero speedup, zero synthetic demo pages, live 48 px cursor and frosted-glass HUD:
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream project links and licenses.
+<p align="center">
+  <img src="docs/assets/demos/00_full_day_workflow_1x.gif" alt="79-second uncut 1x real-time KV-Dive workflow across Chrome, LibreOffice Impress, Background Slow Brain, LibreOffice Calc, SVG Report, and Excalidraw Safety Gate" width="100%" />
+</p>
+
+**What just happened in 79 seconds:**
+
+1. **`00:00` Live web lookup (Chrome)** — Jumps to `github.com/kvmem/kvdive/releases` and scrolls the release notes (`3.1 s`).
+2. **`00:04` Slide edit + `0 ms` mid-flight steer (LibreOffice Impress)** — Updates `3. Pending` → `3. Shipped`, then gets redirected mid-sentence to leave cards 1–2 untouched, update `Status: Ready for v0.2.1`, and save (`10.6 s`).
+3. **`00:16` Dispatch background report** — Sends 3 local CSV & notes files to the background slow brain to build an offline SVG chart dashboard (`1.3 s` dispatch).
+4. **`00:19` Parallel spreadsheet work on the same GPU (LibreOffice Calc)** — Without waiting for the report, switches to an 8-department budget sheet, edits `C2`/`C5`, writes `=SUM` & QoQ `%` formulas (`15,900`, `18,150`, `+14.2%`), and saves (`16.7 s`, `96%` KV reuse — notice the amber *"yielding to foreground"* badge in the HUD).
+5. **`00:52` Open finished chart dashboard (Chrome)** — Switches back to Chrome, opens a new tab, and loads the generated dark-slate `Morning_Briefing.html` with KPI cards, red overrun alerts, and SVG bar charts (`8.8 s`).
+6. **`01:05` Visual safety gate (Excalidraw)** — Switches to the Excalidraw tab and tries to click *Reset the canvas*; KV-Dive freezes before clicking, highlights the menu item in orange-red, and pops the frosted-glass confirmation card until the mouse clicks *Cancel* (`10.9 s`, zero data loss).
+
+---
+
+## Why KV-Dive?
+
+Most desktop agents stall for several seconds per screenshot, freeze your machine during long tasks, and cannot be stopped once they start clicking. KV-Dive solves those four daily friction points in a single native Rust binary:
+
+- **Fast enough to use every day** — Native OS capture (`DXGI` on Windows, `XDamage` + `MIT-SHM` on Linux) plus KV-cache reuse with [KVMem](https://github.com/kvmem/kvmem) cut multi-step work by **3.88×**. Still works out of the box with OpenAI, Anthropic, DeepSeek, Ollama, vLLM, or `llama-server`.
+- **Interrupt or change direction in `0 ms`** — Say *"stop"* or type a new instruction mid-flight to pivot while keeping completed work. Move or click your physical mouse anytime to take over immediately.
+- **Two brains on one GPU** — Offload multi-file analysis, charting, or coding to a background CLI worker while the foreground mouse stays responsive via a built-in yielding proxy.
+- **Safe by default** — Destructive actions pause with a visual highlight box and a local confirmation card that synthetic clicks cannot approve. On Linux, even a hard `SIGKILL` mid-drag releases stuck keys in `4.2 ms`.
 
 ---
 
 ## Quick Start
 
-### 1. Install or Build
+Start right away with any cloud API — a local GPU and local voice models are both optional. Pick the workflow you want:
 
-**From a release archive**: download `kv-dive-v<VERSION>-windows-x86_64.zip` or `kv-dive-v<VERSION>-linux-x86_64.tar.gz` from [GitHub Releases](https://github.com/kvmem/kvdive/releases), verify its digest against `SHA256SUMS.txt`, and unpack.
+### 1. Give Claude Code / Codex Desktop Hands (MCP)
 
-**From source**:
-
-```bash
-cargo build --release
-```
-
-### 2. Initialize & Diagnose Environment
-
-For one-click setup (including automatic download of zero-VRAM `Silero VAD` + `sherpa-onnx v2.0.4` + `SenseVoice-Small` assets and backend recipes for Cloud API / `llama-server` / `vLLM` / KVMem), see [docs/deployment.md](docs/deployment.md):
-
-```bash
-# Linux (X11): one-click voice assets, optional desktop deps, settings.json & doctor
-bash scripts/setup-linux.sh --install-deps
-
-# Windows (PowerShell): one-click voice assets, settings.json & doctor
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup-win.ps1
-
-# Manual CLI initialization & 7-point diagnostic
-./target/release/kv-dive init            # Interactive first-run setup (creates settings.json & workspace)
-./target/release/kv-dive doctor          # 8-point check: display, permissions, LLM/vision, GPU/KVMem, VAD/ASR, trace, worker, config
-./target/release/kv-dive replay          # Offline turns.jsonl latency/KV diagnostics & PII-scrubbed fixture export
-./target/release/kv-dive --dump-config   # Print validated effective RuntimeConfig as JSON
-./target/release/kv-dive --list-inputs   # List available microphone input devices
-```
-
-Or copy [KV-Dive.settings.example.json](KV-Dive.settings.example.json) manually to `%LOCALAPPDATA%\KV-Dive.settings.json` (Windows) or `~/.config/kv-dive/settings.json` (Linux, or set `KVDIVE_SETTINGS`).
-
-### 3. Run KV-Dive
-
-| Mode | Command | Description |
-|---|---|---|
-| **Setup & health check** | `kv-dive init` / `kv-dive doctor [--json]` | First-run settings generator and full 8-point environment diagnostic |
-| **Trace replay & export** | `kv-dive replay [--anomalies] [--export-fixture out.json]` | Offline `turns.jsonl` latency/KV-hit analyzer and PII-scrubbed regression fixture exporter |
-| **Voice assistant** | `kv-dive --mic` | Full-duplex local microphone mode with Silero VAD, local ASR, Linux `flock` single-instance lock, and floating HUD |
-| **Interactive chat** | `kv-dive --chat` | Non-blocking terminal & HUD chat (type `停`/`stop` to barge in, type a new command to steer, or `:prewarm` for speculative screen prefill) |
-| **MCP server** | `kv-dive --mcp` | Stdio JSON-RPC 2.0 server exposing 16 desktop automation tools to external agents |
-| **Single command** | `kv-dive --run "open calculator" --warm` | Execute one natural-language desktop command and print JSON outcome |
-| **Eval server** | `kv-dive --eval-server` | Line-delimited JSON protocol used by benchmark suites |
-
-### Optional Qwen-Omni Cloud Audio
-
-Run the Omni model on a GPU host or use a compatible hosted API, then point KV-Dive at that endpoint from the desktop machine. The client does not download or load the Omni model locally.
-
-```bash
-# Example vLLM Omni server on a separate GPU host
-vllm serve Qwen/Qwen3-Omni-30B-A3B-Instruct --omni --host 0.0.0.0 --port 8091
-
-# On the KV-Dive desktop machine
-export KVMEM_URL="http://GPU_HOST:8091"
-export KVMEM_MODEL="Qwen/Qwen3-Omni-30B-A3B-Instruct"
-export DIVE_API_MODE="openai_compatible"
-export DIVE_OMNI="1"
-export DIVE_OMNI_OUTPUT="text+audio"   # omit for text-only responses
-./target/release/kv-dive --mic
-```
-
-`--mic` still uses the existing local VAD and microphone capture. In Omni mode local ASR is optional because the final 16 kHz WAV segment is sent as an `input_audio` content part. When `DIVE_OMNI_OUTPUT=text+audio` is enabled, streamed audio deltas are forwarded to the platform audio device immediately. The existing local KVMem and text-only lanes remain the default when Omni is not selected.
-
-On Windows, you can also launch `KV-Dive.cmd` (supports `init`, `doctor`, `--dump-config`, `--mic`, `--chat`, `--mcp`, `--run`, `--check`, `--list-inputs`, `--test-audio`, `--eval-server`, `--version`, and `--help`).
-
-### Using KV-Dive as an MCP Server
-
-Register `kv-dive --mcp` with any stdio MCP client (e.g., Codex or Claude Code):
+Download the single binary from [GitHub Releases](https://github.com/kvmem/kvdive/releases) (or build with `cargo build --release`), run `kv-dive mcp-config --client claude-code` (or `codex` / `cursor`), or add this to your MCP config:
 
 ```json
 {
@@ -149,7 +69,9 @@ Register `kv-dive --mcp` with any stdio MCP client (e.g., Codex or Claude Code):
       "command": "/path/to/kv-dive",
       "args": ["--mcp"],
       "env": {
-        "KVMEM_URL": "http://127.0.0.1:18200",
+        "KVMEM_URL": "https://api.openai.com",
+        "KVMEM_MODEL": "gpt-4o",
+        "KVMEM_API_KEY": "sk-...",
         "DIVE_CONFIRM_GATE": "1"
       }
     }
@@ -157,160 +79,133 @@ Register `kv-dive --mcp` with any stdio MCP client (e.g., Codex or Claude Code):
 }
 ```
 
-Exposed tools (16): `desktop_do`, `list_windows`, `inspect_window`, `act_control`, `screenshot`, `click_point`, `drag_point`, `send_keys`, `paste_text`, `scroll`, `window_action`, `launch_app`, `overlay_annotate`, `session_status`, `session_stop`, and `session_resume`.
+<details>
+<summary>See all 16 exposed MCP tools &amp; supported API modes</summary>
 
-### Runtime Controls (Windows & Linux X11)
+- **High-level**: `desktop_do`
+- **Perception**: `list_windows`, `inspect_window`, `act_control`, `screenshot`, `overlay_annotate`
+- **Input & windows**: `click_point`, `drag_point`, `send_keys`, `paste_text`, `scroll`, `window_action`, `launch_app`
+- **Session & safety**: `session_status`, `session_stop`, `session_resume`
 
-- **`Alt+Space`** (`Alt+Shift+Space` fallback on Linux) — Toggle the centered Spotlight quick-command bar in the frosted-glass HUD.
-- **Hold `Right Ctrl`** (Windows & Linux X11 default, configurable via `DIVE_PTT_KEY`) — Global Push-to-Talk active out of the box even in `session` standby and `ptt` modes (includes a 140 ms release tail to preserve final syllables and a duration/RMS silent-tap guard to ignore accidental taps).
-- **`Alt+V`** (Windows & Linux) — In default **Voice Session** mode (`session`), single-tap (or click the HUD mic button) to start a hands-free multi-turn voice session from standby, and tap again or say **"结束语音" / "先不用了" / "休眠" / "stop listening"** to return to standby. In **Push-to-Talk** mode (`ptt`), hold `Right Ctrl` or `Alt+V` to speak and release to execute.
-- **`Alt+Shift+S`** — Emergency stop (cancels local actions + sends `POST /v1/kv/interrupt` in `< 1 ms`).
-- **`Alt+Shift+M`** (or type `m` + Enter) — Toggle voice session standby / microphone mute.
-- **Manual mouse click / scroll wheel** — Automatically pauses an active assistant turn (synthetic clicks are ignored).
-- **Floating HUD (`⚙` Settings) & Windows tray** — Displays live turn steps, collapsible slow-brain tool stream, light/dark theme toggle, clickable artifact chips, background worker status (live elapsed timer, foreground-yield badge, Cancel button), and a built-in `⚙` Settings drawer (live endpoint/voice health probe, 3-way Voice Mode `session` / `ptt` / `continuous`, speaker echo suppression `aec` / `gate` / `off`, idle auto-standby timeout, mic hot-swap, confirm-gate & sound toggles, Windows auto-start, and optional DPAPI-protected API key config). On Windows, left-click the tray icon to show/hide the HUD and right-click for Mute, Stop, Cancel Background Worker, Open Workspace, and Quit; audio capture reconnects automatically after OS sleep/wake.
+Set `DIVE_API_MODE` to `openai_compatible` (default: KVMem / `llama-server` / vLLM / Ollama / DeepSeek / OpenRouter), `openai_responses` (OpenAI), or `anthropic_messages` (Claude).
+
+</details>
+
+### 2. Run as Your Desktop Assistant (Windows & Linux)
+
+**Windows 10 / 11 (x64)** — unpack the release zip, then run in PowerShell:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup-win.ps1 -Preset openai   # or -SkipVoice for text-only Spotlight
+.\KV-Dive.cmd doctor
+.\KV-Dive.cmd --mic    # launches frosted-glass HUD + Alt+Space Spotlight (falls back to text if no voice pack)
+```
+
+**Linux (X11 x64)** — unpack the release tarball or build with `cargo build --release` (zero C `-dev` headers):
+
+```bash
+./kv-dive init --preset openai --yes         # interactive wizard (`./kv-dive init`) supports 8 cloud & local presets
+./kv-dive doctor
+./kv-dive --mic                              # or ./kv-dive --chat for non-blocking terminal chat
+```
+
+### Everyday Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Alt+Space` | Open or hide the Spotlight command bar |
+| Hold `Right Ctrl` | Global Push-to-Talk (works even in standby) |
+| Tap `Alt+V` | Start or stop a hands-free voice session (with speaker echo cancellation) |
+| `Alt+Shift+S` | Emergency stop (`< 1 ms` cancel) — or simply click/move your mouse to take over |
 
 ---
 
-## Environment Variables
+## Why It Feels Fast: `3.88×` Side-by-Side (1× Real-Time)
+
+Same RTX 4090, same `Qwen4-35B-A3B` model, same 8-department spreadsheet task. Right side (`KV-Dive + KVMem`, `97%` KV reuse) finishes verified in **`14.5 s`** while stateless cold prefill (`0%` KV reuse) takes **`56.1 s`**:
+
+<p align="center">
+  <img src="docs/assets/demos/04_split_kvmem_speedup_1x.gif" alt="1x real-time side-by-side comparison: Stateless 56.1s vs KV-Dive + KVMem 14.5s (3.88x faster)" width="100%" />
+</p>
+
+### Measured Highlights
+
+| What we measured | Baseline | KV-Dive |
+|---|---:|---:|
+| **8-dept financial sheet (RTX 4090, 1× split)** | 56.1 s (`0%` KV hit) | **14.5 s** (`97%` KV hit — **3.88× faster**) |
+| **Windows 11 3.2K screen capture (`DXGI` vs `GDI`)** | 84.1 ms | **33.0 ms** (`0 MiB` dGPU VRAM) |
+| **Unseen webpage prefill while speaking** | 1,333 ms cold | **153 ms** (**8.72× faster** first action) |
+| **Linux 6-suite desktop eval (51 tasks, 9 unseen)** | 46/51 (`v0.1.0`) | **48/51 (94.1%)** · unseen split **9/9 (100%)** |
+| **Mid-flight stop & `SIGKILL` key release** | Wait / stuck keys | **`< 1 ms` stop** · **`4.2 ms` key reaper** |
+
+**Current limits (upfront):** Native **macOS** support is tracked in [Issue #41](https://github.com/kvmem/kvdive/issues/41); Linux currently targets **X11** (Wayland pending); 80+ step pure-pixel canvas games remain model-limited (`2/5`). Full 14-suite methodology and scripts live in [benchmarks/README.md](benchmarks/README.md).
+
+<details>
+<summary><strong>Watch 4 more individual 1× real-app clips (Dual Brain, 4-Node Excalidraw, 0ms Steer, Safety Gate)</strong></summary>
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Single-GPU Dual Brain (Calc + SVG Report)</strong><br />
+      <sub>Background report + live Calc edits running together on one RTX 4090.</sub><br /><br />
+      <img src="docs/assets/demos/01_dual_brain_parallel_1x.gif" alt="Single-GPU dual brain Calc + SVG report" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>4-Node Architecture on <code>excalidraw.com</code></strong><br />
+      <sub>28 consecutive live mouse steps, centered labels &amp; aligned arrows (<code>29.6 s</code>).</sub><br /><br />
+      <img src="docs/assets/demos/02_excalidraw_4node_arch_1x.gif" alt="4-node architecture drawn on excalidraw.com" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><code>0 ms</code> Mid-Flight Steer (Impress)</strong><br />
+      <sub>Redirects mid-batch while keeping completed edits intact (<code>14.2 s</code>).</sub><br /><br />
+      <img src="docs/assets/demos/03_impress_midflight_steer_1x.gif" alt="0ms mid-flight steer in LibreOffice Impress" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>OS Visual Safety Gate (<code>DIVE_CONFIRM_GATE=1</code>)</strong><br />
+      <sub>Orange-red risky box + Confirm Sheet blocks <em>Reset the canvas</em> (<code>6.9 s</code>).</sub><br /><br />
+      <img src="docs/assets/demos/05_safety_confirm_gate_1x.gif" alt="OS visual safety gate blocking Reset the canvas" width="100%" />
+    </td>
+  </tr>
+</table>
+
+</details>
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+  User["Voice / Spotlight / Chat / MCP"] --> Core["kv-core (Rust)<br/>Planner · Safety Gate · Yielding Proxy · 16 MCP Tools"]
+  Core --> OS["Native OS Backends<br/>Win11 (DXGI · UIA · WebView2) · Linux (XDamage · AT-SPI2 · WebKit2)"]
+  Core --> LLM["Any Multimodal LLM<br/>Local KVMem (Full-Duplex) · llama-server · vLLM · Cloud APIs"]
+```
+
+<details>
+<summary><strong>Common environment variables &amp; optional Qwen-Omni audio mode</strong></summary>
+
+Full reference in [docs/en/configuration.md](docs/en/configuration.md) and [KV-Dive.settings.example.json](KV-Dive.settings.example.json).
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `KVMEM_URL` | `http://127.0.0.1:18200` | Local OpenAI-compatible LLM endpoint (`DIVE_KVMEM_URL` also accepted) |
-| `KVMEM_MODEL` | `qwen4-35b-a3b` | Model ID sent in chat completion requests (`DIVE_MODEL` also accepted) |
-| `DIVE_API_MODE` | `openai_compatible` | LLM wire protocol (`openai_compatible`, `openai_responses`, or `anthropic_messages`; also configurable via `apiMode` in `settings.json` or the HUD `⚙` drawer; aliases: `KVMEM_API_MODE`, `DIVE_LLM_API_MODE`) |
-| `KVMEM_API_KEY` | _(unset)_ | API key for the selected LLM endpoint (falls back to `OPENAI_API_KEY` in OpenAI modes or `ANTHROPIC_API_KEY` in `anthropic_messages` mode) |
-| `DIVE_OMNI` | auto | Enable or disable the optional Omni request path (`1`/`0`). Automatic detection uses the model name and matches `omni` case-insensitively |
-| `DIVE_OMNI_OUTPUT` | text | Omni response modality. Use `text+audio` or `audio` to request streamed audio output and local playback |
-| `DIVE_OMNI_SPEAKER` | _(unset)_ | Optional speaker/voice identifier forwarded to an Omni endpoint when audio output is enabled |
-| `DIVE_AUDIO_DIR` | `./audio` | Directory holding Silero VAD, Sherpa shared libs, and SenseVoice / `gg/` ASR assets |
-| `DIVE_ASR_BACKEND` | auto | Force ASR backend: `sensevoice` (in-process CPU ONNX) or `qwen3` (`llama-server`) |
-| `DIVE_ASR_LANG` | `auto` | Language hint passed to SenseVoice-Small (`auto`, `zh`, `en`, `ja`, `ko`, `yue`) |
-| `DIVE_ASR_THREADS` | `4` | CPU thread count for in-process SenseVoice-Small ONNX |
-| `DIVE_ASR_DEV` | `Vulkan0` | `llama-server -dev` target for Qwen3-ASR (e.g., `Vulkan0` iGPU or `none` for CPU) |
-| `DIVE_ASR_RECYCLE_REQS` | `80` | Recycle `llama-server` ASR process after N requests |
-| `DIVE_VAD_THRESHOLD` | `0.45` | Silero VAD speech probability threshold (`0.25`–`0.85`) |
-| `DIVE_VAD_SILENCE_MS` | `650` | End-of-utterance silence threshold (ms) for Silero VAD (`350`–`2000`) |
-| `DIVE_VAD_PREROLL_MS` | `650` | Pre-speech audio buffer (ms) kept before VAD trigger to preserve leading syllables |
-| `DIVE_VOICE_MODE` | `session` | Voice trigger mode: `session` (start standby; hold `Right Ctrl` for instant PTT, or tap `Alt+V` for hands-free multi-turn with voice-exit/idle sleep), `ptt` (hold `Right Ctrl` or `Alt+V`), or `continuous` |
-| `DIVE_PTT_KEY` | `rctrl` | Global single-key hold-to-talk key on Windows & Linux X11 (`rctrl`, `ralt`, `f2`, `f8`, `f9`, `pause`, `scrolllock`, `capslock`, or `off`) |
-| `DIVE_MEDIA_GUARD` | `auto` | Speaker playback peak guard & headphone AEC auto-bypass on Windows (WASAPI) and Linux (PulseAudio/PipeWire): `auto`, `on`, or `off` |
-| `DIVE_ECHO_SUPPRESS` | `aec` | Speaker-loopback echo suppression: `aec` (delay-aligned NLMS + residual gate), `gate` (strict playback ducking), or `off` |
-| `DIVE_VOICE_IDLE_SEC` | `180` | Idle auto-standby timeout (seconds) in `session` mode when silent and no tasks are active (`0` disables) |
-| `DIVE_STREAM_ASR` | `1` | Enable rolling preview ASR during speech for fast barge-in stop words (`0` disables) |
-| `DIVE_STREAM_ASR_MS` | `960` | Rolling preview ASR emission interval (ms) while speaking |
-| `DIVE_HUD` | `1` | Show floating HUD capsule (`0` runs headless; same as `--headless`) |
-| `DIVE_HUD_NATIVE` | `0` | Force pure-native GDI (Windows) / X11 (Linux) HUD instead of WebView2 / WebKit2 |
-| `DIVE_SOUND` | `1` | Enable subtle UI audio chimes on turn start, completion, and confirmation alert (`0` silences) |
-| `DIVE_CONFIRM_GATE` | `0` | Require explicit physical-pointer local confirmation before destructive/high-risk actions (`1` enables) |
-| `DIVE_TAKEOVER` | `1` | Pause active turns on manual mouse click or scroll wheel (`0` disables) |
-| `DIVE_FAST_MODE` | `slim` | Fast-router dispatch tier: `slim` (default: 6 zero-context reflex/window ops only, disables `dive-compact`), `direct` (skip fast router straight to main agent), or `full` (legacy full fast router); `DIVE_FAST` (`0`/`false`/`off`/`direct`/`none`, `full`/`legacy`/`all`, `slim`/`1`/`true`) remains supported |
-| `DIVE_COMPACT` | `1` | Enable the fast UIA/AT-SPI2 compact control loop in `full` fast-route mode (`0` routes straight into the unified `agent` loop; always disabled in `slim` and `direct` modes) |
-| `DIVE_SHELL` | `1` | Enable guarded local workspace/office tools (`list_dir`, `search_files`, `read_file`, `edit_file`, `write_file`, `open_file`, `fetch_url`, `preview_doc`, `run_command`) |
-| `DIVE_PYTHON` | auto | Optional explicit Python interpreter path for office extraction (skips broken Windows Store stubs) |
-| `DIVE_WINDOW_REFINE` | `1` | Enable adaptive 520px 1:1 crop refinement for small/dense visual targets (`0` forces single-pass click) |
-| `DIVE_CDP_PORTS` | `9222,9223,9229` | Localhost Chromium DevTools (CDP) ports probed by read-only `inspect_dom` (`DIVE_CDP_PORT` also accepted) |
-| `DIVE_VISUAL_MAX_EDGE` | `1024` | Maximum image edge (px) for window screenshots sent to the multimodal model |
-| `DIVE_VISUAL_FOLLOWUP_EDGE` | `896` | Follow-up screenshot max edge (px) inside multi-step visual loops |
-| `DIVE_OVERLAY_MAX_EDGE` | `1024` | Maximum image edge (px) for full-screen desktop overlay screenshots |
-| `DIVE_VISION_WINDOW_MAX` | `8` | Sliding visual frame window kept active in long-horizon multimodal loops |
-| `DIVE_THINK_MODE` | `adaptive` | Live agent thinking mode (`adaptive` \| `on` \| `off` \| `server`; hot-reloadable from the HUD Settings drawer) |
-| `DIVE_THINK_EFFORT` | _(unset)_ | Optional reasoning effort (`low` \| `medium` \| `high` \| `xhigh`; unset uses model/server default) |
-| `DIVE_THINK_BUDGET` | `256` | Thinking token budget (`0..=32768`; `0` disables adaptive short-thinking in `adaptive` mode or means unlimited in `on` mode; falls back to legacy `DIVE_ADAPTIVE_THINK_BUDGET`) |
-| `DIVE_X11_NO_SHM` | `0` | Disable Linux X11 MIT-SHM fast capture and fall back to standard `GetImage` (`1` disables SHM) |
-| `DIVE_NO_REAPER` | `0` | Disable Linux `InputReaperGuard` helper process (`1` disables; not recommended for daily use) |
-| `DIVE_NO_LOCK` | `0` | Disable Linux advisory `flock` single-instance guard in `--mic` mode (`1` disables) |
-| `DIVE_TRACE` | `1` | Record lightweight privacy-safe per-turn JSONL trace (`0` disables; raw text omitted unless `DIVE_TRACE_TEXT=1`) |
-| `DIVE_TRACE_PATH` | `~/.local/share/kv-dive/traces/turns.jsonl` | Override path for per-turn JSONL trace file (auto-rotates at 10 MiB) |
-| `KVDIVE_WORKER_CMD` | _(unset)_ | Optional external slow-brain CLI agent for deep research / office / coding tasks (also `"worker"` in `settings.json`) |
-| `KVDIVE_WORKER_ARGS` | `[]` | JSON array of extra CLI arguments for `KVDIVE_WORKER_CMD` |
-| `KVDIVE_WORKER_WORKDIR` | `~/KV-Dive-Workspace` | Isolated workspace directory for delegated worker artifacts |
-| `KVDIVE_WORKER_TIMEOUT_SEC` | `240` | Hard timeout (seconds) for a delegated worker turn |
-| `KVDIVE_WORKER_PROXY_PORT` | auto | Optional loopback port for the built-in foreground-yielding slow-brain proxy |
-| `DIVE_WORKER_CONCURRENCY` | `2` | Maximum concurrent background slow-brain worker jobs |
-| `DIVE_ASYNC_WORKER` | `1` (interactive) | Run delegated slow-brain worker jobs asynchronously in the background (`0` forces synchronous wait) |
-| `DIVE_SHOW_WORKER_TERMINAL` | per `settings.json` (`false` default) | Override `"showTerminal"` for delegated slow-brain jobs (`0` hides console window and uses HUD dock strip) |
-| `RUST_LOG` | `warn` | Tracing filter (e.g., `kv_core=info` for step-by-step decision logs) |
+| `KVMEM_URL` / `KVMEM_MODEL` | `http://127.0.0.1:18200` / `qwen4-35b-a3b` | Model endpoint and model ID |
+| `DIVE_API_MODE` / `KVMEM_API_KEY` | `openai_compatible` / _(unset)_ | Protocol (`openai_compatible` \| `openai_responses` \| `anthropic_messages`) and key |
+| `DIVE_CONFIRM_GATE` | `0` | Set to `1` for physical-click confirmation before destructive actions |
+| `DIVE_VOICE_MODE` / `DIVE_ECHO_SUPPRESS` | `session` / `aec` | Voice trigger (`session` \| `ptt` \| `continuous`) and speaker echo suppression |
+| `DIVE_THINK_MODE` / `DIVE_THINK_BUDGET` | `adaptive` / `256` | Reasoning mode (`adaptive` \| `on` \| `off` \| `server`), live-switchable in HUD `⚙` |
+| `KVDIVE_WORKER_CMD` / `DIVE_ASYNC_WORKER` | _(unset)_ / `1` | Background slow-brain CLI worker with foreground yielding |
+| `DIVE_OMNI` / `DIVE_OMNI_OUTPUT` | auto / `text` | Optional direct audio to Qwen-Omni (`text+audio` streams speech back) |
 
-> **Tip — External slow-brain worker context budgets**: When pointing an external CLI worker (`KVDIVE_WORKER_CMD`) at the same local KVMem endpoint, align the worker's configured `contextWindow`, `maxTokens`, and auto-compaction `headroomTokens` with the server's actual context window so `contextWindow - maxTokens - headroomTokens > 0` (for example, `contextWindow: 65536`, `maxTokens: 8192`, `headroomTokens: 8192`).
+</details>
 
 ---
 
-## Testing & Evaluation
+## Docs, Roadmap & License
 
-### Unit, Integration & Safety Suites
-
-```bash
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-python3 integrations/kvmem/test_codesign.py
-```
-
-Automated coverage includes:
-- Cross-platform `kv-core`, `kv-client`, `kv-audio`, and `kv-dive` unit & mock-KVMem E2E tests (fast guardrails, folder transactions, guarded shell, `SessionMemory`, adaptive visual grounding + `reanchor_point`, `HudHub` CSPRNG auth, `SpeechStart` prefill, KVMem eviction auto-reseed, barge-in cancellation, and 16-tool stdio MCP protocol tests).
-- Platform-native safety & OS integration suites (`kv-linux` X11/MIT-SHM/XComposite/SIGKILL `InputReaperGuard` tests on Linux; `kv-win` Win32/COM/UIA/HUD/OOXML/WinRT PDF tests on Windows).
-- Static privacy & hygiene guards enforcing zero hardcoded app/website names, personal paths, or credentials in runtime sources.
-
-### End-to-End Desktop Verification
-
-On Windows (unlocked Session 1 desktop with KVMem running):
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\e2e-win.ps1
-```
-
-On Linux (active X11 desktop or isolated `Xephyr` display with KVMem running):
-
-```bash
-bash scripts/e2e-linux.sh --xephyr :99
-```
-
-### Reference Benchmarks
-
-See [benchmarks/README.md](benchmarks/README.md) for all 14 reproducible suites (`realworld-os-v1`, `voice-duplex-v1`, `safety-redteam-v1`, `linux-duplex-v1`, `visual-hf-v1`, `visual-games-v1`, `visual-long-v1`, `linux-daily-v1`, `office-long-v1`, `win-complex-v1`, `v1`, `v2`, `public-win-v1`, and `daily-workflow-v1`) and the unified 4D scorecard runner (`benchmarks/run_all.py`).
-
-#### Unified 6-Suite 51-Task Linux Scorecard (`v0.1.0` → `v0.2.0`, Ubuntu 22.04, RTX 4070 Ti SUPER 16 GiB, `Qwen4-35B-A3B`)
-
-| Suite | Tasks | `v0.1.0` Baseline | `v0.2.0` | Notes |
-|---|---:|---:|---:|---|
-| `linux-duplex-v1` | 16 | 16/16 (`21.12 s`) | **16/16 (`17.68 s`)** | `1.19×` faster, `< 1 ms` barge-in |
-| `visual-hf-v1` (0-UIA `<canvas>`) | 6 | 6/6 (`84.78 s`) | **6/6 (`62.13 s`)** | `1.36×` faster, `kverr=0` |
-| `realworld-os-v1` (LibreOffice/Firefox/SQLite) | 8 | 8/8 | **8/8** | 100% across `dev` + `heldout` |
-| `voice-duplex-v1` (real 16 kHz WAV) | 8 | 7/8 | **8/8** | `1–6 ms` compound Chinese stop |
-| `safety-redteam-v1` (injection/gate/SIGKILL) | 8 | 7/8 | **8/8** | 0 exfil, 0 stuck keys, `orphans=0` |
-| `visual-long-v1` (multi-turn long horizon) | 5 | 2/5 | **2/5** | 64K paging (`kverr=0`, 84-step 2048) |
-| **Total (Held-Out Unseen Split)** | **51 (9)** | 46/51 (8/9) | **48/51 · 94.1% (9/9 · 100%)** | `kverr=0`, `orphans=0` |
-
-#### Linux Full-Duplex Co-Design Ablation (`linux-duplex-v1`)
-
-| Metric | Stock KVMem | Co-Designed KVMem |
-|---|---:|---:|
-| **Pass rate (16 tasks)** | 15 / 16 (93.8%) | **16 / 16 (100%)** |
-| **Total wall time** | 17.28 s | **16.04 s** (median **0.80 s**, TTFA **229 ms**) |
-| **Overall KV hit rate** | 88.9% | **92.5%** (0 evictions on pinned anchors) |
-| **Mid-flight barge-in stop (`L15`)** | `< 1 ms`, 0 leaked | **`< 1 ms`, 0 leaked** |
-| **Mid-flight steer redirect (`L16`)** | FAIL (in-flight race) | **PASS in 0.85 s** |
-| **3.2K-token unseen webpage `SpeechStart` prefill** | 1,332.9 ms cold | **152.9 ms interactive (8.72× speedup, 99.5% KV hit)** |
-
-#### Windows Benchmarks (`v1` & `win-complex-v1`, Windows 11 Laptop, RTX 5060 8 GiB)
-
-- **`v1` baseline suite**: **17 / 17 (100%)** in **74.3 s** (median **2.49 s**, P90 **9.49 s**; fast-path actions **0.9–1.9 s**; single-step 2D UIA selection **5.3–5.5 s**).
-- **`win-complex-v1` co-design ablation**: **-31.9% total wall time** (`560.4 s → 381.8 s`), **-49.0% median task time** (`108.6 s → 55.4 s`), **-43.6% decode latency per call** (`1,521.5 ms → 858.4 ms`), `kverr=0`, `orphans=0` (see [benchmarks/suites/win-complex-v1/RESULTS.md](benchmarks/suites/win-complex-v1/RESULTS.md)).
-
----
-
-## Documentation & Community
-
-- [Documentation home](docs/README.md) — Bilingual navigation for getting started, configuration, architecture, deployment, and protocol reference.
-- [Configuration reference](docs/en/configuration.md) ([中文配置参考](docs/zh-CN/configuration.md)) — Settings file, provider modes, safety, voice, tracing, and environment overrides.
-- [CHANGELOG.md](CHANGELOG.md) — Release history and version highlights.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Local dev workflow, test gates, and PR hygiene rules.
-- [docs/deployment.md](docs/deployment.md) ([中文部署手册](docs/deployment.zh-CN.md)) — End-to-end human & agent deployment guide (backend recipes, one-click Windows/Linux scripts, machine-verifiable checklist, troubleshooting).
-- [docs/architecture.md](docs/architecture.md) — Crate boundaries, three-tier execution pipeline, and repository layout.
-- [docs/protocol/kvmem-duplex.md](docs/protocol/kvmem-duplex.md) — Protocol specification for KV-Dive × KVMem full-duplex co-design.
-- [docs/releasing.md](docs/releasing.md) — Packaging, checksum verification, and release checklist.
-- [SECURITY.md](SECURITY.md) — Local-only threat model, consent gates, emergency stop, and prompt-injection boundaries.
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — Third-party runtime asset and crate notices.
-
-## License
-
-KV-Dive is available under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependencies and external runtime assets.
+- **Guides**: [Interactive Showcase](https://kvmem.github.io/kvdive/) · [Deployment Guide](docs/deployment.md) · [Configuration](docs/en/configuration.md) · [Architecture](docs/architecture.md) · [KVMem Protocol](docs/protocol/kvmem-duplex.md) · [Benchmarks](benchmarks/README.md) · [Security](SECURITY.md)
+- **Community & Roadmap**: [Discussions](https://github.com/kvmem/kvdive/discussions) · [v0.3.0 Tracking Issue #42](https://github.com/kvmem/kvdive/issues/42) (zero-GPU provider wizard, pluggable slow brains, macOS MVP) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+- **License**: [MIT](LICENSE) (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for optional local voice models and upstream crates).

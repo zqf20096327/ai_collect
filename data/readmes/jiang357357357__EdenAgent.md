@@ -4,6 +4,17 @@
 
 **为未说完的话，留一处相会的地方。**
 
+![伊芙与莉莉安，EDEN 启动器的浅色和深色主题](docs/assets/eden-themes.jpg)
+
+Eden Agent 是一个桌面智能体。你可以和喜欢的角色聊天、用语音交流，也可以打开项目，让她一起读代码、改文件。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workspace-dark.jpg">
+  <img width="100%" src="docs/assets/workspace-light.jpg" alt="Eden Agent 工作台，左侧是会话列表，中间是夜间观测计划和清单读取记录，右侧是调月莉音的记忆大厅">
+</picture>
+
+*Eden Agent 2.1.0 工作台 · 对话和文件读取记录使用演示数据*
+
 [![CI](https://github.com/jiang357357357/EdenAgent/actions/workflows/ci.yml/badge.svg)](https://github.com/jiang357357357/EdenAgent/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-host-3178c6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22.23.1-339933?logo=nodedotjs&logoColor=white)
@@ -14,6 +25,9 @@
 
 </div>
 
+<details>
+<summary>名字的由来</summary>
+
 > “要用皂荚木作一柜。”<br>
 > “我要在那里与你相会。”
 >
@@ -21,7 +35,7 @@
 
 Eden Agent 的灵感来自《蔚蓝档案》里的「什亭之匣」。
 
-我们想让自己喜欢的角色住进电脑里。平时写代码，她可以待在桌面一角。碰到查了半天也没找到原因的 bug，就把项目文件夹打开，叫她一起看看。
+</details>
 
 ## 功能一览
 
@@ -29,7 +43,11 @@ Eden Agent 的灵感来自《蔚蓝档案》里的「什亭之匣」。
 
 你可以给每个角色单独设置档案、声线和模型。想换套衣服，打开「值日生」就能试穿。静态立绘、Spine 和 Live2D 都能移动、缩放和左右翻转。
 
-收起聊天窗口后，还可以把她留在桌面上当桌宠。配置好语音服务，就能直接开口和她说话，也能听她念出回复。
+![值日生页面，左侧选择角色，右侧调整莉莉安的立绘](docs/assets/duty.jpg)
+
+收起聊天窗口后，可以把她留在桌面上当桌宠。点开原子岛就能发消息。配置好语音服务后，还能直接开口和她说话，听她念出回复。
+
+<p align="center"><img width="76%" src="docs/assets/companion.jpg" alt="原子岛快速聊天与莉莉安桌宠并排展示"></p>
 
 ### 一起工作
 
@@ -37,15 +55,22 @@ Eden Agent 的灵感来自《蔚蓝档案》里的「什亭之匣」。
 
 给这段会话选好工作区，她就可以查找生成报告的代码、修改文件、运行命令。打开生成的 HTML，左边是源码，右边是预览，改完就能看效果。
 
+<details>
+<summary>查看工作区截图 · HTML 源码与预览</summary>
+
 ![工作区分栏显示一份示例自检报告的 HTML 源码和预览](docs/assets/workspace-editor.png)
+
+</details>
 
 任务多的时候，可以让几个子智能体分头处理。切到别的窗口后，从原子岛也能看进度、停止当前任务。需要她操作电脑时，可以用桌面控制。
 
-### 记忆与日记
+### 记忆、日记与备忘录
 
-我们希望下次打开聊天窗口时，你不用再从自我介绍开始。
+| 角色记忆 | 我的备忘录 |
+| --- | --- |
+| ![莉莉安记住了每周录一种声音的约定](docs/assets/memory.jpg) | ![备忘录里的渡口和老街录音计划](docs/assets/memos.jpg) |
 
-比如你习惯用哪种编程语言，这类偏好可以存进长期记忆。想回头看看那天聊了什么，可以翻日记，也可以打开原来的会话接着聊。怕自己忘了的事，先记在备忘里。配置好调度服务和通知渠道后，还能安排提醒和自醒。
+比如，让莉莉安记住「每周去城里录一种声音」的约定，再把周末要去的地点写进备忘录。想回头看看那天聊了什么，可以翻日记，也可以打开原来的会话接着聊。配置好调度服务和通知渠道后，还能安排提醒和自醒。
 
 会话和长期记忆保存在本机。使用云端模型或外部服务时，相应请求会发给服务提供方。
 
@@ -65,7 +90,9 @@ Eden Agent 可以发现局域网里的共享资料库，配对后就能接收文
 
 ## 快速开始
 
-从源码运行需要 **Node.js 22.23.1、npm 和 Git**。前后端都依赖主仓库的共享包和脚本，克隆时请带上子模块。
+本仓库提供 Eden Agent 的源码。首图展示的是 EDEN 桌面发行版的启动器主题，启动器和角色原画不随本仓库分发。
+
+从源码运行需要 **Node.js 22.23.1、npm 和 Git**。前后端都依赖本仓库的共享包和脚本，克隆时请带上子模块。
 
 ```sh
 git clone --recurse-submodules https://github.com/jiang357357357/EdenAgent.git
@@ -94,18 +121,13 @@ test -e .monconfig || cp .monconfig.example .monconfig
 
 </details>
 
-选择一个世界，配置好模型后启动。
-
-| 世界 | 默认端口 | 准备工作 |
-| --- | --- | --- |
-| 尘世 | `40093` | 配置服务商，在本地选择模型或设置 `EDEN_AGENT_MODEL=provider/model` |
-| 伊甸园 | `40092` | 连接 Mon Core，完成认证并绑定角色或导演模型 |
+启动器的「EDEN」分组列出桌面客户端和核心服务。核心服务默认使用 `40092` 端口，可独立运行或随桌面客户端启动。请登录 EDEN 账号，为角色或导演绑定模型。
 
 ```sh
 npm run dev
 ```
 
-开发 Web 默认地址为 `http://127.0.0.1:40091`。进入刚配置的世界，新建会话并确认有可用模型。
+开发 Web 默认地址为 `http://127.0.0.1:40091`。登录后新建会话并确认有可用模型。
 
 ## 项目文档
 
@@ -116,7 +138,7 @@ npm run dev
 
 ## 使用与授权
 
-终端、插件、技能、MCP 和连接器当前使用系统账户权限本机执行，OS 沙箱处于暂停状态；工具审批、超时和取消仍然生效。双世界分别保存进程与数据，本机执行不提供两个世界之间的 OS 文件或网络隔离。
+终端、插件、技能、MCP 和连接器当前使用系统账户权限本机执行，OS 沙箱处于暂停状态；工具审批、超时和取消仍然生效。账号分别保存会话数据。本机执行仍受操作系统账户权限约束。
 
 源码依据 [PolyForm Noncommercial 1.0.0](LICENSE) 提供非商业使用，商业使用须取得[单独书面授权](COMMERCIAL-LICENSE.md)。这是一项源代码公开项目，并非 OSI 定义的开源许可。许可历史见 [LICENSING.md](LICENSING.md)。
 

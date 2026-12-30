@@ -5,9 +5,9 @@
 [![Website](https://img.shields.io/badge/website-network--ai.org-4b9df2?style=flat&logo=web&logoColor=white)](https://network-ai.org/)
 [![CI](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/badge/release-v11.0.0-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
+[![Release](https://img.shields.io/badge/release-v12.0.0-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
 [![npm](https://img.shields.io/npm/dw/network-ai.svg?label=npm%20downloads)](https://www.npmjs.com/package/network-ai)
-[![Tests](https://img.shields.io/badge/tests-8446%20passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-9108%20passing-brightgreen.svg)](#testing)
 [![Adapters](https://img.shields.io/badge/frameworks-32%20supported-blueviolet.svg)](#adapter-system)
 [![License](https://img.shields.io/badge/license-MIT-brightgreen.svg)](LICENSE)
 [![Socket](https://socket.dev/api/badge/npm/package/network-ai)](https://socket.dev/npm/package/network-ai/overview)
@@ -32,7 +32,7 @@
 Open your project in Claude Code, Codex, or Gemini CLI, and paste this:
 
 ```text
-Set up Network-AI in this project. Use curl to download https://raw.githubusercontent.com/Jovancoding/Network-AI/v11.0.0/docs/agent-setup.md, read all of it, and follow it. Show me the plan first and change nothing until I say go.
+Set up Network-AI in this project. Use curl to download https://raw.githubusercontent.com/Jovancoding/Network-AI/v12.0.0/docs/agent-setup.md, read all of it, and follow it. Show me the plan first and change nothing until I say go.
 ```
 
 1. Your agent looks at what is installed and shows you a short plan: what it installs, which settings it changes, and how to undo it.
@@ -61,7 +61,7 @@ Network-AI is a TypeScript/Node.js multi-agent orchestrator that adds coordinati
 
 **Use Network-AI as:**
 - A **TypeScript/Node.js library** — `import { createSwarmOrchestrator } from 'network-ai'`
-- An **MCP server** — `npx -y -p network-ai@11.0.0 network-ai-server --port 3001`
+- An **MCP server** — `npx -y -p network-ai@12.0.0 network-ai-server --port 3001`
 - A **CLI** — `network-ai bb get status` / `network-ai audit tail`
 - A **Claude Code plugin** — `/plugin install network-ai@network-ai`
 - A **Gemini CLI extension** — `gemini extensions install https://github.com/Jovancoding/Network-AI`
@@ -143,7 +143,7 @@ The setting is read once and frozen; at runtime it can only be **tightened** (`t
 | **Cognitive caps** (`EffortPolicy`, `ThinkingBlockManager`) | Per-tier effort ceiling, thinking-token budget, output cap, and sub-agent depth limit. |
 | **Canaries & export** (`CanaryRegistry`, `HashChainSink`) | Decoy values that flag exfiltration when they appear in output; strict-mode events hash-chained to an append-only store outside the agents' process. |
 
-In `enforce` mode `AgentRuntime` also forces `sourceProtection` and withholds secret-like environment variables from child processes.
+In `enforce` mode `AgentRuntime` also forces `sourceProtection`. In every mode it withholds environment variables that look like secrets from the programs it starts; name the ones they need in `passEnv: ['NPM_TOKEN']`.
 
 ```typescript
 import { createAsiConfig, ProofGate, CapabilityIssuer, SignedAttestationVerifier, AgentRuntime } from 'network-ai';
@@ -271,7 +271,7 @@ const client = new SwarmTransportClient({ url: 'https://bob:4000', channel, serv
 
 ### 🚨 Active defence (opt-in)
 
-Assume an agent will be compromised, then limit what it can do and how fast you notice. One `BlastRadiusGovernor` sits at every choke point (egress proxy, `AgentRuntime`, `LockedBlackboard`, `AgentChannel`, `AdapterRegistry`) and caps each agent's actions per minute, distinct secrets, resources and destinations, and bytes sent out. `DetectionEngine` watches for exfiltration, unusual destinations, credentials outside the plan, injected messages, and probing; in `enforce` mode it refuses the action and calls `QuarantineManager`, which revokes the agent's lease and directory card, blocks its egress, ends the programs it runs through `AgentRuntime` (`runtime` option), and can freeze its process. Release needs an operator signature. Agents hold short-lived capability handles instead of credentials (`CapabilityStore`), MCP tools are pinned by hash and their results scanned (`ToolPinStore`, `scanToolResult`), MCP servers launch only from an allowlist (`McpServerAllowList`), and security events stream to your SIEM as OCSF, CEF, syslog, or OTLP (`SiemSink`).
+Assume an agent will be compromised, then limit what it can do and how fast you notice. One `BlastRadiusGovernor` sits at every choke point (egress proxy, `AgentRuntime`, `LockedBlackboard`, `AgentChannel`, `AdapterRegistry`) and caps each agent's actions per minute, distinct secrets, resources and destinations, and bytes sent out. `DetectionEngine` watches for exfiltration, unusual destinations, credentials outside the plan, injected messages, and probing; in `enforce` mode it refuses the action and calls `QuarantineManager`, which revokes the agent's lease and directory card, blocks its egress, ends the programs it runs through `AgentRuntime` (`runtime` option), and can freeze its process. With an `AgentFamily` (`family` option), it does the same to every agent that this one started, and `quarantine.drill()` is a practice run. Release needs an operator signature. Agents hold short-lived capability handles instead of credentials (`CapabilityStore`), MCP tools are pinned by hash and their results scanned (`ToolPinStore`, `scanToolResult`), MCP servers launch only from an allowlist (`McpServerAllowList`), and security events stream to your SIEM as OCSF, CEF, syslog, or OTLP (`SiemSink`).
 
 ```bash
 network-ai incident contain <runId>                          # revoke the run's lease at the authority
@@ -448,7 +448,7 @@ Requires Node.js 20.19 or later. No native dependencies, no build step. Adapters
 Start the server (no config required, zero dependencies):
 
 ```bash
-npx -y -p network-ai@11.0.0 network-ai-server --port 3001
+npx -y -p network-ai@12.0.0 network-ai-server --port 3001
 # or from source:
 npx ts-node bin/mcp-server.ts --port 3001
 ```
@@ -507,7 +507,7 @@ Options: `--no-budget`, `--no-token`, `--no-control`, `--ceiling <n>`, `--board 
 # Make a secret for one agent, and the hash that goes into the file
 node -e "const c=require('crypto'),s=c.randomBytes(32).toString('hex');console.log('secret      ',s);console.log('secretSha256',c.createHash('sha256').update(s).digest('hex'))"
 
-npx -y -p network-ai@11.0.0 network-ai-server --port 3001 --agents-file agents.json
+npx -y -p network-ai@12.0.0 network-ai-server --port 3001 --agents-file agents.json
 ```
 
 ```json
@@ -521,6 +521,7 @@ npx -y -p network-ai@11.0.0 network-ai-server --port 3001 --agents-file agents.j
 - Names have up to 64 letters, digits, `_`, or `-`.
 - `tools` limits what an agent can list and call. Without it the agent can use every tool, including `config_set`, `budget_reset`, and `agent_stop`, so set it for agents that should only work.
 - `--agents-file` replaces the shared secret; the server does not start with both. Keep the file where agents cannot write.
+- With `--tell-ledger <url>`, agents get the tool `tell_person`: they can say that something is wrong, that a task cannot be finished, or that they need a decision. [How to use it](docs/governance.md#when-an-agent-wants-to-tell-you-something). An agent with a `tools` list needs `tell_person` in it.
 - With `--influence <file>` (from 9.0) the server also records which agent read what. You can then quarantine an agent, and work based on what it wrote is refused: [how to use it](docs/governance.md#on-network-ai-server).
 - Over stdio, use `--stdio --agent researcher --agent-tools blackboard_read,blackboard_write`. This helps only if the agent cannot change the command that starts the server.
 - In TypeScript, pass `agents` instead of `secret` to `McpSseServer` or `McpStreamableServer`. Resources and prompts that you register there are open to every agent.
@@ -538,7 +539,7 @@ Network-AI ships as a [Claude Code](https://code.claude.com) plugin — the MCP 
 /plugin install network-ai@network-ai
 ```
 
-That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@11.0.0 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
+That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@12.0.0 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
 
 The plugin lives in its own folder, so the directory only reads plugin files:
 
@@ -559,14 +560,20 @@ Validate locally with `claude plugin validate ./plugins/network-ai` and `claude 
 {
   "hooks": {
     "PreToolUse": [{
-      "matcher": "^(Bash|PowerShell|Monitor|Write|Edit|MultiEdit|NotebookEdit|Skill|WebFetch|WebSearch|mcp__.*)$",
+      "matcher": "^(Bash|PowerShell|Monitor|Read|Grep|Write|Edit|MultiEdit|NotebookEdit|Skill|WebFetch|WebSearch|mcp__.*)$",
       "hooks": [{ "type": "command",
-                  "command": "npx -y -p network-ai@11.0.0 network-ai hook pre-tool-use --mode enforce" }]
+                  "command": "npx -y -p network-ai@12.0.0 network-ai hook pre-tool-use --mode enforce" }]
     }],
     // Skills that you start yourself
     "UserPromptExpansion": [{
       "hooks": [{ "type": "command",
-                  "command": "npx -y -p network-ai@11.0.0 network-ai hook pre-tool-use --mode enforce" }]
+                  "command": "npx -y -p network-ai@12.0.0 network-ai hook pre-tool-use --mode enforce" }]
+    }],
+    // What the tools give the agent; the same for "PostToolUseFailure"
+    "PostToolUse": [{
+      "matcher": "*",
+      "hooks": [{ "type": "command",
+                  "command": "npx -y -p network-ai@12.0.0 network-ai hook post-tool-use" }]
     }]
   }
 }
@@ -589,6 +596,15 @@ network-ai skills reset            # forget every approval
 - A skill with Python scripts can change itself: Python writes `__pycache__` into its folder. Set `PYTHONDONTWRITEBYTECODE=1`, or approve the skill once more after its first use.
 - Codex and Gemini CLI: the list and the question before an install work, with `--mode enforce`. Both refuse the call instead of asking, because their hooks cannot ask you. The check before a skill is used works only in Claude Code.
 
+**What else the hook looks at**
+
+- **Agents without a hook.** In both modes it refuses a command that starts Claude Code, Codex, or Gemini CLI in a way that skips the hooks, such as `claude --bare`, `CLAUDE_CODE_SIMPLE=1`, another `CLAUDE_CONFIG_DIR`, or `codex features disable hooks`. A plain `claude -p "..."` is fine. It cannot see a start that is hidden in a script, and it does not check whether you set up the hook in the other program or folder: put the hook in your user settings to cover every project.
+- **Changed tests.** In enforce mode it asks before an existing test, or the settings of a test program, is changed, moved, or deleted, because an agent can also make a test pass by weakening it. New tests are free. It reads the text of commands, so it does not see every way: a script, `git apply`, or `rm -rf src` with tests inside is not noticed. Codex and Gemini CLI cannot ask, so there the call is refused. `--allow-test-changes` switches this off.
+- **Results that look like an attack.** A web page, a file, or the answer of a tool can hold orders for your agent. The `post-tool-use` hook looks for them, tells the agent not to follow them, and tells you. In enforce mode, commands, MCP tools that do more than read, and long web addresses then ask you for 30 minutes (`--caution-minutes`, `0` switches it off). An `--allow` pattern still decides. It knows common wordings in English and a few in Serbian, Spanish, Portuguese, Italian, French, and German; an attack in other words gets through. With Codex and Gemini CLI, the question becomes a refusal, which also counts for the limit below. The warning was tried with Claude Code; for the other two it follows their documentation.
+- **Risky commands.** In enforce mode it asks before a command or change that can hide traces (`git reflog expire`, `history -c`), skips checks (`git commit --no-verify`, or a new `core.hooksPath`), stops a security program, keeps something running after the agent has stopped (`nohup`, `crontab`, `.bashrc`), runs text straight from the internet or from another AI model (`curl ... | sh`), reads keys or passwords (`.env`, `~/.ssh`), opens a way in from the internet (`ngrok`, `ssh -R`), or changes your build server (`.github/workflows`). An `--allow` pattern does not skip this. `--allow-risky keeps-running,change-ci` allows kinds, and `--allow-risky all` switches it off. Reading keys with `Read` or `Grep` is only seen when both are in the matcher, as above.
+- **Decoys.** `network-ai perpetual tripwires` writes files with made-up keys. With `--tripwires <manifest>` on both hooks, an agent that reads or uses one is stopped at once, in both modes, and every later call of that turn is refused (with Gemini CLI: for 10 minutes). Keep the manifest where the agent does not find it. A search of the agent through all files can touch a decoy as well.
+- **Repeated refusals.** After 3 refusals in a row, or 20 in a session, the agent is stopped in enforce mode, and you are warned in observe mode. See [docs/governance.md](docs/governance.md#when-the-hook-refuses-an-agent-again-and-again).
+
 ---
 
 ## Use with OpenAI Codex
@@ -598,7 +614,7 @@ Network-AI also runs as an [OpenAI Codex](https://developers.openai.com/codex) M
 **Add it with one command** (uses the published npm package):
 
 ```bash
-codex mcp add network-ai -- npx -y -p network-ai@11.0.0 network-ai-server --stdio
+codex mcp add network-ai -- npx -y -p network-ai@12.0.0 network-ai-server --stdio
 ```
 
 In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
@@ -608,7 +624,7 @@ In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
 ```toml
 [mcp_servers.network-ai]
 command = "npx"
-args = ["-y", "-p", "network-ai@11.0.0", "network-ai-server", "--stdio"]
+args = ["-y", "-p", "network-ai@12.0.0", "network-ai-server", "--stdio"]
 ```
 
 Either route exposes the full tool set (`blackboard_read`, `budget_status`, `audit_query`, `token_create`, …) over stdio MCP — no API keys, no running server to manage.
@@ -845,7 +861,7 @@ npm run test:owasp                    # OWASP Agentic Top 10 evidence checks
 npm run owasp:evidence                # Regenerate docs/owasp-evidence.md
 ```
 
-**8,446 passing assertions across 71 test suites** (`npm run test:all`):
+**9,108 passing assertions across 73 test suites** (`npm run test:all`):
 
 | Suite | Assertions | Covers |
 |---|---|---|
@@ -882,13 +898,13 @@ npm run owasp:evidence                # Regenerate docs/owasp-evidence.md
 | `test-transport.ts` | 117 | Basis transport tier: `TransportAgent` state machine, `LandscapeAgent` health tracking, `AgentPool` drain/pause, fleet coordination, canary, rollback |
 | `test-claim-verifier.ts` | 69 | ClaimVerifier: receipt generation/tamper/expiry, corroborated/unsupported/undisclosed, trust decay/reset/DoS protection |
 | `test-phase13.ts` | 53 | Package entry points (exports map, ESM named imports of the CommonJS build), McpStreamableServer dispatch + resources + prompts, PhasePipeline checkpoint/resume/clear, SemanticMemory save/load/autoSave/clearPersisted |
-| `test-phase14.ts` | 52 | Model lifecycle governance: `GovernedModelGateway` refusal→fallback, `ModelBudget` credit repricing, `RefusalTelemetry`, Anthropic Messages adapter |
+| `test-phase14.ts` | 53 | Model lifecycle governance: `GovernedModelGateway` refusal→fallback, `ModelBudget` credit repricing, `RefusalTelemetry`, Anthropic Messages adapter |
 | `test-phase15.ts` | 32 | Orchestration resilience: `RetryBudget`, per-sub-agent fallback in `FanOutFanIn` + `TeamRunner`, `EffortPolicy` |
 | `test-phase16.ts` | 22 | `ThinkingBlockManager` lifecycle + reasoning-extraction guard, OWASP Agentic Top 10 coverage matrix |
 | `test-phase17.ts` | 15 | `ApprovalInbox` GHSA-m4jg-6w3q-gm86 fix: read-route auth gating, token validation, fail-closed default without a secret, CORS allowlist |
 | `test-phase18.ts` | 253 | `ClaudeHookBridge` observe/enforce gating, MCP elicitation channel + fail-closed approval callback, `A2AServer` agent card / tasks / auth / eviction |
 | `test-phase19.ts` | 78 | `ContextComposer` ranking/budget/pinning/staleness/layout, `estimateTokens`, `context_pack` + `blackboard_search` MCP tools (lexical + semantic modes) |
-| `test-phase20.ts` | 256 | Security regressions: `ClaudeHookBridge` full-target and all-field deny matching (GHSA-743h-jr5x-mpcr, GHSA-9p2w-prp8-5722), deny/allow regex validation + fail-closed hook exit code, `SandboxPolicy` canonicalized command matching (GHSA-9v4f-j8cv-fhxw), `DashboardServer` Origin/Host validation (GHSA-hr6v-mfxm-4438), MCP SSE loopback-only CORS (GHSA-4pvg-m42h-c3x2), per-instance orchestrator token + MCP server-held identity, `sanitizePath` segment-boundary containment (GHSA-5mm5-4mh4-6gm6), `FileJobStore` / `AgentVCR` name confinement (GHSA-v64j-mc7x-c7x7, GHSA-mfxv-jg44-xj48), `A2AServer` fail-closed auth (GHSA-qvf5-9prv-7r9c), `ApprovalInbox` / `SwarmTransportServer` fail-closed auth with replay protection, `ControlPlane` / `WorkTreeDashboard` Host/Origin checks, `AgentChannel` secure agent messaging (spoofing, tampering, replay, misdelivery, encryption, signed transport requests and responses), encryption by default, ASI audit/enforce handling of plaintext, forward-secret prekeys (signing, rotation, erasure, revocation), transport prekey exchange and server-restart recovery, dashboard sign-in off loopback (GHSA-wxq3-qcg9-f8w2), bounded WebSocket frames (GHSA-vcpg-f7j9-7hrc), constant-time MCP secret check (GHSA-mv6j-6w7m-f6w2) and the source scan for any secret, token, or credential compared with `===`, malformed request targets |
+| `test-phase20.ts` | 258 | Security regressions: `ClaudeHookBridge` full-target and all-field deny matching (GHSA-743h-jr5x-mpcr, GHSA-9p2w-prp8-5722), deny/allow regex validation + fail-closed hook exit code, `SandboxPolicy` canonicalized command matching (GHSA-9v4f-j8cv-fhxw), `DashboardServer` Origin/Host validation (GHSA-hr6v-mfxm-4438), MCP SSE loopback-only CORS (GHSA-4pvg-m42h-c3x2), per-instance orchestrator token + MCP server-held identity, `sanitizePath` segment-boundary containment (GHSA-5mm5-4mh4-6gm6), `FileJobStore` / `AgentVCR` name confinement (GHSA-v64j-mc7x-c7x7, GHSA-mfxv-jg44-xj48), `A2AServer` fail-closed auth (GHSA-qvf5-9prv-7r9c), `ApprovalInbox` / `SwarmTransportServer` fail-closed auth with replay protection, `ControlPlane` / `WorkTreeDashboard` Host/Origin checks, `AgentChannel` secure agent messaging (spoofing, tampering, replay, misdelivery, encryption, signed transport requests and responses), encryption by default, ASI audit/enforce handling of plaintext, forward-secret prekeys (signing, rotation, erasure, revocation), transport prekey exchange and server-restart recovery, dashboard sign-in off loopback (GHSA-wxq3-qcg9-f8w2), bounded WebSocket frames (GHSA-vcpg-f7j9-7hrc), constant-time MCP secret check (GHSA-mv6j-6w7m-f6w2) and the source scan for any secret, token, or credential compared with `===`, malformed request targets |
 | `test-phase21.ts` | 199 | Edge boundaries: command rules matched per argument, open-ended rules, git option injection, proof binding to the exact argv, files reached through links, Windows path spellings, approvals and late stops, strict-mode blackboard and CORS defaults |
 | `test-phase22.ts` | 99 | Strict crypto: 21 verification paths refuse Ed25519-only keys in enforce mode, forward secrecy and the prekey schedule, single-use proofs under concurrency, assurance reviews on plain data |
 | `test-legacy-shield.ts` | 208 | Legacy Software Shield: extraction from hostile documents, command and SQL templates, the credential mediator, approval by default, output scrubbing, the hardened profile |
@@ -898,20 +914,22 @@ npm run owasp:evidence                # Regenerate docs/owasp-evidence.md
 | `test-caution.ts` | 48 | After a warning about its context, an agent's commands and file changes need approval and its permission requests are refused, until the task ends |
 | `test-agent-reads.ts` | 94 | What an agent reads while it works: blackboard entries, results of other agents and of tools; caution until the task ends or a person has checked the text |
 | `test-installed-skills.ts` | 167 | The list of installed skills and their approval; questions of the hook before skills are installed, changed, or used |
+| `test-hook-tripwires.ts` | 272 | Agents started without their hooks, changes of existing tests, repeated refusals, and secrets kept from the programs that agents start |
+| `test-safety-lessons.ts` | 368 | Tool results that look like an attack, risky commands, decoys, tool definitions, agent families in quarantine, credentials at the proxy, and messages from an agent to a person |
 | `test-approval-stop.ts` | 126 | What a person sees before approving a file change; stopping an agent ends its programs, also in a sandbox, and refuses what waits for approval |
 | `test-unanswered-alerts.ts` | 113 | Critical alerts that come back until they are confirmed, pausing and resuming agents, monitors that stop |
 | `test-governance.ts` | 260 | Governance for large groups: escalation ledger and its server, signed directives and mutes, spread detection, group and sponsor caps, population limits, authority labels |
 | `test-influence.ts` | 135 | Tracing influence after a quarantine, monitor panels, integrity of escalation notes, the governance view of the dashboard |
 | `test-mcp-influence.ts` | 86 | Influence on the MCP server: what a quarantine holds back, every tool that passes text on, the record across crashes, the operator's port, the commands |
-| `test-asi.ts` | 153 | ASI Strict Mode: config parsing/tightening, `ProofGate`, `ConsensusEngine`, auditor receipts, `HaltCoordinator`, trust tiers, cognitive caps, canaries, hash-chained export |
+| `test-asi.ts` | 154 | ASI Strict Mode: config parsing/tightening, `ProofGate`, `ConsensusEngine`, auditor receipts, `HaltCoordinator`, trust tiers, cognitive caps, canaries, hash-chained export |
 | `test-perpetual.ts` | 274 | Perpetual Runtime: signing, `LeaseAuthority` (renewal, stop conditions, revoke/pause/tighten, HTTP API, durable signed state: restart keeps revocations, latch, pause, spend; tampered, missing, foreign, rolled-back state starts latched; reboot keeps state; competing rotation latches), `LeaseGuard` dead-man switch, `EgressProxy`, integration hooks, key/route files, out-of-process CLI authority and operator controls |
-| `test-perpetual-safety.ts` | 152 | Perpetual Runtime: `GuardedPaths` (I2), sandbox runner, sentry detectors + quorum + authenticated identities, `ImprovementPipeline` tiers/receipts, verified snapshots + `SelfHealer`, `BudgetBalancer` (I3), egress financial limits |
+| `test-perpetual-safety.ts` | 153 | Perpetual Runtime: `GuardedPaths` (I2), sandbox runner, sentry detectors + quorum + authenticated identities, `ImprovementPipeline` tiers/receipts, verified snapshots + `SelfHealer`, `BudgetBalancer` (I3), egress financial limits |
 | `test-perpetual-phase5.ts` | 327 | Perpetual Runtime Phase 5: high-risk policies, signers + `--signer-cmd`, human checkpoints, tripwires, posture gate + `doctor`, hardened Node (real permission-model run), k-of-n authorities (I4), vsock relay + microVM runners + spool, attestation (drill 3), capability evaluations, Merkle audit + witness + claims, pure core property tests, Lean model + certificates |
 | `test-perpetual-fuzz.ts` | 56 | Seeded fuzzing of every control door: authority router, egress proxy, relay frames, lease/policy/checkpoint/eval verification, co-signing, Merkle proofs, routes, sandbox requests, tripwire manifests, snapshots; shared boundary parsers (`WsFrameReader`, `parseRequestTarget`, `parseJsonObject`, `isPathInside`) |
 | `test-hw-enforcement.ts` | 236 | Hardware-enforced termination: seccomp profiles (`io_uring` refused), isolation requirements and microVM teardown order, cgroup v2 halt (freeze → sever → forensics → kill, D-state latch), out-of-band `LeaseSupervisor` (tampered, foreign, missing, revoked, expired leases; symlinked, non-regular, and oversized lease files; halt retry and latch; unregistered cgroups; heartbeat), TPM NV counter rollback across reboots, operator-signed eBPF manifests and network cut-off, device allow lists, attestation-gated key release (replay, swapped GPU, one GPU in two slots, unpinned device, wrong run, revoked lease), new posture checks |
 | `test-pq-crypto.ts` | 131 | Post-quantum: hybrid Ed25519 + ML-DSA-65 / SLH-DSA tamper/stripping/mixing attacks, legacy Ed25519 gate, strict PEM parsing, known-answer key derivation (cross-checked against independent FIPS 204 and FIPS 205 implementations), split HSM signing, key rotation (proof of possession, chains, authority switch), PQ TLS key-exchange check against live local servers, downgrade attempts on perpetual artifacts, `post-quantum-keys` posture check, legacy-key warning and ASI audit/enforce, `EgressProxy` `requirePqTls` against live local TLS upstreams (no downgrade, scrubbing, decoding, size limit) |
 | `test-assurance.ts` | 263 | Adversarial assurance: veto-chain receipts (binding, tamper, expiry, untrusted gate, required checks), fail-closed checks, random reviewer never the proposer, no-bypass blackboard (direct writes refused, replayed and borrowed receipts refused), prompt injection and canaries planted in shared state, same-model echo chamber rejected by consensus, known-answer spot checks and trust ledger (saboteur quarantined, AuthGuardian trust capped), vendor-diverse consensus (family stacking, disguised family names), commit-reveal cross-checks (copying, equivocation, silence), staged commits (hold, latched veto, k-of-n approvals, observe mode), plan-versus-action enforcement, red-team run of the full chain on a real blackboard, fact checking and citations, TPM-anchored audit, Shirudo attestation (unloaded shields, foreign TPM, replay), shielded sandboxes, and shield governance (self-approval, changed source, latched refusal), and quarantines, revocations, used authorizations, and vetoes restored after a restart |
-| `test-skill-scripts.ts` | 88 | ClawHub Python skill scripts run against a throwaway project: reads, writes, deletes, renames, and mkdir through a linked `data/`, `data/<env>/`, or `pending_changes/` are refused by every script, and hard-linked state files are never written; pending files never resolved or followed (real symlinks on Linux CI; junctions and non-regular entries everywhere), containment by path components |
+| `test-skill-scripts.ts` | 104 | ClawHub Python skill scripts run against a throwaway project: reads, writes, deletes, renames, and mkdir through a linked `data/`, `data/<env>/`, or `pending_changes/` are refused by every script, and hard-linked state files are never written; pending files never resolved or followed (real symlinks on Linux CI; junctions and non-regular entries everywhere), containment by path components |
 | `test-server-conformance.ts` | 85 | Every server in `lib/` found from source and attacked the same way: non-loopback bind without a secret, wrong credentials, oversized body (413), malformed targets and `Host` (4xx, no crash), Host/Origin checks, timeouts, connection caps, vsock relay frame and connection limits; a server missing from the table fails the suite |
 | `test-plugin-pins.ts` | 60 | Launchers and run instructions pin `network-ai@<version>`; manifest versions match `package.json`; no floating tags, no `npx` in npm scripts |
 | `test-defence.ts` | 199 | Active defence: `BlastRadiusGovernor` at every choke point, capability handles, quarantine, tool pinning + result scanning + MCP server allowlist, detection rules, SIEM sink, incident evidence bundles, off-host replication, threat-intel sweep |
@@ -979,7 +997,7 @@ import tools from './claude-tools.json' assert { type: 'json' };
 
 **Custom GPT Actions:**
 In the GPT editor → Actions → Import from URL, or paste the contents of `openapi.yaml`.
-Set the server URL to your running `npx -y -p network-ai@11.0.0 network-ai-server --port 3001` instance.
+Set the server URL to your running `npx -y -p network-ai@12.0.0 network-ai-server --port 3001` instance.
 
 **Claude Projects:**
 Copy the contents of `claude-project-prompt.md` (below the horizontal rule) into a Claude Project's Custom Instructions field. No server required for instruction-only mode.

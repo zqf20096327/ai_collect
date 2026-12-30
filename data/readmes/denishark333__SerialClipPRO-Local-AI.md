@@ -23,7 +23,7 @@
   </p>
 </div>
 
-![Serial ClipPRO: local AI finds the best moments of your VODs and turns them into vertical clips with subtitles](assets/readme/01_capa_en.webp)
+![Five vertical clips made in Serial ClipPRO, playing side by side on phones: a Free Mode video with the social networks scene, a gameplay stream with a webcam, words passing behind and in front of a person, a split-screen podcast, and a sentence spinning around the speaker](assets/readme/17_celulares_en.webp)
 
 **Your stream lives on in every clip.**
 
@@ -33,9 +33,11 @@ Long streams and no time to edit? Serial ClipPRO analyzes your VODs and prepares
 
 ## Download
 
-Download the `Serial-ClipPRO-3.7.0-Setup-x64.exe` installer from the [latest Release](https://github.com/denishark333/SerialClipPRO-Local-AI/releases/latest) or from [serialclip.pro](https://www.serialclip.pro/). After the first install, new versions can be installed from inside the app.
+Download the `Serial-ClipPRO-3.8.0-Setup-x64.exe` installer from the [latest Release](https://github.com/denishark333/SerialClipPRO-Local-AI/releases/latest) or from [serialclip.pro](https://www.serialclip.pro/). After the first install, new versions can be installed from inside the app.
 
 > Download the **Serial ClipPRO** installer. The "Source code (zip)" and "Source code (tar.gz)" files are the source code, not the ready-to-use app.
+
+This README follows the code. Whatever has not reached the installer yet is listed in the [Roadmap](#roadmap).
 
 ## Will it run on my PC?
 
@@ -87,8 +89,9 @@ Prefer to go step by step? **View in steps**, at the top of the Pipeline, opens 
 - Creates vertical 9:16 clips with animated subtitles and a **title on video** suggested by the AI.
 - Puts **your own watermark** on every clip. The app adds no mark of its own.
 - Gallery with the AI score and **Text to post** (suggested title, description and hashtags).
-- Review of each clip (text and framing) and **Editing** with effects.
+- Review of each clip (text and framing) and **Editing** with effects, such as **Animated text**, which goes behind the person.
 - **Send to CapCut** (experimental): creates a new project there with the clip split into tracks, with the title and subtitles as editable text.
+- **Free Mode:** upload the takes you recorded on your phone and the app makes a vertical video on its own, without the silences, with subtitles and with scenes that come from what you say.
 - **Video Queue:** add several videos, each with its own choices, and let the PC process them one at a time.
 - **From your phone** (optional): scan a QR Code and use the same app in your phone's browser, with the PC doing the work.
 - Interface in English or Portuguese, with a light theme, a dark theme or the same as Windows.
@@ -110,6 +113,18 @@ The AI helps with the selection. Review the clips and subtitles before posting.
 
 In the AI modes, clips are picked by score across the whole VOD, not by the order in which they appear. No mode is guaranteed to find every interesting moment. Processing time depends on the VOD length, the connection, the hardware and the chosen settings.
 
+## Free Mode: from the phone to a finished video
+
+For people who record themselves talking to the camera, with no stream and no VOD:
+
+1. Record in **takes**, one idea at a time. Made a mistake? Record another one and upload only the good ones.
+2. In **Free Mode**, on the PC or [from your phone](#from-your-phone), choose the videos and click **Make my video**.
+3. Watch it. The app has already cut the silences, joined the takes, made the subtitles and added the scenes.
+
+**The scenes come from your speech.** "Leave a like and subscribe", "follow me on Twitch", "the link is in the description", "it costs 50 dollars", "in 5 minutes", "first… second…", "that's a myth", "before and after", "dropped 30%": each one brings an animation right when the word is spoken, with your name, your platforms and your photo from **Channel Branding**. Don't like one? **Swap** the design, fix the text or **remove** it.
+
+The app recognizes the words, not the meaning of the sentence, and when in doubt it adds nothing. For now, scenes work in Portuguese and English. Each take can be up to 10 minutes long, and the finished video up to 3. Free Mode does not use the curation AI.
+
 ## Several videos at once
 
 In the **Video Queue**, add links or files and choose the mode, the number of clips and the framing for each one. They run one at a time, in the order of the list. The app keeps Windows from going to sleep meanwhile, and a problem in one video does not stop the others. The clips go to the Gallery, with a button for each video.
@@ -121,7 +136,7 @@ In the **Video Queue**, add links or files and choose the mode, the number of cl
 
 ## From your phone
 
-On the **Phone** page, turn on the access and point your phone's camera at the QR Code: the same app opens in the browser, with nothing to install. You can start a generation, follow it, and review and edit the clips with your finger. The PC does all the work and needs to stay on with the app open.
+On the **Phone** page, turn on the access and point your phone's camera at the QR Code: the same app opens in the browser, with nothing to install. You can start a generation, follow it, review and edit the clips with your finger, and send videos from the phone to **Free Mode**. The PC does all the work and needs to stay on with the app open.
 
 The access comes turned off and works inside your network, not over the internet. Picking files from the computer, deleting clips, sending to CapCut, and the keys and accounts stay on the PC only. Tested on an iPhone, with Safari; we have yet to test it on a real Android phone.
 
@@ -158,10 +173,11 @@ The layout follows each scene: webcam + content, a close-up on the face or conte
 
 ## Your branding and subtitles
 
-In the **Channel Branding** tab:
+On the **Channel Branding** page, which has the **Channel** and **Subtitles** tabs:
 
 - **Watermark:** your logo, signature or channel address as a PNG, at the size and position you want. People who find the clip elsewhere know where to watch the stream.
-- **Subtitles:** nine fonts, two styles (the spoken word highlighted or the whole phrase), ten colors, size from 50% to 130% and a draggable height.
+- **Channel profile:** your name, your channel name, the platforms you use and the profile photo. When the transcription gets your channel name wrong, the app spells it right in the subtitles. The platforms and the photo are used in the [Free Mode](#free-mode-from-the-phone-to-a-finished-video) scenes.
+- **Subtitles:** eleven fonts, four styles (the whole phrase, the spoken word highlighted, **Power word**, where one word lands big, or **Speech in the scene**, where your speech passes behind you and lands in front), ten colors, size from 50% to 130% and a draggable height.
 - **Platform guide:** the **Shorts**, **Reels** and **TikTok** buttons show where each app places its buttons, so the subtitle is not hidden.
 - **Title on video:** a line that stays on screen for the whole clip, suggested by the AI, with its own font and five styles: Plain, Sticker, Box, Torn strip and Black bar.
 
@@ -169,7 +185,11 @@ In the **Channel Branding** tab:
 
 ## Review and effects
 
-In **Clip Review**, each clip opens in two tabs: **① Text and title** (fix subtitles, change start and end) and **② Framing** (for that clip only). **Clip Editing** holds the effects: speed, speed ramp, remove part, replay, freeze, zoom, shake, transitions, Rage, arrow, circle, temporary title and To Be Continued (with your own song). The gallery cards have shortcuts to both.
+In **Clip Review**, each clip opens in two tabs: **① Text and title** (fix subtitles, change the power word, change start and end) and **② Framing** (for that clip only). **Clip Editing** holds the effects: speed, speed ramp, remove part, replay, freeze, zoom, shake, transitions, Rage, arrow, circle, temporary title, animated text and To Be Continued (with your own song). The gallery cards have shortcuts to both.
+
+**Animated text** has eight movements. In five of them, the text goes behind the person. The cut-out is automatic and done on your PC, only for the part with the effect.
+
+In **Speech in the scene** subtitles, the app picks what goes behind your head, what lands in front and on which words the picture moves closer. In Review, you change that sentence by sentence.
 
 ![Clip Review editor with the clip start and end bar and the subtitle for the current line](assets/readme/06_legendas_en.webp)
 
@@ -191,6 +211,24 @@ In **Clip Review**, each clip opens in two tabs: **① Text and title** (fix sub
 The **Social • Publish** tab opens the YouTube, TikTok, Instagram, Kick and Twitch sites inside the app, already in the exported clips folder. Posting is always done by you.
 
 See what changed in each version in the [version history](CHANGELOG.md).
+
+## Roadmap
+
+Everything this README shows has reached the installer, in 3.8.0. What is listed below is still an idea or waiting for a test.
+
+**Under consideration**
+
+- [ ] Undo and redo in Clip Editing.
+- [ ] Automatic draft in Review and Editing.
+- [ ] Canceling an Apply in progress.
+
+**Where you can help**
+
+- [ ] Test the phone access on a real Android device.
+- [ ] Test rendering on AMD and Intel graphics cards ([issue 5](https://github.com/denishark333/SerialClipPRO-Local-AI/issues/5)).
+- [ ] Write the first tests, if you want to get started with the code ([issue 3](https://github.com/denishark333/SerialClipPRO-Local-AI/issues/3) and [issue 4](https://github.com/denishark333/SerialClipPRO-Local-AI/issues/4)).
+
+There are no dates: the order may change, and an idea under consideration may not make it in. Have a suggestion? Open an [Issue](https://github.com/denishark333/SerialClipPRO-Local-AI/issues).
 
 ## Common problems
 
@@ -261,7 +299,7 @@ How the pipeline, curation, studio, updater, folders and API work: see the [tech
 
 ## Code signing policy
 
-Official downloads are published in this repository's Releases and linked from [serialclip.pro](https://www.serialclip.pro/). Version 3.7.0 uses an Ed25519 signature for in-app updates; it does not have a Windows Authenticode signature. SignPath Foundation signing is being prepared and is not yet approved. See the [Code signing policy](.github/CODE_SIGNING.md) and the [application privacy policy](PRIVACY.md).
+Official downloads are published in this repository's Releases and linked from [serialclip.pro](https://www.serialclip.pro/). Version 3.8.0 uses an Ed25519 signature for in-app updates; it does not have a Windows Authenticode signature. SignPath Foundation signing is being prepared and is not yet approved. See the [Code signing policy](.github/CODE_SIGNING.md) and the [application privacy policy](PRIVACY.md).
 
 The manual [Installer validation workflow](.github/workflows/build-installer.yml) produces an unsigned test installer and build evidence from a `main` commit. It does not publish Releases or use the maintainer's private signing key.
 

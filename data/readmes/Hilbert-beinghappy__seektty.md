@@ -100,8 +100,11 @@ deepseek --resume
 deepseek --resume <sessionId>
 deepseek --profile team-tui
 deepseek --version
+deepseek --check-dsh
 deepseek --update
 ```
+
+Run `deepseek --check-dsh` on its own before installing the plugin. The launcher runs `dsh --version` using `DSH_BIN` or `PATH` and compares it with this copy of SeekTTY's exact peer versions. A newer dsh can exceed the runtime minimum and still fail installation. The exit code is `0` for a match, `1` for a mismatch and `2` for an unknown version or invalid arguments. The check skips updates and Profile setup. It does not inspect a different package selected by `SEEKTTY_SPEC` or verify that a Profile can boot.
 
 `deepseek --update` is self-first: it checks SeekTTY before dsh, installs at most one compatible component per run, and never installs an untested gap or future Host. `DSH_BIN`, local installs, and `SEEKTTY_SPEC` overrides are left unchanged. Update failures do not block startup. Set `SEEKTTY_UPDATE=check` for a post-session notice or `SEEKTTY_UPDATE=0` to disable checks.
 
@@ -171,6 +174,8 @@ See [Compatibility and verification](#compatibility-and-verification) for the ac
 | Diagnostics and feedback | Runtime status, actionable `/doctor` checks, Session feedback, Assistant-message ratings, and feedback removal |
 
 SeekTTY reads these catalogs from the active Harness Profile. Unsupported optional capabilities degrade safely while dedicated terminal views continue to evolve.
+
+**Guide a running turn.** Open `/queue`, select a message and choose **Convert to steering** to add instructions without interrupting generation. **Steer entire queue** sends the displayed messages in order. Both steering and clearing skip messages that changed or left the queue, and leave new arrivals alone. If a request cannot be confirmed, the batch stops. Check the queue before trying again. An accepted request means the Host received it. The model may still be processing earlier input.
 
 **Find a waiting agent.** Open `/subagents`. The Agent Tree shows which discovered agents need an approval, an answer, or a plan review, including agents outside the visible rows. With the tree focused, press `F8` or click **Next pending** to cycle through them in discovery order. This reveals the selected branch without switching sessions. Press `Enter` to open the selected conversation. The shortcut disappears when there are no pending requests. SeekTTY only uses requests reported by the Host and does not search branches that have never been loaded.
 
@@ -304,6 +309,7 @@ Undo is local to each input, including search and masked secret fields. It does 
 | --- | --- |
 | F3 or `/mouse toggle` | Toggle full mouse mode and native terminal selection |
 | Mouse wheel / trackpad | Browse the internal transcript without moving composer focus, draft, selection, or cursor |
+| ↓ Jump to latest | In full mode, new output arriving while you browse history shows this button below the transcript. Click it to resume following the conversation, or press End when the transcript has focus. |
 | Ctrl+Shift+C | Copy the active in-app selection |
 | Ctrl+X in a non-secret overlay input | Cut the selection |
 | Backspace / Delete in an editable input | Delete the selection |

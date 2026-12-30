@@ -51,6 +51,17 @@ lifecycle-aware ports, staged execution, a git-like `Context`, queryable
 provenance, built-in contracts/scenarios/evals and a deterministic run
 receipt. See the [comparison](docs/en/comparison.md).
 
+**Recent (0.47.0)** — the production loop hardened without breaking changes:
+`ToolPolicy` → HITL bridge, contracts schema v2 review views, explicit
+quarantine disposition/retention with a `/hitl` review queue, PostgreSQL
+effect ledger + outbox dispatcher, warehouse table-snapshot receipts,
+token-aware context/history compaction, shared `PostgresPool`, trace-to-test
+fixture filters/redaction, HMAC/HTTP attestation verifiers, JSON/SQLite sources
+and live warehouse adapters, `ToolPacing` rate limits/circuit breakers,
+provider token counters, live SSE trace updates with multi-run compare and
+grouping, and `flow.chain`/`flow.fanout` typed wiring sugar. See
+[CHANGELOG.md](CHANGELOG.md) and [Roadmap](docs/roadmap.md).
+
 <p align="center">
   <img src="docs/img/reactifact-flow-hero.gif" alt="Reactifact Flow runtime: typed Flow stages and an auditable trace receipt with typed outputs, steps and replay hash" width="1000">
 </p>
@@ -250,7 +261,10 @@ flow.output(approval.case(Approval))
 the model schema; the runtime bridges the typed answer into an `AnswerModel`
 artifact. Plain `Chat(resume_pending=True)` text is not automatically parsed
 into a model — use the approval recipe above for free-text chat, or resume a
-`Human[...]` question with a model/mapping from a form or API.
+`Human[...]` question with a model/mapping from a form or API:
+`await chat.respond(session_id, question_id, {"approved": True})` (or
+`POST /api/chat/answer`) validates the answer against `resolution_schema`
+before resuming.
 
 `classify_approval` / `add_approval_interpreter` include a deterministic yes/no
 parser plus an optional LLM fallback; `ApprovalPolicy` is the single place for

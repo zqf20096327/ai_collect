@@ -741,6 +741,7 @@ Skills are the primary workflow surface. Commands remain convenient entry points
 ```bash
 /plugin list ecc@ecc
 ```
+
 </details>
 
 <details>
@@ -1859,4 +1860,4 @@ to Copilot's `applyTo:` glob list (rules without `paths` become `applyTo:
 | Commit message format | Per-task instruction in `settings.json` |
 | Skills | Native discovery in Copilot CLI (`.github/skills/`, `.agents/skills/`) |
 | Agents / delegation | Copilot CLI custom agents (`.github/agents/`, `--agent`) |
-| Rules | Path-specific instructions (`.github/instr
+| Rules | Path-specific instructions (`.github/inst

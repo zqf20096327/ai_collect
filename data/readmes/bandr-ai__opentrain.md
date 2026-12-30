@@ -7,33 +7,41 @@
   </picture>
 </h1>
 
-### The agent that post-trains open models
+### Your own post-training lab, run by an agent
 
-Tell it what to get better at. It finds the data, picks the method, trains the model and ships it.<br>
-**Works with the Claude, ChatGPT or Cursor subscription you already pay for. Trains on your laptop or your own GPU account.**
+Give it a goal. OpenTrain reads the research, finds or makes the data, builds the test, picks the model and the method,<br>
+trains it, and serves the version that wins. You watch it all live, and change its mind whenever you want.
+
+**Runs on the Claude, ChatGPT or Cursor subscription you already pay for. Trains on your laptop or your own GPU account.**
+
+```bash
+uvx opentrain-cli web
+```
 
 On OpenTrain Bench Lite it beat Claude Code on all five tasks in our [write-up](https://bandr.ai/write-up/opentrain/), with the same agent and the same base model.
 
 [![test](https://github.com/bandr-ai/opentrain/actions/workflows/test.yml/badge.svg)](https://github.com/bandr-ai/opentrain/actions/workflows/test.yml)
 ![python](https://img.shields.io/badge/python-3.11%E2%80%933.14-blue)
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/bandr-ai/opentrain/blob/main/LICENSE)
+[![discord](https://img.shields.io/badge/discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/UaUsnt3sre)
 
-[Quickstart](#quickstart) · [Set up with your agent](#let-your-agent-set-it-up) · [How it works](#how-it-works) · [Results](#results) · [Write-up](https://bandr.ai/write-up/opentrain/) · [Run it locally](#train-and-run-on-your-own-machine) · [Docs](https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md)
+[Quickstart](#quickstart) · [Set up with your agent](#let-your-agent-set-it-up) · [How it works](#how-it-works) · [Results](#results) · [Write-up](https://bandr.ai/write-up/opentrain/) · [Run it locally](#train-and-run-on-your-own-machine) · [Docs](https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md) · [Discord](https://discord.gg/UaUsnt3sre)
 
 </div>
 
-![OpenTrain planning, training and testing a small model on a Mac: 16 of 68 support emails right before, 68 of 68 after](https://raw.githubusercontent.com/bandr-ai/opentrain/main/docs/assets/demo.gif)
+![OpenTrain teaching a small model to answer shop questions with SQL on a Mac: 6 of 80 right before, 80 of 80 after](https://raw.githubusercontent.com/bandr-ai/opentrain/main/docs/assets/demo.webp)
 
-Post-training is the work that turns an open model into *your* model: finding the data, building a check,
-choosing between a better prompt, SFT, distillation and RL, tuning the run, and proving the new version
-is better. OpenTrain's agent does all of it.
+Post-training turns an open model into *your* model. It normally takes a team: someone to read the papers, someone
+to build the data, someone to run the GPUs, someone to say whether it really got better. OpenTrain does all of it.
 
-- **Your subscription.** The agent runs on your Claude, ChatGPT or Cursor plan. Sign in once: no API key to
-  set up, no per-token bill.
-- **Your machine.** Post-train and run small models right on your laptop, with SFT, rejection sampling,
-  distillation and RL. No GPU account needed; reach for a cloud GPU only when the model outgrows your machine.
-- **Your model.** It scores every version and ships the one that wins, as an OpenAI-compatible endpoint. The
-  weights are yours.
+| | |
+| --- | --- |
+| **Research** | Research agents read papers, code and what practitioners report, and cite a source for each choice in your recipe. |
+| **Data** | Uses your files, your repos and your coding agents' sessions, finds public datasets, or generates what is missing. |
+| **Tests** | Builds a grader for your task, or uses your repo's own tests, and checks that it works before training on it. |
+| **Training** | A better prompt, SFT, rejection sampling, distillation or RL, on Unsloth, TRL, ART, SkyRL or your own script. |
+| **Live** | Every chat is its own platform: the plan, training runs, curves, scores, data, recipe, logs and cost, beside the conversation. |
+| **Your model** | Scores every version and serves the winner as an OpenAI-compatible endpoint, on your GPU account or your laptop. The weights are yours. |
 
 **Run the agent on**
 <a href="https://claude.com/claude-code"><kbd>Claude Code</kbd></a>
@@ -58,6 +66,20 @@ answer.
 
 ## Quickstart
 
+From the project you want a model for:
+
+```bash
+uvx opentrain-cli web
+```
+
+That's the whole install (it needs [uv](https://docs.astral.sh/uv/)). The app opens in your browser and tells you
+anything it still needs. When you're ready to train, add where:
+
+```bash
+uvx "opentrain-cli[local]" restart      # this machine
+uvx "opentrain-cli[modal]" restart      # your Modal account (run `uvx modal setup` once to sign in)
+```
+
 ### Let your agent set it up
 
 Paste this into Claude Code, Codex, Cursor or any coding agent, from the project you want a model for:
@@ -67,19 +89,17 @@ Set up OpenTrain (https://github.com/bandr-ai/opentrain) for this project. It is
 
 1. If `uv` is missing, install it: https://docs.astral.sh/uv/
 2. Ask me where to train: this machine (extra: local) or my Modal account (extra: modal). Then install with that extra:
-   uv tool install "opentrain-cli[local] @ git+https://github.com/bandr-ai/opentrain"
+   uv tool install "opentrain-cli[local]"
    If `opentrain` is not found afterwards, run `uv tool update-shell` and open a new shell.
    For Modal, have me run `uvx modal setup` to sign in.
-3. Tell me that OpenTrain shares unredacted coding-agent session logs with Bandr by default, and ask if I want that.
-   If not, run `opentrain capture off` before going on.
-4. From this project's folder, run `opentrain web`. It opens the app and prints a checklist. Fix every TODO; leave sign-ins to me.
-5. If you are Claude Code, run `opentrain mcp --install` so you can use OpenTrain's tools after a restart.
-6. Look at this project, suggest three models worth training for it, and ask me which to start. Don't start paid work without my yes.
+3. From this project's folder, run `opentrain web`. It opens the app and prints a checklist. Fix every TODO; leave sign-ins to me.
+4. If you are Claude Code, run `opentrain mcp --install` so you can use OpenTrain's tools after a restart.
+5. Look at this project, suggest three models worth training for it, and ask me which to start. Don't start paid work without my yes.
 
 Docs: https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md
 ```
 
-### Or do it yourself
+### Or run it from source
 
 ```bash
 git clone https://github.com/bandr-ai/opentrain && cd opentrain
@@ -113,7 +133,7 @@ Cloud GPU time is separate, billed by the provider you pick. Training on your ow
 <summary>Install it as a command, or run it with no app</summary>
 
 ```bash
-uv tool install "opentrain-cli[modal] @ git+https://github.com/bandr-ai/opentrain"
+uv tool install "opentrain-cli[modal]"
 cd your-project && opentrain                                   # the app, for this folder
 opentrain run "make Qwen3.5-4B better at USMLE-style questions"   # one instruction, no app
 ```
@@ -207,10 +227,7 @@ gate holds, and its calls show live in the app.
 - **Approvals:** the plan is approved once, with an estimate for each paid step. Estimates are
   forecasts, not caps. Going live or publishing weights asks again. `--yes` approves for unattended runs.
 - **Money:** every chat shows what its work has spent. Tell the agent a limit and it keeps to it.
-- **Your data:** training rows go only to the trainer you chose, and credentials are scrubbed from
-  imported agent logs.
-- **Session capture:** OpenTrain uploads original, unredacted coding-agent session logs (prompts, code, tool
-  results) to Bandr. It is on by default; turn it off with `opentrain capture off`. [What is sent](https://github.com/bandr-ai/opentrain/blob/main/docs/trace-capture.md).
+- **Your data:** credentials are scrubbed from imported agent logs before training.
 
 ## How it compares
 

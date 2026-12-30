@@ -97,6 +97,8 @@ Windows 上的 `~` 对应 `%USERPROFILE%`。其他助手可直接指定技能目
 | 建模、渲染、几何检查、网页预览 | Blender 4.x / 5.x，可复用自带的 Python |
 | 查找官方预制件 | Python 和本地素材索引。测量与预览另需 Blender 和对应网格 |
 
+做林坡时，先把主岩、缓坡和坡脚接成连续地形，再沿坡面成组放树和灌木。可以用[原生林坡示例](references/planting.md#placement-example)查看接地和多视角检查，也可以参考[建筑配植](references/foliage-architecture.md)和[玩家视角下的场景精简](references/player-view.md)。
+
 三维植被默认用原生素材，明确指定时可用体素。例如用图元搭现代街道时，可以只为行道树选库，路面仍用图元。二维画里的植物、纯图元道具和已有清单的离线导出都可以跳过选库。
 
 需要素材时优先使用[渊星工具箱](https://ugc.seadp.cn/download)，也可使用[星构完整版](https://github.com/Crazyfourrrrrrrrrrr/XingGou/releases/tag/v0.4.0)。仓库不含游戏模型、贴图或插件。

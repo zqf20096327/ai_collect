@@ -2150,6 +2150,7 @@ or click one of the badges below.
         - Exact copy and visually similar image detection with adjustable sensitivity
         - Keep recommendations by quality, file size, date or selection order
     - Android Quick Settings tiles for common tools and screenshot actions
+    - Customizable home screen widgets for photos, slideshows and favorite tools
     - Main screen tool search (enable **Settings → Tools Arrangement → Search**)
     - Searchable in-app Help & Tips
     - App usage statistics and logs viewer
@@ -2174,7 +2175,7 @@ or click one of the badges below.
     - Color inversion
     - Contrast adjusting
 - Saved app themes with quick switching and theme file import and export
-- Choose from 400 app icons
+- Choose from 600 app icons
 - App backgrounds from gradients or photos
 - Controlling borders thickness
 - Enabling and disabling each existing shadow

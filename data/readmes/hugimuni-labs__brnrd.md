@@ -22,6 +22,11 @@
   <a href="https://brnrd.dev"><img src="https://img.shields.io/badge/cloud-brnrd.dev-6d28d9" alt="brnrd.dev"></a>
 </p>
 
+<p align="center">
+  <strong>Now on iPhone</strong><br>
+  <a href="https://link.apple/67Jyj9sYQ9"><img src="media/brand/app-store-badge.svg" height="48" alt="Download on the App Store"></a>
+</p>
+
 ---
 
 Your CLI agent can already work in your repos and your shell. What it lacks is

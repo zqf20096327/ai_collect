@@ -7,22 +7,23 @@
 <div align="center">
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
-[![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.5.1-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
+[![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
+[![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
+[![Version](https://img.shields.io/badge/Version-0.6.3-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
 ![Status](https://img.shields.io/badge/Status-Preview-orange)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
-> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
+> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
 
 </div>
 
-Swap, restore and refine faces inside Forge Neo. Visage works in txt2img, img2img and the Extras tab, using the Generate button you already know.
-It is **ONNX only**: no insightface, no extra packages that fight over onnxruntime, and no second Python to install. It runs on the Python 3.13 that Forge Neo ships with.
+Swap, restore and refine faces inside Forge Neo or reForge. Visage works in txt2img, img2img and the Extras tab, using the Generate button you already know.
+It is **ONNX only**: no insightface, no extra packages that fight over onnxruntime, and no second Python to install. It runs on the Python 3.13 that Forge Neo ships with, and on reForge's Python 3.12.
 
 <p align="center"><img src=".github/images/swap-fisherman.jpg" alt="Source: an older man with a white beard. Generated: a younger fisherman in a yellow raincoat. With Visage: the fisherman with the older man's face, plus a close-up of the face before and after" width="760"></p>
 
 > [!Important]
-> **Preview.** Tested end to end inside Forge Neo 2.30 (txt2img, img2img, batch, Extras, X/Y/Z, API), on CPU and on an NVIDIA RTX 2070. Please [report what you find](https://github.com/eduardoabreu81/visage-forge-neo/issues).
+> **Preview.** Tested end to end inside Forge Neo 2.30 (txt2img, img2img, batch, Extras, X/Y/Z, API), on CPU and on an NVIDIA RTX 2070. On reForge (Gradio 6), swap and refine in txt2img and the API were tested on the RTX 2070. Please [report what you find](https://github.com/eduardoabreu81/visage-forge-neo/issues).
 
 > [!Note]
 > Every face in this README was generated. None of them shows a real person.
@@ -47,48 +48,13 @@ It is **ONNX only**: no insightface, no extra packages that fight over onnxrunti
 
 ## 🆕 What's New
 
-### v0.5.1 - Full Extras Panel and Sharp Close-ups
+### v0.6.3 - Refine Fixed With Enable Reference On
 
-- **The Extras tab has the full Visage panel**: every source type, detection, mask and restore option, face models, and refine with the loaded checkpoint. Refine fields you leave empty take the settings from the picture's PNG Info
-- **Sharp skin on large faces**: in **Refine**, the new **Keep the refine's skin texture** option keeps the identity from the swap and the pores, stubble and lashes from the refine, so a face that fills a close-up no longer comes out soft
+- **Refine works with "Enable Reference" on** - with this Forge Neo option on and no edit LoRA, the refined face came out soft and reddish on Krea 2 and Anima. The refine is now a normal img2img on both, and on Moss-Image, whether the option is on or off ([#3](https://github.com/eduardoabreu81/visage-forge-neo/issues/3), thanks to [@SirDuffy](https://github.com/SirDuffy))
+- **Your settings stay as they are** - Visage does not change the option, and image edits made with it work as before
+- **Normal img2img still follows the option** - for img2img without an edit LoRA, turn it off in Settings > Stable Diffusion
 
-### v0.5.0 - CPU by Default, GPU When You Want It
-
-- **Visage no longer installs anything into Forge's Python environment**: it uses whatever onnxruntime Forge already has, so it cannot clash with other extensions
-- **Runs on the CPU by default**: it works on every machine and leaves all the VRAM to your checkpoint
-- **GPU is one click away**: set **Settings → Visage → Device** to **GPU**. Visage downloads the right onnxruntime for your card into its own folder and runs it next to Forge, without touching Forge's packages
-- **Unload models** and switching back to the CPU free all the VRAM Visage used
-
-### v0.4.0 - NVIDIA GPU and Full Beards
-
-- **Runs on NVIDIA GPUs**: tested on an RTX 2070, about 5 times faster than on the CPU
-- **Tells you when the GPU is not used**: if your Forge has the CPU-only onnxruntime and an NVIDIA card, Visage says so at startup and shows the two commands that fix it
-- **Installs the right GPU build**: on a fresh install it picks the onnxruntime-gpu that matches your Forge's CUDA version (12 or 13)
-- **inswapper and ReSwapper no longer fail** with a `protobuf` / `runtime_version` error on some Forge installs
-- **Refine can carry a full beard over**: extend the refine area below the jaw and describe the beard in the refine prompt
-- **Likeness guard**: if a restorer makes the face look less like the source than the limit you set, Visage lowers the restorer strength for that face
-- **Works with DLSS 5 and other image enhancers**: Visage now swaps before extensions that enhance or upscale the finished picture, so they also improve the new face
-
-### v0.3.0 - Integrity, PNG Info and X/Y/Z
-
-- **Pinned SHA-256 for every model**: a download that does not match is discarded, and **Models → Verify** re-checks the files on disk
-- **PNG Info / Send to** restores the Visage panel: swap model, strength, faces, boost, restorer and refine
-- **X/Y/Z plot axes**: compare swap models, strength, pixel boost, restorers or refine denoise in one grid
-
-### v0.2.0 - More Swap Models and an Optional SFW Filter
-
-- **AlphaFace, GHOST 1/2/3, SimSwap 256/512 and HiFiFace** join HyperSwap, inswapper and ReSwapper
-- **Optional SFW filter**, off by default: when you turn it on, it skips or blurs images that at least two of three NSFW models flag
-
-### v0.1.1 - Previews and Refine Fix
-
-- **Face indexes preview** and **Try swap** on a test image, without generating
-- **Swap again after refining**: keeps the identity when the refine pass runs on turbo models
-- **Identity match** in the console: how close each swapped face is to its source
-
-### v0.1.0 - First Release
-
-- Face swap, face restore and checkpoint refine for Forge Neo, ONNX only
+Full version history: [Changelog](https://github.com/eduardoabreu81/visage-forge-neo/wiki/Changelog) on the wiki.
 
 ---
 
@@ -160,7 +126,7 @@ The face swap extensions people used with A1111 depend on `insightface`. Older v
 
 ### 🧰 Forge Integration
 
-- **Extras tab**: the full Visage panel for any picture, including batches: swap or only restore faces, every mask and restore option, saving and blending face models, and refine with the loaded checkpoint. Refine fields you leave empty take the prompt, sampler, steps, CFG and seed from the picture's PNG Info, or from your UI preset when the picture has none
+- **Extras tab**: the full Visage panel for any picture, including batches: swap or only restore faces, every mask and restore option, saving and blending face models, and refine with the loaded checkpoint. Refine fields you leave empty take the prompt, sampler, steps, CFG and seed from the picture's PNG Info, or from your UI preset's img2img values when the picture has none (set in Forge Neo's **Preset Editor**, Settings > System; on an older Forge Neo, in the Settings page named after the preset)
 - **PNG Info / Send to** restores the Visage settings (the source face is not stored in the picture)
 - **X/Y/Z plot** axes: swap model, identity strength, pixel boost, face restorer, restorer visibility, refine denoise, refine skin texture and target faces
 - **REST API** under `/visage/v1/`
@@ -190,7 +156,7 @@ The number under each picture is how close the face is to the source (1.0 would 
 
 ## 📦 Installation
 
-1. Open Forge Neo WebUI
+1. Open Forge Neo or reForge
 2. Go to **Extensions** → **Install from URL**
 3. Paste: `https://github.com/eduardoabreu81/visage-forge-neo`
 4. Click **Install** and restart the WebUI
@@ -211,7 +177,7 @@ To keep the models somewhere else, start Forge with `--visage-models-dir D:\mode
 To pick another onnxruntime package for the GPU, set the `VISAGE_ORT_PACKAGE` environment variable before starting Forge.
 
 > [!Note]
-> Tested on Forge Neo 2.31 with Python 3.13 on the CPU, and with the GPU option on an AMD RX 7600M XT (DirectML). Earlier versions were tested on an RTX 2070 with onnxruntime-gpu 1.31.
+> Tested on Forge Neo 2.31 with Python 3.13 on the CPU, and with the GPU option on an AMD RX 7600M XT (DirectML). Earlier versions were tested on an RTX 2070 with onnxruntime-gpu 1.31. On reForge, Visage was tested on the CPU with the onnxruntime reForge already has.
 
 ---
 

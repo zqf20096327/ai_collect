@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/jonasporto/pwt/actions/workflows/test.yml/badge.svg)](https://github.com/jonasporto/pwt/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.1-green.svg)](CHANGELOG.md)
 
 **[Website](https://jonasporto.github.io/pwt/)** ·
 [Docs](https://jonasporto.github.io/pwt/docs/) ·
@@ -442,7 +442,7 @@ integration, `@there` has no previous line to read and says so.
 | `meta set <wt> <key> <val>` | Free-form worktree metadata (what dashboards read) |
 | `doctor` | Check machine, project layout, and the Pwtfile's own `doctor()` hook |
 | `self` | List installed pwt versions / switch active (`self use <target>`) |
-| `remove <worktree>` | Remove worktree (`--with-branch`, `--kill-port`) |
+| `remove <worktree>` | Remove worktree (`--with-branch`, `--kill-port`, `--discard`); refuses what would be lost, backs up the rest first |
 | `auto-remove [target]` | Bulk-remove merged worktrees (dry-run by default, `--execute`) |
 | `restore [backup] [wt]` | Recover uncommitted work that `remove` backed up to trash |
 | `patch apply [wt] <file\|->` | Land a mailbox (`git am -3`) or a diff on a worktree; refuses when unsafe, aborts on conflict (`--json`, `--repair`) |

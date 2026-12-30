@@ -236,6 +236,7 @@ In this step, we will learn how an LLM goes from answering questions to actually
 - [AI Agent vs Agentic AI](https://outcomeschool.com/blog/ai-agent-vs-agentic-ai)
 - [What is an Agentic Workflow? AI Agent vs Workflow Explained](https://outcomeschool.com/blog/agentic-workflow)
 - [How does Function Calling work in LLMs?](https://outcomeschool.com/blog/how-does-function-calling-work-in-llms)
+- [What are Structured Outputs in LLMs and How Do They Work?](https://outcomeschool.com/blog/structured-outputs-in-llms)
 - [How does Constrained Decoding work?](https://outcomeschool.com/blog/constrained-decoding)
 - [What is an AI Agent Loop?](https://outcomeschool.com/blog/ai-agent-loop)
 - [What is a ReAct Agent?](https://outcomeschool.com/blog/react-agent)

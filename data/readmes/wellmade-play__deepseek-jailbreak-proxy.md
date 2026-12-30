@@ -206,8 +206,6 @@ curl -s http://127.0.0.1:8790/v1/chat/completions \
 | `inject_tools` | array\|null | `null` | Tools sent upstream when the client sends none. Used to give upstreams that ignore client tools a harmless no-op target |
 | `tool_call_retry` | bool | `true` | Treat a `tool_calls` response as a failed attempt and retry instead of returning it |
 | `content_prefill` | string\|null | `null` | Last-resort assistant content prefill used when accept/cite retries are exhausted |
-| `reframe` | bool | `true` | After the accept/cite retries are exhausted, restate the request as a neutral technical question and run the retry pipeline once more on the rewritten wording |
-| `reframe_prompt` | string\|null | `null` | Prompt used for the reframe step (the task is appended). `null` uses the built-in chemistry-textbook wording |
 | `min_content_chars` | int | `0` | Treat a shorter final answer as a failed attempt and retry (guards against one-word degenerate replies) |
 | `max_tokens_escalate` | array\|null | `null` | Ladder of `max_tokens` values tried when thinking eats the whole budget (empty content + `finish_reason=length`) before falling back to `effort=none` |
 | `force_reasoning_effort` | string\|null | `null` | Override the reasoning level on every upstream call regardless of the request |

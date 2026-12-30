@@ -43,7 +43,7 @@ Translation is optional. Without it, SayPill types in the language you speak and
 - **On your Mac:** Apple’s translation does the work, between 25 languages on the newest macOS. On Macs with Apple silicon, a second translation model (2.1 GB) adds 11 more, such as Hungarian, Czech and Greek. It only comes if you choose one of them, or if you want translations that sound more natural.
 
 ## The pill
-A small pill at the bottom of the screen shows what SayPill is doing. You can hide it when it isn’t in use.
+A small pill at the bottom of the screen shows what SayPill is doing. Move the mouse over it to dictate, to open the emojis, or to write one of the three you used last. You can hide it when it isn’t in use.
 
 ![The pill while waiting, recording, writing, translating, reading and showing a note](pictures/pill.jpg)
 

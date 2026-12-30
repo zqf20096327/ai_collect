@@ -8,6 +8,8 @@ Markdown that an LLM can read. A port of Microsoft's
 [MarkItDown](https://github.com/microsoft/markitdown) in pure Elixir: no
 Python, no NIFs, no external programs.
 
+![A PDF with two columns and a table becomes Markdown, then rows of cells and chunks](https://raw.githubusercontent.com/eduardperreca/undoc/main/.github/demo.gif)
+
 ```elixir
 iex> {:ok, markdown} = Undoc.convert_file("slides.pptx")
 iex> IO.puts(markdown)
@@ -35,7 +37,7 @@ iex> IO.puts(markdown)
 
 ```elixir
 # mix.exs
-{:undoc, "~> 0.7"}
+{:undoc, "~> 0.13"}
 ```
 
 It needs Elixir 1.18 or later. [Floki](https://hex.pm/packages/floki) is the
@@ -49,6 +51,24 @@ Undoc.convert(binary)                      # detects the format from the content
 Undoc.convert(binary, format: :csv)        # CSV looks like plain text, so say so
 Undoc.convert_pages(binary)                # {:ok, ["page 1", "page 2", ...]}
 Undoc.convert_file!("report.pdf")          # returns the Markdown or raises
+```
+
+For RAG, split the pages where sections and paragraphs end. Each chunk has the
+headings and the pages it comes from:
+
+```elixir
+Undoc.chunks(pages)
+# [%{text: "## 3.1 Results\n\n...", headings: ["Annual report", "3.1 Results"], pages: 4..5}, ...]
+```
+
+The tables as rows of cells, and what the file says of itself:
+
+```elixir
+Undoc.tables(pages)
+# [%{rows: [["Item", "Price"], ["Tea", "2.50"]], headings: ["Invoice"], page: 1}, ...]
+
+Undoc.metadata(binary)
+# {:ok, %{title: "Report", author: "Ada", created_at: ~U[2024-01-31 09:30:00Z], modified_at: nil}}
 ```
 
 With a function that reads pictures, from OCR or a model, images get a text and
@@ -80,6 +100,17 @@ Poppler and Office files at all, with page numbers in the citations:
 config :arcana,
   pdf_parser: Undoc.Arcana,
   file_parsers: %{".docx" => Undoc.Arcana, ".pptx" => Undoc.Arcana, ".xlsx" => Undoc.Arcana}
+```
+
+With [Jido](https://github.com/agentjido/jido), to let an agent read documents part by
+part, only in the directories you allow:
+
+```elixir
+use Jido.AI.Agent, name: "contract_agent", model: :fast, tools: [Undoc.Jido]
+
+ask_sync(pid, "When does contract.pdf expire?",
+  tool_context: %{allowed_file_roots: ["/srv/contracts"]}
+)
 ```
 
 ## Guides
@@ -118,10 +149,13 @@ Documents are untrusted input, so:
 - XML entities are refused, and nothing is ever fetched from the network.
 - A damaged file returns an error. It doesn't raise.
 
-`:max_size` doesn't bound time. Run conversions in a `Task` with a timeout if
-your users can upload anything.
+`:max_size` doesn't bound time, nor all the memory. If your users can upload anything,
+run conversions in a `Task` with [a timeout and a heap limit](guides/phoenix_uploads.md).
 
 ## Compared with MarkItDown
+
+[`bench`](https://github.com/eduardperreca/undoc/tree/main/bench) has a comparison
+with MarkItDown, xberg and pymupdf4llm that you can run, with what undoc got wrong.
 
 The tests use MarkItDown's own fixtures and check for the same content. These
 differences are on purpose:
@@ -130,6 +164,7 @@ differences are on purpose:
   tables that don't mark theirs.
 - Empty spreadsheet cells are empty, not `NaN`. Empty rows and columns go away.
 - Word's "Title" style is a `#` heading, and footnotes are kept.
+- Powers of ten keep their exponent: `3 × 10^19`, not `3 × 1019`.
 - Images keep the name they have inside the file. The bytes are left out, and
   go to the `:images` function if you give one.
 - Feeds give the full content of an entry, or its summary, but not both.

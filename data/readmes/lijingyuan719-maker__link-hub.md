@@ -1,6 +1,6 @@
 # Link Hub (林克)
 
-**Self-Hosted Multi-Device AI Agent Hub & Low-Bandwidth Remote Desktop** — Control your **macOS**, **Windows**, and **Linux** computers from your **phone** or browser, combining **24/7 background AI coding agents (MCP)** with **one-click H.264 / WebRTC remote desktop** and **extensionless live Chrome DevTools windows**.
+**Give a task by voice. Check the result on your phone. Take the controls when you need them.** Link Hub is a self-hosted AI assistant that connects your Mac, Windows PC and Linux server through MCP. It puts background agents, live Chrome tabs and low-bandwidth remote desktop in one workspace.
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
@@ -11,49 +11,22 @@
 
 ---
 
-## Why Link Hub Exists (The Pain Points It Solves)
+## From a voice request to a running test
 
-If you use AI coding agents (**Antigravity CLI**, **OpenCode**, **Claude Code / Codex-style workflows**) across **both a Mac and a Windows PC**, and want to steer them **from your phone on the go**, you quickly hit a wall with existing tools:
+> “Run the Windows tests and check the logs on Linux. Let me know which test failed.”
 
-- **Terminal-only mobile bridges have no screen**: When an AI agent hits an SSO login, CAPTCHA, macOS permission dialog, or a broken frontend layout, you cannot see or click the desktop without switching to a separate remote desktop app.
-- **Traditional remote desktop tools (RustDesk / Parsec / TeamViewer / ToDesk) have no AI workspace**: You cannot run 24/7 asynchronous multi-machine AI tasks, share MCP tools across Mac & Windows, circle a bug on screen to ask AI, or fork conversations.
-- **Browser extensions break on real logins**: Sandboxed headless browsers lose your cookies/2FA, while extensions add maintenance friction.
-- **Heavy video streams lag on cheap cloud servers**: Standard RDP/VNC struggles on 5–6 Mbps VPS bandwidth and lacks comfortable phone gestures (two-finger scroll, trackpad drag-lock, mobile shortcut strip).
+1. **Start on Android.** Use the Quick Settings tile to open the [voice assistant](./server/voice.go). Hear a short plan through your headset and put the phone away. The public repository omits the Android voice libraries and model files. You need the matching private asset bundle for [voice setup](./deploy/自迭代发布.md).
+2. **Keep working in parallel.** Your [assistant](./server/assistants.go) can delegate the two checks to specialists. Ask for progress or narrow the Windows run to one test while the log check continues.
+3. **Step in from your phone.** If a sign-in prompt blocks the test, open the Windows desktop over H.264/WebRTC. Sign in yourself, or inspect the page in a live Chrome window. Circle a rendering bug and send it straight to the agent.
+4. **Hear the outcome.** Get a brief spoken report, then open the conversation for details. Search saved memory, work logs and past conversations when the same failure returns.
 
-**Link Hub solves all of these in a single self-hosted Go binary**: let AI run autonomously across your Mac, Windows, and Linux machines over **MCP**, and jump into **60–240 KB/s H.264/WebRTC Remote Desktop** or **floating live Chrome DevTools previews** in one click whenever a human touch is needed.
+For recurring work, [schedule a check](./server/automations.go) once or at intervals. Keep follow-ups in [todos and notifications](./server/todos.go) alongside the assistant’s work history.
 
----
+**[Quick start](#quick-start)** · [Core capabilities](#core-capabilities) · [中文指南](./README.zh-CN.md)
 
-## 中文简介（痛点速览）
-
-> 完整中文文档请查看 👉 **[README.zh-CN.md](./README.zh-CN.md)**
-
-**Link（林克）** 是一个可自部署的**个人全终端 AI Agent 中枢 + 低带宽远程桌面工作台**，帮你用一部手机或任意浏览器同时操控家里的 **Mac、Windows 与 Linux 电脑**：
-
-- **AI 24/7 云端异步干活 + 人工 1 秒接管**：日常任务交给云端 AI 通过 MCP 跨设备执行；遇到登录验证、弹窗或界面微调，直接切进内置远程桌面或悬浮 Chrome 调试窗手动点一下，甚至可以在屏幕上**圈选标号直接问 AI**。
-- **小水管 VPS 也能丝滑远控**：Windows 端 DXGI + 硬件 H.264（WebCodecs 硬解，720p 30–45fps 仅需 60–240 KB/s），macOS 端 ScreenCaptureKit 脏瓦片差分（静止 0 KB/s），并支持后台 WebRTC P2P 直连打洞（0 云流量）。
-- **真正的多屏独立窗口跨窗拖窗**：把受控电脑的多块显示器拉成各自独立的系统窗口，直接在两个窗口之间流畅拖动远端窗口，无需同窗竖杠拼屏。
-- **手机端丝滑远程操控**：全模式双指上下/左右惯性滚动、焦点捏合缩放、双击按住左键拖拽、速度曲线触控板、移动端横向快捷指令条与软键盘自动避让。
+用安卓手机或耳机交代任务，让专员并行处理，完成后听简报。需要登录或检查界面时，直接从手机接管桌面。
 
 ---
-
-## How Link Hub Compares
-
-| Capability | **Link Hub** | Pure Remote Desktop (RustDesk / Parsec / ToDesk) | Mobile CLI Bridges (Switchboard / AgentsRoom) | Single-OS MCP Plugins (Windows-MCP / macOS-Use) |
-| :--- | :---: | :---: | :---: | :---: |
-| **24/7 Cloud AI Agent Workspace (Web/PWA/Mobile)** | ✅ | ❌ | ✅ | ❌ |
-| **Multi-Device MCP Orchestration (Mac + Win + Linux)** | ✅ | ❌ | Partial | Single OS |
-| **Built-In Low-Bandwidth H.264 + WebRTC P2P Remote Desktop** | ✅ | ✅ | ❌ | ❌ |
-| **Multi-Monitor Independent Windows + Cross-Window Drag** | ✅ | Partial | ❌ | ❌ |
-| **Mobile Two-Finger Scroll, Trackpad & Drag-Lock Gestures** | ✅ | ✅ | ❌ | ❌ |
-| **Annotate / Circle on Remote Screen to Ask AI** | ✅ | ❌ | ❌ | ❌ |
-| **Extensionless Floating Live Chrome DevTools (Shared Real Cookies)** | ✅ | ❌ | ❌ | ❌ |
-| **Hardware Privacy Blackout Screen & Mac ↔ Win Streaming File Transfer** | ✅ | Partial | ❌ | ❌ |
-| **Zero-Build Single Go Binary Deployment** | ✅ | ❌ | Partial | ❌ |
-
----
-
-[自迭代检查、语音资源与三端发布](deploy/自迭代发布.md)
 
 ## Architecture
 

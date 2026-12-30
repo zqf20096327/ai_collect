@@ -513,3 +513,14 @@ Samples can be routed to explicit individuals (`individual = 3` or `individuals 
     url       = {https://arxiv.org/abs/1905.11874}
 }
 ```
+
+```bibtex
+@misc{takehi2026weightspace,
+    title        = {Sparks of Weight-Space Programming: LLMs can natively read \& write neural network weights},
+    author       = {Rikiya Takehi and Jayden Teoh and Alex Zhang and Omar Khattab},
+    year         = {2026},
+    month        = nov,
+    howpublished = {\url{https://rikiyat.github.io/blog/weight-space-programming/}},
+    url          = {https://rikiyat.github.io/blog/weight-space-programming/}
+}
+```

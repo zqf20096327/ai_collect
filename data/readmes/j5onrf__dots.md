@@ -11,7 +11,7 @@ Luciole: Replacement for Gnome Files "Nautilus". A smooth, native Wayland file m
 </details>
 
 <details open>
-<summary>(2026-Dec15) <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/78fb4036-08d1-4de4-8382-0de8eafc34b1"><source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40"><img src="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40" width="18" height="18" align="absmiddle" alt="" /></picture>&nbsp;Railbot <sup>rust ui</sup></summary>
+<summary>(2026-Dec15-28) <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/78fb4036-08d1-4de4-8382-0de8eafc34b1"><source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40"><img src="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40" width="18" height="18" align="absmiddle" alt="" /></picture>&nbsp;Railbot <sup>rust ui</sup></summary>
 <p>
 
 [RailBot](https://github.com/j5onrf/railbot) is built on the [rs-agent](https://github.com/j5onrf/rs-agent) CLI as a standalone ~7.8 MiB Rust binary. No need for Tauri or React. Security and local-first come first.
@@ -23,6 +23,12 @@ The codebase follows `ponytail-rust.md` to stay small while keeping full feature
 Every theme lives in its own `.json` file, so you can change colors, borders, corner radii, fonts, chat width, HUD pills, and scrollbars. You can make it look and work how you want.
 
 Try the [live demo](https://j5onrf.github.io/railbot/).
+
+[Piroam.json](https://github.com/j5onrf/railbot)
+<img alt="screenshot-2026-12-28_13-11-14-1-default-rounded" src="https://github.com/user-attachments/assets/2b795871-2865-4abd-a916-1da490e4aea6" />
+
+[Claude.json](https://github.com/j5onrf/railbot)
+<img alt="screenshot-2026-12-28_13-16-09-1-default-rounded" src="https://github.com/user-attachments/assets/11648ef4-0e01-413e-970f-c664569d107b" />
 
 [Chatgpt.json](https://github.com/j5onrf/railbot)
 <img alt="screenshot-2026-12-15_11-13-01-1-default-rounded" src="https://github.com/user-attachments/assets/39a26f58-39b5-4a2c-8073-13fa2b08c944" />

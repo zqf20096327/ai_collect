@@ -53,6 +53,8 @@ Pour exécuter immédiatement, commencer par [Mise en route](#mise-en-route), pu
 
 Le répertoire [docs/](docs/README.md) rassemble ensuite les références d'infrastructure, de validation et de contribution.
 
+Pour savoir ce que le dépôt a produit, ce qu'il a consommé et comment une tâche va de l'issue à la fusion, lire [Ce que le dépôt a produit, et comment](docs/cadrage/cout-visible-production-jetons.md).
+
 ## Cartographie rapide du dépôt
 
 ```text
@@ -443,4 +445,4 @@ Python | [README détaillé](MyIA.AI.Notebooks/IIT/README.md)
 
 ### Physique -- Des modèles aux calculs vérifiables
 
-Comment savoir si un calcul physique représente bien le phénomène annoncé ? Cette famille part de lois de conservation, de symétries et d'intégrales de Feynman pour construire des calculs dont on peut examiner les hypothèses, les références et les limites. Six branches ouvrent chacune une question : **Numérique** produit un choc de Burgers d
+Comment savoir si un calcul physique représente bien le phénomène annoncé ? Cette famille part de lois de conservation, de symétries et d'int

@@ -1,17 +1,61 @@
-# Vane-Community 🔍
+<p align="center">
+  <img src="electron/icon.png" alt="Vane-Community Logo" width="84" />
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](CHANGELOG.md)
-[![Docker Pulls](https://img.shields.io/docker/pulls/akowynia/vane-community.svg)](https://hub.docker.com/r/akowynia/vane-community)
-[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://akowynia.github.io/vane-community/)
+<h1 align="center">Vane-Community</h1>
 
-Vane-Community is a **privacy-focused AI answering engine** that runs entirely on your own hardware. It combines knowledge from the vast internet with support for **local LLMs** (Ollama) and cloud providers (OpenAI, Anthropic Claude, Google Gemini, Groq, and more), delivering accurate answers with **cited sources** while keeping your searches completely private.
+<p align="center">
+  Private, self-hosted AI answering engine (independent continuation of <a href="https://github.com/ItzCrazyKns/Vane">Vane</a> v1.12.2) with local LLMs (Ollama), SearXNG, multi-user RBAC, SSRF hardening, a standalone MCP server, and a native desktop app.
+</p>
 
-> This project is an independent continuation based on [Vane](https://github.com/ItzCrazyKns/Vane) v1.12.2 by [ItzCrazyKns](https://github.com/ItzCrazyKns). Starting from v1.0.0, it is developed and maintained independently by [akowynia](https://github.com/akowynia) — blog: [lowcyai.pl](https://lowcyai.pl) — together with a growing community of contributors. See [CHANGELOG.md](CHANGELOG.md) for what's changed.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  <a href="https://hub.docker.com/r/akowynia/vane-community"><img src="https://img.shields.io/docker/pulls/akowynia/vane-community.svg" alt="Docker Pulls" /></a>
+  <a href="https://github.com/akowynia/vane-community/releases"><img src="https://img.shields.io/github/v/release/akowynia/vane-community" alt="Latest Release" /></a>
+  <a href="#using-vane-as-a-standalone-model-context-protocol-mcp-server"><img src="https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP%2FSSE-blue.svg" alt="MCP Server" /></a>
+  <a href="docs/architecture/LOCALIZATION.md"><img src="https://img.shields.io/badge/i18n-12%20Languages-green.svg" alt="12 Languages" /></a>
+</p>
+
+> Independent continuation based on [Vane](https://github.com/ItzCrazyKns/Vane) v1.12.2 by [ItzCrazyKns](https://github.com/ItzCrazyKns). Maintained since v1.0.0 by [akowynia](https://github.com/akowynia) ([lowcyai.pl](https://lowcyai.pl)) and contributors. See [CHANGELOG.md](CHANGELOG.md) and the [Official Documentation](https://akowynia.github.io/vane-community/).
+
+<!-- TODO: Paste GitHub-hosted 45s demo MP4 here (Waypoints + Scratchpad + MCP + RBAC) -->
 
 ![Vane-Community main chat screen](.assets/screenshot-main.png)
 
-Want to know more about its architecture and how it works? Explore the [Official Documentation](https://akowynia.github.io/vane-community/).
+## Why Vane-Community?
+
+| Capability                               | Vane-Community                                                                     | Upstream Vane (v1.12.2) | Open WebUI                         | Perplexity                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------- | ---------------------------------- | -------------------------------- |
+| OSI MIT License                          | ✅ MIT                                                                             | ✅ MIT                  | ⚠️ Custom license¹                 | ❌ Proprietary SaaS              |
+| Built-in RBAC & SSRF hardening           | ✅ Multi-user RBAC, token quotas, AES-256-GCM vault, SSRF/DNS-rebinding defenses   | ❌ Single-user focus    | ⚠️ RBAC built-in; general chat UI  | ➖ Managed cloud                 |
+| Docker-free Desktop App (Beta)           | ✅ macOS, Windows, Linux (Full with embedded SearXNG or Slim)                      | ❌ Web / Docker         | ❌ Web / Docker / Python           | ✅ Native apps (cloud-dependent) |
+| Standalone MCP Server (stdio + HTTP/SSE) | ✅ Dedicated image & dual transport (`search_web`, `scrape_page`, `deep_research`) | ❌ Not included         | ⚠️ MCP client / tool-server bridge | ⚠️ API-based integrations        |
+| Waypoints & Scratchpad                   | ✅ Persistent spaces with crons + versioned canvas workspace                       | ❌ Not included         | ⚠️ Workspaces & Artifacts          | ⚠️ Spaces & Pages (cloud-only)   |
+| i18n 12 languages                        | ✅ Live switching across 12 languages (incl. Setup Wizard)                         | ❌ English only         | ✅ Multi-language                  | ✅ Multi-language                |
+
+<sub>¹ Open WebUI uses a custom license with branding conditions for deployments exceeding 50 users.</sub>
+
+## Quick Start
+
+```bash
+docker run -d \
+  -p 3000:3000 \
+  -p 8080:8080 \
+  -v vane-community-data:/home/vane-community/data \
+  --name vane-community \
+  akowynia/vane-community:latest
+```
+
+Open **http://localhost:3000** to run the Setup Wizard. Looking for the [Slim image (external SearXNG)](#using-vane-community-with-your-own-external-searxng-instance), [Standalone MCP Server](#using-vane-as-a-standalone-model-context-protocol-mcp-server), or [Desktop App (Beta)](#desktop-application-beta--macos-windows--linux)? See [Installation](#-installation) below.
+
+## Current Limitations / Beta Notes
+
+- **Desktop App (Beta) & unsigned binaries**: macOS, Windows, and Linux installers are in Beta and not yet notarized/code-signed (Gatekeeper/SmartScreen prompts on first launch; `.deb` is recommended on Ubuntu 24.04+ for AppArmor). Docker remains recommended for production and multi-user deployments.
+- **Public search-engine rate limiting on VPS hosts**: Upstream engines queried via SearXNG (e.g., DuckDuckGo, Brave, Yahoo) may trigger CAPTCHAs or HTTP 429 limits from datacenter IPs. Disable affected engines in **Settings → Search** or configure official search API keys (Brave, Google, Bing, Mojeek, PubMed) stored in the encrypted vault.
+- **Memory and context limits with small local LLMs**: Deep research (`Quality` mode) and lengthy scraped pages can exceed small context windows (4k–8k tokens) or VRAM budgets on modest GPUs. Use `Speed` or `Balanced` mode, tune `Quality Mode` token budgets in **Access Control**, or use models supporting 16k+ context.
+- **AI Presentations (Beta)**: Slide deck generation from Scratchpad is in Beta and may require external Presenton integration for extended layouts.
+
+---
 
 ## ✨ Core Features
 
@@ -65,7 +109,7 @@ Vane-Community v1.0.0 adds a substantial set of new capabilities on top of the b
 
 🔒 **Hardened security** - SSRF protection (including DNS-rebinding and cloud metadata defenses), constant-time API key checks, CSRF origin validation, and automatic secret masking in API responses. See [Security Architecture](docs/architecture/SECURITY.md).
 
-🖥️ **Desktop App** _(Beta)_ - Standalone native desktop application for macOS and Windows (`full` with bundled SearXNG or `slim` for external SearXNG) — no Docker required. Currently in **Beta**. See [Desktop Application Architecture](docs/architecture/DESKTOP_APPLICATION_ARCHITECTURE.md).
+🖥️ **Desktop App** _(Beta)_ - Standalone native desktop application for macOS, Windows, and Linux (`full` with bundled SearXNG or `slim` for external SearXNG) — no Docker required. Currently in **Beta**. See [Desktop Application Architecture](docs/architecture/DESKTOP_APPLICATION_ARCHITECTURE.md).
 
 🌍 **Full internationalization** - The entire app, including the setup wizard, is available in 12 languages. See [Localization System](docs/architecture/LOCALIZATION.md).
 
@@ -173,7 +217,7 @@ Then run it the same way as above — just swap the image name in `docker run` f
 
 ---
 
-### Desktop Application _(Beta)_ — macOS & Windows
+### Desktop Application _(Beta)_ — macOS, Windows & Linux
 
 > [!WARNING]
 > **Beta Notice:** The native Desktop Application is currently in **Beta**. While core search, chat, local models, and embedded SearXNG work end-to-end, you may still encounter occasional platform-specific quirks. For production or multi-user server deployments, Docker remains the recommended option.
@@ -183,9 +227,10 @@ Download the installers from the [GitHub Releases](https://github.com/akowynia/v
 - **Full Edition** (recommended for standalone desktop use): Includes an embedded Python 3.12 + SearXNG runtime — works out of the box without Docker.
   - macOS: `.dmg` / `.zip` (`arm64` Apple Silicon & `x64` Intel)
   - Windows: `-setup-x64.exe` installer and `-portable-x64.exe` (`x64`)
+  - Linux: `.AppImage`, `.deb`, and `.tar.gz` (`x64` & `arm64`)
 - **Slim Edition**: Lightweight desktop package without bundled SearXNG — connect it to your existing external or Docker SearXNG instance in **Settings → Search**.
 
-**First-launch note (unsigned Beta builds):** Beta installers are not yet notarized/code-signed. On macOS, you may need to right-click the app → **Open** (or allow it in _System Settings → Privacy & Security_); on Windows, click **More info → Run anyway** if SmartScreen prompts.
+**First-launch notes:** Beta installers are not yet notarized/code-signed. On macOS, you may need to right-click the app → **Open** (or allow it in _System Settings → Privacy & Security_); on Windows, click **More info → Run anyway** if SmartScreen prompts. On Linux, mark `.AppImage` files executable (`chmod +x`) before launching; on Ubuntu 24.04+ and Debian-based distributions, prefer the `.deb` package because it installs the AppArmor profile required for the Chromium sandbox. If `libfuse2` is not installed, launch the AppImage with `--appimage-extract-and-run`.
 
 ---
 
@@ -258,4 +303,4 @@ Vane-Community provides a full REST API for programmatic search and answering:
 
 ## 🤝 Contribution
 
-Vane-Community is developed independently and in the open. Contributions, bug reports, and suggestions are welcome! Please check out [CONTRIBUTING.md](CONTRIBUTING.md) for details on setting up development workflows.
+Vane-Community is developed independently and in the open. Contributions, bug reports, and suggestions are welcome! Please check out [CONTRIBUTING.md](CONTRIBUTING.md) for development workflows, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.

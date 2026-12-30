@@ -128,12 +128,12 @@ pip install -e "jang-tools[all]"
 # Automatic mixed-precision conversion (recommended profiles: JANG_2L, JANG_3M, JANG_4M, JANG_6M)
 jang convert /path/to/source-model --profile JANG_4M --output /path/to/output-JANG_4M
 
-# With activation-aware calibration (AWQ + imatrix)
+# Optionally export a weight-only importance matrix for separate analysis.
+# Profile conversions read the source weights directly.
 jang calibrate /path/to/source-model --output calib.safetensors
-jang convert /path/to/source-model --profile JANG_2L --imatrix calib.safetensors --output /path/to/output-JANG_2L
 
-# Inspect any bundle's actual per-tensor bit widths and metadata
-jang info /path/to/output-JANG_4M
+# Inspect the bundle format, tensor counts and size
+jang inspect /path/to/output-JANG_4M
 ```
 
 ### Run the Unified JANG / JANGH / JANGHT Pipeline (All Model Families, Apple Silicon & NVIDIA CUDA)
@@ -153,7 +153,6 @@ jang janght /path/to/Qwen4-35B-A3B --target-bpw 2.3 -o /path/to/Qwen4-35B-A3B-JA
 # Stream-convert to JANGH (H32 odd-cubic + unit-gain) or JANG Affine (MSE-Clip+LS / Mismatch-GPTQ + Mac INT8 NAX prefill opt)
 jang jangh /path/to/Muse-Glimmer-1.5-30B --bits 2 -o /path/to/Muse-Glimmer-1.5-30B-JANGH2
 jang affine /path/to/Muse-Glimmer-1.5-30B --target-bpw 4.5 \
-  --smoothquant-stats stats.safetensors \
   -o /path/to/Muse-Glimmer-1.5-30B-JANG4.5
 
 # Audit any bundle for Apple Silicon Mac INT8 NAX prefill readiness (Stage-1 crest, tile alignment, INT8 vs FP32 L2 parity)
@@ -171,9 +170,11 @@ See [`docs/QUANTIZATION-GUIDE.md`](docs/QUANTIZATION-GUIDE.md) for the complete 
 # Inspect format contract without loading weights into RAM
 python examples/runtimes/run_example.py /path/to/bundle --inspect-only
 
-# Generate with MLX
+# Generate with MLX for supported text bundles
 python examples/runtimes/run_example.py /path/to/bundle --prompt "Explain mixed-precision quantization."
 ```
+
+Check `text_loader` in the inspection output. For JANGH, JANGT, JANGHT and other bundles without a text loader here, use [a compatible runtime](examples/runtimes/README.md#quick-start). The Python snippet below is for classic JANG text packs with a chat template.
 
 ```python
 from jang_tools.loader import load_jang_model

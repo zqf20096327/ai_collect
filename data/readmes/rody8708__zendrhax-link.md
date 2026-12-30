@@ -484,9 +484,9 @@ first.
   recognizes the best known ones by name: it does not see one under another
   name, a program that starts one inside, the AI built into an editor, or an AI
   open in the browser. It is a brake, not a guarantee.
-  A task that names this app's folder or its settings is always refused, and one
-  that names Zendrhax Link is asked even if you set it to "without asking". It
-  only reads the task: one that asks for it without naming the app gets through,
+  A task that names this app's folder or its settings is always refused. If
+  you set it to "without asking", you are not asked for anything you tell that
+  AI either, not even to send it the message. The app only reads the task: one that asks for it without naming the app gets through,
   and what the other AI does on its own is not seen.
 - **You can hide your keys from commands** (Permissions, off by default). Some
   programs keep keys in Windows environment variables (`OPENAI_API_KEY`,
@@ -584,6 +584,8 @@ So you know what you are installing:
   later, but that has not been tested.
 - A PC with an Intel or AMD processor (x64). On ARM PCs (Snapdragon) it has not
   been tested.
+- The app is in Spanish, English and Japanese. The Japanese translation was made
+  with AI; corrections from native speakers are welcome.
 - Your own Muse account and the Muse app on your phone.
 - Your own device SDK token, from
   <https://gadgets.muse.ai/settings/sdk-tokens>.
@@ -749,11 +751,17 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
 
 - The SDK token is for personal, non-commercial use, under the
   [Gadget SDK terms](https://gadgets.muse.ai/sdk-terms). That is why the app
-  is free, has no ads, is not in any store and never ships with a token.
+  is free, has no ads and never ships with a token: each person uses their own.
+  It is not in app stores such as Microsoft's; it is in winget, the public
+  catalog of Windows installers. Those terms do not say what applies to a public
+  app where each person brings their own token, and Meta has not clarified it.
 - The SDK has no support from Meta and may change or stop working without
   notice.
 - Pictures can be sent to the chat from the PC, but not other files: that is a
   limit of the SDK.
+- Some programs do not let their window be captured: games with anti-cheat,
+  protected video, some banking apps. Muse cannot see them; the app tells it so
+  it does not keep trying, and does not try to get around it.
 - Of a picture on disk, Muse sees a copy of at most 2000 pixels on its long
   side; for small print it has to ask for a part. It opens what Windows can
   open (JPEG, PNG, GIF, BMP, TIFF, WebP; HEIC if your PC has that codec) and

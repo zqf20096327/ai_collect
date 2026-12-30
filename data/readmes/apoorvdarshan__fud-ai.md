@@ -52,7 +52,7 @@ npx fud-ai demo
 | **“What’s for dinner?”** | Coach reads your diary before it answers, so you get a useful reply. |
 | **Step on the scale** | Draws a smooth weight line and a forecast for your goal, and says when a jump is probably water. |
 | **“Did I get any zinc?”** | Counts fiber, iron, zinc, B vitamins, iodine and more, with goals or upper limits. |
-| **Go to the gym** | Logs sets, reps, weight and effort. 877 exercises, with photos. |
+| **Go to the gym** | Logs sets, reps, weight and effort. 881 exercises, with photos. |
 | **Eat the whole pizza** | The box says it serves 4. You say 1. Use slices, cups, or a unit you name yourself. We don’t judge. |
 
 <img src="docs/readme/iphone.webp" width="100%" alt="Five iPhone screens: Home, Live Voice, a meal, Progress and Coach">
@@ -72,7 +72,7 @@ npx fud-ai demo
 | **Health** | An estimated health age and a diet quality score, worked out on your phone. Not a medical assessment. |
 | **Coach** | Ask about your own numbers. Coach looks up your diary, weight, workouts, water and steps to answer. |
 | **Workouts** | Log sets, reps, weight and effort, then work out the calories you burned. |
-| **Exercise Library** | 877 exercises with photos, filters by muscle and equipment, and a page for each one. |
+| **Exercise Library** | 881 exercises with photos, filters by muscle and equipment, and a page for each one. |
 | **AI Models** | Use any of 18 providers with your own key, or a model on your phone. Add backups, and see the free options. |
 | **Voice Assistant** | Talk to the plain orb or one of eight characters, and give yours a name, a color and a personality. |
 
@@ -248,7 +248,7 @@ AI numbers are estimates, and they depend on the photo, your description and the
 - **Workout diary & logger** — plan exercises by day, swipe between weeks, and log sets, reps, weight, and RPE without starting a timer
 - **Gender-aware exercise illustrations** — selected exercise detail views use matched four-phase male/female v2 sequences in one consistent hand-drawn visual system, with the original exercise photos retained as the fallback for entries that do not yet have authored artwork
 - **Calculated workout burn** — estimate a day's calorie burn from the logged work, review or delete burn history in Progress, and optionally sync those records with Apple Health / Health Connect
-- **Exercise library** — switch in place to 877 exercises with photos, primary/secondary muscle and equipment filters, search, sort, and per-exercise detail pages; the last diary/library view persists
+- **Exercise library** — switch in place to 881 exercises with photos, primary/secondary muscle and equipment filters, search, sort, and per-exercise detail pages; the last diary/library view persists
 - **Coach workout context** — Coach can retrieve workout plans, preferences, completed sessions, sets, reps, RPE, and calculated burn when answering training questions
 
 </details>
@@ -259,8 +259,10 @@ AI numbers are estimates, and they depend on the photo, your description and the
 
 - **Apple Health** — bidirectional sync for body measurements, meal nutrition, and calculated workout calories; Siri food/weight logs use the same HealthKit paths, and Energy Burn Goals can estimate calorie targets from active/total energy while macros stay editable
 - **Use it from your computer** — turn on Connect to Computer and the AI on your computer (Claude, Codex, OpenCode or any app that supports MCP) can log meals, answer questions about your diary and change goals in the app on your phone. It runs over your own Wi-Fi or Tailscale, asks on the phone before deletes and settings, and is off by default. [Set it up](https://www.fud-ai.app/guides/connect-computer) · [Source](plugins/fud-ai)
+- **Connect to ChatGPT** — ask ChatGPT about your diary, and let it log or fix food, on your phone or computer. Needs Fud AI 9.7.0 or newer and is off by default; while it is on, an encrypted copy of your last 90 days of food, water and goals is kept on our server. [Set it up](https://www.fud-ai.app/guides/connect-chatgpt)
 - **Fud AI on the computer** — the tracker itself for macOS, Windows and Linux. [Download the app](https://www.fud-ai.app/download), or run `npx fud-ai web` for the browser and `npx fud-ai tui` for the terminal. Free, with your own AI (a key, a local model, or Claude Code, Codex and others you are signed in to), and with its own diary or the one on your phone. [Commands and pictures](computer)
 - **Bluetooth scales** — step on your smart scale with Fud AI open and the weight is logged for you, with Undo, on iOS and Android. Reads Fitdays / iComon, Xiaomi Mi, Renpho / QN, OKOK / Chipsea, Etekcity, Eufy, Yunmai, PICOOC, Sinocare / IFIT and Scale Up scales, plus scales that follow the Bluetooth weight-scale standard. Listen-only: no command is ever sent to the scale, and a connected scale is let go within seconds so its own app can reach it. Turned on in Settings › Health & Data, after which the Progress weight and body-fat cards have a From Scale button that shows the weight as it is read, and a scale that is awake can be chosen without standing on it. Body fat is logged with the weight on scales that broadcast their body measurement (verified on a Fitdays scale): it is estimated in the app from the scale's resistance reading, your height, weight and sex with published equations, so it differs from the scale's own app. No muscle, bone or visceral-fat figures. Only while the app is in front; connect-type scales are decoded from published protocol descriptions and are less proven than broadcast ones. On Android 12 and later it uses the Nearby devices permission, declared as never used for location; Android 11 and older only hand Bluetooth search results to an app with the Location permission, so it is asked for there when a scale is searched for, and the location itself is never read
+- **Bluetooth kitchen scales** — tap Use Kitchen Scale under a food or ingredient amount to weigh it, with Tare for the bowl, on iOS and Android. Reads Renpho ES-SNG01, Etekcity ESN00, ENS-C551S and Luminary, Arboleaf QN-KS, Futula Kitchen Scale 3 and 5, LEFU CK811, AccuWeight CK780BLE, Bookoo Themis and Felicita Arc. Built from [recorded readings and published protocols](shared/kitchen-scale-readings); we have not tried these scales ourselves yet
 - **Health Connect** — Android sync for nutrition, weight, body fat, and calculated workout calories, with permission reconciliation and backfill support; Energy Burn Goals can use recent energy data for calorie targets; optional read-only import of workouts other apps (Garmin Connect, Coros, Strava, Samsung Health, Fitbit, …) share with Health Connect into Workouts and Progress
 - **Local-only fasting records** — fasting sessions are intentionally not written to Apple Health or Health Connect; eligible OS backup/device transfer may still include them according to device settings
 - **Restore after a reinstall** — on a fresh install or new phone, food, weight, body-fat, and calculated workout-burn records previously written by Fud AI can restore from Apple Health / Health Connect; local workout plans and set details require an OS backup/device transfer
@@ -371,9 +373,9 @@ API keys and sign-ins are stored encrypted on-device: **iOS Keychain** on iOS an
 
 ## Privacy
 
-The core tracker has no required account, general Fud AI-operated cloud sync, or analytics. BYOK keys are protected by iOS Keychain or Android EncryptedSharedPreferences, and AI requests go directly to the provider you choose. Hosted Plus/Pro requests go through Fud AI's service. Eligible data stays on the device unless you use a feature that sends it elsewhere, such as AI analysis, optional health sync or cloud backup, or sharing. Fud AI also makes service requests such as downloading exercise illustrations and checking for updates.
+The core tracker has no required account, general Fud AI-operated cloud sync, or analytics. BYOK keys are protected by iOS Keychain or Android EncryptedSharedPreferences, and AI requests go directly to the provider you choose. Hosted Plus/Pro requests go through Fud AI's service. Eligible data stays on the device unless you use a feature that sends it elsewhere, such as AI analysis, optional health sync or cloud backup, or sharing. If you turn on Connect to ChatGPT, an encrypted copy of your last 90 days of food, water and goals is kept on Fud AI's server until you turn it off. Fud AI also makes service requests such as downloading exercise illustrations and checking for updates.
 
-The optional 18+ Weekly Challenge shares a display name, optional social handle, participant ID, and bounded weekly totals; no raw food logs, workouts, body measurements, or photos are sent to the challenge service. Share links can be opened by anyone who has them. **Delete All Data** clears the current app installation and requests challenge deletion when applicable; it does not remove Apple Health, Health Connect, or older backups. See the [Privacy Policy](https://fud-ai.app/privacy) and [Terms](https://fud-ai.app/terms).
+The optional 18+ Weekly Challenge shares a display name, optional social handle, participant ID, bounded weekly totals, and the private groups you create or join; no raw food logs, workouts, body measurements, or photos are sent to the challenge service. Share links can be opened by anyone who has them. **Delete All Data** clears the current app installation, deletes the Connect to ChatGPT copy, and requests challenge deletion when applicable; it does not remove Apple Health, Health Connect, or older backups. See the [Privacy Policy](https://fud-ai.app/privacy) and [Terms](https://fud-ai.app/terms).
 
 See [SECURITY.md](SECURITY.md). Use [private vulnerability reporting](https://github.com/apoorvdarshan/fud-ai/security/advisories/new) for sensitive issues.
 
@@ -437,7 +439,7 @@ fud-ai/
 ├── plugins/      # MCP server for AI apps
 ├── shared/       # Rules and examples both phone apps are tested against
 ├── web/          # fud-ai.app, on Cloudflare Workers
-└── services/     # Discord bot and hosted AI
+└── services/     # Discord bot, hosted AI and the ChatGPT connection
 ```
 
 <details>
@@ -453,7 +455,7 @@ fud-ai/
 | **Health** | HealthKit / Health Connect read-write paths for body measurements, meal nutrition, calculated workout calories, and opt-in water writes, with UUID-tagged samples for safe delete |
 | **Pattern** | `@Observable` + `.environment()`, main actor isolation |
 | **Localization** | `Localizable.xcstrings` (String Catalog), 20 languages, auto-selected by iPhone's system language |
-| **Dependencies** | Native platform frameworks; detailed app data and API keys remain local, with only opt-in Weekly Challenge profile/aggregate fields sent to Fud AI |
+| **Dependencies** | Native platform frameworks; detailed app data and API keys remain local, with only opt-in Weekly Challenge profile/aggregate fields, and the encrypted copy for Connect to ChatGPT if you turn it on, sent to Fud AI |
 
 For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, weight forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, measurements, nutrient totals, food entries, water, steps, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
 
@@ -490,7 +492,8 @@ ios/
     │   ├── ProgressComponents.swift  # Shared progress cards, nutrition averages, stats
     │   ├── WeightAndBodyFatCharts.swift # Weight and body fat trend charts
     │   ├── WeightAndBodyFatLogs.swift # Weight and body fat log sheets, history
-    │   └── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
+    │   ├── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
+    │   └── KitchenScaleSheet.swift   # Use Kitchen Scale button and its sheet
     ├── Services/
     │   ├── GeminiService.swift       # Food/label analysis, routes 18 providers
     │   ├── ChatService.swift         # Multi-turn Coach chat, routes 18 providers
@@ -501,7 +504,9 @@ ios/
     │   └── Scale/
     │       ├── ScaleDecoder.swift            # Byte formats of the Bluetooth scale families
     │       ├── ScaleWeighIn.swift            # When a reading is finished; log, ask, or already logged
-    │       └── BluetoothScaleManager.swift   # Listen-only CoreBluetooth reader for the chosen scale
+    │       ├── BluetoothScaleManager.swift   # Listen-only CoreBluetooth reader for the chosen scale
+    │       ├── KitchenScaleDecoder.swift     # Byte formats of the kitchen scales, tare, when a weight is steady
+    │       └── KitchenScaleManager.swift     # Listen-only CoreBluetooth reader for the kitchen scale sheet
     └── Stores/
         ├── FoodStore.swift            # Food CRUD + favorites
         ├── WeightStore.swift          # Weight CRUD (auto-syncs profile weight)

@@ -4,7 +4,7 @@
 
 **Learn the signal. Train the model. Benchmark fairly. Contribute your method.**
 
-RadarHPE-Toolbox takes you from the raw signal of a **millimetre-wave (mmWave) radar** to a **3D human pose**. Newcomers follow a [step-by-step tutorial](https://dandongexpress.github.io/RadarHPE-Toolbox/) with real data. Researchers get data preparation, a fair split, metrics and released models such as [PULSE](https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation) (ICML 2026) and [Agile](https://github.com/DandongExpress/Agile-MmWave-Hpe) (ICME 2026) behind one interface.
+RadarHPE-Toolbox takes you from the raw signal of a **millimetre-wave (mmWave) radar** to a **3D human pose**. Newcomers follow a [step-by-step tutorial](https://dandongexpress.github.io/RadarHPE-Toolbox/) with real data. Researchers get data preparation, a fair split, metrics and released models such as [PULSE](https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation) (ICML 2026) and [Agile](https://github.com/DandongExpress/Agile-MmWave-Hpe) (ICME 2026) behind one interface. For professional developers who want to deploy radar sensing in real rooms, there is a separate kit, [RadarFieldKit](https://dandongexpress.github.io/RadarFieldKit/). Its model can be tried here, too.
 
 <p align="center">
   <img src="docs/assets/step3_pose.gif" alt="Radar signal, point cloud, and the pose predicted by PULSE next to motion capture" width="92%"/>
@@ -58,6 +58,7 @@ The first shows how a raw radar signal becomes a map of distance and velocity, t
 | 3 | [Fundamentals](docs/MmWave_Fundamentals.md) | the formulas behind it |
 | 4 | [Tutorial, steps 5 and 6](docs/Tutorials.md#step-5-get-the-full-dataset) | how to get the full dataset and train a first network |
 | 5 | [Tutorial, steps 7 and 8](docs/Tutorials.md#step-7-write-your-own-model) | how to write your own model, compare it with PULSE and Agile, and improve it |
+| 6 | [Tutorial, step 9](docs/Tutorials.md#step-9-take-it-into-the-field) | how to meet a deadline for every frame, on your PC and on a Raspberry Pi |
 
 ---
 
@@ -75,7 +76,7 @@ print(radarhpe.evaluate(model, sample))                     # MPJPE, PA-MPJPE, M
 Compare models on the full test set ([preparation](docs/Dataset_Preparation.md#mmradpose)):
 
 ```bash
-python eval.py --root data/mmradpose_prepared --models pulse_1f pulse_kf agile_hpe
+python eval.py --root data/mmradpose_prepared --models pulse_1f pulse_kf agile_hpe radarfieldkit
 ```
 
 ---
@@ -87,13 +88,14 @@ python eval.py --root data/mmradpose_prepared --models pulse_1f pulse_kf agile_h
 | `pulse_1f` | [PULSE](https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation), single frame ([ICML 2026](https://arxiv.org/abs/2605.13233)) | released |
 | `pulse_kf` | PULSE, window of 9 frames | released |
 | `agile_hpe` | [Agile mmWave HPE](https://github.com/DandongExpress/Agile-MmWave-Hpe), fixed physics-guided front end and a small regressor ([ICME 2026](https://arxiv.org/abs/2603.08236)) | released |
+| `radarfieldkit` | the model of [RadarFieldKit](https://dandongexpress.github.io/RadarFieldKit/), a deployment kit for professional developers: affordable hardware, no GPU, five profiles with a bounded time per frame ([arXiv](https://arxiv.org/abs/2608.14176)) | released |
 | `simple_cnn` | a small network to start from | train it in a few minutes |
 
 The weights are also on Hugging Face: [PULSE](https://huggingface.co/shuntian-zheng/PULSE-mmWave-HPE), [Agile](https://huggingface.co/shuntian-zheng/Agile-mmWave-HPE). Details: [docs/ModelCard.md](docs/ModelCard.md). Not in the toolbox yet: [PPPR](https://github.com/DandongExpress/PPPR) ([IMWUT / UbiComp 2026](https://arxiv.org/abs/2512.23054), [interactive demo](https://dandongexpress.github.io/PPPR/)).
 
 ## Datasets
 
-**mmRadPose** is ready to use: a sample is included, and one command prepares the full dataset. Loaders for your own converted versions of **HuPR**, **XRF55** and **MMVR** are included as well. See [docs/Dataset_Preparation.md](docs/Dataset_Preparation.md).
+**mmRadPose** is ready to use: a sample is included, and one command prepares the full dataset. A loader for your own recordings (`custom`) is included as well. See [docs/Dataset_Preparation.md](docs/Dataset_Preparation.md).
 
 **More data without a radar:** [VideoRadarSim](https://github.com/DandongExpress/VideoRadarSim) turns videos of people or built-in movements into simulated radar recordings with 3D poses. `videoradar dataset` writes them in the layout of mmRadPose, which the toolbox opens directly. [RadarSceneStudio](https://github.com/DandongExpress/RadarSceneStudio) builds whole scenes for it from a sentence or a few lines of text: rooms, and people who walk, sit and lie down.
 
@@ -189,6 +191,17 @@ If you use Agile (`agile_hpe`):
 }
 ```
 
+If you use RadarFieldKit (`radarfieldkit`):
+
+```bibtex
+@article{zheng2026prism,
+  title={Physics-Bounded mmWave Sensing for Schedulable, Privacy-Preserving Human Pose Estimation},
+  author={Zheng, Shuntian and He, Hongyang and Li, Jiaqi and Lu, Xiaoman and Kim, Doeon and Choi, Jae-Ho and Zeng, Jin and He, Shuai and Guan, Yu},
+  journal={arXiv preprint arXiv:2608.14176},
+  year={2026}
+}
+```
+
 If you use PPPR:
 
 ```bibtex
@@ -200,20 +213,7 @@ If you use PPPR:
 }
 ```
 
-The sample data and the full dataset are the work of the mmRadPose authors. Please cite them, too, if you use the data:
-
-```bibtex
-@article{engel2025mmradpose,
-  title={Advanced Millimeter Wave Radar-Based Human Pose Estimation Enabled by a Deep Learning Neural Network Trained With Optical Motion Capture Ground Truth Data},
-  author={Engel, Lukas and Mueller, Jonas and Feria Rendon, Eduardo Javier and Dorschky, Eva and Krauss, Daniel and Ullmann, Ingrid and Eskofier, Bjoern M. and Vossiek, Martin},
-  journal={IEEE Journal of Microwaves},
-  volume={5},
-  number={2},
-  pages={373--387},
-  year={2025},
-  doi={10.1109/JMW.2025.3535525}
-}
-```
+ 
 
 ## License
 

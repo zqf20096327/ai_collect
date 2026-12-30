@@ -5,8 +5,8 @@
 <h1 align="center">Onyx</h1>
 
 <p align="center">
-  <strong>Zero-Docker, hardware-aware local AI studio for Windows &amp; Ollama.</strong><br/>
-  Matte-obsidian chat UI · 1-click recommended models · Remote Tailscale + iOS PWA · Isolated Guest access · Optional 29-tool PC Agent + MCP
+  <strong>A fast, zero-Docker local AI studio for Windows and Ollama.</strong><br/>
+  Quantization picker, per-model context, cloud APIs, document OCR, image generation, Tailscale iOS PWA, and an optional 29-tool PC Agent.
 </p>
 
 <p align="center">
@@ -18,71 +18,88 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Onyx Demo — Model Picker, Auto-Tuned Installs, Remote Access, 19-Tool PC Agent, and iOS PWA" width="92%" />
+  <img src="docs/demo.gif" alt="Onyx v1.7.0 demo: chat, per-model context, model library, quantization picker, cloud APIs, image gen, and iPhone PWA" width="92%" />
 </p>
 
 ---
 
 ## Why Onyx?
 
-Most self-hosted LLM UIs require Docker, Python virtual environments, Node build steps, or databases. **Onyx** runs natively on any Windows 10/11 PC with just **PowerShell 5.1** and **Ollama** — zero containers, zero npm, zero telemetry leaving your machine.
+Most local LLM web apps drag in Docker Desktop, Python virtual environments, Node build steps, or a database just to chat with Ollama on your own PC. **Onyx** skips all of that. It runs straight on Windows 10/11 with **PowerShell 5.1**, **.NET 4.8**, and **Ollama**. Zero containers, zero npm, and zero telemetry.
 
-On startup, Onyx automatically detects your **GPU (NVIDIA / AMD / Intel) or CPU-only mode**, **VRAM / RAM**, **CPU**, and **OS**, tunes its UI copy and context limits accordingly, and suggests the best official Ollama models for your exact PC tier — with **1-click install** and live progress bars (nothing is downloaded automatically without your click).
+When it launches, Onyx checks your **GPU (NVIDIA, AMD, or Intel) or CPU-only setup**, **VRAM, RAM, CPU, and free disk space**. It tunes context limits to match your hardware and suggests official Ollama models that actually fit, with 1-click install and live progress. Nothing gets downloaded until you click Install.
 
 ### Onyx vs. Alternatives
 
 | Feature | **Onyx** | Open WebUI | LM Studio | Ollama CLI |
 | :--- | :---: | :---: | :---: | :---: |
-| **Setup on Windows** | Double-click `.bat` | Docker / Python | Installer (~hundreds MB) | CLI only |
-| **External Dependencies** | **None (PS 5.1 + Ollama)** | Docker, Python, DB | Bundled Electron app | Ollama only |
-| **Hardware-Tiered Model Picker** | Built-in + 1-click pull | Manual | Built-in | Manual |
-| **Tailscale / iOS Standalone PWA** | Built-in HTTPS + SAN cert | Extra reverse proxy | LAN only | No UI |
-| **Chat-Only Guest PIN Mode** | Built-in (`403` RBAC) | Multi-user DB | No | No |
-| **PC Agent (Undo + AST Plan Mode)** | **29 tools + MCP, optional** | Via plugins/tools | MCP clients | No |
+| **Setup on Windows** | Double-click `.bat` | Docker / Python | Large installer | CLI only |
+| **External Dependencies** | **None (PS 5.1 + Ollama)** | Docker, Python, DB | Bundled Electron | Ollama only |
+| **Quant Picker & Fit Math** | Built-in (Ollama + HF GGUF) | Manual | Built-in | Manual |
+| **Per-Model Saved Context** | Built-in dropdown | Manual per chat | Built-in | Modelfile |
+| **Tailscale / iOS PWA** | Built-in HTTPS + SAN cert | Extra reverse proxy | LAN only | No UI |
+| **Chat-Only Guest PIN** | Built-in (`403` RBAC) | Multi-user DB | No | No |
+| **PC Agent (Undo + AST Plan)** | **29 tools + MCP, optional** | Plugins/tools | MCP clients | No |
 
-## Key Features
+## What You Get
 
-- **Hardware Auto-Detection & Tiered Model Manager**
-  - Reads NVIDIA VRAM/temp/power/load via `nvidia-smi` (with live Windows desktop VRAM reserve & usable-VRAM math), AMD/Intel VRAM via WMI + 64-bit registry fallback, CPU, RAM, and free disk space in your Ollama models directory (`fitStatus` + `< 2 GB` pull protection).
-  - Reads live Ollama `/api/show` capabilities (`vision`, `tools`, `thinking`) and tracks per-model load outcomes (`loaded` / `failed`).
-  - Recommends verified official Ollama models matched to your tier — with 1-click streaming install (`POST /api/models/pull`), custom tag pull, and delete.
-  - Automatically routes attached images to an installed vision-capable model when your active model is text-only.
-- **Multi-Language UI (Auto-Detected from Your PC)**
-  - Automatically matches your Windows PC language (or browser locale for remote phones/guests) across **10 languages**: English, Português (Portugal), Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, 简体中文, and 日本語.
-  - **English is always listed first** in the sidebar footer switcher, login overlay, and **Settings → General** for instant 1-click switching.
-- **Calm, Native-Feeling Interface & iOS PWA**
-  - Matte-obsidian UI with pinned & time-grouped conversations, inline rename, `Ctrl+K` Command Palette, IDE-style code block headers with copy buttons, toast notifications, and thinking-block scroll preservation.
-  - Ready for **iOS Safari → Share → Add to Home Screen** with opaque `180×180` icon, `manifest.webmanifest`, `viewport-fit=cover`, and full notch/Home Indicator safe-area insets.
-- **Secure Remote Access & Guest Isolation**
-  - Ollama stays bound strictly to `127.0.0.1:11434` with scoped `OLLAMA_ORIGINS` (no wildcard `*`). Remote LAN/Tailscale traffic goes through Onyx's multi-threaded HTTP/HTTPS proxy (auto-generates a per-install TLS cert with dynamic SANs).
-  - Random 6-digit **Admin PIN** generated on first launch (viewable locally inside **Settings → Remote & Guest**).
-  - Optional **Guest PIN** mode: strictly chat-only (`403` enforced server-side on PC Agent, chats, audit log, blobs, model install/delete, VRAM unload, and shutdown), with toggles for uncensored models and web search.
-  - DNS Rebinding guard (loopback-only `Host` check for passwordless local Admin), rightmost `X-Forwarded-For` + `CF-Ray` anti-spoofing, fail-closed CSRF `Origin` checks, `Content-Security-Policy` headers, `DOMPurify` sanitization on persisted HTML, constant-time SHA-256 PIN checks, persistent SHA-256-hashed sessions (`data/sessions.json`), brute-force lockout, rolling-bucket rate limits (`429`), `HttpOnly; SameSite=Lax` (and `Secure` over HTTPS) cookies, and an **Admin Recent Activity** audit viewer with smart secret redaction & 2 MB rotation.
-- **Optional PC Agent Mode v2** *(off by default — Admin/local only)*
-  - Switch between `Chat`, `Plan` (strict read-only investigation + hardened PowerShell AST safety guard), `Confirm` (read-only tools auto-run; mutating calls ask **Run** / **Allow in session** / **Cancel** with `confirmId` anti-race checks), and `Turbo` (autonomous).
-  - **29 native tools** + optional **HTTP/SSE & local `stdio` MCP**: `list_dir`, `glob_files`, `grep_search` (auto-uses `rg` when installed), `read_file`, `write_file`, `patch_file` (6-pass matching: `exact`, `trim_end`, `trim_both`, `unicode_norm`, `relative_indent`, `whitespace_ignored` with BOM/CRLF preservation), `multi_edit` (atomic), `append_to_file`, `move_file` (dual undo backup), `delete_file`, `undo_last_edit`, `run_powershell` (persistent `session_id`, live streaming output, Win32 Job Object supervision, UTF-8 defaults, bounded 4 MB stdout / 1 MB stderr capture, mid-execution cancel & timeout kill), `start_background`, `list_jobs`, `read_job_log`, `stop_job`, `git_status`, `git_diff`, `git_checkpoint` (non-destructive `refs/onyx-checkpoints/*`), `index_docs` & `search_docs` (local RAG: hybrid Ollama embeddings + BM25 fallback), `update_plan` (live checklist UI), `update_notes` (pinned scratchpad surviving compaction), `load_skill` (on-demand Markdown skills in `webui/skills/`), `export_pdf`, `web_search`, `fetch_webpage`, `open_path`, and `screenshot` (SHA-256 blob offload).
-  - **Per-chat Working Folder, Repo Map & Project Rules**: Choose a project directory per chat (with optional folder lock fencing mutating file tools), auto-inject `ONYX.md` / `AGENTS.md` + a compact directory/symbol map, run consecutive read-only tool batches in parallel, and auto-escalate thinking mode for 1 retry step after 2 consecutive tool failures.
-  - **Automatic snapshots & 1-click Undo** before every mutating edit/move/delete, plus **automatic syntax validation** after editing `.ps1`, `.json`, `.js`, `.py`, and `.html` files.
-  - **Durable background execution & reliability harness**: Runs server-side in a bounded worker pool (`POST /api/agent/run`, up to 3 concurrent runs) so tasks survive phone lock or page reload. Includes SHA-256 doom-loop detection, text & thinking repetition loop breakers, truncated `done_reason === "length"` rejection, `tool_call_id` pairing, index-0 boundary-aligned context compaction, and `ReDoS`-guarded `grep_search`.
-  - Dynamically reports your real OS, hardware, and installed CLI tools (`python`, `node`, `git`, `winget`, `ollama`, `tailscale`) to the model.
-  - Full SSRF protection on `fetch_webpage` (blocks loopback, private, link-local, metadata, IPv6 NAT64/Teredo/IPv4-compatible IPs, binary MIME types, and unsafe redirects).
-- **Built-In Auto-Updater (GitHub Releases)**
-  - Notifies you with a dismissible banner and Settings badge whenever a newer Onyx release is published, with a release notes preview and **Skip** option.
-  - Optional **Auto-update automatically** toggle in **Settings → General** (off by default) and **Check on startup** toggle (on by default).
-  - Verifies **SHA-256** checksums against GitHub release digests, enforces a strict GitHub HTTPS host allowlist and zip-slip protection, backs up the previous install, preserves `webui/data/` completely, restarts Onyx without stopping Ollama, and **rolls back automatically** if the health check fails.
-- **Performance, Storage & OpenAI-Compatible API**
-  - HTTP/1.1 **Keep-Alive** (up to 32 requests/socket), cached static assets, Gzip compression, RFC-compliant weak `ETag` / `304 Not Modified`, `HEAD` support, and `ConnectionLimit = 64` so concurrent streams and telemetry never deadlock Ollama.
-  - Explicit upstream stream cancellation (`POST /api/chat-cancel`), idle-chunk watchdogs (`60s` chat / `90s` pull), and **automatic HTTP 500/502/503 self-healing** (progressive backoff + safe `num_ctx` step-down on transient Ollama runner restarts).
-  - Per-chat atomic storage (`data/chats/<id>.json`), `GET /api/chats?meta=1` & `GET /api/chat?id=...`, `POST /api/blobs/upload` for attached images, and Admin/local OpenAI-compatible endpoints (`GET /v1/models`, `POST /v1/chat/completions` with SSE streaming, `tools`, `image_url`, `max_tokens`, `top_p`, `stop`, and `seed`).
-- **Offline Bundled Frontend Libraries**
-  - `marked`, `DOMPurify`, and `highlight.js` are bundled locally in `webui/vendor/` — works 100% offline.
+- **Redesigned Model Library & Quantization Picker**
+  - Clean single-row filters (`All`, `Coding`, `General`, `Vision`, `Uncensored`), a `Fits my PC` toggle, `Fit @ 4K to 32K`, and both **Ollama** and **Hugging Face GGUF** sources.
+  - Click any model card (or **Versions** on a recommended model) to pick the exact quantization before downloading. You get plain-language quality notes, slim VRAM fit bars, sorting (`Best fit`, `Smallest`, `Highest quality`), and a `Best for your PC` highlight only when a version genuinely fits your GPU.
+  - Automatically skips `MTP` draft files, `mmproj` projectors, `LoRA` adapters, and `imatrix` sidecars on Hugging Face so you only see runnable models.
+  - **Installed Models** sit at the top of **Settings > Models**, each with its own saved **Context Length** (`Auto`, `4K` to `128K`) stored in `settings.json` (`modelContexts`) and applied automatically in chats.
+
+- **Hardware Auto-Detection & GPU Controls**
+  - Reads NVIDIA VRAM, temperature, power, and load via `nvidia-smi` (accounting for Windows desktop VRAM reserve), plus AMD/Intel VRAM via WMI and 64-bit registry fallback.
+  - Checks real Ollama `/api/show` capabilities (`vision`, `tools`, `thinking`) and tracks load outcomes (`loaded` or `failed`).
+  - Live **GPU layers**, **CPU threads**, **Keep-Alive**, **KV Cache precision** (`f16`, `q8_0`, `q4_0`), **Flash Attention**, and exact GQA KV-cache fit math.
+  - Automatically routes attached images to an installed vision model when your current model is text-only.
+
+- **Knowledge Workspaces, URL Import & Native Windows OCR**
+  - Shared or private workspaces with drag-and-drop uploads for **PDF**, **DOCX**, **XLSX**, **PPTX**, Markdown, text, and code, plus **+ URL** web page import (SSRF-guarded) and SHA-256 duplicate detection.
+  - Pure PowerShell PDF extraction with `ToUnicode` CMap decoding and clickable **citation pills** that open the exact source snippet.
+  - Built-in **Native Windows OCR** (`Windows.Media.Ocr` + `Windows.Data.Pdf`) adds a 1-click **OCR** button on attached images and automatically extracts text from scanned PDFs with zero extra installs.
+
+- **Multi-Provider Cloud & Remote APIs** *(optional, Admin/local only)*
+  - Connect **OpenAI**, **Anthropic (Claude)**, **OpenRouter**, **Groq**, **DeepSeek**, **Google Gemini**, or any **Custom OpenAI-Compatible** server (LM Studio, llama-server, vLLM) in **Settings > Providers**.
+  - Includes **Test & Load** discovery, searchable model chips, custom headers and timeouts, clear HTTP error hints, automatic `temperature` handling for reasoning models (`o1`, `o3`, `o4`, `deepseek-reasoner`), and NTFS-ACL key storage (always masked as `••••••` in the browser).
+
+- **Image Generation (`/imagine`) & 1-Click Backup / Restore**
+  - Generate images right inside chat with `/imagine` via **OpenAI**, a saved OpenAI-compatible provider, **Automatic1111**, or **ComfyUI** (auto checkpoint discovery). Keys stay NTFS-ACL protected in `data/image_gen.json`.
+  - Export and restore full `.zip` backups in **Settings > General**. Unchecking **Include secrets** strips API keys, headers, PINs, and user credentials. Sessions and TLS certs are never exported or overwritten, zip-slip and `.ps1` files are blocked, and a pre-restore backup is saved automatically.
+
+- **Voice Mode, Search, Live Preview, Prompts & Compare**
+  - Browser voice input (with proper `microphone=(self)` permissions policy and clear error messages), plus text-to-speech playback (`0.8x` to `1.5x`).
+  - Full-text chat search with `<mark>` highlights, `Ctrl+K` Command Palette, pinned and grouped conversations, and jump-to-message highlights.
+  - **Live HTML/SVG Preview** inside an isolated `sandbox="allow-scripts"` iframe with Mobile/Desktop toggle, Light/Dark background switch, and live JS error bar.
+  - **Prompt Library (`/`)** with editable starters and `{{clipboard}}` / `{{cursor}}` placeholders, plus **Side-by-Side Model Compare** with live `t/s` and collapsible reasoning.
+
+- **10 Languages & Calm Obsidian UI / iOS PWA**
+  - Auto-detects your Windows or browser locale across **10 languages**: English (always listed first), Português (Portugal), Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, 简体中文, and 日本語.
+  - Ready for **iOS Safari > Share > Add to Home Screen** with opaque `180x180` icon, `manifest.webmanifest`, `viewport-fit=cover`, and full safe-area insets.
+  - Offline-bundled `marked`, `DOMPurify`, and `highlight.js` in `webui/vendor/`.
+
+- **Multi-User Team Accounts & Guest Isolation**
+  - **Admin** and **Member** accounts with salted PBKDF2-SHA256 passwords, private chat histories, self-service password change, and per-user permissions (Web Search, Uncensored, Cloud APIs, PC Agent, Allowed Workspaces).
+  - Random 6-digit **Admin PIN** generated on first launch (shown locally in **Settings > Remote & Guest**).
+  - Optional **Guest PIN** mode strictly limited to chat (`403` enforced server-side on PC Agent, chats, audit log, blobs, model installs/deletes, VRAM unload, and shutdown).
+  - Loopback-only passwordless local access (DNS rebinding guard), fail-closed CSRF `Origin` checks, `Content-Security-Policy`, `DOMPurify` sanitization, constant-time PIN checks, SHA-256 hashed persistent sessions (`data/sessions.json`), rate limits (`429`), lockout, `HttpOnly; SameSite=Lax` cookies, and a secret-redacted audit log.
+
+- **Optional PC Agent Mode** *(off by default, Admin/local only)*
+  - Four modes: `Chat`, `Plan` (read-only with PowerShell AST safety guard), `Confirm` (read-only runs automatically, edits ask Run / Allow in session / Cancel), and `Turbo`.
+  - **29 built-in tools** plus **HTTP/SSE and local `stdio` MCP**: `list_dir`, `glob_files`, `grep_search` (uses `rg` when available), `read_file`, `write_file`, `patch_file` (6-pass fuzzy matching preserving BOM/CRLF), `multi_edit`, `append_to_file`, `move_file`, `delete_file`, `undo_last_edit`, `run_powershell` (persistent session, live streaming, Win32 Job Objects, mid-run cancel), `start_background`, `list_jobs`, `read_job_log`, `stop_job`, `git_status`, `git_diff`, `git_checkpoint`, `index_docs`, `search_docs`, `update_plan`, `update_notes`, `load_skill`, `export_pdf`, `web_search`, `fetch_webpage` (SSRF-guarded), `open_path`, and `screenshot`.
+  - Per-chat Working Folder lock, auto-injected `ONYX.md` / `AGENTS.md` + compact repo map, parallel read-only tool batches, automatic Undo snapshots, post-edit syntax validation (`.ps1`, `.json`, `.js`, `.py`, `.html`), background server-side execution (`POST /api/agent/run`), doom-loop breakers, and context compaction.
+
+- **Built-In Auto-Updater & OpenAI-Compatible API**
+  - Checks GitHub Releases with dismissible update banners, release notes preview, **Skip**, and optional auto-update (off by default). Verifies SHA-256 checksums, preserves `webui/data/`, and rolls back automatically if the health check fails.
+  - HTTP/1.1 Keep-Alive, Gzip, weak `ETag` / `304`, `ConnectionLimit = 64`, idle-chunk watchdogs, automatic HTTP 500/502/503 retry with safe `num_ctx` step-down, and Admin/local `GET /v1/models` + `POST /v1/chat/completions` SSE endpoints.
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/preview-desktop.png" alt="Onyx Desktop UI" width="76%" />
+  <img src="docs/preview-desktop.png" alt="Onyx v1.7.0 Desktop UI" width="76%" />
   &nbsp;&nbsp;
-  <img src="docs/preview-mobile.png" alt="Onyx Mobile iOS PWA" width="19%" />
+  <img src="docs/preview-mobile.png" alt="Onyx v1.7.0 Mobile iOS PWA" width="19%" />
 </p>
 
 ## Hardware Auto-Tuning Tiers
@@ -90,80 +107,84 @@ On startup, Onyx automatically detects your **GPU (NVIDIA / AMD / Intel) or CPU-
 | Tier | Detected Memory | Recommended Ollama Models | Default Context |
 | :--- | :--- | :--- | :---: |
 | **Ultra** | `24 GB+` VRAM | `qwen3:32b`, `gemma3:27b`, `deepseek-r1:32b`, `gpt-oss:20b` | `32K` |
-| **High** | `14–22 GB` VRAM | `gpt-oss:20b`, `gemma3:12b`, `qwen3:14b`, `qwen2.5-coder:14b` | `24K` |
-| **Mid-Range** | `8–12 GB` VRAM | `qwen3:8b`, `gemma3:4b`, `qwen2.5-coder:7b`, `deepseek-r1:8b` | `12K` |
-| **Entry** | `4–7 GB` VRAM or `14 GB+` RAM | `qwen3:4b`, `gemma3:4b`, `llama3.2:3b`, `qwen2.5-coder:3b` | `8K` |
+| **High** | `14 to 22 GB` VRAM | `gpt-oss:20b`, `gemma3:12b`, `qwen3:14b`, `qwen2.5-coder:14b` | `24K` |
+| **Mid-Range** | `8 to 12 GB` VRAM | `qwen3:8b`, `gemma3:4b`, `qwen2.5-coder:7b`, `deepseek-r1:8b` | `12K` |
+| **Entry** | `4 to 7 GB` VRAM or `14 GB+` RAM | `qwen3:4b`, `gemma3:4b`, `llama3.2:3b`, `qwen2.5-coder:3b` | `8K` |
 | **Compact** | CPU / Low RAM | `qwen3:1.7b`, `llama3.2:1b`, `gemma3:1b` | `4K` |
 
 ## Quick Start
 
 1. **Install [Ollama](https://ollama.com/download)** on Windows 10/11.
-2. **Download the latest release `.zip`** from [GitHub Releases](https://github.com/DaniSaFernandes/onyx/releases/latest) (each release includes a **SHA-256 checksum**) — or clone:
+2. **Download the latest `.zip`** from [GitHub Releases](https://github.com/DaniSaFernandes/onyx/releases/latest) (each release ships with a `.sha256` checksum), or clone:
    ```powershell
    git clone https://github.com/DaniSaFernandes/onyx.git
    cd onyx
    ```
 3. **Double-click `Start-Onyx.bat`** (or run `.\start-onyx.ps1`).
-4. Onyx opens at `http://127.0.0.1:8080` — if you have no models yet, open **Settings → Models** and click **Install** on a recommended model for your PC.
+4. Open `http://127.0.0.1:8080`. If you do not have any models yet, head to **Settings > Models** and pick one recommended for your PC (or browse all of Ollama and Hugging Face GGUF).
 
-### Optional: Silent Start with Windows
+### Optional: Start Silently with Windows
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-autostart.ps1
 # Remove anytime:
 powershell -ExecutionPolicy Bypass -File .\install-autostart.ps1 -Uninstall
 ```
 
-### Optional: Mobile Access with Tailscale (iPhone / Android)
+### Optional: Access from Your Phone via Tailscale
 1. Install [Tailscale](https://tailscale.com/) on your PC and phone (same tailnet).
-2. Open **Settings → Remote & Guest** locally in Onyx to copy your auto-detected **Tailscale HTTPS URL** and **Admin PIN** (or create a restricted **Guest PIN**).
-3. On **iOS Safari**, open the URL, tap **Share → Add to Home Screen** — Onyx installs as a fullscreen standalone app with its obsidian crystal icon.
+2. Open **Settings > Remote & Guest** locally in Onyx to copy your **Tailscale HTTPS URL** and **Admin PIN** (or set up a restricted **Guest PIN**).
+3. In **iOS Safari**, open the URL and tap **Share > Add to Home Screen** to install Onyx as a fullscreen app.
 
 ## What These Scripts Touch (and How to Audit)
 
-Running unsigned `.bat` / `.ps1` scripts on Windows understandably calls for scrutiny. **Every single line of Onyx is plain, readable PowerShell and vanilla JS** with no compiled binaries or obfuscation:
+Running unsigned `.bat` / `.ps1` scripts on Windows deserves a quick look under the hood. Every line of Onyx is plain, readable PowerShell and vanilla JS with no compiled binaries or obfuscation:
 
-- **What `Start-Onyx.bat` / `start-onyx.ps1` does**: Sets scoped `OLLAMA_ORIGINS`, ensures Ollama is running on `127.0.0.1:11434`, and launches `webui/serve-ui.ps1` (HTTP `8080` / HTTPS `8443`). It does **not** touch the Windows Registry, install system drivers, download models automatically, or add startup entries (autostart is strictly opt-in via `install-autostart.ps1`).
-- **What gets written on disk**: Only runtime state inside `webui/data/` (gitignored) — `admin_pin.txt`, `guest_config.json`, `sessions.json` (SHA-256 hashed tokens), `onyx-ssl.pfx` + `ssl_pass.txt`, `audit.log`, `update_config.json`, `settings.json`, `mcp_servers.json` (optional), `chats/*.json`, `blobs/`, `agent_snapshots/`, `agent_notes/`, `bg_jobs/`, `rag_index/`, and `shell_sessions/` — plus short-lived temp artifacts in `%TEMP%\onyx_*` that are automatically swept on startup.
-- **Why Windows SmartScreen may warn**: Because releases are not code-signed with a paid EV certificate. You can verify the downloaded archive matches the SHA-256 digest published on the release page:
+- **`Start-Onyx.bat` / `start-onyx.ps1`**: Sets scoped `OLLAMA_ORIGINS`, makes sure Ollama is running on `127.0.0.1:11434`, and starts `webui/serve-ui.ps1` (HTTP `8080` / HTTPS `8443`). It does not touch the registry, install drivers, download models automatically, or add startup entries (autostart is opt-in via `install-autostart.ps1`).
+- **Disk state**: Stored strictly inside `webui/data/` (gitignored): `admin_pin.txt`, `guest_config.json`, `sessions.json` (SHA-256 hashed), `onyx-ssl.pfx`, `audit.log`, `update_config.json`, `settings.json`, `providers.json`, `users.json`, `image_gen.json`, `workspaces/`, `chats/*.json`, `blobs/`, `agent_snapshots/`, `bg_jobs/`, and `rag_index/`. Short-lived `%TEMP%\onyx_*` files are cleaned on startup.
+- **SmartScreen warning**: Releases are not signed with a paid EV certificate. You can verify the downloaded archive matches the SHA-256 checksum published on the release page:
   ```powershell
-  Get-FileHash .\Onyx-v1.5.6-Windows.zip -Algorithm SHA256
+  Get-FileHash .\Onyx-v1.7.0-Windows.zip -Algorithm SHA256
   ```
-- **PC Agent safety**: Agent mode is **OFF by default**, blocked (`403`) for Guests, and includes a strict read-only `Plan` mode (AST-checked) plus automatic Undo snapshots before any edit. Only enable `Turbo` mode for prompts and models you trust.
-- **Remote security**: Localhost (`127.0.0.1`) skips PIN login; every remote LAN/Tailscale/proxied request requires authentication. Change your Admin PIN before exposing Onyx through a public tunnel such as `tailscale funnel`.
+- **Agent safety**: PC Agent mode is **OFF by default**, blocked (`403`) for Guests, includes AST-checked read-only `Plan` mode, and takes Undo snapshots before every edit. Only switch to `Turbo` for prompts and models you trust.
+- **Remote security**: Localhost (`127.0.0.1`) skips PIN login. Every LAN, Tailscale, or proxied request requires authentication. Change your Admin PIN before exposing Onyx publicly (for example, through `tailscale funnel`).
 
 ## Project Structure
 
 ```text
 onyx/
 ├── Start-Onyx.bat           # Double-click portable launcher
-├── start-onyx.ps1           # Auto-tunes & starts Ollama + Onyx server
+├── start-onyx.ps1           # Auto-tunes and starts Ollama + Onyx server
 ├── install-autostart.ps1    # Optional Windows Startup VBS installer
 ├── webui/
-│   ├── serve-ui.ps1         # Multi-threaded HTTP/HTTPS coordinator + dynamic TLS SAN cert
-│   ├── server-lib.ps1       # Hardware detection, RBAC, updater, model pull proxy, chat storage
-│   ├── agent-engine.ps1     # Agent Engine v2 (29 tools, fuzzy patch, undo, RAG, Job Objects, MCP)
+│   ├── serve-ui.ps1         # Multi-threaded HTTP/HTTPS coordinator + TLS SAN cert + system tray
+│   ├── server-lib.ps1       # Hardware detection, GPU fit math, RBAC, updater, model proxy, chat storage
+│   ├── agent-engine.ps1     # Agent Engine (29 tools, fuzzy patch, undo, RAG, Job Objects, MCP)
+│   ├── providers.ps1        # Multi-provider cloud API proxy (OpenAI-compatible & Anthropic SSE)
+│   ├── docs-rag.ps1         # Pure-PS PDF/DOCX/XLSX/PPTX extraction, ToUnicode CMap, and Workspaces
+│   ├── users.ps1            # Multi-user team accounts (PBKDF2-SHA256) and workspace RBAC
+│   ├── extras.ps1           # Native Windows OCR, URL import, Backup/Restore (.zip), and /imagine
+│   ├── updater.ps1          # Detached SHA-256-verified self-updater with backup and auto-rollback
 │   ├── skills/              # On-demand Markdown workflow skills loaded via load_skill
-│   ├── updater.ps1          # Detached SHA-256-verified self-updater with backup & auto-rollback
 │   ├── index.html           # Single-file obsidian Web UI / iOS PWA
-│   ├── i18n.js              # Multi-language UI dictionary & PC locale resolver (10 languages, English first)
+│   ├── i18n.js              # Multi-language dictionary and PC locale resolver (10 languages)
 │   ├── manifest.webmanifest # PWA manifest
-│   ├── icons/               # Full-bleed PNG & SVG app icons
+│   ├── icons/               # Full-bleed PNG and SVG app icons
 │   ├── vendor/              # Offline marked, DOMPurify, highlight.js
-│   └── data/                # Local gitignored state (PIN, per-chat JSON, hashed sessions, TLS cert, audit log)
+│   └── data/                # Local gitignored state (PIN, chats, hashed sessions, TLS cert, audit log)
 └── docs/                    # Logo, demo GIF, and screenshots
 ```
 
 ## Feedback, Bugs & Contributing
 
-Found a bug, hit a quirk with a specific GPU/Ollama model, or have an idea to make Onyx better?
-- Open an issue in **[GitHub Issues](https://github.com/DaniSaFernandes/onyx/issues)** — bug reports and feature suggestions are very welcome.
-- Watch **[Releases](https://github.com/DaniSaFernandes/onyx/releases)** to stay updated on new builds (or enable update checks right inside Onyx).
-- If Onyx saves you from spinning up Docker on Windows, consider leaving a **★ Star** to help others find it.
+Found a bug, hit a quirk with your GPU or Ollama version, or have an idea?
+- Open an issue in **[GitHub Issues](https://github.com/DaniSaFernandes/onyx/issues)**. Bug reports and ideas are always welcome.
+- Watch **[Releases](https://github.com/DaniSaFernandes/onyx/releases)** or turn on update checks inside Onyx.
+- If Onyx saves you from wrestling with Docker on Windows, a **Star** helps others find it.
 
 ## License
 
 Copyright © 2026 DaniSaFernandes.
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPLv3)** — see the [LICENSE](LICENSE) file for the full terms.
+Licensed under the **GNU Affero General Public License v3.0 (AGPLv3)**. See [LICENSE](LICENSE) for the full text.
 
 Any derivative work or modified version (including versions offered as a service over a network) must also be licensed under AGPLv3 with source code made available.

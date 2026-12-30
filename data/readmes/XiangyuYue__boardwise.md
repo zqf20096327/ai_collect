@@ -6,12 +6,10 @@ A local AI-assistant harness for schematic and board judgment, controlled drawin
 and guarded edits — built for EasyEDA Pro (立创 EDA 专业版) and KiCad files, and
 usable by coding agents such as Claude Code, Codex, Kimi Code and DeepSeek Harness.
 
-**Version status.** Latest stable release: **`v0.6.8`**
-([release notes](docs/releases/v0.6.8.md)). Current development / pre-release
-version: **`0.6.9-rc.4`** — pre-release candidate `v0.6.9-rc.4` is published on
-[Releases](https://github.com/XiangyuYue/boardwise/releases)
-([notes](docs/releases/v0.6.9-rc.4.md)), and `main` continues to receive review
-fixes on top of that candidate.
+**Version status.** Latest stable release: **`v0.6.9`**
+([release notes](docs/releases/v0.6.9.md), on
+[Releases](https://github.com/XiangyuYue/boardwise/releases)); `main` continues
+to receive fixes on top of this formal release.
 
 **Channel and host scope.** Offline parsing and judgment run headless on `.epro2`,
 `.eprj3` and KiCad files with no editor open. For live EasyEDA Pro work the
@@ -165,7 +163,7 @@ EasyEDA Pro V4 editor · KiCad (offline file review today)
 **From Releases.** [Releases](https://github.com/XiangyuYue/boardwise/releases)
 carries `boardwise.exe` (single-file Windows CLI with embedded Rust core and parts
 library), `boardwise-connector-0.6.4.eext` (or `boardwise-connector-x.x.x.eext` for
-live editor access; offline review needs no extension) and `boardwise-dsh-0.6.9-rc.4.tgz`
+live editor access; offline review needs no extension) and `boardwise-dsh-0.6.9.tgz`
 (or `boardwise-dsh-x.x.x.tgz`, the optional DeepSeek Harness plugin — see
 [dsh-plugin/README.md](dsh-plugin/README.md)), plus `VERIFICATION.md` with build
 hashes. Windows `boardwise.exe` is unsigned and may trigger SmartScreen; verify
@@ -211,7 +209,7 @@ UI channel; we build the offline, domain-aware judgment layer that dares to say
 [docs/roadmap.md](docs/roadmap.md) and
 [docs/product-boundary.md](docs/product-boundary.md).
 
-- **Current stage (`0.6.9-rc.4` development cycle).** `v0.6.8` delivered source-to-load
+- **Current stage (`0.6.9` release cycle).** `v0.6.8` delivered source-to-load
   power paths, protection and reverse-feed review, front-page risk prioritization,
   native-fidelity reads and cross-page identity isolation. The current `main` work
   focuses on **review credibility and reproducibility**: the multi-PCB scope gate,
@@ -247,6 +245,12 @@ UI channel; we build the offline, domain-aware judgment layer that dares to say
   orders, payments or external releases without explicit human confirmation.
   KiCad live-editor integration is planned, not delivered.
 
+## Reference benchmark and drawing guidance: EasyEdaTool (PcbCliTool)
+
+Our schematic-drawing benchmark reference is **[EasyEdaTool](https://github.com/cc38324/PcbCliTool)** (`PcbCliTool`, CLI `easyedatool`). As the project owner noted, EasyEdaTool directly guided us on **how to lower the barrier to schematic drawing and how to draw a schematic correctly**:
+
+- **Lowering the drawing barrier:** instead of asking an AI agent to click coordinates and draw hundreds of wires inside the live EDA GUI, EasyEdaTool takes a **declarative design file (TOML / JSON describing parts, nets, and placement)** and offline-generates a standard EasyEDA Pro folder project (`.eprj3` / `.esch2`, including schematic page layout and wiring). Expressing circuit intent in one compact file instead of hundreds of live-editor tool calls is what makes agent-driven schematic drawing practical.
+- **Drawing it right:** generation is paired with **offline pin-by-pin netlist comparison (`check` / `netlist`), ERC, and PDF/PNG rendering for visual review**, separating electrical correctness from readable presentation. Our side-by-side drawing comparisons run boardwise and EasyEdaTool independently from scratch on the same frozen circuit truth and compare netlist-verified correctness, readability, and wall-clock time.
 ## Evaluation honesty
 
 Review rules are scored against signed evaluation sets split into a development
@@ -281,10 +285,8 @@ the current `.eprj3` generation-route evidence.
 和 KiCad 工程，做原理图与 PCB 审查、受控原理图绘制，以及在立创 EDA 专业版里「先预览、
 你授权、再回读」地改图。支持 Claude Code、Codex、Kimi Code、DeepSeek Harness 等编码助手。
 
-**版本状态**：最新正式版为 **`v0.6.8`**（见[发布说明](docs/releases/v0.6.8.md)，也是 Releases
-页面的 Latest）。当前开发与预发布版本为 **`0.6.9-rc.4`**：预发布候选 `v0.6.9-rc.4` 已发布在
-[Releases](https://github.com/XiangyuYue/boardwise/releases)（见[候选说明](docs/releases/v0.6.9-rc.4.md)），
-本地与远端 `main` 分支在这个候选之上继续合入审查线修复。
+**版本状态**：最新正式版为 **`v0.6.9`**（见[发布说明](docs/releases/v0.6.9.md)，也是 Releases
+页面的 Latest）。本地与远端 `main` 分支在这个正式版之上继续合入修复。
 
 **通道与宿主口径**：离线解析与判断层不需要打开编辑器。在线操作以**官方 `lceda-pro` CLI 为主通道**，
 bridge 扩展为兼容回退。在线宿主只支持立创 EDA 专业版 **V4**（V3 3.2.x 已停止在线支持，老容器文件仍支持
@@ -398,7 +400,7 @@ lceda-pro CLI / bridge daemon + EasyEDA Pro V4 扩展（.eext）
 **从 Releases 安装。** [Releases](https://github.com/XiangyuYue/boardwise/releases) 提供
 `boardwise.exe`（单文件 Windows CLI，内嵌同版本 Rust 内核与器件库）、`boardwise-connector-0.6.4.eext`
 （或 `boardwise-connector-x.x.x.eext`，在线读编辑器时导入；离线审查不需要它）与
-`boardwise-dsh-0.6.9-rc.4.tgz`（或 `boardwise-dsh-x.x.x.tgz`，可选 DeepSeek Harness 插件，详见
+`boardwise-dsh-0.6.9.tgz`（或 `boardwise-dsh-x.x.x.tgz`，可选 DeepSeek Harness 插件，详见
 [dsh-plugin/README.md](dsh-plugin/README.md)），以及记录构建哈希的 `VERIFICATION.md`。Windows 未签名
 的 exe 可能触发 SmartScreen，请按发布验证说明核对 SHA-256。只有源码安装才需要 Python ≥ 3.10。
 主环境是 Windows；macOS/Linux 上离线审查理论上可运行，但 bridge 与在线宿主路径在这些平台尚未验证。
@@ -427,7 +429,7 @@ lceda-pro CLI / bridge daemon + EasyEDA Pro V4 扩展（.eext）
 我们的策略很窄：**让官方做通道和界面，我们做离线的、懂电路领域、敢说「说不清」的判断层。** 完整权威
 方向与硬边界见 [docs/roadmap.md](docs/roadmap.md) 和 [docs/product-boundary.md](docs/product-boundary.md)。
 
-- **当前阶段（`0.6.9-rc.4` 开发周期）**：正式版 `v0.6.8` 已交付从电源入口到逐负载的供电路径、保护、反向
+- **当前阶段（`0.6.9` 版本周期）**：正式版 `v0.6.8` 已交付从电源入口到逐负载的供电路径、保护、反向
   回供与工作条件审查、首页优先风险、原生保真读取与跨页身份隔离。当前 `main` 的主线是**审查可信度与可复现性**：
   上文列出的多 PCB 封装作用域门控、板外端点披露、三档重号、dry-run / cache-only、分页快照读取，加上
   finalize 文案 lint 误杀收窄与审查 SOP 收紧（批次自停预算、阶段性 partial 交付、作用域披露）。官方
@@ -446,6 +448,12 @@ lceda-pro CLI / bridge daemon + EasyEDA Pro V4 扩展（.eext）
   冻结）；多用户协作/云服务；让 AI 替工程师接受未知参数；未经你明确确认就提交付费 PCB 订单、付款或对外
   发布。KiCad 在线编辑器联动属于规划中，尚未交付。
 
+### 对标与启发项目：EasyEdaTool（PcbCliTool）
+
+我们的原理图绘制对标项目是 **[EasyEdaTool（PcbCliTool）](https://github.com/cc38324/PcbCliTool)**（离线 CLI `easyedatool`）。正如岳所总结：**它确实指导了我们怎么把原理图绘制的门槛降下来，以及如何把它正确地画好**——
+
+- **把门槛降下来**：不让 AI 在实时立创客户端里逐个坐标摆图元、一根一根拉几百根线，而是把电路意图写成一份**声明式设计文件（TOML / JSON，描述器件、网络与位置）**，由工具离线生成标准嘉立创专业版工程（`.eprj3` / `.esch2`，含原理图分页排版与布线）——用一份清晰的结构化设计替代海量实时界面写调用，使 AI 画原理图真正可落地。
+- **把它正确地画好**：生成后配套**离线逐脚网表核对（`check` / `netlist`）、ERC 检查与 PDF / PNG 出图目视复查**，把「电气连对」与「图面画得能看懂」分开闭环验收。我们的双绘对比实验由 boardwise 与 EasyEdaTool 在**同一份冻结电路真值**下各自独立从零画起，横比电气核对结果、视觉可读性与耗时。
 ### 评测诚实披露
 
 审查规则在带签核标注的评测集上计分，数据分为调参用的 dev 堆和验收用的 holdout 堆。harness 在机制上保证

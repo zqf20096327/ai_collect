@@ -12,6 +12,10 @@
 
 ## Key Features
 
+Trident can resolve named training fields automatically. Use `model.explain_bindings(data=batch)` to inspect a mapping without running the model. If two required inputs intentionally share one column, name both in `model.data_feed`. See the [runnable example](docs/zh-tw/quickstart.md#開始前先檢查欄位) and [compatibility checks](docs/zh-tw/data_signature_validation.md).
+
+訓練前可檢查每個參數將取用哪一欄。一般單輸入模型沿用原有寫法。多輸入共用同一資料欄時，請明確指定每一路。參考[操作說明](docs/zh-tw/data_signature_user_spec.md)與[資料管線](docs/zh-tw/data_pipeline.md)。
+
 - Integrated Pytorch and Tensorflow experience (from ops operation, neural network structure announcement, loss function and evaluation function call...)
 - Able to automatically transpose the tensor direction according to the background type (PyTorch (CHW) or Tensorflow (HWC))
 - Only one original neural block is used to meet more needs. For example, Conv2d_Block integrates five functions including convolution layer, normalization, activation function, dropout, and noise.

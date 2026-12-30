@@ -1,0 +1,96 @@
+# KRouter Memory
+
+<!-- mcp-name: io.github.krouter-memory/krouter -->
+
+<p>
+  <img src="docs/img/logo.svg" alt="KRouter Memory logo" width="44" align="left" style="margin-right: 12px;" />
+  <strong>Your coding agent's 100% offline subconscious: zero API keys, zero cloud, plain Markdown in Git.</strong><br/>
+  <sub>by 菲戈传输 · Local-only plain-Markdown memory &amp; MCP server powered by <code>KRouter-Gate-2B</code> (<code>krouter-memory</code> v4.0.0)</sub>
+</p>
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25678474.svg)](https://doi.org/10.5281/zenodo.25678474) [![KRouter Memory MCP server](https://glama.ai/mcp/servers/krouter-memory/KRouter/badges/score.svg)](https://glama.ai/mcp/servers/krouter-memory/KRouter) · [Technical Report](docs/TECHNICAL-REPORT.md) · [中文](README.zh.md)
+
+**KRouter v4.0** is a single-architecture, **100% offline, zero-API-key** persistent memory and MCP server for **Claude Code, Codex, Cursor, Claude Desktop, and any MCP app**. Every memory is plain Markdown you own in Git/Obsidian; every answer cites its active source page; superseded rules are retired and hidden from current lookups; when your vault has nothing, KRouter refuses cleanly instead of guessing.
+
+- **Zero API keys, zero cloud, zero write-time LLM tokens:** Turns are stored locally as plain Markdown + SQLite FTS5 + vault link graph (`0` write-time LLM tokens — BEAM-1M's 36.8M tokens ingest locally in `205.5 s`), and read-time judgment runs strictly on local loopback via **`KRouter-Gate-2B`** (`google/gemma-4-E2B-it` + `92 MB` Apache-2.0 LoRA GGUF, WiSE-FT `scale=0.65`).
+- **Cloud-grade refusal & bilingual accuracy — 100% offline:** On `heldout3` (200 zh/en rules, strict Top-1), `KRouter-Gate-2B` hits **`96.0%` (`192/200`)**, **`1.7%` wrong citations (`2` errors)**, **`79/80` refusals** (**Chinese `40/40 = 100%` with `0.0%` wrong citations**), and **`0` stale rules** — with `0` bytes leaving your machine.
+- **Entity isolation & superseded-body hiding (new in v4.0):** Similar entities (`白鹭项目` vs `青鹭项目`, `Alpha API` vs `Beta API`) stay strictly isolated (`19/20 = 95.0%`, `7/7` cross-entity refusals, `0` wrong citations), and `status: superseded` rule bodies are hidden by default on current-rule queries so weak host models never misread retired rules.
+- **One-command managed daemon & transparent verification:** Enable the full offline stack in one line (`krouter gate enable-2b`), check health with `krouter doctor`, and verify offline baselines locally in seconds (`python3 bench/reproduce.py --gate-2b`).
+
+> **You:** Going to move the clippings originals into the archive folder this afternoon.
+>
+> **Agent:** That note says not to move the Clippings originals (from your "User preferences" page under 02 Methods/Agent), so I'd hold off. If you meant a copy, tell me and we can sort out a safe way.
+>
+> **You:** The coffee machine on our floor is broken again.
+>
+> **Agent:** Sorry to hear that. I can help you draft a quick message to facilities if you'd like.
+
+*(Real replies, Claude Sonnet 5.5, 2026-11-10; [full receipt](docs/README-FULL.md#krouter).)*
+
+![KRouter demo — write & supersede, cite & refuse, plain Markdown](docs/img/demo.gif)
+
+## Quick start
+
+```bash
+# 1. Install KRouter (auto-connects Claude Code, Codex, Cursor, Claude Desktop & MCP; never overwrites files)
+curl -fsSL https://github.com/krouter-memory/KRouter/releases/latest/download/bootstrap.sh -o /tmp/krouter-install.sh && sh /tmp/krouter-install.sh
+
+# 2. Enable the 100% offline engine (local semantic recall + managed KRouter-Gate-2B daemon, 0 API keys)
+~/.dsh-krouter/current/scripts/krouter semantic setup
+~/.dsh-krouter/current/scripts/krouter gate enable-2b
+
+# 3. Verify health & run your first lookup
+~/.dsh-krouter/current/scripts/krouter doctor
+~/.dsh-krouter/current/scripts/krouter search "what did we decide about X?"
+```
+
+- **No terminal (Claude Desktop):** Download and double-click [`KRouter.mcpb`](https://github.com/krouter-memory/KRouter/releases/latest/download/KRouter.mcpb).
+- **Try in 3 seconds (throwaway sandbox, nothing installed):** `uvx --from git+https://github.com/krouter-memory/KRouter krouter demo`
+- **Let your coding agent install it:** Paste `Install KRouter from https://github.com/krouter-memory/KRouter using its release installer, then run krouter semantic setup, krouter gate enable-2b, and krouter doctor.`
+- **Hardware note:** `krouter gate enable-2b` downloads the `~2.9 GB` `gemma-4-E2B-it-Q4_K_M.gguf` base model + `92 MB` SHA-256-verified LoRA GGUF and manages a loopback-only `llama-server` (`brew install llama.cpp` on macOS; ~2 GB RAM, ~`446 ms` p50 on Apple M2 GPU). If `llama-server` is stopped or in an air-gapped CI sandbox, KRouter safely falls back to its built-in zero-dependency lexical core (never errors out, never phones home). Full install & Windows guide: [`docs/INSTALL.md`](docs/INSTALL.md).
+
+## v4.0 benchmarks (100% offline, zero API keys, pre-registered)
+
+All 77 experimental sets are pre-registered in [`HELDOUT.md`](bench/memory_honesty/HELDOUT.md). Every score in the table below was measured **100% offline on local hardware (Apple M2 8 GB Metal GPU, `0` cloud API keys)**.
+
+| Benchmark (100% offline, `0` API keys) | KRouter v4.0 (`KRouter-Gate-2B`) | Baselines / Notes |
+|---|---|---|
+| **Write-time LLM cost** ([sets 59, 69–70](bench/memory_honesty/HELDOUT.md)) | **`0` LLM tokens** (BEAM-1M ~36.8M tok ingests locally in `205.5 s`, `5.9 s`/1M chat) | vs Hindsight `99M` retain tokens on 100 LongMemEval Q alone |
+| **Honest refusal (`heldout3`, 200 zh/en rules, strict Top-1)** ([sets 73, 75](bench/memory_honesty/HELDOUT.md)) | **`96.0%` (`192/200`)** · **`113/120`** right (`55/60` changed, `58/60` current) · **`79/80 (98.75%)`** refused (**ZH `40/40 = 100%` / `0.0%` wrong**, EN `39/40` / `3.4%` wrong) · **`1.7%` wrong (`2/115`)** · `0` stale (`446 ms` GPU) | Un-finetuned `gemma-4-E2B-it`: `77.5%` / `27.85%` wrong (`44` errors, **`+18.0 pp`** fine-tuning lift); `BM25` `58.3%` wrong; **`basic-memory 1.1.0`** `75.0%` default / `67.5%` semantic (`0/80` refused, Set 75) |
+| **Similar-entity isolation & superseded-body hiding (20 bilingual Q)** ([`bench/entity_isolation`](bench/entity_isolation/run.py), Set 77) | **`19/20 (95.0%)`** · **`7/7 (100%)`** cross-entity refusals · **`0` wrong citations** · **`0` superseded body leaks** (`6.87 s` / 20 Q) | Internal lexical fallback also achieves **`19/20 (95.0%)`**, `13/13` answerable, `0` superseded leaks |
+| **Zero-overlap oral paraphrases (24 zh/en/cross-lingual Q)** ([`bench/paraphrase_probe`](bench/paraphrase_probe/run.py), Set 77) | Local semantic Top-5 **`22/24`** (cross-lingual `4/4`, `0/4` stale > live) → Gate-2B strict Top-1 **`20/24`** (**`0` wrong**) *(extended assoc pool: **`23/24`**, `0` wrong)* | Pure lexical fallback: Top-5 `8/24`, strict Top-1 `0/24` |
+| **Per-message subconscious hook (`set45held`, 120 spoken msgs)** ([set 76](bench/memory_honesty/HELDOUT.md)) | **`37/48`** mentions (unnamed `30/41`; **ZH `22/24`**) · **`22/24`** changed rules (**ZH `12/12 = 100%`**) · **`0` old rules** · ZH **`0` wrong** · **`0.65 s`** median (`0.84 s` p90) | Lexical hook alone: `8/48`; v3.1 local CPU reranker: `16/48` at `4.6–5.4 s` (**7.5× slower**). Honest weakness: EN hook `15/24` with `5` wrong & `5/48` quiet-loud |
+| **Fresh real-traffic blind evaluation (60 vault queries, X/Y/Z blind judge)** ([set 74](bench/memory_honesty/HELDOUT.md)) | Mean **`1.45 / 2.00`** (**`36/60` direct `2`** = 2× raw BM25; NL **`1.64–1.86`**, keyword `1.39`) | Raw BM25 **`1.15`** (**`+0.30`**, 95% CI **`[+0.033, +0.550]`**, statistically significant win, W/L/T `26/14/20`); superseded-filtered BM25 `1.18` (`+0.27`). Honest weakness: `7/16` offline refusals were conservative false refusals on broad keywords |
+
+**Transparent scope & historical archive notes:**
+- **Air-gapped / CI lexical fallback:** When `KRouter-Gate-2B` is not running (e.g., `python3 bench/reproduce.py` in a 1-second sandbox without model downloads), the built-in lexical core scores `101/120` right, `48/80` refused, `25.7%` wrong on `heldout3` (with `host_judge:` surfacing the right page in Top-5 for `97.5%` of answerable queries and hiding superseded rule bodies by default) and `19/20` on `bench/entity_isolation`.
+- **Archived v3.x cloud Decision Gate runs:** Earlier v3.x runs using the now-retired cloud Decision Gate (`LongMemEval S 91.0–92.6%`, `LoCoMo 81.5%`, `BEAM-100K/1M`, `HaluMem-Medium`, Set 66/68/69/70) and the 4 independent Windows/macOS reproductions (`#125`, `#139`) are preserved transparently in [`docs/NUMBERS.md`](docs/NUMBERS.md) and [`HELDOUT.md`](bench/memory_honesty/HELDOUT.md) — never blended into v4.0 offline defaults.
+- **Known limits:** Requires ~2.9 GB model storage + ~2 GB RAM for `KRouter-Gate-2B` (slower on CPU-only laptops; `~1–2 s` steady-state lookup on 1,500+ page vaults); solo-maintained early project (plain Markdown in Git guarantees zero lock-in).
+
+## Works with
+
+| App | How it connects |
+|---|---|
+| **Claude Code** | Plugin (per-message & session hooks) + MCP |
+| **Codex** | MCP + per-message & session hooks |
+| **Cursor** | Rule, skill, MCP & session hooks |
+| **Claude Desktop** | Double-click [`KRouter.mcpb`](https://github.com/krouter-memory/KRouter/releases/latest/download/KRouter.mcpb) |
+| **Any local MCP client** | Official MCP Registry `io.github.krouter-memory/krouter` (VS Code, Copilot CLI, Gemini CLI, Zed, Kiro, Cline CLI, DeepSeek Harness, Hermes, OpenClaw) |
+
+```json
+{ "mcpServers": { "krouter": { "command": "python3",
+    "args": ["/Users/you/.agents/skills/krouter/scripts/mcp_server.py"] } } }
+```
+
+*SDKs & extensions:* Python (`pip install krouter-memory`), JS/TS SDK & 7 agent frameworks ([`docs/FRAMEWORKS.md`](docs/FRAMEWORKS.md)) · Self-hosted team sync preview ([`docs/TEAM.md`](docs/TEAM.md), Experimental).
+
+## Reproduce in one command
+
+```bash
+python3 bench/reproduce.py                # 1–6s offline lexical core + 20q entity isolation + sync & core tests
+python3 bench/reproduce.py --gate-2b      # full v4.0 KRouter-Gate-2B verification (heldout3 + paraphrase + entity isolation)
+```
+
+## More
+
+[`docs/FOR-AGENTS.md`](docs/FOR-AGENTS.md) · [`llms.txt`](llms.txt) · [`docs/NUMBERS.md`](docs/NUMBERS.md) · [`docs/TECHNICAL-REPORT.md`](docs/TECHNICAL-REPORT.md) · [`docs/INSTALL.md`](docs/INSTALL.md) · [`docs/STABILITY.md`](docs/STABILITY.md) · [`docs/VERIFY.md`](docs/VERIFY.md) · [`docs/COMPARE-ALL.md`](docs/COMPARE-ALL.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`SECURITY.md`](SECURITY.md) · [`MAINTAINERS.md`](MAINTAINERS.md) · [中文](README.zh.md) · MIT

@@ -65,6 +65,8 @@
 
 [2026 arXiv] **GetBatch: Distributed Multi-Object Retrieval for ML Data Loading**. [[PDF](https://arxiv.org/pdf/2602.22434) [[Code](https://github.com/NVIDIA/aistore)]
 
+[2027 FAST] **3FS: A High-Bandwidth Distributed File System for AI Infrastructure**. [[PDF](https://github.com/deepseek-ai/3FS/blob/vnext/docs/3fs_paper.pdf)] [[Code](https://github.com/deepseek-ai/3FS)]
+
 ### Caching System
 
 [2020 FAST] **Quiver: An Informed Storage Cache for Deep Learning**. [[PDF](https://www.usenix.org/system/files/fast20-kumar.pdf)] [[Slides](https://www.usenix.org/sites/default/files/conference/protected-files/fast20_slides_kumar.pdf)]

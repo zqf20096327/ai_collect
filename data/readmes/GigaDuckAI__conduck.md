@@ -29,11 +29,14 @@
 
 Your device connects directly to the server or provider you choose. You bring the model and any required keys. There's no Conduck account, relay server or tracking. The client is [open source](LICENSE).
 
-## What's new in 2.0.1
+## What's new in 2.1
 
-This section describes the source in this repository. Check the [App Store listing](https://apps.apple.com/app/id6773045286) for the version available on your device.
+**Every Conduck feature is free.** Connect as many gateways as you like and keep as many Work projects active as you need. Archived projects stay where you left them. Restore one whenever you want to work on it again. Your AI, routing, speech and hosting providers may charge separately.
 
-Fixed a bug that made some streamed replies disappear as they finished. If a live reply is interrupted, choose **Send without streaming** to retry just that message.
+- **One chat, several gateways.** [Set up Coordinator](#use-several-gateways-in-one-coordinator-chat) to suggest who should handle each message. Review the destination before sending or pick a task yourself to continue where you left off.
+- **Clearer controls across devices.** A failed setup check is easier to recover from, Work spells out what happens to files when you delete a project, and Watch recording controls adapt to the screen size.
+
+This is the source release. Check the [App Store listing](https://apps.apple.com/app/id6773045286) for the version available on your device. If you subscribed to Conduck Pro in an earlier version, [check or cancel renewal with Apple](https://support.apple.com/en-us/118428). Installing 2.1 does not cancel an existing subscription.
 
 ### Highlights from 2.0
 
@@ -69,9 +72,40 @@ Fixed a bug that made some streamed replies disappear as they finished. If a liv
 | **Ollama, LM Studio or another OpenAI-compatible server** | Add a reachable server address and model for chat and inline attachments. |
 | **OpenClaw, Hermes or a custom agent** | Pair with [conduck-connect](https://github.com/GigaDuckAI/conduck-connect). Work file exchange requires an agent gateway and a separate file server. |
 
-The [setup guide](https://conduck.com/setup/) walks through each option. The free app supports three active Work projects and three configured gateways. OpenRouter doesn't count toward the gateway limit. Conduck Pro lifts both limits. Your providers may charge for their services separately.
+The [setup guide](https://conduck.com/setup/) walks through each option.
 
 Requires iOS, iPadOS, macOS or watchOS 26.5 or later. Mac requires Apple silicon. CarPlay runs through the iPhone app.
+
+## Use several gateways in one Coordinator chat
+
+Open **Settings → Personal AI → Coordinator**. Choose a routing model, give 2 to 24 gateways distinct roles, then turn on Coordinator. You can keep other gateways configured for direct chats. Select common tasks or add a description such as “Handles studio invoices and orders. No personal mail.” A role describes existing capabilities. It grants no permissions.
+
+Under **Routing model**, choose the service that decides where to send each request. This setting is local to this device. Your answering models and default gateway stay the same.
+
+- **OpenRouter Decisions** starts with Gemini Decision 2. Pick a different decision model or type its ID. Both OpenRouter options use the key from Personal AI → OpenRouter.
+- **OpenRouter Chat** offers chat models with structured outputs. You confirm each suggested destination.
+- **Custom endpoint** works without OpenRouter. Enter an OpenAI-compatible model server URL, a model ID and a separate key, or explicitly turn off key authentication for a keyless server. Conduck uses the chat completions endpoint with a strict JSON schema. Use a model server without tools. An agent server could act on the routing question itself. Saving another provider removes the previous custom key. You confirm each suggestion.
+
+Use **Test Coordinator** to try sample requests with the saved roles. Edit the examples and expected destinations before running. Conduck asks the chosen model once per nonblank example, compares its suggestions locally and never starts a chat from the results. Requests may incur provider charges. The test uses no existing conversation history.
+
+Choose **Coordinator** in the top bar on iPhone, iPad or Mac. Type or dictate a message. The reply appears under the name of the gateway that answered. A follow-up can return to an earlier task even after another gateway has answered. Use the reply arrow on a message to choose that task yourself and skip the decision service. Open the source conversation for attachments, downloads and recovery.
+
+- **Main chat** is your everyday conversation and the destination of the Coordinator shortcut. You can have it open on launch. Use New Chat inside Coordinator to start a separate topic. Expand a topic in the conversation list to see its individual tasks.
+- **Review first** lets you change the proposed task or gateway before sending. This is the default.
+- **Automatic** is available for Decisions models only. It can send clear matches immediately. Changing the routing model restores Review first. A provider score can be wrong. Use review for sensitive tasks or gateways that can take consequential actions. If the choice is unclear, Conduck asks.
+- **Direct chat** bypasses routing. Switching destinations leaves each conversation with its own history. Clone and continue is a separate action.
+
+When choosing a destination, the selected routing provider receives your message, the included roles, any routing clue and up to the first 96 characters of each of four recent task openings in this Coordinator chat. This also applies to local destinations. The decision request excludes gateway replies, audio, files and connection details. Your provider may charge for decisions. If a lookup fails, choose the gateway yourself. Conduck never tries a different routing provider. Only the selected gateway receives the message and its own task history. A new task starts with no other task’s history.
+
+### Ask Coordinator with the Action Button
+
+1. Give each included gateway a distinct spoken name like **Office** in Coordinator settings on iPhone.
+2. In Shortcuts, put Apple’s **Dictate Text** before **Ask Coordinator** and use the dictated text as its input. Assign the shortcut to the Action Button on a supported iPhone or Apple Watch Ultra. Enable **Show on Apple Watch** for the Watch. GigaAction keeps its usual destination.
+3. When asked, run the shortcut again **on the same device within two minutes**. Say **Send to Office** to confirm the original request once, or **Cancel** to discard it. A name alone can select a gateway. A clue like “the one in Boston” can trigger another decision. To change the task, cancel and start again.
+
+Only the unanswered question expires. Sent messages remain in Main chat. Watch can also open Coordinator from Ask. Keep the paired iPhone reachable for routing and confirmation. Watch sends directly to the gateway. Recent tasks depend on the history available on the device.
+
+**Speak shortcut prompts** reads the question and spoken names. On iPhone and iPad, **Speak short replies on this device** can read brief answers that arrive while the shortcut is running. Later replies remain available in chat and through normal notifications. Cloud voices receive the words they read. Watch uses Apple speech for custom voice endpoints.
 
 ## Everyday use
 
@@ -82,7 +116,7 @@ Requires iOS, iPadOS, macOS or watchOS 26.5 or later. Mac requires Apple silicon
 
 ## Private by design
 
-Chats and projects live on your devices. Credentials stay in Keychain. Your chosen gateway, model provider or cloud voice service may retain what you send under its own policies.
+Chats and projects live on your devices. Credentials stay in Keychain. Your chosen gateway, routing provider, model provider or cloud voice service may retain what you send under its own policies.
 
 [![Conduck architecture: direct connections to your chosen AI, local storage, separate Apple sync services, and the voice-message flow.](docs/images/conduck-architecture.png)](docs/images/conduck-architecture.png)
 
@@ -94,7 +128,7 @@ Chats and projects live on your devices. Credentials stay in Keychain. Your chos
 - **Sync.** Content uses private CloudKit, selected settings use iCloud's key-value store, and credentials use end-to-end encrypted iCloud Keychain. These services synchronize independently and can take time. Turning content sync off keeps local and existing cloud copies. Settings and key sync continue separately. Watch chats use CloudKit, while setup and keys come from the paired iPhone. Work file bytes do not sync to Watch.
 - **Speak.** On iPhone, iPad and Mac, Conduck records, transcribes, saves the text, assembles context, asks your AI and saves the reply. Apple speech is the default. Optional cloud speech receives audio for transcription or reply text for read-aloud. Early speech may send several passages to the voice provider before a reply finishes. Recordings stay out of chat history, though local retry and relay copies can remain. Work captures reach AI only through an explicit handoff.
 
-Architecture illustration based on source reviewed 22 September 2026.
+The illustration shows direct chats. [Coordinator](#use-several-gateways-in-one-coordinator-chat) can also consult a routing model before you send.
 
 </details>
 
@@ -109,7 +143,7 @@ Architecture illustration based on source reviewed 22 September 2026.
 | **Name and art** | Conduck | “Conduck Community” with placeholder art |
 | **CarPlay** | Included | Not included (needs Apple's per-team entitlement) |
 
-All app features and purchase logic are in this repository. The official build adds branding, signing, the CarPlay entitlement and the App Store product identifier. Community builds do not offer a Pro purchase.
+All app features are in this repository. The official build adds branding, signing, the CarPlay entitlement and the App Store listing ID.
 
 ### Build from source
 

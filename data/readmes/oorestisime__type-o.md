@@ -24,18 +24,21 @@ packages underneath reach the network and read your system's certificates.
     deps: [
         Dep {
             name: "ai"
-            source: .Git { url: "https://github.com/oorestisime/type-o.git", tag: "v0.1.1", path: "ai" }
+            source: .Git { url: "https://github.com/oorestisime/type-o.git", tag: "v0.1.2", path: "ai" }
             caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Scheduler]
         }
     ]
     grants: [
-        Grant { via: ["ai", "http"], caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
-        Grant { via: ["ai", "http.tls"], caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
-        Grant { via: ["ai", "http", "schedule"], caps: [.Clock] }
-        Grant { via: ["ai", "http", "tls"], caps: [.Fs] }
-        Grant { via: ["ai", "http", "tls.io"], caps: [.Fs, .Net] }
+        Grant { source: .Blood, via: ["ai", "http"], caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Grant { source: .Blood, via: ["ai", "http.tls"], caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Grant { source: .Blood, via: ["ai", "http", "schedule"], caps: [.Clock] }
+        Grant { source: .Blood, via: ["ai", "tls"], caps: [.Fs] }
+        Grant { source: .Blood, via: ["ai", "http", "tls.io"], caps: [.Fs, .Net] }
     ]
 ```
+
+This block is for Blood 0.0.27 or newer, which changed how `grants` are written. On an older one, use
+[v0.1.1](https://github.com/oorestisime/type-o/tree/v0.1.1#use-it) and its install block.
 
 **If your app already uses `http`**, Blood refuses some of these `grants`. A package in your own `deps` gets
 its access there and can't have a `Grant` too, and every other package can have only one. So add just the
@@ -278,12 +281,16 @@ rest:
 ```blood
 layer Workers(model: ai.Model): http.WorkerHandler needs { std.sys.Net, std.sys.Dns, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.TlsRoots } {
     fn handle(_meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
-        provide { http.DnsLookup, http.tls.Live, ai.Live, ai.Retry } {
+        provide { http.DnsLookup, tls.Unaudited, http.tls.Live, ai.Live, ai.Retry } {
             .Reply(reply(model, std.text.from_utf8_lossy(req.body_bytes())))
         }
     }
 }
 ```
+
+Listing the layers yourself like this takes `http`, `http.tls` and `tls` in your own `deps`. It's also how to
+use other encryption: `ai.Host` always uses Blood's own, `tls.Unaudited`, even inside a `provide` with another
+`tls.Tls` layer. Put yours in its place.
 
 [`server`](server/main.blood) is the whole program. With eight workers, eight answers that took a second each
 were all done in one second.
@@ -401,7 +408,7 @@ a tool call, a web search and a typed answer, and we compare the requests. The f
 **MCP.** We run five real servers through the AI SDK and Type O, four with the current protocol and one with
 the older one. They offer the same tools and give the same answers.
 
-To run it all yourself, with Blood 0.0.26, Node and [uv](https://docs.astral.sh/uv/):
+To run it all yourself, with Blood 0.0.27, Node and [uv](https://docs.astral.sh/uv/):
 
 ```sh
 blood test

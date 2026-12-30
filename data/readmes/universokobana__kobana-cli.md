@@ -83,7 +83,7 @@ Cobrança recorrente: assinaturas, planos, faturas, gestão de clientes e portal
 próprio. Cuida do ciclo de faturamento (o que cobrar, de quem, quando e quanto);
 a liquidação bancária em si acontece no `banking`.
 
-Recursos principais: `subscriptions`, `plans`, `plan-groups`, `products`,
+Recursos principais: `subscriptions`, `subscription-price-adjustments`, `plans`, `plan-groups`, `products`,
 `invoices`, `nfes`, `payments`, `payment-methods`, `proposals`, `coupons`,
 `credits`, `billing-accounts`, `customers`, `companies`, `tax-rules`,
 `late-fee-policies`, `bank-accounts`, `pix-keys`, `holidays`, `usage`.
@@ -643,7 +643,17 @@ kobana billing subscriptions resume --params '{"id": "SUBSCRIPTION_ID"}'
 # Fechar uma fatura e emitir a NF-e
 kobana billing invoices finalize --dry-run --params '{"id": "INVOICE_ID"}'
 kobana billing invoices issue-nfe --dry-run --params '{"id": "INVOICE_ID"}'
+
+# Reajuste em massa: prévia, conferência e só então a aplicação, que não tem volta
+kobana billing subscription-price-adjustments create \
+  --json '{"name": "IPCA 2027", "percentage": 4.62, "plan_ids": ["PLAN_ID"]}'
+kobana billing subscription-price-adjustments items ADJUSTMENT_ID \
+  --fields "customer_name,current_amount,new_amount,status,reason_code"
+kobana billing subscription-price-adjustments confirm ADJUSTMENT_ID
 ```
+
+Aplicar, cancelar e descartar um reajuste (`confirm`, `cancel`, `delete`) pedem
+confirmação, como as operações de cartão do `finance`.
 
 #### Inbox Autônomo
 

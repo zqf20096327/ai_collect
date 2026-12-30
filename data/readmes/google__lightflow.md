@@ -83,7 +83,7 @@ stages:
   1. **Data stays on disk, not in model context (−18% turns, −23% tokens, −21% time):** In a controlled [`N = 20` matched-pair benchmark](./benchmarks/README.md), driving a 12-stage hotfix procedure through Lightflow reduced model API turns by **18%** (`23.6` vs. `28.9`), cumulative context tokens by **23%** (`1.89M` vs. `2.46M`), and wall-clock time by **21%** (`135s` vs. `170s`; $p \le 5 \times 10^{-5}$ — equivalently, prose runbooks used 23% more turns, 30% more tokens, and 26% more time). Multi-stage Python spans execute in a single CLI call and pass intermediate outputs on disk (`passport.json`), leaving only compact status lines and checkpoint prompts ([~250–1,800 tokens](./benchmarks/README.md)) in `stdout`.
   2. **Mechanical ordering, schema validation & safe retries:** Downstream stages cannot execute until their `run_after` dependencies succeed and gate payloads pass JSON Schema validation. If a stage fails or a session compacts, `lightflow resume` re-runs only the failed subgraph—completed upstream stages are never re-executed. *(In interactive sessions where a user pre-shares a sign-off token early, `exit 2` pairs with the checkpoint rule in [`skills/run_lightflows/SKILL.md`](./skills/run_lightflows/SKILL.md) so the agent pauses for fresh confirmation rather than auto-resuming in the same turn; see [`benchmarks/README.md` §1.5–1.6](./benchmarks/README.md#15-the-v1-pilot-and-its-confounds-v1_pilot_reliability_trialsjson)).*
 
-Lightflow is a pure-Python package (`PyYAML` and `jsonschema`, with stdlib fallbacks from a checkout) with a lightweight runtime: zero server, zero database, atomic JSON state on disk, and a compact agent CLI surface. Existing `SKILL.md` procedures can be converted into manifests using the bundled [`create_lightflows`](./skills/create_lightflows/SKILL.md) skill.
+Lightflow is a pure-Python package (`PyYAML` and `jsonschema`, with zero-dependency stdlib fallbacks from a checkout so skills work even inside no-`pip` / locked-down sandboxes) with a lightweight runtime: zero server, zero database, atomic JSON state on disk, and a compact agent CLI surface. Existing `SKILL.md` procedures can be converted into manifests using the bundled [`create_lightflows`](./skills/create_lightflows/SKILL.md) skill.
 
 ---
 
@@ -129,11 +129,11 @@ Install the `lightflow` CLI and `lightflow-dag` Python package directly from Git
 
 ```bash
 # Into your current Python environment (pinned to a release tag)
-pip install "git+https://github.com/google/lightflow.git@v0.9.8"
+pip install "git+https://github.com/google/lightflow.git@v0.9.12"
 
 # Or install globally as a standalone CLI tool via uv or pipx
-uv tool install "git+https://github.com/google/lightflow.git@v0.9.8"
-pipx install "git+https://github.com/google/lightflow.git@v0.9.8"
+uv tool install "git+https://github.com/google/lightflow.git@v0.9.12"
+pipx install "git+https://github.com/google/lightflow.git@v0.9.12"
 ```
 
 Or clone the repository to run the bundled `examples/`, `benchmarks/`, and `create_lightflow` scaffolding workflow locally:
@@ -146,7 +146,7 @@ pip install -e .
 
 *(You can also run directly from a checkout without installing dependencies using `PYTHONPATH=. python3 -m lightflow ...`)*
 
-> **Note (Pre-1.0):** Lightflow is pre-1.0 (`0.x`): the CLI, manifest fields, and `passport.json` format (`passport_version: 1`) may still change between minor versions. Pin a release tag (`@v0.9.8`) if you depend on it.
+> **Note (Pre-1.0):** Lightflow is pre-1.0 (`0.x`): the CLI, manifest fields, and `passport.json` format (`passport_version: 1`) may still change between minor versions. Pin a release tag (`@v0.9.12`) if you depend on it.
 
 - **Where state lives & `--json` output:** `~/.lightflow/lightflow_state_<log_id>/passport.json` by default (mode `0700`); pass `--state_dir=/some/dir` on stateful CLI commands (`start`, `resume`, `rewind`, `replay`, `status`, `list`, `cleanup`, `dry_run`, `visualize`; embedded automatically in printed resume commands) or set `LIGHTFLOW_STATE_DIR=/some/dir` to relocate it. Runs remember their manifest path, so `status`, `resume`, `rewind`, `replay`, `visualize`, and `cleanup` need only `--log_id`. Append `--json` to any CLI subcommand to route human banners and action output to `stderr` and emit a single secret-redacted, versioned JSON envelope (`schema_version: 1`) on `stdout` while preserving the exact exit code (`0`–`7`).
 - **Security & trust model:** `python_import` executes arbitrary Python by design — **treat manifests as code**. For agent-authored manifests, set `LIGHTFLOW_ALLOWED_IMPORT_PREFIXES=my_pkg.actions,examples` to restrict imports to allowlisted prefixes and disable manifest-local `sys.path` shadowing. Use top-level `secret_keys: [...]` to redact sensitive values as `<redacted>` across console output, `status`, `dry_run`, and `visualizer.html`. For `subagent_action`, "isolated" means a **fresh LLM conversation context rather than an OS sandbox**: `toolset` is a contract enforced by the host agent, and receipts written inside the per-batch dispatch directory are trusted from the same OS user. Lightflow also provides **detection and verification guardrails**: stage `post_condition` checks, bounded subagent auto-repair (`max_repairs`), SHA-256 `protected_paths` tamper detection, declared `effects` summaries (`dry_run`, `start`, and `visualizer.html`), and automatic `program_digests` drift auditing on `resume`. See the **[Technical Reference (`docs/reference.md`)](./docs/reference.md)** for full details.
@@ -155,7 +155,7 @@ pip install -e .
 
 ## 60-Second Runnable Quickstart
 
-Run the workflow shown in the demo above. It uses only the standard library (`sqlite3`) and writes to `/tmp`:
+Run the workflow shown in the demo above from a repository clone (the wheel installed via `pip`/`uv tool install` ships the standalone `lightflow` CLI; cloning adds `examples/`, `skills/`, and `create_lightflow`). It uses only the standard library (`sqlite3`) and writes to `/tmp`:
 
 ```bash
 # 1. Dry-run simulation (validates DAG topology, CEL-like expressions & JSON Schemas)
@@ -312,7 +312,7 @@ stages:
 ```
 
 - **Controlled context, outputs & files**: Subagents start with a clean slate by default (`inherit_context: false`; set `true` to pass bounded parent context), and their JSON outputs are always recorded strictly under `payload.outputs.<stage>` (never mirrored into top-level `payload`, even when `max_concurrency: 1`). Large inputs stay on disk via `context_files` (never bloated into `passport.json`), and `secret_keys` are rejected in `prompt`, `prompt_template`, `role_template`, `context_files`, and repair-enabled `post_condition` expressions at compile time and redacted at runtime. Add a stage `post_condition` and `subagent_action.max_repairs` (`0`–`10`) to automatically re-dispatch with redacted failure feedback if a subagent violates its schema or content check, and declare `protected_paths` to fail immediately if a subagent modifies files it shouldn't touch.
-- **Portable across hosts**: When Lightflow reaches ready `subagent_action` stage(s), it writes a SHA-256-pinned dispatch bundle (`dispatch_<id>.json` + `run_<id>.py`) under `$LIGHTFLOW_DISPATCH_DIR` and exits with code **`6`** (`DISPATCHED`). Execute `run_<id>.py` via `run_workflow` in Antigravity (Google's agent IDE/CLI, `agy`) — which automatically chains consecutive subagent batches and stops at the next `operator_action` gate (`exit 2`), failure (`exit 1`), or completion (`exit 0`) — spawn isolated `Agent` subagents in Claude Code and write atomic `result_<stage>.json` receipts + call bare `lightflow resume`, submit manually via `lightflow resume --stage=<name> --payload='{...}'` (or `--status=FAILED --error='...'`), or pass `subagent_executor=...` to `LightflowRunnerCLI` / `LightflowEngine` in Python. See **[`examples/subagent_review_pipeline/`](./examples/subagent_review_pipeline/README.md)** for a full runnable example.
+- **Portable across hosts**: When Lightflow reaches ready `subagent_action` stage(s), it writes a SHA-256-pinned dispatch bundle (`dispatch_<id>.json`, plus an Antigravity `run_workflow` helper `run_<id>.py` that Claude Code / Codex / standalone hosts can safely ignore) under `$LIGHTFLOW_DISPATCH_DIR` and exits with code **`6`** (`DISPATCHED`). Execute `run_<id>.py` via `run_workflow` in Antigravity (Google's agent IDE/CLI, `agy`) — which automatically chains consecutive subagent batches and stops at the next `operator_action` gate (`exit 2`), failure (`exit 1`), or completion (`exit 0`) — spawn isolated `Agent` subagents in Claude Code from `dispatch_<id>.json` and write atomic `result_<stage>.json` receipts + call bare `lightflow resume`, submit manually via `lightflow resume --stage=<name> --payload='{...}'` (or `--status=FAILED --error='...'`), or pass `subagent_executor=...` to `LightflowRunnerCLI` / `LightflowEngine` in Python. See **[`examples/subagent_review_pipeline/`](./examples/subagent_review_pipeline/README.md)** for a full runnable example.
 
 ### Bounded Refinement Loops (`repeat_until`)
 

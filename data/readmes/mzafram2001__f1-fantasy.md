@@ -43,9 +43,15 @@ f1-fantasy/
 │
 ├── src/
 │   ├── circuits/
-│   │   ├── austin.svg
-│   │   ├── bahrain.svg
-│   │   └── ...
+│   │   ├── black-outline/
+│   │   │   ├── austin.svg
+│   │   │   ├── bahrain.svg
+│   │   │   └── ...
+│   │   │ 
+│   │   └── white-outline/
+│   │       ├── austin.svg
+│   │       ├── bahrain.svg
+│   │       └── ...
 │   │
 │   ├── constructors/
 │   │   ├── alf-2023.svg
@@ -320,4 +326,4 @@ print(df_drivers.sort_values(by="Season_Fantasy_Points", ascending=False).head()
 >
 > ☕ If this dataset saves you time in your analysis, you can also [buy me a coffee on Ko-fi](https://ko-fi.com/mzm0102).
 <br>
-<!-- LAST_CHECKED_START -->Last checked: 2026-12-27<!-- LAST_CHECKED_END -->
+<!-- LAST_CHECKED_START -->Last checked: 2026-12-30<!-- LAST_CHECKED_END -->

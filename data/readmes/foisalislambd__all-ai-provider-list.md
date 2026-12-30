@@ -1,8 +1,8 @@
 # All AI providers
 
-**766 providers** · 9,538 provider–model entries · API URLs, env vars, and model names in one place.
+**768 providers** · 9,588 provider–model entries · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-29.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-30.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,8 +409,8 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 107 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 242 |
-| [Aggregators](#aggregators) | 34 |
+| [Gateways and routers](#gateways-and-routers) | 243 |
+| [Aggregators](#aggregators) | 35 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
 | [Search APIs](#search-apis) | 23 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **766** |
+| **Total** | **768** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -939,11 +939,12 @@ One key, many upstream providers.
 | [I Code Easy](https://icodeeasy.ai) | `https://api.icodeeasy.ai/v1` | k3.1-pro | `ICODEEASY_API_KEY` |
 | [ChiXiaoTao API](https://api.chixiaotao.cn) | `https://api.chixiaotao.cn/v1` | — | `CHIXIAOTAO_API_KEY` |
 | [HaryAI](https://haryai.com/en) | `https://api.haryai.com/v1` | deepseek-flash, kimi-k3.1-pro, claude-sonnet-5-6 | `HARYAI_API_KEY` |
-| [OakLM](https://oaklm.com) | `https://api.oaklm.com/v1` | deepseek-flash-4.1-cyber, glm-5.3, qwen3.8-max | `OAKLM_API_KEY` |
+| [OakLM](https://oaklm.com) | `https://api.oaklm.com/v1` | deepseek-v4.1-flash-1214, glm-5.4, kimi-k3.2-flash | `OAKLM_API_KEY` |
 | [Routara](https://routara.ai) | `https://api.routara.ai/v1` | openai-gpt-5-4-mini, anthropic-claude-sonnet-4-6, google-gemini-3-5-flash | `ROUTARA_API_KEY` |
 | [DropRouter](https://droprouter.com) | `https://droprouter.com/v1` | claude-opus-5-6, gpt-6.3-astra, gemini-helium | `DROPROUTER_API_KEY` |
 | [ApiRuna](https://apiruna.ai/) | `https://api.apiruna.ai/v1` | claude-sonnet-5, gpt-5.6-sol, deepseek-v4-pro | `APIRUNA_API_KEY` |
 | [Bypassed](https://bypassed.sh) | `https://api.bypassed.sh/v1` | deepseek-v4.1-flash-unlocked, glm-5.3-unlocked, kimi-k3.1-pro-unlocked | `BYPASSED_API_KEY` |
+| [Deftrouter](https://deftrouter.com) | `https://api.deftrouter.com/v1` | openai-gpt-5-4-mini, google-gemini-3-5-flash, openai-gpt-6-2-sol | `DEFTROUTER_API_KEY` |
 
 ## Aggregators
 
@@ -985,6 +986,7 @@ Multi-vendor catalogs under one bill.
 | [Aimyria](https://aimyria.com) | `https://aimyria.com/v1` | deepseek-v4.1-flash, gpt-6-sol | `AIMYRIA_API_KEY` |
 | [PupAPI](https://pupapi.com) | `https://pupapi.com/api/v1` | openai/gpt-5.4, deepseek-v4-flash | `PUPAPI_API_KEY` |
 | [NexRoute](https://nexroute.run) | `https://nexroute.run/v1` | gpt-oss-120b, glm-4.7-flash, qwen2.5-coder-32b-instruct | `NEXROUTE_API_KEY` |
+| [CDKAPI](https://www.cdkapi.com) | `https://www.cdkapi.com/v1` | claude-opus-5-6, claude-sonnet-4-6, gpt-6-astra | `CDKAPI_API_KEY` |
 
 ## OAuth and IDE
 
@@ -1108,8 +1110,4 @@ Image and video generation APIs.
 | [Leonardo AI](https://leonardo.ai) | `https://cloud.leonardo.ai/api/rest/v1` | phoenix, sdxl | `LEONARDO_API_KEY` |
 | [Ideogram](https://ideogram.ai) | `https://api.ideogram.ai` | V\_3, V\_2A | `IDEOGRAM_API_KEY` |
 | [Magnific](https://www.magnific.com) | `https://api.magnific.com/v1/ai/mystic` | realism, fluid, zen | `MAGNIFIC_API_KEY` |
-| [Suno](https://suno.ai) | `https://studio-api.suno.ai/api/generate/v2` | chirp-fenix, chirp-crow, chirp-v4 | `SUNO_API_KEY` |
-| [Udio](https://udio.com) | `https://www.udio.com/api/generate-proxy` | udio-default | `UDIO_API_KEY` |
-| [Fal.ai](https://fal.ai) | `https://fal.run` | — | `FAL_AI_API_KEY` |
-| [Stability AI](https://stability.ai) | `https://api.stability.ai` | — | `STABILITY_AI_API_KEY` |
-| [Black Forest Labs](http
+| [Suno](https://suno.ai) | `https://studio-api.suno.ai/api/generate/v2` | chirp-fenix, chirp-crow, chirp-v4 | `SUNO_API_KEY`

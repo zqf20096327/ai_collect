@@ -23,7 +23,7 @@ Your coding agent browses them through `revb` and reads the API calls behind eac
 
 Rever is a desktop browser that records every request its tabs make. It has two scans.
 
-- **API Scan** drives the site for you and maps every API it reaches, including calls that only fire when you click or type. On a site you do not own, requests that would change data are recorded but never sent. When it ends, a report opens and the APIs it found can be exported as a CLI.
+- **API Scan** drives the site for you and maps every API it reaches, including calls that only fire when you click or type. On a site you do not own, requests with a writing method such as POST or DELETE, and GET requests whose address reads like a deletion or a sign-out, are recorded but not sent. When it ends, a report opens and the APIs it found can be exported as a CLI.
 - **Red Team** checks the site for security holes and writes a findings report. Aggressive probes only run against loopback and lab hosts. On a host you have verified you own, the app asks before each scan and runs them only if you say yes. A button on each finding copies it as a repair task for your coding agent.
 
 The API Map shows every endpoint a site calls. In the Repeater you edit and send a request and read the response.
@@ -51,7 +51,7 @@ If Rever is not running, `revb` starts it. Run `revb upgrade` yourself when a ne
 
 <a href="./docs/media/readme/api-scan.png"><img src="./docs/media/readme/api-scan.gif" alt="Rever's API Scan on Wikipedia with five agents exploring pages side by side, an activity log of their clicks, and the page and endpoint counters in the header." width="800" /></a>
 
-Five agents walked through Wikipedia and found `GET /w/api.php` and `GET /w/rest.php/v1/search/title`, and page previews came from `GET /api/rest_v1/page/summary/<title>`. The safety fence was on, so requests that would change data were recorded but not sent.
+Five agents walked through Wikipedia and found `GET /w/api.php` and `GET /w/rest.php/v1/search/title`, and page previews came from `GET /api/rest_v1/page/summary/<title>`. The safety fence was on, so requests with a writing method were recorded but not sent.
 
 ### What do I get when the scan ends?
 

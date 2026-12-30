@@ -132,17 +132,19 @@ on the [GitHub Marketplace](https://github.com/marketplace/actions/slop-check).
 
 | Input | Default | What it does |
 | --- | --- | --- |
-| `paths` | empty | Path or glob inside the repository to check, one per line or comma separated. Relative paths are read from `working-directory`, giving each package in a monorepo its own score and `max-score`. Brace lists such as `{a,b}` and a leading `!` are not supported and fail the job. Empty checks the whole repository. |
+| `paths` | empty | Path or glob inside the repository to check, one per line or comma separated. Relative paths are read from `working-directory`, giving each package in a monorepo its own score and `max-score`. Brace lists such as `{a,b}` and a leading `!` are not supported and fail the job. Empty checks the whole repository. The PR comment and job summary identify the selected paths, working directory and config, including when the check fails. |
 | `scope` | `diff` | What to check. `diff` checks the changes since the base, as on a pull request. `all` checks every tracked file, which a `schedule` or `workflow_dispatch` run needs, since there is no diff there. |
 | `baseline` | empty | With `scope: all`, hide findings recorded in this file relative to the repository root. An empty input uses `baseline` from `.slopcheckrc.json`. A missing file or a path outside the repository fails the job. Needs v1.8.0 or later. |
 | `max-score` | empty | Fail the job when the score is above this whole number from 0 to 100. An empty input uses `maxScore` from `.slopcheckrc.json` if set. With neither limit set, scores do not fail the job. |
 | `fail-on` | empty | Fail the job when any finding is at or above this severity: `high`, `medium` or `low`, whatever the score. An empty input uses `failOn` from `.slopcheckrc.json` if set. Any other value fails the job. |
 | `working-directory` | empty | Folder inside the workspace that holds the repository to check, for a repository checked out with `actions/checkout` `path:`. It does not narrow the check to part of a repository: the whole repository that holds the folder is checked. A path outside the workspace fails the job. |
 | `config` | empty | Path inside the repository to a config file to read instead of `.slopcheckrc.json`, with the same meaning as `--config`. Relative paths are read from `working-directory`. A missing file or a path outside the repository fails the job. Needs v1.11.0 or later. |
+| `strict-config` | `false` | Fail the job when `.slopcheckrc.json` (or `config`) produces any warning, such as an unknown key or rule name. Takes `true` or `false`, in any case; any other value fails the job. Needs v1.12.0 or later. |
 | `sarif-file` | empty | Write the results as a SARIF report to this path, for [code scanning](#github-code-scanning-sarif). The path is relative to the workspace, not to `working-directory`, and its folder must exist. A path outside the workspace fails the job. Notebook findings are not in the report. Needs v1.8.0 or later. |
 | `comment` | `true` | Post one PR comment and update it on every push. Use `on-findings` to skip creating a comment on clean PRs while updating earlier reports, or `false` to disable comments. Takes `true`, `false` or `on-findings`, in any case; any other value fails the job. |
+| `stats` | `false` | Show the `--stats` tables by rule and file in the log, job summary and PR comment instead of individual findings. Annotations, outputs and limits do not change. Takes `true` or `false`, in any case; any other value fails the job. Needs v1.12.0 or later. |
 | `annotations` | `true` | Show up to 8 high findings as errors, 10 medium as warnings and 10 low as notices on the diff. Notebook findings get no annotation. The log reports any truncation. Only `max-score` and `fail-on` can fail the step for findings. Takes `true` or `false`, in any case; any other value fails the job. |
-| `pull-request-text` | `false` | Check the pull request title and description with the commit message rules. Lines inside code fences and HTML comments are skipped. `paths` does not limit it. Takes `true` or `false`, in any case; any other value fails the job. Needs v1.11.0 or later. |
+| `pull-request-text` | `false` | Check the pull request title and description with the commit message rules. Lines inside code fences and HTML comments are skipped, and so are collapsed `<details>` blocks in a description from `renovate[bot]` or `dependabot[bot]` (since v1.12.0). `paths` does not limit it. Takes `true` or `false`, in any case; any other value fails the job. Needs v1.11.0 or later. |
 | `github-token` | `github.token` | Token used for the comment. |
 
 To check an edited title or description, add `edited` to the workflow's `pull_request` types:
@@ -234,28 +236,33 @@ posts nothing. A wrong input value stops the run before it reads the folder, so 
 | --- | --- | --- |
 | `empty-catch` | high | `catch (e) {}`, `except: pass`, `if err != nil {}` and empty Ruby, PowerShell or Swift catch-all handlers |
 | `focused-test` | high | Focused JavaScript and TypeScript tests (`it.only()`, `fit()`), RSpec examples and groups (`:focus`, `fdescribe`), and Ginkgo calls (`FIt`, `FDescribe`) |
-| `placeholder-code` | high | `// ... existing code ...`, `// code unchanged`, `// TODO: implement`, Kotlin `TODO()` and C# `throw new NotImplementedException()` outside test files |
+| `placeholder-code` | high | `// ... existing code ...`, `// code unchanged`, `// TODO: implement`, Kotlin `TODO()`, Rust `todo!()` and C# `throw new NotImplementedException()` outside test files |
 | `edit-marker` | high | `<<<<<<< SEARCH`, `>>>>>>> REPLACE`, `*** Begin Patch`, `*** Update File: ` |
 | `source-code-fence` | high | Markdown backtick fence on the first or last non-blank line of a code file |
 | `chat-citation` | high | `:contentReference[oaicite:2]`, `【4†source】`, `turn0search3` <!-- slop-check-ignore chat-citation --> |
+| `chat-tracking-link` | high | Links carrying `?utm_source=chatgpt.com`, `openai`, `copilot.com` or `perplexity` <!-- slop-check-ignore chat-tracking-link --> |
+| `model-control-tag` | high | Standalone `<thinking>`, `</thinking>`, `<antArtifact ...>`, `</antArtifact>`, `</function_calls>`, `<\|im_start\|>`, `<\|im_end\|>`, `<\|endoftext\|>`, `<\|eot_id\|>` |
 | `placeholder-test` | medium | `expect(true).toBe(true)`, `it('...', () => {})`, `assert True`, `assertTrue(true)`, `assert!(true)`, `XCTAssertTrue(true)` |
 | `catch-rethrow` | medium | A catch block that only rethrows |
 | `debug-leftover` | medium | `debugger`, `console.log('user:', user)`, `breakpoint()`, `ipdb.set_trace()`, `dbg!`, `binding.pry`, `binding.break`, `var_dump()`, `print(f"{x=}")` |
 | `type-escape` | medium | `as any`, `: any`, `Promise<any>`, `as unknown as T`, `@ts-ignore`, `@ts-nocheck`, bare `# type: ignore` |
-| `lint-escape` | low | Bare `eslint-disable`, `# noqa`, `# flake8: noqa`, `# ruff: noqa`, `# pylint: disable=all`, `//nolint`, `@SuppressWarnings("all")`, `@Suppress("ALL")`, `#pragma warning disable`, `# rubocop:disable all`, `// swiftlint:disable all`, `# mypy: ignore-errors`, `#![allow(warnings)]`, `#[allow(clippy::all)]`, `phpcs:disable`, `@phpstan-ignore-line` |
+| `lint-escape` | low | Bare `eslint-disable`, `biome-ignore lint:`, `oxlint-disable`, `deno-lint-ignore`, `# noqa`, `# flake8: noqa`, `# ruff: noqa`, `# pylint: disable=all`, `# pylint: disable-next=all`, `# pylint: skip-file`, `//nolint`, `@SuppressWarnings("all")`, `@Suppress("ALL")`, `#pragma warning disable`, `# rubocop:disable all`, `// swiftlint:disable all`, `# mypy: ignore-errors`, `#![allow(warnings)]`, `#[allow(clippy::all)]`, `phpcs:disable`, `@phpstan-ignore-line` |
 | `change-history-comment` | medium | `// Updated to use ...`, `// Added error handling` |
+| `pointer-comment` | medium | `// <-- add this line`, `# <-- CHANGED`, `// ← fixed`, `// 👈 new` |
+| `filepath-comment` | medium | `// filepath: src/cart/total.js`, `# filepath: app/models/cart.py` |
 | `narration-comment` | medium | `// Let me ...`, `// I've added ...`, `// As requested` |
 | `chat-reply-markdown` | medium | `Certainly! Here is the updated README:`, `I hope this helps!` in a Markdown line, outside code fences |
 | `sandbox-path` | medium | `sandbox:/mnt/data/report.csv`, `'/mnt/data/report.csv'`, `'/mnt/user-data/outputs/...'` <!-- slop-check-ignore sandbox-path --> |
+| `home-path` | medium | `'/home/jane/projects/shop/data.csv'`, `'/Users/jane/shop'`, `'C:\\Users\\jane\\shop'`, `file:///Users/jane/shop` |
 | `disclaimer-comment` | medium | `// In a real application you would ...`, `// This is a placeholder` outside tests |
 | `placeholder-value` | medium | `'your-api-key-here'`, `YOUR_API_KEY`, `REPLACE_ME`, unquoted YAML placeholders, and Markdown template blanks |
-| `secret-fallback` | medium | `process.env.JWT_SECRET \|\| 'secret'`, `os.environ.get('SECRET_KEY', 'x')`, `ENV.fetch('API_TOKEN', 'x')` in JS, TS, Vue, Svelte, Python and Ruby |
+| `secret-fallback` | medium | `process.env.JWT_SECRET \|\| 'secret'`, `os.environ.get('SECRET_KEY', 'x')`, `ENV.fetch('API_TOKEN', 'x')`, `${POSTGRES_PASSWORD:-postgres}` in JS, TS, Vue, Svelte, Python, Ruby, shell, YAML and Dockerfiles |
 | `restating-comment` | low | `// get user by id` above `getUserById(id)` |
 | `commented-out-code` | low | Two or more comment lines in a row that are all code |
 | `emoji-in-code` | low | Emoji in log calls and at the start of comments |
 | `buzzword` | low | Brochure phrases in comments, docs and commit messages |
 | `em-dash` | low | The em dash character. **Off by default.** |
-| `chat-reply-commit` | medium | Chat replies such as `Here's a commit message` or `I hope this helps!` at the start of a commit message line |
+| `chat-reply-commit` | medium | Chat replies such as `Here's a commit message` or `I hope this helps!` at the start of a commit message or pull request line |
 | `ai-attribution` | high | Tool credit lines in commits. **Off by default.** |
 
 Every rule, with bad and good examples: [docs/rules.md](docs/rules.md).
@@ -268,18 +275,21 @@ slop-check checks these languages and file types:
 | --- | --- |
 | `//` | JavaScript, TypeScript, Java, Kotlin, Scala, Go, Rust, Swift, Dart, C, C++ (also `.ipp`, `.tpp`, `.inl`, `.cppm`, `.ixx`, `.c++`, `.h++`, `.ino`), Objective-C and Objective-C++ (.m, .mm), C# (also `.csx`), PHP (also `#`, except `#[Attribute]`, and `{{-- --}}` in `.blade.php`), Groovy (including `Jenkinsfile`), Zig, Solidity, SCSS, Less, F#, GLSL, HLSL, WGSL, Metal, Protobuf, Prisma, Bicep |
 | `/* */` | CSS |
-| `<!-- -->`, plus `<script>` and `<style>` blocks | HTML, Vue, Svelte, Astro |
+| `<!-- -->`, plus `<script>` and `<style>` blocks | HTML, Vue, Svelte, Astro, ERB (`.erb`, plus `<%# %>` comments and Ruby `<% %>` / `<%= %>` tags), EJS (`.ejs`, plus `<%# %>` comments and JavaScript `<% %>` / `<%= %>` tags) |
 | `#` | Python (also `.pyw` and `.pyi`), Ruby (including the build files below), Shell (sh, bash, zsh, ksh, `.bashrc`, `.zshrc`, `.zshenv`), PowerShell (`.ps1`, `.psm1`, `.psd1`), YAML, TOML, Terraform and HCL (also `//` and `/* */`), R, Perl, Elixir, Julia, Dockerfile, Containerfile, Makefile (.mk), Nim, Crystal, GDScript, fish, GraphQL, CMake, Bazel and Starlark (`BUILD`, `WORKSPACE`, `.bazel`, `.bzl`, `.star`) |
-| `--` | SQL (also `/* */`, except `/*+ */` hints), Lua, Haskell |
+| `--` | SQL (also `/* */`, except `/*+ */` hints), Lua (also `--[[ ]]`), Haskell (also `{- -}`) |
 | Extensionless scripts | Files without an extension whose first line is a `#!` shebang for `sh`, `bash`, `zsh`, `node`, `python`, `python3`, `ruby`, `perl`, `fish` or `pwsh` (with or without `env`) |
-| Text | Markdown (`.md`, `.markdown`), MDX and plain text (buzzwords, chat citations (`chat-citation`) and sandbox paths (`sandbox-path`), plus template placeholders and chat replies (`chat-reply-markdown`) in Markdown) |
-| Code cells | Jupyter notebooks (`.ipynb`) |
+| Text | Markdown (`.md`, `.markdown`), MDX and plain text (buzzwords, chat citations (`chat-citation`), model control tags (`model-control-tag`) and sandbox paths (`sandbox-path`), plus template placeholders and chat replies (`chat-reply-markdown`) in Markdown) |
+| Code and Markdown cells | Jupyter notebooks (`.ipynb`) |
 
 In HTML, Vue and Svelte files, a `<script>` block is read as JavaScript (TypeScript with
 `lang="ts"`) and a `<style>` block as CSS (SCSS or Less with `lang="scss"` or `lang="less"`).
 In Astro files, the frontmatter between the first two `---` lines and `<script>` blocks are read
 as TypeScript, and `<style>` blocks as CSS.
-Text and tags on the page are content, so only their `<!-- -->` comments are read.
+In ERB (`.erb`) and EJS (`.ejs`) templates, `<!-- -->` and `<%# %>` comments are read, `<% %>` and
+`<%= %>` code tags are read as Ruby in ERB and JavaScript in EJS, and literal `<%%` tags stay
+page text.
+Text and tags on the page are content, so only their comments are read.
 The block a change sits in is found from the whole file. With `--stdin` only the diff's added
 lines are seen, so a change inside a `<script>` or `<style>` block is read as script or style
 only when the diff adds its opening tag too.
@@ -297,16 +307,16 @@ Ruby checks also cover `Rakefile`, `Gemfile`, `Vagrantfile`, `Podfile`, `Fastfil
 files, and PHP checks also cover `.phtml` templates. Files in other languages
 are skipped.
 
-For Jupyter notebooks (`.ipynb`), the CLI checks every code cell with `--all` or `--staged`, and only
-the code cells whose source changed when it checks a branch or a range. The GitHub Action does the same:
-every code cell with `scope: all`, and the changed ones with `scope: diff`. A notebook that was renamed and
+For Jupyter notebooks (`.ipynb`), the CLI checks every code and Markdown cell with `--all` or `--staged`, and only
+cells whose type or source changed when it checks a branch or a range. The GitHub Action does the same:
+both kinds with `scope: all`, and the changed ones with `scope: diff`. A notebook that was renamed and
 run again in the same change can count as new. `--path` works in all of them.
-It uses the kernel language, defaulting to Python if none is recorded. A cell that starts with `%%javascript`,
+Markdown cells use the same rules as `.md` files. Code cells use the kernel language, defaulting to Python if none is recorded. A cell that starts with `%%javascript`,
 `%%js`, `%%bash`, `%%sh`, `%%sql`, `%%ruby`, `%%perl` or `%%python` is read in that language, and a `%%writefile`
 cell in the language of its file. `%%time`, `%%timeit`, `%%prun` and `%%capture` keep the kernel language. A cell
 with another magic, or a file type that slop-check does not read, is skipped. Text, Markdown and `--json`
-reports use one-based cell and cell-local line numbers. `slop-check-ignore-file` in any code cell counts
-for the whole notebook. Markdown, cell output, and notebook metadata are not linted, and no cell is
+reports use one-based cell and cell-local line numbers. `slop-check-ignore-file` in either kind of cell counts
+for the whole notebook. Raw cells, attachments, outputs and notebook metadata are not linted, and no cell is
 executed. The same 1 MiB source-file limit applies to notebooks.
 Stdin diffs and the `github`, `sarif` and `gitlab` formats do not check notebooks. The Action lists
 notebook findings in the job log, the job summary and the PR comment, and counts them in the score. It
@@ -338,6 +348,8 @@ also why AI credit lines in commits are off by default: many teams require them.
 
 Optional `.slopcheckrc.json` in the repo root. Command line flags win over it. A broken config (bad JSON, a non-object, an invalid `base`, `baseline`, `maxScore`, `failOn` or `customRules`, or a missing, invalid, out-of-repo or looping `extends` file) is a usage error: slop-check exits `2` instead of running with defaults. Unknown keys, unknown rule names, and a wrong type for `rules`, `ignore` or `overrides` only give a warning.
 
+With `--strict-config`, or `strict-config: true` in the Action, any config warning exits `2` too. Needs v1.12.0 or later.
+
 Run `slop-check --init` to create a starter file in the repository root. It never replaces an existing one.
 
 ```json
@@ -355,7 +367,8 @@ Run `slop-check --init` to create a starter file in the repository root. It neve
 ```
 
 The `$schema` line is optional. It gives completion and typo warnings in editors that read JSON
-Schema, and it works from v1.6.0 on.
+Schema, and it works from v1.6.0 on. Rule ids no longer get a typo warning from the schema so
+custom rules work there, but slop-check still warns about unknown ids.
 
 `base` names the branch to compare with when no base or range is given on the command line, for a team
 that does not merge into `main`: `"base": "develop"`. When there is no local `develop`, `origin/develop`
@@ -406,8 +419,8 @@ matching entry wins over the top-level `rules`. Commit messages have no path, so
 
 Each entry needs `id` (lowercase letters, digits and hyphens, not matching a built-in rule),
 `pattern` (a JavaScript regular expression) and `message`. `weight` (`"high"`, `"medium"` or
-`"low"`, default `"medium"`), `files` (the same glob list as `overrides`) and `in` (`"code"`,
-`"comment"` or `"commit"`) are optional. Without `in`, a custom rule checks every added line of
+`"low"`, default `"medium"`), `files` (the same glob list as `overrides`), `in` (`"code"`,
+`"comment"` or `"commit"`) and `ignoreCase` (boolean, default `false`) are optional. Without `in`, a custom rule checks every added line of
 matching files; `"code"` skips comments and docstrings, `"comment"` checks comment text only, and
 `"commit"` checks commit messages and pull request text. Custom rules work with
 `slop-check-ignore` markers, `rules`, `overrides`, `--fail-on`, `--rule`, `--list-rules`,
@@ -431,16 +444,19 @@ broken base file, a path outside the repository, a loop, or more than 100 base f
 
 To use other settings for one run, name another file: `slop-check --all --config ci/strict.json`. The path is
 read from the folder you run the command in. The file is read in place of the `.slopcheckrc.json` in the root, and
-the two are not merged. Its globs and its `baseline` path stay relative to the repository root. A missing file is a
+the two are not merged. A `.slopcheckrc.json` in a subfolder is ignored unless `--config` names it or the root config
+pulls it in with `extends`, and running from that folder warns on stderr about it. Its globs and its `baseline` path stay relative to the repository root. A missing file is a
 usage error. `--list-rules --config <file>` shows which rules the file turns on. Needs v1.9.0 or later. The Action's
 `config` input does the same, with relative paths read from `working-directory`.
 
 Files over 1 MiB are skipped in `--all` and untracked scans, and the report names how many.
+Source files encoded as UTF-16 LE or BE with a byte order mark are decoded and checked in `--all` and untracked scans.
+In diff modes (`branch`, `--staged`, and `--stdin`), Git marks UTF-16 files as binary without text hunks, so they are not decoded there; the report names how many supported source files were skipped (including `GIT binary patch` records and unreadable notebooks) while genuine binary assets stay silent.
 Dependencies, build output, lockfiles, minified files and generated code (`*.pb.go`, `*_pb2.py`, `*_pb2_grpc.py` and their `.pyi` stubs, `*.g.dart`, `*.freezed.dart`, `*.pb.dart`, `*.pbenum.dart`, `*.pbgrpc.dart`, `*.pbjson.dart`) are skipped already.
 Files that `.gitattributes` marks `linguist-generated` or `linguist-vendored` (bare or `=true`) are skipped as well. `=false` on a narrower pattern takes a file back out of that mark, but not out of the built-in list above. `--stdin` does not read `.gitattributes`. In the GitHub Action a pull request check needs Git 2.40 or later for this; with an older Git the marked files are still checked.
 A Go file whose header holds the [generated-code marker](https://go.dev/s/generatedcode) (`// Code generated ... DO NOT EDIT.`) is skipped too, whatever its name.
 In every other language a file is skipped when a `//`, `/* */` or `#` comment at its top is that line, or is `@generated`, alone or as in `@generated by protoc-gen-es`.
-The same applies when a header comment line starts with `This file is auto-generated.`, `This file is automatically generated`, `Generated by the protocol buffer compiler.  DO NOT EDIT!`, `<auto-generated>` or `<auto-generated />`.
+The same applies when a header comment line starts with `This file is auto-generated.`, `This file is auto generated.`, `This file is automatically generated`, `This file was automatically generated`, `auto-generated by NAPI-RS`, `automatically generated by the FlatBuffers compiler, do not modify`, `Generated by the protocol buffer compiler.  DO NOT EDIT!`, `<auto-generated>` or `<auto-generated />`, or is exactly `GENERATED SOURCE. DO NOT MODIFY.` or `GENERATED FILE. DO NOT EDIT.`.
 Mentions in the middle of a sentence or after the first line of code do not count.
 Add `slop-check-ignore` anywhere on a line to skip that line, or list rule ids after it (`slop-check-ignore empty-catch` or `slop-check-ignore empty-catch, restating-comment`) to skip only those rules. Separate rule ids with commas or spaces. Any other text after the marker (such as `slop-check-ignore: test fixture`) still skips the whole line.
 Put `slop-check-ignore-next-line` on the line above to skip only the next line, or list rule ids after it (`slop-check-ignore-next-line empty-catch`) to skip only those rules on the next line.
@@ -461,9 +477,11 @@ Unused slop-check-ignore markers and rule ids:
 
 You can delete every marker on the list without a new finding. When two markers hide the same finding, neither is on it,
 and markers that share a line are on it only when all of them can go.
-The list does not change the score or the exit code, and `--json` has it in `unusedIgnores`. An id of a rule that is off is left
-out. A plain `slop-check-ignore` in the middle of a sentence is left out too, since it may be prose that names the marker. The
-flag needs `--all`: a diff shows only some of the lines, so it cannot tell. Needs v1.9.0 or later.
+The list does not change the score or the exit code with `--report-unused-ignores`, and `--json` has it in `unusedIgnores`.
+Pass `--fail-on-unused-ignores` to turn the report on and exit `1` when any unused marker or rule id is listed (`passed` is `false` in `--json`, and `--exit-zero` still exits `0`). Needs v1.12.0 or later.
+
+An id of a rule that is off is left out. A plain `slop-check-ignore` in the middle of a sentence is left out too, since it may be prose that names the marker.
+Both flags need `--all`: a diff shows only some of the lines, so it cannot tell. `--report-unused-ignores` needs v1.9.0 or later.
 
 ## Check only new findings in an existing codebase
 
@@ -481,29 +499,42 @@ Then run this in CI:
 slop-check --all --baseline .slop-baseline.json --max-score 0
 ```
 
-The baseline stores a fingerprint of each rule, file path and trimmed line.
-Moving a line or changing its indentation keeps the match. Adding a second
-copy still raises a finding. The text report shows how many findings were
-hidden, and `--json` includes that count in `baselined`. Both `--max-score`
-and `--fail-on` check the remaining findings.
+The baseline stores a fingerprint of each rule, file path and trimmed line,
+and the path of that entry. Moving a line or changing its indentation keeps
+the match. Adding a second copy still raises a finding. If a file is renamed
+and the old path is gone, the same rule and trimmed line stay hidden, once
+per recorded copy. A copy of a file is still reported, because the old path
+is still there. Run `--update-baseline` once so an older file keeps each path.
+An older file still loads and still matches by path. The text report shows how
+many findings were hidden, and `--json` includes that count in `baselined`.
+Both `--max-score` and `--fail-on` check the remaining findings.
 
 When a recorded finding is fixed, its entry stays in the file and would hide the
 same line if it came back. The report counts such entries (`1 baseline entry no
 longer matches.`), and `--json` has the number in `staleBaseline`. Run
-`--update-baseline` to remove them. The count does not change the score or the
-exit code. A run with `--path`, `--ignore` or `--rule` does not show it.
+`--all --prune-baseline <file>` to remove them. New findings are still reported and
+still count for the limits, but they are not added to the file. When a file could
+not be read, for example because it is over 1 MiB, nothing is removed and a line on
+stderr says so. `--prune-baseline` exits `2` with `--path`, `--ignore`, `--rule`,
+`--skip-rule` and `--format github`, `sarif` or `gitlab`. Needs v1.12.0 or later.
 
-Both flags need `--all`, since a diff cannot tell an old copy of a line from a
-new one. Use the same `--path` and `--ignore` values for both runs. Running
+`--update-baseline` removes fixed entries too, but it also records every new finding.
+
+The count does not change the score or the exit code. A run with `--path`,
+`--ignore`, `--rule` or `--skip-rule` does not show it.
+
+`--all` and `--stdin-filename` read a baseline. A diff cannot tell an old copy of a line
+from a new one, so diff checks do not use it. Only `--all` can update or prune one.
+Use the same `--path` and `--ignore` values for both runs. Running
 `--update-baseline` again replaces the recorded list with the current findings
 and prints the full report. A score limit still applies to that run, so it can
 exit `1` after the file is saved. After a merge conflict in the file, delete it
 and record it again.
 
-To use the same file for every full check, add `"baseline": ".slop-baseline.json"`
+To use the same file with `--all` and `--stdin-filename`, add `"baseline": ".slop-baseline.json"`
 to `.slopcheckrc.json`. The path is relative to the repository root, even when
-you run from a subfolder. `--baseline` overrides it and `--update-baseline`
-ignores it.
+you run from a subfolder. `--baseline` overrides it. `--update-baseline` and
+`--prune-baseline` ignore it.
 
 The GitHub Action reads the same setting with `scope: all` and shows how many
 findings the baseline hid in the job summary. To choose a different file for
@@ -731,11 +762,14 @@ and the wrapper) avoids that.
 slop-check [base]          check the current branch against base
 slop-check <A>..<B>        check the commits from the merge base of A and B up to B
   --staged                 check staged changes only
+  --ignore-whitespace      ignore whitespace-only edits in git diffs
   --commit-msg <file>      check a commit message file (for a commit-msg hook)
   --all                    check every tracked file
-  --baseline <file>        with --all, hide findings recorded in a baseline
+  --baseline <file>        hide known findings with --all or --stdin-filename
   --update-baseline <file> with --all, save the current findings as a baseline
+  --prune-baseline <file>  with --all, drop fixed entries without adding new findings
   --report-unused-ignores  with --all, list slop-check-ignore markers that hide nothing
+  --fail-on-unused-ignores with --all, list unused markers and exit 1 when any are found
   --no-untracked           skip untracked files in branch mode
   --no-commits             skip commit messages in branch and range mode
   --stdin                  read a unified diff from standard input
@@ -750,9 +784,11 @@ slop-check <A>..<B>        check the commits from the merge base of A and B up t
   --fail-on <level>        exit 1 if a finding is at or above high, medium or low
   --exit-zero              report failed limits but exit 0
   --config <file>          read this config file, not .slopcheckrc.json in the root
+  --strict-config          exit 2 when the config has any warning
   --ignore <glob>          skip paths matching glob (repeatable)
   --path <path>            check only this file or folder, or a glob (repeatable)
   --rule <id>              run only this rule, ignoring config and overrides (repeatable)
+  --skip-rule <id>         turn off this rule, ignoring config and overrides (repeatable)
   --list-rules             print every rule with its weight and status (supports --json)
   --print-config <path>    say whether a file is checked, or why not, and which rules are on for it
   --init                   create a starter .slopcheckrc.json in the repository root
@@ -764,12 +800,21 @@ slop-check <A>..<B>        check the commits from the merge base of A and B up t
   -v, --version            show the version
 ```
 
+`--ignore-whitespace` passes `--ignore-all-space` to `git diff` for branch, range and `--staged` checks.
+Use it after reformatting to avoid scoring old lines again. It is off by default because whitespace can
+change the meaning of Python, YAML and string literals. It cannot be combined with `--all`, `--stdin`,
+`--stdin-filename` or `--commit-msg`.
+
 In branch mode slop-check also reads the files git does not track yet (an assistant just wrote them), so an
 untracked file is checked as if every line were new. Files in `.gitignore` and your `ignore` patterns stay
 out, and `--staged` still checks staged changes only. In a CI job, where an earlier step may have written files,
 `--no-untracked` leaves untracked files out. On a pull request the GitHub Action
 reads only committed changes, so untracked files and uncommitted edits to tracked files, which come from earlier
 workflow steps, are not scored.
+
+While finishing a merge, `--staged` scores lines added by the resolution. Lines carried over unchanged
+from either parent stay out of the score. This lets a pre-commit hook check the resolution without
+blocking it on findings that came from the incoming branch.
 
 `--stdin` exits 2 when its input is not a unified diff, such as an error page from a failed download. Empty input
 is a diff with no changes and passes, so let the pipeline fail when the command before the pipe fails (in Bash,
@@ -779,7 +824,12 @@ is a diff with no changes and passes, so let the pipeline fail when the command 
 editor plugin or an agent hook that checks text before it is saved. The name picks the language, `ignore`
 patterns and `overrides`; the file does not need to exist, but its path must be inside the repository. It works with `--json`, `--fail-on` and
 `--max-score`, and cannot be combined with `--stdin`, `--staged`, `--all`, `--commit-msg` or a base.
-Needs v1.11.0 or later.
+Needs v1.11.0 or later. From v1.12.0 on it skips paths that `.gitattributes` marks `linguist-generated` or
+`linguist-vendored`, when it runs inside a repository.
+
+Like `--all`, `--stdin-filename` reads the configured `baseline` or an explicit `--baseline <file>`.
+It hides each recorded copy once. It never reports stale entries because it sees only one file.
+A missing baseline exits with code `2`. Needs v1.12.0 or later.
 
 `--path` keeps only the files under the paths you give, in branch, `--staged` and `--all` mode. Paths are read
 from the folder you run the command in, and the report still shows repo-relative names. Repeat it for several
@@ -787,21 +837,34 @@ folders. `*` and `**` work as in `ignore` (`--path 'packages/*/src'`). That give
 monorepo its own score and its own `--max-score`. When the paths select no file to check, for example a
 package the branch did not touch, slop-check says so on stderr and exits `0`.
 
+In a sparse checkout, `--all` reads tracked files outside the checkout from the Git index.
+Branch mode uses the same copy for unchanged lines such as ignore markers. Files present on
+disk still include your local edits, and files you deleted locally stay out of the scan.
+
 `--rule <id>` runs only that rule in branch, `--staged`, `--stdin`, `--all` and `--commit-msg` mode. Repeat it to
 run more than one. The rule runs even when it is off by default (such as `em-dash`) or turned off in
 `.slopcheckrc.json`, and `overrides` do not change that. The score counts only the rules that ran. An unknown
-rule id exits `2`, and so does `--rule` with `--update-baseline`, `--report-unused-ignores`, `--list-rules`,
+rule id exits `2`, and so does `--rule` with `--update-baseline`, `--report-unused-ignores`, `--fail-on-unused-ignores`, `--list-rules`,
 `--explain` or `--init`.
 Needs v1.10.0 or later.
+
+`--skip-rule <id>` turns off that rule for this run, even when `.slopcheckrc.json` or `overrides` turns it on. Repeat
+it to skip more than one. An unknown rule id exits `2`, and so does `--skip-rule` with `--update-baseline`,
+`--report-unused-ignores`, `--fail-on-unused-ignores`, `--list-rules`, `--explain` or `--init`. Needs v1.12.0 or later.
 
 `--print-config <path>` answers why a file is or is not checked. It prints the first reason that leaves the
 file out, such as the `ignore` pattern and the config file it is in, or every rule with its setting and the part
 of the config that sets it. No rule runs, and the exit code is `0`. Only `--config` and `--ignore` work with it.
 Needs v1.11.0 or later.
+From v1.12.0 on it also prints `maxScore`, `failOn`, `base` and `baseline`, each with the config file that sets it or `not set`.
 
 ```console
 $ slop-check --print-config dist/app.js
 dist/app.js is not checked: "**/dist/**" in the built-in ignore list
+maxScore 20 from .slopcheckrc.json
+failOn not set
+base not set
+baseline not set
 ```
 
 `--quiet` prints nothing when a run has no findings, for example in a Git hook. Findings print as usual, and
@@ -828,11 +891,11 @@ A range such as `main..feat` works without checking out `feat`. `main...feat` me
 the markers in them and `.gitattributes` (with Git 2.41 or later) are read from `feat`, but the config file is read from
 the working tree.
 
-Exit codes: `0` done, `1` score above `--max-score` or a finding at or above `--fail-on`, `2` usage, git error, or a broken config file.
+Exit codes: `0` done, `1` score above `--max-score`, a finding at or above `--fail-on`, or an unused ignore marker with `--fail-on-unused-ignores`, `2` usage, git error, or a broken config file.
 Use `--exit-zero` to turn exit 1 into 0 for one run. The report still shows which
 limits failed, `passed` stays `false` in JSON, and errors still exit 2.
 
-`--json` prints `{ score, label, maxScore, failOn, passed, base, mode, files, skippedLarge, suppressedFiles, suppressed, addedLines, findings }`,
+`--json` prints `{ score, label, maxScore, failOn, passed, base, mode, files, skippedLarge, skippedBinary, suppressedFiles, suppressed, addedLines, findings }`,
 `baselined`, the number of hidden findings, when a baseline is read, `staleBaseline`, the number of baseline entries that match nothing, `unusedIgnores` with `--report-unused-ignores`, and `range` when you give one.
 `suppressed` counts findings hidden by `slop-check-ignore` markers, and `suppressedFiles` counts files skipped by whole-file markers.
 `maxScore` is the active score limit (`number` or `null`), `failOn` is the active severity
@@ -921,11 +984,17 @@ branch's own findings are not listed. `--output` also shows the findings in the 
 Commit-level findings have no file and line, so they are not in the report. `--format` cannot be combined
 with `--json` or `--badge`; use one of them per run.
 
-## GitHub code scanning (SARIF)
+## Markdown report
 
 `--format markdown` prints the report the Action writes to the job summary: the score, the findings, a link
 to each rule and the badge. Use it to post a comment on GitLab, Bitbucket, Azure DevOps or Gitea. A report over
 60,000 characters is cut to fit in a comment, with the heaviest findings first.
+
+```sh
+npx @tisankan/slop-check --format markdown --output slop-check.md
+```
+
+## GitHub code scanning (SARIF)
 
 `--format sarif` prints a [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) log
 that GitHub code scanning reads: one result per file finding, with the rule id, the message, the file and the
@@ -979,7 +1048,11 @@ comes out empty. Commit-level findings have no file and line, so they are not in
 
 ## JUnit XML report
 
-`--format junit` prints a JUnit XML report for Jenkins, CircleCI, Azure Pipelines and other CI servers that read test results. Each file with findings is one test case, with one `<failure>` per finding: the rule in `type`, the message in `message`, and `file:line` in the text. Commit findings go in one test case named after the short commit id. A `"warn"` finding does not fail its test case and is listed in `<system-out>`. A run with no findings includes one passing test case named `slop-check` so Jenkins sees a nonempty report. The exit code still comes from `--max-score` and `--fail-on`.
+`--format junit` prints a JUnit XML report for Jenkins, CircleCI, Azure Pipelines and other CI servers that read test results. Each file or commit with findings is one test case, named after the file path or short commit id.
+
+Each failing case has one `<failure>` so Jenkins shows every finding. A single finding keeps its rule in `type` and its message in `message`. For several findings, `type` is `slop-check` and `message` gives the count. The text lists each location, rule and message on its own line. A `"warn"` finding goes in `<system-out>` and does not fail the case or count toward the failure message.
+
+A run with no findings includes one passing test case named `slop-check` so Jenkins sees a nonempty report. The exit code still comes from `--max-score` and `--fail-on`.
 
 ```bash
 npx @tisankan/slop-check --all --format junit --output slop-check.xml
@@ -1152,8 +1225,24 @@ Thank you to everyone who has made slop-check better:
 [박재홍](https://github.com/PHJ2000),
 [crick137](https://github.com/crick137),
 [J_W_I_](https://github.com/j-w-i),
-[MarkCNathan](https://github.com/MarkCNathan) and
-[ame](https://github.com/ame-ml-ai).
+[MarkCNathan](https://github.com/MarkCNathan),
+[ame](https://github.com/ame-ml-ai),
+[SuNeK9](https://github.com/SuNeK9),
+[hijane](https://github.com/Brax99),
+[Satya Srinivas Anandh](https://github.com/SatyaA27),
+[Dhanuja Thishakya Samaranayake](https://github.com/thisha-me),
+[NutF4n](https://github.com/ccsdsg2001),
+[aprasad-atlassian](https://github.com/aprasad-atlassian),
+[Rockdrigo0806](https://github.com/Rockdrigo0806),
+[Alan Qiang](https://github.com/AlaaanQiang),
+[Daniel1231](https://github.com/daniellizhengdong),
+[Enri Oseguera](https://github.com/Enrilefty),
+[Jero](https://github.com/JuanWithJunJie),
+[Vidit Jain](https://github.com/viditjain25),
+[Michelle632](https://github.com/Michelle632),
+[ggtom1](https://github.com/ggtom1),
+[surya57596](https://github.com/surya57596) and
+[Malcolm Chen](https://github.com/MalcolmChen97).
 
 Want your name here? Pick up a [good first issue](https://github.com/tisankanj/slop-check/labels/good%20first%20issue).
 If you have already contributed, starring the repo also helps other developers find it.

@@ -162,6 +162,7 @@ Article analysis for this DSO pipeline 👉 [DevSecOps: A journey to protect you
 | [Vigil](https://github.com/deadbits/vigil-llm) | LLM prompt injection and security scanner. |
 | [Garak](https://github.com/leondz/garak) | LLM vulnerability scanner. |
 | [promptfoo](https://github.com/promptfoo/promptfoo) | LLM red teaming and evaluation framework with adversarial attacks. |
+| [Rook](https://github.com/LambdaTest/rook) | Proprietary CLI (paid, 7-day free trial) that scans agent settings, MCP definitions, hooks and skills, and runs adversarial tests against a live AI agent. |
 | [Ironheights](https://github.com/Frank-Masciopinto/ironheights) | Local pre-install scanner for AI agent skills (SKILL.md, bundled scripts, MCP configs): flags prompt injection, credential reads, remote-exec installs and persistence, with SARIF output and a GitHub Action. Rule-based, Apache-2.0. |
 | [Trustabl Probe](https://github.com/trustabl/agent-network-access-probe) | Runs an agent tool in an isolated sandbox, observes the network destinations it actually reaches, and generates a least-privilege network policy draft from that evidence. |
 
@@ -201,6 +202,7 @@ Article analysis for this DSO pipeline 👉 [DevSecOps: A journey to protect you
 | [AWS S3 bucket](https://aws.amazon.com/s3/) | A bucket is a container for objects stored in Amazon S3. |
 | [Nexus Repository](https://www.sonatype.com/products/sonatype-nexus-repository) | Sonatype Nexus Repository |
 | [Buddy Artifacts](https://buddy.works/docs/artifacts) | Private Docker, npm and Composer registry and versioned file buckets in Buddy.Works, with per-pipeline access permissions. |
+| [Depot Packages](https://depot.dev/docs/packages/overview) | Hosted private registry for npm, Python, Maven, NuGet, Cargo and more. Caches public registries with an optional minimum release age, checks cached packages against OSV.dev advisories for supported formats, and lets CI publish over OIDC. |
 
 #### Stage 3
 
@@ -211,6 +213,7 @@ Article analysis for this DSO pipeline 👉 [DevSecOps: A journey to protect you
 | [Trivy](https://aquasecurity.github.io/trivy/) | Comprehensive vulnerability scanner for containers and other artifacts. |
 | [Horusec](https://horusec.io/) | Tool to perform static code analysis to identify security flaws. |
 | [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/) | Tool that identifies project dependencies and checks for known vulnerabilities. |
+| [OpenAPI Security MCP](https://github.com/R7lab/openapi-security-mcp) | Zero-dependency MIT MCP server for OpenAPI OWASP API Top-10 audits, HTTP security header checks, SARIF export, and latency profiling. |
 | [Dependency Radar](https://github.com/phil-on1407/dependency-radar) | Local-first dependency scanner that traces each vulnerable package copy back to the direct dependency. Supports npm, pnpm, Yarn, Go, Python, Rust, Ruby, PHP, JVM and .NET lockfiles. |
 | [Checkov](https://www.checkov.io/) | Checkov scans cloud infrastructure configurations to find misconfigurations. |
 | [TFlint](https://github.com/terraform-linters/tflint) | A Pluggable Terraform Linter. |

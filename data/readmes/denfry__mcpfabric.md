@@ -3,7 +3,7 @@
 
 # MCP Fabric — AI control for Minecraft
 
-**Let Claude and other MCP clients see, understand, and play Minecraft through 70+ tools.**
+**Let Claude and other MCP clients explore Minecraft, build structures and run a server.**
 
 [![Build](https://github.com/denfry/mcpfabric/actions/workflows/build.yml/badge.svg)](https://github.com/denfry/mcpfabric/actions/workflows/build.yml)
 [![Modrinth downloads](https://img.shields.io/modrinth/dt/eA63YgUh?logo=modrinth&label=Modrinth)](https://modrinth.com/mod/mcpfabric)
@@ -21,7 +21,8 @@
 
 [Download on Modrinth](https://modrinth.com/mod/mcpfabric) ·
 [Installation](#quick-start) ·
-[Tools](#tools-70) ·
+[Tools](#tools) ·
+[Roadmap](docs/ROADMAP.md) ·
 [Security](SECURITY.md) ·
 [Telemetry](docs/TELEMETRY.md) ·
 [Contributing](CONTRIBUTING.md)
@@ -47,8 +48,10 @@ dedicated servers across Minecraft 1.21.1–1.21.11 and 26.1–26.4.1, on Fabric
 3. Launch Minecraft. While it runs, the mod writes its address and token to
    `~/.mcpfabric/bridge.json` (readable only by you), and the MCP server connects through it: no token
    to copy.
-4. Build the MCP server with `cd mcp-server && npm ci && npm run build`.
-5. Add it to your MCP client using the [ready-to-copy examples](#3-connect-to-claude).
+4. Install Node.js 22.16 or newer. Use the same release of the mod and the MCP server.
+5. [Configure your MCP client](#3-connect-to-claude) to run `npx -y mcpfabric-mcp-server` or open
+   the `.mcpb` extension from the [Fabric release](https://github.com/denfry/mcpfabric/releases)
+   in Claude Desktop. The extension works with either loader.
 
 > [!CAUTION]
 > MCP Fabric can grant an AI operator-level control. Keep the bridge on `127.0.0.1`, keep
@@ -90,11 +93,12 @@ A single source tree targets many Minecraft versions using
 | 26.x     | 26.1.2 (installs on 26.1–26.1.2), 26.2, 26.3, 26.4, 26.4.1       | 25   |
 
 16 Fabric jars are produced, each named `mcpfabric-<modVersion>+<mcVersion>.jar` (e.g.
-`mcpfabric-0.3.0+1.21.8.jar`). The 26.1.2 jar declares compatibility with the whole 26.1 line.
+`mcpfabric-1.5.0+26.4.1.jar`). The 26.1.2 jar declares compatibility with the whole 26.1 line.
 They require **Fabric Loader ≥ 0.19.5** (26.4 and 26.4.1 require **≥ 0.20.1**) and the matching **Fabric API** build.
 
-15 NeoForge jars cover the same versions except 1.21.2 (NeoForge only shipped two abandoned betas
-for it), each named `mcpfabric-neoforge-<modVersion>+<mcVersion>.jar`:
+15 NeoForge jars cover the versions listed below. For the 26.1 series, NeoForge requires exactly
+Minecraft 26.1.2. Minecraft 1.21.2 is available on Fabric only. NeoForge files are named
+`mcpfabric-neoforge-<modVersion>+<mcVersion>.jar`.
 
 | Minecraft | Minimum NeoForge |
 |-----------|------------------|
@@ -363,13 +367,20 @@ claude --dangerously-load-development-channels server:mcpfabric
 
 ---
 
-## Tools (70+)
+## Tools
+
+The [tool reference](docs/TOOLS.md) lists arguments, bridge methods and availability in each
+profile. For building from saved plans use `MCPFABRIC_TOOLSETS=build,agent`. For read-only
+inspection use `MCPFABRIC_TOOLSETS=world,readonly` with the read token.
 
 **info** — `get_status`, `list_capabilities`
-**world (read)** — `get_block`, `get_blocks_region`, `find_blocks`, `get_time_and_weather`, `list_dimensions`, `raycast`
+**world (read)** — `get_block`, `get_blocks_region`, `render_region`, `scan_summary`, `get_heightmap`, `find_blocks`, `get_time_and_weather`, `list_dimensions`, `raycast`
+**region jobs** — `preview_build`, `preview_terrain`, `build_edit_status`, `apply_build`, `cancel_build`, `undo_build`, `fill_batch`, `replace_blocks`, `clone_region`
 **world (write)** — `set_block`, `fill_blocks`, `set_time`, `set_weather`
 **entities** — `query_entities`, `get_entity`, `summon_entity`, `remove_entity`
 **players (admin)** — `list_players`, `get_player`, `teleport_player`, `set_gamemode`, `give_item`, `apply_effect`, `message_player`, `kick_player`
+**server inspection** — `list_scoreboards`, `get_score`, `list_bossbars`, `list_datapacks`, `list_loot_tables`, `list_biomes`, `get_biome`, `get_mob_nbt`
+**server administration** — `edit_scoreboard`, `edit_bossbar`, `set_datapack`, `grant_loot`, `fill_biome`, `set_mob_nbt`
 **command** — `run_command` (any operator-level command, with output capture)
 **chat** — `send_chat`, `show_message` (client: only the local player sees it), `get_recent_chat`
 **player (local, client)** — `get_self`, `get_inventory`, `get_equipment`, `get_status_effects`
@@ -391,7 +402,7 @@ claude --dangerously-load-development-channels server:mcpfabric
 `goal_add`, `goal_update`, `goal_list`, `plan_craft`, `get_recipes`, `explore_next`,
 jobs `travel_to` / `explore` / `collect_blocks` / `craft_item` with `job_status` / `job_cancel`,
 `open_container` / `container_transfer` / `close_container`, building from a plan:
-`build_plan`, `build_verify`, `build_structure`, `import_schematic` / `export_schematic` (WorldEdit `.schem` files up to 64×64×64, in `~/.mcpfabric/schematics`); `open_dashboard` shows a live
+`build_plan`, `preview_plan`, `build_verify`, `build_structure`, `import_schematic` / `export_schematic` (WorldEdit `.schem` files up to 64×64×64, in `~/.mcpfabric/schematics`); `open_dashboard` shows a live
 panel (position, vitals, job, map, goals, inventory and a STOP button) in hosts that render
 [MCP Apps](https://modelcontextprotocol.io/extensions/apps), such as Claude
 
@@ -404,6 +415,47 @@ Server tools require a running server (integrated on the client or dedicated). C
 Call `get_status` first — it reports which side you are on and which groups are available.
 
 ---
+
+### Structured server administration
+
+See [permissions and examples](docs/ADMIN.md) for objectives, custom boss bars, data packs,
+loot tables, biome cells and selected mob flags. Reads require `enableVision`. Changes also
+require `enableCommands`, a full token and configured approvals. Loot, biome and mob changes
+additionally require `enableWorldWrite`.
+
+### Inspect a build without a camera
+
+Call `render_region` on an integrated or dedicated server with `enableVision` enabled
+(capability `region_render`). Both corners are inclusive. The region must be loaded and fit
+within 128 blocks per edge and 131,072 positions total. The dimension defaults to the overworld.
+
+```json
+{"from":{"x":0,"y":60,"z":0},"to":{"x":31,"y":90,"z":31},"view":"iso"}
+```
+
+The PNG uses block map colors. Air and blocks with no map color are transparent.
+The default `top` view has north up and shades steps facing away from the northwest. `front` looks north, `side` looks west and `iso` looks
+down from the southeast. For actual textures or entities use the client `screenshot` tool.
+
+Use `hillshade` for a grayscale relief map. With the same bounds, `scan_summary` counts all
+block types (including air), and `get_heightmap` returns absolute Y values or `null` where no
+surface was found. Rows increase in Z, columns in X. Set `includeFluids: false` to skip liquid
+blocks while keeping waterlogged solids. Both reads require `region_read` (server and `enableVision`).
+
+### Preview, apply and undo
+
+Start with `preview_build` or `preview_plan`, poll `build_edit_status` until the job is ready
+and pass its `jobId` as `previewId` to `render_region`. Only `apply_build` commits the preview.
+Direct `fill_batch`, `replace_blocks` and `clone_region` calls schedule writes immediately.
+Use `cancel_build` to stop work and `undo_build` to restore successful writes that still match.
+See [Region jobs](docs/REGIONS.md) for examples, limits and conflict handling.
+
+### Terrain
+
+Use [`preview_terrain`](docs/TERRAIN.md) with an imported height map, the existing surface or a
+mountain, island or river preset. Smooth slopes, simulate thermal and hydraulic erosion, add
+material layers and reserve columns. Check the result using `previewId` in `get_heightmap`,
+`scan_summary` or `render_region` before calling `apply_build`.
 
 ## Benchmark
 

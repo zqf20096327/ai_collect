@@ -4,7 +4,7 @@
 
 # Alter Zero
 
-### Give your terminal a coding agent.
+### Give your terminal a lightweight coding agent.
 
 Read, build, debug, and review code with an agent that works alongside you.<br>
 Use the same tools for cybersecurity research, technical investigation, and everyday automation.
@@ -70,6 +70,10 @@ Alter Zero is an open-source AI coding agent written in Rust, inspired by Claude
 | OpenCode | 2.5.1 | 505 ms | 2.968% | 16.824% | 445.78 MiB |
 
 One fully occupied logical CPU is 100%. See the measurements and reproduction steps for [startup](docs/performance/startup.md#startup-across-configured-coding-harnesses), [30 seconds at idle](docs/performance/idle-cpu.md#idle-cpu-across-configured-coding-harnesses), [prompt editing](docs/performance/input-latency.md#active-cpu-across-configured-coding-harnesses) and [memory](docs/performance/memory.md#idle-ram-across-configured-coding-harnesses).
+
+![Alter Zero v0.25.0 in Windows Terminal, with Task Manager showing az.exe at 0% CPU and 3.2 MB of memory](assets/alter-zero-windows-task-manager.png)
+
+Windows Task Manager showed `az.exe` at 0% CPU and 3.2 MB of memory after a reply. This is a single reading, separate from the Linux benchmarks above.
 
 ## Quick start
 
@@ -225,7 +229,7 @@ Connect to a supported subscription service, API provider, or local model server
 | **Venice** | API key. | Venice.ai's private, uncensored models straight from [Venice's own API](https://venice.ai/settings/api) — the same catalog the Agent Zero API proxies, reached with your own account. |
 | **Agent Zero API** | API key. | Accesses Venice.ai models through the Agent Zero proxy, with a free daily quota for [A0T](https://www.agent-zero.ai/p/token/) token holders. |
 
-The footer shows your active model, thinking mode, speed tier and context usage. **Ctrl+T** cycles the model's supported reasoning levels and **`/effort`** lays them out on a slider (←/→ to adjust), a ChatGPT model that lists speed tiers gets a command per tier (**`/fast`**, `/ultrafast`) that switches it to that processing (faster replies at increased plan usage), vision support is checked before sending images, and requests support prompt caching where the provider allows it.
+The footer shows your active model, thinking mode, speed tier, provider and context usage. **Ctrl+T** cycles the model's supported reasoning levels and **`/effort`** lays them out on a slider (←/→ to adjust), a ChatGPT model that lists speed tiers gets a command per tier (**`/fast`**, `/ultrafast`) that switches it to that processing (faster replies at increased plan usage), vision support is checked before sending images, and requests support prompt caching where the provider allows it.
 
 <details>
 <summary><strong>Add a provider of your own</strong></summary>
@@ -270,7 +274,7 @@ Save its key with `/login` (this one is read from `GROQ_API_KEY`), then choose a
 
 - **Subagents.** Delegate focused work to agents with their own context, model, and tool access. Built-in `general-purpose`, `explore` and `fork` agents are editable (a `fork` starts from a copy of the conversation, so a one-line prompt is enough), and you can open a running agent's session to chat, send follow-up work, or stop it — while the main agent does the same by each agent's id: checks its progress, sends a finished agent a follow-up with its context intact, or stops it.
 - **Skills.** Add reusable `SKILL.md` folders, run one by opening a message with its `/name`, mention one with `$`, or browse them with `/skills`. Built-in `web-search` searches the web and reads pages and PDFs through Keenable with no key, with Exa, Parallel, Tavily and Jina Reader as fallbacks; `yt-dlp` downloads media from YouTube, TikTok, SoundCloud and over a thousand other sites with the separately installed CLI; `alter-zero` answers questions about Alter Zero itself from its docs, helps you write your own skills, and drafts bug reports for you to check and submit.
-- **Public tunnels.** The built-in `flaredantic` skill guides you through exposing a local service via Cloudflare, Microsoft Dev Tunnels, or Serveo using the separately installed `flare` CLI. A tunnel makes the service publicly reachable; review what you expose.
+- **Public tunnels.** The built-in `flaredantic` skill guides you through exposing a local service via Cloudflare, Microsoft Dev Tunnels, Tailscale Funnel, Pinggy, localhost.run, Serveo or bore using the separately installed `flare` CLI. A tunnel makes the service publicly reachable; review what you expose.
 - **Image generation.** Signed in with ChatGPT, any model can make and edit images through the built-in `imagegen` tool and skill, ported from Codex, on your ChatGPT plan. See [image generation](docs/tools/imagegen.md).
 
   <img alt="Alter Zero showing three generated illustrations for an anime-inspired travel site inline in the terminal: a train at dusk, a forest shrine, and a lantern-lit waterfront" src="assets/alter-zero-imagegen.png" width="100%" />

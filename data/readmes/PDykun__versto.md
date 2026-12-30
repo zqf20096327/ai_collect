@@ -223,7 +223,7 @@ Most e-reader owners end up stitching together 4–5 separate tools: **Calibre**
 ### 💥 Comic Books & Manga Studio (`CBZ`, `CBR` & `PDF`)
 - **Native `.cbz`, `.cbr` & scanned `.pdf` pipeline (no `fb2cng` required):** convert directly to **Fixed-Layout EPUB 2/3**, **KEPUB** (Kobo), **PDF** (with source-overwrite protection & preserved TOC bookmarks), or **CBZ**, with e-reader screen fitting, margin trimming, **E Ink optimization**, and **Manga RTL** (`Auto` or forced).
 - **Live Comic Preview Studio:** inspect any `.cbz`/`.cbr`/`.pdf` page in **Before / After** or **Result Only** mode through the real layout and E Ink pipeline before converting — with display simulation, size/dimension metrics, split-part switcher, **Find Spread** jump button, and live async re-rendering.
-- **Double-spread handling, vertical webtoon slicing & Kaleido 3 anti-moiré:** split double-page spreads with RTL/LTR gutter detection, rotate 90°, keep + split, or merge portrait pages for wide screens; slice vertical webtoon strips cleanly along panel gutters with automatic chapter bookmark remapping; and suppress color moiré («rainbow effect») on **Kaleido 3** displays while keeping monochrome manga pages pure grayscale.
+- **Double-spread handling, vertical webtoon slicing, Kaleido 3 anti-moiré & 4-bit E-Ink dithering (PNG/WebP):** split double-page spreads with RTL/LTR gutter detection, rotate 90°, keep + split, or merge portrait pages for wide screens; slice vertical webtoon strips cleanly along panel gutters with automatic chapter bookmark remapping; suppress color moiré («rainbow effect») on **Kaleido 3** displays; and encode monochrome comic pages directly as **4-bit dithered grayscale (16 levels, PNG / lossless WebP)** for up to 2× smaller CBZ/KOReader, EPUB/KEPUB, and 4-bit FlateDecode PDF files.
 - **Metadata, Cover Editing, `.cbr` → `.cbz` & Comic Omnibus:** edit `ComicInfo.xml` and covers with **atomic write-back** to `.cbz`, repackage `.cbr` → `.cbz` in one click, merge multiple issues into a single **Comic Omnibus** with automatic TOC, and fetch metadata & per-volume covers from **MangaDex**, **AniList**, **ComicVine**, and **Metron**.
 
 ### 📥 Multi-Format Input (`EPUB`, `PDF`, `AZW3/MOBI`, `DOCX`, `MD`, `TXT`, `FB2/FB3`) & Web-to-Ebook Clipper
@@ -233,7 +233,7 @@ Most e-reader owners end up stitching together 4–5 separate tools: **Calibre**
   - **MOBI / PRC / AZW / AZW3:** binary PalmDB, LZ77 & HUFF/CDIC streams, EXTH metadata, images, KF8 `FDST`, and DRM detection.
   - **DOCX, Markdown & TXT:** headings, lists, tables, images, footnotes, **atomic write-back** to `docProps/core.xml` and YAML frontmatter, plus automatic TXT encoding detection.
   - **FB2 / FB2.ZIP / FB3:** resilient broken-XML recovery, multi-book ZIP archives, Book Inspector, Auto-Repair, and Omnibus merger.
-- **Web-to-Ebook / Read-it-Later Clipper, Digest Builder & “Send to Versto” Extension:** click **By URL** (`Ctrl+Shift+U` / `Cmd+Shift+U`) or drag browser links / `.webloc` / `.url` shortcuts into the window to save a **Single article** or assemble a **Digest / omnibus (multiple URLs)** with ad-free extraction, parallel images, optional link footnotes, collage cover with TOC, and automatic saving into the **Web Clipper** library source. Use the companion **Send to Versto** Manifest V3 browser extension (Chrome / Firefox / Safari) for one-click DOM capture behind paywalls/SPAs, selection clipping, multi-tab digests, duplicate detection, offline queue, and a token-authenticated `loopback_only` / `lan_full` bridge (see [extension README](extensions/send-to-versto/README.md)).
+- **Periodicals (RSS/Atom/Substack), Built-In Article Reader, Web-to-Ebook Clipper, Auto-Digests & “Send to Versto” Extension:** dedicated **Periodicals** tab in the Activity Rail with RSS/Atom/Substack subscription discovery, OPML 2.0 import/export, a full-height hideable **Reading Stream**, a theme-aware **HTML Article Reader** (with **Reading Focus** mode, `80%–160%` font scaling, and background full-text fetching), a non-modal **Digests** dialog for manual & scheduled **Auto-Digest recipes** (with deferred USB delivery on reader plug-in), and automatic publishing of generated digests to the built-in **OPDS 1.2** (`/opds/digests`) and e-ink **Web Shelf** (`/digests`) with on-the-fly conversion. Click **By URL** (`Ctrl+Shift+U` / `Cmd+Shift+U`) or drag browser links / `.webloc` / `.url` shortcuts to save a **Single article** or assemble a **Digest / omnibus (multiple URLs)**, or use the companion **Send to Versto** Manifest V3 browser extension (Chrome / Firefox / Safari) for one-click DOM capture behind paywalls/SPAs, selection clipping, multi-tab digests, duplicate detection, offline queue, and a token-authenticated `loopback_only` / `lan_full` bridge (see [extension README](extensions/send-to-versto/README.md)).
 
 ### 🎙️ Local TTS → `.m4b` Audiobooks, External Plugins & Optional AI Layer
 - **Offline TTS Audiobook Export (`.m4b` with chapters, voice cloning & LLM direction):** narrate any text book locally with **10 TTS engines** (`Qwen3-TTS`, `F5-TTS Russian`, `Chatterbox Multilingual`, `XTTS v2`, native `Ollama TTS` (`Phonon` / `LFM3`), `Kokoro-FastAPI/OpenAI`, `Piper ONNX`, `Silero`, `Edge-TTS`, OS TTS), chapter selection, **Voice Cloning Profiles**, **Professional LLM Script Editor** (multi-voice dialogue cast & `RUAccent` stress marks), **Piper ONNX Voice Manager**, **Local TTS Server Wizard**, and Cover Studio artwork.
@@ -361,8 +361,9 @@ versto/
 │   ├── fb2/                # Domain FB2 package (common, xml_io, templates, metadata, diagnostics, cleaner, cleaner_rules, structure_editor, typography, converter, organizer, omnibus)
 │   ├── epub_importer.py    # Zero-dep EPUB 2/3 importer, DRM check & atomic OCF OPF/cover write-back
 │   ├── pdf_importer.py     # PDF classifier & text-book / comic PDF importer (pypdfium2)
-│   ├── comic_converter.py  # CBZ/CBR/PDF -> Fixed-Layout EPUB/KEPUB/PDF/CBZ, spreads, webtoon slicing & Kaleido 3 anti-moiré
-│   ├── web_article_importer.py # Web-to-Ebook single-article & multi-URL digest clipper
+│   ├── comic_converter.py  # CBZ/CBR/PDF -> Fixed-Layout EPUB/KEPUB/PDF/CBZ, spreads, webtoon slicing, Kaleido 3 anti-moiré & 4-bit E-Ink dithering
+│   ├── web_article.py      # Web-to-Ebook single-article & multi-URL digest clipper
+│   ├── feeds/              # Periodicals engine (RSS/Atom/Substack parser, discovery, OPML, reader HTML sanitizer, auto-digest builder, scheduler, deferred USB queue)
 │   ├── doc_importer.py     # Zero-dep DOCX / Markdown / TXT importer & atomic DOCX/MD write-back
 │   ├── mobi_importer.py    # Zero-dep MOBI / PRC / AZW / AZW3 PalmDB/LZ77/HUFF-CDIC/KF8 importer & DRM check
 │   ├── mtp/                # Native MTP engine package (models, macos_libmtp, windows_wpd, session)
@@ -372,7 +373,7 @@ versto/
 │   ├── reader_sync_pull.py # Two-way Pull Progress & Highlights aggregator (Kobo, Kindle, KOReader, reMarkable)
 │   ├── obsidian_export.py  # Non-destructive Obsidian / Markdown highlights & notes exporter
 │   ├── network_delivery.py # Zero-dep WebDAV, OpenSSH SFTP, and KOReader Wireless Push drivers
-│   ├── lan_server.py       # Built-in Wi-Fi / LAN HTTP + OPDS 1.2 + KOReader KOSync server
+│   ├── lan_server.py       # Built-in Wi-Fi / LAN HTTP + OPDS 1.2 (/opds/digests, /opds/shelves) + KOReader KOSync server
 │   ├── opds_feed.py        # Zero-dependency OPDS 1.2 (Atom 1.0 XML) & OpenSearch 1.1 generator
 │   ├── online_libraries/   # Local Folder, OPDS, LitRes, Author.Today & INPX/FLibrary 7z providers + FTS5 cache
 │   ├── cover_studio.py     # Offline typographic cover generator & E Ink simulation
@@ -381,18 +382,18 @@ versto/
 │   ├── watch_folder.py     # Isolated multi-folder, multi-format Watch Folder with loop protection & book prep
 │   ├── fb2cng_manager.py   # OS PATH discovery, --version & checksum check, GitHub auto-download
 │   ├── metadata_lookup.py  # 9-provider online cover & metadata lookup (books, comics & manga)
-│   ├── user_state.py       # Independent WAL SQLite user_state.db (reading tracker, shelves, quotes, JSON/CSV export)
+│   ├── user_state.py       # Independent WAL SQLite user_state.db (reading tracker, smart shelves, quotes, feeds & digests, JSON/CSV export)
 │   ├── config.py           # Atomic settings.json/config.yaml sync, device profiles, Keychain/keyring
 │   ├── updater.py          # GitHub Releases auto-updater, SHA-256 verify & OS installers
 │   └── i18n.py             # External JSON localization loader
 ├── ui/
-│   ├── controllers/        # MainWindow controllers (library, reader, settings, presets, preview, queue, conversion, tray, updates)
-│   ├── dialogs/            # Modular themed dialogs (first_run_wizard, comic_preview, web_article, pull_sync, quotes, book_edit, cover_studio, metadata_lookup, inspector, organizer, watch_folder, ...)
+│   ├── controllers/        # MainWindow controllers (library, feeds, reader, settings, presets, preview, queue, conversion, tray, updates)
+│   ├── dialogs/            # Modular themed dialogs (first_run_wizard, comic_preview, web_article, feeds_dialogs, pull_sync, quotes, book_edit, cover_studio, metadata_lookup, inspector, organizer, watch_folder, ...)
 │   ├── theme.py            # External QSS theme registry, PillSelector, ColorPicker, TemplateBuilder
-│   ├── widgets.py          # Custom widgets (RoundedRowDelegate with format badges, ThemeToggleWidget, SegmentedTabBar)
+│   ├── widgets/            # Custom widgets (ConverterInspectorPanel, ConverterQueueCardsView, FormatBadgesColumnDelegate, ThemeToggleWidget, SegmentedTabBar)
 │   ├── native_webview.py   # Isolated WKWebView (macOS) / Edge WebView2 (Windows) / fallback renderer
-│   └── pages/              # Library, Reader, Converter, Styles, Preview, Settings (sectioned), About views
-├── themes/                 # modern_{dark,light}.qss & golden_{dark,light}.qss
+│   └── pages/              # Library, Periodicals (Feeds), Reader, Converter, Styles, Preview, Settings (sectioned), About views
+├── themes/                 # Modular QSS + modern_{dark,light}.json & golden_{dark,light}.json
 ├── locales/                # en.json & ru.json
 ├── presets_defaults/       # 8 built-in device presets
 ├── cleaner_rules_defaults/ # Built-in RU/EN ad/spam & watermark cleaner rules
@@ -400,7 +401,7 @@ versto/
 ├── docs/                   # Bilingual User Guides, AI Guides, Plugins Guides (EN/RU) & Release Notes
 ├── fonts/                  # PT Astra Serif & Pomorsky Unicode + OFL-1.1.txt
 ├── vignettes/              # 20 E Ink-ready monochrome CC0 SVG book vignettes + LICENSE.txt
-└── tests/                  # 1,600+ CI unit tests across importers, comics, PDF, web clipper, MTP, Kobo DB, reMarkable, KOSync, Obsidian export, LAN/OPDS server, Watch Folder, libraries, plugins, AI/TTS, Headless CLI, controllers & UI
+└── tests/                  # 1,900+ CI unit tests across importers, comics, PDF, periodicals/feeds, web clipper, MTP, Kobo DB, reMarkable, KOSync, Obsidian export, LAN/OPDS server, Watch Folder, libraries, plugins, AI/TTS, Headless CLI, controllers & UI
 ```
 
 </details>

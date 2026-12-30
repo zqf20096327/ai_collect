@@ -61,7 +61,7 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 | **IBM** | Granite 4.2 (3B, 8B, 30B), 4.1, 4.0 (350M, 1B, Micro and the Mamba2 hybrids up to H-Tiny, H-Small), 3.x |
 | **Embeddings and rerankers** | Qwen3-Embedding, Qwen3-Reranker · BGE, bge-m3, bge-reranker-v2-m3 · MiniLM · Nomic Embed · EmbeddingGemma 1, 2 · Granite Embedding |
 | **Decision models** | Liquid d1 2B · T-Decision 2B · pplx-decider · Nemotron 3.5 Decision 8B |
-| **And more** | Kokoro 82M 🔊 · Cohere Transcribe 2.0 🎤 · Mellum 2.1 12B · Hy-MT2 1.8B, 7B, 30B (translation) · Ling 3.0 tiny · GigaChat 4 37B · Raon-1 mini · ZAYA1, ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · Phi-3, 3.5, 4 · SmolLM3 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini, Neutrino-2 🖼️ · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
+| **And more** | Kokoro 82M 🔊 · Cohere Transcribe 2.0 🎤 · Mellum 2.1 12B · Hy-MT2 1.8B, 7B, 30B (translation) · Ling 3.0 tiny · GigaChat 4 37B · Raon-1 mini · ZAYA1, ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · MiniCPM-o 5.5 🖼️ · Phi-3, 3.5, 4 · SmolLM3 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini, Neutrino-2 🖼️ · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
 
 🖼️ image input · 🎤 audio input (Gemma 4: E2B, E4B and 12B) · 🔊 text to speech
 
@@ -111,7 +111,7 @@ Smaller Qwen4 quantizations are faster on a 12 GB card (Unsloth's UD-IQ4_XS deco
 
 ### Prebuilt binaries
 
-One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.21.0` to
+One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.22.0` to
 pin a version or `OCAK_INSTALL_DIR` to choose the folder):
 
 ```bash

@@ -1,4 +1,6 @@
-# ST-AutoPulse 2.3.0
+# ST-AutoPulse 2.3.1
+
+**2.3.1 安装与升级** · [手机安装、按角色绑定酒馆连接、可选后端脚本和保存故障排查](docs/MOBILE_CN.md)。新版酒馆可只装网页扩展。关闭网页后继续计时和持久队列仍需后端。
 
 [English](README_EN.md) · [零基础图解指引](docs/QUICKSTART_CN.md) · [2.2.0 历史审计记录](docs/AUDIT_REPORT_CN.md)
 
@@ -25,13 +27,17 @@
 https://github.com/NANA3333333/ST-AutoPulse
 ```
 
+已安装用户可在酒馆扩展管理中更新并刷新，确认版本为 2.3.1。网页更新只更新前端。使用后端的用户请停服后按[安装指南](docs/MOBILE_CN.md)同步更新插件并重启。
+
+在 SillyTavern 1.20.2 的手机尺寸 Chromium 中验证过前端模式与后端保存，未在实体手机、Termux 或 Windows PowerShell 上实测。
+
 也可以把仓库文件复制到：
 
 ```text
 SillyTavern/public/scripts/extensions/third-party/ST-AutoPulse/
 ```
 
-### 2. 安装 Server Plugin（推荐）
+### 2. 安装 Server Plugin（可选）
 
 内置安装器只安装前端。若要绿灯后台模式，还要：
 
@@ -87,7 +93,7 @@ AutoPulse 不另设 user 选择器。它使用 SillyTavern 当前选中的 Perso
 
 ### 需要自己连接模型 API 吗？
 
-普通主动消息使用 SillyTavern 当前已配置且能够正常回复的主模型连接，不需要在 AutoPulse 中再填一次主聊天 API Key。只有你主动为某个角色配置“嫉妒独立 API”时，Server Plugin 才会把该配置（包括 API Key）保存到 `SillyTavern/plugins/autopulse/jealousy-configs/`。这些文件是本地明文 JSON，并非加密保险库。把“嫉妒上下文深度”设为 `0` 时不会读取或发送私聊消息，但角色设定和本次嫉妒指令仍会发送。
+普通主动消息使用 SillyTavern 当前已配置且能够正常回复的主模型连接，不需要在 AutoPulse 中再填一次主聊天 API Key。只有你选择“旧版独立 API”并主动保存时，Server Plugin 才会把该配置（包括 API Key）保存到 `SillyTavern/plugins/autopulse/jealousy-configs/`。这些文件是本地明文 JSON，并非加密保险库。把“嫉妒上下文深度”设为 `0` 时不会读取或发送私聊消息，但角色设定和本次嫉妒指令仍会发送。
 
 嫉妒独立 API 的服务商会收到该角色的名称、描述、性格、场景、你选择深度内的最近私聊，以及嫉妒提示词。只填写你信任的 Endpoint；远程服务建议只用 HTTPS（本机 `localhost` 除外）。请限制插件目录和备份文件的读取权限，不要把它、API Key、配置页截图、生成正文或日志上传到 README、Issue 或群聊；Key 一旦公开，请立即到服务商后台轮换。“测试嫉妒弹窗”会真实调用一次独立 API 或 SillyTavern 主模型，并可能计费，不是零 Token 的界面预览。
 
@@ -137,7 +143,7 @@ Extensions / 扩展设置 → ST-AutoPulse → 离线待处理触发
 
 ## 测试状态
 
-### 2.3.0 当前源码与实机验证
+### 2.3.0 历史验证记录
 
 当前导览路径固定为：
 
@@ -153,7 +159,7 @@ Extensions / 扩展设置
 
 首次自动导览且抽屉关闭时，第 1、2 步不能靠“下一步”跳过真实操作；只有对应抽屉确实展开后，导览才进入插件设置控件。手动重播时，如果某层设置已经打开，导览会识别其状态并从第一个尚未完成的步骤继续。第 3 步和全局决策弹窗使用“离线待处理触发”名称。
 
-最终执行 `npm run verify` 的结果：
+原版 2.3.0 执行 `npm run verify` 的历史结果：
 
 | 验收层 | 结果 |
 |---|---:|
@@ -172,7 +178,7 @@ Extensions / 扩展设置
 - [`docs/test-data/autopulse-2.3.0-live-ui-replay.json`](docs/test-data/autopulse-2.3.0-live-ui-replay.json)：当前 2.3.0 源码的 14 张私聊、任务、压力、回归、嫉妒、Slash 与群聊边界截图，含路由和卡片计数证据。
 - [`docs/test-data/autopulse-2.2.2-validation.json`](docs/test-data/autopulse-2.2.2-validation.json)：上一版付费调用门禁的历史报告。
 
-#### 2.3.0 当前源码全功能实机图册
+#### 2.3.0 历史截图
 
 以下 `20–33` 截图在 SillyTavern `1.18.0` 中安装本仓库当前 `2.3.0` 前端与 Server Plugin 后实际点击拍摄。两名角色、计时器、一次性任务、压力、回归、嫉妒通知、Slash 命令和群聊拒绝都走当前源码路径。
 

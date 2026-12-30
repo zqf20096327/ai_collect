@@ -30,7 +30,7 @@ limitations under the License.
 **[📦 Install](#install-packages-and-bundles)** •
 **[▶ Live 3D Studio](https://google.github.io/three-live/studio/)** •
 **[🧩 Domain Kits Catalog](https://google.github.io/three-live/kits/)** •
-**[🥽 Live Spatial XR Studio](https://google.github.io/three-live/xr/)** •
+**[🥽 AR & XR Demo](https://google.github.io/three-live/studio/?demo=ballpit)** •
 **[📚 Docs](#documentation-guide)**
 
 </div>
@@ -421,16 +421,16 @@ the same way without a network:
 
         ```kotlin
         dependencies {
-          implementation("com.github.google.three-live:compiler:v2.0.1")
+          implementation("com.github.google.three-live:compiler:v2.1.0")
           // Host-JS-engine apps (zero bundled Boa): use :runtime + :kernels instead of :compiler
-          // Optional adapters: :filament, :firebase-ai, :detect-mlkit, :hands-androidxr, :hands-mediapipe
+          // Optional adapters: :filament, :arcore, :firebase-ai, :detect-mlkit, :hands-androidxr, :hands-mediapipe
         }
         ```
     *   **GitHub Packages Maven
         (`https://maven.pkg.github.com/google/three-live`):** Configure the
         repository in `settings.gradle.kts` and add
-        `implementation("com.google.threelive:compiler:2.0.1")` (plus optional
-        `:filament`, `:firebase-ai`, `:detect-mlkit`, `:hands-androidxr`,
+        `implementation("com.google.threelive:compiler:2.1.0")` (plus optional
+        `:filament`, `:arcore`, `:firebase-ai`, `:detect-mlkit`, `:hands-androidxr`,
         `:hands-mediapipe`).
     *   **Prebuilt AAR:** Download `three-live-compiler-release.aar` (includes
         `arm64-v8a`, `armeabi-v7a`, and `x86_64` JNI `.so` libraries) and
@@ -438,15 +438,15 @@ the same way without a network:
         **[GitHub Releases](https://github.com/google/three-live/releases)**
         into `app/libs/` and add
         `implementation(files("libs/three-live-compiler-release.aar"))`.
-    *   **Maven Local (`com.google.threelive:compiler:2.0.1`):** Run
+    *   **Maven Local (`com.google.threelive:compiler:2.1.0`):** Run
         `./gradlew :mobile:android:publishReleasePublicationToMavenLocal` and
-        add `implementation("com.google.threelive:compiler:2.0.1")`.
+        add `implementation("com.google.threelive:compiler:2.1.0")`.
     *   **From source:** Run `make android` (or
         `bash scripts/build_android_aar.sh`).
 *   **2. iOS, macOS, and visionOS (Swift Package Manager):**
 
     ```swift
-    .package(url: "https://github.com/google/three-live.git", from: "2.0.1")
+    .package(url: "https://github.com/google/three-live.git", from: "2.1.0")
     ```
 
     Swift Package Manager automatically resolves the prebuilt, checksum-pinned
@@ -842,7 +842,7 @@ $ make android-demo  # Build JNI .so slices and debug Compose quickstart APK
 $ make ios-demo      # Build XCFramework, generate .xcodeproj, and open in Xcode (macOS)
 $ make test          # Run full Android, iOS, Rust compiler, and Web parity test suites
 $ make web           # Compile all <three-live> JS bundles and embedded engine
-$ make web-demo      # Serve standalone HTML quickstart at /three/ and XR demo at /xr/
+$ make web-demo      # Serve standalone HTML quickstart at /three/
 ```
 
 ---

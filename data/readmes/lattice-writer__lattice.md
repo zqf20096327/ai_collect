@@ -34,7 +34,7 @@ Your project stays an ordinary folder on disk, so it works offline, opens in any
 Source and PDF sit side by side (or the PDF opens in a window of its own, for a second screen), with completion and diagnostics as you type, SyncTeX jumps both ways, and one-click builds with your own TeX Live.
 For LuaLaTeX projects, **LuaLaTeX live preview** paints the paragraph you are typing over the PDF within moments via `rtex`, without waiting for a full TeX compile.
 Switch a `.tex` tab from **Source** to **Visual** to read and edit it with its headings, emphasis, equations, lists and figures drawn in place, in the same editor.
-Lattice also writes and compiles [Typst](docs/guide/typst.md) (`.typ`) documents with compile-as-you-type preview, diagnostics and Typst Universe packages, using a one-time ~22 MB Typst support download and no TeX installation.
+Lattice also writes and compiles [Typst](docs/guide/typst.md) (`.typ`) documents with compile-as-you-type preview, diagnostics and Typst Universe packages, using a ~22 MB Typst support download and no TeX installation.
 
 An outline rail follows your sections, `\cite` keys show their reference on hover, and six highlighters with meanings mark what still needs work.
 Start a project from a NeurIPS, ICML, ICLR, ACL, CVPR (including rebuttal), AAAI, IEEE, ACM, Tsinghua or USTC thesis, or Blank Typst template—or add a paper inside an existing code repository with **New manuscript from template…** so your analysis scripts, data and manuscripts share one workspace and Agent context.
@@ -92,7 +92,7 @@ Slides are React decks powered by [Open Slide](https://github.com/open-slide/ope
 
 One timeline for saved versions, every edit from you or the agent, and Overleaf's history.
 Open any entry to see its diff and restore a file, or **Compare…** any two versions and export the PDF with the changes marked (via `latexdiff` from your TeX Live).
-**Track changes** turns on review mode: your edits since then are marked in the source as you type, the PDF can show them marked too, and you accept or reject each change, or all at once, without an Overleaf plan.
+**Track changes** turns on review mode: your edits since then are marked in the source as you type (on the Mac app, in every text file, each change signed by you, the Agent or a connected program), the PDF can show them marked too, and you accept or reject each change, or all at once, without an Overleaf plan.
 The Git panel shows changes and pull requests when the project is a repository.
 
 ## Install

@@ -3,25 +3,25 @@
 </p>
 <p align="right"><sub><a href="README.zh-CN.md">简体中文</a></sub></p>
 
-Hortus is an offline native Markdown app for **macOS 26.0+**, **Linux (GTK4)**, and **Android** that reads and writes local Markdown folders directly, with standalone single-file windows on desktop. One Rust core drives all three clients without a WebView, laying out 22 Mermaid diagram types in readable columns at body text size and running native Agent sessions backed by full-folder snapshots.
+Hortus is an offline native Markdown app with three native frontends for **macOS 26.0+** (AppKit + SwiftUI), **Linux** (GTK4 + libadwaita), and **Android** (Jetpack Compose), reading and writing local Markdown folders directly with standalone single-file windows on desktop. One Rust core drives all three clients without a WebView, laying out 22 Mermaid diagram types in readable columns at body text size and running native Agent sessions backed by full-folder snapshots.
 
 ## Install
 
-Download `v1.6.0` packages and native SHA-256 digests from [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
+Download `v1.6.1` packages and native SHA-256 digests from [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
 
-| Platform | Requirements | Packages (`v1.6.0`) |
+| Platform | Requirements | Packages (`v1.6.1`) |
 | --- | --- | --- |
-| **[macOS](#macos)** | macOS 26.0+, Apple Silicon | [`Hortus-1.6.0-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.6.0-arm64.tar.gz`][dl-mac-cli] |
-| **[Linux](#linux)** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.6.0_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.6.0-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.6.0-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.6.0-x86_64-linux.tar.gz`][dl-linux-cli] |
-| **[Android](#android)** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.6.0-android-arm64.apk`][dl-android] |
+| **[macOS](#macos)** | macOS 26.0+, Apple Silicon | [`Hortus-1.6.1-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.6.1-arm64.tar.gz`][dl-mac-cli] |
+| **[Linux](#linux)** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.6.1_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.6.1-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.6.1-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.6.1-x86_64-linux.tar.gz`][dl-linux-cli] |
+| **[Android](#android)** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.6.1-android-arm64.apk`][dl-android] |
 
-[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.0/Hortus-1.6.0-arm64.dmg
-[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.0/hortus-cli-1.6.0-arm64.tar.gz
-[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.0/hortus-linux_1.6.0_amd64.deb
-[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.0/hortus-linux-1.6.0-1.x86_64.rpm
-[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.0/hortus-linux-1.6.0-x86_64-linux.tar.gz
-[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.0/hortus-cli-1.6.0-x86_64-linux.tar.gz
-[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.0/Hortus-1.6.0-android-arm64.apk
+[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.1/Hortus-1.6.1-arm64.dmg
+[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.1/hortus-cli-1.6.1-arm64.tar.gz
+[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.1/hortus-linux_1.6.1_amd64.deb
+[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.1/hortus-linux-1.6.1-1.x86_64.rpm
+[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.1/hortus-linux-1.6.1-x86_64-linux.tar.gz
+[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.1/hortus-cli-1.6.1-x86_64-linux.tar.gz
+[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.6.1/Hortus-1.6.1-android-arm64.apk
 
 ### macOS
 

@@ -380,6 +380,12 @@
   <a href="https://arxiv.org/abs/2612.38500"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
   <a href="https://github.com/HarlandZZC/Imagining"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
 
+- **Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space** (2026.12) \
+  **Description**: Spatial Coding First Exam evaluates whether vision-language models can write executable 3D programs that reconstruct driving, indoor, and tabletop scenes at real-world scale, measuring geometric, semantic, and visual fidelity. In simulations across all three domains, adding depth information to RGB images reduced mean geometric error and improved overall downstream task success rates. \
+  <a href="https://arxiv.org/abs/2612.39846"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://ganwanshui.github.io/Spatial-Coding-First-Exam/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/GANWANSHUI/Spatial-Coding-First-Exam"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **HiUni: Harmonizing Understanding and Generation in Shared Visual Space** (2026.11) \
   **Description**: HiUni extends a pretrained vision-language model to share one language-aligned ViT and dense Transformer backbone across image understanding, generation, and editing. A Pixel Diffusion Head and lightweight HiGate pathway enable pixel-space synthesis while retaining the base model's understanding performance. \
   <a href="https://arxiv.org/abs/2611.26107"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
@@ -832,10 +838,4 @@
   <a href="https://arxiv.org/abs/2606.17199"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
 
 - **Anti-Self-Distillation for Reasoning RL via Pointwise Mutual Information** (2026.05) \
-  **Description**: This paper analyzes why on-policy self-distillation can hurt math reasoning, showing through pointwise mutual information that privileged context overemphasizes solution-implied tokens while suppressing deliberation tokens needed for search. It proposes AntiSD, which ascends rather than descends the self-distillation divergence with an entropy gate, reaching GRPO-level accuracy in 2 to 10x fewer steps and improving final accuracy by up to 11.5 points. \
-  <a href="https://arxiv.org/abs/2605.11609"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
-  <a href="https://github.com/FloyedShen/AntiSD"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
-
-- **Draft-OPD: Adapting Speculative Draft Models from LLMs via On-Policy Distillation** (2026.05) \
-  **Description**: This paper proposes Draft-OPD, which adapts speculative draft models from RL-trained LLM traces through on-policy distillation without requiring expensive online generation for the draft model. It proves an equivalence between RL training and OPD-style distillation, reuses collected RL experience, and improves speculative decoding speed by up to 2.14x while preserving task performance. \
-  <a href="https://arxiv.org/abs/2605.29343"><img src="assets/icons/arx
+  **Description**: This paper analyzes why on-policy self-distillation can hurt math reasoning, showing through pointwise mutual information that privileged context overemphasizes solution-implied tokens while suppressing deliberation tokens needed for search. It proposes AntiSD, which ascends rather than descends the self-distillation divergence with an entropy gate, reaching GRPO-level acc

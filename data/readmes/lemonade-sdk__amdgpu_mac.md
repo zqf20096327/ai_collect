@@ -12,7 +12,7 @@ AMD Radeon GPUs over Thunderbolt on Apple Silicon Macs, driven by the same
 ![Tested GPU: Radeon AI PRO R9700](https://img.shields.io/badge/tested-Radeon%20AI%20PRO%20R9700%20(gfx1201)-ED1C24.svg)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
 
-**amdgpu_mac** · [amdgpu_mtopg](https://github.com/lemonade-sdk/amdgpu_mtopg) · [LemonSeed Engine](https://github.com/Geramy/LSE)
+**amdgpu_mac** · [amdgpu_mtopg](https://github.com/lemonade-sdk/amdgpu_mtopg) · [loom-serve-mac](https://github.com/lemonade-sdk/loom-serve-mac) · [LemonSeed Engine](https://github.com/Geramy/LSE)
 
 </div>
 
@@ -30,6 +30,33 @@ GFX12, SDMA and MES. Compute works the way it does on Linux too. Every client
 is a KFD process with its own GPU address space, and its HSA queues are
 MES-scheduled user queues. The goal is that GPU software written for
 Linux/ROCm runs on a Mac with nothing Mac-specific.
+
+## Install (Signed Release)
+
+Official releases on the [Releases page](https://github.com/lemonade-sdk/amdgpu_mac/releases/latest)
+are ready to install and use on standard Apple Silicon Macs with SIP enabled —
+no Xcode, Apple Developer account, or build from source required.
+
+Every release disk image (`amdgpu_mac-<version>-<build>.dmg`), its bundled
+`MacLinuxGPUHost.app`, the embedded DriverKit system extension
+(`com.geramyloveless.MacAMDGPUHost.MacAMDGPU.dext`), and the bundled runtime
+libraries (`libhsa-runtime64.dylib`, `libmlg_drm.dylib`, `libdrm_mlg.dylib`)
+are **signed with an Apple Developer ID Application distribution certificate
+(`Geramy Loveless`, Team ID `YBQ9BU6Q6F`)**, embedded with Apple-approved
+DriverKit PCI and UserClient Access distribution provisioning profiles,
+**notarized by Apple**, and **stapled** so Gatekeeper accepts them out of the
+box.
+
+1. Download `amdgpu_mac-<version>-<build>.dmg` from
+   [Releases](https://github.com/lemonade-sdk/amdgpu_mac/releases/latest)
+   (optionally verify with `shasum -a 256 -c SHA256SUMS.txt`).
+2. Open the disk image and double-click **`MacLinuxGPUHost.app`** (keep the
+   app in `/Applications` so macOS can manage updates).
+3. Follow the in-app installer to activate the DriverKit extension and install
+   the runtime libraries (`/Library/MacAMDGPU/runtime`) and bundled AMD GPU
+   firmware (`/Library/Application Support/MacLinuxGPU/firmware/amdgpu`).
+4. Approve the driver extension when prompted in **System Settings → General →
+   Login Items & Extensions → Driver Extensions**.
 
 ## Performance
 
@@ -127,12 +154,18 @@ VRAM in use by the model.
 
 ## Requirements
 
-- An Apple Silicon Mac and an AMD GPU in a Thunderbolt enclosure
+**To install and use the signed release:**
+
+- An Apple Silicon Mac (macOS with standard SIP enabled) and an AMD GPU in a
+  Thunderbolt enclosure.
+
+**To build from source:**
+
 - Xcode with the DriverKit SDK (`xcode-select` pointing at Xcode)
 - `python3`, `git` and `curl` (from the Xcode command line tools)
 - `cmake` for the HSA runtime (`brew install cmake`)
 - `ripgrep` for some test scripts (`brew install ripgrep`)
-- To sign and install the driver: an Apple developer team with the DriverKit
+- Only if signing your own builds: an Apple developer team with the DriverKit
   PCI and system-extension entitlements, and matching provisioning profiles
 
 ## Getting the source
@@ -332,8 +365,12 @@ third_party/llama.cpp  pinned llama.cpp (optional submodule)
 ## Related projects
 
 - **[amdgpu_mtopg](https://github.com/lemonade-sdk/amdgpu_mtopg):** a live
-  GPU monitor for macOS that reads this driver's telemetry. A signed and
-  notarized download is on its releases page.
+  GPU monitor for macOS that reads this driver's telemetry. Developer ID
+  signed, Apple-notarized, and stapled downloads are on its releases page.
+- **[loom-serve-mac](https://github.com/lemonade-sdk/loom-serve-mac):**
+  Developer ID signed, notarized, and stapled Apple Silicon builds of
+  `loom-serve` (with DriverKit UserClient Access) for
+  [Lemonade](https://github.com/lemonade-sdk/lemonade) on `amdgpu_mac`.
 - **[LemonSeed Engine](https://github.com/Geramy/LSE):** LLM inference on AMD
   GPUs through HRX/Loom. On macOS it runs on this driver and uses the HSA
   runtime the driver installs.

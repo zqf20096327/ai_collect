@@ -184,6 +184,7 @@ Speech recognition and synthesis on your hardware.
 - [Kokoro TTS](https://github.com/hexgrad/kokoro) - Lightweight text-to-speech with natural-sounding voices. 82M parameters, runs on CPU. Apache 2.0 licensed.
 - [Live Translator](https://github.com/umutcetinkaya/live-translator) - Mac app: live translated subtitles for system audio, TranslateGemma on MLX. Some languages use Apple's online speech recognition.
 - [Mouthtype](https://github.com/CodesWhat/mouthtype) - Mac dictation with on-device recognition and cleanup, no account. Needs Apple Silicon and macOS 26.
+- [Nola Translator](https://github.com/CerealAxis/Nola-Translator) - Live bilingual captions and translation with downloadable local models or optional cloud APIs. Windows; macOS and Linux builds are experimental.
 - [Overheard](https://github.com/anonbeat1/overheard) - Mac call recorder with on-device transcription to Markdown and speaker labels. Apple Silicon, macOS 15. Optional cloud transcription uploads audio.
 - [Piper](https://github.com/OHF-Voice/piper1-gpl) - Fast local text-to-speech. Runs on a Raspberry Pi. Many voice models available.
 - [Plainsay](https://github.com/conrader/plainsay) - Mac dictation with free Local Whisper or Parakeet, no account. MIT-licensed client; optional paid Cloud transcription uploads audio.
@@ -254,6 +255,7 @@ Figure out what you need and what fits.
 - [Kextcache local LLM benchmarks](https://kextcache.com/local-llm-benchmarks/) - Measured llama-bench speed and peak VRAM for 13 models on an 8 GB RX 5700 XT (Vulkan). [CC BY 4.0 data](https://github.com/ayushere/kextcache-llm-benchmarks).
 - [llama.cpp Apple Silicon Benchmarks](https://github.com/ggml-org/llama.cpp/discussions/4167) - Same idea for M-series Macs, M1 onward.
 - [llama.cpp CUDA Benchmarks](https://github.com/ggml-org/llama.cpp/discussions/15013) - Community llama-bench results on NVIDIA cards, RTX 50-series included. People post new hardware as they get it.
+- [llm-vram-offload](https://github.com/ACL-Cloud/llm-vram-offload) - Plans the GPU, RAM and disk split for models bigger than your VRAM, with llama.cpp and Ollama settings. Speeds are estimates.
 - [Local AI Hardware Data](https://github.com/hypescale/local-ai-hardware-data) - CC BY 4.0 tables and an offline notebook with estimated memory needs by model, quantization and context length. Estimates, not measurements.
 - [LocalLLaMA Wiki](https://www.reddit.com/r/LocalLLaMA/wiki/) - Community-maintained knowledge base for local AI hardware and software.
 - [RigBase](https://getrigbase.com/) - Measured tokens/sec for local LLMs on home rigs, each result linked to its source. [CC BY 4.0 data](https://github.com/getrigbase/rigbase-data).

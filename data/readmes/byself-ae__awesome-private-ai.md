@@ -32,6 +32,9 @@ The engines that load a model and answer. Most apps further down use one of thes
 - [vLLM](https://github.com/vllm-project/vllm) - For serving many users from a server with graphics cards.
 - [Radiance](https://hub.docker.com/r/stilldeadcode/radiance) - Engine for AMD graphics cards, shipped as a Docker container, that swaps the loaded model on request so one machine can answer for several models. New project.
 - [Eugene Plexus](https://eugeneplexus.com) - Free, open-source control panel that installs and manages local engines, checks which models fit your hardware, and gives each family member or app their own login. Windows, Linux and Docker; Mac still in testing. Early project.
+- [Basalt](https://github.com/jesdga95/basalt) - Fast engine for NVIDIA RTX 50-series cards only, with its own model packs instead of GGUF. Keeps the unused parts of big models in system memory, so a 16 GB card with 64 GB of RAM runs Qwen 4 35B-A3B. New project. A community fork, [Basalt-Ada](https://github.com/KurrynDev13/Basalt-Ada), runs it on RTX 40-series cards (MIT, one person's project, very new).
+- [Strata](https://github.com/Niko1221/Strata) - Engine for very large mixture-of-experts models on a home PC: the parts every word needs stay on the graphics card and the rest runs from system memory, so a 125B model runs on a gaming PC with plenty of RAM. NVIDIA RTX 20 to 50, recent AMD Radeon, and Apple Silicon. One-click install, MIT. [PolyStrata](https://github.com/VecSzn/PolyStrata) builds on it with more models and a browser chat.
+- [Trace Engine](https://github.com/YourTraceApps/trace-engine) - Joins the computers you own so they work as one: use a model on any of them as if it were local, or split one too big for a single machine across up to four. The computers talk directly over an encrypted link, prompts and answers are not logged, and models run through Ollama. Mac, Windows and Linux, Apache 2.0. New project.
 
 ## Chat apps and interfaces
 
@@ -59,7 +62,7 @@ The question everyone asks first. These are open models in common 4-bit builds, 
 | 128 GB | gpt-oss 120B, Mistral Medium 3.5 128B | gpt-oss is fast for its size; the dense Mistral is slow. Check Mistral's licence for business use. |
 | 512 GB | GLM-5.3, Nemotron 3 Ultra | Frontier-sized models on one machine, in 3- and 4-bit builds. |
 
-**Graphics cards count differently.** The table is by computer memory, where part is kept free for the system. On a graphics card nearly all of the memory goes to the model. A 24 GB card (RTX 3090, RTX 4090) holds Gemma 4 26B-A4B or gpt-oss 20B entirely, which is the fastest way to run them. Gemma 4 31B and GLM-4.7 Flash fit on it only with a short conversation and nothing else using the card.
+**Graphics cards count differently.** The table is by computer memory, where part is kept free for the system. On a graphics card nearly all of the memory goes to the model. A 24 GB card (RTX 3090, RTX 4090) holds Gemma 4 26B-A4B or gpt-oss 20B entirely, which is the fastest way to run them. Gemma 4 31B and GLM-4.7 Flash fit on it only with a short conversation and nothing else using the card. Models that use only a few billion parameters per word (like Qwen 4 35B-A3B) can also run on a 16 GB card if the computer has 64 GB of RAM to hold the rest; engines such as Basalt and llama.cpp do this.
 
 Speed depends on memory bandwidth more than on the chip. "Mixture of experts" models (Qwen 4 35B-A3B, gpt-oss, GLM-4.7 Flash, Gemma 4 26B-A4B) are several times faster than dense models of the same size.
 

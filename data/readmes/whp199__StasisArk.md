@@ -106,7 +106,9 @@ Click a room to walk in, a girl to talk to her, a thing to use it. Some things t
   puts a piece into `Documents/StasisArk keepsakes`, where it opens without the ship.
 - **The Life Boat** hangs on the lower floor of the gallery. In it lies the best of what was made aboard,
   for the world outside: projects, stories, contexts and art. Anybody can propose something, and so can
-  you: every piece in the gallery has a button for it. Claude, Astra and Neon take it in, but none of them
+  you: every piece in the gallery has a button for it, and a one-click **Captain's star** on any gallery
+  piece or project card gently nominates it for the Life Boat (marking its frame, letting the maker and
+  senior crew know once, and listing it on the boat's card until it goes in). Claude, Astra and Neon take it in, but none of them
   what she has proposed herself, and you can too. Whoever has made something, a senior, or you can take it
   out again at any time. Give the boat an address, and it goes out into the world whenever one of the three
   or you send it. The address is that of a public repository on GitHub or somewhere like it, one of its own

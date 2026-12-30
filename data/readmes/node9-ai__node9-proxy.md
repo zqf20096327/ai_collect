@@ -135,6 +135,12 @@ never sent in CI. A machine set up before this notice (2.79.0) prints it once
 the next time you run a node9 command in a terminal, and sends nothing before
 that. `node9 telemetry status` shows what this machine does.
 
+Each `node9 scan` you run in a terminal is counted too, and says so before it
+starts: the random install ID, the OS, the node9 version, whether it ran through
+npx or an install, and whether it finished. Your code, commands and findings stay
+on your machine. The same switches turn it off (`npx node9-ai telemetry off` if you
+have not installed node9).
+
 Run `node9 setup` to revisit setup, or `node9 setup <target>` to configure one agent.
 Once configured, bare `node9` shows help. `node9 init` remains available; for
 scripts use `node9 init --recommended` (no questions).
@@ -278,6 +284,15 @@ The workflow file is under [Quick start](#in-a-repository). Every pull request t
 - **A check** that passes or fails at the severity you choose.
 - **One comment** that leads with the worst finding in plain words and how to fix it, updated in place on every push.
 - **Annotations** on the lines that caused them.
+- **The same report in the job summary**, on every run.
+
+A package name the pull request adds that is not on npm or PyPI, is quarantined or is an empty
+placeholder is listed with what the registry says and how to fix it. A name in a skill or another
+instruction file never fails the check.
+
+On a pull request from a fork GitHub gives the job a read-only token, so the comment and the
+separate check cannot be posted. The report is then in the job summary and on the changed lines,
+and `contents: read` is the only permission the job needs.
 
 ### What it looks for
 
@@ -407,9 +422,9 @@ Background reading, written to stand on its own.
 - **[MCP security](https://node9.ai/learn/mcp-security)**: the tool surface an MCP server opens
 - **[OWASP Agentic Top 10](https://node9.ai/learn/owasp-agentic-top-10)**: the list, mapped to real controls
 
-## Enterprise
+## Teams
 
-**node9 Pro** adds governance locking, SAML/SSO, central audit export, and VPC deployment. See [node9.ai](https://node9.ai).
+The node9 CLI is free and complete for one person. For a team, the **Dashboard** gives one policy synced to every machine, approvals in Slack, and one place to approve or block MCP servers, skills and plugins for everyone. Plans are on [node9.ai](https://node9.ai/#pricing).
 
 ## License
 

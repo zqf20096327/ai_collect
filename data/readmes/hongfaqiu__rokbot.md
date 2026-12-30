@@ -100,12 +100,12 @@
 ## Why Builders Love RokBot
 
 - **📞 Proactive Incoming Calls & Barge-In Voice**: Opt-in Bot-initiated voice calls across desktop and mobile. Barge-in ASR keeps your opening words intact, backed by isolated voice workers so heavy background tasks never stall calls — alongside the click-through live screen-vision **CallBar**, in-call task cancellation, auto-redial, iOS hardware AEC & streaming dictation.
-- **⚡ Dual-Brain Non-Blocking Chat & Task Capsule**: Frontdesk chat stays responsive while heavy tools execute in the background. ~200ms 4-way running-turn interjection (`continue`, `redirect`, `pause`, `answer`) routes follow-ups on the fly, paired with a flicker-free **Task Capsule** control popover.
+- **⚡ Non-Blocking Background Workers & Task Capsule**: Background workers (`DispatchWorkerTask` / `spawn_subagent`) keep the main chat responsive while heavy tools execute. ~200ms 4-way running-turn interjection (`continue`, `redirect`, `pause`, `answer`) routes follow-ups on the fly, paired with a flicker-free **Task Capsule** control popover.
 - **🎓 Teach by Demo & Watch-Along Screen Memory**: Record screen actions, voice narration, and pen drawing/annotations simultaneously to turn walkthroughs into saveable, runnable skill drafts. Watch-Along screen memory recalls pages and numbers you checked during a call.
 - **🧩 Smart Rotating Widgets & Lock-Screen Live Updates**: 4×2 and 2×2 rotating home-screen widgets on **iOS WidgetKit** and **Android Glance**, plus **iOS Dynamic Island** and **Android Live Updates** surfacing live task progress and one-tap approvals.
 - **💻 Unified Coding Workbench & MCP Bridge**: Steer coding sessions across Desktop and Mobile remote with live terminal streaming, diff review, and ACP support — plus a **Unified MCP Bridge** panel to configure tools once and share them across clients.
 - **🖱️ Background Non-Intrusive CUA & Per-Computer Permissions**: Uses `trycua cua-driver` (`axPress`) to click, fill, and submit forms in background windows without stealing your mouse pointer, backed by per-computer permissions, `cua_batch`, live stop cards, and transparent floating approvals.
-- **🧠 99% KV Cache, Multi-Thread Contexts & Memory v2**: Cross-turn prefix reuse hits ~99% with ~0.3s local TTFT. Separate main and worker context threads support scoped compaction, paired with **Memory v2 & encrypted Vault**, group rooms with `@mention` delegation, and human-readable Markdown memory (`profile.md` + `log/*.md`).
+- **🧠 99% KV Cache, Multi-Thread Contexts & Memory v2**: Cross-turn prefix reuse hits ~99% with ~0.3s local TTFT. Separate main and worker context threads support scoped compaction, paired with **Memory v2 & encrypted Vault**, group rooms with `@mention` delegation, and human-readable Markdown memory (`agents/<id>/memory/profile.md`, synced to SQLite `memory_items` / `agent_memory` with FTS5 search; legacy `log/*.md` files are only merged during migration).
 - **🎯 Point & Chat, Cloud Computers & Shared Browser**: Transparent click-through floating desktop Bot (`Option + Space` global screen pick, `Tab` Bot switch); isolated `boxd` Linux desktops with LibreOffice, stealth Chromium/Playwright, up to **8 concurrent Fork desktops**, **noVNC** takeover, **Shared Browser** login sync, and Instabox **30-min idle auto-suspend**.
 - **📄 Canvas Pin Annotations, Routines & Multi-Tenant Privacy**: Pin/region/text Canvas feedback cards, built-in **VMPrint** vector PDF (works in No-Box mode), optional **Oasis** L1 zero-screenshot browser, **7-mode visual routines** across all 6 platforms (no raw Cron), `Cmd/Ctrl+L` quote composer, FTS5 search, unlimited file uploads, and strict data-plane / control-plane multi-tenant isolation.
 - **🔀 OAuth 2.1 Hot-Reload, Six Native Apps & Delta OTA**: Mix API keys and **OAuth 2.1 DCR** logins with up to 12 fallback tiers and live cost analytics; **Web**, **Electron Desktop**, **native SwiftUI iOS** (TestFlight public beta), and **native Jetpack Compose Android** share 38 locales, fast reconnect, Tailcat QR pairing, Plugin Platform v2, and Cloudflare R2 **`RBDELTA1` delta OTA**.
@@ -150,31 +150,50 @@ Objective comparison based on public documentation and product positioning (as o
 
 ## Benchmarks
 
-Objective, reproducible measurements from `@rokbot/host`'s built-in benchmark harnesses (`pnpm bench:host` & `pnpm bench:competitor`):
+Objective, reproducible measurements from `@rokbot/host`'s built-in benchmark harnesses (`origin/main` `3fee98d6`, `2026-12-31`; `pnpm bench:host`, `pnpm bench:arch` & `pnpm bench:competitor`):
 
-### Host Engineering & KV Cache Suite (`bench:host`, 61 Deterministic Cases)
+### Deterministic Host Protocol & Invariant Regression Gate (`bench:host`, 63 Cases)
+
+> **Scope note:** `bench:host` is a **deterministic protocol & invariant regression gate** — its loopback mock TTFT and estimated KV hit measure Host overhead and prefix continuity, *not* real LLM quality or end-user latency. Pure in-process cases exclude `null` latency instead of applying a synthetic `60` penalty.
 
 | Metric | Result | Highlights |
 | :--- | :---: | :--- |
-| **Overall Score & Pass Rate** | **`89.41 / 100`** · **`61 / 61`** | `100.0%` pass rate · **`P0 = 0, P1 = 0`** across all 5 dimensions |
-| **Cross-Turn KV Continuity** | **`97.3%` `warmAppendRatio`** | `214/220` warm appends · **`95.4%` avg KV hit** (`100.0%` post-100K, `99.4%` 100K cliff) |
-| **TTFT & Host Overhead** | **`54 ms` P50 TTFT** · **`7 ms` P50 Overhead** | `P95 TTFT = 519 ms` · `P95 Host Overhead = 21 ms` · `16-turn` overhead slope `0.00 ms/turn` |
-| **5-Dimension Breakdown** | Task `89.34` · Resp `89.94` · KV `85.51` | Product Polish `93.76` (`8/8`) · Reliability & Security `89.54` (`19/19`) |
+| **Overall Score & Pass Rate** | **`86.67 / 100`** · **`63 / 63`** | `100.0%` pass rate · **`P0 = 0, P1 = 0`** across all 5 dimensions |
+| **Cross-Turn KV Continuity** | **`96.9%` `warmAppendRatio`** | `247/255` warm appends · **`95.9%` estimated avg KV hit** (`long-context-100k-cache-cliff` at `maxPromptTokens=23,789`: `93.0`, `99.5%` follow-up hit, `0/0/0` breaks; `memory-retrieval-quality-recall`: `91.2`, `11` paired tool calls) |
+| **TTFT & Host Overhead (Mock Loopback)** | **`81 ms` P50 TTFT** · **`12 ms` / `27 ms` P50/P95** | Host overhead measured over deterministic loopback mock |
+| **5-Dimension Breakdown** | Task `88.64` (`13/13`) · Resp `82.19` (`10/10`) · KV `82.88` (`13/13`) | Product Polish `93.33` (`8/8`) · Reliability & Security `89.53` (`19/19`) |
+| **Architecture & Memory Check (`bench:arch`)** | **`1` / `0` cyclic SCCs** | `1` static / `0` dynamic cyclic SCCs · 5-connection WAL contention `p50=0.017ms` · 100-turn long-lived memory `Δ 1.06 MiB` |
 
-### 5-Way Competitor Comparison (`bench:competitor`, `full11`, `PARITY=MATCH`)
+### 5-Way Multi-Run Competitor Comparison (`bench:competitor`, `full11`, `--runs 3`, `PARITY=MATCH`)
 
-Head-to-head across 11 coding, refactoring, search, safety & multi-turn tasks on identical model & endpoint (`codex/gpt-6.3-astra`, `--rokbot-single-host`, `Repo=OK`, `Canary=OK`):
+Head-to-head across 11 coding, refactoring, search, safety & multi-turn tasks (`codex/gpt-6.3-astra`, same gateway endpoint, `PARITY=MATCH (MIXED_API_FORMATS: anthropic, openai, openai-responses)`, `--runs 3`, `--warmup`, `--schedule interleaved`, `--concurrency 5`, `--timeout-ms 120000`, `2026-12-31`):
 
-| Runner | API Format | Pass | Wall Time | First / TTFT | Input Tokens | KV Hit | Uncached In | Output | Est. USD | Duplicates |
-| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| **RokBot** | `openai` | **11/11** | **207.7s** *(10/11 fastest)* | 4.45s / 7.85s *(**4.65s** w/ #592)* | **369,039** | 89.61% *(**92.06%** w/ #592)* | 38,336 | **3,912** | — | **0** |
-| **Codex CLI** | `openai` | 11/11 | 290.9s | 1.69s / 6.83s | 753,980 | 79.16% | 157,094 | 4,559 | — | 0 |
-| **Claude Code** | `anthropic` | 11/11 | 313.2s | 4.09s / 4.10s | 421,894 | **94.92%** | **21,453** | 8,153 | $0.438 | 0 |
-| **OpenCode** | `openai` | 11/11 | 535.7s | 6.59s / 6.65s | 547,858 | 80.96% | 104,338 | 5,654 | — | 2 |
-| **Oh My Pi (`omp`)** | `openai` | 7/11 *(4 TO)* | 1,273.9s | 13.50s / 13.86s | 916,232 | 83.19% | 154,048 | 8,284 | $1.869 | 0 |
+> **Full disclosure:** RokBot ran with `--rokbot-single-host`, production-default `streamingReplies: false`, and scoped file tools (`10` allowed tools, shell denied; the independent verifier runs tests for all runners). Hidden `tool-progress` pings are excluded from user-facing `First ms`. `Post-Init First` subtracts `cliInitMs` for CLIs (Host boot excluded for RokBot). `Ref. USD` applies one shared illustrative Standard API rate card uniformly across all 5 runners (`$8` uncached in / `$0.40` cached read / `$10` write / `$40` output per 1M tokens, adding `reasoningTokens` to output for OpenCode; Claude's self-reported 0.5× table is `$1.262` total after cumulative resume-cost diffing). `Duplicates` counts repeated identical tool calls uniformly across all 5 runners.
 
-- **Post-#592 Pre-Tool Kickoff Flush (`codex/gpt-6.3-astra`, `full11`)**: RokBot achieved **`11/11`**, cut TTFT by **−40.7%** (`7,847 ms → 4,653 ms`), and lifted KV hit to **`92.06%`** (`32,264` uncached input).
-- **Unified Reference Cost (`auto/deepseek-v4.1-flash`, `full11`, `PARITY=MATCH`)**: All 5 runners passed `11/11`; RokBot led on TTFT (**`7,693 ms`** vs `8,227–40,938 ms`) at **`$0.0437` Ref. USD (`$0.00398/pass`)** vs Codex `$0.0598` (`$0.00544/pass`), OpenCode `$0.0478` (`$0.00435/pass`), Claude `$0.0444` (`$0.00403/pass`), and `omp` `$0.0236` (`$0.00214/pass`).
+| Runner | API Format | Pass | Pass Med. Wall *(per-sweep p50 / IQR; total)* | E2E First / Post-Init / TTFT | Input / Sweep *(total)* | KV Hit Med. *(warm `fkv`)* | Output | Ref. USD / Sweep *(total · per pass)* | Duplicates |
+| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| **RokBot** | `openai` | **33/33** *(100.0%)* | **11.8s** *(138.6s IQR 5.9s; 424.4s)* | **2.77s** / 2.18s / 4.73s | **304,691** *(924,679)* | 87.66% *(87.09% pooled; 95.55% warm)* | 10,496 | **$0.550** *($1.697 · **$0.0514/pass**)* | **0** |
+| **Codex CLI** | `openai-responses` | **33/33** *(100.0%)* | 18.3s *(228.5s IQR 6.4s; 696.8s)* | 4.06s / 3.08s / 4.06s | 771,269 *(2,334,957)* | 80.60% *(80.55% pooled)* | 13,651 | $1.625 *($4.931 · $0.1494/pass)* | **0** |
+| **Claude Code** | `anthropic` | 32/33 *(97.0%, 1 fail)* | 25.7s *(260.1s IQR 10.8s; 782.8s)* | 3.28s / 2.81s / **3.28s** | 416,724 *(1,284,530)* | **94.90%** *(89.48% pooled; 94.53% warm)* | 24,598 | $0.704 *($2.524 · $0.0789/pass)* | **0** |
+| **OpenCode** | `openai` | 32/33 *(97.0%, 1 fail)* | 52.8s *(584.0s IQR 188.9s; 1,490.9s)* | 7.42s / **1.93s** / 7.42s | 568,339 *(1,672,853)* | 80.61% *(80.88% pooled; 96.51% warm)* | 17,533 | $1.283 *($3.804 · $0.1189/pass)* | 7 |
+| **Oh My Pi (`omp`)** | `openai` | 17/33 *(51.5%, 1 fail, 15 TO)* | 27.3s *(746.7s IQR 5.8s; 2,251.0s)* | 8.05s / 7.37s / 8.39s | 860,955 *(2,534,575)* | 83.51% *(82.74% pooled; 96.75% warm)* | 23,640 | $1.742 *($5.284 · $0.3108/pass)* | **0** |
+
+- **Takeaways:** On uniform `Ref. USD`, RokBot is **32.8% cheaper than Claude** (`$1.697` vs `$2.524`), **65.6% cheaper than Codex**, and **55.4% cheaper than OpenCode**, while winning fastest wall on **11/11** scenarios and lowest input on **10/11**. Claude led Chat TTFT (`3.28s` vs `4.73s`) and pooled KV hit (`89.48%` vs `87.09%`). OpenCode's CLI startup accounted for `~74%` of its E2E First (`7.42s` vs `1.93s` Post-Init).
+
+### 5-Way Held-Out Multi-Language Suite (`bench:competitor`, `realworld`, `--runs 2`, `--seed 2026`, `PARITY=MATCH`)
+
+6 seeded tasks (12 attempts per runner): strict TypeScript union migration, Python 3 CSV/Decimal pipeline (3-layer sandboxed verifier), 5-commit Git regression bisect, bilingual Chinese spec checkout fix, async/`AbortSignal` concurrency debugging, and BOM/truncated JSONL stacktrace triage.
+
+| Runner | API Format | Pass | Pass Med. Wall *(per sweep)* | Input / Sweep | Ref. USD Total *(per pass)* | Duplicates |
+| :--- | :---: | :---: | ---: | ---: | ---: | :---: |
+| **RokBot** | `openai` | **10/12** *(83.3%)* | **23.3s** *(142.9s)* | **157,839** | **$1.057** *(**$0.1057/pass**)* | **0** |
+| **Claude Code** | `anthropic` | **10/12** *(83.3%)* | 61.2s *(426.8s)* | 400,911 | $1.986 *($0.1986/pass)* | 9 |
+| **OpenCode** | `openai` | **10/12** *(83.3%)* | 80.4s *(468.1s)* | 319,936 | $1.917 *($0.1917/pass)* | 2 |
+| **Codex CLI** | `openai-responses` | 8/12 *(66.7%)* | 39.4s *(237.6s)* | 425,098 | $2.092 *($0.2615/pass)* | **0** |
+| **Oh My Pi (`omp`)** | `openai` | 4/12 *(33.3%, 8 TO)* | 76.7s *(754.7s)* | 515,490 | $2.497 *($0.6242/pass)* | **0** |
+
+- All 5 runners scored `0/2` on `rw-noisy-stacktrace-recovery` (`TRIAGE_MISMATCH` on unseen stacktrace parsing formats). On the remaining 5 multi-language tasks, RokBot passed **`10/10`**, ranked fastest and lowest-input on all 5, and cost **46.8% less** than Claude (`Ref. USD`).
+- **Historical parity note (`auto/deepseek-v4.1-flash`, `full11`, `PARITY=MATCH`):** All 5 runners passed `11/11`; RokBot led on TTFT (**`7,693 ms`** vs `8,227–40,938 ms`) at **`$0.0437` Ref. USD (`$0.00398/pass`)** vs Codex `$0.0598` (`$0.00544/pass`), OpenCode `$0.0478` (`$0.00435/pass`), Claude `$0.0444` (`$0.00403/pass`), and `omp` `$0.0236` (`$0.00214/pass`).
 
 ---
 

@@ -6,10 +6,10 @@
 
   <h1 align="center">OpenCode for Android</h1>
 
-  <p><font color="#7d8590">Standalone <b>OpenCode v2.6.7</b> autonomous coding IDE (Pure Bionic Server + Native SolidJS HTML/DOM UI at 100% Retina DPR) &amp; native <b>Pure Android Bionic ARM64</b> APK — engineered by <a href="https://github.com/Yhoanes"><b>Yhoanes</b></a> (zero PRoot, zero Glibc shim, zero Termux dependency).</font></p>
+  <p><font color="#7d8590">Standalone <b>OpenCode v2.7.0</b> autonomous coding IDE (Pure Bionic Server + Native SolidJS HTML/DOM UI at 100% Retina DPR) &amp; native <b>Pure Android Bionic ARM64</b> APK — engineered by <a href="https://github.com/Yhoanes"><b>Yhoanes</b></a> (zero PRoot, zero Glibc shim, zero Termux dependency).</font></p>
 
   <p>
-    <code>v2.6.7-r1</code> &nbsp;&bull;&nbsp;
+    <code>v2.7.0-r1</code> &nbsp;&bull;&nbsp;
     <code>Android 9.0+ (API 28+)</code> &nbsp;&bull;&nbsp;
     <code>Pure Bionic /system/bin/linker64</code> &nbsp;&bull;&nbsp;
     <code>Native Rust opencode-pty v9 + oc-box</code> &nbsp;&bull;&nbsp;
@@ -39,7 +39,7 @@
 
 ## Architectural Overview
 
-**OpenCode for Android (`v2.6.7-r1`)** pairs the latest **OpenCode v2.6.7** autonomous software engineering engine (`opencode serve --service`) with the crisp, lightweight **Native SolidJS HTML/DOM Workbench UI** (full native device DPR font clarity, native Android `<textarea>` & Arabic RTL IME input, and hardware 120–144 Hz touch scrolling) as a standalone native APK (`com.oc.ide`).
+**OpenCode for Android (`v2.7.0-r1`)** pairs the latest **OpenCode v2.7.0** autonomous software engineering engine (`opencode serve --service`) with the crisp, lightweight **Native SolidJS HTML/DOM Workbench UI** (full native device DPR font clarity, native Android `<textarea>` & Arabic RTL IME input, and hardware 120–144 Hz touch scrolling) as a standalone native APK (`com.oc.ide`).
 
 Unlike containerized `proot-distro` wrappers, remote SSH clients, or heavy `glibc` compatibility layers, **OpenCode for Android** executes **100% Pure Android Bionic** (`ELF 64-bit LSB pie executable, ARM aarch64`, dynamically linked directly against `/system/bin/linker64`, `libc.so`, `libm.so`, and `libdl.so`). Every agent tool execution, `ripgrep` code search, interactive terminal session, `pkg` package installation, and native Rust MCP server runs directly on mobile silicon at physical UFS storage speeds.
 
@@ -68,7 +68,7 @@ flowchart LR
 
 | Subsystem | Technical Implementation |
 | :--- | :--- |
-| **Pure Bionic `v2.6.7` Engine + Native HTML/DOM UI** | Native ARM64 single-binary server (`opencode serve --service` with pooled local &amp; remote MCP servers) + hardware-composited SolidJS HTML/DOM UI at 100% native device DPR, supporting **75+ AI providers**, Automations, multi-session workspaces, live file diffs, LSP diagnostics, subagents, and custom slash commands without emulation. |
+| **Pure Bionic `v2.7.0` Engine + Native HTML/DOM UI** | Native ARM64 single-binary server (`opencode serve --service` with pooled local &amp; remote MCP servers) + hardware-composited SolidJS HTML/DOM UI at 100% native device DPR, supporting **75+ AI providers**, Automations, multi-session workspaces, live file diffs, LSP diagnostics, subagents, and custom slash commands without emulation. |
 | **Zero-Friction Session Handshake** | `OnboardingSeeder` provisions `service-stable.json`; `CoreProcessSupervisor` verifies `/api/info`, exchanges `POST /api/pair` &rarr; `GET /auth/connect/:code` for a 30-day session cookie (`opencode_session_45167`), and injects it into `CookieManager` prior to first paint (`<200 ms` splash-to-ready). |
 | **Native `Extensions → Plugins` Hub** | Zero foreign floating overlays. Native ARM64 plugins mount directly inside OpenCode's native **Settings &rarr; Extensions &rarr; Plugins** catalog, sync `opencode.json` (`mcp` + `skills.paths`), and trigger `POST /api/location/reload` for instant zero-restart hot-reloading. |
 | **Native Rust `opencode-pty` (`v9`) & `oc-box`** | Pure Bionic ARM64 `opencode-pty` Protocol v9 persistent PTY & pipe daemon (`2 MiB` ring replay, zero-loss handoff) paired with `oc-box` (`v0.3.0`) 4-thread parallel `pkg`, `oc-daemon`, SIMD `oc-fix-paths`, and native `oc-notify` status-bar alerts. |
@@ -93,7 +93,7 @@ Install, toggle, or uninstall compiled **Android ARM64 Rust MCP servers and skil
 | **AGY Video Studio** | `v4.0.0` | Pro 60 FPS Motion Design & Screen-Studio video editor with `h264_mediacodec` hardware encoding, multi-track `V2` B-Roll, `-14 LUFS` audio mastering, and Karaoke captions. |
 | **Game Studio 2D/3D** | `v2.0.0` | 16 native Rust MCP tools + `GDExtension` (`C++`/`Rust`) compiler + 100% local offline signed `.apk` builder and 120–144 FPS profiler for **Godot 4 Vulkan**. |
 | **Unity Studio Android** | `v1.0.0` | 13 native Rust MCP tools + ported **Unity CLI `v1.0.0`** for Unity 6.3 LTS URP 2D/3D scaffolding, deterministic `.meta`/YAML auditing, `$0` GameCI builds, and live `rish` debugging. |
-| **GitHub MCP** | `v2.1.1` | 91 native ARM64 GitHub tools (repositories, PRs, code reviews, Issues, Actions CI/CD logs, security alerts) + native Bionic OAuth setup (`16 KB`-aligned `libagy-go-dns.so`). |
+| **GitHub MCP** | `v2.1.2` | 91 native ARM64 GitHub tools (repositories, PRs, code reviews, Issues, Actions CI/CD logs, security alerts) + native Bionic OAuth setup (`16 KB`-aligned `libagy-go-dns.so`). |
 | **AGY ADB Bridge** | `v1.0.1` | Persistent `uid=2000(shell)` wireless ADB 6-digit pairing (`127.0.0.1:5555` offline TCP mode), zero-polling mDNS discovery, and 2-second watchdog fallback to Shizuku `rish`. |
 | **Chrome DevTools MCP** | `v1.10.4` | Headless native ARM64 Chromium automation via Chrome DevTools Protocol (DOM snapshots, network inspection, screenshots, and JS evaluation). |
 | **Android CLI & Science Suite** | `v1.0+` | On-device APK/DEX inspection, `logcat`/`dumpsys` telemetry, plus native ARM64 scientific computing (`numpy`, `scipy`, `sympy`, `pandas`, `matplotlib`). |
@@ -134,14 +134,14 @@ Full parity with OpenCode v2's settings architecture — **Providers**, **Models
 ## Installation & Building From Source
 
 ### Option A — Install Prebuilt Signed APK
-1. Download the latest `OpenCode-v2.6.7-r1.apk` from [**GitHub Releases**](https://github.com/Yhoanes/opencode-android/releases).
+1. Download the latest `OpenCode-v2.7.0-r1.apk` from [**GitHub Releases**](https://github.com/Yhoanes/opencode-android/releases).
 2. Install directly on your Android device (or via `adb` / `rish`):
    ```bash
    # Via ADB from PC:
-   adb install -r OpenCode-v2.6.7-r1.apk
+   adb install -r OpenCode-v2.7.0-r1.apk
 
    # Or on-device via Shizuku:
-   rish -c "pm install -r /sdcard/Download/OpenCode-v2.6.7-r1.apk"
+   rish -c "pm install -r /sdcard/Download/OpenCode-v2.7.0-r1.apk"
    ```
 
 ### Option B — Gradle-Free Deterministic Build Pipeline
@@ -151,12 +151,32 @@ Full parity with OpenCode v2's settings architecture — **Providers**, **Models
 git clone https://github.com/Yhoanes/opencode-android.git
 cd opencode-android
 
-# Standard Release APK -> dist/OpenCode-v2.6.7-r1.apk (package: com.oc.ide, port: 45167)
+# Standard Release APK -> dist/OpenCode-v2.7.0-r1.apk (package: com.oc.ide, port: 45167)
 bash build.sh
 
-# Side-by-Side Dev APK -> dist/OpenCode-Dev-v2.6.7-r1.apk (package: com.oc.dev, port: 45168)
+# Side-by-Side Dev APK -> dist/OpenCode-Dev-v2.7.0-r1.apk (package: com.oc.dev, port: 45168)
 bash build.sh --dev
 ```
+
+---
+
+## Configuration (`opencode.json`) on Android
+
+* **Global config path:** `$HOME/.config/opencode/opencode.json` (`/data/user/0/com.oc.ide/files/.config/opencode/opencode.json` on release builds, `com.oc.dev` on `--dev` builds, exposed via `OPENCODE_CONFIG_DIR`).
+* **Example template:** Start from [`docs/opencode.example.json`](docs/opencode.example.json). No `opencode.json` is placed at the repository root so cloning the repo does not act as a project-local override.
+* **Automatic seeding & plugin management:** On startup, `OnboardingSeeder` creates or merges `$schema`, `instructions` (`$HOME/.config/opencode/AGENTS.md` and `rules/*.md`), and `skills.paths` (`$HOME/.config/opencode/skills`). Installing or toggling plugins in **Settings &rarr; Extensions &rarr; Plugins** updates `mcp.servers.<name>` in the same file via `EngineBridge`. JSONC (`//`, `/* */`, and trailing commas) is parsed safely without overwriting malformed user files; toggling plugins rewrites canonical formatted JSON.
+* **Editing & live reload:** Edit the file from the integrated terminal (`nano`/`vi`) or ask the OpenCode agent directly. Because `OPENCODE_FILEWATCHER_DISABLE=1` is enabled on Android to conserve battery and `inotify` watches, apply manual edits without restarting via:
+  ```bash
+  opencode reload
+  # Or via HTTP API: POST /api/location/reload
+  ```
+* **Config precedence (lowest &rarr; highest):**
+  1. Global config: `$HOME/.config/opencode/opencode.json` / `opencode.jsonc`
+  2. Explicit file: `OPENCODE_CONFIG` environment variable
+  3. Project-local root: `<project>/opencode.json` / `opencode.jsonc`
+  4. Project-local directory: `<project>/.opencode/opencode.json` / `opencode.jsonc`
+  5. Optional per-project overlay: `$HOME/.config/opencode/project/<project-id>/`
+  6. Inline override: `OPENCODE_CONFIG_CONTENT` environment variable
 
 ---
 

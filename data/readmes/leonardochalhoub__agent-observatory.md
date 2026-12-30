@@ -9,6 +9,14 @@
   </picture>
 </p>
 
+<p align="center">
+  <img src="docs/img/bandeira-en.svg" alt="United States flag" width="28" height="20"> <strong>English</strong>
+  &nbsp;&nbsp;
+  <a href="README.pt-BR.md"><img src="docs/img/bandeira-pt.svg" alt="Brazil flag" width="28" height="20"></a> <a href="README.pt-BR.md">Português</a>
+  &nbsp;&nbsp;
+  <a href="README.es.md"><img src="docs/img/bandeira-es.svg" alt="Spain flag" width="28" height="20"></a> <a href="README.es.md">Español</a>
+</p>
+
 ## A Word from the First Author
 
 Hi, community! I'm Léo, the first author of this project.
@@ -75,14 +83,6 @@ One of the books behind this conversation is *21 Lessons for the 21st Century*, 
 **Reference:** Harari, Yuval Noah. *21 Lessons for the 21st Century*. London: Jonathan Cape, 2018. E-book: Vintage, ISBN 978-1-4735-5471-9. Page numbers are those of the printed English edition, as marked in the e-book. Quotes are in the original English.
 
 <p align="center">
-  <img src="docs/img/bandeira-en.svg" alt="United States flag" width="28" height="20"> <strong>English</strong>
-  &nbsp;&nbsp;
-  <a href="README.pt-BR.md"><img src="docs/img/bandeira-pt.svg" alt="Brazil flag" width="28" height="20"></a> <a href="README.pt-BR.md">Português</a>
-  &nbsp;&nbsp;
-  <a href="README.es.md"><img src="docs/img/bandeira-es.svg" alt="Spain flag" width="28" height="20"></a> <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
   <a href="#how-to-run">🚀 Run it on your computer</a><br>
   <a href="#get-to-know-the-screens">🔍 Get to know the screens</a><br>
   <a href="#roadmap">🧭 Roadmap</a><br>
@@ -115,6 +115,7 @@ _Each column is a task state. Tap the image to enlarge._
 
 - 🔀 **Git** (to download the project): `git --version`
 - 🟢 **Node.js 22.13 or newer** (to run the dashboard; the database uses `node:sqlite`, which comes inside Node): `node --version`
+- 💾 **SQLite** (where the records are kept, in `data/obs.db`): it comes inside Node 22.13 or newer. There is no other database option.
 - 📦 **npm** (to install the dependencies; it comes with Node): `npm --version`
 - 🤖 **Claude Code or Codex** (they are the sources; without their sessions, the dashboard opens empty): `claude --version` or `codex --version`
 - 🎛️ **Orca** (optional; tasks, board and links between agents): `orca --help`
@@ -122,7 +123,7 @@ _Each column is a task state. Tap the image to enlarge._
 
 ## How to run
 
-There are five steps. Run one command at a time.
+There are six steps. Run one command at a time.
 
 > [!WARNING]
 > **Systems:** it has been used on Linux (WSL2). The commands in `package.json` use the shell syntax of Linux and macOS. macOS has not been tested. On Windows, use WSL; the regular Windows terminal does not understand these commands.
@@ -164,7 +165,33 @@ A line that starts with `added` and says how many packages went in. The number c
 - Network error: check your internet connection and run it again.
 - An `EBADENGINE` warning or a version error: update Node to 22.13 or newer.
 
-### 3. Read the sources 📥
+### 3. Choose where to save 💾
+
+The records are kept in a local **SQLite** database, on this computer, in the file `data/obs.db`. It is the only option. SQLite comes inside Node, so installing SQLite means having **Node 22.13 or newer**. The command below asks you to confirm this choice before the sources are read.
+
+```bash
+npm run onboarding
+```
+
+The command asks this question. It stays in Portuguese on purpose: the command shows the same messages whichever README you read.
+
+```text
+Os registros do painel ficam num banco SQLite local, neste computador, em data/obs.db (recomendado; é a única opção). Confirma? [s/N]
+```
+
+Answer `s` (yes). The command writes, reads it back and says `Pronto` (ready).
+
+**✅ What you should see**
+
+The first time, the command ends with `Pronto`. If there is already a database, it says `Já há registros` and changes nothing.
+
+If you already have `data/obs.db`, the command goes on without the question. If you set the `OBS_DB` variable, `ingest`, `start` and `dev` do not ask for this step. Nothing is deleted, moved or overwritten. `OBS_DB` changes where the file is kept.
+
+**🛠️ If you don't see it**
+
+- Node older than 22.13: install Node 22 with `nvm install 22 && nvm use 22`, or from https://nodejs.org. Then run `npm ci` and this step again. The command does not install anything by itself.
+
+### 4. Read the sources 📥
 
 ```bash
 npm run ingest
@@ -197,6 +224,7 @@ Your numbers will be different. `ignoradas` are lines the dashboard did not unde
 | `configuração inválida em ...: factory_repos` | The field named at the end has the wrong type. See the section Use other folders |
 | `No such built-in module: node:sqlite` | Node is too old. Update it |
 | All zeros | The folders have no sessions or the path is wrong. Check `claude_projects` and `codex_roots` in the section Use other folders |
+| `Falta escolher onde gravar os registros` | No database chosen yet: `ingest`, `start` and `dev` stop. Run `npm run onboarding` (step 3), answer `s` and try again |
 
 💡 **Want to see a full dashboard without using your data?** Generate the made-up sessions in a new folder and read only those. In step 5, repeat `OBS_CONFIG`, `OBS_DB` and `OBS_AGILE` in front of the command.
 
@@ -205,7 +233,7 @@ npx tsx tests/fixtures/make.ts /tmp/loja-aurora
 OBS_CONFIG=/tmp/loja-aurora/observatory.json OBS_DB=/tmp/loja-aurora/obs.db OBS_AGILE=/tmp/loja-aurora/agile npm run ingest
 ```
 
-### 4. Build 🧱
+### 5. Build 🧱
 
 ```bash
 npm run build
@@ -228,7 +256,7 @@ The time changes. Warnings along the way (`warnings`, `deprecated`, `agentUpgrad
 - `next: not found`: go back to step 2.
 - Out of memory or killed process: close other heavy programs and run it again.
 
-### 5. Open 🚀
+### 6. Open 🚀
 
 ```bash
 npm run start
@@ -335,7 +363,7 @@ The Kanban board says how many queue slots are taken and, for each free one, sin
 - 👀 **Read only.** The source files are opened to read, never to change.
 - 🏠 **Only on your computer.** The server listens on `127.0.0.1`.
 - 🙅 **No account and no telemetry.** The commands also turn off Next.js telemetry.
-- 💾 **What is stored:** the `data/obs.db` database (change it with `OBS_DB`), readable only by your user. It keeps excerpts of conversations and tool calls, plus folder paths. `npm run reconcile` writes `data/reconcile.json`.
+- 💾 **What is stored:** the `data/obs.db` database (change it with `OBS_DB`), readable only by your user. It keeps excerpts of conversations and tool calls, plus folder paths. `npm run reconcile` writes `data/reconcile.json`. `esperas.jsonl`, in the `OBS_AGILE` folder, keeps why each closed task took as long as it did (only numbers, times and fixed lists); `OBS_GRAVAR_ESPERAS=0` turns it off. `OBS_ESPERAS_CARGA` sets the machine load from which older tasks wait to be analysed (default `8`).
 - 🧽 **Cleanup before saving:** known keys and tokens, passwords in URLs or in `password` fields, private keys, CPF (Brazilian tax ID) and card numbers are replaced with `[REDIGIDO:...]`.
 
 The cleanup follows patterns and **is not a guarantee**. A secret in another format, a name or an email address can get through. Treat the `data/` folder as sensitive: do not send it or commit it.
@@ -394,6 +422,7 @@ The three-dot button, at the end of the bar, holds the pages that do not fit in 
 - 🔗 **Lineage**: where each table and column comes from, and how they connect.
 - 👁️ **Vigia**: what Vigia did, analyzed and proposed in the period, with the orders it watched, the cost of the calls and the proposals.
 - 🧪 **Simple Test**: ask a question through the current Factory flow and see the answer and timings.
+- 🎓 **Factory School**: the lesson on how a request becomes a delivery and a lesson for the next task.
 
 In the Simple Test, the **Full run** mode (the other is **Question**, the default) takes one word of 1 to 40 characters, with no spaces, through nine recorded steps: request, spec, automatic approval, plan, implementation, verification, evidence, simulated PR and simulated release. Nothing is opened or published. Two `claude-haiku-5-5` agents run without tools; time, tokens, calls and cost are measured, and what has no record shows as "no record". An HTML file is produced at the end. The history stays outside the repository, in `~/.local/state/agent-observatory/giro.jsonl`.
 
@@ -511,7 +540,7 @@ The factory follows this flow:
 
 _Based on material by Luan Moreno._
 
-**<!-- horas -->1,263.02<!-- /horas --> hours** of agent work, up to version <!-- versao -->0.7.72<!-- /versao --> (<!-- data -->2026-12-29<!-- /data -->).
+**<!-- horas -->1,456.98<!-- /horas --> hours** of agent work, up to version <!-- versao -->0.7.237<!-- /versao --> (<!-- data -->2026-12-30<!-- /data -->).
 
 How it is counted: the work of each agent of this factory, that is, the stretches with a usage signal, all added up; a wait of more than 10 min with no signal is left out. Agents that ran together each count, so the total is higher than the hours on the clock. The rule that decides whether an agent belongs to this factory is the same as in the Factories tab (the caller's factory comes first; without it, the repository's). These are not people's hours. It updates on its own with each new version (`npm run horas`).
 
@@ -569,8 +598,11 @@ Create a Software Engineering Technical Lead bot and ask it to study the reposit
 ```bash
 bash factory-toolkit/engines/task-spec/3.8.0/bin/taskspec demo
 npm ci
+npm run onboarding
 npm run dev
 ```
+
+You answer the `npm run onboarding` question yourself: type `s`. The bot does not answer it for you.
 
 The package includes an MIT license for original content, 122/122 lessons and 444 of 522 agents; 78 were excluded during curation. Provenance and third-party licenses are in `factory-toolkit/ORIGEM.md` and `LICENCAS-DE-TERCEIROS.md`. Task-spec 3.8.0 is bundled at `factory-toolkit/engines/task-spec/3.8.0/`; its executable is `bin/taskspec`. The agent inventory is `factory-toolkit/agentes/INVENTARIO.md`; CVG is included as a versioned snapshot. Bash, Python 3, Git and ShellCheck are explicit workflow tools. This Factory is a prototype: lessons came from specific requests and were refined during runs. Sometimes the SUPERVISOR worked without a specialist. Fictional example only: estimated cost US$ 9.87 versus fictional actual result US$ 12.34; neither number is measured project data.
 

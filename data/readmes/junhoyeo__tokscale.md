@@ -99,6 +99,7 @@
 | <img width="48px" src="https://github.com/user-attachments/assets/7246e920-f3f8-4b6e-847e-030ae04e86c2" alt="Gajae-Code" /> | [gajae-code (gjc)](https://github.com/Yeachan-Heo/gajae-code) | `~/.gjc/agent/sessions/` (override via `GJC_CODING_AGENT_DIR`, `GJC_CONFIG_DIR`, `PI_CONFIG_DIR`; `$XDG_DATA_HOME/gjc/sessions/` on Linux/macOS) |
 | <img width="48px" src=".github/assets/client-cherrystudio.png" alt="Cherry Studio" /> | [Cherry Studio](https://cherry-ai.com/) | `%APPDATA%\CherryStudio\Data\Agents\.claude\projects\*.jsonl` and legacy `%APPDATA%\CherryStudio\.claude\projects\*.jsonl` (macOS: `~/Library/Application Support/CherryStudio/Data/Agents/.claude/projects/`; Linux: `$XDG_CONFIG_HOME/CherryStudio/Data/Agents/.claude/projects/`; Agent / Claude Code mode transcripts; V2 root preferred, legacy keeps untransferred history) plus the chat ledger at `%APPDATA%\CherryStudio\Data\cherrystudio.sqlite` (macOS: `~/Library/Application Support/CherryStudio/Data/cherrystudio.sqlite`; Linux: `$XDG_CONFIG_HOME/CherryStudio/Data/cherrystudio.sqlite`; `ai_usage_record` rows for the built-in chat and assistant surfaces, which write no transcript; Agent-mode rows in that table are skipped because the transcripts already report them, and both ledgers count toward the same client) |
 | <img width="48px" src="https://github.com/lmstudio-ai.png" alt="LM Studio" /> | [LM Studio](https://lmstudio.ai/) | `~/.lmstudio/server-logs/**/*.log` (`LM_STUDIO_HOME` supported; Chat Completions and Responses API final-response usage only; prompts and responses are not retained; local inference cost is $0) |
+| <img width="48px" src="https://github.com/vllm-project.png" alt="vLLM" /> | [vLLM](https://docs.vllm.ai/) | `~/.vllm/usage/**/*.jsonl` (`VLLM_USAGE_HOME`). User-created Chat Completions receipts ([format](docs/vllm-usage.md)). Unfiltered local reports can double-count requests also logged by OpenCode or another client. Default `submit` and `autosubmit` exclude vLLM. Use `--client vllm` to submit only requests not already covered by another client. |
 | <img width="48px" src="https://github.com/unslothai.png" alt="Unsloth Studio" /> | [Unsloth Studio](https://github.com/unslothai/unsloth) | `$UNSLOTH_STUDIO_HOME/studio.db` (fallback: `~/.unsloth/studio/studio.db`; exact internal-chat and authenticated API inference usage; message content is not read; training metrics are excluded; local inference cost is $0) |
 | <img width="48px" src=".github/assets/client-hindsight.png" alt="Hindsight" /> | [Hindsight](https://github.com/vectorize-io/hindsight) | `$HINDSIGHT_HOME/usage/*.jsonl` (fallback: `~/.hindsight/usage/*.jsonl`; populated via `tokscale hindsight sync`) |
 | <img width="48px" src=".github/assets/client-jcode.png" alt="Jcode" /> | [Jcode](https://github.com/1jehuang/jcode) | `~/.jcode/sessions/session_*.json` + `session_*.journal.jsonl` sidecars (override via `JCODE_HOME`) |
@@ -128,6 +129,7 @@
 | <img width="48px" src=".github/assets/client-droid.png" alt="Factory Cloud" /> | [Factory Cloud](https://factory.ai) | `~/.config/tokscale/factory-cloud-cache/usage.json` (`tokscale factory-cloud sync`; BYOK analytics need an Enterprise Manager/Owner key, subscription consumption only a signed-in Droid CLI) |
 | <img width="48px" src="packages/frontend/public/assets/v2/agents/raven.png" alt="Raven" /> | [Raven](https://github.com/EverMind-AI/Raven) | `~/.raven/telemetry/usage-*.jsonl` (`$RAVEN_HOME/telemetry/` when set; usage from `openai_api` HTTP sub-agents is not counted until Raven marks delegated rows) |
 | <img width="48px" src=".github/assets/client-empryo.png" alt="Empryo" /> | [Empryo](https://empryo.com) | Unix: `~/.empryo/usage/usage-<YYYY-MM>.jsonl` (an absolute `$EMPRYO_HOME` replaces `~`). Windows: `%LOCALAPPDATA%\Empryo\usage\usage-<YYYY-MM>.jsonl` (fallback: `%USERPROFILE%\AppData\Local\Empryo\usage\`). |
+| <img width="48px" src=".github/assets/client-codeaf.png" alt="Code AF" /> | [Code AF](https://github.com/Agent-Field/codeaf) | `~/.codeaf/v3/usage.jsonl` (override the root via `$CODEAF_HOME`; Windows: `%USERPROFILE%\.codeaf\v3\usage.jsonl`) |
 
 Get real-time pricing calculations using [🚅 LiteLLM's pricing data](https://github.com/BerriAI/litellm), with support for tiered pricing models and cache token discounts.
 
@@ -159,6 +161,7 @@ In the age of AI-assisted development, **tokens are the new energy**. They power
     - [Submitting usage with missing prices](#submitting-usage-with-missing-prices)
   - [Import historical usage](#import-historical-usage)
   - [Autosubmit](#autosubmit)
+  - [Serve](#serve)
   - [Cursor IDE Commands](#cursor-ide-commands)
   - [Antigravity Commands](#antigravity-commands)
   - [Trae Commands](#trae-commands)
@@ -202,7 +205,7 @@ In the age of AI-assisted development, **tokens are the new energy**. They power
   - GitHub-style contribution graph with configurable color themes
   - Real-time filtering and sorting
   - Zero flicker rendering
-- **Multi-platform support** - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, and Factory Cloud
+- **Multi-platform support** - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, Factory Cloud, and Code AF
 - **Real-time pricing** - Fetches current pricing from LiteLLM with 1-hour disk cache; automatic OpenRouter fallback and Cursor model pricing for newly released models
 - **Detailed breakdowns** - Input, output, cache read/write, and reasoning token tracking
 - **Native Rust core** - All parsing and aggregation done in Rust for 10x faster processing
@@ -294,6 +297,8 @@ tokscale monthly --json            # Monthly breakdown as JSON
 tokscale models --json > report.json   # Save to file
 tokscale sessions --json --today    # Sessions with project, model, tokens, cost and active window
 ```
+
+For OpenCode, `tokscale models --json` reports output and reasoning separately. If `totalOutput` is 1,400 and `totalReasoning` is 600, the two add up to 2,000 tokens. The top-level `totalReasoning` already sums the `reasoning` values in `entries`. Adding those rows again would double-count reasoning.
 
 ### TUI Features
 
@@ -469,7 +474,7 @@ tokscale --client synthetic
 tokscale --client opencode,claude --week --json
 ```
 
-Possible values: `opencode`, `claude`, `codex`, `copilot`, `gemini`, `cursor`, `amp`, `codebuff`, `droid`, `openclaw`, `hermes`, `pi`, `prime-agent`, `kimchi`, `kimi`, `qwen`, `roocode`, `kilocode`, `kilo`, `mux`, `crush`, `goose`, `antigravity`, `antigravity-cli`, `antigravity-extension`, `zed`, `kiro`, `trae`, `warp`, `cline`, `gjc`, `grok`, `jcode`, `micode`, `micode-desktop`, `commandcode`, `junie`, `zcode`, `opencodereview`, `codebuddy`, `augment`, `synthetic`, `cherrystudio`, `lmstudio`, `unsloth`, `hindsight`, `muse`, `aside`, `vibe`, `proma`, `bb`, `qoder`, `capy`, `devin-cloud`, `factory-cloud`, `raven`.
+Possible values: `opencode`, `claude`, `codex`, `copilot`, `gemini`, `cursor`, `amp`, `codebuff`, `droid`, `openclaw`, `hermes`, `pi`, `prime-agent`, `kimchi`, `kimi`, `qwen`, `roocode`, `kilocode`, `kilo`, `mux`, `crush`, `goose`, `antigravity`, `antigravity-cli`, `antigravity-extension`, `zed`, `kiro`, `trae`, `warp`, `cline`, `gjc`, `grok`, `jcode`, `micode`, `micode-desktop`, `commandcode`, `junie`, `zcode`, `opencodereview`, `codebuddy`, `augment`, `synthetic`, `cherrystudio`, `lmstudio`, `unsloth`, `hindsight`, `muse`, `aside`, `vibe`, `proma`, `bb`, `qoder`, `capy`, `devin-cloud`, `factory-cloud`, `raven`, `codeaf`, `vllm`.
 
 > **Breaking change (v4.0.0):** The per-client boolean flags (`--opencode`, `--claude`, `--codex`, etc.) have been removed and now error. Use the canonical `--client`/`-c` flag instead — e.g. `tokscale --client opencode,claude`.
 
@@ -701,11 +706,27 @@ For Amp, `submit` and autosubmit allow up to 60 seconds for a refresh. Interacti
 
 On macOS, enable autosubmit from a shell that can run `amp`. The LaunchAgent includes that executable’s directory, the standard Homebrew directories, and `~/.local/bin` in its search path. If you move Amp or change Node versions, rerun `tokscale autosubmit enable` with your existing options.
 
+### Serve
+
+Share your usage with a phone or another device you pair, directly from your computer. Nothing is uploaded, and no Tokscale account is needed.
+
+```bash
+# Pair a phone over Tailscale or your home network
+tokscale serve --qr
+
+# Keep sharing in the background, also after a restart
+tokscale serve enable --qr
+tokscale serve status
+tokscale serve disable
+```
+
+The server is read-only, needs its own access token, and accepts only loopback, private network, and Tailscale addresses. See [Serve](docs/serve.md) for options, background sharing, HTTPS, and the routes a client can use.
+
 ### Cursor IDE Commands
 
 Cursor IDE support uses Cursor's account usage and billing APIs. Tokscale caches usage at `~/.config/tokscale/cursor-cache/usage.json` (or `${TOKSCALE_CONFIG_DIR}/cursor-cache/` when overridden) for the active account and `usage.account-<sha256-of-exact-account-id>.json` for each other account, with verified ownership metadata. Unmarked legacy JSON/CSV caches are preserved in `cursor-cache/archive/` before sync or an account change; see the migration details below. Tokscale does not parse local Cursor Agent CLI state under `~/.cursor`, and it does not treat the desktop SQLite DB as a usage ledger.
 
-When the Cursor desktop app is installed and signed in, reports, submit, and wrapped can import `cursorAuth/accessToken` from `state.vscdb` when no Cursor login is saved yet. Wrapped only does this when Cursor is included in the requested clients. Reports skip syncing while the usage cache is fresh. Whenever a sync runs, including explicit `tokscale cursor sync`, it refreshes the desktop token when available and can switch the active account to that desktop login. A saved login remains usable when no desktop session is available.
+When the Cursor desktop app is installed and signed in, reports, submit, and wrapped can import `cursorAuth/accessToken` from `state.vscdb` when no Cursor login is saved yet. Wrapped only does this when Cursor is included in the requested clients. Reports skip syncing while the usage cache is fresh. When sync detects a different desktop session, it validates the replacement before switching accounts or overwriting a saved login. If the desktop session expires, is rejected, or cannot be verified, sync keeps the saved login.
 
 Setup (desktop auto-login):
 
@@ -794,6 +815,8 @@ Incomplete explicit backfills store the requested bounds in `cursorBillingV2.pen
 `tokscale cursor sync` exits nonzero on a failed or incomplete sync, including with `--json`. In the JSON result, `synced` means at least one cache was written and `rows` counts events in the updated caches. Check `error` for accounts or date ranges that still need attention.
 
 Until the report includes V2 rows, Tokscale can still refresh legacy usage when V2 is unavailable, a V2 request fails, or V2 returns no rows or only pending overlaps. An inspected empty V2 window records coverage but does not replace legacy usage. Once reportable V2 rows exist, regular sync no longer refreshes the legacy feed while the reportable cache is nonempty. If V2 then fails before any window completes, the existing cache and coverage are kept without a legacy fallback. Billing V2 does not guarantee complete coverage across both feeds.
+
+Cursor answers `availability=missing_team_id` when it has no billing team to read. Tokscale then reads the account's plan information and team list, and if the account has no billing team, the warning says that this is why the Billing V2 rows are missing. Usage keeps coming from the legacy endpoint, the sync still exits nonzero, and the requested backfill stays pending.
 
 ### Antigravity Commands
 
@@ -1136,9 +1159,18 @@ Historical submitted day rows are monotonic, so re-keying prior usage would
 permanently double count it. Relocating a device requires a server
 resync/replacement transition before choosing a different bucket timezone.
 
-Existing installs are unaffected until they pin, and the run that pins reports
-exactly what it would have reported anyway: the zone recorded is the one the
-machine was already using.
+`submit` and `autosubmit` include the pinned IANA name in `scanScope.bucketTimezone`.
+Check it with `tokscale config get timezone` or `tokscale submit --dry-run`.
+The server remembers the first declared zone for each device. If a later scan
+reports a different zone or explicitly reports an unpinned local clock, the
+server rejects the submission (HTTP 409) before updating any usage. Restore the
+original `scanner.bucketTimezone` in that device's `settings.json` and retry.
+Do not create a new device ID to work around a conflict: the same logs would
+then count on both devices.
+
+Older clients that omit the field remain compatible but cannot detect a zone
+conflict. Imported aggregates and device-less runs do not establish a pin.
+The guard does not change public display preferences or rewrite existing history.
 
 Use `scanner.extraScanPaths` for persistent extra roots such as project-level `.codex` directories or imported Gemini/OpenClaw histories. Tokscale automatically discovers Hermes profile databases under `$HERMES_HOME/profiles/*/state.db` (or `~/.hermes/profiles/*/state.db` when `HERMES_HOME` is unset). Use `scanner.extraScanPaths.hermes` only for non-standard Hermes profile locations; entries may point at a profile directory containing `state.db` or directly at a `state.db` file. For an OmO Native agent directory outside `~/.omo/agent`, add it to `scanner.extraScanPaths.senpi`; the entry may point at the agent directory or its `sessions/` directory (see [Senpi (OmO Native)](#senpi-omo-native)). Tokscale merges these paths with the default scan roots on every run and deduplicates overlapping roots by canonical path.
 
@@ -1164,6 +1196,7 @@ The regenerable CLI/TUI/pricing/Wrapped caches now live under `~/.config/tokscal
 
 - `tui-data-cache.json` — TUI startup cache
 - `source-message-cache-v2/` + `source-message-cache.lock` — sharded source-message cache + lock file
+- `serve/` — the same two for `tokscale serve`, which keeps its own copy
 - `pricing-litellm.json` / `pricing-openrouter.json` — pricing caches
 - `opencode-migration.json` — OpenCode migration record
 - `fonts/` and `images/` — Wrapped asset caches
@@ -1282,60 +1315,4 @@ All surfaces share the `mcode` client. The runtime does not label the originatin
 
 Tokscale uses the model, provider, timestamp and four usage buckets on each assistant call. It follows the active history's snapshot chain and skips an inconsistent session until a later scan. A legacy `snapshot.json` is used only when active history is absent. Ledger-only events and unreachable snapshots are excluded.
 
-When a capture and a session share a turn ID, matching bucket totals let Tokscale keep individual calls and mark them as headless. If any bucket differs, the capture wins for that turn. Legacy calls without turn IDs are skipped when the same session has a capture.
-
-## Frontend Visualization
-
-The frontend provides a GitHub-style contribution graph visualization:
-
-### Features
-
-- **2D View**: Classic GitHub contribution calendar
-- **3D View**: Isometric 3D contribution graph with height based on token usage
-- **Multiple color palettes**: GitHub, GitLab, Halloween, Winter, and more
-- **3-way theme toggle**: Light / Dark / System (follows OS preference)
-- **GitHub Primer design**: Uses GitHub's official color system
-- **Interactive tooltips**: Hover for detailed daily breakdowns
-- **Day breakdown panel**: Click to see per-source and per-model details
-- **Year filtering**: Navigate between years
-- **Source filtering**: Filter by platform (OpenCode, Claude, Codex, MiniMax Code, Copilot, Cursor, Gemini, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Prime Agent, Kimi, Qwen, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth, Hindsight, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, Factory Cloud)
-- **Stats panel**: Total cost, tokens, active days, streaks
-- **FOUC prevention**: Theme applied before React hydrates (no flash)
-
-### Running the Frontend
-
-```bash
-# From the repository root
-bun install
-bun run dev:frontend
-```
-
-Open [http://localhost:3000](http://localhost:3000) to access the social platform.
-
-## Social Platform
-
-Tokscale includes a social platform where you can share your usage data and compete with other developers.
-
-### Features
-
-- **Leaderboard** - See who's using the most tokens across all platforms
-- **User Profiles** - Public profiles with contribution graphs and statistics
-- **Period Filtering** - View stats for all time, this month, or this week
-- **GitHub Integration** - Login with your GitHub account
-- **Local Viewer** - View your data privately without submitting
-
-### GitHub Profile Embed Widget
-
-You can embed your public Tokscale stats directly in your GitHub profile README:
-
-```md
-[![Tokscale Stats](https://tokscale.ai/api/embed/<username>/svg)](https://tokscale.ai/u/<username>)
-```
-
-Replace `<username>` with your GitHub username. With no query parameters this
-renders the default `classic` card; append any of the parameters below to
-customize the design.
-
-| Parameter | Values | Effect |
-| --- | --- | --- |
-| `template` | `classic` (default) · `minimal` · `terminal` · `graph` · `orbit` · `vitals` · `blue
+When a capture and a session share a turn ID, matching bucket totals let Tokscale keep individual calls and mark them as headless. If any bucket differs, the capture wins for that tu

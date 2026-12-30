@@ -42,12 +42,14 @@ Compared [Hermes Desktop 1.0.0](https://hermes-assets.nousresearch.com/releases/
 | macOS (Apple Silicon) | `Mercury-macOS.dmg` | `Mercury-macOS.zip` |
 | Linux (x86_64) | `Mercury-linux-amd64.deb` | `Mercury-linux-x86_64.tar.gz` |
 
+On Debian or Ubuntu x86_64, choose the smaller `.deb` for a system install with dependencies managed by APT. Choose the tar archive for a per-user installation or an existing archive installer. [Linux download and update options](docs/configuration-reference.md#choose-a-linux-download)
+
 On macOS, use the DMG to install `Mercury.app` alongside `Hermes.app`. The legacy ZIP uses the old app name. [Upgrade and recovery guide](docs/local-runtime.md#upgrade-an-existing-installation)
 
 ## Docs
 
 - **Getting started:** [First chat](docs/first-chat.md) · [Move from Hermes](docs/migrate-to-mercury.md) · [Local voice](docs/native-voice.md)
-- **Compatibility:** [Feature parity](FEATURE_PARITY.md) · [Current limits](docs/limits.md)
+- **Compatibility:** [Feature parity](FEATURE_PARITY.md), [Current limits](docs/limits.md), [Public interface inventory and proposed policy](docs/public-compatibility.md)
 - **Setup and operation:** [Local runtime and recovery](docs/local-runtime.md) · [Gateway reference](crates/gateway/README.md) · [Full documentation](docs/INDEX.md)
 
 <a name="about-the-downloads"></a>
@@ -74,6 +76,10 @@ On macOS, use the DMG to install `Mercury.app` alongside `Hermes.app`. The legac
 <a name="catalog-plugin-provenance"></a>
 
 [Python plugins and catalog policy](docs/configuration-reference.md#python-plugins)
+
+## Terminal chat
+
+Run `mercury-cli` or `mercury-cli chat` in a terminal to open the full-screen Rust interface. Type `/` to find commands from the current profile, including plugin commands. Chat, approvals and plugins use the same native gateway as Desktop. See the [terminal guide](crates/terminal/README.md) for installation, keyboard shortcuts and scripting. Use `mercury-cli setup` to select a provider and create the optional `mercury` shortcut when the name is free.
 
 ## Build from source
 

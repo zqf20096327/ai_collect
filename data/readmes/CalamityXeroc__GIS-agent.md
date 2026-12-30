@@ -2,7 +2,7 @@
 
 # GIS Task CLI (GISagent)
 
-面向 **OpenGeo 零授权地理栈（Windows / Linux / macOS）** 与 **ArcGIS Pro（Windows 可选商业后端）** 的通用 GIS 任务求解平台（Harness v2，当前版本 `v0.9.0`）。
+面向 **OpenGeo 零授权地理栈（Windows / Linux / macOS）** 与 **ArcGIS Pro（Windows 可选商业后端）** 的通用 GIS 任务求解平台（Harness v2，当前版本 `v0.9.1`）。
 
 - **对比在线地图 API 包装器**：零 API Key 离线运行，内置执行前空间数据体检（模块 A）与物理守恒/血缘溯源硬门禁（模块 B），而非薄封装外部地图接口。
 - **对比桌面 QGIS 桥接类 MCP**：无需安装桌面 GIS 软件，MCP 服务端严格限定 6 个受控工具且绝不暴露裸 `execute_code`，全部文件读写锁定在 workspace 沙箱内。
@@ -17,25 +17,25 @@
 
 ```powershell
 # 1. 一条命令离线首跑：生成 9 个模拟行政片区、运行模块 A/B 审计并产出离线「成果包.html」与「溯源卡.html」
-giscli demo --workspace ./demo_ws --no-browser --no-pdf
+gis demo --workspace ./demo_ws --no-browser --no-pdf
 
 # 2. 双轨环境自检（OpenGeo 零授权栈 + 可选 ArcGIS Pro + 10 项核心依赖含 httpx + llm_config 提示）
-giscli doctor
+gis doctor
 
 # 3. 独立轻量 MCP Server（Dual-Era 2026-07-28，6 个受控工具，零 execute_code）
 gisagent-mcp --version
 gisagent-mcp --workspace ./demo_ws
 # 或使用 uvx 启动：
-# uvx --from "gis-task-cli==0.9.0" gisagent-mcp --workspace ./demo_ws
+# uvx --from "gis-task-cli==0.9.1" gisagent-mcp --workspace ./demo_ws
 
 # 4. 一键生成 / 写入 7 个主流 MCP 客户端配置（加 --dry-run 预览不落盘）
 # 支持：claude / claude-code / claude-desktop / cursor / codex（TOML）/ vscode-copilot / devin
-giscli mcp install claude-desktop --workspace ./demo_ws --dry-run
-giscli mcp install claude-code --workspace ./demo_ws --dry-run
-giscli mcp install cursor --workspace ./demo_ws --dry-run
-giscli mcp install codex --workspace ./demo_ws --dry-run
-giscli mcp install vscode-copilot --workspace ./demo_ws --dry-run
-giscli mcp install devin --workspace ./demo_ws --dry-run
+gis mcp install claude-desktop --workspace ./demo_ws --dry-run
+gis mcp install claude-code --workspace ./demo_ws --dry-run
+gis mcp install cursor --workspace ./demo_ws --dry-run
+gis mcp install codex --workspace ./demo_ws --dry-run
+gis mcp install vscode-copilot --workspace ./demo_ws --dry-run
+gis mcp install devin --workspace ./demo_ws --dry-run
 ```
 
 客户端配置参考片段（JSON 系适用于 Claude Desktop / Claude Code / Cursor / VS Code Copilot / Devin；Codex 使用 `~/.codex/config.toml`）：
@@ -101,7 +101,7 @@ src/gis_cli/
 ├── skills/              # SKILL.md 技能（渐进披露，run_skill 读全文）
 ├── packs/               # 统一扩展包格式（gispack：配方 + 模板 + SKILL.md 静态门禁与安装卸载）
 ├── mcp/                 # 纯标准库 stdio MCP Server（6 个受控工具）与外部只读 MCP Client
-└── agent/               # CLI 入口（chat / loop / mcp / pack / doctor / web / init / resume-run / distill / reload-skills / benchmark-models）
+└── agent/               # CLI 入口（gis / -p / demo / mcp / pack / doctor / web / init / resume-run / distill / reload-skills / benchmark-models）
 ```
 
 Web 控制台前端是独立的 `web/` 工程（Vite + React + MapLibre）：
@@ -134,7 +134,7 @@ web/
 - **零授权全链路可运行**：Windows / Linux / macOS 无需 ArcGIS Pro 授权即可通过 OpenGeo 地理栈跑通数据处理、19 个专家原语、无头出版级制图、合规提示、离线成果包与 Web 工作台；ArcGIS Pro 为可选商业后端
 - **分层工具面（P1-0 瘦身）**：全量内置 **22 个工具**；默认启用 `slim` 精简核心面并按工作区特征条件挂入工具，大幅压低首轮提示词与 schema 占用，可通过 `GIS_AGENT_TOOL_SURFACE=full` 或配置 `engine.tool_surface = "full"` 一键切换全量面
 - **有界与可验证**：轮次、诊断次数、修复次数、单步超时与整跑截止时间均有硬上限；验收不通过就不算完成（`completed` ≠ 过验收）
-- **可归因与可恢复**：每次 run 均落盘 trace、`provenance.json` 与 `model_proof`，`scripts/latency_report.py --cost` 看耗时与用量；`ask_user` 暂停或中断后可通过 `resume()` / `giscli resume-run` 续跑
+- **可归因与可恢复**：每次 run 均落盘 trace、`provenance.json` 与 `model_proof`，`scripts/latency_report.py --cost` 看耗时与用量；`ask_user` 暂停或中断后可通过 `resume()` / `gis resume-run` 续跑
 
 ## 当前已实现能力
 
@@ -154,7 +154,7 @@ web/
 - `standard`（**A 道**，默认）：主力薄输入档，`best_of_n=1`、`reasoning_effort=low`、不启用反证与异构 Critic，适合日常高效求解与同算力公平对照
 - `verified_single`（**B 道**）：与 A 道同算力（`best_of_n=1`、`reasoning_effort=low`），在 `finish` 验收链启用确定性反证（`refutation=True`），不额外增加模型并发开销
 - `high_assurance`（**C 道**）：高保障档，`best_of_n=4`、`reasoning_effort=max`，启用多路径 TTC 调度（`TTCScheduler`）、确定性反证与异构 Critic（`hetero_critic=True`），最多 3 轮制图重绘
-- 可通过 `giscli loop "..." --profile <档位>`、`giscli chat --profile <档位>`、环境变量 `GIS_AGENT_PROFILE` 或 `config/llm_config.json` 中 `engine.profile` 指定；每次运行均记录 `model_proof` 供审计
+- 可通过 `gis -p "..." --profile <档位>`、`gis --profile <档位>`、环境变量 `GIS_AGENT_PROFILE` 或 `config/llm_config.json` 中 `engine.profile` 指定；每次运行均记录 `model_proof` 供审计
 
 **工具面分层与零授权全链路**
 - 全量内置 **22 个工具**：`execute_code`、`catalog_query`、`read_file`、`read_document`、`view_image`、`list_recipes`、`run_recipe`、`run_primitive`、`create_map`、`verify_outputs`、`update_tasklist`、`finish`、`ask_user`、`web_search`、`run_skill`、`map_design`、`check_map_project`、`list_templates`、`run_template`、`delegate`、`assertion_check`、`review_result`
@@ -185,7 +185,7 @@ web/
   - **已去 ArcPy 化的 3 大双后端民生模板（`[arcpy, gdal]`）**：`elderly_care_coverage`（社区适老化覆盖）、`green_space_equity`（绿地人均公平性）、`public_service_value_rank`（公共服务价值排序）
   - **基于模块 C + 模块 D 的 3 大零授权垂直产业模板（`[gdal]`）**：`urban_flood_watershed`（城市内涝与流域汇水分析）、`fifteen_min_accessibility`（公共设施 15 分钟 3D 真实路网可达性与 E2SFCA 守恒）、`farmland_change_conservation`（两期耕地/生态红线分类对齐与占补守恒台账），均内置无头出版级专题图（H1–H14 硬门禁）与 `.spec.json`/`.compliance.json` 边车
   - **其余模板**：2 个机制示例模板（`demo_project_then_buffer` `[arcpy, gdal]`、`demo_project_then_zonal` `[arcpy]`）与 3 个 ArcPy/APRX 专属评价模板（`map_quality_eval`、`city_hotspot_aggregate`、`census_indicator_similarity`）
-- 配方沉淀：`giscli distill` 把一次成功运行泛化成候选配方（静态门禁 → 回放验证 → 采纳入库），
+- 配方沉淀：`gis distill` 把一次成功运行泛化成候选配方（静态门禁 → 回放验证 → 采纳入库），
   采纳后下次启动自动加载并回流进 prompt；UI 里 `/distill` 同样可用
 - SKILL.md 技能：启动只注入名字+描述，`run_skill` 读全文（渐进披露）
 
@@ -212,7 +212,7 @@ web/
 - **无 Pro 并行子代理（`delegate` `subtasks`）**：`SubAgentRunner` 在 `FastGeoRunner` / `DualEngineRunner(fast_geo)` 路径下为每个并发子任务分配独立 `FastGeoRunner` 子进程、`state_dir` 与 `RunRecorder`（零交叉污染，结束后必 `shutdown()`）；ArcPy 路径自动安全降级为顺序执行并标注 `sequential_arcpy_safe`
 
 **界面与工程**
-- 交互式终端：转录 / 状态行 / 输入框 / `@` 文件补全 / `/` 命令 / Esc 中断
+- 交互式终端：紧凑 Markdown 渲染与 8 套主题（`/theme` 切换，无色/GBK 终端自动去符号并保护文件名/标识符）、`Shift+Tab` 动态思考档位（按模型实际能力循环，底栏徽标与输入框边框变色、无文字提示）、`Alt+P` 只读 Plan 模式（`[s]` 确认后切回执行）、常驻会话 Loop（`/new` 显式开新会话，保 KV Prefix Cache 与 Python/ArcPy 内核变量）、60% 自动上下文压缩与 `/compact [保留重点]`、底栏富样式分段与上下文 40%/55%/60% 阶梯变色、运行动画行/状态栏零重复、`@` 文件补全、`/` 命令、Esc 中断
 - 运行中再输入 = 排队，本轮结束自动合并继续
 - 会话可续（`--continue` / `--resume`）、导出 Markdown
 
@@ -238,9 +238,9 @@ web/
 **常见问题**：
 - ✅ **"你好，你可以做什么"** → 得到友好的中文功能介绍
 - ❌ **返回英文工具列表** → 说明意图识别有误，已在最新版修复
-- 💡 **如遇问题**：先跑 `giscli doctor` 看自检输出，命令行选项见 `giscli --help`
+- 💡 **如遇问题**：先跑 `gis doctor` 看自检输出，命令行选项见 `gis --help`
 
-### 方式一：装一次，之后在任何目录都能用 `giscli`（推荐）
+### 方式一：装一次，之后在任何目录都能用 `gis`（推荐）
 
 前置：**Python ≥ 3.10**（不需要管理员权限），**在仓库根目录下执行**。
 **无 ArcGIS Pro 也可全链路运行**：加上 `--geo` 一键在仓库根建置独立零授权地理栈 `.venv-geo`（或在 Linux / macOS / Windows 虚拟环境中 `pip install -e ".[primitives,cartography]"`），即可跑通 FastGeo + 模块 C 专家原语 + 模块 D 无头出版级制图 + 合规提示 + 离线成果包 + Web 工作台；ArcGIS Pro 为可选商业后端（仅 `.aprx` 与 ArcPy 专属配方需要）。
@@ -256,37 +256,37 @@ python install.py --geo --geo-profile full
 python install.py
 
 # 新开一个终端窗口（PATH 才会生效）
-giscli --help
-giscli doctor
-giscli chat --workspace .\workspace
+gis --help
+gis doctor
+gis --workspace .\workspace
 ```
 
-- `install.py` 支持 `--geo`（`--geo-profile minimal|full`，默认 `minimal` 安装 `.[gdal,cartography]`，`full` 安装 `.[primitives,cartography]`）、`--pip-index-url` 与 `--dry-run`；重复跑只更新 shim 内容，不会重复追加 PATH。
-- cmd / PowerShell / **Git Bash** / **Linux & macOS** 里都能敲 `giscli`：三份 shim 由同一个模板生成（Windows 落在 `%LOCALAPPDATA%\Programs\giscli`，Linux/macOS 落在 `~/.local/bin`，自动切换 `PYTHONPATH` 分隔符），统一转给 `gis_cli.boot`（优先发现 Pro Python，无 Pro 时自动回退 `.venv-geo` 或当前解释器）。
+- `install.py` 支持 `--geo`（`--geo-profile minimal|full`，默认 `minimal` 安装 `.[gdal,cartography]`，`full` 安装 `.[primitives,cartography]`）、`--pip-index-url` 与 `--dry-run`；重复跑只更新 shim 内容，不会重复追加 PATH，并自动清理旧的 `giscli` shim。
+- cmd / PowerShell / **Git Bash** / **Linux & macOS** 里都能敲 `gis`：三份 shim 由同一个模板生成（Windows 落在 `%LOCALAPPDATA%\Programs\gis`，Linux/macOS 落在 `~/.local/bin`，自动切换 `PYTHONPATH` 分隔符），统一转给 `gis_cli.boot`（优先发现 Pro Python，无 Pro 时自动回退 `.venv-geo` 或当前解释器）。
 - 撤销 Windows 用户级 PATH：`python scripts/install_shim.py --remove --scripts-dir "<目录>"`，目录抄 `install.py`
   结尾打印的那行字面路径（cmd / PowerShell / Git Bash 通用）。cmd 里也可写
-  `"%LOCALAPPDATA%\Programs\giscli"`，PowerShell 写 `"$env:LOCALAPPDATA\Programs\giscli"`——
+  `"%LOCALAPPDATA%\Programs\gis"`，PowerShell 写 `"$env:LOCALAPPDATA\Programs\gis"`——
   `%LOCALAPPDATA%` 只有 cmd 会展开。
   （`--scripts-dir` 不能省：缺省值是 `scripts\` 自己，删的就不是这次装进去的那一条）。
 
-#### 双轨环境自检（`giscli doctor`）
+#### 双轨环境自检（`gis doctor`）
 
 ```powershell
 # 双轨体检：OpenGeo 零授权栈 + 可选 ArcGIS Pro / arcpy + 核心依赖 / pyproj / web / src / 工作空间 / token
-giscli doctor
+gis doctor
 
 # 加 --deep 额外跑一次 ArcPy 持久内核启动检查（约 20 秒）
-giscli doctor --deep
+gis doctor --deep
 
 # 机器可读 JSON 输出（CI / 脚本集成）
-giscli doctor --json
+gis doctor --json
 
 # 仅 ArcGIS Pro 轨道缺核心包时，把本包装进探测到的 arcgispro-py3 并重检
-giscli doctor --fix-install
+gis doctor --fix-install
 ```
 
 **双轨退出码语义**：
-- `0`：全部 `pass`/`warn`（含**无 ArcGIS Pro 但 OpenGeo 地理栈 + 9 个核心依赖均就绪**的零授权机器，此时 `pro_installed` 记为 `warn`、`arcpy_importable`/`pro_version` 记为 `skip`）；
+- `0`：全部 `pass`/`warn`（含**无 ArcGIS Pro 但 OpenGeo 地理栈 + 核心依赖均就绪**的零授权机器，此时 `pro_installed` 记为 `warn`、`arcpy_importable`/`pro_version` 记为 `skip`）；
 - `1`：存在 `fail` 项（如既无 Pro 又无可用 OpenGeo，或核心依赖缺失）；
 - `2`：`doctor` 自身执行异常。
 
@@ -296,13 +296,16 @@ giscli doctor --fix-install
 
 ```powershell
 # 启动 Agent 交互式会话（默认 standard 车道 + slim 工具面）
-giscli chat --workspace .\workspace
+gis --workspace .\workspace
+
+# 带首条任务直接进入交互
+gis "统计输入图层要素数量" --workspace .\workspace
 
 # 指定三车道算力与质量档位（standard / verified_single / high_assurance）
-giscli chat --workspace .\workspace --profile verified_single
+gis --workspace .\workspace --profile verified_single
 
 # 接续上一次会话
-giscli chat --continue
+gis --continue
 
 # 示例对话：
 # > 你好，你可以做什么？
@@ -315,9 +318,27 @@ giscli chat --continue
 # Agent 将引导你完成专题图制作流程
 ```
 
-> 启动时会在后台自动拉起 Web 控制台（`pythonw` 无窗口、单实例、日志在 `workspace/.gis_agent/web.log`），地址见启动输出里的 `控制台: http://127.0.0.1:8760/?token=…` 一行；`GIS_NO_WEB=1` 或 `--no-web` 可关掉，`giscli web --stop` 停止后台面板（自己手动 `giscli web` 起的实例同样会落 `workspace/.gis_agent/web.pid`，`--stop` 一样能停）。
+> 启动时会在后台自动拉起 Web 控制台（`pythonw` 无窗口、单实例、日志在 `workspace/.gis_agent/web.log`），地址见启动输出里的 `控制台: http://127.0.0.1:8760/?token=…` 一行；`GIS_NO_WEB=1` 或 `--no-web` 可关掉，`gis web --stop` 停止后台面板（自己手动 `gis web` 起的实例同样会落 `workspace/.gis_agent/web.pid`，`--stop` 一样能停）。
 >
 > CLI 细节（快捷键、斜杠命令、配色、会话续聊）在会话里用 `/help` 查看。
+
+**交互快捷键与模式**
+
+| 快捷键 / 命令 | 作用 |
+|---|---|
+| `Shift+Tab` | 按当前模型实际支持的档位循环切换思考强度（DeepSeek `off/low/medium/high/max`；GPT-5.2 / Codex / Gemini-Neon `off/low/medium/high/xhigh`；非推理模型仅 `off`）；切换模型自动 clamp 到支持档位；无文字提示，仅通过底栏徽标与输入框边框变色反馈 |
+| `Alt+P` | 开关只读 Plan 模式：锁定只读工具并硬拦截写盘与代码执行，输出结构化执行方案；`[s]` 确认后自动切回执行模式（`/plan on\|off` 等效） |
+| `/think [档位]` | 查看或设置当前模型的思考强度（仅本会话生效，不写回配置文件） |
+| `/plan [on\|off]` | 开关 Plan 只读计划模式 |
+| `/theme [主题]` | 切换 8 套内置主题（`system` / `dark` / `light` / `catppuccin` / `tokyo-night` / `nord` / `gruvbox` / `dracula`） |
+| `/new` | 显式开启新会话（清空当前常驻会话历史） |
+| `/compact [保留重点]` | 手动压缩当前会话上下文（达到模型窗口 60% 时也会自动压缩） |
+| `Esc` | 中断当前运行 |
+
+- **紧凑 Markdown 渲染**：Agent 输出按终端紧凑 Markdown 渲染（标题 / 加粗 / 代码 / 列表 / 表格等）；纯文本终端自动去符号并保护文件名与标识符，无色 / GBK 终端安全。
+- **常驻会话 Loop**：交互轮次复用同一份消息历史与字节级不变的系统提示，保持 KV Prefix Cache 命中与 Python/ArcPy 内核变量，不再每轮重启 Loop。
+- **上下文占用与压缩**：底栏实时显示上下文百分比，在 40% / 55% / 60% 阶梯变色；达到 60% 自动触发三层 GIS 感知压缩，也可随时 `/compact [保留重点]` 手动压缩。
+- **底栏与动画行**：运行动画行只显示 spinner / 阶段 / 耗时 / `Esc` 中断；底栏统一承载模型 / 模式 / 思考档位 / 轮次 / token / 上下文百分比，信息零重复。
 
 #### 使用工作区
 
@@ -329,7 +350,7 @@ giscli chat --continue
 
 2. **启动 Agent**：
    ```powershell
-   giscli chat
+   gis
    ```
 
 3. **Agent 会自动识别数据**：
@@ -353,41 +374,41 @@ Agent 单次任务执行与常用子命令：
 
 ```powershell
 # 执行单个任务（不进交互，跑完即退出；--yes 跳过计划卡交互确认）
-giscli loop "扫描并合并所有图层" --workspace ./data --yes
+gis -p "扫描并合并所有图层" --workspace ./data --yes
 
 # 执行权限分层（read-only / ask / auto；默认 auto 并开启工作区路径监狱）
-giscli loop "盘点 input/ 下图层的坐标系与字段" --workspace ./data --permission-mode read-only --yes
+gis -p "盘点 input/ 下图层的坐标系与字段" --workspace ./data --permission-mode read-only --yes
 
 # 按三车道档位执行（A 道 standard / B 道 verified_single / C 道 high_assurance）
-giscli loop "计算县域人口热点并输出出版级专题图" --workspace ./data --profile verified_single --yes
-giscli loop "水文汇水区提取与面积守恒校验" --workspace ./data --profile high_assurance --yes
+gis -p "计算县域人口热点并输出出版级专题图" --workspace ./data --profile verified_single --yes
+gis -p "水文汇水区提取与面积守恒校验" --workspace ./data --profile high_assurance --yes
 
 # MCP 服务端与外部客户端（纯标准库 stdio JSON-RPC 2.0，不暴露 execute_code）
-giscli mcp serve --workspace ./data --stdio
-giscli mcp install claude --workspace ./data --dry-run
-giscli mcp status --workspace ./data
-giscli mcp ping <server_name> --workspace ./data
+gis mcp serve --workspace ./data --stdio
+gis mcp install claude --workspace ./data --dry-run
+gis mcp status --workspace ./data
+gis mcp ping <server_name> --workspace ./data
 
 # 断点续跑（网关抖动或撞时限中断后从 .gis_agent/runs 续跑）
-giscli resume-run --workspace ./data
+gis resume-run --workspace ./data
 
 # 初始化新项目目录（自动建 workspace/{input,output,temp}）
-giscli init ./my_gis_project
+gis init ./my_gis_project
 
 # 启动 / 停止只读 Web 控制台
-giscli web --workspace ./data --port 8760
-giscli web --workspace ./data --stop
+gis web --workspace ./data --port 8760
+gis web --workspace ./data --stop
 
 # 配方沉淀（把最近一次 completed 运行泛化为可复用配方）
-giscli distill --workspace ./data --replay --adopt
+gis distill --workspace ./data --replay --adopt
 
 # 统一扩展包管理（gispack：配方 + 模板 + SKILL.md，静态门禁校验后安装即生效）
-giscli pack init ./my_pack --name my-gis-pack
-giscli pack validate ./my_pack --json
-giscli pack build ./my_pack --out ./my-gis-pack.gispack.zip
-giscli pack install ./my-gis-pack.gispack.zip --workspace ./data --json
-giscli pack list --workspace ./data --json
-giscli pack remove my-gis-pack --workspace ./data
+gis pack init ./my_pack --name my-gis-pack
+gis pack validate ./my_pack --json
+gis pack build ./my_pack --out ./my-gis-pack.gispack.zip
+gis pack install ./my-gis-pack.gispack.zip --workspace ./data --json
+gis pack list --workspace ./data --json
+gis pack remove my-gis-pack --workspace ./data
 ```
 
 查看可用工具和技能：在交互会话里用斜杠命令
@@ -401,7 +422,7 @@ giscli pack remove my-gis-pack --workspace ./data
 跨模型基准（跑真实引擎循环，测任务是否真的做完）：
 
 ```powershell
-giscli benchmark-models --models "gpt-4o-mini,claude-3-5-sonnet-20241022,Qwen/Qwen3.5-32B" --repeats 2
+gis benchmark-models --models "gpt-4o-mini,claude-3-5-sonnet-20241022,Qwen/Qwen3.5-32B" --repeats 2
 ```
 
 **启用 LLM 增强（可选但推荐）：**
@@ -449,6 +470,7 @@ cp config/llm_config.example.json config/llm_config.json
 - `reasoning_effort_by_task` 可按任务类型覆盖（不配则全部走全局值）。
   实测交互轮用 `low`：首字 5.11s→2.37s、总耗时 8.72s→5.80s，输出质量相当；
   规划/验收类任务刻意保留 `medium`。
+- **交互态实时切换**：会话中可用 `Shift+Tab` 或 `/think [档位]` 实时切换当前模型实际支持的思考档位（按模型能力自动 clamp），仅本会话生效、不写回配置文件；配置文件中的 `reasoning_effort` 仍为启动默认值。
 
 ## 可选依赖组（`pyproject.toml` extras）与零授权地理栈
 
@@ -462,7 +484,7 @@ cp config/llm_config.example.json config/llm_config.json
 | `[cartography]` | 模块 D 无头出版级制图依赖（matplotlib / pyproj / cartopy / adjustText；缺失 cartopy/adjustText 时平滑回退纯 matplotlib + 内置避让求解器） | `pip install -e ".[cartography]"` |
 | `[cloud]` | 云原生与企业级数据接入（duckdb / pyarrow / httpx / pystac-client / psycopg[binary] / psycopg2-binary；全部按需延迟导入） | `pip install -e ".[cloud]"` |
 | `[web]` | 本地 Web 控制台后端（fastapi / uvicorn / pyproj / starlette） | `pip install -e ".[web]"` |
-| `[mcp]` | MCP 协议生态可选增强（核心 `giscli mcp` 为纯标准库零依赖） | `pip install "gis-task-cli[mcp]"` |
+| `[mcp]` | MCP 协议生态可选增强（核心 `gis mcp` 为纯标准库零依赖） | `pip install "gis-task-cli[mcp]"` |
 | `[office]` | Word / PDF 文档读取（python-docx / pypdf） | `pip install -e ".[office]"` |
 | `[all]` | 一键聚合 `geo` + `web` + `mcp` + `cloud` + `office` + `extras` | `pip install "gis-task-cli[all]"` |
 | `[dev]` | 单元与回归测试（pytest；Python <3.11 附加 tomli） | `pip install -e ".[dev]"` |
@@ -495,7 +517,7 @@ py -3.12 -m venv .venv-gdal
   - FastGeo 主通道与模块 C/D 探测按 `GIS_FAST_PYTHON` → 仓库根/当前目录 `.venv-geo` / `.venv-gdal` → 用户级现代 Python（3.12/3.13 优先）→ 当前解释器 / `PATH` 顺序自动发现，可用 `GIS_FAST_PYTHON=<解释器路径>` 强制指定。
   - `[gdal]` 配方执行器按 `GIS_GDAL_PYTHON` → 项目根 `.venv-gdal` → 当前目录 `.venv-gdal` 查找。
 - 系统里若挂着指向 PostgreSQL 的 `PROJ_LIB` / `PROJ_DATA` / `GDAL_DATA`（那套 `proj.db` 版本过旧，会以 "EPSG 4326 unknown" 炸出来），FastGeo 与 GDAL 执行器会自动剥离指向 venv 之外的这几个变量。
-- Web 控制台的栅格影像上图（`/api/catalog/raster/image`）由跑 `giscli web` 的解释器直接读取——有 `osgeo.gdal` 优先使用，无 `osgeo` 时退回 `arcpy`（仅 bbox 级重投影），两者都没有则接口返回 503 并给出提示。
+- Web 控制台的栅格影像上图（`/api/catalog/raster/image`）由跑 `gis web` 的解释器直接读取——有 `osgeo.gdal` 优先使用，无 `osgeo` 时退回 `arcpy`（仅 bbox 级重投影），两者都没有则接口返回 503 并给出提示。
 
 ## ArcGIS Pro 后端（Windows 可选）
 
@@ -503,7 +525,7 @@ py -3.12 -m venv .venv-gdal
 
 > **版本说明（3.7 / 3.6）**
 >
-> - Pro **3.7** 已真机实测通过：`giscli doctor --deep` 全项通过，`CalculateField` / 持久内核 / 制图导出均正常（Pro 3.7 自带 Python 3.13）。
+> - Pro **3.7** 已真机实测通过：`gis doctor --deep` 全项通过，`CalculateField` / 持久内核 / 制图导出均正常（Pro 3.7 自带 Python 3.13）。
 > - 解释器发现是多级回退：注册表四值 → 已知安装目录一层扫描 → `ARCGIS_PRO_PYTHON` 覆盖；`ARCGIS_PRO_PYTHON` 指到 `propy.bat` 时也会先探活再采用，不会把 `.bat` 直接丢给子进程。多版本并存时按版本降序取最高版。
 > - 3.7 把图例样式改了名（3.6 的 `图例 1..6` → 3.7 的 `中心标题图例` / `手动列图例` / `透明背景图例` 等），`config/cartography_styles.json` 已按 3.7 重生成，同时**保留 3.6 关键字**，两个版本都能出图。
 > - 换机器或重装 Pro 后若遇到 `ERROR 000574: 未安装 Python`，那是 Pro 自身的 Python 运行时注册没跟上（`HKLM\SOFTWARE\ESRI\ArcGISPro` 的 `PythonCondaRoot` 仍指向已删除的旧目录），不是本项目的代码问题：改注册表这两项，或用 `ARCGIS_PRO_PYTHON` 指向 `...\ArcGISPro3.7\bin\Python\envs\arcgispro-py3\python.exe`。
@@ -511,13 +533,13 @@ py -3.12 -m venv .venv-gdal
 1. 先检查环境（含双轨 OpenGeo 与 ArcPy 持久内核）：
 
 ```powershell
-giscli doctor --deep
+gis doctor --deep
 ```
 
 2. 跑一个真实任务（跑完即退出，不经交互）：
 
 ```powershell
-giscli loop "制图并导出广西专题图" --workspace .\workspace --yes
+gis -p "制图并导出广西专题图" --workspace .\workspace --yes
 ```
 
 3. 输出位置：交付物在 `workspace/output/`，每次 run 的 trace 与血缘在 `workspace/.gis_agent/`（见下一节）。
@@ -560,4 +582,4 @@ giscli loop "制图并导出广西专题图" --workspace .\workspace --yes
 
 - **坐标系偏移说明**：WGS-84 与国内常用加密坐标系（GCJ-02 / BD-09）之间存在非线性偏移，跨源矢量/栅格叠加前请先经模块 A 体检核验，并使用模块 C（C5）纠偏原语统一基准，避免混用导致数百米级偏移。
 - **开源地图数据署名**：使用 OpenStreetMap 衍生地理数据时，请严格遵守 ODbL 许可要求并保留署名：`© OpenStreetMap contributors`。
-- **国内公开出图与测绘合规**：在中国境内公开发布地图须遵守《中华人民共和国测绘法》及地图审核相关法规并依法取得审图号；本仓库自带的 `giscli demo` 与内置示例数据均为程序合成的模拟片区，不包含真实涉密或敏感行政边界。
+- **国内公开出图与测绘合规**：在中国境内公开发布地图须遵守《中华人民共和国测绘法》及地图审核相关法规并依法取得审图号；本仓库自带的 `gis demo` 与内置示例数据均为程序合成的模拟片区，不包含真实涉密或敏感行政边界。

@@ -12,9 +12,9 @@
 
 
 <p align="center">
-  <a href="https://shekharmaheshwari.github.io/isp-website/"><b>Website</b></a> ·
+  <a href="https://www.intelligentsearchplatform.com/"><b>Website</b></a> ·
   <a href="https://www.youtube.com/@IntelligentSearchPlatform" aria-label="YouTube channel">YouTube channel</a> ·
-  <a href="https://shekharmaheshwari.github.io/intelligent-search-platform/">Docs</a>
+  <a href="https://intelligentplatforms.github.io/intelligent-search-platform/">Docs</a>
 </p>
 
 
@@ -44,7 +44,7 @@ docker compose pull isp-api isp-ui sitebuilder
 docker compose up -d
 ```
 
-Pin a release with `ISP_VERSION=1.5.0`. Images are pulled through `ISP_IMAGE_REGISTRY` (see [Telemetry](#telemetry) for what image pulls report).
+Pin a release with `ISP_VERSION=1.7.0`. Images are pulled through `ISP_IMAGE_REGISTRY` (see [Telemetry](#telemetry) for what image pulls report).
 
 Login is **off by default** — no Google account or OAuth setup is needed to run locally. Google Sheets ingestion and SSO are optional add-ons (see [Environment Variables](#environment-variables)).
 
@@ -87,6 +87,7 @@ Browser (Admin UI / External App)
 | **Search pipeline** | Several indexes behind one search API, with a tab per index and an optional merged **All** tab. Each index keeps its own ranking; a failing index only marks its tab. See [Search Pipelines](docs/searchPipelines.md). |
 | **Google Sheets connector** | Connector type `gsheet` — fetches rows from a Google Spreadsheet using a service account. Column mapping, field renames, and row-id generation are all configured at ingest time; no schema changes required. |
 | **Shopify connector** | Connector type `shopify` — imports a store's products from the public `/products.json` (no token) or the Admin API (access token, stored encrypted). Streams page by page; later imports fetch only changed products. See [Shopify Connector](docs/shopifyConnector.md). |
+| **AWS S3 connector** | Connector type `s3` — reads JSON, JSONL, CSV/TSV, text, Markdown, HTML, PDF and Word (.docx) objects under a bucket/prefix, optionally with no file-count limit. Long documents are split into passages by document chunking (on by default for S3). Ingest streams in batches; rebuilds fill a replacement collection. Uses either access keys entered for that run (never stored) or the backend's own AWS identity (IAM role or env credentials). |
 
 ---
 
@@ -392,6 +393,8 @@ Full Swagger UI at **http://localhost:8001/docs**
 | POST | `/v1/indexes/{id}/ingest/gsheet` | Append from Google Sheets |
 | POST | `/v1/indexes/{id}/connectors/shopify` | Save Shopify connector config (token write-only) |
 | POST | `/v1/indexes/{id}/ingest/shopify` | Import / refresh from a Shopify store |
+| POST | `/v1/indexes/{id}/connectors/s3` | Save AWS S3 connector config (credentials never stored) |
+| POST | `/v1/indexes/{id}/ingest/s3` | Append from an AWS S3 bucket |
 | POST | `/v1/indexes/{id}/rebuild` | Full rebuild (any connector type) |
 | GET | `/v1/indexes/{id}/collection-versions` | Live collection and the one kept for rollback |
 | POST | `/v1/indexes/{id}/rollback-rebuild` | Serve the collection the last rebuild replaced |
@@ -471,6 +474,14 @@ SECRET_PROVIDER=env
 # Only needed to ingest from Google Sheets (and only when SECRET_PROVIDER=env).
 # Raw service-account JSON on one line.
 # GOOGLE_SERVICE_ACCOUNT_JSON=
+
+# ── Optional: AWS S3 connector ────────────────────────────────────────────────
+# Only needed to ingest from S3 without entering keys in the UI, on a machine
+# without an IAM role (local dev). In production attach an IAM role instead.
+# The identity needs s3:ListBucket on the bucket and s3:GetObject on the prefix.
+# AWS_ACCESS_KEY_ID=
+# AWS_SECRET_ACCESS_KEY=
+# AWS_REGION=us-east-1
 
 # ── Optional: OAuth2 / OIDC SSO ───────────────────────────────────────────────
 # Disabled by default — the API and UI work without login.
@@ -566,7 +577,7 @@ ISP sends an anonymous ping when the API starts and once a day after that, so th
 | `country` | `US` |
 | `received_at` | ping timestamp |
 
-**Image pulls:** when `ISP_IMAGE_REGISTRY` points at the project's Scarf gateway, prebuilt images are pulled through Scarf, which forwards to GitHub Container Registry. Like any registry, it sees the pulling IP address; it reports the organisation that owns the network, not the IP. Building from source (`docker compose build`) or setting `ISP_IMAGE_REGISTRY=ghcr.io/shekharmaheshwari` avoids it.
+**Image pulls:** when `ISP_IMAGE_REGISTRY` points at the project's Scarf gateway, prebuilt images are pulled through Scarf, which forwards to GitHub Container Registry. Like any registry, it sees the pulling IP address; it reports the organisation that owns the network, not the IP. Building from source (`docker compose build`) or setting `ISP_IMAGE_REGISTRY=ghcr.io/intelligentplatforms` avoids it.
 
 **Never sent or stored:** documents, queries, index names, URLs, hostnames, API keys, emails, or the IP address itself.
 

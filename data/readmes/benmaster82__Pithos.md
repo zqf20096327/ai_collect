@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>A dependency-free C inference engine for Liquid AI's LFM2 / LFM2.5 / LFM3 and d1 models, Qwen3.6, Qwen4 and Inkling 2 Mini.</b><br>
+  <b>A dependency-free C inference engine for Liquid AI's LFM2 / LFM2.5 / LFM3 and d1 models, Qwen3.6, Qwen4, Inkling 2 Mini and MiniCPM5.</b><br>
   Terminal chat, an OpenAI-compatible server, a web agent, a terminal agent and a voice, all in one executable.
 </p>
 
@@ -18,8 +18,9 @@
   <a href="#d1-2b-decisions-experimental"><img alt="d1-2B decisions (experimental)" src="https://img.shields.io/badge/decisions-d1--2B%20%28experimental%29-0ea5e9"></a>
   <a href="#qwen36-35b-a3b-experimental"><img alt="Qwen3.6-35B-A3B (experimental)" src="https://img.shields.io/badge/model-Qwen3.6--35B--A3B%20%28experimental%29-6366f1"></a>
   <a href="#qwen4-35b-a3b-experimental"><img alt="Qwen4-35B-A3B (experimental)" src="https://img.shields.io/badge/model-Qwen4--35B--A3B%20%28experimental%29-4f46e5"></a>
+  <a href="#minicpm5-15b-a25b-experimental"><img alt="MiniCPM5-15B-A2.5B (experimental)" src="https://img.shields.io/badge/model-MiniCPM5--15B--A2.5B%20%28experimental%29-2563eb"></a>
   <a href="#inkling-2-mini-experimental"><img alt="Inkling 2 Mini (experimental)" src="https://img.shields.io/badge/model-Inkling%202%20Mini%20%28experimental%29-8b5cf6"></a>
-  <a href="#server-and-web-chat"><img alt="OpenAI-compatible API: chat and audio" src="https://img.shields.io/badge/API-OpenAI--compatible%20chat%20%26%20audio-6b7280"></a>
+  <a href="#server-and-web-chat"><img alt="OpenAI-compatible API: chat, audio and embeddings" src="https://img.shields.io/badge/API-OpenAI--compatible%20chat%2C%20audio%20%26%20embeddings-6b7280"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea043"></a>
 </p>
 
@@ -42,6 +43,7 @@
 | **Agents included** | Pandora in the browser, and a terminal agent that runs commands, fixes code and checks its own work |
 | **Hears and speaks** | with LFM3-Audio-2B: transcription and translation in 18 languages, streamed speech (WAV, PCM, MP3) and voice conversations on the `/talk` page ([speech](#lfm3-audio-2b-speech-input-and-output-experimental)); with LFM3-Omni-2B it also sees pictures and videos, and talks in its own voice in 18 languages ([omni](#lfm3-omni-2b-sees-hears-and-speaks-experimental)) |
 | **Decides** | with d1-2B: typed answers about a text, a JSON record, a photo or a video, each with its probability, in one pass and about a second; with d1-Omni-2B also about a recording, and to spoken questions; try them on the `/decide` page ([d1-2B](#d1-2b-decisions-experimental), [d1-Omni-2B](#d1-omni-2b-decisions-that-also-hear-experimental)) |
+| **Finds** | with LFM2.5-Embedding-350M: texts turned into vectors for semantic search and RAG, through OpenAI's `/v1/embeddings`, the same vectors as Liquid's own code ([embeddings](#lfm25-embedding-350m-vectors-for-search)) |
 | **Runs on an Xbox** | an OpenAI-compatible server for your home network, on the console's GPU: on an Xbox One S 29.5 tok/s generation with LFM3-1.7B, on an Xbox Series S (experimental) 64-90 tok/s with LFM3-Audio-2B; you talk to it through the controller's headset ([Xbox One and Series S](#xbox-one-and-series-s)) |
 
 Pithos is an inference engine written from scratch in C11 with **no dependencies**: no external
@@ -60,6 +62,7 @@ as experimental: [Qwen3.6-35B-A3B](#qwen36-35b-a3b-experimental), the largest, a
 [d1-2B](#d1-2b-decisions-experimental) (experimental), Liquid AI's decision model, answers typed
 questions about a text, a JSON value or a picture in one pass, each with its probabilities;
 [d1-Omni-2B](#d1-omni-2b-decisions-that-also-hear-experimental) also hears recordings and spoken questions.
+[LFM2.5-Embedding-350M](#lfm25-embedding-350m-vectors-for-search) turns texts into vectors for search.
 
 **Pithos** is the engine and the server (in the myth, the *pithos* is Pandora's jar: it holds the
 model). **Pandora** is the agent in the web interface.
@@ -154,7 +157,7 @@ On Linux / macOS the binary is `build/pithos`, with the same options. For the co
 built on a Windows PC.
 
 ### Downloading the model
-Three models are validated, and Qwen3.6, Inkling 2 Mini and Qwen4 are experimental. Choose by the memory of your computer:
+Three models are validated, and Qwen3.6, Inkling 2 Mini, Qwen4 and MiniCPM5 are experimental. Choose by the memory of your computer:
 
 | Model | Download | RAM | Best for |
 |---|---:|---:|---|
@@ -164,11 +167,16 @@ Three models are validated, and Qwen3.6, Inkling 2 Mini and Qwen4 are experiment
 | [Qwen3.6-35B-A3B](#qwen36-35b-a3b-experimental) (MoE, experimental) | 19.1 GiB | 16 GB | the largest; it runs from disk when it does not fit in RAM, best with a GPU |
 | [Inkling 2 Mini](#inkling-2-mini-experimental) (looped MoE, experimental) | 10.9 GiB | 16 GB | strong at coding and agents for its size; each token runs 48 layers |
 | [Qwen4-35B-A3B](#qwen4-35b-a3b-experimental) (MoE, experimental) | 21.8 GiB in two files | 16 GB | the newest Qwen; 11 of its 21.8 GiB are an n-gram table read a few rows per token |
+| [MiniCPM5-15B-A2.5B](#minicpm5-15b-a25b-experimental) (MoE, experimental) | 8.5 GiB | 12 GB | reasoning and tool calls from a model that fits in RAM: the fastest of the large ones with a GPU |
 
 For speech, [LFM3-Audio-2B](#lfm3-audio-2b-speech-input-and-output-experimental) (experimental,
 1.2 GiB with its audio projector, 4 GB of RAM) transcribes, translates, speaks and holds voice
 conversations; [LFM3-Omni-2B](#lfm3-omni-2b-sees-hears-and-speaks-experimental) (experimental, 1.9 GiB
-with its projector) does the same and also sees pictures and videos.
+with its projector) does the same and also sees pictures and videos. For search,
+[LFM2.5-Embedding-350M](#lfm25-embedding-350m-vectors-for-search) (679 MiB, or 362 MiB as Q8_0)
+turns texts into vectors. With 1 or 2 GB of RAM, the small dense LFM2.5 chat models (experimental:
+230M, 350M, 1.2B-Instruct and 1.2B-Thinking, 146 to 697 MiB) answer quickly; see
+[the dense LFM2.5 models](#dense-lfm25-models).
 
 Pithos uses by default the file **`LFM2.5-24B-A2B-Q4_K_M.gguf`** from Liquid AI's public repository
 [LiquidAI/LFM2.5-24B-A2B-GGUF](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF). No account
@@ -551,6 +559,68 @@ build/pithos -m models/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -i
 build/pithos -m models/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --server --open
 ```
 
+The GGUFs of other quantizers work too. One is
+[AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF),
+a version of the model with its refusals removed (abliteration). Its smallest file, `AD-IQ2_XXS`, is
+21.6 GiB in two files and quantizes the n-gram projections to Q6_K, where unsloth keeps them in
+BF16; Pithos reads both. On the head of this README in 512-token chunks its perplexity is 4.1405
+(Vulkan 4.1446) against llama.cpp b12977's 4.0880, and with `--bench 512,128` it reads the prompt at
+57 tok/s and generates at 17.4 tok/s with Vulkan (21 and 6.0 on the CPU), as the unsloth file.
+
+| | |
+|---|---|
+| Files | `Qwen4-35B-A3B-Uncensored-AD-IQ2_XXS-00001-of-00002.gguf` and `-00002-of-00002.gguf` |
+| Sizes | 11,619,170,592 and 11,520,258,240 bytes |
+| SHA-256 | `826c0e808837462bef133e96af5e3d32d36ad73d2b55aa73287af796e2ae1597`, `49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089` |
+| License | Apache 2.0 (see the model card) |
+
+`bash build.sh --download-model=qwen4-35b-uncensored` downloads and checks both files.
+
+### MiniCPM5-15B-A2.5B (experimental)
+[openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) is a mixture of
+experts built for agents on the device: 15 billion parameters, 160 experts of which 16 (plus a shared
+one) work on each token, about 2.5 billion active. Its 28 layers are all attention, with an output
+gate (the attention output times a sigmoid of its own projection of the input); the first layer has a
+dense feed-forward network. It reasons before it answers (`--reasoning off` turns that off) and calls
+tools in its own XML format, which the server turns into OpenAI tool calls, so the web UI, the agent
+and opencode work with it. The Q4_K_M file is 8.5 GiB: the whole model stays in 16 GB of RAM, and the
+disk is read only at the start.
+
+With Vulkan (the default on a discrete GPU) every layer runs on the GPU. While it generates, the routed
+experts run on the CPU, as for the Qwen models, except the most used ones, which live in the VRAM that
+is left (about 970 of the 4,320, 1.9 GB, on a 4 GB GPU) and which the GPU computes meanwhile. A prompt
+of 160 tokens or more has too many experts for the CPU (16 per token): the GPU computes all of them,
+layer by layer. The experts not in VRAM go up from RAM through the GPU's copy engine while the GPU
+computes the layer before, so the prompt runs at the GPU's speed, whatever the CPU's temperature.
+
+| MiniCPM5-15B-A2.5B Q4_K_M on the reference laptop (6-core CPU, 16 GB, 4 GB laptop GPU), `--bench 512,128`, warm | Prompt | Generation |
+|---|---:|---:|
+| llama.cpp b12977, CPU only | 42.3 tok/s | 13.5 tok/s |
+| Pithos, CPU only (`--gpu off`) | 36.7–37.0 tok/s | 13.8–14.0 tok/s |
+| llama.cpp b12977, Vulkan, the experts of 8 layers in VRAM (`-ngl 99 -ncmoe 20`, its best on this GPU) | 119.7 tok/s | 19.0 tok/s |
+| **Pithos, Vulkan (default here)** | **145–146 tok/s** | **34.1–34.4 tok/s** |
+
+Two runs each (2026-12-30); the prompt again after the generation: 130–147 tok/s.
+
+The tokenizer gives the same ids as llama.cpp, the chat template the same text as the model's Jinja
+template (system, tools, reasoning, tool calls and results), and the perplexity matches llama.cpp
+b12977: 5.8446 against 5.8319 on the first 24 KB of this README in 512-token chunks. Greedy answers are
+the same as llama.cpp's on the CPU and with Vulkan.
+
+| | |
+|---|---|
+| File | `MiniCPM5-15B-A2.5B-Q4_K_M.gguf` from [openbmb/MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) |
+| Size | 9,115,883,936 bytes (8.5 GiB) |
+| SHA-256 | `658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523` |
+| License | Apache 2.0 (see the model card) |
+
+On Linux, `bash build.sh --download-model=minicpm5-15b` downloads and checks it; then:
+
+```
+build/pithos -m models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf -i
+build/pithos -m models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf --server --open
+```
+
 ### Inkling 2 Mini (experimental)
 [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) is a looped
 transformer: 24 layers, the middle 12 of which run three times with the same weights, so each token
@@ -747,6 +817,68 @@ rules above.
 | `d1-Omni-2B-Q8_0.gguf` | 1,846,242,656 | `a8c0c2ecddd5276b3301c1065f0a65b6146ac237864e6efdf778d70815160d53` |
 | `mmproj-d1-Omni-2B-F16.gguf` | 609,957,216 | `ffc2468cac34eef9a3753ec56aab9de5b5a296b785bed778a0501539117e5967` |
 
+### LFM2.5-Embedding-350M: vectors for search
+[LiquidAI/LFM2.5-Embedding-350M](https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M) does not
+write: it turns a text into 1,024 numbers, its **embedding**. Texts with close meanings get close
+vectors, which is what semantic search and RAG need: find the passages that answer a question, then
+hand them to a chat model. It is LFM2.5-350M made bidirectional (every token sees the whole text,
+and the vector is the state of the first one), for texts of up to 512 tokens in English, Spanish,
+German, French, Italian, Portuguese, Arabic, Swedish, Norwegian, Japanese and Korean.
+
+Start every text with its prefix, as the model was trained: `query: ` for a question, `document: `
+for a passage that may answer it.
+
+```
+build/pithos -m models/LFM2.5-Embedding-350M-F16.gguf --embed "query: What is the capital of France?"
+build/pithos -m models/LFM2.5-Embedding-350M-F16.gguf --server     # POST /v1/embeddings
+```
+
+`--embed` prints the vector as a JSON array. The server answers OpenAI's `POST /v1/embeddings`:
+`input` a string or an array of strings, `encoding_format` `float` or `base64` (what OpenAI's
+Python client asks for by default), so code written for OpenAI's API works by changing the address:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:8080/v1", api_key="none")
+docs = ["document: Paris is the capital and largest city of France.",
+        "document: Tokyo is the capital of Japan.",
+        "document: Berlin is the capital of Germany."]
+d = [x.embedding for x in client.embeddings.create(model="lfm2.5-embedding", input=docs).data]
+q = client.embeddings.create(model="lfm2.5-embedding", input="query: Which city is Japan's capital?").data[0].embedding
+print([round(sum(a * b for a, b in zip(q, v)), 3) for v in d])   # length 1: the dot product is the cosine
+```
+
+It printed `[0.139, 0.499, 0.184]`: the Tokyo passage first. The vectors have length 1, as llama.cpp's and OpenAI's, so the dot product
+is the cosine similarity. A text longer than 512 tokens is cut there, as sentence-transformers cuts
+it, and the server log says so; `-c N` sets another limit. The model runs on the CPU, and a server
+with it answers `/v1/embeddings` and `/tokenize` only.
+
+`bash build.sh --download-model=lfm2.5-embedding` fetches the F16 file, `lfm2.5-embedding-q8` the
+Q8_0 one (license LFM1.0). The F16 file gives Liquid's own vectors: Pithos multiplies its matrices
+in floating point. The Q8_0 one is half the size and rounds the activations to 8 bits, which moves
+the vectors by less than 0.001 in cosine (the rankings stayed the same).
+
+| On the reference laptop (CPU, 6 threads) | F16 | Q8_0 | llama.cpp b12179, F16 / Q8_0 |
+|---|---:|---:|---:|
+| a query (10 tokens) | 0.05 s | 0.05 s | 0.04 / 0.05 s |
+| a passage of 434 tokens | 2.2–2.4 s | 1.7–2.0 s | 1.1 / 1.9 s |
+
+Validated against Liquid's model (sentence-transformers 5.1.2, float32) on 12 texts: English,
+Italian and Japanese queries and passages, special characters, an empty text and one of 1,083
+tokens cut at 512. The tokens are the same, and the vectors' cosine to Liquid's is 1.000000 with
+the F16 file and 0.9991–0.9995 with Q8_0 (0.986 for the empty text, the first token alone); the
+model card's query and passage scores are the same to 3 decimals with F16. The reference encodes
+one text at a time: in a batch, sentence-transformers pads the shorter texts, and the padding
+reaches their vectors through the convolution (0.517 instead of 0.499 above); Pithos encodes each
+text alone. llama.cpp gives 1.000000 and 0.9997–0.9998 with the same files: it rounds the
+activations in blocks of 32 numbers, Pithos in blocks of 256.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `LFM2.5-Embedding-350M-F16.gguf` | 711,484,160 | `da715f5bbe2a91dd518ba92912ad3502bf6a06ecad1397a12719e4359743dc54` |
+| `LFM2.5-Embedding-350M-Q8_0.gguf` | 379,216,640 | `6ec5f8e8750dbc8a0e40c431fd1b7b07a13688136b2244c5a1364b54d9032599` |
+
 ## Results
 
 Reference machine: i5-10500H (6 cores, AVX2), 16 GB DDR4-2933, GTX 1650 Max-Q 4 GB, NVMe SSD.
@@ -832,9 +964,11 @@ bash build.sh --list-models      # the models it can download (models.tsv), with
 bash build.sh --download-model   # also download/verify the reference 24B model
 bash build.sh --download-model=lfm2.5-8b              # the 8B MoE instead (4.8 GiB)
 bash build.sh --download-model=lfm3-1.7b              # the small model instead (1.0 GiB)
+bash build.sh --download-model=lfm2.5-1.2b            # a 1.2B dense chat model (697 MiB)
 bash build.sh --download-model=lfm3-1.7b,lfm2.5-24b   # two of them
 bash build.sh --download-model=lfm3-audio-2b          # the speech model and its audio projector (1.2 GiB)
 bash build.sh --download-model=qwen4-35b              # Qwen4, its two files (21.8 GiB)
+bash build.sh --download-model=minicpm5-15b           # MiniCPM5-15B-A2.5B (8.5 GiB)
 bash build.sh --no-install       # build without installing anything (offline/CI)
 bash build.sh --yes --test       # allow missing-package installation without prompting
 bash build.sh --native --jobs 4  # optimize for this CPU; not for distributing binaries
@@ -1357,6 +1491,9 @@ dependency-free HTTP server (Winsock / POSIX sockets) with:
     `POST /v1/systemone` instead of the chat endpoints: named questions over a state, its pictures,
     videos (as frames) and (d1-Omni) recordings, llama-server's format; `GET /props` says `"decision": true` (and
     `modalities.vision` and `modalities.audio` when the projector is loaded);
+  - with an embedding model ([LFM2.5-Embedding-350M](#lfm25-embedding-350m-vectors-for-search)),
+    `POST /v1/embeddings` instead of the chat endpoints (`input` a string or an array of them,
+    `encoding_format` `float` or `base64`); `GET /props` says `"embedding": true` and `n_embd`;
   - like llama-server, also `GET /health`, `GET /props`, `POST /tokenize`, `POST /apply-template`
     and the `timings` / `prompt_progress` fields (`return_progress: true`);
   - with [LFM3-Audio](#lfm3-audio-2b-speech-input-and-output-experimental) and its projector next to it, speech:
@@ -1400,159 +1537,4 @@ template (`enable_thinking`), the LFM2.5 models always reason. Pithos adds the l
 | `off` (`none`) | the answer starts right away, after an empty `<think></think>` |
 
 On the server, a request picks it with `reasoning_effort` (or `reasoning: {"effort": …}`), `thinking_budget`
-(tokens, 0 = off) or `chat_template_kwargs.enable_thinking: false`; `--reasoning` sets the default for
-requests without them (also in the terminal chat), and `GET /props` lists the levels under `reasoning`.
-Measured on 30 GSM8K problems, `off` keeps the accuracy (LFM3 93%, LFM2.5-24B 97%) with 2–4 times shorter
-answers; on harder problems (20 from MATH, LFM3) `low` cut the time by a third without losing accuracy. With the
-reasoning off the models sometimes reason inside the answer anyway: when a `</think>` arrives there, the text
-before it is moved to `reasoning_content` (in streaming, a delta with `content_to_reasoning` tells the
-client to do the same).
-
-The chat template is implemented in C following the Jinja template in the GGUF: system prompt, tools,
-call arguments in the `f(arg='v')` format, and reasoning removed from past turns. `tests/test_server.py`
-compares it with Jinja2 character by character and token by token. LFM2.5-8B-A1B ships an earlier
-revision of the LFM2.5 template, and Pithos renders it like the 24B model's newer one: the
-generation starts inside `<think>` (the token the model writes first anyway), quotes and
-backslashes in tool-call arguments are escaped, lists in them are written as JSON, and kept
-reasoning is also read from `reasoning_content`. Against that older template, `test_server.py`
-reports exactly these differences; its arithmetic and raw-completion checks fail with this model too,
-with the same answers llama.cpp gives (it reads "17 per 23" as 17/23).
-
-### Agent mode
-LFM2.5-24B-A2B, LFM2.5-8B-A1B and LFM3 are trained to use tools, and can make more than one call per answer.
-LFM2.5 writes calls as `<|tool_call_start|>[f(arg='v')]<|tool_call_end|>`, LFM3 as
-`<tool_call><function=f><parameter=arg>v</parameter></function></tool_call>`; the server turns
-both into OpenAI `tool_calls`, so clients see no difference.
-
-- **Turning it on:** the **Agent** button under the text box enables tools. The model calls them,
-  each call shows up as a card (arguments, result, time), and the loop goes on until the model answers.
-- **Confirmation:** tools that change something ask for confirmation (**Allow / Deny**).
-- **Settings:** you choose when to ask, the maximum number of steps and which tools are enabled.
-
-Built-in tools, run by the server:
-
-| Tool | What it does |
-|---|---|
-| `web_search`, `fetch_url` | DuckDuckGo search and page reading (HTML converted to text, in parts) through `curl`, which ships with Windows 10+, Linux and macOS |
-| `list_directory`, `read_file`, `find_files`, `search_text`, `write_file` | files in the working folder (`--workspace`, default `./workspace`); absolute paths and `..` are rejected |
-| `calculator`, `get_current_datetime` | exact arithmetic, local date and time |
-
-The server starts with a 16k-token context, because tool results take space. The agent system prompt
-and the tool list (about 1,400 tokens with the built-in tools, more with MCP servers) are the same in
-every conversation:
-
-- **Prepared in advance:** as soon as the tools are ready, Pandora sends them once with an empty
-  message (the **Agent** button shows "preparing N%"), and the server keeps them in memory and on
-  disk ([Prompt reuse](#prompt-reuse)). The first message reuses them, also after a server restart:
-  on the 24B with a 4 GB laptop GPU, about 4 s instead of over a minute.
-- **The same every day:** the date goes into the first message of a conversation, not into the
-  system prompt, so the prefix does not change from one day to the next.
-- **Each later step** only processes the new result.
-
-### Terminal agent
-`pithos --agent` starts an agent session in the current folder: you give it a task, it works through
-the tools until the task is done, then waits for the next one. The conversation continues across
-tasks.
-
-```
-cd my-project
-pithos --agent                         safe mode: every action needs your approval
-pithos --auto                          autonomous mode: it works on its own until the goal is reached
-pithos --auto -p "make the tests pass" one task, then exit
-```
-
-At start-up, while the model loads, it shows the Pandora mark in white with the Pithos name, the
-version, the operating system, the folder and the mode beside it. Under 63 columns only the text is
-shown, and plain text is printed when the output is not a terminal.
-
-While you write the first task, the agent processes its system prompt and the tool schemas, which are
-the same in every session and every folder (the date and the working folder go into the first task of
-a conversation). The first task then only processes itself, and the prefix stays on disk for the next
-sessions: with Inkling 2 Mini, 2,900 tokens reused in another folder after a restart.
-
-**Your language, your names.** The agent's own notes (date, folder, mode) go before your words, and
-the names in a task that look like files, paths or functions (`somma.ps1`, `docs/note.md`,
-`saluta(nome)`) are repeated in a note to be used exactly as written: models that think in English
-otherwise answer in English and translate them while restating the task (`somma.ps1` became
-`sum.ps1`). With LFM2.5-24B and 8B, tasks written in Italian now get Italian answers and the files
-keep their names. Pandora does the same in agent mode.
-
-**Modes.**
-- **Safe** (default): each tool call is shown before it runs. You answer **y** (run it), **n**
-  (skip it), **a** (always allow this tool for the session), or type what to do instead. Your
-  words go back to the model.
-- **Autonomous** (`--auto`, or `/auto` during the session): it plans, runs, checks and fixes on its
-  own, up to `--max-steps` model calls per task (default 40). Commands that look destructive still
-  ask first: recursive deletes, formatting, `git push`, `git reset --hard`, killing processes,
-  registry changes, `sudo`, piping downloads into a shell. `--yolo` turns these checks off.
-
-**Knows the system it runs on.** At start-up the agent detects the operating system (name, version,
-build, architecture), the shell, the working folder and the programs on the PATH (git, python, node,
-gcc, cargo, docker...). It also receives the syntax rules of that shell. On Windows the rules say
-that Windows PowerShell 5.1 has no `&&`, which cmdlets replace `grep`, `rm -rf` and `head`, and how
-quotes behave. On Linux, bash syntax applies and `sudo` cannot ask for a password.
-
-**Commands it can check.**
-
-| Tool | What it does |
-|---|---|
-| `run_command` | runs a command and waits for it. Returns exit code, run time, stdout and stderr apart. Default timeout 120 s, then the command is stopped with everything it started. |
-| `start_process` | starts a long-running program (server, watcher, `npm run dev`) and returns at once with an id and its first output |
-| `read_process` | status (running / exit code), elapsed time and new output. Can wait for the end or for a text such as `listening on` |
-| `stop_process`, `list_processes` | stop a background process (and its children), list them |
-| `edit_file` | replaces an exact piece of text in a file (must be unique, CRLF files work too) |
-| `write_file` | writes PowerShell scripts (`.ps1`, `.psm1`, `.psd1`) with accented text as UTF-8 with BOM, so Windows PowerShell 5.1 prints `è` and not `Ã¨` |
-
-These come on top of the file and web tools. Commands run without a terminal and without input,
-so a program waiting for an answer sees end of input instead of hanging. Pagers and colors are
-turned off. Output is cleaned of escape sequences and progress bars, and long output keeps its start
-and its end.
-
-When a command fails, the model sees the exit code and the error and corrects itself. If it repeats
-the exact same failing call three times, it is told to change approach. **Ctrl+C** stops the current
-generation or command and gives the prompt back. During a session: `/auto`, `/safe`, `/reset`,
-`/tools`, `/reasoning`, `/help`, `/exit`.
-
-**Reasoning.** While the model reasons, a counter shows the tokens and the seconds
-(`thinking... 85 tokens, 18 s`); `--show-think` streams the reasoning instead. `/reasoning
-high|medium|low|off` (or `--reasoning` at start-up) sets how much the model reasons before it acts,
-for every model: with Inkling 2 Mini, `low` halved the reasoning of a short task (208 tokens and
-37 s, then 99 tokens and 20 s).
-
-The shell tools are also available to Pandora with `pithos --server --shell`, behind the usual
-Allow / Deny cards. Pandora receives the same system information and shell rules (`GET /v1/tools`
-returns them as `env`). `tests/test_shell.c` checks them without the model (`build.cmd test`, then run
-`build\test_shell.exe` from an empty folder).
-
-### Adding MCP servers
-Pithos is an [MCP](https://modelcontextprotocol.io) (Model Context Protocol) client. **No
-third-party server is bundled or configured**: you add the ones you want in a `mcp.json` file. It
-is read from the current folder, or from the path given with `--mcp FILE`. The file is listed in
-`.gitignore` because it is local configuration.
-
-The format is the same one used by Claude Desktop and other MCP clients:
-
-```json
-{
-  "mcpServers": {
-    "myserver": {
-      "command": "npx",
-      "args": ["-y", "<npm-package>@<exact-version>"],
-      "env": { "SOME_SETTING": "value" }
-    },
-    "another": {
-      "command": "uvx",
-      "args": ["<pypi-package>==<exact-version>"],
-      "disabled": true
-    },
-    "local": {
-      "command": "python",
-      "args": ["-u", "path/to/my_server.py"]
-    }
-  }
-}
-```
-
-| Field | Meaning |
-|---|---|
-| key (`myserver`) | server name; its tools appe
+(tokens, 0 = off) or `chat_template_kwargs.enable_thinking: 

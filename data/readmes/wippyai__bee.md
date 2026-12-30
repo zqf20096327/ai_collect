@@ -191,14 +191,14 @@ read [application contracts](src/corpus/docs/application_contracts.md),
 | `src/` | Lua application and registry definitions; folders follow `bee.<path>` namespaces |
 | `tests/lua/` | Suites under the source namespace they exercise, with `bee.tests.<path>` IDs; shared fixtures in `support/` |
 | `tests/fixtures/` | External executables, composed resources and historical-ID fixtures |
-| `tests/runner/`, `tests/python/` | Python test harness and its unit tests; measured budgets and shard costs in `tests/runner/data/` |
+| `tests/runner/data/` | Measured budgets and shard costs of the suite runner |
 | `drivers/` | The published `bee/drivers` module and its suites |
 | `native/` | Go host integration, Hive handshake, hook posting and OS facts |
 | `e2e/` | End-to-end journeys through the built binary's screen, and `beeui` |
-| `build/` | Pinned toolchains, packing, release and CI tooling |
+| `build/` | Hygiene exceptions |
 | `.github/` | CI workflows and setup action |
 | `assets/` | README artwork |
-| `tools/corpus.py` | Embedded documentation generation and validation |
+| `tools/` | Go build and check tooling: toolchain, release, CI, suite runner, hygiene and corpus |
 
 `src/app` provides shared application clients and protocols; `src/apps` owns
 built-in Help, Library, Processes, Settings and Terminal applications.
@@ -241,14 +241,11 @@ fixture composition and copied fixture sources, `wippy.build.local.json`,
 
 ## Build
 
-Build on Linux or macOS with Git, Make, Python 3.10 or newer, Go, and a C/C++
-compiler. The Go toolchain version is pinned in `wippy.build.json`; Go can
-fetch that version automatically. Install the Python dependencies, then build:
+Build on Linux or macOS with Git, Make, Go and a C/C++ compiler. The Go
+toolchain version is pinned in `wippy.build.json`; Go can fetch that version
+automatically. Build:
 
 ```sh
-python3 -m venv .wippy/venv
-. .wippy/venv/bin/activate
-python3 -m pip install -r tests/requirements.txt
 make tools
 make build
 ./dist/bee
@@ -277,13 +274,13 @@ support. Fixture agents use isolated homes and fake provider values.
 
 ```sh
 make lint
-make test-python
+make test-tools
 make check SHARDS=8
 ```
 
 `make lint` checks repository hygiene, the documentation corpus, application
 source and fixture composition. After documentation edits, regenerate with `make agent-corpus-local`.
-`make check` runs lint, fixture lint, Python runner and build tests, boot checks and all
+`make check` runs lint, fixture lint, tooling tests, boot checks and all
 Lua suites. Without an
 explicit `SHARDS` value it uses up to four shards, depending on available CPUs.
 `make test TESTS=<substring>` selects Lua entries by ID; `make test-shard
@@ -295,15 +292,15 @@ size limits (65,536 bytes for Lua/Python/Go source; 1,000,000 bytes otherwise).
 Only `assets/bee.gif` is exempt from the general file limit. Domain exceptions
 in `build/hygiene_allowlist.json` require a literal path, exact comment or line,
 and a one-line reason; unused entries fail the check. Lua comment statements
-are parsed without execution in one batch by a Go helper using the toolchain's
-pinned `github.com/wippyai/go-lua` parser. `make tools` and `make hygiene` build
-the helper from `native/`. The existing
+are parsed without execution in one batch with the native host's pinned
+`github.com/wippyai/go-lua` parser. The
 CI lint stage runs this same check through `make ci-lint`.
 
-The Lua suites live in `tests/lua/`, the packaged harness in `tests/runner/`,
-and all Python unit tests in `tests/python/`. `make test-python` discovers every
-Python unit test, including build and release contracts. Runner measurements
-live in `tests/runner/data/`. `python3 -m tests.runner.compose` creates a
+The Lua suites live in `tests/lua/`, and the runner that shards them in
+`tools/internal/runner/`; `make test-tools` runs the tooling's own tests,
+including the build and release contracts. Runner measurements live in
+`tests/runner/data/`. The drivers suites' mock server and two harness fixtures are
+Python scripts run by the system `python3`. `make compose` creates a
 copy of the application with test-only seams. Each shard has its own state,
 fixture executables, databases, home and gateway port. The harness pulls
 required digest-pinned Docker images before starting suite deadlines and
@@ -322,8 +319,8 @@ boot checks and eight Lua shards on Linux, and combines their results in the
 Check gate. Platform jobs warm native build caches when required. macOS jobs
 compile and verify release targets; they do not run the Linux process guard.
 
-`python3 -m tests.runner.run --update-durations` records entry body and hygiene costs.
-`python3 -m tests.runner.budgets <passing results.json>` refreshes measured budgets
+`.wippy/build/beetest run --update-durations` records entry body and hygiene costs.
+`.wippy/build/beetest budgets <passing results.json>` refreshes measured budgets
 within the existing deadline limits. `make budgets RUNS=n` measures `n` runs
 under the declared ceilings and appends each passing shard's costs to
 `tests/runner/data/budgets.json`, which the runner reads to balance shards and
@@ -338,7 +335,33 @@ Linux with git, sqlite3 and unprivileged user namespaces.
 make e2e-self               # vet and test the harness itself, without a binary
 make e2e BEE=dist/bee       # run the journeys on a binary
 make e2e-hub BEE=dist/bee   # the journeys that install from the Wippy Hub
+make e2e-upgrade BEE=dist/bee BEE_OLD=/path/to/previous/bee
+make e2e-docker BEE=dist/bee
+make e2e-live BEE=dist/bee BEE_E2E_LIVE=/path/to/live.toml
+make e2e-live-stub BEE=dist/bee   # the live journey against the agy stub
 ```
+
+The release workflow runs `make e2e`. The other tiers run by hand:
+
+| Tier | Needs |
+|---|---|
+| `e2e-hub` | network access to the Wippy Hub |
+| `e2e-upgrade` | the previous release binary in `BEE_OLD` |
+| `e2e-docker` | a Docker daemon, the base image of the coding recipe already pulled; it removes what it creates |
+| `e2e-live` | the agy CLI and a signed-in account under `~/.agy-profiles`; it spends model turns |
+
+The live tier reads `BEE_E2E_LIVE`, a file kept outside the repository:
+
+```toml
+agy = "/path/to/agy"
+account = "name"
+model = "gemini-helium-high"
+turn_budget = 20
+```
+
+It puts only that agy on the run's PATH, accepts no other model, keeps at most
+two agent windows, and stops the run when the host's available memory falls
+under 20 GB or one of its processes passes 6 GB.
 
 A run writes its screen frames, contact sheets and `manifest.json` under
 `e2e/.runs/<journey>/<run>/artifacts/`.

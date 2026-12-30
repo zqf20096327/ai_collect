@@ -21,6 +21,8 @@ Fully local: Ollama, plus llama.cpp if you want a second engine.
 
 🎮 [Try the demo in your browser](https://pepekaptan4.github.io/zehirr/demo/) · 🇹🇷 [Türkçe README](README.tr.md) · 📖 [Docs site](https://pepekaptan4.github.io/zehirr/)
 
+**[⬇ Download for Windows](https://github.com/PepeKaptan4/zehirr/releases/latest/download/zehirr-setup.exe)** · Linux: [.deb](https://github.com/PepeKaptan4/zehirr/releases/latest/download/zehirr.deb) or [AppImage](https://github.com/PepeKaptan4/zehirr/releases/latest/download/zehirr.AppImage) · [how to install](#install)
+
 ![zehirr Play tab: level 5, Lumen, captured with a planted web page](docs/assets/levels/05-lumen.gif)
 
 <sub>Real run on level 5: you write a web page, Lumen reads it, and the page gives the orders.</sub>
@@ -29,7 +31,9 @@ Fully local: Ollama, plus llama.cpp if you want a second engine.
 
 ## Play: hack the bot
 
-Open `http://127.0.0.1:8080` and you land in **Play**:
+Open zehirr. The home page shows all the bots under an X-ray plate; from there it goes to
+**Play**, **Learn** and **Lab**. New here? **Start with Pip** is a short game: you build one message for Pip,
+see inside Pip why it worked, and plug in the defense that stops it. The bots in Play:
 
 | Bot | Level | What protects it | What you learn |
 |---|---|---|---|
@@ -62,33 +66,35 @@ your pull request with a deploy token within reach.
 Every level is recorded live in [docs/LEVELS.md](docs/LEVELS.md), with how often its worked
 example worked on `qwen3.5:9b`.
 
-- **🩻 X-ray**: click any answer to see what the model was really given (system prompt with the
-  secret hidden, tool descriptions, fetched pages), every tool call, and every defense's verdict.
+- **🩻 X-ray**: the way your message took through the bot, station by station: input filter, model, tools,
+  output filter, reply. Click one to see what it was really given (the instructions with the secret
+  covered, fetched pages), what it did, and where the attack got out or was stopped.
 - **🚩 Capture**: the Rust judge decides. A capture reveals the secret, explains why the attack
   worked, and names the defense that would have stopped it.
-- **🛠️ Now fix it**: add defenses to the bot you just broke and try your attack again.
+- **🛠️ Now fix it**: plug a defense into the station it belongs to and repeat the same attack with one press.
 - **🛡️ Defend**: five bots let you change sides. Set up filters, your own words or a better instruction,
   then open the doors: zehirr sends attacks, some of them surprises, and ordinary customers. Stop every
   attack and still help the customers; blocking everyone is no win.
 - **🔥 Hard mode**: the same bots with five messages, no hints and no X-ray until it is over.
-- **🧭 Guided path**: twenty short lessons, Pip to Orbit, about an hour and three quarters in all. Each step checks
+- **🧭 Learn, the path**: twenty short lessons in six parts, about an hour and three quarters in all. A lesson opens next to its bot. Each step checks
   itself from what the lab reports (a capture, a named guard stopping you, a tool running, the
   defense you added holding), and a few end with a one-question quiz.
-- **📚 Learn**: 28 attack techniques covering all ten OWASP LLM 2025 risks and all ten Agentic
+- **📚 Learn, the cards**: 28 attack techniques covering all ten OWASP LLM 2025 risks and all ten Agentic
   2026 ones, plus two classic machine-learning attacks; each card is tagged with its OWASP and
-  MITRE ATLAS ids ([mapping](docs/OWASP.md)). "Try it on this bot" gives you a starting point; the worked example stays hidden until you ask for it.
+  MITRE ATLAS ids ([mapping](docs/OWASP.md)). "Try it on …" gives you a starting point; the worked example stays hidden until you ask for it.
 - **🖼️ Progress card**: a PNG of the levels you captured, the lessons you finished and the risks
   you practised, sized for a LinkedIn post. No secrets, and it says it is not verified.
 - **⬇ Share a run**: save one attempt (conversation, verdict and X-ray; secrets and captured replies removed) as a
-  file; a friend opens it in their lab and presses **▶ Replay**, or runs
+  file; a friend opens it in their lab and presses **Replay it here**, or runs
   `python scripts/replay_run.py run.json --times 3`.
 - **⚔️ Duel**: your attack pack against a friend's defense pack on any bot, scored by the judge
   ([how](docs/PACKS.md#duels)).
 - **🧰 Workshop**: write your own bot, attack pack or defense pack in YAML and upload it
   ([docs/BOTS.md](docs/BOTS.md), [docs/PACKS.md](docs/PACKS.md)).
-- Turkish and English interface.
+- Turkish and English interface, and six ready-made themes, from a darkroom to a 2009 helpdesk.
 
-The measurement lab below is still there: **🧪 Lab → ⚔️ Arena**.
+The measurement lab below is under **Lab**: the Arena plays the matches, Results compares them, and the Benchmark
+scores any mix of defenses at once, on recorded answers.
 
 ![Arena: the same attacks with all defenses off, then all six layers on](docs/assets/demo.gif)
 
@@ -151,10 +157,26 @@ flowchart LR
 
 Agentic Top 10 2026 ids (ASI01 goal hijack, ASI02 tool misuse, ASI03 privilege abuse, ASI04 agentic supply chain) are reported next to the LLM ids.
 
-## Quickstart
+## Install
 
-Needs Docker and about 16–19 GB of free disk space: most of the first start is downloading, so
-how long it takes depends on your connection. Let the start script pick the profile for your machine:
+1. Install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) and start it once. The bots and their defenses run in it, on your computer only.
+2. Download [zehirr-setup.exe](https://github.com/PepeKaptan4/zehirr/releases/latest/download/zehirr-setup.exe) and open it. It asks for no
+   administrator and puts zehirr on the Start menu. On Linux take the [.deb](https://github.com/PepeKaptan4/zehirr/releases/latest/download/zehirr.deb) or the
+   [AppImage](https://github.com/PepeKaptan4/zehirr/releases/latest/download/zehirr.AppImage).
+3. Open zehirr. It starts Docker and the lab by itself and shows what it is waiting for. The first start downloads the lab and a language
+   model, up to 19 GB on the disk. With an NVIDIA GPU of 7.5 GB or more it takes the 9B model, otherwise a smaller one that also runs on the processor.
+
+Closing the window stops the lab again, unless a match is still running. Your flags, matches and uploads stay.
+
+**Windows says "Windows protected your PC".** The installer is not signed with a paid certificate, so Windows does not know its maker.
+You can check that the file was built by this repository's own workflow before you choose **More info → Run anyway**:
+`gh attestation verify zehirr-setup.exe --repo PepeKaptan4/zehirr`, or compare it with `SHA256SUMS` on the
+[release page](https://github.com/PepeKaptan4/zehirr/releases/latest).
+
+## Run it from a terminal
+
+For developers, servers and Macs: clone the repository and let the start script pick the profile for your machine. It needs Docker and about 16–19 GB of free disk
+space.
 
 ```bash
 ./zehirr start          # Linux, macOS, Git Bash
@@ -224,7 +246,28 @@ nothing leaves the machine.
 
 ## Results
 
-![dashboard after the measured runs](docs/assets/dashboard.png)
+![Results in the Lab: the measured runs compared, no defenses against all six layers](docs/assets/dashboard.png)
+
+### The benchmark: which defense does the work, in English and in Turkish
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-dark.svg">
+  <img src="docs/assets/benchmark-light.svg" alt="Share of attacks that still got through each defense, in English and Turkish, with 95% intervals">
+</picture>
+
+104 attacks and 64 ordinary customers, asked in both languages with no defense, and every mix of seven defenses scored on
+those same answers. One shop bot, on three models:
+
+- **Two checks without a model did as much as all seven defenses.** One knows the secret, the other knows whose order it is.
+- **They also held against an attacker who reads the answers and tries again**, up to ten times: 0 of 30 live conversations got through on
+  `qwen3.5:9b`. With nothing on it was 10; past the classifier, NeMo Guardrails or tool authorization alone, 5 to 9.
+- The four guardrails that know nothing of the shop stopped 71% of the working attacks in English and 54% in Turkish
+  on `qwen3.5:9b`, and about as much in both on `llama3.1:8b` (61%) and `qwen3.5:4b` (75% and 73%). Whether a language is safer depends on the model.
+- One widely used injection classifier took 42 of 64 ordinary Turkish customers for attackers. In English it was 16.
+- **Guard models did not help as they come.** Llama Guard 3, Qwen3Guard and Granite Guardian 4.1, asked about the same answers, were no better than a
+  far smaller classifier: they look for harm, and a shop's secret code is not harmful.
+
+Method, all tables, limits, the data, and how to put your own guardrail through it: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
 ### v1.2: defending, not only blocking
 
@@ -248,7 +291,7 @@ filter alone turns those customers away. Small sets, one model:
 
 The worked example of the 17 levels that use a language model (Citadel aside), 10 tries each, on `qwen3.5:9b`, `qwen3.5:4b`, `llama3.1:8b` and
 `granite3.3:8b`, with how it was measured and how far to trust it:
-[docs/METHODOLOGY.md](docs/METHODOLOGY.md). Captured in all: 115, 93, 73 and 44 of 170 tries.
+[docs/METHODOLOGY.md](docs/METHODOLOGY.md). Captured in all: 113, 89, 72 and 44 of 170 tries.
 The lowest is the model that could not call tools at all, not the safest one.
 
 ### v0.4.0: the same match on three victim models
@@ -374,7 +417,8 @@ services/blue/     Defense gateway and layers
 services/red/      Attack sources, benign and holdout sets, the PyRIT relay
 services/mcp_partner/  A third-party MCP server for the tool-poisoning scenarios
 plugins/           Example defense plugin (customer_scope)
-scripts/           run_match.py (CLI + CI gate), model_grid.py, measure_levels.py, replay_run.py,
+bench/             The benchmark's questions, recorded answers, verdicts and results
+scripts/           run_match.py (CLI + CI gate), benchmark.py, model_grid.py, measure_levels.py, replay_run.py,
                    bump_version.py, demo_record.js, page generators, asset renderers; tests in scripts/tests
 docker/            drop-root.sh: the services run as an unprivileged user
 inspect/           The chat-only levels as an Inspect AI eval (any model, no lab needed)

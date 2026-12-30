@@ -125,7 +125,7 @@ You can also install the full pack during bootstrap:
 curl -fsSL https://raw.githubusercontent.com/Dsadd4/AgentFigureGallery/main/scripts/install.sh | env AFG_INSTALL_FULL_PUBLIC=1 bash
 ```
 
-![AgentFigureGallery candidate counts by plot type](docs/assets/agentfiguregallery-scale-overview.png)
+![AgentFigureGallery candidate counts by plot type](https://dsadd4.github.io/AgentFigureGallery/assets/agentfiguregallery-scale-overview.png)
 
 ---
 
@@ -228,6 +228,11 @@ AgentFigureGallery can grow after install via `ExtendAgent/README.md` or communi
 - `docs/TRUST_AND_INSTALL.md`: exact installer behavior and uninstall guide.
 - `docs/COMMUNITY_PACKS.md`: community contribution schemas and review gates.
 - `docs/REMOTE_FULL_VALIDATION.md`: 16,341-candidate public pool validation and counts.
+
+## Community & Contact
+
+- **Questions, suggestions & showcases**: join [GitHub Discussions](https://github.com/Dsadd4/AgentFigureGallery/discussions) (share your evolved figures in **Show and tell**).
+- **Direct contact**: maintained by **Yifan Li ([Dsadd4](https://github.com/Dsadd4))**, PhD in Data Science. Questions, suggestions, and research or publication-figure collaborations are always welcome at **yifanliscn@gmail.com**.
 
 ---
 

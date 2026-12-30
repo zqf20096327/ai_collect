@@ -2,17 +2,17 @@
   <img src="docs/assets/readme-banner.svg" width="100%" alt="Nulliøn. Hand it off. Get on with your day. An AI assistant that runs on your own computer.">
   <h1>Nulliøn</h1>
   <p><strong>The AI assistant that does your online errands, from your own computer.</strong></p>
-  <p>Ask in a chat. Nullion opens the websites, compares the options, fills in the form,<br>and comes back with an answer you can use.</p>
+  <p>Ask in a chat. Nullion opens the websites, compares the options, fills in the form,<br>and comes back with an answer you can use. Meanwhile, ask it the next thing.</p>
   <p>
     <a href="#install-it-with-one-command"><strong>Install it</strong></a> ·
     <a href="#what-would-you-hand-off">See examples</a> ·
-    <a href="https://www.nullion.ai/#demo">Watch the demo</a> ·
+    <a href="https://www.nullion.ai/how-to/">How-to guides</a> ·
     <a href="docs/README.md">Read the docs</a>
   </p>
   <p>
-    <a href="https://github.com/shumanhi/nullion/releases"><img src="https://img.shields.io/github/v/release/shumanhi/nullion?label=release&color=7b63ff" alt="Latest release"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-7b63ff" alt="Apache 2.0 license"></a>
-    <img src="https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows%20%7C%20Linux-7b63ff" alt="Runs on macOS, Windows and Linux">
+    <a href="https://github.com/shumanhi/nullion/releases"><img src="https://img.shields.io/github/v/release/shumanhi/nullion?label=release&color=2f5fe8" alt="Latest release"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-2f5fe8" alt="Apache 2.0 license"></a>
+    <img src="https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows%20%7C%20Linux-2f5fe8" alt="Runs on macOS, Windows and Linux">
   </p>
 </div>
 
@@ -30,6 +30,29 @@ None of it is hard. It just takes your time. Hand it to Nullion.
 | Refreshing a sold-out page | “Watch this ticket page until 6 and tell me if two seats open up.” | A message when it happens, and quiet until then |
 | Losing track of a date | “Remind me on Friday at 9 to call the plumber.” | A reminder in the chat you use |
 | Starting Monday in your inbox | “Every weekday at 8, tell me which emails need an answer today.” | A morning briefing, once you've connected your email (preview) |
+
+## New in v0.14
+
+- **A new look.** The web app is blue, in light and dark, and fits a phone.
+- **Quicker to start.** Searches can begin while Nullion is still planning, and many longer
+  answers appear while they're written. [How quick is it?](#quick-where-it-counts)
+- **Your own skills.** Write down how you like things done, and Nullion uses it when it fits.
+- **Updates that finish by themselves.** `/update` waits for running jobs, restarts
+  Nullion and tells you when it's back.
+- **Fuller answers.** Nullion reads whole tables, timetables and PDF pages, and each
+  item in a list keeps its own link.
+- **Change your mind midway.** Stop an answer while it's being written, or correct a
+  request while it's running.
+- **More kinds of files.** Send a Word, PowerPoint or Excel file and ask about it.
+- **Pictures without an API key.** Create images with your ChatGPT sign-in.
+- **Quieter jobs.** Scheduled jobs send what they found even when they reach a limit,
+  and Doctor writes only when there is something to know or decide.
+
+With v0.14.1, a live tracker can also buy for you within limits you set, and answers about
+events, emails and files are more reliable. Buying is new, so start with something small.
+
+Everything else is in the release notes for [v0.14.0](docs/releases/v0.14.0.md) and
+[v0.14.1](docs/releases/v0.14.1.md).
 
 ## Watch it work, in a browser you share
 
@@ -57,7 +80,19 @@ Nullion reads the pages for you and starts with the result. You get links to the
 sources and a note on anything it couldn't confirm. Need a file? Ask for a PDF or a
 spreadsheet and it arrives in the chat.
 
-![A chat in which Nullion compares three dishwashers, recommends one and attaches a PDF](docs/assets/readme-compare.png)
+<img src="docs/assets/readme-chat-light.png" width="100%" alt="The Nullion app: a chat that compares three dishwashers, recommends one and attaches a PDF">
+
+### Don't wait. Ask the next thing.
+
+Send several requests in the same chat. Nullion works on them at the same time, and a
+quick one doesn't wait for a long one.
+
+<img src="docs/assets/readme-several-light.png" width="100%" alt="One chat with three requests: the reminder is already set while Nullion still compares dishwashers and looks up museum hours">
+
+- **Changed your mind?** Just say so. A correction goes to the request it's about.
+- **Works where you chat:** in the app, Telegram, Slack and Discord.
+- **One thing takes turns:** clicking and typing on websites is done one task at a time.
+  Reading pages goes on beside it.
 
 ### It does the typing. You make the call.
 
@@ -65,7 +100,7 @@ Nullion can fill in a booking or an order on a website. Before the step that
 buys, books, pays, cancels or sends, it shows you the details and asks. Reply
 with `1` to go ahead or `2` to stop.
 
-![A chat in which Nullion has filled in a haircut booking and asks before the last step](docs/assets/readme-booking.png)
+<img src="docs/assets/readme-booking-light.png" width="100%" alt="A chat in which Nullion has filled in a haircut booking and asks before the last step">
 
 The check has [limits](src/nullion/plugins/browser_plugin/README.md#before-the-last-step-on-a-website),
 so follow along when money or a binding booking is involved.
@@ -76,7 +111,31 @@ Ask for a one-time reminder, a job that runs every morning, or a check that
 repeats until a time you choose. Nullion writes to you when there is something
 to know.
 
-![A chat in which Nullion watches a ticket page and reports two free seats](docs/assets/readme-watch.png)
+<img src="docs/assets/readme-trackers-light.png" width="100%" alt="The Trackers page: one watches for two seats together, one has found a table">
+
+### Teach it once.
+
+Write down how you like something done, in your own words. Nullion uses it when it
+fits, and you can change it or switch it off at any time.
+
+<img src="docs/assets/readme-skills-light.png" width="100%" alt="The Skills page with a meal plan, a packing list and a complaint letter written by the user">
+
+### See what it remembers.
+
+What Nullion remembers about you is on one page. Correct it, or delete it.
+
+<img src="docs/assets/readme-memory-light.png" width="100%" alt="The Memory page with preferences and facts that can be changed or deleted">
+
+## Quick where it counts
+
+- **Simple replies typically take about 2 seconds.** That's the whole answer, not the first word.
+- **Longer answers don't keep you waiting.** Many appear paragraph by paragraph while they're written.
+- **Searches get a head start.** They can begin while Nullion is still planning, and you
+  see which websites it's reading.
+
+<sub>Middle value of 48 replies without web pages or files, December 2026, Nullion v0.13, on one
+Mac with GPT-6.2 Sol. Your speed depends on the AI you choose and your connection. Research on
+many websites takes longer.</sub>
 
 ## Why people keep it around
 
@@ -88,10 +147,11 @@ to know.
   the aisle seat. You can read, correct and delete everything it remembers.
 - **You choose the AI behind it.** Sign in with your ChatGPT account, use a key
   from OpenAI, Anthropic, Google and others, or run a local model with Ollama.
-- **It doesn't run off on its own.** Long searches stop at a limit. You see what
-  was found and choose to continue or stop.
-- **It's yours.** The code is open and free to use. There is no Nullion account
-  to create. Your AI provider may charge for its part.
+- **It doesn't run off on its own.** Long searches go on only while they still find
+  something, and only up to a limit. Then you see what was found.
+- **It's yours, and it costs nothing.** Nullion is open source under the
+  [Apache License 2.0](LICENSE). There's no paid version, no trial and no Nullion account.
+  The AI account you connect may have its own costs.
 
 ## Install it with one command
 
@@ -156,9 +216,9 @@ and asks first. See [Configuration](docs/configuration.md),
 - **Everyone gets their own space.** Add family or teammates with their own memory
   and permissions. They share one browser, so they can also reach accounts that
   are signed in there.
-- **Protect the computer itself.** Nullion encrypts the chat history and protects
-  saved keys. Other local files, such as reports, logs and the browser profile,
-  can still hold private information.
+- **Protect the computer itself.** Nullion encrypts its chat history file and saved
+  provider keys. Its database holds readable text from chats and emails. Reports, logs
+  and the browser profile can be private too, so turn on your computer's disk encryption.
 
 Read [Security and data handling](SECURITY.md) before you connect accounts.
 
@@ -195,7 +255,7 @@ that's private. Found a security problem? Please don't post it there. The
 
 ## Updates and help
 
-See the [release notes](docs/releases/v0.13.0.md) for what's new and what to
+See the [release notes](docs/releases/v0.14.1.md) for what's new and what to
 check after an update.
 
 Update an installed copy to the latest release:

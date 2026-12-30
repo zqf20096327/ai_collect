@@ -61,9 +61,9 @@
 | :--- | ---: | ---: |
 | 专项优先代理 | <!--count:standard.p0-->135 | <!--count:lite.p0-->135 |
 | 国内业务直连 | <!--count:standard.cn-->3,755 | <!--count:lite.cn-->3,755 |
-| 广告拦截 | <!--count:standard.ads-->62,148 | <!--count:lite.ads-->661 |
+| 广告拦截 | <!--count:standard.ads-->62,552 | <!--count:lite.ads-->661 |
 | 本地、海外例外与兜底 | <!--count:standard.other-->64 | <!--count:lite.other-->64 |
-| **总计** | **<!--count:standard.total-->66,102** | **<!--count:lite.total-->4,615** |
+| **总计** | **<!--count:standard.total-->66,506** | **<!--count:lite.total-->4,615** |
 
 > **开启自动更新**：导入远程配置后，在 Shadowrocket「设置 → 自动更新 → 配置」中打开自动后台更新（间隔选 1 天），并保持系统「后台 App 刷新」开启即可自动同步新版。原有 V2 订阅可直接刷新原地址，V1 用户可继续使用 [v1 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)。
 
@@ -191,6 +191,8 @@ V2 构建会同步推送到 `v2` 兼容分支，[V1 构建](https://github.com/b
 - **Siri / Apple Intelligence 参考**：[ma-wenqian/ai-proxy-rules](https://github.com/ma-wenqian/ai-proxy-rules)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[Hawaiine/mihomo-rules](https://github.com/Hawaiine/mihomo-rules)、[BrownieCoder/SiriAI-RouteKit](https://github.com/BrownieCoder/SiriAI-RouteKit)
 
 更多专项文档、社区帖子与实测出处见 [RULES_SOURCES.md](RULES_SOURCES.md)；构建版本与文件哈希见 [manifest.json](manifest.json)。
+
+友情链接 · [<img src="assets/linux-do.svg" width="20" height="20" align="absmiddle" alt="" /> LINUX DO](https://linux.do/)
 
 ## 许可
 

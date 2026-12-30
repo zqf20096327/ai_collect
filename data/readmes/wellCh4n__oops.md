@@ -7,6 +7,7 @@ OOPS is a Kubernetes PaaS where **humans and AI Agents are equal first-class ope
 
 [中文](docs/README.zh.md)
 
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/oops)](https://artifacthub.io/packages/search?repo=oops)
 [![React Doctor](https://www.react.doctor/share/badge?p=oops&s=84&w=232&f=60)](https://www.react.doctor/share?p=oops&s=84&w=232&f=60)
 
 ![Applications](snapshots/applications.png)
@@ -58,6 +59,33 @@ Configuration snippets for **Cursor**, **Codex**, **VS Code**, and other MCP cli
 
 ## Quick Start
 
+### Try locally in 1 command (k3d / kind)
+
+Spin up a local Kubernetes cluster with a local image registry, install OOPS via Helm, and automatically register the cluster as the `local` environment:
+
+```bash
+./scripts/try-local.sh
+# Tear down when finished:
+./scripts/try-local.sh down
+```
+
+### Install on Kubernetes (Helm)
+
+Install directly from the OCI Helm chart (published to GHCR on each release tag) or from `./charts/oops`:
+
+```bash
+helm install oops oci://ghcr.io/wellch4n/charts/oops \
+  --namespace oops --create-namespace
+```
+
+Forward the proxy service (or enable `ingress.enabled=true` in [charts/oops/values.yaml](charts/oops/values.yaml)):
+
+```bash
+kubectl -n oops port-forward svc/oops 8080:80
+```
+
+### Docker Compose
+
 Pulls prebuilt images (`ghcr.io/wellch4n/oops-backend:latest` and `ghcr.io/wellch4n/oops-frontend:latest`) with a bundled MySQL 8.4 container:
 
 ```bash
@@ -66,7 +94,7 @@ cp docker/application.yml.example docker/application.yml
 docker compose -f docker/docker-compose.yml up -d
 ```
 
-Open <http://localhost:8080> and sign in with `admin` / `admin123` (override `oops.admin.password` in `application.yml`).
+Open <http://localhost:8080> and sign in with `admin` / `admin123` (override `oops.admin.password` in `application.yml` or `--set config.admin.password=...` in Helm).
 
 <details>
 <summary>Other installation options (build Docker images locally / run from source)</summary>
@@ -79,7 +107,7 @@ Bundled MySQL:
 docker compose -f docker/docker-compose.build.yml up -d --build
 ```
 
-Existing MySQL — edit `spring.datasource` in `docker/application.yml` first:
+Existing MySQL — edit `database.dsn` in `docker/application.yml` first:
 
 ```bash
 docker compose -f docker/docker-compose.local.yml up -d --build
@@ -87,12 +115,12 @@ docker compose -f docker/docker-compose.local.yml up -d --build
 
 ### Run from source
 
-Requires JDK 25 and Node.js 20+ with pnpm.
+Requires Go 1.27+ and Node.js 22+ with pnpm.
 
 ```bash
 # Backend
 cp config/application.yml.example config/application.yml
-./mvnw spring-boot:run
+go run ./cmd/oops
 
 # Frontend
 cd web && pnpm install && pnpm dev

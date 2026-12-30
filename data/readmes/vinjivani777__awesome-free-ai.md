@@ -4,7 +4,7 @@ Free, open-source AI tools you can run yourself, with what most lists leave out:
 
 Only projects that are still active make the list. Search all of them, with filters, at **[freeairepo.com](https://www.freeairepo.com)**.
 
-_Last updated 2026-12-29._
+_Last updated 2026-12-30._
 
 ## Contents
 
@@ -27,16 +27,16 @@ _Last updated 2026-12-29._
 
 | Repo | What it does | Stars this week |
 |---|---|---:|
-| [dsh-Go](https://www.freeairepo.com/repo/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。 | +7,457 |
-| [orca](https://www.freeairepo.com/repo/stablyai/orca) | Orchestrate multiple AI agents in one interface. | +6,554 |
-| [ui-ux-pro-max-skill](https://www.freeairepo.com/repo/nextlevelbuilder/ui-ux-pro-max-skill) | Generates professional UI/UX design systems using AI. | +3,755 |
-| [reverse-api-engineer](https://www.freeairepo.com/repo/kalil0321/reverse-api-engineer) | The agent that turns websites into APIs! | +3,549 |
-| [omega](https://www.freeairepo.com/repo/future-agi/omega) | Next-generation open-source framework for long-running, self-improving autonomous AI agen… | +3,095 |
-| [ARTEX](https://www.freeairepo.com/repo/BaaRai/ARTEX) | ARTEX - AI autonomous penetration testing system (English translation; upstream: Autumn-2… | +2,444 |
-| [freefall](https://www.freeairepo.com/repo/walidboulanouar/freefall) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent f… | +2,429 |
-| [rea](https://www.freeairepo.com/repo/morluto/rea) | Reverse engineer binaries, applications, and runtime behavior with AI agents. | +2,283 |
-| [Horizon](https://www.freeairepo.com/repo/Thysrael/Horizon) | AI-powered news aggregator and briefing generator. | +2,269 |
-| [future-agi](https://www.freeairepo.com/repo/future-agi/future-agi) | Platform for evaluating and improving AI agents and LLMs. | +2,215 |
+| [orca](https://www.freeairepo.com/repo/stablyai/orca) | Orchestrate multiple AI agents in one interface. | +3,583 |
+| [dsh-Go](https://www.freeairepo.com/repo/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。 | +3,506 |
+| [ui-ux-pro-max-skill](https://www.freeairepo.com/repo/nextlevelbuilder/ui-ux-pro-max-skill) | Generates professional UI/UX design systems using AI. | +2,328 |
+| [reverse-api-engineer](https://www.freeairepo.com/repo/kalil0321/reverse-api-engineer) | The agent that turns websites into APIs! | +2,163 |
+| [Horizon](https://www.freeairepo.com/repo/Thysrael/Horizon) | AI-powered news aggregator and briefing generator. | +1,775 |
+| [smooth](https://www.freeairepo.com/repo/fursonek/smooth) | A bar, home panel, Start and window switcher for Windows 11, written in Rust | +1,713 |
+| [ARTEX](https://www.freeairepo.com/repo/BaaRai/ARTEX) | ARTEX - AI autonomous penetration testing system (English translation; upstream: Autumn-2… | +1,568 |
+| [omega](https://www.freeairepo.com/repo/future-agi/omega) | Next-generation open-source framework for long-running, self-improving autonomous AI agen… | +1,488 |
+| [sculta](https://www.freeairepo.com/repo/wrong-nebula/sculta) | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling en… | +1,389 |
+| [freefall](https://www.freeairepo.com/repo/walidboulanouar/freefall) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent f… | +1,320 |
 
 ## Free alternatives to paid AI tools
 

@@ -88,7 +88,8 @@ drsh -p "Can AI agents do real software engineering work yet?"
 nothing until you confirm. A free OpenRouter key (no card) is at
 <https://openrouter.ai/keys> ([50 requests/day and 20/min](https://openrouter.ai/docs/api_reference/limits),
 or 1,000/day after buying 10 credits — about 2 to 3 runs/day at the
-17-request planned maximum, fewer with failed searches or retries); free
+17-request planned maximum of a quick or standard run, fewer with failed
+searches or retries); free
 no-card keys from [NVIDIA NIM](https://build.nvidia.com) and
 [Google AI Studio](https://aistudio.google.com/apikey) also work, directly or
 as automatic backups via [`model_fallback`](#models). The default
@@ -142,7 +143,8 @@ page behind it:
 The same configured model writes the analysis, checks claims against bounded
 excerpts of the fetched pages, and writes the report in separate calls (with
 `openrouter/free` or `model_fallback`, calls in one run can be answered by
-different models or providers). For non-computed
+different models or providers). To have another model check, set
+[`models.fact_check`](docs/configuration.md#a-model-for-one-phase). For non-computed
 `supported` claims, code verifies each quoted passage in the stored page or
 snippet text; computed figures are checked in code. Only `supported` claims
 back the `Answer` section, blocked conclusions may be rewritten once, and all
@@ -226,17 +228,21 @@ your Claude subscription through Claude Code,
   [OpenRouter's free tier](https://openrouter.ai/docs/api_reference/limits) is
   capped at 20 requests/min and 50/day (or 1,000/day after buying 10 credits,
   checked December 2026) — about 2 to 3 runs/day at the 17-request planned
-  maximum (retries, failed searches,
+  maximum of a quick or standard run, 19 in deep (retries, failed searches,
   [report images](docs/usage.md#report-images) and extra sub-topics add
   requests). `drsh doctor` shows how many free requests your key has left
   today.
 - **Backup providers (`model_fallback`):** to keep running past a daily cap,
-  rate limit or outage, store keys for backup providers with `drsh login`
-  (for example free keys for `nvidia` or `google-ai-studio`, then switch back
-  to your primary with `drsh model`) and set
-  [`model_fallback`](docs/configuration.md#falling-back-to-another-model-provider)
-  (e.g. `DEEP_RESEARCH_MODEL_FALLBACK=nvidia,google-ai-studio`). Each key
+  rate limit or outage, store keys for backup providers with
+  `drsh login --keep-model` (for example free keys for `nvidia` or
+  `google-ai-studio`), which leaves your primary model as it is, and pick
+  them in order in `drsh setup model`, or script it with
+  `drsh setup model --fallback nvidia,google-ai-studio`
+  ([details](docs/configuration.md#falling-back-to-another-model-provider)). Each key
   stays bound to its own endpoint.
+- **A model per phase (`models.<phase>`):** plan on a cheap model, or have
+  another provider's check the claims and give contradictions a second opinion
+  ([details](docs/configuration.md#a-model-for-one-phase)).
 - **Paid APIs, subscriptions and local servers:** pick any paid provider, your
   Claude subscription via Claude Code, Ollama, or another OpenAI-compatible
   local server (vLLM, LM Studio, llama.cpp). With a local model, web searches
@@ -250,6 +256,7 @@ drsh                                      # interactive start screen
 drsh -p "question" --mode deep            # quick | standard | deep (checked) | instant (unchecked)
 drsh -p "question" --format brief         # standard | brief | detailed | table (--topics, --pages, --jsonl)
 drsh serve [reports/<run>/<run>.json]     # launch or audit runs in the browser
+drsh mcp                                  # serve research to an MCP client (Claude Desktop, Cursor, VS Code)
 drsh --resume reports/<run>.partial.json  # continue an interrupted run (or --resume-latest)
 drsh view reports/<run>/<run>.json        # print a saved report, offline (also --latest)
 drsh audit reports/<run>/<run>.json       # inspect fact-check claims and quotes, offline
@@ -287,6 +294,24 @@ npx skills add juanhuttemann/deep-research
 ```
 
 Or copy `skills/deep-research/` into the agent's skills directory.
+
+### MCP server
+
+`drsh mcp` gives any MCP client (Claude Desktop, Cursor, Windsurf, VS Code,
+Goose, Zed) tools to run fact-checked research, ask about finished runs and
+search their saved sources offline. Run `drsh setup` first, then add it to the
+client's configuration:
+
+```json
+{"mcpServers": {"drsh": {"command": "drsh", "args": ["mcp"]}}}
+```
+
+Runs go on in the background while the agent works, and are kept in
+`~/.deep-research/runs`. `--max-tokens` and `--max-cost-usd` cap what the
+agent can spend. The [usage reference](https://drsh.app/docs/usage/#mcp) lists
+the tools and other clients' setup.
+
+### Pi
 
 [Pi](https://pi.dev) has a native extension with live progress, plan review
 and follow-up questions in Pi's own dialogs. By default it uses the model you

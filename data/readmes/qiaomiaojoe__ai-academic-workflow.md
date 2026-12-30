@@ -1,6 +1,6 @@
 # AI学术工作流 · 「AI学术训练营」skills 库（乔淼PhD）
 
-> 「**AI学术训练营**」（乔淼PhD）配套的 **AI学术工作流** skills 库，按 **期刊初稿**、**综述文章**、**投稿与审稿** 三条工作流组织，共 **48 个 skills**。先选要完成的工作流，再按阶段调用 skill；也可以独立运行某一步。支持 Claude Code / Codex。
+> 「**AI学术训练营**」（乔淼PhD）配套的 **AI学术工作流** skills 库，按 **期刊初稿**、**综述文章**、**投稿与审稿** 三条工作流组织，共 **50 个 skills**。先选要完成的工作流，再按阶段调用 skill；也可以独立运行某一步。支持 Claude Code / Codex。
 >
 > **谁在用**：AI学术训练营学员
 ---
@@ -25,7 +25,7 @@
 
 ---
 
-## Skills 树（按工作流分类 · 48 个）
+## Skills 树（按工作流分类 · 50 个）
 
 以下是使用导航，按 **工作流 → 阶段 → skill** 展开；仓库中的安装目录仍为 `skills/<name>/`。同一个 skill 可被多条工作流复用，数量按唯一 skill 目录统计，不重复计数。
 
@@ -39,6 +39,7 @@ AI学术工作流
 │   ├── 04 研究设计
 │   ├── 05 数据分析
 │   ├── 06 全文初稿
+│   ├── 配套：去 AI 味与文风（任何稿件都能用） · prose-rewrite / style-profile
 │   └── 配套：数据 Skill 工坊
 ├── 综述文章
 │   ├── 01 综述选题（系统 / 半系统·叙事 / 整合式）
@@ -130,6 +131,13 @@ AI学术工作流
 | 步骤级 | [`model-paper-deconstruct`](skills/model-paper-deconstruct/SKILL.md) | 拆 Model Paper：动静虚实四产出高密度拆解（≥6000 字） |
 | 步骤级 | [`article-framework`](skills/article-framework/SKILL.md) | 反推文章框架：5 Part 骨架 + 引用预算 + 结构对照 + 可视化 |
 | 步骤级 | [`fulltext-draft`](skills/fulltext-draft/SKILL.md) | 全文初稿扩写：骨架 → 可打磨的段落散文（管线终点） |
+
+#### 配套 · 去 AI 味与文风（任何稿件都能用）
+
+| 层级 | Skill | 用途 |
+|------|-------|------|
+| 步骤级 | [`prose-rewrite`](skills/prose-rewrite/SKILL.md) | 去掉一节的 AI 味，改得读一遍就懂，意思不变；交改后稿和带修订的 Word。不用先诊断，综述、投稿前的稿子也能用 |
+| 步骤级 | [`style-profile`](skills/style-profile/SKILL.md) | 学一位作者的文风，存成一份档案；改稿时点名才用 |
 
 #### 配套 · 数据 Skill 工坊（自己造 skill）
 
@@ -308,6 +316,7 @@ cp -r ai-academic-workflow/skills/* "${CODEX_HOME:-$HOME/.codex}/skills/"
 - "跑综述的文献检索和筛选" → `sr-search-record`
 - "综合我的综述语料库" → `review-synthesis`；"写综述文章初稿" → `review-draft`
 - "诊断这份初稿，保留我的核心观点" → `manuscript-diagnosis`；"按我批准的问题清单改稿" → `manuscript-revision`
+- "去掉这一节的 AI 味" → `prose-rewrite`；"读我的文章，建一份我的文风" → `style-profile`；"用我的文风改这一节" → `prose-rewrite`
 - "核对目标期刊要求并整理投稿材料" → `journal-requirements-check` → 确认要求后 `submission-package-preparation`
 - "拆解审稿意见，先给我回应方案" → `review-response-planning`；"按已确认意见返修并写逐条回复" → `review-revision-response`
 

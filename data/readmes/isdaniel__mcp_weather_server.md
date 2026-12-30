@@ -651,7 +651,8 @@ To add new weather or time-related tools:
 ## Dependencies
 
 ### Core Dependencies
-- `mcp>=1.0.0` - Model Context Protocol implementation
+- Python 3.11+ (required by the mcp 2.x SDK)
+- `mcp>=2,<3` - Model Context Protocol implementation
 - `httpx>=0.28.1` - HTTP client for API requests
 - `python-dateutil>=2.8.2` - Date/time parsing utilities
 

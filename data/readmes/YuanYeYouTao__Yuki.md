@@ -1,4 +1,4 @@
-<!-- release-baseline: version=4.2.0 schema=0181 -->
+<!-- release-baseline: version=4.2.2 schema=0191 -->
 
 中文（默认） · [English](README.en.md)
 
@@ -11,13 +11,15 @@
 <p><b>一个工作能力很强的 superagent，也是真实的同事和朋友</b></p>
 
 <p>
-  <a href="https://github.com/YuanYeYouTao/Yuki/releases/tag/v4.2.0"><img src="https://img.shields.io/badge/Stable-4.2.0-blue" alt="Yuki 4.2.0 stable"></a>
+  <a href="https://github.com/YuanYeYouTao/Yuki/releases/latest"><img src="https://img.shields.io/github/v/release/YuanYeYouTao/Yuki?label=Stable&amp;color=blue" alt="Latest stable Yuki release"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
-  <a href="https://github.com/YuanYeYouTao/Yuki/actions/workflows/quality.yml"><img src="https://github.com/YuanYeYouTao/Yuki/actions/workflows/quality.yml/badge.svg" alt="Quality"></a>
+  <a href="https://github.com/YuanYeYouTao/Yuki/actions/workflows/quality.yml"><img src="https://github.com/YuanYeYouTao/Yuki/actions/workflows/quality.yml/badge.svg?branch=main" alt="Quality"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--only-blue" alt="AGPL-3.0-only License"></a>
 </p>
 
-[安装](#安装) · [桌面客户端](https://github.com/Institute-of-Agent-Life/Yuki-Desktop) · [使用帮助](docs/help.md) · [4.2.0 更新说明](docs/releases/v4.2.0.md)
+[安装](#安装) · [桌面客户端](https://github.com/Institute-of-Agent-Life/Yuki-Desktop) · [使用帮助](docs/help.md) · [4.2.2 更新说明](docs/releases/v4.2.2.md)
+
+<p>QQ 交流群 <code>1049765710</code></p>
 
 </div>
 
@@ -28,6 +30,19 @@ Yuki 是一个开源、自己部署的 superagent，工作能力非常强。御�
 她也不只是住在聊天软件里。她住在容器里，有一台自己长期用的电脑。意外重启了，任务也不会消失，她会接着上一次的断点继续干活。你的几台设备，她也能一起管。
 
 <p align="center"><img src="img/showcase/send.gif" alt="在 Yuki Desktop 里给 Yuki 发消息，她回复" width="735"></p>
+
+## 4.2.2 有什么新功能
+
+**Inbox 与 Outbox 重构。** 一句话既能回答任务 A，又能补充任务 B。长回复发到一半断线，Yuki 会逐段核对回执，接着处理还没发的部分。平台没给准信时保留未知，避免重复发送。[看收件、投递与调度的改动](docs/releases/v4.2.2.md#inbox-与-outbox-重构)。
+
+**性能优化。** 独立工具可以并行，长任务增量保存，模型连接可以复用。16 人同时在线的回放中，一人私聊引起的无关唤醒从每轮 1,050 次降到 0。[看首响、调度与模型请求的实测](docs/releases/v4.2.2.md#性能优化)。
+
+- **联网搜索和读网页可以分开选。** 超级管理员可以私聊说“用 DeepSeek 搜索，读网页直接打开，聊天模型别动”。
+- **能查自己电脑上的 Codex 额度。** 连接器升级到 0.10.15 后，私聊问“我这台电脑的 Codex 额度什么时候重置？”Yuki 自己使用的 ChatGPT 订阅另查官方用量页。
+
+**从 4.2.1 升级**，先保存正在做的工作并备份。数据库从 `0187` 升至 `0191`，旧版 Desktop 仍可连接。
+
+[全部 PR 和新功能](docs/releases/v4.2.2.md) · [从 4.2.1 升级](docs/upgrade-4.2.2.md) · [桌面端下载](https://github.com/Institute-of-Agent-Life/Yuki-Desktop/releases)
 
 ## 干活
 
@@ -101,10 +116,10 @@ Gemini 会低一些，大概 75%。他们的缓存是官方尽力而为，不保
 | 我想… | 怎么装 |
 | --- | --- |
 | 在自己电脑上用，最简单 | 装好 Docker，打开 [Yuki Desktop](https://github.com/Institute-of-Agent-Life/Yuki-Desktop)，选「在本机部署 Yuki」，跟着填完就能聊天 |
-| 放在服务器上 24 小时在线 | 运行下面的安装器，再用它给出的配对码连接 Yuki Desktop |
+| 放在服务器上 24 小时在线 | 运行下面的最新稳定版安装器，再用它给出的配对码连接 Yuki Desktop |
 
 ```sh
-curl -fsSLO https://github.com/YuanYeYouTao/Yuki/releases/download/v4.2.0/install.sh
+curl -fsSLO https://github.com/YuanYeYouTao/Yuki/releases/latest/download/install.sh
 sh install.sh
 ```
 

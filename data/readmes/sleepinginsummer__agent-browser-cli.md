@@ -2,283 +2,154 @@
 
 # agent-browser-cli
 
-面向 Agent 的浏览器感知与控制 CLI，把真实 Chrome 会话变成可复用的标签页扫描、页面 JS、Cookie、CDP 和截图能力。
+让 AI 直接接管你正在用的真实 Chrome：不用重开空白浏览器、不用反复扫码登录，毫秒级看懂页面、填表点按钮、查接口和截长图。
 
-浏览器感知 · 页面控制 · Chrome 登录态复用 · CDP · 条件等待 · Agent Skill 集成
+真实登录态复用 · Rust 毫秒级响应 · 语义定位 · 批量操作与幂等回执 · 同路径并发接口校验 · 跨域 iframe · Agent Skill
 
 <p>
   <a href="https://chrome.google.com/webstore/detail/lagdcijjomlmjdankfoejpnmcajpencl"><img src="https://img.shields.io/badge/Chrome_Web_Store-安装扩展-4285F4?logo=googlechrome&logoColor=white" alt="从 Chrome 应用商店安装扩展"></a>
-  <a href="https://github.com/sleepinginsummer/agent-browser-cli"><img src="https://img.shields.io/badge/CLI-agentbrowsercli-2ea44f" alt="CLI agentbrowsercli"></a>
+  <a href="https://github.com/sleepinginsummer/agent-browser-cli"><img src="https://img.shields.io/badge/CLI-agent--browser--cli-2ea44f" alt="CLI agent-browser-cli"></a>
   <a href="https://github.com/sleepinginsummer/agent-browser-cli/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red.svg" alt="License MITNC-1.0"></a>
   <a href="https://github.com/sleepinginsummer/agent-browser-cli"><img src="https://img.shields.io/badge/sys-win%2Fmac%2Flinux-0078D6?labelColor=0078D6&color=C0C0C0" alt="sys win/mac/linux"></a>
-  <a href="https://github.com/sleepinginsummer/agent-browser-cli/releases"><img src="https://img.shields.io/badge/release-v0.3.7-orange" alt="release v0.3.7"></a>
+  <a href="https://github.com/sleepinginsummer/agent-browser-cli/releases/latest"><img src="https://img.shields.io/github/v/release/sleepinginsummer/agent-browser-cli?color=orange&amp;label=release" alt="最新正式版本"></a>
   <a href="https://github.com/sleepinginsummer/agent-browser-cli/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome"></a>
 </p>
 
-[AI 一句话安装](#ai-一句话安装) · [手动安装](#手动安装) · [Chrome 扩展](#chrome-扩展) · [更新](#更新) · [更新日志](CHANGELOG.md) · [卸载](#卸载) · [友情链接](#友情链接)
+[速度实测](#速度实测) · [同类工具对比](#同类工具对比) · [AI 一句话安装](#ai-一句话安装) · [手动安装](#手动安装) · [Chrome 扩展](#chrome-扩展) · [更新日志](CHANGELOG.md) · [卸载](#卸载)
 
 中文 | [English](README_EN.md)
 
 </div>
 
-`agent-browser-cli` 是一个面向 Agent 的浏览器感知与控制工具。它通过 Chrome 扩展连接用户真实浏览器，保留登录态和 Cookie，提供标签页扫描、页面 JS 执行、Cookie 读取、CDP 控制、截图、文件上传、下拉框点击等能力。
+https://github.com/user-attachments/assets/332bd134-daa1-4cba-9586-773a5055dfa2
 
-本项目不是 Selenium / Playwright。它更适合在已有浏览器会话中辅助 Agent 精确读取页面和执行操作。
+## 它是什么
 
-## 项目信息
+平时让 AI 帮你操作网页后台、查线上数据、填复杂表单时，最烦的就是两件事：**要么每次重开一个没登录态的空白浏览器，要么一次操作等好几秒、还把整页几万行 HTML 全塞进上下文烧光 Token。**
 
-- 当前版本：`0.3.5`
-- 支持平台：Windows（包括 WSL）/ Mac / Linux
-- 浏览器：Chrome，推荐从 [Chrome 应用商店](https://chrome.google.com/webstore/detail/lagdcijjomlmjdankfoejpnmcajpencl) 安装扩展
-- Linux 支持前提：本机 Chrome / Chromium 需要支持安装扩展
-- WSL 支持前提：需使用 `WSL 2.0.0+`，并建议在 Windows `11 22H2+` 下启用 `networkingMode=mirrored`，以便 WSL 连接宿主机 `localhost` 上的 Chrome 桥接服务
+`agent-browser-cli` 通过一个轻量 Chrome 扩展（`assets/browser_bridge`）连上你日常正在用的 Chrome，把你已有的登录态、Cookie、多 Profile 标签页直接变成一组**原生 Rust 命令行工具**，专门给 Codex、Claude Code、OpenCode、pi 等 AI Agent 调用。
 
-## 致谢
+---
 
-本项目的浏览器控制能力提取并改造自 [GenericAgent](https://github.com/lsdefine/GenericAgent) 项目中的 Web 工具链，包括 `TMWebDriver`、`simphtml` 和 `tmwd_cdp_bridge` 扩展相关思路与实现。
+## 速度实测
 
-感谢 GenericAgent 项目提供的浏览器桥接、页面简化、CDP 控制和实践 SOP。本仓库在此基础上做了面向独立使用和 CLI 调用的整理与增强。
+所有核心路径已用 **Rust 原生入口 + 本地常驻 daemon + 增量快照** 重写。以下为 Apple Silicon Mac + Chrome for Testing 159 端到端实测中位数（含每次新启 CLI 进程，详见 [性能复测报告](docs/performance.md)）：
+
+| 常见操作 | Rust 原生入口 (P50) | JS 兼容启动器 (P50) | 提速倍数 |
+| --- | ---: | ---: | ---: |
+| 执行简单 JS（`exec`） | **4.3 ms** | 33.8 ms | **~7.9×** |
+| 精准语义定位按钮（`find`） | **6.2 ms** | 42.1 ms | **~6.8×** |
+| 读取首屏视口控件（`snapshot --viewport`） | **6.2 ms** | 37.9 ms | **~6.1×** |
+| 视口无变化增量检测（`--diff`） | **5.6 ms** | 38.2 ms | **~6.8×** |
+| 读取 303 个控件完整订单页（`--controls`） | **11.5 ms** | 51.1 ms | **~4.4×** |
+| 长页浅层 AX 骨架（`--depth 3` / 局部 AX） | **3.0 ms / 0.2 ms** | — | 绕开全量长页瓶颈 |
+
+除了快，它还非常省 Token（以 303 控件订单页实测，按 `o200k_base` 计）：
+
+- 全量控件：`7,236` Token → 仅看首屏视口：**`348` Token** → 精准找一个按钮：**`22` Token** → 页面没变化增量：**`3` Token**。
+
+---
+
+## 同类工具对比
+
+| 对比维度 | agent-browser-cli (v1.0.0) | Playwright MCP / Puppeteer | 通用浏览器 AI 插件（如 Kimi / Claude 等） |
+| --- | --- | --- | --- |
+| **登录态与 Cookie** | 直接复用你正在用的真实 Chrome，免扫码免重登 | 默认新开干净浏览器，需折腾持久化目录或频繁重登 | 复用当前浏览器登录态，但通常局限于插件自带侧边栏 |
+| **单次命令响应速度** | **4–12 ms**（Rust 原生入口 + daemon 复用） | 通常几百 ms 到数秒（Node/协议往返开销大） | 多依赖截图 + 视觉模型逐帧识别，每步常需数秒 |
+| **上下文 Token 消耗** | 极低（视口/控件/增量 `--diff`/浅层 `--depth` 按需取） | 容易一次性吐出整页大树，上下文膨胀快 | 频繁传整页截图或大段页面内容，消耗较高 |
+| **复杂后台稳定性** | 内置 `--ensure` 遮挡元素诊断、受控输入框下一帧回读防弹回、`wait --stable-ms` 骨架屏防抖 | 需自己写大量等待和重试逻辑 | 偏视觉坐标点击，遇弹窗遮罩、受控表单或骨架屏易点空 |
+| **同路径并发接口校验** | 支持 `--match-request` 按请求体过滤 + 多候选 `expect_json` 串行校验 | 容易在并发同路径请求时串台 | 主要观察页面视觉变化，难以直接校验底层接口请求与响应 |
+| **多步操作与本地联动** | 支持 `batch --request-id` 原子执行与回执，可无缝联动本地代码、终端、SSH 和数据库 | 易接入本地工具，但多步需来回多轮模型调用且无内置回执 | 偏浏览器内单步交互，难以嵌入本地开发终端与自动化脚本 |
+| **模型自由度与友好度** | 具名参数顺序自由排列 + 常见别名兼容，适配任意 Agent/小模型（双模型首答正确率 **95%**） | 严格 Schema，小模型易传错字段或顺序 | 通常绑定各自平台内置模型，无法自由切换本地/第三方模型 |
+
+---
+
+## 它最擅长做什么
+
+- **帮 AI 操作真实业务后台**：管理后台、ERP、低代码平台、审批单、复杂表单提交，直接复用你已经登录好的账号。
+- **前端 Debug 与自动化回归**：看控制台报错、抓接口请求、校验点击后接口返回值（`--wait-response` + `--expect-json`）、截长图或元素图确认样式。
+- **多标签批量巡检与采集**：用 `scan --parallel` 并发扫多个标签页，用 `search-tabs` 跨页搜正文，用 `task` 隔离任务新建的页面。
+- **可复用的工作流**：同页多步直接一条 `batch` 搞定，也能按需 `record` / `workflow` 沉淀重复流程。
+
+---
 
 ## AI 一句话安装
+
+把下面这句话直接发给你的 AI（Codex / Claude Code / OpenCode / pi）：
 
 ```text
 请阅读 https://github.com/sleepinginsummer/agent-browser-cli/blob/main/AI_INSTALL.md，按说明安装 CLI、加载 Chrome 扩展，并添加 `skills/agent-browser-cli/SKILL.md`。
 ```
 
-## 改进内容
-
-- 从 GenericAgent 中拆出浏览器控制能力，使用cli 提供给codex、claude code、opencode使用。GenericAgent浏览器插件不需要重新安装，可以共用同一个插件
-- 避免每次命令都重新初始化浏览器连接。
-- 新增启动锁，避免多个 CLI 并发启动时重复绑定底层端口。
-- 增加skill：`skills/agent-browser-cli/SKILL.md`，提供ai参考使用。
-- 若干优化，缩短命令执行时间
-- 优化 CDP debugger attach/detach 流程，减少页面闪烁和异常退出后的残留 attach
-- rust实现cli端
-
-## 他能做的事情
-
-1. 自动化测试
-   可以复用真实浏览器环境做页面流程验证、表单提交、按钮点击、跳转检查、登录态页面测试。
-2. 前端页面 Debug
-   可以读取 DOM、执行 JS、查看页面状态、截图确认效果，辅助定位前端交互、渲染和数据问题，对接后端接口。
-3. 页面样式调试
-   可以在真实页面里执行 JS 修改 DOM / CSS，临时验证样式、布局和交互效果，但更偏辅助调试，不是完整设计工具。
-4. 网页数据采集
-   可以读取页面内容、表格、列表、Cookie 和接口相关状态，适合处理需要登录态的页面数据提取。
-5. 浏览器操作脚本化
-   可以把打开页面、切换标签页、执行 JS、截图、上传文件等操作串成脚本，做重复性网页任务。
-6. Agent 辅助操作网页后台
-   适合让 AI Agent 操作管理后台、配置页面、低代码平台、表单系统等已有网页工具。
-7. 页面结构分析
-   可以简化 HTML、识别主要内容区和列表结构，帮助 Agent 更快理解复杂页面。
-8. 安全研究和逆向辅助
-   可以在真实浏览器会话里观察页面行为、执行调试脚本、读取前端状态，辅助分析前端逻辑和接口调用。
-
-## 他的能力
-
-1. 扫描当前 Chrome 标签页，获取页面标题、URL 和标签页 ID。
-2. 切换到指定标签页，复用已有页面和登录态。
-3. 打开新标签页，支持直接访问目标 URL。
-4. 在页面中执行 JavaScript，读取 DOM、表单、状态和页面数据。
-5. 读取当前页面 Cookie，方便处理登录态相关任务。
-6. 调用 Chrome CDP 能力，执行更底层的页面控制。
-7. 截取页面截图，用于视觉检查和页面确认。
-8. 上传本地文件到网页文件选择框。
-9. 操作下拉框、按钮、表单等常见页面元素。
-
-## 目录结构
-
-```text
-.
-├── Cargo.toml                    # Rust 工程配置
-├── src/                          # Rust CLI / 常驻服务 / bridge
-├── assets/tmwd_cdp_bridge/       # Chrome MV3 扩展
-├── assets/simphtml_opt.js        # 页面简化脚本
-├── assets/simphtml_find_list.js  # 列表识别脚本
-├── npm/                          # npm 启动脚本
-└── skills/agent-browser-cli/     # skill
-```
-
 ## 手动安装
 
-### npm 安装
+### npm 全局安装（推荐）
 
 ```bash
 npm install -g @sleepinsummer/agent-browser-cli
+agent-browser-cli --version
 agent-browser-cli tabs
 ```
 
-### 本地源码构建
+Unix（macOS / Linux）下安装时会自动优先链接对应平台的 Rust 原生二进制；无需手动启动 daemon，执行任意命令时按需自动拉起。
+
+### 从源码构建
 
 ```bash
 cargo build --release
 ./target/release/agent-browser-cli tabs
 ```
 
+- 支持平台：macOS (arm64 / x64)、Linux (x64 / arm64)、Windows (x64，含 WSL 2.0.0+，建议 Windows 11 22H2+ 开启 `networkingMode=mirrored`)。
+
+---
 
 ## Chrome 扩展
 
-推荐从 [Chrome 应用商店安装扩展](https://chrome.google.com/webstore/detail/lagdcijjomlmjdankfoejpnmcajpencl)，点击“添加至 Chrome”即可。
+1. 推荐直接从 [Chrome 应用商店](https://chrome.google.com/webstore/detail/lagdcijjomlmjdankfoejpnmcajpencl) 安装扩展，装完即可直接用，无需手工写配置文件。
+2. 如需加载开发版或离线包：打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择仓库里的 `assets/browser_bridge` 目录。
+3. 不确定环境或端口是否连通？直接让 AI 帮你跑 `agent-browser-cli doctor` 排查，或按 [AI_INSTALL.md](AI_INSTALL.md) 一步引导完成。
+4. 升级到 `v1.0.0` 时，扩展目录已从旧路径迁至 `assets/browser_bridge`（v2.4，新增 `webNavigation` 权限用于精准识别新开标签页来源），请移除旧扩展后重新加载，避免同时启用两份。
 
-也可以手动安装：
+扩展连接后，即使 Chrome 只有新标签页，也可以直接使用 `open <网址>` 或 `profile-label`。此时 `status` 显示 `no_active_tabs`，打开网页后即可执行 `click` 等页面命令。
 
-1. 从 [最新 Release](https://github.com/sleepinginsummer/agent-browser-cli/releases/latest) 下载 `chrome-extensions.zip`，下载后解压，Chrome 打开 `chrome://extensions`，开启“开发者模式”，点击“加载已解压的扩展程序”，选择解压后的 `tmwd_cdp_bridge` 目录。
+---
 
-2. 本地源码构建时，也可以直接加载扩展目录：
+更多细节文档见 [docs/actions.md](docs/actions.md)、[docs/locators.md](docs/locators.md)、[docs/frames.md](docs/frames.md)、[docs/workflows.md](docs/workflows.md) 和 [docs/performance.md](docs/performance.md)。
 
-```text
-assets/tmwd_cdp_bridge
-```
+---
 
-3. Chrome 需要至少打开一个正常网页标签页，不要只停留在 `about:blank` 或 `chrome://` 页面。
-4. 扩展连接后会在页面右侧显示 Chrome 插件提示角标。角标支持拖动位置，鼠标悬浮时展开；10 秒无命令后自动隐藏，也可以点击 `本次隐藏` 手动隐藏，本次服务连接周期内不再显示，约 300 秒服务断开并下次重连后恢复。
+## 更新与卸载
 
-###  自定义Chrome插件的ws监听端口
+### 更新
 
-- `18765`：默认插件 WebSocket 端口，Chrome 扩展连接使用，可通过 `agent-browser-cli set-extension-port <port>` 修改。
-- `18767`：CLI HTTP API 端口，供 CLI 复用会话，不能作为插件端口使用。
-
-CLI 修改插件端口：
+完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ```bash
-agent-browser-cli set-extension-port 18766
+npm install -g @sleepinsummer/agent-browser-cli@latest
 ```
 
-该命令会写入配置文件；如果 daemon 正在运行，会自动重启 daemon，让新端口立即生效。
+升级后记得在 `chrome://extensions` 刷新扩展，并按需同步 `skills/agent-browser-cli/SKILL.md`。
 
-也可以手动修改配置文件。配置文件位于 `~/.agent-browser-cli/config.json`，不存在时会自动生成：
-
-```json
-{
-  "extension_port": 18765
-}
-```
-
-手动修改示例：
-
-```json
-{
-  "extension_port": 18766
-}
-```
-
-手动改配置后需要执行 `agent-browser-cli restart`，daemon 才会按新端口重新监听。
-
-Chrome 插件 popup 中也可以修改插件端口并立即重连。插件端口必须和 CLI 配置中的 `extension_port` 一致。
-
-### Profile Label
-
-多 Chrome Profile / 多浏览器实例下，`profile_id` 和 `browser_id` 较长。可以给每个 Chrome Profile 设置短 label，之后用 `--profile <label>` 操作。
-
-```bash
-agent-browser-cli lookup tab <tabId>
-agent-browser-cli lookup browser <browser_id>
-agent-browser-cli profile-label set work --profile <profile_id>
-agent-browser-cli tabs --profile work
-```
-
-也可以在对应 Chrome Profile 的扩展 popup 中设置 Profile Label。label 只作为别名，内部路由仍使用 `browser_id:profile_id:tab_id`；如果当前 daemon 内 label 匹配到多个 profile，CLI 会报歧义。推荐用 CLI 设置 label，因为 CLI 会校验当前 daemon 内跨 Profile 唯一性；popup 是本地便捷入口，不保证跨 Profile 唯一。`tabtree` 默认截断 URL 并省略 `session_key` 以减少 token，需完整字段时加 `--full`。
-
-
-
-
-### 弹窗抑制
-
-扩展不再默认重写页面的 `alert` / `confirm` / `prompt`。只有 CLI 执行页面脚本命令期间会临时抑制原生弹窗，命令结束后恢复，避免长期污染业务页面全局函数。
-
-## 快速自检
-
-```bash
-agent-browser-cli tabs
-agent-browser-cli open https://www.baidu.com
-```
-
-成功时会返回：
-
-```json
-{
-  "ok": true,
-  "result": {
-    "status": "success",
-    "metadata": {
-      "tabs_count": 1
-    }
-  }
-}
-```
-
-## 常用命令
-
-README 只保留快速入口；完整命令和浏览器操作 SOP 见 [skills/agent-browser-cli/SKILL.md](./skills/agent-browser-cli/SKILL.md)。
-
-```bash
-agent-browser-cli tabs
-agent-browser-cli scan
-agent-browser-cli exec 'document.title'
-agent-browser-cli snapshot
-agent-browser-cli click @e1
-agent-browser-cli fill @e2 'text'
-agent-browser-cli send-keys Enter --target @e2
-agent-browser-cli mouse-click @e1
-agent-browser-cli screenshot --full-page
-agent-browser-cli save-pdf
-agent-browser-cli network start
-agent-browser-cli network list
-agent-browser-cli console start
-agent-browser-cli console list
-agent-browser-cli open https://example.com --window --focus
-agent-browser-cli open https://example.com --group-title demo
-agent-browser-cli close --tab <tabId>
-agent-browser-cli tabtree
-agent-browser-cli tabtree --full
-agent-browser-cli tabtree --profile <profile_label>
-agent-browser-cli tabtree --tab <tabId>
-agent-browser-cli lookup tab <tabId>
-agent-browser-cli lookup browser <browser_id>
-agent-browser-cli profile-label set work --profile <profile_id>
-agent-browser-cli profile-label clear --profile <profile_id>
-agent-browser-cli status
-agent-browser-cli doctor
-agent-browser-cli logs --tail 100
-agent-browser-cli install-skill --dry-run
-```
-
-## 更新
-
-完整版本记录见 [CHANGELOG.md](./CHANGELOG.md)。
-
-ai一句话更新
-```text
-请阅读 https://github.com/sleepinginsummer/agent-browser-cli/blob/main/AI_INSTALL.md，按说明更新 CLI、重新下载插件 zip 到用户指定位置，用户手动加载 Chrome 扩展，并更新相关 SKILL.md。
-```
-
-如果 Chrome 扩展有更新，在 `chrome://extensions` 中重新下载 zip 覆盖，然后重新加载 `assets/tmwd_cdp_bridge` 扩展。
-
-
-## 卸载
-
-先停止常驻服务：
+### 卸载
 
 ```bash
 agent-browser-cli stop
-```
-
-然后按需清理：
-
-```bash
 npm uninstall -g @sleepinsummer/agent-browser-cli
 rm -f .agent-browser-cli.log .agent-browser-cli.lock
 rm -rf ~/.agents/skills/agent-browser-cli
 ```
 
-最后在 Chrome 扩展管理页中移除 `TMWD CDP Bridge` 扩展，或删除已加载的 `assets/tmwd_cdp_bridge` 扩展配置。
+最后在 Chrome 扩展管理页移除 `Agent Browser CLI Bridge` 即可。
 
+---
 
+## 致谢与友情链接
 
-## 友情链接
+本项目的浏览器桥接思路最初提取并改造自 [GenericAgent](https://github.com/lsdefine/GenericAgent) 项目中的 Web 工具链，感谢原项目提供的启发。
 
 - [LINUX DO - 新的理想型社区](https://linux.do/)
-- [GenericAgent--复旦团队研发|仅仅~3K行代码 Self-Evolving Agent](https://github.com/lsdefine/GenericAgent/tree/main)
+- [GenericAgent](https://github.com/lsdefine/GenericAgent/tree/main)
 
 ## 许可证
 

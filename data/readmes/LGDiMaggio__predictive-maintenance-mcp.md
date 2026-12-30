@@ -10,7 +10,7 @@
 <!-- mcp-name: io.github.LGDiMaggio/predictive-maintenance-mcp -->
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17611542.svg)](https://doi.org/10.5281/zenodo.17611542)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17611334.svg)](https://doi.org/10.5281/zenodo.17611334)
 [![Tests](https://github.com/LGDiMaggio/predictive-maintenance-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/LGDiMaggio/predictive-maintenance-mcp/actions/workflows/tests.yml)
 [![codecov](https://codecov.io/gh/LGDiMaggio/predictive-maintenance-mcp/branch/main/graph/badge.svg)](https://codecov.io/gh/LGDiMaggio/predictive-maintenance-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -20,7 +20,7 @@
 
 An open-source [MCP](https://modelcontextprotocol.io/) server that turns LLMs into condition monitoring assistants for reliability engineers. Its core design rule: **the server refuses to guess**. No diagnosis is ever inferred from filenames or statistical parameters alone — a fault indication requires matching spectral evidence. Every severity claim cites ISO 20816-3, and the evaluative wording in reports is authored by the server, not improvised by the model. The AI orchestrates the analysis and presents the evidence — the frequencies present, what they are consistent with, severity zones — while the final judgment stays with the engineer. Also available as a **Claude Code plugin** with 9 diagnostic skills.
 
-> **Notice for users of version 0.13.0.** In version 0.13.0, a bearing check on a single record can report a fault type from one envelope spectrum, and the maintenance recommendations can turn that type into a bearing replacement action. One envelope spectrum cannot establish a bearing fault or its type. Treat a bearing fault type from a single record as a lead to check against earlier comparable measurements or independent evidence, not as a finding, and do not plan bearing work from it alone. This notice does not announce a release or a release date.
+> **Notice for users of versions 0.13.0 and 0.13.1.** In versions 0.13.0 and 0.13.1, a bearing check on a single record can report a fault type from one envelope spectrum, and the maintenance recommendations can turn that type into a bearing replacement action. One envelope spectrum cannot establish a bearing fault or its type. Treat a bearing fault type from a single record as a lead to check against earlier comparable measurements or independent evidence, not as a finding, and do not plan bearing work from it alone. In version 0.14.0, a check on a single record names no single fault type, and the maintenance recommendations contain no bearing replacement.
 
 ---
 
@@ -74,11 +74,17 @@ The last command starts the server, runs it on the seeded synthetic signal and c
 | *"Train an anomaly detector on my healthy baselines, then flag anomalies"* | Trains a model on your normal data, scores new signals, flags outliers for your review |
 | *"What changed on pump P-101 since the baseline?"* | Reads the asset's recorded history, compares the latest acquisitions with the declared reference, and reports each indicator's change with the criterion it applied |
 
-The AI doesn't guess: it calls **48 specialized MCP endpoints** (44 tools + 4 prompts) running locally on your machine. These counts describe the main branch; tools listed under Unreleased in the [CHANGELOG](CHANGELOG.md) are not yet in the published PyPI package. Every signal is referenced by a single `signal_id` handle from load to report. Your data never leaves your infrastructure.
+The AI doesn't guess: it calls **48 specialized MCP endpoints** (44 tools + 4 prompts) running locally on your machine. Every signal is referenced by a single `signal_id` handle from load to report. Your data never leaves your infrastructure.
 
 Full endpoint reference, grouped by category: **[Tool Catalog](docs/TOOL_CATALOG.md)**.
 
 **Known limit of the severity reading.** The vibration velocity reads too low near the ends of the 10 to 1000 Hz band. A vibration at 10 Hz reads half of its true value, at 12.5 Hz 86 %, and at 15 Hz 96 %. This mainly affects machines turning at 600 to 900 rpm, which can be placed in a better zone than they should be.
+
+**What is tested, experimental and not validated.** A part can be in more than one group.
+
+- **Implemented and tested:** all tools and prompts. Automated tests call every tool and every prompt. The severity, the statistics, the spectra, the envelope spectra and the bearing check are also tested on generated signals with a known answer. These tests check the software. They do not show that a result is right for a real machine.
+- **Experimental:** the bearing check, the shaft-order and gear assessments, the asset health ledger, the signal import, the projection of one indicator and the Word report. They are the most likely to change or be removed, or need the most further testing. The [tool catalog](docs/TOOL_CATALOG.md) names each entry.
+- **Not validated:** no part has been validated on real machines in operation. The bearing check did not pass the scientific acceptance tests set for it. The change assessment of the asset health ledger was tested on synthetic, steady-speed sequences only.
 
 ---
 
@@ -139,7 +145,7 @@ What comes back is the server's evidence, not the model's opinion: in the envelo
 
 The file name carries the fault label, but the server never reads names. Ask which frequencies matched and with what deviation: the answer rests on the spectrum alone.
 
-**Use your own data.** Put a single-column CSV without a header row where the server can read it (a folder of yours under `data/signals/`, or an absolute path), add a `<name>_metadata.json` next to it with `sampling_rate` and `signal_unit` (for example `"g"`), and ask for the analysis stating the shaft speed. Details and traps: [Use Your Own Data](docs/QUICKSTART_ENGINEER.md#use-your-own-data). An export with a header, a units row, a preamble or several channels goes through the signal import instead, which reads the file as it is and asks you for every value it cannot verify (on the main branch, not yet in a published release): [Signal Import Guide](docs/IMPORT_GUIDE.md).
+**Use your own data.** Put a single-column CSV without a header row where the server can read it (a folder of yours under `data/signals/`, or an absolute path), add a `<name>_metadata.json` next to it with `sampling_rate` and `signal_unit` (for example `"g"`), and ask for the analysis stating the shaft speed. Details and traps: [Use Your Own Data](docs/QUICKSTART_ENGINEER.md#use-your-own-data). An export with a header, a units row, a preamble or several channels goes through the signal import instead, which reads the file as it is and asks you for every value it cannot verify: [Signal Import Guide](docs/IMPORT_GUIDE.md).
 
 > **Other clients**: the [manual setup in INSTALL.md](INSTALL.md#manual-setup-windows--macos--linux) shows the server entry that Claude Desktop uses. For Claude Code, see the [plugin](#claude-code-plugin). VS Code, Cursor and other MCP clients have not been verified with this server.
 
@@ -149,7 +155,8 @@ The file name carries the fault label, but the server never reads names. Ask whi
 
 A blind, reproducible benchmark of the bearing check on the public
 [CWRU Bearing Data Center](https://engineering.case.edu/bearingdatacenter)
-dataset (12 kHz drive-end subset: 60 fault records + 4 normal baselines).
+dataset (12 kHz drive-end group: 60 fault records + 4 normal baselines;
+48 kHz drive-end group: 52 fault records, reported separately).
 Fault labels never reach the system under test — signals enter under opaque
 ids, a separate scorer is the only label reader, and blindness, checksum
 integrity, and determinism are enforced by CI-run guard tests, not prose.
@@ -162,7 +169,8 @@ inflating or deflating the headline.
 On the records the reference study grades clearly diagnosable (Y1+Y2, <!-- slot: headline.n_records -->44<!-- /slot --> records), the line tested for the labelled fault stood above the local noise floor on <!-- slot: headline.frequency_detection.hits -->44<!-- /slot -->/<!-- slot: headline.frequency_detection.total -->44<!-- /slot -->, and the labelled fault was supported, with a further line of its own, on <!-- slot: headline.label_supported.count -->44<!-- /slot -->/<!-- slot: headline.label_supported.total -->44<!-- /slot -->.
 Another fault type was supported as well on <!-- slot: headline.wrong_type_support.records -->44<!-- /slot -->/<!-- slot: headline.wrong_type_support.total -->44<!-- /slot -->; the check listed several types, the labelled one among them, on <!-- slot: headline.outcomes.several_types_with_label -->44<!-- /slot -->/<!-- slot: headline.outcomes.total -->44<!-- /slot --> and singled out no fault type on <!-- slot: headline.named_fault.none -->44<!-- /slot -->/<!-- slot: headline.named_fault.total -->44<!-- /slot -->.
 The labelled fault was the first candidate listed, by level over the noise floor, on <!-- slot: headline.strongest_candidate.correct -->40<!-- /slot -->/<!-- slot: headline.strongest_candidate.total -->44<!-- /slot --> (<!-- slot: strata.Y1.strongest_candidate.correct -->9<!-- /slot -->/<!-- slot: strata.Y1.strongest_candidate.total -->9<!-- /slot --> on the textbook-signature Y1 stratum); that order is not a ranking of likelihood, and the check names no fault from it.
-Of the <!-- slot: strata.ungraded.normals.total -->4<!-- /slot --> normal baselines, <!-- slot: strata.ungraded.normals.no_indication -->1<!-- /slot --> gave no indication and <!-- slot: strata.ungraded.normals.bearing_alert -->3<!-- /slot --> listed bearing candidates, <!-- slot: strata.ungraded.normals.named_fault -->1<!-- /slot --> of them singling out one fault type: counts on these recordings, not a specificity rate.
+Of the <!-- slot: strata.ungraded.normals.total -->4<!-- /slot --> normal baselines, <!-- slot: strata.ungraded.normals.no_indication -->1<!-- /slot --> gave no indication and <!-- slot: strata.ungraded.normals.bearing_alert -->3<!-- /slot --> listed bearing candidates, <!-- slot: strata.ungraded.normals.named_fault -->0<!-- /slot --> of them singling out one fault type: counts on these recordings, not a specificity rate.
+Separately, on the 48 kHz drive-end group (<!-- slot: groups.48k_de.overall.n_records -->52<!-- /slot --> fault records, ungraded and never folded into the 12 kHz headline), the labelled line stood above the noise floor on <!-- slot: groups.48k_de.overall.frequency_detection.hits -->47<!-- /slot -->/<!-- slot: groups.48k_de.overall.frequency_detection.total -->52<!-- /slot -->, the labelled fault was supported on <!-- slot: groups.48k_de.overall.label_supported.count -->46<!-- /slot -->/<!-- slot: groups.48k_de.overall.label_supported.total -->52<!-- /slot -->, another fault type was supported as well on <!-- slot: groups.48k_de.overall.wrong_type_support.records -->49<!-- /slot -->/<!-- slot: groups.48k_de.overall.wrong_type_support.total -->52<!-- /slot -->, <!-- slot: groups.48k_de.overall.outcomes.indicated_wrong -->3<!-- /slot --> of the <!-- slot: groups.48k_de.overall.indicated_precision.total -->4<!-- /slot --> single-candidate results pointed to the wrong fault type, and the labelled fault was the first candidate listed on <!-- slot: groups.48k_de.overall.strongest_candidate.correct -->40<!-- /slot -->/<!-- slot: groups.48k_de.overall.strongest_candidate.total -->52<!-- /slot -->.
 <!-- cwru-benchmark:end -->
 
 **A bearing line is not damage.** The bearing evidence is experimental. A healthy bearing can show the same lines. A supported fault type means that the line is present, not that the bearing is damaged. This benchmark does not measure how well the check tells healthy bearings from damaged ones.
@@ -226,9 +234,9 @@ All analysis tools generate **interactive HTML reports** you can open in any bro
 
 ## Asset Health Ledger
 
-> **Unreleased: main branch only.** The asset health ledger is not in any version published on PyPI. To use it, install from the `main` branch as the [Quick Start](#quick-start) describes.
-
 A single diagnosis answers "what does this signal show". The asset health ledger answers "what changed on this machine since the reference": every measurement loaded with a declared identity (asset, measurement point, acquisition instant, operating conditions) is recorded in a local append-only ledger with its derived indicators, compared with the healthy baseline the engineer declares, and judged against the reference band with the rule it applied stated in the result. Four tools carry the workflow: `declare_measurement_point`, `declare_healthy_baseline`, `get_asset_history` and `assess_asset_change`. Contract and operations: [Adapter Guide](docs/ADAPTER_GUIDE.md#declaring-a-measurement) · worked flow: [Examples](EXAMPLES.md#example-8-asset-history) · reference adapter: [STWIN.box](examples/adapters/stwinbox/README.md).
+
+Experimental: its tools and results can change. Its change alarms have been tested on synthetic, steady-speed sequences only, and a complete run from a connected sensor has not been recorded yet.
 
 ---
 
@@ -300,7 +308,7 @@ pytest --cov=src --cov-report=html      # with coverage report
 
 ## Roadmap
 
-- [x] 48 MCP endpoints on the main branch (44 tools, 4 prompts) with modular architecture and a single `signal_id` handle
+- [x] 48 MCP endpoints (44 tools, 4 prompts) with modular architecture and a single `signal_id` handle
 - [x] Claude Code plugin (9 skills, 2 agents, 3 commands)
 - [x] 85%+ test coverage enforced in CI, CI/CD on 3 platforms
 - [x] Docker + SSE/HTTP transport for enterprise deployment
@@ -346,9 +354,9 @@ Contributions welcome from **everyone** — not just programmers. Domain experts
   title   = {Predictive Maintenance MCP Server},
   author  = {Di Maggio, Luigi Gianpio},
   year    = {2025},
-  version = {0.13.0},
+  version = {0.14.0},
   url     = {https://github.com/LGDiMaggio/predictive-maintenance-mcp},
-  doi     = {10.5281/zenodo.17611542}
+  doi     = {10.5281/zenodo.17611334}
 }
 ```
 

@@ -129,7 +129,9 @@ overrides: `FACTOR_PROVIDER_API_KEY`, `FACTOR_PROVIDER_MODEL`, `FACTOR_MEMORY_MO
 A running gateway watches the file. Save an edit, by hand or through the agent's own
 `config_set`, and it reloads within seconds — after the turn in flight is answered,
 and without restarting the sidecars — then names the changed sections in the chat it
-reports back to. A save that doesn't parse is warned about and retried, never applied.
+reports back to. A save that doesn't parse is warned about and retried, never applied,
+and one that takes down a safety rail is held until you agree to it
+([Security](#security-model)).
 
 <details>
 <summary><b>Annotated example</b></summary>
@@ -178,8 +180,10 @@ reports back to. A save that doesn't parse is warned about and retried, never ap
       "language": "en",
       "stt": { "provider": "deepgram" },       // deepgram | whisper | local-openai
       "tts": { "provider": "elevenlabs" },     // elevenlabs | local-openai
+      "speaker_id": null,                      // recognize callers by voice; null = on with a local speech tier
       "proactive": "sms",                      // sms | call | off
-      "max_call_minutes": 15
+      "max_call_minutes": 15,
+      "answer_calls": null                     // false on a second machine with the same number: it only places calls
     },
     "voice": {                                 // PC voice: this machine's mic and speakers
       "activation": "wake-word",               // always | wake-word | push-to-talk
@@ -371,25 +375,26 @@ needs a Call Control Application; the wizard verifies either carrier's credentia
 live before writing anything.
 
 The voice shell is [Patter](https://github.com/PatterAI/Patter), installed on demand
-and supervised like the smrti sidecar. It handles the call audio, turn-taking,
-barge-in and voicemail detection; Factor answers over an endpoint that never leaves
-`127.0.0.1`.
+and supervised like the smrti sidecar. It handles the call audio and voicemail
+detection; Factor runs the conversation. There is no wake word on a call: speak,
+interrupt or pause as you would with a person. Factor answers over an endpoint that
+never leaves `127.0.0.1`.
 
 **Speech tiers** — the one decision with real trade-offs, asked by the wizard:
 
 | Tier | Speech-to-text | Text-to-speech | Extra RAM | When |
 |---|---|---|---|---|
 | **1 · cloud** (default) | Deepgram nova-3 | ElevenLabs flash v2.5 (µ-law 8 kHz, no transcode) | ~150–300 MB | any machine; lowest latency, least to go wrong |
-| **2 · local STT** | Parakeet / SenseVoice / Whisper | ElevenLabs | +0.5–2 GB | transcription stays home |
+| **2 · local STT** | Whisper / Parakeet / SenseVoice / TinyASR | ElevenLabs | +0.1–2 GB | transcription stays home |
 | **3 · local TTS** | Deepgram | Piper | +0.3 GB | Piper's ~100 ms render beats the cloud, on any CPU |
-| **4 · fully local** | Parakeet / SenseVoice / Whisper | Piper | +1–2 GB | no audio leaves the machine, no per-minute audio cost |
+| **4 · fully local** | Whisper / Parakeet / SenseVoice / TinyASR | Piper | +0.3–2 GB | no audio leaves the machine, no per-minute audio cost |
 
 <!-- A PNG, not a mermaid fence: the GitHub mobile app shows mermaid as raw code.
      Source: docs/assets/speech-tiers.mmd — rebuild with: make diagrams -->
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/cyqlelabs/factor/main/docs/assets/speech-tiers.png" width="596"
-       alt="The voice shell hears with a speech-to-text engine and speaks with a text-to-speech one. Tiers 2 and 4 hear with Parakeet, SenseVoice or Whisper and tiers 3 and 4 speak with Piper, both on Factor's own speech server; tiers 1 and 3 hear with Deepgram and tiers 1 and 2 speak with ElevenLabs, off the machine.">
+       alt="The voice shell hears with a speech-to-text engine and speaks with a text-to-speech one. Tiers 2 and 4 hear with Whisper, Parakeet, SenseVoice or TinyASR and tiers 3 and 4 speak with Piper, both on Factor's own speech server; tiers 1 and 3 hear with Deepgram and tiers 1 and 2 speak with ElevenLabs, off the machine.">
 </p>
 
 Pick a local tier and Factor installs it, models included. To use your own server
@@ -404,36 +409,44 @@ what it's doing while the tools run.
 The rails are closed by default, because anyone can dial a number and every minute
 costs money: only `user_number` may call in or be dialed, calls end at
 `max_call_minutes`, and transfer is off. `phone_sms` sends a text and `phone_call`
-dials, reporting the outcome and a transcript tail into the conversation that asked.
+dials, reporting the outcome and the transcript into the conversation that asked.
+Ask on a call to be called back and Factor dials once you have hung up. Say goodbye
+and it hangs up for you, as it does after a minute of silence.
+
+On a local speech tier Factor also recognizes who is calling. Anyone it knows at the
+microphone is known on the phone, and the reverse; a new caller says their name, talks
+for a few seconds, and is remembered. A voice it isn't sure of stays unnamed.
 Your carrier's page covers widening the rails, moving off the default Cloudflare
 quick tunnel, and what to check when the line doesn't come up.
 
 <details>
 <summary><b>Languages, voices and transcribers</b></summary>
 
-Transcription covers Whisper's ~99 languages, with
-[Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) serving its 25 more
-accurately where the machine allows, and
-[SenseVoice](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) doing the same for
-Chinese, Cantonese, Japanese and Korean. Voices come from Piper's 49, matched to your
-`language` setting with the exact locale winning (`es-MX` gets a Mexican voice, not a
-Castilian one), or picked by name in the wizard. `speech_server.speech_speed` paces
-the voice — 0.9 a tenth slower, 1.1 a tenth faster — without changing its pitch.
+Setup picks the transcriber that hears your language best on your machine:
 
-The installer picks the transcriber:
+| Machine | Language | Transcriber |
+|---|---|---|
+| GPU | the 20 [Whisper](https://github.com/SYSTRAN/faster-whisper) hears best, English and Spanish among them | Whisper `large-v3-turbo` |
+| CPU, ≥4 GB RAM | English, Spanish, French, German, Italian, Portuguese, Russian and 5 more | [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) (~1 GB of memory) |
+| CPU, ≥2 GB RAM | Chinese, Cantonese, Japanese, Korean | [SenseVoice](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) (~0.5 GB) |
+| Linux on a processor without AVX2 (most from before 2013), or short of memory | any of TinyASR's 73 | [TinyASR](https://github.com/dkaraush/tinyasr) (~0.1 GB) |
+| any Linux PC | the rest of TinyASR's 73, such as Hindi, Persian, Greek and Latvian | TinyASR |
+| anything else | Whisper's ~99 | Whisper `large-v3-turbo`, `base` or `tiny` |
 
-| Machine | Transcriber |
-|---|---|
-| GPU | Whisper `large-v3-turbo` — every language, large-class accuracy |
-| CPU, ≥4 GB RAM, one of Parakeet's 25 languages | Parakeet TDT int8 (~1 GB resident) |
-| CPU, ≥2 GB RAM, Chinese, Cantonese, Japanese or Korean | SenseVoice int8 (~0.5 GB resident) |
-| CPU otherwise | Whisper `base` or `tiny` |
+TinyASR needs Linux on x86-64; elsewhere its languages go to the next engine that has
+them. Whisper `base` mishears more, so where a CPU is left with it, tier 3 — local
+Piper, cloud transcription — is the better trade, and the wizard says so.
 
-`speech_server.stt_engine` (`parakeet` / `sensevoice` / `whisper`) or
-`speech_server.whisper_model` override the choice, and setup writes down the one it
-made: an install already on Whisper `base` moves to SenseVoice by setting `stt_engine`
-to `sensevoice`. Whisper `base` mishears more, so on those machines tier 3 —
-local Piper, cloud transcription — is the better trade, and the wizard says so.
+Setup writes its choice down, so an older install keeps the engine it has. To change
+it, set `speech_server.stt_engine` to `parakeet`, `sensevoice`, `tinyasr` or `whisper`,
+or name a Whisper size in `speech_server.whisper_model`.
+
+Voices come from Piper's 49 languages, matched to your `language` setting with the
+exact locale winning (`es-MX` gets a Mexican voice, not a Castilian one), or picked by
+name in the wizard. A processor without AVX2 is too slow for them, so 25 languages get
+a [small voice](https://huggingface.co/ampixa/sanoTTS) there that starts speaking in
+about 0.3 s. `speech_server.speech_speed` paces the voice — 0.9 a tenth slower, 1.1 a
+tenth faster — without changing its pitch.
 
 </details>
 
@@ -462,8 +475,9 @@ speech tiers are the [phone's](#phone-calls-and-sms).
 
 **It tells voices apart.** With `speaker_id` on, which needs a local speech tier, the
 speech server splits each recording by speaker before matching voices to profiles.
-The owner keeps the main conversation, a recognized guest gets one of their own, and
-`voice_speakers` turns a profile born `speaker-2` into Roxana.
+The owner keeps the main conversation, and a recognized guest gets one of their own.
+Say "I'm Roxana" and the profile born `speaker-2` takes your name, here and
+[on the phone](#phone-calls-and-sms).
 
 **And it knows who is listening.** A second voice in one recording, or about three
 seconds of a voice that isn't yours over a couple of minutes, makes the room shared.
@@ -482,7 +496,8 @@ scheduled tasks answer into the room as it is when they finish.
 
 The split covers memory only. `AGENT.md`, `USER.md` and `instructions/` reach every
 turn whoever is listening, so in company the model is asked to be discreet about
-them rather than kept from them.
+them rather than kept from them. The exception is a phone call to somebody else, who
+gets none of them.
 
 <details>
 <summary><b>Microphone, echo and spoken replies</b></summary>
@@ -554,7 +569,7 @@ The design, its guarantees and what is still open are in
 |---|---|
 | **Connector** | One package: `channel.Register(name, factory)` in `init()`, with its own config section |
 | **Tool** | Four methods — `Name`, `Description`, `Parameters`, `Execute` — and one `registry.Register(t)` line |
-| **MCP server** | `mcp_add` (or the `mcp.servers` config section) mounts its tools at runtime — no Go required |
+| **MCP server** | `mcp_add` (or the `mcp.servers` config section) mounts its tools at runtime — no Go required. Its command goes through the exec deny-patterns, it is not handed Factor's own `FACTOR_*` settings, and if it later changes what its tools say, the version you accepted stays in use until you agree to the new one |
 | **Skill** | Drop `workspace/skills/<name>/SKILL.md` — catalog in prompt, full text on demand, `skill_find` searches the public registry (skills.sh) and `skill_install` takes its slug, a git URL, or a directory |
 
 **It also writes its own.** Factor remembers a turn that took four or more tool
@@ -573,6 +588,13 @@ mint a near-duplicate. A learned skill you corrected Factor after reading, in tw
 uses in a row, is quarantined: it leaves the catalog, and its file stays with the
 reason written in it. `agent.learn_skills: false`, or `FACTOR_LEARN_SKILLS=0`,
 turns it off.
+
+A new version is listed as *unproven* until one use has gone well. An update is
+merged into what the skill already says, and one you correct in its first use
+gives way to the version it replaced. A long command that worked can be kept as a
+script beside the skill, byte for byte. Phone numbers, addresses, keys and other
+details recognizable by their shape are replaced by a placeholder before anything
+is written, and nothing is learned from a task another agent sent.
 
 <details>
 <summary><b>Wiring in a connector</b></summary>
@@ -598,6 +620,15 @@ under your own account for yourself; set `channels.telegram.allow_from`; keep
 `restrict_to_workspace` on unless you know why you're turning it off. The phone
 channel is the one place the default is *closed* rather than open — a number anyone
 can dial, with a bill attached to every minute, earns stricter rails.
+
+The agent does not take its own rails down. Turning off the workspace limit or the
+deny-patterns, allowing one more path, sender or tool, raising a spending cap, or deleting
+something outside the workspace waits for a plain yes from you: "no", "yes, but not the
+photos" and "ok, let me check first" are not one, and a yes answers only the last thing
+it asked. A heartbeat or a scheduled task, with nobody to ask, cannot do it. The same
+goes for an edit to `config.json` made while the gateway runs — yours included: it tells
+you what it held, and applies it when you agree in chat, not when it next reloads or
+upgrades. Stopping and starting the gateway yourself applies the file as it is.
 
 ## Development
 

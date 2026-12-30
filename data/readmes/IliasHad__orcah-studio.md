@@ -1,8 +1,22 @@
-### Orcah Studio: Local Video Knowledge Base
+# Orcah Studio: Local Video Knowledge Base
 
-**Orcah Studio** (formerly **Edit Mind**) is a self-hosted video knowledge base. It indexes your videos — including transcription, frame analysis, and multi-model embedding — then lets you search videos or individual scenes with natural language.
+**Orcah Studio** (formerly **Edit Mind**) is a local video knowledge base. It indexes your videos, including transcription, frame analysis, and multi-model embedding, then lets you search videos or individual scenes with natural language.
 
-> **Development Status:** Orcah Studio is currently in **active development** and **not yet production-ready**. Expect incomplete features and occasional bugs. We welcome contributors to help us reach **v1.0**!
+**Orcah Studio comes in two separate versions:**
+
+- **Orcah Studio for macOS** is **production-ready**. It is a native Swift Mac app with DaVinci Resolve, Final Cut Pro, and Adobe Premiere Pro plugins. Get it at [orcah.app](https://orcah.app).
+- **Orcah Studio Docker version** is **not production-ready yet**. It is free, open source, and self-hosted, and it is what this repository contains.
+
+> **Development status (Docker version only):** The Docker version is in **active development**. Expect incomplete features and occasional bugs. Contributors are welcome to help it reach **v1.0**. The code, setup steps, and issues in this repository are about the Docker version, not the macOS app.
+> 
+The macOS app grew out of this open-source project. See the [full comparison of the Docker version and the macOS app](https://orcah.app/vs/docker-version).
+
+### Support this project
+
+Sales of the macOS app help fund the development of this open-source version and keep it alive. The Docker version stays free to use under its open-source license.
+
+The best way to support the project is to share the macOS app, [orcah.app](https://orcah.app), with people who would benefit from it.
+
 
 ---
 
@@ -26,14 +40,14 @@
 
 ---
 
-## Why Orcah Studio?
+## Why the Docker version?
 
 - Search videos by spoken words, objects, faces, etc...
 - Runs fully **locally**, respecting privacy.
 - Works on **any computer or server with Docker installed**.
 - Uses AI for rich metadata extraction and semantic search.
 
-## Core Features
+## Docker version features
 
 *   **Video Indexing and Processing:** A background service watches for new video files and queues them for AI-powered analysis.
 *   **AI-Powered Video Analysis:** Extracts metadata like face recognition, transcription, object & text detection, scene analysis, and more.
@@ -223,10 +237,6 @@ cd docker
 docker-compose -f docker-compose.dev.yml up --build
 ```
 
-## macOS App
-
-This repository is the self-hosted edition. If you prefer a native macOS app, see [orcah.app](https://orcah.app). GitHub users can use code **`GITHUB`** for **5% off** at checkout.
-
 ## Community Presentations and Videos
 
 [![Orcah Studio (formerly Edit Mind) at Syntax.fm](https://img.youtube.com/vi/9O0lQBEPL2U/maxresdefault.jpg)](https://www.youtube.com/watch?v=9O0lQBEPL2U&t=2483s)<br>
@@ -243,3 +253,13 @@ This repository is the self-hosted edition. If you prefer a native macOS app, se
 ## License
 
 This project is licensed under the AGPL-3.0 License - see the `LICENSE.md` file for details.
+
+### Common questions
+
+**Is Orcah Studio production-ready?**
+
+The macOS app is production-ready. The Docker version in this repository is still in active development and is not production-ready yet.
+
+**Is Orcah Studio free and open source?**
+
+The Docker version is free and open source under AGPL-3.0. The macOS app is a paid app: you pay once, with no subscription.

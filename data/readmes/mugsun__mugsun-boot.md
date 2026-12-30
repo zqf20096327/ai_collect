@@ -89,10 +89,10 @@
 
 ## 为什么选择 mugsun-boot
 
-- **前沿且干净的技术基线**：基于 **JDK 21**、**Spring Boot 4.1.3** 与纯 **Jackson 3**（`tools.jackson.*`，Maven Enforcer 强制禁止 Jackson 2 桥接包），集成 MyBatis-Flex、Sa-Token、JetCache 与 [mugsun-core](https://github.com/mugsun/mugsun-core) `1.0.0`。
+- **前沿且干净的技术基线**：基于 **JDK 21**、**Spring Boot 4.1.4** 与纯 **Jackson 3**（`tools.jackson.*`，Maven Enforcer 强制禁止 Jackson 2 桥接包），集成 MyBatis-Flex、Sa-Token、JetCache 与 [mugsun-core](https://github.com/mugsun/mugsun-core) `1.1.0`。
 - **单可执行 JAR 模块化单体**：全仓 **5 个 Maven 模块**（`1,001` 个主源类、`119` 个 REST 控制器、`1,964` 个测试方法）；**GIS、埋点分析、AI** 既支持打包期按 Maven Profile 裁剪，也支持运行期环境变量开关。
 - **一套代码适配六大数据库方言**：PostgreSQL 16、MySQL 8.4、达梦 DM8、openGauss 6、Oracle 23 与 SQL Server 2022（兼容人大金仓 KingbaseES 9），均维护单一 `V1__baseline.sql` 并由 CI 哈希锁守卫不可篡改。
-- **生产级安全与工程护栏**：内置国密 **SM2 / SM3 / SM4-GCM**、并发有界 **Argon2id**、**SM3+SM2 防篡改审计哈希链**、Fail-Closed 多租户隔离，以及三阶段 OIDC 质量门禁（13 个核心安全类 **PITest 100% 变异覆盖** + jqwik 属性测试 + Sigstore 溯源证明）。
+- **生产级安全与工程护栏**：内置国密 **SM2 / SM3 / SM4-GCM**、并发有界 **Argon2id**、**SM3+SM2 防篡改审计哈希链**、Fail-Closed 多租户隔离，以及三阶段 OIDC 质量门禁（12 个核心安全类 **PITest 100% 变异覆盖** + jqwik 属性测试 + Sigstore 溯源证明）。
 
 ---
 
@@ -109,11 +109,11 @@ docker compose -f docker-compose.full.yml run --rm init show
 1. 最后一条命令打印首次启动自动生成的管理员口令（Compose 内无任何默认弱口令，口令与 SM2/SM4 密钥均隔离保存在 `0600` 权限的 Docker 卷中）。
 2. 浏览器访问 <http://127.0.0.1:8088>，使用账号 `admin` 登录。默认仅绑定本机回环地址，局域网访问请在启动前设置 `MUGSUN_HTTP_BIND=0.0.0.0`。
 3. 本套命令每周由 [Docker Smoke CI](https://github.com/mugsun/mugsun-boot/actions/workflows/compose-full.yml) 从零验证（含容器冷启动、登录与首条埋点上报）；生产部署请阅读[配置指南](https://mugsun.com/boot/configuration)与[上线安全清单](https://mugsun.com/boot/security-checklist)。
-4. **预构建多架构镜像（`linux/amd64` / `linux/arm64`）**：可直接拉取 `docker pull ghcr.io/mugsun/mugsun-boot:1.0.0`（Kubernetes 生产部署见 [Helm Chart](./deploy/k8s/helm/mugsun-boot/README.md)，默认即使用 `ghcr.io/mugsun/mugsun-boot:1.0.0`）。
+4. **预构建多架构镜像（`linux/amd64` / `linux/arm64`）**：可直接拉取 `docker pull ghcr.io/mugsun/mugsun-boot:1.1.0`（Kubernetes 生产部署见 [Helm Chart](./deploy/k8s/helm/mugsun-boot/README.md)，默认即使用 `ghcr.io/mugsun/mugsun-boot:1.1.0`）。
 
 ### `demo.mugsun.com` 演示站一键部署
 
-面向 2C4G 云主机的零编译只读演示站部署套件（见 [`deploy/demo/README.md`](./deploy/demo/README.md)）：直接拉取 GHCR `1.0.0` 多架构预构建镜像，集成 Caddy 2 自动 HTTPS、`prod,demo` 应用+数据库双层只读防护与 `reset-demo.sh` 定时一键重置：
+面向 2C4G 云主机的零编译只读演示站部署套件（见 [`deploy/demo/README.md`](./deploy/demo/README.md)）：直接拉取 GHCR `1.1.0` 多架构预构建镜像，集成 Caddy 2 自动 HTTPS、`prod,demo` 应用+数据库双层只读防护与 `reset-demo.sh` 定时一键重置：
 
 ```bash
 ./deploy/demo/deploy-demo.sh --domain demo.mugsun.com
@@ -124,7 +124,7 @@ docker compose -f docker-compose.full.yml run --rm init show
 <details>
 <summary><strong>本地源码开发（JDK 21 + Maven 3.9+）与健康探活</strong></summary>
 
-依赖的 [mugsun-core](https://github.com/mugsun/mugsun-core) `1.0.0` 已发布至 Maven Central，构建时自动下载。请在仓库根目录执行（构建务必带 `-am`，避免取到本地旧快照）：
+依赖的 [mugsun-core](https://github.com/mugsun/mugsun-core) `1.1.0` 已发布至 Maven Central，构建时自动下载。请在仓库根目录执行（构建务必带 `-am`，避免取到本地旧快照）：
 
 ```bash
 git clone https://github.com/mugsun/mugsun-boot.git && cd mugsun-boot
@@ -251,7 +251,7 @@ flowchart LR
 
 ### 一键自定义包名与模块裁剪 CLI
 
-零外部依赖的 Python 3 脚手架 [`scripts/customize.py`](./scripts/customize.py)，一键将仓库重写为业务自有 Maven 坐标与 Java 根包名（完整保留上游 `com.mugsun:mugsun-bom:1.0.0` 与 `mugsun-starter-*` 依赖）、裁剪不需要的可选模块（`gis` / `track` / `ai`）与数据库方言，并同步更新 `Spring AutoConfiguration.imports`、`@MapperScan`、`logback-spring.xml`、`Dockerfile` 与 Helm Chart：
+零外部依赖的 Python 3 脚手架 [`scripts/customize.py`](./scripts/customize.py)，一键将仓库重写为业务自有 Maven 坐标与 Java 根包名（完整保留上游 `com.mugsun:mugsun-bom:1.1.0` 与 `mugsun-starter-*` 依赖）、裁剪不需要的可选模块（`gis` / `track` / `ai`）与数据库方言，并同步更新 `Spring AutoConfiguration.imports`、`@MapperScan`、`logback-spring.xml`、`Dockerfile` 与 Helm Chart：
 
 ```bash
 # 仅保留 core + ai + server，锁定 PostgreSQL 方言并生成独立工程
@@ -271,18 +271,24 @@ python3 scripts/customize.py \
 
 ## 六大数据库方言与单基线迁移
 
-主库为六大主流及信创数据库分别维护同义单基线 `V1__baseline.sql`，全新部署仅执行单文件；已发布迁移受 `db/RELEASED-0.2.sha256` 哈希锁保护，CI 强制拒绝篡改。
+主库为六大主流及信创数据库分别维护同义单基线 `V1__baseline.sql`，新库先建基线，再依序执行后续版本；已发布迁移受 `db/RELEASED-0.2.sha256` 哈希锁保护，CI 强制拒绝篡改。
 
 | 数据库方言 | 迁移目录与基线 | 主库表数 | Maven Profile / 接入方式 |
 | --- | --- | ---: | --- |
-| **PostgreSQL 16**（默认） | `db/migration/V1__baseline.sql`（含 `V17` GiST Java 迁移） | 111 | 内置驱动（含 PostGIS + pgvector；埋点库 `T1__baseline.sql` 19 张表，含 2 张默认分区） |
-| **MySQL 8.4**（8.0+） | `db/migration-mysql/V1__baseline.sql` | 109 | `-Pmysql`（CI 90 用例真实 MySQL 8.4 冒烟验证；埋点库 17 张表） |
+| **PostgreSQL 16**（默认） | `db/migration/V1__baseline.sql`（另有 `V17` GiST Java 迁移） | 111 | 内置驱动（含 PostGIS + pgvector；埋点库 `T1__baseline.sql` 19 张表，含 2 张默认分区） |
+| **MySQL 8.4**（8.0+） | `db/migration-mysql/V1__baseline.sql` | 109 | `-Pmysql`（CI 90 用例真实 MySQL 8.4 冒烟验证；埋点写入需另接 PostgreSQL 或关闭 track） |
 | **达梦 DM8** | `db/migration-dm/V1__baseline.sql` | 109 | `-Pdameng`（`DmJdbcDriver18` + `db-migration-dameng-flyway`） |
 | **openGauss 6**（5.1 / 6.0） | `db/migration-og/V1__baseline.sql` | 109 | `DBCOMPATIBILITY 'PG'`，通过 `gsql` 灌库（详见适配指南） |
 | **Oracle 23**（19c+） | `db/migration-oracle/V1__baseline.sql` | 109 | `-Poracle`（`ojdbc11` + `flyway-database-oracle`） |
 | **SQL Server 2022** | `db/migration-sqlserver/V1__baseline.sql` | 109 | `-Psqlserver`（`mssql-jdbc` + `flyway-sqlserver`） |
 
 > **人大金仓 KingbaseES 9**：PG 语法兼容，使用 `-Pkingbase` 与 `db/migration/V1__baseline.sql`。国产信创部署细节见[信创国产库适配指南](./docs/信创国产库适配指南.md)，迁移版本纪律见[迁移脚本说明](./mugsun-boot-core/src/main/resources/db/migration/README.md)。
+**关闭 Flyway 时的手工顺序**（升级库只补未执行版本，每步核验成功再继续）
+
+- 主库在所选方言目录依次执行 `V1__baseline.sql` → `V17__gis_feature_wrap_index`（仅符合条件的 PostgreSQL + PostGIS，Java）→ `V18__dba_perf_indexes.sql` → `V19__tenant_audit_chain.sql` → `V20__gis_feature_digest.sql`。
+- 独立 PostgreSQL 埋点库按 [埋点迁移说明](./mugsun-boot-track/src/main/resources/db/track/migration/README.md) 执行 `T1` → `T4`（Java）→ `T5` → `T6`。Java 迁移按其条件逐条执行等价索引操作，`CONCURRENTLY` 在事务外执行。MySQL 埋点脚本仅供结构对照。
+- 上线前核对 V20 的 `feature_digest` 列、T6 分片表和两处 512 字符对象键，记录执行版本。缺项时先补齐脚本再启用写入。
+
 
 ---
 
@@ -294,14 +300,14 @@ python3 scripts/customize.py \
 | **口令与多因子认证** | 并发有界 **Argon2id** 密码编码器（兼容历史 BCrypt 并登录透明升级）；支持 TOTP 双因子与 10 组 Argon2id 哈希一次性恢复码；内置[行为验证码](https://mugsun.com/pc/captcha)与 TLS 明文口令守卫。 |
 | **防篡改审计哈希链** | 操作日志 `sys_oper_log` 按 `SM3(规范字段 ‖ prev_hash)` 串联并逐条 **SM2** 签名，支持一键全链验签并精确定位首个被篡改记录；等保 2.0 三级映射见 [docs/security](./docs/security/等保2.0三级条款映射.md)。 |
 | **架构与依赖守卫** | 12 项架构守卫测试（`com.mugsun.boot.arch`）守护租户边界、生产同构 Jackson 3、模块开关与仓库整洁度；Maven Enforcer 强制禁用 Jackson 2 桥接包、`io.modelcontextprotocol*` 及非白名单 Spring AI 包（仅放行 4 个受控核心包）。 |
-| **三阶段 OIDC 质量门禁** | [quality-gate.yml](./.github/workflows/quality-gate.yml)：**Stage 1** 执行全量单测、JaCoCo、SpotBugs + FindSecBugs、**jqwik** 属性测试及 13 个核心安全类 **PITest 100% 变异覆盖**；**Stage 2** 由受信任 `main` 策略执行 Trivy（漏洞/密钥/误配）、CycloneDX SBOM 与 Semgrep SAST；**Stage 3** 通过 **Sigstore OIDC** 为 `main` 产出的证据清单与 SBOM 签发构建溯源证明；另有 [ci.yml](./.github/workflows/ci.yml) 与 [repo-checks.yml](./.github/workflows/repo-checks.yml) 执行全历史 Gitleaks 密钥扫描与工作流校验。 |
+| **三阶段 OIDC 质量门禁** | [quality-gate.yml](./.github/workflows/quality-gate.yml)：**Stage 1** 执行全量单测、JaCoCo、SpotBugs + FindSecBugs、**jqwik** 属性测试及 12 个核心安全类 **PITest 100% 变异覆盖**；**Stage 2** 由受信任 `main` 策略执行 Trivy（漏洞/密钥/误配）、CycloneDX SBOM 与 Semgrep SAST；**Stage 3** 通过 **Sigstore OIDC** 为 `main` 产出的证据清单与 SBOM 签发构建溯源证明；另有 [ci.yml](./.github/workflows/ci.yml) 与 [repo-checks.yml](./.github/workflows/repo-checks.yml) 执行全历史 Gitleaks 密钥扫描与工作流校验。 |
 | **千万级数据压测** | 全链路数据库分规模延迟、并发吞吐与长稳压测报告见[压测基准](https://mugsun.com/guide/benchmark)。 |
 
 ---
 
 ## 使用须知
 
-- 当前稳定版本为 **`v1.0.0`**，升级前请查阅[更新日志](./CHANGELOG.md)与[升级指南](https://mugsun.com/boot/upgrade)。
+- 当前稳定版本为 **`v1.1.0`**，升级前请查阅[更新日志](./CHANGELOG.md)与[升级指南](https://mugsun.com/boot/upgrade)。
 - 公开只读演示站部署请使用 [`deploy/demo/`](./deploy/demo/README.md) 套件（2C4G 云主机零编译、Caddy 自动 HTTPS、应用+数据库双层只读与定时重置）；本地试用推荐使用上方 3 条 Docker Compose 命令。
 - 分布式定时任务需自行部署 PowerJob Server 并设置 `POWERJOB_ENABLED=true`（默认 Compose 未包含它）。
 
@@ -311,13 +317,13 @@ python3 scripts/customize.py \
 
 | 仓库 | 版本 | 定位 |
 | --- | --- | --- |
-| **[mugsun-boot](https://github.com/mugsun/mugsun-boot)** | **`v1.0.0`** | **Spring Boot 4 模块化后端（权限、多租户、工作流、埋点、GIS、AI，六库方言）** |
-| [mugsun-pc](https://github.com/mugsun/mugsun-pc) | `v1.0.0` | Vue 3.5 + Vite 7 + Element Plus 管理后台，动态菜单权限与亮暗双主题 |
-| [mugsun-core](https://github.com/mugsun/mugsun-core) | `v1.0.0` | Maven Central 公共基座（BOM + 零 Spring 工具包 + 16 个 Spring Boot 4 Starter） |
+| **[mugsun-boot](https://github.com/mugsun/mugsun-boot)** | **`v1.1.0`** | **Spring Boot 4 模块化后端（权限、多租户、工作流、埋点、GIS、AI，六库方言）** |
+| [mugsun-pc](https://github.com/mugsun/mugsun-pc) | `v1.1.0` | Vue 3.5 + Vite 7 + Element Plus 管理后台，动态菜单权限与亮暗双主题 |
+| [mugsun-core](https://github.com/mugsun/mugsun-core) | `v1.1.0` | Maven Central 公共基座（BOM + 零 Spring 工具包 + 17 个 Spring Boot 4 Starter） |
 | [mugsun-track](https://github.com/mugsun/mugsun-track) | `v1.0.0` | 自托管浏览器埋点 SDK（`@mugsun/track-web`，行为、Web Vitals、错误与会话回放） |
-| [mugsun-uniappx-ui](https://github.com/mugsun/mugsun-uniappx-ui) | `v1.0.3` | 原生 uni-app x 蒸汽模式五端 UI 组件库（151 个组件 + 9 套场景模板） |
-| [mugsun-docs](https://github.com/mugsun/mugsun-docs) | `v1.0.0` | 双语文档站 [mugsun.com](https://mugsun.com/) 与 `llms.txt` 源码 |
-| [mugsun-skills](https://github.com/mugsun/mugsun-skills) | `v1.0.0` | 11 套 Agent Skills 工程化协作技能包（规划、设计、多库迁移、TDD、巡检与审查） |
+| [mugsun-uniappx-ui](https://github.com/mugsun/mugsun-uniappx-ui) | `v1.1.1` | 原生 uni-app x 蒸汽模式五端 UI 组件库（151 个组件 + 9 套场景模板） |
+| [mugsun-docs](https://github.com/mugsun/mugsun-docs) | `v1.1.0` | 双语文档站 [mugsun.com](https://mugsun.com/) 与 `llms.txt` 源码 |
+| [mugsun-skills](https://github.com/mugsun/mugsun-skills) | `v1.1.0` | 13 套 Agent Skills 工程化协作技能包（规划、设计、多库迁移、蒸汽 UI、TDD、巡检与审查） |
 
 ---
 

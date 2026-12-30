@@ -103,7 +103,7 @@ Open the app and follow the setup page. The full guide, including running withou
 
 ## Privacy, in plain words
 
-To act on your screen the agent has to see it. While a task is running, screen text and small screenshots go to **your** server and from there to the model providers, with data collection turned off in every request. Between tasks nothing is read or sent. Banking, password and authenticator apps are closed to the agent unless you name one in the task. Task records on the server are deleted after 14 days. What it remembers about you between tasks, such as the shop you prefer, is shown on the setup page, where you can erase any line.
+To act on your screen the agent has to see it. While a task is running, screen text and small screenshots go to **your** server and from there to the model providers, with data collection turned off in every request. This starts when you open the agent's card and say or type something, so that the plan is ready by the time you send it. The rest of the time nothing is read or sent. Banking, password and authenticator apps are closed to the agent unless you name one in the task. Task records on the server are deleted after 14 days. What it remembers about you between tasks, such as the shop you prefer, is shown on the setup page, where you can erase any line.
 
 An accessibility service is a powerful permission. Read [docs/safety.md](docs/safety.md) before you grant it, and run your own server.
 

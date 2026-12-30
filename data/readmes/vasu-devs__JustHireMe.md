@@ -12,7 +12,7 @@ JustHireMe is a free, open-source job board. Browse openings from employers’ o
 2. **Check the fit.** Open a role to see which requirements your experience covers and what you still need to check.
 3. **Save and apply.** Keep a shortlist in **My jobs**, prepare a tailored résumé or cover letter, then follow the link to apply on the employer’s site.
 
-Your profile and saved jobs stay in this browser. Clearing site data removes them. If you choose an optional AI provider, you can review the text before sending it. [Read about privacy and storage](https://justhireme.ai/web-privacy/).
+Your profile and saved jobs are kept in this browser. Clearing site data removes them. You can write documents locally or review text before sending it for AI help. [Read about privacy and storage](https://justhireme.ai/web-privacy/).
 
 ## Run the website locally
 
@@ -34,6 +34,7 @@ The **website is the active project**. Start with the [browser guide](website/LO
 | --- | --- |
 | Search, matching and résumé import | [Browser code](website/src/jobs/) |
 | Employer sources and job collection | [Employer list](website/server/boards.js) and [collector](website/server/collector.js) |
+| Optional features | [Sponsored writing](website/NEON_AI.md), [employer discovery](website/EXA.md) and [Greenhouse form filling](addon/README.md) |
 | Public listings and the feed | [Openings API](website/api/openings.js) |
 | Tests | [Website tests](website/tests/) and [test commands](website/LOCAL_FIRST.md#commands) |
 
@@ -42,6 +43,14 @@ Run `npm test` and `npm run build` in `website/`. For browser changes, install C
 ## Desktop app
 
 **Desktop development is on hold.** Existing [downloads](https://justhireme.ai/desktop/), [releases](https://github.com/vasu-devs/JustHireMe/releases/latest) and the [desktop guide](docs/desktop.md) remain available. The website runs independently of the desktop app.
+
+## Sponsors
+
+![Exa logo](https://exa.imgix.net/site/brand/exa-mark-email.png)
+
+Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](<https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_dee6503b467fdcba74b059f1d2baebd2>)
+
+Exa provided free API credits for JustHireMe.
 
 ## Maintainer
 

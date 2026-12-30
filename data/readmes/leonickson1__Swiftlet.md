@@ -193,10 +193,25 @@ swift build -c release
 
 The same command also repacks raw MLX checkpoints
 (`--from-hf mlx-community/...` or `--source /path/to/checkpoint`).
+For Qwen3.8-Flash-Next (180B, Qwen4 family), use the source build above
+and allow 115 GB of free SSD space. The repacker streams the 4-bit
+checkpoint directly into the container. The chat example limits the expert
+cache to 256 MiB.
+
+```bash
+.build/release/swiftlet info qwen3.8-flash-next
+.build/release/swiftlet-repack \
+  --from-hf mlx-community/Qwen3.8-Flash-Next-4bit \
+  --output ~/models/qwen3.8-flash-next.qpack
+.build/release/swiftlet chat ~/models/qwen3.8-flash-next.qpack \
+  --cache-gb 0.25 "Why does ice float on water?"
+```
+
 [INSTALL.md](INSTALL.md) walks through every step, including chat clients.
 
 Requirements: Apple Silicon, macOS 14+ or iOS 17+, and free SSD space for the
-container (18 GB for the 35B, 34 GB for the 8-bit 35B, 42 GB for the 80B).
+container (18 GB for the 35B, 34 GB for the 8-bit 35B, 42 GB for the 80B,
+111 GB for the 4-bit 180B).
 
 ## How it works
 
@@ -258,7 +273,11 @@ Swiftlet is a library first:
    on loopback, so any chat UI that talks to OpenAI-compatible endpoints can
    use a streamed local model. It honors string/array `stop`, reports `stop`
    versus `length`, and cancels queued or active generation when the client
-   disconnects.
+   disconnects. A model that fails to open exits by kind, with one stderr
+   line naming it: 3 `container` (directory missing, incomplete or damaged),
+   4 `config` (`config.json` refused by name), 5 `resource` (cache budget,
+   KV allocation or port), 6 `backend` (no Metal device, kernels); 2 is a
+   usage error.
 4. **An iPhone app.** The open-source app
    [leonickson1/localLLM](https://github.com/leonickson1/localLLM) embeds
    SwiftletCore.

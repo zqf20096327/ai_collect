@@ -8,7 +8,7 @@ with the AI prompts that made them.
 
 **Made for AI-created content.** For now, Kexvyn is built for people who make pictures and clips with AI,
 especially **ComfyUI** users. The Gallery reads the prompts saved inside ComfyUI files, and the Feed page watches
-your ComfyUI output folders. It works on any video or picture, but that's who it's made for first.
+your ComfyUI output folders. Prompts from Automatic1111, Forge and Civitai's generator are read too. It works on any video or picture, but that's who it's made for first.
 
 > **Early version:** Kexvyn works, but it's still young and you may run into bugs. The Mac and Linux versions are
 > the newest and least tested. If something goes wrong, please tell me in
@@ -31,7 +31,7 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 - **Color**: brightness, contrast, saturation and warmth
 - **Metadata**: keep it, remove all of it, or replace it with your own title, author, comment, copyright,
   description and creation date. Remove the location (GPS), and add extra tags of your own
-- **Quality & Motion**: High, Balanced or Small file. Smooth motion (2×, 4× or 60 fps) makes in-between frames
+- **Quality & Motion**: Maximum, High, Balanced or Small file. Smooth motion (2×, 4× or 60 fps) makes in-between frames
   with RIFE on the graphics card, or FFmpeg on the processor. "Try 3 seconds" shows the result before you save
 - **Save**: choose the name ending and the folder; many videos are saved in one go. A saved clip keeps the original's
   thumbnail
@@ -44,6 +44,7 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
   (edit the clips on a timeline and join them into one video)
 - Put clips on a timeline, drag them into order, and choose a transition for each cut: Cut, Fade, Fade to black,
   Fade to white, Slide, Wipe, Seamless cut and many more
+- **Lossless picture** joins clips with plain cuts without compressing the picture again, when the clips allow it
 - **Seamless cut** hides a jump where a piece of the same shot was cut out, by making new frames with RIFE
 - **Preview with transitions** makes a small, quick version of the merged video and plays it in a window
 - **Play all** plays the ticked clips at once, one after another with plain cuts; drag the ▶ handle on the line across the clips, click it to play
@@ -67,7 +68,7 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
 - **Presets** of its own keep all the page's settings under a name, and Start shows what differs from the chosen one
 
 **Metadata**
-- See every metadata tag of a video or picture (with ExifTool)
+- See every metadata tag of a video or picture (with ExifTool), and search in them
 
 **Gallery**
 - Keep your videos and pictures in categories, up to three levels deep, and drag items from one to another. Thumbnails come in the size and with the space between them you like.
@@ -78,7 +79,12 @@ your ComfyUI output folders. It works on any video or picture, but that's who it
   Search one gallery or all of them
 - **Add** takes files, or copies a whole folder's pictures and clips in
 - Each thumbnail shows its resolution, and the lines under Versions show resolution and length
-- Reads the prompts, negative prompts and settings that ComfyUI stores in its files, and searches them
+- Reads the prompts, negative prompts and settings that ComfyUI, Automatic1111, Forge and Civitai's generator store in
+  their files, and searches them
+- Files from Civitai can have only a number for a model or LoRA. Kexvyn can look up the names, if you turn that on in
+  Settings. A click on the name then opens the model's page in your browser, on civitai.com or
+  civitai.red. Models in Automatic1111 and Forge files get such a link too, when Civitai knows them,
+  and those in ComfyUI files when you choose your models folder (also on a network drive)
 - Edited versions and merged clips are kept with the gallery, each with its own mark and filter. A version shows its own
   prompt
 - Open a file in the viewer, where pictures can be edited too
@@ -217,9 +223,21 @@ Kexvyn is made by MadJokerAI.
 
 Kexvyn works on your own computer: no account, no tracking, no usage statistics. Your files, prompts and
 settings are never sent anywhere, unless you turn on **Connect to ComfyUI** (off at first): then Kexvyn talks to the
-ComfyUI whose address you chose, and sends it a workflow with its prompts when you click Generate. The only other
-network use is the update check, which asks GitHub for the newest version, and only when you click Check for updates
-(or at start, if you turn that on in Settings). More in the [Privacy page](https://github.com/MadJokerAI/Kexvyn/wiki/Privacy) of the guide.
+ComfyUI whose address you chose, and sends it a workflow with its prompts when you click Generate.
+
+There are two other uses of the network:
+- The update check asks GitHub for the newest version, and only when you click Check for updates (or at start, if you
+  turn that on in Settings).
+- **Look up model names on Civitai** (off at first): some files have only a number for a model or LoRA. With this on,
+  Kexvyn asks civitai.com for its name and remembers it. Files from Automatic1111 and Forge often have a fingerprint
+  (hash) of the model, which Kexvyn asks about too, to link to it. For files from ComfyUI, choose your models folder: Kexvyn calculates the fingerprint from the
+  model's own file there. Only the number or fingerprint is sent. Like any website, Civitai sees your IP
+  address, and here also which models you look up.
+
+If something goes wrong unexpectedly, Kexvyn writes the error to a text file on your computer (Settings, General, **Show
+error log**). It is never sent; you decide whether to add it to a problem you report.
+
+More in the [Privacy page](https://github.com/MadJokerAI/Kexvyn/wiki/Privacy) of the guide.
 
 ## License
 
@@ -247,7 +265,10 @@ Kexvyn is written in Python with PySide6 (Qt).
 - `kexvyn/app.py`: what the buttons do
 - `kexvyn/widgets.py`: custom widgets, such as the preview
 - `kexvyn/color.py`: brightness, contrast, saturation and warmth
-- `kexvyn/comfy.py`: reads ComfyUI prompts and settings from pictures and videos
+- `kexvyn/comfy.py`: reads ComfyUI prompts and settings from pictures and videos. `kexvyn/parameters.py` reads those of
+  Automatic1111, Forge and Civitai (tests in `tests/test_parameters.py`), and `kexvyn/civitai.py` looks up the names of
+  Civitai's models (tests in `tests/test_civitai.py`). `kexvyn/model_files.py` calculates the fingerprints of the
+  models in your models folder (tests in `tests/test_model_files.py`)
 - `kexvyn/gallery.py`: the gallery folder on disk
 - `kexvyn/gallery_page.py`: the Gallery page (its dialogs are `kexvyn/ui/gallery_add.ui` and `kexvyn/ui/gallery_export.ui`)
 - `kexvyn/feed_page.py`: the Feed page, with its own layout `kexvyn/ui/feed_page.ui` and tests `tests/test_feed.py`
@@ -287,12 +308,14 @@ Kexvyn is written in Python with PySide6 (Qt).
   and Save project in Merge / Edit
 - `kexvyn/notes_page.py`: the Notes & Ideas page, with its own layout `kexvyn/ui/notes_page.ui` and tests `tests/test_notes.py`; `kexvyn/notes.py` reads and writes the notes (each note is a folder with note.json and copies of its clips and pictures)
 - `kexvyn/win_thumbs.py`: on Windows, takes the Feed's thumbnails from Windows' own thumbnail cache when it has them
+- `kexvyn/ui/quality_info.ui`: the text behind the information icon on the Quality & Motion tab
 - `kexvyn/ui/app_settings.ui` and `kexvyn/ui/about.ui`: the Settings and About windows; `kexvyn/settings_choices.py` has the choices
   of the dropdowns in Settings, and `kexvyn/page_order.py` the order of the pages
 - `kexvyn/first_start.py`: the window that asks for the folders the first time (`kexvyn/ui/first_start.ui`)
 - `kexvyn/theme.py`: dark and light mode
 - `kexvyn/exiftool.py` and `kexvyn/metadata_window.py`: the full metadata list (window: `kexvyn/ui/metadata_window.ui`)
 - `kexvyn/metadata.py`: the hidden details in video files
+- `kexvyn/lossless.py`: joins clips with plain cuts without compressing the picture again, and says when that can't be done
 - `kexvyn/merge.py`: Merge / Edit's saving: makes the clips alike, joins them with each cut's transition
   (FFmpeg's xfade, or Seamless cut with RIFE), then saves the result like a single video.
   The page uses the Video page's controls with its own settings and list, kept under `merge_page` in the settings file
@@ -304,7 +327,10 @@ Kexvyn is written in Python with PySide6 (Qt).
 - `kexvyn/text.py`: draws the text box
 - `kexvyn/moving_logo.py`: reads the pictures of an animated logo
 - `kexvyn/motion_controls.py`: position, movement and rotation controls, shared by the Logo and Text tabs
-- `kexvyn/state.py`: remembers settings in `.kexvyn-qt.json` in your home folder
+- `kexvyn/state.py`: remembers settings in `.kexvyn-qt.json` in your home folder, with a backup in `.kexvyn-qt.json.bak`
+- `kexvyn/settings_file.py`: exports and imports the settings (Settings, Folders). Tests in `tests/test_settings_file.py`
+- `kexvyn/error_log.py`: writes unexpected errors to `.kexvyn-qt.errors.txt` in your home folder (Settings, General, Show
+  error log). Tests in `tests/test_error_log.py`
 - `packaging/check_user_data.py`: makes Gallery, Notes, Prompts and Projects folders with the last release and checks that this
   version opens them without changing anything (`build.py` runs it first)
 

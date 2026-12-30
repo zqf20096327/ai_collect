@@ -1,31 +1,56 @@
 <div align="center">
 
-# DDSurfer
+# DDSurfer (DDSurfer++ Preview)
 
-**Cortical surface reconstruction from diffusion MRI**
+**Lifespan cortical surface reconstruction from diffusion MRI**
 
 [![Python](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)](#key-dependencies)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C?logo=pytorch&logoColor=white)](#key-dependencies)
 [![NumPy](https://img.shields.io/badge/Numerics-NumPy-013243?logo=numpy&logoColor=white)](#key-dependencies)
-[![SimpleITK](https://img.shields.io/badge/Imaging-SimpleITK-0098A9)](#key-dependencies)
-[![SlicerDMRI](https://img.shields.io/badge/Preprocessing-SlicerDMRI-4D7EB3)](#key-dependencies)
+[![FSL](https://img.shields.io/badge/Pose-FSL_FLIRT-4D7EB3)](#key-dependencies)
 [![Postprocessing](https://img.shields.io/badge/Postprocessing-Native_C%2B%2B-6A737D)](#optional-postprocessing)
 
-[Publication](#publication) | [Overview](#overview) | [Installation](#installation) | [Run DDSurfer](#run-ddsurfer) | [Postprocessing](#optional-postprocessing) | [Dependencies](#key-dependencies) | [中文](README.zh-CN.md)
+[Preview Notice](#ddsurfer-preview) | [Publication](#publication) | [Installation](#installation) | [Run DDSurfer++](#run-ddsurfer) | [Postprocessing](#optional-postprocessing) | [Dependencies](#key-dependencies) | [中文](README.zh-CN.md)
 
 </div>
 
-DDSurfer reconstructs white and pial cortical surfaces from diffusion MRI.
-Preprocessing, surface inference and optional postprocessing are provided in
-one workflow, with model weights loaded automatically from `weights/`.
+> [!IMPORTANT]
+> **DDSurfer++ (Preview) is now the default branch of this repository.**
+>
+> Compared with the original adult-only DDSurfer (*Advanced Science*, 2026), **DDSurfer++** extends cortical surface reconstruction across the **entire human lifespan** (from neonates to older adults) with a unified 6-channel diffusion architecture, native Python WLLS tensor fitting + FSL FLIRT pose estimation (removing the 3D Slicer / SlicerDMRI preprocessing dependency), and substantially improved reconstruction accuracy, cross-protocol generalization, and scan-rescan stability.
+>
+> - **Original DDSurfer (v1.0, *Advanced Science* 2026):** The exact original adult-only codebase and bundled model weights are archived at **[ChengjinLii/DDSurfer-Orig](https://github.com/ChengjinLii/DDSurfer-Orig)** (and preserved in this repository under tag `v1.0-advanced-science` and branch `legacy-ddsurfer-v1`).
+> - **Citation:** The DDSurfer++ manuscript is currently **in preparation**. If you use this repository in academic research, please continue to cite our original ***Advanced Science* (2026)** paper below until the DDSurfer++ paper is published.
+
+DDSurfer++ reconstructs white and pial cortical surfaces directly in native
+scanner-RAS millimetre space from diffusion MRI across the lifespan.
+Diffusion preprocessing, unified bilateral surface inference, and optional
+FreeSurfer-compatible surface postprocessing are provided in one workflow.
 
 **Diffusion MRI in. White and pial surfaces for both hemispheres out.**
 
 ---
 
+<a id="ddsurfer-preview"></a>
+
+## What Changed in DDSurfer++ (Preview)
+
+| Aspect | Original DDSurfer v1.0 ([DDSurfer-Orig](https://github.com/ChengjinLii/DDSurfer-Orig)) | DDSurfer++ (Preview, current `main`) |
+| --- | --- | --- |
+| **Age coverage** | Adult brains (HCP-style) | **Full lifespan** (neonates through older adults) |
+| **Model architecture** | 4 separate hemisphere/surface TANet models (`lh`/`rh` x `wm`/`pial`) | **Single unified model** (`ResEnc-L` 3D UNet + developmental/protocol conditioner + 3-stage physical-mm direct ribbon decoder) |
+| **dMRI preprocessing** | 3D Slicer + SlicerDMRI (`BRAINSFit`, NHDR conversion) | **Pure-Python 2-step WLLS DTI + FSL `flirt`** (no 3D Slicer required) |
+| **Input channels** | 5 registered scalar maps | **6 native-crop channels** (`FA`, `s_mid`, `L2`, `L3`, `L1`, `MD`) + acquisition protocol vector |
+| **Raw DWI support** | Pre-corrected inputs only | Pre-corrected inputs + optional `--raw` (`topup` + `eddy` or fast `--motion b0` + SynthStrip) |
+| **Outputs & postprocessing** | Native scanner-RAS `.obj` (`SPACE=RAS`) + optional native C++/FreeSurfer `postprocessing/` | **Same output layout** (`outputs/<subID>/ddsurfer/{lh,rh}.{white,pial}.obj`, `dti/`, and unchanged `postprocessing/`) |
+
+---
+
 ## Publication
 
-DDSurfer is published in **Advanced Science**:
+The **DDSurfer++** manuscript is currently **in preparation**. In the meantime,
+if you use DDSurfer or DDSurfer++ in academic research, please cite the original
+**Advanced Science** publication:
 
 > Chengjin Li, Wei Zhang, Xi Zhu, Yuqian Chen, Nir A. Sochen, Jarrett Rushmore,
 > Carl-Fredrik Westin, Yogesh Rathi, Lauren J. O'Donnell, Ofer Pasternak, and
@@ -33,7 +58,6 @@ DDSurfer is published in **Advanced Science**:
 > for Cortical Surface Reconstruction From Diffusion MRI."](https://doi.org/10.1002/advs.76596)
 > *Advanced Science* **13**(56), e76596 (2026).
 
-If you use DDSurfer in academic research, please cite our paper.
 Machine-readable citation information is available in [CITATION.cff](CITATION.cff).
 
 ### Citation (BibTeX)
@@ -60,18 +84,17 @@ Machine-readable citation information is available in [CITATION.cff](CITATION.cf
 
 ## Overview
 
-![DDSurfer framework: pseudo-ground-truth generation, dual-stream surface reconstruction, postprocessing and 3D Slicer integration.](assets/ddsurfer-overview.png)
+![DDSurfer framework overview.](assets/ddsurfer-overview.png)
 
-**DDSurfer at a glance.** Weak supervision, white and pial surface reconstruction,
-surface-based analysis and integration with 3D Slicer.
+*Figure above illustrates the original DDSurfer workflow (*Advanced Science*, 2026). An updated DDSurfer++ lifespan architecture overview will be added alongside the upcoming manuscript.*
 
 ---
 
 ## Installation
 
-> **Recommended:** For the easiest setup and interactive use, we recommend running
-> DDSurfer through the **SlicerDSpace** 3D Slicer extension — see the
-> [SlicerDSpace Official Website](https://neurodmri.github.io/SlicerDSpace/)
+> **Interactive 3D Slicer Extension:** For interactive visualization and the
+> original DDSurfer workflow in 3D Slicer, see **SlicerDSpace** —
+> [Official Website](https://neurodmri.github.io/SlicerDSpace/)
 > ([GitHub](https://github.com/NeuroDMRI/SlicerDSpace)).
 
 For command-line use, clone the repository and enter the project directory:
@@ -81,18 +104,23 @@ git clone https://github.com/NeuroDMRI/DDSurfer.git
 cd DDSurfer
 ```
 
-The model weights are included in the repository. Set up the
-[Python environment](#python-environment) and install the required
-[external applications](#key-dependencies) before running the pipeline.
-Run the commands below from the repository root.
+Lifespan templates (`template/`) are bundled in the repository. On first run,
+the unified DDSurfer++ preview checkpoint (`ddsurfer_plus.pt`, ~404 MiB, FP32)
+is **automatically downloaded** from GitHub Releases (`v2.0-preview`) into
+`weights/ddsurfer_plus.pt` and SHA-256 verified. For offline servers, download it
+manually or point to an existing file via `--checkpoint` / `$DDSURFER_CHECKPOINT`
+(see [`weights/README.md`](weights/README.md)).
+
+Set up the [Python environment](#python-environment) and ensure FSL (`flirt`) is
+configured in [external dependencies](#key-dependencies) before running.
 
 ---
 
 ## Inputs
 
-Provide corrected 4D DWI, bval, bvec and a brain mask on the same native voxel
-grid. No precomputed DTI or structural MRI is required. If a mask is unavailable,
-enable [optional brain masking](#optional-brain-masking); it is off by default.
+Provide distortion- and motion-corrected 4D DWI, FSL `bval` and `bvec`, and a
+3D brain mask on the same native voxel grid. No precomputed DTI or structural
+MRI is required.
 
 ```text
 inputs/<subID>/
@@ -102,16 +130,20 @@ inputs/<subID>/
   mask.nii.gz
 ```
 
-**Before running:** motion, eddy-current and susceptibility correction, together
-with the corresponding gradient updates, must already be done.
+- If a brain mask is unavailable, enable [optional brain masking](#optional-brain-masking) (`--auto-mask`).
+- If your scan is **uncorrected raw DWI** with an opposite phase-encoding `b0`
+  volume, you can run optional `--raw` preprocessing (`topup` + `eddy` or fast
+  `--motion b0` + SynthStrip); see [`docs/raw_input.md`](docs/raw_input.md).
 
 ---
 
-## Run DDSurfer
+<a id="run-ddsurfer"></a>
+
+## Run DDSurfer++
 
 ### Quick Start
 
-From the repository root:
+From the repository root (the preview checkpoint downloads automatically to `weights/ddsurfer_plus.pt` on first run):
 
 ```bash
 python3 run_ddsurfer_pipeline.py --subject <subID>
@@ -129,9 +161,7 @@ python3 run_ddsurfer_pipeline.py --subject <subID> \
 
 ### Workflow
 
-`DWI -> DTI features -> MNI inference -> native surfaces`
-
-Preprocessing runs automatically before surface prediction.
+`DWI -> 2-step WLLS DTI + FSL FLIRT pose -> unified 6-ch lifespan inference -> native scanner-RAS surfaces`
 
 Default paths:
 
@@ -142,89 +172,47 @@ Default paths:
 
 | Option | Usage |
 | --- | --- |
+| `--checkpoint <path>` | Override checkpoint path (default: `$DDSURFER_CHECKPOINT` or auto-downloaded `weights/ddsurfer_plus.pt`). |
+| `--no-download` | Disable automatic download of `weights/ddsurfer_plus.pt` (for offline environments). |
 | `--raw-input-root <path>` | Change the input directory. |
 | `--output-root <path>` | Change the output directory. |
 | `--device cuda:0` or `--device cpu` | Select GPU or CPU inference. |
-| `--precision fp32` | Default on CPU and GPU; use the same precision across devices. |
-| `--precision bf16` | Optional mixed precision to reduce GPU memory use; requires BF16-capable CUDA hardware. |
-| `--precision auto` | Follow the model manifest on CUDA (FP32 for the bundled models); FP32 on CPU. |
+| `--precision auto` | Default: `bf16` on BF16-capable CUDA GPUs, `fp32` on CPU. |
+| `--precision fp32` / `--precision bf16` | Explicitly force FP32 or CUDA BF16 precision (no silent downgrade). |
 | `--cpu-threads 4` | CPU thread budget for inference; default: 4. |
 | `--max-gpu-gib 24` | GPU allocation budget for inference in GiB; default: 24. |
-| `--auto-mask` | Generate a missing brain mask with FreeSurfer SynthStrip; default: off. |
-| `--preprocess-jobs 2` | Run independent DTI stages concurrently; default: 1. |
-| `--no-surface-refinement` | Disable default native-space surface refinement. |
-| `--post-process` | Use source-built or installed FreeSurfer surface tools; default: off. |
-| `--postprocess-backend` | Select `auto` (default), `native` or `freesurfer`. |
-| `--keep-cache` | Retain intermediate files and detailed stage logs. |
-| `--resume` | Reuse completed, checksum-verified results, even after cache cleanup. |
+| `--flirt <path>` | Explicit path to FSL `flirt` (default: `$FSLDIR/bin/flirt` or `PATH`). |
+| `--pose <file>` | Provide a 4x4 scanner-RAS to template-RAS matrix text file and skip FLIRT. |
+| `--dilate-mask` | Grow the brain mask by 1 voxel for DTI fitting (helpful for tight BET masks). |
+| `--auto-mask` | Generate a missing brain mask from mean b0 with FreeSurfer SynthStrip; default: off. |
+| `--raw --opposite-b0 <file>` | Run FSL `topup` + `eddy` (or `--motion b0`) + SynthStrip on raw DWI; see [`docs/raw_input.md`](docs/raw_input.md). |
+| `--corrected` | Confirm inputs are already corrected (suppresses interactive prompt when no file signs are present). |
+| `--post-process` | Run locally compiled or FreeSurfer surface postprocessing; default: off. |
+| `--postprocess-backend` | Select `auto` (default), `native`, or `freesurfer`. |
+| `--keep-cache` | Retain intermediate cache files and detailed stage logs. |
+| `--resume` | Reuse completed, checksum-verified results even after cache cleanup. |
 
-Before image processing starts, the pipeline checks inputs, model assets,
-device/precision support and the required Slicer modules. FreeSurfer tools,
-license and atlas files are checked only when postprocessing is requested;
-automatic masking checks SynthStrip separately. A subject-wide lock prevents
-two main-pipeline runs from writing or cleaning the same output directory.
-
-The resource limits apply to **inference**, not registration or postprocessing.
-CUDA inference requires a budget of at least 8 GiB, plus a 4-GiB free-memory
-margin. Preflight cannot reserve the GPU against other processes.
-
-### CPU and GPU Precision
-
-CPU and GPU inference use the **same models and coordinate transforms**, with
-**FP32 by default**. Results should be close, but are not guaranteed to be bitwise
-identical across devices.
-
-To use FP32 on either device:
-
-```bash
-python3 run_ddsurfer_pipeline.py --subject <subID> --device cpu --precision fp32
-python3 run_ddsurfer_pipeline.py --subject <subID> --device cuda:0 --precision fp32
-```
-
-If GPU memory is insufficient, explicitly select BF16 on supported hardware:
-
-```bash
-python3 run_ddsurfer_pipeline.py --subject <subID> --device cuda:0 --precision bf16
-```
-
-There is no automatic precision downgrade. BF16 reduces numerical precision and
-can change surface coordinates; it is not merely a faster execution mode.
-
-Compare devices using identical preprocessed inputs, weights and settings.
-See [PyTorch's numerical accuracy guidance](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html).
+Before image processing starts, preflight validates inputs, template checksums,
+checkpoint availability, device/precision support, and FSL `flirt` (or `--pose`).
+A subject-wide lock prevents concurrent runs from modifying the same output folder.
 
 ### Cache and Reuse
 
-DTI maps and surfaces are saved automatically. Intermediate cache is removed
-after success; failed runs retain it for diagnosis. Source inputs are never
-modified or removed.
+Native DTI maps and surfaces are saved automatically. Intermediate cache is
+removed after success; failed runs retain it for diagnosis. Source inputs are
+never modified or removed.
 
-To reuse final results without retaining the cache:
+To reuse verified completed outputs:
 
 ```bash
 python3 run_ddsurfer_pipeline.py --subject <subID> --resume
-```
-
-Reuse requires a successful run record, matching inputs, weights, templates,
-settings and implementation, and intact output checksums. Otherwise, the
-pipeline attempts a normal run; existing cache/input safety checks still apply.
-Older results without a reuse record are not skipped. Keep the original run
-options when adding `--resume`; reuse does not recreate a deleted cache.
-
-`--skip-preprocessing` instead uses an existing retained preprocessing cache.
-It cannot be combined with `--resume`.
-
-To verify the bundled weights:
-
-```bash
-(cd weights && sha256sum -c SHA256SUMS)
 ```
 
 ---
 
 ## Optional Brain Masking
 
-If no mask is available, add `--auto-mask`:
+If no mask is available for corrected DWI, add `--auto-mask`:
 
 ```bash
 python3 run_ddsurfer_pipeline.py --subject <subID> --auto-mask
@@ -233,69 +221,63 @@ python3 run_ddsurfer_pipeline.py --subject <subID> --auto-mask \
   --dwi ./data/dwi.nii.gz --bval ./data/dwi.bval --bvec ./data/dwi.bvec
 ```
 
-- **Default: off.** Without this option, a mask is required.
+- **Default: off.** Without `--auto-mask` (or `--raw`), a mask is required.
 - **Method:** FreeSurfer `mri_synthstrip` on the mean b0 image (`b <= 50`).
 - **Setup:** configure `FREESURFER_HOME`, or pass `--freesurfer-home <path>`.
-- **Execution:** CPU only; `--mask-threads 4` sets the thread budget.
 - **Output:** `dti/<subID>-brainmask.nii.gz`, retained after cache cleanup.
 
-A supplied mask always takes priority. Automatic masking neither replaces it
-nor enables surface postprocessing. Inspect the generated mask before using
-the results in an analysis; it need not match a manually supplied mask.
 See [mask generation and validation](preprocessing/README.md#optional-brain-masking).
 
 ---
 
 ## Outputs
 
-DTI maps, reconstructed surfaces and concise logs are retained for every run.
-The FreeSurfer analysis directories are added **only with `--post-process`**:
+Native DTI maps, reconstructed surfaces, and concise logs are retained for every
+run. The FreeSurfer-style analysis directories are added **only with `--post-process`**:
 
 ```text
 outputs/<subID>/
   dti/
+    <subID>-b0.nii.gz
     <subID>-FA.nii.gz
     <subID>-MD.nii.gz
-    <subID>-MinEigenvalue.nii.gz
-    <subID>-MidEigenvalue.nii.gz
     <subID>-MaxEigenvalue.nii.gz
+    <subID>-MidEigenvalue.nii.gz
+    <subID>-MinEigenvalue.nii.gz
     <subID>-Trace.nii.gz
+    <subID>-s_mid.nii.gz
     <subID>-brainmask.nii.gz   if generated with --auto-mask
   ddsurfer/
     lh.white.obj
     lh.pial.obj
     rh.white.obj
     rh.pial.obj
-  surf/                      optional postprocessing
+  dwi/                         only when --raw is used
+    data.nii.gz, bvals, bvecs, mask.nii.gz, correction.json
+  surf/                        optional postprocessing (--post-process)
     lh.white, lh.pial, rh.white, rh.pial
     lh.curv, lh.sulc, lh.thickness, lh.area
     lh.inflated, lh.sphere, lh.sphere.reg
-    rh.*                     corresponding right-hemisphere results
-  label/                     optional cortex labels and parcellations
+  label/                       optional cortex labels and parcellations
     lh.cortex.label, rh.cortex.label
     lh.aparc.annot, rh.aparc.annot
     lh.aparc.a2009s.annot, rh.aparc.a2009s.annot
-  stats/                     optional regional surface statistics
+  stats/                       optional regional surface statistics
     lh.aparc.stats, rh.aparc.stats
     lh.aparc.a2009s.stats, rh.aparc.a2009s.stats
-  fsaverage/                 optional standard-surface overlays
+  fsaverage/                   optional standard-surface overlays
     lh.thickness.mgh, rh.thickness.mgh, ...
-  mri/                       optional FreeSurfer reference volumes
+  mri/                         optional reference volumes
     brain.mgz, orig.mgz
-  logs/                      run summary and execution logs
+  logs/                        run summary, DTI/prediction metadata, pose matrix, logs
 ```
-
-Atlas and hemisphere selections determine which postprocessing files appear.
-See the [postprocessing output guide](postprocessing/README.md#outputs) for
-file types and interpretation.
 
 ---
 
 ## Optional Postprocessing
 
 **Plug-and-play surface analysis, disabled by default.** Choose locally compiled
-components or an existing FreeSurfer installation. No precompiled executable
-package is shipped.
+C++ components or an existing FreeSurfer installation.
 
 For the local-source route, [prepare the build tools](postprocessing/core/README.md#build-once),
 compile once, then run:
@@ -314,19 +296,8 @@ python3 run_ddsurfer_pipeline.py --subject <subID> --post-process \
   --postprocess-backend freesurfer --freesurfer-home /path/to/freesurfer
 ```
 
-The default `auto` backend uses a configured FreeSurfer installation, otherwise
-completed local components. Normal runs never download or compile source.
-Local builds are being validated on Linux; macOS is unverified and native
-Windows is unsupported. Both routes retain the original surface algorithms and
-require a valid FreeSurfer license.
-
-Postprocessing also accepts four native white/pial surfaces from other methods,
-without DWI, DTI or structural MRI. Outputs include curvature, sulcal depth,
-thickness, area, cortical parcellations, regional statistics and fsaverage overlays.
-
-See the **[postprocessing guide](postprocessing/README.md)** for the
-[workflow](postprocessing/README.md#workflow), independent use and
-[optimizations](postprocessing/README.md#optimizations-over-freesurfer).
+See the **[postprocessing guide](postprocessing/README.md)** for workflow details,
+standalone surface usage, and optimizations.
 
 ---
 
@@ -334,81 +305,46 @@ See the **[postprocessing guide](postprocessing/README.md)** for the
 
 | Component | Purpose | Requirement |
 | --- | --- | --- |
-| Python 3.8+ | Pipeline and utilities | Required |
-| PyTorch, torchvision | Surface inference | Required; CUDA optional |
-| NumPy, SciPy, SimpleITK, nibabel, trimesh, pynrrd | Image and surface processing | Required |
-| Slicer with SlicerDMRI | Raw-DWI processing | Set `SLICER_PATH` or put `Slicer` on `PATH` |
-| Native surface tools | Optional postprocessing | Build locally or use an existing FreeSurfer installation; valid license required |
-| C/C++ compiler, Git, CMake >=3.24,<4 | Local-source setup only | Not required when using an existing FreeSurfer installation |
-| FreeSurfer SynthStrip | Optional brain masking | Separate setup; not included in the surface runtime |
+| Python 3.9+ | Pipeline and utilities | Required |
+| PyTorch >= 2.1 | Unified lifespan surface inference | Required; CUDA GPU recommended (BF16/FP32) |
+| NumPy, SciPy, nibabel, trimesh, SimpleITK | DTI fitting, mesh I/O, motion check, postprocessing | Required |
+| FSL (`flirt`) | Pose estimation to lifespan template | Required unless `--pose` is supplied (`FSLDIR` or `PATH`) |
+| FSL (`topup`, `eddy`) & FreeSurfer SynthStrip | Optional `--raw` correction or `--auto-mask` | Required only when using `--raw` or `--auto-mask` |
+| Native surface tools or FreeSurfer | Optional `--post-process` | Local build or existing FreeSurfer installation + valid license |
 
 ### Python Environment
 
-Python dependencies for preprocessing, inference and postprocessing are defined
-in [`requirements.txt`](requirements.txt) at the repository root. The root
-[`environment.yml`](environment.yml) creates a `ddsurfer` conda environment
-and installs the same requirements. From the repository root:
+Install dependencies using [`environment.yml`](environment.yml) or [`requirements.txt`](requirements.txt):
 
 ```bash
 conda env create -f environment.yml
 conda activate ddsurfer
 ```
 
-Alternatively, install into an existing compatible Python environment:
+Or into an existing Python 3.9+ environment:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Slicer/SlicerDMRI and optional SynthStrip must be configured separately; they are
-not provided by these Python dependency files. Surface postprocessing uses
-locally compiled components or a configured FreeSurfer installation.
-
-The optional training helper [`utils/loss.py`](utils/loss.py) provides the original
-single-directional Chamfer boundary loss. It requires a separately installed,
-[compatible PyTorch3D build](https://github.com/facebookresearch/pytorch3d/blob/main/INSTALL.md);
-the inference pipeline does not import it or require PyTorch3D.
-
 ### Environment Check
 
-Check your active environment before processing any subjects:
+Verify your Python environment, templates, FSL, GPU, and optional tools before running:
 
 ```bash
 python tests/check_environment.py
-```
-
-This checks Python imports and package versions, plus the Slicer/SlicerDMRI CLI
-files used by raw-DWI preprocessing. To check a CUDA GPU and optional FreeSurfer
-components as well:
-
-```bash
+# Include CUDA GPU and optional tools:
 python tests/check_environment.py --device cuda:0 --post-process --auto-mask
 ```
 
-- Add `--precision bf16` to check BF16 support on the selected GPU; FP32 is the default.
-- Select the local-source or installed-FreeSurfer route with `--postprocess-backend`; configure its license.
-- `--auto-mask` separately checks SynthStrip through `FREESURFER_HOME` or `--freesurfer-home`.
-- Use `--skip-slicer` only when you do not need to check raw-DWI preprocessing.
-
-Missing components are reported with installation commands, download links or
-configuration hints. No packages are downloaded or installed, and no data processing
-or model inference runs. Missing local components are reported with the build
-command; no compilation is triggered. Exit status is `0` when requested checks pass (warnings
-may remain), and `1` when a required component fails. Native-library dependencies
-are checked with `ldd`; processing commands, license validity and available
-memory for a full inference run are not tested.
-
 ---
 
-## Slicer Extension
+## Slicer Extension & Surface Coordinates
 
-DDSurfer is available as a 3D Slicer extension in **SlicerDSpace**:
-[Official Website](https://neurodmri.github.io/SlicerDSpace/) |
-[GitHub Repository](https://github.com/NeuroDMRI/SlicerDSpace).
-
-Surface OBJ files declare `SPACE=RAS` in their header for automatic coordinate
-selection in 3D Slicer. For older outputs without this declaration, select
-**RAS** in the Add Data options when loading the surfaces.
+Surface `.obj` files declare `SPACE=RAS` in their header for automatic coordinate
+handling in 3D Slicer and **SlicerDSpace**
+([Official Website](https://neurodmri.github.io/SlicerDSpace/) |
+[GitHub](https://github.com/NeuroDMRI/SlicerDSpace)).
 
 ---
 

@@ -41,7 +41,7 @@ Campaign Forge turns a product brief into a marketing campaign that you can work
 
 Campaign Forge is a web app that runs on your computer or your server. The same engine also works as a CLI, an HTTP API and a Python package, and there are two [live demos](#live-demos): a preview of the web app, and a smaller Streamlit app that runs the agents.
 
-**What you give it:** a brief (product, audience, goal, tone, channels; if you like also an objective, a budget, a duration, key messages, exclusions and the language of the texts), plus optionally a brand profile and, on the command line, in the API and in the Streamlit app, your own notes or files.
+**What you give it:** a brief (product, audience, goal, tone, channels; if you like also an objective, a budget, a duration, key messages, exclusions and the language of the texts), plus optionally a brand profile and your own sources, such as a customer interview, survey notes or a study.
 
 **How it works:**
 - You pick the type of campaign, or a planner picks a workflow for the brief.
@@ -68,12 +68,13 @@ Campaign Forge is a web app that runs on your computer or your server. The same 
 
 | Area | What is there |
 | --- | --- |
-| **Campaigns** | A brief that saves itself, brands (also drafted from a website), saved audiences, and a plan with its model calls to approve before anything is generated. A new run repeats only what is out of date. Two windows cannot overwrite each other. |
+| **Campaigns** | A brief that saves itself, brands (also drafted from a website), saved audiences, your own sources as evidence for the research, and a plan with its model calls to approve before anything is generated. A model can suggest the type of campaign for a brief. A new run repeats only what is out of date. Two windows cannot overwrite each other. |
 | **Texts** | A form for every text with the limits of its platform. Every version is kept, with a word-by-word comparison and restore. Ask for a change of one text, or of one email or headline in it, or pick from several options. |
 | **Checks before you publish** | A fact sheet that finds prices, dates, figures and words such as "leak-proof" that nobody gave. Rules of the brand one by one, phrases that need proof, texts that repeat each other, and a launch check with what is still open. |
 | **Assistant** | Answers questions about the campaign from its own data, and proposes changes. It changes nothing until you press Apply. |
-| **Results** | The posts and emails on a calendar, tagged links, and the reports that you import as CSV, compared with your targets. What you keep of the texts, for each agent and prompt. |
-| **Handing over** | CSV for ads and posts, HTML emails, iCalendar, Markdown, HTML and JSON, and a signed webhook for approved texts. Nothing is sent or posted on its own. `backup` and `restore` keep everything in one file. |
+| **Results** | The posts and emails by week or as a list, tagged links, and what the campaign did, compared with your targets: from reports that you import as CSV, from your own Google Analytics, and from Buffer and Brevo for what you sent there ([how](docs/RESULTS.md)). What you keep of the texts, for each agent and prompt. |
+| **Handing over** | CSV for ads and posts, HTML emails, iCalendar, Markdown, HTML and JSON. Approved posts go to Buffer and approved emails to Brevo, as drafts or for their day ([`docs/CONNECTORS.md`](docs/CONNECTORS.md)), and approved texts to a signed webhook. Nothing is sent or posted on its own. `backup` and `restore` keep everything in one file. |
+| **Screens** | The campaign app works from a phone to a wide screen, in light or dark, and with the keyboard alone. It aims at WCAG 2.2 AA ([`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md)). |
 | **Agents** | Agents for research, strategy, content, SEO, creative work, analytics, quality and synthesis, plus the four of the classic pipeline ([`docs/AGENT_CATALOG.md`](docs/AGENT_CATALOG.md)) |
 | **Workflows** | Built-in templates, from a full campaign to a landing page, an SEO content pack or a performance review. Custom workflows are JSON DAGs, validated before they run. |
 | **Engine** | Parallel DAG execution, declarative conditions, bounded critic review and revision, human approval gates, budgets (calls, tokens, time), checkpoints, pause and resume on rate limits and quotas, cancellation |
@@ -232,7 +233,7 @@ Step-by-step deployment, secrets and free-plan limits: [`docs/DEPLOYMENT.md`](do
 | Group | Agents |
 | --- | --- |
 | Research | `audience_research`, `market_research`, `competitor_research` (named competitors only, cited) |
-| Strategy | `positioning`, `marketing_strategist`, `brand_strategist`, `funnel_strategist`, `growth_strategist` |
+| Strategy | `positioning`, `marketing_strategist`, `brand_strategist`, `funnel_strategist`, `growth_strategist`, `planner` |
 | Content | `copywriter`, `ad_copy`, `social_media`, `email_marketing`, `landing_page`, `product_description`, `blog_writer`, `repurposer`, `option_writer` |
 | SEO | `keyword_research`, `seo_content_planner`, `seo_optimizer` |
 | Creative | `art_director` |
@@ -351,7 +352,7 @@ sequenceDiagram
 | Model provider | Groq's free tier by default (`qwen/qwen3.8-27b`, and `openai/gpt-oss-120b` for long answers), or Gemini's (`gemini-3.5-flash-lite`) | No card. Groq is fast and has no regional restriction that was found (ADR-019); Gemini allows more requests a day (ADR-046) |
 | Research | Wikipedia API (Tavily optional), `httpx` | Free, citable evidence |
 | Persistence | SQLite with FTS5; JSON run checkpoints | No server to run; Postgres deferred (ADR-031) |
-| Campaign app | React, TypeScript, Vite (`web/`), served by FastAPI | An editor with versions needs state in the browser (ADR-044) |
+| Campaign app | React, TypeScript, Vite and plain CSS (`web/`), served by FastAPI | An editor with versions needs state in the browser (ADR-044) |
 | Public demo | Streamlit (`[ui]` extra) | Free public hosting on Streamlit Community Cloud |
 | API | FastAPI and Uvicorn (`[api]` extra), Docker | Typed endpoints and a published OpenAPI schema |
 | CLI output | `rich` | Readable progress, tables and Markdown in the terminal |
@@ -410,6 +411,8 @@ Every setting is optional and has a safe default. Keys keep their conventional n
 | `CF_API_RATE_LIMIT`, `CF_API_RUN_LIMIT`, `CF_API_MAX_ACTIVE_RUNS` | `120`, `10`, `4` | API requests and run starts per minute per key, and concurrent runs. The campaign app may send five times as many requests |
 | `CF_API_MAX_BODY_BYTES` | `2000000` | Largest request body the API reads |
 | `CF_WEBHOOK_URL`, `CF_WEBHOOK_SECRET` | (unset: off) | Where approved texts are sent, signed. `CF_WEBHOOK_ON_APPROVAL` and `CF_WEBHOOK_PRIVATE_HOSTS` are explained in [`docs/WEBHOOK.md`](docs/WEBHOOK.md) |
+| `CF_BUFFER_API_KEY`, `CF_BREVO_API_KEY` | (unset: not connected) | Connect Buffer for posts and Brevo for emails ([`docs/CONNECTORS.md`](docs/CONNECTORS.md)) |
+| `CF_GA4_PROPERTY_ID`, `CF_GA4_KEY_FILE` | (unset: off) | Read the visits of your links from Google Analytics, with the `[google]` extra ([`docs/RESULTS.md`](docs/RESULTS.md#google-analytics)) |
 | `CF_LOG_LEVEL` | `INFO` | Log level. Logs are redacted. |
 | `CF_LOG_FORMAT` | `text` | `json` writes one JSON object per line, also for each API request and model call ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#logs)) |
 
@@ -427,14 +430,14 @@ CF_PROVIDER=fake campaign-forge serve                     # the same with simula
 
 Then, in the browser:
 
-1. **Create a campaign.** Fill in the brief, which saves itself, and choose a brand or a saved audience.
+1. **Create a campaign.** Fill in the brief, which saves itself, and choose a brand or a saved audience. Below the brief you can add sources: paste an interview, notes or a page, or choose a `.txt` or `.md` file. The research cites them, and the page says how much of a long one is read.
 2. **Approve the plan.** It lists the steps and the model calls. Nothing is generated before you approve it.
 3. **Work on the texts.** Edit them, ask for a change of one, or pick from several options, and compare the versions. A note marks each price, date or word such as "leak-proof" that nobody gave.
 4. **Change a fact in one place.** A new price in the fact sheet lists every text with the old one, and one click corrects them and the brief.
 5. **Read the launch check.** It lists what is still open before the campaign goes live.
-6. **Hand it over.** Download the texts for your ad, mail and calendar tools, or send the approved ones to a webhook. Later, import the results and compare them with your targets.
+6. **Hand it over.** Download the texts for your ad, mail and calendar tools, or send the approved ones to Buffer, Brevo or a webhook. Later, import the results or get them from the services, and compare them with your targets.
 
-The **assistant** answers questions about the campaign on the way, and proposes changes that you apply. **Strategy** shows what the research found and on what basis, and **History** what was changed, approved and generated. Outside a campaign, **Runs** lists every run, also those of the command line and the API: what each step did, took and used, and the results that wait for your approval. **Settings** shows the provider, the models, the limits and who is signed in.
+The **assistant** answers questions about the campaign on the way, and proposes changes that you apply. **Strategy** shows what the research found and on what basis, **Calendar** the day of each post and email, and **History** what was changed, approved and generated. At the side, **Runs** lists every run, also those of the command line and the API: what each step did, took and used, and the results that wait for your approval. **Settings** shows the provider, the models, the limits and who is signed in. At the foot of the navigation you choose light or dark.
 
 More in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#your-machine).
 
@@ -523,7 +526,7 @@ Open **[campaign-forge.streamlit.app](https://campaign-forge.streamlit.app/)**. 
 | | |
 | --- | --- |
 | ![The ads of a campaign in their form](docs/images/app-text.jpg) **A text: its limits, a preview and what to check** | ![Two versions of an email](docs/images/app-compare.jpg) **What an edit changed** |
-| ![The launch check](docs/images/app-launch.jpg) **The launch check** | ![The calendar](docs/images/app-calendar.jpg) **Posts and emails by day** |
+| ![The launch check](docs/images/app-launch.jpg) **The launch check** | ![The calendar](docs/images/app-calendar.jpg) **Posts and emails by week** |
 | ![The strategy](docs/images/app-strategy.jpg) **The research, with sources and assumptions** | ![The texts of a campaign](docs/images/app-campaign.jpg) **All texts and their downloads** |
 
 **The Streamlit demo:**
@@ -537,7 +540,7 @@ More, with captions: [`docs/EXAMPLES.md`](docs/EXAMPLES.md).
 ## Testing
 
 ```bash
-pip install -e ".[dev,ui,api]"
+pip install -e ".[dev,ui,api,google]"
 ruff check . && ruff format --check . && mypy src
 pytest --cov=campaign_forge          # offline: no keys, no network
 ```
@@ -596,7 +599,7 @@ campaign-forge bench --dataset revision                          # live: one tex
   - Live-mode counters reset when the app restarts.
   - The app sleeps after about 12 idle hours, so the first visit after that waits for a cold start.
   - The demo's own key allows a few live runs per day for everyone; a reboot resets that count.
-- **Campaign app.** It does not use your own sources; the command line, the API and the Streamlit app do. Results come only from CSV files that you import. The fact sheet compares values, not meaning, and does not read numbers written as words ([measured](docs/BENCHMARKS.md#checks-by-code)).
+- **Campaign app.** Sources are text only, up to 10 of 20,000 characters, and a step reads 6,000 bytes of all of them together, with their titles and addresses: 6,000 characters of English, 2,000 of Japanese ([ADR-071](docs/DECISIONS.md)). It opens no address and reads no PDF. A text does not say which source it rests on; the findings on the page Strategy do. Results come from CSV files that you import, and from Google Analytics, Buffer and Brevo if you set them up. These three were tested against stand-ins: no real property, published post or sent email has been read yet. The fact sheet compares values, not meaning, and does not read numbers written as words ([measured](docs/BENCHMARKS.md#checks-by-code)).
 - **Single node.** The API runs workflows in background threads in one process; scaling out would need a shared store and queue. Postgres memory (ADR-031) and OpenTelemetry (ADR-037) are not implemented.
 - **The simulated responder is generic.** Demo-mode text says little on purpose: it exercises the contracts, not creativity.
 
@@ -605,8 +608,7 @@ campaign-forge bench --dataset revision                          # live: one tex
 Ideas, not commitments:
 - a Postgres or Supabase memory store, for multi-user deployments (ADR-031);
 - OpenTelemetry export, mapped from the existing event stream;
-- the planner as an option for a new campaign;
-- more datasets, and repeated live benchmarks when a larger free quota allows.
+- more datasets.
 
 ## Documentation
 
@@ -616,6 +618,8 @@ Ideas, not commitments:
 | [Decisions](docs/DECISIONS.md) | Why it is built this way, one record per decision |
 | [Agent catalog](docs/AGENT_CATALOG.md) | Every agent, its contract, and the workflow templates |
 | [HTTP API](docs/API.md) | Endpoints, authentication, limits and errors |
+| [Buffer and Brevo](docs/CONNECTORS.md) | Handing approved posts and emails over as drafts |
+| [Results](docs/RESULTS.md) | Importing reports, and getting numbers from Google Analytics, Buffer and Brevo |
 | [Webhook](docs/WEBHOOK.md) | Handing approved texts to a CMS, n8n or a script |
 | [Deployment](docs/DEPLOYMENT.md) | Streamlit Community Cloud, Docker, backups, a proxy, secrets |
 | [Security](docs/SECURITY.md) | Threat model, controls and live-mode limits |

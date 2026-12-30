@@ -923,6 +923,10 @@ Design and build honest, resilient waitlist portals for anticipated goods and se
 
 Design, build, and review accessible web interfaces through native semantics, keyboard and focus contracts, error recovery, adaptive UI, assistive-technology testing, and WCAG 2.2-informed evidence without mistaking automated scans for conformance.
 
+### [webmcp](webmcp/SKILL.md)
+
+Publish and debug browser-native WebMCP tools, forms and page consumers across evolving draft and Chrome APIs.
+
 ### [wonderer-methodology](wonderer-methodology/SKILL.md)
 
 Explore adjacent ideas and overlooked angles without prematurely choosing an answer. Produces bounded maps of distinct leads tethered to a seed, with explicit speculative status, search limits, and a handoff to deeper research. Adapted from hermes-profiles.
@@ -1169,6 +1173,4 @@ Codex scans `.agents/skills/` in every directory from cwd up to the repo root.
 
 The [agentskills.io clients page](https://agentskills.io/clients) maintains an up-to-date list of every agent framework that supports the Agent Skills format, with links to each one's setup instructions. Format support is a starting point: follow the framework's documentation for discovery and activation, and check each skill's tool, dependency, and environment requirements. See our [harness matrix](docs/harness-installation.md#harness-compatibility) for documented routes and unverified integrations.
 
-For another harness supported by the `skills` CLI, use its [agent identifier](https://github.com/vercel-labs/skills#supported-agents) in the full-catalog command above and rerun it periodically.
-
-For frameworks without built-in skill loading, clone the full repository with `git clo
+For another harness supported by the `skills` CLI, use its [agent identifier](https://github.com/vercel-labs/skills#supported-agents) in th

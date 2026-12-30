@@ -191,7 +191,7 @@ Always visible. Pick your provider, model name, and connection details.
 
 | Setting | Description |
 |---|---|
-| LLM Provider | Ollama, OpenAI, Google Gemini, or a custom OpenAI-compatible endpoint |
+| LLM Provider | Ollama, OpenAI, Google Gemini, Cheaper Inference, FreeAI, or a custom OpenAI-compatible endpoint |
 | Model Name | Per-provider model identifier |
 | Base URL | For Ollama and custom endpoints |
 | API Key | Stored per provider, so you can switch without re-entering keys |
@@ -226,6 +226,8 @@ Currently CortexKG supports:
 - Ollama (Local)
 - OpenAI
 - Google Gemini
+- [Cheaper Inference](https://www.cheaperinference.com/docs) (paid, defaults to `gpt-4.1-mini`)
+- [FreeAI](https://www.freeai.com/docs) (defaults to `auto/chat:free`)
 - Any OpenAI-compatible API
 
 Examples include:

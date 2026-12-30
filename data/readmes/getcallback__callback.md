@@ -51,7 +51,7 @@ Callback is an app now, with its own window: in the Applications folder of your 
 
 1. **Claude Code.** If it is not on your computer, one button installs it.
 2. **Your Claude plan.** One button opens Claude's own page in your browser. You sign in there, and Callback continues by itself. It never sees your password.
-3. **Your CV.** Without one, you can tell it about your work instead. It asks a few short questions and looks for jobs meanwhile.
+3. **Your CV.** Without one, you can tell it about your work instead. It can also read your LinkedIn page as a PDF, your GitHub, and what another AI knows about you. You tick what is right, and it asks you less. Then come a few short questions, while it looks for jobs. If you have an interview already, or one job in mind, it starts with that.
 
 In a trial on 25 December 2026, the first real job was ready about 10 minutes after the CV, with its own CV, letter and answers.
 
@@ -75,11 +75,12 @@ Git, Node.js and Claude Code are installed for you if they are missing, after yo
 </picture>
 
 - **When your CV does not say it all**, it looks through your GitHub, private repositories too, and the folders you choose. It asks you about the rest, and shows you the exact lines to add. Nothing goes in without your yes.
+- **It says which job comes first, and why.** It lays the best ones side by side with everything you told it, and you can compare two or three of them yourself. A job that is close, at a company where you know somebody, is one to ask about first.
 - **Every morning at seven**, once you say yes to it, it looks for new jobs, reads the ones that suit you best and gets the best few ready, until six are waiting for you to send. When you have not opened Callback for more than three days, it gets no more of them ready until you are back. It alerts you at most once a day, and only when something needs you.
 - **When LinkedIn, Naukri or another site emails you new jobs**, give it the whole email. It looks for each job at the employer, reads the ones it finds, and tells you which ones to open yourself. It never opens the links to those sites.
 - **While you fill in a form**, it opens the employer's own page and puts in what it knows. You check it and press Submit. When their page thanks you, and Callback still shows the form, it saves that you applied.
 - **After you apply**, it keeps the days: when to write to somebody there, when to follow up, and when to stop. No follow-up falls on a weekend.
-- **When a company writes back**, paste the message. It says what they mean, writes your reply, and turns the times they offer into buttons in your own time zone. One press puts the time into your reply and the interview on its day. The message can also be from a stranger with an offer, and it says when that reads like a scam.
+- **When a company writes back**, paste the message, or save the email in a folder that you choose for it. It says what they mean, writes your reply, and turns the times they offer into buttons in your own time zone. One press puts the time into your reply and the interview on its day. The message can also be from a stranger with an offer, and it says when that reads like a scam.
 - **You change its CV like a Word document.** Every word, size, colour, margin and section is yours to change, and the page on the screen is the page that prints. It checks what you save against your own history.
 - **Before an interview**, it knows the CV and letter you sent and practises with you on what they are likely to ask.
 - **When an offer comes**, it reads it line by line, says what is missing and what to ask for.
@@ -106,8 +107,8 @@ Your CV, jobs, contacts and pay are kept in the Callback folder, which only your
 
 | To | What |
 |---|---|
-| Anthropic, through your own Claude Code | Your CV, your notes, what you tell Callback about yourself, your interviews and the jobs you turn down, what you want to be paid, the least you would take and what you earn now if you say so, job posts, the text of the form you fill in, the emails and offers you paste in, what you say and the code you write when you practise an interview, the letters and messages it writes and what you change in them, how your applications went, your public work on GitHub, the text of the documents and links you give it, the notes, file names, package names and change messages of the repositories you tick or link to (never the code files), a finished test you ask it to check, with its code, and the person you want to write to, with the messages between you. Claude Code sends requests to Anthropic only. Whether Anthropic may train on it is your choice, at claude.ai/settings/data-privacy-controls. |
-| Claude's web search | The company and its website, the job title, level and place, what the job is about, the link to the post, the country you live in, and skills that jobs ask for and your CV does not show. When it looks for who to write to, also the person that the post names. Never your CV or your notes. |
+| Anthropic, through your own Claude Code | Your CV, your notes, what you tell Callback about yourself, your LinkedIn page and what another AI knows about you if you give them, your interviews and the jobs you turn down, what you want to be paid, the least you would take and what you earn now if you say so, job posts, the text of the form you fill in, the emails and offers you paste in or save in the folder you chose for them, what you say and the code you write when you practise an interview, the letters and messages it writes and what you change in them, how your applications went, your public work on GitHub, the text of the documents and links you give it, the notes, file names, package names and change messages of the repositories you tick or link to (never the code files), a finished test you ask it to check, with its code, and the person you want to write to, with the messages between you. Claude Code sends requests to Anthropic only. Whether Anthropic may train on it is your choice, at claude.ai/settings/data-privacy-controls. |
+| Claude's web search | The company and its website, the job title, level and place, what the job is about, the link to the post, the country you live in, and skills that jobs ask for and your CV does not show. When it looks for who to write to, also the person that the post names, and who has just taken over a team there. Never your CV or your notes. |
 | The employer's own page, while its form is filled in with you | Your answers, your CV and your letter. The page, and anything it loads, can see them before you press Submit, and a page can send them by itself. |
 | Job boards such as Greenhouse, Lever and Ashby, companies' own sites, links you give it, and pages Claude's web search finds | Requests for their pages, in Callback's own name. Himalayas and 4 Day Week also get the country you live in, because they list jobs by country. |
 | `storage.stapply.ai`, GitHub and gov.uk | Requests for public lists: open jobs, about 90 of the 110 MB of each search, companies that hire, and employers that can sponsor a visa. |
@@ -214,6 +215,7 @@ Run it in the Callback folder once Callback is installed. It needs Node.js of yo
 |---|---|
 | Where things are, and how a job goes through them | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Which files are yours | [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md) |
+| Why it does things this way, and what studies say | [docs/WHY.md](docs/WHY.md) |
 | What you can run yourself in a terminal | [docs/SCRIPTS.md](docs/SCRIPTS.md) |
 | How to change it, and what will not be accepted | [CONTRIBUTING.md](CONTRIBUTING.md) |
 

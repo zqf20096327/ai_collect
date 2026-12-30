@@ -2,7 +2,7 @@
 
 
 
-[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists) [![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ)
+[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/awelist/awesome) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/awelist) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/awesomelists) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/awesomelists) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/awelist) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ)
 
 > A curated list of resources, tools, papers, and platforms for prompt engineering in large language models (LLMs) and generative AI.
 
@@ -23,60 +23,60 @@ Prompt engineering is the craft of designing effective prompts to instruct and g
 
 ## Guides & Introductions
 
-- **[OpenAI – Prompt Engineering Guide](https://platform.openai.com/docs/guides/gpt)** – Best practices from OpenAI on writing effective prompts for GPT models.
-- **[Prompt Engineering Guide](https://github.com/dair-ai/Prompt-Engineering-Guide)** – Comprehensive GitHub resource with examples and tips.
-- **[DeepLearning.AI’s Prompt Engineering Guide](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/)** – Short course by Andrew Ng and OpenAI.
-- **[Anthropic Prompting Guide](https://docs.anthropic.com/claude/docs/prompting-guide)** – Guidelines for crafting prompts with Claude models.
+- [OpenAI – Prompt Engineering Guide](https://platform.openai.com/docs/guides/gpt) – Best practices from OpenAI on writing effective prompts for GPT models.
+- [Prompt Engineering Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) – Comprehensive GitHub resource with examples and tips.
+- [DeepLearning.AI’s Prompt Engineering Guide](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) – Short course by Andrew Ng and OpenAI.
+- [Anthropic Prompting Guide](https://docs.anthropic.com/claude/docs/prompting-guide) – Guidelines for crafting prompts with Claude models.
 
 ## Courses & Tutorials
 
-- **[Learn Prompting](https://learnprompting.org/)** – Open-source and beginner-friendly prompt engineering course.
-- **[LangChain Prompt Templates](https://docs.langchain.com/docs/components/prompts/prompt-templates/)** – How to design reusable prompt templates in LangChain.
-- **[FreeCodeCamp – Prompt Engineering Tutorial](https://www.youtube.com/watch?v=qw1uPj9qy3g)** – Hands-on tutorial with examples.
-- **[Prompt Engineering Techniques](https://github.com/NirDiamant/Prompt_Engineering)** – 22 prompt engineering techniques with hands-on Jupyter Notebook tutorials, from fundamentals to advanced LLM strategies.
+- [Learn Prompting](https://learnprompting.org/) – Open-source and beginner-friendly prompt engineering course.
+- [LangChain Prompt Templates](https://docs.langchain.com/docs/components/prompts/prompt-templates/) – How to design reusable prompt templates in LangChain.
+- [FreeCodeCamp – Prompt Engineering Tutorial](https://www.youtube.com/watch?v=qw1uPj9qy3g) – Hands-on tutorial with examples.
+- [Prompt Engineering Techniques](https://github.com/NirDiamant/Prompt_Engineering) – 22 prompt engineering techniques with hands-on Jupyter Notebook tutorials, from fundamentals to advanced LLM strategies.
 
 ## Prompt Libraries
 
-- **[Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts)** – A collection of useful and creative prompts for ChatGPT.
-- **[Awesome AI Prompts](https://github.com/shauryagangrade/awesome-ai-prompts)** – Verification-first prompt library for AI coding agents (Claude, Cursor, Copilot, opencode), with 144 copy-paste workflows for review, testing, and refactoring.
-- **[PromptBase](https://promptbase.com/)** – Marketplace to buy and sell AI prompts.
-- **[FlowGPT](https://flowgpt.com/)** – Community-curated prompt sharing and discovery platform.
-- **[PromptHero](https://prompthero.com/)** – Prompt library focused on generative art and image models.
-- [Sora Toolbox](https://sora-toolbox.net/prompts/) - Free, searchable prompt library for image creation, video, design, writing, productivity, and coding, with editable prompts and companion ecommerce photography and video storyboard templates.
+- [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts) – A collection of useful and creative prompts for ChatGPT.
+- [Awesome AI Prompts](https://github.com/shauryagangrade/awesome-ai-prompts) – Verification-first prompt library for AI coding agents (Claude, Cursor, Copilot, opencode), with 144 copy-paste workflows for review, testing, and refactoring.
+- [PromptBase](https://promptbase.com/) – Marketplace to buy and sell AI prompts.
+- [FlowGPT](https://flowgpt.com/) – Community-curated prompt sharing and discovery platform.
+- [PromptHero](https://prompthero.com/) – Prompt library focused on generative art and image models.
+- [Sora Toolbox](https://sora-toolbox.net/prompts/) — Free, searchable prompt library for image creation, video, design, writing, productivity, and coding, with editable prompts and companion ecommerce photography and video storyboard templates.
 
 ## Prompt Engineering Tools
 
-- **[LangChain](https://www.langchain.com/)** – Framework for developing applications using LLMs with advanced prompt orchestration.
-- **[PromptLayer](https://www.promptlayer.com/)** – Prompt management and version control for LLM prompts.
-- **[Promptfoo](https://promptfoo.dev/)** – Tool for testing, evaluating, and benchmarking prompts.
-- **[Chainlit](https://www.chainlit.io/)** – Open-source framework for developing LLM-powered apps with prompt visibility.
-- **[flompt](https://github.com/Nyrok/flompt)** – Open source visual prompt builder that decomposes prompts into semantic blocks and compiles them into structured formats.
-- **[ShardEval](https://github.com/aniketatgithub/shardeval)** – Shards eval tasks into multi-turn conversations and measures the FULL vs CONCAT vs SHARDED accuracy drop, with a CI gate.
+- [LangChain](https://www.langchain.com/) – Framework for developing applications using LLMs with advanced prompt orchestration.
+- [PromptLayer](https://www.promptlayer.com/) – Prompt management and version control for LLM prompts.
+- [Promptfoo](https://promptfoo.dev/) – Tool for testing, evaluating, and benchmarking prompts.
+- [Chainlit](https://www.chainlit.io/) – Open-source framework for developing LLM-powered apps with prompt visibility.
+- [flompt](https://github.com/Nyrok/flompt) – Open source visual prompt builder that decomposes prompts into semantic blocks and compiles them into structured formats.
+- [ShardEval](https://github.com/aniketatgithub/shardeval) – Shards eval tasks into multi-turn conversations and measures the FULL vs CONCAT vs SHARDED accuracy drop, with a CI gate.
 
 ## Research & Papers
 
-- **["Language Models are Few-Shot Learners" (GPT-3)](https://arxiv.org/abs/2005.14165)** – Seminal paper introducing GPT-3 and few-shot prompting.
-- **["Prompt Programming for Large Language Models" (2021)](https://arxiv.org/abs/2102.07350)** – Discusses patterns and techniques in prompt engineering.
-- **[Awesome LLM Papers](https://github.com/Hannibal046/Awesome-LLM)** – Curated academic papers on large language models and prompting.
+- ["Language Models are Few-Shot Learners" (GPT-3)](https://arxiv.org/abs/2005.14165) – Seminal paper introducing GPT-3 and few-shot prompting.
+- ["Prompt Programming for Large Language Models" (2021)](https://arxiv.org/abs/2102.07350) – Discusses patterns and techniques in prompt engineering.
+- [Awesome LLM Papers](https://github.com/Hannibal046/Awesome-LLM) – Curated academic papers on large language models and prompting.
 
 ## Communities & Blogs
 
-- **[r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/)** – Subreddit for local LLM development and prompting.
-- **[Prompt Engineering Daily](https://promptengineeringdaily.com/)** – Newsletter with tips and prompt ideas.
-- **[Hugging Face Forum](https://discuss.huggingface.co/)** – Discussion and sharing around model fine-tuning and prompts.
+- [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) – Subreddit for local LLM development and prompting.
+- [Prompt Engineering Daily](https://promptengineeringdaily.com/) – Newsletter with tips and prompt ideas.
+- [Hugging Face Forum](https://discuss.huggingface.co/) – Discussion and sharing around model fine-tuning and prompts.
 
 ## Applications & Use Cases
 
-- **[AgentGPT](https://agentgpt.reworkd.ai/)** – Autonomous AI agents with prompt-driven tasks.
-- **[Auto-GPT](https://github.com/Torantulino/Auto-GPT)** – Experimental AI agent using GPT and prompt chains.
-- **[ChatGPT Plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)** – Extend LLM functionality through plugin-based prompting.
+- [AgentGPT](https://agentgpt.reworkd.ai/) – Autonomous AI agents with prompt-driven tasks.
+- [Auto-GPT](https://github.com/Torantulino/Auto-GPT) – Experimental AI agent using GPT and prompt chains.
+- [ChatGPT Plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) – Extend LLM functionality through plugin-based prompting.
 
 ## Related Awesome Lists
 
-- **[Awesome ChatGPT](https://github.com/brandonhimpfen/awesome-chatgpt)**
-- **[Awesome LLMOps](https://github.com/brandonhimpfen/awesome-llmops)**
-- **[Awesome Generative AI](https://github.com/brandonhimpfen/awesome-generative-ai)**
-- **[Awesome LangChain](https://github.com/brandonhimpfen/awesome-langchain)**
+- [Awesome ChatGPT](https://github.com/awelist/awesome-chatgpt)
+- [Awesome LLMOps](https://github.com/awelist/awesome-llmops)
+- [Awesome Generative AI](https://github.com/awelist/awesome-generative-ai)
+- [Awesome LangChain](https://github.com/awelist/awesome-langchain)
 
 ## Contribute
 

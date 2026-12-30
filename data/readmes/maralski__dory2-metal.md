@@ -46,6 +46,40 @@ git clone https://github.com/maralski/dory2-metal && cd dory2-metal && swift bui
 The program is then `.build/release/dory`.
 </details>
 
+## Chat in the terminal
+
+`dory chat` starts a conversation, with the 8-bit weights and normal reasoning unless you ask for something else:
+
+```bash
+dory chat --weights 4bit --brief --stats
+```
+
+```
+  ╭───╮    dory2-metal 0.2.1
+──┤ ◉ ├──  Dory2.0-4B · 4-bit weights · 4 loops · short reasoning
+  ╰───╯    ~/.dory2/dory2-4b-4bit
+
+❯ what is the meaning of life
+
+○ Reasoned for 4 s · ctrl+o shows it
+
+◉ There is no single, objectively proven answer to the meaning of life.
+
+  • Philosophically: Existentialists like Sartre and Camus argued life has no built-in meaning.
+  • Practically: Many people find meaning in relationships, creativity, work and learning.
+
+  261 tokens at 45/s · 30 read in 0.35 s · 4 loops · 4-bit weights
+```
+
+Bold text, lists, tables, code and formulas look as they should, also while they are being written. The first lines, and the one below the input, say what answers: the weights
+that were really loaded, not the ones that were asked for, the number of loops, and how much the model reasons. `--stats` adds the last line.
+
+- **Keys.** The input knows the keys of a shell: Control-A, E, W, U, K, Y and R, words with Alt, earlier questions with the arrow up. `?` lists them. A `\` before Enter starts a new line, and so does Shift-Enter if the terminal passes it on.
+- **Commands.** `/` lists them: `/new` starts over with a clear screen, `/copy` copies the last answer, `/loops 2` and `/think short` change how the next one is made, `/stats` shows the speed.
+- **While it answers,** you can type the next question, which waits for its turn. Esc stops the answer. Control-O shows all of the reasoning, not only its last lines.
+
+Your questions are kept in `~/.dory2/history`, on this Mac only, in a file that other users cannot read. One that begins with a space is not kept. Through a pipe, or with `--plain`, the chat is mere text.
+
 ## Use it from other programs
 
 `dory serve` listens on `http://127.0.0.1:8427`. No key is needed; where a program insists on one, type anything.
@@ -120,7 +154,7 @@ The texts for 1 to 3 loops and for 4 loops differ, so compare within a column.
 Long prompts make no difference: after a prompt of 9,784 tokens, the 8-bit version with 4 loops has the same first choice as the exact model in 98.3 % of the
 6,730 positions of four answers, and a loss of 0.554 against 0.556.
 
-[BENCHMARKS.md](BENCHMARKS.md) shows how well the model does on public benchmarks when dory2-metal runs it: with 4 loops it repairs 144 of the 164 Python functions of HumanEvalFix.
+[BENCHMARKS.md](BENCHMARKS.md) shows how well the model does on public benchmarks when dory2-metal runs it: with 4 loops it repairs 152 of the 164 Python functions of HumanEvalFix and solves 55 of the 60 AIME problems of 2024 and 2025.
 
 ## Tested with agents
 
@@ -165,7 +199,7 @@ already read. `DoryServer` is a product too, to offer the APIs from your app. Th
 - **Guessing ahead.** With 2 to 4 loops, the same weights run with one loop to write a few words ahead, and the full model checks them in one call. Text that
   repeats, such as code being edited, is looked up instead. The full model still picks every word itself.
 - **Silent neurons are skipped.** In the loop, only about one neuron in seven is active. The matrix behind them is stored by neuron, and only the active rows are read.
-- **Little is read twice.** Conversations that start the same, for example with an agent's long system message, continue from a snapshot of the model's state. So do agents that end every prompt with notes and replace them in the next one. Four conversations are remembered, and the one that is quickest to read again makes room for a new one.
+- **Little is read twice.** Conversations that start the same, for example with an agent's long system message, continue from a snapshot of the model's state. So do agents that end every prompt with notes and replace them in the next one. Four conversations are remembered, and the one that is quickest to read again makes room for a new one. A new question changes how the turn before it is written down; the model reads that again right after its answer, while nobody is waiting.
 - **JSON that must fit.** With a schema, words that would break it are ruled out while the model writes.
 
 ## Limits

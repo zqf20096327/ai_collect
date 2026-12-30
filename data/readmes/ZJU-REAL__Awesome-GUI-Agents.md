@@ -179,6 +179,8 @@ Phi-Ground Tech Report: Advancing Perception in GUI Grounding
 ### Computer-use Agents
 1、ToolCUA: Towards Optimal GUI-Tool Path Orchestration for Computer Use Agents (TongYi)
 
+2、[TickCUA: A Real-Time Computer-Use Agent with 0.2M Parameters](https://arxiv.org/abs/2612.44286)
+
 ### Opensource Data 
 1、MolmoWeb: Open Visual Web Agent and Open Data for the Open Web
 
@@ -516,6 +518,8 @@ Watch and Learn: Learning to Use Computers from Online Videos
 2025-3-27: UI-R1: Enhancing Action Prediction of GUI Agents by Reinforcement Learning
 
 ### [GUI Agents List](#agentlist)
+
+2026-12 Droid: Open-Source On-Device AI Agent for Android That Operates Apps on a Hidden Virtual Screen (No Root, No PC; 92.3% on MobileWorld, 71.9% on KnowU-Bench) [Website](https://getdroid.app/) [Github](https://github.com/AlexanderDetkov/droid)
 2026-12 Deixis: Here, There, Nowhere. Small Multilingual Vision-Language Models That Point, Box, Drag, and Refuse
 
 2026-12 Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget [Paper](https://arxiv.org/abs/2612.00985) [Model](https://huggingface.co/manina-ai/Manina-4B-HD-1.0) [Github](https://github.com/Manina-AI/manina)

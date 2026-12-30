@@ -125,7 +125,9 @@ link, so a reinstall continues the same chain.
 `omna init` also wires **aider**, **Codex CLI**, **VS Code** (Copilot Chat and similar chat
 extensions), and **Continue** automatically if each is already installed/configured — nothing is
 added for a tool you don't have. Wire one later, or a tool you didn't have yet: `omna enable aider`
-/ `codex` / `continue`; `omna disable` reverts it. VS Code is Mac-only for now (`omna init`'s Mac
+/ `codex` / `continue`; `omna disable` reverts it. Is aider set to your own address for Claude (a
+company gateway)? Keep it in `~/.env`: Omna hides private details first, then sends on to that
+address. VS Code is Mac-only for now (`omna init`'s Mac
 step); see [omna.dev/help/plugin-supported-tools](https://omna.dev/help/plugin-supported-tools) for
 the full list, including the tools that only offer an in-app setting (Cline, Windsurf — one
 line, typed once, inside the tool) and the ones not supported yet, with the real reason why.
@@ -233,7 +235,7 @@ For a simple prompt-level before-and-after example, see
 | `omna report --export FILE` | Write a **counts-only** copy of that report, safe to hand to a company admin — numbers plus your org/department tags. No prompt text, no real values, no usernames, no file paths, no app names. |
 | `omna report --merge FILE...` | Add up exported files into one company view plus a per-department view. A machine whose file is collected twice is counted once. |
 | `omna enroll [--org NAME] [--dept NAME] [--forget]` | Tag this machine so its exports can be grouped. With no arguments, shows the current tags. Nothing is sent anywhere — see below. |
-| `omna enroll --key KEY …` | Join your company, from the install line your Omna admin gives you. The company sees counts, never text; `omna enroll` shows exactly what, and what it decides. `omna enroll --forget` leaves. |
+| `omna enroll --key KEY …` | Join your company, from the install line your Omna admin gives you. The company sees counts and the names of the AI apps used, never text; `omna enroll` shows exactly what, and what it decides. `omna enroll --forget` leaves. |
 | `omna mask [--smart] [--counts] [--explain] [--realistic] [TEXT or -]` | Mask a string or stdin. `--smart` turns on smart masking for that call, `--counts` also says how many of each kind were hidden, `--explain` prints what was hidden and why something was not, and `--realistic` uses realistic made-up values instead of numbered tokens. |
 | `omna style [tokens\|realistic]` | How a masked value is written: a numbered token (the default, every door) or a realistic fake value (your browser only — refused for anything that writes files). Prints what changed and which doors it affects. |
 | `omna allow VALUE` | **Never hide**: leave this exact word or value visible from now on (a false alarm). Same list as Never hide in the menu bar and the Omna Chrome extension. Worked example: [docs/allow-false-positive.md](docs/allow-false-positive.md). |
@@ -351,9 +353,18 @@ No prompts, no values, no hosts, app names, username, hostname or file path. You
 Only if this computer joined a company (`omna enroll --key`), to Omna's company service: the computer's
 name, system, Omna version, team, a random id and a public key when it joins; a question for new rules
 every 5 minutes; and once an hour how many of each kind were hidden, how many messages were blocked, how
-often Omna was paused or stopped and which rules version it uses, signed by this computer. Never text, values, file
-names or websites. A label you made up yourself is sent as `CUSTOM`. The two settings above do not turn
+often Omna was paused or stopped and which rules version it uses, signed by this computer. Also once an hour: which
+AI apps were used, by name (like ChatGPT in Chrome), and how many messages each one got; how many uploads Omna
+checked; how many things went out as they were and why (like a PDF Omna could not read); and how long Omna was
+off. A program Omna does not know is only called "an app on this Mac". Never text, values, file names or web
+addresses. A label you made up yourself is sent as `CUSTOM`. The two settings above do not turn
 this off; `omna enroll --forget` does. The code is `src/omna_plugin/company.py`.
+
+Once a day, and for each report you save from the menu bar, Omna sends one 32-byte code and a random number to DigiCert's public
+time-stamping service (`http://timestamp.digicert.com`), which signs the code with the date. The code is made
+from the records' own codes or from the report file, so a record or report changed later no longer matches its
+stamp. Nothing about you, your messages or your computer is sent, no id and no version. The code is
+`src/omna_plugin/stamp.py`; the same two settings turn it off.
 
 Once a day Omna also reads the newest version number from the install script of the latest release
 on GitHub (the file the install line itself downloads), so `omna status` and the menu bar can say

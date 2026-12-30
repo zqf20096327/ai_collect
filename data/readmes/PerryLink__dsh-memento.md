@@ -11,7 +11,7 @@
 面向 DeepSeek Harness 的类型安全 `ctx.memory` 能力接缝与本地 SQLite 提供方（`node:sqlite`、WAL、`0600`，默认 `$DSH_HOME/dsh-memento/memory.db`）：内置 `memory` / `memory_recall` 工具、冻结快照系统提示注入、两轨 × 两层 × 按 `agentPreset` 隔离的硬字符预算，以及默认只读、可选 propose 的 stdio MCP 服务器 `dsh-memento-mcp`。
 
 <!-- automd:compat -->
-> 兼容性：DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · 协议 `Apache-2.0` · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
+> 兼容性：DSH `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` PTC 默认模式：只读 `memory_recall` 标注 `isConcurrencySafe`）· Node `^24.22.3 || >=26.13.1` · 协议 `Apache-2.0` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -33,11 +33,11 @@ dsh plugin --profile web add dsh-memento
 
 ### 装完后第一句试试
 
-> 使用 dsh-memento 对当前工作区执行一次快速检查并输出结构化摘要。
+> 输入 `/memory budgets` 查看四层记忆字符预算，或调用 `memory_recall` 检索近期会话中的关键架构约定。
 
 ## 它是什么
 
-`dsh-memento` 为 DeepSeek Harness 提供**有界、可审计、可移植、需权限**的本地记忆能力接缝：`user` / `agent` 两条轨道 × `user-global` / `workspace` 两个层级 × 按 `agentPreset` 隔离，每轨每层均设硬字符预算。0.6.x 线支持 `snapshotRefresh`（`frozen` / `live` / `delta`）、`recall.taskAware` 任务感知召回、提案总线 `ctx.memory.propose()`、`sharedUserGlobals`、可选 JSON 后端（`storageBackend: 'json'`）与 `shell.overlay` 抽屉面板。设计吸收了 [Claude Code `CLAUDE.md`](https://code.claude.com/docs/en/memory) 的分层透明性、[Codex `AGENTS.md`](https://developers.openai.com/codex/cli/agents-md) 的目录作用域自动注入与 Hermes `memory.md` 的服务内审批门教训。
+`dsh-memento` 为 DeepSeek Harness 提供**有界、可审计、可移植、需权限**的本地记忆能力接缝：`user` / `agent` 两条轨道 × `user-global` / `workspace` 两个层级 × 按 `agentPreset` 隔离，每轨每层均设硬字符预算。0.6.x 线支持 `snapshotRefresh`（`frozen` / `live` / `delta`）、`recall.taskAware` 任务感知召回、提案总线 `ctx.memory.propose()`、`sharedUserGlobals`、可选 JSON 后端（`storageBackend: 'json'`）与 `shell.overlay` 抽屉面板；0.7.0 起新增零 DSH 依赖的 `BatchImportApprovalWindow`（`lib/batch-import.mjs`）以支持有界单次审批批量导入。设计吸收了 [Claude Code `CLAUDE.md`](https://code.claude.com/docs/en/memory) 的分层透明性、[Codex `AGENTS.md`](https://developers.openai.com/codex/cli/agents-md) 的目录作用域自动注入与 Hermes `memory.md` 的服务内审批门教训。
 
 ![dsh-memento 结构图：会话 S1 写入经预算预检与服务内审批门落盘 memory.db，下一次会话首次 assemble 同步注入冻结快照，MCP 入口默认只读](docs/assets/dsh-memento-flow-v5-light.svg)
 

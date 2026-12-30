@@ -58,15 +58,16 @@ The site uses Zensical with its classic theme, retaining the course branding and
 
 Every task goes through [mise](https://mise.jdx.dev/); run `mise tasks` for the full list.
 
-| Command            | Purpose                                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------- |
-| `mise run install` | Sync Python dependencies (`uv`) and install the git hooks (`lefthook`).                                   |
-| `mise run format`  | Format JSON, Markdown, TOML, and YAML with `dprint`.                                                      |
-| `mise run check`   | Run every static check: workflows, strict site build, formatting, secrets, scanning, and vulnerabilities. |
-| `mise run test`    | Execute the two maintained local labs with locked dependencies.                                           |
-| `mise run build`   | Build the static site into `site/`.                                                                       |
-| `mise run serve`   | Serve the documentation locally with live reload.                                                         |
-| `mise run all`     | The canonical gate — format, check, test, build — exactly what CI runs.                                   |
+| Command            | Purpose                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| `mise run install` | Sync locked Python dependencies (`uv`) and install the git hooks (`lefthook`).                     |
+| `mise run format`  | Format JSON, Markdown, TOML, and YAML with `dprint`.                                               |
+| `mise run check`   | Run offline static checks: workflows, formatting, lockfiles, hooks, and working-tree secret scans. |
+| `mise run test`    | Execute the two maintained local labs with locked dependencies.                                    |
+| `mise run build`   | Build the static site into `site/` in strict mode.                                                 |
+| `mise run serve`   | Serve the documentation locally with live reload.                                                  |
+| `mise run all`     | The canonical offline gate: checks, lab tests, and strict site build, matching CI.                 |
+| `mise run secure`  | Run online dependency, mise lock, Trivy, and workflow audits (weekly in `security.yml`).           |
 
 ## Runnable labs
 

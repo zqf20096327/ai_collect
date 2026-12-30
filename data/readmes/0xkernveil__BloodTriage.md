@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dc1d34?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/version-v0.4.0%20experimental-18181b?style=flat-square" alt="v0.4.0 experimental" />
-  <img src="https://img.shields.io/badge/written%20in-Blood%200.0.22-dc1d34?style=flat-square" alt="Written in Blood 0.0.22" />
+  <img src="https://img.shields.io/badge/version-v0.5.0%20experimental-18181b?style=flat-square" alt="v0.5.0 experimental" />
+  <img src="https://img.shields.io/badge/written%20in-Blood%200.0.28-dc1d34?style=flat-square" alt="Written in Blood 0.0.28" />
   <img src="https://img.shields.io/badge/support-HF%20%7C%20Ollama%20%7C%20GGUF%20%7C%20Safetensors%20%7C%20Pickle%20%7C%20ONNX%20%7C%20MCP-18181b?style=flat-square" alt="HF | Ollama | GGUF | Safetensors | Pickle | ONNX | MCP" />
 </p>
 
@@ -20,7 +20,7 @@
 Give it a Hugging Face or Ollama link, a local snapshot or a release artifact. It tells you which files it inspected, which loader or template deserves review and which bytes it never read. Public scans need **no API key, model runtime or Ollama daemon**.
 
 > [!NOTE]
-> **Independent project.** BloodTriage uses [Blood 0.0.22](https://github.com/anomalyco/blood) and has no affiliation with Anomaly or the Blood language team.
+> **Independent project.** BloodTriage uses [Blood 0.0.28](https://github.com/anomalyco/blood) and has no affiliation with Anomaly or the Blood language team.
 > Explore [BloodDB](https://github.com/0xkernveil/BloodDB) for versioned local data and [BloodLog](https://github.com/0xkernveil/BloodLog) for streaming log analysis.
 
 [Quick start](#quick-start) · [25-model report](bench/public-models-report.md) · [Agent skill](skills/blood-triage/SKILL.md) · [MCP](mcp/README.md) · [GitHub Action](action.yml)
@@ -111,7 +111,7 @@ make bootstrap && make
 make demo
 ```
 
-Bootstrap verifies the downloaded archive, checks the compiler binary on every run and fetches five locked dependencies. The offline demo compares two synthetic GGUF files. Look for a changed template and 12 extra bytes starting with `MZ`. The standalone executable is `build/blood-triage`. Remote checks call `/usr/bin/curl`.
+Bootstrap verifies the downloaded archive, checks the compiler binary on every run and fetches 15 locked dependencies. The offline demo compares two synthetic GGUF files. Look for a changed template and 12 extra bytes starting with `MZ`. The standalone executable is `build/blood-triage`. Remote checks use native HTTP/1.1 and statically linked AWS-LC for TLS 1.3. Only bootstrap needs curl. The Blood bindings are experimental and unaudited.
 
 ### Inspect a model and save its BOM
 
@@ -122,9 +122,19 @@ Bootstrap verifies the downloaded archive, checks the compiler binary on every r
 ./blood-triage model --fail-on warning -- ./my-model
 ```
 
-Hub scans resolve the revision to a commit. Ollama scans identify the received manifest by SHA-256. A directory includes companions. A single local file stands alone. In the BOM, `sha256` covers a full file and `declared_sha256` comes from a manifest.
+Hub scans resolve the revision to a commit. Ollama scans identify the received manifest by SHA-256. A directory includes companions. Use the directory for TensorFlow SavedModel variables and assets or OpenVINO XML and BIN pairs. HDF5 checks probe the superblock and bounded Keras metadata. A single local file stands alone. In the BOM, `sha256` covers a full file and `declared_sha256` comes from a manifest.
 
-### Verify a reviewed model lockfile
+### Create, update and verify a model lockfile
+
+Use paths relative to the lockfile directory. Keep the lock outside model trees. Review the initial sources and any update before accepting the pins.
+
+```sh
+./blood-triage lock init models.lock.json my-model https://hf.co/owner/repo
+./blood-triage lock update --json models.lock.json
+git diff -- models.lock.json
+```
+
+Authoring records the observed revisions and file inventory. Check each update's `policy_exit` and run the gate separately. A remote entry marked `partial` can pin a revision without checking every payload byte.
 
 ```sh
 ./blood-triage verify-lock --fail-on warning --json models.lock.json
@@ -133,7 +143,7 @@ Hub scans resolve the revision to a commit. Ollama scans identify the received m
 
 The [lockfile contract and example](docs/inspection.md#lockfile-verification) cover Hub commit pins, Ollama manifest digests, whole-file and directory SHA-256, custom loaders, PEFT and pickle-backed formats. The gate checks entries in order. It returns 1 for policy violations or drift and 2 for incomplete checks. Keep policy changes under review.
 
-In the v0.4 checkout, supply exactly one of `model` or `lockfile` to the Action. Lock results point at the declaration itself.
+Supply exactly one of `model` or `lockfile` to the Action. Lock results point at the declaration itself.
 
 ```yaml
 - uses: ./

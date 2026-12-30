@@ -51,6 +51,33 @@
       <p><strong>企业接入｜</strong>完成企业认证后，若前端接入需求，可联系平台咨询具体事项。</p>
     </td>
   </tr>
+  <tr>
+    <td width="240" align="center">
+      <a href="https://a6api.ai/?auth=register&amp;aff=MSfe">
+        <img src="./assets/sponsors/a6api.jpg" alt="A6 Token 交易所" width="210"><br>
+        <strong>A6API</strong>
+      </a>
+    </td>
+    <td>
+      <p>感谢 <a href="https://a6api.ai/?auth=register&amp;aff=MSfe">A6API</a> 赞助本项目！<strong>AI Token 交易平台 · Token 界的拼多多</strong></p>
+      <p>🛒 万家竞价，一站比价，GPT 倍率低至 0.01。一个 API Key 即可调用多种模型，智能路由根据速度和价格自动选择渠道。</p>
+      <p>🛡️ 平台严查模型掺水、假冒和 Token 虚标，承诺<strong>假一赔十</strong>。</p>
+      <p>🎁 <strong>通过<a href="https://a6api.ai/?auth=register&amp;aff=MSfe">专属链接注册</a>，每天免费使用 1000 万 Token，额度每日刷新。每邀请 1 位好友注册，再送 1000 万 Token，邀请奖励永不过期！</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="240" align="center">
+      <a href="https://modelflare.dev/sign-up?utm_source=github&amp;utm_campaign=agency-orchestrator">
+        <img src="./assets/sponsors/modelflare.png" alt="Modelflare Logo" width="210"><br>
+        <strong>Modelflare</strong>
+      </a>
+    </td>
+    <td>
+      <p>感谢 <a href="https://modelflare.dev/sign-up?utm_source=github&amp;utm_campaign=agency-orchestrator">Modelflare</a> 赞助本项目！Modelflare 由美国 Havenbyte LLC 运营，主打满血稳定不掺水，可低成本使用 GPT、Claude、Gemini、Grok 及图片、视频等 200+ 模型。指定 OpenAI 分组提供 65% / 75% / 85% 每日缓存命中率保障，支持 24 小时无理由退款。</p>
+      <p>🎁 <strong>通过<a href="https://modelflare.dev/sign-up?utm_source=github&amp;utm_campaign=agency-orchestrator">专属链接</a>注册即送 US$0.25。</strong>单笔充值 US$20 可解锁 GPT 0.015 倍特惠分组，单笔充值 US$50 可解锁 Claude 0.1 倍特惠分组。</p>
+      <p>支持全球（含中国大陆）正规商务合作及企业咨询。</p>
+    </td>
+  </tr>
 </table>
 
 ---

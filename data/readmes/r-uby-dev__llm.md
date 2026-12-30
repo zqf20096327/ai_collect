@@ -23,18 +23,18 @@ It can be extended by optional dependencies that are loaded on-demand.
 
 It can persist agent memory to the filesystem (no database or external deps needed).  
 It can be extended with database support via both ActiveRecord and Sequel.     
-It can be extended with [`curses`](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
+It can be extended with [curses](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
   
-It can intercept and modify a tool call before it happens via [`LLM::Intercept`](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html)  
-It can intercept and modify a message before it is sent via [`LLM::MessageFilter`](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html)  
+It can intercept and modify a tool call before it happens via [LLM::Intercept](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html).  
+It can intercept and modify a message before it is sent via [LLM::MessageFilter](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html).  
 
 Its builtin tracers can trace an agent's footsteps from start to finish.  
-It can be extended with your own tracer(s) via [`LLM::Tracer`](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html)  
+It can be extended with your own tracer(s) via [LLM::Tracer](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html).  
 
 Its builtin compactors can reclaim space in the context window before it becomes full.   
-It can be extended with your own compactor(s) via [`LLM::Compactor`](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html)  
+It can be extended with your own compactor(s) via [LLM::Compactor](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html).  
 
-It has a [stream interface](#stream) that can implement responsive UIs that update in real-time.  
+It has a [stream interface](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html) that can implement responsive UIs that update in real-time.  
 It can recover an agent who dies due to power failure or other unforeseen circumstances.  
 Reliable, predictable interrupts across all stages of an agent's life with [LLM.interrupt](https://r.uby.dev/api-docs/llm.rb/LLM.html#interrupt-class_method). 
 
@@ -105,7 +105,15 @@ The environment variable
 a valid DeepSeek API key, otherwise you can provide a key explicitly
 (eg: `LLM.deepseek(key: ENV["MYKEY"])`) and you could swap
 deepseek for any of the other 13 providers as well
-(eg: `llm = LLM.openai`):
+(eg: `llm = LLM.openai`).
+
+The `parameter!` method declares a parameter as _required_. It
+also has a twin: `parameter?` that declares a parameter to be
+optional. Both methods are relatively new and replace the older
+interface which was a little more verbose (although both still work).
+This interface is more subtle but also more convenient the more
+tools that you write:
+
 
 ```ruby
 require "llm"
@@ -113,8 +121,7 @@ require "llm"
 class GetRepo < LLM::Tool
   name "get-repo"
   description "discover clone URL for different repos"
-  parameter :repo, Enum["mruby", "llm.rb"], "the repo name"
-  required %i[repo]
+  parameter! :repo, Enum["mruby", "llm.rb"], "the repo name"
 
   def call(repo:)
     {repo: repos[repo]}
@@ -664,7 +671,7 @@ require "llm/tools"
 
 llm   = LLM.deepseek
 tools = LLM::Tool.subclasses.only(/^git-/, "read-file")
-agent = Agent.new(llm, tools:, effort: "high")
+agent = LLM::Agent.new(llm, tools:, effort: "high")
 res   = agent.talk "discover bugs in this repo", stream: $stdout
 
 ##
@@ -698,7 +705,7 @@ LLM.configure do
   ##
   # Configure all agents to use 'async' for concurrency by default.
   # Other agent-specific options can go here too.
-  it.settings.agent_options = { concurrency: :async }
+  it.settings.agent_options = { concurrency: :async, tools: :toolset }
 end
 ```
 
@@ -707,11 +714,12 @@ end
 ```ruby
 class David < ApplicationRecord
   ##
-  # From LLM.settings the 'jsonb' database format
-  # and the 'async' concurrency strategy are inherited.
+  # From LLM.settings:
+  #   * the 'jsonb' database format
+  #   * the 'async' concurrency strategy
+  #   * the 'tools' expands to 'toolset'
   acts_as_agent do |agent|
-    agent.set name: "david",
-              tools: :toolset
+    agent.set name: "david"
   end
 
   private
@@ -886,8 +894,7 @@ tool is called:
 class ReadFile < LLM::Tool
   name "read-file"
   description "Read a file"
-  parameter :path, String, "The filename or path"
-  required %i[path]
+  parameter! :path, String, "The filename or path"
 
   def call(path:)
     {contents: File.read(path)}
@@ -1564,8 +1571,7 @@ to learn more.
 class Search < LLM::Tool
   name "search"
   description "Search many files"
-  parameter :pattern, String, "The pattern to search for"
-  required %i[pattern]
+  parameter! :pattern, String, "The pattern to search for"
 
   ##
   # A raise is delivered here; `on_interrupt` is a notification, and it
@@ -2164,7 +2170,7 @@ little aid that does enter is not enough.
       </p>
     </td>
     <td align="right" valign="middle" width="128">
-      <a title="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎" href="https://www.youtube.com/watch?v=3ipa4JnntQ0"> <img src="palestine.png" width="128" alt="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎"> </a>
+      <a title="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎" href="https://www.youtube.com/watch?v=wiXhLPhAIHo"> <img src="palestine.png" width="128" alt="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎"> </a>
     </td>
   </tr>
 </table>

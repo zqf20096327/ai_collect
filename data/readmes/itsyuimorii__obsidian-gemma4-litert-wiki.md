@@ -7,7 +7,7 @@
 
 <h1 align="center">Gemma 4 E4B LLM Wiki</h1>
 
-<p align="center"><b>Turn your notes into a living Karpathy LLM wiki.</b><br>Chat with your vault, connect ideas, find gaps, and generate quizzes &amp; flashcards —<br>with <b>Gemma 4 E4B</b> running locally inside Obsidian. No API key, Ollama, or server.</p>
+<p align="center"><b>AI for the notes you already have, running inside Obsidian.</b><br>No API key, no Ollama, no server: install the plugin, and <b>Gemma 4 E4B</b> runs on your own GPU.<br>Chat with your vault, turn it into a Karpathy LLM wiki, find gaps, and quiz yourself on what you kept.</p>
 
 <p align="center"><b>English</b> · <a href="README.ja.md">日本語</a></p>
 
@@ -39,7 +39,7 @@
 - 📚 **Concept pages over the clusters that emerge** — written above your notes, linking down into each one.
 - 🔍 **Gaps and contradictions surfaced** — including claims in two notes that cannot both be true.
 - 🎓 **Quizzes and flashcards from any note** — so the archive is something you revisit, not just something you kept.
-- 💬 **Or just ask, without choosing** — Vault mode: every question searches your raw notes first. What they say comes with sources; then Gemma 4 E4B answers on its own, labelled as its own. Ask which notes cover something and you get the notes, as links. Nothing to ingest, nothing to set up. It is a 4B model, so its own knowledge is weaker than anything behind an API — which is why that part always wears a warning and is never filed into your wiki.
+- 💬 **Or just ask, without choosing** — the panel opens in Vault mode, a plain chat with Gemma 4 E4B. Tick **Notes first** and every question searches your raw notes first: what they say comes with sources; then Gemma 4 E4B answers on its own, labelled as its own. Ask which notes cover something and you get the notes, as links. Nothing to ingest, nothing to set up. It is a 4B model, so its own knowledge is weaker than anything behind an API — which is why that part always wears a warning and is never filed into your wiki.
 
 Everything it writes is plain Markdown, in your vault.
 
@@ -117,7 +117,7 @@ If none of those apply, the rest of this page is for you.
 
 ## ✨ Features at a glance
 
-Thirteen commands, and this is what they add up to. Every row is covered in
+Fourteen commands, and this is what they add up to. Every row is covered in
 detail below; the full command list is under
 [Current commands](#️-current-commands).
 
@@ -131,8 +131,8 @@ detail below; the full command list is under
 | **Improve** | Rewrites structure and typos, preserving your wording and voice | **Yes**, always previewed |
 | **Suggest tags & links** | Proposes frontmatter tags and wiki links for the open note | **Yes**, always previewed |
 
-Two of the thirteen write into a note you wrote, both behind a preview. The
-rest build and maintain a layer beside your notes and never touch them.
+Two of the fourteen write into a note you wrote, both behind a preview, and
+either write can be put back from **AI edit history**. The rest build and maintain a layer beside your notes and never touch them.
 
 <p align="center"><img src="assets/poster/poster-p03.png" alt="Three layers: your notes (yours, immutable), gemma-wiki (the model maintains it), schema.md (yours, the rules)." width="900"></p>
 
@@ -148,17 +148,21 @@ Everything it writes is plain markdown in your vault — nothing is locked in a 
 
 <p align="center"><img src="assets/poster/poster-p02.png" alt="Wiki mode: the index open in the editor while the panel answers a question spanning four pages, each named in the Sources row." width="900"></p>
 
-Click the book-and-spark ribbon icon to open the side panel. Three modes, switched from the empty panel's **Answer from** list or, once you are talking, the **This note ▾** button under the box. Each reads a different thing, and the chip under the panel title says which, with a live count — *Your notes · 379 files*, or *gemma-wiki/ · 12 cards, 2 concept pages* — so the two wide modes never look the same:
+Click the book-and-spark ribbon icon to open the side panel. Three modes, switched from the empty panel's **Answer from** list or, once you are talking, the mode button under the box (**Vault ▾** when the panel opens). Each reads a different thing, and the chip under the panel title says which, with a live count — *Your notes · 379 files*, or *gemma-wiki/ · 12 cards, 2 concept pages* — so the two wide modes never look the same:
 
-- **This note** (default) — answers strictly from the currently open note.
-- **Vault** — searches every raw note in your vault, lexically, by title, tags, headings and body; the wiki folder is excluded. Notes matched: the answer opens with **From your notes** and a Sources row, then **Gemma 4 E4B adds** its own answer under a warning. Nothing matched: one line says so, names any note that mentions the subject in passing, and stops — Gemma 4 E4B is not asked, because an answer it invented under a line reporting your notes had nothing is two different things one after the other. A button asks it anyway. Asked *which* notes cover something, it lists them as links first and the model adds a line each — the plugin finds, the model reads; a 4B model cannot search a vault and is never asked to. Asked what the vault *is*, with nothing to match, it answers from the folder layout and the most recently edited titles. A **Notes first** box sits beside the mode button, ticked by default; untick it and the question goes straight to Gemma 4 E4B with no search, the chip under the title says so, and the box ticks itself again whenever you return to Vault.
+- **This note** — answers strictly from the currently open note.
+- **Vault** (default) — searches every raw note in your vault, lexically, by title, tags, headings and body; the wiki folder is excluded. Notes matched: the answer opens with **From your notes** and a Sources row, then **Gemma 4 E4B adds** its own answer under a warning. Nothing matched: one line says so, names any note that mentions the subject in passing, and stops — Gemma 4 E4B is not asked, because an answer it invented under a line reporting your notes had nothing is two different things one after the other. A button asks it anyway. Asked *which* notes cover something, it lists them as links first and the model adds a line each — the plugin finds, the model reads; a 4B model cannot search a vault and is never asked to. Asked what the vault *is*, with nothing to match, it answers from the folder layout and the most recently edited titles. A **Notes first** box sits beside the mode button, unticked by default: the question goes straight to Gemma 4 E4B with no search, and the chip under the title says so. Tick it to search your notes first as described above; it unticks itself again whenever you return to Vault.
 - **Wiki** — the Karpathy Query path: reads the `gemma-wiki/index.md` catalog first, loads the top-matching ingested pages, and answers only from them (plus the catalog and recent activity log, so meta-questions like "what did I add today?" work too). Cards are compressed, so this is the mode that can hold thirty pages at once — the one for "what connects my notes", which raw notes cannot answer. Ask that kind of question in Vault and the answer says so and offers Wiki, or Scan a folder if nothing is filed yet.
 
 In every mode: answers stream in from a model running inside Obsidian's own process, every answer ends with a deterministic **Sources** row (clickable — listed by the plugin, not left to the model to cite), per-message **copy / regenerate / save-as-note** actions, and a **save-conversation** button in the panel header that keeps the whole thread — the questions included, which are the half you cannot reconstruct from the answers. Beside it, **＋** starts a new chat and moves the current one into **🕘 history**: the last 30 threads, searchable, each reopened where it left off or deleted on its own. History lives in the plugin's own folder, not in your vault — nothing is written among your notes unless you save it there. Both modes refuse honestly when the material doesn't answer a question about your notes, and both will explain a term your material uses instead of repeating it back at you — keeping what the material says separate from what the term means. **A question asked in the wrong mode is routed, not lost**: ask about your vault in This note, or something general in Wiki, and the refusal carries buttons for the modes that can answer — one click re-asks there, without retyping. Vault mode carries no such card, because it already looked. The empty panel says what the current mode reads — naming the note or the folder — and lists all three modes, one click to switch; the chips above the box offer questions of the right shape for each. A **Standing instructions** setting adds a line to every answer in every mode — a language, a length, a tone — without loosening what an answer may draw on. A **+** button attaches additional notes as removable context pills; a **⚡ skills** menu runs canned single-task prompts (*Quiz*, *Flashcards*, *Find gaps*) against the open note.
 
+**Long conversations.** A small model reads only the most recent turns. When earlier ones no longer reach it, a line above the box says how many, with **Compact** beside it: Gemma condenses the conversation so far into a short summary, shown folded in the thread, and reads that from then on in place of the turns it stands for. Typing `/` in the box lists `/compact`, `/new` and `/skills`.
+
+**Selected text and `@`.** Select a passage in a note and a **Selected text** pill appears above the box: the answer comes from that passage alone, in any mode. Type `@` to attach a note from a list that narrows as you type; it becomes the same pill the `+` button adds.
+
 ## 🔁 What to run when
 
-Thirteen commands, four habits. Everything else is occasional.
+Fourteen commands, four habits. Everything else is occasional.
 
 | When | Run | Why |
 |---|---|---|
@@ -177,13 +181,13 @@ If you use [Obsidian Web Clipper](https://obsidian.md/clipper), its `Clippings` 
 
 ## ⌨️ Current commands
 
-All of these are on the command palette (<kbd>Cmd/Ctrl</kbd> + <kbd>P</kbd>) under *Gemma Wiki*: thirteen for everyday use, and seven `[Test]` diagnostics that stay hidden unless you turn them on.
+All of these are on the command palette (<kbd>Cmd/Ctrl</kbd> + <kbd>P</kbd>) under *Gemma Wiki*: fourteen for everyday use, and seven `[Test]` diagnostics that stay hidden unless you turn them on.
 
 **Ask**
 
 | Command | What it does |
 |---|---|
-| **Chat with active note (local Gemma)** | Opens the chat panel — This-note / Wiki modes, `+` attachments, ⚡ skills, save-as-note. See [above](#-chat-with-your-notes--entirely-offline). |
+| **Chat with active note (local Gemma)** | Opens the chat panel — This note / Vault / Wiki modes, questions about the selected text, `+` or `@` attachments, ⚡ skills, save-as-note. See [above](#-chat-with-your-notes--entirely-offline). |
 
 **File notes into the wiki**
 
@@ -204,7 +208,7 @@ All of these are on the command palette (<kbd>Cmd/Ctrl</kbd> + <kbd>P</kbd>) und
 
 | Command | What it does |
 |---|---|
-| **Review board (low-confidence, drifted, and stale pages)** | One queue for the three ways a page goes bad: low self-rated confidence, source drift caught by `source_hash`, and staleness. |
+| **Review board (low-confidence, drifted, and stale pages)** | One queue for the three ways a page goes bad: low self-rated confidence, source drift caught by `source_hash` (a change to the text; tags, properties and link paths do not count), and staleness. |
 | **Find contradictions in wiki (local Gemma)** | Checks pages sharing a tag for claims that disagree, recently-changed pairs first. Flags with the reason quoted and **never edits**. |
 | **Provenance spot-check (local Gemma)** | Traces each key point on a page back to a sentence in the raw note, and flags what cannot be traced. Eight pages a run, chosen without the model: the ones whose mentions and key points their source note bears out least go first. |
 | **Tidy the wiki (check, then fix what you approve)** | The five maintenance commands in one. A model-free check reports orphans, dead index entries, unindexed pages, tag drift, and subjects that have enough pages for a concept page and no page yet; then four repairs — make links mutual, drop dead index entries, rebuild the tag vocabulary, apply it to existing pages — are offered together, ticked where the check found something, and run in turn behind their own previews. |
@@ -214,6 +218,7 @@ All of these are on the command palette (<kbd>Cmd/Ctrl</kbd> + <kbd>P</kbd>) und
 | Command | What it does |
 |---|---|
 | **Improve formatting of active note (local Gemma)** | Structure, lists and typos only; wording and voice preserved. Long notes are split on headings and blank lines into passes that each fit the context window, rewritten one pass at a time and stitched back byte-exactly; you are told the pass count before it starts. A selection narrows it to one section. Full-result preview before anything is written. |
+| **AI edit history (undo Improve and Suggest)** | Every write Improve or Suggest tags & links makes into one of your notes keeps the text from before it, for 30 days (the last 50 writes). The notice after a write carries **Undo**; this opens the full list, shows what a restore would change, and puts the earlier version back. If you edited the note afterwards, it says so and asks before removing those edits. Kept in the plugin's folder, not in your vault. |
 
 **Setup and diagnostics**
 

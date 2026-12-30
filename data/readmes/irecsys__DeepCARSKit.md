@@ -1,166 +1,143 @@
-
 # DeepCARSKit
 
-*A Deep Learning Based Context-Aware Recommendation Library*
+Predict a rating or recommend a ranked list of items for a user in context. For example, a movie recommendation can depend on the time, venue and company. DeepCARSKit uses [RecBole](https://recbole.io/) and PyTorch.
 
-[![License](https://img.shields.io/badge/License-MIT-orange.svg)](./LICENSE)
-[![Website carskit.github.io](https://img.shields.io/website-up-down-green-red/http/monip.org.svg)](https://carskit.github.io/)
-[![python](https://badges.aleen42.com/src/python.svg)](https://badges.aleen42.com/src/python.svg)
-[![Citation Badge](https://api.juleskreuer.eu/citation-badge.php?doi=10.1016/j.simpa.2022.100292)](https://scholar.google.com/citations?view_op=view_citation&hl=en&citation_for_view=0FENWMcAAAAJ:Bg7qf7VwUHIC)
-[![ACM UMAP Digital Library](https://img.shields.io/badge/ACM%20UMAP-0085CA?logo=acm&logoColor=fff&style=flat)](https://dl.acm.org/doi/10.1145/3511047.3536417)
+- **FM** models pairwise interactions between the user, item and context fields.
+- **DeepFM** shares field embeddings between FM and a neural network.
+- **NeuCMF** offers six ways to combine contextual matrix factorization and a multilayer perceptron.
 
-[![CARSKit Website](images/intro-img1.jpg)](https://carskit.github.io/)
-
-
-## History
-+ **[CARSKit](https://github.com/irecsys/CARSKit)** was released in 2015, and it was the first open-source library for 
-context-aware recommendations. There were no more significant updates in CARSKit since 2019. It was a library built based on Java and [Librec](https://github.com/guoguibing/librec) v1.3. 
-There is a version in Python, [CARSKit-API](https://github.com/WagnoLeaoSergio/CARSKit_API), which is a python wrapper of CARSKit.
-+ Recommender systems based on deep learning have been well-developed in recent years. The context-aware 
-recommendation models based on traditional collaborative filtering (e.g., KNN-based CF, matrix factorization) turned out to 
-be out-dated. Therefore, we develop and release [DeepCARSKit](https://github.com/irecsys/DeepCARSKit) which was built upon the [RecBole](https://recbole.io/) v1.0.0 recommendation library.
-DeepCARSKit is *a Deep Learning Based Context-Aware Recommendation Library* which can be run with correct setting based on Python and [PyTorch](https://pytorch.org/).
-
-
-## Feature
-+ **Implemented Deep Context-Aware Recommendation Models.** Currently, we support the CARS models built based on factorization machines (FM) and 
-Neural Collaborative Filtering (NeuCF and NeuMF). More algorithms will be added.
-
-+ **Multiple Data Splits & Evaluation Options.** We provide evaluations based on both hold-out and N-fold cross validations.
-
-+ **Extensive and Standard Evaluation Protocols.** We rewrite codes in RecBole to adapt the evaluations for context-aware recommendations.
-Particularly, item recommendations can be produced for each unique combination of (user and context situation). Relevance and Ranking metrics, 
-such as precision, recall, NDCG, MRR, can be calculated by taking context information into consideration.
-
-+ **Autosave Best Logs.** DeepCARSKit can automatically save the best log/configuration of the models you run, in the folder of 'log/best/'.
-
-+ **Other Features.** Other characteristic in DeepCARSKit are inherited from RecBole, suc as GPU accelerations.
-
-
-## News & Updates
-**04/29/2026**: We release DeepCARSKit v2.0.0
-+ Added a threshold_to_binary_label option to control whether ratings are converted into binary labels for rankings.
-  + Predicted ratings can be utilized for top-N rankings if label is numerical rating, MSELoss is used in training.
-  + BCELoss can also be used for top-N recommendation task, if label is converted to binary ones by rating threshold.
-+ Enabled configurable output activation via out_activation in YAML, with automatic sigmoid adjustment when using BCELoss.
-+ Implemented automatic loss selection based on task type and label format for both ranking and rating tasks.
-+ Updated NeuCMFii and NeuCMFi0 to use pooling for context fusion, removing the need to adjust embedding sizes.
-+ Fixed save_per_uc_metrics to properly separate ranking and rating logic.
-
-
-**02/21/2026**: We release DeepCARSKit v1.1
-+ Allow users to output metrics for each (user, contexts) pairs
-+ Output top-N metrics based on two styles -- DeepCARSKit and CARSKit. 
-
-**11/13/2024**: We release DeepCARSKit v1.0.1
-+ Update requirements.txt
-+ Address the randomness issue in N-fold cross validation by utilizing multiprocessing
-
-**03/19/2022**: We release DeepCARSKit v1.0.0
-
-## Documents
-+ [DeepCARSKit API](https://carskit.github.io/doc/DeepCARSKit/index.html)
-+ [RecBole API](https://recbole.io/docs/)
-+ Yong Zheng. "[DeepCARSKit: A Deep Learning Based Context-Aware Recommendation Library](https://doi.org/10.1016/j.simpa.2022.100292)", Software Impacts, Vol. 13, Elsevier, 2022
-+ Yong Zheng. "[DeepCARSKit: A Demo and User Guide](https://doi.org/10.1145/3511047.3536417)", Adjunct Proceedings of the 30th ACM Conference on User Modeling, Adaptation and Personalization (ACM UMAP), Spain, July, 2022
-+ Yong Zheng, Gonzalo Florez Arias. "[A Family of Neural Contextual Matrix Factorization Models for Context-Aware Recommendations](https://doi.org/10.1145/3511047.3536404)", Adjunct Proceedings of the 30th ACM Conference on User Modeling, Adaptation and Personalization (ACM UMAP), Spain, July, 2022
-
-
-
+[Quick start](#quick-start) | [Configuration](docs/configuration.md) | [Models](docs/models.md) | [Evaluation](docs/evaluation.md) | [API](docs/api/index.html) | [Migration](docs/MIGRATION.md) | [Changelog](docs/CHANGELOG.md)
 
 ## Installation
-DeepCARSKit works with the following operating systems:
 
-* Linux
-* Windows 10
-* macOS X
+Use Python 3.9 and PyTorch `>=1.13.1,<2.9`. Run the Bash commands below from the repository root. The checkout includes data, examples and documentation. The wheel installs the library.
 
-DeepCARSKit requires Python version 3.7 or later, torch version 1.7.0 or later, and RecBole version 1.0.1. 
-For more details, you can refer to the list of [requirements](https://github.com/irecsys/DeepCARSKit/blob/main/requirements.txt).
-If you want to use DeepCARSKit with GPU,
-please ensure that CUDA or cudatoolkit version is 9.2 or later.
-This requires NVIDIA driver version >= 396.26 (for Linux) or >= 397.44 (for Windows10).
+### Exact reproduction
 
-The DeepCARSKit library was successfully tested by using the following environments:
-- `python==3.9.20`
-- `recbole==1.0.1`
-- `numpy==1.20.0`
-- `scipy==1.6.0`
-- `lightgbm==4.5.0`
-- `xgboost==2.1.1`
-
-More info about installation from conda and pip will be released later.
-Currenly, you can make a git clone of the source codes. We will pulish it to pypi and conda in next release.
-
-## Quick-Start
-With the source code, you can use the provided script for initial usage of our library:
+Use Python 3.9.20 on Linux x86-64. The reference builds use pip 25.3 and PyTorch 1.13.1. Choose one runtime lock. The commands below default to [CPU](requirements-lock-cpu.txt). For [CUDA 11.7](requirements-lock-cu117.txt), set the environment variable `DCK_BUILD` to `cu117` before starting and use a compatible NVIDIA driver. Use a separate virtual environment for each build.
 
 ```bash
-python run.py
+kind="${DCK_BUILD:-cpu}"
+env_dir="${DCK_VENV:-.venv-$kind}"
+python3.9 -m venv "$env_dir"
+source "$env_dir/bin/activate"
+python -V
+python -m pip install pip==25.3
+python -m pip install -r "requirements-lock-$kind.txt"
+python -m pip install --no-deps -e .
+python -m pip check
 ```
 
-This script will run the NeuCMFi model on the DePaulMovie dataset.
+### Flexible installation
 
-### Data Sets & Preparation
-A list of available data sets for research on context-aware recommender systems can be found [here](https://github.com/irecsys/CARSKit/tree/master/context-aware_data_sets).
-We provide two data sets (i.e., DePaulMovie and TripAdvisor) in the library. You can refer to its data format, such as [depaulmovie.inter](https://github.com/irecsys/DeepCARSKit/blob/main/dataset/depaulmovie/depaulmovie.inter).
+In an activated Python 3.9 environment, let [setup.py](setup.py) resolve the supported ranges. [requirements.txt](requirements.txt) lists the tested direct dependencies and the supported torch range.
 
-More specifically, you need to prepare a data set looks like this: (use 'float' and 'token' to indicate numerical and nominal variables)
-
-+ user_id:token
-+ item_id:token
-+ rating:float
-+ context variable 1:token
-+ context variable 2:token
-+ context variable N:token
-+ contexts:token => a concatenation of context conditions
-+ uc_id:token => a concatenation of user_id and contexts
-
-### Algorithms in NeuCMF Framework
-An extensive NeuCMF framework is included in the DeepCARSKit library. There are multiple variants of the NeuCMF models in this framework.
-
-[![alt text](images/NeuCMF.png)](https://carskit.github.io/)
-
-
-### Hyperparameter tuning 
-You can tune up the parameters from the configuration file, config.yaml
-
-A user guide with more and more details is on the way...
-
-
-## Major Releases
-| Releases | Date       |
-|----------|------------|
-| v2.0.0   | 04/29/2026 |
-| v1.1.0   | 02/21/2026 |
-| v1.0.1   | 11/13/2024 |
-| v1.0.0   | 03/19/2022 |
-
-
-
-## Cite
-If you find DeepCARSKit useful for your research or development, please cite the following paper:
-
+```bash
+python -m pip install -e .
 ```
-@article{deepcarskit,
-    title={DeepCARSKit: A Deep Learning Based Context-Aware Recommendation Library},
-    author={Zheng, Yong},
-    journal={Software Impacts},
-    volume={13},
-    pages={100292},
-    year={2022},
-    publisher={Elsevier}
+
+### Check your installation
+
+After either installation, run the following command to see the installed versions, PyTorch build, CUDA devices and cuDNN availability. A CUDA build can run with no visible GPU. This command is informational and always exits with status 0.
+
+```bash
+python check_environment.py
+```
+
+A seed does not guarantee identical training across devices or PyTorch versions. Use the locked environment when comparing results.
+
+## Prepare local data
+
+Store each interaction file at `<data_path>/<dataset>/<dataset>.inter`. The name is case-sensitive. Missing data raises a local path error. Start with the [DePaulMovie guide](dataset/depaulmovie/README.md) or [TripAdvisor guide](dataset/tripadvisor/README.md). The default delimiter is a comma.
+
+```text
+user_id:token,item_id:token,rating:float,time:token,location:token,companion:token,contexts:token,uc_id:token
+1003,tt0454876,1,Weekday,Cinema,Alone,Weekday_Cinema_Alone,1003_Weekday_Cinema_Alone
+```
+
+Keep the context dimensions in a consistent order. `contexts` identifies a complete situation and `uc_id` identifies the user and situation together, called a UC. The example joins tokens with underscores. Preserve literal `NA` values as categories. The model learns from the atomic token conditions or the situation, depending on its architecture. The label comes from the observed rating. Float columns can supply metadata such as timestamps.
+
+## Configure a run
+
+Edit [config.yaml](config.yaml) for a default run or pass an [example](examples/) with `--config_files`. An explicit file replaces the default file selection. Later layers override earlier ones in this order.
+
+1. RecBole and then DeepCARSKit defaults
+2. YAML settings
+3. Python `config_dict`
+4. Command-line overrides such as `--epochs=5` or `--eval_args.split.num_processes=1`
+
+Nested mappings merge by key. Repeat `--config_files` for multiple paths. Quote paths containing spaces. Conflicting values within a layer raise an error. See [all settings](docs/configuration.md) for types, defaults and alternatives.
+
+```yaml
+model: NeuCMF0w
+dataset: depaulmovie
+output_preset: topn_bce
+epochs: 1
+use_gpu: false
+```
+
+Choose `rating` for rating prediction. Top-N learns from observed ratings only. Ratings at or above the threshold (default 3) are positive. Lower ratings are negative. The default five-fold split holds out interactions within each user and selects epochs on an inner validation set. See [evaluation](docs/evaluation.md) before comparing versions.
+
+## Quick start
+
+Run two CPU experiments on DePaulMovie. Each uses one epoch and five folds. The first saves ranking details for paired tests and the second saves individual rating predictions. A one-epoch run normally warns that the best epoch reached the limit.
+
+```bash
+python run.py --config_files examples/depaulmovie_topn_bce.yaml --save_per_query_metrics=true
+python run.py --config_files examples/depaulmovie_rating.yaml --save_rating_predictions=true
+```
+
+Find the TEST metrics in `summary.json` in the [run directory](#outputs). For a full training budget, edit the single [config.yaml](config.yaml) and use the same entry point without the file option. It defaults to NeuCMF0w, Top-N, five folds and up to 50 epochs.
+
+| Dataset | Top-N | Rating | Additional example |
+|---|---|---|---|
+| DePaulMovie | [Binary labels](examples/depaulmovie_topn_bce.yaml) | [Raw ratings](examples/depaulmovie_rating.yaml) | [Cutoffs through 50](examples/depaulmovie_topn_k50.yaml) |
+| TripAdvisor | [Binary labels](examples/tripadvisor_topn_bce.yaml) | [Raw ratings](examples/tripadvisor_rating.yaml) | [NeuCMF with biases](examples/tripadvisor_neucmf_rating_bias.yaml) |
+
+## Outputs
+
+Open `runs_out/<dataset>/<model>/<run_id>/` for `run.log`, the effective configuration and its provenance, `summary.json` and fold directories. A strict improvement on validation updates `best_index.json` and `best/<dataset>/<model>/<metric>/` under the output root.
+
+The commands above also write `fold_k/test_per_query.csv.gz` for Top-N and `fold_k/test_predictions.csv.gz` for rating. See [output files](docs/evaluation.md#outputs), [paired comparisons](docs/evaluation.md#paired-comparisons) and [training diagnostics](docs/evaluation.md#training-diagnostics).
+
+## Architecture
+
+![NeuCMF architecture](images/NeuCMF.png)
+
+Note: The figure shows the general NeuCMF architecture. MF_c and MLP_c depend on the variant NeuCMF{MF}{MLP} (0 = no context, i = individual context conditions, w = the whole context situation). Variants without context in the MF part (0i, 0w) use only the UI tower; variants without context in the MLP part (i0, w0) feed only MLP_u and MLP_i to the MLP. In i mode, each context condition has its own embedding, and a mean-pooling layer (a parameter-free average over the k condition embeddings) produces MF_c in NeuCMFi0 and NeuCMFii, and MLP_c in NeuCMFii; NeuCMF0i does not pool in the MLP and concatenates the k condition embeddings instead. In w mode, MF_c and MLP_c are a single embedding of the whole context situation, so no pooling is needed. The NeuCMF layer is a linear layer with a global bias, followed by sigmoid (Top-N, topn_bce) or LeakyReLU (rating, default). With use_bias: true (default false), user, item and context bias terms are added before the output activation.
+
+See the [model guide](docs/models.md) for the inputs and settings of all eight models.
+
+## API documentation
+
+Open [docs/api/index.html](docs/api/index.html) from a local checkout in a browser. Keep the adjacent files together for offline navigation and search.
+
+## Citation
+
+Both papers appeared at UMAP 2022. For the library, cite the [demo and user guide](https://doi.org/10.1145/3511047.3536417). For the NeuCMF family, cite the [model paper](https://doi.org/10.1145/3511047.3536404).
+
+```bibtex
+@inproceedings{zheng2022deepcarskit,
+  author = {Zheng, Yong},
+  title = {{DeepCARSKit}: A Demo and User Guide},
+  booktitle = {Adjunct Proceedings of the 30th ACM Conference on User Modeling, Adaptation and Personalization},
+  year = {2022},
+  pages = {18--21},
+  doi = {10.1145/3511047.3536417}
+}
+
+@inproceedings{zheng2022neucmf,
+  author = {Zheng, Yong and Florez Arias, Gonzalo},
+  title = {A Family of Neural Contextual Matrix Factorization Models for Context-Aware Recommendations},
+  booktitle = {Adjunct Proceedings of the 30th ACM Conference on User Modeling, Adaptation and Personalization},
+  year = {2022},
+  pages = {1--6},
+  doi = {10.1145/3511047.3536404}
 }
 ```
-## Contributing
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-Please make sure to update tests as appropriate.
 
-We welcome collaborations and contributors to the DeepCARSKit. Your names will be listed here.
+## License and contact
 
-## Sponsors
-The current project was supported by Google Cloud Platform. We are looking for more sponsors to support the development and distribution of this libraray.
-If you are interested in sponsorship, please let me know. Our official email is DeepCARSKit [at] gmail [dot] com.
+DeepCARSKit software is available under the [MIT License](LICENSE). See the separate [DePaulMovie notes](dataset/depaulmovie/README.md) and [TripAdvisor notes](dataset/tripadvisor/README.md) for data sources and citation details. Confirm data permissions before redistributing either dataset or its samples.
 
-## License
-[MIT License](./LICENSE)
+Contact [DeepCARSKit@gmail.com](mailto:DeepCARSKit@gmail.com) or open a [project issue](https://github.com/irecsys/DeepCARSKit/issues). We welcome contributions and acknowledge the support of Google Cloud Platform.

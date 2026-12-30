@@ -8,7 +8,8 @@
 
 ### The open-source alternative to OpenAI Skydive that lives in your MacBook's notch
 
-Say “Hey Mint”. It talks back, sees your screen, and clicks and types for you.
+Say “Hey Mint”. It talks back, sees your screen, and clicks and types for you.<br>
+Free, with a free Gemini key. Or with no key at all, on open models on your Mac, for lighter work.
 
 **Install it: paste this into Terminal** (Apple silicon, macOS 14.2 or later)
 
@@ -86,9 +87,10 @@ convert it or zip it, right there.
 
 ## Add-ons: take what you want, or make your own
 
-Small apps that stay out of Hey Mint until you click Install, in **Settings ▸ Mint apps ▸ Get more**. They are free, each one is
+Small apps that stay out of Hey Mint until you click Install, in **Settings ▸ Mint apps ▸ Get apps**. They are free, each one is
 reviewed first, and one that is off uses no memory. They update themselves, and the ones you **pin** stay in the sidebar.
-Search them by what you want to do, or show one kind at a time.
+Search them by what you want to do, or look through the categories, the featured ones and what is new.
+Drag a file to the notch and the apps that can open it are there: let a video go on Studio, a picture on Sketch.
 Dictation, Meetings, Clipboard and Files come with Hey Mint.
 
 **Rather type than talk?** Turn off **Voice** in Settings ▸ General: nothing listens any more, and the notch and the chat stay.
@@ -122,6 +124,7 @@ about 230 MB of memory. Dictation, Clipboard, Files and Meetings have a switch e
 | **Mint Touch** | Slide along the trackpad's edges for volume and brightness; tap its corners, or your screen's frame, to open what you chose |
 | **Mint Sketch** | An **Edit** button on pictures you paste: draw, write, blur what is private, and it goes back in its place. Or press <kbd>⌃⌥P</kbd> |
 | **Mint Sound** | A volume of its own for every app, and for websites such as Google Meet; one app on the headphones, the rest on the speakers |
+| **Mint Keyboard** | Your typing sounds like a mechanical keyboard. 14 to choose from, a typewriter, a marimba, bubbles; or build your own and click any key to change its sound. <kbd>⌃⌥Y</kbd> |
 | **Mint Drops** | What you copied in the last two minutes, one click away, to paste one thing or several |
 
 **Anyone can make one.** An add-on is a folder in [`mint-apps`](mint-apps): one small file that describes it, and your Swift
@@ -137,25 +140,31 @@ it is reviewed and merged, everyone can install it. **[Make your first one in fi
 | Music, calendar and files in the notch | ✅ | – | ✅ |
 | Dictation, meeting notes, clipboard | ✅ | – | – |
 | Open source | ✅ | – | ✅ |
-| AI models | Gemini, Claude, ChatGPT, Ollama | OpenAI | – |
-| Price | Free, with your own AI key | ChatGPT Pro or Business Premium | Free |
+| AI models | Gemini, Claude, ChatGPT, Ollama, or models on your Mac | OpenAI | – |
+| Price | Free, with your own AI key or without one | ChatGPT Pro or Business Premium | Free |
 
 <sub>Checked on 22 December 2026 on [OpenAI's page](https://openai.com/index/meet-skydive/) and in
 [Boring Notch's README](https://github.com/TheBoredTeam/boring.notch); “–” means not offered or not mentioned there.
-ChatGPT Pro has Skydive outside the EEA, UK and Switzerland only. Skydive also runs on Windows, and Boring Notch also shows volume and brightness. Hey Mint's voice is always Google's Gemini
-Live; the other models do the thinking, the long jobs and the screen work.</sub>
+ChatGPT Pro has Skydive outside the EEA, UK and Switzerland only. Skydive also runs on Windows, and Boring Notch also shows volume and brightness. Hey Mint's voice is Google's Gemini
+Live, or an open model on your Mac; the other models do the thinking, the long jobs and the screen work.</sub>
 
 ## Install
 
-You need a Mac with Apple silicon, macOS 14.2 or later, and a free
-[Gemini key](https://aistudio.google.com/apikey) (Google's free limits apply).
+You need a Mac with Apple silicon and macOS 14.2 or later. For the brain, take a free
+[Gemini key](https://aistudio.google.com/apikey) (Google's free limits apply), or press *Run on this Mac* for open models
+that need no key and no account.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/shivatmax/hey-mint/main/packaging/install.sh | bash
 ```
 
-This is the quickest way: it opens without the trip to System Settings that a download needs. Or
-[download the app](https://github.com/shivatmax/hey-mint/releases/latest), drag it onto Applications and approve it once.
+This is the quickest way: it opens without the trip to System Settings that a download needs. With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask shivatmax/tap/hey-mint
+```
+
+Or [download the app](https://github.com/shivatmax/hey-mint/releases/latest), drag it onto Applications and approve it once.
 A welcome window does the rest in about two minutes, and asks for the permissions Hey Mint needs.
 
 **Then say:** “Hey Mint, what's on today?” Or press <kbd>⌘J</kbd> and type.
@@ -199,8 +208,8 @@ Mint's switches to me, and tell me exactly which ones I need. When I have done t
 check it with a small job.
 ```
 
-Afterwards it can hand screen work to Hey Mint over MCP, once you turn on **Settings ▸ AI models & agents ▸ Let other AI
-apps use Mint**. It can't approve anything for you. [More](docs/usage.md#let-other-ai-apps-use-mint)
+Afterwards it can hand screen work to Hey Mint over MCP, once you turn on **Settings ▸ AI models & agents ▸ Your coding
+apps ▸ What they may do ▸ Let other AI apps use Mint**. It can't approve anything for you. [More](docs/usage.md#let-other-ai-apps-use-mint)
 
 </details>
 
@@ -248,13 +257,14 @@ What is sent where: [PRIVACY.md](PRIVACY.md).
 <summary><b>Is there an open-source alternative to OpenAI Skydive?</b></summary>
 <br>
 Yes, Hey Mint is one: a GPL-3.0 Mac app that hears you, sees your screen, and clicks and types in your apps. It runs on
-your own AI key or plan. It is an independent project, not made by or connected with OpenAI.
+your own AI key or plan, or on open models on your Mac with no key. It is an independent project, not made by or connected with OpenAI.
 </details>
 
 <details>
 <summary><b>Is it free?</b></summary>
 <br>
-The app is. The AI runs on your own Gemini key, which has a free tier with Google's limits. Other keys, or a Claude or
+The app is. The AI runs on your own Gemini key, which has a free tier with Google's limits, or on open models on your own
+Mac, with no key and no limits (lighter work; Gemini is better at long jobs). Other keys, or a Claude or
 ChatGPT plan you already pay for, are optional.
 </details>
 
@@ -268,7 +278,7 @@ volume and brightness overlays.
 <details>
 <summary><b>Can it replace Rectangle?</b></summary>
 <br>
-For most people, yes, with Mint Windows (Settings ▸ Mint apps ▸ Get more ▸ Install): halves, corners, thirds, the next display, the same shortcuts, dragging to an edge, and all windows
+For most people, yes, with Mint Windows (Settings ▸ Mint apps ▸ Get apps ▸ Install): halves, corners, thirds, the next display, the same shortcuts, dragging to an edge, and all windows
 of an app in a grid or side by side. Hey Mint takes over your choices. It has no Todo mode, list of ignored apps or
 <code>rectangle://</code> links.
 </details>
@@ -276,7 +286,7 @@ of an app in a grid or side by side. Hey Mint takes over your choices. It has no
 <details>
 <summary><b>Can I add more small apps, or make one?</b></summary>
 <br>
-Yes. Settings ▸ Mint apps ▸ Get more has apps that are there only when you click Install: Mint Windows,
+Yes. Settings ▸ Mint apps ▸ Get apps has apps that are there only when you click Install: Mint Windows,
 Mint Switches, Mint Peek (your windows as pictures from the Dock, and ⌥Tab through all of them), Mint Widgets (22 soft
 widgets on your desktop, in the colours of your wallpaper), Mint Quit (close an app's last window and the app quits),
 Mint Clean (frees up storage and memory, and uninstalls apps with all their files),
@@ -287,10 +297,19 @@ Mint Shots (screenshots to draw on, long pages, text from the screen, recordings
 Mint Drops (what you just copied, one click away),
 Mint Touch (the trackpad's edges and taps on the screen's frame do what you choose),
 Mint Sketch (draw and write on any picture or video before you send it),
-Mint Sound (a volume of its own for every app)
+Mint Sound (a volume of its own for every app),
+Mint Keyboard (your typing sounds like a mechanical keyboard)
 and Mint Face ID, which unlocks your Mac when it sees you. An app is a folder in <a href="mint-apps"><code>mint-apps</code></a>:
 follow <a href="mint-apps/README.md">its guide</a>, open a pull request, and it can show up for everyone.
 The four that come with Hey Mint (Dictation, Clipboard, Files and Meetings) can be switched off or removed too.
+</details>
+
+<details>
+<summary><b>Can I open a Mint app like a normal Mac app?</b></summary>
+<br>
+Yes. Turn on <b>Show as a Mac app</b> on its page (Settings ▸ Mint apps) and Mint Studio, for example, gets its own icon in Applications: open it
+with ⌘Space, or keep it in the Dock or on the desktop. It works for every Mint app but the clipboard, and it takes no memory. If you make
+an app, one line in its <code>app.json</code> allows it: <a href="mint-apps/README.md#let-people-use-it-as-a-mac-app">how</a>.
 </details>
 
 <details>
@@ -303,8 +322,13 @@ only.
 <details>
 <summary><b>Does it work offline, or with local models?</b></summary>
 <br>
-The voice is Gemini Live, so it needs the internet. Background agents and screen work can use a model on your Mac through
-Ollama. The wake word runs on your Mac, and with a downloaded speech model, so does dictation.
+With local models, yes: press <b>Run on this Mac</b> in the welcome window, or choose <i>This Mac</i> in Settings ▸ AI models &amp; agents. After one download of
+about 2.7 GB, Hey Mint hears you and thinks with open models and answers in your Mac's own voice, with no API key and no account.
+(Ten more natural voices are 400 MB extra.) Your voice and your screen stay on your Mac, unless you connect a plan or a screen model of your own. It is made
+for Macs with 8 GB and up. Only what needs the web goes online, such as a search, the weather or a site you open. Clicking and typing
+needs <i>Use apps by itself</i> turned on and one more model: for websites on any Mac, for apps on one with 16 GB. Gemini is still
+better at that, at long jobs and at research, and you can switch between the two with one click.
+<a href="https://hey-mint.pages.dev/local-voice-assistant">What works on your Mac alone</a>
 </details>
 
 <details>
@@ -331,7 +355,10 @@ plays the animations without a key. How it is built: [architecture](docs/archite
 GPL, with its notices ([NOTICE](NOTICE)). The name, logo and orb character are [trademarks](TRADEMARKS.md), so forks need
 their own. For a closed-source product, ask about a [commercial licence](https://github.com/shivatmax).
 
-<sub>Built with [Gemini Live](https://ai.google.dev/), [openWakeWord](https://github.com/dscripka/openWakeWord),
+Made by **Shiv Awasthi**: [LinkedIn](https://www.linkedin.com/in/shivawasthi/) · [GitHub](https://github.com/shivatmax) · [X](https://x.com/ShivAwasthi007)
+
+<sub>Built with [Gemini Live](https://ai.google.dev/), [Qwen](https://github.com/QwenLM) and
+[llama.cpp](https://github.com/ggml-org/llama.cpp) (on your Mac), [openWakeWord](https://github.com/dscripka/openWakeWord),
 [3D-Speaker CAM++](https://github.com/modelscope/3D-Speaker) via
 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [PyObjC](https://pyobjc.readthedocs.io/),
 and Apple's Accessibility, Vision and Core Animation frameworks. Hey Mint is an independent

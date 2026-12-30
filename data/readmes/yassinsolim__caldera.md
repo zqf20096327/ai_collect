@@ -85,7 +85,7 @@ Run the server and open `http://127.0.0.1:8080`:
 ./build/bin/basalt serve models/Qwen4-35B-A3B-STQ-3.000bpw-16GB.caldera --port 8080
 ```
 
-> **RDNA 2 (`gfx1030`, RX 6000) on Linux ROCm:** If weight loading or prompt processing stalls waiting on HIP transfers, launch with `HSA_ENABLE_SDMA=0` (or `GPU_MAX_HW_QUEUES=2`) to avoid a ROCm SDMA ring hang on `gfx1030`. If long-running `serve` workloads still hit intermittent idle-queue stalls with `gpu_busy_percent=0` (lost doorbell across GFXOFF transitions), also disable GFXOFF on the card (e.g. writing a 4-byte `0` to `/sys/kernel/debug/dri/<pci-addr>/amdgpu_gfxoff` or setting `amdgpu.ppfeaturemask` without GFXOFF; see #83).
+> **RDNA 2 (`gfx1030`, RX 6000) on Linux ROCm:** If weight loading or prompt processing stalls waiting on HIP transfers, launch with `HSA_ENABLE_SDMA=0` to avoid a ROCm SDMA ring hang on `gfx1030`. For long-running `serve`/multi-stream workloads, use `GPU_MAX_HW_QUEUES=1` (not just `2`): cross-queue HIP event handoffs can stall intermittently, and Caldera defaults to `1` on `gfx103*` when the variable is unset. Caldera also defaults `GPU_PINNED_MIN_XFER_SIZE=1048576` on `gfx103*` when the variable is unset, so large pageable host-to-device copies use pinned staging buffers instead of KFD userptr mappings that host memory reclaim can suspend. If workloads still hit intermittent idle-queue stalls with `gpu_busy_percent=0` (lost doorbell across GFXOFF transitions), also disable GFXOFF on the card (e.g. writing a 4-byte `0` to `/sys/kernel/debug/dri/<pci-addr>/amdgpu_gfxoff` or setting `amdgpu.ppfeaturemask` without GFXOFF; see #83).
 
 ### Windows (AMD HIP SDK)
 

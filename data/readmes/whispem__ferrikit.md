@@ -4,8 +4,8 @@ ferrikit aims to reimplement scikit-learn in Rust, with every result checked
 against scikit-learn itself.
 
 > **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
-> 25 are verified, 36 functionally implemented and 10 in progress; 8 are
-> marked unsupported and 506 are not started. The
+> 25 are verified, 36 functionally implemented and 18 in progress; 8 are
+> marked unsupported and 498 are not started. The
 > [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
 > status of each one.
 
@@ -83,11 +83,14 @@ flowchart TB
 
 ## Status
 
-Nine estimators are implemented for dense input: `StandardScaler`,
+Fifteen estimators are implemented for dense input: `StandardScaler`,
 `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`, `DummyRegressor`,
 `DummyClassifier`, `LinearRegression`, `Ridge` (with the `auto`,
-`cholesky` and `svd` solvers) and `LogisticRegression` (with the `lbfgs`
-solver). The
+`cholesky` and `svd` solvers), `Lasso` and `ElasticNet` (by coordinate
+descent), `LogisticRegression` (with the `lbfgs` solver), `GaussianNB`,
+`NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`;
+`Pipeline` chains them and `ColumnTransformer` applies them to selections
+of columns. The
 repository also contains the errors and warnings of `sklearn.exceptions`, the
 estimator contract of `sklearn.base`, dense input validation and target
 types from `sklearn.utils`, a `RandomState` that reproduces the random
@@ -216,8 +219,12 @@ The file is JSON with the parameters and fitted attributes of the model. It
 holds no code, so unlike a pickle it is safe to load. These estimators can
 be loaded, whatever the solver used for fitting:
 
-- `LinearRegression`, `Ridge` and `LogisticRegression`;
+- `LinearRegression`, `Ridge`, `Lasso`, `ElasticNet` and
+  `LogisticRegression`;
 - `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`;
+- `GaussianNB`;
+- `NearestNeighbors`, `KNeighborsRegressor` and `KNeighborsClassifier`
+  fitted on one output, whose files hold their training samples;
 - `Pipeline` of them, nested or not, with `"passthrough"` and `None` steps.
 
 `ferrikit::model_file::load` loads any of them as a `Box<dyn Estimator>`,
@@ -229,10 +236,27 @@ use ferrikit::model_file::{ModelFile, load_pipeline};
 let model = load_pipeline::<i64>(&ModelFile::read("pipeline.json")?)?;
 ```
 
+The other way works too: a model fitted in Rust writes its file, and
+`ferrikit_export.load` turns it into a scikit-learn estimator.
+
+```rust,ignore
+use ferrikit::base::Estimator;
+
+model.model_file().expect("a supported estimator")?.write("model.json")?;
+```
+
+```python
+from ferrikit_export import load
+
+estimator = load("model.json")
+```
+
 The tests export models fitted with scikit-learn 1.9.1, load them and check
-that ferrikit gives the same outputs; loading a model fitted with another
-version warns. This is a ferrikit extension, with no counterpart in
-scikit-learn.
+that ferrikit gives the same outputs, and that ferrikit writes them back
+with the content of the exporter. Models fitted by ferrikit are loaded into
+scikit-learn, which gives the outputs of ferrikit. Loading a model fitted
+with another version warns. This is a ferrikit extension, with no
+counterpart in scikit-learn.
 
 ## Building and testing
 
@@ -244,24 +268,38 @@ cargo test --workspace --doc --locked
 ## Known limitations
 
 - Only `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`,
-  `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge` and
-  `LogisticRegression` are implemented among the estimators, and only `accuracy_score`,
-  `balanced_accuracy_score`, the confusion matrices, precision, recall,
-  F-scores, `log_loss` and the regression metrics among the metrics.
+  `DummyRegressor`, `DummyClassifier`, `LinearRegression`, `Ridge`,
+  `Lasso`, `ElasticNet`, `LogisticRegression`, `GaussianNB`,
+  `NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor` are
+  implemented among the estimators, and only
+  `accuracy_score`, `balanced_accuracy_score`, the confusion matrices,
+  precision, recall, F-scores, `log_loss` and the regression metrics among
+  the metrics.
 - `Ridge` supports the `auto`, `cholesky` and `svd` solvers only, without
   `positive=True`.
+- `Lasso` and `ElasticNet` do not support `precompute=True` or a
+  precomputed Gram matrix.
+- `NearestNeighbors`, `KNeighborsClassifier` and `KNeighborsRegressor`
+  search neighbors by brute force whatever `algorithm`, with the
+  Minkowski, Euclidean, Manhattan and Chebyshev distances only. Neighbors
+  at equal distances may come in another order than with the trees of
+  scikit-learn.
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
-- Model files can be loaded for seven estimators and pipelines of them
-  only, and ferrikit cannot write them yet. They do not keep
-  `feature_names_in_`: the columns of the data must be in the order used
-  for fitting.
+- Model files can be read and written for thirteen estimators and
+  pipelines of them only. They do not keep `feature_names_in_`: the
+  columns of the data must be in the order used for fitting. ferrikit
+  writes the arrays of models fitted on `float32` data as `float64`,
+  except for `LogisticRegression` and `GaussianNB`.
 - The tests do not run on WebAssembly targets; the CI only builds the
   library for them.
+- `ColumnTransformer` selects columns by position, slice or boolean mask
+  only, since ferrikit takes arrays and not dataframes, and its output is
+  always dense.
 - `Pipeline` routes only `sample_weight` to its steps, and does not
   support `memory`, `verbose=True`, `transform_input`, `set_output` or
-  feature names. Slicing a pipeline copies its fitted steps instead of
+  `feature_names_in_`. Slicing a pipeline copies its fitted steps instead of
   sharing them.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
@@ -277,6 +315,64 @@ cargo test --workspace --doc --locked
   upstream.
 
 ## Versions
+
+### 0.11.0
+
+Naive Bayes, column transformers, and model files both ways.
+
+- `ferrikit::naive_bayes::GaussianNB`, with `fit` and `partial_fit`,
+  computed in the precision of the data in the order of NumPy; 15 fits are
+  compared with scikit-learn.
+- `ferrikit::compose::ColumnTransformer` and `make_column_transformer`,
+  with columns by position, slice or mask, `remainder`, weights and output
+  feature names; 18 fits are compared with scikit-learn.
+- Models fitted by ferrikit write model files, and
+  `ferrikit_export.load` turns them into scikit-learn estimators with the
+  same outputs.
+
+No breaking changes.
+
+### 0.10.0
+
+Nearest neighbors, from Python to Rust.
+
+- `ferrikit::neighbors::NearestNeighbors`, with `kneighbors` and
+  `radius_neighbors`, compared on 9 fits with scikit-learn.
+- Predictions of `KNeighborsClassifier` and `KNeighborsRegressor` for the
+  training samples, as `predict(None)` in scikit-learn.
+- Model files for the three estimators, so that a model fitted with
+  scikit-learn predicts in Rust with the same results.
+
+No breaking changes.
+
+### 0.9.0
+
+Nearest neighbors.
+
+- `ferrikit::neighbors::KNeighborsClassifier` and `KNeighborsRegressor`,
+  in the new crate `ferrikit-neighbors`: uniform and distance weights, the
+  Minkowski, Euclidean, Manhattan and Chebyshev metrics, multi-output
+  targets, `kneighbors`, `predict`, `predict_proba` and `score`.
+- 26 fits are compared with scikit-learn for every `algorithm`, with the
+  same neighbors, distances, probabilities, warnings and errors.
+- Both can be used in a `Pipeline`.
+
+No breaking changes.
+
+### 0.8.0
+
+Lasso and ElasticNet.
+
+- `ferrikit::linear_model::Lasso` and `ElasticNet`, fitted by coordinate
+  descent in the precision of `X`, with `l1_ratio`, sample weights,
+  multi-output targets, `positive`, `warm_start` and random `selection`.
+  26 fits are compared with scikit-learn, with the same numbers of
+  iterations.
+- The coordinate descent is a port of the Cython code of scikit-learn,
+  compared on 23 problems with the original function.
+- Both can be loaded from model files and used in a `Pipeline`.
+
+No breaking changes.
 
 ### 0.7.0
 

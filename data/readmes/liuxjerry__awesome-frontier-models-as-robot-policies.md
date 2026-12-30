@@ -1,6 +1,6 @@
 # Awesome Frontier Models (LLMs / VLMs) as Robot Policies [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-![entries](https://img.shields.io/badge/entries-392-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--24-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
+![entries](https://img.shields.io/badge/entries-410-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--28-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
 
 > **Can a general-purpose frontier model (GPT, Claude, Gemini, Qwen…) *be* the robot policy, and if so, what is left for the learned System 1?**
 >
@@ -28,13 +28,13 @@
 <a id="latest-updates"></a>
 ## 📰 Latest updates
 
+- **2026-12-30** · ➕ [DexHarness](#dexharness), [RUA-RSI](#rua-rsi), [ORA](#ora-open-rua), [Agent2Body](#agent2body), [ImiAgent](#imiagent), [SAGE-PhyRUA](#sage-phyrua), [Synthoid RSI](#verifiable-experience), [Uni-MemRSI](#uni-memrsi), [Masonry Dojo](#masonry-dojo), [Dive2Sky](#dive2sky), [JoyBench](#joybench), [LazyRUA](#lazyrua), [CRANE](#crane), [ActBridge Agent](#actbridge-agent), [η0-RL](#eta0-rl), [GoodRUA](#goodrua), [E5prit](#e5prit), [REGAIN](#regain) · 🏁 [DexHarness](#dexharness) (added) · DexHarness lifts GPT-6.3 Astra's mean DexBench success from 44.7% to 76.3% with a learned harness and no weight updates; Agent2Body's Codex-driven GPT-6.3 Astra solves 163 of 234 LocoManiLab tasks against 129 for the best VLA. · <sub>39 candidates screened</sub>
 - **2026-12-28** · ➕ [STARS*](#stars-disassembly), [RUA-R1](#rua-r1), [SCTC](#sctc-task-compilers), [WEDex](#wedex), [Anchor Preemption](#rua-forget), [LoopRUA](#looprua), [Auriga-Atom](#auriga-atom), [GroundedRUA](#groundedrua), [ProDigi](#prodigi), [Obs2Act](#obs2act), [OCE](#oce-general-agents), [CoCo](#coco-citynav), [η0](#eta0-emergence), [StreamingRUA](#streamingrua) · ✏️ [Representation Anchoring](#representation-anchoring) · WEDex benchmarks seven frontier models on a real bimanual dexterous-hand robot: the best, GPT-6.3 Astra, succeeds in 45.2% of 4,305 trials, with success rarely repeating across ten tries. PR #2: StreamingRUA added after manual review; closed-loop frontier-model experiments are simulation-only. · <sub>31 candidates screened</sub>
 - **2026-12-25** · ➕ [WorldRUA](#worldrua), [Robo-Pi](#robo-pi), [The Harness](#the-harness), [FoCo-WAM](#foco-wam) · WorldRUA rehearses robot-use agent programs in a built-in world model and reports 90.6% on RoboTwin 2.0 against 85.0% for the strongest baseline with the same model. · <sub>21 candidates screened</sub>
 - **2026-12-24** · ➕ [RUA-Arena](#rua-arena), [LongRua-Mech](#longrua-mech), [SIMON](#simon), [WBC-Agent](#wbc-agent), [RoboNemesis](#robonemesis), [ForceDuplex](#forceduplex), [VSAP](#vsap), [Agentic Robotic Ultrasound](#agentic-ultrasound), [Body-of-Thought](#body-of-thought), [TouchICL](#touchicl), [Cross-Embodiment Humanoid Agent](#cross-embodiment-humanoid-agent), [TempoPlan](#tempoplan), [LabAtlas](#labatlas), [RoamBench](#roambench), [HomeBody](#homebody), [AgenDexGrasp](#agendexgrasp), [RING-Nav](#ring-nav) · RUA-Arena compares seven self-improving harnesses on three base models over 4,410 episodes; the best adaptive harness reaches 68.9% held-out success. · <sub>42 candidates screened</sub>
 - **2026-12-23** · ➕ [Anatomy of Embodied Agent Harnesses](#embodied-harness-anatomy), [TSAF](#think-slow-act-fast), [HoloAgent-1](#holoagent-1), [AALS-1T](#aals-1t), [LiveRUA](#liverua), [Datum](#datum-rua), [PRIME](#prime-rl), [DexWLA](#dexwla), [EvoDex](#evodex), [Free-RUA](#free-rua), [Embodied Studio / RoboCha-40](#embodied-studio), [InfiniRUA](#infinirua), [CoSiT](#cosit), [AsyncRUA](#asyncrua), [Hidden Solver Dependencies](#hidden-solver-deps) · PRIME RL-trains an open 27B VLM to write robot-control code and reports 92% on a real xArm7 over 25 matched trials vs 28% for its base model. · <sub>26 candidates screened</sub>
 - **2026-12-22** · ➕ [AstraBrain-Agent](#astrabrain-agent), [AuroRUA](#auro-rua), [Continual RUA](#continual-rua), [DexSkydive](#dexskydive), [AeroDive](#aerodive), [Refusal When Embodied](#refusal-embodied), [Etak](#etak), [EdgeRunner](#edgerunner), [ManiCycle](#manicycle) · AuroRUA, an open VLM trained into a robot-use agent, reports 80.9% on all four LIBERO-PRO suites; OpenAI's Skydive agent also appears as a drone pilot (AeroDive) and a dexterous-hand controller (DexSkydive). · <sub>31 candidates screened</sub>
 - **2026-12-21** · ➕ [Astra + RoboMME VLA harness](#astra-robomme), [ATHENA](#athena-nav), [COOK-E](#cook-e), [Lessons, Not Gradients](#lessons-not-gradients) · ✏️ [HERON-WorldRUA](#heron-worldrua) · GPT-6 Astra supervising the RoboMME GroundSG VLA reached 97.1% over 800 simulated episodes, above published direct-Astra (92.1%) and three-tier Astra (79.1%) results. · <sub>36 candidates screened</sub>
-- **2026-12-19** · ➕ [Scale Labs Agentic Robotics](#scale-agentic-robotics), [RAC-Nav](#rac-nav), [GrimoDex](#grimodex), [COHERE](#cohere-unattended), [Atlas: Actions and Agents](#bd-atlas-long-horizon), [InSpatio-R2S2R](#inspatio-r2s2r), [WISP](#wisp), [Native-RUA](#native-rua), [PEAR-Go](#pear-go), [SkillGEM](#skillgem), [P-CaP](#p-cap), [Gemini Helium (RoboDojo-RC)](#gemini-helium) · ✏️ [SEEK](#seek) · Scale Labs ran six frontier models zero-shot through pose tool calls on a real bimanual rig (600 human-graded episodes): pooled success rose from 26% to 44% between model generations, led by Gemini 4 Neon (51%) and GPT-6.2 Astra (50%). · <sub>37 candidates screened</sub>
 - <sub>Older: [data/changelog.json](data/changelog.json)</sub>
 
 ## Contents
@@ -43,13 +43,13 @@
 - [🏁 Milestones](#milestones)
 - [📊 Leaderboards: who measured what](#leaderboards)
 - [🗂️ At a glance: what sits below the frontier model?](#at-a-glance)
-- [🎯 Frontier Model as Direct Policy](#direct) (20)
-- [🧑‍💻 Agentic & Code-Writing Policies](#agentic) (79)
-- [🎛️ Frontier Model over a Learned System 1 / System 0](#orchestrated) (58)
-- [📈 Getting Better Without Weight Updates](#self-improving) (68)
-- [⚡ Making It Fast & Cheap](#fast) (34)
+- [🎯 Frontier Model as Direct Policy](#direct) (21)
+- [🧑‍💻 Agentic & Code-Writing Policies](#agentic) (87)
+- [🎛️ Frontier Model over a Learned System 1 / System 0](#orchestrated) (59)
+- [📈 Getting Better Without Weight Updates](#self-improving) (72)
+- [⚡ Making It Fast & Cheap](#fast) (35)
 - [🧠 The Incumbent: Dual-System VLAs](#dual-system) (22)
-- [📊 Benchmarks & Evaluation Reports](#benchmarks) (70)
+- [📊 Benchmarks & Evaluation Reports](#benchmarks) (73)
 - [🔍 Analyses, Critiques & Reproducibility](#critiques) (18)
 - [🗺️ Surveys, Essays & Perspectives](#perspectives) (18)
 - [🏛️ Foundations (pre-2025)](#foundations) (5)
@@ -84,6 +84,7 @@
 | 2026-11-27 | [COMPASS](#compass) | Taking the frontier model out of the control loop made it usable on a real robot: the same GPT-6 Astra over the same frozen policy scored 46/60 when compiled once beforehand, 0/60 when queried every chunk. |
 | 2026-11-27 | [Dex-S0](#dex-s0) | First controlled evidence that multi-finger dexterity needs a learned System 0 under the frontier model: driving the same GPT-6 Astra and Claude Opus 5.5 through Dex-S0 raised precision and tool-use success from 3% to 63%. |
 | 2026-12-04 | [Thinking Faster (bicycle G1)](#thinking-faster) | Speed, not grounding, blocked frontier fast motor control: Claude Opus 5.5 finished 5 of 9 simulated bike slaloms with time frozen, none in real time, and its written controllers beat PPO on held-out rides (122 vs 95 of 126). |
+| 2026-12-25 | [DexHarness](#dexharness) | A trained harness with no weight updates lifted GPT-6.3 Astra's mean DexBench success from 44.7% to 76.3% over 15 dexterous tasks, above previously reported robot action models. |
 
 <a id="leaderboards"></a>
 ## 📊 Leaderboards: who measured what
@@ -100,6 +101,7 @@
 | AMP1 | frontier agent (best config) | frontier: agentic | **85.6%** | zero-shot | Apple (AMP1) | [AMP1](#amp1) |
 | SOLVE + experience | GPT-6 Astra | frontier: direct | **84.5%** | 120 tasks × 5 episodes (600), no guides; first rollout without notes 79.8% | Li et al. (SOLVE) | [SOLVE](#solve) |
 | Embo-Harness | GPT-6-Astra (xhigh) + VLA refinement | frontier: direct | **83.3%** | full RoboLab-120, zero-shot; Score 89.2; episodes per task not stated | Wu et al. (Embo-Harness) | [Embo-Harness](#embo-harness) |
+| Synthoid RSI | frontier-model agent (not stated in abstract) | frontier: self-improving | **80.08%** | RoboLab-120; protocol not read | Chen et al. (Synthoid) | [Synthoid RSI](#verifiable-experience) |
 | Astra — Agentic | GPT-6 Astra (Codex) | frontier: agentic | **74.8%** | 5 seeds/task | NVIDIA (Astranomy) | [Astranomy](#astranomy) |
 | Direct policy | GPT-6.1 Sol (medium effort) | frontier: direct | **70.7%** | same 15-task subset, 10 eps/task; + SyncWorld imagination 67.3%, + oracle previews 69.3%; not the full 120-task eval | Yang et al. (SyncWorld) | [SyncWorld](#syncworld) |
 | Astra — Orchestrated | GPT-6 Astra + Cosmos3-Nano-Policy | frontier over System 1 | **66.5%** | 5 seeds/task | NVIDIA (Astranomy) | [Astranomy](#astranomy) |
@@ -144,8 +146,10 @@
 
 | System | Model | Type | Success rate / robodojo score | Setting | Measured by | Source |
 |---|---|---|---|---|---|---|
+| Uni-MemRSI-Base | Astra planner (version not stated) | frontier: self-improving | **93.15% SR · Score 94.35** | RoboDojo, mean over four capabilities; compliance with agent-track rules not checked | Feng et al. (Uni-MemRSI) | [Uni-MemRSI](#uni-memrsi) |
 | PRIORA-Full | GPT-6.3 Astra (xhigh) + frozen WALL-OSS 1.0 Lite | frontier over System 1 | **89.31% SR (non-Open) · 85.28% all five** | authors' local run, 42 tasks × 15 episodes; reads simulator depth and fingertip contact forces (outside revised Agent Track rules); not on the leaderboard | Ni et al. (PRIORA) | [PRIORA](#priora) |
 | HexaShell* | GPT-6.2 Astra (per board's agent column, shown from 2026-12-17) | frontier: agentic | **87.52% SR · Score 89.80** | official agent track, Avg. (w/o Open); starred for evaluation-tuned thresholds | RoboDojo leaderboard (contributed by HexaFuture) | [HexaShell](#hexashell) |
+| Synthoid RSI | frontier-model agent (not stated in abstract) | frontier: self-improving | **86.6%** | RoboDojo; protocol not read | Chen et al. (Synthoid) | [Synthoid RSI](#verifiable-experience) |
 | HyperBrain-RSI* | GPT-6.2 Astra (per board) | frontier: self-improving | **86.13% SR · Score 89.70** | official leaderboard agent track, Avg. (w/o Open), added 2026-12-15; starred 'Rules differ' | RoboDojo leaderboard (contributed by Hyperplane Robotics) | [HyperBrain-RSI](#hyperbrain-rsi) |
 | Uni-StereoX | GPT-6.3 Astra (High) | frontier: agentic | **85.7% SR · Score 91.02** | authors' local run, not an official leaderboard evaluation: 46 non-Open Agent Track task variants × 5 layouts (230 episodes), single prescribed seed, official checker, Avg. w/o Open (precision 92.13); RGB only, motion stereo from wrist cameras; per-task summary of official demonstrations; board's top entry HexaShell* 89.80 cited, not rerun | Sun et al. (Uni-StereoX) | [Uni-MapX (Uni-StereoX)](#uni-stereox) |
 | PRIORA-RGB | GPT-6.3 Astra (xhigh) + frozen WALL-OSS 1.0 Lite | frontier over System 1 | **85.42% SR · Score 88.09** | authors' local run, 34 non-Open tasks × 15 episodes (437/510) at evaluation seed 2, four-dimension mean; no simulator depth or forces, but depth from BennuFork's FT7 model fine-tuned on RoboDojo seed 0/1 frames; later attempt counted for 11 episodes; not an official leaderboard evaluation | Ni et al. (PRIORA) | [PRIORA](#priora) |
@@ -253,6 +257,7 @@
 | Direct control | GPT-6.1 Terra (medium) | frontier: direct | **0.0% SR · Score 6.50** | 10-task subset × 5 cases (50 episodes, seed 0, Galbot Team case selection); EEF targets to local motion planner; 20.22M tokens and 118 min per episode | Yu et al. (Steer-S1) | [Steer-S1](#steer-s1) |
 | Self-Shot | GPT-6.2 Astra (medium) | frontier: self-improving | **53.82 mean progress score** | all 42 tasks, streaming (every episode counts, first ones without a self-shot), RoboICL harness, no expert data or environment signal; zero-shot RoboICL 40.91 in the same run; layouts per task not stated in v1 main text | Zhao et al. (Self-Shot) | [Self-Shot](#self-shot) |
 | JustRUA | GPT-6 Astra | frontier: agentic (lean harness) | **Score 50.3** | no learned policy / self-improvement / task tuning; official L3 harness = 29.7 | Wang et al. | [JustRUA](#justrua) |
+| ActBridge Agent | gpt-6.2-sol | frontier: agentic | **43.48** | 50 episodes per task on 34 tasks; task-agnostic, rule-conforming; board of 16 December 2026 | RoboDojo benchmark committee | [ActBridge Agent](#actbridge-agent) |
 | FoCo-WAM + LLM agent | GPT-6.1 Sol | frontier over System 1 | **42.2 / 100 stage progress** | five contact-rich bimanual tasks; vision-only agent 20.8, reactive force feedback 24.1 | Zhang et al. (FoCo-WAM) | [FoCo-WAM](#foco-wam) |
 | RoboICL (zero-shot) | GPT-6.2 Astra (medium) | frontier: direct | **40.91 mean progress score** | same 42 tasks and harness as the Self-Shot row; one-shot RoboICL on the 34 tasks with expert demos 56.44 (zero-shot 36.04, Self-Shot 51.00) | Zhao et al. (Self-Shot) | [Self-Shot](#self-shot) |
 | uni-robot-agent | Qwen3.8-Flash-Next (open) | open model: agentic | **Score 31.39** | no privileged inputs | Yuan et al. | [uni-robot-agent](#democratizing-rua) |
@@ -470,19 +475,4 @@
 
 ### ⏱️ The speed gap (the open problem)
 
-| System | Rate / latency | Cost | Source |
-|---|---|---|---|
-| Helix System 1 | 200 Hz | onboard | [Helix](#helix) |
-| GR00T N1 action module | ≈120 Hz | onboard | [GR00T N1](#gr00t-n1) |
-| Fast-in-Slow | 117.7 Hz | onboard | [Fast-in-Slow](#fast-in-slow) |
-| DASH System 1 | 20 Hz, independent of 0.8B–8B backbone | onboard | [DASH](#dash) |
-| π0.5 | 46.96 ms / call | — | [Astranomy](#astranomy) |
-| Cosmos3-Nano-Policy | 713.76 ms / call | — | [Astranomy](#astranomy) |
-| Claude models (non-reasoning) | ≈0.2–0.4 Hz | — | [Claude on robotics](#anthropic-robotics) |
-| GPT-6 Astra — Direct | 18.56 s / call | $1.96 / episode | [Astranomy](#astranomy) |
-| GPT-6 Astra — Orchestrated | 11.50 s / 2.74 s (as listed) | $17.72 / episode | [Astranomy](#astranomy) |
-| GPT-6 Astra — Agentic | 13.37 s | $36.40 / episode | [Astranomy](#astranomy) |
-| GPT-6 Astra (Robocurve bowl) | ≈2.5 min / run | $0.94 / run | [Robocurve Astra eval](#robocurve-astra) |
-| AA-Robotics agents | ≈30 min / task (human ≈20 s) | ≈10× human hourly wage | [AA-Robotics](#aa-robotics) |
-| RACaP distilled (Qwen3-VL-8B) | 13.2× faster per decision than GPT-5.6 teacher | — | [RACaP](#racap) |
-| ACE-CaP-0 frozen programs | 0.97–2.27
+| Sy

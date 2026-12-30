@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-2.14.2-blue" alt="Phiên bản 2.14.2">
+    <img src="https://img.shields.io/badge/version-2.15.0-blue" alt="Phiên bản 2.15.0">
     <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
     <a href="https://github.com/trhlow/human-docs/actions/workflows/test.yml"><img src="https://github.com/trhlow/human-docs/actions/workflows/test.yml/badge.svg" alt="Kiểm thử trên GitHub Actions"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="Giấy phép MIT"></a>
@@ -49,6 +49,9 @@
 16. [English](#english)
 
 </details>
+
+> [!WARNING]
+> 2.15.0 được phát hành **có ngoại lệ nghiệm thu**: chưa thử đủ trên báo cáo thật và chưa có người đọc đánh giá. Hãy sao lưu báo cáo trước khi nhờ agent sửa, và đọc [Khi kết quả chưa đúng](#khi-kết-quả-chưa-đúng). Cần bản cũ thì xem [Quay lại 2.14.2](#quay-lại-2142).
 
 ## Giới thiệu
 
@@ -89,6 +92,7 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
 - Nhóm R (7 bước) rà soát báo cáo trước khi giao: chức năng ghi là đã làm có trong mã không, số liệu, phép tính và chỉ số đánh giá có khớp định nghĩa và giữa các chương không, mục tiêu so với kết quả, lý do thiết kế, khi nào phải gọi là bản nháp, hiệu đính chính tả và câu chữ, giọng tác giả và lời nhắn biên tập còn sót.
 - Chỉ cho báo cáo tiếng Việt.
 - `scripts/check.py` quét từ vựng kiểu chatbot, cụm sáo rỗng, dấu gạch dài, khoảng trắng sai, nhịp câu dài đều nhau, đoạn trùng nguyên văn, chữ giữ chỗ của mẫu, ngoặc trộn nội dung với dẫn chiếu, đoạn dồn nhiều ngoặc dẫn chiếu và hai dạng tính sai phần trăm; không có từ điển nên không bắt lỗi chính tả; đọc tệp hoặc đầu vào chuẩn, chỉ dùng thư viện chuẩn của Python.
+- `scripts/compare_text.py` so bản gốc với bản đã sửa (`.docx`, `.md`, `.txt`), nêu chỗ số liệu, điều kiện, nhận định hay nguồn có thể đã mất để đọc lại. Công cụ có báo nhầm và bỏ sót, không tự sửa và không kết luận đạt.
 - Không bịa: số liệu, nguồn, tên không có thì agent báo thiếu, không tự điền.
 
 ### docx-layout: trình bày tệp Word
@@ -103,7 +107,8 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
 
 - Thông số của `thesis` chọn từ khảo sát quy định trình bày của 22 trường (26/11/2026): một lựa chọn vào bộ định dạng khi chiếm từ 80 % số văn bản có nêu nó.
 - `scripts/word_style.py` dựng tệp: `setup`, `table`, `picture`, `paragraph`, `references`, `toc`, `bullets`, `steps`, `equation`, `code`, `metadata`, `smart_quotes`. Danh sách có thể nhiều cấp. Công thức là đối tượng công thức của Word, sửa được trong Word. Số chú thích, trích dẫn “[1]” và tham chiếu “Bảng 1.2” là trường của Word: thêm, bớt bảng hay nguồn rồi cập nhật trường thì số tự đổi, bấm vào thì tới đúng chỗ.
-- `scripts/check_docx.py` tìm chữ màu (và chữ mất màu của mẫu), tiêu đề gõ số tay hay có đường kẻ, chú thích và trích dẫn gõ số tay, liên kết trỏ tới dấu trang không có, ảnh cắt bằng Word, ô bảng xuống dòng còn một chữ, chữ lỗi trường Word, tham chiếu tới bảng, hình, tài liệu không có, số chú thích trùng, danh sách thụt lệch, công thức lệch tâm hay tràn lề; dựng trên mẫu của trường thì thêm `--template mau.docx` để so style, khổ giấy và lề với mẫu thay cho mặc định; nếu `humanize-writing` nằm cạnh thì quét luôn văn phong của chữ trong tệp.
+- `scripts/check_docx.py` tìm chữ màu (và chữ mất màu của mẫu), tiêu đề gõ số tay hay có đường kẻ, chú thích và trích dẫn gõ số tay, liên kết trỏ tới dấu trang không có, ảnh cắt bằng Word, ô bảng xuống dòng còn một chữ, chữ lỗi trường Word, tham chiếu tới bảng, hình, tài liệu không có, số chú thích trùng, danh sách thụt lệch, công thức lệch tâm hay tràn lề; dựng trên mẫu của trường thì thêm `--template mau.docx` để so style, khổ giấy, lề và thứ tự các phần chính với mẫu thay cho mặc định; nếu `humanize-writing` nằm cạnh thì quét luôn văn phong của chữ trong tệp.
+- `scripts/compare_docx.py` so hai bản Word trước và sau khi sửa: chữ, bảng, ảnh, định dạng, đích của tham chiếu; phần chưa so được thì ghi UNKNOWN.
 
 ### academic-thesis: kiểm chứng và bảo vệ
 
@@ -136,7 +141,7 @@ Với tệp Word, agent hỏi trước bạn có mẫu của nơi nhận không.
 
 Cần một báo cáo mới mà chưa có nội dung, agent hỏi một lượt trước khi soạn, gộp trong một tin nhắn: những gì nó không tự suy ra được, quyền đọc thư mục dự án (không đụng tới `.env`, khóa, mật khẩu) và quyền chạy các lệnh chỉ đọc hoặc đo như chạy test.
 
-Viết xong, agent rà lại như người phản biện: chức năng ghi là đã làm phải có trong mã, số liệu phải khớp nguồn, mục tiêu chưa đo thì ghi là chưa đánh giá, lý do chọn công nghệ không có trong dự án thì để trống và hỏi bạn chứ không tự bịa. Khi giao tệp, nó nói rõ đã chọn gì thay bạn, mỗi con số lấy từ đâu và còn chỗ nào chờ bạn trả lời; còn chỗ chờ thì tệp được gọi là bản nháp.
+Viết xong, agent rà lại như người phản biện: chức năng ghi là đã làm phải có trong mã, số liệu phải khớp nguồn, mục tiêu chưa đo thì ghi là chưa đánh giá, lý do chọn công nghệ không có trong dự án thì ghi rõ là hồ sơ chưa nêu và hỏi bạn chứ không tự bịa. Khi giao tệp, nó nói rõ đã chọn gì thay bạn, mỗi con số lấy từ đâu và còn chỗ nào chờ bạn trả lời; còn chỗ chờ thì tệp được gọi là bản nháp.
 
 Tên trường, khoa, lớp, mã sinh viên, giảng viên hướng dẫn trên trang bìa là thông tin của bạn: agent hỏi, hoặc để dấu chấm, không đặt tên giả.
 
@@ -217,6 +222,39 @@ npx skills add trhlow/human-docs -g
 
 Lệnh hỏi chọn agent. Muốn chỉ định thì thêm `-a cursor`, `-a gemini-cli`, `-a github-copilot`, `-a opencode` hoặc `-a antigravity`. Bỏ `-g` để chỉ cài vào dự án hiện tại. Chỉ cần một skill thì thêm `--skill docx-layout` hoặc `--skill humanize-writing`.
 
+### Dùng thử một phiên, không cài
+
+Với Claude Code, mở terminal ở thư mục báo cáo rồi chạy lệnh dưới đây. Đóng phiên là hết; bản human-docs đã cài trên máy không đổi.
+
+```bash
+claude --plugin-url https://github.com/trhlow/human-docs/archive/refs/tags/v2.15.0.zip
+```
+
+### Chuyển từ bản thử
+
+Máy đang dùng 2.15.0-rc.1 hoặc rc.2 thì không tự lên 2.15.0, vì bản thử được cài theo thẻ cố định. Gỡ rồi cài lại:
+
+```bash
+claude plugin marketplace remove human-docs
+claude plugin marketplace add trhlow/human-docs
+claude plugin install human-docs@human-docs
+```
+
+Với Codex:
+
+```bash
+codex plugin remove human-docs@human-docs
+codex plugin marketplace remove human-docs
+codex plugin marketplace add trhlow/human-docs
+codex plugin add human-docs@human-docs
+```
+
+### Quay lại 2.14.2
+
+Chạy các lệnh ở mục trên, thay `trhlow/human-docs` trong lệnh `marketplace add` bằng `trhlow/human-docs@v2.14.2`. Bản cài theo thẻ sẽ đứng yên ở 2.14.2; muốn lên bản mới thì gỡ và cài lại không kèm thẻ. Cài bằng `npx skills` hoặc chép tay thì tải ba tệp zip của [2.14.2](https://github.com/trhlow/human-docs/releases/tag/v2.14.2) rồi chép đè theo mục [Chép tay](#chép-tay).
+
+Khởi động lại công cụ sau khi cài. `claude plugin list` hoặc `codex plugin list --marketplace human-docs` cho biết đang ở bản nào.
+
 ### Chép tay
 
 Chép ba thư mục trong `skills/` vào thư mục skill của agent, ví dụ `~/.claude/skills/` cho Claude Code, `~/.agents/skills/` cho Codex. Giữ ba thư mục nằm cạnh nhau: `check_docx.py` cần tìm được `check.py`, và `academic-thesis` dẫn tới quy tắc của hai skill kia.
@@ -241,6 +279,10 @@ Tải `humanize-writing.zip`, `docx-layout.zip` và `academic-thesis.zip` ở tr
 
 ## Khi kết quả chưa đúng
 
+Hãy đọc kỹ mọi câu nêu lý do trong báo cáo (“vì”, “do”, “nên”, “để”). Ở một phiên thử trước đó, agent đã tự gắn cho nhóm một lý do không có trong hồ sơ. Quy tắc đã được sửa và các phiên sau không lặp lại, nhưng đó đều là đề ngắn, nên chưa kết luận được là lỗi này đã hết.
+
+Cũng nên xem lại những câu nói chung cho mọi phép đo hay mọi chức năng (“các số đo đều…”). Trong bốn phiên thử trước khi phát hành 2.15.0, cả bốn bài đều viết mọi phép đo chạy trên máy tính xách tay, trong khi ghi chép của một phép đo không nói loại máy.
+
 Khi biên tập báo cáo, hãy đối chiếu bản sửa với bản gốc, đặc biệt ở các câu có điều kiện, ngoại lệ, số liệu và giới hạn nghiên cứu. Agent có thể bỏ sót thông tin hoặc làm thay đổi sắc thái của nhận định.
 
 Khi phản biện, một số mô hình có thể đánh giá quá nặng những góp ý về cách diễn đạt. Bạn nên kiểm tra bằng chứng trước khi quyết định sửa.
@@ -255,7 +297,7 @@ Tệp có danh sách nhiều cấp dựng bằng 2.14.0 cũng cần mở ra xem 
 
 Lời giao của agent có thể nói đã sửa hoặc đã kiểm nhiều hơn thực tế. Hãy đối chiếu với tệp trước khi bỏ qua bước tự kiểm.
 
-Chi tiết nằm trong kết quả nghiệm thu [2.14.2](specs/ds-03-acceptance-results.md), [2.14.0](specs/2.14.0-acceptance-results.md) và [2.13.0](specs/2.13.0-acceptance-results.md).
+Những phần 2.15.0 chưa kiểm chứng nằm trong [CHANGELOG](CHANGELOG.md). Kết quả nghiệm thu các bản trước: [2.14.2](specs/ds-03-acceptance-results.md), [2.14.0](specs/2.14.0-acceptance-results.md) và [2.13.0](specs/2.13.0-acceptance-results.md).
 
 - Máy quét văn phong báo dấu hiệu, chưa phải lỗi chắc chắn. Văn trang trọng hay dùng từ nối không tự động là văn AI; nhiều dấu hiệu dồn trong một đoạn mới đáng sửa.
 - Tệp Word khác yêu cầu của trường hay khoa: đưa tệp mẫu cho agent.
@@ -284,13 +326,13 @@ Mục này dành cho bản cài bằng `npx skills`. Đừng nhờ Codex chạy 
 
 Vẫn không được thì cài đè bằng lệnh cài ban đầu: `npx skills add trhlow/human-docs -g -a codex`. Không dùng được `npx` thì tải `humanize-writing.zip`, `docx-layout.zip` và `academic-thesis.zip` ở trang [Releases](https://github.com/trhlow/human-docs/releases/latest), giải nén đè lên ba thư mục cùng tên trong `%USERPROFILE%\.agents\skills\`, giữ ba thư mục nằm cạnh nhau.
 
-Kiểm tra đã lên bản 2.14.2, trong cùng cửa sổ Command Prompt:
+Kiểm tra bản cài đã có công cụ của dòng 2.15.0, trong cùng cửa sổ Command Prompt:
 
 ```
-findstr /c:"parent = not nested" "%USERPROFILE%\.agents\skills\docx-layout\scripts\word_style.py"
+dir /b "%USERPROFILE%\.agents\skills\humanize-writing\scripts\compare_text.py"
 ```
 
-Lệnh in ra một dòng là đã có bản mới. Không in gì thì vẫn là 2.14.0 hoặc cũ hơn.
+Nếu tìm thấy `compare_text.py`, bản cài đã có công cụ so nghĩa được bổ sung từ dòng phiên bản 2.15.0. Phép kiểm này không phân biệt bản thử với bản chính thức. Báo không tìm thấy tệp thì vẫn là 2.14.2 hoặc cũ hơn.
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
@@ -301,18 +343,26 @@ Cần Python 3, `python-docx`; `pymupdf` và `pyyaml` để chạy đủ như CI
 ```bash
 pip install python-docx pymupdf pyyaml
 python skills/humanize-writing/scripts/check.py --selftest
+python skills/humanize-writing/scripts/compare_text.py --selftest
 python skills/docx-layout/scripts/check_docx.py --selftest
+python skills/docx-layout/scripts/compare_docx.py --selftest
 python tests/docx-layout/lists.py
 python tests/docx-layout/formulas.py
+python tests/docx-layout/outline.py
+python tests/docx-layout/false_alarms.py
 python tests/docx-layout/nghiem_thu.py --selftest
 python tests/release/zip.py --selftest
 claude plugin validate --strict .
 ```
 
-| Bộ kiểm thử | Lệnh | Kết quả (28/12/2026, Python 3.13, python-docx 1.2.0) |
+| Bộ kiểm thử | Lệnh | Kết quả (30/12/2026, Python 3.13, python-docx 1.2.0) |
 |---|---|---|
 | Máy quét văn phong | `check.py --selftest` | `selftest ok` |
+| So nghĩa bản gốc với bản sửa | `compare_text.py --selftest` | `selftest ok` |
 | Máy quét tệp Word | `check_docx.py --selftest` | `selftest ok` |
+| So hai bản Word | `compare_docx.py --selftest` | `selftest ok` |
+| So dàn ý với mẫu | `outline.py` | `110/110 ca kiểm cấu trúc đạt.` |
+| Cảnh báo không được báo nhầm | `false_alarms.py` | `27/27 ca đạt` |
 | Danh sách, ca L01 đến L13 | `lists.py` | `14/14 ca đạt` |
 | Công thức, ca M01 đến M25 | `formulas.py` | `25/25 ca đạt` |
 | Bộ chấm phiên thử | `nghiem_thu.py --selftest` | `selftest ok: 4 lời giải đúng, 52 bản cố ý làm sai` |
@@ -326,10 +376,10 @@ claude plugin validate --strict .
 
 ```
 ├── .claude-plugin/          marketplace.json, plugin.json cho Claude Code
-├── .github/                 CI chạy selftest, mẫu issue "Đề xuất quy tắc"
+├── .github/                 CI chạy selftest, mẫu issue "Đề xuất quy tắc" và "Phản hồi sau khi dùng"
 ├── skills/
-│   ├── humanize-writing/    SKILL.md, scripts/check.py
-│   ├── docx-layout/         SKILL.md, references/, scripts/word_style.py, scripts/check_docx.py
+│   ├── humanize-writing/    SKILL.md, scripts/check.py, scripts/compare_text.py
+│   ├── docx-layout/         SKILL.md, references/, scripts/word_style.py, scripts/check_docx.py, scripts/compare_docx.py
 │   └── academic-thesis/     SKILL.md, references/
 ├── specs/                   đặc tả, kế hoạch và kết quả nghiệm thu
 ├── tests/                   dữ liệu giả, bộ chấm phiên thử, kiểm gói phát hành
@@ -361,7 +411,7 @@ Thông số của `thesis` lấy từ khảo sát 22 trường. `report` là m�
 
 ## Góp ý
 
-Thấy lỗi thì mở [issue](https://github.com/trhlow/human-docs/issues). Muốn sửa thông số hay thêm quy tắc cho báo cáo thì dùng mẫu "Đề xuất quy tắc", kèm văn bản gốc của quy định. Trước khi sửa code, đọc [AGENTS.md](AGENTS.md): quy tắc nguồn cho thông số và các lệnh kiểm tra nằm ở đó.
+Thấy lỗi thì mở [issue](https://github.com/trhlow/human-docs/issues). Dùng xong một báo cáo thì gửi [phản hồi mười câu](https://github.com/trhlow/human-docs/issues/new?template=phan_hoi.md); lỗi làm sai nội dung báo cáo là loại cần biết sớm nhất. Muốn sửa thông số hay thêm quy tắc cho báo cáo thì dùng mẫu "Đề xuất quy tắc", kèm văn bản gốc của quy định. Trước khi sửa code, đọc [AGENTS.md](AGENTS.md): quy tắc nguồn cho thông số và các lệnh kiểm tra nằm ở đó.
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 

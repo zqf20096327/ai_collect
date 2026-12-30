@@ -18,7 +18,8 @@
 
 <p>
   <a href="https://github.com/ZackO2o/Hy4.1-Flash-4x2080Ti/releases/tag/v1.5.2"><img src="https://img.shields.io/badge/Release-v1.5.2-00e5ff?style=for-the-badge" alt="Release v1.5.2"/></a>
-  <img src="https://img.shields.io/badge/CUDA-SM75_Turing-10d994?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA SM75"/>
+  <img src="https://img.shields.io/badge/NVIDIA_CUDA-4x_RTX_2080_Ti_SM75-10d994?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA SM75"/>
+  <a href="#amd-radeon-rx-7900-xtx-rdna-3-gfx1100-edition"><img src="https://img.shields.io/badge/AMD_ROCm_7.1-2%2F3%2F4x_RX_7900_XTX_gfx1100-ff3b5c?style=for-the-badge&logo=amd&logoColor=white" alt="AMD ROCm RDNA 3"/></a>
   <img src="https://img.shields.io/badge/Kernel_Audit-0_Spills_|_0_Warns-3898ff?style=for-the-badge" alt="0 Spills"/>
   <img src="https://img.shields.io/badge/Spec_Verify-TVD%3D0_Lossless-a878ff?style=for-the-badge" alt="TVD=0 Lossless"/>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-fbbc24?style=for-the-badge" alt="MITNC-1.0 License"/></a>
@@ -97,9 +98,9 @@ Everyone told you **2018 Turing GPUs are obsolete** for frontier MoE models with
 
 ---
 
-## Reference Hardware Configuration
+## Reference Hardware Configuration (NVIDIA Flagship CUDA Track)
 
-HuaTeng is co-designed for commodity dual-socket servers equipped with modded 22GB Turing GPUs:
+HuaTeng's flagship CUDA track is co-designed for commodity dual-socket servers equipped with modded 22GB Turing GPUs (for the dedicated **AMD ROCm 7.1 · 2/3/4× RX 7900 XTX** hardware & recipes, see the section directly below):
 
 | Component | Exact Reference Specification | Role in HuaTeng |
 | :--- | :--- | :--- |
@@ -146,6 +147,59 @@ HuaTeng is co-designed for commodity dual-socket servers equipped with modded 22
    - **Schema-Aware Strict Tool Arg Typing & 4-Path Drift Rescue**: Recovers drifted `<|调用|>`, mixed-width `<｜DSML｜>`, and `<tool_call>` emissions while preserving Windows backslashes, enforcing exact JSON schema types (`int`/`float`/`bool`/`object`/`array`), and cleaning `</think>` boundaries with **`0%` tag leakage**.
 
 > Deep-dive kernel and memory specifications: see [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+
+---
+
+## AMD Radeon RX 7900 XTX (RDNA 3 `gfx1100`) Edition
+
+> **Unified Dual-Platform Engine · Zero CUDA Regression**: HuaTeng now compiles natively on **AMD ROCm 7.1 (`-DHUATENG_USE_HIP=ON -DAMDGPU_TARGETS=gfx1100`)** with **RDNA 3 Hardware WMMA**, **Universal 2 / 3 / 4-GPU Tensor Parallelism**, **Dynamic Layered MoE VRAM / Pinned-DDR4 Tiering**, **Coherent PCIe 4.0 Spin-AllReduce**, and **Group-128 INT8 2× Compressed Prefill AllReduce** — all sharing one clean C++20 codebase without touching the NVIDIA `4× RTX 2080 Ti` flagship path.
+
+<div align="center">
+  <img src="./docs/images/amd_vs_nvidia_benchmarks.png" alt="HuaTeng Dual-Platform: AMD RX 7900 XTX vs NVIDIA RTX 2080 Ti Measured Benchmarks" width="100%"/>
+</div>
+
+### Side-by-Side Live Comparison: NVIDIA `4× RTX 2080 Ti` vs AMD `2× / 3× / 4× RX 7900 XTX`
+
+| Benchmark Workload | NVIDIA `4× RTX 2080 Ti 22GB` (CUDA SM75 · 41/41 VRAM · NVLink2) | AMD `3× RX 7900 XTX 24GB` (ROCm 7.1 · **33/41 VRAM** · PCIe 4.0) | AMD `2× RX 7900 XTX 24GB` (ROCm 7.1 · **20/41 VRAM** · PCIe 4.0) | AMD `4× RX 7900 XTX 24GB` (ROCm 7.1 · **41/41 VRAM** · *Projected*) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Total VRAM / MoE Split** | `88 GiB` · `41/41` VRAM (`0` spill) | `72 GiB` · **`33/41` VRAM + `8/41` DDR4** | `48 GiB` · **`20/41` VRAM + `21/41` DDR4** | `96 GiB` · **`41/41` VRAM (`0` spill)** |
+| **Baseline Decode (`M=1`, EN / ZH)** | `~65–72 tok/s` (no-spec) | **`49.9 / 50.3 tok/s`** (`53.5` Graph peak) | **`23.1 / 23.8 tok/s`** | *~75–88 tok/s* |
+| **Speculative Prose (`ZH / EN`, `TVD=0`)** | **`129.4 / 112.2 tok/s`** | **`52.5 – 59.4 tok/s`** (ZH) / `48.0` (EN) | **`29.8 tok/s`** (ZH) / **`27.0 tok/s`** (EN) | *~105 – 135+ tok/s* |
+| **Speculative Code Generation** | **`169.3 tok/s`** | **`68.8 – 74.4 tok/s`** | **`28.7 tok/s`** | *~140 – 175+ tok/s* |
+| **Speculative Code Refactor / Edit** | **`305.0 tok/s`** | **`142.1 tok/s`** (`6.54 tok/step`) | **`46.7 – 49.3 tok/s`** (`4.23 tok/step`) | *~260 – 310+ tok/s* |
+| **Continuous Batching `C=4` / `C=8`** | `~220+` / **`355.8 agg tok/s`** | **`93.8`** / **`122.1 agg tok/s`** | **`36.8`** / **`44.4 agg tok/s`** | *~210+ / ~300–360+ tok/s* |
+| **Vision AnyRes-ViT `256×256`** | `20.6 ms` ViT · `70.7` (32K MM) | **`38.7 – 41.4 ms`** ViT · **`49.8 – 53.5 tok/s`** | **`50.9 ms`** ViT · **`25.1 tok/s`** | *~38 ms ViT · ~80+ tok/s* |
+| **Cold Prefill `N=2048` / `N=4096`** | **`4,428 tok/s`** (`5,614` @ 81K) | **`1,309.7`** / **`1,415.1 tok/s`** | **`579.3`** / **`669.0 tok/s`** | *~3,200 – 3,800+ tok/s* |
+| **Warm SWA-Bridge `N=2048` / `N=4096`** | `103 ms` @ 82K L1-UVA | **`10,410 – 10,857`** / **`19,822.5 tok/s`** | **`3,938.1`** / **`7,846.9 tok/s`** | *~25,000+ tok/s* |
+| **Live HTTP Production Audit** | **100% PASS** (`v1.5.2`) | **12 / 12 PASS** (`18.6K` Needle `1,222 tok/s`) | **100% Bit-Exact `45813`/`54403`** | Plug & Play (`--tp 4`) |
+
+### AMD RDNA 3 Reference Hardware BOM & PCIe 4.0 Topology
+
+<div align="center">
+  <img src="./docs/images/amd_rdna3_architecture.png" alt="HuaTeng AMD RDNA 3 Hardware Topology and 2/3/4-GPU Recipes" width="100%"/>
+</div>
+
+| Component | AMD RDNA 3 Testbed Specification (Distinct from 2080 Ti Server) | Engineering Role |
+| :--- | :--- | :--- |
+| **GPUs** | **3× AMD Radeon RX 7900 XTX 24GB** (`72 GiB VRAM`, `gfx1100`, `960 GB/s` GDDR6; Slot 4 ready for `4×` / `96 GiB`) | Native Wave32 + Hardware WMMA (`735 TOPS INT8` / `369 TFLOPS FP16`), Dynamic 2/3/4-GPU MoE Tiering |
+| **PCIe Interconnect** | **3× Independent EPYC PCIe 4.0 x16 Root Complexes** (`16 GT/s`, **32 GiB Resizable BAR**, `GPU0/1` `350W` · `GPU2` `257W`) | Coherent 1-Barrier Host Spin-AR (`1.92 ms/step` decode, `6.4×` faster than Zen 2 P2P `4.37 GB/s`) + Group-128 INT8 2× Prefill AR |
+| **CPU & RAM** | **1× AMD EPYC 7K62** (`48C / 96T`, Single NUMA 0, `AVX2+FMA`) · **256 GB (`247 GiB`) 8-Ch ECC DDR4-2133** | `118.2 GiB` DDR4 Engram + Mapped Pinned DDR4 MoE slab (`27.96 GB/s/GPU`, `76–83 GB/s` agg) + 1M UVA KV |
+| **Uncensor Overlay** | **[`philbert440/Hy4.1-flash-Unchained-v5`](https://huggingface.co/philbert440/Hy4.1-flash-Unchained-v5)** (`792 MiB`, 16 exact BF16 writers `L10..L41`) | Folded into dense FP16 weights at load time (`0` extra VRAM, `0 ms` runtime overhead) |
+| **Software Stack** | **Ubuntu 24.04 LTS** · **ROCm `7.1.0`** (`hipcc`) · **CMake + Ninja** | Turnkey [`scripts/hw_tune_amd.sh`](./scripts/hw_tune_amd.sh) + [`scripts/start_huateng_amd.sh`](./scripts/start_huateng_amd.sh) |
+
+```bash
+# Build native ROCm 7.1 binary for AMD RDNA 3 (gfx1100)
+cmake -S . -B build_hip -G Ninja -DCMAKE_BUILD_TYPE=Release -DHUATENG_USE_HIP=ON -DAMDGPU_TARGETS=gfx1100
+cmake --build build_hip -j$(nproc)
+
+# Lock DPM=high (FCLK 2301 / MCLK 1249 MHz) & launch Recipe A (2-GPU), B (3-GPU), C (4-GPU), or auto:
+sudo ./scripts/hw_tune_amd.sh
+./scripts/start_huateng_amd.sh 3 /models/Hy4.1-flash-INT4 8080 1048576   # Recipe B: 3x RX 7900 XTX (33/41 VRAM)
+./scripts/start_huateng_amd.sh 2 /models/Hy4.1-flash-INT4 8080 1048576   # Recipe A: 2x RX 7900 XTX (20/41 VRAM)
+./scripts/start_huateng_amd.sh 4 /models/Hy4.1-flash-INT4 8080 1048576   # Recipe C: 4x RX 7900 XTX (41/41 VRAM)
+```
+
+> Full AMD engineering report, Zen 2 PCIe microbenchmarks, and recipe deep-dive: see **[docs/AMD_RDNA3_GUIDE.md](./docs/AMD_RDNA3_GUIDE.md)**.
 
 ---
 

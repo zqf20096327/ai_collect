@@ -16,8 +16,9 @@ Este es el repositorio público de cuadernos del libro, no la implementación de
 - **Ediciones:** F01–F12 conservan la edición revisada 1.1 (12/12/2026); las series autónomas desde F13
   tienen su propio contrato experimental y fecha. Consulta el [historial de cambios](CHANGELOG.md).
 - **Licencias:** MIT para código y scripts ([LICENSE](LICENSE)); texto y figuras originales, CC BY 4.0
-  ([licencia del libro](https://iaparagentecuriosa.com/licencia/)). Los datos de terceros conservan la
-  atribución y las condiciones declaradas por cada kit.
+  ([licencia del libro](https://iaparagentecuriosa.com/licencia/)). Consulta [LICENSING.md](LICENSING.md)
+  para el alcance común y los términos oficiales. Los datos de terceros conservan la atribución y las
+  condiciones declaradas por cada kit; los permisos anteriores no se revocan.
 
 ## Cómo abrir un cuaderno
 
@@ -391,5 +392,4 @@ Kit exacto y verificación SHA-256 en cada cuaderno. [Guía de prácticas](docs/
 
 - **Dos formas de modelar: generativos y discriminativos** — cap. 1 · 45 celdas · `numpy==2.5.5`, `scipy==1.18.1` ([abrir en Colab](https://colab.research.google.com/github/686f6c61/iaparagentecuriosa-notebooks/blob/main/Facs%C3%ADmil%2019/01-generativos-discriminativos.ipynb) · [descargar](https://raw.githubusercontent.com/686f6c61/iaparagentecuriosa-notebooks/main/Facs%C3%ADmil%2019/01-generativos-discriminativos.ipynb))
 - **Distribuciones conjuntas, marginales y condicionales** — cap. 2 · 46 celdas · `numpy==2.5.5`, `scipy==1.18.1` ([abrir en Colab](https://colab.research.google.com/github/686f6c61/iaparagentecuriosa-notebooks/blob/main/Facs%C3%ADmil%2019/02-conjuntas-condicionales.ipynb) · [descargar](https://raw.githubusercontent.com/686f6c61/iaparagentecuriosa-notebooks/main/Facs%C3%ADmil%2019/02-conjuntas-condicionales.ipynb))
-- **Verosimilitud, MLE, identificabilidad e información de Fisher** — cap. 3 · 45 celdas · `numpy==2.5.5`, `scipy==1.18.1` ([abrir en Colab](https://colab.research.google.com/github/686f6c61/iaparagentecuriosa-notebooks/blob/main/Facs%C3%ADmil%2019/03-verosimilitud-fisher.ipynb) · [descargar](https://raw.githubusercontent.com/686f6c61/iaparagentecuriosa-notebooks/main/Facs%C3%ADmil%2019/03-verosimilitud-fisher.ipynb))
-- **Familias exponenciales y estadísticos suficientes** — cap. 4 · 45 celdas · `numpy==2.5.5`, `scipy==1.18.
+- **Verosimilitud, MLE, identificabilidad e información de Fisher** — cap. 3 · 45 celdas · `numpy==2.5.5`, `scipy==1.18.1` ([abrir en Colab](https://colab.research.google.com/github/686f6c61/iaparagentecuriosa-notebooks/blob/main/Facs%C3%ADmil%2019/03-verosimilitud-fisher.ipynb) · [descargar](https://raw.githubusercontent.com/686f6c61/iaparagentecuriosa-notebooks/main/Facs%C3%ADmil%2019/03-verosimili

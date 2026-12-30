@@ -9,11 +9,11 @@
   <a href="https://github.com/stratum-org/stratum-open/actions/workflows/tests.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/stratum-org/stratum-open/tests.yml?branch=main&label=ci"></a>
   <a href="https://pypi.org/project/stratum-open/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/stratum-open?label=pypi"></a>
   <img alt="Status: early" src="https://img.shields.io/badge/status-early-orange">
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+  <a href="https://github.com/stratum-org/stratum-open/blob/main/LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-blue">
 </p>
 
-![Two inline comments from Stratum Open's checks on a pull request: couponkit-pro isn't on PyPI, and line 6 has what looks like an API key](docs/images/review.png)
+![Two inline comments from Stratum Open's checks on a pull request: couponkit-pro isn't on PyPI, and line 6 has what looks like an API key](https://raw.githubusercontent.com/stratum-org/stratum-open/main/docs/images/review.png)
 
 <sub>Two of the checks' comments on [a demo PR](https://github.com/stratum-org/stratum-demo/pull/2/files).</sub>
 
@@ -23,7 +23,7 @@ Maintainers now get pull requests faster than they can read them, many of them g
 
 ## What it does on each PR
 
-- **Checks that need no model** catch leaked secrets, risky workflow changes, and packages that don't exist: a typo, or a name an AI invented that someone could register. Together they caught 98 of 99 planted risks, with no false alarms on 184 merged Python PRs. [Every check](https://stratum-open.readthedocs.io/en/latest/checks.html)
+- **Checks that need no model** catch leaked secrets, risky workflow changes, and packages that don't exist: a typo, or a name an AI invented that someone could register. With Ruff's rules turned on, they caught 98 of 99 planted risks. There were no false alarms on 184 merged Python PRs. [Every check](https://stratum-open.readthedocs.io/en/latest/checks.html)
 - **A review by a model** says what the PR does and comments on the lines it thinks are wrong, with a fix you can commit. It misses bugs and is sometimes wrong, so [its numbers are published](#models).
 - **One triage label**, `ready`, `needs work`, `low effort` or `needs a maintainer`, with the reasons, and a queue of every open PR. Off until you turn it on. [How labels are picked](https://stratum-open.readthedocs.io/en/latest/triage.html)
 - **Notes from your git history**: files that keep breaking, and code only one person knows. [Project history](https://stratum-open.readthedocs.io/en/latest/project-history.html)
@@ -42,7 +42,7 @@ uvx stratum-open replay owner/repo
 
 ## Quick start: the GitHub Action
 
-1. Copy [examples/stratum.yml](examples/stratum.yml) to `.github/workflows/stratum.yml`.
+1. Copy [examples/stratum.yml](https://github.com/stratum-org/stratum-open/blob/main/examples/stratum.yml) to `.github/workflows/stratum.yml`.
 2. **On a public repo, allow its trigger.** GitHub blocks `pull_request_target` there by default, and then the workflow fails on every PR. [Here's how](https://stratum-open.readthedocs.io/en/latest/github-action.html#on-a-public-repo-allow-its-trigger).
 3. Optional: add your rules in `.stratum/policy.yml`. [Every key](https://stratum-open.readthedocs.io/en/latest/policy.html)
 
@@ -52,7 +52,7 @@ You can also run it [from the command line](https://stratum-open.readthedocs.io/
 
 ## Models
 
-These fit GitHub's free runner. The numbers come from 39 real PRs, each with one bug planted:
+These fit GitHub's free runner. The numbers come from 39 real PRs, each with one bug planted, all from Python projects. Other languages haven't been measured.
 
 | `ollama-model` | Policy setting | Bugs found | Wrong comments per clean PR | Time per PR |
 | --- | --- | --- | --- | --- |
@@ -61,9 +61,9 @@ These fit GitHub's free runner. The numbers come from 39 real PRs, each with one
 | `hf.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF:Q4_K_M` | `review.reasoning: off` | 3 of 39 | about 1.3 | about 0.7 min |
 | `qwen2.5-coder:7b` | | 1 of 39 | about 0.4 | about 2.5 min |
 
-Stratum sets these for each model by itself, with one exception: release 0.3.0 leaves `logic_pass` and `context_lines` off, so there `gpt-oss:20b` is the faster one [until you set them](https://stratum-open.readthedocs.io/en/latest/models.html#on-0-3-0-set-two-of-them-yourself).
+Stratum sets these for each model by itself, unless your policy file does. For the faster `gpt-oss:20b` review, [turn the last two off](https://stratum-open.readthedocs.io/en/latest/models.html#a-faster-review).
 
-On 20 cases kept back until the settings were chosen, the example's found 14 of 20 and the faster ones 5 of 20. Every figure, with its 95% interval, is on the [results page](benchmark/RESULTS.md). [Models](https://stratum-open.readthedocs.io/en/latest/models.html) says how to read them.
+On 20 cases kept back until the settings were chosen, the example's found 14 of 20 and the faster ones 5 of 20. Every figure, with its 95% interval, is on the [results page](https://github.com/stratum-org/stratum-open/blob/main/benchmark/RESULTS.md). [Models](https://stratum-open.readthedocs.io/en/latest/models.html) says how to read them.
 
 ## Documentation
 
@@ -75,7 +75,7 @@ On 20 cases kept back until the settings were chosen, the example's found 14 of 
 | **Other ways to run it** | [Command line and pre-commit](https://stratum-open.readthedocs.io/en/latest/cli.html) · [Coding agents](https://stratum-open.readthedocs.io/en/latest/coding-agents.html) · [GitHub App](https://stratum-open.readthedocs.io/en/latest/github-app.html) · [GitLab](https://stratum-open.readthedocs.io/en/latest/gitlab.html) |
 | **Look up** | [Policy file](https://stratum-open.readthedocs.io/en/latest/policy.html) · [Inputs and variables](https://stratum-open.readthedocs.io/en/latest/configuration.html) · [What's stored and sent](https://stratum-open.readthedocs.io/en/latest/data.html) · [Upgrading](https://stratum-open.readthedocs.io/en/latest/upgrading.html) |
 
-The docs describe `main`. Features that aren't in the 0.3.0 release are marked there.
+The docs describe `main`. Features that aren't in the 0.4.1 release are marked there.
 
 ## Status
 
@@ -85,6 +85,6 @@ Hosted Stratum runs the same engine as a service. [How the two fit together](htt
 
 ## License
 
-[GNU AGPL-3.0](LICENSE). Contributions are under the [CLA](CLA.md), which a bot asks you to sign on your first PR. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+[GNU AGPL-3.0](https://github.com/stratum-org/stratum-open/blob/main/LICENSE). Contributions are under the [CLA](https://github.com/stratum-org/stratum-open/blob/main/CLA.md), which a bot asks you to sign on your first PR. See [CONTRIBUTING.md](https://github.com/stratum-org/stratum-open/blob/main/CONTRIBUTING.md) and the [Code of Conduct](https://github.com/stratum-org/stratum-open/blob/main/CODE_OF_CONDUCT.md).
 
 Copyright © 2026 Anshul Patil.

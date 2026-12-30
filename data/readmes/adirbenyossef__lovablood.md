@@ -107,7 +107,7 @@ Every change goes through the compiler, the app's own tests, a test that presses
 |---|---|
 | **Claude Code** | The `claude` on your computer and its sign-in. No key. In Docker it needs a sign-in of its own, which the app helps with |
 | **Anthropic, OpenAI, Gemini, OpenRouter** | Your API key, from the environment or a private file |
-| **Local model** | Ollama or any OpenAI-compatible server. The model must support tools |
+| **Local model** | Ollama or any OpenAI-compatible server. The model must support tools, and Ollama needs a [context length of 32k](docs/studio.md#what-only-the-person-can-do) |
 
 **Your code.** Every app is an ordinary git repository. Export it, run `./build.sh`, and it works without Lovablood.
 

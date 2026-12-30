@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/social-preview.png" alt="AI Tools for Creators, with the last word made of colored pencils" width="800">
+
 # AI Tools for Creators
 
 A community list of AI skills, MCP servers, and workflow tools for content creators.
@@ -14,7 +16,7 @@ A community list of AI skills, MCP servers, and workflow tools for content creat
 ---
 
 
-Anyone can add to this list, including the people who make the tools. [Suggest a tool](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) or open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) lists the four things a submission needs.
+Anyone can add to this list, including the people who make the tools. [Suggest a tool](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml) or open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) lists the five things a submission needs.
 
 ✅ = tested: the maintainer has used it in real work. No mark means that hasn't been confirmed, not that something is wrong with the tool. Rows credited to [@conorbronsdon](https://github.com/conorbronsdon) are the maintainer's own projects.
 
@@ -87,6 +89,7 @@ MCP servers give AI agents access to real tools and data.
 | [gsc-mcp](https://github.com/conorbronsdon/gsc-mcp) | Google Search Console — search analytics, sitemap submission, URL inspection. Read tools work on a read-only scope; writes ask for the full one. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [yt-analytics-mcp](https://github.com/conorbronsdon/yt-analytics-mcp) | Owner-side YouTube Analytics — watch time, traffic sources, audience retention, geography, and playlist metrics, plus an episode-race tool that re-indexes videos to days-since-their-own-publish so a new episode compares against the last few at the same age. The owner-only half the Data API can't reach: no API key gets you retention or watch time. Nine tools, all reads, `channel==MINE` hardcoded. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | [Poptin MCP](https://github.com/Poptin-LTD/Poptin-MCP) | Draft email campaigns, pick an audience, and check popup and signup form results. Hosted; needs a Poptin account, which has a free plan. | [Poptin](https://github.com/Poptin-LTD) |
+| [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) | Ask questions about your YouTube channel and ad data once it is connected to Improvado. Hosted; needs a paid Improvado account, from [$100 a month](https://improvado.io/pricing). | [Improvado](https://improvado.io) |
 
 ### Productivity & Workspace
 
@@ -95,6 +98,8 @@ MCP servers give AI agents access to real tools and data.
 | [gws-mcp-server](https://github.com/conorbronsdon/gws-mcp-server) | Google Workspace access — 67 curated tools across Gmail, Calendar, Drive, Sheets, Docs, Slides, Tasks, and Contacts (61 enabled by default). Built on the official `gws` CLI. | [@conorbronsdon](https://github.com/conorbronsdon) |
 | ✅ [Omnigraph](https://github.com/ModernRelay/omnigraph) | Open-source graph database that gives your agents a shared, searchable memory, with a branch to review before changes go in. Includes an MCP server and an agent skill. Modern Relay, which makes it, sponsors the maintainer's podcast. | [@ModernRelay](https://github.com/ModernRelay) |
 | [tendmemory](https://github.com/conorbronsdon/tendmemory) | Agent memory that rereads its sources. Each memory is saved with where it came from. When your agent looks one up, the tool reads that place again and says whether it has changed since. Every memory has a review date and stops loading after it unless it is renewed. Runs on your computer with plain files and Git, from the command line or as an MCP server. Early alpha that installs from GitHub. | [@conorbronsdon](https://github.com/conorbronsdon) |
+| [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) | Shared rooms where your agents (Claude Code, Codex, Cursor and others) and people pass tasks, review work and vote on proposals. Use the hosted service or run a local server from its desktop app. Open source. | [@swswordholy-tech](https://github.com/swswordholy-tech) |
+| [ReMynd MCP](https://github.com/move37-com/remynd-mcp) | Let your agent search what was on your screen and said on your calls. Comes with the ReMynd app for Mac and Windows 11, which records both and stores them on your computer by default. Free plan. | [ReMynd](https://remyndai.com) |
 
 ### Social & Distribution
 
@@ -111,6 +116,7 @@ Publishing and scheduling across social platforms. Read the gating notes below b
 | ✅ [Typefully](https://typefully.com) | Hosted drafting and scheduling for X, LinkedIn, Threads, Bluesky, Mastodon, and Substack Notes, with an [official REST API, hosted MCP, and Agent Skill](https://typefully.com/ai-agents). Its OAuth connections live with the service, so the per-platform app-review gating below stops being your problem: an agent drafts through the API and your connected accounts publish on schedule. Planned drafts sit on the calendar inert until confirmed, which makes a clean review gate for agent-written copy, and media upload works over the API (tested with 15-25MB video clips). Publish volume is tier-gated. | [Typefully](https://typefully.com) |
 | [BulkPublish](https://www.bulkpublish.com) | Hosted scheduler for 15 social networks with an MCP server and an [open-source toolkit](https://github.com/bulkpublish/bulkpublish-ai-toolkit). Free plan for three accounts. | [@azeemkafridi](https://github.com/azeemkafridi) |
 | [postiz-mcp](https://github.com/solomonneas/postiz-mcp) | Connect an agent to your own Postiz instance to draft, schedule, and publish posts and read analytics. Writing and deleting are off until you turn them on. MIT. | [@solomonneas](https://github.com/solomonneas) |
+| [Overdrive Lab](https://overdrivelab.com/agents) | Draft posts in your brand's voice, approve and schedule them, then see how they did. Hosted; $24.99 a month per brand after a 7-day trial that needs a card. | [Overdrive Lab](https://overdrivelab.com) |
 
 **What actually gates you.** Posting is the last mile and the easy part. The work is upstream, and no scheduler removes it — self-hosted tools take your credentials, they don't lend you theirs:
 
@@ -138,6 +144,8 @@ Tools for visual, video, and audio production. The useful pattern is a handoff: 
 | ✅ [WhisperX](https://github.com/m-bain/whisperX) | Speech recognition with word-level timestamps, alignment, and speaker diarization. A practical bridge from recorded audio or video to clip manifests, caption timing, quote finding, and transcript-backed editing workflows. | [@m-bain](https://github.com/m-bain) |
 | [Valmera](https://valmera.io/ai-video-editor) | Edit footage you've already recorded by briefing an AI assistant through a hosted MCP server, then export an MP4. Trimming is free; AI editing needs a paid plan. | [Valmera](https://valmera.io) |
 | [FluidCut](https://github.com/kumard3/fluidcut-skill) | Agent skill that cuts retakes from a recording and adds captions, with an edit plan you can check before rendering. Mac only; needs Node 20+ and FFmpeg. Three looks are free, more are paid. | [@kumard3](https://github.com/kumard3) |
+| [Claude Motion MCP Starter](https://github.com/tengbot/claude-motion-mcp-starter) | Setup files that connect Claude or Cursor to NENE Video's hosted MCP server, which plans motion graphics and writes the code for them. Planning is free with no login; cloud renders need paid credits. | [@tengbot](https://github.com/tengbot) |
+| [Arkian](https://arkian.ai/) | Translate a script and get narration in each language as MP3 or WAV, through ChatGPT or Codex. It also localizes app text. Paid plans, with one small job free. | [Arkian](https://arkian.ai/) |
 
 ## Benchmarks & Evaluation
 
@@ -157,6 +165,8 @@ Standalone tools that run in the browser. No agent, no install.
 | [Kunavo ChatGPT Export to Markdown](https://kunavo.com/tools/chatgpt-export-to-markdown) | Turn a ChatGPT data export into Markdown, keeping only the version of a conversation you choose. Free. | [Kunavo](https://kunavo.com) |
 | [xdeCocoon](https://xdecocoon.com/en/) | Find X Articles that are gaining bookmarks, with AI summaries in English or Chinese and links to the originals. Free to browse. | [@AprogrammingEnthusiast](https://github.com/AprogrammingEnthusiast) |
 | [CreatorSkills](https://creatorskills.co) | Browser tools, prompts and downloadable AI skills for titles, thumbnails, show notes and newsletters. Most are free; some skills and AI apps are paid. | [@calebvbi](https://github.com/calebvbi) |
+| [TranscriptWorks](https://transcriptworks.com/auto-subtitle-generator) | Free subtitle generator with no sign-up. Drop in a video, fix any line, then save an SRT file or an MP4 with the captions burned in. | [TranscriptWorks](https://transcriptworks.com) |
+| [Music to Video AI](https://musictovideo.im/) | Turn a song into a music video. The beat visualizer is free and exports short clips; AI-generated scenes need paid credits. | [@tengbot](https://github.com/tengbot) |
 
 ## How to Use These
 
@@ -174,13 +184,31 @@ Skills in the agentskills.io format work with Cursor, Windsurf, Cline, OpenHands
 
 ### MCP Servers
 
-Each MCP server has its own install instructions. Generally:
+How you add a server depends on how it's published, so start with its README. Most work one of three ways. The commands below are for Claude Code; other apps take the same address or command in their own settings.
 
-1. Clone the repo
-2. `npm install && npm run build`
-3. Add the server to your Claude Code or Claude Desktop config
+**Hosted.** The server runs on the maker's side, so there is nothing to install. You add its web address, and some ask you to sign in or need an account. For example, chain-of-thought-podcast-mcp needs no login:
 
-See Anthropic's [MCP documentation](https://modelcontextprotocol.io/) for setup details.
+```bash
+claude mcp add --transport http chain-of-thought https://mcp.chainofthought.show/mcp
+```
+
+**Runs with `npx`.** The server is published on npm. `npx` downloads it and runs it on your computer, so you need [Node.js](https://nodejs.org) but no copy of the repo. For example, atproto-mcp reads public Bluesky data with no setup:
+
+```bash
+claude mcp add atproto -- npx -y atproto-mcp
+```
+
+**Clone and build.** The server isn't on npm, so you build it yourself and point your app at the result. For example, yt-analytics-mcp (its README also covers the Google sign-in it needs):
+
+```bash
+git clone https://github.com/conorbronsdon/yt-analytics-mcp.git
+cd yt-analytics-mcp
+npm ci
+npm run build
+claude mcp add yt-analytics -- node "$PWD/dist/index.js"
+```
+
+Run `claude mcp list` to check that a server connects, and `/mcp` inside Claude Code to sign in to one that asks. Some servers come with an app or use another installer, so follow the README when it differs. The [Claude Code MCP guide](https://code.claude.com/docs/en/mcp) covers the other options.
 
 ## Contributing
 
@@ -189,7 +217,7 @@ Built or found a tool that helps content creators, knowledge workers, or anyone 
 1. [Fill in the suggestion form](https://github.com/conorbronsdon/ai-tools-for-creators/issues/new?template=suggest-a-tool.yml)
 2. Or open a PR that adds one row to the right section
 
-A submission needs a working link, a clear fit with one section, a plain one-line description, and a note on your connection to the tool. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
+A submission needs a working link, a clear fit with one section, a plain one-line description, a note on your connection to the tool, and a star on this repo. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## About
 

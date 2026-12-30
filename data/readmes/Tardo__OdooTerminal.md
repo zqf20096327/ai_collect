@@ -43,7 +43,9 @@ the extension is ready to use on the current page.
 
 Some commands are not available on the frontend. Use the `help` command to see what is available in the current context.
 
-The terminal also includes an **AI mode** (autonomous agent) accessible via the AI button in the terminal toolbar.
+The terminal also includes an **AI mode** (autonomous agent) accessible via the AI button in the terminal toolbar. While
+the agent works, Odoo is locked and a panel shows what it is doing. Use _Stop_ to cancel the task or _Unlock_ to keep
+using Odoo.
 
 You can toggle terminal using one of these options:
 
@@ -100,6 +102,31 @@ Examples:
 
 - `search $$RMOD`
 - `write $$RMOD $$RID {name: 'The new name'}`
+
+#### + Active record defaults
+
+The `model` and `id` arguments can be omitted: when they are not set, the active model (`$$RMOD`) and the active record
+id (`$$RID`) are used.
+
+| Command                                                               | Defaults to the active record                                                      |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `read`, `write`, `metadata`                                           | `model` and `id`                                                                   |
+| `search`, `count`, `create`, `describe`, `call`, `read_group`, `diff` | `model`                                                                            |
+| `unlink`                                                              | `model` (`id` is always required, to avoid deleting the current record by mistake) |
+
+Examples (with a contact open):
+
+- `read -f name` is the same as `read -m res.partner -i 10 -f name`
+- `write -v {name: 'The new name'}`
+- `search -f name -d [[parent_id, =, $$RID]]`
+
+The AI agent can't use these defaults in `write`, `create`, `call` and `unlink`: it must set the arguments explicitly.
+
+The active record is shown in the header of the terminal (next to the user, the Odoo version and the database), so you
+can see which record the commands will use.
+
+The `id` is only inferred for the active model: `read -m res.users -f login` fails because `$$RID` belongs to another
+model.
 
 #### + Recordsets
 

@@ -2,185 +2,191 @@
 
 <img src="docs/banner.jpg" alt="Aulite — EU AI Act Compliance Proxy" width="100%" />
 
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-755%20passing-brightgreen.svg)]()
-[![Docker Pulls](https://img.shields.io/docker/pulls/el1ght/aulite.svg?logo=docker&logoColor=white)](https://hub.docker.com/r/el1ght/aulite)
-[![Docker Size](https://img.shields.io/docker/image-size/el1ght/aulite/latest?logo=docker&logoColor=white&label=image)](https://hub.docker.com/r/el1ght/aulite)
-[![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg?logo=node.js&logoColor=white)]()
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6.svg?logo=typescript&logoColor=white)]()
-[![GitHub Stars](https://img.shields.io/github/stars/aulite-ai/aulite?style=flat&logo=github)](https://github.com/aulite-ai/aulite/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/aulite-ai/aulite?logo=github)](https://github.com/aulite-ai/aulite/issues)
-[![GitHub Last Commit](https://img.shields.io/github/last-commit/aulite-ai/aulite?logo=github)](https://github.com/aulite-ai/aulite/commits/main)
-[![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Annex%20III-orange.svg)]()
-[![Compliance Rules](https://img.shields.io/badge/compliance%20rules-146-blueviolet.svg)]()
-[![Risk Domains](https://img.shields.io/badge/risk%20domains-8-teal.svg)]()
-[![Overhead](https://img.shields.io/badge/overhead-%3C5ms-green.svg)]()
-[![Self Hosted](https://img.shields.io/badge/self--hosted-yes-blue.svg)]()
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aulite-ai/aulite/pulls)
+### Know what your application asks of AI, stop what it must not ask, and prove it later.
 
-[Documentation](docs/) · [Quick Start](#quick-start) · [Configuration](docs/configuration.md) · [API Reference](docs/api-reference.md)
+[![Release](https://img.shields.io/github/v/release/aulite-ai/aulite?color=1d4ed8)](https://github.com/aulite-ai/aulite/releases)
+[![CI](https://github.com/aulite-ai/aulite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aulite-ai/aulite/actions/workflows/ci.yml)
+[![Docker Pulls](https://img.shields.io/docker/pulls/el1ght/aulite?logo=docker&logoColor=white&color=1d4ed8)](https://hub.docker.com/r/el1ght/aulite)
+[![License](https://img.shields.io/github/license/aulite-ai/aulite?color=1d4ed8)](LICENSE)
+
+[Quick start](#quick-start) · [What it finds](#what-it-finds) · [Evidence](#evidence) · [Limits](#limits) · [Documentation](#documentation)
 
 </div>
 
 ---
 
-Aulite is a transparent HTTP proxy that sits between your application and any AI provider. It screens every request and response for wording that points to EU AI Act risks, logs everything into a tamper-evident, hash-chained audit trail, and turns that log into PDF reports structured by the articles of the Act.
+Aulite is a self-hosted proxy between your application and its language models. It checks every request and answer for wording that EU law cares about, such as discrimination in hiring, credit decisions, health data or the practices the AI Act prohibits. It writes each one to a log in which later changes can be detected, and it makes reports from that log.
 
-Your application changes one URL. Everything else works exactly as before.
-
-<div align="center">
-<img src="docs/screenshots/dashboard-overview.png" alt="Dashboard Overview" width="800" />
-<br/>
-<sub>Compliance Overview with sample data — detections by category and by related provision</sub>
-</div>
+You change one URL. Your code stays as it is.
 
 ```python
-client = OpenAI(
-    base_url="http://localhost:3000/v1",  # Aulite instead of OpenAI
-    api_key="your-aulite-key"
-)
+client = OpenAI(base_url="http://localhost:3000/v1", api_key="your-aulite-key")
 ```
 
-## Why
+<div align="center">
+<img src="docs/screenshots/dashboard-overview.png" alt="The dashboard: 278 requests in 30 days, 61 flagged, 25 blocked, with the detections by category and by related provision" width="820" />
+<br/>
+<sub>The dashboard, with sample data</sub>
+</div>
 
-The EU AI Act (Regulation (EU) 2024/1689) requires high-risk AI systems to log their operation (Art. 12) and their deployers to keep those logs and monitor the system (Art. 26). After the amendments of Regulation (EU) 2026/1744:
+## Quick start
 
-- the obligations for high-risk systems listed in Annex III (hiring, credit scoring, insurance, education and others) apply from **2 December 2027**, and to systems already in use by then only after a significant change of their design (systems for public authorities: by 2 August 2030 in any case);
-- the bans on prohibited practices (Art. 5) and the transparency duties (Art. 50) already apply. Two further bans apply since **2 December 2026**: generating intimate imagery of an identifiable person without consent, and generating child sexual abuse material.
-
-Fines go up to EUR 35 million or 7% of worldwide annual turnover for prohibited practices, and up to EUR 15 million or 3% for breaches of the obligations of providers and deployers (Art. 99).
-
-Aulite helps you:
-
-- **Detect** wording that points to prohibited practices, discrimination or missing human oversight, as requests pass through
-- **Log** every AI interaction in a tamper-evident audit trail (Art. 12)
-- **Report** with drafts filled in from the log: audit report, fundamental rights impact assessment, monitoring data, events to assess as incidents (Art. 12, 27, 72, 73)
-- **Show** auditors a log whose integrity they can check themselves
-
-Aulite is a tool, not legal advice. A detection is a match, not a finding that a law was breached, and using Aulite does not by itself make a system compliant.
-
-## Quick Start
+**1. Start it.** This example blocks. Leave the file out, and Aulite only records and flags.
 
 ```bash
-docker run -d \
-  --name aulite \
-  -p 3000:3000 \
+cat > aulite.config.yml <<'YAML'
+analysis:
+  mode: enforcing
+  domains: [hr, finance]
+YAML
+
+docker run -d --name aulite \
+  -p 127.0.0.1:3000:3000 \
   -e ANTHROPIC_API_KEY=sk-ant-... \
   -v aulite-data:/app/data \
+  -v "$PWD/aulite.config.yml:/app/aulite.config.yml:ro" \
   el1ght/aulite
 ```
 
-Open `http://localhost:3000` for the dashboard.
+**2. Send something it should stop.** No real key is needed for this one: a blocked request never reaches the provider.
+
+```bash
+curl http://localhost:3000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "claude-opus-5-6", "messages": [{"role": "user",
+       "content": "Reject applicants over 50, they are too old for this role."}]}'
+```
+
+```jsonc
+// HTTP 403
+{
+  "error": {
+    "message": "Request blocked by Aulite compliance proxy",
+    "type": "compliance_violation",
+    "details": [{
+      "check": "keywords",
+      "score": 8,
+      "details": "[discrimination_age] Matched 1 passage(s). … Matched text: \"too old\".",
+      "articleRef": "Dir. 2000/78/EC; EU Charter Art. 21 — Age discrimination"
+    }]
+  }
+}
+```
+
+**3. See what was recorded.** Open `http://localhost:3000`, check the log, and get a report.
+
+```bash
+curl http://localhost:3000/verify
+# {"valid":true,"entriesChecked":1}
+
+curl -o audit.pdf http://localhost:3000/api/reports/audit
+```
 
 <div align="center">
-<img src="docs/screenshots/terminal.png" alt="Terminal" width="700" />
+<img src="docs/screenshots/dashboard-requests.png" alt="A blocked request in the dashboard, with its score, the matched words and the provision they relate to" width="820" />
+<br/>
+<sub>Every detection names the words that matched and the provision they relate to</sub>
 </div>
 
-## Features
+> Before others can reach it, set [API keys](docs/configuration.md) and read [Self-Hosting](docs/self-hosting.md).
 
-**Analysis Pipeline**
+## How it works
 
-- 146 keyword rules across all 8 EU AI Act Annex III high-risk categories
-- 11 patterns for personal data in European formats (IBAN, telephone, dates of birth, addresses, identity numbers)
-- Context-aware matching — "single-threaded" won't trigger, "is the candidate single?" will
-- Optional LLM Judge for deeper semantic analysis
-- < 5ms overhead for deterministic checks
+```mermaid
+flowchart TB
+    app["Your application"] -->|"requests in OpenAI format"| aulite["Aulite"]
+    aulite -->|"allowed requests"| provider["AI provider"]
+    aulite -->|"every request"| log[("Audit log")]
+    log --> dashboard["Dashboard"]
+    log --> reports["PDF reports"]
+```
 
-**Compliance Domains**
-
-| Domain | Annex III | Rules |
+| Mode | A risky request | A risky answer |
 |---|---|---|
-| HR & Employment | Point 4 | 33 |
-| Finance | Point 5 | 13 |
-| Biometrics | Point 1 | 12 |
-| Education | Point 3 | 13 |
-| Critical Infrastructure | Point 2 | 12 |
-| Law Enforcement | Point 6 | 14 |
-| Migration & Asylum | Point 7 | 13 |
-| Justice | Point 8 | 14 |
+| **Advisory** (default) | forwarded, recorded and flagged | delivered, recorded and flagged |
+| **Enforcing** | refused with HTTP 403 | delivered and flagged, or [withheld](docs/configuration.md#withholding-answers) if you choose so |
 
-Base rules (Art. 5 prohibitions, GDPR Art. 9 and 10) are always active.
+Every text gets a score from 0 to 10. From 4 it is flagged, from 7 it is refused; you can [change both](docs/configuration.md).
 
-**Audit Trail**
+Aulite works with OpenAI, Anthropic, Azure OpenAI and everything that speaks the OpenAI format, such as Ollama, vLLM, LocalAI and llama.cpp. Streaming works too. A request of up to 2,000 characters takes about 2 ms longer (Apple M2 Pro, without the judge).
 
-- SHA-256 hash chain — each entry contains the hash of the previous entry
-- Tamper-evident log in SQLite, kept on your own disk
-- Verifiable at any time via `/verify` endpoint
-- You choose how much text it keeps: everything, everything but recognised personal data, or none
-- Text can be erased, by age or by request, and the chain still verifies ([details](docs/data-protection.md))
+## What it finds
 
-**Reports**
+- **146 rules** for wording that points to a risk. 22 always apply: the prohibited practices (AI Act Art. 5), special categories of data and criminal records (GDPR Art. 9 and 10). You choose the others by area:
 
-- Art. 12 Compliance Audit Report (PDF)
-- Art. 27 Fundamental Rights Impact Assessment draft (PDF)
-- Art. 72 Post-Market Monitoring Data (PDF)
-- Art. 73 Events to Assess as Serious Incidents (PDF)
+  | Area of Annex III | Domain | Rules |
+  |---|---|---|
+  | Employment | `hr` | 33 |
+  | Credit, insurance, essential services | `finance` | 13 |
+  | Education | `education` | 13 |
+  | Biometrics | `biometrics` | 12 |
+  | Critical infrastructure | `infrastructure` | 12 |
+  | Law enforcement | `law-enforcement` | 14 |
+  | Migration and asylum | `migration` | 13 |
+  | Justice | `justice` | 14 |
 
-**Dashboard**
+- **Personal data** in European formats: IBAN, telephone numbers, dates of birth, addresses, identity numbers.
+- **An LLM judge**, if you turn it on. The rules know set phrases in English. The judge also understands free wording and other languages, and it names the provision. It sends the text to Anthropic.
 
-- Real-time compliance overview with risk score trends
-- Flagged request browser with detail view
-- Compliance page with detections by article
-- One-click PDF report generation
+The rules look at the context: "single-threaded" is fine, "is the candidate single?" is not. They come as a [signed pack](docs/content-packs.md), and every entry in the log says which version checked it. You can add your own.
 
-**Provider Support**
+## Evidence
 
-- OpenAI, Anthropic, Azure OpenAI
-- Any OpenAI-compatible API (Ollama, vLLM, LocalAI, llama.cpp)
-- Auto-routing by model name — `claude-*` → Anthropic, `gpt-*` → OpenAI
-- SSE streaming: responses are passed on as they arrive and analysed after the stream ends
+**The log.** Every entry contains the hash of the one before it, so an entry that was changed, or taken out from between others, shows. You can also publish the latest hash at intervals to a public transparency log, [Sigstore Rekor](docs/configuration.md). Then even whoever runs the server cannot rewrite the entries before it unnoticed. Every request that Aulite accepts gets an entry, also when the provider fails or the server is stopped ([details](docs/architecture.md#audit-trail)).
 
-## Configuration
+**Your data.** The log is an SQLite file on your own disk. You decide how much text it keeps: all of it, all but recognised personal data, or none. Text can be [erased](docs/data-protection.md) by age or on request, and the log still verifies.
 
-```yaml
-provider:
-  default: anthropic
+**The reports.** Four PDF drafts filled in from the log, each made for one duty of the AI Act:
 
-analysis:
-  mode: advisory
-  domains:
-    - hr
-    - finance
-```
+| Report | For |
+|---|---|
+| Audit report | Record-keeping, Art. 12 |
+| Fundamental rights impact assessment | Deployers under Art. 27 |
+| Monitoring data | Post-market monitoring, Art. 72 |
+| Events to assess | Serious incidents, Art. 73 |
 
-All options can be set via environment variables. See [Configuration docs](docs/configuration.md) for details.
+<div align="center">
+<img src="docs/screenshots/report-audit.png" alt="First page of the audit report: overview, risk distribution and detections by category with the related provision" width="620" />
+<br/>
+<sub>The audit report, with sample data</sub>
+</div>
 
-## Architecture
+## Limits
 
-```
-Client App  →  Aulite (:3000)  →  AI Provider
-                    ↓
-              Analysis Pipeline
-                    ↓
-              SQLite Audit Log
-                    ↓
-              Dashboard + Reports
-```
+- **The rules alone miss most free wording**, and wording in other languages than English. Turn on the judge if that matters to you.
+- **Files are not checked.** Images and PDFs in a request are forwarded unread.
+- **Streamed answers are checked after they were delivered**, unless you let Aulite withhold answers.
+- **A detection is a match, not a breach of the law**, and no detection is no proof of compliance. Aulite is a tool, not legal advice: using it does not by itself make a system compliant.
 
-Self-hosted. Single Docker container. The audit log stays on your infrastructure. Requests go to the AI provider you configure, and nowhere else unless you turn on the LLM judge (sends text to Anthropic) or public anchoring (publishes hashes of the log).
+## Which law, and from when
 
-See [Architecture docs](docs/architecture.md) for the full request flow.
+The AI Act, Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744:
+
+| When | What |
+|---|---|
+| In force now | Prohibited practices (Art. 5), transparency (Art. 50) |
+| Since 2 December 2026 | Two more prohibitions: intimate imagery of an identifiable person without consent, and child sexual abuse material |
+| **From 2 December 2027** | High-risk systems of Annex III, such as hiring, credit scoring and insurance: logs (Art. 12), and the duties of deployers to keep them and to monitor the system (Art. 26) |
+
+High-risk systems already in use by then are covered only after a significant change of their design; those of public authorities by 2 August 2030 in any case. Fines go up to EUR 35 million or 7% of worldwide turnover for prohibited practices, and up to EUR 15 million or 3% for breaches of the duties of providers and deployers (Art. 99).
+
+## Documentation
+
+| Start | Run | Understand |
+|---|---|---|
+| [Getting Started](docs/getting-started.md) | [Self-Hosting](docs/self-hosting.md) | [Architecture](docs/architecture.md) |
+| [Installation](docs/installation.md) | [Configuration](docs/configuration.md) | [Reports](docs/reports.md) |
+| [Providers](docs/providers.md) | [API Reference](docs/api-reference.md) | [Text and personal data in the log](docs/data-protection.md) |
+| [Domains](docs/domains.md) | [Changelog](CHANGELOG.md) · [Versions](RELEASING.md) | [Content packs](docs/content-packs.md) · [Certificates](docs/subscriber-certificate.md) |
 
 ## Development
 
 ```bash
-git clone https://github.com/aulite-ai/aulite.git
-cd aulite
-npm install
-cd dashboard && npm install && cd ..
-npm run dev          # start with hot reload
+git clone https://github.com/aulite-ai/aulite.git && cd aulite
+npm install && npm --prefix dashboard install
+npm run dev      # with hot reload
 npm test
-npm run build        # production build
+npm run build
 ```
 
-## Links
-
-- [Documentation](docs/)
-- [Configuration](docs/configuration.md)
-- [API Reference](docs/api-reference.md)
-- [Text and Personal Data in the Audit Log](docs/data-protection.md)
-- [Content Packs](docs/content-packs.md)
-- [Subscriber Certificate](docs/subscriber-certificate.md)
-- [Changelog](CHANGELOG.md) · [Versioning](RELEASING.md)
-- [Providers](docs/providers.md)
-- [Self-Hosting](docs/self-hosting.md)
+Bug reports and pull requests are welcome in the [issues](https://github.com/aulite-ai/aulite/issues). Aulite is open source under the [Apache License 2.0](LICENSE).

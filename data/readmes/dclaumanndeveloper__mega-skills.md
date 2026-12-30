@@ -1,6 +1,6 @@
 # mega-skills
 
-> **English first, Português abaixo.** A curated collection of skills for AI coding agents across security, architecture, data, development, delivery, operations, AI, education, content production and engineering management. Each skill is a `SKILL.md` that says when to use it, how to run the workflow and what to verify before delivering.
+> **English first, Português abaixo.** A curated collection of skills for AI coding agents across security, architecture, data, development, delivery, operations, AI, education, content production, paid marketing and engineering management. Each skill is a `SKILL.md` that says when to use it, how to run the workflow and what to verify before delivering.
 
 ## Overview
 
@@ -44,6 +44,7 @@ Not sure where to begin? Install a focused bundle of 11 to 12 skills instead of 
 | `ai-engineering` | RAG, agents, evaluation, guardrails | `python3 scripts/bundles.py ai-engineering` |
 | `data-analytics` | Pipelines, lineage, governance, analysis | `python3 scripts/bundles.py data-analytics` |
 | `content-and-media` | Video, audio, editorial, social | `python3 scripts/bundles.py content-and-media` |
+| `paid-marketing` | Paid ads, creative, landing pages, measurement | `python3 scripts/bundles.py paid-marketing` |
 
 Each command prints a ready-to-run `npx skills add` line; copy and run it.
 
@@ -85,7 +86,7 @@ Then install one bundle, or everything:
 /plugin install mega-skills@mega-skills
 ```
 
-Bundle plugins are named `mega-skills-<bundle>` (`security`, `backend-and-data`, `architecture`, `delivery`, `operations`, `ai-engineering`, `data-analytics`, `content-and-media`). `.claude-plugin/marketplace.json` is generated from `bundles/bundles.json` with `python3 scripts/bundles.py --write-marketplace`, and CI fails if they drift apart.
+Bundle plugins are named `mega-skills-<bundle>` (`security`, `backend-and-data`, `architecture`, `delivery`, `operations`, `ai-engineering`, `data-analytics`, `content-and-media`, `paid-marketing`). `.claude-plugin/marketplace.json` is generated from `bundles/bundles.json` with `python3 scripts/bundles.py --write-marketplace`, and CI fails if they drift apart.
 
 ## License
 
@@ -95,7 +96,7 @@ Bundle plugins are named `mega-skills-<bundle>` (`security`, `backend-and-data`,
 
 ## Português
 
-Coleção de skills em português para agentes de IA. Os fluxos cobrem engenharia de software, segurança, bancos de dados, infraestrutura, operação, machine learning, produção de conteúdo e gestão de engenharia.
+Coleção de skills em português para agentes de IA. Os fluxos cobrem engenharia de software, segurança, bancos de dados, infraestrutura, operação, machine learning, produção de conteúdo, marketing digital e gestão de engenharia.
 
 Cada skill fica em `skills/<nome>/` com `SKILL.md` (inglês) e `SKILL.pt-BR.md` (português) e define quando usar o fluxo, como executá-lo e o que verificar antes de entregar. Você pode usar uma skill isoladamente ou encadear várias no mesmo projeto.
 
@@ -195,14 +196,15 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | Segurança | 51 |
 | Arquitetura | 40 |
 | Dados | 51 |
-| Desenvolvimento | 136 |
+| Desenvolvimento | 138 |
 | Entrega e CI/CD | 14 |
 | Operação e desempenho | 31 |
 | IA e agentes | 32 |
 | Educação e treinamento | 14 |
 | Produção de conteúdo e mídia | 144 |
+| Marketing Digital e Tráfego Pago | 10 |
 | Produto e gestão de engenharia | 12 |
-| **Total do repositório** | **525** |
+| **Total do repositório** | **537** |
 
 ### Segurança
 
@@ -435,6 +437,8 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | [`shell-scripting-and-automation`](skills/shell-scripting-and-automation/SKILL.md) | Escreve e reforça scripts de shell: aspas, erros, portabilidade, idempotência e testes. |
 | [`technical-debt-assessment-and-prioritization`](skills/technical-debt-assessment-and-prioritization/SKILL.md) | Identifica, mede e prioriza dívida técnica e define um plano de pagamento justificado. |
 | [`custom-linter-and-static-analysis`](skills/custom-linter-and-static-analysis/SKILL.md) | Cria regras de análise estática com AST, diagnósticos de arquitetura, correções automáticas e testes de regressão. |
+| [`toolchain-and-version-manager-development`](skills/toolchain-and-version-manager-development/SKILL.md) | Cria gerenciadores de versões de ferramentas com seleção por projeto, isolamento e instalação offline. |
+| [`package-registry-development`](skills/package-registry-development/SKILL.md) | Cria registros de pacotes públicos e privados com publicação assinada, versões imutáveis e acesso por organização. |
 | [`package-manager-development`](skills/package-manager-development/SKILL.md) | Cria gerenciadores de pacotes com resolução transitiva, lockfile, verificação de integridade e instalação offline. |
 | [`incremental-compilation-and-cache`](skills/incremental-compilation-and-cache/SKILL.md) | Implementa compilação incremental com cache persistente, grafo de dependências e recompilação seletiva por módulo. |
 | [`compiler-backend-and-native-codegen`](skills/compiler-backend-and-native-codegen/SKILL.md) | Gera Assembly, objetos e executáveis nativos a partir da IR com validação de ABI e compilação cruzada. |
@@ -716,7 +720,4 @@ Para definir o estilo de escrita, use [brand-voice-and-editorial-style](skills/b
 | [`digital-collections-and-iiif-publishing`](skills/digital-collections-and-iiif-publishing/SKILL.md) | Digitaliza acervos culturais, cataloga objetos com Dublin Core e integra OCR e HTR à busca em visualizadores IIIF. |
 | [`web-content-archiving-and-preservation`](skills/web-content-archiving-and-preservation/SKILL.md) | Preserva versões de publicações web em WARC e WACZ, verifica integridade e testa a reprodução offline. |
 | [`cms-content-migration-and-validation`](skills/cms-content-migration-and-validation/SKILL.md) | Migra acervos entre CMS em lotes retomáveis e compara conteúdo, mídias, permissões, metadados e URLs entre origem e destino. |
-| [`content-freshness-and-decay-audit`](skills/content-freshness-and-decay-audit/SKILL.md) | Audita acervos publicados, verifica informações desatualizadas e quedas de tráfego e prioriza revisões e consolidações. |
-| [`content-syndication-and-feed-management`](skills/content-syndication-and-feed-management/SKILL.md) | Gera e audita feeds RSS, Atom e JSON Feed com atualização incremental, cache HTTP, notificações WebSub e monitoramento. |
-| [`editorial-corrections-and-retractions`](skills/editorial-corrections-and-retractions/SKILL.md) | Coordena erratas e retratações após a publicação, rastreia republicações e verifica correções por canal. |
-| [`editorial-governance-and-release-management`](skills/editorial-governance-and-release-managem
+| [`content-freshness-and-decay-audit`](skills/content-freshness-and-decay-audit/SKILL.md) | Audita acervos publicados, ve

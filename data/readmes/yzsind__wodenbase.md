@@ -38,13 +38,13 @@ indexes alongside native vector search.
 [23.83× speedup on 22 TPC-H-derived queries](#mysql-performance-comparison) ·
 [2.39× pgvector throughput at 32 GiB](#vector-retrieval)
 
-**[Download wodenbase 1.2.0](#quick-start)** · Released December 27, 2026 ·
-[Release notes and upgrade checks](docs/release-notes-1.2.0.md) ·
+**[Download wodenbase 1.2.1](#quick-start)** · Released December 30, 2026 ·
+[Release notes](docs/release-notes-1.2.1.md) ·
 [Docker](#docker) · [Build from source](#build-from-source)
 
 ## Quick Start
 
-Download [wodenbase 1.2.0](https://github.com/yzsind/wodenbase/releases/tag/v1.2.0).
+Download [wodenbase 1.2.1](https://github.com/yzsind/wodenbase/releases/tag/v1.2.1).
 Packages include `wodenbase`, `wodenbase-cli`, `wodenbase-backup`, `wodenbase_replication` and license
 materials. Linux packages include the systemd installer. Windows packages include
 the native service installer. Verify downloads with `SHA256SUMS`.
@@ -53,12 +53,12 @@ GitHub and the China download acceleration links provide identical files.
 
 | Platform | GitHub | China download acceleration |
 | --- | --- | --- |
-| macOS Apple Silicon | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-macos-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-macos-arm64.tar.gz) |
-| Linux x86_64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-linux-x86_64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-linux-x86_64.tar.gz) |
-| Linux ARM64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-linux-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-linux-arm64.tar.gz) |
-| Windows x64 | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-windows-x86_64.zip) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-windows-x86_64.zip) |
-| Build information | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-build-info.json) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-build-info.json) |
-| SHA-256 checksums | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/SHA256SUMS) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/SHA256SUMS) |
+| macOS Apple Silicon | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.1/wodenbase-1.2.1-macos-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.1/wodenbase-1.2.1-macos-arm64.tar.gz) |
+| Linux x86_64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.1/wodenbase-1.2.1-linux-x86_64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.1/wodenbase-1.2.1-linux-x86_64.tar.gz) |
+| Linux ARM64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.1/wodenbase-1.2.1-linux-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.1/wodenbase-1.2.1-linux-arm64.tar.gz) |
+| Windows x64 | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.1/wodenbase-1.2.1-windows-x86_64.zip) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.1/wodenbase-1.2.1-windows-x86_64.zip) |
+| Build information | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.1/wodenbase-1.2.1-build-info.json) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.1/wodenbase-1.2.1-build-info.json) |
+| SHA-256 checksums | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.1/SHA256SUMS) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.1/SHA256SUMS) |
 
 ### Run a downloaded binary
 
@@ -149,7 +149,7 @@ client. Cargo uses the repository's pinned Rust 1.95.0 toolchain from
 for platform details.
 
 ```bash
-git clone --branch v1.2.0 https://github.com/yzsind/wodenbase.git wodenbase
+git clone --branch v1.2.1 https://github.com/yzsind/wodenbase.git wodenbase
 cd wodenbase
 cargo build --release --locked --bin wodenbase
 

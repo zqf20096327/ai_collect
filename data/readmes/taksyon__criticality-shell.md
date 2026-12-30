@@ -84,8 +84,9 @@ Each area links to its section of the [manual](docs/manual.md).
 ### The bar
 
 - **Control-room bar** on any edge, one column or two, with the entries
-  you pick; a right click on it opens its menu, with its settings. Tucked
-  into the frame, it takes turns with the drawer on its edge.
+  you pick; a right click on it opens its menu, with its settings and
+  EDIT BAR: its size, edge, entries and their order, changed on the spot.
+  Tucked into the frame, it takes turns with the drawer on its edge.
   ([manual](docs/manual.md#whats-on-the-bar))
 - **A frame that stays dark** until a tool in it wants looking at.
   ([manual](docs/manual.md#frame-tools))
@@ -218,7 +219,8 @@ flicker of bad signal before they lock on.
   keeps itself: a terminal's, or the other laptop's through a synced
   `~/.claude`, opened with what was said and carried on in their folder;
   a tab carried on elsewhere is filled in with what was said there. Its turns carry on through a
-  restart of the shell. The header reads how much of the plan's week
+  restart of the shell. `crit-remote` has the assistant of another machine
+  in a terminal, over ssh: read it, write to it, give it leave. The header reads how much of the plan's week
   (and five hours) is used, coloured by whether it will last at your pace.
   ([manual](docs/manual.md#assistant))
 - **Level gauges**: volume and brightness (a backlight, or a desktop's monitors over DDC/CI) as rod tracks.
@@ -257,7 +259,8 @@ flicker of bad signal before they lock on.
   on all your machines, by themselves and with their pictures through a
   folder Syncthing shares, or on a SYNC key through a file in a git repo
   you keep ([manual](docs/manual.md#shift-log-sync)).
-- **Fuel handling**: a dual-pane file manager with vim keys, undo, the
+- **Fuel handling**: a dual-pane file manager with vim keys, files dragged
+  into the folder they are dropped on, a box drawn round several, undo, the
   trash, a menu bar, a terminal docked below (Open VTY here, in the menu,
   puts it in that folder), a preview of the picture,
   video or PDF (page by page) under the cursor, a search inside files that opens each
@@ -284,7 +287,8 @@ flicker of bad signal before they lock on.
   pointer or the cursor (functions, types, constants and the keywords of
   a dozen languages, QML and its JavaScript included, with or without a
   server) and cards over it for the words in its own code, a Markdown
-  file laid out in place of its text or beside it, Vim's keys or
+  file laid out in place of its text or beside it, pictures shown in tabs of
+  their own (an SVG as text or drawn), Vim's keys or
   your own nvim, in a window, on a bench beside the assistant plate or
   beside the conversation in the assistant's window, right-click menus
   on the text and the file tree (which folds away), F12 or Ctrl+click to a definition and
@@ -393,7 +397,7 @@ flicker of bad signal before they lock on.
   kept while you set the handles, CUT spans marked in the middle and pull
   the two sides together, with undo, turn the sound down, and be what sound files open in) and more.
   ([manual](docs/manual.md#tool-rack))
-- **Freeze-frame screenshots**, with a darkroom to retouch them, fullscreen or in a window (a zoom tool to mark small things, a line that says its length and a stick ruler to lay on the shot, text boxes that wrap and stay editable, an eraser for whole marks and one that rubs out only what it passes over, a colour picker with a lens round the pointer, a right-click menu to duplicate, copy, paste and straighten marks, save to a folder and name of your choosing).
+- **Freeze-frame screenshots**, with a darkroom to retouch them, fullscreen or in a window (a zoom tool to mark small things, a line that says its length and a stick ruler to lay on the shot, text boxes that wrap and stay editable, an eraser for whole marks and one that rubs out only what it passes over, a colour picker with a lens round the pointer, colours typed as hex or RGB, a right-click menu to duplicate, copy, paste and straighten marks, save to a folder and name of your choosing).
   ([manual](docs/manual.md#screenshots))
 - **Screen recorder**, with desktop audio and the mic: the screen, a region,
   or one window picked in the switcher (through the screen-share portal).

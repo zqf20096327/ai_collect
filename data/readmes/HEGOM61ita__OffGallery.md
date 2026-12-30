@@ -50,6 +50,9 @@
 
 | Data | Cosa | Note |
 |------|------|------|
+| 30 dic 2026 | **Foto spostate, disco nuovo, foto cancellate (v1.0.67)** | Se rinomini una cartella, la sposti o cambi disco, "Riassegna…" (tasto destro in Gallery su una foto NO FILE, NO PATH o NO DISK) aggiorna il percorso di tutte le foto mancanti di quella cartella o di quel disco, senza rielaborare. In Ricerca "Verifica archivio…" trova le foto che non sono più sul disco, divise per causa, e le mostra in Gallery. L'elaborazione non cambia più da sola il percorso delle foto già in archivio trovate in un'altra cartella, in nessuna delle tre modalità: lo segnala e decidi tu. [Come si fa](https://offgallery.app/USER_MANUAL_IT.html#gall-riassegna). |
+| 29 dic 2026 | **Punteggio estetico affidabile, foto doppie, Ricerca (v1.0.66)** | Il punteggio estetico usa ora i pesi addestrati di LAION: la stessa foto prende sempre lo stesso voto. Prima il voto cambiava a ogni avvio del programma, quindi quelli già in archivio vanno ricalcolati. L'ordine "Score composito" pesa davvero estetica (70%) e tecnica (30%). Rielaborare un JPEG cambiato dopo l'importazione non crea più una seconda voce in archivio. Con più modelli attivi alcune foto potevano restare senza embedding: corretto. Nella Ricerca "Reset" azzera anche luogo, coordinate e cartelle, e le ricerche salvate ricordano le cartelle scelte. |
+| 28 dic 2026 | **Tag AI, specie e luogo leggibili da tutti i programmi (v1.0.65)** | Tag AI, specie e luogo vengono scritti come fanno Lightroom e darktable (linee guida MWG): ramo intero in `lr:hierarchicalSubject` e ogni livello anche in `dc:subject`. Prima "Leggi metadati da file" di Lightroom li scartava. Quando il file rientra in OffGallery non diventano tag dell'utente. Nei JPEG/TIFF che hanno già il blocco IPTC, parole chiave, titolo e descrizione IPTC vengono aggiornati insieme a XMP. Corretta la sincronizzazione della Gallery, che falliva con le descrizioni a più righe. Opzione per tenerli solo nell'albero nella scheda Export. |
 | 27 dic 2026 | **Alberi di parole chiave e dati delle altre app (v1.0.64)** | Gli alberi di parole chiave di Lightroom, darktable e digiKam (es. `Luoghi\|Italia\|Verona`) vengono importati interi, mostrati come Luoghi › Italia › Verona, trovati cercando un livello qualsiasi e riscritti nel file come albero; un ramo cancellato in OffGallery non ricompare. Prima l'elaborazione li spezzava in parole sciolte e "Esporta DB → XMP" li toglieva dal file. Quando scrive un XMP, OffGallery modifica solo i suoi sei campi: la cronologia di darktable e i namespace sconosciuti non vengono più persi. |
 | 26 dic 2026 | **Ritocchi a installer e app (v1.0.63)** | Nella scheda Processing le descrizioni dei plugin seguono la lingua dell'interfaccia. L'installer chiede almeno 20 GB liberi (25 con i tag automatici), come indicato nella documentazione. Su Linux le voci del menu applicazioni hanno la descrizione nella lingua scelta. Il file di istruzioni nella cartella `plugins/` è stato riscritto (italiano e inglese) con le indicazioni corrette. |
 | 26 dic 2026 | **Installer e Manager in inglese (v1.0.62)** | La prima schermata di `OffGallerySetup` (Windows e Linux) chiede la lingua: italiano o inglese. Installer e OffGallery Manager seguono la scelta, che si può cambiare dal pulsante 🌐; scegliendo l'inglese anche OffGallery parte in inglese (interfaccia, testi AI e ricerche). Su Mac lo script inglese fa lo stesso. |
@@ -70,6 +73,8 @@ Storico completo nelle [**Discussions**](https://github.com/HEGOM61ita/OffGaller
 ## Perché OffGallery?
 
 Sei un fotografo che vuole catalogare migliaia di immagini RAW senza affidarle a servizi cloud? Vuoi cercare le tue foto con linguaggio naturale ("tramonto con montagne") mantenendo tutto sul tuo PC? **OffGallery è la risposta.**
+
+In cinque video brevi: [come funziona OffGallery](https://offgallery.app/video/).
 
 ### Caratteristiche Principali
 
@@ -142,6 +147,7 @@ OffGallery offre ricerca semantica, analisi immagini con più modelli AI, workfl
 | **Ricerca Semantica** | Linguaggio naturale, traduzione automatica offline, cursore di soglia |
 | **Ricerca per Tag** | Fuzzy matching case-insensitive, ricerche salvate |
 | **Filtri Avanzati** | Camera, obiettivo, ISO, diaframma, tempo, data, rating, score, colore |
+| **Foto spostate o mancanti** | Verifica dell'archivio, percorso riassegnato a tutta la cartella o a tutto il disco senza rielaborare |
 | **Analisi AI** | CLIP · DINOv2 · BioCLIP2 · LLM Vision · Score Estetico · Score Tecnico · Geotag |
 | **Device per-modello** | Ogni modello AI assegnabile a GPU o CPU individualmente; auto-ottimizzazione con budget VRAM e rilevamento LLM |
 | **Workflow Lightroom** | Import `.lrcat` · Import XMP con alberi di parole chiave · Export XMP gerarchico · Copia con struttura |
@@ -393,6 +399,8 @@ OffGallery è progettato con la privacy come principio fondamentale:
 
 Questo progetto è in sviluppo attivo. Tutte le funzionalità e migliorie sono aggiunte gradualmente senza una roadmap pubblica.
 
+**Da studiare per il futuro** (senza data): riconoscimento dei volti.
+
 ---
 
 ## Contributi e Feedback
@@ -520,6 +528,8 @@ Il testo completo di ogni licenza è disponibile nel file [`THIRD_PARTY.md`](THI
 
 A photographer's tool to catalog thousands of RAW images without sending them to any cloud service. Search your photos with natural language ("sunset over mountains") while keeping everything on your own machine.
 
+See it in [five short videos](https://offgallery.app/en/videos/).
+
 ### Key Features
 
 | Feature | Description |
@@ -587,6 +597,7 @@ OffGallery provides semantic search, multi-model AI image analysis, full Lightro
 | **Semantic Search** | Natural language, automatic offline translation, threshold slider |
 | **Tag Search** | Case-insensitive fuzzy matching, saved searches |
 | **Advanced Filters** | Camera, lens, ISO, aperture, shutter, date, rating, score, colour |
+| **Moved or missing photos** | Archive check, path reassigned for a whole folder or drive with nothing to reprocess |
 | **AI Analysis** | CLIP · DINOv2 · BioCLIP2 · LLM Vision · Aesthetic Score · Technical Score · Geotag |
 | **Per-model device** | Each AI model individually assignable to GPU or CPU; auto-optimization with VRAM budget and LLM detection |
 | **Lightroom Workflow** | `.lrcat` import · XMP import with keyword trees · Hierarchical XMP export · Structured copy |
@@ -689,6 +700,9 @@ The wizard installs everything automatically: Miniconda, Python environment, lib
 
 | Date | What | Notes |
 |------|------|-------|
+| 30 Dec 2026 | **Moved photos, new drive, deleted photos (v1.0.67)** | If you rename a folder, move it or change drive, "Reassign…" (right-click in Gallery on a NO FILE, NO PATH or NO DISK photo) updates the path of all the missing photos of that folder or drive, with nothing to reprocess. In Search, "Check archive…" finds the photos that are no longer on disk, grouped by cause, and shows them in Gallery. Processing no longer changes the path of photos already in the archive when it finds them in another folder, in any of the three modes: it tells you, and you decide. [How to do it](https://offgallery.app/USER_MANUAL_EN.html#gall-reassign). |
+| 29 Dec 2026 | **Reliable aesthetic score, duplicate entries, Search (v1.0.66)** | The aesthetic score now uses LAION's trained weights: the same photo always gets the same score. Before, the score changed every time the program started, so the ones already in your archive need to be recalculated. The "Composite score" order now really weighs aesthetics (70%) and technique (30%). Reprocessing a JPEG that changed after import no longer creates a second entry in the archive. With several models active, some photos could end up without embeddings: fixed. In Search, "Reset" also clears place, coordinates and folders, and saved searches remember the chosen folders. |
+| 28 Dec 2026 | **AI tags, species and place readable by any program (v1.0.65)** | AI tags, species and place are written the way Lightroom and darktable do (MWG guidelines): whole branch in `lr:hierarchicalSubject` and every level in `dc:subject` too. Before, Lightroom's "Read Metadata from File" dropped them. When the file comes back into OffGallery they do not become user tags. In JPEG/TIFF files that already have an IPTC block, IPTC keywords, title and description are updated together with XMP. Fixed Gallery sync, which failed on multi-line descriptions. An option in the Export tab keeps them in the tree only. |
 | 27 Dec 2026 | **Keyword trees and other apps' data (v1.0.64)** | Keyword trees from Lightroom, darktable and digiKam (e.g. `Places\|Italy\|Verona`) are imported whole, shown as Places › Italy › Verona, found by searching any level and written back to the file as a tree; a branch deleted in OffGallery does not come back. Before, processing split them into loose words and "Export DB → XMP" removed them from the file. When it writes an XMP, OffGallery changes only its six fields: darktable history and unknown namespaces are no longer lost. |
 | 26 Dec 2026 | **Installer and app touch-ups (v1.0.63)** | In the Processing tab the plugin descriptions follow the interface language. The installer asks for at least 20 GB free (25 with automatic tags), as the documentation says. On Linux the application menu entries have their description in the chosen language. The instructions file in the `plugins/` folder has been rewritten (Italian and English) with the correct steps. |
 | 26 Dec 2026 | **Installer and Manager in English (v1.0.62)** | The first screen of `OffGallerySetup` (Windows and Linux) asks for the language: Italian or English. The installer and OffGallery Manager follow the choice, which you can change with the 🌐 button; choosing English also makes OffGallery start in English (interface, AI texts and searches). On Mac the English script does the same. |
@@ -788,6 +802,14 @@ OffGallery is built with privacy as a core principle:
 - **Frozen repository**: Models are hosted on a controlled repository (`HEGOM/OffGallery-models`) to guarantee version stability and compatibility
 - **Local storage**: SQLite database + binary embeddings on your disk
 - **No API keys**: No accounts or subscriptions required
+
+---
+
+## Roadmap
+
+This project is in active development. Features are added gradually, without a public roadmap.
+
+**To study for the future** (no date): face recognition.
 
 ---
 

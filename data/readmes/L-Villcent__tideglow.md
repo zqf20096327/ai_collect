@@ -105,6 +105,41 @@ const [years, total] = [Array.from({ length: 11 }, (_, i) => i + ''), Array.from
 
 Where none of these fits, the model draws its own with SVG and the same controls. You can add [components of your own](packages/ui/README.md#options), too.
 
+## Real photos
+
+The model writes a name, and a real photo of it appears, with its source below. A press on it shows the author and the licence.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/L-Villcent/tideglow/raw/media/photos-dark.webp">
+    <img src="https://github.com/L-Villcent/tideglow/raw/media/photos-light.webp" width="860" alt="Three photos side by side: Belém Tower, a yellow tram in Lisbon, a plate of custard tarts. Below each one its name and its source.">
+  </picture>
+  <br><sub>Photos: <a href="https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg">Alvesgaspar</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Lisbon-Day3-1_(34184431096).jpg">Ajay Suresh</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Pasteis_de_Belem.jpg">Mon Œil</a> (CC BY 2.0)</sub>
+</p>
+
+**Photos are off until you turn them on**, in two places:
+
+```ts
+import { wikimediaPictures } from '@tideglow/ui/pictures'
+
+getPrompt({ locale: 'en', pictures: true })                    // tell the model
+createUI({ findPicture: wikimediaPictures(), /* … */ })        // find the photos
+```
+
+**The source is yours to choose.** The one included looks in Wikipedia and Wikimedia Commons: no key, free licences only, so hardly any film posters or book covers. For your own library, a photo service or an image search, write the function yourself:
+
+```ts
+const findPicture = async ({ query, en }) => {
+  const photo = await searchMyPhotos(query || en)
+  return photo && { src: photo.url, credit: { name: 'My library', author: photo.author } }
+}
+```
+
+- Return `null` if nothing fits, and the place for the photo folds up.
+- `src` is an address that allows CORS, or a `Blob`.
+- The names of the photos go to the source you chose. The one included sends nothing else of the conversation.
+- Where browsers cannot reach Wikimedia, [your server can fetch the photos](packages/ui/README.md#photos).
+
 ## Light on its own
 
 `@tideglow/light` has no dependencies and knows nothing about models. It fills the message box, stands low while people wait, and rises with plain text and any HTML.
@@ -126,14 +161,15 @@ People who ask their system for less motion get plain fades. More in [packages/l
 
 ## Is it safe to run what a model writes?
 
-The code never touches your page. It runs in a JavaScript engine compiled to WebAssembly, inside a worker, inside a sandboxed frame: no network, no storage, no access to the page. It can only describe what to draw, and that is checked against a list. Links, copying and sending need a real press by a person. [More about this](packages/ui/README.md#is-it-safe-to-run-what-a-model-writes)
+The code never touches your page. It runs in a JavaScript engine compiled to WebAssembly, inside a worker, inside a sandboxed frame: no network, no storage, no access to the page. The one thing that leaves is the name of a photo, if you turned photos on. It can only describe what to draw, and that is checked against a list. Links, copying and sending need a real press by a person. [More about this](packages/ui/README.md#is-it-safe-to-run-what-a-model-writes)
 
 ## Size and browsers
 
 | File | Size | Gzipped |
 |---|---|---|
 | `@tideglow/light` | 64 KB | 25 KB |
-| `@tideglow/ui` | 519 KB | 137 KB |
+| `@tideglow/ui` | 520 KB | 138 KB |
+| Its photo finder, if you use it | 7 KB | 3 KB |
 | Its engine, loaded with the first interface | 1.2 MB | 404 KB |
 
 Checked in Chrome and Edge, and at phone size with touch in Chrome's device emulation. Firefox, Safari and real phones have not been checked yet.

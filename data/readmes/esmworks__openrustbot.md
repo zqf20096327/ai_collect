@@ -148,7 +148,7 @@ every command are in [Installing the server](docs/install.md).
 
 ```sh
 docker compose -f docker/compose.yaml up -d
-docker compose -f docker/compose.yaml exec openrustbot cat /data/access-key
+docker compose -f docker/compose.yaml exec openrustbot openrustbot-server access-key
 ```
 
 The second line prints the key the desktop app asks for. Signing the agents in, Dokploy and what the image changes
@@ -166,6 +166,8 @@ are in [Installing the server](docs/install.md#running-the-server-in-docker).
 | [What a bot can reach](docs/sandbox.md) | Its folders or the whole computer, and the sandboxes that keep the server's data closed |
 | [Chat apps](docs/chat-apps.md) | Telegram, Slack, Discord, Microsoft Teams and WhatsApp |
 | [Outlook](docs/outlook.md) | Connecting a Microsoft account's mail and calendar |
+| [Team files](docs/team-files.md) | Making a team of bots from a file, and what the file holds |
+| [GitHub](docs/github.md) | Connecting with a code or a token, from the apps or a terminal |
 | [People, phones and accounts](docs/people.md) | Pairing a phone, inviting people, sharing bots, the account service |
 | [Backups](docs/backups.md) | One password-sealed archive of the data folder |
 

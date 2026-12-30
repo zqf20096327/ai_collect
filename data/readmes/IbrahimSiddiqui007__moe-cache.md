@@ -1,117 +1,100 @@
-<h1 align="center">moe-cache</h1>
-<p align="center"><b>Run Mixture-of-Experts models bigger than your RAM with llama.cpp: the experts you use stay in RAM, the rest is read from your SSD.</b></p>
+<h1 align="center">njae</h1>
+<p align="center"><b>Run Mixture-of-Experts models bigger than your RAM with llama.cpp.</b><br>The experts you use stay in RAM; the rest is read from your SSD.</p>
+<p align="center"><sub>njae was called moe-cache before v0.4.0: the <code>moe-cache</code> command and every <code>MOE_CACHE_*</code> setting still work.</sub></p>
 <p align="center">
-<img alt="status" src="https://img.shields.io/badge/status-v0.3.10.6-blue">
+<img alt="status" src="https://img.shields.io/badge/status-v0.4.0-blue">
 <img alt="license" src="https://img.shields.io/badge/license-MIT-blue">
-<img alt="platform" src="https://img.shields.io/badge/platform-Linux%20%2B%20Windows%20(experimental)-lightgrey">
-<img alt="llama.cpp" src="https://img.shields.io/badge/llama.cpp-b12969%20(ggml%201.1)%20bundled%2C%20CI%20tested-green">
+<img alt="platform" src="https://img.shields.io/badge/platform-Linux%20%2B%20Windows-lightgrey">
+<img alt="llama.cpp" src="https://img.shields.io/badge/llama.cpp-b13565%20(ggml%201.3)%20bundled%2C%20CI%20checked-green">
 <a href="https://ko-fi.com/ibrumm"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-support%20this%20project-ff5e5b?logo=ko-fi&logoColor=white"></a>
 </p>
 
-<p align="center"><a href="docs/results/results-current.md"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="docs/results/benchmark-card-dark.png">
-<img alt="Benchmark card: Inkling 2 Mini prompt and decode speed at 64k, v0.3.9.2 against the v0.3.10 release candidate 2ba11ca9, on our test PC; catalogue models with no speed figure claimed" src="docs/results/benchmark-card.png" width="860">
-</picture></a><br>
-<sub>All figures on our test PC (Ryzen 9 7950X, RX 9070 XT 16 GB, 32 GB RAM, Windows, Vulkan), two runs per arm, a forecast. Method and caveats: <a href="docs/results/results-current.md">current results</a>.</sub></p>
+<p align="center"><a href="docs/results/results-current.md"><b>Benchmark card and current results</b></a><br>
+<sub>The one speed figure we claim for v0.4.0 is Inkling 2 Mini at 64k on our test PC (Ryzen 9 7950X, RX 9070 XT 16 GB, 32 GB RAM, Windows, Vulkan), two runs of one setting, drafting off. Method and caveats: <a href="docs/results/results-current.md">current results</a>.</sub></p>
+
+## How it works
+
+```mermaid
+flowchart LR
+    SSD[("Model file on your SSD<br/>60-120 GB")] -- "experts the model uses often" --> RAM["RAM cache<br/>(njae)"]
+    SSD -. "rare experts, read when needed" .-> LS
+    RAM --> LS["llama-server<br/>(plain llama.cpp + GPU)"]
+    LS --> YOU["Chat page, OpenAI API,<br/>coding agents"]
+```
+
+A MoE model uses only a few experts per token. Plain llama.cpp leaves a file bigger than RAM to the operating system, which keeps dropping weights and reading them again; njae keeps the used experts in RAM and reads only the rest.
 
 ## Quick start
 
-**Windows 11** (PowerShell; needs Python 3.8 or newer, no admin rights):
+**Windows 11** (PowerShell, Python 3.8+, no admin rights):
 
 ```powershell
-# 1. Install
 irm https://github.com/IbrahimSiddiqui007/moe-cache/releases/latest/download/install.ps1 | iex
-# 2. In a new terminal: checks this PC, suggests a model that fits, downloads it after you say yes, starts the server
-moe-cache launch
-# 3. Chat at http://localhost:8080 (launch starts in chat mode). For coding agents start it with  moe-cache launch --agent  instead:
-#    it offers to connect the agents it finds; or connect one yourself while that server runs:
-moe-cache connect opencode --write
+njae launch    # new terminal: checks this PC, offers a model, starts it
 ```
 
-**Linux** (needs Python 3.8 or newer, no root):
+**Linux** (Python 3.8+, no root):
 
 ```bash
-# 1. Install
 curl -fsSL https://github.com/IbrahimSiddiqui007/moe-cache/releases/latest/download/install.sh -o install.sh && sh install.sh
-# 2. In a new terminal: checks this PC, suggests a model that fits, downloads it after you say yes, starts the server
-moe-cache launch
-# 3. Chat at http://localhost:8080 (launch starts in chat mode). For coding agents start it with  moe-cache launch --agent  instead:
-#    it offers to connect the agents it finds; or connect one yourself while that server runs:
-moe-cache connect opencode --write
+njae launch    # new terminal: checks this PC, offers a model, starts it
 ```
 
-- **Checked download:** the installers check the release's SHA256 file and its build attestation with the GitHub CLI (`gh`); without a working `gh` they stop and say what was not checked.
-- **Other ways:** the zip / tarball by hand, the control page, your own llama.cpp (CUDA, ROCm), and uninstalling: [install guide](docs/guides/install.md).
-- **Agents** (Hermes, OpenCode, Claude Code, Codex CLI, Aider and more): [agents guide](docs/guides/agents.md); `connect codex --write` needs Python 3.11 or newer.
-- **Desktop flickers** while a long prompt runs? Reserve GPU memory with `--gpu-margin GiB` on `moe-cache server` (or `pick`; `launch` does not take it), or tick **Leave room for me** on the control page.
+`launch` downloads a model only after you say yes. Then chat at **http://localhost:8080**. For a coding agent: `njae launch --agent`, then `njae connect opencode --write`.
 
-## What it is
-
-- **A plugin for llama.cpp's `llama-server`.** MoE models use only a few experts per token. When the file is bigger than your RAM, plain llama.cpp leaves it to the operating system, which keeps dropping weights and reading them from the disk again; moe-cache keeps the experts the model actually uses in RAM and reads only the rest.
-- **For 60-120 GB models on a normal PC**: 32 GB RAM, a fast SSD, a graphics card optional (AMD, NVIDIA or Intel).
-- **A launcher that plans from your machine**: it measures RAM, GPU and disk at start, picks the placement, context and batch, and prints where each pick came from (`moe-cache launch --dry-run` shows its steps, and the server command when the model is already on this PC; `moe-cache server --dry-run` shows the placement plan).
-- **Plain llama.cpp when that is better**: a model that fits in RAM with its experts on the card, one that nearly fits the GPU, or a dense model runs on plain llama-server.
-- **No fork**: the kits bundle llama.cpp b12969 built from the official source plus a small patch set (`patches/llama.cpp`), two error-path fixes with no switch (0093, 0094: they change only what happens when the GPU runs out of memory) and the rest off until their switch is set (the Windows launcher sets one by default, patch 0097); with no switch set it answers as the official build ([how that is checked](docs/reference/exactness.md#the-kits-patched-llamacpp)), and moe-cache also works with the official build.
-- **Same math, honest defaults**: with the same settings the plugin answers as plain llama.cpp (two exceptions in v0.3.10.2: long prompts on NVIDIA cards, also with `--exact`, and models whose experts carry per-expert scales, for example Inkling 2 Mini, where v0.3.10.3 turns the affected paths off: [known issues](docs/reference/known-issues.md)). `--exact` turns our answer-changing defaults off; for a strict match also turn MTP off, set the KV type and fix the layer split and `-ub` on both sides ([exactness](docs/reference/exactness.md)). The defaults are not token-identical (long-prompt mode, model-card sampling, the Inkling plan): [what changes answers](docs/reference/configuration.md#modes-that-change-tokens-on-by-default-when-measured-as-a-win---exact-turns-all-off).
-- **Chat page, OpenAI-compatible API, coding agents.** Windows 11 and Linux. Free (MIT), no account, no telemetry ([privacy](docs/reference/security.md#privacy-what-moe-cache-sends-and-stores)).
+- **Checked download**: the installers always check the SHA256 file; they also check the build attestation when the GitHub CLI `gh` is there and working, and say which check ran. Without `gh` they install on the SHA256 check alone (it finds a damaged download; a release changed by someone with access to it would not be caught, and the output says so); `--require-attestation` (`-RequireAttestation` on Windows) refuses unless the attestation was verified. A check that ran and failed always stops the install.
+- **More**: [every install option](docs/guides/install.md) · [agents](docs/guides/agents.md) · desktop flickers during a long prompt? `--gpu-margin GiB` or **Leave room for me** on the control page.
 
 ## Is it for you?
 
-| You have | moe-cache? |
+| You have | njae? |
 |---|---|
-| A MoE model bigger than your RAM (e.g. a 76 GB file, 32 GB RAM) and an SSD | **Yes**, this is what it is for |
-| A MoE model that fits in RAM and on your graphics card | Plain llama.cpp is as good or better; the launcher runs it for you |
-| A dense (non-MoE) model | Nothing to cache: the launcher starts plain llama-server |
-| Models on a hard disk, not an SSD | Not recommended: experts are read from the drive while it answers (`pick` warns and prefers models that fit in RAM there; not measured on a hard disk) |
-| A Mac | Not supported ([why](docs/guides/faq.md#does-it-run-on-a-mac)) |
+| ✅ A MoE model **bigger than your RAM** (e.g. a 76 GB file, 32 GB RAM) and an SSD | **Yes**, this is what it is for |
+| ➖ A MoE model that fits in RAM and on your graphics card | Plain llama.cpp is as good or better; the launcher runs it for you |
+| ➖ A dense (non-MoE) model | Nothing to cache: the launcher starts plain llama-server |
+| ⚠️ Models on a hard disk | Not recommended (not measured on a hard disk) |
+| ❌ A Mac | Not supported ([why](docs/guides/faq.md#does-it-run-on-a-mac)) |
 
-More: [FAQ](docs/guides/faq.md), [which model for your PC](docs/reference/models.md).
+## What you get
 
-## What's new in v0.3.10.x
+- 🧠 **A plugin for llama.cpp's `llama-server`**, no fork: the kits bundle the official llama.cpp b13565 plus a small patch set, off unless switched on ([how it is checked](docs/reference/exactness.md#the-kits-patched-llamacpp)).
+- 🖥️ **A launcher that plans from your machine**: RAM, GPU and disk measured at start; `--dry-run` prints every pick and where it came from.
+- 🎯 **Same math, honest defaults**: with the same settings the plugin answers as plain llama.cpp, with one exception ([known issues](docs/reference/known-issues.md)): Inkling 2 Mini, same meaning, not bit-exact. (On NVIDIA cards with the CUDA backend, the first token's probabilities of a long prompt could differ from plain llama.cpp's in v0.3.10.2; whether the text changed was not checked. Fixed in v0.4.0: checked on one laptop with an NVIDIA card, one run; Vulkan not checked.) Against plain llama.cpp at the same settings the mean KL is 0.0041 (UD-Q2_K_XL, the expert executor on) and 0.0036 (UD-IQ4_XS, which the executor does not run); plain llama.cpp against itself gives 0.000001, and 0.0042-0.0045 when only `-ub` changes (on our test laptop: RTX 4060 Laptop GPU 8 GB, Linux, Vulkan, llama.cpp b13565, quality-gate KL run of 3 windows of 512 tokens at `-b 8 -ub 8`, all experts on the CPU, the long-prompt GPU block off; [details](docs/reference/exactness.md#what-the-same-means)). `--exact` turns our answer-changing defaults off; for a strict match also turn MTP off, set the KV type and fix the layer split and `-ub` on both sides ([exactness](docs/reference/exactness.md)). The defaults are not token-identical (long-prompt mode, model-card sampling, the Inkling plan): [what changes answers](docs/reference/configuration.md#modes-that-change-tokens-on-by-default-when-measured-as-a-win---exact-turns-all-off).
+- 💬 **Chat page, OpenAI-compatible API, coding agents** on Windows 11 and Linux. MIT, no account, no telemetry ([privacy](docs/reference/security.md#privacy-what-njae-sends-and-stores)).
 
-- **Inkling 2 runs on plain llama-server** up to 128k where the plan fits: Inkling 2 Mini read prompts 2.5× faster at 64k than on v0.3.9.2 (on our test PC, measured on release candidate 2ba11ca9, a forecast), uses a little more memory (peak RAM 15.9 → 16.1 GiB, +263 MiB; GPU 11.6 → 12.3 GiB, +729 MiB; same runs), and answers can differ. <!-- claim:v0310-inkling-mini-64k -->
-- **Windows: a lower RAM peak while loading** a model bigger than RAM, and `update --apply` works again (Linux checked; Windows not run).
-- **v0.3.10.1 and v0.3.10.2 are fix releases** (unit tests only, no speed claim): downloads never replace a file of yours, `launch` / `pick` fetch catalogue files themselves, `--mmproj` is checked, plugin GPU-block fixes.
+<p align="center"><img alt="The control page: chats and the model list with the launcher's reason on the left, a chat in the middle, live numbers and the server command on the right" src="docs/img/gui-3pane-desktop.png" width="860"><br>
+<sub>The control page (<code>njae</code>, then <a href="docs/guides/gui.md">the GUI guide</a>). Screenshot of a 1B test model (Granite 3.1 1B-A400M) on a laptop, speed figures blurred: not a speed claim.</sub></p>
 
-Details: [release notes v0.3.10.2](docs/releases/RELEASE_NOTES_v0.3.10.2.md), [v0.3.10.1](docs/releases/RELEASE_NOTES_v0.3.10.1.md), [v0.3.10](docs/releases/RELEASE_NOTES_v0.3.10.md). Every change and earlier version: [CHANGELOG](CHANGELOG.md).
+## What's new in v0.4.0
+
+- 🧭 **The floor**: the launcher holds the plugin's plan to plain llama.cpp's placement (plus the room the plugin's long-prompt GPU block needs); `--no-floor` turns it off. Not measured against plain llama.cpp yet: no speed claim rests on it.
+- 🛑 **MTP drafting is off by default** (since 2026-12-28, a wrong-output guard: different or stuck answers in our check); `--mtp` turns it on. The scheduler hand-over is on by default only on an AMD RX 9000 series card (RDNA4) on Windows with the normal KV cache.
+- 🧩 **Long prompts on a nearly full card** run in token slices when a long-prompt GPU block does not fit its room. The output head of a dense model that does not fit the GPU stays in RAM by default (`--head-cpu`). A far edit in a long conversation is no longer read again from the start on models with recurrent or window layers.
+- 🪟 **Windows**: the kit carries its own Python (tested in Windows CI with no Python on the PATH); the launcher stops on Ctrl+Break like on Ctrl+C.
+- 📦 **`njae ingest DIR`** converts and quantizes a Hugging Face safetensors folder on the first run and reuses the result.
+- 🔧 **Bug fixes**: the first-token probabilities of long prompts on CUDA, per-expert scales (also in v0.3.10.3), the control page, on-demand, the spill watch on machines with more than one GPU, the Windows kit and more. Every row, with its scope, is in the [CHANGELOG](CHANGELOG.md); what is still open is in [known issues](docs/reference/known-issues.md).
+
+This release includes v0.3.10.3 to v0.3.10.6 (v0.3.10.5 was tagged but never published; its change is in the v0.3.10.6 notes): [release notes v0.3.10.6](docs/releases/RELEASE_NOTES_v0.3.10.6.md), [v0.3.10.4](docs/releases/RELEASE_NOTES_v0.3.10.4.md), [v0.3.10.3](docs/releases/RELEASE_NOTES_v0.3.10.3.md) · [CHANGELOG](CHANGELOG.md)
 
 ## Results
 
-| What | v0.3.9.2 | v0.3.10 (release candidate 2ba11ca9) | Note |
-|---|---|---|---|
-| Inkling 2 Mini UD-IQ4_XS, 64k, prompt | 305 tok/s | 775 tok/s | on our test PC, A B B A, two runs per arm <!-- claim:v0310-inkling-mini-64k --> |
-| Inkling 2 Mini UD-IQ4_XS, 64k, decode | 35.5 tok/s | 36.0 tok/s | on our test PC, same runs: about the same (+1 %) <!-- claim:v0310-inkling-mini-64k --> |
-| Inkling 2 Mini at 128k | | | in the [release notes v0.3.10](docs/releases/RELEASE_NOTES_v0.3.10.md), not paired |
-| Every other model | | | no speed figure claimed in this release |
-| Against plain llama.cpp | | | no claim in this release |
+| Inkling 2 Mini UD-IQ4_XS, 64k, long conversation script (46 turns), drafting off | v0.4.0 kit b86ac94c | |
+|---|---|---|
+| Prompt reading | 685 tok/s | on our test PC, mean of two runs (695 and 675) <!-- claim:2026-12-29_pc_4e2592 --> |
+| Answering (decode) | 43.0 tok/s | on our test PC, the same two runs (43.4 and 42.6) <!-- claim:2026-12-29_pc_4e2592 --> |
+| Peak RAM / GPU memory | 9.8 / 13.0 GiB | same runs: process RAM peaks of 10061 and 10071 MiB, GPU memory peaks of 13285 and 13286 MiB (record only, no claim cell) |
 
-Method, quality (Inkling answers are not exact) and the older tables: [current results](docs/results/results-current.md). Where it does not help and every known issue: [known issues](docs/reference/known-issues.md).
+These figures are with drafting off: our own speed tests run without it. Drafting is also off by default in v0.4.0: MTP drafting is off (see above), and prompt n-gram drafting is on by default only for dense, non-recurrent models, so a MoE model such as Inkling 2 Mini runs without drafting unless you pass `--ngram` (or `--mtp`); neither was measured in these runs. No figure against the release before or against plain llama.cpp is claimed in v0.4.0, and no other speed figure. Method and quality: [current results](docs/results/results-current.md) · where it does not help: [known issues](docs/reference/known-issues.md).
 
 ## Documentation
 
-| Page | What is in it |
-|---|---|
-| [Install](docs/guides/install.md), [Windows](docs/guides/windows.md), [set up with an AI agent](docs/guides/ai-setup.md) | every install option, the kit, the page file |
-| [Models](docs/reference/models.md) | which model and file for your machine |
-| [Coding agents](docs/guides/agents.md), [control page](docs/guides/gui.md) | agents, on-demand start, the browser app |
-| [Configuration](docs/reference/configuration.md) | options, environment variables, what the defaults change, auto-tune |
-| [How it works](docs/reference/how-it-works.md), [exactness](docs/reference/exactness.md) | the cache and the plugin; how "same tokens as stock" is checked |
-| [Known issues](docs/reference/known-issues.md), [hardware and limits](docs/reference/platforms.md), [troubleshooting](docs/guides/troubleshooting.md), [FAQ](docs/guides/faq.md) | what is tested where, and what to do when something is off |
-| [Current results](docs/results/results-current.md), [conversation benchmark](docs/reference/conversation-bench.md) | this release's figures and how they are measured |
-| [Older results](docs/results/archive/results-windows-desktop.md) (Windows desktop), [old Linux laptop results](docs/results/archive/results-old-laptop.md) | earlier builds, not v0.3.10 numbers |
-| [CHANGELOG](CHANGELOG.md), [release paragraphs moved from this page](docs/releases/whats-new-history.md), [roadmap](docs/reference/roadmap.md), [security and privacy](docs/reference/security.md) | history and plans |
+| Start here | Reference | When something is off |
+|---|---|---|
+| [Install](docs/guides/install.md) · [Build from source](docs/guides/build-from-source.md) · [AI-agent setup](docs/guides/ai-setup.md) | [Models](docs/reference/models.md) · [Configuration](docs/reference/configuration.md) · [How it works](docs/reference/how-it-works.md) | [Troubleshooting](docs/guides/troubleshooting.md) · [Known issues](docs/reference/known-issues.md) · [FAQ](docs/guides/faq.md) |
+| [Coding agents](docs/guides/agents.md) · [Control page](docs/guides/gui.md) | [Exactness](docs/reference/exactness.md) · [Hardware and limits](docs/reference/platforms.md) · [Results](docs/results/results-current.md) | [Security and privacy](docs/reference/security.md) · [Older releases](https://github.com/IbrahimSiddiqui007/moe-cache/releases) · [All docs](docs/README.md) |
 
-## Support
+## Support, credits, license
 
-moe-cache is built and tested in my spare time on my own machines. If it saves you a RAM upgrade, you can support it on [Ko-fi](https://ko-fi.com/ibrumm).
-
-## Acknowledgements
-
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) and ggml (MIT, Copyright The ggml authors): moe-cache is a plugin for their backend interface, and it runs their CPU kernels unchanged.
-
-## License
-
-- moe-cache is MIT-licensed, see [LICENSE](LICENSE).
-- `third_party/ggml/` contains interface headers copied from ggml / llama.cpp (MIT, Copyright The ggml authors). Their license text is kept in `third_party/ggml/LICENSE`.
-- moe-cache does not include any model weights. Models you run with it keep their own licenses.
-- Product and model names (Qwen, gpt-oss, DeepSeek, Granite, Hunyuan, KAT-Coder and others) belong to their respective holders and are used only to say what was tested.
+- Built and tested in my spare time on my own machines. If it saves you a RAM upgrade: [Ko-fi](https://ko-fi.com/ibrumm).
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) and ggml (MIT, Copyright The ggml authors): njae is a plugin for their backend interface and runs their CPU kernels unchanged. `third_party/ggml/` holds their interface headers with their license.
+- njae is [MIT](LICENSE). It includes no model weights; models keep their own licenses. Product and model names belong to their holders and are used only to say what was tested.

@@ -27,7 +27,6 @@
     <a href="https://gitee.com/dante-compass/dante-engine"><img src="https://gitee.com/dante-compass/dante-engine/badge/fork.svg?theme=dark" alt="Gitee fork"></a>
     <a href='https://atomgit.com/dante-compass/dante-engine'><img src='https://atomgit.com/dante-compass/dante-engine/star/badge.svg' alt='Atomgit star'></a>
     <a href="https://www.herodotus.cn"><img src="https://visitor-badge.laobi.icu/badge?page_id=dante-cloud&title=Total%20Visits" alt="Total Visits"></a>
-    <a href="https://deepwiki.com/dante-compass/dante-engine" target="_blank"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
     <a href="https://hub.xerj.org/contributors/herodotus-ecosystem" target="_blank"><img src="https://hub.xerj.org/contributors/herodotus-ecosystem/badge.svg" alt="XERJ Corpus Hub contributor"></a>
 </p>
 <p align="center">

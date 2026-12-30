@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-1.2.7-brightgreen)](https://github.com/eduardoabreu81/sd-civitai-browser-neo/wiki/Changelog)
+[![Version](https://img.shields.io/badge/Version-1.3.1-brightgreen)](https://github.com/eduardoabreu81/sd-civitai-browser-neo/wiki/Changelog)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Wiki](https://img.shields.io/badge/📖-Wiki-blueviolet)](https://github.com/eduardoabreu81/sd-civitai-browser-neo/wiki)
 
@@ -36,11 +36,21 @@ Browse, download, and manage your model library directly inside Forge Neo — mu
 
 ## 🆕 What's New
 
-### v1.2.7 — Clickable Image Details Fixed
+### v1.3.1 - Prompts From The WeiLin Editor
 
-- **Clicking a sample image's details works again** - clicking the Negative Prompt, CFG Scale or Clip Skip line of a sample image now sends it to txt2img as that field. Before, the value was pasted on its own, without its name, and did nothing useful.
-- **Steps, CFG and the other settings are applied** - clicking a setting line (Steps, CFG Scale, Sampler, Seed...) now changes that setting in txt2img instead of adding its text to the negative prompt.
-- **Gradio 6 WebUIs** - on WebUIs with Gradio 6, clicking a detail line and the ➕ button next to the trigger words did nothing. Both work now and take you to txt2img.
+- **More ComfyUI images show their prompt** - sample images made with the WeiLin prompt editor node showed only the negative prompt. Their cards now show the positive prompt too, with the "Send to txt2img" button.
+- **Cleaner text to send** - the editor's own LoRA tags (`<wlr:...>`), which Forge Neo can't read, are left out of the recovered prompt.
+- **Still no guessing** - when the editor picks its prompt at random from a template, the prompt stays blank, because the image data doesn't say which one was used.
+
+### v1.3.0 - One Folder Per Model Generation
+
+- **Krea 2 has its own folder** - Krea 2 models now go to `Krea 2/` instead of `Krea/`, so they stay apart from Krea 3. Fibo 2.0 goes to `Fibo 2/`, and Ideogram 4, Qwen 2, Qwen 3, PAN 2, SenseNova U1, P-JiT 21K and Iris-Z get folders of their own instead of landing in `Other/` or with another family.
+- **Your old folders are safe** - files already in `Krea/` or `Fibo/` stay there until you click **Organize into subfolders**, which moves them and can be undone. A preset that points to a checkpoint you moved needs that checkpoint selected again. Custom categories set in Settings still win over the new defaults.
+- **More base models in the filters** - Ideogram 4.0, 4.5 and 4.6, Anima Turbo, Ernie Turbo, Qwen 2.1 Turbo, PAN 2, SenseNova U1.6, P-JiT 21K and Iris-Z. The last four have no label on CivitAI, so they match ModelScope, Hugging Face links and your local files.
+- **Downloads use the folder you already have** - if you keep a family in a folder with your own spelling, like `Fibo2/` or `Flux3/`, new downloads go there instead of creating a second one. Only the organizer did this before.
+- **ModelScope and Hugging Face models are recognized** - Krea 2, Z-Image, Ernie, Chroma, Lumina, Ideogram and the first LTX-Video now show their base model and go to the right folder.
+- **The folder follows the version you pick** - on a page with versions for several base models, a download could go to the folder of the newest version instead of the one you chose.
+- **The filter panel works on reForge (Gradio 6)** - it opened stuck inside its own button, so no filter could be used. It now opens in full, with readable checkboxes, and closes when you click outside it.
 
 The v1.0.x releases (early-access check per version, video previews, safer updates and more) are in the full changelog.
 
@@ -102,7 +112,7 @@ The v1.0.x releases (early-access check per version, video previews, safer updat
 ### 🗂️ Auto-Organization ⭐
 *[Full details on the Wiki →](https://github.com/eduardoabreu81/sd-civitai-browser-neo/wiki/Feature-Auto-Organization)*
 
-- New downloads automatically sorted into subfolders by base model (SDXL/, Pony/, Flux.1/, Flux.2/, Flux.3/, …)
+- New downloads automatically sorted into subfolders by base model, one per model generation (SDXL/, Pony/, Flux.2/, Flux.3/, Krea 2/, …), reusing the folder you already keep a family in
 - Modular: organize by base model, by LoRA category, or both
 - Validate organization, fix misplaced files, and one-click rollback (keeps last 5 backups)
 - Custom folder mapping in Settings

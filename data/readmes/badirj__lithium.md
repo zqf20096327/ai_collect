@@ -6,32 +6,120 @@ laptops and small computers inside a fixed memory budget.
 [![CI](https://github.com/badirj/lithium/actions/workflows/ci.yml/badge.svg)](https://github.com/badirj/lithium/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-Lithium does not reimplement matrix multiplication. The kernels come from
-[llama.cpp](https://github.com/ggml-org/llama.cpp), unmodified. Lithium is the runtime around them:
-it measures the device, plans a configuration and explains it, keeps every model inside one memory
-ledger, and streams the experts of mixture-of-experts (MoE) models from storage when they do not
-fit in RAM.
+Lithium's specialty is the mixture-of-experts (MoE) model that is **larger than your memory**: it keeps the dense part in RAM and reads the
+experts from storage when the model asks for them, without changing the answers.
 
 > **Status: 0.2, experimental.** It works on desktop CPUs and is tested on every commit on Linux,
 > macOS and Windows. Android and iOS builds are produced in CI. **No physical phone has been tested
 > yet**, so there are no phone performance claims here. See [what works](#what-works).
 
-## Try it
+## Start in two minutes
 
-You need Rust, CMake and a C++17 compiler.
+No compiler and no account needed. Take the file for your system from the [newest release](https://github.com/badirj/lithium/releases/latest):
+
+| System | File ends with |
+|---|---|
+| Windows, x86-64 | `x86_64-pc-windows-msvc.zip` |
+| Linux, x86-64 | `x86_64-unknown-linux-gnu.tar.gz` |
+| Linux, ARM64 | `aarch64-unknown-linux-gnu.tar.gz` |
+| macOS, Apple silicon | `aarch64-apple-darwin.tar.gz` |
+
+Linux needs Ubuntu 22.04, Debian 12 or newer. Unpack the file and open a terminal in the folder with the program. On Windows, write `.\lithium.exe` instead of `./lithium`.
 
 ```sh
-git clone --recurse-submodules --shallow-submodules https://github.com/badirj/lithium
-cd lithium
-cargo build --release -p lithium-cli --features native
-
-./target/release/lithium models download qwen3-0.6b      # 378 MiB, Apache-2.0
-./target/release/lithium run qwen3-0.6b --stats
+./lithium models download qwen3-0.6b   # once, 378 MiB, Apache-2.0
+./lithium run qwen3-0.6b               # chat in the terminal
+./lithium serve qwen3-0.6b             # or in the browser: http://127.0.0.1:8088
 ```
 
-On Windows, start with `git -c core.longpaths=true clone`, because llama.cpp contains long file names.
-`--features native` compiles for the CPU of this machine. Prebuilt binaries are on the
-[releases page](https://github.com/badirj/lithium/releases).
+The server speaks the OpenAI API at `http://127.0.0.1:8088/v1`. After the download, nothing leaves your computer. The programs have no
+certificate from Microsoft or Apple, so the system may warn. `SHA256SUMS` checks the download, and `gh attestation verify FILE -R badirj/lithium`
+proves that it was built from this repository.
+
+### Or let your coding agent do it
+
+Paste this into Claude Code, Codex, Cursor or another agent that can use a terminal:
+
+```text
+Install Lithium on this computer and start a local AI model with it.
+Project: https://github.com/badirj/lithium (Apache-2.0)
+
+1. Find out the operating system and processor. The newest release has these archives:
+   Windows x86-64: x86_64-pc-windows-msvc.zip       Linux x86-64: x86_64-unknown-linux-gnu.tar.gz
+   macOS ARM64:    aarch64-apple-darwin.tar.gz      Linux ARM64:  aarch64-unknown-linux-gnu.tar.gz
+   x86-64 needs AVX2. Linux needs Ubuntu 22.04, Debian 12 or newer. If nothing fits, stop and tell me.
+2. Check whether "lithium" or ".lithium" already exist in my home directory. If so, ask me before you
+   change them.
+3. Download the archive and SHA256SUMS from https://github.com/badirj/lithium/releases/latest and compare
+   the checksum. If it differs, do not run anything and tell me.
+4. The archive contains one folder with a version in its name. Put the contents of that folder into
+   "lithium" in my home directory. Do not use administrator rights, do not switch off security software,
+   and do not change PATH or other settings without asking me.
+5. Work inside that folder. The program is not on PATH: write ./lithium, on Windows .\lithium.exe.
+     ./lithium device inspect
+     ./lithium models download qwen3-0.6b          (378 MiB, goes to ".lithium" in my home directory)
+     ./lithium run qwen3-0.6b -p "What is the capital of France?"
+   Any answer means that it works. The model is tiny and sometimes gets even this wrong; text between <think>
+   and </think> is normal.
+6. Start "./lithium serve qwen3-0.6b" in the background and remember its process ID. If port 8088 is taken,
+   add --address 127.0.0.1:8089. Only this computer may reach it. http://127.0.0.1:8088/health must answer
+   {"status":"ok"}.
+7. Tell me briefly, with exact commands: where it is installed; that I can chat at http://127.0.0.1:8088 or in
+   a terminal with "./lithium run qwen3-0.6b"; how to stop the server that runs now, and how to start it again
+   in a terminal, where Ctrl+C stops it (it does not start by itself after a reboot); how to remove everything
+   (stop the server, then delete the two folders and the archive; ".lithium" holds all models). Say that this
+   model is very small and gets facts wrong.
+
+If I ask for another model: stop the server, because it uses memory, and run
+"./lithium models inspect ORG/REPO:QUANTIZATION". It reads only the header and says whether the model fits. Show me
+the size and the licence before you download. If the licence is not stated, look on the model's page. If it does
+not fit, do not download it: tell me how much memory is missing now. Closing programs may be enough; otherwise
+suggest a smaller quantization. Then start the server again.
+```
+
+## Benchmarks
+
+Lithium 0.2.0 against the newest releases of 2026-12-28, on hosted Linux machines with 4 processors and a hard memory limit. Tokens per second, more is better.
+
+**Models that do not fit in memory: Lithium is the fastest we measured.**
+
+| Model | Memory limit | Lithium, x86-64 | llama.cpp | Lithium, ARM64 | llama.cpp |
+|---|---:|---:|---:|---:|---:|
+| Qwen3.6 35B, 2 bits (12.6 GB) | 5000 MiB | **6.5** | 2.4 | **4.5** | 3.0 |
+| OLMoE 7B (4 GB) | 1500 MiB | **1.8** | 1.2 | **1.8** | 1.2 |
+| Granite 3.1 1B (0.8 GB) | 600 MiB | **10.0** | 1.9 | **21.6** | 4.0 |
+
+Each engine with its better setting. Magnitude, which also streams experts, does so only on GPUs. We had no such files for MNN, LiteRT-LM
+and ONNX Runtime.
+
+**A small model that fits: others are faster.** Qwen3 0.6B in 4 bits, no limit, each engine with its better setting:
+
+| | Lithium | llama.cpp | LiteRT-LM | MNN | ONNX Runtime |
+|---|---:|---:|---:|---:|---:|
+| x86-64 | 31.0 | 28.9 | 29.6 | 35.6 | **38.2** |
+| ARM64 | 46.4 | 44.7 | 38.5 | **83.5** | 65.4 |
+
+On newer x86-64 processors, several also read prompts twice as fast as our released program.
+[All tables, methods and what we know about the reasons](docs/benchmarks/README.md#against-other-engines).
+
+## How it fits together
+
+```
+your app, browser or terminal
+        |   OpenAI API, command line, or a library (Rust, C, Kotlin, Swift, Dart)
+     Lithium      measures the device, chooses the settings, keeps one memory limit, streams experts
+        |
+    llama.cpp     computes: its kernels, unmodified
+        |
+     your CPU     (GPU: experimental)
+
+model file: Hugging Face --- lithium models download ---> ~/.lithium/models
+```
+
+**Models are not part of Lithium.** The program has about 10 MB. `models download` fetches a GGUF file from Hugging Face once and checks its checksum,
+and `models import FILE` uses one that you already have.
+
+## Commands
 
 | Command | What it does |
 |---|---|
@@ -94,17 +182,6 @@ Private memory is what the system cannot take back; the rest is the file mapping
 over the default comes from choosing flags that llama.cpp also has. Lithium picks them for you.
 [All results, methods and failed experiments](docs/benchmarks/README.md).
 
-## Compared with other engines
-
-We ran Lithium 0.2.0, llama.cpp, MNN, LiteRT-LM, ONNX Runtime and Magnitude on the same hosted Linux machines with the same hard memory limits.
-
-- **A mixture-of-experts model that does not fit in memory:** Lithium was the fastest that ran. Qwen3.6 35B (12.6 GB) in 5 GB: 4.5 to 6.5 tokens per
-  second, llama.cpp 2.4 to 3.0. Granite 1B in 600 MiB: 4 to 5 times as fast as llama.cpp. We had no such files for MNN, LiteRT-LM and ONNX Runtime.
-- **A small model that fits:** others are faster. On ARM64, MNN generates 1.8 times as fast with Qwen3 0.6B. On newer x86-64 processors,
-  several read prompts twice as fast as our released program.
-
-[Tables, and what we know about the reasons](docs/benchmarks/README.md#against-other-engines).
-
 ## What works
 
 *Working*: covered by automated tests with a real model. *Experimental*: built or tried, with gaps.
@@ -125,6 +202,7 @@ We ran Lithium 0.2.0, llama.cpp, MNN, LiteRT-LM, ONNX Runtime and Magnitude on t
 | Granite MoE | Working, with expert streaming: Granite 3.1 1B A400M Q4_K_M |
 | OLMoE | Experimental: OLMoE 1B 7B Q4_K_M was [benchmarked](docs/benchmarks/README.md#a-larger-model-olmoe) with streaming; not in the automated tests |
 | Qwen3.5 (hybrid), 4-bit and ternary | Experimental: Qwen3.5 0.8B and Ternary Bonsai 2 2B run and were [benchmarked](docs/benchmarks/README.md#ternary-against-4-bits-at-equal-memory); not in the automated tests |
+| Models in several files (`-00001-of-00005.gguf`), as most above 50 GB | Not yet: `models download` does not find them, and their experts are not streamed |
 | Other architectures that llama.cpp supports | Experimental: they should load, we have not tested them |
 | Embedding models | Experimental: API exists, no model tested |
 | Speech, vision, reranking | [Planned](ROADMAP.md), with a [survey of candidates](docs/research/speech-and-vision.md) |
@@ -136,6 +214,20 @@ Ternary models trade: at equal size, better answers, slower prompts. [Measured h
 | Rust, [C ABI](docs/sdk/c.md) | Working |
 | [Kotlin](docs/sdk/android.md) | Experimental: JNI layer tested with a model on a desktop JVM |
 | [Dart / Flutter](docs/sdk/flutter.md), [Swift](docs/sdk/swift.md) | Experimental: tested with a model on Linux and macOS |
+
+## Build from source
+
+You need Rust, CMake and a C++17 compiler.
+
+```sh
+git clone --recurse-submodules --shallow-submodules https://github.com/badirj/lithium
+cd lithium
+cargo build --release -p lithium-cli --features native
+./target/release/lithium run qwen3-0.6b --stats
+```
+
+On Windows, start with `git -c core.longpaths=true clone`, because llama.cpp contains long file names.
+`--features native` compiles for the CPU of this machine. Whether that is faster [depends on the processor](docs/benchmarks/README.md#where-we-lose-and-what-we-know-about-it).
 
 ## Use it from Rust
 
@@ -163,4 +255,4 @@ chat.chat("Why is the sky blue?", &GenerateOptions::default(), &mut |text| {
 ## Licence
 
 Apache-2.0. Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Models have
-their own licences; `lithium models inspect` shows them.
+their own licences; `lithium models inspect` shows them if the file states them, otherwise look on the page of the model.

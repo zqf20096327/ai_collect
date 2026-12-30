@@ -87,11 +87,11 @@ Grok Bot, OpenAI dots, Claude Duet, Claude Tag and Meta Muse are closed products
 | **Source code** | Open, MIT | Closed | Closed | Closed | Closed | Closed |
 | **Where it runs** | Your server, your VM, your office box | SpaceXSI's cloud; your desktop if you allow | OpenAI's cloud; your computer optional | Anthropic's cloud; the Mac app can use apps you allow | Anthropic's cloud; optional self-hosted runners, the service stays hosted | Meta's cloud; the Mac app can use what you allow |
 | **Model** | Any: your subscription login, 40+ providers, or a local model | SpaceXSI picks per task; no model picker | OpenAI's | Claude | Claude | Meta's |
-| **Where you talk to it** | Slack, Discord, Telegram, Feishu and Lark, personal WeChat, email (its own address), Microsoft Teams, WhatsApp, iMessage and Google Meet calls (previews); QQ next ([Channels](#channels)) | Desktop and mobile apps, Apple Watch, X; Slack and Teams for team bots | ChatGPT, Slack, email; texting in beta | Its own app (iOS, Android, Mac) and the web | Slack | Muse app, WhatsApp, Instagram, Messenger, Facebook |
+| **Where you talk to it** | Slack, Discord, Telegram, Feishu and Lark, personal WeChat, email (its own address), Microsoft Teams, WhatsApp, iMessage and Google Meet calls (previews); QQ next ([Channels](#channels)) | Desktop and mobile apps, Apple Watch, X, iMessage, Slack; Teams for team bots; calls on eligible plans | ChatGPT, Slack, email; texting in beta | Its own app (iOS, Android, Mac) and the web | Slack | Muse app, WhatsApp, Instagram, Messenger, Facebook |
 | **Your data** | Stays on your machine, in each bot's folder | Sent to SpaceXSI | Sent to OpenAI | Sent to Anthropic | Sent to Anthropic | Sent to Meta |
 | **Custom work** | Anything. Change the code, add tools, connect your own systems | What the vendor allows | What the vendor allows | What the vendor allows | What the vendor allows | What the vendor allows |
 
-<sub>The other products as their makers described them on their own public pages, checked 14 December 2026; they may have changed since. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI (formerly xAI), OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them.</sub>
+<sub>The other products as their makers described them on their own public pages, checked 14 December 2026 (Grok Bot: 28 December 2026); they may have changed since. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI (formerly xAI), OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them.</sub>
 
 **Any model.** Log in once with a subscription you already pay for, use an API key from any of the 40+ providers [pi](https://github.com/earendil-works/pi) supports, point it at any OpenAI-compatible endpoint (vLLM, SGLang, a proxy), or run a local model with Ollama, LM Studio or llama.cpp. The bot uses pi's own model layer, so every model pi can use, the bot can use. With a local model for the agent and the judge, nothing leaves your machine. You are not locked to one model vendor.
 
@@ -172,11 +172,11 @@ More in [docs/schedule.md](docs/schedule.md): the `pots routine` command, runs t
 
 ### 📓 Its own memory
 
-Each bot has one long conversation, across every channel. Its **memory** is plain markdown files, one per memory, and an index, `MEMORY.md`, that the bot sees at the start of every page and that points to them. Each bot has its own memory, in `memory/` in its folder, and the bots of one computer share one more, in `~/.pots/memory/`, for facts about you. "Remember this" and "forget that" work by talking to it; to forget is to delete the file.
+Each bot has one long conversation, across every channel, and its **memory is the message log**: the messages in its places, and everything it said, did and saw, in one file on your disk. Before it goes on with something older, or says what someone wanted, it reads there what was said. Beside the log it keeps plain markdown files as an index: how things are done here, where things are and who people are, in `memory/` in its folder. The bots of one computer share one more such folder, `~/.pots/memory/`. "Remember this" and "forget that" work by talking to it; to forget is to take it out of the files, and the message stays in the log, as it stays in your chat app.
 
-When the context gets full, the bot decides when to **turn the page**: it writes notes for itself, starts a fresh context, and the notes and the memory come with it. The full message log stays on disk, so nothing is lost. Its `AGENTS.md`, its responsibilities and its notes are plain files it edits itself.
+When the context gets full, the bot decides when to **turn the page**: it starts a fresh context with the list of what is still open, one line for each thing and where it was talked about, and reads in the log what it takes up. The full message log stays on disk, so nothing is lost. Its `AGENTS.md`, its responsibilities and that list are plain files it edits itself.
 
-More in [docs/memory.md](docs/memory.md): what a memory file holds, the tidy, and the extraction pass.
+More in [docs/memory.md](docs/memory.md): what each file holds, turning the page, and the daily tidy.
 
 ### 🛟 Durable by design
 
@@ -184,7 +184,7 @@ Built on [pi-durable](https://github.com/earendil-works/pi), every step is journ
 
 ### When the model cannot answer
 
-The network drops, the provider is slow or failing, or a usage limit is reached. The run asks its model again for a short while, 9 tries in about 8.5 minutes, and stops at once for a usage limit. Then Pots tells the people waiting why, when the bot goes on and how to go on sooner, and checks the model with a tiny request: at the time the provider named, or every 5 minutes for up to 6 hours. Once it answers, the bot goes on where it stopped. The messages that come meanwhile are not lost. A child that stops fails and frees its place, and the bot decides whether it goes on.
+The network drops, the provider is slow or failing, or a usage limit is reached. The run asks its model again for a short while, 9 tries in about 8.5 minutes, and stops at once for a usage limit. Then Pots tells the people waiting why, when the bot goes on and how to go on sooner, and checks the model with a tiny request: at the time the provider named, or every 5 minutes for up to 6 hours. Once it answers, the bot goes on where it stopped. The messages that come meanwhile are not lost. With other models in `"fallback"` in its `bot.json`, the bot goes on with the next one at a usage limit, without stopping, and goes back later. A child that stops fails and frees its place, and the bot decides whether it goes on.
 
 More in [docs/when-the-model-cannot-answer.md](docs/when-the-model-cannot-answer.md): when a run stops, why Pots checks the model after that and how small the check is, what people see, and the lines Pots posts for the bot, also in its people's language.
 
@@ -223,7 +223,7 @@ The script installs Node.js 24 when you do not have it, only for Pots (your own 
 
 Questions or stuck? Ask in [our Discord](https://discord.gg/xuEDHaRts3). A Pots bot answers there too.
 
-You have Node.js 24 or newer already? Then `npm install -g pi-durable-bot` and `pots init` do the same (on Windows, with [Git for Windows](https://git-scm.com/download/win)).
+You have Node.js 24 or newer already? Then `npm install -g pi-durable-bot` and `pots init` do the same (on Windows, with [Git for Windows](https://git-scm.com/download/win), and, when your user folder is not in plain English letters, such as `张三`, with the newest release of your Node.js version).
 
 `pots init` starts the gateway as a background service (it starts again by itself: at login on macOS and Windows, at boot on Linux; if Linux does not let Pots turn that on, Pots stops when you log out, and `pots init` prints the one command that keeps it on) and opens the setup page in your browser. On a computer without a desktop, such as a server over SSH, it asks where you set up: a link for your phone or another device (through the computer's public address or a Quick Tunnel, with a QR code), a link on your local network (when the computer has a private address there), or this terminal. `pots init --link` gives the link at once; `pots init --terminal` sets up in the terminal. The page asks you to accept that the bot gets full control of the computer, then two things, in your language (English, Chinese or Brazilian Portuguese):
 
@@ -244,16 +244,16 @@ To add another bot, ask a bot you have to make one, or run `pots bot new <name> 
 | `pots chat` | Talk to a bot in this terminal; `--browser` opens the same chat in this computer's browser, `--link` prints a link to it with a QR code for another device |
 | `pots status` | The gateway, the service, each bot and any available update |
 | `pots service install \| uninstall \| restart \| logs` | The gateway as a background service: launchd on macOS, systemd on Linux (`--system` for a server), Task Scheduler on Windows. `install` and `restart` wait until the new gateway runs, then say its version and which bots run |
-| `pots update [<version>]` | Update Pots to the newest version on npm, or the one you name, and restart its service |
+| `pots update [<version> \| next \| stable]` | Update Pots to the newest version on npm, or the one you name, and restart its service. `next` moves to the experimental builds, `stable` back |
 | `pots start` | Run the gateway in this terminal instead |
 | `pots bot new \| list` | Create and list bots |
 | `pots trace` | What a bot did: its last wakes, or one wake from the events to its run, the runs of the children it started, and the messages it sent, with how much of each model request the provider's prompt cache served |
 | `pots admin <command>` | Windows: run a command as administrator without Windows' prompt; `--check` says whether it works, `--setup` asks Windows for it once |
 | `pots children [--stop <id> \| --stop-all]` | The children a bot started for longer work, with each one's thinking level, the model the bot chose for it, and what each one that works does now, or stop them |
 
-To upgrade, run `pots update`. It builds the new version beside the old one, which stays until the new one is whole. If an update breaks off, run it again. If `pots` does not run, or is too old to have that command, run the install line again.
+To upgrade, run `pots update`. It builds the new version beside the old one, which stays until the new one is whole. If an update breaks off, run it again. If `pots` does not run, or is too old to have that command, run the install line again. Between stable versions come experimental builds, one for each change that passes all tests. `pots update next` moves to them, and from then on `pots update` installs the newest one. `pots update stable` moves back to the stable version, also when it is older. A Pots from before the experimental builds says that `next` is not a version: there, run `pots update` once with the version of an experimental build: the `version` that https://registry.npmjs.org/pi-durable-bot/next shows in a browser.
 
-Pots checks npm once a day. It sends only the package name. `pots status` shows an update when Pots finds one. The first bot you DM can mention it in your conversation if it would help you. With your OK, it updates Pots and restarts all the bots here. If you say "not now" or don't reply, it leaves it there, even if more versions come out. Pots offers another update only after you upgrade and at least a week after the last offer.
+Pots checks npm once a day. It sends only the package name. `pots status` shows an update when Pots finds one. The first bot you DM can mention it in your conversation if it would help you. With your OK, it updates Pots and restarts all the bots here. If you say "not now" or don't reply, it leaves it there, even if more versions come out. Pots offers another update only after you upgrade and at least a week after the last offer; after a move between the stable versions and the experimental builds, it can offer one at once.
 
 To remove it, run `pots service uninstall`, then, if you installed with npm, `npm uninstall -g pi-durable-bot`. The bots stay in `~/.pots/` until you delete that folder, and so does the Node.js that the install line put there. Outside it stay the `PATH` entry that the install line added (in your shell's files on macOS and Linux), npm's cache and, on Linux, lingering (an administrator turns it off with `loginctl disable-linger <user>`). Keep `~/.pi/`: it is pi's own folder, with your model logins.
 

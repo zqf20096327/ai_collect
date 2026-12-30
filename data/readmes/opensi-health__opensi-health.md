@@ -682,6 +682,10 @@ Everything is in `configs/.env.example`. The ones that matter first:
 | `SITES_MAX` | how many public pages are kept at most, 1000 when empty |
 | `SITES_PRIVATE` | `on` lets a team add websites and endpoints of its own, which only that team sees, on the page and from an AI app (`/watch`, `/ai`, and a sign-in at `/mcp`, which needs `SESSION_SECRET`). Off by default |
 | `AGENT_SIGNUP` | `on` lets an agent open an account by itself at `/mcp` when nobody is there to sign in (the tool `create_account`). Off by default. It needs `SITES_PRIVATE=on`, `SESSION_SECRET` and `ENCRYPTION_KEY`. Its limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
+| `AI_CHAT` | `on` puts the visitor chat, a box for a question, on the home page and in Error help. An AI picks the answer from our pages and readings, and can pick the wrong one; it writes nothing a visitor reads. Questions go to Anthropic through ZopDev’s AI gateway and are not stored. Off by default. It needs `AI_GATEWAY_KEY` and sign-in, and shows itself only while the gateway answers and the day's budget lasts. Only questions about services, errors and this site are answered. Its limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
+| `AI_GATEWAY_KEY`, `AI_GATEWAY_URL` | the inference key and the address of an AI gateway that takes `POST /chat/completions` in OpenAI's format. The address is ZopDev's when empty |
+| `AI_CHAT_MODEL`, `AI_CHAT_DAILY_USD` | the model, `claude-haiku-5-5` when empty, which needs a price in `configs/cost.yaml`; and the most a UTC day of the chat can cost, 1 when empty. The checks of the providers have a budget of their own |
+| `AI_CHAT_GUEST_QUESTIONS`, `AI_CHAT_FREE_QUESTIONS`, `AI_CHAT_PRO_QUESTIONS` | how many questions a browser has before the sign-in, 1 when empty, and how many a Free account and one on Pro have each UTC day, 10 and 100. The last fifth of the day's budget is for Pro |
 | `ROLE`, `REGION`, `MAIN_URL`, `INGEST_SECRET` | extra probe regions |
 | `*_API_KEY` | provider keys; every one is optional |
 
@@ -709,7 +713,9 @@ goes to `CONTACT_EMAIL`. Nothing is sent from that page while it is empty.
 
 Set `HOSTED_BY` to the company that hosts the instance (for example
 "ZopCloud"). The privacy page then names it, beside the email service when
-mail is sent (Resend).
+mail is sent (Resend). If it is a service in the catalog that has a logo (not one
+of the other big services), by its slug or an alias, its tower also keeps a place in the city on the home page, and
+the note under the city says that it hosts the site.
 
 A host that stops an instance after a spell with no traffic (scale to zero)
 also stops its checks, and its next visitor waits for a start. `KEEP_WARM=5m`
@@ -757,6 +763,15 @@ Services show their makers' logos. Set `LOGOS_OFF` to take one down without a
 new build: names with commas between them (`LOGOS_OFF=openai,openai-codex`),
 or `all`. Those show two letters again, and the picture itself is no longer
 served. See [`docs/LOGOS.md`](docs/LOGOS.md).
+
+### Storage
+
+Set `S3_BUCKET_NAME`, `S3_REGION`, `S3_ACCESS_KEY_ID` and
+`S3_SECRET_ACCESS_KEY` to give admins `/admin/storage`: a button that writes a
+small test file to the bucket, reads it back and deletes it, and says which
+step failed. The key needs `s3:PutObject`, `s3:GetObject` and
+`s3:DeleteObject`. Nothing else uses the bucket yet.
+A bucket that keeps old versions keeps one of each test file.
 
 ### Analytics
 
@@ -844,6 +859,9 @@ licence: contact [aryan@opensi.health](mailto:aryan@opensi.health).
 The logos in `web/static/logos` are not part of it: they are trademarks of
 their owners, and no licence to use them is given here. See
 [`docs/LOGOS.md`](docs/LOGOS.md).
+
+The fonts and icons made by others keep their own licences: see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Releases up to and including v0.1.5 were published under the MIT licence
 and stay under it. From v0.1.6 on, releases are under PolyForm

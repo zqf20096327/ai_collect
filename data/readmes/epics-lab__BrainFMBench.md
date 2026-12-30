@@ -9,7 +9,7 @@
   <a href="https://www.epics-lab.ca/BrainFMBench/docs/"><img src="https://img.shields.io/badge/docs-catalog-1f4e3d?logo=materialformkdocs&logoColor=white" alt="Docs"></a>
   <a href="https://huggingface.co/spaces/epics-lab/BrainFMBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Hugging_Face-Space-ffcc4d" alt="Hugging Face Space"></a>
   <a href="LEADERBOARD.md#models"><img src="https://img.shields.io/badge/%F0%9F%A7%A0_Models-18-e67e22" alt="Models"></a>
-  <a href="https://www.epics-lab.ca/BrainFMBench/docs/datasets/"><img src="https://img.shields.io/badge/%F0%9F%93%8A_Datasets-9-a0522d" alt="Datasets"></a>
+  <a href="https://www.epics-lab.ca/BrainFMBench/docs/datasets/"><img src="https://img.shields.io/badge/%F0%9F%93%8A_Datasets-10-a0522d" alt="Datasets"></a>
   <a href="#scoring-protocol"><img src="https://img.shields.io/badge/probes-linear_%C2%B7_random_forest-34495e" alt="Probes"></a>
   <a href=".github/CONTRIBUTING.md"><img src="https://img.shields.io/badge/submissions-open-6a5acd?logo=github&logoColor=white" alt="Submissions open"></a>
   <a href="https://www.epics-lab.ca/BrainFMBench/docs/projects/"><img src="https://img.shields.io/badge/projects-open_to_join-be185d" alt="Projects open to join"></a>
@@ -27,7 +27,7 @@ To see where your model would stand first, [score its features yourself](tools/s
 Questions and ideas are welcome on our [Discord](https://discord.gg/zgMEYc7bKa).
 
 Paper: [MICCAI 2026 MedAGI workshop](https://papers.miccai.org/miccai-2026-sat/paper/MedAGI_025.pdf) ·
-[Papers with Code](https://paperswithcode.co/paper/132944) · Code MIT, labels under the terms of each dataset ([details](labels/README.md))
+[Papers with Code](https://paperswithcode.co/paper/132944) · Code MIT, labels and features under the terms of each dataset ([details](labels/README.md))
 
 ## Where the models come from
 
@@ -43,7 +43,7 @@ Paper: [MICCAI 2026 MedAGI workshop](https://papers.miccai.org/miccai-2026-sat/p
 
 <!-- LEADERBOARD:START -->
 
-[![The BrainFMBench leaderboard: one row per model, one column per task and dataset, the best score of each column boxed. Below it, the datasets that come next with their FreeSurfer scores](figures/leaderboard.png?v=6301459e)](https://www.epics-lab.ca/BrainFMBench/)
+[![The BrainFMBench leaderboard: one row per model, one column per task and dataset, the best score of each column boxed. Below it, the datasets that come next with their FreeSurfer scores](figures/leaderboard.png?v=f0dea2a3)](https://www.epics-lab.ca/BrainFMBench/)
 
 **[Interactive version](https://www.epics-lab.ca/BrainFMBench/)**
 
@@ -82,8 +82,8 @@ initiative:
 - **BHRC** — Brazil High Risk Cohort (542 subjects)
 - **CCNP** — Chinese Color Nest Project (178 subjects)
 
-Next are four open datasets whose labels are ready: **ADHD200** (885 subjects), **PAN** (1136),
-**UCLA** (217) and **MIND** (209). The FreeSurfer baselines for ADHD200 and UCLA are already in the
+Next are five open datasets whose labels are ready: **ADHD200** (885 subjects), **PAN** (1136), **ABIDE** (960),
+**UCLA** (217) and **MIND** (209). The FreeSurfer baselines for ADHD200, UCLA and ABIDE are already in the
 [Coming next](https://www.epics-lab.ca/BrainFMBench/#next) table under the leaderboard; the foundation models follow after January 5, 2027.
 
 The labels of the five RBC datasets are distributed under CC BY-NC-SA 4.0; sources and terms of every label file are in [labels/README.md](labels/README.md).
@@ -92,7 +92,7 @@ Tasks: **sex** classification (balanced accuracy and AUC), **age** / **BMI** reg
 error and R²), the RBC harmonized **p factor**, **internalizing** and **externalizing** scores as regression
 (MAE and R²) on all five datasets, p factor zero vs nonzero classification (balanced accuracy and AUC) on PNC, and
 **handedness**, left vs right, as classification (balanced accuracy and AUC) on PNC, HBN and NKI. The next datasets add
-**cognition** and **symptoms** as regression, and **ADHD**, **psychiatric diagnosis** and **mild cognitive impairment** as
+**cognition** and **symptoms** as regression, and **ADHD**, **autism**, **psychiatric diagnosis** and **mild cognitive impairment** as
 classification of matched pairs. Tasks near chance are shown but not ranked, see [Tasks](https://www.epics-lab.ca/BrainFMBench/docs/tasks/). Inputs are offered with four preprocessing options:
 [turboprep](https://github.com/LemuelPuglisi/turboprep) with rigid registration (default), turboprep with
 affine registration to MNI 1 mm, [CAT12](https://neuro-jena.github.io/cat/) gray matter maps, and the raw T1w

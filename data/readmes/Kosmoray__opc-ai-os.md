@@ -72,6 +72,9 @@ Most "agent skill" repositories fail in real engineering and business work for t
 
 [Run the valve quote example](./examples/valve-quote/) to see how one setup fee changes a 15-unit order. [Try the quote check online in Chinese](https://dayanqianji.com/products/quote-guard/?utm_source=github&utm_medium=repo&utm_campaign=quote#sim-s02).
 
+- [`examples/three-way-reconciliation`](./examples/three-way-reconciliation/) — Deterministic B2B three-way order-to-cash reconciliation sample (batch payment, bank fee deduction, cross-customer collision, multi-subset ambiguity guardrail, idempotent import). Maintained by **Chengdu Dayan Qianji Technology Co., Ltd. (49Grid)** · [Online Sandbox (CN)](https://dayanqianji.com/products/recon-box/?utm_source=github&utm_medium=repo&utm_campaign=recon)
+- [`examples/b2b-site-ai-crawl-audit`](./examples/b2b-site-ai-crawl-audit/) — Zero-dependency static HTML crawler audit for industrial & export websites (template pollution detection + 6 mandatory RFQ fields check). Maintained by **Chengdu Dayan Qianji Technology Co., Ltd. (49Grid)** · [Export Site](https://dayanqianji.com/export-site/?utm_source=github&utm_medium=repo&utm_campaign=crawl) · [49Grid](https://49grid.com/)
+
 Every tool below runs offline on **Python 3.9+ standard library only** (`0` third-party packages, `0` API keys, instant CI integration, all industry calculators support `--demo` and `--json`):
 
 | CLI Script | Domain | What It Computes / Blocks Deterministically |

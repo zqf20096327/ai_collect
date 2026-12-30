@@ -45,7 +45,7 @@ contributor adding image-generation support doesn't need to understand the chat 
 
 ## Screenshots
 
-<!-- TODO: add screenshots once you have them -->
+These are from an earlier version; the current app has more models and sections.
 
 | Browse | Model Detail |
 |--------|-------------|
@@ -96,6 +96,29 @@ install in the catalog are the same models your workflows use — no separate se
 
 <!-- Items marked *(hidden in-app)* are built but switched off behind an in-app flag right
      now — pruning candidates if you don't want to announce them before they're switched on. -->
+
+### Version 0.37 (January 2027)
+
+- **Know if a model fits your Mac.** Models show how much memory they need, and most of the figures are now measured.
+  If a model needs more than your Mac sets aside for models, the app asks before running it, and you can choose
+  **Try anyway**. With FLUX.2 Klein 4B it can also offer a smaller picture that fits.
+- **Use Sample.** Many of the newer models have a **Use Sample** button on their Run screen, so you can try them
+  without finding a file first.
+- **Nine new workflow steps:** Remove Background, Erase Object, Colorize Image, Denoise Photo, Flatten Page,
+  Detect Objects, Vectorize Image, Isolate Vocals and Remove Silence. The models behind them are described below.
+- **Fixes:** Voxtral transcribes long recordings to the end. Whisper's Auto-detect finds the language before it starts.
+  DeepSeek-OCR-2 no longer loses its place on a full page. Thinking models answer directly in chat, and an empty reply
+  says why. CSV files saved on Windows open correctly in workflows.
+
+### Edit a photo by saying what to change
+
+- **FLUX.2 Klein 4B** now edits photos as well as making pictures. Choose a photo, type an instruction such as
+  "Make the bicycle blue", and get an edited copy. In AI Workflows, use the **Edit Image** or **Instruct Edit** row.
+
+### AI Workflows — five more Basic flows (25 in all)
+
+Edit a photo, clean up a noisy recording, find the right passage in a document, see who spoke when, and forecast
+sales from a CSV. Each comes with a sample to try.
 
 ### TRELLIS.2 — turn a photo into a 3D model
 
@@ -310,8 +333,7 @@ supports it, and the Connect sheet gained a Swift (Foundation Models) block.
   and long-running engines so heavy work stays off the main actor.
 - Measured RAM figures replace estimates for Parakeet, Qwen3-ASR, DeepFilterNet, Sortformer,
   LFM2.5-Audio and RIFE, so the "fits your Mac" dimming in Browse is honest.
-- Sample-gallery flows the runtime can't yet run (Edit Image, Depth Pro, the latent/checkpoint
-  pipelines) are hidden rather than offered and refused; refusals now name the offending row.
+- Sample-gallery flows the runtime can't yet run (the latent/checkpoint pipelines) are hidden rather than offered and refused; refusals now name the offending row.
 
 ### Chat workspace — give a chat a folder, files and a side panel
 
@@ -488,9 +510,9 @@ Click points on an image and SAM3 produces a mask you can save as a PNG. Also us
 
 Type a prompt, get a short generated video, exported to MP4 with a built-in player.
 
-### SeedVR2 — image upscaling *(rolling out)*
+### SeedVR2 — image upscaling
 
-A 3B-parameter upscaling model, added as a new Browse entry.
+A 3B-parameter upscaling model, with a Run screen and an **Upscale** row in AI Workflows.
 
 ### New models in the catalog
 
@@ -546,7 +568,7 @@ other model type.
 
 ### FLUX.1 Image Generation — text prompt → on-device image, no Python
 
-FLUX.1-Lite-8B (8-bit) is now in the catalog with a full native Run UI. Type a prompt,
+FLUX.1-Lite-8B (4-bit, non-commercial license) is now in the catalog with a full native Run UI. Type a prompt,
 hit **Generate**, and watch a 512×512 image appear — CLIP + T5 text encoding, a native
 Flux transformer, and VAE decode all running on Apple Silicon via MLX. No Python
 environment, no API keys, no round-trips to the cloud.
@@ -579,11 +601,11 @@ your explicit approval before it runs.
 | `write_clipboard` | Copy text to the clipboard | ✅ |
 | `run_shell` *(Direct build only)* | Run any shell command on your Mac | ✅ |
 
-### Ternary-Bonsai-27B — 27B parameters in ~8.4 GB
+### Ternary-Bonsai-27B — 27B parameters in an 8.4 GB download
 
 Prism ML's [Ternary-Bonsai-27B](https://huggingface.co/prism-ml/Ternary-Bonsai-27B-mlx-2bit) — a
-2-bit hybrid GatedDeltaNet model — is now in the catalog. Download it in one click and run a full
-27B-parameter chat model in roughly 8.4 GB of RAM.
+2-bit hybrid GatedDeltaNet model — is now in the catalog. Download it in one click (8.4 GB) and run a full
+27B-parameter chat model in about 11 GB of RAM, measured.
 
 ### Two builds, one codebase
 
@@ -612,8 +634,9 @@ Prism ML's [Ternary-Bonsai-27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2
   - Vision (VLM) → image upload + Q&A
   - OCR (PaddleOCR, DeepSeek-OCR, dots.ocr, olmOCR) → image dropwell + extracted text
   - Embeddings → text input + vector output
-  - Image generation (Flux, SDXL-Turbo) → text prompt + on-device generated image
-  - Music generation (MusicGen) → text description + on-device generated WAV
+  - Image generation (FLUX.1, FLUX.2 Klein, SDXL-Turbo) → text prompt + on-device generated image
+  - Photo editing (FLUX.2 Klein) → a photo + an instruction → an edited copy
+  - Music generation (ACE-Step, MusicGen) → text description + on-device generated WAV
   - Decision (Laya, CLM, Clef Flash) → typed question + confidence-scored answer, no generated text
   - Translation (TranslateGemma) → From/To pickers with auto-detect + translated text
   - Sound isolation (SAM-Audio) → audio + a description of the sound → two tracks
@@ -625,8 +648,10 @@ Prism ML's [Ternary-Bonsai-27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2
 - **Pipeline runner** — chain models together (transcribe → summarize → speak) in a
   single workflow
 - **Command palette (⌘K)** — find and run any model instantly
-- **100% local** — everything runs on-device. No data leaves your machine.
-- **No API keys, no per-token pricing** — models download once and run forever
+- **Local by default** — catalog models run on your Mac, and the app has no analytics or telemetry. Data leaves
+  your Mac only when you ask for it: downloading a model, a web tool or web row, or an online model you set up
+  with your own API key
+- **No API keys or per-token pricing for local models** — models download once and then run on your Mac
 
 ---
 
@@ -635,22 +660,24 @@ Prism ML's [Ternary-Bonsai-27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2
 ### browser.json — MVP catalog
 
 The app ships `browser.json`, a hand-curated set of models across these categories.
-Every model listed here is downloadable and has a working Run UI.
+Every model listed here has its own Run UI. Check a model's license on its page before you use the results; some
+are for non-commercial use only.
 
 | Category | Models | Sizes |
 |----------|--------|-------|
 | **Chat & Text** | Gemma 2 / 3 / 4, Ministral 3, Qwen2.5 / 3 / 3.5 / 3.8, Llama 3.1, GPT-OSS, Devstral-Small 2, MiMo V2.6, **Ternary-Bonsai-27B**, **Inkling 2 Mini** | 1B – 27B |
 | **Vision** | LFM2-VL, Gemma 3 / 4, Qwen3-VL, Qwen3.5 (**0.8B** and 9B), **Inkling 2 Mini VQA**, **NuExtract3** (documents into fields), **Fara1.5 4B** (next step on a web page) | 0.8B – 26B |
 | **OCR** (6) | PaddleOCR-VL, DeepSeek-OCR-2, dots.ocr, olmOCR 2, GLM-OCR, **Granite Docling V2** (page to Markdown) | 255M – 7B |
-| **Speech-to-Text** | Whisper tiny/small/large-v3, Voxtral-Mini, **Parakeet TDT 0.6B v3**, **Qwen3-ASR 1.7B**, **MOSS Transcribe** (who said what), **Cohere Transcribe 2 Nano** (word times) | 37M – 1.7B |
+| **Speech-to-Text** (8) | Whisper tiny/small/large-v3, Voxtral-Mini, **Parakeet TDT 0.6B v3**, **Qwen3-ASR 1.7B**, **MOSS Transcribe** (who said what), **Cohere Transcribe 2 Nano** (word times) | 37M – 4B |
 | **Text-to-Speech** (6) | Kokoro, Qwen3-TTS, Chatterbox, Orpheus, **VoxCPM2**, **OmniVoice** (646 languages, non-commercial) | 82M – 3B |
 | **Embeddings** (5) | all-MiniLM-L6, embeddinggemma, ModernBERT-embed, bge-m3, **Qwen3-VL Embedding 2B** (text + images) | 18M – 2B |
-| **Image Generation** | FLUX.1-Lite-8B, SDXL-Turbo, **FLUX.2 Klein 4B** | 3.5B – 8B |
+| **Image Generation** (3) | **FLUX.2 Klein 4B** (also edits photos), FLUX.1-Lite-8B (non-commercial), SDXL-Turbo (Stability AI Community License) | 3.5B – 8B |
 | **Image Upscaling** (2) | SeedVR2 3B, **Real-ESRGAN General** | 1.2M – 3B |
 | **Picture editing** (6) | **BiRefNet** (background removal), **LaMa Object Eraser**, **DDColor** (photo coloring), **SCUNet** (photo noise removal), **UVDoc** (page flattening), **Unlimited-SVG** (picture to SVG) | 7.9M – 3.3B |
 | **Image to 3D** (2) | **TRELLIS.2** (textured GLB mesh), **TripoSplat** (Gaussian splat) | 7.1 GB / 3.6 GB download |
 | **Audio** | **LFM2.5-Audio 1.5B** (voice), **DeepFilterNet 3** (cleanup), **Sortformer 4spk v2.1** (diarization), **SAM-Audio Base** (sound isolation), **HTDemucs v4 Vocals** (singing and music), **Silero VAD v6** (speech detection) | — |
 | **Translation** (1) | **TranslateGemma 4B** | 4B |
+| **Segmentation** (1) | SAM3 | 0.6 GB download |
 | **Depth** (1) | **Depth Anything V2 Small** | small |
 | **Object detection** (1) | **Florence-2 Base** | 271M |
 | **Redaction** (1) | **OpenAI Privacy Filter** (PII redaction, 8 categories) | 1.5B |
@@ -661,18 +688,18 @@ Every model listed here is downloadable and has a working Run UI.
 | **Decision** (5) | **Laya 0.4B**, **CLM 8B**, **Clef Flash**, **Decider Flash**, **Prompt Injection Guard** | 0.14B – 9B |
 | **Rerank** | **Qwen3-VL Reranker 2B** (text + images) | 2B |
 
-The bundled `browser.json` catalog currently lists **87 models**. New models
+The bundled `browser.json` catalog currently lists **87 models**. Two of them, Wan 2.1 (text to video) and
+Qwen3-Reranker 0.6B, are hidden in the app for now. New models
 and Run UIs are added with every release.
 
 ### Engine coverage
 
 | Category | Type | Browse | Install | Run UI | Engine |
 |----------|------|:---:|:---:|:---:|--------|
-| Text | LLM (Llama, Qwen, Gemma, Phi, ...) | ✅ | ✅ | ✅ | MLXLLM |
-| Speech | ASR — WhisperKit | ✅ | ✅ | ✅ | WhisperKit |
-| Speech | ASR — MLX Whisper | ✅ | ✅ | ✅ | MLXWhisper |
+| Text | LLM (Llama, Qwen, Gemma, Ministral, ...) | ✅ | ✅ | ✅ | MLXLLM |
+| Speech | ASR — Whisper | ✅ | ✅ | ✅ | MLXWhisper |
 | Speech | ASR — Voxtral | ✅ | ✅ | ✅ | Voxtral |
-| Speech | TTS — Kokoro | ✅ | ✅ | ✅ | kokoro-swift |
+| Speech | TTS — Kokoro | ✅ | ✅ | ✅ | mlx-audio-swift |
 | Speech | TTS — MLXAudioTTS (Qwen3-TTS, Chatterbox, Orpheus) | ✅ | ✅ | ✅ | mlx-audio-swift |
 | Vision | VLM (Gemma, Qwen VL, LFM2-VL) | ✅ | ✅ | ✅ | MLXVLM |
 | Vision | OCR (PaddleOCR, DeepSeek-OCR, dots.ocr, olmOCR) | ✅ | ✅ | ✅ | MLXVLM + native |
@@ -685,11 +712,12 @@ and Run UIs are added with every release.
 | Speech | ASR — Parakeet, Qwen3-ASR | ✅ | ✅ | ✅ | Native MLX |
 | Speech | Voice chat / STT / TTS — LFM2.5-Audio | ✅ | ✅ | ✅ | Native MLX |
 | Audio | Cleanup (DeepFilterNet 3) · diarization (Sortformer) | ✅ | ✅ | ✅ | mlx-audio-swift |
-| Image | Diffusion (FLUX.2 Klein 4B) | ✅ | ✅ | ✅ | Native MLX |
+| Image | Diffusion and photo editing (FLUX.2 Klein 4B) | ✅ | ✅ | ✅ | Native MLX |
 | Video | Frame interpolation (RIFE 4.25) | ✅ | ✅ | ✅ | Native MLX + AVFoundation |
 | Text | Decision / classification (Laya, CLM, Clef Flash) | ✅ | ✅ | ✅ | Native MLX encoders + decision heads |
 | Text | Translation (TranslateGemma 4B) | ✅ | ✅ | ✅ | MLXLLM |
 | Audio | Sound isolation (SAM-Audio Base) | ✅ | ✅ | ✅ | Native MLX + T5-base encoder |
+| Image | Segmentation (SAM3) · upscaling (SeedVR2 3B) | ✅ | ✅ | ✅ | Native MLX |
 | Image | Depth estimation (Depth Anything V2 Small) | ✅ | ✅ | ✅ | Native MLX (DINOv2 + DPT) |
 | Image | Object detection (Florence-2 Base) | ✅ | ✅ | ✅ | Native MLX (DaViT + BART) |
 | Text | PII redaction (OpenAI Privacy Filter) | ✅ | ✅ | ✅ | Native MLX (MoE token classifier + Viterbi decoder) |
@@ -706,7 +734,7 @@ and Run UIs are added with every release.
 | Text / Image | Reranking (Qwen3-VL Reranker 2B) | ✅ | ✅ | ✅ | MLX |
 | Text | Decisions (Decider Flash) · planted instructions (Prompt Injection Guard) | ✅ | ✅ | ✅ | MLX |
 
-✅ = built &emsp; ⬜ = available for contribution
+✅ = built
 
 ---
 
@@ -724,17 +752,14 @@ Modules/
     WhisperEngine.swift   wraps the MLX inference
     WhisperSDK.swift      factory that creates the pipeline stage
     WhisperUI.swift       the SwiftUI Run view
-    WhisperStage.swift    pipeline stage (input/output types for chaining)
+    ASRStage.swift        pipeline stage (input/output types for chaining)
 ```
 
 **The rule:** each module may import `Core` (shared types, protocols) and its own
 external package — never another model's module. All cross-model knowledge lives in
 `Core` + the `ModelRegistry`, which are small and rarely change.
 
-Full spec: [`Design/aisdk-aiui-architecture.md`](Design/aisdk-aiui-architecture.md)
-
-See also: [`StandAloneRunner.md`](StandAloneRunner.md) for per-model file isolation,
-storage layout, and engine-to-model dispatch.
+See [`docs/contributing/add-a-model.md`](docs/contributing/add-a-model.md) for how the pieces fit together.
 
 ---
 
@@ -770,28 +795,28 @@ back. Keeping both projects open in Xcode can make the second build fail with
 
 ### First run
 
-1. The app opens with a catalog of 68 models organized by category
-2. Browse or search with ⌘K
+1. The app opens on **Home**, the chat page. The 87-model catalog is under **Browse** in the sidebar
+2. Browse by category or search with ⌘K
 3. Click **Install** on any model — it downloads from Hugging Face
 4. Once installed, click **Run** to open the model's dedicated interface
-5. Installed models live under `~/Library/Application Support/AI Browser/models/`
+5. Installed models live in the app's own storage:
+   - **MLXUI** (App Store build): `~/Library/Containers/net.connectcode.mlxui/Data/Library/Application Support/AI Browser/models/`
+   - **MLXUI-Direct**: `~/Library/Application Support/AI Browser/models/`
 
 ---
 
 ## Contributing
 
-The core contribution path: **add a Run UI for a model type that doesn't have one yet.**
-Every model in the catalog should eventually have a working Run button.
+The core contribution path: **add a model that MLXUI can't run yet**, with its own Run UI and,
+where it fits, a row in AI Workflows.
 
 ### How to add a new model type
 
 The full walkthrough is in [`docs/contributing/add-a-model.md`](docs/contributing/add-a-model.md).
 In short:
 
-1. Pick an unsupported row from the [Engine coverage](#engine-coverage) table
-   above (the ⬜ rows)
-2. Read the module architecture spec:
-   [`Design/aisdk-aiui-architecture.md`](Design/aisdk-aiui-architecture.md)
+1. Pick an MLX model whose type isn't in the [Engine coverage](#engine-coverage) table above
+2. Read the contributor guide linked above
 3. Use an existing module as a template — Whisper is the simplest complete example
 4. Create a new folder under `Modules/` with these files:
 
@@ -803,24 +828,19 @@ In short:
    | `XUI.swift` | The SwiftUI Run view — what the user sees when they click Run |
    | `XStage.swift` | Pipeline stage — declares input/output types for chaining |
 
-5. Register your module in [`App/ModelModules.swift`](PipelineStudio/App/ModelModules.swift)
+5. Register your module in [`App/ModelModules.swift`](MLXUI/App/ModelModules.swift)
 6. Open a PR
 
 ### Good first issues
 
-- **Image generation Run UI** (SD 2.1, etc.) — Flux and SDXL-Turbo are now done; other
+- **Image generation** (SD 2.1, etc.) — FLUX.1, FLUX.2 Klein and SDXL-Turbo are done; other
   diffusion architectures still need a prompt → image Run view
 - **More music generation models** — ACE-Step 1.5 and MusicGen-small are done; a duration setting
   for ACE-Step waits on a spec ruling (SPEC-Q251)
 - **Pipeline stages** — wire up existing modules into longer chains (e.g. OCR →
   summarize)
-- **Model architecture ports** — PaddleOCR, DeepSeek-OCR, dots.ocr (see
-  [`ModelSupport.swift`](MLXUI/Core/ModelSupport.swift))
-- **Add catalog entries** — pick an architecture from the [To be supported](#to-be-supported--architectures-in-mlx-swift-lm-not-yet-in-browser2json)
-  table above. 54 of 68 architectures already have ready-to-download 4-bit quants
-  (marked ✅) and 2 more have bf16 uploads (marked 🟡). Find the model on
-  [Hugging Face](https://huggingface.co/mlx-community), add it to `browser2.json`,
-  and open a PR.
+- **Add catalog entries** — find a model on [Hugging Face](https://huggingface.co/mlx-community) that fits one of the
+  engines above, follow the contributor guide, and open a PR
 
 ### Project conventions
 
@@ -835,12 +855,12 @@ In short:
 ## Roadmap
 
 ### Done
-- [x] Browse, filter, and compare 68 models
+- [x] Browse, filter, and compare 87 models
 - [x] Hardware-aware RAM/bandwidth filtering
 - [x] One-click install from Hugging Face with progress tracking
 - [x] Gated-repo auth flow (Hugging Face token via Keychain)
 - [x] LLM chat Run UI
-- [x] ASR Run UI (WhisperKit + MLX Whisper + Voxtral)
+- [x] ASR Run UI (Whisper + Voxtral)
 - [x] TTS Run UI (Kokoro + MLXAudioTTS — Qwen3-TTS, Chatterbox, Orpheus)
 - [x] VLM Run UI (image Q&A — Gemma, Qwen VL, LFM2-VL)
 - [x] OCR Run UI (PaddleOCR, DeepSeek-OCR, dots.ocr, olmOCR)
@@ -848,7 +868,7 @@ In short:
 - [x] Pipeline runner (audio → transcribe → summarize → speak)
 - [x] Command palette (⌘K) and keyboard shortcuts
 - [x] Agentic chat — 10 local tools (web fetch, compute, MLX model calls, file access, shell)
-- [x] Ternary-Bonsai-27B — 27B 2-bit hybrid attention model in ~8.4 GB RAM
+- [x] Ternary-Bonsai-27B — 27B 2-bit hybrid attention model in about 11 GB RAM
 - [x] Dual build targets — App Store (sandboxed) + Direct Distribution (notarized standalone)
 - [x] Image generation Run UI — FLUX.1-Lite-8B: text prompt → on-device image via native MLX Flux module
 - [x] Fixed cancel-install mid-download leaving stale files in `downloads/`
@@ -866,7 +886,6 @@ In short:
 - [x] AI Workflows: output viewer (Quick Look, Open in app, Export a Copy), workspace-flow
       auto-resume after install, Flow inspector tab, Human Input/Ask Human polish, Row-text
       Template editor, and a concurrency-safety pass across FlowKit/Core/Modules
-
 - [x] Local Server: tool calling, Claude Code (`/v1/messages`) and Codex (`/v1/responses`)
       dialects, prompt cache, memory admission and dedicated server mode
 - [x] Chat workspace: per-chat folders, attachments with OCR, Context/Session sidebar, file
@@ -899,6 +918,8 @@ In short:
 - [x] mlx-swift 0.33.1 / mlx-swift-lm 3.33.0 / mlx-audio-swift 0.2.2
 - [x] Import an MLX chat model from a folder (Chat and Local Server)
 - [x] Local Server: text workflows as MCP tools (`/mcp`)
+- [x] Photo editing with FLUX.2 Klein 4B; five more Basic gallery flows (25 in all)
+- [x] Measured memory figures, a question before a model that needs more memory than is set aside, and **Use Sample** buttons
 
 ### In progress
 - [ ] Local Server: files and receipts for served workflows, then embeddings/audio endpoints and LAN access
@@ -910,11 +931,7 @@ In short:
 - [ ] ACE-Step clip length setting (waits on SPEC-Q251); MusicGen-medium and large
 - [ ] Model comparison benchmark runner
 - [ ] Export pipeline as standalone app
-- [ ] Architecture ports (PaddleOCR, DeepSeek-OCR, dots.ocr — flagged in
-      [`ModelSupport.swift`](MLXUI/Core/ModelSupport.swift))
-- [ ] Populate `browser2.json` with entries for the 68 unsupported mlx-swift-lm
-      architectures (54 with existing 4-bit quants, 2 bf16-only, 12 need model conversion).
-      See the [reconciliation table](#to-be-supported--architectures-in-mlx-swift-lm-not-yet-in-browser2json) above.
+- [ ] More model architectures from mlx-swift-lm that aren't in the catalog yet
 
 ---
 

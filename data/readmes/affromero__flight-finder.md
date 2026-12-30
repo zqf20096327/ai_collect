@@ -115,6 +115,18 @@ separate dated information. Price comparisons use one currency, without currency
 conversion, and current tracker filters apply after the latest observation is
 selected.
 
+### Flight trackers in Hermes
+
+Connect Hermes or another MCP client to `/api/mcp` on a self-hosted instance.
+Ask for upcoming trips or check the latest recorded fare. Changes start with a
+preview. A separate approval from the owner starts tracking, edits settings,
+pauses, resumes or deletes the selected trackers.
+
+See [Connect a flight agent](API.md#flight-agents) for the two credentials,
+the Hermes configuration and an example confirmation. Agents can also start
+at `/llms.txt`. A chat integration can use the same tools with its existing
+private listener. The Telegram notification channel continues to send alerts.
+
 ### Pushover alerts
 
 In **Admin → Notifications**, add a **Pushover** channel with your application's
@@ -337,11 +349,16 @@ Flight Finder exists because the data is useful to *you* -- just not to the comp
 
 ## VPN Price Comparison
 
-Test the myth that VPN location affects flight prices. Flight Finder can scrape the same query from multiple countries and show the results side by side.
+Flight Finder can compare the same search across countries. Choose a provider in **Settings**.
+
+- **ExpressVPN** uses your activation code and the ExpressVPN container. It works independently of Tailscale.
+- **Mullvad** uses the [Mullvad add-on for Tailscale](https://tailscale.com/docs/features/exit-nodes/mullvad-exit-nodes). Start the [Mullvad services](docker-compose.mullvad.yml), enroll the dedicated device in your own Tailscale network and grant it access to the add-on.
+
+NordVPN is unavailable. There is no release date yet.
 
 ### How it works
 
-1. An [ExpressVPN](https://www.expressvpn.com) sidecar container runs alongside Flight Finder
+1. The selected provider runs alongside Flight Finder
 2. For each scrape run, Flight Finder routes Playwright through the VPN's SOCKS5 proxy
 3. All browser signals align to the target country (see full list below)
 4. Your local (no VPN) price is always captured as a baseline
@@ -366,30 +383,27 @@ Changing your IP is not enough. Websites detect mismatches between your IP and b
 | **Screen dimensions** | `screen.width/height`, `outerWidth/Height`, `availWidth/Height` matched to viewport |
 | **Exit verification** | After connecting, exit IP is geolocated to verify the country matches |
 
-### Setup
+### ExpressVPN setup
 
-1. During install, say **yes** to "Set up ExpressVPN?" and paste your [activation code](https://www.expressvpn.com/setup) -- or paste it later in **Settings**
-2. The VPN sidecar starts automatically with Flight Finder (no extra commands needed)
-3. When creating a new tracker, toggle **"Compare prices from different countries"** and pick which countries to compare
-4. Each scrape run: local baseline first, then each VPN country sequentially
-5. On the chart page, use the **view filter** to switch between:
-   - All countries (full detail)
-   - Country comparison (cheapest price per country over time)
-   - Local only / individual country isolation
+1. Run the [installer](https://flight-finder.org/install.sh) in a terminal and choose **Set up ExpressVPN**. Paste your [activation code](https://www.expressvpn.com/setup) at the hidden prompt. Unattended installations skip this step.
+2. In **Settings**, select **ExpressVPN**, choose countries and save your VPN preferences. **VPN ready** means the controller and proxy responded. **Connected** means the controller also reported an active tunnel. A comparison verifies the exit country separately.
+3. Enable **Compare prices from different countries** on a tracker. The chart lets you compare each country with your local baseline.
+
+Use one VPN provider at a time. ExpressVPN needs a subscription. Tailscale is only needed for Mullvad.
 
 <details>
-<summary>docker-compose.vpn.yml details</summary>
+<summary>Container, upgrades and activation codes</summary>
 
-The VPN sidecar uses [`misioslav/expressvpn`](https://hub.docker.com/r/misioslav/expressvpn) and exposes:
-- SOCKS5 proxy on port 1080 (internal, used by Playwright)
-- REST API on port 8000 (internal, used by Flight Finder to switch countries)
+The installer pins the [community image](https://github.com/Misioslav/expressvpn#readme) for the container engine. AMD64 is supported. ARM64 is experimental and requires a separate confirmation. Only the VPN container receives the activation code and extra permissions. It uses `NET_ADMIN` and `/dev/net/tun` for the tunnel and `SYS_PTRACE` to inspect its own processes. Keep its [process namespace](https://docs.docker.com/reference/cli/docker/container/run/#pid) separate from the host and other containers.
 
-Requirements:
-- `EXPRESSVPN_CODE` in `~/.flight-finder/.env`
-- Docker host must have `/dev/net/tun` (kernel TUN module)
-- The sidecar needs `NET_ADMIN` capability
+The web app reaches the control API and SOCKS5 proxy on a private Docker network. Neither port is published. Only comparison browsers use the proxy.
 
-Only Playwright traffic goes through the VPN. Database, Redis, and web UI traffic stay on normal Docker networking.
+For an original installer setup, run the current installer interactively and approve moving the code. It checks the old overlay before replacing it. Custom overlays require manual review. The web updater stops before changing an incompatible setup. The [standalone Compose overlay](docker-compose.vpn.yml) targets AMD64.
+
+The installer keeps the code in `~/.flight-finder/.env.expressvpn` as a single `CODE` entry with mode `0600`. To replace it, edit that file on the host and run `flight-finder start`. This also briefly restarts the web app. Keep this file and the control key private. Never post resolved Compose settings.
+
+Existing encrypted codes stay in the database. **Change** and **Cancel** are available on older installations that still manage a saved code in Settings. Updating that copy does not reconfigure a running container.
+
 </details>
 
 <details>
@@ -550,6 +564,10 @@ Shared access (self hosted):
   access reset                           Replace the shared password locally
   access list                            List Sidedoor principals
   access device <principalId> [name]     Create a scoped API device token
+  access agent <principalId> [name]      Issue a flight reader and preview credential
+  access approver <principalId> [name]   Issue a credential to confirm or cancel previews
+  access agents                          List flight device IDs and expiry dates
+  access revoke-agent <deviceId>         Revoke one flight device
 ```
 
 <details>
@@ -782,7 +800,8 @@ Deployment settings are in `~/.flight-finder/.env` (generated by the installer).
 | `CRON_ENABLED` | `true` | Enable built-in scrape scheduler |
 | `CRON_INTERVAL_HOURS` | `3` | Hours between scrape runs |
 | `HOST_PORT` | `3003` | Host port for Flight Finder |
-| `EXPRESSVPN_CODE` | -- | ExpressVPN activation code (for VPN comparison) |
+| `EXPRESSVPN_CODE` | -- | Installer file reference for older launchers. The activation code stays with the container. |
+| `EXPRESSVPN_CONTROL_KEY` | -- | Random 32-byte hex key shared by the web app and the ExpressVPN control API |
 </details>
 
 <details>
@@ -876,7 +895,7 @@ Owner access is required at `/admin`:
 - **Configure LLM** -- choose extraction provider and model
 - **Monitor costs** -- see LLM API usage per scrape run
 - **View fetch history** -- success/failure status, errors, snapshot counts
-- **VPN setup** -- paste ExpressVPN activation code, configure default countries
+- **VPN setup** lets you select ExpressVPN or Mullvad via Tailscale and choose default countries.
 </details>
 
 ## Development
@@ -930,7 +949,7 @@ sessions, provider credentials, and policy.
 | LLM | Anthropic, OpenAI, Google, Claude Code, Codex, Ollama, llama.cpp, or vLLM |
 | Charts | Plotly.js (interactive) |
 | Cron | Built-in (node-cron) or external trigger |
-| VPN | ExpressVPN sidecar (Docker, SOCKS5 proxy) |
+| VPN | ExpressVPN or Mullvad via Tailscale |
 </details>
 
 ### Image verification and staging
