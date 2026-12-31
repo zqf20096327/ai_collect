@@ -10,7 +10,7 @@
 
 Give it a target and an objective. It plans the work, executes it through specialist agents, records every exchange with the target as evidence, and only claims what it can prove with a reproduced PoC.
 
-It is built on three projects. The [Hermes Agent](https://github.com/NousResearch/hermes-agent) provides the runtime: agent loop, memory, skills, a web surface and a messaging gateway for Telegram, Discord, WhatsApp and more. [ARTEX](https://github.com/BaaRai/ARTEX) contributes the methodology: two graphs (assets and exploration), a planner that emits intents, workers that execute one intent each, and evidence attached to every finding. [Decepticon](https://github.com/BitterSecurity/Decepticon) contributes the orchestration: specialist agents that stay in their lane, an isolated sandbox, and Rules of Engagement stored as documents.
+It is built on three projects. The [Blacktex Agent](https://github.com/NousResearch/blacktex-agent) provides the runtime: agent loop, memory, skills, a web surface and a messaging gateway for Telegram, Discord, WhatsApp and more. [ARTEX](https://github.com/BaaRai/ARTEX) contributes the methodology: two graphs (assets and exploration), a planner that emits intents, workers that execute one intent each, and evidence attached to every finding. [Decepticon](https://github.com/BitterSecurity/Decepticon) contributes the orchestration: specialist agents that stay in their lane, an isolated sandbox, and Rules of Engagement stored as documents.
 
 The offensive doctrine lives in the agent's soul (SOUL.md, role prompts, 347 skills from both catalogs). The authorization layer lives in code — as **your** rules, not built-in refusals. When the platform blocks something, the block is signed `Blocked by hook:` and target content cannot forge that signature.
 
@@ -153,7 +153,7 @@ All offline except those proving against local servers.
 
 ## Sources
 
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) (MIT) — runtime, gateway, skills, memory, cron, subagents, web surface.
+- [Blacktex Agent](https://github.com/NousResearch/blacktex-agent) (MIT) — runtime, gateway, skills, memory, cron, subagents, web surface.
 - [ARTEX](https://github.com/BaaRai/ARTEX) (AGPL-3.0) — graphs, intents, traffic evidence, intercept, egress, probes, knowledge, jepa.
 - [Decepticon](https://github.com/BitterSecurity/Decepticon) (Apache 2.0) — red-team orchestrator, specialists, sandbox, RoE, skill catalog.
 

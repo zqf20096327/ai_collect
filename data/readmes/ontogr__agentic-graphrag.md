@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.ontogr/agentic-graphrag -->
 <h1 align="center"><a href="https://github.com/ontogr/agentic-graphrag">Agentic GraphRAG</a></h1>
 
 <h3 align="center">Context graphs that connect enterprise knowledge, conversation history, and decision traces.</h3>
@@ -398,7 +399,7 @@ To extract on your machine instead of through your agent, install `agentic-graph
 
 ## Contributing
 
-We welcome bug fixes, new features, documentation improvements, and other contributions. Please read our [Contributing guide](CONTRIBUTING.md) before submitting a pull request.
+We welcome bug fixes, new features, documentation improvements, and other contributions. Please read our [Contributing guide](https://github.com/ontogr/agentic-graphrag/blob/main/CONTRIBUTING.md) before submitting a pull request.
 
 ## Acknowledgements
 

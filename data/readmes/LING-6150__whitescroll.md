@@ -60,12 +60,13 @@ Classes stay in your browser. [Export a copy](docs/guide.md#share-an-editable-cl
 
 ## What gets checked
 
-For supported tasks, a second model call reads the request without seeing the proposed answer. WhiteScroll compares the two readings using rules defined in Lean. Unresolved disagreements block the result. Both readings can still share a mistake.
+For calculations, a separate model call reads the request without seeing the proposed result. For ordinary replies and cards, a reviewer sees the final text and checks it against the request. Rules defined in Lean check the structured decisions. Unresolved disagreements block the result. Both readings can still share a mistake.
 
 | Task | What WhiteScroll checks |
 | --- | --- |
 | [Linear proofs](docs/lean-operations.md#proofs-证明) | Native Lean proves the formal implication. A separate review checks that it matches the request. |
-| [Subject worksheets](docs/lean-operations.md#worksheets-学科计算) | Exact calculations or input checks for numerical estimates, depending on the worksheet. |
+| [Subject worksheets](docs/lean-operations.md#worksheets-学科计算) | Exact calculations or checks on inputs, output bounds and displayed precision for estimates. |
+| Chat replies and cards | The review must cover the goal, givens, conditions and units, and cite the request verbatim. |
 | [Diagrams and charts](docs/lean-operations.md#charts-and-algebra-图表与代数) | Source values, labels, calculations and supported geometric relationships. |
 | [Lessons and board edits](docs/lean-operations.md#shared-checks-共用核验) | Quiz targets, playback order, links and layout constraints. |
 

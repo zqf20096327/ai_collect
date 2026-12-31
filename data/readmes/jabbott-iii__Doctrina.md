@@ -189,12 +189,13 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   dependencies locked with Carton and checked with CPAN::Audit. It relies on `writing.md` for POD
   and error messages, so adopt both. The HTML that templates write also follows
   `web-front-end.md`.
-- [`rules/roadmap-and-docs.md`](rules/roadmap-and-docs.md): how to plan and document a project
-  in the style of Nadir's `docs/` folder, covering the numbered core documents, a roadmap of
-  milestones and checkable tasks with a backlog of triggers, append-only decision records,
-  specs for each part of the system, a feature list tied to the roadmap, and where status is
-  reported. It includes a template for each document, and relies on `writing.md` for the text,
-  so adopt both.
+- [`rules/roadmap-and-docs.md`](rules/roadmap-and-docs.md): how to plan and document a project in
+  the style of Nadir's `docs/` folder, covering the numbered core documents, a roadmap of milestones
+  and checkable tasks with a backlog of triggers, append-only decision records, specs for each part
+  of the system, a feature list tied to the roadmap, and where status is reported. The roadmap lists
+  every milestone in full, even behind a gate that hasn't passed, so you can look ahead to future
+  goals. It includes a template for each document, and relies on `writing.md` for the text, so adopt
+  both.
 - [`rules/teaching-materials.md`](rules/teaching-materials.md): how to write courses, workbooks, and
   formal articles that educate readers, as a university professor. It covers when to use Markdown,
   Jupyter notebooks, or LaTeX; objectives-first course design; exercises, answer keys, and rubrics;
@@ -220,21 +221,22 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   It relies on `roadmap-and-docs.md`, `commits.md`, and `writing.md`, and uses `dependencies.md`
   and `testing.md` where they are adopted.
 - [`skills/add-roadmap-tasks/`](skills/add-roadmap-tasks/SKILL.md): `/add-roadmap-tasks [work]`
-  extends `/build-roadmap-and-docs` to work that comes up once the roadmap exists: a feature, a
-  bug, an issue, or a backlog item whose trigger has happened. It first checks whether a task, the
-  backlog, or the code already covers the work, and whether a non-goal or a decision rules it
-  out. It places each new task in the first open milestone whose goal the work serves, with the
-  next ID that milestone has never used, and writes it in the roadmap's shape, with its
-  dependencies, acceptance criteria, and exact checks. In the same change, it updates the
-  documents the work touches: planned spec sections, decision records drafted as `Proposed`, the
-  feature list, the milestone's gate, the agent guide, and the status counts. It proposes every
-  change before it writes, and never ticks a task or rewrites a finished one. With `backlog:`, it
-  adds a backlog item with its trigger instead, and given nothing, it finds work the documents
-  promise that no task covers. To prevent mistakes, it works with a small swarm of agents, separate
-  runs of the LLM with contexts of their own: searchers look for the work under other names,
-  skeptics look for what is wrong with the plan before you see it, newcomers try to follow the new
-  tasks, and reviewers compare the old documents with the new ones. It relies on
-  `roadmap-and-docs.md`, `commits.md`, and `writing.md`, and runs the roadmap check from
+  extends `/build-roadmap-and-docs` to work that comes up once the roadmap exists: a feature, a bug,
+  an issue, or a backlog item whose trigger has happened. It first checks whether a task, the
+  backlog, or the code already covers the work, and whether a non-goal or a decision rules it out.
+  It places each new task in the first open milestone whose goal the work serves, with the next ID
+  that milestone has never used, and writes it in the roadmap's shape, with its dependencies,
+  acceptance criteria, and exact checks. Then it puts that milestone's unfinished tasks back in the
+  order they can be done, moving any that now have to come earlier or later, and keeps every ID. In
+  the same change, it updates the documents the work touches: planned spec sections, decision
+  records drafted as `Proposed`, the feature list, the milestone's gate, the agent guide, and the
+  status counts. It proposes every change before it writes, and never ticks a task or rewrites a
+  finished one. With `backlog:`, it adds a backlog item with its trigger instead, and given nothing,
+  it finds work the documents promise that no task covers. To prevent mistakes, it works with a
+  small swarm of agents, separate runs of the LLM with contexts of their own: searchers look for the
+  work under other names, skeptics look for what is wrong with the plan before you see it, newcomers
+  try to follow the new tasks, and reviewers compare the old documents with the new ones. It relies
+  on `roadmap-and-docs.md`, `commits.md`, and `writing.md`, and runs the roadmap check from
   `build-roadmap-and-docs`, so adopt that skill too.
 - [`skills/next-task/`](skills/next-task/SKILL.md): `/next-task [task-id]` works through the
   roadmap one task at a time. It picks the next unblocked task (or the one named), asks the
@@ -269,8 +271,10 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   clusters the roadmap's tasks into phases by dependency, risk, and deliverable, and gives each
   phase a gate of checkable criteria: integration, budgets, the full check, open work,
   decisions, documents, and risks. Given a phase, it evaluates that gate with evidence gathered
-  in this session and records the result, and you confirm a pass. Empty, it shows every gate's
-  state. It relies on `roadmap-and-docs.md`, `commits.md`, and `writing.md`.
+  in this session and records the result, and you confirm a pass. Empty, it shows every phase, with
+  its goal, its tasks, and its gate's state, so you can look ahead to future goals. It relies on
+  `roadmap-and-docs.md`, `commits.md`, and `writing.md`, and runs the roadmap check from
+  `build-roadmap-and-docs`.
 - [`skills/sweep-code/`](skills/sweep-code/SKILL.md): `/sweep-code [scope]` scans the code for
   bugs, dead code, and slow code: the bugs tools miss, from dropped errors to races; unreachable
   code, unused declarations, files, and dependencies, and suppressions that hide nothing; and code
@@ -313,7 +317,11 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   module, interactive Jupyter labs, LaTeX problem sets and exams whose answer keys come from the
   same source, graded notebooks through nbgrader, and a Jupyter Book website that leaves the keys
   out. It runs every notebook, compiles every document, and checks the website for leaked
-  answers. Given an existing course's code, it continues from the plan's checklist. It relies on
+  answers. To keep the course accurate, it works with a swarm of agents, separate runs of the LLM
+  with contexts of their own: skeptics question the plan before you see it, fact checkers find what
+  settles each statement, solvers work every exercise without seeing its answer, and testers try to
+  get wrong answers past each check. Given an existing course's code, it continues from the plan's
+  checklist, and offers to check any module that a swarm hasn't checked yet. It relies on
   `teaching-materials.md`, `commits.md`, and `writing.md`.
 - [`skills/build-godot-game/`](skills/build-godot-game/SKILL.md):
   `/build-godot-game [idea, feature, or milestone]` designs, builds, tests, and ships a video game
@@ -328,6 +336,20 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   and business decisions, engine upgrades, and every addon stay yours. It relies on `godot.md`,
   `commits.md`, and `writing.md`, and uses `testing.md`, `roadmap-and-docs.md`, and
   `pair-programming.md` where they are adopted.
+- [`skills/create-pixel-art/`](skills/create-pixel-art/SKILL.md): `/create-pixel-art [assets]` makes
+  original 2D pixel art at a professional level: characters, animations, tilesets, backgrounds,
+  interface art, icons, and effects. It first agrees on a one-page style guide with you, and proves
+  the style with one finished sample and a mock screen before it makes a batch. It draws in code,
+  with a Python script for each asset, so the art can be changed, reviewed as text, and built again,
+  and it opens each picture to judge and fix it. The skill's own drawing tool needs only Python. It
+  writes sprite sheets, their frame timing, GIF previews, and an Aseprite file that an artist can
+  continue from, and it turns sheets into Godot animations and tilesets. The tool also finds faults
+  that the eye misses, such as colors outside the palette, blurred pixels, seams in tiles, and
+  flashing. A small swarm of agents, separate runs of the LLM with contexts of their own, then looks
+  at the art: viewers who aren't told what it shows, a critic, and an animator. The style, the
+  characters, and what to tell stores about generative AI stay yours to decide. It relies on
+  `commits.md` and `writing.md`, and uses `godot.md` and `roadmap-and-docs.md` where they are
+  adopted.
 - [`skills/build-language-packs/`](skills/build-language-packs/SKILL.md):
   `/build-language-packs [languages] [scope]` translates an app's user-facing text into Mandarin
   Chinese, Hindi, Spanish, Standard Arabic, French, Bengali, Portuguese, Indonesian, and Urdu, as
@@ -740,8 +762,8 @@ skill, a page that describes each rule, and each course's Jupyter Book, in the s
 The skills and rules pages come from the "Rules" and "Skills" lists in this README and from each
 file's front matter, so a rule or skill appears on the website once it is listed here. Keep each
 entry in its current form, a bullet that starts with the linked path and a colon, because the
-build reads it. The build stops if a rule or skill is missing from the lists, or if a link on the
-three pages leads nowhere.
+build reads it. The build stops if a rule or skill is missing from the lists, if a link on the
+three pages leads nowhere, or if a course page shows an answer that should stay collapsed.
 
 Each course's `myst.yml` extends `site/books.yml`, which gives every book Doctrina's logo and
 icon, a link back to the website, and a GitHub link, in place of MyST's own branding.

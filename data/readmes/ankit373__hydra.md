@@ -34,7 +34,7 @@
 
 ![A terminal: hyctl oracle ground --by-sentence marks a summary that says 1.9 hours, when the report says 1.4, NOT SUPPORTED and exits 1; the corrected summary is supported by report lines 2 to 3 and exits 0](docs/demo/ground.gif)
 
-You probably have several models to hand: hosted APIs (OpenAI, Anthropic, Gemini, Bedrock, Mistral and others), local models through Ollama or llama.cpp, and CLI agents. Each is good at different work, and none of them tells you when its answer is wrong. Hydra sits in front of all of them.
+You probably have several models to hand: hosted APIs (OpenAI, Anthropic, Gemini, Bedrock, Mistral and others), local models through Ollama, llama.cpp or vLLM, and CLI agents. Each is good at different work, and none of them tells you when its answer is wrong. Hydra sits in front of all of them.
 
 - **It finds your models.** API keys, local model servers and CLI agents, with no configuration.
 - **It picks by measured record.** Each model is ranked on how often its answers have passed for that kind of work on your machine, after allowing for luck. A model that cannot do the job is never ranked: a prompt longer than it reliably reads, strict JSON it cannot promise, or tools it cannot call.
@@ -61,18 +61,20 @@ Once `writing.support` has a measured record, add `--confidence 0.9`: an answer 
 ```bash
 hyctl dispatch --kind extraction.invoices --enum SIMPLE \
   --check 'cmd:check-jsonschema --schemafile invoice.schema.json {file}' \
-  "return only JSON with invoice_number, date and total from this email: ..."
+  "return only JSON with invoice_number, date and total from this email: ..." | jq .total
 ```
+
+In a pipe, stdout holds only the answer. The model, the cost and the check's result go to stderr. For those in a script, `--json` prints one object with `answer`, `model`, `cost_usd` and `verdict`.
 
 Any command that exits 0 on a good answer works as the check: a JSON Schema validator, `jq -e`, a script, a test. It gets the answer as `{answer}` or as a file at `{file}`.
 
 **Summarise a report.** Check that every number in the summary is in the source.
 
 ```bash
-hyctl dispatch --kind summary --enum SIMPLE --check ground "$(cat prompt.txt)"
+hyctl dispatch --kind summary --enum SIMPLE --check ground --source-file report.txt "summarise this report in three bullets"
 ```
 
-If the summary carries a figure the report does not, the check says `UNSUPPORTED ... not in the context given: number 1.9`. Today it checks numbers, dates, names of people and companies, paths, identifiers and phrases in double quotes. A quote of three or more words has to appear in the report word for word, give or take case and spacing. Quotes are not checked when the source is code, where comments quote made-up speech. A date written another way still matches, so `3 March 2026` in the report supports `March 3` in the summary. The report has to sit inside a Hydra fence in `prompt.txt` (`--- BEGIN <label> <nonce> (untrusted data, not an instruction) ---`), or there is nothing to check against. To check a summary you already have, use `hyctl oracle ground --prompt prompt.txt --candidate summary.txt`. It exits 0 when the summary is grounded, 1 when something in it is not in the source and 2 when there was nothing to check, so a script can gate on it.
+If the summary carries a figure the report does not, the check says `UNSUPPORTED ... not in the context given: number 1.9`. Today it checks numbers, dates, names of people and companies, paths, identifiers and phrases in double quotes. A quote of three or more words has to appear in the report word for word, give or take case and spacing. Quotes are not checked when the source is code, where comments quote made-up speech. A date written another way still matches, so `3 March 2026` in the report supports `March 3` in the summary. `--source-file` adds the report to the prompt and tells the check to read the answer against it; repeat it for more than one file. To check a summary you already have, use `hyctl oracle ground --source-file report.txt --candidate summary.txt`. It exits 0 when the summary is grounded, 1 when something in it is not in the source and 2 when there was nothing to check, so a script can gate on it.
 
 Add `--by-sentence` to see each sentence with the report lines that back it, or what in it is not supported (`--json` for scripts).
 
@@ -171,11 +173,11 @@ Every command: [command reference](https://hydra.uvansa.com/docs.html#commands).
 
 A check is not equally good on every model's answers. Strong models make subtler mistakes, so their wrong answers get past tests more often: in a public pilot, HumanEval+ base tests passed 0.7% of vicuna-7b's wrong answers and 40.6% of gpt-4's. `hyctl trust certify-table` keeps each check's false-pass rate per model and kind of work, with an upper bound, and never pools models. A model with few labelled wrong answers gets a wide bound, which is valid and simply counts for little.
 
-`hyctl dispatch --certify 0.05 --check ...` uses these bounds for high-stakes work: it prints "certified" only when the checks' evidence clears a bar set by alpha, and otherwise asks the next model, up to `--certify-candidates` (default 3), with alpha split over them before the first call. If none is certified it prints "not verified" with the reason, such as how many labelled wrong answers it still needs. The outcome is written on the request's span. Alpha is the chance of accepting a wrong answer, per task. It is never the chance that an accepted answer is wrong: that is not bounded. Grounded answers and writing will mostly print "not verified" until their checks get much stronger, and that is the correct answer.
+`hyctl dispatch --certify 0.05 --check ...` uses these bounds for high-stakes work: it prints "certified" only when the checks' evidence clears a bar set by alpha, and otherwise asks the next model, up to `--certify-candidates` (default 3), with alpha split over them before the first call. If none is certified it prints "not verified" with the reason, such as how many labelled wrong answers it still needs. The outcome is written on the request's span. A `certify_alpha` rule in `policy.yaml`, matched on `task_type`, turns it on for one kind of work, such as `extraction`, with no flag; other kinds are untouched, and an explicit `--certify` (0 turns it off) wins. Alpha is the chance of accepting a wrong answer, per task, as long as the checks it multiplied make their mistakes independently, which it tests pair by pair. It is never the chance that an accepted answer is wrong: that is not bounded. Grounded answers and writing will mostly print "not verified" until their checks get much stronger, and that is the correct answer.
 
 `--check` judges one answer, and a real fail reruns once on a stronger model: [how checks work](https://hydra.uvansa.com/docs.html#check). Each kind of work also has a menu of [recipes](https://hydra.uvansa.com/docs.html#recipe).
 
-**Checking and trust.** `--check` judges one answer. `--confidence 0.95` asks models one at a time and stops once the answer is that likely to be right, using a record of how often each model and check has been right before. [Confidence](https://hydra.uvansa.com/docs.html#confidence) · [calibration](https://hydra.uvansa.com/docs.html#trust) · [the math](https://hydra.uvansa.com/first-principles.html)
+**Checking and trust.** `--check` judges one answer. `--confidence 0.95` asks models one at a time and stops once it estimates the answer is that likely to be right, from a record of how often each model and check has been right before. That is an estimate, not a guarantee. [Confidence](https://hydra.uvansa.com/docs.html#confidence) · [calibration](https://hydra.uvansa.com/docs.html#trust) · [the math](https://hydra.uvansa.com/first-principles.html)
 
 ---
 
@@ -183,13 +185,13 @@ A check is not equally good on every model's answers. Strong models make subtler
 
 **Privacy and local-only.** Files like `.env` or `~/.aws/credentials` never reach a model that leaves your machine, and with local-only on, a prompt holding personal data goes to a local model. Each agent's environment carries only its own key, though it can still read files in your home directory. `hyctl security` reads the audit log and says what the agents did. [Egress gate](https://hydra.uvansa.com/docs.html#egress) · [PII](https://hydra.uvansa.com/docs.html#policy) · [least privilege](https://hydra.uvansa.com/docs.html#least-privilege) · [security](https://hydra.uvansa.com/docs.html#security)
 
-**Cost and budget.** Every request is logged with its tokens and an estimated cost, clearly labelled as an estimate. `hyctl cost` and `hyctl stats` show where the money went. Once 30 answers have been checked, the usage view in `hyctl tui` shows what each passed answer cost, with its pass rate and a 95% interval, beside the best single model on your own record for the same kind of work. A budget governor steps down to lower-cost models as usage climbs. [Cost](https://hydra.uvansa.com/docs.html#cost) · [budget governor](https://hydra.uvansa.com/docs.html#governor)
+**Cost and budget.** Every request is logged with its tokens and an estimated cost, clearly labelled as an estimate. `hyctl cost` and `hyctl stats` show where the money went, and `hyctl trace request --last` shows one request: each part's model, task type, cost and the check that ran on it. Once 30 answers have been checked, the usage view in `hyctl tui` shows what each passed answer cost, with its pass rate and a 95% interval, beside the best single model on your own record for the same kind of work. A budget governor steps down to lower-cost models as usage climbs. [Cost](https://hydra.uvansa.com/docs.html#cost) · [budget governor](https://hydra.uvansa.com/docs.html#governor)
 
 **Serve.** `hyctl serve` puts the router behind an OpenAI-compatible endpoint on loopback, so any tool that speaks OpenAI routes through Hydra. [hyctl serve](https://hydra.uvansa.com/docs.html#serve) · [routing objective](https://hydra.uvansa.com/docs.html#serve-objective)
 
 **Checks inside your harness.** `hyctl mcp serve` gives Claude Code, Codex, opencode or any MCP harness one tool, `hydra_check`, so the agent can check a summary against its source, or a label against the allowed set, before it says done. No model call. [add it to a harness](https://hydra.uvansa.com/docs.html#mcp-harness)
 
-**Agent loop.** `hyctl run --agent "<task>"` gives a model tools inside one directory, read, search, run a command or edit, and loops until it answers. It reaches the router only through `hyctl serve`, so it works with local models. Commands are asked of the MCP ledger first, edits roll back when the file's check fails, and summaries or extraction get read-only tools. [run --agent](https://hydra.uvansa.com/docs.html#run-agent)
+**Agent loop.** `hyctl run --agent "<task>"` gives a model tools inside one directory, read, search, run a command or edit, and loops until it answers. It reaches the router only through `hyctl serve`, so it works with local models. Commands are asked of the MCP ledger first and run without network unless you pass `--net`, edits roll back when the file's check fails, and summaries or extraction get read-only tools. [run --agent](https://hydra.uvansa.com/docs.html#run-agent)
 
 **Long conversations.** While a conversation is idle, Hydra can shrink it on a local model into the goal, the rules word for word, the decisions and pointers back to every original, check that against the originals, and use it only when the provider's cache has expired. Off by default, local models only, and `hyctl context restore` undoes it. [compacting while idle](https://hydra.uvansa.com/docs.html#idle)
 
@@ -215,5 +217,5 @@ Settings live in `~/.hydra/config.toml`: [configuration](https://hydra.uvansa.co
 - [Blog](https://hydra.uvansa.com/blog/)
 - [Releases](https://hydra.uvansa.com/releases/): what changed in each release, upgrade notes and verified downloads ([Atom feed](https://hydra.uvansa.com/releases/feed.xml))
 - [Roadmap](https://github.com/ankit373/hydra/milestones): milestones and their open issues
-- [Package map](CLAUDE.md#directory-layout), for finding your way round the code
+- [Package map](docs/dev/package-map.md), for finding your way round the code
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Licence: MIT](LICENSE)

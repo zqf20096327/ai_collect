@@ -4,6 +4,8 @@
 [![release](https://img.shields.io/github/v/release/ReallyFloppyPenguin/UltraDive)](https://github.com/ReallyFloppyPenguin/UltraDive/releases/latest)
 [![license: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 ![Windows · macOS · Linux](https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-black)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-reallyfloppypenguin-ultradive-109b31f8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-reallyfloppypenguin-ultradive-109b31f8)
+
 
 **UltraDive is a free, open-source computer-use AI agent: you tell it what to do, by typing or speaking, and it
 watches your screen and clicks and types for you.** It's a real-time, Skydive-style desktop agent for Windows, macOS and

@@ -78,9 +78,9 @@ To investigate your own incidents, run `cp .env.local.example .env.local`, add a
 
 ## Connect live telemetry
 
-The samples and the public demo use built-in data. Deploy history has no live source yet.
+The samples and the public demo use built-in data. Your own incidents can use live data.
 
-Custom investigations can read Prometheus metrics and Loki logs:
+Custom investigations can read Prometheus metrics, Loki logs and, [if you add a query for it](./docs/self-hosting.md#deploy-history), the deploy history:
 
 1. Copy `telemetry.config.example.json` to `telemetry.config.json` and adapt the queries to your labels. The example uses OpenTelemetry HTTP metric names. Every query must select one service with an exact match such as `service_name="$service"`.
 2. In `.env.local`, set `TELEMETRY_CONFIG=telemetry.config.json` with `PROMETHEUS_URL`, `LOKI_URL`, or both.
@@ -106,6 +106,8 @@ Or build it from a clone of this repo:
 npm ci && npm run build:cli
 (cd cli && npm link)           # puts `sre` on your PATH; or run `node cli/bin/sre.mjs` instead
 ```
+
+**Check a vLLM server.** `sre vllm http://localhost:8000` is the [check from the top of this page](#run-vllm-check-it-now). It needs no key and no settings.
 
 **Investigate live telemetry.** This runs the same agent on your computer, without the web app or Supabase. It uses the settings from [Connect live telemetry](#connect-live-telemetry) and your model key:
 
@@ -164,7 +166,7 @@ What you get here: the model cannot write queries or choose a URL, code checks e
 - **Distributed rate limiting is optional** (`src/lib/rateLimit.ts`) — configure Upstash REST credentials in production; without them the app deliberately falls back to per-instance memory counters and reports the capability as disabled in `/api/healthz`.
 - **Judge ≠ ground truth** — same model family judges the analyzer. I guessed "~10–20% optimistic bias"; then I measured it. `npm run evals:crossjudge` holds each analysis fixed and re-scores it with an independent vendor (Claude Sonnet 4.6). Result over 20 analyses: the same-family judge scores **+0.24 higher on overall** (4.48 vs 4.24, ~5% — the guess was an overestimate), worst on `actionability`/`completeness` (−0.40 each), zero bias on `safety` (90% exact agreement). Pearson r 0.59, 70% within ±0.5. So: the bias is real but ~5%, not 10–20%, and it's concentrated, not uniform. No human scores have been recorded yet (see [EVALUATION.md](./EVALUATION.md)).
 - **Limited repeats** — the default eval batch uses 3 repeats per cell, but this is still too small for narrow confidence intervals.
-- **No results from a real incident yet** — live diagnosis is tested on two sets that I made. On 10 simulated fault cases read from real Prometheus and Loki servers, the agent ranked the injected cause first in 24 of 29 runs, up from 16 of 29 before two fixes this test led to. A single call with all the evidence did about as well (24 of 30) at about a quarter of the cost ([method, failures and limits](./notes/reports/live-fault-eval.md)). The other set is 11 cases from 10 recordings of a real vLLM server with a very small model, most of them faults I caused on purpose ([report](./notes/reports/vllm-fault-eval.md)). Deploy history has no live source.
+- **No results from a real incident yet** — live diagnosis is tested on two sets that I made. On 10 simulated fault cases read from real Prometheus and Loki servers, the agent ranked the injected cause first in 24 of 29 runs, up from 16 of 29 before two fixes this test led to. A single call with all the evidence did about as well (24 of 30) at about a quarter of the cost ([method, failures and limits](./notes/reports/live-fault-eval.md)). The other set is 11 cases from 10 recordings of a real vLLM server with a very small model, most of them faults I caused on purpose ([report](./notes/reports/vllm-fault-eval.md)). None of these tests had a deploy history.
 - **5 scenarios is narrow** — real production has long tails.
 
 ## Documentation

@@ -63,7 +63,6 @@ Try it yourself right now:
 - Visit [Postgres.ai Console](https://console.postgres.ai/), set up your first organization, and provision a DBLab Standard Edition (DBLab SE) to any cloud or on-premises environment.
     - [Pricing](https://postgres.ai/pricing) (starting at $62/month)
     - [Documentation: How to install DBLab SE](https://postgres.ai/docs/how-to-guides/administration/install-dle-from-postgres-ai)
-- Demo: https://demo.dblab.dev (use the token `demo-token` to access)
 - Looking for a free version? Install the DBLab Community Edition by [following this tutorial](https://postgres.ai/docs/tutorials/database-lab-tutorial).
 
 ## How it works
@@ -108,6 +107,9 @@ Read more:
     - Expert-mode form for both logical (dump/restore) and physical (WAL-G, pgBackRest) retrieval
     - Physical (pg_basebackup, WAL-G, pgBackRest) and logical (dump/restore) provisioning
     - Partial data retrieval in logical mode (specific databases/tables)
+    - By default, a nonzero restore command exit stops logical retrieval. Setting `logicalRestore.options.ignoreErrors: true` allows retrieval to continue with potentially incomplete data. For plain SQL, `psql` can print errors and still exit successfully. DBLab warns about detected errors in either mode. Check **Retrieval** and the snapshot list before using a clone. The engine logs each affected database and suggests an image update when the source uses a newer PostgreSQL minor version.
+    - The API reports an optional `restoreWarning` on `/status` under `retrieving`, on `/instance/retrieval`, and on affected logical ZFS snapshots. A clean refresh clears the active warning. Older snapshots keep their warnings, and new branches and snapshots derived from affected data carry them forward.
+    - Counts come from the English `pg_restore` summary or detected `psql` error lines. When `unknownCount` is true, at least one failed command had no count and `reportedErrors` includes only known counts. Plain SQL detection is best effort. An absent warning does not guarantee data integrity.
     - When `logicalRestore` creates a database from a custom or directory archive, it preserves per-role database settings. It creates missing roles referenced by those settings as `NOLOGIN` on the target. The restore user needs permission to create those roles. Existing login attributes stay unchanged.
     - Database renaming during snapshot creation (`databaseRename` option)
     - Continuous update in physical mode

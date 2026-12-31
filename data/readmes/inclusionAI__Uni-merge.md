@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://www.inclusion-ai.org/Uni-merge/">
-  <img src="docs/assets/unimerge-banner.png" alt="Uni-merge: Standing on Open Giants. Zero Retraining." width="100%">
+  <img src="docs/assets/unimerge-banner.svg" alt="Uni-merge: Standing on Open Giants. Zero Retraining." width="100%">
 </a>
 
 <br>
@@ -23,7 +23,6 @@
   <a href="https://huggingface.co/collections/inclusionAI/uni-merge"><img src="https://img.shields.io/badge/HuggingFace-Models%20%26%20Bench-fbbf24?style=flat-square&logo=huggingface&logoColor=111827" alt="HuggingFace Collection"></a>
   <a href="#research-benchmark"><img src="https://img.shields.io/badge/Papers-arXiv-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="Papers"></a>
   <a href="#contact"><img src="https://img.shields.io/badge/Contact-Team-0d9488?style=flat-square&logo=gmail&logoColor=white" alt="Contact"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-475569?style=flat-square" alt="Apache-2.0 License"></a>
 </p>
 
 <p>
@@ -56,6 +55,7 @@
 - `[2026-12-24]` **`CalibFlow`** (incl. **`CADS-Flow`** & **`TR-CalibFlow-MoE`**) paper released: general anchor (`λ_gen`), 2-pass smooth IRLS & 3D sparse MoE slicing — [arXiv:2612.38977 ↗](https://arxiv.org/abs/2612.38977)
 
 **🧰 Toolkit**
+- `[2026-12-31]` **`Pre-Merge Expert Audit & Solver Router`** (`SKILL.md` + 3 CLIs): fail-closed 6-Gate screening (LoRA target check, ΔW norm, Base-template format-drift smoke test & auto solver routing) — [Audit Skill ↗](skills/expert-premerge-audit/SKILL.md)
 - `[2026-12-30]` **`19 Solvers`** (13 community + 6 in-house) with native **`Gemma-4` hybrid RoPE** & **`6 MoE Families`** support — [MoE Support ↓](#moe-support)
 - `[2026-12-27]` Zero-copy **Full + 3D MoE LoRA** hybrid loading with **`60×+ SparseDelta`** lossless streaming — [Quick Start ↓](#quick-start)
 - `[2026-12-23]` **`Auto-Merge Agent`** (`SKILL.md`): automated license audit & answer-free calibration builder across **9 domains** — [Agent Skill ↗](skills/unimerge-auto-merge/SKILL.md)
@@ -249,7 +249,7 @@ Calibration budgets are per expert and configurable via `--samples-per-expert` (
 | SMB | `regmean` | — | 256 | Activation-Gram regression with a closed-form solve. |
 | SMB | `esm` | — | 32 | Essential Subspace Merging using activation displacement. |
 | SMB | `regmean-plusplus` | `regmean++` | 256 | Sequential blockwise regression using the merged prefix. |
-| SMB | **`modulefit`** | `module-fit` | 256 | Hierarchical linear, attention, FFN, and block fitting with an FP64 linear solve. [Paper](#research-benchmark) |
+| SMB | **`modulefit`** | `module-fit` | 256 | Two-class (`image : non-image`) + expert-expectation energy normalized hierarchical linear, attention, FFN, and block fitting (`--use-response` supported). [Paper](#research-benchmark) |
 | SMB | **`cads-flow`** | `cads`, `cads-step1` | 16–256 (default 256) | Conflict-aware dual-subspace spectral flow with one solve. [Paper](#research-benchmark) |
 | SMB | **`cads-flow-irls`** | `cads-irls` | 16–256 (default 256) | Two-pass spectral flow with functional-residual reweighting. |
 | SMB | **`calibflow`** | `cads-flow-v2` | 16–256 (default 256) | General-anchor regularization (λ_gen) and two-pass smooth-tanh IRLS with a frozen Base carrier. [Paper](#research-benchmark) |
@@ -265,11 +265,11 @@ CalibFlow extends CADS-Flow-IRLS with a general-domain Gram regularizer whose ta
 | :--- | :--- | :--- | :--- |
 | **9B–12B+ Dense / Hybrid VLM** | **`InvSpec`** | `--baseline invspec --lambda-gen 1.0 --general-data ...` | #1 Pareto on 25-bench Qwen3.5-9B (`98.10%`) & Gemma-4-12B-IT (`98.93%`), `23–35×` faster than `eigh`, `0.0002%` drift under clones/noise. |
 | **256E+ Sparse-MoE / 0-GB Gram Budget** | **`PythaFold`** | `--baseline pythafold --parameter-scope qwen4-moe --general-data ... --general-samples 72` | **0 GB Gram** (saves `>360 GB`), unlocks Top-K MoE routers (`40/40` layers co-adapted, `+3.27 pp` over frozen-router `CalibFlow` on 35B MoE) & #1 on cross-regime 4B (`67.44%`). |
-| **0.8B–2B Dense (high `K`)** | **`ModuleFit`** | `--baseline modulefit` | Hierarchical linear → attention → FFN → block fitting prevents compact-model collapse (`K=16`). |
+| **0.8B–2B Dense (high `K`)** | **`ModuleFit`** | `--baseline modulefit [--use-response]` | Two-class + expert-expectation energy hierarchical linear → attention → FFN → block fitting prevents compact-model collapse (`K=16`). |
 | **27B–31B Heterogeneous Dense** | **`TR-CalibFlow`** | `--baseline calibflow --calibflow-init-mode zero --calibflow-trust-cap 0.35 --lambda-gen 1.0` | Tames heterogeneous community update energies (up to `185×` spread) without hurting generalist stability. |
 | **35B–125B+ Sparse-MoE (Gram-anchored)** | **`TR-CalibFlow-MoE`** | `--baseline calibflow --calibflow-init-mode zero --calibflow-trust-cap 0.025 --lambda-gen 1.0 --calibflow-moe-lambda-ratio 1.0` | Adds 3D unrouted-slice protection (`α_{k,e}=0`) + MoE-level safety anchoring with manual trust-region cap. |
 
-> **5-Step Expert Curation Checklist** (full 10 battle-tested rules in [`skills/unimerge-auto-merge/SKILL.md`](skills/unimerge-auto-merge/SKILL.md)): **(1) Lineage & license audit** (same base/vocab, Apache-2.0/MIT, reject quantized shells & uncensored/abliterated variants) → **(2) Scale-aware pool size** (`K=8–10` dense, `K=5–8` high-SNR for 100B+ MoE) → **(3) One orthogonal champion per domain** (verified positive delta over Base; prefer Full BF16 over `r=4` LoRA) → **(4) Pair counter-balancers** (pair long-CoT with concise/anti-slop, balance Chart/OCR with GUI/Grounding, always keep a **Safety expert + zero-target General/Safety Anchor** `λ_gen>0`) → **(5) 1:1 benchmark binding** (track both Strict Specialist Absorption and Common-7/8 General Retention).
+> **6-Gate Pre-Merge Audit & Solver Router** (executable CLIs + full rules in [`skills/expert-premerge-audit/SKILL.md`](skills/expert-premerge-audit/SKILL.md) and [`skills/unimerge-auto-merge/SKILL.md`](skills/unimerge-auto-merge/SKILL.md)): **(1) Remote lineage, license, gated, quant & abliteration screen** (`audit_remote_hf.py`) → **(2) Full/LoRA safetensors key diff, visual-graft check & `chat_template` diff** → **(3) CPU streaming `‖ΔW‖/‖W_base‖` norm, special-token drift, pairwise cosine & auto solver routing** (`audit_local_weights.py`) → **(4) Official Base-template 6-prompt format-drift & safety smoke test** (`audit_template_smoke.py`, quarantines empty post-think / looping / broken-vision experts) → **(5) Pool counterbalance & answer-free calibration validation** → **(6) `--dry-run` sign-off**.
 
 <a id="moe-support"></a>
 ### 🧩 Sparse-MoE Architecture Support
@@ -406,13 +406,20 @@ Download the experts and matching validation data from [HF Hub: inclusionAI/Merg
 <a id="quick-start"></a>
 ## ⚡ Quick Start
 
+> **End-to-End Recommended Workflow** *(1:1 aligned with our [Project Homepage ↗](https://www.inclusion-ai.org/Uni-merge/#quickstart))*:
+>
+> **`0. Environment`** → **`1. Pre-Merge Expert Audit Skill`** *(6-Gate expert screening & solver router)* → **`2. Auto-Merge & Calibration Data Skill`** *(license audit & answer-free data mining)* → **`3. One-Click Merge`** *(`CalibFlow` · `InvSpec` · `PythaFold` · `ModuleFit` · `WUDI` · `CADS-Flow`)*
+
 <a id="installation"></a>
-### 1. Environment & Installation
+### 0. Environment & Installation
 
 - **OS & Python**: Linux (Ubuntu 20.04/22.04+), **Python 3.10–3.12** (`3.12` recommended).
 - **PyTorch & CUDA**: **PyTorch `>= 2.4`** with **CUDA 12.1 / 12.4** (install CUDA-matched `torch` first and preserve host `torch` when installing `requirements.txt`).
 - **Core Runtime**: **`transformers==5.5.4`** (`requirements.txt`, verified by `check_dependencies.py`).
-- **Optional Acceleration & Serving**: `flash-linear-attention` (`fla`, recommended for `ModuleFit`), `vllm>=0.18.0` for serving; `scripts/prepare_calib.py` needs only Python stdlib + `Pillow`.
+- **Optional Acceleration & Serving**: `flash-linear-attention` (`fla`, recommended for `ModuleFit`), `vllm>=0.18.0` (Gate 4 smoke test & serving); `scripts/prepare_calib.py` needs only Python stdlib + `Pillow`.
+
+<details>
+<summary><strong>📦 Installation &amp; Verification Commands (Click to expand)</strong></summary>
 
 ```bash
 # 1. Create a clean Python 3.12 environment (skip if reusing an existing CUDA PyTorch env)
@@ -427,7 +434,7 @@ git clone https://github.com/inclusionAI/Uni-merge.git
 cd Uni-merge
 pip install -r requirements.txt
 
-# (Optional) Linear-attention acceleration (recommended for ModuleFit) & vLLM serving
+# (Optional) Linear-attention acceleration (recommended for ModuleFit) & vLLM serving/audit
 # pip install flash-linear-attention
 # pip install "vllm>=0.18.0"
 
@@ -439,88 +446,320 @@ python scripts/run_tests.py
 
 `check_dependencies.py` validates all 38 baseline/scope plans, Python syntax, and runtime imports (`--strict-runtime` enforces `transformers==5.5.4` and runtime model-class availability; omit it on CPU-only machines to run structural checks only). Use `--report /abs/path/report.json` to choose a custom report path, and `run_tests.py --require-full` for full runtime validation.
 
-<details><summary><strong>💻 Hardware, VRAM &amp; Troubleshooting</strong></summary>
+</details>
+
+<details>
+<summary><strong>💻 Hardware, VRAM &amp; Troubleshooting</strong></summary>
 
 - **`WUDI` / `OptMerge`** *(Data-free)*: 1 × 24 GB GPU covers `2B / 4B / 9B`; reserve ~`(K + 2) × model_size` disk for `K` experts + Base + export.
-- **`CADS-Flow` / `CalibFlow` / `InvSpec`** *(Spectral)*: 1 × 24 GB for `2B / 4B`; 1 × 40–80 GB or multi-GPU (`--gpus 0,1,2,3`) for `9B+`. When sweeping multiple `λ` values with `--cads-gram-cache`, point it to fast local scratch (`/tmp`) and clean it afterward.
-- **`PythaFold`** *(Zero-Gram nonlinear)*: 0 GB Gram storage; runs block-by-block on a single 40–80 GB GPU (`9B / 27B / 35B-A3B`) or multi-GPU prefix capture.
+- **`CADS-Flow` / `CalibFlow` / `InvSpec`** *(Spectral)*: 1 × 24 GB for `2B / 4B`; 1 × 40–80 GB or multi-GPU (`--gpus 0,1,2,3`) for `9B+`. When sweeping multiple `λ` values or sharing Grams between `CalibFlow` and `InvSpec`, point `--cads-gram-cache` to fast local scratch (`/tmp`) and clean it afterward.
+- **`PythaFold`** *(Zero-Gram nonlinear)*: **0 GB** Gram storage; runs block-by-block on a single 40–80 GB GPU (`9B / 27B / 35B-A3B`) or multi-GPU prefix capture, and folds cleanly back into standard BF16 weights.
 - **`ModuleFit`** *(Hierarchical fitting)*: Higher activation & FP64 solve memory; multi-GPU 80 GB class recommended for `9B`, with `flash-linear-attention` installed.
 - **Quick troubleshooting**: Verify `transformers==5.5.4` if native model-class import fails, and always run `--dry-run` first on a new expert pool to audit checkpoint compatibility, visual policies, and calibration counts before loading weights onto GPUs.
 
 </details>
 
+<a id="premerge-audit"></a>
+### 1. Step 1 · Pre-Merge Expert Audit & Solver Router Skill
+
+> 🛡️ **Portable Agent Skill**: [`skills/expert-premerge-audit/SKILL.md`](skills/expert-premerge-audit/SKILL.md) &nbsp;·&nbsp; 📋 **Audit Criteria & Cases**: [`skills/expert-premerge-audit/references/audit_criteria_and_cases.md`](skills/expert-premerge-audit/references/audit_criteria_and_cases.md)
+
+Run this **fail-closed 6-Gate pre-merge audit** before downloading weights or burning multi-GPU merge hours. It screens out wrong-base / quantized / abliterated / gated repos, mis-targeted vision-only LoRAs, zero-delta clones, extreme `‖ΔW‖/‖W_base‖` outliers, and **Base-template thinking/format-drift bugs** (experts that write answers inside `<think>` and stop), then **auto-routes the optimal solver** (`InvSpec`, `TR-CalibFlow`, `PythaFold`, `ModuleFit`, or `WUDI`).
+
+- **Gate 1–2 (Remote, 0 GPU · 0 GB)**: Exact Base lineage, Full BF16 / LoRA key & visual-graft check, license & `gated` check (`audit_remote_hf.py`).
+- **Gate 2–3 (Local CPU, ~60s)**: Tokenizer / `chat_template` / EOS diff, relative `‖ΔW‖_F / ‖W_base‖_F`, vision-tower isolation, special-token drift, pairwise ΔW cosine & **auto solver routing** (`audit_local_weights.py`).
+- **Gate 4 (GPU, ~1 min/expert)**: Official Base `chat_template` 6-prompt (+ optional `MATH-500`) vLLM smoke test verifying think-tag closure, non-empty post-think answer rate (`≥ 80%`), loop rate, safety refusal & vision sanity (`audit_template_smoke.py`).
+
+<details>
+<summary><strong>🛠️ View 6-Gate Audit CLI Commands (3 Standalone Scripts)</strong></summary>
+
+```bash
+# Gate 1 & Remote Gate 2: Zero-download HF metadata, license, gated & key/LoRA check
+python3 skills/expert-premerge-audit/scripts/audit_remote_hf.py \
+  --base Qwen/Qwen3.6-27B \
+  --expert qwopus36=Jackrong/Qwopus3.6-27B-v2 \
+  --expert tmax_v11=TMaxxx/tmax-27b-v1.1 \
+  --out-json /tmp/audit_remote.json
+
+# Gate 2 (Local) & Gate 3: Streaming ΔW/W_base norm, template diff, cosine & auto solver router
+python3 skills/expert-premerge-audit/scripts/audit_local_weights.py \
+  --base /abs/path/to/Base-Model \
+  --expert llm:qwopus36=/abs/path/to/qwopus36 \
+  --expert mllm:zwz2=/abs/path/to/zwz2 \
+  --trust-cap 0.35 --sample-layers 24 \
+  --out-json /tmp/audit_weights.json
+
+# Gate 4: Official Base-template format-drift, loop, safety & vision smoke test
+python3 skills/expert-premerge-audit/scripts/audit_template_smoke.py \
+  --base /abs/path/to/Base-Model --include-base \
+  --expert llm:qwopus36=/abs/path/to/qwopus36 \
+  --expert mllm:zwz2=/abs/path/to/zwz2 \
+  --backend vllm --tp 2 --max-tokens 1024 \
+  --out-json /tmp/audit_smoke.json
+```
+
+</details>
+
+<details>
+<summary><strong>🤖 Copy-and-Run Audit Agent Prompt</strong></summary>
+
+```markdown
+Follow `skills/expert-premerge-audit/SKILL.md` in Uni-merge.
+- Shared Base: `[HF repo or /abs/path/to/base]`
+- Candidate Experts: `[name1=org/repo1, name2=org/repo2, ...]`
+- Target Scale / Hardware: `[e.g., 27B Dense or 35B-A3B MoE, 8xA100]`
+
+Run Gate 1–2 remote screening first (`audit_remote_hf.py`), then run Gate 2–3 weight/norm/template audit (`audit_local_weights.py`) and Gate 4 Base-template smoke test (`audit_template_smoke.py`) on staged weights. Output the consolidated 6-Gate Verdict Table (`PASS / WARN / QUARANTINE / REJECT`) and recommend the exact Uni-merge solver & CLI flags before merging.
+```
+
+</details>
+
 <a id="agent-auto-merge"></a>
-### 2. Auto-Merge Agent (No Calibration Data Yet?)
+### 2. Step 2 · Auto-Merge & Calibration Data Mining Skill
 
 > 🧩 **Portable Agent Skill**: [`skills/unimerge-auto-merge/SKILL.md`](skills/unimerge-auto-merge/SKILL.md) &nbsp;·&nbsp; 📊 **Calibration Data Guide**: [`docs/CALIBRATION_DATA.md`](docs/CALIBRATION_DATA.md)
 
-- **Goal**: Automate the most tedious parts of multi-expert merging — discovering compatible same-base specialists, auditing upstream licenses, sourcing strictly answer-free calibration data, and assembling runnable merge commands.
-- **Outcome**: Give any coding agent (Antigravity / Claude Code / Codex / OpenClaw) your target Base and specialist focus, and it outputs a verified **license audit**, validated **`train`-only calibration JSONLs** (for `CalibFlow`, `CADS-Flow`, `ModuleFit`, `RegMean++`, etc.), and a preflighted `--dry-run` merge plan ready to execute.
+After passing Step 1, hand your vetted expert pool to the **Auto-Merge Agent Skill** (compatible with Antigravity / Claude Code / Codex / OpenClaw). It automates upstream license compliance, **answer-free `train`-only validation/calibration data mining** (9 built-in domains + `general_anchor` + our [6-angle sourcing protocol](docs/CALIBRATION_DATA.md#6-angle-expert-data-sourcing-protocol) + MergeBench-VL import), strict anti-leakage validation, and `--dry-run` preflighting.
 
-**1. Auto-build or validate answer-free calibration data.** Build from the 9 built-in domains + `general_anchor`, supply your own JSONLs (`--dataset ROLE=/abs/path.jsonl`), or let the Agent source tailored `train`-only datasets via our [6-angle protocol](docs/CALIBRATION_DATA.md#6-angle-expert-data-sourcing-protocol):
+- **Built-in & Custom Data**: Auto-build 9 domains + `general_anchor`, import [MergeBench-VL `validation_dataset/`](https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md), or mix your own `ROLE=/abs/path.jsonl`.
+- **Strict Anti-Leakage Hygiene**: Enforces `train`-only splits, zero reference answers (`--strict-answer-free`), and `images: []` for text-only LLM specialists.
+
+<details>
+<summary><strong>🛠️ View Calibration Mining &amp; Auto-Merge Planning CLI Commands</strong></summary>
 
 ```bash
+# 1. Auto-build & strictly validate answer-free calibration data (9 domains + general_anchor)
 python scripts/prepare_calib.py --domains all --samples 256 --out ./calib_data
 python scripts/prepare_calib.py --validate ./calib_data/*.jsonl --min-samples 256 --strict-answer-free
-```
 
-**2. Discover specialists & audit upstream licenses.** Review suggested methods, roles, license status, and download steps before running:
-
-```bash
+# 2. Discover same-base specialists, audit licenses, and assemble a preflighted merge plan
 python scripts/auto_merge.py discover --base Qwen3.5-9B --license-allow apache-2.0,mit --limit 5
 python scripts/auto_merge.py plan --base Qwen/Qwen3.5-9B \
   --expert ocr=OpenTensorLab/Qwen3.5-9B-Signature --expert code=Tesslate/OmniCoder-9B \
   --calib-dir ./calib_data --gpus 0,1,2,3 --output ./outputs/merged/model --write-plan plan.md
 ```
 
-Replan with local paths after downloading (`--prepare-calib` auto-fills missing packs, `--run-dry-run` preflights with zero GPU load, and only `--execute` runs the real merge).
+Replan with local paths after downloading (`--prepare-calib` auto-fills missing packs, `--run-dry-run` preflights with zero GPU load, and only `--execute` launches the real merge).
 
-**3. Copy-and-run Agent prompt.** Hand [`skills/unimerge-auto-merge/SKILL.md`](skills/unimerge-auto-merge/SKILL.md) to your agent with the bracketed fields filled in:
+</details>
+
+<details>
+<summary><strong>🤖 Copy-and-Run Auto-Merge &amp; Data Mining Agent Prompt</strong></summary>
 
 ```markdown
 Follow `skills/unimerge-auto-merge/SKILL.md` and `docs/CALIBRATION_DATA.md` in Uni-merge.
 - Shared Base: `[HF repo or /abs/path/to/base]`
-- Specialists & Focus:
+- Vetted Specialists & Focus (from Step 1 Audit):
   1. `ocr` = `[HF repo or /abs/path]` (Focus: `[high-res document & table OCR]`)
   2. `gui` = `[HF repo or /abs/path]` (Focus: `[desktop & web UI element grounding]`)
   3. `code` = `[HF repo or /abs/path]` (Focus: `[Python/C++ coding]`)
 - Data Mode: `[Auto-source public train splits / Use my local ROLE=/abs/path.jsonl + auto-source rest]`
-- Method & GPUs: `[calibflow (--lambda-gen 1.0) / cads-flow]`, `[16-256, default 256]` samples/expert, GPUs `[0,1,2,3]`, output `[/abs/path/to/output/model]`
+- Solver & GPUs: `[invspec / calibflow (--lambda-gen 1.0) / pythafold]`, `[24 or 256]` samples/expert, GPUs `[0,1,2,3]`, output `[/abs/path/to/output/model]`
 
-Profile each specialist & audit upstream licenses, source strictly answer-free `train`-only calibration JSONLs matching each expert's focus (plus `general_anchor.jsonl` for CalibFlow), show an Expert Data Selection & Anti-Leakage Table, validate with `--strict-answer-free`, and stop after `scripts/merge.py --dry-run` for review.
+Profile each specialist & audit upstream licenses, mine strictly answer-free `train`-only calibration JSONLs matching each expert's focus (plus `general_anchor.jsonl`), show an Expert Data Selection & Anti-Leakage Table, validate with `--strict-answer-free`, and stop after `scripts/merge.py --dry-run` for review.
 ```
 
-### 3. Direct CLI Examples (Examples 1–4)
+</details>
 
-Supply a shared Base checkpoint, at least two distinct expert checkpoint directories (`K ≥ 2`, unrestricted), and a new output directory using absolute paths. Append `--dry-run` to validate inputs and scope plans before loading model weights.
+<details>
+<summary><strong>📄 Calibration JSONL Data Format</strong></summary>
 
-#### Command-line options
+Each calibration file is a UTF-8 JSONL file with one JSON object per line. Supported forms include text questions, multimodal questions with local absolute image paths, and chat records:
+
+```jsonl
+{"question": "Explain how binary search works.", "images": []}
+{"question": "<image>\nWhat does this chart show?", "images": ["/abs/path/to/chart.png"]}
+{"messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "<image>\nRead the text in this image."}], "images": ["/abs/path/to/document.png"]}
+```
+
+The `query` field is also accepted. Image placeholders (`<image>`) must match the `images` list length (`images: []` for text-only LLM experts). Assistant turns and reference fields (`answer`, `response`) are ignored. Calibration uses deterministic sampling without replacement with default seed `42`.
+
+</details>
+
+### 3. Step 3 · One-Click Merge Recipes (Examples 1–6)
+
+Supply a shared Base checkpoint, at least two distinct expert directories (`K ≥ 2`, unrestricted), and a new output directory using **absolute paths**. Append `--dry-run` first to validate inputs and scope plans with zero GPU load. Examples 1–5 mirror our [Homepage's 5 Frontier Recipes ↗](https://www.inclusion-ai.org/Uni-merge/#qs-recipes), followed by Example 6 for a 10-expert `CADS-Flow` bash loop.
+
+<details>
+<summary><strong>⚙️ Core CLI Options Reference (Click to expand)</strong></summary>
 
 | Option | Purpose |
 | :--- | :--- |
-| `--baseline` | Required method name or alias from the 19-baseline table above. |
-| `--base` | Required path to the shared Base checkpoint. |
-| `--expert NAME=PATH` | Required at least twice (`K ≥ 2`). Associates a unique role with an expert checkpoint. |
-| `--dataset NAME=PATH`, `--data` | Per-expert calibration JSONL for sample-dependent methods. |
-| `--samples-per-expert N` | Override the default per-expert calibration budget (`16–256`, default `256` for CADS/CalibFlow). |
-| `--parameter-scope` | **Whether vision modules are merged at all**: `with-vision` (default, merges vision + language), `without-vision` (locks Base vision tower untouched; language only), or a custom scope path. |
-| `--visual-policy` | **Who updates vision modules** *(only active under `with-vision`)*: `exclude_text_only` (default — excludes text-only LLM experts from vision merging so they never degrade the vision tower), `include_all` (all experts merge vision), or `freeze_base` (keep Base vision). |
-| `--lambda-gen FLOAT` | CalibFlow general-anchor strength (default `0`; recommended `1.0` with `--general-data`). |
-| `--general-data PATH` | CalibFlow general-domain calibration JSONL. Required when `--lambda-gen > 0`. |
-| `--general-samples N` | CalibFlow general-domain calibration budget (default `256`). |
+| `--baseline` | Required method name or alias from the 19-baseline table (`calibflow`, `invspec`, `pythafold`, `modulefit`, `wudi`, `cads-flow`, etc.). |
+| `--base` | Required absolute path to the shared Base checkpoint. |
+| `--expert NAME=PATH` | Required at least twice (`K ≥ 2`). Associates a unique role with an expert checkpoint (Full BF16 or PEFT LoRA). |
+| `--dataset NAME=PATH`, `--data` | Per-expert answer-free calibration JSONL for sample-dependent methods. |
+| `--samples-per-expert N` | Per-expert calibration budget (`16–256`, default `256` for `CalibFlow` / `InvSpec` / `CADS-Flow` / `ModuleFit`; default `24` for `PythaFold`). |
+| `--parameter-scope` | **Whether vision modules are merged**: `with-vision` (default, vision + language), `without-vision` (locks Base vision; language only), `gemma4`, or a custom scope path. |
+| `--visual-policy` | **Who updates vision modules** *(active under `with-vision`)*: `exclude_text_only` (default — prevents text-only LLM experts from degrading vision), `include_all`, or `freeze_base`. |
+| `--lambda-gen FLOAT` | General-anchor regularization strength for `CalibFlow` & `InvSpec` (default `0`; recommended `1.0` with `--general-data`). |
+| `--general-data PATH` | Zero-target Base general-anchor calibration JSONL (`CalibFlow`, `InvSpec`, `PythaFold`). |
+| `--general-samples N` | General-anchor budget (default `256` for `CalibFlow` / `InvSpec`; `72` recommended for `PythaFold`). |
+| `--calibflow-trust-cap FLOAT` | Optional relative update trust-region cap for `TR-CalibFlow` (recommended `0.35`; safe superset of plain `CalibFlow`). |
+| `--cads-gram-cache PATH` | Optional fast local scratch (`/tmp`) directory to cache & reuse FP32 Gram matrices across `λ` sweeps or between `CalibFlow` and `InvSpec` (clean up after run). |
 | `--gpus` | Required comma-separated physical GPU IDs, e.g. `0,1,2,3`. |
 | `--output` | Required new absolute directory for the merged checkpoint. |
 | `--dry-run` | Print the validated input and scope plan without loading model weights. |
 
-> **Scope vs. visual policy in one sentence**: `--parameter-scope` decides **whether to touch vision layers** (`with-vision` vs `without-vision`); `--visual-policy` decides **which experts may update vision layers** when merging mixed LLM + MLLM pools (`exclude_text_only` prevents text-only experts from polluting vision weights). Run `python scripts/merge.py --help` for advanced solver flags.
+> **Scope vs. visual policy in one sentence**: `--parameter-scope` decides **whether to touch vision layers** (`with-vision` vs `without-vision`); `--visual-policy` decides **which experts may update vision layers** when merging mixed LLM + MLLM pools (`exclude_text_only` isolates text-only experts from vision weights). Run `python scripts/merge.py --help` for full solver flags.
 
+</details>
+
+<a id="example-1-calibflow"></a>
+<a id="example-2-calibflow-with-a-general-anchor"></a>
+#### Example 1 · CalibFlow / TR-CalibFlow *(Flagship · General Anchor + Smooth IRLS)*
+
+- **Best for**: Multi-domain LLM + MLLM & 27B–31B / Sparse-MoE merges with peak general retention (`TR-CalibFlow` adds `--calibflow-trust-cap 0.35` as an outlier safety belt).
+- **Calibration & Scope**: `16–256` prompts/expert + `256` General Anchor (`--lambda-gen 1.0`), `with-vision` + `exclude_text_only`.
+
+<details>
+<summary><strong>💻 View CLI Command — CalibFlow / TR-CalibFlow</strong></summary>
+
+```bash
+python scripts/merge.py \
+  --baseline calibflow \
+  --parameter-scope with-vision \
+  --visual-policy exclude_text_only \
+  --base /abs/path/to/Base-Model \
+  --expert ocr=/abs/path/to/expert-ocr \
+  --expert math=/abs/path/to/expert-math \
+  --dataset ocr=/abs/path/to/ocr-calib.jsonl \
+  --dataset math=/abs/path/to/math-calib.jsonl \
+  --lambda-gen 1.0 \
+  --general-data /abs/path/to/general-anchor.jsonl \
+  --general-samples 256 \
+  --calibflow-trust-cap 0.35 \
+  --gpus 0,1,2,3 \
+  --output /abs/path/to/outputs/calibflow/model
+```
+
+> Uses frozen Base activation carrier + 2-pass `smooth_tanh` IRLS by default (`--calibflow-trust-cap 0.35` enables TR-CalibFlow; omit it for plain CalibFlow). Pass `--cads-gram-cache /tmp/gram_cache` if you also plan to run `InvSpec` or sweep multiple `--lambda-gen` values on the same expert pool.
+
+</details>
+
+<a id="example-2-invspec"></a>
+#### Example 2 · InvSpec *(NEW · Pareto #1 · Single-Cholesky RDR-8 · 23–35× Faster)*
+
+- **Best for**: 9B–31B dense & hybrid VLMs targeting **#1 Pareto score** (Qwen3.5-9B `98.10%` & Gemma-4-12B-IT `98.93%` on 25 benchmarks), **23–35× faster** solve (~8 min with Gram cache), and quadruple invariance (clone/noise drift `0.0002%`).
+- **Calibration & Scope**: `16–256` prompts/expert + `256` General Anchor (`--lambda-gen 1.0`), `with-vision` + `exclude_text_only` (reuses `CalibFlow` `/tmp` Gram cache seamlessly).
+
+<details>
+<summary><strong>💻 View CLI Command — InvSpec</strong></summary>
+
+```bash
+python scripts/merge.py \
+  --baseline invspec \
+  --parameter-scope with-vision \
+  --visual-policy exclude_text_only \
+  --base /abs/path/to/Base-Model \
+  --expert ocr=/abs/path/to/expert-ocr \
+  --expert math=/abs/path/to/expert-math \
+  --dataset ocr=/abs/path/to/ocr-calib.jsonl \
+  --dataset math=/abs/path/to/math-calib.jsonl \
+  --lambda-gen 1.0 \
+  --general-data /abs/path/to/general-anchor.jsonl \
+  --general-samples 256 \
+  --cads-gram-cache /tmp/gram_cache \
+  --gpus 0,1,2,3 \
+  --output /abs/path/to/outputs/invspec/model
+```
+
+> Aliases: `inv-spec`, `calibflow-v2`. Runs single-Cholesky `rdr8_f64` + CoNorm by default. If you already computed Grams with `CalibFlow`, pointing `--cads-gram-cache` to the same `/tmp` cache solves a full 9B–27B merge in minutes (delete `/tmp/gram_cache` once finished).
+
+</details>
+
+<a id="example-3-pythafold"></a>
+#### Example 3 · PythaFold *(NEW · 0 GB Gram · Block-Foldable MoE & Dense)*
+
+- **Best for**: **256E+ Sparse-MoE** & storage-tight clusters — eliminates `>360 GB` Gram cache (**0 GB Gram**), unlocks all MoE routers (`+3.27 pp` over frozen-router CalibFlow on 35B MoE), and achieves **#1 cross-regime 4B** (`67.44%`), folding losslessly back to standard BF16 weights.
+- **Calibration & Scope**: Ultra-lightweight `24` prompts/expert + `72` General Anchor (**0 GB Gram cache**), `with-vision` + `exclude_text_only`.
+
+<details>
+<summary><strong>💻 View CLI Command — PythaFold</strong></summary>
+
+```bash
+python scripts/merge.py \
+  --baseline pythafold \
+  --parameter-scope with-vision \
+  --visual-policy exclude_text_only \
+  --base /abs/path/to/Base-Model \
+  --expert ocr=/abs/path/to/expert-ocr \
+  --expert math=/abs/path/to/expert-math \
+  --dataset ocr=/abs/path/to/ocr-calib.jsonl \
+  --dataset math=/abs/path/to/math-calib.jsonl \
+  --samples-per-expert 24 \
+  --general-data /abs/path/to/general-anchor.jsonl \
+  --general-samples 72 \
+  --gpus 0,1,2,3 \
+  --output /abs/path/to/outputs/pythafold/model
+```
+
+> Aliases: `pytha-fold`, `foldmerge`, `pd-fbt`. Zero Gram matrices are written to disk (`0 GB` storage overhead), and the exported checkpoint is 100% standard Hugging Face BF16 `safetensors` with zero inference overhead.
+
+</details>
+
+<a id="example-4-modulefit"></a>
+<a id="example-3-modulefit-baseline"></a>
+#### Example 4 · ModuleFit *(In-House · 4-Stage FP64 Hierarchical Fitting)*
+
+- **Best for**: Compact **high-conflict** merges (`0.8B–2B`, `K ≥ 12`, powering our Domain-Mix 16-in-1 2B checkpoint) where 4-stage FP64 activation fitting resolves capacity interference.
+- **Calibration & Scope**: `256` answer-free prompts/expert, `with-vision` + `exclude_text_only` (`flash-linear-attention` recommended).
+
+<details>
+<summary><strong>💻 View CLI Command — ModuleFit</strong></summary>
+
+```bash
+python scripts/merge.py \
+  --baseline modulefit \
+  --parameter-scope with-vision \
+  --visual-policy exclude_text_only \
+  --base /abs/path/to/Base-Model \
+  --expert ocr=/abs/path/to/expert-ocr \
+  --expert math=/abs/path/to/expert-math \
+  --dataset ocr=/abs/path/to/ocr-calib.jsonl \
+  --dataset math=/abs/path/to/math-calib.jsonl \
+  --gpus 0,1,2,3 \
+  --output /abs/path/to/outputs/modulefit/model
+```
+
+> Higher VRAM and runtime than closed-form spectral solvers — ideal for compact high-conflict `0.8B–2B` pools; for `9B–35B+`, prefer **InvSpec**, **CalibFlow / TR-CalibFlow**, or **PythaFold**.
+
+</details>
+
+<a id="example-5-wudi"></a>
+<a id="example-4-wudi-data-free"></a>
+#### Example 5 · WUDI *(Data-Free · Zero-Calibration Baseline)*
+
+- **Best for**: Instant zero-data merging when no calibration set is available, or as a fast interference-optimization baseline (one config switches all 13 data-free baselines: `optmerge`, `ties`, `dare`, `ta`, etc.).
+- **Calibration & Scope**: **None (0 calibration files)**, `with-vision` (switch to `without-vision` to lock Base vision for text-only pools).
+
+<details>
+<summary><strong>💻 View CLI Command — WUDI (Data-Free)</strong></summary>
+
+```bash
+python scripts/merge.py \
+  --baseline wudi \
+  --parameter-scope with-vision \
+  --base /abs/path/to/Base-Model \
+  --expert ocr=/abs/path/to/expert-ocr \
+  --expert math=/abs/path/to/expert-math \
+  --gpus 0,1,2,3 \
+  --output /abs/path/to/outputs/wudi/model
+```
+
+> Merges full vision + language parameters (`with-vision`). For language-only pools, pass `--parameter-scope without-vision`; swap `--baseline optmerge` for OptMerge (also data-free).
+
+</details>
+
+<a id="example-6-cads-flow"></a>
 <a id="example-1-cads-flow-10-in-1-general-merge"></a>
-#### Example 1. CADS-Flow *(Recommended · Lightweight Specialist-Only Merge)*
+#### Example 6 · CADS-Flow *(Lightweight 1-Pass Specialist-Only · 10-Expert Loop)*
 
-- **Models**: 1 shared Base + any K ≥ 2 compatible specialists (LLM / MLLM; 10-expert loop shown below).
-- **Data**: Answer-free specialist JSONLs, 16–256 samples/expert (default 256; 192 for `General-10in1`).
-- **Data Source**: Bring your own JSONLs, ask [Auto-Merge Agent](#agent-auto-merge) ([SKILL.md](skills/unimerge-auto-merge/SKILL.md)) to fetch and validate them, or run `python scripts/prepare_calib.py --domains ocr,gui,code,reasoning --samples 256 --out ./calib`.
-- **Scope**: Full-parameter merging (vision + language, `with-vision`; vision layers use multimodal experts only via `exclude_text_only`).
+- **Best for**: Fast single-pass specialist-only spectral merging when you want to merge `K = 10+` experts in a bash loop without a separate general-anchor file.
+- **Calibration & Scope**: `16–256` answer-free prompts/expert (default `256`; `192` for `General-10in1`), `with-vision` + `exclude_text_only`.
+
+<details>
+<summary><strong>💻 View CLI Command — CADS-Flow (10-Expert Loop)</strong></summary>
 
 ```bash
 # Bash: replace these role labels with your expert roles (any K >= 2).
@@ -540,90 +779,6 @@ python scripts/merge.py \
   --gpus 0,1,2,3,4,5,6,7 \
   --output /abs/path/to/outputs/cads-flow/model
 ```
-
-<a id="example-2-calibflow-with-a-general-anchor"></a>
-#### Example 2. CalibFlow *(Recommended Flagship · Specialist + General Anchor)*
-
-- **Models**: 1 shared Base + any K ≥ 2 compatible specialists (LLM / MLLM).
-- **Data**: ① Specialist answer-free JSONLs (16–256/expert, default 256) + ② General anchor `--general-data` (16–256, default 256, mixed text + multimodal).
-- **Data Source**: Bring your own JSONLs, ask [Auto-Merge Agent](#agent-auto-merge) ([SKILL.md](skills/unimerge-auto-merge/SKILL.md)) to fetch and validate them, or run `python scripts/prepare_calib.py --domains ocr,reasoning,general_anchor --samples 256 --out ./calib`.
-- **Scope**: Full-parameter merging (vision + language, `with-vision`; vision layers use multimodal experts only via `exclude_text_only`).
-
-```bash
-python scripts/merge.py \
-  --baseline calibflow \
-  --parameter-scope with-vision \
-  --visual-policy exclude_text_only \
-  --base /abs/path/to/Base-Model \
-  --expert ocr=/abs/path/to/expert-ocr \
-  --expert math=/abs/path/to/expert-math \
-  --dataset ocr=/abs/path/to/ocr-calib.jsonl \
-  --dataset math=/abs/path/to/math-calib.jsonl \
-  --lambda-gen 1.0 \
-  --general-data /abs/path/to/general-anchor.jsonl \
-  --general-samples 256 \
-  --gpus 0,1,2,3 \
-  --output /abs/path/to/outputs/calibflow/model
-```
-
-> Uses frozen Base activation carrier + 2-pass `smooth_tanh` IRLS by default. For multi-`λ` sweeps on the same pool, pass `--cads-gram-cache /tmp/gram_cache` to reuse verified Gram matrices.
-
-<a id="example-3-modulefit-baseline"></a>
-#### Example 3. ModuleFit *(In-House · Hierarchical Activation Fitting)*
-
-- **Models**: 1 shared Base + any K ≥ 2 compatible specialists (LLM / MLLM).
-- **Data**: Answer-free specialist JSONLs, 256 samples/expert.
-- **Data Source**: Bring your own JSONLs, ask [Auto-Merge Agent](#agent-auto-merge) ([SKILL.md](skills/unimerge-auto-merge/SKILL.md)) to fetch and validate them, or run `python scripts/prepare_calib.py --domains ocr,reasoning --samples 256 --out ./calib`.
-- **Scope**: Full-parameter merging (vision + language, `with-vision`; vision layers use multimodal experts only via `exclude_text_only`).
-
-```bash
-python scripts/merge.py \
-  --baseline modulefit \
-  --parameter-scope with-vision \
-  --visual-policy exclude_text_only \
-  --base /abs/path/to/Base-Model \
-  --expert ocr=/abs/path/to/expert-ocr \
-  --expert math=/abs/path/to/expert-math \
-  --dataset ocr=/abs/path/to/ocr-calib.jsonl \
-  --dataset math=/abs/path/to/math-calib.jsonl \
-  --gpus 0,1,2,3 \
-  --output /abs/path/to/outputs/modulefit/model
-```
-
-> In-house hierarchical activation-fitting method (powers our Domain-Mix 16-in-1 2B checkpoint; higher VRAM & runtime than closed-form spectral flow — prefer **CADS-Flow** or **CalibFlow** first for fast multi-expert merges).
-
-<a id="example-4-wudi-data-free"></a>
-#### Example 4. WUDI *(Data-Free · Full-Parameter Vision + Language)*
-
-- **Models**: 1 shared Base + any K ≥ 2 compatible specialists (LLM / MLLM).
-- **Data**: None · Data-Free (0 calibration files required).
-- **Data Source**: No data required (optionally call [Auto-Merge Agent](#agent-auto-merge) ([SKILL.md](skills/unimerge-auto-merge/SKILL.md)) to discover same-base experts & audit licenses).
-- **Scope**: Full-parameter merging (vision + language, `with-vision`; switch to `without-vision` to lock Base vision for text-only pools).
-
-```bash
-python scripts/merge.py \
-  --baseline wudi \
-  --parameter-scope with-vision \
-  --base /abs/path/to/Base-Model \
-  --expert ocr=/abs/path/to/expert-ocr \
-  --expert math=/abs/path/to/expert-math \
-  --gpus 0,1,2,3 \
-  --output /abs/path/to/outputs/wudi/model
-```
-
-> Merges full vision + language parameters (same `with-vision` scope used in our published benchmarks). For language-only experts (keeping Base vision untouched), switch to `--parameter-scope without-vision`; swap `--baseline optmerge` for OptMerge (also data-free).
-
-<details><summary><strong>📄 Calibration JSONL Data Format</strong></summary>
-
-Each calibration file is a UTF-8 JSONL file with one JSON object per line. Supported forms include text questions, multimodal questions with local absolute image paths, and chat records.
-
-```jsonl
-{"question": "Explain how binary search works.", "images": []}
-{"question": "<image>\nWhat does this chart show?", "images": ["/abs/path/to/chart.png"]}
-{"messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "<image>\nRead the text in this image."}], "images": ["/abs/path/to/document.png"]}
-```
-
-The `query` field is also accepted for question-style records. If present, image placeholders must match the image list. The parser uses the optional system instruction, the first user prompt, and images. Assistant turns and reference fields such as `answer` and `response` are ignored. Supply at least the requested number of usable examples per expert and, for CalibFlow with a general source, the requested number of general examples. Calibration uses deterministic sampling without replacement with default seed 42.
 
 </details>
 
@@ -672,7 +827,6 @@ If you use CalibFlow, Uni-merge, or the MergeBench-VL expert suite, please cite 
 
 Uni-merge builds on the model merging literature and the open-source PyTorch, Hugging Face Transformers, Safetensors, Qwen, and Gemma ecosystems. We warmly thank the authors of the merging methods and community specialist checkpoints integrated here — including **[WePM: Hierarchical Conflict Reconciliation for Unified MLLMs](https://arxiv.org/abs/2611.27365)** (WePocketModel, WeChat AI, Tencent), which serves as a multimodal specialist in our 2B and 4B General-10in1 and DomainMix-16in1 suites. Original method references and implementation provenance are recorded in the backend `UPSTREAM.json` files.
 
-<a id="contact"></a>
 <a id="contact"></a>
 ## 📬 Contact
 

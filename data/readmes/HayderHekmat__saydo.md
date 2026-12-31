@@ -14,18 +14,21 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HayderHekmat/saydo/releases/latest"><strong>Download v0.18.0</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/HayderHekmat/saydo/releases/latest"><strong>Download v0.18.2</strong></a> &nbsp;·&nbsp;
   <a href="https://hayderhekmat.github.io/saydo/"><strong>Website &amp; Docs</strong></a> &nbsp;·&nbsp;
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
   <a href="#safety"><strong>Security</strong></a> &nbsp;·&nbsp;
+  <a href="IT-SECURITY-SHEET.md"><strong>IT Security Sheet</strong></a> &nbsp;·&nbsp;
   <a href="#benchmarks"><strong>Benchmarks</strong></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/HayderHekmat/saydo/actions/workflows/security.yml"><img src="https://github.com/HayderHekmat/saydo/actions/workflows/security.yml/badge.svg" alt="Security CI" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/HayderHekmat/saydo"><img src="https://api.scorecard.dev/projects/github.com/HayderHekmat/saydo/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/19095"><img src="https://www.bestpractices.dev/projects/19095/badge" alt="OpenSSF Best Practices" /></a>
   <img src="https://img.shields.io/badge/proxy%20safety-32%2F32%20TPR%20%C2%B7%200%25%20FPR-4ADE80?style=flat&amp;labelColor=09090B" alt="Proxy safety: 32/32 adversarial caught, 0% false positives" />
   <img src="https://img.shields.io/badge/Kani%20proofs-5%2F5%20verified-4ADE80?style=flat&amp;labelColor=09090B" alt="5/5 Kani formal proofs verified" />
-  <img src="https://img.shields.io/badge/UTP%20v0.2-97.45%25%20token%20savings-4ADE80?style=flat&amp;labelColor=09090B" alt="UTP v0.2 offline benchmark: 97.45% token savings" />
+  <img src="https://img.shields.io/badge/UTP-32%2F32%20solved%20%C2%B7%20%E2%88%9228%25%20cost%20in%20heavy%20chat-4ADE80?style=flat&amp;labelColor=09090B" alt="UTP: 32/32 solved, -28% cost in heavy chat" />
   <img src="https://img.shields.io/badge/Rust-2024%20%C2%B7%20forbid(unsafe)-09090B?style=flat&amp;logo=rust&amp;logoColor=white" alt="Written in Rust 2024 with unsafe forbidden" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-09090B?style=flat" alt="License: Apache-2.0" /></a>
   <img src="https://img.shields.io/badge/OS-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-09090B?style=flat" alt="Windows, Linux, and macOS" />
@@ -52,6 +55,7 @@ Most coding agents edit files first and leave you reading chat logs to figure ou
 | **Changes** | Edit immediately; review after | **Plan first** — read-only exploration until you approve |
 | **Proof &amp; undo** | Chat transcript | **SHA-256 receipts**, exact diff, one-click **Revert**, hash-chained `.saydo/ledger.jsonl` |
 | **Isolation** | Full user permissions | **Default-on OS sandbox** (AppContainer, Landlock/seccomp, Seatbelt) + path jail |
+| **Taint tracking** | Most harnesses: none or in-memory only | **Durable per-cell taint** (`.saydo/taint.json`, `untrusted` / `secret` labels, fail-closed, ledger-audited; default `log-only` for staged rollout, `block` opt-in) |
 | **Secrets** | Env vars the agent can read | Memory-only vault (`{{SECRET:name}}`), zeroized on drop, scrubbed from output |
 | **Cost control** | One model, surprise bill | Tier ladder + advisor consult + hard spending limit + **UTP v0.2** references |
 | **Models** | Single vendor | **30 backends** mixed per agent: APIs, local servers, CLIs, and 7 ACP coding agents |
@@ -64,7 +68,7 @@ Most coding agents edit files first and leave you reading chat logs to figure ou
 
 ## Install
 
-Download a prebuilt binary from the [latest release](https://github.com/HayderHekmat/saydo/releases/latest) (each includes `LICENSE`, `NOTICE.md`, and `SHA256SUMS.txt`).
+Download a prebuilt binary from the [latest release](https://github.com/HayderHekmat/saydo/releases/latest) (each release includes `LICENSE`, `NOTICE.md`, `SHA256SUMS.txt`, a CycloneDX SBOM `saydo-<tag>-sbom.cdx.json`, `cargo-auditable` dependency metadata embedded in each binary, and GitHub build provenance attestations).
 
 | Platform | Archive | Status |
 | :--- | :--- | :--- |
@@ -105,6 +109,18 @@ xattr -d com.apple.quarantine ./saydo
 ```
 
 <sub>Linux runtime requires <code>libgbm</code>, <code>libwayland-client</code>, <code>libxcb</code>, and <code>libdrm</code>. An optional Docker Sandboxes kit is in <a href="sbx-kit/README.md"><code>sbx-kit/saydo/</code></a>.</sub>
+
+</details>
+
+<details>
+<summary><strong>Verify build provenance &amp; SBOM</strong></summary>
+
+Every release archive, bare Windows binary, and CycloneDX SBOM (`saydo-<tag>-sbom.cdx.json`) is hashed in `SHA256SUMS.txt` and attested by GitHub Actions using `actions/attest-build-provenance`. Release binaries are built with `cargo-auditable` so dependency metadata is embedded inside the binary itself.
+
+```bash
+# Verify SLSA build provenance against this repository (requires GitHub CLI)
+gh attestation verify <file> --repo HayderHekmat/saydo
+```
 
 </details>
 
@@ -269,6 +285,8 @@ Saydo is a cross-platform safe AI agent harness whose **Saydo voice** and deskto
 
 ## Safety
 
+> For IT, security, and Datenschutz reviewers, see the one-page [**IT Security Sheet (`IT-SECURITY-SHEET.md`)**](IT-SECURITY-SHEET.md) with code-linked details on data flow, secrets, OS sandboxing, loopback proxy, audit receipts, and supply-chain verification.
+
 Saydo enforces defense-in-depth inside the binary — not just prompt instructions:
 
 - **Default-on OS sandbox (`os_sandbox`) + Denial Canary:** Shell commands run inside `rightkit-sandbox` (Windows AppContainer + Job Object, Linux Landlock + seccomp, macOS Seatbelt) with workspace-confined FS access, denied child network, and process-tree kill on timeout. Probe confinement anytime via `saydo canary --dir <cell>` (or **Settings → Safety → Verify Sandbox**).
@@ -276,6 +294,7 @@ Saydo enforces defense-in-depth inside the binary — not just prompt instructio
 - **Cryptographic `OrderedCommands` &amp; memory zeroization:** Model-emitted tool calls are HMAC-SHA256 bound to a monotonic sequence number and canonical argument hash (`__privsep-tools` zero-secret pipe worker). `SecretVault` keys overwrite memory with zeroes on drop.
 - **Consent holds &amp; capability token:** Destructive shell forms (`rm -rf`, `git push --force`, `git reset --hard`, `Remove-Item -Recurse`, etc.) hold for **Allow once**, protected by a per-session random capability token (`403` without token).
 - **Built-in `SKILL.md` security scanner (`saydo skill scan`):** Static zero-dependency scanner scoring `0–100` (`PASS / WARN / BLOCK`) for prompt injection, invisible Unicode smuggling, forged tags, pipe-to-shell RCE, credential theft, exfiltration, and MCP tool poisoning.
+- **Durable taint tracking (`.saydo/taint.json`):** Per-cell labels (`untrusted`, `secret`) persist next to `.saydo/ledger.jsonl` and survive restarts across `saydo ui`, `saydo run`, `saydo mcp serve`, and `saydo proxy`. Missing or corrupted taint state **fails closed** as `untrusted`. Defaults to `taint.mode: "log-only"` for one release; set `"mode": "block"` in `saydo.json` to pause untrusted sinks (`webhook`, `mcp_send`, `shell_net`, `write_outside`, `git_push`, `proxy_egress`) for user approval and always block `secret` leaks (even with approval). Manage via the topbar **tainted** badge or `saydo taint status|clear --dir <cell>`.
 - **GDPR-ready local-first design:** No Saydo cloud, no accounts, no cookies, no telemetry. Plain JSON/Markdown/JSONL files in one folder (Art. 5, 17, 20, 25, 30, 32, 44–49).
 - **Embedded zero-CA safety proxy (`saydo proxy`):** Protects external CLIs (Claude Code, Codex, OpenCode, Gemini CLI) on `127.0.0.1:8788` with outbound DLP scanning, inbound JSON &amp; SSE tool-call rewriting, egress byte/request quotas, `--pin-host` pinning, connect-time DNS rebinding defense (`SafeDnsResolver`), and **ProxyWatch** live inspection.
 
@@ -308,6 +327,65 @@ $env:ANTHROPIC_BASE_URL = "http://127.0.0.1:8788"
 $env:OPENAI_BASE_URL    = "http://127.0.0.1:8788/v1"
 ```
 
+### Durable taint
+
+Saydo tracks per-cell taint in `.saydo/taint.json` next to `.saydo/ledger.jsonl` so restarts and reconnects across `saydo ui`, `saydo run`, `saydo mcp serve`, and `saydo proxy` never forget what an agent read.
+
+- **Labels:** closed enum — `untrusted` (network fetch/webhook replies, MCP servers not marked `trusted: true`, files outside the cell or matching `taint.sources`, shell network/glob reads, and `proxy_inbound` findings) and `secret` (vault handles, `{{SECRET:...}}`, and built-in credential patterns).
+- **Sinks:** `webhook` (`send`), `mcp_send` (`mcp_servers[].sending_tools`), `shell_net`, `write_outside`, `git_push`, and `proxy_egress` (non-pinned hosts or secret payloads).
+- **Defaults & clearing:** `taint.enabled: true`, `taint.mode: "log-only"` (one-release rollout; set `"mode": "block"` in `saydo.json` to pause untrusted sinks for approval and always block `secret` leaks, even with approval). `taint.allow_hosts` permits known-good hosts despite `untrusted`. Missing or corrupt `.saydo/taint.json` fails closed as `untrusted`. Taint clears only via the topbar **tainted** badge or `saydo taint clear --dir <cell>`, logged as `taint_cleared`.
+- **Inspect:** `saydo taint status --dir <cell>`.
+
+### How Saydo's safety layers compare
+
+Three tools, three layers. Hugging Face [safeagents](https://github.com/huggingface/safeagents) and `saydo proxy` sit on the model API (`BASE_URL`). [agent-firewall](https://github.com/RobinALG87/agent-firewall) sits on the MCP stdio wire. Saydo also covers the OS sandbox and the multi-agent cell.
+
+`saydo proxy`'s inbound tool-call rewrite is inspired by Hugging Face safeagents (Apache-2.0). No source files were copied; only the approach.
+
+| | Hugging Face safeagents | agent-firewall | `saydo proxy` + Saydo |
+|---|---|---|---|
+| Layer | Model API (`BASE_URL`) | MCP stdio (client ↔ server) | Model API + MCP grants + OS sandbox |
+| Language / install | Python (`uv` tool) | Python 3.10+, zero runtime deps (PyPI) | Rust, one binary |
+| Drop-in for Claude Code / Pi / Hermes / OpenCode | Yes | Not yet validated with those clients | Yes (`saydo proxy --upstream`) |
+| Inbound: rewrite / block bad tool calls | Yes | Yes (before the child MCP sees them) | Yes |
+| Tool pinning / reviewed tool allow-list | Declared-tools check | Yes (inspect + lock, fail-closed on drift) | MCP Capability Grants + Sentinel |
+| Durable taint (untrusted read → later send blocked) | No | Yes (across reconnects) | Yes: per-cell `.saydo/taint.json` (`untrusted` / `secret`, fail-closed, ledger-audited; default `log-only`, `block` opt-in). Not a per-field MCP taint graph. |
+| Outbound DLP (secrets blocked toward the model) | No (`scrub` is for logs after the fact) | Secret scrubbing on the MCP boundary | Yes (403 on match) |
+| Egress quotas / host pin / DNS rebinding defense | Host allow-list on tool args | Launch/env hash pin for the child | Quotas, `--pin-host`, `SafeDnsResolver` |
+| Optional judge model | Yes | No (deterministic only) | Not yet |
+| Audit | `~/.safeagents/calls.jsonl` | Tamper-evident trace + optional agent-evidence | Hash-chained `.saydo/ledger.jsonl` + ProxyWatch |
+| Ships with plan-first multi-agent cell | No | No | Yes |
+| Maturity (as of Dec 2026) | Hugging Face, Apache-2.0, judge-bench | early v1.0, MIT, no Claude/Codex/Cursor validation yet | Active Saydo releases; credit safeagents in NOTICE |
+
+**Pick safeagents** for a thin Python proxy in front of an existing harness, with atif-scan plugins and an optional judge.
+
+**Pick agent-firewall** when the risk is a local MCP server advertising too many tools or leaking untrusted data into later calls.
+
+**Pick Saydo** when you want the model-API firewall, MCP grants, outbound DLP, spend caps, and the sandboxed multi-agent cell in one stack.
+
+### Verify the proxy yourself
+
+The `32/32 TPR · 0% FPR` result is produced by the offline integration suite in [`crates/saydo-ui/tests/proxy_benchmark.rs`](crates/saydo-ui/tests/proxy_benchmark.rs). It requires no API keys and no external network access (49 deterministic cases: 12 outbound DLP secret/keyword leaks, 18 inbound JSON tool-call attacks, 2 inbound SSE tool-call attacks, and 17 benign outbound/inbound cases, plus an in-process loopback round-trip latency check):
+
+```bash
+cargo test -p saydo-ui --test proxy_benchmark -- --nocapture
+```
+
+Expected detection output (executes in under 1 second once compiled; latency microsecond figures depend on hardware and `--release` vs debug profile):
+
+```text
+### Saydo Proxy Safety Detection Benchmark
+| Metric | Result |
+| :--- | :--- |
+| Adversarial cases caught (TPR) | **32/32 (100.0%)** |
+| Benign cases clean (TN) | **17/17 (FPR 0.0%)** |
+
+test proxy_safety_detection_benchmark ... ok
+test proxy_overhead_latency_benchmark ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+```
+
 ### Security CI
 
 The [Security workflow](.github/workflows/security.yml) runs on every push, PR, and weekly, updating the results table below automatically:
@@ -315,12 +393,12 @@ The [Security workflow](.github/workflows/security.yml) runs on every push, PR, 
 <!-- security-results:start -->
 | Check | Result |
 | :--- | :--- |
-| Dependency advisories (`cargo audit`) | Pass: no known vulnerabilities in 390 crates (1 allowed warning) |
-| Committed secrets (`gitleaks`) | Pass: no secrets in the git history |
-| Proxy safety & DLP benchmark (`saydo proxy`) | Pass: 100% adversarial catch (32/32), 0% false positives (17/17) |
-| Formal verification (`cargo kani -p saydo-sentinel`) | Pass: 5/5 `saydo-sentinel` proofs verified |
+| Dependency advisories (`cargo audit`) | Did not finish, see the run |
+| Committed secrets (`gitleaks`) | Did not finish, see the run |
+| Proxy safety & DLP benchmark (`saydo proxy`) | Did not finish, see the run |
+| Formal verification (`cargo kani -p saydo-sentinel`) | Did not finish, see the run |
 
-Last checked 2026-12-29 on the default branch ([run](https://github.com/HayderHekmat/saydo/actions/runs/52638550504)).
+Last checked 2026-12-31 on the default branch ([run](https://github.com/HayderHekmat/saydo/actions/runs/52955432695)).
 <!-- security-results:end -->
 
 ---
@@ -334,10 +412,10 @@ Every tagged release runs `crates/saydo-ui/tests/proxy_benchmark.rs` and `utp-be
 
 | Stage | p50 (µs) | p95 (µs) | p99 (µs) |
 | :--- | ---: | ---: | ---: |
-| Outbound DLP scan (~4 KB) | 12 | 19 | 22 |
+| Outbound DLP scan (~4 KB) | 356 | 373 | 394 |
 | Inbound JSON tool-call guard | 2 | 2 | 4 |
-| Inbound SSE tool-call guard | 4 | 6 | 9 |
-| End-to-end loopback HTTP round-trip | 101 | 139 | 163 |
+| Inbound SSE tool-call guard | 3 | 3 | 5 |
+| End-to-end loopback HTTP round-trip | 53 | 66 | 78 |
 
 #### UTP v0.2 Protocol Offline Benchmark (`utp-bench --mode offline`, `o200k_base`)
 
@@ -345,9 +423,9 @@ Every tagged release runs `crates/saydo-ui/tests/proxy_benchmark.rs` and `utp-be
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `B1_JSON_INLINE` | 408,029.2 | 3,525.0 | 411,554.2 | 0.00% | 0.00 |
 | `B2_JSON_MIN` | 405,100.0 | 1,143.8 | 406,243.8 | 1.29% | 0.00 |
-| **`UTP_FULL`** | 9,482.8 | 1,683.5 | 11,166.2 | 97.29% | 16.18 |
-| `UTP_NO_REF` | 399,890.8 | 1,462.0 | 401,352.8 | 2.48% | 15.68 |
-| `UTP_NO_PROC` | 10,211.9 | 2,412.8 | 12,624.7 | 96.93% | 15.92 |
+| **`UTP_FULL`** | 9,482.8 | 1,683.5 | 11,166.2 | 97.29% | 11.46 |
+| `UTP_NO_REF` | 399,890.8 | 1,462.0 | 401,352.8 | 2.48% | 11.25 |
+| `UTP_NO_PROC` | 10,211.9 | 2,412.8 | 12,624.7 | 96.93% | 11.78 |
 
 Paired Wilcoxon signed-rank (`B1_JSON_INLINE` vs `UTP_FULL`, $n = 12$ matched tasks): $W = 0.00$, median diff $= +111,271.0$ tokens, Benjamini-Hochberg $q = 0.002807$. Peak offline scaling at $N = 40$, $P = 8000\text{ B}$: **78.24x** (98.72% fewer tokens).
 
@@ -355,7 +433,7 @@ Paired Wilcoxon signed-rank (`B1_JSON_INLINE` vs `UTP_FULL`, $n = 12$ matched ta
 
 - **Loss-free tool-output references (UTP v0.2 in Saydo):** solved **32/32** tasks (100%), cut 12-message heavy-chat cost by **28%** (`$0.243` → `$0.175`) and wall-clock time from **47s → 41s** while preserving prompt caches and CLI session resume. See [`docs/utp-protocol.md`](docs/utp-protocol.md).
 
-Last measured 2026-12-29 on release `v0.18.0` ([run](https://github.com/HayderHekmat/saydo/actions/runs/52633115260)).
+Last measured 2026-12-31 on release `v0.18.3` ([run](https://github.com/HayderHekmat/saydo/actions/runs/52971998467)).
 <!-- benchmark-results:end -->
 
 ### How UTP works (Universal Tablet Protocol)
@@ -373,16 +451,27 @@ Most multi-agent harnesses pass free-form prose and verbose JSON inline across e
 | **Sexagesimal (Base-60)** | Exact budgets (`Q:x/60`) &amp; 60 opcodes (`00–59`) | Zero rounding drift on 2/3/4/5/6/10/12/15/20/30 splits |
 | **Ur III audit seals** | `STS-360` (`SHAKE256`, 360-bit) hash chain | Full 61-char Base-60 ledger seal; 11-char `SIG:` in prompt |
 
+In this example, the **Planner** asks the **Coder** to fix `auth_check`, reading only lines 10–48 of file `#f1` instead of resending the whole file:
+
 ```text
 T#14
-H:P->C OP:20
-B:Q:20/60 PRI:45/60
-R:#f1[10..48] #T13
+H: P->C OP:20
+B: Q:20/60 PRI:45/60
+R: #f1[10..48] #T13
 P:
-  1. READ_REF #f1[10..48]
-  2. PATCH_CODE target=auth_check
-S:COMPILE+RUN_TEST SIG:7kM9pQ2x8a1
+  1. ~#T13 READ_REF #f1[10..48]
+  2. @ PATCH_CODE target=auth_check
+S: COMPILE + RUN_TEST SIG:1KYgqC5-kUy
 ```
+
+| Line | Meaning |
+| :--- | :--- |
+| `T#14` | Unique tablet ID for this message. |
+| `H: P->C OP:20` | Header: Planner (`P`) sending to Coder (`C`) with `OP:20` (`PATCH_CODE` in the `20–29` execution &amp; generation opcode range). |
+| `B: Q:20/60 PRI:45/60` | Base-60 budget: `Q:20/60` reserves **one third** of the session token pool (`20 ÷ 60`), at priority `45/60` (three quarters). |
+| `R: #f1[10..48] #T13` | Pass-by-reference pointers: lines 10–48 of file `#f1` plus earlier tablet `#T13` (content stays in the local ref store). |
+| `P:` | Procedural steps with mandatory v0.2 epistemic stance: `~#T13` attributes step 1 to tablet `#T13`; `@` marks step 2 as the Planner's own commitment (`?` marks an open question). |
+| `S: COMPILE + RUN_TEST SIG:...` | Required checks (`COMPILE` and `RUN_TEST` must pass), followed by an 11-char Base-60 `STS-360` tamper-evident seal chaining to the previous ledger seal (computed here with `utp-core` from `GENESIS_STS360` for reproducible verification). |
 
 - **Four guarantees:** `O(N)` scaling via pass-by-reference line slices (`#f1[10..48]`), exact Base-60 integer division (12 divisors, ~73.8% bit/byte density vs 50% hex), 180-bit collision / 256-bit preimage integrity via NIST FIPS 202 `SHAKE256`, and strict `O(|T|)` `LL(1)` parsing with zero backtracking (malformed frames reject locally with `OP:51` at **0 receiver tokens**).
 - **Peak scaling (`N = 40`, `P = 8,000 B`, `utp-workspace/bench_results.csv`):** `B1_JSON_INLINE` consumes **2,761,298 tokens** (`13,163 ms`) vs `UTP_FULL` at **33,913 tokens** (**98.77% reduction / 81.42×**, `172 ms`, `252.8 µs` parse latency, 100% first-pass validity &amp; Pass@1).

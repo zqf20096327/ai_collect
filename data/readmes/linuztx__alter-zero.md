@@ -12,7 +12,7 @@ Use the same tools for cybersecurity research, technical investigation, and ever
 <p>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Built_with-Rust-F5A97F?style=for-the-badge&amp;logo=rust&amp;logoColor=white&amp;labelColor=181825" alt="Built with Rust" height="32"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Platforms-Linux_%7C_macOS_%7C_Windows-89B4FA?style=for-the-badge&amp;labelColor=181825" alt="Platforms: Linux, macOS, and Windows" height="32"></a>
-  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.25.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.25.0" height="32"></a>
+  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.26.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.26.0" height="32"></a>
   <br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-A6E3A1?style=for-the-badge&amp;logo=apache&amp;logoColor=white&amp;labelColor=181825" alt="License: Apache 2.0" height="32"></a>
   <a href="#support-the-project"><img src="https://img.shields.io/badge/Support-Donate-CBA6F7?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white&amp;labelColor=181825" alt="Support Alter Zero" height="32"></a>
@@ -229,7 +229,7 @@ Connect to a supported subscription service, API provider, or local model server
 | **Venice** | API key. | Venice.ai's private, uncensored models straight from [Venice's own API](https://venice.ai/settings/api) — the same catalog the Agent Zero API proxies, reached with your own account. |
 | **Agent Zero API** | API key. | Accesses Venice.ai models through the Agent Zero proxy, with a free daily quota for [A0T](https://www.agent-zero.ai/p/token/) token holders. |
 
-The footer shows your active model, thinking mode, speed tier, provider and context usage. **Ctrl+T** cycles the model's supported reasoning levels and **`/effort`** lays them out on a slider (←/→ to adjust), a ChatGPT model that lists speed tiers gets a command per tier (**`/fast`**, `/ultrafast`) that switches it to that processing (faster replies at increased plan usage), vision support is checked before sending images, and requests support prompt caching where the provider allows it.
+The footer shows your active model, thinking mode, speed tier, provider and context usage. **Ctrl+T** cycles the model's supported reasoning levels and **`/effort`** lays them out on a slider (←/→ to adjust), a ChatGPT or Claude model with a speed tier gets a command for it (**`/fast`**, `/ultrafast`) that [answers faster for more](docs/guides/connecting-models.md#use-a-faster-speed-tier), vision support is checked before sending images, and requests support prompt caching where the provider allows it.
 
 <details>
 <summary><strong>Add a provider of your own</strong></summary>
@@ -323,7 +323,7 @@ The essentials are always one keystroke away: `/` opens commands, and `?` in an 
 | `/resume` | Resume a saved chat |
 | `/recap` | [See where the work stands](docs/guides/everyday-use.md#catch-up-after-a-break) and what comes next, in a few sentences |
 | `/model` | Switch the active model |
-| `/fast`, `/ultrafast`, … | Switch the model's speed tier — one command per tier its listing names, shown only on a model that lists it |
+| `/fast`, `/ultrafast`, … | [Switch the model's speed tier](docs/guides/connecting-models.md#use-a-faster-speed-tier) — one command per tier, shown only on a model that offers it |
 | `/effort` | Choose how much the model thinks: its levels on a slider, each one described, the model's default marked |
 | `/fork` | Continue in a copy of the current chat, the original kept to resume |
 | `/worktree` | Work in a separate git worktree: continue this chat or start a new one in a new checkout, or switch to or remove one |

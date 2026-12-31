@@ -1,4 +1,6 @@
 # 👁️‍🗨️ Awesome VLM Architectures [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+[Browse the searchable VLM architecture library](https://gokayfem.github.io/awesome-vlm-architectures/)
 <!--lint disable double-link-->
 ![VLM](https://github.com/gokayfem/Awesome-VLM-Architectures/assets/88277926/5c9ee091-1f37-4d92-8398-a7d4e006c014)
 
@@ -1131,6 +1133,4 @@ Google DeepMind<br>
 
 <!-- architecture-figure:168 -->
 <p align="center">
-  <img src="assets/architectures/168-diffusiongemma.png" alt="DiffusionGemma context encoder and diffusion decoder generation pipeline" width="820">
-</p>
-<p align="center"><sub>
+  <img src="assets/architectures/168-diffusiongemma.png" alt="DiffusionG

@@ -269,6 +269,11 @@ Korean IME, the first Enter confirms the candidate and the second sends).
   the endpoint rejects a request parameter — thinking, temperature / max
   tokens, or tool definitions — the agent drops it and retries; if the current
   model is unavailable it switches to another model saved on the same provider.
+- Tool cards in the chat expand to show the formatted call arguments and the
+  complete result — while a call is running, after it fails, after a reload and
+  for older saved threads alike. Passwords, codes, tokens and nested plan
+  inputs are masked before display; the saved transcript and model context stay
+  untouched.
 
 Replies render as Markdown. You can close the panel at any time; the answer
 keeps running in the background, and reopening it catches you up — the steps run
@@ -447,7 +452,10 @@ synced, not encrypted) — use a local model if that's unacceptable.
   opens the editor on a plain click on existing text. After release, drag the
   frame from empty space inside the selection in select mode, or from the
   dimmed area outside it with any tool, or drag any of its eight handles to
-  resize it; annotations stay fixed to the screenshot. **Download** saves the
+  resize it; annotations stay fixed to the screenshot. The **Move selection**
+  tool in the toolbar does nothing but drag the selection frame — wherever you
+  press, even on an annotation, the frame moves and annotations stay fixed.
+  **Download** saves the
   image locally; **✓** copies the flattened annotated PNG to the clipboard and
   commits the screenshot to this browser session in one action. **Pin to page**
   instead saves the screenshot to MCP without copying and leaves a draggable
@@ -465,7 +473,11 @@ synced, not encrypted) — use a local model if that's unacceptable.
   Reloading or updating the extension hands the current picker to open tabs and
   retires old picker sessions; if a page is still running an older page script,
   the screenshot failure prompt asks for one refresh. The workflow editor's
-  picker is a separate tool and keeps its card.
+  picker is a separate tool and keeps its card. For its Text find-by, repeated
+  copy offers a **match N of M** stepper that pins the chosen occurrence for
+  replay, and CSS selector settings add **Include innerText**, appending a
+  Playwright-style `:has-text("…")` clause so the selector matches only
+  elements with that visible text.
 - **Long conversations.** Old page reads and oversized tool results are reclaimed
   through a request projection, so the transcript you keep is never rewritten —
   the model is told when a read was retired and can read the page again. When the
@@ -481,6 +493,12 @@ synced, not encrypted) — use a local model if that's unacceptable.
   its [HTTP API](docs/server.md).
 - **Language & theme.** Settings → Language (English / 简体中文 / Auto); the
   panel follows the OS light/dark theme live.
+- **Settings descriptions and the Local agent card.** Explanations in the
+  Settings and Model settings tabs sit behind a small ⓘ next to each card title
+  or field — hover to peek, click to pin, and click again, click outside or
+  press Esc to dismiss. The **Local agent access** card starts collapsed (click
+  its header to expand), and after three refused adapter connections it pauses
+  reconnecting until you press **Reconnect now** or change its settings.
 - **Storage location.** Settings → Storage location lets you choose a folder on
   your disk; everything is then stored as real files there (see
   [Saved data and privacy](#saved-data-and-privacy)). Until you pick one,
@@ -625,7 +643,10 @@ The canvas also has an AI assistant that writes operators
 from a prompt and shows its reasoning — it reads the whole graph, so it can
 insert a step before or after any named step, edit one in place, move it, or
 delete it and reconnect its neighbours, all without you selecting anything
-first. Structural edits are checked against whole-graph invariants before they
+first. If an answer cannot be read as JSON, the model's own reply is shown as a
+normal assistant message with a note that nothing was applied instead of an
+error; fenced or bracket-balanced JSON, trailing commas, comments, curly quotes,
+unknown actions, bad op rows and truncated answers are handled automatically. Structural edits are checked against whole-graph invariants before they
 land (entry not movable or deletable, a loop's breakpoint stays inside its body
 and keeps an outgoing edge, no dangling variable references, no cycles), one
 answer lands entirely or not at all, and one undo returns the graph to its

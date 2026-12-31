@@ -20,7 +20,7 @@ This script installs and configures a self-hosted [Whisper](https://github.com/o
 - **Offline operation:** run without internet access using pre-cached models (`WHISPER_LOCAL_ONLY`).
 - **Systemd service:** runs Whisper with a dedicated system user.
 
-For a complete deployment with Docker, see [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack), which includes ScribeCrate and other AI services.
+**Also available:** [ScribeCrate](https://github.com/hwdsl2/scribecrate) for running Whisper in Docker, [ScribeCrate Live](https://github.com/hwdsl2/scribecrate-live) for real-time speech-to-text, and [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack) for a full Docker Compose setup.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** covers Whisper transcription as part of a self-hosted AI stack. **Ebook now $0.99** on [Kindle](https://books2read.com/aiguide?store=amazon) and [Google Play](https://books2read.com/aiguide?store=google) · [Paperback](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 

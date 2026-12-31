@@ -35,11 +35,11 @@
 Want a left-sidebar IDE explorer with smooth animated dropdowns, `⌘K` live search across all **39 skills**, **680 reference guides**, and **82 templates**, 1-click prompt copying, and multi-tab Markdown inspection? Launch **Agent Skills Studio**, or use the collapsible quick-jump tree below:
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/studio.html"><img src="assets/studio-showcase.svg" alt="Agent Skills Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/agent-skills/studio/"><img src="assets/studio-showcase.svg" alt="Agent Skills Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/studio.html"><strong>[ LAUNCH FULL INTERACTIVE STUDIO (LEFT SIDEBAR + ⌘K SEARCH) ↗ ]</strong></a>
+  <a href="https://harshmakwana17.github.io/agent-skills/studio/"><strong>[ LAUNCH FULL INTERACTIVE STUDIO (LEFT SIDEBAR + ⌘K SEARCH) ↗ ]</strong></a>
 </p>
 
 <details>

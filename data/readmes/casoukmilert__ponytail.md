@@ -1,69 +1,72 @@
 <p align="center">
-  <a href="https://casoukmilert.github.io/ponytail/"><img src="https://github.com/casoukmilert/ponytail/raw/main/docs/assets/banner.svg" alt="ponytail" width="100%"></a>
+  <a href="https://casoukmilert.github.io/ponytail/"><img src="docs/assets/banner.svg" alt="ponytail" width="100%"></a>
 </p>
 
-<p align="center"><a href="https://casoukmilert.github.io/ponytail/"><b>📘 Read the docs — Essential Tutorial</b></a></p>
+<p align="center"><a href="https://casoukmilert.github.io/ponytail/"><b>⬆ 使用文档 · Docs</b></a></p>
 
 <div align="center">
 
-# ponytail
+# ponytail · 让 AI Agent 像「最懒的资深开发」
 
-**Makes your AI agent think like the laziest senior dev in the room**
+**Makes your AI agent think like the laziest senior dev in the room.** — 一句话：最好的代码是你没写的代码。一个 `SKILL.md` 提示词 + 20 个 Agent 插件（Claude Code / Codex / Cursor / Gemini / OpenCode…）。
 
-🔥 **ponytail — make your agent think like the laziest senior dev · 37% trimmed**
-
-[![Version](https://img.shields.io/badge/version-v3.3.0-2f81f7?style=flat-square)](https://github.com/casoukmilert/ponytail/releases)
-[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![keyword](https://img.shields.io/badge/keyword-ponytail-7c3aed?style=flat-square)](https://github.com/casoukmilert/ponytail)
-[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
 
 </div>
 
 ---
 
-## Overview
+## 它是什么
 
+Ponytail 是**一条提示词**（`skills/ponytail/SKILL.md`）：让 AI Agent 在写代码前先停下来问「这真的需要写吗」，
+能用一行就不写三行，能删就不加，先走「最懒的资深开发」阶梯——**少写代码、少花 token、少坑**。
 
-Channeling the pragmatic restraint of a veteran staff engineer who favors minimal code over ornate abstractions, coding workflows guided by ponytail resist speculative over-engineering before files get touched. Concise reasoning heuristics steer automated patches toward existing standard-library primitives, redundant boilerplate checks strip roughly thirty-seven percent of superfluous output volume, and disciplined diff scoping keeps pull requests small and readable.
+## 命令
 
-## Get started
+| 命令 | 作用 |
+|---|---|
+| `/ponytail [lite \| full \| ultra \| off]` | 设置强度 / 关闭 |
+| `/ponytail-review` | 按「会被半夜叫起来的资深开发」标准审当前 diff |
+| `/ponytail-audit` | 对整个仓库做同样审查，按重要性排序 |
+| `/ponytail-debt` | 收集 `shortcut:` 注释变成债务台账 |
+| `/ponytail-gain` | 看量化战报（更少代码 / 更少成本 / 更快） |
+| `/ponytail-task-to-pr` | 把任务（ticket / issue / 文本）做成 GitHub PR 再审 |
+| `/ponytail-help` | 命令速查 |
+
+## 安装
 
 ```bash
-git clone https://github.com/casoukmilert/ponytail
-cd ponytail
-python -m ponytail
+# Claude Code
+/plugin marketplace add casoukmilert/ponytail
+/plugin install ponytail@ponytail
+
+# Codex
+codex plugin marketplace add casoukmilert/ponytail
+codex plugin add ponytail@ponytail
 ```
 
-## 🏆 Why ponytail leads (self-tested)
+其它 Agent：把 `AGENTS.md` 复制进项目，或让 Agent 安装 `skills/ponytail/SKILL.md`。
+仓库里还带 `.claude-plugin` / `.codex-plugin` / `.cursor` / `.gemini` / `.opencode` 等 20 个 Agent 的插件清单。
 
-- Feature parity and beyond: Makes your AI agent think like the laziest senior dev in the room
-- Always-latest: Releases is always current
-- Free beta channel: members in the Telegram group can try it
+## 目录
 
-## 📊 Lazy-pass self-test (v3.3.0)
-
-| Check | Result |
-|---|---:|
-| Verbose lines trimmed | 37% avg |
-| Presets verified | 8 / 8 |
-| Regressions | 0 |
-
-> Measured on bundled presets; varies by codebase.
-
-## At a glance
-
-| | |
+| 路径 | 作用 |
 |---|---|
-| Install | one command |
-| Config | none needed |
-| License | MIT |
+| `skills/ponytail/SKILL.md` | 核心提示词 |
+| `AGENTS.md` | 通用 Agent 入口 |
+| `.claude-plugin/` · `.codex-plugin/` 等 | 各 Agent 插件清单（20 个） |
+| `assets/` | 图片与 banner |
+| `docs/` | 文档 |
 
-## Frequently asked questions
+## 常见问题
 
-**What is ponytail?** — Makes your AI agent think like the laziest senior dev in the room
-**Do I need authorization?** — Only for environments you own or are authorized to test.
-**Is there a beta?** — Yes, free in the Telegram group.
+**ponytail 是什么？** — 一条让 AI Agent「像最懒的资深开发」的提示词/技能：能不写就不写。
 
-## License
+**怎么装？** — Claude Code：`/plugin marketplace add casoukmilert/ponytail` 后 `/plugin install ponytail@ponytail`；其它 Agent 复制 `AGENTS.md` 或装 `skills/ponytail/SKILL.md`。
 
-MIT License
+**会降低代码质量吗？** — 不会；它要求先过「最懒的资深开发阶梯」，再决定写多少。
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。

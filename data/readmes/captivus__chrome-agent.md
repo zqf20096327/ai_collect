@@ -9,7 +9,7 @@ A CLI tool that gives AI coding agents the ability to observe and interact with 
 
 Multiple agents and humans can share the same browser simultaneously, each with isolated event subscriptions. One agent drives while another observes network traffic. A human browses while an agent watches for errors. Four agents run a coordinated test suite against a single browser. Each participant sees only the events they subscribed to -- no interference.
 
-**I teach a live course on this:** [Building AI Agents for the Web](https://agentsfortheweb.com/?c=now-a-course-readme). Next free live lesson, Tuesday, December 29: [Find the hidden API behind any web app](https://agentsfortheweb.com/live/?c=now-a-course-readme).
+**I teach a live course on this:** [Building AI Agents for the Web](https://agentsfortheweb.com/?c=now-a-course-readme).
 
 <h3 align="center">Used by engineers at</h3>
 
@@ -282,7 +282,7 @@ Two consequences worth knowing. **Launching from inside a PID-namespaced sandbox
 
 Two things go wrong when AI agents launch browsers on a workstation. A headed window opening on your desktop takes your focus in the middle of whatever you were doing. And a browser an agent forgot to stop keeps running after the agent is gone -- for days, at up to a full CPU core each. chrome-agent handles both by default for agents, and leaves your own launches alone.
 
-**Who counts as an agent.** A launch or restore is an agent's when it comes from inside an agent session: chrome-agent looks for an agent CLI (`claude`, `codex`) among the launching command's parent processes, and for the environment those CLIs export (`CLAUDECODE`, `CODEX_THREAD_ID`, `AI_AGENT`, ...). Both Claude Code and Codex are recognized with no setup. `chrome-agent launch` typed in your own terminal has neither, so it behaves as it always has. Detection was chosen over a variable each agent launcher must remember to set (the failure being guarded against is exactly a forgotten step) and over a virtual default for everyone (your own `launch` should open where you can see it). For another harness, `CHROME_AGENT_OWNER_PID=<its pid>` marks its launches as an agent's, owned by that process; `CHROME_AGENT_DISPLAY=virtual|desktop` sets the default display for anyone.
+**Who counts as an agent.** A launch or restore is an agent's when it comes from inside an agent session: chrome-agent looks for an agent CLI (`claude`, `codex`) among the launching command's parent processes, and for the environment those CLIs export (`CLAUDECODE`, `CODEX_THREAD_ID`, `AI_AGENT`, ...). Both Claude Code and Codex are recognized with no setup. `chrome-agent launch` typed in your own terminal has neither, so it behaves as it always has. Detection was chosen over a variable each agent launcher must remember to set (the failure being guarded against is exactly a forgotten step) and over a virtual default for everyone (your own `launch` should open where you can see it). A command that no terminal controls (a systemd service, cron, a detached script) also opens on a virtual display, unless it says `--display desktop`; it has no owner and runs until stopped. For another harness, `CHROME_AGENT_OWNER_PID=<its pid>` marks its launches as an agent's, owned by that process; `CHROME_AGENT_DISPLAY=virtual|desktop` sets the default display for anyone.
 
 **Off your screen: a managed virtual display.** An agent's browser -- launched or restored -- opens on a virtual X display (Xvfb) that chrome-agent starts itself on the first free display from `:100`, shares between every agent browser while it is up, and removes once the last browser on it is gone. Only your own account of the computer can enter it; before, every account could see and operate the browsers on it. It is an ordinary headed Chrome, so sites see nothing unusual (unlike `--headless`); screenshots, input and CDP work the same. A small keeper process per display checks every 2 seconds whether any process still runs on that display -- which catches a browser however it ended: `stop`, a closed window, a crash, a kill -- and stops the Xvfb after two idle checks (never within 30 seconds of a launch claiming it, so a browser still starting is safe). (Xvfb's own `-terminate` is no help: it exits on any connection closing, even a bare probe.) An agent that already runs on a virtual display (`DISPLAY=:95` with an Xvfb behind it) keeps using it. An agent's `restore` -- by name, `--all`, `--here` or `--as` -- puts the session on the managed display whatever it was saved on: the user's desktop, or a particular Xvfb, whose recorded number then plays no part (it only matters when you restore it yourself). A headless snapshot stays headless. If Xvfb is not installed, an agent launch fails and says how to install it rather than falling back to your screen. Linux only; elsewhere the default stays the desktop.
 
@@ -568,6 +568,12 @@ Monitor is specific to Claude Code. Agents on other harnesses can still be event
 - Linux with xdotool (optional, for virtual desktop pinning)
 - xclip, for `chrome-agent human ... paste` (`sudo apt install xclip`)
 - Xvfb on Linux, for agent launches (`sudo apt install xvfb`); without it an agent must launch with `--display desktop` or `--headless`
+
+### macOS and Windows
+
+Launching, `status`, one-shot commands, `attach`, `human click` and `stop` are tried on both with every change, with a real window ([`scripts/try-installed.py`](https://github.com/captivus/chrome-agent/blob/main/scripts/try-installed.py)). What needs Linux: virtual displays, workspaces, and owners, so an agent's browser opens on your screen there and runs until it is stopped. `save` and `restore` read the browser's process on macOS too; on Windows they have not been tried.
+
+On Windows, the state folder is `.local\state\chrome-agent` in your home folder. JSON arguments are written as everywhere else, in PowerShell and in Git Bash.
 
 ## Releasing (maintainer)
 

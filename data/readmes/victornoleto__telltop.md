@@ -88,7 +88,7 @@ With an AI, press `a` to ask what would make a difference:
 | `a` | ask the AI how the machine is doing |
 | `k` | close the program, or the process picked inside it |
 | `/` | filter by name, explanation or port, as in `:3000` |
-| `m` `c` | sort by memory or CPU |
+| `m` `c` | sort by memory or CPU, and again to reverse it. A click on the name of any column does the same |
 | `Esc` | go back, or open the menu |
 | `?` | help |
 | `q` | quit |

@@ -81,6 +81,7 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [OpenML](https://www.openml.org/) – Platform for dataset exploration and benchmarking.
 - [YouTube Transcript AI (Plainprobe)](https://apify.com/plainprobe/youtube-transcript-ai) — Apify Actor for collecting available YouTube captions from videos, playlists, channels, and searches, with metadata, timestamped segments, configurable RAG chunks, and JSON, CSV, Excel, SRT, and WebVTT exports.
 - [World Models Atlas – AI Dataset Atlas](https://worldmodelsatlas.site/ai-dataset-atlas) – Guide to selecting robotics and embodied-AI datasets, with original project references and a dataset-choice worksheet.
+- [AI K-Stock Data](https://aikstockdata.com/en/api) – Machine-readable Korean equity datasets covering KOSPI, KOSDAQ, and KONEX listings, with T+1 closing prices, DART disclosures, earnings, historical price data, and a hosted MCP server for AI-assisted research. Non-commercial data use with attribution.
 
 ## Reproducibility & Experiment Tracking
 

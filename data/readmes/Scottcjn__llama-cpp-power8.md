@@ -227,6 +227,7 @@ altivec_benchmark.c       # VSX/AltiVec performance test
 Join the RustChain Discord for PowerPC/POWER8 AI discussion:
 
 [![Discord](https://img.shields.io/badge/Discord-RustChain-7289DA?logo=discord&logoColor=white)](https://discord.gg/tQ4q3z4M)
+[![YouTube](https://img.shields.io/badge/YouTube-Elyan%20Labs-red?logo=youtube&logoColor=white)](https://www.youtube.com/@SophiaElyalabs)
 
 ## The Proof of Physical AI Stack
 

@@ -342,6 +342,7 @@ graph TD
 ### 3.4. Agent Sandboxes & Execution Runtimes
 - **[E2B (Code Interpreter Sandboxes)](https://github.com/e2b-dev/E2B)** `Apache 2.0` `22k Stars` — Secure cloud micro-VM sandboxes used by Devin, Cursor, and Perplexity for running agent code safely isolated.
 - **[Daytona](https://github.com/daytonaio/daytona)** `Apache 2.0` — Open-source development environment manager and agent sandbox runtime enabling instant isolated workspace provisioning.
+- **[TestMu Embody](https://www.testmuai.com/embody/)** `Commercial` — Macs, Linux VMs, iOS Simulators, Android emulators, and real phones that agents lease by the minute through a hosted MCP server, each wiped after its lease.
 - **[Modal Micro-VM Runtimes](https://modal.com/)** `Commercial` `Serverless GPU` — Serverless infrastructure optimized for ultra-low latency agent sandboxing, code execution, and GPU workloads.
 - **[Fly.io MicroVM Machines](https://fly.io/docs/machines/)** `Commercial` `Global Edge` — Ephemeral micro-VM infrastructure for provisioning isolated, sub-second execution sandboxes across global edge locations.
 - **[Runloop](https://www.runloop.ai/)** `Commercial` `Managed Sandbox` — Cloud platform providing managed developer environments and sandboxes optimized for AI coding agents and benchmark evaluation.
@@ -552,6 +553,7 @@ graph TD
 - **[Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server)** `MIT` `Hosted MCP` — Official Firecrawl MCP server for web search, scraping, crawling, and Alexandria data extraction.
 - **[CurlShot](https://curlshot.com)** `Hosted MCP` `Freemium` — Remote MCP server that renders public URLs as model-readable images, PDFs, or scrolling videos with device presets and CSS selector capture.
 - **[Keenable MCP](https://github.com/keenableai/keenable-mcp)** `MIT` `Hosted MCP` `Freemium` — Remote Streamable HTTP MCP providing ranked web search via Keenable's index and clean Markdown page extraction.
+- **[DataRoute MCP](https://dataroute.dev/mcp-docs)** `Hosted MCP` `Pay-per-call` — Agents can extract Markdown from public pages and compare it with public X or Reddit posts through one Streamable HTTP endpoint with a configurable tool list.
 - **[Bing Copilot MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/bing-copilot)** `Hosted MCP` `Pay-per-call` — Apify-hosted MCP server returning structured Bing Copilot AI answers, cited sources, and brand-mention checks for answer-engine monitoring.
 - **[GetYouTubeTranscript](https://getyoutubetranscript.com/youtube-mcp-server)** `Hosted MCP` `Freemium` — Remote MCP server with 13 read-only YouTube tools for timestamped transcripts, translations, video search, and channel/playlist listing.
 - **[TranscriptFetch](https://transcriptfetch.com)** `Hosted MCP` `Commercial` — Remote Streamable HTTP MCP server (`https://transcriptfetch.com/mcp`, OAuth or API key) that agents call to read YouTube, TikTok and Instagram videos as timestamped text, with speech recognition for videos without captions.
@@ -609,6 +611,4 @@ graph TD
 - **[PlaceCall](https://voygr.tech/placecall/)** `Hosted MCP` `Pay-per-outcome` — Remote MCP server enabling agents to phone US businesses, navigate IVR menus and holds, relay live questions, and return call transcripts.
 - **[/call-me](https://callmemcp.com)** `Hosted MCP` `Paid` — Remote MCP server allowing agents to ring a user's iOS/Android phone, read questions aloud, and return spoken answers as text.
 - **[CallForMe](https://callforme.tel/)** `MIT` `Hosted MCP` `Paid` — Remote OAuth 2.1 MCP server enabling agents to phone US and Canadian businesses, handle phone menus, and return structured transcripts.
-- **[HumanCalls](https://humancalls.ai/)** `MIT` `Hosted MCP` `Paid` — Human-in-the-loop calling MCP server where trained operators phone US/Canadian businesses for agents and return typed answers, summaries, and recordings.
-- **[Taskhold](https://taskhold.com/)** `Hosted MCP` `Paid` — Remote OAuth 2.1 MCP server with 23 tools providing a shared human-agent task list for planning steps, reporting progress, and resolving blockers.
-- **[Aident Loadout](https://aident.ai)** `Hosted MCP` `MIT` — Remote MCP server connecting MCP clients to 400+ expert-built skills with vault-backed credentials and full ac
+- **[HumanCalls](https://humancalls.ai/)** `MIT` `Hosted MCP` `Paid` — Human-in-the-loop calling MCP server where trained operators phon

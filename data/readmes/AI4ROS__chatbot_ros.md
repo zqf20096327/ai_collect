@@ -23,12 +23,12 @@
 ## Dependencies
 
 - [yasmin](https://github.com/uleroboticsgroup/yasmin)[[6.1.5](https://github.com/uleroboticsgroup/yasmin/releases/tag/6.1.5)]
-- [audio_common](https://github.com/AI4ROS/audio_common)[[4.1.0](https://github.com/AI4ROS/audio_common/releases/tag/4.1.0)]
+- [audio_common](https://github.com/AI4ROS/audio_common)[[5.0.1](https://github.com/AI4ROS/audio_common/releases/tag/5.0.1)]
 - [huggingface_hub_cpp](https://github.com/AI4ROS/huggingface_hub_cpp)[[1.1.7](https://github.com/AI4ROS/huggingface_hub_cpp/releases/tag/1.1.7)]
-- [silero_vad_ros](https://github.com/AI4ROS/silero_vad_ros)[[1.2.0](https://github.com/AI4ROS/silero_vad_ros/releases/tag/1.2.0)]
-- [llama_ros](https://github.com/AI4ROS/llama_ros)[[6.2.8](https://github.com/AI4ROS/llama_ros/releases/tag/6.2.8)]
-- [tinyasr_ros](https://github.com/AI4ROS/tinyasr_ros)[[1.0.2](https://github.com/AI4ROS/tinyasr_ros/releases/tag/1.0.2)]
-- [piper_ros](https://github.com/AI4ROS/piper_ros)[[3.0.0](https://github.com/AI4ROS/piper_ros/releases/tag/3.0.0)]
+- [silero_vad_ros](https://github.com/AI4ROS/silero_vad_ros)[[2.0.0](https://github.com/AI4ROS/silero_vad_ros/releases/tag/2.0.0)]
+- [llama_ros](https://github.com/AI4ROS/llama_ros)[[6.3.0](https://github.com/AI4ROS/llama_ros/releases/tag/6.3.0)]
+- [tinyasr_ros](https://github.com/AI4ROS/tinyasr_ros)[[2.1.0](https://github.com/AI4ROS/tinyasr_ros/releases/tag/2.1.0)]
+- [neutts_ros](https://github.com/AI4ROS/neutts_ros)[[1.0.0](https://github.com/AI4ROS/neutts_ros/releases/tag/1.0.0)]
 
 ## Installation
 
@@ -51,7 +51,7 @@ colcon build --cmake-args -DGGML_CUDA=ON
 ros2 launch chatbot_bringup chatbot.launch.py
 ```
 
-Launches TinyASR (STT), llama_ros (LLM), Piper (TTS), the AEC node and the
+Launches TinyASR (STT), llama_ros (LLM), NeuTTS (TTS), the AEC node and the
 chatbot.
 
 ## Features
@@ -60,7 +60,7 @@ chatbot.
 
 While the chatbot is generating and speaking a response it keeps listening. If the user starts talking, the ongoing response is stopped and the new request is answered, so there is no need to wait for the robot to finish speaking. If an interruption or a normal listening turn produces no usable transcription, the robot speaks one of the configured retry messages (`messages.retry_messages`) and goes back to listening instead of stopping silently.
 
-The microphone is cleaned by `audio_aec/aec_node` before it reaches Silero VAD. The `audio_aec` package currently lives on the `aec` branch of `audio_common` and needs the WebRTC AudioProcessing development headers to build. The AEC node receives the microphone on `/audio/in` and the player's exact post-resampled output on `/audio/played` as its reference, and publishes `/audio/clean`. Using the player output instead of the pre-player `/audio/out` avoids making the AEC model the player's resampling and device buffering. The reference is selected by its playback timestamp (`reference_lead_ms: 50`, `reference_wait_ms: 100`), so transport jitter cannot slowly shift it away from the microphone and the AEC delay stays in a stable range. Noise suppression on the AEC output removes the room-noise floor before the VAD sees it. As a second line of defence, transcriptions that cover most of the robot's recent speech are ignored, and while the robot is speaking, short fragments made only of words from the sentence being spoken are treated as echo. This suppresses residual fragments such as "Thanks." or "No, no." without suppressing a request that uses different words.
+The microphone is cleaned by `audio_common_aec/aec_node` before it reaches Silero VAD. The `audio_common_aec` package currently lives on the `aec` branch of `audio_common` and needs the WebRTC AudioProcessing development headers to build. The AEC node receives the microphone on `/audio/in` and the player's exact post-resampled output on `/audio/played` as its reference, and publishes `/audio/clean`. Using the player output instead of the pre-player `/audio/out` avoids making the AEC model the player's resampling and device buffering. The reference is selected by its playback timestamp (`reference_lead_ms: 50`, `reference_wait_ms: 100`), so transport jitter cannot slowly shift it away from the microphone and the AEC delay stays in a stable range. Noise suppression on the AEC output removes the room-noise floor before the VAD sees it. As a second line of defence, transcriptions that cover most of the robot's recent speech are ignored, and while the robot is speaking, short fragments made only of words from the sentence being spoken are treated as echo. This suppresses residual fragments such as "Thanks." or "No, no." without suppressing a request that uses different words.
 
 - `interrupt.similarity_threshold` (default `0.8`): lower it if the robot still interrupts itself; raise it if real interruptions are ignored.
 - `interrupt.always_words`: commands such as "stop", "wait" or "no" interrupt unless they are part of the sentence the robot is currently speaking, in which case they are treated as self-echo.
@@ -69,7 +69,7 @@ The AEC tuning lives in [`chatbot_bringup/config/aec.yaml`](chatbot_bringup/conf
 
 ### Backchannels
 
-Short phrases such as "hmm" or "uh-huh" can be spoken from the moment the user stops talking until the first response sentence is ready for TTS. This fills the silence while TinyASR transcribes the user's speech and the LLM generates the first tokens. The backchannel starts when Silero VAD publishes the end of the user's utterance on `/tinyasr/vad`, repeats the configured phrases while the response is not ready, and stops as soon as the first sentence is handed to the TTS. The phrases are registered with the echo guard, so the interrupt listener does not mistake them for the user's own voice, and they are never added to the conversation history or long-term memory. The legacy phrase `mmm` is synthesized as `hmm` because espeak/Piper reads `mmm` as the letter M repeated.
+Short phrases such as "hmm" or "uh-huh" can be spoken from the moment the user stops talking until the first response sentence is ready for TTS. This fills the silence while TinyASR transcribes the user's speech and the LLM generates the first tokens. The backchannel starts when Silero VAD publishes the end of the user's utterance on `/tinyasr/vad`, repeats the configured phrases while the response is not ready, and stops as soon as the first sentence is handed to the TTS. The phrases are registered with the echo guard, so the interrupt listener does not mistake them for the user's own voice, and they are never added to the conversation history or long-term memory. The legacy phrase `mmm` is synthesized as `hmm` because letter-by-letter TTS phonemizers read `mmm` as the letter M repeated.
 
 Enable it with:
 
@@ -128,4 +128,4 @@ All parameters live in [`chatbot_bringup/config/chatbot.yaml`](chatbot_bringup/c
 | `memory.min_similarity`          | double   | `0.55`                           | Minimum cosine similarity for a memory to be retrieved               |
 | `memory.max_entries`             | int      | `512`                            | Maximum number of memories kept on disk                              |
 
-The speech recognizer is configured in [`chatbot_bringup/config/tinyasr.yaml`](chatbot_bringup/config/tinyasr.yaml), the speech synthesizer in [`chatbot_bringup/config/piper.yaml`](chatbot_bringup/config/piper.yaml) and Silero VAD in [`chatbot_bringup/config/silero_vad.yaml`](chatbot_bringup/config/silero_vad.yaml). The language model and its context length are configured in [`chatbot_bringup/config/llama.yaml`](chatbot_bringup/config/llama.yaml). The acoustic echo canceller is configured in [`chatbot_bringup/config/aec.yaml`](chatbot_bringup/config/aec.yaml). The embedding model used by the long-term memory is configured in [`chatbot_bringup/config/embedding.yaml`](chatbot_bringup/config/embedding.yaml).
+The speech recognizer is configured in [`chatbot_bringup/config/tinyasr.yaml`](chatbot_bringup/config/tinyasr.yaml), the speech synthesizer in [`chatbot_bringup/config/neutts.yaml`](chatbot_bringup/config/neutts.yaml) and Silero VAD in [`chatbot_bringup/config/silero_vad.yaml`](chatbot_bringup/config/silero_vad.yaml). The language model and its context length are configured in [`chatbot_bringup/config/llama.yaml`](chatbot_bringup/config/llama.yaml). The acoustic echo canceller is configured in [`chatbot_bringup/config/aec.yaml`](chatbot_bringup/config/aec.yaml). The embedding model used by the long-term memory is configured in [`chatbot_bringup/config/embedding.yaml`](chatbot_bringup/config/embedding.yaml).

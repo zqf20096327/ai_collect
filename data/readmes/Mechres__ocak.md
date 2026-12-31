@@ -30,7 +30,7 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 - **Wide model support.** 50 architectures: dense, mixture-of-experts, hybrid (Gated DeltaNet, Mamba2, short convolutions) and
   looped models, with image, audio and speech input, and speech output ([list](#supported-models)). 25 weight formats on the GPU, from `F32`
   down to `Q2_0`, 1.58-bit `PTQ1_0` and `MXFP4`.
-- **Speculative decoding.** Native NextN MTP draft heads (Qwen, GigaChat 4), DFlash / DFlash-2 block-diffusion drafters (Muse Glimmer, LFM3 1.7B), and lossless prompt-lookup (including adaptive `3–7`-token drafting on pure-attention models and lossless Mamba-2 state rollback on Nemotron-H / Cascade-3 / Bolt), all verified to be lossless (greedy output is identical with speculation on and off, and sampled DFlash-2 uses exact rejection sampling).
+- **Speculative decoding.** Native NextN MTP draft heads (Qwen, GigaChat 4), DFlash / DFlash-2 block-diffusion drafters (Muse Glimmer, LFM3 1.7B), DSpark drafters (MiniCPM5, LFM3, Spark X2.6), and lossless prompt-lookup (including adaptive `3–7`-token drafting on pure-attention models and lossless Mamba-2 state rollback on Nemotron-H / Cascade-3 / Bolt), all verified to be lossless (greedy output is identical with speculation on and off, and sampled DFlash-2 uses exact rejection sampling).
 - **Long contexts on a 12 GB card.** Paged 8-bit, Hadamard-rotated 4-bit (`OCAK_KV_QUANT=hq4` / `hk8v4`, `-44%` / `-22%` KV VRAM with `2.5–3.0×` lower KL than plain `q4`), and ultra-compact Hadamard 4-bit K / 2-bit V (`OCAK_KV_QUANT=hk4v2`, `-56%` KV VRAM / `2.25×` smaller than `q8`, `4×` smaller than FP16) KV cache on both Vulkan and HIP, radix-tree prefix reuse, mid-generation context shifting (`OCAK_CONTEXT_SHIFT`), optional KV
   in system RAM, and MoE experts spilled to host memory with automatic VRAM budgeting. Gemma 3/4
   sliding-window layers use a small per-sequence ring instead of a full-context pool (Gemma 4 12B
@@ -51,6 +51,7 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 | | Models |
 | :--- | :--- |
 | **Qwen** | Qwen4 35B 🖼️ · Qwen3.8 27B 🖼️ · Qwen3.5 (4B, 35B, 122B) 🖼️ · Qwen3 (0.6B-32B, 30B-A3B) · Qwen3-VL 🖼️ · Qwen3-ASR 🎤 · Qwen2.5-VL 🖼️ · Qwen2.5, Qwen2 |
+| **Agnes AI** | Agnes 3.1 Flash 🖼️ |
 | **Google** | Gemma 4 (E2B, E4B, 12B, 26B, 31B) 🖼️ 🎤 · DiffusionGemma 26B · Gemma 3 🖼️ · Gemma 2 |
 | **Meta** | Muse Glimmer 1.5 30B 🖼️ · Llama |
 | **OpenAI** | gpt-oss 20B, 120B · Whisper (tiny to large-v3-turbo) 🎤 |
@@ -61,9 +62,9 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 | **IBM** | Granite 4.2 (3B, 8B, 30B), 4.1, 4.0 (350M, 1B, Micro and the Mamba2 hybrids up to H-Tiny, H-Small), 3.x |
 | **Embeddings and rerankers** | Qwen3-Embedding, Qwen3-Reranker · BGE, bge-m3, bge-reranker-v2-m3 · MiniLM · Nomic Embed · EmbeddingGemma 1, 2 · Granite Embedding |
 | **Decision models** | Liquid d1 2B · T-Decision 2B · pplx-decider · Nemotron 3.5 Decision 8B |
-| **And more** | Kokoro 82M 🔊 · Cohere Transcribe 2.0 🎤 · Mellum 2.1 12B · Hy-MT2 1.8B, 7B, 30B (translation) · Ling 3.0 tiny · GigaChat 4 37B · Raon-1 mini · ZAYA1, ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · MiniCPM-o 5.5 🖼️ · Phi-3, 3.5, 4 · SmolLM3 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini, Neutrino-2 🖼️ · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
+| **And more** | Kokoro 82M 🔊 · Cohere Transcribe 2.0 🎤 · Mellum 2.1 12B · Hy-MT2 1.8B, 7B, 30B (translation) · Ling 3.0 tiny · GigaChat 4 37B · Raon-1 mini · ZAYA1, ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · MiniCPM-o 5.5 🖼️🎤🎬 · Phi-3, 3.5, 4 · SmolLM3 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini, Neutrino-2 🖼️ · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
 
-🖼️ image input · 🎤 audio input (Gemma 4: E2B, E4B and 12B) · 🔊 text to speech
+🖼️ image input · 🎤 audio input (in chats: Gemma 4 E2B, E4B, 12B and MiniCPM-o 5.5) · 🎬 video input · 🔊 text to speech (MiniCPM-o 5.5 speaks its own replies and can hold a [live conversation](docs/SERVER.md#live-conversation), with tools and OpenAI's Realtime API)
 
 **[All models in detail](docs/MODELS.md)**: sizes, backends, speeds and what is untested. Fine-tunes of these models work too,
 and other architectures can be served through a managed `llama-server` bridge.
@@ -111,7 +112,7 @@ Smaller Qwen4 quantizations are faster on a 12 GB card (Unsloth's UD-IQ4_XS deco
 
 ### Prebuilt binaries
 
-One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.22.0` to
+One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.22.1` to
 pin a version or `OCAK_INSTALL_DIR` to choose the folder):
 
 ```bash
@@ -153,7 +154,8 @@ Models go into `/var/lib/ocak/models`; restart `ocakd` after copying files there
 ### Build from source
 
 Requirements: Rust (stable), a Vulkan 1.3 driver, and `glslc` or `glslangValidator` (see
-[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for details and the optional HIP backend).
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for details and the optional HIP backend). On Ubuntu 22.04 and 24.04
+the packaged shader compilers are too old: use `glslc` from the [Vulkan SDK](https://vulkan.lunarg.com/).
 
 ```bash
 git clone https://github.com/Mechres/ocak.git

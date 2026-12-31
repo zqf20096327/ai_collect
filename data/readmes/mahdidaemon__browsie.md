@@ -5,7 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a9bff"></a>
   <a href="https://github.com/mahdidaemon/browsie/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/mahdidaemon/browsie/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="Runs on Linux and Windows" src="https://img.shields.io/badge/runs%20on-Linux%20%7C%20Windows-7c5cff">
+  <img alt="Runs on Linux, macOS and Windows" src="https://img.shields.io/badge/runs%20on-Linux%20%7C%20macOS%20%7C%20Windows-7c5cff">
   <a href="docs/engines.md"><img alt="Works with Claude Code, OpenCode, Antigravity, Pi or any API" src="https://img.shields.io/badge/AI-bring%20your%20own-30d158"></a>
 </p>
 
@@ -18,19 +18,27 @@ Browsie gives your AI its own browsers, signed in to the sites you choose, on yo
 
 ## Install
 
-On Linux (x86-64), one command:
+| | Download, then open it |
+|---|---|
+| **Windows 11** (64-bit Intel or AMD) | [Browsie-Setup.exe](https://github.com/mahdidaemon/browsie/releases/latest/download/Browsie-Setup.exe) |
+| **Ubuntu, Debian, Mint** | [browsie.deb](https://github.com/mahdidaemon/browsie/releases/latest/download/browsie.deb) |
+| **Fedora** | [browsie.rpm](https://github.com/mahdidaemon/browsie/releases/latest/download/browsie.rpm) |
+
+The first opening finishes the setup in a window that shows where it is. The Windows file is not signed yet, so Windows warns about an unknown publisher: **More info**, then **Run anyway**.
+
+Prefer a command? On Linux or a Mac:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mahdidaemon/browsie/main/install.sh | sh
 ```
 
-On Windows 11 (64-bit Intel or AMD), in PowerShell:
+On Windows 11, in PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/mahdidaemon/browsie/main/install.ps1 | iex
 ```
 
-The app opens on **a sample task you can run right away**, before connecting any AI or account: Browsie fills in an order on a demo shop and leaves you the last click. Then you connect your AI and create your first agent.
+The app opens on **one box: what should Browsie do?** Click an example or write your own. It asks which AI to use the first time, and asks you to sign in when a site needs it. Just curious? The demo fills in an order on a demo shop and leaves you the last click, with no AI and no account.
 
 <details>
 <summary>What the command does</summary>
@@ -38,6 +46,8 @@ The app opens on **a sample task you can run right away**, before connecting any
 It needs git, and podman or Docker: if one is missing, it asks before using `sudo`. It adds [`uv`](https://docs.astral.sh/uv/) to your account if you do not have it, puts Browsie in `~/browsie`, and downloads its browser (about 2.4 GB, once). Run it again to update.
 
 On Windows, it first sets up WSL 2 with Ubuntu, the Linux that comes with Windows: Windows asks for your permission, and wants one restart if WSL was never on. Run the same command again after it. Details: [`docs/deploy.md`](docs/deploy.md#windows-wsl-2).
+
+On a Mac (macOS 14 or later, 8 GB of memory), it sets up a small Linux virtual machine that runs in the background, and opens the app in your browser. Details: [Mac](docs/deploy.md#mac-a-linux-virtual-machine). Tried from start to end on an Intel Mac; on Apple silicon, the install only, on a machine that emulates the Linux inside.
 
 Prefer to read first? [`install.sh`](install.sh) is short, and `git clone` then `bin/admin start` does the same.
 
@@ -47,16 +57,16 @@ Prefer to read first? [`install.sh`](install.sh) is short, and `git clone` then 
 
 <sub>The screens below show sample data.</sub>
 
-**One list of what waits for you.** One sentence, a picture of the page, one button.
+**It works like a chat.** Your tasks on the left, what waits for you on top, the live page on the right.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/backoffice-phone.png">
-  <img src="docs/assets/backoffice.png" alt="The To do list: a result to check, and a listing ready to publish with its Take over button" width="100%">
+  <img src="docs/assets/backoffice.png" alt="A task at work: the conversation in the middle, the list of tasks on the left, the live page on the right" width="100%">
 </picture>
 
-**Agents that stay signed in.** Each one has its own browser, its own accounts and its own logins. You sign in once.
+**It stays signed in.** Browsie is there from the start, and you sign in once per site. Two Instagram accounts, three clients? Add them all: two accounts of one site never share a browser, and Browsie asks which one when your words do not say.
 
-<img src="docs/assets/all-agents.png" alt="Six agents, each with its own browser: running, waiting, active or asleep" width="100%">
+<img src="docs/assets/accounts.png" alt="The accounts, one line each, grouped by client" width="100%">
 
 **Watch it work.** A ball shows where the agent clicks, types and reads. Many pages at once? One ball per page. With a [proxy](docs/proxy.md) it goes undercover for public pages and turns black: sites see other internet addresses, not yours, and up to 50 pages load at the same time.
 
@@ -67,7 +77,7 @@ Prefer to read first? [`install.sh`](install.sh) is short, and `git clone` then 
 
 <img src="docs/assets/receipt.png" alt="A finished task: the amount of an invoice, the PDF, a picture of the last page, 4 min 12 s and $0.021" width="100%">
 
-**You keep the last click.** Before Post, Send, Buy or Delete, the AI stops and shows you what is about to leave. Tap **Sign** and Browsie presses the button once, or take over and press it yourself. This is the default, it has [limits](#scope), and [you can turn it off](docs/policy.md).
+**You keep the last click.** Before Post, Send, Buy or Delete, the AI stops and shows you what is about to leave. Tap **Approve and post** and Browsie presses the button once, or take over and press it yourself. This is the default, it has [limits](#scope), and [you can turn it off](docs/policy.md).
 
 ## One real errand
 
@@ -80,17 +90,16 @@ I asked for the median used price of every RTX card from the 30 to the 50 series
 1. You ask, in one sentence.
 2. The AI works in a copy of your agent's browser, already signed in.
 3. A login, a code or a last click? It stops, and the page waits for you on your phone.
-4. You tap **Done**. It carries on, and ends with a receipt.
+4. You tap **I'm signed in**, or **Done**. It carries on, and ends with a receipt and the files it downloaded. On a task that only asks you to sign in, **Skip** ends that task.
 
 By default, each task runs in a throwaway copy of the agent's browser, in its own container. Only sign-ins go back to the agent: the ones you did by hand, and the ones a site renewed along the way.
 
 ## Use
 
-From the app, or from a terminal. In the app's composer, « Let Browsie choose » reads a task written in your own words; when the sentence does not name an agent, the card asks which agent should do it (or creates a new one) before you can create the task:
+From the app, or from a terminal. In the app, write the task in your own words: a plain request starts at once, on the account your words mean; a schedule, or several tasks in one sentence, is shown first for one tap.
 
 ```bash
-bin/admin profile add work            # an agent, and the link to sign in once
-bin/admin task add work "Read the 12 newest listings on example.com" --sites example.com
+bin/admin task add browsie "Read the 12 newest listings on example.com" --sites example.com
 bin/admin claude 1                    # your AI does it, and stops when it needs you
 ```
 
@@ -126,7 +135,7 @@ Browsie is for tasks you repeat on your own accounts, with you in control of the
 
 What to know before you start:
 
-- **Linux, and Windows through WSL 2.** Not on a Mac yet.
+- **Linux, and a Mac or Windows through a small Linux inside.** There the browsers draw 3D without the graphics card, which a site can see.
 - **The last-click guard is a word list** in English and French. An unusual label or a bare icon can get past it: it is a guardrail, not a sandbox.
 - **A site can object.** Automating an account can break its terms. Read [`docs/policy.md`](docs/policy.md), and use the site's own API when it has one.
 
@@ -151,6 +160,15 @@ They run offline, in about five minutes.
 [Models and agents](docs/engines.md) · [Phone, servers, backups](docs/deploy.md) · [Rules and data](docs/policy.md) · [Reading many pages at once](docs/proxy.md) · [Full reference](docs/operations.md) · [Four real bugs, from symptom to fix](docs/engineering-notes.md) · [Contributing](CONTRIBUTING.md)
 
 The visual documentation is in the app, at `/docs`.
+
+## Code signing policy
+
+The Windows installer is not signed yet. We are applying for free code signing provided by [SignPath.io](https://about.signpath.io/), with a certificate by [SignPath Foundation](https://signpath.org/).
+
+- Committer, reviewer and approver: [mahdidaemon](https://github.com/mahdidaemon). Every signature is approved by hand.
+- Only files built from this repository by [its public workflow](.github/workflows/packages.yml) are signed.
+- Privacy: [Data sources](#data-sources) says what leaves your computer, and to whom.
+- Uninstalling: [the packages](docs/deploy.md#the-packages-an-icon-instead-of-a-command).
 
 ## License
 

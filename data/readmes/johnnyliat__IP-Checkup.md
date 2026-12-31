@@ -130,10 +130,6 @@ IP：
 
 欢迎使用、Fork、提交 Issue。有更好的查询工具、验货思路，或者发现哪里判断得不对，也欢迎一起交流折腾。
 
-**社区交流**
-
-[LINUX DO](https://linux.do) · [NodeSeek](https://www.nodeseek.com/) · [NodeLoc](https://www.nodeloc.com/) · [SB](https://sb.sb/)
-
 **其他折腾的小项目**
 
 - [VPS搭子](https://github.com/johnnyliat/vpsdazi)

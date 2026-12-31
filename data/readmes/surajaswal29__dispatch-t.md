@@ -30,11 +30,29 @@ tells you which session is **working**, which one **needs you**, and which one i
   badge and you get a notification.
 - **A worktree per task.** Name a branch and Dispatch creates a git worktree, opens
   it in its own tab with its own colour and `PORT`, and starts Claude there. Two
-  sessions no longer edit the same checkout or fight over port 3000.
+  sessions no longer edit the same checkout or fight over port 3000. The worktree
+  overview lists every worktree with its Claude state and PR, flags two that
+  changed the same files, and checks with one click whether their commits merge
+  cleanly.
+- **Panes the way you want them.** Split any pane right (<kbd>⌘</kbd><kbd>D</kbd>)
+  or down (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd>). Each tab's layout and sizes come
+  back on the next launch.
 - **Queued instructions.** Press <kbd>⌘</kbd><kbd>J</kbd> while a session is busy
   and Dispatch sends your next message as soon as it finishes.
 - **Review in place.** Open a changed file as a diff against `HEAD`, select a few
-  lines, and send Claude a note about exactly those lines.
+  lines, and send Claude a note about exactly those lines. The editor shows change
+  bars and the blame of the current line. Compare the branch to `main` like a pull
+  request, or list everything a Claude session changed, its commits included.
+  Stage files and commit from the sidebar, or ask Claude to write the message.
+- **Past sessions, searchable.** Browse every Claude session of this repo and its
+  worktrees, or of all projects, and search their prompts and replies. Read one in
+  the side panel, then resume or fork it.
+- **Files to Claude in one move.** Mark several files in quick open
+  (<kbd>⌘</kbd><kbd>P</kbd>, then <kbd>Tab</kbd>) or the file tree and mention them
+  all, paste a screenshot with <kbd>⌘</kbd><kbd>V</kbd>, or attach the uncommitted
+  diff.
+- **Previews.** The editor panel shows Markdown, images, CSV, PDF, audio, video and
+  HTML, and reloads them when the file changes on disk.
 - **Output you can scan.** Each command gets a green or red bar and its run time.
   Long output opens in a reader you can search.
 - **Limits on screen.** The 5-hour and 7-day usage limits, plus each session's
@@ -83,7 +101,9 @@ cd src-tauri && cargo test      # Rust backend
 
 Dispatch is a [Tauri](https://tauri.app) app. The Rust side (`src-tauri/`) runs
 one PTY per pane and handles git, files and notifications. The frontend (`src/`)
-is plain TypeScript with xterm.js for the terminals and Monaco for diffs.
+is plain TypeScript with xterm.js for the terminals and Monaco for the editor and
+diffs. Past sessions are read straight from Claude Code's transcripts in
+`~/.claude/projects`.
 
 Session state comes from two small shell scripts in `scripts/`:
 

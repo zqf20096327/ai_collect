@@ -11,7 +11,7 @@
 
 > **Search years of WhatsApp, Telegram, Discord, Signal, and Slack chats in natural language — without your data leaving your device.**
 
-**Память** (Russian for "memory") is a fully local command-line tool. It imports chat exports from WhatsApp, Telegram, Discord, Signal, and Slack, builds a hybrid index (keywords + semantic) inside one SQLite file, and answers your questions in natural language. Use it from the terminal, or connect local agents through the built-in MCP server. No account, no API, no keys, and no chat data leaves your device.
+**Память** (Russian for "memory") is a fully local command-line tool. It imports chat exports from WhatsApp, Telegram, Discord, Signal, and Slack (plus chat screenshots through local OCR), builds a hybrid index (keywords + semantic) inside one SQLite file, and answers your questions in natural language. Use it from the terminal, or connect local agents through the built-in MCP server. No account, no API, no keys, and no chat data leaves your device.
 
 ```bash
 pip install pamyat
@@ -38,6 +38,7 @@ pamyat demo
 | Feature | Description |
 |---|---|
 | Flexible import | WhatsApp `.txt` (Android and iOS, Arabic/English, multi-line messages), Telegram `.json` and `.html`, Discord (DiscordChatExporter JSON), Signal Desktop `.txt`, and Slack workspace exports (workspace folder, single channel, or daily JSON). Folders of mixed exports import in one command. |
+| Screenshot OCR | Import chat screenshots (`.png`, `.jpg`, `.jpeg`, `.webp`, `.tif`, `.tiff`) with local Tesseract, or run `pamyat ocr <image>` to print text or WhatsApp-style lines. Results are cached, and images never leave the device. |
 | Hybrid search | FTS5 (BM25) + vectors (`sqlite-vec` or a portable fallback) + RRF fusion; `--chat`, `--platform`, `--sender`, and `--since` / `--until` work in every mode |
 | Query syntax | Inline `from:`, `chat:` / `in:`, `platform:`, `since:`, `until:` (Arabic: `من:`, `في:`, `منصة:`, `منذ:`, `حتى:`), `"exact phrases"`, and `-word` / `-"phrase"` exclusions |
 | Context view | `pamyat context <id>` shows a search hit with the messages before and after it in the same chat |
@@ -96,6 +97,8 @@ It imports two sample chats (WhatsApp and Telegram), builds the index, and print
 
 **Slack:** Workspace menu → Tools & settings → Workspace settings → Import/Export Data → Export → choose a date range. Unzip the download; the folder with `users.json`, `channels.json`, and the channel folders is the export. Import the whole folder, or a single channel folder if you prefer.
 
+**Screenshots:** Install [Tesseract](https://github.com/tesseract-ocr/tesseract) with Arabic language data (`ara`, and `eng` if you want `ara+eng` mixed text) and make sure `tesseract` is on `PATH`. For example: Windows [UB Mannheim build](https://github.com/UB-Mannheim/tesseract/wiki), `brew install tesseract tesseract-lang` on macOS, or `sudo apt install tesseract-ocr tesseract-ocr-ara` on Debian/Ubuntu. Then import the images directly; `pamyat doctor` reports whether the engine is available.
+
 ```bash
 pamyat import chat.txt
 pamyat import result.json --chat "فريق العمل"
@@ -105,9 +108,12 @@ pamyat import signal-chat.txt
 pamyat import slack-export/
 pamyat import exports/          # any folder of exports, mixed platforms too
 pamyat import *.txt --platform whatsapp
+pamyat import screenshot.png --chat "فريق العمل"
+pamyat ocr screenshot.png --lang ara+eng
+pamyat ocr screenshot.png --format whatsapp --date 2025-01-15
 ```
 
-Import is safe to repeat: importing the same file again adds no duplicate messages. Slack user mentions and channel links become readable names (`@name`, `#channel`), links keep their labels, and join/leave noise is skipped. Slack timestamps are stored in UTC.
+Import is safe to repeat: importing the same file again adds no duplicate messages. Slack user mentions and channel links become readable names (`@name`, `#channel`), links keep their labels, join/leave noise is skipped, and messages with only an attachment or file keep that attachment's summary or file name. Slack timestamps are stored in UTC. Each screenshot becomes one message with sender `OCR`, the image's EXIF `DateTimeOriginal` (or file modification time) as its timestamp, and the file name (or `--chat`) as its chat name. OCR results are cached in the database, so re-importing the same image does not run Tesseract again; importing with a newer engine version or a different `--lang` is treated as a new fingerprint. Empty OCR output is skipped.
 
 ### 4. Build the semantic index
 
@@ -130,7 +136,7 @@ pamyat search "التقرير" --json
 pamyat search "موعد السفر" --platform whatsapp
 ```
 
-`--since` and `--until` take `YYYY-MM-DD`, include both boundary days, and work with `--mode`, `--chat`, `--platform`, `--sender`, `--limit`, and `--json`. `--sender` takes the full name as search results show it. `--platform` accepts `whatsapp`, `telegram`, `discord`, `signal`, or `slack`. The same date bounds work with `pamyat export`, for example `pamyat export --chat "Team" --since 2024-05-01 --until 2024-05-31 --format csv`.
+`--since` and `--until` take `YYYY-MM-DD`, include both boundary days, and work with `--mode`, `--chat`, `--platform`, `--sender`, `--limit`, and `--json`. `--sender` takes the full name as search results show it. `--platform` accepts `whatsapp`, `telegram`, `discord`, `signal`, `slack`, or `screenshot`. The same date bounds work with `pamyat export`, for example `pamyat export --chat "Team" --since 2024-05-01 --until 2024-05-31 --format csv`.
 
 You can also put filters directly in the query:
 
@@ -191,7 +197,7 @@ Configure your client to run `pamyat mcp` (or `python -m pamyat.mcp_server`). Se
 
 ## How it works
 
-1. **Import** — messages are stored in a SQLite file (`~/.pamyat/pamyat.db` by default, or `--db`).
+1. **Import** — messages are stored in a SQLite file (`~/.pamyat/pamyat.db` by default, or `--db`). Chat screenshots become messages through local Tesseract OCR, cached by image hash, engine version, and language.
 2. **Query parsing** — inline filters, quoted phrases, and exclusions are split out and checked against any flags before searching.
 3. **Normalization** — Arabic spelling variants and diacritics are normalized before indexing, so "موعد" and "مَوعد" match.
 4. **FTS5** — keyword search with BM25 ranking, Arabic synonym and dialect expansion, and light stemming.
@@ -203,13 +209,15 @@ Configure your client to run `pamyat mcp` (or `python -m pamyat.mcp_server`). Se
 
 - Chat data stays on your device. The database file is created with mode `0600` (owner-only).
 - No network access is made except to a local Ollama instance on `localhost`.
+- Screenshot OCR runs the local `tesseract` binary; images are never sent to a cloud OCR service, and extracted text is stored only in your database.
 - Disk encryption (BitLocker/FileVault) is recommended for the database file.
 
 ## Commands
 
 | Command | Description |
 |---|---|
-| `pamyat import <path...>` | Import files, folders of exports, or a Slack export folder |
+| `pamyat import <path...>` | Import chat exports, screenshots, folders, or a Slack export folder |
+| `pamyat ocr <image>` | Extract text from one chat screenshot locally (text or WhatsApp format, `--json`) |
 | `pamyat embed` | Build the semantic index |
 | `pamyat search <query>` | Search messages, with flags or inline filters |
 | `pamyat context <id>` | Show one message with its neighbors in the same chat |
@@ -260,6 +268,7 @@ pamyat/
 │   ├── html_export.py      # Standalone HTML export
 │   ├── mcp_server.py       # MCP server for local agents
 │   ├── models.py           # Message
+│   ├── ocr.py              # Local-only OCR engines and cache
 │   ├── people.py           # Sender summaries
 │   ├── storage.py          # SQLite + sqlite-vec loading
 │   ├── textnorm.py         # Shared Arabic normalization
@@ -271,7 +280,8 @@ pamyat/
 │   │   ├── telegram.py
 │   │   ├── discord.py
 │   │   ├── signal.py
-│   │   └── slack.py
+│   │   ├── slack.py
+│   │   └── screenshot.py   # Local OCR screenshot importer
 │   ├── index/
 │   │   ├── schema.sql
 │   │   ├── embedder.py
@@ -301,7 +311,8 @@ pamyat/
 - [x] Telegram HTML exports and light Arabic stemming; Windows CI
 - [x] Inline search syntax, `--platform` search, message context, people overview, HTML export, and Slack imports
 - [x] PyPI release and Trusted Publishing
-- [ ] Arabic OCR for screenshots (optional; design only, see [docs/design-arabic-ocr.md](docs/design-arabic-ocr.md))
+- [x] Local OCR for chat screenshots with Tesseract (`pamyat ocr`, `screenshot` importer, OCR cache; see [docs/design-arabic-ocr.md](docs/design-arabic-ocr.md))
+- [ ] Extra OCR engines (Surya, Apple Vision) and bubble-based sender attribution (design only)
 - Dropped: Tauri v2 desktop interface (closed as not planned in #41)
 
 ## Contributing

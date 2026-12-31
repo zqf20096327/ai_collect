@@ -41,6 +41,7 @@ The software and model weights are released under the [GNU Affero General Public
 - (optional) Visual Studio C++ compiler for training object detector on Windows
 - (optional) MATLAB® Coder for code generation
 - (optional) GPU Coder for code generation
+- (optional) MATLAB® R2026a or later to analyze detection results in the Object Detector Analyzer app
 
 ## Getting Started
 Download or clone this repository to your machine and open it in MATLAB®. 
@@ -95,6 +96,31 @@ Iout = insertObjectAnnotation(I, 'rectangle', bboxes, annotations);
 figure, imshow(Iout);
 ```
 ![Results](/data/resultsTeam.png)
+
+### Analyze Detection Results Using Object Detector Analyzer
+Starting in R2026a, you can use the [Object Detector Analyzer](https://www.mathworks.com/help/vision/ref/objectdetectoranalyzer-app.html) app to visualize YOLO v8 detections, compare them with ground truth, and examine evaluation metrics such as average precision for each image and class. Because `yolov8ObjectDetector` is a Computer Vision Toolbox™ object detector, you can pass it directly to the app along with a test datastore.
+
+```matlab
+% Load YOLO v8 small network.
+det = yolov8ObjectDetector('yolov8s');
+
+% Create a test datastore that combines images with ground truth boxes and labels.
+% The ground truth labels must be categorical with the same categories as det.ClassNames.
+imds = imageDatastore(testImageFiles);
+blds = boxLabelDatastore(testBoxLabelsTable);
+dsTest = combine(imds, blds);
+
+% Open the Object Detector Analyzer app with the detector and test data.
+objectDetectorAnalyzer(det, dsTest);
+```
+![Object Detector Analyzer with YOLO v8](/data/objectDetectorAnalyzerYOLOv8.png)
+
+To view detections without ground truth, specify an `imageDatastore` containing only the test images instead. You can also specify the detection results table returned by `detect` in place of the detector:
+
+```matlab
+results = detect(det, imds);
+objectDetectorAnalyzer(results, dsTest);
+```
 
 
 ## Metrics and Evaluation
@@ -177,6 +203,11 @@ I = imread(fullfile('data','indoorTest.jpg'));
 annotatedImage = insertObjectAnnotation(I,"rectangle",bbox,label,LineWidth=4,FontSize=24);
 figure
 imshow(annotatedImage)
+```
+
+To analyze the trained detector on a labeled test set, specify the detector and a test datastore in the Object Detector Analyzer app, as described in [Analyze Detection Results Using Object Detector Analyzer](https://github.com/matlab-deep-learning/Pretrained-YOLOv8-Network-For-Object-Detection?tab=readme-ov-file#analyze-detection-results-using-object-detector-analyzer).
+```matlab
+objectDetectorAnalyzer(yolov8Det, dsTest);
 ```
 ## Instance Segmentation
 ### Download the pretrained network

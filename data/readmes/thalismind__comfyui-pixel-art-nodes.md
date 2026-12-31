@@ -71,6 +71,18 @@ The Solstice examples use Solstice 62M 1.0 (d62-1224) with the ungated Solstice 
 - **Shape first:** **Pixel Art Structure Guide** (a circle silhouette) and **Symmetry Guide** steer 32 sprites from Turbo 8-step, and **Pixel Art Reranker** keeps the best 4: round wooden shields with iron rims. Details: [example_workflows/README.md#shape-first](example_workflows/README.md#shape-first)
 - **Equipment swap:** **Pixel Art Item Mask** finds an item from a changed caption, **Pixel Art Inpaint** redraws only those pixels (a sword becomes a battle axe, the rest of the knight unchanged), **Pixel Art Item Extract** lifts the helmet off as its own sprite and **Pixel Art Paper Doll** layers it back on the bareheaded knight. Recolours and weapon swaps are reliable; headgear swaps are weak, held weapons cannot be removed and worn clothing is never removed. Details: [example_workflows/README.md#equipment-swap](example_workflows/README.md#equipment-swap)
 
+| Recolour: source, then four seeds |
+|:---:|
+| [![Recolour: a green dragon and four red versions of it with the same outline and shading; below, a hand-drawn white and red rocket and four purple versions, with embedded workflow](example_workflows/recolour.png)](example_workflows/recolour.png) |
+
+- **Recolour:** **Pixel Art Shading Guide** keeps a finished sprite's outline and shading while a prompt gives it a new colour, for a sprite drawn in the workflow or your own PNG. Details: [example_workflows/README.md#recolour](example_workflows/README.md#recolour)
+
+| Retexture: source, then four seeds |
+|:---:|
+| [![Retexture: a green dragon and four versions of it made of pale blue ice; below, a hand-drawn white and red rocket and four gold versions, two of them with a red nose, with embedded workflow](example_workflows/retexture.png)](example_workflows/retexture.png) |
+
+- **Retexture:** **Pixel Art Structure Guide** keeps a finished sprite's shape and dark outline while a prompt fills it with another material, such as ice or gold. Misses are more common than with Recolour, so it draws four seeds. Details: [example_workflows/README.md#retexture](example_workflows/README.md#retexture)
+
 | Idle animation: frames | Idle animation: GIF |
 |:---:|:---:|
 | [![Pixel Art Idle Animation: a black cat sitting, four frames: the base twice, the upper body 1 px lower, then the same with its eyes closed, with embedded workflow](example_workflows/idle-animation.png)](example_workflows/idle-animation.png) | ![Pixel Art Idle Animation: the black cat loop as an animated GIF at 6 fps](example_workflows/idle-animation.gif) |
@@ -125,11 +137,23 @@ The Solstice examples use Solstice 62M 1.0 (d62-1224) with the ungated Solstice 
 
 - **Sprite on a background:** **Pixel Art Sprite Composite** pastes a sprite on a background pixel for pixel (centred, standing on the bottom row or where it was drawn, with offsets and a whole-number scale), and **Pixel Art Inpaint** at strength 0.35 redraws the scene lightly so the two look like one picture: the whole tile, everything but the sprite (the sprite stays pixel for pixel) or only a ring around its edge. The background here comes from the [Snowy Landscape LoRA](https://huggingface.co/ThalisAI/solstice-snowy-landscape-lora); any picture works. Details: [example_workflows/README.md#sprite-on-a-background](example_workflows/README.md#sprite-on-a-background)
 
-| 16 px head (experimental): 32 px sprite from the same noise, 16 px sprite |
+| 16 px head: 32 px sprite from the same noise, 16 px sprite |
 |:---:|
 | [![Pixel Art 16 px Head Sampler: a red potion bottle with a cork, the base model's 32x32 sprite from the same starting noise and the native 16x16 sprite the 16 px head drew, with embedded workflow](example_workflows/head16.png)](example_workflows/head16.png) |
 
-- **16 px head (experimental):** the same **Pixel Art Head Loader** attaches the experimental [16 px head](https://huggingface.co/ThalisAI/solstice-62m-head16-experimental), and **Pixel Art 16 px Head Sampler (experimental)** draws native 16×16 sprites from the prompt, with binary transparency, a 1 px outline and a colour merge. LoRAs work under the head. The built-in menu entry is the 1.0 (d62-1224) head, for the d62-1224 Regular model. For the d62-1211 beta model, set the loader's `hub_revision` to `798d65dda7c91942fca9f3c4ce670f232af85faf` (the beta head, now in the repository's `d62-1211/` folder); the loader checks that the head and the model are the same release. Details: [example_workflows/README.md#16-px-head](example_workflows/README.md#16-px-head)
+- **16 px head:** the same **Pixel Art Head Loader** attaches the [16 px head](https://huggingface.co/ThalisAI/solstice-62m-head16), and **Pixel Art 16 px Head Sampler** draws native 16×16 sprites from the prompt, with binary transparency, a 1 px outline and a colour merge. LoRAs work under the head. The built-in menu entry is the 1.0 (d62-1224) head, for the d62-1224 Regular model. For the d62-1211 beta model, set the loader's `hub_revision` to `798d65dda7c91942fca9f3c4ce670f232af85faf` (the beta head, now in the repository's `d62-1211/` folder); the loader checks that the head and the model are the same release. Details: [example_workflows/README.md#16-px-head](example_workflows/README.md#16-px-head)
+
+| 48 px sprites: 32 px sprite, direct, hires fix, partial first pass |
+|:---:|
+| [![Pixel Art 48 px Sampler: a knight in silver armour with a red cape, a sword and a blue shield as a 32x32 sprite, a new 48x48 one from direct with a straight sword and a taller stance, and 48x48 ones from hires fix and partial first pass that keep the 32x32 pose, with embedded workflow](example_workflows/sprite-48px.png)](example_workflows/sprite-48px.png) |
+
+- **48 px sprites:** **Pixel Art 48 px Sampler** draws 48×48 sprites with the normal 32 px Solstice model, with nothing extra to download. It has three methods: `direct` draws a new sprite on the larger canvas, `hires fix` enlarges a finished 32×32 sprite (drawn here or your own PNG) and redraws its detail, and `partial first pass` does nearly the same with fewer model calls. LoRAs and batches work. Details: [example_workflows/README.md#48-px-sprites](example_workflows/README.md#48-px-sprites)
+
+| Upscale: 32 px sprite, MMPX 64 px, thin lines 96 px, xBR 128 px |
+|:---:|
+| [![Pixel Art Upscale: a green frog sitting, the 32x32 sprite, then 64x64 with MMPX (smoother diagonals), 96x96 with thin lines (a 1 pixel outline) and 128x128 with xBR (smooth, blended edges), with embedded workflow](example_workflows/upscale.png)](example_workflows/upscale.png) |
+
+- **Upscale:** **Pixel Art Upscale** enlarges finished pixel art without a model, with one of six methods: nearest, Scale2x, Scale3x, MMPX, xBR, or Scale2x / Scale3x with the outline thinned back to 1 px. It works on sprites drawn in the workflow and on your own PNGs. Details: [example_workflows/README.md#upscale](example_workflows/README.md#upscale)
 
 | NPC crowd: 48 townsfolk from one theme |
 |:---:|
@@ -244,7 +268,7 @@ All 27 example workflows of 0.3.0 (d62-1211; Nyx 36M for the Nyx example), the 2
 - **Sampler options** (`steps`, `solver`, `scheduler`, `guidance`, `cuda_graph`, `core_loops`, previews, outputs, caching): [docs/nodes.md#sampler-options](docs/nodes.md#sampler-options)
 - **Flare** (faster sampling for d62-1211 Turbo and Guidance models on NVIDIA Blackwell and newer cards, with the optional `solstice_flare` package; what it covers, `if_unsupported`, the allocator flag): [docs/nodes.md#flare-faster-sampling-on-blackwell-cards](docs/nodes.md#flare-faster-sampling-on-blackwell-cards)
 - **Formats and LoRA files:** [docs/nodes.md#formats](docs/nodes.md#formats)
-- **Guides** (Structure Guide, Symmetry Guide, Autoguidance), **Item Set Sampler**, **Reranker**, **Edit `flowedit`**, **Recolour** and **Atlas / Atlas Split**: [docs/nodes.md#guides](docs/nodes.md#guides)
+- **Guides** (Structure Guide, Shading Guide, Symmetry Guide, Autoguidance), **Item Set Sampler**, **Reranker**, **Edit `flowedit`**, **Recolour** and **Atlas / Atlas Split**: [docs/nodes.md#guides](docs/nodes.md#guides)
 - **Experimental sprite cleanup** (grid and outline-aware downsampling, border repair, chroma key, silhouette masks): [docs/nodes.md#experimental-sprite-cleanup](docs/nodes.md#experimental-sprite-cleanup)
 - **Equipment** (Item Mask, Inpaint, Item Extract, Paper Doll: settings and limits): [docs/nodes.md#equipment-item-mask-inpaint-item-extract-paper-doll](docs/nodes.md#equipment-item-mask-inpaint-item-extract-paper-doll)
 - **9-Patch Border** and **Border Preset** (a 9-slice border inside the canvas or around it, tiled or stretched with nearest sampling): [docs/nodes.md#9-patch-border](docs/nodes.md#9-patch-border)
@@ -257,7 +281,9 @@ All 27 example workflows of 0.3.0 (d62-1211; Nyx 36M for the Nyx example), the 2
 - **NPC Crowd** (theme presets and lines, attribute lists, clean and near-duplicate checks, palette and skin ramp, the manifest, `npcs:` in the game-jam kit): [docs/nodes.md#npc-crowd](docs/nodes.md#npc-crowd)
 - **Head Loader** and **Head Sampler** (64×64 sprites with the experimental 64 px head: head files and versions, LoRAs under the head, the cascade, anchoring, colour clean-up, upscaling your own 32 px sprites): [docs/nodes.md#heads-64-px-sprites](docs/nodes.md#heads-64-px-sprites)
 - **Sprite Composite** (placement, resizing, the protect modes and the cohesion pass with Inpaint): [docs/nodes.md#sprite-composite](docs/nodes.md#sprite-composite)
-- **16 px Head Sampler** (experimental native 16×16 sprites with the 16 px head: the built-in download, sampling, the colour merge, what it draws well): [docs/nodes.md#16-px-head-experimental](docs/nodes.md#16-px-head-experimental)
+- **48 px Sampler** (48×48 sprites from the 32 px model: the three methods, `switch_level`, your own sprites, how it works, what was tested, sources): [docs/nodes.md#48-px-sprites](docs/nodes.md#48-px-sprites)
+- **Upscale** (the six methods and their sizes, matching similar colours, transparency, sources): [docs/nodes.md#upscale](docs/nodes.md#upscale)
+- **16 px Head Sampler** (native 16×16 sprites with the 16 px head: the built-in download, sampling, the colour merge, limits): [docs/nodes.md#16-px-head](docs/nodes.md#16-px-head)
 
 ## Tests and CI
 
@@ -267,4 +293,4 @@ All 27 example workflows of 0.3.0 (d62-1211; Nyx 36M for the Nyx example), the 2
 HF_HUB_OFFLINE=1 PYTHONPATH=/path/to/ComfyUI python -m unittest discover -s tests -v
 ```
 
-The suite checks node sockets and example graphs, the Solstice Prism conditioning contract, menu and pinned downloads (with a tiny random Prism), solver guidance and self-conditioning, LoRA isolation, mask polarity, repair connectivity, preview pixels and the release inventory. To also check real Prism weights against each repo's own modelling code, set `PIXEL_ART_PRISM_60M` and `PIXEL_ART_PRISM_140M` to full clones of the two Hub repos; without them those two tests report as skipped. The 64 px head's cascade is checked offline against pixels drawn by the head repository's own `cascade64.py` code on a tiny random model (`tests/data/head64_tiny.npz`, from `scripts/head64_fixture.py`); set `SOLSTICE_REPO` to a Solstice 62M clone with the d62-1211 weights and `HEAD64_REPO` to a clone of the [head repository](https://huggingface.co/ThalisAI/solstice-62m-head64-experimental) to compare the nodes with the real model and head, pixel for pixel on the CPU (`HEAD64_PROMPT=1` also runs `cascade64.py` itself with a prompt and T5Gemma-2b). The 16 px head is checked the same way against its repository's own `head16.py` and `sample16.py` on a tiny random model (`tests/data/head16_tiny.npz`, from `scripts/head16_fixture.py`); set `SOLSTICE_REPO` and `HEAD16_REPO` (a clone of the [16 px head repository](https://huggingface.co/ThalisAI/solstice-62m-head16-experimental)) to compare the node with the real model and head, pixel for pixel on the CPU. The heavyweight `scripts/check_matrix.py`, `scripts/check_reference.py` and `scripts/check_adapters.py` checks are separate: they need locally installed release files and are not silently skipped as CI passes.
+The suite checks node sockets and example graphs, the Solstice Prism conditioning contract, menu and pinned downloads (with a tiny random Prism), solver guidance and self-conditioning, LoRA isolation, mask polarity, repair connectivity, preview pixels and the release inventory. To also check real Prism weights against each repo's own modelling code, set `PIXEL_ART_PRISM_60M` and `PIXEL_ART_PRISM_140M` to full clones of the two Hub repos; without them those two tests report as skipped. The 64 px head's cascade is checked offline against pixels drawn by the head repository's own `cascade64.py` code on a tiny random model (`tests/data/head64_tiny.npz`, from `scripts/head64_fixture.py`); set `SOLSTICE_REPO` to a Solstice 62M clone with the d62-1211 weights and `HEAD64_REPO` to a clone of the [head repository](https://huggingface.co/ThalisAI/solstice-62m-head64-experimental) to compare the nodes with the real model and head, pixel for pixel on the CPU (`HEAD64_PROMPT=1` also runs `cascade64.py` itself with a prompt and T5Gemma-2b). The 16 px head is checked the same way against its repository's own `head16.py` and `sample16.py` on a tiny random model (`tests/data/head16_tiny.npz`, from `scripts/head16_fixture.py`); set `SOLSTICE_REPO` and `HEAD16_REPO` (a clone of the [16 px head repository](https://huggingface.co/ThalisAI/solstice-62m-head16)) to compare the node with the real model and head, pixel for pixel on the CPU. The heavyweight `scripts/check_matrix.py`, `scripts/check_reference.py` and `scripts/check_adapters.py` checks are separate: they need locally installed release files and are not silently skipped as CI passes.

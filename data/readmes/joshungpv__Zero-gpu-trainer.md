@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/zgpu-banner-dark.png">
-    <img alt="zero-gpu-trainer (zgpu)" src="assets/logo/zgpu-banner-light.png" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/zgpu-banner-agent-dark.png">
+    <img alt="zero-gpu-trainer (zgpu)" src="assets/logo/zgpu-banner-agent-light.png" width="640">
   </picture>
 </p>
 
@@ -30,6 +30,7 @@ Claude Code, agy and other coding agents are good at writing training code, but 
 - **Code and models on Drive.** `zgpu push` copies the project to `MyDrive/zgpu/<project>/code`. Jobs run there and write to `MyDrive/zgpu/<project>/runs/<job>/`.
 - **Built for agents.** Detached jobs, `zgpu logs -f`, `zgpu status --json` with clear exit codes, and an `AGENTS.md` that tells the agent how to use all of it.
 - **One command set, many targets.** `-t colab` (default), `-t kaggle` for Kaggle's free GPU, `-t gpu0` for a Host in your `~/.ssh/config`, or a rented GPU machine. New platforms plug in as adapters; the commands stay the same.
+- **Several at once.** `zgpu fan` splits one tuning or inference run over Colab, Kaggle and your machines, then merges the Optuna trials and the predictions in one place.
 - **No forgotten runtimes.** Every runtime has a cap (`--max-hours`) and stops by itself when it is reached.
 
 There is also an optional prompt-driven pipeline (`zgpu run --prompt ...`) that profiles a dataset, plans, tunes with Optuna and evaluates with fixed templates, for when you want a tuned classic model without writing code. See [the pipeline](#optional-the-prompt-driven-pipeline).
@@ -126,6 +127,42 @@ zgpu sync -t kaggle                                      # download finished run
 
 Things to know: GPU and internet access on Kaggle may need a phone-verified account (kaggle.com > Settings). Set `kaggle.internet: false` if your code needs no `pip install`. A new-style `KGAT_` API token also works: save it with `zgpu auth --kaggle-json <file>` and set `kaggle.username` in config.
 
+## Several GPUs at once: `zgpu fan`
+
+`zgpu fan` runs one command on several targets at the same time: Colab, Kaggle, your SSH machines, rented GPUs. Each job is told which part is its own, and `gather` brings everything back to one place on your computer.
+
+```bash
+zgpu fan up -t colab,kaggle,gpu0 --gpu T4 --max-hours 3   # every target up (each keeps its own cap)
+zgpu fan push                                             # code to all of them
+zgpu fan exec --detach --trials 60 "python tune.py"       # one job per target, 60 trials split 20/20/20
+zgpu fan status                                           # every target and every shard in one view
+zgpu fan logs -f                                          # all logs, each line prefixed with its target
+zgpu fan gather                                           # outputs + ONE merged Optuna study -> ./runs/<project>/fan/<run>/
+zgpu fan down
+```
+
+Every job gets `ZGPU_SHARD_INDEX` (0..N-1), `ZGPU_SHARD_COUNT` (N), `ZGPU_WORKER`, `ZGPU_FLEET_RUN`, `ZGPU_TRIALS` (its share of `--trials`) and `ZGPU_SCRATCH_DIR` (fast local disk). `--env KEY=VALUE` adds your own.
+
+- **Hyperparameter search:** each target runs its own Optuna study in its own SQLite file (local disk, copied to `$ZGPU_RUN_DIR` after each trial). zgpu never lets two machines write the same SQLite file: SQLite locking does not work over Google Drive or between machines. `zgpu fan gather` copies every study back and merges the finished trials into one `merged/optuna.db`, tagged with the target they came from, and prints the best trial (`optuna-dashboard sqlite:///.../merged/optuna.db` shows them all).
+- **Inference or batch jobs:** each job processes its block of the data (`start, end = n*i//k, n*(i+1)//k`) and writes the same file name. `zgpu fan gather --concat predictions.csv` joins csv, tsv, jsonl, ndjson, txt and parquet files in shard order. If a shard failed or a target ran out of quota, `zgpu fan retry RUN --shard 2 -t gpu0` runs that part again, on the same or another target.
+- `fan status --json` and `fan gather --json` give agents the whole picture in one call. `gather` exits 1 and names the missing shard when the result is incomplete.
+
+### Account profiles
+
+Profiles keep accounts that serve different purposes apart, for example a work Google account whose Colab plan your company pays for, used for that work, next to your personal one. Save it once as a profile and use it as `colab@NAME` or `kaggle@NAME`:
+
+```bash
+zgpu auth --profile work --colab                 # signs in a second Google account (gcloud), kept only in that profile
+zgpu auth --profile team --kaggle-json ~/Downloads/team-kaggle.json
+zgpu accounts                                    # list profiles (no secrets shown)
+zgpu fan up -t colab,colab@work,kaggle@team,gpu0
+zgpu up -t colab@work                            # single-target commands take profiles too (or --profile work)
+```
+
+Profiles live in `~/.zgpu/profiles/<name>/` (0700; tokens 0600 or in the OS keyring). For Colab, a second account goes through the Colab CLI's `--auth adc` mode with its own login file and its own session list, so it never touches your default login; `--adc-file FILE` uses an existing Google user login instead of gcloud. When Colab asks to mount Drive, open the link while signed in to that profile's Google account.
+
+**Profiles are not a way to get more GPU, free or paid.** Colab's FAQ forbids using multiple accounts to work around access or resource usage restrictions, on every runtime including paid plans, and Kaggle allows one account per person. Breaking this can get every account involved banned. Do not run other people's accounts from your machine either: in a team, each person runs zgpu with their own account on their own part of the work. zgpu refuses the same target twice in a fan-out and the same Kaggle account under two profiles. For more compute, buy more compute units or Pro+ on your own Colab account, or add machines you rent or own (`gpu1`, `user@host`).
+
 ## Commands
 
 | Command | What it does |
@@ -138,7 +175,9 @@ Things to know: GPU and internet access on Kaggle may need a phone-verified acco
 | `zgpu kill [-t] [JOB]` | Stop a job |
 | `zgpu sync [-t]` | ssh and Kaggle targets: copy `runs/` to `./runs/<project>/` |
 | `zgpu down [-t]` | Stop the runtime (Colab) or the jobs (ssh); Kaggle runs can only be cancelled on kaggle.com |
-| `zgpu auth` | One-time login (Colab CLI + Drive access). `--check`, `--logout`, `--kaggle-json` |
+| `zgpu auth` | One-time login (Colab CLI + Drive access). `--check`, `--logout`, `--kaggle-json`; `--profile NAME --colab / --kaggle-json` for another account |
+| `zgpu accounts [remove NAME]` | List or delete account profiles (`colab@NAME`, `kaggle@NAME`) |
+| `zgpu fan up\|push\|exec\|status\|logs\|kill\|retry\|gather\|down` | Several targets at once (see [above](#several-gpus-at-once-zgpu-fan)) |
 | `zgpu data fetch --url ... --drive ...` | Download a dataset straight into Drive on Colab: http(s), Google Drive, Hugging Face, Kaggle |
 | `zgpu init` / `zgpu check` | Create a workspace (config, `AGENTS.md`, `.gitignore`) / run syntax, config, login and smoke checks |
 | `zgpu run`, `zgpu watch`, `zgpu profile`, `zgpu remote ...` | The prompt-driven pipeline (below) |

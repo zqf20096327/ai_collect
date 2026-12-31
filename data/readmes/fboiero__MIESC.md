@@ -155,7 +155,7 @@ separately as an end-to-end integration smoke run, not as a corpus-wide claim.
 | Flash Loan | 2 | 2 | **100%** | bZx $8.1M, Compound $80M |
 | Overall | 11 | 9 | **81.8%** | 95% Wilson CI: [52%, 95%] |
 
-> **81.8% recall on real-world exploits** — on DeFiHackLabs reproductions of 11 multi-million-dollar exploits, MIESC flagged the recorded vulnerability class in 9 (a preliminary case study on attack code, not the victim contracts; 95% Wilson CI [52%, 95%]). [Paper 1 reproducibility](./paper/PAPER1_REPRODUCIBILITY.md) | [Exploit recompute script](./benchmarks/evaluate_exploits.py)
+> **81.8% recall on real-world exploits** — on DeFiHackLabs reproductions of 11 multi-million-dollar exploits, MIESC flagged the recorded vulnerability class in 9 (a preliminary case study on attack-code reproductions, not pre-deployment victim contracts, so this is not a claim of catching these incidents before deployment; 95% Wilson CI [52%, 95%]). `evaluate_exploits.py` only recomputes the metrics from stored results; it does not re-run the analysis. See [Academic Validation](#academic-validation) for the caveat. [Paper 1 reproducibility](./paper/PAPER1_REPRODUCIBILITY.md) | [Exploit recompute script](./benchmarks/evaluate_exploits.py)
 
 **Why recall matters more than precision for pre-audit triage**: High recall means fewer missed vulnerabilities. False positives are filtered in the triage step — missed vulnerabilities become exploits in production.
 
@@ -173,8 +173,9 @@ number recomputed from `benchmarks/results/paper1_claims_matrix.json` by `make r
 
 Read it as a trade: the free, fully local setup finds six in ten high-severity issues at $0;
 paying for a frontier API buys higher single-run recall, not better precision or F1 — in this
-comparison the best precision and F1 come from an open-weight model (DeepSeek-R1, see below),
-not from frontier scale. On SmartBugs-curated (the academic corpus, LLM-free) the static
+comparison the best precision and F1 come from a different open-weight model (DeepSeek-R1,
+88.5 % precision, see below), not from frontier scale and not from the local qwen setup, whose
+30.1 % precision is below GPT-5 (42.7 %) and Claude Sonnet 4.6 (34.0 %). On SmartBugs-curated (the academic corpus, LLM-free) the static
 profile alone reaches 143/143 contracts at 22.4 % precision, see the table above.
 
 **Cost efficiency (EVMBench, 40 audits)**: detection does not require frontier prices. An open-weight model (DeepSeek-R1, MIT weights) reaches the best precision (88.5%) and F1 (78.7%) in the comparison at an estimated ~$0.08/audit — 15–69× cheaper than frontier APIs — while a fully-local 32B model reaches 59.2% recall at $0. Paying frontier prices buys higher single-run recall, not better precision/F1. See Paper 1 for the run-count-matched detail.
@@ -254,7 +255,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: fboiero/MIESC@v6.8.0
+      - uses: fboiero/MIESC@v6.9.0
         with:
           path: contracts/
           mode: scan
@@ -364,7 +365,7 @@ miesc scan Bridge.sol             # Detects 7 bridge exploit patterns
 
 ## Docker
 
-The latest published PyPI / GHCR release is **6.8.0**, matching the code on `main`
+The latest published PyPI / GHCR release is **6.9.0**, matching the code on `main`
 (see [CHANGELOG](./CHANGELOG.md)). Release status,
 published artifact links, GHCR digest, and smoke-test commands from the most recent detailed
 release-status report (v5.4.2) are recorded in
@@ -539,7 +540,7 @@ miesc detectors list                         # List all available detectors
 # Pre-commit hook (.pre-commit-config.yaml)
 repos:
   - repo: https://github.com/fboiero/MIESC
-    rev: v6.8.0
+    rev: v6.9.0
     hooks:
       - id: miesc-quick
         args: ['--ci']

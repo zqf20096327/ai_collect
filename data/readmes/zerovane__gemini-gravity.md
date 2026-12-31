@@ -124,11 +124,11 @@ Dumping dozens of deeply nested schemas into an LLM context degrades tool-select
 | `read_file` | Fast | `readOnly` | Single-file, `outline: true` AST/structural `[Lstart-Lend]` symbol outliner, or 20-file `paths_json` batch reader + image auto-routing (`fs_read`) |
 | `view_image` | Fast | `readOnly` | Load local `.png`/`.jpg`/`.gif`/`.webp` images (up to 8 MiB) as native multimodal MCP image blocks with dimensions |
 | `git_status_diff` | Fast | `readOnly` | Concise `git status --short` plus working-tree, `--cached`, `stat_only`, or single-file `target` diff |
-| `apply_patch` | Fast/Slow | Write | 4-tier indentation-adaptive fuzzy patching + Codex `*** Begin Patch` freeform grammar + `files_json` + inline `verify_cmd` (`apply_patch`) |
+| `apply_patch` | Fast/Slow | Write | 5-tier fuzzy/line-number-stripping patcher + nearest-context miss hints + `dry_run` + Codex `*** Begin Patch` + inline `verify_cmd` (`writer_patch`) |
 | `undo_patch` | Fast | Write | Change Time Machine: restore single/batch `snapshot_id` or manage compaction-proof checkpoints (`undo_patch`) |
 | `exec_command` | Slow | Exec | `120x40` macOS PTY protected by kernel Seatbelt (`sandbox-exec`) write-fence (`18s`–`20s` sync window) (`term_run`) |
 | `write_stdin` | Slow | Exec | Unified Codex PTY interaction: pass `chars` for stdin, omit `chars` to poll up to `20s` (`cursor` + leaf PID), or `signal` `CTRL_C`/`STOP` (`write_stdin`, `term_input`) |
-| `hub_list` | Fast | `readOnly` | `<1ms` search across local `stdio` & remote HTTP/SSE MCP tools; auto-inlines `inputSchema` when `<=5` match |
+| `hub_list` | Fast | `readOnly` | `<1ms` zero-model tokenized BM25 search across local `stdio` & remote HTTP/SSE MCP tools; auto-inlines `inputSchema` when `<=5` match |
 | `hub_schema` | Fast | `readOnly` | Fetch full JSON input schema on demand for a single `server.tool` |
 | `hub_call` | Slow | Exec | Invoke downstream local `stdio` or remote HTTP/SSE MCP tools (auto-attaches cached `inputSchema` on arg errors) |
 

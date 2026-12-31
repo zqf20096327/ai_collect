@@ -129,10 +129,10 @@ The desktop workspace uses [appservice](internal/appservice/) and [engine](inter
 
 ## SWE-bench Lite
 
-In a self-evaluation with Kimi K3, harness9 solved **266 of 300 tasks (88.7%, strict pass@1)**. [Report](https://zhangshenao.github.io/harness9/blog/swebench-lite-887/) · [Methodology](docs/core-features-en/benchmark.md) · [Artifacts](https://github.com/ZhangShenao/swebench-lite-20260913) · [Submission](https://github.com/SWE-bench/experiments/pull/483)
+harness9 + Kimi K3 is officially listed on the [SWE-bench Lite leaderboard](https://www.swebench.com/index.html) at **88.67%** (**266/300**, strict pass@1), tied for the highest score and the highest among open-source systems. Trajectories and logs are public. [Report](https://zhangshenao.github.io/harness9/blog/swebench-lite-887/) · [Methodology](docs/core-features-en/benchmark.md) · [Official artifacts](https://github.com/SWE-bench-submissions/lite_20260913_harness9_kimi-k3) · [Original artifacts](https://github.com/ZhangShenao/swebench-lite-20260913)
 
 ## Documentation and community
 
 - [Documentation map](docs/README.md) · [SSE protocol](docs/core-features-en/sse-protocol.md) · [Technical blog](https://zhangshenao.github.io/harness9/blog/)
 - [Ecosystem](ECOSYSTEM.md) · [Adopters](ADOPTERS.md) · [Roadmap](ROADMAP.md) · [Star History](star-history.svg)
-- [Contributing](CONTRIBUTING.md) · [Good first issues](https://github.com/ZhangShenao/harness9/labels/good%20first%20issue) · [Code of conduct](CODE_OF_CONDUCT.md) · [MIT](LICENSE)
+- [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Good first issues](https://github.com/ZhangShenao/harness9/labels/good%20first%20issue) · [Code of conduct](CODE_OF_CONDUCT.md) · [MIT](LICENSE)

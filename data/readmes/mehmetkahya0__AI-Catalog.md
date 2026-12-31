@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 29, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 31, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 29, 2026
+- **Last Updated**: December 31, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -192,6 +192,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[PixBulk](https://pixbulk.com)** 🔄 - Specialized bulk product images for ecommerce catalogs and campaigns
 - **[PixVibe](https://pixvibe.ai)** 🔄 - Browser-based AI background removal and upscaling, plus compress, convert and crop
 - **[Skybox Lab](https://skybox.blockadelabs.com)** 🔄 - 360° skybox generation
+- **[Remove Bg](https://remove-bg.cc/)** 🔄 - Uses AI image segmentation to cut out products and save them as transparent PNGs
 - **[RestorePhoto](https://restorephoto.org/)** 🔄 - Restores facial clarity in old and blurry photos
 - **[UpRes](https://upres.ai)** 🆕🔄 - AI image and video upscaling to 4K/8K with 14 models, REST API, and CLI
 - **[FontVibe](https://fontvibe.ai)** 🔄 - Text effect and lettering designs for logos, posters and thumbnails
@@ -230,6 +231,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Gemini 4 Argon](https://gemini.google.com)** 🆕💰 - Google's frontier reasoning model (September 2026)
 - **[Gemini 3.8 Flash](https://gemini.google.com)** 🆕🔄 - Google's fast workhorse model for coding and agents (September 2026)
 - **[Grok 4.7](https://grok.com)** 🆕🔄 - xAI's frontier model for coding and agentic tasks (September 2026)
+- **[Arka 1.3 Max](https://arka.builditomi.com)** 💰 - Reasoning and coding model with text, image and speech input and 262K context
 - **[Meta Muse Spark](https://meta.ai)** 🆕🆓 - Meta's multimodal assistant model (April 2026)
 - **[GPT-5](https://openai.com)** 💰 - OpenAI's previous-generation flagship (August 2025)
 - **[ChatGPT 4o](https://chat.openai.com)** 🔄 - OpenAI's flagship multimodal model
@@ -314,6 +316,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Lansy Notetaker](https://lansy.ai/desk)** 🔄 - Records Mac and Windows calls without a bot, then reports decisions and tasks
 - **[getyoutubetranscript.com](https://getyoutubetranscript.com)** 🔄 - Free API and MCP server for YouTube transcripts, search and playlist data
 - **[ORANO](https://oranoai.com)** 🔄 - Turns saved Reels, TikToks and YouTube videos into summaries and step-by-step plans
+- **[Retenu](https://retenu.app/en/)** 🔄 - iPhone app: Reels, TikToks and Facebook videos become structured, searchable notes
 
 #### 📄 Document & PDF
 - **[Documind](https://documind.chat)** 🔄 - Chat with PDFs and documents
@@ -348,6 +351,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 > Tools to help create, optimize, and manage prompts for AI models
 
 #### 🎯 General Prompt Tools
+- **[DSH Explore](https://dshapp.ai/)** 🆓 - Ask AI in DeepSeek Harness to build a game or app from an editable, credited remix prompt
 - **[PromptBase](https://promptbase.com)** 🔄 - Marketplace for buying and selling prompts
 - **[Public Prompts](https://publicprompts.art)** 🆓 - Free collection of prompts
 - **[PromptDrive.ai](https://promptdrive.ai)** 🔄 - Prompt management and optimization
@@ -377,6 +381,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 #### ✨ General Writing Assistants
 - **[ChatGPT](https://chat.openai.com)** 🔄 - Versatile AI writing assistant
 - **[Dearovo](https://www.dearovo.com/)** 🔄 - AI relationship message writer with context, tone, and length controls.
+- **[Rate My Essay](https://ratemyessay.org)** 🔄 - Essay grader for college application essays and personal statements, with score and feedback
 - **[Humanize-Text](https://github.com/lynote-ai/humanize-text)** 🆓 - Open-source multi-stage text rewriting toolkit
 - **[HumanPen](https://humanpen.net/)** 💰 - AI humanizer: rewrites AI-generated text to lower detector scores; translates documents
 - **[Notion AI](https://notion.so/ai)** 💰 - Integrated writing tools in Notion
@@ -567,6 +572,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[vimplement MCP Toolkit](https://vimplement-tools.pages.dev/mcp-server/)** 🆓 - Zero-auth remote MCP server with 15 public-data tools (SEC, CISA KEV, OFAC, FDA)
 - **[defi-agent-tools](https://github.com/adityawirawan002/defi-agent-tools)** 🆓 - Zero-dependency TypeScript AI-agent toolpack for Polymarket, Solana and 59-chain DeFi
 - **[AI SlopSquat & MCP Config Guard](https://github.com/xiaomo945/ai-slopsquat-mcp-guard)** 🆓 - IDE extension and GitHub Action catching AI-hallucinated packages and unpinned MCP servers
+- **[Cublet](https://cublet.cc)** 🆓 - Open-source macOS disk cleaner with a standalone Rust MCP server for AI coding agents
+- **[NeoMundi Measurement MCP](https://github.com/neomundi-io/neomundi-measurement-mcp)** 🔄 - MCP server that measures a model response and shows the provenance of each signal
 
 ## Low Code - no code Tools
 - Magicform
@@ -610,6 +617,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[60db](https://60db.ai/)** 🔄 - Text to speech, speech to text and voice cloning API for voice agents
 - **[WaveOrbit](https://waveorbit.runlocaltools.com/)** 🔄 - On-device Whisper transcription of audio and video to TXT, SRT or VTT; no upload
 - **[DailyVox](https://getdailyvox.com/)** 🆓 - Voice journal for iPhone and Android that transcribes entries on the phone, no account
+- **[Vibe Typer](https://vibetyper.com)** 🔄 - Types what you say into any app on Mac, Windows, Linux, iPhone and Android
 
 #### 🎵 Music Generation
 - **[Suno AI](https://suno.ai)** 🆕 - AI music and song generation
@@ -637,6 +645,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AxiomStory](https://axiomstory.com/)** 🔄 - AI video studio: script or story chapter to short video, same characters in every shot
 - **[Looptake](https://looptake.com)** 🔄 - Open-source AI video studio for clips, ads, music videos and series
 - **[MakeAIVideo](https://makeaivideo.ai)** 🔄 - Browser-based AI video generator for short marketing and social media videos
+- **[FastFaceSwap](https://fastfaceswap.live/)** 💰 - Live webcam face swap, anime restyle and outfit try-on on cloud GPUs, with virtual camera
 #### 🔥 Professional Video Tools
 - **[Gemini Omni](https://gemini.google.com)** 🆕🔄 - Google's any-to-any model, starting with video generation (2026)
 - **[Seedance 2.5](https://seed.bytedance.com)** 🆕🔄 - ByteDance's model for 30-second multi-reference videos (July 2026)
@@ -657,6 +666,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Everygen](https://everygen.ai)** 💰 - AI video and images with Seedance, Kling and Nano Banana; MCP for Claude and ChatGPT
 - **[AIVD](https://aivd.ai)** 💰 - Multi-model pay-per-clip AI video studio with Seedance, Veo, Kling and Wan, from $4.90
 - **[Lyric Video Generator](https://lyricvideogenerator.net/)** 🔄 - Drafts lyrics, adjusts word timing and previews songs in several video layouts
+- **[LobbyClip](https://www.lobbyclip.com/)** 💰 - Creates short duo clips from two photos of friends, couples or pets
 
 #### 🎬 Content Creation
 - **[Synthesia](https://synthesia.io)** 💰 - AI avatar video generation
@@ -690,6 +700,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[APIXO AI](https://apixo.ai)** 💰 - Generate videos from text or images in a web playground or through an API
 - **[VideoTranslator AI](https://videotranslatorai.com)** 🔄 - AI video translator and dubbing in 18 languages with voice cloning and subtitles
 - **[VideoTranslator.org](https://videotranslator.org)** 🔄 - Pay-as-you-go AI video subtitle translator and voice dubber for videos up to 2 hours
+- **[AI Dubbing Tool](https://aidubbingtool.com)** 🔄 - Translates and dubs videos into 18 languages, keeps the music; short videos free
 - **[Santa Says](https://personalizedsantavideo.io/)** 🆕💰 - AI Santa video that says a child's name, from a script parents edit first
 - **[SpokesX](https://www.spokesx.com)** 💰 - AI spokesperson video workspace with reusable AI actors, brand assets, and review workflow
 - **[Magic Hour](https://magichour.ai)** 🔄 - Browser-based AI video, image, and audio studio for image-to-video, lip sync, and video API
@@ -797,6 +808,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - Magic Type AI
 - WatchNow AI
 - [Pixel Pet](https://letmethink.cc/app/pixel-pet/) - Turn a personality description into an ASCII pixel companion
+- **[OutfitRating](https://outfitrating.com)** 🔄 - Selfie color analysis that finds your color season out of 12, plus outfit ratings from 0 to 100
   
 ## Gaming
 - CAPTURELAB
@@ -843,6 +855,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AIVA](https://aiva.ai)** 🔄 - AI music composition
 - **[Make Me Rap](https://makemerap.com)** 🔄 - Turns portraits and lyrics into lip-synced AI rap videos in the browser
 - **[TinyMusic](https://tinymusic.ai)** 🔄 - AI song generator from text or lyrics with vocals, plus chiptune, sound effects and a vocal remover
+- **[Trymusic AI](https://trymusic.ai)** 🔄 - Turns text or lyrics into songs; supports covers, song extension and stem splitting
 - **[VocalMe](https://vocalme.app)** 🔄 - AI Music Generator that turns a prompt or your lyrics into full songs with vocals
 
 #### 🎧 Focus & Ambient
@@ -905,6 +918,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[soclever](https://soclever.io)** 🔄 - AI tutor that turns any topic into a short course with lessons, quizzes, comics and podcasts
 
 
+- **[StatementGrader](https://statementgrader.com/common-app-essay-grader/)** 🔄 - Scores Common App essays on six criteria with sentence-level feedback and a first edit
 - **[Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor)** 🆓 - Open-source animated whiteboard lesson replay and model benchmarks; bring your own API keys
 - **[Unive AI](https://unive.ai)** 💰 - AI admissions tutor for US college applicants: application review, essay grading, admission chances
 - **[Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent)** 🆓 - Open-source AI tutor skill with source-grounded study plans and permission gates
@@ -948,6 +962,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Offhand MCP](https://offhandapp.com/mcp)** 🆓 - Free remote MCP server that lets Muse, ChatGPT, Gemini and other AI agents work together
 - **[WAR ROOM](https://getwarroom.vercel.app)** 💰 - AI VP that routes CEO orders to AI departments; spending and publishing need CEO approval
 - **[fone.me](https://www.fone.me)** 🔄 - AI agent that answers your calls and messages, and phones people and businesses for you
+- **[Automatio](https://automatio.ai)** 🔄 - AI agent that uses a real browser, researches and runs code from one chat
 
 #### 🆓 Open Source Agents
 - **[Orkas](https://github.com/Orkas-AI/Orkas)** 🆓 - Local-first desktop AI workforce coordinated by a Commander through one chat
@@ -1056,6 +1071,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Fair Value Calculator](https://www.fairvalue-calculator.com/)** 🔄 - Fair value for 40,000+ stocks from 26 valuation models, AI chat and hosted MCP
 - **[AlphaSift](https://github.com/ZhuLinsen/alphasift)** 🆕🆓 - Open-source multi-market quant stock screener, Walk-Forward evaluator & 14-tool MCP
 - **[SecBot](https://secbot.trade/agents)** 🔄 - Stock research with custom LLM analysis of SEC filings, plus an MCP server for AI assistants
+- **[AI K-Stock Data](https://aikstockdata.com)** 🆓 - Free Korean stock data MCP: T+1 closing prices, DART filings, earnings, PER/PBR
 
 #### 🤖 Analytics Assistants
 - **[MonkeyLearn](https://monkeylearn.com)** 🔄 - No-code text analysis
@@ -1116,6 +1132,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Grades.com](https://www.grades.com)** 💰 - Reviews from Google, Facebook and BBB in one inbox, with AI reply drafts and an MCP server
 - **[Warmr](https://warmr.pt-pro.ch/en/)** 🔄 - Swiss post scheduler with AI captions; plan Instagram, TikTok, LinkedIn, YouTube from Claude
 - **[Publora](https://publora.com)** 🔄 - Schedules posts to 10 networks from a calendar, a REST API or an MCP server for AI agents
+- **[Leadsets](https://www.leadsets.ai)** 🔄 - B2B contact data for AI agents via API and a remote MCP server, from $29/mo
 
 ## AI Productivity
 > AI tools to enhance personal and professional productivity
@@ -1138,6 +1155,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Knovum](https://github.com/madebyzan/knovum)** 🆓 - Local-first knowledge base with on-device transcription, OCR and answers cited to the source
 - **[OfferWoo](https://offerwoo.com/en/)** 🔄 - Native macOS real-time AI interview assistant grounded in your resume and job description
 - **[Nuttle](https://nuttle.dev/en/)** 🔄 - Local library of posts, chats and videos you view, with AI tasks, briefs and an MCP server
+- **[Can](https://can.zeeland.studio/)** 🆓 - Local-first infinite canvas with an MCP server so AI agents build notes, mind maps and flowcharts
 
 #### 📧 Communication
 - **[Superhuman](https://superhuman.com)** 💰 - AI-powered email client

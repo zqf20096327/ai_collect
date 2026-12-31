@@ -168,17 +168,17 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
      [[code](https://github.com/NeuroDong/Ai-Review)]
      _`reviewer` LLM-assisted manuscript review with a web app; includes a Relative Rank mode comparing a manuscript against papers from a target venue._
 
-3. **[DeepReviewer 2.0](https://github.com/ResearAI/DeepReviewer-v2)**
-     ![Star](https://img.shields.io/github/stars/ResearAI/DeepReviewer-v2.svg?style=social&label=Star)
-     [[code](https://github.com/ResearAI/DeepReviewer-v2)]
-     [[paper](https://arxiv.org/abs/2604.09590)]
-     _`reviewer` Agentic reviewer from WestlakeNLP: parses a PDF to Markdown, then a review agent reads, annotates and searches literature in a tool loop before exporting a report._
-
-4. **[RefChecker](https://github.com/markrussinovich/refchecker)**
+3. **[RefChecker](https://github.com/markrussinovich/refchecker)**
      ![Star](https://img.shields.io/github/stars/markrussinovich/refchecker.svg?style=social&label=Star)
      [[code](https://github.com/markrussinovich/refchecker)]
      [[paper](https://arxiv.org/abs/2607.00738)]
      _`verification` Validates references in academic papers against scholarly databases to catch fabricated citations and metadata mismatches; web UI, CLI and desktop builds._
+
+4. **[DeepReviewer 2.0](https://github.com/ResearAI/DeepReviewer-v2)**
+     ![Star](https://img.shields.io/github/stars/ResearAI/DeepReviewer-v2.svg?style=social&label=Star)
+     [[code](https://github.com/ResearAI/DeepReviewer-v2)]
+     [[paper](https://arxiv.org/abs/2604.09590)]
+     _`reviewer` Agentic reviewer from WestlakeNLP: parses a PDF to Markdown, then a review agent reads, annotates and searches literature in a tool loop before exporting a report._
 
 5. **[Hallucinator](https://github.com/gianlucasb/hallucinator)**
      ![Star](https://img.shields.io/github/stars/gianlucasb/hallucinator.svg?style=social&label=Star)
@@ -191,17 +191,17 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
      [[code](https://github.com/Ingar30/reviewer)]
      _`reviewer` Reproducible multi-agent reviewer for academic economics papers run through Codex or Claude Code, with local PDF preprocessing, validation and editor assembly._
 
-7. **[coarse](https://coarse.ink)**
+7. **[statcheck](https://github.com/MicheleNuijten/statcheck)**
+     ![Star](https://img.shields.io/github/stars/MicheleNuijten/statcheck.svg?style=social&label=Star)
+     [[code](https://github.com/MicheleNuijten/statcheck)]
+     [[paper](https://doi.org/10.3758/s13428-015-0664-2)]
+     _`verification` R package that extracts APA-style test results, recomputes p-values and flags inconsistencies; deterministic, no LLM._
+
+8. **[coarse](https://coarse.ink)**
      ![Star](https://img.shields.io/github/stars/Davidvandijcke/coarse.svg?style=social&label=Star)
      [[code](https://github.com/Davidvandijcke/coarse)]
      [[eval](https://coarse.ink/compare)]
      _`reviewer` Multi-agent pipeline (CLI and web) producing a Markdown referee report with quote-verified comments, using the user's own LLM API key._
-
-8. **[statcheck](https://statcheck.io)**
-     ![Star](https://img.shields.io/github/stars/MicheleNuijten/statcheck.svg?style=social&label=Star)
-     [[code](https://github.com/MicheleNuijten/statcheck)]
-     [[paper](https://doi.org/10.3758/s13428-015-0664-2)]
-     _`verification` R package and web app that extracts APA-style test results, recomputes p-values and flags inconsistencies; deterministic, no LLM._
 
 9. **[Anti-Autoresearch](https://github.com/wanshuiyin/Anti-Autoresearch)**
      ![Star](https://img.shields.io/github/stars/wanshuiyin/Anti-Autoresearch.svg?style=social&label=Star)
@@ -215,7 +215,13 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
      [[eval](https://arxiv.org/abs/2606.19749)]
      _`reviewer` Python tool and web demo from the Chicago Human+AI Lab that reads a paper sequentially and outputs comments anchored to quoted passages._
 
-11. **[AI Peer Review](https://github.com/poldrack/ai-peer-review)**
+11. **[Open ScholarPeer](https://github.com/amirkiarafiei/open-scholar-peer)**
+     ![Star](https://img.shields.io/github/stars/amirkiarafiei/open-scholar-peer.svg?style=social&label=Star)
+     [[code](https://github.com/amirkiarafiei/open-scholar-peer)]
+     [[paper](https://arxiv.org/abs/2601.22638)]
+     _`reviewer` Community implementation of the ScholarPeer multi-agent review framework as skills, slash commands and MCP tools for AI coding agents._
+
+12. **[AI Peer Review](https://github.com/poldrack/ai-peer-review)**
      ![Star](https://img.shields.io/github/stars/poldrack/ai-peer-review.svg?style=social&label=Star)
      [[code](https://github.com/poldrack/ai-peer-review)]
      _`reviewer` Runs several LLMs as independent reviewers of a paper, then generates a meta-review of the key points; built for neuroscience papers._
@@ -224,12 +230,6 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
         ![Star](https://img.shields.io/github/stars/AlexWortega/ai-peer-review-skill.svg?style=social&label=Star)
         [[code](https://github.com/AlexWortega/ai-peer-review-skill)]
         _Claude Code skill adapted from AI Peer Review, using parallel reviewer subagents; listed as an unranked sub-item of its parent._
-
-12. **[Open ScholarPeer](https://github.com/amirkiarafiei/open-scholar-peer)**
-     ![Star](https://img.shields.io/github/stars/amirkiarafiei/open-scholar-peer.svg?style=social&label=Star)
-     [[code](https://github.com/amirkiarafiei/open-scholar-peer)]
-     [[paper](https://arxiv.org/abs/2601.22638)]
-     _`reviewer` Community implementation of the ScholarPeer multi-agent review framework as skills, slash commands and MCP tools for AI coding agents._
 
 <details>
   <summary>🌱 <b>Emerging projects</b> (fewer than 100 stars)</summary>
@@ -244,16 +244,16 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
      [[code](https://github.com/titipata/paper-reviewer-matcher)]
      _`assignment` Python package for paper-reviewer assignment using topic modelling and linear programming under load and conflict constraints._
 
-15. **[FactReview](https://github.com/DEFENSE-SEU/FactReview)**
+15. **[Best-Paper-Review-Skill](https://gulucaptain.github.io/Best-Paper-Review-Skill/)**
+     ![Star](https://img.shields.io/github/stars/gulucaptain/Best-Paper-Review-Skill.svg?style=social&label=Star)
+     [[code](https://github.com/gulucaptain/Best-Paper-Review-Skill)]
+     _`reviewer` Claude/Codex skill for reviewing ML/CV papers: page-anchored evidence checked by script, parallel novelty search per contribution, and an independent critic subagent._
+
+16. **[FactReview](https://github.com/DEFENSE-SEU/FactReview)**
      ![Star](https://img.shields.io/github/stars/DEFENSE-SEU/FactReview.svg?style=social&label=Star)
      [[code](https://github.com/DEFENSE-SEU/FactReview)]
      [[paper](https://arxiv.org/abs/2604.04074)]
      _`reviewer` Reviews ML papers by tagging each major claim with a verdict linked to the paper, the literature, or numbers reproduced by running the paper's code._
-
-16. **[Best-Paper-Review-Skill](https://gulucaptain.github.io/Best-Paper-Review-Skill/)**
-     ![Star](https://img.shields.io/github/stars/gulucaptain/Best-Paper-Review-Skill.svg?style=social&label=Star)
-     [[code](https://github.com/gulucaptain/Best-Paper-Review-Skill)]
-     _`reviewer` Claude/Codex skill for reviewing ML/CV papers: page-anchored evidence checked by script, parallel novelty search per contribution, and an independent critic subagent._
 
 17. **[Peer Review Assistant](https://github.com/stephenturner/skill-peer-review-assistant)**
      ![Star](https://img.shields.io/github/stars/stephenturner/skill-peer-review-assistant.svg?style=social&label=Star)
@@ -1338,4 +1338,4 @@ _How good AI reviews are, how people use them, and whether models can judge rese
 - [Large language models for post-publication research evaluation: Evidence from expert recommendations and citation indicators](https://arxiv.org/abs/2604.16387) (JASIST 2026)
     [[published](https://doi.org/10.1002/asi.70139)]
 
-- [An Axiomatic Benchmark for Evaluation of Scientific Novelty Me
+- [An Axiomatic Benchmark for Evaluation of Scientific

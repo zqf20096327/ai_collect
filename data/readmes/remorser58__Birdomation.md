@@ -8,7 +8,29 @@ Birdomation is an unofficial NAVER Bird gateway with a Naver Booking proxy, Open
 
 ## 시작하기
 
-Python 3.10 이상과 사용 가능한 버드 계정이 필요합니다. 네이버에서 본인 인증과 서비스 접근 권한을 직접 확인하세요. 로컬 서버는 기본적으로 소유자용 8095 포트와 작업자용 8096 포트를 분리합니다.
+Windows, macOS, Linux에서 Python 3.10 이상으로 실행합니다. 게이트웨이는 Python 표준 라이브러리만 사용합니다. 실시간 조회에는 버드 계정이 필요합니다. 네이버에서 본인 인증과 서비스 접근 권한을 직접 확인하세요. 로컬 서버는 기본적으로 소유자용 8095 포트와 작업자용 8096 포트를 분리합니다. 다른 포트가 필요하면 설정할 때 `--port`와 `--worker-port`로 각각 지정하세요.
+
+### Windows PowerShell
+
+~~~powershell
+git clone https://github.com/remorser58/Birdomation.git
+cd Birdomation
+python bird2cli.py install-cli
+$env:Path = "$HOME\.local\bin;$env:Path"
+python bird2api.py setup --backend connector
+python bird2api.py serve
+~~~
+
+설치 명령은 `bird.cmd`를 만듭니다. PATH 변경은 현재 터미널에만 적용됩니다. 새 PowerShell에서는 저장소로 이동해 `python bird2cli.py services`로 목록을 확인하세요. `python bird2cli.py booking search "서울역 한식"`으로 요청한 후 `python bird2api.py relay`에서 직접 전달할 수 있습니다. 버드의 답변을 입력하고 새 줄에 `/done`을 입력한 뒤 확인하세요. 커넥터 모드에서는 작업자가 연결되거나 수동 전달을 시작하기 전까지 `status`가 대기 상태를 표시합니다.
+
+Windows의 `.cmd` 명령에 `%TEMP%` 같은 문구를 인수로 넘기면 `cmd.exe`가 실제 환경 변수 값으로 바꿀 수 있습니다. 문구를 그대로 보내려면 저장소 폴더에서 PowerShell로 `python -B bird2cli.py ask '%TEMP%의 의미는?'`을 실행하세요. 여러 줄이나 특수문자가 섞인 질문은 UTF-8 표준 입력으로 `python -B bird2cli.py ask -`에 전달하세요.
+
+- 아래 예시의 `python3` 대신 `python`을 사용하세요. 한글을 파일이나 파이프로 전달할 때는 UTF-8을 사용하세요. PowerShell 7 이상을 권장합니다.
+- 기본 저장소는 `$HOME\.birdomation`입니다. Windows에서는 현재 사용자와 시스템, 관리자만 접근할 수 있어야 합니다. 기존 폴더에 다른 사용자의 권한이 있거나 경로에 링크나 정션이 있으면 시작하지 않습니다. 새 저장소는 `--home`으로 지정하고 CLI와 MCP에도 같은 `BIRDOMATION_HOME`을 설정하세요.
+- Android에서는 `adb.exe`를 PATH에 추가하거나 Android SDK의 `ANDROID_HOME`을 설정하세요. 브라우저 연결은 실험 기능이며 실행 중인 Aside 또는 로컬 CDP 디버깅 포트가 필요합니다. 버드 대화 화면이 있어야 합니다.
+- Bird.app 직접 제어, iPhone 미러링, `--allow-exec` 명령 실행은 macOS 전용입니다. Windows와 Linux에서도 `--workspace`로 지정한 폴더에서 파일을 읽을 수 있고 `--allow-write`로 쓰기를 허용할 수 있습니다.
+
+### macOS 및 Linux
 
 ~~~bash
 git clone https://github.com/remorser58/Birdomation.git
@@ -33,13 +55,13 @@ Birdomation은 [버드에 이미 연결한 서비스](https://ebird.ai/about/)�
 
 | 접속 방식 | 명령 또는 주소 | 용도 |
 |---|---|---|
-| 리드 MCP · stdio | `bird2api lead` 또는 `python3 bird2api.py lead` | 기본 계정에서 서비스 조회와 초안 작성 |
+| 리드 MCP · stdio | `python3 bird2api.py lead` | 기본 계정에서 서비스 조회와 초안 작성 |
 | 리드 MCP · HTTP | `http://127.0.0.1:8095/mcp` | 같은 도구를 제공하는 로컬 MCP 엔드포인트 |
-| 소유자 MCP · stdio | `bird2api mcp` | 기기 관찰과 조작, 작업 관리, 허용한 파일 작업 |
+| 소유자 MCP · stdio | `python3 bird2api.py mcp` | 기기 관찰과 조작, 작업 관리, 허용한 파일 작업 |
 | Bird2api | `http://127.0.0.1:8095/v1` | 서비스 REST API와 OpenAI 호환 대화 |
 | Bird2cli | `bird services` | 서비스별 인자와 작업 종류 확인 |
 
-서버를 먼저 실행하세요. `python3 config.py lead`가 현재 경로를 넣은 표준 `mcpServers` 설정을 출력합니다. 리드 호스트의 MCP 설정에 이 항목만 병합하세요. 호스트 이름은 제한하지 않습니다. 리드용 stdio는 인증 정보를 같은 Mac의 개인 설정 폴더에서 읽습니다. HTTP 클라이언트는 `~/.birdomation/lead.key`를 Bearer 토큰으로 사용합니다. 이 키는 기본 버드 계정의 메일이나 결제 내역을 읽을 수 있으므로 신뢰하는 호스트에만 제공하세요. 리드끼리 격리가 필요하면 각각 별도의 `--home`과 계정, 포트를 사용하세요.
+서버를 먼저 실행하세요. `python3 config.py lead`가 현재 경로를 넣은 표준 `mcpServers` 설정을 출력합니다. 리드 호스트의 MCP 설정에 이 항목만 병합하세요. 호스트 이름은 제한하지 않습니다. 리드용 stdio는 인증 정보를 같은 컴퓨터의 개인 설정 폴더에서 읽습니다. HTTP 클라이언트는 `~/.birdomation/lead.key`를 Bearer 토큰으로 사용합니다. 이 키는 기본 버드 계정의 메일이나 결제 내역을 읽을 수 있으므로 신뢰하는 호스트에만 제공하세요. 리드끼리 격리가 필요하면 각각 별도의 `--home`과 계정, 포트를 사용하세요.
 
 1. `bird_ready`로 연결 상태를 확인합니다. `ready`는 기기나 워커의 준비 상태이며 개별 서비스 로그인까지 보증하지 않습니다.
 2. 예약은 `bird_naver_booking`에 `{"action":"availability","place":"서울역 한식","date":"2027-03-20","party_size":2}`를 전달합니다. 결제 내역은 `bird_naver_pay`에 `{"action":"history","query":"지난달 결제와 환불"}`을 전달합니다.
@@ -140,7 +162,23 @@ curl -sS http://127.0.0.1:8095/v1/naver/booking \
 
 ## 선택 기능으로 대화 기록 사용하기
 
-[Bun](https://bun.sh/)과 함께 `omation-memory.ts`를 설치하면 이 기록기를 지원하는 다른 동화 시리즈에서도 새 대화를 저장합니다. 메일·일정 등 민감한 대화가 포함될 수 있으므로 필요한 대상만 선택하세요. 아래 첫 명령은 기존에 설치된 기록기가 없을 때만 실행합니다.
+기록기는 선택 사항입니다. [Bun](https://bun.sh/)이 필요하며 기록기를 지원하는 다른 동화 시리즈에서도 새 대화를 저장할 수 있습니다. 메일·일정 등 민감한 대화가 포함될 수 있으므로 필요한 대상만 선택하세요. 기존에 설치된 기록기가 없을 때만 설치하고 서버를 다시 시작하세요.
+
+Windows PowerShell에서는 아래처럼 본인 전용 SQLite에 기록할 수 있습니다. 설정 파일과 기록 폴더의 접근 권한을 현재 사용자, 시스템, 관리자로 제한하세요. 링크, 정션, 다른 사용자에게 노출된 저장소는 거부합니다.
+
+~~~powershell
+$bin = Join-Path $HOME '.local\bin'
+New-Item -ItemType Directory -Force -Path $bin | Out-Null
+$writer = Join-Path $bin 'omation-memory.ts'
+if (Test-Path $writer) { throw '기존 기록기 파일을 먼저 확인하세요.' }
+Copy-Item .\omation-memory.ts $writer
+bun $writer --setup local
+bun $writer --status
+~~~
+
+Windows에서 아래 명령의 `omation-memory`는 `bun $writer`로 바꾸세요. `--setup off`는 저장과 조회를 끕니다. 서버에서 기록기 자체를 실행하지 않으려면 시작 전에 `$env:OMATION_MEMORY_WRITER = 'off'`를 설정하세요.
+
+macOS와 Linux에서는 아래처럼 설치합니다. `--connect`에는 해당 클라이언트의 설정 폴더와 쓰기 권한이 필요합니다. Codex 등록에는 설치된 Codex CLI가, OMP에는 OMP와 mneMopi 소스 모듈이 필요합니다.
 
 ~~~bash
 ln -s "$PWD/omation-memory.ts" "$HOME/.local/bin/omation-memory"

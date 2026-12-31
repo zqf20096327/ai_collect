@@ -1,4 +1,4 @@
-# 赛博小晚 · Cyber Xiaowan 3.0
+# 赛博小晚 · Cyber Xiaowan 3.1
 
 > 你好，这里是 [@小晚不在](https://x.com/bbkirstry) 🙋
 >
@@ -9,15 +9,50 @@
 [![Wan Studio](https://img.shields.io/badge/Wan%20Studio-课程与咨询-0A0B0D)](https://xiaowanbuzai.com/studio?utm_source=github&utm_medium=readme&utm_campaign=cyber-xiaowan)
 [![群友星图](https://img.shields.io/badge/群友星图-Friends-2563EB)](https://xiaowanbuzai.com/friends?utm_source=github&utm_medium=readme&utm_campaign=cyber-xiaowan)
 
-平时很多人来找我聊这些东西，既然现在有 AI，我就把自己的思考方式、逻辑和架构沉淀出来，做成大家都能直接用的东西了。
+## 送你一份新年礼物，和你的 Agent 重新认识自己
+
+**如果一件事你做得特别好，别人也都夸你，但你一想到今年还得接着做就头疼，那你到底喜不喜欢这件事？**
+
+我一直很好奇，人是怎么做选择的。所以我把平时用来探索自己的一些问题，放进了赛博小晚。你可以拿星盘当开头，也可以直接讲一件最近发生的事。
+
+比如你说「我喜欢做播客」。聊着聊着才发现，你最喜欢的其实是录完以后的十分钟。麦一关，两个人终于开始说真心话了。
+
+那就顺着这十分钟聊下去。你可以让自己的 Agent 换个角度问，找一段恰好相反的经历，或者想象几种完全不同的日子。我只给了几个探索方向，往哪儿走，你们俩说了算。
+
+### 安装或更新
+
+```bash
+npx github:cyberxiaowan/cyber-xiaowan
+```
+
+需要 Node.js 18+ 和 Git。已经装过赛博小晚的朋友，重新跑一遍就行，无需单装子 Skill。如果提示选择目录，选你平时用的 Agent。确认覆盖后，旧版会保存在 skills 同级的 `skill-backups` 目录。
+
+看到「已安装到」后，**新开一个对话**，直接说这句就行。
+
+> 赛博小晚，我想重新认识一下自己。
+
+想换个玩法，也可以试试这两句。
+
+- 「先别参考你对我的了解，单看这张星盘。等我说完哪里不对，再结合我指定的几段对话，看看你会改掉哪个判断。」
+- 「我一直觉得自己想转行。你能不能想一个完全不同的解释，用我最近做过的选择来验证？」
+
+聊到有意思的地方可以随时拐弯。想收个尾，就让它写一份你自己认得出来的《我的使用说明书》。下次碰到选择，还可以带着新经历回来改。
+
+**不需要星盘也能玩。** 手头有本命盘可以发遮好个人信息的参数表。想让 Agent 排盘，提供公历生日、当地出生时间和城市即可。只有本地排盘需要 Python 3.10+，首次准备会下载依赖和星历。计算程序不上传出生资料，聊天内容仍受你所用平台的隐私规则约束。占星只用来启发提问，不能预测命运。
+
+[下载完整 Skill ZIP](https://raw.githubusercontent.com/cyberxiaowan/cyber-xiaowan/main/distributions/cyber-xiaowan-3.1.0.zip) · [看看有哪些探索方向](references/meet-yourself/reading.md) · [本地排盘说明](references/meet-yourself/setup.md)
+
+## 关于赛博小晚
+
+平时很多人来找我聊个人 IP、内容和 AI，既然现在有 AI，我就把自己的思考方式、逻辑和架构沉淀出来，做成大家都能直接用的东西了。
 
 我认为接下来就是 Personal Agent 的时代。我希望大家手里的 Agent 更轻一点、更聪明一点：你想做的各种事情、脑子里的需求，直接丢给它就好，让它作为另一个外挂大脑，帮你把各种东西梳理顺。
 
-经过 4 轮内测打磨，**赛博小晚 3.0** 终于正式上线了。如果你也在用自己的 Personal Agent，或者正在做自己的自媒体、写长文，还可以配合我的另一个开源工具 [`xiaowan-wechat-layout-skill`](https://github.com/cyberxiaowan/xiaowan-wechat-layout-skill)（公众号与长图文排版）一起使用。
+如果你也在用自己的 Personal Agent，或者正在做自己的自媒体、写长文，还可以配合我的另一个开源工具 [`xiaowan-wechat-layout-skill`](https://github.com/cyberxiaowan/xiaowan-wechat-layout-skill)（公众号与长图文排版）一起使用。
 
 希望大家喜欢，祝大家都拥抱 AI！👾
 
-![赛博小晚 3.0 运行逻辑](./assets/architecture-v3.png)
+![赛博小晚 3.0 运行逻辑](https://raw.githubusercontent.com/cyberxiaowan/cyber-xiaowan/main/assets/architecture-v3.png)
 
 > 面向 **Personal Agent（Grok Bot / Antigravity 等）** 以及 **Codex、Claude Code、Cursor、Qoder** 等环境。她不拥有小晚的私人记忆，也不会冒充小晚本人，但保留了公开提炼的系统思考、判断方式和表达节奏。处理敏感材料前会先说明范围并请你确认。
 
@@ -54,19 +89,9 @@
 - **原生中文表达 + 12 条实战判断原则**：沉淀了内容、品牌、商业、协作与个人多线取舍中的高频判断原则与反例，聊起来更像懂业务的真人搭档，去掉了 2.0 英文底座带来的翻译腔。
 - **一次安装覆盖更多宿主**：新增 Cursor、Grok Build 支持，并继续兼容 Claude Code、Codex、Qoder、Agents / Antigravity、DSH，同时提供打包好的 Bot ZIP。
 
-### 安装与从 2.0 原地升级
-
-```bash
-npx github:cyberxiaowan/cyber-xiaowan
-```
-
-如果你已经装过 2.0 / 2.2，直接重新跑一遍上面这行命令即可升级。确认覆盖时，安装器会自动把旧版备份到 skills 同级的 `skill-backups` 目录；如果想和旧版并排对比，用 `CYBER_XIAOWAN_SKILL_ROOTS` 指向独立目录即可。
-
-> **小提示**：赛博小晚 3.0 是纯粹的**思考与决策主脑**（不自带读取私有消息或自动发帖的脚本）。把她装进你的 Agent，再配合你自己的飞书、日历、笔记或浏览器工具一起用，大脑和手脚就齐了。
-
 ### Bot 或没有 npx 的环境
 
-下载 [3.0.0 Skill ZIP](https://raw.githubusercontent.com/cyberxiaowan/cyber-xiaowan/main/distributions/cyber-xiaowan-3.0.0.zip)。包内只有 `cyber-xiaowan/SKILL.md` 和同目录下的 `references/`。有 Skill 导入功能的宿主，可按界面要求选择 ZIP 或解压后的文件夹。只支持文本的 Bot 可将入口作为指令、引用文件作为可读知识附件；若宿主无法按文件名取用，只有入口部分生效。更新前保留旧配置，用新入口及配套引用一起替换，再开新会话。Grok Bot 的导入入口、附件可读性和搜索权限须在实际宿主确认。
+请使用页首的完整 Skill ZIP。包内含主入口、访谈和本地工具、使用提示与许可。有 Skill 导入功能的宿主，可按界面要求选择 ZIP 或解压后的文件夹。只支持文本的 Bot 可将入口作为指令、引用文件作为可读知识附件；若宿主无法按文件名取用，只有入口部分生效。更新前保留旧配置，用新入口及配套引用一起替换，再开新会话。Grok Bot 的导入入口、附件可读性和搜索权限须在实际宿主确认。
 
 本版的[发布记录](https://github.com/cyberxiaowan/cyber-xiaowan/blob/main/RELEASE_NOTES.md)包含完整迭代与回滚方法；[评估说明](https://github.com/cyberxiaowan/cyber-xiaowan/tree/main/eval)包含对照方法与真人试题。
 
@@ -140,7 +165,7 @@ npm run pet -- clap      # 让小晚鼓一次掌
 - 资料包不保留本机绝对路径；压缩包不被当作加密文件。
 - 出现紧迫的健康、自伤、暴力或安全风险时，暂停漂亮分析，优先现实中的即时支持。
 
-公共 Skill 只包含经过隐私处理的方法提炼，安装器没有上传、遥测或远程存储代码。但对话和文件仍受你所使用的 Agent 平台、模型服务、聊天历史和日志政策约束。小晚的私人知识库与公开版本保持隔离。
+公共 Skill 包含公开方法、访谈素材和可选的本地排盘工具。安装器不上传个人材料，不做遥测。但对话和文件仍受你所使用的 Agent 平台、模型服务、聊天历史和日志政策约束。小晚的私人知识库与公开版本保持隔离。
 
 ## 仓库结构
 
@@ -150,6 +175,7 @@ cyber-xiaowan/
 ├── START.md                  # 安装后的第一次见面
 ├── agents/openai.yaml        # Codex UI 元数据
 ├── references/               # 按场景加载的判断规则
+│   └── meet-yourself/        # 重新认识自己，含可选的本地排盘工具
 ├── bin/install.js            # 一键安装器
 ├── pet/                      # 真人表情包桌宠（Codex / DSH 适配）
 └── package.json

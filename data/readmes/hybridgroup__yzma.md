@@ -152,6 +152,20 @@ Sure! Let's go to the zoo and feed the llama. What kind of llama are you interes
 
 [See the code here](./examples/chat/main.go).
 
+### Faster Sampling with Top-K
+
+If top-k is the first sampler in your chain, use `TopKSampler` in place of `SamplerSample`. It picks the same tokens in less time, since it skips most of the vocabulary before the chain runs.
+
+```go
+sampler := llama.NewTopKSampler(chain, vocab)
+
+token := sampler.Sample(ctx, -1)
+```
+
+Create it after you add all of the samplers to the chain, and use one for each sequence. It works with k from 1 to 128. When it cannot skip any of the vocabulary, it does the same as `SamplerSample`.
+
+The [chat example](./examples/chat/main.go) uses it.
+
 ### WebAssembly Example
 
 `yzma` also runs in a browser, with text or with images. `llama.cpp` runs as its own WebAssembly module, and a Go program compiled by [TinyGo](https://tinygo.org) drives it through the [`pkg/llamawasm`](./pkg/llamawasm) package. The model never leaves the user's machine, and no server does any of the work.
@@ -179,7 +193,7 @@ There are three builds of `llama.cpp`, and the JavaScript glue picks the best on
 
 So a browser without WebGPU still works, on the CPU. The GPU helps most with images. Running one through the model's projector takes a second or two on the GPU, compared with half a minute or more on the CPU.
 
-In a browser you use the smaller API in [`pkg/llamawasm`](./pkg/llamawasm), with the calls needed for text generation, embeddings, and images. The call names and order match [`pkg/llama`](./pkg/llama) and [`pkg/mtmd`](./pkg/mtmd), so porting a program only takes a change of import.
+In a browser you use the smaller API in [`pkg/llamawasm`](./pkg/llamawasm), with the calls needed for text generation, embeddings, and images. The call names and order match [`pkg/llama`](./pkg/llama) and [`pkg/mtmd`](./pkg/mtmd), so porting a program takes a change of import and a few small edits. For example, the memory calls such as `MemoryClear` take the context, so there is no `GetMemory`.
 
 [See the code here](./examples/wasm/chat/main.go), or [the image example](./examples/wasm/vlm/main.go).
 
@@ -249,6 +263,7 @@ Sometimes there are breaking changes to `llama.cpp` that require an update to `y
 | v1.1.0 | v1.34.0   |
 | v1.1.1 | v1.35.0   |
 | v1.2.0 | v1.36.0   |
+| v1.3.0 | v1.37.0   |
 
 A tagged release of `yzma` installs its own `llama.cpp` release by default, so `yzma install` without the `-version` flag gets the version in this table. Use `-version latest` to get the most recent nightly build instead. A build from the `main` branch always uses the most recent nightly build.
 
@@ -277,7 +292,8 @@ Here are some of the known compatible versions for the nightly builds of `llama.
 | b12347 - b12423  | v1.33.0   |
 | b12669 - b12919  | v1.34.0   |
 | b12921 - b13171  | v1.35.0   |
-| b13263+  | v1.36.0+   |
+| b13263 - b13414  | v1.36.0   |
+| b13758+  | v1.37.0+   |
 
 ### Checking the installed version of `llama.cpp`
 

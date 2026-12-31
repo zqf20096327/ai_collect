@@ -176,13 +176,11 @@ ruff check .
 - [Contributor & Agent Guidelines](./AGENTS.md)
 - [v1 Sample Development Plan](./HandVoice_Development_Plan.md)
 
-## Community
+## Community & Contact
 
-<div align="center">
-<img src="./image/discussion_group.jpg" width="300" alt="VibeDoc Community QR Code">
-
-Scan to join the VibeDoc community group.
-</div>
+- **GitHub Issues:** [calderbuild/VibeDoc/issues](https://github.com/calderbuild/VibeDoc/issues)
+- **Email:** johnrobertdestiny@gmail.com
+- **Security:** See [SECURITY.md](./SECURITY.md)
 
 ## License
 

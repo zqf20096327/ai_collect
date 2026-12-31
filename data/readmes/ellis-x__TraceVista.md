@@ -2,13 +2,14 @@
 
 # TraceVista
 
-**Understand Your Agents.**
+**Hierarchical Cognitive Compression for Agent Trajectories**
 
-Understand complex agent trajectories.<br/>
+Understand your agents.<br/>
 Start with the big picture, unfold the details, and check the original evidence.
 
 For coding, research, and creative workflows.
 
+[![arXiv:2612.47526](https://img.shields.io/badge/arXiv-2612.47526-b31b1b.svg)](https://arxiv.org/abs/2612.47526)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Verify](https://github.com/Superone77/TraceVista/actions/workflows/verify.yml/badge.svg)](https://github.com/Superone77/TraceVista/actions/workflows/verify.yml)
 [![Live demo](https://img.shields.io/badge/demo-tracevista.pages.dev-black.svg)](https://tracevista.pages.dev/)
@@ -35,7 +36,9 @@ Andrej Karpathy argues that we'll spend more time understanding model outputs. Y
 
 Those unanswered questions accumulate as **cognitive debt**, making the project harder to maintain.
 
-**That's why we built TraceVista.** Start with the big picture, explore the details, and check the evidence wherever something doesn't add up.
+**That's why we built TraceVista.** It uses **Hierarchical Cognitive Compression** to organize a long run into linked summaries at different levels of detail. Each summary leads back to the original records.
+
+Start with the big picture, unfold just the steps relevant to your question, and check the evidence wherever something doesn't add up.
 
 - 🗺️ [**See the decision map.**](#see-the-decision-map) Follow approaches, failures, pivots, and version history.
 - 🔍 [**Unfold the details.**](#unfold-the-details) Move from system states to work phases, actions, and original records—then step back without losing your place.
@@ -258,12 +261,14 @@ Have an interesting trajectory or an idea for the viewer? [Open an issue](https:
 If you use TraceVista in your work, please cite:
 
 ```bibtex
-@misc{yang2026tracevista,
-  author = {Wanqi Yang and Xia Chen and Qilong Huang and Mei Xie and André Borrmann and Shiwei Liu},
-  title = {{TraceVista}: Understanding Agent Trajectories Through Hierarchical Exploration and Evidence-Grounded Dialogue},
-  year = {2026},
-  note = {Technical report},
-  howpublished = {\url{https://github.com/Superone77/TraceVista}}
+@misc{yang2026tracevistaunderstandingagenttrajectories,
+      title={TraceVista: Understanding Agent Trajectories through Hierarchical Cognitive Compression},
+      author={Wanqi Yang and Xia Chen and Mei Xie and Yutao Bai and Qilong Huang and Junqi Chen and André Borrmann and Shiwei Liu},
+      year={2026},
+      eprint={2612.47526},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.47526},
 }
 ```
 

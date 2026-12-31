@@ -1,46 +1,50 @@
 <p align="center">
   <a href="https://binkljinokef.github.io/codex-prompts/"><img src="docs/assets/banner.svg" alt="Codex提示词" width="100%"></a>
 </p>
-<p align="center"><a href="https://binkljinokef.github.io/codex-prompts/"><b>⬆ Essential Tutorial Docs</b></a></p>
+
+<p align="center"><a href="https://binkljinokef.github.io/codex-prompts/"><b>⬆ 使用文档 · Docs</b></a></p>
+
 <div align="center">
 
-# Codex提示词
+# Codex提示词 · 各家 AI 系统提示词归档
 
-**A curated library of Codex CLI prompts, AGENTS.md recipes and config snippets**
+**System prompts, collected.** — 你发出第一条消息之前的那段对话：Claude / Claude Code、ChatGPT / Codex、Gemini / Antigravity、Grok、Kimi、Qwen、GLM、Cursor、Perplexity、Copilot、Mistral、MiniMax、DeepSeek、Meta Muse、Notion… 按厂商分目录的 system prompt 档案。
 
-🔥 **Codex提示词** — self-tested · always-latest releases + free beta
+[![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-codex--prompts-7c3aed?style=flat-square)](https://github.com/binkljinokef/codex-prompts)
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/binkljinokef/codex-prompts/releases)
-[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-codex-prompts-7c3aed?style=flat-square)](https://github.com/binkljinokef/codex-prompts)
-[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
 </div>
 
 ---
 
 ## 它是什么
 
-Codex提示词：A curated library of Codex CLI prompts, AGENTS.md recipes and config snippets。收集可直接粘贴的 Codex CLI 提示词、AGENTS.md 配方与 config.toml 配置片段。
+一份按厂商整理的 **system prompt 档案库**：把各家模型 / CLI / 桌面端 / 浏览器助手的系统提示词按 `厂商/产品.md` 归档，
+方便对照研究各家怎么写规则、工具说明与安全策略。
 
-- Ready-to-paste Codex prompts by task
-- AGENTS.md and config.toml recipes
-- Chinese-friendly usage notes
-- Copy-ready, versioned
+| 目录 | 收录 |
+|---|---|
+| `Anthropic/` | Claude、Claude Code、artifact 指南… |
+| `OpenAI/` | ChatGPT 各版本、Codex、Atlas… |
+| `Google/` | Gemini 各版本、AI Studio、Antigravity… |
+| `xAI/` · `Kimi/` · `Qwen/` · `GLM/` · `DeepSeek/` · `Meta/` · `MiniMax/` · `Mistral/` | 各家模型 |
+| `Cursor/` · `Perplexity/` · `Microsoft/` · `Notion/` · `Pi/` · `Misc/` | 工具与 Agent |
 
-## 快速开始
+## 使用
 
 ```bash
 git clone https://github.com/binkljinokef/codex-prompts
 cd codex-prompts
-python -m codex_prompts list
+ls Anthropic OpenAI Google
+cat OpenAI/chatgpt-4.5.md
 ```
 
 ## 常见问题
 
-**Codex提示词 是什么？** — A curated library of Codex CLI prompts, AGENTS.md recipes and config snippets
-**本地运行吗？** — 是。
-**有免费内测吗？** — 有，在 Telegram 群。
+**Codex提示词 是什么？** — 各家 AI 系统提示词的归档：Claude、ChatGPT/Codex、Gemini、Grok 等。
+
+**能直接拿去用吗？** — 供对照研究用；内容版权归各家所有（本仓库 LICENSE 为 CC0-1.0）。
 
 ## 许可
 
-MIT
+CC0-1.0（见 [LICENSE](LICENSE)）与 [NOTICE](NOTICE)。

@@ -53,14 +53,14 @@ No Go toolchain required. Release binaries include CycloneDX 1.5 SBOMs, `SHA256S
 
 ```sh
 # Linux (amd64) — swap linux_amd64 for linux_arm64, darwin_arm64, or darwin_amd64
-curl -fL "https://github.com/Link2theWorld/kyuu/releases/download/v0.13.1/kyuu_v0.13.1_linux_amd64" -o kyuu
+curl -fL "https://github.com/Link2theWorld/kyuu/releases/download/v0.14.0/kyuu_v0.14.0_linux_amd64" -o kyuu
 chmod +x kyuu
 
 # Run the offline 3-host golden lab with a simulated canary intrusion (no servers or Docker needed)
 ./kyuu demo --simulate-intrusion --no-llm
 ```
 
-New to security? Run `./kyuu serve --dashboard` and open <http://127.0.0.1:8787/levels>. Five short levels explain one thing each. The last one fixes the first problem on your own server.
+New to security? Run `./kyuu serve --dashboard` and open <http://127.0.0.1:8787/levels>. Guard a small town for five nights by picking answers to picture questions, then fix the first problem on your own server.
 
 <details>
 <summary>Verify the download with <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a></summary>
@@ -68,16 +68,16 @@ New to security? Run `./kyuu serve --dashboard` and open <http://127.0.0.1:8787/
 `SHA256SUMS` is signed by KYUU's release workflow. Check the signature, then check the binary against it:
 
 ```sh
-base="https://github.com/Link2theWorld/kyuu/releases/download/v0.13.1"
+base="https://github.com/Link2theWorld/kyuu/releases/download/v0.14.0"
 curl -fL -O "$base/SHA256SUMS" -O "$base/SHA256SUMS.sigstore.json"
 
 cosign verify-blob SHA256SUMS \
   --bundle SHA256SUMS.sigstore.json \
-  --certificate-identity "https://github.com/Link2theWorld/kyuu/.github/workflows/release.yml@refs/tags/v0.13.1" \
+  --certificate-identity "https://github.com/Link2theWorld/kyuu/.github/workflows/release.yml@refs/tags/v0.14.0" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 
 # Use the same platform name as the download; on macOS use `shasum -a 256 -c -`
-grep ' kyuu_v0.13.1_linux_amd64$' SHA256SUMS | awk '{print $1"  kyuu"}' | sha256sum -c -
+grep ' kyuu_v0.14.0_linux_amd64$' SHA256SUMS | awk '{print $1"  kyuu"}' | sha256sum -c -
 ```
 
 Both commands must print `Verified OK` and `kyuu: OK`.
@@ -112,7 +112,7 @@ CGO_ENABLED=0 go build -trimpath -o ./bin/kyuu ./cmd/kyuu
 CGO_ENABLED=0 go install github.com/Link2theWorld/kyuu/cmd/kyuu@latest
 
 # Or build the non-root distroless container image
-docker build -t kyuu:v0.13.1 .
+docker build -t kyuu:v0.14.0 .
 
 # Or launch the intentionally misconfigured Docker Compose target lab inside an isolated VM
 ./kyuu demo --docker
@@ -363,7 +363,7 @@ A network probe alone (`kyuu defend <ip>` without host access) assesses ZT-02 on
 - **CI Gate (`kyuu ci` / GitHub Action):** Blocks newly introduced plaintext secrets, KEV/high dependency CVEs, and privileged/`docker.sock` containers in Dockerfile, Compose, and Kubernetes manifests. Emits **SARIF v2.1.0** for GitHub Code Scanning and **CycloneDX 1.5 SBOMs**. Ready-made [action.yml](action.yml), [.github/workflows/kyuu-ci.yml](.github/workflows/kyuu-ci.yml), and [ci/gitlab-ci.kyuu.yml](ci/gitlab-ci.kyuu.yml). The gate fails on a path that it cannot read.
 - **ChatOps (`kyuu chatops`):** Outbound-only Slack Socket Mode and Discord Gateway bots with HMAC-SHA256 / Ed25519 signature verification, approver allowlists, one-click Linear/GitHub ticketing, and optional expiring Cloudflare Managed Challenge approvals. Pending blocks can be approved or denied under the message in Slack and Discord; [setup for Discord](docs/ARCHITECTURE.md#buttons-in-discord).
 - **Web console (`kyuu serve --dashboard`):** Overview, intrusions, alerts, assets, and protection. Read-only by default (`GET`/`HEAD` only, strict CSP, `X-Frame-Options: DENY`, loopback-only unless Vault bearer token is set).
-- **Levels (`/levels`):** Five short levels for people without a background in security, then the first fix on their own server. The console opens before any server is connected. The map shows a rank from what is done on real servers, and saves it as a picture without names or addresses. The leaderboard is read from the project website when you ask for it. Joining opens a public GitHub issue that you send yourself.
+- **Levels (`/levels`):** Five nights of picture questions for people without a background in security, then the first fix on their own server. The console opens before any server is connected. The record page shows a rank from what is done on real servers, and saves it as a picture without names or addresses. The leaderboard is read from the project website when you ask for it. Joining opens a public GitHub issue that you send yourself.
 - **Incidents:** Attacks with the same address, decoy, network or uncommon tool are put into one incident, marked as probably the same people, with the clues listed. An attack can be taken out by hand. Each incident has its own conversation: later attacks join it, and it is archived once every step is done.
 - **Chat (`--dashboard-interactive`):** Ask in plain words and the agent team checks servers, follows a suspicious process on a server step by step, reads the source code of your program, blocks an address, or fixes an alert, with live progress. Three modes: read only, ask me first (the default), and automatic. Blocks can be undone. Reading code sends it to the AI you chose; [details](docs/ARCHITECTURE.md#tools). The request is split into tasks, and only the agents it needs run. Works with the Claude Code, Codex, or Antigravity CLI you are signed in to, Ollama, an API key entered on the page, or the built-in rules. The answer appears while it is written, and you can add to your message while the agents work. You choose the model from the newest that your AI offers, and a newer version takes its place by itself. How long it thinks follows the task. A command-line client keeps the conversation in its own history, with names and addresses masked.
 
@@ -539,7 +539,7 @@ KYUU runs on your Mac or Linux computer and connects to the server over SSH. Rep
 ### 1. Download KYUU
 
 ```sh
-curl -fL "https://github.com/Link2theWorld/kyuu/releases/download/v0.13.1/kyuu_v0.13.1_linux_amd64" -o kyuu && chmod +x kyuu
+curl -fL "https://github.com/Link2theWorld/kyuu/releases/download/v0.14.0/kyuu_v0.14.0_linux_amd64" -o kyuu && chmod +x kyuu
 ```
 
 Saves KYUU in the current directory, where the other commands run too. Replace `linux_amd64` with `darwin_arm64` on a Mac with Apple silicon, `darwin_amd64` on an Intel Mac, or `linux_arm64` on ARM Linux.
@@ -846,7 +846,7 @@ All v0.2, v0.3, and v0.5 sections are optional (`omitempty`) and preserve full b
 | `dashboard` | v0.2 | `listen_addr`, `auth_token_vault_ref`, `locale` (`en` / `zh` / `ko` / `ja`; default: browser language), `theme` (`light` [default] / `dark`), `accent`, `accent_style`, `interactive` (default `false`) |
 | `mcp` | v0.3 | `listen_addr`, `bearer_token_vault_ref` |
 | `tarpit` | v0.3 | `listen_addr`, `db_path`, `daily_token_budget`, `per_ip_rpm`, `retention_days`, `fake_console` (`enabled` [default `false`], `accept` [`decoy_credentials` / `weak_passwords`; required], `decoy_credentials_file`) (the isolated container normally uses CLI flags and `KYUU_TARPIT_*` environment variables without `kyuu.yaml`) |
-| `upkeep` | v0.13 | `check_releases`, `compare_advisories` (both off until somebody chooses), `ping_url_vault_ref` (address of a monitoring service that KYUU calls every 5 minutes) |
+| `upkeep` | v0.13 | `check_releases`, `compare_advisories` (both off until somebody chooses), `compare_exposed_every` and `compare_every` (how often, daily when missing), `report_unfixed` (also the worst flaws that have no update yet, default `false`), `ping_url_vault_ref` (address of a monitoring service that KYUU calls every 5 minutes) |
 | `offline_facts` | v0.2 | `paths[]` (pre-collected JSON fact snapshots for air-gapped environments or fixtures) |
 | `traps` | v0.5 | `value_kinds` (default `http`; `postgres` and `smtp` are added when a listener host is set), `proxy_routes`, `per_source_values` (default `false`), `decoy_depth` (default `false`, needs `per_source_values`), `protocol_listener` (`public_host`, `postgres_addr`, `smtp_addr`, `postgres_port`, `smtp_port`, `max_conns`, `daily_bytes`), `inference_decoy` (`enabled` [default `false`], `modes` [`openai` / `ollama`; required], `capture` [`metadata` / `full`; required], `listen_addr`, `public_base_url`, `trusted_proxies`, `retention_days` [default `14`], `max_request_bytes`, `daily_bytes`, `max_conns`, `responder` [`builtin` / `llm`], `llm_daily_tokens`, `openai_models`, `ollama_models`) |
 | `ad` | v0.5 | `domains[]` (`id`, `ldap_url`, `start_tls`, `allow_plaintext`, `base_dn`, `bind_dn`, `password_vault_ref`, `ca_cert_path`, `timeout` [default `30s`], `page_size` [default `500`]); `ldap://` needs `start_tls: true` or `allow_plaintext: true` |

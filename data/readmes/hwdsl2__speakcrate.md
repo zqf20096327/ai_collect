@@ -8,8 +8,6 @@
 
 SpeakCrate is a self-hosted text-to-speech API powered by [Kokoro](https://github.com/hexgrad/kokoro). It provides an OpenAI-compatible speech endpoint, multilingual voices, and streamed audio. Deploy with Docker on CPU or an NVIDIA GPU. The image is based on Debian (python:3.12-slim).
 
-> Previously known as `docker-kokoro`, maintained by [hwdsl2](https://github.com/hwdsl2). The Docker image name remains `hwdsl2/kokoro-server`.
-
 **Features:**
 
 - **OpenAI-compatible API:** `POST /v1/audio/speech` for text-to-speech requests from compatible OpenAI SDKs and apps.
@@ -24,7 +22,7 @@ SpeakCrate is a self-hosted text-to-speech API powered by [Kokoro](https://githu
 
 **Try it online:** [Open in Colab](https://selfhostedaistack.com/speakcrate-notebook) (no Docker or local installation required)
 
-Also available as part of the [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack), which deploys a complete self-hosted AI stack with a single command.
+**Also available:** [ScribeCrate](https://github.com/hwdsl2/scribecrate) for transcribing recordings, [ScribeCrate Live](https://github.com/hwdsl2/scribecrate-live) for real-time speech-to-text, and [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack) for building a voice assistant.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** shows how to configure this service and connect it to other self-hosted AI tools. **Ebook now $0.99** on [Kindle](https://books2read.com/aiguide?store=amazon) and [Google Play](https://books2read.com/aiguide?store=google) · [Paperback](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 

@@ -28,9 +28,9 @@ newest Windows is 23H2, it is a KMDF driver. [How the MCDM driver works](docs/de
 
 ## Use it
 
-Download the release from
-[woa-rockchip](https://github.com/gahingwoo/woa-rockchip/releases/latest): its
-driver package and tools package include the NPU.
+Rockchip Tools installs the driver and charsiu. The files are also on the
+[releases page](https://github.com/gahingwoo/woa-rockchip-npu/releases/latest),
+for those who build or test.
 
 1. Open [Rockchip Tools](https://github.com/gahingwoo/rockchip-tools/releases/latest),
    choose **Update all** on the page Updates, and restart.
@@ -48,8 +48,17 @@ More:
 
 | Board | Model | Answer |
 |---|---|---|
-| TaishanPi 4M (RK3588), NPU at 1 GHz | Qwen3 0.6B, Q4 file run with 8-bit weights | 20.1 tokens a second |
-| TaishanPi 3M (RK3576), with a fan | Llama 3.2 1B, Q8 | 16.1 tokens a second |
+| TaishanPi 4M (RK3588), NPU at 1 GHz, 2026-12-31 | Qwen3 0.6B, Q4 file run with 8-bit weights | 27.9 tokens a second |
+| the same | Qwen3 0.6B, Q4, 4-bit weights: faster, less accurate | 34.5 tokens a second |
+| the same | Llama 3.2 1B, Q4, 4-bit weights | 25.9 tokens a second |
+| TaishanPi 3M (RK3576), 2026-12-31 | Qwen3 0.6B, Q8 | 22.7 tokens a second |
+| the same | Llama 3.2 1B, Q4 | 18.2 tokens a second |
+| TaishanPi 4M, NPU at 1 GHz, 2026-12-22 | Qwen3 0.6B, Q4 file run with 8-bit weights | 20.1 tokens a second |
+| TaishanPi 3M, 2026-11-26 | Llama 3.2 1B, Q8 | 16.1 tokens a second |
+
+All with a fan. The rows of 2026-12-31 are the middle of 5 runs; the first word
+came 7 to 9 seconds after Enter. How they were measured:
+[performance](docs/dev/performance.md).
 
 Llama-3.2-1B-Instruct Q8_0 on the TaishanPi 3M, Windows 11 23H2, 2026-11-26,
 fan on: **16.12 tok/s** decode (62.0 ms a token) with the defaults, 89% of

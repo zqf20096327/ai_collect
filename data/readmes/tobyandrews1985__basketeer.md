@@ -129,6 +129,9 @@ if (milk) await client.basket.add(milk.sku, 2);     // add 2 (increments the lin
 const usuals = (await client.favourites({ limit: 50 })).results;
 for (const item of usuals.slice(0, 3)) await client.basket.set(item.sku, 1); // 0 removes
 
+// Joints and other products sold at set weights also need the chosen size:
+// await client.basket.set(sku, 1, "pcs", 2.1); // from quantityRules.catchWeightOptions
+
 // 2. Book a delivery slot.
 const slots = await client.slots.list();              // today..+6 days
 const free = slots.find((s) => s.status === "Available");
@@ -246,19 +249,28 @@ while (page.nextOffset !== null) page = await client.orders.history({ offset: pa
 
 ## Shopping lists
 
-The Tesco app's in-store list is the `INSTORE` list named "Default list". Items are keyed by **TPNB** (`Product.tpnb`), not the tpnc `sku`.
+The Tesco app's in-store list is the `INSTORE` list named "Default list". Use a product's **TPNB** (`Product.tpnb`) for a specific product or `text` for a label without a product match.
 
 ```ts
 const list = (await client.lists.get()).find((l) => l.name === "Default list");
-await client.lists.addItems(list!.id, [{ tpnb: "100000001", quantity: 2 }]); // read → merge → write
-const { items } = await client.lists.read(list!.id);                         // [{ tpnb, quantity, checked }]
+if (list) {
+  await client.lists.addItems(list.id, [
+    { tpnb: "100000001", quantity: 2 },
+    { text: "Birthday candles", quantity: 1 },
+  ]);
+  const { items, textItems } = await client.lists.read(list.id);
+}
 ```
 
-`lists.setItems` **replaces the whole list** (anything not sent is removed), so prefer `addItems`. There is deliberately no delete: deleting a list broke the app's "Default list" for hours in testing. Details, plus a product stock field that reports the online delivery store rather than in-store stock: [docs/api.md#shopping-lists](https://github.com/tobyandrews1985/basketeer/blob/main/docs/api.md#shopping-lists).
+To copy a shopping list, run `basketeer lists add-text <listId> "Milk" "Birthday candles"` or paste a quoted multiline list. Each nonblank line becomes a separate entry. [A live test](https://github.com/tobyandrews1985/basketeer/issues/37#issuecomment-8254320360) confirmed that the CLI reads labels and tick marks from the app and appends new labels without losing existing items. Display on handheld scanners remains unverified.
+
+`lists.setItems` **replaces the whole list**, including text items. Prefer `lists.addItems`, which stops before writing if it encounters a line it can't identify.
+
+`lists.delete(listId)` is a **recovery tool** for a list Tesco can no longer read (HTTP 500 on every read). It is permanent, and deleting a list has itself left the app's "Default list" unreadable for about 1.5 hours, so [read this first](https://github.com/tobyandrews1985/basketeer/blob/main/docs/api.md#deleting-a-broken-list). Details, plus a product stock field that reports the online delivery store rather than in-store stock: [docs/api.md#shopping-lists](https://github.com/tobyandrews1985/basketeer/blob/main/docs/api.md#shopping-lists).
 
 ## MCP server (for AI agents)
 
-A stdio MCP server ships as the `basketeer-mcp` bin, exposing tools (`basketeer_search`, `basketeer_search_by_nutrition`, `basketeer_nutrition`, `basketeer_basket_set`, `basketeer_slots_list`, `basketeer_slots_book`, `basketeer_slots_release`, `basketeer_orders_list`, `basketeer_orders_amend`, `basketeer_orders_amend_discard`, `basketeer_lists_get`, `basketeer_list_add_items`, `basketeer_checkout`, …) so Claude Desktop or any MCP client can shop. Read-only tools carry `readOnlyHint`; mutating ones carry `destructiveHint`, and `basketeer_orders_cancel` / `basketeer_orders_amend_discard` / `basketeer_list_set_items` / `basketeer_checkout` take a two-step confirm token. To change a placed order, `basketeer_orders_amend` opens it, the basket tools then edit it, and the changes are saved when the human completes checkout. `basketeer_checkout` returns the payment URL for the human. There is no "pay" tool. The search tools take an optional `select` — an array of dot-notation paths (e.g. `["sku", "title", "price.actual", "promotions.description"]`) that trims each result to just those fields, keeping token usage down in agent loops.
+A stdio MCP server ships as the `basketeer-mcp` bin, exposing tools (`basketeer_search`, `basketeer_search_by_nutrition`, `basketeer_nutrition`, `basketeer_basket_set`, `basketeer_slots_list`, `basketeer_slots_book`, `basketeer_slots_release`, `basketeer_orders_list`, `basketeer_orders_amend`, `basketeer_orders_amend_discard`, `basketeer_lists_get`, `basketeer_list_add_items`, `basketeer_checkout`, …) so Claude Desktop or any MCP client can shop. Read-only tools carry `readOnlyHint`; mutating ones carry `destructiveHint`, and `basketeer_orders_cancel` / `basketeer_orders_amend_discard` / `basketeer_list_set_items` / `basketeer_list_delete` / `basketeer_checkout` take a two-step confirm token. To change a placed order, `basketeer_orders_amend` opens it, the basket tools then edit it, and the changes are saved when the human completes checkout. `basketeer_checkout` returns the payment URL for the human. There is no "pay" tool. The search tools take an optional `select` — an array of dot-notation paths (e.g. `["sku", "title", "price.actual", "promotions.description"]`) that trims each result to just those fields, keeping token usage down in agent loops.
 
 ```jsonc
 // claude_desktop_config.json — run `basketeer login` once first so it has a session.
@@ -286,6 +298,7 @@ basketeer products 254946995 282822189 # batch detail lookup (up to 15 unique SK
 basketeer nutrition 292990463        # normalized macros + micros for a product
 basketeer favourites
 basketeer basket add 258114107 1     # increment;  basket set <sku> <qty> for exact
+basketeer basket set 259541778 1 --weight 2.1 # a joint sold at set weights: pick a size
 basketeer slots                      # --collection for click-and-collect
 basketeer orders list
 basketeer lists get                  # the app's shopping lists; lists read <id>, lists add <id> <tpnb> [qty]

@@ -4,7 +4,7 @@
 
 > Self-hosted vulnerability management – aggregate, search and act on advisories, scan your images and repos. AI optional.
 
-**[Live demo](https://hecate.pw)** · **[Quick start](#quick-start-docker-compose)** · [Documentation](https://docs.hecate.pw) · [How Hecate compares](#how-hecate-compares)
+**[Live demo](https://demo.hecate.pw)** · **[Quick start](#quick-start-docker-compose)** · [Documentation](https://docs.hecate.pw) · [How Hecate compares](#how-hecate-compares)
 
 Hecate ingests **9 vulnerability data sources** (EUVD, NVD, CISA KEV, GHSA, OSV, CIRCL, CPE, CWE, CAPEC) plus CERT, vendor and community advisory feeds and two exploit signals (public Nuclei templates, VulnCheck KEV with a free token), normalises everything into a single `VulnerabilityDocument` schema, and exposes the result through a REST API and a React frontend. On top of the catalogue, a hardened scanner sidecar runs Trivy, Grype, Syft, OSV Scanner, the Hecate Analyzer, Dockle, Dive, Semgrep, TruffleHog, DevSkim, and govulncheck (Go reachability) against your container images and source repos.
 
@@ -18,7 +18,7 @@ Hecate ingests **9 vulnerability data sources** (EUVD, NVD, CISA KEV, GHSA, OSV,
 ![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white)
 ![OpenSearch](https://img.shields.io/badge/OpenSearch-3-005EB8?logo=opensearch&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-[![Hecate](https://img.shields.io/endpoint?url=https%3A%2F%2Fhecate.pw%2Fapi%2Fv1%2Fscans%2Ftargets%2Fhttps%253A%252F%252Fgithub.com%252F0x3e4%252Fhecate%2Fshield?label=Hecate)](https://hecate.pw/scans/targets/https%3A%2F%2Fgithub.com%2F0x3e4%2Fhecate)
+[![Hecate](https://img.shields.io/endpoint?url=https%3A%2F%2Fdemo.hecate.pw%2Fapi%2Fv1%2Fscans%2Ftargets%2Fhttps%253A%252F%252Fgithub.com%252F0x3e4%252Fhecate%2Fshield?label=Hecate)](https://demo.hecate.pw/scans/targets/https%3A%2F%2Fgithub.com%2F0x3e4%2Fhecate)
 
 ---
 
@@ -204,6 +204,8 @@ flowchart TB
 | | |
 | --- | --- |
 | **Needs attention** | Dashboard panel of what CISA KEV listed or several CERTs or vendors named this week, with anything in your stack first. Community posts add context but never make a CVE trend. |
+| **Fix first** | One list of every vulnerability in your latest scans and your inventory with a deadline: exploited ones 7 days, critical 15, high 30, medium 90, low 180, tighter for internet-facing systems, counted from first sighting. Overdue and due-this-week at a glance, CSV export, a weekly digest to your channel. |
+| **Vendor advisories (CSAF)** | CSAF 2.0 providers (21 to pick from: BSI, CISA, Microsoft, Cisco, Fortinet, Palo Alto, Red Hat, Siemens, Schneider, Phoenix Contact, …) read on a schedule and matched against your inventory version by version, so a vendor's own advisory flags a product before the CVE record carries usable version data. |
 | **Advisories** | Feeds of CERTs, vendors and community accounts (Mastodon, blogs) merged into topics through shared CVEs, with your stack first and round-ups kept apart. Manage the feeds on System → Data or with `CERT_FEEDS_EXTRA`. |
 | **Ingestion** | 9 vulnerability data sources (EUVD, NVD, KEV, CPE, CWE, CAPEC, CIRCL, GHSA, OSV) plus CERT, vendor and community advisory feeds — normalised into a single schema with priority-gated upserts and a 3-tier cache. Public Nuclei templates and, with a free token, VulnCheck KEV mark CVEs that are easy to attack or reported exploited. |
 | **Affected-version search** | `affectedVersion:7.0.1` finds advisories that cover a version inside a range, not only those that name it, per release branch and without the platforms a product runs on. The inventory uses the same decision. |
@@ -212,10 +214,10 @@ flowchart TB
 | **Provenance verification** | npm, PyPI, Go, Maven, RubyGems, Cargo, NuGet, Docker — Sigstore, PEP 740, Go sumdb, Cosign. |
 | **Attack-path graph** | Per-CVE deterministic Mermaid graph (`entry → asset → package → CVE → CWE → CAPEC → exploit → impact → fix`) with optional AI narrative. |
 | **Cross-CVE attack chain** | Per-scan ATT&CK kill-chain narrative bucketing all findings into Foothold → Credential Access → Privilege Escalation → Lateral Movement → Impact. |
-| **Environment inventory** | User-declared products + versions matched against the catalogue for impact callouts and a dedicated notification rule type, with a change history (each change can carry a note such as a ticket or server), version reports from your deployment pipeline, and a duplicate action for the next server of the same product. **Systems** (servers, VMs, nodes) come from SBOM pushes or system lists (CSV, Ansible inventories, also fetched on a schedule) and show which of them report and which went silent. |
+| **Environment inventory** | User-declared products + versions matched against the catalogue for impact callouts and a dedicated notification rule type, with a change history (each change can carry a note such as a ticket or server), version reports from your deployment pipeline, and a duplicate action for the next server of the same product. **Systems** (servers, VMs, nodes) come from SBOM pushes or system lists (CSV, Ansible inventories, also fetched on a schedule) and show which of them report and which went silent. **Followed services** (GitHub, Slack, Microsoft 365, your cloud) get a page of their own with their status page, incidents, maintenances and security notices, and the CERT advisories that name them. |
 | **API tokens** | Named tokens with scopes (`scan:submit`, `inventory:report`, `sbom:import`, `inventory:sync`) and an optional expiry, managed on System → Access Control. |
 | **Sign-in (OIDC) & audit trail** | Optional web sign-in through any OIDC provider (Keycloak, Authelia, Authentik, Zitadel, Pocket ID, Entra ID) with admin / editor / viewer roles mapped from groups, server-side sessions, an optional login requirement for reads, and every API write recorded with the person or credential behind it. Passwords and tokens keep working alongside. |
-| **MCP server** | 53 tools, OAuth 2.0 with delegated auth (GitHub / Microsoft / OIDC), DCR + PKCE, scope-gated writes. |
+| **MCP server** | 55 tools, OAuth 2.0 with delegated auth (GitHub / Microsoft / OIDC), DCR + PKCE, scope-gated writes. |
 | **Notifications** | Apprise integration with rules, watch queries, message templates, and per-tag channel routing. |
 | **Bilingual UI** | German + English, browser detection, no external i18n framework. |
 | **AI analysis (optional)** | Disabled unless a provider is configured; local models supported (Ollama, vLLM, LM Studio and other OpenAI-compatible endpoints) as well as OpenAI, Anthropic and Gemini. Adds narrative and triage text to the deterministic results, in the web UI or through the MCP server with your own assistant. |
@@ -241,7 +243,7 @@ The tools solve different problems: Dependency-Track manages SBOM components, De
 | Supply-chain malware | Heuristics, MAL-* feed, SBOM watcher | Integrity check only | Not documented | Not documented | OpenSSF malicious-packages data | Malicious packages in DB | Scanning (Pro+), Safe Chain |
 | AI features | Optional, off by default, local models | None | Optional summaries, local models | None (Pro only) | Optional, local models | Built in; no local models documented | Built in; local only on appliance |
 | Works fully without AI | Yes | Yes | Yes | Yes | Yes | ? | Partly / ? |
-| MCP server | Built in, 53 tools | None official | None | Separate repo; built in on Pro | Separate repo (VulnMCP) | In the CLI | `@aikidosec/mcp` |
+| MCP server | Built in, 55 tools | None official | None | Separate repo; built in on Pro | Separate repo (VulnMCP) | In the CLI | `@aikidosec/mcp` |
 | Notifications / integrations | Apprise, REST, CI; no ticketing | Email, Slack, Teams, Jira, Kafka, webhooks, DefectDojo | Email, Slack, webhooks | Email, Slack, Teams, Jira/GitHub two-way | Email/webhooks, RSS, MISP | SCM, CI, IDE, Jira, Slack | Slack, Teams, 14 trackers, CI, SIEM |
 | Project started | 2025 | 2013 | 2020 | 2015 | 2022 | 2015 | 2022 |
 | Policy engine | License policies, CI severity gate | CEL policies, build gates | ? | ? | ? | ? | ? |
@@ -313,7 +315,7 @@ scanner/
 
 ### Data aggregation & automation
 
-- **12 sources** (nine vulnerability feeds, the advisory feeds, Nuclei templates, VulnCheck KEV) with configurable intervals, weekly full syncs (EUVD Sun, NVD Wed, OSV Fri at 02:00 UTC), and bootstrap-on-startup.
+- **12 sources** (nine vulnerability feeds, the advisory feeds, Nuclei templates, VulnCheck KEV) plus vendor **CSAF 2.0** advisories matched against the inventory with configurable intervals, weekly full syncs (EUVD Sun, NVD Wed, OSV Fri at 02:00 UTC), and bootstrap-on-startup.
 - **Normaliser** funnels every source into a single `VulnerabilityDocument` schema with CVSS v2.0 / v3.0 / v3.1 / v4.0 metrics.
 - **Priority-gated NVD ↔ EUVD upserts** prevent version-identification fields from flapping between sources every cycle.
 - **Asset catalogue** (vendors, products, versions) is derived automatically from ingested data.
@@ -351,7 +353,8 @@ scanner/
 | --- | --- |
 | Dashboard | Daily triage: *Needs attention*, the products that hit your inventory or scans, the day's CVEs and the latest findings, with real-time refresh via SSE. |
 | Vulnerability list | Paginated list with full-text, vendor, product, version filters and an advanced filter set (severity, CVSS vector, EPSS, CWE, sources, time range). |
-| Vulnerability detail | Tabs for CWE, CAPEC, references, affected products, **Attack Path** (Mermaid graph + optional AI narrative), AI analysis, change history, raw. |
+| Vulnerability detail | Affected in your environment / scans, vendor statements (CSAF), tabs for CWE, CAPEC, references, affected products, **Attack Path** (Mermaid graph + optional AI narrative), AI analysis, change history, raw. |
+| Fix first | Every vulnerability in your scans and inventory with a deadline by urgency; overdue, due this week, open and fixed, filters, CSV export, cards on a phone. |
 | Advisories | Advisories from CERTs, vendors and the community merged into topics through shared CVEs, with a filter per kind of source and round-ups kept apart. |
 | Query builder | Interactive DQL editor with field browser and aggregations. |
 | AI analysis | Combined timeline of single, batch, and scan analyses. |
@@ -361,6 +364,7 @@ scanner/
 | SCA scans | Targets, scans, consolidated findings, SBOM (sortable, provenance filter), licenses, scanner monitoring. |
 | Scan detail | Findings (multi-select VEX, dismissal toggle), **Attack Chain**, SBOM, history, compare, security alerts, SAST, secrets, best practices, layer analysis, license compliance. |
 | Inventory | Two tabs. **Products**: user-declared products + versions matched against the catalogue, compact status rows (click to expand the affecting CVEs), sort and filters, a "Flagged CVEs" roll-up table, a modal add/edit form, and endoflife.date support / end-of-life status per item. **Systems**: servers, VMs and nodes with their last report, report status and products, imported from system lists. |
+| Services | SaaS and cloud services you follow (catalogue of 20, or any Statuspage API / feed / Microsoft status page), their state now, incidents, maintenances, security notices and CERT mentions, with a notification rule type. |
 | Malware feed | Overview of all MAL-aliased OSV advisories (~417 k records, server-paginated). |
 | System | 5 tabs: General, Access Control (per-target write passwords), Notifications, Data, Policies. |
 | Support | In-app diagnostics: per-component version check (backend / frontend / scanner) against the latest `main-<sha>` images on GHCR via `GET /api/v1/version`. |
@@ -370,7 +374,7 @@ scanner/
 
 - Apprise REST-API integration with bundled Docker sidecar or external service.
 - Channel routing via Apprise tags (Slack, Discord, email, Telegram, Signal, webhooks, …).
-- **Rule types**: `event`, `saved_search`, `vendor`, `product`, `dql`, `scan`, `inventory`, `sca_malware_alert` (retroactive MAL-* hits injected by the continuous watcher), `system` (an inventory system stopped reporting, a report brought new findings, a system list retired systems; scoped by systems, groups and exposure).
+- **Rule types**: `event`, `saved_search`, `vendor`, `product`, `dql`, `scan`, `inventory`, `sca_malware_alert` (retroactive MAL-* hits injected by the continuous watcher), `system` (an inventory system stopped reporting, a report brought new findings, a system list retired systems; scoped by systems, groups and exposure), `service` (a followed SaaS service has an incident or maintenance, publishes a security notice or is named in a CERT advisory; scoped by services, impact and business-critical), `digest` (a weekly summary at a weekday and hour: overdue and new fixes, exploited, silent systems, service incidents; **Send now**).
 - Customisable title and body templates per event with `{variable}` and `{#each list}{/each}` loops.
 - Watch rules evaluated after every ingestion with concurrency-safe compare-and-set claim.
 - Fire-and-forget: notification failures never break primary workflows.
@@ -512,6 +516,8 @@ Vite proxies `/api` to `http://backend:8000` (Docker) or `http://localhost:8000`
 - `POST /api/v1/inventory/systems/import`, `/import/upload` — apply a system list (CSV, Ansible inventory, …); `inventory:sync` token
 - `GET|POST /api/v1/inventory/systems/sources`, `PUT|DELETE …/{id}`, `POST …/{id}/pull` — system lists Hecate fetches on a schedule (admin)
 - `GET    /api/v1/inventory/{id}/affected-vulnerabilities` — currently affected CVEs for an item
+- `GET|POST /api/v1/inventory/services`, `GET|PUT|DELETE …/{id}`, `POST …/{id}/check`, `GET …/{id}/events` — followed SaaS services with their state, incidents and security notices
+- `GET /api/v1/inventory/services/catalog`, `POST …/detect`, `GET …/events` — known services, status-page detection, events of all services
 </details>
 
 <details>
@@ -549,9 +555,9 @@ Vite proxies `/api` to `http://backend:8000` (Docker) or `http://localhost:8000`
 - `GET  /mcp/oauth/idp/callback` — IdP callback (internal redirect endpoint)
 - `POST /mcp/oauth/token` — token exchange with PKCE (S256)
 
-**53 tools** (server name: `hecate`):
+**55 tools** (server name: `hecate`):
 
-- *Read-only*: `search_vulnerabilities`, `get_vulnerability`, `search_cpe`, `search_vendors`, `search_products`, `get_vulnerability_stats`, `get_cwe`, `get_capec`, `get_scan_findings`, `get_scan_findings_by_scan`, `get_security_alerts`, `get_scan_sbom`, `get_sbom_components`, `get_sbom_facets`, `get_target_scan_history`, `compare_scans`, `get_layer_analysis`, `list_scan_targets`, `list_target_groups`, `list_scans`, `find_findings_by_cve`, `get_sca_scan`, `list_inventory_items`, `get_inventory_item`, `get_target_vex_sources`, `export_scan_vex`, `prepare_vulnerability_ai_analysis`, `prepare_vulnerabilities_ai_batch_analysis`, `prepare_scan_ai_analysis`, `prepare_attack_path_analysis`, `refine_attack_path_analysis`, `prepare_scan_attack_chain_analysis`
+- *Read-only*: `search_vulnerabilities`, `get_vulnerability`, `search_cpe`, `search_vendors`, `search_products`, `get_vulnerability_stats`, `get_cwe`, `get_capec`, `get_scan_findings`, `get_scan_findings_by_scan`, `get_security_alerts`, `get_scan_sbom`, `get_sbom_components`, `get_sbom_facets`, `get_target_scan_history`, `compare_scans`, `get_layer_analysis`, `list_scan_targets`, `list_target_groups`, `list_scans`, `find_findings_by_cve`, `get_sca_scan`, `list_inventory_items`, `get_inventory_item`, `list_followed_services`, `get_service_events`, `get_target_vex_sources`, `export_scan_vex`, `prepare_vulnerability_ai_analysis`, `prepare_vulnerabilities_ai_batch_analysis`, `prepare_scan_ai_analysis`, `prepare_attack_path_analysis`, `refine_attack_path_analysis`, `prepare_scan_attack_chain_analysis`
 - *Write* (source IP must be in `MCP_WRITE_IP_SAFELIST` at authorize time): `trigger_scan`, `trigger_sync`, `create_inventory_item`, `update_inventory_item`, `delete_inventory_item`, `create_inventory_system`, `update_inventory_system`, `delete_inventory_system`, `import_inventory_system_list`, `set_finding_vex`, `import_vex`, `set_target_vex_sources`, `apply_target_vex_sources`, `save_vulnerability_ai_analysis`, `save_vulnerabilities_ai_batch_analysis`, `save_scan_ai_analysis`, `save_attack_path_analysis`, `save_scan_attack_chain_analysis`
 
 > [!IMPORTANT]
@@ -624,6 +630,7 @@ poetry run python -m app.cli sync-cwe       [--initial]
 poetry run python -m app.cli sync-capec     [--initial]
 poetry run python -m app.cli sync-circl     [--limit N]
 poetry run python -m app.cli sync-cert
+poetry run python -m app.cli sync-csaf                                     # CSAF sources added on System → Data
 poetry run python -m app.cli sync-nuclei
 poetry run python -m app.cli sync-vulncheck-kev                            # needs VULNCHECK_API_TOKEN
 poetry run python -m app.cli sync-ghsa      [--limit N] [--initial]

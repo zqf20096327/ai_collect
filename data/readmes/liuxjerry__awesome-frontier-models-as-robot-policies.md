@@ -1,6 +1,6 @@
 # Awesome Frontier Models (LLMs / VLMs) as Robot Policies [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-![entries](https://img.shields.io/badge/entries-410-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--28-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
+![entries](https://img.shields.io/badge/entries-423-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--29-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
 
 > **Can a general-purpose frontier model (GPT, Claude, Gemini, Qwen…) *be* the robot policy, and if so, what is left for the learned System 1?**
 >
@@ -28,13 +28,13 @@
 <a id="latest-updates"></a>
 ## 📰 Latest updates
 
+- **2026-12-31** · ➕ [CGPL](#cgpl), [Robota-PD](#robota-pd), [SchemaRUA](#schemarua), [RS2R](#rs2r), [EmbSocialBench](#embsocialbench), [DuoRUA](#duorua), [Instant-RUA](#instant-rua), [Do We Still Need Grasp Detectors?](#grasp-detectors-opus), [RoSTA-0.1](#rosta-0-1), [VLMotion](#vlmotion), [MapNavBench](#mapnavbench), [LAW](#law-weights), [V2W](#v2w) · ✏️ [StreamingRUA](#streamingrua) · Code-Guided Policy Learning has coding agents build programmatic teachers and distill them into 3.1-4.5M-parameter CNN-MLP policies, reporting 98.4% on DexJoCo and 94.4% on EmbodiedSWE. · <sub>22 candidates screened</sub>
 - **2026-12-30** · ➕ [DexHarness](#dexharness), [RUA-RSI](#rua-rsi), [ORA](#ora-open-rua), [Agent2Body](#agent2body), [ImiAgent](#imiagent), [SAGE-PhyRUA](#sage-phyrua), [Synthoid RSI](#verifiable-experience), [Uni-MemRSI](#uni-memrsi), [Masonry Dojo](#masonry-dojo), [Dive2Sky](#dive2sky), [JoyBench](#joybench), [LazyRUA](#lazyrua), [CRANE](#crane), [ActBridge Agent](#actbridge-agent), [η0-RL](#eta0-rl), [GoodRUA](#goodrua), [E5prit](#e5prit), [REGAIN](#regain) · 🏁 [DexHarness](#dexharness) (added) · DexHarness lifts GPT-6.3 Astra's mean DexBench success from 44.7% to 76.3% with a learned harness and no weight updates; Agent2Body's Codex-driven GPT-6.3 Astra solves 163 of 234 LocoManiLab tasks against 129 for the best VLA. · <sub>39 candidates screened</sub>
 - **2026-12-28** · ➕ [STARS*](#stars-disassembly), [RUA-R1](#rua-r1), [SCTC](#sctc-task-compilers), [WEDex](#wedex), [Anchor Preemption](#rua-forget), [LoopRUA](#looprua), [Auriga-Atom](#auriga-atom), [GroundedRUA](#groundedrua), [ProDigi](#prodigi), [Obs2Act](#obs2act), [OCE](#oce-general-agents), [CoCo](#coco-citynav), [η0](#eta0-emergence), [StreamingRUA](#streamingrua) · ✏️ [Representation Anchoring](#representation-anchoring) · WEDex benchmarks seven frontier models on a real bimanual dexterous-hand robot: the best, GPT-6.3 Astra, succeeds in 45.2% of 4,305 trials, with success rarely repeating across ten tries. PR #2: StreamingRUA added after manual review; closed-loop frontier-model experiments are simulation-only. · <sub>31 candidates screened</sub>
 - **2026-12-25** · ➕ [WorldRUA](#worldrua), [Robo-Pi](#robo-pi), [The Harness](#the-harness), [FoCo-WAM](#foco-wam) · WorldRUA rehearses robot-use agent programs in a built-in world model and reports 90.6% on RoboTwin 2.0 against 85.0% for the strongest baseline with the same model. · <sub>21 candidates screened</sub>
 - **2026-12-24** · ➕ [RUA-Arena](#rua-arena), [LongRua-Mech](#longrua-mech), [SIMON](#simon), [WBC-Agent](#wbc-agent), [RoboNemesis](#robonemesis), [ForceDuplex](#forceduplex), [VSAP](#vsap), [Agentic Robotic Ultrasound](#agentic-ultrasound), [Body-of-Thought](#body-of-thought), [TouchICL](#touchicl), [Cross-Embodiment Humanoid Agent](#cross-embodiment-humanoid-agent), [TempoPlan](#tempoplan), [LabAtlas](#labatlas), [RoamBench](#roambench), [HomeBody](#homebody), [AgenDexGrasp](#agendexgrasp), [RING-Nav](#ring-nav) · RUA-Arena compares seven self-improving harnesses on three base models over 4,410 episodes; the best adaptive harness reaches 68.9% held-out success. · <sub>42 candidates screened</sub>
 - **2026-12-23** · ➕ [Anatomy of Embodied Agent Harnesses](#embodied-harness-anatomy), [TSAF](#think-slow-act-fast), [HoloAgent-1](#holoagent-1), [AALS-1T](#aals-1t), [LiveRUA](#liverua), [Datum](#datum-rua), [PRIME](#prime-rl), [DexWLA](#dexwla), [EvoDex](#evodex), [Free-RUA](#free-rua), [Embodied Studio / RoboCha-40](#embodied-studio), [InfiniRUA](#infinirua), [CoSiT](#cosit), [AsyncRUA](#asyncrua), [Hidden Solver Dependencies](#hidden-solver-deps) · PRIME RL-trains an open 27B VLM to write robot-control code and reports 92% on a real xArm7 over 25 matched trials vs 28% for its base model. · <sub>26 candidates screened</sub>
 - **2026-12-22** · ➕ [AstraBrain-Agent](#astrabrain-agent), [AuroRUA](#auro-rua), [Continual RUA](#continual-rua), [DexSkydive](#dexskydive), [AeroDive](#aerodive), [Refusal When Embodied](#refusal-embodied), [Etak](#etak), [EdgeRunner](#edgerunner), [ManiCycle](#manicycle) · AuroRUA, an open VLM trained into a robot-use agent, reports 80.9% on all four LIBERO-PRO suites; OpenAI's Skydive agent also appears as a drone pilot (AeroDive) and a dexterous-hand controller (DexSkydive). · <sub>31 candidates screened</sub>
-- **2026-12-21** · ➕ [Astra + RoboMME VLA harness](#astra-robomme), [ATHENA](#athena-nav), [COOK-E](#cook-e), [Lessons, Not Gradients](#lessons-not-gradients) · ✏️ [HERON-WorldRUA](#heron-worldrua) · GPT-6 Astra supervising the RoboMME GroundSG VLA reached 97.1% over 800 simulated episodes, above published direct-Astra (92.1%) and three-tier Astra (79.1%) results. · <sub>36 candidates screened</sub>
 - <sub>Older: [data/changelog.json](data/changelog.json)</sub>
 
 ## Contents
@@ -44,13 +44,13 @@
 - [📊 Leaderboards: who measured what](#leaderboards)
 - [🗂️ At a glance: what sits below the frontier model?](#at-a-glance)
 - [🎯 Frontier Model as Direct Policy](#direct) (21)
-- [🧑‍💻 Agentic & Code-Writing Policies](#agentic) (87)
+- [🧑‍💻 Agentic & Code-Writing Policies](#agentic) (89)
 - [🎛️ Frontier Model over a Learned System 1 / System 0](#orchestrated) (59)
-- [📈 Getting Better Without Weight Updates](#self-improving) (72)
-- [⚡ Making It Fast & Cheap](#fast) (35)
+- [📈 Getting Better Without Weight Updates](#self-improving) (77)
+- [⚡ Making It Fast & Cheap](#fast) (38)
 - [🧠 The Incumbent: Dual-System VLAs](#dual-system) (22)
-- [📊 Benchmarks & Evaluation Reports](#benchmarks) (73)
-- [🔍 Analyses, Critiques & Reproducibility](#critiques) (18)
+- [📊 Benchmarks & Evaluation Reports](#benchmarks) (75)
+- [🔍 Analyses, Critiques & Reproducibility](#critiques) (19)
 - [🗺️ Surveys, Essays & Perspectives](#perspectives) (18)
 - [🏛️ Foundations (pre-2025)](#foundations) (5)
 - [Legend](#legend) · [Maintenance](#how-this-list-is-maintained) · [Related lists](#related-lists) · [Contributing](#contributing) · [Citation](#citation)
@@ -471,8 +471,4 @@
 | Code as Policies | Qwen4-Max (coding agent) | frontier: agentic | **81.8%** | dual-arm AgileX PiPER pick-and-place, 88 in-distribution trials, no real task demos, supervised trials; 59.1% (26/44) under lighting shift, 52.5% on 40 held-out-object trials | InSpatio | [InSpatio-R2S2R](#inspatio-r2s2r) |
 | π0.5 (sim-trained) | VLA | learned System 1 | **92.0%** | same tasks, 88 trials; fine-tuned on 4,400 simulated demos; 88.6% lighting shift, 80.0% held-out objects | InSpatio | [InSpatio-R2S2R](#inspatio-r2s2r) |
 | INTACT (sim-trained) | WAM | learned System 1 | **80.7%** | same tasks, 88 trials; trained from scratch on the same 4,400 simulated demos; 43.2% lighting shift, 50.0% held-out objects | InSpatio | [InSpatio-R2S2R](#inspatio-r2s2r) |
-| SkillGEM (frozen skill library) | GPT-6 Astra (high) | frontier: self-improving | **98 / 105** | dual-arm xArm7, T-shirt unfolding on 7 unseen garments × 15 (10 automatic + 5 manual resets); skills mined on one source T-shirt; zero-shot base agent 55 / 105 (manual resets 10/35 → 30/35); grader not stated | Shi et al. (SkillGEM) | [SkillGEM](#skillgem) |
-
-### ⏱️ The speed gap (the open problem)
-
-| Sy
+| SkillGEM (frozen skill library) | GPT-6 Astra (high) | frontier: self-improving | **98 / 105** | dual-arm xArm7, T-shirt unfolding on 7 unseen garments × 15 (10 automatic + 5 manual resets); s

@@ -14,7 +14,7 @@ _PodPilot — Remote Terminal & Agent Manager (HarmonyOS NEXT · Orca, Herdr, tm
 <p align="left">
   <img src="https://img.shields.io/badge/HarmonyOS-6.0%2B%20(API%2020%2B)-0A59F7?style=flat" alt="HarmonyOS 6.0+ (API 20+)" />
   <a href="https://appgallery.huawei.com/app/detail?id=io.github.warecast.nextorca"><img src="https://img.shields.io/badge/AppGallery-%E6%AD%A3%E5%BC%8F%E7%89%88%20v0.1.38-0A59F7?style=flat" alt="AppGallery 正式版 v0.1.38" /></a>
-  <a href="https://appgallery.huawei.com/apptest/7SuxZzbPYOb"><img src="https://img.shields.io/badge/App%20Test-v2026.12.6%20%E5%B7%B2%E5%BC%80%E6%94%BE-07C160?style=flat" alt="App Test v2026.12.6 已开放" /></a>
+  <a href="https://appgallery.huawei.com/apptest/7SuxZzbPYOb"><img src="https://img.shields.io/badge/App%20Test-v2026.12.11%20%E5%B7%B2%E5%BC%80%E6%94%BE-07C160?style=flat" alt="App Test v2026.12.11 已开放" /></a>
   <a href="https://github.com/warecast/next-orca-harmony/releases"><img src="https://img.shields.io/github/v/release/warecast/next-orca-harmony?label=GitHub%20Release" alt="GitHub Release" /></a>
   <img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-08C?style=flat" alt="License: Apache-2.0 / MIT" />
   <a href="https://afdian.com/a/floyd4900"><img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-Afdian-946ce6?style=flat" alt="Sponsor on Afdian" /></a>
@@ -22,12 +22,12 @@ _PodPilot — Remote Terminal & Agent Manager (HarmonyOS NEXT · Orca, Herdr, tm
 
 ## 下载渠道
 
-| 渠道                                  | 当前版本                                   | 适用人群          | 更新方式 | 入口                                                                                |
-| :------------------------------------ | :----------------------------------------- | :---------------- | :------- | :---------------------------------------------------------------------------------- |
-| **华为应用市场（AppGallery 正式版）** | `v0.1.38`（以商店为准）                    | 推荐所有用户      | 自动更新 | [打开商店](https://appgallery.huawei.com/app/detail?id=io.github.warecast.nextorca) |
-| **应用尝鲜（AppTest 邀测）**          | `v2026.12.6` 已开放（`v2026.12.8` 审核中） | 抢先体验新修复    | 自动更新 | [加入尝鲜](https://appgallery.huawei.com/apptest/7SuxZzbPYOb)                       |
-| **GitHub Releases（未签名 `.hap`）**  | `v2026.12.8`                               | 开发者 / 自签安装 | 手动重签 | [Releases](https://github.com/warecast/next-orca-harmony/releases)                  |
-| **源码构建（DevEco Studio）**         | `main`                                     | 贡献者            | 本地编译 | [下方构建步骤](#开发者快速开始)                                                     |
+| 渠道                                  | 当前版本                        | 适用人群          | 更新方式 | 入口                                                                                |
+| :------------------------------------ | :------------------------------ | :---------------- | :------- | :---------------------------------------------------------------------------------- |
+| **华为应用市场（AppGallery 正式版）** | `v0.1.38`（`v2027.1.1` 审核中） | 推荐所有用户      | 自动更新 | [打开商店](https://appgallery.huawei.com/app/detail?id=io.github.warecast.nextorca) |
+| **应用尝鲜（AppTest 邀测）**          | `v2026.12.11` 已开放            | 抢先体验新修复    | 自动更新 | [加入尝鲜](https://appgallery.huawei.com/apptest/7SuxZzbPYOb)                       |
+| **GitHub Releases（未签名 `.hap`）**  | `v2027.1.1`                     | 开发者 / 自签安装 | 手动重签 | [Releases](https://github.com/warecast/next-orca-harmony/releases)                  |
+| **源码构建（DevEco Studio）**         | `main`                          | 贡献者            | 本地编译 | [下方构建步骤](#开发者快速开始)                                                     |
 
 - **系统要求**：HarmonyOS `6.0.0(20)`（API 20）及以上；支持手机（Phone）与平板（Tablet），`arm64-v8a`；软件包名 `io.github.warecast.nextorca`。
 - **应用尝鲜加入提示**：新版 AppTest 邀测**无需邀请码**；请在华为设备**自带浏览器**中打开上方「加入尝鲜」链接，并确保已安装最新版华为 **AppTest** 客户端。
@@ -51,7 +51,7 @@ _PodPilot — Remote Terminal & Agent Manager (HarmonyOS NEXT · Orca, Herdr, tm
 | :------------------------- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
 | 界面与本地存储             | `ArkUI` / `ArkData`                                                | 手机单栏与平板分栏自适应、深浅色主题、6 款同源玻璃配色与图标切换、10 套终端配色、全局字号调节与离线缓存 |
 | 桌面服务卡片               | `FormKit`                                                          | 2×2 / 2×4 / 4×4 状态与快捷发起桌面卡片，直览活跃状态并一键发起任务或语音输入                            |
-| 通知与实况窗               | `NotificationKit` / `PushKit` / `LiveViewKit`                      | 本地通知快捷回复、可选离线推送与跨端撤回，及系统实况窗（白名单/审批后可用）                             |
+| 通知与实况窗               | `NotificationKit` / `PushKit` / `LiveViewKit`                      | 本地通知快捷回复、可选离线推送与跨端撤回，及系统实况窗（胶囊与锁屏卡片实时展示任务进度与审批）          |
 | 系统语音听写               | `CoreSpeechKit`                                                    | 输入框内实时语音转文字，音频由系统处理、应用不留存音频文件                                              |
 | 生物识别应用锁             | `UserAuthenticationKit`                                            | 指纹、面容或锁屏密码保护本地配对凭据                                                                    |
 | 扫码配对                   | `ScanKit`                                                          | 扫描桌面端一次性二维码完成端到端加密配对                                                                |
@@ -87,7 +87,7 @@ _PodPilot — Remote Terminal & Agent Manager (HarmonyOS NEXT · Orca, Herdr, tm
 
 <img src="./docs/assets/podpilot-widgets.jpg" width="680" alt="桌面服务卡片与实况窗胶囊预览" />
 
-**系统实况窗展开卡片预览（Live View — 当前处于正式权益申请前调测态，白名单设备可用）**
+**系统实况窗展开卡片预览（Live View — 正式权益已获批）**
 
 <img src="./docs/assets/podpilot-liveview.jpg" width="520" alt="系统实况窗预览" />
 
@@ -127,7 +127,7 @@ Release 附件 `entry-default-unsigned.hap` 已内置原生库与前端资源，
 
 1. **远程客户端架构**：所有代码执行、终端命令与智能体任务均运行在已配对的个人桌面端或远程主机（Orca / Herdr / Rex / tmux / SSH 等）上，客户端不内置本地 Shell 或公网大模型推理服务。
 2. **权限与隐私**：仅申请 `INTERNET`、`GET_NETWORK_INFO`、`VIBRATE`、`ACCESS_BIOMETRIC`、`PRIVACY_WINDOW`、`DETECT_GESTURE`、`MICROPHONE` 7 项常规权限；诊断日志默认关闭，剪贴板读取使用系统 `PasteButton` 临时授权。
-3. **实况窗与后台**：实况窗正式权益尚未开通前，非白名单设备自动回退至本地通知与应用内状态提示；未配置云端推送通道前，应用进程彻底退出后无法离线唤醒。
+3. **实况窗与后台**：系统实况窗正式权益已获批，需在系统设置中开启 PodPilot 实况窗开关（未开启或自签重签包自动回退至本地通知与应用内状态提示）；未配置云端推送通道前，应用进程彻底退出后无法离线唤醒。
 4. **协议与 WSL**：Bot 群聊、成员管理与交互图表依赖 Orca 桌面端对应协议版本，旧版自动降级；Windows 挂载的 WSL 仅连接已运行发行版，不从移动端冷启动。
 
 ---

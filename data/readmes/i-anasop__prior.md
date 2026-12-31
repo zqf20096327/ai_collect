@@ -157,9 +157,11 @@ prior/
 │   ├── dataset.csv               Source dataset
 │   └── README.md                 Source, license and citation
 ├── docs/
+│   ├── architecture.md           Pipeline diagram and design decisions
 │   └── images/                   Screenshots
 ├── assets/                       Logo files
-├── .github/workflows/pages.yml   Deploys web/ to GitHub Pages
+├── tests/                        Model, dataset, build and escaping checks
+├── .github/workflows/            Pages deployment and CI
 ├── requirements.txt
 └── LICENSE
 ```
@@ -225,6 +227,10 @@ Built with Python, scikit-learn, pgmpy, and plain HTML, CSS and JavaScript. Icon
 - Bayesian models can still be overconfident when answers agree with each other. Treat high values as a strong signal, not a certainty.
 - Binning loses detail, and the CGPA conversion is an assumption.
 - Prior supports decisions, it does not make them. Use it to offer help such as tutoring or financial advice, never to penalise a student, and check results across groups before any real use.
+
+## Contributing
+
+Ideas and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the build workflow and style notes.
 
 ## License
 

@@ -26,16 +26,28 @@
 - **Durable, steerable runs:** Pause, stop, or recover from a crash and pick up where you left off. Plan state, costs, failures, and history persist across restarts, and you can add targeted guidance, adjust checks, or switch models between resumes without starting over.
 - **Focused, codebase-aware agents:** A simple three-role workflow (plan, build, review) keeps migrations predictable. Instead of stuffing your whole repo into prompts, agents query a structural index of your source code to pull in exact symbols and relationships on demand.
 - **Verified with your real toolchain:** Start with 21 built-in languages or configure your own. Each module is built, tested, and optionally checked against an oracle inside an isolated sandbox, and real failures feed directly into bounded repair loops.
-- **Real-time visibility:** Watch migrations unfold in a local dashboard (`raa visualize`). Explore module dependencies, source-to-target mappings, attempt timelines, errors, and token cost live, or pull snapshots and summary reports from the CLI.
+- **Real-time visibility:** Watch and steer migrations in a local workbench (`raa ui`). Explore module dependencies, Lore index coverage, attempt timelines, errors, config, and token cost live, or pull snapshots and summary reports from the CLI.
 
 ## Projects Ported Using RAA
 
 | Project | Source | Target | Repository |
 |---------|--------|--------|------------|
+| [Apache Celeborn Worker](https://celeborn.apache.org/) 0.7.0 | Java / Scala | Rust (100% safe) | [jafreck/celeborn-worker-rs](https://github.com/jafreck/celeborn-worker-rs) |
 | [GEOS](https://libgeos.org/) 3.15.1 | C++ | Rust (100% safe) | [jafreck/geos-rs](https://github.com/jafreck/geos-rs) |
 | [SQLite](https://www.sqlite.org/) 3.55.0 | C | Rust | [jafreck/sqlite-rs](https://github.com/jafreck/sqlite-rs) |
 | [zstd](https://github.com/facebook/zstd) 1.5.7 | C | Rust (100% safe) | [jafreck/zstdr](https://github.com/jafreck/zstdr) |
 | [lz4](https://github.com/lz4/lz4) 1.10.0 | C | Rust | [jafreck/lz4r](https://github.com/jafreck/lz4r) |
+
+<details>
+<summary>Apache Celeborn Worker (celeborn-worker-rs) migration details</summary>
+
+- **Model:** `gemini-4-neon-high` (effort `high`, Antigravity runtime, concurrency 8)
+- **Tokens spent:** 558.4M total (552.0M input [519.7M cached, 32.4M uncached] / 6.4M output across 114 agent calls)
+- **Migration time:** 14h 22m 46s active (9 units, 48 tasks, 3 passing finalization repairs)
+- **Scale &amp; safety:** 362 Java/Scala files (61.4k lines) ported to 9 crates and 64 Rust files (~170.1k lines) of 100% safe Rust (`unsafe_code = "forbid"`).
+- **Verification:** 334 Rust unit tests and 53/53 live interoperability oracle scenarios against Apache Celeborn 0.7.0 JVM Master/Worker/ShuffleClient, Hadoop HDFS, and Garage S3 (including TLS, SASL, Ratis HA, bidirectional JVM↔Rust replication, and `SIGKILL` `redb` crash recovery). [Example config &amp; oracle](https://github.com/jafreck/RewriteAlmostAnything-examples/tree/main/celeborn-worker)
+
+</details>
 
 <details>
 <summary>GEOS (geos-rs) migration details</summary>
@@ -44,7 +56,7 @@
 - **Tokens spent:** 500.4M total (494.0M input [464.6M cached, 29.4M uncached] / 6.4M output across 108 agent calls)
 - **Migration time:** 8h 37m 54s (18 units, 70 tasks, 1 finalization repair)
 - **Scale &amp; safety:** 974 C++ files (173.2k lines) ported to ~190k lines of 100% safe Rust (`#![forbid(unsafe_code)]`), zero external dependencies, `wasm32`-compatible.
-- **Verification:** 991 Rust unit tests and 19/19 differential oracle suites (12,305/12,305 checks against C++ GEOS 3.15.1).
+- **Verification:** 991 Rust unit tests and 19/19 differential oracle suites (12,305/12,305 checks against C++ GEOS 3.15.1). [Example config &amp; oracle](https://github.com/jafreck/RewriteAlmostAnything-examples/tree/main/geos)
 
 </details>
 
@@ -87,7 +99,7 @@
 - **OS sandbox confinement** (verified during `preflight` and agent/check execution via Cadre `SandboxService`)
 - **Source SCIP indexer** installed for each language in `source.languages` (e.g., `scip-typescript`, `scip-python`, `scip-java`, `scip-go`, `rust-analyzer`, `scip-clang`, `scip-dotnet`, `scip-php`, `scip-ruby`, `scip-dart`)
 - **Target toolchain** matching `target.language` or `target.commands`
-- **Agent runtime CLI** (`copilot`, `claude`, `dsh`, or `agy`), or `"runtime": "replay"` for deterministic offline replay
+- **Agent runtime CLI** (`copilot`, `claude`, `dsh`, or `agy`)
 
 ## Quick Start
 
@@ -96,12 +108,14 @@ Install and build:
 ```bash
 npm install
 npm run build
+npm link   # optional: installs the `raa` binary on PATH (or run via `node dist/index.js`)
 ```
 
-Create a `migration.config.json` (simplified from [examples/weekday/migration.config.json](examples/weekday/migration.config.json), a full TypeScript-to-Rust example):
+Create a `migration.config.json` (simplified from [weekday/migration.config.json](https://github.com/jafreck/RewriteAlmostAnything-examples/blob/main/weekday/migration.config.json) in the [companion examples repository](https://github.com/jafreck/RewriteAlmostAnything-examples), a full TypeScript-to-Rust example). Add `"$schema": "./node_modules/@rewrite-almost-anything/raa/config.schema.json"` (or point to the published `@rewrite-almost-anything/raa/config.schema.json` export) for editor validation and autocompletion:
 
 ```json
 {
+  "$schema": "./node_modules/@rewrite-almost-anything/raa/config.schema.json",
   "name": "weekday",
   "stateDir": "./state",
   "source": {
@@ -123,9 +137,7 @@ Create a `migration.config.json` (simplified from [examples/weekday/migration.co
     "Structure the target as a 3-crate Cargo workspace with zero external crates.",
     "Preserve exact CLI subcommands, flags, camelCase JSON output, validation, and exit codes."
   ],
-  "policy": {
-    "allowExternalDependencies": false
-  },
+  "dependencies": "none",
   "checks": {
     "lint": "hard",
     "offline": true
@@ -137,7 +149,8 @@ Create a `migration.config.json` (simplified from [examples/weekday/migration.co
       "default": {
         "model": "gemini-helium-medium",
         "effort": "medium"
-      }
+      },
+      "reviewer": "gemini-helium-medium"
     }
   }
 }
@@ -152,15 +165,17 @@ raa preflight -c migration.config.json
 # 2. Preview without invoking agents
 raa run -c migration.config.json --dry-run
 
-# 3. Execute the migration (or stop early with --until plan | skeleton | unit:<id>)
+# 3. Execute the migration (add --ui --open for the live workbench, or stop early with --until plan | skeleton | unit:<id>)
 raa run -c migration.config.json
 
-# 4. Monitor live in a browser
-raa visualize -c migration.config.json --open
+# 4. Monitor or steer live in a browser
+raa ui -c migration.config.json --open
 
 # 5. Export the verified result to a target branch or tag
-raa export head --ref refs/heads/migrated -c migration.config.json
+raa export head --ref migrated -c migration.config.json
 ```
+
+More full-scale examples with verification oracles live in [RewriteAlmostAnything-examples](https://github.com/jafreck/RewriteAlmostAnything-examples) (`weekday`, `geos`, `libarchive`, and `celeborn-worker`).
 
 ## CLI Reference
 
@@ -169,19 +184,19 @@ All commands accept `-c, --config <path>` (default `migration.config.json`) and 
 | Command | Purpose | Key Options |
 |---|---|---|
 | `raa preflight` | Validate source, Git, sandbox confinement, indexers, toolchain, and runtime | `--skip-index` |
-| `raa run` | Start a fresh migration (runs preflight unless `--dry-run`) | `--until <boundary>`, `--dry-run` |
-| `raa resume` | Continue a paused, failed, or interrupted migration | `--until <boundary>`, `--dry-run` |
-| `raa undo <target>` | Selectively undo a task or unit and its dependents while preserving siblings | `<unit\|task\|unit:id\|task:id>` |
+| `raa run` | Start a fresh migration (runs preflight unless `--dry-run`) | `--until <boundary>`, `--dry-run`, `--ui`, `--ui-port <port>`, `--open` |
+| `raa resume` | Continue a paused, failed, or interrupted migration | `--until <boundary>`, `--dry-run`, `--ui`, `--ui-port <port>`, `--open` |
+| `raa undo <target>` | Selectively undo a task or unit and its dependents while preserving siblings (or preview blast radius with `--dry-run`) | `<unit\|task\|unit:id\|task:id>`, `--dry-run` |
 | `raa rewind <checkpoint>` | Reset migration head to `init`, `plan`, `skeleton`, or `unit:<id>` | - |
-| `raa retry <target>` | Undo target if committed, persist optional guidance, and re-run | `--until`, `--model`, `--guidance` (repeatable), `--dry-run` |
+| `raa retry <target>` | Undo target if committed, persist optional guidance, and re-run (`--dry-run` includes the undo blast-radius preview) | `--until`, `--model`, `--guidance` (repeatable), `--dry-run`, `--ui`, `--ui-port`, `--open` |
 | `raa replan <unitId>` | Ask `planner` to patch an unfinished unit in SQLite | `--reason`, `--guidance` (repeatable) |
 | `raa guidance add <text>` | Add persistent active guidance to `run.db` | `--unit <id>` or `--task <id>` (omit for global) |
 | `raa guidance list` | List stored guidance entries | `--active` |
 | `raa guidance enable\|disable <id>` | Toggle a guidance entry without deleting it | - |
-| `raa export [source]` | Compare-and-swap export `head`, `safe:<name>`, or `<checkpoint>` to a Git ref | `--ref <refs/heads/...\|refs/tags/...>`, `--expect <oid>` |
-| `raa inspect [view] [id]` (`status`) | Print dashboard snapshot, named view, or single `attempt <id>` | `--view overview\|units\|tasks\|guidance\|checkpoints\|cost\|failures\|events\|attempts` |
-| `raa report` | Render run summary as Markdown or JSON | `--json` |
-| `raa visualize` | Serve the live React Flow dashboard on `127.0.0.1` | `--port <port>`, `--open` |
+| `raa export [source]` | Compare-and-swap export `head` or a recorded checkpoint (`init`, `plan`, `skeleton`, `unit:<id>`, `final`) to a Git ref | `--ref <branch\|refs/...>` or `--tag <name>`, `--expect <oid>` |
+| `raa inspect [view] [id]` | Print dashboard snapshot, named view (`units\|tasks\|guidance\|checkpoints\|cost\|failures\|events\|attempts`), or single `attempt <id>` | - |
+| `raa report` | Render run summary as Markdown (or JSON with `--json`) | - |
+| `raa ui` | Serve the live React Flow workbench and control plane on `127.0.0.1` | `--port <port>`, `--open`, `--read-only` |
 
 `--until <boundary>` accepts `init`, `plan`, `skeleton`, `unit:<id>`, or `final` (default).
 
@@ -191,14 +206,15 @@ Only `name`, `source.path`, `target.path`, and `stateDir` are bound to run ident
 
 | Section | Key Fields & Defaults |
 |---|---|
-| Top-level | `name` (required ID), `stateDir` (`".raa"`), `guidance` (`string \| string[]`) |
-| `source` | `path`, `languages` (`string \| string[]`), `branch` (`"main"`), `include` (`["**/*"]`), `exclude` (`[".git"]`), `entryPoints`, `assets` (`role: "deliverable" \| "reference"`), `indexers` (per-language SCIP overrides) |
-| `target` | `path`, `language`, `commands` (`build`, `test`, `lint`, `format`: string, `{ workspace, unit? }`, or `false` to disable), `oracle` (`command`, `timeoutMs`, `assetsPath`, `network: "none" \| "unix-socket"`, `loopbackListeners`), `git` (`authorName`, `authorEmail`, `autoInit: true`) |
-| `policy` | `allowExternalDependencies` (`true`), `allowedDependencies`, `prohibitedDependencies` |
-| `checks` | `lint` (`"advisory"` \| `"hard"` \| `"off"`), `autoFormat` (`true`), `review` (`"unit"` \| `"task"` \| `"none"`), `offline` (`false`), `timeoutMs` (`300000`) |
+| Top-level | `$schema` (optional JSON Schema URI, e.g. `@rewrite-almost-anything/raa/config.schema.json`, stripped on parse), `name` (required ID), `stateDir` (`".raa"`), `guidance` (`string \| string[]`) |
+| `source` | `path`, `languages` (`string \| string[]`), `include` (`["**/*"]`), `exclude` (`[".git"]`), `entryPoints`, `assets` (paths or globs, `role: "deliverable" \| "reference"`, `targetPath`), `indexing` (`exclude`, `indexers` per-language SCIP overrides) |
+| `target` | `path`, `language`, `commands` (`build`, `test`, `lint`, `format`: string, `{ workspace, unit? }`, or `false` to disable), `oracle` (`command`, `timeoutMs`, `readablePaths`, `network: "none" \| "loopback" \| "unix-socket"`, `confinement: "confined" \| "none"`, `services`), `git` (`autoInit: true`) |
+| `dependencies` | `"allow-all"` (default), `"none"`, `{ allow: string[] }`, or `{ deny: string[] }` |
+| `checks` | `lint` (`"advisory"` \| `"hard"` \| `"off"`; `"hard"` cannot combine with `target.commands.lint: false`), `autoFormat` (`true`), `review` (`"unit"` \| `"task"` \| `"none"`), `offline` (`false`), `timeoutMs` (`300000`) |
+| `planning` | `maxUnitFiles` (`100`), `maxUnitLines` (`25000`) |
 | `budgets` | `maxRepairAttempts` (`3`), `maxReviewRounds` (`2`), `maxReplans` (`5`), `onExhausted` (`"pause"` \| `"continue"`), `tokenBudget` (optional) |
-| `agents` | `runtime` (`"copilot"` \| `"claude-code"` \| `"deepseek"` \| `"antigravity"` \| `"replay"`), `cliCommand`, `replayDir`, `extraArgs`, `env`, `concurrency` (`4`), `timeoutMs` (`600000`), `inactivityTimeoutMs`, `progressTimeoutMs`, `transportRetries` (`1`), `schemaRetries` (`2`), `models` (`default`, `planner`, `worker`, `reviewer`, `escalate: { onAttempt, ... }`), `costOverrides` |
-| `languages` | Custom or overridden `LanguageAdapter` definitions (`aliases`, `extensions`, `ignorePatterns`, `build`, `test`, `lint`, `format`, `scipCommand`, `lockfiles`, `cacheEnv`) |
+| `agents` | `runtime` (`"copilot"` \| `"claude-code"` \| `"deepseek"` \| `"antigravity"`), `cliCommand`, `extraArgs`, `env`, `concurrency` (`4`), `timeoutMs` (`600000`), `inactivityTimeoutMs`, `progressTimeoutMs`, `transportRetries` (`1`), `schemaRetries` (`2`), `models` (`default`, `planner`, `worker`, `reviewer` accept a model string or `{ model?, effort?, context?: "long_context" \| null }`; `escalate: { onAttempt, ... }`) |
+| `languages` | Custom or overridden `LanguageAdapter` definitions (`aliases`, `extensions`, `ignorePatterns`, `build`, `test`, `lint`, `format`, `lockfiles`, `cacheEnv`); configure custom source SCIP indexers under `source.indexing.indexers` |
 
 ## Programmatic API
 
@@ -231,7 +247,7 @@ flowchart LR
   end
 
   Runner --> Pipeline
-  Pipeline --> Agents["Agent Runtimes\ncopilot | claude-code | deepseek | antigravity | replay"]
+  Pipeline --> Agents["Agent Runtimes\ncopilot | claude-code | deepseek | antigravity"]
   Pipeline --> Sandbox["Confined Sandbox\nbuild / test / lint / format / oracle / deps"]
   Pipeline <--> Git["Target Git Repo\nrefs/raa/{runId}/*"]
   Pipeline <--> DB["SQLite Ledger\nrun.db (9 STRICT tables)"]
@@ -244,7 +260,7 @@ flowchart LR
 - [Pipeline, DAG Execution & Agents](docs/pipeline-and-execution.md): End-to-end 4-phase pipeline, Lore SCIP indexing & plan validation, Cadre critical-path scheduling, concurrency locking, dynamic replanning, and the 3-role agent contract.
 - [Git-Native State, SQLite Ledger & Recovery](docs/git-state-and-recovery.md): Git refs and commit trailers, the 9-table SQLite schema, persistent scoped guidance, selective sibling-preserving `undo` replay, `rewind`, `retry`, and compare-and-swap `export`.
 - [Language Adapters, Sandboxing & Verification](docs/languages-and-verification.md): Opt-in `LanguageAdapter` contract, all 21 built-in adapters, confined CoW sandboxes, oracle networking, and cohesive check/repair/review loops.
-- [Observability, React Flow Dashboard & Reporting](docs/observability.md): Read-model architecture, HTTP/SSE endpoints, React Flow / Lore / Timeline / Ledger views, CLI inspection views, and per-session reports.
+- [Observability, React Flow Workbench & Reporting](docs/observability.md): Read-model architecture, HTTP/SSE and control-plane endpoints, React Flow / Index Explorer / Timeline / Ledger views, CLI inspection views, and per-session reports.
 
 ## Development & Testing
 
@@ -256,3 +272,5 @@ npm run test:system      # Real Git undo replay, OS sandbox, HTTP/SSE server, CL
 npm run test:live        # Opt-in live-agent tests (requires live runtime credentials)
 npm run visualize:demo   # Launch the React Flow dashboard against sample run data
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [SECURITY.md](SECURITY.md) for vulnerability reporting.

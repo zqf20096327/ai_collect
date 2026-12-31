@@ -85,10 +85,16 @@ Each area links to its section of the [manual](docs/manual.md).
 
 - **Control-room bar** on any edge, one column or two, with the entries
   you pick; a right click on it opens its menu, with its settings and
-  EDIT BAR: its size, edge, entries and their order, changed on the spot.
+  EDIT BAR: its size, edge, lamps, tray and entries changed on the spot,
+  the entries dragged along the bar itself, a list of their own for one
+  screen; UNDO (Ctrl+Z) for each change, RESET to how it was, DEFAULTS.
+  Named profiles of it (docked, travel), picked there or put on by
+  themselves as screens are plugged in and out.
   Tucked into the frame, it takes turns with the drawer on its edge.
   ([manual](docs/manual.md#whats-on-the-bar))
-- **A frame that stays dark** until a tool in it wants looking at.
+- **A frame that stays dark** until a tool in it wants looking at; which
+  tools stand in it and in what order is yours (a right click on the
+  service bay's rail edits it in place).
   ([manual](docs/manual.md#frame-tools))
 - **Plates stack in the order you reach for them.**
   ([manual](docs/manual.md#which-plate-is-on-top))
@@ -98,7 +104,7 @@ Each area links to its section of the [manual](docs/manual.md).
   ([manual](docs/manual.md#sizing-a-plate))
 - **Drag a plate along the frame to where you need it** (the launcher, the
   emoji picker, the dashboard, the assistant, the calculator, the
-  chronometer) by what braces it into the frame; a double click puts it back.
+  chronometer, the checklist) by what braces it into the frame; a double click puts it back.
   ([manual](docs/manual.md#moving-a-plate))
 - **Live reactor core logo** that spins up with CPU load, and SCRAMs when
   the machine runs hot.
@@ -179,6 +185,18 @@ flicker of bad signal before they lock on.
   ([manual](docs/manual.md#launcher))
 - **Calculator** and **chronometer**.
   ([manual](docs/manual.md#calculator), [timer](docs/manual.md#timer-and-stopwatch))
+- **Checklist** on a plate out of the frame: things to try, in groups,
+  ticked off by a click, filled by you or by a script or the assistant
+  over IPC; a discrepancy written on an item says what went wrong when
+  it was tried. ([manual](docs/manual.md#checklist))
+- **Shift handover**: one plate, once as you log in if you turn it on
+  (`handover.atLogin`), of what was left: the work orders open, the
+  checklist's items left, the alarms since the login before. Each line
+  leads to its place. ([manual](docs/manual.md#shift-handover))
+- **What is new after a rebuild**: the same plate lists what changed in
+  the shell since the build before, from a NEWS file kept with every
+  change, and a key puts an entry on the checklist as things to try.
+  ([manual](docs/manual.md#what-is-new-since-the-last-build))
 - **Assistant**: Claude on a plate or in a window, through the Claude Code
   CLI; or, picked for all tabs in the settings or for one in its model
   menu, OpenAI's Codex, or an open model on a server of your own
@@ -219,7 +237,9 @@ flicker of bad signal before they lock on.
   keeps itself: a terminal's, or the other laptop's through a synced
   `~/.claude`, opened with what was said and carried on in their folder;
   a tab carried on elsewhere is filled in with what was said there. Its turns carry on through a
-  restart of the shell. `crit-remote` has the assistant of another machine
+  restart of the shell. A reply not yet read can be read from its orange
+  flag on the service bay, under a resting pointer, and stays new.
+  `crit-remote` has the assistant of another machine
   in a terminal, over ssh: read it, write to it, give it leave. The header reads how much of the plan's week
   (and five hours) is used, coloured by whether it will last at your pace.
   ([manual](docs/manual.md#assistant))
@@ -240,15 +260,19 @@ flicker of bad signal before they lock on.
 - **Reactor training simulator**: hold k<sub>eff</sub> at 1 while faults
   come in.
 - **Shift calendar** in its own window, with notes, files and as many
-  reminders as wanted on its entries, and ICS and webcal feeds.
+  reminders as wanted on its entries, ICS and webcal feeds, and its
+  month turned by two fingers across the touchpad.
   ([manual](docs/manual.md#calendar))
 - **Shift log and work orders**: tag-out cards for what needs doing
   (the tab it opens on, a list that stays quick with hundreds), their
   descriptions laid out as Markdown, with pictures and files attached, an
   overview of them in groups by what their titles start with and on a
   cleared card a report of what was done, how long it hung and how long
-  the work took; a page a day, over a 24 hour strip of its notes, orders
-  and alarms and the system journal live
+  the work took (a timer on the card counts it), with what is left to
+  try by hand put on the checklist under the order's title (`shiftlog
+  toTry`), and a key that hands an order with its pictures to the
+  assistant on a new tab; a page a day, over a 24 hour strip of its notes, orders and
+  alarms and the system journal live
   ([manual](docs/manual.md#the-day-at-a-glance)), and a notes page rendered
   as Markdown. Ctrl+Z takes back what you did there, a scrap too
   ([manual](docs/manual.md#shift-log-undo)). Scrapped orders are kept as
@@ -260,8 +284,10 @@ flicker of bad signal before they lock on.
   folder Syncthing shares, or on a SYNC key through a file in a git repo
   you keep ([manual](docs/manual.md#shift-log-sync)).
 - **Fuel handling**: a dual-pane file manager with vim keys, files dragged
-  into the folder they are dropped on, a box drawn round several, undo, the
-  trash, a menu bar, a terminal docked below (Open VTY here, in the menu,
+  into the folder they are dropped on (a folder of the path along the top
+  too), a box drawn round several, undo, the
+  trash, a question that names what would go before Shift+Delete deletes
+  for good, a menu bar, a terminal docked below (Open VTY here, in the menu,
   puts it in that folder), a preview of the picture,
   video or PDF (page by page) under the cursor, a search inside files that opens each
   match in the editor at its line, places of your own choice in a side bar
@@ -284,14 +310,15 @@ flicker of bad signal before they lock on.
   ([manual](docs/manual.md#file-picker))
 - **Procedures**: a text editor with your language servers (started only in
   a folder you have trusted), a card with the docs of the word under the
-  pointer or the cursor (functions, types, constants and the keywords of
+  pointer or the cursor (functions, types, constants, the names of the
+  libraries a project imports, a Python virtualenv's too, and the keywords of
   a dozen languages, QML and its JavaScript included, with or without a
   server) and cards over it for the words in its own code, a Markdown
   file laid out in place of its text or beside it, pictures shown in tabs of
   their own (an SVG as text or drawn), Vim's keys or
   your own nvim, in a window, on a bench beside the assistant plate or
   beside the conversation in the assistant's window, right-click menus
-  on the text and the file tree (which folds away), F12 or Ctrl+click to a definition and
+  on the text and the file tree (which folds away, and whose folder icon picks another folder), F12 or Ctrl+click to a definition and
   Alt+Left back, a search across the folder's files, a git tab (stage,
   commit, and a sync that only ever fast-forwards), workspaces of several
   folders and a
@@ -379,12 +406,26 @@ flicker of bad signal before they lock on.
   floating steel tablet whose hand grips slide out with a panel behind
   each.
   ([manual](docs/manual.md#settings))
+- **Going back**: copies of `shell.json` as it stood before each run of
+  changes, made by the shell or by hand, and a list in the settings window
+  that shows what going back will change before it does.
+  ([manual](docs/manual.md#going-back-to-an-earlier-shelljson))
+- **To try**: the features that are switched off until you have tried
+  them, on one page of the settings window, each with its switch and what
+  to try. ([manual](docs/manual.md#settings))
 - **Per-machine settings**: one `shell.json` shared by several machines,
-  each with keys of its own, marked HOST in the settings window.
+  each with keys of its own. In the settings window a HOST key beside a
+  setting makes it this machine's alone or shared again (asking first
+  where the two differ), and a tab lists what this machine overrides.
   ([manual](docs/manual.md#one-file-several-machines))
 - **Alarm history**: the annunciator's past and the journal behind it.
-- **Operating procedures cheatsheet** (Super+/): keys as keycaps.
+- **Operating procedures cheatsheet** (Super+/): keys as keycaps, and
+  on its second page (Tab) every IPC call the shell takes.
   ([manual](docs/manual.md#cheatsheet))
+- **Pick mode**: point at anything the shell draws and read what it is
+  called in the code (its QML type, file and line, id, and what it lies
+  in), copy that, or hang a work order with it written in.
+  ([manual](docs/manual.md#the-pick-mode))
 
 ### Tools
 
@@ -420,13 +461,19 @@ flicker of bad signal before they lock on.
 - **Night light** on the sun's real timetable.
   ([manual](docs/manual.md#night-light))
 - **Tablet mode and touch**: rotation, edge swipes and an on-screen
-  keyboard with swipe typing.
+  keyboard with swipe typing, which comes up for a tap in a text field and
+  not for a stray finger on the screen.
   ([manual](docs/manual.md#tablet), [keyboard](docs/manual.md#on-screen-keyboard))
 - **Palm rejection**: a resting hand never reaches an app.
   ([manual](docs/manual.md#palm-rejection))
+- **Touch test**: a page that shows each finger on the screen, the
+  gesture daemon's last gestures, the frame's touch zones lit, and what
+  the on-screen keyboard goes by. ([manual](docs/manual.md#touch-test))
 - **Pointer speed** set from the settings window, live in Hyprland.
   ([manual](docs/manual.md#pointer-speed))
 - **Touchpad scrolling** that coasts. ([manual](docs/manual.md#scrolling))
+- **Every ✕ glows red** under the pointer, on tabs, lines, cards and keys
+  alike. ([manual](docs/manual.md#keys-that-shut-or-remove))
 
 ### Look and sound
 

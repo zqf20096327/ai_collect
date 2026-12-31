@@ -13,7 +13,7 @@ Ask about your infrastructure without leaving the board - a server-proxied chat 
 
 <p>
 <img src="./.readme/badge/zabbix.svg" alt="Zabbix 6.0-8.0">
-<img src="./.readme/badge/version.svg" alt="version 2.9.1">
+<img src="./.readme/badge/version.svg" alt="version 2.9.2">
 <img src="./.readme/badge/php.svg" alt="PHP 7.4+">
 <img src="./.readme/badge/free.svg" alt="FREE AGPLv3">
 <img src="./.readme/badge/pro.svg" alt="PRO commercial">
@@ -139,7 +139,7 @@ For a new installation, enable the module in **Administration → General → Mo
 
 ### Upgrading an existing installation
 
-Back up the Zabbix database and module directory first. Install `zabbix-module-chataimax` in your current edition on every frontend node during one maintenance window. Keep the existing registration and do not uninstall or scan the old module first. With database access, the package renames that registration in place, keeping its settings, role rules and enabled state. If the installer reports manual steps, or you use the ZIP, follow **Former module id** in `INSTALL.md` before scanning. Resolve any conflicting registrations before removing their directories.
+Back up the Zabbix database and module directory first. Install `zabbix-module-chataimax` in your current edition on every frontend node during one maintenance window. Keep the existing registration and do not uninstall or scan the old module first. With database access, the package renames that registration in place, keeping its settings, role rules and enabled state. If the installer reports manual steps, or you use the ZIP, follow **Former module id** in `INSTALL.md` before scanning. If you see `[DEFERRED]`, leave the old registration and module directory in place. Resolve the reported issue, then run `/usr/libexec/initmax-widget-deploy-chataimax` on that frontend. The installer will report the path to any retained manual files. Resolve conflicting registrations before removing any copies. The first signed-in page load can migrate saved dashboard widgets once the enabled module is available.
 
 On the first signed-in request with the module enabled, existing dashboard widgets switch to the new type. Verify your custom titles, token permissions and saved conversations. A module that you disabled remains disabled until you enable it.
 

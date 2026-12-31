@@ -76,9 +76,9 @@ Labs start in `ctf`, everything else in `supervised`.
 ## Limits
 
 - Test only systems you have permission to test. MAGI cannot check that your scope is right.
-- MAGI does not recognize every risky step. Code catches bursts of requests, mass deletes, the first use of a password it found, and hosts outside the scope. For other changes on a target, the model has to ask.
+- MAGI does not recognize every risky step. Code catches bursts of requests, mass deletes, the first use of a password it found, and hosts outside the scope. On the target of a client or a bug bounty program it also catches the changes, deletions and restarts it can read from a command. It does not see what a script does by itself, or what a `POST` changes. There, the model has to ask.
 - MAGI reads each command before it runs and refuses hosts outside the scope. It does not see an address that is encoded, or computed while the command runs.
-- To block such traffic, set `pod.gateway: enforce` in the engagement. The gateway is tested with WireGuard and OpenVPN in a lab, not yet in a client network.
+- To block such traffic, put a gateway in front of the container. A new engagement for a client or a bug bounty program starts with one. For any other, set `pod.gateway: enforce`. The gateway is tested with WireGuard and OpenVPN in a lab, not yet in a client network.
 - The output of the tools goes to your model provider, including passwords a target reveals. You can use a model server of your own instead.
 - Models make mistakes, including during review. Check the findings before you send the report to anyone.
 - MAGI is made for one user.

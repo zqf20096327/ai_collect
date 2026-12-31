@@ -90,6 +90,7 @@ VCTX works without configuration. See [OpenCode setup](#installing-in-opencode) 
 | `VCTX_RETENTION_DAYS` | `7` | On Pi and OMP `session_start`, VCTX removes session directories under `VCTX_STORAGE_ROOT` older than this many days only if they contain no archived output (`0` disables cleanup). VCTX retains archived output so old sessions can resume. To reclaim that space, delete the session directory manually. |
 | `VCTX_HSA_EMPTY_WRAP` | `true` | Wrap silent empty non-error search results in explicit `EMPTY_RESULT` envelopes (`0`/`false` disables) |
 | `VCTX_INTERCEPT_COMPACT` | `true` | Pi and OMP: intercept auto-compaction via `session_before_compact` (`0`/`false` disables) |
+| `VCTX_ANTHROPIC_PIN_CAPSULES` | `true` | Pi and OMP (`anthropic-messages`): pin the 4th Anthropic `cache_control` breakpoint onto the last frozen `gen_###` capsule (`0`/`false`/`off`/`no` disables) |
 
 In `auto` mode, local providers (`llama.cpp`, `ollama`, `vllm`, `sglang`, `lmstudio`, `basalt`, `localhost`, `127.0.0.1`, and zero-cost LAN/Tailscale endpoints such as `192.168.x.x`, `10.x.x.x`, `100.64.0.0/10`, `*.ts.net`) use the local fixed-KV high-water gate; hosted APIs (including paid corporate gateways on private IPs) use the break-even cache gate.
 
@@ -254,6 +255,7 @@ Thanks to everyone who has helped improve VCTX:
 - [@ahmetipkin](https://github.com/ahmetipkin): much smaller session files through incremental checkpoints ([#6](https://github.com/nethangabrielb/vctx/pull/6))
 - [@kakkoyun](https://github.com/kakkoyun): private storage outside project folders and the `read_ref` guard ([#12](https://github.com/nethangabrielb/vctx/pull/12))
 - [@ardatarhan](https://github.com/ardatarhan): kept empty JSON files intact in file reads ([#30](https://github.com/nethangabrielb/vctx/pull/30))
+- [@niltecedu](https://github.com/niltecedu): kept archived context cached across flushes on Anthropic models ([#43](https://github.com/nethangabrielb/vctx/pull/43))
 
 ---
 

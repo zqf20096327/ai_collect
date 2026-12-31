@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License" /></a>
-  <a href="https://github.com/incoai/splash/releases/tag/1.9.3"><img src="https://img.shields.io/badge/upstream-Splash%201.9.3-1aa874.svg" alt="Upstream Splash" /></a>
-  <a href="#21-requirements"><img src="https://img.shields.io/badge/platform-Apple%20Silicon%20(16GB%20Mac)-black.svg" alt="Platform" /></a>
+  <a href="https://github.com/paperniuk/splash/releases/tag/1.9.3-m1"><img src="https://img.shields.io/badge/upstream-Splash%201.9.3--m1-1aa874.svg" alt="Upstream Splash 1.9.3-m1" /></a>
+  <a href="#21-requirements"><img src="https://img.shields.io/badge/platform-Apple%20Silicon%20M1--M6%20(16GB%20Mac)-black.svg" alt="Platform" /></a>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 **Sparrow** is a low-memory local inference engine and Web UI specifically engineered for running **`Qwen4-35B-A3B`** smoothly on **16GB unified-memory Apple Silicon Macs** — without closing your everyday apps.
 
 > **Upstream & Attribution**
-> - **Inference Engine**: Derived from **[Splash](https://github.com/incoai/splash)** (Apache 2.0), currently synced to **`Splash 1.9.3`** (bringing Mistral 5 Nano support, lower short-prompt TTFT, encrypted SSD caches, and FP32 Qwen linear-attention decay). Sparrow will continue tracking upstream Splash releases.
+> - **Inference Engine**: Derived from **[incoai/splash](https://github.com/incoai/splash)** and **[paperniuk/splash](https://github.com/paperniuk/splash)** (both Apache 2.0), currently synced to **`paperniuk/splash 1.9.3-m1`** (combining upstream `Splash 1.9.3` with native Apple7/8 Metal kernels for **M1/M2 Beta** alongside M3–M6). Sparrow tracks `paperniuk/splash` `1.9.x-m1` releases going forward.
 > - **Web Control & Chat UI**: Lightweight zero-dependency panel (`panel/`, English default with one-click Chinese toggle) whose visual design is inspired by **Strata**.
 
 ## Table of Contents
@@ -59,14 +59,16 @@ Because Sparrow stays under ~6 GB peak footprint (and explicitly protects macOS 
 
 ### 2.1 Requirements
 
-- **Hardware**: Apple Silicon **M3 or newer** (Metal 4 / MPP kernels inherited from Splash), designed for **16GB unified memory** (also works on 24GB+ Macs).
+- **Hardware**:
+  - **Apple Silicon M3 / M4 / M5+ (Apple9+)**: Fully verified and production-ready (Metal 4 / MPP kernels), engineered for **16GB unified memory** (also works on 24GB+ Macs).
+  - **Apple Silicon M1 / M2 (Apple7/8) — *Beta / Experimental***: Supported in the exact same universal binary and `Sparrow.dmg` via `paperniuk/splash`'s Apple7/8 `simdgroup_matrix` Metal kernels. Because our primary test bench is an M3 Mac, M1/M2 support is currently marked **Beta** — feedback and benchmark reports from M1/M2 users are very welcome!
 - **OS**: **macOS 26.4 or later**.
 - **Python (CLI / Source Only)**: Python **3.12, 3.13, or 3.14**. **Not required** if using the standalone **`Sparrow.dmg`** desktop app (bundles its own Python runtime).
 - **Xcode (Source Build Only)**: Required only if compiling C++/Metal kernels from source. **Not required** if using `Sparrow.dmg` or the prebuilt tarball.
 
 ### 2.2 macOS Desktop App (`Sparrow.dmg` — Easiest, No Terminal Needed)
 
-1. Download `Sparrow-v1.9.3-sparrow.1-macos-arm64.dmg` from [GitHub Releases](https://github.com/YanTianlong-01/sparrow/releases).
+1. Download `Sparrow-v1.0.0-macos-arm64.dmg` from [GitHub Releases](https://github.com/YanTianlong-01/sparrow/releases) (single universal build covering M1/M2 Beta and M3+, with built-in one-click auto-updates).
 2. Open the `.dmg` and drag **`Sparrow.app`** into the **Applications** folder (bundles standalone Python + Metal 4 engine + menu bar monitor + 2-step onboarding).
 3. Double-click **`Sparrow.app`** to launch.
 
@@ -84,11 +86,11 @@ Because Sparrow stays under ~6 GB peak footprint (and explicitly protects macOS 
 
 ### 2.3 Prebuilt CLI Tarball (No Xcode Needed)
 
-1. Download `sparrow-v1.9.3-sparrow.1-macos-arm64.tar.gz` from [GitHub Releases](https://github.com/YanTianlong-01/sparrow/releases).
+1. Download `sparrow-v1.0.0-macos-arm64.tar.gz` from [GitHub Releases](https://github.com/YanTianlong-01/sparrow/releases).
 2. Extract and remove macOS quarantine attribute (unsigned community build):
    ```bash
-   tar -xzf sparrow-v1.9.3-sparrow.1-macos-arm64.tar.gz
-   cd sparrow-v1.9.3-sparrow.1
+   tar -xzf sparrow-v1.0.0-macos-arm64.tar.gz
+   cd sparrow-v1.0.0
    xattr -cr .
    ```
 3. Launch the Web Control & Chat Panel:
@@ -116,7 +118,7 @@ Using Hugging Face auto-download (automatically fetches the matching DFlash2 dra
 ```bash
 SPLASH_CACHE_DELTA=0.3 SPLASH_CACHE_PREDICT=1 \
 ./sparrow serve \
-  --model unsloth/Qwen4-35B-A3B-GGUF:IQ2_XS \
+  --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XS \
   --language-only \
   --max-memory 7424M \
   --max-concurrent-requests 1 \
@@ -141,11 +143,12 @@ SPLASH_CACHE_DELTA=0.3 SPLASH_CACHE_PREDICT=1 \
   --port 8000
 ```
 
-*(Pass `--kv-format nvfp4` on `Qwen4-35B-A3B` for native 4-bit KV cache compression — `6,400 B/tok` vs `11,040 B/tok` in `int8`, ~1.7× more KV capacity; pass `--served-model-name <NAME> --announce-served-name` to customize the model name reported by `/v1/models` and API responses. Both are also configurable directly in the Web Control Panel.)*
+*(Pass `--kv-format nvfp4` on `Qwen4-35B-A3B` for native 4-bit KV cache compression — `6,400 B/tok` vs `11,040 B/tok` in `int8`, ~1.7× more KV capacity; pass `--served-model-name <NAME> --announce-served-name` to customize the model name reported by `/v1/models` and API responses; pass `--api-key <KEY>` to require Bearer / `x-api-key` authentication (default: none). All three are also configurable directly in the Web Control Panel.)*
 
-Connect any OpenAI- or Anthropic-compatible client (Claude Code, OpenCode, Codex, Cursor, etc.) to:
+Connect any OpenAI- or Anthropic-compatible client (DeepSeek Harness, Claude Code, OpenCode, Codex, Cursor, etc.) to:
 - OpenAI Base URL: `http://127.0.0.1:8000/v1`
 - Anthropic Base URL: `http://127.0.0.1:8000`
+- One-click Agent Harness setup: run `./sparrow setup dsh` (writes `~/.dsh/cordis.patch.yml` with automatic backup for DeepSeek Harness `dsh 0.2+`), `./sparrow claude`, `./sparrow codex`, `./sparrow opencode`, or use **Settings → Connect your tools → One-click Agent Harness setup** in the Web Panel.
 
 ---
 
@@ -289,12 +292,12 @@ All Sparrow `1.9.2` benchmarks above were measured with the exact models below:
 
 ## 8. Upstream Sync Policy
 
-> **How Sparrow tracks upstream `incoai/splash` releases with clean diffs and regression checks.**
+> **How Sparrow tracks `paperniuk/splash` (`1.9.x-m1`) releases with clean diffs and regression checks.**
 
-Sparrow preserves upstream `incoai/splash` Git history and maintains its engine changes as a clean, auditable diff ([patches/sparrow-1.9.3.patch](patches/sparrow-1.9.3.patch)). When Splash releases a new version:
+Sparrow tracks **[paperniuk/splash](https://github.com/paperniuk/splash)** (`1.9.x-m1` tags, which mirror official `incoai/splash` releases while adding Apple7/8 M1/M2 Metal kernels) and maintains Sparrow's 16GB optimizations as a clean, auditable patch ([patches/sparrow-1.9.3-m1.patch](patches/sparrow-1.9.3-m1.patch)). When a new `1.9.x-m1` version ships:
 
-1. Automated weekly workflow checks `incoai/splash` releases and opens a tracking issue.
-2. Sparrow rebases/merges the latest Splash tag, re-verifies `temperature=0` bit-exactness (`--verify-rows all`), re-runs 16K/32K 16GB benchmarks, and tags `v<splash-version>-sparrow.1`.
+1. Automated weekly workflow checks `paperniuk/splash` releases and opens a tracking issue.
+2. Sparrow rebases/merges its 26-file optimization patch onto the latest `1.9.x-m1` tag, compiles the universal M1–M6 binary, re-verifies `temperature=0` bit-exactness (`--verify-rows all`) and 16GB M3 benchmarks, and publishes the updated `Sparrow.dmg` & CLI tarball.
 
 ---
 
@@ -305,11 +308,13 @@ Sparrow preserves upstream `incoai/splash` Git history and maintains its engine 
 Sparrow is licensed under the **[Apache License 2.0](LICENSE)** (see [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)). We deeply appreciate the open-source projects and researchers whose code, benchmarks, and architectural insights made Sparrow possible:
 
 - **[incoai/splash](https://github.com/incoai/splash)** *(Apache 2.0)* — The core inference engine, Metal 4 / MPP kernels, ARC `SlotRecycler`, SSD-streamed `ExpertStore`, and [DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2) speculative decoding integration.
+- **[paperniuk/splash](https://github.com/paperniuk/splash)** *(Apache 2.0)* — Native Apple7/8 (M1/M2) `simdgroup_matrix` / register-tile Metal kernels and `1.9.x-m1` upstream port enabling unified M1–M6 support in Sparrow.
 - **[ashhart/HKV (HorizonKV)](https://github.com/ashhart/HKV)** *(MIT)* — Inspired **H1 (`SPLASH_THIN_KV`)** compact O(1) GPU KV working-set spilling to NVMe for `Qwen4-35B-A3B` (reclaiming ~750+ MiB for MoE experts and unlocking 256K context) and **H2** persistent cold NVMe session workflows (`--persistent-cache`).
 - **[0xbyt4/permalloy](https://github.com/0xbyt4/permalloy)** *(MIT)* — Inspired **PM1 (`SPLASH_COPY_TRACK`)** change-tracking & substitution-learning copy-drafting (`src/copy.zig`) and **PM3 (`SPLASH_LAYER_TOPK`)** optional decode-only per-layer MoE Top-K pruning (`PERMALLOY_LAYER_PICKS`).
 - **[IPADS-SAI/Mobiinfer-Android](https://github.com/IPADS-SAI/Mobiinfer-Android)** — Inspired **Stage B3 (`SPLASH_PREFILL_SWAP`)** prefill↔decode memory borrowing (reclaiming prefill-only buffers for decode expert slots, inspired by [PR #92](https://github.com/IPADS-SAI/Mobiinfer-Android/pull/92)), as well as our cross-layer decode prefetch capping (`SPLASH_AHEAD_CAP`) and per-layer miss diagnostics (`SPLASH_LAYER_STATS`).
 - **[Layr-Labs/mlxfast-qwen4-35b-a3b-engine](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine)** *(Yukon Qwen4-35B-A3B benchmark community, e.g. [#1100](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/pull/1100), [#1123](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/pull/1123), [#1148](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/pull/1148), [#1162](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/pull/1162))* — Inspired workspace/scratch memory reuse, KV reservation auditing (leading to **Stage B2** spill-reserve reclamation), and strict `temperature=0` bit-exactness verification discipline.
 - **[beamivalice/sushi](https://github.com/beamivalice/sushi) (`--expert-cache-bias`)** — Inspired our **cache-aware MoE decode routing (`SPLASH_CACHE_DELTA` / `SPLASH_CACHE_PREDICT`)**, adding a small selection-time logit bonus for experts already resident in unified memory while keeping selected weights unbiased.
 - **[erfanzar/inferrax](https://github.com/erfanzar/inferrax)** — Informed our comparative auditing of hard expert-cache ceilings, SLRU vs. ARC cache eviction, DFlash2 adaptive verification width, and deferred speculative rollback.
+- **[raullenchai/Rapid-MLX](https://github.com/raullenchai/Rapid-MLX)** *(Apache 2.0)* — Inspired Sparrow's one-click DeepSeek Harness (`dsh 0.2+` Cordis patch) & multi-agent setup (`panel/agents.py`), RAM-tiered onboarding presets, pre-release multi-protocol tool-calling smoke tests (`dev/smoke_agents.py`), and hybrid GDN/full-attention prefix-cache audit notes.
 - **Strata** — Visual design inspiration for Sparrow's standalone bilingual Web Control & Chat Panel (`panel/`).
 - **Model & Quantization Ecosystem** — **Qwen Team** ([`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)), **AtomicChat** ([`AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF`](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF)), **Inco / RadixArk / z-lab** ([`incoai/Qwen4-35B-A3B-DFlash2`](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)), and **Unsloth**.

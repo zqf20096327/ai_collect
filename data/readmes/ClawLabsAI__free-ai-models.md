@@ -34,27 +34,25 @@ No key needed to read any of it. No scraping: only public, official APIs.
 ## Free models (auto-updated daily)
 
 <!-- TABLE_START -->
-> Last updated: **Wed, 30 Dec 2026 11:37:52 UTC** · 15 free chat models · ranked by the [open score](scoring/) in this repo · free-tier limits are the provider's, per account[^or][^poll]
+> Last updated: **Thu, 31 Dec 2026 19:08:52 UTC** · 13 free chat models · ranked by the [open score](scoring/) in this repo · free-tier limits are the provider's, per account[^or][^poll]
 >
 > **4 of today's top 10** are served only by providers that may train on your prompts.
 
 | # | Model | Score | Measured by | Trains on your prompts? | Context | Max output | Tools | Input | Today | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Google: Gemma 4 31B** | 80 | Arena | ✅ no · kept 55 days | 262K | 33K | ✓ | 🖼️ vision, video | ▶ answering | [link](https://openrouter.ai/google/gemma-4-31b-it:free) |
-| 2 | **Google: Gemma 4 26B A4B** | 76 | Arena | ✅ no · kept 55 days | 262K | 33K | ✓ | 🖼️ vision, video | ⚠️ degraded | [link](https://openrouter.ai/google/gemma-4-26b-a4b-it:free) |
-| 3 | **NVIDIA: Nemotron 3 Ultra** | 43 | estimate (size) | 🔴 may train | 1M | 66K | ✓ | 💬 text | — | [link](https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free) |
-| 4 | **Z.ai: GLM 5.3** | 40 | estimate (size) | — | 1M | 944K | ✓ | 💬 text | — | [link](https://openrouter.ai/z-ai/glm-5.3:free) |
-| 5 | **Prime Intellect: INTELLECT-4** | 32 | estimate (size) | — | 1M | 131K | ✓ | 💬 text | — | [link](https://openrouter.ai/prime-intellect/intellect-4:free) |
-| 6 | **NVIDIA: Nemotron 3.5 Lightning** | 25 | estimate (size) | 🔴 may train | 1M | 66K | ✓ | 💬 text | — | [link](https://openrouter.ai/nvidia/nemotron-3.5-lightning:free) |
-| 7 | **NVIDIA: Nemotron 3 Nano Omni** | 25 | estimate (size) | 🔴 may train | 256K | 66K | ✓ | audio, 🖼️ vision, video | — | [link](https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free) |
-| 8 | **Recursive: Flint 1.1** | 21 | estimate (size) | ✅ no · retention unknown | 262K | 236K | ✓ | 💬 text | ✅ up | [link](https://openrouter.ai/recursive/flint-v1.1:free) |
-| 9 | **NVIDIA: Nemotron 3.5 Super VL** | 19 | benchmarks | 🔴 may train | 1M | 131K | ✓ | 🖼️ vision, video | — | [link](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free) |
-| 10 | **Particle AI: Particle-1** | 13 | estimate (size) | — | 1M | 944K | ✓ | 🖼️ vision | ⚠️ degraded | [link](https://openrouter.ai/particle-ai/particle-1:free) |
-| 11 | **ScaleDown: Toolcall** | 13 | estimate (size) | — | 1M | 900K | ✓ | 💬 text | ⚠️ degraded | [link](https://openrouter.ai/scaledown/toolcall:free) |
-| 12 | **Z.ai: GLM Latest** | 11 | estimate (size) | — | 1M | 944K | ✓ | 💬 text | — | [link](https://openrouter.ai/~z-ai/glm-latest:free) |
-| 13 | **Recursive: Flint Latest** | 11 | estimate (size) | — | 262K | 236K | ✓ | 💬 text | ✅ up | [link](https://openrouter.ai/~recursive/flint-latest:free) |
-| 14 | **LiquidAI: LFM3-1.7B** | 8 | estimate (size) | 🔴 may train | 262K | 8K | ✓ | 💬 text | — | [link](https://openrouter.ai/liquid/lfm-3-1.7b:free) |
-| 15 | **Nemotron 3.5 Lightning, no reasoning (Azure)** | — | — | — | — | — | — | 💬 text | — | [link](https://pollinations.ai) |
+| 1 | **NVIDIA: Nemotron 3 Ultra** | 80 | Arena | 🔴 may train | 1M | 66K | ✓ | 💬 text | — | [link](https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free) |
+| 2 | **Google: Gemma 4 31B** | 80 | Arena | ✅ no · kept 55 days | 262K | 33K | ✓ | 🖼️ vision, video | ⚠️ degraded | [link](https://openrouter.ai/google/gemma-4-31b-it:free) |
+| 3 | **Google: Gemma 4 26B A4B** | 76 | Arena | ✅ no · kept 55 days | 262K | 33K | ✓ | 🖼️ vision, video | ▶ answering | [link](https://openrouter.ai/google/gemma-4-26b-a4b-it:free) |
+| 4 | **Z.ai: GLM 5.3** | 69 | benchmarks + Arena | ✅ no · zero retention | 1M | 944K | ✓ | 💬 text | — | [link](https://openrouter.ai/z-ai/glm-5.3:free) |
+| 5 | **NVIDIA: Nemotron 3.5 Lightning** | 47 | Arena | 🔴 may train | 1M | 66K | ✓ | 💬 text | — | [link](https://openrouter.ai/nvidia/nemotron-3.5-lightning:free) |
+| 6 | **NVIDIA: Nemotron 3.5 Super VL** | 47 | benchmarks + Arena | 🔴 may train | 1M | 131K | ✓ | 🖼️ vision, video | — | [link](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free) |
+| 7 | **Prime Intellect: INTELLECT-4** | 32 | estimate (size) | ✅ no · zero retention | 1M | 131K | ✓ | 💬 text | — | [link](https://openrouter.ai/prime-intellect/intellect-4:free) |
+| 8 | **NVIDIA: Nemotron 3 Nano Omni** | 25 | estimate (size) | 🔴 may train | 256K | 66K | ✓ | audio, 🖼️ vision, video | — | [link](https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free) |
+| 9 | **Recursive: Flint 1.1** | 21 | estimate (size) | ✅ no · kept 30 days | 262K | 236K | ✓ | 💬 text | ⚠️ degraded | [link](https://openrouter.ai/recursive/flint-v1.1:free) |
+| 10 | **Particle AI: Particle-1** | 13 | estimate (size) | ✅ no · zero retention | 1M | 944K | ✓ | 🖼️ vision | — | [link](https://openrouter.ai/particle-ai/particle-1:free) |
+| 11 | **ScaleDown: Toolcall** | 13 | estimate (size) | ✅ no · zero retention | 1M | 900K | ✓ | 💬 text | ⚠️ degraded | [link](https://openrouter.ai/scaledown/toolcall:free) |
+| 12 | **LiquidAI: LFM3-1.7B** | 8 | estimate (size) | 🔴 may train | 262K | 8K | ✓ | 💬 text | — | [link](https://openrouter.ai/liquid/lfm-3-1.7b:free) |
+| 13 | **Nemotron 3.5 Lightning, no reasoning (Azure)** | — | — | — | — | — | — | 💬 text | — | [link](https://pollinations.ai) |
 
 3 free models that are not chat models (music, image, audio, classifiers):
 
@@ -241,7 +239,7 @@ unless noted, so `base_url` is the only change.
 | Provider | Base URL | Free allowance | Card | Your prompts | The catch | Checked |
 |---|---|---|---|---|---|---|
 | [OpenRouter](https://openrouter.ai/keys) | `https://openrouter.ai/api/v1` | Every `:free` model together: 20 RPM, 50 RPD per account (1,000 RPD after $10 in credits) [^or] | No | Depends on who serves the model: see the data-use column above; send `provider.data_collection: "deny"` to refuse providers that may train [^orp] | One daily cap for all free models | 2026-10-22 |
-| [Groq](https://console.groq.com/keys) | `https://api.groq.com/openai/v1` | Per model: 30 RPM, 1,000 RPD, 8,000 tokens/min for `qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b` [^groq] | No | Not retained by default; may be logged up to 30 days for abuse review; training not mentioned [^groqd] | 8K tokens/min: one long prompt fails. With a card on file the org can be on paid on-demand usage — check Billing | 2026-10-22 |
+| [Groq](https://console.groq.com/keys) | `https://api.groq.com/openai/v1` | Per model: 10 RPM, 100 RPD, 8,000 tokens/min for `qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b` [^groq] | No | Not retained by default; may be logged up to 30 days for abuse review; training not mentioned [^groqd] | 8K tokens/min: one long prompt fails. With a card on file the org can be on paid on-demand usage — check Billing | 2026-12-31 |
 | [Google AI Studio](https://aistudio.google.com/app/apikey) | `https://generativelanguage.googleapis.com/v1beta/openai/` | Per model and per project, shown in AI Studio (no numbers in the docs) [^gem] | No | Free tier: used to improve Google products, may be read by human reviewers — unless you, the developer, are in the EEA, Switzerland or the UK [^gemt] | Not allowed in apps for users in the EEA, Switzerland or the UK [^gemt] | 2026-10-26 |
 | [Cloudflare Workers AI](https://dash.cloudflare.com/profile/api-tokens) | `https://api.cloudflare.com/client/v4/accounts/{id}/ai/v1` | 10,000 Neurons/day across all models, reset 00:00 UTC [^cf] | No | Not used for training; not kept for standard requests [^cfd] | Neurons, not requests: how far they go depends on the model | 2026-10-22 |
 | [Cerebras](https://cloud.cerebras.ai) | `https://api.cerebras.ai/v1` | **Trial, not a free tier**: $5 of credits that expire after 30 days; 5 RPM [^cer] | **Yes** | Not covered on the limits page | API stays inactive until you add a payment method | 2026-10-22 |

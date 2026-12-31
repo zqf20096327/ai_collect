@@ -12,14 +12,15 @@ A desktop workspace for conversations, coding, files and collaboration across ag
 
 ## Desktop downloads
 
-[Cosmic Bots 0.2.18 release notes](./RELEASE_NOTES_v0.2.18.md) · [Official website (incl. Windows mirror)](https://cosmicagi.cn/software)
+[Cosmic Bots 0.2.24 release notes](./RELEASE_NOTES_v0.2.24.md) · [Official website](https://cosmicagi.cn/software)
 
-- macOS (Apple Silicon) · [Cosmic-Bots-0.2.18-arm64.dmg](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-arm64.dmg) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-arm64.dmg.sha256)
-- macOS (Intel) · [Cosmic-Bots-0.2.18-x64.dmg](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-x64.dmg) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-x64.dmg.sha256)
-- Linux AppImage (x86_64) · [Cosmic-Bots-0.2.18-x86_64.AppImage](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-x86_64.AppImage) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-x86_64.AppImage.sha256)
-- Linux Debian / Ubuntu (amd64) · [Cosmic-Bots-0.2.18-amd64.deb](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-amd64.deb) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.18/Cosmic-Bots-0.2.18-amd64.deb.sha256)
+- macOS (Apple Silicon) · [Cosmic-Bots-0.2.24-arm64.dmg](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-arm64.dmg) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-arm64.dmg.sha256)
+- macOS (Intel) · [Cosmic-Bots-0.2.24-x64.dmg](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-x64.dmg) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-x64.dmg.sha256)
+- Windows x64 (NSIS) · [Cosmic-Bots-0.2.24-setup.exe](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-setup.exe) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-setup.exe.sha256)
+- Linux AppImage (x86_64) · [Cosmic-Bots-0.2.24-x86_64.AppImage](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-x86_64.AppImage) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-x86_64.AppImage.sha256)
+- Linux Debian / Ubuntu (amd64) · [Cosmic-Bots-0.2.24-amd64.deb](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-amd64.deb) · [SHA-256](https://github.com/mark-agi/cosmic-bots/releases/download/v0.2.24/Cosmic-Bots-0.2.24-amd64.deb.sha256)
 
-This release covers macOS (Apple Silicon & Intel) and Linux x86_64 (AppImage & DEB). Windows installer sources are synced and will be attached once a Windows build host is online. Check the website for per-platform versions and signing status. C Dive is limited to Apple Silicon Macs.
+This release covers all 5 desktop targets: macOS (Apple Silicon & Intel), Windows x64, and Linux x86_64 (AppImage & DEB). C Dive is limited to Apple Silicon Macs.
 
 ## Archived benchmarks and screenshots
 

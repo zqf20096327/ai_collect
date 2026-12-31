@@ -1,6 +1,6 @@
 # gary4juce
 
-**gary v5: yue2 and a native stem separator are now inside the DAW.**
+**gary v5: yue2, a native stem separator and midi export are now inside the DAW.**
 
 a VST3/AU plugin for musicians who want AI to meet them where they actually
 live. for me, that's ableton. for you, it might be fl studio or, if you're
@@ -10,12 +10,12 @@ https://thepatch.gumroad.com/l/gary4juce
 
 **latest stable releases:**
 
-- [gary4juce v5.3.0 (windows VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.3.0)
-- [gary4juce v5.3.0-mac (macOS AU/VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.3.0-mac)
+- [gary4juce v5.4.0 (windows VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.4.0)
+- [gary4juce v5.4.0-mac (macOS AU/VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.4.0-mac)
 
 **Linux preview:**
 
-- [gary4juce v5.3.0-linux-preview.1 (x64 + ARM64 VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.3.0-linux-preview.1)
+- [gary4juce v5.4.0-linux-preview.1 (x64 + ARM64 VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.4.0-linux-preview.1)
 
 **recommended local companions:**
 
@@ -57,7 +57,9 @@ gary4juce now gives you **nine AI music models** directly in your DAW:
 
 and one thing that isn't a model you prompt: a **stem separator**, built on
 [stems.cpp](https://github.com/betweentwomidnights/stems.cpp), that splits
-gary's output or your recording buffer into stems on your own machine.
+gary's output or your recording buffer into stems on your own machine. beside it,
+**midi transcription** ([dettato](https://github.com/betweentwomidnights/dettato.cpp))
+writes down the notes of any of that audio, a part for each instrument and the drums.
 
 Put it on your master, press play, record some audio, and start iterating.
 
@@ -67,22 +69,23 @@ Put it on your master, press play, record some audio, and start iterating.
 
 ## latest update
 
-### v5.3.0 - 12/29
+### v5.4.0 - 12/30
 
-**darius plays your midi.** a new **MRT2** sub-tab runs
-[magenta realtime 2](https://github.com/magenta/magenta-realtime). give it a
-melody, chords or both, from midi files or Live clips, and it plays them in the
-styles you describe. it can also write the notes out from your recording or gary's
-output. draw automation lanes to fade between styles over the render.
+**midi from any audio.** the output, the recording buffer and every stem have a
+`midi` handle. click it, and
+[dettato](https://github.com/betweentwomidnights/dettato.cpp) writes down a part
+for each instrument it hears, and the drums. drag them into your DAW one by one or
+all together, at your project's tempo.
 
-it runs in [gary4local v0.10.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.10.0).
-the remote backend doesn't have it yet. to play it live, get
-[MRT2Keys](https://github.com/betweentwomidnights/mrt.cpp/releases/tag/mrtiplug2-v0.8.0).
+install it from `midi transcription...` in the settings menu, 77 to 90 MB. it runs
+inside the plugin, with no gary4local and no remote backend. for bass, separate the
+stems first: it's a lot more accurate on a bass stem than on the full mix.
 
-**scores can change meter.** the score window rephrases a yuey or ACE Music score
-in **4/4** or **6/8**, and an ACE Music score in **7/8** too. a song in seven gets
-transcribed in 3/4 or 4/4, so press **7/8** to move its bar lines back. ACE Music
-sometimes slips out of seven anyway, so try another seed.
+**standalone works out the bpm** of the midi, from the output's own tempo or from
+the notes. set your DAW to the bpm it shows.
+
+pair it with [gary4local v0.10.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.10.0),
+the same as v5.3.0.
 
 older release notes now live in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
@@ -97,6 +100,7 @@ older release notes now live in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 - [x] run darius locally: MRT3 through gary4local and [mrt.cpp](https://github.com/betweentwomidnights/mrt.cpp) (v5.1.0, with gary4local v0.8.0)
 - [x] add ACE Music beside ACE-Step through [acemusic.cpp](https://github.com/betweentwomidnights/acemusic.cpp) (v5.2.0, with gary4local v0.9.0)
 - [x] play midi with magenta realtime 2 in darius (v5.3.0, with gary4local v0.10.0)
+- [x] get midi from any audio with [dettato.cpp](https://github.com/betweentwomidnights/dettato.cpp) (v5.4.0)
 
 ---
 
@@ -154,7 +158,8 @@ Linux remains a preview. the gary4local arm64 build has been tested end to end
 on a DGX Spark; amd64 has CI checks and still needs real desktop feedback.
 gary4juce has a **copy** button beside output for DAWs that can't accept a
 plugin drag. built-in stem separation works on Linux too, with Vulkan or CPU
-fallback; install its runtime from gary settings. see the
+fallback; install its runtime from gary settings. midi transcription installs the
+same way, but we haven't used it in a Linux DAW yet. see the
 [Linux preview guide](docs/LINUX_PREVIEW.md) for dependencies and testing notes.
 
 ### macOS AU/VST3/standalone
@@ -192,7 +197,8 @@ carey, ACE Music, foundation-1, SA3, yuey and darius on all three. windows suppo
 Vulkan, Linux uses Vulkan, and macOS uses Metal. the retired MLX/Swift
 [gary4local-mac](https://github.com/betweentwomidnights/gary-localhost-installer-mac) isn't developed anymore.
 
-the stem separator isn't one of these services. it runs inside the plugin.
+the [stem separator](#stem-separator) and [midi transcription](#midi-transcription)
+aren't among these services. they run inside the plugin, whichever backend you use.
 
 gary4local doesn't have to run on the same computer as your DAW. set
 `gary4local host...` in gary settings to the other machine's name or IP; leave
@@ -271,6 +277,8 @@ docker run --gpus all -p 7860:7860 magenta-rt
 2. Press play in your DAW.
 3. Save the recording buffer when you have audio you want a model to react to.
 4. Generate, transform, continue, crop, drag, and repeat.
+5. Want the notes instead of the audio? Click `midi` on the waveform. See
+   [midi transcription](#midi-transcription).
 
 ### yuey tab
 
@@ -296,6 +304,9 @@ every render keeps its score: drag it into your DAW as MIDI, or open the score
 window to edit it, transpose it, or halve or double the tempo, and render it
 again. the score window has the same prompt box and dice, so you can change the
 sound without leaving it.
+
+the score is what the render started from. for what's actually in the audio, bass
+and drums included, use [midi transcription](#midi-transcription).
 
 full guide: [YUEY.md](docs/YUEY.md)
 
@@ -453,6 +464,8 @@ from Hugging Face.
   panel. pick DrumSep from the menu to split the audio itself instead, which is
   what you want for a drum loop. a `from` menu beside it switches between the
   two.
+- click `midi` on a stem to get its notes, with dettato installed. it's the best way
+  to transcribe a bass line. see [midi transcription](#midi-transcription).
 - it's disabled while a generation is running.
 
 you can now drop or pick up to ten minutes of audio into the recording buffer,
@@ -506,6 +519,39 @@ before you use them for anything beyond your own sessions.
 
 learn more: https://github.com/betweentwomidnights/stems.cpp
 
+### midi transcription
+
+every waveform with audio has a `midi` handle at its top left: the output, the
+saved recording buffer, and each stem in the stems panel. it's dimmed until you've
+installed dettato from `midi transcription...` in the settings menu (77 to 90 MB
+with its model). it runs inside the plugin, so no gary4local is needed.
+
+- click it, and a small panel lists the parts dettato heard, with their notes
+  drawn. drag one into your DAW, or `everything` for all of them, a midi file for
+  each part.
+- the notes stay where they were played. the files are written at your project's
+  tempo, so they line up with the audio when both start at the same place.
+- the standalone app has no project, so its panel has a bpm of its own: the one
+  the output was made at, or the one it hears in the notes. set your DAW to the
+  same bpm. if it heard half or double the tempo, press `x2` or `1/2`, or
+  double-click the bpm to type one.
+- on a stem, dettato knows what it's listening to. a bass stem becomes one bass
+  line with its octaves checked, a drums stem only drums. for bass that's a lot
+  more accurate than transcribing the full mix, so separate it first.
+- an output that yuey or ACE Music rendered from a score keeps its midi. with
+  dettato installed the handle becomes a menu: the score it was rendered from, or
+  `dettato` for what's in the audio. the score is called `sheetsage2` when it was
+  transcribed from your audio, and `yuey's score` or `ACE Music's score` when the
+  model wrote it. dragging the handle itself still takes the score's midi.
+- velocities are real for drums. for everything else they say how sure dettato is
+  of a note, because it doesn't hear loudness.
+
+it uses a dedicated GPU if you have one, Metal on Apple Silicon, and the CPU
+otherwise. the first run on a GPU can take 20 seconds or more while the driver gets
+ready. after that a 40 second clip takes about 3 on an RTX 5070 laptop.
+
+learn more: https://github.com/betweentwomidnights/dettato.cpp
+
 ---
 
 ## building from source
@@ -556,6 +602,7 @@ verification.
 - **melodyflow:** Meta AI / Audiocraft team
 - **magenta-realtime:** Google Magenta team
 - **stems.cpp:** tinycrops ([repo](https://github.com/betweentwomidnights/stems.cpp)), the native runtime behind the stem separator
+- **dettato:** kobimusic ([model](https://huggingface.co/kobimusic/dettato-gguf)) and hidude562 ([dettato.cpp](https://github.com/hidude562/dettato.cpp), which [our fork](https://github.com/betweentwomidnights/dettato.cpp) builds on), the midi transcription
 - **htdemucs:** Meta AI ([demucs](https://github.com/facebookresearch/demucs))
 - **mel-band-roformer:** KimberleyJSN ([model](https://huggingface.co/KimberleyJSN/melbandroformer))
 - **bs-roformer ep_317:** viperx, released through the UVR model repo
@@ -608,6 +655,8 @@ licenses:
 - magenta-realtime: [Apache-2.0 code](https://github.com/magenta/magenta-realtime);
   model-weight terms depend on the selected version
 - stems.cpp: [MIT](https://github.com/betweentwomidnights/stems.cpp/blob/main/LICENSE)
+- dettato: [Apache-2.0](https://huggingface.co/kobimusic/dettato-gguf). some of the
+  music it was trained on was shared for non-commercial use
 - htdemucs: [MIT](https://huggingface.co/thepatch/htdemucs-GGUF) (Meta)
 - mel-band-roformer (Kim): [MIT](https://huggingface.co/thepatch/mel-band-roformer-kim-GGUF)
 - bs-roformer viperx ep_317: no license upstream. it's

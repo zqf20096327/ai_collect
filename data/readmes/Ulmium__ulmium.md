@@ -464,8 +464,7 @@ Without the colon, Ulmium takes Q4_K_M, or else Q4_0. The settings, the tokenize
 template come from the file. If a model is split into several files, give any of them.
 
 - **Models:** Llama, Mistral 7B and Small 3, Qwen2 and 2.5, Qwen3, Qwen3.5 to 3.8, Qwen4, Gemma 3,
-  Gemma 4 and gpt-oss, with their mixtures of experts. Qwen4 and Mistral Small 3 were tested with
-  small random models only.
+  Gemma 4 and gpt-oss, with their mixtures of experts.
 - **Images and sound:** these need a second file, whose name starts with mmproj, see below.
 - **Weights:** Q2_K, Q3_K, Q4_0, Q4_1, Q4_K, Q5_0, Q5_1, Q5_K, Q6_K, Q8_0, IQ2, IQ3, IQ4, F16, BF16
   and F32, in any mix. IQ1 and the ternary types are refused. The experts of gpt-oss must be in
@@ -477,7 +476,8 @@ template come from the file. If a model is split into several files, give any of
   Q4_K. If there is a 4-bit file of the same model, use that: it is better and no larger in memory.
   Q3_K, IQ2_XS and IQ2_S lose some precision on the way. With Qwen3-4B, perplexity was 2% higher
   than in llama.cpp for Q3_K_M, 5% for IQ2_M and 7% for IQ2_S and IQ2_XS. It was 1% higher for Q2_K,
-  2% for IQ3_XXS, 3% for IQ2_XXS, and 0.2% for IQ3_M and IQ4_XS.
+  2% for IQ3_XXS, 3% for IQ2_XXS, and 0.2% for IQ3_M and IQ4_XS. Larger models lose less: Qwen3-14B
+  in Q2_K, Q3_K_M and UD-IQ2_M and Qwen4-35B-A3B in UD-IQ2_XXS were all within 1%.
 - **Speed:** Q4_0 is the fastest. Qwen3-14B in Q4_0 reads a prompt of 1024 tokens 1.9 times as
   fast as in llama.cpp, and generates about as fast (17.4 and 17.2 tokens per second). The 4-bit
   MLX checkpoint is a bit faster still: 6% for prompts, 5% for one answer, and 17% for 8 at once.

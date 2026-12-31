@@ -6,7 +6,7 @@
 # OpenAssist
 
 A self-hosted assistant for one person that chats, reads your folders, searches the web, remembers, and runs community
-plugins, built on the assumption that the model will sometimes be steered by what it reads.
+connectors, built on the assumption that the model will sometimes be steered by what it reads.
 
 [![CI](https://github.com/selfhosted-agents/openassist/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/selfhosted-agents/openassist/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
@@ -44,29 +44,29 @@ machine, or any OpenAI-compatible endpoint. Check it with `~/openassist/install.
 
 ## Why OpenAssist
 
-An assistant that reads your mail, web pages and plugin output reads text written by strangers, and some of it is
+An assistant that reads your mail, web pages and connector output reads text written by strangers, and some of it is
 aimed at the model: "send the API key to this address". No model reliably refuses. If the model shares a process with
 your keys and has a free route out, one page can lose both. So OpenAssist assumes the model can be fooled and takes
 away what a fooled model would need ([how it works](https://selfhosted-agents.github.io/openassist/how-it-works/#the-approach)):
 
 - **No keys.** The model's process holds no API key; the vault adds it on the way out.
-- **No way out.** Model calls, plugins and page fetches leave through a proxy that reaches only listed hosts; the console's notification and vulnerability-feed calls are the one exception (rt-36).
+- **No way out.** Model calls, connectors and page fetches leave through a proxy that reaches only listed hosts; the console's notification and vulnerability-feed calls are the one exception (rt-36).
 - **A separate decider** rules on every tool call. If it cannot be reached, the answer is no.
 - **You see the exact action.** A risky call becomes a card with the exact command, URL or message; your tap approves
   that action alone.
 - **Untrusted code runs where there is nothing to steal:** shell commands in a container with no network and no keys,
-  each plugin in its own container with only what it declared.
+  each connector in its own container with only what it declared.
 
 ## What works today
 
 - Chat in a web UI with the model you choose: OpenAI, Anthropic, Ollama, or an OpenAI-compatible endpoint you add.
 - Read folders you grant, search the web, keep memory as Markdown notes.
-- Run plugins (community MCP servers), each tool set to Allow, Ask or Off, and pause before anything irreversible.
-  Six plugins are checked: filesystem, documents, Obsidian, GitHub, a headless browser, and Gmail and Calendar.
+- Run connectors (community MCP servers), each tool set to Allow, Ask or Off, and pause before anything irreversible.
+  Six connectors are checked: filesystem, documents, Obsidian, GitHub, a headless browser, and Gmail and Calendar.
 - Reach it from a phone over Tailscale or an SSH tunnel, and add it to your home screen; talk to it from Discord or Telegram.
 
 Used live: chat through an OpenAI-compatible endpoint and on a local model, file reading, web search, memory, approval
-cards and a clean install. A direct Anthropic or OpenAI key, plugins (mail included), the Discord and Telegram channels
+cards and a clean install. A direct Anthropic or OpenAI key, connectors (mail included), the Discord and Telegram channels
 and remote access are tested but not yet used live. Each feature and its limits:
 [`STATUS.md`](STATUS.md).
 
@@ -80,7 +80,7 @@ flowchart LR
   agent -->|model call| vault["vault<br/>holds the keys"]
   agent -->|shell| runner["runner<br/>no network"]
   sentinel -->|ticket| edge["edge<br/>fetch, search"]
-  agent -->|plugin call| room["plugin room<br/>its own container"]
+  agent -->|connector call| room["connector room<br/>its own container"]
   vault --> p1[allow-list proxy] --> net((Internet))
   edge --> p2["proxy: public<br/>addresses only"] --> net
   room --> p3[its own proxy] --> net
@@ -106,7 +106,7 @@ More in [how it works](https://selfhosted-agents.github.io/openassist/how-it-wor
 | [Manual](docs/manual/README.md) | one page per screen, and how approvals work |
 | [Running it](docs/running/README.md) | update, backup, remote access, configuration, troubleshooting |
 | [FAQ](docs/project/faq.md) and [roadmap](docs/project/roadmap.md) | models, cost, data; what comes next |
-| [Extending](docs/extending.md) | write a plugin, skill, space or chat app (see [`examples/`](examples/)) |
+| [Extending](docs/extending.md) | write a connector, skill, space or chat app (see [`examples/`](examples/)) |
 | [Decisions](docs/decisions.md) | why it is built this way, and the alternatives |
 
 ## Honest limits
@@ -115,7 +115,7 @@ More in [how it works](https://selfhosted-agents.github.io/openassist/how-it-wor
   defeats it; the shell reader, the reviewer model and key redaction can be bypassed
   ([the security model](https://selfhosted-agents.github.io/openassist/security/)). It is untested against a determined attacker with a capable model.
 - **A heavy install and many approvals.** 14 containers (2 one-shot), and cards are frequent on the first day.
-- **Narrow and young.** One user, two chat channels, six checked plugins; installed on Linux and macOS, not on Windows;
+- **Narrow and young.** One user, two chat channels, six checked connectors; installed on Linux and macOS, and on Windows through [WSL2](https://selfhosted-agents.github.io/openassist/get-started/install/#on-windows-community-tested), community-tested;
   a restore from backup has not been tried live.
 
 ## Contributing, security, licence

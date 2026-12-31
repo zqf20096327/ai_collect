@@ -8,7 +8,7 @@ omp can trim long tool output (files, logs, search results) down to the lines th
 
 - **It finds the right lines.** Keeping only the top 25% of lines, the default model keeps 90% of the relevant text on average, against 37% for keyword search ([ranking tests](#ranking-quality)).
 - **Trimming gives the model fewer new tokens, but more steps.** In 260 omp runs with DeepSeek V4.1 Flash, trimming without ranking used 22% fewer new tokens than no Spotlight, but made 24% more model calls and re-read more cached context ([details](#tokens-and-model-calls-in-omp)).
-- **The default model, Qwen3 1.7B, had one of the two largest savings:** 34% fewer new tokens than no Spotlight (likely range 21% to 45%), with 19% more model calls. Its lead over trimming alone is small enough to be luck.
+- **The default model, Qwen3 1.7B, had one of the two largest savings:** 34% fewer new tokens than no Spotlight (likely range 21% to 45%), with 19% more model calls. Its lead over trimming alone is small enough to be luck. You can change the model in `/settings` → **Tools**: pick another [local model](#choose-the-model), or a [supported ranking model from your connected providers](#rank-with-a-cloud-model), which then receives your tool output.
 - **Jev, a cloud ranker, finds more of the right lines.** Jev 1.16 kept 98% of the relevant text. You can [choose it](#rank-with-a-cloud-model), but it is not private ([details](#compared-with-jev)).
 
 Use it for privacy if you want Spotlight: tool output is ranked without going to a cloud service.
@@ -88,7 +88,14 @@ Pick one under **Local Spotlight Ranking: Model** in `/settings` → **Tools**, 
 | Download | 3.4 GB | 3.3 GB | 1.7 GB |
 | GPU memory | 3.6 GB | 3.4 GB | 2.0 GB |
 
-Take Qwen3 1.7B unless GPU memory is tight. It finds about as much as Granite, ranks typical outputs faster, and used fewer new tokens in [the omp benchmark](#tokens-and-model-calls-in-omp). Granite is faster on very long, number-heavy logs, which Qwen3 splits into more tokens. Every model fixed all the bugs. Changing the model restarts the server, and all sessions share the one chosen last.
+**Why Qwen3 1.7B is the default.** Granite 4.0 1B was the default until v0.5.1. Qwen3 1.7B replaced it for two reasons:
+
+- **It is faster.** A typical output takes 196 ms to rank, against 268 ms for Granite.
+- **It used fewer new tokens in omp.** It used 34% fewer than no Spotlight, against 7% fewer for Granite. Three unusually costly Granite runs explain much of that gap, so the real lead may be smaller ([details](#tokens-and-model-calls-in-omp)).
+
+It did not win on ranking quality, where the two are about equal: Qwen3 1.7B keeps 90% of the relevant text on average and Granite 91%. Granite finds more of the functions, and is faster on very long, number-heavy logs, which Qwen3 splits into more tokens. Every model fixed all the bugs.
+
+Take Qwen3.5 0.8B if GPU memory is tight. Changing the model restarts the server, and all sessions share the one chosen last.
 
 All sessions share one server. It starts when needed and exits after 30 minutes without a request.
 
@@ -216,14 +223,14 @@ They need their own packages, so reproduce with `uv run --script eval_rerankers.
 
 On the same 161 samples:
 
-| | Jev 1.16 | Jev 1.14 | Granite 4.0 1B (default) |
+| | Jev 1.16 | Jev 1.14 | Qwen3 1.7B (default) |
 |---|---|---|---|
-| Relevant text kept in the top 25% of lines | **98%** | 97% | 91% |
-| Text that can be cut while 90% of the relevant lines survive | **91%** | 85.5% | 73% |
-| Median time | 425 ms | 381 ms | **268 ms** |
-| Slowest | 1,903 ms | 3,378 ms | **475 ms** |
+| Relevant text kept in the top 25% of lines | **98%** | 97% | 90% |
+| Text that can be cut while 90% of the relevant lines survive | **91%** | 85.5% | 69% |
+| Median time | 425 ms | 381 ms | **196 ms** |
+| Slowest | 1,903 ms | 3,378 ms | **444 ms** |
 
-The main difference from Granite is in finding functions (95% against 81%). Jev's times include the network. Reproduce with `uv run eval_jev.py jev-1.16`, which reuses the saved answers ([1.16](bench/results/jev-1.16.json), [1.14](bench/results/jev-1.14.json)). The script takes any System One model OpenCode offers.
+The main difference from Qwen3 1.7B is in finding functions (95% against 75%). Jev's times include the network. Reproduce with `uv run eval_jev.py jev-1.16`, which reuses the saved answers ([1.16](bench/results/jev-1.16.json), [1.14](bench/results/jev-1.14.json)). The script takes any System One model OpenCode offers.
 
 Jev 1.13 Free is not scored: its usage limit stopped the test after 38 of the 161 samples.
 
@@ -267,7 +274,7 @@ Likely ranges are 95%, from resampling the runs of each bug.
 
 **No ranker clearly beats trimming alone.** Against trimming without ranking, Jev 1.14 and Qwen3 1.7B each used 16% fewer new tokens (likely ranges −29% to −1% and −28% to 0%). With eleven rankers tested, results that close to zero could be luck. Granite 4.0 1B used 19% more (−9% to +53%) and Jev 1.16 13% more (−10% to +42%), both within the noise.
 
-**Qwen3 1.7B is the default because of these runs.** It used 29% fewer new tokens than Granite 4.0 1B (−45% to −7%). That is not proof that its ranking is better: the three costly Granite runs above explain much of the gap, the two were compared only after the results were known, and in the earlier runs below the gap was 9% (−24% to +10%), within the noise.
+**Qwen3 1.7B is the default partly because of these runs** ([the other reason is speed](#choose-the-model)). It used 29% fewer new tokens than Granite 4.0 1B (−45% to −7%). That is not proof that its ranking is better: the three costly Granite runs above explain much of the gap, the two were compared only after the results were known, and in the earlier runs below the gap was 9% (−24% to +10%), within the noise.
 
 **The result depends on the coding model.** In [earlier runs](bench/results/omp-runs-savant.json) of the same four bugs with `subq-savant-1.4-free`, every setup used 18% to 37% fewer new tokens, and most also re-read less and made fewer calls. With Qwen3 1.7B, new tokens fell by 26% (−37% to −13%) and re-reads by 19% (−33% to 0%). One bug, the lap glitch, supplied all of the drop in re-reads: without it new tokens fell by 16% and re-reads rose by 9%, because runs without Spotlight sometimes became very long there. DeepSeek V4.1 Flash had no such runs, so measure it with your own model.
 

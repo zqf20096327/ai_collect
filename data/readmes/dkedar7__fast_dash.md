@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://fastdash.app/"><img src="https://storage.googleapis.com/fast_dash/0.1.8/logo.png" alt="Fast Dash" width=300></a>
+  <a href="https://docs.fastdash.app/"><img src="https://storage.googleapis.com/fast_dash/0.1.8/logo.png" alt="Fast Dash" width=300></a>
 </p>
 <p align="center">
     <em>Turn any Python function into a web app with a single decorator ⚡</em>
@@ -205,7 +205,7 @@ The package exports ready-to-use Fast Dash components you can pass directly as `
 | `NumberInput`, `Slider` | input | Numeric with optional bounds |
 | `Switch` | input | Toggle (True / False) |
 | `MultiSelect` | input | Multi-select dropdown |
-| `DateInput`, `DateRange` | input | Single date / date range picker |
+| `DateInput`, `DateRange` | input | Single date / date range picker (`DateRange` passes two ISO date strings) |
 | `DateTimeInput` | input | Date-and-time picker |
 | `ColorInput` | input | Color picker, returns hex |
 | `Upload`, `UploadImage` | input | File / image upload (`Upload` passes a `data:<mime>;base64,...` string) |
@@ -356,7 +356,7 @@ Point an agent at `http://localhost:8080/mcp`. In Claude Code that's
 
 VS Code uses `"servers"` in place of `"mcpServers"`. The [AI agents guide](https://docs.fastdash.app/User%20guide/ai_agents/) has each client's config and a Python client example.
 
-The agent calls **`describe_app()`** to discover the input contract (each input's id, type, default, options, and current value), then **drives** the app with `set_input` / `set_inputs` / `invoke` / `set_form` / `get_invocation` / `list_component_types`. Dash's native `dash://layout` / `dash://components` / `get_dash_component` expose the static component tree. Agent mutations apply to the live browser within ~500 ms (no reload).
+The agent calls **`describe_app()`** to discover the input contract (each input's id, type, default, options, and current value), then **drives** the app with `set_input` / `set_inputs` / `invoke` / `set_form` / `get_invocation` / `list_component_types`. Dash's native `dash://layout` / `dash://components` / `get_dash_component` expose the static component tree. Agent mutations apply to every open tab within ~500 ms (no reload).
 
 ```python
 # From the agent's side, in one call:

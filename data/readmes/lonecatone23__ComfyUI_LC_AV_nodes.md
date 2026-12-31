@@ -6,7 +6,7 @@ Custom nodes for ComfyUI by lonecatone23.
 * **Image companion:** https://github.com/lonecatone23/ComfyUI_LC123_nodes
 * **CivitAI:** lonecatone23
 * **Support:** https://ko-fi.com/lonecatone
-* **Version:** 0.7.34 · **65 nodes**
+* **Version:** 0.7.35 · **65 nodes**
 
 > Small tools that remove friction: frames, soundtrack, metadata, fewer extra packs.
 
@@ -185,7 +185,7 @@ Example workflow: `SR Voice Studio V1.1.3` (MiniMax H3), with a guided tour.
 ### 🛑🚫✋ Read first
 
 - The voice nodes run on MiniMax H3. Whisper (LC Transcribe) and ChatterBox (LC Voice Changer) download on first use.
-- Voices live in `models/voices`. 9 voices come with the pack: Ashley, Bob, Brett, Elderly Woman, Jack, Mei, Narrator (Female), Narrator (Male) and Tara:
+- Voices live in `models/voices`. 7 voices come with the pack: Ashley, Bob, Brett, Jack, Narrator (Female), Narrator (Male) and Tara:
 
 ```
 ComfyUI/
@@ -268,7 +268,7 @@ Minute-long MiniMax H3 videos made in short pieces, one shot at a time, on the s
 - ✋ **The H3 prompt shows the shot's lines.** Make wraps the people, pictures and sound around them when the shot is made (the full prompt is saved in `takes/seg_NNN.json`). Open the shot's **H3 prompt** to read it. One thing is left out quietly: a place's sound line loses any clause about speech ("nobody speaks"), because naming speech makes H3 speak. You see the result in the H3 prompt.
 - **Cast card:** a name, who they are (woman, man, cat, etc.), their look, a headshot (head and hair only), a 👗 outfit picture and a voice.
     - 💡 Use a neutral face on a plain grey background. A card's background, props and expression leak into every shot it's in.
-    - 🎤 **voice**: your own clip, or one of the 9 voices that come with the pack (▶ to listen).
+    - 🎤 **voice**: your own clip, or one of the 7 voices that come with the pack (▶ to listen).
     - 🎴 **RefMod** (optional): its angles replace the headshot and outfit pictures, and its voice fills 🎤 unless the card has its own clip. Put the main piece of clothing first in the 👗 outfit box ("red sundress, ..."): every shot gets "wearing red sundress", which keeps the clothes on.
 - **Outfit card:** a change of clothes, with a simple name ("red cocktail dress"), who wears it, a head-to-toe description and a picture. A state of dress works too ("naked", "topless, black jeans", "wrapped in a white towel"): H3 gets it as written.
 - **Prop card:** an object that matters (a cup, a sign), with its own picture.
@@ -375,7 +375,7 @@ LC Showrunner Library/
 
 **LC H3 Extend (BETA) 🔗** + **LC H3 Extend Join 🔗**
 - The Showrunner's keep-rolling join for any clip: an H3 render, another model's video or a real one. The last 1.6 s of your clip is pinned at the start of the new part, so motion, faces and sound carry straight on.
-- Wire **positive** + **latent** into your sampler, decode, then **LC H3 Extend Join**. It crossfades the seam and takes out H3's color drift.
+- Wire **positive** + **latent** into your sampler, decode, then **LC H3 Extend Join**. It crossfades the seam and takes out H3's color drift. **level_match** turns the new part down when H3 made it louder than your clip.
 - **Finished clip** (already upscaled / interpolated): finish only the new part the same way and wire its **fps** into Join. Your clip is kept exactly as loaded.
     - 💡 Wire **LC Relay VSR Upscale**'s **relay** into Join and Join's **relay** into **LC Save Video**: the upscale never sits in RAM.
 - **max_resolution**: the highest resolution the new part renders at (long side). Join scales it back to your clip's size.

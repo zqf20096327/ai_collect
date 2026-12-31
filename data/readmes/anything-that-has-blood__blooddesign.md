@@ -1,7 +1,7 @@
 # <img src="web/public/icon.svg" height="28" alt=""> blooddesign
 
 [![Checks](https://github.com/anything-that-has-blood/blooddesign/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/anything-that-has-blood/blooddesign/actions/workflows/check.yml)
-[![Blood 0.0.26](https://img.shields.io/badge/Blood-0.0.26-b81937)](https://github.com/anomalyco/blood)
+[![Blood 0.0.28](https://img.shields.io/badge/Blood-0.0.28-b81937)](https://github.com/anomalyco/blood)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 A design tool where you and any AI model work on the same canvas. Ask for a page, then move a layer, change a colour or edit the layout by hand. What an agent draws has the same layers that you draw.

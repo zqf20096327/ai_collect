@@ -95,6 +95,12 @@ Windows 桌面版无需单独安装 Node.js。首次使用先接入一个 RSS/At
 
 源码开发需要 Node.js 24+，具体命令和环境准备放在文档中，不作为普通用户的安装前置条件。
 
+## Server 部署
+
+单用户 Docker 和 Linux 部署、备份迁移说明见 [Server 部署指南](docs/server-deployment.md)。NAS 用户可参考 [NAS 部署指南](docs/nas-deployment.md)。
+
 ## 许可证
 
 代码采用 [MIT License](./LICENSE)。第三方材料与许可证见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。“见字”名称和印章样式仅用于标识本项目官方版本，衍生产品不得暗示官方关联或背书。
+
+

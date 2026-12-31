@@ -23,13 +23,13 @@
 
 ## Features
 
-- **6 Providers & Translation** — Route `openai`, `anthropic`, `gemini`, `openrouter`, `azure_openai`, and `openai_compat` (vLLM, Ollama) with OpenAI ↔ Anthropic translation (`/v1/chat/completions` and `/v1/messages`), `/v1/embeddings` routing, upstream TLS 1.3, incremental SSE streaming, and automatic failover.
-- **MCP Gateway** — Expose upstream Model Context Protocol servers through one JSON-RPC endpoint (`POST /mcp`) with tool prefixing and team allowlists.
+- **Routing and inference** — [15 provider profiles](docs/routing-rules.md), weighted targets, conditional rules, session affinity, [provider discovery](docs/discovery.md), weighted credential pools, per-upstream RPM, automatic failover, TLS and streaming. Chat and Messages support OpenAI ↔ Anthropic translation. Additional [native JSON endpoints](docs/oss-coverage.md#inference-compatibility) include Responses, Rerank, OCR, images and speech.
+- **MCP Gateway** — Discover and use [tools, resources and prompts](docs/mcp-catalog.md) through one JSON-RPC endpoint with server prefixes and team allowlists.
 - **Pluggable Persistence (`sqlite`, `postgres`, `file`)** — Zero-config embedded SQLite (`bloodfrost.db`, 365-day log & rollup retention by default, automatic migration from legacy JSON state), first-class PostgreSQL (`BLOODFROST_DATABASE_URL`), and legacy flat-file fallback (`--storage file`).
 - **Accounts, Passkeys & RBAC** — Argon2id passwords, HttpOnly sessions, WebAuthn passkeys, team invitations, admin impersonation, and team/user isolation.
-- **Virtual Keys, Budgets & Rate Limits** — `bfrost_` keys with instant rotation, expiration, model allowlists, live JSON + SSE token accounting, and request/token/RPM caps (`429`).
-- **Cache, Metrics & Metadata-Only Logging** — Bounded in-memory exact-match cache, unauthenticated Prometheus `/metrics`, and metadata-only request logs (`--zero-log` to enforce metadata-only policy and redact freeform log text).
-- **Embedded Admin Console** — Zero-CDN `/admin` UI for Overview, Models & Providers, Virtual Keys, Teams, Users & Invites, Analytics, Request Logs, Audit Logs, Playground, and Passkeys.
+- **Virtual Keys, Budgets & Rate Limits** — `bfrost_` keys with instant rotation, expiration, model allowlists, live JSON + SSE token accounting, and [rolling and calendar spend, request and token limits](docs/limits.md) for keys, teams and parent customer groups.
+- **Cache, Metrics & Metadata-Only Logging** — Bounded exact-match and [opt-in semantic caching](docs/semantic-cache.md), Prometheus `/metrics`, [OTLP and ClickHouse export](docs/telemetry.md), and metadata-only request logs (`--zero-log` to enforce metadata-only policy and redact freeform log text).
+- **Embedded Admin Console** — Zero-CDN `/admin` UI for Overview, Models & Providers, Virtual Keys, Teams, Users & Invites, Analytics, Request Logs, Audit Logs, Playground with a [versioned prompt library with deployment and rollback](docs/prompts.md), and Passkeys.
 
 ## Performance
 
@@ -129,15 +129,17 @@ Discovery and model pickers list the canonical name once. All names on a route s
 
 When combining existing routes, compare their grants, prices and failover targets first. Granting **any** name on a route allows **all** its names. Remove the duplicate route, add its name to the retained route’s `aliases`, and run `bloodfrost --validate-config gateway.json` before restarting. Keep separate routes for independent policies or pricing. Existing `--models` mappings remain independent. If you use custom authentication or routing plugins, [check their model policies](docs/enterprise-architecture.md#43-hook-signatures--data-types) against `canonical_model` before enabling aliases.
 
+[Self-hosted feature coverage and gaps](docs/oss-coverage.md) · [Command-line client](docs/cli.md) · [Kubernetes and Helm](charts/bloodfrost/README.md)
+
 **Docs:** [Getting Started & Configuration](https://www.bloodfrost.ai/docs/) · [Console & Governance API](docs/console-v2-api.md) · [OpenAPI](docs/openapi.json) · [Enterprise Architecture](docs/enterprise-architecture.md)
 
-**Migrating from Bifrost?** Use `bloodfrost import-bifrost --dry-run` (plus [`tools/extract_bifrost.py`](tools/extract_bifrost.py) for SQLite databases; Python 3.9+, not bundled in release archives) to transfer teams, `sk-bf-*` keys (`Bearer` and `x-bf-vk`), 1-minute RPM limits, usage, and logs into a fresh state directory — see the [Bifrost Migration Guide](https://www.bloodfrost.ai/migrate/bifrost/).
+**Migrating from Bifrost?** Use `bloodfrost import-bifrost --dry-run` (plus [`tools/extract_bifrost.py`](tools/extract_bifrost.py) for SQLite databases; Python 3.9+, not bundled in release archives) to transfer teams, `sk-bf-*` keys (`Bearer` and `x-bf-vk`), [supported rolling and calendar limits](docs/limits.md), usage, and logs into a fresh state directory — see the [Bifrost Migration Guide](https://www.bloodfrost.ai/migrate/bifrost/).
 
 ## Editions
 
 Bloodfrost follows an open-core model: the single-binary gateway in this repository is free under **Apache-2.0**, with commercial self-hosted **Enterprise** and EU-sovereign managed **Cloud** editions layered cleanly on top of the same core.
 
-- **Bloodfrost OSS (`Apache-2.0`)** — Free single-binary gateway with embedded SQLite persistence (optional PostgreSQL or flat-file fallback), 6 providers, OpenAI ↔ Anthropic translation, MCP gateway, multi-user RBAC, passkeys, virtual keys, budgets, exact-match caching, Prometheus metrics, and the embedded `/admin` console.
+- **Bloodfrost OSS (`Apache-2.0`)** — Free single-binary gateway with embedded SQLite persistence (optional PostgreSQL or flat-file fallback), 15 provider profiles, OpenAI ↔ Anthropic translation, MCP gateway, multi-user RBAC, passkeys, virtual keys, rolling and calendar budgets, exact and semantic caching, Prometheus and OTLP metrics, and the embedded `/admin` console.
 - **Bloodfrost Enterprise (`Commercial, Self-Hosted`)** — Commercial plugins compiled into a single native binary for organizations needing OIDC / SAML 2.0 SSO, SCIM 2.0 provisioning & offboarding, organization hierarchies & chargeback budgets, custom RBAC policies, in-flight PII/DLP & prompt guardrails, SIEM/webhook audit exports, multi-node HA clustering, and commercial support.
 - **Bloodfrost Cloud (`Managed EU — Early Access`)** — Managed, EU-sovereign hosting on Hetzner infrastructure in Germany, built on Bloodfrost Enterprise in shared multi-tenant or isolated dedicated deployments.
 

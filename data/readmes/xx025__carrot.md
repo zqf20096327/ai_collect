@@ -602,12 +602,12 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ea1eea1cb44fe0de2d6aaf9e.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://www.xiao-he-ai.com/">小贺AI</a></td>
-        <td>🆕面向中文用户的第三方网页 AI 对话服务，使用站内账号登录，提供付费套餐。</td>
+        <td>面向中文用户的第三方网页 AI 对话服务，使用站内账号登录，提供付费套餐。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/02d87fb5acdd5cc1f45ff52d.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://getoffgridai.co/">Off Grid AI Desktop</a></td>
-        <td>🆕支持 macOS、Windows 和 Linux 的个人 AI 助手，可在设备上运行本地模型，提供对话、文件搜索和语音转写等功能。</td>
+        <td>支持 macOS、Windows 和 Linux 的个人 AI 助手，可在设备上运行本地模型，提供对话、文件搜索和语音转写等功能。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ce3267d3be43cf45dc7c0200.png" alt="" width="32" height="32"></td>
@@ -791,7 +791,7 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/dde35db41c1554b799ddfe1b.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://getconcord.ai/">Concord</a></td>
-        <td>🆕为多个编程智能体提供共享协作空间，可互发消息、认领任务、共享上下文并交接工作，提供开源组件和托管服务。</td>
+        <td>为多个编程智能体提供共享协作空间，可互发消息、认领任务、共享上下文并交接工作，提供开源组件和托管服务。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/664a332c3406e1d7820462bc.png" alt="" width="32" height="32"></td>
@@ -850,7 +850,7 @@
 
 <a name="category-4"></a>
 
-<h2>模型、API 与算力 <sub>(62)</sub></h2>
+<h2>模型、API 与算力 <sub>(63)</sub></h2>
 
 <table>
     <thead>
@@ -936,6 +936,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b4035038d1be9bcf9dbb5a82.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://huggingface.co/spaces/AUST001/ChatGPT">huggingface.co</a></td>
         <td>😄</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ab7eb2853877a4851c9f871b.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://muart.ai/">Muart API</a></td>
+        <td>🆕通过统一 API 和 MCP 接入图像、视频与音频生成模型。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/31f8cbc0894e7e4c0223b4f1.png" alt="" width="32" height="32"></td>
@@ -1065,7 +1070,7 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/3604b30ccd437c73d9780d84.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://bikapi.net/">比克 API（BIKAPI）</a></td>
-        <td>🆕面向办公工具的第三方多模型 API 接入服务，按用量计费，官网提供 WorkBuddy、Cherry Studio 等客户端的接入指导。</td>
+        <td>面向办公工具的第三方多模型 API 接入服务，按用量计费，官网提供 WorkBuddy、Cherry Studio 等客户端的接入指导。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c935d5d2450ac9d2df2e5b9e.png" alt="" width="32" height="32"></td>
@@ -1174,7 +1179,7 @@
 
 <a name="category-5"></a>
 
-<h2>编程与开发工具 <sub>(45)</sub></h2>
+<h2>编程与开发工具 <sub>(50)</sub></h2>
 
 <table>
     <thead>
@@ -1245,6 +1250,31 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2921b615ff35951d5175d7e9.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ideaiai.com/">创想AI</a></td>
         <td>免登录、免费GPT，支持GPT4，支持Midjourney绘图</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b01bc5e408d891f832a33dae.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.bitpont.com/developers/mcp-endpoints/readonly">Bitpont Read-Only MCP</a></td>
+        <td>🆕通过独立只读 MCP 查询网络支持情况、代币信息、流动性和公开行情。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/adee8b07d4417187a56d4e52.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.12hpy.com/zh/free-uptime-monitoring">12happy</a></td>
+        <td>🆕监控网站可用性，通过 MCP 在开发工具中查看和管理监控项。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a3aaf9795ca0899c18045156.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.xdd.ai/">XDD</a></td>
+        <td>🆕在浏览器中创建可探索的三维游戏场景，配置 AI 角色和交互逻辑。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4ef7645ff7ebb8a2d4e64bf5.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://lusor.ai/">Lusor</a></td>
+        <td>🆕让 AI 助手通过 CLI 和 MCP 操作移动设备，进行应用测试和任务自动化。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e16a1dd672d7c3c0a7214ec2.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://logbrew.co/zh-Hans">LogBrew</a></td>
+        <td>🆕归并线上应用错误，关联日志、调用链和发布记录，支持通过 MCP 排查问题。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/63a5fb1e916027a60b1c27bb.png" alt="" width="32" height="32"></td>
@@ -1413,7 +1443,7 @@
 
 <a name="category-6"></a>
 
-<h2>图像、设计与视觉创作 <sub>(47)</sub></h2>
+<h2>图像、设计与视觉创作 <sub>(52)</sub></h2>
 
 <table>
     <thead>
@@ -1511,6 +1541,31 @@
         <td>🔑AI对话、文生图、文字生成PPT</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/30face0953929375e8fb221d.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://thumbspawn.com/">ThumbSpawn</a></td>
+        <td>🆕为 Roblox 游戏制作缩略图，预览手机端小尺寸显示效果。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/557b79602a585d57db8f4f68.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://tatany.app/ai-tattoo-generator">Tatany AI Tattoo Generator</a></td>
+        <td>🆕根据文字、名字或符号生成多种风格的纹身设计稿。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/d3aa1e4df1c94853f9c14388.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://spritemo.com/pixel-art-sprite-sheet-generator">Spritemo Pixel Art Sprite Sheet Generator</a></td>
+        <td>🆕从文字或角色参考图生成像素风格的游戏角色动画精灵表。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/629483e57c5f803f6f2f870c.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://modelfy.art/">Modelfy 3D</a></td>
+        <td>🆕根据图片或文字生成三维模型，支持导出 STL、GLB 和 OBJ 文件。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8d362fc02c4ad2a90a06086c.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://forgegfx.org/">ForgeGFX</a></td>
+        <td>🆕从游戏链接或截图制作 Roblox 缩略图和图标，支持编辑标题和裁切。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/85dc476ec114dceffea62624.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://manye.cc/">漫页AI</a></td>
         <td>🆕把小说正文拆成漫画分镜，按镜头编辑画面和台词，用角色定妆图保持不同页的人物特征一致。</td>
@@ -1588,7 +1643,7 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/7fdbfbe4f3d042247235c2a5.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://kite.new/">Kite</a></td>
-        <td>🆕供团队与 AI 智能体共同编辑的设计画布，支持组件、自动布局和可编辑图层，可与 Figma 交换设计内容。</td>
+        <td>供团队与 AI 智能体共同编辑的设计画布，支持组件、自动布局和可编辑图层，可与 Figma 交换设计内容。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/25f77e3ef568f0d8351bd35e.png" alt="" width="32" height="32"></td>
@@ -1662,7 +1717,7 @@
 
 <a name="category-7"></a>
 
-<h2>音频、视频与数字人 <sub>(45)</sub></h2>
+<h2>音频、视频与数字人 <sub>(51)</sub></h2>
 
 <table>
     <thead>
@@ -1700,74 +1755,19 @@
         <td>🔑3.5模型永久免费。对接官网全部GPTS应用，无需自己再写提示词，一站式AI应用，AI对话，AI绘画，AI音乐，AI视频，一套全搞定！！</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/fe627e1dd349f383f503f8da.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.lobbyclip.com/">LobbyClip</a></td>
-        <td>🆕用两张参考照片生成酒店大堂场景短视频，可选时长、画幅和分辨率并下载 MP4。</td>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/6bf6143751f08dffaff1b709.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://blog.spkx.cn/solutions/ai-short-drama">魔偶AI</a></td>
+        <td>🆕在画布中拆分短剧脚本、设计角色和分镜，生成视频并合成配音。</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e0f0e2f0dcd87da89d6d9b92.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://flow-ai-video.net/">Flow AI Video</a></td>
-        <td>🆕根据文字或参考图片生成 MP4 短片，生成前可查看所需积分。</td>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/7ecb33103d1a12761071df1e.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://whisperweb.art/">Whisper Web</a></td>
+        <td>🆕在线将音视频转为文字，编辑并导出 SRT、VTT 字幕。</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/6ff387d31243f79b47290284.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://clippingai.co/">Clipping AI</a></td>
-        <td>🆕从长视频、播客和直播回放中提取精彩片段，跟随说话人调整画面并生成带字幕的竖屏短视频。</td>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a57ead8e38de8a04022f9a19.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://happywanai.art/">HappyWan</a></td>
+        <td>🆕结合文字、图片和多份参考素材生成视频与同步音频。</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/d3a5d43c9bd030c10a268543.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://lyricvideomaker.app/">LyricVideoMaker</a></td>
-        <td>🆕将歌曲音频转成带时间轴的歌词，逐行校对文字和时间，调整字幕样式后预览并导出歌词视频。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4219403ba9e7a112911956fa.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://vidtidy.cn/">净影 VidTidy</a></td>
-        <td>🆕在线框选并移除视频字幕或遮挡物，修复画面、提取文案，也可对片段进行裁剪、合并和压缩。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/494d8cc0eef35ef976c23dc5.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://aivd.ai/">aivd.ai</a></td>
-        <td>🆕在同一工作台用文字或图片生成视频，选择不同模型制作图像和音频，并通过模板与画布整理创作素材。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0a1c6b774b9fe8cfc203712b.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://img2.video/">Img2 Video</a></td>
-        <td>🆕上传照片并描述希望出现的动作或镜头变化，选择视频模型生成短片，预览后导出 MP4。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/5753cfd61139c719dfb6f384.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://prompts.aigcultra.com/videos">AIGC Ultra Prompt</a></td>
-        <td>🆕浏览图生视频样例，对照起始图和提示词比较不同模型的动作与镜头表现，复制或改写提示词供创作使用。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/eed31548d036cafd3acc2d76.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://mixmorrow.com/zh-cn/">Mixmorrow</a></td>
-        <td>🆕在线 AI 混音与母带处理工作室，可用文字或参考曲设定音色，并提供分轨和人声分离。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/f66ea73e5b17d1fdf05a82b0.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://magichour.ai/">Magic Hour</a></td>
-        <td>🆕面向创作者的在线媒体工作台，提供图像生成、图生视频、口型同步及音频工具。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b536644db6f63019c4134237.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://makeheadbop.pro/">Make Head Bop</a></td>
-        <td>🆕在浏览器中从照片自动裁出头像，按节拍制作摇头动画，并导出视频或循环 GIF。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/33de4bf19c7d0d604bb8e828.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://genjutsu.video/">Genjutsu AI</a></td>
-        <td>🆕用参考图替换视频中的角色、服装或物体，或把原镜头的动作迁移到新角色。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/5586b09b9e4f93bd719d5402.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://live.zyue.wiki/">云播切片</a></td>
-        <td>🆕提供网页和桌面直播录制，支持云端回放、下载、弹幕分析和录制片段整理。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c4b4a2e065f5e0aa494b6690.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://isupervideo.com/">iSuperVideo 创视台</a></td>
-        <td>🆕AI 视频创作工作台，支持通过文字、静态图片和参考素材生成视频镜头。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc
+        <td align="center" width="48"><img src="https://ai55.cc/catal

@@ -12,7 +12,7 @@
 One Go binary. Any model. Four modes. Safety rules written in code, not in a prompt.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.0-C5F23A?labelColor=0E1014" alt="Version 0.3.0">
+  <img src="https://img.shields.io/badge/version-0.4.0-C5F23A?labelColor=0E1014" alt="Version 0.4.0">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0E1014" alt="Windows, macOS and Linux">
   <a href="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml"><img src="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26%2B-0E1014?logo=go&logoColor=white" alt="Go 1.26+"></a>
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/a0566fb4-286e-46f7-91e4-3c19027297ef
 Actilo sees your screen, understands what you ask, and acts: it clicks, types and scrolls while you watch. The model writes one short command per line, and each line runs as soon as it arrives, so the first action starts while the model is still writing. Speak or type a new note at any time to steer. Move the mouse or press Esc twice and it stops.
 
 - **Tiny and self-contained.** A 5 MB Windows installer, an 11 MB macOS app and a 4 MB Linux package. One Go binary, with no Python, Node or Electron runtime on the machine that runs it.
-- **Windows, macOS and Linux.** Native drivers for Windows (UI Automation) and macOS, X11 on Linux, and a Docker sandbox to try it safely.
+- **Windows, macOS and Linux.** Native drivers for Windows (UI Automation) and macOS, Wayland (GNOME and KDE Plasma) and X11 on Linux, and a Docker sandbox to try it safely.
 - **Talk to it.** Spoken replies with an on-device voice that runs on your CPU, and any speech-to-text server for the microphone.
 - **Live conversation.** Talk with Actilo and interrupt it while it works. See [Voice](#voice).
 - **Any model.** OpenAI, Anthropic, Google Gemini, OpenRouter, Vercel AI Gateway, Ollama on your own machine, or the offline demo model.
@@ -111,7 +111,7 @@ Actilo sees your screen, understands what you ask, and acts: it clicks, types an
 | Ubuntu, Debian | `actilo_<version>_amd64.deb` (or `arm64`) | 4 MB |
 | Fedora, RHEL, openSUSE | `actilo_<version>_amd64.rpm` (or `arm64`) | 4 MB |
 
-On first launch Actilo creates `~/.actilo/.env` (`%USERPROFILE%\.actilo\.env` on Windows). Add your model key there, from **Start menu > Actilo settings** on Windows or with `actilo settings`. Every download is listed in `SHA256SUMS`.
+On first launch Actilo creates `~/.actilo/.env` (`%USERPROFILE%\.actilo\.env` on Windows). Add your model key there, from **Start menu > Actilo settings** on Windows or with `actilo settings`. GitHub shows the SHA-256 of every download, and `gh attestation verify <file> --repo HosniBelfeki/actilo` checks that it was built from this repository.
 
 **Docker sandbox** (no Go toolchain, no API key): a virtual desktop plus the dashboard.
 
@@ -129,7 +129,7 @@ actilo doctor
 actilo pilot --mode dry-run
 ```
 
-Or double-click `Start-Actilo.bat` (no console window). Pilot shows two things, both drawn with Microsoft Edge WebView2, which ships with Windows 11:
+With the installer, start Actilo from the Start menu (no console window). Pilot shows two things, both drawn with Microsoft Edge WebView2, which ships with Windows 11:
 
 - **The pill**: a small frosted bar at the top of the screen (Windows acrylic, so your windows stay visible through it). Type or talk, pick the mode, approve or deny risky steps, stop. Drag it by the Actilo mark.
 - **The Lens**: a click-through layer that marks exactly where Actilo is about to act, with a short caption. It is hidden while Actilo is idle.
@@ -165,7 +165,7 @@ flowchart LR
     S["Screen: JPEG on a 0..1000 grid<br/>window title, accessibility tree"] --> P
     P -->|each line as it arrives| G["Mode check + safety gate"]
     D["Decision lane<br/>(can only add approvals)"] --> G
-    G -->|allowed| E["Driver: Windows, macOS, X11, sandbox"]
+    G -->|allowed| E["Driver: Windows, macOS, Wayland, X11, sandbox"]
     G -->|risky| A["Your approval"] --> E
     E -->|screen settles| S
     U -.->|Esc Esc, mouse move| E
@@ -225,7 +225,7 @@ Actilo assumes the screen may try to trick the model. The checks run in code:
 - **Keys stay with their vendor.** A provider only reads its own key variable, so an OpenAI key is never sent to another vendor.
 - **HUD protection.** The local API refuses cross-site browser requests, and `ACTILO_API_TOKEN` adds a token. Docker publishes the HUD on loopback only.
 - **Redaction.** Traces and logs have secrets removed before they reach disk.
-- **Takeover.** Esc twice, the Stop button, or moving the mouse stops the run and releases held keys.
+- **Takeover.** Esc twice, the Stop button, or moving the mouse stops the run and releases held keys. A Wayland desktop does not tell apps where the mouse is, so there you use the Stop button or end the screen sharing.
 
 Details: [docs/SAFETY.md](docs/SAFETY.md). Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
 
@@ -236,7 +236,7 @@ Actilo is the open, local alternative to the computer-use agents that the big AI
 | | **Actilo** | OpenAI Skydive | Perplexity Personal Computer | Claude computer use (Anthropic) | Gemini computer use (Google) | Freefall |
 | --- | --- | --- | --- | --- | --- | --- |
 | What it is | Voice and screen agent for your desktop | Agent inside the ChatGPT desktop app | Agent inside the Perplexity app | Tool in the Claude API: your app runs the actions | Tool in the Gemini API: your app runs the actions | Voice and screen agent |
-| Platforms | Windows 10 and 11; macOS 13 or later (preview); Linux (X11) and a Docker sandbox | macOS 26 or later; Windows 10 (2004) or later | macOS 15 or later; Windows 10 and 11 | Any environment you build | Any environment you build | macOS 14 or later; Windows and Linux in preview |
+| Platforms | Windows 10 and 11; macOS 13 or later (preview); Linux (Wayland on GNOME and KDE Plasma, X11) and a Docker sandbox | macOS 26 or later; Windows 10 (2004) or later | macOS 15 or later; Windows 10 and 11 | Any environment you build | Any environment you build | macOS 14 or later; Windows and Linux in preview |
 | Models | OpenAI, Anthropic, Gemini, OpenRouter, Vercel AI Gateway, Ollama (local) | OpenAI | Perplexity's choice; local models on Apple silicon | Claude | Gemini | OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, local |
 | Download size | 5.3 MB Windows, 11.1 MB macOS, 3.9 MB Linux | Part of the ChatGPT app | Part of the Perplexity app | API, nothing to install | API, nothing to install | 30.9 MB Windows, 146.7 MB macOS, 77.6 MB Linux (includes on-device speech models) |
 | Source code | Open, MIT | Closed | Closed | Closed (API) | Closed (API) | Open, MIT |
@@ -351,7 +351,7 @@ internal/egress   Host allowlist for model traffic
 internal/redact   Secret redaction for traces and logs
 internal/routine  Saved, replayable step lists
 internal/readiness  doctor checks
-internal/driver   Windows (UIA), macOS, X11 and sandbox drivers
+internal/driver   Windows (UIA), macOS, Wayland, X11 and sandbox drivers
 internal/hud      Dashboard, REST, SSE and WebSocket API (serves the UI)
 internal/desktop  Windows pill and Lens layer (WebView2, acrylic, click-through)
 ui                TypeScript source of the pill, Lens and dashboard
@@ -370,13 +370,13 @@ brand             Logo, icons and brand guide
 - Zoom into a part of the screen, more than one monitor, and window switching.
 - A public computer-use benchmark (such as OSWorld) with several models, with the method, traces and results published here.
 - A native macOS pill and global hotkeys on macOS.
-- Wayland support on Linux.
+- The native pill and global hotkeys on Linux, and more than one monitor on Wayland.
 
 Ideas and votes are welcome in [issues](https://github.com/HosniBelfeki/actilo/issues).
 
 ## Contributing
 
-Pull requests are welcome: drivers (a native macOS pill, Wayland), providers, safety rules, instant shortcuts in more languages, and SDK improvements. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Pull requests are welcome: drivers (a native pill on macOS and Linux), providers, safety rules, instant shortcuts in more languages, and SDK improvements. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

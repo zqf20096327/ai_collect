@@ -92,4 +92,4 @@ IMAGE_OWNER=firice docker compose -f docker-compose.ghcr.yml up -d
 
 ## 许可证
 
-MIT License，可自由使用、修改、商用，保留版权声明即可。详见 [LICENSE](LICENSE)。
+MITNC-1.1（MIT + No Capture）源码可用条款，不属于 OSI 开源许可证。详见 [LICENSE](LICENSE)。

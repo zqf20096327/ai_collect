@@ -37,9 +37,9 @@ Install Proofline, run `proofline skill`, and use it to profile my workload on C
 diagnose the bottleneck, and produce a verified PyTorch patch or kernel before running on GPU.
 ```
 
-- **Progressive disclosure via CLI (`proofline skill`)**: 32 focused Markdown playbooks ship inside the package (`proofline skill --list`). Agents pull only the exact workflow they need (`compile`, `fit`, `paired`, `forge`, `microkernel`, `locate-error`) without loading a giant manual into context.
-- **Native MCP server (`proofline mcp`)**: exposes **21 JSON-RPC tools** sharing the exact same C++23 engine and Dual-IR contracts as the CLI and Python SDK ([MCP guide](docs/mcp.md)).
-- **Machine-first output**: every command supports `--json`, deterministic revision hashes (`semantic_revision`, `binding_revision`, `constraint_revision`), and zero-GPU CI exit gates (`--fail-on-regression`).
+- **Progressive disclosure via CLI (`proofline skill`)**: 33 focused Markdown playbooks ship inside the package (`proofline skill --list`). Agents pull only the exact workflow they need (`compile`, `verify`, `fit`, `paired`, `forge`, `microkernel`, `locate-error`) without loading a giant manual into context.
+- **Native MCP server (`proofline mcp`)**: exposes **22 JSON-RPC tools** sharing the exact same C++23 engine and Dual-IR contracts as the CLI and Python SDK ([MCP guide](docs/mcp.md)).
+- **Machine-first output**: check each command’s `--help` for JSON support. Revision fields depend on the query. `diff` and `bench` support regression gates; `mcp` speaks JSON-RPC over stdio.
 
 ## Core Capabilities
 
@@ -48,7 +48,7 @@ diagnose the bottleneck, and produce a verified PyTorch patch or kernel before r
     <td width="33%" valign="top">
       <a href="docs/source-deployment.md"><img src="docs/assets/readme/card-01-compiler.svg" alt="Source-to-Patch Compiler" width="100%"></a><br>
       <b>01 · Source-to-Patch Compiler</b><br>
-      Static Python AST → C++23 IR → editable <code>.py</code> + <code>git apply</code> patch. <b>6.8× faster</b> than <code>torch.compile</code> on Cora (<b>−97.8%</b> peak scratch), zero PyTorch at compile time.
+      Static Python AST → C++23 IR → editable <code>.py</code> + <code>git apply</code> patch. <b>6.8× faster</b> than <code>torch.compile</code> on Cora (<b>−97.8%</b> peak scratch), no model import during static compilation.
     </td>
     <td width="33%" valign="top">
       <a href="docs/dual-ir.md"><img src="docs/assets/readme/card-02-dual-ir.svg" alt="Unified Dual-IR Engine" width="100%"></a><br>
@@ -70,7 +70,7 @@ diagnose the bottleneck, and produce a verified PyTorch patch or kernel before r
     <td width="33%" valign="top">
       <a href="docs/forge.md"><img src="docs/assets/readme/card-05-microkernel.svg" alt="Cross-Vendor Micro-Kernel Squeeze" width="100%"></a><br>
       <b>05 · Cross-Vendor Micro-Kernel Squeeze</b><br>
-      Fragment ownership contracts, async rings, static <code>.cu/.hip/.metal/.py</code> audits, and certified 0-SFU Estrin FMA offload across NVIDIA <code>sm70..sm120</code>, AMD <code>cdna3/4</code>, Apple Metal, TPU &amp; Ascend.
+      Fragment ownership contracts, async rings, static <code>.cu/.hip/.metal/.py</code> audits, and CPU grid-tested Estrin FMA candidates. Cross-vendor planning includes TPU &amp; Ascend; native emitters target CUDA/HIP/Metal/Triton.
     </td>
     <td width="33%" valign="top">
       <a href="docs/evidence.md"><img src="docs/assets/readme/card-06-verify.svg" alt="PTX Audit, Error Locator and Paired Bench" width="100%"></a><br>
@@ -113,11 +113,16 @@ proofline fit deepseek-v3 --gpu 8xb200 --quant fp8 --compare-gpus 8xh200,8xb200,
 ```text
 [Fit] DeepSeek-V3-671B on 8xB200 (FP8/KV-FP8, L0=4096, gen=512, SLO: TTFT<=1000ms, TPOT<=50ms)
   VRAM weights=624.94 GiB | KV/seq=154.41 MiB | TP=8 DP=1 | fits=True | mode=colocated
-  Goodput=152649.7 out tok/s | Cost=$0.0801/1M out tok (MI355X $0.0670 · H200 $0.1190)
-  vLLM: vllm serve deepseek-v3 --tensor-parallel-size 8 --max-model-len 4608 --quantization fp8 --enable-expert-parallel
+  ...
 ```
 
-**2. Optimize a Python project statically into an editable patch (no PyTorch or GPU needed):**
+Abridged model estimate, not a benchmark. Rerun with `--json` for the full
+`launch_configs.vllm` template. Supply a real model path or ID before use.
+
+**2. Optimize a Python project statically into an editable patch:**
+
+Run these examples from a checkout containing `examples/`. Standard installation
+requires PyTorch. Static source compilation does not import the model or need a GPU.
 
 ```bash
 proofline source optimize examples/source_ir --entry Projection --input x=256,16:fp32 \
@@ -130,11 +135,26 @@ git apply --check --directory=examples build/opt.patch
 ```bash
 proofline forge microkernel stick_breaking \
   --compare-gpus a100,rtx5090_measured,h100,b200,mi300x,mi355x,apple_m4_pro_measured --dtype bf16
-proofline forge audit-kernel path/to/kernel.cu --gpu rtx5090_measured --dtype bf16
+mkdir -p build
+proofline forge scaffold gemm --backend cuda --gpu rtx5090_measured --dtype bf16 \
+  --m 256 --n 64 --k 1024 --out build/kernel.cu
+proofline forge audit-kernel build/kernel.cu --gpu rtx5090_measured --dtype bf16 \
+  --family gemm --batch 1 --heads 1 --q-len 256 --kv-len 64 --head-dim 1024
 proofline skill microkernel
 ```
 
-**4. Compile a PyTorch module with guarded Triton/CUDA kernels or replay Dual-IR in Python:**
+This generates and statically audits CUDA source; it does not run it.
+
+**4. Replay Dual-IR in Python:**
+
+Generate both files. This example uses the two-input `Projection(x, weight)`,
+not the single-input model from step 2.
+
+```bash
+mkdir -p build
+proofline source compile examples/physical/model.py -o build/projection.json
+proofline constraints --gpu h100 -o build/target.json
+```
 
 ```python
 from pathlib import Path
@@ -147,6 +167,7 @@ check = engine.check(model).payload()
 tile = engine.schedule(model, family="gemm", region=0)
 squeeze = engine.forge(model, action="microkernel", region=0)
 assert check["semantic_revision"] == tile["semantic_revision"] == squeeze["semantic_revision"]
+print(tile["region"]["dimensions"])
 ```
 
 ## Command, Skill & MCP Index
@@ -155,12 +176,12 @@ All 26 CLI subcommands (`proofline <verb>` or `python -m proofline <verb>`) and 
 
 | Workflow | CLI Commands | Key Capabilities & Guides |
 | --- | --- | --- |
-| **Agent & Config** | `skill`, `config`, `constraints`, `solve`, `mcp` | 32 bundled task skills, TOML/JSON overlays ([config](docs/configuration.md)), custom cost programs ([program](docs/program.md)), [Constraint IR](docs/constraint-ir.md), [21 MCP tools](docs/mcp.md) |
+| **Agent & Config** | `skill`, `config`, `constraints`, `solve`, `mcp` | 33 bundled task skills, TOML/JSON overlays ([config](docs/configuration.md)), custom cost programs ([program](docs/program.md)), [Constraint IR](docs/constraint-ir.md), [22 MCP tools](docs/mcp.md) |
 | **Static & Live Source Compiler** | `source`, `compile`, `pareto` | Static Python AST → tensor SSA → editable project & `git apply` patch ([source-ir](docs/source-ir.md), [deployment](docs/source-deployment.md)), guarded Triton/CUDA autograd & checkpoint exports ([source-export](docs/source-export.md)), [Dual-IR replay](docs/dual-ir.md) |
 | **Workload & Fleet Sizing** | `check`, `fit`, `diff`, `plan`, `cluster` | PyTorch / HF `config.json` / `.safetensors` / `.gguf` / `.onnx`, MLA/MoE/VLM, LoRA/GRPO/Diffusion, 1k–10k GPU NVL72/Clos ETTR & PD-disaggregated serving, offline `--html` reports, [CPU CI gate](.github/actions/proofline-gate/action.yml) |
-| **Algorithmic & Fusion Discovery** | `discover`, `blueprint`, `optimize`, `schedule` | DAG-aware Tensor E-Graph, exact Shearer/HBL multi-level I/O bounds, semiring/Blelloch/SSD dual, joint fwd+bwd fusion & rematerialization, 32-bank SMEM CuTe XOR swizzle, [GEMM/Attention/MoE/Reduction schedules](docs/scheduling.md) |
-| **Kernel Forge & AutoOpt** | `forge`, `autoopt`, `autoloop` | 6 launch regimes, AST-verified Triton/CUDA scaffolds, FX lowering, cross-vendor `microkernel` squeeze + certified 0-SFU Estrin FMA offload, static `audit-kernel` ([forge guide](docs/forge.md)), LOO-calibrated optimization loops |
-| **Verification & Calibration** | `verify-ptx`, `lint-triton`, `locate-error`, `gap`, `bench`, `calibrate` | PTX/Triton HB barrier & Z3 `int32`/TMA audit, causal FP32 error localization, Chrome trace/NCU/SASS/Inductor reconciliation, L2-flushed paired 95% CI bench, 15s live hardware calibration |
+| **Algorithmic & Fusion Discovery** | `discover`, `blueprint`, `optimize`, `schedule` | [Bounded joint DAG search](docs/discovery.md), [finite rollback protocols](docs/protocols.md), exact Shearer/HBL multi-level I/O bounds, semiring/Blelloch/SSD dual, joint fwd+bwd fusion & rematerialization, 32-bank SMEM CuTe XOR swizzle, [GEMM/Attention/MoE/Reduction schedules](docs/scheduling.md) |
+| **Kernel Forge & AutoOpt** | `forge`, `autoopt`, `autoloop` | 6 launch regimes, AST-verified Triton/CUDA scaffolds, FX lowering, cross-vendor `microkernel` squeeze + grid-tested 0-SFU Estrin FMA offload, static `audit-kernel` ([forge guide](docs/forge.md)), LOO-calibrated optimization loops |
+| **Verification & Calibration** | `verify`, `verify-ptx`, `lint-triton`, `locate-error`, `gap`, `bench`, `calibrate` | Unified model/FX/ops/`pcc-v1` equivalence oracle (values, backward grads, strides, aliasing, multi-call state), PTX/Triton HB barrier & Z3 `int32`/TMA audit, causal FP32 error localization, Chrome trace/NCU/SASS/Inductor reconciliation, L2-flushed paired 95% CI bench, 15s live hardware calibration |
 
 ## Hardware Presets & Model Scope
 

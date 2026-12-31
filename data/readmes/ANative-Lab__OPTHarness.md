@@ -8,10 +8,6 @@
     <a href="docs/SDK.md">SDK Reference</a> ·
     <a href="examples/">Examples</a>
   </p>
-  <p>
-    <a href="README.md"><img src="docs/lang-en-active.svg" alt="English" height="30"></a>
-    <a href="README.zh-CN.md"><img src="docs/lang-zh.svg" alt="中文" height="30"></a>
-  </p>
 </div>
 
 ## What is OPTHarness
@@ -96,14 +92,14 @@ The client appends `/chat/completions` to `OPTHARNESS_BASE_URL`. Set `OPTHARNESS
 
 In YAML, `model: openai_chat` selects the communication protocol. The `execution` field selects a harness execution strategy such as `self_debug`. Neither field fixes the LLM provider or model ID.
 
-The [model catalog](src/optharness/models/catalog.py) looks up keys by **exact model ID**. Set the corresponding variable for each model you use.
+The [model catalog](src/optharness/models/catalog.py) looks up credentials by **exact model ID** and supports optional per-family base URL overrides (falling back to `OPTHARNESS_BASE_URL`).
 
-| Model ID | Environment variable |
-| --- | --- |
-| `claude-sonnet-5` | `OPTHARNESS_CLAUDE_API_KEY` |
-| `gemini-3.8-flash` | `OPTHARNESS_GEMINI_API_KEY` |
-| `gpt-6.1-sol` | `OPTHARNESS_CODEX_API_KEY` |
-| All other IDs, including the GLM example | `OPTHARNESS_API_KEY` |
+| Model ID | API key variable | Optional base URL override |
+| --- | --- | --- |
+| `claude-sonnet-5` | `OPTHARNESS_CLAUDE_API_KEY` | `OPTHARNESS_CLAUDE_BASE_URL` |
+| `gemini-3.8-flash` | `OPTHARNESS_GEMINI_API_KEY` | `OPTHARNESS_GEMINI_BASE_URL` |
+| `gpt-6.1-sol` | `OPTHARNESS_CODEX_API_KEY` | `OPTHARNESS_CODEX_BASE_URL` |
+| All other IDs (including custom or local models) | `OPTHARNESS_API_KEY` | `OPTHARNESS_BASE_URL` |
 
 For local development, you can also put these values in a root-level `.env` file using [.env.example](.env.example) as a reference. Keep each assignment on its own line and put comments on separate lines. The editable CLI reads this file and gives existing environment variables priority. **The exported wheel reads process environment variables.** Export them in the application environment or pass `base_url` and `api_key` explicitly to the client.
 
@@ -453,8 +449,7 @@ OPTHarness/
 ├── runs/                     Local experiment databases, logs, and saved YAML
 ├── .env.example              Model and API configuration template
 ├── pyproject.toml            Package metadata, dependencies, and CLI entry point
-├── README.md                 Setup instructions and usage examples
-└── README.zh-CN.md           Simplified Chinese guide
+└── README.md                 Setup instructions and usage examples
 ```
 
 Generated directories such as `dist/sdk/` and `runs/` may be absent in a fresh clone. The trees omit virtual environments, caches, and Git metadata.

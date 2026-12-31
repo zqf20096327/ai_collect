@@ -46,6 +46,17 @@ the shared c-core login helper). Then the v2 multi-session protocol:
 
 Server side: `backend/src/api/ws/handlers/BridgeHandler.ts`.
 
+## Command log
+
+Every command, file access and typed input the backend sends is logged on the
+machine itself: shortened on stderr (terminal / `journalctl --user -u todoforai-bridge`),
+whole in `~/.todoforai/logs/commands.log` (0600, rotated at 20 MB). Always on; the
+backend cannot turn it off. Typed input is logged by size only (it may be a
+password), tool-scan probe commands as the base64 catalog they arrive in. Not logged:
+preview traffic to local ports and adb relay data. Commands are not redacted, so inline secrets end up in the log. A command
+running as the same user can edit the file; send the journal off the machine if you
+need proof that survives that.
+
 ## Layout
 
 | File                  | Purpose                                              |
@@ -256,11 +267,13 @@ GNU/BSD/macOS userspace; no extra installation needed.
 
 ## Notes
 
-- The bridge keeps 12 single-use PTYs ready by default. Set `BRIDGE_SPARES`
-  to 0–12 before startup (0 disables prewarming). A background worker refills
-  the pool; an empty pool starts a fresh shell immediately. Only an explicit
+- The bridge starts with no spare shells. The first RUN starts a fresh shell
+  and a background worker fills a pool of 10 single-use PTYs for the next ones;
+  after 10 minutes without a RUN the pool drops back to 0. Set `BRIDGE_SPARES`
+  to 0–10 before startup to lower the cap (0 disables prewarming). An empty
+  pool starts a fresh shell immediately. Only an explicit
   `sessionId` can address an existing session. A single shell probes readiness
-  at startup and after a failed launch. Retries wait 1, 2, 4, 8, 16, 30 and
+  on first use and after a failed launch. Retries wait 1, 2, 4, 8, 16, 30 and
   then 60 seconds; a ready prompt restores parallel refill.
 
 - POSIX: if staging a command fails because the temp filesystem is full or

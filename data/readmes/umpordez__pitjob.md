@@ -44,24 +44,21 @@ to fix it.
 ### Without Node.js
 
 Each release has an executable, with everything inside but
-PostgreSQL:
+PostgreSQL.
 
-| System | File |
-|---|---|
-| Windows | [pitjob-windows-x64.zip](https://github.com/umpordez/pitjob/releases/latest/download/pitjob-windows-x64.zip) |
-| Mac with an Apple chip | [pitjob-macos-arm64.tar.gz](https://github.com/umpordez/pitjob/releases/latest/download/pitjob-macos-arm64.tar.gz) |
-| Mac with an Intel chip | [pitjob-macos-x64.tar.gz](https://github.com/umpordez/pitjob/releases/latest/download/pitjob-macos-x64.tar.gz) |
-| Linux, Intel or AMD | [pitjob-linux-x64.tar.gz](https://github.com/umpordez/pitjob/releases/latest/download/pitjob-linux-x64.tar.gz) |
-| Linux, ARM | [pitjob-linux-arm64.tar.gz](https://github.com/umpordez/pitjob/releases/latest/download/pitjob-linux-arm64.tar.gz) |
-
-The executables are not signed, so the system does not know who made
-them. On Windows, "More info" and "Run anyway". On a Mac, get it by the
-terminal, which does not ask:
+On a Mac or Linux, this gets the one for your system:
 
 ```bash
-curl -L https://github.com/umpordez/pitjob/releases/latest/download/pitjob-macos-arm64.tar.gz | tar xz
+curl -fsSL https://raw.githubusercontent.com/umpordez/pitjob/main/get.sh | sh
 ./pitjob
 ```
+
+On Windows, get
+[pitjob-windows-x64.zip](https://github.com/umpordez/pitjob/releases/latest/download/pitjob-windows-x64.zip).
+It is not signed, so Windows asks: "More info" and "Run anyway".
+
+The files of every system are in the
+[latest release](https://github.com/umpordez/pitjob/releases/latest).
 
 A small Linux may lack one library, and says `libatomic.so.1`:
 `sudo apt install libatomic1`.
@@ -201,6 +198,16 @@ The app speaks English, Portuguese and Spanish. The postings stay in
 the language they were written in, but what the AI tells you about
 them comes in yours.
 
+## See what it does
+
+Turn on dev mode in Settings and the menu gets an Audit page: every
+request to a site and every question to an AI, with what was sent, what
+came back, how long it took and the tokens. Your keys are taken out
+before anything is saved, and it all stays in your database. With dev
+mode off, nothing new is saved.
+
+![Audit: each request and each question to an AI, one of them open](doc/img/audit.jpg)
+
 ## Your data
 
 pitjob listens only on `127.0.0.1`. What leaves your computer is the
@@ -251,8 +258,9 @@ npm run check                   # before a pull request
 TypeScript from end to end: Express and Knex on the server, React and
 Tailwind in the browser. `npm test` needs PostgreSQL and uses the
 database `pitjob_test` (or `TEST_DATABASE_URL`); the tests never call
-an AI or a job site. [AGENTS.md](./AGENTS.md) has the rules, the API
-and short recipes to add a job site, an AI, a field or a page.
+an AI or a job site.
+
+Want to help? Start at [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ### How it is made
 
@@ -274,26 +282,40 @@ package.json            what npm publishes, and the commands of both parts
 server/package.json     what the server uses
 server/vite.config.ts   puts the server and all it uses in one file
 server/bin/pitjob.cjs   what npm runs: checks Node, opens cli.ts
+server/bin/build.mjs    makes the executables: launcher.cjs opens them,
+                        executable/ has a class for each system
 server/cli.ts           commands, options, start up
 server/apps/api/        the site: Express, routes (zod), the assistant
 server/apps/jobhunter/  the searches, behind a small HTTP API
-server/apps/mcp/        the same tools, for the person's AI app; tunnel
+server/apps/mcp/        the same commands, for the person's AI app; tunnel
 server/apps/console/    the terminal: wizard, hunt, status, doctor
 server/apps/shared/     who gets in, request log, errors, what starts
                         the apps
-server/core/            env, config, db, tools, scoring
+server/core/            db, env, config, audit, errors, log, and
+                        *-client.ts: how one app asks another
+server/core/jobs/       what is done with a job: apply, replies
+server/core/parser/     reads a posting: facts, deadline, country.
+                        words/ has the words it looks for, as lists
+server/core/scoring/    how good a job is: match, before any AI, grade,
+                        from the ratings of the AI, and heat
+server/core/sayk/       interviews and trainings to practice in SayK
 server/core/models/     the only place with queries (Knex)
 server/core/ai/         index.ts picks the AI: engines/ has one file per
-                        AI, web-search/ is for the ones that need it
-server/core/job-sources/  where jobs come from: sites/ has one file per
-                        job site, boards/ one per hiring system
-server/core/web/        reads pages: addresses, HTTP, text, postings
+                        AI, web-search/ is for the ones that need it,
+                        commands/ is what they can do here
+server/core/crawler/    reads the pages of other sites: addresses,
+                        HTTP, text, postings, who is hiring and how
+                        they interview.
+                        job-sources/ is where jobs come from: sites/ has
+                        one file per job site, boards/ one per hiring
+                        system
 server/core/prompts/    what the AIs are told: texts/ has the words, one
                         .txt each, and the .ts their values and answers
-server/shared/          types, constants and zod of both sides
 server/migrations/      NNNN-x.sql, run once each, in name order, on
                         start
 server/tests/           node:test, with PostgreSQL
+shared/                 what the server and the UI both use: types,
+                        constants, and parser/, the text functions
 ui/web/                 the UI, with its own package.json
 ui/web/src/             app.tsx, pages/, hooks/use-*.ts, components/
 ui/web/src/i18n/locales/  every text of the UI

@@ -261,6 +261,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [CallMeMCP](https://github.com/radres/call-me) 🟢 💰 — Hosted MCP server that lets a coding agent ring the developer's iPhone, ask a question aloud and get the spoken answer back as text; the iPhone app needs a paid subscription.
 - [Cape](https://cape.so/) 🆓 💰 — Mac design canvas with an MCP server that lets coding agents inspect and edit HTML and CSS frames alongside the designer.
 - [ClickHouse Loom](https://github.com/ClickHouse/loom) 🟢 🏠 — Self-hosted MCP server for coding-agent memory linked to code: a lesson follows a renamed symbol and is flagged when that code changes, next to a code index and document search.
+- [EazyReader](https://eazyreader.ai) 🆓 — Hosted MCP server that lets a coding agent show Markdown in a reading view, make an Open in EazyReader link, or publish an unlisted link that expires.
 - [FastMCP](https://github.com/PrefectHQ/fastmcp) 🟢 — Pythonic MCP server framework.
 - [Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server) 🟢 🆓 💰 — MCP server that lets coding agents search the web and scrape docs pages to Markdown, with a hosted endpoint that works without an API key.
 - [Keenable MCP](https://github.com/keenableai/keenable-mcp) 🟢 🆓 💰 — Hosted MCP server that lets coding agents search the web and fetch docs pages as clean Markdown, with 100K free requests a month on a `KEENABLE_API_KEY`.
@@ -307,6 +308,7 @@ Frontier and open-weight models with strong code performance.
 - [CLAUDE.md convention](https://code.claude.com/docs/en/memory) — Project-level instructions for Claude Code.
 - [claude-limit-saver](https://github.com/aaqilmohamedkt/claude-limit-saver) 🟢 🆓 — Zero-dependency Rust CLI that locally compresses prompts and context, estimates tokens, dedupes logs, compacts JSON, and summarizes long Claude chats to stretch usage limits.
 - [Clogmeter](https://clogmeter.vercel.app) 🆓 💰 — Browser-only AGENTS.md / CLAUDE.md / Cursor rules / skills inspector: token weight, duplicate and conflict detection, trimmed export.
+- [Coding with Agents: TDD Prompt Generator](https://codingwithagents.io/tools/agents/tdd-prompt/) 🆓 — Browser-based builder that turns acceptance criteria and a test command into a test-first prompt for a coding assistant.
 - [Cursor Rules](https://cursor.com/docs/context/rules) — Cursor's rules format (also adopted by other tools).
 - [DSH Explore](https://dshapp.ai/) 🆓 — DeepSeek Harness plugin for trying interactive examples in the sidebar and drafting coding prompts that retain the original source.
 - [FewerOC](https://github.com/RUBRIC2013/FewerOC) 🆓 — Free, non-open-source OpenCode V2 plugin that deterministically trims redundant old tool results before each request and keeps digest-verified recovery handles to restore omitted content.
@@ -322,6 +324,7 @@ Frontier and open-weight models with strong code performance.
 
 ## Learning Resources
 
+- [AI Coding CLI Limits & Breaking Changes](https://lidnight.app/en/intel/ai-coding-cli-limits.html) 🆓 — Primary-source reference tracking official versions, default models, and rate or context limits for Claude Code, OpenAI Codex CLI, GitHub Copilot CLI, Gemini CLI, and OpenCode.
 - [AIHOT Coding Model Leaderboard](https://aihot.news/leaderboard/category/coding) 🆓 — Chinese-language comparison of coding models using published third-party benchmark results for software engineering and terminal tasks.
 - [Anthropic's Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — Patterns for production agents.
 - [Codex_King](https://github.com/lsszz2100/Codex_King) 🟢 🆓 — Korean 100-chapter guide from Codex CLI setup to a one-person SaaS, covering config.toml, AGENTS.md, MCP, Skills, Hooks and the SDK.

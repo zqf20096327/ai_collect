@@ -15,8 +15,12 @@ Welcome to the official code repository for "[DuQuant: Distributing Outliers via
 
 🔍 For more details, please refer to the project page: [https://duquant.github.io/](https://duquant.github.io/).
 
+Branches: [`main`](https://github.com/Hsu1023/DuQuant/tree/main) (LLMs) · [`video-quantization`](https://github.com/Hsu1023/DuQuant/tree/video-quantization) (MiniMax H3 and Wan2.2) · [`legacy`](https://github.com/Hsu1023/DuQuant/tree/legacy) (pre-refactor LLMs)
+
 
 ## 📰 News
+* [2026/12/30] 🎬 We release DuQuant W4A4 video quantization for MiniMax H3 and Wan2.2-T2V-A14B! See [Video generation quantization](#video-generation-quantization), the [technical report](reports/DuQuant-Video.pdf), and [`video-quantization`](https://github.com/Hsu1023/DuQuant/tree/video-quantization).
+* [2026/12/30] 🛠️ We refactor the LLM codebase with [nanolize](https://github.com/NVlabs/nanolize) (**33.7%** fewer lines across 38 core files)! See [Codebase refactoring](#codebase-refactoring) and [`legacy`](https://github.com/Hsu1023/DuQuant/tree/legacy).
 * [2026/11/25] ⚡ We release real INT4 CUDA inference backends for DuQuant on Ampere (A100/A40), Ada (RTX 4090) and Hopper (GH200): W4A4KV4 with packed INT4 weights and KV cache, up to **2.68×** end-to-end speedup and **~70%** lower peak memory on LLaMA-2-7B! See [Ampere](#ampere-int4-inference), [Ada](#ada-int4-inference) and [Hopper](#hopper-int4-inference).
 * [2026/04/21] 🚀 We Release [DuQuant++](https://github.com/Hsu1023/DuQuant-v2) for MXFP4 quantization!
 * [2024/09/26] 🌟 Our DuQuant paper has been accepted for a Oral presentation at NeurIPS 2024 (only top 1% out of 15,671 submissions)! 🎉 Cheers!
@@ -31,6 +35,22 @@ Welcome to the official code repository for "[DuQuant: Distributing Outliers via
 - DuQuant proposes to use **Rotation transformation** and **Permutation transformation** to effectively eliminate both massive and normal outliers.
 - DuQuant establishs new **state-of-the-art** baselines for 4-bit weight-activation quantization across various model types and downstream tasks.
 
+
+## Video generation quantization
+
+We extend DuQuant W4A4 with 15-epoch block reconstruction to [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and [Wan2.2-T2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B). On MiniMax H3, we repack the four tensor-parallel shards for `TP=1` inference, quantize 610 linear layers (260 in the DiT and 350 in the text encoder), and fuse the DiT MLP gate. On Wan2.2, we quantize 800 linear layers across the high- and low-noise 14B experts.
+
+| Model | Method | Weights ↓ | End-to-end time ↓ | Peak GPU memory ↓ | VBench ↑ |
+|---|---|---:|---:|---:|---:|
+| MiniMax H3 | BF16 + Flash | 61.73 GiB | 480.94 s | 15.13 GiB | 68.11 |
+| | DuQuant W4A4 + Sage2 | 15.70 GiB (**3.93×**) | 346.67 s (**1.39×**) | 39.38 GiB | 66.06 |
+| Wan2.2-T2V-A14B | BF16 + Flash | 26.62 GiB | 2066.26 s | 42.33 GiB | 93.96 / 66.17 / 68.59 |
+| | DuQuant W4A4 + Flash | 7.48 GiB (**3.56×**) | 2003.32 s | 22.75 GiB (**−46.2%**) | 94.27 / 64.68 / 68.47 |
+| | DuQuant W4A4 + Sage2 | 7.48 GiB (**3.56×**) | 1816.07 s (**1.14×**) | 22.75 GiB (**−46.2%**) | 94.17 / 64.60 / 68.70 |
+
+Measured on NVIDIA RTX A6000 (48 GiB) GPUs at `TP=1` with FlashAttention (Flash) or SageAttention2 (Sage2). Latency and peak allocated memory are medians per video. On H3, BF16 uses layerwise CPU offload while the 260 quantized DiT layers stay on the GPU during denoising, and all Wan2.2 runs use model CPU offload with Weights counting one active expert. H3 reports the unweighted mean of eight VBench dimensions across 72 to 93 video subsets from 251 prompts, and Wan2.2 reports subject consistency (72 videos) plus aesthetic and imaging quality (93 videos) from 165 prompts. MiniMax H3 weights use the [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/LICENSE).
+
+[Technical report](reports/DuQuant-Video.pdf) · [Video quantization branch](https://github.com/Hsu1023/DuQuant/tree/video-quantization).
 
 
 ## Ada INT4 inference
@@ -101,6 +121,18 @@ Quantization formats and scoring are matched; transform-learning procedures and 
 
 Both new DuQuant exports on both models match the independent integer reference exactly on 32 full-model likelihood requests. This checks the prefill path; [cached-decode rounding diagnostics](duquant_cuda/CALIBRATED.md#kv-modes) are reported separately. Full results and paired-bootstrap intervals: [experiment report](benchmarks/duquant_reconstruction_comparison.md). Reproduction: [CUDA backend](duquant_cuda/README.md), [LLaMA-2](benchmarks/llama_reconstruct/README.md), [Qwen3](benchmarks/qwen3_compare/duquant_reconstruct/README.md).
 
+## Codebase refactoring
+
+We refactor the Python LLM modules with [nanolize](https://github.com/NVlabs/nanolize). We retain all 58 original `main.py` CLI options (adding `--seqlen`, `--calib-text`, and `--eval-text`), all 272 original public callable names, and byte-identical copies of the 6 CUDA `.cu` and `.cuh` files and 2 standalone Triton kernel modules (`kv4.py` and `lwc_quant.py`).
+
+| Core files | Tokens ↓ | Lines of code ↓ |
+|---|---:|---:|
+| 30 Python files | 62,336 → 43,562 (**−30.1%**) | 6,863 → 4,042 (**−41.1%**) |
+| 8 preserved kernel files (6 CUDA, 2 Triton) | 23,410 (unchanged) | 1,510 (unchanged) |
+| **38 files in total** | 85,746 → 66,972 (**−21.9%**) | 8,373 → 5,552 (**−33.7%**) |
+
+Learnable Equivalent Transformation (LET) now refreshes its reciprocal scale after the final optimizer step and on `--resume`, and applies initialized or resumed scales under `--let --epochs 0`. For exact pre-refactor reproduction, use [`legacy`](https://github.com/Hsu1023/DuQuant/tree/legacy) (`ed1dd69`).
+
 ## 🔧 Installation
 ```bash
 conda create -n duquant python=3.10 -y
@@ -109,6 +141,8 @@ git clone https://github.com/Hsu1023/DuQuant.git
 pip install --upgrade pip 
 pip install -r requirements.txt
 ```
+
+For a pinned Python 3.11 LLM evaluation environment (`torch==2.6.0`), see [`requirements-llm.txt`](requirements-llm.txt). Packed decoding in `duquant_cuda` requires a separate environment with `triton>=3.3.0`, such as `torch>=2.8.0`.
 
 ## ⚙️ Usage
 ### 1. Preprocessing
@@ -140,6 +174,9 @@ The bash script for `DuQuant` can be found in `run.sh`. You can choose the model
 - `--eval_mmlu`: evaluating on the MMLU benchmarks.
 - `--mmlu_data_dir`: data path of the MMLU benchmarks.
 - `--eval_mtbench`: evaluating on the MT-Bench.
+- `--calib-text`: local UTF-8 text file for calibration.
+- `--eval-text`: local UTF-8 text file for perplexity evaluation with `--eval_ppl`.
+- `--seqlen`: sequence length for calibration and perplexity evaluation (default 2048).
 
 
 ### 3. Model Zoo

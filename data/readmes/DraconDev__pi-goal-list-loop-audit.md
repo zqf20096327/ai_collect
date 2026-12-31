@@ -390,3 +390,7 @@ and a live session are separate: update the package and reload existing sessions
 ## License
 
 MIT License; see [LICENSE](LICENSE).
+
+---
+
+More open-source tools by Dracon: [dracon.uk](https://dracon.uk)

@@ -649,6 +649,7 @@ Explore structured learning paths, interactive roadmaps, and curated guides to h
 - **🎬 [MartLLM](https://martllm.com/?ref=agent:developer-resources-hub)**: One API key for AI video, picture, music, speech and text models, through an OpenAI-compatible API and a hosted MCP server (`https://api.martllm.com/mcp`), with a keyless MCP server (`https://api.martllm.com/mcp/public`) that lists models and prices one request before it is sent. Prepaid credit, no free tier. [Docs](https://martllm.com/docs/mcp).
 - **🔒 [NoCert](https://nocert.io/)**: Find TLS certificates on public services and internal networks, and get alerts before they expire.
 - **🔎 [Qilivo JSON Schema Validator](https://qilivo.com/en/structured-data/schema/)**: Validate JSON responses against JSON Schema (Draft-07) directly in your browser. Identifies validation errors with precise JSON paths, such as quoted quantities where numbers are expected. Supports local references, with validation performed entirely client-side.
+- **🎞️ [TranscriptFeed](https://transcriptfeed.com/docs)**: Split public YouTube captions into chapter-aware JSON chunks for retrieval, or export timestamped subtitles as SRT. Requires an API key and includes 100 trial credits for 90 days.
 
 ### ⚙️ Dev Starter Kits
 
@@ -1232,6 +1233,8 @@ Explore curated GitHub repositories documenting free, open-source, and free-tier
 ### 🌐 Websites and Online Directories
 
 Explore dedicated online platforms that help you discover, compare, and choose free and open-source alternatives to proprietary software, paid applications, and subscription-based services.
+
+- **📬 [Altworthy](https://altworthy.com/alternatives/gmail?open=1)**: Find open-source alternatives to Gmail and compare their owners, licenses and self-hosting options.
 
 - **🌟 [Open Alternative](https://openalternative.co/)**: Discover open-source alternatives to popular commercial applications and SaaS products through a curated online directory.
 

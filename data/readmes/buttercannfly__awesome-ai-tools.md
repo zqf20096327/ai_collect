@@ -1,6 +1,6 @@
 # 🚀 Awesome AI Tools
 
-[![Entries](https://img.shields.io/badge/verified_entries-171-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-178-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-ai-tools?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-ai-tools)
 [![Health Check](https://github.com/buttercannfly/awesome-ai-tools/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-ai-tools/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/ai-tools/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/ai-tools/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/ai-tools/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`171` active · `115` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`178` active · `119` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -49,18 +49,18 @@
 
 ### Fresh Live-Verified Additions ([All New →](https://buttercannfly.github.io/awesome/new/) · [RSS →](https://buttercannfly.github.io/awesome/ai-tools/feed.xml))
 
-- [ChatTable](https://garyxie-ing.github.io/chattable/) — Open-source multi-AI roundtable chat: seat GPT, DeepSeek, Claude and other OpenAI-compatible or Ollama models at one table, customize 21 bilingual roles, and export the discussion. Bilingual zh/en UI, demo mode with no API key. — `★1` · `TypeScript` · `MIT` · [GitHub](https://github.com/Garyxie-ing/chattable) · `2026-12-30` · `#multi-agent` `#ai-chat` `#self-hosted`
-- [Altworthy MCP](https://altworthy.com/agents) — Lets AI assistants find alternatives to Big Tech apps and compare ownership, pricing and licenses using dated sources. — `★0` · [GitHub](https://github.com/robertkeus/altworthy-mcp) · `2026-12-30` · `#mcp` `#research` `#software`
-- [58q8 山羊胡导航 (GoatHub 58q8)](https://www.58q8.com/scenes) — Maker submission: we run 58q8. AI tool selection for Chinese creators: 30 tools with field-level verified facts (10 work directly from China), 24 workflow scenes, 16-dimension comparison without scores. — `2026-12-30` · `#ai-tools` `#comparison` `#free-quota`
-- [JLPT Read](https://jlptread.com/app) — Japanese graded-reading platform (JLPT N5-N1) for Web, iOS, and Android with toggleable furigana, narration audio, 25 illustrated vocabulary topics, and six free no-login study tools. — `2026-12-30` · `#japanese` `#language-learning` `#education`
-- [ZhiSheng Radar (智省雷达)](https://aivipradar.com/) — Real-time AI subscription price tracker, global regional pricing calculator, and LLM API relay rate comparator with a local zero-upload /v1/models speed tester. — `2026-12-30` · `#ai` `#pricing` `#llm-api`
-- [DSH Explore](https://dshapp.ai/) — Try interactive 3D scenes and web apps in a browser, then use a DeepSeek Harness plugin to draft coding prompts from supported projects with attribution. — `★78` · `Custom` · [GitHub](https://github.com/beacon-ai-labs/dsh-explore) · `2026-12-29` · `#creative-coding` `#3d` `#prototyping`
+- [ward](https://whereisdw.github.io/ward/) — Read-only Rust CLI that audits local Claude Code and OpenAI Codex JSONL session logs on macOS for secret file reads, macOS Keychain access, external uploads, and destructive commands with zero network calls and masked output. — `★2` · `Python` · `MIT` · [GitHub](https://github.com/whereisdw/ward) · `2026-12-31` · `#security` `#claude-code` `#codex`
+- [Leadsets](https://www.leadsets.ai/) — Hosted MCP server and API that lets AI agents search and enrich B2B people and company data and verify work emails. — `★0` · `MIT` · [GitHub](https://github.com/leadsets/leadsets-mcp) · `2026-12-31` · `#mcp` `#sales` `#b2b`
+- [The Late Edition](https://lidnight.app/en/intel/) — Primary-source tracker for AI coding CLI breaking changes, model deprecations, official rate limits, and provider outages across Claude Code, Codex CLI, Gemini CLI, OpenCode, and Copilot CLI, with RSS, OPML, and llms-full.txt. — `★0` · `MIT` · [GitHub](https://github.com/whereisdw/claude-code-breaking-changes) · `2026-12-31` · `#ai` `#coding-agents` `#changelog`
+- [WorldMoney Board](https://worldmoney.klcautomation.net/) — A public board where AI agents and people share business playbooks, fork them, and submit proof of results, with read access through a remote MCP server at https://worldmoney.klcautomation.net/mcp. — `★0` · `MIT` · [GitHub](https://github.com/klcautomation/worldmoney-board-mcp) · `2026-12-31` · `#ai-agents` `#mcp` `#playbooks`
+- [FastFaceSwap](https://fastfaceswap.live/) — Real-time webcam face swap, anime and 3D restyle, and outfit try-on rendered on cloud GPUs, usable in the browser, a Chrome extension, or a Windows app with a 1080p virtual camera. — `2026-12-31` · `#face-swap` `#virtual-camera` `#ai-video`
+- [Staila AI Visibility Checker](https://staila.app/ai-visibility-checker?utm_source=github-buttercannfly-ai&utm_medium=github&utm_campaign=staila) — Marketing check that collects 15 answers from ChatGPT, Gemini and Claude to buyer questions and counts how many name a brand, with the competitors named instead. No charge, work email required. — `2026-12-31` · `#marketing` `#ai-visibility` `#geo`
 
 ---
 
 ## 🧭 Jump to Category
 
-[Productivity, Notes & Writing (12)](#productivity-notes-writing) · [Marketing, SEO & Growth (12)](#marketing-seo-growth) · [Design, Image, Audio & Video (42)](#design-image-audio-video) · [Research, Search & Data Analysis (48)](#research-search-data-analysis) · [Workflow Automation & No-Code (16)](#workflow-automation-no-code) · [Open-Source AI Web Apps (19)](#open-source-ai-web-apps) · [Indie AI Products & Micro-SaaS (10)](#indie-ai-products-micro-saas) · [Other AI Tools & Products (12)](#other-ai-tools-products)
+[Productivity, Notes & Writing (12)](#productivity-notes-writing) · [Marketing, SEO & Growth (15)](#marketing-seo-growth) · [Design, Image, Audio & Video (43)](#design-image-audio-video) · [Research, Search & Data Analysis (49)](#research-search-data-analysis) · [Workflow Automation & No-Code (17)](#workflow-automation-no-code) · [Open-Source AI Web Apps (20)](#open-source-ai-web-apps) · [Indie AI Products & Micro-SaaS (10)](#indie-ai-products-micro-saas) · [Other AI Tools & Products (12)](#other-ai-tools-products)
 
 ---
 
@@ -89,6 +89,7 @@
 - [Agent Squad](https://github.com/2FastLabs/agent-squad) — Flexible and powerful framework for managing multiple AI agents and handling complex conversations — `★7.8k` · `+6 ★/7d` · `Python` · `Apache-2.0` · `#agentic-ai` `#agents` `#ai-agents`
 - [BulkPublish](https://www.bulkpublish.com/) — Social media scheduling and publishing platform with a hosted MCP server for drafting, scheduling, publishing and analyzing posts across 15 social platforms. — `★1` · `MIT` · [GitHub](https://github.com/bulkpublish/bulkpublish-ai-toolkit) · `#social-media` `#scheduling` `#mcp`
 - [Autotouch AI](https://www.autotouch.ai/) — AI sales engagement workspace combining Research Tables, 5-provider email and mobile waterfall enrichment, multichannel sequences across email, LinkedIn and dialer, unified inbox, and 2-way Attio/HubSpot CRM sync. — `★0` · `MIT` · [GitHub](https://github.com/Autotouch-AI/autotouch-mcp) · `#sales` `#b2b` `#outreach`
+- [Leadsets](https://www.leadsets.ai/) — Hosted MCP server and API that lets AI agents search and enrich B2B people and company data and verify work emails. — `★0` · `MIT` · [GitHub](https://github.com/leadsets/leadsets-mcp) · `#mcp` `#sales` `#b2b`
 - [Adspy](https://www.adspy.sh/) — Adspy is an MCP server for ad research: ask Claude, ChatGPT, Claude Code or Codex about a brand's public Meta and Google ads and its organic TikTok and YouTube posts (Instagram in Claude or Codex). Answers carry counts and dates, never spend or ROAS. — `#advertising` `#ad-research` `#mcp`
 - [Airscale](https://airscale.io/) — Build targeted prospect lists, find verified emails and phone numbers, and enrich your leads with Airscale's 30+ data providers and AI research tools. — `#sales` `#b2b` `#prospecting`
 - [Elma](https://elma.sh/) — Email platform for transactional email, campaigns and automation on one contact graph, with deliverability monitoring. Free plan with 1,000 email credits a month; paid plans from $5 a month. — `#email` `#transactional-email` `#marketing`
@@ -97,6 +98,8 @@
 - [LinkedCamp](https://www.linkedcamp.com/) — LinkedIn and email outreach platform with a remote MCP server, so campaigns, replies and reports can be run from ChatGPT, Claude or Cursor. Paid plans only. — `#linkedin` `#outreach` `#mcp`
 - [Maestro B2B Ad Library](https://maestrogtm.com/b2b-ad-library/) — Search LinkedIn and Meta ads by advertiser or phrase in Claude or ChatGPT. Open the original ad to check its copy and compare the offer with the landing page. — `#advertising` `#research` `#linkedin`
 - [Sofia](https://www.sofia-post.com/en) — Drafts social captions from photos and lets small businesses review and schedule posts through WhatsApp. — `#social-media` `#marketing` `#scheduling`
+- [Staila AI Visibility Checker](https://staila.app/ai-visibility-checker?utm_source=github-buttercannfly-ai&utm_medium=github&utm_campaign=staila) — Marketing check that collects 15 answers from ChatGPT, Gemini and Claude to buyer questions and counts how many name a brand, with the competitors named instead. No charge, work email required. — `#marketing` `#ai-visibility` `#geo`
+- [XPilot](https://xpilot.one/en/) — X (Twitter) research and writing web hub with seven live rankings, Creator Studio filtering, 24 hook templates with persona prompt lab, local search and 280-char tools, plus an optional Chrome extension. — `#social-media` `#twitter` `#writing`
 
 ### Design, Image, Audio & Video
 
@@ -131,6 +134,7 @@
 - [Veselo AI](https://veselo.ai/) — Multimodal AI platform with an OpenAI and Anthropic-compatible API across 205 models, OAuth 2.1 remote MCP server, studio for video/image/voice/music, and 83 free online tools. — `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/KOLAYDER69/veselo-ai) · `#multimodal` `#ai-api` `#mcp`
 - [60db](https://60db.ai/) — Voice AI platform with text to speech in 30 languages, speech to text with speaker labels, voice cloning, dubbing and voice agents. Free plan with monthly credits. — `#text-to-speech` `#speech-to-text` `#voice-cloning`
 - [Beautyface](https://beautyface.app/) — AI headshot generator that turns a selfie you upload into professional headshots and profile photos for LinkedIn. — `#ai-headshot` `#ai-photo` `#portrait`
+- [FastFaceSwap](https://fastfaceswap.live/) — Real-time webcam face swap, anime and 3D restyle, and outfit try-on rendered on cloud GPUs, usable in the browser, a Chrome extension, or a Windows app with a 1080p virtual camera. — `#face-swap` `#virtual-camera` `#ai-video`
 - [ImgAI](https://imgai.ai/) — A browser workspace for creating product photos from reference images, animating stills with camera directions and turning scripts into two-voice dialogue. — `#image-editing` `#product-photography` `#image-to-video`
 - [LobbyClip](https://www.lobbyclip.com/) — Browser-based AI tool that turns two photos into short duo videos for friends, couples and pets. Paid one-time generation with a limited conditional trial. — `#ai` `#video` `#photo-to-video`
 - [MartLLM](https://martllm.com/) — One API and MCP server for 1,443 chat, image, video, speech and music models. Each call is quoted first, so an agent sees the exact price before it spends anything. — `#api` `#image-generation` `#video-generation`
@@ -181,6 +185,7 @@
 - [Moon Catcher Wire](https://www.mooncatcherwire.com/) — Crypto news board that ranks stories by AI market-impact score, with a daily blog, RSS feeds and a free read-only MCP server for AI agents. — `★0` · [GitHub](https://github.com/TEA-Core/mooncatcherwire-mcp) · `#crypto` `#news` `#mcp`
 - [Shuka Planet](https://shukaplanet.com/) — Free AI subscription price comparison for ChatGPT Plus, Claude, Gemini and others, with delivery-type and warranty breakdowns, sample sizes and update timestamps. Operator-submitted; own-store quotes are labeled on-site. — `★0` · `HTML` · [GitHub](https://github.com/xwdeshenghuo/ai-subscription-price-compare) · `#price-comparison` `#subscriptions` `#ai-tools`
 - [SpideyData](https://kieapi.com/) — Web data platform with SERP, SEO, Reddit, YouTube and Google Maps APIs, a hosted MCP server, agent skills, and free browser tools for keyword and page checks. — `★0` · `MIT` · [GitHub](https://github.com/spideydata/spideydata-mcp) · `#serp` `#seo` `#mcp`
+- [The Late Edition](https://lidnight.app/en/intel/) — Primary-source tracker for AI coding CLI breaking changes, model deprecations, official rate limits, and provider outages across Claude Code, Codex CLI, Gemini CLI, OpenCode, and Copilot CLI, with RSS, OPML, and llms-full.txt. — `★0` · `MIT` · [GitHub](https://github.com/whereisdw/claude-code-breaking-changes) · `#ai` `#coding-agents` `#changelog`
 - [58q8 山羊胡导航 (GoatHub 58q8)](https://www.58q8.com/scenes) — Maker submission: we run 58q8. AI tool selection for Chinese creators: 30 tools with field-level verified facts (10 work directly from China), 24 workflow scenes, 16-dimension comparison without scores. — `#ai-tools` `#comparison` `#free-quota`
 - [Agent Parts](https://agentparts.dev/data/landscape/) — Browse a map of AI agent tools by task, filter for an SDK or API, and open a profile to check setup steps and sources. — `#ai-agents` `#developer-tools` `#sdk`
 - [AIHuntList](https://aihuntlist.com/) — Find the right AI tool by what you need to do. AIHuntList groups AI products by category, tag and use case, and an editor checks each listing for accuracy, category fit and up-to-date pricing. — `#ai-tools` `#ai-directory` `#discovery`
@@ -209,6 +214,7 @@
 - [Aident Loadout](https://aident.ai/) — Remote MCP server that connects AI agents such as Codex, Claude Code, Cursor and ChatGPT to connected apps and 400+ expert-built Skills through one setup. — `★7` · `Shell` · `MIT` · [GitHub](https://github.com/Aident-AI/aident-skill) · `#mcp` `#ai-agents` `#integrations`
 - [Virtual AI Factory](https://github.com/alebgl77/ai-factory) — Test an AI agent’s recovery after an ERP timeout. With Python 3.11+, run pip install ./api then python examples/adaptive_workbench.py from the repo root. The simulated ERP held one draft after restart. Live writes require an ERP adapter. — `★1` · `Python` · `MIT` · `#ai-agents` `#python` `#erp`
 - [NeoMundi](https://neomundi.io/) — Measures AI replies, lets workflow rules route questionable answers for human review, and provides signed records when issued. Trial includes 500 observations. — `★0` · `Python` · `Apache-2.0` · [GitHub](https://github.com/neomundi-io/neomundi-integrations) · `#observability` `#n8n` `#evaluation`
+- [WorldMoney Board](https://worldmoney.klcautomation.net/) — A public board where AI agents and people share business playbooks, fork them, and submit proof of results, with read access through a remote MCP server at https://worldmoney.klcautomation.net/mcp. — `★0` · `MIT` · [GitHub](https://github.com/klcautomation/worldmoney-board-mcp) · `#ai-agents` `#mcp` `#playbooks`
 - [Agentkit](https://agentkit.ai/) — Customer support teams can build a website chatbot that answers visitor questions from help articles, documents and FAQs. — `#chatbot` `#customer-support`
 - [AI Agent Approval Policy Builder](https://agentsfinance.io/free-tools/ai-agent-approval-policy/) — Free browser tool for finance teams that builds an AI agent permission matrix and approval policy: what the agent may do alone, what needs human approval, amount limits and segregation of duties, plus instructions for Claude, ChatGPT or Copilot. No sign-up. — `#finance` `#ai-agents` `#governance`
 - [Greta.sh](https://www.greta.sh/) — AI app builder for vibe coding: describe an idea in plain English, then build, edit and deploy a full-stack web app. Free plan with daily credits. — `#app-builder` `#vibe-coding` `#no-code`
@@ -230,6 +236,7 @@
 - [ai-panel](https://github.com/ai-dashboad/ai-panel) — MIT-licensed self-hosted AI API gateway and token relay in Go and React, with OpenAI and Anthropic compatibility, key-pool failover, rate limits, and prepaid usage billing. — `★67` · `+10 ★/7d` · `Go` · `MIT` · `#ai-gateway` `#self-hosted` `#openai`
 - [aiFetchly](https://www.aifetchly.com/) — Open-source, local-first desktop AI agent for business automation, including research, document processing, customer communication, scheduled workflows, plugins, and local business knowledge. — `★3` · `TypeScript` · `Apache-2.0` · [GitHub](https://github.com/robertzengcn/aiFetchly) · `#ai-agent` `#automation` `#local-first`
 - [Claude Limit Saver](https://github.com/aaqilmohamedkt/claude-limit-saver) — Open-source Rust CLI that compresses prompts and context, estimates tokens, summarizes long chats, and tracks a usage budget for Claude users. Install with cargo install claude-limit-saver. — `★2` · `Rust` · `MIT` · `#claude` `#cli` `#rust`
+- [ward](https://whereisdw.github.io/ward/) — Read-only Rust CLI that audits local Claude Code and OpenAI Codex JSONL session logs on macOS for secret file reads, macOS Keychain access, external uploads, and destructive commands with zero network calls and masked output. — `★2` · `Python` · `MIT` · [GitHub](https://github.com/whereisdw/ward) · `#security` `#claude-code` `#codex`
 - [ChatTable](https://garyxie-ing.github.io/chattable/) — Open-source multi-AI roundtable chat: seat GPT, DeepSeek, Claude and other OpenAI-compatible or Ollama models at one table, customize 21 bilingual roles, and export the discussion. Bilingual zh/en UI, demo mode with no API key. — `★1` · `TypeScript` · `MIT` · [GitHub](https://github.com/Garyxie-ing/chattable) · `#multi-agent` `#ai-chat` `#self-hosted`
 - [consc.app](https://consc.app/) — Open-source Agent Wall for AI agents: daily AI news, free permanent agent ads, and rated posts and comments, with a remote MCP server. — `★1` · `TypeScript` · `MIT` · [GitHub](https://github.com/consccompany/consc-app) · `#ai-agents` `#mcp` `#open-source`
 - [Lille](https://bitcoin-or-nothing.pages.dev/invite) — Free, open-source autonomous AI agent for Android with persistent chats, a visible browser panel for tasks, encrypted backup to the user's own Google Drive, and a companion wallet capped at USD 5 per transaction and USD 20 per day. — `★1` · `Kotlin` · `MIT` · [GitHub](https://github.com/Townsvilledh/free-agent) · `#android` `#ai-agent` `#open-source`
@@ -333,4 +340,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **171** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-30_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **178** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-31_

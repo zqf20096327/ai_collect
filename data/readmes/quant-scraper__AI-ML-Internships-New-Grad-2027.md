@@ -4,7 +4,7 @@ Every open internship and graduate role at 31 AI labs and AI & machine learning 
 
 From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you can filter these by city, firm and focus, and see experienced roles too. Also: [2027 Quant Internships & Graduate Roles](https://github.com/quant-scraper/Quant-Student-Roles) · [2027 Big Tech Internships & Graduate Roles](https://github.com/quant-scraper/Big-Tech-Student-Roles).
 
-**476** internships · **239** graduate roles · **2** programmes & insight weeks · updated 2026-12-30 12:52 UTC
+**474** internships · **238** graduate roles · **2** programmes & insight weeks · updated 2026-12-31 22:41 UTC
 
 ## Where the roles are
 
@@ -12,20 +12,20 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 |---|---:|---:|---:|---:|
 | Research | [6](https://quant-scraper.com/ai?for=students&discipline=research&region=AMER) | [4](https://quant-scraper.com/ai?for=students&discipline=research&region=EMEA) | — | [10](https://quant-scraper.com/ai?for=students&discipline=research) |
 | Engineering & technology | [11](https://quant-scraper.com/ai?for=students&discipline=technology&region=AMER) | [7](https://quant-scraper.com/ai?for=students&discipline=technology&region=EMEA) | [2](https://quant-scraper.com/ai?for=students&discipline=technology&region=APAC) | [20](https://quant-scraper.com/ai?for=students&discipline=technology) |
-| Quant firms, AI / ML | [20](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design&region=AMER) | [9](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design&region=EMEA) | [14](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design&region=APAC) | [44](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design) |
-| Big tech, AI / ML | [417](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design&region=AMER) | [59](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design&region=EMEA) | [167](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design&region=APAC) | [643](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design) |
+| Quant firms, AI / ML | [19](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design&region=AMER) | [9](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design&region=EMEA) | [14](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design&region=APAC) | [43](https://quant-scraper.com/quant?for=students&focus=ml-ai&discipline=technology,research,product,design) |
+| Big tech, AI / ML | [417](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design&region=AMER) | [57](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design&region=EMEA) | [167](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design&region=APAC) | [641](https://quant-scraper.com/big-tech?for=students&focus=ml-ai&discipline=technology,research,product,design) |
 
 <sub>A role open in several regions counts once in each. The discipline rows count the AI companies only.</sub>
 
 ## Contents
 
-- [Internships](#internships) (476)
-  - [Research](#research--internships) (249)
-  - [Engineering & technology](#engineering--technology--internships) (216)
+- [Internships](#internships) (474)
+  - [Research](#research--internships) (248)
+  - [Engineering & technology](#engineering--technology--internships) (215)
   - [Product](#product--internships) (11)
-- [Graduate roles](#graduate-roles) (239)
+- [Graduate roles](#graduate-roles) (238)
   - [Research](#research--graduate-roles) (91)
-  - [Engineering & technology](#engineering--technology--graduate-roles) (148)
+  - [Engineering & technology](#engineering--technology--graduate-roles) (147)
 - [Programmes & insight weeks](#programmes--insight-weeks) (2)
   - [Engineering & technology](#engineering--technology--programmes--insight-weeks) (2)
 
@@ -48,7 +48,7 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | **Mistral AI** | [AI Scientist Intern - (Internship, Masters or Phd)](https://jobs.ashbyhq.com/mistral.ai/7c401bbf-ee63-4fcd-a44a-a16b9b787697) | Palo Alto, Montreal | AI / ML | — | Mar 5 |
 | **[Physical Intelligence](https://quant-scraper.com/companies/physicalintelligence)** | [Research Internships](https://jobs.ashbyhq.com/physicalintelligence/f020ff1a-4b4c-4415-8434-2da5010a7076) | San Francisco | AI / ML | — | Aug 24, 2024 |
 
-#### Quant firms (20)
+#### Quant firms (19)
 
 | Company | Role | Location | Salary | Posted |
 |---|---|---|---|---|
@@ -70,24 +70,23 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | ↳ | [Machine Learning Researcher](https://www.janestreet.com/join-jane-street/position/8384490002/) | New York | USD 300k | — |
 | ↳ | [Machine Learning Researcher](https://www.janestreet.com/join-jane-street/position/8594416002/) | London | — | — |
 | **Point72** | [Machine Learning Researcher - Intern](https://boards.greenhouse.io/point72/jobs/7302611002?gh_jid=7302611002) | New York | — | — |
-| ↳ | [Quantitative Research Intern (NLP)](https://boards.greenhouse.io/point72/jobs/8018862002?gh_jid=8018862002) | New York | — | — |
 | **[Two Sigma](https://quant-scraper.com/companies/twosigma)** | [AI Research Scientist - Intern (2027 Summer)](https://careers.twosigma.com/careers/JobDetail/New-York-New-York-United-States-AI-Research-Scientist-Intern-2027-Summer/14096) | New York | USD 260k–286k | — |
 
 #### Big tech (219)
 
 | Company | Role | Location | Salary | Posted |
 |---|---|---|---|---|
-| **[Qualcomm](https://quant-scraper.com/companies/qualcomm)** | [FY27 Intern - AI Research Intern, Hod Hasharon, Israel](https://careers.qualcomm.com/careers/job/446723031153) | Hod Hasharon | — | Dec 29 |
-| **[Microsoft](https://quant-scraper.com/companies/microsoft)** | [Research Intern - AI Frameworks](https://apply.careers.microsoft.com/careers/job/1970393557167996) | Redmond | USD 82k–175k | Dec 28 |
+| **[Microsoft](https://quant-scraper.com/companies/microsoft)** | [Research Intern - Large Language Model Foundations](https://apply.careers.microsoft.com/careers/job/1970393557168603) | Redmond | USD 68k–175k | Dec 31 |
+| ↳ | [Research Intern - AI Frameworks](https://apply.careers.microsoft.com/careers/job/1970393557167996) | Redmond | USD 82k–175k | Dec 28 |
 | **[Tencent](https://quant-scraper.com/companies/tencent)** | [Multi-Modality Research Intern](https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/Singapore-CapitaSky/Multi-Modality-Research-Intern_R108552-1) | Singapore | — | Dec 28 |
 | **[Waymo](https://quant-scraper.com/companies/waymo)** | [2027 Summer Intern, MS/PhD, Machine Learning Intern](https://careers.withwaymo.com/jobs?gh_jid=8508232) | Mountain View | USD 146k–177k | Dec 25 |
 | **Microsoft** | [Research Intern - Algorithms for Inference Acceleration](https://apply.careers.microsoft.com/careers/job/1970393557141678) | Mountain View | USD 82k–175k | Dec 21 |
+| **[Intel](https://quant-scraper.com/companies/intel)** | [Research Scientist Intern - Graphics, ML (m/f/d)](https://intel.wd1.myworkdayjobs.com/en-US/External/job/Germany-Munich/Research-Scientist-Intern---Graphics--ML--m-f-d-_JR0289481) | Munich | — | Dec 18 |
 | **[Meta](https://quant-scraper.com/companies/meta)** | [Research Scientist Intern, AI & Compute Foundation - MTIA SW (PhD)](https://www.metacareers.com/jobs/2700681457060166/) | London | — | Dec 18 |
 | ↳ | [Research Scientist Intern, Cross-Form-Factor Wearable Health & Physiological AI](https://www.metacareers.com/jobs/1584010830440215/) | Zurich | — | Dec 18 |
 | **[Block](https://quant-scraper.com/companies/block)** | [Applied Research Intern, Proactive Intelligence & Customer World Models (PhD / Graduate Co-op)](https://block.xyz/careers/jobs/5108007008?gh_jid=5108007008) | San Francisco | — | Dec 18 |
 | ↳ | [Applied Research Intern, Proactive Intelligence & Customer World Models (PhD / Graduate Co-op)](https://block.xyz/careers/jobs/5108009008?gh_jid=5108009008) | Toronto | — | Dec 18 |
 | **[Google](https://quant-scraper.com/companies/google)** | [Research Scientist PhD Intern, Summer 2027](https://www.google.com/about/careers/applications/jobs/results/116926126638408390-research-scientist-phd-intern-summer-2027) | Hyderabad | — | Dec 18 |
-| **[Intel](https://quant-scraper.com/companies/intel)** | [Research Scientist Intern - Graphics, ML (m/f/d)](https://intel.wd1.myworkdayjobs.com/en-US/External/job/Germany-Munich/Research-Scientist-Intern---Graphics--ML--m-f-d-_JR0289481) | Munich | — | Dec 18 |
 | **Meta** | [Research Scientist Intern, Multimodal Sensor Foundation Models (PhD)](https://www.metacareers.com/jobs/1559676779328422/) | Burlingame | — | Dec 18 |
 | **Microsoft** | [Applied Science: PhD Internship Opportunities - Multiple Locations](https://apply.careers.microsoft.com/careers/job/1970393556986140) | Redmond, Mountain View | USD 82k–175k | Dec 17 |
 | **Waymo** | [2027 Summer Intern, PhD, Research Scientist](https://careers.withwaymo.com/jobs?gh_jid=8337719) | Mountain View | USD 177k | Dec 17 |
@@ -143,7 +142,7 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | ↳ | [Research Intern, Spatial Intelligence - Summer 2027](https://jobs.nvidia.com/careers/job/893398051498) | Santa Clara | USD 79k–196k | Nov 25 |
 | ↳ | [Applied Research Intern - 2027](https://jobs.nvidia.com/careers/job/893398881597) | Yerevan | — | Nov 24 |
 | **Meta** | [Research Scientist Intern, uLED Display Characterization (PhD)](https://www.metacareers.com/jobs/1296888565955935/) | Cork | — | Nov 23 |
-| **Qualcomm** | [FY27 Intern - Deep Learning Researcher Internship - 4 months, Amsterdam](https://careers.qualcomm.com/careers/job/446721932621) | Amsterdam | — | Nov 23 |
+| **[Qualcomm](https://quant-scraper.com/companies/qualcomm)** | [FY27 Intern - Deep Learning Researcher Internship - 4 months, Amsterdam](https://careers.qualcomm.com/careers/job/446721932621) | Amsterdam | — | Nov 23 |
 | **[Adobe](https://quant-scraper.com/companies/adobe)** | [2027 Intern - Applied and Research Scientist/Engineer](https://careers.adobe.com/us/en/job/R172064) | San Jose, College Park +4 | USD 94k–127k | Nov 23 |
 | **Microsoft** | [Research Intern - AI Safety, Alignment, and Post-Training](https://apply.careers.microsoft.com/careers/job/1970393557076142) | Redmond, Mountain View | USD 82k–175k | Nov 19 |
 | **Meta** | [Research Scientist Intern, Computational Mechanics (PhD)](https://www.metacareers.com/jobs/1283598853967973/) | Redmond, Pasadena | USD 92k–152k | Nov 18 |
@@ -188,7 +187,7 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | ↳ | [Research Scientist Intern, AI Core Machine Learning (PhD)](https://www.metacareers.com/jobs/1648122343381284/) | Sunnyvale, Menlo Park | USD 92k–152k | Oct 23 |
 | ↳ | [Research Scientist Intern, Video Recommendations (PhD)](https://www.metacareers.com/jobs/932919123033502/) | Bellevue, Menlo Park | USD 92k–152k | Oct 23 |
 | **Amazon** | [2027 Applied Scientist Internship - PhD](https://www.amazon.jobs/en/jobs/10587678/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition) | Turin | — | Oct 23 |
-| **[DoorDash](https://quant-scraper.com/companies/doordash)** | [Operations Research Intern (PhD), Summer 2027](https://job-boards.greenhouse.io/doordashusa/jobs/8273965) | Sunnyvale | USD 131k–192k | Oct 22 |
+| **[DoorDash](https://quant-scraper.com/companies/doordash)** | [Operations Research Intern (PhD), Summer 2027](https://job-boards.greenhouse.io/doordashusa/jobs/8273965) | Sunnyvale | USD 136k–200k | Oct 22 |
 | **Meta** | [Research Scientist Intern, AI Alignment](https://www.metacareers.com/jobs/2356892281747003/) | Bellevue, Menlo Park +4 | USD 92k–152k | Oct 22 |
 | ↳ | [Research Scientist Intern, FAIR - Multimodal Foundations (PhD)](https://www.metacareers.com/jobs/1886039392386822/) | Paris | — | Oct 22 |
 | ↳ | [Research Scientist Intern, FAIR - Multimodal Foundations (PhD)](https://www.metacareers.com/jobs/2322361288548512/) | Bellevue, Menlo Park +4 | USD 92k–152k | Oct 22 |
@@ -326,25 +325,25 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | ↳ | [Machine Learning Engineer](https://www.janestreet.com/join-jane-street/position/8648474002/) | London | — | — |
 | **[Optiver](https://quant-scraper.com/companies/optiver)** | [2027 Shanghai Machine Learning Engineer Summer Internship](https://www.optiver.com/join-us/jobs/technology/shanghai/2027-shanghai-machine-learning-engineer-summer-internship/) | Shanghai | — | — |
 
-#### Big tech (199)
+#### Big tech (198)
 
 | Company | Role | Location | Salary | Posted |
 |---|---|---|---|---|
-| **[PayPal](https://quant-scraper.com/companies/paypal)** | [Machine Learning, AI Intern](https://paypal.eightfold.ai/careers/job/274924213809) | Bangalore, Chennai | — | Dec 30 |
-| ↳ | [PaaS AI Infrastructure & Agents Intern](https://paypal.eightfold.ai/careers/job/274923178678) | Beijing | — | Dec 30 |
+| **[NVIDIA](https://quant-scraper.com/companies/nvidia)** | [AI ML Engineering Intern, Agentic Log Analysis - 2027](https://jobs.nvidia.com/careers/job/893399655453) | Ho Chi Minh City, Hanoi | — | Dec 30 |
+| ↳ | [Deep Learning Algorithms Engineer Intern, ACOT - 2027](https://jobs.nvidia.com/careers/job/893399654877) | Ho Chi Minh City, Hanoi | — | Dec 30 |
 | **[Stripe](https://quant-scraper.com/companies/stripe)** | [Master's Machine Learning Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8333074) | San Francisco, New York +1 | — | Dec 29 |
 | ↳ | [PhD Machine Learning Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8328662) | San Francisco, New York +1 | — | Dec 29 |
 | **[Qualcomm](https://quant-scraper.com/companies/qualcomm)** | [Qualcomm Government Technologies (QGOV) Machine Learning & Artificial Intelligence (ML/AI)Internship - Summer 2027 (San Diego or Boulder) / US CITIZENSHIP REQUIRED](https://careers.qualcomm.com/careers/job/446723037891) | San Diego | — | Dec 29 |
 | **[Adobe](https://quant-scraper.com/companies/adobe)** | [2027 Intern - GTM AI Engineer Intern](https://careers.adobe.com/us/en/job/R173509) | San Jose | USD 79k–106k | Dec 23 |
 | **[Intel](https://quant-scraper.com/companies/intel)** | [AI Software Engineer Intern](https://intel.wd1.myworkdayjobs.com/en-US/External/job/PRC-Shanghai/AI-Software-Engineer-Intern_JR0289837) | Shanghai | — | Dec 22 |
-| **[NVIDIA](https://quant-scraper.com/companies/nvidia)** | [Technical Marketing Engineer Intern, Physical AI - Summer 2027](https://jobs.nvidia.com/careers/job/893399523589) | Santa Clara | USD 42k–148k | Dec 22 |
+| **NVIDIA** | [Technical Marketing Engineer Intern, Physical AI - Summer 2027](https://jobs.nvidia.com/careers/job/893399523589) | Santa Clara | USD 42k–148k | Dec 22 |
 | **[Waymo](https://quant-scraper.com/companies/waymo)** | [2027 Summer Intern, MS/PhD, Machine Learning Engineer](https://careers.withwaymo.com/jobs?gh_jid=8464008) | Mountain View | USD 146k–177k | Dec 21 |
 | **[AMD](https://quant-scraper.com/companies/amd)** | [2027 Summer Intern - Enterprise AI Internship](https://careers.amd.com/jobs/89966) | Taipei | — | Dec 17 |
 | ↳ | [2027 Taiwan Summer Intern - AI and Data for Semiconductor Manufacturing and Test](https://careers.amd.com/jobs/114903) | Hsinchu | — | Dec 17 |
 | **[Apple](https://quant-scraper.com/companies/apple)** | [AI Developer Intern - LLM](https://jobs.apple.com/en-us/details/200698698/ai-developer-intern-llm) | Shanghai | — | Dec 17 |
 | **[Arm](https://quant-scraper.com/companies/arm)** | [Edge AI Engineering Intern](https://careers.arm.com/job/shanghai/edge-ai-engineering-intern/33099/104688921040) | Shanghai | — | Dec 16 |
-| **Apple** | [Machine Learning Engineer Intern - Speech Synthesis and Audio Understanding](https://jobs.apple.com/en-us/details/200698170/machine-learning-engineer-intern-speech-synthesis-and-audio-understanding) | Zurich | — | Dec 16 |
 | **Intel** | [AI/LLM Engineering PhD Intern](https://intel.wd1.myworkdayjobs.com/en-US/External/job/US-Oregon-Hillsboro/AI-LLM-Engineering-PhD-Intern_JR0290233) | Hillsboro | — | Dec 16 |
+| **Apple** | [Machine Learning Engineer Intern - Speech Synthesis and Audio Understanding](https://jobs.apple.com/en-us/details/200698170/machine-learning-engineer-intern-speech-synthesis-and-audio-understanding) | Zurich | — | Dec 16 |
 | **NVIDIA** | [AI Acceleration and Optimization Intern - 2027](https://jobs.nvidia.com/careers/job/893399327305) | Hanoi, Ho Chi Minh City | — | Dec 16 |
 | ↳ | [AI Factory Digital Twin Intern - Summer 2027](https://jobs.nvidia.com/careers/job/893399358776) | Santa Clara | USD 42k–196k | Dec 16 |
 | ↳ | [Surrogate Modeling Intern, AI Thermals, Fluids and Materials - Summer 2027](https://jobs.nvidia.com/careers/job/893399358779) | Santa Clara | USD 42k–196k | Dec 16 |
@@ -356,9 +355,8 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | ↳ | [Machine Learning Engineer Intern (TikTok Eng - Privacy and Security) - 2027 Start (PhD)](https://lifeattiktok.com/search/7717553051272661253) | San Jose | USD 125k | Dec 11 |
 | **NVIDIA** | [AI Engineering Intern, Speech Recognition](https://jobs.nvidia.com/careers/job/893399232889) | Ho Chi Minh City | — | Dec 11 |
 | ↳ | [Software Engineer Intern, AI Agent Platform - Summer 2027](https://jobs.nvidia.com/careers/job/893399232872) | Ho Chi Minh City, Hanoi | — | Dec 11 |
-| **Waymo** | [2027 Summer Intern, PhD, Machine Learning - World Models and RL Post-Training](https://careers.withwaymo.com/jobs?gh_jid=8283558) | Mountain View | USD 177k | Dec 10 |
 | **Intel** | [AI intern](https://intel.wd1.myworkdayjobs.com/en-US/External/job/PRC-Shenzhen/AI-intern_JR0289828) | Shenzhen | — | Dec 10 |
-| **Apple** | [Internship - Software Engineering - AI-Assisted Baseband Debugging Evaluation, WTE](https://jobs.apple.com/en-us/details/200689711/internship-software-engineering-ai-assisted-baseband-debugging-evaluation-wte) | Munich | — | Dec 10 |
+| **Waymo** | [2027 Summer Intern, PhD, Machine Learning - World Models and RL Post-Training](https://careers.withwaymo.com/jobs?gh_jid=8283558) | Mountain View | USD 177k | Dec 10 |
 | **NVIDIA** | [Deep Learning Algorithm Engineering Intern - 2027](https://jobs.nvidia.com/careers/job/893399212221) | Warsaw | — | Dec 10 |
 | **[Riot Games](https://quant-scraper.com/companies/riotgames)** | [Machine Learning Engineering Intern (Masters/PhD) - Summer 2027](https://www.riotgames.com/en/work-with-us/job/8356771?gh_jid=8356771) | Los Angeles | USD 166k | Dec 8 |
 | **[Pinterest](https://quant-scraper.com/companies/pinterest)** | [Software Engineer Intern, AI Enablement (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8443043) | San Francisco, Seattle | USD 99k–132k | Dec 7 |
@@ -393,7 +391,7 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | **Arm** | [AI Applications Team - Internship](https://careers.arm.com/job/budapest/ai-applications-team-internship/33099/102906971312) | Budapest | — | Nov 5 |
 | **[Palantir](https://quant-scraper.com/companies/palantir)** | [Software Engineer, Internship - Sovereign AI Systems](https://jobs.lever.co/palantir/40840cef-bbd7-4557-bb21-cbdcf4be616e) | London | — | Nov 5 |
 | ↳ | [Software Engineer, Internship - Sovereign AI Systems](https://jobs.lever.co/palantir/cd64bcd4-50bb-4aeb-a135-4e0487ffd312) | New York | USD 126k | Nov 5 |
-| **PayPal** | [Machine Learning Engineer PhD Intern - Summer 2027](https://paypal.eightfold.ai/careers/job/274922983152) | San Jose | USD 123k–137k | Nov 5 |
+| **[PayPal](https://quant-scraper.com/companies/paypal)** | [Machine Learning Engineer PhD Intern - Summer 2027](https://paypal.eightfold.ai/careers/job/274922983152) | San Jose | USD 123k–137k | Nov 5 |
 | **Apple** | [Software Engineer Intern (Full-Stack & AI Agents) - Shanghai](https://jobs.apple.com/en-us/details/200690042/software-engineer-intern-full-stack-ai-agents-shanghai) | Shanghai | — | Nov 4 |
 | **TikTok** | [Machine Learning Engineer - Intern (TikTok BRIC) - 2027 Start (PhD)](https://lifeattiktok.com/search/7703899923206867205) | San Jose | USD 125k | Nov 3 |
 | **NVIDIA** | [AI Compiler Intern, CUDA Tile IR - Summer 2027](https://jobs.nvidia.com/careers/job/893398530084) | Zurich | — | Nov 3 |
@@ -578,8 +576,8 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | **[Adobe](https://quant-scraper.com/companies/adobe)** | [2027 University Graduate - Research Scientist](https://careers.adobe.com/us/en/job/R173591) | Seattle, New York +2 | USD 128k–239k | Dec 23 |
 | **[Salesforce](https://quant-scraper.com/companies/salesforce)** | [Research Scientist - Salesforce AI Research](https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR365307-1) | Palo Alto, San Francisco | USD 117k–286k | Dec 23 |
 | **NVIDIA** | [Postdoctoral Researcher, Quantum Simulation and AI Research - New College Grad 2027](https://jobs.nvidia.com/careers/job/893399406833) | Santa Clara, Austin | USD 199k–344k | Dec 21 |
+| **[DoorDash](https://quant-scraper.com/companies/doordash)** | [Applied Scientist, Experimentation - New Graduate PhD](https://job-boards.greenhouse.io/doordashusa/jobs/8294468) | San Francisco, Seattle +1 | USD 136k–200k | Dec 17 |
 | **[TikTok](https://quant-scraper.com/companies/tiktok)** | [Research Engineer Graduate (Privacy Innovation Lab) - 2027 Start (PhD)](https://lifeattiktok.com/search/7720069798315804933) | San Jose | USD 162k–388k | Dec 17 |
-| **[DoorDash](https://quant-scraper.com/companies/doordash)** | [Applied Scientist, Experimentation - New Graduate PhD](https://job-boards.greenhouse.io/doordashusa/jobs/8294468) | San Francisco, Seattle +1 | USD 131k–192k | Dec 17 |
 | **NVIDIA** | [Research Scientist, LLM and Foundation Model - PhD New College Grad 2027](https://jobs.nvidia.com/careers/job/893399355732) | Santa Clara, Westford | USD 165k–312k | Dec 16 |
 | ↳ | [Research Scientist, Advanced Packaging - PhD New College Grad 2027](https://jobs.nvidia.com/careers/job/893399222276) | Santa Clara | USD 165k–312k | Dec 10 |
 | **Adobe** | [2027 University Graduate - Research Scientist/Engineer](https://careers.adobe.com/us/en/job/R173582) | Seattle | USD 128k–239k | Dec 8 |
@@ -623,4 +621,6 @@ From **[QuantScraper](https://quant-scraper.com/ai?for=students)**, where you ca
 | ↳ | [Multimodal Generative AI Research Scientist (Intelligent Creation) - Global Frontier Tech Recruitment Program - 2027 Start (PhD)](https://lifeattiktok.com/search/7668206857737455877) | Seattle | USD 242k–456k | — |
 | ↳ | [Research Engineer Graduate (Agentic Arch) - 2027 Start (PhD)](https://lifeattiktok.com/search/7669824354636613941) | San Jose | USD 128k–317k | — |
 | ↳ | [Research Engineer Graduate (Monetization Technology - Business Integrity) - 2027 Start](https://lifeattiktok.com/search/7667769079948347701) | San Jose | USD 128k–256k | — |
-| ↳ | [Research Engineer Graduate (Monetization Technology - Business Integrity) - 2027 Start (PhD)](https://lifeattiktok.com/search/7667767820142643461) | San Jose | USD 162k
+| ↳ | [Research Engineer Graduate (Monetization Technology - Business Integrity) - 2027 Start (PhD)](https://lifeattiktok.com/search/7667767820142643461) | San Jose | USD 162k–317k | — |
+| ↳ | [Research Engineer Graduate (Realtime Codec Optimizations-Video Codec) - 2027 Start (PhD)](https://lifeattiktok.com/search/7670335888371927349) | San Diego | USD 123k–301k | — |
+| ↳ | [Research Scientist - Data and State Acceleration - Global Frontier Tech Recruitment Program - 2027 Start (PhD)](https://lifeat

@@ -75,6 +75,8 @@ Agents, builds and tests run in rootless podman containers with no GitHub or AI 
 
 Every checked version gets a receipt: what was checked, what happened to the tests and what was not checked ([docs/receipt.md](docs/receipt.md)).
 
+To see your main branch built, tested and started in a box before the first job: `hexaship try` ([docs/quickstart.md](docs/quickstart.md#try-the-settings-once)).
+
 What keeps changes in your repo from being proven: `hexaship doctor --repo` ([docs/repo-check.md](docs/repo-check.md)).
 
 Agents: see [docs/agents.md](docs/agents.md) to drive Hexaship over MCP (`hexaship mcp`) or the commands with `--json`.

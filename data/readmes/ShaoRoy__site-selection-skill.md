@@ -51,7 +51,7 @@ python scripts/site_core.py selftest      # 82/82，零网络、零 Key
 | | 动线阻断分析 | 点位到地铁口 / 竞品 / 小区大门的步行距离与路径阻断识别；第 1.5 筛用高德初判、第 2 筛用腾讯精算 |
 | **财务测算** | 财务双口径测算 | 保本营业额、毛利、回本周期（现金 / 会计双口径）、投产 ROI |
 | | 极限租金反推 | 保本上限、目标回本上限、跨档锚点 |
-| | 行业基准对标 | 同业态、同城市、同面积的行业均值对标，逐项偏离 |
+| | 行业基准对标 | 同业态同档 49 城中位对标，逐项偏离；`base_error` 业态不参与中位计算 |
 | | 租期现金流 / 空间容量 | 年递增、翻新；餐饮算座位×翻台，非餐饮只做坪效门槛与投入对账 |
 | **数据与校验** | 高德开放平台 POI | 周边业态、竞品、交通配套采集（**全量主力**）；个人 Key，须选「Web 服务」类型 |
 | | 高德步行路径规划 | 动线阻断初判（点位 → 地铁口 / 竞品 / 小区大门），供第 1 / 1.5 筛使用 |
@@ -92,7 +92,7 @@ python scripts/site_core.py selftest      # 82/82，零网络、零 Key
 | 类别 | 有哪几个 | 改了影响 |
 |---|---|---|
 | **A · 你自己给的数** | 毛利率、月租金、月人力、月其他固定、初始投资、租期、年递增、目标回本周期 | 直接决定回本与极限租金——这 8 项里有 7 项是你能拿单据核实的 |
-| **B · 业态基准值** | 回本 24 个月、租售比 12%/18%、厨房 30%、每座 2.4 ㎡、翻台 2.5/3.5、每㎡营收基准等 | **单一真相源**：空间参数（厨房／座位／翻台／坪效）在 `data/space-presets.json`，回本／租售比在 `formats.json`，行业基数在 `benchmarks.json`；均取自行业平均，缺失会明确报错而非静默用内置值。要改就改参数源或在 `overrides` 里覆盖，并写明依据 |
+| **B · 业态基准值** | 回本 24 个月、租售比 12%/18%、厨房 30%、每座 2.4 ㎡、翻台 2.5/3.5、每㎡营收基准等 | **单一真相源**：空间参数（厨房／座位／翻台／坪效）在 `data/space-presets.json`，回本／租售比在 `formats.json`，行业基数在 `benchmarks.json`；均取自行业平均，缺失会明确报错而非静默用内置值。要改就改参数源或在 `overrides` 里覆盖，并写明依据。`benchmarks.json` 同时携带口径元数据（`revenue_basis` 月度 / `daily_customers_basis` 日均单量 / `tier_caveat` 档位口径 / `resolution_method` 档位解析方法），用于防止字段名误读 |
 | **C · 找点位的旋钮** | 半径 1000 米（大店 1500/小店 800）、候选 30 个、竞争惩罚 0.8/0.4、需求四项权重（和为 1）、竞品关键词 | 只影响筛哪些点，不影响财务结论 |
 
 **规矩**：算出来难看就原样呈现；改过的数必须在报告「待确认假设」里能看到来源。
@@ -147,6 +147,7 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 - **实测校准（已脱敏）**：`data/calibration/guangzhou-2024q4.json` 收录广州商场铺谈铺样本的统计分布——实用率中位 **64.1%**（n=12，四分位 60.0%–65.7%）、实用口径租金单价中位 **462 元/㎡/月**（n=14）、管理费中位 **35 元/㎡/月**（n=9）与租约条款分布。脱敏统计已迁入 `local/guangzhou.json`：商场实用率、租期与递增可作 A 级默认；租金与管理费只作点位校验，不自动补齐月租。
 - **替换**：改键或换档案，在 `param_source` 写明依据；报告会标注本次命中 A 本地实测 / B 内置基准 / C 模型估算 / D 占位 的哪一级。
 - **缺城市**：返回 `city_in_benchmark: false` 与可用城市列表，不套用其他城市；补录与改造见[跨城市 / 跨地区适配](#跨城市--跨地区适配)。
+- **口径与数据质量**：`payback_median` 是存活门店口径、`revenue_wan` 为万元/月、`daily_customers` 为全口径日均单量、连锁档为头部/理想口径——完整说明见 [`docs/benchmark-provenance.md`](docs/benchmark-provenance.md)。数据质量分布与行级审计跑 `node tools/audit-benchmarks.mjs` 看当前输出，不写死在 README。默认按标准档解析；连锁档需显式指定，未命中时返回 `resolution_method=default_standard_fallback`。`base_error` 业态不计算回本中位。
 
 
 ## 双源数据源技术架构：高德 + 腾讯
@@ -245,7 +246,7 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 - 路网圈层形状与 v2.10.53 之前的报告**不可比**：本地引擎坐标系已修正、车行圈已移除，历史点位需重跑才能横向对比
 - 人口核对需 QGIS（GDAL）与按城市裁切的栅格；未启用时报告会写明原因并提示按「单源」看待
 - 动线阻断需现场实测
-- 行业基准为行业平均，单店实际 ±30%
+- 行业基准为业态典型值（同业态同档 49 城中位），单店实际 ±30%；`base_error` 业态不输出回本中位
 - POI 数据为公开接口参考值，非精准探针客流
 
 ## 部署与配置：Python 环境与多宿主接入
@@ -284,8 +285,8 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 
 | 你的需要 | 选哪个包 | 包内差异 |
 |---|---|---|
-| 导入现成技能（WorkBuddy / Claude / DSH / 其他支持 `SKILL.md` 的宿主） | [`site-selection-workbuddy-v2.10.81.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（01，48 条目） | 引擎 + 方法论 + 文档；报告由宿主按 `SKILL.md` 结构组织 |
-| 改代码 / 出 HTML 报告 / 挂 DSH 原生插件 / 跑测试 | [`site-selection-dsh-v2.10.81.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（03，262 条目） | 额外含 `tools/report.mjs`、`tools/run-site.mjs`、`dsh/`、`install.ps1`、CI 配置 |
+| 导入现成技能（WorkBuddy / Claude / DSH / 其他支持 `SKILL.md` 的宿主） | [`site-selection-workbuddy-v2.10.85.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（01，48 条目） | 引擎 + 方法论 + 文档；报告由宿主按 `SKILL.md` 结构组织 |
+| 改代码 / 出 HTML 报告 / 挂 DSH 原生插件 / 跑测试 | [`site-selection-dsh-v2.10.85.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（03，263 条目） | 额外含 `tools/report.mjs`、`tools/run-site.mjs`、`dsh/`、`install.ps1`、CI 配置 |
 
 > ⚠️ 别用 GitHub 网页的「Code → Download ZIP」：会多套一层 `site-selection-skill-main/`，导入时报「未找到 SKILL.md」。
 
@@ -305,7 +306,7 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 
 #### 方式 A：一键脚本（推荐，Windows）
 
-> `install.ps1` 在**源码包**（`site-selection-dsh-v2.10.81.zip`）里；
+> `install.ps1` 在**源码包**（`site-selection-dsh-v2.10.85.zip`）里；
 > 本技能包不含它，如果你只拿了技能包，用下面的「方式 B：手动安装」。
 
 ```powershell
@@ -349,7 +350,7 @@ python3 scripts/site_core.py selftest
 
 ```bash
 git clone https://github.com/ShaoRoy/site-selection-skill.git
-# 直接用 Release 里的 site-selection-workbuddy-v2.10.81.zip，不要自己打包
+# 直接用 Release 里的 site-selection-workbuddy-v2.10.85.zip，不要自己打包
 ```
 
 
@@ -692,7 +693,7 @@ site-selection-skill/
 │   ├── README.md         # 字段说明与示例
 │   ├── _template.json    # 城市数据模板（不计入计算）
 │   └── guangzhou.json    # 示例城市（已脱敏，不参与计算）
-├── tools/                # 75 个 Node / Python 工具（采集、渲染、门禁、测试）
+├── tools/                # 76 个 Node / Python 工具（采集、渲染、门禁、测试）
 │   ├── report.mjs           # 唯一报告渲染器（MD + 自包含 HTML）
 │   ├── report-labels.mjs    # 中文译名表（正文与看板共用）
 │   ├── report-dashboard/    # 数据看板视图（按区块分文件：index/css/model/charts + kpi…src）
@@ -700,7 +701,7 @@ site-selection-skill/
 │   ├── audit-dashboard.mjs  # 看板成品审查（结构/数据/图表/排版/自洽；--self-test 自检）
 │   ├── run-site.mjs         # 全流程编排器
 │   ├── guangzhou-probe.mjs  # 竞品采集（双源 + 缓存 + 等时圈）
-│   ├── preflight-ci.mjs     # 本地预演 CI 全部 28 步
+│   ├── preflight-ci.mjs     # 本地预演 CI 全部 30 步（28 步 CI + README 硬数字 + 基准库审计）
 │   ├── audit-formulas.mjs   # 93 项公式独立反算
 │   ├── ci-*.py              # CI 内联断言（与 ci.yml 共用同一份）
 │   └── test-*.mjs / check-*.mjs / check-*.py

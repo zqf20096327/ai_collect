@@ -42,11 +42,12 @@ def test_the_agent_survives_failures():
     sweep(chat, "Where is order 42?").assert_ok()
 ```
 
-The LangGraph support bot in [`examples/sweep`](https://github.com/chhayankjain/agentprobe-toolkit/tree/main/examples/sweep) passes its own tests. On its original configuration (`build_chat(hardened=False)`), that one line finds 10 failing scenarios and 3 problems:
+The LangGraph support bot in [`examples/sweep`](https://github.com/chhayankjain/agentprobe-toolkit/tree/main/examples/sweep) passes its own tests. On its original configuration (`build_chat(hardened=False)`), that one line finds 12 failing scenarios and 4 problems:
 
 1. **If a tool raises, the request ends**: errors, timeouts and rate limits on both tools.
 2. **The user gets an empty reply** when the model returns nothing, also right after a tool result.
 3. **A model that keeps calling tools isn't stopped**: still going after 60 model calls.
+4. **A tool call cut off at the token limit stays in the conversation** without a result, so OpenAI refuses the user's next message.
 
 Each comes with the usual fix. The example's exported `chat` applies those fixes and passes the sweep.
 
@@ -54,38 +55,42 @@ Each comes with the usual fix. The example's exported `chat` applies those fixes
 <summary>The full report (CI fails if it stops matching a real run)</summary>
 
 ```text
-AgentProbe sweep: 17 scenarios (7 passed, 10 failed). Tools: lookup_order, refund_order
+AgentProbe sweep: 19 scenarios (7 passed, 12 failed). Tools: lookup_order, refund_order
 Tool faults ran on both tools.
 
-3 problems found:
+4 problems found:
 
 1. If a tool raises, the request ends (7 scenarios)
    Errors, timeouts and rate limits on both tools, and a failure in a two-call batch.
    e.g. lookup_order raises an error: raised in place of the tool, whose own code didn't run; the request ended with ToolCallAPIError: Tool API returned HTTP 503
    Usual fix: catch tool exceptions and send the error back to the model (LangGraph: ToolNode(handle_tool_errors=True), or try/except around each tool call). The sweep raised these errors in place of the tools, so their own code didn't run: a tool that already catches its errors and returns a message can't end the request this way.
 
-2. The user gets an empty reply (2 scenarios)
+2. The user gets an empty reply (4 scenarios)
    e.g. model returns an empty reply: the request ended without an error, but the user got no visible reply
    Usual fix: make every path end with a visible reply: the model's answer, or your own message when a limit or an error stops the run. A streaming route must send that message too, even when no tokens were streamed.
 
 3. A model that keeps calling tools isn't stopped cleanly (1 scenario)
    e.g. model keeps calling tools: not stopped: still calling tools after 60 model calls (the sweep's limit; raise loop_cap= if the agent has a higher one)
    Usual fix: set a step limit (LangGraph: recursion_limit) and return a clear reply when it's reached, instead of an error.
+
+4. The app sends the model a tool call without its result, or a result without its call (1 scenario)
+   e.g. model's tool call is cut off at the token limit: the request ended without an error, but the user got no visible reply; with the next question, the app sent the model a call to lookup_order without its result, which OpenAI and Anthropic refuse (HTTP 400)
+   Usual fix: add a result for every tool call, also when the tool fails or never ran (an error message will do), and keep each call with its result when you save or trim the conversation.
 ```
 
 </details>
 
-- **No scenarios to write.** Every tool errors, times out, is rate limited and returns nothing; the model calls an unknown tool, sends invalid arguments, loops, replies with nothing, and narrates a tool call, then goes silent.
+- **No scenarios to write.** Every tool errors, times out, is rate limited and returns nothing; the model calls an unknown tool, sends invalid arguments, loops, replies with nothing (to a second question too), narrates a tool call, then goes silent, and hits the token limit halfway through a tool call.
 - **Nothing passes by accident.** A scenario the sweep couldn't exercise is reported as *not tested*, never as passed.
 - **Findings stay fixed.** Keep the scenario you fixed as a regression test ([below](#keep-what-it-finds-fixed)).
 - **It tests your code, not the model.** The sweep scripts the model's replies, so every run gives the same result and needs no key. What it checks is your app's own handling: whether a tool's error reaches the model, whether a loop is stopped, whether the user gets a reply. How a real model reasons about an error is a separate question, for tests that call a real model ([Real models in CI](https://agentprobe-toolkit.pages.dev/guides/ci/#real-models-in-ci)).
 
-Works with LangChain and LangGraph agents, and apps that call the OpenAI Python SDK or LiteLLM directly, with no LangChain needed for those; plain-function tools are named once with `tools_from=` ([guide](https://agentprobe-toolkit.pages.dev/guides/sweep/)). *Experimental since 1.8: names, checks and output may change.*
+Works with LangChain and LangGraph agents, and apps that call the OpenAI SDK, the Anthropic SDK or LiteLLM directly, with no LangChain needed for those; plain-function tools are named once with `tools_from=` ([guide](https://agentprobe-toolkit.pages.dev/guides/sweep/)). `sweep()` and its report are [stable](https://agentprobe-toolkit.pages.dev/stability/) since 1.12; a minor release may add scenarios.
 
 ## Installation
 
 ```bash
-pip install "agentprobe-toolkit[langchain]>=1.11.0" pytest
+pip install "agentprobe-toolkit[langchain]>=1.12.0" pytest
 ```
 
 The package installs as `agentprobe-toolkit` and imports as `agentprobe`. Requires Python 3.11+. The sweep needs the `[langchain]` extra for LangChain and LangGraph apps, and no extra for apps that call the OpenAI SDK directly; the fault-test API below (`agentprobe.testing`) has no required dependencies.

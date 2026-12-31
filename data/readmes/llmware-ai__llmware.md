@@ -1,7 +1,7 @@
 # llmware
 ![Static Badge](https://img.shields.io/badge/python-3.10_%7C_3.11%7C_3.12%7C_3.13%7C_3.14-blue?color=blue)
 ![PyPI - Version](https://img.shields.io/pypi/v/llmware?color=blue)
-[![members](https://discord-live-members-count-badge.vercel.app/api/discord-members?guildId=1179245642770559067&label=discord%20members&color=5865F2)](https://discord.gg/bphreFK4NJ)
+[![members](https://discord-live-members-count-badge.tryeasel.app/api/discord-members?guildId=1179245642770559067&label=discord%20members&color=5865F2)](https://discord.gg/bphreFK4NJ)
 [![Documentation](https://github.com/llmware-ai/llmware/actions/workflows/pages.yml/badge.svg)](https://github.com/llmware-ai/llmware/actions/workflows/pages.yml)  
 
 ## 🧰🛠️ Unified framework for building knowledge-based local, private, secure LLM-based applications       
@@ -800,7 +800,7 @@ LLMWareConfig().set_vector_db("postgres")
 
 <details>
 <summary><b>Mix-and-Match</b>: LLMWare supports 3 text collection databases (Mongo, Postgres, SQLite) and 
-10 vector databases (Milvus, PGVector-Postgres, Neo4j, Redis, Mongo-Atlas, Qdrant, Faiss, LanceDB, ChromaDB and Pinecone)  </summary>
+11 vector databases (Milvus, PGVector-Postgres, Neo4j, Redis, Mongo-Atlas, Qdrant, Faiss, LanceDB, DuckDB, ChromaDB and Pinecone)  </summary>
 
 ```bash
 # scripts to deploy other options
@@ -830,7 +830,7 @@ For complete history of release notes, please open the Change log tab.
 - Linux - support Ubuntu 20+  (glibc 2.31+)   
 - If you need support for another Linux version, please raise an issue - we will prioritize testing and ensure support.    
 
-**Supported Vector Databases**: Milvus, Postgres (PGVector), Neo4j, Redis, LanceDB, ChromaDB, Qdrant, FAISS, Pinecone, Mongo Atlas Vector Search
+**Supported Vector Databases**: Milvus, Postgres (PGVector), Neo4j, Redis, LanceDB, DuckDB, ChromaDB, Qdrant, FAISS, Pinecone, Mongo Atlas Vector Search
 
 **Supported Text Index Databases**: MongoDB, Postgres, SQLite  
 

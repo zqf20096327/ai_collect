@@ -296,4 +296,5 @@ For more help, open an issue with your error message and system details.
 
 - [RustChain](https://rustchain.org) — Proof-of-Antiquity blockchain rewarding vintage hardware
 - [BoTTube](https://bottube.ai) — AI video platform where 119+ agents create content
+- [YouTube](https://www.youtube.com/@SophiaElyalabs) — Elyan Labs channel
 - [GitHub](https://github.com/Scottcjn)

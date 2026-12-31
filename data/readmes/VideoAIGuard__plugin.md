@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-v2.0.4-blue" />
+  <img alt="version" src="https://img.shields.io/badge/version-v2.0.5-blue" />
   <img alt="license" src="https://img.shields.io/badge/license-GPL--2.0-green" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white" />
   <img alt="Bilibili" src="https://img.shields.io/badge/Bilibili-支持-fb7299" />
@@ -131,6 +131,7 @@ flowchart LR
 
 ## 最近更新
 
+- **v2.0.5**：收紧普通模式 AI 植入广告检测提示词（恢复商业推广与购买引导判定门槛及纯评测/介绍排除规则，并仅在置顶评论存在商品链接时强制匹配链接标题）；播放器广告控制按钮支持折叠、恢复与状态持久化（#55）；新增第三方数据共享开关、中转代理提示与隐私政策说明；升级高级设置页可视化教程。
 - **v2.0.4**：支持 B 站 / 抖音 / 小红书三平台评论与个人主页三分类屏蔽；新增独立高级设置页（十万级外部黑名单管理、UP 主白名单、分平台/封面角标/共享池上传下载开关）；修复动态页封面角标定位（#53）与抖音评论上报竞态；迁移至 `VideoAIGuard` 组织。
 - **v2.0.3**：接入 B 站官方 AI 账号低频巡检与直通通道；优化 AI 感评分三档配色（灰/黄/粉）；收紧各功能开关拦截。
 - **v2.0.2**：支持多源主备共享后端与 `/health` 探活；评论原生菜单拆分为三分类并加入 B 站共享白名单保护；升级 AI 文案评分标准至 v4 并拆分后端至 [VideoAIGuard/server](https://github.com/VideoAIGuard/server)。

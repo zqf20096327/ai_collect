@@ -10,7 +10,9 @@
 
 **2.0 · Windows 10/11 x64 · Electron · Локальные модели и API**
 
-[Скачать исходники](https://github.com/EndBitCore/capri-desktop/archive/refs/heads/main.zip) · [Релизы](https://github.com/EndBitCore/capri-desktop/releases) · [English](README.en.md)
+**[Скачать Capri для Windows (.exe)](https://github.com/EndBitCore/capri-desktop/releases/latest/download/Capri-desktop.exe)**
+
+[Все релизы](https://github.com/EndBitCore/capri-desktop/releases) · [Исходники ZIP](https://github.com/EndBitCore/capri-desktop/archive/refs/heads/main.zip) · [English](README.en.md)
 
 [Быстрый старт](#быстрый-старт) · [Возможности](#возможности) · [Руководство](docs/GUIDE.ru.md) · [Разработка](docs/DEVELOPMENT.md)
 
@@ -157,4 +159,4 @@ flowchart LR
 
 Исходный код распространяется по **PolyForm Noncommercial License 1.0.0**. Лицензия содержит условия некоммерческого использования и распространения. Арт персонажа в <code>assets/capri/</code> и <code>docs/</code> исключён из лицензии кода и принадлежит соответствующим правообладателям. Полные условия и уведомления находятся в [LICENSE](LICENSE).
 
-Изображения в документации — существующий арт проекта и предоставленные скриншоты интерфейса.
+Капри и исходные кадры относятся к Cyberpunk: Edgerunners. Часть поз дорисовала команда Capri Desktop. Галерея содержит экспорт этих ресурсов, а скриншоты показывают интерфейс приложения. Условия лицензии кода не распространяются на изображение персонажа.

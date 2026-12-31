@@ -11,7 +11,7 @@
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-1.85%2B-c23b19?style=flat-square&logo=rust&logoColor=white" alt="Rust 1.85+" /></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/unsafe__code-forbid-10704c?style=flat-square&logo=rust&logoColor=white" alt="unsafe_code = forbid" /></a>
   <a href="server.json"><img src="https://img.shields.io/badge/MCP-2025--06--18-202224?style=flat-square&logoColor=white" alt="MCP 2025-06-18" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-v0.10.28-c23b19?style=flat-square&logoColor=white" alt="v0.10.28" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-v0.10.29-c23b19?style=flat-square&logoColor=white" alt="v0.10.29" /></a>
   <a href="https://crates.io/crates/mini-mcpd"><img src="https://img.shields.io/crates/v/mini-mcpd?style=flat-square&color=c23b19&logo=rust&logoColor=white" alt="crates.io" /></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=computer-use-mini"><img src="https://img.shields.io/badge/MCP%20Registry-live-10704c?style=flat-square&logoColor=white" alt="Official MCP Registry" /></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-28292a?style=flat-square&logoColor=white" alt="Linux | Windows | macOS" /></a>
@@ -106,7 +106,7 @@ New to MCP? See the plain-English **[Beginner Guides](docs/guides/README.md)** (
 <details>
 <summary>Advanced / CLI options</summary>
 
-Pin a specific release or custom directory with `MINI_MCP_VERSION=v0.10.28` and `MINI_MCP_INSTALL_DIR=...`, or configure from the terminal:
+Pin a specific release or custom directory with `MINI_MCP_VERSION=v0.10.29` and `MINI_MCP_INSTALL_DIR=...`, or configure from the terminal:
 
 ```bash
 mini-mcpd --init --preset gemini-safe --client gemini
@@ -114,6 +114,7 @@ mini-mcpd --init --preset gemini-safe --client gemini
 mini-mcpd connect <claude|claude-code|cursor|vscode|gemini|codex|opencode|windsurf|zed|cline>
 mini-mcpd --mcp-config --client <claude|claude-code|cursor|vscode|gemini|codex|opencode|windsurf|zed|cline> --write
 mini-mcpd --doctor
+mini-mcpd failures --window 24h
 ```
 
 </details>
@@ -129,7 +130,7 @@ Cloud AI apps (Gemini, Claude.ai, ChatGPT) usually accept a single remote HTTPS 
 - **One HTTPS URL, Zero OAuth Dance**: Constant-time high-entropy capability URLs paired with a built-in **1-click Cloudflare Quick Tunnel** (or your own permanent named tunnel). Paste one URL into Gemini, Claude.ai, ChatGPT, Cursor, or VS Code.
 - **Real Signed-In Chrome + Live Human Takeover**: A lightweight Chrome MV3 extension with native CDP fallback (`profile="user"` + `profile="agent"`). Agent tabs live in color-coded Tab Groups with a floating **Control Pill** (`Working...` / `Take control` / `Done`) and toolbar popup. Click **Take control** to pause the agent for 2FA or CAPTCHAs, then **Done** to resume.
 - **Fast, Small, and Token-Efficient**: 21 strict-schema tools (`< 5,000` tokens, 94% smaller than 92-tool stacks) covering Shell, Persistent PTYs, Ripgrep/Atomic FS (with 64 MB rollback), PDF/DOCX/XLSX/Image reads, Signed-In Browser, background Desktop GUI (`MainWindowHandle=0` on Windows, X11/AT-SPI2 on Linux), compound `batch`, and 5 built-in MCP Prompts. Snapshots run in **5.21 ms** (**1.58 ms / ~65 tokens** with `since="latest"` diffs), cutting end-to-end LLM tokens by **59%–72%** vs. Playwright MCP and Chrome DevTools MCP.
-- **Loopback Control Center (`/ui`)**: Mint isolated links per agent (*Gemini Research — Read-Only*, *Claude Code — Shell + FS*, *Ops — Full*), toggle any of the 21 tools (`Off` / `RO` / `Scoped` / `Full`) with zero restart, and monitor live activity and `audit.jsonl`.
+- **Loopback Control Center (`/ui`)**: Mint isolated links per agent (*Gemini Research — Read-Only*, *Claude Code — Shell + FS*, *Ops — Full*), toggle any of the 21 tools (`Off` / `RO` / `Scoped` / `Full`) with zero restart, and monitor live activity, `audit.jsonl`, and persistent `tool-failures.jsonl` patterns (`mini-mcpd failures`).
 
 <p align="center">
   <picture>
@@ -176,7 +177,7 @@ Measured on Ubuntu 24.04 LTS x86_64 and headless Windows 11 x86_64 (`CREATE_NO_W
 | **Linux Warm `system_info` (p50)** | **0.22–0.57 ms** | 102.31 ms (**180x–463x faster**) |
 | **Windows 11 Warm `system_info` (p50)** | **0.422 ms** | 228.57 ms (**541x faster**) |
 | **Windows 11 4-Tool Parallel `batch`** | **29.16 ms** | 224.15 ms (**7.7x faster**) |
-| **Verification Gate** | **43/43 E2E · 15/15 hostile-DOM E2E · 84/84 ext unit · 583+ Rust tests · 162/162 guardrails · 0 CVEs** | — |
+| **Verification Gate** | **43/43 E2E · 15/15 hostile-DOM E2E · 84/84 ext unit · 627+ Rust tests · 180/180 guardrails · 0 CVEs** | — |
 
 ### Same-Host Competing MCP Servers
 
@@ -256,7 +257,7 @@ Start-ScheduledTask -TaskName "ComputerUseMiniMcp"
 
 ```bash
 cargo build --release --locked
-bash scripts/check_guardrails.sh   # 162/162 codified guardrails
+bash scripts/check_guardrails.sh   # 180/180 codified guardrails
 make verify && make verify-win
 make test-ext                      # tests/ext_unit_tests.mjs (extension JS unit tests)
 make test-hostile-dom              # tests/hostile_dom_e2e.mjs (headless Chrome hostile-DOM E2E)

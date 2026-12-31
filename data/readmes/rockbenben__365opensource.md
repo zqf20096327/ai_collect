@@ -4,9 +4,9 @@
 
 > 我用 AI 把大家的需求做成免费开源的工具。目标是一年发布 300+ 个项目。
 
-**[全部 53 个项目](#全部项目)** · [最近发布](#最近发布) · [如何参与](#如何参与)
+**[全部 55 个项目](#全部项目)** · [最近发布](#最近发布) · [如何参与](#如何参与)
 
-[按截图浏览项目](https://365.aishort.top/) · [免费提交需求](https://365.aishort.top/submit) · [赞助](https://365.aishort.top/submit?mode=support)
+[按截图浏览项目](https://365.aishort.top/) · [免费提交需求](https://365.aishort.top/submit) · [赞助](https://365.aishort.top/sponsor)
 
 ## 精选项目
 
@@ -51,32 +51,30 @@
 
 ## 最近发布
 
+- 055 [三国暴兵冲锋](https://github.com/rockbenben/mini-games/tree/main/sanguo-mob-rush) · [在线体验](https://games.aishort.top/sanguo-mob-rush/) 左右换道、穿门增兵，带队挑战 12 关剧情战役或无尽守桥。
+- 054 [SailPick 蓝帆选品](https://github.com/rockbenben/sailpick) · [下载 Windows x64 便携版](https://github.com/rockbenben/sailpick/releases/latest) 按价格、星级和评论数筛选亚马逊美国站商品，最多同时对比 4 款。
 - 053 [离线三维相册](https://github.com/rockbenben/3d-photo-archive) · [下载离线版](https://github.com/rockbenben/3d-photo-archive/releases/latest/download/3d-photo-archive-offline.zip) 给老照片里的物件写故事，切换年代对比示例客厅。离线原型已暂停开发，导入照片不会自动生成三维模型。
 - 052 [RubricDesk](https://github.com/rockbenben/rubric-desk) 用模板批量评审工单或字幕，逐项复核后导出 Excel。
 - 051 [minday](https://github.com/rockbenben/minday) 把随笔整理成待办和记忆，早晚生成简报，支持自托管。
-- 050 [人生 IF 线](https://github.com/rockbenben/if-lines) · [体验](https://if.newzone.top/) 尝试不同的人生选择，回看每一步的影响和出处。
-- 049 [EventPrep](https://github.com/rockbenben/event-prep) · [体验](https://event.newzone.top/) 按天查看会程、发现时间冲突，离线使用行前清单。
 
 ## 如何参与
 
 ### 免费提交
 
-打开[需求表单](https://365.aishort.top/submit)，选择「免费提交」，写下你需要的工具和想解决的问题，点击「提交需求」即可。无需登录，审核通过后可在[项目列表](https://365.aishort.top/)查看。
+[提交需求](https://365.aishort.top/submit)，说说你想用什么工具、解决什么问题。无需登录，审核后可在[项目列表](https://365.aishort.top/)查看进度。
 
 ### 赞助
 
-打开[赞助页面](https://365.aishort.top/submit?mode=support)，用微信扫码付款。金额自定，无需提交需求。
+如果你喜欢这个计划，欢迎[扫码赞助](https://365.aishort.top/sponsor)，金额自定。
 
 **赞助满 100 元可享以下权益**
 
-- 优先开发你的需求，赞助金额越高越优先。具体交付日期不作保证。
+- 优先安排开发，赞助金额越高越优先。
 - 加入赞助者微信群，直接沟通开发细节。
 - 在对应项目的 README 中署名。
-- 列入项目的 GitHub 贡献者名单。符合统计条件的贡献会显示在个人贡献热力图上。
+- 列入项目的 GitHub 贡献者名单。
 
-如有需求，请在**付款备注**中填写**需求名称**，并在表单中点击「提交需求」。扫码付款不会自动提交需求。
-
-请保存付款截图。赞助满 100 元后，扫描页面上的微信二维码添加好友，在好友申请中备注「365赞助」。通过后发送付款截图，如有需求请一并说明，方便我核对并安排权益。
+赞助后请添加微信，备注「365赞助」。具体需求我们在微信里聊。
 
 ## 全部项目
 
@@ -100,11 +98,13 @@
 - 011 [Markbook](https://github.com/rockbenben/markbook) · [体验](https://markbook.newzone.top) 把本地 Markdown 和文本文件合成可搜索、可导出的书。
 - 009 [Soundlings](https://github.com/rockbenben/soundlings) · [体验](https://sound.newzone.top/) 让孩子听声音、猜声音，睡前可以设定时器。
 - 007 [JuFlow](https://github.com/rockbenben/juflow) 集中阅读雪球、集思录和微信公众号等平台的文章。
+- 006 [Chat Deck](https://github.com/rockbenben/chat-deck) 在本地统一调用 Claude、Gemini 等命令行助手。
 - 003 [Json2Card](https://github.com/rockbenben/json2card) 把 JSON 数据排成可分享的图片，支持网页、CLI 和 API。
 - 002 [Legend Talk](https://github.com/rockbenben/legend-talk) · [体验](https://talk.newzone.top/) 和历史人物单独对话，或邀请多人参加圆桌讨论。
 
 ### 桌面工具
 
+- 054 [SailPick 蓝帆选品](https://github.com/rockbenben/sailpick) · [下载 Windows x64 便携版](https://github.com/rockbenben/sailpick/releases/latest) 按价格、星级和评论数筛选亚马逊美国站商品，最多同时对比 4 款。
 - 052 [RubricDesk](https://github.com/rockbenben/rubric-desk) 用模板批量评审工单或字幕，逐项复核后导出 Excel。
 - 048 [StashBay](https://github.com/rockbenben/stashbay) · [下载](https://github.com/rockbenben/stashbay/releases) 在 Windows 上暂存多处文件，整批拖到目标窗口，支持撤销。
 - 045 [生活指南](https://github.com/rockbenben/life-guide) · [下载](https://github.com/rockbenben/life-guide/releases) · [体验](https://life.newzone.top/) 按天查看手册中的步骤、注意事项和定时提醒。
@@ -134,15 +134,14 @@
 - 030 [html-shot](https://github.com/rockbenben/aishort-skills/tree/main/skills/html-shot) 把 HTML、网页和 SVG 渲染成截图、图标或分享卡片。
 - 029 [AI 求职助手](https://github.com/rockbenben/ai-job-search-cn) 在本地对比国内岗位匹配度，生成中文简历和投递话术。
 - 010 [Dedupe Novels](https://github.com/rockbenben/dedupe-novels) 识别同一本中文小说的不同版本，去重并保留较完整的一版。
-- 006 [Chat Deck](https://github.com/rockbenben/chat-deck) 在本地统一调用 Claude、Gemini 等命令行助手。
 - 004 [MDX CLI](https://github.com/rockbenben/mdx-cli) 在终端查询 MDX 词典，支持模糊搜索和多词典联查。
 
 ### 游戏
 
+- 055 [三国暴兵冲锋](https://github.com/rockbenben/mini-games/tree/main/sanguo-mob-rush) · [在线体验](https://games.aishort.top/sanguo-mob-rush/) 左右换道、穿门增兵，带队挑战 12 关剧情战役或无尽守桥。
 - 050 [人生 IF 线](https://github.com/rockbenben/if-lines) · [体验](https://if.newzone.top/) 尝试不同的人生选择，回看每一步的影响和出处。
 - 034 [神仙打架](https://github.com/rockbenben/shenxian-fight) · [体验](https://fight.newzone.top/) 在手机横屏格斗游戏中选角色、连招闯关。
 - 025 [逐光 · 夸父逐日](https://github.com/rockbenben/kuafu) · [体验](https://kuafu.newzone.top/) 在剪影山川间奔跑，追逐太阳。
-- 021 [山河十四年](https://github.com/rockbenben/shanhe-14) · [体验](https://shanhe14.newzone.top/) 从亲历者的记载走进 1931 至 1945 年的历史。
 - 015 [千世书](https://github.com/rockbenben/thousand-lives) · [体验](https://lives.newzone.top) 选择剧本，在 AI 文字游戏中体验不同的人生。
 
 ### 移动端 App
@@ -157,6 +156,7 @@
 
 - 037 [SceneAnchor](https://github.com/rockbenben/scene-anchor) 在 OBS 32 中用文件夹、颜色和搜索管理场景。
 - 024 [安卓碎屏拯救](https://github.com/rockbenben/salvaging-cracked-android-screens) 将安卓画面限制在碎屏后仍可用的区域。
+- 021 [山河十四年](https://github.com/rockbenben/shanhe-14) · [体验](https://shanhe14.newzone.top/) 从亲历者的记载走进 1931 至 1945 年的历史。
 - 005 [Bring Obsidian to Front](https://github.com/rockbenben/bring-obsidian-to-front) · [插件页](https://community.obsidian.md/plugins/bring-to-front) 收到指定通知时将 Obsidian 窗口置顶，可设置免打扰时段。
 
 ## 关于计划

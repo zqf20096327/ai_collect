@@ -170,8 +170,7 @@ or click one of the badges below.
 
 |       **Feature**       |      **FOSS**      |     **Market**     |
 |:-----------------------:|:------------------:|:------------------:|
-|       QR Scanner        |       Zxing        |       MlKit        |
-| Auto Background Remover |       LiteRT       |   LiteRT, ML Kit   |
+| Auto Background Remover |       LiteRT       |   LiteRT, MlKit    |
 |    Document Scanner     |       OpenCV       |       MlKit        |
 |     RAR Decryption      |        :x:         |       Junrar       |
 |        Analytics        |        :x:         | :white_check_mark: |
@@ -1772,7 +1771,7 @@ or click one of the badges below.
         * MobileSAM
         * BiRefNet Swin Tiny
         * ViTMatte Small
-        * ML Kit Selfie Segmentation (Market)
+        * MediaPipe Selfie Segmentation
         * ML Kit Subject Segmentation (Market)
     * Face detection and recognition
         * YuNet
@@ -2149,7 +2148,7 @@ or click one of the badges below.
     - Duplicate Finder
         - Exact copy and visually similar image detection with adjustable sensitivity
         - Keep recommendations by quality, file size, date or selection order
-    - Android Quick Settings tiles for common tools and screenshot actions
+    - Custom Android Quick Settings tiles for any tool, with screenshot and clipboard input where supported
     - Customizable home screen widgets for photos, slideshows and favorite tools
     - Main screen tool search (enable **Settings → Tools Arrangement → Search**)
     - Searchable in-app Help & Tips

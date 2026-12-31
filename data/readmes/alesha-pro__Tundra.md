@@ -10,60 +10,66 @@
   <img src="https://img.shields.io/badge/NVIDIA_Ampere-sm__86_%2F_sm__80-0369A1?labelColor=0F172A" alt="NVIDIA Ampere sm_86 / sm_80">
   <img src="https://img.shields.io/badge/CUDA-12.8-0284C7?labelColor=0F172A" alt="CUDA 12.8">
   <img src="https://img.shields.io/badge/Linux_%26_Windows-x86__64-0369A1?labelColor=0F172A" alt="Linux and Windows x86_64">
-  <a href="https://github.com/alesha-pro/Tundra/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/version-v0.2.2-0284C7?labelColor=0F172A" alt="v0.2.2"></a>
+  <a href="https://github.com/alesha-pro/Tundra/releases/tag/v0.3.0"><img src="https://img.shields.io/badge/version-v0.3.0-0284C7?labelColor=0F172A" alt="v0.3.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0369A1?labelColor=0F172A" alt="MIT License"></a>
 </p>
 
-**Run fast local models on the NVIDIA Ampere GPUs you already own, on Linux and Windows.** Load standard GGUF weights on GeForce RTX 30 series, RTX A6000 or A100, open the built-in web chat or connect any OpenAI-compatible app, and scale across one, two or four cards.
+**Run Qwen4-35B-A3B on one RTX 3090 with room for 262,144 tokens.** [FROST3.5](docs/FROST.md) keeps all 10,240 experts on the card during generation. On a short writing task, the Linux release generated **238 tok/s** with DFlash-2 and **177 tok/s** with drafting off. The image encoder runs on your CPU.
+After [installation](#install), run `python configs/prepare.py qwen4 --quick-start` and open **http://127.0.0.1:8080/**. Add `--cvec` for optional steering.
 
 ## Why Tundra
+- **Choose your tradeoff.** [FROST weights](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-FROST-Uncensored-GGUF) range from 17.18 to 20.46 GiB for the main shard. FROST4 cut confident next-token disagreements from 125 to 94 against UD-IQ4_XS on the same 48 prompts.
+- **Use the hardware you have.** Split a model across cards or keep colder experts in RAM or on NVMe. In a two-server test, spreading CPU work across cores raised generation from 145 to 263 tok/s on one worker.
+- **Serve your apps.** Use the WebUI or OpenAI and Anthropic APIs with tools, thinking, prompt caching and vision on supported models. [Run several models or load LoRA adapters](docs/SERVING.md). [What changed in v0.3.0](CHANGELOG.md)
 
-- **Tuned natively for Ampere.** CUDA 12.8 kernels target `sm_86` and `sm_80`, with zero spills across 353 profiled RTX 3090 kernels. One RTX 3090 reached **420–455 tok/s** on Muse-Glimmer 1.5 30B and **359 tok/s** on Qwen4-35B-A3B for code, and **151–158 tok/s** on Inkling 2 Mini for prose. With native tensor parallelism, Hy4.1-Flash reached **188 tok/s** on 4× RTX 3090. [See the runs](downstream/docs/BENCHMARKS.md).
-- **Run models larger than your VRAM.** Keep frequently used experts on the GPU and stream the rest from system RAM (`--offload ram`) or NVMe (`--offload nvme`). Split layers across cards with `--tp 2` or `--tp 4`.
-- **Chat or build an app.** Switch between Arctic Light and Polar Night in the WebUI, or connect through the OpenAI- and Anthropic-compatible `/v1` API. Vision, prompt caching, tool calling and thinking are on by default for supported models. Steer responses with `--cvec`.
-- **Research you can run today.** Tundra keeps turning verified research ideas into real Ampere kernels: mixed-bitwidth Unsloth Dynamic packs, drift-free speculative checks, packed embeddings and reasoning vectors. **[See what is implemented and measured →](docs/RESEARCH.md)**
-- **Prebuilt for Linux and Windows.** Prepare local profiles with the included tools. The Windows ZIP includes the CUDA 12.8 runtime. Both packages are MIT licensed.
+**One RTX 3090, DFlash-2 and CPU Vision.** Each cell shows the largest tested window in tokens and peak VRAM in MiB, with all experts resident at load and decode. The CPU encoder added 0 MiB in 14 image tests.
+<table><tr><th>Main shard</th><th>INT8 cache</th><th>FP16 cache</th><th>8-bit keys, 4-bit values</th></tr>
+<tr><td>FROST3 · 17.18 GiB</td><td>262,144 / 22,377</td><td>229,376 / 24,169</td><td>262,144 / 21,777</td></tr>
+<tr><td>FROST3.5 · 18.28 GiB</td><td>262,144 / 23,553</td><td>163,840 / 23,915</td><td>262,144 / 22,901</td></tr>
+<tr><td>FROST4 · 20.46 GiB</td><td>131,072 / 24,285</td><td>65,536 / 24,145</td><td>163,840 / 24,289</td></tr></table>
+
+With FROST4, keeping 98,304 INT8 cache positions on the card and streaming the rest from RAM gave **195.6 tok/s** after 261,888 prompt tokens. [Setup and measurements](docs/FROST.md)
 
 ## Install
-
 Start with a current NVIDIA driver and Python 3.10+ on an `sm_86` card. For A100, [build for sm_80](downstream/docs/BUILDING.md).
 
 ### Linux x86_64
-
-Ubuntu 22.04+ or equivalent, glibc 2.34+ and CUDA 12.8 runtime libraries.
+Ubuntu 22.04+ or equivalent, glibc 2.34+, CUDA 12.8 runtime libraries, `libgomp1` and `libssl3`.
 ```sh
-curl -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.2.2/tundra-0.2.2-linux-x86_64-cuda12.8.tar.gz
-mkdir tundra && tar -xzf tundra-0.2.2-linux-x86_64-cuda12.8.tar.gz -C tundra && cd tundra
+curl -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.3.0/tundra-0.3.0-linux-x86_64-cuda12.8.tar.gz
+mkdir tundra && tar -xzf tundra-0.3.0-linux-x86_64-cuda12.8.tar.gz -C tundra && cd tundra
 python3 -m venv .venv && . .venv/bin/activate && python -m pip install -r requirements.txt huggingface_hub && bin/tundra --version
 ```
 
-### Windows 10/11 x64
-
-Run in Command Prompt (`cmd.exe`) with Python on your PATH.
+### Windows 10/11 x64 (Command Prompt)
 
 ```bat
-curl.exe -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.2.2/tundra-0.2.2-windows-x86_64-cuda12.8.zip
-mkdir tundra && tar.exe -xf tundra-0.2.2-windows-x86_64-cuda12.8.zip -C tundra && cd tundra
+curl.exe -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.3.0/tundra-0.3.0-windows-x86_64-cuda12.8.zip
+mkdir tundra && tar.exe -xf tundra-0.3.0-windows-x86_64-cuda12.8.zip -C tundra && cd tundra
 python -m venv .venv && call .venv\Scripts\activate.bat && python -m pip install -r requirements.txt huggingface_hub && bin\tundra.cmd --version
 ```
 
-Choose a model below. Once it starts, open **http://127.0.0.1:8080/** or point your client at `http://127.0.0.1:8080/v1`.
+Point your API client at `http://127.0.0.1:8080/v1`.
 
 ## Models
+Choose a model below. For [Ling-3.2-Air](docs/LING.md), build the separate source runner.
 
-Run the download and setup once. Choose **standard** (first serve line) or **abliteration / uncensored** (second line with `--cvec`, where available).
-
-Restart without the vector to turn steering off. On Windows use `bin\tundra.cmd` in place of `bin/tundra`. [Setup and options](downstream/docs/BUILDING.md#model-profiles).
+On Windows use `bin\tundra.cmd` in place of `bin/tundra`. [Setup and options](downstream/docs/BUILDING.md#model-profiles).
 
 <details><summary><img src="docs/media/models/qwen.svg" width="22" alt="" align="middle"> &nbsp;<b>Qwen4-35B-A3B</b></summary>
 
-**[Full model guide, benchmarks and presets →](docs/models/qwen4-35b-a3b.md)** · [alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF) includes DFlash-2 and the n-gram table. For UD-IQ4_XS, UD-Q4_K_M or UD-Q4_K_XL, see [Unsloth Dynamic](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF).
-
+**[Qwen4 guide](docs/models/qwen4-35b-a3b.md)** · [Choose a FROST profile](docs/FROST.md) · [GSQ-RCO](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF) · [Unsloth Dynamic](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF)
 ```sh
-hf download alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF --include "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" --include "ngram/Qwen4-35B-A3B-ngram-IQ4_NL.gguf" --include "mmproj-F16.gguf" --include "dflash2-q4_0-sel4.pack" --include "expert-profile-40x256.bin" --include "qwen4-35b-a3b-cvec-nht.gguf" --local-dir models/qwen4
-python configs/prepare.py qwen4
+python configs/prepare.py qwen4 --quick-start
+```
+This downloads FROST3.5, prepares the model and starts the server. Add `--frost frost4` for quality or `--frost frost3` for more free memory. To restart with or without the vector, choose one command.
+```sh
 bin/tundra serve --config qwen4.json
 bin/tundra serve --config qwen4.json --cvec models/qwen4/qwen4-35b-a3b-cvec-nht.gguf:1.0 --cvec-layers 1:39
+```
+For the alternative GSQ-RCO profile, use a separate installation and prepare the local files with `python configs/prepare.py qwen4` after this download.
+```sh
+hf download alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF --include "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" --include "ngram/Qwen4-35B-A3B-ngram-IQ4_NL.gguf" --include "mmproj-F16.gguf" --include "dflash2-q4_0-sel4.pack" --include "expert-profile-40x256.bin" --include "qwen4-35b-a3b-cvec-nht.gguf" --local-dir models/qwen4
 ```
 </details>
 <details><summary><img src="docs/media/models/meta.svg" width="22" alt="" align="middle"> &nbsp;<b>Meta Muse-Glimmer 1.5 30B</b></summary>
@@ -79,7 +85,7 @@ bin/tundra serve --config glimmer.json --cvec models/glimmer/Muse-Glimmer-1.5-30
 </details>
 <details><summary><img src="docs/media/models/qwen.svg" width="22" alt="" align="middle"> &nbsp;<b>Qwen3.8-Flash-Next</b></summary>
 
-**[Full model guide, benchmarks and presets →](docs/models/qwen3.8-flash-next.md)** · [alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF](https://huggingface.co/alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF) · [Pruned Coder](https://huggingface.co/alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Coder-Strata-GGUF) · [Looped adapter](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next). Use the [Linux flash_next archive](https://github.com/alesha-pro/Tundra/releases/download/v0.2.2/tundra-0.2.2-flash_next-linux-x86_64-cuda12.8.tar.gz) in its own folder. Use `--looped-adapter` with the [setup below](downstream/docs/BUILDING.md#model-profiles). On Windows [build flash_next](downstream/docs/BUILDING.md#model-profiles).
+**[Full model guide, benchmarks and presets →](docs/models/qwen3.8-flash-next.md)** · [alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF](https://huggingface.co/alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF) · [Pruned Coder](https://huggingface.co/alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Coder-Strata-GGUF) · [Looped adapter](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next). Use the [Linux flash_next archive](https://github.com/alesha-pro/Tundra/releases/download/v0.3.0/tundra-0.3.0-flash_next-linux-x86_64-cuda12.8.tar.gz) in its own folder. Use `--looped-adapter` with the [setup below](downstream/docs/BUILDING.md#model-profiles). On Windows [build flash_next](downstream/docs/BUILDING.md#model-profiles).
 
 ```sh
 hf download alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF --include "IQ3_S/*.gguf" --include "mmproj-Qwen3.8-Flash-Next-BF16.gguf" --include "Huihui-Qwen3.8-Flash-Next-refusal-direction-r.gguf" --local-dir models/flash
@@ -133,13 +139,11 @@ bin/tundra serve --config dsv41.json --offload nvme
 </details>
 
 ## Hardware
-
 - **RTX 3060 12 GB, RTX 3080 / 3080 Ti** (`sm_86`) · Start with a compact quantization and RAM offload.
 - **RTX 3090 / 3090 Ti, RTX A6000** (`sm_86`) · Use the prebuilt archives for one or more cards.
 - **A100** (`sm_80`) · Build with the `ampere-80` preset. [Hardware & Profiles](downstream/docs/HARDWARE.md)
 
 ## Docs & License
-
 [Benchmarks & Methodology](downstream/docs/BENCHMARKS.md) · [Hardware & Profiles](downstream/docs/HARDWARE.md) · [Building from source](downstream/docs/BUILDING.md) · [Third-Party Licenses](THIRD_PARTY_LICENSES.md)
 
 [MIT License](LICENSE). Built on [Strata](https://github.com/Niko1221/Strata) by Niko1221 and the Strata contributors. [Upstream sync](downstream/sync/sync.sh) · [Credits](NOTICE)

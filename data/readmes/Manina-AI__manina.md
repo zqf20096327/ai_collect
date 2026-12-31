@@ -14,9 +14,9 @@ No Mac required, no jailbreak, no board: Manina CLI runs on Windows or macOS and
   <a href="https://github.com/Manina-AI/manina/stargazers"><img src="https://img.shields.io/github/stars/Manina-AI/manina?style=flat-square&color=111111&logo=github" alt="GitHub stars"></a>
   <a href="https://manina.ai/llm?utm_source=github&amp;utm_medium=readme&amp;utm_content=manina-en-badge"><img src="https://img.shields.io/badge/Try%20in%20Browser-manina.ai%2Fllm-111111?style=flat-square" alt="Try Manina-4B in Browser"></a>
   <a href="https://www.npmjs.com/package/manina"><img src="https://img.shields.io/npm/v/manina?style=flat-square&color=111111&logo=npm" alt="npm"></a>
-  <a href="https://huggingface.co/manina-ai/Manina-4B-HD-1.0?utm_source=github&utm_medium=readme_badge&utm_campaign=manina-cli"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Manina--4B--HD--1.0-111111?style=flat-square" alt="Hugging Face model: Manina-4B-HD-1.0"></a>
+  <a href="https://huggingface.co/manina-ai/Manina-4B-HD-2.0?utm_source=github&utm_medium=readme_badge&utm_campaign=manina-cli"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Manina--4B--HD--2.0-111111?style=flat-square" alt="Hugging Face model: Manina-4B-HD-2.0"></a>
   <a href="https://arxiv.org/abs/2612.00985"><img src="https://img.shields.io/badge/arXiv-2612.00985-111111?style=flat-square" alt="arXiv: 2612.00985"></a>
-  <a href="https://paperswithcode.co/api/v1/papers/2612.00985/leaderboard-badge-link?eval=51835"><img src="https://img.shields.io/badge/ScreenSpot--v2%20mobile-96.81%25-111111?style=flat-square" alt="ScreenSpot-v2 mobile: 96.81%"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2612.00985/leaderboard-badge-link?eval=51835"><img src="https://img.shields.io/badge/ScreenSpot--v2%20mobile%20%C2%B7%20HD--1.0-96.81%25-111111?style=flat-square" alt="ScreenSpot-v2 mobile, Manina-4B-HD-1.0: 96.81%"></a>
   <img src="https://img.shields.io/badge/iPhone-AirPlay-111111?style=flat-square&logo=apple" alt="iPhone over AirPlay">
   <img src="https://img.shields.io/badge/Android-adb-111111?style=flat-square&logo=android" alt="Android over adb">
 </p>
@@ -68,7 +68,8 @@ Manina looks at a live video of the phone's screen, not at screenshots, and acts
 | Model | What it is | Links |
 |---|---|---|
 | **Manina&#8209;4B&#8209;Lite&#8209;1.0** | The model your tasks run on: Locate & Act for live phone steps, served by your Manina account. | [Prices](https://manina.ai/docs/models?ref=github-manina) · [Playground](https://manina.ai/llm?ref=github-manina&utm_source=github&utm_medium=readme&utm_content=manina-en-models) |
-| **Manina&#8209;4B&#8209;HD&#8209;1.0** | Open-weight 4B grounding model, single pass at a 1,280-token visual budget: **96.81%** on ScreenSpot-v2 mobile. | [🤗&nbsp;Weights](https://huggingface.co/manina-ai/Manina-4B-HD-1.0?utm_source=github&utm_medium=readme&utm_campaign=manina-cli) · [🤗&nbsp;Demo](https://huggingface.co/spaces/henryht11111/Manina-4B-HD-1.0-Demo?utm_source=github&utm_medium=readme&utm_campaign=manina-cli) · [📄&nbsp;arXiv](https://arxiv.org/abs/2612.00985) |
+| **Manina&#8209;4B&#8209;HD&#8209;2.0** | Open-weight 4B grounding model on Qwen3.5-4B, for phone, web and 4K desktop screens. Runs in `transformers`, vLLM, llama.cpp, Ollama and LM Studio. With AutoZoom (two passes): **95.21%** on ScreenSpot-v2 mobile, **76.60%** on OSWorld-G-Refined, **70.46%** on ScreenSpot-Pro. Official GGUF Q4_K_M (2.7 GB): 94.34% on all 1,272 ScreenSpot-v2 items. | [🤗&nbsp;Weights](https://huggingface.co/manina-ai/Manina-4B-HD-2.0?utm_source=github&utm_medium=readme&utm_campaign=manina-cli) · [🤗&nbsp;GGUF](https://huggingface.co/manina-ai/Manina-4B-HD-2.0-GGUF?utm_source=github&utm_medium=readme&utm_campaign=manina-cli) · [🤗&nbsp;Demo](https://huggingface.co/spaces/henryht11111/Manina-4B-HD-2.0-Demo?utm_source=github&utm_medium=readme&utm_campaign=manina-cli) |
+| **Manina&#8209;4B&#8209;HD&#8209;1.0** | Open-weight 4B grounding model, single pass at a 1,280-token visual budget: **96.81%** on ScreenSpot-v2 mobile (the numbers in the arXiv report). | [🤗&nbsp;Weights](https://huggingface.co/manina-ai/Manina-4B-HD-1.0?utm_source=github&utm_medium=readme&utm_campaign=manina-cli) · [🤗&nbsp;Demo](https://huggingface.co/spaces/henryht11111/Manina-4B-HD-1.0-Demo?utm_source=github&utm_medium=readme&utm_campaign=manina-cli) · [📄&nbsp;arXiv](https://arxiv.org/abs/2612.00985) |
 
 ## Install
 
@@ -109,7 +110,9 @@ Welcome to Manina   step 2 of 3
 
     ✓ 1  Sign in               you@example.com
     ⠋ 2  Connect your iPhone   advances automatically
-         ⠋ iPhone: Settings → Bluetooth → Manina-ABCD → Pair  (click Connect on the Mac when asked)
+         ! iPhone: Settings → Accessibility → Zoom on at 1.0×, before mirroring  (check 1.0× on the iPhone itself, set Maximum Zoom Level to its lowest, turn on Show While Mirroring and hide Zoom Controller. Use AssistiveTouch for the pointer fallback)
+         ⠋ iPhone: Control Centre → Screen Mirroring → Manina  (on the same Wi-Fi as this Mac)
+         No phone at hand? Boot an iOS Simulator in Xcode: it is used by itself, no pairing. Or try the Phone-Use LLM on a screenshot at https://manina.ai/llm/screenshot-to-coordinates
     · 3  Give it a goal        in a sentence: “Open Settings and go to Wi-Fi”
 ```
 
@@ -118,6 +121,10 @@ accounts get $0.10 signup credit. Manina uses it first. Sign in with `manina log
 `manina auth`. Before [adding credit](https://manina.ai/account/billing?amount=10) ($10 minimum), make sure the
 browser account matches `manina auth`. After payment, check the balance with `manina auth`, inspect the current
 phone screen and retry only the remaining steps.
+
+No phone at hand yet? On a Mac with Xcode, boot an iOS Simulator (from Xcode, or `open -a Simulator`): Manina
+uses it by itself, with no pairing ([iOS Simulator](#ios-simulator)). On any computer, try the Phone-Use LLM on a
+screenshot of your own at [manina.ai/llm/screenshot-to-coordinates](https://manina.ai/llm/screenshot-to-coordinates?utm_source=github&utm_medium=readme&utm_content=manina-en-no-phone).
 
 ## Connect a phone
 
@@ -131,8 +138,13 @@ Use `/connect` to see it again or `manina iphone pair` for the full checklist.
 
 ```
 Connect your iPhone
-    ⠋ iPhone: Settings → Bluetooth → Manina-ABCD → Pair  (click Connect on the Mac when asked)
+    ! iPhone: Settings → Accessibility → Zoom on at 1.0×, before mirroring  (check 1.0× on the iPhone itself, set Maximum Zoom Level to its lowest, turn on Show While Mirroring and hide Zoom Controller. Use AssistiveTouch for the pointer fallback)
+    ⠋ iPhone: Control Centre → Screen Mirroring → Manina  (on the same Wi-Fi as this Mac)
 ```
+
+The first time, do three things on the iPhone in this order: turn on Zoom, start Screen Mirroring, then pair under
+**Settings → Bluetooth**. Bluetooth is last because Manina checks its touch as soon as it connects, and an iPhone
+without Zoom or AssistiveTouch can be turned away.
 
 For touch, open **Settings → Accessibility → Zoom** on the iPhone. Use the lowest **Maximum Zoom Level**,
 enable **Show While Mirroring** where available and hide **Zoom Controller**. Turn on Zoom and check **1.0×**

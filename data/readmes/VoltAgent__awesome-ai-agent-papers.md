@@ -16,7 +16,7 @@
 </div>
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Papers Count](https://img.shields.io/badge/Research%20Papers-418-b31b1b)
+![Papers Count](https://img.shields.io/badge/Research%20Papers-438-b31b1b)
 ![Last Update](https://img.shields.io/github/last-commit/VoltAgent/awesome-ai-agent-papers?label=Last%20update)
 [![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
 
@@ -48,11 +48,11 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 ### Table of Contents
 
 - [Multi-Agent](#multi-agent) (66)
-- [Memory & RAG](#memory--rag) (63)
-- [Eval & Observability](#eval--observability) (95)
-- [Agent Tooling](#agent-tooling) (109)
+- [Memory & RAG](#memory--rag) (67)
+- [Eval & Observability](#eval--observability) (100)
+- [Agent Tooling](#agent-tooling) (119)
 - [AI Agent Security](#ai-agent-security) (86)
-- [Agent Tooling](#agent-tooling) (110)
+- [Agent Tooling](#agent-tooling) (119)
 - [AI Agent Security](#ai-agent-security) (85)
 
 <br>
@@ -140,12 +140,14 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 <br>
 
 <details open id="memory--rag">
-<summary><h3 style="display:inline">Memory & RAG (64)</h3></summary>
+<summary><h3 style="display:inline">Memory & RAG (67)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[EvoMemState: Evolving Memory State for Personal Agents](https://arxiv.org/pdf/2611.03743)** - Tracks when a saved fact about a user applies and how it relates to other facts. Across long-term memory tests, agents retrieved more relevant information and gave more accurate answers. | <a href="https://arxiv.org/abs/2611.03743"><img src="https://img.shields.io/badge/arXiv-2611.03743-b31b1b.svg" alt="arXiv" /></a> |
+| **[Governed Persistent Memory: Source-Bound State Semantics and Fail-Closed Release for Long-Horizon Agents](https://arxiv.org/pdf/2608.12476v2)** - Checks whether a stored fact is still valid before an agent uses it in an answer. It matched all 3,600 expected decisions in fixed memory tests, including cases where a fact had been replaced or withdrawn. | <a href="https://arxiv.org/abs/2608.12476"><img src="https://img.shields.io/badge/arXiv-2608.12476-b31b1b.svg" alt="arXiv" /></a> |
 | **[EviLoom: Query-Time Evidence Weaving from Multimodal Memory](https://arxiv.org/pdf/2612.26268)** - Keeps text records and the original photos, videos and e-mails, and only picks evidence once a question arrives: a search loop cites the items it relies on, adds photos taken minutes apart in the same city, trims the set to 40 items and lets a vision model read the originals. On the ATM-Bench personal-memory benchmark it beats the best baseline by 3.6–3.8 points while costing at least 5.6x less to run. | <a href="https://arxiv.org/abs/2612.26268"><img src="https://img.shields.io/badge/arXiv-2612.26268-b31b1b.svg" alt="arXiv" /></a> |
 | **[Merge Without Measure: Entity Resolution and Deduplication in Six Agent-Memory Systems](https://arxiv.org/pdf/2612.15556)** - Reads the code of six agent-memory systems (Mem0, Graphiti, Letta, GraphRAG, Cognee, LangMem) as of August 2026 to see how each decides that a new memory matches a stored one: every threshold examined is a hardcoded constant, and none of the six publishes an error rate for that decision. On LongMemEval's 78 knowledge-update questions with a GPT-4o reader and grader, deleting the old fact gets 63 right and keeping both gets 61, but deletion wins on questions about the current value and loses on questions about the earlier one. | <a href="https://arxiv.org/abs/2612.15556"><img src="https://img.shields.io/badge/arXiv-2612.15556-b31b1b.svg" alt="arXiv" /></a> |
 | **[Programmatic Multimodal Memory: Learning to Read Long Videos with Code](https://arxiv.org/pdf/2611.41408)** - The system saves timestamped captions and transcripts at several levels of detail. To answer a question, a model writes Python to find relevant moments and asks a vision model to inspect the clips it selects. | <a href="https://arxiv.org/abs/2611.41408"><img src="https://img.shields.io/badge/arXiv-2611.41408-b31b1b.svg" alt="arXiv" /></a> |
@@ -217,12 +219,16 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 <br>
 
 <details id="eval--observability">
-<summary><h3 style="display:inline">Eval & Observability (95)</h3></summary>
+<summary><h3 style="display:inline">Eval & Observability (100)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?](https://arxiv.org/pdf/2612.30293)** - Tests when a voice assistant needs to search again. It checks how much of the answer the caller actually hears before time runs out. | <a href="https://arxiv.org/abs/2612.30293"><img src="https://img.shields.io/badge/arXiv-2612.30293-b31b1b.svg" alt="arXiv" /></a> |
+| **[Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments](https://arxiv.org/pdf/2609.37315)** - Checks whether simulated tools in four agent benchmarks do what their descriptions promise. The authors found seven defects, including a tool that reported a successful write without saving anything. | <a href="https://arxiv.org/abs/2609.37315"><img src="https://img.shields.io/badge/arXiv-2609.37315-b31b1b.svg" alt="arXiv" /></a> |
+| **[Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation](https://arxiv.org/pdf/2612.36522)** - Compares ten ways to train one model using six specialist teachers. Methods with similar scores on single-turn tasks performed quite differently when agents had to search, shop, or act across multiple turns. | <a href="https://arxiv.org/abs/2612.36522"><img src="https://img.shields.io/badge/arXiv-2612.36522-b31b1b.svg" alt="arXiv" /></a> |
+| **[BlenderArena: A Professional-Pipeline Benchmark for 3D Agents](https://arxiv.org/pdf/2612.19785)** - Tests whether agents can complete 202 technical art tasks in Blender. The grader checks the files they produce across 20 production tracks. | <a href="https://arxiv.org/abs/2612.19785"><img src="https://img.shields.io/badge/arXiv-2612.19785-b31b1b.svg" alt="arXiv" /></a> |
 | **[Evaluating AI Agents on Open-Ended Computer Architecture Design](https://arxiv.org/pdf/2612.21142)** - ArchEval v1 tests whether AI agents can improve on published computer architecture designs. It also compares them with stronger, unpublished designs by human experts. | <a href="https://arxiv.org/abs/2612.21142"><img src="https://img.shields.io/badge/arXiv-2612.21142-b31b1b.svg" alt="arXiv" /></a> |
 | **[WebHarbor: Docking Real Websites for Evolving GUI Agent Environments](https://arxiv.org/pdf/2611.03634)** - Tests and trains web agents on 3,518 tasks in 153 local website replicas, including tasks that require signing in. | <a href="https://arxiv.org/abs/2611.03634"><img src="https://img.shields.io/badge/arXiv-2611.03634-b31b1b.svg" alt="arXiv" /></a> |
 | **[AgentPProf: Semantic Profiler for Long Horizon AI Agents](https://arxiv.org/pdf/2609.20301)** - Tracks where long-running agents spend tokens and time, and which tasks or tool calls cause system side effects. It connects model requests with process activity so those costs can be traced back to the work that caused them. | <a href="https://arxiv.org/abs/2609.20301"><img src="https://img.shields.io/badge/arXiv-2609.20301-b31b1b.svg" alt="arXiv" /></a> |
@@ -303,10 +309,4 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 | **[IDRBench: Interactive Deep Research Benchmark](https://arxiv.org/pdf/2601.06676v1)** - Introduces the first benchmark for interactive deep research combining a modular multi-agent framework with on-demand user interaction, a scalable user simulator, and interaction-aware metrics measuring quality, alignment, and cost. | <a href="https://arxiv.org/abs/2601.06676v1"><img src="https://img.shields.io/badge/arXiv-2601.06676-b31b1b.svg" alt="arXiv" /></a> |
 | **[ToolGym: an Open-world Tool-using Environment for Scalable Agent Testing and Data Curation](https://arxiv.org/pdf/2601.06328v1)** - Introduces an open-world tool-using environment with 5,571 tools across 204 apps, a task engine for multi-tool workflows with wild constraints, and a state controller that injects failures to stress-test robustness. | <a href="https://arxiv.org/abs/2601.06328v1"><img src="https://img.shields.io/badge/arXiv-2601.06328-b31b1b.svg" alt="arXiv" /></a> |
 | **[TowerMind: A Tower Defence Game Learning Environment and Benchmark for LLM as Agents](https://arxiv.org/pdf/2601.05899v1)** - Introduces a tower defense environment for evaluating LLM agent planning and decision-making with low computational demands, multimodal observation, and hallucination assessment support. | <a href="https://arxiv.org/abs/2601.05899v1"><img src="https://img.shields.io/badge/arXiv-2601.05899-b31b1b.svg" alt="arXiv" /></a> |
-| **[MineNPC-Task: Task Suite for Memory-Aware Minecraft Agents](https://arxiv.org/pdf/2601.05215v2)** - Introduces a user-authored benchmark for memory-aware LLM agents in Minecraft with parametric task templates, machine-checkable validators, and bounded-knowledge evaluation under a no-shortcut policy. | <a href="https://arxiv.org/abs/2601.05215v2"><img src="https://img.shields.io/badge/arXiv-2601.05215-b31b1b.svg" alt="arXiv" /></a> |
-| **[Internal Representations as Indicators of Hallucinations in Agent Tool Selection](https://arxiv.org/pdf/2601.05214v1)** - Proposes a framework for detecting tool-calling hallucinations in LLM agents by analyzing internal representations during a single forward pass, targeting incorrect tool selection, parameter errors, and tool bypass. | <a href="https://arxiv.org/abs/2601.05214v1"><img src="https://img.shields.io/badge/arXiv-2601.05214-b31b1b.svg" alt="arXiv" /></a> |
-| **[Agent-as-a-Judge](https://arxiv.org/pdf/2601.05111v1)** - Surveys the evolution from LLM-as-a-Judge to Agent-as-a-Judge, where agentic judges employ planning, tool-augmented verification, multi-agent collaboration, and persistent memory for evaluation. | <a href="https://arxiv.org/abs/2601.05111v1"><img src="https://img.shields.io/badge/arXiv-2601.05111-b31b1b.svg" alt="arXiv" /></a> |
-| **[Arabic Prompts with English Tools: A Benchmark](https://arxiv.org/pdf/2601.05101v1)** - Introduces the first benchmark for evaluating tool-calling and agentic capabilities of LLMs in Arabic, measuring functional accuracy and robustness in Arabic agentic workflows. | <a href="https://arxiv.org/abs/2601.05101v1"><img src="https://img.shields.io/badge/arXiv-2601.05101-b31b1b.svg" alt="arXiv" /></a> |
-| **[Effects of Personality Steering on Cooperative Behavior in LLM Agents](https://arxiv.org/pdf/2601.05302v2)** - Examines how Big Five personality steering affects cooperative behavior in LLM agents using repeated Prisoner's Dilemma games across multiple model generations. | <a href="https://arxiv.org/abs/2601.05302v2"><img src="https://img.shields.io/badge/arXiv-2601.05302-b31b1b.svg" alt="arXiv" /></a> |
-| **[Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests](https://arxiv.org/pdf/2601.04886v2)** - Analyzes message-code inconsistency in pull requests authored by AI coding agents across five agent systems to study trustworthiness of agent-generated PR descriptions. | <a href="https://arxiv.org/abs/2601.04886v2"><img src="https://img.shields.io/badge/arXiv-2601.04886-b31b1b.svg" alt="arXiv" /></a> |
-| **[GUITester: Enabling GUI Agents for Exploratory Defect Discovery](https://arxiv.org/pdf/2601.04500v1)** - Proposes a multi-agent framework for autonomous exploratory 
+| **[MineNPC-Task: Task Suite for Memory-Aware Minecraft Agents](https://arxiv.org/

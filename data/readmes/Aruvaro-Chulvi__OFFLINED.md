@@ -113,7 +113,7 @@ Offlined stands on the shoulders of great projects. It reads the same ZIM files 
 # ✨ What's new in v4
 
 - 🏢 **Office** — a new menu with a **PDF editor**, **text documents** (Word/ODT import and export), **spreadsheets** (Excel/ODS/CSV), **presentations** (PowerPoint import and export, present mode), **whiteboards** and **audio notes**. Double-click a Word, Excel, PowerPoint or PDF file and edit it in place. All offline, all built in, with templates and a «Demo» file in all 10 languages.
-- ✈️ **Wiki Flight** — take off from Maps and fly over your own offline maps with real relief, forests, rivers and cities in the style of each region of the world, follow guided tours made of Wikipedia articles and **read them while the autopilot flies**, and see more than 170 3D landmarks made by the community.
+- ✈️ **3D Map Flight** *(in v4.0.0 it is still called Wiki Flight and you take off from Maps; the new start screen arrives in the next version)* — pick your take-off point on the map and fly over your own offline maps with real relief, forests, rivers and cities in the style of each region of the world, follow guided tours made of Wikipedia articles and **read them while the autopilot flies**, and see more than 170 3D landmarks made by the community.
 - 🌊 **Wiki Submarine** — dive the oceans over the GEBCO 2026 seafloor and visit more than 100 shipwrecks in 3D with a guided visit of each one, straight from Seas & Oceans.
 - 🗺️ **Maps your way** — download just a **country**, one or several **regions or states**, or **draw a square on the map**, with the exact size before you start.
 - 🗺️ **Map layers** — countries by indicator, climate, biomes, ice, UNESCO sites, history, languages, volcanoes, earthquakes and more.
@@ -143,8 +143,8 @@ Parts of the Offlined ecosystem are published as their own projects, so anyone c
 |---|---|---|
 | [**OfflinedAddons**](https://github.com/Aruvaro-Chulvi/OfflinedAddons) | Addon SDK, template and the signed catalogue of official addons | MIT (each addon has its own open licence) |
 | [**OfflinedSea3DModels**](https://github.com/Aruvaro-Chulvi/OfflinedSea3DModels) | 3D models of shipwrecks and underwater sites for Wiki Submarine | Models CC BY 4.0 / CC0 · code MIT |
-| [**OfflinedLandmarks3D**](https://github.com/Aruvaro-Chulvi/OfflinedLandmarks3D) | 3D models of monuments and landmarks for Wiki Flight | Models CC BY 4.0 / CC0 · code MIT |
-| [**OfflinedTours**](https://github.com/Aruvaro-Chulvi/OfflinedTours) | Guided tours for Wiki Flight and Wiki Submarine, made by the community | CC BY 4.0 / CC0 · code MIT |
+| [**OfflinedLandmarks3D**](https://github.com/Aruvaro-Chulvi/OfflinedLandmarks3D) | 3D models of monuments and landmarks for 3D Map Flight | Models CC BY 4.0 / CC0 · code MIT |
+| [**OfflinedTours**](https://github.com/Aruvaro-Chulvi/OfflinedTours) | Guided tours for 3D Map Flight, made by the community | CC BY 4.0 / CC0 · code MIT |
 | [**WikiTrees**](https://github.com/Aruvaro-Chulvi/OfflinedWikiTrees) | The WikiTrees study diagrams, community trees, and a web viewer you can use online: [aruvaro-chulvi.github.io/OfflinedWikiTrees](https://aruvaro-chulvi.github.io/OfflinedWikiTrees/) | CC BY-NC-SA 4.0 |
 | [**WikiClassroom**](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom) | The WikiAula courses (Spanish and English) as ZIM files, readable in Offlined or any Kiwix reader | CC BY-SA 4.0 |
 | [**OfflinedSeafloor**](https://github.com/Aruvaro-Chulvi/OfflinedSeafloor) | Seafloor and relief packs built from GEBCO 2026 | CC BY-NC-SA 4.0 |
@@ -365,7 +365,7 @@ The source code of Offlined is not public, so **pull requests are not accepted**
 
 Everything you make in the sister projects reaches every Offlined user in the next update:
 
-- 🏛️ **Model a monument** from the [wanted list](https://github.com/Aruvaro-Chulvi/OfflinedLandmarks3D/blob/HEAD/WANTED.md) for Wiki Flight.
+- 🏛️ **Model a monument** from the [wanted list](https://github.com/Aruvaro-Chulvi/OfflinedLandmarks3D/blob/HEAD/WANTED.md) for 3D Map Flight.
 - 🧭 **Write a guided tour** of your city or your favourite coast in [OfflinedTours](https://github.com/Aruvaro-Chulvi/OfflinedTours).
 - 🧩 **Build an addon** — a game or a small tool — with the [Addon SDK](https://github.com/Aruvaro-Chulvi/OfflinedAddons).
 - 🎓 **Share a course** in [WikiClassroom](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom).

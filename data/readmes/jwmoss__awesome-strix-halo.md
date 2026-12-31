@@ -185,6 +185,7 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 ## Image & Media Generation
 
 - [bkpaine1/AMD-Strix-Halo-AI-Guide](https://github.com/bkpaine1/AMD-Strix-Halo-AI-Guide) - LTX-2 audio-video generation guide over ComfyUI and TheRock: 10-second talking videos in about 10 minutes on 128 GB.
+- [BlackRiver-AI/RiverFlash](https://github.com/BlackRiver-AI/RiverFlash) - Native C++20/HIP engine for MiniMax-H3 video with synchronized audio on gfx1151, with Ref2VA conditioning and sparse attention, no PyTorch or ComfyUI.
 - [ciru-ai/ComfyUI-CiruImageAccelerator](https://github.com/ciru-ai/ComfyUI-CiruImageAccelerator) - ComfyUI node predicting Qwen Image 2.1 Turbo denoiser outputs with a packed attention path for gfx1151, cutting sampling steps.
 - [hec-ovi/comfyui-strix-docker](https://github.com/hec-ovi/comfyui-strix-docker) - ComfyUI container on Ubuntu 26.04 with uv-managed Python and a pinned TheRock stack.
 - [hec-ovi/text-to-3D-skill](https://github.com/hec-ovi/text-to-3D-skill) - Text-to-GLB pipeline pairing FLUX.2 klein with a Vulkan-only TRELLIS.2 engine on the integrated GPU.

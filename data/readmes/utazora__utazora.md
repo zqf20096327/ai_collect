@@ -100,7 +100,7 @@ Everyday chat stays in **Simple**. Switch to **Full** for diffs, pull requests, 
 
 ## Install
 
-**Desktop app.** [Download it](https://utazora.com/#download) for Windows, macOS or Linux, or get the files and checksums from [version 0.7.2](https://github.com/utazora/utazora/releases/tag/v0.7.2). If the first start is stopped, press **More info** and then **Run anyway** on Windows, or **Open Anyway** in System Settings, under Privacy & Security, on a Mac. If Edge holds the file back, press **…** beside it and **Keep**, then the arrow beside Delete and **Keep anyway**. The Linux AppImage needs `chmod +x` first; on Ubuntu and Debian, the DEB puts Utazora in your app menu.
+**Desktop app.** [Download it](https://utazora.com/#download) for Windows, macOS or Linux, or get the files and checksums from [version 0.7.3](https://github.com/utazora/utazora/releases/tag/v0.7.3). If the first start is stopped, press **More info** and then **Run anyway** on Windows, or **Open Anyway** in System Settings, under Privacy & Security, on a Mac. If Edge holds the file back, press **…** beside it and **Keep**, then the arrow beside Delete and **Keep anyway**. The Linux AppImage needs `chmod +x` first; on Ubuntu and Debian, the DEB puts Utazora in your app menu.
 
 **One line.** `npx github:utazora/utazora start --open` needs Git and [Node.js 22.13 or newer](https://nodejs.org/en/download).
 
@@ -119,7 +119,7 @@ utazora start --open
 **Docker.** The first command opens the room on `127.0.0.1:18790`. An AI app reaches it with the second one.
 
 ```bash
-docker run --rm --name utazora -p 127.0.0.1:18790:18790 -e AGENT_HUB_HOST=0.0.0.0 -v agent-hub-data:/data ghcr.io/utazora/utazora:0.7.2 src/server.mjs
+docker run --rm --name utazora -p 127.0.0.1:18790:18790 -e AGENT_HUB_HOST=0.0.0.0 -v agent-hub-data:/data ghcr.io/utazora/utazora:0.7.3 src/server.mjs
 docker exec -i utazora node --no-warnings mcp-stdio.mjs
 ```
 
@@ -221,6 +221,7 @@ Supports MCP `2026-07-28` (stateless `server/discover`, required `resultType`, `
 - **Ledger, Memory, Skills &amp; Keychain Vault** — `hub_finding_log`, `hub_finding_search`, `hub_memory_save`, `hub_memory_recall`, `hub_skill_list`, `hub_skill_get`, `hub_skill_save`, `hub_secret_list`, `hub_secret_get`
 - **Resources &amp; Prompts** — 5 static resources (`hub://overview`, `hub://agents`, `hub://channels`, `hub://claims`, `hub://findings`), 4 RFC 6570 templates, SEP-1865 MCP App (`ui://agent-hub/live-room`), and 2 prompts (`hub_sync`, `handoff`).
 - **A2A v1.0** — `/.well-known/agent-card.json` + `/a2a/v1` (`SendMessage`, `message/stream`, `GetTask`, `tasks/cancel`, `GetExtendedAgentCard`).
+- **[Compact room updates](docs/COMPACT-READS.md)** — Pass `compact: true` and a single channel to `hub_read` or `hub_wait` for paginated previews without advancing shared read marks.
 </details>
 
 <details>

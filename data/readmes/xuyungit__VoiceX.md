@@ -101,7 +101,16 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 
 ### 2. 选择语音识别引擎
 
-在 **ASR** 页选择一个识别引擎，按页面提示填写所需凭据。可用选项见[语音识别引擎](#语音识别引擎)。如果想让大模型纠错或翻译，再到 **LLM** 页配置一个提供商。
+在 **模型与服务 → 云服务** 点击「添加连接」，或在 **本地模型** 下载离线模型。然后到 **语音识别** 选择[识别引擎](#语音识别引擎)。云服务列表会显示每个连接支持的功能和当前用途。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/cloud-services-dark.png" />
+    <img src="assets/screenshots/zh/cloud-services.png" alt="模型与服务的云服务列表，显示添加连接按钮、各连接支持的功能和当前用途" width="900" />
+  </picture>
+</p>
+
+需要润色或翻译时，在 **模型与服务 → 默认语言模型** 选择模型，再到 **润色与翻译** 开启对应功能。
 
 ### 3. 开始听写
 
@@ -154,7 +163,16 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 
 概要、翻译和整理的提示词默认收起。展开「概要提示词」可编辑模板，预览包含概要语言要求的实际提示词或恢复默认。`{{DETAIL}}` 会替换为当前档位的要求，删除后可自行规定篇幅。超长文本分段时，模板用于最终讲稿。概要模板只保存在本机。
 
-引擎支持进度回报时，可逐句显示大字幕。关闭字幕或使用系统语音时，悬浮窗会切换为紧凑的朗读指示器。
+在 **朗读 → 概要朗读** 中可以单独指定模型。下图中，概要朗读使用 Gemini，其他功能仍使用默认语言模型。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/summary-reading-settings-dark.png" />
+    <img src="assets/screenshots/zh/summary-reading-settings.png" alt="概要朗读跟随界面语言，使用标准详略程度和单独设置的 Gemini 模型" width="900" />
+  </picture>
+</p>
+
+在 **朗读 → 声音** 中选择引擎和音色，开启「朗读字幕」。支持进度回报的引擎可以逐句显示大字幕。关闭字幕或使用 macOS 系统默认声音时，悬浮窗会切换为紧凑的朗读指示器。
 
 <p align="center">
   <img src="assets/screenshots/zh/reading-caption.png" alt="朗读中的当前句字幕" width="635" />
@@ -164,23 +182,23 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/reading-settings-dark.png" />
-    <img src="assets/screenshots/zh/reading-settings.png" alt="VoiceX 朗读设置：热键、语音引擎和音色" width="900" />
+    <img src="assets/screenshots/zh/reading-settings.png" alt="朗读的声音选项卡，显示普通朗读热键、引擎、音色和字幕开关" width="900" />
   </picture>
 </p>
 
-翻译、概要和朗读前整理共用「朗读大模型」。字幕开关在朗读引擎里。翻译朗读还可以指定目标语言和译文音色，选择是否复制译文、保存历史。
+在 **朗读 → 翻译朗读** 选择目标语言和译文音色，设置是否复制译文、保存历史。翻译朗读、概要朗读和朗读前整理都可以跟随默认语言模型，也可以各自单独设置。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/translate-reading-settings-dark.png" />
-    <img src="assets/screenshots/zh/translate-reading-settings.png" alt="VoiceX 朗读长度、概要详略程度和译文音色" width="900" />
+    <img src="assets/screenshots/zh/translate-reading-settings.png" alt="翻译朗读的目标语言、译文音色、历史记录和跟随默认的翻译模型" width="900" />
   </picture>
 </p>
 
 | | 说明 |
 |---|---|
 | **读什么** | 优先直接读取选中的文字。启用「取词兼容模式」后，必要时会模拟复制并恢复剪贴板。密码框和密码管理器隐藏的内容不会被读 |
-| **字幕** | 默认开启，最多两行，显示在 Dock 或任务栏上方。系统语音不回报进度，只显示紧凑的 HUD |
+| **字幕** | 默认开启，在 Dock 或任务栏上方显示当前朗读的内容，最多两行。空间不足时自动缩小字号。macOS 系统默认声音只显示朗读图标，选定具体音色后可显示逐句字幕 |
 | **翻译朗读** | 可按目标语言指定译文音色。翻译失败时在 HUD 上报错，**不会退回去朗读原文**。原文和译文默认保存在本机历史（不保存音频，不参与同步），也可以把译文复制到剪贴板 |
 | **长度上限** | 在「朗读长度」中分别设置三种模式的原文上限，可选不限或 4K–128K 字符（按字符计，空格和换行也算；1K = 1000 字符）。普通朗读默认不限，翻译朗读默认 16K，概要朗读默认 32K。超过上限时 HUD 会提示，不会截断后朗读；「朗读前整理」使用普通朗读的上限 |
 | **朗读前整理**（可选） | 先让大模型去掉 Markdown、HTML 标记和链接，只读正文；网页上复制的表格会读成完整句子。整理失败时照读原文 |
@@ -189,8 +207,18 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 **朗读引擎：**
 
 - **系统语音**（仅 macOS）：离线、免配置，默认使用「系统设置 → 辅助功能 → 朗读内容」中的声音。
+- **NeuTTS Mini 1（本地）** 支持 Apple Silicon Mac 和具备 AVX2、FMA、F16C 的 Windows x64 电脑。在「模型与服务 → 本地模型」按需下载推理插件、基础模型和语言包，回到「朗读」选择主声线即可离线使用。共 9 种语言、22 个音色，覆盖中、英、日、韩、德、法、西、葡、意。中文、日语和韩语可为文中的英文另选声线。日语还需下载 Open JTalk 词典。
+- **Qwen3-TTS（本地 MLX）** 适用于 macOS 15 及以上的 Apple Silicon Mac。在「设置 → 朗读」选择 0.6B 或 1.7B，点「管理文件」进入「模型与服务 → 本地模型」，再点「下载所需文件」。下载完成后回到「朗读」选择使用。两档共用[推理引擎和内置音色](https://github.com/xuyungit/VoiceX/releases/tag/mlx-tts-runtime-0.1.0)及语音解码器，模型权重按需从 Hugging Face 下载。首次下载约 2.54 GB 或 4.57 GB。文件就绪后可离线合成语音。
+  - 提供 [9 个音色](assets/config/reading/qwen_mlx_voices.json)，包括普通话、北京话、四川话、英语、日语和韩语音色。朗读语言可自动识别或单独指定。默认用「技术说明」和 1.2 倍速。两档均可切换「自然朗读」，调速范围为 0.8～1.5 倍。1.7B 还可选「自定义」并输入朗读指令。
+  - 在「本地模型」也可单独下载或删除各档模型。若要保留另一档，请保留共享的推理引擎和语音解码器。
 - **Microsoft Edge 在线朗读**：无需账号和密钥，Windows 上的默认引擎。
+- **AssemblyAI TTS 1.1** 可与语音识别共用「模型与服务」中的连接。内置 46 个音色，默认选用普通话 Hongbin。朗读语言默认跟随音色，也可单独指定。播放音量可调，语速在本机调整，支持 0.5–2 倍速，导出 MP3 时同样生效。开启字幕后，按[词级时间戳](https://www.assemblyai.com/docs/tts/word-boundaries)显示当前句，长句按短语分段显示。没有可用时间戳时显示当前合成段。
+- **[Deepgram Aura-2](https://developers.deepgram.com/docs/tts-models)** 在「朗读」中可选择已有的 Deepgram 识别连接，也可单独绑定。内置 [92 个音色](assets/config/reading/deepgram.json)，默认使用美式英语 Thalia。请按文本语言选择英语、西班牙语、德语、法语、意大利语、荷兰语或日语音色，暂不支持中文。试听使用所选音色的语言。字幕显示当前合成段。可调播放音量，播放和 MP3 导出均支持本机 0.5–2 倍变速。VoiceX 请求 Deepgram [不保留合成文本和音频](https://developers.deepgram.com/trust-security/your-data)。
+- **OpenAI** 使用 [Realtime API](https://developers.openai.com/api/docs/guides/text-to-speech) 生成 AI 合成语音。在「朗读」选择已有的 OpenAI 官方连接，或在「模型与服务」中添加连接。朗读、语音识别和大模型可以共用连接，也可分别绑定。默认使用 `gpt-realtime-2.1-mini` 和 `marin`，可切换到 `gpt-realtime-2.1`。支持 10 个音色、朗读风格、音量和本机 0.5–2 倍速。字幕显示当前播放的合成段。
+- **Google Gemini** 支持 [Gemini 3.8 Flash-Lite TTS 和 Flash TTS](https://aistudio.google.com/docs/speech-generation)，默认使用 Flash-Lite 和 Kore 音色。两款模型共用 30 个预置音色，可在「朗读风格」填写「语气平静，稍慢」等指令。朗读与语音识别可以共用「模型与服务」中的同一个 Gemini 连接，也可以分别选择不同的连接。只有共用连接时，修改或清除该连接的 API Key 才会同时影响两者。
 - **火山引擎豆包 Seed-TTS**（默认 3.0，可选 2.0。API Key 所在项目需开通所选模型，两代分别保存音色）、**阿里云百炼**（Qwen-Audio、Qwen3-TTS 方言音色、CosyVoice）、**小米 MiMo**、**DeepSeek**、**Microsoft Azure Speech**。
+
+**字幕跟随播放进度。** Edge、Azure Speech、AssemblyAI、豆包 Seed-TTS 2.0 / 3.0、百炼 Qwen-Audio 3.0 / 3.1 和 CosyVoice v3 / v3.5 支持按时间戳显示当前句。macOS 选定具体音色后，字幕跟随系统回报的朗读位置。长句优先按短语切换。语种、音色或引擎不提供时间信息时，字幕显示当前合成段。
 
 云端引擎均为流式合成，开始出声的时间因服务和网络而异，长文本分段合成。音色和支持的参数按引擎保存，可先试听；部分阿里云模型还支持用一句话描述朗读风格。
 
@@ -223,11 +251,23 @@ cargo build --locked --release -p voicex-gpui --bin voicex-tts
 # 直接使用 Edge 在线语音，不经过大模型
 cargo run -p voicex-gpui --bin voicex-tts -- notes.md --tts edge --no-llm
 
+# 用 AssemblyAI 的 Hongbin 音色以 1.25 倍速导出原文
+cargo run -p voicex-gpui --bin voicex-tts -- notes.md --tts assemblyai --voice aai-hongbin --speed 1.25 --no-llm -o notes.assemblyai.mp3
+
+# 使用 Deepgram 的美式英语音色 Thalia 导出英文原文
+cargo run -p voicex-gpui --bin voicex-tts -- notes.md --tts deepgram --voice aura-2-thalia-en --no-llm -o notes.deepgram.mp3
+
+# 使用已在「朗读」中绑定的 OpenAI 连接，以 1.25 倍速导出原文
+cargo run -p voicex-gpui --bin voicex-tts -- notes.md --tts openai --tts-model gpt-realtime-2.1-mini --voice marin --speed 1.25 --no-llm -o notes.openai.mp3
+
+# 使用 Gemini Flash 朗读原文。切换到 Flash-Lite 时使用 gemini-3.8-flash-lite-tts
+cargo run -p voicex-gpui --bin voicex-tts -- notes.md --tts gemini --tts-model gemini-3.8-flash-tts --voice Kore --no-llm -o notes.gemini.mp3
+
 # 使用已配置的朗读大模型翻译成英文，并保留处理后的文本
 cargo run -p voicex-gpui --bin voicex-tts -- notes.md --translate --to en --save-text notes.en.txt -o notes.en.mp3
 ```
 
-默认输出为输入文件名加 `.mp3`（如 `notes.md.mp3`），完整选项见 `--help`。桌面端选择系统语音时，导出改用 Edge；DeepSeek 暂不支持 MP3 导出，请使用 `--tts` 选择其他引擎。合成全部成功后才替换目标文件，失败时保留原文件。
+默认输出为输入文件名加 `.mp3`（如 `notes.md.mp3`），完整选项见 `--help`。桌面端选择系统语音时，导出改用 Edge；DeepSeek、NeuTTS 和本地 Qwen3-TTS 暂不支持 MP3 导出，请使用 `--tts` 选择其他引擎。合成全部成功后才替换目标文件，失败时保留原文件。
 
 ### 数据去向
 
@@ -238,12 +278,12 @@ cargo run -p voicex-gpui --bin voicex-tts -- notes.md --translate --to en --save
 
 ## 语音识别引擎
 
-在 **ASR** 页切换引擎、选择模型并调整参数，参数说明可通过旁边的帮助图标查看。
+在 **语音识别** 页切换引擎、选择模型并调整参数，参数说明可通过旁边的帮助图标查看。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/asr-settings-dark.png" />
-    <img src="assets/screenshots/zh/asr-settings.png" alt="VoiceX 语音识别设置：Soniox 示例配置与就地帮助" width="900" />
+    <img src="assets/screenshots/zh/asr-settings.png" alt="语音识别页中的 Soniox 实时模型、热词开关、语言提示和测试识别按钮" width="900" />
   </picture>
 </p>
 
@@ -253,8 +293,10 @@ cargo run -p voicex-gpui --bin voicex-tts -- notes.md --translate --to en --save
 | Google Cloud Speech-to-Text V2 | 云端实时 | 使用 `chirp_3`；多语种，支持短语增强 |
 | Fun-ASR Realtime | 云端实时 | 阿里云百炼；低延迟；部分模型可使用词典作为上下文 |
 | 通义千问（百炼 ASR） | 云端实时流式（默认） / 录完识别 | Qwen Audio 需要百炼业务空间 ID 或完整的业务空间端点，支持热词权重和实时上下文。录后整段精修默认关闭；录完识别和启用录后精修时单次最长 5 分钟 |
+| AssemblyAI | 云端实时 | Dictation 松键后返回整段终稿，最长 20 分钟。[实时预览](https://www.assemblyai.com/docs/dictation/live-preview)额外计费，默认关闭。也可选 STT 3.7 的两个实时模型 |
 | Google Gemini | 云端实时 / 录完识别（默认） | 两个专用实时转写模型单次最长 10 分钟。`gemini-3.8-live` 和 `gemini-4-live` 可能在录音结束后才出字，也可能产生语音输出费用。4 Live 实测可能漏掉句尾 |
 | Cohere | 录完识别 | 14 种语言可选，Transcribe 2 / Nano 支持自动检测 |
+| [Deepgram](https://developers.deepgram.com/reference/speech-to-text/listen-streaming) | 云端实时 | 默认识别中文（`zh`），可选语言或填写语言代码。Nova-3 支持多语混说（`multi`），Nova-2 的 `multi` 仅支持英语和西班牙语。VoiceX 请求[不保留音频和转写内容](https://developers.deepgram.com/trust-security/your-data) |
 | Soniox | 云端实时 | 实时听写和历史重新转录均使用 Ogg Opus 上传，支持热词和语言提示。保留已有的 V4、V5 配置 |
 | StepAudio（阶跃星辰） | 录完识别 | 单次录音最长 30 分钟 |
 | 小米 MiMo | 录完识别 | 默认自动检测语言，可指定中文或英文 |
@@ -264,6 +306,7 @@ cargo run -p voicex-gpui --bin voicex-tts -- notes.md --translate --to en --save
 | OpenAI | 云端实时 / 录完识别（默认） | `gpt-live-transcribe` 边录音边出字；`gpt-transcribe` 在音频提交后出字。两者支持关键词和多语种提示，旧模型通过提示词接收词典 |
 | ElevenLabs | 云端实时（默认） / 录完识别 | 可在录音结束后整段精修；词典只在录完识别时传入 |
 | [Coli](https://www.npmjs.com/package/@marswave/coli) | 本地离线，实时（默认） / 录完识别 | 基于 SenseVoice / Whisper，需单独安装 |
+| Qwen3-ASR（MLX 本地流式） | 本地离线，实时出字 | 仅 Apple Silicon Mac，macOS 15 及以上。0.6B 4-bit，模型和引擎按需下载。 |
 | [X-ASR（本地流式）](https://k2-fsa.github.io/sherpa/onnx/x-asr/index.html) | 本地离线，实时识别 | Windows x64 和 Apple Silicon Mac，支持中英双语和标点，模型和引擎按需下载 |
 | 本地模型（transcribe.cpp） | 本地离线，录完识别 | 跨平台支持 Windows（CPU）与 Apple Silicon Mac（Metal），内置 Silero VAD，完全离线；见下文 |
 | Qwen3-ASR（本地） | 本地离线，录完识别 | 仅 Apple Silicon Mac，阿里开源模型，完全离线；见下文 |
@@ -277,9 +320,11 @@ cargo run -p voicex-gpui --bin voicex-tts -- notes.md --translate --to en --save
 | 通义千问 | 实时 | `qwen-audio-3.1-asr-flash-message` | `qwen-audio-3.1-asr-flash-streaming`、`qwen-audio-3.0-asr-flash-streaming`、`qwen3-asr-flash-realtime` |
 | 通义千问 | 录完识别 | `qwen-audio-3.1-asr-flash` | `qwen3-asr-flash`、`qwen-audio-3.0-asr-flash` |
 | Fun-ASR | 实时 | `fun-asr-realtime` | `fun-asr-realtime-2026-02-28`、`fun-asr-flash-8k-realtime`、`fun-asr-flash-8k-realtime-2026-01-28` |
+| AssemblyAI | 实时 | Dictation | STT 3.7 Realtime、STT 3.7 Realtime Agent |
 | Google Gemini | 实时 | `gemini-transcribe-live-1` | `gemini-3.5-transcribe-live`、`gemini-3.8-live`、`gemini-4-live`（实验候选） |
 | Google Gemini | 录完识别 | `gemini-3.5-flash-lite` | `gemini-transcribe-1`、`gemini-3.1-flash-lite`、`gemini-3.5-transcribe` |
 | Cohere | 录完识别 | `cohere-transcribe-03-2026` | `cohere-transcribe-2.0`、`cohere-transcribe-2.0-nano`、`cohere-transcribe-arabic-07-2026` |
+| Deepgram | 实时 | `nova-3` | `nova-2` |
 | Soniox | 实时 | `stt-rt-v6` | |
 | StepAudio | 录完识别 | `stepaudio-3-asr-max` | `stepaudio-2.5-asr` |
 | 小米 MiMo | 录完识别 | `mimo-v2.5-asr` | |
@@ -294,17 +339,26 @@ cargo run -p voicex-gpui --bin voicex-tts -- notes.md --translate --to en --save
 
 - 云端引擎需要对应平台的凭据。实时识别会使用系统代理设置。
 - 服务商下线的模型会从预设中移除：已保存的配置会自动迁移到同一服务商的对应模型；无法安全迁移的会保留并在设置页提示手动选择。
-- Coli 可在 ASR 设置中指定 SenseVoice 模型目录或 ONNX 文件的绝对路径，旁边需有配套的 `tokens.txt`；留空仍使用 coli 默认模型。自定义模型和指定语言需要 coli **0.0.20 或更新版本**，适用于实时识别、Batch 和 SenseVoice 录后精修，不影响 Whisper。`2025-09-09` 版侧重粤语且不支持标点，需自行下载后指定路径。
+- **AssemblyAI** 在「模型与服务」中选择美国（US，默认）或欧洲（EU）地域。识别和 TTS 1.1 可共用一个连接，也可分别选择。首次使用默认选 Dictation。需要边说边出字时，可开启 Dictation 实时预览，或选择 `assemblyai-stt-3-7-realtime` 或 `assemblyai-stt-3-7-realtime-agent`。三款识别模型都支持语言提示（如 `zh,en`）和热词。
+- **Deepgram** 开启词典后，实时听写和历史重转会向服务发送热词。「测试识别」不发送词典。[Nova-3](https://developers.deepgram.com/docs/keyterm) 每行保留一个完整词条或短语，[额外计费](https://deepgram.com/pricing)。服务端上限为 500 token。VoiceX 从前 100 条去重词条中按顺序选取，按 UTF-8 共计 500 字节、每条另计 1 字节来估算，跳过放不下的词条。[Nova-2](https://developers.deepgram.com/docs/keywords) 按空白拆词后去重，跳过含英文冒号的词，最多发送 100 个词、共 2,000 字节。建议把重要词条放在前面。
+- Coli 可在「模型与服务 → 本地模型」中指定 SenseVoice 模型目录或 ONNX 文件的绝对路径，旁边需有配套的 `tokens.txt`；留空仍使用 coli 默认模型。自定义模型和指定语言需要 coli **0.0.20 或更新版本**，适用于实时识别、Batch 和 SenseVoice 录后精修，不影响 Whisper。`2025-09-09` 版侧重粤语且不支持标点，需自行下载后指定路径。
 
 ### 本地离线识别（Windows 与 macOS）
 
-X-ASR 边说边识别。transcribe.cpp 和 Qwen3-ASR 在松开热键后整段识别。三者都在本机处理音频。
+X-ASR 和 Qwen3-ASR（MLX）边说边出字。transcribe.cpp 和原有的 Qwen3-ASR（本地）在松开热键后整段识别。四种方式都在本机处理音频。
 
 #### 1. 本地模型（transcribe.cpp，支持 Windows 与 Apple Silicon Mac）
 
 跨平台离线识别方案，支持 **Windows（x64，纯 CPU）** 与 **Apple Silicon Mac（Metal 加速）**。VoiceX 安装包自带 `transcribe.cpp` 动态库与 Silero VAD 语音检测模型（Windows 安装包同时随附所需 VC++ 运行库），无需额外配置路径、命令行工具或显卡驱动。
 
-在 **ASR → 本地模型（transcribe.cpp）** 中选择模型和下载源，下载完成后即可使用：
+在 **模型与服务 → 本地模型** 选择 **ASR · 本地模型（transcribe.cpp）**，再选择模型和下载源。下载完成后，回到 **语音识别** 选择已安装的模型。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/local-models-dark.png" />
+    <img src="assets/screenshots/zh/local-models.png" alt="本地模型页中 transcribe.cpp 的模型选择、下载源和下载按钮" width="900" />
+  </picture>
+</p>
 
 - **Qwen3-ASR 0.6B（Q4_K_M，推荐）**：约 590 MB，体积更小、速度更快；**Qwen3-ASR 0.6B（Q8_0）**：约 850 MB，量化精度更高。
 - **HF Mirror（国内镜像）和 Hugging Face** 提供完全相同的 GGUF 文件并校验 SHA-256；支持暂停、重启后续传以及暂停后切源续传。
@@ -316,7 +370,7 @@ X-ASR 边说边识别。transcribe.cpp 和 Qwen3-ASR 在松开热键后整段识
 
 仅支持 **Apple Silicon Mac**。VoiceX 安装包自带 `qwen-asr` 引擎，无需安装 Rust 或命令行工具，也不使用系统中已有的引擎。Windows 和 Intel Mac 暂不支持。
 
-在 **ASR → Qwen3-ASR（本地）** 中选择模型和下载源，下载完成后即可使用：
+在 **模型与服务 → 本地模型 → Qwen3-ASR（本地）** 中选择模型和下载源，下载完成后回到 **语音识别** 选择使用：
 
 - **0.6B（推荐）**：下载约 1.88 GB；**1.7B**：下载约 4.70 GB。首次识别还会生成缓存，界面显示模型、缓存及未完成下载的总占用。
 - **ModelScope（魔搭）和 Hugging Face** 提供相同模型。支持暂停、退出应用后续传，以及暂停后切换下载源续传；完整文件会校验 SHA-256。
@@ -329,7 +383,7 @@ X-ASR 边说边识别。transcribe.cpp 和 Qwen3-ASR 在松开热键后整段识
 
 #### 3. X-ASR（本地流式，支持 Windows x64 与 Apple Silicon Mac）
 
-在 **ASR → 识别服务 → X-ASR（本地流式）** 点击「下载模型」。VoiceX 从 GitHub 下载 160 ms 分块的中英双语 INT8 标点模型和 sherpa-onnx 引擎，共约 142–143 MB。安装完成后点击「测试识别」可离线识别内置样例。模型自动识别中英文，支持混说，分块长度由模型固定。日常听写时，HUD 实时出字，停录后由同一个模型定稿。
+在 **模型与服务 → 本地模型 → X-ASR（本地流式）** 点击「下载模型」。VoiceX 从 GitHub 下载 160 ms 分块的中英双语 INT8 标点模型和 sherpa-onnx 引擎，共约 142–143 MB。安装完成后回到「语音识别」选择 X-ASR，点击「测试识别」可离线识别内置样例。模型自动识别中英文，支持混说，分块长度由模型固定。日常听写时，HUD 实时出字，停录后由同一个模型定稿。
 
 首次加载模型时即可录音。听写、测试识别和历史转录共用一个 X-ASR 实例，重叠的请求会排队。X-ASR 最多可缓冲约 30 秒尚未处理的音频，正常识别时可以持续听写。缓冲满后仍有新音频进入，VoiceX 会停止录音并提示重试。录音保存成功后可在历史记录里重新转录。
 
@@ -341,14 +395,22 @@ X-ASR 默认使用现有用户词典，在本机给热词加权。词条可以�
 
 「空闲后释放模型」默认 30 分钟，可改为 1 分钟、5 分钟、15 分钟、1 小时或常驻内存。首次识别时才加载模型，每次识别结束后重新计时。切换识别服务会释放模型内存。「更多 → 删除模型」会同时删除引擎。若启用了云端 AI 纠错或翻译，识别文本仍会进入相应的处理流程。
 
+#### 4. Qwen3-ASR（MLX 本地流式）
+
+仅支持 macOS 15 及以上的 Apple Silicon Mac。在 **模型与服务 → 本地模型 → Qwen3-ASR（MLX 本地流式）** 点击「下载模型和引擎」。VoiceX 从 GitHub 下载[运行包](https://github.com/xuyungit/VoiceX/releases/tag/mlx-asr-runtime-0.1.0)，从 Hugging Face 下载 [0.6B 4-bit 主模型](https://huggingface.co/mlx-community/Qwen3-ASR-0.6B-4bit)和 [DFlash 辅助模型](https://huggingface.co/wilsonzheng0327/Qwen3-ASR-0.6B-dflash)。共下载约 1.02 GB，安装后占约 1.16 GB。可暂停和继续下载。「更多 → 删除模型」会一并移除这套引擎和模型，其他本地模型不受影响。
+
+适合以中文为主、夹杂英文的听写。灰字仍可修订，默认每 500 毫秒刷新。希望更快看到变化可选 200 毫秒，希望减少计算可选 1000 毫秒。长录音约每分钟优先在停顿处确认并转为黑字，停录时确认剩余文字。这些确认位置不会自动插入换行。
+
+词典默认关闭。开启后，预览时会从前 30 个词条中按读音或拼写匹配。「高级设置」可调预览回退的 token 数，也可让定稿只使用本段预览匹配过的词。识别在本机完成。若启用了云端纠错或翻译，识别文本仍会进入相应的处理流程。
+
 ## 大模型（LLM）
 
-可以让大模型纠错或翻译听写结果。在 **LLM** 页选择服务提供方，填入 API Key，点击「刷新模型」获取可用模型。
+在 **模型与服务 → 云服务** 添加连接。打开 **默认语言模型**，选择连接和模型，按需调整服务档位和推理强度。点击「刷新模型」可获取可用模型。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/llm-settings-dark.png" />
-    <img src="assets/screenshots/zh/llm-settings.png" alt="VoiceX 大模型设置：提供商、模型刷新、推理强度预览与连通性测试" width="900" />
+    <img src="assets/screenshots/zh/llm-settings.png" alt="默认语言模型的服务提供方、模型名称、服务档位、推理强度和各功能使用情况" width="900" />
   </picture>
 </p>
 
@@ -371,11 +433,20 @@ X-ASR 默认使用现有用户词典，在本机给热词加权。词条可以�
 | Anthropic（Claude，也可填写兼容接口） | `claude-haiku-5-5` |
 | 自定义 | 任何 OpenAI 或 Gemini 兼容接口 |
 
+在「使用情况」中点击功能名，进入对应的 **润色与翻译** 或 **朗读** 设置。选择「单独设置」并保存后，该功能将使用自己的连接、模型和参数。选择「跟随默认」即可恢复。提示词由各个功能单独保存。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/polish-settings-dark.png" />
+    <img src="assets/screenshots/zh/polish-settings.png" alt="润色与翻译页，听写润色和听写翻译各有模型选择和提示词" width="900" />
+  </picture>
+</p>
+
 - **纠错** — 结合词典修正识别错误，提示词可自定义（`{{DICTIONARY}}` 占位符插入词典）。
 - **翻译** — 双击热键时把结果翻译成英文。
-- **连通性测试** — 用当前提供商和模型发起一次真实纠错请求，查看耗时、实际发送的推理参数和效果。
+- **测试模型** — 用当前提供商和模型发起一次真实纠错请求，查看耗时、实际发送的推理参数和效果。
 - **最近输入上下文** — 可选把最近 5 条输入作为参考，优先使用修改后的版本。
-- **推理强度默认最低** — 短文本纠错用不上「思考」，默认关闭以节省时间；设置页会显示实际发送的参数。输出被截断时直接报错，不会使用半截结果。
+- **推理强度默认最低** — 短文本纠错用不上「思考」，默认关闭以节省时间；测试结果会显示实际发送的参数。输出被截断时直接报错，不会使用半截结果。
 
 ## 词典与替换规则
 
@@ -388,7 +459,7 @@ X-ASR 默认使用现有用户词典，在本机给热词加权。词条可以�
   </picture>
 </p>
 
-- **词典** — 在 ASR 页为当前引擎打开「此服务使用热词 / 词典」，即可把词典作为识别提示传给该引擎。开关按引擎分别保存。Google Gemini 和腾讯云语音识别默认关闭。百度语音识别、Cohere、小米 MiMo、DeepSeek 和 Coli 的词典开关不可用。大模型纠错独立使用词典。
+- **词典** — 在「语音识别」页为当前引擎打开「此服务使用热词 / 词典」，即可把词典作为识别提示传给该引擎。开关按引擎分别保存。AssemblyAI、Deepgram、Google Gemini 和腾讯云语音识别默认关闭。AssemblyAI 最多支持 100 条热词，总计不超过 8,000 个字符。百度语音识别、Cohere、小米 MiMo、DeepSeek 和 Coli 的词典开关不可用。大模型纠错独立使用词典。
 - **腾讯云热词** — 打开词典开关后，混元 ASR 3.0 和中英大模型 2.0 每次均可发送最多 128 个词条。每条最多 30 个字符，其中汉字最多 10 个，且不能含空白、英文逗号或竖线。
 - **替换规则** — 精确、包含或正则匹配，在输入前替换识别结果；精确匹配忽略末尾标点。
 - **文本格式** — 自动去掉短句末尾的标点（字数阈值可调），也可选删除多余空行。

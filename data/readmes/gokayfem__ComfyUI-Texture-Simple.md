@@ -19,6 +19,7 @@ A complete offline PBR texture-authoring and live material-validation toolkit fo
 ## Viewer highlights
 
 - Sphere, cube, torus, plane, multi-object showcase, and local GLB/OBJ loading
+- **Set default** remembers the displayed mesh for new viewers on this ComfyUI address. Saving a custom mesh stores a copy (up to 32 MiB) in this browser. Use a self-contained GLB or OBJ with UVs. To remove the saved file, choose a primitive and press **Set default**. Clearing site data restores the sphere.
 - Color, displacement, normal, AO, metalness, roughness, and alpha inputs
 - Per-map inspection, repeat controls, wireframe, ACES/Neutral/Linear tone mapping, exposure, and IBL
 - Batch selection with single-image broadcasting

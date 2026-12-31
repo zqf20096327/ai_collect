@@ -135,7 +135,7 @@ Every agent installed on your `PATH` takes part. Each one runs headless, in the 
 | --- | --- | --- |
 | Claude Code | `claude -p`, edits accepted, `Bash` allowed with `git push`, `gh`, `npm publish` and `cargo publish` blocked (`sandbox = true` adds its sandbox) | `claude -p "/usage"`: 5-hour and weekly windows, used percent and reset time; its session logs: limit messages |
 | Codex | `codex exec --sandbox workspace-write`, network access on (`network = false` turns it off) | its session files: 5-hour and weekly windows, used percent and reset time |
-| Gemini CLI | `gemini --approval-mode yolo`, nothing blocked | its quota message; with `daily_requests` set, an estimate from the replies in its session files over the last 24 hours (it stores no quota itself) |
+| Gemini CLI, with a company license or an API key ([personal Google accounts moved to `agy`](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) in June 2026) | `gemini --approval-mode yolo`, nothing blocked | its quota message; with `daily_requests` set, an estimate from the replies in its session files over the last 24 hours (it stores no quota itself) |
 | Antigravity CLI (`agy`) | `agy -p --mode accept-edits --sandbox`, `proceed-in-sandbox`, `git push`, `gh` and publishing denied | `agy usage --json`: 5-hour and weekly windows, remaining percent and reset time |
 | Grok CLI | `grok -p` | its limit message |
 | Cursor | `cursor-agent -p --force`, nothing blocked | its limit message |
@@ -164,7 +164,7 @@ A model or key that only a repository's own `.aider.conf.yml` or `.env` sets is 
 
 | Source | What it reads |
 | --- | --- |
-| Agent sessions | what you asked Claude Code, Codex, Gemini CLI, Antigravity CLI, Copilot, Cursor, OpenCode, Qwen, Goose, Grok and Droid in the last 21 days, and how each session ended |
+| Agent sessions | what you asked Claude Code, Codex, Gemini CLI, Antigravity CLI, Copilot, Cursor, OpenCode, Qwen, Goose, Grok, Droid and Crush in the last 21 days, and how each session ended |
 | Markdown notes | unchecked `- [ ]` boxes, `Idea:` / `TODO:` / `Next:` lines and lists under headings like *Ideas* or *Next steps* (or in an Obsidian `[!todo]` callout), in Obsidian, Logseq, `~/notes`, Claude's memory files, and `TODO.md` / `IDEAS.md` / `ROADMAP.md` / `BACKLOG.md` / `NOTES.md` / `PLAN.md` in your repositories. Skipped: `archive/` and `archives/` folders below a notes folder (a folder you list in `sources.markdown` is read even when it is named `Archive`) |
 | Org notes | every `.org` file in your org folders (up to 8 levels deep, files up to 4 MiB): open entries using each file's own `#+TODO:` keywords (so custom states like NEXT, WAIT or SOMEDAY work as is), open checkboxes and `Idea:` lines, and plain headings edited recently, as note snippets. REF, REFERENCE, NOTE and NOTES entries count as notes, not tasks. Skipped: done entries and their children, `COMMENT` and `:ARCHIVE:` subtrees, files tagged `#+FILETAGS: :ARCHIVE:`, `archive.org` and `*_archive.org` files and `archive/` folders found in org folders (unless listed by name in `sources.org`) |
 | Bear and Apple Notes | the same lines, from notes changed in the last four months |
@@ -190,6 +190,11 @@ read-only with the SQLite built into sleepytoken, so `sqlite3` is not needed. Su
 archived sessions, and the messages a fork copied from its parent are skipped. `sleepytoken config`
 names each database it will read.
 
+Crush sessions are read from the `crush.db` of each project listed in Crush's `projects.json`
+(in `$CRUSH_GLOBAL_DATA`, `$XDG_DATA_HOME/crush`, `%LOCALAPPDATA%\crush` on Windows or
+`~/.local/share/crush` elsewhere), read-only as for OpenCode. Subagent sessions, compaction summaries
+and the prompts Crush writes itself are skipped.
+
 Mining happens on your machine. Before ideas go to the picking agent, keys, tokens, passwords and
 email addresses are replaced with `[redacted]`, and only short snippets are sent. An idea that came up
 in several places, or recently, ranks higher; `sleepytoken ideas` shows the list.
@@ -199,6 +204,7 @@ in several places, or recently, ranks higher; `sleepytoken ideas` shows the list
 ```text
 ~/sleepytoken/2026-12-08/
   REPORT.md            the morning report
+  REPORT.pdf           the same report with charts, with `pdf_report = true`
   events.jsonl         every step, for `replay`
   grok-adapter/        one folder per task
     TASK.md            the idea, why it was picked, and the notes it came from
@@ -208,6 +214,10 @@ in several places, or recently, ranks higher; `sleepytoken ideas` shows the list
     DONE.md            what was made, how to try it, what is left
     ...                the project itself
 ```
+
+`REPORT.pdf` holds what `REPORT.md` says, with the night's figures and charts first. sleepytoken draws it
+itself, so there is nothing to install. It has fonts for Latin, Greek and Cyrillic text; other characters,
+such as emoji or Chinese, show as a placeholder there and are unchanged in `REPORT.md`.
 
 Each task folder is its own local git repository, with one checkpoint commit per run, so
 `git log` shows how the night went. A fix to one of your repositories is made in a git worktree on a local branch
@@ -245,7 +255,7 @@ sleepytoken post ~/sleepytoken/2026-12-08/fix-the-login-loop --yes
 
 | Command | Does |
 | --- | --- |
-| `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h` (or `1h30m`), `--agents claude,codex`, `--max-tasks 6`, `--run-minutes 60` (longest single agent run, instead of `run_minutes`), `--reserve 20` (keep 20% for the morning on agents that report usage), `--at 23:30` (start later, keeping the machine awake until then), `--out ~/nights` (where this night's folders go, instead of `out` in the config; a relative folder is read from where you run it), `--dry-run` (shows the plan without starting an agent: the prompt and pins that run first, then the top ideas) |
+| `sleepytoken run [prompt]` | the night: `--template science` (do a [saved task](#templates) first), `--until 07:30` or `--for 6h` (or `1h30m`), `--agents claude,codex`, `--max-tasks 6`, `--run-minutes 60` (longest single agent run, instead of `run_minutes`), `--reserve 20` (keep 20% for the morning on agents that report usage), `--at 23:30` (start later, keeping the machine awake until then), `--out ~/nights` (where this night's folders go, instead of `out` in the config; a relative folder is read from where you run it), `--dry-run` (shows the plan without starting an agent: the prompt and pins that run first, then the top ideas) |
 | `sleepytoken ideas` | the ranked ideas (`--json`, `--limit`) |
 | `sleepytoken status` | every known agent, whether it is installed, and its budget (`--json`) |
 | `sleepytoken serve` | a page on 127.0.0.1 only: agents and their budgets, the ranked ideas with a pin button, tonight's run as it happens, and the morning report (`--port 7317`, `0` for a free one; `--no-open` to leave the browser alone) |
@@ -268,6 +278,7 @@ wake = "07:30"        # default wake time
 out = "~/sleepytoken" # where the night folders go
 days = 21             # how far back sessions, TODO comments and notes are read
 max_tasks = 6         # most tasks in one night
+pdf_report = true     # also write the morning report as REPORT.pdf (default: off)
 first_pick = 3        # tasks picked at the start; more are picked when those are done
 run_minutes = 90      # longest single agent run
 retry_minutes = 45    # how long an agent waits after a limit message with no reset time
@@ -287,8 +298,11 @@ repos = ["~/code"]              # where your repositories are
 tick_done = true                # tick off a finished idea in its Markdown note (default: off)
 
 [agents.gemini]
-enabled = false                 # skip an agent
+enabled = false                 # skip an agent: it neither works nor gives ideas
 daily_requests = 1000           # or give Gemini your account's daily request limit, so `status` can show what is left
+
+[agents.cursor]
+work = false                    # ideas only: its sessions are read, but a night never starts it
 
 [agents.claude]
 sandbox = true                  # claude only: Claude Code's sandbox, most files outside the task folder blocked (default: off)
@@ -331,6 +345,36 @@ config_dir = "~/.claude-work"   # set as CLAUDE_CONFIG_DIR (CODEX_HOME for codex
 ```
 
 The entry keeps the built-in command, with its disallowed tools, its limit patterns and its usage reading, and reads sessions and limit resets from `config_dir` only. `limit_patterns`, `reserve_percent`, `weekly_reserve_percent` and `enabled` work as for any agent. A non-empty `command` or `sessions` is refused together with `like` (an empty one keeps the built-in value, as for any built-in agent), so the safety list cannot be dropped by accident: write a whole `[agents.<name>]` with `command` instead if you need your own. Only `claude` and `codex` have a home folder variable, so `like` names one of them. An unknown `like`, a missing `config_dir`, or a folder another agent already uses (two accounts would share their usage) stops `run` and `sleepytoken config` with a message; a folder that does not exist yet is marked `(config_dir not found)`. The account's sessions are mined for ideas like any agent's; `sources.skip = ["claude-work"]` leaves them out.
+
+### Templates
+
+A task you give often can be saved under a name and run with `--template`:
+
+```toml
+[templates.science]
+file = "science.md"                # or prompt = "..."; a relative path starts at this config's folder
+kind = "research"                  # or "build"; without it the text decides, as for a prompt
+title = "New research directions"  # without it, the template's name
+```
+
+```sh
+sleepytoken run --template science
+sleepytoken run --template science "focus on battery materials"   # added to the template's text
+```
+
+With `science.md` holding, for example:
+
+```markdown
+Read ~/research/profile.md and ~/research/rejected-ideas.md. Find recent papers that open a
+question I could test. Give three candidates, each with its closest prior work, why it might
+fail, and a one-week pilot.
+```
+
+The template runs as the night's first task, ahead of pins. Its text is taken as it is, so a
+`continue ` at the start is not a command. `--repo` does not go with `--template`. A template only
+sets the task: agents, reserves and what agents may do are as for any prompt. Each night starts it
+fresh, so name a file of ideas you have already seen or turned down if you do not want them again.
+`run --template science --dry-run` shows the plan, and `sleepytoken config` lists your templates.
 
 sleepytoken keeps these files in `~/.sleepytoken`:
 
@@ -419,32 +463,33 @@ itself, citing the notes and sessions the idea came from. An answer nothing back
   sleepytoken is free and open source. If it helps your work, sponsoring keeps it going.
 </p>
 
-<p align="center">
-  <a href="https://coderabbit.link/er-kam">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/company-dark.svg">
-      <img src="docs/assets/sponsors/company-light.svg" width="800" alt="Company sponsor: CodeRabbit">
-    </picture>
-  </a>
-</p>
+<!-- sponsors:start, made by scripts/sponsors.mjs -->
+
+<p align="center"><b>Platinum Sponsor</b></p>
 
 <p align="center">
-  <a href="https://www.atakdomain.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/domain-dark.svg">
-      <img src="docs/assets/sponsors/domain-light.svg" width="800" alt="Domain sponsor: Atak Domain">
-    </picture>
-  </a>
+  <a href="https://coderabbit.link/er-kam" rel="sponsored"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/coderabbit-dark.svg"><img src="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/coderabbit-light.svg" width="360" alt="CodeRabbit"></picture></a>
 </p>
 
+<p align="center"><b>Domain Sponsor</b></p>
+
 <p align="center">
-  <a href="https://github.com/sponsors/erkamyaman">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/sponsors-dark.svg">
-      <img src="docs/assets/sponsors/sponsors-light.svg" width="800" alt="Sponsors: Santosh Yadav, Hakan Soytürk, Ali Yilmaz, Ashley Hunter, Fatih Uzuntaş, bugrcvi, starwish.ing, omerrgoren, Azazel">
-    </picture>
-  </a>
+  <a href="https://www.atakdomain.com/" rel="sponsored"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/atak-domain-dark.svg"><img src="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/atak-domain-light.svg" width="190" alt="Atak Domain"></picture></a>
 </p>
+
+<p align="center"><b>Sponsors</b></p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/erkamyaman"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/people-dark.svg"><img src="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/people-light.svg" width="800" alt="Santosh Yadav, Hakan Soytürk, Ali Yilmaz, Fatih Uzuntaş, bugrcvi, Azazel, Poyraz Avsever, HyunJI"></picture></a>
+</p>
+
+<p align="center"><b>Past Sponsors</b></p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/erkamyaman"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/past-dark.svg"><img src="https://raw.githubusercontent.com/erkamyaman/rust-anything/main/docs/assets/sponsors/wall/past-light.svg" width="800" alt="Ashley Hunter, starwish.ing, omerrgoren"></picture></a>
+</p>
+
+<!-- sponsors:end -->
 
 <p align="center">
   <a href="https://github.com/sponsors/erkamyaman"><img src="https://img.shields.io/badge/Become_a_sponsor-%E2%9D%A4-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Become a sponsor"></a>

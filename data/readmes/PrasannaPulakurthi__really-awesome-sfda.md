@@ -91,13 +91,18 @@ Within each section, entries are sorted by year (descending) and then alphabetic
 
 - A Source-Free Approach for Domain Adaptation via Multiview Image Transformation and Latent Space Consistency [`arxiv`](https://arxiv.org/abs/2601.20284) `arXiv'26`
 - Attention Residual Fusion Network with Contrast for Source-Free Domain Adaptation [`arxiv`](https://arxiv.org/abs/2510.22142) `TCSVT'26`
+- Bridging Theory and Practice in Source-Free Domain Adaptation via Adversarial Proxy Perturbation [`paper`](https://doi.org/10.1007/978-3-032-37138-6_12) `ECCV'26`
 - CCST: Cross-Modal and Consistency-Aware Self-Training for Source-Free Unsupervised Domain Adaptation in Speech Recognition [`paper`](https://ieeexplore.ieee.org/abstract/document/11461841) `ICASSP'26`
 - COSMO: Consensus-Driven Shift Modulation for Source-Free Domain Adaptation [`arxiv`](https://arxiv.org/abs/2608.04604) `arXiv'26`
 - Discretized Density-Guided Source-Free Domain Adaptation for Regression [`paper`](https://proceedings.mlr.press/v306/xu26i.html) [`code`](https://github.com/xugezheng/MERCI_SFDAR) `ICML'26` [![Stars](https://img.shields.io/github/stars/xugezheng/MERCI_SFDAR?style=social)](https://github.com/xugezheng/MERCI_SFDAR)
+- FGPLFA: Fine-Grained Pseudo-Labeling and Feature Alignment for Source-Free Unsupervised Domain Adaptation [`paper`](https://doi.org/10.1109/tnnls.2025.3616236) `TNNLS'26`
+- Guess to Infer: Causality-Inspired Pseudo-Labeling for Source-Free Domain Adaptation [`paper`](https://doi.org/10.1145/3767308.3835777) `ACM MM'26`
 - Measure The Feature Universe: Topology-based Pseudo Labeling and Gravity Consistency for Source-Free Domain Adaptation [`paper`](https://openaccess.thecvf.com/content/CVPR2026/html/Lee_Measure_The_Feature_Universe_Topology-based_Pseudo_Labeling_and_Gravity_Consistency_CVPR_2026_paper.html) `CVPR'26`
 - ME-SFDA: Marginal Exploration with Pyramidal Atkinson-Shiffrin Memory for Source-Free Domain Adaptation [`paper`](https://doi.org/10.1609/aaai.v40i28.39539) `AAAI'26`
 - ProCal: Probability Calibration for Neighborhood-Guided Source-Free Domain Adaptation [`arxiv`](https://arxiv.org/abs/2603.18764) `arXiv'26`
 - Robust Source-Free Domain Adaptation From Non-Robust Source Models [`paper`](https://doi.org/10.1109/TIP.2026.3661392) `TIP'26`
+- Safeguarding Mutual Correction in Source-Free Domain Adaptation via Cut Statistics [`paper`](https://neurips.cc/virtual/2026/poster/153109) [`arxiv`](https://arxiv.org/abs/2610.02981) `NeurIPS'26`
+- Search2Adapt: Multi-Agent Collaborative Tree Search for Source-Free Unsupervised Domain Adaptation [`paper`](https://doi.org/10.1145/3767308.3835160) `ACM MM'26`
 - SfMamba: Efficient Source-Free Domain Adaptation via Selective Scan Modeling [`arxiv`](https://arxiv.org/abs/2601.08608) `Expert Systems with Applications'26`
 - Source-Free Domain Adaptation by Optimizing Batch-Wise Cosine Similarity [`arxiv`](https://arxiv.org/abs/2601.17408) `arXiv'26`
 - Source-Free Domain Adaptation via Multi-view Contrastive Learning [`paper`](https://doi.org/10.1007/s11227-026-08460-2) [`arxiv`](https://arxiv.org/abs/2507.03321) `J. Supercomputing'26`
@@ -120,6 +125,7 @@ Within each section, entries are sorted by year (descending) and then alphabetic
 - Fuzzy Domain Adaptation From Heterogeneous Source Teacher Models [`paper`](https://doi.org/10.1109/tfuzz.2025.3541001) `IEEE Transactions on Fuzzy Systems'25`
 - General Class-Balanced Multicentric Dynamic Prototype Pseudo-Labeling for Source-Free Domain Adaptation [`paper`](https://doi.org/10.1007/s11263-024-02335-w) `IJCV'25`
 - Grad-CL: Source Free Domain Adaptation with Gradient Guided Feature Disalignment [`arxiv`](https://arxiv.org/abs/2509.10134) `BMVC'25`
+- HG-SFDA: HyperGraph Learning Meets Source-Free Unsupervised Domain Adaptation [`paper`](https://doi.org/10.1109/tip.2025.3631461) `TIP'25`
 - Incorporating Pre-training Data Matters in Unsupervised Domain Adaptation [`paper`](https://doi.org/10.1109/tpami.2025.3572963) [`arxiv`](https://arxiv.org/abs/2308.03097) `TPAMI'25`
 - Intrinsic Consistency Preservation With Adaptively Reliable Samples for Source-Free Domain Adaptation [`paper`](https://doi.org/10.1109/tnnls.2024.3362948) [`code`](https://github.com/CFM-MSG/Code_ICPR) `TNNLS'25` [![Stars](https://img.shields.io/github/stars/CFM-MSG/Code_ICPR?style=social)](https://github.com/CFM-MSG/Code_ICPR)
 - Label Calibration in Source Free Domain Adaptation [`paper`](https://openaccess.thecvf.com/content/WACV2025/html/Rai_Label_Calibration_in_Source_Free_Domain_Adaptation_WACV_2025_paper.html) [`arxiv`](https://arxiv.org/abs/2501.07072) `WACV'25`
@@ -327,9 +333,11 @@ Within each section, entries are sorted by year (descending) and then alphabetic
 - Black-Box Domain Adaptation for Object Detection with Retention-Driven Knowledge Compression [`paper`](https://openaccess.thecvf.com/content/CVPR2026/html/Lu_Black-Box_Domain_Adaptation_for_Object_Detection_with_Retention-Driven_Knowledge_Compression_CVPR_2026_paper.html) `CVPR'26`
 - CD-Buffer: Complementary Dual-Buffer Framework for Test-Time Adaptation in Adverse Weather Object Detection [`paper`](https://openaccess.thecvf.com/content/CVPR2026/html/Song_CD-Buffer_Complementary_Dual-Buffer_Framework_for_Test-Time_Adaptation_in_Adverse_Weather_CVPR_2026_paper.html) [`code`](https://github.com/wkfsksdl99/cd_buffer) `CVPR'26` [![Stars](https://img.shields.io/github/stars/wkfsksdl99/cd_buffer?style=social)](https://github.com/wkfsksdl99/cd_buffer)
 - CGSA: Class-Guided Slot-Aware Adaptation for Source-Free Object Detection [`paper`](https://iclr.cc/virtual/2026/poster/10006534) [`arxiv`](https://arxiv.org/abs/2602.22621) `ICLR'26`
+- D2-MT: Dynamic Discrepancy-Aware Mean Teacher for Source-Free Domain Adaptive Object Detection [`paper`](https://doi.org/10.1145/3767308.3835817) `ACM MM'26`
 - Foundation Model Priors Enhance Object Focus in Feature Space for Source-Free Object Detection [`paper`](https://openaccess.thecvf.com/content/CVPR2026/html/VCR_Foundation_Model_Priors_Enhance_Object_Focus_in_Feature_Space_for_CVPR_2026_paper.html) [`arxiv`](https://arxiv.org/abs/2512.17514) `CVPR'26`
 - InsCal: Calibrated Multi-Source Fully Test-Time Prompt Tuning for Object Detection [`paper`](https://openaccess.thecvf.com/content/CVPR2026/html/Que_InsCal_Calibrated_Multi-Source_Fully_Test-Time_Prompt_Tuning_for_Object_Detection_CVPR_2026_paper.html) [`code`](https://github.com/wdr123/InsCal) `CVPR'26` [![Stars](https://img.shields.io/github/stars/wdr123/InsCal?style=social)](https://github.com/wdr123/InsCal)
 - Real-Time Source-Free Object Detection [`arxiv`](https://arxiv.org/abs/2606.31834) `ECCV'26`
+- Self-Teaching for Source-Free Object Detection: Learning by Cross-Examining Target Data [`paper`](https://doi.org/10.1145/3767308.3835429) `ACM MM'26`
 - SFDATrack: Generalized Source-Free Domain Adaptive Tracking Under Adverse Weather Conditions [`arxiv`](https://arxiv.org/abs/2607.00369) `ECCV'26`
 - Towards Unbiased Source-Free Object Detection via Vision Foundation Models [`arxiv`](https://arxiv.org/abs/2601.12765) `arXiv'26`
 - VLOD-TTA: Test-Time Adaptation of Vision-Language Object Detectors [`paper`](https://eccv.ecva.net/virtual/2026/poster/3853) [`arxiv`](https://arxiv.org/abs/2510.00458) [`code`](https://github.com/imatif17/VLOD-TTA) `ECCV'26` [![Stars](https://img.shields.io/github/stars/imatif17/VLOD-TTA?style=social)](https://github.com/imatif17/VLOD-TTA)
@@ -416,6 +424,7 @@ Within each section, entries are sorted by year (descending) and then alphabetic
 
 - 360SFUDA++: Towards Source-Free UDA for Panoramic Segmentation by Learning Reliable Category Prototypes [`paper`](https://doi.org/10.1109/TPAMI.2024.3490619) `TPAMI'25`
 - DC-TTA: Divide-and-Conquer Framework for Test-Time Adaptation of Interactive Segmentation [`paper`](https://openaccess.thecvf.com/content/ICCV2025/html/Kim_DC-TTA_Divide-and-Conquer_Framework_for_Test-Time_Adaptation_of_Interactive_Segmentation_ICCV_2025_paper.html) [`code`](https://github.com/jihun1998/DCTTA) `ICCV'25` [![Stars](https://img.shields.io/github/stars/jihun1998/DCTTA?style=social)](https://github.com/jihun1998/DCTTA)
+- FreeDNA: Endowing Domain Adaptation of Diffusion-Based Dense Prediction with Training-Free Domain Noise Alignment [`paper`](https://doi.org/10.1109/iccv51701.2025.00313) [`arxiv`](https://arxiv.org/abs/2506.22509) [`code`](https://github.com/xuhang07/FreeDNA) `ICCV'25` [![Stars](https://img.shields.io/github/stars/xuhang07/FreeDNA?style=social)](https://github.com/xuhang07/FreeDNA)
 - Lost in Translation? Vocabulary Alignment for Source-Free Adaptation in Open-Vocabulary Semantic Segmentation [`arxiv`](https://arxiv.org/abs/2509.15225) [`code`](https://github.com/Sisso16/VocAlign) `BMVC'25` [![Stars](https://img.shields.io/github/stars/Sisso16/VocAlign?style=social)](https://github.com/Sisso16/VocAlign)
 - Mutual Learning for SAM Adaptation: A Dual Collaborative Network Framework for Source-Free Domain Transfer [`paper`](https://proceedings.mlr.press/v267/liu25ca.html) `ICML'25`
 - Supportive Negatives Spectral Augmentation for Source-Free Cross-Domain Segmentation [`paper`](https://doi.org/10.1609/aaai.v39i10.33148) `AAAI'25`
@@ -531,8 +540,10 @@ Within each section, entries are sorted by year (descending) and then alphabetic
 
 #### 2026
 
+- Crossing Modalities, Closing Domains: Source-Free Indoor 3D Object Detection from Synthetic to Real Adaptation [`paper`](https://doi.org/10.1145/3767308.3836248) `ACM MM'26`
 - GOOD: Geometry-guided Out-of-Distribution Modeling for Open-set Test-time Adaptation in Point Cloud Semantic Segmentation [`paper`](https://iclr.cc/virtual/2026/poster/10010350) `ICLR'26`
 - Source-Free Domain Adaptation for Geospatial Point Cloud Semantic Segmentation [`arxiv`](https://arxiv.org/abs/2601.08375) `arXiv'26`
+- Source-Free Domain Adaptation for LiDAR Point Cloud Semantic Segmentation via Spatially Aware Prototype Learning [`paper`](https://doi.org/10.1109/tip.2026.3729463) `TIP'26`
 
 #### 2025
 
@@ -579,17 +590,21 @@ Within each section, entries are sorted by year (descending) and then alphabetic
 - Aligning What You Separate: Denoised Patch Mixing for Source-Free Domain Adaptation in Medical Image Segmentation [`paper`](https://doi.org/10.1109/icassp55912.2026.11463987) [`arxiv`](https://arxiv.org/abs/2510.25227) `ICASSP'26`
 - Anatomy-Texture Aware Safe Gradient Guidance for Source-Free Domain Adaptive Echocardiography Video Segmentation [`paper`](https://doi.org/10.1007/978-3-032-38072-2_4) `MICCAI'26`
 - BrainRiem: Riemannian Prototype Learning for Source-Free Cross-Site Brain Network Diagnosis [`paper`](https://eccv.ecva.net/virtual/2026/poster/5246) [`arxiv`](https://arxiv.org/abs/2606.29200) `ECCV'26`
+- Consistency-Guided Uncertainty Estimation for Source-Free Medical Image Segmentation [`paper`](https://doi.org/10.1109/tip.2026.3732294) `TIP'26`
 - Cross-Domain Distribution Alignment for Segmentation of Private Unannotated 3D Medical Images [`paper`](https://doi.org/10.1145/3822597) [`arxiv`](https://arxiv.org/abs/2410.09210) `ACM Transactions on Computing for Healthcare'26`
 - DiffuSAM: Diffusion-Based Prompt-Free SAM2 for Few-Shot and Source-Free Medical Image Segmentation [`arxiv`](https://arxiv.org/abs/2604.24719) `arXiv'26`
 - Federated Spatial Prior-Based Source-Free Domain Adaptation for White Matter Hyperintensities Segmentation [`paper`](https://doi.org/10.1109/JBHI.2025.3612029) `JBHI'26`
 - Forgetting-Resistant and Lesion-Aware Source-Free Domain Adaptive Fundus Image Analysis with Vision-Language Model [`arxiv`](https://arxiv.org/abs/2602.19471) `arXiv'26`
 - Geometric Correspondence Constrained Pseudo-Label Alignment for Source-Free Domain Adaptive Fundus Image Segmentation [`paper`](https://doi.org/10.1609/aaai.v40i6.42502) `AAAI'26`
 - Memory-Supported Synergistic Adaptation for Training-Free Test-Time Medical Image Segmentation [`paper`](https://eccv.ecva.net/virtual/2026/poster/3417) [`arxiv`](https://arxiv.org/abs/2607.17693) [`code`](https://github.com/LinGrayy/MSSA-code) `ECCV'26` [![Stars](https://img.shields.io/github/stars/LinGrayy/MSSA-code?style=social)](https://github.com/LinGrayy/MSSA-code)
+- PARDA: A Perceive-Act-Reflect-Distill Agent for Source-Free Unsupervised Domain Adaptation [`paper`](https://doi.org/10.1109/tmi.2026.3744091) `TMI'26`
 - Protocol-Manifold Coverage Learning (PMCL): Source-Free Active Adaptation for Multi-center Nasopharyngeal Carcinoma MRI Segmentation [`paper`](https://doi.org/10.1007/978-3-032-38072-2_43) [`code`](https://github.com/seatrees104/PMCL2026) `MICCAI'26` [![Stars](https://img.shields.io/github/stars/seatrees104/PMCL2026?style=social)](https://github.com/seatrees104/PMCL2026)
 - Source-Free Active Domain Adaptation via Influential-Points-Guided Progressive Teacher for Medical Image Segmentation [`paper`](https://doi.org/10.1109/TMI.2025.3619837) `TMI'26`
 - Source-Free Domain Adaptation for Medical Image Segmentation Via LLM-Agent Collaboration [`paper`](https://doi.org/10.1007/978-3-032-38072-2_50) [`code`](https://github.com/TianyuZhang-hdu/RaMA) `MICCAI'26` [![Stars](https://img.shields.io/github/stars/TianyuZhang-hdu/RaMA?style=social)](https://github.com/TianyuZhang-hdu/RaMA)
 - SPEGC: Continual Test-Time Adaptation via Semantic-Prompt-Enhanced Graph Clustering for Medical Image Segmentation [`paper`](https://openaccess.thecvf.com/content/CVPR2026/html/Du_SPEGC_Continual_Test-Time_Adaptation_via_Semantic-Prompt-Enhanced_Graph_Clustering_for_Medical_CVPR_2026_paper.html) [`code`](https://github.com/Jwei-Z/SPEGC-for-MIS) `CVPR'26` [![Stars](https://img.shields.io/github/stars/Jwei-Z/SPEGC-for-MIS?style=social)](https://github.com/Jwei-Z/SPEGC-for-MIS)
 - Tri-KA: Tri-level Knowledge Anchoring Test-Time Adaptation for Source-Free Cross-Site MRI Rectal Cancer Segmentation [`paper`](https://doi.org/10.1007/978-3-032-38072-2_56) [`code`](https://github.com/WayneBo98/Tri-KA) `MICCAI'26` [![Stars](https://img.shields.io/github/stars/WayneBo98/Tri-KA?style=social)](https://github.com/WayneBo98/Tri-KA)
+- Unified and Semantically Grounded Domain Adaptation for Medical Image Segmentation [`paper`](https://doi.org/10.1109/tmi.2026.3672802) [`arxiv`](https://arxiv.org/abs/2508.08660) [`code`](https://github.com/wxdrizzle/remind) `TMI'26` [![Stars](https://img.shields.io/github/stars/wxdrizzle/remind?style=social)](https://github.com/wxdrizzle/remind)
+- Unsupervised Source-Free Ranking of Biomedical Segmentation Models Under Distribution Shift [`paper`](https://doi.org/10.1007/978-3-032-36839-3_23) [`arxiv`](https://arxiv.org/abs/2503.00450) `ECCV'26`
 - Versatile Source-Free Active Domain Adaptation for multi-center and multi-rater medical image segmentation [`paper`](https://doi.org/10.1016/j.inffus.2025.103586) `Information Fusion'26`
 - Zero-LEAD: Source-Free Universal Domain Adaptation for Abdominal Multi-Organ Segmentation [`paper`](https://openaccess.thecvf.com/content/WACV2026/html/El-Sayed_Zero-LEAD_Source-Free_Universal_Domain_Adaptation_for_Abdominal_Multi-Organ_Segmentation_WACV_2026_paper.html) `WACV'26`
 
@@ -622,21 +637,4 @@ Within each section, entries are sorted by year (descending) and then alphabetic
 - RIOG: Rectify-to-Match Gradient for Source-Free Domain Adaptive Medical Image Segmentation [`paper`](https://doi.org/10.1109/jsen.2025.3563683) [`code`](https://github.com/dogeONE-bit/RIOG) `IEEE Sensors Journal'25` [![Stars](https://img.shields.io/github/stars/dogeONE-bit/RIOG?style=social)](https://github.com/dogeONE-bit/RIOG)
 - Robust Source-Free Domain Adaptation for Medical Image Segmentation based on Curriculum Learning [`arxiv`](https://arxiv.org/abs/2510.08393) `arXiv'25`
 - Sequence-Independent Continual Test-Time Adaptation with Mixture of Incremental Experts for Cross-Domain Segmentation [`paper`](https://doi.org/10.1007/978-3-032-05325-1_48) [`code`](https://github.com/dyxu-cuhkcse/MoIE) `MICCAI'25` [![Stars](https://img.shields.io/github/stars/dyxu-cuhkcse/MoIE?style=social)](https://github.com/dyxu-cuhkcse/MoIE)
-- Single Image Test-Time Adaptation via Multi-View Co-Training [`paper`](https://doi.org/10.1007/978-3-032-04978-0_59) [`code`](https://github.com/smriti-joshi/muvi) `MICCAI'25` [![Stars](https://img.shields.io/github/stars/smriti-joshi/muvi?style=social)](https://github.com/smriti-joshi/muvi)
-- Source Free Domain Adaptation with Pseudo-Labeling Quality Assessed by Sam in Fundus Image Segmentation [`paper`](https://doi.org/10.1109/isbi60581.2025.10981183) `ISBI'25`
-- Source-Free Active Domain Adaptation for Efficient Medical Video Polyp Segmentation [`paper`](https://doi.org/10.1007/978-3-032-05127-1_48) `MICCAI'25`
-- Source-Free Collaborative Domain Adaptation via Multi-Perspective Feature Enrichment for Functional MRI Analysis [`paper`](https://doi.org/10.1016/j.patcog.2024.110912) [`arxiv`](https://arxiv.org/abs/2308.12495) `Pattern Recognition'25`
-- Source-Free Domain Adaptation for Cross-Modality Cardiac Image Segmentation with Contrastive Class Relationship Consistency [`paper`](https://doi.org/10.1007/978-3-032-04971-1_54) `MICCAI'25`
-- Source-free domain adaptation framework based on confidence constrained mean teacher for fundus image segmentation [`paper`](https://doi.org/10.1016/j.neucom.2024.129262) `Neurocomputing'25`
-- SRPL-SFDA: SAM-Guided Reliable Pseudo-Labels for Source-Free Domain Adaptation in Medical Image Segmentation [`arxiv`](https://arxiv.org/abs/2506.09403) `Neurocomputing'25`
-- Strict source-free domain adaptation with simple assumptions for cardiac segmentation [`paper`](https://doi.org/10.1117/12.3057249) `IWAIT'25`
-- TEGDA: Test-Time Evaluation-Guided Dynamic Adaptation for Medical Image Segmentation [`paper`](https://doi.org/10.1007/978-3-032-04978-0_60) [`code`](https://github.com/HiLab-git/TEGDA) `MICCAI'25` [![Stars](https://img.shields.io/github/stars/HiLab-git/TEGDA?style=social)](https://github.com/HiLab-git/TEGDA)
-- Test-time Adaptation for Foundation Medical Segmentation Model Without Parametric Updates [`paper`](https://openaccess.thecvf.com/content/ICCV2025/html/Chen_Test-time_Adaptation_for_Foundation_Medical_Segmentation_Model_Without_Parametric_Updates_ICCV_2025_paper.html) `ICCV'25`
-- TopoTTA: Topology-Enhanced Test-Time Adaptation for Tubular Structure Segmentation [`paper`](https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_TopoTTA_Topology-Enhanced_Test-Time_Adaptation_for_Tubular_Structure_Segmentation_ICCV_2025_paper.html) `ICCV'25`
-- VP-SFDA: Visual Prompt Source-Free Domain Adaptation for Cross-Modal Medical Image Segmentation [`paper`](https://spj.science.org/doi/10.34133/hds.0143) `Health Data Science'25`
-
-#### 2024
-
-- Asymmetric Source-Free Unsupervised Domain Adaptation for Medical Image Diagnosis [`paper`](https://doi.org/10.1109/cai59869.2024.00051) `CAI'24`
-- Black-Box Unsupervised Domain Adaptation for Medical Image Segmentation [`paper`](https://doi.org/10.1007/978-3-031-45857-6_3) `MICCAI Workshops'24`
-- Cross-domain additive learning of new knowledge rather than replacement [`paper`](https://doi.org/10.10
+- Single Image Test-Time Adaptation via Multi-View Co-Training [`paper`](https://doi.org/10.1007/978-3-032-04978-0_59) [`code`

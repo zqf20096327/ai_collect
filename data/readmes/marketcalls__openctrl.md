@@ -9,8 +9,8 @@ Tell your computer what you want done, and openctrl does it in the apps you alre
 
 An open-source desktop app for **macOS and Windows**, with Linux to come, written entirely in Rust with a native interface.
 
-> **Status: early.** 0.1.0 is the first version. It works, but it came out before its full benchmark, so nobody knows yet how often
-> it does the right thing. Watch it at first, and start with things that you can undo.
+> **Status: early.** 0.2.0 works, but it came out before the full benchmark, so nobody knows yet how often it does the right thing
+> on a real computer. Watch it at first, and start with things that you can undo.
 
 ## Install
 
@@ -41,8 +41,8 @@ Coding agents begin with [AGENTS.md](AGENTS.md). What is new in each version: [c
 - **Listen,** with speech recognized on your own computer unless you choose a cloud service. English, Spanish, Italian and
   Portuguese are built in, so they need no download. openctrl begins while you still speak: the app that you name first opens, and
   the AI already thinks. Nothing is pressed or sent before you have finished
-- **Ask first** before it pays, deletes, or sends something it wrote. You can switch the questions off, and then your words are
-  the yes
+- **Work without questions.** Your words are the yes, and what you did not ask for is left out. Whoever wants to be asked before
+  something is paid, deleted or sent switches that on. Whoever comes from 0.1.0 keeps it on
 - **Stop at once** when you press Esc twice, and pause when you move the mouse
 
 ## Use the AI you already have
@@ -61,7 +61,7 @@ the download page counts that.
 ## What we aim for
 
 These are goals, not results. Real numbers will be published with a [benchmark](docs/benchmarks/README.md) that anyone can run.
-[What was measured so far](docs/benchmarks/0.1.0.md) is little.
+[What was measured so far](docs/benchmarks/0.2.0.md) is little.
 
 | | Goal |
 |---|---|
@@ -75,9 +75,9 @@ A task done for the first time depends mostly on the speed of the AI model you c
 ## Plan
 
 1. Core on macOS, with typed commands, coding agents, API keys and speech to text: done
-2. The same on Windows, and with it release 0.1.0: done. Next comes the full benchmark, and repairs of what it shows
+2. The same on Windows: done, and both came out with 0.1.0. Next comes the full benchmark, and repairs of what it shows
 3. Core on Linux
-4. The rest of voice: wake word, spoken replies, more languages for commands without AI
+4. The rest of voice: a name that wakes it (done, in 0.2.0), spoken replies, more languages for commands without AI
 5. Full desktop features: skills, files, calendar
 6. More connections: browser extension, more help for local models
 7. More ways to install and to update

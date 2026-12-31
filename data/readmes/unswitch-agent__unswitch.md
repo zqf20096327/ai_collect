@@ -57,11 +57,11 @@ Unswitch connects to Gmail, Outlook, Calendar, Drive, OneDrive, Slack, Notion, i
 - **Self explanatory:** Don't know how to do a thing? Ask Unswitch and let it guide you.
 - **Personalized memory:** Unswitch learns with you and keeps important things in mind, with your authorization and control. Remember personal preferences, or memories per project. It associates entities and maps them. For example, where do you keep your shopping lists, todo items, which email account you use for what, which projects are you working on, etc.
 - **Plugins, skills and connectors:** Want to receive a morning podcast with your agenda for the day and unread emails? This and many more capabilities are built in functionality that you can enable, both with local voice models or with high quality cloud models.
-- **Your own skills:** When a chat did what you wanted, save it as a skill. You read and approve one short text, then start it from any message box with the Skills button or `/`, on the emails, event or tasks you selected, or by right-clicking files in Finder, File Explorer, Dolphin or GNOME Files. A skill never skips an approval.
-- **Offline voice, search, and chat models:** Whisper and tinyasr transcription, Kokoro-82M speech playback (`Apache-2.0`, GPL-free), `multilingual-e5-small` semantic search, optional `Qwen3.5-4B` **Local privacy check**, and optional local offline chat models (`llama-server`) verify pinned SHA-256 checksums on download and run offline in network-denied sandboxes.
+- **Your own skills:** When a chat did what you wanted, save it as a skill. You read and approve one short text, then start it from any message box with the Skills button or `/`, on the emails, event or tasks you selected, or by right-clicking files in Finder, File Explorer, Dolphin or GNOME Files. From other apps, use selected text, a part of the screen, a keyboard shortcut that you turn on yourself, `unswitch send`, or the share menu of an Android phone. A skill never skips an approval.
+- **Offline voice, search, and chat models:** Whisper and tinyasr transcription, Kokoro-82M (`Apache-2.0`, GPL-free) and Supertonic 3 (`OpenRAIL-M`) speech playback, `multilingual-e5-small` semantic search, optional `Qwen3.5-4B` **Local privacy check**, and optional local offline chat models (`llama-server`) verify pinned SHA-256 checksums on download and run offline in network-denied sandboxes.
 - **Encrypted secret vault.** The broker stores managed credentials in an AES-256-GCM vault. It uses macOS Keychain, Linux Secret Service, Windows DPAPI or a headless Linux master key. Hardware protection depends on the host.
 - **OS-enforced sandboxing:** Code execution runs inside a Gondolin Linux VM, while local file workers, document renderers, web/mail relays, local LLMs (`llama-server`), and local ML workers run as sibling OS-sandboxed processes (macOS Seatbelt / Linux Bubblewrap).
-- **Multilingual & extensible:** Ships in **English (`en`)**, **Português (Brasil) (`pt-BR`)** and **Български (`bg`)**, with zero-code Markdown **Skills**, code-backed **Plugins**, and custom HTTP/stdio **MCP servers**.
+- **Multilingual & extensible:** Ships in **English (`en`)**, **Português (Brasil) (`pt-BR`)**, **Български (`bg`)**, **Français (`fr`)**, **Deutsch (`de`)**, **Italiano (`it`)** and **Español (`es`)**, with zero-code Markdown **Skills**, code-backed **Plugins**, and custom HTTP/stdio **MCP servers**.
 
 ## Quickstart
 
@@ -78,7 +78,7 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```sh
 (
   set -eu
-  tag=v0.1.31
+  tag=v0.1.33
   expected_sh=3cdb676468dfb0a3f64fe5ecebf7e85265ad020da54edb246ee5c4641bfd9f51
   dir=$(mktemp -d)
   trap 'rm -f "$dir/install.sh"; rmdir "$dir"' EXIT
@@ -103,7 +103,7 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $tag = 'v0.1.31'
+  $tag = 'v0.1.33'
   $expectedPs1 = '23e848ec72cd6fce33e8a3acbe6ee31deb56fb88b879946de94b4da9aa0c4bd5'
   $file = Join-Path ([IO.Path]::GetTempPath()) ("unswitch-" + [guid]::NewGuid().ToString('N') + '.ps1')
   try {
@@ -128,6 +128,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 Windows automatically refreshes the managed WSL guest from the signed release archive when needed. Use the verified Windows installer with `-FromSource -Version $tag` only if no prebuilt guest archive exists for your architecture. Source builds require a local toolchain.
 
 Windows on ARM64, such as a PC with a Snapdragon processor, needs v0.1.29 or newer. Earlier releases have no prebuilt image for it, and their installer reports a missing `wsl-arm64` asset. Prebuilt files for Linux ARM64 also start with v0.1.29.
+
+Pairing a phone from Windows needs a version newer than v0.1.32 and [Tailscale's Windows app](https://tailscale.com/download/windows), installed for the computer and signed in. You don't need Tailscale inside WSL. Up to v0.1.32, Unswitch says that Tailscale isn't installed even when it is.
 
 When you reinstall while Unswitch is running, the installer restarts it in the background and verifies the new build and file worker. This also applies when the version number stays the same. A stopped app stays stopped. On macOS and Linux, `unswitch status` shows whether the running build matches the installed one.
 
@@ -194,7 +196,7 @@ npm start
 | **Calendar, Inbox & Tasks pages** | Choose which connected calendars and mailboxes to show. Search and open mail, reply with attachments, and turn a message into a task or an event. Events can repeat. **Tasks** shows the checkboxes of your to-do note. |
 | **Notes & Scheduled Tasks** | Use built-in Markdown **Notes** or connect an Obsidian vault, and turn any workflow into a recurring **Scheduled task** (Computer Use always stays off in schedules; actions needing approval pause with **Needs approval**). |
 | **Custom MCP (Advanced)** | Attach remote `https://`/loopback Streamable HTTP or offline guest stdio MCP servers under **Settings → Advanced → Custom MCP servers**. |
-| **Remote Phone/Tablet Access** | Generate a 60-second **Tailscale HTTPS** pairing link and QR code (`https://<machine>.<tailnet>.ts.net:<port>`) under **Settings → Privacy and security** or the macOS menu bar (**Generate Pairing Link…**). Live Desktop, and signing in to Oura, OpenBudget and Telebee, require the browser on the host computer. |
+| **Remote Phone/Tablet Access** | Generate a 60-second **Tailscale HTTPS** pairing link and QR code (`https://<machine>.<tailnet>.ts.net:<port>`) under **Settings → Privacy and security** or the macOS menu bar (**Generate Pairing Link…**). On Windows, it uses Tailscale’s Windows app. Live Desktop, and signing in to Oura, OpenBudget and Telebee, require the browser on the host computer. |
 
 See [docs/connecting-apps.md](docs/connecting-apps.md) for app permissions, [docs/memory-and-voice.md](docs/memory-and-voice.md) for memory & voice, and [SECURITY.md](SECURITY.md) for the full threat model.
 
@@ -240,6 +242,7 @@ Unswitch would not be possible without amazing tools and services, such as:
 - tinyasr
 - Qwen
 - Kokoro
+- Supertonic
 - ElevenLabs
 - Alpine Linux
 - QEMU

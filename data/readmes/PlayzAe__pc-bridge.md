@@ -14,6 +14,7 @@
 ![Price](https://img.shields.io/badge/price-%240-f0532c?style=for-the-badge&labelColor=0d1117)
 ![API key](https://img.shields.io/badge/API%20key-hell%20no-f0532c?style=for-the-badge&labelColor=0d1117)
 ![AIs](https://img.shields.io/badge/free%20AIs%20tested-14-f0532c?style=for-the-badge&labelColor=0d1117)
+- [![M8ven Score](https://m8ven.ai/badge/mcp/playzae-pc-bridge-hfjppy?v=2a19f0bd57ae352e622fb656df98fe09)](https://m8ven.ai/mcp/playzae-pc-bridge-hfjppy?s=readme)
 
 <code>free AI computer use</code> • <code>AI control my desktop</code> • <code>ChatGPT control my PC</code> • <code>free AI agent for Windows</code>
 

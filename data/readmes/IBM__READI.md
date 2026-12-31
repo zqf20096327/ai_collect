@@ -72,6 +72,11 @@ using regex, entropy and validation hooks. Findings can be redacted directly
 or selected in a Play policy with the `secrets` cue. See
 [Secrets](docs/api/secrets.md).
 
+For databases and warehouses, `risk_assessment.discovery` performs read-only
+metadata and sampled-value PII discovery with schema/table filters,
+incremental scan state, and DataHub/Amundsen tag export. See
+[Database discovery](docs/api/discovery.md).
+
 For large corpora, `risk_assessment.masking.partition` provides a
 substrate-agnostic contract with ordering, per-partition error handling,
 report aggregation, and pickle-safe worker jobs. See
@@ -140,6 +145,10 @@ Or with [uv](https://docs.astral.sh/uv/) (10–100x faster): `uv pip install rea
 
 | Optional extra | What it adds |
 |-------|-------------|
+| `hf` | HuggingFace `transformers` and `torch` entity extractors & tokenizers |
+| `spacy` | spaCy entity extractor, POS tagger, and tokenizer |
+| `japanese` | MeCab + UniDic morphological tokenizer for Japanese text |
+| `nlp` | All optional NLP/ML backends (`hf`, `spacy`, `japanese`) |
 | `rest` | FastAPI server for the REST API below |
 | `llm` | LangChain and LlamaIndex ingestion adapters that redact before embedding |
 | `gateway` | OpenAI-compatible privacy gateway with reversible pseudonymization |
@@ -147,6 +156,9 @@ Or with [uv](https://docs.astral.sh/uv/) (10–100x faster): `uv pip install rea
 | `review` | Human review queue and adjudication API for detections |
 | `documents` | PDF, Office and email extraction with structure-preserving redaction |
 | `presidio` | Microsoft Presidio analyzer integration |
+| `discovery` | SQLAlchemy database/warehouse PII discovery with DataHub/Amundsen export |
+| `discovery-postgres` / `discovery-mysql` | Discovery with the PostgreSQL / MySQL driver |
+| `discovery-snowflake` / `discovery-bigquery` | Discovery with the Snowflake / BigQuery driver |
 | `image` | OCR-backed image redaction (RapidOCR, ONNX Runtime, Pillow) |
 | `dicom` | DICOM header and burned-in pixel redaction (pydicom); combine with `image` for OCR |
 | `dp` | Differential-privacy statistics via diffprivlib (IBM Research) |

@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/feiflyfly/SmartAppDrawer/releases/tag/v2.6.3"><strong>⬇️ 下载 APK v2.6.3（225KB，开源免费）</strong></a>
+  <a href="https://github.com/feiflyfly/SmartAppDrawer/releases/tag/v2.6.8"><strong>⬇️ 下载 APK v2.6.8（233KB，开源免费）</strong></a>
 </p>
 
 ---
@@ -101,10 +101,10 @@
 
 ## 下载与校验
 
-👉 **[点此下载最新版 APK（v2.6.3）](https://github.com/feiflyfly/SmartAppDrawer/releases/tag/v2.6.3)**
+👉 **[点此下载最新版 APK（v2.6.8）](https://github.com/feiflyfly/SmartAppDrawer/releases/tag/v2.6.8)**
 
 - 支持系统：**Android 8.0+**（`minSdk 26`，`targetSdk 35`）
-- 当前版本：`v2.6.3`（`com.zhao.appdrawer`，约 **225KB**，可覆盖安装升级 `v2.0–v2.5.2`）
+- 当前版本：`v2.6.8`（`com.zhao.appdrawer`，约 **233KB**，可覆盖安装升级 `v2.0–v2.6.7`）
 - 作者官方 Release 签名证书 SHA-256：
   `fe6ef58a4bc345445764cc4c77541f630c1bb333d918db525de6007f6f42c80e`
 
@@ -122,13 +122,14 @@ export APP_KS_ALIAS="appdrawer"   # 可选，默认 appdrawer
 ```
 
 - 构建脚本不会内置任何默认密码；若 `keystore/appdrawer-release.jks` 不存在，将自动生成一份本地签名文件（**切勿提交 `.jks` 文件到 Git 仓库**）。
-- 构建产物位于 `dist/智能分类抽屉-v2.6.3.apk`。
+- 构建产物位于 `dist/智能分类抽屉-v2.6.8.apk`。
 - 核心逻辑单元测试：`tests/CoreLogicTest.java`（需配合 `org.json` 实现运行，涵盖 `RuleEngine`、`PinyinHelper` 与 `AiClient` 解析，当前 73 项用例全部通过）。
 
 ## Roadmap / 待办事项
 
-### 已完成（v2.6.3）
-- [x] **本地离线高斯模糊壁纸与 120Hz 无感切换（v2.6.0–v2.6.3）**：新增零依赖、免存储权限的 `WallpaperBlurHelper`（StackBlur，420×910 仅 11ms）与 `CrossfadeBackgroundDrawable` 220ms 原地平滑过渡；新增 `ClearGridView` 逐帧单次覆盖清理，彻底根除刚启动立即滑动时的双图标重影
+### 已完成（v2.6.8）
+- [x] **「纯透壁纸」预设、全预设通用壁纸与 4 步新版引导（v2.6.4–v2.6.8）**：新增零蒙版 / 零边框「纯透壁纸」预设（白色字加深色投影，花壁纸可读）；升级 `WallpaperBlurHelper` 为「原图纯透 + 离线 StackBlur」统一实心引擎，选一次本地图在「壁纸透视 / 纯透壁纸」间自动复用无需重选，配合 `windowIsTranslucent` 与 220ms 兜底轻过渡告别桌面残影与黑底光晕；新增 4 步底部卡片新手引导 `OnboardingSheetHelper`
+- [x] **本地离线高斯模糊壁纸与 120Hz 无感切换（v2.6.0–v2.6.3）**：新增零依赖、免存储权限的 `WallpaperBlurHelper`（StackBlur，420×910 仅 11ms）与 `CrossfadeBackgroundDrawable` 220ms 原地平滑过渡；新增 `ClearGridView` 逐帧显式清理，彻底根除刚启动立即滑动时的双图标重影
 - [x] **冷启动透明过渡与无重影优化（v2.5.1–v2.5.6）**：`ClearRootLayout`（`PorterDuff.Mode.SRC` / `CLEAR`）消除半透明滚动重影；Android 12+ 透明 `SplashScreen` 消除冷启动大图标残留；彻底移除引发 ColorOS 热启动黑底/光晕的 `FLAG_BLUR_BEHIND`
 - [x] **模块化 4 标签分组卡片轻设置页（v2.5.0）**：拆出独立 `SettingsSheetHelper`，全新底部 `外观 / 规则 / 把手 / AI` 分栏设置与「更多工具」卡片菜单
 - [x] 纯原生 Java 11 零依赖构建、Google 四色矢量图标与双层毛玻璃质感

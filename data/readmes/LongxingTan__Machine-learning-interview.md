@@ -2,6 +2,7 @@
 
 📚中文面试指南，针对海外、外企、大厂CS岗位。
 
+- [<img src=".github/assets/youtube.svg" alt="YouTube @ytan">](https://www.youtube.com/@ytan1840) &nbsp; [<img src=".github/assets/bilibili.svg" alt="Bilibili ytan1840">](https://space.bilibili.com/370422704/lists)
 - 适用岗位：软件工程师(SDE)、机器学习工程师(MLE)、数据科学家(DS)、应用科学家(AS)、AI工程师、数据工程师
 - 面试沟通：**逻辑通顺，框架思维，突出重点**
 - 免费书籍：[https://longxingtan.gitbook.io/ml-interview/](https://longxingtan.gitbook.io/ml-interview/)

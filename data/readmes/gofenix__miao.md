@@ -39,7 +39,7 @@ Miao runs locally installed CLI agents using your existing login and model confi
 
 ## Current Host & Roadmap
 
-- **Available now — Obsidian Desktop (0.1.10)** — All features above for Obsidian Desktop 1.8.7+.
+- **Available now — Obsidian Desktop (0.1.12)** — All features above for Obsidian Desktop 1.8.7+.
 - **Next — Standalone Desktop App** — Open any local Markdown folder directly (compatible with existing Obsidian vaults, zero migration), built on the same host-agnostic core (`src/core`) and agent runtime (`src/runtime`).
 
 ## Install (Obsidian Edition)

@@ -52,11 +52,11 @@
 
 ## 更新公告
 
-> **2026-12-30 更新** · 完整记录见 [CHANGELOG.md](CHANGELOG.md)
+> **2027-01-01 更新** · 完整记录见 [CHANGELOG.md](CHANGELOG.md)
 >
-> - **新增 Google 官方全模态 API 直连通道**：独立 `Google` 渠道支持一键同步 AI Studio API Key，原生直连 **Gemini 4 / 3.8 / 3.5 / 3.1 & Gemma 4**（含 Search Grounding 联网与多档思考）、**Nano Banana 3/2 官方绘画**（含硬蒙版、SVG 分层与视频参考）以及 **Omni 1.2 Flash（含 4K 超分视频）**、**Veo 3.1 / Fast / Lite**（支持首尾帧、全能参考与视频延长）。
-> - **新增内置 Google 礼金 / 赠金余额显示**：顶部栏实时展示 Google Cloud / AI Studio 礼金余额（支持隐私隐藏），提供桌面端内置登录同步、配套浏览器扩展（`browser-extensions/google-balance/`）自动同步与 CSV 导入三种方式。
-> - **首个社区 PR 合并**：感谢 [@fkxianzhou](https://github.com/fkxianzhou) 提交 [#1](https://github.com/zhengxinlan1995-code/Atelier-Canvas/pull/1) 清理冗余服务商图标与预设资源！
+> - **Nano Banana 3 · Google 官方通道全面接入工具箱与透明底**：角色拆件 / Live2D 拆层与图像提取新增 `Nano Banana 3 · Google` 直连拆层模式（原生透明 PNG + 单层对话二次拆图）；智能扩图、橡皮工具、涂鸦精灵与对话 Agent 偏好同步支持 Google 官方图像模型与透明底。
+> - **Google 官方改图 / 扩图 / 直接超分体验优化**：修复官方图像模型在改图/扩图流程中的路由隔离与鉴权，支持「直接超分」无连线时自动使用当前节点原图，并补充出口地区受限（`User location is not supported`）时的中文排查提示。
+> - **2026-12-30 亮点回顾**：新增 Google 官方全模态 API 渠道（Gemini 4/3.x、Gemma 4、Nano Banana 3/2、Omni 1.2 Flash 4K、Veo 3.1）、内置 Google 礼金余额显示与同步扩展，并合并社区首个 PR [#1](https://github.com/zhengxinlan1995-code/Atelier-Canvas/pull/1)（感谢 [@fkxianzhou](https://github.com/fkxianzhou)）。
 
 ---
 

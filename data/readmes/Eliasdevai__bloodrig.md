@@ -7,7 +7,11 @@ bloodrig make "the hero in this picture" --ref concept.png
 
 https://github.com/user-attachments/assets/4b30a555-81f1-4592-8454-042ef8c15de2
 
-An AI writes a small recipe in JSON, bloodrig checks it and builds the model: mesh, bones, eight animations, materials. You get a `.glb` for Blender, Godot, Unity or Three.js, sprite sheets, or a web page to inspect it in. You can also write the recipe yourself:
+An AI writes a small recipe in JSON, bloodrig checks it and builds the model: mesh, bones, eight animations, materials. You get a `.glb` for Blender, Godot, Unity or Three.js, sprite sheets, or a web page to inspect it in.
+
+**[Try BloodRig Studio live in your browser](https://eliasdevai.github.io/bloodrig/)** — spin curated models, tweak sliders, morph shapes, or download `.glb` files with zero install (runs locally in WebAssembly).
+
+You can also write the recipe yourself:
 
 ```json
 { "preset": "orc", "body": { "height": 2.4 }, "look": { "weapon_r": "warhammer", "helmet": "horned" } }
@@ -73,6 +77,10 @@ Put the program in your PATH, or write where it is wherever it says `bloodrig` b
 
 ## Try it, without an AI
 
+Open **[BloodRig Studio](https://eliasdevai.github.io/bloodrig/)** directly in your browser (or the [character mixer](https://eliasdevai.github.io/bloodrig/web/mix.html)) — nothing leaves your device.
+
+Or run it locally:
+
 ```sh
 echo '{ "preset": "orc" }' > orc.json
 bloodrig build orc.json --glb orc.glb --view orc.html     # open orc.html in a browser
@@ -117,6 +125,8 @@ add_child(orc)
 Bloodrig.player(orc).play("walk")
 ```
 
+Both of these are part of bloodrig, so the AGPL-3.0 goes for them too. A finished `.glb` in your game asks nothing of you.
+
 ## Why Blood
 
 The whole engine is [Blood](https://github.com/anomalyco/blood) without a single dependency: mesh, bones, animation, cloth, renderer, the glTF writer. What a function
@@ -149,9 +159,9 @@ bloodrig is free and stays free. If it saves you time, you can [buy me a coffee 
 
 Built by [Elias (@Eliasdevai)](https://github.com/Eliasdevai).
 
-bloodrig is licensed under the **GNU AGPL-3.0** — see [`LICENSE`](LICENSE).
+bloodrig is licensed under the **GNU AGPL-3.0** — see [`LICENSE`](LICENSE) and [`LICENSE-EXCEPTION`](LICENSE-EXCEPTION).
 
-- **Your generated assets are 100% yours.** Any `.glb` models, sprite sheets, images, or HTML viewers produced by bloodrig can be used freely in any personal or commercial game with no copyleft restrictions.
+- **Your generated assets are 100% yours** (formal AGPL-3.0 Section 7 exception in [`LICENSE-EXCEPTION`](LICENSE-EXCEPTION)). Any `.glb` models, sprite sheets, images, or HTML viewers produced by bloodrig can be used freely in any personal or commercial game with no copyleft restrictions.
 - **Changes to bloodrig itself** (including running a modified version as a web service) must stay open under AGPL-3.0 and retain attribution.
 - Need to embed the engine or `bloodrig.wasm` inside a closed-source commercial product? Reach out via [GitHub](https://github.com/Eliasdevai) for a commercial license.
 

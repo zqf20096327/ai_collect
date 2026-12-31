@@ -16,7 +16,7 @@
   <a href="https://central.sonatype.com/namespace/io.github.whyisitworking"><img src="https://img.shields.io/maven-central/v/io.github.whyisitworking/llamabro?color=7B44F6&label=Maven%20Central" alt="Maven Central"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-7B44F6" alt="License: Apache-2.0"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/Android-10%2B%20%C2%B7%20arm64-7B44F6" alt="Android 10 and up, arm64"></a>
-  <a href="docs/decisions.md#d297"><img src="https://img.shields.io/badge/llama.cpp-b13729-7B44F6" alt="llama.cpp build b13729"></a>
+  <a href="docs/decisions.md#d300"><img src="https://img.shields.io/badge/llama.cpp-b13876-7B44F6" alt="llama.cpp build b13876"></a>
 </p>
 
 <p align="center">
@@ -105,10 +105,10 @@ Full feature list: [demo app guide](demo/README.md) · [privacy policy](PRIVACY.
 
 | Version | Date | What you get |
 |---|---|---|
+| **2.6.0-alpha** | Jan 1 | llama.cpp b13876; an NPU that stops answering no longer hangs the app; drafting on the GPU. |
 | **2.5.0-alpha** | Dec 18 | llama.cpp b13458; prompts read faster on the GPU; DFlash fits a larger context. |
 | **2.4.0-alpha** | Dec 11 | llama.cpp b13151; chats compact before the context fills; a breakdown of what fills it. |
 | **2.3.0-alpha** | Dec 6 | Demo app in eight more languages; in-app reply reports. |
-| **2.2.1-alpha** | Dec 5 | llama.cpp b12979; the NPU reads prompts about 70% faster. |
 
 Full history: [release notes](docs/release-notes.md).
 
@@ -119,7 +119,7 @@ Maven Central. Requires Android 10+ on arm64-v8a and Kotlin 2.2+.
 ```toml
 # gradle/libs.versions.toml
 [versions]
-llamabro = "2.5.0-alpha"
+llamabro = "2.6.0-alpha"
 
 [libraries]
 llamabro-bom        = { module = "io.github.whyisitworking:llamabro-bom", version.ref = "llamabro" }
@@ -151,14 +151,14 @@ dependencies {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(platform("io.github.whyisitworking:llamabro-bom:2.5.0-alpha"))
+    implementation(platform("io.github.whyisitworking:llamabro-bom:2.6.0-alpha"))
     implementation("io.github.whyisitworking:llamabro")       // engine
     implementation("io.github.whyisitworking:llamabro-hub")   // Hugging Face downloads
 }
 ```
 
 Or omit the BOM and give every module the same version:
-`implementation("io.github.whyisitworking:llamabro:2.5.0-alpha")`.
+`implementation("io.github.whyisitworking:llamabro:2.6.0-alpha")`.
 
 </details>
 
@@ -398,7 +398,7 @@ Qwen3.5 4B on a <!-- bench:meta.phone -->OnePlus 13<!-- /bench -->, in tokens a 
 | Phone | <!-- bench:meta.phone -->OnePlus 13<!-- /bench -->, <!-- bench:meta.soc -->Snapdragon 8 Elite<!-- /bench -->, <!-- bench:meta.ramGb -->16<!-- /bench --> GB RAM |
 | Chips | Hexagon v79 NPU, Adreno 830 GPU |
 | System | Android <!-- bench:meta.android -->17<!-- /bench --> |
-| Engine | llama.cpp <!-- bench:meta.llamaCppBuild -->b12979<!-- /bench -->, Llama Bro at commit <!-- bench:meta.sdkCommit -->20345348<!-- /bench -->. The SDK now ships b13729 ([D297](docs/decisions.md#d297)), which read Qwen3.5 4B prompts about 8% faster on the NPU than the build before it ([F253](docs/research/findings.md#f253)); its full benchmark run is still to come |
+| Engine | llama.cpp <!-- bench:meta.llamaCppBuild -->b12979<!-- /bench -->, Llama Bro at commit <!-- bench:meta.sdkCommit -->20345348<!-- /bench -->. The SDK now ships b13876 ([D300](docs/decisions.md#d300)), not yet benchmarked; the speeds saved for the build before it are in [F253](docs/research/findings.md#f253) |
 | Model | Qwen3.5 4B, Q4_K_M |
 | Reading and writing | About 2,000 tokens in, up to 128 out; median of three rounds, whose [lowest and highest](BENCHMARKS.md#two-models-on-each-chip) are listed |
 | Drafting | A code edit, up to 256 tokens out; one run with it, one without |
@@ -469,7 +469,7 @@ Alpha. Functional and benchmarked; the API may change between releases.
 
 ## FAQ
 
-**Which models work?** Any GGUF that llama.cpp b13729 loads. See
+**Which models work?** Any GGUF that llama.cpp b13876 loads. See
 [Models](#models).
 
 **Is it ready for production?** Not yet: it is an alpha, tested on one phone. See [Status](#status).

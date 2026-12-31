@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/inSeas0n/SphereLUT/releases"><img src="https://img.shields.io/github/v/release/inSeas0n/SphereLUT?style=flat-square&color=01AD57&label=Release" alt="Latest Release"></a>
-  <a href="https://doi.org/10.5281/zenodo.25168960"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25168960-01AD57?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25789009"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25789009-01AD57?style=flat-square" alt="Zenodo DOI"></a>
   <a href="https://github.com/inSeas0n/SphereLUT/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/SphereLUT/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/License-MIT_OR_Apache--2.0-01AD57?style=flat-square" alt="License: MIT OR Apache-2.0"></a>
   <a href="https://jordanendres.com/spherelut"><img src="https://img.shields.io/badge/Explorer-jordanendres.com-3085FF?style=flat-square" alt="Interactive Explorer"></a>
@@ -91,8 +91,8 @@ pytest tests/ -q
   month     = dec,
   version   = {2.5.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25168960},
-  url       = {https://doi.org/10.5281/zenodo.25168960}
+  doi       = {10.5281/zenodo.25789009},
+  url       = {https://doi.org/10.5281/zenodo.25789009}
 }
 ```
 

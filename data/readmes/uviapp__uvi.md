@@ -232,7 +232,14 @@ enables notarization. Official releases require a **Developer ID Application**
 certificate and Apple credentials for notarization.
 
 **Windows.** Before building, clear any `CSC_*` environment variables left over
-from macOS signing.
+from macOS signing. The first Windows installer build downloads the
+[Visual C++ v14 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+from Microsoft. The [packaging hook](build/vc-redist.cjs) verifies the size and
+SHA-256 of `build/VC_redist.x64.exe` on every build and reuses a valid copy.
+The [installer](build/vc-redist.nsh) checks the native libraries needed by
+ONNX Runtime before replacing Uvi. If they are missing or outdated, the Uvi
+installer shows the Visual C++ installation step and runs the bundled runtime
+installer silently. Windows may still ask for administrator approval.
 
 - In development, the [build plugin](electron.vite.config.ts) warns if the
   window helper fails to compile. Packaging stops on that error. For Windows

@@ -1,68 +1,61 @@
 <p align="center">
-  <a href="https://casoukmilert.github.io/strata/"><img src="https://github.com/casoukmilert/strata/raw/main/docs/assets/banner.svg" alt="Strata" width="100%"></a>
+  <a href="https://casoukmilert.github.io/strata/"><img src="docs/assets/banner.svg" alt="strata" width="100%"></a>
 </p>
 
-<p align="center"><a href="https://casoukmilert.github.io/strata/"><b>📘 Read the docs — Essential Tutorial</b></a></p>
+<p align="center"><a href="https://casoukmilert.github.io/strata/"><b>⬆ 使用文档 · Docs</b></a></p>
 
 <div align="center">
 
-# Strata
+# strata · 在自己电脑上跑大模型
 
-**Big AI models on any consumer hardware — one-click install for Windows / Linux / Mac**
+**Run powerful AI on your own computer.** — 本地推理引擎 + 桌面端：聊天、写代码、图像，全部跑在自己的机器上；Windows / Linux / Mac 一键安装。
 
-🔥 **Strata — big AI models on consumer hardware · 6/6 VRAM fit tests**
-
-[![Version](https://img.shields.io/badge/version-v3.3.0-2f81f7?style=flat-square)](https://github.com/casoukmilert/strata/releases)
-[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![keyword](https://img.shields.io/badge/keyword-strata-7c3aed?style=flat-square)](https://github.com/casoukmilert/strata)
-[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
 
 </div>
 
 ---
 
-## About this project
+## 它是什么
 
+Strata 是**本地 AI 推理引擎 + 桌面应用**：把大模型跑在你的电脑上——聊天、写代码、处理图片，不用云端。
 
-Across everyday desktop graphics cards with tight memory ceilings, high-parameter neural networks run locally through the tiered execution runtime inside strata. Adaptive weight streaming coordinates layer residency between host DRAM and device buffers, quantized KV-cache compression curbs peak footprint growth during extended context windows, and automated allocation diagnostics clear six out of six GPU memory-budget checks before strata begins inference.
+- **本地推理**：GPU / CPU 多后端（`engine/`）
+- **一键安装**：Windows / Linux / Mac
+- **桌面端 + 终端**：`app/` 与 `terminal/`
+- **模型多**：支持多种开源模型与量化
+- **工具**：`tools/`（模型、基准、校验）
 
-## Get started
+## 快速开始
 
 ```bash
 git clone https://github.com/casoukmilert/strata
 cd strata
-python -m strata
+
+./setup.sh        # 安装（Windows 用 START-HERE.bat）
 ```
 
-## 🏆 Why Strata leads (self-tested)
+详见仓库内各目录 README 与 `UPDATE.bat` / `setup.sh`。
 
-- Feature parity and beyond: Big AI models on any consumer hardware — one-click install for Windows / Linux / Mac
-- Always-latest: Releases is always current
-- Free beta channel: members in the Telegram group can try it
+## 目录
 
-## 📊 Hardware-fitter self-test (v3.3.0)
+| 路径 | 作用 |
+|---|---|
+| `engine/` | 推理引擎（C/C++：src / include / metal / sycl / tests） |
+| `app/` | 桌面端（host 等） |
+| `terminal/` | 终端 UI 与服务 |
+| `tools/` | 模型与基准工具 |
+| `notices/` | 第三方声明 |
 
-| Check | Result |
-|---|---:|
-| Model classes fitted | 6 / 6 |
-| VRAM fit tests | 6 / 6 |
-| Regressions | 0 |
+## 常见问题
 
-> Local sizing check; results depend on your GPU/RAM.
+**strata 是什么？** — 本地 AI 推理引擎 + 桌面端，在自己电脑上跑大模型。
 
-## Quick check
+**需要联网吗？** — 推理在本地；下载模型时需要。
 
-```bash
-# 30-second sanity check
-python -m strata --help 2>/dev/null || true
-```
+**支持哪些系统？** — Windows、Linux、macOS。
 
-## Frequently asked questions
+## 许可
 
-**What is strata?** — Big AI models on any consumer hardware — one-click install for Windows / Linux / Mac
-**Do I need authorization?** — Only for environments you own or are authorized to test.
-**Is there a beta?** — Yes, free in the Telegram group.
-
-## MIT License
-
-MIT License
+MIT，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。

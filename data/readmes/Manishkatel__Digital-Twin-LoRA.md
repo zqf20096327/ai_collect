@@ -4,10 +4,16 @@ Character LoRAs for LTX-Video 2.5, LTX-Video 2.3 and Wan 2.1 that turn a line of
 it. The LTX LoRAs generate his voice together with the picture; Wan 2.1 is silent. The finished videos below were made
 with the LTX 2.5 LoRA by generating many short clips and joining them.
 
-## Finished videos
+**Note: All the experiments are finished as of December 28, and we are in the paper writing process now.**
+**Each star on the project would help us motivate further improve our work.**
 
-Click a picture to watch with sound. All 10 videos, with their scripts, prompts and clips, are in
-[`production_ready_videos/`](ltx25-audio-video-lora/production_ready_videos).
+## Full Videos
+
+Click on any thumbnail to watch the corresponding video with sound.
+
+All 10 production-ready videos, including their scripts, generation prompts, and individual clips, are available in [`production_ready_videos/`](ltx25-audio-video-lora/production_ready_videos).
+
+**Full Videos:** Watch all 10 complete videos on [YouTube](https://youtube.com/playlist?list=PLTmgwfQrJg7o&si=MEvJQEw_0_j6AApO).
 
 <table>
 <tr>
@@ -115,6 +121,7 @@ splits the work into four stages:
 ## Experiment results
 
 All eight experiments ran on one RTX 4090 (24 GB). The numbers are from the paper.
+**Experimental Videos:** All experimental results, intermediate generations, and testing clips are available in the [Experiments YouTube Playlist](https://youtube.com/playlist?list=PLcaADP9uc7qc&si=W4qRS2vuT475Q45G).
 
 | # | Experiment | What was tested | Key result |
 |---|---|---|---|
@@ -199,20 +206,6 @@ Digital-Twin-LoRA/
     ├── ltx23_settings_sweeps/         # LTX 2.3 sweep rounds r1-r3 and the production test
     └── ltx23_vs_ltx25_first_last_frame/  # first + last frame anchor test on both models
 ```
-
-## Presentations and documents
-
-| File | What it is |
-|---|---|
-| [`2026-11-17_LoRA_Training_Results.pptx`](presentations_documents/2026-11-17_LoRA_Training_Results.pptx), [`_v2`](presentations_documents/2026-11-17_LoRA_Training_Results_v2.pptx) | Training results of the first LoRAs |
-| [`2026-12-08_1_LoRA_Experiments_and_Evaluation.pptx`](presentations_documents/2026-12-08_1_LoRA_Experiments_and_Evaluation.pptx) | Experiments and evaluation |
-| [`2026-12-08_2_LoRA_Applications_and_Conclusions.pptx`](presentations_documents/2026-12-08_2_LoRA_Applications_and_Conclusions.pptx) | Applications and conclusions |
-| [`2026-12-15_Weekly_Progress.pptx`](presentations_documents/2026-12-15_Weekly_Progress.pptx) | Weekly progress |
-| [`3_Experiment_Results_2026-12-21_with_recipe.pptx`](presentations_documents/3_Experiment_Results_2026-12-21_with_recipe.pptx) | All experiment results with editable graphs and tables, ending with the final settings |
-| [`Digital_Instructor_LoRA_Figures_v6.pptx`](presentations_documents/Digital_Instructor_LoRA_Figures_v6.pptx) | The six paper figures as editable slides; Figure 1 is the overall workflow |
-| [`Concept_Figures_Digital_Twin_LoRA.pptx`](presentations_documents/Concept_Figures_Digital_Twin_LoRA.pptx) | Concept figures for the paper (7 slides): dataset, anchor, joins with and without the anchor, long renders and render time, six video formats, takes per line, quality measures |
-| [`Experiment_Results_Digital_Twin.pptx`](presentations_documents/Experiment_Results_Digital_Twin.pptx) | Experiment results (18 slides): the 10 experiments, how they were measured, conclusions and the final recipe |
-| [`DigiInstructor_LoRA_Abstract_Katel_Kamari.docx`](presentations_documents/DigiInstructor_LoRA_Abstract_Katel_Kamari.docx) | Paper abstract |
 
 ## Reproducing the pipeline
 

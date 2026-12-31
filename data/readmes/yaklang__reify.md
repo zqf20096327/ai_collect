@@ -72,17 +72,23 @@ requires cgo and PCRE2.
 
 The release workflow builds static Linux (`amd64`, `arm64`), macOS (`amd64`,
 `arm64`) and Windows (`amd64`, `arm64`) archives on `v*` tags, publishes a
-draft GitHub release, and uploads `sha256sums.txt`. Install with:
+draft GitHub release, and uploads `sha256sums.txt`. Install on Linux or macOS:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/yaklang/reify/main/scripts/install.sh | sh
 ```
 
-The script selects `linux`/`darwin` and `amd64`/`arm64`, downloads the archive,
-checks `sha256sums.txt`, and installs to `~/.local/bin`. Override with
-`REIFY_VERSION`, `REIFY_INSTALL_DIR`, `REIFY_REPO`, or `REIFY_BASE_URL`. On
-Windows, download the matching `.zip` release, extract `reify.exe`, and put it
-on `PATH`; the shell installer covers Linux and macOS only.
+Install on Windows with PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/yaklang/reify/main/scripts/install.ps1 | iex"
+```
+
+Both scripts detect the OS and CPU architecture, download the matching
+archive, verify `sha256sums.txt`, install the binary, and run `version`.
+Defaults are `~/.local/bin` on Linux/macOS and `%LOCALAPPDATA%\reify\bin` on
+Windows. Windows also adds the install directory to the user `PATH`. Override
+with `REIFY_VERSION`, `REIFY_INSTALL_DIR`, `REIFY_REPO`, or `REIFY_BASE_URL`.
 
 ### Pinned dependencies
 
@@ -214,7 +220,7 @@ ordinary commands, so a binary appears once whether or not `create` ran.
 | Command | Answers |
 | --- | --- |
 | `batch` | Several commands in one process, one report per request |
-| `mcp` | MCP server on stdio |
+| `mcp` | MCP server over stdio, Streamable HTTP or legacy HTTP+SSE |
 
 ## Task recipes
 
@@ -358,6 +364,7 @@ fails. `--fail-fast` marks later requests skipped.
 
 ```sh
 reify mcp
+reify mcp --listen 127.0.0.1:7331
 reify version
 reify --help
 ```
@@ -436,7 +443,34 @@ Use this order; jump directly when the question is already narrow.
 
 ## MCP
 
-`reify mcp` serves 32 tools over JSON-RPC on stdio. The tool set mirrors the CLI
+`reify mcp` serves 32 tools over JSON-RPC. stdio is the default transport;
+`reify mcp --listen 127.0.0.1:7331` exposes two HTTP transports on one
+listener:
+
+- **Streamable HTTP** (MCP 2025-06-18 / 2025-03-26) at `/mcp`.
+  `POST /mcp` requires `Content-Type: application/json` and an `Accept`
+  header listing both `application/json` and `text/event-stream`.
+  `initialize` returns an `Mcp-Session-Id`; later requests send it with
+  `MCP-Protocol-Version`. Requests return JSON by default. An `Accept`
+  header that ranks `text/event-stream` above `application/json` selects an
+  SSE response stream: the server sends keepalive comments while work runs,
+  then one `message` event carrying the JSON-RPC response and closes the
+  stream. Notifications and client responses return `202 Accepted`, and
+  `DELETE /mcp` ends the session. `GET /mcp` with `Accept: text/event-stream`
+  opens the session SSE stream for server-initiated messages and keepalives;
+  the current tool surface emits no server-initiated notifications.
+- **Legacy HTTP+SSE** (MCP 2024-11-05) at `/sse` and `/messages`.
+  `GET /sse` emits an `endpoint` event with `/messages?sessionId=...`;
+  `POST` to that endpoint returns `202 Accepted`, and responses stream as
+  SSE `message` events.
+
+Non-loopback `--listen` addresses require `--auth-token` or
+`REIFY_MCP_AUTH_TOKEN` (Bearer). Origin headers are validated; only
+loopback origins are accepted. Plain HTTP is intended for localhost or a
+local TLS reverse proxy. All three transports share the same 32-tool session
+core.
+
+The tool set mirrors the CLI
 data surface and splits the project store into `reify_project_create`,
 `reify_project_list`, `reify_project_stats`, `reify_project_gc`,
 `reify_project_analyze` and `reify_project_read`. `batch` is CLI-only.
@@ -449,7 +483,9 @@ data surface and splits the project store into `reify_project_create`,
   `truncated` and `coverage` where applicable.
 
 `scripts/mcp-smoke.py ./bin/reify` exercises `initialize`, `tools/list`,
-`detect`, `structs` and Java over stdio.
+`detect`, `structs` and Java over stdio. `go test ./internal/mcp` also covers
+both HTTP transports, session lifecycle, Origin and bearer-token checks,
+request limits, and cancellation.
 
 ## Skill
 

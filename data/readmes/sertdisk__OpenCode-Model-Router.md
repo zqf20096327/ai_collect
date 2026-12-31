@@ -8,7 +8,7 @@
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6.svg)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-4cc38a.svg)
 ![OpenCode v2.x plugin](https://img.shields.io/badge/OpenCode-v2.x_plugin-6e7681.svg)
-[![Version](https://img.shields.io/badge/version-0.4.1-4cc38a.svg)](https://github.com/sertdisk/OpenCode-Model-Router/releases)
+[![Version](https://img.shields.io/badge/version-0.4.2-4cc38a.svg)](https://github.com/sertdisk/OpenCode-Model-Router/releases)
 ![Works with OMO-Slim](https://img.shields.io/badge/works%20with-oh--my--opencode--slim-4cc38a.svg)
 
 **Give every OpenCode agent a primary, secondary, and tertiary model — and a local web UI to manage them.**
@@ -53,7 +53,7 @@ Chains live in **one JSON state file**. The web UI reads and writes it; the plug
 | **oh-my-opencode-slim first** | When the oh-my plugin is detected, chains are written as native `agents.<agent>.model` arrays — oh-my's own failover engine picks them up. Otherwise chains are written to the host `opencode.jsonc` (`agents` or legacy `agent` blocks). |
 | **Built-in fallback** | For agents oh-my does not manage (and for plain OpenCode), a `session.hook("retry")` handler reads the state chain, calls `session.switchModel` for the next step, and re-queues the failed request — `primary → secondary → tertiary`. |
 | **Variant preservation** | Models with reasoning variants (e.g. `max`, `xhigh`) keep their variant through save/apply cycles. |
-| **Visibility-aware picker** | The model list is an exact mirror of OpenCode's picker `visible()` rule: Settings > Models entries (`show/hide`) plus "released in the last 6 months stays visible, older untouched models default to hidden"; read fresh on every request. |
+| **Visibility-aware picker** | The model list is an exact mirror of OpenCode's picker `visible()` rule: Settings > Models (`show/hide`); otherwise the newest model per family released in the last 6 months; OpenCode's free models always stay visible; models without a parseable release date stay visible; everything else defaults to hidden. Read fresh on every request. |
 | **Terminal fallback** | Prefer keyboards? The `/model-router` command walks you through the same selection flow with interactive questions. |
 | **Safe by default** | Apply never invents new config keys, never touches preset blocks, and leaves a backup next to every file it edits. |
 
@@ -222,7 +222,7 @@ node tools/compat-test.mjs
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) — current release: **0.4.1** (web UI Apply button re-enable fix).
+See [CHANGELOG.md](CHANGELOG.md) - current release: **0.4.2** (OpenCode 2.7 visibility filtering + new desktop storage support).
 
 ## Status & roadmap
 

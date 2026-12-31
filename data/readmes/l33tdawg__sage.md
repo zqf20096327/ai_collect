@@ -1,6 +1,6 @@
 # (S)AGE — Sovereign Agent Governed Experience
 
-![SAGE: governed memory for AI agents, with a lavender neural brain](docs/brand/sage-twitter-cover.png)
+![SAGE v12.0.0: governed memory for AI agents, featuring the SAGE constellation emblem, wordmark, and native macOS 3D Brain](docs/brand/sage-v12-readme-banner.png)
 
 **Memory your agents can be held to.**
 
@@ -56,8 +56,8 @@ and [Security FAQ](SECURITY_FAQ.md).
 
 ## Quick Start
 
-**v12.0.0-rc.10 is the pre-GA release candidate** targeting Friday, January 1, 2027. The current stable release is [v11.26.10](https://github.com/l33tdawg/sage/releases/tag/v11.26.10).
-v12 wraps the local daemon in a signed, notarized native macOS desktop app (Apple Silicon, macOS 26+) and opens your existing `~/.sage/` home in place on `app-v30` with zero chain reset. Back up your stopped node before upgrading. See [docs/UPGRADING.md](docs/UPGRADING.md#moving-from-v11-to-v12-on-mac) and the [connection guide](https://l33tdawg.github.io/sage/connect.html).
+**v12.0.2 is the current release.**
+v12 wraps the local daemon in a signed, notarized native macOS desktop app (Apple Silicon, macOS 26+) and opens your existing `~/.sage/` home in place on `app-v30` with zero chain reset. v12.0.2 fixes a 3-way `sync.RWMutex` deadlock during coordinated in-app update restarts, prevents the `app-v25` domain-continuity worker from looping forever on deterministic Code 72 policy conflicts (`recovered access group is missing`), collapses Settings' double sidebar into a single top horizontal tab bar, and matches the native shell recovery/restart screen to CEREBRUM's Obsidian Sequoia theme. Back up your stopped node before upgrading. See [docs/UPGRADING.md](docs/UPGRADING.md#moving-from-v11-to-v12-on-mac) and the [connection guide](https://l33tdawg.github.io/sage/connect.html).
 
 **Desktop:** [Download the latest release](https://github.com/l33tdawg/sage/releases/latest),
 open SAGE and complete setup in CEREBRUM. Choose your memory engine, connect an
@@ -103,8 +103,7 @@ docker run -d --name sage \
   ghcr.io/l33tdawg/sage:latest
 ```
 
-For the current published container, use `ghcr.io/l33tdawg/sage:11.26.10`.
-Once v12.0.0 publishes (or for a locally built image), pin a specific version with `ghcr.io/l33tdawg/sage:12.0.0-rc.10`.
+For reproducible deployments, pin a specific version with `ghcr.io/l33tdawg/sage:12.0.2`.
 
 The SAGE server stays in that container. To give a local MCP client a stdio
 bridge, start a second process **inside the same running container**:
@@ -302,6 +301,16 @@ See the [MCP task/inbox reference](docs/reference/mcp-tools.md) and
 [message/reply lifecycle](docs/reference/concepts/message-reply-lifecycle.md)
 for exact fields, recovery, and authorization rules.
 
+### Post-Quantum Cryptography Roadmap (`v12.0.x` – `v12.1.0`)
+
+Following the December 2026 U.S. government post-quantum cryptography guidance
+(NSA/CISA/NIST/ONCD) and CNSA 2.0, SAGE is prioritizing post-quantum hardening
+within the `v12.0.x` series and **no later than `v12.1.0`**:
+
+1. **Vault encryption at rest (shipped):** Optional `AES-256-GCM` vault encryption is already CNSA 2.0 / quantum-resistant today.
+2. **Federation P2P transport (HNDL protection first):** SAGE builds on Go 1.26.12+ (`crypto/tls` defaults to hybrid `X25519MLKEM768` on TLS 1.3); we are auditing and hardening the `go-libp2p` / Noise / QUIC federation layer so peer traffic gets hybrid ML-KEM key exchange against harvest-now-decrypt-later attacks.
+3. **Application-layer signature agility (`app-v31`, no later than `v12.1.0`):** Rather than a two-step classical detour to bare P-384, we will add an explicit `sig_alg` field to agent identities and signed envelopes supporting **ML-DSA-87** (FIPS 204) and optional hybrid **P-384 + ML-DSA-87**, keeping historical Ed25519 blocks verifiable in place with zero chain reset.
+
 ---
 
 ## CEREBRUM Dashboard
@@ -324,9 +333,21 @@ uses re-enrollment; historical memory authorship is preserved.
 
 <a id="release-history"></a>
 <details>
-<summary>Release notes and the v12 candidate</summary>
+<summary>Release notes and history</summary>
 
-## What's New in v12.0.0-rc.10 (candidate)
+## What's New in v12.0.2
+
+- **Coordinated update restart deadlock fix:** Released the preflight snapshot read fence (`app.runtimeViewMu.RLock`) before draining HTTP listeners and joining background workers (`stopWorkers()`) while keeping the authoritative `final-pre-restart` snapshot after `StopChain()`, eliminating a 3-way `sync.RWMutex` deadlock when CometBFT `Commit()` queued behind the preflight fence while `voter.Run` or `RunCanonicalCleanupWorker` called `RLock()`.
+- **App-v25 domain-continuity preflight conflict filter:** Preflight-validates each candidate continuity entry with `ValidateAppV25DomainContinuityBatch` before broadcasting so a domain with a deterministic policy conflict (such as a deleted recovered access group causing Code 72 rejection) is skipped cleanly instead of poisoning healthy sibling domains in an endless retry loop.
+- **Settings single-sidebar top tab bar:** Collapsed Settings' redundant second vertical sidebar into a clean horizontal top tab bar with `Settings guide` right-aligned so Settings cards use the full width.
+- **Obsidian Sequoia native recovery screen:** Matched the native shell transition/recovery screens (`desktop/sage-shell/ui/`) to CEREBRUM's Obsidian Dark palette (`#161618` / `#1e1e21`) with the authentic inline SVG SAGE constellation emblem and no focus ring on programmatic heading focus.
+
+## What's New in v12.0.1
+
+- **Live titlebar CPU/RAM telemetry:** Replaced request-driven CPU sampling with a dedicated 1-second background sliding-window sampler, added `Cache-Control: no-store` on `/v1/dashboard/health` and `{ cache: 'no-store' }` in `fetchHealth()`, and switched `HealthBar` to 5-second visibility-aware polling so cold-boot spikes clear cleanly instead of sticking in WKWebView.
+- **Dependency updates:** Bumped `go-libp2p` to `v0.55.0` (root + `/natter`, `quic-go v0.67.0`), `pgx/v5` to `v5.14.1`, and `Swatinem/rust-cache` across CI/release workflows.
+
+## What's New in v12.0.0
 
 SAGE v12 brings CEREBRUM into a **signed, notarized native macOS desktop app**
 (Apple Silicon, macOS 26+) built on Tauri 2 (~128 MiB RSS) over the same
@@ -338,7 +359,7 @@ automatic upgrade ceiling):
 - **In-place v11 → v12 upgrade & MCP self-healing:** First v12 boot automatically rewrites stale v11 `Contents/MacOS/sage-gui` paths across `~/.claude.json`, `~/.codex/config.toml`, `~/.gemini`, `~/.mcp.json`, Claude hooks, Cursor/Windsurf configs, and writable CLI symlinks; `sage-shell` cryptographically verifies replaced bundles and hands off automatically during v12 updates.
 - **Security & reliability hardening:** Untrusted-WebView Tauri boundary with deny-by-default capabilities, private single-instance IPC (dropping `zbus`), hardened `rerankd` sidecar reaping across `syscall.Exec` restarts, and the encrypted-vault FTS5 startup deadlock fix.
 
-Browser CEREBRUM remains available on every platform. Source tree: SDK 12.0.0-rc.10.
+Browser CEREBRUM remains available on every platform. Container: `ghcr.io/l33tdawg/sage:12.0.2`. SDK 12.0.2.
 
 ## What's New in v11.26.8
 
@@ -1202,20 +1223,4 @@ Container: `ghcr.io/l33tdawg/sage:11.23.0`. SDK 11.23.0.
 
 **The Federation page now leads with your connections.** Managing a link used to mean scrolling past a status rail, the master switch, a network-name editor, a connectome for every agent, an always-open pairing wizard and only then the connections themselves, and per-agent discovery hid behind a Save button inside an expanded panel. The page opens on Your trusted SAGEs instead. Each connection row states its own discovery posture — all agents visible, N agents visible, or no agents visible — from one bounded read per link, so the row answers without expanding. The connectome and sharing groups move into collapsed Explore agents and Sharing groups sections at the bottom, and the pairing wizard appears only when there are no connections or when Connect a SAGE is used.
 
-**Agent visibility is a switch, not a form.** Every eligible agent on a connection's roster carries a Visible/Not-visible switch that saves immediately under the connection's revision-bound agreement. The switch works on the full roster, so hidden agents never vanish from the operator's list, and Show all agents / Hide all agents move the whole roster at once. The Save-then-Saved form is gone, and copy-address is demoted to a quiet secondary action on peer cards.
-
-**The SDK can set an agent's enrollment clearance.** `set_agent_access_policy(agent_id, role, profile, clearance, capabilities=0, home_domain=None)` writes the atomic app-v23 policy endpoint, and `get_access_state()` reads the consensus-authoritative snapshot back, so a script verifies the write landed instead of inferring it. This closes a gap that reads as a bug: the memory-write gate compares a submission's classification against the agent's *enrollment* clearance, not its organization or department membership clearance, so an operator who granted clearance through membership saw every classification ≥ 2 write refused while `get_profile()` still reported clearance 1.
-
-**CEREBRUM's App version panel renders on every node.** The panel (chain rung, both ceilings, the Propose button) was nested behind the governance-scope list, so it never rendered on a personal node — scope records only exist once a `scope_action` commits, and most nodes have none. It now renders on its own, and only the scope cards stay gated.
-
-No consensus change and no chain reset. `maxSupportedAppVersion` stays 27.
-
-Container: `ghcr.io/l33tdawg/sage:11.22.1`. SDK 11.22.1.
-
-## What's New in v11.22.0
-
-**App-v28 ships compiled and dormant, on purpose.** Two consensus-visible changes now exist behind one gate. The sparse public-memory Merkle index over committed `PUBLIC=0` records becomes AppHash-covered at the activation height, through a composite rule that hashes the legacy tree without the index nodes and composes it with the index root. The co-commit tombstone rule stops being a check at the local REST submission boundary and becomes a rule the consensus path enforces. Neither one is active: `maxSupportedAppVersion` stays 27, so every node's upgrade auto-voter abstains on v28 and a personal node cannot advance itself into the fork. Activation waits for the evidence the contract names — byte-identical AppHash across the seam on a four-validator devnet, both Consensus Fault Gates, a promoted node surviving state-sync and restore, and replay equivalence — and ships in the release that carries it. An explicitly proposed, quorum-approved plan can still activate it; nothing does so on its own.
-
-**The tombstone rule is a consensus rule now.** A co-commit never consults the voter — block inclusion is decisive — so the content-hash dedup that keeps a rejected memory's exact bytes out of the store never ran on that path, and a directly broadcast envelope never met the REST guard at all. The predicate needs data consensus state did not carry: `memory:<id>` is a content hash plus status, so "did these exact bytes already leave `proposed` under a different id" had no reverse lookup. The fork adds one — an entry per content hash and id that has left proposed — maintained by every memory write, backfilled from existing records at activation, and consulted from H+1 with the candidate's own id excluded so an idempotent re-send is decided by its own record.
-
-**The binary now states two ceilings instead of one.** What it can execute (app-v28, 
+**Agent visibility is a switch, not a form.** Every eligible agent on a connection's roster carries a Visible/Not-visible switch that saves immediately under the connection's revision-bound agreement. The switch works on the full roster, so hidden agents never vanish from the ope

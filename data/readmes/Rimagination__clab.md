@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">Clab</h1>
 <p align="center">和不同 Agent 单聊，或把它们拉进同一个群里分工。</p>
-<p align="center"><a href="https://www.clab.work/">官网</a> · <a href="https://www.clab.work/download/Clab-0.2.4-x64-setup.exe?build=86ea4332">下载 Windows 版</a> · <a href="https://www.clab.work/download/Clab-0.1.0-arm64.dmg">macOS 预览版</a> · <a href="./README.en.md">English</a></p>
+<p align="center"><a href="https://www.clab.work/">官网</a> · <a href="https://www.clab.work/download/Clab-0.2.4.1-x64-setup.exe?build=a8ae6bb5">下载 Windows 版</a> · <a href="https://www.clab.work/download/Clab-0.1.0-arm64.dmg">macOS 预览版</a> · <a href="./README.en.md">English</a></p>
 <p align="center"><a href="#这是什么">这是什么</a> · <a href="#能做什么">能做什么</a> · <a href="#快速开始">快速开始</a> · <a href="#数据与隐私">数据与隐私</a> · <a href="#进阶参考">进阶参考</a> · <a href="#致谢">致谢</a></p>
 
 [![Clab 群聊实录，点名 Codex 和 Claude Code，为其中一位选择模型，两位成员各写一版客户通知](docs/screenshots/clab-team.gif)](website/assets/product-team.mp4)
@@ -45,15 +45,15 @@ Clab 把 Codex、Claude Code、Gemini CLI 等 Agent 放进同一个本地桌面�
 
 ## 快速开始
 
-1. 下载 [Windows x64 安装包](https://www.clab.work/download/Clab-0.2.4-x64-setup.exe?build=86ea4332) 或 [Apple Silicon 预览版](https://www.clab.work/download/Clab-0.1.0-arm64.dmg)。macOS 预览版未经 Apple 公证，首次打开可能被系统拦截。
+1. 下载 [Windows x64 安装包](https://www.clab.work/download/Clab-0.2.4.1-x64-setup.exe?build=a8ae6bb5) 或 [Apple Silicon 预览版](https://www.clab.work/download/Clab-0.1.0-arm64.dmg)。macOS 预览版未经 Apple 公证，首次打开可能被系统拦截。
 2. 打开「通讯录」，选一位已登录的 Agent 开始单聊。点「＋」可以添加 Agent，在名片里完成安装或配置。
 3. 在会话列表点「＋ → 发起群聊」，选好成员，保留「自动协作」。试着问「周五 20:00 到 20:30 暂停导出，报表仍可查看。请分别写一版邮件通知和一条页面提示。」
 
-**Windows 0.2.4 已发布。** 在「设置 → 关于与隐私」中检查更新。Clab 优先下载可用的差分包。自 0.2.3 起，无法差分时会自动下载并校验 EXE 安装程序。
+**Windows 0.2.4.1 已发布。** 在「设置 → 关于与隐私」中检查更新。Clab 优先下载可用的差分包。自 0.2.3 起，无法差分时会自动下载并校验 EXE 安装程序。
 
-如果旧版提示下载 ZIP，或你正在使用 0.1.0，请先保存草稿，等待任务结束，从托盘退出 Clab 后运行上方安装包。无需卸载或解压。检测到唯一旧版时，安装器会沿用原目录，保留聊天记录和设置，并整理重复的桌面快捷方式。详见[升级说明](https://github.com/Rimagination/clab/releases/tag/v0.2.4)。
+如果旧版提示下载 ZIP，或你正在使用 0.1.0，请先保存草稿，等待任务结束，从托盘退出 Clab 后运行上方安装包。无需卸载或解压。检测到唯一旧版时，安装器会沿用原目录，保留聊天记录和设置，并整理重复的桌面快捷方式。详见[升级说明](https://github.com/Rimagination/clab/releases/tag/v0.2.4.1)。
 
-Windows 版为 0.2.4，macOS 预览版为 0.1.0。上图展示开发中的功能，部分界面可能还未进入公开源码或安装包。登录、额度和费用由各服务管理，工具和模型取决于 Agent 的配置。
+Windows 版为 0.2.4.1，macOS 预览版为 0.1.0。上图展示开发中的功能，部分界面可能还未进入公开源码或安装包。登录、额度和费用由各服务管理，工具和模型取决于 Agent 的配置。
 
 ## 进阶参考
 
@@ -191,6 +191,12 @@ npm run verify:package # 打包产物逐字节核对
 在「设置 → 权限与审批」查看自定义规则、持久授权和通知设置。下图的规则、授权记录和通知地址均为演示数据。
 
 ![Clab 权限与审批设置，展示自定义规则、持久授权和通知渠道](docs/screenshots/04-settings.png)
+
+## 贡献者
+
+- [@MeiChern](https://github.com/MeiChern)  适配 Apple Silicon Mac 的原生窗口、终端环境和安装包，增加 macOS 自动化测试。 [#1](https://github.com/Rimagination/clab/pull/1)
+- [@liujiayuGIS](https://github.com/liujiayuGIS)  完善 Mac 运行依赖和打包流程，验证从 DMG 启动、终端交互和会话恢复。 [#2](https://github.com/Rimagination/clab/pull/2)
+- [@bluelwk](https://github.com/bluelwk)  改进会话滚动、文件权限、模型发现、深度研究的成员检测、默认助手选择和任务派发。 [#5](https://github.com/Rimagination/clab/pull/5) [#6](https://github.com/Rimagination/clab/pull/6) [#7](https://github.com/Rimagination/clab/pull/7) [#8](https://github.com/Rimagination/clab/pull/8)
 
 ## 致谢
 

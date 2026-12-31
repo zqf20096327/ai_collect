@@ -70,6 +70,45 @@ Don't change any of Second Brain's settings or files beyond these steps. If some
 </details>
 
 <details>
+<summary><b>Starting it when you sign in, with no window</b></summary>
+
+The easy way is to ask Second Brain itself: *"start yourself whenever I sign in to this computer, with no window."* To do it by hand:
+
+**Windows**
+
+Save this as `start.pyw` in `%LOCALAPPDATA%\Second Brain`:
+
+```python
+import subprocess
+import sys
+
+python = sys.executable.replace("pythonw.exe", "python.exe")
+main = sys.executable.replace(r".venv\Scripts\pythonw.exe", "main.py")
+sys.exit(subprocess.call([python, main, "--no-repl"], creationflags=subprocess.CREATE_NO_WINDOW,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+```
+
+Then, in PowerShell, from the folder you cloned:
+
+```powershell
+$action = New-ScheduledTaskAction -Execute "$PWD\.venv\Scripts\pythonw.exe" -Argument "`"$env:LOCALAPPDATA\Second Brain\start.pyw`""
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+Register-ScheduledTask "Second Brain" -Action $action -Trigger $trigger -Settings $settings
+Start-ScheduledTask "Second Brain"
+```
+
+Don't point the task at `pythonw main.py`. It runs, but with no console to share, commands the agent runs can open a terminal window for a moment. The script gives Second Brain one hidden console that they all share. The settings matter too: by default, Windows stops a task after three days and won't start it on battery power.
+
+**macOS or Linux**
+
+Have launchd, or a systemd user service, run `.venv/bin/python main.py --no-repl`. No script is needed.
+
+A restart keeps the way it was started. So after changing any of this, quit Second Brain and start it again.
+
+</details>
+
+<details>
 <summary><b>Using it from your phone, and other notes</b></summary>
 
 - **Your phone:** put [Tailscale](https://tailscale.com/) in front with `tailscale serve`, then set `http.public_url` and `http.secret_token`. Open it in Safari and choose Share, Add to Home Screen. Never publish the port to the open internet.
@@ -84,7 +123,7 @@ Don't change any of Second Brain's settings or files beyond these steps. If some
 For developers, and anyone who wants to borrow ideas.
 
 - **Zero dependencies.** Every line of Python, kernel and plugins alike, uses the standard library alone. The model backends speak each provider's API directly, with no vendor SDKs. The browser is driven over Chrome's DevTools protocol, with no Playwright. Phone notifications are encrypted and signed in plain Python. The web app is plain HTML and JavaScript with no build step and no npm, carrying only Preact and pdf.js in the repo. There is nothing to audit but the code you can read here.
-- **A microkernel.** The kernel is about 10,700 lines of standard library Python. Everything else is a plugin in [`bundled/plugins/`](bundled/plugins): the agent loop, the conversation store, the model backends, the tools, the browser, and the terminal and web front ends. Any of them can be read, replaced or removed.
+- **A microkernel.** The kernel is about 10,300 lines of standard library Python. Everything else is a plugin in [`bundled/plugins/`](bundled/plugins): the agent loop, the conversation store, the model backends, the tools, the browser, and the terminal and web front ends. Any of them can be read, replaced or removed.
 - **One call path.** Every call a plugin makes goes through a single dispatcher, which records the *chain*: who started the work (you, the kernel, or a plugin on its own) and every plugin it passed through. The security policy reads that chain and answers *free*, *ask* or *never*.
 - **Trust comes from the code, not its claims.** The kernel reads a plugin's source without running it. Pure Python that only uses the SDK runs inline. Anything that reaches around the SDK is refused with the way to do it instead, and a library the kernel cannot see inside runs in its own subprocess, behind your yes. A plugin can tighten its own rules, never loosen them.
 - **Live.** Save a plugin and it loads. Edit it and it reloads along with everything that depends on it. Delete it and it uninstalls cleanly.

@@ -1,5 +1,7 @@
 # Nori
 
+**官方网站与文档**：<https://wangyuahn.github.io/nori-site/>（功能介绍、界面截图、Manager / 插件与包 / 上下文与运行时说明及下载入口）
+
 插件优先（plugin-first）的编码 Agent 运行时。核心刻意保持很薄，真正的能力由插件提供；其中两个核心支柱是 **Manager 任务管家系统** 和 **可热加载、可依赖解析的插件系统**。
 
 ## Manager：管全局、派任务、盯交付的任务管家
@@ -106,6 +108,8 @@ NORI_MODEL=... \
 ./target/debug/nori serve --static apps/nori-ui/dist
 ```
 
+> **Windows `pkg link` 权限说明**：当前 `pkg link` 直接从原目录加载插件，不要求开启 Windows 开发者模式或软链接权限（磁盘软链只是可选便利项，创建失败会自动忽略，插件照常运行并热加载）。如果某些场景不希望链接、想复制一份安装快照，可改用 `nori pkg install path:./plugins/manager`（注意：复制安装不会跟踪本地目录的后续修改）。桌面应用退出、崩溃或被强杀时，后端进程会自动检测父进程（`NORI_PARENT_PID`）退出并优雅停止，避免残留旧后端覆盖 `settings.json`。
+
 打开 http://127.0.0.1:8787 。数据默认放在 `~/.nori`（`NORI_HOME` 可改）。除纯前端的 Markdown 插件外，Python 进程插件需要系统有 Python（>= 3.9，推荐 3.11+），会自动避开 Windows 应用商店的 Python 占位桩程序，也可以用环境变量 `NORI_PYTHON` 指定 Python 解释器路径。
 
 启用 `providers` 后可以不设 `NORI_API_BASE` / `NORI_API_KEY` / `NORI_MODEL` 环境变量，直接在「设置 → 模型服务商」里添加服务商并拉取模型，再到「默认模型」分别为 Task 和 Manager 选模型。详见 [插件配置与全局 API](docs/runtime.md)。
@@ -127,6 +131,8 @@ nori pkg install hello-ui
 
 ## 桌面版与发布
 
+不想从源码构建可直接到[官网](https://wangyuahn.github.io/nori-site/)或 [GitHub Releases](https://github.com/wangyuahn/nori/releases) 下载桌面安装包（内置全部六个默认插件）。
+
 推送 `v*` 标签（或在 Actions 手动运行 `release` 工作流）会触发 `.github/workflows/release.yml` 在各平台原生 runner 上构建并汇总成一个 GitHub Release；发布说明取 `docs/releases/<标签>.md`（英文）。
 
 | 平台 | 产物 |
@@ -139,7 +145,7 @@ macOS 包为 ad-hoc 签名（重签修复包内封条）且未经 Apple 公证�
 1. 先正常双击打开一次被拦截后，进入「系统设置 → 隐私与安全性」，在安全性提示处点「仍要打开」（Open Anyway）并确认；
 2. 或在终端执行 `xattr -cr /Applications/Nori.app` 清除隔离属性后再打开。
 
-macOS 安装包按芯片区分：Apple Silicon（M 系列）选 `-arm64.dmg`（如 `Nori-0.3.1-pre.3-arm64.dmg`），Intel 芯片选 `-x64.dmg`。Windows x86_64 下载 `...-x64.exe`（另有 `.msi` 可选），ARM64 设备下载 `-arm64.exe`（仅 NSIS 安装包）；Windows 安装包未签名，SmartScreen 蓝色拦截页点「更多信息」→「仍要运行」即可。Python 插件需系统 Python >= 3.9（推荐 3.11+），会自动跳过 Windows 商店 Python 桩，可用 `NORI_PYTHON` 指定解释器。桌面窗口没有工作目录，工具默认在用户主目录运行，可用 `NORI_WORKSPACE` 指定。
+macOS 安装包按芯片区分：Apple Silicon（M 系列）选 `-arm64.dmg`（如 `Nori-0.3.1-pre.4-arm64.dmg`），Intel 芯片选 `-x64.dmg`。Windows x86_64 下载 `...-x64.exe`（另有 `.msi` 可选），ARM64 设备下载 `-arm64.exe`（仅 NSIS 安装包）；Windows 安装包未签名，SmartScreen 蓝色拦截页点「更多信息」→「仍要运行」即可。Python 插件需系统 Python >= 3.9（推荐 3.11+），会自动跳过 Windows 商店 Python 桩，可用 `NORI_PYTHON` 指定解释器。桌面窗口没有工作目录，工具默认在用户主目录运行，可用 `NORI_WORKSPACE` 指定。
 
 本地构建桌面版（不需要系统 WebKitGTK 开发库，只需要 Rust 工具链和 Node.js）：
 

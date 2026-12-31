@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-878-blue)
+![Entries](https://img.shields.io/badge/entries-884-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,11 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-31** · [Vorpal: Weight-Space Programmed Causal LLMs compiled analytically with zero training](https://github.com/ninachaubal/vorpal) (Writing networks from scratch)
+- **2026-12-31** · [A Systematic Study into Weight-Space Programming](https://arxiv.org/abs/2612.48142) (Analyses and Critiques)
+- **2026-12-31** · [One Inference, Two Uses: When LLM-Based Bias Repair in Federated Learning Leaks Client Label Distributions](https://arxiv.org/abs/2612.47906) (Reading and predicting from weights)
+- **2026-12-31** · [Open Weight Harness](https://github.com/Akasxh/open-weight-harness) (Tools, Harnesses and Agent Skills)
+- **2026-12-31** · [Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data](https://arxiv.org/abs/2612.26234) (Analyses and Critiques)
 - **2026-12-30** · [Mohammed-Darrige/wsp-turkish-audit](https://github.com/Mohammed-Darrige/wsp-turkish-audit) (Analyses and Critiques)
 - **2026-12-30** · [OptiWeight: Lightweight Weight-Space Programming Infrastructure for Control Specifications](https://github.com/jiseong1002016/OptiWeight) (RL control policies)
 - **2026-12-30** · [When the Smallest Weight Edit Depends on the Units: A paired audit of one-weight classifier repairs](https://github.com/Taha-Saleem-43/Weight-Space-Programming-Conference-Paper) (Analyses and Critiques)
@@ -23,11 +28,6 @@
 - **2026-12-30** · [Text-to-Probabilistic-Model: Weight-Space Programming for Probabilistic Models](https://github.com/mznmel/Text-to-Probabilistic-Model) (Other Domains)
 - **2026-12-30** · [jaymarichua/looped-wsp](https://github.com/jaymarichua/looped-wsp) (Writing networks from scratch)
 - **2026-12-30** · [tomtommyyuan/BioWSP-EEG01](https://github.com/tomtommyyuan/BioWSP-EEG01) (Scientific Models)
-- **2026-12-29** · [nuglifeleoji/reverse-weight-space-programming](https://github.com/nuglifeleoji/reverse-weight-space-programming) (Writing networks from scratch)
-- **2026-12-29** · [754717731/NeumannNet-WSP](https://github.com/754717731/NeumannNet-WSP) (Writing networks from scratch)
-- **2026-12-29** · [The 13th Floor Test](https://github.com/sevastopaul2047/floor-13) (Repairing behavior)
-- **2026-12-29** · [Self-Editing of Small Open-Weight Language Models with Trial Forward Passes](https://arxiv.org/abs/2612.45929) (Repairing behavior)
-- **2026-12-29** · [Evaluating Fluency and Knowledge Transfer in LLM Weight Editing](https://arxiv.org/abs/2612.45923) (Benchmarks and Evaluations)
 
 ## 🧭 Milestones
 
@@ -40,10 +40,10 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (97)
+- [💬 Language Models](#-language-models) (99)
   - [Repairing behavior](#repairing-behavior) (69)
-  - [Reading and predicting from weights](#reading-and-predicting-from-weights) (3)
-  - [Writing networks from scratch](#writing-networks-from-scratch) (18)
+  - [Reading and predicting from weights](#reading-and-predicting-from-weights) (4)
+  - [Writing networks from scratch](#writing-networks-from-scratch) (19)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (6)
   - [Compressing models (pruning)](#compressing-models-pruning) (1)
 - [🦾 Robotics and Control](#-robotics-and-control) (35)
@@ -63,16 +63,16 @@
 - [🧪 Scientific Models](#-scientific-models) (11)
 - [🧪 Vision and Image Restoration](#-vision-and-image-restoration) (1)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (29)
-- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (34)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (80)
-- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (196)
+- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (35)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (82)
+- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (197)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (20)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
   - [Weight surgery and pruning](#weight-surgery-and-pruning) (15)
   - [Fast weights and self-modifying networks](#fast-weights-and-self-modifying-networks) (11)
   - [Neuroevolution and gradient-free weight search](#neuroevolution-and-gradient-free-weight-search) (12)
   - [Hypernetworks and weight generation](#hypernetworks-and-weight-generation) (12)
-  - [Model editing](#model-editing) (14)
+  - [Model editing](#model-editing) (15)
   - [Weight arithmetic and merging](#weight-arithmetic-and-merging) (13)
   - [Weight-space learning](#weight-space-learning) (13)
   - [Mechanistic interpretability that reads weights](#mechanistic-interpretability-that-reads-weights) (13)
@@ -474,7 +474,12 @@
 <a id="reading-and-predicting-from-weights"></a>
 
 <details>
-<summary><b>Reading and predicting from weights (3)</b></summary>
+<summary><b>Reading and predicting from weights (4)</b></summary>
+
+- **[One Inference, Two Uses: When LLM-Based Bias Repair in Federated Learning Leaks Client Label Distributions](https://arxiv.org/abs/2612.47906)**  
+  Zhuotao Lian, Qingkui Zeng, Chunhua Su · *Preprint* · 2026-12-30 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.47906)]  
+  An LLM reads a federated-learning global output layer to estimate the class prior and repair bias without training. The same inference on one device update recovers its label distribution, with Spearman correlations of 0.50 to 0.75 against 0.80 to 0.89 for a dedicated attack rule. Repair gains little. Four datasets, blinded information-matched protocol.
 
 - **[LLMs can discover symbolic features by looking at the weights of trained neural networks](https://arxiv.org/abs/2612.24624)**  
   Sebastian Johann Wetzel, Andreas Athenodorou, Adam Lantos · *Preprint* · 2026-12-15 · `📝 preprint`  
@@ -496,7 +501,12 @@
 <a id="writing-networks-from-scratch"></a>
 
 <details>
-<summary><b>Writing networks from scratch (18)</b></summary>
+<summary><b>Writing networks from scratch (19)</b></summary>
+
+- **[Vorpal: Weight-Space Programmed Causal LLMs compiled analytically with zero training](https://github.com/ninachaubal/vorpal)**  
+  ninachaubal · *GitHub* · 2026-12-31 · `💻 code / results`  
+  [[Code](https://github.com/ninachaubal/vorpal)] ![GitHub stars](https://img.shields.io/github/stars/ninachaubal/vorpal?style=social)  
+  HuggingFace causal language models whose weights are filled analytically by circuit compilers, with no gradient descent or training data. Vorpal-v5.5 has 176.15M parameters, scores 54.2% on DeepMind Mathematics Core-25 (500 problems), and 36/36 greedy parity after right-sizing from 6.37B. A random-weights control scores 0.0%.
 
 - **[nuglifeleoji/reverse-weight-space-programming](https://github.com/nuglifeleoji/reverse-weight-space-programming)**  
   nuglifeleoji · *GitHub* · 2026-12-30 · `💻 code / results`  
@@ -883,15 +893,4 @@
   [[Code](https://github.com/pmogrelia/Dyck-WeightSpaceProgramming)] ![GitHub stars](https://img.shields.io/github/stars/pmogrelia/Dyck-WeightSpaceProgramming?style=social)  
   Grok 4.7 and GPT-6 Astra repair or write from scratch the weights of a 2,163-parameter LSTM for Dyck-2. Repairs matched a bias-only fit. Grok's scratch checkpoint scored 99.80% balanced accuracy on the deeper-and-longer split, against 81.35% for the trained LSTM.
 
-- **[Programming weights by reading them](https://github.com/nipunbatra/wsp-tiny)**  
-  Sustainability Lab, IIT Gandhinagar · *GitHub* · 2026-12-10 · `💻 code / results`  
-  [[Code](https://github.com/nipunbatra/wsp-tiny)] ![GitHub stars](https://img.shields.io/github/stars/nipunbatra/wsp-tiny?style=social)  
-  A language model reads and writes the weights of small 8×8 digit classifiers (classes 3, 5, 8) with no gradients and 12 forward calls. Compared with gradient descent and ridge in six settings, e.g. from scratch with 3 shots: 0.944 vs 0.771 and 0.766 held-out accuracy. One agent run per setting; interactive article.
-
-- **[From Diagnosis to Repair: An Empirical Study of Weight-Space Programming](https://arxiv.org/abs/2612.14947)**  
-  Fabian Schmeisser, Nauman Riaz, Khola Naseem, Nabeel Khalid et al. · *Preprint* · 2026-12-09 · `📝 preprint`  
-  [[Paper](https://arxiv.org/abs/2612.14947)]  
-  GPT-6 Astra and three open-weight LLMs repair MNIST and Fashion-MNIST classifiers that have injected parameter faults or training-induced deficiencies, without gradient training. Across nine severely undersampled classifiers, the edits raise test balanced accuracy by about 3.6 points, comparable to targeted fine-tuning. Output-layer modifications account for 146 of 147 accepted repairs.
-
-- **[From Diagnosis to Repair: An Empirical Study of Weight-Space Programming](https://github.com/FabSchmeiss/FromDiagnosisToRepair)**  
-  RPTU Kaiserslautern-Landau, DFKI Kaisers
+- **[Programming weights by reading them](https://github.com/nipunbatra/wsp-tin

@@ -5,6 +5,17 @@
 
 **by JacobJandon** &nbsp;·&nbsp; [github.com/JacobJandon/Sicry](https://github.com/JacobJandon/Sicry)
 
+## In plain words
+
+Some websites can only be opened through Tor, a network that hides who is visiting. Stolen passwords and leaked company
+files often turn up there first. Sicry is the part that lets an AI program search and read those sites. It only reads: it
+has no function to buy, post or sign in. Searches for child abuse material are blocked.
+
+If you aren't a programmer, look at [OnionClaw](https://github.com/JacobJandon/OnionClaw) first. It's the finished tool,
+and Sicry is its engine.
+
+## For developers
+
 One Python file. Drop it into any project and your AI agent gets full access to the Tor/.onion dark web — the same clean tool interface agents use for the regular internet, just now for hidden services.
 
 Robin's complete search engine catalogue (17 engines) and OSINT pipeline are baked in directly. No Robin install needed. No extra processes. No config beyond a `.env` file.

@@ -19,11 +19,16 @@ The older v2 demo (the GNOME Shell extension version): https://www.youtube.com/w
   status pill, and a global shortcut (Super+Alt+Space) to talk.
 - **Listening modes:** wake word (default "Phoenix", which is also its name), shortcut only, always listening, or off.
 - **Battery and charger profiles.** The models are picked once. On battery, a small decision model on the Intel GPU
-  picks the command; anything it is unsure of, and all chat, goes to the big model on the NVIDIA GPU. On the charger
+  helps pick the command; when it is unsure it asks you, and all chat goes to the big model on the NVIDIA GPU. On the charger
   the big model does everything by default. Each profile has its own Speed and can turn the small model on or off.
-- **Plain commands need no model.** A sentence that starts with a command verb ("open Chrome", "close it", "lock
-  the screen", "set a timer for ten minutes") is matched by rules first and runs at once; everything else goes to
-  the models. The safety gate applies either way.
+- **Learned, not scripted.** A tiny model decides clear commands in milliseconds; anything less clear is
+  decided by two models together. "Names it often mishears" on the Voice page teaches it your own words, and it
+  learns names you fix after a dictation.
+- **Fixed phrases only help out.** A sentence that starts with a command verb ("open Chrome", "close it", "set a timer
+  for ten minutes") gives the names and numbers, and makes Phoenix ask when the models would have ignored it. The
+  safety gate applies either way.
+- **Several things at once.** "Take a screenshot and tell me what it says": the big model does them one after the other.
+- **Pause to think.** Go on after a short stop and both halves are heard as one sentence.
 - **Safe actions.** Every action that changes something goes through one gate: catastrophic commands are blocked,
   risky ones ask first (a dialog, or a spoken yes or no). No sudo at runtime, ever.
 - **Tools you can extend.** Built-in desktop tools plus any MCP server you add in Tools.
@@ -37,7 +42,7 @@ The older v2 demo (the GNOME Shell extension version): https://www.youtube.com/w
 - **Logs** stay small: each rotates at 1 MB. Turn off "Keep what I say in the log" on the Safety page and the log
   keeps only how long each sentence was, not your words. "Keep recordings of what I say" (same page, off by
   default) saves the newest 300 things you said as sound files in `~/.local/state/ai-linux/recordings`, to replay
-  a mishearing; they never leave the computer.
+  a mishearing, and notes which action a new router would have chosen; they never leave the computer.
 - **Health page** that checks every part (audio, echo cancellation, GPUs, Ollama, models, shortcut, tray) and says how to fix what is missing.
 
 ## Models
@@ -46,12 +51,13 @@ The older v2 demo (the GNOME Shell extension version): https://www.youtube.com/w
 |---|---|---|---|
 | Big model: chat, tools, vision | Qwen3.5 4B (Ollama `qwen3.5:4b`) | NVIDIA | Gemma 4 E4B |
 | Small model: battery-mode command picking | jiwo 0.8B, 8-bit OpenVINO ([itsDigvijaysing/jiwo-0.8b-openvino-int8](https://huggingface.co/itsDigvijaysing/jiwo-0.8b-openvino-int8)) | Intel GPU or CPU | Laya ([itsDigvijaysing/laya-typed-decisions-openvino](https://huggingface.co/itsDigvijaysing/laya-typed-decisions-openvino)), or none |
-| Speech recognition | Parakeet TDT 0.6B (ONNX) | CPU | Parakeet CTC 110M |
+| Fast model: clear commands at once | bge-base encoder with our own classifier | CPU | none: fixed phrases |
+| Speech recognition | Parakeet Unified 0.6B, English (ONNX) | CPU | Parakeet TDT 0.6B (25 languages), Parakeet CTC 110M (for slower computers) |
 | Voice | SuperTonic (ONNX) | CPU | other SuperTonic voices |
 
 How they were chosen, with every measurement: [bench/README.md](bench/README.md).
 
-Speech recognition writes English letters only by default, so a name can't come out in another alphabet. There is
+For other languages pick Parakeet TDT on the Voice page. It writes English letters only by default. There is
 no switch for it yet: set `"stt_language": "any"` in `~/.config/ai-linux/app.json` for all 25 languages Parakeet
 TDT knows.
 
@@ -126,7 +132,7 @@ OpenVINO or a downloaded model skip themselves when those are missing.
 ```
 
 ```bash
-~/.local/share/ai-linux/venv/bin/python -m unittest tests.test_laya tests.test_engine tests.test_new_tools tests.test_dictation tests.test_wake tests.test_echo tests.test_live_text tests.test_states tests.test_answers_live tests.test_intents tests.test_recordings tests.test_stt_language tests.test_clipboard_hang tests.test_quiet_voice
+~/.local/share/ai-linux/venv/bin/python -m unittest tests.test_laya tests.test_engine tests.test_new_tools tests.test_dictation tests.test_wake tests.test_echo tests.test_live_text tests.test_states tests.test_answers_live tests.test_intents tests.test_recordings tests.test_stt_language tests.test_clipboard_hang tests.test_quiet_voice tests.test_reflex tests.test_wordlist tests.test_speech_choice tests.test_continuation tests.test_learn tests.test_plan tests.test_trained
 ```
 
 GitHub runs both on every push and pull request (`.github/workflows/tests.yml`: Python 3.14 on Ubuntu 24.04, with
@@ -143,5 +149,5 @@ lab-tested and have had only short live runs. The demo video above is a live run
 ## License
 
 MIT. See [LICENSE](LICENSE). The models keep their own licences (Apache-2.0 for Qwen3.5, Gemma 4, jiwo and Laya;
-CC-BY-4.0 for Parakeet). Thanks to the GLaDOS project (MIT), whose engine v2 was built on and whose speech recognition
+CC-BY-4.0 for Parakeet TDT and CTC; NVIDIA Open Model License for Parakeet Unified; MIT for bge). Thanks to the GLaDOS project (MIT), whose engine v2 was built on and whose speech recognition
 code Phoenix adapts. Copied code keeps its own licence: see [LICENSES/](LICENSES).

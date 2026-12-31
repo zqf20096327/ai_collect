@@ -54,8 +54,8 @@
 Leeef Reader is built for heavy, wide-ranging readers who own a **local ebook library**, focusing on three persistent pain points:
 
 - **No platform lock-in for your library**: Commercial subscriptions can sync books, but lock years of ebooks, reading history, and highlights inside a single closed ecosystem. Your library belongs in your own private cloud—zero subscription fees, zero vendor lock-in.
-- **A two-way AI knowledge loop**: Your books and highlights form a personal knowledge base. With native MCP, external AI agents can both organize and clean up a sprawling library and draw from your books and excerpts as **external knowledge** for writing and decision-making.
-- **Structured notes instead of static exports**: Highlights and annotations can automatically sync by book and chapter into browsable outlined notes (e.g., via EdgeEver—completely optional, zero lock-in) for effortless review and reuse.
+- **A two-way AI knowledge loop**: Reading, at its core, is the process of building a personal knowledge system. With native MCP, external AI agents can both organize and clean up a sprawling library and draw from your books and excerpts as **external knowledge** for writing and decision-making.
+- **Structured notes instead of static exports**: Highlights and annotations can automatically sync by book and chapter into browsable outlined notes (real-time sync to [EdgeEver](https://github.com/tianma-if/edgeever), Notion, and Obsidian) for effortless review and reuse.
 
 ---
 
@@ -71,13 +71,34 @@ Leeef Reader is built for heavy, wide-ranging readers who own a **local ebook li
 
 - **Zero-account, encrypted own-cloud sync**: Connect your own S3-compatible storage (Cloudflare R2, AWS S3, MinIO, other cloud providers, or your own NAS / VPS) or WebDAV server. Books, covers, progress, excerpts, notes, bookmarks, and shelves are end-to-end encrypted on-device before upload—zero subscription fees or vendor lock-in. At ~5 MB per book, Cloudflare R2's free tier alone holds ~2,000 books with zero egress fees, backed by local version history and encrypted offline recovery packages.
 - **Configure once on desktop, sync directly via your cloud**: Same-Wi-Fi discovery or QR pairing is only needed once to transfer cloud, AI, and integration configs to your phone—no manual key entry on mobile. Once paired, desktop and mobile each sync directly with your private cloud (S3 / WebDAV), so your phone stays in sync even when your computer is off; any later model switches, key rotations, or sync updates on desktop are automatically synced encrypted through your cloud storage with no re-pairing ever needed ([design docs (zh-CN)](docs/trusted-device-sync.md)).
-- **EdgeEver excerpt & stats sync (optional, zero lock-in)**: Auto-sync excerpts and notes by book and chapter to [EdgeEver](https://github.com/tianma-if/edgeever) with generated outlines without overwriting your own handwritten prose, plus an optional (off by default) low-frequency daily reading statistics poster note ([sync docs (zh-CN)](docs/edgeever-excerpt-sync.md)).
 - **One-click export, free to come and go**: Desktop supports single-book, batch, and full-library export (`Settings → Data & Backup`) into standard DRM-free ebook files organized by bookshelf with readable filenames, Markdown highlights, and an open `library.json`—easy to migrate to any other reader anytime.
+- **Real-time note sync (EdgeEver / Notion / Obsidian)**: Auto-sync excerpts and notes by book and chapter in real time to [EdgeEver](https://github.com/tianma-if/edgeever), Notion, or a local Obsidian vault with structured outlines—updating only the managed excerpt block without overwriting your handwritten prose or backlinks—plus optional reading statistics sync ([connector docs (zh-CN)](docs/note-connectors.md)).
 
 <p align="center">
-  <img src="assets/example/sync-edgeever-notes.png" alt="Example of Leeef Reader excerpts auto-synced to EdgeEver, organized by book and chapter with a document outline" width="820" />
+  <img src="assets/example/sync-notes/edgeever.png" alt="Example of Leeef Reader excerpts auto-synced to EdgeEver, organized by book and chapter with a document outline" width="820" />
   <br />
-  <sub>Example: Excerpts and notes auto-synced from Leeef Reader to EdgeEver by book and chapter</sub>
+  <sub>Example 1: Excerpts and notes auto-synced to EdgeEver by book and chapter with a document outline</sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/example/sync-notes/notion1.png" alt="Leeef Reader synced to a Notion database with book title, author, excerpt count, rating, and progress columns" width="420" />
+      <br />
+      <sub>Example 2 (Left): Notion database view with auto-populated metadata &amp; excerpt counts</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/example/sync-notes/notion2.png" alt="Leeef Reader Notion book page showing chapter-grouped excerpts and table of contents outline" width="420" />
+      <br />
+      <sub>Example 2 (Right): Notion book page with chapter-grouped excerpts &amp; outline</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/example/sync-notes/obsidian.png" alt="Example of Leeef Reader excerpts synced to a local Obsidian vault with YAML frontmatter properties and chapter outline" width="820" />
+  <br />
+  <sub>Example 3: Excerpts auto-synced to a local Obsidian vault with YAML frontmatter properties (progress, excerpt count, tags) and chapter outline</sub>
 </p>
 
 <a id="ai"></a>
@@ -85,6 +106,7 @@ Leeef Reader is built for heavy, wide-ranging readers who own a **local ebook li
 
 - **Built-in local MCP server**: Enabled automatically on desktop (can be disabled anytime)—copy the connection config in one click to connect Claude Code, Codex, Antigravity, or any MCP-compatible AI agent. Delegate bulk imports, library cleanup, incremental filing, and S3/WebDAV sync setup (mutations require confirmation), or let your agent query full text, excerpts, and reading stats on demand as **external knowledge for writing and decision-making**.
 - **Bring-your-own AI model**: Configure any OpenAI-compatible API (OpenAI, DeepSeek, OpenRouter, etc.) once on desktop—auto-synced to mobile—for cross-book Q&A and in-reader passage explanation, translation, and chapter summarization.
+- **Remote & cloud access via Tailscale or tunneling**: Supports configurable bind addresses and fixed ports—pair with Tailscale or secure tunneling to expose your local MCP server to remote or cloud agents for seamless access across any device or location.
 
 ### MCP Capabilities
 
@@ -93,11 +115,11 @@ Leeef Reader is built for heavy, wide-ranging readers who own a **local ebook li
 | **Library & Metadata** | List/search books, inspect metadata & library stats; import local ebooks (EPUB / PDF / TXT / MOBI / AZW3 / FB2), edit title/author/description/rating, and soft-delete books. |
 | **Full-Text & Search** | Inspect book TOC, read chapters or PDF page ranges (downloads cloud-synced books on demand), and search full text within one book or across locally available books with context snippets. |
 | **Bookshelves** | Inspect nested bookshelf trees; create, rename, move, or delete shelves (preserving books), and add, remove, or move books between shelves. |
-| **Excerpts & Bookmarks** | List and search excerpts/notes across books with chapter citations and `leeef-reader://` deep links; create, edit, or delete excerpts (auto-syncs to EdgeEver if enabled) and bookmarks. |
+| **Excerpts & Bookmarks** | List and search excerpts/notes across books with chapter citations and `leeef-reader://` deep links; create, edit, or delete excerpts (auto-syncs to configured Note Connectors) and bookmarks. |
 | **Progress, Recaps & Stats** | Query reading progress, spoiler-free recaps up to your saved position (with resume links), streaks, weekday/hourly habits, date-range reviews, and session history; update reading progress. |
 | **Private-Cloud Sync** | Inspect sync status & paired devices (credentials redacted), test S3/WebDAV read/write connectivity without saving, configure S3-compatible/WebDAV sync & scope, and trigger sync on demand. |
 
-> Runs on `127.0.0.1` only with Bearer token auth, exposing both MCP Tools and `leeef://` Resources. Every library or sync-config mutation uses a two-phase confirmation flow (`confirm_write` → `apply_write`) with audit logging; sync credentials are write-only and never returned.
+> Defaults to `127.0.0.1` only (with optional custom bind address and fixed port) with Bearer token auth, exposing both MCP Tools and `leeef://` Resources. Every library or sync-config mutation uses a two-phase confirmation flow (`confirm_write` → `apply_write`) with audit logging; sync credentials are write-only and never returned.
 
 ### Example MCP Prompts
 
@@ -140,7 +162,7 @@ Leeef Reader is built for heavy, wide-ranging readers who own a **local ebook li
 1. **Configure once on desktop** (macOS / Windows / Linux):
    - **Connect your AI Agent (MCP)**: Open `Settings → AI & Integrations → Local MCP Server` and click **Copy Connection Config** to paste into Claude Code, Codex, or Antigravity (your agent can also help provision Cloudflare R2 / S3 or WebDAV and write/test the sync config directly via MCP).
    - **Enable private-cloud sync**: Open `Settings → Multi-Device Sync` (or delegate it to your connected AI agent via MCP), enter your S3-compatible or WebDAV credentials, and set `Sync Scope` to **Settings & Library**.
-   - **Optional AI & EdgeEver**: Under `Settings → AI & Integrations`, add any OpenAI-compatible API key and optionally enable `EdgeEver Note Sync`.
+   - **Optional AI & Note Connectors**: Under `Settings → AI & Integrations`, add any OpenAI-compatible API key and optionally add EdgeEver, Notion, or Obsidian under `Note Connectors`.
 2. **Pair your phone with desktop (one-time)**:
    - Same Wi-Fi is only needed for initial pairing: open `Settings → Multi-Device Sync` on both devices and tap **Pair New Device**, select your computer or scan its QR code, and confirm the verification code to receive all encrypted configs—no extra setup on mobile (or use an encrypted offline recovery package across networks).
 3. **Sync independently via your private cloud**:
@@ -154,12 +176,18 @@ Leeef Reader is built for heavy, wide-ranging readers who own a **local ebook li
       <sub>Settings → Multi-Device Sync: private-cloud storage &amp; paired devices</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/example/setting/mcp.png" alt="Leeef Reader AI &amp; Integrations settings showing Local MCP Server one-click JSON config, custom AI model, and EdgeEver sync" width="420" />
+      <img src="assets/example/setting/mcp.png" alt="Leeef Reader AI &amp; Integrations settings showing Local MCP Server one-click JSON config and custom AI model" width="420" />
       <br />
-      <sub>Settings → AI &amp; Integrations: Local MCP Server, AI model &amp; EdgeEver sync</sub>
+      <sub>Settings → AI &amp; Integrations: Local MCP Server &amp; AI model</sub>
     </td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="assets/example/sync-notes/sync-setting.png" alt="Leeef Reader AI &amp; Integrations settings showing OPDS / WebDAV Network Libraries and multi-platform Note Connectors (EdgeEver / Notion / Obsidian)" width="840" />
+  <br />
+  <sub>Settings → AI &amp; Integrations: Network Libraries (OPDS / WebDAV) &amp; Note Connectors (EdgeEver / Notion / Obsidian)</sub>
+</p>
 
 ---
 

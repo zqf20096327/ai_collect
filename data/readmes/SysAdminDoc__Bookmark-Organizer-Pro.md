@@ -76,8 +76,10 @@ call an AI model. `similar_bookmarks` lists the saved bookmarks closest to one
 and the categories they point to, the same list `bop similar` prints.
 Read-only MCP tokens can list and export reader data; review recording, note
 edits, and relinking require read-write scope. Streamable HTTP MCP also validates
-the request Host and requires same-host
-browser Origins; when MCP tokens exist, catalog, prompt, resource, and tool
+the request Host, accepts a browser Origin only when its scheme, host and port
+all match the server's, and turns away a request body over 4 MiB before reading
+it. It won't start on `--host 0.0.0.0` or `::`, which would listen on every
+network; use `--host 127.0.0.1`. When MCP tokens exist, catalog, prompt, resource, and tool
 operations require a bearer token. Create purpose-named, optionally expiring
 MCP credentials under **Settings > Access Credentials**; each secret is shown
 once, while the inventory retains only a truncated fingerprint and salted
@@ -118,7 +120,9 @@ cannot silently inherit browser access. **Settings > Access Credentials** can
 issue separate REST read-only, REST read/write, or Browser extension credentials,
 show their creation/last-use/expiry state, and audit allowed or denied use.
 Accepted requests are saved at most once a minute per credential, so a busy
-client doesn't rewrite the credential file on every call.
+client doesn't rewrite the credential file on every call. They also keep a
+list of their own (the last 500), so heavy use never pushes out the record of
+when a credential was created, rotated or revoked.
 Rotate or revoke one client without interrupting unrelated integrations.
 Historical local API and MCP credentials migrate into this inventory with their
 existing privileges; migration never grants a broader scope.
@@ -202,12 +206,18 @@ parity, and Tk keyboard-focus activation contracts.
 The dependency audit checks the generated `pylock.toml` with `pip-audit --locked`, reports
 actionable vulnerability IDs and fix versions, and requires every suppression in
 `security/pip_audit_suppressions.json` to include package, version, ID, and
-rationale.
+rationale. It also reads the advisories each locked package and build tool
+publishes on its own GitHub repository, since some projects post there weeks
+before OSV picks them up. That part signs in through `gh` (or `GITHUB_TOKEN`)
+and keeps answers for a day under `build/advisory-cache`. When GitHub can't be
+read, the audit exits 3 and says the repository advisories weren't checked.
 The release artifact smoke runs the built executable with `--version` and its
 headless `--release-contract` probe. It fails when the artifact is missing or
 unexpectedly small, reports the wrong version, lacks bundled categories or a
 declared capability, differs from its embedded dependency identity, omits its
-CycloneDX SBOM, was built from dirty source, or leaves a process running.
+CycloneDX SBOM, was built from dirty source, or leaves a process running. It
+also fails when `THIRD-PARTY-NOTICES.txt` or `LICENSE.txt` is missing from the
+program's folder, or when a locked package has no entry in the notices.
 `python scripts/package_contract_audit.py` verifies the generated install input,
 standard lock, aggregate `all` extra, module ownership, and live product counts.
 `packaging/release_manifest.json` records that `pylock.toml` is verified for
@@ -314,6 +324,12 @@ python -m bookmark_organizer_pro.cli recovery-bundle validate library-recovery.z
 # Restore is a dry run unless --apply is supplied
 python -m bookmark_organizer_pro.cli recovery-bundle restore library-recovery.zip
 python -m bookmark_organizer_pro.cli recovery-bundle restore library-recovery.zip --apply
+
+# List the checkpoints each restore saved, newest first, and restore one to undo
+python -m bookmark_organizer_pro.cli recovery-bundle checkpoints
+
+# Restore a Trash purge bundle into a folder of its own
+python -m bookmark_organizer_pro.cli recovery-bundle restore trash_purge_X.zip --into C:\purged --apply
 
 # Export changed annotations and preflight a competitor migration
 python -m bookmark_organizer_pro.cli reader export all --format json --changed-since 2026-07-01T00:00:00Z
@@ -487,6 +503,15 @@ This reads the database layout Edge 149 leaves behind, with `collections`,
 `items`, `collections_items_relationship` and `comments` tables (checked
 against a real file in December 2026).
 
+Zen keeps its sidebar in `zen-sessions.jsonlz4`, next to `places.sqlite` in the
+profile, and that's where most of what Arc users brought over ends up. A Zen
+profile import reads both. Each space becomes a category, with its folders
+nested under it as "Work / Projects" style categories. Pinned tabs are tagged
+`zen-pinned` and Essentials `zen-essential`, a tab you renamed keeps your name,
+and a pinned tab that's also a bookmark stays one bookmark with the tag added.
+Open tabs that aren't pinned stay out. A profile without the file imports its
+bookmarks as before.
+
 Every path is the same three steps. Export from the old service, run the
 matching import, then check the reported counts against what you expected.
 Imports run as a durable session with a rollback safepoint, so a bad import can
@@ -529,7 +554,8 @@ Duplicate URLs are matched on the canonical form of the URL, so `http` versus
 `https`, a `www.` prefix, a trailing slash, and tracking parameters all resolve
 to the same bookmark. The canonical form is only used for matching. Each
 bookmark keeps the address you saved. A link into a web app whose route sits
-after `#/` or `#!` stays its own bookmark, while a plain `#section` anchor
+after `#/` or `#!`, or after a `#` with a slash somewhere in it (Gmail's
+`#inbox/<id>`), stays its own bookmark, while a plain `#section` anchor
 matches its page. If you have several exports piled up, import the whole
 folder at once instead of one file at a time.
 
@@ -579,7 +605,12 @@ The Firefox manifest declares Mozilla's data collection consent categories, whic
 Firefox shows before install. Saving a bookmark always sends its URL, title, tags,
 and notes to the local API, so `bookmarksInfo` is declared as required. Page
 content leaves the browser only when you tick the snapshot box or save selected
-text on an individual save, so `websiteContent` is declared as optional.
+text on an individual save, so `websiteContent` is declared as optional, and
+Firefox asks for it the first time you do either. Turning on **Mark pages
+already in my library** in Options asks for `browsingActivity`, since that
+sends each tab's address to the app. Say no and the save keeps its address,
+title and your details, or the mark stays off. If you take consent back later
+in Firefox, a save still waiting in the retry journal goes without its passage.
 Everything goes to the API on your own machine at `127.0.0.1`. The extension's
 only host permissions are `http://127.0.0.1/*` and `http://localhost/*`, both of
 them this computer, and it reports nothing to the developer.
@@ -685,7 +716,7 @@ default extraction untouched.
 
 ### Core Features
 - **Multi-format Import**: HTML (Chrome, Firefox, Edge, Safari), Firefox bookmark backup JSON/JSONLZ4, JSON, CSV, OPML, XBEL, TXT
-- **Nested Categories**: Hierarchical category organization
+- **Nested Categories**: Hierarchical category organization. Renaming a category also renames it in your organization rules, saved searches and smart collections. The toast says how many of each changed, and one Undo puts all of it back
 - **Advanced Tagging**: User tags + AI-suggested tags with color coding
 - **Premium Library Workspace**: Guided first-run capture, organization, and rediscovery actions; a dense searchable bookmark table; a contextual Focus inspector with one state-aware next action; and cohesive empty, multi-selection, and on-demand assistant states
 - **Full-text Search**: Advanced syntax with filters, boolean operators, and highlighting
@@ -750,7 +781,7 @@ default extraction untouched.
 - **Exports That Come Back**: A JSON export holds every bookmark field plus categories, tags, highlights, and reading positions, and importing it into an empty library puts all of it back. An HTML export nests folders the way your categories nest and carries notes and dates, so other browsers show the same tree
 - **Structured Metadata Templates**: Safe JSON/YAML extraction templates capture fields for GitHub, docs, papers, videos, and store pages into bookmark metadata. A field whose selector is unsafe, over 240 characters or unreadable is refused when the file loads, and the log (or `ingest --templates`) names the template and field
 - **Organization Rules**: An imported rules file gets the same checks as a rule typed into the editor. A regex over 250 characters, or one that repeats a group that already repeats such as `(a+)+`, is refused, and the error names the rule by its row number and name
-- **Persistent Trash**: Desktop, CLI, REST, and MCP deletions record a separate deletion time while saved pages, extracted text, highlights, progress, and archive state stay intact. Restore is immediate. Purge removes records and owned artifacts only after a recovery bundle of exactly those bookmarks, their files, highlights and reading progress has been written and checked. The last five purge bundles stay in `backups/trash`. A purge bundle restores into an empty folder, never over a live library. Files a bookmark points to outside the data folder are left alone and listed.
+- **Persistent Trash**: Desktop, CLI, REST, and MCP deletions record a separate deletion time while saved pages, extracted text, highlights, progress, and archive state stay intact. Restore is immediate. Purge removes records and owned artifacts only after a recovery bundle of exactly those bookmarks, their files, highlights and reading progress has been written and checked. The last five purge bundles stay in `backups/trash`. A purge bundle never restores over a live library. Restore it into an empty folder with `bop recovery-bundle restore <bundle> --into <folder> --apply`, then import `master_bookmarks.json` from that folder. Files a bookmark points to outside the data folder are left alone and listed.
 - **URL Validation**: Check for broken links with concurrent checking. A link counts as broken only after two failed checks at least 12 hours apart, and a site that doesn't answer never marks one broken. When the first 10 sites all stay silent the check stops and says the PC looks offline. Private, local and intranet addresses are skipped, along with any site you list in Settings > Link Checks. The same dialog can run the check on a schedule while the app is open. It's off until you turn it on
 - **Dead Link Workspace**: Links that fail a check stay on a list with their recent check history until you retry them, mark them good, dismiss them, change the address or move them to Trash. A site that just didn't answer is left alone for a while before it's listed, and a page behind a sign-in or bot check sits under Needs sign-in instead. A page that answers but isn't the one you saved (it lands on the site's front page, says it wasn't found, or no longer reads like your saved title and text) is listed as Changed with the reason, never as broken. That comparison uses the local embedding model when it's on this PC and the words the pages share when it isn't
 - **Snapshot Failure Recovery**: Backend attempt reports with retry and clear actions for failed preservation runs
@@ -768,7 +799,7 @@ default extraction untouched.
 ### Bookmark Intelligence
 - **Health Scoring**: 0-100 health score per bookmark based on 7 factors (validity, title, tags, recency, categorization)
 - **Page Metadata Fetch**: Auto-fetch title, description, and favicon from live URLs, following redirects to the real page. An error page gives no title, and a refresh only fills fields that are empty, so a title or description you wrote stays
-- **Wayback Machine Integration**: Right-click a bookmark and pick Save to the Wayback Machine to ask archive.org for a copy, and you'll see whether it worked. For a dead link, the Dead links window opens the archived copy or saves its readable text, which Reader View labels as coming from the Wayback Machine. Nothing reaches archive.org until you ask
+- **Wayback Machine Integration**: Right-click a bookmark and pick Save a public copy to the Wayback Machine. The app then checks for a capture made after you asked, and tells you it saved, that archive.org kept a recent copy instead, that the job is still running, or why it failed. Anyone can find and read that copy, and when the address has a query string the menu item says the full address will be public too. For a dead link, the Dead links window opens the archived copy or saves its readable text, which Reader View labels as coming from the Wayback Machine. Nothing reaches archive.org until you ask
 - **URL Normalization**: RFC 3986 canonicalization for precise deduplication
 - **7,791 Categorization Patterns**: 48 categories with curated domain, keyword, and regex rules
 - **Redirect Detection**: The link checker spots a page that moved for good (every hop a 301 or 308) and offers the new address, for one bookmark or a whole selection you've looked over first. A temporary redirect, such as a sign-in page for signed-out visitors, is never offered, and each hop's status is kept with the link's record
@@ -780,6 +811,15 @@ default extraction untouched.
 ### Requirements
 - Python 3.11 or higher
 - Tkinter (usually included with Python)
+
+### Staying up to date
+
+The app doesn't update itself. If you'd like to hear about new versions, turn
+on **Settings > Tell me when a new version is out**. Once a day at most, when
+the app starts, it asks GitHub for the latest release and shows a toast with a
+link when there's a newer one. It sends nothing about you or your copy. It's
+off until you turn it on, and the About window says which way it's set.
+Otherwise check the [releases page](https://github.com/SysAdminDoc/Bookmark-Organizer-Pro/releases).
 
 ### Quick Start
 
@@ -1029,7 +1069,7 @@ New settings start each provider on a current model: `gemini-3.6-flash` for Goog
 
 **Free Options:**
 - **Groq**: Free tier available at [console.groq.com](https://console.groq.com)
-- **Google Gemini**: Free tier at [aistudio.google.com](https://aistudio.google.com)
+- **Google Gemini**: Free tier at [aistudio.google.com](https://aistudio.google.com). On the free tier Google may use your prompts to improve its products, and people at Google may read them, so keep private bookmarks off it. Every request the app sends asks Gemini not to log it, which a paid project honors.
 - **Ollama**: Run models locally (free, requires setup)
 
 The Ollama setup action opens Ollama's official download page in your browser.
@@ -1060,17 +1100,18 @@ That download is the only call an AI feature makes by itself. Usage reporting in
 - **Offline copy** reaches the page being saved and whatever it embeds. Control: the Save offline copy action, Tools, Archive storage, and Settings, Archiving.
 - **Reader text extraction** reaches the page being read. Control: the Reader View action.
 - **Quick Add preview** reaches the URL and custom icon you paste into Quick Add. Control: the Quick Add dialog.
-- **HTTPS check** sends one HEAD request to the https form of each plain http bookmark. Control: it runs only when you pick Tools > Move Links to HTTPS or run `bop urls https`.
+- **HTTPS check** reaches the https form of each plain http bookmark, with one HEAD request each. Control: it runs only when you pick Tools, Move Links to HTTPS, or run `bop urls https`.
 - **URL checks and upgrades** reaches the site being checked, to follow redirects and test HTTPS. Control: the action that triggered it, such as adding or checking a link.
 - **Title and description lookup** reaches the bookmarked page. Control: Library tools, Refresh metadata.
-- **Wayback Machine copies** reaches the Wayback Machine at archive.org, to find, read or save an archived copy. Control: Dead links, Open archived copy and Read archived text, and the row menu's Save to the Wayback Machine.
+- **Wayback Machine copies** reaches the Wayback Machine at archive.org, to find, read or save an archived copy. Control: Dead links, Open archived copy and Read archived text, and the row menu's Save a public copy to the Wayback Machine.
 
 **Off until you turn it on:**
 
-- **Site icons** reaches the bookmarked site, or the icon proxy you choose. Control: Settings, Appearance, Show site icons.
+- **Site icons** reaches the bookmarked site, or the icon proxy you choose. Control: Settings, Show and fetch site icons.
 - **Feed ingestion** reaches the feeds you subscribe to. Control: bop feed, and the feeds you register.
 - **YouTube transcripts** reaches YouTube. Control: Library tools, Fetch YouTube Transcript.
-- **Scheduled link check** reaches the same sites as the broken link check, every few hours while the app is open, and saves what it finds to your library. Control: Settings, Link Checks, Check links on a schedule.
+- **Scheduled link check** reaches the same sites as the broken link check, every few hours while the app is open, and saves what it finds to your library. Control: Settings, Link Checks, Check links on a schedule while the app is open.
+- **New version notice** reaches GitHub's latest-release record for this app (api.github.com), at most once a day when the app starts, with no version, account or other identifier sent. Control: Settings, Tell me when a new version is out.
 
 **Goes to a service you configure:**
 
@@ -1082,6 +1123,7 @@ That download is the only call an AI feature makes by itself. Usage reporting in
 ### Safety Notes
 
 - Network tools skip private, localhost, and unsupported URL schemes to avoid leaking or fetching internal resources.
+- A Wayback Machine save publishes the page and its whole address, query string included, on archive.org for anyone to read, and archive.org may refuse a second copy of the same address the same day. Don't use it for pages behind a sign-in or addresses carrying a token.
 - API and AI keys are stored in the OS keyring (Windows Credential Manager on Windows), which every install now includes. Assistant Settings says where each AI key actually went, and the save message warns when it had to use a file instead. Fallback API-token,
   AI-config, and named-credential verifier files are published atomically only
   after owner-only permissions succeed; a missing or failing Windows `icacls`
@@ -1190,8 +1232,19 @@ python -m pip install --upgrade --force-reinstall .
 ```
 
 The startup preflight prints the exact interpreter and install target to use.
-For a packaged build, reinstall the complete signed release from the Releases
+For a packaged build, reinstall the complete release zip from the Releases
 page.
+
+#### "An application control policy has blocked this file"
+That's Smart App Control in Windows 11. The release isn't code-signed yet, and
+Smart App Control blocks an unsigned file whenever Microsoft's reputation
+service can't vouch for it. That can include the app's exe and the Tcl/Tk DLLs
+it ships with. A source install can hit the same wall, since the Tcl/Tk files
+in Python's Windows installer aren't signed before Python 3.14.12. Windows has no way to
+allow a single app. You can turn Smart App Control off under **Windows Security
+> App & browser control > Smart App Control settings**, and on an up-to-date
+Windows 11 you can turn it back on later without reinstalling Windows. Or wait
+for a signed release.
 
 #### Favicons not loading
 1. Check internet connection
@@ -1317,10 +1370,15 @@ stay in the library.
   bundle leaves anything it didn't know about, such as rules saved later, in
   place.
 - Validation and restore dry runs do not mutate the library; they list every
-  create, update, delete, and JSON/SQLite backend-switch action. Applied restores
-  validate in staging, create a verified exact-state rollback checkpoint, replace
-  managed files transactionally, retire the alternate backend, and reopen the
-  restored fixture before reporting indexes that must be rebuilt.
+  create, update, delete, and JSON/SQLite backend-switch action, and how many
+  bookmarks the bundle and your current library each hold. Applied restores
+  validate in staging, save what they replace as a checkpoint, replace managed
+  files transactionally, retire the alternate backend, and reopen the restored
+  fixture before reporting indexes that must be rebuilt.
+- The checkpoint is an ordinary recovery bundle in `backups/recovery_bundles`,
+  so restoring it undoes the restore. **Settings > Undo Last Restore…** opens
+  the newest one in Restore Everything, and `bop recovery-bundle checkpoints`
+  lists them all. The newest five are kept.
 - You don't need the command line for this. **Settings > Back Up Everything…**
   (also under Tools) writes the same bundle `bop recovery-bundle create` makes
   and checks it before saying it's done. **Settings > Restore Everything…**, or
@@ -1491,7 +1549,9 @@ chmod +x scripts/build_unix.sh
 
 The build is a folder, `dist/BookmarkOrganizerPro/`, with the program inside it
 (`BookmarkOrganizerPro.exe` on Windows). On Windows the build also zips that
-folder as `dist/BookmarkOrganizerPro-<version>-windows-x64.zip`.
+folder as `dist/BookmarkOrganizerPro-<version>-windows-x64.zip`. Next to the
+program sit `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`, which holds the
+licenses of the Python runtime, Tcl/Tk and every bundled package.
 
 To install it, unzip the folder anywhere you like and run
 `BookmarkOrganizerPro.exe` from inside it. Keep the files together, since the

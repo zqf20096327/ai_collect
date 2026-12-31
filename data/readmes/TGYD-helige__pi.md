@@ -1,110 +1,116 @@
-# Pi
+# Pi extensions
 
-![Pi packages preview](./preview.png)
+Add tools and workflows to [Pi](https://github.com/earendil-works/pi) in the terminal or in Pi Roam. Each extension is a separate npm package. Install only the ones you need.
 
-Shared TypeScript packages for Pi runtime applications.
+[Installation](#install-an-extension) · [Packages](#packages) · [Development](#development) · [Contributors](#contributors)
 
-On Pi 0.99+, video, teamwork, curated memory, Mem0, and scheduler tools expose bounded structured results for codemode scripts. Scripts can consume IDs, complete memory entries/task prompts, media paths, and available QC metadata directly; see the corresponding package READMEs for result contracts.
+![Pi extensions connected to the central Pi folder](./docs/assets/pi-extensions.webp)
 
-This repository contains the open-source runtime contracts, adapters, and orchestration helpers that are consumed by Pi Agent and related applications. The packages are intentionally small and composable: host applications provide HTTP routing, authentication, model runtime setup, deployment configuration, and product-specific UI.
+<a name="pi-cli-and-pi-roam"></a>
+
+## Install an extension
+
+Choose the command for your host. This example installs [pi-image-gen](./packages/pi-image-gen/) to generate and edit images.
+
+![Installing pi-image-gen in Pi CLI and Pi Roam](./docs/assets/install-pi-image-gen.gif)
+
+<a name="pi-cli"></a>
+
+**Pi CLI**
+
+```sh
+pi install npm:@amaster.ai/pi-image-gen
+```
+
+Run `pi list` to verify the installation.
+
+<a name="pi-roam"></a>
+
+**Pi Roam**
+
+Start Pi Roam with npm available to the server, then run the following command.
+
+```sh
+pi-roam plugin install npm:@amaster.ai/pi-image-gen
+```
+
+Run `pi-roam plugin list` to check that `pi-image-gen` is on. Enable the plugin for your agent and grant **Work** on the selected machine.
+
+<a name="extension-previews"></a>
 
 ## Packages
 
-| Category | Package | Purpose |
-| --- | --- | --- |
-| Core | `@amaster.ai/pi-shared` | Shared runtime types and contracts: settings loader, session/event/artifact types, turn and subagent types. |
-| Core | `@amaster.ai/pi-storage` | JSON-file and MySQL/Prisma persistence adapters for sessions, transcripts, events, memory, artifacts, subagents, and scheduled tasks. |
-| Extension | `@amaster.ai/pi-attachments` | Attachment normalization, local/remote upload handling, document parsing, and model-readable attachment prompts. |
-| Extension | `@amaster.ai/pi-telemetry` | Runtime traces, TTFT, token/cost accounting and diagnostics with Langfuse, Arize Phoenix and OpenTelemetry exporters. |
-| Extension | `@amaster.ai/pi-task-scheduler` | Cron-based scheduled task management with LLM-callable tools. |
-| Extension | `@amaster.ai/pi-goal` | Derives a goal from the conversation and keeps the agent working until the condition is met, with iteration/token backstops. |
-| Extension | `@amaster.ai/pi-browser-use` | Browser automation via chrome-devtools-mcp, with opt-in live-session retention and cloud lifecycle adapters. |
-| Extension | `@amaster.ai/pi-web-access` | Web search (including Cloudflare), URL content extraction, and image search across configurable providers. |
-| Extension | `@amaster.ai/pi-computer-use` | Cross-platform computer-use tools for desktop automation. |
-| Extension | `@amaster.ai/pi-channels` | Native messaging channels: Feishu, WeCom, and webhooks. |
-| Extension | `@amaster.ai/pi-memory` | Persistent curated memory (`MEMORY.md` + `USER.md`) injected into the system prompt as a snapshot frozen between compactions. |
-| Extension | `@amaster.ai/pi-security` | Resource-aware security policy engine and tool authorization. |
-| Extension | `@amaster.ai/pi-teamwork` | Team collaboration and issue management via Multica. |
-| Extension | `@amaster.ai/pi-image-gen` | Image generation via OpenAI gpt-image, Google Nano Banana, Alibaba Qwen-Image, OpenRouter, and custom providers. |
-| Extension | `@amaster.ai/pi-video-gen` | Direct video-model clips, mixed-shot batch rendering with recovery, and local concat, FFmpeg timeline or editable HyperFrames (default) / Remotion composition. Includes subtitles, QC and bundled FFmpeg runtimes. |
-| Extension | `@amaster.ai/pi-lark` | Lark/Feishu workspace integration through lark-cli, including calendar, docs, drive, sheets, Base, tasks, mail, wiki, and IM skills. |
-| Extension | `@amaster.ai/pi-wecom` | WeCom workspace integration through wecom-cli, including contacts, messages, meetings, schedules, todos, docs, and smart sheets. |
-| Extension | `@amaster.ai/pi-dingtalk` | DingTalk workspace integration through dws CLI, including calendar, docs, chat, todos, sheets, AI tables, approvals, mail, wiki, and meeting minutes. |
+Click a preview for installation instructions, commands and examples. If you're building a host, see the [TypeScript libraries](#consuming-packages).
 
-Core packages provide types and persistence used by every host application. Extension packages declare their Pi runtime entry point in the `pi.extensions` field of `package.json`, and Pi loads it from there.
-
-Every package is ESM-only and published under the `@amaster.ai` npm scope.
-
-## Extension Previews
+### Images, video & files
 
 <table>
   <tr>
-    <td><strong>@amaster.ai/pi-attachments</strong><br><img src="./packages/pi-attachments/preview.png" alt="pi-attachments preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-telemetry</strong><br><img src="./packages/pi-telemetry/preview-observability.png" alt="pi-telemetry preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-task-scheduler</strong><br><img src="./packages/pi-task-scheduler/preview.png" alt="pi-task-scheduler preview" width="260"></td>
-  </tr>
-  <tr>
-    <td><strong>@amaster.ai/pi-browser-use</strong><br><img src="./packages/pi-browser-use/preview.png" alt="pi-browser-use preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-computer-use</strong><br><img src="./packages/pi-computer-use/preview.png" alt="pi-computer-use preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-channels</strong><br><img src="./packages/pi-channels/preview.png" alt="pi-channels preview" width="260"></td>
-  </tr>
-  <tr>
-    <td><strong>@amaster.ai/pi-memory</strong><br><img src="./packages/pi-memory/preview.png" alt="pi-memory preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-security</strong><br><img src="./packages/pi-security/preview.png" alt="pi-security preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-teamwork</strong><br><img src="./packages/pi-teamwork/preview.png" alt="pi-teamwork preview" width="260"></td>
-  </tr>
-  <tr>
-    <td><strong>@amaster.ai/pi-image-gen</strong><br><img src="./packages/pi-image-gen/preview.png" alt="pi-image-gen preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-web-access</strong><br><img src="./packages/pi-web-access/preview.png" alt="pi-web-access preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-memory-mem0</strong><br><img src="./packages/pi-memory-mem0/preview.png" alt="pi-memory-mem0 preview" width="260"></td>
-  </tr>
-  <tr>
-    <td><strong>@amaster.ai/pi-lark</strong><br><img src="./packages/pi-lark/preview.png" alt="pi-lark preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-wecom</strong><br><img src="./packages/pi-wecom/preview.png" alt="pi-wecom preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-dingtalk</strong><br><img src="./packages/pi-dingtalk/preview.png" alt="pi-dingtalk preview" width="260"></td>
-  </tr>
-  <tr>
-    <td><strong>@amaster.ai/pi-goal</strong><br><img src="./packages/pi-goal/preview.png" alt="pi-goal preview" width="260"></td>
-    <td><strong>@amaster.ai/pi-video-gen</strong><br><img src="./packages/pi-video-gen/preview.png" alt="pi-video-gen preview" width="260"></td>
+    <td width="33%" valign="top"><a href="./packages/pi-image-gen/"><img src="./packages/pi-image-gen/preview.png" alt="@amaster.ai/pi-image-gen"></a><br>Generate images from a prompt or edit a photo using visual references.</td>
+    <td width="33%" valign="top"><a href="./packages/pi-video-gen/"><img src="./packages/pi-video-gen/preview.png" alt="@amaster.ai/pi-video-gen"></a><br>Turn prompts into clips, resume a batch and assemble the final cut.</td>
+    <td width="33%" valign="top"><a href="./packages/pi-attachments/"><img src="./packages/pi-attachments/preview.png" alt="@amaster.ai/pi-attachments"></a><br>Use @ to add files, images or directory listings to a conversation.</td>
   </tr>
 </table>
 
-## Requirements
+### Web & desktop
 
-- Node.js `>=24`
-- pnpm `10.18.3`
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="./packages/pi-web-access/"><img src="./packages/pi-web-access/preview.png" alt="@amaster.ai/pi-web-access"></a><br>Search the web, extract text from pages and find images.</td>
+    <td width="33%" valign="top"><a href="./packages/pi-browser-use/"><img src="./packages/pi-browser-use/preview.png" alt="@amaster.ai/pi-browser-use"></a><br>Open sites, follow links and fill in forms in a browser.</td>
+    <td width="33%" valign="top"><a href="./packages/pi-computer-use/"><img src="./packages/pi-computer-use/preview.png" alt="@amaster.ai/pi-computer-use"></a><br>Control desktop apps with mouse clicks and keyboard shortcuts.</td>
+  </tr>
+</table>
 
-Use Corepack when possible:
+### Tasks & teamwork
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="./packages/pi-goal/"><img src="./packages/pi-goal/preview.png" alt="@amaster.ai/pi-goal"></a><br>Keep working until a goal passes its checks or reaches its budget.</td>
+    <td width="33%" valign="top"><a href="./packages/pi-task-scheduler/"><img src="./packages/pi-task-scheduler/preview.png" alt="@amaster.ai/pi-task-scheduler"></a><br>Run recurring tasks on a schedule using cron expressions.</td>
+    <td width="33%" valign="top"><a href="./packages/pi-teamwork/"><img src="./packages/pi-teamwork/preview.png" alt="@amaster.ai/pi-teamwork"></a><br>Assign work to teammates and track issues in Multica.</td>
+  </tr>
+</table>
+
+### Messaging & collaboration
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><a href="./packages/pi-channels/"><img src="./packages/pi-channels/preview.png" alt="@amaster.ai/pi-channels"></a><br>Route chats to Feishu, WeCom or webhooks.</td>
+    <td width="25%" valign="top"><a href="./packages/pi-lark/"><img src="./packages/pi-lark/preview.png" alt="@amaster.ai/pi-lark"></a><br>Edit Lark docs, schedule events and update Base records.</td>
+    <td width="25%" valign="top"><a href="./packages/pi-wecom/"><img src="./packages/pi-wecom/preview.png" alt="@amaster.ai/pi-wecom"></a><br>Manage WeCom contacts, meetings and shared sheets.</td>
+    <td width="25%" valign="top"><a href="./packages/pi-dingtalk/"><img src="./packages/pi-dingtalk/preview.png" alt="@amaster.ai/pi-dingtalk"></a><br>Read DingTalk chats, check approvals and edit documents.</td>
+  </tr>
+</table>
+
+### Memory, permissions & tracing
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><a href="./packages/pi-memory/"><img src="./packages/pi-memory/preview.png" alt="@amaster.ai/pi-memory"></a><br>Save project notes and preferences across sessions.</td>
+    <td width="25%" valign="top"><a href="./packages/pi-memory-mem0/"><img src="./packages/pi-memory-mem0/preview.png" alt="@amaster.ai/pi-memory-mem0"></a><br>Find related memories by meaning with Mem0.</td>
+    <td width="25%" valign="top"><a href="./packages/pi-security/"><img src="./packages/pi-security/preview.png" alt="@amaster.ai/pi-security"></a><br>Set which tools can access specific resources.</td>
+    <td width="25%" valign="top"><a href="./packages/pi-telemetry/"><img src="./packages/pi-telemetry/preview-observability.png" alt="@amaster.ai/pi-telemetry"></a><br>Trace requests, latency, token usage and costs.</td>
+  </tr>
+</table>
+
+## Development
+
+### Requirements
+
+Use Node.js 24 or later and pnpm 10.18.3 to build the repository. From the repository root, run the following commands to install dependencies and check your changes.
 
 ```sh
 corepack enable
 corepack install -g pnpm@10.18.3
-```
-
-## Development
-
-Install dependencies:
-
-```sh
 pnpm install
-```
-
-Run the full local check:
-
-```sh
 pnpm run pr-check
 ```
 
-Common commands:
+For a focused test, run `pnpm exec vitest run packages/pi-attachments`. The root build and typecheck commands generate the [Prisma client](./packages/storage/prisma/schema.prisma) before compiling the workspace.
 
-```sh
-pnpm build
-pnpm typecheck
-pnpm test
-pnpm --filter @amaster.ai/pi-storage prisma:generate
-```
-
-`@amaster.ai/pi-storage` includes a Prisma schema at `packages/storage/prisma/schema.prisma`. The root `build` and `typecheck` scripts generate the Prisma client before compiling project references.
+<details>
+<summary>Package checks and integration tests</summary>
 
 ### Testing packaged extensions
 
@@ -116,64 +122,62 @@ Declare Roam command policy sources in `package.json` under `roamDependencies.co
 
 CLI and Roam share the [scenario matrix](.github/scripts/integration-matrix.mjs), user prompts and expected results. Browser session lifecycle stays on CLI. Roam uses scripted responses for offline Work checks. Live scenarios use the gateway for model turns, check tool execution and results, and export to the same Phoenix project as CLI. Video composition uses a local timeline without a model. Roam uses its own session and trace IDs, so CLI subagent trace hierarchy assertions are specific to CLI.
 
+</details>
+
 ### Integration gates
 
-Both Integration and Roam Integration use `pull_request`. Same-repository PRs run the selected live cases automatically. A separate `workflow_run` on the default branch checks the completed suite, its approval, smoke and gate jobs, and the current PR head before publishing a status. Neither test suite has status-write permission. Fork and Dependabot PRs run offline checks without repository secrets. The required `CLI integration gate` and `Roam integration gate` statuses stay missing until a reviewed run reports on that exact head commit.
+<details>
+<summary>How CI handles fork approvals and live tests</summary>
 
-For a non-draft fork PR, a successful offline **Integration** run automatically requests approval under **Actions → Reviewed fork integration**. The Roam job can pass its local Work checks while its live step is skipped. Neither offline result satisfies the live gates.
+Both Integration and Roam Integration use `pull_request`. Same-repository PRs run the selected live cases automatically. A separate `workflow_run` on the default branch checks the completed suite, its approval, smoke and gate jobs, and the current PR head before publishing a status. Neither test suite has status-write permission. Fork and Dependabot PRs run offline checks without repository secrets. The required `CLI integration gate` and `Roam integration gate` statuses track the reviewed run on that exact head commit.
 
-Before approving the `fork-integration` environment, review the full revision shown in the run name, including build scripts, actions and dependencies. Both suites will receive integration credentials. After approval, the workflow checks that the PR is open and the head still matches, then runs both suites at the pinned SHA. A new commit needs a new review.
+For a non-draft fork PR, a successful offline **Integration** run automatically requests approval under **Actions → Reviewed fork integration**. Follow the pending gates from the PR to the approval request. Roam runs one Local E2E per selected plugin. Neither offline result satisfies the live gates.
+
+Before approving the `fork-integration` environment, review the full revision shown in the run name, including build scripts, actions and dependencies. Both suites will receive integration credentials. After approval, the workflow checks that the PR is open and the head still matches, then runs both suites at the pinned SHA. Each smoke and extension check appears on the PR with a link to its job log. Roam skips local cases that passed in the latest successful offline suite on that fork revision. If that suite is missing, incomplete or failed, the reviewed run includes local checks. A new commit needs a new review.
 
 To retry manually or test a Dependabot PR, select **Run workflow** on `master` and enter the PR number and full head SHA. Manual single-package runs do not satisfy the PR gates.
 
-To reproduce one local case, build with the workspace toolchain, then use Node 26.15.1 for Roam.
+To run a local case, build and pack the workspace first. The example installs the latest Roam SDK. To reproduce a CI failure, use the Node.js and SDK versions from the [Roam integration workflow](.github/workflows/roam-integration.yml).
 
 ```sh
 pnpm build
 packs=$(mktemp -d)
 pnpm test:packages "$packs"
 
-# Switch to Node 26.15.1 for these commands.
-npm install --prefix "$packs/sdk" --no-save @earendil-works/pi-roam@1.12.0
+npm install --prefix "$packs/sdk" --no-save @earendil-works/pi-roam
 node .github/scripts/roam-e2e.mjs "$packs/sdk/node_modules/@earendil-works/pi-roam" "$packs" pi-goal
 ```
 
 Media tests need ffmpeg and ffprobe. For computer use, run `node packages/pi-computer-use/scripts/fetch-driver.mjs` to install the verified native driver.
 
-## Pi CLI and Pi Roam
-
-For Pi CLI, run `pi install npm:@amaster.ai/pi-attachments`. For Roam 1.12, choose a version or npm tag whose package declares `chord.plugins`. On the Roam server, set `PI_PLUGIN_VERSION` to that version or tag, then install and register the package directory.
-
-```sh
-npm install --prefix "$HOME/.pi/roam-packages" "@amaster.ai/pi-attachments@${PI_PLUGIN_VERSION:?Set a compatible version or tag}"
-pi-roam plugin install "$HOME/.pi/roam-packages/node_modules/@amaster.ai/pi-attachments"
-pi-roam apply
-```
-
-If you already installed the same release on that machine with `pi install`, use the package directory from `pi list` in the second command and skip the npm install. Enable the plugin for the agent and grant Work on the selected machine. Check the package README for required programs and settings. Pi CLI is optional for Roam.
+</details>
 
 ## Consuming Packages
 
-Install only the packages your application needs:
+Host applications can use these ESM packages directly.
+
+| Package | Purpose |
+| --- | --- |
+| [`@amaster.ai/pi-shared`](./packages/shared/) | Load settings and share types for sessions, events, artifacts and agent turns. |
+| [`@amaster.ai/pi-storage`](./packages/storage/) | Persist sessions, transcripts, memories and tasks in JSON files or MySQL. |
+
+Install both libraries with pnpm.
 
 ```sh
 pnpm add @amaster.ai/pi-shared @amaster.ai/pi-storage
 ```
 
-Most packages expose a root entry point. Some packages also expose focused subpath entry points:
+Import the storage adapter and settings loader from their package entry points.
 
 ```ts
 import { createRuntimeStorage } from "@amaster.ai/pi-storage";
 import { JsonRuntimeStorage } from "@amaster.ai/pi-storage/json";
 import { loadPiSettings } from "@amaster.ai/pi-shared/settings";
-import { createLangfuseExporter } from "@amaster.ai/pi-telemetry/langfuse";
-import { createOtelExporter, createPhoenixExporter } from "@amaster.ai/pi-telemetry/otel";
-import memoryExtension from "@amaster.ai/pi-memory/extension";
 ```
 
 Pi loads an extension package from the entry declared in its `package.json` `pi.extensions` field. Host applications that import an extension directly can use the package's default export; `pi-goal`, `pi-memory`, `pi-security`, `pi-task-scheduler`, and `pi-telemetry` also expose it as an `./extension` subpath.
 
-See each package README for package-specific examples and public API notes.
+On Pi 0.99+, video, teamwork, curated memory, Mem0, and scheduler tools expose bounded structured results for codemode scripts. Scripts can consume IDs, complete memory entries/task prompts, media paths, and available QC metadata directly; see the corresponding package READMEs for result contracts.
 
 ## Tool error migration
 
@@ -189,6 +193,14 @@ Compatibility depends on the host, DSH, Pi, and extension versions. Follow the s
 | --- | --- |
 | [pi2dsh](https://github.com/weijiafu14/pi2dsh) | Discovers explicitly installed Pi packages in a DSH profile. |
 | [dsh-pi-host](https://github.com/TGYD-helige/dsh-pi) | Loads package names configured in its `extensions` list. |
+
+## Contributors
+
+Thanks to [everyone who has contributed to Pi](https://github.com/TGYD-helige/pi/graphs/contributors). To get started, see [Development](#development) and [how integration checks work on forks](#integration-gates).
+
+<a href="https://github.com/TGYD-helige/pi/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=TGYD-helige/pi" alt="Pi contributors" />
+</a>
 
 ## License
 

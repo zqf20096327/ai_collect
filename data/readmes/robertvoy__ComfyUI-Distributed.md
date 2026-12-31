@@ -65,13 +65,15 @@ ComfyUI Distributed supports four types of workers:
 
 ## Installation
 
+> **1.8 migration:** Existing workers need one [host-side permissions review](docs/worker-permissions.md). Saving or discovering a worker no longer grants access. Master-only runs need no policy. Turning a Serverless pool off blocks new paid submissions, even by explicit ID, without cancelling existing jobs.
+
 1. **Clone this repository** into your ComfyUI custom nodes directory:
    ```bash
    git clone https://github.com/robertvoy/ComfyUI-Distributed.git
    ```
    
 2. **Restart ComfyUI**
-   - If you'll be using remote/cloud workers, add `--enable-cors-header` to your launch arguments on the master
+   - Reload the panel, check worker destinations and configure approved return addresses for remote workers.
 
 3. Read the [setup guide](/docs/worker-setup-guides.md) for adding workers
 
@@ -262,7 +264,7 @@ If my custom nodes have added value to your workflow, consider fueling future de
 
 Your support helps keep this project thriving.
 
-Buy me a coffee at: https://buymeacoffee.com/robertvoy
+Buy me a coffee at: https://github.com/sponsors/robertvoy
 
 
 

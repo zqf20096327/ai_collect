@@ -7,22 +7,29 @@ On your real board, or on a virtual one in the page. Free, open source, and on y
 
 This project has no coin or token. Any that uses its name or links here isn't ours.
 
+[Install](#install) · [Causal Logic](#causal-logic-analyzer) · [What you need](#what-you-need) · [Boards](#boards) · [What else it can do](#what-else-it-can-do) · [Examples](examples/README.md) · [How it works](docs/ARCHITECTURE.md)
+
 <img src="docs/hardwire.png" width="100%" alt="Hardwire running locally: on the left, the chat where an agent plans, builds, and self-checks a thirsty-plant monitor from one sentence; on the right, the completed 3D circuit with a Seeed XIAO ESP32-S3, capacitive soil moisture sensor, round colour display, buzzer, push button, breadboard, and 17 wires.">
 
-- **Build from what you own.** Toss in your orders, receipts, spreadsheets and photos, and it knows what is in your drawers.
+- **Build from what you own.** Toss in your orders, receipts, spreadsheets and photos, and it knows what is in your drawers. It also [looks up the sizes](#build-from-what-you-own) that
+  you don't know.
 - **No board needed.** Virtual Arduino, Pico and ESP32 boards run the same firmware image as the real ones, with displays, knobs, sensors and sound. Three kinds of ESP32
   have Wi-Fi, too: inside the page, without a radio and without the Internet.
-- **Measure before you build.** While a virtual board runs, the 3D view shows the volts at a wire and the milliamps through an LED, and warns you if that is too much. A logic
-  analyzer reads I2C, SPI, serial and PWM from its pins.
+- **Causal Logic Analyzer.** It reads I2C, SPI, serial and PWM from the pins of a virtual board. When a part doesn't answer, it leads you from the fault on the wire back to
+  [the line of your own code](#causal-logic-analyzer) that called it.
+- **Measure before you build.** While a virtual board runs, the 3D view shows the volts at a wire and the milliamps through an LED, and warns you if that is too much.
+  [The traps of real electronics](#the-traps-of-real-electronics) are in there, too: a pin that keeps the chip from starting, a missing pull-up, a motor that pulls the supply down.
 - **All the way to the thing.** A build guide to print, a schematic for KiCad, a shopping list for what is missing, and a case that fits itself around the parts and opens in your
-  slicer.
+  slicer. Your agent can [check that case](#a-case-that-your-agent-checks) by itself.
+- **Talk with it while your hands are busy.** Press the telephone in the message box and speak. [Any voice goes with any agent](#voice-calls), and Chrome's own needs no key.
+- **Change your mind while it works.** Write another message, and your agent [takes it in](#redirect-it-while-it-works) without starting over. What is just being written to a
+  board is always finished first.
+- **Use it from your own agent.** Claude Code, Codex, Cursor, Grok Build and VS Code get its tools [over MCP](#in-your-own-agent-over-mcp), with the page or without it.
 - **Take over any time.** You see every step, and the buttons on the page do the same things by hand.
 
 **Hardwire is an alpha.** The [status table](docs/ARCHITECTURE.md#status) separates tests on real boards from runs in the simulator. Other things may break, and feedback is welcome so we
 can fix all the broken shit: [open an issue](https://github.com/Keven-Crick/hardwire/issues), or @ me on X, [@keven_ink](https://x.com/keven_ink), best with a
 screenshot.
-
-[Install](#install) · [What you need](#what-you-need) · [Boards](#boards) · [Examples](examples/README.md) · [How it works](docs/ARCHITECTURE.md)
 
 ## Build from what you own
 
@@ -37,6 +44,11 @@ drawers. The build guide marks the parts that you have, and what is missing beco
 
 It reads PDF, Excel, Numbers, Word, CSV, web pages, mails and text, also without an agent: drop a file on the Explorer and tick what is right. Photos and scans
 need an agent that can see. You can search your parts (`oled i2c`, `box 3`), print them, or save them as CSV, Markdown or a web page.
+
+**How large is it?** Your agent looks that up before it asks you to measure: on product pages, in datasheets, and in the drawings among the pictures. It keeps each size with the part and
+says where it is from. Of two that contradict each other, both stay. If a shop lets no programs in, it tells you so.
+
+And if nobody says, the grid button in the Explorer opens a work mat to print on A4 or US Letter. Lay the part on it, and its rough size is in the photo.
 
 Try it with the pile of files in [examples/what-i-own](examples/what-i-own).
 
@@ -66,20 +78,32 @@ them hang properly." Grok saw that its frown "reads as a tiny smile", and redrew
 
 All four programs and their wiring plans are in [examples/thirsty-plant](examples/thirsty-plant).
 
+## Causal Logic Analyzer
+
+The display stays dark, and the program doesn't complain. *Logic*, above a virtual board, shows what happens on the wires, and which line of your code is behind it:
+
+![The Logic panel of a virtual XIAO ESP32-S3 with both wires of an I2C bus. After a sensor has answered, address 0x3D is called again and again, each time in red: "0x3D WRITE NACK, src/telemetry.cpp:28". The list below begins with "0x3D WRITE NACK, 12 times, src/telemetry.cpp:28 via i2c_ll.h:640", and the last line says "Error from src/telemetry.cpp:28 via i2c_ll.h:640".](docs/causal-logic.png)
+
+This is a real program that Hardwire has built and flashed to a virtual XIAO ESP32-S3. The sensor answers. Then the program calls `0x3D` twelve times, and nobody is there. What touched the wires is
+line 640 of `i2c_ll.h`, deep inside Espressif's driver. So Hardwire follows the calls back to the line of the project that led there, `src/telemetry.cpp:28`. It says `oled.display();`, and in the
+wiring plan that display is at `0x3C`.
+
+- **What it reads:** I2C, SPI, serial or PWM from up to eight pins, for up to two seconds, also several channels of 20 kHz PWM at once. Zoom in, measure the time between two clicks, and save it all as
+  a `.vcd` file for a waveform viewer.
+- **From the wire to the source:** if the program was built with its `.elf` file, what it did on the bus leads to a function and a line, such as a call that got a NACK. That works on the Uno, Nano and
+  Mega, the ESP32, S3, C3 and C6, the Pico and Pico 2. On the CH32X035 it works for pins that the program moves itself, because its I2C, SPI and serial units aren't in there yet.
+- **Back to your own line:** on all of these except the Uno, Nano and Mega and the RISC-V cores of the Pico 2. If an interrupt or a library's own task did it, Hardwire says that no line of yours is
+  known instead of guessing one. Why the part didn't answer stays for you or your agent to find out.
+- **Your agent has it, too,** for example to see whether a sensor answers and which line wrote to it. With `vcd: true` or a relative `.vcd` path it saves the raw edges in your project folder.
+
+It listens to virtual boards, not to real pins. The idea of jumping from an I2C NACK to the source line came from [jumperwire.dev](https://jumperwire.dev) by [@ullnorse](https://x.com/ullnorse), thanks!
+
 ## Install
 
-macOS and Linux:
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), on macOS, Linux and Windows:
 
 ```sh
-curl -LsSf https://raw.githubusercontent.com/Keven-Crick/hardwire/main/install.sh | sh
-```
-
-If there is no `curl`, as on a new Ubuntu: `wget -qO- https://raw.githubusercontent.com/Keven-Crick/hardwire/main/install.sh | sh`
-
-Windows, in PowerShell:
-
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/Keven-Crick/hardwire/main/install.ps1 | iex"
+uv tool install https://github.com/Keven-Crick/hardwire/archive/refs/heads/main.tar.gz
 ```
 
 Open a new terminal and start it. It opens in your browser.
@@ -88,18 +112,47 @@ Open a new terminal and start it. It opens in your browser.
 hardwire
 ```
 
+If the terminal doesn't find it, run `uv tool update-shell` once and open another one.
+
+**You don't have uv?** Then download the install script, look at it if you like, and run it. It gets uv first, which also brings a Python that is new enough.
+
+macOS and Linux:
+
+```sh
+curl -LsSfO https://raw.githubusercontent.com/Keven-Crick/hardwire/main/install.sh
+sh install.sh
+```
+
+If there is no `curl`, as on a new Ubuntu, get it with `wget https://raw.githubusercontent.com/Keven-Crick/hardwire/main/install.sh`
+
+Windows, in PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/Keven-Crick/hardwire/main/install.ps1 -OutFile install.ps1 -UseBasicParsing
+powershell -ExecutionPolicy ByPass -File install.ps1
+```
+
 Everything goes into your home folder, without `sudo`. When there is a newer version, a button in the page installs it, and so does `hardwire update` in a
 terminal. `uv tool uninstall hardwire` removes it, and your chats and settings stay in `~/.hardwire`.
 
-With Python 3.11 or later you can also run it from a copy of this repository, without installing anything: `python3 -m hardwire`. On Windows, USB ports then
-need `python -m pip install pyserial`.
+### Or run it from a copy
+
+With Python 3.11 or later, there is nothing to install:
+
+```sh
+git clone https://github.com/Keven-Crick/hardwire.git
+cd hardwire
+python3 -m hardwire
+```
+
+On Windows, write `python` instead of `python3`. USB ports need `python -m pip install pyserial` there.
 
 ### Or from the tray, on Linux
 
 If you'd rather click, get the `.AppImage` from the [latest release](https://github.com/Keven-Crick/hardwire/releases/latest): `amd64` for a PC, `aarch64` for ARM.
-Allow it to run with `chmod +x`, and open it. Its icon in the tray installs Hardwire, starts it, opens it in your browser and keeps it up to date.
+To check the download, get `SHA256SUMS` from there, too, and run `sha256sum -c --ignore-missing SHA256SUMS`. Allow it to run with `chmod +x`, and open it. Its icon in the tray installs Hardwire, starts it, opens it in your browser and keeps it up to date.
 
-This app is for Linux only. On macOS and Windows, use the command above. Its source is in [tray/](tray).
+This app is for Linux only. On macOS and Windows, use one of the other ways. Its source is in [tray/](tray).
 
 ### Or let an agent do it
 
@@ -115,6 +168,17 @@ Read https://raw.githubusercontent.com/Keven-Crick/hardwire/main/SETUP_WITH_AGEN
 Log in from your own computer with `ssh -L 8765:127.0.0.1:8765 user@pi`, start `hardwire --no-open` there, and open the link that it prints in the browser on your own
 computer. The port has to be the same on both sides, because Hardwire checks the `Host` header and answers only to its own address. If 8765 is taken, choose another
 one for both: `ssh -L 8770:127.0.0.1:8770 user@pi` and `hardwire --no-open --port 8770`.
+
+### In your own agent, over MCP
+
+Do you already work in Claude Code, Codex, Cursor, Grok Build or VS Code? `hardwire mcp` gives Hardwire's tools to the agent there:
+
+```sh
+claude mcp add hardwire -- hardwire mcp
+```
+
+It builds, flashes, reads and debugs your boards, plans the wiring, and gets pictures of the wiring, of 3D models and of your parts to look at. No page has to be open. If one is, it shows
+what the agent does. For boards on another computer: `claude mcp add bench -- ssh bench hardwire mcp`. [docs/MCP.md](docs/MCP.md) has the setup for each program, and for HTTP with a token.
 
 ### What to ask for
 
@@ -168,7 +232,8 @@ a Mac with Apple silicon, the compiler for the Uno, Nano and Mega also needs App
 - **[REA](https://github.com/morluto/rea),** to take firmware apart: partitions, registers, symbols, and with a decompiler such as Ghidra also readable code. Install it
   with `npm i -g rea-agents`. Its tools can read any file that you can read, and you can turn it off in Settings.
 - **For a stand, a wall mount or a custom case**, try [Sculta](https://github.com/wrong-nebula/sculta). It's a small download and `sculta-mcp` works even without a terminal.
-  With a terminal your agent can also use [build123d](https://github.com/gumyr/build123d) through uv or [OpenSCAD](https://openscad.org). For a fitted box, just open Enclosure in the 3D view. No install needed.
+  With a terminal your agent can also use [build123d](https://github.com/gumyr/build123d) through uv or [OpenSCAD](https://openscad.org). For a fitted box, just open Enclosure in the 3D view,
+  or ask your agent for it: it can look at the box, check it and save it. No install needed.
 - **Have a model of your part?** Drop a binary or ASCII STL in the project folder and add `"model": "part.stl"` to the part in `wiring.json`. Use millimetres with Z up.
   The 3D view shows it at actual size and Enclosure leaves room for it. Try open CAD from Adafruit (MIT), M5Stack (MIT), Waveshare (Apache-2.0) or community STEP/STL
   libraries. Check the licence of the file you choose and verify critical dimensions with calipers before printing.
@@ -199,7 +264,7 @@ You also need a USB cable that carries data (not a charge-only cable). For a pla
 |---|---|---|
 | Arduino Uno, Nano, Mega | yes | in the page, with screens, buttons, LEDs and sensors |
 | Raspberry Pi Pico, Pico 2, Pico W, Pico 2 W; XIAO RP2040 and RP2350, Waveshare RP2040-Zero, Adafruit Feather RP2040 | yes | in the page, with screens, buttons, LEDs, sensors, loudspeaker and microphone; no Wi-Fi and no Bluetooth |
-| ESP32-S3, C3 (including ESP32-C3 SuperMini) | yes | in the page, with screens, buttons, LEDs, sensors, VL53L0X laser distance sensor, DRV8833 motor driver, N20 DC motors, loudspeaker, microphone and [Wi-Fi inside the page](#wi-fi-a-logic-analyzer-and-kicad); no Bluetooth |
+| ESP32-S3, C3 (including ESP32-C3 SuperMini) | yes | in the page, with screens, buttons, LEDs, sensors, VL53L0X laser distance sensor, DRV8833 motor driver, N20 DC motors, loudspeaker, microphone and [Wi-Fi inside the page](#wi-fi-without-a-radio); no Bluetooth |
 | ESP32-C6 (DevKitC-1, XIAO ESP32-C6, Waveshare C6 LCD 1.47) | yes | in the page, with screens, buttons, LEDs, sensors, native USB serial, MNA analog circuits and logic analyzer; no Wi-Fi, Bluetooth, Thread, Zigbee, I2S or MCPWM |
 | ESP32 | yes | in the page, with screens, buttons, LEDs, sensors and Wi-Fi inside the page; no sound and no Bluetooth |
 | XIAO CH32X035 | yes | in the page, with screens, buttons, LEDs and sensors; no USB, so its serial port is the one on D6 and D7 |
@@ -214,7 +279,7 @@ Waveshare.
 
 ### Virtual boards with built-in screens
 
-Twelve of those boards run right in the browser page with their built-in display and onboard controls wired up out of the box (no `wiring.json` needed):
+Thirteen of those boards run right in the browser page with their built-in display and onboard controls wired up out of the box (no `wiring.json` needed):
 
 | Board | Virtual device | Built-in display | Onboard interactive parts |
 |---|---|---|---|
@@ -230,14 +295,14 @@ Twelve of those boards run right in the browser page with their built-in display
 | **Waveshare ESP32-S3-Touch-AMOLED-1.43** | `sim:waveshare-s3-amoled-1-43` | CO5300 466x466 round (QSPI) | FT3168 touch panel, BOOT button |
 | **Waveshare ESP32-S3-Touch-AMOLED-2.41** | `sim:waveshare-s3-amoled-2-41` | RM690B0 450x600 (QSPI) | FT6336 touch panel, TCA9554 display power, BOOT button |
 | **Waveshare ESP32-C6-LCD-1.47** | `sim:waveshare-c6-lcd-1-47` | ST7789 172x320 (SPI) | WS2812 RGB LED, BOOT button |
+| **Hosyond ES3C35P** | `sim:hosyond-es3c35p` | ST77922 320x480 (QSPI) | Touch panel of the ST77922 (0x55, by polling), loudspeaker, microphone, WS2812 RGB LED, BOOT button (the ES8311 at 0x18 only answers; touch interrupt, TE, battery and SD not simulated) |
 
-**Real hardware:** “yes” above means Hardwire has a way to work with the board. Here's what has actually run:
+**Real hardware:** “yes” above means Hardwire has a way to work with the board. Here's what has actually run: six boards of five models, with both kinds of processor that
+ESP32 chips have, Xtensa and RISC-V. All of that was on Linux. A real board on macOS or Windows is still to be tried.
 
 | Evidence | Boards | What we tried |
 |---|---|---|
-| Physically verified with Hardwire | Waveshare ESP32-S3-Touch-AMOLED-1.8 and AITRIP ESP32-WROOM-32 | Full flash dump, flash, serial monitor, reset, crash backtrace diagnosis and repair, closed-loop virtual I2C NACK diagnosis to physical flash (Waveshare), and full byte-identical restore. |
-| Physically verified with a separate uploader | Seeed Studio XIAO ESP32-S3 and an ESP32-C3 development board | Hardwire built the sketch. We flashed it with esptool, read a heartbeat every second over USB and put the original programs back. |
-| Physically verified separately | Hosyond ES3C35P | A display program reported transfers to the screen and replies from the touch controller. No visual check or finger tap. |
+| Physically verified with Hardwire | Waveshare ESP32-S3-Touch-AMOLED-1.8, AITRIP ESP32-WROOM-32, Seeed Studio XIAO ESP32-S3 (two of them), Hosyond ES3C35P and an ESP32-C3 development board | Full flash dump, flash, serial monitor, reset, crash diagnosis down to the line of code, repair of the crashed program (Waveshare, AITRIP), closed-loop virtual I2C NACK diagnosis to physical flash (Waveshare), halting, stepping and reading memory with `debug` (XIAO, Hosyond, ESP32-C3), and full byte-identical restore. |
 | Virtual | For example, the Uno and Pico demos | They ran in the simulator. That doesn't test the USB cable or a real sensor. |
 
 See [the test details](docs/ARCHITECTURE.md#status) for settings and limits. [Tell me](https://github.com/Keven-Crick/hardwire/issues) how yours does.
@@ -246,22 +311,69 @@ See [the test details](docs/ARCHITECTURE.md#status) for settings and limits. [Te
 
 **Another chip or board?** Add a JSON file: see [Boards](docs/ARCHITECTURE.md#boards).
 
-## Wi-Fi, a logic analyzer and KiCad
+## What else it can do
 
-**Wi-Fi without a radio.** Open *Virtual Wi-Fi / Web Page* at the bottom right of the Virtual Screen, on an ESP32, S3 or C3. Type the name and the password of the network that are in your
+### The traps of real electronics
+
+A virtual board on which everything works doesn't prepare you for the one on your desk. So it trips over the same things:
+
+- **A pin that keeps the chip from starting.** If a button or a sensor holds GPIO0 low while an ESP32 starts, it waits for a download instead of running your program. With GPIO12 high, the first ESP32
+  gets nothing from its flash, and Hardwire says which pin was wrong.
+- **Missing pull-ups.** An I2C bus needs them here, too. Hardwire tells apart whether nothing pulls the wires up, only the weak pull-ups in the chip do, or somebody holds a wire low, and says which
+  resistors to add.
+- **A motor on a weak supply.** When it starts, the voltage goes down, and that can restart the board. How far it goes down is an estimate, and is marked as one. Nobody knows what your DC motor takes, so
+  there it only says that the supply sags.
+- **Battery life** is worked out only if the plan says what every part draws. If something is missing, Hardwire says what, instead of making up a number.
+
+### Voice calls
+
+The telephone in the message box calls the chat, hands-free or with the space bar held. With a key from OpenAI, xAI, Google or Qwen, a live voice takes the call. It gives the work to your agent and tells
+you what came of it. Without a key, Chrome's own speech recognition listens, and its voice reads the answers aloud. Talk over it, and it falls silent.
+
+Who talks and who works are two choices in Settings, so any voice goes with any of the 14 agents. There is one exception: a live voice also gets the last part of the chat. So a model on your
+own computer keeps to its own voice or the browser's until you pick another one. The telephone names who will hear you before you press it.
+
+**Tried so far,** on Linux and with a synthetic voice speaking: Grok Voice, Gemini Live and OpenAI's `gpt-realtime-2.1-mini` with real keys, and Chrome without one. **Not yet:** a real microphone beside
+real loudspeakers, where a voice can hear itself, the larger `gpt-realtime-2.1` that calls with OpenAI use, Qwen with a real key, and other browsers.
+
+### Redirect it while it works
+
+Press Enter while your agent works, and it takes your message in at its next step and goes on from there, with all that it has done. That goes for API keys, models on your computer, Claude and Codex. Other
+agents get it when their turn ends.
+
+If it can't wait, *Send now* or Ctrl+Enter (Cmd+Enter on a Mac) stops what is running and sends your message at once. As long as a message waits, you can take it back. What is just being written to a board
+is never broken off.
+
+### A case that your agent checks
+
+*Enclosure*, below the 3D view, builds a case around your parts. Your agent can do that, too, and leave room for what isn't in the wiring plan: a battery, a loudspeaker, magnets, a button at the edge of a
+board, openings in the back. It looks at the case from all sides and cut open, and gets a list of what is wrong: parts in each other's way, a plug that doesn't get in, screws that don't suit their holes, a
+printer bed that is too small. Then it corrects that, and saves a `.3mf` or `.stl` file in your project.
+
+An open Hardwire page makes the case. That was tried on Linux, and in Chrome on a Mac with Apple silicon that had no Node.js. With Node.js 22.7 or later it works without the page, too, so far tried
+only on Linux. No case has been printed yet, so measure your parts first.
+
+### Fast games and smooth animation
+
+Ask for a game, and your agent finds a guide with code to build on: a race with curves and hills, a maze, tiles, sprites, tilt, buttons and sound. The picture goes to the display in bands, each while the
+next one is drawn. On a real ESP32-S3 without a display, that made 84 pictures a second with 240 x 240 pixels, and 58.7 with 368 x 448. Nobody has seen it on a real display yet.
+
+### Wi-Fi without a radio
+
+Open *Virtual Wi-Fi / Web Page* at the bottom right of the Virtual Screen, on an ESP32, S3 or C3. Type the name and the password of the network that are in your
 program, and press *Apply*. The board starts again and joins a network that exists only in the page, with an address, DNS and the time. *GET :80* shows the web page that your
 program serves. For a network that your program opens itself, choose *SoftAP*. ESP-NOW works, too, with a partner that sends back what it gets. There is no Internet in there, so
 make up a name and a password for the test.
 
-**A logic analyzer.** *Logic*, above a virtual board, records up to eight pins for up to two seconds, and reads I2C, SPI, serial or PWM from them (including steady multi-channel 20 kHz LEDC PWM across ESP32, C3, S3 and C6, plus ESP32-S3 MCPWM, auto-discovering DRV8833 PWM pins). Zoom in, measure the time between two
-clicks, and save it all as a `.vcd` file for a waveform viewer. When the program was built with its `.elf` file, bus events and NACKs on AVR, ESP32/C3/S3/C6 and Pico/Pico 2 (and CPU-driven GPIO transitions on CH32X035, which has no reconstructed hardware I2C/SPI/UART lanes yet) also point to the firmware function and source line that triggered them (the idea of jumping from an I2C NACK to the source line came from [jumperwire.dev](https://jumperwire.dev) by [@ullnorse](https://x.com/ullnorse), thanks!). Your agent can use it, too, for example to find out whether a sensor answers and which line wrote to it, or pass `vcd: true` (or a relative `.vcd` path) to save raw timestamped edges straight into your project folder.
+### KiCad
 
-**KiCad.** *Export KiCad* in the Build Guide saves your wiring as a schematic for KiCad 8 or 9, or as a netlist. It is a start for a circuit board of your own, not a finished one:
+*Export KiCad* in the Build Guide saves your wiring as a schematic for KiCad 8 or 9, or as a netlist. It is a start for a circuit board of your own, not a finished one:
 [docs/KICAD.md](docs/KICAD.md) says what to check first.
 
 ## Local-first & safety
 
-- **Only your own computer can reach it.** Hardwire listens on 127.0.0.1, so no other computer and no other web page can use it. Your API keys are in a file that only
+- **Only your own computer can reach it.** Hardwire listens on 127.0.0.1, so no other computer and no other web page can use it. The one exception is yours to make:
+  [`hardwire mcp --http --host`](docs/MCP.md#boards-on-another-computer), which doesn't start without a token of your own. Your API keys are in a file that only
   you can read, and your sign-ins stay in the programs they belong to.
 - **What can't be undone asks first.** Hardwire's own commands for erasing a board and burning its fuses ask you every time. An agent with a terminal can still
   run a flash tool directly under its own permission mode, and ordinary building, flashing and resetting don't ask, so unplug the boards you care about.
@@ -270,9 +382,12 @@ clicks, and save it all as a `.vcd` file for a waveform viewer. When the program
   rights.
 - **What you put into the chat goes to your agent's provider,** receipts and photos too, and free tiers may train on it. With a model on your own computer it stays
   there. A file that you drop on the Hardware Explorer is read on your own computer, too.
-- **You control the look-ups.** The names of your parts go to a few shops and to Wikipedia for pictures and datasheets, and once a day Hardwire asks GitHub for its latest
-  version. You can turn off both in Settings. It installs nothing until you press the button.
-- **The microphone** of your computer is on only while you have switched it on.
+- **You control the look-ups.** Part names go to a few shops, Wikipedia and GitHub for pictures, sizes, datasheets and CAD models, and product pages, datasheets, pictures
+  and files on GitHub are opened by their address. Once a day Hardwire also asks GitHub for its latest version. You can turn off both in Settings. It installs nothing until you
+  press the button.
+- **The microphone** of your computer is on only while you have switched it on, or during a call. Before you press the telephone, it names who will hear you: a provider, a server of your
+  own, or your browser, and Chrome and Edge send speech to their maker. A live voice also gets the last part of the chat. If your agent is a model on your own computer, a provider gets
+  that only if you have chosen its voice in Settings.
 
 More about that: [Protections](docs/ARCHITECTURE.md#protections).
 

@@ -241,6 +241,7 @@ There is no universal “best” security agent. Capability depends on task, tar
 | [Zen-AI-Pentest](https://github.com/SHAdd0WTAka/Zen-Ai-Pentest) | Framework | Multi-agent security testing framework; its tool integrations are privileged operations. |
 | [BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) | Authorized security agent | Active Apache-2.0 open-source platform maintained by BugTraceAI for authorized security testing with multi-agent orchestration, independent validation, evidence capture, and reporting. Review tool permissions, scope, and isolation before use. |
 | [OpenHack](https://github.com/openhackai/OpenHack) | Code security | Multi-agent source-code scanner and validation system. |
+| [CybeDefend](https://github.com/CybeDefend/cybedefend) | Coding-agent AppSec skill | Self-hosted AGPL-3.0-only skill. `/cybedefend` runs open-source scanners, then the coding agent maps entry points and writes each proven flaw as a failing test in the repository's own suite. Verdict is SHIP or NOT YET. The README shows a sped-up terminal run. Needs Docker Compose 2.24.4 or later, about 4 GB of memory, git and Node.js. Works with Claude Code, Codex, Cursor and other agents that read skills. |
 | [HexStrike AI](https://github.com/0x4m4/hexstrike-ai) | MCP toolkit for authorized testing | MCP server that exposes a broad catalog of offensive security tools to AI agents. Every tool invocation is privileged execution, so restrict it to an approved lab with an explicit tool allowlist. |
 | [Decepticon](https://github.com/BitterSecurity/Decepticon) | Red-team agent | Autonomous agent for red-team workflows. Execution and network effects require explicit authorization, isolation, and approval gates. |
 | [Darkmoon](https://github.com/ASCIT31/Dark-Moon) | Autonomous pentesting framework | Open-source multi-agent platform with specialist agents for web, API, cloud, and Active Directory testing. GPL-3.0; review permissions and isolation before any authorized engagement. |
@@ -410,7 +411,6 @@ Legal practice environments are a safe way to build offensive and defensive AI-s
 
 | Resource | Format | Description |
 |---|---|---|
-| [Crucible](https://app.dreadnode.io/) | AI security CTF platform | Dreadnode-hosted AI security challenge platform for prompt-injection and agent-security practice; login is required and new registrations are currently closed (checked 2026-12-06). |
 | [Agent Breaker (formerly Gandalf)](https://play.lakera.ai/agent-breaker) | Prompt-injection game | Interactive Lakera challenges for testing prompt-injection skills in a constrained environment. |
 | [Prompt Airlines](https://promptairlines.com/) | Gamified training | Scenario-based game from Dreadnode for practicing prompt-injection techniques in a controlled setting. |
 | [DreadGOAD](https://github.com/dreadnode/DreadGOAD) | Deliberately vulnerable lab | Active Directory lab configuration purpose-built for evaluating AI agents against a realistic corporate attack surface. |
@@ -496,7 +496,7 @@ The AI-security field moves faster than any curated list. These practitioner-mai
 |---|---|
 | [Embrace The Red](https://embracethered.com/) | Johann Rehberger's research blog on prompt injection, agentic attacks, and exfiltration techniques, with reproducible experiments. |
 | [Simon Willison's Weblog](https://simonwillison.net/) | Continuing analysis of LLM security incidents, prompt-injection research, and tool-use risks. |
-| [Dreadnode](https://dreadnode.io/) | Security-for-AI research team behind Crucible and open offensive tooling; blog, releases, and training material. |
+| [Dreadnode](https://dreadnode.io/) | Security-for-AI research team focused on offensive security tooling, evaluation infrastructure, and practitioner research. |
 | [Joseph Thacker](https://josephthacker.com/) | Bug hunter and AI-security practitioner sharing research, tooling, and conference talks on AI-assisted offense. |
 
 ### Phase 2 additions — New communities and recurring coverage
@@ -517,7 +517,7 @@ The AI-security field moves faster than any curated list. These practitioner-mai
 | Stage | Focus | Suggested starting resources | Outcome |
 |---|---|---|---|
 | 1. Foundations | Application security, ML concepts, threat modeling | [OWASP](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), [NIST](https://airc.nist.gov/airmf-resources/), [NCSC](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development), [ATT&CK](https://attack.mitre.org/)/[ATLAS](https://atlas.mitre.org/) | Vocabulary for risks, assets, controls, and evidence. |
-| 2. Secure AI applications | LLM, RAG, prompts, tools, and data flows | [OWASP GenAI](https://genai.owasp.org/), [Promptfoo](https://github.com/promptfoo/promptfoo), [Garak](https://github.com/NVIDIA/garak), [PyRIT](https://github.com/Azure/PyRIT), [Crucible](https://app.dreadnode.io/), [Agent Breaker (formerly Gandalf)](https://play.lakera.ai/agent-breaker) | A test plan for an AI application and integrations, tested in legal practice environments. |
+| 2. Secure AI applications | LLM, RAG, prompts, tools, and data flows | [OWASP GenAI](https://genai.owasp.org/), [Promptfoo](https://github.com/promptfoo/promptfoo), [Garak](https://github.com/NVIDIA/garak), [PyRIT](https://github.com/Azure/PyRIT), [Agent Breaker (formerly Gandalf)](https://play.lakera.ai/agent-breaker) | A test plan for an AI application and integrations, tested in legal practice environments. |
 | 3. Agents and MCP | Permissions, memory, tools, isolation, logs | [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28), [MCP guidance](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), [OWASP MCP](https://owasp.org/projects/mcp-top-10) | A least-privilege architecture and review checklist. |
 | 4. AI-assisted AppSec | Code analysis, fuzzing, validation, remediation | [Semgrep](https://github.com/semgrep/semgrep), [CodeQL](https://github.com/github/codeql), [OSS-Fuzz](https://github.com/google/oss-fuzz), [AIxCC](https://aicyberchallenge.com/) | Reproducible, reviewable findings. |
 | 5. Adaptation | RAG, SFT, PEFT, domain adaptation, safety | [Primus](https://arxiv.org/abs/2502.11191), [Foundation-Sec](https://huggingface.co/fdtn-ai/Foundation-Sec-8B), [DAP research](https://arxiv.org/html/2507.02964v1) | A documented retrieval-versus-tuning decision. |
@@ -528,7 +528,7 @@ The AI-security field moves faster than any curated list. These practitioner-mai
 
 | Resource | Type | Why it belongs here |
 |---|---|---|
-| [Introduction to Artificial Intelligence Security](https://inf.elte.hu/karidigitaliskonyvtar) | Open university-hosted textbook | ELTE Faculty Digital Library lists the 2025, 14.32 MB edition by Imre Lendák and Péter Kiss. Use for education and threat modeling. Keep practical testing inside owned systems, authorized assessments, or isolated labs. |
+| [Introduction to Artificial Intelligence Security](https://www.inf.elte.hu/dstore/document/327340/Lend%C3%A1k_Imre_Kiss_P%C3%A9ter_AISecBook.pdf) | Open university-hosted textbook | ELTE Faculty Digital Library lists the 2025, 14.32 MB edition by Imre Lendák and Péter Kiss. Use for education and threat modeling. Keep practical testing inside owned systems, authorized assessments, or isolated labs. |
 | [Stanford AI Security](https://online.stanford.edu/courses/xacs134-ai-security) | Professional course | Adds a university course focused on prompt injection, adversarial inputs, poisoning, extraction, RAG, agents, and verification. Use as structured education. Hands-on activity must remain in course environments, owned systems, or authorized scope. |
 
 ### Phase 2 additions — Additional books and courses

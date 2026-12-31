@@ -561,6 +561,8 @@ Conversation messages to send.
 **Yields** `string`\
 Successive text chunks of the reply.
 
+Throws if the API reports an error partway through the stream.
+
 ***
 
 ### `models(options?)`
@@ -611,7 +613,7 @@ Search keyword.
 [Request options](#request-options) for fetching the model list.
 
 **Returns** `Promise<string[]>`\
-Matching model IDs, ordered by similarity.
+The closest model ID, or every tied ID if several are equally close. Empty if no models are available.
 
 ***
 

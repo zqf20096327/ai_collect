@@ -10,6 +10,7 @@
   <a href="#install"><img alt="Linux and macOS" src="https://shieldcn.dev/badge/platform-Linux_%26_macOS.svg?size=xs&amp;variant=secondary"></a>
   <a href="https://blood-lang.org"><img alt="Written in Blood" src="https://shieldcn.dev/badge/written_in-Blood.svg?size=xs&amp;variant=secondary"></a>
   <a href="https://blood.so/project/galfrevn--typ0/?utm_source=github&amp;utm_medium=badge"><img alt="Listed on blood.so" src="https://blood.so/badges/galfrevn--typ0.svg"></a>
+  <a href="https://bloodpkg.org/pkg/galfrevn/typ0/"><img alt="BloodPkg" src="https://bloodpkg.org/badge/galfrevn/typ0.svg"></a>
 </p>
 
 <p align="center">
@@ -31,12 +32,6 @@ curl -fsSL https://typ0.sh/install.sh | sh
 
 On macOS and Linux, the [installer](tools/install.sh) verifies the download and installs to `~/.local/bin`. Make sure that directory is on your `PATH`. Run `typ0 upgrade` to update.
 
-Or use [Homebrew](https://github.com/galfrevn/homebrew-tap):
-
-```sh
-brew install galfrevn/tap/typ0
-```
-
 See [system requirements](site/public/install.md#check-the-target) or try a preview build for [Alpine Linux](tools/README.md#alpine-linux), [Android](tools/android/) or [Windows](tools/windows/).
 
 ## Quick start
@@ -57,6 +52,8 @@ With a key such as `OPENAI_API_KEY` in the environment, or with Ollama or LM Stu
 Use `/connect` to switch providers or run a local model with Ollama or LM Studio. With a ChatGPT subscription, run `typ0 login chatgpt` to sign in through your browser.
 
 ## Features
+
+![The 0.3 MB executable fits on a floppy disk.](.github/assets/features.webp)
 
 - **Explore a codebase.** Search files, trace how a feature works or ask a subagent to investigate a question.
 - **Compare fixes.** Give `race` a failing test. Agents work in separate copies of your project so you can review the first patch that passes.
@@ -103,6 +100,8 @@ Use `typ0 commit` to generate a commit message and commit staged changes. Run `t
 
 ## Benchmarks
 
+![First screen in 6.5 ms on macOS.](.github/assets/benchmarks.webp)
+
 We measured six terminal coding agents on macOS. Our v0.2.9 release was the smallest, reached the first screen fastest and used the least resident memory after two seconds.
 
 <details>
@@ -121,7 +120,18 @@ Time and memory are medians of 11 shuffled launches per agent on an Apple M3 Pro
 
 </details>
 
-[Explore the charts](https://typ0.sh/#bench) · [Reproduce the comparison](site/README.md#benchmarks) · [Raw data](site/bench/compare.json)
+[Explore the charts](https://typ0.sh/#bench) · [Reproduce the comparison](site/README.md#benchmarks) · [Raw data](site/bench/compare.json) · [Later build without Docker workloads](tools/terminal-bench/results/nightly.md#native-macos-startup)
+
+We recorded 630 attempts by five agents on [21 Terminal-Bench 2.1 tasks](tools/terminal-bench/results/nightly.md), with three passes per model. Build `dab5ae3` ran against Pi 1.12.0, OpenCode 2.7.0, fx 0.0.21 and Pikachu 1.1.2. The same task and pass had to be recorded for all five agents to count in the table.
+
+Across both models, typ0 passed 103 of 126 attempts (81.7%). OpenCode and Pikachu each passed 102. On the 118 attempts with [test reports for all five agents](tools/terminal-bench/results/nightly.md#verification), typ0 and Pikachu tied at 101/118.
+
+| Model | typ0 passes | Most successes | typ0 median | Fastest median | typ0 USD / success | Lowest USD / success |
+| --- | ---: | --- | ---: | --- | ---: | --- |
+| DeepSeek V4.1 Flash 1214 | 54/63 | typ0 (54/63) | 54.2 s | Pi (53.8 s) | $0.00660 | Pi ($0.00511) |
+| Muse Glimmer 1.5 | 49/63 | Pikachu (51/63) | 79.2 s | OpenCode (76.4 s) | $0.06123 | fx ($0.05770) |
+
+OpenRouter routed requests automatically. Medians use pairs timed for all five, including failures. Setup and verification are excluded. Estimated cost per success includes failed attempts on the 61 DeepSeek and 61 Muse pairs with usage recorded for all five agents. Missing verdicts count as failures. [Verifier and web tool sensitivity checks](tools/terminal-bench/results/nightly.md) · [Earlier three-task pilot](tools/terminal-bench/results/models.md) · [Earlier results](tools/terminal-bench/results/)
 
 ## Build from source
 

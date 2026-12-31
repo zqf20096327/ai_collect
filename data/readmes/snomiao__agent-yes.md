@@ -54,7 +54,7 @@ Like `ay <cli>`, `ay serve` runs the Rust daemon (`ayrs serve`) by default for t
 
 ### `ay` is a native program
 
-The command `ay` is the native binary of agent-yes, installed with the package's platform package (`agent-yes-<platform>-<arch>`). It answers `ay --version`, starts a plain `ay <cli> …` without starting bun on Linux and macOS, handles selected commands and hands the remaining arguments to JavaScript unchanged (see [front-door rules](docs/front-door.md)). On Windows every agent start is handed back. `agent-yes`, `cy` and the `<cli>-yes` commands stay JavaScript.
+The command `ay` is the native binary of agent-yes, installed with the package's platform package (`agent-yes-<platform>-<arch>`). It answers `ay --version` and the commands that look at the agents of this machine or steer them: `ls`, `ps`, `status`, `tail`, `cat`, `head`, `result`, `note`, `msgs`, `key`, `select`, `stop`, `exit`, `restart`, `kill`, `notify`, `todo`, `usage`, `hist`, `whoami` and `help`. On Linux and macOS it also starts a plain `ay <cli> …` without starting bun. Every other command line it hands, unchanged, to the JavaScript: other commands such as `spawn` and `attach`, most `send`s, other machines, and what only the JavaScript can do, such as an unusual option (the rules are in [docs/front-door.md](docs/front-door.md)). On Windows every agent start is handed back. `agent-yes`, `cy` and the `<cli>-yes` commands stay JavaScript.
 
 On macOS and dynamically linked Linux builds, `ay mod add NAME FILE` registers a trusted local library as `ay NAME`. Native code runs with your permissions. See [local command modules](docs/command-modules.md) for the ABI, supported builds, updates and rollback.
 
@@ -415,6 +415,34 @@ ay claude "optimize performance"
 ay --timeout 60s claude "run all tests and commit current changes"
 ```
 
+### Local login profiles
+
+The native Rust launcher can select a login for one terminal while keeping local conversation history available across logins. Put `--profile` before the CLI name. **Resuming a thread can send its context to the selected account.** Choose the account accordingly.
+
+```bash
+ay mod run profile login claude work
+ay mod run profile status claude work
+ay --profile=work claude --resume
+
+ay mod run profile login agy work
+ay --profile=work agy --conversation THREAD_ID
+
+ay auth profiles codex login work
+ay --profile=work codex resume
+```
+
+Claude Code and Antigravity sign in through their own CLI. Use a separate alias per login. Aliases use up to 48 ASCII letters, digits, underscores or hyphens and start with a letter or digit. The launcher creates private directories in `~/.agent-yes-profiles/<cli>/<alias>`. It never imports logins from another account manager.
+
+| CLI | Per-launch environment | Shared local data |
+| --- | --- | --- |
+| Claude Code | `CLAUDE_CONFIG_DIR` | `~/.claude/projects` and `history.jsonl` |
+| Antigravity (Unix) | Child `HOME` and `--no-server` | Conversations, summaries, annotations, brain, media and prompt history under `~/.gemini/antigravity-cli` |
+| Codex | Registered `CODEX_HOME` | Local sessions, archives, titles and writer locks |
+
+Antigravity tools inherit the profile home. Paths such as `~/.ssh` and `~/.gitconfig` resolve there too. The profile directories require symlink support. A conflicting history path stops setup. Concurrent edits to the same conversation are subject to each CLI's locking rules.
+
+The [four bundled modules](docs/command-modules.md#local-profile-modules) are enabled by default. Run `ay mod rm profile-agy` to disable only Antigravity profiles or `ay mod rm profile` to block local named launches. Use `ay mod add` with the same name to restore functionality. These controls leave existing links and live terminals alone.
+
 ### Codex authentication profiles and Cloud terminals
 
 The Rust runner includes `codex-cloud` by default. It needs a signed-in Codex CLI with Cloud access. It works without browser automation or additional modules. Running `ay codex-cloud` opens a terminal. In a second terminal use the full local relay ID shown by `ls`.
@@ -431,10 +459,14 @@ ay codex-cloud attach RELAY_ID
 
 Use `ay mod rm codex-cloud` to disable future launches for this user, including after upgrades. Running relays stay open. Use `ay mod add codex-cloud` to restore the bundled command offline. [Local builds and overrides](docs/command-modules.md#bundled-codex-cloud) are optional.
 
-Choose a short alias that is safe to display in the console. Each profile refers to a Codex home. Codex manages credentials there. Register a current login, point at another signed-in home, or sign in to a new one.
+On macOS and Linux, when the selected Codex home has an app-server control socket, ay starts local interactive Codex with `--no-daemon`. This keeps tools under the wrapper so `ay whoami` and `ay send` can identify the sender from its process ancestry. Each terminal may use more memory. Use `AY_CODEX_SHARED_DAEMON=1 ay codex` to keep the shared server or if your Codex version lacks this flag. Tools launched by a shared server can appear as `UNVERIFIED-SENDER`. Running terminals keep their current behavior.
+
+Use `ay -c codex` to resume. After the CLI name, Codex owns `-c` and expects a configuration value, as in `ay codex -c model=example`.
+
+Run `ay auth profiles codex save`, `ay auth profiles codex add` or `ay auth profiles codex add --current` to register the current Codex home under its verified email. Use `list --show-email` to see the name. The console and default listings use a generated alias. You can also use `save work` to choose a short alias. API keys require an explicit alias. Saving keeps a reference to the signed-in home, so use a separate home for each independent login.
 
 ```bash
-ay auth profiles codex add work --current
+ay auth profiles codex save work
 ay auth profiles codex add lab --home /path/to/signed-in-codex-home
 ay auth profiles codex add team
 ay auth profiles codex list
@@ -446,7 +478,7 @@ ay auth profiles codex switch --reset
 ay auth profiles codex remove research
 ```
 
-Add without a home creates a dedicated directory under `~/.codex-profiles/`. List and show hide email addresses unless you request `--show-email`. Usage reports available quota windows from Codex. Switch changes the default for future `ay codex` and `ay codex-cloud` launches. Reset restores the inherited login. Removing a registration preserves its login files and clears the default if necessary. The local registry lives at `~/.config/agent-yes/codex-profiles.json`. Keep it private.
+Use `ay auth profiles codex login [ALIAS]` to sign in to a new home. For device code login, run `ay auth profiles codex login --device-auth` or `ay auth profiles codex login work --device-auth`. The verified email is the default name. Adding a named profile without a login source creates a dedicated directory under `~/.codex-profiles/`. List and show hide email addresses unless you request `--show-email`. Usage reports available quota windows from Codex. Switch changes the default for future `ay codex` and `ay codex-cloud` launches. Reset restores the inherited login. Removing a registration preserves its login files and clears the default if necessary. The local registry lives at `~/.config/agent-yes/codex-profiles.json`. Keep it private.
 
 ```bash
 ay --profile=work codex --profile=review
@@ -460,6 +492,10 @@ ay --profile=lab codex-cloud resume CLOUD_THREAD_ID
 ```
 
 In the first example, `work` selects the ay login and `review` selects the Codex configuration inside that login's home. To use only the native configuration, run `ay codex --profile=review`.
+
+Local Codex profiles share the thread history in `~/.codex`. Run `ay --profile=work codex resume` to open the picker or `ay --profile=work codex resume THREAD_ID` to continue a local thread with that login. Continuing a thread can send its context to the selected account. Cloud threads remain account-specific.
+
+On the first local launch with each profile, ay links its `sessions`, `archived_sessions` and `thread-writer-locks` directories to the default home. Existing session files are hard-linked into the shared directories. The launcher merges newer titles into the shared session index and links the index and its lock. This requires the same filesystem and permission to create symlinks. The previous directories remain under `.ay-original-*` in the profile home. They can share file contents with the live history. Resolve any conflicting files before retrying. Credentials, settings and SQLite databases stay in the profile home.
 
 #### API keys for local Codex
 

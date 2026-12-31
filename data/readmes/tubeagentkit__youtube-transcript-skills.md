@@ -42,6 +42,22 @@ Older setups (ClawdBot/Moltbot) can use the ClawHub CLI instead: `npx clawhub@la
 
 **Agensi marketplace:** also listed at [agensi.io](https://www.agensi.io/skills/youtube-transcript-transcripts-search-channel-data) (free).
 
+**Gemini CLI (as an extension):**
+
+```bash
+gemini extensions install https://github.com/tubeagentkit/youtube-transcript-skills
+```
+
+This also installs the [Kling AI skill](#joint-skill-with-kling-ai). To sign in through your browser instead of using an API key, install our [MCP extension](https://github.com/tubeagentkit/youtube-mcp#quick-install). Pick one of the two.
+
+**Google Antigravity (as a plugin):**
+
+```bash
+agy plugin install https://github.com/tubeagentkit/youtube-transcript-skills
+```
+
+This also installs the [Kling AI skill](#joint-skill-with-kling-ai).
+
 **Manual (git clone):**
 
 ```bash
@@ -122,6 +138,19 @@ Just install and ask. No config, no code — talk to your agent in plain English
 | **Research a topic** | "Find and summarize the top 5 videos about quantum computing" |
 | **Bulk transcripts** | "Get transcripts for every video in this playlist" |
 
+### A daily digest of the channels you follow
+
+The Claude app can run a prompt on a schedule through the [connector](#claude-app-nothing-to-install). In Claude, click **Scheduled** in the left sidebar, then **New** and **Set up manually**. Paste this under **Instructions** with your own channels, keep **Daily**, pick a time and click **Create**:
+
+```text
+Use GetYouTubeTranscript. List the newest videos from @TED, @veritasium
+and @3blue1brown. For each one published in the past 24 hours, get the
+transcript and write three bullet points with timestamps and a link to
+the video. If there is nothing new, say so in one line.
+```
+
+Scheduled tasks use connectors without asking you each time. Only a tool you set to always need approval can pause a run or be left out of it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
+
 ---
 
 ## Getting an API Key: No Browser Required
@@ -132,9 +161,9 @@ Ask your agent for a transcript with no key configured, and it will:
 2. Send that email to `getyoutubetranscript.com`, which creates the account (or signs you in) and emails you a 6-digit code.
 3. Once you give it the code, it gets an API key, checks it, and saves it to `~/.config/getyoutubetranscript/api_key` (readable only by you). The key is never printed in the chat.
 
-Can't get the code (no access to that inbox, or it never arrives)? Sign up at [getyoutubetranscript.com/dashboard](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) and paste the key to your agent instead.
+Can't get the code (no access to that inbox, or it never arrives)? Sign up at [getyoutubetranscript.com/dashboard](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) to create a key. Then run `scripts/save_key.sh` from the skill's folder in your own terminal and paste the key at the hidden prompt. Don't paste a key into the chat.
 
-The key file is the only thing the skill writes. It only touches your shell profile if you ask it to and say yes to the exact line it will add (`scripts/save_key.sh --profile`). See [`skills/youtube-transcript/SKILL.md`](skills/youtube-transcript/SKILL.md) for the exact flow, including the two API calls involved (`POST /api/v1/signup`, `POST /api/v1/signup/verify`).
+The key file is the only file the skill keeps on disk. It doesn't touch your shell profile, and it replaces a key you already saved only when you agree (`--replace`). See [`skills/youtube-transcript/SKILL.md`](skills/youtube-transcript/SKILL.md) for the exact flow, including the two API calls involved (`POST /api/v1/signup`, `POST /api/v1/signup/verify`).
 
 ---
 

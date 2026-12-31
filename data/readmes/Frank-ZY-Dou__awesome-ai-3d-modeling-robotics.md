@@ -26,7 +26,7 @@ Have a project, benchmark result or correction? [Read the submission guide](CONT
   - [Product design and prototypes](#product-design-and-prototypes)
   - [BIM drafting](#bim-drafting)
   - [Engineering simulation (CAE)](#engineering-simulation-cae)
-- [Robot Control](#robot-control) (174 cases)
+- [Robot Control](#robot-control) (175 cases)
   - [Manipulation evaluations](#manipulation-evaluations)
   - [Skydive and screen-based control](#skydive-and-screen-based-control)
   - [Personal arms and unseen robots](#personal-arms-and-unseen-robots)

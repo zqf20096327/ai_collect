@@ -22,43 +22,43 @@
 
 <details><summary>Click to list models</summary>
 
-- [**BAAI/bge-small-en-v1.5**](https://huggingface.co/BAAI/bge-small-en-v1.5) - Default
-- [**BAAI/bge-base-en-v1.5**](https://huggingface.co/BAAI/bge-base-en-v1.5)
-- [**BAAI/bge-large-en-v1.5**](https://huggingface.co/BAAI/bge-large-en-v1.5)
-- [**BAAI/bge-small-zh-v1.5**](https://huggingface.co/BAAI/bge-small-zh-v1.5)
-- [**BAAI/bge-large-zh-v1.5**](https://huggingface.co/BAAI/bge-large-zh-v1.5)
-- [**BAAI/bge-m3**](https://huggingface.co/BAAI/bge-m3)
-- [**sentence-transformers/all-MiniLM-L6-v2**](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
-- [**sentence-transformers/all-MiniLM-L12-v2**](https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2)
-- [**sentence-transformers/all-mpnet-base-v2**](https://huggingface.co/sentence-transformers/all-mpnet-base-v2)
-- [**sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2**](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
-- [**sentence-transformers/paraphrase-multilingual-mpnet-base-v2**](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
-- [**nomic-ai/nomic-embed-text-v1**](https://huggingface.co/nomic-ai/nomic-embed-text-v1)
-- [**nomic-ai/nomic-embed-text-v1.5**](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5) - pairs with `nomic-embed-vision-v1.5` for image-to-text search
-- [**intfloat/multilingual-e5-small**](https://huggingface.co/intfloat/multilingual-e5-small)
-- [**intfloat/multilingual-e5-base**](https://huggingface.co/intfloat/multilingual-e5-base)
-- [**intfloat/multilingual-e5-large**](https://huggingface.co/intfloat/multilingual-e5-large)
-- [**mixedbread-ai/mxbai-embed-large-v1**](https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1) - also available on the candle backend with the `bert-text` feature
-- [**Alibaba-NLP/gte-base-en-v1.5**](https://huggingface.co/Alibaba-NLP/gte-base-en-v1.5)
-- [**Alibaba-NLP/gte-large-en-v1.5**](https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5)
-- [**lightonai/ModernBERT-embed-large**](https://huggingface.co/lightonai/modernbert-embed-large)
-- [**Qdrant/clip-ViT-B-32-text**](https://huggingface.co/Qdrant/clip-ViT-B-32-text) - pairs with `clip-ViT-B-32-vision` for image-to-text search
-- [**jinaai/jina-embeddings-v2-base-code**](https://huggingface.co/jinaai/jina-embeddings-v2-base-code)
-- [**jinaai/jina-embeddings-v2-base-en**](https://huggingface.co/jinaai/jina-embeddings-v2-base-en)
-- [**google/embeddinggemma-300m**](https://huggingface.co/google/embeddinggemma-300m)
+- [**BAAI/bge-small-en-v1.5**](https://huggingface.co/BAAI/bge-small-en-v1.5) `EmbeddingModel::BGESmallENV15` - Default
+- [**BAAI/bge-base-en-v1.5**](https://huggingface.co/BAAI/bge-base-en-v1.5) `EmbeddingModel::BGEBaseENV15`
+- [**BAAI/bge-large-en-v1.5**](https://huggingface.co/BAAI/bge-large-en-v1.5) `EmbeddingModel::BGELargeENV15`
+- [**BAAI/bge-small-zh-v1.5**](https://huggingface.co/BAAI/bge-small-zh-v1.5) `EmbeddingModel::BGESmallZHV15`
+- [**BAAI/bge-large-zh-v1.5**](https://huggingface.co/BAAI/bge-large-zh-v1.5) `EmbeddingModel::BGELargeZHV15`
+- [**BAAI/bge-m3**](https://huggingface.co/BAAI/bge-m3) `EmbeddingModel::BGEM3`
+- [**sentence-transformers/all-MiniLM-L6-v2**](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) `EmbeddingModel::AllMiniLML6V2`
+- [**sentence-transformers/all-MiniLM-L12-v2**](https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2) `EmbeddingModel::AllMiniLML12V2`
+- [**sentence-transformers/all-mpnet-base-v2**](https://huggingface.co/sentence-transformers/all-mpnet-base-v2) `EmbeddingModel::AllMpnetBaseV2`
+- [**sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2**](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) `EmbeddingModel::ParaphraseMLMiniLML12V2`
+- [**sentence-transformers/paraphrase-multilingual-mpnet-base-v2**](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2) `EmbeddingModel::ParaphraseMLMpnetBaseV2`
+- [**nomic-ai/nomic-embed-text-v1**](https://huggingface.co/nomic-ai/nomic-embed-text-v1) `EmbeddingModel::NomicEmbedTextV1`
+- [**nomic-ai/nomic-embed-text-v1.5**](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5) `EmbeddingModel::NomicEmbedTextV15` - pairs with `nomic-embed-vision-v1.5` for image-to-text search
+- [**intfloat/multilingual-e5-small**](https://huggingface.co/intfloat/multilingual-e5-small) `EmbeddingModel::MultilingualE5Small`
+- [**intfloat/multilingual-e5-base**](https://huggingface.co/intfloat/multilingual-e5-base) `EmbeddingModel::MultilingualE5Base`
+- [**intfloat/multilingual-e5-large**](https://huggingface.co/intfloat/multilingual-e5-large) `EmbeddingModel::MultilingualE5Large`
+- [**mixedbread-ai/mxbai-embed-large-v1**](https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1) `EmbeddingModel::MxbaiEmbedLargeV1` - also available on the candle backend with the `bert-text` feature
+- [**Alibaba-NLP/gte-base-en-v1.5**](https://huggingface.co/Alibaba-NLP/gte-base-en-v1.5) `EmbeddingModel::GTEBaseENV15`
+- [**Alibaba-NLP/gte-large-en-v1.5**](https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5) `EmbeddingModel::GTELargeENV15`
+- [**lightonai/ModernBERT-embed-large**](https://huggingface.co/lightonai/modernbert-embed-large) `EmbeddingModel::ModernBertEmbedLarge`
+- [**Qdrant/clip-ViT-B-32-text**](https://huggingface.co/Qdrant/clip-ViT-B-32-text) `EmbeddingModel::ClipVitB32` - pairs with `clip-ViT-B-32-vision` for image-to-text search
+- [**jinaai/jina-embeddings-v2-base-code**](https://huggingface.co/jinaai/jina-embeddings-v2-base-code) `EmbeddingModel::JinaEmbeddingsV2BaseCode`
+- [**jinaai/jina-embeddings-v2-base-en**](https://huggingface.co/jinaai/jina-embeddings-v2-base-en) `EmbeddingModel::JinaEmbeddingsV2BaseEN`
+- [**google/embeddinggemma-300m**](https://huggingface.co/google/embeddinggemma-300m) `EmbeddingModel::EmbeddingGemma300M`
 - [**nomic-ai/nomic-embed-text-v2-moe**](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe) - requires `nomic-v2-moe` feature (candle backend)
 - [**google/embeddinggemma-2**](https://huggingface.co/google/embeddinggemma-2) - requires `embeddinggemma-2` feature (candle backend)
 - [**Qwen/Qwen3-Embedding-0.6B**](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) - requires `qwen3` feature (candle backend)
 - [**Qwen/Qwen3-Embedding-4B**](https://huggingface.co/Qwen/Qwen3-Embedding-4B) - requires `qwen3` feature (candle backend)
 - [**Qwen/Qwen3-Embedding-8B**](https://huggingface.co/Qwen/Qwen3-Embedding-8B) - requires `qwen3` feature (candle backend)
 - [**Qwen/Qwen3-VL-Embedding-2B**](https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B) - requires `qwen3` feature (candle backend, multimodal via `Qwen3VLEmbedding`)
-- [**snowflake/snowflake-arctic-embed-xs**](https://huggingface.co/snowflake/snowflake-arctic-embed-xs)
-- [**snowflake/snowflake-arctic-embed-s**](https://huggingface.co/snowflake/snowflake-arctic-embed-s)
-- [**snowflake/snowflake-arctic-embed-m**](https://huggingface.co/snowflake/snowflake-arctic-embed-m)
-- [**snowflake/snowflake-arctic-embed-m-long**](https://huggingface.co/snowflake/snowflake-arctic-embed-m-long)
-- [**snowflake/snowflake-arctic-embed-l**](https://huggingface.co/snowflake/snowflake-arctic-embed-l)
+- [**snowflake/snowflake-arctic-embed-xs**](https://huggingface.co/snowflake/snowflake-arctic-embed-xs) `EmbeddingModel::SnowflakeArcticEmbedXS`
+- [**snowflake/snowflake-arctic-embed-s**](https://huggingface.co/snowflake/snowflake-arctic-embed-s) `EmbeddingModel::SnowflakeArcticEmbedS`
+- [**snowflake/snowflake-arctic-embed-m**](https://huggingface.co/snowflake/snowflake-arctic-embed-m) `EmbeddingModel::SnowflakeArcticEmbedM`
+- [**snowflake/snowflake-arctic-embed-m-long**](https://huggingface.co/snowflake/snowflake-arctic-embed-m-long) `EmbeddingModel::SnowflakeArcticEmbedMLong`
+- [**snowflake/snowflake-arctic-embed-l**](https://huggingface.co/snowflake/snowflake-arctic-embed-l) `EmbeddingModel::SnowflakeArcticEmbedL`
 
-Quantized versions are also available for several models above (append `Q` to the model enum variant, e.g., `EmbeddingModel::AllMiniLML6V2Q`). The `Q` variants of the English BGE v1.5 models and of paraphrase-multilingual-MiniLM-L12-v2 are half-precision (fp16) models. EmbeddingGemma additionally ships a 4-bit build as `EmbeddingModel::EmbeddingGemma300MQ4`.
+Quantized versions are also available for several models above (append `Q` to the model enum variant, e.g., `EmbeddingModel::AllMiniLML6V2Q`). The `Q` variants of the English BGE v1.5 models and of paraphrase-multilingual-MiniLM-L12-v2 are half-precision (fp16) models. They are half the download, but most CPUs have no fast fp16 math, so they run slower than the full models: on a 4-core x86 machine `BGEBaseENV15Q` took 22% longer on a batch of 500 texts and twice as long on a single query. EmbeddingGemma additionally ships a 4-bit build as `EmbeddingModel::EmbeddingGemma300MQ4`.
 
 </details>
 
@@ -66,9 +66,21 @@ Quantized versions are also available for several models above (append `Q` to th
 
 <details><summary>Click to list models</summary>
   
-- [**prithivida/Splade_PP_en_v1**](https://huggingface.co/prithivida/Splade_PP_en_v1) - Default
-- [**BAAI/bge-m3**](https://huggingface.co/BAAI/bge-m3)
-- [**opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte**](https://huggingface.co/Qdrant/opensearch-neural-sparse-encoding-doc-v3-gte) - [Inference-free](#inference-free-sparse-embeddings)
+- [**prithivida/Splade_PP_en_v1**](https://huggingface.co/prithivida/Splade_PP_en_v1) `SparseModel::SPLADEPPV1` - Default
+- [**BAAI/bge-m3**](https://huggingface.co/BAAI/bge-m3) `SparseModel::BGEM3`
+- [**opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte**](https://huggingface.co/Qdrant/opensearch-neural-sparse-encoding-doc-v3-gte) `SparseModel::OpenSearchNeuralSparseDocV3Gte` - [Inference-free](#inference-free-sparse-embeddings)
+
+</details>
+
+### Late Interaction (ColBERT)
+
+<details><summary>Click to list models</summary>
+
+- [**answerdotai/answerai-colbert-small-v1**](https://huggingface.co/answerdotai/answerai-colbert-small-v1) `LateInteractionModel::AnswerAIColbertSmallV1` - Default
+- [**colbert-ir/colbertv2.0**](https://huggingface.co/colbert-ir/colbertv2.0) `LateInteractionModel::ColbertV2`
+- [**mixedbread-ai/mxbai-edge-colbert-v0-17m**](https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-17m) `LateInteractionModel::MxbaiEdgeColbert17M`
+- [**lightonai/LateOn**](https://huggingface.co/lightonai/LateOn) `LateInteractionModel::LateOn`
+- [**lightonai/mLateOn**](https://huggingface.co/lightonai/mLateOn) `LateInteractionModel::MLateOn`
 
 </details>
 
@@ -76,11 +88,11 @@ Quantized versions are also available for several models above (append `Q` to th
 
 <details><summary>Click to list models</summary>
   
-- [**Qdrant/clip-ViT-B-32-vision**](https://huggingface.co/Qdrant/clip-ViT-B-32-vision) - Default
-- [**Qdrant/resnet50-onnx**](https://huggingface.co/Qdrant/resnet50-onnx)
-- [**Qdrant/Unicom-ViT-B-16**](https://huggingface.co/Qdrant/Unicom-ViT-B-16)
-- [**Qdrant/Unicom-ViT-B-32**](https://huggingface.co/Qdrant/Unicom-ViT-B-32)
-- [**nomic-ai/nomic-embed-vision-v1.5**](https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5)
+- [**Qdrant/clip-ViT-B-32-vision**](https://huggingface.co/Qdrant/clip-ViT-B-32-vision) `ImageEmbeddingModel::ClipVitB32` - Default
+- [**Qdrant/resnet50-onnx**](https://huggingface.co/Qdrant/resnet50-onnx) `ImageEmbeddingModel::Resnet50`
+- [**Qdrant/Unicom-ViT-B-16**](https://huggingface.co/Qdrant/Unicom-ViT-B-16) `ImageEmbeddingModel::UnicomVitB16`
+- [**Qdrant/Unicom-ViT-B-32**](https://huggingface.co/Qdrant/Unicom-ViT-B-32) `ImageEmbeddingModel::UnicomVitB32`
+- [**nomic-ai/nomic-embed-vision-v1.5**](https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5) `ImageEmbeddingModel::NomicEmbedVisionV15`
 
 </details>
 
@@ -88,10 +100,10 @@ Quantized versions are also available for several models above (append `Q` to th
 
 <details><summary>Click to list models</summary>
   
-- [**BAAI/bge-reranker-base**](https://huggingface.co/BAAI/bge-reranker-base) - Default
-- [**BAAI/bge-reranker-v2-m3**](https://huggingface.co/BAAI/bge-reranker-v2-m3)
-- [**jinaai/jina-reranker-v1-turbo-en**](https://huggingface.co/jinaai/jina-reranker-v1-turbo-en)
-- [**jinaai/jina-reranker-v2-base-multilingual**](https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual)
+- [**BAAI/bge-reranker-base**](https://huggingface.co/BAAI/bge-reranker-base) `RerankerModel::BGERerankerBase` - Default
+- [**BAAI/bge-reranker-v2-m3**](https://huggingface.co/BAAI/bge-reranker-v2-m3) `RerankerModel::BGERerankerV2M3`
+- [**jinaai/jina-reranker-v1-turbo-en**](https://huggingface.co/jinaai/jina-reranker-v1-turbo-en) `RerankerModel::JINARerankerV1TurboEn`
+- [**jinaai/jina-reranker-v2-base-multilingual**](https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual) `RerankerModel::JINARerankerV2BaseMultilingual`
 
 </details>
 
@@ -120,10 +132,10 @@ fastembed = "8"
 use fastembed::{TextEmbedding, TextInitOptions, EmbeddingModel};
 
 // With default options
-let mut model = TextEmbedding::try_new(Default::default())?;
+let model = TextEmbedding::try_new(Default::default())?;
 
 // With custom options
-let mut model = TextEmbedding::try_new(
+let model = TextEmbedding::try_new(
     TextInitOptions::new(EmbeddingModel::AllMiniLML6V2).with_show_download_progress(true).with_intra_threads(4),
 )?;
 
@@ -134,10 +146,35 @@ let documents = vec![
 ];
 
  // Generate embeddings with the default batch size, 256
- let embeddings = model.embed(documents, None)?;
+ let embeddings = model.embed(&documents, None)?;
 
  println!("Embeddings length: {}", embeddings.len()); // -> Embeddings length: 3
  println!("Embedding dimension: {}", embeddings[0].len()); // -> Embedding dimension: 384
+```
+
+Texts longer than `max_length` tokens (512 by default) are truncated. `token_counts` finds them, so you can chunk them before embedding:
+
+```rust
+let max_length = model.max_length().unwrap_or(usize::MAX);
+for (text, tokens) in documents.iter().zip(model.token_counts(&documents)?) {
+    if tokens > max_length {
+        println!("{text} has {tokens} tokens and will be truncated");
+    }
+}
+```
+
+nomic-embed-text-v1.5, mxbai-embed-large-v1 and EmbeddingGemma-300m can return shorter vectors (Matryoshka), which take less space in a vector database:
+
+```rust
+let mut model = TextEmbedding::try_new(TextInitOptions::new(EmbeddingModel::NomicEmbedTextV15))?
+    .with_output_dim(256)?;
+```
+
+Many retrieval models expect a prompt before queries and documents, like `query: ` and `passage: ` for E5. `query_embed` and `passage_embed` add it for you:
+
+```rust
+let query = model.query_embed(["how much protein should a female eat"], None)?;
+let documents = model.passage_embed(documents, None)?;
 ```
 
 ### Sparse Text Embeddings
@@ -146,10 +183,10 @@ let documents = vec![
 use fastembed::{SparseEmbedding, SparseInitOptions, SparseModel, SparseTextEmbedding};
 
 // With default options
-let mut model = SparseTextEmbedding::try_new(Default::default())?;
+let model = SparseTextEmbedding::try_new(Default::default())?;
 
 // With custom options
-let mut model = SparseTextEmbedding::try_new(
+let model = SparseTextEmbedding::try_new(
     SparseInitOptions::new(SparseModel::SPLADEPPV1).with_show_download_progress(true),
 )?;
 
@@ -159,10 +196,29 @@ let documents = vec![
     "fastembed-rs is licensed under Apache 2.0"
 ];
 
-// Generate embeddings with the default batch size, 256.
-// This model emits one score per vocabulary entry per token.
-// So keep the batch size small for long documents.
+// Generate embeddings with the default batch size, 32.
+// This model emits one score per vocabulary entry per token,
+// so a large batch of long documents needs a lot of memory.
 let embeddings: Vec<SparseEmbedding> = model.embed(documents, None)?;
+```
+
+### Late Interaction Embeddings
+
+ColBERT models give one vector per token, for multivector search in Qdrant or for reranking with `max_sim`. Queries and documents are embedded differently, so use `query_embed` for queries and `embed` for documents.
+
+```rust
+use fastembed::{similarity::max_sim, LateInteractionTextEmbedding};
+
+let model = LateInteractionTextEmbedding::try_new(Default::default())?;
+
+let documents = vec!["Qdrant is a vector database, written in Rust", "ColBERT keeps one vector per token"];
+let document_vectors = model.embed(&documents, None)?;
+let query_vectors = model.query_embed(["which database is written in Rust?"], None)?;
+
+let scores: Vec<f32> = document_vectors
+    .iter()
+    .map(|document| max_sim(&query_vectors[0], document))
+    .collect();
 ```
 
 ### Image Embeddings
@@ -171,10 +227,10 @@ let embeddings: Vec<SparseEmbedding> = model.embed(documents, None)?;
 use fastembed::{ImageEmbedding, ImageInitOptions, ImageEmbeddingModel};
 
 // With default options
-let mut model = ImageEmbedding::try_new(Default::default())?;
+let model = ImageEmbedding::try_new(Default::default())?;
 
 // With custom options
-let mut model = ImageEmbedding::try_new(
+let model = ImageEmbedding::try_new(
     ImageInitOptions::new(ImageEmbeddingModel::ClipVitB32).with_show_download_progress(true),
 )?;
 
@@ -193,10 +249,10 @@ println!("Embedding dimension: {}", embeddings[0].len()); // -> Embedding dimens
 use fastembed::{TextRerank, RerankInitOptions, RerankerModel};
 
 // With default options
-let mut model = TextRerank::try_new(Default::default())?;
+let model = TextRerank::try_new(Default::default())?;
 
 // With custom options
-let mut model = TextRerank::try_new(
+let model = TextRerank::try_new(
     RerankInitOptions::new(RerankerModel::BGERerankerBase).with_show_download_progress(true),
 )?;
 
@@ -213,9 +269,53 @@ let results = model.rerank("what is panda?", documents, true, None)?;
 println!("Rerank result: {:?}", results);
 ```
 
+### Sharing a model across threads
+
+The ONNX models take `&self`, so one model can go in an `Arc` and serve many threads without a `Mutex`. By default calls take turns. `with_sessions(n)` lets `n` calls run in parallel, at the cost of `n` copies of the weights in memory.
+
+```rust
+use std::sync::Arc;
+use fastembed::{TextEmbedding, TextInitOptions, EmbeddingModel};
+
+let model = Arc::new(TextEmbedding::try_new(
+    TextInitOptions::new(EmbeddingModel::BGESmallENV15).with_sessions(4),
+)?);
+
+let handles: Vec<_> = (0..4)
+    .map(|i| {
+        let model = Arc::clone(&model);
+        std::thread::spawn(move || model.embed([format!("request {i}")], None))
+    })
+    .collect();
+for handle in handles {
+    handle.join().unwrap()?;
+}
+```
+
+In async code, run `embed` with `tokio::task::spawn_blocking` (or your runtime's equivalent). It is CPU-bound and can take hundreds of milliseconds, so calling it directly stalls the other tasks on that worker thread:
+
+```rust
+let model = Arc::clone(&model);
+let embeddings = tokio::task::spawn_blocking(move || model.embed(texts, None)).await??;
+```
+
 ### Locally Available Models
 
-Alternatively, local model files can be used for inference via the `try_new_from_user_defined(...)` methods of the respective structs.
+To run a model that is not in the lists above, such as your own fine-tune, export it to ONNX (for example with `optimum-cli export onnx --model <repo> <dir>`) and load it with `try_new_from_user_defined`. `TokenizerFiles::from_dir` reads the tokenizer files from that directory:
+
+```rust
+use fastembed::{Pooling, TextEmbedding, TokenizerFiles, UserDefinedEmbeddingModel};
+
+let dir = std::path::Path::new("my-model");
+let model = UserDefinedEmbeddingModel::new(
+    std::fs::read(dir.join("model.onnx"))?,
+    TokenizerFiles::from_dir(dir)?,
+)
+.with_pooling(Pooling::Mean);
+let model = TextEmbedding::try_new_from_user_defined(model, Default::default())?;
+```
+
+Use the pooling from the model card. The user-defined models of `TextRerank`, `SparseTextEmbedding` and `Bgem3Embedding` take `TokenizerFiles` too.
 
 ### Similarity Search
 
@@ -242,7 +342,7 @@ For larger corpora or persistence, push the vectors to a vector search engine (e
 ```rust
 use fastembed::{SparseInitOptions, SparseModel, SparseTextEmbedding};
 
-let mut model = SparseTextEmbedding::try_new(
+let model = SparseTextEmbedding::try_new(
     SparseInitOptions::new(SparseModel::OpenSearchNeuralSparseDocV3Gte).with_max_length(8192),
 )?;
 
@@ -261,13 +361,10 @@ Qwen3 embedding models are available behind the `qwen3` feature flag (candle bac
 ```toml
 [dependencies]
 fastembed = { version = "8", features = ["qwen3"] }
-# The candle version that fastembed uses, for `Device` and `DType`.
-candle-core = "0.11"
 ```
 
 ```rust
-use candle_core::{DType, Device};
-use fastembed::Qwen3TextEmbedding;
+use fastembed::{DType, Device, Qwen3TextEmbedding};
 
 let device = Device::Cpu;
 let model = Qwen3TextEmbedding::from_hf(
@@ -292,8 +389,7 @@ println!("Embeddings length: {}", embeddings.len());
 For multimodal text/image usage with `Qwen/Qwen3-VL-Embedding-2B`:
 
 ```rust
-use candle_core::{DType, Device};
-use fastembed::Qwen3VLEmbedding;
+use fastembed::{DType, Device, Qwen3VLEmbedding};
 
 let device = Device::Cpu;
 let model = Qwen3VLEmbedding::from_hf(
@@ -313,8 +409,7 @@ println!("Text embeddings: {}", text_embeddings.len());
 Quantized GGUF files (for example from `Qwen/Qwen3-Embedding-4B-GGUF` or `Qwen/Qwen3-Embedding-8B-GGUF`) load with the same `qwen3` feature. The weights stay quantized in memory, and the tokenizer comes from the original model's repo:
 
 ```rust
-use candle_core::Device;
-use fastembed::Qwen3TextEmbedding;
+use fastembed::{Device, Qwen3TextEmbedding};
 
 let device = Device::Cpu;
 let model = Qwen3TextEmbedding::from_hf_gguf(
@@ -340,12 +435,10 @@ The [nomic-embed-text-v2-moe](https://huggingface.co/nomic-ai/nomic-embed-text-v
 ```toml
 [dependencies]
 fastembed = { version = "8", features = ["nomic-v2-moe"] }
-candle-core = "0.11"
 ```
 
 ```rust
-use candle_core::{DType, Device};
-use fastembed::NomicV2MoeTextEmbedding;
+use fastembed::{DType, Device, NomicV2MoeTextEmbedding};
 
 let device = Device::Cpu;
 let model = NomicV2MoeTextEmbedding::from_hf(
@@ -366,12 +459,10 @@ BERT-family encoders are available behind the `bert-text` feature flag (candle b
 ```toml
 [dependencies]
 fastembed = { version = "8", features = ["bert-text"] }
-candle-core = "0.11"
 ```
 
 ```rust
-use candle_core::{DType, Device};
-use fastembed::BertTextEmbedding;
+use fastembed::{BertTextEmbedding, DType, Device};
 
 let device = Device::Cpu;
 let model = BertTextEmbedding::from_hf(
@@ -398,12 +489,10 @@ On Apple silicon, enable `metal` instead (it enables `bert-text`) and pass `&Dev
 ```toml
 [dependencies]
 fastembed = { version = "8", features = ["embeddinggemma-2"] }
-candle-core = "0.11"
 ```
 
 ```rust
-use candle_core::{DType, Device};
-use fastembed::EmbeddingGemma2TextEmbedding;
+use fastembed::{DType, Device, EmbeddingGemma2TextEmbedding};
 
 let model = EmbeddingGemma2TextEmbedding::from_hf(
     "google/embeddinggemma-2",
@@ -423,6 +512,25 @@ let doc = model.embed_with_prompt(&["The northern lights are caused by charged p
 
 On Apple silicon, enable `metal` instead (it enables `embeddinggemma-2`) and pass `&Device::new_metal(0)?`.
 
+### Switching between models
+
+`TextEmbedding`, `Qwen3TextEmbedding`, `NomicV2MoeTextEmbedding`, `BertTextEmbedding` and `EmbeddingGemma2TextEmbedding` all implement `Embed`, so code written against it works with any of them.
+
+```rust
+use fastembed::{DType, Device, Embed, Qwen3TextEmbedding, Result, TextEmbedding};
+
+fn index(model: &mut impl Embed, docs: &[&str]) -> Result<Vec<Vec<f32>>> {
+    model.embed_batch(docs, Some(32))
+}
+
+let mut onnx = TextEmbedding::try_new(Default::default())?;
+let mut candle = Qwen3TextEmbedding::from_hf("Qwen/Qwen3-Embedding-0.6B", &Device::Cpu, DType::F32, 512)?;
+index(&mut onnx, &["Hello, World!"])?;
+index(&mut candle, &["Hello, World!"])?;
+```
+
+`embed_batch` adds no prompt; put any query instruction in the text. `Box<dyn Embed>` also works.
+
 ### BGE-M3 Joint Embeddings
 
 The BGE-M3 model produces dense, sparse, and ColBERT embeddings simultaneously in a single forward pass.
@@ -431,10 +539,10 @@ The BGE-M3 model produces dense, sparse, and ColBERT embeddings simultaneously i
 use fastembed::{Bgem3Embedding, Bgem3InitOptions, Bgem3Model};
 
 // With default options
-let mut model = Bgem3Embedding::try_new(Default::default())?;
+let model = Bgem3Embedding::try_new(Default::default())?;
 
 // With custom options (supporting custom max length up to 8192 tokens)
-let mut model = Bgem3Embedding::try_new(
+let model = Bgem3Embedding::try_new(
     Bgem3InitOptions::new(Bgem3Model::BGEM3Q)
         .with_max_length(1024)
         .with_show_download_progress(true),
@@ -468,6 +576,26 @@ Models download on first use and load from cache afterwards (no network needed a
 - `HF_HOME` — if set, models are cached directly in this directory, and it takes precedence over the above.
 - `HF_ENDPOINT` — Hugging Face mirror base URL, for restricted networks.
 - `HF_TOKEN` — Hugging Face access token, for gated repositories and higher rate limits. Without it, the token saved by `huggingface-cli login` is used when present.
+
+### Using the ONNX Runtime from Microsoft
+
+By default, `ort` downloads a prebuilt ONNX Runtime and links it statically. Microsoft's own build ran all-MiniLM-L6-v2 faster on CPU in our tests, on a 4-core Xeon, with the same ONNX Runtime version (1.31):
+
+| | prebuilt by `ort` | Microsoft's build |
+|---|---|---|
+| one short query | 2.6 ms | 1.2 ms |
+| one text, 5 to 300 words | 8.8 ms | 6.2 ms |
+
+To use it, turn off the default features, enable `ort-load-dynamic`, and point `ORT_DYLIB_PATH` at `libonnxruntime.so` (`.dylib` on macOS, `.dll` on Windows) from a [release](https://github.com/microsoft/onnxruntime/releases). Versions 1.31 and 1.32 both work:
+
+```toml
+[dependencies]
+fastembed = { version = "8", default-features = false, features = ["ort-load-dynamic", "hf-hub-native-tls", "image-models", "onig"] }
+```
+
+```bash
+ORT_DYLIB_PATH=/path/to/onnxruntime-linux-x64-1.31.1/lib/libonnxruntime.so cargo run --release
+```
 
 ### DirectML (Windows)
 
@@ -511,7 +639,7 @@ let model = TextEmbedding::try_new(
 
 ## Error handling
 
-The ONNX models return a typed [`fastembed::Error`](https://docs.rs/fastembed/latest/fastembed/enum.Error.html). The type is re-exported from the crate root. The enum is `#[non_exhaustive]`. New variants can be added in minor releases without breaking `match` arms. The candle models return `candle_core::Error`.
+The ONNX models return a typed [`fastembed::Error`](https://docs.rs/fastembed/latest/fastembed/enum.Error.html). The type is re-exported from the crate root. The enum is `#[non_exhaustive]`. New variants can be added in minor releases without breaking `match` arms. The candle models return `candle_core::Error`, which converts into `fastembed::Error` with `?`.
 
 ```rust
 use fastembed::{Error, Result, TextEmbedding};

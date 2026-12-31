@@ -12,7 +12,7 @@ MCP server, system prompt, or agent plugin can be weaponized — scored consiste
 mapped to the frameworks security teams already report against.
 
 [![Records](https://img.shields.io/badge/records-89-0f6e56?style=flat-square)](records/)
-[![Schema](https://img.shields.io/badge/schema-v2.0.0-0a3024?style=flat-square)](schema/ave-record-2.0.0.schema.json)
+[![Schema](https://img.shields.io/badge/schema-v2.0.0%20preview-0a3024?style=flat-square)](schema/ave-record-2.0.0.schema.json)
 [![AIVSS](https://img.shields.io/badge/AIVSS-v0.8-d4a017?style=flat-square)](https://aivss.owasp.org)
 [![OWASP MCP](https://img.shields.io/badge/OWASP-MCP%20Top%2010-0a3024?style=flat-square)](https://owasp.org)
 [![MITRE ATLAS](https://img.shields.io/badge/MITRE-ATLAS-4a3f9e?style=flat-square)](https://atlas.mitre.org)
@@ -155,6 +155,8 @@ Filter on `status`: a record that is `deprecated`, `merged` or `rejected` stays 
 must treat anything other than `active` as not active. The `latest` file changes with every change to
 `records/`; for anything that must be reproducible, pin a [catalog release](#releases-and-pinning) instead.
 
+**Preview:** until 2.0.0 is released, the `latest` file and the API without `?release=` serve schema 2.0.0 records, which can still change. The newest release, v1.3.0, uses schema 1.3.0.
+
 ---
 
 ## The API
@@ -237,7 +239,7 @@ individual records.
 | | |
 |---|---|
 | Total records | 89 |
-| Schema version | 2.0.0 |
+| Schema version | 2.0.0 (preview, not yet released) |
 | AIVSS spec | v0.8 |
 | CRITICAL (>= 9.0) | 40 |
 | HIGH (7.0-8.9) | 41 |
@@ -747,9 +749,9 @@ tests/fixtures/AVE-2026-NNNNN_negative.md   # a conforming implementation MUST N
 ```
 
 Detection rules (YARA, Semgrep, patterns) are implementation artifacts and live
-in the tool that implements them, such as
-[bawbel/scanner](https://github.com/bawbel/scanner). A coordinated PR there is
-encouraged, but this repo's PR does not wait for it. See
+in the tool that implements them. Any tool may implement a record, and
+[bawbel/scanner](https://github.com/bawbel/scanner) is one example. A rule in
+any tool is optional, and this repo's PR does not wait for it. See
 [CONTRIBUTING.md](CONTRIBUTING.md), Step 4.
 
 ### Step 4 — PR format
@@ -761,7 +763,7 @@ The PR description must include:
 - AARF scores with a one-line rationale for each non-zero factor
 - At least one `indicators_of_compromise` entry a defender can actually search for
 - Link to the primary source
-- A link to the coordinated PR in the implementing tool's repo, if one exists
+- Optional: a link to a detection rule PR in a tool that implements AVE, if one exists
 
 ---
 

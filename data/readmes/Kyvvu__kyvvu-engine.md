@@ -88,6 +88,8 @@ The three repositories work together: `kyvvu-engine` contains the engine and CLI
 
 Documentation: https://docs.kyvvu.com.
 
+Questions and ideas: [Kyvvu Discussions](https://github.com/orgs/Kyvvu/discussions).
+
 This repository is a released copy. Open a PR here; maintainers review and incorporate accepted changes into the next release. See CONTRIBUTING.md.
 
 ## Licence

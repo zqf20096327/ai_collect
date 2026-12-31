@@ -29,7 +29,7 @@
 
 # 🌊 introduction
 
-Exploring ideas, experimenting, and sharing knowledge. The current focus is AI agents and AI models.
+Exploring ideas, experimenting, and sharing knowledge. The current focus is AI agents and physical AI.
 
 # 🪸 architecture
 
@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/894aa97a-8fd5-4fa2-a7a9-4fa24eef5381)
+![Architecture](https://github.com/user-attachments/assets/33b75865-2aa6-42f9-9d74-726968429a46)
 
 # 🐚 tech stack
 
@@ -62,6 +62,10 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **LlamaIndex** - Large language model (LLM) data framework
 - Prompt Optimization
   - **GEPA** - Prompt optimizer that uses a large language model (LLM) to study an agent's failures and rewrite its prompt
+- Agent Evaluation
+  - **Inspect AI** - Evaluation framework that scores what an AI agent answers, which tools it calls and what it changes
+- Red Teaming
+  - **promptfoo** - Security testing tool that attacks an AI agent, for example with prompt injection, and checks what the agent does
 - Agent Communication Protocol
   - **Model Context Protocol (MCP)**
   - **Agent Communication Protocol (ACP)**
@@ -641,7 +645,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Silero VAD** - Pre-trained LSTM-based deep neural network voice activity detector providing high accuracy and robustness across noisy conditions
   - **TEN VAD** - Lightweight streaming neural VAD optimized for high precision and extremely low latency in real-time conversational systems
 - Speaker Diarization
-  - **Diart** - Real-time speaker diarization
   - **Streaming Sortformer Diarizer 4spk** - Real-time speaker diarization model for up to 4 speakers using a streaming Transformer-based architecture
 - Audio Signal Analysis
   - **Librosa** - Audio signal analysis
@@ -864,7 +867,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### scientific computing
 
 - **SunPy** - Solar physics data analysis
-- **NVIDIA Modulus** - Physics-informed machine learning framework
+- **NVIDIA PhysicsNeMo** - Physics-informed machine learning framework
 
 ### quantum computing
 
@@ -873,7 +876,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ## cloud native
 
 - **CoreDNS** - DNS server
-- **ExternalDNS** - Kubernetes services and Ingresses with external DNS providers synchronizing
+- **ExternalDNS** - Kubernetes services and Gateway API routes with external DNS providers synchronizing
 - **cert-manager** - Kubernetes X.509 certificate management
 - **Harbor** - Container image registry
 - **Velero** - Kubernetes backup and disaster recovery
@@ -892,7 +895,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Karpenter** - Kubernetes node autoscaler
 - **KEDA** - Kubernetes event-driven autoscaler
 - **NVIDIA GPU Operator** - Kubernetes operator for GPU driver and device plugin management
-- **RKE2** - Lightweight Kubernetes
+- **Talos Linux** - Immutable operating system for Kubernetes
 - **K3s** - Lightweight Kubernetes
 - **containerd** - Container runtime
 - **Kubernetes** - Container-orchestration system
@@ -919,7 +922,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Pixie** - Kubernetes application observability tool
 - **Netdata** - Distributed monitoring platform
 - **Gatus** - Health dashboard
-- **Elastic APM** - Application performance monitoring
 - **Kibana** - Elasticsearch visualization
 - **Metrics Server** - Kubernetes metrics
 - **Telegraf** - Plugin-driven server agent
@@ -1006,8 +1008,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **valkey-go** - Valkey client
 - **AWS SDK for Go** - Amazon Web Services (AWS) SDK
 - **Resty** - HTTP client
-- **Squirrel** - SQL query builder
-- **apm-agent-go** - Application performance monitoring (APM) agent
 - **OpenTelemetry Go** - OpenTelemetry
 - **Prometheus Go** - Prometheus
 - **Testify** - Unit testing
@@ -1054,7 +1054,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **close-with-grace** - Graceful shutdown
 - **pino** - Logging
 - **dotenv-flow** - Environment variables loading
-- **Jest** - Unit testing
+- **Vitest** - Unit testing
 - **Stryker** - Mutation testing
 - **autocannon** - HTTP benchmarking
 - **Node.js** - JavaScript runtime
@@ -1246,7 +1246,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **tsc** - TypeScript static type checker
 - **Verible** - Verilog formatter and linter
 - **VHDL Style Guide (VSG)** - VHDL formatter
-- **@prettier/plugin-xml** - XML formatter
+- **dprint** - XML formatter
 - **yamllint** - YAML linter
 - **GitHub** - Version control
 - **[SonarCloud](https://sonarcloud.io/project/overview?id=hongbo-miao-lab)**, **[Codacy](https://app.codacy.com/gh/hongbo-miao/lab/dashboard)** - Code reviews and analytics
@@ -1371,12 +1371,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 ![Open3D screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f4c6dca1-b0c1-4370-9c78-bef12bc70218)
 
 ## physical AI
-
-### ROS - Robot Operating System
-
-![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/4e4ab425-53a1-428d-abb9-408eb48553da)
-
-![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/6728d19c-9f04-4ec9-a603-46fd8ee0e2b0)
 
 ### sensor fusion with cameras, radar, and lidar
 

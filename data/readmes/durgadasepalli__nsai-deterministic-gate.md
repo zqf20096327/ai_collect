@@ -3,6 +3,7 @@
 [![CI](https://github.com/durgadasepalli/nsai-deterministic-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/durgadasepalli/nsai-deterministic-gate/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 ![Java 17 | 21](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25846738.svg)](https://doi.org/10.5281/zenodo.25846738)
 
 **Deterministic guardrails for LLM output in Spring Boot.** Check AI answers against YAML business rules before users see them. The gate fails closed, reports the exact rule that was broken, and runs locally with `docker compose`.
 
@@ -78,13 +79,13 @@ The library is the `nsai-gate-spring-boot-starter` module; `nsai-gate-demo` is t
 
 Add it from Maven Central:
 ```groovy
-dependencies { implementation 'io.github.durgadasepalli:nsai-gate-spring-boot-starter:1.7.0' }
+dependencies { implementation 'io.github.durgadasepalli:nsai-gate-spring-boot-starter:1.8.0' }
 ```
 ```xml
 <dependency>
     <groupId>io.github.durgadasepalli</groupId>
     <artifactId>nsai-gate-spring-boot-starter</artifactId>
-    <version>1.7.0</version>
+    <version>1.8.0</version>
 </dependency>
 ```
 ```yaml
@@ -129,7 +130,9 @@ The gate checks the **return value** of the annotated method, after the method h
 - **Only calls through the Spring proxy are checked.** A call from another method in the same
   class (self-invocation) bypasses the gate, as with any Spring AOP advice.
 - **Repair changes only the checked field.** If the customer message repeats the original value,
-  it is not rewritten. Build customer-facing text from the validated fields, or use HARD_REJECT.
+  it is not rewritten. Since 1.8.0, strict repair (on by default) rejects such an answer instead
+  of returning a repaired field next to a message that still quotes the old value. Build
+  customer-facing text from the validated fields where you can.
 
 ## Use with Spring AI
 
@@ -183,6 +186,7 @@ In the demo, rules live in [`nsai-gate-demo/src/main/resources/nsai-rules.yaml`]
 
 ```yaml
 unknownIntent: deny          # intents with no rules are rejected
+inputFormat: any             # any (default): JSON fields, or text patterns; json: a JSON object is required
 
 intents:
   LOAN_OFFER:
@@ -212,6 +216,8 @@ intents:
 | `message` | Text shown when the rule fails |
 | `repair` | `clamp` lets `SOFT_REPAIR` move an out-of-range number to the nearest bound; default `none` |
 
+With `inputFormat: json` at the top of the file, an answer that is not a JSON object fails with the rule ID `json-required`, and a field missing from the JSON counts as missing: the text `pattern` is not used as a fallback. Markdown code fences and text around the object are tolerated. Use it when your prompt asks for structured output, so malformed answers are rejected instead of being read through the patterns.
+
 ## Rules in Neo4j (graph mode)
 The same rules can live in a Neo4j graph instead of the YAML file. The graph adds inheritance: an intent picks up the rules of the intents it `INHERITS` from, so a shared policy is changed in one place.
 
@@ -236,7 +242,7 @@ While it runs, the Neo4j Browser at http://localhost:7474 shows the policy graph
 Set `nsai.gateway.enforcement.mode` (or `NSAI_MODE` with Docker Compose).
 
 - **`HARD_REJECT`**: any violation throws `ComplianceViolationException` with every failed rule.
-- **`SOFT_REPAIR`**: the gate first tries a deterministic repair. The answer is repaired only if every failed rule has `repair: clamp`. Out-of-range numbers are moved to the nearest bound (25% with `max: 18` becomes 18%), the result is validated again against all rules, and the change is logged as `verdict=REPAIRED`. Anything else is rejected exactly as in `HARD_REJECT`. No model is involved in the repair. Use `@NSDeterministicGate(allowRepair = false)` to turn repair off for one method.
+- **`SOFT_REPAIR`**: the gate first tries a deterministic repair. The answer is repaired only if every failed rule has `repair: clamp`. Out-of-range numbers are moved to the nearest bound (25% with `max: 18` becomes 18%), the result is validated again against all rules, and the change is logged as `verdict=REPAIRED`. With strict repair (`nsai.gateway.enforcement.strict-repair`, default `true`), a repair is also rejected when the original value still appears elsewhere in the answer, for example a message that still says 25%; it is logged as `reason=stale-repair` and reported with the rule ID `repair-consistency`. Anything else is rejected exactly as in `HARD_REJECT`. No model is involved in the repair. Use `@NSDeterministicGate(allowRepair = false)` to turn repair off for one method.
 
 ## Connectors and LLM clients
 | Component | Status |

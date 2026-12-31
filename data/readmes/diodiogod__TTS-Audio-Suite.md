@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.4.0
+# TTS Audio Suite v6.4.2
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -225,6 +225,18 @@ Start with the **[New Engine Guide Hub](docs/New%20Engines%20Guides/README.md)**
 </details>
 
 ## 🎥 Demo Videos
+
+<div align="center">
+  <a href="https://youtu.be/1SSkK3uTn6A">
+    <img src="https://img.youtube.com/vi/1SSkK3uTn6A/maxresdefault.jpg" width="640" alt="Multiline TTS Tag Editor in ComfyUI with TTS Audio Suite">
+  </a>
+  <br>
+  <strong><a href="https://youtu.be/1SSkK3uTn6A">▶ How to edit TTS scripts in ComfyUI · Voices, languages, emotions and SRT (12:49)</a></strong>
+  <br>
+  <a href="docs/MULTILINE_TTS_TAG_EDITOR_GUIDE.md">Illustrated guide</a> · <a href="https://youtu.be/1SSkK3uTn6A?t=465">Emotion steering</a> · <a href="https://youtu.be/1SSkK3uTn6A?t=667">SRT editing</a>
+</div>
+
+<br>
 
 <div align="center">
   <a href="https://youtu.be/igeA0RDZzRA">
@@ -1286,6 +1298,10 @@ Use **📝 Text Normalization & Phonemization** under **TTS Audio Suite → Text
 <details>
 <summary><h3>Multiline TTS Tag Editor and Per-Segment Parameter Switching</h3></summary>
 
+[![Changing one speaker’s speed in the Multiline TTS Tag Editor](docs/media/tag-editor/speed.gif)](https://youtu.be/1SSkK3uTn6A?t=258)
+
+[Watch on YouTube (12:49)](https://youtu.be/1SSkK3uTn6A) · [Illustrated guide](docs/MULTILINE_TTS_TAG_EDITOR_GUIDE.md) · [English captions](docs/media/tag-editor/full-walkthrough.en.srt)
+
 **NEW in v4.12.0**: Fine-grained per-segment control over TTS generation parameters across all engines with an interactive tag editor!
 
 Use **Character** to choose the voice and language for a segment or load a preset. Use **Parameters** to adjust that segment's settings. The **🏷️ Multiline TTS Tag Editor** includes:
@@ -1743,10 +1759,4 @@ For offline/manual setup:
 | MOSS-TTS | `ComfyUI/models/TTS/moss_tts/` | ✅ | Local/Delay/VoiceGenerator/SoundEffect v1/TTSD models plus shared MOSS-Audio-Tokenizer codec |
 | MOSS-SoundEffect v2 | `ComfyUI/models/TTS/moss_soundeffect_v2/` | ✅ | Official v2 diffusion pipeline; configured ComfyUI environment |
 | Granite ASR | `ComfyUI/models/TTS/granite_asr/` | ✅ | Granite ASR models; plus adds native diarization/timestamps, optional Qwen forced aligner reused lazily for timestamps/SRT fallback |
-| GigaAM ASR | `ComfyUI/models/TTS/gigaam_asr/` | ✅ | Downloads the selected ONNX or PyTorch weights on first use. |
-| Echo-TTS | `ComfyUI/models/TTS/echo-tts-base/` | ✅ | ~7.1GB total (base + dac); CC-BY-NC-SA |
-| Dots TTS | `ComfyUI/models/TTS/dots_tts/` | ✅ | Official base / soar / mf checkpoints with tokenizer, vocoder, speaker encoder |
-| Audio8 TTS | `ComfyUI/models/TTS/audio8_tts/Audio8-TTS-Preview-0.6b/` | ✅ | ~2.39 GiB official 0.6B Preview checkpoint; shared Transformers 4.57.3 runtime recommended |
-| TADA | `ComfyUI/models/TTS/tada/` | ✅ | Selected 1B or 3B-ML model plus language-specific codec assets and an exact hash-verified ungated Llama tokenizer redistribution |
-| DramaBox | `ComfyUI/models/TTS/dramabox/DramaBox/` | ✅ | ~16.4GB download; fast mode roughly 24GB VRAM; experimental FP8, staged, and sequential options can reduce VRAM, but no minimum GPU size is guaranteed; conditional LTX-2 Community License |
-| Fish Audio S2 
+| GigaAM ASR | `ComfyUI/models/TTS

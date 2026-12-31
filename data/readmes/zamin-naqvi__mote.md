@@ -60,6 +60,13 @@ Chat, study and code with local models, ask about images, talk with your voice, 
 **Voice studio**
 - Natural text to speech with Kokoro: 24 voices in US and UK English and Chinese, adjustable speed, save as WAV.
 
+**Training**
+- Text datasets: write, import (CSV, JSONL, JSON) or build them from your chats, label examples, and let a local model auto-label them or write missing answers.
+- Instant teaching: switch on **Use in chats** and the model sees your closest examples with every message.
+- Fine-tune small chat models on your PC with llama.cpp. The result is saved as a new model; the original is not changed.
+- Images and video: add photos or videos (split into frames), draw boxes, auto-label with YOLOv8n or your own model, train YOLO on the CPU, and export it as PyTorch, ONNX or TorchScript. YOLO tools are a one-time 1 GB download.
+- Speech: record clips or add audio and video files (split into 30-second clips), draft transcripts with Whisper, correct them, and fine-tune Whisper Tiny or Base on your voice. Mote measures the word error rate before and after, and the new model is used for voice input.
+
 **Models**
 - Curated, checksum-verified packs for chat, vision, image and voice, each labelled with how well it will run on your PC.
 - Search all of Hugging Face for GGUF models, or drop in any `.gguf` file.

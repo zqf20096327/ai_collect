@@ -3,10 +3,10 @@
 # Awesome AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **A curated, hand-checked list of AI tools, MCP servers, agent skills and open models.**
-631 entries in 15 categories, 649 with a copy-paste setup command.
+641 entries in 15 categories, 669 with a copy-paste setup command.
 
-[![Entries](https://img.shields.io/badge/entries-631-6366f1?style=flat-square)](#-contents)
-[![Setup commands](https://img.shields.io/badge/setup%20commands-649-0ea5e9?style=flat-square)](SECURITY.md)
+[![Entries](https://img.shields.io/badge/entries-641-6366f1?style=flat-square)](#-contents)
+[![Setup commands](https://img.shields.io/badge/setup%20commands-669-0ea5e9?style=flat-square)](SECURITY.md)
 [![MCP server](https://img.shields.io/badge/MCP-server-84cc16?style=flat-square)](#-use-this-list-from-your-ai)
 [![Updated twice a week](https://img.shields.io/github/last-commit/YusufStar/awesome-ai?style=flat-square&label=updated)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/YusufStar/awesome-ai?style=flat-square&color=f59e0b)](https://github.com/YusufStar/awesome-ai)
@@ -16,7 +16,7 @@
 
 [🌐 **Browse the website**](https://awesome-ai.yusufstar.com) · [🔌 Connect your AI](#-use-this-list-from-your-ai) · [📰 Changelog](CHANGELOG.md) · [🤝 Contribute](CONTRIBUTING.md) · [💖 Sponsor](https://github.com/sponsors/YusufStar)
 
-<sub>Last updated: 2026-12-30 · Every link checked by hand and by a weekly link checker.</sub>
+<sub>Last updated: 2026-12-31 · Every link checked by hand and by a weekly link checker.</sub>
 
 </div>
 
@@ -112,7 +112,7 @@ The server is read-only: it returns commands, and your agent shows them to you b
 | ✍️ | [Writing & Productivity](#writing--productivity) | 9 |
 | 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 26 |
 | 🔌 | [MCP Servers](#mcp-servers) | 180 |
-| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 114 |
+| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 124 |
 | 🤖 | [Agent Frameworks](#agent-frameworks) | 15 |
 | 🧠 | [Open Models & Local AI](#open-models--local-ai) | 19 |
 | 🛠️ | [LLM Developer Tools](#llm-developer-tools) | 20 |
@@ -939,6 +939,36 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
   - npx: `npx skills add base44/skills`
 - [FiftyOne Skills](https://github.com/voxel51/fiftyone-skills) - Voxel51's Agent Skills for computer vision datasets in FiftyOne, covering import and export, duplicates, model inference and evaluation, embeddings and curation. `OSS`
   - Claude Code: `/plugin marketplace add voxel51/fiftyone-skills`
+- [Langfuse Skills](https://github.com/langfuse/skills) - Langfuse's Agent Skills for querying and managing traces, prompts, datasets and scores, setting up tracing, and migrating from other LLM observability platforms. `OSS`
+  - npx: `npx skills add langfuse/skills --skill "langfuse"`
+- [Greptile Skills](https://github.com/greptileai/skills) - Greptile's Agent Skills and plugin for PR review loops on GitHub, GitLab and Perforce: check a PR, fix review comments and re-review until clean, or review locally with its CLI. `OSS`
+  - npx: `npx skills add greptileai/skills -g`
+  - Claude Code: `/plugin marketplace add greptileai/skills`
+  - Claude Code: `/plugin install greptile@greptile-plugin`
+- [CodeRabbit Skills](https://github.com/coderabbitai/skills) - CodeRabbit's Agent Skills and plugin that run CodeRabbit code reviews from coding agents, through its CLI for local changes and its hosted MCP server. `OSS`
+  - npx: `npx skills add coderabbitai/skills`
+  - Claude Code: `/plugin install coderabbit@claude-plugins-official`
+- [Tavily Skills](https://github.com/tavily-ai/skills) - Tavily's Agent Skills and plugin for web search, extraction, crawling, cited research reports, entity lookups and recurring monitors through the Tavily CLI. `OSS`
+  - npx: `npx skills add https://github.com/tavily-ai/skills`
+  - Claude Code: `/plugin install tavily --marketplace tavily-ai/skills`
+  - Gemini CLI: `gemini extensions install https://github.com/tavily-ai/skills`
+- [Postman Plugin](https://github.com/postmanlabs/postman-plugin) - Postman's plugin for coding agents that designs, mocks, tests, documents and monitors APIs as files in the repository, with Postman's organization-wide API context. `OSS`
+  - npx: `npx @postman/postman-plugin@latest`
+  - Claude Code: `claude plugin install postman@claude-plugins-official`
+- [JFrog Plugin](https://github.com/jfrog/claude-plugin) - JFrog's Claude Code plugin with the JFrog MCP server and skills for Artifactory, package curation checks, security scanning and governing agent package installs. `OSS`
+  - Claude Code: `claude plugin marketplace add jfrog/claude-plugin`
+  - Claude Code: `claude plugin install jfrog@jfrog-claude-plugin`
+- [Box Skills](https://github.com/box/skills) - Box's Agent Skills for cited answers, folder briefs, document comparison and legal, financial services and life sciences workflows on Box content, plus Box SDK and CLI development. `OSS`
+  - npx: `npx skills add box/skills`
+- [Nimble Web Search Skills](https://github.com/Nimbleway/agent-skills) - Nimble's plugin of Agent Skills and its hosted MCP server for live web search, scraping and structured extraction, with research workflows for companies, markets, legal, healthcare and recruiting. `OSS`
+  - Claude Code: `/plugin install nimble`
+  - Claude Code: `claude mcp add --transport http nimble https://mcp.nimbleway.com/mcp`
+- [PlanetScale Plugin](https://github.com/planetscale/claude-plugin) - PlanetScale's Claude Code plugin that installs the PlanetScale MCP server with its database skills for MySQL, Postgres and PlanetScale workflows. `OSS`
+  - Claude Code: `/plugin marketplace add planetscale/claude-plugin`
+  - Claude Code: `/plugin install planetscale@planetscale`
+- [CockroachDB Plugin](https://github.com/cockroachdb/claude-plugin) - CockroachDB's Claude Code plugin with MCP backends, DBA, developer and operator agents, operational skills and safety hooks for working with CockroachDB clusters. `OSS`
+  - Claude Code: `/plugin install cockroachdb@claude-plugins-official`
+  - Claude Code: `/plugin marketplace add cockroachdb/claude-plugin`
 
 ### Skill Managers & Directories
 
@@ -986,43 +1016,4 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
   - npx: `npx skills add coreyhaines31/marketingskills`
 - [Callstack React Native Skills](https://github.com/callstackincubator/agent-skills) - Callstack's React Native skills for performance, React Navigation, upgrades, library creation and brownfield migration. `OSS`
   - npx: `npx skills@latest add callstackincubator/agent-skills --skill react-native-best-practices`
-- [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) - Local FFmpeg toolkit for coding agents, as a skill or MCP server: probes media, finds scene changes, silence and black or frozen frames, builds contact sheets and checks its own edits. `OSS`
-  - npx: `npx ffmpeg-skill`
-- [Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills) - K-Dense's collection of 177 Agent Skills for scientific libraries, databases and research workflows. `OSS`
-  - npx: `npx skills add K-Dense-AI/scientific-agent-skills`
-  - GitHub CLI: `gh skill install K-Dense-AI/scientific-agent-skills --agent claude-code`
-- [Emil Kowalski Skills](https://github.com/emilkowalski/skills) - Emil Kowalski's design engineering skills for building, reviewing and improving UI animations and interfaces. `OSS`
-  - npx: `npx skills@latest add emilkowalski/skills`
-  - Claude Code: `/plugin marketplace add emilkowalski/skills`
-  - Claude Code: `/plugin install emil@emilkowalski`
-- [Humanizer](https://github.com/blader/humanizer) - Agent skill that rewrites text to remove 26 common signs of AI-generated writing, based on Wikipedia's guide. `OSS`
-  - Claude Code: `/plugin marketplace add blader/humanizer`
-  - Claude Code: `/plugin install humanizer@humanizer`
-  - Codex: `npx skills add blader/humanizer --global --agent codex`
-- [Planning with Files](https://github.com/OthmanAdi/planning-with-files) - Skill and hooks that keep an agent's plan, findings and progress in Markdown files to survive /clear and compaction. `OSS`
-  - Claude Code: `/plugin marketplace add OthmanAdi/planning-with-files`
-  - Claude Code: `/plugin install planning-with-files@planning-with-files`
-  - npx: `npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g`
-- [PM Skills](https://github.com/phuryn/pm-skills) - Plugin marketplace of product management skills and chained workflows for discovery, strategy, PRDs, launches and growth. `OSS`
-  - Claude Code: `claude plugin marketplace add phuryn/pm-skills`
-  - Claude Code: `claude plugin install pm-product-discovery@pm-skills`
-  - Codex: `codex plugin marketplace add phuryn/pm-skills`
-- [last30days](https://github.com/mvanhorn/last30days-skill) - Agent skill that researches a topic across Reddit, X, YouTube, Hacker News, Polymarket and other sources from the last 30 days and writes one brief. `OSS`
-  - Claude Code: `/plugin marketplace add mvanhorn/last30days-skill`
-  - Claude Code: `/plugin install last30days`
-  - npx: `npx skills add mvanhorn/last30days-skill -g`
-- [Archify](https://github.com/tt-a1i/archify) - Agent skill that turns a description or a codebase into validated interactive HTML diagrams, one-page explainers and PR walkthroughs. `OSS`
-- [Diagram Design](https://github.com/cathrynlavery/diagram-design) - Agent skill that draws 54 diagram types as self-contained HTML and SVG files in an editorial style that can match your brand. `OSS`
-  - npx: `npx skills add cathrynlavery/diagram-design`
-  - Claude Code: `/plugin marketplace add cathrynlavery/diagram-design`
-  - Claude Code: `/plugin install diagram-design@diagram-design`
-- [HyperFrames](https://github.com/heygen-com/hyperframes) - HeyGen's open-source framework and agent skills for making and editing videos as HTML and rendering them to MP4. `OSS`
-  - npx: `npx skills add heygen-com/hyperframes`
-  - Claude Code: `claude plugin marketplace add heygen-com/hyperframes`
-  - Claude Code: `claude plugin install hyperframes@hyperframes`
-
-### Claude Code Plugins, Subagents & Hooks
-
-- [Agency Agents](https://github.com/msitarzewski/agency-agents) - Roster of 230+ specialist agent definitions organized by division, installable into Claude Code, Cursor, Codex and other tools. `OSS`
-  - Homebrew: `brew install --cask msitarzewski/agency-agents/agency-agents`
-- [claude-mem](https://github.com/thed
+- [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) - Local FFmpeg toolkit for coding agents, as a skill or MCP server: probes media, finds scene changes, silence and black or frozen frames, builds contact sheets and checks its 

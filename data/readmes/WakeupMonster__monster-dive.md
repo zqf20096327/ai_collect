@@ -4,12 +4,12 @@
 
 <h1>Monster Dive</h1>
 
-**Bas bolo. Mac khud karega.**
+**Bas bolo. Computer khud karega.**
 
-Talk to your Mac in **Hindi, English or Hinglish**. Dive clicks, types, shops, searches and writes for you, while a tiny character on your screen shows what it is doing.
+Talk to your Mac or Windows PC in **Hindi, English or Hinglish**. Dive clicks, types, shops, searches and writes for you, while a tiny character on your screen shows what it is doing.
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B%20·%20Apple%20silicon%20%2B%20Intel-1f1a17?style=flat-square&logo=apple)
-![Windows](https://img.shields.io/badge/Windows-coming%20soon-FF6224?style=flat-square)
+[![Windows test version](https://img.shields.io/badge/Windows-test%20version-FF6224?style=flat-square)](windows/README.md)
 ![Native Swift](https://img.shields.io/badge/native-Swift%20%2B%20SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white)
 ![Gemini Live](https://img.shields.io/badge/voice-Gemini%20Live-4285F4?style=flat-square)
 [![MIT license](https://img.shields.io/badge/license-MIT-475569?style=flat-square)](LICENSE)
@@ -30,22 +30,24 @@ Dive fills the cart (and stops: it never orders), copies the links, saves the Gm
 - 👀 **It checks before it says "done".** After every click Dive looks at the screen again. Wrong pack size, a side panel that opened, a video that didn't pause: it sees it and fixes it, or tells you plainly that it didn't work.
 - ⚡ **Power moves for everyday jobs.** Add to cart, copy links, Gmail drafts, read a page, play and pause: each one is a single fast action instead of 20 clicks.
 - 🗣️ **Hinglish first.** Say "bas" to stop. Say "Sir" or your name, and it calls you that.
-- 🔒 **Your key stays on your Mac.** In the Keychain, never in a file. Screen and voice go only to Google, only while you talk.
+- 🔒 **Your key stays on your computer.** In the Mac's Keychain or the Windows Credential Manager, never in a file. Screen and voice go only to Google, only while you talk.
 
 ## Download
 
 [![Download Monster Dive for Mac](https://img.shields.io/badge/Download-Mac%20·%20Apple%20silicon%20%2B%20Intel-FF6224?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/WakeupMonster/monster-dive/releases/latest/download/Monster-Dive-Mac.dmg)
-![Windows](https://img.shields.io/badge/Windows-coming%20soon-2B1A14?style=for-the-badge&logo=windows&logoColor=white)
+[![Windows test version](https://img.shields.io/badge/Windows-test%20version-2B1A14?style=for-the-badge&logo=windows&logoColor=white)](windows/README.md)
 
-[All releases](https://github.com/WakeupMonster/monster-dive/releases) · macOS 14 Sonoma or newer · 🪟 Windows: [vote with 👍 here](https://github.com/WakeupMonster/monster-dive/issues/1) and ⭐ star the repo
+[All releases](https://github.com/WakeupMonster/monster-dive/releases) · macOS 14 Sonoma or newer · ⭐ star the repo
 
-**First open (one time):** the app is not notarized by Apple yet, so macOS stops it the first time.
+**🪟 Windows (test version):** the app is built and now in testing, so expect rough edges. For now you build it yourself: [how to build and use it](windows/README.md). It opens apps and sites, searches, clicks, types, drags files, switches tabs, arranges windows, and controls volume and videos. One-step carts, one-step WhatsApp messages and video cutting are only in the Mac app so far. Tell us what works and what doesn't [in this issue](https://github.com/WakeupMonster/monster-dive/issues/1).
+
+**First open on a Mac (one time):** the app is not notarized by Apple yet, so macOS stops it the first time.
 
 1. Open the `.dmg` and drag **Monster Dive** into **Applications**.
 2. Open it. When macOS says it can't check the app, click **Done**.
 3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Monster Dive.
 
-## Set up in 3 steps
+## Set up on a Mac in 3 steps
 
 | 1 · Pick a character | 2 · Pick a voice (it plays right there) | 3 · Choose how you talk |
 | --- | --- | --- |
@@ -53,7 +55,7 @@ Dive fills the cart (and stops: it never orders), copies the links, saves the Gm
 
 1. Open Dive and allow **Microphone**, **Screen Recording** and **Accessibility** when macOS asks.
 2. **Connection → paste your Gemini API key** ([get one free at Google AI Studio](https://aistudio.google.com/apikey)).
-3. Hold **⌥ Space** and talk. Let go to send. Tap it for hands-free. Say **"bas"** to stop.
+3. Press **⌥ Space** once and talk. Keep giving the next steps, no key needed. Say **"bas"** or tap the key again to stop.
 
 ## Things to say
 
@@ -68,6 +70,8 @@ Dive fills the cart (and stops: it never orders), copies the links, saves the Gm
 | "Chrome ko left half mein kar do" | Splits the screen: Chrome on the left half |
 | "Four windows: Chrome Rajat profile top right, Notes top left, Settings bottom right, Finder bottom left" | Opens all four and puts each in its corner |
 | "YouTube pe mere channel ki pehli video pe comment karo: Doctor Doom is here" | Opens the video, posts the comment and checks it shows |
+| "Meri raw clips cut karo" | Removes the silences and the repeated takes, joins the rest into a new video, leaves the originals alone *(new: in the source, not in the v0.1.1 download)* |
+| "Downloads ki last 3 videos timeline mein daal do" | Drags the real files from the folder onto the app *(new, same as above)* |
 | "Volume 30 kar do" / "Dark mode on karo" / "Notes minimize karo" | Done, and checked |
 
 ## Your screen, your rules
@@ -92,7 +96,7 @@ Dive uses your own Gemini key, so you pay Google directly. A typical one-line re
 
 ## Build from source
 
-You need macOS 14+, Xcode 16 command line tools and an Apple Development certificate (free with an Apple ID).
+For Windows, see [windows/README.md](windows/README.md). For the Mac app you need macOS 14+, Xcode 16 command line tools and an Apple Development certificate (free with an Apple ID).
 
 ```bash
 git clone https://github.com/WakeupMonster/monster-dive.git && cd monster-dive

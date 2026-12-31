@@ -41,9 +41,9 @@ Antigravity (`agy`) over ACP and Claude Code on an OpenCode Go gateway run in th
 <tr>
 <td width="50%" valign="top">
 
-### Reviewers and meetings
+### Meetings
 
-Call another agent into a session to review the lead's work. Its answers sit next to the lead's turns like a meeting, read-only except its own notes. Switch an agent to **Full access** when you want it to do the work itself.
+Call another agent into a session for anything: a review, a question, or the work itself. Its answers sit next to the lead's turns like a meeting. It edits files and runs commands without asking, so call only agents you trust.
 
 </td>
 <td width="50%" valign="top">
@@ -66,7 +66,7 @@ Sessions running in a terminal or a headless worker show up live. Take over a se
 
 ### Side chat and Quick Chat
 
-Ask about the current session in a side chat (`/btw`) while the lead keeps working, or open a throwaway chat in an empty folder.
+Ask about the current session in a side chat (`/btw`) while the lead keeps working, or open a throwaway chat in an empty folder (Quick Chat, turned on in Settings).
 
 </td>
 </tr>

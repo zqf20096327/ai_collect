@@ -218,7 +218,7 @@ its checksum the same way, replace the binary. Uninstall: delete the
 binary (and the project's `.ai/` if you want the state gone; the
 Windows desktop also keeps `%APPDATA%\Vibe Assembly\preferences.conf`).
 
-**Current status:** 1816 tests in the workspace (1814 passing locally; the 2
+**Current status:** 1831 tests in the workspace (1829 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -253,7 +253,10 @@ savings meter whose saved figure is an *estimate* under a named
 baseline method (context-transfer proxy: direct-Boss baseline estimated
 as measured Boss bytes + measured coder bytes; tokens at bytes/4),
 never presented as measured usage; runs without recorded usage are
-excluded and counted. If a coder seat runs the exact Boss model,
+excluded and counted. The meter is bounded by default to 8192 bytes
+keeping the newest per-run entries with the period totals always
+stated and any omission counted; `--full` returns the exact meter
+(ADR-634). If a coder seat runs the exact Boss model,
 doctor and the summary warn that saving is minimal for that seat. The refusal-by-refusal history behind this paragraph is in [`docs/changelog/readme-history.md`](docs/changelog/readme-history.md).
 Measured token A/B (ADR-610, replacing the ADR-437 synthetic
 shapes; task set `eval/token-ab-tasks.json`, runner
@@ -1351,16 +1354,16 @@ inside `.ai/` refuses before any read, symlink alias included:
 ```bash
 vibe-assembly-agent run --task "Add a health endpoint." --mode code --stream-jsonl --json
 vibe-assembly-agent run --file task.md --mode chat --offline-mock --json
-vibe-assembly-agent runs                       # list known runs (+ locked_by: the run holding the workspace lock, if any)
-vibe-assembly-agent status run-9f2c41ab77     # state, step, cost, elapsed, models
-vibe-assembly-agent logs run-9f2c41ab77        # the run's event log (--json states malformed_lines_skipped when the log held malformed lines)
-vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancelled/failed run
+vibe-assembly-agent runs                       # list known runs, bounded by default to 8192 bytes keeping the newest runs with any omission counted (--full exact, ADR-632; + locked_by: the run holding the workspace lock, if any)
+vibe-assembly-agent status run-9f2c41ab77     # state, step, cost, elapsed, models (bounded by default to 8192 bytes on both surfaces with any omission counted; --full returns the exact status, ADR-631/636)
+vibe-assembly-agent logs run-9f2c41ab77        # the run's event log, bounded by default to the newest 8192 pretty-printed bytes with the omission counted (--tail <n> returns exactly that many; --json states malformed_lines_skipped when the log held malformed lines)
+vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancelled/failed run (result bounded by default to 8192 bytes on both surfaces with any omission counted, answer never shed; --full exact, ADR-633/635; same for run)
 vibe-assembly-agent cancel run-9f2c41ab77      # stop a running run
 vibe-assembly-agent steer run-9f2c41ab77 --kind clarification --message "Use the smaller patch." --message-id msg-1 --json  # applies once at the next step boundary
-vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open
+vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open (--json bounded by default like status; --json --full exact, ADR-631)
 vibe-assembly-agent runs summary run-9f2c41ab77 --boss  # Boss backfill: at most 2048 bytes, dropped detail counted, full receipt named (ADR-622)
 vibe-assembly-agent runs diff run-9f2c41ab77     # bounded unified diff of what the run changed
-vibe-assembly-agent runs savings --period 30     # Boss/coder split + labelled savings estimate (7/30/all)
+vibe-assembly-agent runs savings --period 30     # Boss/coder split + labelled savings estimate (7/30/all; bounded by default to 8192 bytes keeping the newest entries, totals always stated, omission counted; --full exact, ADR-634)
 vibe-assembly-agent doctor --probe               # prove each mapped (or, unmapped, assignment-resolved) model answers
 ```
 
@@ -1404,9 +1407,9 @@ unknown argument refuses even when its value is `null`:
 `vibe_assembly_agent_roles` (get / validate / set), `vibe_assembly_router_models`,
 `vibe_assembly_recommend_models`, `vibe_assembly_run_task` (with
 `stream_events: true` it emits `notifications/message` lines as the run
-works; otherwise it returns the full event log in the result; `dry_run: true`
+works; otherwise it returns the event log inside the result document, bounded by default to 8192 pretty-printed bytes in total with any omission counted in `document_omitted` and the exact retrieval named in `document_full`, `full: true` returns the exact result and whole event log (ADR-630/633; `agent_runs` logs with an explicit tail returns exactly that many events); `dry_run: true`
 returns a side-effect-free preview instead of running),
-`vibe_assembly_agent_runs` (list / status / logs / summary / steer / cancel / resume),
+`vibe_assembly_agent_runs` (list / status / logs / summary / steer / cancel / resume; list, status, summary and resume-result documents are bounded by default to 8192 pretty-printed bytes with any omission counted in `document_omitted` and the exact retrieval named in `document_full`, `full: true` returns the exact document, ADR-631/632/633),
 `vibe_assembly_plan` (create / run / step / status / cancel / preview),
 `vibe_assembly_agent_doctor`,
 `vibe_assembly_chat_list` / `vibe_assembly_chat_show` /
@@ -1702,32 +1705,4 @@ below the floor beside no true positive on tuning), test files
 filling the first chunk (the `_tests` suffix also escaped the
 test classifier), and module re-export files. After: tuning
 precision 45/145 with recall 45/52, held-out precision 24/94
-with recall 24/28; the fixture corpus is unchanged at
-precision 23/26 with recall 23/26, and the old transport.rs
-query now reveals both transport.rs and proto.rs (precision
-2/4 on that task). The corpora are local snapshots, not a
-public benchmark, and precision is file-level at step 0 only;
-that limit is stated, not papered over.
-
-```bash
-vibe-assembly-agent orient --query "how does routing work" --budget-bytes 20000 --json
-# expand: --step 1 --spent-bytes <receipt.cumulative_bytes> --seen-id <id> [--seen-id <id> ...]
-```
-
-**Prior-art gate (ADR-425).** Before implementing an idea or wave,
-`vibe_assembly_prior_art` (MCP, workspace-bound),
-`vibe-assembly-agent prior-art`, and `vibe-assembly prior-art` search
-the workspace archive — experience lessons, decisions, changelog,
-known bugs, and incidents — for what was already tried. The document
-states `status` (`precedent_found` | `no_precedent` |
-`empty_archive` | `truncated_archive`), ranked matches with
-source, matched tokens, strength, and a bounded excerpt, the
-documents and sources searched (absent sources stated, never
-silently skipped), and one exact `next_action`
-(`read_precedent` | `proceed` | `seed_archive` |
-`search_truncated_sources`). A source stating more documents
-than the per-source cap judged states itself in
-`sources_truncated`, and a no-match searched prefix answers
-`truncated_archive` instead of certifying `proceed` over
-documents never judged (ADR-441). Each match excerpt anchors on a
-matched segment in t
+with recall 24/28; the fixture corpus is unchan

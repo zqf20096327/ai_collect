@@ -1,10 +1,6 @@
 # InfraAssist
 
-**AI-Powered Assistant for On-Premises and Cloud Infrastructure Setup and Troubleshooting Using Retrieval-Augmented Generation**
-
-> **Academic Context:** M.Tech. (Artificial Intelligence and Data Science) Thesis Project, IIT Patna  
-> **Candidate:** Upkar Chaudhary (`PA2503MTH416`)  
-> **Supervisor:** Prashant Singh (Senior Solution Architect, HCL Technologies)  
+**AI-Powered Assistant for On-Premises and Cloud Infrastructure Setup and Troubleshooting Using Retrieval-Augmented Generation*
 > **Session:** 2026–2027  
 > **Live Web App:** `https://infraassist-5fa92.web.app`  
 > **Live API:** `https://infraassist-api.onrender.com` (`/api/v1/health`)

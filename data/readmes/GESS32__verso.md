@@ -27,7 +27,7 @@ Verso queues jobs for local AI and other tools so they can share one GPU and CPU
 
 Say you’re chatting with a local model and want to generate a few images. If both use the same GPU, Verso runs jobs
 for the same engine back to back so it reloads models less often. If the chat engine has to stop, Verso asks first.
-The job waits until you allow it in the terminal or in Verso Deck.
+The job waits until you allow it in the terminal, in the window of the station or in Verso Deck.
 
 **One computer is enough.** Verso Station comes with Verso CLI. Run `verso` in the terminal on that computer or give
 an AI agent access to the same tools. You can also connect from a Mac with Verso Deck.
@@ -65,6 +65,24 @@ I haven’t tested NVIDIA yet. You install the engines and models yourself.
       <img src="docs/media/deck-run.gif" alt="Verso Deck: pick a tool, choose a file, watch the progress, open the result">
       <p><b>Run a job from your Mac.</b> Pick a tool and a file in the menu bar. Follow the job in Verso Deck and
       open the result when it’s ready.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/media/window-overview-dark.png">
+        <img src="docs/media/window-overview-light.png" alt="The window of Verso Station, page Overview: a job waits for permission to switch engines, the chat model is running, the queue and the load of the GPU, its memory and the CPU below.">
+      </picture>
+      <p><b>See the station in a window.</b> On Ubuntu 26.04 or newer, the <a href="docs/window.md">window</a> shows what runs,
+      what waits for your answer and how busy the computer is. Start and stop engines, turn tools on and connect your other devices.</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/media/window-files-dark.png">
+        <img src="docs/media/window-files-light.png" alt="The window of Verso Station, page Files: pictures of a vat, a bell, a hammer and an anvil that the station has made.">
+      </picture>
+      <p><b>Find every result in one place.</b> Look at pictures, video, sound and text, download or delete them, and choose
+      how long the station keeps them.</p>
     </td>
   </tr>
   <tr>
@@ -114,6 +132,9 @@ curl -fsSL https://gess32.github.io/verso/install.sh | sh   # adds the signed ap
 systemctl --user enable --now verso-station
 verso status
 ```
+
+For the [window](docs/window.md) of the station, run `sudo apt install verso-desktop` as well. It needs Ubuntu 26.04 or newer:
+older releases lack the version of libadwaita, a system library, that it is built with. The station and `verso` don’t need it.
 
 <details>
 <summary>Without the script</summary>

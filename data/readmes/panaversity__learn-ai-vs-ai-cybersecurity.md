@@ -10,6 +10,8 @@
 
 **Go straight to the course:** [How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you) · [Start with Step 00](step-00-ready-scoped-and-sworn/) · [At a glance](#at-a-glance) · [What you build](#what-you-build) · [Who it is for](#who-it-is-for) · [Roadmap](#roadmap)
 
+**Updates and news:** follow the [WhatsApp channel](https://whatsapp.com/channel/0029Vb9teiC3LdQdG3IT7v0E) for the bootcamp and [its book](https://aicybersecurity.panaversity.org).
+
 <p align="center">
   <a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">
     <img src="https://img.youtube.com/vi/cAlZ1wzpif8/maxresdefault.jpg" alt="Watch on YouTube: The AI Hackpocalypse Explained, a video by MARK&amp;AI" width="720">
@@ -237,15 +239,15 @@ Nothing physical is needed. Every router, switch and server is a small container
 
 Tested on an Apple Silicon Mac on 20 December 2026: the core lab started in seconds and used about 1.1 GB; with the servers, intrusion detection and Wazuh running, the whole lab used about 6.2 GB. **A laptop with 16 GB of memory is the target minimum**, with Wazuh run only in the steps that need it. Windows laptops (WSL2) and Intel Macs are still being tested. [The practice network](docs/the-practice-network.md) has the topology, the address plan and the test results.
 
-## How you work: Claude Code and OpenCode, equal partners
+## How you work: Claude Code builds, OpenCode tests
 
-You work with an AI coding agent, and you choose which one: **Claude Code** (the **Code** tab in Claude Desktop) or **[OpenCode](docs/set-up-opencode.md)**. Either one can do every step, with the same prompts, the same evidence and the same grading. When this bootcamp says **"your agent"**, it means the one you are using.
+You work with two AI coding agents, and each has its job ([two agents, two jobs](docs/working-with-your-agent.md#two-agents-two-jobs)). **Claude Code** (the **Code** tab in Claude Desktop) plans, builds and fixes. **[OpenCode](docs/set-up-opencode.md)**, with an open-weight or local model that you choose, does the security testing in your own lab, because Claude's safety checks can stop that work even when you are defending. The rails are the same in both. OpenCode alone can also do every step, with the same prompts, evidence and grading. When this bootcamp says **"your agent"**, it means the one you are using.
 
-You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**: type `Teach me step 05` (with your step's number), and your agent teaches the step and asks you questions as you go. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both.
+You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**: type `Teach me step 05` (with your step's number), and your agent teaches the step and asks you questions as you go. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both. To learn Claude Code in depth, read [Chapter 12, Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/overview/), in our book, The AI Agent Factory.
 
 | | Claude Code | OpenCode |
 | --- | --- | --- |
-| Use it for | Every step | Every step, and our pick for the security work |
+| Use it for | Architecture, building, patches and fixes | Repeating the steps' attacks in the lab, fuzzing your own code, testing detections; every step, if it is your only agent |
 | Models | Claude | The one you choose, including free ones and ones on your own laptop |
 | Cost | A paid Claude plan (Pro or above) | Can be free |
 | Checks targets against `SCOPE.md` | The scope guard blocks them for you | You read every target before you approve it |
@@ -337,9 +339,15 @@ Here is the kind of thing these checks catch. A sign-in page answers `200 OK` to
 
 ## How you learn: Read, Build, Defend
 
-This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**. **Read** the official docs and the book's chapters on governing and securing AI Workers at home, for understanding. **Build** each step in your own fork, for skill. **Defend** your work, through AI versus AI drills, AI-closed checks, seven recorded defences and grading against a public rubric, for proof that someone else can check. Competence first; the certificate follows.
+This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**. **Read** the lessons that the step names in our book at home, for understanding. **Build** each step in your own fork, for skill. **Defend** your work, through AI versus AI drills, AI-closed checks, seven recorded defences and grading against a public rubric, for proof that someone else can check. Competence first; the certificate follows.
 
-The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and the code that runs them, but it has no chapters on networking, servers, directories, endpoints or forensics. So milestones 1 to 4 link official sources (Cisco's CCNA exam topics, MITRE ATT&CK, OWASP, CIS, NIST and each tool's docs), and milestones 5 to 7 link the book.
+This bootcamp has its own book, [*AI vs. AI: Learn Cyber Security in the Age of AI Attackers*](https://aicybersecurity.panaversity.org), free to read online. **The two belong together: the book explains, and the bootcamp builds.**
+
+- **From a step to the book.** Every step opens its **Learn first** section with the lessons to read before you start. The book has [the whole list on one page](https://aicybersecurity.panaversity.org/docs/bootcamp-map/).
+- **From the book to a step.** Every lesson and chapter shows, under its title, which topics of CCNA, SecAI+ and PCCD-F it covers, and which steps it prepares.
+- **For the exams.** The book's [exam map](https://aicybersecurity.panaversity.org/docs/exam-map/) names the lessons for every exam topic, and the [PCCD-F exam guide](docs/pccd-f-exam-guide.md) the chapters for every domain.
+
+Where a step builds an AI worker, it also links [*The AI Agent Factory*](https://agentfactory.panaversity.org/), our book on building and governing AI Workers. And every step links the official sources: Cisco's exam topics, MITRE ATT&CK, OWASP, CIS, NIST and each tool's docs.
 
 ## Getting started
 
@@ -353,6 +361,8 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 > ⛔ **Do not open pull requests to this repository.** Your work stays in your fork, and you submit through the form in [SUBMITTING.md](SUBMITTING.md).
 
 > 💬 **Have a question? [Create an issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues).** Name the step in the title. Never paste a key, a password, a token or anything from a real system.
+
+> 📣 **Updates and the latest news** come to the [WhatsApp channel](https://whatsapp.com/channel/0029Vb9teiC3LdQdG3IT7v0E). Use this link and not a search, because anybody can copy the name of a channel.
 
 Two skills come with your fork: the [work-checker](docs/work-checker.md), which checks a step before you commit it (including that nothing secret or real is in it), and [practice-questions](docs/practice-questions.md), which asks you a step's questions (and step 35's 40 AI basics questions) one at a time, explains them and runs step 36's mocks as timed sittings.
 

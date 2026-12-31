@@ -54,7 +54,7 @@ A chat that shows its work. Reasoning streams into a panel you can fold away; on
 </picture>
 
 - **Rendered as it streams** — highlighted code, tables, KaTeX, Mermaid, and HTML you can run in place. Blocks render one by one, so a fast model doesn't make the window stutter.
-- **What's on, at a glance** — the message box itself shows what the next message will use (thinking, web search, the knowledge base), each one click from off.
+- **What's on, at a glance** — the message box itself shows what the next message will use: how hard the model thinks, picked right there, and web search or the knowledge base, each one click from off.
 - **Pictures in** — any vision model: a GGUF with its projector, or an MLX build.
 - **Canvas** — ask for a page and watch it build in a live preview beside its source; later changes land as patches.
 - **Web search without a key**, full-text search across your history, and export to Markdown, JSON, a web page or PDF.
@@ -131,7 +131,7 @@ It runs in a helper process of its own, `chaty-audio` — Metal on a Mac, Vulkan
 Drop in PDFs, Word files, slides, spreadsheets, Markdown or code. Chaty indexes them on your machine, retrieves by meaning and by keyword, and cites the passage behind each claim — or says plainly when your documents don't cover the question.
 
 - **Scans, read page by page** by a vision model; charts inside documents can be described so they're searchable too.
-- **Deep Research** — several rounds of web search and reasoning, written up as a report that cites only what it used; export to PDF or Markdown.
+- **Deep Research** — the topic taken apart into questions, searched in several rounds and written up as a report that cites only what it used. Every report is kept, can be asked about, and exports to PDF or Markdown.
 - **A two-host podcast** from a knowledge base, saved as WAV.
 
 ## Voice

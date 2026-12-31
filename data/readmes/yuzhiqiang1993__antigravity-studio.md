@@ -4,7 +4,7 @@
 
 # Antigravity Studio
 
-**Local desktop gateway and companion for Google Antigravity — App, IDE, CLI, and VS Code.**
+**Local BYOK Gateway & Composer HUD for Google Antigravity — App, IDE, CLI, and VS Code.**
 
 Plug external or local models into native Antigravity without losing context · Live Composer HUD, themes & pixel sprites · Local Account Vault & optional multi-account switching · 100% local, zero relay server.
 
@@ -245,9 +245,16 @@ Antigravity Clients (App / IDE / CLI / VS Code Extension)
 
 ## Demo Video
 
+https://github.com/user-attachments/assets/5e920d81-5af9-45fa-8647-63ad0ef3fb37
+
+> 27-second silent English walkthrough: Composer HUD & live pixel sprites, community themes, 34+ BYOK presets, Gateway Hub, and local usage analytics.
+
+<details>
+<summary>Full 02:18 walkthrough (Chinese narration)</summary>
+
 https://github.com/user-attachments/assets/56421265-6e84-4f2f-b978-e81ce126fbb6
 
-> Walkthrough (`02:18` · Chinese narration): 4-client integration, multi-account failover, per-account proxy & Google quick links, BYOK DeepSeek / Ollama, Composer HUD, cross-client sessions, and local usage.
+</details>
 
 ## FAQ
 
@@ -294,8 +301,8 @@ Thanks to everyone who has helped shape Antigravity Studio with bug reports, sou
 <!-- AUTO:CONTRIBUTORS:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/guilingzhouyi-creator"><img src="https://avatars.githubusercontent.com/guilingzhouyi-creator?s=128" width="52" height="52" alt="@guilingzhouyi-creator"/><br/><sub><b>@guilingzhouyi-creator</b></sub></a><br/><sub><a href="https://github.com/yuzhiqiang1993/antigravity-studio/issues?q=is%3Aissue+author%3Aguilingzhouyi-creator">28 issues</a></sub></td>
-    <td align="center" width="150"><a href="https://github.com/q969468098"><img src="https://avatars.githubusercontent.com/q969468098?s=128" width="52" height="52" alt="@q969468098"/><br/><sub><b>@q969468098</b></sub></a><br/><sub><a href="https://github.com/yuzhiqiang1993/antigravity-studio/issues?q=is%3Aissue+author%3Aq969468098">15 issues</a></sub></td>
+    <td align="center" width="150"><a href="https://github.com/guilingzhouyi-creator"><img src="https://avatars.githubusercontent.com/guilingzhouyi-creator?s=128" width="52" height="52" alt="@guilingzhouyi-creator"/><br/><sub><b>@guilingzhouyi-creator</b></sub></a><br/><sub><a href="https://github.com/yuzhiqiang1993/antigravity-studio/issues?q=is%3Aissue+author%3Aguilingzhouyi-creator">31 issues</a></sub></td>
+    <td align="center" width="150"><a href="https://github.com/q969468098"><img src="https://avatars.githubusercontent.com/q969468098?s=128" width="52" height="52" alt="@q969468098"/><br/><sub><b>@q969468098</b></sub></a><br/><sub><a href="https://github.com/yuzhiqiang1993/antigravity-studio/issues?q=is%3Aissue+author%3Aq969468098">17 issues</a></sub></td>
     <td align="center" width="150"><a href="https://github.com/zpvel"><img src="https://avatars.githubusercontent.com/zpvel?s=128" width="52" height="52" alt="@zpvel"/><br/><sub><b>@zpvel</b></sub></a><br/><sub><a href="https://github.com/yuzhiqiang1993/antigravity-studio/issues?q=is%3Aissue+author%3Azpvel">5 issues</a></sub></td>
     <td align="center" width="150"><a href="https://github.com/shiyangh76-max"><img src="https://avatars.githubusercontent.com/shiyangh76-max?s=128" width="52" height="52" alt="@shiyangh76-max"/><br/><sub><b>@shiyangh76-max</b></sub></a><br/><sub><a href="https://github.com/yuzhiqiang1993/antigravity-studio/issues?q=is%3Aissue+author%3Ashiyangh76-max">3 issues</a></sub></td>
     <td align="center" width="150"><a href="https://github.com/asdfgh1445"><img src="https://avatars.githubusercontent.com/asdfgh1445?s=128" width="52" height="52" alt="@asdfgh1445"/><br/><sub><b>@asdfgh1445</b></sub></a><br/><sub><a href="https://github.com/yuzhiqiang1993/antigravity-studio/issues?q=is%3Aissue+author%3Aasdfgh1445">3 issues</a></sub></td>

@@ -20,7 +20,7 @@
   </p>
 
   <p align="center">
-    <strong>English</strong> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <a href="README_KO.md">한국어</a>
+    <strong>English</strong> · <a href="docs/zh-CN/README.md">简体中文</a> · <a href="docs/zh-TW/README.md">繁體中文</a> · <a href="docs/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/ja-JP/README.md">日本語</a> · <a href="docs/de-DE/README.md">Deutsch</a> · <a href="docs/ko-KR/README.md">한국어</a>
   </p>
 
   <p align="center">
@@ -123,7 +123,7 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
   <img src="ui/public/bloome-outreach-tmp.png" alt="Bloome" width="850" />
 </p>
 
-- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. This service has been discontinued (official website link removed).
+- Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -306,6 +306,7 @@ The repository already includes automated backend and frontend tests.
 - Special thanks to Rui Yang and Haoyu Wang (Johns Hopkins University) for responsibly reporting a Host Header poisoning issue in the built-in tool icon URL construction and helping improve the security of this project.
 - Special thanks to Ryan B for responsibly reporting an SSRF vulnerability in the custom API-tool server URL and helping improve the project's outbound request security.
 - Thanks to 汪钶楠 (Wang Kenan) for reporting an AppleScript argument-handling concern in the macOS screenshot helper and helping us verify a safe fix.
+- Thanks to Ugur Celik for responsibly reporting a security concern in workflow template rendering.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

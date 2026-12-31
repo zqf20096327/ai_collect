@@ -1,16 +1,18 @@
- <div align="center">
+<div align="center">
 
-<img src="https://github.com/unforgound.png" alt="Ethical-Unsensord-Ai Logo" width="180">
+<img src="https://github.com/unforgound.png" alt="Ethical-Uncensored-AI Logo" width="180">
 
 # Ethical-Uncensored-AI
 
 ### A Global Directory of AI Platforms, Open Models & Local AI Tools
 
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=7C3AED&center=true&vCenter=true&width=720&lines=Discover+AI+Platforms;Explore+Open+Models;Run+AI+Locally;Build+Responsibly" alt="Typing animation">
+
 Discover AI chat platforms, model aggregators, local AI applications, open-weight models, APIs, and community resources.
 
-**Maintained by [ethical-security](https://github.com/ethical-security-support)**
+**Maintained by [Unforgound](https://github.com/unforgound)**
 
-[![GitHub](https://img.shields.io/badge/GitHub-ethical--tool-181717?style=for-the-badge&logo=github)](https://github.com/ethical-tool)
+[![GitHub](https://img.shields.io/badge/GitHub-unforgound-181717?style=for-the-badge&logo=github)](https://github.com/unforgound)
 [![AI Directory](https://img.shields.io/badge/AI-Directory-7C3AED?style=for-the-badge)](#-global-ai-directory)
 [![Hosted AI](https://img.shields.io/badge/Hosted-AI%20Platforms-0891B2?style=for-the-badge)](#-hosted-ai-chat-platforms)
 [![Local AI](https://img.shields.io/badge/Local-AI%20Tools-16A34A?style=for-the-badge)](#-run-ai-locally)
@@ -34,6 +36,8 @@ This project brings together useful AI resources in one organized place, making 
 - Open-weight and community models
 - AI model providers
 - Developer APIs and integrations
+- Uncensored LLM models for authorized cyber security research
+- Tool-calling and computer-control agent models
 - AI research and community resources
 
 > **Disclaimer:** Not every listed platform is fully uncensored. Features, availability, pricing, privacy policies, and usage restrictions depend on individual providers.
@@ -145,6 +149,64 @@ Resources for integrating AI models into development projects.
 - [GitHub AI Topics](https://github.com/topics/large-language-models) — Discover AI development projects.
 - [GitHub Uncensored Topics](https://github.com/topics/uncensored) — Explore community repositories.
 
+### 8. Uncensored LLM Models for Cyber Security
+
+Low-refusal and security-focused open models for **authorized** cyber security learning, CTF practice, defensive research, secure coding, log analysis, and professional reporting. Always test only systems you own or have written permission to test.
+
+| Model | Size | Best For | Why It Is Useful | Link |
+|---|---:|---|---|---|
+| **Dolphin 2.9 Llama 3 8B** | 8B | Local security assistant | Uncensored fine-tune, runs on modest hardware, good for concepts and reports | [Hugging Face](https://huggingface.co/cognitivecomputations/dolphin-2.9-llama3-8b) |
+| **Dolphin 3.0 Mistral 24B** | 24B | Stronger reasoning and coding | Larger Dolphin model with better detail and function-calling ability | [Hugging Face](https://huggingface.co/dphn/Dolphin3.0-Mistral-24B) |
+| **Llama 3.1 8B Instruct Abliterated** | 8B | Low-refusal local research | Abliterated Llama model for authorized lab discussion and analysis | [Hugging Face](https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated) |
+| **Huihui Qwen3 Coder 30B A3B Abliterated** | 30B MoE | Secure coding and code review | Coding-focused model for reviewing code, finding logic errors, and writing defensive fixes | [Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated) |
+| **Cybersecurity BaronLLM GGUF** | 8B class | Cyber security Q&A | Security-focused community model in GGUF format for local runtimes | [Hugging Face](https://huggingface.co/AlicanKiraz0/Cybersecurity-BaronLLM_Offensive_Security_LLM_Q6_K_GGUF) |
+| **Red-Team & Offensive LLMs Collection** | Mixed | Model discovery | Curated collection of uncensored and pentest-oriented models for CTF and defensive research | [Collection](https://huggingface.co/collections/Ferr0/red-team-and-offensive-llms) |
+
+#### Cyber Security Model Selection Guide
+
+| Your Hardware | Recommended Starting Point | Best Use |
+|---|---|---|
+| 8–16 GB RAM / small GPU | Dolphin 2.9 Llama 3 8B | Learning, notes, reports, basic analysis |
+| 16–32 GB RAM / medium GPU | Dolphin 3.0 Mistral 24B quantized | Better reasoning, coding help, detailed reports |
+| 32 GB+ RAM / strong GPU | Qwen3 Coder 30B A3B quantized | Code review, secure coding, complex analysis |
+| No strong computer | Hosted AI platforms above | Chat, research, and document help |
+
+> **Authorized use only:** These models do not give permission to attack any system. Use them for your own lab, CTFs, defensive work, and systems covered by written authorization.
+
+### 9. LLM Models That Can Control a Machine & Call Tools
+
+These models can produce structured tool calls. When connected to an agent framework, they can help operate files, terminal commands, browsers, APIs, and desktop workflows. The model alone does not control the computer; an agent application and your permissions connect it to tools.
+
+| Model | Size | Tool-Calling Strength | Best For | Link |
+|---|---:|---|---|---|
+| **Qwen3 32B** | 32B | Excellent | General agents, APIs, coding, multi-step tasks | [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B) |
+| **Qwen2.5 Coder 32B Instruct** | 32B | Excellent | Coding agents, terminal workflows, code editing | [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct) |
+| **Hermes 3 Llama 3.1 8B** | 8B | Very good | Small local agents and function calling | [Hugging Face](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B) |
+| **Hermes 3 Llama 3.1 70B** | 70B | Excellent | Strong steerable agents on powerful hardware | [Hugging Face](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B) |
+| **Llama 3.3 70B Instruct** | 70B | Very good | General agents with broad ecosystem support | [Hugging Face](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct) |
+| **Mistral Small 24B Instruct** | 24B | Very good | Fast agents, APIs, and structured outputs | [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501) |
+
+#### Agent Frameworks That Connect Models to Your Machine
+
+| Framework | What It Controls | Best For | Link |
+|---|---|---|---|
+| **Open Interpreter** | Terminal, files, and code execution | Local computer tasks with a language model | [GitHub](https://github.com/OpenInterpreter/open-interpreter) |
+| **OpenHands** | Code workspace, terminal, and browser | Software development agents | [GitHub](https://github.com/All-Hands-AI/OpenHands) |
+| **Browser Use** | Web browser | Website navigation and browser automation | [GitHub](https://github.com/browser-use/browser-use) |
+| **OmniParser** | Screen understanding | GUI agents that need to see buttons and interface elements | [GitHub](https://github.com/microsoft/OmniParser) |
+
+#### Safe Machine-Control Setup
+
+| Layer | Recommended Choice |
+|---|---|
+| Small local agent | Hermes 3 8B + Open Interpreter |
+| Coding agent | Qwen2.5 Coder 32B + OpenHands |
+| Browser agent | Qwen3 32B + Browser Use |
+| Desktop GUI agent | Strong vision model + OmniParser + approval before clicks |
+| Safety | Sandbox/VM, least privilege, confirm before delete/send/install, never share passwords or tokens |
+
+> **Safety rule:** Never give an agent unrestricted administrator access. Review commands before execution, keep backups, and use a virtual machine for experiments.
+
 ---
 
 ## ⚡ Quick Start — What Should You Explore?
@@ -158,6 +220,8 @@ Resources for integrating AI models into development projects.
 | Discover open-weight models | Hugging Face |
 | Integrate AI into applications | OpenRouter API, Ollama API |
 | Explore AI development | GitHub, Hugging Face |
+| Authorized cyber security research | Dolphin, BaronLLM, Qwen3 Coder Abliterated |
+| Machine-control / tool-calling agent | Qwen3, Hermes 3, Open Interpreter, OpenHands |
 
 ## 🔒 Privacy, Security & Licensing
 
@@ -199,17 +263,17 @@ Ethical-Uncensored-AI/
 
 ## 👨‍💻 Maintainer
 
-**Ethical Security**
+**Unforgound**
 
-GitHub: https://github.com/ethical-security-support
+GitHub: https://github.com/unforgound
 
 ---
 
 <div align="center">
 
-<img src="https://github.com/unforgound.png" width="80" alt="unforgound">
+<img src="https://github.com/unforgound.png" width="80" alt="Unforgound">
 
-### Ethical-Unsensord-Ai
+### Ethical-Uncensored-AI
 
 **Discover AI. Explore Models. Build Responsibly.**
 

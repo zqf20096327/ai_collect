@@ -64,7 +64,7 @@ docker compose exec coding2api python scripts/create_user.py admin --role admin
 ```
 > **Docker 数据必须放 named volume**：compose 默认用 `coding2api-data`（VM 本地 ext4）。**别改回 `./data:/app/data`**——macOS 的 virtiofs 上放 SQLite 会损坏库。原因与迁移见「[部署注意](#部署注意)」。
 
-拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.18.1`）。镜像同时提供 `linux/amd64` 与 `linux/arm64` 两层，Apple Silicon 直接拉原生 arm64（不走 Rosetta）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
+拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.18.3`）。镜像同时提供 `linux/amd64` 与 `linux/arm64` 两层，Apple Silicon 直接拉原生 arm64（不走 Rosetta）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
 
 ## 用户与角色
 
@@ -173,7 +173,7 @@ curl http://127.0.0.1:8000/v1/embeddings \
 
 ### CodeBuddy / WorkBuddy Code 国内（`codebuddy`）
 
-[copilot.tencent.com](https://copilot.tencent.com)（CodeBuddy 已更名 WorkBuddy Code，provider id 仍为 `codebuddy`），需真实账号，设备码登录（或粘 `{"token":"..."}`）。上游 `POST /v2/chat/completions` **仅流式**；内置检索（`/v1/tools/search` + `/v1/fetch`）只在国内 / 国际两条渠道实现；成长中心仅此渠道。签到、额度探测、活跃上报、token 预刷新齐全。出站自称 CLI 版本由 `CODEBUDDY_CLI_VERSION` 控制（默认 2.190.0，可回退 2.107.0）。`11128` 正文风控、`11140` 账号风控、`6004` / `11102` / `11158` / `14401` 模型级、`11115` 上下文超限；`11101` + `unsupported content type` 首遇即判 INVALID（跳过该上游、不冷却、不换号）；裸 HTTP 500/502/503（无业务码）仅换号、不记账号健康（`UPSTREAM_SERVER`）。完整分类见 [TECHNICAL.md §5.9](TECHNICAL.md)。
+[copilot.tencent.com](https://copilot.tencent.com)（CodeBuddy 已更名 WorkBuddy Code，provider id 仍为 `codebuddy`），需真实账号，设备码登录（或粘 `{"token":"..."}`）。上游 `POST /v2/chat/completions` **仅流式**；内置检索（`/v1/tools/search` + `/v1/fetch`）只在国内 / 国际两条渠道实现；成长中心仅此渠道。签到、额度探测、活跃上报、token 预刷新齐全。出站自称 CLI 版本由 `CODEBUDDY_CLI_VERSION` 控制（默认 2.191.3，可回退 2.107.0）；国内站出站对齐官方 `@tencent-ai/codebuddy-code@2.191.3` **Linux CLI** 形态（`X-Client-Version/Platform/Product`、`X-Agent-Core/Runtime/Type`、`X-Feature-Module`、`x-stainless` 7.39.0/v24.21.0；登录 `auth/state` 生成并持久化账号级 `X-Device-Id`/`X-Channel-Device-Id`/`X-Device-Name`，授权链接补 `version`，轮询与刷新共用 `X-Client-*` 头；不发送 `X-Device-Token`，Linux CLI 明确豁免）。`11128` 正文风控、`11140` 账号风控、`6004` / `11102` / `11158` / `14401` 模型级、`11115` 上下文超限；`11101` + `unsupported content type` 首遇即判 INVALID（跳过该上游、不冷却、不换号）；裸 HTTP 500/502/503（无业务码）仅换号、不记账号健康（`UPSTREAM_SERVER`）。完整分类见 [TECHNICAL.md §5.9](TECHNICAL.md)。**会话被上游撤销**（网关 401 的 `WWW-Authenticate: error_description="Session has been revoked..."`，refresh 返回 `12153 invalid_grant: refresh token revoked`）会硬禁用凭证，`disabled_reason` 直接写「会话已被上游撤销」；这是上游风控/批量吊销，不是本地 token 过期，复探额度也救不回，需重新登录——且连续重登会提高风险分，重登后仍可能首条消息即失效。
 
 ### CodeBuddy / WorkBuddy Code 国际（`codebuddy_intl`）
 
@@ -683,7 +683,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `MODEL_BLOCKLIST` | 见 `src/config.py` | 列表黑名单（fnmatch，仅影响展示），按归一后写法匹配 |
 | `TRAE_ACCOUNT_IDENTITIES` | `0` | TRAE 本账号拥有的访问身份（`0`=免费档，`1/2/3/5/100`=各档付费/团队/内部）。白名单不含本账号身份的会员模型选中必回 1005，故拉取时过滤；留空 = 不过滤。可热更 |
 | `TRAE_ASSUMED_CACHE_RATIO` | `0.95` | TRAE 未上报缓存命中时的假定命中率（`[0,1]`），只影响积分 / 成本估算，报表仍记 NULL。可热更，校准任务自动回写 |
-| `TRAE_CHAT_TRANSPORT` | `llm_utils_chat` | TRAE 对话通道：`llm_utils_chat`（默认，旧明文通道）或 `create_agent_task`（官方桌面客户端加密通道）。新通道遇 403 `access_rejected` 自动回退旧通道并告警。非热更，需重启 |
+| `TRAE_CHAT_TRANSPORT` | `create_agent_task` | TRAE 对话通道：`create_agent_task`（默认，官方桌面客户端加密通道，补齐 `X-Helios`/`X-Medusa` 与 `available_tool_list` 准入项）或 `llm_utils_chat`（旧明文通道，上游 2026-12-26 起全量 403 `access_rejected [U002]`）。新通道遇 403 `access_rejected` 自动回退旧通道并告警。非热更，需重启 |
 | `CACHE_RATIO_INTERVAL_MINUTES` | `360` | 缓存命中率校准周期（下限 60）。用近 7 天余额差整窗反推实际命中率，漂移 ≥0.01 才回写。可热更 |
 | `MODEL_FALLBACK_GROUPS` | `""` | 跨渠道 fallback 组：`组名=成员1,成员2;…`。留空不启用 |
 | `ALLOWED_HOSTS` | 空 | Host 白名单，防 DNS rebinding |
@@ -701,7 +701,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `HOST` / `PORT` | `127.0.0.1` / `8000` | 监听地址与端口（compose 默认 `0.0.0.0`）；`PORT` 同时决定宿主映射 |
 | `CODEBUDDY_API_ENDPOINT` | `https://copilot.tencent.com` | 上游地址；改动须同步白名单 |
 | `CODEBUDDY_ALLOWED_ENDPOINTS` | 官方两站（见 compose） | 端点白名单；真实 Token 只发名单内 |
-| `CODEBUDDY_CLI_VERSION` | `2.190.0` | 国内站出站自称的 CLI 版本（`X-IDE-Version`/UA）；WorkBuddy Code 5.0 随包 2.19x，旧值 `2.107.0` 可作回退 |
+| `CODEBUDDY_CLI_VERSION` | `2.191.3` | 国内站出站自称的 CLI 版本（`X-IDE-Version`/UA/`X-Client-Version`）；对齐官方 Linux CLI 2.191.3，旧值 `2.107.0` 可作回退 |
 | `CODEBUDDY_INTL_API_ENDPOINT` | `https://www.codebuddy.ai` | 国际站地址 |
 | `CODEBUDDY_INTL_CLI_VERSION` | `2.190.0` | 国际站出站 CLI 版本（`X-IDE-Version`/UA），改前先核 npm latest |
 | `CODEBUDDY_INTL_ALLOWED_ENDPOINTS` | `https://www.codebuddy.ai` | 国际站白名单，刻意不含国内站 |
@@ -943,24 +943,4 @@ sudo install -m 644 deploy/systemd/frps.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now frps
 sed 's/__TUNNEL_DOMAIN__/ai-api.example.com/g' deploy/nginx/coding2api.conf \
     | sudo tee /etc/nginx/sites-available/coding2api.conf >/dev/null
-sudo ln -sf /etc/nginx/sites-available/coding2api.conf /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d ai-api.example.com
-```
-DNS 把域名 A 记录指向 VPS 公网 IP；境外 VPS 无需 ICP 备案。
-
-家中 Mac 侧：
-```bash
-brew install frp
-./scripts/install-frpc.sh --server <VPS 公网地址> --token <与 VPS 一致的 token>
-launchctl print gui/$(id -u)/com.coding2api.frpc | grep -E 'state|pid'
-./scripts/install-frpc.sh --uninstall
-```
-`frpc.toml` 用 `{{ .Envs.FRP_SERVER_ADDR }}` 模板取值；地址与 token 由 plist 注入，token 落 `secrets/frpc-token`（600，已 gitignore）。
-
-`.env` 同步三处：
-
-| 变量 | 值 | 漏了会怎样 |
-|---|---|---|
-| `ALLOWED_HOSTS` | 追加隧道域名 | 隧道侧全部 400 `invalid host header` |
-| `PUBLIC_BASE_URL` | `https://<隧道域名>` | TRAE 回调基址错、不下发 HS
+sudo ln -sf /etc/nginx/

@@ -117,6 +117,11 @@ docker run -d --name kirocrew \
   ghcr.io/kirodotdev/kirocrew:stable
 ```
 
+This starts the dashboard. Docker's default rules usually block the sandbox that
+the agent runs in, so chats stop at **Sandbox unavailable**. To chat, start the
+container with the options in
+[Let the agent run](docs/guides/docker.md#let-the-agent-run).
+
 See the [Docker guide](docs/guides/docker.md) for first-run login, channel tags,
 [upgrades](docs/guides/docker.md#state-and-upgrades), and the container security
 model.
@@ -903,6 +908,4 @@ make this tool possible:
 <a href="https://github.com/gmealy1" title="Gavin Mealy"><img src="https://github.com/gmealy1.png?size=64" width="64" height="64" alt="Gavin Mealy" /></a>
 <a href="https://github.com/Godivamasterpiece" title="Vivek Teja Sayyaparaju"><img src="https://github.com/Godivamasterpiece.png?size=64" width="64" height="64" alt="Vivek Teja Sayyaparaju" /></a> <!-- wokeignore:rule=master -->
 <a href="https://github.com/goel-akas" title="Akash Goel"><img src="https://github.com/goel-akas.png?size=64" width="64" height="64" alt="Akash Goel" /></a>
-<a href="https://github.com/gogakoreli" title="Goga Koreli"><img src="https://github.com/gogakoreli.png?size=64" width="64" height="64" alt="Goga Koreli" /></a>
-<a href="https://github.com/gohabsgo2142" title="Jarvis_D.bolduc"><img src="https://github.com/gohabsgo2142.png?size=64" width="64" height="64" alt="Jarvis_D.bolduc" /></a>
-<a href="https://github.com/goldjo-grmc" title="goldjo-grmc"><img src=
+<a href="https://github.com/gogakoreli" title="Goga Koreli"><img src="https://github.com/gogakoreli.png?size=64" width="64" height="64" alt="Goga Kore

@@ -54,6 +54,7 @@ The model runs on your hardware, so your conversations stay there too. No accoun
 - **Models you already have.** Import a folder without copying it when it is on the same drive.
 - **Your own settings.** Context length, GPU layers and cache are adjustable, and each model can keep several named profiles.
 - **Numbers.** A live monitor, and a benchmark to compare engines on this PC.
+- **Live voice (Beta).** Talk, show a camera or screen to a local MiniCPM-o 5.5, and dictate into chat. Needs Windows x64, NVIDIA RTX 40/50, 8 GB VRAM (16 GB recommended); 8 GB cards need about 16 GB of free system RAM (32 GB installed recommended). [Live notes](docs/live.md)
 
 <a id="screenshots"></a>
 
@@ -114,7 +115,7 @@ Claude Code takes the same address without `/v1`. That setup, switching models f
 
 ## Coming soon
 
-Speech to text, text to speech and image generation. They are not ready to use yet.
+Image generation. It is not ready to use yet.
 
 <a id="faq"></a>
 
@@ -131,7 +132,7 @@ Windows blocks an engine, error 4551, or another limit? See [Install, requiremen
 
 ## Documentation
 
-- [Install, requirements and known limits](docs/install.md)
+- [Install, requirements and known limits](docs/install.md) · [Live voice (Beta)](docs/live.md)
 - [Connect your apps](docs/connect-apps.md) · [Engines](docs/engines.md) · [LAN access, the admin page and privacy](docs/network-and-privacy.md) <a id="privacy-and-security"></a>
 - [Chat with your own API key](docs/byok-chat-guide.md)
 - <a id="for-agents"></a>For agents and scripts: [the `plinth` command](docs/cli-for-agents.md), with `--json` output and fixed exit codes, and [a ready-made skill](skills/plinth-cli/SKILL.md)

@@ -8,7 +8,7 @@
 </div>
 
 # jevcore
-Last verified: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Last verified: DeepSeek Harness `dsh-v0.4.1-alpha.1` (2026-12-29, aligned with default PTC `run_code` mode and read-only `isConcurrencySafe` tool annotations).
 
 [![dshfind](https://dshfind.com/api/badge/PerryLink/jevcore?metric=downloads)](https://dshfind.com/plugins/PerryLink/jevcore?ref=badge)
 
@@ -50,7 +50,7 @@ translates hook payloads. Everything decision-shaped — the primitives, the pro
 contract, the policy, the gates — lives in core, so a new adapter cannot drift from the guarantees
 the others make.
 One runtime requirement differs across the four: `jevcore-dsh` tracks the harness and needs
-Node `^22.19.0 || >=24.0.0`, while `jevcore`, `jevcore-mcp` and `jevcore-cli` need `>=20`.
+Node `^24.22.3 || >=26.13.1`, while `jevcore`, `jevcore-mcp` and `jevcore-cli` need `>=20`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/jevcore-flow-v5-dark.svg">

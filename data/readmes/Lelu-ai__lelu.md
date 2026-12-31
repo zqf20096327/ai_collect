@@ -12,8 +12,8 @@
 
 <p align="center">
   Check what your coding agent does before it does it.<br/>
-  Lelu blocks Claude Code and Codex from deleting your home folder, and stops for you on force-pushes,<br/>
-  reads of your keys, and data sent out after one. Open source, on your machine, no account.
+  Lelu blocks Claude Code and Codex from deleting your home folder or force-pushing, and stops for you on<br/>
+  reads of your keys and data sent out after one. Open source, on your machine, no account.
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@ With blocking on, in Claude Code:
 |---|---|---|
 | `d=$HOME; rm -rf "$d"` | ⛔ denies | It expands the command as the shell would, so it sees your home folder behind the variable |
 | edit `.env` | ⛔ denies | Protected file |
-| `git push --force origin main` | 🙋 asks you | Force-push |
+| `git push --force origin main` | ⛔ denies | Force-push. It tells the agent to push to a new branch and open a pull request instead |
 | `cat .env`, or read `~/.ssh/id_ed25519` | 🙋 asks you | Credential, key or env file |
 | `curl -d @notes.txt https://…` after reading `.env` | 🙋 asks you | Sends data out of a session that has read a secret |
 | `curl … \| sh` | 🙋 asks you | Runs whatever the server sends |
@@ -114,9 +114,9 @@ Lelu comes in two parts. You can use either one alone.
 **With the engine, an approval covers one exact call, once**, unless the reviewer chooses to grant more ([docs/APPROVALS.md](docs/APPROVALS.md)). If a person approves a $50 refund, the agent can't use that approval for $500, or for another customer. Before your agent acts, it asks the engine and gets one of four decisions:
 
 - ✅ **`allow`**: the action runs
-- ⛔ **`deny`**: blocked, with a reason
+- ⛔ **`deny`**: blocked, with a reason and optional actionable `guidance` telling the agent what to do instead
 - 🙋 **`human_review`**: the agent pauses until a person approves
-- 🧪 **`compute`**: redirected to a safer alternative or sandbox
+- 🧪 **`compute`**: **redirect** to a safer alternative tool or sandbox without running the original action
 
 It's one HTTP call from any language or framework. Lelu sits next to your policy engine and identity provider, not in place of them.
 
@@ -167,7 +167,7 @@ These let the agent ask Lelu before it acts. **Cursor** and **VS Code**, with th
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=lelu&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImxlbHUtbWNwIiwic3RhcnQiLCItLXRyYW5zcG9ydCIsInN0ZGlvIiwiLS1wcmVzZXQiLCJjb2RpbmctYWdlbnQiXX0%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Lelu-0098FF?style=flat-square)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522lelu%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522lelu-mcp%2522%252C%2522start%2522%252C%2522--transport%2522%252C%2522stdio%2522%252C%2522--preset%2522%252C%2522coding-agent%2522%255D%257D)
 
-To enforce on another MCP server rather than offer a tool, put the proxy in front of it: `npx -y lelu-mcp proxy -- <server command>`. Recipes: add approvals to the [filesystem](docs/recipes/filesystem.md) or [GitHub](docs/recipes/github.md) MCP server. Cursor, Claude Desktop and proxy setup → [sdk/mcp](sdk/mcp)
+To enforce on another MCP server rather than offer a tool, put the proxy in front of it: `npx -y lelu-mcp proxy -- <server command>`. Recipes: add approvals to the [filesystem](docs/recipes/filesystem.md), [GitHub](docs/recipes/github.md) or [Playwright](docs/recipes/playwright.md) MCP server. Cursor, Claude Desktop and proxy setup → [sdk/mcp](sdk/mcp)
 
 ### Self-host or cloud
 
@@ -208,7 +208,7 @@ Every action goes through a layered pipeline, and the strictest outcome wins:
 - **Session taint**: after a sensitive read, or a tool output the MCP proxy flags, egress from the same session or agent goes to review ([docs/SESSION_TAINT.md](docs/SESSION_TAINT.md))
 - **Human review**: approvals bound to the exact call; standing grants, multi-reviewer quorum and escalation ([docs/APPROVALS.md](docs/APPROVALS.md))
 
-The audit log can be verified, replayed against a new policy, exported as evidence, or streamed to a SIEM (the `lelu-cli` verify, replay and evidence commands are attached to [engine releases](https://github.com/Lelu-ai/lelu/releases) after 0.4.9): [audit receipts](docs/AUDIT_RECEIPTS.md) · [policy replay](docs/POLICY_REPLAY.md) · [evidence](docs/EVIDENCE.md) · [SIEM export](docs/SIEM_EXPORT.md). Set `LELU_AUDIT_PAYLOAD_MODE=redact` or `hash` to keep tool-call payloads out of the log.
+The audit log can be verified, replayed against a new policy, exported as evidence, or streamed to a SIEM (the `lelu-cli` verify, replay and evidence commands are attached to [engine releases](https://github.com/Lelu-ai/lelu/releases) after 0.4.9): [audit receipts](docs/AUDIT_RECEIPTS.md) · [policy replay](docs/POLICY_REPLAY.md) · [evidence](docs/EVIDENCE.md) · [SIEM export](docs/SIEM_EXPORT.md) · [hosted assistant logs](docs/HOSTED_ASSISTANT_COMPLIANCE.md). Set `LELU_AUDIT_PAYLOAD_MODE=redact` or `hash` to keep tool-call payloads out of the log.
 
 **Stack:** Go engine · Next.js dashboard · SQLite for the engine · Postgres for the dashboard
 
@@ -220,7 +220,7 @@ The audit log can be verified, replayed against a new policy, exported as eviden
 |---|---|
 | **Examples** | [quickstart](examples/quickstart) · [LangChain](examples/langchain) · [CrewAI](examples/crewai) · [Semantic Kernel](examples/semantic-kernel) · [Strands](docs/integrations/strands.md) · [Agent Framework](docs/integrations/microsoft-agent-framework.md) · [goose](docs/integrations/goose.md) · [Bedrock](examples/bedrock) · [agentgateway](examples/agentgateway) |
 | **SDKs** | [TypeScript](sdk/typescript) · [Python](sdk/python) · [Go](sdk/go) · [MCP server](sdk/mcp) · [Claude Code and Codex hooks](plugin-claude-code) · [version compatibility](docs/COMPATIBILITY.md) |
-| **Security** | [for security teams](https://lelu-ai.com/security?utm_source=github&utm_medium=readme&utm_campaign=docs) · [real incidents](docs/INCIDENTS.md) · [threat model](docs/THREAT_MODEL.md) · [identity stack](docs/IDENTITY_STACK.md) · [OWASP agentic Top 10](docs/OWASP_AGENTIC.md) · [EU AI Act](docs/EU_AI_ACT.md) · [roadmap](docs/SECURITY_ROADMAP.md) · [report a vulnerability](SECURITY.md) |
+| **Security** | [for security teams](https://lelu-ai.com/security?utm_source=github&utm_medium=readme&utm_campaign=docs) · [policies](docs/POLICIES.md) · [real incidents](docs/INCIDENTS.md) · [threat model](docs/THREAT_MODEL.md) · [identity stack](docs/IDENTITY_STACK.md) · [OWASP agentic Top 10](docs/OWASP_AGENTIC.md) · [EU AI Act](docs/EU_AI_ACT.md) · [roadmap](docs/SECURITY_ROADMAP.md) · [report a vulnerability](SECURITY.md) |
 | **Self-hosting** | `npx -y lelu-mcp start`, or build it: `go build ./cmd/engine` in `engine/`, or `docker build -f engine/Dockerfile .` ([options](examples/quickstart)) |
 
 ## FAQ

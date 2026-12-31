@@ -14,6 +14,9 @@ A power user focused interface for LLM base models, inspired by the designs of [
 
 ## Known issues
 
+- (Windows & Linux only) Older vulkan drivers may cause the application to crash on startup
+	- This is an [upstream bug](https://github.com/gfx-rs/wgpu/pull/10124) that will be fixed in a future release
+	- Temporary workaround: Launch with `WGPU_BACKEND=gl`
 - Node operations in some views are not fully aware of view state
 	- This will be addressed in a future release
 - Automatic node expansion does not analyze alternate paths
@@ -29,6 +32,13 @@ If you are experiencing an issue not listed here or in this [repository's active
 ### Binary releases
 
 Compiled binaries can be found on the [releases page](https://github.com/transkatgirl/Tapestry-Loom/releases).
+
+<details>
+<summary>Windows-specific instructions</summary>
+
+If Tapestry Loom fails to start with the error "The code execution cannot proceed because VCRUNTIME\[...\].dll was not found.", you will need to install the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180#latest-supported-redistributable-version).
+
+</details>
 
 <details>
 <summary>MacOS-specific instructions</summary>

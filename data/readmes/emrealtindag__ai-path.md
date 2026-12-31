@@ -10,6 +10,35 @@ that is why every concept in this repository follows one rule: derive the mathem
 
 ---
 
+## visual previews
+
+a few static previews from the completed mathematics modules (all generated reproducibly from the python scripts in `math/`, paired with written derivations and handwritten proof pdfs):
+
+[![geometric action of svd](./math/linear-algebra/09-lu-and-svd/assets/svd_geometry.png)](./math/linear-algebra/09-lu-and-svd/)
+*geometric action of singular value decomposition — [math/linear-algebra/09-lu-and-svd/](./math/linear-algebra/09-lu-and-svd/)*
+
+| 3d quadratic forms (positive definite vs. saddle) | areas between curves & 3d disk volumes |
+| :---: | :---: |
+| [![positive definite surface](./math/linear-algebra/10-positive-definite-matrices/assets/positive_definite_surface.png)](./math/linear-algebra/10-positive-definite-matrices/) | [![areas and 3d disk volumes](./math/calculus/07-applications-of-integration/assets/areas_and_disk_volumes.png)](./math/calculus/07-applications-of-integration/) |
+| [10-positive-definite-matrices](./math/linear-algebra/10-positive-definite-matrices/) | [07-applications-of-integration](./math/calculus/07-applications-of-integration/) |
+
+| vector norms & pca projection | riemann sums & signed area |
+| :---: | :---: |
+| [![norms and pca](./math/linear-algebra/11-norms-eckart-young-and-pca/assets/norms_and_pca.png)](./math/linear-algebra/11-norms-eckart-young-and-pca/) | [![riemann sums and signed area](./math/calculus/06-integration-and-ftc/assets/riemann_and_signed_area.png)](./math/calculus/06-integration-and-ftc/) |
+| [11-norms-eckart-young-and-pca](./math/linear-algebra/11-norms-eckart-young-and-pca/) | [06-integration-and-ftc](./math/calculus/06-integration-and-ftc/) |
+
+<details>
+<summary>sample handwritten derivation preview (lu decomposition)</summary>
+<br/>
+<p align="center">
+  <a href="./math/linear-algebra/09-lu-and-svd/">
+    <img src="./math/linear-algebra/09-lu-and-svd/assets/page-01.png" alt="handwritten lu decomposition derivation" width="480" />
+  </a>
+</p>
+</details>
+
+---
+
 ## architecture pipeline
 
 ```mermaid

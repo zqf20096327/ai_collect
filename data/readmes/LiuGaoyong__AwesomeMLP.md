@@ -6,9 +6,16 @@
 
 ## Table of contents
 
+- [DataSet](#dataset)
 - [Software](#software)
 - [Other](#other)
 - [See Also](#see-also)
+
+## DataSet
+
+- OMat24
+- [CLAM](https://github.com/lalaheihaihei/catalyticLAM): Machine-Learning-Based Interatomic Potentials for Catalysis: an Universal Catalytic Large Atomic Model by [lalaheihaihei](https://github.com/lalaheihaihei)
+- REICO: the [PdAgCHO](https://github.com/HuGroup-shanghaiTech/REICO/tree/main/Ag-Pd-C-H-O%20EMLP) & [CuZnCHO]() by [HuGroup](https://github.com/HuGroup-shanghaiTech)
 
 
 ## Software

@@ -13,13 +13,13 @@
 - **White-box:** Every goal, item, decision, piece of evidence, and code change is visible live across Work, Activity, Fleet, and Insights — plus a read-only public demo mode.
 - **Recursive self-improvement:** Audits and human corrections turn recurring failures into harness proposals. A proposed rule is compared on half of the new items before it stays, other changes wait for approval, and one command rolls back.
 
-> **Status:** Current release: v0.12.0. The CLI implements the local ledger, fleet execution, audit, evolution, and team mode. Real-use proof is still maturing, so expect rough edges and breaking changes before 1.0; see [docs/ROADMAP.md](docs/ROADMAP.md). To run a shared server for remote collaborators, see [docs/DEPLOY.md](docs/DEPLOY.md).
+> **Status:** Current release: v0.14.0. The CLI implements the local ledger, fleet execution, audit, evolution, and team mode. Real-use proof is still maturing, so expect rough edges and breaking changes before 1.0; see [docs/ROADMAP.md](docs/ROADMAP.md). To run a shared server for remote collaborators, see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 | Role | claude | codex | grok | agy | Other CLI |
 | --- | --- | --- | --- | --- | --- |
 | L1 worker and reviewer | Included adapter | Included adapter | Included adapter | Included adapter | Supply an adapter |
 | L2 coordinator | Included adapter | Included adapter | Included adapter | Included adapter | Supply an adapter |
-| Hosted L3 | Direct launch | Direct launch | Direct launch | Direct launch | Compatible interactive launch |
+| Hosted L3 | Automatic setup, direct launch | Automatic setup, direct launch | Manual `host_l3`, direct launch | Automatic setup, direct launch | Manual `host_l3`, compatible interactive launch |
 | Standalone L3 | Terminal | Terminal | Terminal | Terminal | Terminal |
 
 Register L1 and L2 adapters in the node's `runtimes`. L0 routes L2 to an
@@ -177,7 +177,8 @@ Use the printed ID in each Git item with `--repo-target '{"repo_id":"<REPO_ID>",
 Keep release branches out of the target list. Use the committed ref from `teuet show ITEM` to pick a release candidate.
 Confirm every item in the range and run the full checks on that exact commit before you fast-forward the release branch. See the [worked example](docs/SETUP.md#working-and-release-branches).
 
-[Ask your supervisor to invite a teammate](docs/SETUP.md#join-a-team). Check that the invitation
+[Ask your supervisor to invite a teammate](docs/SETUP.md#join-a-team). The member joins this shared server and has their
+own supervisor for their own work. [Running items of teammates](docs/SETUP.md#run-items-of-teammates) is an option, off by default. Check that the invitation
 `<server>/join#member=<member>&token=<token>` uses an address the member can reach.
 
 The server stores all artifacts in the `cas` directory of its own home.
@@ -192,14 +193,14 @@ HttpOnly session cookie. `teuet team` shows the same Team projection from the CL
 
 ## Operating a dossier
 
-See what needs you, what stopped and why with `teuet status`; inspect one or more dossiers, including their runs timeline and check results, with `teuet show <dossier> ...` (`--all` for the full goal and history). Short IDs (last 8 characters) work everywhere. Without a server, `teuet status` and every answer need a running `teuet do` or `teuet watch` in another terminal.
+See what needs you, what your supervisor settles, and why work stopped with `teuet status`; inspect one or more dossiers, including their runs timeline and check results, with `teuet show <dossier> ...` (`--all` for the full goal and history). Short IDs (last 8 characters) work everywhere. Without a server, `teuet status` and every answer need a running `teuet do` or `teuet watch` in another terminal.
 
 
 ## Beyond the quickstart
 
 | Group | Commands |
 |---|---|
-| Audit | `finding ack\|act\|dismiss` decides a finding; `blind-sample review` records the weekly sample; `defect report` records a post-confirmation defect; `eval add` adds an evaluation case for `proposal replay`; `efficiency` reads audit and cost health. [SPEC §5](docs/SPEC.md), [§13](docs/SPEC.md), [§14.1](docs/SPEC.md). |
+| Audit | `finding ack\|act\|dismiss` decides a finding; `blind-sample review` records the weekly sample; `defect report` records a post-confirmation defect; `branch checks` reports the result of an outside CI for a landed commit; `eval add` adds an evaluation case for `proposal replay`; `efficiency` reads audit and cost health. [SPEC §5](docs/SPEC.md), [§13](docs/SPEC.md), [§14.1](docs/SPEC.md). |
 | Self-improvement | `rules` lists the rules and their comparisons; `rule add\|again\|keep\|drop\|rollback` manages them; `proposal show\|replay\|approve\|reject` advances a harness change; `genome export\|import` shares a `policy_pack` and `genome rollback` rolls back `router_state` or `policy_pack`; `evolution` reads that history; `calibrate` reports whether a default is binding. [SPEC §6](docs/SPEC.md), [Appendix A](docs/SPEC.md). |
 | Team | `steer` directs a dossier; `say` sends an informational note to a dossier's active or next run; `verdict` and `verdict deny` record or deny a judgement; `grant add\|revoke` manages L3 pre-authorization; `l3 brief` is the continuity summary; `l3 journal set\|show` writes or reads the rotation journal; `l3 attention` records a hosted L3's pending-attention signal; `member set\|list` edits profiles; `goals` reads the objective tree and who waits on whom. [SPEC §2.4](docs/SPEC.md), [§2.7](docs/SPEC.md), [§7](docs/SPEC.md), [§9.2](docs/SPEC.md), [§9.7](docs/SPEC.md), [§14.1](docs/SPEC.md). |
 | Recovery | `budget set` records the team's daily spend reference in the JSON of `teuet status` (cost never gates dispatch); `dossier fold` folds a cancelled or superseded dossier into its parent; `objective renumber` compacts Objective handles; `okr prune` lists or removes orphaned Objective/KR records; `deadman` watches the server from another machine and reports an outage; `side-effect resolve` records an irreversible outcome; `node retire` removes a node. [SPEC §2.6](docs/SPEC.md), [§4.10](docs/SPEC.md), [§8](docs/SPEC.md), [§10.1](docs/SPEC.md). |
@@ -211,7 +212,7 @@ Fields that show up on `teuet show ITEM`, `teuet status`, and `teuet metrics`:
 - The genome is `router_state` (chosen per run) plus `policy_pack` (pinned on the dossier as `policy_pack_ver`). A new ledger seeds `router-v1` and `policy-v1` ([SPEC §6.1](docs/SPEC.md)).
 - An L3 token is what a supervisor session uses to steer and to relay verdicts. `teuet l3 brief` is the deterministic summary for resuming that session ([SPEC §1.2](docs/SPEC.md), [§9.2](docs/SPEC.md)).
 - Cold start is the period before automatic change. Learned routing only records until `teuet autonomy set --learned-routing on`. Until a complexity tier has 10 measured samples, run cost estimates use fixed tier defaults ([SPEC §6.11](docs/SPEC.md), [§10.1](docs/SPEC.md)).
-- `quota_sharing` is a node declaration, `own_only` (the default) or `team_pool` ([SPEC §9.3](docs/SPEC.md)).
+- A machine runs only items of its own member (`quota_sharing` is `own_only`). `teuet setup --serve-team yes|no` switches running items of teammates with its quota (`team_pool`) ([SPEC §9.3](docs/SPEC.md)).
 - A pull-only node pulls leases from L0 and does not accept pushed work. `teuet join` registers one ([SPEC §7.7](docs/SPEC.md), [§11.1](docs/SPEC.md)).
 - Metric names from `teuet metrics`: `active_corrections_per_confirmed`, `human_interventions_per_confirmed`, `post_confirmation_defect_rate`, `ask_response_median_seconds`, `ask_response_p95_seconds`, `linkage_rate`, `cost_per_confirmed_dossier`, and `meta_overhead_share` ([SPEC §13](docs/SPEC.md)).
 - `teuet efficiency` reports audit and cost health instead, under its own names: `ai_decision_overturn_rate` and `active_global_rule_count` by the same names, plus audit health rows labeled `precision`, `catch_rate`, `findings_per_100`, and `wrong_share` (the share of reviewed confirmed items that a reviewer of another vendor judges wrong, with its 95 percent interval).

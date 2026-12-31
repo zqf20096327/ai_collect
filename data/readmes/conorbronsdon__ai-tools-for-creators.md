@@ -146,6 +146,7 @@ Tools for visual, video, and audio production. The useful pattern is a handoff: 
 | [FluidCut](https://github.com/kumard3/fluidcut-skill) | Agent skill that cuts retakes from a recording and adds captions, with an edit plan you can check before rendering. Mac only; needs Node 20+ and FFmpeg. Three looks are free, more are paid. | [@kumard3](https://github.com/kumard3) |
 | [Claude Motion MCP Starter](https://github.com/tengbot/claude-motion-mcp-starter) | Setup files that connect Claude or Cursor to NENE Video's hosted MCP server, which plans motion graphics and writes the code for them. Planning is free with no login; cloud renders need paid credits. | [@tengbot](https://github.com/tengbot) |
 | [Arkian](https://arkian.ai/) | Translate a script and get narration in each language as MP3 or WAV, through ChatGPT or Codex. It also localizes app text. Paid plans, with one small job free. | [Arkian](https://arkian.ai/) |
+| [recue](https://github.com/conorbronsdon/recue) | Fix podcast timestamps after an edit. Give it the old and new audio, and this Python command-line tool writes copies of your chapters, transcripts and show notes with the right times. Runs locally with ffmpeg; no AI model or account needed. | [@conorbronsdon](https://github.com/conorbronsdon) |
 
 ## Benchmarks & Evaluation
 
@@ -167,6 +168,7 @@ Standalone tools that run in the browser. No agent, no install.
 | [CreatorSkills](https://creatorskills.co) | Browser tools, prompts and downloadable AI skills for titles, thumbnails, show notes and newsletters. Most are free; some skills and AI apps are paid. | [@calebvbi](https://github.com/calebvbi) |
 | [TranscriptWorks](https://transcriptworks.com/auto-subtitle-generator) | Free subtitle generator with no sign-up. Drop in a video, fix any line, then save an SRT file or an MP4 with the captions burned in. | [TranscriptWorks](https://transcriptworks.com) |
 | [Music to Video AI](https://musictovideo.im/) | Turn a song into a music video. The beat visualizer is free and exports short clips; AI-generated scenes need paid credits. | [@tengbot](https://github.com/tengbot) |
+| [FastFaceSwap](https://fastfaceswap.live/) | Swap your face or restyle your camera (anime, 3D) live in the browser, rendered on cloud GPUs. Using it in video calls and streams takes the Chrome extension or the Windows/Mac app plus a paid credit pack or subscription, which also unlocks 1080p and removes the watermark. Use only faces you have consent for. Sign-up includes 18 free credits (60 seconds), no card needed. | [FastFaceSwap](https://fastfaceswap.live/) |
 
 ## How to Use These
 

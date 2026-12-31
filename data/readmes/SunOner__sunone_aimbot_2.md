@@ -64,9 +64,8 @@ Before using the CUDA build, update your NVIDIA graphics driver to the latest av
 3. For DML build, no extra software is needed.
 4. **Run `ai.exe`.**
    On first launch, the model will be exported (may take up to 5 minutes).
-5. Place your `.onnx` model in the `models` folder and select it in the overlay (HOME key).
-6. All settings are available in the overlay.
-   Use the HOME key to open/close overlay.
+5. Place your `.onnx` model in the `models` folder. Press **Home** and select it under **App Mode → Quick setup → Detection model**.
+6. Choose your capture source and adjust settings in [App Mode](docs/guides/node-graphs.md#app-mode). Switch to **Node Mode** at the top left to open a graph. Both modes share the same values and autosave.
 
 ### Controls
 
@@ -80,7 +79,8 @@ Before using the CUDA build, update your NVIDIA graphics driver to the latest av
 
 # Build From Source (Advanced Users)
 
-* [docs/build.md](docs/build.md)
+* [Build the Windows app with DML or CUDA](docs/build.md)
+* [Build the iPhone companion and connect over Wi-Fi or USB](docs/guides/wifi-inference.md). During testing, build both apps from the same checkout.
 
 ---
 
@@ -90,6 +90,7 @@ Before using the CUDA build, update your NVIDIA graphics driver to the latest av
   [docs/config.md](docs/config.md)
 * Setup, FAQ, troubleshooting:
   [docs/guides.md](docs/guides.md)
+* FPS Sim, its map editor and MCP simulation tools are maintained in a separate repository.
 * Source of truth in code:
   [sunone_aimbot_2/config/config.cpp](sunone_aimbot_2/config/config.cpp),
   [sunone_aimbot_2/config/config.h](sunone_aimbot_2/config/config.h)

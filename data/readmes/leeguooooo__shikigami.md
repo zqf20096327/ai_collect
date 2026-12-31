@@ -37,7 +37,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo.en.gif" width="100%" alt="Illustration: Mia reports a login error in a group, Shikigami asks for the request ID from your account, stays quiet once it is solved, pauses the chat when she asks about a release, and keeps quiet after you write yourself">
+  <a href="https://shikigami.leeguoo.com/en/"><img src="docs/assets/asleep.en.webp" width="100%" alt="Illustration: at 2:47 AM you are asleep and Sam asks whether login is down. Shikigami asks for the request ID from your account. Sam asks whether to ship tonight, and it stops and waits for you. In the morning you see 1 reply sent and 1 decision that is yours"></a><br>
+  <sub>It answers while you sleep, and the release waits until you are up. An illustration with a made-up chat.</sub>
 </p>
 
 Shikigami runs on your own computer and writes with the **Claude Code** or **Codex** you already have. While you are in a meeting, asleep or busy, it carries on with your chats. When you speak, it steps aside.
@@ -50,47 +51,55 @@ Shikigami runs on your own computer and writes with the **Claude Code** or **Cod
 - **Stops when it is unsure.** It pauses that chat until you look. Requests from your sessions, such as a release, wait in one list for your yes or no.
 - **Carries on with your work.** When a colleague answers in a group, the Claude Code or Codex session that asked wakes up and continues with its context.
 - **Finds to-dos in your mail.** Mails that need something from you become to-dos, in Apple Reminders too.
+- **Comes along on your iPhone.** The app turns answering on and off, takes your decisions and shows the daily report. It works through your Mac, which has to be on. It is in TestFlight and not in the App Store yet.
 - **Drafts first.** A chat app that you connect starts on trial: you see drafts, and nothing is sent until you choose **Answer for real**.
 
 ## Quick start
 
-You need [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex), signed in.
+You need [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex) (0.179.0 or newer), signed in.
+On Mac you can also [choose Antigravity CLI (agy) for drafts](docs/oncall.md#agy).
 
-**Mac** (macOS 13 or later), with [Homebrew](https://brew.sh):
+**Mac** (macOS 13 or later), in Terminal:
 
 ```sh
-brew install --adopt leeguooooo/tap/shikigami leeguooooo/tap/shikigami-app
+curl -fsSL https://shikigami.leeguoo.com/install.sh | sh
 ```
 
-1. Open Shikigami, press **Start** and connect one chat app.
+If that address does not answer, the same script is on GitHub: `curl -fsSL https://raw.githubusercontent.com/leeguooooo/shikigami/main/install.sh | sh`
+
+1. Shikigami opens. Press **Start** and connect one chat app.
 2. Pick a test chat, ask somebody to write to you, and look at the draft.
 3. When you like what you see, choose **Answer for real**.
 
 **Windows** (x64, trial), in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/leeguooooo/shikigami/main/install.ps1 | iex
+irm https://shikigami.leeguoo.com/install.ps1 | iex
 ```
+
+If that address does not answer, the same script is on GitHub: `irm https://raw.githubusercontent.com/leeguooooo/shikigami/main/install.ps1 | iex`
 
 Reopen the terminal and run `shikigami oncall install`, or `shikigami oncall prepare` without Lark. You run it by commands, and WeChat and WhatsApp cannot be connected. [What works on Windows](docs/oncall.md#windows)
 
 **Linux** (trial):
 
 ```sh
-brew install leeguooooo/tap/shikigami
+curl -fsSL https://shikigami.leeguoo.com/install.sh | sh
 ```
 
-[Setting it up on Linux](docs/oncall.md#linux) · [Without Homebrew](docs/guide.md#installing-and-updating)
+If that address does not answer, the same script is on GitHub: `curl -fsSL https://raw.githubusercontent.com/leeguooooo/shikigami/main/install.sh | sh`
+
+[Setting it up on Linux](docs/oncall.md#linux) · [With Homebrew](docs/oncall.md#homebrew)
 
 ## A look inside
 
 <table>
   <tr>
-    <td colspan="2"><strong>People</strong><br>Who is who and who does what, for better replies<br><br><img src="site/assets/people.en.webp" width="100%" alt="People page: a graph of relations and the details of one person"></td>
+    <td colspan="2"><strong>People</strong><br>Who is who, what they are to you and what you call them: replies go by it<br><br><img src="site/assets/people.en.webp" width="100%" alt="People page: a graph of relations and the details of one person"></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><strong>Matters in hand</strong><br>What waits for you and what is in work<br><br><img src="site/assets/board.en.webp" width="100%" alt="Overview with three matters and how far each one is"></td>
-    <td width="50%" valign="top"><strong>Daily report</strong><br>What it did for you and how much it sent<br><br><img src="site/assets/daily.en.webp" width="100%" alt="Daily report: the summary and numbers of one day"></td>
+    <td width="50%" valign="top"><strong>Daily report</strong><br>What got done, each in a sentence, for a day or a week<br><br><img src="site/assets/daily.en.webp" width="100%" alt="Daily report: what was done on a day, by project"></td>
   </tr>
 </table>
 
@@ -120,7 +129,7 @@ The four on trial have not yet run with a real account. [Tell us how it goes](ht
   <img src="docs/assets/flow.en.png" width="100%" alt="A message goes from your own chat account to Shikigami on your computer. Your Claude Code or Codex says whether to answer and drafts it, and the reply goes out from your account. What is unsure or yours to decide comes to you">
 </p>
 
-Records stay on your computer. What it answers goes to the AI you chose. Once a day at most it sends an [anonymous count](docs/guide.md#the-anonymous-count) without ids, names or anything from your chats, and not before you have seen the explanation. `shikigami stats off` turns it off. The details are under [architecture](docs/guide.md#architecture).
+Records stay on your computer. What it answers goes to the AI you chose. Once a day at most it sends an [anonymous count](docs/guide.md#the-anonymous-count) without ids, names or anything from your chats, and only if you are fine with it: the app or the installer asks once, and everything works without it. `shikigami stats off` turns it off. The details are under [architecture](docs/guide.md#architecture).
 
 ## FAQ
 
@@ -128,6 +137,13 @@ Records stay on your computer. What it answers goes to the AI you chose. Once a 
 <summary><strong>Will it send something I do not want?</strong></summary>
 
 A chat app that you connect starts on trial and only shows drafts. Once it answers for real, messages go out under your name, so begin with one test chat or a [two-account drill](docs/oncall.md#rehearse-with-a-second-account). You can [pause, cancel and stop everything](docs/guide.md#controls-and-safety) at any time. This is still a developer preview.
+
+</details>
+
+<details>
+<summary><strong>Will my colleagues know that it is an AI?</strong></summary>
+
+That is up to you. By default there is no mark, and a message looks like one of yours. To say so, choose the mark under **Settings > AI and replies > Messages an AI sends for me**: messages then start with "[sent by AI]". You can also set it for one person or one chat. When somebody seriously asks whether an AI is writing, it does not deny it and leaves the answer to you. [What is marked and what cannot be](docs/oncall.md#say-that-an-ai-wrote-it)
 
 </details>
 
@@ -141,7 +157,7 @@ No. It uses the Claude Code or Codex you are signed in to, and counts towards yo
 <details>
 <summary><strong>Does it answer while my computer is off?</strong></summary>
 
-No. It stops while the computer sleeps, is offline or has an expired login. To be covered around the clock, use one that stays awake.
+No. It stops while the computer sleeps, is offline or has an expired login. The app can keep a Mac awake while it is plugged in and chats are covered, and afterwards tells you who wrote while nothing was read. To be covered around the clock, use one that stays awake.
 
 </details>
 
@@ -179,6 +195,8 @@ Each works on its own, too.
 - **[chrome-use](https://github.com/leeguooooo/chrome-use)**: Let an agent work on websites where you are already signed in
 - **[iphone-use](https://github.com/leeguooooo/iphone-use)**: Let a session operate a real iPhone
 - **[Open Cross Session](https://github.com/leeguooooo/open-cross-session)**: Let Claude Code and Codex sessions message and wake each other. Shikigami wakes your sessions through it
+
+What it works with, ours: [ocs (Open Cross Session)](https://github.com/leeguooooo/open-cross-session), [wechat-use](https://github.com/leeguooooo/wechat-use), [mail-use](https://github.com/leeguooooo/mail-use), [chrome-use](https://github.com/leeguooooo/chrome-use), [memory-use](https://github.com/leeguooooo/memory-use), [reminders-use](https://github.com/leeguooooo/reminders-use), [stop-slop](https://github.com/leeguooooo/stop-slop-zh). By others: [lark-cli](https://github.com/larksuite/cli), [dws](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli), [wacli](https://github.com/openclaw/wacli), [Slack CLI](https://github.com/slackapi/slack-cli), [Rex](https://www.superlogical.com/rex), [Codex](https://github.com/openai/codex), [Claude Code](https://github.com/anthropics/claude-code), [OpenCode](https://github.com/anomalyco/opencode), [Pi](https://github.com/earendil-works/pi), [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), [Ollama](https://github.com/ollama/ollama), [LM Studio](https://lmstudio.ai), [magpie](https://github.com/yetone/magpie). The app shows which of them are on your computer, and the open source inside it with its licences: Settings, About, What it is made with.
 
 ## Contributing
 

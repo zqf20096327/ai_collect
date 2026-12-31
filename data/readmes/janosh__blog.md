@@ -1,5 +1,3 @@
-![Planets](src/routes/physics/planets.svg)
+# [janosh.dev](https://janosh.dev)
 
-# <img src="src/lib/favicon.svg" alt="" height="36" align="top"> [My Blog](https://janosh.dev)
-
-I write about things I learned in machine learning, data visualization, web development and coding best practices.
+[Posts](https://janosh.dev/posts) about materials science, machine learning and software development, [physics notes](https://janosh.dev/physics), and [open-source projects](https://janosh.dev/open-source).

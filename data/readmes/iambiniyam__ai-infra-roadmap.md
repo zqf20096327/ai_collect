@@ -28,13 +28,13 @@ It gives you:
 1. **A map** of the whole stack, so you know what you don't know.
 2. **A 6-stage roadmap** (plus a half-step on RL post-training) with concrete exit criteria, so you always know your next step.
 3. **A curated stack** of 220+ open-source projects with live star counts and licenses, so you pick the boring, correct tool.
-4. **17 buildable projects** with acceptance criteria, because infra is learned with your hands.
+4. **20 buildable projects** with acceptance criteria, because infra is learned with your hands.
 5. **The math**: the back-of-envelope formulas that separate people who *configure* systems from people who *design* them.
 6. **A career layer**, because a skill you cannot demonstrate is a hobby: roles, interview loops, portfolio artifacts, and how to break in.
 
 > **What this is not:** a list of every AI repo on Earth. Curation means exclusion. If a tool is here, it earned its place for a learner or a practitioner. Star counts in tables are refreshed weekly by a bot (see [`scripts/refresh_stars.py`](scripts/refresh_stars.py)), so you can trust them as a rough signal of health, not as a substitute for reading the docs.
 
-**Last full data refresh:** 2026-10-11.
+**Last full data refresh:** 2026-12-31.
 
 ---
 
@@ -109,6 +109,12 @@ Start with [TRL](https://github.com/huggingface/trl) for a GRPO run on one GPU, 
 **"I want to build agents that don't fall over."**
 Start with [LangGraph](https://github.com/langchain-ai/langgraph) + [LiteLLM](https://github.com/BerriAI/litellm) + [Langfuse](https://github.com/langfuse/langfuse). Traces before frameworks.
 
+**"I want to build the data pipeline, not just train on someone else's shards."**
+Start with [Stage 4](ROADMAP.md#stage-4-platform-engineering) and [P18 · Raw Corpus → Training-Ready Shards](PROJECTS.md#p18--raw-corpus--training-ready-shards). Datasets are where training budgets are won or lost.
+
+**"I want to run models on laptops, Jetsons, or other constrained hardware."**
+Start with [P19 · Serve a Model on Constrained Hardware](PROJECTS.md#p19--serve-a-model-on-constrained-hardware) and the [local inference lab](PROJECTS.md#p4--local-inference-lab). Measure the thermal curve, not just the benchmark.
+
 **"I want the theory, not the tools."**
 Start with [RESOURCES.md](RESOURCES.md) papers list, [HARDWARE.md](HARDWARE.md), and Stanford CS336.
 
@@ -160,7 +166,7 @@ One pick per layer. Boring, maintained, and overwhelmingly the community default
 | [**ROADMAP.md**](ROADMAP.md) | The 6 stages: skills, labs, exit criteria, self-checks | You need to know your next step |
 | [**STACK.md**](STACK.md) | Over 200 projects across all 9 layers, with stars, license, and when to use each | You're choosing a tool |
 | [**HARDWARE.md**](HARDWARE.md) | Accelerators, interconnects, memory math, cluster design, $/token | You're sizing or buying |
-| [**PROJECTS.md**](PROJECTS.md) | 17 buildable projects with acceptance criteria | You learn by building |
+| [**PROJECTS.md**](PROJECTS.md) | 20 buildable projects with acceptance criteria | You learn by building |
 | [**CAREERS.md**](CAREERS.md) | Roles, interviews, portfolio artifacts, breaking in, contributing | You want the job, not just the skill |
 | [**RESOURCES.md**](RESOURCES.md) | Courses, books, papers, blogs, newsletters, benchmarks, communities | You want depth |
 | [**GLOSSARY.md**](GLOSSARY.md) | 200+ terms, defined in one line | A word is thrown at you in a meeting |
@@ -190,16 +196,16 @@ This repo complements the giants below. None of them is a substitute for the oth
 
 | Resource | Stars | Best for | Overlap with this repo |
 |---|---:|---|---|
-| [stas00/ml-engineering](https://github.com/stas00/ml-engineering) | 19.4k | Deep, practical ML-engineering book (hardware, debugging, SLURM, reduction) | **Read it** alongside Stages 1-4. More depth, less ordering. |
-| [HuaizhengZhang/AI-Infra-from-Zero-to-Hero](https://github.com/HuaizhengZhang/AI-Infra-from-Zero-to-Hero) | 4.4k | Paper + industry-practice reading list per topic | The paper layer of [RESOURCES.md](RESOURCES.md), expanded |
-| [bojieli/ai-infra-book](https://github.com/bojieli/ai-infra-book) | 6.2k | Quantitative derivation of LLM inference/training system design, from hardware constraints up | The math in [HARDWARE.md](HARDWARE.md), taken to book length: 12 chapters, a calculation CLI, and 100+ experiments. The single best companion to this repo |
+| [stas00/ml-engineering](https://github.com/stas00/ml-engineering) | 19.9k | Deep, practical ML-engineering book (hardware, debugging, SLURM, reduction) | **Read it** alongside Stages 1-4. More depth, less ordering. |
+| [HuaizhengZhang/AI-Infra-from-Zero-to-Hero](https://github.com/HuaizhengZhang/AI-Infra-from-Zero-to-Hero) | 4.5k | Paper + industry-practice reading list per topic | The paper layer of [RESOURCES.md](RESOURCES.md), expanded. Dormant since Jul 2025 |
+| [bojieli/ai-infra-book](https://github.com/bojieli/ai-infra-book) | 9.1k | Quantitative derivation of LLM inference/training system design, from hardware constraints up | The math in [HARDWARE.md](HARDWARE.md), taken to book length: 12 chapters, a calculation CLI, and 100+ experiments. The single best companion to this repo |
 | [modular/llm-inference-handbook](https://github.com/modular/llm-inference-handbook) | 0.5k | Concise inference fundamentals | A good Stage 2 companion |
-| [ai-infra-curriculum/ai-infra-engineer-learning](https://github.com/ai-infra-curriculum/ai-infra-engineer-learning) | 1.8k | Structured curriculum for working infra engineers | Similar goal, less tooling/stack detail |
-| [deepseek-ai/open-infra-index](https://github.com/deepseek-ai/open-infra-index) | 8.1k | Production-tested infra tool index from a frontier lab | A second opinion on [STACK.md](STACK.md) |
-| [liguodongiot/llm-action](https://github.com/liguodongiot/llm-action) | 25.2k | Huge practical LLM-engineering guide (zh/en) | Broad; useful reference, not a path |
-| [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | 106.4k | Build a transformer from zero | The *model* half of Stage 1, which this repo skips |
-| [mlabonne/llm-course](https://github.com/mlabonne/llm-course) | 83.5k | Scientist / engineer / LLM tracks with notebooks | Overlaps Stages 0-1; we go deeper on infra |
-| [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production) | 21.6k | Agent production patterns | Layer 7+8 depth |
+| [ai-infra-curriculum/ai-infra-engineer-learning](https://github.com/ai-infra-curriculum/ai-infra-engineer-learning) | 2.0k | Structured curriculum for working infra engineers | Similar goal, less tooling/stack detail |
+| [deepseek-ai/open-infra-index](https://github.com/deepseek-ai/open-infra-index) | 8.2k | Production-tested infra tool index from a frontier lab | A second opinion on [STACK.md](STACK.md). Reference only; last updated May 2025 |
+| [liguodongiot/llm-action](https://github.com/liguodongiot/llm-action) | 25.4k | Huge practical LLM-engineering guide (zh/en) | Broad; useful reference, not a path |
+| [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | 110.8k | Build a transformer from zero | The *model* half of Stage 1, which this repo skips |
+| [mlabonne/llm-course](https://github.com/mlabonne/llm-course) | 86.1k | Scientist / engineer / LLM tracks with notebooks | Overlaps Stages 0-1; we go deeper on infra. Stable and complete; quiet since early 2026 |
+| [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production) | 22.2k | Agent production patterns | Layer 7+8 depth |
 
 **What we do differently:** a single progressive path with *exit criteria*, *the cluster-scale half of the stack* (scheduling, storage, interconnects, FinOps), and *live data* on every tool. Most resources stop at "here is a model" or "here are 400 repos." This one asks "how do you run it for a million users without setting money on fire?"
 

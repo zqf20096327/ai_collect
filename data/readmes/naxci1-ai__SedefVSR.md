@@ -12,6 +12,7 @@ Turn old, soft or low-resolution footage into crisp **4× super-resolution** wit
 diffusion model tuned for consumer NVIDIA GPUs — inside a clean, commercial-grade
 desktop app with a live **Single | Split** compare view.
 
+[![Free](https://img.shields.io/badge/FREE%20FOR%20LIFE-no%20card%20%C2%B7%20no%20subscription-17A673?style=for-the-badge)](https://sedefvsr.nuhyurdu.com)
 [![Version](https://img.shields.io/badge/version-1.0.17-3995F5?style=for-the-badge)](https://sedefvsr.nuhyurdu.com)
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://sedefvsr.nuhyurdu.com)
 [![GPU](https://img.shields.io/badge/NVIDIA-GPU%20%2B%20NVENC-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://sedefvsr.nuhyurdu.com)
@@ -37,6 +38,7 @@ desktop app with a live **Single | Split** compare view.
 | <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Brain/3D/brain_3d.png" width="26"> **Diffusion quality** | int8-convrot diffusion super-resolution with temporal-consistency control — detail without flicker |
 | <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Framed%20picture/3D/framed_picture_3d.png" width="26"> **See the difference live** | one-frame **Split compare** at any playhead position — original vs SedefVSR 4×, side by side |
 | <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Check%20mark%20button/3D/check_mark_button_3d.png" width="26"> **Nothing gets lost** | crash-safe checkpointing: close the app, lose power, come back — resume from the exact frame |
+| <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Sparkles/3D/sparkles_3d.png" width="26"> **Free for life** | every feature, for everyone — no trial timer, no subscription, no card. A free account is all you need |
 
 ## 🌟 Features at a glance
 
@@ -65,8 +67,8 @@ per-file / all-done **sound alarms** so long batches can run unattended.
 2. Pick what to download on the Tasks page — **Core Runtime (~1970 MB)** and
    **AI Models (~4533 MB)** — and watch the interactive download (live progress,
    size, speed and time-left). Interrupted? The setup resumes from where it stopped.
-3. Launch **SedefVSR** from the Start menu, sign in (a free trial starts
-   with your account) and drop your first video.
+3. Launch **SedefVSR** from the Start menu, sign in (a free account is all it
+   takes — SedefVSR is free for life) and drop your first video.
 4. Scrub to any frame → **Preview** → judge the 4× result in the **Split** view → **Export**.
 
 > 💡 Already had an interrupted install? Just run the setup again — it finishes
@@ -90,9 +92,11 @@ SHA-256-verified component download.
 
 ## 🔒 License & account
 
-Proprietary — all rights reserved. A **free trial** is provided per account;
-after that a subscription applies. Export is gated by your account;
-redistribution of the application or its bundled components is not permitted.
+Proprietary — all rights reserved. SedefVSR is **free for life** for everyone:
+every feature, no subscription, no card, no trial timer. A free account (with
+email verification) is required to sign in and export; the app checks the
+license once every 24 hours. Redistribution of the application or its bundled
+components is not permitted.
 
 ## 🔎 Keywords
 

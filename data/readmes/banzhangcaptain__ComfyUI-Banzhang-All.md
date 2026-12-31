@@ -1,4 +1,4 @@
-[English](#english) | [中文](#中文)
+<p align="center"><a href="#english">English</a> &nbsp;·&nbsp; <a href="#中文">中文</a></p>
 
 # English
 
@@ -27,29 +27,54 @@ The codes below are **donation QR codes**; the WeChat QR code in "Contact & Upda
 
 ## UI Preview
 
-**H3 Director Studio + Desk + Media Rack**: multi-segment continuation, final-film monitor, script editing and reference asset management in one workflow.
+<p align="center">One workspace. Every stage of H3 and MAGI-2 creation.</p>
 
-<a href="assets/three-panels.png"><img src="assets/three-panels.png" width="560" alt="H3 Director Studio, Desk and Media Rack"></a>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>H3 Director Studio + Desk + Media Rack</b><br>
+      <i>Multi-segment continuation, final-film monitor, script editing and reference assets.</i><br><br>
+      <a href="assets/three-panels.png"><img src="assets/three-panels.png" width="520" alt="H3 Director Studio, Desk and Media Rack"></a>
+    </td>
+    <td width="50%" align="center">
+      <b>Tela three-pass engine</b><br>
+      <i>Model and LoRA assets, sampling, Sigmas, VRAM budget and live status.</i><br><br>
+      <a href="assets/tela-engine.png"><img src="assets/tela-engine.png" width="280" alt="Tela three-pass engine"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Omni Model Loader</b><br>
+      <i>UNet, CLIP, video VAE and audio VAE in one node, with automatic routing.</i><br><br>
+      <a href="assets/omni-model-loader.png"><img src="assets/omni-model-loader.png" width="520" alt="Omni Model Loader"></a>
+    </td>
+    <td width="50%" align="center">
+      <b>MAGI-2 Studio</b><br>
+      <i>Adaptive GPU status, model catalog, live progress and built-in preview.</i><br><br>
+      <a href="assets/magi2-studio.png"><img src="assets/magi2-studio.png" width="280" alt="MAGI-2 Studio"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Video Combine + Cinema Grader</b><br>
+      <i>WebGL2 real-time grading with film presets, 3D LUTs and live adjustments.</i><br><br>
+      <a href="assets/video-combine-grader.png"><img src="assets/video-combine-grader.png" width="520" alt="Video Combine cinema grader"></a>
+    </td>
+    <td width="50%" align="center">
+      <b>Banzhang video loader</b><br>
+      <i>Frame-accurate scrubbing, audio waveform and 17n+5 grid alignment.</i><br><br>
+      <a href="assets/video-loader.png"><img src="assets/video-loader.png" width="280" alt="Banzhang video loader"></a>
+    </td>
+  </tr>
+</table>
 
-**Tela three-pass engine**: a compact control room for model and LoRA assets, sampling, Sigmas, VRAM budget and live render status.
+---
 
-<a href="assets/tela-engine.png"><img src="assets/tela-engine.png" width="560" alt="Tela three-pass engine"></a>
-
-**Omni Model Loader**: UNet, CLIP, video VAE and audio VAE loading in one node, with automatic compatibility routing.
-
-<a href="assets/omni-model-loader.png"><img src="assets/omni-model-loader.png" width="560" alt="Omni Model Loader"></a>
-
-**Banzhang video loader**: video preview with frame-accurate scrubbing, audio waveform, resolution/bitrate readout and 17n+5 grid alignment.
-
-<a href="assets/video-loader.png"><img src="assets/video-loader.png" width="560" alt="Banzhang video loader"></a>
-
-**H3 multi-character swap**: SAM3 tracking with per-character red/blue/green masks, ID binding, single-person or multi-person output and audio-driven mode.
-
-<a href="assets/h3-character-swap.png"><img src="assets/h3-character-swap.png" width="560" alt="H3 multi-character swap"></a>
-
-**Video Combine + Cinema Grader**: real-time WebGL2 color grading with film presets, 3D LUTs and live tone/color adjustments.
-
-<a href="assets/video-combine-grader.png"><img src="assets/video-combine-grader.png" width="560" alt="Video Combine cinema grader"></a>
+<p align="center">
+  <b>H3 multi-character swap</b><br>
+  <i>SAM3 tracking with per-character masks, ID binding, single or multi-person output and audio-driven mode.</i><br><br>
+  <a href="assets/h3-character-swap.png"><img src="assets/h3-character-swap.png" width="280" alt="H3 multi-character swap"></a>
+</p>
 
 ## External Components & Licenses
 
@@ -275,6 +300,16 @@ Three ready-to-use workflows live in [`workflows/`](workflows/) — download a J
 
 Please open a GitHub Issue and include your ComfyUI version plus the last lines of the terminal log.
 
+## Star History
+
+<a href="https://www.star-history.com/#banzhangcaptain/ComfyUI-Banzhang-All&type=date">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=banzhangcaptain/ComfyUI-Banzhang-All&type=date&theme=dark&legend=top-left">
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=banzhangcaptain/ComfyUI-Banzhang-All&type=date&legend=top-left">
+  <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=banzhangcaptain/ComfyUI-Banzhang-All&type=date&legend=top-left">
+</picture>
+</a>
+
 ---
 
 # 中文
@@ -304,29 +339,54 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 
 ## 界面预览
 
-**H3 导演台 ＋ 文案台 ＋ 媒体架**：多段续写、成片监视、分段文案编辑与参考素材管理在同一条工作流里。
+<p align="center">一处工作台，覆盖 H3 与 MAGI-2 创作全流程。</p>
 
-<a href="assets/three-panels.png"><img src="assets/three-panels.png" width="560" alt="H3 导演台、文案台与媒体架"></a>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>H3 导演台 ＋ 文案台 ＋ 媒体架</b><br>
+      <i>多段续写、成片监视、分段文案编辑与参考素材管理。</i><br><br>
+      <a href="assets/three-panels.png"><img src="assets/three-panels.png" width="520" alt="H3 导演台、文案台与媒体架"></a>
+    </td>
+    <td width="50%" align="center">
+      <b>Tela 三采引擎</b><br>
+      <i>模型与 LoRA 资产、采样、Sigma 曲线、显存预算与实时状态。</i><br><br>
+      <a href="assets/tela-engine.png"><img src="assets/tela-engine.png" width="280" alt="Tela 三采引擎"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>万能模型中枢</b><br>
+      <i>UNet、CLIP、视频 VAE 与音频 VAE 四路加载，自动识别与路由。</i><br><br>
+      <a href="assets/omni-model-loader.png"><img src="assets/omni-model-loader.png" width="520" alt="万能模型中枢"></a>
+    </td>
+    <td width="50%" align="center">
+      <b>MAGI-2 全能音视频引擎</b><br>
+      <i>实时硬件状态、模型仓选择、逐层调度进度与内置预览。</i><br><br>
+      <a href="assets/magi2-studio.png"><img src="assets/magi2-studio.png" width="280" alt="MAGI-2 全能音视频引擎"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>视频合并 ＋ 电影调色台</b><br>
+      <i>WebGL2 实时调色，胶片预设、3D LUT 与参数即时预览。</i><br><br>
+      <a href="assets/video-combine-grader.png"><img src="assets/video-combine-grader.png" width="520" alt="视频合并电影调色台"></a>
+    </td>
+    <td width="50%" align="center">
+      <b>班长视频加载器</b><br>
+      <i>逐帧拖动预览、音频波形与 17n+5 网格对齐提示。</i><br><br>
+      <a href="assets/video-loader.png"><img src="assets/video-loader.png" width="280" alt="班长视频加载器"></a>
+    </td>
+  </tr>
+</table>
 
-**Tela 三采引擎**：模型与 LoRA 资产、采样、Sigma 曲线、显存预算与实时渲染状态集中在一个紧凑面板。
+---
 
-<a href="assets/tela-engine.png"><img src="assets/tela-engine.png" width="560" alt="Tela 三采引擎"></a>
-
-**万能模型中枢**：UNet、CLIP、视频 VAE 与音频 VAE 四路加载集中在一个节点，并自动识别与路由。
-
-<a href="assets/omni-model-loader.png"><img src="assets/omni-model-loader.png" width="560" alt="万能模型中枢"></a>
-
-**班长视频加载器**：逐帧拖动预览、音频波形、分辨率／帧率／时长读出与 17n+5 网格对齐提示。
-
-<a href="assets/video-loader.png"><img src="assets/video-loader.png" width="560" alt="班长视频加载器"></a>
-
-**H3 多角色替换**：SAM3 追踪与红／蓝／绿多角色遮罩，支持 ID 绑定、单人／多人输出与音频驱动模式。
-
-<a href="assets/h3-character-swap.png"><img src="assets/h3-character-swap.png" width="560" alt="H3 多角色替换"></a>
-
-**视频合并 ＋ 电影调色台**：WebGL2 实时调色，胶片预设、3D LUT 与曝光／色彩参数即时预览。
-
-<a href="assets/video-combine-grader.png"><img src="assets/video-combine-grader.png" width="560" alt="视频合并电影调色台"></a>
+<p align="center">
+  <b>H3 多角色替换</b><br>
+  <i>SAM3 追踪与多角色遮罩，支持 ID 绑定、单人／多人输出与音频驱动模式。</i><br><br>
+  <a href="assets/h3-character-swap.png"><img src="assets/h3-character-swap.png" width="280" alt="H3 多角色替换"></a>
+</p>
 
 ## 外部组件与许可说明
 
@@ -551,3 +611,13 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 ## 问题反馈
 
 请用 GitHub Issues，提交时附上 ComfyUI 版本与终端最后几行报错。
+
+## 星标增长
+
+<a href="https://www.star-history.com/#banzhangcaptain/ComfyUI-Banzhang-All&type=date">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=banzhangcaptain/ComfyUI-Banzhang-All&type=date&theme=dark&legend=top-left">
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=banzhangcaptain/ComfyUI-Banzhang-All&type=date&legend=top-left">
+  <img alt="星标增长曲线" src="https://api.star-history.com/chart?repos=banzhangcaptain/ComfyUI-Banzhang-All&type=date&legend=top-left">
+</picture>
+</a>

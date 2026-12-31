@@ -103,11 +103,11 @@ Both tools help you read Japanese visual novels, but they are built around diffe
 | **Homograph disambiguation** | ✅ Uses sentence context via AI to **accurately disambiguate homographs** (`人気` `にんき`/`ひとけ`, `生物` `せいぶつ`/`なまもの`, `下手`, `心中`, etc.) and refreshes pitch accents | ❌ Local tokenizers without contextual LLM correction struggle to disambiguate context-dependent homographs automatically |
 | **Meanings, grammar & languages** | ✅ Gives **one scene-fitting meaning** per word, highlights split `A ... B` grammar patterns, and works in **any AI-supported language** with zero dictionary hunting<br>❌ Does not support mounting custom offline MDX / Yomitan dictionary packs yet | ✅ Supports **mounting extensive offline MDX / Yomitan dictionaries** and online encyclopedias for multi-sense entries, synonyms, and example sentences<br>❌ No in-place split-grammar highlights or single concise contextual glosses |
 | **Offline use & running cost** | ❌ Local furigana, pitch, and dictionary lookup work offline, but contextual meanings, homograph correction, and translations require a BYOK AI API key (small ongoing token cost) | ✅ Includes many **free online and offline machine translators**, so full-game translation works without a paid LLM |
-| **Vertical text, TTS & Anki** | ❌ Currently focused on horizontal text, with **no built-in TTS voice output or Anki card export** | ✅ Mature support for **vertical OCR, offline/online TTS playback, and one-click AnkiConnect card creation** |
+| **Vertical text, TTS & Anki** | ✅ Includes offline **VOICEVOX Nemo TTS** (pitch-accent-aware), **AnkiConnect** export, and **Auto** OCR routing (horizontal `meikiocr` + optional vertical `NDLOCR-Lite v2`) | ✅ Mature support for **vertical OCR, offline/online TTS playback, and one-click AnkiConnect card creation** |
 
 **Which one should I choose?**
-- Choose **KotobaSenpai** if you want **zero-hook setup across any window, accurate readings and pitch accents right above conjugated words and homographs on the game screen, and distraction-free Japanese study**.
-- Choose **LunaTranslator** if you want **memory hooking, free/offline machine translation, vertical text games, TTS read-aloud, or a Yomitan + Anki sentence-mining workflow**.
+- Choose **KotobaSenpai** if you want **zero-hook setup across any window, accurate readings and pitch accents right above conjugated words and homographs on the game screen, offline pitch-aware TTS, AnkiConnect export, and distraction-free Japanese study**.
+- Choose **LunaTranslator** if you want **memory hooking, free/offline machine translation, vertical text games, or extensive offline MDX / Yomitan dictionary packs**.
 
 ### 5. 🧩 Get one meaning for this scene, not a wall of dictionary senses
 
@@ -146,6 +146,23 @@ Open **About** to check GitHub for the latest stable release. Download the updat
 3. Start recognition and read.
 
 > **Troubleshooting elevated games:** If Steam or your game is running as Administrator, Windows blocks normal-privilege apps from picking or overlaying it. Point at the window during picking to see the Administrator warning, then click **Restart as Administrator** in KotobaSenpai (or launch KotobaSenpai as Administrator).
+
+## 🗂️ AnkiConnect Integration
+
+KotobaSenpai can export looked-up words, readings, pitch accents, context sentences, AI explanations, and screenshots directly to Anki via AnkiConnect:
+
+1. Download and open [Anki Desktop](https://apps.ankiweb.net/).
+2. In Anki, go to **Tools → Add-ons → Get Add-ons**, enter code `2055492159`, and restart Anki.
+3. Keep Anki running in the background, open **Settings → AnkiConnect** in KotobaSenpai, enable export, and click **Test connection & refresh** to load your decks and note types.
+4. Map your fields and click the **+** button in any word lookup popup to add the card. (Optional: sign in to AnkiWeb inside Anki to sync to mobile for free.)
+
+## ↕️ Auto & Vertical Japanese OCR (meikiocr + NDLOCR-Lite v2)
+
+KotobaSenpai defaults to **Auto** orientation mode: horizontal text routes to `meikiocr` with zero extra detection overhead, and vertical text routes to optional [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite) v2 (CC BY 4.0; layout detector distilled from Meta DINOv3) once installed. If NDLOCR-Lite models are not installed, Auto mode gracefully stays on `meikiocr`.
+
+1. Open **Settings → OCR** and keep **Text orientation** on **Auto (recommended)** (or explicitly lock **Horizontal (meikiocr)** / **Vertical (NDLOCR-Lite)**).
+2. Click **Download & install** to download and SHA-256-verify the required v2 files into `%LocalAppData%\KotobaSenpai\Models\ndlocr-lite`.
+3. For offline development or testing, run `scripts/Prepare-NdlocrLite.ps1` (or point `KOTOBA_NDLOCR_MODEL_DIR` to an existing directory containing the verified v2 files).
 
 ## 🛠️ Build from source
 

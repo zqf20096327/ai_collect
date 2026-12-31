@@ -109,9 +109,8 @@ resolutions, an app's recorded workflows or a URL ([build with an agent][build-w
   ([sandboxes][sandboxes]). The build tries it first, and stops if it does not work.
   `--mode local --unsafe-local-qa` works without either, but it runs the agent's grader as
   your own user.
-- **Time:** we timed twenty-one builds with Claude Code and `--mode local`. The gate passed after
-  8 to 16 minutes in ten from two small Python repositories, and after 13 to 41 in eleven from
-  DeepGym's own.
+- **Time:** builds with Claude Code took us 8 to 76 minutes, most of them under half an hour. Ten
+  from two small Python repositories took 8 to 16.
 - **`--headless`** leaves the build alone: the agent asks nothing, and the gate starts by
   itself. Without it, Claude Code works in your terminal. First it asks for a color theme,
   whether to use your API key if you have set one, and whether you trust the folder. Choose
@@ -169,23 +168,31 @@ Then put the gym to use:
    `difficulty` in its `metadata.json` is `unmeasured`, or a guess of whoever built it.
 
 The third needs an API key in `ANTHROPIC_API_KEY`, the SDK for it, and Docker or a cloud sandbox
-such as `--mode e2b` ([sandboxes][sandboxes]). A Claude Code login is not enough for a gym that
-grades a single answer. The model's provider bills the attempts:
+such as `--mode e2b` ([sandboxes][sandboxes]). The model's provider bills the attempts:
 
 ```bash
 pip install "deepgym[anthropic]"
-deepgym screen ./my_gym --agent anthropic-completion --model claude-opus-5-6 --mode docker
+deepgym screen ./my_gym --agent anthropic-completion --model claude-opus-5-6 --effort high --mode docker
+```
+
+Without an API key, the Claude Code you already have will do for a gym that grades a single answer.
+It is asked once per attempt, without tools ([how][own-claude-code]):
+
+```bash
+deepgym screen ./my_gym --agent claude-code --model opus --effort high --mode docker
 ```
 
 With `--mode local --allow-local-exec`, `screen` needs no Docker and no cloud, but on Linux it needs
 `bubblewrap` ([how to set it up][local-on-linux]). The model's code then runs on your own machine,
-and on a Mac it can read that key.
+and on a Mac it can read that key or login.
 
-The command makes 8 graded attempts and records each as a trace. `screen.jsonl` holds the gym's pass
-rate, the spread of its rewards and the trace ID of every attempt. The agent must fit the gym:
-one reply from a model API for a gym that grades a single answer, or a tool-calling,
-computer-use or coding-agent CLI loop for a session ([harnesses][harnesses] lists them and
-what each needs).
+Without `--effort high` the model thinks as hard as it can: that takes much longer, costs more, and
+may never lead to an answer. Try that only with a task that isn't solved at `high`, before you call it
+hard. The command makes 8 graded attempts and records each as a trace.
+`screen.jsonl` holds the gym's pass rate, the spread of its rewards and the trace ID of every
+attempt. The agent must fit the gym: one reply from a model API or from Claude Code for a gym that
+grades a single answer, or a tool-calling, computer-use or coding-agent CLI loop for a session
+([harnesses][harnesses] lists them and what each needs).
 
 ## Install
 
@@ -356,6 +363,7 @@ Commercial use needs a license: [contact@deepgym.io](mailto:contact@deepgym.io).
 [wsl]: https://learn.microsoft.com/en-us/windows/wsl/install
 [harnesses]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/screen.md#select-tasks-and-a-harness
 [screen]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/screen.md
+[own-claude-code]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/screen.md#the-claude-code-you-already-have
 [agents]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/agent-harnesses.md
 [ui]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/console.md
 [api-server]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/api-server.md

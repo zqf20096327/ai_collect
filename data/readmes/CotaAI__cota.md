@@ -53,6 +53,15 @@ cota run --config my-bot --host 127.0.0.1
 
 [应用工具](docs/src/development/bot-app.md)用 `@app.tool` 从函数签名和文档字符串的 `Args:` 生成参数说明。工具可直接接收 `ctx: ExecutionContext`。已有业务函数需要 `User` 对象时，注册一次 [`app.bind(User, resolve_user)`](docs/src/development/bot-app.md#按类型注入业务对象)，页面和 Agent 就能复用同一个函数。模型只填写订单号等业务参数。
 
+外部 Agent 和脚本可以通过 [CLI](docs/src/deployment/cli.md#ask-和-tools) 委托 Bot 完成任务，也可以直接调用应用显式开放的函数。每个 Bot 单独管理自己的工具。
+
+```bash
+# 直接查询模板的公开设备，无需配置模型
+cota tools call get_device_status --config my-bot --args '{"item_id":"alpha"}' --json
+# 配置模型后，交给 Bot 组织回答
+cota ask "设备 alpha 运行了多久？" --config my-bot --json
+```
+
 ## 快速开始
 
 ### 1. 安装并初始化

@@ -291,7 +291,7 @@ It adds a `lorekit` server to every app `init` finds, and leaves any `lorekit` s
 
 ## 🎚️ Meet your engineers
 
-Nine skills, each tuned for a job. Type the slash command, or just describe what you
+Eleven skills, each tuned for a job. Type the slash command, or just describe what you
 want and the right one starts (all but `/teach`, which starts only when you type it).
 
 | | Skill | What it does | Try |
@@ -302,8 +302,9 @@ want and the right one starts (all but `/teach`, which starts only when you type
 | 💿 | **`/mastering`** | A mastering chain on the mix bus, aimed at a platform's loudness | `/mastering Master this for Spotify` |
 | 🧑‍🏫 | **`/teach`** | Beginner mode, for anyone new to REAPER: one change at a time, saying what it changes and why, the REAPER concept behind it, how to do it yourself with your own shortcuts, and a link to the before/after on the bridge page. Honest that its mixing advice comes from a model. Starts only when you type `/teach` | `/teach Help me balance my drums` |
 | 🎓 | **`/learn-plugin`** | Researches a plugin you own, tests it live and saves it to LoreKit, asking you only what it can't work out | `/learn-plugin JST Gain Reduction Deluxe` |
-| 🥁 | **`/add-influence`** | Researches how a player plays (drums, bass, guitar, piano, synth) and saves it as traits, plus drum grids for drummers; `/editing` then writes parts in that style when you ask ("drums influenced by Sleep Token"), lightly, heavily or blending two | `/add-influence Sleep Token drums` |
+| 🥁 | **`/add-influence`** | Researches how a style or a player plays (drums, bass, guitar, piano, synth) and saves it as traits, plus drum grids for drummers; `/editing` then writes parts in that style when you ask ("drums in the metalcore style", which is built in), lightly, heavily or blending two. It can also tune one by ear: it writes two options, you pick, and it repeats | `/add-influence metalcore drums` |
 | 🛠️ | **`/make-plugin`** | Makes you a plugin for a need no plugin covers. A simple core view (with live graphs when they help: a frequency graph (`ui_freqgraph`) with draggable Hz band handles, gain-reduction bars, a transfer curve, a MIDI keyboard), the rest in an Advanced drawer, a few presets that show how to use it, proven by measurement. It's just a plugin afterwards, no bridge or server needed | `/make-plugin randomly mutate my samples and add reverb` |
+| 🎧 | **`/clip`** | Plays MIDI parts or tracks through your instruments in a second REAPER and gives you audio clips to compare: same sounds and level in every clip, and every part checked to be audible. `/clip --video` also makes videos with a scrolling MIDI strip. Needs ffmpeg and numpy (videos: Pillow) | `/clip Compare these two bass lines` |
 | 🧩 | **`/new-extension`** | Builds or updates an [extension](#-extensions-teach-it-your-plugin) that edits a plugin's internals (wavetables, mod matrix, patch state) and proves it live on a scratch track | `/new-extension Serum` |
 | 🗂️ | **`/mix-memory`** | Shows what it remembers, and tidies it up | `/mix-memory What do you know about Pro-C 2?` |
 
@@ -386,12 +387,13 @@ Claude build one for the plugin *you* use.
 | 🎹 | **`vital`** | Read a Vital patch and edit its settings, **mod matrix** and **LFO shapes**; build **wavetables** (1-256 frames) from classic shapes or harmonic recipes |
 | 🎸 | **`helix`** | Build and edit Line 6 **Helix presets** with up to 8 snapshots, check them against real models, and load them into Helix Native, **backed up and rolled back** if anything else changed |
 | 🎼 | **`composition`** | Write MIDI from notation: **chord progressions** (`"Cm7, Fm7, Bb7, Eb"`) and step-sequencer **drum patterns** with GM and GGD Invasion maps |
+| 🥁 | **`xo`** | See what sample is on each XLN Audio **XO** pad, search your XO library, and **swap samples** ("find me a shorter kick that sounds like this one") |
 | 🧩 | **yours** | `/new-extension Serum`: Claude researches the plugin's format, probes it on a scratch track, writes the tools **with tests** and proves they change the sound |
 
 **Switch one on**, then restart Claude Code:
 
 ```bash
-reaper-mcp extension add vital      # or: helix, composition
+reaper-mcp extension add vital      # or: helix, composition, xo
 reaper-mcp extension list           # what's installed, and why one can't load
 ```
 

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <b>Mac 0.5.0</b> · Apple silicon, 16 GB or more, macOS 26 or later<br>
+  <b>Mac 0.6.0</b> · Apple silicon, 8 GB or more, macOS 26 or later<br>
   <a href="https://github.com/NeelM0906/Mference/releases/latest/download/Mference.dmg">Download</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="https://github.com/NeelM0906/Mference/releases">All releases</a>
@@ -27,15 +27,16 @@
 </p>
 
 <p align="center">
-  <a href="https://mference.app/assets/film/mference-launch.mp4?v=3"><img src="docs/assets/readme/film-poster.jpg" alt="Mference for Mac, showing the Today screen" width="520"></a><br>
-  <a href="https://mference.app/assets/film/mference-launch.mp4?v=3"><b>▶ Watch the 48-second preview</b></a><br>
+  <a href="https://mference.app/assets/film/mference-launch.mp4?v=4"><img src="docs/assets/readme/film-poster.jpg" alt="Mference for Mac, showing Today with Pico 3.7B selected" width="520"></a><br>
+  <a href="https://mference.app/assets/film/mference-launch.mp4?v=4"><b>▶ Watch the 48-second preview</b></a><br>
   <sub>The screenshots and preview use sample data and scripted replies.</sub>
 </p>
 
 ## What it does
 
-- **Start with Gemma 4 12B.** Mference offers its download on first run:
-  Mference R4 and its image encoder. The [other models](#models) are optional.
+- **Choose a model for your Mac.** On first launch, Mference offers
+  [Pico](#models) on Macs with 8 or 12 GB of memory. On Macs with 16 GB or
+  more, it offers Mezzo and its image encoder.
 - **Check an answer against your sources.** Open **File › Ask About Sources…**
   to compare meeting notes with a price table, inspect citations, verify a
   column total and edit an unsent draft. [Try it with local files](docs/SELECTED_SOURCES.md).
@@ -61,7 +62,7 @@
   to select saved passages and review a draft in a private chat. Check the
   numbered sources against the quoted lines or transcript times.
 - **Mail** drafts replies in your voice. You review each draft and press Send.
-  In 0.5.0, you can also search Apple Mail in chat with your permission.
+  With your permission, chat can also search Apple Mail.
 - **Skills** help you find recurring charges with Unpay, leave newsletters
   with Unsubscribe or check services against a public breach list with Leak
   check. Unsubscribe contacts only the senders you select and approve.
@@ -70,8 +71,8 @@
 
 With Web on, searches can send text from your chat to search engines.
 Websites can receive page requests and form entries. Connected services
-receive tool inputs. The 0.5.0 download checks outgoing requests for sensitive
-details but can miss them. Builds from main don’t run these checks.
+receive tool inputs. Mference checks outgoing requests for sensitive details
+but can miss them.
 [Offline mode](https://mference.app/#privacy/offline) disables these features
 and model downloads.
 
@@ -98,40 +99,38 @@ local services also need storage and memory.
 
 | Model | Use | Format | Download | Mac memory |
 | --- | --- | --- | --- | --- |
-| [Pico · 3.7B](https://huggingface.co/LordNeel/K2-Horizon-3.7B-Pareto-GGUF) · K2-Horizon | For everyday tasks on smaller Macs | Pareto Q5_K_M | 3.64 GB | 8 GB or more |
-| [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it) · Mference R4 | Default for chat, mail, search, files and images | Q4_K_M with F16 image encoder | 7.50 GB, two files | 16 GB or more |
+| [Pico · 3.7B](https://huggingface.co/LordNeel/Mference-Pico-3.7B-GGUF) · K2-Horizon | For everyday tasks on smaller Macs | Pareto Q5_K_M | 3.64 GB | 8 GB or more |
+| [Mezzo · 12B](https://huggingface.co/LordNeel/Mference-Mezzo-12B-GGUF) · Gemma 4 | Default for chat, mail, search, files and images | Q4_K_M with F16 image encoder | 7.50 GB, two files | 16 GB or more |
 | [MiniCPM5 15B-A2.5B](https://huggingface.co/bartowski/MiniCPM5-15B-A2.5B-GGUF) | Optional text model | Q4_K_M | 9.78 GB | 16 GB or more |
 | [Swift-Qwen4 35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GGUF) | Optional text model for larger Macs | IQ2_S, two files | 25.54 GB | 32 GB or more |
-| [Alto · 30B](https://huggingface.co/LordNeel/Muse-Glimmer-1.5-30B-Exact-QAD-GGUF) · Muse-Glimmer 1.5 | For coding and complex tasks | Exact-QAD 2.5bpw | 8.93 GB | 32 GB or more |
+| [Alto · 30B](https://huggingface.co/LordNeel/Mference-Alto-30B-GGUF) · Muse-Glimmer 1.5 | For coding and complex tasks | Exact-QAD 2.5bpw | 8.93 GB | 32 GB or more |
 
-The 0.5.0 download supports Gemma, MiniCPM5 and Swift-Qwen4.
-[Building from main](https://mference.app/#developers/build) adds Pico and Alto.
-For Skills, Mail in chat, Browser, MCP connections and outgoing privacy checks,
-use the 0.5.0 download.
-Look for **Muse** in the app to select Alto.
-Available memory and the size of your request also affect [what can run](docs/ENGINE.md#metal-prefill-and-memory-checks).
-Earlier chats retain their original model labels. Choosing a replacement
-keeps those messages intact. Existing model files stay on disk.
+Open **Settings › Models** to see the downloads available for your Mac.
+Mezzo is the new name for Gemma 4 in Mference. Your chats, model choice and installed files stay in place.
+On an 8 GB Mac, memory can be tight with other apps open. Available memory and the
+size of your request affect [what can run](docs/ENGINE.md#metal-prefill-and-memory-checks).
 
 ## Get started
 
 1. Open the disk image and drag Mference to Applications.
-2. Open Mference and choose **Download Gemma…** (7.5 GB, once). You can look
-   around while it downloads. Then ask a question. You need no account.
+2. Open Mference and choose **Download Pico…** on Macs with less than 16 GB,
+   or **Download Mezzo…** on Macs with 16 GB or more. You can look around
+   while it downloads. No account is required.
 3. To try a file, choose a folder in Find, let it index, then turn on Files
    in a chat. Ask for the source and check it before relying on a date or
    amount. Web search, Mail, Calendar and speech are optional. Connected
    services may sync data and some features need their own setup.
-4. To return to a long document in Gemma or MiniCPM5, you can enable
+4. To return to a long document in Mezzo or MiniCPM5, you can enable
    **Settings › Chat › Reuse the last long chat after restart**. This saves
    one encrypted checkpoint of up to 8 GiB. Private chats are excluded.
    Turn the option off to clear the checkpoint.
 
-An interrupted download continues in **Settings › Models**. To set up a Mac
-without a network, use the offline installer, which carries Gemma. See
-[installation and recovery](App/docs/OFFLINE_INSTALLER.md).
-Optional models need your approval in **Settings › Models** and use
-`~/llm-models/gguf/` by default.
+An interrupted download continues in **Settings › Models**.
+Optional models need your approval and use `~/llm-models/gguf/` by default.
+
+The separate [offline installer](App/docs/OFFLINE_INSTALLER.md) includes
+Mezzo and requires at least 16 GB of memory. On an 8 GB or 12 GB Mac,
+use the standard app and download Pico before going offline.
 
 ## For developers
 
@@ -166,10 +165,11 @@ They use fake services and need no model files. Running `Scripts/test.sh`
 alone tests the root package. The optional disk image fixture needs a Git
 checkout because the installer records the source revision.
 
-The checkout contains no weights. The Google link above identifies the
-base model. The [offline installer](App/docs/OFFLINE_INSTALLER.md)
-requires Mference R4 and its matching projector from an existing verified
-installation or [Hugging Face](https://huggingface.co/LordNeel/gemma4-12b-mference-v2-r4-GGUF).
+The checkout contains no weights. Mezzo is based on
+[Google’s Gemma 4 12B IT](https://huggingface.co/google/gemma-4-12B-it).
+The [offline installer](App/docs/OFFLINE_INSTALLER.md) requires Mezzo and
+its matching image encoder from an existing verified
+installation or [Hugging Face](https://huggingface.co/LordNeel/Mference-Mezzo-12B-GGUF).
 
 - [Engine API](docs/ENGINE.md)
 - [Local OpenAI-compatible server](docs/OPENAI_SERVER.md) and

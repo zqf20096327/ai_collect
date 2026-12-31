@@ -112,7 +112,7 @@ LumiMuse 适合想和一个角色**长期相处**的人。你写下角色的性�
 
 ## 快速开始
 
-需要 Node.js **20.18.1 或更新**，以及一个兼容 OpenAI Chat Completions 格式的模型接口。
+需要 Node.js **24 或更新**，以及一个兼容 OpenAI Chat Completions 格式的模型接口。
 
 ```bash
 git clone https://github.com/in30mn1a/LumiMuse.git
@@ -163,7 +163,7 @@ flowchart LR
 
 - **角色画像**：一份结构化摘要，记录关系状态、近期剧情、情绪基调和未完成的事，支持手动编辑和版本回滚。
 - **归档**：把一批旧记忆压缩成摘要记忆，原条目保留可追溯，可以撤销。
-- **按角色配置后台模型**：提取、画像、总结、归档和生图提示词可以用和聊天不同的接口、模型、思考强度和系统提示词。
+- **按角色配置后台模型**：提取、画像、总结、归档、刷新回复建议和生图提示词可以用和聊天不同的接口、模型、思考强度和系统提示词。
 - **失败不阻塞**：向量检索、重排或后台任务出错时自动回退，聊天不受影响；失败的任务会留下记录，可以交给 Agent 处理。
 
 ## 内置 Agent
@@ -311,7 +311,7 @@ sqlite3 data/lumimuse.db "VACUUM INTO 'backup.db'"
 
 <br/>
 
-可以导入 JSON 格式的角色卡和提示词预设。嵌在 PNG 图片里的角色卡暂不支持，世界书等扩展字段不一定完整还原。预设导入后会给出一份兼容说明。
+可以导入 JSON 和 PNG 格式的角色卡，以及 JSON 格式的提示词预设。内嵌世界书、昵称、群开场白等扩展字段暂不支持导入，导入结果会明确列出被丢弃的字段；预设导入后会给出一份兼容说明。
 
 </details>
 
@@ -345,7 +345,7 @@ npm run build        # 生产构建
 npm run lint && npm test && npm run regression && npm run build
 ```
 
-CI 在 Ubuntu（Node 20.18 / Node 24）和 Windows（Node 20.18）上运行，并构建 Docker 镜像做冒烟测试。
+CI 在 Ubuntu（Node 24）和 Windows（Node 24）上运行，并构建 Docker 镜像做冒烟测试。
 
 `package.json` 目前未配置 PostCSS override，PostCSS 的版本由 Next.js 和锁文件决定。升级 Next 之后可以用 `npm explain postcss` 查看实际依赖树，用 `npm prune --dry-run` 核对依赖清理计划。
 

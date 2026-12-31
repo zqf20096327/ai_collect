@@ -49,7 +49,8 @@ When it launches, Onyx checks your **GPU (NVIDIA, AMD, or Intel) or CPU-only set
   - Automatically skips `MTP` draft files, `mmproj` projectors, `LoRA` adapters, and `imatrix` sidecars on Hugging Face so you only see runnable models.
   - **Installed Models** sit at the top of **Settings > Models**, each with its own saved **Context Length** (`Auto`, `4K` to `128K`) stored in `settings.json` (`modelContexts`) and applied automatically in chats.
 
-- **Hardware Auto-Detection & GPU Controls**
+- **Hardware Auto-Detection, Remote Ollama & GPU Controls**
+  - Point Onyx at **local Ollama** or a **remote Ollama server** on another PC or Tailscale box (e.g. `http://100.x.y.z:11434`) right inside **Settings > System & GPU**, via `$env:ONYX_OLLAMA_URL`, or via `start-onyx.ps1 -OllamaUrl http://...`. When configured for a remote host, Onyx skips auto-starting local Ollama automatically.
   - Reads NVIDIA VRAM, temperature, power, and load via `nvidia-smi` (accounting for Windows desktop VRAM reserve), plus AMD/Intel VRAM via WMI and 64-bit registry fallback.
   - Checks real Ollama `/api/show` capabilities (`vision`, `tools`, `thinking`) and tracks load outcomes (`loaded` or `failed`).
   - Live **GPU layers**, **CPU threads**, **Keep-Alive**, **KV Cache precision** (`f16`, `q8_0`, `q4_0`), **Flash Attention**, and exact GQA KV-cache fit math.
@@ -143,7 +144,7 @@ Running unsigned `.bat` / `.ps1` scripts on Windows deserves a quick look under 
 - **Disk state**: Stored strictly inside `webui/data/` (gitignored): `admin_pin.txt`, `guest_config.json`, `sessions.json` (SHA-256 hashed), `onyx-ssl.pfx`, `audit.log`, `update_config.json`, `settings.json`, `providers.json`, `users.json`, `image_gen.json`, `workspaces/`, `chats/*.json`, `blobs/`, `agent_snapshots/`, `bg_jobs/`, and `rag_index/`. Short-lived `%TEMP%\onyx_*` files are cleaned on startup.
 - **SmartScreen warning**: Releases are not signed with a paid EV certificate. You can verify the downloaded archive matches the SHA-256 checksum published on the release page:
   ```powershell
-  Get-FileHash .\Onyx-v1.7.0-Windows.zip -Algorithm SHA256
+  Get-FileHash .\Onyx-v1.7.3-Windows.zip -Algorithm SHA256
   ```
 - **Agent safety**: PC Agent mode is **OFF by default**, blocked (`403`) for Guests, includes AST-checked read-only `Plan` mode, and takes Undo snapshots before every edit. Only switch to `Turbo` for prompts and models you trust.
 - **Remote security**: Localhost (`127.0.0.1`) skips PIN login. Every LAN, Tailscale, or proxied request requires authentication. Change your Admin PIN before exposing Onyx publicly (for example, through `tailscale funnel`).

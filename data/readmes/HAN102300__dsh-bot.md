@@ -16,7 +16,7 @@
   <a href="https://github.com/HAN102300/dsh-bot/releases/latest"><img src="https://img.shields.io/github/v/release/HAN102300/dsh-bot?style=flat-square&labelColor=2B3245&color=4D6BFE&logo=github" alt="GitHub release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4D6BFE?style=flat-square&labelColor=2B3245" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/DSH-0.2.x%20–%200.4.x-4D6BFE?style=flat-square&labelColor=2B3245" alt="DSH 0.2.x – 0.4.x">
-  <img src="https://img.shields.io/badge/status-v0.4.4-0E9F7E?style=flat-square&labelColor=2B3245" alt="v0.4.4">
+  <img src="https://img.shields.io/badge/status-v0.4.5-0E9F7E?style=flat-square&labelColor=2B3245" alt="v0.4.5">
 </p>
 
 <p>
@@ -94,28 +94,35 @@
 
 ## 🖥️ 界面一览
 
-> 以下为 **v0.4.0 的真实运行截图**（同一套界面延续到 v0.4.4）。顶部宣传图与宣传图里的浮层是概念示意图，方便一眼看懂卖点。
+> 以下为 **v0.4.5 的真实运行截图**：概览与反馈页签为当前界面（反馈页签自 v0.4.4 起提供）；运行记录 / 设置 / 诊断沿用同一套界面的旧图。顶部宣传图与宣传图里的浮层是概念示意图，方便一眼看懂卖点。
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/panel-overview.webp" alt="dsh-bot 概览：今日花费、Bot 总数、待处理、调度心跳与运行中的 Bot 卡片" width="100%">
-      <br><sub><b>概览</b> — 花费、待处理、调度心跳一眼看清</sub>
+      <img src="assets/panel-overview.webp" alt="dsh-bot 概览：五个页签（Bot / 运行记录 / 设置 / 诊断 / 反馈）、今日花费、Bot 总数、待处理、调度心跳与运行中的 Bot 卡片" width="100%">
+      <br><sub><b>概览</b> — 花费、待处理、调度心跳一眼看清（五个页签：Bot / 运行记录 / 设置 / 诊断 / 反馈）</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/panel-runs.webp" alt="dsh-bot 运行记录：分页列表、成功率、逐轮费用与导出 Markdown" width="100%">
-      <br><sub><b>运行记录</b> — 每轮状态、费用与完整审计，可导出 Markdown</sub>
+      <img src="assets/panel-feedback.webp" alt="dsh-bot 反馈页：Star 支持卡、GitHub 快速链接与报告问题 / 功能建议 / 使用求助本地草稿表单" width="100%">
+      <br><sub><b>反馈</b> — 本地起草问题 / 建议 / 求助，复制后由你亲自前往 GitHub 提交</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
+      <img src="assets/panel-runs.webp" alt="dsh-bot 运行记录：分页列表、成功率、逐轮费用与导出 Markdown" width="100%">
+      <br><sub><b>运行记录</b> — 每轮状态、费用与完整审计，可导出 Markdown</sub>
+    </td>
+    <td width="50%" align="center">
       <img src="assets/panel-settings.webp" alt="dsh-bot 设置：通知、仅异常打扰、免打扰时段、每日简报、侧边栏入口与数据" width="100%">
       <br><sub><b>设置</b> — 通知策略、每日简报、界面入口与数据管理</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" align="center">
       <img src="assets/panel-doctor.webp" alt="dsh-bot 诊断：首跑漏斗与诊断自检" width="100%">
       <br><sub><b>诊断</b> — 四层自检与首跑漏斗，一键复制诊断文本</sub>
     </td>
+    <td width="50%"></td>
   </tr>
 </table>
 
@@ -135,6 +142,14 @@
 想深入实现细节，可读 [技术设计](./docs/DESIGN.md) 与 [宿主契约](./docs/HOST-CONTRACT.md)。
 
 ---
+
+## 🆕 v0.4.5 新特性（安全与供应链加固）
+
+- **修复高危依赖漏洞**：通过 pnpm override 把传递依赖 zod 从 4.4.3 升级到 4.6.7，修复 GHSA-mrhx-c7xc-m3w5 / CVE-2023-54404（超大数组校验内存耗尽，CVSS 7.5）。
+- **消除 9 条 CodeQL 告警**：构建脚本改用 execFileSync 不再拼 shell；生成 Markdown 时先转义反斜杠再转义竖线；删除恒等替换；Routine 插值/断言、自然语言 cadence、trustedHosts 校验改为线性扫描/无歧义规则，避免多项式 ReDoS。
+- **回归**：新增安全加固单测（合法/非法 host、超长对抗空白/模板/表达式、数组下标和引号字面量），原有 491 项行为测试保持通过。
+
+完整说明见 [v0.4.5 更新说明](./docs/releases/v0.4.5.md)。
 
 ## 🆕 v0.4.4 新特性（听见用户 · 反馈页签）
 
@@ -257,7 +272,7 @@ dsh plugin --profile web add link:D:/path/to/dsh-bot
 | 查有哪些工具 | [工具清单](./docs/TOOLS.md)（自动生成） |
 | 了解它如何工作 | [技术设计](./docs/DESIGN.md) · [宿主契约](./docs/HOST-CONTRACT.md) |
 | 了解为什么这样设计 | [立意与竞品](./docs/POSITIONING.md) · [经验教训](./docs/LESSONS.md) |
-| 查看版本变化 | [v0.4.4](./docs/releases/v0.4.4.md) · [v0.4.3](./docs/releases/v0.4.3.md) · [v0.4.2](./docs/releases/v0.4.2.md) · [v0.4.1](./docs/releases/v0.4.1.md) · [全部 Releases](https://github.com/HAN102300/dsh-bot/releases) |
+| 查看版本变化 | [v0.4.5](./docs/releases/v0.4.5.md) · [v0.4.4](./docs/releases/v0.4.4.md) · [v0.4.3](./docs/releases/v0.4.3.md) · [v0.4.2](./docs/releases/v0.4.2.md) · [v0.4.1](./docs/releases/v0.4.1.md) · [全部 Releases](https://github.com/HAN102300/dsh-bot/releases) |
 | 参与开发 | [CONTRIBUTING](./CONTRIBUTING.md) · [行为准则](./CODE_OF_CONDUCT.md) |
 | 安全问题 | [SECURITY](./SECURITY.md)（请勿公开贴利用细节） |
 | 获得支持 | [SUPPORT](./SUPPORT.md) · [Discussions](https://github.com/HAN102300/dsh-bot/discussions) · [Issues](https://github.com/HAN102300/dsh-bot/issues) |

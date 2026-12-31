@@ -421,7 +421,7 @@ the same way without a network:
 
         ```kotlin
         dependencies {
-          implementation("com.github.google.three-live:compiler:v2.1.0")
+          implementation("com.github.google.three-live:compiler:v2.2.2")
           // Host-JS-engine apps (zero bundled Boa): use :runtime + :kernels instead of :compiler
           // Optional adapters: :filament, :arcore, :firebase-ai, :detect-mlkit, :hands-androidxr, :hands-mediapipe
         }
@@ -429,7 +429,7 @@ the same way without a network:
     *   **GitHub Packages Maven
         (`https://maven.pkg.github.com/google/three-live`):** Configure the
         repository in `settings.gradle.kts` and add
-        `implementation("com.google.threelive:compiler:2.1.0")` (plus optional
+        `implementation("com.google.threelive:compiler:2.2.2")` (plus optional
         `:filament`, `:arcore`, `:firebase-ai`, `:detect-mlkit`, `:hands-androidxr`,
         `:hands-mediapipe`).
     *   **Prebuilt AAR:** Download `three-live-compiler-release.aar` (includes
@@ -438,15 +438,15 @@ the same way without a network:
         **[GitHub Releases](https://github.com/google/three-live/releases)**
         into `app/libs/` and add
         `implementation(files("libs/three-live-compiler-release.aar"))`.
-    *   **Maven Local (`com.google.threelive:compiler:2.1.0`):** Run
+    *   **Maven Local (`com.google.threelive:compiler:2.2.2`):** Run
         `./gradlew :mobile:android:publishReleasePublicationToMavenLocal` and
-        add `implementation("com.google.threelive:compiler:2.1.0")`.
+        add `implementation("com.google.threelive:compiler:2.2.2")`.
     *   **From source:** Run `make android` (or
         `bash scripts/build_android_aar.sh`).
 *   **2. iOS, macOS, and visionOS (Swift Package Manager):**
 
     ```swift
-    .package(url: "https://github.com/google/three-live.git", from: "2.1.0")
+    .package(url: "https://github.com/google/three-live.git", from: "2.2.2")
     ```
 
     Swift Package Manager automatically resolves the prebuilt, checksum-pinned
@@ -756,7 +756,7 @@ corresponding standalone `<script>` bundle from `dist/` or a CDN:
 |  | **`three-live/full`** | `three-live-full.min.js` | All-in-one 3D engine bundle (`three-live` + `studio` + `cad` + `procedural` + `animation` + `ai` + `tsl`; domain kits, `edits`, `walkthrough`, `lighting`, `layers`, and `section` are loaded a la carte). |
 |  | **`three-live/compiler-bundle`** | `three-live-compiler-bundle.min.js` | Self-contained headless host-JS compiler bundle (`ThreeEngine.{compileToGLB, compileToUSDZ, glbToUSDZ, aiCall, installSandboxHardening}` + `THREE.AOBaker` + optional `__three_live_host__` v1 native kernel acceleration) for apps embedding their own JS engine (`dist/engine-requirements.json`). |
 | **XR & Sim** | **`three-live/xr-engine`** | `three-live-xr.min.js` | Opt-in spatial XR engine plugin attaching 6DoF WebXR, spatial traits (`grab`, `scale`, `billboard`, `anchor`), `<div slot="spatial">`, `<xr-anchor>`, and mobile/headset AR bridges directly to `<three-live>` (or `<model-viewer>`). Pair with `three-live`, `three-live/viewer`, or `three-live/full`. |
-|  | **`three-live/xr-sensors`** | `three-live-xr-sensors.min.js` | Add-on plugin: Hardware XR sensors (`XRDepthManager`, `XRHeightfieldPhysics`, 25-joint `XRHandGestureClassifier`), `XRDesktopSimulator`, Spatial Audio, Skybox, and WebMCP tools. |
+|  | **`three-live/xr-sensors`** | `three-live-xr-sensors.min.js` | Add-on plugin (`< 12 KB gz`): Hardware XR sensors (`XRDepthManager`, `XRHeightfieldPhysics`, 25-joint `XRHandGestureClassifier`), `XRDesktopSimulator`, Spatial Audio, Skybox, and WebMCP tools. |
 |  | **`three-live/spatial`** | `three-live-spatial.min.js` | Add-on plugin bundle registering all 15 spatial plugins (`head-follow`, `manipulation-handles`, `world-understanding`, `gemini-live`, `spatial-paint`, `depth-particles`, `splat-loader`, `spatial-measure`, `magnetic-snap`, `gaze-dwell`, `exploded-view`, `persistent-anchors`, `spatial-locomotion`, `shared-room`, `spatial-audio`). |
 |  | **`three-live/sim`** | `three-live-sim.min.js` | Add-on simulation plugin bundle registering all six simulation plugins (`character-controller`, `steering-agents`, `rigid-body` + mechanical `joint` constraints, `hit-zones`, `objectives`, `synth-audio`). |
 |  | **`three-live/splat-webgpu`** | `three-live-splat-webgpu.min.js` | Opt-in WebGPU Gaussian Splatting compute and render accelerator (`splat-renderer="auto\|webgpu\|hybrid\|webgl2"`): WGSL 2-pass tiled radix sort, fp16 SH degrees 1–3, `drawIndirect` anisotropic quads, zero-readback shared-device/depth compositing when paired with `three-live/webgpu`, and WebGL2 overlay / `mapAsync` hybrid fallback. |

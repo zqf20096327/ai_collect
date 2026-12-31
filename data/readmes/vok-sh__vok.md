@@ -5,7 +5,7 @@
   <img src="docs/images/vok-logo-light.svg" alt="Vok" width="270">
 </picture>
 
-**Zero-Python local LLM & multimodal (image, video, audio, 3D) inference engine — built in a self-hosted LLVM language with TypeScript syntax (`984 KiB` static binaries, `37 ms` live reload, Apache-2.0).**
+**Zero-Python local LLM & multimodal (image, video, audio, 3D) inference engine — built in a self-hosted LLVM language with TypeScript syntax (`236 KiB` static binaries, `79 ms` live reload, Apache-2.0).**
 
 [Inference](https://vok.sh/inference) · [VokBench](https://bench.vok.sh) · [Origin Story](https://vok.sh/blog/two-months-with-a-language-nobody-else-uses) · [Playground](https://vok.sh/play) · [Docs](docs/README.md) · [Quickstart](docs/quickstart.md) · [llms.txt](llms.txt) · [Discussions](https://github.com/vok-sh/vok/discussions)
 
@@ -30,13 +30,32 @@ Prefer not to pipe to `sh`? Download a release archive directly and verify its *
 
 ### Track 1 — Local LLM Serving (CUDA / ROCm / Metal / CPU)
 
-One native binary serves OpenAI, Anthropic, and MCP APIs plus a live `/monitor` dashboard on NVIDIA from 8 GB laptops to the H100, AMD Strix Halo and Apple Silicon ([what is verified](https://huggingface.co/vok-sh/Qwen4-35B-A3B-Vok-NV4#supported-hardware--os)). Qwen4-35B-A3B on 1× RTX 5090 starts a chat's answer in **25 ms** and writes **429 to 738 tok/s** for one request, **2,689 tok/s** for 32 ([measured beside Basalt](https://huggingface.co/vok-sh/Qwen4-35B-A3B-Vok-NV4#benchmarks), which is faster on throughput there; [GPU setup](https://vok.sh/inference)):
+One native binary serves OpenAI, Anthropic, and MCP APIs plus a live `/monitor` dashboard on NVIDIA, AMD and Apple GPUs. On an RTX 5090, one chat with Qwen4-35B-A3B writes [**591.0 tok/s** of prose](https://bench.vok.sh/runs/run-01a2ca66a21ff13a68b9) and [**858.7 tok/s** of code](https://bench.vok.sh/runs/run-01a2ca66a221d0d32039) (Vok 0.6.7 pre-release). **[Speed on your GPU: VokBench](https://bench.vok.sh/models/qwen4-35b-a3b)** · [GPU setup](https://vok.sh/inference):
 
 ```sh
 vok serve qwen3.5-0.8b          # starter model (CPU or GPU) over OpenAI / Anthropic / MCP API + /monitor
 vok serve qwen4-35b-a3b         # Blackwell / Ampere / Ada / ROCm / Metal high-throughput serving
 vok models                      # list models that fit your RAM / VRAM
 ```
+
+The first `vok serve` downloads the AI engine. To install it together with Vok, run: `curl -fsSL https://vok.sh/install | sh -s -- --profile ai`.
+
+<!-- hardware -->
+**Vok very likely runs on your GPU.** This is about the engine; each model also needs enough memory.
+
+- **Measured by us:** RTX 5090, RTX 4090, RTX PRO 6000, H100 and Strix Halo ([runs on VokBench](https://bench.vok.sh/llm)); RTX 4060 Laptop and M5 Pro (no current public run)
+- **In our daily use, no public run:** RTX 3090, RTX 4070 Ti SUPER, RTX 4080
+- **Reported by users:** RTX 5080, GTX 1080 Ti, RX 9070 XT and RX 6800 (on VokBench); RTX 5060 Ti, RTX 3080 Ti, RTX 3060, A10, DGX Spark and M4 Pro (elsewhere)
+- **Untested, please try:** RTX 5070 and 5070 Ti, RTX 4060 and 4070, RTX 3070 and 3080, RTX 20, GTX 16, other GTX 10, A100, H200, B200, RX 9070, RX 7000 (RX 7900 XTX), other RX 6000, Instinct MI300X, all other Apple M1 to M5 (M3 Max)
+- **Not yet:** Intel Arc ([follow the issue](https://github.com/vok-sh/vok/issues/14)), Windows on ARM. Alpine Linux and Intel Macs use the CPU only.
+
+Use Linux, Windows x64 or macOS with a recent driver (AMD: ROCm on Linux, the HIP SDK on Windows). RTX 20, GTX and RX 6000 cards are slower.
+
+**Out of memory?** Close other programs that use the GPU. Then lower `--slots`, `--context` or `--kv`, or add `--drafts 0 --no-vision`.
+
+**It does not work?** [Open an issue](https://github.com/vok-sh/vok/issues/new?template=bug.yml) with the output of `vok doctor` and `vok llm devices`. We want to fix it.
+
+<!-- /hardware -->
 
 ### Track 2 — Local Multimodal AI: Image, Video, 3D, Voice & OCR (`@vok/ai-media`)
 
@@ -58,12 +77,12 @@ See the **[Multimodal AI guide](docs/guides/ai-media.md)** for the full model ca
 ### Track 3 — Native TypeScript/Vok Compiler, Live Web Apps & VokDB
 
 ```sh
-# 1. Sub-megabyte static native binary (Linux: ~984 KiB static-pie ELF, zero glibc)
+# 1. Sub-megabyte static native binary (Linux: ~236 KiB static-pie ELF, zero glibc)
 vok init hello && cd hello
 vok build --release main.vok -o hello
 file hello && ls -lh hello
 
-# 2. Live native web app (37 ms stateful reload, zero React hydration)
+# 2. Live native web app (79 ms stateful reload, zero React hydration)
 vok init my-app --template todo && cd my-app
 vok live main.vok
 
@@ -71,7 +90,7 @@ vok live main.vok
 vok db serve --port 5432 --kv-port 6379
 ```
 
-The first run downloads the compiler and native tools (v0.6.1 Linux x64: ~114 MiB download, ~370 MiB on disk across `core`, `compiler`, and `native`; check exact sizes for your platform with `vok component list`). Cold first builds take ~5–15 s while caching SDK units; subsequent builds finish in ~1 s. Pure-SDK Linux binaries link statically against `runtime/libc/`; web apps (`@vok/app`/`@vok/model`/`@vok/sdk-sql`) use modular shared libraries (or `--single-binary`), and CUDA/ROCm drivers still require `glibc`.
+The first run downloads the compiler and native tools (`vok component list` shows their sizes). Cold first builds take ~5–15 s while caching SDK units; subsequent builds finish in ~1 s. Pure-SDK Linux binaries link statically against `runtime/libc/`; web apps (`@vok/app`/`@vok/model`/`@vok/sdk-sql`) use modular shared libraries (or `--single-binary`), and CUDA/ROCm drivers still require `glibc`.
 
 ## The language behind it
 
@@ -112,7 +131,7 @@ Every row below matches a recorded result. Across the 14 server-framework worklo
 | HTTP server vs nginx & Caddy | Vok main led 6 of 8 workloads on December 29. Plaintext reached **667,662** req/s on Vok, 533,408 on nginx and 70,503 on Caddy. Caddy led on 1 MiB static files and gzip. | [VokBench](https://bench.vok.sh/web/http) · [`app/http.json`](bench/results/app/http.json) |
 | Cooperative tasks vs Go & Rust (Tokio) | One million switches took **34 ms** on Vok, 55 ms on Go 1.27.5 and **22.1 ms** on Rust/Tokio. Memory per task at 100,000 tasks was 4.57 KB, 2.61 KB and **0.41 KB**, respectively. | [VokBench](https://bench.vok.sh/languages/tasks) · [`runtime/tasks.json`](bench/results/runtime/tasks.json) |
 | VokDB (SQL, KV & search) | TPC-H SF10 took **1.58×** DuckDB 2.0.1's time on December 29. The December 26 ClickBench 10M and SSB SF10 ratios were 0.563× and 1.53×. On December 29 pgbench ran at **559** vs PostgreSQL 19.0's 363 tps with 16 clients on ZFS. Pipelined SET reached **969k** req/s, beside Redis at 666k and Valkey at 680k. BM25 typeahead took 1.91 ms on VokDB and **0.270 ms** on Tantivy. | [VokBench](https://bench.vok.sh/databases) · [`bench/results/db/`](bench/results/db/) |
-| Local LLM serving | RTX 5090, Qwen4-35B-A3B (FP4 experts, FP8 backbone, DFlash 2), Vok 0.4.16: 429 to 738 tok/s solo, 2,689 tok/s at 32 requests, 25 ms to the first chat token; **Basalt leads** on throughput (613 vs 460 tok/s on one chat, 2,908 vs 2,689 at 32). 16-chat Qwen3-4B on 4070 TiS: vLLM leads (832 vs 732 tok/s) | [Model card](https://huggingface.co/vok-sh/Qwen4-35B-A3B-Vok-NV4#benchmarks) · [`ai/serving.json`](bench/results/ai/serving.json) |
+| Local LLM serving | RTX 5090, Qwen4-35B-A3B, one chat, Vok 0.6.6 on December 29: 557.5 tok/s of prose and 894.9 of code; seppia 0.8.6: 557.5 and **957.5**. (seppia and Basalt are other inference servers.) On December 23 Basalt was faster than Vok 0.4.16 (617 vs 429 tok/s of prose). 16-chat Qwen3-4B on 4070 TiS: vLLM leads (832 vs 732 tok/s) | [VokBench](https://bench.vok.sh/models/qwen4-35b-a3b) · [`ai/serving.json`](bench/results/ai/serving.json) |
 
 ## Maturity (Developer Preview `0.y.z`)
 
@@ -121,7 +140,7 @@ Giz Inc. runs [giz.ai](https://giz.ai) on Vok every day (GPU inference fleet, 85
 | Subsystem | Status | Notes |
 | --- | --- | --- |
 | Compiler, LLVM codegen, runtime, SDK (`compiler/`, `runtime/`, `sdk/`) | **In daily production use** | Two-stage self-hosted LLVM bootstrap; pin exact `0.y.z` versions in CI |
-| GPU kernels, local LLM & media inference (`hw/`, `ai/`) | **In daily production use** | NVIDIA Ampere/Ada/Blackwell in production; AMD ROCm and Apple Metal supported |
+| GPU kernels, local LLM & media inference (`hw/`, `ai/`) | **In daily production use** | NVIDIA RTX 30, 40 and 50 in production; [other NVIDIA, AMD and Apple GPUs](docs/guides/hardware.md#gpu-backends-vokhwgpu-vokhwkernel) very likely run |
 | VokDB, VokFS, storage (`db/`, `fs/`, `storage/`, `model/`) | **In daily production use** | PostgreSQL 16 wire protocol + columnar analytics (`85M+` rows on giz.ai) |
 | Live web apps & WebGPU surfaces (`app/`) | **In daily production use** | Powers `vok.sh`, `bench.vok.sh`, and `giz.ai/ai-game/` |
 | Browser engine & polyglot VM (`browser/`, `vm/`) | **Preview** | Test target sites and third-party Node/Python packages before rollout |
@@ -141,6 +160,8 @@ Giz Inc. runs [giz.ai](https://giz.ai) on Vok every day (GPU inference fleet, 85
 | Model and access application data | [Model your data](docs/guides/model.md) · [Data access](docs/guides/data-access.md) |
 | Run and operate the VokDB server | [VokDB server guide](docs/guides/vokdb-server.md) |
 | Update to Vok 0.6.0 | [What can break, and how to find it](docs/guides/update-0-6-0.md) |
+| Choose models, parts and an engine for 32 GB of VRAM and 64 GB of RAM | [Local AI on 32 GB of VRAM](docs/guides/local-ai-32gb.md) |
+| Run Muse-Glimmer-1.5-30B on one RTX 5090 (1 to 32 agents) | [Muse-Glimmer-1.5-30B on RTX 5090](docs/guides/muse-glimmer.md) |
 | Use GPUs, sensors, and freestanding targets | [Hardware](docs/guides/hardware.md) · [Freestanding CPUs](docs/guides/hardware.md#freestanding-cpus) |
 | Use JavaScript, Python, C or C++ | [Language interop](docs/guides/javascript-python.md) · [C and C++](docs/guides/c-cpp.md) |
 | Run language models or browse docs on vok.sh | [Vok Inference](https://vok.sh/inference) · [Vok docs](https://vok.sh/docs) |

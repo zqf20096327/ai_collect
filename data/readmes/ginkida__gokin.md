@@ -5,13 +5,13 @@
   <a href="https://github.com/ginkida/gokin/stargazers"><img src="https://img.shields.io/github/stars/ginkida/gokin" alt="Stars"></a>
   <a href="https://github.com/ginkida/gokin/releases"><img src="https://img.shields.io/github/downloads/ginkida/gokin/total" alt="Downloads"></a>
   <a href="https://github.com/ginkida/gokin/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ginkida/gokin" alt="License"></a>
-  <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go" alt="Go Version"></p>
+  <img src="https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go" alt="Go Version"></p>
 
 <p align="center">
   <img src="https://minio.ginkida.dev/minion/github/gokin-demo.gif" alt="Gokin Demo" width="800">
 </p>
 
-<h3 align="center">AI-powered coding agent for your terminal<br>GLM · DeepSeek · Ollama — 100% open source</h3>
+<h3 align="center">AI-powered coding agent for your terminal<br>GLM · DeepSeek · Kimi · Ollama — 100% open source</h3>
 
 <p align="center">
   <a href="#installation">Install</a> •
@@ -29,12 +29,12 @@
 
 Most AI coding tools are closed-source, route your code through third-party servers, and give you zero control over what gets sent to the model. Gokin is different: **a fast, secure, zero-telemetry CLI where your code goes directly to the provider you chose — and nothing else leaves your machine.**
 
-Three providers, one interface: **GLM (default), DeepSeek** (via Anthropic-compatible APIs) and **Ollama** (fully local). Secrets and credentials are automatically redacted before reaching any model, TLS is enforced on every connection, and no proxy or middleware ever touches your data.
+Choose **GLM** (the default), **DeepSeek**, **Kimi Code**, or **Ollama**. Run `gokin models` to compare model IDs and plan requirements before setting up a key.
 
 | | Gokin | Claude Code | Cursor |
 |---|-------|-------------|--------|
 | **Price** | Free → Pay-per-use | $20+/month | $20+/month |
-| **Providers** | 3 (GLM, DeepSeek, Ollama) | 1 (Claude) | Multi |
+| **Providers** | 4 (GLM, DeepSeek, Kimi, Ollama) | 1 (Claude) | Multi |
 | **Offline** | Ollama | — | — |
 | **Tools** | 59 built-in + MCP | ~30 | ~30 |
 | **Agents** | 5 parallel, shared memory | Basic | — |
@@ -48,6 +48,7 @@ Three providers, one interface: **GLM (default), DeepSeek** (via Anthropic-compa
 |-------|------|----------|
 | **Gokin + GLM Coding Plan** | Subscription | **Default** — GLM-5.3-Flash, 1M context, low/high/max reasoning and native image input |
 | **Gokin + DeepSeek** | Pay-per-use | 1M context, reasoning, implicit prompt caching |
+| **Gokin + Kimi Code** | Subscription | K3.1 Pro, K3.1 Pro Highspeed and K3.2 Flash, up to 1M context by plan |
 | **Gokin + Ollama** | Free | Privacy, offline, no API costs |
 
 Automated tests exercise provider protocol handling. Live model availability and quota limits depend on your account.
@@ -107,7 +108,7 @@ go build -o gokin ./cmd/gokin
 
 ### Requirements
 
-- **Go 1.25+** (build from source)
+- **Go 1.26+** (build from source)
 - **One AI provider** (see [Providers](#providers) below)
 - **Optional:** a recent `gopls` with MCP support for managed Go symbol
   search, references, and immediate post-edit diagnostics. Gokin detects it
@@ -118,7 +119,11 @@ go build -o gokin ./cmd/gokin
 ## Quick Start <a id="quick-start"></a>
 
 ```bash
-# Interactive setup — picks provider + API key
+# Inspect the built-in catalog without an account
+gokin models
+gokin models kimi
+
+# Interactive setup — choose a provider, API key and model
 gokin --setup
 
 # Or set an API key and go
@@ -127,13 +132,16 @@ gokin
 
 # Other providers work the same way:
 # export GOKIN_DEEPSEEK_KEY="sk-..."    # then run gokin --provider deepseek
-# Ollama needs no key — just run a local model
+# export GOKIN_KIMI_KEY="..."           # then run gokin --model k3.1-pro
+# gokin --provider ollama --model qwen3:8b   # use an installed tag
 ```
 
 Keys supplied through environment variables apply to the current process.
 Saving settings, onboarding or model preferences does not copy those keys into
 the configuration file or overwrite an existing saved key. Use `/login` when
 you explicitly want to save credentials for later launches.
+When switching providers, Gokin keeps a saved legacy `api.api_key` tied to its
+original provider. Set a separate provider key for each hosted service.
 
 **Then just talk naturally:**
 
@@ -159,6 +167,14 @@ printf 'explain this panic\n' | gokin --headless
 # Start the interactive TUI and immediately submit the first task.
 gokin "inspect the failing tests and propose a fix"
 ```
+
+Use `/context` in the TUI or `gokin -p '/context'` to see estimated context
+usage. Use `/usage` or `gokin -p '/usage'` to see the session's accumulated
+token counts, timing and available cost estimates. These commands use the
+configured runtime without submitting a model turn or consuming a pending
+recovery request. With `--output-format json`, inspect `context_usage` or
+`usage_report`. The top-level `usage` still measures the current invocation.
+For a saved session, `gokin sessions usage <id>` also works without a key.
 
 For scripts, `json` emits one terminal result. `stream-json` emits newline
 delimited progress records while the agent works (tool start/result, progress,
@@ -405,6 +421,7 @@ starting a model or loading provider configuration.
 
     gokin sessions list --dir . --limit 10
     gokin sessions info <id>
+    gokin sessions usage <id> --dir .
     gokin sessions messages <id> --offset 20 --limit 10
     gokin sessions messages <id> --with-ids
     gokin sessions messages <id> --delegated
@@ -414,8 +431,14 @@ starting a model or loading provider configuration.
     gokin sessions tag <id> reviewed
     gokin sessions tag <id>
 
-`list`, `info` and `messages` return JSON. Omit `--dir` to include all
-local projects. The message export reconstructs saved originals from the
+`list`, `info`, `usage` and `messages` return JSON. Omit `--dir` to include all
+local projects. `usage` reads the last saved counts even while a writer is active.
+The input total includes uncached input, cache creation and cache reads once.
+Per-model `inputTokens` counts only uncached input. `recorded: false` means the
+snapshot has no recorded calls. If `cost_tracked` is false, any dollar amount
+covers only models with known rates.
+
+The message export reconstructs saved originals from the
 compaction journal and applies pagination to the reconstructed conversation.
 It uses Gokin's native format, including structured tool calls and results.
 Use `messages <id> --retained` to inspect the saved context window with its
@@ -452,6 +475,10 @@ the main result. The stream carries the subagent's frames, and saved sessions
 include them in `messages --delegated`. Closing the input stops unfinished
 SDK tasks and saves any visible partial reply before releasing the session.
 `/clear` also stops them and saves the partial reply in the previous session.
+Set SDK option `forwardSubagentText: true` or pass `--forward-subagent-text`
+to include foreground subagent text and thinking in the live stream. Tool
+calls and results remain visible by default, and saved delegated transcripts
+retain the text of foreground subagents.
 SDK hosts can call `stopTask(task_id)` to stop a background subagent or Bash
 command. `backgroundTasks(tool_use_id)` moves a running subagent or an eligible
 Bash command to the background. Omit the ID to move all eligible tasks in the
@@ -459,8 +486,14 @@ connection. The active run keeps its ID while the main turn proceeds. Bash also
 accepts `run_in_background: true` and includes its output file in the task
 notification. Scoped plan approvals and isolated apply-back workspaces keep
 their Bash commands in the foreground.
-Use the `task_started`, `task_updated`, `task_notification` and
+The stdio SDK request `get_task_output` returns up to 8 KiB from the end of a
+Bash task's output. Completed output remains available when the same persistent
+session is resumed.
+Use the `task_started`, `task_progress`, `task_updated`, `task_notification` and
 `background_tasks_changed` events to follow the tasks in a connection.
+Set `agentProgressSummaries: true` in SDK options to include one-line model
+summaries for subagents.
+Long main-thread tool calls emit an SDK `tool_progress` heartbeat every 30 seconds.
 Reports from background tasks launched by the main agent trigger a follow-up
 while the SDK connection stays open. The follow-up result carries
 `origin.kind: "task-notification"` and the task's `runId`.
@@ -855,7 +888,11 @@ error tool result: the model is told not to retry that call and may finish the
 request using its remaining tools. `dontAsk` never prompts, denies calls that
 are not already allowed, and continues; conservative read-only Bash remains
 allowed by that mode.
-`acceptEdits` permits edits; an unapproved Bash check can be denied without
+`acceptEdits` permits edits, except to files that make other programs run:
+`.github`, `.vscode`, `.idea`, `.gitmodules`, `.mcp.json`, and the settings,
+hooks, skills, commands and agents in `.claude` and `.gokin`. Those need their
+own approval, or a rule such as `--allowed-tools 'Edit(./.github/**)'`. An
+unapproved Bash check can be denied without
 reverting the edit or failing the whole invocation. JSON results always include
 `permission_denials`, with `tool`, optional `tool_use_id`, and a short reason;
 raw inputs and potentially sensitive policy text are omitted. Any recorded
@@ -865,10 +902,21 @@ those calls. These fields do not change `status: "success"` or the exit code.
 Other failures, unfinished todos, incomplete delegated work, and mismatched
 file-change claims can also set `incomplete: true`. Use
 `--strict-permissions` to stop on the first ordinary denial with
-`status: "policy_blocked"`. Capability/schema ceilings, hard safety blocks and
-blocking pre-tool hooks, hook `continue:false`, and missing required managed
-hooks remain terminal with `status: "policy_blocked"`. Hook stops retain the
-existing `error.kind: "hook_stopped"` diagnostic.
+`status: "policy_blocked"`. Explicit tool ceilings (`--tools`,
+`--allowed-tools`), hard safety blocks, blocking pre-tool hooks, hook
+`continue:false`, and missing required managed hooks remain terminal with
+`status: "policy_blocked"`. Hook stops retain the existing
+`error.kind: "hook_stopped"` diagnostic.
+
+A model call that exceeds an explicit tool restriction, or hits a denial
+under `--strict-permissions`, ends the turn immediately. Gokin skips the
+remaining calls in that batch and sends no follow-up request to the model.
+
+For automation, inspect `verification.status` and `verification.checks`
+alongside the exit code. A failed check sets `incomplete: true` even when
+the model finishes normally. A check withheld during permission preflight
+can return `verification.status: "denied"` with a warning and no attempted
+tool call. That alone leaves `incomplete` unchanged.
 
 `--brief` requests one final summary line without verification narration. JSON
 results always include `files_changed`, a sorted array of paths reported as
@@ -889,6 +937,16 @@ Headless completion review also skips a single successful edit whose reported
 diff adds and removes exactly one line; unknown diff sizes, repeated mutations
 and multi-file changes retain review. A passing hard gate runs checks without
 adding model rounds; a failed check can still require an auto-fix round.
+
+After an auto-fix, Gokin checks newly touched packages and reruns the
+previously failing checks. If the same checks fail again with no recorded
+edits, automatic repair stops. Denied, skipped and timed-out checks do
+not trigger repair prompts. A skipped recheck cannot clear a prior failure.
+
+When the provider rejects a long conversation, Gokin attempts one context
+recovery. Completed tool calls and their results are kept together. If a
+summary is unavailable, Gokin prioritizes the original task and recent
+user instructions when trimming history to fit.
 
 ---
 
@@ -1116,10 +1174,10 @@ prepares its override for the immediately following prompt. A failed load or
 cancelled handoff does not activate settings. `model: inherit` keeps the invoking model, including when the caller
 is itself a sub-agent. Explicit model IDs must belong to the invoking provider's
 catalog. On GLM, `haiku`/`fast`/`flash` select `glm-5.3-flash`, while
-`sonnet`/`opus`/`pro`/`strong` select `glm-5.3`. These are native replacement
-tier mappings, not requests to Anthropic. Skill effort overrides currently
-require a GLM-5.3 model and use its `low`, `high`, or `max` level; Claude's
-`medium` maps to `high` and `xhigh` to `max`. The launch result reports the
+`sonnet`/`opus`/`pro`/`strong` select `glm-5.3`. Kimi Code maps the same groups
+to `k3.2-flash` and `k3.1-pro`. Skill effort overrides work on GLM-5.3/5.4
+and Kimi K3 models. They use `low`, `high` or `max`. Claude's `medium` maps to
+`high` and `xhigh` to `max`. The launch result reports the
 resolved model and effort. Validation runs before dynamic shell commands.
 Both foreground and sub-agent requests, tool continuations, cost accounting
 and auxiliary calls use the selected model. Paths and shell selection remain
@@ -1571,53 +1629,4 @@ Plugin agents load recursively from `agents/`; subfolders add namespace
 segments, so `agents/review/security.md` appears as `plugin:review:security`.
 Manifest `agents` accepts contained `.md` paths or arrays and replaces the
 default scan. Frontmatter `name` replaces the final segment; files without
-frontmatter use their filename and a fallback description. Select them through
-the `task` tool's `subagent_type`, or a forked skill's `agent` field.
-
-Supported agent controls are `tools`, `disallowedTools`, `model`, `effort` and
-`maxTurns`. Tools accept comma-separated strings or YAML lists, including MCP
-names; deny specifiers remove the entire tool. Explicit empty lists expose no
-tools. Limits survive `request_tool`, caller ceilings and nested delegation.
-GLM model aliases and effort use the same validated mapping as skills. Agent
-clients receive their actual tool schema each round; parent clients stay
-isolated. The agent's own prompt remains alongside supplied project context.
-Catalog changes refresh on the next lookup; unchanged content keeps the schema
-revision stable. Live plugin selection, trust and option changes are checked
-before provider requests, auxiliary requests and tool execution, including after
-permission waits and when resuming a saved agent. Revocation also applies to
-descendants.
-
-As in Claude Code, plugin agent `hooks`, `permissionMode`, `mcpServers` and
-`initialPrompt` fields are ignored; global plugin hooks still apply. Agent
-skill preloading, memory scopes, forced background execution, `omitClaudeMd`,
-and experimental cache controls remain pending and are
-rejected when requested. Malformed frontmatter is rejected with a warning
-rather than loading an unrestricted fallback. Discovery is limited to 128
-agents, 4 MiB in total, 256 KiB per file, 4096 entries per plugin and 16 directory
-levels. Symlink escapes and symlink agent files are rejected.
-
-Plugin MCP servers load `.mcp.json` first, then manifest `mcpServers` objects,
-contained `.json` paths or mixed arrays. Later server entries replace earlier
-entries. Plugin servers connect when `mcp.enabled` is true, or when the plugin
-was explicitly selected with `--plugin-dir` or force-enabled by managed policy.
-Installed plugins respect the disabled MCP default; bare mode imports none. Supported transports are
-stdio, Streamable HTTP and legacy HTTP+SSE (`type: sse`). Remote HTTP URLs require HTTPS; loopback HTTP is
-available for local servers. Bundles and URLs to bundles remain pending and
-are rejected explicitly. Plugin HTTP/SSE servers accept public `oauth` settings:
-`clientId`, `callbackPort`, `scopes` (a space-separated string) and
-`authServerMetadataUrl`. Secret fields are rejected.
-
-Legacy Streamable HTTP responses are decoded incrementally, including notifications
-before a response and empty SSE primer events. A response does not wait for the
-server to close its stream. Resumable response streams use GET with
-`Last-Event-ID` and the server's retry delay, without replaying the original
-POST. An independent GET notification stream survives the initialization
-command's timeout and resumes from its delivered event cursor. HTTP requests
-carry the negotiated MCP protocol version and session ID. Legacy protocol negotiation
-supports 2024-11-05, 2025-03-26, 2025-06-18 and 2025-11-25.
-
-Native legacy servers can be added with `/mcp add NAME sse URL` or
-`mcp_admin` using `transport: sse`. Endpoint events may select another path on
-the same origin; cross-origin endpoints are refused before credentials are
-sent. Legacy connections retain their own stream until disconnect or shutdown.
-These transport scenarios ha
+frontmatter u

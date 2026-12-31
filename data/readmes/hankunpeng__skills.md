@@ -131,6 +131,13 @@ npx skills add hankunpeng/skills --skill csc
   npx skills add hankunpeng/skills --skill reel
   ```
 
+### 18. Keep a Changelog (`kac`)
+* **Description**: Curate, initialize, validate, cut, yank, and extract release notes from `CHANGELOG.md` following **Keep a Changelog 2.0.0** (`https://keepachangelog.com/en/2.0.0/`). Enforces human-curated prose over raw commit dumps, urgency-ordered change types (`Security` → `Removed` → `Changed` → `Deprecated` → `Fixed` → `Added`), inline `**Breaking:**` markers, CVE-leading security entries, `[YANKED]` history preservation, and non-SemVer support. Bundles a zero-dependency Node.js helper (`changelog-tool.js`) for inspection, strict validation, dry-run release cutting/yanking with compare-link updates, and self-contained release-note extraction via `$kac` or `/kac`.
+* **Installation**:
+  ```bash
+  npx skills add hankunpeng/skills --skill kac
+  ```
+
 
 ---
 

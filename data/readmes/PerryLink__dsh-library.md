@@ -10,7 +10,7 @@
 *Local document knowledge base for DeepSeek Harness: hybrid semantic+keyword search, MMR diversity re-ranking, citation verification, and purge probing with zero model downloads.*
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `v0.4.0-rc.1`） · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -26,7 +26,7 @@ dsh plugin --profile web add dsh-library
 
 ### 装完后第一句试试
 
-> 使用 dsh-library 对当前工作区执行一次快速检查并输出结构化摘要。
+> 把 `./docs/spec.md` 加入 `docs` 知识库，检索并回答规范里关于重试的约定，用 `[n]` 标记引用并做引用核验。
 
 ## 简介
 
@@ -137,7 +137,7 @@ isError=true; error.message=cannot read "/nonexistent/dsh-library-missing.txt": 
 | 维度 | 说明 |
 |---|---|
 | **宿主版本** | DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0`（历史 peer 范围见 [docs/compatibility.md](docs/compatibility.md)） |
-| **Node.js** | `>=24.9.0 <25 || >=26.13.1`（历史兼容 `^22.19.0 \|\| >=24.9.0`） |
+| **Node.js** | `^24.22.3 || >=26.13.1` |
 | **存储后端** | 任意宿主 `storage-domain` 后端（JSON 或 SQLite） |
 | **模型依赖** | 零模型依赖（默认确定性哈希嵌入，零下载） |
 
@@ -160,7 +160,7 @@ isError=true; error.message=cannot read "/nonexistent/dsh-library-missing.txt": 
 ## 生态与互操作
 
 - 社区分发与文档：[Gitee 镜像](https://gitee.com/perrylink/dsh-library) · [dshfind 插件页](https://dshfind.com/plugins/PerryLink/dsh-library) · [OpenSSF Scorecard](https://securityscorecards.dev/viewer/?uri=github.com/PerryLink/dsh-library) · [DSH Market](https://dsh.market/) · [生态实测知识库](https://perrylink.github.io/dsh-plugin-guide/)
-- PerryLink 完整插件家族目录见 [插件家族列表](docs/family.md)（总数以 `dsh-kit/data/repos.json` 与 `dsh-family-catalog` 实时数据为准）。
+- PerryLink 完整插件家族目录见 [插件家族列表](docs/family.md)（总数以 `perrylink-dsh-kit/data/repos.json` 与 `dsh-family-catalog` 实时数据为准）。
 
 ## 开发与许可证
 

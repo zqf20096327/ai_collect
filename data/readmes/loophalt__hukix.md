@@ -161,10 +161,10 @@ session id; `--json` is an alias), or `stream-json` (newline-delimited
 JSON events — `turn_start`, `tool_call`, `tool_result`, and a final
 `result` — flushed as they happen). Exit codes for one-shot runs
 (0 completed, 1 provider error, 3 step/budget/
-token/loop cap, 130 interrupted), the structured stop reasons every
-run ends with (`completed`, `step_cap`, `provider_error`,
-`interrupted`, `malformed_call`, `budget_cap`, `token_limit`,
-`loop_detected` — surfaced verbatim in
+token/loop cap, 4 usage limit, 130 interrupted), the structured stop
+reasons every run ends with (`completed`, `step_cap`,
+`provider_error`, `interrupted`, `malformed_call`, `budget_cap`,
+`token_limit`, `loop_detected`, `usage_limit` — surfaced verbatim in
 `--json` as `stop_reason`, in automation run logs and in detached run
 records), and the exact `--output-format` / `--json` shapes are documented in
 [docs/cli-reference.md](docs/cli-reference.md); `hukix --help` lists them too.

@@ -372,6 +372,11 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [NCS-Model](https://github.com/NorskRegnesentral/NCS_models) -> The NCS-Model: A seismic foundation model trained on the Norwegian repository of public data
   * [model](https://huggingface.co/NorskRegnesentralSTI)
   * [paper](https://arxiv.org/abs/2603.23211)
+* [Transparent Earth](https://github.com/lanl/transparent-earth) -> 
+  * [weights](https://huggingface.co/omalled/transparent-earth-weights)
+  * [Data](https://huggingface.co/datasets/omalled/transparent-earth-data)
+  * [demo](https://omalled.com/projects/apps/transparent-earth/)
+  * [paper](Transparent Earth: A Foundation Model that Speaks Darwin's Subsurface Dialects)
 
 ### Australia
 #### Regolith Depth
@@ -1166,6 +1171,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 * [EarthScope / IRIS EMC 3D Earth Model Catalog](https://data.earthscope.org/app/products/portal/emc_model_catalog.html) -> 3d models, geophysics
 * [Element 84 Earth Search STAC API (Sentinel-2 / Landsat / Copernicus DEM)](https://earth-search.aws.element84.com/v1) -> remote sensing (STAC_API)
 * [FABDEM (Forest And Buildings removed Copernicus 30m DEM)](https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn) -> topography (COG)
-* [GEBCO Global Bathymetry & Topography Grid (15 arc-sec)](https://www.gebco.net/data_and_products/gridded_bathymetry_data/) -> topography (NC)
-* [GEOROC 2.0 / DIGIS Global Geochemistry of Rocks of the Oceans and Continents](https://georoc.eu/) -> geochemistry (DATAVERSE_CSV)
-* [Geochron.org (EarthChem / IEDA Global U-Pb & Ar-Ar Geochronology)](https://www.geochron.org/) -> geochronology 
+* [GEBCO Global Ba

@@ -5,7 +5,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v9.0.5** / 現在のソース版: **v9.0.5**
+> Current source version: **v9.0.6** / 現在のソース版: **v9.0.6**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -148,9 +148,19 @@ The left image shows previous-release connection and reference controls; current
 
 https://github.com/user-attachments/assets/15608ccc-8d86-4b78-9ff3-785201b42629
 
+[![Daily automation templates / 自動化テンプレートを開く](docs/assets/auto-source.png)](https://github.com/FURUYAN1234/furu-manga-automation)
+
+Offline practice, sample schedules and prompts for daily comics, stickers and merchandise. / 定時漫画・読み切り・スタンプ・グッズのプロンプトと設定例です。送信せずに二重実行の防止を試せます。
+
 ## Multipage production through MCP / MCPで複数ページを制作
 
-The production skill checks each page after drawing and reviews the entire saved book. Before delivery it makes three passes through the current pages: lettering and reading order, artwork against the approved script, and the exported images in reading order. It checks numbering and the ending mark at reading size, then presents all pages. If an individual review was missed, the MCP client can request a review of selected accepted PNGs without starting drawing or repair. / 制作スキルは作画後に各ページを査読し、保存後に全体を通読します。納品前に、文字と読順、絵と承認済み台本、実際に渡す画像の三周を確認します。読書時の表示幅でノンブルと終了表記を確かめ、全ページを提示します。個別査読が抜けた場合は、MCPで採用済みのPNGを指定して査読を再開でき、作画や修正は実行しません。
+The bundled production skill reviews a standalone page as soon as it is saved. For a multipage comic, it first draws the entire draft in reading order, saving and checking each PNG and its matching JSON. It fixes missing files or incorrect inputs promptly. Unless you request a progress check, it continues drawing without waiting for a verdict on each page. / 同梱の制作スキルは、1ページ完結なら保存後すぐにその1枚を査読します。複数ページなら、扉から結末まで読順に作画し、各ページのPNGと同名のJSONを保存して確認します。保存漏れや作画に影響する入力の誤りにはすぐに対処します。途中確認の指定がなければ、各ページの採否を待たずに全ページの初稿をそろえます。
+
+1. **Read the draft / 初稿を通読する** The AI first reads the story from beginning to end, then compares it with the approved script. Can readers tell a recording or a flashback from the present scene with the dialogue hidden? When a character reappears, do changes in clothing or props make sense? / AIはまず読者の目で全編を通読し、次に承認済みの台本と照合します。台詞を隠しても録画映像・回想と目の前の現実を見分けられるか、人物が再登場したときに服装や小道具の変化を絵から読み取れるかを確認します。
+2. **Review each page / 各ページを査読する** The AI compares the app’s automated review with its own inspection of the saved PNG. It traces each arm from shoulder to fingertips and checks at full size and phone width for sleeves, hands or background lines that appear to join across adjacent panels. Intentional overlaps stay in place. / AIはアプリの自動査読とは別に保存PNGを目で確かめ、結果を突き合わせます。肩から肘、手首、指先まで腕と手指をたどり、隣のコマの袖や手、背景線がコマ間の余白を挟んで一本につながって見えないかを原寸とスマホ幅で調べます。意図した枠越えは残します。
+3. **Correct and reread / 修正して再通読する** The AI compares each correction with the original, reviews the revised page again and checks related scenes. It runs a final automated review of the accepted pages and rereads the entire comic in order. / AIは修正前後の絵を比べ、修正版を再査読し、前後のページや再登場場面と照合します。最後に採用版全体を自動査読し、読順にもう一度通読します。
+
+Before delivery the skill makes three passes through the current pages, checking lettering and reading order, artwork against the approved script, and the exported images in sequence. It checks numbering and the ending mark at reading size, then presents all pages. If an individual review was missed, the MCP client can request a review of selected accepted PNGs without starting drawing or repair. / 納品前に、文字と読順、絵と承認済み台本、実際に渡す画像の順に三周確認します。読書時の表示幅でノンブルと終了表記を確かめ、全ページを提示します。個別査読が抜けた場合は、MCPで採用済みのPNGを指定して査読を再開でき、作画や修正は実行しません。
 
 OpenAI starts a new multi-page comic with automatic panel counts. The outline assigns the story to pages first, then chooses one to eight panels for each automatic page. It records how the focal moment, dialogue, silent beats and page turn informed the choice. For example, a conversation may use several panels and the reveal after the turn may fill a page. An author can fix any page at a specific count, including four. Supplied panel sequences and approved scripts carry through to drawing. / OpenAIで複数ページの漫画を始めると、本文のコマ数は「おまかせ」です。まず物語をページに割り振り、各ページの見せ場・台詞量・無言の間・めくりの位置から1〜8コマを選び、構成案に理由を記録します。例えば会話は数コマで交わし、めくった先の光景は1コマで見せられます。作者は4コマを含む任意の数をページごとに指定できます。持ち込み原稿のコマ割りと承認済みの台本を作画に引き継ぎます。
 
@@ -166,7 +176,7 @@ For a handoff across a horizontal or vertical gutter, place the figures within r
 
 ### Manga workflow with AI / AIと進める漫画制作の流れ
 
-The workflow runs from consultation and approval to rendering with automated review, then presents the saved pages. / 相談と確認から、作画・自動査読・保存を経て、完成原稿を提示します。
+After you approve the script and character sheets, the AI saves a complete first draft, reads it through and reviews each page in context. / 台本と設定画の確認後、AIは全ページの初稿を作画・保存し、全編を通読してから物語の流れに沿って各ページを査読します。
 
 **Three-page manga: See how a page comes together / 白黒3ページで見る、漫画の制作工程**
 
@@ -180,7 +190,7 @@ In “Super FURU AI 4-koma System — How a Comic Comes Together,” five charac
 
 Rendering follows confirmation of the detailed script and character sheets. The app saves PNG and JSON for each page. Script-only consultation needs no MCP, and an ordinary single page can be made manually. / 詳細台本と設定画の確認後に作画し、アプリがページごとにPNGとJSONを保存します。脚本相談だけならMCPは不要で、通常の1ページは手動でも制作できます。
 
-The skill shows the script and character sheets for confirmation. It then renders and reviews each page, saves the images and reviews the saved book in reading order. The last step is to show the finished book and ask whether the user wants to share it on social media. / 台本と設定画を示して確認を得たら、各ページを自動査読しながら作画・保存し、最後に全ページの採用画像を読順で自動査読します。完成原稿を提示し、SNSに投稿するかを確認したら、制作スキルの手順は完了です。
+After corrections, the skill reviews and rereads the final pages in order, presents the finished comic and asks whether you want to share it on social media. / 修正後、制作スキルは最終稿の査読と再通読を済ませ、完成原稿を読順に提示し、SNSに投稿するかを確認します。
 
 For an outstretched hand, trace the shoulder, sleeve, wrist and base of the thumb in the rendered panel. A bent elbow can disappear behind an object if the rest of the pose makes its path clear. Read each balloon from its tail, including speech split across vertical columns, and compare the spoken line with the approved script. Use the saved PNG at reading size when checking the final lettering. / 差し出した手は、描かれた肩・袖・手首・親指の付け根を順にたどります。肘が物の陰にあっても、腕の経路が読めればそのポーズを生かせます。吹き出しはしっぽで話者を確かめ、縦書きの列をつないで台詞と文末を採用台本と照合します。終了表記は保存したPNGを掲載時の大きさで確認します。
 
@@ -231,7 +241,7 @@ When app production is requested, the skill handoff handles installation when ab
 
 If the local MCP service disconnects while this page stays open, obtain a fresh pairing link and enable **Allow AI control** in the same tab. The application's API connection stays available while the page is open. / 制作画面を開いたままローカルMCPサービスとの接続が切れた場合は、新しい接続リンクを同じタブで開き、「AI操作を許可」を押します。そのタブで設定済みのAPI接続を引き継げます。
 
-The local MCP server operates the application's shared production engine. The bundled skill specializes in scenario construction and revision: reader orientation, character choices, causality, dialogue, pacing and pre-image story checks. Its self-contained references cover one-page, short, medium and long works without requiring Story Maker. Rendering style stays with the application; the optional MCP handoff guide retains approval, saving and per-image presentation. / ローカルMCPはアプリの共通制作処理を呼び出します。同梱スキルの専門はシナリオ構築・改稿で、読者への導入、人物の選択、因果、台詞、尺の配分、画像生成前の脚本チェックを扱います。1P・短編・中編・長編に対応する資料を内蔵し、Story Makerの導入は不要です。画風や描線はアプリに任せ、画像制作も依頼された場合の操作資料で承認・保存・画像ごとの会話表示を維持します。
+The local MCP server operates the application's shared production engine. The bundled skill specializes in scenario construction and revision: reader orientation, character choices, causality, dialogue, pacing and pre-image story checks. Its self-contained references cover one-page, short, medium and long works without requiring Story Maker. The app handles rendering style. The MCP guide covers approvals, saving each draft and presenting the finished pages in order. / ローカルMCPはアプリの共通制作処理を呼び出します。同梱スキルの専門はシナリオ構築・改稿で、読者への導入、人物の選択、因果、台詞、尺の配分、画像生成前の脚本チェックを扱います。1P・短編・中編・長編に対応する資料を内蔵し、Story Makerの導入は不要です。画風や描線はアプリに任せます。画像制作も依頼された場合の操作資料では、承認、初稿のページごとの保存、完成原稿を読順に提示する手順を説明します。
 
 For planning, explicit page counts win. Length-only requests use skill defaults of 32 pages for short works, 64 for medium works and 192 for long works; these are working assumptions, not universal publishing definitions. If neither length nor page count is specified or already agreed, the skill asks before outlining. App job limits are checked separately and do not silently shorten the story. / 具体的なページ数を優先し、区分のみの指定では短編32P・中編64P・長編192Pを構成上の初期値にします。出版共通の定義ではありません。区分もページ数も未指定・未合意なら、構成前に確認します。アプリの一回の処理上限は別に確認し、作品を無断で縮めません。
 
@@ -486,10 +496,4 @@ Four- to eight-panel wardrobe review compares explicit clothing requirements wit
 
 Experimental prompts place the full drawing recipe beside each panel to separate visual styles. Repeated cast/effect rules use explicit panel scope. Script text, dialogue, camera directions and required quality instructions remain intact. STEP3 reserves space for OpenAI attachment instructions, appended once for Web copy or API submission; oversized text stops construction without truncation and retains existing results. Each block combines its page position with the corresponding scene and dialogue, distinguishing positions within the scene from positions on the page. / 実験用プロンプトでは各コマに画風の描画指示を置き、隣のコマへ画風が混ざらないよう指定します。人物・演出の共通指示は適用コマを明示してまとめ、台本・台詞・カメラ指定・必要な品質指示を保持します。STEP3でOpenAIの参照画像説明分を先に確保し、WebコピーやAPI送信時に一度だけ加えます。上限を超えた文章は切り捨てず、構築を中断して既存の結果を保持します。各コマのページ上の位置と、そのコマに描く場面・台詞を同じブロックにまとめ、場面内の左右とページ上の左右を区別して指示します。
 
-Character staging carries explicitly established scene relationships across crops or occlusion without locking screen-left and screen-right positions. High and low angles, reverse views, close-ups, telephoto shots and changes in framing remain available. Scripted movement, prop rotation and scene changes update those relationships. Unclear relationships alone do not trigger a paid repair. Image quality, camera design and acting take priority over placing everyone in one horizontal row. Actual spatial continuity in generated images is not guaranteed. / 人物配置は、明示された人物や物の相対関係を、接写や遮蔽を挟んでも参照します。画面の左右は固定せず、俯瞰・アオリ・背面への切り返し・アップ・望遠・寄り引きを使えます。台本に沿う人物の移動や物の回転、場面転換では関係を更新し、曖昧な位置関係だけでは有料修正しません。画質・カメラ・演技を優先し、全員を横一列に固定しません。実画像での位置維持を保証するものではありません。
-
-Image retention and selection use the shared generation path. Quality-review entry points explicitly distinguish ordinary four-panel, single-image and four- to eight-panel requests and reject inconsistent types/counts. Ordinary four-panel drawing instructions, review items and correction thresholds remain separate from variable-panel experimental review. Ordinary review also has a deadline and retains images as unresolved on timeout. Experimental images cannot be sent to four-panel automatic repair. / 画像の保持・候補選択は通常生成と共通の処理を使います。品質検査の入口では「通常4コマ」「1枚絵」「4～8コマ生成」を明示し、種別とコマ数が一致しない要求を拒否します。通常4コマの描画指示・検査項目・修正基準は維持し、実験用の可変コマ検査を通常4コマへ適用しません。通常側にも検査待ちの上限を設け、時間切れは未確認として画像を保持します。実験画像を4コマ用の自動修正へ送ることも禁止しています。
-
-After STEP3, review the layout and drawing instructions, then generate one image in STEP4 or copy the Web prompt. On the Web, attach STEP1 originals in their displayed order and paste numbered prompt segments in order. API generation, review and repair incur charges; automatic repair ON allows at most one correction of material defects. Panel-count validity and visual direction/style quality are evaluated separately. / STEP3の後にコマ割り・描画指示を確認し、STEP4で1枚生成するかWeb貼り付け用プロンプトをコピーします。WebではSTEP1の元画像を表示順に添付し、分割指示を番号順に貼り付けます。APIの生成・検査・修正には料金がかかります。自動修正ONの場合だけ、重大な不具合に対して最大1回修正します。コマ数の成立とカメラ・画風の品質は別に評価します。
-
-Automatic camera design / 自動カメラ設計: STEP2 requires a 
+Character staging carries explicitly established scene relationships across crops or occlusion without locking screen-left and screen-right positions. High and low angles, reverse views, close-ups, telephoto shots and changes in framing remain available. Scripted movement, prop rotation and scene changes update those relationships. Unclear relations

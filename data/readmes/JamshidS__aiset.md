@@ -39,7 +39,7 @@ aiset-init ~/work/shop --team shop                 # scan the repos, generate th
 shop-pm                                            # talk to your PM, from any folder
 ```
 
-Then open the office in a second terminal with `aiset` and visit **http://127.0.0.1:8765**.
+Then open the office in a second terminal with `aiset` and visit **http://127.0.0.1:8765**, or stay in the terminal with `aiset-floor`.
 
 Give the PM its first task:
 
@@ -106,6 +106,26 @@ A local dashboard shows **who is doing what, what they read, what it costs**, an
 
 <br>
 
+## Your team, live in the terminal
+
+```sh
+aiset-floor
+```
+
+Every running Claude Code agent on your machine, in every workspace, without opening a browser. It's installed with `aiset-cli`.
+
+Press `o` for the workspace view: a desk per agent with its command and process, the tasks, messages and files they hand each other, and what it all does to your CPU, memory and GPU.
+
+<img src="docs/media/floor-workspace.png" alt="The aiset-floor workspace view in a terminal: a desk per agent with its running command and process, the hand-overs between agents, and CPU, memory and GPU use" width="100%">
+
+The list view follows one agent step by step: its assignment, every command with its full output, tokens and cost.
+
+<img src="docs/media/floor-agents.png" alt="The aiset-floor list view in a terminal: the running agents on the left, the selected agent's status, task, processes and command stream on the right" width="100%">
+
+<sub>Screenshots show demo data. Keys and what each system supports: <a href="tui/README.md">tui/README.md</a>.</sub>
+
+<br>
+
 ## A real run, start to finish
 
 Every frame below comes from **[Beanboard](https://github.com/JamshidS/beanboard)**, a small demo app: three FastAPI services (catalog on PostgreSQL, reviews on MongoDB, insights calling both) and a React UI on Docker Compose. One `aiset-init` turned it into a team of seven. Nothing is staged, and you can [run the same demo yourself](https://github.com/JamshidS/beanboard#try-aiset-on-it) in about five minutes.
@@ -157,6 +177,7 @@ Services, databases and the calls between them, each backed by a file and line. 
 | **Architecture** | Static map of frontends, APIs, workers and infrastructure (PostgreSQL, MongoDB, Redis, RabbitMQ, Kafka, Keycloak and more), with evidence for every link. Exports Mermaid. |
 | **Settings** | Names, roles, colours, duties and the **model per agent**: put routine work on Sonnet or Haiku, keep Opus where it matters. |
 | **teammap** | Code-aware research for agents and people: endpoint → handler → frontend callers, change impact, relevant context for a task, test-failure triage. |
+| **Terminal view** | `aiset-floor`: every running agent in the terminal, with its commands, hand-overs, processes and the machine's load. Installed with `aiset-cli`; see [tui/README.md](tui/README.md). |
 | **Launchers** | `aiset-init` writes a `<team>-pm` command, so the PM is one word away from any folder. |
 
 <br>
@@ -165,9 +186,13 @@ Services, databases and the calls between them, each backed by a file and line. 
 
 | Command | What it does |
 |---|---|
-| `aiset-init <folder> [--team NAME]` | Detect stacks, generate the roster, agents and brief stubs in `<folder>/.claude/`. Safe to re-run: keeps your names, adds new repos. |
+| `aiset-init <folder> [--team NAME]` | Detect stacks, generate the roster, agents and brief stubs in `<folder>/.claude/`. Engineers start on Sonnet, QA and the integration checker on Haiku. Safe to re-run: keeps your names and models, adds new repos (`--default-models` fills in missing models). |
+| `aiset-init --list` | Show registered teams and their folders, newest first. |
+| `aiset-init --forget TEAM` | Remove a registration and its generated launcher. The workspace stays on disk. |
 | `<team>-pm` | Start the PM in its workspace from anywhere. The office footer suggests this command when its launcher is on `PATH`. Extra arguments go to Claude Code, e.g. `shop-pm --model sonnet`. |
 | `aiset [--workspace FOLDER\|TEAM]` | Open the office. Without `--workspace`: the workspace you're in, else the team you set up most recently. |
+| `aiset skills` · `inventory` · `search` · `add` · `remove` | Which skills and connectors (MCP) each agent may use. The PM manages it per project, with the token cost in view, and asks you before installing anything. |
+| `aiset usage [--days N]` | Where the tokens went: cost by agent and model, the most expensive runs and tasks, and what to change. |
 | `aiset run <issue>` (preview) | Accepts `123`, `#123`, `owner/name#123` or a github.com issue URL. Work a GitHub issue with the team; opens a **draft** PR only after you approve at gate 2. The PR preview and body show the task's estimated API cost, tokens, runs and agents. `aiset run --help` for options; `python -m aiset.run <issue>` does the same if an older `aiset` on `PATH` opens the office instead. See the [user guide](docs/USER-GUIDE.md#work-a-github-issue-aiset-run-preview). |
 | `teammap relevant "<task>"` | Files, symbols, endpoints, brief sections and past episodes to read first. |
 | `teammap impact <path\|symbol\|Model> [METHOD]` | What a change can reach: consumers, models, importers, tests. Exact vs inferred. |

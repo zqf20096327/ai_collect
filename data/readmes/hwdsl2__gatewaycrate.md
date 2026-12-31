@@ -8,8 +8,6 @@
 
 Connect applications to configured cloud and local model providers through GatewayCrate. Powered by [LiteLLM](https://github.com/BerriAI/litellm), it provides a common OpenAI-compatible API, automatic model configuration, and management helpers. The included PostgreSQL configuration enables the admin UI, virtual keys, and spend tracking.
 
-> Previously known as `docker-litellm`, maintained by [hwdsl2](https://github.com/hwdsl2). The Docker image name remains `hwdsl2/litellm-server`.
-
 **Features:**
 
 - **Secure by default:** automatically generates a master API key on first start; all API requests require this key.
@@ -20,7 +18,7 @@ Connect applications to configured cloud and local model providers through Gatew
 - **Model management:** via a helper script (`litellm_manage`).
 - **Automated builds:** images are automatically built and published through [GitHub Actions](https://github.com/hwdsl2/gatewaycrate/actions).
 
-Also available as part of the [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack), which deploys a complete self-hosted AI stack with a single command.
+**Also available:** [InferCrate](https://github.com/hwdsl2/infercrate) for local language models, [UplinkCrate](https://github.com/hwdsl2/uplinkcrate) for MCP tools, and [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack) for AI assistants with tool access.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** shows how to configure this service and connect it to other self-hosted AI tools. **Ebook now $0.99** on [Kindle](https://books2read.com/aiguide?store=amazon) and [Google Play](https://books2read.com/aiguide?store=google) · [Paperback](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 
@@ -527,7 +525,7 @@ Your data is preserved in the `litellm-data` volume.
 
 ## Using with other AI services
 
-LiteLLM can be used as the AI gateway in a broader self-hosted AI setup.
+GatewayCrate can be used as the AI gateway in a broader self-hosted AI setup.
 
 For full and lightweight Docker Compose stacks, manual `docker run` examples, and voice/RAG/MCP pipeline examples with SpeakCrate, EmbedCrate, GatewayCrate, InferCrate, ParseCrate, and UplinkCrate, see [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack).
 

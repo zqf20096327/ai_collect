@@ -45,8 +45,9 @@ Watch on YouTube:
 - **Videos** of selected sections, a chapter or the whole story, from narrated stills or AI motion clips
 - **`.stybldmedia` files** that carry a story with its media. Earlier versions can't open them; `.stybld` files haven't changed.
 
-All of it is optional and uses your own key. Google AI makes pictures, voices and motion clips, OpenAI makes pictures, and
-ElevenLabs makes voices. Without a key, none of it appears.
+All of it is optional and uses your own key. [Google AI](https://aistudio.google.com/apikey) makes pictures, voices and motion clips,
+[OpenAI](https://platform.openai.com/api-keys) makes pictures, and
+[ElevenLabs](https://elevenlabs.io/app/developers/api-keys) makes voices. Without a key, none of it appears.
 See [Add images, audio and video](Docs/User-Guide.md#13-add-images-audio-and-video) in the user guide.
 
 ## About V2
@@ -177,8 +178,7 @@ See [Connect an AI agent](Docs/User-Guide.md#14-connect-an-ai-agent).
 ## AI models must pass a capability check
 
 Settings accepts a model only after a short probe passes: it connects, makes a tool call and returns parseable
-JSON. Only verified models appear in the model lists. Embeddings always run locally (ONNX all-MiniLM-L6-v2), in
-both apps.
+JSON. Only verified models appear in the model lists.
 
 In the browser, each provider must allow cross-origin requests:
 
@@ -192,7 +192,8 @@ In the browser, each provider must allow cross-origin requests:
 
 Blazor DataExchange is an OpenAI-compatible gateway that sells prepaid credits for OpenAI, Anthropic and Google
 models. Its **Use in AIStoryBuilders** button sends the browser to `<aistorybuilders-origin>/connect/dataexchange#code=…`,
-which redeems the one-time code for a `dx_` key and saves the settings. The gateway's address differs per environment,
+which redeems the one-time code for a `dx_` key and saves the settings
+([how to get a token](Docs/User-Guide.md#blazor-dataexchange-token)). The gateway's address differs per environment,
 so it is configuration, not code:
 
 | Host | Where it is set |
@@ -215,10 +216,10 @@ Serve `publish/wwwroot` from any static file server. The server must:
 - for a sub-path, set `<base href="/your-path/">` in `index.html`.
 
 On IIS or Windows Azure App Service, deploy the `web.config` and `wwwroot` from the publish folder together. The
-`web.config` does all of the above, and has the MIME types IIS lacks for `.onnx` and `.mjs`. It also sends the security headers, whose
+`web.config` does all of the above, and it sends the security headers, whose
 Content-Security-Policy matches only the `index.html` from the same publish.
 
-No file is loaded from a CDN: the ONNX runtime, the model and the fonts are in the publish output.
+No file is loaded from a CDN: the scripts and the fonts are in the publish output.
 
 ## License
 
@@ -239,7 +240,7 @@ unmodified in `AIStoryBuildersV2.Shared/wwwroot/media/vendor`, with its license.
 Copyright © Xceed Software Inc. (DocX). Commercial use of AI StoryBuilders V2 needs a commercial license for
 DocX. Others: Radzen.Blazor, Markdig, YamlDotNet, Newtonsoft.Json,
 Blazored.LocalStorage, OllamaSharp, Microsoft.Extensions.AI, OpenAI and Azure.AI.OpenAI (MIT); DiffPlex
-(Apache-2.0); PdfPig and onnxruntime-web (Apache-2.0 / MIT); Microsoft.ML.OnnxRuntime (MIT).
+(Apache-2.0); PdfPig (Apache-2.0).
 
 ## The UI is specified in `Docs/Design`
 

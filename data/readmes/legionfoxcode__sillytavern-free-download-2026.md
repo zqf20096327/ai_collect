@@ -10,7 +10,7 @@
 <p align="center"><a href="#screenshots">Screenshots</a> · <a href="#features">Features</a> · <a href="#how-to-install">How to install</a> · <a href="#requirements">Requirements</a> · <a href="#faq">FAQ</a></p>
 
 <p align="center">
-  <a href="https://software-expert.cc/download_sillytavern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_sillytavern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 SillyTavern is a locally installed chat frontend for text generation models, image generators and TTS backends. It began in February 2023 as a fork of TavernAI 1.2.8 and has grown into a project with more than 300 contributors and roughly 37k stars on GitHub. Nothing is hosted for you: Node.js runs a small server on your machine, a browser tab opens the interface, and every character card, chat log and preset stays on your disk.
@@ -28,7 +28,7 @@ On Windows the documented route is git clone of the release branch plus Start.ba
 ![SillyTavern World Info editor showing lorebook entries, primary keywords, insertion position, depth, order and the one-of, required and excluded filter controls](screenshots/sillytavern-2026-2.jpg)
 
 <p align="center">
-  <a href="https://software-expert.cc/download_sillytavern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_sillytavern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 ## Features
@@ -141,7 +141,7 @@ release, which is updated roughly once a month and is what the 1.20.x versions c
 Independent build. This Windows package was assembled by independent maintainers and is not an official release from the vendor named above. Product names and logos belong to their owners, and nothing here implies endorsement. The build is provided as is, without warranty of any kind.
 
 <p align="center">
-  <a href="https://software-expert.cc/download_sillytavern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_sillytavern-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 ## Credits

@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://www.sandbase.ai">SandBase</a> brings AI models, data APIs and sandboxes together under one API key.<br>
-  <!-- counts:en --><b>8,567 models &amp; APIs</b> · 887 AI models · 7,680 data APIs from 1,074 platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
+  <!-- counts:en --><b>8,568 models &amp; APIs</b> · 890 AI models · 7,678 data APIs from 1,074 platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
 <p align="center">
@@ -106,7 +106,7 @@ For HTTP 401, [check which key is active](https://sandbaseai.github.io/cli/api-k
 
 ## Your personal agent in one call
 
-Create an agent, give it a job, get the answer. Each agent works in its own sandbox, searches the catalog of <!-- n:total -->8,567<!-- /n:total --> models and APIs, and calls available tools on its own. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
+Create an agent, give it a job, get the answer. Each agent works in its own sandbox, searches the catalog of <!-- n:total -->8,568<!-- /n:total --> models and APIs, and calls available tools on its own. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -153,7 +153,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 | | | Price |
 |---|---|---|
-| 🧰 **A toolkit** | <!-- n:total -->8,567<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->1,074<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
+| 🧰 **A toolkit** | <!-- n:total -->8,568<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->1,074<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
 | 📦 **A place to work** | An isolated sandbox for code, commands and files, compatible with the E2B SDK | **Free** |
 | 🤖 **A job** | Sessions, HTTP Services and Schedules on the OpenAgentCore runtime, called through the OpenAI Agents API | **Free** |
 
@@ -299,18 +299,18 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 ## What's inside
 
 <!-- inside:en -->
-Catalog snapshot · 2026-12-30 UTC · Includes 2 marked “Coming soon”
+Catalog snapshot · 2026-12-31 UTC · Includes 2 marked “Coming soon”
 
 | Category | Count | Includes |
 |---|---|---|
-| **AI models** | 887 | [134 LLMs](https://sandbaseai.github.io/cli/catalog/#filters=type=llm), [327 video](https://sandbaseai.github.io/cli/catalog/#filters=type=video), [253 image](https://sandbaseai.github.io/cli/catalog/#filters=type=image), [171 audio](https://sandbaseai.github.io/cli/catalog/#filters=type=audio), [2 embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax, … |
-| Social & content | 1,647 | [Douyin](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22&type=api), [TikTok](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22&type=api), [Instagram](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22&type=api), Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou, … |
+| **AI models** | 890 | [134 LLMs](https://sandbaseai.github.io/cli/catalog/#filters=type=llm), [327 video](https://sandbaseai.github.io/cli/catalog/#filters=type=video), [256 image](https://sandbaseai.github.io/cli/catalog/#filters=type=image), [171 audio](https://sandbaseai.github.io/cli/catalog/#filters=type=audio), [2 embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax, … |
+| Social & content | 1,646 | [Douyin](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22&type=api), [TikTok](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22&type=api), [Instagram](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22&type=api), Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou, … |
 | Search, SEO & web data | 412 | [DataForSEO](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DataForSEO%22&type=api), [Google](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%22&type=api), [Ahrefs](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Ahrefs%22&type=api), Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Artificial Analysis, … |
 | E-commerce, apps & reviews | 439 | [1688](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%221688%22&type=api), [Amazon](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Amazon%22&type=api), [Channel3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Channel3%22&type=api), Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy, … |
 | Finance, crypto & markets | 279 | [Polymarket](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Polymarket%22&type=api), [FRED](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FRED%22&type=api), [Kalshi](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Kalshi%22&type=api), Financial Datasets, Eastmoney, CoinGecko, Nasdaq, MarketBeat, XE, Yahoo Finance, … |
 | Companies, people & jobs | 112 | [SEC EDGAR](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEC%20EDGAR%22&type=api), [Tendata](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tendata%22&type=api), [Glassdoor](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Glassdoor%22&type=api), Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, … |
 | Travel, local & weather | 105 | [Eventbrite](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Eventbrite%22&type=api), [Google Maps](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Maps%22&type=api), [AAA](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22AAA%22&type=api), Open-Meteo, Yellow Pages, Airbnb, Google Hotels, Google Flights, IQAir, AccuWeather, … |
-| More | 4,686 | [Particle](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Particle%22&type=api), [Cito](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Cito%22&type=api), [Crypto Market](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Crypto%20Market%22&type=api), Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, … |
+| More | 4,685 | [Particle](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Particle%22&type=api), [Cito](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Cito%22&type=api), [Crypto Market](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Crypto%20Market%22&type=api), Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, … |
 <!-- /inside:en -->
 
 Every entry has a page with its schema, price and code in four languages. See [all models &amp; APIs](docs/INDEX.md) or [browse by platform](docs/platforms/README.md): [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)

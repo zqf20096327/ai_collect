@@ -148,7 +148,7 @@ The standalone AI gateway is being squeezed from both ends. Underneath, hypersca
 | OpenRouter                                                              | **Stripe agreed to acquire** (announced Aug 19); terms undisclosed, press >$7B | Agreed, not yet confirmed closed — OpenRouter promises no product/API change |
 | BricksLLM, Glide                                                        | No commits since 2025-01 / 2024-08                                             | Never archived; the failure mode is silence                                  |
 
-Not a collapse — the same year, LiteLLM <!--s:BerriAI/litellm-->⭐ 66.4k<!--/s--> kept compounding, Bifrost <!--s:maximhq/bifrost-->⭐ 10.8k<!--/s--> grew on a performance pitch that the independent harness puts at sub-millisecond overhead, Envoy AI Gateway reached v1.0 (Jun 23) as the first CNCF-backed production-stable option, and the coding-agent tier plus token-compression proxies became the fastest-growing categories in this list.
+Not a collapse — the same year, LiteLLM <!--s:BerriAI/litellm-->⭐ 66.5k<!--/s--> kept compounding, Bifrost <!--s:maximhq/bifrost-->⭐ 10.8k<!--/s--> grew on a performance pitch that the independent harness puts at sub-millisecond overhead, Envoy AI Gateway reached v1.0 (Jun 23) as the first CNCF-backed production-stable option, and the coding-agent tier plus token-compression proxies became the fastest-growing categories in this list.
 
 **Three things that changes for you:** check the last commit before the feature matrix; prefer code you can keep over a control plane you cannot; and if your traffic already lives in one cloud, that cloud's native gateway is now a real answer.
 
@@ -191,12 +191,12 @@ Every project in the list that clears the last row here, sorted by stars — a f
 <!-- TOP-GATEWAYS:START -->
 | Gateway            | Stars                                                  | What it is                                                       | Jump to       |
 | ------------------ | ------------------------------------------------------ | ---------------------------------------------------------------- | ------------- |
-| OmniRoute ⚠️       | <!--s:cheaper-inference/OmniRoute-->⭐ 97.8k<!--/s-->   | Coding-agent token-saver across 231+ providers                   | Self-hosted   |
+| OmniRoute ⚠️       | <!--s:cheaper-inference/OmniRoute-->⭐ 98.2k<!--/s-->   | Coding-agent token-saver across 231+ providers                   | Self-hosted   |
 | headroom           | <!--s:headroomlabs-ai/headroom-->⭐ 82.8k<!--/s-->      | Context-compression proxy, not a router — fewer tokens per call  | Self-hosted   |
-| freellmapi ⚠️      | <!--s:tashfeenahmed/freellmapi-->⭐ 70.6k<!--/s-->      | Stacks 28 providers' free tiers behind one endpoint              | Cost-first    |
-| LiteLLM            | <!--s:BerriAI/litellm-->⭐ 66.4k<!--/s-->               | The default OSS proxy + SDK — OpenAI format to 100+ providers    | Self-hosted   |
-| CLIProxyAPI ⚠️     | <!--s:router-for-me/CLIProxyAPI-->⭐ 61.5k<!--/s-->     | Wraps coding-CLI subscriptions (Claude Code, Codex…) into APIs   | Self-hosted   |
-| new-api            | <!--s:QuantumNous/new-api-->⭐ 54.4k<!--/s-->           | The most active relay/billing hub for teams                      | China         |
+| freellmapi ⚠️      | <!--s:tashfeenahmed/freellmapi-->⭐ 71k<!--/s-->        | Stacks 28 providers' free tiers behind one endpoint              | Cost-first    |
+| LiteLLM            | <!--s:BerriAI/litellm-->⭐ 66.5k<!--/s-->               | The default OSS proxy + SDK — OpenAI format to 100+ providers    | Self-hosted   |
+| CLIProxyAPI ⚠️     | <!--s:router-for-me/CLIProxyAPI-->⭐ 61.6k<!--/s-->     | Wraps coding-CLI subscriptions (Claude Code, Codex…) into APIs   | Self-hosted   |
+| new-api            | <!--s:QuantumNous/new-api-->⭐ 54.5k<!--/s-->           | The most active relay/billing hub for teams                      | China         |
 | LocalAI            | <!--s:mudler/LocalAI-->⭐ 51.2k<!--/s-->                | Local inference server with an OpenAI-compatible API (MIT, Go)   | Self-hosted   |
 | sub2api ⚠️         | <!--s:Wei-Shaw/sub2api-->⭐ 48.4k<!--/s-->              | Pools subscription accounts behind one endpoint                  | China         |
 | Kong               | <!--s:Kong/kong-->⭐ 44.6k<!--/s-->                     | Mature API gateway with AI plugins (semantic cache, guard)       | Enterprise    |
@@ -232,7 +232,7 @@ _Stars are cumulative; they never go down when a project stops shipping. Every t
 | `metatool-ai/metamcp`          | 2026-11-12  | ⛔ Repo archived (read-only) |
 | `docker/mcp-gateway`           | 2026-11-19  | ⛔ Repo archived (read-only) |
 | `lm-sys/RouteLLM`              | 2024-08-10  | ⚠️ Quiet for ~29 months     |
-| `EinStack/glide`               | 2024-08-12  | ⚠️ Quiet for ~28 months     |
+| `EinStack/glide`               | 2024-08-12  | ⚠️ Quiet for ~29 months     |
 | `bricks-cloud/BricksLLM`       | 2025-01-05  | ⚠️ Quiet for ~24 months     |
 | `pasquini-dario/LLMmap`        | 2025-07-24  | ⚠️ Quiet for ~17 months     |
 | `Helicone/ai-gateway`          | 2025-11-21  | ⚠️ Quiet for ~13 months     |
@@ -265,7 +265,7 @@ _Stars are cumulative; they never go down when a project stops shipping. Every t
 - [Eden AI](https://www.edenai.co) - Unified API for 500+ models plus vision/OCR/speech; EU-based, ~5.5% platform fee.
 - [Helicone AI Gateway (cloud)](https://www.helicone.ai) - Passthrough billing at **0% markup** with observability bundled. Acquired by Mintlify (2026-03) and in maintenance mode — fine to use today, but weigh the roadmap risk.
 - [GPT-Load](https://github.com/tbphp/gpt-load) <!--s:tbphp/gpt-load-->⭐ 7.3k<!--/s--> - High-performance Go proxy that rotates pools of API keys across channels to maximize quota usage.
-- [freellmapi](https://github.com/tashfeenahmed/freellmapi) <!--s:tashfeenahmed/freellmapi-->⭐ 70.6k<!--/s--> - OpenAI-compatible proxy (MIT) that stacks the free tiers of 28 LLM providers behind one `/v1` endpoint — smart routing, automatic failover, per-key quota tracking, encrypted key storage. ⚠️ Stacking provider free quotas behind one endpoint can carry provider-ToS / account-ban risk — the repo itself says "personal experimentation only" — and the operator sells a paid live-catalog subscription ($19/yr; the router itself stays MIT, self-hosted, on your own keys).
+- [freellmapi](https://github.com/tashfeenahmed/freellmapi) <!--s:tashfeenahmed/freellmapi-->⭐ 71k<!--/s--> - OpenAI-compatible proxy (MIT) that stacks the free tiers of 28 LLM providers behind one `/v1` endpoint — smart routing, automatic failover, per-key quota tracking, encrypted key storage. ⚠️ Stacking provider free quotas behind one endpoint can carry provider-ToS / account-ban risk — the repo itself says "personal experimentation only" — and the operator sells a paid live-catalog subscription ($19/yr; the router itself stays MIT, self-hosted, on your own keys).
 - [freelm](https://github.com/shihabshahrier/freelm) <!--s:shihabshahrier/freelm-->⭐ 43<!--/s--> - MIT router you embed as a Python or TypeScript library or run as a local endpoint (`freelm serve`) that speaks OpenAI Chat Completions, OpenAI Responses and Anthropic Messages, pooling the official free tiers of Gemini, Groq, OpenRouter, Cloudflare Workers AI, NVIDIA NIM and others with your own keys, with per-model quota tracking and failover that races a slow provider against the next one. `freelm claude` and `freelm codex` start Claude Code or Codex CLI against it. ⚠️ Pooling provider free tiers can carry provider-ToS and quota-exhaustion risk. (Source reviewed 2026-12-28).
 - [AIMLAPI](https://aimlapi.com) - One OpenAI/Anthropic-compatible endpoint fronting 400+ models (chat, image, video, audio, embeddings); prepaid, OpenRouter-style aggregator.
 - [Novita AI](https://novita.ai) - Unified API to 200+ open-source models (DeepSeek/Qwen/Llama…) with load balancing, autoscaling and failover; also a GPU cloud.
@@ -396,4 +396,4 @@ Operator documentation checked 2026-11-30; this is a terms comparison, not an in
 
 ### 🆓 Free tiers that still work — the verified-limits table
 
-_One of the most-asked questions in the ecosystem, and the internet's answers are mostly stale. Every row below was re-verified against the provider's **own** docs ([machine-readable](data/free_tiers.json), verified 2026-12-27, CI-enforced ≤30-day re-review). "Unpublished" means the provider now hides the numbers behind a login — we say so instead of qu
+_One of the most-asked questions in the ecosystem, and the internet's answers are mostly stale. Every row below was re-verified against the provider's **own** docs ([machine-readable](data/free_tiers.json), verified 2026-12-27, CI-enforced ≤30-day re-review). "Unpublished" means the provider now hides the numbers behind a login — we say so instead of quot

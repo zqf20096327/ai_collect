@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-22.0.0--us--truth--lock-blue">
+  <img alt="version" src="https://img.shields.io/badge/version-21.0.0--douyin--commerce--dialect-blue">
   <img alt="Muse Video 2.0" src="https://img.shields.io/badge/Muse-Video%202.0-orange">
   <img alt="market" src="https://img.shields.io/badge/TikTok%20US%20%2B%20Douyin-green">
   <img alt="Douyin rules" src="https://img.shields.io/badge/Douyin-Platform%20%2B%20Law-red">
@@ -55,26 +55,13 @@
 | 只禁 oversized 几个词 | **形态因子锁**：flat balloon / 2D flat sheet / 3D assembled 分开锁 |
 | 换品类就换一套模板 | **T1–T5 形态档位**：美妆、家居、3C、服饰、母婴、工具全类目通用 |
 | 写完凭感觉发 | **确定性校验脚本**：硬错误直接拦截，不交半成品 |
-| 只适配旧版 10 秒模型 | **v22：美区 Listing Truth & Evidence 硬锁 + 成片/口播验收硬闸门**，含 10000 字符上限 |
+| 只适配旧版 10 秒模型 | **v21：Muse Video 2.0 实际参数**，含 10000 字符上限 |
 | 国内规则只有几条极限词 | **抖音平台规则 + 中国法律双层约束**：价格/促销、虚假宣传、功效、受管制类目门禁、AI 内容标识 |
 | 口播只有普通话播音稿 | **真人化普通话 + 常用方言**：短句/停顿/换气/轻微自我修正，方言口语写法 + 普通话对照 |
 
 ---
 
-## v22.0.0 最新能力：美区 Listing 真实性硬锁 + 成片/口播验收
-
-| 能力 | 说明 |
-|---|---|
-| **Listing Truth & Evidence Lock** | 美区提示词必须写商家 Listing URL/快照、SKU 已核对、整品尺寸、视觉来源映射、口播逐句证据矩阵、Discrepancy/Reference 状态 |
-| **硬停规则** | 整品尺寸缺失/`not specified`、Listing 与参考图冲突、复杂 3D 单参考图、SKU 未核对、口播逐句无来源：停止出提示词，先补资料 |
-| **口播 Claim Evidence** | 每条 `[Voiceover]` 必须对应一条证据来源；禁止 Listing 不支持的部件、数量、材质、颜色、功能、兼容性、认证、价格 |
-| **美区规则复核** | 2026-12-29 复核 TikTok Shop 商品推广一致性、AIGC 商品图片要求、Misleading Content 官方口径 |
-| **成片交付硬闸门** | 新增 `bin/audit_video_delivery.py`：抽帧 + 音轨/时长/分辨率检查 + 提示词校验 + 人工/视觉四项签核；缺签核 HOLD，任何 FAIL 禁止投放 |
-| **旧版提示词收紧** | 没有 `[Listing Truth & Evidence Lock]`、尺寸写 `not specified`、复杂 3D 只有 1 张参考图的 v21 美区提示词将按新标准拦截 |
-
-> 完整审计手册：[references/us-listing-truth-audit.md](references/us-listing-truth-audit.md)；成片验收：[references/us-delivery-audit.md](references/us-delivery-audit.md)。
-
-### v21.0.0 国内抖音电商全链路
+## v21.0.0 最新能力：国内抖音电商全链路
 
 | 能力 | 说明 |
 |---|---|

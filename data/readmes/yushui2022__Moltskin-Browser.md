@@ -16,13 +16,11 @@
 </p>
 
 <p>
-  <a href="https://moltskin.org/en/"><img src="https://img.shields.io/badge/Website-moltskin.org-10b981?style=flat-square" alt="Official Website"></a>
-  <a href="https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.21"><img src="https://img.shields.io/badge/Release-v1.0.21-2563eb?style=flat-square" alt="Release v1.0.21"></a>
+  <a href="https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.22"><img src="https://img.shields.io/badge/Release-v1.0.22-2563eb?style=flat-square" alt="Release v1.0.22"></a>
+  <a href="https://github.com/yushui2022/Moltskin-Browser/releases"><img src="https://img.shields.io/github/downloads/yushui2022/Moltskin-Browser/total?style=flat-square&amp;label=Downloads&amp;color=brightgreen" alt="GitHub Downloads"></a>
   <img src="https://img.shields.io/badge/Chromium-159.0.8154.113-0f172a?style=flat-square" alt="Chromium 159.0.8154.113">
   <img src="https://img.shields.io/badge/OS-macOS_arm64_%7C_Windows_x64_%7C_Linux_x86__64-475569?style=flat-square" alt="OS">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License"></a>
-  <a href="https://discord.gg/KaRR3RXVB"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord Community"></a>
-  <a href="https://linux.do"><img src="https://img.shields.io/badge/Community-LINUX_DO-ffb003?style=flat-square&labelColor=1c1c1e" alt="LINUX DO"></a>
 </p>
 
 <p>
@@ -33,7 +31,7 @@
   <a href="https://moltskin.org/en/"><strong>Website</strong></a> ·
   <a href="https://moltskin.org/en/tutorials/">Tutorials</a> ·
   <a href="#features">Features</a> ·
-  <a href="#downloads-v1021">Downloads</a> ·
+  <a href="#downloads-v1022">Downloads</a> ·
   <a href="#ai-agents-mcp--playwright">AI &amp; MCP</a> ·
   <a href="#documentation">Docs</a> ·
   <a href="https://discord.gg/KaRR3RXVB">Discord</a> ·
@@ -49,12 +47,12 @@
 > **🤖 Using with Antigravity (`agy`), Claude Code, or Codex (Zero-GUI)?** Paste this prompt to your AI agent: *"Clone `https://github.com/yushui2022/Moltskin-Browser`, read [`docs/AI_QUICKSTART.md`](docs/AI_QUICKSTART.md) to install the prebuilt kernel & background daemon, and set up isolated browser profiles for my tasks."* — **AI Jump Links**: [AI Zero-GUI Quickstart & Posting Playbook](docs/AI_QUICKSTART.md) · [`SKILL.md`](skills/moltskin-browser/SKILL.md) · [`llms.txt`](llms.txt)
 
 <p align="center">
-  <img src="docs/screenshots/product-showcase.png" width="100%" alt="Moltskin v1.0.21 desktop console and multi-window AI control">
+  <img src="docs/screenshots/product-showcase.png" width="100%" alt="Moltskin v1.0.22 desktop console and multi-window AI control">
 </p>
 
 ## Features
 
-- **C++ Kernel Fingerprint Isolation**: Built on Chromium `159.0.8154.113` with 10 orthogonal C++ patches (`41/41` native capability probes) — per-window OS/GPU/screen/font/Canvas/WebAudio profiles, coherent random hardware sampling without replacement, and WebRTC leak protection (while keeping the optional Personal Browser 100% native).
+- **C++ Kernel Fingerprint Isolation**: Built on Chromium `159.0.8154.113` with 10 orthogonal C++ patches (`43/43` native capability probes) — per-window OS/GPU/screen/font/Canvas/WebAudio profiles, coherent random hardware sampling without replacement, and WebRTC leak protection (while keeping the optional Personal Browser 100% native).
 - **Smart Proxy Pool, Pre-Proxy Chaining & Geo-Alignment**: Paste `SOCKS5` / `HTTP(S)` links, vendor `curl` commands, Clash/Mihomo `listeners:` YAML, or port ranges (`127.0.0.1:42001-42020`) directly; supports custom pre-proxy chaining (e.g. local Clash → residential IP without TUN/system proxy), dynamic IP rotation URLs, exit-IP duplicate warnings, and automatic timezone/language alignment.
 - **Zero-Extension Native Chrome Translate**: Built-in address-bar and right-click full-page translation (**Replace** or **Bilingual** view) with local SQLite caching, routed strictly through each window's bound proxy without altering `navigator.language` or `Accept-Language`.
 - **Batch Operations & 1-Click Migration**: Batch proxy/tag/startup/cache tools, extension auto-mount, local encrypted credential Vault with 2FA TOTP autofill, multi-window Synchronizer, Excel/CSV/AdsPower/BitBrowser import, and AdsPower / BitBrowser Local API compatibility bridges.
@@ -63,16 +61,16 @@
 
 ---
 
-## Downloads (`v1.0.21`)
+## Downloads (`v1.0.22`)
 
 | Platform | Package | Direct Download | Notes |
 | :--- | :--- | :--- | :--- |
-| **macOS (`arm64`)** | Apple Silicon `.dmg` (`v1.0.21`) | [`Moltskin-1.0.21-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-macOS-arm64.dmg) | Developer ID signed & Apple-notarized (bundled Chromium `159.0.8154.113` `40/40`) · [`.sha256`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-macOS-arm64.dmg.sha256) |
+| **macOS (`arm64`)** | Apple Silicon `.dmg` (`v1.0.22`) | [`Moltskin-1.0.22-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/Moltskin-1.0.22-macOS-arm64.dmg) | Developer ID signed & Apple-notarized (bundled Chromium `159.0.8154.113` `42/42` + cross-OS fonts + CDP input stealth) · [`.sha256`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/Moltskin-1.0.22-macOS-arm64.dmg.sha256) |
 | **macOS (`x86_64`)** | Intel Mac `.dmg` (`v1.0.21`) | [`Moltskin-1.0.21-macOS-x86_64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-macOS-x86_64.dmg) | macOS 13+ Intel · Developer ID signed & Apple-notarized (bundled Chromium `159.0.8154.113` `40/40`) · [`.sha256`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-macOS-x86_64.dmg.sha256) |
-| **Windows (`x64`)** | Installer `.exe` (`v1.0.21`) | [`Moltskin-1.0.21-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-Setup-x64.exe) | Windows 10/11 Inno Setup (bundled Chromium `159.0.8154.113` `40/40` with frameless WCO titlebar) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/SHA256SUMS.txt) |
-| **Windows (`x64`)** | Portable `.zip` (`v1.0.21`) | [`Moltskin-1.0.21-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-Windows-x64.zip) | Extract to an ASCII path and run `Moltskin.exe` (Chromium `159.0.8154.113` `40/40`) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/SHA256SUMS.txt) |
-| **Linux (`x86_64`)** | Ubuntu / Debian `.deb` (`v1.0.21`) | [`Moltskin-1.0.21-Linux-x64.deb`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-Linux-x64.deb) | Self-contained Python 3.12 + Chromium `159.0.8154.113` (`38/38`) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/SHA256SUMS-linux.txt) |
-| **Linux (`x86_64`)** | Portable `.tar.gz` (`v1.0.21`) | [`Moltskin-1.0.21-Linux-x64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/Moltskin-1.0.21-Linux-x64.tar.gz) | Extract and run `./moltskin` (Chromium `159.0.8154.113` `38/38`) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.21/SHA256SUMS-linux.txt) |
+| **Windows (`x64`)** | Installer `.exe` (`v1.0.22`) | [`Moltskin-1.0.22-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/Moltskin-1.0.22-Setup-x64.exe) | Windows 10/11 Inno Setup (bundled Chromium `159.0.8154.113` `42/42` with frameless WCO titlebar, mediaDevices & CDP input stealth) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/SHA256SUMS.txt) |
+| **Windows (`x64`)** | Portable `.zip` (`v1.0.22`) | [`Moltskin-1.0.22-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/Moltskin-1.0.22-Windows-x64.zip) | Extract to an ASCII path and run `Moltskin.exe` (Chromium `159.0.8154.113` `42/42`) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/SHA256SUMS.txt) |
+| **Linux (`x86_64`)** | Ubuntu / Debian `.deb` (`v1.0.22`) | [`Moltskin-1.0.22-Linux-x64.deb`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/Moltskin-1.0.22-Linux-x64.deb) | Self-contained Python 3.12 + Chromium `159.0.8154.113` (`40/40` with cross-OS fonts, mediaDevices & CDP input stealth) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/SHA256SUMS-linux.txt) |
+| **Linux (`x86_64`)** | Portable `.tar.gz` (`v1.0.22`) | [`Moltskin-1.0.22-Linux-x64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/Moltskin-1.0.22-Linux-x64.tar.gz) | Extract and run `./moltskin` (Chromium `159.0.8154.113` `40/40`) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.22/SHA256SUMS-linux.txt) |
 
 > **Only want the underlying anti-detect Chromium kernel (no panel, no daemon)?** Download prebuilt standalone binaries for **macOS `arm64` / macOS `x64` / Windows `x64` / Linux `x64`** and pass `--moltskin-*` flags (or generate coherent flags with `moltskin kernel-args --os windows --seed 1000`) directly into Playwright, Puppeteer, DrissionPage, Go, or Rust — see **[Standalone Kernel Guide & CLI Flag Reference](docs/KERNEL_STANDALONE.md)**.
 
@@ -118,7 +116,7 @@ Connect **Antigravity**, **Claude Code**, **Codex**, **DeepSeek Harness (`dsh`)*
 To reuse your own `SKILL.md` files in the built-in Side Agent, open **Local skills** beside the message box. Choose a repository or paste its path, scan it, select trusted skills and save. Start a message with `$weekly-report` to use that skill explicitly. [Local skill format, model visibility and limits](docs/API.md#local-side-agent-skills)
 
 <details>
-<summary><strong>Codex / Cursor Config &amp; Built-In MCP Tools (72)</strong></summary>
+<summary><strong>Codex / Cursor Config &amp; Built-In MCP Tools (75)</strong></summary>
 
 ```toml
 # OpenAI Codex (~/.codex/config.toml)
@@ -137,7 +135,7 @@ command = "/path/to/Moltskin-Browser/.venv/bin/moltskin-mcp"
 | **Proxy & GeoIP (8)** | `parse_proxy_text`, `test_proxy`, `get_direct_ip`, `assign_profile_proxy`, `align_profile_proxy`, `list_proxies`, `create_proxy`, `check_proxy` |
 | **Page Control via CDP (24)** | `list_pages`, `new_page`, `open_or_reuse_tab`, `activate_page`, `close_page`, `navigate_page`, `navigate_history`, `wait_for_page`, `snapshot_page`, `run_browser_steps`, `move_mouse`, `click_page`, `hover_page`, `drag_page`, `scroll_page`, `fill_page`, `press_key`, `handle_dialog`, `upload_file_to_page`, `download_click`, `capture_network_json`, `evaluate_page`, `screenshot_page`, `default_browser_status` |
 | **Credentials, Social, Sync & Bookmarks (13)** | `get_profile_totp`, `autofill_profile_login`, `paste_as_human`, `arrange_windows`, `broadcast_windows`, `warmup_profile`, `manage_bookmarks`, `stage_social_media`, `schedule_social_post`, `fanout_social_post`, `batch_schedule_social_posts`, `list_social_calendar`, `run_social_calendar_task` |
-| **State, Extensions & Schedules (13)** | `get_cookies`, `set_cookies`, `copy_cookies`, `sync_profile_state`, `list_extensions`, `set_profile_extensions`, `list_schedules`, `create_schedule`, `run_schedule`, `list_groups`, `create_group`, `list_tags`, `stats` |
+| **State, Extensions & Schedules (15)** | `get_cookies`, `set_cookies`, `copy_cookies`, `sync_profile_state`, `list_extensions`, `set_profile_extensions`, `list_schedules`, `create_schedule`, `update_schedule`, `delete_schedule`, `run_schedule`, `list_groups`, `create_group`, `list_tags`, `stats` |
 
 </details>
 
@@ -179,5 +177,6 @@ Thanks to the [LINUX DO](https://linux.do) community for open-source discussion 
 
 MIT License — see [LICENSE](LICENSE), [NOTICE](NOTICE), and [TRADEMARK.md](TRADEMARK.md).
 
-- **Lawful Use & No Network Service**: Intended for browser privacy research, multi-environment QA, and compliant automation. Do not use in violation of local laws. Moltskin is a local browser manager and **provides no VPN, proxy, or network circumvention service** (and includes no CAPTCHA bypass tools).
+- **Intended Use & Disclaimer**: Moltskin is a free, MIT-licensed local browser profile manager intended **strictly for lawful cross-border e-commerce multi-store management, overseas social media operations, browser privacy research, and multi-environment QA testing**. It is **strictly prohibited** to use this project for unauthorized web/H5/API scraping or data harvesting, bypassing platform anti-scraping or access controls, promotional/review/traffic fraud, privacy infringement, illicit gray/black-market activities, or any act violating applicable laws or target platform Terms of Service. Users bear sole legal responsibility for ensuring their usage is lawful and compliant; the project authors and contributors assume no liability for any misuse or resulting consequences.
+- **No Network or Bypass Services**: Moltskin is strictly a local browser manager and **provides no VPN, proxy, or network circumvention service** (and includes no CAPTCHA bypass tools).
 - **Trademark & Official Releases**: The MIT License covers source code only and does not grant rights to the `Moltskin` name or logo ([TRADEMARK.md](TRADEMARK.md)). Official binaries are published exclusively on [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases).

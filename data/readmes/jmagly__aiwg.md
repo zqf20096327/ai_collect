@@ -655,7 +655,7 @@ The orchestration pattern: **Primary Author → Parallel Reviewers → Synthesiz
 - **Writing and voice tools** — reusable voice profiles, context-sensitive diagnostics, revision workflows, and
   alternatives for content generation.
 - **Testing quality** — test conformance, reversible normalization, mutation testing, and flaky-test review.
-  See the [AIWG test conformance example](docs/conformance-aiwg-example.md) for reviewed source controls
+  See the [AIWG test conformance example](https://github.com/jmagly/aiwg/blob/main/docs/conformance-aiwg-example.md) for reviewed source controls
   and runner evidence.
 - **Decision support** — optional offload of bounded decisions (yes/no gates, a pick from known options, severity
   scores) to Jev, with a typed answer, a confidence score, and a fallback to the assistant's own reasoning.
@@ -1653,4 +1653,4 @@ See [cross-platform overview](docs/integrations/cross-platform-overview.md) for 
 | OpenHuman | `aiwg use all --provider openhuman` | Provider-managed | Skills, with other assets indexed | Experimental. See [OpenHuman quickstart](docs/integrations/openhuman-quickstart.md). |
 | Warp Terminal | `aiwg use all --provider warp` | `WARP.md` | Skills, with context aggregated into `WARP.md` | See [Warp quickstart](docs/integrations/warp-terminal-quickstart.md). |
 | Grok Bot | `aiwg use all --provider grokbot` | `AGENTS.md` | Discover-first; native skills with `--scope user` and `AIWG_GROKBOT_SKILLS_DIR` | Stable; not Cursor / not xAI Grok Build. See [Grok Bot reference](docs/agents/providers/grokbot.md). |
-| Grok Build | `aiwg use all --provider grok-build` | `WORKSPACE.md` via generated `AGENTS.md` | `.grok/skills/` kernel; `$GROK_HOME` user skills | Experimental; distinct from Grok Bot and Grok web Build. [Quickstart](docs/integrations/grok-build-quickstart.md), [reference](docs/agents/providers/grok-build.md), [qualification](docs/providers/grok-buil
+| Grok Build | `aiwg use all --provider grok-build` | `WORKSPACE.md` via generated `AGENTS.md` | `.grok/skills/` kernel; `$GROK_HOME` user skills | Experimental; distinct from Grok Bot and Grok web Build. [Quickstart](docs/integrations/grok-build-quickstart.md), [reference](docs/agents/providers/grok-build.md),

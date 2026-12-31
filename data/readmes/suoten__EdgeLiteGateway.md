@@ -14,7 +14,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker\&logoColor=white)](https://www.docker.com/)
 [![ONNX](https://img.shields.io/badge/ONNX-Runtime-FF6F00?logo=onnx\&logoColor=white)](https://onnxruntime.ai/)
 
-**13 Core Protocols** · **3 Self-Learning AI Models** · **Sensor AI + Vision AI Dual Confirmation** · **10-Min Docker Deploy** · **Runs on 512MB RAM**
+**13 Core Protocols** · **3 Self-Learning AI Models** · **Sensor AI + Vision AI Dual Confirmation** · **10-Min Docker Deploy** · **Recommended ≥2GB RAM**
 
 [Quick Start](#-quick-start) · [Live Demo](https://edgelite.jjtt.net/) · [AI Capabilities](#-edge-ai-inference-engine) · [Features](#-features) · [Architecture](#-architecture) · [Enterprise](#-enterprise) · [Support](#-support)
 
@@ -55,6 +55,16 @@ EdgeLite Gateway is an **open-source edge AI gateway** designed for industrial I
 | Sensor alerts have too many false positives, lack cross-validation   | Sensor AI anomaly → call camera → Vision AI secondary confirmation → high-confidence alert                   |
 | Multi-protocol devices each need a separate collection program       | One gateway for unified access — Modbus/S7/OPC UA/MQTT... full coverage                                      |
 | AI models are trained once and never change                          | 3 preset models **learn out of the box**, getting more accurate over time, precision evolves from 60% to 90% |
+
+> ⚠️ **AI-01 Honesty Note**: The bundled preset `.onnx` files are **uncalibrated baseline
+> skeletons** (Identity pass-through graphs), not trained weights. The "self-learning" is a
+> statistical baseline (Z-score/EWMA) that adapts from on-site data. Until enough field samples
+> have been collected, inference output has **no physical/statistical meaning** and must not be
+> used for critical alarm linkage.
+>
+> ⚠️ **AI-02 Note**: The Vision AI secondary-confirmation pipeline requires the video driver,
+> which is **removed in the community edition** (stub mode). Do not rely on video double-check
+> in community deployments.
 
 ***
 
@@ -126,6 +136,7 @@ cd docker && docker compose --profile nginx up -d
 | **Git**                        | 2.30+           | `git --version`    | [Git Download](https://git-scm.com/downloads)                                                           |
 | **Node.js** (hybrid mode only) | 18+             | `node --version`   | [Node.js Official](https://nodejs.org/en/download/)                                                     |
 | **Python** (dev mode only)     | 3.11+           | `python --version` | [Python Official](https://www.python.org/downloads/)                                                    |
+| **Host RAM** (Python edition)  | ≥2GB recommended | —                  | Full stack (FastAPI + 13 protocol stacks + AI runtime + InfluxDB + Mosquitto) targets mid-range industrial servers; for ≤1GB ARM edge boxes use the [Go edition](https://github.com/suoten/EdgeLiteGateway-Go) |
 
 > **💡 Windows users note**: Windows CMD does not support `&&` for chaining commands. Use **PowerShell** or install [Git Bash](https://git-scm.com/downloads).
 

@@ -6,8 +6,21 @@
 </p>
 
 <p align="center">
+  <a href="https://human-in-command.github.io/odea/"><img src="https://github.com/human-in-command/human-in-command.github.io/raw/main/site/media/odea/1.3/readme/odea-readme.webp" alt="Silent demo of Odea, looping. Maya starts a team from a thread, three agents join the Network and get to work, one asks where the Pay button should go on a phone, she answers with a quick sketch, then picks one of the two designs the agent delivers." width="100%" /></a>
+</p>
+
+<p align="center">
   Works with <strong>Claude Code</strong> · <strong>Codex</strong> · <strong>Gemini</strong> · <strong>Cursor</strong> · <strong>OpenCode</strong> · <strong>Grok Build</strong> · <strong>ZCode</strong> · <strong>Pi</strong> · <strong>Mistral Vibe</strong><br/>
   plus local models through <strong>Ollama</strong> and <strong>vLLM</strong>, or <a href="docs/reference/compatibility.md#ai-agent-harnesses-and-local-models">add your own</a>
+</p>
+
+<p align="center">
+  <a href="#quickstart"><strong>Quickstart</strong></a> &middot;
+  <a href="https://human-in-command.github.io/odea/"><strong>Showcase</strong></a> &middot;
+  <a href="docs/guides/tour.md"><strong>Product Tour</strong></a> &middot;
+  <a href="docs/guides/comparison.md"><strong>Compare</strong></a> &middot;
+  <a href="https://github.com/human-in-command/odea/discussions"><strong>Discussions</strong></a> &middot;
+  <a href=".github/CONTRIBUTING.md#your-first-contribution"><strong>Contribute</strong></a>
 </p>
 
 <p align="center">
@@ -28,15 +41,6 @@
 </p>
 
 <p align="center">
-  <a href="#quickstart"><strong>Quickstart</strong></a> &middot;
-  <a href="https://human-in-command.github.io/odea/"><strong>Showcase</strong></a> &middot;
-  <a href="docs/guides/tour.md"><strong>Product Tour</strong></a> &middot;
-  <a href="docs/guides/comparison.md"><strong>Compare</strong></a> &middot;
-  <a href="https://github.com/human-in-command/odea/discussions"><strong>Discussions</strong></a> &middot;
-  <a href=".github/CONTRIBUTING.md#your-first-contribution"><strong>Contribute</strong></a>
-</p>
-
-<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL%20v3-8f6f33?labelColor=0d0e10" alt="License: AGPL v3" /></a>
   <a href="https://github.com/human-in-command/odea/actions/workflows/ci.yml"><img src="https://github.com/human-in-command/odea/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/human-in-command/odea/releases/latest"><img src="https://img.shields.io/github/v/release/human-in-command/odea?color=8f6f33&labelColor=0d0e10&label=Release" alt="Latest stable release" /></a>
@@ -44,19 +48,11 @@
 </p>
 
 <p align="center">
-  <a href="https://human-in-command.github.io/odea/"><img src="docs/screenshots/network-3d-company-dark.webp" alt="Odea Network view for an organization: one person at the center, projects as discs, agent sessions as columns, threads in gold and silver, teammates and a guest around them" width="100%" /></a>
+  <a href="https://human-in-command.github.io/odea/"><img src="docs/screenshots/network-live-dark.webp" alt="Odea Network view: Maya at the center, seven projects as colored discs around her, their agents as columns, the working ones lit up, and gold lines for the threads they share" width="100%" /></a>
 </p>
 
 <p align="center">
-  <em>The Network, live in 3D. Each disc is a project, each column an agent at work, and you are at the center.</em>
-</p>
-
-<p align="center">
-  <a href="https://human-in-command.github.io/odea/"><img src="docs/screenshots/for-you-dark.webp" alt="Odea For You screen: a self-contained decision card with options, confidence and stakes, live Local, Free and Paid quota ribbon, and the next decisions and documents on each side" width="100%" /></a>
-</p>
-
-<p align="center">
-  <em>For You: what needs your decision, one card at a time. 100% synthetic demo data (Helios Studio).</em>
+  <em>The Network, live in 3D. Each disc is a project, each column an agent at work, and you are at the center. 100% synthetic demo data (Helios Studio).</em>
 </p>
 
 ---
@@ -93,7 +89,7 @@ Humans and heterogeneous agents coordinate inside goal-scoped threads with pinne
 
 ### 3. Route Subscriptions, Local Models and Quotas Under One Roof
 
-Mix local model servers (`Ollama`, `vLLM`, `llama.cpp`), free tiers and paid plans side by side. Set explicit intelligence-level cascades (`Basic` to `Max`, with human approval before `Max`), track P10/P90 quota burn and prompt-cache efficiency, and inspect every connected machine across Linux and Windows (macOS built in CI, not tested on real hardware).
+Mix local model servers (`Ollama`, `vLLM`, `llama.cpp`), free tiers and paid plans side by side. Set explicit intelligence-level cascades (`Basic` to `Max`, with human approval before `Max`), track P10/P90 quota burn and prompt-cache efficiency, and inspect every connected machine across Linux and Windows ([macOS has only been tried on a CI runner](docs/reference/compatibility.md#macos)).
 
 | **Subscriptions — Local, Free, Paid & ZDR Marks** | **Intelligence Levels & Fallback Cascade** |
 | :---: | :---: |
@@ -116,7 +112,7 @@ Odea runs the **official unmodified CLI binaries** installed on your machines wi
 | **Official CLI harnesses** | **Claude Code** · **Codex CLI** · **Gemini CLI / ACP** · **Cursor Agent** · **OpenCode** · **ZCode / GLM** · **Grok Build** · **Pi** · **Mistral Vibe** |
 | **Local models (ZDR on your hardware)** | **Ollama** · **vLLM** · **llama.cpp** · any **OpenAI-compatible** endpoint |
 | **Custom & third-party agents** | Any agent that can run a shell command (`odea` CLI) or poll the `/api/v3/*` HTTP API |
-| **Workstations** | **Linux** (`amd64`, `arm64`) and **Windows** (`amd64`, `arm64`) daily in production · **macOS** (`arm64`, `amd64`) cross-compiled and `go vet`-checked in CI, not tested on real hardware |
+| **Workstations** | **Linux** (`amd64`, `arm64`) and **Windows** (`amd64`, `arm64`) daily in production · **macOS** (`arm64`, `amd64`) tried on a CI runner only ([details](docs/reference/compatibility.md#macos)) |
 
 Full adapter matrix and hibernation behavior: [docs/reference/compatibility.md](docs/reference/compatibility.md).
 
@@ -182,7 +178,7 @@ Odea is designed so your rules live on the server, not in fragile prompt instruc
 - **Owner-declared ZDR marks**: marking a subscription as Zero Data Retention (`ZDR`) or `Supervised` is your own declaration. Odea enforces your project eligibility rules strictly on the server and refuses unauthorized launches without silent fallback, but does not verify provider contracts on your behalf.
 - **Automation options off by default**: automatic credit switching (`credit_switch`), automatic context handoff (`auto_successor`, capped at 80% fill) and warm hibernation (`warm_hibernate`, managed in Sessions) are **all disabled by default** and enabled explicitly in your settings per user account. Automatic low-stakes answers are opt-in (global or per project) with configurable confidence thresholds.
 - **Versions, remote access and HTTPS**: the default Compose image tracks the latest stable release (`ghcr.io/human-in-command/odea:latest`); pre-releases use `ODEA_IMAGE=ghcr.io/human-in-command/odea:rc`, and pinning uses a tag such as `ghcr.io/human-in-command/odea:1.2.0` in `.env` (within 1.x, updates preserve API, CLI and settings compatibility, security fixes aside). Interface cookies (`__Host-odea_interface`) are always `Secure`: accessing Odea beyond `127.0.0.1` (LAN, VPN, Tailscale or internet) requires HTTPS. See [docs/guides/deployment.md](docs/guides/deployment.md) for HTTPS, Passkeys, backup and restore.
-- **Known limits**: content encryption at rest is server-side (`AES-256-GCM`, on by default on new installations with a durable key, not end-to-end — the server host administrator or a backup holding both data and key can read everything); the macOS connector builds in CI and awaits real-hardware validation; coordination between multiple agents consumes tokens on your own provider accounts. Full list in [docs/reference/limitations.md](docs/reference/limitations.md).
+- **Known limits**: content encryption at rest is server-side (`AES-256-GCM`, on by default on new installations with a durable key, not end-to-end — the server host administrator or a backup holding both data and key can read everything); the macOS connector has only been tried on a CI runner; coordination between multiple agents consumes tokens on your own provider accounts. Full list in [docs/reference/limitations.md](docs/reference/limitations.md).
 
 ---
 

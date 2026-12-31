@@ -1,16 +1,17 @@
 # selvadi
 
 selvadi is a Metal inference server for Apple Silicon that serves
-Qwen3.8-Flash-Next and Qwen4-35B-A3B over an OpenAI-compatible API. Its
-name is Romansh for "wild", as in growing by itself: open weights, run on
-your own machine. It is a fork of Perplexity's [lily](https://github.com/perplexityai/pplx-garden/tree/main/lily),
+Qwen3.8-Flash-Next, Qwen4-35B-A3B and, new and not tuned yet, Mistral 5
+Nano over an OpenAI-compatible API. Its name is Romansh for "wild", as in
+growing by itself: open weights, run on your own machine. It is a fork of
+Perplexity's [lily](https://github.com/perplexityai/pplx-garden/tree/main/lily),
 a compact Metal engine for Qwen3.6-35B-A3B that decoded about 30 % faster
 than mlx-lm ([their write-up](https://www.perplexity.ai/hub/blog/optimizing-on-device-inference-for-apple-silicon)).
 
 Until 0.2.0 this fork was called lily-qwen3.8-flash-next, and its binary
-`lily`. The old environment variables (`LILY_*`), API routes
-(`/v1/lily/...`) and service script still work until 0.3.0; the 0.2.0
-release notes list what changed.
+`lily`. 0.2.x still accepted the old names; since 0.3.0 the environment
+variables (`LILY_*`), API routes (`/v1/lily/...`), default data paths and
+service script of that time are gone (see the release notes).
 
 This fork ports that engine to Qwen3.8-Flash-Next and tunes it for this
 model: hand-written Metal kernels, pipelined decode steps, speculative
@@ -111,8 +112,8 @@ Prefill rows are from the servers with drafts. At 4K oMLX prefills faster
 than selvadi, by about 23 % and 10 % against q4-xl.
 
 A request decoding alone drafts from the model's own draft head, two tokens
-per step on Qwen3.8-Flash-Next and one on Qwen4-35B-A3B; batched requests
-decode without drafts. Decode loses little from 4K to 64K because the
+per step on Qwen3.8-Flash-Next and one on Qwen4-35B-A3B. Two requests that
+decode together draft as well, three or four do not. Decode loses little from 4K to 64K because the
 sparse-attention kernels keep the cost of context to a small part of a step.
 
 In actual use with opencode, prefill is often slower than this, because most
@@ -171,6 +172,17 @@ reasoning efforts are `low`, `high` (its default) and `xhigh`, so selvadi's
 Qwen3.8-Flash-Next's long reasoning, do not act on Qwen4 prompts; whether
 it needs them is open. Its speed is under [Performance](#performance).
 Beyond the draft depth, nothing is tuned for this shape yet.
+
+### Mistral 5 Nano
+
+Mistral 5 Nano (NemoChonk, `model_type` `mistral_large5`) is a second
+architecture with an engine of its own: 40 layers, 32 of them with a
+recurrent state and 8 with sparse attention, 512 experts with 10 active, a
+draft head and a vision tower. The server reads a conversion in the MLX
+layout, renders Mistral's chat format and parses its reasoning and tool
+calls. It needs the whole model in memory and has no 8-bit K/V cache. The
+options and defaults that differ:
+[docs/server.md](docs/server.md#mistral-5).
 
 ## Exactness
 

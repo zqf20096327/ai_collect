@@ -37,6 +37,17 @@ https://getyoutubetranscript.com/api/mcp
 claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
 ```
 
+**Or let your coding agent set it up.** Paste this into Claude Code, Codex, Cursor or another agent that can run commands:
+
+```text
+Add the GetYouTubeTranscript MCP server to this app, for all my projects.
+If you are Claude Code, run:
+claude mcp add --scope user --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
+In any other app, follow https://github.com/tubeagentkit/youtube-mcp#quick-install
+Then tell me how to sign in through my browser in this app, and whether I need to restart it.
+Don't ask me to paste an API key into the chat.
+```
+
 Every other client is under [Quick Install](#quick-install).
 
 **Quick taste:**
@@ -104,6 +115,16 @@ The bundled [`youtube` skill](skills/youtube/SKILL.md) also teaches the agent ho
 
 > **Tip:** to stop repeating "use the transcript tool", add a standing instruction to your client's rules or custom instructions, for example: *"When I share a YouTube link, fetch its transcript with the youtube-transcript MCP before answering."*
 
+**One command for several apps.** [add-mcp](https://github.com/neon-solutions/add-mcp), an open-source installer by Neon, adds this server to the AI apps you pick (Claude Code, Codex, Cursor, VS Code, OpenCode, Gemini CLI and more):
+
+```sh
+npx add-mcp 'https://getyoutubetranscript.com/api/mcp?signin=1' -g
+```
+
+Then sign in through your browser, once per app. In Claude Code type `/mcp`, in Codex run `codex mcp login getyoutubetranscript`, in OpenCode run `opencode mcp auth getyoutubetranscript`, in Gemini CLI type `/mcp auth getyoutubetranscript`. Without `-g` the server is added to the current project only.
+
+Or set up one app by hand:
+
 <details>
 <summary><b>Claude Code (CLI)</b></summary>
 
@@ -119,6 +140,25 @@ Or with an API key:
 ```sh
 claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp --header "Authorization: Bearer YOUR_API_KEY"
 ```
+
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+Install the extension in your terminal, no API key:
+
+```bash
+gemini extensions install https://github.com/tubeagentkit/youtube-mcp
+```
+
+Then start `gemini` in a folder you trust and sign in. Your browser opens our sign-in page:
+
+```text
+/mcp auth youtube-transcript
+```
+
+The sign-in needs a browser on the same computer. Over SSH, add the server with an API key instead: [Gemini CLI guide](https://getyoutubetranscript.com/integrations/gemini-cli?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
 
 </details>
 
@@ -214,7 +254,7 @@ Leave out the `headers` line to sign in through your browser instead: VS Code as
 
 In the app: `Plugins` → `Installed` → `MCP Servers` → `Add MCP Server` → `+ Custom`, paste `https://getyoutubetranscript.com/api/mcp`, then click **Authenticate**.
 
-In the CLI, run this, then type `/mcp` and choose **Authenticate**:
+In the CLI, run this, then type `/mcp` and choose **Authenticate**. After you click Allow in the browser, copy the code it shows and paste it back into Antigravity:
 
 ```sh
 agy mcp add youtube-transcript https://getyoutubetranscript.com/api/mcp
@@ -807,6 +847,19 @@ Check the remaining credit balance for your key/account. No parameters.
 | 🎙️ **Video without captions** | "This video has no captions. Make an AI transcript of it: [URL]" |
 | 🌍 **Translate a video** | "Give me this talk in Spanish with timestamps: [URL]" |
 | 💬 **Audience reaction** | "What do viewers think of this video? Quote the top comments: [URL]" |
+
+### A daily digest of the channels you follow
+
+Claude can run a prompt on a schedule and use this server while it does. In Claude, click **Scheduled** in the left sidebar, then **New** and **Set up manually**. Paste this under **Instructions** with your own channels, keep **Daily**, pick a time and click **Create**:
+
+```text
+Use GetYouTubeTranscript. List the newest videos from @TED, @veritasium
+and @3blue1brown. For each one published in the past 24 hours, get the
+transcript and write three bullet points with timestamps and a link to
+the video. If there is nothing new, say so in one line.
+```
+
+Scheduled tasks use connectors without asking you each time. Only a tool you set to always need approval can pause a run or be left out of it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)). [More on Claude](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
 
 ---
 

@@ -58,6 +58,8 @@ npm run desktop:install
 
 Then launch from the Desktop/Start Menu shortcut (or `npm run desktop`).
 
+**Why Windows shows a SmartScreen warning:** release builds are currently unsigned, so the first run shows *"Windows protected your PC"* (Publisher: Unknown publisher). That is the absence of a code-signing certificate, not a detection. If you verified the download's SHA-256 against the release page — or built from source with the commands above — click **More info**, then **Run anyway**. Signing is a release-process step, not a code property: the same source builds the installer you can inspect.
+
 ## Quick start
 
 Requires [Node.js 22 or newer](https://nodejs.org/).
@@ -79,6 +81,13 @@ node bin/quasnooze.js
 ```
 
 The checkout has zero required runtime dependencies. For a no-model, canned-brain preview, use `npm run demo` instead. **Demo mode disables the panel key: keep it on localhost and do not expose it to a network.**
+
+Later, `quasnooze update` checks npm for a newer published version and prints the exact upgrade command for how you installed — it runs only when you type it and installs nothing by itself. `quasnooze doctor` re-checks Node, the panel port, brain reachability and config paths, including before `.env` exists.
+
+### Uninstall
+
+- Package install: `npm uninstall -g @quasynvo/quasnooze`. Windows desktop: `quasnooze install --uninstall` removes its shortcuts and autostart entry.
+- Your data (config, memory, reminders, keys in `.env`) lives outside the package and is **not** removed by uninstalling: Linux `~/.local/state/quasnooze`, macOS `~/Library/Application Support/quasnooze`, Windows `%LOCALAPPDATA%\quasnooze`; a source checkout keeps `.env` and `data/` in the repo root. Delete that folder too if you want everything gone. `quasnooze export` writes one portable JSON backup first, if you want one.
 
 ## See it in action
 
@@ -143,7 +152,7 @@ sum reported wrong (2+2=5)       contradicted  contradicted  ✓
 | 🏠 **Local by default** | Ollama on your own machine and local state by default; cloud providers are opt-in only. Try: “Remind me to call Priya in 15 minutes.” |
 | 💾 **Memory, tasks, documents** | Remembers facts, tracks tasks and reminders, and searches documents and past chats with citations. Try: “Find the travel policy in my documents.” |
 | ↩️ **Reversible file work** | Moves, renames, and trash operations are journalled, so an approved batch can be inspected and undone. |
-| 🔌 **Any model, MCP too** | Local (Ollama, LM Studio, llama.cpp, vLLM) or cloud providers, switchable in config; third-party MCP tools are approval-gated, and a standalone verifier MCP server ships as `quasnooze verify-mcp`. |
+| 🔌 **Any model, MCP too** | Local (Ollama, LM Studio, llama.cpp, vLLM) or cloud providers (OpenAI, Anthropic, OpenRouter, Groq, and more), switchable in config; third-party MCP tools are approval-gated, and a standalone verifier MCP server ships as `quasnooze verify-mcp`. |
 | 🎙️ **Optional voice and channels** | Windows voice preview (starts muted), plus Telegram, Discord, Slack, Matrix, and WhatsApp only if you connect them. |
 
 ## How it works
@@ -192,9 +201,9 @@ Every number has a sample size, method, and reproduce command in [docs/RESULTS.m
 | Conversation bench — deterministically gated turns | **60/60 (100%)** | 60 turns (16 live-loop, 44 recorded) | `node scripts/evaluate-conversation.js` |
 | Verified execution — fault-injection verdicts | **20/20 · 0 silent wrong-successes** | 20 injected faults | `quasnooze verify` · `node --test test/verify.test.js` |
 | Retrieval — Recall@1 / Recall@5 · MRR@5 | **0.93 / 1.00 · 1.00** | 7 answerable + 3 no-answer queries | `node scripts/evaluate-retrieval.js` |
-| Speech command accuracy — clean / accented / noisy / numbers-&-names | **100% / 75.0% / 66.7% / 70.0%** | 48 synthetic text utterances | `npm run speech` |
+| Speech command accuracy — clean / accented / noisy / numbers-&-names | **100% / 75.0% / 75.0% / 70.0%** | 48 synthetic text utterances | `npm run speech` |
 | Physical-microphone acceptance — Windows host | **withheld — not yet run on hardware** | 0 spoken trials | `npm run speech:hardware` |
-| Full regression suite | **1855/1855 passed** | 188 test files, ~46 s | `node --test --test-concurrency=4` |
+| Full regression suite | **1875/1875 passed** | 190 test files, ~46 s | `node --test --test-concurrency=4` |
 
 Repository harness results, not production benchmarks. The conversation bench uses a mock model; speech scores use synthetic text, not microphone recordings. The fast-path latency figures describe the deterministic path only, not model or speech latency.
 

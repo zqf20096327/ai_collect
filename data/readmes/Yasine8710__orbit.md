@@ -4,9 +4,11 @@
 
 <p align="center">
   <a href="../../releases/latest/download/Orbit-RS-Setup.exe"><img src="media/readme/button-windows.png" height="74" alt="Download for Windows. Free, for Windows 10 and 11."></a>
-  <a href="../../releases/tag/rs-v1.0.7"><img src="media/readme/button-linux.png" height="74" alt="Get it for Linux: .deb, .rpm and AppImage"></a>
+  <a href="../../releases/tag/rs-v1.0.10"><img src="media/readme/button-linux.png" height="74" alt="Get it for Linux: .deb, .rpm and AppImage"></a>
   <a href="https://orbit-sandy-two-36.vercel.app"><img src="media/readme/button-website.png" height="74" alt="See the website"></a>
 </p>
+
+<p align="center"><b>New: Orbit for Mac.</b> <a href="../../releases/download/rs-v1.0.10/Orbit-1.0.10-arm64.dmg">Download for macOS</a> (Apple Silicon) · <a href="#mac">How to open it</a></p>
 
 <p align="center">
   <a href="../../releases/latest"><img height="26" src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fgithub.com%2FYasine8710%2Forbit%2Freleases%2Flatest&search=Release%20Orbit%20(%5B0-9.%5D%2B)&replace=%241&label=version&labelColor=1d171a&color=ffc72b&style=flat-square" alt="Version"></a>
@@ -99,7 +101,7 @@ The numbers are the keys: with the ring open, <kbd>1</kbd> to <kbd>9</kbd> run a
 <img src="media/readme/four-tricks.gif" width="100%" alt="Four comic panels. Reads it out loud: a planet sings. Grabs text from pictures: a cow hides behind a sign that says beware of cow. Speaks 111 languages: the cursor says hello in eight of them. Chat from anywhere: the cursor jumps between the Alt and Q keys.">
 
 - **Reads it out loud.** Select text and press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>R</kbd>. With <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>T</kbd> it translates first.
-- **Grabs text from pictures.** Pick <picture><img src="media/readme/icon-ocr.svg" width="18" align="absmiddle" alt=""></picture> **Screen text** in the ring and drag a box around the words, in a picture or a video. <picture><img src="media/readme/icon-screenshot.svg" width="18" align="absmiddle" alt=""></picture> **Screenshot** copies the area as a picture instead.
+- **Grabs text from pictures.** Pick <picture><img src="media/readme/icon-ocr.svg" width="18" align="absmiddle" alt=""></picture> **Screen text** in the ring and drag a box around the words, in a picture or a video. <picture><img src="media/readme/icon-screenshot.svg" width="18" align="absmiddle" alt=""></picture> **Screenshot** copies the area as a picture instead, and can save it to a folder you choose.
 - **Speaks 111 languages.** Set yours in Settings. Text that is already in your language is translated into English.
 - **Chats from anywhere.** Press <kbd>Alt</kbd> <kbd>Q</kbd> when you just have a question.
 
@@ -126,9 +128,19 @@ The numbers are the keys: with the ring open, <kbd>1</kbd> to <kbd>9</kbd> run a
 
 Orbit itself is free, with no account.
 
+### Mac
+
+**[Download Orbit for Mac](../../releases/download/rs-v1.0.10/Orbit-1.0.10-arm64.dmg)**. It needs a Mac with Apple Silicon (M1 or newer) and macOS 13 or newer, and is tested on macOS 14, 15 and 26.
+
+1. Open the `.dmg` and drag Orbit to Applications.
+2. Open Orbit. macOS stops it, because the app is not signed by Apple yet. Go to **System Settings**, **Privacy & Security**, scroll down and click **Open Anyway**.
+3. Allow **Accessibility** when Orbit asks, so it can read the text you select. Screenshots and voice ask for their own permission the first time.
+
+The shortcut is <kbd>Control</kbd> <kbd>Option</kbd> <kbd>Space</kbd>. After an update macOS asks for the permissions again.
+
 ### Linux
 
-Orbit also runs on Linux: Ubuntu 22.04 or newer, Debian 12, Linux Mint 21 and Fedora 40, and other distros through the AppImage. Linux is on version 1.0.7 for now, so take the `.deb`, `.rpm` or AppImage from the [1.0.7 release](../../releases/tag/rs-v1.0.7). Its notes show how to install it and what differs from Windows. Computer control works on X11 and GNOME Wayland.
+Orbit also runs on Linux: Ubuntu 22.04 or newer, Debian 12, Linux Mint 21 and Fedora 40, and other distros through the AppImage. Take the `.deb`, `.rpm` or AppImage from the [1.0.10 release](../../releases/tag/rs-v1.0.10). Its notes show how to install it and what differs from Windows. Computer control works on X11 and GNOME Wayland.
 
 ## Shortcuts
 
@@ -161,7 +173,7 @@ You can change them in Settings.
 <br>
 
 - Orbit briefly copies your selection to read it, then restores your clipboard. A clipboard manager may record that copy.
-- Online read-aloud voices send the spoken text to Google or OpenAI. The Windows voices work offline.
+- Online read-aloud voices send the spoken text to Google. The Windows voices work offline.
 - History is off by default. If you turn it on, results stay on your PC for 7 days.
 - Computer control refuses to type in password fields.
 

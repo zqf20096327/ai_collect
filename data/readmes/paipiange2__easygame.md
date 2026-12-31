@@ -9,7 +9,7 @@
 
 > **📢 更名说明（最新官方版本为 `拍片哥EasyGame` / `easygame`）**：本项目自 **v2.2.0** 起由原名 `ai-minigame-publisher` 正式更名为 **`拍片哥EasyGame`（仓库与 Skill 名 `easygame`）**，全部历史 Release（v1.0.0 ～ v2.1.0）与提交记录均完整保留（详见 [CHANGELOG.md](./CHANGELOG.md)）。老用户之前安装的旧版可继续使用；重新运行一键安装脚本会自动升级为 `easygame`、清理旧 Skill 目录，并自动继承原 `~/.ai-minigame-publisher/` 里的 AI Key 与平台凭证。
 
-装完这个 Skill，就能让你的 AI Agent（Antigravity、Claude Code、Codex、Cursor 等）**一键发布**或**按需勾选发布** AI 小游戏到 **17 个国内外主流平台**，并自带 **v2.0 本地可视化工作台（`publish.mjs studio`）**：打开即可秒逛 **36 个精选 OpenGame 热门模板**并动态拉取全部 **400+ OpenGame 模板目录**，**不配置大模型也能零代码改皮试玩 + 勾选/全选一键上架**；若配置了任意 OpenAI 兼容大模型，还支持一句话二创改玩法。
+装完这个 Skill，就能让你的 AI Agent（Antigravity、Claude Code、Codex、Cursor 等）**一键发布**或**按需勾选发布** AI 小游戏到 **18 个国内外主流平台**，并自带 **v2.0 本地可视化工作台（`publish.mjs studio`）**：打开即可秒逛 **36 个精选 OpenGame 热门模板**并动态拉取全部 **400+ OpenGame 模板目录**，**不配置大模型也能零代码改皮试玩 + 勾选/全选一键上架**；若配置了任意 OpenAI 兼容大模型，还支持一句话二创改玩法。
 
 ---
 
@@ -57,7 +57,7 @@ curl -fsSL https://raw.githubusercontent.com/paipiange2/easygame/main/install.sh
 - **抖音小站 / 抖音兴趣卡 / B 站 Toy / TapTap**：点卡片上的 **「📱 扫码/授权登录」**，扫码亮绿灯就能一键直发；
 - **Roblox / itch.io / Meta**：点 **「🔑 填 Key / 密钥」** 可视化填进去就行，不用敲环境变量；
 - **小红书 / YouTube / CrazyGames / 微信小游戏等网页平台**：自动打好标准合规 ZIP，点 **「打开官方后台」** 直接上传；
-- 勾好想发的平台（或点 **「☑ 一键全选 (17)」**），先点蓝色 **「🚀 一键打包 + 上传预览」** 看效果，没问题再点绿色 **「✅ 确认并正式上架提交」**！
+- 勾好想发的平台（或点 **「☑ 一键全选 (18)」**），先点蓝色 **「🚀 一键打包 + 上传预览」** 看效果，没问题再点绿色 **「✅ 确认并正式上架提交」**！
 
 ![第 3 步：选平台、扫码/填 Key 登录、一键点击发布](./docs/assets/studio-3-publish.png)
 
@@ -92,15 +92,17 @@ Agent 会自动完成：
 
 ---
 
-## 支持的 17 个平台
+## 支持的 18 个平台
 
 | 档位 | 平台 | 自动化能力 |
 | :--- | :--- | :--- |
 | **Tier A：官方 CLI / API 自动直发（8 个）** | **抖音小站**、**抖音兴趣卡**、**Bilibili Toy**、**TapTap Maker**、**TapTap Play**、**Roblox Build**、**Meta Horizon**（原生 APK）、**itch.io**（官方 `butler` CLI / ZIP 回退） | 支持官方 CLI / Open Cloud API 自动校验、打包、预览上传与确认后提审 |
-| **Tier B：自动打合规包 + 浏览器/一键台（6 个）** | **小红书小工具**、**YouTube Playables Builder**、**Google Playground**、**CrazyGames**、**微信小游戏**、**Telegram Mini App** | 自动扫描外链、包体上限与 SDK 告警（`ytgame` / CrazyGames / Telegram），过滤脏文件打出标准 ZIP，配 `launchpad.html` 一键上传 |
+| **Tier B：自动打合规包 + 浏览器/一键台（7 个）** | **小红书小工具**、**YouTube Playables Builder**、**Google Playground**、**CrazyGames**、**微信小游戏**、**Telegram Mini App**、**233 乐园** | 自动扫描外链、包体上限与 SDK 告警（`ytgame` / CrazyGames / Telegram），过滤脏文件打出标准 ZIP，配 `launchpad.html` 一键上传 |
 | **Tier C：云端工作台交接包（3 个）** | **腾讯游点灵**、**网易星匣**、**Unity Spark** | 自动生成源码归档与导入清单（`HANDOFF_GUIDE.md`），通过 `launchpad.html` 直达工作台 |
 
-内置 9 组一键预设（`--preset`）：`all`（全部 17 个）、`opengame-combo`（OpenGame 黄金 6 平台）、`cli-auto`（8 个官方直发）、`cn-h5`（国内 H5 7 个）、`global`（海外出海 8 个）、`indie-web`（独立 Web 出海 5 个）、`traffic-viral`（强裂变流量）、`monetize-ads`（广告变现）、`story-narrative`（剧情互动）。
+233 乐园（`233-leyuan`）会生成 H5 ZIP 和发布核对清单。按清单将包体交给官方 233 CLI，完成兼容性复核、作品保存和按需提审。
+
+内置 9 组一键预设（`--preset`）：`all`（全部 18 个）、`opengame-combo`（OpenGame 黄金 6 平台）、`cli-auto`（8 个官方直发）、`cn-h5`（国内 H5 8 个）、`global`（海外出海 8 个）、`indie-web`（独立 Web 出海 5 个）、`traffic-viral`（强裂变流量）、`monetize-ads`（广告变现）、`story-narrative`（剧情互动）。
 
 ---
 
@@ -131,7 +133,7 @@ Agent 会自动完成：
 # 启动本地可视化工作台（逛 400+ OpenGame 模板、零模型改皮/可选 AI 二创、全选一键上架）
 node ~/.agents/skills/easygame/scripts/publish.mjs studio --workspace ./my-games
 
-# 查看全部 17 个平台与 9 组预设
+# 查看全部 18 个平台与 9 组预设
 node ~/.agents/skills/easygame/scripts/publish.mjs list
 
 # 检查本机官方 CLI、环境变量以及真实账号登录态（加 --auth）
@@ -205,6 +207,40 @@ node ~/.agents/skills/easygame/scripts/publish.mjs run ./my-game --platforms "bi
    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=paipiange2/easygame&type=Date" />
  </picture>
 </a>
+
+## Contributors
+
+感谢所有为本项目提供代码的朋友：
+
+<!-- readme: contributors,KaiyuanGONG -start -->
+<table>
+	<tbody>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/paipiange2">
+                    <img src="https://avatars.githubusercontent.com/u/332392693?v=4" width="80;" alt="paipiange2"/>
+                    <br />
+                    <sub><b>拍片哥 / 拍片哥AI</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/LinYjie">
+                    <img src="https://avatars.githubusercontent.com/u/88996819?v=4" width="80;" alt="LinYjie"/>
+                    <br />
+                    <sub><b>YuY</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/kaiyuangong">
+                    <img src="https://avatars.githubusercontent.com/u/41500569?v=4" width="80;" alt="kaiyuangong"/>
+                    <br />
+                    <sub><b>Kaiyuan GONG</b></sub>
+                </a>
+            </td>
+		</tr>
+	<tbody>
+</table>
+<!-- readme: contributors,KaiyuanGONG -end -->
 
 ## License
 

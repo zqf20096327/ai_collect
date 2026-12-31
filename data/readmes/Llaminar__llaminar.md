@@ -1529,6 +1529,23 @@ stop with an error otherwise.
 The JSON report includes the individual runs, token counts, generated token IDs,
 and selected settings. Check that `success` is true before using a result.
 
+### Repeat a benchmark from its report
+
+`launch_configuration` in the report is a complete configuration file. After an
+automatic run it holds the selected layout, so the search is not repeated:
+
+```bash
+jq .launch_configuration benchmark.json > launch.json
+llaminar2 benchmark --config launch.json \
+  --benchmark-json-output repeated.json
+```
+
+The file keeps every path and option of the first run, including the report path,
+so set a new `--benchmark-json-output`. Environment variables such as
+`LLAMINAR_BENCHMARK_ITERATIONS` are not part of it. `runtime_configuration` in the
+same report is a record of what ran, including expert placement bound to that
+hardware. Do not pass it to `--config`.
+
 <details>
 <summary>Repeatable comparisons and more benchmark options</summary>
 
@@ -1992,21 +2009,4 @@ require downloading large corpora. Published data lives in
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git submodule update --init -- corpora
-git -C corpora lfs pull --include '<family>/<selected-generation>/**' --exclude ''
-```
-
-Use the directory names recorded by the selected corpus generation; source
-renames do not rename already published data artifacts. Publish corpus payloads
-in that repository, then update the source gitlink; do not add them to the
-source tree or Docker build context.
-
-## Llaminar Architecture
-
-### Persistent Cooperative Megakernel Architecture
-
-Rather than dispatching fragmented per-operator kernel chains for every norm,
-projection, activation, router, and residual add, Llaminar's execution engine is
-built around **persistent cooperative per-layer megakernels** for both
-**prefill** and **decode**.
-
-Between mandatory graph boundaries (cro
+git -C corpora lfs pull --includ

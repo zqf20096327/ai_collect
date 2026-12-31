@@ -29,7 +29,7 @@ In Spatia every step of the network state is such a mapping. The norm of the rec
 - E. Grave, A. Joulin and N. Usunier, Improving Neural Language Models with a Continuous Cache, 2016. The cache, which keeps the last places of the text with the token that came next and adds its own probabilities to those of the model, comes from this work. In Spatia bin/lm-eval can score a model with such a cache, the keys are the numbers read by the matrix of the scores, and nothing is trained.
   - https://arxiv.org/abs/1612.04426
 
-- C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, On Calibration of Modern Neural Networks, 2017. Temperature scaling, which divides the scores by one number T before the softmax, comes from this work. In Spatia bin/lm-scale multiplies O and o by a factor b, which is the same as T = 1/b.
+- C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, On Calibration of Modern Neural Networks, 2017. Temperature scaling, which divides the scores by one number T before the softmax, comes from this work. In Spatia bin/lm-scale multiplies O and o by a factor b, which is the same as T = 1/b. In a model with a tied table, where O is the table of tokens, the weights and the biases of the norm before the scores are multiplied in place of O.
   - https://arxiv.org/abs/1706.04599
 
 - K. He, X. Zhang, S. Ren and J. Sun, Deep Residual Learning for Image Recognition, 2015. The skip connection, in which a layer adds its result to what it has read, comes from this work. In Spatia every layer above the first reads the sum of the new states of all layers below it, and the readout reads the sum of all layers.

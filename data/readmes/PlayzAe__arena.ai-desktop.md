@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/static/v1?label=Discord&message=%40playzae&color=5865F2&style=flat-square&logo=discord&logoColor=white" alt="Discord: @playzae" /><br />
   <b>Want to reach me, suggest something or help out? My DMs are open on Discord: <code>@playzae</code></b><br />
-  Bugs and ideas can also go in <a href="https://github.com/PlayzAe/arena.ai-desktop/issues">Issues</a>.
+  Bugs and ideas can also go in <a href="https://github.com/PlayzAe/arena.ai-desktop/issues">Issues</a>. 
 </p>
 
 <p align="center">

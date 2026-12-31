@@ -32,10 +32,10 @@ npx @wilson1030/riglock check  # 0-token static check, zero writes
 
 ### Use in GitHub Actions (5 lines)
 
-Run 0-token static guardrails (`mode: check`) or PR proof-envelope verification (`mode: ci-verify`) on Linux, macOS, or Windows runners without installing packages from PyPI or npm. Use the floating minor tag `@v0.5` (tracks `0.5.x` patches only) or pin an exact release tag `@v0.5.1`:
+Run 0-token static guardrails (`mode: check`) or PR proof-envelope verification (`mode: ci-verify`) on Linux, macOS, or Windows runners without installing packages from PyPI or npm. Use the floating minor tag `@v0.6` (tracks `0.6.x` patches only) or pin an exact release tag `@v0.6.0`:
 
 ```yaml
-- uses: Wilson1030/RigLock@v0.5
+- uses: Wilson1030/RigLock@v0.6
   with:
     mode: check        # default: 0-token static guardrails
     # mode: ci-verify  # verify riglock-proof-v1 on pull requests
@@ -59,7 +59,7 @@ updates:
 
 See [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md) for three concrete, reproducible failure modes and the exact CLI commands that verify each guardrail.
 
-Coding agents frequently verify their own edits, skip checks under context pressure, or run expensive models on trivial tasks. RigLock routes work across 8 deterministic tiers using the providers you already pay for, enforces cold-start verification where an author cannot approve its own dispatch, and runs 0-token static checks with **zero forced Git hooks** (manual or CI, or opt in with `--with-hook`). Zero telemetry by default; lightweight read-only update checks and opt-out auto-updates can be disabled anytime (`riglock config set auto_update false`, `RIGLOCK_NO_UPDATE_CHECK=1`, or `--offline`).
+Coding agents frequently verify their own edits, skip checks under context pressure, or run expensive models on trivial tasks. RigLock routes work across 8 deterministic tiers using the providers you already pay for, enforces cold-start verification where an author cannot approve its own dispatch, and runs 0-token static checks with **zero forced Git hooks** (manual or CI, or opt in with `--with-hook`). Zero telemetry by default; lightweight read-only update checks can be disabled anytime (`riglock config set update_check false`, `RIGLOCK_NO_UPDATE_CHECK=1`, or `--offline`), and `auto_update` defaults to `false` (fail-closed opt-in).
 
 ## Installation
 
@@ -98,20 +98,20 @@ Interactive setup offers two default-No choices after applying the configuration
 <details>
 <summary>Download and Verify an Archive Manually, or Clone from Source</summary>
 
-Download `riglock-v0.5.1.tar.gz` (macOS/Linux) or `riglock-v0.5.1.zip` (Windows) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/Wilson1030/RigLock/releases/tag/v0.5.1).
+Download `riglock-v0.6.0.tar.gz` (macOS/Linux) or `riglock-v0.6.0.zip` (Windows) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/Wilson1030/RigLock/releases/tag/v0.6.0).
 
 ```sh
 # macOS / Linux
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf riglock-v0.5.1.tar.gz && cd riglock-v0.5.1
+tar -xzf riglock-v0.6.0.tar.gz && cd riglock-v0.6.0
 ./install.sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash -Algorithm SHA256 .\riglock-v0.5.1.zip
-Expand-Archive .\riglock-v0.5.1.zip -DestinationPath .
-cd riglock-v0.5.1
+Get-FileHash -Algorithm SHA256 .\riglock-v0.6.0.zip
+Expand-Archive .\riglock-v0.6.0.zip -DestinationPath .
+cd riglock-v0.6.0
 .\install.ps1
 ```
 
@@ -151,7 +151,11 @@ RigLock maps your confirmed providers deterministically across eight tiers. The 
 | **1** (single provider) | `single-vendor` | Cold-start isolation enforced (`author_dispatch_id != verifier_dispatch_id`) |
 | **0** (no LLM providers) | `gate-only` | 0-token deterministic Git & static quality gates active |
 
-![RigLock Step 3 Deterministic Tier Routing Preview](assets/wizard.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/wizard.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/wizard-light.png">
+  <img src="assets/wizard-light.png" alt="RigLock Step 3 Deterministic Tier Routing Preview" width="100%">
+</picture>
 
 ## Architecture
 
@@ -169,16 +173,16 @@ New manifests record the legacy architecture field in `ped_version` (kept for ba
 
 Each orchestrated workflow has one resident coordinator (`TIER_ORCHESTRATE`). It aligns scope and acceptance criteria with the human, splits disjoint work, orders shared changes, and holds HMAC signing and final merge authority. The operating target is **2–4 coordinator turns per task**. Local scripts run mechanical checks and produce repair diagnostics with zero LLM tokens, so the coordinator can dispatch workers directly without an LLM middle-management layer. Workers start on demand, use task-scoped context, and run in disposable, isolated Git worktrees. Gate-only mode runs without a coordinator.
 
-| Tier | Responsibility | Concurrency Rule | Token and Approval Boundary |
-| :--- | :--- | :--- | :--- |
-| `TIER_ORCHESTRATE` | Align scope with the human, define acceptance, dispatch work, sign receipts and approve merges. | One resident coordinator per workflow. | Keeps alignment and merge authority in one session, outside worker worktrees. |
-| `TIER_RECON` | Inspect unfamiliar repos or look up vault context and return the relevant findings. | Read-only and parallel when independent. | Gives builders a focused context slice without repeating discovery. |
-| `TIER_BUILD_LIGHT` | Edit docs, config, JSON/YAML or formatting. Apply a bounded Strike-1 hunk repair. | Parallel for disjoint edits. A repair follows its failing check in the same lane. | Uses the compact gate diagnostic and a lower-cost model where available. |
-| `TIER_BUILD` | Implement scoped changes after deterministic context slicing. | Parallel for disjoint files and contracts. | Limits implementation context. The author cannot independently verify its own dispatch. |
-| `TIER_CORE` | Change shared schemas, public APIs or tightly coupled core logic. | Forced serial for the shared contract. | Avoids conflicting edits and repeated integration work. |
-| `TIER_VERIFY` | Independently retest a high-risk candidate from a cold start using the audit brief. | After the candidate passes gates. Independent, pinned candidates can be verified in parallel. | Requires `author_dispatch_id != verifier_dispatch_id`, even in single-vendor mode. |
-| `TIER_AUDIT` | Lock high-risk red tests, interrogate assumptions or make the cold-start Strike-2 rescue. | On demand. A rescue follows Strike-1 on the same task. | Uses deeper reasoning only where risk or a repeated failure warrants it. A rescue author still needs a distinct verifier on the high-risk path. |
-| `TIER_RESEARCH_EXTERNAL` | Gather external evidence when explicitly needed. | On demand and parallel for independent questions. | Keeps external research context out of the default engineering path. |
+| Tier | Role Profile | Responsibility | Concurrency Rule | Token and Approval Boundary |
+| :--- | :--- | :--- | :--- | :--- |
+| `TIER_ORCHESTRATE` | Coordinator | Align scope with the human, define acceptance, dispatch work, sign receipts and approve merges. | One resident coordinator per workflow. | Keeps alignment and merge authority in one session, outside worker worktrees. |
+| `TIER_RECON` | Recon | Inspect unfamiliar repos or look up vault context and return the relevant findings. | Read-only and parallel when independent. | Gives builders a focused context slice without repeating discovery. |
+| `TIER_BUILD_LIGHT` | Light Builder | Edit docs, config, JSON/YAML or formatting. Apply a bounded Strike-1 hunk repair. | Parallel for disjoint edits. A repair follows its failing check in the same lane. | Uses the compact gate diagnostic and a lower-cost model where available. |
+| `TIER_BUILD` | Primary Builder | Implement scoped changes after deterministic context slicing. | Parallel for disjoint files and contracts. | Limits implementation context. The author cannot independently verify its own dispatch. |
+| `TIER_CORE` | Core Reasoning | Change shared schemas, public APIs or tightly coupled core logic. | Forced serial for the shared contract. | Avoids conflicting edits and repeated integration work. |
+| `TIER_VERIFY` | Independent Verifier | Independently retest a high-risk candidate from a cold start using the audit brief. | After the candidate passes gates. Independent, pinned candidates can be verified in parallel. | Requires `author_dispatch_id != verifier_dispatch_id`, even in single-vendor mode. |
+| `TIER_AUDIT` | Deep Auditor | Lock high-risk red tests, interrogate assumptions or make the cold-start Strike-2 rescue. | On demand. A rescue follows Strike-1 on the same task. | Uses deeper reasoning only where risk or a repeated failure warrants it. A rescue author still needs a distinct verifier on the high-risk path. |
+| `TIER_RESEARCH_EXTERNAL` | External Research | Gather external evidence when explicitly needed. | On demand and parallel for independent questions. | Keeps external research context out of the default engineering path. |
 
 After local gates pass, the low-risk Oracle-Direct path needs only deterministic evidence for coordinator approval. The high-risk path adds a cold-start verifier and validates signed evidence at the external coordinator HMAC boundary before merging to `main`. On failure, a compact Strike-1 repair or cold-start Strike-2 rescue must pass the gates again. Strike-3 halts automated retries. See [RigLock Architecture](docs/ARCHITECTURE.md) for the host, worktree and hook contracts, and [Failure Modes](docs/FAILURE_MODES.md) for reproducible checks.
 
@@ -227,6 +231,24 @@ Mount `extreme-optimization` for one measured pass: profile bottlenecks (`100x-s
 
 Run `riglock audit-check` on demand to check agent-facing document budgets. Record a local source baseline with `--write-baseline <file>` and compare against it with `--baseline <file>`. Pass `--telemetry <file>` to check recent strike rate, latency, and token use from local merge records. It exits silently on success or emits JSON recommendations with exit 2 when thresholds are crossed. Run it manually or schedule it in your own automation.
 
+### 9. Dual-Mode Orchestrator Bridge SPI & 3-Level Host Self-Discovery
+
+`riglock/bridge.py` separates orchestration policy from host execution so RigLock can run inside open CLI orchestrators or closed Bot hosts without touching subscription caches or browser cookies:
+
+- **Mode A (direct drivers):** Allowlisted drivers only (`orca`, `official_api`, loopback `ollama`). Key presence is checked without reading credential values.
+- **Mode B (host-native packets):** Generates deterministic `riglock-bridge-packet-v1` dispatch packets (`riglock bridge packet`) with isolated linked worktrees so closed Bot hosts dispatch work through their own native subagent tools.
+- **3-level zero-config discovery:** Level 1 detects known and unknown local hosts; Level 2 lets unknown hosts self-register models and capabilities over MCP (`riglock_register_host`, `riglock_set_tier`) into `.riglock/state.db`; Level 3 exports portable SOUL/Skill/MCP mount bundles (`riglock bridge bundle`).
+
+### 10. Async MCP Server, Scope Claims & Single-Writer Merge Queue (`riglock land`)
+
+- **Async stdio MCP server (`riglock/tasks/mcp_server.py`):** Zero-dependency newline-delimited JSON-RPC 2.0 server exposing 8 tools (`acquire_scope`, `get_sliced_context`, `verify_change`, `record_invariant`, `riglock_register_host`, `riglock_set_tier`, `riglock_claim_scope`, `riglock_land_check`). `verify_change` fails closed whenever a requested regression proof fails.
+- **Repo-level Scope Claims (`riglock/tasks/claims.py`):** `riglock claim <acquire|release|list>` records active path/glob ownership in `.riglock/state.db`, checks prefix/glob and symbol-graph `impact_closure` conflicts, and fails closed on collisions before edits begin.
+- **0-token single-writer merge queue (`riglock/tasks/lander.py`):** `riglock land <check|enqueue|run|inbox|retry|list>` replays candidate commits serially in an isolated object store, gates the exact merged tree, and advances the target branch via guarded compare-and-swap. Interrupted operations reconcile from a durable intent record and failed candidates bounce back to their owner.
+
+### 11. First-Party Thin-Shell Orca Plugin (`plugins/orca-riglock`)
+
+[`plugins/orca-riglock`](plugins/orca-riglock/README.md) is a zero-runtime-dependency Orca plugin (`manifestVersion: 2`, `orca >= 1.4.248`). It contains no duplicated gate or acceptance logic: it runs read-only CLI queries and bounded tails of `events.jsonl` / `failures.jsonl`, updates one status-bar item from `riglock-envelope-v1`, and renders one 4-card sidebar panel (gate/acceptance state + `claim`/`land` badges, 4 verifiable KPIs, failure ratchet & hotspots Top 5, and Failure Pack / Shadow Gate health).
+
 ## Built-In Skills (On-Demand Loading)
 
 Full skill bodies never sit in the resident prompt. On **Orca** (`dept/skills/`), skills add **zero resident tokens** (not even summaries) until explicitly mounted by the coordinator or requested by the owner. On **Claude Code / Codex / Grok** (`.claude/skills/`, `.agents/skills/`), the host reads only a one-line frontmatter summary at startup so it can auto-discover relevant skills, and loads the full `SKILL.md` only when matched.
@@ -268,7 +290,10 @@ Full skill bodies never sit in the resident prompt. On **Orca** (`dept/skills/`)
 | `riglock ratchet <init\|check>` | Maintain and enforce the monotonic architectural baseline at `.riglock/baseline.json` (import cycles, public API signatures, max cyclomatic complexity) |
 | `riglock invariant <add\|verify\|check>` | Add self-verifying portable rules under `.riglock/invariants/<id>.json` (`red_example` must fail, `green_example` must pass) and check repo files |
 | `riglock promote` | Promote a failure pattern into a ready-to-verify invariant or custom diff rule (`--id`, `--pattern`, `--rule-kind regex\|import\|call`, `--target invariant\|custom-diff-rule`, `--path-glob`, `--policy`, `--json`) |
-| `riglock mcp` | Zero-dependency stdio JSON-RPC 2.0 MCP server exposing 4 atomic tools: `acquire_scope`, `get_sliced_context`, `verify_change`, `record_invariant` (`--repo`) |
+| `riglock mcp` | Zero-dependency async stdio JSON-RPC 2.0 MCP server exposing 8 tools: `acquire_scope`, `get_sliced_context`, `verify_change`, `record_invariant`, `riglock_register_host`, `riglock_set_tier`, `riglock_claim_scope`, `riglock_land_check` (`--repo`) |
+| `riglock bridge <packet\|bundle>` | Generate Mode B host-native dispatch packets (`riglock-bridge-packet-v1`) or export portable SOUL/Skill/MCP Bot mount bundles (`--repo`, `--target-dir`, `--host`, `--tier`, `--goal`, `--paths`, `--json`) |
+| `riglock claim <acquire\|release\|list>` | Repo/issue-level Scope Claim registry backed by `.riglock/state.db` with glob/prefix and symbol-graph conflict checks (`--repo`, `--owner`, `--issue`, `--paths`, `--ttl`, `--no-semantic`, `--json`) |
+| `riglock land <check\|enqueue\|run\|inbox\|retry\|list>` | 0-token single-writer merge queue with speculative `git merge-tree` checks, isolated replay, exact-tree gating, guarded CAS ref updates, and owner bounce/retry (`--repo`, `--target`, `--owner`, `--issue`, `--dry-run`, `--json`) |
 | `riglock stats` | Show local ROI ledger: 0-token guardrails, token/cache accounting, context diet, and HMAC-verified empirical calibration grouped by `(provider, role, risk)` (`cost_per_verified_pr` stays `null` when unrecorded) |
 | `riglock check` | Run the 0-token staged check manually or in CI (alias for `riglock pre-commit`, `--spine auto\|python\|bitelock`, `--format text\|json`) |
 | `riglock doctor` | Check Python, Git, guardrail mode / hook wrapper, manifest schema, HMAC key, and spine |
@@ -280,7 +305,7 @@ Full skill bodies never sit in the resident prompt. On **Orca** (`dept/skills/`)
 | `riglock audit-check` | Check local context and LOC budgets and optionally read merge telemetry. Silent on success. Emits JSON recommendations with exit 2 on threshold breaches. |
 | `riglock pre-commit` | Alias target of `riglock check` (`--spine auto\|python\|bitelock`, `--format text\|json`) |
 
-Headless JSON subcommands (`python -B -m riglock detect`, `solve`, `defaults`, `apply`, `bootstrap`, `promote`, `mcp`, `stats`, `task`, `render`, `confirm`, `queue`, `skeleton`, `benchmark`, `ci-verify`, `verify-batch`, `ratchet`, `invariant`, `audit-check`, `models`, `config`, `doctor`, `upgrade`, `uninstall`, `check`, `pre-commit`, `demo`) are available for CI and scripts.
+Headless JSON subcommands (`python -B -m riglock detect`, `solve`, `defaults`, `apply`, `bootstrap`, `promote`, `mcp`, `bridge`, `claim`, `land`, `pack`, `hotspots`, `policy`, `stats`, `task`, `render`, `confirm`, `queue`, `skeleton`, `benchmark`, `ci-verify`, `verify-batch`, `ratchet`, `invariant`, `audit-check`, `models`, `config`, `doctor`, `upgrade`, `uninstall`, `check`, `pre-commit`, `demo`) are available for CI and scripts.
 
 <details>
 <summary>Optional: weekly 0-token context bloat audit (opt-in GitHub Actions)</summary>
@@ -339,7 +364,7 @@ RigLock's Git hook runs with `--spine auto`. By default, the built-in 0-dependen
 
 ## Privacy, Security & Scope
 
-- **Local-first & zero telemetry by default:** All detection, solving, template rendering, and gate checks run locally with zero telemetry or machine identifiers. Interactive CLI runs perform a lightweight read-only version check (24h cache, `1.5s` timeout) and opt-out auto-update for `npm-global` and `archive` installs; disable anytime with `--offline`, `RIGLOCK_NO_UPDATE_CHECK=1`, `RIGLOCK_NO_AUTO_UPDATE=1`, `riglock config set update_check false`, or `riglock config set auto_update false`. Local merge telemetry is disabled unless explicitly enabled with `RIGLOCK_TELEMETRY=1` or `--telemetry`.
+- **Local-first & zero telemetry by default:** All detection, solving, template rendering, and gate checks run locally with zero telemetry or machine identifiers. Interactive CLI runs perform a lightweight read-only version check (24h cache, `1.5s` timeout); `auto_update` defaults to `false` (fail-closed opt-in) for `npm-global` and `archive` installs. Disable update checks anytime with `--offline`, `RIGLOCK_NO_UPDATE_CHECK=1`, `RIGLOCK_NO_AUTO_UPDATE=1`, `riglock config set update_check false`, or `riglock config set auto_update false`. Local merge telemetry is disabled unless explicitly enabled with `RIGLOCK_TELEMETRY=1` or `--telemetry`.
 - **Confined prompt assembly & scrubbed subprocesses:** `riglock task prompt` only reads regular files inside the task worktree (external symlinks and junctions are refused), and gate/verification subprocesses run with a scrubbed environment allowlist that strips secret and token variables.
 - **API keys never read:** `detect` checks environment variable presence only (`key in source`) without reading values.
 - **HMAC boundary outside repo:** Coordinator dispatch signatures use an HMAC-SHA256 key stored outside repositories (`~/.riglock_secrets/coordinator_hmac.key`), created with `0600` permissions on POSIX. RigLock fails closed before writing files if a key path lies inside any Git repo or worktree.

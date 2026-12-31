@@ -22,7 +22,7 @@ MVA helps computer-vision engineers and annotators turn detector/tracker predict
 | Single-camera and synchronized multi-camera sessions | Review one recording or several related views on a common timeline. Set frame skips and time offsets; preserve synchronization on export. |
 | Full-object bounding boxes | Draw, adjust, delete or review imported predictions, including overlapping boxes. Zoom/pan independently per camera. |
 | Local and global tracking identities | Merge/reassign local IDs over frame ranges, link tracks to shared people, and prevent duplicate IDs within a camera frame. |
-| Colour groups and occlusion | Assign groups to many shared identities; mark clear/front/back/occluded states and optional occlusion fractions. |
+| Colour groups and occlusion | Assign groups to many shared identities; review camera-specific crossing ranges using IoU, label both tracks front/back in one edit, and mark optional occlusion fractions. |
 | Annotation statistics and coverage | Inspect missing-frame ranges, unlinked local tracks, shared identities, collisions and per-camera counts; export reports. |
 | Checkpoint and bulk corrections | Save/resume with portable JSON, replace imported labels safely, and bulk-delete unwanted tracks after confirmation. |
 | Local-first workflow | Original videos and annotations stay on your machine. No cloud upload or model download is required for manual annotation. |
@@ -104,6 +104,14 @@ Use **Merge / reassign local IDs** in the camera panel, or enter an already-used
 In session settings, enable **One box per local and global ID in each camera frame** for single-object tracking. New portable imports enable this by default unless restoring an explicitly conflicting legacy checkpoint that requires review. Multi-class general annotation can leave strict mode off. Cross-camera repetitions and non-overlapping fragments are valid. Existing conflicts are reported rather than silently discarded.
 
 See [workflow reference](docs/MVA_WORKFLOW.md) for replacement safety, identity correction, coverage, install and migration notes.
+
+## Review and label occlusion crossings
+
+Open **Occlusion** next to Statistics in the multi-camera workspace (or in the single-video editor). Choose one camera and scan its existing boxes. The table groups contiguous source frames where two local tracks overlap; it reports mean/peak IoU, mean intersection relative to the smaller box, and missing explicit positions for each track. Filter by local/global ID, missing labels or all crossings. Download a JSON diagnostic report with per-frame overlap values.
+
+Select **Review pair** to load the original frame preview, step through the crossing, adjust its inclusive frame range, and explicitly choose **A front / B back** or the reverse. Preview counts, then confirm. The default pair workflow changes only qualifying overlap frames and protects existing conflicting labels; turn off preservation only when you have reviewed and intend to correct them. Manual range editing can set a single track or two tracks even when their boxes do not overlap. All edits are camera-local, undoable, and autosaved in the same portable JSON format.
+
+IoU is not a measured occlusion fraction or depth estimate. It cannot tell which player is in front; MVA never assigns depth automatically or writes IoU into the optional fraction field. See [occlusion review workflow](docs/MVA_WORKFLOW.md#occlusion-review-and-range-edits).
 
 ## Data and team use
 

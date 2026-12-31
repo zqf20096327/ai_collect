@@ -1,5 +1,8 @@
 # go-ai
 
+> [!IMPORTANT]
+> **Maintenance mode:** `go-ai` is in maintenance mode (compatibility and bug fixes for existing Go consumers) while active single-binary Pi packaging continues in [`dip`](https://github.com/rcarmo/dip).
+
 [![Go Reference](https://pkg.go.dev/badge/github.com/rcarmo/go-ai.svg)](https://pkg.go.dev/github.com/rcarmo/go-ai)
 [![CI](https://github.com/rcarmo/go-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rcarmo/go-ai/actions/workflows/ci.yml)
 [![SBOM: CycloneDX](https://img.shields.io/badge/SBOM-CycloneDX-6f42c1.svg)](https://github.com/rcarmo/go-ai/releases/download/v1.3.0/sbom.cdx.json)

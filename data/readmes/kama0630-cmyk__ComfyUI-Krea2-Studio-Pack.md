@@ -1,140 +1,94 @@
-# ComfyUI-Krea2-Studio-Pack
+# Krea 2 Pro Studio v3.0
 
-![Multi-Character Reference Studio](assets/banner_multichar_studio.png)
-![Character Factory Studio](assets/banner_character_factory.png)
-![Krea 2 Pro Studio](assets/banner_pro_studio.png)
+![Krea 2 Pro Studio v3.0](assets/banner_krea2_v3.png)
 
-All-in-one ComfyUI custom nodes and production-ready workflows for **Krea 2 (12B DiT + Qwen3-VL-4B)**, supporting both quantized **INT8** models and full-precision **BF16 / FP16** checkpoints out of the box.
+**One face. Any outfit. Up to four people.**
 
-**What's New in v2.0:**
-- **1-Click LED Cockpit UI (`web/krea2_studio_cockpit.js`)**: Visual 4-mode LED buttons, 8-card Aspect Ratio Picker with live W×H preview & swap, 3-mode T2I/I2I/Inpaint selector, and wheel-scrollable top guides.
-- **SeedVR2 3B INT8 1.0x / 2K Pipeline (`Zone 5-1 & 5-2`)**: Replaces legacy tile upscaling with 1-step AI restoration + CIELAB color match (`1.0x` super-sampling by default in ~8.5s, or toggle `5-2` ON for full **2K** resolution).
-- **Clean 4-Zone Bus Isolation (`#201–#205`)**: Isolates Stage 1 `Detail Daemon` and `Seed Variance` from Zone 4 detailers, and separates face-grounded conditioning (`4-1/4-2`) from clean text-only conditioning (`4-3..4-5`).
-- **11-Loader 1-Click Auto-Download**: Embedded `properties.models` + `cnr_id` + standalone `download_optional_models.py`.
+A ComfyUI workflow for Krea 2, for characters, group shots, architecture, landscapes, and products.
 
----
+## New in v3.0
 
-## Included Workflows (3-in-1 Pack — `v2.0`)
+- **Five modes in one file:** single image, character factory, multi-character, structure control, and inpaint / outpaint.
+- **Outfit photos as they are:** load a photo of someone wearing the outfit. The background and the wearer's face are removed for you.
+- **1 to 4 people:** give each person a face photo and an outfit photo, and add a background photo if you like.
+- **3D camera and light stage:** set the angle and lighting with your mouse.
+- **Refine Faces Once More:** one button that brings faces closer to your reference photos.
+- **Restore strength:** choose 30, 50, or 100% to keep skin and hair natural, at the original size or 2K.
 
-1. **Multi-Character Reference Studio (`workflows/Krea2_MultiChar_Studio_v2.0.json`)**
-   - Up to **4 characters** with **separated Face Headshot (`face_1..4`) and Garment (`char_1..4`) slots** (auto face-erasure on garment references) + **Background reference (`Slot 5`)**.
-   - Automatic **Identity Edit V2 pixel-space locking** for 1–2 characters + **RedNode Moodboard** outfit/background fusion, and automatic **Qwen3-VL multi-slot encoding** for 3–4 characters.
-   - Inline alias & DNA binding (`[1=Hana]`, `[2=Mina]`, `[bg=Station]`, `[1_dna=...]`) + headshot-grounded `detailer_positive` for `4-1/4-2` and clean text-only `clean_positive` for `4-3..4-5`.
+Detailers and LoRA slots are still here. The v2.0 workflows are also in the `workflows` folder.
 
-![Multi-Character Face & Outfit Separation Proof](assets/showcase_1_multichar_proof.png)
+## Install
 
-2. **Character Factory Studio (`workflows/Krea2_Character_Factory_v2.0.json`)**
-   - **4 Automatic Modes** in one node (`Krea2CharacterFactoryEncode`):
-     - **Mode 1 (Pure T2I)**: New character creation with Identity/Outfit LoRAs automatically disabled.
-     - **Mode 2 (V2 Face Lock)**: Auto face crop (`YOLOv8m` / `MediaPipe`) + `BRIA RMBG 1.4` cutout + Identity Edit V2 with symmetric `above`/`below` RoPE placement so close-up headshots freely restage into full-body poses or 2.5D stylized scenes.
-     - **Mode 3 (Outfit Transfer Only)**: Direct garment transfer onto a new character.
-     - **Mode 4 (Face Lock + Outfit Transfer)**: Choose **RedNode Moodboard Fusion** (recommended, zero LoRA collision) or **Dual-LoRA** (auto-capped at `0.65` with `isolate_refs=True`).
-   - Built-in framing-to-resolution JS auto-sync (`web/krea2_factory_autosync.js` supporting `Krea2StudioResolutionSelector`).
+1. Search for `Krea 2 Studio Pack` in ComfyUI-Manager, or install from [Comfy Registry](https://registry.comfy.org/nodes/krea2-studio-pack) (`comfy node install krea2-studio-pack`).
+2. Drop [`Krea2_Pro_Studio_v3.0.json`](workflows/Krea2_Pro_Studio_v3.0.json) onto ComfyUI and click **Install Missing Custom Nodes**.
+3. Download the models below, then restart ComfyUI.
 
-![Character Factory 4-Mode Proof](assets/showcase_2_factory_proof.png)
+**Node packs**
 
-3. **Krea 2 Pro Studio (`workflows/Krea2_Pro_Studio_v2.0.json`)**
-   - Streamlined T2I / I2I / Inpaint studio with **`[1-B] Seed Variance`** (breaks 8-step Turbo repetition with zero speed penalty), 4-Stage Fast Preview & Polish Switch, 5-slot `FaceDetailer` hub, `Detail Daemon Patcher`, and `SeedVR2 3B INT8` 1.0x/2K pipeline.
+| Used for | Pack |
+| :--- | :--- |
+| The workflow itself | [rgthree-comfy](https://github.com/rgthree/rgthree-comfy), [ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack) |
+| Modes 2 and 3 (face and outfit) | [ComfyUI-RedNodeStudio](https://github.com/RedNodeAI/ComfyUI-RedNodeStudio), [ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG) |
+| Refine Faces Once More | [comfyui-krea2edit](https://github.com/lbouaraba/comfyui-krea2edit) |
+| Mode 4 and detailers | [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux), [ComfyUI-Krea2-Ostris-Edit](https://github.com/ostris/ComfyUI-Krea2-Ostris-Edit) |
+| Mode 5 (AnyPaint) | [krea2-anypaint](https://github.com/alexw5702-afk/krea2-anypaint) |
+| Custom slot `6-5` (bring your own detector) | [ComfyUI-Impact-Subpack](https://github.com/ltdrdata/ComfyUI-Impact-Subpack) |
 
-![Stage 1 Draft vs SeedVR2 2K Proof](assets/showcase_3_pro_ab_proof.png)
+## Models
 
-Includes a **non-destructive runtime V2 RoPE placement patch** (`rednode_v2_patch.py`), built-in `Krea2StudioVRAMCleanup` (zero `Easy-Use` dependency), and automatic `SageAttention` fallback (`ensure_sageattention_safe_fallback()`).
-
----
-
-## Reference Tips & Visual Quick-Start
-
-![Visual Quick-Start & Reference Tips Guide](assets/showcase_4_ref_tips_guide.png)
-
-- **Multi-Ethnicity & Outfit Fidelity**: Works cleanly across diverse ethnicities, hairstyles, and garments. Pair clear front/3/4 face portraits with full unobstructed outfit photos (`keep_clothing=True` in Multi-Char when using garment slots).
-- **Face Reference Quality**: Avoid sunglasses, extreme side profiles, heavy cast shadows, or tiny low-res faces in crowded photos.
-- **Prompt Flexibility**: Keep `face_boost` around `1.8 - 2.4` so Identity V2 holds facial likeness without stiffening poses or camera angles. Keep Face/Eye `FaceDetailer` denoise low (`0.18 - 0.22`).
-
----
-
-## 1. Installation
-
-### Option 1 — ComfyUI-Manager / Comfy Registry (1-Click, Recommended)
-* **ComfyUI-Manager**: Search for **`Krea 2 Studio Pack`** (or click **`Install Missing Custom Nodes`** after dropping any workflow JSON onto ComfyUI).
-* **Comfy CLI**:
-  ```bash
-  comfy node install krea2-studio-pack
-  ```
-
-### Option 2 — Manual `git clone`
-Install the required companion packs inside `ComfyUI/custom_nodes/`:
-
-| Custom Node Pack | Repository | Purpose |
+| Used for | File | Folder in `ComfyUI/models/` |
 | :--- | :--- | :--- |
-| **ComfyUI-Krea2-Studio-Pack** *(this pack)* | https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack | Multi-Char Reference, Character Factory, `Krea2Studio*` Cockpit Controllers, V2 Runtime Patch |
-| **ComfyUI-RedNodeStudio** | https://github.com/RedNodeAI/ComfyUI-RedNodeStudio | Core `Krea2IdentityEdit`, `Krea2Moodboard`, and interactive 3D Camera Studio |
-| **rgthree-comfy** | https://github.com/rgthree/rgthree-comfy | `Power Lora Loader`, `Fast Groups Bypasser`, `Image Comparer`, `Context` |
-| **ComfyUI-Impact-Pack** + **Impact-Subpack** | https://github.com/ltdrdata/ComfyUI-Impact-Pack & https://github.com/ltdrdata/ComfyUI-Impact-Subpack | `FaceDetailer`, `SAMLoader`, `UltralyticsDetectorProvider` |
-| **ComfyUI-KJNodes** | https://github.com/kijai/ComfyUI-KJNodes | `PathchSageAttentionKJ` |
+| Required | [`krea2_raw_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_int8_convrot.safetensors) | `diffusion_models/` |
+| Required | [`krea2_turbo_lora_rank_64_bf16.safetensors`](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/loras/krea2_turbo_lora_rank_64_bf16.safetensors) | `loras/krea2/` |
+| Required | [`qwen3vl_4b_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors) | `text_encoders/` |
+| Required | [`qwen_image_vae.safetensors`](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors) | `vae/` |
+| Modes 2 and 3 | [`krea2_turbo_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_int8_convrot.safetensors) | `diffusion_models/` |
+| Modes 2 and 3 | [`krea2_identity_edit_v2_r128.safetensors`](https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_identity_edit_v2_r128.safetensors) | `loras/krea2/` |
 
-```bash
-cd ComfyUI/custom_nodes
-git clone https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack.git
-```
-Restart ComfyUI completely after installing.
+<details>
+<summary><strong>Optional files</strong></summary>
 
----
+| Used for | File | Folder in `ComfyUI/models/` |
+| :--- | :--- | :--- |
+| Fast 3-step gear | [`krea2_turbo_3step_rank_64_lora_comfyui.safetensors`](https://huggingface.co/lvladikov/Krea2-Turbo-Distill-3step-LoRA/resolve/main/krea2_turbo_3step_rank_64_lora_comfyui.safetensors) | `loras/krea2/` |
+| Layout variety | [`krea2_turbo_sda_v1.0_comfy.safetensors`](https://huggingface.co/F16/krea2-turbo-sda/resolve/main/krea2_turbo_sda_v1.0_comfy.safetensors) | `loras/krea2/` |
+| Mode 4 Depth | [`depth-control-lora.safetensors`](https://huggingface.co/Patil/Krea-2-depth-controlnet/resolve/main/depth-control-lora.safetensors) **(rename it to `krea2_patil_depth_control_lora.safetensors`)** | `loras/krea2/` |
+| Mode 4 Pose | [`krea2_turbo_openpose_controlnet.safetensors`](https://huggingface.co/thedeoxen/Krea-2-pose-controlnet/resolve/main/krea2_turbo_openpose_controlnet.safetensors) | `loras/krea2/` |
+| Mode 4 Style | [`krea2_style_reference.safetensors`](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/loras/krea2_style_reference.safetensors) | `loras/krea2/` |
+| Mode 5 | [`krea2_anypaint_rank32.safetensors`](https://huggingface.co/yijunwang2/krea2-anypaint/resolve/main/krea2_anypaint_rank32.safetensors) | `loras/krea2/` |
+| Detailers | [`sam_vit_b_01ec64.pth`](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth) | `sams/` |
+| 2K output | [`seedvr2_3b_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors) | `diffusion_models/` |
+| 2K output | [`seedvr2_ema_vae_fp16.safetensors`](https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors) | `vae/` |
+| Hair cleanup for outfit photos | [`segformer_clothes`](https://huggingface.co/1038lab/segformer_clothes) (all files) | `RMBG/segformer_clothes/` |
 
-## 2. Models & 1-Click Auto-Download (`download_optional_models.py`)
+</details>
 
-> **Model Flexibility:** Supports both quantized **INT8** Krea 2 checkpoints and full-precision **BF16 / FP16** checkpoints seamlessly.  
-> **Text Encoder Note:** Do **not** use an FP8 Qwen3-VL text encoder for image-reference workflows — ComfyUI's vision tower raises a `Float8` error on FP8 CLIP. Use **INT8 ConvRot** or **BF16 / FP16** `qwen3vl_4b` with `CLIPLoader` type set to **`krea2`**.
+You can also run `python download_optional_models.py` from the GitHub copy of this pack to download most of these files.
 
-All 11 loaders in the `v2.0` workflows embed `properties.models` for 1-click download inside ComfyUI, or run the interactive/CLI downloader:
-```bash
-python download_optional_models.py --group all
-```
+## Quick Start
 
-| Category | Model Choice | Target Folder (`ComfyUI/models/...`) | Required? | Notes |
-| :--- | :--- | :--- | :---: | :--- |
-| **Diffusion Model** | `krea2_turbo_int8_convrot.safetensors` *(or any Krea 2)* | `models/diffusion_models/` | **Yes** | Official [Comfy-Org/Krea-2](https://huggingface.co/Comfy-Org/Krea-2) INT8 Turbo default (freely swappable) |
-| **Text Encoder** | `qwen3vl_4b_int8_convrot.safetensors` *(or BF16/FP16)* | `models/text_encoders/` | **Yes** | Set `CLIPLoader` type to `krea2` |
-| **VAE** | `qwen_image_vae.safetensors` | `models/vae/` | **Yes** | Official 16-channel Krea 2 / Qwen Image VAE |
-| **Identity V2 LoRA** | `krea2_identity_edit_v2_r128.safetensors` | `models/loras/krea2/` *(or `models/loras/`)* | **For V2 Face Lock** | [Hugging Face `conradlocke/krea2-identity-edit`](https://huggingface.co/conradlocke/krea2-identity-edit) |
-| **Outfit Transfer LoRA** | `krea_outfittransfer.safetensors` | `models/loras/krea2/` *(or `models/loras/`)* | **For Mode 3 / 4B** | [Hugging Face `AliveAi/Krea-2-Edit-Outfit-Transfer`](https://huggingface.co/AliveAi/Krea-2-Edit-Outfit-Transfer) |
-| **SAM Segmenter** | `sam_vit_b_01ec64.pth` | `models/sams/` | Zone 4 Detailers | ComfyUI Manager / Impact Pack |
-| **YOLO Detectors** | `face_yolov8m.pt`, `Eyeful_v2-Paired.pt`, `hand_yolov8s.pt`, `foot-yolov8x-v20.pt` *(+ optional custom `4-5`)* | `models/ultralytics/bbox/` | Zone 4 Detailers | Impact Pack / Hugging Face |
-| **SeedVR2 2K Restore** | `seedvr2_3b_int8_convrot.safetensors` + `seedvr2_ema_vae_fp16.safetensors` | `models/diffusion_models/` & `models/vae/` | Zone 5-1 / 5-2 | [Comfy-Org/SeedVR2](https://huggingface.co/Comfy-Org/SeedVR2) |
-| **3D Camera LoRAs** | `camera_height_krea2_rednode.safetensors`, `camera_orbit_krea2_rednode.safetensors`, `camera_back_krea2_rednode.safetensors` | `models/loras/krea2/` | Optional | RedNode 3D Camera LoRAs |
-| **Auto Background Cutout** | `model.onnx` *(BRIA RMBG 1.4)* + `pip install onnxruntime` | `models/rmbg/model.onnx` | Optional | BRIA RMBG 1.4 ONNX |
+1. Write a prompt in `[1-1]` and run. The first image appears in `[1-9]`.
+2. Pick a mode in `[1-5]`, then press the number key with the same number (`2` to `5`) to jump to its photo slots. Press `1` to come back. For your own character, choose `2. Char Factory` and load a face in `[2-1]` and an outfit in `[2-3]`.
+3. In `3. Multi-Char`, load two faces in `[3-1]` and `[3-2]`. Outfits, a third and fourth face, and the background start off, so select the slots you need and press `Ctrl+B` to turn them on.
+4. When you like the image, switch `[1-6]` to `2. Instant Save`, or `3. Polish & Save` to refine it first.
 
-### Custom Checkpoints & LoRAs (`Power Lora Loader`)
-Zone 1's `Power Lora Loader` ships **empty** and every workflow uses model-agnostic loaders — freely swap in any Krea 2 checkpoint or LoRAs you prefer.
+Every area has its own note that says what it does, what to load, and how to use it. Keys `6`, `7`, and `8` open detailers, finishing, and models.
 
----
+For a walkthrough with before/after images, read the **[Step-by-Step Guide (Civitai)](https://civitai.com/articles/42839)**.
 
-## 3. Quick Start: 2-Switch Workflow (**WHICH vs. WHEN**)
-
-* **Zero-Error First Run**: Optional casting slots (`Slot 1–4` in Factory, `Face 1–4 / Outfit 1–4 / BG` in Multi-Char) and all Zone 4–5 tools start **Bypassed (OFF)** so Pure T2I runs cleanly out of the box.
-* **Step A (`Fast Groups Bypasser`) = *WHICH* Tools to Equip**: Toggle `1-B` (Seed Variance in Pro Studio), `Zone 4-1..4-5` (Detailers), `Zone 5-1` (SeedVR2 1.0x Super-Sampling), or `Zone 5-2` (Keep 2K) ON in 1 click.
-* **Step B (`4-Stage Preview & Polish Switch`) = *WHEN* to Run Them**:
-  1. **`1: [Fast Preview] Draft Roll`**: Fast 8-step drafts cached in RAM & `ComfyUI/temp/` (rescue earlier drafts before restart!).
-  2. **`2: [Instant Save]`**: `0.00s` skip — saves the last draft immediately.
-  3. **`3: [Polish & Save]`**: `0.00s` skips Stage 1 and runs **only** the `Zone 4` / `Zone 5` tools you equipped in Step A.
-  4. **`4: [External Image]`**: Load an image into `External Image` `LoadImage`, equip desired Zone 4/5 tools, and run.
-
----
-
-## 4. Credits & Attribution
-Built upon open-source work from the Krea 2 & ComfyUI community:
-- **RedNodeAI** ([ComfyUI-RedNodeStudio](https://github.com/RedNodeAI/ComfyUI-RedNodeStudio)) — `Krea2IdentityEdit`, `Krea2Moodboard`, and interactive 3D Camera Studio
-- **lbouaraba** ([comfyui-krea2edit](https://github.com/lbouaraba/comfyui-krea2edit)) — V2 RoPE placement math
-- **conradlocke** ([krea2-identity-edit](https://huggingface.co/conradlocke/krea2-identity-edit)) — Identity Edit V2 r128 LoRA
-- **AliveAi** ([Krea-2-Edit-Outfit-Transfer](https://huggingface.co/AliveAi/Krea-2-Edit-Outfit-Transfer)) — Outfit Transfer LoRA
-- **Comfy-Org** (Krea-2 & SeedVR2 INT8), **rgthree**, **ltdrdata** (Impact Pack), and **kijai** (KJNodes)
+Clothing type, color, and shape follow your photo closely. Printed text and graphics on clothes can come out different.
 
 ## License
-MIT License — see [LICENSE](LICENSE).
 
----
+The workflows and custom nodes are [MIT](LICENSE). No model weights are included, and each download follows its own license. Sources and licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Official Gallery & Community - Kama Pro Studio
-> 🏛️ **Official 2K Artbook Gallery:** Browse and download 2K visual artbooks and wallpapers directly at [**kama0630-cmyk.github.io**](https://kama0630-cmyk.github.io/)
->
-> 📣 **Follow Updates:** [**@kamaprostudio**](https://x.com/kamaprostudio) on X · [Instagram](https://www.instagram.com/kamaprostudio) · [Pinterest](https://www.pinterest.com/kamaprostudio)  
-> ☕ **Optional Support:** If these open-source workflows save you time, you can optionally support the studio at [**ko-fi.com/kamaprostudio**](https://ko-fi.com/kamaprostudio).
+- **Krea 2** models and files based on them use the [Krea 2 Community License](https://krea.ai/krea-2-licensing).
+- **Modes 2 and 3 are for non-commercial use** with the default files. Identity Edit V2, ComfyUI-RedNodeStudio, and BRIA RMBG 1.4 have non-commercial terms. Read them before any commercial use.
+
+This is an independent project and is not endorsed by Krea.ai, Inc.
+
+## Credits
+
+Krea, Comfy-Org, Qwen Team, conradlocke, RedNodeAI, lbouaraba, ostris, yijunwang2, alexw5702-afk, Patil, thedeoxen, lvladikov, F16, cyberdeliaAI, januspluto, ByteDance Seed, 1038lab, ZhengPeng7, rgthree, ltdrdata, Fannovel16, and Meta.
+
+**Kama Pro Studio:** [Step-by-Step Guide](https://civitai.com/articles/42839) · [Civitai Model](https://civitai.com/models/3072179) · [Comfy Registry](https://registry.comfy.org/nodes/krea2-studio-pack) · [Gallery](https://kama0630-cmyk.github.io/) · [X](https://x.com/kamaprostudio) · [Instagram](https://www.instagram.com/kamaprostudio) · [Pinterest](https://www.pinterest.com/kamaprostudio)

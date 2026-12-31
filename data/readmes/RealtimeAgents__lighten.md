@@ -8,6 +8,8 @@
 <p align="center">
   <a href="https://realtimeagents.org/">Website</a> ·
   <a href="https://realtimeagents.org/skydive-index/">SkydiveIndex</a> ·
+  <a href="https://realtimeagents.org/tide/">Tide</a> (<a href="https://github.com/RealtimeAgents/tide">GitHub</a>) ·
+  <a href="https://realtimeagents.org/join/?from=lighten-readme">Community</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
@@ -28,6 +30,10 @@
 - **Voice**: many languages. It recommends a speech model for the ones you speak.
 - **Safety and privacy**: it asks before sending, paying or deleting, and blacks out password fields.
 - **Desktop character** (Mac): supports Live2D.
+
+## Community
+
+Questions, or built something with Lighten? [Join our community](https://realtimeagents.org/join/?from=lighten-readme).
 
 ## Citation
 

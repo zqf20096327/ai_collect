@@ -53,6 +53,7 @@
   <a href="#qwen4-moe">Qwen4 MoE</a> ·
   <a href="#variants">Model Variants</a> ·
   <a href="#diffusion">Diffusion &amp; ComfyUI</a> ·
+  <a href="#speech">Speech</a> ·
   <a href="#vulkan-engine">Vulkan &amp; Metal</a> ·
   <a href="#mistralrs">mistral.rs</a> ·
   <a href="docs/serving.md">Server</a> ·
@@ -72,6 +73,7 @@ Each BF16 weight gets only the bits its exponent actually needs instead of a fla
   - *Honest boundary:* tiny 0.6B models can be ALU-bound on very fast or low-ALU GPUs (`+15.9%` RTX 3050, `+2.0%` RTX 4080M, `−8.3%` RTX 5080, `−34.8%` RTX 2050, `~−10%` T4) — the biggest speedups come on 1.7B+ models or whenever VRAM is tight.
 - ⚡ **Full lossless acceleration stack.** **Speculative decoding (`--spec` / `--mtp`)** reaches **×2.5–×2.7** (`102 → 277 tok/s` on Qwen3.5-0.8B code edits, byte-identical output), **lossless KV cache (`--kvz`)** trims KV VRAM to **0.77–0.81×**, and **MoE expert caching (`--expert-cache`)** runs 114 GB **Qwen4-35B-A3B** at **57.1 tok/s** (**×2.6**) on a 32 GB GPU budget.
 - 🎨 **Bit-identical diffusion in `diffusers` & ComfyUI.** Drop-in `amafloat-torch` saves **−280 MiB** on SANA 600M (`+0.7%` step at 2048²) and **−896 MiB** peak VRAM on Wan2.1 1.3B on a 4 GB card, with adaptive VRAM budgeting (`set_budget`).
+- 🗣️ **Speech on a 4 GB laptop.** Qwen3-TTS speaks 10 languages through `amafloat-tts` or the OpenAI speech API; the 1.7B model runs at **1.8× real time** where BF16 does not fit ([more](#speech)).
 - 🌐 **One-line install & broad ecosystem.** `pip install amafloat` (Vulkan on Windows & Linux), portable CUDA megakernel (`sm_75+`), Metal 3 for Apple Silicon, OpenAI / Ollama / Anthropic API server (`amafloat serve`), `mistral.rs --isq amaf`, and pure-Rust `.amaf` codec (`amafloat-core`, zero ML/GPU dependencies).
 
 ---
@@ -104,7 +106,7 @@ Point any OpenAI client to `http://127.0.0.1:8080/v1` (the same server also hand
 >
 > 🕰️ **GTX 1060 or another older card?** See what fits and how to run it: [Old GPU, full-precision weights](docs/older-gpus.md).
 >
-> **[CLI package guide](docs/cli.md)** · [Standalone ZIP downloads](https://github.com/AmaLS367/AmaFloat/releases/latest) · [Server & clients guide](docs/serving.md) · [vLLM plugin](docs/vllm.md) · [Diffusion & ComfyUI](docs/diffusion.md) · [Hidden quantization](docs/hidden-quantization.md)
+> **[CLI package guide](docs/cli.md)** · [Standalone ZIP downloads](https://github.com/AmaLS367/AmaFloat/releases/latest) · [Server & clients guide](docs/serving.md) · [vLLM plugin](docs/vllm.md) · [Text to speech](docs/speech.md) · [Diffusion & ComfyUI](docs/diffusion.md) · [Hidden quantization](docs/hidden-quantization.md)
 
 ---
 
@@ -549,6 +551,37 @@ In GavChap’s tests, SFT produced pixel-identical images to the BF16 reference 
 
 ---
 
+<a id="speech"></a>
+
+## 🗣️ Text to Speech: Qwen3-TTS
+
+**`amafloat-tts`** and **`/v1/audio/speech`** in `amafloat-serve` speak 10 languages with [Qwen3-TTS](https://huggingface.co/collections/Qwen/qwen3-tts), faster than real time on a 4 GB laptop. The weights stay Huffman-coded in VRAM. **The 1.7B model does not fit in 4 GB as BF16; compressed, it runs there at 1.8× real time.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speech-benchmarks-dark.svg">
+  <img src="docs/assets/speech-benchmarks-light.svg" alt="RTX 3050 4 GB: weights in VRAM and speed of Qwen3-TTS, BF16 vs AmaFloat" width="900">
+</picture>
+
+| Model (RTX 3050 4 GB) | Weights in VRAM | Speed, × real time | First audio | Output vs BF16 |
+| :--- | ---: | ---: | ---: | :--- |
+| **[0.6B CustomVoice](https://huggingface.co/AmaLS367/Qwen3-TTS-12Hz-0.6B-CustomVoice-AmaFloat)**, 9 ready voices | `1056 → 725 MiB` (**−31%**) | `2.5 → 2.8` | `279 → 261 ms` | **Byte-identical audio** |
+| **[1.7B VoiceDesign](https://huggingface.co/AmaLS367/Qwen3-TTS-12Hz-1.7B-VoiceDesign-AmaFloat)**, a voice from your description | BF16 does not fit → `1982 MiB` | `1.8` | `414 ms` | **Byte-identical audio** (T4) |
+
+Also ready: [1.7B CustomVoice](https://huggingface.co/AmaLS367/Qwen3-TTS-12Hz-1.7B-CustomVoice-AmaFloat) with the 9 voices and style instructions, and [0.6B Base](https://huggingface.co/AmaLS367/Qwen3-TTS-12Hz-0.6B-Base-AmaFloat) / [1.7B Base](https://huggingface.co/AmaLS367/Qwen3-TTS-12Hz-1.7B-Base-AmaFloat), which **copy a voice from a short recording** (`--ref-audio`).
+
+```bash
+cargo build --release -p amafloat-engine --bin amafloat-tts --features cuda
+hf download AmaLS367/Qwen3-TTS-12Hz-1.7B-VoiceDesign-AmaFloat --local-dir models/tts
+./target/release/amafloat-tts --model models/tts --hz --language english \
+  --instruct "A calm, deep male voice, speaking slowly and warmly." -t "Hello! This is a test." -o hello.wav
+```
+
+[🔊 Listen on the model pages](https://huggingface.co/collections/AmaLS367/amafloat-voice-6b3627ab8edf9a7e5fc6233a) · Voices, server options and the comparison with the original: [docs/speech.md](docs/speech.md)
+
+<sub><code>pip install -U amafloat</code> (0.4.0 or newer) installs <code>amafloat-tts</code> for Vulkan on Windows and Linux. Faster on NVIDIA under Linux: the CUDA programs in <a href="https://github.com/AmaLS367/AmaFloat/releases/latest/download/amafloat-colab.tar.gz"><code>amafloat-colab.tar.gz</code></a>, which need the CUDA 13 libraries.</sub>
+
+---
+
 <a id="vulkan-engine"></a>
 
 ## 🌐 Cross-Platform Backends: Vulkan & Metal
@@ -706,10 +739,12 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 Where BF16 decode already runs into the memory bandwidth, `--hz` should be clearly faster than BF16. Outside CUDA it is not yet, because the Huffman decoder is the limit. The output stays bit-identical in all of this.
 
 - [ ] Decoder benchmark: several GEMV kernel variants timed by one short command, for testers with AMD and Apple GPUs
-- [ ] Metal `--hz` decode: 35–42% of the BF16 speed on an M3 Max ([#49](https://github.com/AmaLS367/AmaFloat/issues/49), [#50](https://github.com/AmaLS367/AmaFloat/issues/50)). First 64-bit streams (`AMAF_MTL_U64=1`), then a per-kernel profile
-- [ ] Vulkan `--hz` decode on AMD: only +3.5% / +4.1% over BF16 for Qwen3-4B / 8B on an RX 9070 ([#48](https://github.com/AmaLS367/AmaFloat/issues/48)), 13.9 tok/s for Qwen4-35B-A3B on Strix Halo ([#25](https://github.com/AmaLS367/AmaFloat/issues/25)). Check whether the SGPR spills in `op_gemv_hz` matter
+- [ ] Metal `--hz` decode: 32–42% of the BF16 speed on an M3 Max ([#49](https://github.com/AmaLS367/AmaFloat/issues/49), [#50](https://github.com/AmaLS367/AmaFloat/issues/50), [#51](https://github.com/AmaLS367/AmaFloat/issues/51)). First 64-bit streams (`AMAF_MTL_U64=1`), then a per-kernel profile
+- [ ] Metal BF16 decode of Muse Glimmer 30B: 2.0 tok/s over 128 tokens on an M3 Max, llama.cpp ~7.1 ([#51](https://github.com/AmaLS367/AmaFloat/issues/51)). First measure what reading wide GEMV inputs from device memory costs: a smaller model with and without it (`AMAF_VK_XCAP`)
+- [ ] Metal, long runs of large models: the same model does 4.1 tok/s over 16 tokens and 2.0 over 128. Find out why (memory pressure, heat or our code)
+- [ ] Vulkan `--hz` decode on AMD: only +3.5% / +4.1% over BF16 for Qwen3-4B / 8B on an RX 9070 ([#48](https://github.com/AmaLS367/AmaFloat/issues/48)), 13.9 tok/s for Qwen4-35B-A3B on Strix Halo ([#25](https://github.com/AmaLS367/AmaFloat/issues/25)). The SGPR spills in `op_gemv_hz` are gone (64-bit divisions); measure again on a real card
 - [ ] Tiny models with `--hz`: −20.9% for Qwen3.5-0.8B on an RX 9070, −57.9% for Qwen3-0.6B on an M3 Max
-- [ ] Prefill on Metal: SIMD-group matrix instructions for the GEMM (Qwen3-8B BF16 reads 241 tok/s on an M3 Max, llama.cpp 827 on a longer prompt)
+- [ ] Prefill on Metal: SIMD-group matrix instructions for the GEMM (Qwen3-8B BF16 reads 241 tok/s on an M3 Max, llama.cpp 827 on a longer prompt; Muse Glimmer 30B 5–24 tok/s on 177 tokens, varying between runs)
 - [ ] Prefill on Vulkan: cooperative-matrix GEMM and a prefill attention kernel
 - [ ] Prefill with `--hz`: every chunk decodes each matrix to BF16 first (−8% to −30% for Qwen3-4B on an RX 9070)
 - [ ] Load time with `--hz`: store the GPU layout in `.amaf` instead of compressing the weights again at every start (Qwen3-8B on an RX 9070: 12.4 s, BF16 5.1 s)

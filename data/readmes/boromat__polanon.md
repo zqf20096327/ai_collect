@@ -10,9 +10,16 @@
 your network, send only tokens to the model, and put the originals back into its answer, even
 while it streams. Pure Python: the standard library is the whole core.
 
+**Not a developer?** Use [PolAnon in your browser](https://boromat.pl/en/polanon/): free, nothing to
+install, no account. Paste a text or add Word, Excel, PDF, CSV, TXT or JSON files, copy or download
+the masked version, and paste the AI's answer back to see the real data in it. The masking runs on
+your own device and your text is not sent anywhere. It does not read scans or photos, and it runs the
+rules alone, without the language model: on public Polish text they mask 60% of values whole, against
+77% with the spaCy model. Read the result before you send it, and hide by hand what the rules missed.
+
 [Written about us](https://github.com/boromat/polanon#written-about)
 
-<p align="center"><a href="https://boromat.pl/en/demo/"><img src="https://raw.githubusercontent.com/boromat/polanon/main/docs/try-demo.svg" alt="Try polanon in your browser"></a></p>
+<p align="center"><a href="https://boromat.pl/en/polanon/"><img src="https://raw.githubusercontent.com/boromat/polanon/main/docs/try-demo.svg" alt="Try polanon in your browser"></a></p>
 
 **Without writing code**, with the gateway in Docker. Claude Code, n8n, Open WebUI, LibreChat,
 Hermes Agent and any other tool that speaks the OpenAI or Anthropic API keep working as they did,
@@ -22,7 +29,7 @@ and every call is masked before it leaves:
 export POLANON_UPSTREAM_KEY=sk-...                 # your provider's key
 export POLANON_GATEWAY_KEY=$(openssl rand -hex 16)  # the key your tools will send
 docker run --rm -p 127.0.0.1:8787:8787 -e POLANON_UPSTREAM_KEY -e POLANON_GATEWAY_KEY \
-    ghcr.io/boromat/polanon-gateway:0.6 --upstream https://api.openai.com/v1
+    ghcr.io/boromat/polanon-gateway:0.7 --upstream https://api.openai.com/v1
 ```
 
 Then give the tool `http://127.0.0.1:8787/v1` as its base URL and the value of
@@ -51,16 +58,82 @@ result = anonymizer.anonymize_sync(
     "konto PL61109010140000071219812874, mail jan.kowalski@example.com."
 )
 print(result.anonymized)
-# Proszę o korektę faktury dla <OSOBA_1>, PESEL <PESEL_1>, konto <IBAN_1>, mail <EMAIL_1>.
+# Proszę o korektę faktury dla <OSOBA_1:dopełniacz>, PESEL <PESEL_1>, konto <IBAN_1>, mail <EMAIL_1>.
 
-answer = "Korekta dla <OSOBA_1> (PESEL <PESEL_1>) jest gotowa."  # what the model replied
+answer = "Korekta dla <OSOBA_1:dopełniacz> jest gotowa. Klient: <OSOBA_1>"  # what the model replied
 print(Anonymizer.restore(answer, result.mapping))
-# Korekta dla Jana Kowalskiego (PESEL 50810112354) jest gotowa.
+# Korekta dla Jana Kowalskiego jest gotowa. Klient: Jan Kowalski
 ```
 
-The model only ever sees `<OSOBA_1>`. The mapping that turns it back into a name never leaves your
-process. `anonymize_sync` works in scripts, Django and Flask views, Celery tasks and notebooks; in
+The model only ever sees `<OSOBA_1>`: with the case after a colon where the text declined the name,
+and alone where a name stands in the nominative. The mapping that turns it back into a name never
+leaves your process. `anonymize_sync` works in scripts, Django and Flask views, Celery tasks and notebooks; in
 async code, `await anonymizer.anonymize(...)` does the same work in a worker thread.
+
+## What it protects, and what it does not
+
+PolAnon masks personal data and secrets on your machine, for anyone who sends documents, chats or an
+agent's calls to a language model: the provider gets tokens, and the answer is restored locally.
+This is pseudonymisation, not anonymisation: whoever holds the mapping can undo it.
+
+| Where the evidence is | In short |
+|---|---|
+| Effectiveness | On 5,255 values of [public Polish data it was never tuned on](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#on-data-polanon-was-never-tuned-on), masked whole: 60% by the rules alone, 77% with the spaCy model, 96% with the arbiter and the judge; Presidio 66% |
+| Tests and attempts to get around it | First results on texts by a language model that had not seen the rules, with the spaCy model: [189 of 256](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#numbers-of-people-cards-meters-and-other-countries), [146 of 172](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#claims-cards-plates-and-streets-without-a-number), [279 of 322](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#company-paperwork-and-papers-from-abroad) and [213 of 278](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#letters-chats-reports-and-the-numbers-of-trade) values. [CI](https://github.com/boromat/polanon/blob/main/.github/workflows/ci.yml) runs the tests on Linux and Windows |
+| Use in practice | [Three applications](#used-by) built on it, and [the gateway](#a-gateway-for-any-openai-compatible-tool) for tools you do not write; in [nine invented calls of an AI agent](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#an-ai-agents-calls) 2 of 284 marked occurrences leaked with the spaCy model |
+| Repeating it and reusing it | 68 invented [texts](https://github.com/boromat/polanon/tree/main/benchmarks/samples) with their [annotations](https://github.com/boromat/polanon/tree/main/benchmarks/gold), [the scripts](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#running-it), [examples to run](#examples-to-run); MIT license |
+| Limits | The [threat model](https://github.com/boromat/polanon/blob/main/docs/THREAT_MODEL.md#what-is-not-protected), and [what the benchmark does not prove](https://github.com/boromat/polanon/blob/main/benchmarks/README.md) |
+
+**Protected.** API keys and tokens in known formats, also joined to a name with "_" or written in
+pieces joined with "+"; keys and tokens named in words or by a label; JWTs, signed or not; private
+keys; passwords after a label. Payment cards and IBANs with a valid checksum, IPv4 and IPv6
+addresses, e-mail addresses, Polish and international phone numbers, North American ones also without
+a label. PESEL, NIP, REGON and Polish ID cards, and other countries' national numbers after their
+label. Listed Polish first names with their surnames; with the spaCy model, more people, places and
+organisations in Polish text. Escapes, HTML entities and zero-width characters inside a value do not
+hide it. The whole list is in [What it detects](#what-it-detects).
+
+**Not protected.** Secrets split by spaces or line breaks; secrets reversed or base64-encoded, with no
+label; numbers that fail their checksum and have no label; names no rule or model knows; people
+identified by context alone. Images: the gateway refuses them by default, and only
+[documents](#documents-pdf-docx-xlsx-and-scans) are read by OCR, with the `ocr` extra. Left readable
+on purpose: dates other than birth dates, invoice numbers, subnet masks, 127.0.0.1 and 0.0.0.0, the
+addresses reserved for documentation (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), numbers of
+zeros alone with no label, and version numbers written as such, "v1.2.3". PolAnon does not allow or
+block an agent's tool calls: the gateway puts the real values back into a tool's arguments, and where
+the tool then sends them is the application's decision.
+
+**Try it.** `pip install polanon`, then, with invented data:
+
+```console
+$ polanon "Jan Kowalski, PESEL 50810112354, jan.kowalski@example.com"
+<OSOBA_1>, PESEL <PESEL_1>, <EMAIL_1>
+{
+  "<OSOBA_1>": "Jan Kowalski",
+  "<PESEL_1>": "50810112354",
+  "<EMAIL_1>": "jan.kowalski@example.com"
+}
+```
+
+**As one function**, [`examples/redact_offline.py`](https://github.com/boromat/polanon/blob/main/examples/redact_offline.py):
+the rules alone, with no model to download, ready in a second or two:
+
+```python
+from polanon import mask
+
+
+def redact(text: str) -> str:
+    return mask(text, with_ner=False).anonymized
+
+
+redact("Jan Kowalski, PESEL 50810112354")  # "<OSOBA_1>, PESEL <PESEL_1>"
+```
+
+**Repeat it from a clone.** `pip install -e ".[dev,ner]"` and
+`python -m spacy download pl_core_news_md`, then `pytest` for the tests, `python benchmarks/run.py --ner`
+for the sample documents, `python benchmarks/run_agent.py --ner` for the agent's calls and
+`python benchmarks/run_external.py` for the public data, which it downloads. Presidio and the judge
+need [a few commands more](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#running-it).
 
 ## Quick start
 
@@ -121,6 +194,7 @@ What the reader gets:
 
 | What next | Where |
 |---|---|
+| What it protects, the evidence and the limits | [What it protects, and what it does not](#what-it-protects-and-what-it-does-not) |
 | Places, and names no rule can see | the `ner` extra, in [Install](#install) |
 | Claude, GPT or a local model, streamed | [With Claude, GPT or a local model](#with-claude-gpt-or-a-local-model) |
 | A script for your case | [Examples to run](#examples-to-run) |
@@ -205,21 +279,21 @@ Plusgiro and sort codes, international phone numbers, street addresses and postc
 | Polish identifiers with a checksum | PESEL, NIP, REGON, ID card, IBAN, payment cards | PESEL; IBAN and payment cards in general | PESEL, NIP, REGON, IBAN, payment cards; ID card and passport by pattern only | None; IBAN and payment cards in general |
 | Polish names in every grammatical case | For listed first names and the surnames that agree with them, without a language model; spaCy adds the rest | With a Polish spaCy model and its `persName` label mapped | Not detected | Not detected; its README suggests adding an NER model |
 | What the core needs | Nothing beyond the standard library | spaCy, numpy, pydantic and a few more; a language model only for names and places | pii-core and typer | Nothing beyond the standard library |
-| On Polish data neither was tuned on ([OpenPII, KPWr](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#on-data-polanon-was-never-tuned-on)) | 75% of 5,255 values masked whole with `pl_core_news_md`, 342 false alarms; 79% and 301 with the [arbiter](#more-names-the-arbiter); 95% and 302 with the arbiter and [its judge](#a-second-opinion-the-judge); 90% of people in real text, 98% with both | 66%, 2,640 false alarms; 90% of people (presidio-analyzer 2.2.366, same model) | Not measured | Not measured |
+| On Polish data neither was tuned on ([OpenPII, KPWr](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#on-data-polanon-was-never-tuned-on)) | 77% of 5,255 values masked whole with `pl_core_news_md`, 282 false alarms; 81% and 260 with the [arbiter](#more-names-the-arbiter); 96% and 274 with the arbiter and [its judge](#a-second-opinion-the-judge); 90% of people in real text, 98% with both | 66%, 2,640 false alarms; 90% of people (presidio-analyzer 2.2.366, same model) | Not measured | Not measured |
 | On polanon's own [sample documents](https://github.com/boromat/polanon/blob/main/benchmarks/README.md), tuned on | 99% fully masked with `pl_core_news_md`, 96% with rules alone | 67% with the same model | Not measured | Not measured |
 | License | MIT | MIT | Apache-2.0 | MIT |
 
 Compared from each project's own documentation and source on 3 November 2026; measured on 17
-November 2026, and again on 28 December 2026 for polanon 0.6.0, with its judge.
+November 2026, and again on 30 December 2026 for polanon after 0.6.0, with its judge.
 Only Presidio was run, with the scripts in `benchmarks/`. polanon's own thirteen
 documents are not neutral ground: its author wrote them and tuned its rules on them, and Presidio
 had only the Polish model, also for the three invoices from abroad. The Polish rows of ai4privacy's
 OpenPII and CLARIN-PL's KPWr are: polanon was never tuned on the parts measured, and on them the
-gap narrows to nine points and over seven times fewer false alarms, with a tie on people, where the same
+gap narrows to eleven points and over nine times fewer false alarms, with a tie on people, where the same
 spaCy model does the work. Presidio wins on random codes written without a label, which it reads
 with low-score patterns that also mark product codes and order numbers. polanon's own judge, a model
 that reads the masked text on your machine, takes such codes from their context instead: with the
-arbiter and the judge, polanon masks 95% of those values with 256 false alarms and 98% of the
+arbiter and the judge, polanon masks 96% of those values with 274 false alarms and 98% of the
 people, at about 1.3 s a text more on six CPU cores. Each has its place:
 Presidio for many languages, structured data and its Azure integration; pii-veil for Polish
 identifiers under Apache-2.0 when names do not matter; piimask for language-neutral identifiers
@@ -241,7 +315,7 @@ and the restored answer matter as much as the numbers.
 | A [gateway](#a-gateway-for-any-openai-compatible-tool) for tools that use the OpenAI API | `pip install "polanon[gateway,ner]"` |
 | Text out of PDF, DOCX and XLSX files, and [masked copies](#documents-pdf-docx-xlsx-and-scans) of them | `pip install "polanon[docs]"` |
 | Scans and photos too, read by OCR | `pip install "polanon[docs,ocr]"` and tesseract with its Polish data |
-| The gateway as a Docker image, with the spaCy model inside | `docker pull ghcr.io/boromat/polanon-gateway:0.6` |
+| The gateway as a Docker image, with the spaCy model inside | `docker pull ghcr.io/boromat/polanon-gateway:0.7` |
 
 Then use `default_guards()` with the model, or `default_guards(with_ner=False)` without it.
 Another spaCy model is one argument away: `default_guards(spacy_model="pl_core_news_lg")`, or a
@@ -486,6 +560,7 @@ them, with stand-ins for the paid services:
 
 | Case | Script | Needs beyond `polanon` |
 |---|---|---|
+| Masking as one function, `redact(text)` | [`redact_offline.py`](https://github.com/boromat/polanon/blob/main/examples/redact_offline.py) | nothing |
 | A chat turn with a tool | [`tools_offline.py`](https://github.com/boromat/polanon/blob/main/examples/tools_offline.py) | nothing |
 | An answer restored while it streams | [`streaming_offline.py`](https://github.com/boromat/polanon/blob/main/examples/streaming_offline.py) | nothing |
 | A call refused when the masking fails, an answer checked before it is shown | [`refusal_offline.py`](https://github.com/boromat/polanon/blob/main/examples/refusal_offline.py) | nothing |
@@ -855,7 +930,7 @@ Or in Docker, with the spaCy model inside, on Intel and ARM machines alike:
 
 ```bash
 docker run --rm -p 127.0.0.1:8787:8787 -e POLANON_UPSTREAM_KEY -e POLANON_GATEWAY_KEY \
-    ghcr.io/boromat/polanon-gateway:0.6 --upstream https://api.openai.com/v1
+    ghcr.io/boromat/polanon-gateway:0.7 --upstream https://api.openai.com/v1
 ```
 
 Inside a container the gateway listens on every interface, so it starts only with
@@ -864,7 +939,7 @@ Inside a container the gateway listens on every interface, so it starts only wit
 keeps the port on this machine. Every option of `polanon-gateway` goes after the image's
 name. A model on the same machine, such as Ollama, is `--upstream
 http://host.docker.internal:11434/v1`, on Linux with `--add-host=host.docker.internal:host-gateway`.
-The image is tagged with the version, such as `0.6.0`, the minor version, `0.6`, and `latest`.
+The image is tagged with the version, such as `0.7.0`, the minor version, `0.7`, and `latest`.
 
 | Tool | Where the base URL goes |
 |---|---|
@@ -1301,8 +1376,14 @@ second.anonymized  # "Ten sam PESEL <PESEL_1>"
 mapping = second.mapping  # everything so far, for the next turn
 ```
 
-**A token restores the form it replaced, unless the model names a case.** Masking happens on the
-text as written, so a name masked in the genitive comes back in the genitive. The model may write
+**A person's token alone is the name in the nominative, and a case after the colon declines it.**
+A person the text first names in another case, "faktura dla Jana Kowalskiego", goes out as
+`<OSOBA_1:dopełniacz>`, and the mapping keeps "Jan Kowalski". The masked text still restores letter
+for letter, and a model that writes `<OSOBA_1>` in a field, in a list or under a letter gets "Jan
+Kowalski" there, not "Jana Kowalskiego". A name of one word, one in capitals or in lowercase, and
+one that only the vocative gives ("Dario Nowak" may be Daria called by name, or a man called Dario)
+are kept as the text wrote them, as is every value that is no person, and their token alone restores
+that form; so does a mapping made by 0.6 or older. The model may write
 the case its own sentence needs after a colon, and a person's name comes back declined:
 `Szanowny Panie <OSOBA_1:wołacz>` gives "Szanowny Panie Janie Kowalski" where the text said "Jana
 Kowalskiego". `token_instructions("pl")` asks for it, and every restore understands it, streams and
@@ -1390,107 +1471,4 @@ to keep, to back up or to move to another machine:
 from polanon.keyfile import load_mapping, save_mapping
 
 save_mapping(result.mapping, "umowa.key", password)
-mapping = load_mapping("umowa.key", password)  # on any machine, with the same password
-print(Anonymizer.restore(answer, mapping))
-```
-
-The mapping is encrypted with AES-256-GCM under a key that Argon2id derives from the password, with
-64 MiB of memory, 3 passes and 4 lanes, as RFC 9106 recommends. The salt and the nonce are new for
-every save and sit in the file's header, which the encryption authenticates along with the mapping.
-A wrong password raises `WrongPasswordError`; a file that is not a key file, is cut short or was
-changed after it was saved raises `CorruptKeyFileError`, and one a newer polanon wrote
-`UnsupportedKeyFileError`. All three are `KeyFileError`, a `ValueError`, and no message holds a
-value or the password. Whoever gets the file can try passwords against it at the cost of one
-Argon2id run each, so a long passphrase keeps it shut and a short one does not: four digits fall in
-about twenty minutes. A password shorter than 12 characters, a number shorter than 16 digits, a
-few characters repeated and a common word or a row of keys with little added, `password1234` or
-`qwertyuiop12`, get a warning, on the command line too. A save replaces an existing file
-only once the new one is whole on disk, and through a symbolic link it replaces the file the link
-points to.
-
-`replacement_report` lists what the masking replaced, for the records data protection asks you to
-keep: each token, its entity type, the original, and how many times the masked text holds it, a
-person's token in another case such as `<OSOBA_1:celownik>` included. A surname written alone has a
-row of its own under the token the mapping holds it with, `<OSOBA_1:nazwisko:celownik>` for
-"Kowalskiemu", as a `PERSON`. Each token in the text counts toward the token whose value restoring
-puts back for it, so the counts are what restoring replaces. It needs no extra:
-
-```python
-from polanon.report import replacement_report
-
-report = replacement_report(result)  # or replacement_report(mapping, masked_text)
-report.save("zamiany.csv")  # opens in Excel; readable by its owner only
-report.save("ewidencja.csv", originals=False)  # tokens, types and counts, no originals
-report.to_json()  # [{"token": "<OSOBA_1>", "entity_type": "PERSON", "original": ..., "occurrences": 1}]
-```
-
-**The report holds the originals.** Keep it, send it and delete it as you would the mapping, or
-leave them out with `originals=False` where the record needs only what was replaced and how often.
-`save` writes JSON for a name ending in `.json` and CSV for any other. In the
-CSV, a value a spreadsheet would read as a formula, such as a phone number starting with "+", is
-written after an apostrophe, so the spreadsheet shows it and runs nothing; the JSON holds every
-value exactly. A placeholder you wrote yourself, which stands for itself in the mapping, replaced
-nothing and has no row.
-
-From the command line, `--save-key` keeps the mapping in a key file instead of printing it, and
-`--report` writes the report, as JSON for a name ending in `.json` and as CSV for any other, without
-the originals with `--report-without-originals`.
-`--key` reads a key file back: `--restore` restores with its mapping, and masking starts from it,
-so the next document of the same case keeps the tokens of the first. Masking with `--key` needs
-`--save-key`, which saves the grown mapping, to the same file too, or `--mapping` for a copy in
-plain JSON: the mapping of a key file is never printed, so leaving out an option never puts it on
-the terminal or in a log.
-
-```bash
-polanon --file umowa.txt --save-key sprawa.key --report umowa.csv > masked.txt
-polanon --file aneks.txt --key sprawa.key --save-key sprawa.key > aneks-masked.txt
-polanon --restore --key sprawa.key --file answer.txt  # tokens of both documents restored
-```
-
-The password comes from the `POLANON_KEY_PASSWORD` environment variable, or is asked for at the
-terminal: twice for `--save-key` alone, and once with `--key`, since the key file tells a wrong
-one; `--save-key` then saves under that password too. It is never an argument, which other users
-of the machine could read in the list of processes. A wrong password, or a file that is no key
-file, was cut short or was changed, stops the command before anything is masked or written, with
-a message that names the file and no value. The key file is replaced only once the new one is
-whole on disk, and nothing but `--save-key` may write over the file `--key` reads. `--restore`
-takes its mapping from `--mapping` or from `--key`, never from both, and `--report` then counts
-the tokens of the masked text it restores, such as the model's answer.
-
-## Choosing what to mask
-
-`Anonymizer(guards)` masks `DEFAULT_ENABLED`: every type in `ENTITY_TYPES` except `DATE` and
-`BUSINESS_DOCUMENT`. A date rarely identifies anyone, and masking every deadline leaves the model
-unable to answer; the number of an invoice or an order names nobody, but finds the buyer for whoever
-has the firm's system, so turn it on where that matters. A birth
-date does identify someone, so a date after "ur.", "data urodzenia", "DOB" or "geb." is its own
-type, `BIRTH_DATE`, and stays masked. Pass `enabled` to choose for yourself:
-
-```python
-from polanon import DEFAULT_ENABLED, ENTITY_TYPES, Anonymizer, default_guards
-
-guards = default_guards(with_ner=False)
-Anonymizer(guards, enabled=DEFAULT_ENABLED | {"DATE"})  # dates too
-Anonymizer(guards, enabled=DEFAULT_ENABLED | {"BUSINESS_DOCUMENT"})  # invoices and orders too
-Anonymizer(guards, enabled={"PESEL", "NIP", "IBAN"})  # identifiers only
-list(ENTITY_TYPES)  # every name you can use
-```
-
-A name that is neither built in nor declared in a guard's `entity_types` raises `ValueError`, so a
-typo such as `"PERSONS"` cannot quietly switch masking off. `polanon.policy.enabled_entities`, which
-reads the types from a settings field, `"pesel, emial, IBAN"`, drops such a name and logs a warning
-with its place in the list and the type that was probably meant, `EMAIL`.
-
-With the spaCy model, `mode` sets how much of what it reads as a name is masked. The Polish model
-takes English words for names, and an AI agent's prompt, tools, code and logs are full of them:
-"return", "message" or a button's "Uncheck" become tokens the model cannot read. The default,
-`mode="normal"`, leaves out what the model finds in English prose, in code and identifiers, and a
-place written in lowercase; the price is a name opening an English sentence, or "jadę do gdyni",
-which go out as written. `mode="paranoid"` masks all of it:
-
-```python
-guards = default_guards(mode="paranoid")
-```
-
-On the calls of an AI agent in `benchmarks/`, "normal" lets 2 of 284 marked occurrences through,
-and 2% of the token uses hide nothing; "paranoid" le
+mapping = load_mappin

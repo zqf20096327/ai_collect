@@ -8,6 +8,8 @@
 hermes plugins install source-first
 ```
 
+Needs Hermes 1.1.0 or later.
+
 Source First is a platform, not a fixed list. It keeps a catalog of expert sources per domain (vendor guidance, standards, recognized experts), tells your agent to use them before its own memory, and reminds it at the right moment. It ships with a starter catalog. You shape it to your own domains, and the community grows it.
 
 ## How the value builds up
@@ -106,7 +108,7 @@ Installing every vendor skill bloats the skill index, and most installed skills 
 | `hermes source-first check [--json]` | Compares pinned sources with upstream and reports drift, so you know when a rule you distilled has changed. Sources with no repository carry a `reviewed:` date and turn `stale` after 180 days. |
 | `hermes source-first usage [--days N]` | Which sources your sessions consulted, and how many sessions of each domain were reminded or hinted, from a local journal. An estimate: it counts consultation markers in tool arguments, not successful reads, and sources sharing a repository can be credited together. |
 
-The `hermes source-first` subcommands are not registered when `plugins.isolation: host` is set; use `/refs <domain>` or the bundled skill instead.
+The `hermes source-first` subcommands work with `plugins.isolation` set to `in_process` or `host`.
 
 Source kinds:
 
@@ -143,7 +145,7 @@ domains:
 
 - The plugin itself uses the network only in `hermes source-first check`: one HTTPS GET to `api.github.com` per pinned source, and one HTTPS GET per `reading` feed and cited link (default catalog: NN/g, LukeW, sqlite.org, docs.python.org, simonwillison.net; plus any URL in your `sources_file`). Non-HTTPS URLs are refused.
 - Anonymous GitHub API access allows 60 calls per hour, and the starter catalog pins about 40 sources: set a token if you run `check` more than once an hour or add many pinned sources.
-- Optional GitHub token: `check` sends `GITHUB_TOKEN` or `GH_TOKEN` to `api.github.com` only when Hermes exposes it to the active agent (higher rate limit). Authenticated requests never follow redirects; outside Hermes the check is anonymous. No credential file is read.
+- Optional GitHub token: `check` sends `GITHUB_TOKEN` or `GH_TOKEN` to `api.github.com` when one is set for the active profile (higher rate limit). Both are declared as optional in `plugin.yaml`. Authenticated requests never follow redirects; without a token the check is anonymous. No credential file is read.
 - The plugin runs no command itself. It proposes commands that the agent runs through Hermes's normal tools and approvals. Some download and execute third-party code: `npx modern-web-guidance`, `npx ctx7`, the `cf` CLI. The catalog pins these npm packages to an exact version; commit pins only detect upstream drift, they do not freeze the documents an agent reads.
 - Local reads: the bundled catalog and the YAML files named in `sources_file`.
 - The hooks read tool names, arguments and the user message in memory to detect writes, topics and consultations; nothing is sent. With `reminder: block`, the first covered write per domain and session is refused once.

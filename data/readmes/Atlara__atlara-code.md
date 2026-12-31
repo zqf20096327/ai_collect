@@ -18,8 +18,7 @@ agent, desktop app and terminal interface, and adds:
   computer, so long conversations are compressed before they overflow instead of silently losing their
   start. When a conversation passes 70% of the window you are told, and can keep going, compress now,
   switch to a larger installed model or, with a key, use Atlara Cloud.
-- **Web and browser.** The agent can fetch pages, search the web (built in, free and with no key; it
-  runs through the Atlara app when it is running) and,
+- **Web and browser.** The agent can fetch pages, search the web (built in, free and with no key) and,
   in the desktop app, drive a browser to check your app as it builds it. Small local models may use
   these tools less reliably than larger ones.
 - **Atlara Cloud when you need it.** Connect it in your browser (or paste an Atlara API key) in
@@ -65,11 +64,10 @@ PC" for a while: click **More info**, check the publisher, then **Run anyway**.
 [`atlara-code-desktop-mac-arm64.dmg`](https://github.com/Atlara/atlara-code/releases/latest/download/atlara-code-desktop-mac-arm64.dmg),
 open it and drag Atlara Code to Applications. It is signed and notarised by Apple.
 
-**To code offline**, install the free Atlara app
-([Windows](https://cloud.atlara.ai/downloads/Atlara_latest_x64-setup.exe),
-[Mac, Apple silicon](https://cloud.atlara.ai/downloads/Atlara_latest_aarch64.pkg)) and download a model in
-it. Atlara Code asks you to start Atlara if it is not running, or carries on without it with
-other providers.
+**To code offline** on Windows, sign up free or sign in when Atlara Code opens: a coding model chosen for your
+computer downloads in the background. On a Mac, install the free
+[Atlara app](https://cloud.atlara.ai/downloads/Atlara_latest_aarch64.pkg) and download a model in it. You can also go on
+without an account and connect other providers.
 
 ## Build from source
 

@@ -3,7 +3,7 @@
 
 <h3>Unsupervised Change Detection in Multitemporal VHR Images<br>Based on Deep Kernel PCA Convolutional Mapping Network</h3>
 
-[Chen Wu](https://scholar.google.com/citations?user=DbTt_CcAAAAJ&hl=zh-CN), [Hongruixuan Chen](https://chrx97.com/), [Bo Du](https://scholar.google.com/citations?user=Shy1gnMAAAAJ&hl=zh-CN), [Liangpei Zhang](https://scholar.google.com/citations?user=vzj2hcYAAAAJ&hl=en)
+[Chen Wu](https://scholar.google.com/citations?user=DbTt_CcAAAAJ&hl=zh-CN), [Hongruixuan Chen](https://chrx97.com/), [Bo Du](https://cs.whu.edu.cn/info/1019/2892.htm), [Liangpei Zhang](https://scholar.google.com/citations?user=vzj2hcYAAAAJ&hl=en)
 
 [![IEEE TCYB paper](https://img.shields.io/badge/IEEE_TCYB_2022-KPCA--MNet-cyan)](https://doi.org/10.1109/TCYB.2021.3086884) [![arXiv paper](https://img.shields.io/badge/arXiv-1912.08628-b31b1b.svg)](https://arxiv.org/abs/1912.08628) [![License](https://img.shields.io/badge/License-Apache_2.0-yellow)](LICENSE)
 

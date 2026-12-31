@@ -48,7 +48,7 @@ A small pill at the bottom of the screen shows what SayPill is doing. Move the m
 ![The pill while waiting, recording, writing, translating, reading and showing a note](pictures/pill.jpg)
 
 ## The settings
-The app comes in 32 languages. It follows the language of your Mac, or you choose one.
+The app comes in 39 languages. It follows the language of your Mac, or you choose one.
 
 | Dictation | Languages |
 |---|---|

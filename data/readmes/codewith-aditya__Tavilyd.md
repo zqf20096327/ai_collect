@@ -57,7 +57,9 @@ and every retrieval is a line item. `tavilyd` is the same contract, run by you:
 <table>
 <tr><td width="34%"><strong>Search that ranks</strong></td><td>Basic/advanced/fast/ultra-fast depths, chunk budget per
 result, cross-encoder reranking with a BM25 fallback when the GPU is unhappy, floor + lazy backfill so results are
-never padded with junk.</td></tr>
+never padded with junk. Every response says which engine ranked it (<code>X-Rerank-Engine</code>,
+<code>X-Rerank-Degraded</code>, <code>X-Rerank-Reason</code>), and an admin-only <code>debug_ranking</code> returns the
+GPU and BM25 top-3 for the same candidates so the fallback is measurable, not just logged.</td></tr>
 <tr><td><strong>Extraction that survives</strong></td><td>Two-tier fetch (HTTP → headless Chromium), readability
 cleanup, markdown/text output, <code>format=json</code> with a caller-supplied JSON Schema, 24 h page cache, SSRF guard
 with a pinned-IP dialer and per-redirect re-validation.</td></tr>
@@ -65,6 +67,10 @@ with a pinned-IP dialer and per-redirect re-validation.</td></tr>
 running readability on the binary: per-page text with <code>## Page N</code> separators, the title from
 <code>/Info</code> or the first line, <code>PDF_MAX_PAGES</code>/<code>PDF_MAX_BYTES</code> caps, and a scanned PDF
 reported as "no extractable text" rather than an empty success.</td></tr>
+<tr><td><strong>Snapshots you can cite</strong></td><td>Every captured search gets a stable
+<code>snapshot_uid</code> (<code>X-Snapshot-UID</code>), so an external audit trail can name the exact bytes it
+replayed. <code>GET /snapshots/{uid}</code> returns the metadata (query, capture time, expiry, params hash) scoped
+to the key that captured it; date-only replay stays backward compatible.</td></tr>
 <tr><td><strong>Egress you control</strong></td><td>Optional proxy engine: a rotating gateway or a proxy list file, three routing policies
 (<code>direct_first</code>, <code>proxy_first</code>, <code>always</code>), per-host rules, per-host failure memory, and a
 CONNECT relay (<code>cmd/proxyrelay</code>) for the Chromium tier. An unhealthy pool degrades to direct instead of failing a request.</td></tr>
@@ -125,11 +131,94 @@ client.search("kubernetes readiness probe", max_results=5)
 
 ---
 
+## Minimal setup (BM25 only)
+
+Two containers, no GPU and no Redis: `api` + `searxng`. This is the smallest stack
+that serves `POST /search`, ranked lexically with BM25. Use it to try the API on a
+laptop or a small VM; the [Quick start](#quick-start) above is the full stack with
+cross-encoder reranking, Redis, key management, the browser tier and research.
+
+```bash
+docker compose -f docker-compose.minimal.yml up -d
+curl -s localhost:8080/livez
+curl -s localhost:8080/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"go context cancellation","max_results":3}' | jq '.results[].url'
+```
+
+Both stacks publish `8080`, so stop the full stack before starting this one (or
+set `PUBLISH_PORT`). Compose reads only `API_KEY`, `SEARXNG_SECRET`,
+`PUBLISH_PORT` and `TAVILYD_VERSION` from the shell or a local `.env`; every other
+setting is fixed by the file, so a full-stack `.env` cannot pull the stripped
+services back in.
+
+The API is unauthenticated until you set `API_KEY`. Set it in the environment to
+require a bearer token (compose interpolates it; a local `.env` works too):
+
+```bash
+API_KEY=$(openssl rand -hex 24) docker compose -f docker-compose.minimal.yml up -d
+curl -s localhost:8080/search \
+  -H 'Content-Type: application/json' -H "Authorization: Bearer $API_KEY" \
+  -d '{"query":"go context cancellation","max_results":3}' | jq '.results[].url'
+```
+
+What this profile deliberately does not do:
+
+- **BM25 only, no reranker** — `RERANK_PROVIDER=none` builds no TEI client, so ranking
+  is lexical (no `bge-reranker-v2-m3` cross-encoder). Expect lower precision on
+  semantically worded queries. `/health` reports `reranker` as degraded because the
+  component is absent, not because a request failed.
+- **No key management or revocation** — `ADMIN_KEY` is empty, so `/keys` is not
+  mounted. `API_KEY` is a static shared secret; rotating it means restarting the
+  container. Without `API_KEY` the published port is open to anyone who can reach it.
+- **No cache or usage store** — no Redis, so caching is the per-process LRU only and
+  nothing is shared between restarts. `GET /usage`, credit counters, `/feedback`
+  storage and the durable research queue have no backing store and answer `503`.
+  `REDIS_URL` stays syntactically valid because the server still parses it, but
+  nothing answers; `/health` therefore reports `redis` as `down`. `/livez` is the
+  liveness probe (and the compose healthcheck) and stays `200`.
+- **No research or answers** — `RESEARCH_ENABLED=false` and no LLM, so `/research`
+  answers `503` and `include_answer` returns `X-Answer-Status: unavailable`.
+- **No browser, screenshots or semantic layer** — `BROWSER_URL=off` disables the
+  extraction browser tier, `BROWSE_ENABLED=off` disables research browsing and
+  `SCREENSHOT_ENABLED=off` disables `/screenshot`; pages that need JavaScript are
+  fetched as plain HTTP. `SEMANTIC_ENABLED=off` makes `/exa/findSimilar` answer
+  `503` and leaves Exa `neural` search lexical. `/health` marks `browser` degraded
+  because no Chromium is part of this profile.
+- **No proxy layer** — `PROXY_MODE=off`: direct egress only, and no second, proxied
+  SearXNG instance.
+- **Single replica** — the rate limiter is per process (`RATE_LIMIT_BACKEND=local`)
+  and the cache is in memory, so do not `--scale api` on this file. Those features
+  are why the full stack has Redis; see [docs/SCALING.md](docs/SCALING.md).
+
+For anything beyond a local evaluation, use `docker compose up -d` with the full
+stack. `docker-compose.minimal.yml` is a supported profile, not a second product:
+the same image, the same API, the same `searxng/` configuration. The full guide,
+including auth, limits, health semantics and the 502/JSON troubleshooting step, is
+[docs/minimal.md](docs/minimal.md).
+
+---
+
+## Upgrading
+
+A clone is a snapshot; it does not update itself. From the repository root:
+
+```bash
+scripts/upgrade.sh --check     # preflight only
+scripts/upgrade.sh --yes       # backup, pull, build, up, health check
+```
+
+The script backs up `.env`, Compose files, Redis and the local index/vector
+files, refuses a dirty worktree unless `--allow-dirty`, and prints the previous
+commit for rollback. The manual steps, binary installs, Windows notes and
+compatibility details are in [docs/UPGRADING.md](docs/UPGRADING.md).
+
 ## Endpoints
 
 | Route | What it does |
 |---|---|
-| `POST /search` | Tavily schema: depth, chunks, answer, raw content, images, dates, domains, exact match; `stream: true` streams progress, `search_depth: snapshot` replays a captured date, `index_only: true` answers from the local corpus |
+| `POST /search` | Tavily schema: depth, chunks, answer, raw content, images, dates, domains, exact match; `stream: true` streams progress, `search_depth: snapshot` replays a captured date, `index_only: true` answers from the local corpus, `debug_ranking: true` (admin credential) adds a GPU-vs-BM25 top-3 comparison |
+| `GET /snapshots/{uid}` | provenance of one captured search (`snapshot_id`, `query`, `captured_at`, `expires_at`, `cache_key`, `params_hash`); metadata only, scoped to the key that captured it |
 | `POST /extract` | URLs → markdown/text, per-URL status, optional query reranking; `format=json` returns a schema-shaped object per URL; `extract_depth: snapshot` reads only cached pages |
 | `POST /screenshot` | One URL → PNG, viewport or full page, 320–1920 wide, cached per `url`+`full_page`+`width`; needs `BROWSER_URL` ([docs/screenshot.md](docs/screenshot.md)) |
 | `POST /map` | URL discovery: robots, sitemaps, BFS, optional LLM instructions |
@@ -237,7 +326,9 @@ never rejected.
 | [Docs index](DOCS.md) | API quick reference, auth, SDK base-URL examples, Exa facade, health model |
 | [Deployment state](docs/STATE.md) | every env var and default, production config, known traps |
 | [Scaling](docs/SCALING.md) | more than one replica: what is shared, what is not, load balancer, failover |
-| [MCP server](docs/mcp.md) · [MCP architecture](docs/mcp-architecture.md) | stdio + HTTP tools, client setup, JSON-RPC lifecycle |
+| [MCP server](docs/mcp.md) · [MCP architecture](docs/mcp-architecture.md) | stdio + HTTP tools, client setup, JSON-RPC lifecycle; large crawls require a signed human-approval token |
+| [Minimal setup](docs/minimal.md) | two-container BM25-only profile: quick start, auth, limits, 502 troubleshooting |
+| [Upgrading](docs/UPGRADING.md) | safe upgrade for git/Compose installs, backups, tags, rollback and binary installs |
 | [Search architecture](docs/search-architecture.md) | discovery, extraction, reranking, floors, budgets |
 | [Semantic layer](docs/semantic-layer.md) | Exa embeddings, hybrid ranking, `findSimilar`, and where the index lives (memory or a file that survives restarts) |
 | [Local index](docs/index.md) | opt-in BM25 corpus behind `index_only`, seeding, caps, persistence |

@@ -1,18 +1,14 @@
 <div align="center">
 
-<img src="docs/assets/zaads-banner.png" alt="ZAA'DS — From Beginner to Advanced" width="100%" />
-
-<br />
-
 # ZAA'DS (ZAA DS)
 
 ### **From Beginner to Advanced**
-*Platform Open Source Belajar Data Science, SQL, Big Data, Tabular ML, PCD, Computer Vision, Deep Learning, LLM/RAG, & MLOps Setara Kaggle*
+*Open Source Data Science, SQL, Big Data, Tabular ML, Digital Image Processing, Computer Vision, Deep Learning, LLM/RAG, and MLOps Workbench*
 
 <br />
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-zaa--ds.vercel.app-2f7d57?style=for-the-badge&logo=vercel&logoColor=white)](https://zaa-ds.vercel.app)
-[![Cloud Backend](https://img.shields.io/badge/Cloud_API-Railway_24%2F7-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://ds-backend-production-ea4091cb.up.railway.app/api/health)
+[![Cloud Backend](https://img.shields.io/badge/Cloud_API-Railway_HA_2_Node-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://ds-backend-production-ea4091cb.up.railway.app/api/health)
 [![GitHub Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=for-the-badge&color=2f7d57&logo=github&label=Stars&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/stargazers)
 [![GitHub Watchers](https://img.shields.io/github/watchers/gauzamf22/ZAA-DS?style=for-the-badge&color=1f5c42&logo=github&label=Watchers&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/watchers)
 [![GitHub Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=for-the-badge&color=246348&logo=github&label=Forks&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/forks)
@@ -21,132 +17,109 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge)](LICENSE)
 
 <p>
-  <a href="https://zaa-ds.vercel.app"><strong>Coba Live Website »</strong></a>
+  <a href="https://zaa-ds.vercel.app"><strong>Launch Production App »</strong></a>
   &nbsp;•&nbsp;
-  <a href="#daftar-lengkap-17-menu-website">17 Menu Lab</a>
+  <a href="#platform-modules">Platform Modules</a>
   &nbsp;•&nbsp;
-  <a href="#urutan-belajar-38-notebook">38 Notebook</a>
+  <a href="#curriculum-notebooks-45">45 Notebooks</a>
   &nbsp;•&nbsp;
-  <a href="#cara-menjalankan">Quickstart Docker & GHCR</a>
+  <a href="#installation-and-deployment">Installation &amp; Docker</a>
   &nbsp;•&nbsp;
-  <a href="#router-ai-tutor-gratis-5-lapis-anti-macet">AI Tutor 5 Lapis</a>
+  <a href="#system-architecture">System Architecture</a>
 </p>
-
-> Kalau proyek open source **ZAA'DS** ini membantu perjalanan belajarmu dari nol sampai mahir, bantu kasih **Star** di pojok kanan atas ya!
 
 </div>
 
 ---
 
-## Kenapa ZAA'DS Dibuat?
+## Overview
 
-Banyak pemula bingung saat belajar Data Science dan AI karena materi tersebar di puluhan tempat, tidak urut, tidak ada lingkungan praktik langsung, dan sering terjebak teori tanpa proyek nyata. **ZAA'DS** menyatukan semuanya ke dalam satu **Workbench Open Source setara Kaggle** berbahasa Indonesia yang siap dipakai langsung dari browser maupun Docker lokal (dukungan GPU RTX):
+**ZAA'DS** is an open-source, end-to-end learning and experimentation workbench for Data Science and Artificial Intelligence. It brings together a 57-week structured curriculum, live Python and SQL execution environments, an automated competition scoring platform, mathematical foundations with KaTeX-to-Python mappings, and bilingual support (Indonesian default with full-page English translation via the navigation switcher).
 
-* **57 Pertemuan Terstruktur (15 Bulan)** dari nol Python sampai spesialisasi Tabular Grandmaster, Pengolahan Citra Digital (PCD), Computer Vision, Deep Learning, LLM/RAG/Agents, Big Data, dan MLOps.
-* **38 Notebook Interaktif** (22 wajib + 6 opsional + 10 lanjutan termasuk XGBoost/LightGBM/CatBoost/Optuna/SHAP, Imbalanced & Calibration, Big Data DuckDB/Polars, PyTorch GPU, RAG, Fine Tuning LoRA, PCD Step by Step, CV Klasik + CNN, serta **Tabular Grandmaster: OOF Target Encoding, GroupKFold, Rank Blending & Tabular DL**).
-* **Workspace Pribadi (`/workspace`)**: Buat folder proyek baru, buat notebook `.ipynb` baru dari 5 template siap jalan, serta tulis & jalankan skrip `.py`, `.sql`, dan `.md`.
-* **470 Soal Kuis Pilihan Ganda Instan**: Langsung tampil hijau (benar) atau merah (salah) beserta pembahasan tanpa menunggu.
-* **21 Dataset Nyata & Ringan**: Dataset inti, 9 dataset Kaggle nyata, data simulasi Lomba DS, 106 gambar ringan PCD & digit tulisan tangan (`102,6 KB`), serta 2 dataset Big Data Parquet ZSTD 1,74 juta baris.
-* **14 Ensiklopedia Algoritma & 8 Kamus Rumus Statistika** dalam persamaan KaTeX lengkap dengan peta simbol rumus ke sintaks Python dan kode siap jalan.
-* **30 Tantangan SQL Auto Grader** (20 SQLite + 10 Big Data DuckDB) + 20 query referensi `Q01` sampai `Q20`.
-* **Router AI Tutor Gratis 5 Lapis Anti Macet** & **Bot Pengingat WhatsApp 24/7**.
+### Core Scope
+
+* **57-Week Structured Curriculum**: Covers Python fundamentals, NumPy, Pandas, SQL, and statistics through advanced Tabular Machine Learning, Digital Image Processing (DIP), Computer Vision, PyTorch Deep Learning, LLM/RAG, Big Data, and MLOps.
+* **45 Interactive Notebooks**: Includes 22 core mandatory notebooks, 6 optional deep dives, and 17 advanced notebooks spanning XGBoost, LightGBM, CatBoost, Optuna, SHAP, Out-of-Fold Target Encoding, Tabular Deep Learning, DuckDB and Polars, PyTorch GPU training, Transformers, RAG, LoRA fine-tuning, step-by-step DIP, and competition reference pipelines.
+* **37 Ready-to-Run Datasets**: Core practice tables, curated public datasets, DIP image sets, competition benchmarks, and a **1.5M-row (~175 MB CSV equivalent) Parquet ZSTD dataset (15.95 MB compressed)** engineered to run on free-tier cloud servers with under 310 MB peak RAM.
+* **Personal Workspace (`/workspace`)**: Project folder management, custom file creation (`.ipynb`, `.py`, `.sql`, `.md`), `Tab` code completion and real-time red/yellow syntax diagnostics, WebP image upload compression, public Google Drive dataset import, Python web scraping libraries, Markdown `###` live preview, undo history, and ZIP project export.
+* **Full SQL Studio (`/sql`)**: Supports read-only SQLite, DuckDB OLAP, an isolated browser **DDL/DML Sandbox** (`CREATE`, `INSERT`, `UPDATE`, `DELETE`), table previews, ERD diagrams, automatic charts, MySQL/MariaDB-to-SQLite syntax migration guides, Functional Dependency audits (1NF through BCNF), recursive SQL graphs (`WITH RECURSIVE`), and 30 auto-graded SQL challenges.
+* **Competition Arena & Auto-Scoring Engine (`/kasus`)**: Features 13+ national and international benchmark arenas (GDGoC UGM Academic Hacker 2026, OmahTI UGM, Satria Data BDC 2026, Arkavidia, JOINTS, GEMASTIK, ZAA'DS Big Scale 1.5M, and global benchmarks), 18 business case studies, a **Data Sense & 7-Chapter Winning Write-Up Guide**, an interactive **Global User Ranking** leaderboard, and an **Admin Competition Hosting Engine** where admins upload `train`, `test`, and hidden `solution.csv` files while participants upload `submission.csv` for automated scoring (`ROC AUC`, `Macro F1`, `Accuracy`, `RMSE`, `RMSLE`, `MAE`, `Log Loss`).
+* **470 Instant-Feedback Quizzes, 14 Algorithm Guides, 8 Statistical Formula References, & 151 Curated Resources**: Every mathematical equation is rendered in KaTeX and mapped directly to Python variables and executable snippets.
+* **Account Settings, Study Streaks, & Live Notifications**: Includes `/settings` for 256×256 WebP avatar uploads, profile editing, and password updates; daily study streak tracking with achievement badges (1, 7, 14, 30, 50, and 100 days); live Admin broadcast notifications; and an optional 07:00 WIB WhatsApp study reminder bot.
 
 ---
 
-## Tautan Live Produksi
+## Live Production Endpoints
 
-| Layanan | Alamat | Keterangan |
+| Service | URL | Role |
 |---|---|---|
-| **Website Utama (Vercel)** | `https://zaa-ds.vercel.app` | Next.js 15 Hibrida (Docker Lokal RTX + 2 Node Cloud Railway Round Robin + Browser WASM) |
-| **Backend Cloud 24 Jam (Railway)** | `https://ds-backend-production-ea4091cb.up.railway.app` | FastAPI Python 3.13, IPython Kernel, SQLite & DuckDB, 21 Dataset, Workspace API |
-| **Swagger API Docs** | `https://ds-backend-production-ea4091cb.up.railway.app/docs` | Dokumentasi interaktif seluruh endpoint REST & WebSocket |
-| **GHCR Docker Packages** | `ghcr.io/gauzamf22/zaa-ds-backend:latest` | Image Docker resmi siap `docker pull` (`zaa-ds-backend` & `zaa-ds-frontend`) |
-| **Publikasi Kaggle** | `https://www.kaggle.com/code/muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap` | Notebook *self contained* versi 3 (CV, NLP, dan LLM tahap demi tahap) |
+| **Web Application (Vercel)** | `https://zaa-ds.vercel.app` | Hybrid Next.js 15 Frontend (Local GPU Docker + 2-Node Railway Cloud + Browser WASM) |
+| **Cloud API Node 1 (Railway)** | `https://ds-backend-production-ea4091cb.up.railway.app` | FastAPI Python 3.13, IPython Kernel Pool, SQLite, DuckDB, Workspace API, Auth, Competitions |
+| **Cloud API Node 2 (Railway)** | `https://ds-backend-2-production.up.railway.app` | Round-robin failover node backed by shared PostgreSQL |
+| **OpenAPI Documentation** | `https://ds-backend-production-ea4091cb.up.railway.app/docs` | Interactive REST & WebSocket API specification |
+| **GHCR Container Images** | `ghcr.io/gauzamf22/zaa-ds-backend:latest` | Official Docker packages (`zaa-ds-backend` and `zaa-ds-frontend`) |
+| **Kaggle Publication** | `https://www.kaggle.com/code/muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap` | Self-contained end-to-end CV, NLP, and LLM reference notebook |
 
 ---
 
-## Arsitektur Sistem Hibrida 3 Lapis
+## Platform Modules
 
-```mermaid
-flowchart LR
-    U[Browser Pengguna] --> V[ZAA'DS Frontend Next.js 15 di Vercel]
-    V -->|Prioritas 1: Saat Docker Nyala| L[Docker Lokal FastAPI + GPU RTX]
-    V -->|Prioritas 2: Saat Laptop Mati| R[Cloud Backend FastAPI di Railway 24/7]
-    V -->|Prioritas 3: Cadangan Offline| W[Browser WASM Pyodide + sql.js]
-    V --> AI[Router AI Gratis 5 Lapis]
-    R --> AI
-    WA[Bot WhatsApp 07:00 WIB di Railway] --> AI
-    WA -->|Kirim Jadwal & Link| HP[WhatsApp Pengguna]
-```
-
----
-
-## Daftar Lengkap 17 Menu Website
-
-| Menu Sidebar | Rute | Fungsi Utama |
+| Module | Route | Capabilities |
 |---|---|---|
-| **Beranda & Peta** | `/` | Dasbor progres belajar 1 tahun, ringkasan jalur, dan pintasan mulai cepat |
-| **Kurikulum 57 Minggu** | `/kurikulum` | Urutan materi Minggu 01 sampai Minggu 57 lengkap checklist, refleksi, dan 285 kuis |
-| **Notebook Lab (38)** | `/notebook` | Editor & runner 38 notebook bergaya Kaggle dengan grafik inline, Variable Inspector, AI sisip kode, dan 140 kuis |
-| **Workspace & File Baru** | `/workspace` | Buat folder proyek baru, buat notebook `.ipynb` baru dari 5 template siap pakai (ML, EDA, PCD, DL PyTorch, Kosong), tulis & jalankan `.py`/`.sql`/`.md` |
-| **Dataset Hub (21)** | `/datasets` | Katalog 21 dataset (lokal, Kaggle, Lomba, gambar PCD, & Big Data) lengkap preview tabel dan profil kolom |
-| **SQL Studio & Big Data** | `/sql` | Editor SQL interaktif (SQLite & DuckDB OLAP), 20 query referensi `Q01` sampai `Q20`, dan 30 tantangan auto grader |
-| **Kompetisi & Kasus** | `/kasus` | Simulasi Lomba DS, papan peringkat pribadi instan (< 5 ms) + upload CSV, 12 studi kasus, & latihan interview |
-| **Algoritma & Arsitektur** | `/algoritma` | 14 algoritma utama (termasuk GBDT, Tabular Grandmaster & Tabular DL) + 8 rumus statistika inti dalam persamaan KaTeX, peta simbol ke Python, & kode siap jalan |
-| **Big Data & GPU Lab** | `/bigdata` | Eksperimen Parquet ZSTD, perbandingan Polars vs Pandas, DuckDB OLAP jutaan baris, & panduan tuning GPU |
-| **MLOps & HF Spaces** | `/mlops` | Pengemasan model (`joblib`, ONNX), FastAPI, Docker, CI/CD, pemantauan drift PSI, & panduan deploy ML |
-| **CV, DL & AI Maxing** | `/ai-ml-mastery` | Jalur lanjutan 9 fase: **PCD Step by Step**, **CV Klasik + ML (HOG/LBP/SVM)**, Deep Learning PyTorch, CV Modern, Transformer/LLM, Fine Tuning LoRA, RAG, AI Agents, & LLMOps + 45 kuis |
-| **Dokumen & Diagram** | `/docs` | 15 dokumen inti, 15 deep dive, 15 diagram visual arsitektur, & PDF Handbook |
-| **Cheatsheet Warna** | `/cheatsheet` | Contekan cepat sintaks Python, Pandas, Matplotlib, Scikit Learn, & SQL berwarna |
-| **Glosarium Analogi** | `/glosarium` | Kamus istilah Data Science & AI memakai analogi sehari hari khusus pemula |
-| **55 Repo GitHub** | `/referensi` | Kurasi 55 repositori open source terbaik (28 bawaan + 27 AI/ML tingkat lanjut) beserta bintang GitHub |
-| **AI Tutor OVHcloud** | `/ai-tutor` | UI chat murni dengan riwayat sesi tersimpan otomatis, judul otomatis, bebas proses berpikir, & RAG 450+ chunk |
-| **Pencarian Kilat** | `Ctrl K` | Pencarian instan ke seluruh pertemuan, notebook, dokumen, rumus, & query SQL |
+| **Landing & Auth** | `/`, `/auth` | Interactive 3D terminal hero, live API dataset counter, dual-confirmation signup, 7-day sliding session, and full-page `ID`/`EN` language switcher |
+| **Feature Walkthrough** | `/onboarding` | Step-by-step guided tour across all platform capabilities |
+| **Workspace & Files** | `/workspace` | Folder explorer, 8 `.ipynb` templates, custom `.py`/`.sql`/`.md` files, `Tab` autocomplete, red/yellow linter, WebP image import, Google Drive import, and ZIP export |
+| **1-Year Progress Map** | `/dashboard` | Weekly completion tracker, quiz performance overview, and quick launchpad |
+| **57-Week Curriculum** | `/kurikulum` | Weekly modules from Week 01 through Week 57 with checklists, reflection notes, and 285 quizzes |
+| **Notebook Lab (45)** | `/notebook` | Interactive notebook editor and runner with inline plots, Variable Inspector, Markdown preview, and 140 quizzes |
+| **Dataset Hub (37)** | `/datasets` | Catalog of 37 local, curated, DIP image, and Parquet Big Data datasets with table previews and column profiles |
+| **SQL Studio & Big Data** | `/sql` | SQLite, DuckDB OLAP, DDL/DML Sandbox, MySQL migration table, 1NF–BCNF FD audit, SQL Graph, 20 reference queries, and 30 auto-graded challenges |
+| **Competitions & Cases** | `/kasus` | Card-based catalog of 13+ arenas, automated `submission.csv` scoring attributed to user profiles, interactive **Global User Rankings**, 18 case studies, Data Sense KaTeX guide, and interview prep |
+| **Algorithms & Formulas** | `/algoritma` | 14 core ML/DL algorithms and 8 statistical formulas in KaTeX with symbol-to-Python mappings |
+| **Big Data & GPU Lab** | `/bigdata` | Parquet ZSTD compression benchmarks, Polars vs. Pandas comparisons, DuckDB OLAP queries, and GPU tuning guides |
+| **MLOps & Deployment** | `/mlops` | Model packaging (`joblib`, ONNX), FastAPI serving, Docker, PSI drift monitoring, and deployment playbooks |
+| **CV, DL & Modern AI** | `/ai-ml-mastery` | 9-phase specialization covering DIP, classical CV, PyTorch CNNs, Transformers, LoRA, RAG, AI Agents, and LLMOps |
+| **Docs, Cheatsheet & Glossary** | `/docs`, `/cheatsheet`, `/glosarium` | 15 core theory docs, 15 deep dives, 15 architecture diagrams, PDF handbook, syntax cheatsheets, and analogy glossary |
+| **151 Curated Resources** | `/referensi` | 105 GitHub repositories (including scraping libraries), 34 Kaggle competitions, and 12 Hugging Face references |
+| **AI Tutor, Settings & Admin** | `/ai-tutor`, `/settings`, `/admin` | Floating and dedicated RAG-powered AI Tutor; `/settings` for profile, WebP avatar, and password updates; `/admin` for live user telemetry, `+` competition hosting, and notification broadcasts |
 
 ---
 
-## Router AI Tutor Gratis 5 Lapis Anti Macet
+## 5-Layer Free AI Tutor Router
 
-Tersedia seragam di Website (`website/frontend/src/app/api/ai/chat/route.ts`), Backend FastAPI (`website/backend/app/services/ovh_client.py`), dan Bot WhatsApp (`website/wa-bot/src/ai-agent.js`):
+The AI Tutor runs consistently across the Next.js frontend (`website/frontend/src/app/api/ai/chat/route.ts`), FastAPI backend (`website/backend/app/services/ovh_client.py`), and WhatsApp bot (`website/wa-bot/src/ai-agent.js`) using a tiered failover chain:
 
-1. **Lapis 0 (6 Penyedia Free Tier API Super Cepat, Opsional)**: Pasang salah satu kunci gratis di Environment Variable (`GROQ_API_KEY`, `CEREBRAS_API_KEY`, `GEMINI_API_KEY`, `SAMBANOVA_API_KEY`, `OPENROUTER_API_KEY`, atau `MISTRAL_API_KEY`) untuk kecepatan ~0,2 sampai 0,5 detik hingga puluhan ribu pesan per hari.
-2. **Lapis 1 (OVHcloud 17 Model Live Tanpa Kunci)**: Memprioritaskan 3 model non reasoning tercepat (`Meta-Llama-3_3-70B-Instruct`, `Mistral-Small-3.2-24B-Instruct-2506`, `Qwen2.5-VL-72B-Instruct`) dengan *short circuit* instan saat 429 pertama.
-3. **Lapis 2 (Pollinations.ai 4 Jalur Tanpa Kunci)**: Rotasi mulus dari `openai` streaming, `openai-fast`, `openai` langsung, hingga `text.pollinations.ai/`.
-4. **Lapis 3 (Lompat Lintas IP Server)**: Website Vercel, Backend Cloud Railway, & Bot WA saling meminjam kuota IP gratis yang terpisah.
-5. **Lapis 4 (Sintesis Knowledge Base Lokal)**: Tetap menyajikan rangkuman akurat dari materi lokal bila seluruh jaringan LLM eksternal sedang padat bersamaan.
+1. **Layer 0 (Optional Fast-Tier Keys)**: Supports `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `GEMINI_API_KEY`, `SAMBANOVA_API_KEY`, `OPENROUTER_API_KEY`, or `MISTRAL_API_KEY` for sub-second streaming responses.
+2. **Layer 1 (Keyless Inference Endpoints)**: Rotates fast non-reasoning instruction models (`Meta-Llama-3_3-70B-Instruct`, `Mistral-Small-3.2-24B-Instruct-2506`, `Qwen2.5-VL-72B-Instruct`) with immediate short-circuit on HTTP 429.
+3. **Layer 2 (Pollinations.ai Keyless Fallback)**: Rotates 4 zero-key endpoints sequentially.
+4. **Layer 3 (Cross-Node IP Hopping)**: Distributes requests across independent Vercel, Railway Node 1, and Railway Node 2 egress IPs.
+5. **Layer 4 (Local BM25 RAG Synthesizer)**: Synthesizes grounded answers directly from the 470+ local curriculum knowledge chunks if all external providers are unreachable.
 
 ---
 
-## Cara Menjalankan
+## Installation and Deployment
 
-### 1. Pakai Langsung di Browser (0 Detik Setup)
-Buka **`https://zaa-ds.vercel.app`**. Website otomatis terhubung ke klaster 2 node Cloud Backend Railway Round Robin dengan cadangan Browser WASM.
+### 1. Browser Zero-Setup Mode
+Open **`https://zaa-ds.vercel.app`**. The frontend connects automatically to the 2-node Railway cloud cluster with instant client-side Browser WASM fallback (`Pyodide` and `sql.js`).
 
-### 2. Tarik Paket Docker Resmi dari GitHub Packages (GHCR)
+### 2. Pull Official Docker Images (GHCR)
 ```bash
-# Backend FastAPI (IPython Kernel, SQLite, DuckDB, 21 Dataset, Workspace, AI Router)
 docker pull ghcr.io/gauzamf22/zaa-ds-backend:latest
 docker run -p 8000:10000 ghcr.io/gauzamf22/zaa-ds-backend:latest
 
-# Frontend Next.js 15 Standalone
 docker pull ghcr.io/gauzamf22/zaa-ds-frontend:latest
 docker run -p 3000:3000 ghcr.io/gauzamf22/zaa-ds-frontend:latest
 ```
 
-### 3. Jalankan Penuh Lokal dengan Docker Compose (GPU RTX Ready)
+### 3. Run Locally with Docker Compose (NVIDIA GPU Ready)
 ```bash
 git clone https://github.com/gauzamf22/ZAA-DS.git
-cd ZAA-DS
-
-# Opsional: unduh dataset Big Data Parquet 1,74 juta baris (lokal)
-python scripts/fetch_bigdata_kaggle.py
-
-# Jalankan backend (:8000) dan frontend (:3000)
-cd website
+cd ZAA-DS/website
 docker compose up -d --build
 ```
+The frontend runs at `http://localhost:3000` and the FastAPI backend at `http://localhost:8000`.
 
-### 4. Quickstart Python Lokal (Jupyter & Skrip Asli)
+### 4. Local Python Environment (Notebooks & Scripts)
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
@@ -161,69 +134,35 @@ python scripts/run_all.py
 python scripts/build_pdf.py
 ```
 
----
-
-## Cara Setup Bot WhatsApp Pribadi (Untuk Masing Masing Pengguna)
-
-Setiap pengguna open source **ZAA'DS** bisa menjalankan **Bot Pengingat Jadwal Belajar 07:00 WIB & AI Tutor WhatsApp** sendiri memakai nomor HP cadangan:
-
-### Langkah 1: Siapkan Konfigurasi `.env` Pribadi
+### 5. Optional WhatsApp Study Reminder Bot
 ```bash
-git clone https://github.com/gauzamf22/ZAA-DS.git
 cd ZAA-DS/website/wa-bot
 cp .env.example .env
-```
-Isi berkas `.env` dengan nomor milikmu sendiri:
-```env
-WA_BOT_NUMBER=62812xxxxxxxx       # Nomor WA khusus bot (format 62 tanpa +)
-WA_TARGET_NUMBER=62895xxxxxxxx    # Nomor WA utama kamu penerima pengingat
-WA_AUTH_MODE=qr                   # Login paling mudah via scan QR
-REMINDER_CRON=0 7 * * *           # Jadwal pengingat otomatis setiap 07:00 WIB
-REMINDER_TZ=Asia/Jakarta
-SITE_URL=https://zaa-ds.vercel.app
-# Opsional (untuk jawaban AI kilat 0,25 detik):
-# GROQ_API_KEY=gsk_...
-```
-
-### Langkah 2: Jalankan Lokal & Scan QR WhatsApp
-```bash
 pnpm install
 pnpm start
 ```
-1. Di terminal akan muncul **QR Code**.
-2. Buka WhatsApp di HP nomor bot -> **Titik Tiga -> Perangkat Tertaut -> Tautkan Perangkat** -> scan QR.
-3. Begitu tersambung, bot langsung merespons perintah WhatsApp: `jadwal`, `selesai`, `kuis` (balas `A`/`B`/`C`/`D`), `progres`, `minggu 12`, `link`, `menu`, atau ketik pertanyaan bebas apa saja ke AI Tutor.
-
-### Langkah 3 (Opsional): Deploy 24/7 di Railway (Tetap Hidup Saat Laptop Mati)
-1. Setelah sukses scan QR di Langkah 2, ekspor sesi login aman ke base64:
-   ```bash
-   pnpm run export-auth
-   ```
-2. **Matikan `pnpm start` di laptop** (`Ctrl + C`) agar sesi WhatsApp tidak bentrok (`kode 440`).
-3. Deploy folder repo di `https://railway.com/new`, set variabel `RAILWAY_DOCKERFILE_PATH=website/wa-bot/Dockerfile`, `WA_BOT_NUMBER`, `WA_TARGET_NUMBER`, `SITE_URL`, dan tempelkan output langkah 1 ke variabel `WA_AUTH_BUNDLE`.
+Scan the terminal QR code with a dedicated WhatsApp device. For 24/7 Railway hosting, export the session via `pnpm run export-auth`, stop the local process, and set the output in the `WA_AUTH_BUNDLE` environment variable.
 
 ---
 
-## Lapisan Keamanan (Security Audit)
+## Security Architecture (7 Layers)
 
-**ZAA'DS** telah diaudit mengikuti metodologi keamanan **Cloudflare Security Audit** dengan 7 lapisan perlindungan aktif:
+1. **Cloud Kernel Sandbox & SSRF Guard**: Strips sensitive environment variables from IPython subprocesses, blocks unsafe OS commands and internal metadata targets (`127.0.0.1`, `169.254.169.254`), and enforces CPU and file size limits (`RLIMIT_CPU`, `RLIMIT_FSIZE`).
+2. **SQL Isolation & DuckDB LFI Protection**: Reference SQLite databases open strictly read-only (`?mode=ro`); DuckDB disables external file access and community extensions; DDL/DML practice runs in isolated browser memory.
+3. **XSS Protection**: Mermaid diagrams render with `securityLevel: "strict"`, and avatar uploads validate base64 image MIME headers and size ceilings.
+4. **Canonical Path Validation & Storage Quotas**: All file operations verify `.resolve()` and `is_relative_to()` with per-file and total workspace ceilings.
+5. **Strict CORS & HTTP Security Headers**: Enforces an explicit Origin allowlist plus `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy`.
+6. **Role-Based Access Control (RBAC) & Hidden Solution Isolation**: Admin endpoints (`/api/auth/admin/*`, `/api/competitions/admin/*`) verify PBKDF2-SHA256 + HMAC JWT tokens and live database `role == "owner"`. Competition ground-truth `solution_blob` files are never exposed via public download endpoints.
+7. **Rate Limiting, Anti-OOM, & Per-User Data Isolation**: Enforces per-IP sliding-window rate limits, bounded active kernels with idle eviction, and strict user-scoped chat history isolation.
 
-1. **Isolasi & Sanitasi Kernel Cloud**: Seluruh variabel rahasia (`*KEY*`, `*TOKEN*`, `*SECRET*`, `*PASSWORD*`, `RAILWAY_*`) dibuang dari proses anak IPython Kernel; perintah sistem sensitif (`subprocess`, `socket`, `ctypes`, `os.system`, `/etc/`, `/proc/`) diblokir pada mode cloud publik dengan batas `RLIMIT_CPU` 25 detik dan `RLIMIT_FSIZE` 16 MB.
-2. **Kunci SQL Read Only & Anti LFI DuckDB**: SQLite dibuka dalam mode baca murni (`?mode=ro`), sedangkan DuckDB mematikan `enable_external_access` dan `allow_community_extensions` serta memblokir fungsi pembaca berkas arbitrer (`read_text`, `read_csv`, `COPY`, `ATTACH`, `INSTALL`, `LOAD`).
-3. **Anti XSS Diagram & Markdown**: Mermaid dirender pada `securityLevel: "strict"` agar tidak ada eksekusi JavaScript berbahaya di dalam diagram SVG.
-4. **Anti Path Traversal & Kuota Storage**: Seluruh akses berkas memakai validasi `.resolve()` dan `is_relative_to(base)`, dilengkapi pembatasan ukuran file (512 KB/berkas, 25 MB total workspace cloud), pembatasan CSV submission (2 MB), dan kunci tulis notebook publik pada server cloud.
-5. **CORS Ketat & HTTP Security Headers**: CORS hanya mengizinkan domain resmi `zaa-ds.vercel.app` & `localhost:3000` (`allow_credentials=False`), ditambah header `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options`, `Referrer-Policy`, dan `Permissions-Policy`.
-6. **Klaster 2 Node Round Robin, Circuit Breaker, Anti OOM, & Rate Limiter**: Membatasi maksimal 4 kernel aktif per node cloud dengan pembersih otomatis kernel idle 5 menit, batas RAM 88%, pelindung *rate limit* per IP, batas konkurensi Uvicorn, serta *failover* otomatis ke **Browser Pyodide WASM** agar server tidak pernah down saat ramai pengunjung.
-7. **Isolasi Privasi Chat per Pengguna**: Sesi chat tersimpan lokal di browser masing masing pengguna dan disinkronkan per `client_id` unik sehingga riwayat antar pengunjung tidak pernah tercampur.
-
-Lihat rincian kebijakan pelaporan kerentanan di [SECURITY.md](SECURITY.md).
+See [SECURITY.md](SECURITY.md) for vulnerability disclosure guidelines.
 
 ---
 
-## Urutan Belajar 38 Notebook
+## Curriculum Notebooks (45)
 
 <details>
-<summary><strong>Lihat daftar lengkap 22 Notebook Wajib Inti (Klik untuk buka)</strong></summary>
+<summary><strong>View all 22 Core Mandatory Notebooks (Click to expand)</strong></summary>
 
 1. `notebooks/00_mulai_di_sini.ipynb`
 2. `notebooks/01_python_untuk_data.ipynb`
@@ -250,226 +189,173 @@ Lihat rincian kebijakan pelaporan kerentanan di [SECURITY.md](SECURITY.md).
 
 </details>
 
-### 6 Notebook Opsional (`notebooks/optional/`) & 10 Notebook Lanjutan (`notebooks/advanced/`)
-* **Opsional**: ML dari nol, Bayesian A/B Testing, Attention dari nol, Recommender, Causal DiD, hingga `06_cv_image_enhancement_lanjut.ipynb`.
-* **10 Notebook Lanjutan (`notebooks/advanced/`)**:
-  * `a01_xgboost_lightgbm_catboost_optuna_shap.ipynb` *(Trio GBDT + Optuna + SHAP)*
-  * `a02_imbalanced_credit_stroke_calibration.ipynb` *(Imbalanced Tabular + Kalibrasi + Threshold)*
-  * `a03_bigdata_duckdb_polars_parquet_million_rows.ipynb` *(Big Data Tabular DuckDB & Polars)*
-  * `a04_pytorch_gpu_cnn_transfer_learning.ipynb` *(PyTorch GPU & Transfer Learning)*
-  * `a05_transformers_nlp_finetuning_sentiment.ipynb` *(Transformers NLP & Fine Tuning)*
-  * `a06_rag_vector_search_evaluation_agent.ipynb` *(Hybrid RAG, Reranking & Agent Loop)*
-  * `a07_mlops_packaging_fastapi_drift_hf_deploy.ipynb` *(MLOps, FastAPI, ONNX & PSI Drift)*
-  * `a08_pengolahan_citra_digital_step_by_step.ipynb` *(PCD dari Akuisisi Citra sampai Segmentasi Otsu)*
-  * `a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb` *(HOG/LBP/Hu Moments + ML Klasik vs CNN PyTorch)*
-  * `a10_tabular_grandmaster_oof_target_encoding_dan_tabular_dl.ipynb` *(OOF Target Encoding, GroupKFold, Rank Blending, Neural Tabular MLP, & Optimasi Threshold)*
+* **6 Optional Notebooks (`notebooks/optional/`)**: ML from scratch, Bayesian A/B testing, Attention from scratch, recommender systems, Difference-in-Differences causal inference, and advanced image enhancement.
+* **17 Advanced Notebooks (`notebooks/advanced/` & `website/shared/advanced-notebooks/`)**: GBDT trio + Optuna + SHAP, imbalanced classification & probability calibration, DuckDB & Polars million-row analytics, PyTorch GPU & transfer learning, Transformers NLP, hybrid RAG & agents, MLOps & PSI drift, step-by-step DIP, classical CV vs. CNNs, Tabular Grandmaster (OOF target encoding & Tabular DL), GDGoC UGM 2026 clinical triage reference pipeline, and ZAA'DS Big Scale 1.5M.
 
 ---
 
-## Struktur Monorepo
+## Monorepo Structure
 
-| Lapis | Folder | Tanggung Jawab |
+| Layer | Directory | Responsibility |
 |---|---|---|
-| **Website Frontend** | `website/frontend/` | Next.js 15 (`pnpm`), Logo & Apple Icon `ZAA'DS`, Shiki, CodeMirror 6, KaTeX, Mermaid, Pyodide, sql.js, Workspace Hub |
-| **Website Backend** | `website/backend/` | FastAPI Python 3.13, IPython Kernel Pool, WebSocket Streaming, SQLite & DuckDB, Workspace API, RAG |
-| **Bot WhatsApp 24/7** | `website/wa-bot/` | Baileys v7 + Cron 07:00 WIB (jadwal harian, kuis interaktif, progres, & AI Tutor dari WhatsApp) |
-| **Katalog & Kuis** | `website/shared/` | 470 soal kuis JSON, 30 latihan SQL, 12 kasus, 14 algoritma + rumus statistika, 21 dataset, 55 repo GitHub |
-| **Kurikulum & Teori** | `kurikulum/`, `docs/` | 57 pertemuan mingguan, 15 dokumen inti, 15 deep dive, handbook, PDF, 15 diagram |
-| **Praktik & Data** | `notebooks/`, `data/`, `sql/`, `src/`, `scripts/` | 38 notebook, dataset lokal/Kaggle/Lomba/PCD/Big Data, `belajar.db`, utilitas & skrip otomasi |
-| **CI/CD & Packages** | `.github/workflows/`, `render.yaml`, `railway.json` | Validasi otomatis, pytest, build Next.js & Docker, publikasi otomatis GHCR `zaa-ds-*` |
+| **Frontend** | `website/frontend/` | Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, CodeMirror 6, Shiki, KaTeX, Mermaid, Pyodide WASM, sql.js, full-page `ID`/`EN` translator |
+| **Backend** | `website/backend/` | FastAPI (Python 3.13), IPython Kernel Pool, WebSocket streaming, SQLite, DuckDB, Workspace API, RBAC Auth & Profiles, Competition Auto-Scoring Engine |
+| **WhatsApp Bot** | `website/wa-bot/` | Baileys v7 + 07:00 WIB cron scheduler for daily schedules, interactive quizzes, and AI Q&A |
+| **Shared Catalogs** | `website/shared/` | 470 JSON quizzes, 30 SQL challenges, 18 case studies, 13+ competition specs, 14 algorithms, 37 datasets, 151 curated references |
+| **Content & Data** | `kurikulum/`, `docs/`, `notebooks/`, `data/`, `sql/`, `src/`, `scripts/` | 57 weekly lessons, PDF handbook, 45 notebooks, Parquet ZSTD datasets, and automation scripts |
+| **CI/CD & Branching** | `.github/workflows/`, `docs/BRANCHING.md`, `render.yaml`, `railway.json` | Automated content validation, pytest, Next.js build checks, GHCR image publishing, and PR review guards |
 
 ---
 
-## Alur Data Science & 7 Aturan Emas Belajar
+## Technical Comparison
 
-```mermaid
-flowchart TD
-    A[Pertanyaan bisnis] --> B[Pahami data]
-    B --> C[Bersihkan data]
-    C --> D[EDA dan visualisasi]
-    D --> E[Feature engineering]
-    E --> F[Baseline model]
-    F --> G[Evaluasi dan error analysis]
-    G --> H{Naik CV?}
-    H -- belum --> I[Ubah satu hal dan uji hipotesis]
-    I --> E
-    H -- ya --> J[Model final dan threshold]
-    J --> K[Storytelling dan keputusan]
-    K --> L[Deploy dan monitoring]
-```
-
-1. Tulis ulang kode dari ingatan. Jangan sekadar copy paste.
-2. Setiap grafik harus memiliki satu insight dan satu keputusan.
-3. Setiap eksperimen mengubah satu hal. Catat hipotesis, skor CV, dan keputusan.
-4. Jangan menyentuh test set untuk memilih model.
-5. Jangan memakai fitur yang tidak tersedia saat prediksi (cegah data leakage).
-6. Setiap error dicatat di learning log: masalah, penyebab, solusi.
-7. Seminggu sekali buka notebook kosong di `/workspace` lalu ulangi alur EDA sampai baseline tanpa melihat catatan.
-
----
-
-## Roadmap 1 Tahun & Kontribusi Open Source
-
-* **Bulan 1**: Orientasi, Python, NumPy, Pandas, cleaning, visualisasi, statistik, & SQL.
-* **Bulan 2**: Fondasi ML Tabular, regresi, klasifikasi, feature engineering, GBDT, explainability, & simulasi Lomba.
-* **Bulan 3**: Unsupervised, time series, NLP, deep learning dasar, & AI modern.
-* **Bulan 4 sampai 6**: Pengolahan Citra Digital (PCD), CV Klasik + ML, Tabular Grandmaster, proyek nyata, MLOps, deployment, & portofolio.
-* **Bulan 7 sampai 12**: Spesialisasi Deep Learning, LLM/RAG/Agents, Big Data & GPU tuning, mock interview, & persiapan Lomba.
-
-**Ingin ikut berkontribusi?** Fork repositori ini, buat branch baru, tambahkan notebook/studi kasus/perbaikan, pastikan `node website/frontend/scripts/validate-content.mjs` lulus 100%, lalu kirimkan Pull Request!
-
----
-
-## Perbandingan ZAA'DS dengan Platform Belajar Lain
-
-Kenapa **ZAA'DS** dirancang untuk jauh lebih unggul dan praktis dibanding jalur belajar biasa?
-
-| Aspek | **ZAA'DS (Open Source)** | Kaggle Learn | Bootcamp / Kursus Berbayar | Google Colab + YouTube | Platform Interaktif Berbayar |
+| Dimension | **ZAA'DS (Open Source)** | Kaggle Learn | Paid Bootcamps | Colab + Video Tutorials | Paid Interactive Platforms |
 |---|---|---|---|---|---|
-| **Biaya & Lisensi** | **100% Gratis (MIT License)**, bisa di *self host* & dikustomisasi | Gratis, tetapi materi terbatas dasar | Jutaan rupiah, akses sering berakhir | Gratis, tetapi tidak terstruktur | Langganan bulanan berbayar |
-| **Kelengkapan Kurikulum** | **Utuh 57 Minggu**: Python, SQL, Big Data, Tabular Grandmaster, PCD, CV, Deep Learning, LLM/RAG, & MLOps | Kursus mikro terpisah tanpa peta 1 tahun | Bervariasi, jarang sampai Tabular DL, PCD, & MLOps produksi | Terpecah di puluhan channel & sering usang | Umumnya berhenti di level pemula/menengah |
-| **Eksekusi Kode & GPU** | **Hibrida 3 Lapis**: Docker Lokal GPU RTX + Klaster Cloud 2 Node Round Robin + Browser WASM offline | Cloud dengan batas kuota mingguan & tanpa integrasi lokal | Biasanya hanya video tanpa lab terintegrasi | Sesi sering putus (*timeout*) & wajib unggah ulang data | Sandbox sempit, tidak bisa buat struktur proyek bebas |
-| **Workspace & Proyek Bebas** | **Ada `/workspace`**: buat folder, 5 template `.ipynb`, `.py`, `.sql`, `.md` | Notebook satu file per kernel | Tidak tersedia | File tercecer di Google Drive | Tidak tersedia |
-| **Kuis, SQL, & Rumus** | **470 Kuis koreksi instan** + 30 SQL Auto Grader (SQLite & DuckDB) + **Rumus KaTeX dipetakan ke Python** | Latihan pendek tanpa kamus rumus ke sintaks | Kuis jarang interaktif instan | Tidak ada auto grader atau kuis | Ada latihan, tetapi terbatas bahasa Inggris |
-| **AI Tutor & Pengingat Harian** | **AI Tutor Gratis 5 Lapis Anti Macet** (tersambung RAG 450+ chunk + riwayat sesi) & **Bot WA 07:00 WIB** | Tidak ada AI Tutor kurikulum lokal | Mentor antre & terbatas jam kerja | Harus copy paste manual ke chat luar | AI terbatas paywall berbayar |
-| **Bahasa & Aksesibilitas** | **100% Bahasa Indonesia** ramah pemula dengan analogi nyata | Bahasa Inggris | Campuran | Campuran & tidak konsisten | Bahasa Inggris |
-
-### 5 Keunggulan Utama ZAA'DS
-1. **Satu Pintu dari Nol sampai Produksi**: Tidak perlu berpindah antara 20 tab untuk belajar teori, matematika, kode Python, SQL Big Data, Pengolahan Citra Digital, hingga MLOps.
-2. **Tidak Pernah Down Saat Ramai**: Klaster 2 node Round Robin di Railway secara otomatis menyeimbangkan beban dan langsung jatuh ke **Browser WASM (Pyodide + sql.js)** bila trafik melonjak tinggi.
-3. **Jembatan Matematika ke Kode**: Setiap algoritma & rumus statistika ditulis memakai persamaan **KaTeX** lengkap dengan tabel pemetaan setiap simbol rumus langsung ke baris sintaks Python.
-4. **Siap Dipakai Pribadi Maupun Komunitas**: Sudah dilengkapi sistem akun **Sign Up / Sign In** terisolasi per pengguna, penyimpanan sesi chat ganda (`localStorage` + PostgreSQL), serta paket Docker resmi di GHCR.
-5. **Teruji Keamanan 7 Lapis**: Diaudit mengikuti standar *Cloudflare Security Audit* sehingga aman dibuka publik maupun dijalankan mandiri.
+| **Cost & License** | 100% Free (MIT License), self-hostable | Free, introductory scope | High tuition, expiring access | Free, fragmented | Monthly subscription |
+| **Curriculum Depth** | 57 weeks: Python, SQL, Big Data, Tabular ML, DIP, CV, DL, LLM/RAG, MLOps | Short micro-courses without yearly roadmap | Variable; rarely covers Parquet Big Data or MLOps | Scattered across outdated channels | Usually stops at intermediate level |
+| **Compute Architecture** | 3-tier hybrid: Local GPU Docker + 2-Node Railway + Browser WASM | Weekly cloud quotas, no local bridge | Mostly video without integrated labs | Frequent timeouts and manual re-uploads | Restricted single-file sandbox |
+| **Competitions & Scoring** | 13+ arenas + Admin Hosting Engine (hidden `solution.csv` auto-scoring) | Public Kaggle competitions | Manual grading | None | None |
+| **SQL & Database Lab** | SQLite, DuckDB OLAP, DDL/DML Sandbox, MySQL migration, 1NF–BCNF FD, SQL Graph | Basic SQL | Limited | Manual setup | Basic `SELECT` exercises |
+| **Language Support** | Indonesian default + instant full-page English translation | English only | Mixed | Mixed | English only |
 
 ---
 
-## Arsitektur Lengkap ZAA'DS (Frontend, Backend, AI, Database, & Keamanan)
+## System Architecture
 
-> **Tip Interaktif di GitHub**: Arahkan kursor ke pojok kanan atas setiap diagram di bawah untuk memakai tombol **Zoom In, Zoom Out, Pan (geser), dan Reset** secara interaktif langsung di halaman README ini.
+> **Interactive Mermaid Controls**: Hover over the top-right corner of any diagram on GitHub to zoom, pan, or reset the view.
 
-### 1. Arsitektur Sistem End to End (Hibrida 3 Lapis + Klaster 2 Node)
+### 1. End-to-End Hybrid 3-Tier Architecture
 
 ```mermaid
 flowchart TD
-    User["Pengunjung & Member (HP / Tablet / Desktop)"] --> Vercel["Frontend Next.js 15 di Vercel (zaa-ds.vercel.app)"]
+    User["Learners & Admin (Mobile / Tablet / Desktop)"] --> Vercel["Next.js 15 Frontend on Vercel (zaa-ds.vercel.app)"]
 
-    subgraph FrontendLayer["Lapisan Frontend & Client"]
-        Vercel --> Landing["Landing Page Interaktif (Three.js + PowerShell 3D)"]
-        Vercel --> Workbench["Workbench (57 Minggu, 38 Notebook, Workspace, SQL, Algoritma)"]
-        Vercel --> AuthUI["Autentikasi (/auth) & Pantauan Owner (/admin)"]
-        Vercel --> WASM["Fallback Instan Browser WASM (Pyodide Python + sql.js)"]
-        Vercel --> LB["Client Round Robin Load Balancer + Circuit Breaker"]
+    subgraph FrontendLayer["Frontend & Client Layer"]
+        Vercel --> Landing["Interactive 3D Hero + Scroll-Morphing Navbar + Full-Page ID/EN"]
+        Vercel --> Workbench["Workbench (57 Weeks, 45 Notebooks, Workspace, SQL, 13+ Competitions)"]
+        Vercel --> Engage["Daily Streaks, Badges, Interactive Global Rankings & Live Notifications"]
+        Vercel --> AuthUI["Auth (/auth), Profile & Avatar Settings (/settings), Admin Panel (/admin)"]
+        Vercel --> WASM["Client Fallback: Browser WASM (Pyodide Python + sql.js DDL/DML)"]
+        Vercel --> LB["Client Round-Robin Load Balancer + Circuit Breaker"]
     end
 
-    LB -->|"Prioritas 1: Saat Docker Nyala"| LocalDocker["Docker Lokal (FastAPI :8000 + GPU RTX 4050 + Parquet 1,74 Juta Baris)"]
-    LB -->|"Prioritas 2: Round Robin Node 1"| Node1["Railway Node 1: ds-backend (FastAPI + Kernel Pool + DuckDB)"]
-    LB -->|"Prioritas 2: Round Robin Node 2"| Node2["Railway Node 2: ds-backend-2 (FastAPI + Kernel Pool + DuckDB)"]
-    LB -->|"Prioritas 3: Saat Penuh / Offline"| WASM
+    LB -->|"Priority 1: Local Docker Active"| LocalDocker["Local Docker (FastAPI :8000 + NVIDIA RTX GPU)"]
+    LB -->|"Priority 2: Round-Robin Node 1"| Node1["Railway Node 1: ds-backend (FastAPI + Kernel + DuckDB + Auto-Scorer)"]
+    LB -->|"Priority 2: Round-Robin Node 2"| Node2["Railway Node 2: ds-backend-2 (FastAPI + Kernel + DuckDB + Auto-Scorer)"]
+    LB -->|"Priority 3: Offline / Peak Load"| WASM
 
-    Node1 --> PG[("Shared PostgreSQL di Railway (Users, Presence, Events, Chat Sessions)")]
+    Node1 --> PG[("Shared Railway PostgreSQL (Users + Avatars, Streaks, Hosted Competitions, Secret Solutions, Leaderboard, Announcements)")]
     Node2 --> PG
-    LocalDocker --> SQLiteLocal[("SQLite Lokal (app_progress.db & belajar.db)")]
+    LocalDocker --> SQLiteLocal[("Local SQLite (app_progress.db & belajar.db)")]
 
-    Vercel --> AIRouter["Router AI Gratis 5 Lapis (/api/ai/chat)"]
+    Vercel --> AIRouter["5-Layer AI Tutor Router (/api/ai/chat)"]
     Node1 --> AIRouter
     Node2 --> AIRouter
-    WABot["Bot WhatsApp 24/7 di Railway (Baileys v7 + Cron 07:00 WIB)"] --> AIRouter
-    WABot --> WAUser["WhatsApp Pengguna (Jadwal, Kuis, & Tanya AI)"]
+    WABot["24/7 WhatsApp Bot (Baileys v7 + 07:00 WIB Cron)"] --> AIRouter
+    WABot --> WAUser["User WhatsApp"]
 ```
 
-### 2. Arsitektur Frontend, Autentikasi, & Pemantauan Live Owner
-
-```mermaid
-flowchart LR
-    Browser["Browser Pengguna"] --> Shell["AppShell (Sticky Sidebar + Navbar Dinamis)"]
-    Shell -->|"Belum Login"| GuestBtn["Tombol Masuk (/auth) + Visitor ID Anonim"]
-    Shell -->|"Sudah Login"| MemberBtn["Navbar Statis Workspace (/workspace) + Token JWT"]
-    Shell -->|"Role = Owner"| OwnerBtn["Badge & Menu Pantauan Live Owner (/admin)"]
-
-    Shell --> Tracker["Activity Tracker (page_view + Heartbeat 35 dtk)"]
-    Tracker -->|"POST /api/auth/telemetry"| BackendAuth["FastAPI Auth & Telemetry Router"]
-    BackendAuth --> PGDB[("PostgreSQL: users, user_presence, user_events")]
-
-    OwnerBtn -->|"GET /api/auth/admin/overview (Auto Refresh 10 dtk)"| BackendAuth
-    BackendAuth -->|"Verifikasi Role Owner (401/403 untuk Non Owner)"| AdminDash["Dashboard Live: Online Now, Daftar User, Log Aktivitas, Top Pages"]
-
-    Browser --> ChatUI["AI Chat Panel (200 Sesi + Cross Tab Sync)"]
-    ChatUI --> LS["localStorage (Simpan Instan & Flush pagehide)"]
-    ChatUI -->|"PUT/GET /api/progress/chat-sessions (per user_id)"| PGDB
-```
-
-### 3. Arsitektur Router AI Tutor Gratis 5 Lapis Anti Macet
+### 2. Live Competition Hosting & Automated Scoring Flow
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Pengguna
-    participant UI as Chat UI (Web / WA Bot)
-    participant RAG as Local BM25 RAG (452+ Chunk)
-    participant L0 as Lapis 0: 6 Free API Keys (Opsional)
-    participant L1 as Lapis 1: OVHcloud (Round Robin 3 Model Cepat)
-    participant L2 as Lapis 2: Pollinations (4 Jalur Tanpa Kunci)
-    participant L3 as Lapis 3: Cross IP Cloud Hop (Node 1 & 2)
-    participant L4 as Lapis 4: Local RAG Synthesizer
+    actor Admin as Admin (Role: owner)
+    participant API as FastAPI Backend (RBAC)
+    participant DB as Shared PostgreSQL
+    actor Member as Participant
 
-    Pengguna->>UI: Kirim pertanyaan (Guide / Tulis Kode / Debug)
-    UI->>RAG: Cari 3 kutipan materi paling relevan
-    RAG-->>UI: Kembalikan konteks kurikulum lokal
-    UI->>L0: Cek kunci gratis (Groq / Cerebras / Gemini / dll)
-    alt Kunci Lapis 0 tersedia & sehat
-        L0-->>UI: Stream jawaban bersih (0,2 sampai 0,5 dtk)
-    else Lanjut ke Lapis 1 (Zero Key)
-        UI->>L1: Panggil model non reasoning (Llama 3.3 / Mistral / Qwen2.5)
-        alt OVHcloud OK
-            L1-->>UI: Stream jawaban (ThinkStreamFilter aktif)
-        else HTTP 429 (Short Circuit Instan)
-            UI->>L2: Rotasi 4 jalur Pollinations (stream -> fast -> direct)
+    Admin->>API: POST /api/competitions/admin/host (train, test, hidden solution.csv)
+    API->>API: Verify JWT + Owner Role + Solution Schema
+    API->>DB: Store metadata, public train/test blobs, private solution blob, & broadcast notification
+    API-->>Admin: 200 OK (Competition Live)
+
+    Member->>API: GET /api/competitions/catalog & GET /announcements
+    API->>DB: Fetch public catalog (excluding solution_blob) & latest alerts
+    API-->>Member: Render new competition card in /kasus & notification badge
+
+    Member->>API: GET /api/competitions/{id}/download/train & /test
+    API-->>Member: Stream train/test files (/download/solution blocked 404)
+
+    Member->>API: POST /api/competitions/{id}/submit (submission.csv + Bearer JWT)
+    API->>DB: Load private solution_blob internally for grading
+    API->>API: Compute metric (ROC AUC / Macro F1 / RMSE / RMSLE / LogLoss)
+    API->>DB: Persist score attributed to participant profile name
+    API-->>Member: Return verified score & updated Global Rankings
+```
+
+### 3. 5-Layer AI Tutor Failover Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Learner
+    participant UI as AI Tutor UI (Page / Floating / WA Bot)
+    participant RAG as Local BM25 RAG (470+ Chunks)
+    participant L0 as Layer 0: Optional Fast API Keys
+    participant L1 as Layer 1: Keyless Primary Models
+    participant L2 as Layer 2: Pollinations (4 Routes)
+    participant L3 as Layer 3: Cross-IP Cloud Hop
+    participant L4 as Layer 4: Local RAG Synthesizer
+
+    Learner->>UI: Submit question (Guide / Write Code / Debug)
+    UI->>RAG: Retrieve top-3 relevant curriculum excerpts
+    RAG-->>UI: Local curriculum context
+    UI->>L0: Check optional fast API key
+    alt Layer 0 available
+        L0-->>UI: Stream clean response
+    else Proceed to Layer 1
+        UI->>L1: Invoke primary model
+        alt Primary model OK
+            L1-->>UI: Stream clean response
+        else HTTP 429
+            UI->>L2: Rotate 4 Pollinations routes
             alt Pollinations OK
-                L2-->>UI: Kembalikan jawaban bersih
-            else Lompat Lintas IP Server
-                UI->>L3: Hop Round Robin ke IP Server Railway (kuota terpisah)
-                alt Cloud Hop OK
-                    L3-->>UI: Stream jawaban dari IP cadangan
-                else Semua server luar padat bersamaan
-                    UI->>L4: Sintesis jawaban langsung dari chunk RAG lokal
-                    L4-->>UI: Jawaban lokal (tidak pernah error buntu)
+                L2-->>UI: Clean text response
+            else Proceed to Layer 3
+                UI->>L3: Hop to alternate Railway node IP
+                alt Cloud hop OK
+                    L3-->>UI: Stream response
+                else All external providers congested
+                    UI->>L4: Synthesize grounded local RAG summary
+                    L4-->>UI: Local curriculum response
                 end
             end
         end
     end
-    UI-->>Pengguna: Tampilkan jawaban bersih & simpan ke sesi chat
+    UI-->>Learner: Render answer and persist chat session
 ```
 
-### 4. Arsitektur Keamanan 7 Lapis (Cloudflare Security Audit)
+### 4. 7-Layer Security Architecture
 
 ```mermaid
 flowchart LR
     Req["HTTP / WebSocket Request"] --> Hdr["1. HTTP Security Headers (HSTS, nosniff, X-Frame, Permissions)"]
-    Hdr --> CORS["2. CORS Whitelist Ketat (zaa-ds.vercel.app & localhost)"]
-    CORS --> RL["3. Per IP Sliding Window Rate Limiter + Uvicorn Concurrency Cap"]
-    RL --> AuthCheck["4. PBKDF2 SHA 256 (260k) + HMAC JWT & Owner Role Guard"]
-    AuthCheck --> RouteSplit{"Jenis Endpoint"}
+    Hdr --> CORS["2. Explicit CORS Origin Allowlist"]
+    CORS --> RL["3. Per-IP Sliding-Window Rate Limiter + Uvicorn Concurrency Cap"]
+    RL --> AuthCheck["4. PBKDF2-SHA256 + HMAC JWT + Live DB Owner RBAC"]
+    AuthCheck --> RouteSplit{"Endpoint Type"}
 
-    RouteSplit -->|"Python Kernel"| KGuard["5. Cloud Kernel Sandbox (Env Sanitized, Blokir OS/Subprocess, RLIMIT CPU/FSIZE, Anti OOM 4 Kernel)"]
-    RouteSplit -->|"SQL Studio"| SGuard["6. SQLite Read Only (?mode=ro) + DuckDB enable_external_access=false (Anti LFI)"]
-    RouteSplit -->|"Workspace & File"| FGuard["7. Path resolve() + is_relative_to() + Kuota 512 KB/file & 25 MB + Mermaid Strict XSS"]
+    RouteSplit -->|"Python Kernel"| KGuard["5. Cloud Kernel Sandbox (Env Sanitized, SSRF Guard, RLIMIT CPU/FSIZE)"]
+    RouteSplit -->|"SQL Studio"| SGuard["6. Read-Only SQLite + DuckDB External Access Off + Browser Sandbox"]
+    RouteSplit -->|"Workspace & Arena"| FGuard["7. Canonical Path Check + Secret Solution Isolation + Mermaid Strict XSS"]
 ```
 
-### Ringkasan Tech Stack Lengkap
+### Technology Stack
 
-| Lapisan | Teknologi & Komponen |
+| Layer | Technologies |
 |---|---|
-| **Frontend & UI** | Next.js 15 (App Router, SSG/SSR), React 19, TypeScript, Tailwind CSS, Three.js (3D PowerShell Hero), CodeMirror 6, Shiki, KaTeX, Mermaid (`strict`), Pyodide WASM, sql.js |
-| **Backend & Compute** | FastAPI (Python 3.13), Uvicorn (bounded concurrency), IPython / Jupyter Kernel Pool (WebSocket streaming & Variable Inspector), DuckDB OLAP, Polars, PyArrow, Scikit Learn, LightGBM, XGBoost, Pillow |
-| **Database & Storage** | Dual Driver: Shared **PostgreSQL** (`psycopg2`) pada klaster cloud Railway + **SQLite** lokal (`belajar.db`, `kaggle_lab.db`, `app_progress.db`), ditambah sinkronisasi `localStorage` lintas tab |
-| **AI & RAG Engine** | BM25 Full Knowledge RAG (452 sampai 906 chunk), Router AI 5 Lapis (6 penyedia Free Tier opsional + 17 model OVHcloud + 4 jalur Pollinations + Cross IP Hop + Local RAG Fallback), `ThinkStreamFilter` |
-| **DevOps, SEO, & Bot** | Vercel (`zaa-ds.vercel.app`, 143 URL dynamic `sitemap.xml`, JSON LD `@graph`), Railway (2 Node Round Robin + Postgres + Bot WA Baileys v7), GitHub Actions CI/CD, GHCR Docker Packages (`zaa-ds-*`) |
+| **Frontend** | Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, CodeMirror 6 (`@codemirror/autocomplete`, `@codemirror/lint`), Shiki, KaTeX, Mermaid (`strict`), Pyodide WASM, sql.js |
+| **Backend** | FastAPI (Python 3.13), Uvicorn, IPython Kernel Pool, DuckDB, Polars, PyArrow, Scikit-Learn, LightGBM, XGBoost, CatBoost, OpenCV, Scikit-Image, BeautifulSoup4 |
+| **Persistence** | Dual-driver shared **PostgreSQL** (`psycopg2`) on Railway + local **SQLite** (`belajar.db`, `kaggle_lab.db`, `app_progress.db`) + `localStorage` cache |
+| **AI & Translation** | BM25 Full-Knowledge RAG, 5-Layer AI Tutor Router, `ThinkStreamFilter`, batch `/api/translate` full-page bilingual engine |
+| **Infrastructure** | Vercel (`zaa-ds.vercel.app`), Railway (2-Node HA + PostgreSQL + Baileys v7 WA Bot), GitHub Actions CI/CD, GHCR Docker Packages |
 
 ---
 
-## Statistik Repositori Live (Auto Update)
+## Live Repository Statistics (Auto-Updating)
 
-Seluruh penghitung **Stars**, **Watchers**, **Forks**, dan grafik **Star History** di bawah ini diperbarui otomatis secara real time langsung dari GitHub setiap kali halaman dibuka.
+Stars, Watchers, Forks, and the Star History chart update live directly from GitHub on every page load.
 
 <div align="center">
 
@@ -479,7 +365,7 @@ Seluruh penghitung **Stars**, **Watchers**, **Forks**, dan grafik **Star History
 &nbsp;
 [![Live Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=social&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/forks)
 &nbsp;
-[![Last Commit](https://img.shields.io/github/last-commit/gauzamf22/ZAA-DS?style=flat-square&color=2f7d57&label=Update%20Terakhir&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/commits/main)
+[![Last Commit](https://img.shields.io/github/last-commit/gauzamf22/ZAA-DS?style=flat-square&color=2f7d57&label=Last%20Commit&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/commits/main)
 
 <br />
 
@@ -487,7 +373,7 @@ Seluruh penghitung **Stars**, **Watchers**, **Forks**, dan grafik **Star History
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://zaa-ds.vercel.app/api/github-stars-svg?theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://zaa-ds.vercel.app/api/github-stars-svg?theme=light" />
-    <img alt="ZAA'DS Live Star History Real Time" src="https://zaa-ds.vercel.app/api/github-stars-svg?theme=dark" width="100%" />
+    <img alt="ZAA'DS Live Star History" src="https://zaa-ds.vercel.app/api/github-stars-svg?theme=dark" width="100%" />
   </picture>
 </a>
 
@@ -495,11 +381,13 @@ Seluruh penghitung **Stars**, **Watchers**, **Forks**, dan grafik **Star History
 
 ---
 
-## Lisensi
+## Contributing and License
 
-Dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](LICENSE) untuk rincian lengkap.
+Contributions are welcome via Pull Request following [docs/BRANCHING.md](docs/BRANCHING.md). Before submitting a PR, verify that `node website/frontend/scripts/validate-content.mjs` and `pnpm run typecheck` pass with zero errors.
+
+Licensed under the **MIT License**. See [LICENSE](LICENSE) for full details.
 
 <div align="center">
   <br />
-  <sub>Dibangun dengan semangat open source oleh <strong>ZAA'DS</strong> • <em>From Beginner to Advanced</em></sub>
+  <sub><strong>ZAA'DS</strong> • <em>From Beginner to Advanced</em></sub>
 </div>

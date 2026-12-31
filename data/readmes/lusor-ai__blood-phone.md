@@ -23,14 +23,14 @@
 
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/lusor-ai/blood-phone) | 
-[English](https://zdoc.app/en/lusor-ai/blood-phone) | 
+**English** | 
 [Español](https://zdoc.app/es/lusor-ai/blood-phone) | 
 [Français](https://zdoc.app/fr/lusor-ai/blood-phone) | 
 [日本語](https://zdoc.app/ja/lusor-ai/blood-phone) | 
 [한국어](README.ko.md) | 
 [Português](https://zdoc.app/pt/lusor-ai/blood-phone) | 
 [Русский](https://zdoc.app/ru/lusor-ai/blood-phone) | 
-[中文](https://zdoc.app/zh/lusor-ai/blood-phone)
+[简体中文](README.zh-CN.md)
 
 ![blood-phone: control iPhone and Android phones from your terminal](.github/assets/blood-phone-hero.jpg)
 

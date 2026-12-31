@@ -111,8 +111,8 @@ a server address to a first useful session.
 
 The model needs the memory; the harness should not.
 
-- **On disk.** The 0.1.12 binary is 7,674,816 bytes on Apple silicon, 8,329,184 on aarch64 Linux, 8,790,448 on an Intel
-  Mac and 9,523,144 on x86_64 Linux. A release gate stops any of them at 10,000,000.
+- **On disk.** The 0.1.13 binary is 7,674,832 bytes on Apple silicon, 8,329,184 on aarch64 Linux, 8,798,720 on an Intel
+  Mac and 9,528,728 on x86_64 Linux. A release gate stops any of them at 10,000,000.
 - **Idle.** On an M4 Pro a waiting 0.1.6 chat holds 12.8 MB (2026-12-17). Eight other agent programs on the same machine
   held 69.6 to 559.6 MB on their first screens (2026-12-10; [`docs/compared.md`](docs/compared.md) has each with its
   version and conditions).
@@ -142,7 +142,7 @@ conditions, the failures by cause and the ideas that did not work are in
 
 ## Status
 
-The current release is 0.1.12. Before 1.0 a minor version may change the journal format, the bytes a request sends and
+The current release is 0.1.13. Before 1.0 a minor version may change the journal format, the bytes a request sends and
 the API of `tongs-core` ([`CHANGELOG.md`](CHANGELOG.md)); a session that used hooks does not open in 0.1.1 or earlier.
 
 tongs was run against `llama-server` at llama.cpp commit `59b7165` and `bloomery-serve` 0.4.6 on 2026-12-12, against
@@ -181,6 +181,7 @@ to report a vulnerability. An adversarial review of 0.1.0 found two problems, bo
 | the rules behind the system text, each with its evidence | [`docs/system-rules.md`](docs/system-rules.md) |
 | what is kept on disk | [`docs/sessions.md`](docs/sessions.md), [`SECURITY.md`](SECURITY.md) |
 | how it is designed, and the code rules | [`docs/design.md`](docs/design.md), [`docs/rust-quality.md`](docs/rust-quality.md), [`AGENTS.md`](AGENTS.md) |
+| checking every short order of events with no model | [`docs/explore.md`](docs/explore.md) |
 | size, optimization patterns and comparisons | [`docs/size.md`](docs/size.md), [`docs/optimization.md`](docs/optimization.md), [`docs/compared.md`](docs/compared.md) |
 | installing, releasing, what changed | [`docs/install.md`](docs/install.md), [`docs/releasing.md`](docs/releasing.md), [`CHANGELOG.md`](CHANGELOG.md) |
 | a night of benchmarks and what the scores hid (Korean) | [`docs/posts/2026-12-27-deepswe-night.ko.md`](docs/posts/2026-12-27-deepswe-night.ko.md) |

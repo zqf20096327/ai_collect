@@ -32,7 +32,7 @@ On Windows, use the [PowerShell installer](#quick-install).
 
 [Website](https://drsh.app/) · [Install](#quick-install) · [See a run](#what-a-run-looks-like) · [20-run fact-check test](https://drsh.app/examples/fact-check-test/) · [10-run default trial](https://drsh.app/examples/default-setup-trial/) · [Example report](https://drsh.app/examples/moe/) · [Use it from an agent](#use-it-from-an-agent) · [Documentation](#documentation)
 
-![How a run works: the question is planned into sub-topics, which you can refine, each a thread of pages read in parallel, with optional follow-up searches; the pages become claims, the fact-check marks each supported, partial or contradicted, and only supported claims back the Answer section of the cited report. Saved runs form a knowledge base: drsh kb check and kb search look through them, and --revisit has a new run try the pages you pick again, live](docs/images/pipeline.svg)
+![How a drsh deep research run works across terminal, browser, Pi, MCP and skill: four stages — Plan splits the question into 1–6 sub-topics you can clarify and refine, Research reads pages in parallel with up to 3 follow-ups and analyzes them to extract claims, a focal Fact-check gate marks claims supported, partial or contradicted so only supported claims back the cited Markdown, PDF and JSON Report, and saved runs loop back through drsh kb search offline and --revisit live page rereads](docs/images/pipeline.svg)
 
 - **Free by default.** It uses OpenRouter's free models and public web search
   out of the box, so a free OpenRouter key is all it needs.
@@ -61,6 +61,20 @@ and verify its checksum (`drsh update` installs newer ones). The Windows
 installer adds its folder to your user `PATH`; on Unix, `install.sh` leaves
 shell files alone unless you pass `DEEP_RESEARCH_MODIFY_PATH=1` (delete the
 `# Added by the drsh installer` block to undo).
+
+With a package manager:
+
+```sh
+brew install juanhuttemann/tap/drsh        # Homebrew, macOS and Linux
+# Debian, Ubuntu (arm64: drsh_linux_arm64.deb)
+curl -fLO https://github.com/juanhuttemann/deep-research/releases/latest/download/drsh_linux_amd64.deb && sudo dpkg -i drsh_linux_amd64.deb
+# Fedora, RHEL (arm64: drsh_linux_arm64.rpm)
+sudo dnf install https://github.com/juanhuttemann/deep-research/releases/latest/download/drsh_linux_amd64.rpm
+```
+
+`drsh update` leaves these to their package manager and prints the command
+that upgrades them. There is no apt or yum repository: install the newer file. For openSUSE see
+the [usage reference](https://drsh.app/docs/usage/#update).
 
 From source (Go 1.27+): `git clone https://github.com/juanhuttemann/deep-research.git && cd deep-research && make build`
 (builds `./drsh`). On Windows, the live terminal UI needs Windows 10+ in
@@ -260,6 +274,7 @@ drsh mcp                                  # serve research to an MCP client (Cla
 drsh --resume reports/<run>.partial.json  # continue an interrupted run (or --resume-latest)
 drsh view reports/<run>/<run>.json        # print a saved report, offline (also --latest)
 drsh audit reports/<run>/<run>.json       # inspect fact-check claims and quotes, offline
+drsh verify reports/<run>/<run>.json      # check its quotes again, offline (--live reads the pages again)
 drsh reshape reports/<run>/<run>.json --format brief  # rewrite a saved report in one call
 drsh export reports/<run>/<run>.json      # regenerate Markdown and PDF, offline
 drsh kb search "words"                    # search saved sources offline (kb check, kb list, kb show)
@@ -321,7 +336,8 @@ use in Pi, so drsh needs no model setup of its own:
 pi install npm:@juanhuttemann/pi-deep-research
 ```
 
-See the [Pi extension's README](integrations/pi/README.md).
+See the [Pi setup guide](https://drsh.app/docs/pi/) or the
+[Pi extension's README](integrations/pi/README.md).
 
 ## Configuration
 
@@ -342,6 +358,7 @@ Timeouts, retries, spending caps, concurrency and every variable are in the
 
 - [Install the drsh deep research CLI](https://drsh.app/docs/getting-started/)
 - [Deep research in Claude Code with drsh](https://drsh.app/docs/claude-code/)
+- [Deep research in Pi with drsh](https://drsh.app/docs/pi/)
 - [Run deep research with local models](https://drsh.app/docs/local-models/)
 - [Run deep research locally with Ollama](https://drsh.app/docs/ollama/)
 - [CLI usage: every command and flag](https://drsh.app/docs/usage/)

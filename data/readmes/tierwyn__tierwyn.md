@@ -22,30 +22,27 @@ npx tierwyn   # clone + guided setup; details in Install below
 
 ## What it does
 
-**Fifteen CLI agents behind one picker:** Claude Code, Codex, Cursor, Grok Build, Qwen Code, Kimi Code, OpenCode, Hermes, OpenClaw, KiloCode, Pi, GitHub Copilot, Antigravity, Kiro and DeepSeek, plus the Grok Bot desktop app. Each uses its own install and its own login.
+**Fourteen CLI agents behind one picker:** Claude Code, Codex, Grok Build, Qwen Code, Kimi Code, OpenCode, Hermes, OpenClaw, KiloCode, Pi, GitHub Copilot, Antigravity, Kiro and DeepSeek, plus the Grok Bot desktop app. Each uses its own install and its own login.
 
 - **Delegation you can watch:** agents spawn other agents (any CLI, any model); results come back into the parent conversation.
 - **Scheduled jobs:** interval and cron runs, multi-step plans, pipelines.
-- **Voice in and out:** dictation and text-to-speech (browser, Piper or Kokoro).
+- **Voice in and out:** dictation, text-to-speech (browser, Piper or Kokoro) and hands-free voice calls.
 - **Server-side plugins:** web search/scrape, image, audio and more, callable by agents; credentials stay in the server vault.
 - **Checkpoints and handoffs:** restore transcript and files per turn; resume past context limits.
 - **Git without a terminal:** stage, diff, commit, branch, stash and worktrees from the UI.
 - **Safe mode:** spawn approval and per-tool permission prompts for agents that support them.
 - **Remote hosts:** run agents on your other machines through `tierwyn node`.
-- **Super Agent (Overseer):** an optional, sandboxed read-only agent that watches the projects you grant it and proposes work as cards you approve. See [super-agent.md](docs/architecture/super-agent.md).
+- **Coordinator:** an optional, sandboxed agent that delegates work across your projects: it reads the ones you choose and starts work in them with your approval. See [super-agent.md](docs/architecture/super-agent.md).
+- **Assistants:** private agents in their own sealed folders, with network and project access you switch on. See [private-assistants.md](docs/architecture/private-assistants.md).
 - **From your phone:** installable PWA with push notifications.
 - Also: MCP servers, project memories, operator rules, a global task log, agent mesh messaging and a prompt collection.
 
 **Full feature map:** **[docs/capabilities.md](docs/capabilities.md)** · **All docs:** **[docs/README.md](docs/README.md)**
 
-<!-- MEDIA: additional screenshots. Uncomment when the PNGs exist in docs/media/.
 | | |
 |---|---|
-| ![Model picker listing many agent CLIs](docs/media/model-picker.png) | ![Agent Activity modal with a spawn tree](docs/media/agent-activity.png) |
-| **Many agents, one picker.** Claude Code, Codex, Cursor, Grok and more. | **Delegation.** Watch the spawn tree run across agents. |
-| ![Scheduled jobs panel](docs/media/schedules.png) | |
-| **Scheduled jobs.** Interval and cron runs. | |
--->
+| ![Agent Activity modal with a spawn tree](docs/media/agent-activity.png) | ![Scheduled jobs panel](docs/media/schedules.png) |
+| **Delegation.** Watch the spawn tree run across agents. | **Scheduled jobs.** Interval and cron runs. |
 
 | For | Not for |
 |---|---|
@@ -140,6 +137,9 @@ node -e "import('argon2').then(a => a.hash('YOUR_PASSWORD')).then(console.log)"
 
 npm run dev
 ```
+
+> [!NOTE]
+> With `AUTH_DISABLED=true` the dev web server listens on `127.0.0.1` only. To use it from another device, set the password variables instead. `TIERWYN_ALLOW_AUTH_DISABLED_NONLOCAL=1` serves it on the network with no password; only do that on a network you fully trust.
 
 | Service | URL |
 |---|---|

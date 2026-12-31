@@ -8,23 +8,23 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" title="许可证：Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2E7D32?style=flat-square"></a>
-  <a href="../../releases"><img alt="Version 2.8.1" title="最新发行版：v2.8.1" src="https://img.shields.io/badge/version-2.8.1-0A7EA4?style=flat-square"></a>
+  <a href="../../releases"><img alt="Version 2.8.2" title="最新发行版：v2.8.2" src="https://img.shields.io/badge/version-2.8.2-0A7EA4?style=flat-square"></a>
   <a href="#快速开始"><img alt="Platform: Windows / Linux" title="目标平台：Windows / Linux（Python 3.11+）" src="https://img.shields.io/badge/platform-Windows%20%2F%20Linux-C51A4A?style=flat-square"></a>
   <a href="#android-手机端"><img alt="Android 8+" title="Android 8.0+（arm64-v8a）" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
   <a href="#android-手机端"><img alt="HarmonyOS compatible" title="支持安装 APK 的 HarmonyOS（如 HarmonyOS 2/3/4）；HarmonyOS NEXT 不适用" src="https://img.shields.io/badge/HarmonyOS-%E5%85%BC%E5%AE%B9-0A59F7?style=flat-square"></a>
-  <a href="../../releases/download/mobile-0.2.28/ao-agent-0.2.28.apk"><img alt="Download Android APK" title="直接下载 Android 安装包 v0.2.28" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="../../releases/download/mobile-0.2.29/ao-agent-0.2.29.apk"><img alt="Download Android APK" title="直接下载 Android 安装包 v0.2.29" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
   <a href="app/core/harness_edge.py"><img alt="Harness: Ollama / OpenAI-compatible" title="模型：不绑定具体型号，本地 Ollama / 云端 OpenAI 兼容，向上兼容" src="https://img.shields.io/badge/harness-Ollama%20%2B%20OpenAI--compatible-4B67B4?style=flat-square"></a>
-  <a href="#设备控制协议mqtt"><img alt="Devices: MQTT · multi-device" title="设备：MQTT 多设备兼容（P4 平板 / 曼波小车 / 平衡小车为日常在用的参考实现）" src="https://img.shields.io/badge/devices-MQTT%20%C2%B7%20multi--device-660066?style=flat-square"></a>
+  <a href="#设备控制协议mqtt"><img alt="Devices: MQTT / HTTP · multi-device" title="设备：MQTT / 直连 HTTP 多设备兼容（P4 平板 / 曼波小车 / 平衡小车为日常在用的参考实现）" src="https://img.shields.io/badge/devices-MQTT%20%2F%20HTTP%20%C2%B7%20multi--device-660066?style=flat-square"></a>
   <a href="requirements.txt"><img alt="Dependencies: 5" title="第三方依赖：5 个（其余为标准库）" src="https://img.shields.io/badge/dependencies-5-lightgrey?style=flat-square"></a>
 </p>
 
 🔗 **仓库**：[GitHub](https://github.com/Ly-Systems-Lab/ao-agent) · [Gitee](https://gitee.com/LY115LY/ao-agent)
 
-📱 **手机安装**：只需下载 [`ao-agent-0.2.28.apk`](../../releases/download/mobile-0.2.28/ao-agent-0.2.28.apk)（Android 8+，约 19.6 MB）
+📱 **手机安装**：只需下载 [`ao-agent-0.2.29.apk`](../../releases/download/mobile-0.2.29/ao-agent-0.2.29.apk)（Android 8+，约 19.6 MB）
 
-> **AO Agent（啊噢）** 是住在你手机里的 **AI 伙伴**，内置的 AI 伙伴叫 **比特 BiTe**：偏向日常对话，有自己的人设与说话风格，会记住你告诉它的事（长期记忆），也能按需调用少量工具（联网搜索 / 看图 / 外置记忆 / 可选的画图 / 可选的设备控制 / 时间感知与安卓闹钟）；能通过终端、本机 Web 控制台或你常用的聊天平台陪你聊天，也支持通过 MQTT 接入你自己的端侧设备。
+> **AO Agent（啊噢）** 是住在你手机里的 **AI 伙伴**，内置的 AI 伙伴叫 **比特 BiTe**：偏向日常对话，有自己的人设与说话风格，会记住你告诉它的事（长期记忆），也能按需调用少量工具（联网搜索 / 看图 / 外置记忆 / 可选的画图 / 可选的设备控制 / 时间感知与安卓闹钟）；能通过终端、本机 Web 控制台或你常用的聊天平台陪你聊天，也支持通过 MQTT 或直连 HTTP 接入你自己的端侧设备。
 >
-> 它**轻量、可控、安全**：不直接操控手机，没有 shell、文件读写或编码工具；设备控制默认关闭，需要你自己配置 MQTT 并开启；时间感知默认开启，安卓闹钟/计时器仅在用户明确要求时调用系统时钟（设置必须显式触发；关闭只会打开系统时钟界面、由你手动关闭，也可以结合上下文理解“帮我关闭吧”）。一个核心（`app/core/edge_app.py`），三个入口：**终端 CLI**、**本机 Web 控制台** 与 **聊天平台桥（企业微信 / 飞书 / Slack）**。
+> 它**轻量、可控、安全**：不直接操控手机，没有 shell、文件读写或编码工具；设备控制默认关闭，需要你自己配置 MQTT 或直连 HTTP 并开启；时间感知默认开启，安卓闹钟/计时器仅在用户明确要求时调用系统时钟（设置必须显式触发；关闭只会打开系统时钟界面、由你手动关闭，也可以结合上下文理解“帮我关闭吧”）。一个核心（`app/core/edge_app.py`），三个入口：**终端 CLI**、**本机 Web 控制台** 与 **聊天平台桥（企业微信 / 飞书 / Slack）**。
 >
 > **模型自由**：不绑定具体型号或服务商——本地 Ollama（数据不出本机）、云端 OpenAI 兼容接口（如智谱 GLM、DeepSeek 等），也可以按需接入第三方中转站体验更多模型；第三方中转为非官方第三方服务，可用性、模型列表/质量、计费与隐私合规均以服务商为准，我们不提供任何担保（详见配置教程）。
 >
@@ -33,7 +33,7 @@
 > **模型选择小提示**：免费或轻量模型适合日常聊天与体验；遇到复杂数学推导、代码、长文分析或进阶学习内容时，回答质量取决于模型自身能力，建议按需切换到更强的高端模型（具体支持、额度与条款以服务商为准）。
 >
 > 它是**非工作向**的日常伙伴 —— 写代码、跑工程任务交给 Claude Code 与云端 AI；比特负责陪伴、闲聊与顺手的工具调用。
-> **不绑定设备、不绑定模型**：设备控制走通用的 MQTT 信封协议，接受任何按信封应答的可编程设备（参考实现见下文「设备控制协议」章节）；本地模型走 Ollama，云端走 OpenAI 兼容接口（可选）。参考配置 **`qwen3.5:9b-32k`（Q4_K_M 量化）在 RTX 4060 Laptop GPU（8GB 显存）上实测速度与效果稳定**；云端参考配置 **智谱 `glm-4-flash`**（免费 token，支持 function calling，实测稳定）。
+> **不绑定设备、不绑定模型**：设备控制走通用的 MQTT 或直连 HTTP 信封协议，接受任何按信封应答的可编程设备（参考实现见下文「设备控制协议」章节）；本地模型走 Ollama，云端走 OpenAI 兼容接口（可选）。参考配置 **`qwen3.5:9b-32k`（Q4_K_M 量化）在 RTX 4060 Laptop GPU（8GB 显存）上实测速度与效果稳定**；云端参考配置 **智谱 `glm-4-flash`**（免费 token，支持 function calling，实测稳定）。
 
 ---
 
@@ -54,7 +54,7 @@
 | 🎨 **图像生成（可选）** | **默认关闭**；开启 `CC_IMAGE_GEN=1` 并配置独立云端图像模型（OpenAI 兼容 `/images/generations`，参考阿里云百炼 `qwen-image-2.1-pro`）后，模型可按用户要求调用 `generate_image` 工具画图；图像后端与主模型、视觉识图互不影响（`/image` 查看 / 改模型 / 改默认尺寸，档案 `data/agent_image.json`）；默认每轮最多 2 张、超时 120s、本机 `data/generated/` 保留最近 100 张；Web/Android 气泡显示（点按查看大图并可保存到相册）、CLI 输出保存路径、企业微信通过现有长连接上传 media_id 发图、飞书上传拿 `image_key` 内嵌卡片显示；可与视觉识图组合，按参考图风格继续画图 |
 | 🕒 **时钟感知** | **默认开启**：每轮把分钟级当前时间（日期 / 星期 / 时区 / UTC 偏移）追加到最新用户消息尾部，系统提示词保持静态（不破坏前缀缓存）；历史与摘要中的时间视为过时。默认用设备本机时钟（Windows 用系统时间；安卓从手机系统时区读取，不靠 proot 默认时区）；需要秒级、跨时区或联网核对时调用 `get_current_time`（可按需做 NTP / HTTPS 时间校准，不修改系统时钟） |
 | ⏰ **安卓闹钟 / 计时器** | **仅安卓 App**；用户明确要求时调用 `set_alarm` / `set_timer` / `cancel_alarm`，通过系统时钟设置并带回执：支持“下一次响 / 每天 / 工作日 / 指定星期重复”的闹钟与“N 分钟后”计时器；优先无界面直设，无法确认时降级为打开时钟界面让用户保存；系统闹钟没有日期字段，指定“明天/后天”时若无法只设某一次会改用计时器（上限内）或明确提示，绝不把每周重复说成一次性；取消闹钟统一只打开系统时钟的闹钟界面，由用户手动关闭（系统不向第三方开放自动关闭已排定闹钟的稳定接口，各厂商行为不一）；关闭属于纯跳转，可结合紧邻上下文理解；比特会按台账指出自己设置的闹钟，并如实说明未代为关闭、不谎称已关闭或已删除；Windows / CLI / IM 端不暴露闹钟工具，跨设备控制走 AO 控制面 |
-| 🎮 **多设备控制** | 通过 MQTT 接入任意可联网、可编程的端侧设备（按信封应答即可），**不绑定具体设备**；**默认关闭**，填写 broker 配置并开启后才向模型暴露设备控制工具。参考实现与指令表见下文「设备控制协议」章节；MQTT 支持 TLS 双向证书 + 账号密码 |
+| 🎮 **多设备控制** | 通过 MQTT 或直连 HTTP（第二传输，点对点）接入任意可联网、可编程的端侧设备（按信封应答即可），**不绑定具体设备**；**默认关闭**，填写配置并开启对应开关后才向模型暴露设备控制工具。参考实现与指令表见下文「设备控制协议」章节；MQTT 支持 TLS 双向证书 + 账号密码；直连 HTTP 为局域网明文 HTTP + Bearer Token |
 | 🛡️ **设备控制护栏** | 「小车 / 车」等模糊指代会先反问；代码白名单校验设备与指令；模型口头声称完成却没调工具 ⇒ 强制重试，重试耗尽如实报错或转述反问，不伪造结果 |
 | ⏹ **随时可停** | 桥里 `/stop` 关闭在途 HTTP 连接让模型立即中止；CLI 里 Ctrl+C 中断；回执按实际结果措辞 |
 | 🪶 **轻量边界** | 工具按配置启用（长期记忆 / 可选联网搜索 / 可选外置记忆 / 视觉识图 / 可选图像生成 / 可选设备控制 / 时钟感知与安卓闹钟），**没有 shell、文件读写、编码工具**；`paho-mqtt` 只在设备指令真正执行时 import |
@@ -63,7 +63,7 @@
 
 - ✅ **住在你手机里的 AI 伙伴**：会聊天、有记忆、可调人格，模型可切换本地 Ollama、云端 OpenAI 兼容接口或第三方中转；人格、记忆、会话与配置保存在本机（使用云端模型时对话内容会发送给所选服务商）
 - ✅ **轻量工具调用 Agent**：固定的工具集（设备控制 / 长期记忆 / 可选联网搜索 / 可选外置记忆 / 视觉识图 / 可选图像生成 / 时钟感知与安卓闹钟），不碰 shell 与文件
-- ✅ **可扩展的设备控制**：任意可联网、可编程设备按 MQTT 信封接入；参考实现见协议章节（默认关闭）
+- ✅ **可扩展的设备控制**：任意可联网、可编程设备按 MQTT 或直连 HTTP 信封接入；参考实现见协议章节（默认关闭）
 - ❌ **不是工作向编码 Agent**：需要改代码、跑工程任务时，交给 Claude Code 或其他编程 Agent + 云端 AI 更合适
 
 ```
@@ -88,14 +88,9 @@
 ## 看看实际效果
 
 <p align="center">
-  <img src="assets/showcase/b01-web-cli.jpg" alt="Web 控制台（1M 上下文、看图识图与“啊噢”提示）与终端 CLI 实际对话截图" width="82%">
+  <img src="assets/showcase/b05-mobile-web.jpg" alt="手机端 Web 控制台 v2.8.2：看图生成结果、安卓闹钟、运行状态与直连 HTTP 配置" width="100%">
 </p>
-<p align="center"><sub>Web 控制台：云端 1M 上下文模型 · 看图识图 · 模型断连时的一句「啊噢！…」 · 终端 CLI：本地模型、长期记忆与设备控制护栏</sub></p>
-
-<p align="center">
-  <img src="assets/showcase/b02-mobile-web.jpg" alt="手机端 Web 控制台：对话 / 状态 / 配置三页" width="100%">
-</p>
-<p align="center"><sub>手机端 Web 控制台：对话 / 状态 / 配置 —— 云端模型 1M 上下文、自定义人格、长期记忆与工具一览</sub></p>
+<p align="center"><sub>手机端 Web 控制台（v2.8.2）：对话查看生成的图片 · 安卓闹钟（经系统时钟登记并带回执）· 运行状态（模型 / 人格 / 长期记忆与工具一览）· 配置页（设备控制 · 直连 HTTP 等）</sub></p>
 
 <p align="center">
   <img src="assets/showcase/b03-ragbox.jpg" alt="本地模型经 RAGBox 外置记忆检索作答：RAGBox 透明检索记录与手机端回答" width="100%">
@@ -107,12 +102,17 @@
 </p>
 <p align="center"><sub>移动端三个入口：飞书（人格与长期记忆）· Web 控制台（KaTeX 数学公式渲染）· 企业微信（设备控制：模糊「小车」先反问，确认后执行前进 / 转圈）</sub></p>
 
+<p align="center">
+  <img src="assets/showcase/b01-web-cli.jpg" alt="Web 控制台（1M 上下文、看图识图与“啊噢”提示）与终端 CLI 实际对话截图" width="82%">
+</p>
+<p align="center"><sub>Web 控制台：云端 1M 上下文模型 · 看图识图 · 模型断连时的一句「啊噢！…」 · 终端 CLI：本地模型、长期记忆与设备控制护栏</sub></p>
+
 ---
 
 ## Android 手机端
 
 <p align="center">
-  <a href="../../releases/download/mobile-0.2.28/ao-agent-0.2.28.apk"><img alt="下载 Android 安装包" title="直接下载 Android 安装包 v0.2.28" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="../../releases/download/mobile-0.2.29/ao-agent-0.2.29.apk"><img alt="下载 Android 安装包" title="直接下载 Android 安装包 v0.2.29" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
 </p>
 
 - **系统要求**：Android 8.0+（arm64-v8a）；支持安装 APK 的 HarmonyOS（如 HarmonyOS 2/3/4）也可使用，HarmonyOS NEXT 不适用。
@@ -133,7 +133,7 @@
 
 ## 快速开始
 
-**前置**：Python 3.11+（Windows / Linux 均可）、[Ollama](https://ollama.com/)、可选 MQTT broker（设备控制用）。
+**前置**：Python 3.11+（Windows / Linux 均可）、[Ollama](https://ollama.com/)、可选 MQTT broker（MQTT 设备控制用；直连 HTTP 设备控制不需要 broker）。
 云端模型和联网搜索都是**可选配置**，不配置也能离线使用本地模型与设备控制。
 
 ```bash
@@ -279,6 +279,15 @@ cp ENV_SKELETON.txt .env
 | `CC_MQTT_CA` / `CC_MQTT_CERT` / `CC_MQTT_KEY` | 空 | 启用 TLS 双向认证（TLS 1.2+，校验证书与主机名）；三份都要给，缺一报错；相对路径按仓库根解析 |
 | `CC_TIMEOUT_SEC` | `600` | 单轮请求总超时（秒） |
 
+**设备控制 · 直连 HTTP**
+
+| 环境变量 | 默认值 | 说明 |
+|---|---|---|
+| `CC_HTTP_CONTROL` | `0` | 直连 HTTP 设备控制开关（默认关闭；与 MQTT 开关并列，任一打开即向模型暴露 `device_control`） |
+| `CC_HTTP_URL` | 空 | 设备直连 HTTP 控制服务地址（如 `http://192.0.2.10:8080`；只填 IP / 主机名时默认补 `http://` 与 `:8080`） |
+| `CC_HTTP_TOKEN` | 空 | 设备上配置的 HTTP 访问 Token（Bearer；可见 ASCII，1~63 位；只放 `.env`，不进日志） |
+| `CC_HTTP_ACK_TIMEOUT` | `10` | 发指令后等设备回执的秒数（建议 ≥ 6，设备同步等待上限约 5 秒） |
+
 > 模型选择**不绑定具体型号**：本地模型只需通过 Ollama 提供工具调用（tools）能力，云端模型需支持 function calling；比 `qwen3.5:9b-32k` 更强的本地模型同样能跑、效果还可能更好（取决于模型自身能力）。参考配置 `qwen3.5:9b-32k`（Q4_K_M 量化）在 RTX 4060 Laptop GPU（8GB 显存）上的实测稳定，不是上限。
 > ⚠️ 云端模型意味着对话会发送给第三方服务：默认只用本地模型，云端需要显式配置。
 > ⚠️ AO Agent 没有逐动作审批弹卡（工具集固定：设备控制 / 长期记忆 / 联网搜索 / 外置记忆 / 视觉识图 / 图像生成 / 时钟与安卓闹钟；设 `CC_APPROVAL=1` 不会弹卡）；它的 HITL 边界体现在：**设备指令集需由你提前配置好** + 代码白名单硬约束，不允许 AI 直接做语义 GPIO 控制。
@@ -376,6 +385,17 @@ cp ENV_SKELETON.txt .env
 
 ---
 
+## 设备控制协议（直连 HTTP）
+
+与 MQTT 并列的**第二传输**：比特直接 `POST http://<设备IP>:8080/api/control`（`Authorization: Bearer <token>`，命令信封 `{v,id,cmd,arg}` 与回执形状都与 MQTT 相同）—— 不依赖 MQTT broker，适合无 broker / 简单部署 / 局域网内点到点控制；**仅受信局域网、明文 HTTP、共享 Token**，请勿做端口转发或暴露公网。契约（端点、状态码、幂等、已知限制）见数据面 Edge-Hub 仓的 [`docs/HTTP-DIRECT-CONTRACT.md`](https://github.com/Ly-Systems-Lab/Agent-Ops-Edge-Hub/blob/main/docs/HTTP-DIRECT-CONTRACT.md)。
+
+- **默认关闭**：Web 配置页「设备控制 · 直连 HTTP」填设备地址与访问 Token 并打开「启用设备控制（直连 HTTP）」，或手动配置 `CC_HTTP_CONTROL=1`；端侧设备必须已开启对应的直连 HTTP 控制服务（并配好同一 Token）。
+- **两个开关都打开时 HTTP 优先**：参考实现 P4 走直连 HTTP，其余设备走 MQTT；直连 HTTP 失败**不**回落 MQTT（避免同一条命令被执行两遍）。只开 MQTT 走 MQTT；只开直连 HTTP 则命令发到配置的直连端点。
+- **判成功**看 `HTTP 200 && 回执.ok == true`；设备回 `ok:false` 或 HTTP 层错误（401 Token 不一致、503 未开启 / 临时资源不足、504 设备等待执行超时等）都以中文错误如实返回；异步已受理（202）会按契约轮询结果。
+- 设备地址与 Token 都只从 `.env` / Web 配置页读取，不进仓库、不进日志；直连请求绕过系统代理。
+
+---
+
 ## 设计边界与安全说明
 
 - 🔒 **无 shell / 文件读写 / 编码工具**：这些交给 Claude Code / Codex 等通用编码 harness。不进 AO Agent 的工具集，安全隔离，收缩攻击面，移除高危能力入口。
@@ -430,7 +450,8 @@ v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开�
 | [`app/cli.py`](app/cli.py) | 轻量终端 CLI（REPL / `-p` 单次 / Ctrl+C 中断 / `logs/cli.log`） |
 | [`app/bridge.py`](app/bridge.py) | 聊天平台入口与装配（企微 / 飞书 / Slack） |
 | [`app/core/edge_app.py`](app/core/edge_app.py) | AO Agent 共享装配层（CLI 与桥共用同一套核心） |
-| [`app/core/harness_edge.py`](app/core/harness_edge.py) | 公共 `EdgeRunner`：工具循环、上下文预算 / 摘要、设备控制白名单与护栏、MQTT（含 TLS） |
+| [`app/core/harness_edge.py`](app/core/harness_edge.py) | 公共 `EdgeRunner`：工具循环、上下文预算 / 摘要、设备控制白名单与护栏、MQTT（含 TLS）与直连 HTTP 调度 |
+| [`app/core/device_http.py`](app/core/device_http.py) | 直连 HTTP 第二传输客户端（`POST /api/control`、Bearer Token、200 终态 / 202 轮询、中文错误映射） |
 | [`app/core/harness_ollama.py`](app/core/harness_ollama.py) | Ollama 本地主线适配（`/api/chat`、`/no_think`、截断重试） |
 | [`app/core/harness_openai.py`](app/core/harness_openai.py) | 云端 OpenAI 兼容副线适配（`/chat/completions`） |
 | [`app/core/agent_models.py`](app/core/agent_models.py) | 模型档案单真源 + `/model` + 切换前探测 + 模型列表探测（OpenAI 兼容 `/models` / Ollama `/api/tags`） |
@@ -504,6 +525,7 @@ v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开�
 - **v2.7.7**：项目更名为 **AO Agent**（仓库 `ao-agent`，中文「啊噢」），AI 伙伴保留为 **比特 BiTe**；同步更新仓库与下载链接、Web 控制台标题与页脚、默认 / 温柔人格称呼、移动端更新清单与 Android 安装包（v0.2.11 / versionCode 23）。
 - **v2.7.8**：Web 配置向导新增「配置教程」入口与弹窗（以智谱大模型 / 博查联网搜索为例，含操作步骤与示意图，官网链接可直接跳转系统浏览器）；配置分组「云端大模型」更名为「主力大模型」、「默认模型」改为「模型来源」，相关说明与校验提示同步更新；移动端更新清单与 Android 安装包更新为 v0.2.13（versionCode 25）。
 - **v2.7.9**：Web 配置页「模型名称」旁新增「获取模型列表」按钮，通过 API 地址自动探测可用模型（OpenAI 兼容 `GET /models`、Ollama `/api/tags`；兼容多种返回字段，自动排序去重，已保存的 API Key 可直接复用，接口不支持或未覆盖的模型仍可手动输入）；配置页新增 FreeModel / FaroAPI 第三方中转模板（标明非官方、不担保）与配置教程「三、第三方中转站」章节（含步骤、两张脱敏示意图与邀请链接说明）；模型名称与上下文窗口补充提示（列表不一定齐全可手动填写、上下文窗口如支持 1M 可填 1000000）；修复手机端长回答（表格 / 代码 / 超宽行内公式等）撑破气泡导致右侧被裁切的问题（宽度锁定 + 超宽行内公式横向滚动）；主力大模型说明补充免费/轻量模型与高端模型选择提示；移动端更新清单与 Android 安装包更新为 v0.2.17（versionCode 29）。
+- **v2.8.2**：新增设备控制「直连 HTTP」第二传输（独立于 MQTT，默认关闭）：在 Web 配置页「设备控制 · 直连 HTTP」分区填写设备地址与访问 Token 并打开开关（或配置 `CC_HTTP_CONTROL` / `CC_HTTP_URL` / `CC_HTTP_TOKEN` / `CC_HTTP_ACK_TIMEOUT`）后，`device_control` 可直接向局域网设备 `POST /api/control`（`Authorization: Bearer <token>`，命令信封与回执形状与 MQTT 相同）；支持 200 终态回执与 202 受理后轮询结果，400 / 401 / 413 / 503 / 504 均以中文错误如实返回，请求绕过系统代理、Token 不进日志与报错；与 MQTT 开关同时打开时 HTTP 优先且失败不回落（避免重复执行），只开其中一个则走对应传输；仅用于受信局域网（明文 HTTP + 共享 Token）；移动端更新清单与 Android 安装包更新为 v0.2.29（versionCode 41，内置直连 HTTP 设备控制配置与运行时）。
 - **v2.8.1**：新增时钟感知与安卓闹钟/计时器：**时钟感知默认开启**，每轮把分钟级当前时间（日期 / 星期 / 时区 / UTC 偏移）追加到最新用户消息副本尾部（系统提示保持静态、不写入历史与摘要，历史时间视为过时）；新增 `get_current_time` 工具（秒级 / 跨时区 / 按需联网校准，不修改系统时钟）；Android 端新增 `set_alarm` / `set_timer` / `cancel_alarm` 工具，通过系统时钟设置“下一次响 / 每天 / 工作日 / 指定星期重复”闹钟与“N 分钟后”计时器，优先无界面直设并带回执、无法确认时降级打开时钟界面由用户保存，一次性日期按计时器上限或明确拒绝（不把每周重复误报成一次性）；取消闹钟统一只打开系统时钟闹钟界面（`ACTION_SHOW_ALARMS`）由用户手动关闭，不自动关闭、不核对、不谎称已关闭，只按台账指出比特设置的闹钟（纯跳转，可结合上下文理解“帮我关闭吧”）；联网搜索放宽为模型不知道 / 不确定 / 需要分析现实问题时可主动调用，不必等用户明确说“搜索”；新增 `tzdata` 依赖（Windows 时区数据）；移动端更新清单与 Android 安装包更新为 v0.2.28（versionCode 40，内置时钟与闹钟能力）。
 - **v2.8.0**：新增可选图像生成层：默认关闭，开启 `CC_IMAGE_GEN=1` 并配置独立云端 OpenAI 兼容 `/images/generations` 后端后暴露 `generate_image` 工具（支持 `b64_json` / 临时 `url` 响应、公网下载校验、图片魔数校验、本机 `data/generated/` 随机文件名落盘与保留张数清理、独立 API Key、每轮最多 2 张 / 超时 120s 默认额度、`/image` 档案与尺寸切换）；Web/Android 对话气泡显示生成图片，点按可查看大图并保存到相册/本地（Android 10+ 写入系统相册，Android 9 首次保存请求存储权限）；CLI 输出图片保存路径；企业微信通过现有长连接分片上传 media_id 发图（≤2 MB，超限如实提示），飞书上传拿 `image_key` 内嵌卡片显示，Slack 明确提示暂不支持；Web 配置页新增「图像生成（可选）」分组与阿里云百炼模板（百炼 API 地址每人不同，模板只填模型名并从控制台复制专属地址）；可与视觉识图组合实现看图后按风格再画；移动端更新清单与 Android 安装包更新为 v0.2.22（versionCode 34，含图片查看器与保存到相册）。
 

@@ -8,8 +8,6 @@
 
 Run text embeddings and reranking on your own server with EmbedCrate. Powered by [Hugging Face Text Embeddings Inference (TEI)](https://github.com/huggingface/text-embeddings-inference), it provides an OpenAI-compatible `/v1/embeddings` API and an optional `/rerank` endpoint, with configurable models and persistent caching.
 
-> Previously known as `docker-embeddings`, maintained by [hwdsl2](https://github.com/hwdsl2). The Docker image name remains `hwdsl2/embeddings-server`.
-
 **Features:**
 
 - **OpenAI-compatible API:** `POST /v1/embeddings` for embedding requests from compatible OpenAI SDKs and apps.
@@ -20,7 +18,7 @@ Run text embeddings and reranking on your own server with EmbedCrate. Powered by
 - **Offline operation:** run without internet access using pre-cached models (`EMBED_LOCAL_ONLY`).
 - **Automated builds:** images are automatically built and published through [GitHub Actions](https://github.com/hwdsl2/embedcrate/actions).
 
-Also available as part of the [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack), which deploys a complete self-hosted AI stack with a single command.
+**Also available:** [ParseCrate](https://github.com/hwdsl2/parsecrate) for document conversion, [InferCrate](https://github.com/hwdsl2/infercrate) for local language models, and [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack) for document Q&A.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** shows how to configure this service and connect it to other self-hosted AI tools. **Ebook now $0.99** on [Kindle](https://books2read.com/aiguide?store=amazon) and [Google Play](https://books2read.com/aiguide?store=google) · [Paperback](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 
@@ -616,7 +614,7 @@ Your downloaded models are preserved in the `embeddings-data` volume.
 
 ## Using with other AI services
 
-Embeddings can be used as the embedding service in a broader self-hosted AI setup.
+EmbedCrate can be used as the embedding service in a broader self-hosted AI setup.
 
 For full and lightweight Docker Compose stacks, manual `docker run` examples, and voice/RAG/MCP pipeline examples with SpeakCrate, EmbedCrate, GatewayCrate, InferCrate, ParseCrate, and UplinkCrate, see [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack).
 

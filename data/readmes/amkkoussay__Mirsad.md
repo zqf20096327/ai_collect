@@ -92,7 +92,7 @@ memory** they can read and write: Claude, ChatGPT, or any MCP client.
 - **Arabic + English name resolution** — normalization and entity aliases,
   so a fact stored under one spelling is found when an agent searches the other.
 - **Zero LLM in the write path** — deterministic storage on a single
-  SQLite file; runs anywhere, even on a phone via Termux.
+  SQLite file; runs anywhere Python does. (Plain Termux on Android currently fails building the pydantic-core dependency — use a Debian environment inside Termux, or run it on a computer and connect remotely.)
 
 ### Official MCP Registry
 
@@ -163,7 +163,7 @@ We reviewed Graphiti, Cognee, Mem0, Letta, graph-agent-memory and Memori. The co
 | A Markdown mirror you can review and version with git | Letta / Basic Memory | `export` generates a complete readable log |
 | Reasoning memory as a first-class layer | graph-agent-memory | **The decision is one unit**: decision, reasons, evidence, rejected alternatives, affected files, outcomes, with a supersedes chain |
 
-The biggest practical difference: **one SQLite file, zero external services, zero API keys** — it runs on any device, even your phone via Termux.
+The biggest practical difference: **one SQLite file, zero external services, zero API keys** — it runs on any device with Python. (Plain Termux on Android currently fails building pydantic-core; a Debian environment inside Termux is the workaround.)
 
 
 ## Screenshots
@@ -273,8 +273,7 @@ MIRSAD_TRANSPORT=streamable-http MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsa
 
 ### Tools: core first, advanced when you need them
 
-Nineteen MCP tools on `main` (the published PyPI release may expose
-fewer — see the quickstart note). Start with the core set; everything
+Nineteen MCP tools in 0.4.0. Start with the core set; everything
 else is there when a workflow actually needs it.
 
 **Core** — the everyday loop:
@@ -321,7 +320,7 @@ Run the local server, then open **http://127.0.0.1:8765/** in your browser: a li
 - **Claude (phone and web):** supports remote MCP connectors on **all plans** (free: one connector) with read **and write** tools. Add the server from claude.ai, Settings, Connectors, and it works inside phone conversations (the connection comes from Anthropic's cloud).
 - **ChatGPT:** adding a custom server is **web only**, then it works on the phone. But on individual plans (Pro) access is **read only** — it reads the shared memory and cannot write to it; writing via MCP is reserved for Business/Enterprise/Edu plans. (Plus: not precisely verified from an OpenAI source.)
 - **An unavoidable technical condition:** the server must be on a **public HTTPS URL** for both apps to reach it (localhost is not enough). Hosting options: a secure tunnel (such as Cloudflare Tunnel) from your device, a free cloud service, or a cheap VPS — the decision and the next step are yours (they need your account).
-- **Two honest warnings:** (1) memory via MCP is "on demand" — the assistant calls the tools during the conversation when it decides to or when you ask; it is not a live mirror capturing everything automatically. (2) the writer identity (`agent`) in this version is declared by the client itself; in a production version it must come from sign-in (OAuth) so one agent cannot impersonate another.
+- **Two honest warnings:** (1) memory via MCP is "on demand" — the assistant calls the tools during the conversation when it decides to or when you ask; it is not a live mirror capturing everything automatically. (2) with a single shared token, the writer identity (`agent`) is declared by the client itself; per-agent tokens (below) bind identity to authentication so one agent cannot impersonate another. Full OAuth is still on the roadmap.
 - **HTTP token protection:** when exposing the server beyond the local device, set `MIRSAD_TOKEN`; then every route (the MCP endpoint, the map and `/graph`) requires an `Authorization: Bearer <token>` header (the map accepts `?token=` once and exchanges it for a session cookie) — except the `/health` liveness probe, which stays open so a monitor needs no secret and still learns nothing about your memory. Better, give each agent its own token so authorship comes from authentication, not from the name a caller claims: `python -m mirsad.cli token new claude`, then `MIRSAD_AGENT_TOKENS=claude:<token>:write,reader:<token>:read` (scopes read/write/owner; a write claiming another seat's name is rejected). A seat can be confined to subject namespaces with an `@ns+ns` suffix (`write@project-x`) — the server enforces it on reads and writes. If per-agent tokens are set, the legacy `MIRSAD_TOKEN` is rejected; remove it. The database file is kept at mode `0600` on Unix. The server warns when binding to a non-local address without a token. A secret URL alone is not authentication. Details in SECURITY.md.
 - **Resolving conflicts (owner only):** agents can list disagreements (`open_conflicts`) but there is deliberately no resolve tool over MCP — an agent can never settle a disagreement itself, or fabricate your ruling. You rule from the command line: `python -m mirsad.cli --db ~/mirsad.db conflicts`, then `python -m mirsad.cli --db ~/mirsad.db resolve <id> --winner challenger --resolution "..."` (`--winner standing` keeps the value current at ruling time). The output shows the value that was current when you ruled and every fact the ruling closed.
 - **Deleting data (owner only):** there is deliberately no delete tool over MCP — an agent can never wipe the memory. The owner, from the command line: `python -m mirsad.cli --db ~/mirsad.db purge --term school` (preview counts only), then add `--yes` for actual deletion including history, episodes and the search index.

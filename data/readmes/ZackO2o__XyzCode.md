@@ -209,7 +209,7 @@ Grab the native package for your OS from [**GitHub Releases**](https://github.co
 git clone https://github.com/ZackO2o/XyzCode.git
 cd XyzCode
 
-# Run all 94 workspace unit & live E2E tests (zero warnings)
+# Run all 96 workspace unit & live E2E tests (zero warnings)
 RUSTFLAGS="-D warnings" cargo test --workspace
 
 # Build optimized LTO native binaries (~9.5 MB GUI + ~5.8 MB CLI)
@@ -228,6 +228,37 @@ See [BUILDING.md](./BUILDING.md) for per-OS native packaging (`package-windows.p
 | `Ctrl/Cmd + J` | Switch Left Pane: Chat ↔ Native Block Terminal |
 | `J / K / D / Y / R` | Focus Cockpit Keyboard Approval: Navigate · Expand Diff · Approve · Rework |
 | `Esc` | Layered dismiss (Modal → Popover → Safely stop live generation) |
+
+---
+
+## 🤝 Collaborators & Contributors
+
+XyzCode is built in the open — PRs, issues, and ideas are always welcome!
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/ZackO2o">
+        <img src="https://github.com/ZackO2o.png?size=72" width="72" height="72" alt="ZackO2o" /><br />
+        <sub><b>ZackO2o</b></sub>
+      </a><br />
+      <sub>Creator &amp; Maintainer</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/5JXZY">
+        <img src="https://github.com/5JXZY.png?size=72" width="72" height="72" alt="5JXZY" /><br />
+        <sub><b>5JXZY</b></sub>
+      </a><br />
+      <sub>Collaborator · <code>agy</code> CLI Driver</sub>
+    </td>
+  </tr>
+</table>
+
+<a href="https://github.com/ZackO2o/XyzCode/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=ZackO2o/XyzCode" alt="XyzCode Contributors" />
+</a>
+
+Want to build together? Open an [Issue](https://github.com/ZackO2o/XyzCode/issues) or submit a [Pull Request](https://github.com/ZackO2o/XyzCode/pulls) — every clean PR is reviewed quickly!
 
 ---
 

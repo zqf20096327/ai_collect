@@ -225,9 +225,6 @@ ai-avatar-system/
 │   └── store/                  # Zustand global state
 ├── nginx/
 │   └── nginx.conf              # Reverse proxy (HTTP → backend/frontend, WebSocket)
-├── infrastructure/
-│   ├── main.tf                 # AWS Terraform (ECS, RDS, ElastiCache, S3, CloudFront)
-│   └── variables.tf
 ├── scripts/
 │   ├── generate_secrets.sh     # Fill in the signing keys in .env / .env.prod
 │   ├── seed_demo.py            # Create three demo avatars
@@ -238,7 +235,6 @@ ai-avatar-system/
 ├── docker-compose.gpu.yml      # Development on an NVIDIA GPU (optional)
 ├── docker-compose.prod.yml     # Production additions (GPU, model + upload mounts, logging)
 ├── start.sh                    # One-command local start (./start.sh --help)
-├── deploy.sh                   # ECR push + Terraform deploy (ECS path)
 ├── .env.example                # Development env template
 └── .env.prod.example           # Production env template
 ```
@@ -521,17 +517,6 @@ print('VRAM:', round(torch.cuda.get_device_properties(0).total_memory/1024**3,1)
 docker exec avatar-backend nvidia-smi
 ```
 
-### AWS Terraform (ECS Path)
-
-For a fully managed ECS deployment with RDS + ElastiCache + CloudFront:
-
-```bash
-cd infrastructure
-terraform init
-terraform apply -var="environment=production"
-bash deploy.sh production
-```
-
 ---
 
 ## 🎛️ Avatar Engines
@@ -544,7 +529,43 @@ stays installed whatever else you add; any engine failure falls back to
 |---|---|---|---|
 | `simple` | none | instant | CPU hosts, no lip-sync |
 | `musetalk` | 16–24 GB | ~30 FPS | **default** — live conversation |
+| `flashhead` | ~9 GB, NVIDIA only | 96 FPS on an RTX 4090 (upstream's figure) | live conversation with head movement; check the licence |
 | `liveavatar` | **48 GB** (FP8) / 80 GB | minutes per turn | offline renders where fidelity beats latency |
+
+### FlashHead (optional)
+
+[SoulX-FlashHead](https://github.com/Soul-AILab/SoulX-FlashHead) Lite generates
+the whole picture from one photo, so the head moves and not only the mouth.
+
+```bash
+bash scripts/setup_flashhead.sh     # checks the GPU first, then ~8 GB of weights
+# then in .env:
+AVATAR_ENGINE=flashhead
+```
+
+In Docker, run the setup inside the backend container instead, then restart it:
+
+```bash
+docker compose exec -T -e BACKEND_DIR=/app backend bash -s < scripts/setup_flashhead.sh
+```
+
+Before you choose it:
+
+- **Licence.** FlashHead is Apache-2.0, but the Lite model decodes with the
+  LTX-Video 0.9 VAE, whose own licence appears to allow research use only
+  ([open question upstream](https://github.com/Soul-AILab/SoulX-FlashHead/issues/88)).
+  Settle that before any commercial use.
+- **Not yet run on a GPU in this project.** The integration is tested with
+  FlashHead's real code and small random weights, which says nothing about
+  picture quality or speed. After the first reply, `/health` → `lipsync_fps`
+  has to stay above 25 for live conversation.
+- **Each sentence starts from the photo.** The head moves while speaking and
+  returns to the photo's pose for the next sentence, which can show as a jump.
+- **The first start takes minutes**, while the models compile.
+- `FACE_RESTORE` has no effect on it.
+
+It has its own Python environment (torch 2.7; MuseTalk needs 2.2), so installing
+it leaves the default engine alone.
 
 ### LiveAvatar (optional)
 
@@ -945,7 +966,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_BASE_URL=                  # e.g. http://localhost:11434/v1 for Ollama / vLLM / LM Studio
 
 # Avatar engine
-AVATAR_ENGINE=musetalk            # musetalk (default) | liveavatar (48GB+) | simple (CPU)
+AVATAR_ENGINE=musetalk            # musetalk (default) | flashhead | liveavatar (48GB+) | simple (CPU)
 MUSETALK_PATH=models/MuseTalk
 
 # TTS — automatic fallback chain: chatterbox → edge-tts → gtts

@@ -1,5 +1,7 @@
 # 学习通 CLI + Skill — AI Agent 的超星/学习通工具包
 
+> 🌐 **在线 Web 控制台（免部署直达）**：[`https://shiyehub.studio/xuexitong/`](https://shiyehub.studio/xuexitong/)（短域：[`https://xuexitong.shiyehub.studio`](https://xuexitong.shiyehub.studio)）
+
 同一个仓库、同一套红线，两种形态：
 
 - **CLI（`cli-xuexitong`）** — 确定性接口：查课程、查作业、看截止、读题目、导出待办。一条命令出结构化 JSON，不用浏览器、不会因为改版点空。
@@ -38,10 +40,11 @@ cli-xuexitong work export --all               # 导出 markdown 待办
 
 `--json` 输出 `{"ok": true, "data": ...}`，进度走 stderr，适合 agent 直接解析；无子命令进 REPL（带补全和历史）。
 
-**三种用法怎么选**：
+**四种用法怎么选**：
 
 | 场景 | 用什么 |
 |---|---|
+| 不想装命令行 / 手机或电脑浏览器即开即用（作业雷达、网课刷课、10 秒定时签到） | **在线 Web 控制台**（[AutoXuexitong](https://shiyehub.studio/xuexitong/)） |
 | 查课、查作业、看截止、导出待办、读题目 | **CLI**（最快、最稳、可脚本化） |
 | 暂存答案、上传附件、下载课件、签到 | **浏览器技能**（本仓库 `skills/xuexitong/`） |
 | 把学习通接进 Claude Desktop 这类只认 MCP 的客户端 | [chaoxing-mcp](https://github.com/Han-maker-wp/chaoxing-mcp) |
@@ -56,6 +59,20 @@ CLI 是**纯只读**的：没有提交、没有暂存、没有签到。写入类
 如果只想要**秒查作业 / 盯截止日期**，连浏览器都不用开——配套的 [chaoxing-mcp](https://github.com/Han-maker-wp/chaoxing-mcp) 把学习通直接接进 AI 助手（标准 MCP 协议）：登录加密已逆向、cookie 持久化不掉线、查一次作业 0.3 秒。
 
 **分工**：本 skill 负责完整流程（AI 作答、上传附件、暂存草稿），MCP 负责高频只读查询。"查作业"类请求优先走 MCP，其他操作照常走本 skill。
+
+---
+
+## 🌐 在线 Web 控制台：AutoXuexitong
+
+> **在线控制台（HTTPS）**：[`https://shiyehub.studio/xuexitong/`](https://shiyehub.studio/xuexitong/)（短域直达：[`https://xuexitong.shiyehub.studio`](https://xuexitong.shiyehub.studio)）
+> **账号互通**：与 [`Unipus Studio`（U校园控制台）](https://shiyehub.studio/unipus/) 共享 **ShiyeHub 统一通行证**（SSO 单点登录，已登录 U校园 的浏览器打开即用）。
+
+不想在本地配置 CLI / Skill / MCP，或者想随时用手机浏览器管理学习通？可以直接使用在线托管的 **AutoXuexitong** 控制台：
+
+- 🛡️ **零账密落盘（纯内存临时会话）**：推荐 **学习通 APP 官方二维码扫码直连**（服务器全程零接触密码）；手机号登录仅在内存局部变量完成鉴权并立即抹除明文，绝不写入数据库、文件或日志，随时可一键彻底销毁会话；
+- 📋 **作业优先级雷达**：自动补齐课程签名并并发扫描全部课程作业，严格遵循三级置顶：**① 快截止作业置顶 → ② 被打回重做作业（`待重做/被打回/退回`） → ③ 其余未交作业按时间紧张程度降序**；
+- 🎬 **轻量网课刷课 + 多源题库安全闸门**：支持音视频与文档任务点处理及多源题库回退，严格执行「没把握不提交」安全闸门（不确定题目仅暂存草稿）；
+- ⏰ **10 秒定时签到监控**：支持按周课表循环或单次日期时段每 10 秒并发扫描，普通签到即时执行并留证，位置/二维码/手势/签到码等特殊签到自动通过邮件 + Webhook（Bark / 飞书 / 钉钉 / PushPlus）提醒本人处理。
 
 ---
 

@@ -2,41 +2,75 @@
 
 # strata-relic: Qwen4-35B-A3B on a 12 GB RTX 3060
 
-A custom CUDA fork of [Strata](https://github.com/Niko1221/Strata) built to run Qwen4-35B-A3B at high throughput across GPU VRAM, system RAM, and a regular SATA SSD (Windows prebuilt ZIP + Linux source build). Includes the source patch, auto-adaptive and reference launch configs, and verified benchmark receipts.
+Rebased onto **[Strata v0.2.47](https://github.com/Niko1221/Strata/tree/03bfd7fa6b43cb5cde8f060b01ffb526eda0d7b3)** (engine `0.1.99`), `strata-relic` runs Qwen4-35B-A3B across GPU VRAM, system RAM, and an SSD with **zero `--use_fast_math`**, exact FP32 wide hyper-connections (`T=1..64`), and automatic Windows DXGI WDDM budget protection. Built and verified solo on one 12 GB RTX 3060, Ryzen 5 3600, 24 GB DDR4, and a regular SATA SSD.
 
-## Quick Start
+## Windows quick start (`v0.3.0` portable ZIP)
 
-### Windows Portable ZIP (WebUI + OpenAI / Anthropic Server)
+Download `strata-relic-v0.3.0-windows-x64-cuda13.zip` from [Releases](https://github.com/KyokoTanaami/strata-relic/releases) (SHA-256: `f4be0761c9ee0c1e0958f44c117eb377a12330b10ca9114b836cabaa66009097`).
 
-1. Extract `strata-relic-v0.2.0-windows-x64-cuda13.zip` from [GitHub Releases v0.2.0](https://github.com/KyokoTanaami/strata-relic/releases/tag/v0.2.0) to a writable folder. Requires an AVX2 CPU and a current NVIDIA driver with CUDA 13 support (RTX 20, 30, 40, and 50 series, SM 75 through 120 + PTX). Python 3.12, cuBLAS, and Strata's WebUI/API server are all bundled in the ZIP (no Python, VS, or CUDA Toolkit needed).
-2. Run `launch.cmd`. Pick **1** for a local Qwen4-35B-A3B GGUF + Engram (+ optional DFlash2 pack), **2** to auto-download ISTA-DASLab IQ3_XXS + Unsloth Q5_1 + Universal DFlash2 Stage 1 with SHA-256 verification (needs 48 GB free), or **3** for Qwen3.6-35B-A3B / other Strata v0.2.37 GGUFs (only Qwen4-35B-A3B was benchmarked; other quants/models are best-effort).
-3. Press Enter for defaults (32K context, `q4_0` KV, port `8080`, or choose 128K-512K context / `int8` KV for 16 GB+ cards). Your browser opens automatically when the model is ready (keep the console open; press Ctrl+C to stop). Tokenizer and chat template load directly from the local GGUF.
+1. Extract the ZIP to a writable folder. It bundles `strata.exe` (CUDA 13, SM 75 through SM 120 + PTX), cuBLAS, embedded Python 3.12.10, and the updated Strata v0.2.47 WebUI and API server. Requires Windows 10/11 x64, an AVX2 CPU, and a current CUDA 13 NVIDIA driver.
+2. Run `launch.cmd`. Pick **[1]** for local Qwen4 GGUF + Engram + optional DFlash2, **[2]** for pinned auto-download (verified SHA-256s, including Universal DFlash2 Stage 1), or **[3]** for best-effort Qwen3.6 / custom native arguments.
+3. Press Enter for defaults (`32K` context, `q4_0` KV, port `8080`, `127.0.0.1`). The menu also supports `128K`, `256K`, `512K`, `768K`, and `1M` context (`768K` and `1M` require higher VRAM/RAM than this 24 GB test rig).
+4. Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/) for the chat WebUI, `/v1` for OpenAI-compatible clients, `/v1/messages` for Anthropic clients, and `/health` for readiness. Keep the console open and press `Ctrl+C` to stop cleanly.
 
-| Client | Default local address |
+Working launch settings are saved automatically to `run/last_launch.json` (keep `run/` private). Press **[R]** in the menu to relaunch, or use the CLI shortcuts for desktop shortcuts and Windows startup:
+
+| Command | Behavior |
 |---|---|
-| Browser WebUI (with ARIA / screen-reader support) | `http://127.0.0.1:8080/` |
-| OpenAI-compatible API (Open WebUI, Hermes Agent, SillyTavern, Cline, etc.) | `http://127.0.0.1:8080/v1` |
-| Anthropic Messages API (Claude Code, etc.) | `http://127.0.0.1:8080/v1/messages` |
+| `launch.cmd --last` | Relaunch the last saved preset with zero prompts |
+| `launch.cmd --config "my preset.json"` | Launch directly from a [saved preset JSON](configs/README.md) |
+| `launch.cmd --last --gpu 0,1` | Multi-GPU selection with automatic layer splitting (defaults to GPU 0) |
+| `launch.cmd --last --lan` | Bind `0.0.0.0` for LAN access on this launch only |
+| `launch.cmd --check` | Inspect the resolved plan offline without loading weights |
+| `launch.cmd --raw --check` | Print the native console command without starting HTTP |
 
-Binds locally to `127.0.0.1` (`GET /v1/models` returns the model ID). For raw stdin/stdout token-ID benchmarking use `launch.cmd --raw`, or add `--check` to dry-run menu paths offline.
+> **Security note:** LAN mode exposes an unauthenticated server. Only enable `--lan` or `lan: true` on a trusted local network; `127.0.0.1` remains the default.
 
-`strata-relic-v0.2.0-windows-x64-cuda13.zip` SHA-256: `2256deec79650d6e69ea16623f128e2d0490c65ba9beee8ec235e3c2baf8283f`
+## `v0.3.0` Results (RTX 3060 12 GB, 32K context)
 
-### Linux (Build from Source)
+Measured on the 16-prompt 32K suite (seed `73140`, SC117 GSQ-RCO `IQ3_XXS`, direct SATA `Q5_1` Engram, `16K` resident `Q4_0` KV, `2,048` prefill, Dari BF16 at `0.45`, zero prompt reuse, locked `6,749` expert slots):
 
-The patch compiles and runs on Linux as well using the 1-line GCC template fix contributed by [muazkadan](https://github.com/muazkadan). See [patches/LINUX.md](patches/LINUX.md), [patches/linux-gcc-build-fix.patch](patches/linux-gcc-build-fix.patch), and independent Linux RTX 3060 (16 GB RAM) results vs Strata `v0.2.44` in [benchmarks/linux_rtx3060/SUMMARY.md](benchmarks/linux_rtx3060/SUMMARY.md).
+| Build | RAM heads | Pooled | Ex-copy | Code | Prose | Research | Copy | Prefill | Load time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Stock Strata v0.2.47 (`0.1.99`, 18 fast-math) | 0 | 125.46 | 112.21 | 121.67 | 104.08 | 112.15 | 193.84 | 507.27 | ~130s |
+| **strata-relic v0.3.0 (`0.1.99`, 0 fast-math), SSD-only** | **0** | **163.76** | **136.63** | **158.17** | **124.04** | **131.38** | **395.18** | **1,230.73** | **115.2s** |
+| strata-relic v0.2.0 (`0.1.89`, 0 fast-math), ABBA | 7 | 162.79 | 135.30 | 155.70 | 121.83 | 132.32 | 412.76 | 1,107.89 | 223.5s |
+| **strata-relic v0.3.0 (`0.1.99`, 0 fast-math), ABBA** | **7** | **163.06** | **135.88** | **159.50** | **119.09** | **134.91** | **407.77** | **1,245.60** | **129.5s** |
 
-**Exact math.** Built with MSVC `/fp:precise`, zero `/fp:fast` flags, and **0** CUDA `--use_fast_math` flags (0/96 CUDA commands in the multi-arch Windows release build; 0/68 in the RTX 3060 benchmark build, vs 18 in stock `v0.2.37`). The test profiles set `STRATA_EXACT=1`, `STRATA_Q8_TC_EXACT_V2=2`, and `STRATA_RTX30_Q4_EXACT=1`, and the AVX2 `IQ3_S` kernel preserves exact block accumulation order (**32,768/32,768** randomized dot products matched upstream bit for bit).
+- **vs Stock Strata `v0.2.47` (matched SSD-only):** **+30.5% pooled**, **+21.8% ex-copy**, **+103.9% Copy**, and **+142.6% prefill** (`2.43x`), with `0/73` `--use_fast_math` vs stock's `18/68`.
+- **vs `v0.2.0` (locked ABBA):** **+12.4% faster prefill** (`1,245.6` vs `1,107.9 tok/s`, mean TTFT `300 ms` vs `335 ms`), **1.73x faster cold load** (`129.5s` vs `223.5s`), **3.5x larger WDDM headroom** (`746` vs `201 MiB` min margin), and slightly ahead on pooled (`+0.17%`), ex-copy (`+0.43%`), Code (`+2.44%`), and Research (`+1.96%`). In the live packaged OpenAI SSE streaming check, `v0.3.0` hit **235.1 tok/s** (up from `212.4` on `v0.2.0`).
+- **Adaptive-cache repeatability note:** Both `v0.2.0` and `v0.3.0` reproduce `4/4` Mode 1 greedy prompts identically and `5/8` greedy prompts overall with adaptive expert swapping enabled (matching upstream Strata's behavior).
 
-## Results
+## What's new in `v0.3.0`
 
-The [current patch on `v0.2.37`](patches/PATCH_NOTES.md#verification) (engine `0.1.89`, 37 files, 0/68 `--use_fast_math` CUDA units) measured **160.83 tok/s pooled**, **134.55 tok/s excluding copy**, and **388.44 tok/s on copy** (56.26 ms/step) across 7,168 scored tokens on the RTX 3060 using Dari BF16 at 0.45. That is **+57.2%** over stock `v0.2.37` + RadixArk (`102.34`), **+40.4%** over matched-config stock `v0.2.37` + Dari (`114.59`), and **+1.82%** faster than the earlier `0.1.83` development build (`157.96 tok/s`).
+- **Strata `v0.2.47` (`0.1.99`) base:** Brings upstream Unsloth Dynamic v3.5 BF16 output-head support, 10x to 25x more accurate fused layer-0 prefill, cold-KV SSD spill, improved multi-GPU splits, updated WebUI/server, and zero background PowerShell spawns.
+- **Exact 32-bit tiled wide hyper-connections (`T=1..64`):** Replaces the lossy `Q8_1` wide HC shortcut with a single-load FP32 tiled kernel (`145.8 us` vs `374.8 us` sliced at `T=64`, **-61.1%**), passing `384/384` exact checks across `T=1..64` with **0 startup HC warnings**.
+- **Automatic Windows DXGI WDDM budget guard:** Matches the active CUDA GPU by LUID via `IDXGIAdapter3::QueryVideoMemoryInfo` (`min(CUDA free, Budget - CurrentUsage)`), applies desktop DWM headroom only when a display output is attached, falls back cleanly to `cudaMemGetInfo` on VMs/RDP, and compiles completely out on Linux (`0` WDDM demotions/evictions across `21,711` combined live samples).
+- **Bit-exact narrow verification & streaming upgrades:** Adds guarded SM 86 paired `Q6_K` head reduction (`#12484`, `-19%` to `-32%` at `T=5..8`), `GDN AB` kburst (`#11831`, `-22%` to `-40%` at `T=4..8`), `Q8_0` few-row projection (`#12482` / `@sudoingX`), grouped prefill gather, and `TCP_NODELAY` SSE token-burst draining (`#10915`).
+- **Strict arithmetic preserved:** `0/73` CUDA `--use_fast_math` units, MSVC `/fp:precise`, `32,768/32,768` bit-exact AVX2 `IQ3_S` checks, and `10/10` Linux GCC C++20 syntax checks on modified host units. Binary targets SM 75, 80, 86, 89, 90, 120 + compute_120 PTX + guarded SM 120a.
 
-The Custom Engine vs Stock Strata row and chart below use the `160.83 tok/s` `v0.2.37` patch; the public `llm-bench.io` entry, HumanEval suite, 512K recall ladder, and 100% SATA SSD comparison were measured on the earlier `157.96 tok/s` development build.
+## Build from source
+
+Apply the [38-file v0.2.47 patch](patches/custom-strata-vs-v0.2.47.patch) from the repository root in a Visual Studio x64 developer shell with CUDA 13, Ninja, CMake, and Git:
+
+```powershell
+git clone https://github.com/Niko1221/Strata.git upstream
+git -C upstream checkout --detach 03bfd7fa6b43cb5cde8f060b01ffb526eda0d7b3
+git -C upstream apply --check --whitespace=error ../patches/custom-strata-vs-v0.2.47.patch
+git -C upstream apply --whitespace=error ../patches/custom-strata-vs-v0.2.47.patch
+cmake -S upstream/engine -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CUDA_ARCHITECTURES=75-real;80-real;86-real;89-real;90-real;120-real;120-virtual" "-DCMAKE_CXX_FLAGS=/DWIN32 /DWINDOWS /EHsc /fp:precise /bigobj" "-DCMAKE_CUDA_FLAGS=--threads=2 -Xcompiler=/fp:precise -Xcompiler=/bigobj" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DSTRATA_GEOMETRY=q4_lite -DSTRATA_WINDOW_MAX_T=64 -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF -DSTRATA_PORTABLE=ON -DSTRATA_Q4S=ON -DSTRATA_Q6K_EXPERTS=ON -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_OWN_CPU_QUANT=ON -DSTRATA_WERROR=OFF
+ninja -C build -j3 strata.exe
+```
+
+All 10 modified host C++ translation units passed Linux GCC 16.2 C++20 syntax checks (all Windows/DXGI code is guarded under `#ifdef _WIN32`), though a full Linux CUDA link has not been run yet on `v0.3.0`. Earlier Linux build notes and RTX 3060 benchmarks remain in [patches/LINUX.md](patches/LINUX.md) and [benchmarks/linux_rtx3060/SUMMARY.md](benchmarks/linux_rtx3060/SUMMARY.md).
+
+## Earlier measurements
+
+I measured the stock comparison on the [v0.2.37 patch](patches/PATCH_NOTES.md#verification). I used an earlier development engine for the public score, HumanEval, context and SATA results. These figures describe those specific runs.
 
 | Benchmark | Measured Result |
 |---|---|
-| [llm-bench.io (#1 on RTX 3060)](https://llm-bench.io/benchmarks/cmy4hgxmu024l01mmwze6p1f9) | [137.1 tok/s overall, 154.9 coding](benchmarks/llm_bench_wr.txt) (xhigh thinking, 992.7 prefill, 0.59s TTFT, 86.6/100 quality) |
+| [llm-bench.io (RTX 3060)](https://llm-bench.io/benchmarks/cmy4hgxmu024l01mmwze6p1f9) | [137.1 tok/s overall, 154.9 coding](benchmarks/llm_bench_wr.txt) (xhigh thinking, 992.7 prefill, 0.59s TTFT, 86.6/100 quality) |
 | [Custom Engine vs Stock Strata](benchmarks/stock_vs_custom/SUMMARY.md) | **+57.2%** pooled vs default stock + RadixArk (160.8 vs 102.3), **+40.4%** vs matched-config stock + Dari (160.8 vs 114.6), **+13.5%** no-draft on code/prose/research |
 | [Non-thinking HumanEval & Prose](benchmarks/showdown_humaneval/showdown-vs-qwen4fast-betelgeuse.md) | **336.9 tok/s** mean (466.4 peak, 2,378 prefill, 146/164 = 89.0% pass@1), **353.5 tok/s** Prose 1024, **357.3 tok/s** at 8K |
 | [Filled Long-Context Recall](benchmarks/long_context_512k/SUMMARY.md) | **78.4 tok/s** at 511,995 real tokens (1,404 prefill), **6/6** exact passcodes across 128K, 256K, and 512K |
@@ -62,9 +96,9 @@ With zero RAM heads (100% SATA SSD Engram), `strata-relic` measured **+31.9%** p
 
 [Method and fixed-length comparison](benchmarks/tundra_vs_strata0244_vs_relic/SUMMARY.md) | [All attempts](benchmarks/tundra_vs_strata0244_vs_relic/metrics.csv) | [Per-request receipts](benchmarks/tundra_vs_strata0244_vs_relic/comparison.json)
 
-## How it works
+## Implementation notes for the earlier engine
 
-Each generated token needs a small part of a much larger model. Strata already places experts according to available VRAM. The patch reduces the work needed when an expert, an Engram row, or a speculative token is missing. The tables below highlight the core files under `engine/`; see the [full 37-file patch and 56-file source comparison](patches/PATCH_NOTES.md#source-coverage) for every modified file.
+I documented the [original source comparison](patches/PATCH_NOTES.md#source-coverage) against v0.2.37. The tables below refer to files under `engine/` in that version.
 
 ### Moving data between SSD, RAM and VRAM
 
@@ -105,8 +139,6 @@ DFlash2 proposes tokens in blocks. Two BF16 tables score candidate transitions. 
 | `src/kernels/cuda/fused_gr.cu` | For eligible hyper-connection down projections, a warp processes two rows and shares staged FP32 activations across two or three tokens. Paired Q8 reads preserve the reduction order. |
 | `src/kernels/cuda/native_mmvq.cu` | Uses aligned eight-byte loads for eligible two- and three-column Q8_0 matrix-vector products, retaining the signed integer dot products and scale order. |
 
-The new Ampere paths check compute capability, tensor shape and alignment before dispatch. Other devices retain upstream alternatives. The [source comparison](patches/PATCH_NOTES.md#source-coverage) covers all 56 development files and identifies the pieces already present in the target engine.
-
 ## Windows on the primary display GPU
 
 On my Windows 11 PC, Desktop Window Manager, the browser and the model share one card. A headless Linux worker can avoid that display load. Under WDDM the [local memory budget](https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_4/ns-dxgi1_4-dxgi_query_video_memory_info) can change while a process runs. When allocations leave VRAM, fetching data across PCIe can slow decoding even when CUDA reports no allocation error. I check the budget during graph preparation as well as generation and record demotions and evictions.
@@ -122,10 +154,6 @@ On my Windows 11 PC, Desktop Window Manager, the browser and the model share one
 - **Buffer reuse after a discarded read.** The direct SSD reader detaches discarded destinations under the completion lock. Verified across 48,000 rows with sentinel overwrites with the I/O thread both on and off.
 - **Free RAM vs usable commit on Windows.** `--ple-ram-heads auto` checks both `ullAvailPhys` and `ullAvailPageFile` and verifies the full `VirtualLock` byte count before exposing resident heads.
 - **Zero redundant drafts during copy streaks.** Once DFlash2 confirms a suffix match, the server checks the verifier verdict before deferring the next draft pass, allowing full copy windows up to 64 tokens without redundant draft calls while falling back cleanly on partial acceptance, lost matches, graph limits, or context boundaries.
-
-## RTX 3060 test settings
-
-The [32K profile](configs/rtx3060-12gb-best.json) uses a **480 MiB** VRAM reserve, 16K resident Q4_0 KV, 2,048-token prefill chunks, and automatic expert and RAM-head counts (allocating **6,749 GPU expert slots** and **7 RAM heads** on my RTX 3060 12 GB + Ryzen 5 3600 + 24 GB DDR4 + SATA SSD). For other NVIDIA GPUs, start with the [automatic profile](configs/auto-any-gpu.json).
 
 ## Near-lossless throughput with 100% SATA SSD Engram
 
@@ -149,32 +177,28 @@ Each tier (`128K`, `256K`, `512K`) ran in a fresh process with zero cached promp
 
 ## Universal DFlash2 drafter & hybrid CPU offload
 
-In the [6-seed local shootout](benchmarks/drafter_screen/SUMMARY.md) on the RTX 3060 + Ryzen 5 3600, Stage 2 accepted **+12.4% more drafts/step** and won 4/6 seeds, but offering 20.3% more candidates added **+1.43 ms/step** (`17.60 -> 19.03 ms/step`) on this hybrid CPU-offload system (`125.00` vs `126.51 tok/s`). On full-VRAM GPUs (3090/4090/5090/H100) where checking costs under 1%, the projected gain is **~7% to 12%** (untested locally as I only own a 12 GB RTX 3060). Both Stage 1 and Stage 2 weights are open-source under Apache-2.0 on [Hugging Face](https://huggingface.co/KyokoTanaami/Universal-Qwen4-35B-A3B-DFlash2).
+In the [6-seed local shootout](benchmarks/drafter_screen/SUMMARY.md) on the RTX 3060 + Ryzen 5 3600, Stage 2 accepted **+12.4% more drafts/step** and won 4/6 seeds, but offering 20.3% more candidates added **+1.43 ms/step** (`17.60 -> 19.03 ms/step`) on this hybrid CPU-offload system (`125.00` vs `126.51 tok/s`). I have not verified the projected 7% to 12% gain on a GPU that holds the full model. Both Stage 1 and Stage 2 weights are open-source under Apache-2.0 on [Hugging Face](https://huggingface.co/KyokoTanaami/Universal-Qwen4-35B-A3B-DFlash2).
 
 ![FP8 acceptance by domain, training cost and local CPU-offload measurements](assets/05_dflash2_289_eval.png)
 
-## Reproducing the build and runs
+## References
 
-See [patches/PATCH_NOTES.md](patches/PATCH_NOTES.md) for full build and launch commands. [muazkadan](https://github.com/muazkadan) contributed the [Linux build instructions](patches/LINUX.md), [GCC fix](patches/linux-gcc-build-fix.patch) and [Linux RTX 3060 results](benchmarks/linux_rtx3060/SUMMARY.md). All file hashes are listed in [SHA256SUMS.txt](SHA256SUMS.txt).
+- [GSQ: Highly-Accurate Low-Precision Scalar Quantization for LLMs via Gumbel-Softmax Sampling](https://arxiv.org/abs/2604.18556).
+- [Model Compression with Exact Budget Constraints via Riemannian Manifolds](https://arxiv.org/abs/2605.00649).
+- [TVP: TV is Almost All You Need for Speculative Decoding](https://arxiv.org/abs/2611.00588).
+- [Beyond the Point Mass: Acceptance-Derived Weights and Distributional Losses for Speculative Decoding](https://arxiv.org/abs/2610.28355).
+- [D-REAL: Acceptance-Length Optimization with Unbiased Gradients for Speculative Decoding](https://arxiv.org/abs/2611.10432).
+- [Add strict DFlash2 selector miss policy, vllm-project/speculators#1217](https://github.com/vllm-project/speculators/pull/1217).
 
-## References and research papers
+## Support, hardware & opportunities
 
-- **GSQ** (ISTA-DASLab). Alireza Dadgarnia, Soroush Tabesh, Mahdi Nikdan, Michael Helcig, Eldar Kurtic, Maximilian Kleinegger and Dan Alistarh. [GSQ: Highly-Accurate Low-Precision Scalar Quantization for LLMs via Gumbel-Softmax Sampling](https://arxiv.org/abs/2604.18556).
-- **RCO**. Michael Helcig and Dan Alistarh. [Model Compression with Exact Budget Constraints via Riemannian Manifolds](https://arxiv.org/abs/2605.00649).
-- **TVP**. Aaryam Sharma. [TVP: TV is Almost All You Need for Speculative Decoding](https://arxiv.org/abs/2611.00588).
-- **D-PAL**. Tianyu Wu, Zhuohan Wang, Jonathan Geuter, Yu Yao, Weifan Jiang, Chengxi Zhang, Ju Li and Minlan Yu. [Beyond the Point Mass: Acceptance-Derived Weights and Distributional Losses for Speculative Decoding](https://arxiv.org/abs/2610.28355).
-- **D-REAL**. Meng Wei, Yefei Chen, Antong Li, Yanan Gao, Xingliang Shi, Xin Gao, Zhiling Ye, Yun Yue, Chunxiao Guo and Peng Wei. [D-REAL: Acceptance-Length Optimization with Unbiased Gradients for Speculative Decoding](https://arxiv.org/abs/2611.10432).
-- **Selector policy**. Shubhra Pandit. [Add strict DFlash2 selector miss policy, vllm-project/speculators#1217](https://github.com/vllm-project/speculators/pull/1217).
+I am building all of this solo on a single 12 GB RTX 3060 right after graduating high school, and I am actively looking for:
+- **Hardware:** Loaned or donated GPUs, CPUs, RAM, or NVMe storage to expand cross-architecture testing (Turing, Ada, Blackwell, multi-GPU).
+- **Compute:** GPU credits, sponsorships, or research grants to fund my next research project, **CAPRI** (surgical MoE expert transplantation).
+- **Opportunities:** Inference engineering roles, internships, or research collaborations.
 
-## Support, Hardware & Opportunities
+Reach out via [X DM (@KyokoTanaami)](https://x.com/KyokoTanaami) or open a GitHub issue.
 
-I built `strata-relic` and the `$2.89` Universal DFlash2 drafter solo on a single shared 12 GB RTX 3060 after graduating high school in May. I am actively open to:
+## Credits and license
 
-- **Hardware / Compute:** Loaned or donated GPUs (16 GB+ VRAM / multi-GPU), RAM, NVMe drives, or cloud GPU credits / research grants to expand cross-GPU testing and run my next project, **CAPRI** (surgical MoE expert transplantation).
-- **Opportunities:** ML systems / inference engineering roles, internships, or research collaborations.
-
-Reach out via X DMs at [@KyokoTanaami](https://x.com/KyokoTanaami) or open a GitHub issue.
-
-## Credits & License
-
-Full attribution is listed in [NOTICE.md](NOTICE.md). Released under the [MIT License](LICENSE).
+Full engineering credits (including upstream Strata and MIT-licensed community PRs) are listed in [ATTRIBUTION.md](ATTRIBUTION.md), with historical notices in [NOTICE.md](NOTICE.md). Released under the [MIT license](LICENSE); see [SHA256SUMS.txt](SHA256SUMS.txt) for repository checksums.

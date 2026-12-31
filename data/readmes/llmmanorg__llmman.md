@@ -74,6 +74,8 @@ binary (best effort) needs glibc 2.35.
 irm https://llmmanorg.github.io/install.ps1 | iex
 ```
 
+If your agent runs in Linux, see [WSL2 with an NVIDIA GPU](docs/wsl.md).
+
 **Homebrew:**
 
 ```sh
@@ -372,13 +374,14 @@ To start the daemon only if needed and return once it is listening, use
 `--runtime` and other serve options are applied when it starts a new daemon;
 one that is already running keeps the options it started with.
 
-One endpoint on `127.0.0.1:17434` that speaks Ollama, OpenAI and Anthropic:
+One endpoint on `127.0.0.1:17434` that speaks Ollama, OpenAI, Anthropic and Gemini:
 
 | API | Endpoints |
 |-----|-----------|
 | Ollama | `/api/chat`, `/api/generate`, `/api/embed`, `/api/tags`, `/api/ps`, `/api/pull`, `/api/push`, `/api/create`, ... |
 | OpenAI | `/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`, `/v1/models`, `/v1/responses`, `/v1/audio/transcriptions` |
 | Anthropic | `/v1/messages` |
+| Gemini | `/v1beta/models/{model}:generateContent`, `/v1beta/models/{model}:streamGenerateContent`, `/v1beta/models/{model}:countTokens` |
 
 So any existing client works unchanged:
 
@@ -474,8 +477,7 @@ Qwen Code, Gemini CLI, Grok Build, AGY, DeepSeek Harness, Docker Agent,
 Mistral Vibe, Meta Muse Code, Poolside Pool, goose, goose Desktop, ...) and whether
 each is installed. Installing an
 integration is up to you; llmman only execs what is already on your
-machine, except that a missing Cline, Codex, Copilot, Gemini, Pi or Qwen can be
-installed with npm after an interactive confirmation. `dsh` runs under `npx` when it isn't installed
+machine, except that `dsh` runs under `npx` when it isn't installed
 globally. Any extra arguments after `--` are forwarded to the integration's
 own CLI. OMP is offered the pulled models only (`--provider` is refused for it). Short names work wherever a model reference is accepted.
 
@@ -690,12 +692,15 @@ The modules, the extension points and how to add a dialect or a wire are in
 
 | | |
 |---|---|
+| [docs/troubleshooting.md](docs/troubleshooting.md) | When the first run goes wrong: symptoms, causes and fixes |
 | [docs/commands.md](docs/commands.md) | Every subcommand, one line each |
 | [docs/api.md](docs/api.md) | Every HTTP endpoint, and per-API notes |
 | [Python examples](examples/python/) | Chat, streaming, tool calls and embeddings with the OpenAI client |
 | [docs/aggregation.md](docs/aggregation.md) | Pooling several machines into one endpoint |
 | [docs/android.md](docs/android.md) | The Android app: install, what runs on the phone, building the APK |
 | [docs/backends.md](docs/backends.md) | llama.cpp, vLLM, SGLang, MLX, containers, and building from source |
+| [docs/intel-gpu.md](docs/intel-gpu.md) | Discrete Intel Arc and integrated GPUs (Intel or AMD) through Vulkan |
+| [docs/wsl.md](docs/wsl.md) | Run llmman on Windows with WSL2 and an NVIDIA GPU |
 | [docs/compose.md](docs/compose.md) | Compose deployment behind a gateway, with persistent model storage |
 | [docs/kubernetes.md](docs/kubernetes.md) | The CSI driver that mounts ModelPack models into pods, and its Helm chart |
 | [docs/configuration.md](docs/configuration.md) | `llmman.conf`, `llmman config`, registry mirrors, environment variables, store layout |

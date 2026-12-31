@@ -51,6 +51,9 @@ OR
 ### December 2026
 
 
+#### AI Agents
+- [Agent Industry - AI agent funding in 2025 vs. 2026 - December 2026](https://agentindustry.info/analytics/agent-investment/?utm_source=awesome-ai-market-maps)
+
 #### Construction AI
 - [Ted Vinnitchouk — ​​​White Star Capital - Construction & Trades AI Market Map - December 2026](https://marketmaps.whitestarcapital.com/construction?utm_source=awesome-ai-market-maps)
 
@@ -64,7 +67,10 @@ OR
 - [Gowri Shankar Nagarajan — Indian Early Stage VC - AI Native Services - December 2026](https://indianearlystagevc.substack.com/p/marketmapmondays-100-ai-native-services?utm_source=awesome-ai-market-maps)
 
 #### AI Compliance
-- [Andrew Gray — Millennia - AI in Compliance Technology Market Map - December 2026](https://www.linkedin.com/posts/andrewluohaogray_regtech-compliance-agenticai-share-7538257852079951872--mmY/?utm_source=awesome-ai-market-maps)
+- [Andrew Gray — Millennia Capital - AI in Compliance Technology Market Map - December 2026](https://www.linkedin.com/posts/andrewluohaogray_regtech-compliance-agenticai-share-7538257852079951872--mmY/?utm_source=awesome-ai-market-maps)
+
+#### AI Compute
+- [Jonathan Healy — Equal Ventures - Are Neo-Developers the Answer? Mapping out the Distributed Compute Landscape - December 2026](https://newsletter.equal.vc/p/are-neo-developers-the-answer?utm_source=awesome-ai-market-maps)
 
 #### AI Marketing
 - [Shiv Singh — Savvy Matters - Marketing Atlas: Your guide to AI in marketing - December 2026](https://beingsavvy.substack.com/p/marketing-atlas-your-guide-to-ai?utm_source=awesome-ai-market-maps)
@@ -72,8 +78,12 @@ OR
 #### AI Security
 - [Sean Sosnowski — Software Analyst Cyber Research - Agentic Exposure Management: The Changing Economics of Cyber Offense and Defense - December 2026](https://softwareanalyst.substack.com/p/agentic-exposure-management-the-changing?utm_source=awesome-ai-market-maps)
 
+#### Healthcare AI
+- [AlbionVC - European HealthTech Market Map 2026 - December 2026](https://albion.vc/spotlight/deep-dives/european-healthtech-market-map-2026/?utm_source=awesome-ai-market-maps)
+
 #### Legal AI
 - [Harshith Viswanath - The LegalTech Playbook: Inside Y Combinator’s LegalTech Portfolio - December 2026](https://harshithviswanath.substack.com/p/the-legaltech-playbook-inside-y-combinators?utm_source=awesome-ai-market-maps)
+- [The Market Maps - Legal AI Market Map 2026 - December 2026](https://themarketmaps.com/maps/legal-ai?utm_source=awesome-ai-market-maps)
 
 #### Quantum
 - [Gowri Shankar Nagarajan — Indian Early Stage VC - Quantum Landscape in India - December 2026](https://indianearlystagevc.substack.com/p/marketmapmondays-99-quantum-landscape?utm_source=awesome-ai-market-maps)
@@ -82,11 +92,14 @@ OR
 - [Emily Walsh & Willing Li & Ferris Symoom — Georgian - The Near-Term Vertical Robotics Opportunity - December 2026](https://georgian.io/insights/vertical-robotics?utm_source=awesome-ai-market-maps)
 - [Baran Atmanoglu - Robotics at the end of 2026: the year it moved at the speed of AI - December 2026](https://www.baranatmanoglu.com/pieces/robotics-at-the-end-of-2026?utm_source=awesome-ai-market-maps)
 
+#### Voice AI
+- [Tarush Agarwal — Cekura - Voice AI in Real Estate - December 2026](https://x.com/tarush_agarwal_/status/2131444720660623585?utm_source=awesome-ai-market-maps)
+- [Ryan Bishop — Bluejay - Voice AI in Healthcare - December 2026](https://x.com/ryan_bishop_blu/status/2131080910175146226?utm_source=awesome-ai-market-maps)
+
 #### Everything Else
 - [Battery Ventures - State of AI 2026 - December 2026](https://www.battery.com/blog/state-of-ai-2026/?utm_source=awesome-ai-market-maps)
 - [OpenRouter - State of AI 2026 - December 2026](https://openrouter.ai/state-of-ai/2026?utm_source=awesome-ai-market-maps)
 - [Haris Ahmad - 2027 will be year of AI wrappers shutting down - December 2026](https://x.com/harisahmad59/status/2130129720390107164?utm_source=awesome-ai-market-maps)
-- [Sapphire Ventures - Our 2027 Outlook: 10 AI Predictions for the Enterprise - December 2026](https://sapphireventures.com/blog/2027-outlook-10-ai-predictions-enterprise/?utm_source=awesome-ai-market-maps)
 
 
 ***
@@ -96,6 +109,8 @@ OR
 #### AI Agents
 - [Olivia Moore & Justine Moore — a16z - Welcome to the B2A Economy - November 2026](https://a16z.com/welcome-to-the-b2a-economy/?utm_source=awesome-ai-market-maps)
 - [Eze Vidra — VC Cafe - The Israeli AI Agents Landscape - November 2026](https://www.vccafe.com/the-israeli-ai-agents-landscape/?utm_source=awesome-ai-market-maps)
+- [David Pawlan — Assistant Benchmark - The AI Agent Market Map: 345 Products to Know - November 2026](https://assistantbenchmark.com/articles/the-ai-agent-market-map?utm_source=awesome-ai-market-maps)
+- [Alan Lin — 8020brief - 93 startups building to advance agentic commerce - November 2026](https://8020brief.com/agentic-commerce-map/?utm_source=awesome-ai-market-maps)
 
 #### AI Labs
 - [The Market Maps - Foundation Models & AI Labs Market Map 2026 - November 2026](https://themarketmaps.com/maps/ai-labs?utm_source=awesome-ai-market-maps)
@@ -106,6 +121,8 @@ OR
 
 #### AI Compute
 - [The Market Maps - AI Infrastructure Market Map 2026 - November 2026](https://themarketmaps.com/maps/ai-infrastructure?utm_source=awesome-ai-market-maps)
+- [Eze Vidra — VC Cafe - Israel's AI Infrastructure Stack - November 2026](https://www.vccafe.com/israels-ai-infrastructure-stack/?utm_source=awesome-ai-market-maps)
+- [Siddharth Ramakrishnan & Jonas Ciplickas — Scale Venture Partners - Inference providers have their heads in the clouds - November 2026](https://www.scalevp.com/blog/inference-providers-have-their-head-in-the-clouds?utm_source=awesome-ai-market-maps)
 
 #### AI Rollups
 - [Keith Salins - Market map: 33 AI-native rollups across 14 industries - November 2026](https://x.com/keithsalins_/status/2123013552038707409?utm_source=awesome-ai-market-maps)
@@ -113,9 +130,6 @@ OR
 #### Biopharma AI
 - [Elicit - AI for Pharma - November 2026](https://elicit.com/ai-for-pharma?utm_source=awesome-ai-market-maps)
 - [Gowri Shankar Nagarajan — Indian Early Stage VC - AI x Drug Development in India - November 2026](https://indianearlystagevc.substack.com/p/marketmapmondays-97-ai-x-drug-development?utm_source=awesome-ai-market-maps)
-
-#### AI Compute
-- [Siddharth Ramakrishnan & Jonas Ciplickas — Scale Venture Partners - Inference providers have their heads in the clouds - November 2026](https://www.scalevp.com/blog/inference-providers-have-their-head-in-the-clouds?utm_source=awesome-ai-market-maps)
 
 #### AI Data
 - [AI Circle - AI Circle Human Data Landscape - November 2026](https://www.ai-circle.org/ai-circle-human-data-landscape?utm_source=awesome-ai-market-maps)
@@ -144,6 +158,7 @@ OR
 
 #### Physical AI
 - [Will Howard Davies - The 2026 Physical AI Market Map - November 2026](https://lnkd.in/p/gnJpnz5m?utm_source=awesome-ai-market-maps)
+- [Global Robot Index - Robotics Atlas: Robot Makers by Country and City - November 2026](https://globalrobotindex.com/en/atlas?utm_source=awesome-ai-market-maps&utm_medium=referral&utm_campaign=robot_resources&utm_content=atlas)
 
 #### Synthetic Research AI
 - [Cathy Gao & Jasmine Yang & Sara Thomas — Sapphire Ventures - We’re Living in a Simulation. Just Not the One You Think - November 2026](https://sapphireventures.com/blog/synthetic-research-ai-simulation/?utm_source=awesome-ai-market-maps)
@@ -335,7 +350,7 @@ OR
 - [Dentaiware - Dental AI & Software Market Map - July 2026](https://dentaiware.com/market-map?utm_source=awesome-ai-market-maps)
 
 #### Insurance AI
-- [Milennia Capital - AI in Insurance and Financial Market Map - July 2026](https://www.linkedin.com/posts/andreww-grayy_ai-insurance-insurtech-share-7483537286115287041-kOpk/?utm_source=awesome-ai-market-maps)
+- [Andrew Gray — Millennia Capital - AI in Insurance and Financial Market Map - July 2026](https://www.linkedin.com/posts/andreww-grayy_ai-insurance-insurtech-share-7483537286115287041-kOpk/?utm_source=awesome-ai-market-maps)
 
 #### Physical AI
 - [Jens Peder Kristensen - Physical AI Software Landscape - July 2026](https://www.linkedin.com/posts/jens-peder-kristensen_stop-looking-at-the-robot-bodies-the-share-7478405784897269761-BBnN/?utm_source=awesome-ai-market-maps)
@@ -407,6 +422,7 @@ OR
 - [Maha Malik & Mira Amin & Kent Bennett & Charles Birnbaum — Bessemer Venture Partners - Agentic commerce: The rise of the delegated buyer - May 2026](https://www.bvp.com/atlas/agentic-commerce-the-rise-of-the-delegated-buyer?utm_source=awesome-ai-market-maps)  
 - [Chuk Okpalugo - Agentic Finance Is More Than AI That Can Pay - May 2026](https://www.linkedin.com/pulse/agentic-finance-more-than-ai-can-pay-chuk-okpalugo-bo6bc/?utm_source=awesome-ai-market-maps)
 - [Riccardo Arvizzigno - Agentic Commerce in 2026 - May 2026](https://onworkingmodels.substack.com/p/agentic-commerce-in-2026?utm_source=awesome-ai-market-maps)
+- [Synaptic - Shop Talk: Agentic Commerce - May 2026](https://synaptic.com/resources/market-overviews/shop-talk-agentic-commerce?utm_source=awesome-ai-market-maps)
 
 #### AI Automation
 - [Shawn Carolan & Ryan Hand — Menlo Ventures - LLM-Enhanced Messaging: The Rise of Agentic Inboxes - May 2026](https://menlovc.com/perspective/llm-enhanced-messaging-the-rise-of-agentic-inboxes/?utm_source=awesome-ai-market-maps)
@@ -560,6 +576,9 @@ OR
 #### Legal AI
 - [Legaltech Hub - LTH AI Agents in Legal Map: March 2026 - March 2026](https://www.legaltechnologyhub.com/contents/lth-ai-agents-in-legal-map-march-2026/?utm_source=awesome-ai-market-maps)
 - [The LegalTech Fund - Early Stage Transactional Market Map - March 2026](https://www.legaltech.com/transactional-market-map)
+
+#### AI Marketing
+- [Joe Chernov & Bill Binch — Battery Ventures - The AI-Forward GTM Tech Stack - March 2026](https://www.battery.com/blog/the-ai-forward-gtm-tech-stack?utm_source=awesome-ai-market-maps)
 
 #### AI Market
 - [Logan Bartlett & Adil Bhatia & Lydia Day — Redpoint Ventures - Reflections on the State of the Software and AI Market - March 2026](https://www.redpoint.com/reports/2026-market-update/)
@@ -1150,20 +1169,4 @@ OR
 #### Voice AI 
 - [Anna Piñol & Valerie Osband Mahoney — NFX - Voice AI is Working. Here’s Where It Wins First - May 2025](https://www.nfx.com/post/voice-ai-is-working?utm_source=awesome-ai-market-maps)
 
-#### AI Everything Else
-- [Business of Apps - AI App Market Map 2025 - May 2025](https://www.linkedin.com/posts/business-of-apps_introducing-our-ai-app-market-map-2025-activity-7323624734837911554-p-kN?utm_source=awesome-ai-market-maps)
-- [Craig Iskowitz - AI Notetaker market for Financial Advisors - May 2025](https://www.linkedin.com/posts/craigiskowitz_wealthmanagement-ai-financialadvisors-activity-7323704087596654593-oLf-?utm_source=awesome-ai-market-maps)
-- [LiveRamp Ventures - A.I. in Digital Advertising Landscape - May 2025](https://www.linkedin.com/posts/jimmy-ren-b015b639_introducing-our-first-ever-ai-in-digital-activity-7325182089702633474--ChQ?utm_source=awesome-ai-market-maps)
-- [Jonathan King — Coinbase Ventures - The Rise of Onchain AI: Agents, Apps, and Commerce - May 2025](https://x.com/cbventures/status/1923401975766355982?utm_source=awesome-ai-market-maps)
-- [Ollie Forsyth & Partners — New Economies - HOW TO ADOPT AI WITHIN THE WORKPLACE - May 2025](https://www.neweconomies.co/i/161537748/how-to-adopt-ai-within-the-workplace?utm_source=awesome-ai-market-maps)
-- [MMC - AI Discoverability: How can I get ChatGPT to recommend my brand? - May 2025](https://mmc.vc/research/ai-discoverability-how-can-i-get-chatgpt-to-recommend-my-brand/?utm_source=awesome-ai-market-maps)
-- [Zach Cohen and Seema Amble — a16z - How Generative Engine Optimization (GEO) Rewrites the Rules of Search - May 2025](https://a16z.com/geo-over-seo?utm_source=awesome-ai-market-maps)
-- [Carta - 1,200+ seed rounds raised by US startups on Carta over the last 12 months - May 2025](https://www.linkedin.com/posts/peterjameswalker_startups-seed-founders-activity-7333567913305485314-G2Q_?utm_source=awesome-ai-market-maps)
-- [Omers Ventures - The Next Frontier in Recruiting and Talent Acquisition - May 2025](https://www.omersventures.com/news/the-next-frontier-in-recruiting-and-talent-acquisition/?utm_source=awesome-ai-market-maps)
-
-
-***  
-### April 2025
-
-#### AI Agents
-- [Antler - Market Map AI Agents: Sales - April 2025](https://www.antler.c
+#### AI Everything El

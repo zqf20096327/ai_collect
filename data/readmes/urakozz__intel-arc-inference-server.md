@@ -16,7 +16,7 @@ API built for long coding-agent sessions.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/urakozz/intel-arc-inference-server/releases/latest/download/speeds-dark.png">
-  <img src="https://github.com/urakozz/intel-arc-inference-server/releases/latest/download/speeds-light.png" width="900" alt="Writing and prompt speeds of Muse Glimmer 1.5, Qwen4-35B-A3B and Qwen3.8-Flash-Next on two Arc Pro B70">
+  <img src="https://github.com/urakozz/intel-arc-inference-server/releases/latest/download/speeds-light.png" width="900" alt="Writing and prompt speeds of Mistral 5 Nano, Muse Glimmer 1.5 and Qwen4-35B-A3B on two Arc Pro B70">
 </picture>
 
 <sub>Speeds of the latest release, [how they are measured](#performance)</sub>
@@ -35,17 +35,29 @@ API built for long coding-agent sessions.
 - **Long context on modest hardware.** On one 32 GB card, Muse Glimmer 1.5 and Qwen4-35B-A3B take 1M tokens and
   Qwen3.8-27B its full 262k.
 - **Several requests at once.** A coding agent and its subagents share the cards: 16 requests on Qwen4-35B-A3B write
-  **876 t/s** in total on two cards, 8 write 638 t/s on one card, and 16 on Muse Glimmer 1.5 30B write 529 t/s on two cards.
-- **One choice to make.** You pick how many requests run at once; the engine sizes context, cards and caches from
+  **876 t/s** in total on two cards, 8 write 638 t/s on one card, and 16 on Muse Glimmer 1.5 30B write 593 t/s on two cards.
+- **One choice to make.** You pick how many requests run at once. The engine sizes context, cards and caches from
   that, and tells you at startup if something does not fit.
+
+---
+
+## How it is built
+
+One engine runs every model. A model is a plug-in, its layers and one `config.jsonc`. The number of cards is a setting.
+[The architecture](docs/04-architecture.md) describes each part.
+
+<div align="center">
+<a href="docs/04-architecture.md"><img src="https://github.com/urakozz/intel-arc-inference-server/releases/latest/download/architecture-rounded.png" width="900" alt="MQB, Modular Query Blocks: the models plug into one engine. MQBServe, MQBScheduler, MQBAndermatt, XMXCaesar, SpeculationEngine, MQBMnemosyne, MQBEngine, and UbersMeerFiber between the cards"></a>
+</div>
 
 ---
 
 ## Performance
 
-Tokens per second, measured through the server with [BetterBench](https://github.com/GGZ14/BetterBench): sampled,
-its standard profile, thinking off. **Score** is BetterBench's weighted mix of its eight categories. **Prompt** is how
-fast a prompt is read: 4k / 32k.
+Tokens per second for one request, measured through the server with [BetterBench](https://github.com/GGZ14/BetterBench).
+**Every writing speed is sampled at temperature 0.7** (top-p 0.95, top-k 20), BetterBench's standard profile, not greedy.
+Thinking is off. **Score** is BetterBench's weighted mix of its eight categories. **Prompt** is how fast a prompt is read:
+4k / 32k.
 
 ### Qwen4-35B-A3B
 
@@ -69,13 +81,14 @@ divergence 0.020 against 0.083, and the same top token 97.0 % of the time agains
 <summary><b>Several requests at once</b></summary>
 <br>
 
-Total tokens per second across all requests, greedy (BetterBench's concurrency sweep). One request is the same server
-alone, for scale.
+Total tokens per second across all requests. This table alone is greedy, temperature 0 (BetterBench's concurrency
+sweep). One request is the same server alone, for scale.
 
 | Model | Setup | 1 request | 8 requests | 16 requests |
 |---|---|---:|---:|---:|
-| Muse Glimmer 1.5 30B | One card | 126 | 322 | - |
-| Muse Glimmer 1.5 30B | Two cards, `tp` | 193 | 470 | 529 |
+| Mistral 5 Nano | Two cards, `tp` | 163 | 371 | 453 |
+| Muse Glimmer 1.5 30B | One card | 134 | 354 | - |
+| Muse Glimmer 1.5 30B | Two cards, `tp` | 208 | 515 | 593 |
 | Qwen4-35B-A3B | One card | 320 | 638 | - |
 | Qwen4-35B-A3B | Two cards, `tp` | 395 | 797 | 876 |
 | Qwen4-35B-A3B | Two cards, `replica` (a model copy per card) | 313 | 910 | - |
@@ -94,8 +107,9 @@ alone, for scale.
 
 | Model | Setup | Score | Code | Prose | Prompt |
 |---|---|---:|---:|---:|---:|
-| Muse Glimmer 1.5 30B | one card | 172 | 198 | 69 | 3,722 (4k, int8) |
-| Muse Glimmer 1.5 30B | two cards, `tp` | 265 | 309 | 103 | 6,876 (4k, int8) |
+| Mistral 5 Nano | two cards, `tp` | 157 | 162 | 118 | 7,362 (32k, bf16) |
+| Muse Glimmer 1.5 30B | one card | 188 | 216 | 75 | 3,819 (4k, int8) |
+| Muse Glimmer 1.5 30B | two cards, `tp` | 294 | 339 | 114 | 6,993 (4k, int8) |
 | Inkling 2 Mini | one card | 207 | 234 | 131 | 6,274 (4k, int8) |
 | Inkling 2 Mini | two cards, `tp` | 287 | 329 | 184 | 11,023 (4k, int8) |
 | Inkling 2 Mini | one card, DSpark drafter | 141 | 152 | 93 | 6,274 (4k, int8) |
@@ -110,7 +124,8 @@ default when it is downloaded.
 DSpine pays off on structured output: on one card Qwen3.8-27B writes JSON at 230 t/s with it against 186 with DFlash 2,
 and file edits at 212 against 156, but plain prose is slower with it, so DFlash 2 stays the default.
 
-Prompt speeds use the faster int8 prompt pass (`--prefill-backend l0-int8`). More numbers:
+Prompt speeds use the faster int8 prompt pass (`--prefill-backend l0-int8`). Mistral 5 Nano has the default bf16
+pass alone, so its prompt speed is that pass's. More numbers:
 [docs/benchmarks.md](docs/benchmarks.md)
 
 ### d1-Omni-2B
@@ -127,11 +142,12 @@ Milliseconds for one pass:
 
 ## Models
 
-The Qwen models run our own quantised exports (group 64, GPTQ format), Inkling 2 Mini and Muse Glimmer 1.5 their own
+The Qwen models and Mistral 5 Nano run our own quantised exports (group 64), Inkling 2 Mini and Muse Glimmer 1.5 their own
 releases, and d1-Omni-2B its own release or our W8A8 export for the faster pass.
 
 | Model | Type | Cards | Context | Drafter |
 |---|---|---|---|---|
+| [Mistral 5 Nano](https://huggingface.co/urakozz/NemoChonk-Nano-95B-A7B-Preview-W4A16-g64-AutoRound) | hybrid MoE, 512 experts | 2 | 1M | its own MTP layer |
 | [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4) | dense | 1, 2 or 4 | 1M | [DFlash 2](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant) |
 | [**Qwen4-35B-A3B**](https://huggingface.co/urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ) | MoE, 256 experts | 1 or 2 | 1M | [DFlash 2](https://huggingface.co/urakozz/Qwen4-35B-A3B-DFlash2-W4A16-g64-AutoRound) |
 | [**Qwen3.8-Flash-Next**](https://huggingface.co/urakozz/Qwen3.8-Flash-Next-int3-experts-g64-GPTQ) | MoE, 512 experts | 2 | 262k | [DFlash 2](https://huggingface.co/urakozz/Qwen3.8-Flash-Next-DFlash2-W4A16-g64-AutoRound) |
@@ -143,14 +159,15 @@ releases, and d1-Omni-2B its own release or our W8A8 export for the faster pass.
 Qwen3.8-Flash-Next needs 64 GB of RAM and a fast NVMe for its n-gram table (128 GB of RAM to hold it in memory with
 `--n-gram-location ram`).
 
-Muse Glimmer 1.5, Qwen4-35B-A3B, Qwen3.8-Flash-Next, Inkling 2 Mini and Qwen3.8-27B read images in chat requests with
-`--vision on` (their vision tower on one of the cards; see [images](docs/17-running-models.md#images),
-[Inkling 2 Mini's](docs/17-running-models.md#images-inkling-2-mini) and
-[Muse Glimmer 1.5's](docs/17-running-models.md#muse-glimmer-15)); d1-Omni-2B reads sound, and neither d1 model reads images.
+Muse Glimmer 1.5, Mistral 5 Nano, Qwen4-35B-A3B, Qwen3.8-Flash-Next, Inkling 2 Mini and Qwen3.8-27B read images in chat
+requests with `--vision on` (their vision tower on one of the cards, see [images](docs/17-running-models.md#images),
+[Inkling 2 Mini's](docs/17-running-models.md#images-inkling-2-mini),
+[Muse Glimmer 1.5's](docs/17-running-models.md#muse-glimmer-15) and
+[Mistral 5 Nano's](docs/17-running-models.md#mistral-5-nano)). d1-Omni-2B reads sound, and neither d1 model reads images.
 
 This model also works: [Hemmingway 1.5](https://huggingface.co/michmill/Hemmingway-1.5-W4A16-g64), a fine-tune of
 Qwen3.8-27B for writing prose, quantised for this engine by [@michmill1970](https://github.com/michmill1970). It runs
-with [Qwen3.8-27B's flags and drafter](docs/17-running-models.md#hemmingway-15), text only; its license allows
+with [Qwen3.8-27B's flags and drafter](docs/17-running-models.md#hemmingway-15), text only. Its license allows
 non-commercial use (CC BY-NC 4.0).
 
 ---
@@ -161,7 +178,7 @@ You need Linux with the `xe` kernel driver. Two cards also need peer-to-peer bet
 and GuC firmware 70.83.0 or newer on the cards ([how to check and update](docs/guc-firmware.md)).
 
 ```sh
-docker pull urakozz/intel-arc-inference-server:2.0.0
+docker pull urakozz/intel-arc-inference-server:2.1.0
 ```
 
 The image runs on the Arc Pro B70 and B65. The Arc Pro B60 is another die and takes its own build: the image
@@ -200,6 +217,9 @@ hf download urakozz/Qwen3.8-27B-DFlash2-W4A16-g64-AutoRound
 # optional: the DSpine drafter for JSON and file edits on one card
 hf download urakozz/Qwen3.8-27B-DSpine-b16-W4A16-g64-AutoRound
 
+# Mistral 5 Nano (60 GB, two cards), its drafter inside
+hf download urakozz/NemoChonk-Nano-95B-A7B-Preview-W4A16-g64-AutoRound
+
 # d1-Omni-2B (4 GB) and our W8A8 export for the faster pass
 hf download LiquidAI/d1-Omni-2B
 hf download urakozz/d1-Omni-2B-W8A8-AutoRound
@@ -215,15 +235,15 @@ repository and on every GitHub release:
 
 ```sh
 curl -LO https://raw.githubusercontent.com/urakozz/intel-arc-inference-server/main/cosign.pub
-cosign verify --key cosign.pub urakozz/intel-arc-inference-server:2.0.0
+cosign verify --key cosign.pub urakozz/intel-arc-inference-server:2.1.0
 ```
 
 `cosign verify` lists the checks it made and exits non-zero when no valid signature matches the key. To read the SBOM
 or the provenance:
 
 ```sh
-docker buildx imagetools inspect urakozz/intel-arc-inference-server:2.0.0 --format '{{ json .SBOM.SPDX }}'
-docker buildx imagetools inspect urakozz/intel-arc-inference-server:2.0.0 --format '{{ json .Provenance.SLSA }}'
+docker buildx imagetools inspect urakozz/intel-arc-inference-server:2.1.0 --format '{{ json .SBOM.SPDX }}'
+docker buildx imagetools inspect urakozz/intel-arc-inference-server:2.1.0 --format '{{ json .Provenance.SLSA }}'
 ```
 
 </details>
@@ -237,14 +257,14 @@ both to a stick formatted exFAT or ext4 (FAT32 stops at 4 GB a file). A tar file
 links, which exFAT cannot hold:
 
 ```sh
-docker save urakozz/intel-arc-inference-server:2.0.0 | gzip > /media/usb/b70-serve-2.0.0.tar.gz
+docker save urakozz/intel-arc-inference-server:2.1.0 | gzip > /media/usb/b70-serve-2.1.0.tar.gz
 tar -C ~/.cache/huggingface -cf /media/usb/hf-models.tar hub/models--urakozz--Qwen4-35B-A3B-*
 ```
 
 On the offline machine:
 
 ```sh
-docker load -i /media/usb/b70-serve-2.0.0.tar.gz
+docker load -i /media/usb/b70-serve-2.1.0.tar.gz
 mkdir -p ~/.cache/huggingface && tar -C ~/.cache/huggingface -xf /media/usb/hf-models.tar
 ```
 
@@ -272,8 +292,8 @@ sudo apt install libze1=1.34.0-1~26.04~ppa1 libze-intel-gpu1=26.44.40734.11-1~26
 ```
 
 ```sh
-tar -xzf intel-inference-server-2.0.0-linux-x86_64.tar.gz
-./intel-inference-server-2.0.0/bin/b70-serve urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ
+tar -xzf intel-inference-server-2.1.0-linux-x86_64.tar.gz
+./intel-inference-server-2.1.0/bin/b70-serve urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ
 ```
 
 </details>
@@ -299,14 +319,14 @@ ctest --test-dir build
 
 ```sh
 B70="docker run --rm --device /dev/dri --group-add $(getent group render | cut -d: -f3) \
-    -v $HOME/.cache/huggingface:/root/.cache/huggingface -p 8000:8000 urakozz/intel-arc-inference-server:2.0.0"
+    -v $HOME/.cache/huggingface:/root/.cache/huggingface -p 8000:8000 urakozz/intel-arc-inference-server:2.1.0"
 
 $B70 urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ --prefix-split-last
 ```
 
 That serves an OpenAI-compatible API on port 8000, and Anthropic's Messages API for
 [Claude Code](docs/17-running-models.md#claude-code-and-other-anthropic-api-clients). `GET /health` answers 503 while
-the model loads and 200 once it serves; `GET /ready` also answers 503 while the request queue is full. For Kubernetes
+the model loads and 200 once it serves. `GET /ready` also answers 503 while the request queue is full. For Kubernetes
 there is a [Helm chart](docs/kubernetes.md). The drafter, the prefix cache and the model's own sampling settings are on
 by default.
 `--prefix-split-last` is for coding agents such as opencode that drop the model's reasoning from the history: the next
@@ -318,6 +338,7 @@ turn then hits the prefix cache exactly where it changed. Leave it off for bench
 
 ```sh
 # With two cards in the machine every model but d1 runs on both; --parallel 1 keeps it on one
+# (Qwen3.8-Flash-Next and Mistral 5 Nano need both)
 
 # Muse Glimmer 1.5, 1M context
 $B70 meta-models/Muse-Glimmer-1.5-30B-INT4 --prefix-split-last
@@ -331,6 +352,9 @@ $B70 urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ --parallel 1 --prefix-split-
 
 # Qwen3.8-Flash-Next on two cards, 262k context
 $B70 urakozz/Qwen3.8-Flash-Next-int3-experts-g64-GPTQ --prefix-split-last
+
+# Mistral 5 Nano on two cards, 1M context
+$B70 urakozz/NemoChonk-Nano-95B-A7B-Preview-W4A16-g64-AutoRound --prefix-split-last
 
 # Inkling 2 Mini
 $B70 thinkingmachines/Inkling-2-Mini --prefix-split-last
@@ -356,7 +380,7 @@ The one setting to choose is `--max-num-seqs N`. The engine sizes everything els
 | N | What you get |
 |---|---|
 | **1** (default) | One session with the largest context that fits. On two cards every chat model splits its layers over both (`tp`), the fastest single session |
-| **8** | A coding agent with subagents. The requests share the KV cache: the main session uses most of it while subagents run short, and a paused session resumes from the prefix cache in about a second. Qwen4-35B-A3B on one card, or on two (split over both by default, or a model copy per card with `--parallel replica` for the highest total); Qwen3.8-Flash-Next on two cards; Qwen3.8-27B, Inkling 2 Mini and Muse Glimmer 1.5 on one card, or on two (split over both). d1-Omni-2B and d1-2B put up to 8 waiting sequences in one pass on their own |
+| **8** | A coding agent with subagents. The requests share the KV cache: the main session uses most of it while subagents run short, and a paused session resumes from the prefix cache in about a second. Qwen4-35B-A3B on one card, or on two (split over both by default, or a model copy per card with `--parallel replica` for the highest total). Qwen3.8-Flash-Next on two cards. Qwen3.8-27B, Inkling 2 Mini and Muse Glimmer 1.5 on one card, or on two (split over both). d1-Omni-2B and d1-2B put up to 8 waiting sequences in one pass on their own |
 | **16** | Every one of these chat models on two cards, split over both. Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini also run as a model copy per card with `--parallel replica`, 8 a card |
 
 Each request can set its reasoning effort (`reasoning_effort`: `xhigh`, `high`, `low` or `off`). The drafter can be
@@ -376,7 +400,7 @@ Every flag and recipe: [docs/17-running-models.md](docs/17-running-models.md)
 
 AGPL-3.0-only ([LICENSE](LICENSE)), with a commercial licence for companies that cannot work under the AGPL:
 [LICENSING.md](LICENSING.md) explains which applies to you. The official Docker image and tarball are free to use, for
-companies too; they also hold proprietary components under
+companies too. They also hold proprietary components under
 [their own license](LICENSES/LicenseRef-Proprietary-Components.txt).
 
 Written by Jürgen Kozyrev. Join us on the [OpenArc Discord](https://discord.gg/dNWkGB9fvJ).

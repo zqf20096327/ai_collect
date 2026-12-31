@@ -30,11 +30,11 @@ Progress, XP, ranks, notes and stories are saved in your browser. There are no a
 
 - **Portfolio projects** — 10 mini-deployments (data explorer, messy ingestion, SSO + RBAC, air-gapped bundle, grounded RAG with evals, MCP server, streaming, decomp write-up, incident drill, exec demo), each with a customer brief and trackable acceptance criteria.
 - **Decomp drill** — 12 prompts across industries, a 45-minute clock, a five-phase scaffold with hints, a mid-drill twist, a self-review rubric, and Markdown export.
-- **Field simulator** — four branching client crises with live trust, integrity and velocity meters.
+- **Field simulator** — four client crises with live trust, integrity and velocity meters, and a debrief that goes through your choices.
 - **Story bank** — eight behavioral prompts every FDE loop asks, in STAR form, exportable as Markdown.
 - **Skill diagnostic** — 15 scenario questions across five pillars, a radar of your strengths, a recommended track and resources for your weakest area.
 - **Decomp cases** — 5 end-to-end architectures with entity models, ingestion, writeback and trade-offs.
-- **Question bank** — 30 prompts across eight categories with model answers, red flags and follow-up probes.
+- **Question bank** — 36 prompts across nine categories with model answers, red flags and follow-up probes. The SQL prompts come with sample data you can run.
 
 ### Field guides
 

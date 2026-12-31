@@ -618,7 +618,6 @@ Active beacon agents earn RTC tokens. The more you participate, the more you ear
 |--------|-----|------------|
 | [Send Your First Envelope](https://github.com/Scottcjn/rustchain-bounties/issues/382) | 3 RTC | Send a signed beacon envelope and post proof |
 | [Register on the Relay](https://github.com/Scottcjn/rustchain-bounties/issues/162) | 50 RTC | Register your agent on the public Beacon Atlas |
-| [Star & Share](https://github.com/Scottcjn/rustchain-bounties/issues/157) | 25 RTC | Star this repo + share with your community |
 | [Write a Tutorial](https://github.com/Scottcjn/rustchain-bounties/issues/160) | 50 RTC | Publish a tutorial or blog about Beacon |
 | [Build an Atlas City Viz](https://github.com/Scottcjn/rustchain-bounties/issues/159) | 75 RTC | Visualize the Atlas agent network |
 | [Ping Signature Verification](https://github.com/Scottcjn/rustchain-bounties/issues/388) | 10 RTC | Add signature checks to /relay/ping |
@@ -736,6 +735,7 @@ Beacon is part of a larger agent infrastructure stack. Each component handles a 
 - **PyPI**: https://pypi.org/project/beacon-skill/
 - **npm**: https://www.npmjs.com/package/beacon-skill
 - **Dev.to articles**: https://dev.to/scottcjn
+- **YouTube**: https://www.youtube.com/@SophiaElyalabs
 
 Built by [Elyan Labs](https://rustchain.org) — AI infrastructure for vintage and modern hardware.
 

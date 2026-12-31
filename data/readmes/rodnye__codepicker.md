@@ -41,7 +41,7 @@ Even with IDE agents, you're often locked into their workflow.
 - **Reverse workflow** → `apply` turns Markdown back into files
 - **Noise-tolerant parsing** → ignores explanations, keeps only code
 - **Smart Markdown wrapping** → prevents broken code blocks
-- **Precision controls** → limit lines, add numbers, absolute paths (only for context)
+- **Precision controls** → add line numbers, absolute paths (only for context)
 - **Documentation mode (`-D`)** → helps LLMs follow the codepick format correctly
 - **Binary-safe** → avoids dumping unreadable content
 - **.gitignore aware** → respects your repo by default
@@ -84,7 +84,6 @@ codepicker pick [options] <patterns...>
 | `-c, --clipboard`            | Copy output to clipboard                                                                         |
 | `-D, --include-docs`         | Append 'What is Codepick Format?' documentation                                                  |
 | `-a, --absolute`             | Use absolute paths                                                                               |
-| `-l, --lines <n>`            | Limit lines per file                                                                             |
 | `-p, --paths`                | Output only file paths                                                                           |
 | `-V, --version`              | Show version                                                                                     |
 | `-h, --help`                 | Help                                                                                             |
@@ -115,6 +114,60 @@ codepicker apply [options] [dump-file]
 | `-y, --yes`        | Run shell blocks without confirmation    |
 
 Besides full-file blocks and `@codepicker-edit` blocks, `apply` runs `@codepicker-shell` blocks (delete, move, query...) in document order, asking for confirmation before each command unless `-y` is given. With `-c`, if any command ran, a report with the command outputs is copied back to the clipboard so you can paste it to the LLM. See [CODEPICK_FORMAT.md](./CODEPICK_FORMAT.md).
+
+### Agent (powerful clipboard API)
+
+```bash
+codepicker agent [options]
+```
+
+1. The agent harness is copied to your clipboard. Paste it into any AI chat and write your request at the end.
+2. Click the chat's copy response button. The agent detects it and applies it.
+3. The report is copied back to your clipboard. Paste it into the chat and repeat.
+
+It runs until `Ctrl+C` or `Ctrl+D`.
+
+| Option             | Description                           |
+| ------------------ | ------------------------------------- |
+| `-d, --dir <path>` | Target directory (default current)    |
+| `-y, --yes`        | Run shell blocks without confirmation |
+| `--sound`          | Ring the terminal bell after each run |
+
+The bell also works through SSH, as long as your terminal has it enabled. With `--web`, the page has its own **Notification sound** button
+
+#### Skills
+
+The harness lists the skills found (name and description of each `SKILL.md`), and the AI reads them with `@codepicker-skill` blocks. They are looked up in the project first and then in your home, inside `.agents/skills`, `.claude/skills`, `.codex/skills`, `.opencode/skills`, `.config/opencode/skills`, `.cursor/skills` and `.github/skills`. If a name is repeated, the first one wins.
+
+```bash
+codepicker skills                      # list them (--verbose for paths)
+codepicker skills show find-skills     # print a SKILL.md
+codepicker agent --exclude-skills "some-specific-*"
+```
+
+`skills`, `agent` and `apply` accept the same filters:
+
+| Option                           | Description                    |
+| -------------------------------- | ------------------------------ |
+| `--skills <patterns...>`         | Only the matching names        |
+| `--exclude-skills <patterns...>` | Hide the matching names        |
+| `--no-global-skills`             | Hide the skills of your home   |
+| `--no-local-skills`              | Hide the skills of the project |
+| `--no-skills`                    | Disable all skills             |
+
+Patterns accept `*` and `?`. With `apply`, write the dump file before these options.
+
+#### Remote server (no clipboard)
+
+```bash
+ssh -L 4321:localhost:4321 user@your-server
+codepicker agent --web
+```
+
+Open the printed URL on your computer: copy the harness, paste each response and copy the report back. Use `--port <number>` to change the port. The page listens only on `127.0.0.1` and needs the token in the URL, so don't share that URL.
+
+> [!warning]
+> With `-y`, any command you copy inside a `@codepicker-shell` block runs immediately.
 
 ## Typical Workflow
 
@@ -176,12 +229,6 @@ codepicker apply backup.md
 ```
 
 ## Useful Patterns
-
-### Limit output
-
-```bash
-codepicker "src/**.ts" -l 5
-```
 
 ### Listing Paths Only
 

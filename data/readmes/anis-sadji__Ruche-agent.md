@@ -148,15 +148,24 @@ Some agents run Python scripts. They need Python 3, available as `python` on you
 
 ### 1. Start the app
 
-You have two ways to launch Ruche Agent:
+You have two ways to launch Ruche Agent, plus a development mode:
 
 **Option A - One-click launcher (Windows)**
 
-Double-click **`Démarrer Ruche Agent.bat`**. It automatically creates `.env` files if missing, starts the backend (`http://localhost:3010`) and the frontend (`http://localhost:3011`), waits until both are ready, and opens your browser. *(When opening the `.bat`, please wait a moment for the backend to finish loading: it takes a little time on startup.)*
+Double-click **`Démarrer Ruche Agent.bat`**. It automatically creates `.env` files if missing, starts the app, waits until it is ready, and opens your browser on `http://localhost:3010`. *(The first start, and the first one after an update, can take a few minutes: the interface is compiled then.)*
 
-**Option B - Manual launch (two terminals)**
+**Option B - Command line (Windows, macOS, Linux)**
 
-Open two separate terminals:
+```bash
+cd backend-node
+npm run app
+```
+
+Then open **`http://localhost:3010`** in your browser.
+
+**For development (two terminals)**
+
+To see your changes as you edit the code, run the backend and the interface separately:
 
 ```bash
 # Terminal 1 - Backend (http://localhost:3010)

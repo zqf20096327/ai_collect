@@ -34,6 +34,8 @@ And it stays yours to control:
 
 - **Any AI.** Use the plan you already have through [Claude Code, Codex, Copilot and others](#apps-you-are-signed-in-to), [your own API key](#your-own-api-key), or a free model on your own computer with [Ollama](#ollama).
 - **Private voice.** Speech becomes text [on your computer](#voice), and the sound is never sent.
+- **Knows your documents.** [Choose folders](#knowledge) and ask about what is in them.
+- **Repeats what you do often.** Save a task as a [skill](#skills) and start it with a slash and its name.
 - **Asks first.** It checks with you before it [sends, buys or deletes](#safety), and Esc stops it at any time.
 - **No middleman.** No DeskPincer account, server or analytics.
 
@@ -134,6 +136,47 @@ Under **Instructions** in the control panel you can tell the AI how you want it 
 
 Longer texts use more tokens. [Low token usage](#usage-and-tokens) adds a few lines of its own to either prompt.
 
+### Knowledge
+
+Under **Knowledge** in the control panel you can choose folders to ask about, such as your contracts, notes or manuals. DeskPincer indexes the documents in them, and the AI answers from those and lists its sources at the end of the answer.
+
+1. Click **Add folders…** and choose one or several.
+2. Choose how to split and search the documents, then click **Index**.
+3. On the Home page, pick the folders to talk to, one or many, and ask. The control panel stays open while you do. In the small panel, `/knowledge` and a name does the same.
+
+With no folder picked, DeskPincer works on your screen as usual. With one picked it still can, if you ask for that.
+
+**Sources you can check.** The sources are listed under each answer, by document and page. Click one, and the document opens in the control panel with the cited words highlighted, and the passage around them in a lighter colour. On a Mac, a PDF shows the page as it looks. Other documents, and PDFs on Windows, show their text. **Open document** opens the file in its own app. Scripts and web pages are only shown in their folder, so that nothing in them runs.
+
+DeskPincer looks the cited words up in the document itself. If they are not there exactly, or the document has changed since, it says so. The AI can still misunderstand what it cites, so check what matters. Sources are kept until you quit DeskPincer.
+
+**It keeps up by itself.** A document that you add, change, move or delete is added, changed or deleted in the index within seconds, and what changed while DeskPincer was closed is caught up on when it starts. If you delete the folder, or move or rename it, its index is deleted and it leaves the list. A folder on a drive that is not connected keeps its index.
+
+**Splitting (chunking).** An answer is only as good as the passages it is built on, so there are two ways:
+
+- **AI decides.** Your AI provider sees short samples of each kind of document, by file type and content, and picks a way for each: clauses of a contract by heading, a chat by lines, and so on. **Details** shows what it chose and why. This sends [samples](#what-stays-on-your-computer-and-what-is-sent) to the provider and uses some tokens. If it does not answer, DeskPincer goes by the kind of text.
+- **My own.** By headings, paragraphs, sentences, lines or length alone, with the longest passage and the overlap you want.
+
+**Searching (indexing).** Going by **words** needs nothing else, and the AI tries several wordings. **Words and meaning** also finds passages that say the same in other words. It needs [Ollama](#ollama) with an embedding model, such as from `ollama pull embeddinggemma`, and takes longer to index.
+
+**What it reads.** PDF, Word (`.docx`), PowerPoint (`.pptx`), OpenDocument text and slides, plain text, Markdown, web pages, CSV, JSON and other text formats, and source code. Not spreadsheets in Excel's own format, pictures or scanned pages without text. It leaves out hidden files, links, files that are only in the cloud, files over 4 MB (100 MB for PDF and Office), and files with “password”, “secret” or “credential” in their name. One folder can hold up to 20,000 documents and 64 MB of text.
+
+### Skills
+
+A skill is a task you want done again and again, saved under a name. Each is a command of its own: type `/` to see yours next to the other [commands](#commands), narrow the list by typing, and add what is special this time:
+
+```text
+/side-by-side Notes and Safari
+```
+
+`/skill` lists yours and the recommended ones. After `/skill`, the beginning of a name is enough if only one starts with it. A skill cannot have the name of a command, such as `skills`, or of another skill. If a folder you put there yourself has such a name, the command goes first and `/skill` still starts the skill. Under **Skills** in the control panel you can:
+
+- **Install a recommended one**, after a look at what it does: `tidy-desktop`, `clean-downloads`, `summarise-this`, `check-writing`, `inbox-overview` and `side-by-side`. Using one installs it too.
+- **Make your own** with a name and steps in plain words, or change one you have.
+- **Add one from a folder** with a `SKILL.md`, the format that Claude Code, Codex and others use. DeskPincer takes only the text of that file. It has no shell, so skills that need scripts or a terminal will not work as they are.
+
+DeskPincer follows a skill like a request from you, so read one that someone else wrote before you use it. The [safety rules](#safety) stay on. The AI sees a skill only when you use it, so having many costs no tokens. They are kept in `skills` in the [settings folder](#settings), one folder each.
+
 ## Providers
 
 Choose who does the thinking under **Models** in the control panel, or under **Provider** in the icon's menu. Changing the provider or the model starts a new conversation. Pick a model that understands pictures, because it has to see the screen. One that cannot goes by the text of the window alone.
@@ -179,7 +222,7 @@ Install one and sign in, and DeskPincer finds it. Until you choose a provider, i
 
 **For a Gemini plan, use Antigravity CLI.** Google [ended the sign-in with personal accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) in Gemini CLI in June 2026. A [Gemini API key](#your-own-api-key) is billed separately from the plan. Which models you can choose, also those from other makers, depends on your plan.
 
-DeskPincer starts each of these with its own tools, plugins and MCP servers switched off, so it has only DeskPincer's three. If one reaches for another tool anyway, for example because a new version changed its options, DeskPincer stops it and tells you. Antigravity CLI has to show that it is limited to these before DeskPincer sends it anything.
+DeskPincer starts each of these with its own tools, plugins and MCP servers switched off, so it has only DeskPincer's. If one reaches for another tool anyway, for example because a new version changed its options, DeskPincer stops it and tells you. Antigravity CLI has to show that it is limited to these before DeskPincer sends it anything.
 
 If you correct the AI while it works, Claude Code, Codex, Antigravity CLI, Ollama and the services with an API key take that in as they go. The others have to stop and start again with your message, which takes a moment longer.
 
@@ -194,17 +237,18 @@ If you correct the AI while it works, Claude Code, Codex, Antigravity CLI, Ollam
 | Turn the microphone on or off  | Control-Option-V, or the microphone in the panel | Ctrl+Alt+V, or the microphone in the panel               |
 | Send, or start a new line      | Return, or Shift-Return                          | Enter, or Shift+Enter                                    |
 | Stop the work                  | Esc, or Stop                                     | Esc, or Stop                                             |
+| Hide a panel when idle         | Esc, while typing in it or pointing at it        | Esc, while typing in it or pointing at it                |
 | Open the menu                  | Right-click or Control-click the menu bar icon   | Right-click the tray icon                                |
 | See the conversation so far    | The arrow in the panel. Select text to copy it   | The arrow in the panel. Right-click a message to copy it |
 | Start a new conversation       | The pencil in the panel, or `/clear`             | The pencil in the panel, or `/clear`                     |
 
-Replies can have headings, lists, code and links. Only web and mail links can be clicked. If a link's text names another address, the real one is shown after it. HTML stays plain text, and pictures are not loaded.
+Replies can have headings, lists, tables, code and links. The small panel shows a table as a list. Only web and mail links, and [sources](#knowledge) in your documents, can be clicked. If a link's text names another address, the real one is shown after it. HTML stays plain text, and pictures are not loaded.
 
 An amber edge around the screen means it has the mouse. You share one pointer, so moving the mouse can knock a click off target, but does not stop the work unless you turn on [`takeover`](#settings).
 
 ### Commands
 
-Type `/` in the small panel to see these. They also work where you type in the control panel, and never go to the AI.
+Type `/` in either panel to see these and your [skills](#skills). In the control panel, use the arrow keys, Tab or a click to pick one, and those with a page there open it, such as `/skills`, `/models` and `/usage`. Only skills send something to the AI.
 
 | Command           | What it does                                                                  |
 | ----------------- | ----------------------------------------------------------------------------- |
@@ -215,13 +259,15 @@ Type `/` in the small panel to see these. They also work where you type in the c
 | `/usage`          | Shows or hides limits and tokens                                              |
 | `/model opus`     | Uses another model. Part of the name is enough, and `/model` alone lists them |
 | `/provider codex` | Uses another provider that is ready, or lists them                            |
+| `/skill name`     | Does a [skill](#skills), with anything you add after its name, or lists them  |
+| `/knowledge notes`| Talks to other [folders](#knowledge), to `all` or `off`, or lists them. Also `/kb`|
 | `/voice`          | Turns the microphone on or off. Also `/mic`                                   |
 | `/low`            | Turns low token usage on or off                                               |
 | `/update`         | Looks for a new version                                                       |
 | `/quit`           | Quits DeskPincer. Also `/exit`                                                |
 | `/help`           | Lists these commands                                                          |
 
-Changing the model, the provider or low token usage starts a new conversation, and waits until the current work is done. Anything else that starts with a slash, such as a file's path, is an ordinary request.
+Changing the model, the provider or low token usage starts a new conversation. These and `/knowledge` wait until the current work is done. Anything else that starts with a slash, such as a file's path, is an ordinary request.
 
 ## Voice
 
@@ -308,7 +354,7 @@ These rules are in the app (`src/guard.rs`), not only in the AI's instructions:
 
 - **It asks first** before it clicks things named Send, Delete, Buy, Pay and similar, before Return or several lines of text in a chat app or terminal, and before anything the AI itself marks as hard to undo. No answer within three minutes counts as no, or two and a half with Antigravity CLI, which does not wait longer. On Windows it also asks before every click in Settings, and before Enter in File Explorer, search or the Run box, because those can start programs.
 - **It stays out of** password fields, password managers, system permission prompts, and privacy and security settings.
-- **The AI gets three tools**: `look`, `act` and `point`. It has no shell and cannot change files directly. Codex can still read the instructions of skills you installed for it.
+- **The AI gets three tools**: `look`, `act` and `point`, and `knowledge` once you have a [knowledge base](#knowledge), which only reads the index of the folders you chose. It has no shell and cannot change files directly. Codex can still read the instructions of skills you installed for it.
 
 **Dangerously Allow All Actions** in the icon's menu, the same switch under **Safety** in the control panel, or **Dangerously allow all…** next to **Allow once** when it asks, turns off the questions, after a warning you have to agree to. DeskPincer then sends, buys, deletes and runs things without asking, so a mistake or a misleading web page can do real harm. It still stays out of everything in the second point above, and Esc still stops it. The panel says so while it is on, with a button to turn it off. It is never saved: it ends when you turn it off, or when DeskPincer quits or restarts, also for an update. You cannot turn it on while the AI is working, so that it cannot do it for you. While DeskPincer waits for your answer to a question, the AI is held still, so then you can.
 
@@ -322,6 +368,10 @@ DeskPincer itself runs on your computer, but the AI usually does not. To decide 
 | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | What you type, or say once it is turned into text, with the name of the app and the title of the window you are in           | **Sent to the provider**                                                                                                                                                                                                                                                                             |
 | The system prompt, with your [additional instructions](#instructions)                                                        | **Sent to the provider** with every request. Also saved in the settings file, so do not put passwords in it                                                                                                                                                                                          |
+| The steps of a [skill](#skills), and what you add to them                                                                    | **Sent to the provider** when you use the skill. The skills themselves are kept in the [settings folder](#settings)                                                                                                                                                                                  |
+| Passages from your [knowledge bases](#knowledge) that fit what you ask, with the names of the documents                      | **Sent to the provider** when you talk to those folders, for each search the AI makes                                                                                                                                                                                                                |
+| Samples of the documents in a knowledge base, if the AI decides how to split them                                            | **Sent to the provider** when you index the folder, and when a new kind of document appears: at most two samples of 1,500 characters for each kind                                                                                                                                                   |
+| The index of a knowledge base, with the text of its documents                                                                | Local, in `knowledge` in the [settings folder](#settings). To search by meaning, the passages also go to your Ollama, wherever you told DeskPincer it is                                                                                                                                             |
 | Screenshots of the front window and whatever is over or close around it, or of the whole display with everything on it       | **Sent to the provider**                                                                                                                                                                                                                                                                             |
 | Text from the front window: its app, title, buttons, fields and what is in them                                              | **Sent to the provider**                                                                                                                                                                                                                                                                             |
 | The sound of your voice                                                                                                      | Stays local. Kept in memory while it is turned into text, never saved                                                                                                                                                                                                                                |
@@ -446,6 +496,7 @@ The [control panel](#control-panel) changes nearly all of these for you, right a
 | `low_tokens`     | `false`            | `true` uses [fewer tokens](#usage-and-tokens)                                                                                                                  |
 | `instructions`   |                    | [Additional instructions](#instructions) for the AI, added to the system prompt                                                                                |
 | `system_prompt`  |                    | Replaces the [system prompt](#instructions). Without it, DeskPincer uses its own                                                                               |
+| `knowledge`      |                    | Your [knowledge bases](#knowledge). DeskPincer writes this                                                                                                     |
 | `hotkey`         | `"ctrl+alt+Space"` | Opens or hides the panel                                                                                                                                       |
 | `takeover`       | `false`            | `true` stops the work whenever you move the mouse, click or type                                                                                               |
 | `auto_update`    | `true`             | `false` stops DeskPincer from [updating itself](#updates)                                                                                                      |
@@ -541,7 +592,7 @@ Contributions are welcome. The `master` branch is protected, so changes go in th
 | `api.rs`, `api/`             | Works with Ollama and API keys. Runs as a separate process, started like any other provider                                                                                                                                                                                                                                                                                                 |
 | `secrets.rs`                 | Keeps the API keys in the system's own store                                                                                                                                                                                                                                                                                                                                                |
 | `mcp.rs`                     | Offers the tools to the provider, and only to the copy it started                                                                                                                                                                                                                                                                                                                           |
-| `desktop.rs`                 | The three tools                                                                                                                                                                                                                                                                                                                                                                             |
+| `desktop.rs`                 | Three of the tools                                                                                                                                                                                                                                                                                                                                                                             |
 | `tree.rs`                    | Turns a window into the text list the AI reads                                                                                                                                                                                                                                                                                                                                              |
 | `scene.rs`                   | Words that list for the AI, and later only what changed                                                                                                                                                                                                                                                                                                                                     |
 | `usage.rs`                   | The usage that providers report, and how the panel words it                                                                                                                                                                                                                                                                                                                                 |
@@ -550,6 +601,8 @@ Contributions are welcome. The `master` branch is protected, so changes go in th
 | `speech.rs`                  | Reads replies out, with voices that users can add                                                                                                                                                                                                                                                                                                                                                                      |
 | `console.rs`, `console.html` | The control panel, and the page it shows                                                                                                                                                                                                                                                                                                                                                    |
 | `commands.rs`                | What starts with a slash, such as `/clear`                                                                                                                                                                                                                                                                                                                                                  |
+| `knowledge/`                 | Knowledge bases: reading documents, splitting them, the index, keeping it up to date, and showing sources                                                                                                                                                                                                                                                                                                    |
+| `skills.rs`, `skills/`       | The tasks users save as commands, and the ones we recommend                                                                                                                                                                                                                                                                                                                                |
 | `talk.rs`                    | What the panel does with the microphone                                                                                                                                                                                                                                                                                                                                                     |
 | `history.rs`                 | The conversation so far                                                                                                                                                                                                                                                                                                                                                                     |
 | `guard.rs`                   | What needs a yes, and what is refused                                                                                                                                                                                                                                                                                                                                                       |

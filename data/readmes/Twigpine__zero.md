@@ -215,6 +215,14 @@ zero models list
 zero doctor
 ```
 
+If an upgraded `config.json` contains one legacy provider profile without a
+name, repair it with `zero providers repair-config`. The command preserves the
+saved `activeProvider` name (falling back to `openai`). If a row already has that
+exact name, the command preserves the field merge older releases used, with
+later nonempty fields taking precedence. An explicit `--name <unique-name>`
+keeps the legacy row separate instead. Case-only collisions and multiple
+unnamed rows are not merged by guessing; follow the error's repair guidance.
+
 For API providers, set the matching environment variable before setup or enter
 the key in the wizard:
 
@@ -484,7 +492,7 @@ zero exec             one-shot or scripted agent run
 zero setup            first-run provider setup
 zero auth             OAuth/login helpers for supported providers
 zero models           model registry and capabilities
-zero providers        provider profiles and detection
+zero providers        provider profiles, recovery, and detection
 zero doctor           setup, key, and connectivity checks
 zero context          context-budget report
 zero repo-map         deterministic repository map
@@ -575,6 +583,15 @@ session (background connection prewarm + request-prefix telemetry) for headless
 `zero exec` runs against official OpenAI profiles. Off by default; `0`, `false`,
 or `off` disable it. A/B-benchmark it by running the same `zero-perf-bench` suite
 with the variable unset and set.
+
+With an OpenAI API key, models from GPT-5.4 on use the Responses API, because Chat
+Completions has no tool calls while they reason. The codex and pro models use it too,
+and so does a model name that Zero does not know. The older models stay on Chat
+Completions. `ZERO_OPENAI_RESPONSES=1` selects the Responses API for every model
+and `0`, `false`, or `off` selects Chat Completions. `"apiFormat": "responses"` in
+a provider profile selects the Responses API for that profile. Other endpoints
+always use Chat Completions. The optimized turn session above is for Chat
+Completions only.
 
 Native ChatGPT Responses sessions are enabled by default. Set
 `ZERO_CHATGPT_TURN_SESSION=0`, `false`, or `off` to restore stateless HTTP/SSE

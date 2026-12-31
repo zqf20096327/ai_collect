@@ -28,9 +28,13 @@
   <a href="README.id.md">Bahasa Indonesia</a>
 </p>
 
+<!-- true-at: v0.24.0 benchmarks/longmemeval/receipts/v0.24.0-default-500q/summary.json -->
+
 ---
 
 ## Quick start
+
+<!-- true-at: v0.24.2 crates/uteke-core/src/embed/engine.rs -->
 
 ```bash
 # Install (macOS Apple Silicon, Linux; Windows: see below)
@@ -81,6 +85,9 @@ Rather not run anything locally? **[Uteke Cloud](https://uteke.app/?utm_source=g
 
 ## Benchmarks
 
+<!-- true-at: v0.24.0 benchmarks/longmemeval/receipts/v0.24.0-default-500q/summary.json -->
+<!-- true-at: v0.24.0 benchmarks/longmemeval/COMPARISON.md -->
+
 [LongMemEval-S](https://arxiv.org/abs/2410.10813) (ICLR 2025) hides the facts an agent needs across ~115 chat sessions per question and checks whether retrieval finds them. 500 hand-curated questions, five memory abilities. Uteke runs the full suite with **zero LLM calls in the retrieval path**: local embeddings, one CPU, deterministic.
 
 Scored the way the benchmark's own retrieval scorer does it: the 470 answerable questions (the 30 abstention questions are left out), top 5 sessions.
@@ -126,7 +133,7 @@ Every question's evidence lands in the top 50 (zero misses). What's left is orde
 </details>
 
 > **🎯 Don't trust our benchmark. Run it yourself.** Public dataset, committed raw outputs for every validated release, scoring you can recompute in ~20 lines of Python. Verifying the committed results takes a minute and needs no embedder; re-running all 500 questions costs about $10.
-> **👉 [benchmarks/longmemeval/REPRODUCING.md](benchmarks/longmemeval/REPRODUCING.md)** · 🧾 Receipts: [v0.24.0 run](benchmarks/longmemeval/receipts/v0.24.0-default-500q/) · [v0.19.0 run](benchmarks/longmemeval/receipts/v0.19.0-default-500q/)
+> **👉 [benchmarks/longmemeval/REPRODUCING.md](benchmarks/longmemeval/REPRODUCING.md)** · 🧾 Receipts: [v0.24.0 run](benchmarks/longmemeval/receipts/v0.24.0-default-500q/) · [v0.19.0 run](benchmarks/longmemeval/receipts/v0.19.0-default-500q/) · [develop a9f2c7f9 guard run](benchmarks/longmemeval/receipts/dev-a9f2c7f9-default-500q/)
 
 **LoCoMo.** LoCoMo end-to-end QA measures answer accuracy, and the result depends on the LLM answerer and the LLM judge used. In an internal comparison, identical answers were scored up to 8 points apart when only the judge model was swapped. For that reason we do not publish a single LoCoMo number in this README. The full table, the per-judge figures and the receipts are in [benchmarks/locomo/RESULTS.md](benchmarks/locomo/RESULTS.md). Retrieval recall, which needs no judge, remains the metric we rely on.
 
@@ -151,6 +158,10 @@ Every question's evidence lands in the top 50 (zero misses). What's left is orde
 ---
 
 ## Why Uteke
+
+<!-- true-at: v0.24.0 benchmarks/longmemeval/receipts/v0.24.0-default-500q/summary.json -->
+<!-- true-at: v0.17.0 benchmarks/internal/RESULTS.md -->
+<!-- true-at: v0.24.2 crates/uteke-core/src/embed/engine.rs -->
 
 On Monday you tell your agent how you deploy. By Thursday it has no idea. Every session starts from zero, and every agent keeps its own half-memory.
 
@@ -230,6 +241,8 @@ Author attribution on every memory; cross-agent recall without manual sync. 📖
 ---
 
 ## Features
+
+<!-- true-at: b4b6d25 crates/uteke-core/src/memory/vector.rs -->
 
 | Memory | Search | Integrations | Privacy & operations |
 |---|---|---|---|
@@ -358,6 +371,9 @@ docker run -d -p 127.0.0.1:8767:8767 -v uteke-data:/data codecoradev/uteke:lates
 ---
 
 ## FAQ
+
+<!-- true-at: v0.24.2 crates/uteke-core/src/embed/engine.rs -->
+<!-- true-at: v0.17.0 benchmarks/internal/RESULTS.md -->
 
 <details>
 <summary><strong>"Fully offline", but there's a Uteke Cloud?</strong></summary>

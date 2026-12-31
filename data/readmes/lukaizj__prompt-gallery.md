@@ -135,7 +135,8 @@ node scripts/verify.js
 ## 交流支持 (Contact)
 
 > [!TIP]
-> 欢迎 [Issue](https://github.com/lukaizj/prompt-gallery/issues) / PR 或点个 [Star](https://github.com/lukaizj/prompt-gallery) 支持持续更新。
+> 欢迎 [Issue](https://github.com/lukaizj/prompt-gallery/issues) / PR 或点个 [Star](https://github.com/lukaizj/prompt-gallery) 支持持续更新。  
+> **商务合作 / 赞助**：站内赞助位、AI 工具推广合作、授权转载或私有化定制，请加主理人微信并备注 **`合作`**（非诚勿扰）。
 
 <table align="center" width="100%">
   <tr>
@@ -153,15 +154,17 @@ node scripts/verify.js
 <br>
 <table align="center" width="100%">
   <tr>
-    <th align="center" width="50%">AI 好用工具交流群</th>
-    <th align="center" width="50%">赞赏支持</th>
+    <th align="center" width="33%">AI 好用工具交流群（1 群）</th>
+    <th align="center" width="33%">AI 交流群（2 群）</th>
+    <th align="center" width="33%">赞赏支持</th>
   </tr>
   <tr>
-    <td align="center"><img src="assets/wechat-group-0105.jpg" width="160" alt="奇点造物所 AI 好用工具交流群" /></td>
-    <td align="center"><img src="assets/sponsor.png" width="160" alt="微信赞赏支持" /></td>
+    <td align="center"><img src="assets/wechat-group-0105.jpg" width="150" alt="奇点造物所 AI 好用工具交流群 1 群" /></td>
+    <td align="center"><img src="assets/wechat-group-2-0107.png" width="150" alt="奇点造物所 AI 交流群 2 群" /></td>
+    <td align="center"><img src="assets/sponsor.png" width="150" alt="微信赞赏支持" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>扫码入群（过期请加主理人微信备注 <code>开源</code> 拉群）</sub></td>
+    <td align="center" colspan="2"><sub>1 群已满或过期请扫 2 群（仍失效请加主理人微信备注 <code>开源</code> 拉群）</sub></td>
     <td align="center"><sub>觉得省时，请作者喝杯冰美式</sub></td>
   </tr>
 </table>

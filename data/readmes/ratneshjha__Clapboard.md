@@ -1,6 +1,6 @@
 # Clapboard
 
-*Formerly Local Director.* Turn a story into a storyboard, stills and AI video clips, on your own PC or with cloud services. Current version: **v8C**.
+*Formerly Local Director.* Turn a story into a storyboard, stills and AI video clips, on your own PC or with cloud services. Current version: **v8E**. Hindi: [README.hi.md](README.hi.md).
 
 Your story -> beats -> dialogue -> stills -> MiniMax H3 clips (ComfyUI or fal.ai) -> one finished film.
 
@@ -38,7 +38,7 @@ You can mix them, for example Ollama for writing and fal.ai for video. Cloud set
 - **A writer:** Ollama (or llama.cpp / LM Studio) with a model, or an API key for Gemini or an NVIDIA / OpenAI-compatible service.
 
 ## Quick start
-**Windows installer (easiest).** Open **Releases**, download `ClapboardSetup-<version>.exe` and run it. No Python needed. Windows may show a blue "Windows protected your PC" screen because the installer is not signed: click **More info**, then **Run anyway**. Start Clapboard from the Start Menu. A small black window opens and your browser shows the app; close the black window to quit. Your projects, settings and API keys are kept in `%APPDATA%\Clapboard\data`, so updating or uninstalling never deletes them. To update, run the newer installer over the old one.
+**Windows installer (easiest).** Open [**Releases**](https://github.com/ratneshjha/Clapboard/releases/latest), download `ClapboardSetup-<version>.exe` and run it. No Python needed. Windows may show a blue "Windows protected your PC" screen because the installer is not signed: click **More info**, then **Run anyway**. Start Clapboard from the Start Menu. A small black window opens and your browser shows the app; close the black window to quit. Your projects and settings are kept in `%APPDATA%\Clapboard\data` (and your API keys in the Windows Credential Manager, see "Your API keys"), so updating or uninstalling never deletes them. To update, run the newer installer over the old one.
 
 *Coming from the zip version?* Copy your old `data` folder into `%APPDATA%\Clapboard\` (paste this in the File Explorer address bar to get there), so it becomes `%APPDATA%\Clapboard\data`.
 
@@ -59,7 +59,7 @@ python app.py
 ```
 Then open `http://127.0.0.1:7860` in your browser. Next time, run the second and fourth lines only.
 
-The app keeps your projects, settings and API keys in a `data` folder: next to the app when run from source, in `%APPDATA%\Clapboard\data` when installed. The black window prints the exact folder ("Your projects and settings are in: ..."). Never share or upload that folder.
+The app keeps your projects and settings in a `data` folder: next to the app when run from source, in `%APPDATA%\Clapboard\data` when installed. The black window prints the exact folder ("Your projects and settings are in: ..."). Never share or upload that folder. API keys are not in it when the system key store is used (see "Your API keys"), but projects may hold private photos.
 
 ## Writer (Setup tab)
 | Writer | What you need | Notes |
@@ -241,7 +241,7 @@ Pinning the last frame of a clip as the next clip's first frame copies its softn
 - **If extra speech still appears:** use *What went wrong? > Extra speech* (it starts a fresh seed), render the scene once without that character's voice sample (a different, clearer sample usually fixes it), and change verbs like "explains" or "argues" in "What happens" to physical actions such as "stands", "looks" or "gestures".
 
 ### Cloud rendering, no strong PC needed (v7q)
-Setup has a **Cloud rendering** card. Tick *Render video on fal.ai* to make the clips with MiniMax H3 (or H3 Max Turbo) on fal.ai instead of ComfyUI, and/or *Make stills with the Ideogram API*. Paste your keys (they stay in `data/config.json`), pick a draft size and a final size, and set a **spending cap** in dollars. The board then shows "about $X" for the scenes still to render, and a run stops when the next clip would pass the cap. The app counts what it sent; your provider's bill is the real total.
+Setup has a **Cloud rendering** card. Tick *Render video on fal.ai* to make the clips with MiniMax H3 (or H3 Max Turbo) on fal.ai instead of ComfyUI, and/or *Make stills with the Ideogram API*. Paste your keys (see "Your API keys" for where they are kept), pick a draft size and a final size, and set a **spending cap** in dollars. The board then shows "about $X" for the scenes still to render, and a run stops when the next clip would pass the cap. The app counts what it sent; your provider's bill is the real total.
 - Prices were read from fal.ai and Ideogram on 17-18 Dec 2026 and are only an estimate. You can override any of them in `data/config.json` under `cloud.prices` (for example `"h3:2K": 0.13` or `"still": 0.06`).
 - fal.ai has no first-frame input. *Continue* and *Start from approved still* therefore give the picture to the model as one more reference, the way Match does. It follows closely, but not to the exact frame, and a cloud clip is never trimmed at the join.
 - The Ideogram API takes one character photo, so only the first person in a scene is held to their photo. The app's JSON image prompt is turned into plain sentences for the API.
@@ -260,6 +260,11 @@ The film's style text may no longer name a character or say what anyone wears (a
 - **Upscale x2** on a clip: a smooth resize with a light sharpen using ffmpeg. It is not an AI upscaler, and it makes no extra detail. Frame interpolation is not included: the join converts every clip to the film's frame rate, so it would change nothing in the film.
 - **"The writer chose:"** shows under the Visual style box when you left it empty. A "What happens" text that is really an image prompt gets a warning and is never used in the video prompt.
 
+## Your API keys, uploads and project files (v8E)
+- **API keys.** When the optional `keyring` package works (it is installed with `requirements.txt` and bundled in the installer), your Gemini, NVIDIA / OpenAI, fal.ai and Ideogram keys are kept in the system's own store (Windows Credential Manager, macOS Keychain, Linux Secret Service) and `data/config.json` holds no keys. Keys saved by an older version move over the next time the app starts. If there is no key store (for example a Linux server with no desktop), keys stay in `data/config.json`, which is then made readable by you only. Keys never appear in job errors or in the log. Set `CLAPBOARD_NO_KEYRING=1` to keep keys in the file on purpose.
+- **Uploads.** Pictures and sound are checked by what the file really is, not by its name, so a text file renamed to `.png` is refused with a clear message. Empty files, files over 200 MB (`CLAPBOARD_MAX_UPLOAD_MB`) and projects over 20 GB (`CLAPBOARD_MAX_PROJECT_MB`, `0` turns this limit off) are refused too.
+- **Damaged files.** A project that can't be read is no longer skipped silently: it appears in the project list as "⚠ ... (damaged)", a copy is kept next to it as `project.damaged.json`, and the reason is written to `data/clapboard-events.log`. A broken `config.json` is copied to `config.broken-<time>.json` before default settings are used.
+
 ## Known limits
 - Image models do not always obey positions. Staging makes the prompts consistent, but if a still flips the people, use a place photo for that location and remake that still.
 - Voices stay the same only for people who have a voice sample (Story tab, under their photo). Without one, H3 invents the voice each time.
@@ -268,6 +273,7 @@ The film's style text may no longer name a character or say what anyone wears (a
 - Faces and clothes can drift over long "continue" chains; use a new shot every few scenes.
 - Long films are planned in chunks, so planning takes several writer calls. A small Ollama context size can cut a plan short; raise "Context size" in Setup (for example 32768) for long stories.
 - The v8B screen features (progress bar, timeline, Preview, Ctrl K, full-size pictures) were tested with stand-in projects, not with a long real film. The LTX 2.5 prompt builder and the llama.cpp / LM Studio preset were tested with stand-in services, not with a real LTX clip or a real llama.cpp server. The Place-photo and still-chaining changes (v7v) were tested the same way.
+- The safety changes in v8E (key store, upload checks) are tested by the automated tests on Linux. The Windows Credential Manager and macOS Keychain paths have not been run on a real machine yet.
 - Cloud rendering has only been tested against stand-in fal.ai and Ideogram services, not the live ones, and the app has only been run on Windows. Tested with the author's own ComfyUI workflows. Your workflows may need their fields mapped in Setup.
 
 ## If writing fails
@@ -275,6 +281,7 @@ The red message says which service failed and why. The last raw reply is saved i
 - "rate limited / 429": the free limit is used up. Wait, or switch the Writer.
 - "model is thinking" for several minutes: use thinking level low (Gemini), set **Reasoning** to Low (Ollama), or use a smaller / non-thinking model.
 - "ran out of room before finishing": see "Ollama: context size and reasoning". If it says it reached the reply limit, plan fewer scenes at a time.
+- Anything else odd: `data/clapboard-events.log` records errors with their time (keys are hidden in it).
 
 ## Building the installer yourself
 The repository builds the Windows installer on GitHub, so you don't need a Windows PC for it. Open the **Actions** tab, choose **Build Windows installer** and press **Run workflow**, or push a tag such as `v8A` to also publish a release. The run builds with PyInstaller (`clapboard.spec`), checks that the program starts and answers (`Clapboard.exe --selftest` and a start-up check), builds `installer.iss` with Inno Setup, and attaches the installer and a portable zip. To build on your own Windows PC instead, double-click `build-windows.bat` (it needs Python, and Inno Setup 6 for the installer). The program ends up in `dist\Clapboard` and the installer in `installer_out`. The `CLAPBOARD_DATA` environment variable points the app at another data folder.
@@ -287,6 +294,7 @@ With the Windows installer, just run the newer installer. For the zip version:
 4. Double-click `start.bat`.
 
 ## Changelog
+- **v8E** (this release also holds v8C and v8D). **Matching people to photos:** two photos with one first name ("Maya 28" and "Maya 16") are no longer mixed up: a scene names the exact photo, or the one its text names, and the app never guesses between them. Older films that had both photos ticked are cleaned up when you match again, and *Match characters to photos* can now redo every scene, including ones you ticked by hand. Place photos are found even when the name has a curly apostrophe. **Qwen / P-H3 workflows:** pictures go where the workflow's own wiring sends them (picture N into the model's `image_N` input, whatever order the Load Image nodes were made in), a picture slot with nothing for this scene is disconnected instead of showing picture 1 again, and crop / rotate / pad nodes that hold a picture file count as picture inputs. Up to 10 pictures. **Rendering:** ComfyUI renders show a progress bar and "about N min left" once the app has seen a few renders of that kind (the times are kept in `data/render_times.json`). A film can use LTX as its video engine, and *Render remaining* then makes each clip from its scene's still on your own ComfyUI. **Safety and upkeep:** real-file checks and size limits for uploads, API keys moved out of `config.json` into the system key store, a damaged project or settings file is reported and kept instead of skipped, an events log, and a test suite with a GitHub check on Windows, macOS and Linux (`python -m pytest tests`).
 - **v8B** A clearer, more cinematic screen. A progress bar across every tab shows where you are (Story, Cast, Scenes, Scripts, Approve, Clips, Film) with counts and one big button for the next job. A timeline strip shows every scene as wide as its clip. **Preview** plays your clips, stills and title cards in order with subtitles before you join the film. **Ctrl K** searches scenes and tools. Actions that cost money with cloud rendering ask first. Click a scene's picture to see it full size. The Tools and Finish menus are numbered in working order with a one-line explanation for each item and a "Suggested next step" button, and several items have shorter names: *Choose the camera for each scene*, *Decide how each clip starts*, *Match characters to photos*, *Clip starts, fades and music*, *Make all missing stills*. A cinematic look with a few animations (they switch off if your system asks for reduced motion). The "6 s" and shot-type tags on scene cards are no longer stretched tall.
 - **v8A** The writer thinks about how the scenes connect: *Plan how the scenes connect* writes a story bible and a thread for every scene, and every script batch receives them (first shipped as v7z5). The Ollama reply limit now goes up to 57,344 tokens when the context size allows it (a long Hindi scene list was cut off at the old 28,672-token limit, and a bigger context did not help), and the "ran out of room" message says which limit was reached.
 - **v7z8** The Wardrobe line fills itself in for everyone who has an outfit in the scene. Before, it only updated when you changed an outfit, so it could still name just one person. Opening a scene repairs it. A wardrobe line you typed that already names everyone is left alone.
@@ -327,7 +335,8 @@ With the Windows installer, just run the newer installer. For the zip version:
 - **v5** Chained Qwen stills; long films planned in chunks.
 
 ## Contributing and safety
-- Bug reports and ideas are welcome: open an Issue. Never post API keys, your `data` folder or private workflow files in an Issue.
+- To run the tests: `pip install -r requirements.txt -r requirements-dev.txt`, then `python -m pytest tests`.
+- Bug reports and ideas are welcome: [open an Issue](https://github.com/ratneshjha/Clapboard/issues). Never post API keys, your `data` folder or private workflow files in an Issue.
 - Use photos of real people only with their permission.
 
 ## License

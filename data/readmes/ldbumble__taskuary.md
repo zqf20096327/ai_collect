@@ -1,7 +1,7 @@
 # Taskuary
 
 [![CI](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml/badge.svg)](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.5.1.48&asof=0.5.1.48)](https://pypi.org/project/taskuary/)
+[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.5.1.61&asof=0.5.1.61-live)](https://pypi.org/project/taskuary/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://github.com/ldbumble/taskuary)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](https://github.com/ldbumble/taskuary/blob/master/LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ldbumble/taskuary/badge)](https://scorecard.dev/viewer/?uri=github.com/ldbumble/taskuary)
@@ -15,14 +15,11 @@
 
 ## Try the demo
 
-Your bakery’s supplier is raising butter prices by 9%. In the demo’s first task, an agent calculates that the increase will cost you $180 a month, or $540 over the winter. It drafts a request for a fixed price. You can edit the reply and simulate sending it.
+The demo opens on **Forecast 2026 Agent Trends and Opportunities**. Read the research prompt, inspect the timeline and sources, and see which pilot the brief recommends. Five more tasks cover the Artemis II lunar flyby, global temperatures, U.S. grid batteries, an MCP integration, and a Node.js upgrade.
 
-The demo uses fictional data and simulated agent sessions. You don’t need an account or an AI key.
+The case studies use public sources and scripted agent sessions. You don’t need an account or an AI key.
 
-To try a different example step by step, open the [guided request](https://taskuary.com/demo/?demo=guided) or [follow the tour](https://taskuary.com/docs/tour).
-
-- Open **Bakery - how did the autumn quarter go?** to review the supplier’s email alongside the bakery’s quarterly results.
-- Open **Reconcile the August GL export** to see why the bank feed and general ledger differ by 4,180. The agent traced the difference to four transfers.
+To try a simulated approval, open the [sample inbox](https://taskuary.com/demo/?sample=operations) or the [guided request](https://taskuary.com/demo/?demo=guided).
 
 <details>
 <summary>Run the demo on your computer</summary>
@@ -111,7 +108,7 @@ taskuary
 
 1. Choose **Claude Code**, **Codex**, **Gemini**, an API provider or a local model. Your provider may charge for usage.
 2. Before connecting a work account, review [what your AI provider receives](https://github.com/ldbumble/taskuary/blob/master/docs/PRIVACY.md) and [how approvals and saved permissions work](https://taskuary.com/docs/security).
-3. Open **Connections** and add one inbox. Gmail with an app password is the quickest. Outlook and work or school Teams offer Acropora Email (publisher verification pending) alongside the default [register your own Microsoft app](https://taskuary.com/docs/connections#how-microsoft-sign-in-works).
+3. Open **Connections** and add one inbox. Gmail with an app password is the quickest. For Outlook or work or school Teams, select **Use Taskuary’s app** (publisher verification pending) or [register your own Microsoft app](https://taskuary.com/docs/connections#how-microsoft-sign-in-works).
 4. Agents start by themselves on work from people you know. To start each one yourself, turn off auto-start in **Settings**. You can also set a daily limit on AI calls there. No limit is set at first.
 
 Replies stay drafts until you press **Send**. Payments, merges and releases wait for your press too. Your AI approves a task's other steps, and holds what could do serious harm. You can also save a permission, or let a report or routine send to people you list. Direct actions on connected repositories and scheduled deliveries use their own permissions.
@@ -124,7 +121,7 @@ On a GitHub or GitLab repository you connect, a coding agent can push, comment a
 
 [Development setup](https://github.com/ldbumble/taskuary/blob/master/CONTRIBUTING.md) · [Good first issues](https://github.com/ldbumble/taskuary/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Code of conduct](https://github.com/ldbumble/taskuary/blob/master/CODE_OF_CONDUCT.md)
 
-Current version **v0.5.1.48**. Check the [release notes](https://github.com/ldbumble/taskuary/releases) before upgrading. Breaking changes are possible until 1.0.
+Current version **v0.5.1.61**. Check the [release notes](https://github.com/ldbumble/taskuary/releases) before upgrading. Breaking changes are possible until 1.0.
 
 <details>
 <summary>Daily PyPI installs</summary>

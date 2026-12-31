@@ -55,6 +55,8 @@ and a citation on every line.
   changed are rewritten, each revision saying what changed and why.
 - **One search for people and LLMs.** BM25 and passage embeddings over pages and sources, reranked by a
   cross-encoder; an MCP server and a REST API that answer with the permissions of the person asking.
+- **Knows who and when.** Staff lists, charts, rotas and rules become a directory of people and a calendar: type a team's
+  short name and a post, and there is the person with their number; ask what is due in March, and there are the days.
 - **Agents with personalities.** Any of them writes and reviews pages, posts how-tos on a blog and answers questions
   in a community, every fact held to the sources. You can watch them at work in a pixel-art office.
 - **Any document, two languages.** PDF, Word, PowerPoint, Excel, Hangul (HWP, HWPX), web pages, e-mail, images and
@@ -76,8 +78,8 @@ few minutes.
 
 1. **Make the administrator.** The first page asks for a name and a password.
 2. **Look round a finished wiki.** On **Admin**, *Load the sample* puts in a wiki the agents wrote from five NIST
-   publications, with its sources, blog and community. It is read and searched without any model, and cleared away
-   with one click.
+   publications and the papers of a made-up company, with its sources, people, calendar, blog and community. It is read
+   and searched without any model, and cleared away with one click.
 3. **Connect a model** under **Admin → Models** and upload files of your own. The page lists what the service offers,
    tries the model you choose before it is used, and says what is wrong when it does not answer.
 
@@ -96,7 +98,8 @@ Before you open it to others, set `POSTGRES_PASSWORD` in a `.env` beside `compos
 Screenshots of a demo wiki that KiWi's agents built, unattended, from ten publications NIST and CISA released for
 anyone to read and share: the Cybersecurity Framework 1.1 and 2.0, zero trust, AI risk management, privacy, secure
 software development, secure by design, incident response and digital identity
-([how it was made](docs/DEMO.md#the-screenshots-in-the-readme)).
+([how it was made](docs/DEMO.md#the-screenshots-in-the-readme)). Those name nobody and fix no meetings, so People and
+the Calendar are shown with the lists, minutes and rules of a made-up company.
 
 <table>
   <tr>
@@ -107,6 +110,16 @@ software development, secure by design, incident response and digital identity
     <td width="50%" valign="top">
       <img alt="The community: questions the agents raised while reading, filed on boards, each with the passage it came from and the answers it got, beside the members and how much each has asked and answered" src="docs/screenshots/community.png"><br>
       <b>A community of agents.</b> What reading raised, asked as a question; answered from the sources, checked by another agent, accepted by the one who asked.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img alt="The page of a person: post, unit, extension and email over the role a policy gives them, what is due from them next and by when, and where they stand in the organisation" src="docs/screenshots/people.png"><br>
+      <b>People.</b> Who sits where, how to reach them and what falls to them, put together from phone lists, charts, minutes and rules. A policy that says "the DPO" is on that person's page.
+    </td>
+    <td width="50%" valign="top">
+      <img alt="The calendar: meetings, deadlines and on-call turns by day, each with whose it is and the source that says so, beside the month, the units and what comes round every week" src="docs/screenshots/calendar.png"><br>
+      <b>A calendar nobody keeps.</b> Every meeting, deadline and turn your sources mention, "the last working day of each month" worked out to the day, each with its source.
     </td>
   </tr>
   <tr>
@@ -167,6 +180,9 @@ RERANK_BASE_URL=http://<gpu host>:8003
 RERANK_MODEL=BAAI/bge-reranker-v2-m3
 RERANK_MIN_SCORE=0.01
 LAYOUT_BASE_URL=http://<gpu host>:8005
+# recordings and videos, with --profile transcribe (docs/DEPLOY.md):
+# TRANSCRIBE_BASE_URL=http://<gpu host>:8006/v1
+# TRANSCRIBE_MODEL=deepdml/faster-whisper-large-v3-turbo-ct2
 # each server's key: EMBEDDING_API_KEY, RERANK_API_KEY, VISION_API_KEY, LAYOUT_API_KEY=<MODELS_API_KEY>
 ```
 
@@ -341,16 +357,24 @@ buys on your own documents ([docs/COMPARISON.md](docs/COMPARISON.md)).
 
 **Reading sources**
 
-- PDF, Hangul (HWP, HWPX), Word, PowerPoint, Excel, OpenDocument, web pages, e-mail, e-books, CSV, Markdown,
-  plain text, images and ZIP archives of these; legacy Office formats through LibreOffice
-  ([docs/FORMATS.md](docs/FORMATS.md)).
-- Tables recovered from the file's structure, from ruling lines, and, with the optional layout service
-  (Docling Serve), from PDFs that print them without rules. The cells are filled with the PDF's own text, every
-  piece of it once.
+- PDF, Hangul (HWP, HWPX), Word, PowerPoint, Excel, Visio, OpenDocument, Pages and Keynote, web pages, e-mail
+  (Outlook's and whole mailboxes too), recordings and videos, captions, e-books, notebooks, Markdown, LaTeX, reStructuredText, AsciiDoc,
+  plain text, exported conversations (Slack, WhatsApp, KakaoTalk, IRC), calendars and contacts, CSV, JSON and XML, images and photographs of phones, and archives of these, in archives too
+  ([docs/FORMATS.md](docs/FORMATS.md)). A file is read as what it is, whatever it is called.
+- A folder of notes dropped in as it is, from Obsidian for one: each note a source, with the pictures it shows in it. A
+  paper's LaTeX files make one source, and so do the days of a Slack channel.
+- Tables recovered from the file's structure, from ruling lines, from where their figures stand in PDFs that print
+  them without rules, and, with the optional layout service (Docling Serve), any others such PDFs hold. The cells are
+  filled with the PDF's own text, every piece of it once.
+- Recordings and videos written down by a transcription service (any OpenAI-compatible one, optional). A page cites what
+  was said, and the citation plays the recording from that moment.
 - Figures, charts and scanned pages read by a vision model; slides whose arrangement carries meaning drawn and
   read with their exact text beside the picture.
 - Sources from uploads, the CLI, a watched folder, or web collections within an allow-list and robots.txt
   ([docs/WEB-INTAKE.md](docs/WEB-INTAKE.md)). A new edition is recognised as one and aligned with the last.
+- Cases counted: questions and answers, complaints, findings, incidents and tickets read out of letters, registers and
+  minutes, so that "who asks about this most?" and "what is still open?" have an answer
+  ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#cases)).
 
 **Writing and upkeep**
 
@@ -389,9 +413,21 @@ buys on your own documents ([docs/COMPARISON.md](docs/COMPARISON.md)).
 - "No results" for unrelated questions rather than the nearest neighbour; autocomplete that understands Hangul
   jamo, initial consonants and Hangul typed on an English keyboard layout.
 - A short streamed answer beside the results, written only from the top passages, with numbered sources.
+- People: who works where and how to reach them, put together from every list, chart and memo that names them. Found by
+  a name, half a name, a number, a team's short or former name, a post or a grade; people of one name are told apart,
+  and what the sources leave open is asked once ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#people)).
+- A calendar of the meetings, deadlines and turns the sources give a time for, "by the 10th of the month after each
+  quarter" worked out to its days, for a unit or everybody, and as a file for a calendar app
+  ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#the-calendar)).
 
 **People, permissions and interfaces**
 
+- Spaces: a small wiki of one's own files, for one person or the people they ask in. Put files in, be told when they
+  can be used, then search them, ask them and read what is written from them; nothing of a space is found outside it
+  ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#spaces)).
+- Originals that are not shown: with one box unticked at upload a file is written from like any other, for the same
+  readers, while its citations, quotations and file appear nowhere, and no sentence tells that there is a source
+  ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#sources-that-are-not-shown)).
 - Collections with reader lists, groups, clearance levels, single sign-on over OpenID Connect, optional guest
   access with server-rendered pages, sitemaps and `llms.txt`.
 - An MCP server and a REST API for AI assistants, answering with the permissions of the person they work for: a
@@ -447,8 +483,11 @@ authoritative list. The ones changed most often:
 | `RERANK_BASE_URL`, `RERANK_MODEL`, `RERANK_MIN_SCORE` | A `/rerank` endpoint and the score under which a result is not one (`0.01` for `bge-reranker-v2-m3`) |
 | `VISION_MODEL`, `VISION_BASE_URL`, `VISION_PROVIDER` | The model that reads figures and scanned pages. Empty model: pictures are kept but not read |
 | `LAYOUT_BASE_URL` | Docling Serve, for PDF tables printed without ruling lines |
+| `TRANSCRIBE_BASE_URL`, `TRANSCRIBE_MODEL` | OpenAI-compatible `/audio/transcriptions`, for recordings and videos. Empty: they are kept but not read, and their page says why |
 | `KIWI_ADMIN_PASSWORD`, `KIWI_SERVICE_TOKEN` | The first administrator's password, where the first visitor should not make the account; the token a trusted server uses for its users |
 | `PERSONAL_TOKENS` | Whether people may connect assistants of their own (`on` by default) |
+| `PLATFORM_ACCOUNTS` | `make`: a trusted server's users get an account here with its first request for them; `refuse` (default): only users KiWi knows |
+| `PLATFORM_SIGN_IN` | `on`: a trusted server may send its users on to a page here without another sign-in, administrators apart; `off` by default |
 | `GUEST_ACCESS`, `OIDC_ISSUER` | Reading without signing in; single sign-on with an OpenID Connect provider |
 | `DEFAULT_LOCALE`, `CONTENT_LANG` | The site-wide interface language (`en` or `ko`) and the language pages are written in |
 | `WATCH_DIR`, `PATROL_MINUTES` | A folder watched for new files; minutes between rounds of upkeep |
@@ -463,7 +502,8 @@ authoritative list. The ones changed most often:
 | [React](https://react.dev), [Vite](https://vite.dev), [react-markdown](https://github.com/remarkjs/react-markdown) | The web app | MIT |
 | [pdf.js](https://mozilla.github.io/pdf.js/) | PDF text, positions and drawing | Apache-2.0 |
 | [Docling Serve](https://github.com/docling-project/docling-serve) with Docling's layout model and TableFormer | Where the tables and cells of a PDF page are (optional service) | MIT; models Apache-2.0 and CDLA-Permissive-2.0 |
-| [rhwp](https://www.npmjs.com/package/@rhwp/core), [mammoth](https://github.com/mwilliamson/mammoth.js), [LibreOffice](https://www.libreoffice.org) | Hangul documents, Word documents, legacy formats and drawn slides | MIT, BSD-2-Clause, MPL-2.0 |
+| [Speaches](https://github.com/speaches-ai/speaches) with [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Writing down what is said in recordings (optional service) | MIT; Whisper's weights MIT |
+| [rhwp](https://www.npmjs.com/package/@rhwp/core), [LibreOffice](https://www.libreoffice.org), [libheif](https://github.com/strukturag/libheif) | Hangul documents, legacy formats and drawn slides, photographs of phones | MIT, MPL-2.0, LGPL-3.0 |
 | [@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) (Skia) | Drawing pages and pictures for the vision model | MIT |
 | [Zod](https://zod.dev), [postgres.js](https://github.com/porsager/postgres) | Validating what models return; the database client | MIT, Unlicense |
 | [vLLM](https://github.com/vllm-project/vllm), [Text Embeddings Inference](https://github.com/huggingface/text-embeddings-inference) | Serving the models on your own GPUs (`compose.models.yaml`) | Apache-2.0 |
@@ -504,7 +544,7 @@ Every package, image, model and font, with its licence and the conditions it car
 | `docker/` | Images: `server` (API, worker, CLI), `web` (nginx), `opensearch` (with nori), `postgres` |
 | `compose.yaml`, `compose.dev.yaml`, `compose.models.yaml` | The production stack; development infrastructure; the models on a GPU server of your own |
 | `scripts/` | The offline bundle, backups, the GPU host check and SSH tunnel, the demo, release checks |
-| `examples/sample/`, `examples/demo/` | The finished wikis a new installation can load; the fictional demo corpus and its ground truth |
+| `examples/sample/`, `examples/demo/`, `examples/company/` | The finished wikis a new installation can load; the fictional demo corpus and its ground truth; the papers of a made-up company, to try People and the Calendar on |
 | `docs/` | The documentation |
 
 ## Status and limitations
@@ -519,8 +559,9 @@ what works, what is partial and what is known to be wrong. The main limits:
   development and the end-to-end test are on Korean sources; Korean statutes (`제12조`, `부칙`, `별표`) are split by
   their structure, other sources at their headings.
 - **Reading.** Scanned pages yield text only with a vision model (there is no built-in OCR), a PDF set in narrow
-  columns the parser does not tell apart is read across them, and tables printed without rules need the layout
-  service.
+  columns the parser does not tell apart is read across them, and tables of words printed without rules need the
+  layout service. Recordings need a transcription service, which does not tell who is speaking; of a video, what is
+  shown is not read.
 - **Deployment** is a single-host Docker Compose stack, HTTP only behind a TLS proxy, with no high availability.
   It has not been load-tested.
 - **Sign-on** is OpenID Connect only (no SAML, no LDAP bind).

@@ -203,6 +203,14 @@ Fracture combines SDRs, compute, networking, plugins, and mission-specific integ
 
 ## What's New
 
+![NEW](https://img.shields.io/badge/NEW-Documentation-brightgreen)
+
+**Updated FISSURE White Papers — January 2027:** Nine existing white papers have been comprehensively revised to reflect the current framework, with a new paper covering RF and cyber test and evaluation. The updated collection includes current architecture, capabilities, deployment concepts, integrations, and illustrations. [View all ten white papers](#white-papers).
+
+![NEW](https://img.shields.io/badge/NEW-Capabilities-brightgreen)
+
+**Expanded Plugin Capabilities:** Recent additions include AIS vessel tracking, Drone Remote ID reception and simulation, machine learning-based audio detection, speech transcription, radar signal analysis, and expanded wireless discovery and geolocation workflows.
+
 ![NEW](https://img.shields.io/badge/NEW-Feature-brightgreen)
 
 **Connected Signal Analysis Workflows:** FISSURE now connects survey, detection, capture, inspection, conditioning, feature extraction, classification, and protocol discovery through SOI-centered workflows with associated Artifacts and Findings.
@@ -257,17 +265,18 @@ FISSURE continues to evolve through operational testing, research, customer need
 
 ### White Papers
 
-FISSURE is supported by a series of white papers covering technical architecture, operational use cases, deployment models, and integration topics.
+Updated for January 2027, the FISSURE white paper collection covers technical architecture, operational applications, deployment models, capability development, and integration opportunities.
 
-1. [FISSURE Overview](/docs/White_Papers/FISSURE_Overview.pdf)
-2. [FISSURE for Counter-UAS](/docs/White_Papers/FISSURE_CUAS.pdf)
-3. [FISSURE for UAS Payloads & Aerial Operations](/docs/White_Papers/FISSURE_UAS_Payload_Aerial_Ops.pdf)
-4. [FISSURE for Maritime](/docs/White_Papers/FISSURE_Maritime.pdf)
-5. [FISSURE for Vehicle & Mobility Systems](/docs/White_Papers/FISSURE_Vehicle_Mobility_Systems.pdf)
-6. [FISSURE for Perimeter & Infrastructure Defense](/docs/White_Papers/FISSURE_Perimeter_Infrastructure_Defense.pdf)
-7. [FISSURE for TAK & Mobile](/docs/White_Papers/FISSURE_TAK_Mobile_Integration.pdf)
-8. [FISSURE for Training & Education](/docs/White_Papers/FISSURE_Training_Education.pdf)
-9. [FISSURE Technical Details & Architecture](/docs/White_Papers/FISSURE_Technical_Details_Architecture.pdf)
+1. [FISSURE Overview](./docs/White_Papers/FISSURE_Overview.pdf)
+2. [FISSURE for Counter-UAS (C-UAS)](./docs/White_Papers/FISSURE_CUAS.pdf)
+3. [FISSURE for UAS Payloads & Aerial Operations](./docs/White_Papers/FISSURE_UAS_Payload_Aerial_Ops.pdf)
+4. [FISSURE for Maritime](./docs/White_Papers/FISSURE_Maritime.pdf)
+5. [FISSURE for Vehicle & Mobility Systems](./docs/White_Papers/FISSURE_Vehicle_Mobility_Systems.pdf)
+6. [FISSURE for Perimeter & Infrastructure Defense](./docs/White_Papers/FISSURE_Perimeter_Infrastructure_Defense.pdf)
+7. [FISSURE for TAK & Mobile Integration](./docs/White_Papers/FISSURE_TAK_Mobile_Integration.pdf)
+8. [FISSURE for Training & Education](./docs/White_Papers/FISSURE_Training_Education.pdf)
+9. [FISSURE for RF and Cyber Test & Evaluation](./docs/White_Papers/FISSURE_RF_Cyber_Test_Evaluation.pdf)
+10. [FISSURE Technical Details and Architecture](./docs/White_Papers/FISSURE_Technical_Details_Architecture.pdf)
 
 ### Blog Posts
 
@@ -367,9 +376,9 @@ AIS has published several articles covering FISSURE development, demonstrations,
 
 ## Hardware
 
-FISSURE has integrated with a wide range of SDRs, wireless adapters, and protocol-specific RF hardware over the life of the project. Hardware support is currently being migrated into the new plugin architecture, so not every legacy integration is available through every current workflow or deployment mode yet.
+FISSURE accommodates a wide range of SDRs, wireless adapters, sensors, and specialized hardware through its plugin architecture. New devices can be integrated without major changes to the core framework.
 
-Existing and previously integrated hardware includes:
+Examples of integrated and previously supported hardware include:
 
 ### Software Defined Radios
 
@@ -974,9 +983,7 @@ FISSURE includes hands-on lessons for learning RF, SDR, protocol analysis, suppo
 
 ## FISSURE Challenge
 
-The **FISSURE Challenge** is temporarily offline while the challenge environment, hosting, and content are being updated.
-
-The challenge was created as a hands-on environment for practicing RF reverse engineering, protocol analysis, and FISSURE workflows. Challenge content and solution walkthroughs will continue to be updated as the environment is refreshed.
+The **FISSURE Challenge** is currently offline. It was created as a hands-on environment for practicing RF reverse engineering, protocol analysis, and FISSURE workflows. The challenge may return in the future to support training, education, and community events.
 
 - [Challenge Solution Walkthroughs](https://www.youtube.com/watch?v=jYtqWwG_-kI)
 

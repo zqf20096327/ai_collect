@@ -1,6 +1,8 @@
-![eCommerce Skills Banner](./banner.png)
+[![eCommerce Skills Banner](./banner.png)](https://www.nexscope.ai/?co-from=github&utm_source=github&utm_medium=referral&utm_campaign=ecommerce-skills&utm_content=readme_banner)
 
 <div align="center">
+
+<a href="https://www.nexscope.ai/?co-from=github&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ecommerce-skills&amp;utm_content=official_website_button"><img src="./.github/visit-nexscope.svg" width="232" height="48" alt="Visit Nexscope.ai"></a>
 
 # E-Commerce Skills by Nexscope
 

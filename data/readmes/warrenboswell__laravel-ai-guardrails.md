@@ -143,7 +143,7 @@ Mask sensitive data into reversible numbered placeholders (`[API_KEY_1]`, `[CRED
 
 - **Default Detectors (`PiiRedactionGuard::DEFAULT_TYPES`):** `api_key` (OpenAI `sk-proj-`, Stripe `sk_live_`/`whsec_`, Anthropic `sk-ant-`, GitHub `ghp_`/`github_pat_`, GitLab `glpat-`, HuggingFace `hf_`, Google `AIza`, Slack `xox`, AWS `AKIA`/`ASIA`, SendGrid `SG.`, JWTs, and PEM private keys), `credit_card` (Luhn-verified), `email`, `ipv4`, and `phone`.
 - **Extended Detectors (`PiiRedactionGuard::ALL_TYPES`):** Adds ISO-13616 mod-97 checksummed `iban`, US `ssn`, UK `uk_ni`, German `de_steuer_id` (ISO 7064 mod 11,10), German `de_svnr` (weighted mod-10), and French `fr_nir` (INSEE mod-97), plus custom regex detectors via `config('ai-guardrails.custom_pii_patterns')`.
-- **Optional Pass-2 Neural PII Detection (Self-Hosted NER / GLiNER):** Runs 100% locally in pure PHP by default (zero network I/O). Set `AI_GUARDRAILS_PII_SERVICE_URL` (or bind `PiiEntityDetector::class` in Laravel's container) to run a second pass against a self-hosted NER appliance (`RemotePiiDetector`) for unstructured names, street addresses, organizations, and dates of birth, with optional per-call `entityLabels:`. For full-context remote redaction and multi-field `redactData()` with stateless AEAD `sealed` token maps, use `RemoteRedactionClient` directly against your self-hosted `ai-guardrails-pii-server`.
+- **Optional Pass-2 Neural PII Detection (Self-Hosted NER / GLiNER):** Runs 100% locally in pure PHP by default (zero network I/O). Set `AI_GUARDRAILS_PII_SERVICE_URL` (or bind `PiiEntityDetector::class` in Laravel's container) to run a second pass against a self-hosted NER appliance (`RemotePiiDetector`) for unstructured names, street addresses, organizations, and dates of birth, with optional per-call `entityLabels:`. For full-context remote redaction and multi-field `redactData()` with stateless AEAD `sealed` token maps, use `RemoteRedactionClient` directly against **[WLB Systems PII Server](https://wlbsystems.com)** ([GitHub Packages](https://github.com/orgs/wlbsystems/packages/container/package/pii-server) · [Docker Hub](https://hub.docker.com/r/wlbsystems/pii-server) — see [Optional Companions](#1-self-hosted-neural-pii-server-wlb-systems)).
 - **Dump & Log Safety:** `toArray()`, `jsonSerialize()`, and `__debugInfo()` (`dd()` / stack traces) omit raw secret values from `tokenMap`. Pre-existing `[EMAIL_1]` strings in untrusted input never collide with newly generated placeholders.
 
 ```php
@@ -389,9 +389,27 @@ Set `AI_GUARDRAILS_DISPATCH_EVENTS=true` to dispatch `PiiRedacted`, `GuardrailPa
 
 ---
 
-## Optional Companion: Red-Team & Production Starter Kit
+## Optional Companions
 
-`warrenboswell/laravel-ai-guardrails` is MIT-licensed and free forever. If you want to save an afternoon writing adversarial test suites and production wiring from scratch, the optional **Red-Team & Production Starter Kit** (one-time purchase with a commercial & team licence and free v1.x updates) supports open-source maintenance and includes:
+`warrenboswell/laravel-ai-guardrails` is MIT-licensed and free forever—every built-in guardrail runs 100% locally in PHP with zero external dependencies. For teams that want turnkey self-hosted neural PII redaction or ready-made red-team suites, two optional commercial companions are available:
+
+### 1. Self-Hosted Neural PII Server (WLB Systems)
+
+Need to catch unstructured PII (person names, street addresses, organizations, dates of birth) across European & Nordic languages beyond regex/checksum Pass-1 patterns? **[WLB Systems PII Server](https://wlbsystems.com)** is an optional commercial self-hosted Docker appliance (offline Ed25519 license, zero phone-home) that plugs straight into `RemotePiiDetector` and `RemoteRedactionClient`:
+
+- **12-language neural NER + 55 deterministic detectors** (EN/DE/FR/ES/IT/PT/NL/PL/DA/SV/NO/FI) combining linear-time checksums with ONNX GLiNER via exact interval subtraction
+- **Air-gapped Distroless Rust binary** (`UID 65532`, `--read-only`, zero Python/PHP/shell, zero outbound network calls, and no database or Redis required)
+- **Multi-field AEAD `sealed` rehydration** for consistent placeholder allocation across nested JSON payloads and support tickets (`RemoteRedactionClient::redactData()`), plus one-way high-risk secret defaults
+
+**Container Images:**
+- **GitHub Container Registry (primary):** [`ghcr.io/wlbsystems/pii-server:1`](https://github.com/orgs/wlbsystems/packages/container/package/pii-server)
+- **Docker Hub (mirror):** [`wlbsystems/pii-server:1`](https://hub.docker.com/r/wlbsystems/pii-server)
+
+👉 **[Product Overview (`wlbsystems.com`)](https://wlbsystems.com)** · **[Interactive Live Demo](https://wlbsystems.com/#live-demo)** · **[Laravel Integration Guide](https://wlbsystems.com/docs/integrations)** · **[Pricing & Licensing](https://wlbsystems.com/pricing)**
+
+### 2. Red-Team & Production Starter Kit
+
+If you want to save an afternoon writing adversarial test suites and production wiring from scratch, the optional **Red-Team & Production Starter Kit** (one-time purchase with a commercial & team licence and free v1.x updates) supports open-source maintenance and includes:
 
 - **58 verified Pest red-team attack tests** across 5 files ready to drop into `tests/Feature/AiSecurity/` and CI — running deterministically with zero LLM API calls (covering PII/secrets, Luhn cards vs 16-digit order IDs, Markdown beacons, AWS IMDS / IPv6 / RFC1918 SSRF, fabricated RAG citations, `BackedEnum` state machines, prompt-injected refund escalations, and invoice/catalog/rate-card checks)
 - **5 drop-in production PHP recipes** (`laravel/ai`, `prism-php/prism`, and `openai-php/laravel` wrappers, plus a zero-PII Logs/Pulse/Slack event subscriber and per-IP/global circuit breaker)
@@ -424,7 +442,7 @@ composer validate --strict
 
 ## About the Author
 
-Architected and maintained by **[Warren Boswell](https://boswell.dev)** — Principal Laravel, Livewire & SaaS Architect with 20+ years of experience scaling high-concurrency platforms to 1M+ DAU, building idempotent dual-rail payment gateways, and embedding production AI workflows.
+Architected and maintained by **[Warren Boswell](https://boswell.dev)** (founder of **[WLB Systems](https://wlbsystems.com)**) — Principal Laravel, Livewire & SaaS Architect with 20+ years of experience scaling high-concurrency platforms to 1M+ DAU, building idempotent dual-rail payment gateways, and embedding production AI workflows.
 
 - **[Test the Live AI Sandbox](https://boswell.dev/ai-demo)**
 - **[Explore 2–4 Week SaaS MVP & Production AI Sprints](https://boswell.dev/founders)**

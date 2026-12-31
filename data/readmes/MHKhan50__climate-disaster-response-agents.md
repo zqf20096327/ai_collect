@@ -11,6 +11,26 @@ labels from the new disaster close the gap, and which tweets should be labelled 
 Version `0.2.0` · Python 3.10+ · numpy, scikit-learn, matplotlib · CPU, about 8 minutes (plus about 45 minutes for
 the label-selection study)
 
+## For the people reading the posts
+
+`crisisfilter.responder` helps a response desk read ranked posts faster; the study and its results are unchanged.
+Nothing is hidden and nobody is tracked.
+
+```bash
+python -m crisisfilter.responder_cli posts.csv --places districts.csv --archive last_year.csv --lang ur
+python -m crisisfilter.responder_cli agreement labels.csv          # Cohen's kappa between two labellers
+```
+
+| Part | What it does |
+|---|---|
+| Needs | rescue, medical, water, food, shelter, missing people, power and signal, transport, from English, Roman Urdu and Urdu words |
+| Places | from a gazetteer you supply (place, lat, lon) or coordinates in the post |
+| Same event | copies and close rewrites, or the same need in the same place, grouped within 12 hours |
+| Rumour and recycling | wording that asks to be forwarded, unconfirmed claims, shouting, big claims to check; posts repeating an old one or naming a past year |
+| Care | handles and phone numbers masked |
+| Outputs | an hourly summary (needs, places, posts to read first) in English or Urdu, a needs map and a chart |
+| Labelling | agreement between two labellers |
+
 ## Easy start (no terminal needed)
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.

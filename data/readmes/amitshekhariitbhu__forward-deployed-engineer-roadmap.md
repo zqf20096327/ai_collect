@@ -223,6 +223,7 @@ If you want a quick introduction to RAG before starting, watch: [AI Engineering 
 - [Agentic RAG Explained](https://www.youtube.com/watch?v=6nSegpuWJVw) (Video)
 - [What is GraphRAG? How Knowledge Graphs Improve RAG](https://outcomeschool.com/blog/graphrag)
 - [What is Vectorless RAG? RAG Without Embeddings or a Vector Database](https://outcomeschool.com/blog/vectorless-rag)
+- [What is Multimodal RAG and How Does It Work?](https://outcomeschool.com/blog/multimodal-rag)
 - [How does Text-to-SQL work with LLMs?](https://outcomeschool.com/blog/text-to-sql)
 
 ### Step 6: AI Agents and Tool Integration

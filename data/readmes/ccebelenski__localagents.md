@@ -145,6 +145,21 @@ subagent. Whichever client you use, `run_agent(harness="opencode")` (or
 [docs/opencode.md](docs/opencode.md) covers both, including how the job settings
 translate.
 
+For a quick look from a terminal, `localagents list` asks every endpoint in `models.yaml`
+once and prints what is up and what it serves. The mark after `up` says whether that model has
+been calibrated there; `◉` means it has, and [docs/using.md](docs/using.md#looking-before-a-job)
+explains the other three. `--json` prints the same facts for a script, and the exit status is 0
+when at least one model server is up.
+
+```
+$ localagents list
+ENDPOINT  BACKEND    STATE  MODEL           CONTEXT  SLOTS     QUEUE  JOBS
+box-a     llama.cpp  up ◉   qwen-coder-32b  131k     1/2 free  0      1 running
+box-b     vllm       down   (box-b reachable, port 8000 no response)
+
+1 of 2 up · config ~/.config/localagents/models.yaml
+```
+
 `localagents monitor` opens the [Monitor](#monitor) at <http://127.0.0.1:8765/> when you
 want to watch. The tools, the relay subagent, the status line and where a job's record
 lives are in [docs/using.md](docs/using.md).
@@ -321,14 +336,30 @@ endpoints:
 ```bash
 localagents monitor                 # http://127.0.0.1:8765/, opens in your browser
 localagents monitor --port 9000 --config ~/.config/localagents/models.yaml
+
+localagents monitor start           # the same, in the background
+localagents monitor status
+localagents monitor restart
+localagents monitor stop
 ```
 
 One process probes every endpoint in `models.yaml` into the shared database and serves
 a page of them and the jobs running on them: a card per host, a table of recent jobs,
 a timeline, and a page per endpoint and per job. Flags: `--port`, `--host` (default
 `127.0.0.1`; the page has no authentication), `--db`, `--config`, `--no-collect` (serve
-the database without probing) and `--no-open`. It stops on Ctrl-C. `tools/monitor.sh
-start|status|log|stop` keeps it running in the background from a checkout.
+the database without probing) and `--no-open`. It stops on Ctrl-C.
+
+`localagents monitor start` takes the same flags, detaches from the terminal and returns
+once the page answers. It opens no browser unless you add `--open`, so it works as it is
+on a machine without a display. `restart` with no flags brings the monitor back the way
+it was started, which is what you want after upgrading localagents. Each port has its own
+log and a small record of the running process in the state directory
+(`~/.local/state/localagents`); for a monitor on another port, give `stop`, `restart` and
+`status` that `--port`.
+
+To read the page from another machine, start it with `--host 0.0.0.0` or one of the
+machine's own addresses. The page has no authentication, so anyone who can reach the port
+can read it.
 
 Its settings are an optional `monitor:` section in `models.yaml`:
 

@@ -226,9 +226,7 @@ https://github.com/user-attachments/assets/94a4735f-66a3-4411-927e-7e0e15ffc952
 
 　　　　　　. 　　　　[𖤐](https://github.com/user-attachments/assets/7ce239e3-bc80-44a4-b3d0-5db4f5207fca)⠀　　　　,　　　　　　　.　　　　　.     　　. 　　　　　　　　　　　,　　　　　                       　　.　　　　　.
 
-
-
-<br><br><br>
+<br><br>
 
 <!-- =================================== START ABOUT ========================== -->
 ### [About]()
@@ -247,11 +245,12 @@ The lab brings together technology, human behavior, cognition, design and semiot
 
 PUC-SP’s Data Science and Artificial Intelligence program received a [five-star rating](https://j.pucsp.br/noticia/guia-da-faculdade-2024-puc-sp-possui-sete-cursos-com-cinco-estrelas) in the 2024 Guia da Faculdade.
 
-<br>
+<br><br><br>
 
 <img width="880" height="24" alt="divider" src="https://github.com/user-attachments/assets/9a94b4d9-92ec-4f9c-98a5-0d0ff888704e" />
 
-<br><br>
+<br><br><br>
+
 
 > [!TIP]
 > Also connected to [Quantum Software Development](https://github.com/Quantum-Software-Development).
@@ -262,10 +261,8 @@ PUC-SP’s Data Science and Artificial Intelligence program received a [five-sta
 > *Every project, every model, every line of code moves us closer to a shared vision:*
 > *a future where* [***AI serves humanity***](). [***Never the other way around.***]()
 
-<br>
 
-
-<br>
+<br><br>
 
 <!-- ===================================== Mission ===================================== -->
 ### [Mission]()
@@ -292,6 +289,8 @@ PUC-SP’s Data Science and Artificial Intelligence program received a [five-sta
 <p align="center">
   <img width="1200" height="32" alt="divider-line" src="https://github.com/user-attachments/assets/6f95712a-66b4-4f82-8e80-5665bd5a1000" />
 </p>
+
+<br>
 
 
 𖤐 Machine Learning & Data Science<br>
@@ -335,7 +334,7 @@ A selection of our work. [Explore all repositories →](https://github.com/orgs/
 <br><br>
 
 
-### *Responsible AI, Governance & Evaluation*
+### [*Responsible AI, Governance & Evaluation*]()
 
 <p align="center">
   <img width="1200" height="32" alt="divider-line" src="https://github.com/user-attachments/assets/6f95712a-66b4-4f82-8e80-5665bd5a1000" />
@@ -575,7 +574,7 @@ We apply **AI governance by design**, with emphasis on transparency, explainabil
 <br><br>
 
 
-### Collaboration & Philosophy
+### [Collaboration & Philosophy](_
 
 <p align="center">
   <img width="1200" height="32" alt="divider-line" src="https://github.com/user-attachments/assets/6f95712a-66b4-4f82-8e80-5665bd5a1000" />
@@ -608,22 +607,21 @@ Everyone is invited to build, contribute and evolve with us.
 
 Please read our [Contribution Guide](https://github.com/Mindful-AI-Research/.github/blob/main/CONTRIBUTING.md) first. 💙
 
+<br><br>
+
 <p align="center"><img width="131" alt="Produced-By-Human-Not-By-AI-Badge-black@2x" src="https://github.com/MindfulAI-Copilots-Bots/.github/assets/113218619/3e3085a8-4e8f-49b5-b3f7-387e9649be17"></p>
 
 <br><br>
 
 
+
 ### Machine Learning Quick Reference
 
-<p align="center">
-  <img width="1200" height="32" alt="divider-line" src="https://github.com/user-attachments/assets/6f95712a-66b4-4f82-8e80-5665bd5a1000" />
-</p>
+<img width="880" height="24" alt="divider" src="https://github.com/user-attachments/assets/9a94b4d9-92ec-4f9c-98a5-0d0ff888704e" />
 
-<br>
 
-<br>
 <details>
-<summary><b>Supervised learning (Part 1)</b></summary>
+<summary><img src="https://raw.githubusercontent.com/Mindful-AI-Research/.github/main/profile/icons/supervised-1.svg" width="18" height="18" alt="" /> <b>Supervised learning (Part 1)</b></summary>
 
 <br>
 
@@ -643,7 +641,7 @@ Please read our [Contribution Guide](https://github.com/Mindful-AI-Research/.git
 </details>
 
 <details>
-<summary><b>Supervised learning (Part 2)</b></summary>
+<summary><img src="https://raw.githubusercontent.com/Mindful-AI-Research/.github/main/profile/icons/supervised-2.svg" width="18" height="18" alt="" /> <b>Supervised learning (Part 2)</b></summary>
 
 <br>
 
@@ -663,7 +661,7 @@ Please read our [Contribution Guide](https://github.com/Mindful-AI-Research/.git
 </details>
 
 <details>
-<summary><b>Unsupervised learning: clustering</b></summary>
+<summary><img src="https://raw.githubusercontent.com/Mindful-AI-Research/.github/main/profile/icons/clustering.svg" width="18" height="18" alt="" /> <b>Unsupervised learning: clustering</b></summary>
 
 <br>
 
@@ -684,7 +682,7 @@ Please read our [Contribution Guide](https://github.com/Mindful-AI-Research/.git
 </details>
 
 <details>
-<summary><b>Dimensionality reduction & anomaly detection</b></summary>
+<summary><img src="https://raw.githubusercontent.com/Mindful-AI-Research/.github/main/profile/icons/reduction.svg" width="18" height="18" alt="" /> <b>Dimensionality reduction & anomaly detection</b></summary>
 
 <br>
 
@@ -702,12 +700,11 @@ Please read our [Contribution Guide](https://github.com/Mindful-AI-Research/.git
 | Typical Application | Preprocessing, compression | Data exploration, plots | Fraud, novelty detection | Data cleaning, anomaly hunt |
 
 </details>
-
-<br><br>
+<br><br><br>
 
 <img width="880" height="24" alt="divider" src="https://github.com/user-attachments/assets/9a94b4d9-92ec-4f9c-98a5-0d0ff888704e" />
 
-<br><br>
+<br><br><br>
 
 
 <p align="center">
@@ -760,11 +757,6 @@ Meet the [community](https://github.com/orgs/Mindful-AI-Research/people) of 40+ 
 
 
 
-<br><br>
-
-<img width="880" height="24" alt="divider" src="https://github.com/user-attachments/assets/9a94b4d9-92ec-4f9c-98a5-0d0ff888704e" />
-
-<br><br>
 
 
 #### 💌 [Let the data flow... Ping Me!](mailto:fabicampanari@proton.me)
@@ -786,12 +778,11 @@ Meet the [community](https://github.com/orgs/Mindful-AI-Research/people) of 40+ 
   
 
   
-<br><br>
+<br><br><br><br>
 
 <img width="880" height="24" alt="divider" src="https://github.com/user-attachments/assets/9a94b4d9-92ec-4f9c-98a5-0d0ff888704e" />
 
-<br><br>
-
+<br><br><br><br>
 
 ### [License]()
 

@@ -1,5 +1,7 @@
 # rgx
 
+[![License: AGPL-3.0 or Commercial](https://img.shields.io/badge/License-AGPL--3.0%20or%20Commercial-blue.svg)](LICENSE-COMMERCIAL.md)
+
 **`ripgrep` that reads inside 167 file formats — in-process, zero helper subprocesses.**
 
 PDFs, Word/Excel/PowerPoint, archives, disk images, AI/ML models, network captures, Event Logs, databases, 3D scenes, and media metadata — searched with the exact same `rg` flags, `path:line:text` output, and `0 / 1 / 2` exit codes.

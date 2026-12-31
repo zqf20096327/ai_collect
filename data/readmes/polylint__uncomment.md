@@ -46,7 +46,7 @@ checks that a TODO or FIXME still points at a live issue key instead of quietly 
 - **Smart preservation** — keeps TODO/FIXME, docs, and language-specific linting directives by default
 - **Tag-comment linting** — `uncomment lint` checks TODO/FIXME/HACK/XXX for a canonical form and a real issue key, with `--fix` and a baseline for adopting it on an existing codebase
 - **Gate-ready** — `--check` and `lint` both exit non-zero on a violation, scoped to a whole tree, `--changed-only`/`--changed-lines` against a base ref, or `--staged`
-- **306 languages** — powered by [tree-sitter-language-pack](https://github.com/kreuzberg-dev/tree-sitter-language-pack), every grammar compiled into the binary
+- **306 languages** — powered by [tree-sitter-language-pack](https://github.com/kreuzberg-dev/tree-sitter-language-pack), the 55 built-in ones compiled into the binary
 - **Parallel** — multi-threaded processing that scales across cores
 - **Safe** — dry-run mode with line-by-line diffs previews every change before you write
 - **Configurable** — hierarchical TOML config with a smart `init` command
@@ -194,13 +194,16 @@ through `uncomment::tree_sitter` so both sides use the same tree-sitter version.
 let removals = processor.plan_removals_with(content, path, &config, |_language, _parser| Some(tree))?;
 ```
 
+Turn removals into edits with `Processor::removal_edits` rather than deleting their ranges: a comment can be all that
+separates two tokens (`int/* c */x`), and its edit then writes a space.
+
 </details>
 
 ## Supported Languages
 
 uncomment ships with 55 built-in language configurations and can process any of the **306 languages**
-in [tree-sitter-language-pack](https://github.com/kreuzberg-dev/tree-sitter-language-pack) — every
-grammar is compiled into the binary, so nothing is downloaded, built or cached at runtime, and any
+in [tree-sitter-language-pack](https://github.com/kreuzberg-dev/tree-sitter-language-pack) — the
+built-in grammars are compiled into the binary, so nothing is downloaded for them at runtime, and any other
 language can be added via configuration.
 
 <details>
@@ -550,8 +553,8 @@ remove_docs = false
 <details>
 <summary><b>Adding a language via configuration</b></summary>
 
-Any of the 306 tree-sitter-language-pack languages works. The grammar is already in the binary, so
-there is no grammar to fetch or build. The grammar is looked up by the `name` field lowercased — not
+Any of the 306 tree-sitter-language-pack languages works. The grammars of the built-in languages are in the
+binary; any other one is downloaded on first use, for which the pack has no Intel macOS build. The grammar is looked up by the `name` field lowercased — not
 by the section key — so `name` has to be the pack's own name for the language, or the name of a
 built-in you are overriding. A `name` that matches neither is reported on stderr rather than
 silently ignored:
@@ -654,8 +657,9 @@ and caches a matching release binary and turns violations into inline PR annotat
 `polylint/uncomment` ships a composite action that installs a release binary — cached, checksum-verified,
 no compilation — and runs it, with violations reported as inline PR annotations via a
 [problem matcher](https://docs.github.com/en/actions/using-workflows/adding-scripts#adding-a-problem-matcher).
-The binary is self-contained (every tree-sitter grammar is compiled in statically), so nothing about
-it touches the network beyond the one release download.
+The grammars of the built-in languages are compiled into the binary, so nothing touches the network
+beyond the one release download unless your configuration declares another language, whose grammar is
+downloaded on first use.
 
 ```yaml
 - uses: polylint/uncomment@v3

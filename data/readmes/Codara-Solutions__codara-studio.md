@@ -151,6 +151,10 @@ the connection.
 
 Remote workspaces open agents in Terminal.
 
+**Other computers** with Studio show their workspaces and chats in yours: read
+them live, answer, start new ones. A computer without a screen can run a small
+server for it. [Other computers](./docs/other-computers.md) shows how.
+
 **Phone access** is optional and needs the separate Codara phone app. With it
 you can use terminals, browse files, handle pull requests and get notifications
 from anywhere. It is off until you turn it on. Pairing happens on your local network,
@@ -206,7 +210,7 @@ been merged.
 | Open the Home page in a tab | Press Cmd+Shift+O on Mac or Ctrl+Shift+O elsewhere. |
 | Find a past session | Press Cmd+Shift+H on Mac or Ctrl+Shift+H elsewhere. |
 | Open Catch-up in a tab | Click **+** in the tab strip. |
-| Have an agent review a branch | Open Source Control, **Agents**, and press **Review with agent**. |
+| Have an agent review a branch | Open Source Control, click the branch in the tree, and press **Review with agent**. |
 | See token use and cost | Press Cmd+Shift+U on Mac or Ctrl+Shift+U elsewhere. |
 | Pair a phone | Open Settings, **Remote access**. |
 
@@ -224,6 +228,7 @@ been merged.
 | [Worktree setup](./docs/worktree-setup.md) | Make every new worktree start with its .env files, dependencies and terminals. |
 | [Remote access](./docs/remote-access.md) | Pair a phone and understand what a paired device can do. |
 | [Team projects](./docs/team-projects.md) | Connect workspaces to shared documents and an existing memory provider. |
+| [Other computers](./docs/other-computers.md) | Use the chats of another computer, or of a server, in your Studio. |
 | [What Codara writes on your machine](./docs/on-your-machine.md) | Audit or undo every file and setting Codara touches. |
 | [The `cora` CLI](./docs/cli.md) | Inspect legacy runs from a terminal. |
 | [Glossary](./docs/glossary.md) | Look up a term such as run, worker or step. |

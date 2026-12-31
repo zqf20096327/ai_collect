@@ -71,6 +71,7 @@ You can check who has access without reading every line of code.
 - **Interactive components** — Add maps, charts, and a text editor. Run third-party scripts in isolated frames with the data you choose to share. Charts and the editor follow a dark page.
 - **Analytics and spam prevention** — Count visits on the server without tracking cookies. Limit how often each person can use a route. Deter automated form submissions with a short browser calculation instead of a CAPTCHA.
 - **Background work** — Send email, schedule recurring jobs, call external APIs, and receive webhooks.
+- **Programs on your server** — Let a job start one, such as an agent for the command line, and show on a page what it says while it runs.
 - **Tests** — Open pages as different visitors, each test with an empty database of its own.
 - **Money, dates, and time** — Use exact decimal arithmetic, handle time zones, and format dates and amounts in 94 languages.
 - **Self-hosting** — Deploy with HTTPS, roll out updates without downtime, keep encrypted daily backups, and move your app to another server.
@@ -93,9 +94,9 @@ cd my-shop
 oplang demo
 ```
 
-The first line puts one file, `oplang`, into `~/.local/bin`. It needs no root, and says what to do when your terminal does not find it. `oplang demo` downloads about 500 MB the first time: Rust and Postgres, in Docker. Once it says `Listening`, open http://localhost:8080. Ctrl+C stops it, and what was saved in there is gone.
+The first line puts one file, `oplang`, into `~/.local/bin`. It needs no root, and says what to do when your terminal does not find it. `oplang demo` downloads about 500 MB the first time: Rust and Postgres, in Docker. Once it says `Listening`, open http://localhost:8080. Ctrl+C stops it, or `oplang stop` in the same folder from anywhere else, and what was saved in there is gone.
 
-So far that is one empty page. Next, an AI makes a site out of it. Or look at one that is finished: a [notes app](examples/notes) with accounts and sharing, an [issue tracker](examples/tracker), and a [blog](examples/blog) with drafts and search. An AI wrote most of the last two, after reading only the guide.
+So far that is one empty page. Next, an AI makes a site out of it. Or look at one that is finished: a [notes app](examples/notes) with accounts and sharing, an [issue tracker](examples/tracker), and a [blog](examples/blog) with drafts and search. An AI wrote most of the last two, after reading only the guide. A small fourth one starts [a program on the server](examples/agent) and shows its output.
 
 ```sh
 git clone https://github.com/labboy0276/OPlang
@@ -126,7 +127,11 @@ In a chat app that cannot run commands, attach [GUIDE.md](GUIDE.md), save what i
 
 While you try a site out, `oplang demo` starts it again after every change to a file, and the pages that you have open then show the new version. It reads its settings from a file `.env` in its folder, with lines like `APP_SHOP_NAME=My shop`. Keep that file out of git, as the `.gitignore` in there does. `openssl rand -hex 32` makes a good secret key.
 
-`oplang run` does the same with a database of your own, so what is saved stays. With Docker Desktop, that needs a setting: Settings → Resources → Network → **Enable host networking**. In `oplang demo`, a site gets to a database on your own computer at `host.docker.internal` there, not at `localhost`.
+`oplang run` does the same with a database of your own, so what is saved stays. `oplang stop` stops that too. With Docker Desktop, that needs a setting: Settings → Resources → Network → **Enable host networking**. In `oplang demo`, a site gets to a database on your own computer at `host.docker.internal` there, not at `localhost`.
+
+When an app starts programs, such as an agent or `ffmpeg`, `oplang run --programs` and `oplang demo --programs` start those of your own computer, as you. Without the option they do not, because such a program can do all that you can. `oplang deploy` starts them on the server, as a user that can do little: see [SERVER.md](SERVER.md#settings-of-a-server).
+
+Both only answer to `localhost` and to numbers like `192.168.1.5`, so that no other site can get at yours through a name that leads to your computer. To open it by another name, as through a tunnel, set `OP_URL` to that address, such as `OP_URL=https://my-tunnel.example.com`.
 
 ## Move an app you have
 
@@ -230,7 +235,7 @@ Read this with care. These are three small read-only pages, measured by the auth
 
 ## How it works
 
-`.opl` files → the OPlang compiler checks them → Rust → one native program. `oplang` checks and explains programs by itself, and does the rest in Docker. A program is built outside of its folder, in a Docker volume named `oplang-build`, so a ready-made build that came with a folder from someone else is never used. `docker volume rm oplang-build` gives the space back, and then the next build takes a few minutes.
+`.opl` files → the OPlang compiler checks them → Rust → one native program. `oplang` checks and explains programs by itself, and does the rest in Docker. A program is built outside of its folder, in a Docker volume of its own, `oplang-build-` and 16 more letters and digits, so a ready-made build that came with a folder from someone else is never used. `docker volume rm $(docker volume ls -q -f name=oplang-build)` gives the space of all of them back, and then the next build takes a few minutes.
 
 ## To read
 
@@ -238,7 +243,7 @@ Read this with care. These are three small read-only pages, measured by the auth
 | --- | --- |
 | [GUIDE.md](GUIDE.md) | The whole language, in one file. Written for AI, but people can read it too |
 | [BEST_PRACTICES.md](BEST_PRACTICES.md) | How to get a good and safe site out of an AI, and what to look at yourself |
-| [MIGRATING.md](MIGRATING.md) | How to move an app from another language or framework to OPlang: what takes the place of what, the data, the order of work, and what went wrong |
+| [MIGRATING.md](MIGRATING.md) | How to move an app from another language or framework to OPlang: what takes the place of what, the data, the order of work, and what went wrong. `oplang migrating` prints it |
 | [SERVER.md](SERVER.md) | Putting a site online, looking after it, backups and settings |
 | [TODO.md](TODO.md) | What is done, and what comes next |
 | [SPEC.md](SPEC.md) | Why it is the way it is, what it protects against, the known gaps, and how well AI does with it |

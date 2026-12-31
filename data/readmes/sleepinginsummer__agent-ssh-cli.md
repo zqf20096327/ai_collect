@@ -12,7 +12,7 @@
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=white" alt="Node.js >=18"></a>
   <a href="https://www.npmjs.com/"><img src="https://img.shields.io/badge/npm-%3E%3D8-CB3837?logo=npm&logoColor=white" alt="npm >=8"></a>
   <a href="https://github.com/sleepinginsummer/agent-ssh-cli"><img src="https://img.shields.io/badge/sys-win%2Fmac%2Flinux-0078D6" alt="sys win/mac/linux"></a>
-  <a href="https://github.com/sleepinginsummer/agent-ssh-cli/releases"><img src="https://img.shields.io/badge/release-v0.10.0-blue" alt="release v0.10.0"></a>
+  <a href="https://github.com/sleepinginsummer/agent-ssh-cli/releases"><img src="https://img.shields.io/badge/release-v0.11.1-blue" alt="release v0.11.1"></a>
   <a href="https://github.com/sleepinginsummer/agent-ssh-cli/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome"></a>
 </p>
 
@@ -121,10 +121,19 @@ agentsshcli edit-config
     "port": 22,
     "username": "deploy",
     "privateKey": "/path/to/id_rsa",
-    "commandBlacklist": ["(^|[;&|()\\s])rm(\\s|$)"]
+    "blockedCommands": ["rm", "shutdown", "reboot"],
+    "checkScripts": true
   }
 ]
 ```
+
+在编辑器里勾选高危命令并保存。新连接默认勾选 `rm`、`shutdown`、`reboot`，还可选 `poweroff`、`halt`、`mkfs`、`dd`、`shred`、`truncate`、`unlink`、`find -delete`。旧连接不会自动改写。迁移按钮会预览将替换的旧默认正则，保留其余自定义规则。旧正则仍匹配整条输入，可能继续拦截 `grep rm`。白名单不能覆盖拒绝规则。请先升级所有使用同一配置的 CLI，旧版本不识别新字段。
+
+启用内置规则后，按 Bash 语法检查命令位置，包括管道、命令替换、常见包装程序和静态内联 Shell。动态命令名和解析失败会被拒绝。编辑器测试只检查输入文本，不连接服务器。默认开启的 `checkScripts` 还会在实际执行时通过 SFTP 只读检查可识别的 Shell 脚本及其引用，执行前复核内容。建议使用明确的绝对路径。相对路径按远端工作目录解析。单文件最多 256 KiB、累计 1 MiB、32 次引用、8 层。不可读、文件变更或超限时拒绝。关闭此项仍检查命令本身和内联 Shell。上传下载规则不变。
+
+带 `/` 的命令即使没有扩展名，也会读取文件头。Shell 脚本继续检查，ELF 程序跳过正文，读不到就拒绝。仅写 `cleanup-job` 不会搜索远端 `PATH`，请改用 `/opt/bin/cleanup-job`。检查不分析 Python、Perl、awk 等语言内部的调用，也无法检查另一个 SSH 目标上的文件。
+
+静态检查无法保证远端 PATH、别名、动态生成的代码、非 Shell 解释器和二进制内部行为，也无法完全消除复核后的文件替换风险。仅勾选 `rm` 不会禁止 `git rm`、`docker rm` 等其他程序的操作。请用远端账号权限保护重要文件。
 
 **常用命令速查：**
 
@@ -140,6 +149,14 @@ agentsshcli stop-daemon                       # 停止后台 SSH 连接缓存
 **安全说明：**
 - 首次连陌生服务器会核对 `~/.ssh/known_hosts`，不自动信任；可在编辑页点「信任并重试」，或确认指纹后执行 `agentsshcli trust-host --fingerprint 'SHA256:...' '<连接名>'`。
 - 密码不会以明文留在配置文件里，保存或首次连接时自动加密迁移到 `secrets.json`。
+
+## 开发时运行 E2E
+
+在源码仓库根目录运行 `npm run test:e2e`，或执行包含它的 `npm test`。Cargo 会用当前源码构建 CLI。本地测试使用临时配置、独立 daemon、回环 SSH 和内存 SFTP，不读取日常连接配置。覆盖直连与缓存、命令及脚本拦截、并发输出、超时不重发、连续停机与重启、断点续传和下载内容核对。
+
+需要实机只读验证时，运行 `npm run test:e2e:live -- "<连接名>"`。测试构建 release，只在选定目标执行固定的 `printf`，核对直连、缓存及四路并发输出。测试使用连接配置的临时副本和已有的主机信任记录。
+
+**仅限允许写入和清理的测试机**。完整传输脚本 `npm run test:e2e:transfer -- --connection "<连接名>"` 会创建并清理远端临时文件，停止对应配置的 daemon。追加 `--with-idle` 可测 195 秒空闲退出。旧的 `test:e2e -- --connection` 仍走这个写入流程。只设置 `E2E_CONNECTION` 时请用 `test:e2e:transfer`。
 
 ## 卸载和清理
 

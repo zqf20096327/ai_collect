@@ -169,32 +169,37 @@ Connecting an agent leaves older history where it is. Choose what to bring over.
 
 ## Benchmarks
 
-How often did the model answer correctly using AgentMemory? Compare question types within each benchmark. The two runs used different models to answer and grade the questions.
-
-<a href="https://www.agent-memory.dev/benchmarks#all-benchmarks">
-  <picture>
-    <source media="(max-width: 640px)" srcset="assets/diagrams/answer-accuracy-mobile.svg" />
-    <img src="assets/diagrams/answer-accuracy.svg" alt="LongMemEval-S and LoCoMo answer accuracy by question type. Expand Scores and methods below for totals and links to the detailed reports." width="100%" />
-  </picture>
-</a>
-
-<details>
-<summary><strong>Scores, methods and top-five retrieval</strong></summary>
-
-LongMemEval-S grades answers on the full split, including questions where the agent should abstain. The separate retrieval test counts only questions with labeled sources. It checks whether the first five results contained every required session.
+We ran LoCoMo and BEAM on our own hardware. Qwen 3.6 35B answered the questions and Gemma 4 E4B graded the answers. For LongMemEval-S, we used Claude Sonnet 5.5 to answer and GPT-4o to grade.
 
 <!-- benchmark-results -->
 
-| Benchmark | Method | Result |
+| Benchmark | Metric | Result |
 | --- | --- | --- |
-| [LongMemEval-S](website/public/longmemeval-answers.json) | Judged answers · `compact-v1` | **92.6%** (463 of 500 correct) |
-| [LoCoMo](website/public/benchmark-grades.json) | Qwen 3.6 35B · Gemma 4 E4B judge | **89.5%** (1,379 of 1,540 correct) |
+| [LongMemEval-S](website/public/longmemeval-answers.json) | Answer accuracy | **92.6%** (463 of 500 correct) |
+| [LoCoMo](website/public/benchmark-grades.json) | Answer accuracy | **89.5%** (1,379 of 1,540 correct) |
 | [MemoryAgentBench · EventQA](website/public/benchmark-grades.json) | Full novels · exact choice | **93.8%** (469 of 500 correct) |
+| [BEAM 100K](website/public/benchmark-grades.json) | Rubric coverage | **0.641** (391 of 400 questions scored) |
+| [BEAM 500K](website/public/benchmark-grades.json) | Rubric coverage | **0.604** (680 of 700 questions scored) |
 | [LongMemEval-S retrieval](website/public/benchmark-grades.json) | BM25 + BGE · All@5 | **96.6%** (454 of 470 with all sources) |
 
 <!-- /benchmark-results -->
 
-The linked reports identify the tested revisions, models and context limits.
+<a href="https://www.agent-memory.dev/benchmarks#all-benchmarks">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/diagrams/answer-accuracy-mobile.svg" />
+    <img src="assets/diagrams/answer-accuracy.svg" alt="LongMemEval-S and LoCoMo answer accuracy by question type. The table above links to each run." width="100%" />
+  </picture>
+</a>
+
+<details>
+<summary><strong>How to read the scores</strong></summary>
+
+- **LongMemEval-S** includes questions the model should decline to answer. The separate retrieval test checks whether the top five results contained every required session for each answerable question.
+- **LoCoMo** counts answers that reached the output limit as misses.
+- **EventQA** measures how often AgentMemory chose the correct next event from a full novel.
+- **BEAM** measures how much of the grading rubric each answer covered, on a scale from 0 to 1. We excluded questions with disputed rubrics and scored event coverage on ordering questions.
+
+A stronger reader could improve answer accuracy. To measure that effect, we would need to keep the questions, retrieved evidence, input budget and judge fixed.
 
 </details>
 
@@ -227,7 +232,7 @@ The linked reports identify the tested revisions, models and context limits.
   <a href="https://chatgpt.com/plugins/plugins_6ac50a1b89948191906ff15c72357972"><img src="https://img.shields.io/badge/Open%20in-ChatGPT-0d876b?style=flat" alt="Open in ChatGPT to view the Codex skills" /></a>
   <a href="https://clawhub.ai/agentmemory/plugins/agentmemory"><img src="https://img.shields.io/badge/OpenClaw-ClawHub-c73c3c?style=flat" alt="OpenClaw plugin on ClawHub" /></a>
   <a href="https://hermes-agent.nousresearch.com/marketplace/agentmemory"><img src="https://img.shields.io/badge/Hermes-Marketplace-b87416?style=flat" alt="Hermes Marketplace listing" /></a>
-  <a href="https://orca.dev/plugins/rohitg00/agentmemory"><img src="https://img.shields.io/badge/Orca-Plugins-595cce?style=flat" alt="Orca plugin directory" /></a>
+  <a href="https://github.com/rohitg00/agentmemory/tree/main/integrations/orca#install"><img src="https://img.shields.io/badge/Orca-Install%20plugin-595cce?style=flat" alt="Install the Orca plugin from GitHub" /></a>
 </p>
 
 The ChatGPT listing installs Codex skills. [Connect Codex to the server](docs/plugins/codex-local.md#official-listing) for memory tools. OpenClaw, Hermes and Orca each have their own plugin.
@@ -439,7 +444,8 @@ The API listens on `http://localhost:3111` by default. Protected personal reques
 | `GET` | `/agentmemory/viewer/snapshot` | Everything the viewer shows, in one response |
 | `POST` | `/agentmemory/session/start` | Start session + get context |
 | `POST` | `/agentmemory/session/end` | End session; `final: false` (per-turn hooks) defers completion until the session is idle |
-| `POST` | `/agentmemory/observe` | Capture observation (see capture delivery below) |
+| `POST` | `/agentmemory/observe` | [Capture an observation](docs/api.md#capture-delivery) |
+| `POST` | `/agentmemory/codex/observe` | [Capture Codex follow-up prompts and padded turn IDs](docs/api.md#codex-turn-capture) |
 | `GET` | `/agentmemory/capture` | Capture inbox, dead letters and offline spool |
 | `POST` | `/agentmemory/capture/retry` | Retry dead-letter captures |
 | `POST` | `/agentmemory/capture/drain` | Send the local offline spool now |
@@ -578,7 +584,7 @@ Keep lasting project rules in `CLAUDE.md` or `AGENTS.md`. Use AgentMemory for de
 
 ## What's new in 0.9.41
 
-This checkout can be ahead of the [published release](https://github.com/rohitg00/agentmemory/releases/latest) installed by `@latest`. Check the [upgrade notes and changes](CHANGELOG.md#0941--2026-12-28) before using a new option with an older server.
+This checkout can be ahead of the [published release](https://github.com/rohitg00/agentmemory/releases/latest) installed by `@latest`. Check the [upgrade notes and changes](CHANGELOG.md#0941--2026-12-31) before using a new option with an older server.
 
 - [Trace graph results to their sources](docs/architecture.md#knowledge-graph) or diagnose missing records with `agentmemory graph-index incomplete`.
 - Exclude folders with `AGENTMEMORY_CAPTURE_DENY_PATHS`. [Codex turn capture and full-text retention](docs/reliability/state-storage.md#retained-codex-turns-and-older-workers) require separate opt-ins.
@@ -586,11 +592,11 @@ This checkout can be ahead of the [published release](https://github.com/rohitg0
 
 ## Development
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="10,000+ tests" height="38" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="10,700+ tests" height="38" /></picture>
 
 ```bash
 npm install --legacy-peer-deps
-npm test                  # 10,000+ tests
+npm test                  # 10,700+ tests
 npm run docs:check        # Check generated docs, benchmarks and diagrams
 ```
 

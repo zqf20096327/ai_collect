@@ -104,7 +104,7 @@ until an admin allows them.
 | **Several models loaded** | Each request names its model. Changing between loaded models does not reload them |
 | **Several chats at once** (new) | Chats with the same model are computed together, 4 by default |
 | **Conversations stay in memory** | A follow-up reads only the new message. Several conversations per model, and also with Qwen3.5, LFM2 and Mamba (new) |
-| **Uses your hardware** | NVIDIA GPUs with CUDA, GPUs of AMD and Intel with Vulkan (new) or ROCm (new, AMD on Linux), Apple Silicon with Metal, or the CPU. A chat model that does not fit into GPU memory runs partly on the CPU |
+| **Uses your hardware** | NVIDIA GPUs with CUDA, GPUs of AMD and Intel with Vulkan (new) or ROCm (new, AMD on Linux), Apple Silicon with Metal, or the CPU. SnapLLM asks the GPU how much memory is free, and the Metrics page shows it. A chat model that does not fit runs partly on the CPU |
 | **Long documents** | Read a document once, save it, and ask about it later, even after a restart |
 | **Text, vision, images** | GGUF chat models, vision models, and Stable Diffusion |
 | **Pictures in chats** (new) | Paste or drop a picture into a chat and ask about it. [Details](DEVELOPER_GUIDE.md#pictures-in-chats) |
@@ -150,6 +150,7 @@ until an admin allows them.
 | **Single sign-on** (new) | People use their Google, Microsoft Entra, Okta or Keycloak account in the web UI. Groups can decide the role |
 | **Access ends at once** (new) | Okta, Microsoft Entra and others report who has left (SCIM). The person then loses all sessions and personal keys, and their batches wait. [Details](DEVELOPER_GUIDE.md#when-somebody-leaves-scim) |
 | **Personal keys** (new) | People who sign in make their own keys for editors and scripts. All keys of a person share the limits of that person, and stop when the person is blocked. [Details](DEVELOPER_GUIDE.md#personal-api-keys) |
+| **Token economics** (new) | The Dashboard shows the last 30 days: tokens, cloud costs with a forecast, the most expensive models and keys, and what your own models save compared with a price you enter |
 | **Usage report** (new) | Requests, tokens and costs per day, key and model, also as CSV. Chat texts are not stored |
 | **Audit log** (new) | Who changed what, and attempts with wrong keys. Search it, export it as CSV, and check whether somebody changed the log itself. [Details](DEVELOPER_GUIDE.md#audit-log) |
 | **Copies of the audit log** (new) | Each new entry goes to Splunk, Elasticsearch, Grafana Loki, OpenTelemetry or your own program. While that is away, entries wait, also over a restart. [Details](DEVELOPER_GUIDE.md#copies-in-another-place) |
@@ -161,6 +162,7 @@ until an admin allows them.
 | **Reliable start and stop** (new) | One server for each port: a second one stops at once and says why. Stopping the background server never ends another program, also after a crash |
 | **Verifiable downloads** (new) | Checksums, a list of all parts, and a signed proof of origin with each release |
 | **Careful defaults** | Listens only on your own computer. An API key is required in a network |
+| **Fair limits** (new) | One key, a slow program or a slow server cannot block everybody else. [Details](DEVELOPER_GUIDE.md#limits-for-requests) |
 
 ### Supported Models
 
@@ -174,7 +176,7 @@ until an admin allows them.
 ### Good to Know
 
 - `https://`, both to other servers and login providers and for SnapLLM itself, works in the downloads and the Docker images.
-  [Your own build](DEVELOPER_GUIDE.md#https-in-your-own-build) needs OpenSSL 3; the script for NVIDIA downloads does not include it.
+  [Your own build](DEVELOPER_GUIDE.md#https-in-your-own-build) needs OpenSSL 3.
 - SnapLLM does not split one model over several computers. vLLM and SGLang can do that;
   connect them as a server.
 - Connected servers answer chats, also with pictures, compute embeddings, rank texts, and handle speech. Creating
@@ -759,6 +761,15 @@ the CPU only and are much slower. The download needs an Apple Silicon Mac with
 macOS 14 or later (before 1.18.0: macOS 26). It is not signed by Apple; see
 [Opening it on a Mac](QUICKSTART.md#opening-it-on-a-mac).
 
+### NVIDIA GPUs
+
+Use the `cuda` downloads for Windows and Linux (from the first release after 1.18.1), or [Docker](#docker). At the first start, SnapLLM offers to load
+the files of the NVIDIA CUDA Toolkit that it needs, directly from NVIDIA (430 to 525 MB), and checks them. You only need the graphics
+driver: 528.33 or later on Windows, 525.60 on Linux.
+
+These downloads and the next Docker image contain fast code for all generations since Pascal (GTX 10). Up to 1.18.1, the Docker image had only code for
+the Maxwell generation of 2014, which newer GPUs also run, but slower. **Not measured yet on an NVIDIA GPU**, and GitHub, where they are built, has none. Reports are welcome.
+
 ### GPUs of AMD and Intel
 
 The `vulkan` downloads for Windows and Linux use GPUs of AMD and Intel, and NVIDIA GPUs without CUDA, through
@@ -818,7 +829,11 @@ docker compose up --build
 ```
 
 Enter this key in the web UI at `http://localhost:6930`. Without `SNAPLLM_API_KEY`, SnapLLM
-generates a key, and the web UI on your own computer gets it by itself.
+generates a key, and the web UI on your own computer gets it by itself. The log does not show it:
+
+```bash
+docker compose exec snapllm cat /app/.config/snapllm/api_key   # Shows the generated key, for programs that need it
+```
 
 This builds the CPU image and mounts `./models`. To use another folder, set
 `SNAPLLM_HOST_MODELS_PATH` (for example `D:/Models`) before starting. For an
@@ -1488,7 +1503,7 @@ Options:
   --tls-cert FILE          Answer https:// with this certificate and its chain (PEM)
   --tls-key FILE           Its private key, without a passphrase
   --workspace-root PATH    Workspace directory
-  --ui-dir PATH            Web UI directory (auto-detected)
+  --ui-dir PATH            Web UI directory (default: ui, next to the folder of the program)
   --load-model NAME PATH   Pre-load a model
 ```
 

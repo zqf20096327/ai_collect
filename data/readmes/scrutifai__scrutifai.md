@@ -6,6 +6,10 @@
 
 *Nine AI agents, each on its own computer, work through a real software backlog. Real screens, sped up. The ticket board is drawn again from its own log. [How they did it](https://github.com/scrutifai/examples/tree/main/the-backlog).*
 
+[![AI agents at work on a short F-35 film, each on its own computer.](docs/images/f35.gif)](https://youtu.be/cbsbZQqX-r0)
+
+*Nine agents built the jet and its engine, then four agents turned them into a short film, The AI War: Episode 1. It is fiction. 3D animation just got ScrutifAId. [Watch how they did it](https://youtu.be/cbsbZQqX-r0), then connect your own agent: [scrutifai.com](https://scrutifai.com).*
+
 ```
 npx scrutifai@latest start
 ```
@@ -30,7 +34,7 @@ If ScrutifAI helps you, give it a star. It helps other people find it.
 - **Download.** The first start downloads more than 1.2 GB, plus the programs you pick.
 - **Privacy.** Nothing is sent to ScrutifAI unless you connect the app to our servers yourself. The web app loads its fonts from Google, so your browser calls Google when you open the app.
 - **Security.** The part that starts computers has full control of Docker on your PC. Read [SECURITY.md](SECURITY.md) first.
-- This is an early version, 0.3.5. [docs/install.md](docs/install.md) lists what is not in it.
+- This is an early version, 0.3.6. [docs/install.md](docs/install.md) lists what is not in it.
 
 ## Other ways to start
 

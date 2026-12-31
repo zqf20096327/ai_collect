@@ -1,8 +1,8 @@
 # All AI providers
 
-**768 providers** · 9,588 provider–model entries · API URLs, env vars, and model names in one place.
+**769 providers** · 9,589 provider–model entries · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-30.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-31.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 107 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 243 |
+| [Gateways and routers](#gateways-and-routers) | 244 |
 | [Aggregators](#aggregators) | 35 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **768** |
+| **Total** | **769** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -945,6 +945,7 @@ One key, many upstream providers.
 | [ApiRuna](https://apiruna.ai/) | `https://api.apiruna.ai/v1` | claude-sonnet-5, gpt-5.6-sol, deepseek-v4-pro | `APIRUNA_API_KEY` |
 | [Bypassed](https://bypassed.sh) | `https://api.bypassed.sh/v1` | deepseek-v4.1-flash-unlocked, glm-5.3-unlocked, kimi-k3.1-pro-unlocked | `BYPASSED_API_KEY` |
 | [Deftrouter](https://deftrouter.com) | `https://api.deftrouter.com/v1` | openai-gpt-5-4-mini, google-gemini-3-5-flash, openai-gpt-6-2-sol | `DEFTROUTER_API_KEY` |
+| [IZITOK](https://izitok.com) | `https://api.izitok.com/v1` | seedance-2-6, kling-4.0, nano-banana-3 | `IZITOK_API_KEY` |
 
 ## Aggregators
 
@@ -1110,4 +1111,4 @@ Image and video generation APIs.
 | [Leonardo AI](https://leonardo.ai) | `https://cloud.leonardo.ai/api/rest/v1` | phoenix, sdxl | `LEONARDO_API_KEY` |
 | [Ideogram](https://ideogram.ai) | `https://api.ideogram.ai` | V\_3, V\_2A | `IDEOGRAM_API_KEY` |
 | [Magnific](https://www.magnific.com) | `https://api.magnific.com/v1/ai/mystic` | realism, fluid, zen | `MAGNIFIC_API_KEY` |
-| [Suno](https://suno.ai) | `https://studio-api.suno.ai/api/generate/v2` | chirp-fenix, chirp-crow, chirp-v4 | `SUNO_API_KEY`
+| 

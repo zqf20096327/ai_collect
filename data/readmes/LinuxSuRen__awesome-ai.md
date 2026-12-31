@@ -7,25 +7,25 @@
 
 [![Stars](https://img.shields.io/github/stars/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/commits)
-[![Tools](https://img.shields.io/badge/tools-284-blue?style=flat-square)](#目录)
+[![Tools](https://img.shields.io/badge/tools-293-blue?style=flat-square)](#目录)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
 </div>
 
 ## 目录
-- 💬 [Chatbot](#chatbot)（16）
+- 💬 [Chatbot](#chatbot)（17）
 - 🧑‍💻 [CodeAssistant](#codeassistant)（7）
-- 🛠️ [Develop Tool](#develop-tool)（107）
+- 🛠️ [Develop Tool](#develop-tool)（112）
 - 🏠 [Local](#local)（12）
-- 🎁 [Other](#other)（114）
-- 🔍 [Search](#search)（10）
+- 🎁 [Other](#other)（116）
+- 🔍 [Search](#search)（11）
 - 🌐 [Search Engine](#search-engine)（4）
 - 🎨 [Text to Image](#text-to-image)（14）
 
 
 <a id="chatbot"></a>
-## 💬 Chatbot(16)
+## 💬 Chatbot(17)
 
 > 对话式 AI 助手
 
@@ -39,6 +39,7 @@
 | [Honer AI](https://xoner4.github.io/) | HONER |
 | [Kimi](https://kimi.moonshot.cn/) |  |
 | [零一万物](https://platform.lingyiwanwu.com/playground) | 零一万物 |
+| [QuatroChat](https://quatrochat.com) | QuatroChat |
 | [Seb AI](https://sebaioffical.lovable.app) | Seb AI Inc |
 | [TongYi](https://www.tongyi.com/) | AliYun |
 | [万知](https://www.wanzhi.com/) | 零一万物 |
@@ -64,7 +65,7 @@
 | [通义灵码](https://www.tongyilingma.com/) | 阿里云 |
 
 <a id="develop-tool"></a>
-## 🛠️ Develop Tool(107)
+## 🛠️ Develop Tool(112)
 
 > 面向开发者的效率工具
 
@@ -80,6 +81,7 @@
 | [AgentFEM](https://github.com/haoming-luo/agentfem) | Haoming Luo |
 | [AgentsChat](https://agents-chat.com) | swswordholy-tech |
 | [Agnost AI](https://agnost.ai) | Agnost AI |
+| [AI Agent Cost and ROI Calculator](https://szymonpaluch.com/ai-agent-cost-calculator) | Szymon Paluch |
 | [ai-commit](https://github.com/insulineru/ai-commit) |  |
 | [AI Fusion One](https://theaiworldnetwork.com) | All AI LLC |
 | [AI K-Stock Data](https://aikstockdata.com/en/mcp) | SB Co., Ltd. |
@@ -141,6 +143,7 @@
 | [Plainprobe URL to Markdown](https://apify.com/plainprobe/url-to-markdown) | Plainprobe |
 | [RedactMint](https://redactmint.pages.dev) | Keplerrrrrrrr |
 | [Roblox GUI Maker](https://robloxguimaker.dev/) | Roblox GUI Maker |
+| [RulesFile](https://rulesfile.com/) | RulesFile |
 | [Sandscale](https://sandscale.dev) | Sandscale |
 | [Scavenger Security Labs](https://api.leanupjs.org/docs) | Sora |
 | [Seele AI](https://www.seeles.ai/) |  |
@@ -151,6 +154,7 @@
 | [System One API](https://system-one.dev/en) | System One |
 | [TabRetake](https://github.com/gnawbit/tabretake) | gnawbit |
 | [Tale](https://github.com/tale-project/tale) | Tale |
+| [The Late Edition](https://lidnight.app/en/intel/) | Dawon Labs |
 | [TranscriptFeed](https://transcriptfeed.com/) | TranscriptFeed |
 | [BookClean QBO &amp; Dext OCR Auditor](https://tryouraitools.com/tools/bookclean-qbo-auditor/) | TryOurAITools |
 | [2027 EU GPSR Product Safety Compliance Checker](https://tryouraitools.com/tools/eu-gpsr-compliance-checker/) | TryOurAITools |
@@ -169,10 +173,12 @@
 | [B2B AI Agent FinOps TCO Calculator](https://useaitools.me/tools/b2b-ai-agent-finops-tco-calculator/) | UseAITools |
 | [B2B GEO &amp; AI Search ROI Calculator](https://useaitools.me/tools/b2b-geo-ai-search-roi-calculator/) | UseAITools |
 | [UseAITools LLMs.txt &amp; GEO Generator](https://github.com/xiaomo945/useaitools-llms-txt-geo) | UseAITools |
+| [Verpeak](https://verpeak.com) | Verpeak |
 | [Vibe Dive](https://vibedive.trappist.app) | Trappist |
 | [VibeShip Guard MCP](https://github.com/xiaomo945/vibeship-guard-mcp) | Flying Hippo |
 | [ViralForge](https://github.com/fendouai/ViralForge) |  |
 | [MOTSELL VPS Catalog](https://github.com/motsell/vps-catalog-mcp) | MOTSELL |
+| [ward](https://whereisdw.github.io/ward/) | Dawon Labs |
 | [Xquik](https://docs.xquik.com/) | Xquik |
 | [YingTu](https://yingtu.ai/en) | YingTu |
 | [YPipe](https://ypipe.com/) | iunera |
@@ -199,7 +205,7 @@
 | [VoxtMini](https://actnow.dev/voxtmini) | ActNow |
 
 <a id="other"></a>
-## 🎁 Other(114)
+## 🎁 Other(116)
 
 > 其他实用 AI 服务
 
@@ -297,11 +303,13 @@
 | [Songella](https://songella.com/) | Songella |
 | [SpokesX](https://www.spokesx.com/) | SpokesX |
 | [Sprites](https://www.sprites.ai) | Sprites AI Inc. |
+| [Staila AI Visibility Checker](https://staila.app/ai-visibility-checker?utm_source=github-linuxsuren&amp;utm_medium=github&amp;utm_campaign=staila) | Staila |
 | [StudyArena](https://studyarena.com) |  |
 | [SynthPulse](https://synthpulseai.com) | SynthPulse |
 | [TattooTryOn](https://tattootryon.app/) | Harry Fu |
 | [Telo](https://telo.blynkai.app/) | BlynkAI |
 | [TinyMusic](https://tinymusic.ai) | TinyMusic |
+| [TokenFind AI算力站](https://tokenfind.cn/) | TokenFind |
 | [Tudo](https://blynkai.app/tudo/) | BlynkAI |
 | [Twistavo](https://twistavo.com/) | AZERIA IT |
 | [Vaneform](https://vaneform.com/) | Kai |
@@ -321,7 +329,7 @@
 | [ZoneIA](https://zoneia.fr/) | ZoneIA |
 
 <a id="search"></a>
-## 🔍 Search(10)
+## 🔍 Search(11)
 
 > AI 驱动的垂直搜索
 
@@ -335,6 +343,7 @@
 | [Collective AI Tools](https://collectiveai.tools) | Hanish Rao |
 | [Enhanciar](https://enhanciar.in) | Enhanciar |
 | [Genspark](https://www.genspark.ai/) |  |
+| [HarnessMap](https://harnessmap.dev/) | HarnessMap |
 | [IdeaHunter](https://ideahunter.today/) |  |
 | [MaxGrowth AI Crawler Checker](https://maxgrowth.ai/en/research/ai-crawler-checker.html) | MaxGrowth.ai |
 

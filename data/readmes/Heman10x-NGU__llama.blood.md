@@ -2,13 +2,13 @@
 
 # llama.blood
 
-**LLM inference written from scratch in [Blood `0.0.25`](https://github.com/anomalyco/blood), on Apple Metal and NVIDIA CUDA**
+**LLM inference written from scratch in [Blood `0.0.28`](https://github.com/anomalyco/blood), on Apple Metal and NVIDIA CUDA**
 
 Reads GGUF files and raw Inkling 2 Mini checkpoints · A CLI with no network code · An OpenAI and Anthropic API server · Up to **64 agents** on one shared prompt ([Inkling 2 Mini benchmarks](#inkling-2-mini-on-cuda))
 
 <p>
   <a href="https://github.com/Heman10x-NGU/llama.blood/stargazers"><img src="https://img.shields.io/github/stars/Heman10x-NGU/llama.blood?style=flat-square&color=E81728" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/Blood-0.0.25-E81728?style=flat-square" alt="Blood 0.0.25">
+  <img src="https://img.shields.io/badge/Blood-0.0.28-E81728?style=flat-square" alt="Blood 0.0.28">
   <img src="https://img.shields.io/badge/Apple_Silicon-Metal-111111?style=flat-square" alt="Apple Silicon Metal">
   <img src="https://img.shields.io/badge/NVIDIA-CUDA_PTX-111111?style=flat-square" alt="NVIDIA CUDA PTX">
   <img src="https://img.shields.io/badge/Inkling_2_Mini-26.4B_MoE-E81728?style=flat-square" alt="Inkling 2 Mini 26.4B MoE">
@@ -34,17 +34,17 @@ Reads GGUF files and raw Inkling 2 Mini checkpoints · A CLI with no network cod
 
 ---
 
-**`llama.blood`** is an LLM inference engine written in [Blood `0.0.25`](https://github.com/anomalyco/blood), with its own Metal and CUDA/PTX kernels (zero Python, zero PyTorch). It runs **Llama 3.2, Llama 3.1 8B, Qwen3, and Mistral Nemo 12B** from unmodified GGUFs on Apple Metal and NVIDIA CUDA (up to 16 shared-prefix agents), and **[Inkling 2 Mini](#inkling-2-mini-on-cuda) (26.4B Looped MoE, 128 experts, 163,840 context)** directly from original Hugging Face NVFP4/MXFP8 weights on NVIDIA RTX PRO 6000 Blackwell and H100 (up to **64 concurrent agents**, **`6,722 tok/s`** peak engine, **`3,640 tok/s`** over HTTP on a 32K repo, **`584 tok/s`** single-stream on H100).
+**`llama.blood`** is an LLM inference engine written in [Blood `0.0.28`](https://github.com/anomalyco/blood), with its own Metal and CUDA/PTX kernels (zero Python, zero PyTorch). It runs **Llama 3.2, Llama 3.1 8B, Qwen3, and Mistral Nemo 12B** from unmodified GGUFs on Apple Metal and NVIDIA CUDA (up to 16 shared-prefix agents), and **[Inkling 2 Mini](#inkling-2-mini-on-cuda) (26.4B Looped MoE, 128 experts, 163,840 context)** directly from original Hugging Face NVFP4/MXFP8 weights on NVIDIA RTX PRO 6000 Blackwell and H100 (up to **64 concurrent agents**, **`6,722 tok/s`** peak engine, **`3,640 tok/s`** over HTTP on a 32K repo, **`584 tok/s`** single-stream on H100).
 
 - **Two small binaries:** on macOS, the CLI is 1.3 MB (`1,331,718` bytes) with its Metal shaders inside, and the server is 2.0 MB.
 - **Unmodified GGUF files** from Hugging Face: Llama 3.2, Llama 3.1, Qwen3, and [Mistral Nemo](#mistral), with `Q4_0`, `Q4_1`, `Q4_K`, `Q6_K`, `Q8_0`, `F16`, and `BF16` weights.
-- **A CLI with no network code:** `src/package.blood` leaves out the `.Net` capability, so the Blood compiler rejects network calls in the CLI's Blood code. It does declare `.Process`, for Ctrl-C handling, and the native GPU bridges (Objective-C and C) are outside Blood's capability checker. So `tests/check_seal.sh` also scans the compiled binary: 0 network symbols in `blood_cpp`, and 6 in `llama-blood-server`, which needs them. Those counts are for macOS and Linux. The Windows CLI has one Winsock import, `closesocket`, which comes from Blood's file handle code and cannot open a connection.
+- **A CLI with no network code:** `src/package.blood` leaves out the `.Net` capability, so the Blood compiler rejects network calls in the CLI's Blood code. It does declare `.Process`, for Ctrl-C handling, and the native GPU bridges (Objective-C and C) are outside Blood's capability checker. So `tests/check_seal.sh` also scans the compiled binary: 0 network symbols in `blood_cpp`, and 6 in `llama-blood-server`, which needs them. Those counts are for macOS and Linux. The Windows CLI has four Winsock imports, which come from Blood's runtime and cannot open a connection.
 - **Checked against references:** every kernel is compared with NumPy, and greedy tokens with `llama-server b13707`. See [Verification](#verification).
 
 ## Quick start
 > For WSL2, see the [GPU setup notes](#wsl2-with-an-nvidia-gpu) before running the Linux commands below.
 
-You need [Blood `0.0.25`](https://github.com/anomalyco/blood) and either a Mac with Apple Silicon and macOS 15 or later, or x86-64 Linux or Windows with an NVIDIA GPU and `nvcc`.
+You need [Blood `0.0.28`](https://github.com/anomalyco/blood) and either a Mac with Apple Silicon and macOS 15 or later, or x86-64 Linux or Windows with an NVIDIA GPU and `nvcc`.
 
 ```sh
 git clone https://github.com/Heman10x-NGU/llama.blood && cd llama.blood
@@ -59,13 +59,13 @@ blood build llama_blood_server.main --release -o llama-blood-server
 
 **Windows x64 with an NVIDIA GPU (experimental)**
 
-1. Install Blood 0.0.25, Git for Windows, Visual Studio C++ Build Tools with Clang and the Windows SDK, and a compatible CUDA Toolkit.
+1. Install Blood 0.0.28, Git for Windows, Visual Studio C++ Build Tools with Clang and the Windows SDK, and a compatible CUDA Toolkit.
 2. Open Git Bash from an x64 Native Tools Command Prompt. Run `which cl.exe clang.exe lld-link.exe nvcc.exe xxd` to check that Bash can find the build tools.
 3. Run the commands above with `-o blood_cpp.exe` and `-o llama-blood-server.exe`. Run `./blood_cpp.exe selfcheck` to check the NVIDIA driver and kernels.
 
 Tested on an RTX 4090 with CUDA 13.4. Inkling 2 models do not run on Windows yet. The server can share prompts in memory. It refuses `--kv-cache-dir` on Windows because the current file permission checks cannot confirm that saved prompts are private.
 
-The Windows CLI built with Blood 0.0.25 imports one Winsock function, `closesocket` (`WS2_32.dll` ordinal 3). A minimal Blood program that reads a local file and prints it also imports this function. The CLI has no direct imports for opening sockets, connecting, sending, or receiving.
+The Windows CLI built with Blood 0.0.28 imports four Winsock functions: `closesocket`, `ioctlsocket`, `setsockopt` and `WSAGetLastError` (`WS2_32.dll` ordinals 3, 10, 21 and 111). A minimal Blood program that reads a local file and prints it imports the same four. The CLI has no direct imports for opening sockets, connecting, sending, or receiving.
 
 **1. Chat in the terminal**
 

@@ -16,7 +16,7 @@
 
 <p>
   <img src="assets/logo-icon.png" alt="PANDO.AI" width="26" valign="middle">&nbsp;
-  Curated by <a href="https://www.pandoai.net/"><b>PANDO.AI</b></a> — building autonomous end-to-end <b>Schematic &amp; PCB Artwork</b> agents <i>(MCAD on roadmap)</i>.
+  Curated by <a href="https://www.pandopcb.com"><b>PANDO.AI</b></a> — building autonomous end-to-end <b>Schematic &amp; PCB Artwork</b> agents <i>(MCAD on roadmap)</i>.
 </p>
 
 <p>
@@ -91,7 +91,7 @@ Over **$1.3B+** has flowed into AI-native hardware design, simulation, and manuf
 | <img src="https://www.google.com/s2/favicons?domain=instadeep.com&sz=64" width="26" valign="middle">&nbsp; **[DeepPCB (InstaDeep)](https://deeppcb.ai)** | ❌ | ✅ | ❌ | **InstaDeep** *(BioNTech Acq.)* | BioNTech, Alpha Intelligence | Cloud RL-based automated PCB routing engine |
 | <img src="https://www.google.com/s2/favicons?domain=atopile.io&sz=64" width="26" valign="middle">&nbsp; **[atopile](https://atopile.io)** | ✅ | ⚠️ | ❌ | **~$500K** *(YC)* | Y Combinator, Offline Ventures | Open-source code-first circuit design language (`.ato`) |
 | <img src="https://www.google.com/s2/favicons?domain=tscircuit.com&sz=64" width="26" valign="middle">&nbsp; **[tscircuit](https://tscircuit.com)** | ✅ | ⚠️ | ❌ | **Seed** *(Undisclosed)* | Boost VC | Open-source TypeScript/React electronics & PCB toolchain |
-| <img src="assets/logo-icon.png" width="26" valign="middle">&nbsp; **[PANDO.AI](https://www.pandoai.net/)** | ✅ | ✅ | 🗓️ | **Building** *(Maintainer)* | — | Autonomous end-to-end Schematic & PCB Artwork agents *(MCAD on roadmap)* |
+| <img src="assets/logo-icon.png" width="26" valign="middle">&nbsp; **[PANDO.AI](https://www.pandopcb.com)** | ✅ | ✅ | 🗓️ | **Building** *(Maintainer)* | — | Autonomous end-to-end Schematic & PCB Artwork agents *(MCAD on roadmap)* |
 
 ### Mechanical CAD (MCAD) & Generative 3D
 
@@ -122,7 +122,7 @@ Over **$1.3B+** has flowed into AI-native hardware design, simulation, and manuf
 | <img src="https://www.google.com/s2/favicons?domain=lumafield.com&sz=64" width="26" valign="middle">&nbsp; **[Lumafield](https://www.lumafield.com)** | QA / Inspection | **$160M+** *($75M Series C + $50M Debt, 2025)* | IVP, Spark Capital, SVB | Accessible industrial X-ray CT + AI defect & geometry inspection |
 | <img src="https://www.google.com/s2/favicons?domain=instrumental.com&sz=64" width="26" valign="middle">&nbsp; **[Instrumental](https://www.instrumental.com)** | Manufacturing AI | **$80M+** *($50M Series C + NVentures, 2026)* | BAM Elevate, Canaan, NVentures | Vision AI & production data platform for electronics/PCB defect detection |
 | <img src="https://www.google.com/s2/favicons?domain=cofactr.com&sz=64" width="26" valign="middle">&nbsp; **[Cofactr](https://www.cofactr.com)** | BOM & Supply Chain | **$28.8M** *($17.2M Series A, Dec 2024)* | Bain Capital Ventures, YC | AI-powered electronics procurement, BOM risk & logistics |
-| <img src="https://www.google.com/s2/favicons?domain=breadboard.co&sz=64" width="26" valign="middle">&nbsp; **[Breadboard](https://www.breadboard.co)** | BOM & Sourcing | **$5M** *(Acquired by EETech, Jul 2025)* | Founder Collective, Twelve Below | Automated electronics component sourcing & purchasing workflows |
+| <img src="https://www.google.com/s2/favicons?domain=breadboard.com&sz=64" width="26" valign="middle">&nbsp; **[Breadboard](https://www.breadboard.com)** | BOM & Sourcing | **$5M** *(Acquired by EETech, Jul 2025)* | Founder Collective, Twelve Below | Automated electronics component sourcing & purchasing workflows |
 
 <sub>Legend: ✅ Core focus · ⚠️ Partial / assisted · ❌ Not covered · 🗓️ On roadmap. Funding figures reflect publicly announced rounds; PRs welcome for updates.</sub>
 
@@ -228,6 +228,7 @@ Chip design: from a written spec, Ada designed a **64-bit RV64GC out-of-order RI
 - <img src="https://github.com/ACs-del.png?size=40" width="16" valign="middle">&nbsp; [aicad-mcp](https://github.com/ACs-del/aicad-mcp) - MIT-licensed TypeScript MCP server, CLI, and library (npm `aicad-mcp`) generating watertight manifold STL, exact B-rep STEP, and DXF for 3D printing.
 - <img src="https://github.com/contextform.png?size=40" width="22" valign="middle">&nbsp; [contextform/freecad-mcp](https://github.com/contextform/freecad-mcp) - Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration.
 - <img src="https://github.com/tjwnsdhfz.png?size=40" width="16" valign="middle">&nbsp; [DatumGuard](https://github.com/tjwnsdhfz/datumguard) - Local Python MCP server that reopens plate DXFs to check hole positions and diameters against design requirements.
+- <img src="https://github.com/jangtrinh.png?size=40" width="22" valign="middle">&nbsp; [DESIGN:OS 3D Blender](https://github.com/jangtrinh/design-os-3d-blender) - Free MCP server and agent skill for modeling, rendering, and checking millimeter-scale mechanical parts in Blender 5.2, with STL and glTF export.
 - <img src="https://github.com/neka-nat.png?size=40" width="22" valign="middle">&nbsp; [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) - Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor.
 - <img src="https://github.com/shinobi81.png?size=40" width="22" valign="middle">&nbsp; [fusion360-mcp-server](https://github.com/shinobi81/fusion360-mcp-server) - Autodesk Fusion MCP server exposing ~100 tools across sketching, features, bodies, and CAM.
 - <img src="https://github.com/alphadl.png?size=40" width="16" valign="middle">&nbsp; [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp) - Local MCP server that checks hole diameters and spacing in exported STL plates against a drawing and verifies repaired meshes after export.
@@ -465,6 +466,6 @@ Dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publi
 
 <div align="center">
   <img src="assets/logo.png" alt="PANDO.AI" width="240"><br>
-  <b>Curated by <a href="https://www.pandoai.net/">PANDO.AI</a></b> — Automating end-to-end Schematic &amp; PCB Artwork design with AI.<br>
-  <sub>Building hardware? <a href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Request Early Access (chan@pandoai.net)</a> · <a href="https://www.pandoai.net/">pandoai.net</a> · Star this repo to track the Hardware AI landscape.</sub>
+  <b>Curated by <a href="https://www.pandopcb.com">PANDO.AI</a></b> — Automating end-to-end Schematic &amp; PCB Artwork design with AI.<br>
+  <sub>Building hardware? <a href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Request Early Access (chan@pandoai.net)</a> · <a href="https://www.pandopcb.com">www.pandopcb.com</a> · Star this repo to track the Hardware AI landscape.</sub>
 </div>

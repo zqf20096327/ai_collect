@@ -17,7 +17,7 @@
 <p align="center"><b>Create your Unity apps with LLMs.</b> MCP for Unity bridges AI assistants — Claude, Codex, VS Code, local LLMs, and more — with your Unity Editor via <a href="https://modelcontextprotocol.io/introduction">Model Context Protocol</a>. Give your LLM the tools to manage assets, control scenes, edit scripts, run tests, and automate your game dev workflows.</p>
 
 <p align="center">
-  <img alt="MCP for Unity building a scene" src="docs/images/building_scene.gif">
+  <img alt="MCP for Unity assembles a lighthouse island from prefabs, adds a sailboat, and previews animated waves in Unity 6.7" src="docs/images/building_scene.gif">
 </p>
 
 ---
@@ -53,7 +53,7 @@ Control the Unity Editor in natural language from any MCP client — create scen
 
 1. **Install** — Unity → Package Manager → Add from git URL:
    `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` &nbsp;_(replace `#main` with `#v10.4.0` to pin a release, or use `openupm add com.coplaydev.unity-mcp`)_
-2. **Configure** — `Window → MCP for Unity → Configure All Detected Clients`.
+2. **Configure** — Open `Window → MCP for Unity → Toggle MCP Window`, then select **Connect → Configure all…**. Review the client list before confirming. This can replace custom launch commands.
 3. **Prompt** — *"Create a cube at the origin and add a Rigidbody."* The cube appears in seconds.
 
 ---
@@ -79,7 +79,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Branch off `beta`, not `main`. The full 
 
 ## Star History
 
-[![Star History Chart](https://star-history.dera.page/svg?repos=CoplayDev/unity-mcp&type=Date)](https://star-history.dera.page/#CoplayDev/unity-mcp&Date)
+<a href="https://www.starhistory.link/CoplayDev/unity-mcp">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://www.starhistory.link/CoplayDev/unity-mcp.svg?style=default&amp;theme=violet">
+    <img alt="GitHub stars for CoplayDev/unity-mcp over time" src="https://www.starhistory.link/CoplayDev/unity-mcp.svg?style=light&amp;theme=violet" width="100%">
+  </picture>
+</a>
 
 ## Citation
 

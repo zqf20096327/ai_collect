@@ -8,6 +8,8 @@ I talk to my Mac, and it answers from 18,902 of my own files. Ask what a colleag
 
 The full installation stays on my Mac. Here you can run the interface and test the voice, retrieval, wiki and command rules with fictional data. The measurements below describe the installation or the experiments named in each section.
 
+**[Drag the RC curve](https://sh1rany.github.io/jarvis/demo/?scene=lesson) · [Try a sampling problem](https://sh1rany.github.io/jarvis/demo/?scene=practice) · [Walk a campus route](https://sh1rany.github.io/jarvis/demo/?scene=route).** Move the slider to 100 ms to read the voltage, ask for a hint before revealing the second wave, or step through the walk on a fictional map.
+
 **[Preview a conversation](https://sh1rany.github.io/jarvis/demo/?scene=preview).** A small symbol shows the topic before the study card appears. Press Esc to cancel the preview, or use the play button to try another example. In [Messages](https://sh1rany.github.io/jarvis/demo/?scene=messages), select a count in the reply to filter the list. On the map, choose **Recent only** to focus on files edited in the last seven days. The preview replays fictional events. Its timing does not measure speech recognition.
 
 **Try a draft.** In the [browser demo](https://sh1rany.github.io/jarvis/demo/), choose **Dictate → Insert sample**, change the sampling interval, then choose **Add to input**. The text waits in the composer until you send it. You can also discard it. This demo uses a sample transcript, leaves the microphone off and keeps your edits in the tab.
@@ -31,7 +33,7 @@ The full installation stays on my Mac. Here you can run the interface and test t
 
 | Part | Built with | Job |
 | --- | --- | --- |
-| Voice engine | Python, MLX, Silero VAD, Whisper small, Breeze TTS 2 | Hears, transcribes and speaks on the Mac, with no charge per minute |
+| Voice engine | Python, MLX, Silero VAD, Whisper small, Breeze TTS 2, optional Kokoro | Hears, transcribes and speaks on the Mac, with no charge per minute |
 | Gateway | Node.js, WebSocket | Runs each turn and is the only port other devices can reach |
 | Archive | SQLite FTS5, [QMD](https://github.com/tobi/qmd), Qwen3-Embedding 0.6B | Finds the right files by word and by meaning |
 | Wiki | Markdown, JSON, Gemini | Keeps the current state of each course, project and person |
@@ -39,6 +41,8 @@ The full installation stays on my Mac. Here you can run the interface and test t
 | Jobs | Codex, Claude and Gemini command-line tools | Do longer work behind a command guard |
 
 ### One spoken turn
+
+The public code also supports [optional Kokoro speech and first-sentence preparation](docs/public-core.md#optional-local-speech). A host can prepare audio while listening. Only a confirmed matching turn can play it. A correction, cancellation or loss of focus discards the pending audio. The timing and quality figures below describe the earlier voice configuration.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/turn-dark.svg">
@@ -139,6 +143,7 @@ Use Node.js 24 and Python 3.12. These commands work without accounts, model down
 ```sh
 npm run demo           # search, page choice, a checked revision and the guard
 npm run demo:library   # index two fictional plans and ask for a specific edition
+npm run demo:lesson    # revise a slide and verify the updated page citation
 npm test               # Node, browser audio worklet, endpoint rules and document readers
 npm run evaluate       # compare lexical search with the three-list ranking
 ```

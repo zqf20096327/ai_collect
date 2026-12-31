@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> This repository is superseded by [graph-sim](https://jongyaoy.github.io/graph-sim/),
+> which provides an improved re-implementation of FIGNet and more.
+
 # FIGNet: Face Interaction Graph Networks for Simulating Rigid Body Dynamics
 
 [![Active

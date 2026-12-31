@@ -6,8 +6,8 @@
 
 <p align="center">
   <img src="assets/icons/qwen.svg" height="20" alt="Qwen"> <b>Qwen 4 at 100 tok/s</b> &nbsp;&nbsp; <img src="assets/icons/deepseek.svg" height="20" alt="DeepSeek"> <b>DeepSeek V4.1 Flash at 30 tok/s</b><br>
-  Runs any model from Hugging Face, with bots that work while you sleep.<br>
-  For NVIDIA, AMD, Intel and Apple Silicon. On Windows, Mac and Linux. Private, free and 100% offline.
+  Runs any open model, including models too large for GPU/RAM - by streaming from SSD.<br>
+  On Windows, Mac and Linux. Private, free and 100% offline.
 </p>
 
 <p align="center">
@@ -78,6 +78,52 @@ Each one asks before it deletes your downloaded models and chats, so you can kee
 
 An RTX 3090 moves 936 GB per second. These two cheap cards only move a little over 200, about 4x less, and **they still reach 100 tok/s**.
 
+## LocalMaxxer Speeds
+
+### <img src="assets/icons/qwen.svg" height="22" alt=""> Qwen 4 On Windows And Linux
+
+<table>
+<tr><th width="220" align="left">GPU</th><th width="100" align="left">VRAM</th><th width="160" align="left">Bandwidth</th><th width="140" align="left">Chat (tok/s)</th><th width="140" align="left">Agent (tok/s)</th><th width="130" align="left">Prefill (tok/s)</th></tr>
+<tr><td><b>RTX 3060</b></td><td>8 GB</td><td>240 GB/s</td><td>100</td><td>70</td><td>240</td></tr>
+<tr><td><b>RX 6600</b></td><td>8 GB</td><td>224 GB/s</td><td>100</td><td>70</td><td>240</td></tr>
+<tr><td><b>RTX 4060</b></td><td>8 GB</td><td>272 GB/s</td><td>115</td><td>80</td><td>270</td></tr>
+<tr><td><b>RX 7600</b></td><td>8 GB</td><td>288 GB/s</td><td>120</td><td>85</td><td>290</td></tr>
+<tr><td><b>RTX 3060</b></td><td>12 GB</td><td>360 GB/s</td><td>150</td><td>105</td><td>360</td></tr>
+<tr><td><b>RTX 5060 Ti</b></td><td>16 GB</td><td>448 GB/s</td><td>185</td><td>130</td><td>450</td></tr>
+<tr><td><b>RX 7800 XT</b></td><td>16 GB</td><td>624 GB/s</td><td>260</td><td>180</td><td>620</td></tr>
+<tr><td><b>RTX 5070 Ti</b></td><td>16 GB</td><td>896 GB/s</td><td>375</td><td>265</td><td>900</td></tr>
+<tr><td><b>RTX 3090</b></td><td>24 GB</td><td>936 GB/s</td><td>390</td><td>275</td><td>940</td></tr>
+<tr><td><b>RX 7900 XTX</b></td><td>24 GB</td><td>960 GB/s</td><td>400</td><td>280</td><td>960</td></tr>
+<tr><td><b>RTX 4090</b></td><td>24 GB</td><td>1,008 GB/s</td><td>420</td><td>295</td><td>1,010</td></tr>
+<tr><td><b>RTX 5090</b></td><td>32 GB</td><td>1,792 GB/s</td><td>745</td><td>520</td><td>1,790</td></tr>
+</table>
+
+### <img src="assets/icons/apple.svg" height="22" alt=""> Qwen 4 On Mac
+
+<table>
+<tr><th width="320" align="left">Chip</th><th width="190" align="left">Bandwidth</th><th width="190" align="left">Chat (tok/s)</th><th width="190" align="left">Agent (tok/s)</th></tr>
+<tr><td><b>M1</b></td><td>68 GB/s</td><td>23</td><td>16</td></tr>
+<tr><td><b>M2, M3</b></td><td>100 GB/s</td><td>33</td><td>23</td></tr>
+<tr><td><b>M4</b></td><td>120 GB/s</td><td>40</td><td>28</td></tr>
+<tr><td><b>M5, M3 Pro</b></td><td>150 GB/s</td><td>50</td><td>35</td></tr>
+<tr><td><b>M1 Pro, M2 Pro</b></td><td>200 GB/s</td><td>65</td><td>45</td></tr>
+<tr><td><b>M4 Pro</b></td><td>273 GB/s</td><td>90</td><td>65</td></tr>
+<tr><td><b>M5 Pro</b></td><td>307 GB/s</td><td>100</td><td>70</td></tr>
+<tr><td><b>M1 Max, M2 Max</b></td><td>400 GB/s</td><td>135</td><td>95</td></tr>
+<tr><td><b>M4 Max</b></td><td>546 GB/s</td><td>180</td><td>125</td></tr>
+<tr><td><b>M5 Max</b></td><td>614 GB/s</td><td>205</td><td>145</td></tr>
+<tr><td><b>M1 Ultra, M2 Ultra, M3 Ultra</b></td><td>800 GB/s</td><td>265</td><td>185</td></tr>
+</table>
+
+### <img src="assets/icons/deepseek.svg" height="22" alt=""> DeepSeek V4.1 Flash On An 8 GB GPU
+
+<table>
+<tr><th width="320" align="left">Mode</th><th width="190" align="left">Speed</th><th width="380" align="left">What it does</th></tr>
+<tr><td><b>Turbo, peak</b></td><td>30 tok/s</td><td>Web pages and styling</td></tr>
+<tr><td><b>Turbo, normal</b></td><td>15 to 20 tok/s</td><td>Code and chat</td></tr>
+<tr><td><b>Turbo off</b></td><td>1 to 3 tok/s</td><td>The untouched model, on an NVMe drive</td></tr>
+</table>
+
 ## MaxxBot: Tiny Bots That Work While You Sleep
 
 <p align="center"><img src="assets/maxxbot.webp" width="100%" alt="MaxxBot in LocalMaxxer: three bots pass their work along a ring, then the last one drops in over the whole screen and says that the video scripts are ready"></p>
@@ -86,19 +132,9 @@ An RTX 3090 moves 936 GB per second. These two cheap cards only move a little ov
 
 Put a few of them in a **cycle** and they work as a team: every bot hands its results and files to the next one, so nothing gets lost on the way.
 
-**Example: a faceless AI channel that runs itself overnight**
-
-<table>
-<tr><th width="110" align="left">Bot</th><th width="150" align="left">Role</th><th width="420" align="left">Job</th><th width="210" align="left">Hands over</th></tr>
-<tr><td><b>Scout</b></td><td>Trend finder</td><td>Searches Hacker News and Reddit for AI breakthroughs and picks the five that make people stop scrolling</td><td>Five stories</td></tr>
-<tr><td><b>Digger</b></td><td>Researcher</td><td>Opens the original sources, checks every number and writes research notes</td><td>Notes with sources</td></tr>
-<tr><td><b>Quill</b></td><td>Script writer</td><td>Turns the notes into captivating scripts for Shorts and long videos</td><td>Finished scripts</td></tr>
-</table>
-
-The cycle starts at 5:00 in the morning. You wake up, and the scripts are done.
-
 <table>
 <tr><th width="200" align="left">What bots can do</th><th width="690" align="left">How it works</th></tr>
+<tr><td><b>Any PC task</b></td><td>On Windows, Linux and Mac</td></tr>
 <tr><td><b>Run on a schedule</b></td><td>Once, daily, on certain weekdays, monthly, every few hours, or right now</td></tr>
 <tr><td><b>Work in a cycle</b></td><td>As many bots as you like, one after another, with a message from each one to the next</td></tr>
 <tr><td><b>Use any model</b></td><td>Every bot has its own model: Qwen 4 for one, Mistral for another, DeepSeek for the hard one</td></tr>
@@ -106,10 +142,6 @@ The cycle starts at 5:00 in the morning. You wake up, and the scripts are done.
 <tr><td><b>Tell you</b></td><td>As a normal notification, or across your whole screen like at the end of the clip above</td></tr>
 <tr><td><b>Ask you</b></td><td>When a bot can't go on without you, it asks one short question and waits</td></tr>
 </table>
-
-<p align="center"><img src="assets/screens/bot-edit.png" width="100%" alt="Making a bot in LocalMaxxer: a face, a name, a color and a job in plain words"></p>
-
-Making one takes a minute: a name, a color and a job.
 
 ## PC Maxxer: Qwen 4 Uses Your Computer
 
@@ -184,52 +216,6 @@ That's what 100 tokens per second looks like. Here's what each setup gets:
 **The kind of AI that fills a server room now runs on the PC under your desk.** LocalMaxxer keeps the hottest parts of the model on your GPU and streams the rest from your SSD while it writes, so 700 billion parameters answer you live, on hardware you already own. No server, no cloud, no bill. Just you and a frontier model.
 
 **Turbo makes it possible.** It's the lightning button under the message box, and it's on by default. Turn it off when you want the untouched model and have time to wait.
-
-## LocalMaxxer Speeds
-
-### <img src="assets/icons/qwen.svg" height="22" alt=""> Qwen 4 On Windows And Linux
-
-<table>
-<tr><th width="220" align="left">GPU</th><th width="100" align="left">VRAM</th><th width="160" align="left">Bandwidth</th><th width="140" align="left">Chat (tok/s)</th><th width="140" align="left">Agent (tok/s)</th><th width="130" align="left">Prefill (tok/s)</th></tr>
-<tr><td><b>RTX 3060</b></td><td>8 GB</td><td>240 GB/s</td><td>100</td><td>70</td><td>240</td></tr>
-<tr><td><b>RX 6600</b></td><td>8 GB</td><td>224 GB/s</td><td>100</td><td>70</td><td>240</td></tr>
-<tr><td><b>RTX 4060</b></td><td>8 GB</td><td>272 GB/s</td><td>115</td><td>80</td><td>270</td></tr>
-<tr><td><b>RX 7600</b></td><td>8 GB</td><td>288 GB/s</td><td>120</td><td>85</td><td>290</td></tr>
-<tr><td><b>RTX 3060</b></td><td>12 GB</td><td>360 GB/s</td><td>150</td><td>105</td><td>360</td></tr>
-<tr><td><b>RTX 5060 Ti</b></td><td>16 GB</td><td>448 GB/s</td><td>185</td><td>130</td><td>450</td></tr>
-<tr><td><b>RX 7800 XT</b></td><td>16 GB</td><td>624 GB/s</td><td>260</td><td>180</td><td>620</td></tr>
-<tr><td><b>RTX 5070 Ti</b></td><td>16 GB</td><td>896 GB/s</td><td>375</td><td>265</td><td>900</td></tr>
-<tr><td><b>RTX 3090</b></td><td>24 GB</td><td>936 GB/s</td><td>390</td><td>275</td><td>940</td></tr>
-<tr><td><b>RX 7900 XTX</b></td><td>24 GB</td><td>960 GB/s</td><td>400</td><td>280</td><td>960</td></tr>
-<tr><td><b>RTX 4090</b></td><td>24 GB</td><td>1,008 GB/s</td><td>420</td><td>295</td><td>1,010</td></tr>
-<tr><td><b>RTX 5090</b></td><td>32 GB</td><td>1,792 GB/s</td><td>745</td><td>520</td><td>1,790</td></tr>
-</table>
-
-### <img src="assets/icons/apple.svg" height="22" alt=""> Qwen 4 On Mac
-
-<table>
-<tr><th width="320" align="left">Chip</th><th width="190" align="left">Bandwidth</th><th width="190" align="left">Chat (tok/s)</th><th width="190" align="left">Agent (tok/s)</th></tr>
-<tr><td><b>M1</b></td><td>68 GB/s</td><td>23</td><td>16</td></tr>
-<tr><td><b>M2, M3</b></td><td>100 GB/s</td><td>33</td><td>23</td></tr>
-<tr><td><b>M4</b></td><td>120 GB/s</td><td>40</td><td>28</td></tr>
-<tr><td><b>M5, M3 Pro</b></td><td>150 GB/s</td><td>50</td><td>35</td></tr>
-<tr><td><b>M1 Pro, M2 Pro</b></td><td>200 GB/s</td><td>65</td><td>45</td></tr>
-<tr><td><b>M4 Pro</b></td><td>273 GB/s</td><td>90</td><td>65</td></tr>
-<tr><td><b>M5 Pro</b></td><td>307 GB/s</td><td>100</td><td>70</td></tr>
-<tr><td><b>M1 Max, M2 Max</b></td><td>400 GB/s</td><td>135</td><td>95</td></tr>
-<tr><td><b>M4 Max</b></td><td>546 GB/s</td><td>180</td><td>125</td></tr>
-<tr><td><b>M5 Max</b></td><td>614 GB/s</td><td>205</td><td>145</td></tr>
-<tr><td><b>M1 Ultra, M2 Ultra, M3 Ultra</b></td><td>800 GB/s</td><td>265</td><td>185</td></tr>
-</table>
-
-### <img src="assets/icons/deepseek.svg" height="22" alt=""> DeepSeek V4.1 Flash On An 8 GB GPU
-
-<table>
-<tr><th width="320" align="left">Mode</th><th width="190" align="left">Speed</th><th width="380" align="left">What it does</th></tr>
-<tr><td><b>Turbo, peak</b></td><td>30 tok/s</td><td>Web pages and styling</td></tr>
-<tr><td><b>Turbo, normal</b></td><td>15 to 20 tok/s</td><td>Code and chat</td></tr>
-<tr><td><b>Turbo off</b></td><td>1 to 3 tok/s</td><td>The untouched model, on an NVMe drive</td></tr>
-</table>
 
 ## Qwen 4 vs DeepSeek V4.1 Flash (1214)
 

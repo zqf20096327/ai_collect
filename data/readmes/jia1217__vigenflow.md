@@ -9,11 +9,13 @@
 
 **Create, edit and upscale images, and make short videos, on your own PC with an AMD Ryzen AI NPU.**
 
-[![Join Discord](https://img.shields.io/badge/Join-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/87DnMjsccu) [![Read the docs](https://img.shields.io/badge/Read-Docs-8257D4)](https://jia1217.github.io/vigenflow/)
+[![Join Discord](https://img.shields.io/badge/Join-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/87DnMjsccu) [![Read the paper](https://img.shields.io/badge/arXiv-2612.45582-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.45582) [![Read the docs](https://img.shields.io/badge/Read-Docs-8257D4)](https://jia1217.github.io/vigenflow/)
 
 ⚡ **Up to 4x faster than the built-in GPU.** Browser UI included, no Python or Docker, and your files stay on your PC.
 
 **[Download for Windows (v0.2.5)](https://github.com/jia1217/vigenflow/releases/download/v0.2.5/vgf_0.2.5_windows_amd64.zip)** · **[Download for Ubuntu (v0.2.5)](https://github.com/jia1217/vigenflow/releases/download/v0.2.5/vgf_0.2.5_ubuntu_amd64.zip)** · **[Docker (Ubuntu)](#-docker-or-podman-ubuntu)** · **[Docs](https://jia1217.github.io/vigenflow/)**<br>**[Get started](#-getting-started)** · **[Models](#-supported-models)** · **[Gallery](#-gallery)** · **[ComfyUI nodes](https://github.com/jia1217/ComfyUI-vigenflow)**
+
+🔓 **VigenFlow is open source: bring your own DiT model to the NPU.** Study the full design of three models, from the C++ pipeline to the code on each NPU core, then build on it.<br>**[Explore the source](template/README.md)** · **[Add your own model](template/docs/add_a_model.md)** · **[Contribute](template/CONTRIBUTING.md)**
 
 </div>
 
@@ -222,9 +224,31 @@ Which model should come next? Vote in [issue #4](https://github.com/jia1217/vige
 
 ---
 
+## 🔓 Build on VigenFlow
+
+The [template](template/README.md) folder has the full design of **FLUX.1-schnell**, **FLUX.2-klein-4B** (with editing) and **Z-Image-Turbo**. You can read, change and rebuild every layer:
+
+| Layer | What you get |
+| --- | --- |
+| **Pipeline** | C++ code for the text encoder, denoiser and VAE |
+| **Runtime** | Buffers, program launches and instructions for new image sizes |
+| **[NPU arrays](template/npu_designs/README.md)** | Python designs that place the cores and move the data |
+| **[NPU kernels](template/npu_designs/README.md)** | C++ code for each core, built with AMD's open-source Peano compiler |
+| **Guides** | Each module of [FLUX.1](template/docs/flux1_schnell.md), [FLUX.2](template/docs/flux2_klein_4B.md) and [Z-Image](template/docs/z_image_turbo.md), linked to its C++ code, array and kernel |
+
+**Bring your own model.** Many image and video models are diffusion transformers (DiTs) made of the same parts: matrix products, attention and a VAE. The template has working NPU designs for them, so you don't start from zero. [Add your own model](template/docs/add_a_model.md) shows the steps, with Z-Image-Turbo as the example.
+
+**Help make it more useful:** port a model, speed up a kernel, test another Ryzen AI processor or improve the guides. Ask questions on [Discord](https://discord.gg/87DnMjsccu).
+
+The [Build on VigenFlow](https://jia1217.github.io/vigenflow/develop) page is a short introduction. The source runs on Ubuntu. The other models currently come as ready-to-run programs.
+
+---
+
 ## 🤝 Contributing
 
 Bug reports, ideas, code, documentation and hardware tests are all welcome. Open an [issue](https://github.com/jia1217/vigenflow/issues) or a [pull request](https://github.com/jia1217/vigenflow/pulls).
+
+To change the source, start with the [contributing guide](template/CONTRIBUTING.md).
 
 Thank you to everyone who contributes! Special thanks to [@olwaht](https://github.com/olwaht), who designed the Vigen Studio web UI and its multi-reference editing.
 
@@ -232,7 +256,21 @@ Thank you to everyone who contributes! Special thanks to [@olwaht](https://githu
 
 ## 📚 Citation and Acknowledgement
 
-If you use VigenFlow in research, publications, benchmarks or projects built on its code, please cite it with GitHub's **Cite this repository** button or [CITATION.cff](CITATION.cff). Include the version or commit you used. If its implementation or design ideas help your work, we'd appreciate an acknowledgement and a link.
+Our paper explains how VigenFlow works: **[VigenFlow: A Full-Stack DiT Framework for Ryzen AI NPUs](https://arxiv.org/abs/2612.45582)**. [Differences from the paper](template/docs/paper.md) shows where each design is in the source. If you use VigenFlow in research, publications or benchmarks, please cite the paper:
+
+```bibtex
+@misc{zhang2026vigenflow,
+  title         = {{VigenFlow}: A Full-Stack {DiT} Framework for {Ryzen AI} {NPUs}},
+  author        = {Yazhe Zhang and Shouyu Du and Zhenyu Xu and Miaoxiang Yu and Dingjiang Yan and Zhiheng Ni and Qing Yang and Tao Wei},
+  year          = {2026},
+  eprint        = {2612.45582},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AR},
+  url           = {https://arxiv.org/abs/2612.45582}
+}
+```
+
+To cite the software itself, for example in projects built on its code, use GitHub's **Cite this repository** button or [CITATION.cff](CITATION.cff). Include the version or commit you used. If its implementation or design ideas help your work, we'd appreciate an acknowledgement and a link.
 
 If your project or product uses VigenFlow, please add this to its README, project page or product:
 
@@ -244,7 +282,7 @@ Powered by [VigenFlow](https://github.com/jia1217/vigenflow)
 
 ## 📄 License
 
-VigenFlow's source code uses the [Apache License 2.0](LICENSE). **Model weights and LoRAs have their own licenses**, including the BFP16 weights; see [MODEL_LICENSES.md](MODEL_LICENSES.md). Third-party libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+VigenFlow's source code uses the [Apache License 2.0](LICENSE). **Model weights and LoRAs have their own licenses**, including the BFP16 weights; see [MODEL_LICENSES.md](MODEL_LICENSES.md). Third-party libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and those of the template in [its own list](template/THIRD_PARTY_NOTICES.md).
 
 ### Model licenses
 

@@ -3,24 +3,24 @@
 <p><img src="docs/images/ai-craft.png" alt="戴贝雷帽的小狗和「纯天然 AI 绘制」字样" width="222" height="178"><br>
 <strong>百分之百AI匠心制作</strong></p>
 
-<h1>🌉 Bridge Studio <sub>V0.32.0</sub></h1>
+<h1>🌉 Bridge Studio <sub>V0.33.1</sub></h1>
 
 <p><strong>面向 ComfyUI 的本地创作工作台</strong><br>
 离线写提示词、排分镜、整理原图。连接自己的 ComfyUI 后，预检工作流、提交任务，在图库复用出图参数。</p>
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Version 0.32.0](https://img.shields.io/badge/version-0.32.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version 0.33.1](https://img.shields.io/badge/version-0.33.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-orange?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE)
-[![tests: 1232 Python · 349 JS](https://img.shields.io/badge/tests-1232%20Python%20%C2%B7%20349%20JS-6f42c1?style=flat-square)](tests/run_release.py)
+[![tests: 1294 Python · 391 JS](https://img.shields.io/badge/tests-1294%20Python%20%C2%B7%20391%20JS-6f42c1?style=flat-square)](tests/run_release.py)
 [![34 plugins](https://img.shields.io/badge/plugins-34-8b5cf6?style=flat-square)](docs/features.md)
 [![Windows setup + portable | Web UI](https://img.shields.io/badge/Windows-setup%20%2B%20portable%20%7C%20Web%20UI-0078D6?style=flat-square&logo=windows&logoColor=white)](docs/quickstart.md)
-[![Download v0.32.0](https://img.shields.io/badge/download-v0.32.0-0969DA?style=flat-square&logo=github)](https://github.com/LeafOwO/BridgeStudio/releases/tag/v0.32.0)
+[![Download v0.33.1](https://img.shields.io/badge/download-v0.33.1-0969DA?style=flat-square&logo=github)](https://github.com/LeafOwO/BridgeStudio/releases/tag/v0.33.1)
 
 [下载与启动](#quickstart) · [看图与出图](#features) · [创作示例](#why) · [工作流](#workflow-import) · [插件](#plugins) · [文档](#docs)
 
 </div>
 
-**[Windows x64 安装包](https://github.com/LeafOwO/BridgeStudio/releases/download/v0.32.0/BridgeStudio-v0.32.0-win64-setup.exe)**　[便携版、源码与 SHA256SUMS](https://github.com/LeafOwO/BridgeStudio/releases/tag/v0.32.0)　[从旧版升级](docs/upgrade.md)　[变更记录](CHANGELOG.md)
+**[Windows x64 安装包](https://github.com/LeafOwO/BridgeStudio/releases/download/v0.33.1/BridgeStudio-v0.33.1-win64-setup.exe)**　[便携版、源码与 SHA256SUMS](https://github.com/LeafOwO/BridgeStudio/releases/tag/v0.33.1)　[从旧版升级](docs/upgrade.md)　[变更记录](CHANGELOG.md)
 
 ![创作中心的夜班列车示例。左侧为系列与设定，中间编辑分段提示词，右侧为 AI 助手。](docs/images/studio.png)
 
@@ -47,7 +47,13 @@ $py = '.\.venv\Scripts\python.exe'
 Windows 安装器和桌面程序需要 .NET Framework 4.8，桌面窗口还需要 WebView2。Studio 默认地址为 `http://127.0.0.1:8196/`。ComfyUI 通常在 `http://127.0.0.1:8188/`，请另行准备生成服务、模型及节点。仅整理素材、写词和构图时可以离线使用。
 
 <a id="features"></a>
-## 0.32.0 从一张图开始
+## 0.33.1 测试中心与素材中心
+
+从「素材 → 素材中心」导入画师、角色、服装和姿势，选择标签或参考图送到「测试中心」。在随机搭配里锁定要保留的字段，重抽其余内容。沿用原提示词工作台的词库、配方和历史。
+
+在「底模对照」里选两款模型，打开 Y 轴，填入三档步数。预览六个任务，确认后再提交。选中结果可回填参数、保存拼图或存入实测档案。[测试中心](docs/features.md) · [素材导入](plugins/tag_library/README.md) · [实验档案](plugins/lora_hub/README.md)
+
+## 从一张图开始
 
 1. **查看**。把原图拖进「图库」，或点「••• → 临时查看」。8 MiB 以内的单图会直接打开，多张图从缩略图中选择。点「自动解析」核对正反向词、底模、LoRA 和种子。画风库和已上传的图片可从「••• → 库内图片」查找。
 2. **保存或复用**。点「选择入库目标」，选提示词库或画风库，再点「确认入库」。想复用参数时，先选好目标工作流，再从详情点「填入创作台」。要上传图像到 `LoadImage` 等输入，点「用作参考图」并选槽位。[图库操作、双图对比与拖出](docs/user.md)

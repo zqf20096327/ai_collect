@@ -5,8 +5,8 @@
 <h1 align="center">OpenSI Health</h1>
 
 <p align="center">
-  <b>See which AI services are down</b><br>
-  One page with the live status of Super Intelligence (AI) services, and of
+  <b>See which SI services are down</b><br>
+  One page with the live status of Super Intelligence (SI) services, and of
   other big services.
 </p>
 
@@ -14,17 +14,17 @@
   <a href="https://opensi.health"><img src="https://img.shields.io/website?url=https%3A%2F%2Fopensi.health&label=opensi.health&up_message=live&up_color=2F6B5E" alt="opensi.health is live"></a>
   <a href="https://github.com/opensi-health/opensi-health/actions/workflows/release.yml"><img src="https://github.com/opensi-health/opensi-health/actions/workflows/release.yml/badge.svg?branch=main" alt="Release"></a>
   <img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white" alt="Go 1.27">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-2F6B5E" alt="PolyForm Noncommercial 1.0.0 licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-2F6B5E" alt="AGPL-3.0 licence"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/pull%20requests-welcome-2F6B5E" alt="Pull requests welcome"></a>
 </p>
 
 <p align="center">
-  <a href="https://opensi.health"><img src="docs/assets/home.webp" width="860" alt="The home page of an instance with watching your own website turned on (SITES_PRIVATE=on): which services have a problem, a box for the address of your own app, and a city at night with a building for each service"></a>
+  <a href="https://opensi.health"><img src="docs/assets/home.webp" width="860" alt="The home page, run with sample data: the headline, how many services have a problem, a box for the address of your own app, and a city with a building for each service"></a>
 </p>
-<p align="center"><sub>The home page with the statuses of 25 December 2026, on an instance with <code>SITES_PRIVATE=on</code>. Without it there is no box for your own app.</sub></p>
+<p align="center"><sub>The home page of v0.1.59 with sample data, so its status is not a real one. The box for your own app needs <code>SITES_PRIVATE=on</code>.</sub></p>
 
 OpenSI stands for Open Super Intelligence. The status is open, and the code is
-source available.
+open source.
 
 ## What it does
 
@@ -680,10 +680,10 @@ Everything is in `configs/.env.example`. The ones that matter first:
 | `CLIENT_IP_HOPS` | for a header that holds a list, like `X-Forwarded-For`: the visitor's place in it, counted from the right. That is how many addresses your own proxies add: usually one each, but some add two and a TCP load balancer adds none. Empty is 1. `/admin/config` lists what each value gives for your own request, so read it off there |
 | `SITES_PUBLIC` | `on` lets anyone add an app at `/add`: it gets a public page at `/site/{host}` and a badge. Off by default. It needs `SESSION_SECRET`, and `ADMIN_EMAILS` for the few names and reports that need a person, `/admin/sites`. The limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
 | `SITES_MAX` | how many public pages are kept at most, 1000 when empty |
-| `SITES_PRIVATE` | `on` lets a team add websites and endpoints of its own, which only that team sees, on the page and from an AI app (`/watch`, `/ai`, and a sign-in at `/mcp`, which needs `SESSION_SECRET`). Off by default |
+| `SITES_PRIVATE` | `on` lets a team add websites and endpoints of its own, which only that team sees, on the page and from an SI app (`/watch`, `/ai`, and a sign-in at `/mcp`, which needs `SESSION_SECRET`). Off by default |
 | `AGENT_SIGNUP` | `on` lets an agent open an account by itself at `/mcp` when nobody is there to sign in (the tool `create_account`). Off by default. It needs `SITES_PRIVATE=on`, `SESSION_SECRET` and `ENCRYPTION_KEY`. Its limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
-| `AI_CHAT` | `on` puts the visitor chat, a box for a question, on the home page and in Error help. An AI picks the answer from our pages and readings, and can pick the wrong one; it writes nothing a visitor reads. Questions go to Anthropic through ZopDev’s AI gateway and are not stored. Off by default. It needs `AI_GATEWAY_KEY` and sign-in, and shows itself only while the gateway answers and the day's budget lasts. Only questions about services, errors and this site are answered. Its limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
-| `AI_GATEWAY_KEY`, `AI_GATEWAY_URL` | the inference key and the address of an AI gateway that takes `POST /chat/completions` in OpenAI's format. The address is ZopDev's when empty |
+| `AI_CHAT` | `on` puts the visitor chat, a box for a question, on the home page and in Error help. An SI model picks the answer from our pages and readings, and can pick the wrong one; it writes nothing a visitor reads. Questions go to Anthropic through ZopDev’s SI gateway and are not stored. Off by default. It needs `AI_GATEWAY_KEY` and sign-in, and shows itself only while the gateway answers and the day's budget lasts. Only questions about services, errors and this site are answered. Its limits count by the visitor's address, so see on `/admin/config` first that the server reads your own |
+| `AI_GATEWAY_KEY`, `AI_GATEWAY_URL` | the inference key and the address of an SI gateway that takes `POST /chat/completions` in OpenAI's format. The address is ZopDev's when empty |
 | `AI_CHAT_MODEL`, `AI_CHAT_DAILY_USD` | the model, `claude-haiku-5-5` when empty, which needs a price in `configs/cost.yaml`; and the most a UTC day of the chat can cost, 1 when empty. The checks of the providers have a budget of their own |
 | `AI_CHAT_GUEST_QUESTIONS`, `AI_CHAT_FREE_QUESTIONS`, `AI_CHAT_PRO_QUESTIONS` | how many questions a browser has before the sign-in, 1 when empty, and how many a Free account and one on Pro have each UTC day, 10 and 100. The last fifth of the day's budget is for Pro |
 | `ROLE`, `REGION`, `MAIN_URL`, `INGEST_SECRET` | extra probe regions |
@@ -852,9 +852,17 @@ Adding a service is a YAML change. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Licence
 
-Source-available: free to self-host for non-commercial use under the
-[PolyForm Noncommercial 1.0.0](LICENSE) licence. Commercial use needs a
-licence: contact [aryan@opensi.health](mailto:aryan@opensi.health).
+Copyright (c) 2026 Aryan Mehrotra (OpenSI Health)
+
+Open source under the [GNU Affero General Public License, version 3
+only](LICENSE) (AGPL-3.0-only). You can use it, change it and host it, also
+in a business. When you pass on a copy, or let others use a changed version
+over a network, you have to offer them its source code under the same
+licence. The site links to its source at the foot of each page: in a changed
+version, let `RepoURL` in `internal/web/web.go` name your own.
+
+To use it without these terms you need a commercial licence: contact
+[aryan@opensi.health](mailto:aryan@opensi.health).
 
 The logos in `web/static/logos` are not part of it: they are trademarks of
 their owners, and no licence to use them is given here. See
@@ -864,5 +872,5 @@ The fonts and icons made by others keep their own licences: see
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Releases up to and including v0.1.5 were published under the MIT licence
-and stay under it. From v0.1.6 on, releases are under PolyForm
-Noncommercial 1.0.0.
+and stay under it. v0.1.6 to v0.1.59 are under PolyForm Noncommercial 1.0.0.
+From v0.1.60 on, releases are under AGPL-3.0-only.

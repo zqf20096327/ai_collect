@@ -64,6 +64,29 @@ if the target is newer than the installed changelog, the gateway fetches that
 version's `CHANGELOG.md` from GitHub on demand (no account, machine, or usage
 data).
 
+### Docker
+
+The gateway and dashboard also run as a container image
+(`ghcr.io/shroomgaze/muse-app`, `linux/amd64` + `linux/arm64`), published
+on every release and rebuilt nightly from `main`:
+
+```sh
+docker run -d \
+  --name muse-app \
+  --restart unless-stopped \
+  -p 127.0.0.1:18765:18765 \
+  -v muse-app-data:/data \
+  -e MUSE_APP_API_KEY=change-me \
+  ghcr.io/shroomgaze/muse-app:latest
+```
+
+- Dashboard: `http://127.0.0.1:18765/admin` (default password `admin`,
+  change it in Settings), then add a Muse account there
+- Gateway: `http://127.0.0.1:18765/v1` with the API key above
+- State: the `/data` volume holds `muse-app.db` (saved login, settings,
+  API keys) — treat it as a secret
+- Tags, Compose example, and security notes: [DOCKER.md](DOCKER.md)
+
 ## Choose an integration
 
 Pick one path to start; you can add the others later.

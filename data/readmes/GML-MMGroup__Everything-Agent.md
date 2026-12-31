@@ -18,6 +18,17 @@
   <a href="https://gml-mmgroup.github.io/Everything-Agent/">Website</a> &nbsp; · &nbsp; <a href="https://github.com/GML-MMGroup/Everything-Agent/releases/latest">Download for Windows</a> &nbsp; · &nbsp; <a href="https://github.com/GML-MMGroup/Everything-Agent/issues">Feedback</a> &nbsp; · &nbsp; <a href="./LICENSE.txt">License</a>
 </p>
 
+## NEWS
+
+- **[v0.6.4](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.6.4)** — Send selected shots from Infinite Canvas to Smart Edit and search your library as you type.
+- **[v0.6.3](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.6.3)** — The assistant can now generate voiceovers from subtitles or scripts and place them on the timeline.
+- **[v0.6.2](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.6.2)** — Use `@` to reference clips and files in chat, and export subtitles and audio alongside your video.
+- **[v0.6.1](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.6.1)** — Added automatic canvas layout and faster scene search in long videos.
+- **[v0.6.0](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.6.0)** — Introduced Smart Edit with timeline editing, subtitles, voiceovers, and video export.
+- **[v0.5.7](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.5.7)** — Added online video search by action, AI settings import and export, and a guided tour.
+- **[v0.5.6](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.5.6)** — Added AI document summaries, optional face recognition, and an English interface.
+- **[v0.5.2](https://github.com/GML-MMGroup/Everything-Agent/releases/tag/v0.5.2)** — Released Everything Agent for Windows to help you manage local files.
+
 ## What you can do
 
 - **Manage 30+ file formats.** Organize images, videos, audio, and documents in collections; AI adds descriptions, tags, transcripts, and extracted text.
@@ -61,6 +72,13 @@ Turn materials from your library into new work, with the agent helping you organ
 3. Ask the agent to find something, or bring your assets into a creation workspace.
 
 Explore more examples on the [product website](https://gml-mmgroup.github.io/Everything-Agent/).
+
+## Acknowledgments
+
+Thanks to the contributors behind these two open-source projects.
+
+- Infinite Canvas builds on [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas).
+- Smart Edit’s video editor builds on [openfilm/openfilm](https://github.com/openfilm/openfilm).
 
 ## License
 

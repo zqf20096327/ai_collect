@@ -66,7 +66,7 @@ Your projects and sign-ins stay in a Docker volume on your computer. `scripts/do
 <details>
 <summary><b>Install by hand, without Docker</b> (Linux, or macOS 15+ on Apple Silicon)</summary>
 
-The macOS way is [not tested yet](docs/support.md). Blood has no compiler for Intel Macs.
+The macOS way has worked for [one person so far](docs/support.md#a-mac-with-apple-silicon). Blood has no compiler for Intel Macs.
 
     # Ubuntu / Debian
     sudo apt install git curl perl procps clang lld bubblewrap tzdata
@@ -74,7 +74,7 @@ The macOS way is [not tested yet](docs/support.md). Blood has no compiler for In
     xcode-select --install && brew install llvm lld
 
     git clone https://github.com/adirbenyossef/lovablood && cd lovablood
-    scripts/install-blood.sh     # Blood 0.0.25, from Blood's own release
+    scripts/install-blood.sh     # Blood 0.0.28, from Blood's own release
     scripts/build.sh
     dist/lovablood               # http://localhost:4600
 
@@ -90,7 +90,7 @@ Every change goes through the compiler, the app's own tests, a test that presses
 
 ## What you can do with it
 
-- **Point at it.** Select anything in the preview and say what should change. Fix a typo, or change a color, a size or the spacing, without using a model at all.
+- **Point at it.** Press Select beside the box and click anything. [Veintap](https://github.com/Traves-Theberge/veintap) finds the file, the line and the function that drew it, and they go along with your next request. Or press Edit to fix a typo, or change a color, a size or the spacing, without using a model at all.
 - **Show it what you mean.** Drop in screenshots, sketches, PDFs or text files.
 - **Answer when you like.** If a choice would change the app, you get a question with options. It keeps working on its best guess until you pick.
 - **Build apps that remember.** Accounts, private and shared data, file uploads, and your secrets for other services. All of it is there in the preview.

@@ -1200,7 +1200,7 @@ A real document parsing pipeline does the following:
 - **Layout-aware parsing:** Preserve headings, lists, columns, and reading order. A two-column PDF naively flattened becomes nonsense.
 - **OCR (Optical Character Recognition):** For scanned PDFs and images, convert pixels to text. Quality depends on image clarity, font, language, and skew, so preprocessing (deskewing, denoising) matters as much as the OCR engine. We have a detailed blog on [How does OCR with Deep Learning work?](https://outcomeschool.com/blog/optical-character-recognition-ocr).
 - **Table extraction:** Tables are the single hardest part. We want to keep cell boundaries and headers, often emitting HTML or a row/column model instead of flattening the table into prose. Tables usually carry the most valuable data, so this step is critical.
-- **Image and figure handling:** Caption images, run a vision model to describe charts, store the image in blob storage, and link it from the chunk.
+- **Image and figure handling:** Caption images, run a vision model to describe charts, store the image in blob storage, and link it from the chunk. We have a detailed blog on [What is Multimodal RAG and How Does It Work?](https://outcomeschool.com/blog/multimodal-rag) that explains the ways to make images, tables, and charts searchable.
 - **Metadata enrichment:** Add document title, author, date, source URL, page number, section heading. This metadata becomes filters for retrieval later.
 
 A common pattern is **confidence-based routing**: high-confidence parses flow straight through, medium-confidence get flagged for spot-check, low-confidence go to manual review.
@@ -1512,4 +1512,4 @@ Suppose we buy a washing machine and want to know about the warranty. We get a 2
 It works in two phases:
 
 - **Preparing the document:** We build a tree out of the document, which is the same thing as a table of contents. For every node, we store the title, a one or two line summary, and the location of the real text. We do not cut anything.
-- **Answering the question:** We show the LLM only the top level of the tree and ask which chapters can hold the answer. We open only those chapters and ask again. We keep going down, level by level (this is called **tree search**), until we reach the right sections. Then we send the full text of those sections to the LLM to write the
+- **Answering the question:** We show the LLM only the top level of the tree and ask which chapters can hold the answer. We open only those chapt

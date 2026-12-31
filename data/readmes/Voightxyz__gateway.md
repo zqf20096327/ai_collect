@@ -56,10 +56,12 @@ These open-source projects ship Voight as a provider or document how to connect 
 | [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo/pull/2020) | ★ 151K | Built-in provider |
 | [LangChain](https://github.com/langchain-ai/docs/pull/9259) | ★ 151K | Listed in the official provider docs |
 | [claude-mem](https://github.com/thedotmack/claude-mem/pull/8192) | ★ 125K | Built-in provider preset |
+| [OmniRoute](https://github.com/cheaper-inference/OmniRoute/pull/24272) | ★ 98K | Built-in provider |
 | [Fabric](https://github.com/danielmiessler/Fabric/pull/2498) | ★ 45K | Built-in provider |
 | [Cindy](https://github.com/makecindy/cindy/pull/28812) | ★ 12K | Built-in provider preset |
 | [FunClip](https://github.com/modelscope/FunClip/pull/317) | ★ 6.7K | Built-in provider |
 | [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2839) | ★ 6.5K | Built-in provider |
+| [Jantt](https://github.com/AhmadHassan-BTed/Jantt/pull/90) | ★ 6.2K | Built-in provider |
 | [nanoMuse](https://github.com/nano-muse/nanoMuse/pull/1188) | ★ 5.1K | Built-in provider |
 | [gajae-code](https://github.com/Yeachan-Heo/gajae-code/pull/8948) | ★ 3.2K | Built-in provider |
 | [gortex](https://github.com/zzet/gortex/pull/3526) | ★ 3.1K | Built-in provider preset |

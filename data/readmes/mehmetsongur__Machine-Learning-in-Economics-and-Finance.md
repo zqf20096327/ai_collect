@@ -20,7 +20,7 @@ Weekly materials for the 14-week course **Machine Learning in Economics and Fina
 
 🇹🇷 *Kod yazmaya yeni başlayanlar için tarayıcıda çalışan, kurulumsuz bir öz çalışma ortamı: [ML Laboratuvarı](https://mehmetsongur.github.io/ml-lab/?lang=tr).*
 
-*Last updated: 19 December 2026*
+*Last updated: 31 December 2026*
 
 ## Theory block
 
@@ -40,10 +40,10 @@ Weekly materials for the 14-week course **Machine Learning in Economics and Fina
 | Week | Topic | Slides | Video | Code |
 |:--:|---|:--:|:--:|:--:|
 | 9 | Introduction to Colab and Python; pulling data from FRED and EVDS (CBRT); checking a new series; reviewing AI-written code | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta09_Slaytlar.pdf) | No video · pre-class: [ML Lab, Module 0](https://mehmetsongur.github.io/ml-lab/?lang=tr) | [Notebook](code/Hafta09_Colab_ve_Veri_Cekme.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta09_Colab_ve_Veri_Cekme.ipynb) |
-| 10 | Inflation forecasting: OLS and Lasso | — | — | — |
-| 11 | Credit risk: logistic regression, random forest and XGBoost; interpretation with SHAP | — | — | — |
-| 12 | Financial time series: exchange rate or BIST returns, time-based validation | — | — | — |
-| 13 | Text analysis: CBRT Monetary Policy Committee decision texts → TF-IDF → k-means period clusters; building a tone score and comparing it with the policy rate; classifying the same texts with an LLM and comparing with the dictionary method | — | — | — |
+| 10 | Inflation forecasting: random-walk benchmark, OLS, Ridge and Lasso; expanding-window evaluation | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta10_Slaytlar.pdf) | No video · pre-class: [ML Lab, Module 3](https://mehmetsongur.github.io/ml-lab/?lang=tr) | [Notebook](code/Hafta10_Enflasyon_Tahmini.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta10_Enflasyon_Tahmini.ipynb) |
+| 11 | Credit risk on real bank data: logistic regression, random forest and boosting; interpretation with SHAP | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta11_Slaytlar.pdf) | No video · pre-class: [ML Lab, Module 4](https://mehmetsongur.github.io/ml-lab/?lang=tr) | [Notebook](code/Hafta11_Kredi_Riski.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta11_Kredi_Riski.ipynb) |
+| 12 | Financial time series: yen/dollar returns and volatility; walk-forward validation, overlapping targets and data snooping | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta12_Slaytlar.pdf) | No video · pre-class: [ML Lab, Module 6](https://mehmetsongur.github.io/ml-lab/?lang=tr) | [Notebook](code/Hafta12_Finansal_Zaman_Serileri.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta12_Finansal_Zaman_Serileri.ipynb) |
+| 13 | Central bank texts: 201 FOMC statements; TF-IDF similarity, dictionary tone, LLM labels vs. dictionary and hand coding; look-ahead bias | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta13_Slaytlar.pdf) | No video · pre-class: [ML Lab, Module 7](https://mehmetsongur.github.io/ml-lab/?lang=tr) | [Notebook](code/Hafta13_Merkez_Bankasi_Metinleri.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta13_Merkez_Bankasi_Metinleri.ipynb) |
 | 14 | Project presentations | | | |
 
 ## Author

@@ -1,5 +1,7 @@
 # Reddit-Posts-Stock-AI-Recommendation-System
 
+(I've stopped actively maintaining this project. I'm proud that this is one of the last projects I still typed code by hand, and created a rudimentary "multiagent harness" when harness wasn't even a term!)
+
 An AI-powered stock analysis and recommendation system that:
 - Scrapes Reddit's `r/wallstreetbets`, analyzes posts using AI agents, and generates a list of stock BUY recommendations.
 - Based on the recommendations, a trader AI agent make decisions on which stocks to buy/sell for a virtual portfolio.

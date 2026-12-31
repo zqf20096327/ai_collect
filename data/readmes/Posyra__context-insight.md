@@ -48,6 +48,16 @@ Click anywhere on a chat card to open it. Cards highlight at the edges without p
 
 Every screenshot comes from the isolated test host. Conversations, usage, prices and activity are synthetic. The **Mods → Context Insight → Overview** gallery also works offline.
 
+## Follow a subagent across turns
+
+In the example below, the same subagent finds 12 citations, then removes two duplicates. **Agents** shows one card with both turns on the selected branch. Choose **Open agent chat** to review the conversation in Everywhere’s read-only **Subagents** tab. The main chat and unsent draft stay in place. Turning off content previews also hides this shortcut.
+
+| [![One subagent card combines the two source checks.](docs/examples/agents.png)](docs/examples/agents.png) | [![Both tasks and their answers in the read-only Subagents tab.](docs/examples/agent-detail.png)](docs/examples/agent-detail.png) |
+| --- | --- |
+| **Agents** shows the agent’s usage and the amount returned to the parent. | **Subagents** shows the instructions and replies for this branch. |
+
+Each agent has its own context window. A background task’s receipt and stop request do not count as reports. Its completed reply counts once when it reaches the parent. The session ledger already includes recorded child requests. **Partial** means some messages have yet to load.
+
 ## Check usage without leaving the bubble
 
 With [Chatlet 1.2 or later](https://github.com/Posyra/chatlet), click the live meter at the lower right of the composer. Explore the same six views as the sidebar, then choose **Back to chat** to resume your draft. The bubble follows your tab and preview settings.
@@ -60,7 +70,9 @@ With [Chatlet 1.2 or later](https://github.com/Posyra/chatlet), click the live m
 
 ## Install and choose a home page
 
-Requires [Everywhere desktop](https://github.com/Sylinko/Everywhere) `>=1.0.0-canary.20261223.44` and `<2.0.0`. Keep the bundled `everywhere.api` (Everywhere API) enabled. On Canary 40 or 41, keep [1.3.3](https://github.com/Posyra/context-insight/releases/tag/v1.3.3) until you upgrade Everywhere. On Canary 42 or 43, keep [1.4.0](https://github.com/Posyra/context-insight/releases/tag/v1.4.0).
+Requires [Everywhere desktop](https://github.com/Sylinko/Everywhere) `>=1.0.0-canary.20261231.46` and `<2.0.0`. Enable the bundled `everywhere.api` 1.2 or newer within 1.x. On Canary 40 or 41, keep [1.3.3](https://github.com/Posyra/context-insight/releases/tag/v1.3.3) until you upgrade Everywhere. On Canary 42 or 43, keep [1.4.0](https://github.com/Posyra/context-insight/releases/tag/v1.4.0). On Canary 44 or 45, keep [1.5.0](https://github.com/Posyra/context-insight/releases/tag/v1.5.0).
+
+Each mod works on its own. For all three integrations on Canary 46, use Context Insight 1.6.0, Framelet 1.8.0 and Chatlet 1.4.0 together.
 
 1. Download `posyra.context-insight-X.Y.Z.zip` under **Assets** in the [latest release](https://github.com/Posyra/context-insight/releases/latest). Windows, macOS and Linux use the same ZIP. The `.sha256` file is for [verification](docs/releasing.md#verify-a-download). The **Source code** archives are for developers.
 2. Open **Mods → … → Import package (.zip)** in Everywhere. Select the downloaded ZIP without unpacking it.
@@ -100,7 +112,7 @@ Open **Activity → References** or select a skill or MCP badge in the composer 
 
 ### History on the left, insights on the right
 
-In a wide chat, keep [both sides open](docs/examples/shared-history.png) or [just the inspector](docs/examples/shared-insights.png). Drag each divider independently. Collapsing the inspector preserves the current page. If you close the tab, use `+` in the right sidebar or select the portrait to reopen it. In a [narrow window](docs/examples/chat-compact.png) the inspector floats above the chat and leaves the History button accessible.
+In a wide chat, keep [both sides open](docs/examples/shared-history.png) or [just the inspector](docs/examples/shared-insights.png). Drag each divider independently. Collapsing the inspector preserves the current page. Select `+` in the right sidebar, then **Context Insight** on the [sidebar start page](docs/examples/agent-launchers.png). This brings an open tab to the front or restores a closed one. You can also select the portrait. In a [narrow window](docs/examples/chat-compact.png), the tabs leave room for History and `+`.
 
 Under **Mods → Context Insight → Settings**, you can disable automatic opening in Expanded mode or turn on **Lock the width of the Context Insight tab**. Choose 280–560 logical pixels. Switching tabs, collapsing the inspector or turning off the lock restores the right divider position saved by Everywhere.
 
@@ -110,7 +122,13 @@ Open **Overview** in the right sidebar and select **Attach usage to draft** on t
 
 Nothing is sent automatically. Remove the old attachment to take a fresh reading. Turn off **Allow local report export** to hide the button. Sent snapshots stay readable after the mod is disabled.
 
-On hosts with `everywhere.api` 1.1, inspect the selected assistant’s context limit below the starter cards. Tool estimates use the host’s combined rules for the loaded branch. Mod attachment estimates use only saved fallback text. A sending mod can supply different content.
+After switching branches, wait for the new reading before attaching, pinning or exporting. The inspector uses a local estimate when the last provider reading belongs to another branch and no matching request is available.
+
+### Which assistant and tools are included?
+
+Check the context limit below the starter cards. Estimates and the **Health** policy editor follow the assistant selected for this chat, even when two assistants use the same model. Changes to compaction or visual detail apply to every chat that uses that assistant.
+
+Tool estimates use the host’s combined rules for the loaded branch. The inspector counts saved background completions and MCP image references. Image pixels count separately when a tool such as `view_image` supplies them. Mod attachments use saved fallback text, which can differ from the content supplied when sending.
 
 [See the snapshot in the sidebar and draft](docs/examples/usage-attachment.png)
 
@@ -140,7 +158,7 @@ This independent community mod has no telemetry or network client. It reads `sta
 
 Configure individual cards, chat surfaces, timeline defaults, warning thresholds, refresh intervals, colors and motion. Before screen sharing, turn off **Show chat titles and content previews**. The inspector retains model names, tool names and counts. The host's own chat messages remain visible.
 
-- **Local analysis.** The mod reads host statistics, chat metadata and cached prices. It analyzes the loaded conversation in memory without archiving prompts, tool arguments, messages or ciphertext. The optional `prefix-counts.db` stores chat and model IDs plus prompt, skill and tool counts. Temporary chats are excluded.
+- **Local analysis.** The mod reads host statistics, chat metadata and cached prices. It analyzes the loaded conversation in memory without archiving prompts, tool arguments, messages or ciphertext. The optional `prefix-counts.db` stores chat, assistant and model IDs plus prompt, skill and tool counts. Temporary chats are excluded.
 - **Manual export.** The drawer writes `report.md` and `steps.csv` under `exports/` in the mod data directory. Chat and event labels are off by default. Check the statistics and tool names before sharing.
 - **Assistant access.** The optional `describe_context` tool is enabled by default and follows host permissions. Its results enter the calling conversation and may be sent to the model. Sharing repeated file names requires a separate opt-in.
 

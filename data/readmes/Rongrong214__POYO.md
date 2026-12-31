@@ -17,7 +17,7 @@
   &nbsp;
   <a href="https://rongrong214.github.io/POYO/?lang=en"><img src="https://img.shields.io/badge/Live_Website_%26_Orb_Studio-Try_Online-38c99d?style=for-the-badge" alt="Live Website" /></a>
   &nbsp;
-  <a href="https://github.com/Rongrong214/POYO/releases/latest"><img src="https://img.shields.io/badge/Windows_Portable-v1.1.1-18181b?style=for-the-badge" alt="Download Portable Zip" /></a>
+  <a href="https://github.com/Rongrong214/POYO/releases/latest"><img src="https://img.shields.io/badge/Windows_Portable-v1.1.2-18181b?style=for-the-badge" alt="Download Portable Zip" /></a>
 </p>
 
 <p align="center">
@@ -89,7 +89,7 @@
 
 > Requirements: Windows 10 / 11, Python 3.10+ (no dedicated GPU or Node.js required).
 
-1. Download **`POYO-v1.1.1-Windows-Portable.zip`** from [**GitHub Releases**](https://github.com/Rongrong214/POYO/releases/latest) and extract it to any local folder.
+1. Download **`POYO-v1.1.2-Windows-Portable.zip`** from [**GitHub Releases**](https://github.com/Rongrong214/POYO/releases/latest) and extract it to any local folder.
 2. Double-click **`POYO.exe`** (the circular cat-paw launcher in the root folder — or `Start_POYO.bat` if you prefer console output) to auto-initialize local configs and install 3 lightweight CPU Python packages on first run.
 3. Right-click the floating orb → **Open Settings** → open the **Soul Cartridge · Organ Assembly Console**, pick your AI provider (or copy your API key for **Smart Clipboard Key Detection**), or choose free offline **Local Ollama**.
 

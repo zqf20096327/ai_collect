@@ -20,6 +20,8 @@ Session Terminal puts a friendly Mac window around them:
   itself, for example every weekday at 9:00.
 - **Talk instead of typing**, drop in files and screenshots, and see when an
   agent is done or waiting for you.
+- **Your chats on your phone.** Read and answer every open chat and start
+  agents from anywhere, while the Mac does the work at home.
 - **Nothing to remember.** No commands, no folders to navigate, no lost tabs.
 
 ### Agents that start by themselves
@@ -34,6 +36,48 @@ Setting it up takes a few clicks, no commands. If the laptop was closed at
 that time, the agent runs once when you open it.
 
 <img src="docs/schedule.png" width="415" alt="The schedule box of an agent: weekdays, a time, what to do on each run, and a switch to run a missed run when the laptop is opened">
+
+### Use it from your phone
+
+Leave your Mac running, and read and answer every open chat from your phone,
+from anywhere, on Wi-Fi or mobile data.
+
+![The phone page: all open sessions, one chat, and the live screen](docs/phone.png)
+
+Set it up once:
+
+**1. Install Tailscale on the Mac and the phone.** [Tailscale](https://tailscale.com/download)
+is free for personal use. It joins your own devices in a private network, so
+your Mac is never put on the open internet.
+
+- On the Mac: install it, open it, allow the VPN configuration when macOS
+  asks, and sign in.
+- On the phone: install "Tailscale" from the App Store or Google Play, allow
+  the VPN configuration, and sign in with **the same account**.
+- Check that both say Connected.
+
+**2. Switch Phone access on.** In Session Terminal, press **Phone** next to
+Skills and switch **Phone access** on. It shows an address such as
+`http://100.x.y.z:47322`.
+
+**3. Open that address on the phone.** Use Safari on an iPhone and type the
+address in full, with `http://` in front.
+
+**4. Pair.** On the Mac press **Pair a phone**. Type the six numbers on the
+phone. The code works once and for ten minutes.
+
+**5. Add it to your home screen.** In Safari tap Share, then "Add to Home
+Screen". It then opens full screen like an app.
+
+On the phone you get every open chat grouped by Waiting for you, Working and
+Open. Tap one to read it and answer. **Screen** shows the live terminal, with
+keys such as Enter, Esc, 1, 2 and 3 for questions like "Do you want to
+proceed?". Each agent has a Run button.
+
+If the page does not open: check Tailscale is connected on the phone, use
+Safari and not Chrome, type `http://` in front, and switch iCloud Private
+Relay off for a test. The Mac has to be on and awake with Session Terminal
+open. To lock a phone out, press Remove next to it in the Phone window.
 
 ### See what the agent is making
 
@@ -137,6 +181,15 @@ installed on your Mac. Your chats stay on your computer.
 - **Claude artifacts in the panel.** A claude.ai artifact link from a chat
   shows up in the panel's list and opens there. Sign in to claude.ai once in
   the panel for private ones.
+- **From your phone.** The Phone button gives your phone its own page: every
+  open chat with its state, the ones waiting for you on top, the chat to read,
+  a box to answer, the live screen with keys such as Enter and Esc, and a Run
+  button for each agent. It needs [Tailscale](https://tailscale.com) on the
+  Mac and the phone, which joins the two in a private network, so it works
+  from anywhere, mobile data included. Switch Phone access on, open the
+  address it shows on your phone and type the six-digit code. Add the page to
+  your home screen to open it like an app. The Mac has to be on and awake
+  with Session Terminal open.
 - **Chats that know about each other.** Ask a Claude chat "what is happening
   in my other chat?" and it can list your other chats and read the latest
   messages of one. It reads the chat files already on your Mac, only when you
@@ -226,6 +279,15 @@ You can also skip the app and run it in a browser window: `./start.sh`
 
 - Your chats stay on your Mac. The server only listens on `127.0.0.1`, and
   every request must carry a random key stored in `~/.session-terminal/token`.
+- Phone access is off until you switch it on. When on, a second door opens
+  only on the Mac's address inside your Tailscale network, never on Wi-Fi or
+  the open internet. A phone gets in with a six-digit code the Mac shows for
+  ten minutes, which works once and dies after five wrong tries. After that
+  the phone holds its own key, which the Mac stores only as a fingerprint and
+  which you can remove at any time. That door can list open tabs, read them,
+  type into them and start agents. It cannot reach files, skills or settings.
+  Typing into a chat is still real power over your Mac, so pair only phones
+  you own.
 - The Design panel shows files through its own random key. It only serves
   pages, pictures, videos and PDFs from your home and temp folders, and never
   hidden folders or files such as `.env` or `.ssh`.

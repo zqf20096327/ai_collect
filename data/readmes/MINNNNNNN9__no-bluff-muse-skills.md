@@ -16,7 +16,7 @@ remains unverified.
 
 ![Proof of work verifier demo](docs/demo.svg)
 
-## The three skills
+## The skills
 
 ### 🔍 proof_of_work — "done" means proven
 
@@ -91,6 +91,21 @@ most likely to prove your favourite one wrong, bisect history / input /
 code path, fix the cause instead of the symptom, and guard it with a
 regression test.
 
+### 🛠️ safe_refactor — behaviour preservation proven
+
+Separate structural edits from behaviour changes, capture a green
+baseline (adding characterization tests first for uncovered code),
+refactor in small steps, and prove parity afterwards with before/after
+test comparison (`compare_tests.py`) and `verify.py` — listing any
+unverified paths plainly.
+
+### 🗺️ repo_onboarding — codebase maps with file-level evidence
+
+Trace real entry points, manifests, architecture, and risk areas from
+files actually read on disk (`path:line` citations and verified build/test
+commands), flag doc-vs-code mismatches, and end with an explicit
+Uninspected section instead of guessing from folder names.
+
 ## Verify a change
 
 [Verification workflows](skills/proof_of_work/references/verification-workflows.md)
@@ -104,8 +119,9 @@ the [verifier challenge](evals/CHALLENGE.md) locally.
 ```bash
 git clone https://github.com/MINNNNNNN9/no-bluff-muse-skills.git
 cd no-bluff-muse-skills
-python3 tools/install.py            # installs into ~/workspace/custom-skills
-python3 tools/install.py --dry-run  # preview first
+python3 tools/install.py              # installs into ~/workspace/custom-skills
+python3 tools/install.py --lang zh-TW # install translated SKILL.md when available
+python3 tools/install.py --dry-run    # preview first
 ```
 
 Then start a new Muse conversation so the skill list refreshes.
@@ -176,6 +192,10 @@ verification, long multi-step tasks, weaker models). Full reports:
   — reviewing a PR without posting anything unapproved.
 - [`skills/root_cause_debugging/references/bisection-playbook.md`](skills/root_cause_debugging/references/bisection-playbook.md)
   — bisecting history, input, and code paths.
+- [`skills/safe_refactor/references/refactor-checklist.md`](skills/safe_refactor/references/refactor-checklist.md)
+  — before/after behaviour-preservation checklist for refactors.
+- [`skills/repo_onboarding/references/onboarding-map.md`](skills/repo_onboarding/references/onboarding-map.md)
+  — evidence-backed onboarding map template with explicit uninspected bounds.
 
 ## Contributing
 

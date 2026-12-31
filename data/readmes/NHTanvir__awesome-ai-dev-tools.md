@@ -8,7 +8,7 @@ Links go to the project's own repository or site. A weekly check flags archived,
 
 Built an AI agent or agent framework? Also add it to [awesome-ai-agents](https://github.com/NHTanvir/awesome-ai-agents); coding agents stay here. Built an AI gateway or LLM router? Also add it to [awesome-ai-gateways](https://github.com/NHTanvir/awesome-ai-gateways).
 
-**229 tools.** Links last checked on 2026-12-14.
+**233 tools.** Links last checked on 2026-12-14.
 
 ## Contents
 
@@ -206,6 +206,7 @@ Vector search, document parsing, crawling and memory for retrieval.
 - [Mem0](https://github.com/mem0ai/mem0) - Memory layer that lets agents remember users across sessions. Pick it when you want agents to keep user preferences and facts. Apache-2.0, self-hostable, freemium.
 - [Milvus](https://github.com/milvus-io/milvus) - Distributed vector database for large-scale similarity search. Pick it when you expect billions of vectors and need a cluster. Apache-2.0, self-hostable, free.
 - [pgvector](https://github.com/pgvector/pgvector) - Vector similarity search inside PostgreSQL. Pick it when you already use Postgres and want vectors next to your data. custom license, self-hostable, free.
+- [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) - Cross-platform document layout analysis port (ONNX Runtime, OpenVINO, PaddlePaddle, Rust) with 25 classes and reading order. Pick it when you want Apache-2.0 PDF layout detection and reading order on any CPU or GPU before chunking documents for RAG. open source, self-hostable, free, maintainer.
 - [Qdrant](https://github.com/qdrant/qdrant) - Vector search engine with filtering, written in Rust. Pick it when you need fast vector search with metadata filters. Apache-2.0, self-hostable, free.
 - [RAGFlow](https://github.com/infiniflow/ragflow) - Open source retrieval engine with deep document understanding. Pick it when you want a ready retrieval system for complex documents. Apache-2.0, self-hostable, free.
 - [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) - Reads PDFs, scans and Office files with a vision model into Markdown or your schema, with the page position of most values. Pick it when you need to check extracted values against the page, or want to self-host behind Reducto client code. open source, self-hostable, free, maintainer.
@@ -224,6 +225,7 @@ Measure model and application quality, and test them for weaknesses.
 - [agentest](https://github.com/srpadmanabhuni/agentest) - Offline, deterministic pytest plugin and CLI that checks what an AI agent did, from recorded traces, no LLM judge. Pick it when you want to test agent behaviour from recorded traces in CI without paying for an LLM judge. open source, self-hostable, free, maintainer.
 - [autoevals](https://github.com/braintrustdata/autoevals) - Library of ready-made scorers for model outputs. Pick it when you want quick scorers for factuality, similarity and more. MIT, free.
 - [DeepEval](https://github.com/confident-ai/deepeval) - Python framework for unit testing language model applications. Pick it when you want pytest-style tests for LLM outputs. Apache-2.0, self-hostable, free.
+- [Evalkeeper](https://github.com/seanhudson/evalkeeper) - TypeScript eval harness that compares models on an answer key a person confirms. Pick it when you want to choose a model for each AI feature in a TypeScript app by accuracy, must-pass misses, speed and cost. open source, self-hostable, free, maintainer.
 - [garak](https://github.com/NVIDIA/garak) - Scanner that probes language models for vulnerabilities. Pick it when you want to scan a model for weaknesses before release. Apache-2.0, self-hostable, free.
 - [Giskard](https://github.com/Giskard-AI/giskard-oss) - Open source library for testing and scanning models and LLM agents. Pick it when you want automated scans for hallucination and bias. Apache-2.0, self-hostable, free.
 - [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) - Framework from the UK AI Security Institute for evaluating models and agents. Pick it when you want a well-structured eval framework with agent support. MIT, self-hostable, free.
@@ -248,6 +250,7 @@ Tracing, logging and monitoring for LLM applications.
 - [Helicone](https://github.com/Helicone/helicone) - Open source platform for logging and monitoring LLM requests. Pick it when you want request logging with a proxy and a dashboard. Apache-2.0, self-hostable, freemium.
 - [Langfuse](https://github.com/langfuse/langfuse) - Open source platform for tracing, prompts and evaluation of LLM apps. Pick it when you want tracing and prompt management you can self-host. custom license, self-hostable, freemium.
 - [LangSmith](https://smith.langchain.com) - LangChain's hosted platform for tracing, evals and prompt management. Pick it when you use LangChain or LangGraph and accept a hosted service. closed source, freemium.
+- [LangWatch](https://github.com/langwatch/langwatch) - Open source platform for tracing, evaluating and testing LLM apps and agents. Pick it when you want tracing and simulated agent tests in one platform you can self-host. open source, self-hostable, freemium, maintainer.
 - [Logfire](https://github.com/pydantic/logfire) - Pydantic's observability platform with OpenTelemetry and LLM tracing. Pick it when you want one tool for app and LLM traces in Python. MIT, freemium.
 - [MLflow](https://github.com/mlflow/mlflow) - Platform for experiment tracking, model registry and LLM tracing. Pick it when you already use MLflow and want LLM tracing in it. Apache-2.0, self-hostable, free.
 - [NeoMundi Evidence Verify](https://github.com/neomundi-io/neomundi-evidence-gateway) - Apache-2.0 CLI for locally verifying signatures and integrity of AI evidence archives. Pick it when you need to check an exported NeoMundi evidence archive independently of the originating service. open source, self-hostable, free, maintainer.
@@ -316,6 +319,7 @@ Let a model drive a browser or a computer.
 - [Skyvern](https://github.com/Skyvern-AI/skyvern) - Automates browser workflows using vision models. Pick it when you want to automate sites that change often. AGPL-3.0, self-hostable, freemium.
 - [Stagehand](https://github.com/browserbase/stagehand) - Framework that mixes code and natural language for browser automation. Pick it when you want to drive a browser with a mix of code and prompts. MIT, self-hostable, free.
 - [Steel Browser](https://github.com/steel-dev/steel-browser) - Open source browser API built for AI agents. Pick it when you want a self-hosted browser service for agents. Apache-2.0, self-hostable, free.
+- [TestMu Embody](https://github.com/LambdaTest/embody) - Hosted MCP server that leases Macs, Linux VMs, iOS Simulators, Android emulators and real phones to agents by the minute. Pick it when you want an agent to use a mobile app or a Mac, not only a web page. closed source, freemium, maintainer.
 
 ## For Coding Agents
 

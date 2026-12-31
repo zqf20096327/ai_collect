@@ -8,8 +8,6 @@
 
 Run local language models on your own hardware with InferCrate. Powered by [Ollama](https://github.com/ollama/ollama), it provides the native Ollama API and an OpenAI-compatible `/v1` API subset, with API-key authentication, model management, and CPU or NVIDIA GPU deployment.
 
-> Previously known as `docker-ollama`, maintained by [hwdsl2](https://github.com/hwdsl2). The Docker image name remains `hwdsl2/ollama-server`.
-
 **Features:**
 
 - **OpenAI-compatible API:** a `/v1` API subset for compatible OpenAI SDKs and apps, alongside the native Ollama API.
@@ -20,7 +18,7 @@ Run local language models on your own hardware with InferCrate. Powered by [Olla
 - **Lightweight CPU image:** based on Debian Trixie (slim); approximately 80 MB.
 - **Automated builds:** images are automatically built and published through [GitHub Actions](https://github.com/hwdsl2/infercrate/actions).
 
-Also available as part of the [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack), which deploys a complete self-hosted AI stack with a single command.
+**Also available:** [GatewayCrate](https://github.com/hwdsl2/gatewaycrate) for model routing, [EmbedCrate](https://github.com/hwdsl2/embedcrate) for text embeddings, and [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack) for semantic search and Q&A.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** shows how to configure this service and connect it to other self-hosted AI tools. **Ebook now $0.99** on [Kindle](https://books2read.com/aiguide?store=amazon) and [Google Play](https://books2read.com/aiguide?store=google) · [Paperback](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 
@@ -459,7 +457,7 @@ Your downloaded models are preserved in the `ollama-data` volume.
 
 ## Using with other AI services
 
-Ollama can be used as the local LLM service in a broader self-hosted AI setup.
+InferCrate can be used as the local LLM service in a broader self-hosted AI setup.
 
 For full and lightweight Docker Compose stacks, manual `docker run` examples, and voice/RAG/MCP pipeline examples with SpeakCrate, EmbedCrate, GatewayCrate, InferCrate, ParseCrate, and UplinkCrate, see [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack).
 
@@ -469,10 +467,10 @@ For full and lightweight Docker Compose stacks, manual `docker run` examples, an
 - **Documents & search:** [ParseCrate](https://github.com/hwdsl2/parsecrate), [EmbedCrate](https://github.com/hwdsl2/embedcrate)
 - **Models & gateways:** [GatewayCrate](https://github.com/hwdsl2/gatewaycrate), [UplinkCrate](https://github.com/hwdsl2/uplinkcrate)
 
-**Connect Ollama to LiteLLM:**
+**Connect InferCrate to GatewayCrate:**
 
 ```bash
-# In docker-litellm, add Ollama as a model provider:
+# In GatewayCrate, add Ollama as a model provider:
 docker exec litellm litellm_manage \
   --addmodel ollama/llama3.2:3b \
   --base-url http://ollama:11434

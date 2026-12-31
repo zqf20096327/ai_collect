@@ -442,6 +442,7 @@ If you find this repository helpful for your research, we would greatly apprecia
 | 2025.10 | **Active Honeypot Guardrail System: Probing and Confirming Multi-Turn LLM Jailbreaks** | arXiv | [link](https://arxiv.org/abs/2510.15017) | - |
 | 2025.10 | **Proactive Defense against LLM Jailbreak** | arXiv | [link](https://arxiv.org/abs/2510.05052) | - |
 | 2025.09 | **LLM Jailbreak Detection for (Almost) Free!** | arXiv | [link](http://arxiv.org/abs/2509.14558) | [link](https://github.com/GuoruiC/FJD) |
+| 2025.08 | **Retrieval-Augmented Defense: Adaptive and Controllable Jailbreak Prevention for Large Language Models** | ACL'26 | [link](https://aclanthology.org/2026.acl-long.1895/) | [link](https://github.com/BruceYg/Retrieval-Augmented-Defense) |
 | 2025.05 | **Reasoning-to-Defend: Safety-Aware Reasoning Can Defend Large Language Models from Jailbreaking** | arXiv | [link](https://arxiv.org/pdf/2502.12970?) | [link](https://github.com/chuhac/Reasoning-to-Defend) |
 | 2024.11 | **Rapid Response: Mitigating LLM Jailbreaks with a Few Examples** | arXiv | [link](https://arxiv.org/pdf/2411.07494v1) | [link](https://github.com/rapidresponsebench/rapidresponsebench) |
 | 2024.10 | **RePD: Defending Jailbreak Attack through a Retrieval-based Prompt Decomposition Process (RePD)** | arXiv | [link](https://arxiv.org/pdf/2410.08660v1) |  - |
@@ -602,5 +603,4 @@ If you find this repository helpful for your research, we would greatly apprecia
 | 2024.06 | **JailbreakZoo: Survey, Landscapes, and Horizons in Jailbreaking Large Language and Vision-Language Models (JailbreakZoo)** |   arXiv    | [link](https://arxiv.org/pdf/2407.01599) |                             [link](https://github.com/Allen-piexl/JailbreakZoo)                              |
 | 2024.06 | **Fundamental limitations of alignment in large language models** |   arXiv    | [link](https://arxiv.org/pdf/2304.11082) |                             -                              |
 | 2024.06 | **JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models (JailbreakBench)** |   NeurIPS'24   | [link](https://arxiv.org/pdf/2404.01318) |                             [link](https://github.com/JailbreakBench/jailbreakbench)                             |
-| 2024.06 | **Towards Understanding Jailbreak Attacks in LLMs: A Representation Space Analysis** |   arXiv    | [link](https://arxiv.org/pdf/2406.10794) |                             [link](https://github.com/yuplin2333/representation-space-jailbreak)                              |
-| 2024.06 | **J
+| 2024.06 | **Towards Understanding Jailbreak Att

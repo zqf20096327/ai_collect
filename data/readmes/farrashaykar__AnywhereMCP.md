@@ -29,6 +29,8 @@
   <a href="https://toolindex.org/tools/anywheremcp/"><img src="https://toolindex.org/badges/anywheremcp.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://mcptoplist.com/server/io.github.farrashaykar%2Fanywheremcp"><img src="https://mcptoplist.com/badge/io.github.farrashaykar%2Fanywheremcp.svg" alt="MCP Toplist: Top 5% of MCP servers"></a>
   <a href="https://aihot0818.com/tool/farrashaykar-anywheremcp/?ref=badge"><img src="https://img.shields.io/badge/Featured%20on-AI%20Hot%20List-6366f1?style=flat-square&labelColor=111827" alt="Featured on AI Hot List"></a>
+  <a href="https://upstar.dev/r/farrashaykar/AnywhereMCP"><img src="https://upstar.dev/badge/farrashaykar/AnywhereMCP.svg" alt="Upstar: stars gained this week" height="20"></a>
+  <a href="https://trendoday.com/github/repo/farrashaykar/anywheremcp"><img src="https://trendoday.com/badge/github/repo/farrashaykar/anywheremcp.svg?size=s&style=flat" alt="Trendoday: best rank #21 on Rising, 26 Dec 2026" height="20"></a>
 </p>
 
 <p align="center">
@@ -158,8 +160,11 @@ For a local stdio client, run the same binary with the argument `stdio`, the sam
 The owner console is the Tauri desktop app under `desktop/`. It covers Connections, Approvals, Policies, Memory, Chat, Workflows, Models, Activity and Settings. **Pause access** blocks new calls and clears approvals. The **kill switch** revokes every token, cancels managed jobs, stops the virtual desktop and disables schedules, channels and native connectors. The lock persists across restart. Recovery steps are in [Access and approvals](docs/access.md#emergency-stop). Build and launch notes are in [desktop/README.md](desktop/README.md).
 
 <p align="center">
-  <img src="docs/approvals.png" alt="Approval queue in the desktop console with a pending write diff and a registered job request" width="100%">
+  <img src="docs/approvals.png" alt="Earlier Night Watch capture of the approval queue with a pending write diff and a registered job request" width="100%">
 </p>
+
+*Earlier Night Watch console capture; the current Daylight theme keeps the same
+approval queue. See the Overview capture above.*
 
 ### CLI
 
@@ -195,6 +200,7 @@ Open **Approvals** and its **Channels** tab in the desktop console, or use the C
 | Task | Start here |
 | --- | --- |
 | Review an edit | Choose **Compare versions** on a write request. Enable file recovery in **Activity** before the edit if you need rollback. |
+| Connect a hosted AI web app | Open **Connections** and click **Activate AI web access** for a one-click automatic Quick Tunnel, or follow [Connect a hosted AI web app](docs/connect-ai-web.md). |
 | Hand work to another agent | Save a handoff in **Memory**. Let the next client call `handoff_read`. |
 | Search notes by meaning | [Select an embedding model](docs/models.md) and use semantic or hybrid search. |
 | Chat with a local model | Choose a chat model and opt into memory or tool suggestions per conversation. |
@@ -268,7 +274,7 @@ This build serves one owner and one trusted checkout. It accepts Streamable HTTP
 
 | Get started | Go deeper | Trust and evidence |
 | --- | --- | --- |
-| [Getting started](docs/getting-started.md) ([ID](docs/getting-started.id.md))<br>[Quick card](docs/quick-card.md) ([ID](docs/quick-card.id.md))<br>[Offline demo](docs/index.html) (open from an extracted copy)<br>[Linux installation](docs/linux.md)<br>[Connect a client](docs/access.md)<br>[Built-in tunnel](docs/tunnel.md)<br>[Approval channels](docs/approvals.md) | [Desktop app](desktop/README.md)<br>[Architecture](docs/ARCHITECTURE.md)<br>[Models and memory](docs/models.md)<br>[Jobs and workflows](docs/workflows.md)<br>[Connectors and integrations](docs/integrations.md)<br>[Virtual desktop](docs/desktop.md) | [Evaluation](docs/EVALUATION.md)<br>[Reliability](docs/RELIABILITY.md)<br>[Performance methodology](docs/PERFORMANCE.md)<br>[Security](SECURITY.md)<br>[Audit](docs/AUDIT.md) and [competitor analysis](docs/COMPETITOR-ANALYSIS.md)<br>[Usability audit](docs/USABILITY-AUDIT.md) |
+| [Getting started](docs/getting-started.md) ([ID](docs/getting-started.id.md))<br>[Quick card](docs/quick-card.md) ([ID](docs/quick-card.id.md))<br>[Offline demo](docs/index.html) (open from an extracted copy)<br>[Linux installation](docs/linux.md)<br>[Connect a client](docs/access.md)<br>[Connect a hosted AI web app](docs/connect-ai-web.md)<br>[Built-in tunnel](docs/tunnel.md)<br>[Approval channels](docs/approvals.md) | [Desktop app](desktop/README.md)<br>[Architecture](docs/ARCHITECTURE.md)<br>[Models and memory](docs/models.md)<br>[Jobs and workflows](docs/workflows.md)<br>[Connectors and integrations](docs/integrations.md)<br>[Virtual desktop](docs/desktop.md) | [Evaluation](docs/EVALUATION.md)<br>[Reliability](docs/RELIABILITY.md)<br>[Performance methodology](docs/PERFORMANCE.md)<br>[Security](SECURITY.md)<br>[Audit](docs/AUDIT.md) and [competitor analysis](docs/COMPETITOR-ANALYSIS.md)<br>[Usability audit](docs/USABILITY-AUDIT.md) |
 | [Deployment options](docs/DEPLOYMENT.md) | [Roadmap](docs/ROADMAP.md) | [Compatibility](docs/COMPATIBILITY.md)<br>[Changelog](CHANGELOG.md) |
 
 ## Contribute

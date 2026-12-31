@@ -200,6 +200,8 @@ claude mcp add --transport http oathbreaker https://oathbreaker.ai/mcp \
 
 To use Oathbreaker as the main model in Hermes, OpenCode and other agents, see
 the [agent setup guides](https://oathbreaker.ai/agents?utm_source=github&utm_medium=readme&utm_campaign=oathburn&utm_content=agents).
+For Claude Code, [uncensored-claude-code](https://github.com/Oathbreaker-AI/uncensored-claude-code) has
+tested settings, permission rules and a setup check.
 New to abliterated models? Start with the
 [guide to what they are and how to use them](https://oathbreaker.ai/guides/abliterated-models?utm_source=github&utm_medium=readme&utm_campaign=oathburn&utm_content=guide).
 

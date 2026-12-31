@@ -14,11 +14,11 @@
 </p>
 
 <p>
-  <a href="https://github.com/InferiorDuck/Move/releases/tag/v1.0.7">
-    <img alt="Download Windows v1.0.7" src="https://img.shields.io/badge/下载_Windows_x64-v1.0.7-1D4ED8?style=for-the-badge&logo=windows&logoColor=white" />
+  <a href="https://github.com/InferiorDuck/Move/releases/tag/v1.0.10">
+    <img alt="Download Windows v1.0.10" src="https://img.shields.io/badge/下载_Windows_x64-v1.0.10-1D4ED8?style=for-the-badge&logo=windows&logoColor=white" />
   </a>
-  <a href="https://github.com/InferiorDuck/Move/releases/tag/v1.0.7">
-    <img alt="Download macOS Apple Silicon v1.0.7" src="https://img.shields.io/badge/下载_macOS_Apple_Silicon-v1.0.7-111827?style=for-the-badge&logo=apple&logoColor=white" />
+  <a href="https://github.com/InferiorDuck/Move/releases/tag/v1.0.10">
+    <img alt="Download macOS Apple Silicon v1.0.10" src="https://img.shields.io/badge/下载_macOS_Apple_Silicon-v1.0.10-111827?style=for-the-badge&logo=apple&logoColor=white" />
   </a>
 </p>
 
@@ -100,9 +100,9 @@
 
 ## 快速开始
 
-**1. 下载安装**：前往 [Releases v1.0.7](https://github.com/InferiorDuck/Move/releases/tag/v1.0.7) 下载对应系统安装包：
-- **Windows x64**：运行 `MoveSetup-v1.0.7-win-x64.exe`
-- **macOS（Apple Silicon / M1–M4）**：打开 `Move-v1.0.7-macos-arm64.dmg` 将 `Move.app` 拖入「应用程序」（首版使用 ad-hoc 签名，首次打开如遇安全提示请右键 → 打开，或运行 `xattr -cr /Applications/Move.app`）
+**1. 下载安装**：前往 [Releases v1.0.10](https://github.com/InferiorDuck/Move/releases/tag/v1.0.10) 下载对应系统安装包：
+- **Windows x64**：运行 `MoveSetup-v1.0.10-win-x64.exe`
+- **macOS（Apple Silicon / M1–M4）**：打开 `Move-v1.0.10-macos-arm64.dmg` 将 `Move.app` 拖入「应用程序」（首版使用 ad-hoc 签名，首次打开如遇安全提示请右键 → 打开，或运行 `xattr -cr /Applications/Move.app`）
 
 **2. 一键安装 Agent Skill**（自动适配 DSH / Claude Code / Codex / Cursor / Antigravity）：
 
@@ -133,7 +133,7 @@ move-browser nodejs ./demo.mjs
 | [`move-sdk/`](move-sdk) | TypeScript 控制层 SDK（支持自行修改并通过 `npm run build` 重新打包） |
 | [`skills/move-browser/`](skills/move-browser) | 面向主流 AI Coding Agent 的即装即用 Skill |
 | [`examples/`](examples) | 即跑示例（页面快照、人机接管 `handOff`、多环境并发 `runMatrix`） |
-| [Releases `v1.0.7`](https://github.com/InferiorDuck/Move/releases/tag/v1.0.7) | Windows x64 安装程序、macOS Apple Silicon `.dmg` 与 SHA-256 校验 |
+| [Releases `v1.0.10`](https://github.com/InferiorDuck/Move/releases/tag/v1.0.10) | Windows x64 安装程序、macOS Apple Silicon `.dmg` 与 SHA-256 校验 |
 
 ---
 

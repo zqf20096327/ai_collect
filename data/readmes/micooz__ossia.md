@@ -99,6 +99,18 @@ Turn on loop playback and select measures 2–3. Set playback speed to 75%, swit
 
 ## Quick start
 
+### System requirements
+
+| Platform            | Operating system                               |
+| ------------------- | ---------------------------------------------- |
+| Mac (Apple Silicon) | macOS 15 or later                              |
+| Mac (Intel)         | macOS 12 or later                              |
+| Windows (x64)       | Windows 10 version 1809 (build 17763) or later |
+
+Ossia requires the Microsoft Edge WebView2 Runtime on Windows. If it’s missing, the installer tries to download it. If the download fails, install WebView2 offline before retrying.
+
+Open scores in a current version of Chrome, Edge, Firefox or Safari. Internet Explorer and legacy versions of Microsoft Edge are unsupported.
+
 ### 1. Install Ossia
 
 > ⚠️ The installers are unsigned, and the macOS app is not notarized. Your system may ask for approval during installation or when you first open Ossia. Verify the download source before proceeding.

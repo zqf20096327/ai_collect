@@ -218,6 +218,7 @@ Rift Frame is licensed under the **[Functional Source License, Version 1.1, MIT 
 - **No commercial competing use, paid reselling, or hosted substitutes**: For 2 years from each version's release, you may not sell it, repackage or rebrand it as a competing commercial product, or offer it as a paid hosted service.
 - **Converts to MIT after 2 years**: Each version automatically becomes available under the MIT License on the second anniversary of its release.
 - **Your outputs**: SlassGear claims no rights or royalties over what you create.
+- **SlassGear visual identity**: the names, logos, animations and machine artwork are not covered by this license, nor by MIT later. They are under [LICENSE-VI.md](LICENSE-VI.md).
 - **Third-party components and models** remain under their own licenses, listed in [THIRD_PARTY.md](THIRD_PARTY.md) (note that tela's free commercial use has a revenue threshold).
 - **Earlier versions**: Versions up to `v0.11.0` stay under MIT permanently; `v0.12.0`–`v0.14.0` remain under the SlassGear license shipped with them; versions released after `v0.14.0` use `FSL-1.1-MIT`.
 - **ComfyUI plugin**: `comfyui-rift-frame/` remains under [MIT](comfyui-rift-frame/LICENSE).
@@ -238,7 +239,7 @@ Motion generation uses MiniMax H3. By using these features you agree to the [Min
 - **[SG-01 Rift Frame](https://github.com/SlassGear/rift-frame)** *(this repo)* — Offline-first pixel character animation workshop (`#F43F5E`)
 - **[SG-02 Null Matte](https://github.com/SlassGear/null-matte)** — Browser-local sprite sheet chroma-key & alpha-matting workbench (`#22D3EE`)
 - **[SG-03 Tape Deck](https://github.com/SlassGear/tape-deck)** — Local-first AI music & SFX workshop powered by ACE-Music (`#4ADE80`)
-- **[SG-04 Shot Rail](https://github.com/SlassGear/shot-rail-releases)** — Local AI video director's desk on one timeline (`#A855F7`)
+- **[SG-04 Shot Rail](https://slassgear.com/en/tools/shot-rail/)** — Local AI video director's desk on one timeline (`#A855F7`)
 - **[SG-05 The Silent Cartographer](https://github.com/SlassGear/silent-cartographer)** — Local image & style workshop for game and concept art (`#3B82F6`)
 - **[SG-06 Beat Cel](https://github.com/SlassGear/beat-cel)** — Browser-local frame timing editor for pixel animation (`#F472B6`)
 

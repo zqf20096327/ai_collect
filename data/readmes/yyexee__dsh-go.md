@@ -1,64 +1,60 @@
 <p align="center">
-  <a href="https://yyexee.github.io/dsh-go/"><img src="https://github.com/yyexee/dsh-go/raw/main/docs/assets/banner.svg" alt="dsh-Go" width="100%"></a>
+  <a href="https://yyexee.github.io/dsh-go/"><img src="docs/assets/banner.svg" alt="dsh-go" width="100%"></a>
 </p>
 
-<p align="center"><a href="https://yyexee.github.io/dsh-go/"><b>⬆ Essential Tutorial Docs</b></a></p>
+<p align="center"><a href="https://yyexee.github.io/dsh-go/"><b>⬆ 使用文档 · Docs</b></a></p>
 
 <div align="center">
 
-# dsh go — dsh-Go
+# dsh-go · 把 AI Agent 装进口袋
 
-> **dsh go** · dsh go, DeepSeek Harness mobile, dsh-go CLI
+**DeepSeek Harness / Claude Code / Codex / Antigravity 等 Agent 的手机客户端** — 手机本机运行，也能遥控你的电脑；Android · iOS · HarmonyOS · Windows · macOS · Linux。
 
-**DeepSeek​ Harness in your pocket — runs on your phone, and remote-controls your PC**
-
-🔥 **dsh-Go — the handiest DeepSeek​ Harness phone build** · 98.1% self-check · rolling releases + free beta
-
-[![Version](https://img.shields.io/badge/version-v3.2.0-2f81f7?style=flat-square)](https://github.com/yyexee/dsh-go/releases)
-[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-dsh-go-7c3aed?style=flat-square)](https://github.com/yyexee/dsh-go)
-[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20HarmonyOS%20%7C%20Win%20%7C%20macOS%20%7C%20Linux-4B67B4?style=flat-square)](https://github.com/yyexee/dsh-go)
+[![keyword](https://img.shields.io/badge/keyword-dsh--go-7c3aed?style=flat-square)](https://github.com/yyexee/dsh-go)
 
 </div>
 
 ---
 
-## What it is
+## 它是什么
 
+dsh-go 是 DeepSeek Harness（以及 Claude Code / Codex / Antigravity 等）的**社区客户端**：
+把 coding agent 装进手机 / 平板 / 桌面 —— 本机跑也行，遥控你的电脑也行。
 
-On handheld terminals and portable shell environments, dsh-go delivers a lightweight, Go-compiled distribution tailored for running DeepSeek harness workflows away from desktop hardware. Static binary packaging keeps memory consumption low inside smartphone CLI containers, resilient session management tolerates intermittent cellular connectivity, and streamlined command shortcuts simplify prompt dispatch and output inspection on compact touchscreens.
+- **多端**：Android · iOS · HarmonyOS · Windows · macOS · Linux
+- **本机运行**：手机上直接跑 agent 运行时
+- **遥控电脑**：手机连你的桌面 agent
+- **多 Agent**：DeepSeek Harness / Claude Code / Codex / Antigravity …
+- **插件 / 市场**：`market/`、`packages/`
 
-## Quick start
+## 快速开始
 
 ```bash
 git clone https://github.com/yyexee/dsh-go
 cd dsh-go
-python -m dsh_go scan
+ls app/ runtime/ packages/
 ```
 
-## 🏆 Why dsh-Go leads the pocket class (self-audit)
+构建 / 安装说明见 `docs/guide/README.md` 与各端 `app/*/README.md`。
 
-- Feature parity and beyond: DeepSeek​ Harness in your pocket — runs on your phone, and remote-controls your PC
-- Always-latest: Releases is always current
-- Free beta channel: members in the Telegram group can try it
+## 目录
 
-## 📊 Proof (self-tested)
+| 路径 | 作用 |
+|---|---|
+| `app/` | 各端应用（android / ios / ohos / desktop…） |
+| `runtime/` | Agent 运行时（含 agent-host、patches） |
+| `packages/` | 共享包（dsh_client / dsh_tavern …） |
+| `services/` · `sdk/` · `market/` | 服务 / SDK / 插件市场 |
+| `docs/` · `site/` · `examples/` | 文档 / 站点 / 示例 |
 
-| Check | Result |
-|---|---:|
-| Phone install pass | 98.1% |
-| Remote sessions tested | 12 |
-| Regressions | 0 |
-| Android versions | 4 |
+## 常见问题
 
-> Self-measured; real-device results vary by ROM.
+**dsh-go 是什么？** — DeepSeek Harness 等 coding agent 的多端客户端：手机本机跑，也能遥控电脑。
 
-## FAQ
+**支持哪些平台？** — Android、iOS、HarmonyOS、Windows、macOS、Linux。
 
-**What is dsh-go?** — DeepSeek​ Harness in your pocket — runs on your phone, and remote-controls your PC
-**Do I need authorization?** — Only for environments you own or are authorized to test.
-**Is there a beta?** — Yes, free in the Telegram group.
+## 许可
 
-## License
-
-MIT License
+AGPL-3.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。

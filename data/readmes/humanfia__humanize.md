@@ -30,11 +30,11 @@ needs. It ships no flow of its own.
 
 ### Humanize Desktop
 
-Humanize Desktop is the page of `hmz web` in a window of its own. Download it from the
+Humanize Desktop is the page of `hmz-web` in a window of its own. Download it from the
 [latest release](https://github.com/humanfia/humanize/releases/latest):
 `humanize-<version>-macos-universal.dmg` on macOS, where you install Humanize CLI as below
-too, or `humanize-<version>-windows-x64-setup.exe` on Windows, where the app installs `hmz`
-itself, in WSL 2 (`wsl --install`).
+too, or `humanize-<version>-windows-x64-setup.exe` on Windows, where the app puts the daemon's
+programs in WSL 2 (`wsl --install`) itself, and you install Humanize CLI there as below.
 [Install and update](https://humanfia.ai/humanize/user/install) says how to open it the
 first time.
 
@@ -47,66 +47,61 @@ CLI you are signed in to, such as Claude Code or Codex.
 uv tool install --python '>=3.13' hmz
 ```
 
-The first command that needs the daemon fetches it, `hmz-daemon`, with `coganchor`, which runs
-the agents: about 49 MB, from the GitHub release of the same version. They are ready-made
-programs for Linux on x86-64 and ARM64, and for macOS 11 or later on Apple silicon and Intel.
+The first command that needs the daemon fetches it, `hmz-daemon`, with `hmz-connector`, which
+carries clients to it from other machines, and `coganchor`, which runs the agents, from the GitHub
+release of the same version. They are ready-made programs for Linux on x86-64 and ARM64, and for
+macOS 11 or later on Apple silicon and Intel.
 `hmz update --programs` fetches them ahead of time, and
 [the daemon's programs](https://humanfia.ai/humanize/user/install#programs) says how to put them
 on a machine that cannot reach GitHub.
 
-The default `hmz` install includes the command line and the Python SDK. Install optional extras
-for interfaces or Python-packaged agent backends:
-
-- Interfaces: `[tui]` for the terminal interface, `[web]` for the browser page server.
-- Agent backends: `[dsh]` for DeepSeek Harness, `[kimi]` for Kimi Code, `[litellm]` for litellm.
-- `[all]` for every extra above.
+`hmz` is the command line, the terminal interface and the Python SDK. The browser interface is a
+program of its own, `hmz-web`, which needs no `hmz`:
 
 ```sh
-uv tool install --python '>=3.13' 'hmz[tui,web]'
-uv tool install --python '>=3.13' 'hmz[all]'
+uv tool install --python '>=3.13' hmz-web
+```
+
+Install its `[tui]` extra for syntax highlighting where the terminal interface edits a file:
+
+```sh
+uv tool install --python '>=3.13' 'hmz[tui]'
 ```
 
 `hmz update` moves it to the newest release, with that release's programs, keeping the extras it
 was installed with.
-Running a plugin command whose extra is not installed exits with status `4` and prints the
-install hint.
-
-Humanize Desktop on macOS, SSH and WSL routes to a machine, and TCP and P2P listeners also need
-the separate `hmz-connector` program there, from the same
-[release](https://github.com/humanfia/humanize/releases/latest):
-[Install the connector](https://humanfia.ai/humanize/user/install#install-the-connector).
 
 Or run it without installing, from a copy uv caches -- `@latest` asks for the newest release:
 
 ```sh
 uvx --python '>=3.13' hmz@latest version
-uvx --python '>=3.13' --from 'hmz[web]' hmz web
+uvx --python '>=3.13' hmz-web@latest
 ```
 
 ## Usage
 
-Run `hmz` with no arguments for the command and installed-plugin overview, `hmz version` for
-versions, and `hmz doctor` to check this machine's setup.
+Run `hmz` with no arguments for the commands there are, `hmz version` for versions, and
+`hmz doctor` to check this machine's setup.
 
-Open the terminal interface in a repository (with `hmz[tui]`), on a chat with your coding agent;
+Open the terminal interface in a repository, on a chat with your coding agent;
 `$<flow>` or `/flow <flow> <task>` starts a flow from there, and `/chat` comes back to the chat:
 
 ```sh
 hmz tui
 ```
 
-Or open every epic on this machine in a browser (with `hmz[web]`):
+Or open every epic on this machine in a browser, with `hmz-web` installed:
 
 ```sh
-hmz web
+hmz-web
 ```
 
 Or keep the daemon running, with listeners for your other machines, in the foreground or as a
 login service:
 
 ```sh
-hmz serve
-hmz service install
+hmz-daemon serve
+hmz-daemon service install
 ```
 
 Ask another machine's daemon instead of this one's with `-t` / `--target`:

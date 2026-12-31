@@ -2,13 +2,15 @@
 
 > Agnes AI，让世界级 AI 属于每一个人。
 >
-> **当前 Skill 版本：v1.3.20**（2026-12-30 更新）
+> **当前 Skill 版本：v1.3.21**（2026-12-31 更新）
 
 本仓库是 Agnes AI API 的**非官方帮助资源集合**，包含完整 API 文档与通用支持 Skill，帮助开发者快速接入 Agnes AI 全模态 API（文本、图像、视频）。
 
 ---
 
 ## 📢 重要公告
+
+**🆕 Agnes 3.1 Flash / 3.1 Pro 灰度上线 + agnes-3.0-pro 闲时七折延长至 2027-01-31（2026-12-31 巡检发现）**：官方国际站 [定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing)、[Agnes 3.1 Flash](https://www.agnes-ai.com/zh-Hans/docs/agnes-31-flash)、[Agnes 3.1 Pro](https://www.agnes-ai.com/zh-Hans/docs/agnes-31-pro)、[订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan) 及国内站对应页面新增两款 3.1 文本模型，两站 live 一致；状态均为**「灰度上线」**，面向符合条件的账户逐步开放，调用前须在控制台或查询 `GET /v1/models` 确认可用。**`agnes-3.1-flash`**（高效率 Agent / 长程 3D 编程）：1M 上下文（1,048,576）/ 65,536 输出、三端点、文本+图像+视频画面输入、Thinking、Reasoning Effort `none`/`low`/`high`/`xhigh`，刊例价缓存 `$0.0025/M`（普通输入 5%）/ 输入 `$0.05/M` / 输出 `$0.20/M`，**符合条件的默认用户三项体验价均 `$0`**（国内站 ¥0.015 / ¥0.30 / ¥1.20，体验价 ¥0）。**`agnes-3.1-pro`**（复杂任务 Agent / 专业办公 / 科学推理）：1M 上下文（1,000,000）/ 65,536 输出、三端点、文本+图像+视频画面输入、Thinking、Reasoning Effort `low`/`medium`/`xhigh`，刊例价缓存 `$0.003/M`（普通输入 2%）/ 输入 `$0.15/M` / 输出 `$0.60/M`，**无免费体验价**（国内站 ¥0.02 / ¥1.00 / ¥4.00）。同时，`agnes-3.0-pro` 闲时七折有效期由 2026-12-31 23:59:59 **延长至 2027-01-31 23:59:59（UTC+8）**，时段、系数 0.7、闲时单价（`$0.07` / `$0.007` / `$0.21`，国内站 ¥0.49 / ¥0.049 / ¥1.40）与 Agent Plan 叠加规则均不变。其余模型集合、既有 USD/¥ 价格、Agent Plan 文本 RPM 120/200/400/1000、套餐价格与 Credits、图片/视频 RPM、模型折扣、5 小时窗口限时取消与扣款顺序、积分包、6,600 Credits=$1、Token Plan 老用户保留、免费/企业 RPM 动态调整、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费与实名认证均无变化。Skill 版本更新至 **v1.3.21**。
 
 **🚀 Agent Plan 文本 RPM 提升至 120 / 200 / 400 / 1000（2026-12-30 巡检发现）**：官方 [国际站订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan) 与 [国内站订阅计划页](https://www.agnes-ai.cn/zh-Hans/docs/tokenplan) 的「套餐与价格」四档月付 / 年付卡片及「Agent Plan RPM」表均已将文本模型 RPM 由此前的 `Lite 60 / Plus 100 / Pro 200 / Max 500` 提升为 **`Lite 120 / Plus 200 / Pro 400 / Max 1000`**（约翻倍），两站 live 一致；套餐价格、Credits、图片 RPM（1K 60/80/100/150、2K 40/60/80/100、3K/4K 1/1/2/2）、视频 RPM（2/2/3/5）、模型折扣、5 小时窗口限额限时取消与扣款顺序、加购积分包、6,600 Credits = $1 换算基准、Token Plan 与免费/企业 RPM 动态调整，以及模型集合、价格、闲时七折、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费均无变化。Skill 版本更新至 **v1.3.20**。
 
@@ -18,7 +20,7 @@
 
 **🎬 Agnes Video 3.0 Preview 已上线（国际站 · 2026-12-08 巡检发现 · 历史留存）**：官方[国际站定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing)、[独立文档页](https://www.agnes-ai.com/zh-Hans/docs/agnes-video-30-preview) 与[订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan)已由 12-07 的「待上线、刊例价与接口待公布」更新为「**已在国际站上线，优先在 Agent Plan 中开放体验**」并公布完整接口与计费规则；国内站[定价页](https://www.agnes-ai.cn/zh-Hans/docs/pricing)、[独立文档页](https://www.agnes-ai.cn/zh-Hans/docs/agnes-video-30-preview)与[订阅计划页](https://www.agnes-ai.cn/zh-Hans/docs/tokenplan)同步公布人民币刊例价与接口说明（两站 live 一致）。模型 ID **`agnes-video-3.0-preview`**，仅文生视频（`mode: "text"`），分辨率 480P / 720P / 1080P（**该三档口径已于 2026-12-10 订正为仅 1080P，见上方最新公告**）；刊例价国际站三档均 **$0.08/秒**（5 秒 $0.40）、国内站均 **¥0.50/秒**（5 秒 ¥2.50）。创建任务 `POST /v1/videos`，查询任务 `GET /agnesapi?video_id=<ID>&model_name=agnes-video-3.0-preview`（**不含 `/v1` 前缀**，用 `video_id` 不用 `task_id`）；可选参数 `seconds` / `size` / `aspect_ratio` / `seed` / `n`，完成响应顶层 `url` 为视频地址；官方建议单次查询超时 180 秒、间隔 10 秒、整体轮询 3,600 秒，可按需延长，超时/429 时继续查同一 `video_id` 以免重复扣费。Agent Plan 按刊例价折算 Credits，实际权限与扣费以控制台为准。其余模型集合、文本/图片价格、RPM、订阅计划、折扣与换算基准无变化。Skill 版本更新至 **v1.3.17**。
 
-**🌙 agnes-3.0-pro 闲时优惠 + agnes-2.5-flash 已从定价页移除（2026-12-03 巡检发现）**：官方[国际站定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing)、[3.0 Pro 文档](https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro)、[订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan)及国内站对应页面新增 **`agnes-3.0-pro` 限时闲时七折**：**2026-12-03 起至 2026-12-31 23:59:59（UTC+8）**，周一至周五 **21:00～次日 09:00**、周六日全天，刊例价 ×0.7（输入缓存未命中 $0.07/M、缓存命中 $0.007/M、输出 $0.21/M；国内站 ¥0.49 / ¥0.049 / ¥1.40）；Agent Plan 可叠加套餐折扣：`Credits = 刊例价对应 Credits × 套餐折扣系数 × 0.7`，非优惠时段与活动结束后恢复常规计费。同时，官方定价页文本模型表**已移除 `agnes-2.5-flash`**，其独立文档页 `agnes-25-flash` 现 **301 跳转至 `agnes-30-flash`**，结合 11-21 下线公告与 11-30 下线日按**已下线**处理，统一迁移至 `agnes-3.0-flash`（部分 CDN 缓存仍显示旧「计划于 2026-11-30 下线」，以 live 为准）。其余模型集合、刊例价、RPM、套餐档位、积分包与换算基准无变化。Skill 版本更新至 **v1.3.15**。
+**🌙 agnes-3.0-pro 闲时优惠 + agnes-2.5-flash 已从定价页移除（2026-12-03 巡检发现 · 闲时优惠已于 2026-12-31 延长至 2027-01-31）**：官方[国际站定价页](https://www.agnes-ai.com/zh-Hans/docs/pricing)、[3.0 Pro 文档](https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro)、[订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan)及国内站对应页面新增 **`agnes-3.0-pro` 限时闲时七折**：**2026-12-03 起生效，原至 2026-12-31 23:59:59，2026-12-31 官方延长至 2027-01-31 23:59:59（UTC+8）**，周一至周五 **21:00～次日 09:00**、周六日全天，刊例价 ×0.7（输入缓存未命中 $0.07/M、缓存命中 $0.007/M、输出 $0.21/M；国内站 ¥0.49 / ¥0.049 / ¥1.40）；Agent Plan 可叠加套餐折扣：`Credits = 刊例价对应 Credits × 套餐折扣系数 × 0.7`，非优惠时段与活动结束后恢复常规计费。同时，官方定价页文本模型表**已移除 `agnes-2.5-flash`**，其独立文档页 `agnes-25-flash` 现 **301 跳转至 `agnes-30-flash`**，结合 11-21 下线公告与 11-30 下线日按**已下线**处理，统一迁移至 `agnes-3.0-flash`（部分 CDN 缓存仍显示旧「计划于 2026-11-30 下线」，以 live 为准）。其余模型集合、刊例价、RPM、套餐档位、积分包与换算基准无变化。Skill 版本更新至 **v1.3.15**。
 
 **⏸️ Agent Plan 5 小时窗口限额限时取消（2026-11-30 巡检发现）**：官方[国际站订阅计划页](https://www.agnes-ai.com/zh-Hans/docs/tokenplan)与[国内站](https://www.agnes-ai.cn/zh-Hans/docs/tokenplan)现均以加粗提示「**Agent Plan 5 小时窗口限额限时取消，恢复时间以公告为准。活动期间按套餐剩余 Credits 使用，不受原 5 小时窗口额度限制；套餐总额度、有效期、模型折扣及 RPM 限制保持不变**」，四档套餐卡片均标注「5 小时限额限时取消」，并新增「5 小时窗口限时取消与扣款顺序」小节。扣款顺序：① 套餐剩余 Credits → ② 加购积分包 → ③ 余额不足时补充额度；仅取消窗口限额，不增加 Credits 总量、不补回已消耗额度，不影响 Token Plan 配额规则。此前本地口径「受每 5 小时窗口限额约束」与官方现行口径相反，已订正；套餐价格 / 折扣 / 积分包 / 6,600 Credits=$1 换算基准及模型集合、价格、RPM、下线日期均无变化。Skill 版本更新至 **v1.3.14**。
 
@@ -44,6 +46,8 @@
 
 | 模态 | 最新模型 | 状态 |
 |------|----------|------|
+| 文本 / Agent 编程（3.1 灰度） | `agnes-3.1-flash` | ✅ 符合条件的 default 用户三项体验价 $0 |
+| 文本 / 复杂 Agent（3.1 灰度） | `agnes-3.1-pro` | 💰 付费（无免费体验价） |
 | 文本 / Agent 编程 | `agnes-3.0-flash` | ✅ 免费 |
 | 图像生成 / 编辑 | `agnes-image-2.5-flash` | ✅ 免费 |
 | 视频生成 | `agnes-video-2.5-flash` | ✅ 免费（限时） |
@@ -184,6 +188,8 @@ Headers:
 | 官方文档（国际站） | https://www.agnes-ai.com/zh-Hans/docs/overview |
 | 官方文档（国内站） | https://www.agnes-ai.cn/zh-Hans/docs/overview |
 | 操作手册 | https://agnes-ai.com/doc/常用接入文档 |
+| 文本文档（3.1 Flash · 国际站） | https://www.agnes-ai.com/zh-Hans/docs/agnes-31-flash |
+| 文本文档（3.1 Pro · 国际站） | https://www.agnes-ai.com/zh-Hans/docs/agnes-31-pro |
 | 文本文档（3.0 Flash · 国际站） | https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash |
 | 文本文档（3.0 Flash · 国内站） | https://www.agnes-ai.cn/zh-Hans/docs/agnes-30-flash |
 | 图像文档（Image 2.5 Flash · 国际站） | https://www.agnes-ai.com/zh-Hans/docs/agnes-image-25-flash |
@@ -211,6 +217,7 @@ Headers:
 
 | 日期 | 更新内容 |
 |------|----------|
+| 2026-12-31 | **同步官方 Agnes 3.1 Flash / 3.1 Pro 灰度上线与 3.0 Pro 闲时七折延期**：国际站与国内站定价页及新增独立文档页 `agnes-31-flash` / `agnes-31-pro` 新增两款 3.1 文本模型，状态均为「灰度上线」（调用前查询 `GET /v1/models`）；`agnes-3.1-flash` 1M（1,048,576）/ 65,536 输出、三端点、文本+图像+视频画面、Thinking、Reasoning Effort `none`/`low`/`high`/`xhigh`，刊例价 $0.0025（普通输入 5%）/$0.05/$0.20 每百万 Token，符合条件的 default 用户三项体验价均 $0（国内站 ¥0.015/¥0.30/¥1.20）；`agnes-3.1-pro` 1M（1,000,000）/ 65,536 输出、三端点、文本+图像+视频画面、Thinking、Reasoning Effort `low`/`medium`/`xhigh`，刊例价 $0.003（普通输入 2%）/$0.15/$0.60，无免费体验价（国内站 ¥0.02/¥1.00/¥4.00）。`agnes-3.0-pro` 闲时七折有效期延长至 **2027-01-31 23:59:59（UTC+8）**，系数与单价不变。更新 SKILL.md 公告区/免费模型一览/模型选择表/第 4 章新增两小节、README 公告区与速览表、API 文档顶部说明与目录/新增 3.1 章节/第九章闲时优惠/第十章 10.7；四处版本更新至 **v1.3.21**。其余模型、价格、RPM、订阅、折扣、积分包、换算基准、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费均无变化 |
 | 2026-12-30 | **同步官方 Agent Plan 文本 RPM 提升至 120 / 200 / 400 / 1000**：国际站与国内站订阅计划页的「套餐与价格」四档月付 / 年付卡片及「Agent Plan RPM」表均已将文本 RPM 由 `Lite 60 / Plus 100 / Pro 200 / Max 500` 提升为 `Lite 120 / Plus 200 / Pro 400 / Max 1000`（约翻倍），两站 live 一致。更新 SKILL.md 公告区 / Agent Plan 要点 / 401 排查 / 429 速查表、README 公告区、API 文档顶部说明与 10.2 / 10.7；四处版本更新至 **v1.3.20**。套餐价格 / Credits / 图片与视频 RPM / 模型折扣 / 5 小时窗口限时取消与扣款顺序 / 积分包 / 换算基准，以及模型集合、USD/¥ 价格、闲时七折、2.5-flash 下线、Video 3.0 Preview 仅 1080P、AGH 计费均无变化 |
 | 2026-12-12 | **补录官方 Agnes Harness API（AGH）开放与独立计费**：官网订阅计划页 FAQ 由「后续规划、当前未开放」改为「控制台查看开通入口与可用状态」，定价页新增 AGH 计费章节，并上线 agh-overview / agh / agh-api / agh-billing 四个独立文档页（国际站 + 国内站同步，页面内容日期 2026-12-10，晚于当日巡检）。沙箱 $0.10/小时（¥0.70/小时，分钟级、最低 1 分钟）、工具调用 $0.01/次（¥0.07/次，当前限免、成功计费）、模型 Token 按所选模型计费，三者分开核算；控制台开启、专用 `agh_sk_` Key、连接发现 `POST /api/agh/connection`、双层鉴权与「关闭本地客户端不等于关闭云端沙箱」等要点一并写入 SKILL.md 公告区与第 4 章、API 文档新增独立章节、README 公告区；四处版本更新至 **v1.3.19**。其余模型、价格、RPM、订阅、折扣、闲时七折与 2.5-flash 下线状态无变化 |
 | 2026-12-10 | **订正官方 Agnes Video 3.0 Preview 分辨率为仅 1080P 单档**：国际站定价页 / 独立文档页与国内站对应页面当前均只列 `1080P`（定价页刊例价表仅 `1080P $0.08/秒` 一行、文档页概述「分辨率支持 1080P」、`size` 参数仅 `"1080P"`；国内站 ¥0.50/秒），两站 live 一致。本地此前记录的 480P/720P/1080P 三档口径作废；价格、接口、轮询建议与其余模型集合、价格、RPM、订阅、折扣，以及 3.0-pro 闲时七折、2.5-flash 下线状态均无变化。更新 SKILL.md 公告区/免费模型表/状态更新/第 4 章视频小节、README 公告区、API 文档顶部通知与视频章节；四处版本更新至 **v1.3.18** |

@@ -53,14 +53,16 @@ ling
 ## What it looks after
 
 You talk to **Ling**, by typing or aloud. She remembers what you tell her and
-does the work, on your Mac and your iPhone. **Yinyue**, a fox spirit you meet
+does the work, on your Mac and your iPhone. With your hands busy, ask her to
+play a song, open an app or press a button on its page; when a longer job ends,
+she tells you how it went. **Yinyue**, a fox spirit you meet
 in the story, keeps you company after that.
 
 - **Health** — reads Apple Health on your iPhone, compares you with your own usual, and tells you what changed. Wellness only.
 - **Music · DJ** — name a mood or a song. Your music from the Mac plays on the phone, offline, with lyrics and karaoke.
-- **Languages · Lingyu** — practise English or Chinese by talking with Ling. After class a card shows what you said and a better way to say it. On the Mac today; on the iPhone with version 3.2.
-- **Money · CFO** — give it a bank or card statement (CSV or PDF), no bank login. The file stays on your device; the AI reads totals and the transactions it needs, account numbers removed.
-- **Play · Lingjing (灵境)** — a cultivation story you play: ink-wash scenes, small games, card duels. In beta.
+- **Languages · Lingyu** — practise English or Chinese by talking with Ling. After class a card shows what you said and a better way to say it. On the Mac, and on the iPhone from version 3.3.
+- **Money · CFO** — give it a bank or card statement (CSV or PDF), no bank login. The file stays on your device; the AI reads totals and the transactions it needs (date, merchant, amount), with account numbers removed.
+- **Play · Lingjing (灵境)** — a cultivation story you play: ink-wash scenes, small games, a herb field, card duels. In beta.
 - **Your devices · Shifu** — finds what fills your phone or Mac. It recommends; you confirm before anything is deleted.
 - **Memory** — one memory for all of them, kept on your own devices. Read it, change it or delete it at any time.
 
@@ -73,11 +75,10 @@ a local model or an API key. [What the plan adds](https://linggen.dev/docs/help/
 
 ## For developers: how it is built
 
-Skills, agents, missions — all files. New apps are a folder away. Browse community skills at [github.com/linggen/skills](https://github.com/linggen/skills).
+Skills, agents, missions — all files. A new app is a folder, written by you or installed from a GitHub repository. The engine in this repository is open source; Linggen's own apps are not, from version 3.3.
 
+- **The task wall** — one task list for every agent. Claude Code, Codex, Antigravity, Cursor and Linggen take tasks from the same board, one task one agent, and what needs you waits in its own lane. `/linggen:taskwall` makes a session its manager. [See it](https://linggen.dev/memory#task-wall).
 - **Memory** — cross-agent semantic memory, part of Linggen: the same store reachable from Linggen, Claude Code, or Codex through the [`linggen` plugin](plugins/linggen).
-- **Model sharing** — open a room and let friends use your models over P2P WebRTC. No keys for the consumer, no cloud middleman; the owner controls budget and tools.
-
 
 Architecturally, Linggen is **the root system for AI agents**. The core
 runtime manages agent processes, communication, and execution; everything
@@ -97,14 +98,14 @@ Apps drop into a folder and run.
 | Thread / Fork | Subagent delegation — concurrent child execution |
 | Syscall | Tool call — built-in tools are the kernel API |
 | Dynamic library | Skill — loaded at runtime, no code changes |
-| Cron job | Mission — scheduled agent / app / script |
-| Driver | Model provider — Ollama, Claude, GPT, Gemini, Bedrock |
+| Cron job | Mission — a scheduled agent run |
+| Driver | Model provider — Linggen Cloud, Claude, GPT, Gemini, Ollama and more |
 | Filesystem | Memory store — LanceDB, hosted by the engine |
 | Process privilege | Permission modes (chat / read / edit / admin) + path scoping |
-| Network share | Rooms — share models with peers over P2P WebRTC |
+| Network share | Rooms — share models with peers over WebRTC (off by default) |
 
 Full table and design principles in [`doc/product-spec.md`](doc/product-spec.md);
-vision and roadmap in [`doc/insight.md`](doc/insight.md).
+why it exists in [`doc/insight.md`](doc/insight.md).
 
 ---
 
@@ -129,12 +130,15 @@ agent / app / script) follow the same drop-in pattern. Skills use the open
 [Agent Skills](https://agentskills.io) standard and work in Claude Code
 and Codex too.
 
+An app is a skill with a page and tools of its own. [`examples/plants`](examples/)
+is a whole one in three files: copy it and make it yours.
+
 ---
 
 ## Where Linggen sits
 
-- **Local-first.** Runtime, data, and inference (when you pick local models) live on your machine. Cloud is opt-in via your own API keys.
-- **Model-agnostic.** Any model — Ollama, Claude, GPT, Gemini, DeepSeek, Groq, OpenRouter. Routing policies (`local-first`, `cloud-first`, custom) decide which model handles each request.
+- **Local-first.** The runtime and your data live on your machine, and so does the model when you pick a local one. With a cloud model, what the answer needs goes to that model.
+- **Model-agnostic.** Any model — Ollama, Claude, GPT, Gemini, DeepSeek, Groq, OpenRouter or Linggen Cloud. You choose the default and what to fall back to.
 - **P2P, not centralized.** Remote access and model sharing flow over WebRTC data channels. `linggen.dev` acts as a signaling relay; it does not see chat content.
 - **Skills as the contract.** Apps follow the open Agent Skills standard.
 
@@ -153,7 +157,7 @@ your machine; no VPN, no port forwarding.
 ## Hand work to Linggen from Claude Code or Codex (MCP)
 
 The daemon is one MCP server at `http://127.0.0.1:9527/mcp`, with the
-tools listed in `doc/mcp-spec.md`: memory, agents, browser, apps and notes. Its `agent_run`
+tools listed in `doc/mcp-spec.md`: memory, agents, browser and apps. Its `agent_run`
 tool lets another agent hand a task to a local Linggen agent:
 
 - **A different model does the work.** The Linggen agent runs on whatever you
@@ -213,7 +217,7 @@ Any other MCP client just points at the endpoint. Details in
 
 - [Design docs](doc/) — architecture, specs, internals
 - [Product spec](doc/product-spec.md) — system definition + design principles
-- [Insight](doc/insight.md) — vision, roadmap, problems Linggen solves
+- [Insight](doc/insight.md) — why Linggen exists, the problems it solves
 - [Skill spec](doc/skill-spec.md) — how to write skills
 - [Help](https://linggen.dev/docs/help/start) — for people who use Linggen
 - [Full docs](https://linggen.dev/docs) — guides and reference
@@ -226,4 +230,4 @@ Any other MCP client just points at the endpoint. Details in
 
 ## License
 
-Apache 2.0 — engine and bundled skills. Branded apps shipped from [linggen-releases](https://github.com/linggen/linggen-releases) ship under their own terms.
+Apache 2.0 — the engine. Linggen's own apps (Lingjing, DJ, CFO and the others) and the branded apps shipped from [linggen-releases](https://github.com/linggen/linggen-releases) ship under their own terms.

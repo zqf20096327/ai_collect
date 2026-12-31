@@ -9,6 +9,7 @@
   <a href="https://pypi.org/project/contextanvil/"><img src="https://img.shields.io/pypi/v/contextanvil?style=flat-square&color=ff8a3d" alt="Version on PyPI"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-ff8a3d?style=flat-square" alt="Python 3.11 or newer">
   <a href="https://github.com/binaryCoder-101/contextanvil/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff8a3d?style=flat-square" alt="MIT license"></a>
+  <a href="https://binarycoder-101.github.io/contextanvil/"><img src="https://img.shields.io/badge/docs-online-ff8a3d?style=flat-square" alt="Documentation"></a>
   <img src="https://img.shields.io/badge/status-alpha-9aa5b1?style=flat-square" alt="Status: alpha">
 </p>
 
@@ -16,7 +17,7 @@ ContextAnvil is an open-source Python library that builds the prompt for your LL
 
 **No black box.** Every build comes with a report that lists each item, its score, and why it was kept, cut or dropped. It runs on your own computer and calls no language model by default. You send the finished prompt to any model you like: GPT, Claude, Gemini or one on your own computer.
 
-[Try it live](https://contextanvil.vercel.app/playground) · [Quickstart](#quickstart) · [Docs](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/index.md) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Integrations](#integrations) · [Design decisions](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/decisions.md)
+[Try it live](https://contextanvil.vercel.app/playground) · [Quickstart](#quickstart) · [Docs](https://binarycoder-101.github.io/contextanvil/) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Integrations](#integrations) · [Design decisions](https://binarycoder-101.github.io/contextanvil/decisions/)
 
 <p><img src="https://raw.githubusercontent.com/binaryCoder-101/contextanvil/main/docs/assets/demo.webp" alt="A prompt of 6,866 tokens is pressed to a budget of 2,000, then 4,000, then 1,000 tokens. Below, the model's answers with ContextAnvil, top-k search and cutting off." width="100%"></p>
 
@@ -83,7 +84,10 @@ play_music                   tools    dropped     0.00         27->0  low releva
 Then send it with the client you already use. `result.messages` and `result.tools` are in OpenAI's chat format:
 
 ```python
-client.chat.completions.create(model="gpt-4o-mini", messages=result.messages, tools=result.tools)
+request = {"model": "gpt-4o-mini", "messages": result.messages}
+if result.tools:  # OpenAI refuses an empty list
+    request["tools"] = result.tools
+client.chat.completions.create(**request)
 ```
 
 The model is only an example. For Claude, Gemini, local models and others, the [LiteLLM helper](#integrations) builds the prompt and sends it in one step.
@@ -95,7 +99,7 @@ More in [examples/](https://github.com/binaryCoder-101/contextanvil/tree/main/ex
 - **A budget that holds.** The finished prompt is counted as a whole. It stays within your number, or you get a clear error. (For Claude and GPT-6 the count is an estimate, see [limits](#limits).)
 - **A reason for every item.** Kept, shortened or dropped, with its score, its size and why.
 - **Same input, same prompt.** Identical to the last byte, so tests stay stable.
-- **Fast without a model.** The default setup adds [9 to 19 ms](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/benchmarks.md) for 50 documents, 80 tools and 40 messages.
+- **Fast without a model.** The default setup adds [9 to 19 ms](https://binarycoder-101.github.io/contextanvil/benchmarks/) for 50 documents, 80 tools and 40 messages.
 - **Kind to prompt caches.** Parts that rarely change come first, so providers can reuse them.
 - **Upgrades when you want them.** Embeddings, a reranker, LLMLingua and chat summaries are off by default, have a time limit, and fall back to the simple method if they fail. Optional [routing](https://github.com/binaryCoder-101/contextanvil/blob/main/examples/05_routing.py) gives small questions a small prompt.
 
@@ -136,7 +140,7 @@ Right answers, with the average prompt size in tokens in brackets.
 
 </details>
 
-The [full report](https://github.com/binaryCoder-101/contextanvil/blob/main/benchmarks/results/REPORT.md) covers budgets from 2,000 to 32,000 tokens, and every single answer is stored [next to it](https://github.com/binaryCoder-101/contextanvil/tree/main/benchmarks/results). You can [run it all yourself](https://github.com/binaryCoder-101/contextanvil/blob/main/benchmarks/README.md).
+[All results explained](https://binarycoder-101.github.io/contextanvil/benchmarks/): budgets from 2,000 to 32,000 tokens, what each part adds, and how it was measured. Every single answer is [stored here](https://github.com/binaryCoder-101/contextanvil/tree/main/benchmarks/results). You can [run it all yourself](https://github.com/binaryCoder-101/contextanvil/blob/main/benchmarks/README.md).
 
 ## Integrations
 
@@ -163,9 +167,9 @@ graph.add_node("context", context_node(assembler, system="You are ...", tools=to
 python -m contextanvil.proxy --config contextanvil.yaml --port 8787
 ```
 
-**Your monitoring** (extra `otel`): every build as an [OpenTelemetry trace](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/tracing.md), for example in Langfuse.
+**Your monitoring** (extra `otel`): every build as an [OpenTelemetry trace](https://binarycoder-101.github.io/contextanvil/tracing/), for example in Langfuse.
 
-Extras go in square brackets: `pip install "contextanvil[llm]"`. The details are in [integrations](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/integrations.md) and [proxy](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/proxy.md).
+Extras go in square brackets: `pip install "contextanvil[llm]"`. The details are in [integrations](https://binarycoder-101.github.io/contextanvil/integrations/) and [proxy](https://binarycoder-101.github.io/contextanvil/proxy/).
 
 ## Configuration
 
@@ -186,7 +190,7 @@ scoring:
   tools_always_include: [search_help]
 ```
 
-All settings with their defaults are in [configuration](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/configuration.md). The other pages, from a longer quickstart to the API, are listed in the [documentation](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/index.md).
+All settings with their defaults are in [configuration](https://binarycoder-101.github.io/contextanvil/configuration/). The other pages, from a longer quickstart to the API, are listed in the [documentation](https://binarycoder-101.github.io/contextanvil/).
 
 ## Playground
 
@@ -195,30 +199,42 @@ All settings with their defaults are in [configuration](https://github.com/binar
 ```bash
 git clone https://github.com/binaryCoder-101/contextanvil && cd contextanvil
 (cd demo/web && npm ci)    # once: installs the website's packages
-make demo-web              # the website, on http://localhost:3000
+make demo-web              # the website, on http://localhost:3000 (or: cd demo/web && npm run dev)
 ```
 
 It needs no server and no API key, because the results for the built-in prompts are stored. To paste a prompt of your own and ask a model live, run its [backend](https://github.com/binaryCoder-101/contextanvil/blob/main/demo/api/README.md) too; the [website's page](https://github.com/binaryCoder-101/contextanvil/blob/main/demo/web/README.md#with-the-demo-api) says how.
 
-## Design decisions, measured
+## Design decisions and what I learned
 
-- **Greedy knapsack instead of a perfect one.** Choosing what goes into the prompt is a [knapsack problem](https://en.wikipedia.org/wiki/Knapsack_problem): get the most value into limited space. Finding the very best mix gets slow for large prompts, so ContextAnvil is greedy: best value per token first, plus three corrections. Compared with an exact solver on about 8,800 random small prompts, it reached 99.9% of the best value on average and never less than 87%. A targeted search for bad cases did find rare ones at 75%.
-- **Word matching holds up.** In these benchmarks, embeddings, a reranker, LLMLingua and chat summaries were all [level with plain BM25 or worse](https://github.com/binaryCoder-101/contextanvil/blob/main/benchmarks/results/ablations/REPORT.md), and slower. That is why they are off by default.
-- **Scoring the tools is what counts.** With 2,000 tokens it is the difference between 94% and 29% right answers.
-- **The best document goes first.** An earlier version put the best ones at the start and the end. Best-first got 64% instead of 59%, with the same documents and 4,000 tokens.
-- **Free space stays free.** An item with a score of 0 is dropped even if there is room for it.
+- **Greedy instead of perfect.** Finding the very best mix gets slow for large prompts, so ContextAnvil takes the best value per token first. My first version of that could go badly wrong: on some random prompts it reached only 5% of the best value. With three corrections it reaches 99.9% on average, compared with an exact solver on about 8,800 random small prompts, and never less than 87%. A targeted search still finds rare cases at 75%.
+- **Choosing the tools matters most.** I switched off one part at a time. Without scores for the tools, right answers on the tool questions fell from 94% to 29%.
+- **The extra models didn't help here.** I added embeddings, a reranker, LLMLingua and chat summaries. None beat plain word matching (BM25), and all of them are slower. So they are off by default.
+- **Shortening made no clear difference.** With and without it, the scores are at most 3 points apart, which is noise.
+- **A summary can lose the one fact you need.** With 1,000 tokens per prompt, chat summaries cost 14 of 100 right answers.
+- **The best document goes first.** I had put the best ones at the start and the end, because models are said to overlook the middle. Best-first got 64% instead of 59%, with the same documents and 4,000 tokens.
+- **Look at the prompt before blaming the method.** I first explained those lost answers with documents that were left out. They were all in the prompt, only in a worse order.
 
-All decisions, with the alternatives that lost, are in [docs/decisions.md](https://github.com/binaryCoder-101/contextanvil/blob/main/docs/decisions.md).
+All of this is one small model on a few hundred questions. The [benchmark page](https://binarycoder-101.github.io/contextanvil/benchmarks/#what-each-part-adds) has the numbers, the [launch post](https://binarycoder-101.github.io/contextanvil/blog/launch/) tells the whole story, and [design decisions](https://binarycoder-101.github.io/contextanvil/decisions/) lists every choice with the alternatives that lost.
 
 ## Limits
 
 - **Alpha.** Names and defaults can still change.
 - **Exact counts only where the tokenizer is public**: OpenAI's models up to GPT-5, and Hugging Face models (`hf:<name>`, extra `hf`). For Claude, GPT-6 and others the size is estimated from the length of the text. The estimate can be too low, above all for Chinese or long numbers, so leave some room. The report warns you.
 - **The default scoring compares words.** It doesn't work for languages without spaces, such as Chinese. Use embeddings with a model for that language there.
+- **Many small things can push out one big one.** The value of an item doesn't depend on its size, so a crowd of short, slightly useful messages can win against one long, very useful tool. If your app can't do without its tools, set a minimum for them (`tools: {min: 500}`).
 - **Tool results are kept whole or dropped**, never shortened.
 - **A very small budget is still too small**, as the 1,000-token round in the demo shows.
 
-Next up: a documentation site.
+## Roadmap
+
+Ideas for later versions, in no fixed order:
+
+- A fairer choice between many small items and one big one
+- Shorter versions of long tool results
+- Benchmarks with a second model, follow-up questions and agents that work in several steps
+- Your own prompt in the playground, with the library running inside your browser
+
+If something else would help you more, [open an issue](https://github.com/binaryCoder-101/contextanvil/issues).
 
 ## Development
 
@@ -229,6 +245,8 @@ make test          # all tests, offline and free
 make bench-fake    # the whole benchmark with a stand-in model, free
 make bench         # the real one: calls a paid model, shows the price and asks first
 ```
+
+No `make` on your computer? The commands behind these names are in the [Makefile](https://github.com/binaryCoder-101/contextanvil/blob/main/Makefile).
 
 Issues and PRs welcome.
 

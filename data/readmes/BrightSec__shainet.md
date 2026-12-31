@@ -150,7 +150,14 @@ net.use_kv_cache = true
 tokenizer = SHAInet::GGUF.extract_tokenizer("qwen3.5:27b")
 ```
 
-The loader sums the real GGUF tensor sizes, measures free VRAM, and places as many
+**CPU only:** Build without `-Denable_cuda`, for example
+`crystal build --release examples/agent.cr -o agent`. Qwen3.5 and Qwen4 GGUF
+inference uses native Crystal kernels; no CUDA toolkit, OpenMP runtime or
+separate CPU kernel library is required. Set `OMP_NUM_THREADS` to cap CPU
+workers. The KV cache uses FP32, and MTP and DFlash2 drafting are disabled.
+Use `SHAINET_MAX_CONTEXT` to limit cache memory.
+
+With CUDA, the loader sums the real GGUF tensor sizes, measures free VRAM, and places as many
 layers on the card as fit, leaving the rest resident in host RAM. On a 16 GB card a
 27B Q4_K/Q6_K model places 52 of 64 layers plus `lm_head`.
 
@@ -179,6 +186,70 @@ For full fp32 determinism SHAInet sets `CUBLAS_PEDANTIC_MATH` on its cuBLAS
 handles, so TF32 tensor cores are not used for SGEMM and `NVIDIA_TF32_OVERRIDE=0`
 is not required. Set `SHAINET_CUBLAS_TF32=1` to allow TF32 back.
 
+### NVIDIA Nemotron Labs Dory2.0 4B (GGUF `dory2`)
+
+`HFLoader.load` accepts the official [NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF)
+and [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)
+GGUF files. Both use native CPU inference and memory-mapped weights by
+default. No separate model runtime or conversion is needed.
+
+```sh
+crystal build --release examples/openai_server.cr -o openai_server
+SHAINET_DORY_LOOPS=2 SHAINET_DORY_KV=last_loop SHAINET_DORY_KV_DTYPE=q8 \
+  SHAINET_SERVER_CONTEXT=8192 ./openai_server /path/to/Dory2.0-4B-NVFP4.gguf
+```
+
+The settings below are read at load time. The examples use the embedded
+tokenizer. The server accepts `chat_template_kwargs.enable_thinking: false`
+for a direct answer; this does not change the number of recurrent passes.
+
+| Setting | Values | Default |
+|---|---|---|
+| `SHAINET_DORY_LOOPS` | `1` through `4` | GGUF `dory2.num_loops` (4) |
+| `SHAINET_DORY_KV` | `per_loop` or `last_loop` | GGUF cache mode (`per_loop`) |
+| `SHAINET_DORY_KV_DTYPE` | `f32` or `q8` | `f32` |
+| `SHAINET_DORY_DEVICE` | `1` to use CUDA for cached inference | `0` |
+
+CPU projections, independent GDP groups and cached attention heads share a pool of workers.
+Set `OMP_NUM_THREADS` before starting the process; the count includes the
+calling thread. Start with one worker per physical core and compare with
+fewer workers on hybrid CPUs. `OMP_NUM_THREADS=1` runs serially. On supported
+x86-64 systems SHAInet detects AVX2 at runtime for NVFP4 decode, batched
+projections and Q8 value sums. Set `SHAINET_CPU_AVX2=0` to compare with the portable kernels.
+
+`last_loop` retains the final pass's keys and values for the next chunk or
+decode step. It reduces memory, not the number of attention passes.
+Each pass still has its own convolution and Gated DeltaProduct
+state. Compared with `per_loop`, outputs can change across chunk boundaries.
+Q8 uses one FP32 scale per key or value head per token and is lossy.
+At four loops the attention cache payload falls from 120 KiB/token (per-loop
+FP32) to 48 KiB/token (last-loop FP32) or 12.375 KiB/token (last-loop Q8).
+`net.dory.not_nil!.kv_bytes_per_token` excludes weights, recurrent state,
+allocator capacity, snapshots and temporary buffers. The 256K model limit
+is not a guarantee that a given context fits in RAM.
+
+For CUDA, rebuild both the kernels and the executable. For example:
+
+```sh
+./build_cuda_kernels.sh
+crystal build --release -Denable_cuda examples/openai_server.cr -o openai_server
+LD_LIBRARY_PATH=".:$LD_LIBRARY_PATH" SHAINET_DORY_DEVICE=1 \
+  SHAINET_DORY_LOOPS=2 SHAINET_DORY_KV=last_loop SHAINET_KV_DTYPE=f16 \
+  SHAINET_SERVER_CONTEXT=16384 ./openai_server /path/to/Dory2.0-4B-NVFP4.gguf
+```
+
+The CUDA path requires the packed projections, workspaces and KV cache
+to fit on one GPU. It decodes NVFP4 directly on the device, including on
+GPUs without FP4 tensor cores. Bulk prefill uses a shared 32 MiB unpack
+buffer and FP32 cuBLAS. Use `net.use_kv_cache = true` in library code.
+Device attention uses `SHAINET_KV_DTYPE`; unset the CPU-only
+`SHAINET_DORY_KV_DTYPE=q8` before enabling CUDA. An explicit CUDA request
+fails at load time if the required kernels are missing. Self-speculative
+decoding is not implemented.
+
+To run the optional checkpoint tests, set `DORY_BF16_GGUF` and/or
+`DORY_NVFP4_GGUF` to local files and run `crystal spec --release spec/gguf_spec.cr`.
+
 ### Qwen4-35B-A3B (GGUF `qwen4exp`)
 
 The same `HFLoader.load` call takes Qwen4-35B-A3B GGUFs, split files included (pass
@@ -189,7 +260,7 @@ greedy tokens, and llama.cpp's own chat template reproduced token for token.
 net = SHAInet::HFLoader.load("~/models/qwen4/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf")
 ```
 
-Everything except the routed experts goes to the GPU, about 2 GB. The experts
+With CUDA, everything except the routed experts goes to the GPU, about 2 GB. The experts
 (14.8 GB at IQ3_S) do not fit next to it on a 16 GB card. Instead, each layer gets
 a device cache over the mmap holding the same share of the free VRAM, about 190 of
 its 256 experts. A miss copies one expert (1-2 MB) and replaces the least recently
@@ -428,19 +499,55 @@ the model's `config.json`:
 ```crystal
 require "shainet"
 
-# Auto-detects the architecture (llama / mistral / qwen2 / qwen3 / qwen3_moe / qwen3_5)
+# Auto-detects the architecture from config.json.
 net = SHAInet::HFLoader.load("/path/to/model-dir")
 
 # Optionally quantize weights to int8 at load time (Q8):
 net = SHAInet::HFLoader.load("/path/to/model-dir", quantize: true, bits: 8)
 ```
 
-Supported architectures: **LLaMA, Mistral, Qwen2, Qwen3, Qwen3-MoE, Qwen3.5**.
+Supported architectures: **LLaMA, Mistral, Qwen2, Qwen3, Qwen3-MoE, Qwen3.5, Ouro, Huginn**.
 Supported tensor dtypes: F16, BF16, F32, F64.
 
 For a full chat loop (tokenizer, KV-cache decoding, sampling) see
 `examples/llama_chat.cr`; for a tool-using coding agent built on `Network#run`
 see `examples/agent.cr`.
+
+### Looped language models
+
+Load the Hugging Face SafeTensors directory, not a GGUF conversion. For
+[Ouro-1.4B](https://huggingface.co/ByteDance/Ouro-1.4B), for example:
+
+```crystal
+dir = "/path/to/Ouro-1.4B"
+net = SHAInet::HFLoader.load(dir, quantize: SHAInet::CUDA.fully_available?, bits: 8)
+net.use_kv_cache = true
+tok = SHAInet::BPETokenizer.from_hf(File.join(dir, "tokenizer.json"))
+ids = tok.encode("The capital of France is")
+scores = net.run(ids, return_matrix: true, stealth: true).as(SHAInet::SimpleMatrix)
+puts tok.decode([SHAInet::Sampler.greedy(scores)])
+```
+
+Ouro runs `total_ut_steps` passes. It applies RMSNorm after every pass and
+uses `early_exit_step` (zero-based) or `early_exit_threshold` to select the
+output per token. Selection does **not** skip computation: later passes still
+fill their own KV histories. [Huginn](https://huggingface.co/tomg-group-umd/huginn-0125)
+runs its prelude and coda once and reinjects the prelude through the adapter
+on each of `mean_recurrence` passes. Initial latents use position-seeded
+truncated normal samples for repeatable cache rewinds, not PyTorch's RNG.
+
+Weights are shared; KV is not. Ouro-1.4B has 24 physical layers and 96
+logical caches. At 8,192 tokens the caches alone need 12 GiB in CPU FP32,
+6 GiB in FP16 or 1.875 GiB in CUDA Q4. Huginn's 96-wide heads cannot use
+Q4 KV and fall back to FP16 when available. `net.recurrent_stack.not_nil!.kv_bytes_per_token`
+reports the cache payload per position. Set `SHAINET_MAX_CONTEXT` to limit
+the sequence length; `SHAINET_KV_MAX_CONTEXT` also reserves cache capacity.
+Use `net.clear_cache!` between independent sequences. The OpenAI server
+formats Ouro chat as ChatML and Huginn chat with its native headers and
+end-of-turn tokens. Neither gets a Qwen reasoning prompt. For Ouro-Thinking,
+keep `tokenizer_config.json` beside `tokenizer.json` and opt in with
+`chat_template_kwargs.enable_thinking: true` or a non-`none` reasoning effort.
+These templates do not give base checkpoints instruction or tool-use training.
 
 ### Text to speech (Qwen3-TTS)
 

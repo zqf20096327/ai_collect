@@ -141,6 +141,7 @@ This section covers data quality for large language model fine-tuning data.
 - [OpenAssistant](https://github.com/LAION-AI/Open-Assistant) - A project to create high-quality instruction-following data. (2022)
 - [Argilla](https://github.com/argilla-io/argilla) - An open-source data curation platform for LLMs. (2021)
 - [Adaption](https://docs.adaptionlabs.ai/adaptive-data/overview/) - A commercial platform that adapts and optimizes source data into model-ready fine-tuning datasets and compares quality signals for the source and adapted data. (2026)
+- [Inter-Annotator Agreement Calculator](https://groundsetdata.com/tools/inter-annotator-agreement-calculator) - A free browser calculator for percent agreement, Cohen's kappa, Fleiss' kappa and Krippendorff's alpha, with CSV or TSV file loading, result download and a shareable link.
 
 ### LLM Data Management
 
@@ -228,6 +229,7 @@ This section covers data quality for tabular data.
 - [RowVista](https://github.com/kkm6744/rowvista) - Checks successive CSV and TSV exports for missing keys, changed values and schema drift against configurable thresholds. (2026)
 - [Data Reconciliation Checker](https://metricoak.com/tools/data-reconciliation-checker) - A free browser tool that compares two CSV or JSON exports by key and separates missing rows, changed values and formatting-only differences, with no upload. (2026)
 - [shopify-csv-preflight](https://github.com/ww1049282751/shopify-csv-preflight) - Zero-dependency Node.js CLI preflight validator for Shopify and WooCommerce supplier CSVs with reproducible bad-CSV fixtures, catching Excel 1.23E+11 barcode truncation, stripped GS1 leading zeros, EU comma decimals, UTF-8 BOM/mojibake, and variant handle conflicts. (2026)
+- [FeedLatch](https://github.com/kinglongxxx/feedlatch) - Matches physical stock counts by SKU and location, distinguishes uncounted items from zeros and compares supplier CSV snapshots for stock and price changes. (2026)
 
 ## Time Series Data
 

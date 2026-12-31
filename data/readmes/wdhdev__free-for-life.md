@@ -81,6 +81,7 @@ A huge list of great stuff you can get for free!
 | [Free LLM API Hub](https://freellmapihub.com) | Open dataset (MIT) of free tiers and trial credits for LLM APIs, each entry dated and sourced to the provider's docs. Free JSON API with no key or account, plus CSV and llms.txt. |
 | [FreeFlarum](https://freeflarum.com) | FreeFlarum is a free Flarum hosting service that allows users to quickly create and manage Flarum-based forums without the need for technical expertise or server management. |
 | [FTL](https://ftl.holosol.xyz) | Real-time Solana LP firehose and DEX analytics REST API covering 37 Solana DEXs (`/api/feed` and `/api/tokens/hot`). Free public JSON endpoints with no API key, signup, or credit card required. |
+| [Hookdeck Inspect](https://inspect.hookdeck.com) | Free webhook tester with instant temporary HTTPS endpoints, request header and JSON payload inspection, and example payloads from 500+ platforms. No signup or credit card required. |
 | [ImmigrationHelp](https://immigrationhelp.fyi) | Directory of DOJ-authorized immigration legal providers by US city from EOIR public registers. Free REST API and MCP endpoint, no key. |
 | [IP.City](https://ip.city) | 100 free IP geo-location requests per day. |
 | [IPASIS](https://ipasis.com) | Real-time bot detection and fraud prevention API. Combines IP reputation, VPN/proxy/Tor detection, and email validation in a single API call. Free tier includes 1,000 requests/day with no credit card required. |
@@ -90,6 +91,7 @@ A huge list of great stuff you can get for free!
 | [localscreenshot](https://localscreenshot.com) | Screenshot and PDF rendering API for any public page, from 227 countries. Free plan with 50 credits every month, no card required. |
 | [logoapi.sh](https://logoapi.sh) | Company logo API: SVG logo by domain, with white, black, grey and dark variants. Free for 2M requests a month per site, no key or signup. |
 | [Mockae](https://mockae.com) | Fake REST API powered by Lua. |
+| [NetAPI](https://netapi.com) | Domain and IP data. A JSON API without a key checks a domain or IP against the compromised lists, returns Top 1M ranks and TLD stats, and searches newly registered domains. Domain and reverse IP lookups need a free account (50 a day). Also free compromised domain and IP blocklists and an MCP server. |
 | [Noms](https://noms.sh) | Nutrition data API for 3.7M foods and 298K brands across 230 countries, with barcode lookup and up to 177 nutrients per food. Free tier: 250 requests/day, no credit card. |
 | [OntarioNet CN Test](https://cntest.ontarionet.ca) | Check if a website is blocked in China by the Great Firewall. It identifies DNS pollution by comparing DNS results and ASN information detected by servers in China versus servers in the United States. |
 | [Onyxcine PDF](https://onyxcine.com/pdf) | Convert Markdown, HTML, URLs, or JSON templates (invoices, receipts, AI reports) into commercial PDFs and 1200x630 OG images via web UI, REST API, or MCP. Free tier includes 50 monthly renders with no Puppeteer or Chromium setup. |
@@ -320,6 +322,7 @@ A huge list of great stuff you can get for free!
 | [ArtboardLab](https://artboardlab.com) | Free browser-based design tools including an Adobe Illustrator `.ai` viewer and `.ai` to SVG, PNG and PDF converters, plus image compression and format conversion. Files are processed in the browser and never uploaded, and no account is needed. |
 | [BatchSet](https://batchset.com) | Bulk image converter that runs in the browser, so files are never uploaded. Converts JPG, PNG, WebP, AVIF, GIF, HEIC and TIFF to WebP, JPG or PNG, compresses to a target size in KB, resizes, crops and strips EXIF. No account for the first 1,000 conversions, unlimited with a free account. |
 | [BeginThings](https://beginthings.com) | 96+ free browser-based tools for developers and freelancers — JSON formatter, Base64 encoder, image compressor, QR code generator, regex tester, and more. No login required. |
+| [Bespoke Image Resizer](https://bespokewebdesigners.co.uk/image-resizer) | Free browser-based JPEG, PNG and WebP image resizer with proportional resizing, optional centre crop and adjustable JPEG/WebP quality. Images stay on the device; no account needed. |
 | [Calculora](https://calculora.net) | 405 free calculators and unit converters, no signup required. |
 | [Canva](https://canva.com) | Free online design tool to create visual content. |
 | [CodeMyUI](https://codemyui.com) | Handpicked collection of Web Design & UI Inspiration with Code Snippets. |
@@ -360,6 +363,7 @@ A huge list of great stuff you can get for free!
 | [Pic2Vector](https://pic2vector.com) | Free PNG, JPG and WebP to layered SVG converter. Images are traced locally in the browser with WebAssembly and never uploaded. No sign-up, no watermark. |
 | [SnapApp](https://snapapp.im) | Native macOS screenshot and snipping tool (free core editor for area capture, arrows, shapes, text and highlights with no account or cloud uploads) plus free browser-local screenshot markup, redaction, mockup and OCR utilities. |
 | [Tailwind Elements](https://tailwind-elements.com) | Free Bootstrap components recreated with Tailwind CSS, but with better design and more functionalities. |
+| [ThumbsPhoto](https://thumbsphoto.com) | Free photo tools in the browser: remove a background, compress, resize, crop, convert (including HEIC to JPG), upscale and more. Photos stay on your device. |
 | [tomai.uk](https://tomai.uk/en) | 109 free online tools (IP checks, temp mail, PDF/image/text utilities), no signup, in 11 languages. |
 | [ToolsDock Image Format Converter](https://toolsdock.online/en/tools/image-format-converter) | Free browser-based converter for JPEG, PNG and WebP that preserves pixel dimensions. Files are processed locally, and no account is required. |
 | [UI Gradients](https://uigradients.com) | A collection of beautiful gradients that can be used for UI backgrounds, buttons, and other design elements. |
@@ -675,10 +679,4 @@ A huge list of great stuff you can get for free!
 | Website | Description |
 |:-:|-|
 | [FreeSSL](https://www.freessl.org) | FreeSSL.org provides free SSL certificates for single domains, with a simple and quick verification process. |
-| [Google Trust Services](https://cloud.google.com/certificate-manager/docs/public-ca-tutorial) | Helping build a safer Internet by providing a transparent, trusted, and reliable Certificate Authority. |
-| [InfinityFree](https://dash.infinityfree.com/sslCertificates) | InfinityFree not only provides free hosting but also offers free SSL certificates with fast installation for your InfinityFree account. |
-| [Let's Encrypt](https://letsencrypt.org) | Let's Encrypt is a widely trusted and fully automated SSL certificate provider, offering free SSL certificates to secure your website. |
-| [SSL.com](https://ssl.com) | SSL.com offers free 90-day SSL certificates for single domains and provides various paid certificate options. |
-| [ZeroSSL](https://zerossl.com) | Provides account driven SSL management and monitoring, certificates are provisioned with a 90 day lifespan on the free tier. |
-
-⬆️ [**Back to Top**](#table-of-contents)
+| [Google Trust Services](https://cloud.google.com/certificate-manager/docs/public-ca-tutorial) | Helping build a safer Internet by providing a transpa

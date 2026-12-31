@@ -1,45 +1,74 @@
 <p align="center">
-  <a href="https://zeeekh35k.github.io/firecrawl/"><img src="https://github.com/zeeekh35k/firecrawl/raw/main/docs/assets/banner.svg" alt="Firecrawl" width="100%"></a>
+  <a href="https://zeeekh35k.github.io/firecrawl/"><img src="docs/assets/banner.svg" alt="firecrawl" width="100%"></a>
 </p>
 
-<p align="center"><a href="https://zeeekh35k.github.io/firecrawl/"><b>⬆ Essential Tutorial Docs</b></a></p>
+<p align="center"><a href="https://zeeekh35k.github.io/firecrawl/"><b>⬆ 使用文档 · Docs</b></a></p>
 
 <div align="center">
 
-# Firecrawl
+# firecrawl · 给 AI Agent 用的网页数据基础设施
 
-**Knowledge infrastructure for agents — turn web pages into clean Markdown**
+**Knowledge infrastructure for AI agents** — 把任意网页变成 LLM 能吃的内容：`scrape` / `crawl` / `map` / `search` / `extract` / `batch`，自托管 Docker 一键起，带 JS SDK / Python SDK / CLI。
 
-🔥 **The strongest firecrawl** — 100% self-tested · always-latest releases + free beta channel
-
-[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/zeeekh35k/firecrawl/releases)
-[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![Self-host](https://img.shields.io/badge/self--host-docker-2496ED)](SELF_HOST.md)
 [![keyword](https://img.shields.io/badge/keyword-firecrawl-7c3aed?style=flat-square)](https://github.com/zeeekh35k/firecrawl)
-[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
 
 </div>
 
 ---
 
-## What it is
+## 它是什么
 
+Firecrawl 是**给 AI Agent 用的网页数据基础设施**：把任何 URL / 站点抓成干净 Markdown / JSON，供 LLM 与 RAG 使用。
 
-To convert sprawling multi-page websites into clean training corpora and retrieval indexes, engineering teams deploy firecrawl as a programmable web-to-data ingestion engine. Recursive site traversal discovers nested routes even when sitemaps are absent; headless rendering resolves client-side single-page applications; and schema-driven extractors inside firecrawl emit sanitized Markdown or typed JSON objects ready for downstream vector pipelines.
+- **scrape**：单页 → Markdown / HTML / JSON
+- **crawl**：整站按规则爬（深度、路径、限流）
+- **map**：快速拿到一个站点的 URL 列表
+- **search**：搜索 + 抓取结果
+- **extract**：按 schema 结构化抽取
+- **batch**：批量任务
+- **多 SDK**：Python / JS / CLI
+- **自托管**：`docker compose` 起 Postgres + Redis + Playwright service + API
 
-## Quick start
+## 快速开始
 
 ```bash
 git clone https://github.com/zeeekh35k/firecrawl
 cd firecrawl
-python -m firecrawl scrape https://example.com
+
+cp .env.example .env 2>/dev/null || true
+docker compose up -d --build
 ```
 
-## FAQ
+或看 [SELF_HOST.md](SELF_HOST.md)（自托管详解）。SDK 在 `apps/` 下（js / python）。
 
-**What is firecrawl?** — Knowledge infrastructure for agents — turn web pages into clean Markdown
-**Is it self-hosted?** — Yes — it runs on your machine.
-**Is there a free beta?** — Yes — in the Telegram group.
+```bash
+# Python SDK 示例
+pip install firecrawl-py
+from firecrawl import Firecrawl
+fc = Firecrawl(api_key="...")
+res = fc.scrape("https://example.com")
+```
 
-## License
+## 目录
 
-MIT
+| 路径 | 作用 |
+|---|---|
+| `apps/` | 核心服务：api / api-python / js-sdk / playwright-service / nuq-postgres |
+| `examples/` | 使用示例 |
+| `skills/` | agent skills |
+| `firecrawl-cli/` · `firecrawl-cli-skills/` | CLI 与 skills |
+| `img/` | 图片 |
+
+## 常见问题
+
+**firecrawl 是什么？** — 把网页变成 LLM 可用数据的基础设施（scrape / crawl / map / search / extract）。
+
+**能自托管吗？** — 能，`docker compose up` 或见 `SELF_HOST.md`。
+
+**支持哪些语言 SDK？** — Python、JS/TS、CLI。
+
+## 许可
+
+AGPL-3.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。

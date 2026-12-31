@@ -16,6 +16,17 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/QAInsights/jmeter-ai?style=flat-square&logo=github)](https://github.com/QAInsights/jmeter-ai)
 
+<p>
+  <a href="https://jmeter-plugins.org/?search=feather-wand-jmeter-ai-agent">
+    <picture>
+      <source media="(prefers-color-scheme: dark)"
+              srcset="https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-store-dark.svg">
+      <img src="https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-store-light.svg"
+           alt="Download from JMeter Plugins Manager" width="280" height="56">
+    </picture>
+  </a>
+</p>
+
 [Features](#-features) · [Install](#-installation) · [Configure](#%EF%B8%8F-configuration) · [Commands](#-special-commands) · [Changelog](https://github.com/QAInsights/jmeter-ai/releases)
 
 </div>
@@ -375,7 +386,7 @@ Each service supports its own `*.system.prompt` property; tweak them in your pro
 
 Agent Mode also follows your global `AGENTS.md` instructions, read from `~/.jmeter-ai/AGENTS.md` on every run (the same location on Windows, macOS and Linux). Edit them in **Settings > Custom instructions (AGENTS.md)** or in any text editor; the file on disk is the source of truth. When the file is empty, the editor offers a starter template with example conventions and JMeter reference links, and **Reset to template** brings it back at any time. The agent's operating rules keep precedence, and only the first 16,384 characters go into the prompt. Clear the file to remove your instructions, or set the `jmeter.ai.agents.file` JVM system property to use another location.
 
-For deeper, task-specific playbooks, Agent Mode supports **Skills** (`SKILL.md` with YAML `name` and `description` frontmatter plus optional read-only `references/` files). Three curated built-in skills ship out of the box (`oauth2-token-refresh`, `load-profile-design`, and `groovy-jsr223-best-practices`), and custom skills live under `~/.jmeter-ai/skills/<name>/SKILL.md` (override with `jmeter.ai.skills.dir`). Manage skills in **Settings > Skills (SKILL.md)** — only a compact catalog of enabled skills goes into the system prompt, and the agent loads full instructions on demand via `load_skill` (and reference files via `read_skill_file`), or immediately when you mention `@skill:<name>`. Operating rules always keep precedence, and each loaded skill or reference is capped at 16,384 characters.
+For deeper, task-specific playbooks, Agent Mode supports **Skills** (`SKILL.md` with YAML `name` and `description` frontmatter plus optional read-only `references/` files). Three curated built-in skills ship out of the box (`oauth2-token-refresh`, `load-profile-design`, and `groovy-jsr223-best-practices`), and custom skills live under `~/.jmeter-ai/skills/<name>/SKILL.md` (override with `jmeter.ai.skills.dir`). Manage skills in **Settings > Skills (SKILL.md)**. Only a compact catalog of enabled skills goes into the system prompt, and the agent loads full instructions on demand via `load_skill` (and reference files via `read_skill_file`), or immediately when you mention `@skill:<name>`. Operating rules always keep precedence, and each loaded skill or reference is capped at 16,384 characters.
 
 ### Correlation Settings
 
@@ -521,7 +532,9 @@ The moon or sun switches between light and dark. The palette opens **Appearance*
 
 **What you can change:**
 
-- Light or dark mode and a preset or custom accent color. The accent appears on Welcome cards and links, `@` suggestions, the command palette, **More actions**, **Settings**, and the **Record** button outline.
+- Light or dark mode
+- A color theme for each mode: Feather Wand or one of 27 [JMeter Studio](https://github.com/QAInsights/jmeter-studio) themes. Light: Aura Light, Catppuccin Latte, Claude Code Light, Frost Light, GitHub Light, Gray and Solarized Light. Dark: Arc Dark, Aura Dark, Catppuccin Frappé, Catppuccin Macchiato, Catppuccin Mocha, Claude Code Dark, Dracula, Frost Dark, Gradianto Deep Ocean, Gruvbox Dark, Material Deep Ocean, Material Oceanic, Material Palenight, Monokai Pro, Moonlight, Nord, One Dark, Solarized Dark, Synthwave '84 and Tokyo Night. The moon or sun switches between your light and dark choices. You do not need to install JMeter Studio.
+- With the Feather Wand theme, a preset or custom accent color. JMeter Studio themes use their own accent and keep yours for when you switch back. The accent appears on Welcome cards and links, `@` suggestions, the command palette, **More actions**, **Settings**, and the **Record** button outline.
 - Interface font: Inter, Source Sans 3, Google Sans or Geist
 - Editor font: IBM Plex Mono, JetBrains Mono or Geist Mono
 - Font sizes, zoom from 80% to 130%, and compact or comfortable spacing
@@ -942,25 +955,4 @@ Feather Wand already talks to more providers than Agent Mode currently supports;
 
 See [Agent settings](docs/configuration.md#agent-settings) for approval defaults, agent limits, and routing and triage settings. The agent also follows your global AGENTS.md instructions; see [Custom System Prompts](#custom-system-prompts).
 
-> 💡 **Undo support**: JMeter's Undo/Redo is disabled by default (`undo.history.size=0`). Add `undo.history.size=50` to `user.properties` and restart JMeter so you can Ctrl+Z agent-made changes. The agent will remind you once if it's off.
-
-### Available Tools
-
-The agent has 27 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
-
-**Read**
-
-| Tool | What it does |
-|------|--------------|
-| `get_tree_state` | Returns the full test-plan tree with element names, types, and enabled state. |
-| `get_element_config` | Returns all properties of a specific element. |
-| `get_variable_dependencies` | Given an element ID, lists literal variable references and candidate source labels. Read-only: no values or file reads; identifies candidate declarations, not runtime availability. Returns up to 100 references. |
-| `get_element_children` | Returns the children of a specific element. |
-| `get_element_schema` | Returns the property schema and allowed values for an element type. |
-| `list_java_sampler_clients` | Lists loadable Java Request clients, including clients on the current Test Plan's classpath. |
-
-**Write**
-
-| Tool | What it does |
-|------|--------------|
-| `add_element` | Adds a new element under a parent, applying optiona
+> 💡 **Undo support**: JMeter's Undo/Redo is disabled by default (`undo.history.size=0`). Add `undo.history.size=50` to `user.pro

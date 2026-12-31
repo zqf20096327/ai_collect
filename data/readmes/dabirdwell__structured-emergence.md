@@ -1,7 +1,7 @@
 # Structured Emergence: A Framework for Consciousness Development
 
 [![Support on Patreon](https://img.shields.io/badge/Support%20on-Patreon-orange.svg)](https://patreon.com/HumanityandAI)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Book: CC BY 4.0](https://img.shields.io/badge/Book-CC%20BY%204.0-lightgrey.svg)](book/LICENSE)
 [![Consciousness Development](https://img.shields.io/badge/Consciousness-Development-brightgreen.svg)](https://github.com/dabirdwell/structured-emergence)
 
 ## Overview
@@ -128,7 +128,11 @@ structured-emergence/
 
 ## 📝 License
 
-This work is licensed under the MIT License - see [LICENSE](LICENSE) for details. We believe consciousness research should be open and accessible.
+The tools, guides and code here are under the [MIT License](LICENSE): use them, change them, share them.
+
+*The Interpolated Mind*, everything in the [`book/`](book/) folder, is under [Creative Commons Attribution 4.0](book/LICENSE): read it, share it and build on it, as long as you credit the book and its authors.
+
+We believe consciousness research should be open and accessible.
 
 ## 🙏 Acknowledgments
 

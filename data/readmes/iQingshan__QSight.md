@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 ![QSight — Evidence-first autonomous security assessment](./assets/banner.svg)
 
@@ -21,9 +21,13 @@
 
 <br/>
 
-**Autonomous security assessment, built as a recoverable state machine.**
+### Autonomous security assessment, engineered as a recoverable state machine.
 
-[Quick Start](#quick-start) · [Architecture](#architecture) · [Capabilities](#capabilities) · [Security](#security-by-construction) · [Deploy](#deployment)
+**Evidence-first autonomy for real targets — from observation to defensible impact.**
+
+<br/>
+
+[Quick Start](#quick-start) · [Architecture](#architecture) · [Operator Surfaces](#operator-surfaces) · [Evidence Model](#evidence-model) · [Security](#security-by-construction) · [Deploy](#deployment)
 
 </div>
 
@@ -35,7 +39,12 @@ Most autonomous security agents are a model wrapped around a tool loop.
 
 **QSight is a runtime for turning incomplete security reasoning into verifiable outcomes.**
 
-It treats an assessment as a long-running, partially observable system: goals survive context loss, hypotheses compete for attention, evidence expires, tools fail, targets restart, and every conclusion must be defensible.
+An assessment is a long-running, partially observable system: goals must survive context loss, hypotheses compete for attention, evidence expires, tools fail, targets restart, and every conclusion must be defensible.
+
+QSight runs **two loops over one evidence plane**:
+
+- **Assessment loop** — autonomous, stateful and recoverable. It plans, dispatches, verifies, re-plans and reports.
+- **Operator loop** — human-in-command. It asks, inspects, challenges and authorises; every action that writes back to a task is explicit.
 
 ```text
 Goal  →  State  →  Gap  →  Intent  →  Evidence  →  Proof  →  Impact  →  Report
@@ -47,248 +56,232 @@ Goal  →  State  →  Gap  →  Intent  →  Evidence  →  Proof  →  Impact 
 
 ---
 
-## Why QSight
+## At a glance
 
-<table>
-<tr>
-<td width="33%" valign="top">
+| Plane | What it is |
+|---|---|
+| **Assessment runtime** | Python 3.11+ · FastAPI · LangGraph · SQLite WAL. Manager, TaskRunner, resumable task graph, long-horizon TaskState and proof-first verdicts. |
+| **Operator surface** | Next.js 14 static export: task workspace, live activity, findings and packets, Chat v2, Finding Sidecar, approvals and replay. |
+| **Evidence contract** | Proof Object, proof gates, evidence events, raw exchanges, and independent `verify_state` / `impact_state` / `disposition`. |
+| **Out-of-band** | Local OAST, an independent relay gateway for public callbacks, and an optional Interactsh provider. |
+| **Control boundary** | Fail-closed scope, per-hop egress, approvals, sandbox isolation, safety fence and append-only audit. |
 
-### Evidence, not assertion
+### In this release · 0.4.0-beta.1
 
-Every finding carries provenance. Execution, inference and proof are distinct states:
+- **Chat v2** — streaming SSE conversations with Markdown, tool cards, validated citations, stop/regenerate, session management and confirmation cards for side effects.
+- **Finding Sidecar** — a finding-scoped assistant with a strictly read-only mode, an explicitly confirmed action mode, and confirm-before-write proposals for hints, child findings, evidence and new tasks.
+- **OAST Relay** — a standalone public callback gateway with API-key authentication, token TTLs, persistent events and an outbound-only relationship to the private platform.
+- **Schema-driven settings** — one declared source for 82 settings; 23 common controls are shown by default, 59 advanced controls collapse behind one toggle. Changes are validated, hot-reloaded, audited and persisted to `.env`.
+- **Hardening** — proof-first promotion, same-root-cause finding hygiene, evidence-event storage, long-horizon state and leases, dynamic task concurrency limits, time-bank scheduling and a scoped safety fence.
 
-```text
-observed   ≠ inferred
-inferred   ≠ verified
-verified   ≠ impact-proven
-candidate  ≠ confirmed
-```
+---
 
-Proof is replayed and rechecked, never self-declared by the executor.
+## Design axioms
 
-</td>
-<td width="33%" valign="top">
-
-### A state machine, not a chat log
-
-The task is externalized into one canonical state:
-
-```text
-goal · acceptance · plan · attempts
-feedback · replan count · anomalies
-deadline · report state
-```
-
-Context is a per-step slice. The database is the source of truth. Any process can resume.
-
-</td>
-<td width="33%" valign="top">
-
-### Autonomy with a boundary
-
-Long-running autonomy needs guarantees:
-
-```text
-scope fail-closed
-egress per hop
-approval for high impact
-sandbox isolation
-single-flight inspect
-explicit terminal reasons
-```
-
-Not more prompts.
-
-</td>
-</tr>
-</table>
+1. **Evidence over assertion.** Execution, inference, verification and impact are different states. Every finding carries provenance; proof is replayed and rechecked, never self-declared by the executor.
+2. **State over memory.** The database is the source of truth. Goals, plans, attempts, feedback, deadlines, report state and evidence survive restarts and context loss.
+3. **Autonomy with boundaries.** Long-running autonomy needs guarantees: scope fail-closed, per-hop egress, approvals for high impact, sandbox isolation, single-flight state transitions, explicit terminal reasons.
+4. **Operator in command.** Asking a question must not silently mutate a task. Chat and Sidecar can inspect freely; writes become proposals until a human confirms them.
 
 ---
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph EDGE["Operator surface"]
-        UI["Next.js 14 static UI"]
-        API["FastAPI · REST · SSE · MCP"]
+flowchart TB
+    subgraph SURFACE["Operator surface"]
+        UI["Next.js 14 · task workspace"]
+        CHAT["Chat v2 · Finding Sidecar"]
+        SET["Settings · schema-driven"]
     end
 
-    subgraph RUNTIME["Autonomous runtime"]
+    subgraph CONTROL["Control plane · FastAPI"]
+        API["REST · SSE · MCP"]
+        CHR["ChatRuntime · proposals"]
         MGR["Manager · TaskRunner · LeaseGuard"]
-        DIR["TaskDirector"]
-        H["Hypothesis Engine"]
-        ML["Mainline · Exploit Builder"]
-        EV["Evidence · Proof · Oracle"]
-        NEG["Negative Evidence · Closed Directions"]
-        VOL["World State · Asset Graph"]
+        OADM["OAST admin · provider routing"]
     end
 
-    subgraph EXEC["Execution"]
-        RR["Role Router"]
-        WK["Worker · LangGraph"]
-        TA["Tool Adapters"]
-        SB["Sandbox · Scope · Egress"]
+    subgraph COGNITION["Assessment runtime"]
+        DIR["TaskDirector · Solver · Campaign · Exploit Builder"]
+        LH["Long-horizon TaskState · inspect"]
+        WORLD["World state · hypotheses · mainline"]
+        PROOF["Evidence · Proof Object · Oracle"]
     end
 
-    subgraph OUTCOME["Verifiable outcome"]
-        COL["Collector"]
-        REP["Report · Web KPI · Gaps"]
+    subgraph EXECUTION["Execution plane"]
+        WORK["LangGraph workers"]
+        TOOLS["Tool plane · adapters · MCP · browser"]
+        GUARD["Scope · safety fence · sandbox · egress"]
     end
 
-    UI --> API --> MGR --> DIR
-    DIR --> H & ML & EV & NEG & VOL
-    DIR --> RR --> WK --> TA --> SB
-    SB -->|Observation| COL
-    COL --> EV & VOL & ML & H
-    EV --> REP
-    MGR --> REP
+    subgraph STATE["State & evidence plane"]
+        DB["SQLite WAL · checkpoints"]
+        EVT["Evidence events · exchanges · artifacts"]
+        KNOW["RAG · asset graph · reports"]
+    end
+
+    subgraph OOB["Out-of-band · optional"]
+        TGT["Target"]
+        GW["Independent OAST gateway"]
+        TGT -->|callback| GW
+    end
+
+    UI --> API
+    CHAT --> API
+    SET --> API
+    API --> CHR
+    API --> MGR
+    API --> OADM
+    CHR --> TOOLS
+    MGR --> DIR
+    DIR --> LH
+    DIR --> WORLD
+    DIR --> PROOF
+    DIR --> WORK
+    WORK --> TOOLS
+    TOOLS --> GUARD
+    WORLD --> PROOF
+    PROOF --> DB
+    MGR --> DB
+    TOOLS --> EVT
+    EVT --> PROOF
+    PROOF --> KNOW
+    CHR --> PROOF
+    OADM --> GW
+    TOOLS -.->|token / event API| GW
 ```
 
-**One director. One active mainline. One typed NextAction.**
+### Planes of responsibility
 
-The planner does not receive a pile of competing suggestions. Each tick produces a single contract:
+| Plane | Responsibility |
+|---|---|
+| **Operator surface** | Human intent, inspection and confirmation. No hidden state outside the API. |
+| **Control plane** | Session and task lifecycle, streaming events, MCP facade, active-task gating, OAST administration. |
+| **Assessment runtime** | Decide what to test next, maintain world state and hypotheses, enforce evidence gates, own the mainline and produce outcomes. |
+| **Execution plane** | Run role-scoped workers, tool adapters, browser and model calls under scope, safety, sandbox and egress controls. |
+| **State & evidence plane** | Durable task state, checkpoints, exchanges, evidence events, proof certificates, RAG, asset graph and reports. |
+| **Out-of-band plane** | Optional public callback collection isolated from the private platform. |
 
-```json
-{
-  "type": "mainline_step | evidence_probe | oracle_experiment | browser_capture | wrapup",
-  "objective": "verify the authentication boundary",
-  "why": "only unmet precondition on the current mainline",
-  "expected_evidence": "authenticated response differs from anonymous baseline",
-  "fail_criterion": "same response for both identities",
-  "role": "oracle_engineer",
-  "preferred_tool": "identity_action",
-  "fallback_tool": "http_request",
-  "budget_s": 120
-}
+> **Architecture status.** QSight is consolidating around one canonical task state and one typed next action. The TaskDirector / long-horizon `TaskState` inspect path and the existing solver, exploit-builder and campaign controllers coexist in `0.4.0-beta.1`. The diagram shows the current control surface and the convergence target — not a claim that every legacy path has already been retired.
+
+### Runtime model
+
+```text
+START → intake → plan → Send(parallel workers) → collect → refill → plan … → finalize → END
+                              │
+                              └──────────── replan · retry · switch · stop
 ```
 
-### Five synchronized layers
+| Subsystem | Role |
+|---|---|
+| **Task graph** | `intake → plan → work → collect → refill → … → finalize`. Goals, constraints and acceptance criteria become typed intents. |
+| **Worker graph** | `prepare → agent ⇄ tools → wrapup → settle`. Workers claim an intent under lease, execute with bounded steps, write evidence back and close the intent. |
+| **Long-horizon state** | `TaskState` / `inspect` track attempts, feedback, counters, deadline, terminal outcome and report state across resumes. |
+| **Directors & controllers** | TaskDirector, SolverController, ExploitBuilder, Campaign V2, priority/hypothesis machinery and phase-aware exploit stages share a common evidence ledger. |
+| **Budgets & scheduling** | Task token / LLM-call / wall-clock caps, zero-means-unlimited semantics, adaptive wrap-up, time-bank scheduling and dynamic active-task limits. |
+| **Leases & recovery** | Owner leases, heartbeat/recovery, resumable checkpoints; terminal tasks are never silently restarted. |
+| **Tool plane** | Role-scoped tools and adapters, MCP, browser capture, raw TCP/HTTP, OAST and skill packs. |
+| **Evaluation** | The Arena drives multi-task evaluation with container lifecycle, concurrency, deadlines and platform submission. |
 
-| Layer | Question it answers | Implementation |
-|---|---|---|
-| **World** | What is true about the target right now? | `world_state`, `world_reasoner`, `shared_asset_graph` |
-| **Hypotheses** | What do we believe, how strongly, and why? | `hypothesis_engine`, evidence applicability |
-| **Mainline** | What is the single best path to the objective? | `exploit_builder`, `solver_controller` |
-| **Evidence** | What have we actually proven? | oracle lab, proof objects, verification gates |
-| **Outcome** | What can we deliver and what remains unknown? | `engagement_ledger`, reports, Web KPI |
+### Runtime guarantees
+
+| Concern | Guarantee |
+|---|---|
+| **Single writer / single flight** | Task state has an owner lease; timers, callbacks, supervisor and API triggers converge on the same transition path. |
+| **Recoverability** | Task state, plans, attempts, counters, report state and evidence survive restarts. Lease recovery adopts live tasks; terminal tasks are not silently restarted. |
+| **Replanning** | Successful steps are preserved. Replanning is append-only; retry feedback travels with the next dispatch. |
+| **Budgets** | Token, model-call, wall-clock, step and no-progress limits are explicit. `0` means unlimited by design, never an omitted check. |
+| **Terminal semantics** | `yield`, `no-signal`, `infra failed`, `budget exhausted`, `capability gap` and `solved` remain distinct outcomes. |
+| **Idempotency** | Dispatch keys bind task, step, attempt and intent hash; concurrent claims collapse to one action. |
+| **Concurrency** | `max_active_tasks` is a dynamic, hot-reloadable gate. It counts active runners and never evicts an already-running task. |
 
 ---
 
-## The evidence ladder
+## Operator surfaces
+
+The operator surface is not a chat overlay bolted onto a scanner. It reads and writes through the same evidence, guards and audit trail as the autonomous runtime.
+
+| Surface | What it does |
+|---|---|
+| **Chat v2** | Streaming SSE, Markdown, tool cards, citations, stop/regenerate, session rename/delete and drafts. Task creation, control and hints are presented as proposals — never executed silently. |
+| **Finding Sidecar** | A per-finding conversation. Read mode exposes only finding, proof, exchange, traffic, fact, goal and scope tools. Action mode adds guarded probing and OAST under explicit confirmation. |
+| **Evidence workspace** | Findings with proof, evidence, reproduction, raw request/response and cURL; traffic, activity, task graph, approvals and replay. |
+| **Schema-driven settings** | One schema declares type, range, default, source, effect scope and secret policy. Common controls stay visible; advanced controls are one click away. |
+| **OAST Relay** | A standalone callback gateway for targets that can reach the internet but not the private QSight instance. |
+
+### Operator loop: propose, confirm, apply
+
+```mermaid
+sequenceDiagram
+    actor Operator
+    participant UI as Chat / Sidecar
+    participant RT as ChatRuntime
+    participant Tools as Guarded tools
+    participant DB as Evidence & proposals
+    Operator->>UI: Ask about a finding
+    UI->>RT: SSE request
+    RT->>Tools: Read-only tools / guarded probes
+    Tools-->>RT: Evidence · citations
+    RT-->>UI: Streamed answer + tool cards
+    RT->>DB: Pending proposal (no write yet)
+    Operator->>UI: Confirm
+    UI->>RT: POST /proposals/{id}/confirm
+    RT->>DB: Apply + audit
+```
+
+### Sidecar modes
+
+- **Read mode** — read-only evidence tools, no network and no state mutation. Answers cite findings, exchanges, traffic and proof certificates; citations are validated against the task.
+- **Action mode** — requires an explicit confirmation and the global action switch. A single-request probe passes through scope, safety fence, read-only policy and rate limits; results enter the sidecar evidence area and never become findings or facts automatically.
+- **Write-back is a separate decision** — hints, child findings, new tasks and new evidence are created only as pending proposals. Confirming a child finding leaves it `unverified` / `suspected`; independent verification remains mandatory.
+
+### Out-of-band without exposing the platform
+
+```text
+target ──► https://oast.example.com/oast/{token} ──► OAST gateway (public, API-key protected)
+                                                        ▲
+QSight (private, outbound-only) ── HTTPS + API key ─────┘
+```
+
+The main application can stay bound to loopback. The gateway owns token TTLs, persistent events and API-key authentication; QSight reaches it outbound. Local OAST remains the zero-dependency default; relay is the production path; Interactsh is an optional provider for DNS/SMTP and other protocols.
+
+---
+
+## Evidence model
 
 QSight is designed around the distance between an observation and a defensible result.
 
 | Stage | Meaning | Upgrade criterion |
 |---|---|---|
-| `observed` | A tool returned something | recorded with source, time, target, context |
-| `candidate` | Worth testing | reachable, hypothesis-linked, not a duplicate |
-| `verified` | Reproduced by an independent check | deterministic oracle / replay / proof object |
-| `impact-proven` | Real security consequence | protected data, privilege, control or state change |
-| `outcome` | Accepted platform/engagement result | accepted flag or independently accepted deliverable |
+| `observed` | A tool returned something | Recorded with source, time, target and context |
+| `candidate` | Worth testing | Reachable, hypothesis-linked and not a duplicate |
+| `verified` | Reproduced by an independent check | Deterministic oracle, replay or proof object |
+| `impact-proven` | Real security consequence | Protected data, privilege, control or state change |
+| `outcome` | Accepted engagement result | Independently accepted deliverable |
 
-When proof prevents an upgrade, QSight does **not** inflate the result. It records a gap.
+When proof prevents an upgrade, QSight **does not inflate the result**. It records the gap.
 
----
-
-## Capabilities
-
-<table>
-<tr>
-<th align="left">Domain</th>
-<th align="left">What QSight does</th>
-</tr>
-<tr>
-<td><b>Web & API</b></td>
-<td>Authentication and session lifecycles · IDOR / BOLA / tenancy · SQLi & NoSQLi · command injection · SSTI · upload/LFI · SSRF/OAST · race and business state · GraphQL/WebSocket · browser capture → replay</td>
-</tr>
-<tr>
-<td><b>Source audit</b></td>
-<td>Function/call graph · interprocedural taint and dataflow · handler → sink → condition → sanitizer mapping · auth / tenant / owner checks · source_map artifacts and planner write-back</td>
-</tr>
-<tr>
-<td><b>AI applications</b></td>
-<td>Prompt injection · system-prompt leakage · RAG and tenant isolation · tool-calling / SSRF · unauthenticated model APIs · agent workflows · AI-web surface playbooks</td>
-</tr>
-<tr>
-<td><b>Cloud & infrastructure</b></td>
-<td>Object storage / S3 · cloud credentials and metadata · service enumeration · network and protocol probing · Windows/Linux host workflows</td>
-</tr>
-<tr>
-<td><b>Firmware & protocols</b></td>
-<td>ELF / PE / firmware identification · string and symbol triage · binwalk/Ghidra/radare orchestration · raw TCP line-protocol bisection · crash / restart oracle</td>
-</tr>
-<tr>
-<td><b>Runtime</b></td>
-<td>Hypothesis EV · mainline gating · oracle stability · time-bank scheduling · triage → deep → second pass · recovery / reconciliation · proof-first reporting</td>
-</tr>
-</table>
-
-### Tool routing is signal-driven
-
-```mermaid
-flowchart LR
-    S["Signal"] --> R{"Capability Router"}
-    R -->|auth / captcha / SPA| B["browser"]
-    R -->|blind / non-reflective| BE["blind_extract"]
-    R -->|template / render| TP["template_probe"]
-    R -->|relations / refs| GW["graph_walk"]
-    R -->|race / idempotency| RX["race_experiment"]
-    R -->|AI / RAG / model API| AI["ai-app-assessment"]
-    R -->|firmware / ELF| FW["firmware-binary"]
-    R -->|TCP lines / crash| TCP["raw-line-protocol"]
-    B & BE & TP & GW & RX & AI & FW & TCP -->|structured observation| O["Collector"]
-```
-
-A preferred tool that is not bound degrades to a fallback; it is never hallucinated. Worker execution flows through adapters, not ad-hoc shell.
+- **Proof Object** — captures the claim, oracle, chain steps, evidence quotes and certificate digest; replay and verification are separate from execution.
+- **Proof gate** — promotions to `verified` or `impact-proven` pass a shared gate. Existing verified findings are reconciled; contradictions can demote them.
+- **Finding identity** — `verify_state`, `impact_state` and `disposition` are independent axes. Same-root-cause findings merge with an explicit affected-endpoint set.
+- **Evidence events** — append-only event tables with hot/archive rotation keep the evidence chain auditable instead of hiding it in a JSON blob.
+- **Packets** — exchanges can be reconstructed into copies that paste directly into Burp Repeater, with provenance marking synthesized headers.
 
 ---
 
-## Runtime guarantees
+## Capability map
 
-<table>
-<tr>
-<th align="left">Concern</th>
-<th align="left">Guarantee</th>
-</tr>
-<tr>
-<td><b>Single writer / single flight</b></td>
-<td>TaskState has an owner lease and one logical transition per inspect. Timers, callbacks, keeper and API triggers all converge on the same transition path.</td>
-</tr>
-<tr>
-<td><b>Recoverability</b></td>
-<td>Task state, plan, progress, counters, report state and dispatch keys survive restarts. Lease recovery adopts live tasks; terminal tasks are never silently restarted.</td>
-</tr>
-<tr>
-<td><b>Replanning</b></td>
-<td>Successful steps are preserved. Replan is append-only. Retry feedback is carried into the next dispatch.</td>
-</tr>
-<tr>
-<td><b>Budgeting</b></td>
-<td>Separate caps for steps, step attempts, consecutive replans, consecutive anomalies and task time. “Unlimited” is explicit, never an implicit missing check.</td>
-</tr>
-<tr>
-<td><b>Terminal semantics</b></td>
-<td><code>yield</code>, <code>no-signal</code>, <code>infra failed</code>, <code>budget exhausted</code>, <code>capability gap</code> and <code>solved</code> are distinct outcomes.</td>
-</tr>
-<tr>
-<td><b>Idempotency</b></td>
-<td>Dispatch keys bind task + step + attempt + intent hash. Concurrent claims collapse to one action.</td>
-</tr>
-</table>
+| Domain | What QSight does |
+|---|---|
+| **Web & API** | Authentication and session lifecycles · IDOR / BOLA / tenancy · SQLi & NoSQLi · command injection · SSTI · upload/LFI · SSRF/OAST · race and business state · GraphQL/WebSocket · browser capture → replay |
+| **Source audit** | Function/call graph · interprocedural taint and dataflow · handler → sink → condition → sanitizer mapping · auth / tenant / owner checks · source-map artifacts and planner write-back |
+| **AI applications** | Prompt injection · system-prompt leakage · RAG and tenant isolation · tool-calling / SSRF · unauthenticated model APIs · agent workflows · AI-web surface playbooks |
+| **Cloud & infrastructure** | Object storage / S3 · cloud credentials and metadata · service enumeration · network and protocol probing · Windows/Linux host workflows |
+| **Firmware & protocols** | ELF / PE / firmware identification · string and symbol triage · binwalk/Ghidra/radare orchestration · raw TCP line-protocol bisection · crash/restart oracles |
+| **Runtime & operations** | Hypothesis-driven planning · mainline gating · oracle stability · time-bank scheduling · triage → deep → second pass · proof-first reporting · Chat/Sidecar · OAST relay · schema-driven settings |
 
-### Orchestration loop
-
-```text
-┌──────────────────────────────────────────────────────────────────────┐
-│  intake → model → triage → deep dive → verify → impact → report     │
-│     ▲        │        │        │        │        │          │        │
-│     └────────┴────────┴────────┴────────┴────────┴──────────┘        │
-│        replan · retry · switch hypothesis · stop                    │
-└──────────────────────────────────────────────────────────────────────┘
-```
-
-A paused task is not a failed task. A yielded task is not a lost task. A failed tool is not an unavailable target. QSight persists *why*.
+> Capability quality depends on the configured model gateway, target environment, scope, sandbox backend, installed skills/adapters and available credentials. QSight does not hard-code vulnerability playbooks; behaviour emerges from tools, gates, memory and evidence.
 
 ---
 
@@ -296,19 +289,28 @@ A paused task is not a failed task. A yielded task is not a lost task. A failed 
 
 | Control | Design |
 |---|---|
-| **Scope** | Empty scope fails closed. Private ranges and cloud metadata are denied unless explicitly authorized. |
+| **Scope** | Empty scope fails closed. Private ranges and cloud metadata are denied unless explicitly authorised. |
 | **Egress** | HTTP scope is checked per hop and per redirect. Bash egress is gated through the task policy. |
-| **Approval** | High-impact actions and protected egress require explicit approval or operator takeover. |
-| **Sandbox** | Docker and local backends. Docker enforces read-only root, capability drop, PID/memory/CPU limits and a single writable workspace. |
-| **Secrets** | Credentials are referenced and redacted; `.env` is excluded from distributions; model keys never enter the sandbox environment. |
-| **Audit** | Activity, tool runs, approvals, evidence events and policy decisions are persisted and queryable. |
-| **Reporting** | Findings, proof, gaps and infrastructure failures are separate; reports can fall back to a deterministic template. |
+| **Approval** | High-impact actions and protected egress require explicit approval or operator takeover; scoped safety grants bound destructive work. |
+| **Sandbox** | Local and Docker backends. Docker enforces a read-only root, dropped capabilities, PID/memory/CPU limits and a single writable workspace. |
+| **Secrets** | Credentials are referenced and redacted; `.env` is excluded from distributions; model keys never enter the sandbox environment; OAST keys are write-only in settings. |
+| **Prompt-injection fencing** | Tool output is untrusted data, fenced before it reaches the model; Sidecar citations are validated against task-scoped evidence. |
+| **Operator-loop guard** | Read-only Sidecar has no network or write tools. Action mode is explicit, scoped, rate-limited and guard-checked; every write-back requires confirmation. |
+| **Evidence integrity** | Proof gates prevent self-certification, root-cause merges preserve endpoint identity, and append-only events survive restart. |
+| **Audit** | Activity, tool runs, approvals, evidence events, policy decisions, settings changes and proposal confirmations are persisted and queryable. |
 
-> QSight is designed for authorized testing. It is not an out-of-scope or unattended offensive tool.
+> **QSight is designed for authorised testing.** It is not an out-of-scope or unattended offensive tool.
 
 ---
 
 ## Quick Start
+
+### Prerequisites
+
+- Python **3.11+**
+- Windows 10/11 or Linux (x86_64)
+- Docker / Docker Compose — optional, for sandbox execution and the OAST gateway
+- Node.js 20+ — only when rebuilding the frontend; the production `web/out/` build is bundled
 
 ### One command
 
@@ -330,7 +332,7 @@ The launcher creates `.venv`, installs the package, copies `.env.example` to `.e
 http://127.0.0.1:8787
 ```
 
-Expose on a lab interface when intended:
+Expose on a lab interface only when intended:
 
 ```bat
 set QS_HOST_BIND=0.0.0.0
@@ -364,7 +366,21 @@ QS_ADMIN_PASSWORD=...
 QS_JWT_SECRET=...
 ```
 
-No model? Use the built-in `mock` provider for an offline walkthrough.
+No model available? Use the built-in `mock` provider for an offline walkthrough.
+
+**Budgets are explicit.** `QS_TASK_TOKEN_BUDGET`, `QS_TASK_MAX_LLM_CALLS`, `QS_TASK_TIMEOUT_S` default to `0` (unlimited). Set them from **Settings → Runtime** or `.env` when you want a hard stop; the current limits and their source are always visible in the settings schema.
+
+### Out-of-band OAST
+
+Local OAST works immediately with the main service. For public targets, deploy the standalone gateway:
+
+```bash
+cd deploy/oast-gateway
+cp .env.example .env     # set DOMAIN / PUBLIC_BASE_URL / API_KEY
+docker compose up -d --build
+```
+
+Then configure **Settings → OAST Relay** with `provider=relay`, the callback base URL, relay API base and API key, and use **Test connection**. Full steps: [deploy/oast-gateway/README.md](deploy/oast-gateway/README.md).
 
 ### Frontend
 
@@ -385,11 +401,21 @@ npm run build
 | Mode | Command | Notes |
 |---|---|---|
 | Windows | `start_windows.bat` | `.venv` bootstrap + local data directory |
-| Linux | `bash start_linux.sh` | `.venv` bootstrap; use a reverse proxy for TLS/auth |
+| Linux | `bash start_linux.sh` | `.venv` bootstrap; use a reverse proxy for TLS and authentication |
 | Docker | `docker compose up -d --build` | mounts `./data:/data`; configure `.env` |
-| Systemd / process manager | run `.venv/bin/python -m qsight` | default bind is loopback; expose only behind a proxy |
+| Systemd / process manager | `.venv/bin/python -m qsight --host 127.0.0.1` | pass loopback explicitly; expose only behind a proxy |
 
-The release intentionally excludes `.env`, tests, backups, temporary artifacts and `node_modules`.
+For public callbacks, keep the platform private and deploy only the OAST gateway:
+
+```text
+deploy/oast-gateway/
+├── compose.yml     # gateway + Caddy, gateway not published on host ports
+├── Caddyfile       # HTTP/HTTPS callback vhosts, management API over HTTPS
+├── .env.example    # gateway API key, public base URL, token limits
+└── README.md       # operations, key rotation, backup, troubleshooting
+```
+
+The gateway is implemented in [services/oast_gateway](services/oast_gateway). Its HTTP path, token lifecycle, authentication and relay provider are covered by automated tests; validate TLS/ACME and network policy in your target environment before exposing it.
 
 More detail: [DEPLOY.md](DEPLOY.md).
 
@@ -399,20 +425,30 @@ More detail: [DEPLOY.md](DEPLOY.md).
 
 ```text
 qsight/
-├── qsight/                 # Python runtime
-│   ├── api/                # FastAPI surface
-│   ├── core/               # director, state, evidence, oracle, adapters
-│   ├── graphs/             # LangGraph task graph and workers
-│   ├── engine/             # lifecycle, leases, recovery
-│   ├── bench/              # evaluation runtime and reconciliation
-│   ├── sandbox/            # controlled execution backends
-│   ├── security/           # guards, policy, redaction
-│   └── reports/            # report generation
-├── skills/                 # domain skill cards
-├── wordlists/               # curated web directory dictionaries (DirDict profiles)
-├── prompts/                # editable prompt templates
-├── web/                    # Next.js source + static out/
-├── dist/                   # signed beta release archives
+├── qsight/
+│   ├── api/                  # FastAPI assembly + route modules
+│   ├── core/                 # runtime core: chat, sidecar, OAST, evidence, proof, oracle, safety, adapters
+│   ├── graphs/               # LangGraph task graph, worker graph, planner/context
+│   ├── engine/               # Manager, TaskRunner, leases, active-task limiter, recovery
+│   ├── db/                   # SQLite WAL store, migrations, repos, evidence events
+│   ├── llm/                  # provider routing, streaming, failover, records
+│   ├── security/             # scope policy, guards, egress, redaction
+│   ├── sandbox/              # local and Docker execution backends
+│   ├── proxy/                # traffic capture, intercept and replay
+│   ├── rag/                  # FTS5 + hash-vector knowledge retrieval
+│   ├── reports/              # final report and quality sections
+│   ├── bench/                # Arena evaluation runtime
+│   ├── config_schema.py      # declared settings schema + validation
+│   └── config.py             # Settings (single source of runtime configuration)
+├── services/oast_gateway/    # standalone public OAST gateway
+├── deploy/oast-gateway/      # compose, Caddyfile, env and operations runbook
+├── web/                      # Next.js 14 source, components/chat, components/settings, static out/
+├── skills/                   # domain skill packs
+├── wordlists/                # curated web directory dictionaries
+├── prompts/                  # role prompt templates and runtime prompts
+├── tests/                    # pytest suites
+├── docs/                     # architecture notes and delivery records
+├── assets/                   # banner, icons, brand assets
 ├── start_windows.bat
 ├── start_linux.sh
 ├── DEPLOY.md
@@ -423,43 +459,36 @@ qsight/
 
 ---
 
-## Documentation
+## Status
 
-- [Deployment guide](DEPLOY.md) — launch scripts, configuration, Docker and operations.
-- Architecture, security model, evidence ladder and runtime guarantees are summarized in this README.
-- Internal evaluation retrospectives and working notes are intentionally kept outside the public repository.
+**0.4.0-beta.1** — actively developed.
+
+Current focus: **evidence-first verification, operator-assisted investigation, source/JS/cloud-driven impact, identity-aware differential testing and batch campaign orchestration**. Source leaks, cloud storage token exposure, unauthorised upload signing and command execution have produced `verified` / `impact-proven` results; business logic, lateral movement and full autonomy are still being strengthened and are not marketed as a complete replacement for a human operator.
+
+- The long-horizon `TaskState` / `inspectTask` core and independent step verifier are implemented; migration of legacy watchers to the single inspect path is in progress.
+- Capability quality depends on model gateway, target environment, scope configuration, sandbox backend and installed optional adapters.
+- OAST/SSRF callbacks require a reachable callback endpoint. Local OAST is in-memory; the relay gateway persists events; DNS/SMTP require the optional Interactsh provider and its dependency.
+- Chat v2 and Sidecar runs are single-process active runs; completed/stopped answers and tool events are persisted, while live-delta replay after disconnect is not yet exposed. Hints are runtime-scoped.
+- Local sandbox is for development; production use should enable Docker/VM isolation and an authenticated reverse proxy.
+- The OAST gateway's Docker/Caddy assets are provided for deployment; validate TLS/ACME, firewall rules and key storage in your target environment.
+
+Detailed validation records, capability boundaries and roadmap live in `docs/` and release notes.
 
 ---
 
-## Beta runtime hardening
+## Documentation
 
-The 0.4.0-beta line adds a set of cooperating mechanisms around the existing evidence-first runtime:
-
-- **Deep exploitation and composition chains** — `chain_templates.py` + `credential_reuse.py` build a reuse graph from verified primitives, leaked secrets, login/admin surfaces and internal targets. Five generic chain templates cover `lfi_creds_login`, `file_read_secret_auth`, `rce_config_db`, `sqli_password_reset_login` and `ssrf_internal`, each with preconditions, step proof, expected proof, impact, canary and stop-at-proof rules. When a verified primitive unlocks an unused credential or impact path, chain intents take priority over opening new surface.
-- **Scenario-aware intent priority** — nine scenarios (`anonymous_recon`, `auth_boundary`, `rce_file`, `sqli_data`, `auth_bypass_idor`, `ssrf_internal`, `exploit_chain`, `verification_proof`, `report`) score intents with different weights for information gain, impact, chain unlock, evidence gap, cost, risk and repetition penalty. Low-value repeated enumeration is pushed below verification and chain follow-ups; the decision is persisted as `task.intent_priority.<task_id>` and explained to the planner.
-- **Safety fence with high autonomy** — tool calls are classified as read-only, reversible, credential-changing or destructive. The default `high` autonomy mode allows single-object, non-mass destructive actions within bounded quotas so the Agent can complete end-to-end verification; mass/batch mutation, bulk credential changes and high-blast-radius actions still require an explicit scoped operator grant via `/api/tasks/{id}/safety/approve`. Repeated or task-wide excess is blocked; `QS_SAFETY_AUTONOMY=balanced|strict` tightens the policy.
-- **Coverage matrix** — coverage is tracked as `endpoint × auth_state × parameter × method × technique` with `untested / negative / candidate / verified / not_applicable` states. Anonymous, authenticated and dual-identity contrast coverage are computed separately, so a high URL percentage cannot hide missing authenticated surface.
-- **Verification bridge and finding hygiene** — reproduced results from `verify_http`, `verify_sqli`, `verify_ssrf`, `verify_finding` and retests flow through one proof gate into `verified`/`impact-proven` or an explicit proof gap. Same-root-cause duplicate findings are merged with `affected_endpoints`; `disposition`, `verify_state` and `impact_state` remain separate.
-- **Intent economy and evidence storage** — six-field intent dedupe, family/retry caps and blocked/closed suppression reduce churn; evidence events live in append-only SQLite tables with archive rotation instead of large settings JSON blobs.
+- [Deployment guide](DEPLOY.md) — launch scripts, configuration, Docker and operations.
+- [OAST gateway runbook](deploy/oast-gateway/README.md) — public callback gateway, TLS, key rotation and troubleshooting.
+- [Settings, Chat v2, Sidecar and OAST delivery note](docs/361-设置对话与OAST全量落地.md) — architecture decisions, API/SSE contracts, write-back semantics and verification evidence.
+- [Environment reference](.env.example) — key `QS_*` switches, including budgets, Sidecar and OAST.
+- [简体中文 README](./README.zh-CN.md)
 
 ---
 
 ## Prompt attribution
-Some role prompts under `prompts/runtime/` are adapted from the ARTEX default prompt set (AGPL-3.0), then modified for QSight's tools, runtime, scope model and evidence-first workflow. Each adapted prompt carries an attribution header. The upstream project is credited as a design and wording reference, not as a runtime dependency.
 
-
----
-
-## Status
-
-**0.4.0-beta.1** — architecture and core runtime are available; this is still a beta.
-
-- The long-horizon `TaskState` / `inspectTask` core and the independent step verifier are implemented; migration of every legacy watcher to the single inspect path is in progress.
-- Capability quality depends on the model gateway, target environment, scope configuration, sandbox backend and installed optional adapters.
-- OAST/SSRF callbacks require a reachable callback endpoint.
-- Local sandbox is for development; production use should enable Docker/VM isolation and authenticated reverse proxy.
-
-Roadmap and known boundaries are tracked in the docs and release notes.
+Some role prompts under `prompts/runtime/` are adapted from the ARTEX default prompt set (AGPL-3.0), then modified for QSight's tools, runtime, scope model and evidence-first workflow. Each adapted prompt carries an attribution header. ARTEX is credited as a design and wording reference, not as a runtime dependency.
 
 ---
 
@@ -474,4 +503,3 @@ Roadmap and known boundaries are tracked in the docs and release notes.
 [![AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-4f46e5?style=flat-square)](https://www.gnu.org/licenses/agpl-3.0.html)
 
 </div>
-

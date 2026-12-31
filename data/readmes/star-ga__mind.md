@@ -6,13 +6,13 @@
 
 [![CI](https://github.com/star-ga/mind/actions/workflows/ci.yml/badge.svg)](https://github.com/star-ga/mind/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.10.8-blue?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.9-blue?style=flat-square)](CHANGELOG.md)
 [![Cross-substrate](https://img.shields.io/badge/deterministic-byte--identical-brightgreen?style=flat-square)](docs/roadmap.md)
 
 ## Install
 
 ```sh
-curl -sSL https://mindlang.dev/install.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://mindlang.dev/install.sh | sh
 ```
 
 Pre-built binaries for Linux, macOS, and Windows — no Rust toolchain required.
@@ -121,7 +121,7 @@ cargo run --features aot --bin mindc -- examples/hello_tensor.mind --emit-obj ou
 
 On x86-64 Linux, `mindc build` uses the native backend by default and needs no LLVM.
 `mindc run` and `mindc bench` need the MLIR backend.
-`mindc build --release` on the native backend keeps the same bytes. `-O3 -flto` apply on the MLIR backend.
+`mindc build --release` selects the full optimiser of the native backend. `-O3 -flto` apply on the MLIR backend.
 Select the MLIR backend with `--backend mlir` or with `backend = "mlir"` under `[build]` in Mind.toml.
 
 ```bash
@@ -295,7 +295,7 @@ print(result.unsupported)             # ops routed to AI-assist proof pass
 ```
 
 Includes `build_unsat_prompt()` for AI-assisted resolution of UNSAT
-typecheck failures. 11 unit tests under `tools/pytorch_bridge/tests/`.
+typecheck failures. 16 unit tests under `tools/pytorch_bridge/tests/`.
 
 ## GPU backend profile
 
@@ -376,8 +376,8 @@ lanes pending RFC 0021 step 5 demotion to `mind-model@2`. See
 
 ## Testing
 
-The MIND compiler includes a comprehensive test suite with 7,306+ tests
-(`#[test]` / `#[tokio::test]` across `src/` and `tests/`) in 1000+ test files
+The MIND compiler includes a comprehensive test suite with 8,253+ tests
+(`#[test]` / `#[tokio::test]` across `src/` and `tests/`) in 1,126+ test files
 covering parsing, type checking, IR generation, MLIR lowering, and execution.
 Both figures are RE-DERIVED from the tree by `scripts/check_claims.py`
 (`[counts]` in `config/capabilities.toml`): the Docs Claims gate fails if the
@@ -565,21 +565,19 @@ Upcoming milestones and release planning live in [`/docs/roadmap.md`](docs/roadm
 
 ## Claude Code Plugin
 
-This repo is a [Claude Code plugin](https://docs.anthropic.com/en/docs/claude-code/plugins). Install it to give Claude the ability to write correct `.mind` files:
+This repo is a [Claude Code plugin](https://code.claude.com/docs/en/plugins/overview) and its own marketplace. The plugin gives Claude a guide to `.mind` programs that build and run:
 
 ```bash
-# From ClawHub
-clawhub install mind
-
-# Or directly from this repo (add to .claude/settings.json)
+claude plugin marketplace add star-ga/mind
+claude plugin install mind@mindlang
 ```
 
 **Included:**
 
 | Component | Path | Description |
 |-----------|------|-------------|
-| `write-mind` skill | `skills/write-mind/SKILL.md` | Full language reference: keywords, types, operators, EBNF grammars, std library, 4 annotated examples |
-| `mind-developer` agent | `agents/mind-developer.md` | Expert agent for writing `.mind` code — knows tensor syntax, autodiff, policy kernels |
+| `write-mind` skill | `skills/write-mind/SKILL.md` | The forms that work, each as a program with its exact output, and the usual refusals with their repair |
+| `mind-developer` agent | `agents/mind-developer.md` | An agent that writes, ports and repairs `.mind` programs, and builds and runs each one |
 
 The skill contains only public Apache 2.0 content from `star-ga/mind` and `star-ga/mind-spec`. No proprietary runtime content.
 

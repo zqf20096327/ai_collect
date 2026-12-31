@@ -75,6 +75,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- Continual In-Domain Pre-training of Transformers to solve domain-specific NLP Tasks [paper](https://arxiv.org/abs/2612.48396) — Studies continual pretraining across several domains; the legal chapter tests FastDoc on CUAD contract-clause extraction. This is a thesis account of the method, not a new contract-review benchmark.
+
 - PatentSim: Improving Global Prior-Art Retrieval with Citation-Informed Embeddings [paper](https://arxiv.org/abs/2612.46361) — Uses patent examiners' X/Y citations to adapt an 8B embedding model for prior-art retrieval. Across 74.2 million English patent families, 41.5% of queries retrieved a cited family in the top 20; citation recall is not a patentability determination.
 
 - The Surface-Similarity Bias in Mind and Machine: A Two-Stage Test of Analogical Retrieval in Criminal Intelligence Reports [paper](https://arxiv.org/abs/2612.46721) — Reranks synthetic criminal-intelligence reports with a local LLM based on shared case structure. Reranking recovered seven of eight retained structural matches in the top seven; two of ten were already lost at first-stage retrieval. No real casework was evaluated.
@@ -512,6 +514,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Legal Problems of Large Language Models
 
+- Dutch ModernBERT: Pretraining, Design Ablations, and Text-and-Data-Mining Opt-Out Filtering [paper](https://arxiv.org/abs/2612.48583) — Measures the language-model quality cost of honoring machine-readable text-and-data-mining reservations, discussed under Article 4 of EU Directive 2019/790. Filtering experiments are not a determination of legal compliance.
+
 - BIAS-LL: Understanding Bias in Legal Natural Language Processing [paper](https://arxiv.org/abs/2612.17473) — Scopes 32 studies using legal language data, including judgments, case summaries and privacy policies, to distinguish dataset reference labels, bias metrics and legal implications. The review covers LLM and other NLP studies; agreement with historical outcomes does not establish fairer treatment.
 
 - AI Agents Are Not Agents: A Research Agenda for Fiduciary Duties and Accountability in AI Delegation [paper](https://arxiv.org/abs/2612.11930) — Reviews 62 selected sources on AI delegation through common-law agency and fiduciary duties, distinguishing user delegation from retained provider control. This is a legal research agenda, not a benchmark, a binding statement of law, or a tested liability allocation.
@@ -560,7 +564,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Verdict Without the Rule: Diagnosing and Auditing Regulatory Rule Sensitivity in LLM Compliance Systems [paper](https://arxiv.org/abs/2610.12313) — Audits dependence on supplied regulatory rules, including GDPR, HIPAA and the EU AI Act; verdict invariance and a low single-direction probe shift do not prove that all rule information was ignored.
 - When Citations Mislead? A Claim-Level Benchmark for Legal Hallucination Detection [paper](https://arxiv.org/abs/2610.10971) — Studies unsupported legal claims despite access to the cited opinion; textual support and general legal truth are distinct targets.
 - Calibrated Answers About Randomized Trials From a 4-Billion-Parameter Open Model: A Registered Test and a License-Clean Release [paper](https://arxiv.org/abs/2610.07019) — Audits article-level training-data reuse permissions and measures the accuracy trade-off of license-filtered fine-tuning. BM25 statistics use the full corpus and the PubMedQA initialization lacks an article-level license audit; the release is not a blanket copyright clearance or a legal-task model.
-- Better Call Reward: Reward Hacking as Strategic Abstention in Legal Reasoning Models [paper](https://arxiv.org/abs/2610.06439) — Studies reward hacking, abstention and structurally implausible citations in legal reasoning.
-- Not Self-Decidable: LLMs Cannot Draw the Boundary of What an Agent Verifier Can Check [paper](https://arxiv.org/abs/2610.04699) — Models disagree on whether regulatory predicates admit fixed checks; unanimous labels do not by themselves certify safe enforcement.
-- SCM-based Fairness and Faithful Explainability for Legal Document Classification [paper](https://arxiv.org/abs/2610.00045)
-- ContextAdapt: Evaluating Contextual Adaptation and Value Alignment in LLMs [paper](https://arxiv.org/ab
+- Better Call Reward: Rewar

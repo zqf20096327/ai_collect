@@ -119,15 +119,15 @@ How good the prompts get depends on the model you pick. Small local models have 
   prompt. After every change you get the whole prompt again, never a fragment.
 - **For any AI.** The prompt works in any AI that takes text. Name the AI it's for, and Finn tailors it where that
   changes the prompt. One button copies it and opens ChatGPT or Claude, another gives it a test run right in the
-  chat.
+  chat, a third translates it into one of five languages and leaves code and placeholders alone.
 - **Photos and files.** Attach a screenshot or a list of requirements, Finn builds on it. Attachments stay in the
   chat.
 - **Projects.** Instructions, structure, files and several chats in one place, so you don't explain the same
   thing in every chat.
 - **Project memory.** Let Finn analyse your files once, or a public GitHub repository for software projects. Finn
   then knows the framework, database, design system and conventions.
-- **Saved prompts as templates.** Keep good prompts, in a project or on their own, and share one by link. Fill in
-  a saved prompt's placeholders right there (also on a shared link), or start a new chat from it to adapt it. Any
+- **Saved prompts as templates.** Keep good prompts, in a project or on their own, and share one by link. Tag
+  them and filter by tag to find them again. Fill in a saved prompt's placeholders right there (also on a shared link), or start a new chat from it to adapt it. Any
   prompt in the chat also downloads as a Markdown file, and so does a whole chat from the chat list.
 - **Versions.** Saving again from the same chat, or from a chat started from a saved prompt, asks whether the text
   becomes a new version or a new prompt. You can also edit a saved prompt's text directly. Every version is kept:

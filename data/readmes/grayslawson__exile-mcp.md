@@ -18,9 +18,9 @@ An open-source Path of Exile 2 (`1.0.1`) MCP server and CLI with a deterministic
 [![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](vscode:mcp/install?%7B%22name%22%3A%22exile-mcp%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22exile-mcp%40latest%22%5D%7D)
 [![Download Claude Desktop .mcpb](https://img.shields.io/badge/Claude_Desktop-Download_.mcpb-d97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://github.com/grayslawson/exile-mcp/releases/latest/download/exile-mcp-latest.mcpb)
 
-**[Try Regex](https://exilemcp.com/regex/)** · **[Is It in PoE 2?](https://exilemcp.com/check/)** · **[Craft Planner](https://exilemcp.com/craft/)** · **[Conquerors War](https://exilemcp.com/war/)** · **[Quick Start](#quick-start)** · **[Discord](https://discord.gg/s6dYqsBjGB)** · [Site](https://exilemcp.com/) · [Player guide](docs/PLAYERS.md) · [简体中文](README_ZH.md)
+**[Regex Studio](https://exilemcp.com/regex/)** · **[Tablet Rolling Playbook](https://exilemcp.com/crafting/tablet-rolling/)** · **[Live War Map](https://exilemcp.com/war/)** · **[Loot Filter Healer](https://exilemcp.com/filter/)** · **[Anoint Finder](https://exilemcp.com/anoint/)** · **[Bind Spectre DB](https://exilemcp.com/spectres/)** · **[Mid-Craft Coach](https://exilemcp.com/craft/)** · **[1.0.1 Legality Checker](https://exilemcp.com/check/)**
 
-[exilemcp.com](https://exilemcp.com) · [Docs & Wiki](https://exilemcp.com/docs/) · [Crafting & Pricing](docs/CRAFTING-AND-PRICING.md) · [PoB2 Setup](docs/POB2-SETUP.md) · [Benchmarks](BENCHMARKS.md) · [Experimental Overlay](docs/OVERLAY-AND-GFN.md)
+[Quick Start](#quick-start) · [exilemcp.com](https://exilemcp.com) · [Docs & Wiki](https://exilemcp.com/docs/) · [Player guide](docs/PLAYERS.md) · [Crafting & Pricing](docs/CRAFTING-AND-PRICING.md) · [PoB2 Setup](docs/POB2-SETUP.md) · [Benchmarks](BENCHMARKS.md) · [Experimental Overlay](docs/OVERLAY-AND-GFN.md) · [Discord](https://discord.gg/s6dYqsBjGB) · [简体中文](README_ZH.md)
 
 > Zero-install browser tools above run right in your browser with no account or CLI required.
 
@@ -34,6 +34,8 @@ An open-source Path of Exile 2 (`1.0.1`) MCP server and CLI with a deterministic
 ## Quick start
 
 > Saved a craft from bricking? Star the repo so other exiles find it.
+
+> **Hosted Remote MCP (Zero-Install):** Paste **`https://exilemcp.com/mcp`** (Streamable HTTP, no auth, no Node.js) into Claude.ai / Claude Desktop Connectors, ChatGPT Developer Mode, Cursor / VS Code (`{ "url": "https://exilemcp.com/mcp" }`), or Claude Code (`claude mcp add --transport http exile-mcp https://exilemcp.com/mcp`). Discovery card: [`/.well-known/mcp/server-card.json`](https://exilemcp.com/.well-known/mcp/server-card.json). Use local `npx -y exile-mcp@latest` below for headless PoB2 LuaJIT sims, Trade2 search, and stash/log watchers.
 
 All local installs require **Node.js 24+**. Exact PoB2 DPS/EHP math is optional and requires **PathOfBuilding-PoE2 v0.27.0+** plus **LuaJIT 2.1 (`2.1.1784535649+`)**.
 
@@ -282,7 +284,7 @@ Explore the live site at **[exilemcp.com](https://exilemcp.com)** (with instant 
 | Farming Field Manuals | [exilemcp.com/farming/](https://exilemcp.com/farming/) | **15 Interactive Juiced Farming Field Manuals** |
 | Crafting Field Manuals | [exilemcp.com/crafting/](https://exilemcp.com/crafting/) | **10 Crafting Field Manuals** |
 | Build Field Manuals | [exilemcp.com/builds/](https://exilemcp.com/builds/) | **11 PoE 2 `1.0.1` Build Field Manuals** |
-| Interactive Tools | [`/anoint/`](https://exilemcp.com/anoint/) · [`/armour/`](https://exilemcp.com/armour/) · [`/bench/`](https://exilemcp.com/bench/) · [`/check/`](https://exilemcp.com/check/) · [`/craft/`](https://exilemcp.com/craft/) · [`/filter/`](https://exilemcp.com/filter/) · [`/regex/`](https://exilemcp.com/regex/) · [`/spectres/`](https://exilemcp.com/spectres/) · [`/spirit/`](https://exilemcp.com/spirit/) · [`/war/`](https://exilemcp.com/war/) | 10 zero-install browser calculators: anoint lookup, armour/defences, crafting bench/reforge, 1.0 catalog checker, craft planner, loot filter lab, regex compiler, Spectre Spirit database, Spirit knapsack, and Conquerors war calc |
+| Interactive Tools | [`/anoint/`](https://exilemcp.com/anoint/) · [`/armour/`](https://exilemcp.com/armour/) · [`/bench/`](https://exilemcp.com/bench/) · [`/check/`](https://exilemcp.com/check/) · [`/checklist/`](https://exilemcp.com/checklist/) · [`/craft/`](https://exilemcp.com/craft/) · [`/filter/`](https://exilemcp.com/filter/) · [`/forgemark/`](https://exilemcp.com/forgemark/) · [`/prices/`](https://exilemcp.com/prices/) · [`/regex/`](https://exilemcp.com/regex/) · [`/spectres/`](https://exilemcp.com/spectres/) · [`/spirit/`](https://exilemcp.com/spirit/) · [`/supports/`](https://exilemcp.com/supports/) · [`/war/`](https://exilemcp.com/war/) | 14 zero-install browser calculators: anoint lookup, armour DR curve, benchmarks, 1.0.1 legality checker, campaign checklist, mid-craft EV coach, loot filter healer, Forgemark/Bloodvial planner, live currency prices, 0-FP regex compiler, Spectre Spirit DB, Spirit knapsack, support gem link auditor, and Conquerors war map |
 
 ### Repo Guides
 
@@ -296,5 +298,21 @@ Explore the live site at **[exilemcp.com](https://exilemcp.com)** (with instant 
 | Complete tool & CLI index | [docs/REFERENCE.md](docs/REFERENCE.md): all **68 tools**, **10 core**, **14 resources**, **6 prompts** |
 | Agent installer & index | [llms-install.md](llms-install.md) · [llms.txt](llms.txt): machine-readable setup & tool map |
 | Benchmarks & privacy | [BENCHMARKS.md](BENCHMARKS.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) |
+| Acknowledgements | [docs/ACKNOWLEDGEMENTS.md](docs/ACKNOWLEDGEMENTS.md): open-source PoE 2 projects, data sources & libraries |
+
+---
+
+## Acknowledgements & Open-Source Credits
+
+`exile-mcp` builds on and interoperates with the wider Path of Exile 2 open-source ecosystem:
+
+- **[PathOfBuildingCommunity/PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)** — optional local headless LuaJIT calculation engine and skill/passive data
+- **[repoe-fork/poe2](https://github.com/repoe-fork/poe2)** — structured PoE 2 base items, mod pools, and Atlas passive tree data
+- **[NeverSinkDev/NeverSink-Filter-for-PoE2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2)** — loot filter strictness and styling conventions
+- **[veiset/poe.re (`poe2.re`)](https://github.com/veiset/poe.re)** — stash regex syntax inspiration and 1.0.1 parity reference (AGPL-3.0; credited as reference, not bundled as a dependency)
+- **[poe2scout](https://poe2scout.com)**, **[Craft of Exile](https://www.craftofexile.com)**, and **[poe2db.tw](https://poe2db.tw)** — live economy rates, mod weights, and datamined 1.0.1 mechanics
+- **Runtime & site stack**: `@modelcontextprotocol/sdk`, `zod`, `minisearch`, `re2js`, `txml`, `yalps`, `semver`, Astro, and Pagefind
+
+See [docs/ACKNOWLEDGEMENTS.md](docs/ACKNOWLEDGEMENTS.md) (or [exilemcp.com/docs/acknowledgements/](https://exilemcp.com/docs/acknowledgements/)) for full license and attribution details.
 
 MIT licensed · Lightweight, pure-JS dependencies (no native addons) · Independent of Grinding Gear Games · [Discord](https://discord.gg/s6dYqsBjGB) · Published in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.grayslawson%2Fexile-mcp).

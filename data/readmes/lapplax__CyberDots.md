@@ -1,8 +1,10 @@
 # CyberDots（原 LingGo Kit · 赛博点阵设计系统 & 灵构 AI 助手套件）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 > **v2.0.0 品牌与官网**：仓库正式更名为 **CyberDots**（[`lapplax/CyberDots`](https://github.com/lapplax/CyberDots) · [在线文档与交互展厅](https://cyberdots.lapplax.com) · [AI 索引 `llms.txt`](https://cyberdots.lapplax.com/llms.txt)），定位为面向 **Next.js App Router / React** 的**赛博点阵设计系统 + 全栈模块化源码分发套件**。**灵构（LingGo）**保留作为内置 AI Agent 套件专有名称，原有 `src/lib/linggo-*`、`src/components/linggo/`、`src/app/api/linggo/`、`<LingGoDrawer />` 与 `<LingGoMark />` 路径与符号全部原样保持，存量 1.x 宿主无需重写业务接入即可平滑升级。
 
-按 **UI（跨框架视觉令牌 `ui-tokens`、`CyberDotsMark`、`BrandDotLogo`、零依赖点阵图表 `ui-charts`、Mantine 壳层 `ui-base` 与后台控件 `ui-controls`） / Core Runtime（零 UI 运行时内核） / Server（多租户生产服务端骨架） / Addons（11 个按需插件） / Presets（`starter-full` 与 `starter-lite`） / Templates（起步模板）** 模块化组织，由根目录 `registry.json`（共 27 个可分发模块）统一声明依赖与受控边界，通过主 CLI `scripts/cyberdots.mjs`（兼容 1.x 入口 `scripts/linggo.mjs`）或一句话交由 AI Agent 完成安装、同步、差异比对、回流与校验。
+按 **UI（跨框架视觉令牌 `ui-tokens`、`CyberDotsMark`、`BrandDotLogo`、零依赖点阵图标 `ui-icons`、零依赖点阵图表 `ui-charts`、Mantine 壳层 `ui-base` 与后台控件 `ui-controls`） / Core Runtime（零 UI 运行时内核） / Server（多租户生产服务端骨架） / Addons（11 个按需插件） / Presets（`starter-full` 与 `starter-lite`） / Templates（起步模板）** 模块化组织，由根目录 `registry.json`（共 28 个可分发模块）统一声明依赖与受控边界，通过主 CLI `scripts/cyberdots.mjs`（兼容 1.x 入口 `scripts/linggo.mjs`）或一句话交由 AI Agent 完成安装、同步、差异比对、回流与校验。
 
 > **AI 一句话接入**：`读 https://cyberdots.lapplax.com/llms.txt，为当前项目接入合适的 CyberDots 模块并校验。`
 
@@ -72,12 +74,13 @@ node scripts/cyberdots.mjs add core-starter --target /path/to/project
 
 ```text
 ./
-├── registry.json                    # 统一分发清单（27 个 Item、starter-full / starter-lite 预设、ui-charts、拓扑依赖、managed/owned 边界）
-├── package.deps.json                # 核心必填与可选依赖版本参考清单（cyberdots@2.0.0）
-├── ui/                              # 【UI 层】视觉底座、点阵动效、零依赖图表与通用后台表单控件（全仓唯一源）
+├── registry.json                    # 统一分发清单（28 个 Item、starter-full / starter-lite 预设、ui-icons、ui-charts、拓扑依赖、managed/owned 边界）
+├── package.deps.json                # 核心必填与可选依赖版本参考清单（cyberdots@2.1.1）
+├── ui/                              # 【UI 层】视觉底座、点阵动效、零依赖图标/图表与通用后台表单控件（全仓唯一源）
 │   ├── styles/                      # tokens.css、mantine-overrides.css 与兼容入口 globals-custom.css
 │   ├── components/                  # CyberDotsMark / AdminThemeProvider / AdminThemeToggle / AdminDotArrowIcon / AdminDotButton / BrandDotLogo
 │   ├── effects/                     # DotMatrixLoading / DotWipeOverlay（dot-wipe 主源）与 LingGoDotWipeOverlay（薄兼容桥接）
+│   ├── icons/                       # 零依赖点阵图标套件（ui-icons：28 枚 24×24 点阵 SVG 图标 + CyberDotsIcon）
 │   ├── charts/                      # 零依赖点阵图表套件（ui-charts：CyberDotsBarChart / HorizontalBarChart / StackedBarChart / WaveStage / ChartCard）
 │   ├── controls/                    # 6 个通用后台表单控件（ui-controls）
 │   └── assets/                      # logo-mark.png / brand-dot-logo.svg（中性示例点阵资产）
@@ -402,6 +405,12 @@ python3 scripts/dot-logo-tool.py emit /tmp/dot-work/grid_23.txt --svg ui/assets/
   默认模板使用内存版 `store.ts`（存储在 `globalThis.__linggoKitStore`），服务进程重启会清空。请按「第五章第 2 节」切换为 Prisma 持久化。
 - **高危工具没有弹出确认卡片**
   检查 `src/lib/linggo-adapter/tools.ts` 中该工具的 `risk` 是否明确设置为 `'destructive'`。
+
+---
+
+## 开源协议（License）
+
+本仓库采用 [MIT License](./LICENSE)，允许自由使用、复制、修改、合并、发布、分发与商业集成。
 
 ---
 

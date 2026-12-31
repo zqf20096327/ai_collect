@@ -1,4 +1,4 @@
-# <img src="https://hippo-memory.com/logo.svg" alt="" width="48" height="42"> Hippo
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://hippo-memory.com/logo-dark.svg"><img src="https://hippo-memory.com/logo.svg" alt="" width="48" height="40"></picture> Hippo
 
 **One memory for every agent you'll ever use.**
 
@@ -107,7 +107,7 @@ Other clients and the tool list: [MCP Server](#mcp-server).
 1. **You correct your agent once.** Say always, never or "from now on", and a hippo hook pins it.
 2. **Next session, it's already there.** Your rules load before your first prompt.
 3. **Every agent reads it.** All your agents read one store, so switching loses nothing.
-4. **Each prompt gets what's relevant.** Your pinned rules, plus up to 5 memories that fit it, by shared words or by meaning.
+4. **Each prompt gets what's relevant.** Your pinned rules come with your first prompt. Each prompt gets up to 5 memories that fit it, by shared words or by meaning.
 5. **A wrong memory gets weaker.** `hippo recall "<words>"` shows its id, and `hippo outcome --bad --id <id>` weakens it.
 6. **A new fact replaces the old.** With `hippo supersede`, the old one leaves recall but stays on record.
 7. **Unused fades, pinned stays.** Unused memories weaken over a year or two, and pinned ones never fade.
@@ -216,8 +216,8 @@ Your own model needs two variables, and two more are optional. `HIPPO_LLM_BASE_U
 You, your team and your platform lead read the same store.
 
 - **The developer.** Say a rule with never, always or "from now on", and every session starts with it.
-- **The team.** Commit the markdown copy and review a rule in a pull request. A new clone loads the copy at its first `hippo init`. For memories that reach everyone as they are saved, use one team server. Leave `hippo.db` out: it holds what you typed.
-- **The platform lead.** One team server gives everyone the same store and their own key.
+- **The team.** Commit the markdown copy and review a rule in a pull request. A new clone loads the copy at its first `hippo init`. So that each agent can look up what the others saved, use one team server. Leave `hippo.db` out: it holds what you typed.
+- **The platform lead.** One team server holds the team's memory, and each person has their own key.
 
 | Agent | What hippo adds |
 |---|---|
@@ -422,6 +422,8 @@ After setup, `hippo sleep` runs when a Claude Code, Copilot CLI or Pi session en
 4. **Deduplicates** identical memories, keeping the stronger copy, or yours when the other came from a file
 5. **Shares** high-value lessons to a global store, where `hippo recall --cross-project` finds them from every project
 
+`hippo sleep` works on every tenant in the store and merges and deduplicates each tenant by itself. Git lessons and imported agent memories go to the tenant that runs it (a shared store takes neither), and only that tenant's finished sessions become traces.
+
 Automatic context and `hippo recall` show this project's own memories and the ones that belong to no project. When recall leaves out matches of your other projects, its last line gives the count. To add the lessons of your other projects, run `hippo context --cross-project` or `hippo recall "<query>" --cross-project`, or set `{"contextProjectIsolation":false}` in `.hippo/config.json` for both.
 
 To keep a project's lessons in its own store, set `{"autoShareOnSleep":false}` in its `.hippo/config.json`. `hippo sleep --no-share` does it for one run.
@@ -460,7 +462,7 @@ Run `hippo init` inside one project. This is everything it writes, in the projec
 - **Instruction files.** A block between `<!-- hippo:start -->` and `<!-- hippo:end -->` in the project's `CLAUDE.md` or `AGENTS.md`, only if that file already exists. Codex, Cursor, OpenClaw, OpenCode and Pi read `AGENTS.md`.
 - **Claude Code,** when the project has `CLAUDE.md` or `.claude/settings.json`: 10 hook entries in `~/.claude/settings.json` (`$CLAUDE_CONFIG_DIR/settings.json` when that is set), one each on Stop, SessionEnd, UserPromptSubmit, PreCompact, PostCompact, PostToolUseFailure and PostToolUse and three on SessionStart. [Framework Integrations](#framework-integrations) says what each one runs.
 - **OpenCode,** when the project has `.opencode/` or `opencode.json`: a plugin at `~/.config/opencode/plugins/hippo.ts`.
-- **Codex,** when the project has `AGENTS.md` or `.codex` and Codex is installed (`$CODEX_HOME`, else `~/.codex`, exists): 5 hook entries in Codex's `hooks.json`. One on UserPromptSubmit sends your pinned memories plus up to 5 that match the prompt with every prompt. One on SessionStart runs after a compaction, one each on PreCompact and PostCompact saves the chat around it, and one on Stop saves what you typed when a reply ends. **Codex runs each only after you trust it in `/hooks`.** Init also prints `hippo hook install codex`, the opt-in that wraps the Codex launcher to capture sessions; `hippo hook uninstall codex` removes hippo's hooks and the wrapper.
+- **Codex,** when the project has `AGENTS.md` or `.codex` and Codex is installed (`$CODEX_HOME`, else `~/.codex`, exists): 5 hook entries in Codex's `hooks.json`. One on UserPromptSubmit sends up to 5 memories that match each prompt, and your pinned memories with the first one. One on SessionStart runs after a compaction, one each on PreCompact and PostCompact saves the chat around it, and one on Stop saves what you typed when a reply ends. **Codex runs each only after you trust it in `/hooks`.** Init also prints `hippo hook install codex`, the opt-in that wraps the Codex launcher to capture lessons when Codex exits; `hippo hook uninstall codex` removes hippo's hooks and the wrapper.
 - **GitHub Copilot,** when `$COPILOT_HOME` (else `~/.copilot`) or a VS Code User folder exists, whatever the project holds. It writes the same files as `hippo hook install copilot`: hippo's `hooks/hippo.json`, a `hippo` server in `mcp-config.json` and a block in `copilot-instructions.md`, and for each VS Code User folder the server in `mcp.json` and `prompts/hippo.instructions.md`. So on a machine with VS Code, init creates `~/.copilot`, also when nobody uses Copilot there. Init names each file it wrote; `hippo hook uninstall copilot` removes what hippo wrote. [integrations/copilot.md](integrations/copilot.md) lists each file.
 - **Junie, Antigravity, Grok Build and Muse Code,** when the host's folder exists on the machine, whatever the project holds: `~/.junie`, `~/.gemini/antigravity` or `~/.gemini/antigravity-cli`, `$GROK_HOME` (else `~/.grok`), or `$XDG_CONFIG_HOME/muse` (else `~/.config/muse`). Each gets a `hippo` MCP server in its own config file: `~/.junie/mcp/mcp.json`, `~/.gemini/config/mcp_config.json`, `$GROK_HOME/config.toml` (else `~/.grok/config.toml`) and `$XDG_CONFIG_HOME/muse/settings.json` (else `~/.config/muse/settings.json`). `hippo hook install <name>` writes the same entry for one host (`junie`, `antigravity`, `grok-build` or `muse-code`), and `hippo hook uninstall <name>` removes it. `hippo init --no-hooks` and `HIPPO_SKIP_AUTO_INTEGRATIONS=1` leave them out.
 - **Hermes Agent,** when the active Hermes profile folder exists on the machine (`$HERMES_HOME`, else `%LOCALAPPDATA%\hermes` on Windows or `~/.hermes`, following `active_profile`), whatever the project holds: copies the memory provider plugin (`extensions/hermes-memory-provider/hippo/`) and `launcher.json` into `plugins/hippo/` and prints `hermes config set memory.provider hippo` (with `-p <profile>` for a named profile) without editing `config.yaml`. `hippo setup` and `hippo hook install hermes` do the same, and `hippo hook uninstall hermes` removes only what hippo wrote.
@@ -574,7 +576,7 @@ Hippo also saves each message you type of 3 or more words, as you typed it. A fa
 - **How it is stored:** one `kind='raw'` row per message, with the tag `user-message`, the owner `user:<you>` and a `session:<id>/<line>` reference to its line in the transcript (a hash of the text where the line has no id). A rule taken from that message carries the same reference. Secrets and email addresses are masked first. A message over 2,000 characters keeps your own words without the pasted code, then is cut.
 - **Where:** only the project's own store. The global store (a session in your home folder uses it), a shared store (`"sharedStore": true`), `hippo capture --stdin` and `--file` never save messages. The session-end handoff also quotes your last messages and the agent's last replies: your own store keeps one, the global store too for a home-folder session, and a shared store writes none from the transcript.
 - **When it comes back:** a prompt near it in words or meaning, or `hippo recall`. The prompt hook of the chat it came from leaves it out, with the unpinned notes from that chat, because you typed those words there. That also holds after a compaction, when only its summary is left; `hippo recall` finds them. It never fills the prompt hook's recent list, has no markdown mirror, and is never shared to the global store or merged.
-- **On and off:** the default is on. Set `{"capture": {"userMessages": false}}` in `.hippo/config.json` to turn it off. The save after a reply in Claude Code, Codex and the Copilot CLI then keeps nothing, so decisions and rules wait for the session's end, or in Codex for a compaction. To remove one message, run `hippo forget <id> --archive --reason <why>`.
+- **On and off:** the default is on. Set `{"capture": {"userMessages": false}}` in `.hippo/config.json` to turn it off. The save after a reply in Claude Code, Codex and the Copilot CLI then keeps nothing, so decisions and rules wait for the session's end, or in Codex for a compaction. To remove one message, run `hippo forget <id> --archive --reason <why>`. The same chat does not save its words again, unless you say them again after that and the chat file of your agent has times.
 - A save after a reply (`--turn`) never calls the model. The session's end does, and VS Code sends none, so it gains little.
 
 #### Your rule page
@@ -626,7 +628,7 @@ Known limits of edits and imports:
 
 A host that embeds hippo can read who is in a private channel or who can see a repository (`slackAccessReader`, `githubRepoAccessFromEnv` in `hippo-memory/server`). `hippo serve` does not call them. For Slack the token also needs `users:read` and `users:read.email`. For a GitHub App, Metadata read is enough. A classic GitHub token needs `repo` and `read:org`, and its owner is a member of the organization with write access.
 
-GitHub webhooks land the same way at `POST /v1/connectors/github/events`. Set `GITHUB_WEBHOOK_SECRET` to the webhook's secret, which turns the route on; until then it answers 404. Backfill a repository's issues and comments with `hippo github backfill --repo <owner/name>`. Every memory carries `kind`, `scope`, `owner` and `artifact_ref`, and one API call deletes a memory. For a memory of kind `raw` (from a connector, a saved chat message or a vault note), the call is `POST /v1/memories/<id>/archive` with `{"reason":"..."}`. For any other memory it is `DELETE /v1/memories/<id>`. For GitHub Enterprise Server, set `GITHUB_ENTERPRISE_URL=https://<host>`, using the host name the server is configured with. Backfill then calls `https://<host>/api/v3`, and refs, `repo:` tags, scopes and cursors carry the host, as in `github://<host>/<owner/name>/issue/<n>`; github.com refs do not change. GHES webhooks keep working unchanged while `GITHUB_ENTERPRISE_URL` is unset. Once you set it, new rows carry the host in their scope and `repo:` tag, and older rows keep the bare form. If the store took GHES webhooks before you set it and never took github.com ones, also set `GITHUB_ENTERPRISE_BARE_REFS_HOST` to the same host, so a deletion archives the older copy and a backfill skips items those webhooks stored; without it hippo never treats a row with no host as a GHES row. `hippo github dlq replay` checks the server the payload names for every row, whatever its bucket. It also routes each row again from its installation and repository, as the webhook does; a row that matches no tenant stays parked as `unroutable` on an install with route rows (the tables `github_installations` and `github_repositories`, which map an installation or a repository to a tenant), unless `GITHUB_ALLOW_UNKNOWN_INSTALLATION_FALLBACK` is set. On an install with route rows the webhook also parks an event it does not handle, or a body it cannot use, in the tenant its installation or repository routes to; one that routes nowhere, or is not JSON, parks with no tenant, unless `GITHUB_ALLOW_UNKNOWN_INSTALLATION_FALLBACK` is set. List rows with no tenant with `HIPPO_TENANT=__unroutable__ hippo github dlq list`. Grant member keys the host form too, and set the variable before you replay any `host_mismatch` row. Recall over `GET /v1/memories` and `hippo_recall` with no scope named then reads both forms; a query that names a scope names one form at a time. Once the variable is set, every github.com delivery parks as `host_mismatch`, so a store that takes both github.com and GHES hooks must keep the variable unset or split to two servers.
+GitHub webhooks land the same way at `POST /v1/connectors/github/events`. Set `GITHUB_WEBHOOK_SECRET` to the webhook's secret, which turns the route on; until then it answers 404. Backfill a repository's issues and comments with `hippo github backfill --repo <owner/name>`. Every memory carries `kind`, `scope`, `owner` and `artifact_ref`, and one API call deletes a memory. For a memory of kind `raw` (from a connector, a saved chat message or a vault note), the call is `POST /v1/memories/<id>/archive` with `{"reason":"..."}`. For any other memory it is `DELETE /v1/memories/<id>`. For GitHub Enterprise Server, set `GITHUB_ENTERPRISE_URL=https://<host>`, using the host name the server is configured with. Backfill then calls `https://<host>/api/v3`, and refs, `repo:` tags, scopes and cursors carry the host, as in `github://<host>/<owner/name>/issue/<n>`; github.com refs do not change. While `GITHUB_ENTERPRISE_URL` is unset, GHES webhooks keep working unchanged. A store that takes webhooks from your own GitHub server alone should set it too: hippo then takes the deliveries of that server only. Without it, `hippo github backfill` asks github.com, and a webhook from your server is stored with no host in its scope, tags and refs; the server logs one warning. Once you set it, new rows carry the host in their scope and `repo:` tag, and older rows keep the bare form. If the store took GHES webhooks before you set it and never took github.com ones, also set `GITHUB_ENTERPRISE_BARE_REFS_HOST` to the same host, so a deletion archives the older copy and a backfill skips items those webhooks stored; without it hippo never treats a row with no host as a GHES row. `hippo github dlq replay` checks the server the payload names for every row, whatever its bucket. It also routes each row again from its installation and repository, as the webhook does; a row that matches no tenant stays parked as `unroutable` on an install with route rows (the tables `github_installations` and `github_repositories`, which map an installation or a repository to a tenant), unless `GITHUB_ALLOW_UNKNOWN_INSTALLATION_FALLBACK` is set. On an install with route rows the webhook also parks an event it does not handle, or a body it cannot use, in the tenant its installation or repository routes to; one that routes nowhere, or is not JSON, parks with no tenant, unless `GITHUB_ALLOW_UNKNOWN_INSTALLATION_FALLBACK` is set. List rows with no tenant with `HIPPO_TENANT=__unroutable__ hippo github dlq list`. Grant member keys the host form too, and set the variable before you replay any `host_mismatch` row. Recall over `GET /v1/memories` and `hippo_recall` with no scope named then reads both forms; a query that names a scope names one form at a time. Once the variable is set, every github.com delivery parks as `host_mismatch`, so a store that takes both github.com and GHES hooks must keep the variable unset or split to two servers.
 
 On a shared store, a memory from a private channel or a private repository belongs to no project. A person who can read its scope finds it in every project. The prompt hook does not add it. A recall or a `hippo_context` call that names the scope does. `GET /v1/context` with `scope` does not. A note that hippo saves from a session keeps the scope of what the session read. Known limit: when the server's clock is set back by more than 10 minutes during a session, a read made after that does not count, so such a note can be saved for the whole team.
 
@@ -1078,6 +1080,44 @@ are not recorded. Set the rate to 0 only after the pilot window closes, because 
 
 ---
 
+### Forget a person
+
+When someone asks you to delete what hippo holds about them, one command looks in each project and in
+your global store:
+
+```bash
+hippo forget --person "Anouk Verhaeghe" --also anouk@example.com
+```
+
+It shows a list, and nothing is changed until you type the name. An agent can run the command and show
+you the list. Only a person at a terminal can delete.
+
+- **Goes:** each memory that names the person, with the facts, summaries, merged memories and shared
+  copies made from it, chat summaries that wait to be saved, old hippo logs that hold the name, and
+  older copies of the store in its `backups/` folder. Hippo refuses the same text if something saves it
+  again.
+- **Stays, without the name:** decisions, policies, tasks, customer notes and other records, the graph,
+  your rule page, and a memory that such a record stands on. `[removed]` stands where the name was.
+- **Is not cleaned, and the command says so:** the Git history of a shared `.hippo` folder, exports and
+  support bundles, backups you made, your shell history, the log of who did what, session files and own
+  notes of your agents, and names of folders and projects.
+
+`--also` adds a second spelling, an e-mail address or a user id. With `--also user:<id>`, the team
+memories that this id saved stay without the id, and its API keys stop working. The personal memories of
+other people are only counted. `--keep <id>` keeps one memory of the list, and `--all` shows the whole list.
+
+```bash
+hippo forget --undo   # for 7 days
+```
+
+It brings the last such delete back, and asks for the name again. The undo files stand in `undo/` in your
+global store and hold the name until you undo or the 7 days end. An undo does not bring back an older copy
+of the store, an old log or the name in your rule page, and it makes a deleted key work again.
+If someone forgot or rejected one of its texts after the delete, a note stays out of the undo with
+every record that belongs to it.
+
+---
+
 ### Outcome feedback
 
 `hippo outcome --good` or `--bad` marks the memories from the last recall.
@@ -1212,28 +1252,4 @@ These are the common commands. `hippo help --all` lists every command, among the
 | `hippo import --file <path> --global` | Write imported memories to `~/.hippo/` |
 | `hippo import --agents [--dry-run]` | Bring in every coding agent's own memories now ([Agent memories](#agent-memories)) |
 | `hippo export [file] [--format markdown]` | Export all memories as JSON (default) or markdown. `hippo import --file` reads the JSON back as new memories with their pins and dates, without most tags, their source or the mark that a note was checked. It prints each pin it keeps, and `--no-pins` leaves them out. A note hippo does not trust gets no pin. An export of the global store brings the pins of all its projects. An imported pin is not in `hippo session-rules`. To move or back up a store whole, copy its `.hippo/` folder ([docs/moving-a-project.md](docs/moving-a-project.md)) |
-| `hippo capture --stdin` | Extract memories from piped conversation text |
-| `hippo capture --file <path>` | Extract memories from a file |
-| `hippo capture --dry-run` | Preview extraction without writing |
-| `hippo rules` | Show [your rule page](#your-rule-page), one number per line |
-| `hippo rules build` | Make or refresh the page from the messages you typed. Uses your Claude plan or key |
-| `hippo rules build --dry-run` | Print the size of the build and stop before any model call |
-| `hippo rules drop <n>` | Take line `<n>` off the page |
-| `hippo rules forget` | Delete the page and its notes |
-| `hippo sleep` | Run consolidation (decay + merge) |
-| `hippo sleep --dry-run` | Preview consolidation without writing |
-| `hippo status` | Memory health: counts, strengths, last sleep |
-| `hippo outcome --good` | Strengthen last recalled memories |
-| `hippo outcome --bad` | Weaken last recalled memories |
-| `hippo outcome --id <id> --good` | Target a specific memory |
-| `hippo inspect <id>` | Full detail on one memory |
-| `hippo forget <id>` | Force remove a memory, with the facts, topic summaries, profiles and merged memories built from it, and the copy that was shared to your global store. A copy that you promoted stays. A decision, policy or other record made with it keeps its text; close the record with the command of its kind, for example `hippo decide close <id>` or `hippo policy close <id>` |
-| `hippo reject <id> --reason "<why>"` | Remove a value and stop it coming back (`hippo rejections` lists them). `hippo unreject` allows the text again, but restores no removed memory |
-| `hippo dormant [<query>]` | List faded memories sleep kept instead of deleting |
-| `hippo dormant restore <id>` | Bring a dormant memory back to active memory |
-| `hippo dormant forget <id>` | Delete a dormant memory permanently |
-| `hippo quarantine [--all] [--json]` | List memories pending review: connector or member text held for review |
-| `hippo quarantine [list\|approve\|reject\|edit\|merge] --server <url>` | The same commands on the queue of a team server, with the key in `HIPPO_API_KEY` |
-| `hippo quarantine unscreened [--json] [--global]` | List your company's Slack and GitHub texts with no sign that hippo screened them when they came in (admin). Changes nothing |
-| `hippo quarantine approve <id> [<id> ...]` | Release a held memory under its original scope, or a held promotion to the group it asks for (admin; over HTTP also a reviewer of the scope) |
-| `hippo quarantine reject <id> [<id> ...]` | Keep a held memory hidden for good and refuse its text from now on, as `hippo reject` does, but without removing another memory that holds it, except a copy shared to the global store (admin; over HTTP also a reviewer of the scope). `hippo rejections` lists the refusal and `hippo unreject` allows the text again. A scope reviewer's reject refu
+| `hippo capture --st

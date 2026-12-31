@@ -95,6 +95,8 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:11559 ANTHROPIC_AUTH_TOKEN=inferrax ANTHROPI
 - **Persistent zero-RAM SSD prefix cache (`IRXKV001`)**: Full decoder state (attention KV, INT8 KV scales, DeltaNet/GDN/GDP/conv recurrence, DeepSeek MLA/indexer/Engram history, and MTP state) is serialized asynchronously to `~/.cache/inferrax/kv-cache` (`0o600` files, atomic rename, hardware `aarch64` CRC32C checksums, hard LRU disk cap defaulting to `32g`). Boot scans headers only (`0 B` payload RAM read); matching prefixes load lazily on demand across sessions and server restarts with 100% bit-exact greedy parity. Corrupt or truncated files unlink and fall back transparently to prefill.
 - **Pre-packed `.rax` checkpoints & native HF Hub client**: 256-byte-aligned pre-quantized single-file or sharded `.rax` archives with embedded config/tokenizer/vision metadata and SHA-256 checksums, plus a pure-Rust TLS Hugging Face Hub client (`Range` resume, `--offline`, LFS/multipart `push`).
 - **Agent harnesses & endpoints**: OpenAI (`/v1/chat/completions`, `/v1/responses`, `/v1/completions`), Anthropic (`/v1/messages`, `/v1/messages/count_tokens`), `/health`, loopback-only `POST /v1/cache/clear`, native float ViT + 3D MRoPE image input (Qwen4/Qwen3.5), and `launch` integration for `xerxes`, `hermes`, `claude`, `codex`, and `opencode`.
+- **Sampling & tool names**: Requests accept `temperature`, `top_p`, `top_k`, `min_p`, and `seed`; omitted fields use the model's `generation_config.json` (send `"temperature": 0` for greedy). Only tools declared in the request are returned as tool calls. Qwen, Mistral, and Inkling-2 cannot generate other names; for DeepSeek and Muse, undeclared calls are returned as text.
+- **Tools added mid-chat**: `/v1/chat/completions` accepts `{"role": "system", "tools": [...]}` messages. The new tools become callable from that point, and the prompt before it stays cached. `/v1/models` advertises this as `supports_dynamic_tools`.
 
 ## Persistent SSD prefix cache
 
@@ -219,6 +221,10 @@ On `Qwen3.5-9B-BF16`, on-load `--quant nvfp4` reaches **`71.1 tok/s`** in **`5.9
   <img src="docs/hud-dark.gif" alt="Live terminal telemetry HUD in inferrax serve." width="820">
 </p>
 
+## macOS app
+
+[`app/`](app/README.md) is a native macOS app that loads models, sets their `serve` arguments, and shows live usage charts in a window and at the MacBook notch.
+
 ## Supported architectures
 
 | Architecture | Execution path | Context, vision & speculation |
@@ -243,6 +249,7 @@ On `Qwen3.5-9B-BF16`, on-load `--quant nvfp4` reaches **`71.1 tok/s`** in **`5.9
 - `src/experts.rs`, `src/checkpoint.rs` — read-only mmap SafeTensors loader, content-sampled `kv_fingerprint`, on-load requantization, Ghost-LFU-SLRU GPU slab pool.
 - `src/scheduler.rs`, `vendor/surgecore/` — continuous batching, two-tier RAM + SSD prefix caching with multimodal hashing, cold burst coalescing, speculative verification.
 - `src/rax.rs`, `src/hf.rs`, `src/harness.rs`, `src/cli.rs`, `src/server.rs`, `src/ui.rs` — `.rax` archive format, pure-Rust HF Hub client, agent CLI launchers, OpenAI/Anthropic HTTP/SSE server, telemetry HUD.
+- `app/` — standalone macOS app ([README](app/README.md)).
 
 ## Build & test
 

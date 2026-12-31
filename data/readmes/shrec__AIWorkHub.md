@@ -40,7 +40,9 @@
 
 <!-- mcp-name: io.github.shrec/aiworkhub -->
 
-![AIWorkHub task and review loop](docs/assets/demo/aiworkhub-task-review-loop.gif)
+![AIWorkHub dashboard: tasks with the manager chat, a card, NeedFix and workforce](docs/assets/demo/aiworkhub-task-review-loop.gif)
+
+<p align="center"><em>The dashboard on AIWorkHub's own cards: tasks with the manager chat, one card, NeedFix and workforce. The chat text is an example.</em></p>
 
 ## What AIWorkHub is
 
@@ -56,28 +58,33 @@ account, and the MCP server speaks stdio only.
 
 ```mermaid
 flowchart LR
+    N[NeedFix ledger] --> A
     A[Task card] --> B[Isolated worker worktree]
-    B --> C[Validation gates]
-    C --> D[Reviewer lenses]
-    D --> E{Accept or reject}
-    E -->|accept| F[Promoted into your tree]
-    E -->|reject| G[NeedFix ledger]
-    G --> A
+    B --> C{Validation gates}
+    C -->|red, once| B
+    C -->|green| D[Reviewer lenses]
+    D -->|clean| F[Merge and check the combined tree]
+    D -->|findings| E{Manager decides}
+    E -->|accept| F
+    E -->|reject with findings| B
+    F --> G[Committed to your tree]
 ```
 
 1. **Card.** The manager writes a bounded card: objective, acceptance criteria,
-   dependencies, allowed writes and validation.
+   dependencies, allowed writes and validation. Problems found earlier wait in
+   the **NeedFix ledger** and become cards from there.
 2. **Isolated worker.** A worker runs the exact card in its own worktree, with
    Source Graph and repository context. It never finalizes its own work.
 3. **Validation gates.** Mechanical checks and the card's declared tests run
-   first.
+   first. A red result goes back to the same worker once, on its own.
 4. **Reviewer lenses.** Independent correctness, security and code-quality
-   reviewers read the candidate. One aggregate decision packet reaches the
-   manager.
-5. **Accept or reject.** The manager promotes verified work, or rejects it with
-   exact residual work.
-6. **NeedFix ledger.** Findings are tracked as NeedFix records until a verified
-   fix resolves them.
+   reviewers read the candidate, as many of them as its measured risk requires.
+5. **Accept or reject.** A clean low or medium-risk candidate is accepted
+   automatically (high risk only when the repository opts in). For everything
+   else a callback wakes the manager, who accepts the work or returns it to the
+   worker with the exact findings.
+6. **Merge and check.** An accepted candidate is merged with whatever landed in
+   the meantime, and the combined tree is validated again before the commit.
 
 ### Architecture at a glance
 
@@ -201,7 +208,7 @@ flowchart LR
 - ✅ **Claude Code wake-up** — `aiworkhub_claude_callback_wait` / `_ack` long-poll; `manager_callback_watch --follow` streams callbacks.
 - ✅ **Manager mailbox** — an inbox-only manager, such as a Codex sidebar chat, reads its callbacks from a manager inbox.
 - ✅ **WorkHub Mail** — hubs exchange reports and threaded receipts, with an opt-in LAN transport and pairing.
-- ✅ **AIWorkHub Exchange** — a small self-hosted server in this repository where several hubs share problems and confirmed fixes, ranked by measured cost.
+- ✅ **[AIWorkHub Exchange](docs/EXCHANGE.md)** — a small self-hosted server in this repository where several hubs share problems and confirmed fixes, ranked by measured cost.
 
 ### VS Code dashboard
 - ✅ **Dashboard** — Activity Bar launcher and editor-tab dashboard over the repository's own MCP stdio session; no HTTP port. A modern full-width view is one click away from the classic one.
@@ -264,7 +271,7 @@ take the newest version from there:
       "command": "uvx",
       "args": [
         "--from",
-        "https://github.com/shrec/AIWorkHub/releases/download/v0.13.57/aiworkhub-0.13.57-py3-none-any.whl",
+        "https://github.com/shrec/AIWorkHub/releases/download/v0.13.61/aiworkhub-0.13.61-py3-none-any.whl",
         "aiworkhub"
       ],
       "env": {
@@ -310,19 +317,21 @@ inherit the manager's launch capability.
 - **semantic-edit-historical-cap-boundary**: historical capped a/b observation at 20k/200k ops shows a 29.329% reduction; this is a capped historical sample, not eligible as a live guarantee.
 - **context-bundle-v2-structural-only**: structural-only validation; live fleet remeasurement pending.
 
-## What's new in 0.13.61
+## What's new in 0.13.62
 
-Highlights since 0.13.60:
+Highlights since 0.13.61:
 
-- **CMake projects no longer need a promotion by hand.** The coordinator's `cmake --preset` check could fail on every card with a `pkgRedirects` error although the worker's own check was green. Cards that are already running or were returned heal by themselves after the update.
-- **A merge conflict returns to its worker by itself.** When two cards change the same lines, the second one goes back with the conflicting files named and continues from there. Before, it waited for the manager.
-- **A paid review is not lost over one small remark.** A low finding without a usable location stays in the review as a note.
-- **A card that could not start is refused when you create it.** On Windows the files of a card's read folders are copied for the worker, and a folder that was too large stopped the card only at launch, without a reason. Now the creation refuses it and names the largest file. The limit grew from 32 to 256 MiB.
-- **Work done before a lost provider connection is kept.** When the connection to the model drops, the next worker continues from the files of the interrupted run. One new file next to them, or a commit on main, could throw all of it away.
-- **A worker no longer pays for an advisor that is not stronger than itself.** An Opus worker had an Opus advisor; in one large project that was about 18 % of the cost of its attempts, with no better result.
-- **A worker learns about a failing host-only test before it stops.** Some tests cannot run in the worker's sandbox and are skipped there. They ran only after the worker had stopped, so every failure cost a second paid attempt. Now they run on the host while the worker can still fix the code.
-- **A wrong folder in a card's write list is noticed.** When a listed file does not exist but the repository has a file of the same name elsewhere, the reply shows where it is. Before, the worker ran and could only stop.
-- **The idle-time test suite works in every project.** It starts without AIWorkHub in the project's own Python, and the tests run as they do in your terminal. In 0.13.60 the server's settings could turn green tests red.
+- **Twenty-three parts of AIWorkHub were audited, and 112 defects are fixed.** Each defect was first proven by a failing test, and those tests stay in the suite.
+- **Your repositories tell AIWorkHub what goes wrong, and hear about the fix.** You run a small Exchange server on your own network. One setting joins every repository on the computer. A repeated tool failure is reported by itself, without prompts, code or paths, and the repository that reported it hears which version fixes it.
+- **The Claude hooks work in every project.** In a project without AIWorkHub in its own Python, a finished worker did not wake the manager, conversations were not stored, and nothing was restored after a compaction. No message said so.
+- **Several finished cards are accepted side by side.** The main branch is locked only while a change is copied and committed, not during the checks. An automatic accept survives a restart of the server.
+- **Workers start sooner.** The worker's copy of the repository is checked out in parallel. For 3 409 files this took 8 to 24 seconds and now mostly takes 3 to 8.
+- **A waiting card starts by itself.** A card that was refused for a passing reason, such as no free slot, is tried again when its wait is over. Before, it could wait until somebody launched it.
+- **A busy database no longer blocks a finished card.** When the task database was locked for a moment, a card with green tests could end as failed. Now the last step is tried again.
+- **Manager Chat keeps your message.** A message sent while the session was changing over could disappear. A provider that crashed could hold the turn for up to an hour; now you see the reason at once. A second window no longer closes the conversation of the first.
+- **The dashboard shows correct numbers.** The KPI page counted reviewers and running tasks in the workers' success rate, and the Tool Use page listed many successful calls as not successful.
+- **A new test failure no longer passes as an old one.** Two cases of the same parametrized test could be taken for one, so a failure that the change had caused counted as already known.
+- **A restart of the computer no longer costs finished work.** When the process that watches a worker disappears, nobody sees how the worker ended, and this used to count as a failure. Now a worker that had already written its result goes to review without a second paid run, and the edits of an unfinished one are carried into its retry.
 
 ## Documentation
 
@@ -333,6 +342,7 @@ Highlights since 0.13.60:
 | [Source Graph](docs/SOURCE_GRAPH.md) | Index, query modes and semantic edit |
 | [Manager Context Graph](docs/CONTEXT_GRAPH.md) | Opt-in manager conversation evidence |
 | [Callbacks](docs/CALLBACKS.md) | Callback delivery per client |
+| [Exchange](docs/EXCHANGE.md) | Joining a computer's repositories to your own Exchange server |
 | [Review and accept](docs/REVIEW_AND_ACCEPT.md) | How a worker candidate becomes canonical code |
 | [Benchmarks](docs/BENCHMARKS.md) | Measured benefits and their limits |
 | [Publishing](docs/PUBLISHING.md) | Release channels and owner setup |

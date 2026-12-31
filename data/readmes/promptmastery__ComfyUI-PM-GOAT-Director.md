@@ -16,6 +16,13 @@ that segment only. Everything before it stays as approved.
 
 ## What's new
 
+- **2026-12-31 · 1.0.3**
+  - Fixed: 🆕 **New project** and **Import JSON** did nothing in the ComfyUI desktop app. Both now open their own
+    dialog inside ComfyUI.
+  - New: the example workflow now includes the **Geiru Motion Context Adapter** by roycho87, which slows down the color and
+    detail loss in long chains. Install [Geiru Context Suite](https://github.com/roycho87/geiru_context_suite) before
+    you open the new workflow. Your old workflow and your projects keep working without it.
+  - Tested with H3 Motion Context 1.3.0.
 - **2026-12-26 · 1.0.2**: works with H3 Motion Context 1.0.0 (now required; please open the new example workflow).
   ▶ Make now tells you when Motion Context is too old or another pack replaces its nodes. Install steps added below.
 
@@ -96,13 +103,16 @@ starts ~1.6 s earlier (the context length), under the held frames.
 
 1. Close ComfyUI. Update it if it does not have the MiniMax H3 nodes yet.
 2. Put these packs in `ComfyUI/custom_nodes` (ComfyUI Manager, or `git clone` each one there): this pack, and the
-   three listed under Requirements. If you have an older H3 Motion Context, delete its folder first.
+   four listed under Requirements. If you have an older H3 Motion Context, delete its folder first.
 3. Download the model files in the table under Example workflow into the folders shown (inside `ComfyUI/models`).
 4. Start ComfyUI and open `example_workflows/PM_GOAT_Director.json` from this pack (drag it onto the canvas).
 5. In the desk: 🆕 New project, write a prompt for segment 1, then ▶ Make.
 
 ### If it does not work
 
+- **🆕 New project does nothing, or says `prompt() is not supported`**: update this pack to 1.0.3 or later and restart
+  ComfyUI.
+- **`GeiruMotionContextAdapter` is missing**: install Geiru Context Suite (see Requirements) and restart ComfyUI.
 - **`unexpected keyword argument 'conditioning'`**: your H3 Motion Context is too old. Replace it with the latest one.
 - **"Motion Context (Manual)", `anchor_mode`, `encode_mode` or `context_frames` errors**: ComfyUI-Minimax-H3-Extender
   uses the same node names as H3 Motion Context and replaces them. Disable or remove it, restart ComfyUI and open
@@ -117,13 +127,18 @@ starts ~1.6 s earlier (the context length), under the held frames.
   NikoDemon80. It provides the chain nodes and **H3 Chain Upscale**, the upscale node at the end of the example
   workflow. The upscale node is part of Motion Context, not of this pack.
 - [Comfyui-MMH3-UltimateUpscale](https://github.com/bbaudio-2025/Comfyui-MMH3-UltimateUpscale) (used by H3 Chain Upscale)
+- [Geiru Context Suite](https://github.com/roycho87/geiru_context_suite) by roycho87. Its **Geiru Motion Context Adapter**
+  slows down the color and detail loss that builds up over a long chain.
 - [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) (the SageAttention patch in the example workflow)
 
 ## Example workflow
 
-`example_workflows/PM_GOAT_Director.json`: the desk wired to H3 Motion Context, Audio Lock and H3 Chain Upscale,
+`example_workflows/PM_GOAT_Director.json`: the desk wired to H3 Motion Context, the Geiru adapter, Audio Lock and H3 Chain Upscale,
 on a hybrid of the official FL2VA and Ref2VA models with the Pika Flex and DMD 8-step LoRAs. Open it, fill in the desk and
 run one segment at a time.
+
+The Geiru adapter pulls every segment back toward segment 1. When your film moves to a new scene, set its `source_clip`
+to the first segment of that scene.
 
 | File | Folder | Download |
 |---|---|---|

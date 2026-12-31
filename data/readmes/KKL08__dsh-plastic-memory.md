@@ -10,7 +10,7 @@
 
 **简体中文** · [English](README.en.md)
 
-![Version](https://img.shields.io/badge/version-0.2.3-blue)
+![Version](https://img.shields.io/badge/version-0.2.5-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-DeepSeek%20Harness%20v0.2.2--rc.1%20%E2%80%93%20v0.4.1--alpha.1-4D6BFF)
 
@@ -99,7 +99,7 @@
 
 **命令行**：把 `web` 换成你要装进的 Profile 名，装完重启。
 
-正式版（当前 0.2.3）：
+正式版（当前 0.2.5）：
 
 ```bash
 dsh plugin --profile web add dsh-plastic-memory
@@ -112,7 +112,7 @@ dsh plugin --profile web add dsh-plastic-memory
 - 运行环境：Node.js `>=24.9.0`。0.2.1 起不再支持 Node.js 22，DeepSeek Harness 本身也要求 24.9 及以上，正常安装不受影响。
 - 从 0.2.0 或 0.2.1-beta.1 升级：共用同一个记忆目录的多个 Profile 请一起升级。升级后，把开着的记忆页刷新一次：web 版刷新浏览器页面，桌面版完全退出后重新打开。不刷新的话，记忆页会整页提示需要刷新。
 - 从 0.2.0 升级到 0.2.1：共用同一个记忆目录的多个 Profile 请一起升级：还停在 0.2.0 的那一处改记忆时不留历史版本，「最近删除」和撤销记录不按你设的保留期清理，它那边的对话记忆梦境也读不到。升级后第一次体检会把全部记忆重新查一遍，比平时多用一些 token。对话原文记录库在后台建，建好之前检索原话只覆盖已收进的会话。第一次载入记忆时会建主题索引，已有记忆先放在「未整理」，之后随保存、整理索引或记忆梦境逐步归到主题；`MEMORY.md` 改成按主题生成的总览。
-- 从 0.1.x 升级：原有记忆会完整保留。如需保留 0.1.x 的待处理事项和历史快照，请先安装 0.2.2 并打开一次 DeepSeek Harness，再升级到 0.2.3（0.2.2 支持 DeepSeek Harness 0.2.2-rc.1 及以上、0.4.0 之前的版本）。多个 Profile 共用同一个记忆目录时，请一同升级，旧版本无法读取升级后带有效期的记忆。经 0.2.2 迁移过来的待处理冲突，重新体检一次后，同一对冲突会再次报出，届时可以正常处理；迁移过来的原条目目前仅支持忽略。
+- 从 0.1.x 升级：原有记忆会完整保留。如需保留 0.1.x 的待处理事项和历史快照，请先安装 0.2.2 并打开一次 DeepSeek Harness，再升级到最新版本（0.2.2 支持 DeepSeek Harness 0.2.2-rc.1 及以上、0.4.0 之前的版本）。多个 Profile 共用同一个记忆目录时，请一同升级，旧版本无法读取升级后带有效期的记忆。经 0.2.2 迁移过来的待处理冲突，重新体检一次后，同一对冲突会再次报出，届时可以正常处理；迁移过来的原条目目前仅支持忽略。
 - DeepSeek Harness 仍在预发布阶段，之后可能有破坏性更新。升级 DeepSeek Harness 前，请注意本文档和更新日志里有关本插件支持的版本信息。
 
 ## 上手
@@ -152,6 +152,7 @@ dsh plugin --profile web add dsh-plastic-memory
 - 记忆是本地文件，默认存在 `~/.lightcone/plastic-memory/memories`。从 0.2.2 或更早版本升级时，原 `~/.dsh/memories` 中的记忆会自动迁移到新位置，原位置保留一个指向新位置的链接。
 - 为了检索过往对话，插件会把对话原文复制一份，存进本机的 SQLite 数据库 `dialogue-records.sqlite`，默认存在 `~/.lightcone/plastic-memory/state/` 里。如果不希望检索对话原文，或者只需要检索记忆，可以在设置页把「检索策略」设为「只查记忆」，关掉「记忆附带出处原话」，再到「对话原文记录库」一栏点「删除…」，删掉已存的这份数据。
 - 同一目录下还有索引、体检结果等运行数据，不含记忆正文。
+- 从插件 0.2.5 版本开始，Plastic Memory 支持社区维护的第三方协议 `dsh.dataDirs`，支持这项协议的备份插件可以备份默认位置的记忆。记忆可能包含个人隐私信息，备份前请先阅读[使用条件和注意事项](https://github.com/KKL08/dsh-plastic-memory/blob/main/guide/files.md#备份声明)。
 
 **发给模型的内容**
 

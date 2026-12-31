@@ -3,7 +3,7 @@
 <p align="right"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#start"><strong>先运行一行</strong></a> ·
+  <a href="#start"><strong>快速开始</strong></a> ·
   <a href="#film"><strong>看 60 秒短片</strong></a> ·
   <a href="https://chaosl.starsatai.com/">交互演示</a> ·
   <a href="docs/README.md">文档中心</a> ·
@@ -11,19 +11,49 @@
   <a href="#支持项目">支持项目</a>
 </p>
 
-**Chaos 是一门把智能体当作函数调用的编程语言。** 让一个智能体提出方案，把结果交给另一个智能体复核，再用你写的测试决定是否采用。普通函数、智能体、工具和界面可以写在同一份 `.chaos` 程序里。
+**Chaos 是一门智能体原生的函数式编程语言。** 在同一份 `.chaos` 程序里，你可以把智能体传给函数，也能把函数交给智能体当工具。
+
+例如，让模型解释一份订单为什么超支。**金额由代码算到分，解释交给模型。** 如果模型跳过了计算，程序能从调用记录中发现并拒收答案。[看预算程序](examples/learning-models/function-tools.chaos) · [智能体函数](docs/AGENT_VALUES.md) · [工具绑定](docs/FUNCTION_TOOLS.md)
 
 <a id="film"></a>
 
-## AI 给了答案，谁来验证？
+## 《第十一次》 · 一组读数变了，谁需要重新分工？
 
-[![60 秒短片《谁来验证？》预告。三个智能体分工，函数经历两次验证，IDE 生成交互报告。](showcase/preview.gif)](https://chaosl.starsatai.com/#film)
+[![60 秒短片《第十一次》。三位研究者演绎三个计算角色，程序根据反馈调整分工。](showcase/preview.gif)](https://chaosl.starsatai.com/#film)
 
-[▶ 看 60 秒短片](https://chaosl.starsatai.com/#film) · [下载 1080p](https://github.com/Cattmonkey/ChaosIntelligence/releases/download/v0.159.0/Chaos-Intelligence-Verify.mp4) · [中文字幕](showcase/film.zh.vtt) · [查看实验结果](https://chaosl.starsatai.com/#experiment) · [更多影片](#research-film)
+[▶ 看 60 秒短片](https://chaosl.starsatai.com/#film) · [下载 1080p](https://chaosl.starsatai.com/film.mp4) · [中文字幕](showcase/film.zh.vtt) · [回放实验](https://chaosl.starsatai.com/#architecture) · [幕后与往期](showcase/README.md)
 
-**程序能改进自己吗？** 输入 `14`，原函数原样返回 `14`。程序从三组观测中学习，第一次写出 `3 × x`，得到 `42`，三个测试全失败。第二次补上常数项，得到 `43`，三个测试全部通过。你可以检查候选源码和每轮记录，原函数仍保留在磁盘上。
+两项任务都把三个角色的工作合成了一个函数。第 9 次和第 11 次请求，任务 E 的读数都比预测多 1。**只有 E 恢复分工，F 继续合并执行。** 误差仍在，可以逐步追查。片中人物为虚构角色，程序记录来自主分支的[合成数据实验](docs/ARCHITECTURE.md)。
 
-**能把实验变成可用的软件吗？** 下面是 15 秒编辑器实录。运行[项目进展程序](examples/showcase/live-report.chaos)，查看四个小组的演示数据，点击表头排序，再打开真实运行网络检查节点。
+## 四行代码，把智能体和函数接起来
+
+批改一道题，6 × 7 等于几？本地智能体 `review` 检查有没有提交答案，普通函数 `accept` 核对数值。`compose` 把两步合成一个可以反复调用的 `check`。
+
+```chaos
+agent review { provider: "local", mode: "review", tools: [] }
+fn accept(r) { r.review.nonEmpty && r.result == 6 * 7 }
+let check = compose(accept, review);
+map(check, ["", 41, 42])
+```
+
+返回 **`[false, false, true]`**。空白、错答、正确答案分别得到一次判定。[下载示例](https://chaosl.starsatai.com/#compose)，在解压后的[目录包](https://github.com/Cattmonkey/ChaosIntelligence/releases/latest/download/Chaos-Project.zip)里执行 `./chaos run check.chaos`。Windows 用 `.\chaos.cmd run check.chaos`。需要 Python 3.9+，这个例子无需联网或模型密钥。
+
+## 能用它做什么？
+
+| 想做的事 | 可以从这里开始 |
+| --- | --- |
+| 同时评审一个方案 | 用 `async` 和 `gather` 从用户体验、工程实现和维护成本三个角度[并发分析](examples/learning-models/parallel.chaos)，再把结果交给[复核角色](examples/learning-models/pipeline.chaos)。 |
+| 让 Bot 持续跟进目标 | [计划、执行、验收](examples/learning-models/goal-bot.chaos)组成有轮次上限的循环。[保存工作状态](examples/durable-bot/main.chaos)，在接收点[追加指导并查看执行事件](docs/REALTIME.md)。 |
+| 把判断变成可复用的代码 | 从观测[生成候选函数并运行测试](docs/FEEDBACK.md)，决定是否采用[新版本](docs/SELF_PROGRAMMING.md)。Bot 还能[提出学习目标](docs/GROWTH.md)，追踪新函数以后用上了几次。 |
+| 检查多台设备 | 为[电脑](docs/COMPUTERS.md)、[手机](docs/MOBILE_COMPUTERS.md)或[机器人](docs/ROBOT_DEVICES.md)配置权限，用程序核对每次操作的结果。 |
+| 让团队看见结果 | 同一份源码可在[命令行](docs/COMMAND_LINE.md)、[网页 IDE](docs/IDE.md)或[项目 SDK](docs/SDK.md) 中运行，返回[交互报告](docs/GENERATIVE_UI.md)，从节点追到实际调用。 |
+| 做可复现实验 | 用[量子仿真](https://chaosl.starsatai.com/#quantum)估计角度，用[仿生记忆](https://chaosl.starsatai.com/#bio)观察信号衰减。两项均为软件模拟。还可用 [PyTorch 与 GPU](docs/GPU_COMPUTE.md) 训练神经网络，查看 [Apple GPU 实测](https://chaosl.starsatai.com/#lab)。 |
+
+[语言设计与支持范围](docs/LANGUAGE_CONTRACT.md) · [配置自己的模型](docs/MODEL_CONFIGURATION.md) · [函数组合](docs/FUNCTION_COMPOSITION.md)
+
+**[程序能改进自己吗？](https://chaosl.starsatai.com/#experiment)** 输入 `14`，原函数原样返回 `14`。程序从三组观测中学习，第一次写出 `3 × x`，得到 `42`，三个测试全失败。第二次补上常数项，得到 `43`，三个测试全部通过。你可以检查候选源码和每轮记录，原函数仍保留在磁盘上。
+
+**15 秒 IDE 实录。** 运行[项目进展程序](examples/showcase/live-report.chaos)，查看四个小组的演示数据，点击表头排序，再打开真实运行网络检查节点。
 
 [![真实 IDE 录屏，从编写函数到报告、图表与运行关系](showcase/ide.gif)](https://chaosl.starsatai.com/#report)
 
@@ -73,23 +103,12 @@ Windows PowerShell 用 `.\chaos.cmd quickstart --open`。在源码仓库运行 `
 
 源码版 0.158.0 起，不传输入只返回 `"Task"`，可以离线试用。按[配置步骤](docs/COMPUTERS.md#从一个终端调度多台虚拟机)连接独立的 NVIDIA NOCA Lite 测试机后，再执行[双机检查](examples/noca-fleet.chaos)，或让[视觉智能体翻页查找样本号](examples/noca-reader.chaos)。默认只读，动作需宿主开放及项目授权。
 
-### 用它做什么？
-
-| 你想实现的系统 | 用 Chaos 怎样构建 |
-| --- | --- |
-| **组合智能工作流** | 将规划、执行与复核接成程序；用函数处理精确计算，用模型处理理解与生成。[多角色示例 →](examples/learning-models/pipeline.chaos) |
-| **围绕目标持续工作的 Bot** | 将目标、上下文与验收写进流程，通过持久状态延续工作，在接收点追加指导。[目标 Bot →](examples/learning-models/goal-bot.chaos) |
-| **可交互的页面与报告** | 用程序生成页面、表格、图表与演示，把计算结果变成可查看的交付物。[页面与报告 →](docs/GENERATIVE_UI.md) |
-| **看得见运行过程的系统** | 查看事件流、关系网络与节点详情，追踪执行结果和用户指导是否被采用。[实时交互 →](docs/REALTIME.md) |
-
-这些能力共享语言、项目配置与工具权限。换模型、增加角色、接入设备，继续组合已有函数和模块。[语言设计与支持范围 →](docs/LANGUAGE_CONTRACT.md)
-
 <details>
 <summary>更多操作演示、录屏来源和适用范围</summary>
 
 [40 秒详细演示](https://raw.githubusercontent.com/Cattmonkey/ChaosIntelligence/main/docs/assets/showcase/overview.mp4) · [代码格式化](docs/assets/showcase/ide-workflow.gif) · [运行面板](docs/assets/showcase/live-dashboard.gif) · [IDE 使用指南](docs/IDE.md)
 
-短片人物是角色示意。[函数改写](examples/learning-core/main.chaos)与[报告生成](examples/showcase/live-report.chaos)是两个独立程序。15 秒实录录自 v0.158.0，使用演示数据和真实运行事件。早期 40 秒演示来自 v0.154.3。量子与仿生实验采用软件模拟，神经网络回放使用 Apple GPU 实测结果。
+《谁来验证？》中的人物是角色示意。[函数改写](examples/learning-core/main.chaos)与[报告生成](examples/showcase/live-report.chaos)是两个独立程序。15 秒实录录自 v0.158.0，使用演示数据和真实运行事件。早期 40 秒演示来自 v0.154.3。量子与仿生实验采用软件模拟，神经网络回放使用 Apple GPU 实测结果。
 
 </details>
 
@@ -184,6 +203,22 @@ ui_artifact("page", "系统实时网络",
 | 从学习到代码 | `./bin/chaos examples/learning-core/main.chaos` 将观测转成函数，两轮候选经固定测试筛选，原函数保持可用 | [完整程序](examples/learning-core/main.chaos) · [逐步解释](docs/FEEDBACK.md#把观测变成函数) |
 | 计算核心 | `./bin/chaos examples/bootstrap.chaos` 在纸带上完成二进制进位，核对停机状态与输出 | [Lean 机械化证明](proofs/README.md) · [两计数器机](examples/feedback-machine.chaos) |
 | 神经网络 | 用纯 Chaos 逐样本训练全连接网络。安装 PyTorch 后，可将卷积、注意力与 Transformer 编码块组合成模型，批量训练并保存新权重 | [反馈学习](examples/learning-neural.chaos) · [批量训练](examples/torch-neural.chaos) · [学习传感器趋势](examples/torch-layers.chaos) · [按验证结果更新模型](examples/torch-controller.chaos) · [算子与安装](docs/GPU_COMPUTE.md) |
+| 仿生控制与学习 | 运行 `./bin/chaos run --example circuit`，看局部控制怎样限制动作、网络怎样按实际动作学习、下一轮怎样使用校准结果 | [控制器源码](examples/circuit.chaos) · [设计与复现实验](docs/CIRCUITS.md) · [研究依据](docs/MOTOR_CONTROL_RESEARCH.md) |
+| 持续学习 | 用 `./bin/chaos run --example retention` 比较复习与学新任务的代价。用 `--example consolidate` 检验新模型是否值得采用 | [研究与复现](docs/CONTINUAL_LEARNING.md) · [策略复核](examples/feedback/consolidate.chaos) · [按目标选择策略](examples/feedback/specialize.chaos) |
+| 动作推演 | 小车转向失准后，还该继续走吗？运行 `./bin/chaos run --example world`，从动作回执学习、预测并决定是否继续 | [世界模型手册](docs/WORLD_MODELS.md) · [交互实验](examples/feedback/README.md#预测失准后要不要继续执行) |
+| 适应与迁移 | 运行 `./bin/chaos run --example adapt` 判断小车是变慢还是倒退。用 `--example transfer` 看一个智能体如何拒绝会让自己退步的共享权重 | [实验手册](docs/ADAPTATION.md) · [迁移源码](examples/feedback/transfer.chaos) |
+| 能把经验变成下次可调用的函数吗？ | 用 `./bin/chaos run --example library --db ./sensors.sqlite3` 学习两个函数。第二次运行加 `--input-json -3`，查看生成的源码和结果 8 | [函数归纳](docs/INDUCTION.md) · [示例](examples/feedback/library.chaos) |
+| 如果多个程序都能解释已知数据，该测哪里？ | `./bin/chaos run --example discover` 自动选择下一次输入。用 `--example abstract` 提取三个设备共享的校准函数，回放验证全部 15 条样例 | [主动观测与复用](docs/DISCOVERY.md) · [实验源码](examples/feedback/abstract.chaos) |
+| 能只给读数，让程序自己写函数吗？ | `./bin/chaos run --example synthesize` 从三组样例合成函数，组合已有程序，用未见读数验收 | [程序合成手册](docs/SYNTHESIS.md) · [示例](examples/feedback/synthesize.chaos) |
+| 旧经验失效了，下一次还用吗？ | `./bin/chaos run --example strategy` 看一次误判如何改变下一轮搜索，再用独立样例检查结果 | [逐轮操作与对照实验](docs/STRATEGY.md) · [示例](examples/feedback/strategy.chaos) |
+| 智能体能自己学会何时需要补测吗？ | `./bin/chaos run --example cognition` 让 Bot 从不同设备的经验学出分支，试试换一批设备后会怎样 | [元学习与认知结构进化](docs/COGNITION.md) · [示例](examples/feedback/cognition.chaos) |
+| 学会新任务，旧能力还在吗？ | `./bin/chaos run --example plasticity` 让 Bot 从两路传感器中学出第三种读数。加 `--input-json '"compose"'` 试试零训练预算 | [神经模块生长与重组](docs/PLASTICITY.md) · [示例](examples/feedback/plasticity.chaos) |
+| 三个模块满了，第四项任务放哪儿？ | `./bin/chaos run --example compact` 让 Bot 用两路信号重新算出三项读数。加 `--input-json '"reject"'` 看它如何否决一次误合并 | [模块重构与独立复验](docs/CONSOLIDATION.md) · [示例](examples/feedback/consolidate_modules.chaos) |
+| 下一课，Bot 能自己选吗？ | `./bin/chaos run --example curriculum` 读取传感器并选择学习目标。加 `--input-json '"all"'` 看一次看似简单的任务为什么没有通过 | [自主课程与能力评估](docs/CURRICULUM.md) · [示例](examples/feedback/curriculum.chaos) |
+| 加减法能帮 Bot 学会乘法吗？ | `./bin/chaos run --example structure` 让 Bot 用旧读数选择新网络。加 `--input-json '"reject"'` 看错误验收如何阻止接入 | [结构搜索与迁移](docs/STRUCTURE.md) · [示例](examples/feedback/structure.chaos) |
+| 没有学过的函数，Bot 先测什么？ | `./bin/chaos run --example invent` 让它在三只开关里找出互相影响的两只，训练并复测新函数 | [自主探测](docs/INVENTION.md) · [示例](examples/feedback/invent.chaos) |
+| 智能体能自己提出新目标吗？ | `./bin/chaos run --example growth` 先学两个传感器函数，再用无标签输入提出第三个函数。独立验收后可直接调用，后续任务记下每个函数的贡献 | [开放式能力进化](docs/GROWTH.md) · [示例](examples/feedback/growth.chaos) |
+| 为什么三个智能体后来只调用一个？ | `./bin/chaos run --example architecture` 让学过的算子换一组输入继续工作。连续成功的协作可以变成新算子，后续任务还能复用它 | [认知架构实验](docs/ARCHITECTURE.md) · [示例](examples/feedback/architecture.chaos) |
 | 混合计算 | 从 Aer 的测量计数学习未知角度，或用合成数字信号研究储备池记忆 | [量子与神经网络](examples/feedback/hybrid.chaos) · [后端与运行方法](examples/feedback/README.md) |
 | 长期目标 | Bot 组合计划、执行与验收；Session／Process 持久化工作状态 | [原生 Bot](docs/NATIVE_BOTS.md) · [持久示例](examples/durable-bot/main.chaos) |
 | 交互与引导 | 订阅公开事件、在接收点追加指导、显式停止 | [实时交互](docs/REALTIME.md) |
@@ -220,7 +255,7 @@ ui_artifact("page", "系统实时网络",
 
 ## 更多影片
 
-[上一版《第五次更新》](https://raw.githubusercontent.com/Cattmonkey/ChaosIntelligence/v0.158.0/showcase/film.mp4) · [复现实验](docs/FEEDBACK.md#查看五轮验证结果)
+[《谁能接手？》](https://github.com/Cattmonkey/ChaosIntelligence/blob/afedcfb35ad4679b53a327db445c5489d37181ad/showcase/film.mp4) · [《谁来验证？》](https://github.com/Cattmonkey/ChaosIntelligence/releases/download/v0.159.0/Chaos-Intelligence-Verify.mp4) · [《第五次更新》](https://raw.githubusercontent.com/Cattmonkey/ChaosIntelligence/v0.158.0/showcase/film.mp4) · [复现实验](docs/FEEDBACK.md#查看五轮验证结果)
 
 <a id="research-film"></a>
 

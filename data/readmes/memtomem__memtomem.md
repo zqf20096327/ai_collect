@@ -26,7 +26,29 @@ memtomem is hook-free by default. You and your agent choose what to save, and yo
 
 ## Install
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. It includes `uvx`, which the plugins use to start the memtomem server. Install and sign in to your coding agent ([Claude Code](https://code.claude.com/docs/en/quickstart), [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)). Then install the `mm` CLI.
+One command installs memtomem, connects your coding agents, and shows a memory it found.
+
+**macOS and Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/memtomem/memtomem/main/install.sh | sh
+```
+
+**Windows**
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/memtomem/memtomem/main/install.ps1 | iex"
+```
+
+It asks no questions and needs no administrator rights. If [uv](https://docs.astral.sh/uv/) is missing, it installs uv, which downloads Python 3.12 when needed. Then it installs `memtomem[all]` and runs `mm setup`:
+
+- It creates your memory store, unless you have one. An existing store keeps its settings.
+- It indexes the memory files Claude Code and Codex CLI already keep, or writes one first note.
+- It connects each agent it finds: Claude Code, Codex CLI, Cursor, Antigravity CLI, OpenCode, Kimi Code, Hermes Agent, and OpenClaw.
+
+The first run downloads about 580 MB (Linux, arm64). The semantic search model takes about 490 MB on disk. If the model can't be downloaded, setup uses keyword search and prints the commands that turn semantic search on later. To skip the model, add `-s -- --preset minimal` after `sh`. To disconnect the agents again, run `mm setup --undo`; for some agents it prints a command for you to run. Alpine Linux isn't supported.
+
+To do the same steps yourself, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. It includes `uvx`, which the plugins use to start the memtomem server. Install and sign in to your coding agent ([Claude Code](https://code.claude.com/docs/en/quickstart), [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)). Then install the `mm` CLI.
 
 ```bash
 uv tool install --python 3.12 'memtomem[all]'
@@ -34,7 +56,7 @@ uv tool install --python 3.12 'memtomem[all]'
 
 Both the CLI and the plugin server require a copy of Python 3.12 that uv can find or download. If your shell cannot find `mm`, run `uv tool update-shell` and open a new shell.
 
-If you already have saved memories or memtomem settings, skip initialization. Otherwise, create your memory store once by following [step 2 of the plugin quickstart](docs/guides/plugin-quickstart.md#2-shared-setup-initialize-your-user-memory-store-once). That step also explains what to do if uv cannot download Python 3.12.
+If uv cannot download Python 3.12, see [step 2 of the plugin quickstart](docs/guides/plugin-quickstart.md#2-shared-setup-initialize-your-user-memory-store-once). That step also creates a store for personal memories. Project handoffs work without it.
 
 If you already have a manual MCP registration for memtomem, read [Keep manual MCP and plugin skills](docs/guides/mcp-clients.md#keep-manual-mcp-and-plugin-skills) before starting a session with the plugin. Depending on the client, both servers might run, or the client might use only the manual entry. The guide includes a read-only check for each client.
 
@@ -54,13 +76,19 @@ codex plugin marketplace add memtomem/memtomem
 codex plugin add memtomem@memtomem
 ```
 
-Run this command at the root of each Git repository where you want to save project memories.
+Run this command at the root of each Git repository where you want to save project memories. It creates `.memtomem/memories.local` and adds it to `.gitignore`.
 
 ```bash
 mm mem init --scope project_local
 ```
 
-Start a new session from the same Git root. Run `/memtomem:brief` in Claude Code or `$memtomem:memtomem-brief` in Codex CLI. The [plugin quickstart](docs/guides/plugin-quickstart.md) explains how to check the connection and handle an existing manual registration.
+### Your first handoff
+
+1. Start a new session from the same Git root and work on something as usual.
+2. Before you close the session, run `/memtomem:handoff save` in Claude Code or `$memtomem:memtomem-handoff save` in Codex CLI. The agent prints a `handoff_id`.
+3. Start another session from the same Git root, in either agent. Run `/memtomem:handoff resume <handoff_id>` in Claude Code or `$memtomem:memtomem-handoff resume <handoff_id>` in Codex CLI. The agent compares the checkpoint with your repository before it continues.
+
+If you no longer have the ID, run `/memtomem:brief` in Claude Code or `$memtomem:memtomem-brief` in Codex CLI to list the active ones. If a command does not appear or the server does not answer, the [plugin quickstart](docs/guides/plugin-quickstart.md) explains how to check the connection.
 
 For OpenCode, Kimi Code, Antigravity, and Cursor, see [Coding agents](#coding-agents). For other MCP clients, follow the [Quick Start](#quick-start) or [let your coding agent set it up](#set-it-up-from-your-coding-agent).
 
@@ -159,7 +187,7 @@ If you have only a newer Python version and `python-downloads = "never"` or `"ma
 
 To fix this, install Python 3.12 first. The command `uv python install 3.12` works with `"manual"` but cannot download Python with `"never"`. You can also use a newer interpreter you already have. Run `uv tool install --python 3.13 'memtomem[all]'` with your version in place of `3.13`.
 
-`[all]` includes ONNX dense embeddings, the Korean tokenizer, the code chunker, and the Web UI (about 340 MB before model downloads). Ollama and OpenAI embeddings require no extra packages. For a smaller installation, see [Other install options](#minimal-install).
+`[all]` includes ONNX dense embeddings, the Korean tokenizer, the code chunker, and the Web UI (about 440 MB on macOS and 515 MB on Linux, before model downloads). Ollama and OpenAI embeddings require no extra packages. For a smaller installation, see [Other install options](#minimal-install).
 
 ### 2. Setup
 
@@ -219,7 +247,7 @@ You can also try the [browser demo](https://memtomem.github.io/memtomem/) with s
 <summary><b>Other install options</b></summary>
 
 <a id="minimal-install"></a>
-**Minimal** (no bundled model, about 50 MB):
+**Minimal** (no bundled model, about 70 MB):
 ```bash
 uv tool install --python 3.12 memtomem   # no extras — no local ONNX model, Web UI or Korean tokenizer until you add them; Ollama/OpenAI embeddings still work
 ```

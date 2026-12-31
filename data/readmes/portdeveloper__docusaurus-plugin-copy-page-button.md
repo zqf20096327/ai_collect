@@ -67,8 +67,6 @@ Source-confirmed public docs sites:
 
 Using this plugin? Open a PR to add your project.
 
-In review for [Cypress documentation](https://github.com/cypress-io/cypress-documentation/pull/6462), [Uniswap docs](https://github.com/Uniswap/docs/pull/1132), [Osmosis docs](https://github.com/osmosis-labs/docs/pull/342), [BandChain docs](https://github.com/bandprotocol/bandchain-docs/pull/93), [Capacitor docs](https://github.com/ionic-team/capacitor-docs/pull/556), [Lerna](https://github.com/lerna/lerna/pull/4368), and [Sequelize](https://github.com/sequelize/website/pull/840).
-
 ## Why Use This Plugin?
 
 - **AI-Ready Content**: Instantly convert documentation pages to clean markdown for ChatGPT, Claude, Perplexity, or other AI tools
@@ -195,6 +193,23 @@ export default function DocItemLayout(props) {
 This path is best when maintainers care about first paint, exact visual placement, or avoiding any post-hydration DOM insertion.
 
 ## Configuration
+
+### Split-button mode (one-click copy)
+
+Set `splitButton: true` to render a split button where clicking **Copy page** immediately copies the Markdown (showing a `"Copied!"` checkmark) and clicking the chevron opens the dropdown menu:
+
+```js
+module.exports = {
+  plugins: [
+    [
+      "docusaurus-plugin-copy-page-button",
+      {
+        splitButton: true,
+      },
+    ],
+  ],
+};
+```
 
 ### Enabled Actions
 
@@ -444,6 +459,8 @@ Available translation IDs:
 | ID | Default English |
 |---|---|
 | `copyPageButton.button.label` | `Copy page` (visible button text) |
+| `copyPageButton.button.copied` | `Copied!` (temporary confirmation text after copying) |
+| `copyPageButton.button.moreActions` | `More actions` (`aria-label` on the split-button dropdown toggle) |
 | `copyPageButton.copy.title` / `.description` | `Copy page` / `Copy the page as Markdown for LLMs` |
 | `copyPageButton.view.title` / `.description` | `View as Markdown` / `View this page as plain text` |
 | `copyPageButton.copyLink.title` / `.description` | `Copy link to Markdown` / `Copy this page's .md URL` |
@@ -454,6 +471,26 @@ Available translation IDs:
 | `copyPageButton.mcpCopy.title` / `.description` | `Copy MCP config` / `Copy MCP server JSON` |
 | `copyPageButton.mcpCursor.title` / `.description` | `Install in Cursor` / `Open Cursor MCP installer` |
 | `copyPageButton.mcpVscode.title` / `.description` | `Install in VS Code` / `Open VS Code MCP installer` |
+| `copyPageButton.ai.prompt` | `Please read and explain this documentation page: {url} ...` (supports `{url}` placeholder) |
+
+#### Customizing the AI prompt
+
+Override the prompt sent to ChatGPT, Claude, Perplexity, and Gemini directly via the `prompt` option using `{url}` for the resolved page (or `.md`) URL:
+
+```js
+module.exports = {
+  plugins: [
+    [
+      "docusaurus-plugin-copy-page-button",
+      {
+        prompt: "Summarize this documentation page and highlight key APIs: {url}",
+      },
+    ],
+  ],
+};
+```
+
+When rendering `<CopyPageButton />` directly (Option 4), `prompt` also accepts a `(pageUrl) => string` function.
 
 ## Markdown URL routes
 

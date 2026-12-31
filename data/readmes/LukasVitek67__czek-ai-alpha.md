@@ -8,6 +8,8 @@
 > - Free modely mají limity, které se mění ze dne na den; občas prostě nic neodpoví.
 > - Chyby a nápady hlas v [Issues](../../issues) – přesně kvůli tomu je repo veřejné.
 
+**[Web s ukázkou a stažením](https://lukasvitek67.github.io/czek-ai-alpha/)**
+
 **czek-ai** je desktopový kódovací agent (podobně jako Claude Code nebo Codex) nad **free modely** z mnoha
 poskytovatelů. Vznikl pro naši třídu, když jsme přišli o placené AI nástroje. Cílem je, aby měl každý spolužák zdarma
 agenta, který umí opravdu pracovat na kódu – a aby ho celá třída mohla společně vylepšovat.
@@ -15,7 +17,7 @@ agenta, který umí opravdu pracovat na kódu – a aby ho celá třída mohla s
 ## Jak to funguje
 
 - **Agent** je [OpenCode](https://opencode.ai), **směrování mezi modely** dělá [OmniRoute](https://github.com/diegosouzapw/OmniRoute).
-  czek-ai oboje sama nainstaluje, nastaví a spustí (Windows).
+  czek-ai oboje samo nainstaluje, nastaví a spustí (Windows).
 - **Tierlisty** (Max, High, …) skládají free modely podle síly. Pořadí se řídí **měřením na skutečných úlohách**
   (`src/evidence.js`, `src/model-evidence.json`), ne názvem modelu.
 - **Závod modelů** (`src/race.js`): krok agenta jde nejdřív vedoucímu modelu; když mlčí nebo vypadne, hned nastoupí další.
@@ -25,6 +27,8 @@ agenta, který umí opravdu pracovat na kódu – a aby ho celá třída mohla s
   a vybereš u zprávy. Pracuje oficiální program z tvého počítače na limity tvého plánu, ne na placené API. Uprostřed chatu jde přejít k jinému.
   Tlačítko s jeho jménem nahoře otevře původní program dole v okně a pokračuje ve stejné konverzaci. Řekneš-li si Claudovi o artifact, otevře se samo a
   udělá skutečný artifact na claude.ai, i 3D model; jeho stránka se ukáže vedle chatu.
+- **Výběr modelu**: vlevo ikony služeb (czek-ai, Claude, ChatGPT, Gemini), vedle jen hlavní modely a jejich effort (Auto ho volí podle úkolu). U czek-ai jsou jen tiery,
+  jednotlivé modely ukáže Podrobný výběr. Nepřipojené předplatné zapneš rovnou odsud.
 - **Nápověda s obrázky a help chat** (F1): krátké návody s číslovanými kroky přímo na snímcích appky. Napiš, co potřebuješ, a levný model
   poradí, ukáže fotku a odkáže na správnou stránku. Tlačítko **Ukázat v appce** tě tam rovnou přenese.
 - **Nastavení krok za krokem**: při prvním spuštění projdeš jazyk, klíče k modelům zdarma (Gemini, OpenRouter, NVIDIA, Z.ai),

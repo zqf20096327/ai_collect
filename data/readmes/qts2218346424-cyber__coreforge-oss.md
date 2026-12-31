@@ -18,7 +18,7 @@
 <p>
   <a href="https://claudexxb.online"><img src="https://img.shields.io/badge/⚡_1秒免注册在线试用-claudexxb.online-0071E3?style=for-the-badge" alt="1秒免注册在线试用" /></a>
   <a href="https://github.com/qts2218346424-cyber/coreforge-oss/releases/latest"><img src="https://img.shields.io/badge/⬇_下载桌面版-Releases-10B981?style=for-the-badge" alt="下载桌面版" /></a>
-  <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/🚀_30秒本地启动-v2.3.0-1D1D1F?style=for-the-badge" alt="30秒本地启动 v2.3.0" /></a>
+  <a href="#-30-秒快速上手"><img src="https://img.shields.io/badge/🚀_30秒本地启动-v2.4.0-1D1D1F?style=for-the-badge" alt="30秒本地启动 v2.4.0" /></a>
 </p>
 
 <p>
@@ -57,7 +57,7 @@
 > **选哪个版本？** 在本机管理 Obsidian 笔记、离线练习，请使用开源版。系统课堂、账号空间和小维斯多步任务请看独立维护的 [网页版](https://claudexxb.online)。
 
 > [!NOTE]
-> **Windows 安装包已发布**：[下载 CoreForge-Setup-2.3.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.3.0/CoreForge-Setup-2.3.0.exe) · [查看 v2.3.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.3.0)。安装包对应发布标签；体验发布后的改动请使用 `main` 源码或从源码构建 Docker 镜像。
+> **Windows 安装包已发布**：[下载 CoreForge-Setup-2.4.0.exe](https://github.com/qts2218346424-cyber/coreforge-oss/releases/download/v2.4.0/CoreForge-Setup-2.4.0.exe) · [查看 v2.4.0 发布页](https://github.com/qts2218346424-cyber/coreforge-oss/releases/tag/v2.4.0)。安装包对应发布标签；体验发布后的改动请使用 `main` 源码或从源码构建 Docker 镜像。
 
 ## 最近更新 · 2026-12-29
 

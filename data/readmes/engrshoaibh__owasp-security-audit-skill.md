@@ -13,6 +13,7 @@ Check your apps for leaked passwords, security holes, and hidden malware — jus
 [![OWASP Aligned](https://img.shields.io/badge/OWASP-Top%2010%20%7C%20ASVS%20%7C%20MASVS%20%7C%20LLM-0052CC)](https://cheatsheetseries.owasp.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-555555)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/engrshoaibh/owasp-security-audit-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/engrshoaibh/owasp-security-audit-skill)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19121/badge)](https://www.bestpractices.dev/projects/19121)
 [![Security: B — Skills Directory](https://www.skillsdirectory.com/api/skills/engrshoaibh-owasp-security-audit/badge)](https://www.skillsdirectory.com/skills/engrshoaibh-owasp-security-audit)
 
 [**🌐 Website**](https://engrshoaibh.github.io/owasp-security-audit-skill/) · [**🚀 Easy Setup**](#-easy-setup-3-minutes) · [**💬 What to Ask**](#-what-you-can-ask-your-ai) · [**📊 Live Dashboard**](#-see-progress-live-in-your-browser) · [**🔒 Safety Promise**](#-safety-promise) · [**⚙️ Technical Guide (Developers)**](docs/TECHNICAL.md)
@@ -343,8 +344,9 @@ Everything under the hood is documented in one clean reference:
 
 - **[`docs/TECHNICAL.md`](docs/TECHNICAL.md)** — Standalone CLI commands (`repo_intake.py`, `secure_start.py`, `loophole_scanner.py`, `zap_web_scan.py`, `backend_lab.py`, `audit_tracker_cli.py`, `tracker_emit.py`, `setup_tools.py`), GitHub Actions CI & pre-commit hook (`v0.6.0`), OWASP ZAP split full-scan workflow, local Firebase/Supabase lab, all **59 built-in checks**, all **16 reference modules**, and the **60-second OWASP Juice Shop CLI demo**.
 
-### Contributing & License
+### Feedback, Contributing & License
 
-Contributions are welcome — new checklists, scanner rules, and docs improvements. Read [CONTRIBUTING.md](CONTRIBUTING.md) and pick a [`good first issue`](https://github.com/engrshoaibh/owasp-security-audit-skill/labels/good%20first%20issue). Found a vulnerability in this project itself? Follow [SECURITY.md](SECURITY.md). See release history in [CHANGELOG.md](CHANGELOG.md).
-
-Licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
+- **Bug reports & feature/rule requests:** Open an issue via [GitHub Issues](https://github.com/engrshoaibh/owasp-security-audit-skill/issues/new/choose).
+- **Contributions:** Pull requests are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) (setup, coding/testing checklist, and PR process) and pick a [`good first issue`](https://github.com/engrshoaibh/owasp-security-audit-skill/labels/good%20first%20issue).
+- **Security vulnerabilities in this repo:** Follow [SECURITY.md](SECURITY.md).
+- **Releases & license:** See [CHANGELOG.md](CHANGELOG.md). Licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).

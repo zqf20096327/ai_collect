@@ -89,7 +89,7 @@ Press **LilyDive** in the top bar. A flower appears at the top of the window and
 - A click, scroll or key press gives you back control at once. LilyDive goes on when you have left the app alone for 5 seconds.
 - `Esc` stops the request, and a second `Esc` closes LilyDive.
 
-**Speech recognition is part of the app**: nothing to download and no graphics card needed. It tells Vietnamese and English apart by itself. Sound is processed on your computer, is not saved and is not sent anywhere. The microphone stays on until you press **Turn microphone off** or close LilyDive, and what it hears between two requests counts as the next one, so turn it off to talk to others. On an i7-13650HX a short command was recognized in about 0.1 seconds and a sentence of 11 seconds in 0.3. It does mishear: of 80 recordings of people reading Vietnamese it got 8.7% of the words wrong, and of 60 in English 13.1%.
+**Speech recognition is part of the app**: nothing to download and no graphics card needed. It tells Vietnamese and English apart by itself. If you speak another language, pick it in the list beside the microphone button: there are 78 in all, and the model for one is downloaded once (30 to 40 MB). Studio carries out short requests by itself only in Vietnamese and English; in other languages a connected model reads them. Sound is processed on your computer, is not saved and is not sent anywhere. The microphone stays on until you press **Turn microphone off** or close LilyDive, and what it hears between two requests counts as the next one, so turn it off to talk to others. On an i7-13650HX a short command was recognized in about 0.1 seconds and a sentence of 11 seconds in 0.3. It does mishear: of 120 recordings of people reading Vietnamese it got 7.5% of the words wrong, and of 120 in English 8.5%.
 
 LilyDive works in Studio only and does not control other programs.
 
@@ -218,8 +218,8 @@ Thanks to everyone who has contributed code to Lilyzono:
 
 <p>
 <a href="https://github.com/surinatheworld"><img src="https://avatars.githubusercontent.com/u/97045168?s=128&amp;v=4" width="64" height="64" alt="surinatheworld" title="surinatheworld"></a>
-<a href="https://github.com/sapeya-dev"><img src="https://avatars.githubusercontent.com/u/371130022?s=128&amp;v=4" width="64" height="64" alt="sapeya-dev" title="sapeya-dev"></a>
 <a href="https://github.com/vishalhabib99"><img src="https://avatars.githubusercontent.com/u/265632417?s=128&amp;v=4" width="64" height="64" alt="vishalhabib99" title="vishalhabib99"></a>
+<a href="https://github.com/sapeya-dev"><img src="https://avatars.githubusercontent.com/u/371130022?s=128&amp;v=4" width="64" height="64" alt="sapeya-dev" title="sapeya-dev"></a>
 <a href="https://github.com/mzbgq29-ui"><img src="https://avatars.githubusercontent.com/u/318530875?s=128&amp;v=4" width="64" height="64" alt="mzbgq29-ui" title="mzbgq29-ui"></a>
 <a href="https://github.com/jay23606"><img src="https://avatars.githubusercontent.com/u/4602056?s=128&amp;v=4" width="64" height="64" alt="jay23606" title="jay23606"></a>
 <a href="https://github.com/Beehtrix"><img src="https://avatars.githubusercontent.com/u/26940511?s=128&amp;v=4" width="64" height="64" alt="Beehtrix" title="Beehtrix"></a>

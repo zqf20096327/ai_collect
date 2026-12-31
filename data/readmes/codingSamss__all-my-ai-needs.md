@@ -51,6 +51,25 @@ all-my-ai-needs/
 | 社交阅读与收藏整理 `social-reading` | `bilibili` `bird-twitter` `bird-bookmark-folders` `reddit` `linuxdo` `xiaohongshu` |
 | 点名 `manual-only` | `aihot` |
 
+## 可选浏览器 EgoLite
+
+日常浏览可以继续用 Chrome。需要 Agent 在后台操作网页时，可让 Claude Code、Codex 或 Antigravity 通过 `ego-browser` 在 EgoLite 的独立 Space 里完成任务。
+
+1. 从[官网](https://www.egolite.ai/zh-cn/download)安装并启动 EgoLite。可以跳过数据导入，直接用公开页面验证。
+2. 新开 Agent 会话，在 Codex 输入 `$ego-browser`，在 Claude Code 或 Antigravity 输入 `/ego-browser`，后面接任务描述。
+3. 试运行时让 Agent 打开 `https://example.com/`，只返回页面标题并关闭本次 Space。预期标题为 `Example Domain`。
+
+在终端可以检查命令版本和随应用分发的使用说明。
+
+```bash
+ego-browser --version
+ego-browser skill
+```
+
+**账号与隐私**　同一个 Profile 下的 Space 可以共用登录态。建议只登录任务所需的账号。导入 Chrome 资料可能一并复制密码、Cookie 和扩展，导入后两个浏览器不会持续同步。需要操作 Chrome 当前标签页时，仍使用对应平台的 Chrome 工具。
+
+**同步边界**　EgoLite 会为检测到的 Agent 创建或重建同名 Skill 入口。官方说明可能让 Agent 优先使用它，实际选择还取决于各端本地规则。仓库不复制入口、安装包、浏览器资料或登录数据，也不自动启用 MCP 或修改权限。
+
 ## 同步模型
 
 日常同步由 agent 驱动：agent 拉仓库后，读各平台 `skills.meta.yaml` 与 `skills/` 真源，与对应运行目录（`~/.claude/skills`、`~/.gemini/config/skills`、`~/.codex/skills`）做最小差异 diff，人审通过后再落盘。仓库不再提供同步脚本；新机初始化 / 灾备同样由 agent 按 `runtime.yaml` 把全部 skill 铺到运行目录。

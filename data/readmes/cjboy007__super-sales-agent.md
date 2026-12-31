@@ -1,10 +1,12 @@
 # Super Sales Agent — 超级业务员系统
 
+> 状态：本仓库是 v0.1.0 的开源快照（2026-07 代码，2026-12-13 发布 v0.1.0 release）。作者的内部生产系统之后已迁移到多岗位 Agent 架构，本仓库不再跟随功能同步，作为可独立运行的参考实现维护。仓库内示例与测试数据均为合成数据，不含真实客户联系人信息。
+
 **开源的 AI 外贸销售助手（Apache-2.0），采用人工审批门控（human-in-the-loop）架构。**
 
 SSA 覆盖外贸业务员的核心日常工作：收件箱处理、客户档案维护、回复起草、报价准备、客户开发和订单跟踪。AI 负责起草、分析和建议；**所有对客户可见的真实动作（发邮件、发报价、改价格）都必须经过人工审批才会执行**。
 
-克隆即用：无激活码、无注册、无云端依赖。本地运行 `npm run dev` 即可启动，自带合成演示数据和 mock LLM，接入真实模型只需配置一个 API Key。
+克隆即用：无激活码、无注册、无云端依赖。进入 `web-frontend` 目录执行 `npm install && npm run dev` 即可启动，自带合成演示数据和 mock LLM，接入真实模型只需配置一个 API Key。
 
 ## 核心能力概览
 
@@ -290,6 +292,7 @@ If `SSA_LLM_PROVIDER` is not set, SSA auto-detects `DEEPSEEK_API_KEY` first, the
 
 3. **启动本地 UI**
 ```bash
+cd web-frontend
 npm run dev
 ```
 

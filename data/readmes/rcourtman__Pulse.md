@@ -9,7 +9,7 @@
   [![Docker Pulls](https://img.shields.io/docker/pulls/rcourtman/pulse)](https://hub.docker.com/r/rcourtman/pulse)
   [![License](https://img.shields.io/github/license/rcourtman/Pulse)](LICENSE)
 
-  [Live demo](https://demo.pulserelay.pro) · [Documentation](docs/README.md) · [Releases](https://github.com/rcourtman/Pulse/releases) · [Discussions](https://github.com/rcourtman/Pulse/discussions)
+  [Live demo](https://demo.pulserelay.pro) · [Documentation](docs/README.md) · [Releases](https://github.com/rcourtman/Pulse/releases) · [Discussions](https://github.com/rcourtman/Pulse/discussions) · [How Pulse is built](docs/AI_TRANSPARENCY.md)
 </div>
 
 Pulse is a self-hosted monitoring and alerting dashboard for Proxmox, Docker,
@@ -22,14 +22,6 @@ alerts you when something needs attention.
 <p align="center">
   Try the <a href="https://demo.pulserelay.pro">live demo</a> (Proxmox, <a href="https://demo.pulserelay.pro/docker/overview">Docker</a>, Kubernetes, Alerts). No sign-up required.
 </p>
-
-## Who makes Pulse
-
-<img src="docs/images/richard-courtman.webp" alt="Richard Courtman, who makes Pulse" width="120" align="right" />
-
-I'm Richard Courtman. I started Pulse in early 2025 because I kept logging into the Proxmox web UI just to check resource usage. I run it on my own home lab, so I live with every decision I make about it.
-
-I set the direction, decide what reaches you, and answer for everything that ships. If something breaks, it's my problem to fix. Here's [how Pulse is built](docs/AI_TRANSPARENCY.md).
 
 ## Inside Pulse
 
@@ -93,7 +85,7 @@ docker run -d \
   -v pulse_data:/data \
   -e PULSE_DEPLOYMENT_METHOD=docker_run \
   --restart unless-stopped \
-  rcourtman/pulse:v6.11.1
+  rcourtman/pulse:v6.12.0
 ```
 
 <details>
@@ -102,7 +94,7 @@ docker run -d \
 ```yaml
 services:
   pulse:
-    image: rcourtman/pulse:v6.11.1
+    image: rcourtman/pulse:v6.12.0
     container_name: pulse
     ports:
       - "7655:7655"
@@ -122,7 +114,7 @@ volumes:
 Run this as root, on the Proxmox host to create a new LXC, or on the Linux server itself. You need `curl` and `ssh-keygen` (`apt install curl openssh-client`). The command downloads the installer, checks its signature against the pinned `pulse-installer` key, and runs it only if the check passes:
 
 ```bash
-export PULSE_VERSION=v6.11.1
+export PULSE_VERSION=v6.12.0
 curl -fsSLO "https://github.com/rcourtman/Pulse/releases/download/${PULSE_VERSION}/install.sh" &&
 curl -fsSLO "https://github.com/rcourtman/Pulse/releases/download/${PULSE_VERSION}/install.sh.sshsig" &&
 ssh-keygen -Y verify \
@@ -166,6 +158,18 @@ Also available: [Kubernetes with Helm](docs/KUBERNETES.md) · [Full install guid
 
 - **Docs:** [Install](docs/INSTALL.md) · [Configuration](docs/CONFIGURATION.md) · [Production security](docs/PRODUCTION_SECURITY.md) · [API](docs/API.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Code signing](docs/CODE_SIGNING_POLICY.md)
 - **Other languages:** [Deutsch](docs/i18n/de/README.md) · [Español](docs/i18n/es/README.md) · [Français](docs/i18n/fr/README.md)
+
+## Who makes Pulse
+
+<img src="docs/images/richard-courtman.webp" alt="Richard Courtman" width="56" align="right" />
+
+I'm **Richard Courtman**, founder of Pulse Monitoring Ltd. I started Pulse in
+2025 because I kept logging in to Proxmox just to check on my servers. I still
+use it in my own home lab.
+
+Every change to `main` has to pass automated checks. I decide when new features
+are ready for stable releases. [How Pulse is built and tested](docs/AI_TRANSPARENCY.md)
+explains how I use AI coding agents and where you can see the test results.
 
 ## Community and support
 

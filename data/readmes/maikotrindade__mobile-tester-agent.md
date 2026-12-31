@@ -7,12 +7,13 @@
 [![Gradle](https://img.shields.io/badge/Gradle-9.9+-02303A?logo=gradle&logoColor=white)](https://gradle.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
+[![Release](https://img.shields.io/github/v/release/maikotrindade/mobile-tester-agent?include_prereleases)](https://github.com/maikotrindade/mobile-tester-agent/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/maikotrindade/mobile-tester-agent/pulls)
 
 AI-powered UI test automation for **Android, iOS, and React Native** — author scenarios in natural language, let a [Koog](https://docs.koog.ai)-powered LLM agent drive a real device or emulator.
 
-![ai-agentic-mobile-tester (1)](https://github.com/user-attachments/assets/2042cf29-4207-4959-a6c1-e5d0c7d7e373)
+![The dashboard runs a four-step chat scenario while the agent drives the sample app on an Android emulator, then shows the passed report](docs/assets/dashboard-demo.gif)
 
 ---
 
@@ -30,6 +31,12 @@ cp .env.example .env          # then fill in at least one LLM key + HOME_PATH
 # — or run them separately —
 ./gradlew run                                  # backend only
 cd web && npm install && npm run dev           # dashboard only
+```
+
+To run only the backend without building it, download the jar from the [latest release](https://github.com/maikotrindade/mobile-tester-agent/releases), and start it in a folder that has your `.env`:
+
+```bash
+java -jar mobile-tester-agent-0.1.0.jar
 ```
 
 Trigger a test scenario:
@@ -93,8 +100,10 @@ Detailed design lives in [docs/](docs/):
 | [AI Agent](docs/ai-agent.md) | Strategy graph, system prompt, LLM models |
 | [Tools](docs/tools.md) | Full `MobileTestTools` catalog and ADB/UiAutomator utilities |
 | [AI Skills](docs/ai-skills.md) | Skills for Claude, Codex, Gemini and Grok that write and maintain E2E tests |
+| [MCP server](docs/mcp.md) | Run tests and read reports from Claude Code, Cursor or Codex |
 | [Frontend (web)](docs/frontend.md) | React 19 + Vite dashboard, theming, i18n, Firestore |
 | [Dependencies](docs/dependencies.md) | Every third-party library used in backend and frontend |
+| [Releasing](docs/releasing.md) | Versions, changelog and how to publish a release |
 
 ---
 

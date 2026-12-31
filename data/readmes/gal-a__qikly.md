@@ -6,20 +6,20 @@
      server.json exactly. -->
 <!-- mcp-name: io.github.gal-a/qikly -->
 
-[![3,600+ tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=3%2C600%2B%20tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
 [![pypi](https://img.shields.io/pypi/v/qikly?color=blue)](https://pypi.org/project/qikly/)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/gal-a/qikly/blob/main/LICENSE)
+[![marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Qikly%20Test%20Generation-2b8f95)](https://github.com/marketplace/actions/qikly-test-generation)
 
 **qikly plants small faults in your code and shows which ones your tests miss.**
 Free, no key, about 30 seconds. From your project's root folder, point it at any
-module that has tests:
+module or folder that has tests:
 
-```
-pip install qikly
-qikly --score your_module.py
-```
+| pip | | uv, in a uv project ([more on uv](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#installing-with-uv)) |
+|---|:---:|---|
+| `pip install qikly`<br>`qikly --score your_module.py` | **or** | `uv run --no-sync --with qikly qikly --score your_module.py` |
 
-It can also write tests from your spec, with criteria the coding agent never sees ([start here](https://github.com/gal-a/qikly#start-here)).
+It can also write tests from your spec, with criteria the coding agent never sees ([see Independent SDD](https://github.com/gal-a/qikly#why-use-qikly)).
 
 [![The smoke alarm house from qikly.com after an inspection. Each of six rooms is a function in your code, with a smoke detector standing for a test. Your tests say 6 of 6 passed, but qikly found 4 of 6 caught: bedroom_lights_on, laundry_dryer_on, bathroom_heater_on and kitchen_oven_on are caught, while patio_stove_on and garage_charger_on are missed, each a question about behaviour nothing checks. The alarm panel keeps the score.](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/score_flow.png)](https://qikly.com)
 
@@ -27,16 +27,12 @@ It can also write tests from your spec, with criteria the coding agent never see
 
 [Start here](https://github.com/gal-a/qikly#start-here) · [Use it from your agent](https://github.com/gal-a/qikly#use-it-from-your-coding-agent) · [What it has caught](https://github.com/gal-a/qikly#examples-of-what-qikly-has-actually-caught) · [Full guide](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md) · [Privacy](https://github.com/gal-a/qikly#privacy)
 
-Already in a uv project? Skip the install: `uv run --no-sync --with qikly qikly --score your_module.py` ([more on uv](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#installing-with-uv)).
-
 ## What --score does: your code is a house, your tests are its smoke detectors
 
 Think of your code as a house and your tests as its smoke detectors. The **house** is the code
 you point `--score` at (a file or a folder), a **room** is a function in it (or a changed line),
 a **detector** is one of your tests, and the **smoke** is a fault qikly plants on purpose. qikly is
 the inspector: it puffs fake smoke into one room at a time and notes which rooms stayed quiet.
-
-This is not smoke testing, the quick check that a build works at all: here the smoke is a planted fault.
 
 Every row in this table is what `qikly --score` does. The flags that change it are in the table after it.
 
@@ -52,6 +48,8 @@ Every row in this table is what `qikly --score` does. The flags that change it a
 | | 🔌 Rooms with no detector wired in | Scored files your tests never ran, named in `never_ran`; every room in them counts as missed |
 | **In CI** | 🔁 An inspection on every change to the house | No model and no key, so it can run on every pull request; see [Score the tests on a pull request](https://github.com/gal-a/qikly/blob/main/docs/SCORE_PULL_REQUESTS.md) and "Using --score in CI" below |
 
+*Note: this is not smoke testing, the quick check that a build works at all. Here the smoke is a planted fault.*
+
 Other flags: what `--score` plants and runs, its report, and what comes next.
 
 | Block | In the house | In your code | Flag |
@@ -59,13 +57,14 @@ Other flags: what `--score` plants and runs, its report, and what comes next.
 | **Setup** | 📌 Telling the inspector which detectors to check | You name the tests to run, instead of letting qikly find the ones that import your code | `--with-tests PATH` |
 | | 🔨 Only the rooms rebuilt this week | Only the lines changed since `REF`; every fault there is planted, up to 150 | `--changed-since REF` |
 | | ➕ More kinds of smoke | Extra kinds of fault: arguments, None, strings, loops, or all. Off by default so scores compare | `--score-kinds KINDS` |
-| | 🧪 Smoke of your own | Your own faults, one JSON line each, scored apart and not counted by `--max-missed` ([how](https://github.com/gal-a/qikly/blob/main/docs/EXISTING_CODE_AND_HELPERS.md#faults-of-your-own---extra-faults)) | `--extra-faults FILE` |
+| | 🧪 Smoke of your own | Your own faults, one JSON line each, scored apart and excluded from `--max-missed N` ([how](https://github.com/gal-a/qikly/blob/main/docs/EXISTING_CODE_AND_HELPERS.md#faults-of-your-own---extra-faults)) | `--extra-faults FILE` |
 | **Sample and speed** | 🔢 Fewer or more rooms checked | How many faults are planted | `--score-mutants N` |
 | | 🌫️ Smoke in every room, not a sample | Plant every fault qikly can find; it says how long first. Not with `--score-mutants` | `--score-exhaustive` |
 | | 🎲 The same rooms on every visit | The same seed plants the same faults, so two scores compare | `--score-seed N` |
 | | 👷 Several inspectors at once | How many faults run at once, each in its own copy; 1 runs one at a time | `--score-workers N` |
 | **The result** | 🔍 A detector that sounded by chance? | Each caught fault runs again; a catch that does not repeat is listed as unstable, left out of the caught count, and counted as missed in the upper limit on the margin row above. `--max-missed` does not count it. About twice the time when every fault is caught | `--score-recheck` |
-| **The report** | 🤖 The inspector's notes, in a form a machine can read | One JSON document instead of the report, with a `comment` ready to post on a pull request | `--json` |
+| **The report** | 🔬 Which detectors were active when the original lines ran | Experimental. Runs your untouched tests once more under coverage.py (install it first) and adds a trace of the original code to the report. Never skips tests | `--score-coverage` |
+| | 🤖 The inspector's notes, in a form a machine can read | One JSON document instead of the report, with a `comment` ready to post on a pull request | `--json` |
 | | 🛑 Failing the house when too many rooms stayed quiet | Exit 3 when more of the faults qikly planted (not `--extra-faults`) are missed than `N` | `--max-missed N` |
 | **Next** | 🛠️ Add detectors where it stayed quiet | `--scaffold` writes a task file from the questions, `--tasks` writes tests (needs a key), `--take-tests` copies them in and runs them | `--scaffold`, `--tasks`, `--take-tests` |
 | | 🔥 A real fire, possibly | A new test written from the documentation (not one of your existing tests) that fails on your untouched code may be a bug: check it by hand | `--take-tests`; the `--score` report says when to check by hand |
@@ -76,8 +75,10 @@ Commands outside the house picture:
 |---|---|
 | `--explain TASK` | Shows the withheld criteria side by side, so you see what the coding agent is not shown. Free |
 | `--validate FILE` | Checks the task files for problems before any model is called. Free |
+| `--check-draft FILE` | Checks a pytest draft (`.py` or `.py.txt`) without running it and adds advisory type hints when `ty` is installed. To [compare the cases pytest collects](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#check-which-cases-pytest-collects) from a reviewed `.py` file, add one `expect=ID` per case. Collection imports project code with your permissions. Free, no model call |
 | `--propose-unit-tests --tasks FILE` | Pytest drafts for one module, saved as `.py.txt` files from one paid call on your own key; it prints its provider, model and limits first |
 | `--bad-inputs` | A separate check: it edits valid inputs in small ways and lists broken ones your code still accepts. Runs on its own; accepting one is not a bug by itself |
+| `--find-candidates [PROJECT] [KEY=VALUE]` | One report from your own pytest run and `--bad-inputs`, with the candidates grouped by the kind of edit and a command to run both checks on each group's example. Free, no model call; it lists candidates, not bugs, and its exit code says whether the run worked, not what it found |
 
 ### How passing tests can still miss a change
 
@@ -101,21 +102,22 @@ All your tests can pass and still miss a change. Four common ways (qikly shows t
 | `--changed-since REF` | Plants faults only on the lines this branch changed since `REF` (for example `origin/main`), including work not yet committed |
 | `--json` | Prints one JSON document instead of the report: `status`, `planted`, `caught`, `missed`, `files`, and a `comment` ready to post |
 | `--max-missed N` | Exits 3 when more built-in faults are missed than `N`; `0` fails on any miss. Run it as advice first, because some misses are equivalent mutants |
+| `--max-missed extra=0` | Score only the faults in `--extra-faults FILE` and [require a test failure for each](https://github.com/gal-a/qikly/blob/main/docs/EXISTING_CODE_AND_HELPERS.md#require-every-supplied-fault-in-ci). Use `--max-missed N,extra=0` to check both limits |
 
 `--score-seed`, `--score-kinds` and `--score-recheck` work the same in CI; see the flags table above.
 
 | Exit code | Meaning |
 |---|---|
-| 0 | Scored, or nothing to score. Misses do not change this |
+| 0 | Scored, or nothing to score. Any requested checks passed |
 | 1 | Could not score, for example the tests fail before any fault is planted |
 | 2 | The command needs correcting |
-| 3 | More faults were missed than `--max-missed N` allows |
+| 3 | A `--max-missed` limit failed. The JSON field `failed_limits` names each failed limit |
 | 130 | Stopped from the keyboard before anything was planted |
 
 | `status` in the JSON | Meaning |
 |---|---|
 | `scored` | Faults were planted and your tests were run against each one |
-| `nothing_changed` | The changed lines hold nothing the chosen kinds of fault change. Exit 0. `--score-kinds all` may find something to plant |
+| `nothing_changed` | The changed lines hold nothing the chosen kinds of fault change. Exit 0 unless `extra=0` requires faults. `--score-kinds all` may find something to plant |
 | `not_scored` | qikly could not score; `reason` says why |
 
 A failed check does not block a merge by itself. To block one, require the `score` check in your branch rules, and delete the `paths` filter from the workflow: a pull request the filter skips never reports the check.
@@ -163,39 +165,50 @@ It also surfaced 4 real problems; 2 are fixed so far.
 
 ## Start here
 
-**Before you start**, three things:
+**Before you start**, two things:
 
 1. **Install qikly** in your test environment with `pip install --upgrade qikly`
    or [run it with uv](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#installing-with-uv).
    [What it installs](https://github.com/gal-a/qikly/blob/main/docs/DEPENDENCIES.md): four packages.
-2. **Set one API key**, for steps 2 and 3: Google Gemini (free tier, no card),
-   Anthropic or OpenAI. In the terminal you will run qikly from:
+2. **Check your tests pass on their own**, from your project's root folder:
+   `python -m pytest`. `--score` runs them the same way, so a missing package or
+   the wrong Python version stops it too. (With uv's `--no-sync`, install your
+   test dependencies first.)
 
-   ```bash
-   export GEMINI_API_KEY="..."          # macOS and Linux
-   $env:GEMINI_API_KEY = "..."          # Windows PowerShell
-   ```
-
-   [Getting a key, and the other two providers](https://github.com/gal-a/qikly/blob/main/docs/PROVIDER_KEY_SETUP.md).
-   Step 1 needs no key; without one, step 2 leaves every answer for you to
-   write.
-3. **Check your tests pass on their own**, from your project's root folder:
-   `python -m pytest`. qikly runs them the same way, so a missing package or
-   the wrong Python version stops step 1 too.
-
-Then run these from that root folder. Each takes one module or a whole
-folder, and the same path in every step:
+Then run these from that root folder. `--score` takes one module or a whole
+folder. Neither command below needs a key (`parser:parse` and `samples/` are
+placeholders for your function and a folder of valid example inputs):
 
 ```bash
-qikly --score my_module.py       # 1. what your tests miss         free, no key
-qikly --scaffold my_module.py    # 2. the drafted spec, to check   a fraction of a cent
-qikly --tasks my_module.py       # 3. the run                      a cent or so
+qikly --score my_module.py                               # what your tests miss
+qikly --bad-inputs target=parser:parse seeds=samples/    # broken inputs your code accepts, as questions
 ```
 
 1. **`--score` scores the tests you have** and names the planted faults they did not notice,
    each as a question. It finds your tests itself, or takes `--with-tests tests/`.
    This score covers only the kinds of change qikly plants. It does not show that the
    code is correct or that error paths are tested.
+
+**`--bad-inputs` is a separate free check.** It edits valid inputs in small ways and lists
+the broken ones your code still accepts. Accepting one is not a bug by itself
+([in full](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#bad-inputs-in-full)).
+
+**For `--scaffold` and `--tasks` only, set one API key:** Google Gemini (free tier, no card),
+Anthropic or OpenAI. In the terminal you will run qikly from:
+
+```bash
+export GEMINI_API_KEY="..."          # macOS and Linux
+$env:GEMINI_API_KEY = "..."          # Windows PowerShell
+```
+
+[Getting a key, and the other two providers](https://github.com/gal-a/qikly/blob/main/docs/PROVIDER_KEY_SETUP.md).
+Without a key, `--scaffold` leaves every answer for you to write. Then, with the same path as in `--score`:
+
+```bash
+qikly --scaffold my_module.py    # 2. the drafted spec, to check   a fraction of a cent
+qikly --tasks my_module.py       # 3. the run                      a cent or so
+```
+
 2. **`--scaffold` drafts the spec** as a task file. With a key, a spec agent answers each
    question from your README, docs and docstrings, never your code, and marks what it could
    not decide as a TODO for you:
@@ -354,6 +367,7 @@ Gemini by default; OpenAI and Anthropic are supported. Each agent role (code, te
 - [Good to know](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#good-to-know) and [installing with uv](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#installing-with-uv)
 - [How to use the tools](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#how-to-use-the-tools-in-this-project) and [the free commands](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#the-free-commands-in-detail)
 - [What `--demo` looks like](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#what---demo-looks-like)
+- [Investigate a missed rule in an unfamiliar Python project](https://github.com/gal-a/qikly/blob/main/docs/UNFAMILIAR_PROJECT.md)
 - [Quick start on your own data](https://github.com/gal-a/qikly/blob/main/docs/QUICK_START_ON_YOUR_OWN_DATA.md) and [two kinds of test data](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#two-kinds-of-test-data-from-two-different-sources)
 - [Running](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#running) and [output](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#output)
 - [Use it in CI](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#use-it-in-ci), also on the [GitHub Marketplace](https://github.com/marketplace/actions/qikly-test-generation)

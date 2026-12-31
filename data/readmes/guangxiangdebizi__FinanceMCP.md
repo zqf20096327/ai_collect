@@ -44,6 +44,7 @@
 > **v5.4.0** [历史时点研究](docs/historical-research.md)：按披露日查财报、核对两份财务事实。因子分组在信号日锁定，支持自带历史股票池和交易日历。分组收益口径变更，不能直接拼接旧结果。
 > **v5.5.0** [财报复算](docs/historical-research.md#replay)：在本机冻结并校验选中的事实，批量核对缺列、差额与舍入区间，按原表逐项拆解净利与经营现金流的差额。滚动名单可声明最后有效日，缺档不回填。
 > **v5.6.0** [分权限追加和重放财报](docs/archive.md)，[按披露版本核对财报和单季数](docs/statement-validation.md)，[按交易状态检验滚动股票池](docs/universe-validation.md)。A 股日线省略 `adjust` 恢复 v5.0.1 口径，跨源研究请显式指定。
+> **v5.7.0** 可选接入 [AssetFeed](#assetfeed-api-key)，按标的查每日提及次数与情绪指数。目录会在调用前提示额度消耗。只配置它不会隐藏免费工具。
 
 > [!NOTE]
 > 需要在 Trae、Cursor、Claude Code 和 Codex 之间共享模型 Prompt/KV-cache 路由及对话 lineage 时，可选启动独立的 [`finance-cache-gateway`](./docs/cache-gateway.md)。它使用单独的进程、端口和配置；不修改现有 MCP Tool、stdio 或 `/mcp` 接口，不启用时现有用法完全不变。
@@ -91,6 +92,7 @@ flowchart LR
     R -->|全球新闻| G[Twingly]
     R -->|可选扩展| Q[Qveris]
     R -->|可选扩展| H[恒生聚源]
+    R -->|目录：提及量与情绪| A[AssetFeed] --> O
     R -->|Crypto| B[Binance]
     R -->|行情与目录| F[本地因子引擎及缓存]
     R -->|调用方提供的事实| D[本地版本回放与财报核对] --> O
@@ -108,6 +110,7 @@ X-Tushare-Token: YOUR_TUSHARE_TOKEN
 X-Qveris-Api-Key: YOUR_QVERIS_API_KEY
 X-Twingly-Api-Key: YOUR_TWINGLY_API_KEY
 X-Gildata-Token: YOUR_GILDATA_TOKEN
+X-Assetfeed-Api-Key: YOUR_ASSETFEED_API_KEY
 X-Finance-Source-Priority: twingly,qveris,tushare,binance,gildata
 ```
 
@@ -141,7 +144,7 @@ tushare,twingly,qveris,binance,gildata
 > Twingly 是可选的全球新闻源。未提供 `X-Twingly-Api-Key` / `TWINGLY_API_KEY` 时不会调用。FinanceMCP 只返回标题、来源、时间、文章与站点标识、URL、语言/地区、栏目和去重元数据，不返回或持久化文章全文。
 
 > [!NOTE]
-> 恒生聚源是可选扩展。未提供 `X-Gildata-Token` / `GILDATA_TOKEN` 时不会调用。配置后，除了常用工具，还会多出三个目录工具 `data_api_search` / `data_api_describe` / `data_api_call`，可按中文关键词查找并调用聚源的只读接口。覆盖范围和 Token 申请见 [恒生聚源 Token](#gildata)。
+> 恒生聚源是可选扩展。未提供 `X-Gildata-Token` / `GILDATA_TOKEN` 时不会调用。配置后，可用已有的三个目录工具 `data_api_search` / `data_api_describe` / `data_api_call` 查找并调用聚源的只读接口。覆盖范围和 Token 申请见 [恒生聚源 Token](#gildata)。
 
 ### 免 Key 公开数据
 
@@ -159,15 +162,15 @@ FINANCE_DISABLED=polymarket,alternativeme,fund_data
 
 工具列表、数据源路由和搜索范围会立即跟着变。服务端和请求两边的设置会合并，请求只能多关，不能打开服务端关掉的。想把免 Key 目录和三个目录工具整体关掉，设置 `FINANCE_TOOL_PROFILE=core`。
 
-数据源 ID：`tushare`、`twingly`、`qveris`、`gildata`、`binance`、`web`、`local`、`factors`、`fundamentals`、`polymarket`、`alternativeme`、`bitpont`、`secedgar`、`ustreasury`、`nyfed`、`cftc`、`worldbank`、`frankfurter`。
+数据源 ID：`tushare`、`twingly`、`qveris`、`gildata`、`binance`、`web`、`local`、`factors`、`fundamentals`、`polymarket`、`alternativeme`、`assetfeed`、`bitpont`、`secedgar`、`ustreasury`、`nyfed`、`cftc`、`worldbank`、`frankfurter`。
 
 ### 按数据形状自适应展示
 
-返回表格的数据源（目前是恒生聚源和免 Key 公开数据）由统一的展示层排版：单行显示为字段清单，各行相同的列只在表头上方写一次，列太多时按重要性保留，凡有省略都会写明。用工具参数 `view`、请求头 `X-Finance-View` 或环境变量 `FINANCE_VIEW` 选择 `auto`（默认）、`compact`（窄屏）或 `full`（不省略）。详见 [docs/tool-availability.md](docs/tool-availability.md)。
+表格由统一的展示层排版：单行显示为字段清单，各行相同的列只在表头上方写一次，列太多时按重要性保留，凡有省略都会写明。用工具参数 `view`、请求头 `X-Finance-View` 或环境变量 `FINANCE_VIEW` 选择 `auto`（默认）、`compact`（窄屏）或 `full`（不省略）。详见 [docs/tool-availability.md](docs/tool-availability.md)。
 
 ### 按凭证动态显示 Tools
 
-`tools/list` 会根据当前 MCP 请求实际携带的凭证裁剪工具目录：只传 Twingly Key 时展示两个现有新闻 Tools，只传 Qveris Key 时只展示 Qveris adapter 覆盖的现有 Tools，只传 Tushare Token 时只展示 Tushare 覆盖的 Tools，只传恒生聚源 Token 时展示它覆盖的 5 个常用 Tools；同时传入多种凭证时展示并集。没有凭证时仅展示公共数据源与本地工具。三个目录工具始终显示，其说明会列出当前请求能搜索的范围。`tools/call` 也执行相同校验，避免 AI 调用到当前请求无法使用的数据源。
+`tools/list` 按当前请求的凭证筛选常用工具。只传 Twingly Key 时展示两个新闻工具，只传恒生聚源 Token 时展示它覆盖的 5 个常用工具。多个来源取并集。没有凭证时展示公共数据源与本地工具。AssetFeed 仅增加目录条目，不影响常用工具。目录开启时，`data_api_search` 的说明会列出可搜索的范围。`tools/call` 也执行相同校验。
 
 <a id="providers"></a>
 
@@ -179,6 +182,7 @@ FINANCE_DISABLED=polymarket,alternativeme,fund_data
 | **Qveris** | 需要 API Key | [Dashboard / API Keys](https://qveris.ai/account?page=api-keys) · [官方文档](https://qveris.ai/docs) | stdio：`QVERIS_API_KEY`；HTTP：`X-Qveris-Api-Key` |
 | **Twingly News Search** | 需要 API Key | [Dashboard / API Key](https://app.twingly.com/) · [News API](https://www.twingly.com/news-api/) | stdio：`TWINGLY_API_KEY`；HTTP：`X-Twingly-Api-Key` |
 | **恒生聚源** | 需要 Token | [注册 / 获取密钥](https://ufe.gildata.com/allInDataTest/gildata-personal-center/#/login) · [官网](https://www.gildata.com/) | stdio：`GILDATA_TOKEN`；HTTP：`X-Gildata-Token` |
+| **AssetFeed** | 需要 API Key | [API 说明](https://assetfeed.com/market-data/api) | stdio：`ASSETFEED_API_KEY`；HTTP：`X-Assetfeed-Api-Key` |
 | **Binance Public API** | **不需要** | [Spot REST API 文档](https://developers.binance.com/docs/binance-spot-api-docs/rest-api) | 无需配置；加密资产行情自动使用公开接口 |
 | **其他公开数据** | **不需要** | [清单与条款](docs/open-data-sources.md) | 无需配置；可选 `SEC_USER_AGENT` |
 | **百度新闻** | **不需要** | 无需申请 API | 无需配置；`finance_news` 使用公开新闻检索 |
@@ -192,6 +196,14 @@ FINANCE_DISABLED=polymarket,alternativeme,fund_data
 
 > [!TIP]
 > 🎓 **Tushare 高校学生认证可免费获得 2000 积分。** 当前官方流程要求完善学校和个人资料、加入高校用户群，并向管理员提交学生证或学信网截图及 Tushare ID。入口与最新步骤见 [学生免费积分获取](https://tushare.pro/document/1?doc_id=360)。Tushare 服务协议同时说明，高校学生和教师完成身份确认后分别可获得 **2000 / 5000 积分**权限。不同接口的积分门槛与频次不同，请以对应接口文档和[积分权限页面](https://tushare.pro/weborder/#/permission)为准。
+
+### AssetFeed API Key
+
+可选。配置后，`data_api_search` 能找到 `assetfeed.crowd_attention`：股票、ETF、加密货币、外汇或商品每天的提及次数和 0–100 情绪指数。加密货币和大宗商品要传英文 slug（如 `bitcoin`），并写明 `asset_class`。默认取 7 天，免费版最多 7 天。搜索和查看入参不消耗 AssetFeed 额度，取数时最多发送两次计费请求。数据有延迟，不含价格，不是交易信号。接口按其[公开文档](https://assetfeed.com/docs/market-data)对接，尚未用真实 Key 验收。
+
+```json
+{"name": "assetfeed.crowd_attention", "arguments": {"symbol": "NVDA"}}
+```
 
 ### Qveris API Key
 
@@ -234,7 +246,7 @@ FINANCE_DISABLED=polymarket,alternativeme,fund_data
 
 常用工具的路由结果在 `structuredContent` 中提供 `source`、`route` 和 `status`。例如，大宗交易或龙虎榜查完没有记录是 `no_records`，不再换源；`uncovered` 表示数据源不能确认覆盖，会尝试后备源；`failed` 表示查询失败。参数错误需修改后重试。
 
-对 A 股日线，`stock_data` 可指定 `adjust` 为 `qfq`、`hfq` 或 `none`。省略时，Tushare 因子齐全才前复权，聚源返回原价，Qveris 口径未知。要保留 v5.5 的前复权需求，请传 `adjust: "qfq"`。`structuredContent.basis` 标明口径、基准日、频率和单位。Tushare 和聚源的 `_meta["finance-mcp/dailyQuote"]` 提供请求代码、区间和日期升序的行情序列，不受表格展示行数限制。详见[口径与迁移](docs/tool-availability.md)和[双源核验](docs/quote-validation.md)。
+对 A 股日线，`stock_data` 可指定 `adjust` 为 `qfq`、`hfq` 或 `none`。省略时，Tushare 因子齐全才前复权，聚源返回原价，Qveris 口径未知。要保留 v5.5 的前复权需求，请传 `adjust: "qfq"`。`structuredContent.basis` 标明口径、基准日、频率和单位。Tushare 和聚源的 `_meta["finance-mcp/dailyQuote"]` 提供请求代码、区间和日期升序的行情序列，不受表格展示行数限制。详见[口径与迁移](docs/tool-availability.md)和[双源核验](test/docs/quote-validation.md)。
 
 ### 无 Key 数据源
 
@@ -267,6 +279,7 @@ Claude Desktop、Cursor 等本地 MCP 客户端配置：
         "QVERIS_API_KEY": "YOUR_QVERIS_API_KEY",
         "TWINGLY_API_KEY": "YOUR_TWINGLY_API_KEY",
         "GILDATA_TOKEN": "YOUR_GILDATA_TOKEN",
+        "ASSETFEED_API_KEY": "YOUR_ASSETFEED_API_KEY",
         "FINANCE_SOURCE_PRIORITY": "tushare,twingly,qveris,binance,gildata"
       }
     }
@@ -290,6 +303,7 @@ Claude Desktop、Cursor 等本地 MCP 客户端配置：
         "X-Qveris-Api-Key": "YOUR_QVERIS_API_KEY",
         "X-Twingly-Api-Key": "YOUR_TWINGLY_API_KEY",
         "X-Gildata-Token": "YOUR_GILDATA_TOKEN",
+        "X-Assetfeed-Api-Key": "YOUR_ASSETFEED_API_KEY",
         "X-Finance-Source-Priority": "twingly,qveris,tushare,binance,gildata"
       }
     }
@@ -297,7 +311,7 @@ Claude Desktop、Cursor 等本地 MCP 客户端配置：
 }
 ```
 
-四个凭证都是可选的，可以只传其中一个。`Authorization: Bearer ...` 与 `X-Api-Key` 继续兼容为 Tushare Token；Qveris、Twingly 与恒生聚源使用各自的独立 Header。
+凭证均可选，请删除不用的示例项。`Authorization: Bearer ...` 与 `X-Api-Key` 继续兼容为 Tushare Token；Qveris、Twingly、恒生聚源和 AssetFeed 使用各自的独立请求头。
 
 <details>
 <summary><strong>环境变量</strong></summary>
@@ -310,6 +324,7 @@ Claude Desktop、Cursor 等本地 MCP 客户端配置：
 | `TWINGLY_API_KEY` | 空 | Twingly News Search 凭证 |
 | `TWINGLY_BASE_URL` | `https://data.twingly.net/news/b/search/v1/search` | Twingly News Search API 地址 |
 | `GILDATA_TOKEN` | 空 | 恒生聚源凭证 |
+| `ASSETFEED_API_KEY` | 空 | AssetFeed 目录凭证，查询会消耗额度 |
 | `FINANCE_SOURCE_PRIORITY` | `tushare,twingly,qveris,binance,gildata` | stdio 或服务端默认优先级 |
 | `FINANCE_DISABLED` | 空 | 关闭指定的数据源或工具，逗号分隔 |
 | `FINANCE_TOOL_PROFILE` | `auto` | 工具说明与目录：`auto` / `lean` / `core` / `full` |

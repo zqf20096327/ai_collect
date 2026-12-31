@@ -29,7 +29,7 @@ Your AI tool drafts the automation; Hangar, not the AI tool, decides what it may
 
 ## What it does
 
-- **Confinement it checks rather than assumes:** each run gets only the programs, folders, hosts and connector levels its definition declares, and *Verify safety* probes each tool's sandbox for real before it runs anything.
+- **Confinement it checks rather than assumes:** each run gets only the programs, folders, hosts and connector levels its definition declares, and *Verify safety* probes each tool's sandbox for real before it runs anything. The one exception is a command executor (an automation that runs a program of yours instead of an AI tool): it runs as you, outside the sandbox, with what you wrote.
 - **Nothing leaves without you:** agents propose drafts; each action has a policy and an optional contract, and an approved draft goes out once, with exactly the text you approved.
 - **Built for untrusted input:** tripwires judge what a run *did*, not what it said, and hold the automation when one trips.
 - **Improves from your decisions:** rules learned from your edits and rejections, checked against your evals, applied only when you accept them.

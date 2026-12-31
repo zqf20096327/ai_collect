@@ -29,7 +29,7 @@ or emulates Google OAuth tokens.
 
 | Topic | Status |
 |---|---|
-| Current release | [v0.13.15](https://github.com/rhgo1749/hermes-antigravity-acp/releases/tag/v0.13.15), default unified CLI 1.6.2; standalone opt-out ACP server 1.5.2 |
+| Current release | [v0.13.16](https://github.com/rhgo1749/hermes-antigravity-acp/releases/tag/v0.13.16), default unified CLI 1.6.2; standalone opt-out ACP server 1.5.2 |
 | Hermes | `>=0.21.6` CI-proven floor; stable baseline v1.0.0 |
 | OS evidence | Ubuntu 24.04 x86_64 dedicated-UID clean room; Linux aarch64, macOS arm64, Windows x64/arm64 native hosted-CI lifecycle evidence |
 | Catalog (checked 2026-12-18) | Listed for Linux, macOS, and Windows at 0.12.3; see [official entry](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/antigravity-acp-provider.yaml) for the current pin |
@@ -45,7 +45,7 @@ No Docker, sudo, account mux, or Hermes fork is needed.
 On Linux or macOS:
 
 ```bash
-git clone --branch v0.13.15 https://github.com/rhgo1749/hermes-antigravity-acp.git
+git clone --branch v0.13.16 https://github.com/rhgo1749/hermes-antigravity-acp.git
 cd hermes-antigravity-acp
 python3 scripts/install_acp.py install
 python3 scripts/install_acp.py status
@@ -65,7 +65,7 @@ hermes plugins validate hermes-plugin/antigravity-acp --install-deps
 
 **What is verified:** the hosted clean-room runs the install and handshake
 route (see [historical evidence](docs/official-server-1.4.4-clean-room-e2e-2026-11-07.md)).
-There is no published end-to-end authentication or inference result for v0.13.15.
+There is no published end-to-end authentication or inference result for v0.13.16.
 
 **Harness behavior (observable, ours):** `verify` requires no credentials, its
 own code reads no credential stores, and the probe sends exactly one
@@ -197,6 +197,7 @@ Resolution precedence (strict):
 | `max_sessions_per_conn` | `int` (>=1) | `3` | `HERMES_ANTIGRAVITY_ACP_MCP_MAX_SESSIONS_PER_CONN` |
 | `step_deadline_seconds` | `float` (>=1) | `300.0` | `HERMES_ANTIGRAVITY_ACP_MCP_STEP_DEADLINE_SECONDS` |
 | `collect_window_seconds` (Parked-MCP only) | `float` (0..5) | `0.05` | `HERMES_ANTIGRAVITY_ACP_MCP_COLLECT_WINDOW_SECONDS` |
+| `detach_long_calls` (Parked-MCP only) | `bool` | `false` | `HERMES_ANTIGRAVITY_ACP_MCP_DETACH_LONG_CALLS` |
 | `initialize_timeout_seconds` | `float` (>=1) | `60.0` | `HERMES_ANTIGRAVITY_ACP_MCP_INITIALIZE_TIMEOUT_SECONDS` |
 | `discovery_ttl_seconds` | `float` (0..86400) | `600.0` | `HERMES_ANTIGRAVITY_ACP_MCP_DISCOVERY_TTL_SECONDS` |
 | `max_failovers` | `int` (0..2) | `1` | `HERMES_ANTIGRAVITY_ACP_MCP_MAX_FAILOVERS` |

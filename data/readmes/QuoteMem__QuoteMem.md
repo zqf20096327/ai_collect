@@ -8,7 +8,7 @@
 With QuoteMem, Claude Code, Codex and Cursor share one memory on your
 computer. Each new entry quotes the words it came from.
 
-[Quick start](#quick-start) · [Desktop app](#desktop-app) · [Website](https://quotemem.github.io/QuoteMem/) · [简体中文](https://quotemem.github.io/QuoteMem/zh/)
+[Quick start](#quick-start) · [Desktop app](#desktop-app) · [Website](https://quotemem.github.io/QuoteMem/) · [中](https://quotemem.github.io/QuoteMem/zh/ "简体中文")
 
 <p align="center">
   <a href="https://quotemem.github.io/QuoteMem/#use"><picture>
@@ -56,8 +56,8 @@ memories, and all three are there. The dashes carry her lane on to the present.
 
 <p align="center">
   <a href="https://quotemem.github.io/QuoteMem/#city"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/ties-still.webp">
-    <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/ties.webp" width="720" alt="On Place Bellecour in Lyon the view moves in on you and the nine people around you. Golden arcs join you to them. You pick Emma and Noah. They walk up to each other and talk, with their memories on cards above them. You ask when they last came over. The assistant finds a board game night.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/ties-noel-still.webp">
+    <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/ties-noel.webp" width="720" alt="Snow falls on Place Bellecour in Lyon and a tall Christmas tree glows. The view moves in on you and the nine people around you. Golden arcs join you to them. You pick Emma and Noah. They walk up to each other and talk, with their memories on cards above them. You ask when they last came over. The assistant finds a board game night.">
   </picture></a>
   <br><sub>Map data: Métropole de Lyon and IGN, 2018 to 2026</sub>
 </p>
@@ -68,6 +68,10 @@ square. Golden arcs join those who share a memory.
 Select Emma and Noah. They walk up to each other and start to talk, and their
 memories hang above them. Ask about their last visit. The assistant finds two
 memories from December 6. One is a board game night, the other an apple pie.
+
+Parallel City opens in Lyon. You can also
+[build your own](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#build-your-own-place),
+such as Siena or Macao.
 
 **Did they eat the pie?** The memory says "The user **baked** an apple pie for
 Emma and Noah." Whether they ate it, this entry doesn't say.
@@ -121,6 +125,23 @@ Install Node.js 20.3 or later and [uv](https://docs.astral.sh/uv/) first.
 npm install -g quotemem
 quotemem setup
 ```
+
+**Just want to look around?** Choose **Open demo** in setup or run
+`quotemem sample`. It opens 128 sample memories in a space of their own. Read
+the quotes and walk through Parallel City without a key.
+[Clear it all](https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md#sample-memories)
+when you're done.
+
+<p align="center">
+  <a href="https://quotemem.github.io/QuoteMem/#sample"><picture>
+    <source media="(prefers-reduced-motion: reduce)"
+            srcset="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/site/assets/noel-still.webp">
+    <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/noel.webp"
+         width="720" alt="Snow falls around the Christmas tree as a memory appears above Alex and Emma. They met at a photography workshop.">
+  </picture></a>
+  <br>The fictional characters from the sample story gather on Place Bellecour in Lyon, where the Christmas lights and snow last from December 1 through February 1.
+  <br><sub>Map data: Métropole de Lyon and IGN, 2018 to 2026</sub>
+</p>
 
 Then connect the tools you use.
 
@@ -177,22 +198,10 @@ or memories. To turn it off, open **Settings → Service → Automatic updates**
 
 If you start the service yourself, or use 0.6.9 or earlier,
 [update by hand][update] and keep your memory folder where it is. Each tool's
-plugin updates separately. QuoteMem 0.7.3 [opens folders from 0.6.1 onward][folders].
+plugin updates separately. QuoteMem 0.8.2 [opens folders from 0.6.1 onward][folders].
 
 [update]: https://github.com/QuoteMem/QuoteMem/blob/main/docs/agents.md#update-quotemem
 [folders]: https://github.com/QuoteMem/QuoteMem/blob/main/docs/service.md#start-fresh
-
-## Build a square you know
-
-In Parallel City, choose **Place → Build your own square**. Enter the
-coordinates and confirm which map service gets the rough area. QuoteMem then
-[builds it on your computer](https://github.com/QuoteMem/QuoteMem/blob/main/docs/cli.md#build-your-own-place),
-and the people in your memories turn up on it.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/QuoteMem/QuoteMem/main/docs/images/square-en.webp" width="720" alt="The user names a new square Plaza Mayor, pastes its coordinates and picks a map server. QuoteMem builds the square in Trinidad, Cuba, from map data, and the friends stand on the lawn in front of the yellow church.">
-  <br><sub>Building Plaza Mayor in Trinidad, Cuba. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></sub>
-</p>
 
 ## Good to know
 

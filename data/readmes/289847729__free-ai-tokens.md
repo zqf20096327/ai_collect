@@ -1,6 +1,6 @@
 # Free AI Tokens Tracker（全网免费 AI 模型 & 开发者额度状态追踪）
 
-[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--30-10b981?style=flat-square)](#)
+[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--31-10b981?style=flat-square)](#)
 [![Channels](https://img.shields.io/badge/Channels-18%2B-38bdf8?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-a855f7?style=flat-square)](.github/ISSUE_TEMPLATE/submit-provider.md)
@@ -25,6 +25,31 @@
 > 4. **合规边界**：本仓库**仅记录**各家公开免费的 API 层、新用户试用额度与官方限时活动，**不提供**任何共享 Key、破解工具、批量注册脚本或风控绕过方案。
 
 ---
+
+## 🔥 2026-12-31 临期与避坑速报
+
+- **🚨 今日到期 / 临期**
+  - **领取窗口今日（12-31）最后一天**：**微信 AI 小程序成长计划**（报名）、**腾讯云 TokenHub** 新人包、**超算互联网 SCNet MaaS**；蚂蚁数科 DTMaaS 邀请奖励本轮亦至今日。**七牛云 Conatus 已延期至 2027-01-31**（见下），不在今日到期名单。
+  - **WorkBuddy 国际版** DeepSeek V4.1 Flash 零积分至今日（`2026-12-31`），Hy4.1 Flash 限免至 **`2027-01-31`**，以客户端模型旁扣费显示为准；华为码道每日签到亦至今日。
+  - **Sybil 全模型免费至 `2027-01-01 09:00 PT`（北京时间 01-02 01:00）**，之后须套餐或 credits、**无免费档**，优先消耗；今日实时列表 **74 → 73** 个模型，标 `unbilled: true` 的 **71 → 70** 个。
+  - **Openference `Qwen4-35B-A3B-Uncensored-Free` 免费至今日**（`free_until: 2026-12-31`），`DeepSeek-V4.1-Flash-1214-Free` 至 2027-01-31；全库 80 → **77** 个模型，免费仍为 **2 个**。
+  - **硅基流动 SiliconFlow 中国站旧 Key 明日（2027-01-01）统一失效**（`2026-12-09 20:00` 前创建的旧版 Key，仅 siliconflow.cn），还在用的尽快在控制台新建、替换后再删旧 Key。
+  - **Kimi K2 系列计划 2026 年 12 月底退役**（官方未公布具体日期），还在调 `kimi-k2.6` / `kimi-k2.7-code` 的尽快迁 `kimi-k3.1-pro`。
+  - **Inception Mercury API 已于 `2026-12-28` 关停**：今日实时 `/v1/models` 仍返回 4 个模型（含 `mercury-3`），勿据列表仍在判定可用、勿再新接入。
+- **✅ 2026-12-31 新增待测（4 家，见第二节）**
+  - **System Duo（vLLM Semantic Router）**：官方文档 + info 接口今日核实，**免注册、免绑卡**一键生成免费 Key（只显示一次），每 Key 每日 **200 万次请求 / 100 亿 Tokens**、720 RPM、30M TPM、16 并发；OpenAI / Anthropic 双兼容 `https://app.vllm-sr.ai/v1`，实时 `/v1/models` 今日实测 **14** 个模型，试用 `vllm-sr/auto`（官方 info 称路由至 Kimi K3.1 Pro / DeepSeek V4.1 Flash）；⚠️ **仅限研究与评估、禁商用**，请求会被记录，**禁发敏感内容**。
+  - **PiRouter**：官方博客核实新年活动 **12-29 至 12-31（今日最后一天，时区未公布）**，`openai/gpt-6.2-sol-free` 登录后 $0 余额可调、免绑卡，`openai/gpt-6.3-astra-free` 仅 Tier 2+（累计付费 $50 解锁）；OpenAI 兼容 `https://api.pirouter.ai/v1`，实时 `/v1/models` 今日实测 **63** 个模型、免费 ID **3 个**；免费限速官方未公布，第三方路由、模型真实性自测，**禁发敏感内容**。
+  - **SuperToken**：官方免费页今日直读，免费档全站共享 **每日 2 亿 Tokens**（00:00 UTC 重置），免绑卡、须注册建个人 Key（共享公开 Key 已退役）；OpenAI 兼容 `https://std.ai.id/v1`，试用 `supertoken/deepseek-v4.1-flash` / `supertoken/GLM-5.3-Flash`（官方免费页在列）；`/v1/models` 需 Key、实时列表未核实，共享额度可能日内耗尽报 429，**禁发敏感内容**。
+  - **Heli**：多源 12-27 至 12-30 引官方免费页，`:free` 模型 **13 个**（含 `z-ai/glm-5.3:free`、`google/gemma-4-31b-it:free`），邮箱验证后 0 余额可调、免绑卡，**10 RPM / 100 次/天**；OpenAI 兼容 `https://getheli.ru/v1`；⚠️ 今日官网与 `/v1/models` 直连超时、实时列表未核实，俄语站，免费模型可无通知转付费，**禁发敏感内容**。
+- **🔄 2026-12-31 实测变化**
+  - **七牛云 Conatus 延期**：官方活动页今日直读，活动期改为 2026-10-24 至 **2027-01-31 23:59**（原 2026-12-31），实名每日 1 亿 Token、单笔充值 >¥100 升每日 10 亿不变，第二节已更新。
+  - **阿里云百炼免费额度再收缩**：官方《已下架的免费额度》**2026-12-23 新增 75 个模型**（含 `glm-5.3`、`MiniMax-M2.5`、`qwen3.7-plus`、`qwen3.5-35b-a3b`），此后新开通用户不再发放这批新人额度；已领的照旧用到耗尽或到期（90 天），第二节已更新。
+  - **OpenCode Zen 免费池 9 → 10**：新增 `crux-alpha-free`，`muse-ember-1.1-free` 仍在；全库 145 → **144** 个模型，第二节名单已更新。
+  - **Hanzo AI 610 → 621** 个模型（`free: true` 仍为 **34 个**）；**Plugsky 42 → 44** 个（free 档仍为 2 个）；**Void AI 99 → 100** 个（free 档仍为 53 个）；**BazaarLink 152 → 150** 个（$0 `:free` 入口仍为 **6 个**）；**LLM7.io 80 → 78** 个（免费档可用仍为 6 个）；**Vercel AI Gateway 574 → 572** 个（$0 聊天路由仍为 **6 个**）。
+  - **BlockRun 无变化**：仍为 **126** 个模型、$0 共 **9 个**，标 `available: true` 的仍为 **2 个**（`nvidia/nemotron-3-super-120b`、`nvidia/nemotron-3-ultra-550b`），以调用时实测为准。
+  - **OpenRouter / Kilo Gateway / xKiro / Coarena / GrexLabs / OVHcloud / Kado / Dahl / Pollinations / Berget AI / cheapllm.shop / Synap / Requesty / Gonka Broker / Entrim / OrcaRouter / Vaaya / Moark / Aion Labs / CLōD / Munito AI / Neuralwatt 无变化**：今日实测仍为 **491（`:free` 15 个）/ 482（`isFree` 14 个）/ 148（$0 共 46 个）/ 8（$0 共 5 个）/ 304（`:free` 21 个）/ 33 / 1 / 3 / `openai-fast` 在列 / 15 / 4 / 19 / 843（$0 聊天模型 4 个）/ 4 / 8 / 220（免费 ID 3 个）/ 345（免费 ID 9 个）/ 178 / 6 / 81 / 10 / 26（`glm-5.3-flash` 在列）** 个模型。
+  - **Malibu 公开目录今日不可达**（连接被关闭，昨日 63 条），不据此判定下线；**OpenTyphoon** 实时 `/v1/models` 今晨首测返回 7 个模型、复测超时，实时列表仍未核实，以官方文档为准。
+  - **Novita AI 仍不收录**：官方 `GET /v1/models` 连续 **27 天 503**（12-05 起），v3 端点今日 **42 个**模型，仍无 `apodex/apodex-1.1-mini`。
 
 ## 🔥 2026-12-30 临期与避坑速报
 
@@ -566,7 +591,7 @@
 
 ---
 
-## 二、OpenAI / Anthropic 兼容 API Key 免费池（12-30 新增 BazaarLink / CLōD / OpenTyphoon，实测共 5 家已接入）
+## 二、OpenAI / Anthropic 兼容 API Key 免费池（12-31 新增 System Duo / PiRouter / SuperToken / Heli，实测共 5 家已接入）
 
 通过命令行即可添加进本地网关，**`试用的模型` 请务必填写正在运行的聊天模型（勿留空）**：
 
@@ -580,19 +605,19 @@ magpie provider add <provider-name> sk-your-api-key
 | ✅ 已接入 | **智谱 Z.ai** | `https://open.bigmodel.cn/api/paas/v4`（OpenAI） | 新用户 **2000 万 Tokens 体验包**（据称永久有效）；`glm-4.7-flash` 等 8 个模型单价为 0；本地目录暴露 13 个模型（含 `glm-5.4` / `5.3` / `5.3-flash`） | **须手机号 + 身份证实名**；建 Key 渠道选「**智谱专用**」（选通用易 404）；旧 `glm-4.5-flash` 已下线 |
 | ✅ 已接入 | **硅基流动 SiliconFlow** | `https://api.siliconflow.cn/v1`（**推荐 Anthropic 协议**） | 新用户约 **¥16 额度** + 9B 以下开源模型（如 `Qwen3.5-9B`、`Qwen3.5-4B`）免费；全库 71 模型（本地已暴露 24 个） | 须实名；**Magpie 检测 OpenAI 20s 超时、Anthropic 3.9s 通过**（官方原生支持 `/v1/messages`，且免费冷启动较慢） |
 | ✅ 已接入 | **ModelScope 魔搭** | `https://api-inference.modelscope.cn/v1`（OpenAI） | 每天登录领 **250 魔粒**（轻量模型每次 0.5 魔粒）；全库 36 模型（本地已暴露 24 个，含 `Qwen3.5-397B-A17B`、`DeepSeek-V4-Pro`、`Kimi-K3.1-Pro`、`InternVL3_5-241B`） | **必须绑定已实名阿里云账号**且权限选「**全部权限**」；`Qwen/Qwen3-8B` 已无服务商支持，改用 `MiniMax/MiniMax-M1-80k` 或 `DeepSeek-V4-Pro` 测试 |
-| ✅ 已接入 | **OpenCode Zen** | `https://opencode.ai/zen/v1`（OpenAI，Key 填任意值如 `public`） | **免注册、免 Key、免绑卡**；实时免费 **9 个**：`mimo-v2.6-flash-free`、`deepseek-v4.1-flash-free`、`iceman-free`、`nemotron-3.5-super-vl-free`、`jev-1.13-free`、`nemotron-3.5-lightning-free`、`hy4-flash-free`、`muse-ember-1.1-free`（12-09 新增）、`flint-v1.1-free`（12-10 新增）；`subq-savant-1.4-free` 已于 12-24 退出 | **仅限公开模型，只看 OpenAI 检测行**；共享免费池极易遇 `429 FreeUsageLimitError`；`deepseek-v4-flash-free` 等旧 ID 已下线；`big-pickle` 11-30、`beam-free` 12-02 已退出免费池；12-05 复测为 10 个，新增 `subq-savant-1.4-free`；**12-06 复测为 11 个，新增 `tinsel-alpha-free`**；**12-08 复测仍为 11 个，全库 110 → 111**；**12-09 复测为 12 个，新增 `muse-ember-1.1-free`，全库 111 → 115**；**12-10 复测为 11 个，`flint-40b-free` 与 `tinsel-alpha-free` 已退出，新增 `flint-v1.1-free`，全库 115 → 116**；**12-11 复测仍为 11 个，全库 116 → 117**；**12-12 复测仍为 11 个，全库 117 → 119**；**12-13 复测为 10 个，`seaglass-alpha-free` 已退出，全库 119 → 118**；**12-14 复测仍为 10 个，名单无变化，全库 118 → 128**；**12-15 复测仍为 10 个，名单无变化，全库 128 → 129**；**12-16 复测仍为 10 个，名单无变化，全库仍为 129**；**12-18 复测仍为 10 个，名单无变化，全库 130 → 132**；**12-19 复测仍为 10 个，名单无变化，全库 132 → 135**；**12-20 复测仍为 10 个，名单无变化，全库 135 → 137**；**12-21 复测仍为 10 个，名单无变化，全库 137 → 144**；**12-22 复测仍为 10 个，名单无变化，全库 144 → 146**；**12-24 复测为 9 个，`subq-savant-1.4-free` 已退出，全库 146 → 145**；**禁发敏感内容** |
+| ✅ 已接入 | **OpenCode Zen** | `https://opencode.ai/zen/v1`（OpenAI，Key 填任意值如 `public`） | **免注册、免 Key、免绑卡**；实时免费 **10 个**：`crux-alpha-free`（12-31 新增）、`mimo-v2.6-flash-free`、`deepseek-v4.1-flash-free`、`iceman-free`、`nemotron-3.5-super-vl-free`、`jev-1.13-free`、`nemotron-3.5-lightning-free`、`hy4-flash-free`、`muse-ember-1.1-free`（12-09 新增）、`flint-v1.1-free`（12-10 新增）；`subq-savant-1.4-free` 已于 12-24 退出 | **仅限公开模型，只看 OpenAI 检测行**；共享免费池极易遇 `429 FreeUsageLimitError`；`deepseek-v4-flash-free` 等旧 ID 已下线；`big-pickle` 11-30、`beam-free` 12-02 已退出免费池；12-05 复测为 10 个，新增 `subq-savant-1.4-free`；**12-06 复测为 11 个，新增 `tinsel-alpha-free`**；**12-08 复测仍为 11 个，全库 110 → 111**；**12-09 复测为 12 个，新增 `muse-ember-1.1-free`，全库 111 → 115**；**12-10 复测为 11 个，`flint-40b-free` 与 `tinsel-alpha-free` 已退出，新增 `flint-v1.1-free`，全库 115 → 116**；**12-11 复测仍为 11 个，全库 116 → 117**；**12-12 复测仍为 11 个，全库 117 → 119**；**12-13 复测为 10 个，`seaglass-alpha-free` 已退出，全库 119 → 118**；**12-14 复测仍为 10 个，名单无变化，全库 118 → 128**；**12-15 复测仍为 10 个，名单无变化，全库 128 → 129**；**12-16 复测仍为 10 个，名单无变化，全库仍为 129**；**12-18 复测仍为 10 个，名单无变化，全库 130 → 132**；**12-19 复测仍为 10 个，名单无变化，全库 132 → 135**；**12-20 复测仍为 10 个，名单无变化，全库 135 → 137**；**12-21 复测仍为 10 个，名单无变化，全库 137 → 144**；**12-22 复测仍为 10 个，名单无变化，全库 144 → 146**；**12-24 复测为 9 个，`subq-savant-1.4-free` 已退出，全库 146 → 145**；**12-31 复测为 10 个，新增 `crux-alpha-free`，全库 145 → 144**；**禁发敏感内容** |
 | ⏳ 待测 | **Kimi (Moonshot)** | `https://api.moonshot.cn/v1` | 国内站实名赠 **15 元代金券**（3 个月有效，无需绑卡）；试用 `kimi-k3.1-pro` | 国内站（`platform.kimi.com`）与国际站（`platform.kimi.ai`）账号不互通；K2 系列计划 2026 年底退场 |
 | ⏳ 待测 | **DeepSeek 官方** | `https://api.deepseek.com/v1` | 网传赠金无官方统一承诺 | 注册后先看余额页，有赠金再接，无则跳过 |
 | ❌ 已关停 | **Inception** | `https://api.inceptionlabs.ai/v1`（OpenAI） | 每新 Key 送 **1 亿免费 Tokens**（Mercury 3 扩散式 LLM，100 万上下文；免费档限速提升 10 倍）；试用模型 `mercury-3` | 官方博客已核实；⚠️ **Mercury API 于 2026-12-28 关停**（官方 wind-down 公告，12-09 核实；12-28 今晨列表仍返回 4 个模型），勿再新接入；Mercury 2 / 2.5 已不对新用户开放 |
 | ⏳ 待测 | **百度千帆 Qianfan** | `https://qianfan.baidubce.com/v2`（OpenAI） | 新用户 17 个指定模型各 **100 万 Tokens**（ERNIE-4.5-Turbo、DeepSeek-R1/V3、Qwen3、Kimi-K2 等），3 个月有效，仅抵扣在线推理 | 首次开通自动发放（官方文档 2026-11-11 更新）；余量在控制台模型详情页可查 |
-| ⏳ 待测 | **阿里云百炼 Model Studio** | `https://dashscope.aliyuncs.com/compatible-mode/v1`（OpenAI） | 新用户每模型通常 **100 万 Tokens**，90 天有效（仅华北 2 北京地域）；含 Qwen / DeepSeek / GLM / Kimi 等；官方已下架清单 385 个模型条目，在架 81 个大陆主体自研模型 | 官方帮助文档已核实；**须实名认证**；额度用完自动转按量付费，务必先开「**免费额度用完即停**」 |
+| ⏳ 待测 | **阿里云百炼 Model Studio** | `https://dashscope.aliyuncs.com/compatible-mode/v1`（OpenAI） | 新用户每模型通常 **100 万 Tokens**，90 天有效（仅华北 2 北京地域）；含 Qwen / DeepSeek / GLM / Kimi 等；官方已下架清单 2026-12-23 新增 75 个模型（含 `glm-5.3`、`MiniMax-M2.5`、`qwen3.7-plus`），新开通用户不再发放这批；已领的照旧用到耗尽/到期 | 官方帮助文档已核实；**须实名认证**；额度用完自动转按量付费，务必先开「**免费额度用完即停**」 |
 | ⏳ 待测 | **Cloudflare Workers AI** | Worker 绑定 `env.AI` / AI Gateway REST（OpenAI 兼容） | 每天 **10,000 Neurons** 免费（00:00 UTC 重置），免绑卡；含 Llama-3.3-70B、GPT-OSS-120B、DeepSeek-V4.1-Flash、GLM-5.3-Flash、Kimi-K2.5 等 | 官方定价页已核实（2026-11-18 更新）；Magpie 直连方式待测；超量后须 Workers Paid（$0.011 / 千 Neurons）；⚠️ 第三方多源核实（2026-12-10）：Kimi K2.6/K2.7、GLM-5.2/5.3/5.3-Flash、DeepSeek V4/Pro 等前沿模型须付费方式，免费档调之报 403，免费 1 万 Neurons 仅覆盖非前沿模型 |
 | ⏳ 待测 | **Cerebras** | `https://api.cerebras.ai/v1`（OpenAI） | 新用户 **$5 试用额度**（30 天有效）；试用模型 `gpt-oss-120b` / `qwen-3.8-27b`，5 RPM / 1M TPD | 官方限速文档已核实（2026-11-05）；**无永久免费层**，须验证支付方式才能领试用，用完即停；旧“每天 100 万 Tokens 免费、免绑卡”口径已过期 |
 | ⏳ 待测 | **Cohere** | `https://api.cohere.com/compatibility/v1`（OpenAI 兼容） | 注册自动发 **Trial Key**：每月 **1,000 次调用**，Chat 20 RPM；`command-a-plus-05-2026` 等 | 官方限速文档已核实；**仅限评估测试，禁生产/商用**；免绑卡 |
 | ❌ 免费层已停 | **Mistral** | `https://api.mistral.ai/v1`（OpenAI） | **Free mode 不含 API 用量**（只含 Vibe / Studio 试用额度）；Free 账号 Key 调用聊天接口报 HTTP 402（code 2314），须开预付按量付费或升 Pro / Max / Team | 官方文档直读核实（2026-12-25）：旧「每月含免费额度」口径作废，9 月曾标的 $10/月已于 10-07 从定价页下架；勿为免费 API 注册 |
 | ⏳ 待测 | **OVHcloud AI Endpoints** | `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1`（OpenAI） | **匿名免注册、免 Key**（Key 填任意值）：每 IP 每模型 **2 RPM**；含 `gpt-oss-120b`、`Qwen3.5-397B-A17B`、`DeepSeek-V4.1-Flash-1017`、`Mistral-Small-3.2` 等 | 2026-12-04 实测 `GET /v1/models` 仍为 **33 个**端点，无变化；**12-05 实测仍为 33 个端点，无变化**；**12-09 实测仍为 33 个端点，无变化**；**12-10 实测仍为 33 个端点，无变化**；2 RPM 仅适合低频调用/兜底；数据不用于训练 |
 | ⏳ 待测 | **Kilo Gateway** | `https://api.kilo.ai/api/gateway`（OpenAI，Key 填任意值） | **匿名免注册、免 Key**，每 IP **200 次/小时**；含 `nvidia/nemotron-3-ultra-550b-a55b:free`、`recursive/flint-v1.1:free` 等（`meta/muse-ember-1.1:free` 已于 12-17 退出） | 2026-12-04 实测 `GET /v1/models` 共 **465 个**模型，免费入口 **10 → 11 个**（9 个 `:free` + `kilo-auto/free` / `openrouter/free` 两个自动路由；`particle-ai/particle-1:free` 12-02 下线后回归）；**12-05 实测共 467 个模型，免费入口仍为 11 个，无变化**；**12-08 实测共 471 个模型，免费入口仍为 11 个，但 `~recursive/flint-latest:free` 与 `google/gemma-4-26b-a4b-it:free` 已不在实时列表**；**12-09 实测共 476 个模型，免费入口 11 → 12，新增 `meta/muse-ember-1.1:free`**；**12-10 实测共 476 个模型，免费入口仍为 12 个，无变化**；**12-11 实测共 472 个模型，免费入口 12 → 11，`particle-ai/particle-1:free` 再次退出**；**12-12 实测共 465 个模型，免费入口 11 → 9，`google/gemma-4-31b-it:free` 与 `liquid/lfm-3-1.7b:free` 退出**；**12-13 实测共 465 个模型，免费入口仍为 9 个，无变化**；**12-14 实测共 465 个模型，免费入口仍为 9 个，无变化**；**12-15 实测共 469 个模型，免费入口 9 → 12，新增 `z-ai/glm-5.3:free`、`~z-ai/glm-latest:free`（Kilo 侧计价非 $0，慎用）与 `upstage/solar-mini-4-5-free`**；**12-16 实测共 470 个模型，免费入口 12 → 13，新增 `scaledown/toolcall-fast:free`**；**12-18 实测共 470 个模型，`isFree` 入口 14 个，`~z-ai/glm-latest:free` 计价已为 $0**；**12-19 实测共 474 个模型，`isFree` 入口 14 → 13**；**12-20 实测共 474 个模型，`isFree` 入口 13 → 14，新增 `prime-intellect/intellect-4:free`**；**12-23 实测共 478 个模型，`isFree` 入口仍为 15 个，`scaledown/toolcall-fast:free` 退出、`particle-ai/particle-1:free` 回归**；免费池轮换快，提示词可能被上游用于训练，**禁发敏感内容** |
-| ⏳ 待测 | **七牛云 Conatus** | `https://api.qnaigc.com/v1`（OpenAI） | 模型 `qiniu/conatus-free`，实名认证后每日 **1 亿 Token**（单笔充值 >¥100 已到账后升至每日 10 亿）；1M 上下文，128K 最大输出 | 官方活动页已核实（2026-11-30）：活动期 2026-10-24 至 **2026-12-31 23:59**；**须实名认证**；融合模型基座未公开；额度用尽直接报错、不转按量计费；官方活动页（12-31）与模型广场卡片（11-30）截止口径不一致，以控制台为准 |
+| ⏳ 待测 | **七牛云 Conatus** | `https://api.qnaigc.com/v1`（OpenAI） | 模型 `qiniu/conatus-free`，实名认证后每日 **1 亿 Token**（单笔充值 >¥100 已到账后升至每日 10 亿）；1M 上下文，128K 最大输出 | 官方活动页今日直读（2026-12-31）：活动期 2026-10-24 至 **2027-01-31 23:59**（已由原 2026-12-31 延期）；**须实名认证**；融合模型基座未公开；额度用尽直接报错、不转按量计费、不扣余额 |
 | ⏳ 待测 | **腾讯云 TokenHub** | `https://tokenhub.tencentmaas.com/v1`（OpenAI） | 每语言模型 **100 万 Tokens** 免费体验包（自领取日起 1 年有效）；试用 `hy4-preview` / `deepseek-v4-pro` / `glm-5.2` / `kimi-k2.6` / `minimax-m3` 等 | 官方文档已核实（2026-12-02 更新）；活动领取窗口至 **2026-12-31**；**须实名认证**并开通 TokenHub；⚠️ 领用冻结余额（混元 $30、其他 $10），删端点后退还；端点实测存在，需 Key |
 | ⏳ 待测 | **书生·端砚 Intern InkStone** | `https://discovery-api.intern-ai.org.cn/v1`（OpenAI / Anthropic 双兼容） | `intern-s2` / `Atria-Dawn` / `Agents-A1` / `Sage-A1.5` 四模型「限时免费」（0 墨点）；测试期每月另送免费墨点（数额未公布） | 官方 Token Plan 页已核实（第三方 10-28 复核）；每月墨点数额**未核实**；`/v1/models` 需 Key，实时列表未核实，以控制台为准 |
 | ⏳ 待测 | **Zro by MoonMath** | `https://zro.moonmath.ai/v1`（OpenAI） | 免费档每日可用 **DeepSeek V4.1 Flash**（每日重置，具体额度未公布）；零保留、不训练（付费档；免费档内容与日志可能被保留） | 官方定价页已核实（2026-12-04）；端点实测存在，需 Key；**禁发敏感内容** |
@@ -651,91 +676,9 @@ magpie provider add <provider-name> sk-your-api-key
 | ⏳ 待测 | **BazaarLink** | `https://api.bazaarlink.ai/v1`（OpenAI） | **5 个免费模型、免绑卡**：无余额 **10 RPM / 每日 60 加权单位**（有余额 20 RPM / 120 单位，00:00 UTC 重置）；试用 `qwen/qwen3.7-flash:free` / `deepseek/deepseek-flash-free:free` / `auto:free` | 官方免费页 + 实时 `GET /v1/models`（152 个模型、$0 `:free` 入口 6 个）双核实（2026-12-30）；免费额度为共享加权单位、长输入消耗更多，统一网关**禁发敏感内容** |
 | ⏳ 待测 | **CLōD** | `https://api.clod.io/v1`（OpenAI） | 免费文本模型每日 **50 次请求 + 200K Tokens**（单次 ≤8K 输入 / 2K 输出，免绑卡）；试用 `clod/gemma-4-31b-it` / `clod/trinity-mini` | 官方定价/文档 + 实时 `GET /v1/models`（81 个模型）双核实（2026-12-30）；超限报错不转付费，免费模型名单以模型页标记为准 |
 | ⏳ 待测 | **OpenTyphoon** | `https://api.opentyphoon.ai/v1`（OpenAI） | 官方 Free Tier：文本模型 **5 请求/秒、200 请求/分钟**，未公布每日上限；试用 `typhoon-v2.5-30b-a3b-instruct` / `typhoon-v2.1-12b-instruct` | 官方文档核实（2026-12-30），Playground 注册生成免费 Key；⚠️ 今日实时 `/v1/models` 直连失败、实时列表未核实；泰英双语向，**禁发敏感内容** |
+| ⏳ 待测 | **System Duo（vLLM Semantic Router）** | `https://app.vllm-sr.ai/v1`（OpenAI / Anthropic 双兼容） | **免注册、免绑卡**一键生成免费 Key（只显示一次）；每 Key 每日 **200 万次请求 / 100 亿 Tokens**、720 RPM、30M TPM、16 并发；试用 `vllm-sr/auto`（路由至 Kimi K3.1 Pro / DeepSeek V4.1 Flash） | 官方文档 + info 接口 + 实时 `GET /v1/models`（14 个模型）三核实（2026-12-31）；⚠️ **仅限研究与评估、禁商用**，请求会被记录，限额可随时调整，**禁发敏感内容** |
+| ⏳ 待测 | **PiRouter** | `https://api.pirouter.ai/v1`（OpenAI） | 新年活动 **2026-12-29 至 12-31**：`openai/gpt-6.2-sol-free` 登录后 $0 余额可调、免绑卡；`openai/gpt-6.3-astra-free` 仅 Tier 2+（累计付费 $50 解锁） | 官方博客 + 实时 `GET /v1/models`（63 个模型、免费 ID 3 个）双核实（2026-12-31，**活动今日最后一天**，时区官方未公布）；免费限速官方未公布；第三方路由，**禁发敏感内容** |
+| ⏳ 待测 | **SuperToken** | `https://std.ai.id/v1`（OpenAI / Anthropic 双兼容） | 免费档全站共享 **每日 2 亿 Tokens**（00:00 UTC 重置），免绑卡、须注册建个人 Key（共享公开 Key 已退役）；试用 `supertoken/deepseek-v4.1-flash` / `supertoken/GLM-5.3-Flash` | 官方免费页今日直读（2026-12-31）；`/v1/models` 需 Key、实时列表未核实；共享额度可能日内耗尽报 429；统一网关**禁发敏感内容** |
+| ⏳ 待测 | **Heli** | `https://getheli.ru/v1`（OpenAI） | `:free` 模型 **13 个**（含 `z-ai/glm-5.3:free`、`google/gemma-4-31b-it:free`），邮箱验证后 0 余额可调、免绑卡，**10 RPM / 100 次/天** | 多源 12-27 至 12-30 引官方免费页核实；⚠️ 2026-12-31 官网与 `/v1/models` 直连超时、实时列表未核实；俄语站，免费模型可无通知转付费，**禁发敏感内容** |
 | ⚠️ 风控拦截 | **Groq** | `https://api.groq.com/openai/v1` | 免费档仅剩 `openai/gpt-oss-120b`、`openai/gpt-oss-20b`、`qwen/qwen3.8-27b`（**10 RPM / 100 RPD** / 8K TPM / 200K TPD，2026-12-14 起由 30 RPM / 1,000 RPD 下调） | 注册遇 `signup_blocked`，须**住宅宽带直连**（`DIRECT`）；`llama-3.3-70b-versatile` 已于 2026-08-16 停用 |
-| ⚠️ 风控拦截 | **OpenRouter `:free`** | `https://openrouter.ai/api/v1` | 未充值每天限 **50 次请求**；当前实时免费 **15 个**：`prime-intellect/intellect-4:free`、`particle-ai/particle-1:free`、`openrouter/free`、`z-ai/glm-5.3:free`、`~z-ai/glm-latest:free`、`nvidia/nemotron-3-ultra-550b-a55b:free`、`google/gemma-4-31b-it:free`、`google/gemma-4-26b-a4b-it:free`、`liquid/lfm-3-1.7b:free`、`recursive/flint-v1.1:free`、`~recursive/flint-latest:free`、`nvidia/nemotron-3.5-super-vl:free`、`nvidia/nemotron-3.5-lightning:free`、`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`、`scaledown/toolcall:free` | 注册拦截机房 IP（须住宅宽带直连）；`deepseek/deepseek-chat-v3.1:free` 已下线，新增 `scaledown/toolcall:free`（12-02 实测）；12-03 实测：`flint-v1.0:free` 改名 `v1.1`，新增 `~recursive/flint-latest:free`；**12-04 实测：`particle-ai/particle-1:free` 12-02 下线后回归，共 12 个，全库 469 → 468**；**12-05 实测：仍为 12 个，全库 468 → 471**；**12-08 实测：`baidu/ernie-5.5-flash-preview:free` 已下线，共 11 个，全库 464 → 470**；**12-09 实测：`:free` 11 → 12，新增 `meta/muse-ember-1.1:free`，全库 470 → 476**；**12-10 实测：`:free` 仍为 12 个，全库 476 → 475**；**12-11 实测：`:free` 12 → 11，`particle-ai/particle-1:free` 再次下线，全库 475 → 474**；**12-12 实测：`:free` 仍为 11 个，全库 474 → 466**；**12-13 实测：`:free` 仍为 11 个，全库仍为 466，无变化**；**12-14 实测：`:free` 仍为 11 个，全库仍为 466，无变化**；**12-15 实测：`:free` 11 → 13，新增 `z-ai/glm-5.3:free` 与 `~z-ai/glm-latest:free`，全库 466 → 469**；**12-16 实测：`:free` 13 → 14，新增 `scaledown/toolcall-fast:free`，全库 469 → 473**；**12-18 实测：`:free` 仍为 14 个，名单无变化，全库 473 → 472**；**12-19 实测：`:free` 仍为 14 个，名单无变化，全库 472 → 478**；**12-20 实测：`:free` 14 → 15，新增 `prime-intellect/intellect-4:free`，全库 478 → 479**；**12-22 实测：`:free` 仍为 15 个，名单无变化，全库 479 → 488**；**12-23 实测：`:free` 仍为 15 个，`scaledown/toolcall-fast:free` 退出、`particle-ai/particle-1:free` 回归，全库 488 → 487** |
-| ⚠️ +86 死结 | **NVIDIA NIM** | `https://integrate.api.nvidia.com/v1` | 约 40 RPM / 10,000 次/天（193+ 开源模型） | 新号易遇 `No API Key Permissions`（去模型页点 `Get API Key` 触发开通），且 `+86` 手机验证收不到码，须发邮件人工核验（见附录） |
-| ❌ 免费层已停 | **SambaNova** | `https://api.sambanova.ai/v1` | **无免费额度**：自 2026-08 起须绑卡充值才能调用 | 免费档已取消（以 plans 页为准，10-02 实测无卡 Key 报 `402`）；此前登录循环问题已无关，跳过 |
-| ⏳ 待测 | **Google AI Studio** | `https://generativelanguage.googleapis.com/v1beta/openai` | 免绑卡，`gemini-3.8-flash` / `gemini-3.5-flash-lite` 等 | **极易风控标记，严禁主力号接反代**；`gemini-2.5-flash` / `2.5-pro` 自 12-01 起已停用并自动路由至上述新模型（Google 官方） |
-
----
-
-## 三、限时开放活动（窗口 / 名额有限）
-
-| 状态 | 活动名称 | 额度与规则 | 截止 / 入口提示 |
-| :--- | :--- | :--- | :--- |
-| ⏳ 待领 | **微信 AI 小程序成长计划** | **10 亿 Token** | `2026-12-31` 截止；非 API Key 形态，需在小程序内领取 |
-| ⏳ 待领 | **联通云 Coding Plan** | **0 元订阅**（Lite 1.8 万次/月、Pro 9 万次/月，1200 次/天），支持 GLM5 / Qwen3.5 / MiniMax | 限量 `12,000` 个免费名额，先到先得 |
-| ⏳ 待领 | **Kimi for Science 科研计划** | 入选最高 **¥15 万 API 额度**（约 70 亿 tokens，非现金） | 首期已于 **2026-12-08** 截止，后续批次陆续开放；仅限自然科学/工程科研人员与团队，需评审 |
-| ⏳ 待领 | **AMD Token Lab** | **$10 API 额度**（`https://api.tokenlab.amd.com/v1`） | 通过 Member Perks → Cloud Credits → Token Lab 任务兑换 |
-
----
-
-## 四、2026-11-29 实测 10 条通用避坑清单
-
-1. **模型 ID 别抄旧教程**：免费池每周轮换，接入前先跑 `GET /v1/models` 核实实时列表。
-2. **报错先看 HTTP 状态码**：`401` = Key 错；`404` = Base URL 错；`400 has no provider supported` = 模型已下线；`429` = 共享池用满/限流。
-3. **注册必须走住宅宽带直连**：机房 IP / VPN 节点注册极易触发 `Groq`、`OpenRouter` 反作弊；建好 Key 后日常调用可恢复代理。
-4. **注册统一使用副号/测试邮箱**，核心主号不进反代。
-5. **领完标明过期时间，临期优先路由消耗**：`SenseNova` 小浣熊限免已于 12-01 到期；`WorkBuddy HY4` 已于 11-30 到期，`AutoClaw` 活动积分已于 11-29 过期；`七牛云 Conatus` 活动至 12-31；Openference `GLM-5.3-Flash-Free` 已于 12-04 后下线，`Qwen4-35B-A3B-Uncensored-Free` 免费至 12-11 已下线。
-6. **API Key 只展示一次**，生成即保存，勿发进公开群或聊天记录。
-7. **实名认证是国内大厂常态**：智谱 Z.ai、硅基流动、Kimi 均需实名；魔搭需绑定已实名阿里云且授权「全部权限」。
-8. **Magpie 检测填真实聊天模型**：留空会随机抽分类器模型导致误报；OpenCode Zen 只看 OpenAI 行；硅基流动走 Anthropic 兼容最快。
-9. **共享免费池 `429` 属常态**：通过路由组配多层 Fallback 自动切换，别对着单通道死磕。
-10. **NVIDIA NIM `+86` 别狂点重发**：会触发 12 小时临时封号，直接发人工核验邮件。
-
-<details>
-<summary>📧 附录：NVIDIA NIM +86 人工核验邮件模板（点击展开）</summary>
-
-- **收件人**：`help@build.nvidia.com`
-- **主题**：`Manual Account Verification Request – build.nvidia.com (+86 SMS OTP never arrives)`
-- **正文**：
-```text
-Hello NVIDIA team,
-
-I am writing to request manual account verification for my NVIDIA account on build.nvidia.com.
-
-- Registered email: [你的注册邮箱]
-- Phone number: +86 [你的手机号]
-- Issue: When I try to verify my phone number, the SMS one-time code never arrives. The +86 option is often missing from the country list, and when it is available, no code is delivered. I have tried several times over multiple days.
-
-Could you please verify my account manually, or advise on an alternative verification method?
-
-Thank you,
-[你的名字]
-```
-
-</details>
-
----
-
-## 🤖 五、一键让 AI 自动配置「5 维度智能路由组」（推荐）
-
-领完十几家厂商、上百个免费模型后，千万不要全塞进一个 `fast` 组——响应快的轻量 Flash 会抢走 90% 流量，旗舰全在吃灰；而且 `OpenCode Zen` 目录混有非免费模型，不加过滤直接报错。
-
-把下面的提示词文件直接喂给你的 AI 编程助手（Claude Code / Antigravity / Muse / Codex），它会**自动盘点你本机真实家底 → 按临期优先 / 旗舰锁会话 / 日常高速 / 看图长文 / 0 元过滤兜底拆池 → 挂载 7 条智能规则 → 自动发请求测通**：
-
-- 👉 **完整通用 Prompt（直接复制使用）**：[prompts/magpie-auto-router.md](prompts/magpie-auto-router.md)
-
----
-
-## 🗺️ Roadmap
-
-- [x] 完成首批 6 家供应商、43 个免费模型的实测核对（2026-11-28）
-- [x] **扩展至 12 家已接入供应商（本地暴露 155 个模型实例 / 295 个目录），补充 11-29 避坑实录**（2026-11-29）
-- [x] **上线「AI 一键配置 Magpie 5 维度智能路由与故障转移」通用 Prompt**（[查看提示词](prompts/magpie-auto-router.md)）
-- [ ] 补测 Kimi / DeepSeek / Google AI Studio / Inception / 百度千帆 / 阿里云百炼 / Cloudflare Workers AI / Cerebras / Cohere / OVHcloud / Kilo Gateway / 七牛云 Conatus / 腾讯云 TokenHub / 书生·端砚 / Zro / Openference / Fireworks AI / 讯飞星火 / Agnes AI / LG EXAONE / 天翼 TeleAI / Regolo.ai / Kado / Dahl / ModelBest / 百川 / Void AI / Synap / Pollinations / xKiro / Vaaya / Malibu / packet.ai / Vercel AI Gateway / 火山引擎方舟 / Inferbase / 超算互联网 SCNet / Requesty / 云知声 U Plan / BlockRun / 小米 MiMo / LLM7.io / Berget AI / GrexLabs / OrcaRouter / Coarena / Inferaft / Plugsky / cheapllm.shop / Hanzo AI / TokenRouter / dl.new / AxForge / Nebius / Lyceum / Neuralwatt / EdgeOne Makers / Experiential Labs / Sybil / Gonka Broker / Dots / Entrim / 蚂蚁数科 DTMaaS / Liquid AI / Munito AI / Moark / Aion Labs / BazaarLink / CLōD / OpenTyphoon（独立测试号）并持续更新存活状态
-
----
-
-## 🤝 社区共建（Issue / PR）
-
-免费额度与限免活动变化极快，欢迎一起维护这份存活表：
-
-- 发现某个渠道 **已过期 / 额度缩水 / 登录异常**：请提交 [渠道失效反馈](.github/ISSUE_TEMPLATE/report-expired.md)
-- 发现新的 **公开免费模型 / 开发者活动**：请提交 [新渠道提报](.github/ISSUE_TEMPLATE/submit-provider.md) 或直接发起 Pull Request（请务必附上**实测日期**）
-
----
-
-## ⚠️ Disclaimer（免责声明）
-
-本仓库仅用于个人技术学习、API 协议研究与本地开发者工具整理。所有收录信息均来源于各平台公开说明及作者个人实测记录，政策与限免窗口随时可能变动。请严格遵守各服务商的用户协议与使用限制，切勿用于任何违规或商业滥用行为。
+| ⚠️ 风控拦截 | **OpenRouter `:free`** | `https://openrouter.ai/api/v1` | 未充值每天限 **50 次请求**；当前实时免费 **15 个**：`prime-intellect/intellect-4:free`、`particle-ai/particle-1:free`、`openrouter/free`、`z-ai/glm-5.3:free`、`~z-ai/glm-latest:free`、`nvidia/nemotron-3-ultra-550b-a55b:free`、`google/gemma-4-31b-it:free`、`google/gemma-4-26b-a4b-it:free`、`liquid/lfm-3-1.7b:free`、`recursive/flint-v1.1:free`、`~recursive/flint-latest:free`、`nvidia/nemotron-3.5-super-vl:free`、`nvidia/nemotron-3.5-lightning:free`、`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`、`scaledown/toolcall:free` | 注册拦截机房 IP（须住宅宽带直连）；`deepseek/deepseek-chat-v3.1:free` 已下线，新增 `scaledown/toolcall:free`（12-02 实测）；12-03 实测：`flint-v1.0:free` 改名 `v1.1`，新增 `~recursive/flint-latest:free`；**12-04 实测：`particle-ai/particle-1:free` 12-02 下线后回归，共 12 个，全库 469 → 468**；**12-05 实测：仍为 12 个，全库 468 → 471**；**12-08 实测：`baidu/ernie-5.5-flash-preview:free` 已下线，共 11 个，全库 464 → 470**；**12-09 实测：`:free` 11 → 12，新增 `meta/muse-ember-1.1:free`，全库 470 → 476**；**12-10 实测：`:free` 仍为 12 个，全库 476 → 475**；**12-11 实测：`:free` 12 → 11，`particle-ai/particle-1:free` 再次下线，全库 475 → 474**；**12-12 实测：`:free` 仍为 11 个，全库 474 → 466**；**12-13 实测：`:free` 仍为 11 个，全库仍为 466，无变化**；**12-14 实测：`:free` 仍为 11 个，全库仍为 466，无变化**；**12-15 实测：`:free` 11 → 13，新增 `z-ai/glm-5.3:free` 与 `~z-ai/glm-latest:free`，全库 466 → 469**；**12-16 实测：`:free` 13 → 14，新增 

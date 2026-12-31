@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/ajayvnkt/agent-vcr/actions/workflows/ci.yml"><img src="https://github.com/ajayvnkt/agent-vcr/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/marketplace/actions/agent-vcr-check"><img src="https://img.shields.io/badge/GitHub%20Marketplace-Agent%20VCR%20check-0969da?logo=github&logoColor=white" alt="Agent VCR check on GitHub Marketplace"></a>
   <a href="https://www.npmjs.com/package/agent-vcr"><img src="https://img.shields.io/npm/v/agent-vcr?label=npm&color=cb3837" alt="npm"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="https://www.npmjs.com/package/agent-vcr"><img src="https://img.shields.io/npm/dm/agent-vcr?color=blue" alt="Downloads"></a>
@@ -13,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://huggingface.co/spaces/vnktajay/agent-vcr"><strong>Try the playground</strong></a> &bull;
   <a href="#the-problem">Problem</a> &bull;
   <a href="#install">Install</a> &bull;
   <a href="#quick-start-3-minutes">Quick Start</a> &bull;
@@ -21,12 +23,28 @@
   <a href="#framework-adapters">Adapters</a> &bull;
   <a href="#cli">CLI</a> &bull;
   <a href="#library-api">API</a> &bull;
-  <a href="#github-actions">CI</a>
+  <a href="#check-pull-requests-with-github-actions">CI</a>
 </p>
 
 ---
 
+## Check pull requests with GitHub Actions
+
+Use [Agent VCR check](https://github.com/marketplace/actions/agent-vcr-check) to catch missing or out-of-order tool calls without calling a model. Add these steps to an Ubuntu job in your pull request workflow.
+
+```yaml
+- uses: actions/checkout@v5
+- uses: ajayvnkt/agent-vcr@v0.4.1
+  with:
+    suite: agent-vcr.suite.json
+    strict: true
+```
+
+Set `suite` to the path of your suite relative to the repository root. Strict mode also fails the job on an unapproved path. [Create your first suite and workflow](docs/check.md#start-in-one-command) if you're starting from scratch.
+
 ## Try it without an API key
+
+[Open the interactive playground](https://huggingface.co/spaces/vnktajay/agent-vcr) and reject a simulated refund. Toggle the bug and run the test again. The reply stays the same, but the trace shows whether the refund went through. No installation required.
 
 Your assistant says “Request processed” whether you approve a refund or reject it. Did the refund tool actually run?
 This [OpenAI Agents SDK example](https://github.com/ajayvnkt/agent-vcr/tree/main/examples/openai-agents-js) tests both decisions using a scripted model and a simulated payment tool.
@@ -88,14 +106,10 @@ pnpm add agent-vcr
 yarn add agent-vcr
 ```
 
-Then, you can access the library in your code (supports both ESM and CommonJS):
+Import the library from an ES module.
 
 ```typescript
-// ESM / TypeScript
 import { ScriptedLlm, collectToolCalls } from 'agent-vcr'
-
-// CommonJS
-const { ScriptedLlm, collectToolCalls } = require('agent-vcr')
 ```
 
 **Scaffold a new project in one command:**
@@ -446,7 +460,7 @@ As a GitHub Action:
 
 ```yaml
 - uses: actions/checkout@v5
-- uses: ajayvnkt/agent-vcr@main
+- uses: ajayvnkt/agent-vcr@v0.4.1
   with:
     suite: agent-vcr.suite.json
     comment: true # needs pull-requests: write
@@ -919,17 +933,24 @@ Full trace comparison:
 
 ## More capabilities
 
+- **[Google ADK and OpenAI Evals examples](examples/offline-evals/README.md)** score recorded tool spans with missing data and find tool-call drift even when the final answer is correct. Replay both offline.
+- **[ASSAI safety regression example](examples/assai/README.md)** checks whether a denied tool call stayed blocked. It compares Agent VCR event assertions with an independent read of a synthetic ledger. Human review stays pending.
 - **[Recorded planner replay](docs/planner-replay.md)** captures application plans and checks a deterministic router with zero additional model calls. Missing planner evidence reports `UNKNOWN`.
 - **[Generic assurance APIs](docs/generic-assurance.md)** add strict counterfactual tool-return replay and token-attributed context diffs. Divergent tool paths remain inconclusive; token deltas are measurements, not cost-saving claims.
-- **[Promptfoo assertion adapter](docs/promptfoo.md)** checks argument provenance and information survival across context transformations inside an existing Promptfoo evaluator. Missing or unexercised evidence cannot pass. Not yet released to npm; the doc describes the local-build path.
+- **[Promptfoo assertion adapter](docs/promptfoo.md)** checks argument provenance and information survival across context transformations inside an existing Promptfoo evaluator. Missing or unexercised evidence cannot pass. Import it from `agent-vcr/promptfoo` in npm 0.4.1.
 
 ---
 
+## Available in npm 0.4.1
+
+- Record and compare traces with `record`, `validate`, and `diff`. Use `init` to scaffold a project.
+- Run offline policy checks with `init-check` and `check`. Convert OpenTelemetry spans with `from-otel`.
+- Check live behaviour with `behavior`, `fingerprint`, and `accept`.
+- Import adapters for OpenAI, Anthropic, Vercel AI, LangChain, LangGraph, and OpenTelemetry. LangGraph includes scripted replay.
+
+The [GitHub Action](action.yml) builds the CLI from the Git revision you select in your workflow.
+
 ## Roadmap
-
-Current release: trace schema v1, `compareTraces` (`exact` / `subsequence`), `ScriptedLlm`, `collectToolCalls`, CLI (`validate`, `diff`, `record`, `init`), adapters (OpenAI, Anthropic, Vercel AI, LangChain), and runnable examples under `examples/`.
-
-Not yet released to npm: `init-check`, `check` and the GitHub Action, live behaviour checks (`behavior`, `fingerprint`, `accept`), the LangGraph.js adapter with scripted replay, and the OpenTelemetry adapter (`from-otel`).
 
 Planned: arg redaction for secrets in traces; CLI flags `--forbidden-tools` / `--budget`; OpenInference span support; a native Python client; HTML diff report.
 

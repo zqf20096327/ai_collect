@@ -5,6 +5,8 @@ Zero-Python, Hardware-Aware Local LLM Engine & NVMe Virtual-RAM Orchestrator in 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Rust: Edition 2024](https://img.shields.io/badge/Rust-Edition%202024-orange.svg)
 ![CUDA / CPU](https://img.shields.io/badge/Backend-CUDA%20%7C%20CPU-green.svg)
+[![Crates.io](https://img.shields.io/crates/v/velocers.svg)](https://crates.io/crates/velocers)
+[![GitHub Release](https://img.shields.io/github/v/release/surmeliugur/VeloceRS)](https://github.com/surmeliugur/VeloceRS/releases)
 
 Run 12B–30B+ parameter models on consumer hardware (e.g., 4 GB VRAM + 32 GB RAM + Gen4 NVMe) by profiling real disk bandwidth, optimizing block sizes, guarding low VRAM with self-healing OOM recovery, and exposing a dual-protocol local API bridge for Claude Code, Hermes, OpenCode, and JCode.
 
@@ -14,9 +16,10 @@ Most local AI tools crash with `CUDA_ERROR_OUT_OF_MEMORY` when a model plus a 30
 
 - **🔍 Deep Hardware & `O_DIRECT` Disk Profiling (`velocers scan`):** Detects CPU cores & AVX2/AVX-512/NEON support (`sysinfo`), GPU VRAM (`nvml-wrapper` with automatic CPU+RAM fallback), and benchmarks true sequential & random NVMe bandwidth (`MB/s`) bypassing the OS page cache via Linux `O_DIRECT`.
 - **📊 Variable Chunk-Size & Physical I/O Verification (`velocers bench`):** Benchmarks `4K`–`16M` block sizes across both `O_DIRECT` and `POSIX_FADV_DONTNEED + mmap` modes, verifies real physical storage reads via `/proc/self/io` (`read_bytes`), and saves the optimal chunk size per mount point into `~/.cache/velocers/hardware_profile.json`.
-- **💾 NVMe Virtual RAM Pool (`memmap2` + `madvise` + LRU):** Zero-copy maps `.gguf`, `.safetensors`, and `.uqff` weight shards by parsing real tensor headers into layers and MoE experts (including per-expert slicing of packed 3D GGUF MoE tensors), tracks an application-level LRU `mmap` working-set budget with advisory `madvise` hints (not a hard physical RAM/disk cap), separates logical tensor access from process-wide Linux `/proc/self/io` `read_bytes` reads, and reports `nvme_spillover_bytes`.
+- **💾 NVMe Virtual RAM Pool (`memmap2` + `madvise` + LFU+Aging + Bounded Census):** Zero-copy maps `.gguf`, `.safetensors`, and `.uqff` weight shards by parsing real tensor headers into layers and MoE experts (including per-expert slicing of packed 3D GGUF MoE tensors), uses an aging-LFU eviction tracker (`lfu_aging`, LRU tie-breaker) backed by a **bounded, decaying popularity census** (`DEFAULT_MAX_CENSUS_ENTRIES = 16,384`) that restores aged frequency when evicted hot experts are reloaded while preventing unbounded memory growth, tracks an application-level `mmap` working-set budget with advisory `madvise` hints (not a hard physical RAM/disk cap), separates logical tensor access from process-wide Linux `/proc/self/io` `read_bytes` reads, and reports `nvme_spillover_bytes`.
 - **🧠 Embedded Single-Binary Candle Engine (`--backend candle`):** Pure-Rust GGUF (`Q4_K`/`Q8_0`) & safetensors inference binding `ShardedNvmePool` directly into `candle-core`/`candle-nn` with `Rayon` multi-core parallel MoE experts (`QTensor::gemv_fused_shared_lhs`), `HybridDevicePlan` (Attention + KV-Cache on GPU, Sparse MoE on CPU/NVMe), and zero cold-expert disk reads.
-- **🚀 Tensor-Offload MoE Engine (`--backend llamacpp`):** Managed `llama-server` orchestration that keeps Attention, Router, and 32K `q8_0` KV-Cache + FlashAttention on a 4 GB GPU (`-ngl 99 -fa on -ctk q8_0 -ctv q8_0`) while offloading all MoE experts (`-ot "\.ffn_.*_exps\.=CPU"`) onto multi-core AVX-512 RAM + NVMe `mmap`, with live `reasoning_content` SSE streaming and self-healing OOM recovery.
+- **🚀 Tensor-Offload MoE Engine (`--backend llamacpp`):** Managed `llama-server` orchestration that keeps Attention, Router, and 32K `q8_0` KV-Cache + FlashAttention on a 4 GB GPU (`-ngl 99 -fa on -ctk q8_0 -ctv q8_0`) while offloading all MoE experts (`-ot "\.ffn_.*_exps\.=CPU"`) onto multi-core AVX-512 RAM + NVMe `mmap`. Automatically probes `llama-server --help` to calibrate dynamic `--moe-cache-mib`, `--moe-cache-host-mib` (for models exceeding **available** RAM), and `--moe-cache-cpu-share` when supported, with live `reasoning_content` SSE streaming and cache-aware self-healing OOM recovery.
+  - **Explicit MoE Cache Contract:** `--moe-cache-mib 0` disables VRAM MoE caching (and automatic host/CPU-share); `--moe-cache-host-mib 0` disables only the host RAM tier; `--moe-cache-cpu-share 0.0` disables only CPU miss scheduling. Both `--moe-cache-host-mib > 0` and `--moe-cache-cpu-share > 0.0` require an active VRAM cache (`--moe-cache-mib > 0`). Out-of-range/unsafe values (`cpu-share` outside `0.0..=1.0`, non-finite floats, `mib >= total VRAM`, `host-mib >= available RAM`) and unsupported flags (or failed `--help` probes when flags are explicitly requested) fail with explicit errors instead of being silently dropped or clamped. When connecting to an external server via `--llama-url`, VeloceRS logs which local launch/cache options are not applied.
 - **🛡️ Managed `mistral.rs` UQFF Bridge (`--backend mistralrs`):** Low-VRAM guard (`-n 0:3`, `--dtype f32`, `MISTRALRS_CPU_KV_F32=1`, `--prefix-cache-n 2`) for pre-quantized `.uqff` repos with race-safe self-healing OOM retry (`0:3 -> 0:1 -> --cpu`).
 - **🖥️ VeloceRS Control Center (Dark Tech WebUI):** Built-in React + TypeScript + Tailwind dashboard served at `http://127.0.0.1:8080` featuring live GPU/RAM/NVMe gauges, an interactive 3-tier **Memory Architecture** (`L0..LN` layer residency map), Model Manager, live SSE Inference Console (Chat + copy-pasteable agent configs), Performance Monitor, and Benchmark Lab.
 - **🤖 Dual-Protocol Coding Agent Bridge (`velocers serve` & `velocers code`):** Concurrent OpenAI (`/v1/models`, `/v1/chat/completions`) and Anthropic (`/v1/messages`) gateway with live token-by-token SSE streaming, `reasoning_content`/`thinking_delta` passthrough, and `tool_calling` for JCode (recommended), Claude Code, OpenCode, and Hermes — plus installed-agent auto-detection, opt-in official JCode setup during `init`, and one-command `velocers code` launching.
@@ -45,6 +48,22 @@ Most local AI tools crash with `CUDA_ERROR_OUT_OF_MEMORY` when a model plus a 30
 > **Key Takeaway:** Keeping Attention + Router + quantized 32K KV-Cache on the 4 GB GPU while offloading sparse MoE experts to 8-core `AVX-512_VNNI` RAM + NVMe `mmap` unlocks **~16.5–20.4 T/s** (an **80–100× speedup** over single-threaded CPU MoE fallback) on hardware previously limited to ~4B models. The pure-Rust single-binary `--backend candle` engine (zero external process) also runs the real 18.56 GB `Qwen3-Coder-30B-A3B` GGUF cleanly on CPU (**4.2× faster** than `mistralrs 0.9.5`, reading only `13.16 GB` physical NVMe via `/proc/self/io` and skipping `~21%` of cold experts). Use `jcode --tool-profile minimal` to reduce cold Turn-1 prompt size when working with large Jinja tool schemas.
 
 ## 🚀 Quick Start
+
+### Option A: One-Line Prebuilt Install (Linux `x86_64`, includes WebUI)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/surmeliugur/VeloceRS/main/install.sh | sh
+```
+
+The installer verifies the archive against `SHA256SUMS`, atomically installs `velocers` to `~/.local/bin/velocers` and the compiled Control Center WebUI to `~/.local/share/velocers/ui/dist`, and prints a `PATH` hint if needed. Supported flags (via `sh -s -- ...`): `--version <tag>`, `--bin-dir <dir>`, `--data-dir <dir>`, `--no-ui`.
+
+### Option B: Install from `crates.io`
+
+```bash
+cargo install velocers
+```
+
+*(Compiles the `velocers` CLI/server binary from source; build the WebUI separately via `cd ui && pnpm install && pnpm build` if you want the Control Center dashboard.)*
 
 ### 1. Build VeloceRS from Source (and Optional `PATH` Install)
 

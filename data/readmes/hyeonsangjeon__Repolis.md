@@ -32,6 +32,21 @@
 
 </div>
 
+## Winter lights on the square
+
+<a href="assets/readme/winter-lights/midnight.jpg"><img src="assets/readme/winter-lights/midnight.jpg" width="100%" alt="A heart and the year 2027 in lights over the snowy fountain."></a>
+
+Send a heart by the fountain. When another visitor sends one within four seconds, a smaller heart lights up inside yours. From **December 30 to January 3** in Korea, open **Town · visits** to replay the fireworks and save a postcard.
+
+Open **Town · visits → Town Album** to follow the year’s houses from the World Tree to the first sunrise. Invite the neighbors to supper, seal a letter for next December and save three pictures from your walk. [First Light](docs/releases/v1.117.0.md)
+
+<p align="center">
+  <a href="assets/readme/winter-lights/tree.jpg"><img src="assets/readme/winter-lights/tree.jpg" width="23%" alt="Gold light climbing the snowy World Tree."></a>
+  <a href="assets/readme/winter-lights/atelier.jpg"><img src="assets/readme/winter-lights/atelier.jpg" width="75%" alt="Lamplight, red curtains and a ginger cat on the green chair inside a repository."></a>
+</p>
+
+Walk past the snowy World Tree and open a repository’s Atelier. Find the cat dozing by the window, then visit the **Observatory** to see which stars will rise over your own city tonight.
+
 ## Seven nights of lanterns
 
 <a href="assets/readme/lantern-relay/parade.jpg"><img src="assets/readme/lantern-relay/parade.jpg" width="100%" alt="A starwhale sails over the ginger cat’s flower boat between the moonroll bakery and the carousel."></a>
@@ -45,7 +60,7 @@ At the Petite Venise landing, tap the whale boat or choose **Town · visits → 
 
 **Follow a light home.** Tap the seven-light counter and choose **Starwhale walk**. Walk or take a taxi to a glowing house, then read the letter at its gate. A little whale joins you after the first letter. Light all seven houses to see the parade before the lights reset on Monday at midnight in Korea.
 
-**Stay for a game.** Try fishing, rhythm rowing, constellations, Moon phases and a faster bird chase in **Lagoon Games**. Standard wins can join [daily rankings](docs/domain-model.md#lagoon-games) when you post your best. Save a night-market postcard on your device or print last week’s album through Sunday.
+**Stay for a game.** Try fishing, rhythm rowing, constellations, Moon phases and a faster bird chase in **Lagoon Games**. Each game has five stages. Standard stage 1 wins can join [daily rankings](docs/domain-model.md#lagoon-games) when you post your best. Save a night-market postcard on your device or print last week’s album through Sunday.
 
 ## Starlight Post
 
@@ -274,6 +289,8 @@ Repolis remains a **zero-build static web app**. Its main runtime lives in `inde
 | taxi button | ask Gitber |
 | menu / map / passport buttons | navigate, track exploration, and replay the town's growth |
 | language and sun/moon buttons | switch language and time of day |
+| Town · visits → Graphics | Auto adapts to frame rate. Pick Eco, Balanced, High or Ultra and check the actual rendering resolution. Ultra uses native pixels up to 4K, with lower limits on mobile and low-end devices. |
+| Town Postcard Studio | Edit the title and message (32 characters each) and save a PNG. Closing the studio clears your text. Shared town links omit it. |
 
 ## Documentation
 

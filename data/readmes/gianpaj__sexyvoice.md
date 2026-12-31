@@ -116,6 +116,7 @@ only want one app, for example `pnpm --filter @sexyvoice/web dev`.
 - **Node.js 24+**
 - **pnpm**
 - **Supabase account** - <https://supabase.com>
+- **Supabase CLI 3.8.0+**
 
 ### Installation
 
@@ -222,13 +223,8 @@ only want one app, for example `pnpm --filter @sexyvoice/web dev`.
 
 4. **Set up Supabase**
    - Create a new project at Supabase
-   - Run database migrations:
-
-   ```bash
-   cd apps/web
-   supabase db push
-   cd ../..
-   ```
+   - Follow the [migration instructions](./docs/devops.md#conversation-and-account-deletion-migration-order)
+     for the linked project.
 
 5. **Start the development server**
 
@@ -320,27 +316,23 @@ Generate TypeScript types from Supabase Cloud Database:
 pnpm run generate-supabase-types
 ```
 
-Push schema changes to Supabase:
+For a linked project, check the [deployment order and migration commands](./docs/devops.md#conversation-and-account-deletion-migration-order).
+
+Fetch database migrations. Supabase CLI v3 targets the local database unless you
+pass `--remote`:
 
 ```bash
 cd apps/web
-supabase db push
+supabase migration fetch --remote
 cd ../..
 ```
 
-Fetch database migrations:
-
-```bash
-cd apps/web
-supabase migration fetch
-cd ../..
-```
-
-Backup database and schema:
+Back up the database and schema with Supabase CLI 3.8.0 or later. Apple silicon
+Macs and Linux do not need Docker. On Intel Macs and Windows, start Docker first:
 
 ```bash
 export SUPABASE_DB_URL=postgresql://postgres:xxx@db.yyyy.supabase.co:5432/postgres
-sh ./scripts/db_backups.sh
+./scripts/db_backups.sh
 ```
 
 ### Docs site (Fumadocs)

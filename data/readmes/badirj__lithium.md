@@ -9,7 +9,7 @@ laptops and small computers inside a fixed memory budget.
 Lithium's specialty is the mixture-of-experts (MoE) model that is **larger than your memory**: it keeps the dense part in RAM and reads the
 experts from storage when the model asks for them, without changing the answers.
 
-> **Status: 0.2, experimental.** It works on desktop CPUs and is tested on every commit on Linux,
+> **Status: 0.3, experimental.** It works on desktop CPUs and is tested on every commit on Linux,
 > macOS and Windows. Android and iOS builds are produced in CI. **No physical phone has been tested
 > yet**, so there are no phone performance claims here. See [what works](#what-works).
 
@@ -30,6 +30,7 @@ Linux needs Ubuntu 22.04, Debian 12 or newer. Unpack the file and open a termina
 ./lithium models download qwen3-0.6b   # once, 378 MiB, Apache-2.0
 ./lithium run qwen3-0.6b               # chat in the terminal
 ./lithium serve qwen3-0.6b             # or in the browser: http://127.0.0.1:8088
+./lithium serve qwen3-0.6b --documents # or ask about your PDF, Word and text files there
 ```
 
 The server speaks the OpenAI API at `http://127.0.0.1:8088/v1`. After the download, nothing leaves your computer. The programs have no
@@ -129,10 +130,53 @@ and `models import FILE` uses one that you already have.
 | `lithium optimize MODEL` | Measures thread counts and remembers the best |
 | `lithium bench MODEL`, `lithium bench compare A B` | Reproducible benchmarks as JSON and Markdown |
 | `lithium serve MODEL` | OpenAI-compatible server on localhost, with streaming, and a demo page with chat and live memory use |
+| `lithium serve MODEL --documents` | [Answers questions about your files](#ask-your-documents) on a page of their own |
 | `lithium eval MODEL --questions FILE` | Quality: right answers, or bits per byte of a text |
 | `lithium moe trace`, `simulate`, `chats` | Records expert routing, compares cache policies in a simulator and in real chats |
 
 All commands take `--json`, `--memory 900M` (a limit for everything models use) and `--log debug`.
+
+## Ask your documents
+
+```sh
+./lithium serve qwen3-0.6b --documents   # then open http://127.0.0.1:8088
+```
+
+Add PDF, Word (`.docx`), text or Markdown files on the page and ask. Every answer shows the passage it comes from, and in PDF files the page. Nothing leaves the
+computer, and no GPU is needed.
+
+Reading is slow on a CPU, so Lithium reads each section **once, ahead of time**, and keeps the model's state on disk. Answers then start at once, also after a
+restart, and they are the same as after reading the section again.
+
+Seconds to the first word, right after a restart, on an Intel i5-10400F without a GPU, median of 6 questions:
+
+| Model | Section read when asked | Read ahead by Lithium | llama.cpp, states saved by hand |
+|---|---:|---:|---:|
+| Qwen3.5 0.8B | 3.4 | 0.34 | 0.31 |
+| Granite 3.1 1B | 3.1 | 0.37 | 0.35 |
+
+**With a memory limit, also for models larger than memory,** on hosted Linux machines with 4 processors, first word in seconds:
+
+| Model | Memory limit | | Section read when asked, llama.cpp | Read ahead by Lithium | llama.cpp's own caches, the faster one |
+|---|---:|---|---:|---:|---:|
+| Qwen3.6 35B, 2 bits (12.6 GB) | 5000 MiB | x86-64 | 63.3 | **4.7** | 20.2 |
+| Qwen3.6 35B, 2 bits (12.6 GB) | 5000 MiB | ARM64 | 65.8 | **4.5** | 15.1 |
+| Qwen3.6 35B, 2 bits (12.6 GB) | 8000 MiB | x86-64 | 32.5 | **2.1** | 3.9 |
+| Qwen3.6 35B, 2 bits (12.6 GB) | 8000 MiB | ARM64 | 64.0 | **3.2** | 5.6 |
+| Granite 3.1 1B (0.8 GB) | 600 MiB | x86-64 | 3.0 | **0.7** | 1.4 |
+| Granite 3.1 1B (0.8 GB) | 600 MiB | ARM64 | 7.4 | **0.8** | 1.6 |
+
+The first question after a restart takes longer, 7.6 to 8.7 seconds with the large model. It answered all six questions correctly; the small one failed at three.
+
+llama.cpp can save states, too, but you have to build the search, the sections and the bookkeeping around it yourself. [Conditions](docs/benchmarks/README.md#questions-about-documents).
+
+The page is in English and Turkish; the same functions are available [over HTTP](docs/architecture.md#questions-about-documents).
+
+- **Check the answers.** Small models make mistakes, also when the passage is right: asked in Turkish about a lease, Qwen3.5 0.8B wrote that the tenant returns the
+  deposit, above a passage that says the landlord does. Use the largest model that your computer can take.
+- An answer uses one section, about a page. It cannot compare or summarize whole documents.
+- Scanned pages without text are refused: there is no text recognition.
+- Text and states stay readable in `.lithium/documents` in your home directory until you delete the document. States take about 2 GB at most (`--documents-cache`).
 
 ## Run a model that does not fit
 
@@ -158,6 +202,19 @@ for the whole process (cgroup, page cache included, 4-thread Linux VM), generati
 If the model almost fits, streaming can be slower. This is one model and one text; [conditions, ranges and limits](docs/benchmarks/README.md#expert-streaming-against-the-page-cache).
 
 Streaming is a way to run a model at all, not a way to run it fast. If it fits, keep it in RAM.
+
+## On a microcontroller
+
+An experiment, separate from the program above: `lithium-micro` keeps a tiny expert model in flash and reads only the experts that a token needs. No operating system, no allocator, no unsafe code.
+
+| Parameters | In flash | Memory for everything | Bits per byte, lower is better |
+|---:|---:|---:|---:|
+| 1.6 M | 0.9 MB | 288 KiB | 0.825 |
+| 6.0 M | 3.4 MB | 288 KiB | 0.634 |
+| **23.7 M** | 13.4 MB | **320 KiB** | **0.536** |
+
+Measured on an **emulated** RISC-V chip, where every result has the same bits as on a PC. It says nothing about speed, and we have not tried a real ESP32. These models
+continue simple children's stories in English and can do nothing else. [Method, more results and other projects](docs/research/microcontrollers.md).
 
 ## Repeat text faster
 
@@ -204,6 +261,8 @@ over the default comes from choosing flags that llama.cpp also has. Lithium pick
 | Qwen3.5 (hybrid), 4-bit and ternary | Experimental: Qwen3.5 0.8B and Ternary Bonsai 2 2B run and were [benchmarked](docs/benchmarks/README.md#ternary-against-4-bits-at-equal-memory); not in the automated tests |
 | Models in several files (`-00001-of-00005.gguf`), as most above 50 GB | Not yet: `models download` does not find them, and their experts are not streamed |
 | Other architectures that llama.cpp supports | Experimental: they should load, we have not tested them |
+| Questions about documents (`serve --documents`) | Experimental: automated test with Qwen3 0.6B; benchmarked with Qwen3.5 0.8B, Granite 3.1 1B and Qwen3.6 35B on Windows and Linux |
+| [Microcontrollers](#on-a-microcontroller) (`lithium-micro`) | Experimental: tiny story models on an emulated RISC-V chip. No real chip tried |
 | Embedding models | Experimental: API exists, no model tested |
 | Speech, vision, reranking | [Planned](ROADMAP.md), with a [survey of candidates](docs/research/speech-and-vision.md) |
 

@@ -8,8 +8,6 @@
 
 ParseCrate is a self-hosted document processing API powered by [Docling](https://github.com/docling-project/docling) and [docling-serve](https://github.com/docling-project/docling-serve). Convert PDF, DOCX, PPTX, XLSX, HTML, Markdown, LaTeX, and other supported formats into structured Markdown, JSON, or HTML on your own server. Deploy with Docker on CPU or an NVIDIA GPU.
 
-> Previously known as `docker-docling`, maintained by [hwdsl2](https://github.com/hwdsl2). The Docker image name remains `hwdsl2/docling-server`.
-
 **Features:**
 
 - **Document conversion API:** convert PDF, DOCX, PPTX, HTML, and more to Markdown/JSON.
@@ -24,7 +22,7 @@ ParseCrate is a self-hosted document processing API powered by [Docling](https:/
 
 **Try it online:** [Open in Colab](https://selfhostedaistack.com/parsecrate-notebook) (no Docker or local installation required)
 
-Also available as part of the [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack), which deploys a complete self-hosted AI stack with a single command.
+**Also available:** [EmbedCrate](https://github.com/hwdsl2/embedcrate) for text embeddings, [InferCrate](https://github.com/hwdsl2/infercrate) for local language models, and [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack) for document Q&A.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** shows how to configure this service and connect it to other self-hosted AI tools. **Ebook now $0.99** on [Kindle](https://books2read.com/aiguide?store=amazon) and [Google Play](https://books2read.com/aiguide?store=google) · [Paperback](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 

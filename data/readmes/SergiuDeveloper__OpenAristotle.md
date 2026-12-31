@@ -118,7 +118,7 @@ From the paper, on 705 held-out questions (454 of them multi-hop questions from 
   FaithEval (Haiku).
 - **Declines the unanswerable:** all 9 unanswerable FaithEval questions.
 - **Grounded long answers (FACTS Grounding):** 0.895 vs 0.737 for RAG (Opus, best setup).
-- **Small models learn it:** a trained Qwen3-4B is right 98–100% of the time when it answers a fact-check.
+- **Small models learn it:** a trained Qwen3-4B is right 98–100% of the time when it answers a fact-check. Train and evaluate it yourself with [openaristotle-encoder](https://github.com/SergiuDeveloper/openaristotle-encoder).
 
 Full tables in the paper; summary at [open-aristotle.com/results.html](https://open-aristotle.com/results.html).
 

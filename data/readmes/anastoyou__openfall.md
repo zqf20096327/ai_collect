@@ -101,7 +101,7 @@ by itself, so OpenFall never sees your login. Your plan's limits and Anthropic's
 
 Choose **Phone & remote** and scan the QR code with an iPhone or Android phone, or open the
 link in a browser on another computer. You can chat, speak, see the screen and move the mouse,
-from any network. Cloudflare's tunnel is included and needs no account.
+from any network.
 
 You do not need an app for this: the web page works in the browser of any phone, tablet or
 computer. OpenFall has to stay running on the computer you control.
@@ -109,16 +109,47 @@ computer. OpenFall has to stay running on the computer you control.
 When you open the page or the app, it shows your last chat, or the task that is running with
 its progress. **New chat** is at the top.
 
+There are two ways to connect, and both are free. OpenFall asks when it starts, and you can
+change it under **Settings > Phone and remote access**:
+
+| | Tailscale | Cloudflare |
+| --- | --- | --- |
+| Account | Your own free one. You sign in once in the browser | None |
+| Address | Always the same | New after every restart |
+| After OpenFall starts | Works after a few seconds | Can take ten minutes or more |
+| [Claude, ChatGPT and Gemini](#use-your-computer-from-claude-chatgpt-and-gemini) | ✓ | – |
+
+Both are included, so there is nothing to install. The first time, Tailscale needs a few minutes
+to prepare your address, and it asks you to sign in again about every six months. Its free
+connection has a speed limit, so the live screen can be slower than at home. The Android app
+needs the same version as the computer for a Tailscale address, so update it too.
+
 OpenFall remembers the device. After a restart, open the same page or the Android app again,
-and it finds the computer by itself. That can take ten minutes or more, until the new
-connection works. Meanwhile it shows that it is connecting. After a minute it also offers to
-scan the code again, and goes on trying. Keep the page as a bookmark or an open tab. Some
-browsers delete what a page has saved, for example in a private window or after weeks without
-a visit. Then scan a new code.
+and it finds the computer by itself. Until the connection works, it shows that it is
+connecting. After a minute it also offers to scan the code again, and goes on trying. Keep the
+page as a bookmark or an open tab. Some browsers delete what a page has saved, for example in
+a private window or after weeks without a visit. Then scan a new code.
 
 A connected device can do everything you can do, so treat the code like a password. Each
 code works once. If you lose a device, choose **Remove** next to it under **Phone & remote**
 or in Settings. It is disconnected at once and cannot come back.
+
+## Use your computer from Claude, ChatGPT and Gemini
+
+With Tailscale connected, these apps can use OpenFall's tools on the web and on your phone.
+Under **Settings > AI apps (MCP)** choose **Connect** next to one. OpenFall copies a private
+link and opens the page where you paste it. No sign-in is needed there. The row says
+**Connected** after the app has used the link.
+
+| | Where to paste the link | Good to know |
+| --- | --- | --- |
+| Claude | **Customize > Connectors > Add custom connector** | The free plan allows one. In a team, an owner adds it |
+| ChatGPT | **Plugins > + > Add custom MCP server** | Depends on your plan. OpenAI describes it for Business, Enterprise and Edu |
+| Gemini | **Apps > Custom apps** | Only in the US, in English, with a personal account. Elsewhere choose **Copy for Gemini CLI** |
+
+Risky steps still ask on your computer and your connected phones, also if you chose "never".
+Treat the link like a password. **Disconnect** ends it at once, and Stop refuses these apps for
+a minute.
 
 ## An assistant on the phone
 
@@ -240,11 +271,12 @@ cd openfall
 ./start.sh       # macOS and Linux
 ```
 
-The first start downloads Python and the packages, and needs no administrator rights. To
+The first start downloads Python and the packages, and needs no administrator rights. For
+Tailscale it also needs [Go](https://go.dev/dl/), which the downloads above do not. To
 change the code, see [CONTRIBUTING.md](CONTRIBUTING.md) and
 [how it works](docs/architecture.md).
 
 ## License
 
-[MIT](LICENSE). OpenFall is an independent project, not affiliated with Anthropic or
-Cloudflare. The downloads include the licences of the software they contain.
+[MIT](LICENSE). OpenFall is an independent project, not affiliated with Anthropic, Cloudflare,
+Google, OpenAI or Tailscale. The downloads include the licences of the software they contain.

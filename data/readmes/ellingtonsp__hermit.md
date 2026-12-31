@@ -187,8 +187,9 @@ window is, and the readout turns red at 85%.
 ### Notifications
 
 A finished Bot Chat reply sends a push that shows the bot's face, using the same message style as iOS
-Messages. Tapping it opens that bot. Routine results alert too, with the routine's name under the bot's,
-and each routine can be turned off in **Settings → Notifications**. Silent replies never alert, chats you
+Messages. Tapping it opens that bot. A routine that keeps running posts to its chat without an alert,
+unless its result asks you to choose something. Turn alerts on for any routine in **Settings → Notifications**. The
+morning brief, and a check with an end that you asked a bot for, do alert. Silent replies never alert, chats you
 have open don't alert, and each bot can be muted. The app tells the Mac which chat is on screen, so
 a reply you're watching doesn't also buzz, and a locked phone always gets the push.
 
@@ -222,6 +223,10 @@ next one. Long choices open under **Choose an option**, in a readable list. Draf
 which jumps to the card. Tap **×**, then **Mark as not needed** to dismiss the request. In **Settings → Cards**, turn off
 **Confirm before dismissing** for one-tap dismissal on this device. Confirmation is on by default.
 
+**Say why…**, beside **Mark as not needed**, keeps your reason with the card, and its bot is told so it doesn't ask the same
+again. Hold **×** for it when confirmation is off. It's always optional. Cards say why too: "Changed today: Dana moved the date" when a bot revises one, with
+earlier changes a tap away, and "Replaced yesterday: …" with **See the new card** when another took its place.
+
 When none of a card's choices is right, a question card has **Something else** under its options, and a
 card with buttons has a speech-bubble button beside them (**Chat about this**). Either one quotes the card above the composer,
 as swiping on a message does, so you can say what you'd rather. In Waiting on You and on project pages, it
@@ -231,6 +236,9 @@ opens the card's chat with the card quoted.
 is answered right there and the bot carries on in its own chat, tapping a card opens its chat at that card,
 and **×** clears one after confirmation (unless disabled in Settings), including a card too far back for the view to show. Home, the tray and this view use
 the same rule, and the Mac keeps the answered and dismissed cards, so every device agrees.
+
+Ask a bot to check back, such as "tell me if Dana hasn't replied by Thursday", and it sets up a routine for it in the same
+reply, whose result comes to its chat and your phone. It shouldn't promise a check it hasn't set up.
 
 A card can be for a later day. The bot says which when it sends one, such as a follow-up agreed for January 4, and the
 clock on a card puts any card off to a day you pick. Until 7:00 that morning it sits under **Upcoming**, at the end of
@@ -342,8 +350,10 @@ its subject, so they come back to the page.
 **Prepared work:** in an area with **Prepare drafts and updates** on (area editor), what's open on your side
 of each project is made ready by its bot in its main chat: a mail draft with Send, a CRM change showing the old
 and new values with Approve, an invite, or a question. An item with a date waits until the morning of that day ("in
-January" is January 1), and is prepared again if its date moves later; one without a date is prepared when it comes up. Each open item is otherwise
-prepared once, nothing at night, ten a day per area at most, and nothing is sent until you tap. **Settings → Features → Prepared work** turns it off
+January" is January 1), and is prepared again if its date moves later. One that can't be done until something happens, such as
+a contract being signed, shows what it **waits on** and is prepared once that has happened. Anything else is prepared when it comes up. Each open item is otherwise
+prepared once, however later briefs word it, and again only when something newer changes it. A draft you turned down stays down
+until then too. Nothing is prepared at night, ten a day per area at most, and nothing is sent until you tap. **Settings → Features → Prepared work** turns it off
 everywhere.
 
 **Working through a deck:** taps on project and area pages never wait. A card from a loaded chat goes the way
@@ -715,6 +725,9 @@ send the crash report. Nothing leaves the device until someone taps Send.
 - **Computer screen** (preview): watch and use the Mac's own screen from the app, with no
   viewer and no password, full size or as a small picture that comes up while a bot uses the Mac. Off until
   turned on, and the Mac has to allow it too. See `docs/MAC-SCREEN.md`.
+  A mouse and keyboard work on it directly, in the Mac app or connected to an iPad or iPhone, and a phone's own
+  keyboard types straight in. Copy and paste words between the two, and turn an iPhone on its side for a bigger
+  picture. The bot browser and the Android phone work the same way.
 - **Android phone** (beta): a phone that runs on the Mac, for what only an app can do. **Settings → Integrations →
   Android phone** sets it up in four steps. The bots you choose can open its apps, read the screen and tap, a small
   live picture comes up while they do, and you can take over at any time. They ask before a tap that buys, sends,
@@ -722,14 +735,18 @@ send the crash report. Nothing leaves the device until someone taps Send.
   it's on. See `docs/ANDROID-PHONE.md`.
 - **Devices:** **Settings → Connection → Devices** lists the devices that hold a key of their own, and
   removes one by itself, which is what to do if a phone is lost. A device paired by code gets its own key,
-  one paired earlier can be given one there, and **Only these devices** makes the server refuse the keys
-  every device used to share. The others are told when a new device gets a key.
+  one paired earlier moves to its own by itself the next time Hermit opens, and **Only these devices** makes the server
+  refuse the keys every device used to share. The screen says when those were last used. Removing a device ends its
+  notifications and anything it has open. The others are told when a new device gets a key.
   **Disconnect** also removes saved chats, pinned cards and what the widgets show.
 - **The computer, device by device:** the **Computer** switch beside each device there allows it the Mac's
   screen, the bot browser, saved logins, and turning on what Hermit watches. The first device is chosen on the
   Mac itself: run `hermes hermit setup --computer` in a terminal there and pick it from the list. After that, a
   device that's allowed can allow another. One allowed the terminal has it already. Each still has its own
   switch under Integrations, and only an allowed device can turn those on, or the Terminal's.
+- **Sending, device by device:** **Send mail and invites** beside each device lets Send work there, on cards and on a project's
+  page. Devices paired before bridge 0.75.61 keep it. On a new install the first is chosen on the computer, with
+  `hermes hermit setup --mail`, and it can allow the others. One allowed the computer or the terminal has it already.
 - **Text size:** Small, Default, Large or Largest, for every screen in the app and not only messages.
 - **Bot icon border:** None, Round or Square (with rounded corners) puts each bot's face on a tile of its own
   color, everywhere a face shows. A photo fills the whole tile instead. Choosing one ("Use a photo" under
@@ -741,6 +758,9 @@ send the crash report. Nothing leaves the device until someone taps Send.
 - **Plugin updates:** Settings shows the Hermit plugin's version and offers **Update** when a newer one is
   published. It updates the plugin and bridge on the Mac and restarts every gateway, so a reply in progress
   stops. The inbox says so too: a notice above the search field offers the same **Update**, asks before restarting anything, and can be closed until the app next starts.
+  **Update automatically**, off until you turn it on, has the computer install new versions by itself. It waits until no
+  bot, routine or helper is running and no chat, call, terminal or live view is in use, then the bots are away for about a
+  minute. A version that doesn't install is left for six hours, and Hermit offers **Update** again.
 - **Demo:** **Try a Demo** on the pairing screen opens the app with six made-up bots and no server. Every
   screen has content: chats with cards, Tidings, Waiting on You, both summaries, profiles, routines, usage
   and connectors. A made-up bot answers with a streamed reply that says it's a demo, and nothing is sent
@@ -804,6 +824,8 @@ U+2063, an invisible separator. The plugin's `pre_llm_call` hook adds phone guid
 carrying it, so other surfaces aren't affected.
 
 **Sending a mail card.** The app posts the card's final text to the bridge, which runs `gog gmail send`.
+It goes out as plain text and as HTML with the same words, plus the Gmail signature saved for the address it's sent
+from, if there is one. If that signature can't be read, nothing is sent.
 Once Gmail accepts it, the app sends the agent a short note saying the email already went out, with the
 details hidden from the chat. The agent never handles the send, so it can't change the text.
 
@@ -836,6 +858,8 @@ Tailscale running on both endpoints, or a network whose security you accept. Her
 sending your dashboard password over that connection. Its setup chat uses the matching WebSocket transport.
 If setup returns a different HTTP host or port, Hermit asks for separate approval before sending the pairing
 code there. Dashboard sign-in does not follow redirects; enter the final dashboard address.
+If your bot reports an address that isn't the dashboard's own host, or a name in the same tailnet, Hermit shows it and waits
+for you before sending the pairing code there.
 Proxy-based code-free pairing still requires HTTPS. App authentication is required for both transports.
 No bridge update is needed.
 
@@ -939,7 +963,7 @@ Hermit** lists everything else, with what's on, what's ready to try and what nee
 
 The same screen has three other ways in: **Sign In with Hermes Dashboard**, which asks the bot there to
 install the plugin and then pairs, **Enter an API key instead** for one profile's address and key, and
-**Try a Demo**. The older long pairing code still works under manual entry:
+**Try a Demo**. If none of those work, the long pairing code is for recovery, under manual entry:
 
 ```bash
 scripts/pairing-code.py https://your-mac.your-tailnet.ts.net:8444 | pbcopy
@@ -1006,8 +1030,8 @@ The card is the tool's JSON result, so it stays in the transcript and survives r
 | `message`, `thread` | object | Messages cards: a text to send, or a conversation the bot read |
 | `info` | boolean | A card that tells rather than asks. Its buttons are offers, so it never waits on you. Ignored on a question, a draft addressed to someone, a text to send and a browser entry |
 
-Each action has a `label`, a `style` and a target: a `message` sent as the user's reply, or an `https://`
-`url` to open. The last `primary` action is the filled button, and `option` shows as a lettered choice.
+Each action has a `label`, a `style` and a target: a `message` sent as the user's reply, an `https://`
+`url` to open, or `copy`, exact text for the clipboard. The last `primary` action is the filled button, and `option` shows as a lettered choice.
 
 ```json
 {
@@ -1022,6 +1046,14 @@ Each action has a `label`, a `style` and a target: a `message` sent as the user'
   ]
 }
 ```
+
+A `copy` button is for words you paste somewhere yourself, such as a LinkedIn message. The text has to be shown on the
+card, in its body or a text block, and can be up to 4,000 characters. Copying doesn't answer the card or reach the bot, and
+the button stays after the card is answered. Mail and Messages cards don't take one. Bots can use it once a
+copy of Hermit that gets your notifications is new enough. Until then they're told to use a code block. In an older copy the
+button does nothing.
+
+![A card with a Copy button: before, just after copying, and still there once the card is answered](docs/images/copy-button-light.png)
 
 To ask a question, use app `Question`, the question as the title, and one `option` action per choice.
 Hermes's own `clarify` tool can't reach the phone from Bot Chat.
@@ -1039,7 +1071,15 @@ told so. A bot has at most ten waiting at once.
 Beyond fields and a body, a card can carry `blocks`, drawn natively in the app: `text` (body, caption or
 headline), `fields`, `chips`, `metrics` (up to four, with a delta and trend), `progress`, `list` (with SF
 Symbols or done checks), `table`, `sparkline`, `image` (https) and `divider`. Tints are green, red, orange,
-yellow, blue, purple and gray. A block this app doesn't know is skipped, never the whole card.
+yellow, blue, purple, teal, pink, indigo and gray. A block this app doesn't know is skipped, never the whole card.
+
+Some blocks are drawings: `chart` (bars, a line or a filled line, up to three series, with a target), `bars` (a
+ranking), `donut`, `rings` (up to three goals), `timeline`, `heatmap` (a number a day) and `callout`. An older app shows
+each as the plain block nearest to it.
+
+A card can also have a look of its own: `icon` (an SF Symbol, an emoji, a bot's face or a site's logo), `tint`, and
+`cover` (a drawn pattern named `waves`, `rings`, `dots`, `grid`, `peaks` or `glow`, or an https picture). **Settings →
+Cards → Card covers and colors** turns these off on a device. The `card-designs` skill teaches bots when to use them.
 
 A **card kind** is a saved layout, so cards of one sort always look the same and a bot sends only data.
 `hermit_card_kind` saves one from a template whose strings read data with `{{name}}` or `{{a.b}}`. A string that
@@ -1109,6 +1149,9 @@ A card with an `id`, such as `deploy-142`, can be updated: another card with the
 earlier one's place, so a deploy card goes from Running to Passed where it sits instead of piling up new cards.
 Send the whole new state each time. Identical repeats reuse the existing revision. For a new occurrence
 of a request that was already closed, use a new ID.
+
+When a card that asks something changes, the bot adds `change`, one short sentence on what changed and why, which shows
+on the card. It's kept beside the card, so it doesn't make a new version by itself.
 
 Bots can use **`hermit_decision`** to list outstanding decisions, retrieve their full saved cards, clear one
 with a reason, or supersede it with another open decision. These operations never perform the proposed
@@ -1262,7 +1305,7 @@ copy inside the installed plugin, not this working tree, so a change here is liv
 | `ANY /hermes/<profile>/...` | A device key, or that profile's key | Passed to that profile's own API with its real key put in |
 | `GET /access/devices` | Any key | The devices that hold a key of their own, and whether only those are accepted |
 | `POST /access/enroll`, `/access/revoke`, `/access/settings` | Any key | Give a device its own key, take one away, or stop accepting profile keys |
-| `POST /access/terminal`, `/access/computer` | A device key already allowed it | Allow another device the terminal, or the screen, bot browser, saved logins and Watching |
+| `POST /access/terminal`, `/access/computer`, `/access/mail` | A device key already allowed it | Allow another device the terminal, or the screen, bot browser, saved logins and Watching, or sending mail and invites |
 | `GET /updates/bridge`, `POST /updates/bridge` | Any key | The installed and published plugin versions, and start an update |
 | `GET /updates/mac`, `/updates/mac/download` | Any key | A Mac build hosted on this Mac, from an older setup. The app reads `mac.json` on `hermit-bridge` first |
 | `GET /bots/<profile>/files`, `GET` and `POST /bots/<profile>/file` | That profile's key | A bot's soul, memory and skills: the list, one file, and saving one |
@@ -1298,9 +1341,9 @@ copy inside the installed plugin, not this working tree, so a change here is liv
 | `POST /controls/correct` | That profile's key | Steer or redirect the running turn with new text |
 | `POST /controls/session` | That profile's key | The chat's own controls: context breakdown, the command list, helpers, and running a slash command |
 | `GET /mail/accounts` | Any key | Addresses `gog` can send from, cached for 10 minutes |
-| `POST /mail/send` | Any key | Send a mail card once. `dry_run: true` checks without sending |
+| `POST /mail/send` | A device key allowed to send | Send a mail card once. `dry_run: true` checks without sending |
 | `GET /calendar/accounts` | Any key | Google accounts `gog` can make events with |
-| `POST /calendar/invite` | Any key | Create an event with guests once, and have Google email them. `dry_run: true` checks without sending |
+| `POST /calendar/invite` | A device key allowed to send | Create an event with guests once, and have Google email them. `dry_run: true` checks without sending |
 | `GET /recap?profile=&session=` | That profile's key | Where a chat was left, written once for each state of the chat |
 | `GET /next-message?profile=&session=` | That profile's key | What the owner might send next, written once for each reply by the chat's own model, or `null` |
 | `GET /next-message/settings`, `POST` | Any key | The model that writes suggestions for every bot, or `null` for each bot's own, and the models to choose from |
@@ -1309,52 +1352,4 @@ copy inside the installed plugin, not this working tree, so a change here is liv
 | `GET /speech` | Any key | Which voices the Mac can speak with |
 | `POST /speech` | Any key | Up to 1,500 characters as sound, by Hermes's voice (`mac`) or OpenAI's (`openai`) |
 | `GET /tidings` | Any key | The feed, its settings and when it last looked |
-| `POST /tidings/settings` | Any key | Switches, sources, kinds, guidance, limits, hours and model |
-| `POST /tidings/refresh` | Any key | Look now |
-| `POST /tidings/context` | Any key | A device's Calendar and Reminders lines, for sources that are on |
-| `POST /tidings/rate`, `/tidings/close` | Any key | A thumb with an optional note, and marking a card done or dismissed |
-| `GET /projects`, `POST /projects` | Any key | Every project with its counts; shape one by name: `state` (focus, active, quiet, archived), `order`, `rename`, `merge_into`, `forget`. `finder` (`on`, `bots`, `look`) sets whose chats are read to find projects. `new_project` (`text`, `area`, `anyway`) makes one from a brief and answers `made`, or `match` for one that exists. Empty or refused while Projects is off |
-| `GET /subject?name=` | Any key | Everything about one subject: cards naming it in any bot's chats, whether each still waits, and Tidings cards. Empty while Subjects is off |
-| `POST /presence` | Any key | Say a chat is on screen, so its pushes are skipped |
-| `POST /integrations` | Any key | Save which Mac integrations bots may use. Turning on Terminal, Computer screen, Android phone, Bot browser or Saved logins takes a device allowed them |
-| `GET /android`, `/android/frame` | An allowed device | How the Android phone is, and its picture |
-| `POST /android/setup`, `/start`, `/stop`, `/input`, `/bots` | An allowed device | Set it up, turn it on or off, touch it, and choose which bots may use it |
-| `GET /links` | Any key | Rules that turn identifiers into links |
-| `POST /live/register` | That profile's key | Register a Live Activity's push token |
-| `POST /inbox/state` | Any key | Unread counts, working status and what needs you, for a list of chats |
-| `POST /inbox/read` | Any key | Mark a chat read or unread |
-| `POST /inbox/close` | Any key | Mark a waiting card answered or not needed |
-| `POST /devices` | Any key | Register a device token and muted bots |
-| `POST /uploads?name=` | Any key | Store a file of up to 25 MB |
-| `GET /file?path=` | Any key | Read back a stored upload only |
-| `GET /groups`, `POST /groups` | Any key | List or create rooms |
-| `GET /groups/<id>/log?since=` | Any key | Room events |
-| `POST /groups/<id>/send`, `/stop`, `/disband` | Any key | Room actions |
-
-State lives in `~/.hermes/app-bridge/`: `devices.json`, `apns.json`, the APNs key, `openai.key`,
-`mail-sent.json`, `invites-sent.json`, `inbox.json`, `links.json`, `integrations.json`, `voice-prefs.json`,
-`pair-code.json` while a code is live, `access.json` for device keys (hashes only), `bars.json` and `bar-values/`, `app-servers.json` and `app-logs/`,
-`calls/`, `file-history/`, `uploads/`, and for Tidings `tidings.json`, `tidings-context.json`,
-`tidings-evals.jsonl` and `tidings-runs/`, and `recaps.json` and `overview.json` for summaries. Uploads older than 30 days are deleted daily. Logs are at
-`~/.hermes/logs/app-bridge.log`, with plugin updates in `hermit-update.log`, and
-`launchctl kickstart -k gui/$(id -u)/ai.hermes.app-bridge` restarts the service.
-
-The bridge's tests run with `~/.hermes/hermes-agent/venv/bin/python3 bridge/test_bridge.py`.
-
-## Project layout
-
-```
-Hermit/Core/            Models, API client, chat, stores, voice, haptics
-Hermit/Views/           SwiftUI screens and components
-HermitNotifications/    Puts the bot's face on pushes
-HermitShare/            Share sheet extension
-HermitLive/             Live Activity and inbox widget extension
-Shared/                 Code used by the app and extensions
-Config/                 Extension plists and entitlements
-bridge/                 Mac bridge, face renderer, launchd service, installer
-plugin/hermes-cards/    Hermes plugin, its skills (mini-apps, card-designs, area-design, project-design, workspace-setup) and tests
-HermitTests/            Unit tests for the app
-scripts/linux-box.sh    A Linux machine in Docker, to try the bridge and setup as a server would run them
-scripts/fake-oidc-proxy.py  A test OIDC provider and sign-in proxy in front of the server
-scripts/                Preflight, tests, secret and plugin-scan checks, Hermit Dev, releases, bridge
-                        publishing, the Tidings eval
+| `POST /tidings/settings` | Any key | Switches, sourc

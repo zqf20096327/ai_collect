@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.9.1-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.5-blue.svg)](CHANGELOG.md)
 [![Releases](https://img.shields.io/github/v/release/lucca3447/OpenAmadeus?include_prereleases&label=releases&color=orange)](https://github.com/lucca3447/OpenAmadeus/releases)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![CI](https://github.com/lucca3447/OpenAmadeus/actions/workflows/ci.yml/badge.svg)](https://github.com/lucca3447/OpenAmadeus/actions/workflows/ci.yml)
@@ -9,11 +9,11 @@
 [![Electron](https://img.shields.io/badge/Desktop-Electron_Windows_x64-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![sqlite-vec](https://img.shields.io/badge/sqlite--vec-Single--File_ACID_RAG-orange)](https://github.com/asg017/sqlite-vec)
 [![Website](https://img.shields.io/badge/web-openamadeus.tech-f97316)](https://www.openamadeus.tech/)
-[![Discord](https://img.shields.io/badge/Discord-Join_Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/8J985sacP)
+[![Discord](https://img.shields.io/badge/Discord-Join_Community-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/kSjHuBnD9)
 [![Docker](https://img.shields.io/badge/Docker-Optional_CPU-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
 
 <p align="center">
-  <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文 (Beta)</a>
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -22,12 +22,12 @@
 
 # OpenAmadeus Companion
 
-> **An open-source, non-commercial *Steins;Gate 0* fan tribute** that brings the **Amadeus System** to your desktop — a local-first, **multilingual (PT-BR / EN / JA / `zh-CN` Beta)** voice-and-vision companion recreating **Makise Kurisu** with single-file ACID memory, emotional continuity, and a unified **0 GB neural VRAM** Avatar Studio.
+> **An open-source, non-commercial *Steins;Gate 0* fan tribute** that brings the **Amadeus System** to your desktop — a local-first, **multilingual (PT-BR / EN / JA / `zh-CN`)** voice-and-vision companion recreating **Makise Kurisu** with single-file ACID memory, emotional continuity, and a unified **0 GB neural VRAM** Avatar Studio.
 
 <p align="center">
   <a href="https://www.openamadeus.tech/"><strong>openamadeus.tech</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/lucca3447/OpenAmadeus/releases"><strong>Download v0.9.1 (Releases)</strong></a> &nbsp;·&nbsp;
-  <a href="https://discord.gg/8J985sacP"><strong>Discord</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/lucca3447/OpenAmadeus/releases"><strong>Download v0.10.5 (Releases)</strong></a> &nbsp;·&nbsp;
+  <a href="https://discord.com/invite/kSjHuBnD9"><strong>Discord</strong></a> &nbsp;·&nbsp;
   <a href="docs/AVATAR_STUDIO_GUIDE.md"><strong>Avatar Studio Guide</strong></a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md"><strong>Changelog</strong></a>
 </p>
@@ -35,7 +35,7 @@
 <p align="center">
   <img src="docs/screenshots/demo_avatar_studio_v080.gif" alt="OpenAmadeus v0.8.0 — Living 2.5D, Live2D & 3D VRM (WIP)" width="780">
   <br>
-  <sub><em>Avatar Studio: Living 2.5D WebGL2 · Live2D sandbox iframe · 3D VRM (WIP)  <code>docs/screenshots/</code>.</em></sub>
+  <sub><em>Avatar Studio: Living 2.5D WebGL2 · Live2D sandbox iframe · 3D VRM (WIP).</em></sub>
 </p>
 
 ---
@@ -60,11 +60,30 @@ Switch anytime with isolated memories, sessions, exemplars, and emotional contin
 
 You shouldn't need a cloud subscription or a dedicated workstation GPU to talk to Amadeus:
 
-- **Zero-VRAM / CPU laptops:** Works out of the box with the **0 GB neural VRAM** Avatar Studio (Hologram, Living 2.5D, Live2D, or 3D VRM), CPU continuous screen/camera awareness, free-tier cloud LLMs (or offline simulator), Edge-TTS, local Silero VAD + `DuplexTurn Nano`, and optional offline `sherpa-onnx` (`Parakeet TDT`, `Moonshine EN`, `KWS Zipformer`, `Kyutai Pocket TTS EN`), `Kokoro ONNX`, and `faster-whisper`.
-- **Local NVIDIA GPU:** Runs isolated local `Qwen3-TTS 1.7B` (CUDA 12.8 / CUDA Graphs), optional `RVC v2` timbre conversion, and local LLMs/VLMs via Ollama, LM Studio, or `llama.cpp` — coordinated by automatic **VRAM Envelopes (`E0`–`E3`)** and `llama.cpp` KV-cache guards.
-- **Remote Colab GPU:** Offloads `Qwen3-TTS` synthesis to a Google Colab tunnel (`L4`/`A100`) while keeping the desktop app lightweight.
+| Mode | VRAM | Voice / Face / Memory Stack | Setup |
+| :--- | :---: | :--- | :--- |
+| **CPU-Only / Laptops** | **0 GB** | 0 GB Avatar Studio, `Kokoro ONNX` / `Pocket TTS EN` / `Edge-TTS`, `DuplexTurn Nano`, `wav2arkit_cpu` ARKit-52, `multilingual-e5-small` + `hs-rerank-1` | Default out of the box (hash-pinned Python 3.12 CPU sidecar) |
+| **Local NVIDIA GPU** | `6–16 GB+` | Isolated `server/gpu_worker/` (`DATA_DIR/venvs/gpu_worker`): Kurisu `1.7B` SFT `Qwen3-TTS` (`CustomVoice` default, `Base` opt-in Voice Clone), GPU `face3d` (`LAM_Audio2Expression`), `rag_gpu`, `DuplexTurn Small` (`16 GB+`) | 1-click via **Model Hub** (zero `torch`/`grpcio` in desktop lockfiles) |
+| **Remote Google Colab** | **0 GB local** | Same unified `server/gpu_worker/` on Colab `L4`/`A100` with `tar.zst` Drive venv cache, DoH TCP `443` tunnel chain & Bearer auth | Run **3 cells** in [`Amadeus_GPU_Worker_Colab.ipynb`](notebooks/Amadeus_GPU_Worker_Colab.ipynb) and paste `https://...#token=...` in **Setup → VOICE** |
 
-### Interface Previews
+### Interface Previews (`v0.10.5`)
+
+> **Capture & Attribution Note:** The top two desktop captures feature the third-party community 3D VRM model **[Makise Kurisu / 牧瀬紅莉栖](https://hub.vroid.com/en/characters/8276698905559025084/models/7316914820220871940) (Lab Coat)** by [er123wjenny](https://hub.vroid.com/en/users/27870955) *(VRoid Hub)* loaded locally into `DATA_DIR` (never bundled in the repository or installer). The four Settings & Inspector previews below were captured cleanly in English (`en`) via headless Chromium (`1280×800`) against synthetic mock responses — zero personal data, zero real tokens, zero copyrighted assets.
+
+| VN Call — 3D VRM (`ARKit-52` · `0 GB` Neural VRAM) | Floating Companion Overlay (`Ctrl+Shift+M`) |
+| :---: | :---: |
+| ![OpenAmadeus v0.10.5 VN Call 3D VRM](docs/screenshots/v0105_vn_call_3d_vrm.png)<br><sub>*`VN CALL` mode with `VRM 0.X · ARKIT-52 (52/52)` closeup framing, live acoustic oscilloscope, `Qwen3 1.7B` cascade telemetry, and dual `UI: EN / TALK: EN / JP` controls.*</sub> | ![OpenAmadeus v0.10.5 Floating Companion Overlay](docs/screenshots/v0105_floating_companion_vrm.png)<br><sub>*Always-on-top Floating Companion (`Ctrl+Shift+M`) running over VS Code with 3D VRM avatar, active media awareness, and context-aware dialogue.*</sub> |
+
+| Local Model Hub (SHA-256 + Smart Bundle) | Voice & Unified GPU Worker (1-Click `#token=`) |
+| :---: | :---: |
+| ![OpenAmadeus v0.10.5 Model Hub](docs/screenshots/v0105_model_hub.png)<br><sub>*`Setup → MODEL HUB`: 1-click CPU/GPU packs, `HTTPS + SHA-256 Fail-Closed` mirror badge, Recommended Bundle, and dynamic per-pack VRAM warnings.*</sub> | ![OpenAmadeus v0.10.5 Voice and GPU Worker](docs/screenshots/v0105_voice_gpu_worker.png)<br><sub>*`Setup → VOICE`: Remote Colab / local CUDA routing, synthetic `https://example-worker.trycloudflare.com` endpoint, session-only Bearer token, and live worker telemetry.*</sub> |
+
+| Mind v2 Synaptic Memory Inspector (`sqlite-vec`) | Avatar Studio (`0 GB` Neural VRAM · `3D VRM` WIP) |
+| :---: | :---: |
+| ![OpenAmadeus v0.10.5 Mind v2 Memory Inspector](docs/screenshots/v0105_mind_memory_inspector.png)<br><sub>*`Synaptic Inspector`: Bitemporal `amadeus.db` schema v3 memories, RAM blocks, observations, entity tags, and `MEMORY.md` / Obsidian `.zip` / Anki `.tsv` export.*</sub> | ![OpenAmadeus v0.10.5 Display Avatar Studio](docs/screenshots/v0105_display_avatar_studio.png)<br><sub>*`Setup → DISPLAY`: 4 pluggable stages, `Auto → HeadAudio → wLipSync → Formant` Speech-to-Face cascade, `.vrma` / 6-layer motion, and experimental `OpenANI-1` (off by default).*</sub> |
+
+<details>
+<summary><strong>Community stage previews &amp; earlier captures</strong> — Live2D, Living 2.5D, 3D VRM (WIP), Floating Companion, Cortex &amp; Onboarding</summary>
 
 > **Asset Attribution:** Previews below feature third-party community models loaded locally into `DATA_DIR` (never bundled in the repository or installer): Live2D **Kurisu 08 by [@linaqruf_](https://x.com/linaqruf_) × Astra · STEINS;GATE fan model** and 3D VRM **[Makise Kurisu / 牧瀬紅莉栖](https://hub.vroid.com/en/characters/8276698905559025084/models/7316914820220871940) (Lab Coat)** by [er123wjenny](https://hub.vroid.com/en/users/27870955) *(VRoid Hub)*.
 
@@ -75,9 +94,6 @@ You shouldn't need a cloud subscription or a dedicated workstation GPU to talk t
 | Unified Avatar Studio (`v0.8.0`) | Cortex Connection Registry & Character Cards (`v0.8.0`) |
 | :---: | :---: |
 | ![Avatar Studio Living 2.5D](docs/screenshots/avatar_studio_living_25d.png)<br><sub>*`Setup → DISPLAY` Avatar Studio (`0 GB Neural VRAM`): 4 pluggable stages, 1-Click Steam import, `174/174` `.depth.png` cache, and `lipsync-2d`.*</sub> | ![Cortex Connection Registry](docs/screenshots/settings_cortex_connections.png)<br><sub>*Priority-ordered Connection Registry (Gemini, Groq, Ollama auto-detect), effective route preview, and Character Card V2/V3 `.PNG`/`.CHARX`.*</sub> |
-
-<details>
-<summary><strong>More screenshots</strong> — Stage views, Avatar Model Hub, Voice, Whisper, Memory &amp; Onboarding</summary>
 
 | Living 2.5D (WebGL2) VN Call Mode (`v0.8.0`) | Pluggable Live2D VN Call Mode (`v0.8.0`) |
 | :---: | :---: |
@@ -107,30 +123,14 @@ You shouldn't need a cloud subscription or a dedicated workstation GPU to talk t
 
 ## Key Features
 
-### Unified Avatar Studio (`v0.8.0` · 0 GB Neural VRAM · 100% OSI-Clean)
+- **0 GB Neural VRAM Avatar Studio** — Switch between Hologram, Living 2.5D (WebGL2 parallax + optional `.depth.png`), sandboxed Live2D (Cubism 4/5/6), and 3D VRM (WIP) with `.vrma` / 6-layer procedural motion. Includes CPU `wav2arkit_cpu` ARKit-52 speech-to-face and optional GPU `face3d` (`LAM_Audio2Expression`). See **[docs/AVATAR_STUDIO_GUIDE.md](docs/AVATAR_STUDIO_GUIDE.md)**.
+- **Full-Duplex Voice & 4-Language Speech Cascade** — Real-time WebSocket voice with barge-in, Silero VAD, `DuplexTurn Nano` (plus optional `16 GB+` `DuplexTurn Small`), local `sherpa-onnx` STT/KWS, and multi-tier TTS (Kurisu `1.7B` SFT `Qwen3-TTS`, Pocket TTS EN, Kokoro 82M, Edge-TTS, optional RVC v2) across PT-BR, EN, JA, and ZH-CN.
+- **Mind v2 Single-File Memory & Affect** — ACID SQLite (`amadeus.db` with `sqlite-vec`, FTS5, associative graph, and `hs-rerank-1`) with persona-isolated memories, bitemporal beliefs, export (`MEMORY.md`, Obsidian `.zip`, Anki `.tsv`), ALMA emotional continuity, and Character Cards V2/V3.
+- **Unified GPU Worker & 3-Cell Google Colab Fast-Boot** — Optional PyTorch/CUDA workloads live in isolated [`server/gpu_worker/`](server/gpu_worker/README.md) with mandatory Bearer auth (`#token=` 1-click connect into `sessionStorage`) and a 3-cell Colab notebook with Drive caching and hardened HTTPS tunnel fallback.
+- **Local-First Perception, Documents & MCP Tools** — Optional 0 GB VRAM screen/camera awareness, 88-format Kreuzberg document extraction (PDF, Office, EPUB) with secret redaction, and fail-closed MCP tools with human-in-the-loop approval cards.
+- **Desktop Companion & Supply-Chain Hygiene** — Windows `x64` Electron app with Floating Companion (`Ctrl+Shift+M`), Global PTT (`Ctrl+Shift+Space`), Pomodoro timer, fullscreen game auto-pause, hash-pinned CPU sidecar (zero `torch`/`grpcio`), and SHA-256 verified Model Hub packs with `HF_ENDPOINT` mirror support.
 
-Read the full setup guide and clean **VRM 1.0 ARKit-52** recipe (`hinzka/52blendshapes-for-VRoid-face`) in **[docs/AVATAR_STUDIO_GUIDE.md](docs/AVATAR_STUDIO_GUIDE.md)**.
-
-- **4-Layer Behavioral Engine (`AvatarBehaviorEngine`, 60 FPS CPU/WASM):** Renderer-agnostic loop uniting continuous **PAD + Rapport** blending (`PadToArkitBlender`, viseme clamping ≤ 1.0 and mandibular exclusivity), physiological eye control (`EyesAliveController`: saccades, VOR, Poisson blinks, conversational gaze aversion), Simplex posture/breathing + *Nichijou* idle routines + **7 Rapport-scaled `TouchZone`s**, and pluggable **Speech-to-Face** lip-sync.
-- **Pluggable CPU Speech-to-Face Cascade (`Auto`):**
-  - *VRM & Live2D:* **`callable-lipsync`** (vendored Apache-2.0 pure-JS runtime + on-demand SHA-256 verified weights via Model Hub) → **`HeadAudio`** (MIT AudioWorklet) → **`wLipSync`** (MIT AudioWorklet) → **`Formant`** (Web Audio FFT).
-  - *2D / 2.5D Sprites:* **`lipsync-2d`** (ONNX Web Worker, SHA-256 verified via Model Hub) → **`Formant`**.
-- **Three Pluggable Stages:**
-  1. **Living 2.5D / Classic 2D:** 60 FPS WebGL2 parallax shader (procedural relief or optional CPU-cached `.depth.png` via **Depth-Anything-V2 Small ONNX**), hair sway, breathing, 128×128 O(1) click-through alpha mask, and automatic 2D fallback.
-  2. **3D VRM  NPR *(WIP)*:** Lazy-loaded `@pixiv/three-vrm` + `@pixiv/three-vrm-animation` with stylized anime NPR shading on `MToonMaterial` (distance-compensated outlines, subtle face-attenuated paper grain, amber/cyan rim light, micro-glitch), `.vrma` 0.5 s crossfade, Three.js `Raycaster` touch zones, and idle FPS throttling.
-  3. **Live2D *(Pluggable)*:** Clean-room WebGL2 engine (zero `CubismWebFramework`) isolated inside `<iframe sandbox="allow-scripts">` with `connect-src 'none'`, Cubism Core 4/5/6 ABI, SHA-256 verified local import of `live2dcubismcore.min.js` / `CubismSdkForWeb-5-r.5.zip`, 30 Hz physics, layered blush, 8K texture downscaling, native HitAreas, and a quick variant switcher pill (`Open` / `Classic` / `Buttoned`).
-
-### Core Platform (`v0.8.5`–`v0.9.1` Voice, Memory, Perception & Hardening)
-
-- **Unified LLM Registry, Cognitive Slot Split & VRAM Envelopes (`E0` / `E1-A`–`E1-D`–`E3`):** Official `openai` + `google-genai` 2-codec adapter, priority-ordered connections with per-connection reasoning levels, separate voice and cognitive background LLM slots, multi-key rotation, 1-click local auto-discovery (Ollama, LM Studio, `llama.cpp`), automatic hardware **VRAM Envelopes (`E0`–`E3`, `E1-A`–`E1-D`)** with human-readable policy guidance & collapsible manual overrides in `CortexTab`, single-slot `E1-A` (`-np 1`) background `cognitive_worker` deferral, `--cache-reuse 256` / `-np 1` / `--no-mmproj` `llama.cpp` KV-cache guards, `activeSubprofile` telemetry in `/api/health`, plus zero-spin-wait ONNX Runtime `execution_policy`.
-- **Single-File ACID Memory (`sqlite-vec`), `MemGuard`, Associative Graph RAG & Bitemporal Export:** Memory embeddings (`Xenova/multilingual-e5-small` ONNX INT8 + `all-MiniLM-L6-v2` fallback + FTS5 trigram CJK fallback) and dialogue exemplars live inside `amadeus.db` (`WAL` + `FTS5` + `sqlite-vec`), with typed `MemGuard` records, in-memory CSR/PPR associative graph indexing, ACT-R/Flashbulb recall reranking, learned-only contradiction expiry, 4-block RAM Core Memory, bitemporal Beliefs, **bitemporal memory export (`GET /api/memories/export`)** to `MEMORY.md`, persona-isolated Obsidian `.zip` vault (`INDEX.md` + cross-persona SQL edge isolation), Anki `.tsv` (closed facts excluded), and JSON with an `include_history` toggle in Memory Inspector, plus live `.zip` backup/restore.
-- **ALMA 3-Scale Affect, ZifaMem Hygiene, `Reconsider`, Multilingual (`zh-CN` Beta) & Anti-Drift:** Continuous 3-scale ALMA affect engine anchored to Kurisu's OCEAN baseline with ZifaMem prompt hygiene (qualitative affect trajectory, zero raw PAD floats), `Reconsider` turn-level etiquette gating, Zone-3 persona anti-drift auditing, native **PT-BR/EN/JA/ZH-CN** XML prompts and persona language profiles loaded directly from disk (zero DB migration) with KV-cache-safe prefixes and hybrid `zh-CN` subtitles + canonical JA Qwen3-TTS audio routing, Character Cards V2/V3 (`.png`/`.charx`), and a collapsed **silent `<think>` bubble** with Gemini/Gemma thought/scratchpad isolation (`includeThoughts: false` when reasoning is `off`) isolated from TTS.
-- **Full-Duplex Voice (`/api/voice/ws`), `DuplexTurn Nano` & Unified `sherpa-onnx` Speech Suite:** Loopback-only full-duplex WebSocket voice pipeline (`VoiceDuplexClient` with transparent HTTP fallback, server-side barge-in, 60 FPS avatar backchannels, `voice_busy` yield, speculative `PrefetchedRagBundle`), **`AudioContext` emotion clock sync** (deferred `onMeta` visual updates preventing premature expression shifts before audible playback), **`DuplexTurn Nano`** INT8 ONNX semantic turn detector (14 languages; legacy local Smart Turn v3 fallback), pluggable `sherpa-onnx` local wake-word (`kws_zipformer_en_int8`), language-aware `SttRouter` (`Parakeet TDT 0.6B v3`, `Moonshine Base EN`, `faster-whisper`), and multi-tier TTS (**Qwen3-TTS 1.7B**, **Kyutai Pocket TTS EN**, **Kokoro ONNX 82M**, **Edge-TTS** + optional **RVC v2**, Web Speech API) — all installable via the SHA-256 verified **Model Hub** with 3-layer fail-closed **`HF_ENDPOINT`** mirror support (write validation, read `env_invalid` surfacing, and SHA-256 download enforcement, ADR-08).
-- **Lightweight Continuous Perception (0 GB VRAM) & Kreuzberg Document Intake:** Event-driven Windows CPU screen awareness (`dxcam` / `windows-cap`, `uiautomation`, native `Windows.Media.Ocr` + opt-in `RapidOCR`), opt-in local camera telemetry (`YuNet` + `MediaPipe FaceLandmarker` with direct avatar eye-tracking), quiet gating during Pomodoro focus sessions, and pinned Rust-core `kreuzberg` document extraction (88 formats: PDF, DOCX/OMML, PPTX, XLSX, ODT/ODS/ODP, EPUB, RTF) with secret redaction.
-- **Authoritative Clock, Clean Boot State & Scoped Micro-Fillers:** Explicit `starting` sidecar boot state, authoritative per-turn local clock (`clientTimezone` + `tzdata`), and vocal micro-fillers scoped strictly to MCP tools, Kreuzberg extraction, and `inspect_visual_now HIGH`.
-- **MCP Tooling & `amadeus-mcp` Server:** Fail-closed JSON-RPC 2.0 client (`lab_notes`, allowlisted `web_media`) with atomic SQLite HITL approvals, plus an opt-in **`amadeus-mcp`** server (`mcp >= 2.3.0`) with a live SSE bridge to the desktop companion.
-- **Electron Desktop, Opt-In Distribution, Sensors & Pomodoro:** Windows `x64` NSIS app with managed Python 3.12 CPU sidecar, opt-in `electron-updater` (`autoDownload=false`, `autoInstallOnAppQuit=false`) with automatic fallback to GitHub Releases + `SHA256SUMS.txt` when pre-SignPath signature checks fail, automated WinGet publishing ([`.github/workflows/winget.yml`](.github/workflows/winget.yml); see [CODE_SIGNING.md](CODE_SIGNING.md) and [PRIVACY.md](PRIVACY.md)), System Tray, Global PTT (`Ctrl+Shift+Space`), Floating Companion (`Ctrl+Shift+M`), fullscreen game auto-pause with VRAM release, music metadata sensor (SMTC / MPRIS / `media-control`), and built-in Pomodoro timer (`25/5`, `50/10`).
-- **Supply-Chain & Release Hardening:** Hash-pinned Python sidecar lockfile (`--require-hashes --no-deps`), multi-arch hash-pinned opt-in vision lockfiles (`server/requirements-vision-optin.txt` + `server/requirements-vision-mediapipe.txt`, `--require-hashes --no-deps --only-binary :all:`), commit-pinned SHA-256 Model Hub downloads, SHA-40-pinned GitHub Actions, Trivy `HIGH,CRITICAL` SARIF gate + expiring `.trivyignore`, automated draft Windows releases with `SHA256SUMS.txt` + GitHub Build Provenance Attestation, tightened loopback CSRF checks, and Electron `sandbox` / `contextIsolation` / `webSecurity` / `will-attach-webview` guards.
+> Looking for engineering internals (VRAM envelopes, retrieval pipeline, `MotionBroker`, IPC)? See [`src/README.md`](src/README.md), [`server/README.md`](server/README.md), [`server/gpu_worker/README.md`](server/gpu_worker/README.md), and [`electron/README.md`](electron/README.md).
 
 ---
 
@@ -220,9 +220,13 @@ flowchart TD
 | **`parakeet_tdt_v3_int8`** *(STT)* | CPU (`sherpa-onnx`) | ~642 MB | High-accuracy local PT/EN speech recognition (`CC-BY-4.0`). |
 | **`moonshine_base_en_int8`** *(STT)* | CPU (`sherpa-onnx`) | ~274 MB | Ultra-low-latency local English speech recognition (`MIT`). |
 | **`whisper_local`** *(STT)* | CPU (INT8) / CUDA | ~465 MB | Offline `faster-whisper` (`small`, JA/ZH primary & universal fallback). |
-| **`kws_zipformer_en_int8`** *(KWS)* | CPU (`sherpa-onnx`) | ~15 MB | Always-on 1-thread local wake-word keyword spotting (zero `voice_busy` standby). |
+| **`kws_zipformer_en_int8`** *(KWS)* | CPU (`sherpa-onnx`) | ~18 MB | Always-on 1-thread local wake-word keyword spotting (zero `voice_busy` standby). |
 | **`duplex_turn_nano`** *(Turn)* | CPU ONNX INT8 | ~21 MB | 14-language semantic end-of-utterance turn detector (`Apache-2.0`). |
+| **`duplex_turn_small`** *(Turn)* | Isolated GPU worker | ~1.5 GB (`>= 15.6 GB` VRAM) | Higher-capacity local `16 GB+` turn detector with `80 ms` fail-open fallback to Nano. |
+| **`wav2arkit_cpu`** *(Avatar)* | CPU ONNX | ~404 MB (0 GB VRAM) | ARKit-52 CPU speech-to-face (`<= 2` ORT threads, `faceOnly` `.vrma` preservation). |
+| **`face3d_lam`** *(Avatar)* | Isolated GPU worker | ~390 MB | `LAM_Audio2Expression` GPU facial animation (pinned SHA-256, isolated CUDA stream). |
 | **`multilingual_e5_small`** *(Memory)* | CPU ONNX INT8 | ~135 MB | Multilingual PT/EN/JA/ZH embeddings for `amadeus.db` hybrid recall (`MIT`). |
+| **`hs_rerank_1`** *(Memory)* | CPU ONNX INT8 | ~186 MB (0 GB VRAM) | Multilingual post-retrieval cross-encoder reranker (`120 ms` fail-open timeout). |
 | **`rapidocr_ppocrv5`** *(Vision)* | CPU ONNX (`opt-in`) | ~20 MB (0 GB VRAM) | Multilingual CPU OCR fallback when Windows `Windows.Media.Ocr` is insufficient. |
 | **`camera_local_telemetry`** *(Vision)* | CPU (`opt-in`) | ~95 MB (0 GB VRAM) | Local `YuNet` + `MediaPipe FaceLandmarker` gaze, posture, and presence telemetry. |
 | **Edge-TTS** *(Default Fallback)* | Cloud stream | 0 MB / 0 GB VRAM | Zero local downloads required (`pt-BR`, `en-US`, `ja-JP`, `zh-CN`). |
@@ -260,7 +264,7 @@ Other desktop packaging commands:
 
 - `npm run start:electron` — builds `dist/` + `dist-electron/` and launches Electron locally.
 - `npm run dist:win:dir` — stages the portable hash-pinned Python 3.12 sidecar + `uv.exe` and builds an unpacked folder in `release/`.
-- `npm run dist:win` — builds the NSIS installer `release/OpenAmadeus-Setup-0.9.1-win-x64.exe`.
+- `npm run dist:win` — builds the NSIS installer `release/OpenAmadeus-Setup-0.10.5-win-x64.exe`.
 
 ### Option 2: Web Dev Mode (Frontend + FastAPI Separately)
 
@@ -307,14 +311,14 @@ Starts `amadeus-backend` on `127.0.0.1:8000` (mounting `./server/data` and `./se
 
 - **Avatar Studio (`Setup → DISPLAY`):** Import local Steam *STEINS;GATE 0* sprites or custom packs, Live2D (`CubismSdkForWeb-5-r.5.zip` + compiled model `.zip`), or `.vrm` / `.vrma` files — and install `lipsync_2d`, `depth_anything_v2_small`, or `callable_lipsync_tiny` in 1 click. See **[docs/AVATAR_STUDIO_GUIDE.md](docs/AVATAR_STUDIO_GUIDE.md)**.
 - **1-Click Voice/STT Model Hub & `HF_ENDPOINT` Mirror:** Open **Setup → VOICE** or **Setup → WHISPER** (or the Onboarding Wizard) to install, verify, repair, or delete local packs (`kokoro_onnx`, `pocket_tts_en_int8`, `parakeet_tdt_v3_int8`, `moonshine_base_en_int8`, `whisper_local`, `kws_zipformer_en_int8`, `duplex_turn_nano`, `multilingual_e5_small`, `qwen3-tts-gpu`) and optionally configure a fail-closed HTTPS `HF_ENDPOINT` mirror.
-- **Qwen3-TTS via Google Colab:** Open [notebooks/Amadeus_Qwen3_TTS_Colab.ipynb](notebooks/Amadeus_Qwen3_TTS_Colab.ipynb), run the cells, and paste the `https://*.trycloudflare.com` URL into **Setup → VOICE** (or `QWEN_REMOTE_URL`).
-- **Qwen3-TTS Local Worker (`:8005`):**
+- **Unified GPU Worker via Google Colab:** Open [notebooks/Amadeus_GPU_Worker_Colab.ipynb](notebooks/Amadeus_GPU_Worker_Colab.ipynb), run its 3 cells, and paste the printed `https://...#token=...` link into **Setup → VOICE** (1-click URL + Bearer token split).
+- **Unified GPU Worker Local (`:8005`):** Recommended via in-app **Model Hub** (`DATA_DIR/venvs/gpu_worker`). To run manually in an isolated environment (see [`server/gpu_worker/README.md`](server/gpu_worker/README.md)):
   ```powershell
   cd server
-  python -m venv .venv-qwen
-  .\.venv-qwen\Scripts\Activate.ps1   # Linux/macOS: source .venv-qwen/bin/activate
-  pip install -r requirements-qwen.txt
-  python -m app.services.qwen_tts.qwen_worker
+  uv venv .venv-gpu --python 3.12
+  uv pip install --python .venv-gpu -r gpu_worker/requirements-base.txt -r gpu_worker/requirements-cu128.txt
+  $env:AMADEUS_WORKER_TOKEN = "choose-a-strong-local-secret"
+  .\.venv-gpu\Scripts\python.exe -m gpu_worker.main
   ```
 - **RVC v2 (Optional):** Download checkpoints from [FrancescoCaracciolo/Kurisu-RVC](https://huggingface.co/FrancescoCaracciolo/Kurisu-RVC) into `server/weights/kurisu_rvc/` (`KurisuRVCv147.pth`, `.index`) and `server/weights/models/` (`hubert_base.pt`, `rmvpe.pt`).
 - **Local LLMs / VLMs:** Run Ollama, LM Studio, or `llama.cpp`, then click **AUTO-DETECT** in **Setup → CÓRTEX** (or **Local VLM** in **Setup → VISION**).
@@ -323,21 +327,30 @@ Starts `amadeus-backend` on `127.0.0.1:8000` (mounting `./server/data` and `./se
 
 ## Environment Variables
 
-Copy [server/.env.example](server/.env.example) to `server/.env` if configuring the backend via file. **All variables are optional to start**: API keys and provider connections can be managed in **Setup → CÓRTEX**, and without any LLM key the backend falls back to the Offline Simulator.
+Copy [server/.env.example](server/.env.example) to `server/.env` if configuring the backend via file. **All variables are optional to start** — keys and providers can be managed inside **Setup → CÓRTEX**, and without any LLM key the backend falls back to the Offline Simulator.
+
+| Variable | Purpose | Default |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` | Optional cloud LLM keys seeded into the Connection Registry. | `""` |
+| `AMADEUS_DATA_DIR` | Storage path for `amadeus.db`, `sprites/`, `live2d/`, `vrm/`, and `storage_config.json`. | `server/data` |
+| `AMADEUS_WEIGHTS_DIR` | Storage path for downloaded Model Hub weights. | `server/weights` |
+| `HF_ENDPOINT` | Optional fail-closed HTTPS Hugging Face mirror (e.g. `https://hf-mirror.com`). | `""` |
+| `AMADEUS_WORKER_TOKEN` | Mandatory Bearer secret for the isolated `server/gpu_worker/` service. | `""` |
+| `AMADEUS_SG0_MPK_PATH` | Explicit path to your local *STEINS;GATE 0* `chara.mpk` (overrides auto-detection). | Auto-detected |
+| `AMADEUS_LLM_ALLOWED_HOSTS` | Extra LAN hostnames allowed for custom OpenAI-compatible endpoints (SSRF guard). | `""` |
+
+<details>
+<summary><strong>Full Environment Variable Reference</strong> — Server, GPU Worker, Cognitive Core, MCP, Vision &amp; Desktop Build</summary>
 
 ### Core Server, Persistence & LLM Providers
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
-| `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` | Optional cloud provider keys seeded into the Connection Registry. | `""` |
-| `AMADEUS_LLM_ALLOWED_HOSTS` | Extra LAN hostnames allowed for custom OpenAI-compatible endpoints (SSRF guard). | `""` |
 | `AMADEUS_HOST` / `AMADEUS_PORT` | Bind host and port for `server/main.py` and `server/run_sidecar.py`. | `127.0.0.1` / `8000` |
 | `CORS_ORIGINS` | Comma-separated allowed origins for CORS and CSRF origin guard. | `http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:5174` |
-| `AMADEUS_DATA_DIR` | Directory for `amadeus.db`, `sprites/`, `live2d/`, `vrm/`, and `storage_config.json`. | `server/data` |
-| `AMADEUS_WEIGHTS_DIR` | Directory for downloaded voice/STT/avatar weights (overrides `storage_config.json`). | `server/weights` |
 | `AMADEUS_RUNTIME_DIR` / `AMADEUS_DESKTOP` / `AMADEUS_WATCH_STDIN` | Runtime path override, desktop-mode defaults (`0`/`1`), and parent-stdin exit watcher (`1`). | `server/` / `0` / `1` |
 
-### Voice, STT & Qwen3-TTS Worker
+### Voice, STT & Unified GPU Worker
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
@@ -346,9 +359,8 @@ Copy [server/.env.example](server/.env.example) to `server/.env` if configuring 
 | `QWEN_USE_EMOTION_INSTRUCT` / `QWEN_LORA_PATH` | CustomVoice instruct toggle (keep `false` for SFT) and optional LoRA path. | `false` / `""` |
 | `QWEN_PYTHON` / `RVC_PYTHON` / `AMADEUS_BASE_PYTHON` / `AMADEUS_UV_BIN` | Optional executable overrides for GPU/RVC venvs and `uv`. | Auto-detected |
 | `AMADEUS_STT_DEVICE` / `AMADEUS_OFFLINE` / `HF_TOKEN` | `faster-whisper` device (`auto`/`cpu`/`cuda`), offline Smart Turn toggle (`0`/`1`), optional HF token. | `auto` / `0` / `""` |
-| `HF_ENDPOINT` | Optional fail-closed HTTPS Hugging Face mirror for Model Hub downloads (e.g. `https://hf-mirror.com`). | `""` |
 
-### Cognitive Core, MCP, Vision, Sprites, Graph & Desktop Build
+### Cognitive Core, MCP, Vision, Graph & Desktop Build
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
@@ -356,10 +368,12 @@ Copy [server/.env.example](server/.env.example) to `server/.env` if configuring 
 | `AMADEUS_IDLE_CONSOLIDATE_SEC` / `AMADEUS_LLM_TTFT_TIMEOUT_SEC` / `AMADEUS_LLM_MAX_CANDIDATES` | Consolidation idle window (`min 5`), streaming TTFT fail-fast budget, fallback cap. | `300` / `8.0` / `4` |
 | `AMADEUS_MCP_ENABLED` / `AMADEUS_MCP_CONFIG` | Toggle MCP client registry and path to `mcp_servers.json`. | `true` / `DATA_DIR/mcp_servers.json` |
 | `AMADEUS_ALLOW_AUTO_OPEN_MEDIA` / `YOUTUBE_API_KEY` | Kill switch for `web_media` auto-open and optional YouTube Data API v3 key. | `true` / `""` |
-| `AMADEUS_VISION_ALLOWED_HOSTS` / `AMADEUS_SG0_MPK_PATH` | Extra LAN hosts for local VLMs and explicit Steam *STEINS;GATE 0* `chara.mpk` path. | `""` / Auto-detected |
+| `AMADEUS_VISION_ALLOWED_HOSTS` | Extra LAN hosts for local VLMs. | `""` |
 | `AMADEUS_GRAPH_BACKEND` / `AMADEUS_GRAPH_URL` / `AMADEUS_GRAPH_TIMEOUT_SEC` | Optional Graphiti HTTP bridge (`sqlite` or `graphiti`). | `sqlite` / `http://127.0.0.1:8088` / `0.35` |
 | `VITE_API_URL` / `AMADEUS_DEV_URL` / `AMADEUS_DEV_PORT` / `AMADEUS_ATTACH_BACKEND` | Frontend API URL and Electron dev/sidecar attachment controls. | `http://localhost:8000` / `5173` / `0` |
 | `AMADEUS_DISABLE_UPDATE_CHECK` / `AMADEUS_CONSOLE_LOG` / `AMADEUS_REBUILD_SIDECAR` | Desktop updater check, file-log mirroring, and sidecar rebuild flags. | `0` / `0` / `0` |
+
+</details>
 
 ---
 
@@ -411,6 +425,19 @@ See [server/README.md](server/README.md) and `http://localhost:8000/docs` for fu
 - **Persona Exemplars:** On startup, `lifespan.py` seeds trilingual contrastive exemplars from `server/training/` directly into `amadeus.db` (`sqlite-vec`) with dataset-hash parity checks.
 
 ---
+
+## Repository Map
+
+Short, practical guides for each major folder:
+
+| Folder | Guide | Purpose |
+| :--- | :--- | :--- |
+| `src/` | [`src/README.md`](src/README.md) | React 19 UI shell, Avatar Studio (0 GB VRAM), Settings, Memory Inspector, 4-language `i18n/` |
+| `electron/` | [`electron/README.md`](electron/README.md) | Windows `x64` Electron shell, security guards, managed Python 3.12 CPU sidecar, updater |
+| `server/` | [`server/README.md`](server/README.md) | FastAPI backend, Mind v2 (`sqlite-vec`), MCP tooling, voice cascade, evals & benchmarks |
+| `server/gpu_worker/` | [`server/gpu_worker/README.md`](server/gpu_worker/README.md) | Isolated optional GPU worker (`Qwen3-TTS`, `face3d` LAM, `rag_gpu`, `DuplexTurn Small`, Bearer auth) |
+| `notebooks/` | [`notebooks/README.md`](notebooks/README.md) | Canonical 3-cell Colab Fast-Boot notebook (`REPO_REF="main"`), LoRA helper & spikes |
+| `docs/` | [`docs/README.md`](docs/README.md) | Index of Avatar Studio guide, Roadmap, brand assets, screenshots & policy docs |
 
 ## Project Structure
 
@@ -469,8 +496,8 @@ npm run build:electron
 # Backend unit & integration tests (with server/.venv active)
 python -m unittest discover -s server/tests -p "test_*.py"
 
-# Deterministic persona & regression eval gates (13 offline suites / multi-turn live)
-python server/scripts/run_evals.py --offline
+# Deterministic persona & regression eval gates (16 offline suites / multi-turn live)
+AMADEUS_EMBEDDING_MODEL=minilm python server/scripts/run_evals.py --offline --no-save
 python server/scripts/run_evals.py --live-multiturn
 
 # Unified E2E benchmark (offline, optional hardware gate, or live LLM + Qwen3-TTS)

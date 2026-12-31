@@ -347,14 +347,14 @@ You choose your model and the tools you connect. The current version of Harness2
 | **Use** | [Setup](docs/setup.md) · [User guide](docs/guide.md) · [Harness203 Cloud](docs/features/extension-sign-in.md) · [Security risks](docs/security.md) · [Changelog](CHANGELOG.md) |
 | **Automate** | [Scheduling](docs/guide.md#scheduling) · [Hooks](docs/hooks.md) · [Routines](docs/guide.md#routines-repeating-a-task) |
 | **Extend** | [Build a skill](docs/skills.md) · [Package a skill](DEVELOPMENT.md#agent-skills) · [Write a browser tool](tools/README.md) · [Connect an MCP server](docs/guide.md#connect-an-app) |
-| **Develop** | [Development](DEVELOPMENT.md) · [Architecture](ARCHITECTURE.md) · [Skill Builder source](skills/skill-builder/SKILL.md) · [Video tool source](tools/video/) |
+| **Develop** | [Development](DEVELOPMENT.md) · [Benchmark results](bench/report.md) · [Architecture](ARCHITECTURE.md) · [Skill Builder source](skills/skill-builder/SKILL.md) · [Video tool source](tools/video/) |
 | **Contribute** | [Contributing](CONTRIBUTING.md) · [Rules for agents and people](AGENTS.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
 | **Legal** | [Terms](TERMS.md) · [Privacy](PRIVACY.md) · [Trademarks](TRADEMARKS.md) · [Notice](NOTICE) |
 
 ## Credits and licence
 
 Developed by [@mathaix](https://github.com/mathaix) of
-[Claramap LLC](https://claramap.com), on [Pi](https://github.com/earendil-works/pi).
+[Clara LLC](https://claramap.com), on [Pi](https://github.com/earendil-works/pi).
 [LinkedIn](https://www.linkedin.com/in/mathewma/) ·
 [mmathew@claramap.com](mailto:mmathew@claramap.com)
 
@@ -362,7 +362,7 @@ Open source under the [Apache License 2.0](LICENSE).
 
 - **Provided "as is",** with no warranty. The authors are not liable for loss
   or damage from using it. See [TERMS.md](TERMS.md).
-- **The name and logo are trademarks of Claramap LLC.** A changed version needs its own name and logo. See [TRADEMARKS.md](TRADEMARKS.md).
+- **The name and logo are trademarks of Clara LLC.** A changed version needs its own name and logo. See [TRADEMARKS.md](TRADEMARKS.md).
 - Keep the licence and the [NOTICE](NOTICE) file for **attribution**.
 
 The name is a nod to HTTP status code 203 and the idea of transforming a page on its way to you.

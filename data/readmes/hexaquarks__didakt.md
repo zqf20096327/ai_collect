@@ -61,23 +61,29 @@ https://github.com/user-attachments/assets/da90c47b-781a-4a9c-9338-b08377b881bf
 brew install hexaquarks/tap/didakt
 ```
 
-**Cargo**
+**Cargo** (included with [Rust](https://rustup.rs/))
 
 ```sh
-cargo install --locked --git https://github.com/hexaquarks/didakt --tag v0.5.0
+cargo install didakt
 ```
 
-From a local checkout, run `cargo install --locked --path .`.
+Run `didakt` after installation.
 
-**Release binaries (macOS, Linux and Windows x64)**
+**Prebuilt releases** — [Download for macOS, Linux or Windows x64](https://github.com/hexaquarks/didakt/releases/tag/v0.5.0).
 
-[Download from GitHub Releases](https://github.com/hexaquarks/didakt/releases/tag/v0.5.0)
+### Run from source
 
-On Windows x64, extract all of `didakt-x86_64-pc-windows-msvc.zip` and run `.\didakt.exe` in PowerShell.
-Keep `mutool.exe` beside it for PDFs. Windows Smart App Control may block the unsigned executable.
+Use [Git](https://git-scm.com/install) and Cargo to try the latest changes on `main`.
 
-On macOS and Linux, install MuPDF’s `mutool` separately unless you use Homebrew.
-See [system requirements](https://didakt.vercel.app/docs/#install) for Linux and source builds.
+```sh
+git clone https://github.com/hexaquarks/didakt.git
+cd didakt
+cargo run --locked
+```
+
+To install from this checkout, run `cargo install --locked --path .`.
+
+See the [installation guide](https://didakt.vercel.app/docs/#install) for platform requirements and PDF tools.
 
 ## Terminal compatibility
 
