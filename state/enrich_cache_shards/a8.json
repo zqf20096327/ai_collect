@@ -6360,5 +6360,110 @@
    "contrib": "20261230",
    "lang": "20261230"
   }
+ },
+ "HeySound/HeyBox": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 69,
+   "JavaScript": 9,
+   "PowerShell": 7,
+   "Go": 7,
+   "HTML": 4
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "xXIlRizzoXx/adetailer-ultimate": {
+  "rel_ver": "v26.2.0+plus.11.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "JavaScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "rounakagrawal7/GridSetup": {
+  "rel_ver": "v3.4.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 8,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 69,
+   "Kotlin": 13,
+   "TypeScript": 11,
+   "CSS": 5,
+   "Shell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "Ashelycole1/RUSTCUT": {
+  "rel_ver": "v1.0.4",
+  "rel_pub": "2026-12-28",
+  "rel_days": 3,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 72,
+   "JavaScript": 21,
+   "HTML": 7,
+   "Python": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
  }
 }

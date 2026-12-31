@@ -4184,9 +4184,9 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
@@ -4195,7 +4195,7 @@
   "commit_90d": 478,
   "commit_7d": 7,
   "rel_pub": "2026-11-25",
-  "rel_days": 6,
+  "rel_days": 36,
   "rel_n90": 12,
   "rel_pre": false
  },
@@ -5020,13 +5020,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261202",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261202",
    "security": "20261202",
    "contrib": "20261202",
-   "lang": "20261202"
-  }
+   "lang": "20261202",
+   "commit": "20261231"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "ReSerendipity/TTS-Turbo": {
   "rel_ver": "v2.12.6",
@@ -5651,6 +5654,55 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "gordonlu/h3mise": {
+  "rel_ver": "v0.1.0-preview.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 63,
+   "Vue": 26,
+   "JavaScript": 9,
+   "CSS": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "owklama/antseed-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

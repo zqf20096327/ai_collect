@@ -5847,5 +5847,29 @@
    "contrib": "20261227",
    "lang": "20261227"
   }
+ },
+ "huggingface/open-defense": {
+  "rel_ver": "v1.4.4",
+  "rel_pub": "2026-12-24",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "Shell": 4
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
  }
 }

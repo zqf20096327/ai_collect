@@ -67,11 +67,11 @@
   }
  },
  "wkentaro/labelme": {
-  "commit_7d": 56,
-  "commit_90d": 1294,
+  "commit_7d": 4,
+  "commit_90d": 1252,
   "rel_ver": "v7.11.1",
   "rel_pub": "2026-11-25",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -84,10 +84,10 @@
    "Python": 100,
    "Just": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -252,12 +252,12 @@
   }
  },
  "youssofal/MTPLX": {
-  "commit_90d": 2455,
-  "commit_7d": 0,
-  "rel_ver": "v3.1.0",
-  "rel_pub": "2026-12-14",
-  "rel_days": 9,
-  "rel_n90": 11,
+  "commit_90d": 3730,
+  "commit_7d": 795,
+  "rel_ver": "v3.2.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -272,10 +272,10 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5807,6 +5807,30 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "vibheksoni/chatgpt-computer-use-mcp": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 92,
+   "C#": 8
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

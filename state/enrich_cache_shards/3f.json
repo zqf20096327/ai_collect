@@ -24,11 +24,11 @@
   }
  },
  "Kong/kong": {
-  "commit_7d": 0,
-  "commit_90d": 17,
+  "commit_7d": 2,
+  "commit_90d": 15,
   "rel_ver": "3.9.5",
   "rel_pub": "2026-11-19",
-  "rel_days": 35,
+  "rel_days": 42,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -44,10 +44,10 @@
    "Starlark": 1,
    "Shell": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -109,11 +109,11 @@
   }
  },
  "mozilla-ai/llamafile": {
-  "commit_7d": 4,
+  "commit_7d": 1,
   "commit_90d": 29,
   "rel_ver": "0.10.7",
   "rel_pub": "2026-12-04",
-  "rel_days": 19,
+  "rel_days": 27,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -131,10 +131,10 @@
    "Makefile": 7,
    "Shell": 5
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1271,9 +1271,9 @@
   "commit_7d": 0
  },
  "YosefLab/scib-metrics": {
-  "rel_ver": "v0.6.2",
-  "rel_pub": "2026-11-01",
-  "rel_days": 30,
+  "rel_ver": "v0.6.3",
+  "rel_pub": "2026-12-08",
+  "rel_days": 23,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1285,16 +1285,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 27,
-  "commit_7d": 2
+  "commit_90d": 35,
+  "commit_7d": 3
  },
  "google-deepmind/gemma_penzai": {
   "rel_ver": null,
@@ -3902,9 +3902,9 @@
   }
  },
  "Crokily/pi-durable-bot": {
-  "rel_ver": "v0.8.12",
-  "rel_pub": "2026-11-29",
-  "rel_days": 0,
+  "rel_ver": "v0.9.16",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3918,9 +3918,9 @@
    "TLA": 4,
    "Shell": 0
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261231",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
@@ -5585,6 +5585,139 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "aiwithaltaz/shipright-audit": {
+  "rel_ver": "v0.11.1-beta.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 23,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 99,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "uviapp/uvi": {
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 96,
+   "JavaScript": 1,
+   "SCSS": 1,
+   "Go": 1,
+   "Swift": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "TseringYuu/pi-desktop": {
+  "rel_ver": "v1.12.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "Rust": 20,
+   "CSS": 2,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "hasz2k/SiloWhisper": {
+  "rel_ver": "v0.5.3",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 57,
+   "TypeScript": 36,
+   "CSS": 3,
+   "PowerShell": 2,
+   "Shell": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "syedayeshulhassanbukhari/FLEX-MCP": {
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 7,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 71,
+   "JavaScript": 19,
+   "Luau": 8,
+   "C++": 1,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

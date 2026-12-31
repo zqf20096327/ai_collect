@@ -486,11 +486,11 @@
   }
  },
  "Zyrexnn/Cybermes": {
-  "commit_90d": 64,
-  "commit_7d": 1,
+  "commit_90d": 167,
+  "commit_7d": 106,
   "rel_ver": "v3.5.1",
   "rel_pub": "2026-11-13",
-  "rel_days": 41,
+  "rel_days": 48,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -506,10 +506,10 @@
    "JavaScript": 2,
    "CSS": 2
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -989,11 +989,11 @@
   }
  },
  "OpenDCAI/One-Eval": {
-  "commit_90d": 3,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-03-17",
-  "rel_days": 215,
+  "rel_days": 289,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1009,10 +1009,10 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5428,13 +5428,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261231"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "QishuaiWen/MiTA": {
   "rel_ver": null,
@@ -5478,8 +5481,8 @@
   }
  },
  "dbeaver/cloudbeaver": {
-  "commit_90d": 281,
-  "commit_7d": 17,
+  "commit_90d": 283,
+  "commit_7d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 5,
@@ -5500,10 +5503,10 @@
    "JavaScript": 1,
    "MDX": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
@@ -6093,6 +6096,33 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "warecast/next-orca-harmony": {
+  "rel_ver": "v2026.12.9",
+  "rel_pub": "2026-12-31",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 93,
+   "JavaScript": 3,
+   "ArkTS": 3,
+   "Rust": 0,
+   "Swift": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

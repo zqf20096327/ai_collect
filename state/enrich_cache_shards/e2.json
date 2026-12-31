@@ -626,12 +626,12 @@
   }
  },
  "asaotomo/FofaMap": {
-  "commit_90d": 3,
-  "commit_7d": 0,
-  "rel_ver": "v2.0.2",
-  "rel_pub": "2026-11-02",
-  "rel_days": 14,
-  "rel_n90": 1,
+  "commit_90d": 21,
+  "commit_7d": 18,
+  "rel_ver": "v2.0.3",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -642,10 +642,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5235,16 +5235,16 @@
    "Python": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 5089,
-  "commit_7d": 226
+  "commit_90d": 7810,
+  "commit_7d": 971
  },
  "mohamedhamdytaha/GitHub-Copilot-app": {
   "rel_ver": null,
@@ -6257,6 +6257,56 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "shahkoorosh/ComfyUI-PersianText": {
+  "rel_ver": "v2.0.2",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "Rogala/FrugalSDCPP": {
+  "rel_ver": "v0.3.1-beta",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 39,
+   "HTML": 32,
+   "JavaScript": 25,
+   "CSS": 4,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

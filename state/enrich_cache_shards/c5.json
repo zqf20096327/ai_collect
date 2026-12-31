@@ -365,8 +365,8 @@
   }
  },
  "techjarves/Portable-Local-Studio": {
-  "commit_7d": 0,
-  "commit_90d": 58,
+  "commit_7d": 2,
+  "commit_90d": 60,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -381,10 +381,10 @@
    "PowerShell": 6,
    "Python": 3
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6347,6 +6347,53 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "zerotap-app/agent": {
+  "rel_ver": "v3.2.3",
+  "rel_pub": "2026-12-28",
+  "rel_days": 3,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Kotlin": 100,
+   "AIDL": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "tjamescouch/hair-trigger": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 51,
+   "JavaScript": 28,
+   "Python": 13,
+   "TypeScript": 8,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

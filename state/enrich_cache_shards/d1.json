@@ -372,11 +372,11 @@
   }
  },
  "abhinavxd/libredesk": {
-  "commit_90d": 710,
-  "commit_7d": 173,
+  "commit_90d": 743,
+  "commit_7d": 64,
   "rel_ver": "v2.11.0-rc.4",
   "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -395,10 +395,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -868,7 +868,7 @@
   }
  },
  "MelihGulum/Comprehensive-Data-Science-AI-Project-Portfolio": {
-  "commit_90d": 5,
+  "commit_90d": 7,
   "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -884,10 +884,10 @@
    "CSS": 0,
    "TSQL": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

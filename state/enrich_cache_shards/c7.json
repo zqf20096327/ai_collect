@@ -1201,11 +1201,11 @@
   }
  },
  "Cygnux-Labs/Tracekit": {
-  "commit_90d": 3394,
-  "commit_7d": 52,
+  "commit_90d": 3372,
+  "commit_7d": 1,
   "rel_ver": "v1.8.2",
   "rel_pub": "2026-12-03",
-  "rel_days": 13,
+  "rel_days": 28,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1230,10 +1230,10 @@
    "HTML": 3,
    "TeX": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261202",
    "contrib": "20261019",
    "lang": "20261019"
@@ -2587,16 +2587,16 @@
    "Cuda": 23,
    "Dockerfile": 2
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261130"
+   "commit": "20261231"
   },
-  "commit_90d": 34,
-  "commit_7d": 13
+  "commit_90d": 69,
+  "commit_7d": 11
  },
  "EarthlyAlien/Document-Assistant": {
   "rel_ver": null,
@@ -4944,16 +4944,16 @@
    "Shell": 1,
    "Python": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 305,
-  "commit_7d": 134
+  "commit_90d": 508,
+  "commit_7d": 76
  },
  "ITroyeSivan/Saker": {
   "rel_ver": "v0.6.3",
@@ -6349,6 +6349,56 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "MIMI180306/claude-persistent-memory": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-02-13",
+  "rel_days": 321,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "dinogx99/SkyRush": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 11,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "Rust": 39,
+   "HTML": 1,
+   "PowerShell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

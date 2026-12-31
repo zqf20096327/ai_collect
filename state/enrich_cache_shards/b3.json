@@ -2979,8 +2979,8 @@
   }
  },
  "shuishuipingan/trae2api-hub": {
-  "rel_ver": "v1.7.2",
-  "rel_pub": "2026-11-24",
+  "rel_ver": "v1.15.0",
+  "rel_pub": "2026-12-25",
   "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
@@ -2997,16 +2997,16 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261130",
+   "release": "20261231",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261130"
+   "commit": "20261231"
   },
-  "commit_90d": 39,
-  "commit_7d": 6
+  "commit_90d": 81,
+  "commit_7d": 3
  },
  "mpes-kit/fuller": {
   "rel_ver": "v2.0.0",
@@ -6033,6 +6033,54 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "haremank/image-prompt-compiler": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-09-02",
+  "rel_days": 120,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "sjanney/Anvil": {
+  "rel_ver": "desktop-v2.0.31",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 177,
+  "lang": {
+   "TypeScript": 89,
+   "MDX": 7,
+   "HTML": 1,
+   "Shell": 1,
+   "PLpgSQL": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

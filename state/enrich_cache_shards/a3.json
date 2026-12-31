@@ -1076,7 +1076,7 @@
   }
  },
  "dingodb/dingo-store": {
-  "commit_90d": 10,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1092,10 +1092,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5037,10 +5037,10 @@
   }
  },
  "kokonut-labs/kokonutui": {
-  "commit_90d": 949,
-  "commit_7d": 59,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 1005,
+  "commit_7d": 56,
+  "rel_ver": "2026-12-23",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5053,14 +5053,18 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261226",
    "contrib": "20261126",
    "lang": "20261126"
-  }
+  },
+  "rel_pub": "2026-12-24",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "lucienhuangfu/eLLM": {
   "commit_90d": 0,
@@ -6090,6 +6094,54 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "Remezzo/Umamusume-Icarus": {
+  "rel_ver": "Icarus-5.9.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "lovemage/xsheet-studio": {
+  "rel_ver": "v3.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 72,
+   "JavaScript": 25,
+   "CSS": 2,
+   "HTML": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

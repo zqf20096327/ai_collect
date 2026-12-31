@@ -875,11 +875,11 @@
   }
  },
  "sachitrafa/YourMemory": {
-  "commit_90d": 0,
+  "commit_90d": 2,
   "commit_7d": 0,
   "rel_ver": "v1.4.26",
   "rel_pub": "2026-05-25",
-  "rel_days": 189,
+  "rel_days": 220,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -895,10 +895,10 @@
    "TypeScript": 3,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5281,13 +5281,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261210",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261231"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "duskly-jpg/data-agent": {
   "rel_ver": null,
@@ -6012,6 +6015,50 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "MeteoraAg/docs": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 14,
+  "lang": {
+   "MDX": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "NANDHAKRISHNANNK/gmi": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-22",
+  "rel_days": 9,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Mako": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

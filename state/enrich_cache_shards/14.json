@@ -176,11 +176,11 @@
  },
  "qq362946/Fantasy": {
   "commit_90d": 72,
-  "commit_7d": 2,
-  "rel_ver": "export-v1.0.4",
-  "rel_pub": "2026-12-21",
+  "commit_7d": 6,
+  "rel_ver": "framework-v1.0.6",
+  "rel_pub": "2026-12-30",
   "rel_days": 1,
-  "rel_n90": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -195,10 +195,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5396,13 +5396,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261212",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261231"
+  },
+  "commit_90d": 3,
+  "commit_7d": 0
  },
  "yannickYamo/atelier": {
   "rel_ver": "v1.1.0",
@@ -5787,6 +5790,29 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "Khanhnlenguyen/pcb-defect-detection": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 48,
+   "Python": 30,
+   "CSS": 15,
+   "HTML": 7,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

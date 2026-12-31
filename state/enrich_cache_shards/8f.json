@@ -1051,11 +1051,11 @@
   }
  },
  "openhackai/OpenHack": {
-  "commit_7d": 23,
-  "commit_90d": 47,
+  "commit_7d": 71,
+  "commit_90d": 120,
   "rel_ver": "v2.1.1",
   "rel_pub": "2026-12-18",
-  "rel_days": 6,
+  "rel_days": 13,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1068,10 +1068,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261220",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5417,16 +5417,16 @@
    "TypeScript": 21,
    "Shell": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",
-   "commit": "20261130"
+   "commit": "20261231"
   },
-  "commit_90d": 83,
-  "commit_7d": 5
+  "commit_90d": 113,
+  "commit_7d": 4
  },
  "Crisp-Unimib/ContrXT": {
   "rel_ver": null,
@@ -6417,6 +6417,29 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "tomatoparkdao/tenova-midjourney-v9-director": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

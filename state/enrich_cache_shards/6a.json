@@ -889,12 +889,12 @@
   }
  },
  "yuwen-cool/yuwen-publish-precheck": {
-  "commit_90d": 5,
+  "commit_90d": 2,
   "commit_7d": 0,
   "rel_ver": "v1.0.6",
   "rel_pub": "2026-09-16",
-  "rel_days": 31,
-  "rel_n90": 2,
+  "rel_days": 106,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -905,10 +905,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2798,18 +2798,18 @@
    "Standard ML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261224",
+   "release": "20261231",
    "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261224"
+   "commit": "20261231"
   },
-  "commit_90d": 982,
-  "commit_7d": 81,
+  "commit_90d": 992,
+  "commit_7d": 57,
   "rel_pub": "2026-12-22",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 3,
   "rel_pre": false
  },
@@ -6089,6 +6089,29 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "inematds/inemavox": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 65,
+   "TypeScript": 32,
+   "Shell": 3,
+   "Dockerfile": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

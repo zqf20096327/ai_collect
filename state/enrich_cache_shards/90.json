@@ -31,11 +31,11 @@
  },
  "JCodesMore/ai-website-cloner-template": {
   "commit_7d": 0,
-  "commit_90d": 21,
+  "commit_90d": 19,
   "rel_ver": "v0.6.2",
   "rel_pub": "2026-11-26",
-  "rel_days": 28,
-  "rel_n90": 4,
+  "rel_days": 35,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -49,10 +49,10 @@
    "Dockerfile": 30,
    "JavaScript": 4
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -189,10 +189,10 @@
  "jihe520/MathModelAgent": {
   "commit_90d": 2,
   "commit_7d": 0,
-  "rel_ver": "v0.0.29",
-  "rel_pub": "2026-12-10",
-  "rel_days": 4,
-  "rel_n90": 11,
+  "rel_ver": "v0.0.30",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -207,10 +207,10 @@
    "Typst": 10,
    "TypeScript": 4
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4093,8 +4093,8 @@
   }
  },
  "Corebrum/corebrum-synapse": {
-  "commit_90d": 82,
-  "commit_7d": 3,
+  "commit_90d": 68,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4109,10 +4109,10 @@
    "TypeScript": 15,
    "Python": 6
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101"
@@ -5798,6 +5798,56 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "narumiruna/pi-vscode": {
+  "rel_ver": "v0.13.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 81,
+   "JavaScript": 18,
+   "CSS": 0,
+   "Shell": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "tarsluna/autonomous-creative-factory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "CSS": 5,
+   "JavaScript": 1,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

@@ -63,11 +63,11 @@
   }
  },
  "google-deepmind/gemma": {
-  "commit_7d": 4,
-  "commit_90d": 18,
+  "commit_7d": 0,
+  "commit_90d": 15,
   "rel_ver": "v4.0.1",
   "rel_pub": "2026-05-20",
-  "rel_days": 218,
+  "rel_days": 225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -81,10 +81,10 @@
    "Jupyter Notebook": 32,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -346,8 +346,8 @@
   }
  },
  "SerialLain3170/AwesomeAnimeResearch": {
-  "commit_7d": 3,
-  "commit_90d": 6,
+  "commit_7d": 1,
+  "commit_90d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -356,10 +356,10 @@
   "sec_ids": [],
   "contrib_n": 14,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -814,11 +814,11 @@
   }
  },
  "Undertone0809/gcop": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "v1.7.3",
   "rel_pub": "2024-12-27",
-  "rel_days": 660,
+  "rel_days": 734,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -831,10 +831,10 @@
    "Python": 96,
    "Makefile": 4
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4019,9 +4019,9 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
@@ -4503,10 +4503,10 @@
  },
  "datalab-to/marker": {
   "commit_90d": 62,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-12-07",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -4519,10 +4519,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261218",
    "contrib": "20261118",
    "lang": "20261118"

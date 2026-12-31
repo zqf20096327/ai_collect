@@ -340,11 +340,11 @@
   }
  },
  "jezweb/claude-skills": {
-  "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_7d": 7,
+  "commit_90d": 9,
   "rel_ver": "v12.0.0",
   "rel_pub": "2026-03-13",
-  "rel_days": 218,
+  "rel_days": 293,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -360,10 +360,10 @@
    "JavaScript": 4,
    "Shell": 4
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5062,8 +5062,8 @@
   }
  },
  "alesha-pro/llm.asm": {
-  "commit_90d": 638,
-  "commit_7d": 80,
+  "commit_90d": 681,
+  "commit_7d": 43,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5078,10 +5078,10 @@
    "Shell": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261226",
    "contrib": "20261126",
    "lang": "20261126"
@@ -6319,6 +6319,72 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "Analogkrugrab/chat-gpt-free-tokens": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 49,
+   "JavaScript": 23,
+   "Python": 19,
+   "Go": 10
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "xuejinwei97/tianji-ziwei-skill": {
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 3,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "hesperos-lab/zotero-assistant": {
+  "rel_ver": "v5.0.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

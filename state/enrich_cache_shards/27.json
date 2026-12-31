@@ -5790,5 +5790,82 @@
    "contrib": "20261230",
    "lang": "20261230"
   }
+ },
+ "Dev-Toolbelt/dev-team-agents": {
+  "rel_ver": "v2.62.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 56,
+   "TypeScript": 33,
+   "Shell": 7,
+   "HTML": 3,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "860530hp-cyber/Win7-Browser-Agent": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 14,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 82,
+   "CSS": 12,
+   "HTML": 6
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "lindesey/course2exam": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 50,
+   "HTML": 49,
+   "PowerShell": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
  }
 }

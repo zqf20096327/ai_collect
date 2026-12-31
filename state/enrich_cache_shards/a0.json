@@ -866,11 +866,11 @@
   }
  },
  "useagenthq/useagent": {
-  "commit_90d": 1466,
-  "commit_7d": 20,
-  "rel_ver": "native-runtime-d9714562e662",
-  "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "commit_90d": 1499,
+  "commit_7d": 33,
+  "rel_ver": "v0.2.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -886,10 +886,10 @@
    "PLpgSQL": 0,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261222",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1061,11 +1061,11 @@
   }
  },
  "chenxiachan/textfold": {
-  "commit_90d": 660,
-  "commit_7d": 11,
-  "rel_ver": "v0.10.63",
-  "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "commit_90d": 671,
+  "commit_7d": 9,
+  "rel_ver": "v0.10.64",
+  "rel_pub": "2026-12-25",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1083,10 +1083,10 @@
    "TypeScript": 4,
    "HTML": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5752,6 +5752,25 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "atlasnexus-academy/nexus-router": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

@@ -22,8 +22,8 @@
   }
  },
  "huggingface/skills": {
-  "commit_7d": 3,
-  "commit_90d": 25,
+  "commit_7d": 1,
+  "commit_90d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -36,10 +36,10 @@
    "Shell": 4,
    "TypeScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -320,12 +320,12 @@
   }
  },
  "HexmosTech/git-lrc": {
-  "commit_7d": 2,
-  "commit_90d": 49,
+  "commit_7d": 0,
+  "commit_90d": 43,
   "rel_ver": "v0.6.24",
   "rel_pub": "2026-12-11",
-  "rel_days": 8,
-  "rel_n90": 8,
+  "rel_days": 20,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -342,10 +342,10 @@
    "CSS": 6,
    "Shell": 4
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5139,13 +5139,16 @@
    "Kotlin": 100,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261231"
+  },
+  "commit_90d": 23,
+  "commit_7d": 7
  },
  "waylondev/kb-pilot": {
   "rel_ver": null,
@@ -5520,6 +5523,58 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "nareshnavinash/bonsai": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-04-03",
+  "rel_days": 272,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 68,
+   "Python": 28,
+   "HTML": 4
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "SlientSurge-1121/FluxFrame": {
+  "rel_ver": "v1.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 16,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 53,
+   "Python": 29,
+   "CSS": 12,
+   "Shell": 2,
+   "Jupyter Notebook": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

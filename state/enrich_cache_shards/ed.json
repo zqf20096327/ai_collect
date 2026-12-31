@@ -266,8 +266,8 @@
   }
  },
  "datawhalechina/hello-claw": {
-  "commit_7d": 0,
-  "commit_90d": 8,
+  "commit_7d": 1,
+  "commit_90d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -279,10 +279,10 @@
    "Python": 72,
    "JavaScript": 28
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5995,6 +5995,29 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "j-i-l/contAIn": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 56,
+   "Nix": 22,
+   "TypeScript": 13,
+   "Python": 5,
+   "Dockerfile": 4
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

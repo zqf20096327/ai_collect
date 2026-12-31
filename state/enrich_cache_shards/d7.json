@@ -1,7 +1,7 @@
 {
  "dailydotdev/daily": {
-  "commit_7d": 2,
-  "commit_90d": 43,
+  "commit_7d": 5,
+  "commit_90d": 48,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -13,10 +13,10 @@
    "JavaScript": 60,
    "TypeScript": 40
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5146,13 +5146,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261212",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261231"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "hviana/sema": {
   "rel_ver": "v1.0.13",
@@ -5510,6 +5513,50 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "RISys-Lab/KaliBench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 67,
+   "HTML": 21,
+   "CSS": 8,
+   "JavaScript": 4,
+   "TeX": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "EzioMiaomiao/Mechanical-invention-disclosure": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 21,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

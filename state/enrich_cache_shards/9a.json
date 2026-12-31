@@ -86,8 +86,8 @@
   }
  },
  "Snailclimb/interview-guide": {
-  "commit_90d": 26,
-  "commit_7d": 0,
+  "commit_90d": 32,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -102,10 +102,10 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -466,11 +466,11 @@
   }
  },
  "intel/openvino-ai-plugins-gimp": {
-  "commit_90d": 6,
+  "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": "3.3.0",
   "rel_pub": "2026-06-23",
-  "rel_days": 161,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -485,10 +485,10 @@
    "Batchfile": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -546,10 +546,10 @@
   }
  },
  "agentvivekkumar/dontbemichael": {
-  "commit_90d": 2731,
-  "commit_7d": 227,
-  "rel_ver": "v0.7.2",
-  "rel_pub": "2026-12-23",
+  "commit_90d": 2569,
+  "commit_7d": 108,
+  "rel_ver": "v0.7.6",
+  "rel_pub": "2026-12-30",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -566,10 +566,10 @@
    "HTML": 1,
    "Nunjucks": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261210",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1632,10 +1632,10 @@
   }
  },
  "851-labs/tokenmaxxing": {
-  "rel_ver": "cli-v0.7.9",
-  "rel_pub": "2026-11-16",
-  "rel_days": 15,
-  "rel_n90": 12,
+  "rel_ver": "cli-v0.7.11",
+  "rel_pub": "2026-12-15",
+  "rel_days": 16,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1650,16 +1650,16 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 136,
-  "commit_7d": 18
+  "commit_90d": 59,
+  "commit_7d": 0
  },
  "lean-explore/lean-explore": {
   "rel_ver": null,
@@ -5750,6 +5750,55 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "guyernest/advanced-rag": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 100,
+   "Just": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "AI4ROS/chatbot_ros": {
+  "rel_ver": "2.3.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 3,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 95,
+   "Python": 3,
+   "CMake": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

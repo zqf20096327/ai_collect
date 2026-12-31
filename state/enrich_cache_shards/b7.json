@@ -452,12 +452,12 @@
   }
  },
  "weiwill88/Local_Pdf_Chat_RAG": {
-  "commit_7d": 0,
-  "commit_90d": 5,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-08-12",
-  "rel_days": 66,
-  "rel_n90": 1,
+  "rel_days": 141,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -468,10 +468,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5968,5 +5968,79 @@
   },
   "commit_90d": 13,
   "commit_7d": 13
+ },
+ "FudanSELab/Agent4SE-Paper-List": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {},
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "KongFangXun/sofagent-archive": {
+  "rel_ver": "v1.9.0",
+  "rel_pub": "2026-11-12",
+  "rel_days": 49,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 74,
+   "Shell": 12,
+   "JavaScript": 11,
+   "HTML": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "joel-todd/RustMesh": {
+  "rel_ver": "v2.7.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 98,
+   "PowerShell": 1,
+   "Shell": 1,
+   "Metal": 0,
+   "Ruby": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
  }
 }

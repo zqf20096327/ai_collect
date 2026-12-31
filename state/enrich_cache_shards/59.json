@@ -121,11 +121,11 @@
   }
  },
  "rishikanthc/Scriberr": {
-  "commit_90d": 1,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v1.2.0",
   "rel_pub": "2025-12-17",
-  "rel_days": 304,
+  "rel_days": 379,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -141,10 +141,10 @@
    "MDX": 2,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6045,6 +6045,76 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "codewith-aditya/Tavilyd": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 89,
+   "HTML": 4,
+   "Python": 3,
+   "Shell": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "ethanplusai/open-supervision": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 62,
+   "Python": 34,
+   "C++": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "Eliasdevai/bloodrig": {
+  "rel_ver": "v0.10.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

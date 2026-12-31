@@ -4275,11 +4275,11 @@
    "Shell": 7,
    "C": 3
   },
-  "enriched_at": "20261227",
+  "enriched_at": "20261231",
   "dim_ts": {
    "commit": "20261227",
    "release": "20261227",
-   "security": "20261201",
+   "security": "20261231",
    "contrib": "20261101",
    "lang": "20261101"
   }
@@ -5176,11 +5176,11 @@
    "TypeScript": 93,
    "JavaScript": 7
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
    "commit": "20261201",
    "release": "20261201",
-   "security": "20261201",
+   "security": "20261231",
    "contrib": "20261201",
    "lang": "20261201"
   }

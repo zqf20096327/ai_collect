@@ -571,11 +571,11 @@
   }
  },
  "talmolab/sleap": {
-  "commit_90d": 16,
+  "commit_90d": 12,
   "commit_7d": 1,
   "rel_ver": "v1.6.6",
   "rel_pub": "2026-10-20",
-  "rel_days": 27,
+  "rel_days": 72,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -587,10 +587,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1115,12 +1115,12 @@
   }
  },
  "MannLabs/alphapeptdeep": {
-  "commit_90d": 12,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 3,
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-07-30",
-  "rel_days": 80,
-  "rel_n90": 1,
+  "rel_days": 154,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1135,10 +1135,10 @@
    "Inno Setup": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5610,6 +5610,61 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "TizenryA/drawing-studio-release": {
+  "commit_90d": 22,
+  "commit_7d": 4,
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 58,
+   "JavaScript": 35,
+   "CSS": 3,
+   "Java": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "zamushwani/biomedical-ai-skills": {
+  "rel_ver": "v0.16.0",
+  "rel_pub": "2026-09-19",
+  "rel_days": 103,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 74,
+   "Python": 15,
+   "R": 11
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

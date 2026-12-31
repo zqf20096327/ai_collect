@@ -671,11 +671,11 @@
   }
  },
  "GoekeLab/awesome-nanopore": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 3,
   "rel_ver": "v2026.05",
   "rel_pub": "2026-05-20",
-  "rel_days": 151,
+  "rel_days": 225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -685,10 +685,10 @@
   "sec_ids": [],
   "contrib_n": 15,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1532,13 +1532,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261231"
+  },
+  "commit_90d": 5,
+  "commit_7d": 0
  },
  "aimclub/Edulytica": {
   "rel_ver": null,
@@ -3970,7 +3973,7 @@
   }
  },
  "mindspore-ai/mindspore": {
-  "commit_90d": 302,
+  "commit_90d": 286,
   "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
@@ -3986,11 +3989,11 @@
    "Cuda": 3,
    "Assembly": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
-   "security": "20261201",
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
    "contrib": "20261029",
    "lang": "20261029"
   }
@@ -5961,6 +5964,29 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "mshojaei77/watchify": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "JavaScript": 13,
+   "CSS": 7,
+   "Python": 3,
+   "PLpgSQL": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

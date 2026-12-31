@@ -59,11 +59,11 @@
   }
  },
  "NVIDIA/cosmos": {
-  "commit_7d": 9,
-  "commit_90d": 49,
+  "commit_7d": 1,
+  "commit_90d": 48,
   "rel_ver": "Cosmos3",
   "rel_pub": "2026-06-01",
-  "rel_days": 205,
+  "rel_days": 213,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -79,10 +79,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -339,11 +339,11 @@
   }
  },
  "nachifur/MulimgViewer": {
-  "commit_90d": 119,
-  "commit_7d": 44,
+  "commit_90d": 124,
+  "commit_7d": 4,
   "rel_ver": "v4.0.0b2",
   "rel_pub": "2026-12-18",
-  "rel_days": 5,
+  "rel_days": 13,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -357,10 +357,10 @@
    "Nix": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

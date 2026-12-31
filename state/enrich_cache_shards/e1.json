@@ -151,11 +151,11 @@
   }
  },
  "scikit-learn-contrib/hdbscan": {
-  "commit_7d": 8,
+  "commit_7d": 0,
   "commit_90d": 37,
   "rel_ver": "release-0.8.44",
   "rel_pub": "2026-06-01",
-  "rel_days": 176,
+  "rel_days": 213,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -171,10 +171,10 @@
    "TeX": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1052,10 +1052,10 @@
  },
  "superagentxai/superagentx": {
   "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_90d": 2,
   "rel_ver": "v1.0.8.3",
   "rel_pub": "2026-05-01",
-  "rel_days": 214,
+  "rel_days": 244,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1070,10 +1070,10 @@
    "Jinja": 1,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

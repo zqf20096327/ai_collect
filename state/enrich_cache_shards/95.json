@@ -397,8 +397,8 @@
   }
  },
  "datawhalechina/deepagents-in-action": {
-  "commit_90d": 99,
-  "commit_7d": 2,
+  "commit_90d": 38,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -413,10 +413,10 @@
    "JavaScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1948,10 +1948,10 @@
   }
  },
  "dralkh/seerai": {
-  "rel_ver": "1.9.43",
-  "rel_pub": "2026-10-06",
-  "rel_days": 13,
-  "rel_n90": 3,
+  "rel_ver": "1.9.50",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1966,13 +1966,16 @@
    "HTML": 2,
    "CSS": 1
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261231",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261231"
+  },
+  "commit_90d": 3,
+  "commit_7d": 1
  },
  "z91772524-ai/dsh-pojia-mode": {
   "rel_ver": "v1.1",
@@ -7639,6 +7642,59 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "Gythiro/yt-dual-subs": {
+  "commit_90d": 40,
+  "commit_7d": 22,
+  "rel_ver": "v4.1.2",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 84,
+   "CSS": 9,
+   "HTML": 7
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "feiflyfly/SmartAppDrawer": {
+  "rel_ver": "v2.6.3",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 98,
+   "Python": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

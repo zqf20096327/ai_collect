@@ -5929,5 +5929,28 @@
    "contrib": "20261230",
    "lang": "20261230"
   }
+ },
+ "srose69/optiq": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "C++": 54,
+   "Python": 11,
+   "TypeScript": 10,
+   "Cuda": 10,
+   "C": 7
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
  }
 }

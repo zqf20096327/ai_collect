@@ -169,11 +169,11 @@
   }
  },
  "Simon-He95/markstream-vue": {
-  "commit_7d": 29,
-  "commit_90d": 314,
-  "rel_ver": "markstream-vue@2.0.41",
-  "rel_pub": "2026-12-21",
-  "rel_days": 3,
+  "commit_7d": 41,
+  "commit_90d": 348,
+  "rel_ver": "markstream-vue@2.0.45",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -189,10 +189,10 @@
    "Svelte": 5,
    "HTML": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5933,6 +5933,25 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "memevaiya2O/VeloxAI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

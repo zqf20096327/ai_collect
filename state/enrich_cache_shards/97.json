@@ -80,11 +80,11 @@
   }
  },
  "polakowo/vectorbt": {
-  "commit_7d": 16,
-  "commit_90d": 99,
-  "rel_ver": "v1.2.2",
-  "rel_pub": "2026-11-28",
-  "rel_days": 25,
+  "commit_7d": 66,
+  "commit_90d": 169,
+  "rel_ver": "v1.2.3",
+  "rel_pub": "2026-12-24",
+  "rel_days": 7,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -100,10 +100,10 @@
    "Dockerfile": 0,
    "Procfile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -179,11 +179,11 @@
   }
  },
  "JerryZLiu/Dayflow": {
-  "commit_90d": 665,
-  "commit_7d": 4,
-  "rel_ver": "v2.9.10",
-  "rel_pub": "2026-12-04",
-  "rel_days": 5,
+  "commit_90d": 424,
+  "commit_7d": 3,
+  "rel_ver": "v2.9.12",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -196,22 +196,22 @@
    "Swift": 99,
    "Shell": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "infobyte/faraday": {
-  "commit_90d": 207,
-  "commit_7d": 0,
-  "rel_ver": "v5.26.1",
-  "rel_pub": "2026-12-15",
-  "rel_days": 8,
-  "rel_n90": 7,
+  "commit_90d": 180,
+  "commit_7d": 14,
+  "rel_ver": "v5.26.2",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -228,10 +228,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -664,11 +664,11 @@
   }
  },
  "usemoss/moss": {
-  "commit_90d": 48,
+  "commit_90d": 45,
   "commit_7d": 2,
   "rel_ver": "v0.19.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -684,10 +684,10 @@
    "Elixir": 5,
    "Go": 4
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261226",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2280,11 +2280,11 @@
   }
  },
  "kuberay-project/kuberay": {
-  "commit_90d": 69,
+  "commit_90d": 68,
   "commit_7d": 2,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 28,
+  "rel_days": 35,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -2300,10 +2300,10 @@
    "Makefile": 1,
    "HTML": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
@@ -4803,13 +4803,13 @@
   }
  },
  "ZSeven-W/dsh-game-studio": {
-  "commit_90d": 23,
-  "commit_7d": 1,
-  "rel_ver": "v0.1.0-rc.11",
-  "rel_pub": "2026-12-16",
-  "rel_days": 5,
-  "rel_n90": 11,
-  "rel_pre": false,
+  "commit_90d": 29,
+  "commit_7d": 6,
+  "rel_ver": "v0.1.0-rc.14",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4822,10 +4822,10 @@
    "Python": 2,
    "HTML": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261211",
    "contrib": "20261111",
    "lang": "20261111"
@@ -6450,6 +6450,31 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "MHKhan50/agent-decomposition-granularity-benchmark": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-12",
+  "rel_days": 49,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 79,
+   "TeX": 18,
+   "Jupyter Notebook": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

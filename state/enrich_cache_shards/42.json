@@ -1,11 +1,11 @@
 {
  "obra/superpowers": {
   "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_90d": 5,
   "rel_ver": "v7.1.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 12,
-  "rel_n90": 5,
+  "rel_days": 19,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "TypeScript": 2,
    "HTML": 2
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

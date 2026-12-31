@@ -900,11 +900,11 @@
   }
  },
  "tetherto/qvac": {
-  "commit_90d": 1261,
-  "commit_7d": 80,
+  "commit_90d": 1150,
+  "commit_7d": 11,
   "rel_ver": "sdk-v0.28.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 1,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -920,10 +920,10 @@
    "Python": 9,
    "Kotlin": 7
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261222",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1113,11 +1113,11 @@
   }
  },
  "TrenTorch/TrenTorch": {
-  "commit_90d": 887,
-  "commit_7d": 55,
+  "commit_90d": 822,
+  "commit_7d": 14,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 110,
+  "rel_days": 118,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1133,10 +1133,10 @@
    "HTML": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4590,8 +4590,8 @@
   }
  },
  "OpenMontageInc/OpenMontage": {
-  "commit_90d": 274,
-  "commit_7d": 4,
+  "commit_90d": 273,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4606,10 +4606,10 @@
    "TypeScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"
@@ -5818,6 +5818,33 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "WebWalker3D/Emergent-Worlds": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 56,
+   "JavaScript": 27,
+   "HTML": 8,
+   "CSS": 8,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

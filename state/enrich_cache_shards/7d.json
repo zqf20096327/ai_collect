@@ -6112,5 +6112,82 @@
    "contrib": "20261230",
    "lang": "20261230"
   }
+ },
+ "VegirajuMahaveerVarma/skillgap-intelligence-system": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 72,
+   "TypeScript": 15,
+   "Python": 12,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "GESS32/verso": {
+  "rel_ver": "station-v0.1.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 49,
+   "Python": 26,
+   "Swift": 12,
+   "Shell": 12,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "sentinel-intelligence-labs/sentinel-studio": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 96,
+   "CSS": 3,
+   "Python": 0,
+   "HTML": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
  }
 }

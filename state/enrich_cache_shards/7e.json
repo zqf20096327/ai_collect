@@ -4784,8 +4784,8 @@
  },
  "microsoft/amplifier": {
   "commit_90d": 12,
-  "commit_7d": 2,
-  "rel_ver": "v1.0.5",
+  "commit_7d": 0,
+  "rel_ver": "v1.0.6",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4799,17 +4799,17 @@
    "JavaScript": 4,
    "Shell": 4
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
   },
-  "rel_pub": "2026-12-20",
-  "rel_days": 4,
-  "rel_n90": 6,
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": false
  },
  "daniilperestoronin/ulmi": {
@@ -5700,6 +5700,80 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "vnknowledge2014/colima-ui": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Rust": 55,
+   "Svelte": 22,
+   "TypeScript": 19,
+   "CSS": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "hibalos/ComfyUI-MiniMaxH3-Looped": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "Jupyter Notebook": 17
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "qode-tech/qode.cli": {
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 91,
+   "Python": 5,
+   "HTML": 3,
+   "PowerShell": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

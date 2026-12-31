@@ -147,11 +147,11 @@
   }
  },
  "tourmind-com/Tourmind-Booking-Skills": {
-  "commit_90d": 23,
+  "commit_90d": 16,
   "commit_7d": 2,
-  "rel_ver": "v1.1.1",
-  "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "rel_ver": "v1.1.2",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -163,10 +163,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6346,6 +6346,80 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "febeling/rb-libsvm": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2015-09-18",
+  "rel_days": 4122,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "C++": 60,
+   "C": 21,
+   "Ruby": 18
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "MHKhan50/Heart-Disease": {
+  "rel_ver": "v2.1.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 30,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 41,
+   "TeX": 30,
+   "Jupyter Notebook": 19,
+   "JavaScript": 7,
+   "HTML": 3
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "eticastudio/agents-in-production": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

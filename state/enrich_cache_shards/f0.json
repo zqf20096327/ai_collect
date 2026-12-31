@@ -406,12 +406,12 @@
   }
  },
  "xhluca/bm25s": {
-  "commit_7d": 2,
-  "commit_90d": 18,
-  "rel_ver": "0.3.17",
-  "rel_pub": "2026-11-13",
-  "rel_days": 20,
-  "rel_n90": 6,
+  "commit_7d": 3,
+  "commit_90d": 15,
+  "rel_ver": "0.3.18",
+  "rel_pub": "2026-12-28",
+  "rel_days": 3,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -422,10 +422,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -444,10 +444,10 @@
   "lang": {
    "PHP": 100
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -586,11 +586,11 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261229",
+  "enriched_at": "20261231",
   "dim_ts": {
    "commit": "20261229",
    "release": "20261229",
-   "security": "20261201",
+   "security": "20261231",
    "contrib": "20261017",
    "lang": "20261017"
   }

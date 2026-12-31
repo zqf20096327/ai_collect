@@ -4700,11 +4700,11 @@
   }
  },
  "Neywa-Labs/mlx-vlm": {
-  "commit_90d": 820,
-  "commit_7d": 19,
+  "commit_90d": 798,
+  "commit_7d": 15,
   "rel_ver": "v0.8.6",
   "rel_pub": "2026-12-21",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4716,10 +4716,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"
@@ -6219,6 +6219,59 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "Callout-Studio/meet-callout-studio-video": {
+  "commit_90d": 18,
+  "commit_7d": 18,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 70,
+   "JavaScript": 28,
+   "Python": 1,
+   "Swift": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "vx1375828505/OAO": {
+  "rel_ver": "v1.23",
+  "rel_pub": "2026-12-25",
+  "rel_days": 6,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Kotlin": 98,
+   "Python": 1,
+   "C++": 0,
+   "HTML": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

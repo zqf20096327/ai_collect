@@ -125,10 +125,10 @@
  },
  "google-deepmind/sonnet": {
   "commit_7d": 0,
-  "commit_90d": 3,
+  "commit_90d": 2,
   "rel_ver": "v2.0.2",
   "rel_pub": "2024-01-02",
-  "rel_days": 1073,
+  "rel_days": 1094,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -142,10 +142,10 @@
    "Starlark": 4,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4733,9 +4733,9 @@
   }
  },
  "Cloto-dev/CPersona": {
-  "rel_ver": "v2.6.18a2",
-  "rel_pub": "2026-11-26",
-  "rel_days": 0,
+  "rel_ver": "v2.7.0b2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4753,13 +4753,16 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261231",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261231"
+  },
+  "commit_90d": 1496,
+  "commit_7d": 173
  },
  "janvikamilla/Pair-Programming-Project": {
   "rel_ver": null,
@@ -5615,6 +5618,56 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "lukaizj/prompt-gallery": {
+  "commit_90d": 45,
+  "commit_7d": 45,
+  "rel_ver": "originals-2026-12-29",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 57,
+   "HTML": 43
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "DanMo661/xuexitong-cli": {
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

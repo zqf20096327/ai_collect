@@ -4701,12 +4701,12 @@
   }
  },
  "eclipse-theia/theia": {
-  "commit_90d": 273,
-  "commit_7d": 18,
+  "commit_90d": 265,
+  "commit_7d": 0,
   "rel_ver": "next",
-  "rel_pub": "2026-12-24",
+  "rel_pub": "2026-12-31",
   "rel_days": 0,
-  "rel_n90": 7,
+  "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 8,
@@ -4730,10 +4730,10 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261219",
    "contrib": "20261119",
    "lang": "20261119"
@@ -4810,11 +4810,11 @@
   }
  },
  "RUCAIBox/RecBole": {
-  "commit_90d": 16,
-  "commit_7d": 10,
+  "commit_90d": 53,
+  "commit_7d": 36,
   "rel_ver": "v1.2.1",
   "rel_pub": "2025-02-23",
-  "rel_days": 669,
+  "rel_days": 676,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4828,10 +4828,10 @@
    "Jupyter Notebook": 18,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261224",
    "contrib": "20261124",
    "lang": "20261124"
@@ -5904,6 +5904,97 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "pkukcl/ETC": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "OlivierBeq/papyrus-scripts": {
+  "rel_ver": "3.0.2",
+  "rel_pub": "2026-09-06",
+  "rel_days": 116,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "Jupyter Notebook": 7
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "Hassaan146/agentic-ai-workflow": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 63,
+   "TypeScript": 23,
+   "CSS": 12,
+   "PowerShell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "MHKhan50/agent-revocation-lag-benchmark": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 13,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 66,
+   "TeX": 29,
+   "Jupyter Notebook": 5
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

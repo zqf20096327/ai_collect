@@ -348,11 +348,11 @@
   }
  },
  "huggingface/AnyLanguageModel": {
-  "commit_7d": 12,
-  "commit_90d": 166,
-  "rel_ver": "1.5.2",
-  "rel_pub": "2026-12-21",
-  "rel_days": 2,
+  "commit_7d": 50,
+  "commit_90d": 208,
+  "rel_ver": "1.6.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -364,10 +364,10 @@
   "lang": {
    "Swift": 100
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261218",
    "contrib": "20261017",
    "lang": "20261017"
@@ -746,12 +746,12 @@
   }
  },
  "channprj/kmsg": {
-  "commit_7d": 7,
-  "commit_90d": 12,
+  "commit_7d": 1,
+  "commit_90d": 10,
   "rel_ver": "v1.261128.2",
   "rel_pub": "2026-11-27",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_days": 34,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -766,10 +766,10 @@
    "JavaScript": 5,
    "CSS": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5055,11 +5055,11 @@
   }
  },
  "RustXNG/RustXNG": {
-  "commit_90d": 375,
-  "commit_7d": 153,
-  "rel_ver": "v1.3.0",
-  "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "commit_90d": 439,
+  "commit_7d": 64,
+  "rel_ver": "v1.10.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5081,10 +5081,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261218",
    "contrib": "20261117",
    "lang": "20261117"
@@ -6157,6 +6157,75 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "deepikagandla7456/devfabric": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 58,
+   "JavaScript": 22,
+   "CSS": 14,
+   "Rust": 5,
+   "HTML": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "TalqinApp/talqin-api": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 65,
+   "TypeScript": 18,
+   "Dart": 17,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "sogoodayo/MiniSkydive-DeepSeek": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 67,
+   "Swift": 18,
+   "Kotlin": 10,
+   "Shell": 4,
+   "Go": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

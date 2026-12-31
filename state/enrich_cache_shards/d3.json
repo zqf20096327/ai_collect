@@ -117,11 +117,11 @@
   }
  },
  "scikit-learn-contrib/imbalanced-learn": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": "0.14.2",
   "rel_pub": "2026-06-07",
-  "rel_days": 131,
+  "rel_days": 207,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -135,10 +135,10 @@
    "Shell": 1,
    "TeX": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -337,11 +337,11 @@
   }
  },
  "a-r-j/graphein": {
-  "commit_7d": 0,
-  "commit_90d": 69,
+  "commit_7d": 2,
+  "commit_90d": 70,
   "rel_ver": "v1.7.8",
   "rel_pub": "2026-01-24",
-  "rel_days": 333,
+  "rel_days": 341,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -357,10 +357,10 @@
    "TeX": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5651,6 +5651,77 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "southerncoder/my-Trading-Agents": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 81,
+   "JavaScript": 8,
+   "Python": 5,
+   "PowerShell": 4,
+   "CSS": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "sergiosolorzano/TalkomicApp-Unity": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2023-09-21",
+  "rel_days": 1197,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 83,
+   "ShaderLab": 14,
+   "HLSL": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "Blacksujit/DataViz-AI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 88,
+   "JavaScript": 5,
+   "Python": 4,
+   "CSS": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

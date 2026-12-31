@@ -518,11 +518,11 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261231",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261201",
+   "security": "20261231",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -554,11 +554,11 @@
   }
  },
  "ys-ll/uniterm": {
-  "commit_7d": 158,
-  "commit_90d": 1389,
-  "rel_ver": "v2.2.3",
-  "rel_pub": "2026-12-19",
-  "rel_days": 4,
+  "commit_7d": 145,
+  "commit_90d": 1492,
+  "rel_ver": "v2.3.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -574,10 +574,10 @@
    "Java": 2,
    "CSS": 1
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2080,16 +2080,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 46,
-  "commit_7d": 1
+  "commit_90d": 60,
+  "commit_7d": 6
  },
  "adarshxs/TokenTally": {
   "rel_ver": null,

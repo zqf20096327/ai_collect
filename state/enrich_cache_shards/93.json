@@ -297,11 +297,11 @@
   }
  },
  "mylxsw/aidea-server": {
-  "commit_7d": 2,
-  "commit_90d": 12,
+  "commit_7d": 1,
+  "commit_90d": 13,
   "rel_ver": "202404071800",
   "rel_pub": "2024-04-07",
-  "rel_days": 981,
+  "rel_days": 998,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -316,10 +316,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -748,8 +748,8 @@
   }
  },
  "PunithVT/ai-avatar-system": {
-  "commit_7d": 22,
-  "commit_90d": 60,
+  "commit_7d": 42,
+  "commit_90d": 64,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -764,10 +764,10 @@
    "HTML": 6,
    "HCL": 5
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5191,16 +5191,16 @@
    "JavaScript": 0,
    "Inno Setup": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261223",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 10,
-  "commit_7d": 7
+  "commit_90d": 29,
+  "commit_7d": 4
  },
  "SomeoneUnlicensed/anal": {
   "rel_ver": "v0.3.0",
@@ -5961,6 +5961,57 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "Arcueid77/Spherewright": {
+  "rel_ver": "v0.6.3",
+  "rel_pub": "2026-12-27",
+  "rel_days": 4,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 91,
+   "PowerShell": 9,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "kuluruvineeth/cutroom": {
+  "rel_ver": "v2.0",
+  "rel_pub": "2026-07-16",
+  "rel_days": 168,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 97,
+   "TypeScript": 3,
+   "JavaScript": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

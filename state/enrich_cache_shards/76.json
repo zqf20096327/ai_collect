@@ -434,12 +434,12 @@
   }
  },
  "openai/chatkit-python": {
-  "commit_90d": 0,
+  "commit_90d": 3,
   "commit_7d": 0,
-  "rel_ver": "v1.6.5",
-  "rel_pub": "2026-05-19",
-  "rel_days": 196,
-  "rel_n90": 0,
+  "rel_ver": "v1.6.6",
+  "rel_pub": "2026-12-02",
+  "rel_days": 29,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -451,10 +451,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -490,8 +490,8 @@
   }
  },
  "Wassimyounes01/qwen38-uncensored": {
-  "commit_90d": 8,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -503,10 +503,10 @@
    "JavaScript": 88,
    "Shell": 12
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -773,11 +773,11 @@
   }
  },
  "Oleafly/Oleafly": {
-  "commit_90d": 254,
-  "commit_7d": 17,
-  "rel_ver": "v0.5.0",
-  "rel_pub": "2026-12-20",
-  "rel_days": 4,
+  "commit_90d": 284,
+  "commit_7d": 43,
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -793,10 +793,10 @@
    "TeX": 3,
    "Typst": 2
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4005,11 +4005,11 @@
   }
  },
  "Anil-matcha/suparagent": {
-  "commit_90d": 1188,
-  "commit_7d": 136,
-  "rel_ver": "v0.8.16",
-  "rel_pub": "2026-12-22",
-  "rel_days": 1,
+  "commit_90d": 1228,
+  "commit_7d": 39,
+  "rel_ver": "v0.8.21",
+  "rel_pub": "2026-12-27",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4025,10 +4025,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261211",
    "contrib": "20261111",
    "lang": "20261111"
@@ -5390,6 +5390,55 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "inematds/FEP": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 87,
+   "JavaScript": 11,
+   "CSS": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "CerkezEkremm/Mira": {
+  "rel_ver": "kurulum-1.2.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 92,
+   "JavaScript": 3,
+   "HTML": 2,
+   "CSS": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

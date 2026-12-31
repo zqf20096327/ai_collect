@@ -1255,13 +1255,16 @@
    "Python": 94,
    "HTML": 6
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261231"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "zd87pl/ai-crypto-trader": {
   "rel_ver": null,
@@ -5530,9 +5533,9 @@
    "Python": 0,
    "C": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201",

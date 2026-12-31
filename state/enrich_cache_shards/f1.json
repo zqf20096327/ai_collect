@@ -186,11 +186,11 @@
   }
  },
  "lightly-ai/lightly": {
-  "commit_90d": 34,
-  "commit_7d": 1,
+  "commit_90d": 35,
+  "commit_7d": 2,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-11-10",
-  "rel_days": 38,
+  "rel_days": 51,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -203,10 +203,10 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -293,11 +293,11 @@
   }
  },
  "zanllp/infinite-image-browsing": {
-  "commit_90d": 212,
-  "commit_7d": 21,
+  "commit_90d": 215,
+  "commit_7d": 3,
   "rel_ver": "v1.13.0",
   "rel_pub": "2026-12-13",
-  "rel_days": 6,
+  "rel_days": 18,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -313,10 +313,10 @@
    "Rust": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2549,9 +2549,9 @@
   }
  },
  "ChanMeng666/archlang": {
-  "rel_ver": "v1.69.0",
-  "rel_pub": "2026-11-28",
-  "rel_days": 3,
+  "rel_ver": "v1.86.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2567,16 +2567,16 @@
    "Vue": 1,
    "HTML": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 4704,
-  "commit_7d": 256
+  "commit_90d": 13557,
+  "commit_7d": 4825
  },
  "frameIQ/pygaeb": {
   "rel_ver": "v1.19.1",
@@ -5983,6 +5983,33 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "GavinHacker/recsys_core": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "0.1.beta",
+  "rel_pub": "2019-10-09",
+  "rel_days": 2640,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 91,
+   "Python": 9
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

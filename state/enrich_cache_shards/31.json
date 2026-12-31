@@ -4899,10 +4899,10 @@
   }
  },
  "easyshell-ai/easyshell": {
-  "rel_ver": "v2.0.2",
-  "rel_pub": "2026-11-30",
+  "rel_ver": "v2.0.11",
+  "rel_pub": "2026-12-30",
   "rel_days": 1,
-  "rel_n90": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4917,9 +4917,9 @@
    "Go": 2,
    "Python": 1
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201",

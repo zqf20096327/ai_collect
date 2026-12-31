@@ -441,12 +441,12 @@
   }
  },
  "whitecircle/halo": {
-  "commit_7d": 4,
-  "commit_90d": 191,
-  "rel_ver": "v1.3.1",
-  "rel_pub": "2026-12-09",
-  "rel_days": 15,
-  "rel_n90": 6,
+  "commit_7d": 63,
+  "commit_90d": 246,
+  "rel_ver": "v1.3.2",
+  "rel_pub": "2026-12-27",
+  "rel_days": 4,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -461,10 +461,10 @@
    "Dockerfile": 0,
    "HCL": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261226",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1099,10 +1099,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2003,9 +2003,9 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -5589,6 +5589,83 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "DrAlexLiu/OctoPrint-PiNozCam": {
+  "rel_ver": "1.1.2rc5",
+  "rel_pub": "2026-12-31",
+  "rel_days": 0,
+  "rel_n90": 9,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 64,
+   "C++": 12,
+   "JavaScript": 7,
+   "Shell": 7,
+   "Jinja": 6
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "ishanp2013/Jarvis": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 80,
+   "JavaScript": 10,
+   "HTML": 4,
+   "Java": 3,
+   "CSS": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "lvdaxianer/nexum-AI": {
+  "rel_ver": "v1.3.5",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 448,
+  "lang": {
+   "TypeScript": 82,
+   "Java": 14,
+   "CSS": 2,
+   "Shell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

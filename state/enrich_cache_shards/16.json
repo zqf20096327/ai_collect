@@ -887,8 +887,8 @@
   }
  },
  "bitget-wallet-ai-lab/bitget-wallet-skill": {
-  "commit_7d": 0,
-  "commit_90d": 1,
+  "commit_7d": 2,
+  "commit_90d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -899,10 +899,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -72,8 +72,8 @@
   }
  },
  "vinta/pangu.js": {
-  "commit_90d": 178,
-  "commit_7d": 2,
+  "commit_90d": 248,
+  "commit_7d": 69,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -88,10 +88,10 @@
    "CSS": 3,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3813,7 +3813,7 @@
  "Aevonix/FlashAlign": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 25,
+  "rel_days": 55,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3827,9 +3827,9 @@
    "JavaScript": 4,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
@@ -5588,6 +5588,31 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "ayeenp/class-attendance-agent": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 88,
+   "JavaScript": 9,
+   "HTML": 3
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

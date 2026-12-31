@@ -382,8 +382,8 @@
   }
  },
  "MoonshotAI/MoonEP": {
-  "commit_90d": 11,
-  "commit_7d": 2,
+  "commit_90d": 3,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -395,10 +395,10 @@
    "Python": 95,
    "Cuda": 5
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

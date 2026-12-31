@@ -144,11 +144,11 @@
   }
  },
  "TianZerL/Anime4KCPP": {
-  "commit_90d": 23,
-  "commit_7d": 8,
+  "commit_90d": 24,
+  "commit_7d": 1,
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-05-10",
-  "rel_days": 228,
+  "rel_days": 235,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -163,10 +163,10 @@
    "C": 6,
    "Cuda": 6
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -751,8 +751,8 @@
   }
  },
  "huisezhiyin/sdd-riper": {
-  "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_90d": 2,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -763,10 +763,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4338,11 +4338,11 @@
    "CSS": 2,
    "Python": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
    "commit": "20261108",
    "release": "20261108",
-   "security": "20261201",
+   "security": "20261231",
    "contrib": "20261101",
    "lang": "20261101"
   }
@@ -5354,6 +5354,29 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "aijacob/forgetmeknot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 92,
+   "CSS": 5,
+   "C": 2,
+   "Python": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

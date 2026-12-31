@@ -344,11 +344,11 @@
   }
  },
  "NeoLabHQ/context-engineering-kit": {
-  "commit_90d": 12,
+  "commit_90d": 14,
   "commit_7d": 2,
   "rel_ver": "v3.10.2",
   "rel_pub": "2026-12-12",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -363,10 +363,10 @@
    "Shell": 9,
    "Python": 7
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -399,12 +399,12 @@
   }
  },
  "csinva/imodels": {
-  "commit_90d": 153,
-  "commit_7d": 11,
+  "commit_90d": 131,
+  "commit_7d": 14,
   "rel_ver": "v3.0.4",
   "rel_pub": "2026-10-06",
-  "rel_days": 79,
-  "rel_n90": 3,
+  "rel_days": 86,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -419,10 +419,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6937,6 +6937,31 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "eddmann/strava-mcp": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-05-20",
+  "rel_days": 225,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "Makefile": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

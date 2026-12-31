@@ -5298,13 +5298,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261231"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "gorkemio/siper": {
   "rel_ver": null,
@@ -5903,12 +5906,12 @@
   }
  },
  "thom-heinrich/piratecontextprotocol": {
-  "commit_90d": 11,
-  "commit_7d": 11,
-  "rel_ver": "v0.5.8",
-  "rel_pub": "2026-12-22",
+  "commit_90d": 55,
+  "commit_7d": 41,
+  "rel_ver": "freebotter-v0.8.4",
+  "rel_pub": "2026-12-29",
   "rel_days": 2,
-  "rel_n90": 3,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5923,10 +5926,10 @@
    "HTML": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
@@ -6226,6 +6229,56 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "antinet-ai/gloamy": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Rust": 98,
+   "Shell": 1,
+   "Dockerfile": 0,
+   "Python": 0,
+   "C++": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "ohackercego/blacktex": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "TypeScript": 11,
+   "JavaScript": 2,
+   "MDX": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

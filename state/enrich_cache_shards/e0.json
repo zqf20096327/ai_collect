@@ -4067,9 +4067,9 @@
   }
  },
  "niuwoai/willdeep-cli": {
-  "rel_ver": "v0.170.0-rc1",
-  "rel_pub": "2026-11-30",
-  "rel_days": 1,
+  "rel_ver": "v0.206.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4085,9 +4085,9 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
@@ -5110,13 +5110,16 @@
    "Rust": 1,
    "Shell": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261213",
    "security": "20261213",
    "contrib": "20261213",
-   "lang": "20261213"
-  }
+   "lang": "20261213",
+   "commit": "20261231"
+  },
+  "commit_90d": 1600,
+  "commit_7d": 22
  },
  "firefly1office/whale-memory": {
   "rel_ver": "core-v0.41.0",
@@ -5534,6 +5537,47 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "sabrinaaquino/gondola": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 85,
+   "CSS": 15,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "zyYuc/maya-strix-halo-dual-7900xt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 61,
+   "Shell": 39
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

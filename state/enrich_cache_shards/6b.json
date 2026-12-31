@@ -52,12 +52,12 @@
   }
  },
  "tmc/langchaingo": {
-  "commit_7d": 7,
-  "commit_90d": 168,
-  "rel_ver": "v0.1.18",
-  "rel_pub": "2026-12-14",
-  "rel_days": 8,
-  "rel_n90": 4,
+  "commit_7d": 28,
+  "commit_90d": 201,
+  "rel_ver": "v0.1.22",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 5,
@@ -76,10 +76,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3967,16 +3967,16 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261229",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 163,
-  "commit_7d": 38
+  "commit_90d": 350,
+  "commit_7d": 52
  },
  "clemense/ai-bestpapers": {
   "rel_ver": null,

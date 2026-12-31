@@ -368,11 +368,11 @@
   }
  },
  "pulseaiclub/phi": {
-  "commit_90d": 584,
-  "commit_7d": 16,
+  "commit_90d": 513,
+  "commit_7d": 7,
   "rel_ver": "v0.30.7",
   "rel_pub": "2026-12-21",
-  "rel_days": 2,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -391,10 +391,10 @@
    "Shell": 1,
    "Go Template": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -681,11 +681,11 @@
   }
  },
  "opensec-git/Pi-Bolt": {
-  "commit_90d": 11574,
-  "commit_7d": 1644,
-  "rel_ver": "pi-bolt-v1.6.0",
-  "rel_pub": "2026-12-21",
-  "rel_days": 3,
+  "commit_90d": 12229,
+  "commit_7d": 271,
+  "rel_ver": "pi-bolt-v1.7.4",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -703,10 +703,10 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261222",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1421,13 +1421,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261231"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "The-Swarm-Corporation/swarms-examples": {
   "rel_ver": null,
@@ -1485,16 +1488,16 @@
   "sec_ids": [],
   "contrib_n": 6,
   "lang": {},
-  "enriched_at": "20261201",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "release": "20261201",
+   "release": "20261231",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261201"
+   "commit": "20261231"
   },
-  "commit_90d": 125,
-  "commit_7d": 2
+  "commit_90d": 118,
+  "commit_7d": 16
  },
  "mindspore-ai/hyper-parallel": {
   "rel_ver": "v1.1.0",
@@ -6051,6 +6054,77 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "Wavefront-Labs/skills-library": {
+  "rel_ver": "embeddings-2026-11-17",
+  "rel_pub": "2026-11-17",
+  "rel_days": 44,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "MQIMQ/pixel-mv-studio": {
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 95,
+   "Python": 5
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "mehmeteminyayla/imagewarden": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

@@ -197,12 +197,12 @@
   }
  },
  "data-infra/cube-studio": {
-  "commit_90d": 12,
-  "commit_7d": 1,
-  "rel_ver": "v2026.09.01",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "commit_90d": 17,
+  "commit_7d": 5,
+  "rel_ver": "v2026.11.01",
+  "rel_pub": "2026-12-31",
+  "rel_days": 0,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -217,10 +217,10 @@
    "HTML": 3,
    "Less": 3
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -367,8 +367,8 @@
   }
  },
  "Tencent-Hunyuan/HunyuanWorld-Mirror": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 3,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -382,10 +382,10 @@
    "C++": 8,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

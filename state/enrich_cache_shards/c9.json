@@ -4234,11 +4234,11 @@
   }
  },
  "stfc/qiskit-machine-learning": {
-  "commit_90d": 9,
-  "commit_7d": 1,
+  "commit_90d": 16,
+  "commit_7d": 7,
   "rel_ver": "0.9.1",
   "rel_pub": "2026-08-19",
-  "rel_days": 107,
+  "rel_days": 134,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4252,10 +4252,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261229",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261229",
    "contrib": "20261030",
    "lang": "20261030"
@@ -5851,6 +5851,50 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "ndpvt-web/capy-video-gen-skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "amshivang/swoop-android": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 95,
+   "Swift": 5,
+   "Shell": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

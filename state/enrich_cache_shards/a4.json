@@ -60,12 +60,12 @@
   }
  },
  "alan-ai/alan-sdk-web": {
-  "commit_7d": 2,
-  "commit_90d": 4,
-  "rel_ver": "v.1.8.145",
-  "rel_pub": "2026-10-30",
+  "commit_7d": 1,
+  "commit_90d": 3,
+  "rel_ver": "v.1.8.146",
+  "rel_pub": "2026-12-30",
   "rel_days": 1,
-  "rel_n90": 4,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -74,10 +74,10 @@
   "sec_ids": [],
   "contrib_n": 8,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -114,12 +114,12 @@
   }
  },
  "skrub-data/skrub": {
-  "commit_7d": 3,
-  "commit_90d": 117,
+  "commit_7d": 2,
+  "commit_90d": 102,
   "rel_ver": "0.12.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 28,
-  "rel_n90": 2,
+  "rel_days": 37,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -134,10 +134,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5952,10 +5952,10 @@
   }
  },
  "zyycn/codex-proxy-rs": {
-  "commit_90d": 1263,
-  "commit_7d": 126,
-  "rel_ver": "v3.69.0-rc.2",
-  "rel_pub": "2026-12-23",
+  "commit_90d": 1353,
+  "commit_7d": 166,
+  "rel_ver": "v3.70.1-rc.4",
+  "rel_pub": "2026-12-30",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -5972,10 +5972,10 @@
    "PLpgSQL": 0,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
@@ -6128,6 +6128,29 @@
    "security": "20261228",
    "contrib": "20261228",
    "lang": "20261228"
+  }
+ },
+ "Muennighoff/vilio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 57,
+   "Jupyter Notebook": 40,
+   "Cuda": 1,
+   "Shell": 1,
+   "C++": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

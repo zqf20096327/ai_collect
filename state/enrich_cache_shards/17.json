@@ -256,11 +256,11 @@
   }
  },
  "Ceyron/machine-learning-and-simulation": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v0.0.1",
   "rel_pub": "2024-07-22",
-  "rel_days": 817,
+  "rel_days": 892,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -275,10 +275,10 @@
    "Julia": 0,
    "C": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -372,10 +372,10 @@
  },
  "SimonZeng7108/efficientsam3": {
   "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_7d": 2,
   "rel_ver": "v0.4.0-efficientsam3ft-20260611",
   "rel_pub": "2026-06-11",
-  "rel_days": 128,
+  "rel_days": 203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -389,10 +389,10 @@
    "Python": 6,
    "Shell": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -913,12 +913,12 @@
   }
  },
  "devwhodevs/engraph": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v1.7.2",
-  "rel_pub": "2026-05-27",
-  "rel_days": 144,
-  "rel_n90": 0,
+  "commit_90d": 9,
+  "commit_7d": 9,
+  "rel_ver": "v1.7.4",
+  "rel_pub": "2026-12-29",
+  "rel_days": 2,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -929,10 +929,10 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5653,6 +5653,83 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "paipiange2/easygame": {
+  "commit_90d": 20,
+  "commit_7d": 20,
+  "rel_ver": "v2.2.2",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 66,
+   "HTML": 29,
+   "PowerShell": 3,
+   "Shell": 2,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "commit": "20261231",
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "MoYan1638/love-companion": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "CoolThingsInc/intersection": {
+  "rel_ver": "v0.6.6",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 70,
+   "Go": 15,
+   "Shell": 5,
+   "PowerShell": 5,
+   "CSS": 4
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

@@ -252,11 +252,11 @@
   }
  },
  "microsoft/Olive": {
-  "commit_7d": 4,
-  "commit_90d": 76,
+  "commit_7d": 0,
+  "commit_90d": 49,
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-06-09",
-  "rel_days": 158,
+  "rel_days": 205,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -272,21 +272,21 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "iver56/audiomentations": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 6,
   "rel_ver": "v0.43.1",
   "rel_pub": "2025-09-13",
-  "rel_days": 457,
+  "rel_days": 474,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -299,10 +299,10 @@
    "Python": 100,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -369,11 +369,11 @@
   }
  },
  "langchain-ai/openevals": {
-  "commit_7d": 0,
+  "commit_7d": 3,
   "commit_90d": 95,
   "rel_ver": "openevals==0.2.6",
   "rel_pub": "2026-12-06",
-  "rel_days": 17,
+  "rel_days": 25,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -388,10 +388,10 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6353,6 +6353,25 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "ChenHongruixuan/KPCAMNet": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

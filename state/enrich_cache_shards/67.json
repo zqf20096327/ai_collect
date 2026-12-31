@@ -208,12 +208,12 @@
   }
  },
  "huggingface/datatrove": {
-  "commit_90d": 41,
-  "commit_7d": 9,
+  "commit_90d": 28,
+  "commit_7d": 0,
   "rel_ver": "v0.11.0",
   "rel_pub": "2026-12-10",
-  "rel_days": 2,
-  "rel_n90": 2,
+  "rel_days": 21,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -226,10 +226,10 @@
    "Rust": 2,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5863,6 +5863,60 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "dromeraarenas/iamule": {
+  "rel_ver": "v0.12.2-rc1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 8,
+  "rel_n90": 4,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 91,
+   "PowerShell": 4,
+   "Slint": 3,
+   "Shell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
+  }
+ },
+ "while-coder/sbot": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 8,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 59,
+   "Vue": 25,
+   "JavaScript": 8,
+   "CSS": 4,
+   "Python": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }

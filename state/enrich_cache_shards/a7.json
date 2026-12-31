@@ -1481,13 +1481,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261231",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261231"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "sleep2agi/agent-network": {
   "rel_ver": "commhub-server@v0.9.9",
@@ -5358,11 +5361,11 @@
   }
  },
  "vipshop/cache-dit": {
-  "commit_90d": 517,
-  "commit_7d": 22,
-  "rel_ver": "v1.5.11+cu13",
-  "rel_pub": "2026-12-22",
-  "rel_days": 2,
+  "commit_90d": 553,
+  "commit_7d": 39,
+  "rel_ver": "v1.5.14+cu13",
+  "rel_pub": "2026-12-30",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5377,10 +5380,10 @@
    "C++": 2,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"

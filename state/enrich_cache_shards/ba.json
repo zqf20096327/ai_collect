@@ -229,11 +229,11 @@
   }
  },
  "Toni-SM/skrl": {
-  "commit_90d": 46,
-  "commit_7d": 3,
+  "commit_90d": 50,
+  "commit_7d": 5,
   "rel_ver": "2.1.2",
   "rel_pub": "2026-11-15",
-  "rel_days": 39,
+  "rel_days": 46,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -245,10 +245,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261231",
   "dim_ts": {
-   "commit": "20261224",
-   "release": "20261224",
+   "commit": "20261231",
+   "release": "20261231",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5733,6 +5733,28 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "push-based/askesis": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 91,
+   "HTML": 4,
+   "CSS": 3,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261231",
+  "dim_ts": {
+   "release": "20261231",
+   "security": "20261231",
+   "contrib": "20261231",
+   "lang": "20261231"
   }
  }
 }
