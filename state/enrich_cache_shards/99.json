@@ -1,10 +1,10 @@
 {
  "browserbase/stagehand": {
-  "commit_7d": 13,
-  "commit_90d": 274,
+  "commit_7d": 0,
+  "commit_90d": 248,
   "rel_ver": "@browserbasehq/stagehand@3.7.5",
   "rel_pub": "2026-12-11",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Go": 7,
    "JavaScript": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,11 +56,11 @@
  },
  "TestSprite/testsprite-cli": {
   "commit_7d": 1,
-  "commit_90d": 111,
+  "commit_90d": 112,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
-  "rel_n90": 9,
+  "rel_days": 10,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -72,10 +72,10 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4508,11 +4508,11 @@
    "Astro": 3,
    "HTML": 3
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20270101",
   "dim_ts": {
    "commit": "20261221",
    "release": "20261221",
-   "security": "20261202",
+   "security": "20270101",
    "contrib": "20261102",
    "lang": "20261102"
   }

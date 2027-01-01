@@ -1,11 +1,11 @@
 {
  "storytold/artcraft": {
-  "commit_7d": 2,
-  "commit_90d": 82,
+  "commit_7d": 7,
+  "commit_90d": 80,
   "rel_ver": "artcraft-v0.41.1",
   "rel_pub": "2026-11-07",
-  "rel_days": 48,
-  "rel_n90": 2,
+  "rel_days": 55,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -59,12 +59,12 @@
   }
  },
  "pipecat-ai/pipecat": {
-  "commit_7d": 517,
-  "commit_90d": 4316,
+  "commit_7d": 2,
+  "commit_90d": 4122,
   "rel_ver": "v1.19.0",
   "rel_pub": "2026-12-18",
-  "rel_days": 7,
-  "rel_n90": 8,
+  "rel_days": 14,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 4,
@@ -84,10 +84,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5475,6 +5475,25 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "revolover00/revolover00": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

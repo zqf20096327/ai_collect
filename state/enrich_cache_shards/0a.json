@@ -26,11 +26,11 @@
   }
  },
  "huggingface/pytorch-image-models": {
-  "commit_7d": 13,
-  "commit_90d": 239,
+  "commit_7d": 54,
+  "commit_90d": 277,
   "rel_ver": "v1.0.32",
   "rel_pub": "2026-12-08",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -44,10 +44,10 @@
    "MDX": 13,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -231,10 +231,10 @@
   }
  },
  "1186258278/OpenClawChineseTranslation": {
-  "commit_7d": 7,
-  "commit_90d": 56,
-  "rel_ver": "v2026.12.19-zh.1",
-  "rel_pub": "2026-12-24",
+  "commit_7d": 3,
+  "commit_90d": 55,
+  "rel_ver": "v2026.12.24-zh.1",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 11,
   "rel_pre": false,
@@ -251,10 +251,10 @@
    "TypeScript": 11,
    "CSS": 9
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -377,10 +377,10 @@
  },
  "e2b-dev/code-interpreter": {
   "commit_7d": 0,
-  "commit_90d": 22,
+  "commit_90d": 21,
   "rel_ver": "@e2b/code-interpreter@2.7.1",
   "rel_pub": "2026-08-13",
-  "rel_days": 134,
+  "rel_days": 141,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -394,10 +394,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5975,6 +5975,48 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "wq2012/VoiceIdentityBook": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "thebasedcapital/ane-infer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 71,
+   "Objective-C": 24,
+   "Metal": 4,
+   "C": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

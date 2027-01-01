@@ -1,11 +1,11 @@
 {
  "langgenius/dify": {
-  "commit_7d": 418,
-  "commit_90d": 3085,
-  "rel_ver": "1.21.0",
-  "rel_pub": "2026-12-11",
-  "rel_days": 14,
-  "rel_n90": 4,
+  "commit_7d": 186,
+  "commit_90d": 3086,
+  "rel_ver": "1.21.1",
+  "rel_pub": "2026-12-25",
+  "rel_days": 7,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 22,
@@ -29,22 +29,22 @@
    "Go": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "volcano-sh/volcano": {
-  "commit_90d": 150,
-  "commit_7d": 14,
+  "commit_90d": 163,
+  "commit_7d": 20,
   "rel_ver": "v1.16.1",
   "rel_pub": "2026-11-26",
-  "rel_days": 29,
-  "rel_n90": 7,
+  "rel_days": 36,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -63,10 +63,10 @@
    "Dockerfile": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -103,12 +103,12 @@
   }
  },
  "yi1108/printfilm": {
-  "commit_90d": 203,
-  "commit_7d": 2,
+  "commit_90d": 179,
+  "commit_7d": 1,
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-10-15",
-  "rel_days": 57,
-  "rel_n90": 2,
+  "rel_days": 78,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -123,10 +123,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -389,11 +389,11 @@
   }
  },
  "thClaws/thClaws": {
-  "commit_90d": 55,
-  "commit_7d": 14,
-  "rel_ver": "v0.161.0",
-  "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "commit_90d": 58,
+  "commit_7d": 3,
+  "rel_ver": "v0.162.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -409,10 +409,10 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4850,10 +4850,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261231",
-   "security": "20261202",
+   "security": "20270101",
    "contrib": "20261202",
    "lang": "20261202",
    "commit": "20261231"
@@ -5908,6 +5908,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "AlicanKaya192/Phoenix": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 46,
+   "Rust": 35,
+   "C++": 10,
+   "C": 6,
+   "CSS": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

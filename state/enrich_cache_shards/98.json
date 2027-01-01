@@ -1,9 +1,9 @@
 {
  "ComposioHQ/composio": {
-  "commit_7d": 35,
-  "commit_90d": 1289,
-  "rel_ver": "@composio/cli@0.6.10-beta.658",
-  "rel_pub": "2026-12-23",
+  "commit_7d": 27,
+  "commit_90d": 1217,
+  "rel_ver": "@composio/cli@0.6.11-beta.668",
+  "rel_pub": "2026-12-30",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
@@ -20,10 +20,10 @@
    "JavaScript": 1,
    "Tape": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -146,9 +146,9 @@
   }
  },
  "civitai/civitai": {
-  "commit_90d": 10136,
-  "commit_7d": 363,
-  "rel_ver": "feed-go-v0.0.148",
+  "commit_90d": 10020,
+  "commit_7d": 155,
+  "rel_ver": "feed-go-v0.0.152",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -162,15 +162,15 @@
    "PLpgSQL": 1,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   },
-  "rel_pub": "2026-12-24",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false
@@ -4624,11 +4624,11 @@
   }
  },
  "apache/pinot": {
-  "commit_90d": 747,
-  "commit_7d": 54,
+  "commit_90d": 738,
+  "commit_7d": 36,
   "rel_ver": "release-1.6.1",
   "rel_pub": "2026-12-11",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4644,10 +4644,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261206",
    "contrib": "20261106",
    "lang": "20261106"

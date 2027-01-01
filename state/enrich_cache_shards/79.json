@@ -26,10 +26,10 @@
   }
  },
  "ClickHouse/ClickHouse": {
-  "commit_7d": 4619,
-  "commit_90d": 56350,
-  "rel_ver": "v26.12.6.9-stable",
-  "rel_pub": "2026-12-24",
+  "commit_7d": 2744,
+  "commit_90d": 58405,
+  "rel_ver": "v26.12.13.5-stable",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -54,10 +54,10 @@
    "Assembly": 5,
    "HTML": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -90,11 +90,11 @@
   }
  },
  "OpenMined/PySyft": {
-  "commit_7d": 5,
-  "commit_90d": 686,
+  "commit_7d": 0,
+  "commit_90d": 662,
   "rel_ver": "v0.10.2",
   "rel_pub": "2026-11-21",
-  "rel_days": 34,
+  "rel_days": 41,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -110,10 +110,10 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4881,16 +4881,16 @@
    "Metal": 1,
    "CMake": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261206",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106",
-   "commit": "20261202"
+   "commit": "20270101"
   },
-  "commit_90d": 3169,
-  "commit_7d": 50
+  "commit_90d": 2833,
+  "commit_7d": 34
  },
  "Abdoandqsnk/ai-manus": {
   "rel_ver": null,
@@ -6142,6 +6142,28 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "GeneralSubhra/openaunt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 78,
+   "JavaScript": 20,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

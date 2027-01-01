@@ -22,12 +22,12 @@
   }
  },
  "jeecgboot/jimureport": {
-  "commit_7d": 11,
-  "commit_90d": 28,
-  "rel_ver": "v2.5.6.1",
-  "rel_pub": "2026-11-03",
-  "rel_days": 52,
-  "rel_n90": 3,
+  "commit_7d": 2,
+  "commit_90d": 30,
+  "rel_ver": "v2.6.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 7,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -42,10 +42,10 @@
    "Java": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -159,8 +159,8 @@
   }
  },
  "WeThinkIn/AIGC-Interview-Book": {
-  "commit_7d": 6,
-  "commit_90d": 558,
+  "commit_7d": 12,
+  "commit_90d": 529,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -171,10 +171,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -207,11 +207,11 @@
   }
  },
  "NVIDIA/TransformerEngine": {
-  "commit_7d": 7,
-  "commit_90d": 313,
+  "commit_7d": 2,
+  "commit_90d": 286,
   "rel_ver": "v2.22.0",
   "rel_pub": "2026-12-18",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -227,10 +227,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -683,18 +683,18 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 17,
+  "sec_n": 19,
   "sec_worst": "critical",
-  "sec_last": "2026-12-01",
+  "sec_last": "2026-12-16",
   "sec_ids": [
+   "GHSA-6qcw-c6ph-2jjc(-,high)",
    "GHSA-54hx-q43p-hjqg(-,medium)",
    "GHSA-vhjg-47r9-54cc(-,high)",
    "GHSA-px9g-c699-59wp(-,medium)",
    "GHSA-xpjx-gxx9-ccq4(-,high)",
    "GHSA-gqph-wh78-rqmf(-,low)",
    "GHSA-wpc8-j462-f353(-,high)",
-   "GHSA-qhcg-982r-27rv(-,high)",
-   "GHSA-mcmh-5r28-4h9r(-,high)"
+   "GHSA-qhcg-982r-27rv(-,high)"
   ],
   "contrib_n": 40,
   "lang": {
@@ -704,11 +704,11 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261230",
+  "enriched_at": "20270101",
   "dim_ts": {
    "commit": "20261230",
    "release": "20261230",
-   "security": "20261202",
+   "security": "20270101",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -4007,11 +4007,11 @@
   }
  },
  "muaaz9329/cheap-ag": {
-  "commit_90d": 178,
-  "commit_7d": 3,
+  "commit_90d": 193,
+  "commit_7d": 0,
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-11-22",
-  "rel_days": 10,
+  "rel_days": 40,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -4026,10 +4026,10 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102"
@@ -5423,13 +5423,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261208",
    "security": "20261208",
    "contrib": "20261208",
-   "lang": "20261208"
-  }
+   "lang": "20261208",
+   "commit": "20270101"
+  },
+  "commit_90d": 18,
+  "commit_7d": 0
  },
  "jitOffice/MedDoc": {
   "rel_ver": null,

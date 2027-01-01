@@ -1,6 +1,6 @@
 {
  "f/prompts.chat": {
-  "commit_7d": 0,
+  "commit_7d": 1,
   "commit_90d": 3211,
   "rel_ver": null,
   "rel_none": true,
@@ -16,20 +16,20 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ggml-org/llama.cpp": {
-  "commit_7d": 259,
-  "commit_90d": 2516,
-  "rel_ver": "b13708",
-  "rel_pub": "2026-12-25",
+  "commit_7d": 171,
+  "commit_90d": 2508,
+  "rel_ver": "b13877",
+  "rel_pub": "2027-01-01",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -55,10 +55,10 @@
    "Cuda": 5,
    "TypeScript": 4
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5490,6 +5490,28 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "cagridursun/softwaremanifesto": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 96,
+   "CSS": 4,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

@@ -1,12 +1,12 @@
 {
  "siyuan-note/siyuan": {
-  "commit_7d": 204,
-  "commit_90d": 4310,
-  "rel_ver": "v3.9.1",
-  "rel_pub": "2026-12-24",
+  "commit_7d": 0,
+  "commit_90d": 3944,
+  "rel_ver": "v3.9.2-alpha.5",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
@@ -29,23 +29,23 @@
    "SCSS": 1,
    "C++": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "rocketride-org/rocketride-server": {
-  "commit_7d": 81,
-  "commit_90d": 394,
-  "rel_ver": "vscode-v1.7.0",
-  "rel_pub": "2026-12-11",
-  "rel_days": 14,
+  "commit_7d": 62,
+  "commit_90d": 432,
+  "rel_ver": "vscode-v2.0.0-prerelease",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 1,
   "sec_worst": "critical",
@@ -61,10 +61,10 @@
    "JavaScript": 3,
    "C": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -7069,6 +7069,26 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "lebatt1212/naib-hassaniya-tts": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 64,
+   "Python": 36
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

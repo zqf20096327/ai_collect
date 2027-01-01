@@ -1,11 +1,11 @@
 {
  "agentscope-ai/agentscope": {
-  "commit_7d": 43,
-  "commit_90d": 726,
+  "commit_7d": 83,
+  "commit_90d": 764,
   "rel_ver": "v2.0.13",
   "rel_pub": "2026-12-08",
-  "rel_days": 17,
-  "rel_n90": 5,
+  "rel_days": 24,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -18,10 +18,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -576,12 +576,12 @@
   }
  },
  "AndraxDev/speak-gpt": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": "v4.39",
   "rel_pub": "2026-07-19",
-  "rel_days": 121,
-  "rel_n90": 1,
+  "rel_days": 166,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -594,10 +594,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2429,16 +2429,16 @@
    "Python": 1,
    "GDScript": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261202"
+   "commit": "20270101"
   },
-  "commit_90d": 528,
-  "commit_7d": 52
+  "commit_90d": 746,
+  "commit_7d": 7
  },
  "lee-to/ai-tester": {
   "rel_ver": "v1.3.0",
@@ -5774,6 +5774,25 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "fourson/Deblurring-Low-Light-Images-with-Events": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

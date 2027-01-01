@@ -1,11 +1,11 @@
 {
  "milvus-io/milvus": {
-  "commit_7d": 129,
-  "commit_90d": 1015,
+  "commit_7d": 166,
+  "commit_90d": 1160,
   "rel_ver": "v3.0.8",
   "rel_pub": "2026-12-16",
-  "rel_days": 9,
-  "rel_n90": 11,
+  "rel_days": 16,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 11,
@@ -29,18 +29,18 @@
    "Shell": 0,
    "Groovy": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ahujasid/mcp-for-blender": {
-  "commit_7d": 4,
-  "commit_90d": 112,
+  "commit_7d": 2,
+  "commit_90d": 104,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -55,10 +55,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -177,11 +177,11 @@
   }
  },
  "RediSearch/RediSearch": {
-  "commit_90d": 667,
-  "commit_7d": 48,
+  "commit_90d": 662,
+  "commit_7d": 43,
   "rel_ver": "v2.10.31",
   "rel_pub": "2026-06-17",
-  "rel_days": 191,
+  "rel_days": 198,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -199,10 +199,10 @@
    "C++": 8,
    "Shell": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -581,8 +581,8 @@
   }
  },
  "Niketkumardheeryan/ML-CaPsule": {
-  "commit_90d": 157,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -597,10 +597,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6013,13 +6013,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261210",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20270101"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "zou-handy/threads-cli": {
   "rel_ver": "v0.1.0",
@@ -6777,6 +6780,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "Rosynb666/Baton": {
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 57,
+   "TypeScript": 29,
+   "CSS": 6,
+   "JavaScript": 5,
+   "Python": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

@@ -1,9 +1,9 @@
 {
  "unslothai/unsloth": {
-  "commit_7d": 1505,
-  "commit_90d": 12271,
-  "rel_ver": "v0.1.942-beta",
-  "rel_pub": "2026-12-24",
+  "commit_7d": 2914,
+  "commit_90d": 14586,
+  "rel_ver": "v0.1.945-beta",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -20,21 +20,21 @@
    "Shell": 2,
    "Rust": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "can1357/oh-my-pi": {
-  "commit_7d": 1657,
-  "commit_90d": 26603,
-  "rel_ver": "v19.8.14",
-  "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "commit_7d": 1128,
+  "commit_90d": 25851,
+  "rel_ver": "v19.9.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "Nix": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -111,12 +111,12 @@
   }
  },
  "vllm-project/semantic-router": {
-  "commit_90d": 1995,
-  "commit_7d": 194,
+  "commit_90d": 2171,
+  "commit_7d": 320,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 23,
-  "rel_n90": 2,
+  "rel_days": 30,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -133,10 +133,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5345,12 +5345,12 @@
   }
  },
  "Luofeng-Cloud/WeChat-AI-AutoReply": {
-  "commit_90d": 21,
-  "commit_7d": 2,
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-12-01",
-  "rel_days": 1,
-  "rel_n90": 10,
+  "commit_90d": 23,
+  "commit_7d": 0,
+  "rel_ver": "v2.0.4",
+  "rel_pub": "2026-12-20",
+  "rel_days": 12,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5362,10 +5362,10 @@
    "Python": 91,
    "HTML": 9
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
@@ -5972,6 +5972,27 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "yStaruck/orkazen": {
+  "rel_ver": "v0.10.0-beta.1",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

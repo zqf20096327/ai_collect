@@ -1,10 +1,10 @@
 {
  "heygen-com/hyperframes": {
-  "commit_7d": 386,
-  "commit_90d": 4901,
-  "rel_ver": "v0.10.70",
-  "rel_pub": "2026-12-25",
-  "rel_days": 0,
+  "commit_7d": 451,
+  "commit_90d": 4990,
+  "rel_ver": "v0.10.85",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -55,10 +55,10 @@
   }
  },
  "jundot/omlx": {
-  "commit_7d": 187,
-  "commit_90d": 1668,
-  "rel_ver": "v0.8.9",
-  "rel_pub": "2026-12-23",
+  "commit_7d": 217,
+  "commit_90d": 1707,
+  "rel_ver": "v0.8.10.dev2",
+  "rel_pub": "2026-12-30",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -75,10 +75,10 @@
    "C++": 3,
    "JavaScript": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -230,11 +230,11 @@
  },
  "dotnet/spark": {
   "commit_7d": 1,
-  "commit_90d": 27,
+  "commit_90d": 5,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-10-13",
-  "rel_days": 29,
-  "rel_n90": 2,
+  "rel_days": 80,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -249,10 +249,10 @@
    "Shell": 4,
    "Python": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5666,6 +5666,25 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "mnfst/llm-shutdowns": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

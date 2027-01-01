@@ -28,11 +28,11 @@
   }
  },
  "modelscope/ms-swift": {
-  "commit_7d": 46,
-  "commit_90d": 248,
+  "commit_7d": 18,
+  "commit_90d": 247,
   "rel_ver": "v4.6.2",
   "rel_pub": "2026-12-07",
-  "rel_days": 18,
+  "rel_days": 25,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -107,11 +107,11 @@
   }
  },
  "kucherenko/jscpd": {
-  "commit_90d": 633,
-  "commit_7d": 54,
-  "rel_ver": "v5.4.4",
-  "rel_pub": "2026-12-17",
-  "rel_days": 8,
+  "commit_90d": 663,
+  "commit_7d": 126,
+  "rel_ver": "v5.5.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 4,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -127,10 +127,10 @@
    "TypeScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4928,13 +4928,16 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20270101",
    "security": "20261121",
    "contrib": "20261121",
-   "lang": "20261121"
-  }
+   "lang": "20261121",
+   "commit": "20270101"
+  },
+  "commit_90d": 54,
+  "commit_7d": 0
  },
  "yomislight/7-day-stock-paper-trading": {
   "rel_ver": null,
@@ -6125,6 +6128,27 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "Stason1985/prompt-compressor": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 39,
+   "JavaScript": 37,
+   "Shell": 25
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

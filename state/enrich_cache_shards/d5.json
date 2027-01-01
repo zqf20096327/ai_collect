@@ -54,11 +54,11 @@
   }
  },
  "agentscope-ai/QwenPaw": {
-  "commit_7d": 43,
-  "commit_90d": 477,
-  "rel_ver": "v2.3.1",
-  "rel_pub": "2026-12-15",
-  "rel_days": 10,
+  "commit_7d": 9,
+  "commit_90d": 462,
+  "rel_ver": "v2.3.1.post1",
+  "rel_pub": "2026-12-25",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -74,10 +74,10 @@
    "Rust": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -214,11 +214,11 @@
   }
  },
  "lessweb/deepcode-cli": {
-  "commit_90d": 234,
-  "commit_7d": 36,
-  "rel_ver": "v0.7.2",
-  "rel_pub": "2026-12-18",
-  "rel_days": 7,
+  "commit_90d": 242,
+  "commit_7d": 18,
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 4,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -234,10 +234,10 @@
    "CSS": 2,
    "Python": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5741,6 +5741,80 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "yyexee/zidonghua-shentou": {
+  "commit_90d": 6,
+  "commit_7d": 5,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 8,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "Jinja": 0,
+   "JavaScript": 0,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "afernandesvigo/UxIASec": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 86,
+   "JavaScript": 7,
+   "HTML": 4,
+   "CSS": 2,
+   "TeX": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "senyixin/epd-quota-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 81,
+   "HTML": 19,
+   "Batchfile": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

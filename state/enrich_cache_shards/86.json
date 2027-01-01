@@ -1,10 +1,10 @@
 {
  "photoprism/photoprism": {
-  "commit_7d": 57,
-  "commit_90d": 1938,
+  "commit_7d": 44,
+  "commit_90d": 1639,
   "rel_ver": "261223-0b3d1d45a",
   "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -20,23 +20,23 @@
    "CSS": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "charmbracelet/crush": {
-  "commit_7d": 219,
-  "commit_90d": 1133,
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "commit_7d": 69,
+  "commit_90d": 1170,
+  "rel_ver": "nightly",
+  "rel_pub": "2027-01-01",
+  "rel_days": 0,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1108,8 +1108,8 @@
   }
  },
  "IgorAherne/StableProjectorz": {
-  "commit_7d": 0,
-  "commit_90d": 14,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1124,10 +1124,10 @@
    "Python": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6212,6 +6212,43 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "Whaocaii/ai-game-skills": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 88,
+   "JavaScript": 12
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "ruletascasiteveo1-bot/xiaomi-robotics-2-embodied-ai-developer-billing-guide.md": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

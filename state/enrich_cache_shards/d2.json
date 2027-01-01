@@ -1,10 +1,10 @@
 {
  "gradio-app/gradio": {
   "commit_7d": 0,
-  "commit_90d": 75,
+  "commit_90d": 62,
   "rel_ver": "gradio@6.34.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -29,10 +29,10 @@
    "mdsvex": 2,
    "CSS": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1386,12 +1386,12 @@
   }
  },
  "ArtificialAnalysis/aa-agentperf-local": {
-  "commit_7d": 9,
-  "commit_90d": 45,
+  "commit_7d": 0,
+  "commit_90d": 23,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 0,
-  "rel_n90": 8,
+  "rel_days": 30,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1406,10 +1406,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -2077,10 +2077,10 @@
   }
  },
  "ikhsan3adi/gemini-web2api": {
-  "rel_ver": "v1.2.0",
-  "rel_pub": "2026-10-17",
-  "rel_days": 3,
-  "rel_n90": 3,
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 5,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2092,13 +2092,16 @@
    "Go": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20270101",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20270101"
+  },
+  "commit_90d": 51,
+  "commit_7d": 3
  },
  "plexyai/plura": {
   "rel_ver": null,
@@ -5816,8 +5819,8 @@
   }
  },
  "ErikBjare/are-copilots-local-yet": {
-  "commit_90d": 9,
-  "commit_7d": 9,
+  "commit_90d": 19,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5829,10 +5832,10 @@
    "Python": 97,
    "Makefile": 3
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
@@ -6398,6 +6401,25 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "mshojaei77/PocketRAG": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

@@ -1,11 +1,11 @@
 {
  "nautechsystems/nautilus_trader": {
-  "commit_7d": 217,
-  "commit_90d": 1826,
-  "rel_ver": "v2.0.0rc11",
-  "rel_pub": "2026-12-14",
-  "rel_days": 11,
-  "rel_n90": 6,
+  "commit_7d": 270,
+  "commit_90d": 1955,
+  "rel_ver": "v2.0.0rc12",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
+  "rel_n90": 7,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -20,21 +20,21 @@
    "Makefile": 0,
    "Cap'n Proto": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "stefan-jansen/machine-learning-for-trading": {
-  "commit_7d": 3,
+  "commit_7d": 6,
   "commit_90d": 85,
   "rel_ver": "v3.1.0-artifacts",
   "rel_pub": "2026-09-20",
-  "rel_days": 96,
+  "rel_days": 103,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -90,11 +90,11 @@
   }
  },
  "KunAgent/Kun": {
-  "commit_7d": 27,
-  "commit_90d": 1638,
-  "rel_ver": "v0.4.11",
-  "rel_pub": "2026-12-19",
-  "rel_days": 6,
+  "commit_7d": 6,
+  "commit_90d": 1245,
+  "rel_ver": "v0.4.12",
+  "rel_pub": "2026-12-28",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -110,10 +110,10 @@
    "Python": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6279,6 +6279,26 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "tokencanopy/price": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 95,
+   "HTML": 5
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

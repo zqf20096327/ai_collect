@@ -133,7 +133,7 @@
  },
  "langchain-ai/chat-langchain": {
   "commit_90d": 162,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -148,10 +148,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -267,11 +267,11 @@
   }
  },
  "oracle-devrel/oracle-ai-developer-hub": {
-  "commit_90d": 81,
+  "commit_90d": 148,
   "commit_7d": 4,
   "rel_ver": "OCW24",
   "rel_pub": "2024-11-19",
-  "rel_days": 766,
+  "rel_days": 773,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -287,10 +287,10 @@
    "Go": 3,
    "JavaScript": 3
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3516,13 +3516,16 @@
    "Dockerfile": 2,
    "Shell": 1
   },
-  "enriched_at": "20261024",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261024",
    "security": "20261024",
    "contrib": "20261024",
-   "lang": "20261024"
-  }
+   "lang": "20261024",
+   "commit": "20270101"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "Ai-Reign/Rein-Ai": {
   "rel_ver": "v1.1.0",
@@ -5342,13 +5345,13 @@
   }
  },
  "tencentmusic/jugg": {
-  "commit_90d": 411,
-  "commit_7d": 14,
-  "rel_ver": "3.6.10",
-  "rel_pub": "2026-12-02",
-  "rel_days": 0,
-  "rel_n90": 12,
-  "rel_pre": false,
+  "commit_90d": 432,
+  "commit_7d": 19,
+  "rel_ver": "dev-latest",
+  "rel_pub": "2026-09-04",
+  "rel_days": 119,
+  "rel_n90": 11,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -5362,10 +5365,10 @@
    "Python": 1,
    "HTML": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"

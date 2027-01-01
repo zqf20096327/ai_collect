@@ -57,12 +57,12 @@
   }
  },
  "google/adk-python": {
-  "commit_7d": 64,
-  "commit_90d": 1280,
+  "commit_7d": 39,
+  "commit_90d": 1192,
   "rel_ver": "v1.40.0",
   "rel_pub": "2026-12-18",
-  "rel_days": 7,
-  "rel_n90": 12,
+  "rel_days": 14,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -77,21 +77,21 @@
    "JavaScript": 0,
    "HCL": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "iii-hq/iii": {
-  "commit_7d": 20,
-  "commit_90d": 269,
-  "rel_ver": "iii-alpha/v0.28.1-alpha.3",
-  "rel_pub": "2026-12-25",
-  "rel_days": 0,
+  "commit_7d": 21,
+  "commit_90d": 264,
+  "rel_ver": "iii/v0.29.0-rc.3",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -107,10 +107,10 @@
    "Go": 2,
    "CSS": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -281,7 +281,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.2.4",
   "rel_pub": "2024-04-20",
-  "rel_days": 979,
+  "rel_days": 986,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -296,10 +296,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

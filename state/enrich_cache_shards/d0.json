@@ -1,10 +1,10 @@
 {
  "openai/codex-security": {
-  "commit_7d": 355,
-  "commit_90d": 2764,
+  "commit_7d": 173,
+  "commit_90d": 2877,
   "rel_ver": "npm-v0.17.0",
   "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Rust": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -52,13 +52,13 @@
   }
  },
  "Giskard-AI/giskard-oss": {
-  "commit_90d": 124,
-  "commit_7d": 22,
-  "rel_ver": "giskard-scan/v1.1.0",
-  "rel_pub": "2026-12-21",
-  "rel_days": 4,
+  "commit_90d": 111,
+  "commit_7d": 1,
+  "rel_ver": "v3.1.0b1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 4,
   "sec_worst": "high",
@@ -75,10 +75,10 @@
    "Jinja": 4,
    "Makefile": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5514,6 +5514,44 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "Blackwellboy/Ling-3.3-Uncensored-TP1-Vector-Zero": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "riccont/crai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

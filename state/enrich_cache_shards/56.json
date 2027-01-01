@@ -80,10 +80,10 @@
   }
  },
  "logancyang/obsidian-copilot": {
-  "commit_7d": 13,
-  "commit_90d": 596,
-  "rel_ver": "4.2.1-canary.4867",
-  "rel_pub": "2026-12-21",
+  "commit_7d": 29,
+  "commit_90d": 558,
+  "rel_ver": "4.2.1-canary.4953",
+  "rel_pub": "2026-12-28",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": true,
@@ -99,21 +99,21 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "WenyuChiou/awesome-agentic-ai-zh": {
-  "commit_7d": 215,
-  "commit_90d": 568,
-  "rel_ver": "v2026.12.24",
-  "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "commit_7d": 225,
+  "commit_90d": 757,
+  "rel_ver": "v2027.01.01",
+  "rel_pub": "2027-01-01",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -128,10 +128,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -232,12 +232,12 @@
   }
  },
  "ngxson/wllama": {
-  "commit_7d": 0,
-  "commit_90d": 76,
+  "commit_7d": 1,
+  "commit_90d": 75,
   "rel_ver": "4.1.0",
   "rel_pub": "2026-12-16",
-  "rel_days": 9,
-  "rel_n90": 4,
+  "rel_days": 16,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -252,10 +252,10 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5472,13 +5472,16 @@
    "Python": 3,
    "CSS": 0
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261231",
    "security": "20261231",
    "contrib": "20261231",
-   "lang": "20261231"
-  }
+   "lang": "20261231",
+   "commit": "20270101"
+  },
+  "commit_90d": 467,
+  "commit_7d": 166
  },
  "ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4": {
   "rel_ver": null,

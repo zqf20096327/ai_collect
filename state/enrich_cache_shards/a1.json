@@ -5690,5 +5690,28 @@
    "contrib": "20261230",
    "lang": "20261230"
   }
+ },
+ "fantacola/Agentarium": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "JavaScript": 24,
+   "CSS": 6,
+   "HTML": 3,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
  }
 }

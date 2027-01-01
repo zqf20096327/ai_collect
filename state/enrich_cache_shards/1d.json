@@ -1,11 +1,11 @@
 {
  "AlexsJones/llmfit": {
-  "commit_7d": 48,
-  "commit_90d": 333,
-  "rel_ver": "v1.1.27",
-  "rel_pub": "2026-12-21",
-  "rel_days": 4,
-  "rel_n90": 11,
+  "commit_7d": 35,
+  "commit_90d": 364,
+  "rel_ver": "v1.1.28",
+  "rel_pub": "2026-12-27",
+  "rel_days": 5,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,20 +20,20 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "openai/openai-python": {
-  "commit_7d": 81,
-  "commit_90d": 468,
-  "rel_ver": "v3.76.1",
-  "rel_pub": "2026-12-23",
+  "commit_7d": 10,
+  "commit_90d": 430,
+  "rel_ver": "v3.77.0",
+  "rel_pub": "2026-12-30",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -50,10 +50,10 @@
    "Dockerfile": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -138,13 +138,13 @@
   }
  },
  "agentscope-ai/agentscope-java": {
-  "commit_7d": 26,
-  "commit_90d": 492,
-  "rel_ver": "v2.1.0-beta2",
-  "rel_pub": "2026-12-07",
-  "rel_days": 18,
-  "rel_n90": 4,
-  "rel_pre": false,
+  "commit_7d": 28,
+  "commit_90d": 499,
+  "rel_ver": "v1.1.0-RC3",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -158,10 +158,10 @@
    "Python": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -255,7 +255,7 @@
  },
  "lihanghang/NLP-Knowledge-Graph": {
   "commit_7d": 0,
-  "commit_90d": 22,
+  "commit_90d": 14,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -270,10 +270,10 @@
    "Fluent": 2,
    "Python": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4874,16 +4874,16 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
-   "commit": "20261129"
+   "commit": "20270101"
   },
-  "commit_90d": 658,
-  "commit_7d": 83
+  "commit_90d": 732,
+  "commit_7d": 30
  },
  "blatterjils-sketch/coregold-usdt-vcc-shopify-store-apps-plugins-billing-guide": {
   "rel_ver": null,
@@ -5654,13 +5654,16 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261228",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261228",
    "security": "20261228",
    "contrib": "20261228",
-   "lang": "20261228"
-  }
+   "lang": "20261228",
+   "commit": "20270101"
+  },
+  "commit_90d": 11686,
+  "commit_7d": 5657
  },
  "NikhilDasari6/expobot": {
   "rel_ver": "v1.3.0",
@@ -5834,6 +5837,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "Jarcem/SEAN": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 78,
+   "JavaScript": 12,
+   "Python": 4,
+   "HTML": 3,
+   "CSS": 3
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

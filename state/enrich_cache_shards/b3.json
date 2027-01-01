@@ -22,11 +22,11 @@
   }
  },
  "dotnet/machinelearning": {
-  "commit_7d": 3,
-  "commit_90d": 125,
+  "commit_7d": 0,
+  "commit_90d": 119,
   "rel_ver": "v6.0.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 44,
+  "rel_days": 51,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -42,10 +42,10 @@
    "PowerShell": 1,
    "CMake": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -105,10 +105,10 @@
   }
  },
  "mistralai/mistral-vibe": {
-  "commit_90d": 26,
-  "commit_7d": 5,
-  "rel_ver": "v3.2.9",
-  "rel_pub": "2026-12-23",
+  "commit_90d": 27,
+  "commit_7d": 1,
+  "rel_ver": "v3.2.10",
+  "rel_pub": "2026-12-30",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -125,10 +125,10 @@
    "Nix": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6081,6 +6081,48 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "ayder/ayder-cli": {
+  "rel_ver": "release-2.6.3",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "ABLingss/TideSvc": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

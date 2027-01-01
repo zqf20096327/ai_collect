@@ -138,8 +138,8 @@
   }
  },
  "mahseema/awesome-ai-tools": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 323,
+  "commit_7d": 322,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -148,10 +148,10 @@
   "sec_ids": [],
   "contrib_n": 194,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -181,11 +181,11 @@
   }
  },
  "microsoft/apm": {
-  "commit_90d": 19459,
-  "commit_7d": 1764,
-  "rel_ver": "v1.0.1",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "commit_90d": 20116,
+  "commit_7d": 272,
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -205,10 +205,10 @@
    "PowerShell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6237,6 +6237,28 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "Manthan-cpp/AEGIS-Nexconn": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 58,
+   "TypeScript": 32,
+   "CSS": 10,
+   "JavaScript": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

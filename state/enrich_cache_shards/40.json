@@ -1,10 +1,10 @@
 {
  "JuliusBrussee/caveman": {
-  "commit_7d": 1,
-  "commit_90d": 1306,
+  "commit_7d": 0,
+  "commit_90d": 1106,
   "rel_ver": "v5.1.0",
   "rel_pub": "2026-11-30",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "Python": 10,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "marimo-team/marimo": {
-  "commit_7d": 52,
-  "commit_90d": 974,
+  "commit_7d": 10,
+  "commit_90d": 938,
   "rel_ver": "0.26.1",
   "rel_pub": "2026-12-03",
-  "rel_days": 22,
-  "rel_n90": 4,
+  "rel_days": 29,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -53,10 +53,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -91,11 +91,11 @@
   }
  },
  "sktime/pytorch-forecasting": {
-  "commit_7d": 8,
-  "commit_90d": 43,
+  "commit_7d": 5,
+  "commit_90d": 45,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-06-24",
-  "rel_days": 184,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5999,6 +5999,27 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "KXL946/dsh-multi-model-council": {
+  "rel_ver": "v1.5.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 22,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

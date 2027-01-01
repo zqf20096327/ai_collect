@@ -26,10 +26,10 @@
   }
  },
  "iOfficeAI/OfficeCLI": {
-  "commit_7d": 6,
-  "commit_90d": 188,
-  "rel_ver": "v1.0.166",
-  "rel_pub": "2026-12-22",
+  "commit_7d": 31,
+  "commit_90d": 186,
+  "rel_ver": "v1.0.169",
+  "rel_pub": "2026-12-29",
   "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
@@ -46,10 +46,10 @@
    "Python": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -86,11 +86,11 @@
   }
  },
  "spring-projects/spring-ai": {
-  "commit_7d": 2,
-  "commit_90d": 316,
+  "commit_7d": 6,
+  "commit_90d": 288,
   "rel_ver": "v2.1.1",
   "rel_pub": "2026-12-17",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -106,10 +106,10 @@
    "ANTLR": 0,
    "CQL": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5314,6 +5314,23 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "GeneLoopAI/geneloop": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

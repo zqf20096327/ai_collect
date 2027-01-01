@@ -1,10 +1,10 @@
 {
  "bytedance/deer-flow": {
-  "commit_7d": 161,
-  "commit_90d": 2028,
+  "commit_7d": 169,
+  "commit_90d": 2014,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 51,
+  "rel_days": 58,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "serengil/deepface": {
-  "commit_7d": 3,
-  "commit_90d": 120,
+  "commit_7d": 5,
+  "commit_90d": 100,
   "rel_ver": "v0.0.106",
   "rel_pub": "2026-12-10",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -49,22 +49,22 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "alibaba/MNN": {
-  "commit_7d": 21,
-  "commit_90d": 221,
-  "rel_ver": "3.6.2",
-  "rel_pub": "2026-10-29",
-  "rel_days": 57,
-  "rel_n90": 1,
+  "commit_7d": 127,
+  "commit_90d": 343,
+  "rel_ver": "3.6.3",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -79,21 +79,21 @@
    "Kotlin": 2,
    "Assembly": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "paradedb/paradedb": {
-  "commit_7d": 35,
-  "commit_90d": 738,
-  "rel_ver": "v0.28.4",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "commit_7d": 34,
+  "commit_90d": 714,
+  "rel_ver": "v0.28.5",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -109,10 +109,10 @@
    "Nix": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4955,13 +4955,13 @@
   }
  },
  "JosssphZhou/poki": {
-  "commit_90d": 3100,
-  "commit_7d": 54,
-  "rel_ver": "ios-prealpha-latest",
-  "rel_pub": "2026-11-08",
-  "rel_days": 47,
+  "commit_90d": 3220,
+  "commit_7d": 120,
+  "rel_ver": "app-0.5.7",
+  "rel_pub": "2026-12-27",
+  "rel_days": 5,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4975,10 +4975,10 @@
    "Objective-C": 3,
    "TypeScript": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"

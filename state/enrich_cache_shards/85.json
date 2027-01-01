@@ -89,11 +89,11 @@
   }
  },
  "huggingface/tokenizers": {
-  "commit_7d": 6,
-  "commit_90d": 161,
+  "commit_7d": 2,
+  "commit_90d": 163,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -109,22 +109,22 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "miurla/morphic": {
-  "commit_7d": 5,
-  "commit_90d": 79,
-  "rel_ver": "v1.12.0",
-  "rel_pub": "2026-12-19",
-  "rel_days": 6,
-  "rel_n90": 5,
+  "commit_7d": 23,
+  "commit_90d": 100,
+  "rel_ver": "v1.12.1",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -139,10 +139,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -306,7 +306,7 @@
   "commit_90d": 1,
   "rel_ver": "v3.12.3",
   "rel_pub": "2026-08-29",
-  "rel_days": 118,
+  "rel_days": 125,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -320,10 +320,10 @@
    "Batchfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5806,6 +5806,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "2974620366kevin-cpu/NekoCanvas": {
+  "rel_ver": "v2.7.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 79,
+   "JavaScript": 17,
+   "PowerShell": 1,
+   "CSS": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

@@ -27,12 +27,12 @@
   }
  },
  "altic-dev/FluidVoice": {
-  "commit_7d": 35,
-  "commit_90d": 283,
-  "rel_ver": "v1.6.15",
-  "rel_pub": "2026-12-16",
-  "rel_days": 9,
-  "rel_n90": 9,
+  "commit_7d": 25,
+  "commit_90d": 296,
+  "rel_ver": "v1.6.16",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -47,21 +47,21 @@
    "C": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "OpenWhispr/openwhispr": {
-  "commit_7d": 75,
-  "commit_90d": 1049,
+  "commit_7d": 31,
+  "commit_90d": 1030,
   "rel_ver": "v1.12.8",
   "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -77,10 +77,10 @@
    "C": 1,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -117,7 +117,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.0.3",
   "rel_pub": "2026-09-15",
-  "rel_days": 101,
+  "rel_days": 108,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -133,10 +133,10 @@
    "JavaScript": 4,
    "Jinja": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4798,12 +4798,12 @@
   }
  },
  "langchain4j/langchain4j-community": {
-  "commit_90d": 128,
-  "commit_7d": 7,
-  "rel_ver": "1.24.0-beta34",
-  "rel_pub": "2026-11-22",
-  "rel_days": 10,
-  "rel_n90": 5,
+  "commit_90d": 110,
+  "commit_7d": 0,
+  "rel_ver": "1.25.0-beta35",
+  "rel_pub": "2026-12-11",
+  "rel_days": 21,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4816,10 +4816,10 @@
    "Cypher": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"

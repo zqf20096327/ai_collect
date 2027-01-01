@@ -1,10 +1,10 @@
 {
  "roboflow/supervision": {
-  "commit_7d": 68,
-  "commit_90d": 719,
-  "rel_ver": "0.34.2",
-  "rel_pub": "2026-12-22",
-  "rel_days": 3,
+  "commit_7d": 40,
+  "commit_90d": 740,
+  "rel_ver": "0.34.4",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -16,10 +16,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -166,11 +166,11 @@
   }
  },
  "penecho/penecho": {
-  "commit_7d": 0,
-  "commit_90d": 8,
-  "rel_ver": "v1.5.1",
-  "rel_pub": "2026-12-03",
-  "rel_days": 22,
+  "commit_7d": 1,
+  "commit_90d": 7,
+  "rel_ver": "v1.5.2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -186,21 +186,21 @@
    "TypeScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "wenhwu/awesome-remote-sensing-change-detection": {
-  "commit_7d": 8,
-  "commit_90d": 12,
+  "commit_7d": 2,
+  "commit_90d": 14,
   "rel_ver": "v1.0",
   "rel_pub": "2025-09-16",
-  "rel_days": 462,
+  "rel_days": 472,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -210,10 +210,10 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261222",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

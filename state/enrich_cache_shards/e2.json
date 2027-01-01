@@ -120,11 +120,11 @@
   }
  },
  "dataelement/bisheng": {
-  "commit_7d": 67,
-  "commit_90d": 5365,
-  "rel_ver": "v3.2.0-alpha2",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "commit_7d": 2,
+  "commit_90d": 5299,
+  "rel_ver": "v3.2.0-alpha3",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -140,10 +140,10 @@
    "JavaScript": 1,
    "MDX": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -262,11 +262,11 @@
   }
  },
  "looplj/axonhub": {
-  "commit_90d": 479,
-  "commit_7d": 12,
+  "commit_90d": 474,
+  "commit_7d": 37,
   "rel_ver": "v1.0.0-rc.6",
   "rel_pub": "2026-12-13",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -285,10 +285,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -325,11 +325,11 @@
   }
  },
  "brycewang-stanford/Auto-Empirical-Research-Skills": {
-  "commit_90d": 53,
-  "commit_7d": 2,
+  "commit_90d": 65,
+  "commit_7d": 17,
   "rel_ver": "v2026.07",
   "rel_pub": "2026-07-02",
-  "rel_days": 176,
+  "rel_days": 183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -345,10 +345,10 @@
    "TeX": 10,
    "BibTeX Style": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,11 +1,11 @@
 {
  "onnx/onnx": {
-  "commit_7d": 55,
+  "commit_7d": 27,
   "commit_90d": 343,
   "rel_ver": "v1.24.0",
   "rel_pub": "2026-12-18",
-  "rel_days": 7,
-  "rel_n90": 3,
+  "rel_days": 14,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 13,
@@ -29,23 +29,23 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "T8RIN/ImageToolbox": {
-  "commit_7d": 47,
-  "commit_90d": 905,
-  "rel_ver": "4.3.0",
-  "rel_pub": "2026-12-24",
+  "commit_7d": 127,
+  "commit_90d": 1054,
+  "rel_ver": "4.4.0-alpha05",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -56,10 +56,10 @@
    "Kotlin": 100,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -126,10 +126,10 @@
  },
  "Mai-with-u/MaiBot": {
   "commit_7d": 1,
-  "commit_90d": 1032,
+  "commit_90d": 961,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-12-20",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -145,10 +145,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -522,12 +522,12 @@
   }
  },
  "mantisfury/ArkhamMirror": {
-  "commit_7d": 71,
+  "commit_7d": 0,
   "commit_90d": 71,
-  "rel_ver": "v2.2.0",
+  "rel_ver": "v2.3.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 0,
-  "rel_n90": 1,
+  "rel_days": 30,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -542,10 +542,10 @@
    "PLpgSQL": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5866,5 +5866,34 @@
    "contrib": "20261231",
    "lang": "20261231"
   }
+ },
+ "tirthajyoti/Scikit-image-processing": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 98,
+   "Python": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "getupandwashits/agent-blinders": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null
  }
 }

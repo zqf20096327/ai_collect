@@ -1,7 +1,7 @@
 {
  "google/skills": {
-  "commit_7d": 18,
-  "commit_90d": 444,
+  "commit_7d": 14,
+  "commit_90d": 431,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "HCL": 3,
    "Go Template": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5624,8 +5624,8 @@
   }
  },
  "inclusionAI/AntOmniEvo": {
-  "commit_90d": 141,
-  "commit_7d": 41,
+  "commit_90d": 156,
+  "commit_7d": 23,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5640,10 +5640,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
@@ -5813,6 +5813,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "mokun-app/mokun": {
+  "rel_ver": "v1.9.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 74,
+   "Swift": 16,
+   "Kotlin": 4,
+   "JavaScript": 3,
+   "Rust": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

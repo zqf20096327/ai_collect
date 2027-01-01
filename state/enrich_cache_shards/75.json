@@ -30,12 +30,12 @@
   }
  },
  "InsForge/InsForge": {
-  "commit_7d": 0,
-  "commit_90d": 71,
-  "rel_ver": "v2.3.5",
-  "rel_pub": "2026-10-23",
-  "rel_days": 63,
-  "rel_n90": 3,
+  "commit_7d": 2,
+  "commit_90d": 58,
+  "rel_ver": "v2.3.6",
+  "rel_pub": "2026-12-28",
+  "rel_days": 4,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -50,10 +50,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -110,12 +110,12 @@
   }
  },
  "opengeos/segment-geospatial": {
-  "commit_7d": 4,
-  "commit_90d": 26,
-  "rel_ver": "v1.6.0",
-  "rel_pub": "2026-11-28",
-  "rel_days": 27,
-  "rel_n90": 2,
+  "commit_7d": 3,
+  "commit_90d": 29,
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -129,10 +129,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4360,11 +4360,11 @@
    "Shell": 3,
    "Go": 1
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270101",
   "dim_ts": {
    "commit": "20261231",
    "release": "20261231",
-   "security": "20261202",
+   "security": "20270101",
    "contrib": "20261102",
    "lang": "20261102"
   }
@@ -5971,6 +5971,29 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "ddfhfgx888/lunaris": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 54,
+   "TypeScript": 30,
+   "Kotlin": 12,
+   "JavaScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

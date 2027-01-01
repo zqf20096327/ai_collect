@@ -27,13 +27,13 @@
   }
  },
  "JuliaLang/julia": {
-  "commit_7d": 114,
-  "commit_90d": 1857,
-  "rel_ver": "v1.14.0-rc1",
-  "rel_pub": "2026-12-19",
-  "rel_days": 6,
+  "commit_7d": 208,
+  "commit_90d": 1964,
+  "rel_ver": "v1.13.6",
+  "rel_pub": "2026-12-28",
+  "rel_days": 4,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -47,20 +47,20 @@
    "Tree-sitter Query": 2,
    "LLVM": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "udecode/plate": {
-  "commit_7d": 814,
-  "commit_90d": 6193,
-  "rel_ver": "v54.0.0-beta.157",
-  "rel_pub": "2026-12-25",
+  "commit_7d": 614,
+  "commit_90d": 6794,
+  "rel_ver": "v54.0.0-beta.204",
+  "rel_pub": "2027-01-01",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -86,10 +86,10 @@
    "HTML": 4,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -148,12 +148,12 @@
   }
  },
  "ArcReel/ArcReel": {
-  "commit_7d": 84,
-  "commit_90d": 1698,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
-  "rel_n90": 10,
+  "commit_7d": 111,
+  "commit_90d": 1647,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -172,10 +172,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4608,11 +4608,11 @@
    "Swift": 2,
    "HCL": 1
   },
-  "enriched_at": "20261231",
+  "enriched_at": "20270101",
   "dim_ts": {
    "commit": "20261231",
    "release": "20261231",
-   "security": "20261202",
+   "security": "20270101",
    "contrib": "20261202",
    "lang": "20261202"
   }
@@ -5380,6 +5380,86 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "yyexee/ai-pojia": {
+  "commit_90d": 9,
+  "commit_7d": 8,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 8,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 97,
+   "HTML": 2,
+   "PowerShell": 1,
+   "Shell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "WellWells/yobi": {
+  "rel_ver": "v1.17.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 7,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 99,
+   "CSS": 1,
+   "JavaScript": 0,
+   "PowerShell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "flyingdoog/FoLoRa": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 447,
+  "lang": {
+   "C++": 55,
+   "C": 17,
+   "Python": 8,
+   "Cuda": 5,
+   "TypeScript": 4
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

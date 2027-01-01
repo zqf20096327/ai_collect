@@ -1,10 +1,10 @@
 {
  "deepspeedai/DeepSpeed": {
-  "commit_7d": 52,
-  "commit_90d": 359,
+  "commit_7d": 41,
+  "commit_90d": 371,
   "rel_ver": "v0.20.4",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5321,8 +5321,8 @@
   }
  },
  "NandhaKishorM/sthiti": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v2.1.1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5335,16 +5335,20 @@
    "JavaScript": 5,
    "Shell": 3
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "release": "20261202",
+   "release": "20270101",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202",
    "commit": "20261203"
   },
   "commit_90d": 3,
-  "commit_7d": 3
+  "commit_7d": 3,
+  "rel_pub": "2026-12-05",
+  "rel_days": 27,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "laloli2145-star/coregold-usdt-vcc-gemini-4-api-price-hike-model-routing-billing-guide": {
   "rel_ver": null,
@@ -6057,6 +6061,29 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "choonkeat/swe-swe": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 55,
+   "JavaScript": 29,
+   "HTML": 7,
+   "Shell": 3,
+   "Elm": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

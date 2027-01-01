@@ -1,11 +1,11 @@
 {
  "paperclipai/paperclip": {
-  "commit_7d": 861,
-  "commit_90d": 6375,
+  "commit_7d": 727,
+  "commit_90d": 6930,
   "rel_ver": "v2026.1221.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
-  "rel_n90": 10,
+  "rel_days": 10,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 12,
@@ -29,21 +29,21 @@
    "PLpgSQL": 1,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "vercel/ai": {
-  "commit_7d": 147,
-  "commit_90d": 1601,
-  "rel_ver": "ai@7.1.20",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "commit_7d": 19,
+  "commit_90d": 1478,
+  "rel_ver": "@ai-sdk/harness-opencode@2.0.18",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -66,10 +66,10 @@
    "Vue": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4618,12 +4618,12 @@
   }
  },
  "guohuiyuan/go-music-dl": {
-  "commit_90d": 125,
-  "commit_7d": 17,
-  "rel_ver": "v1.1.12",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
-  "rel_n90": 11,
+  "commit_90d": 183,
+  "commit_7d": 58,
+  "rel_ver": "v1.1.13",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4638,10 +4638,10 @@
    "HTML": 6,
    "Rust": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
@@ -5987,6 +5987,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "uulicom/uuli": {
+  "rel_ver": "v0.0.23",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 79,
+   "Svelte": 15,
+   "Rust": 3,
+   "JavaScript": 2,
+   "Objective-C": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

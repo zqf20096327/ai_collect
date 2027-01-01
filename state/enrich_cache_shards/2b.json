@@ -60,11 +60,11 @@
   }
  },
  "activepieces/activepieces": {
-  "commit_7d": 73,
-  "commit_90d": 1606,
+  "commit_7d": 97,
+  "commit_90d": 1604,
   "rel_ver": "0.95.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -89,10 +89,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -183,13 +183,13 @@
   }
  },
  "agentgateway/agentgateway": {
-  "commit_7d": 26,
-  "commit_90d": 873,
-  "rel_ver": "v1.9.0-alpha.1",
-  "rel_pub": "2026-12-19",
-  "rel_days": 6,
+  "commit_7d": 62,
+  "commit_90d": 876,
+  "rel_ver": "v1.9.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
   "rel_n90": 8,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 12,
   "sec_worst": "high",
@@ -212,10 +212,10 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -308,12 +308,12 @@
   }
  },
  "laravel/boost": {
-  "commit_7d": 9,
-  "commit_90d": 79,
+  "commit_7d": 2,
+  "commit_90d": 74,
   "rel_ver": "v2.11.2",
   "rel_pub": "2026-12-18",
-  "rel_days": 7,
-  "rel_n90": 7,
+  "rel_days": 14,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -327,10 +327,10 @@
    "PHP": 76,
    "Blade": 24
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1101,8 +1101,8 @@
   }
  },
  "NJUIS-Students/Resources": {
-  "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_7d": 5,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1114,10 +1114,10 @@
    "HTML": 100,
    "Python": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4684,10 +4684,10 @@
  },
  "fcwu/deskduet": {
   "commit_90d": 225,
-  "commit_7d": 85,
+  "commit_7d": 0,
   "rel_ver": "v9.0.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -4703,10 +4703,10 @@
    "Dockerfile": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
@@ -5204,6 +5204,173 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "tirthajyoti/Stats-Maths-with-Python": {
+  "commit_90d": 4,
+  "commit_7d": 4,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Jupyter Notebook": 97,
+   "Python": 3
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "yeonholee50/ampyfin": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": "v3.0.2",
+  "rel_pub": "2025-03-07",
+  "rel_days": 665,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "Python": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "microsoft/neuro-formal-verification": {
+  "rel_ver": "v0.1.10",
+  "rel_pub": "2026-12-11",
+  "rel_days": 21,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "HTML": 0,
+   "Dockerfile": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "Jakiewbe/Sci-Scientific-Drawing-Workflow": {
+  "rel_ver": "v0.5.1",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "PowerShell": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "Levi-crown/hack-anything": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "Perfee123/BlackBoxRecorder": {
+  "rel_ver": "v0.1.0-beta",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 50,
+   "TypeScript": 43,
+   "CSS": 7,
+   "JavaScript": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "willmav5000/ROQ": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HIP": 49,
+   "C++": 48,
+   "Python": 2,
+   "Shell": 1,
+   "CMake": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

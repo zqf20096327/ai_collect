@@ -1,10 +1,10 @@
 {
  "opendataloader-project/opendataloader-pdf": {
-  "commit_7d": 13,
-  "commit_90d": 345,
+  "commit_7d": 1,
+  "commit_90d": 335,
   "rel_ver": "v2.7.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -60,11 +60,11 @@
   }
  },
  "huggingface/chat-ui": {
-  "commit_7d": 10,
-  "commit_90d": 112,
+  "commit_7d": 1,
+  "commit_90d": 98,
   "rel_ver": "v0.10.0",
   "rel_pub": "2026-05-11",
-  "rel_days": 228,
+  "rel_days": 235,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -80,22 +80,22 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "olimorris/codecompanion.nvim": {
-  "commit_7d": 6,
-  "commit_90d": 108,
+  "commit_7d": 4,
+  "commit_90d": 96,
   "rel_ver": "v20.7.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
-  "rel_n90": 11,
+  "rel_days": 10,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -110,10 +110,10 @@
    "PowerShell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5653,6 +5653,53 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "zzz178493/chao-toolbox": {
+  "rel_ver": "v4.6.4",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 73,
+   "PowerShell": 24,
+   "CSS": 3,
+   "Batchfile": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "aether-quill05/tokenbigking-prices": {
+  "rel_ver": "v2027-01-01",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

@@ -75,9 +75,9 @@
   }
  },
  "Thysrael/Horizon": {
-  "commit_7d": 27,
-  "commit_90d": 186,
-  "rel_ver": "v2.0.0",
+  "commit_7d": 247,
+  "commit_90d": 433,
+  "rel_ver": "v2.1.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -89,17 +89,17 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   },
-  "rel_pub": "2026-12-24",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "rel_pub": "2026-12-28",
+  "rel_days": 4,
+  "rel_n90": 2,
   "rel_pre": false
  },
  "PaddlePaddle/ERNIE": {
@@ -6034,6 +6034,51 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "pluja/llm-language-tool": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Svelte": 58,
+   "JavaScript": 38,
+   "CSS": 4,
+   "HTML": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "Trecto34/bcq-quant": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "Shell": 3,
+   "C": 2,
+   "Cuda": 1,
+   "C++": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

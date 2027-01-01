@@ -32,11 +32,11 @@
   }
  },
  "gorse-io/gorse": {
-  "commit_7d": 4,
-  "commit_90d": 55,
+  "commit_7d": 18,
+  "commit_90d": 66,
   "rel_ver": "v0.6.0-alpha.2",
   "rel_pub": "2026-12-02",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -52,10 +52,10 @@
    "Python": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -152,10 +152,10 @@
   }
  },
  "iree-org/iree": {
-  "commit_90d": 335,
-  "commit_7d": 27,
-  "rel_ver": "iree-3.16.0rc20261224",
-  "rel_pub": "2026-12-24",
+  "commit_90d": 332,
+  "commit_7d": 14,
+  "rel_ver": "iree-3.16.0rc20261231",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -174,10 +174,10 @@
    "Python": 3,
    "CMake": 3
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1750,16 +1750,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261202"
+   "commit": "20270101"
   },
-  "commit_90d": 49,
-  "commit_7d": 11
+  "commit_90d": 70,
+  "commit_7d": 10
  },
  "speedyk-005/chunklet-py": {
   "rel_ver": "v3.0.1",
@@ -5744,11 +5744,11 @@
   }
  },
  "SdSarthak/AegisAI": {
-  "commit_90d": 51,
-  "commit_7d": 51,
+  "commit_90d": 65,
+  "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-12-01",
-  "rel_days": 1,
+  "rel_days": 31,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -5764,10 +5764,10 @@
    "Jupyter Notebook": 2,
    "CSS": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
@@ -6625,6 +6625,31 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "hermes-labs-ai/little-canary": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 14,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Python": 96,
+   "JavaScript": 3,
+   "HTML": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

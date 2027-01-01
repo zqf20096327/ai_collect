@@ -1,10 +1,10 @@
 {
  "dmlc/xgboost": {
-  "commit_7d": 9,
-  "commit_90d": 234,
+  "commit_7d": 3,
+  "commit_90d": 222,
   "rel_ver": "v3.5.0",
   "rel_pub": "2026-12-21",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "R": 7,
    "Scala": 5
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,12 +56,12 @@
   }
  },
  "doocs/md": {
-  "commit_7d": 18,
-  "commit_90d": 98,
-  "rel_ver": "@doocs/md-cli@2.3.0",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
-  "rel_n90": 8,
+  "commit_7d": 15,
+  "commit_90d": 109,
+  "rel_ver": "@doocs/dsh-md@0.3.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -76,21 +76,21 @@
    "CSS": 1,
    "Less": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "apify/apify-mcp-server": {
-  "commit_7d": 48,
-  "commit_90d": 489,
+  "commit_7d": 28,
+  "commit_90d": 500,
   "rel_ver": "v0.25.3",
   "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -112,10 +112,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -182,11 +182,11 @@
   }
  },
  "mock-server/mockserver-monorepo": {
-  "commit_90d": 1493,
-  "commit_7d": 42,
+  "commit_90d": 1376,
+  "commit_7d": 155,
   "rel_ver": "mockserver-9.4.1",
   "rel_pub": "2026-12-01",
-  "rel_days": 24,
+  "rel_days": 31,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -210,10 +210,10 @@
    "Shell": 5,
    "JavaScript": 3
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -525,11 +525,11 @@
   }
  },
  "huggingface/swift-transformers": {
-  "commit_90d": 33,
-  "commit_7d": 1,
-  "rel_ver": "1.4.0",
-  "rel_pub": "2026-11-02",
-  "rel_days": 8,
+  "commit_90d": 32,
+  "commit_7d": 4,
+  "rel_ver": "1.4.1",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -541,10 +541,10 @@
   "lang": {
    "Swift": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -607,8 +607,8 @@
   }
  },
  "dalisoft/awesome-hosting": {
-  "commit_90d": 128,
-  "commit_7d": 12,
+  "commit_90d": 177,
+  "commit_7d": 52,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -617,11 +617,11 @@
   "sec_ids": [],
   "contrib_n": 47,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
-   "security": "20261017",
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
    "contrib": "20261017",
    "lang": "20261017"
   }

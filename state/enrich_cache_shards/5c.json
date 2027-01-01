@@ -1,12 +1,12 @@
 {
  "BerriAI/litellm": {
-  "commit_7d": 995,
-  "commit_90d": 7504,
-  "rel_ver": "v1.115.1",
-  "rel_pub": "2026-12-25",
-  "rel_days": 0,
+  "commit_7d": 593,
+  "commit_90d": 7722,
+  "rel_ver": "v1.117.0-rc.1",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
@@ -29,10 +29,10 @@
    "HTML": 1,
    "Go": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -64,11 +64,11 @@
   }
  },
  "microsoft/SkillOpt": {
-  "commit_7d": 29,
-  "commit_90d": 183,
+  "commit_7d": 32,
+  "commit_90d": 200,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-07-02",
-  "rel_days": 176,
+  "rel_days": 183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -84,21 +84,21 @@
    "Shell": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "citrolabs/ego-lite": {
-  "commit_7d": 4,
+  "commit_7d": 0,
   "commit_90d": 332,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -112,10 +112,10 @@
    "TypeScript": 40,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -154,11 +154,11 @@
   }
  },
  "astrid-runtime/astrid": {
-  "commit_7d": 16,
-  "commit_90d": 325,
+  "commit_7d": 14,
+  "commit_90d": 323,
   "rel_ver": "v2026.10.1",
   "rel_pub": "2026-10-15",
-  "rel_days": 71,
+  "rel_days": 78,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -174,10 +174,10 @@
    "Swift": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -270,11 +270,11 @@
   }
  },
  "echo-loop/Echo-Loop": {
-  "commit_7d": 123,
-  "commit_90d": 474,
-  "rel_ver": "v1.1.4",
-  "rel_pub": "2026-12-21",
-  "rel_days": 4,
+  "commit_7d": 60,
+  "commit_90d": 504,
+  "rel_ver": "v1.1.5",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -290,10 +290,10 @@
    "Shell": 0,
    "C++": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6640,6 +6640,31 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "iksungk/NeAT": {
+  "rel_ver": "v1.0",
+  "rel_pub": "2026-01-13",
+  "rel_days": 353,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "Shell": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

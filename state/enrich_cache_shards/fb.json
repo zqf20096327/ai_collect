@@ -297,10 +297,10 @@
    "Python": 3,
    "Java": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -333,8 +333,8 @@
   }
  },
  "curiosity-ai/catalyst": {
-  "commit_7d": 1,
-  "commit_90d": 18,
+  "commit_7d": 0,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -345,10 +345,10 @@
   "lang": {
    "C#": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -699,12 +699,12 @@
   }
  },
  "lfnovo/esperanto": {
-  "commit_7d": 2,
-  "commit_90d": 28,
-  "rel_ver": "v2.28.0",
-  "rel_pub": "2026-10-03",
-  "rel_days": 60,
-  "rel_n90": 2,
+  "commit_7d": 51,
+  "commit_90d": 108,
+  "rel_ver": "v2.30.0",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -716,10 +716,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4876,6 +4876,33 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "SickoZack/prometio": {
+  "rel_ver": "v1.1.31",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 58,
+   "JavaScript": 21,
+   "Python": 12,
+   "CSS": 5,
+   "HTML": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

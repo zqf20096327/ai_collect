@@ -1,7 +1,7 @@
 {
  "The-Art-of-Hacking/h4cker": {
-  "commit_7d": 15,
-  "commit_90d": 38,
+  "commit_7d": 49,
+  "commit_90d": 85,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "Java": 2,
    "C": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -132,10 +132,10 @@
   }
  },
  "melgarafael/DeskcommCRM": {
-  "commit_7d": 1507,
-  "commit_90d": 18850,
-  "rel_ver": "v1.177.0",
-  "rel_pub": "2026-12-24",
+  "commit_7d": 1086,
+  "commit_90d": 18226,
+  "rel_ver": "v1.185.0",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -156,10 +156,10 @@
    "JavaScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -706,8 +706,8 @@
   }
  },
  "gokayfem/ComfyUI_VLM_nodes": {
-  "commit_7d": 0,
-  "commit_90d": 37,
+  "commit_7d": 4,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -719,10 +719,10 @@
    "Python": 99,
    "JavaScript": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

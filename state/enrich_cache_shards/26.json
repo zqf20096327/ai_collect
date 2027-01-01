@@ -1,10 +1,10 @@
 {
  "browser-use/browser-use": {
-  "commit_7d": 0,
-  "commit_90d": 872,
+  "commit_7d": 64,
+  "commit_90d": 905,
   "rel_ver": "1.0.12",
   "rel_pub": "2026-12-08",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -21,10 +21,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -170,11 +170,11 @@
   }
  },
  "grobidOrg/grobid": {
-  "commit_90d": 104,
+  "commit_90d": 110,
   "commit_7d": 11,
   "rel_ver": "0.9.1",
   "rel_pub": "2026-08-04",
-  "rel_days": 143,
+  "rel_days": 150,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -193,10 +193,10 @@
    "Kotlin": 3,
    "Ruby": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4268,10 +4268,10 @@
   }
  },
  "Luce-Org/lucebox": {
-  "commit_90d": 348,
-  "commit_7d": 27,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 363,
+  "commit_7d": 46,
+  "rel_ver": "lucebox-v0.1.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4284,14 +4284,18 @@
    "Python": 6,
    "Metal": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"
-  }
+  },
+  "rel_pub": "2026-12-28",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "bk9cj/ai--manus": {
   "commit_90d": 50,
@@ -5437,6 +5441,53 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "faizm10/taste-lab": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 55,
+   "TypeScript": 37,
+   "CSS": 8,
+   "JavaScript": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "Ashcarnage/Skyline": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 99,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

@@ -26,11 +26,11 @@
   }
  },
  "StarTrail-org/PixelRAG": {
-  "commit_7d": 3,
-  "commit_90d": 69,
+  "commit_7d": 20,
+  "commit_90d": 82,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-07-16",
-  "rel_days": 162,
+  "rel_days": 169,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -46,10 +46,10 @@
    "JavaScript": 2,
    "Shell": 2
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -218,12 +218,12 @@
   }
  },
  "alikon-art/DeterminFlow": {
-  "commit_90d": 2,
+  "commit_90d": 4,
   "commit_7d": 2,
-  "rel_ver": "v2.0.0",
-  "rel_pub": "2026-12-24",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "rel_ver": "v2.0.2",
+  "rel_pub": "2026-12-27",
+  "rel_days": 5,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -238,10 +238,10 @@
    "Rust": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5771,6 +5771,54 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "offerlake/offerlake": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 100,
+   "CSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "thaw-ai/thaw": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-06-07",
+  "rel_days": 208,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 56,
+   "Rust": 35,
+   "TypeScript": 3,
+   "TeX": 2,
+   "Shell": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

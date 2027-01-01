@@ -59,11 +59,11 @@
   }
  },
  "OpenNMT/CTranslate2": {
-  "commit_90d": 125,
-  "commit_7d": 18,
+  "commit_90d": 133,
+  "commit_7d": 9,
   "rel_ver": "v4.9.5",
   "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -79,10 +79,10 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -101,10 +101,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -141,11 +141,11 @@
   }
  },
  "jnMetaCode/agency-orchestrator": {
-  "commit_90d": 78,
-  "commit_7d": 5,
+  "commit_90d": 82,
+  "commit_7d": 8,
   "rel_ver": "desktop-v0.4.16",
   "rel_pub": "2026-12-03",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -161,10 +161,10 @@
    "Shell": 2,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6143,6 +6143,54 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "huatiti233/DeepSleep": {
+  "rel_ver": "v3.6.10",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "JavaScript": 20,
+   "CSS": 5,
+   "C#": 5,
+   "Rust": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "paiml/aprender-lean": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lean": 82,
+   "Shell": 17,
+   "Makefile": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

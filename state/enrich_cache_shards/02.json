@@ -1,10 +1,10 @@
 {
  "deepseek-ai/deepseek-harness": {
-  "commit_7d": 446,
-  "commit_90d": 12141,
-  "rel_ver": "dsh-v0.4.0-alpha.1",
-  "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "commit_7d": 421,
+  "commit_90d": 12029,
+  "rel_ver": "dsh-v0.4.1-alpha.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "JavaScript": 1,
    "Swift": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "pytorch/pytorch": {
-  "commit_7d": 299,
-  "commit_90d": 5220,
+  "commit_7d": 550,
+  "commit_90d": 5316,
   "rel_ver": "v2.16.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 8,
-  "rel_n90": 3,
+  "rel_days": 15,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 6,
@@ -57,22 +57,22 @@
    "C": 1,
    "Objective-C++": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "1Panel-dev/1Panel": {
-  "commit_7d": 62,
-  "commit_90d": 470,
-  "rel_ver": "v2.6.1",
-  "rel_pub": "2026-12-15",
-  "rel_days": 10,
-  "rel_n90": 7,
+  "commit_7d": 52,
+  "commit_90d": 513,
+  "rel_ver": "v2.6.2",
+  "rel_pub": "2026-12-25",
+  "rel_days": 7,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 16,
@@ -96,10 +96,10 @@
    "Makefile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -136,11 +136,11 @@
   }
  },
  "NVIDIA/SkillSpector": {
-  "commit_7d": 2,
-  "commit_90d": 2978,
+  "commit_7d": 21,
+  "commit_90d": 2839,
   "rel_ver": "v2.14.0",
   "rel_pub": "2026-12-15",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -156,10 +156,10 @@
    "YARA": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -196,11 +196,11 @@
   }
  },
  "SciSharp/LLamaSharp": {
-  "commit_90d": 168,
-  "commit_7d": 23,
+  "commit_90d": 169,
+  "commit_7d": 20,
   "rel_ver": "v1.1.2",
   "rel_pub": "2026-12-19",
-  "rel_days": 6,
+  "rel_days": 13,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -215,10 +215,10 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,10 +1,10 @@
 {
  "huggingface/smolagents": {
-  "commit_7d": 6,
-  "commit_90d": 49,
+  "commit_7d": 0,
+  "commit_90d": 47,
   "rel_ver": "v1.26.2",
   "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -17,21 +17,21 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "pyg-team/pytorch_geometric": {
-  "commit_7d": 5,
+  "commit_7d": 0,
   "commit_90d": 11,
   "rel_ver": "2.8.1",
   "rel_pub": "2026-10-06",
-  "rel_days": 78,
+  "rel_days": 87,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -46,10 +46,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261223",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,10 +1,10 @@
 {
  "AstrBotDevs/AstrBot": {
-  "commit_7d": 55,
-  "commit_90d": 628,
+  "commit_7d": 41,
+  "commit_90d": 618,
   "rel_ver": "v4.30.5",
   "rel_pub": "2026-12-16",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -23,10 +23,10 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5287,7 +5287,7 @@
   }
  },
  "xuliang2024/lowb": {
-  "commit_90d": 9,
+  "commit_90d": 16,
   "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
@@ -5303,10 +5303,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"

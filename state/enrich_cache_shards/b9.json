@@ -369,7 +369,7 @@
   }
  },
  "fangvv/UAV-DDPG": {
-  "commit_90d": 3,
+  "commit_90d": 7,
   "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -381,10 +381,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -761,7 +761,7 @@
  },
  "OpenVoiceOS/ovos-buildroot": {
   "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -776,10 +776,10 @@
    "Shell": 6,
    "QML": 2
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

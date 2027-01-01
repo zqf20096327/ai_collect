@@ -6410,5 +6410,35 @@
    "contrib": "20261231",
    "lang": "20261231"
   }
+ },
+ "ilyssa-software/jarvis": {
+  "commit_90d": 421,
+  "commit_7d": 0,
+  "rel_ver": "v2.10.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 12,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 13,
+  "lang": {
+   "Python": 99,
+   "Batchfile": 0,
+   "Shell": 0,
+   "HTML": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
  }
 }

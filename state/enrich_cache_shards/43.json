@@ -1,10 +1,10 @@
 {
  "tensorflow/tensorflow": {
-  "commit_7d": 315,
-  "commit_90d": 6266,
+  "commit_7d": 197,
+  "commit_90d": 5844,
   "rel_ver": "v2.22.1",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -29,20 +29,20 @@
    "Starlark": 4,
    "HTML": 4
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Arize-ai/phoenix": {
-  "commit_7d": 87,
-  "commit_90d": 1069,
-  "rel_ver": "arize-phoenix-v23.3.0",
-  "rel_pub": "2026-12-23",
+  "commit_7d": 55,
+  "commit_90d": 1071,
+  "rel_ver": "@arizeai/phoenix-otel@3.1.3",
+  "rel_pub": "2026-12-30",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -62,10 +62,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -135,11 +135,11 @@
   }
  },
  "HelixDB/helix-db": {
-  "commit_7d": 122,
-  "commit_90d": 1865,
+  "commit_7d": 49,
+  "commit_90d": 1717,
   "rel_ver": "v3.10.1",
   "rel_pub": "2026-12-20",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -155,10 +155,10 @@
    "Go": 1,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5155,13 +5155,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261212",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20270101"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "YanXue54/Kept-R3": {
   "rel_ver": "v3.1.0",
@@ -5673,6 +5676,29 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "sanye519/Kim-OS": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 85,
+   "CSS": 7,
+   "C#": 6,
+   "Swift": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

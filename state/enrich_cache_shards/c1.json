@@ -28,10 +28,10 @@
   }
  },
  "vastsa/PI-Desktop": {
-  "commit_90d": 4325,
-  "commit_7d": 594,
-  "rel_ver": "v0.25.2-beta.5",
-  "rel_pub": "2026-12-24",
+  "commit_90d": 4174,
+  "commit_7d": 325,
+  "rel_ver": "v0.26.0-beta.2",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -48,10 +48,10 @@
    "CSS": 3,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -243,11 +243,11 @@
   }
  },
  "JoasASantos/NeuroSploit": {
-  "commit_90d": 290,
-  "commit_7d": 4,
+  "commit_90d": 294,
+  "commit_7d": 5,
   "rel_ver": "v4.7.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -263,10 +263,10 @@
    "HTML": 3,
    "Shell": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -675,10 +675,10 @@
   }
  },
  "openvetta/open-vetta": {
-  "commit_90d": 2879,
-  "commit_7d": 403,
-  "rel_ver": "v0.6.58",
-  "rel_pub": "2026-12-16",
+  "commit_90d": 3138,
+  "commit_7d": 446,
+  "rel_ver": "v0.6.85",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -695,11 +695,11 @@
    "Swift": 3,
    "JavaScript": 3
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
-   "security": "20261018",
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -5616,6 +5616,26 @@
    "security": "20261230",
    "contrib": "20261230",
    "lang": "20261230"
+  }
+ },
+ "tirthajyoti/Synthetic-data-gen": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 76,
+   "Python": 24
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

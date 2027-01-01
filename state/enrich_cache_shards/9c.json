@@ -1,11 +1,11 @@
 {
  "pytorch/vision": {
   "commit_7d": 0,
-  "commit_90d": 16,
+  "commit_90d": 12,
   "rel_ver": "v0.29.2",
   "rel_pub": "2026-10-28",
-  "rel_days": 58,
-  "rel_n90": 2,
+  "rel_days": 65,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "C": 2,
    "Objective-C++": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -301,11 +301,11 @@
   }
  },
  "greyblake/whatlang-rs": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": "v0.16.2",
   "rel_pub": "2022-10-23",
-  "rel_days": 1455,
+  "rel_days": 1531,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -320,10 +320,10 @@
    "Ruby": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

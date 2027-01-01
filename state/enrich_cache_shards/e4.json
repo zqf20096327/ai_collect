@@ -1,10 +1,10 @@
 {
  "huggingface/transformers": {
-  "commit_7d": 67,
-  "commit_90d": 1387,
+  "commit_7d": 51,
+  "commit_90d": 1366,
   "rel_ver": "v5.27.1",
   "rel_pub": "2026-12-11",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Makefile": 0,
    "HCL": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -84,8 +84,8 @@
   }
  },
  "stas00/ml-engineering": {
-  "commit_7d": 23,
-  "commit_90d": 117,
+  "commit_7d": 22,
+  "commit_90d": 126,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -100,22 +100,22 @@
    "CSS": 1,
    "Cuda": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "lsdefine/GenericAgent": {
-  "commit_7d": 13,
-  "commit_90d": 171,
-  "rel_ver": "v0.2.1",
-  "rel_pub": "2026-10-19",
-  "rel_days": 67,
-  "rel_n90": 1,
+  "commit_7d": 38,
+  "commit_90d": 204,
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -130,23 +130,23 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "BuilderIO/agent-native": {
-  "commit_7d": 876,
-  "commit_90d": 5304,
-  "rel_ver": "clips-nightly-v0.1.589-0",
-  "rel_pub": "2026-12-25",
-  "rel_days": 0,
+  "commit_7d": 922,
+  "commit_90d": 5618,
+  "rel_ver": "clips-v0.1.377",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
   "sec_worst": null,
@@ -162,10 +162,10 @@
    "JavaScript": 1,
    "HTML": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -217,11 +217,11 @@
   }
  },
  "crmne/ruby_llm": {
-  "commit_7d": 67,
-  "commit_90d": 1227,
+  "commit_7d": 1,
+  "commit_90d": 1111,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-12-23",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -236,10 +236,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5678,13 +5678,16 @@
    "CSS": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261227",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261227",
    "security": "20261227",
    "contrib": "20261227",
-   "lang": "20261227"
-  }
+   "lang": "20261227",
+   "commit": "20270101"
+  },
+  "commit_90d": 17,
+  "commit_7d": 2
  },
  "Kamlesh-s-Organization/ai-engineering-dotnet": {
   "rel_ver": null,

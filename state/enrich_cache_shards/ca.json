@@ -303,10 +303,10 @@
   }
  },
  "dagucloud/dagu": {
-  "commit_7d": 490,
-  "commit_90d": 2613,
-  "rel_ver": "v2.31.1",
-  "rel_pub": "2026-12-20",
+  "commit_7d": 440,
+  "commit_90d": 2995,
+  "rel_ver": "v2.32.1",
+  "rel_pub": "2026-12-27",
   "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
@@ -332,17 +332,17 @@
    "PowerShell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "DSXiangLi/DecryptPrompt": {
-  "commit_7d": 8,
+  "commit_7d": 3,
   "commit_90d": 43,
   "rel_ver": null,
   "rel_none": true,
@@ -352,10 +352,10 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5070,10 +5070,10 @@
   }
  },
  "pingdotgg/t3code": {
-  "commit_90d": 18994,
-  "commit_7d": 2501,
-  "rel_ver": "v0.1.18-nightly.20261224.6746",
-  "rel_pub": "2026-12-24",
+  "commit_90d": 20787,
+  "commit_7d": 1945,
+  "rel_ver": "v0.1.19-nightly.20261231.7098",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -5090,10 +5090,10 @@
    "CSS": 0,
    "Kotlin": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"

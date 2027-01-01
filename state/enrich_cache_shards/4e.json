@@ -1,11 +1,11 @@
 {
  "infiniflow/ragflow": {
-  "commit_7d": 191,
-  "commit_90d": 2399,
+  "commit_7d": 320,
+  "commit_90d": 2571,
   "rel_ver": "nightly",
   "rel_pub": "2025-12-01",
-  "rel_days": 389,
-  "rel_n90": 6,
+  "rel_days": 396,
+  "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 8,
@@ -29,10 +29,10 @@
    "Python": 3,
    "C": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -121,11 +121,11 @@
   }
  },
  "shimat/opencvsharp": {
-  "commit_7d": 40,
-  "commit_90d": 408,
+  "commit_7d": 56,
+  "commit_90d": 455,
   "rel_ver": "5.1.0.20261220",
   "rel_pub": "2026-12-20",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -143,10 +143,10 @@
    "CMake": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6063,6 +6063,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "sigmaSd/llama-chat": {
+  "rel_ver": "v0.4.31",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 66,
+   "TypeScript": 30,
+   "CSS": 2,
+   "HTML": 1,
+   "Python": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

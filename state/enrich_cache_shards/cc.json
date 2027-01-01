@@ -5808,5 +5808,59 @@
    "contrib": "20261231",
    "lang": "20261231"
   }
+ },
+ "li-zijun/continuous-xuyan": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 45,
+   "Python": 37,
+   "CSS": 14,
+   "Swift": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "Peacefuldoge/hivantoji": {
+  "rel_ver": "v2.7.0",
+  "rel_pub": "2027-01-01",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 81,
+   "Python": 11,
+   "CSS": 5,
+   "HTML": 2,
+   "C#": 2
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
  }
 }

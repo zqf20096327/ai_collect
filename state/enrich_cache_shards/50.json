@@ -1,10 +1,10 @@
 {
  "livekit/agents": {
-  "commit_7d": 35,
-  "commit_90d": 675,
-  "rel_ver": "livekit-agents@1.9.7",
-  "rel_pub": "2026-12-22",
-  "rel_days": 3,
+  "commit_7d": 20,
+  "commit_90d": 672,
+  "rel_ver": "livekit-agents@1.9.8",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -21,21 +21,21 @@
    "Makefile": 0,
    "CMake": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "BasedHardware/omi": {
-  "commit_7d": 4144,
-  "commit_90d": 28925,
-  "rel_ver": "v0.12.597+12597-macos",
-  "rel_pub": "2026-12-25",
-  "rel_days": 0,
+  "commit_7d": 5421,
+  "commit_90d": 33797,
+  "rel_ver": "v0.12.627+12627-macos",
+  "rel_pub": "2026-12-31",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -57,10 +57,10 @@
    "TypeScript": 13,
    "C": 6
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5665,6 +5665,55 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "inclusionAI/GroovaMusic": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "commit": "20270101",
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
+  }
+ },
+ "kshafeekm/mindspace": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-30",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 69,
+   "JavaScript": 23,
+   "CSS": 6,
+   "Swift": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

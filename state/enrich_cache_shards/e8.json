@@ -1,10 +1,10 @@
 {
  "google-gemini/gemini-cli": {
-  "commit_7d": 6,
-  "commit_90d": 245,
-  "rel_ver": "v0.76.0-nightly.20261218.gd2cc59adf",
-  "rel_pub": "2026-12-18",
-  "rel_days": 7,
+  "commit_7d": 3,
+  "commit_90d": 229,
+  "rel_ver": "v0.76.0-nightly.20270101.g4b0312ccb",
+  "rel_pub": "2027-01-01",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -20,20 +20,20 @@
    "Shell": 0,
    "C#": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "langfuse/langfuse": {
-  "commit_7d": 305,
-  "commit_90d": 3212,
-  "rel_ver": "v4.105.0",
-  "rel_pub": "2026-12-24",
+  "commit_7d": 77,
+  "commit_90d": 3193,
+  "rel_ver": "v4.108.0",
+  "rel_pub": "2026-12-31",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -55,10 +55,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -88,11 +88,11 @@
  },
  "voxel51/fiftyone": {
   "commit_7d": 0,
-  "commit_90d": 819,
+  "commit_90d": 486,
   "rel_ver": "v1.22.1",
   "rel_pub": "2026-09-29",
-  "rel_days": 87,
-  "rel_n90": 1,
+  "rel_days": 94,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -109,21 +109,21 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "databendlabs/databend": {
-  "commit_7d": 89,
-  "commit_90d": 621,
-  "rel_ver": "v1.2.980-nightly",
-  "rel_pub": "2026-12-24",
-  "rel_days": 1,
+  "commit_7d": 35,
+  "commit_90d": 641,
+  "rel_ver": "v1.2.981-nightly",
+  "rel_pub": "2026-12-27",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -139,21 +139,21 @@
    "Lua": 0,
    "C": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "k8sgpt-ai/k8sgpt": {
-  "commit_90d": 170,
-  "commit_7d": 14,
+  "commit_90d": 201,
+  "commit_7d": 38,
   "rel_ver": "v0.4.41",
   "rel_pub": "2026-10-21",
-  "rel_days": 65,
+  "rel_days": 72,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -171,10 +171,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6411,6 +6411,26 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "Harrypatria/Agentic-AI-Masterclass-Handbook-Usecases-Convergeni": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 99,
+   "Python": 1
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }

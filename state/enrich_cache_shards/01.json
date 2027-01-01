@@ -1,11 +1,11 @@
 {
  "harry0703/MoneyPrinterTurbo": {
-  "commit_7d": 63,
-  "commit_90d": 484,
-  "rel_ver": "v1.3.13",
-  "rel_pub": "2026-12-15",
-  "rel_days": 10,
-  "rel_n90": 6,
+  "commit_7d": 266,
+  "commit_90d": 610,
+  "rel_ver": "v1.3.14",
+  "rel_pub": "2026-12-26",
+  "rel_days": 6,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,18 +20,18 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "microsoft/generative-ai-for-beginners": {
-  "commit_7d": 14,
-  "commit_90d": 372,
+  "commit_7d": 0,
+  "commit_90d": 369,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "TypeScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -57,10 +57,10 @@
  },
  "plotly/dash": {
   "commit_7d": 0,
-  "commit_90d": 492,
+  "commit_90d": 445,
   "rel_ver": "v4.5.2",
   "rel_pub": "2026-11-27",
-  "rel_days": 28,
+  "rel_days": 35,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -76,21 +76,21 @@
    "JavaScript": 10,
    "CSS": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Skyvern-AI/skyvern": {
-  "commit_7d": 180,
-  "commit_90d": 1479,
-  "rel_ver": "v1.0.59",
-  "rel_pub": "2026-12-19",
-  "rel_days": 6,
+  "commit_7d": 168,
+  "commit_90d": 1549,
+  "rel_ver": "v1.0.60",
+  "rel_pub": "2026-12-29",
+  "rel_days": 3,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -106,10 +106,10 @@
    "Jinja": 1,
    "MDX": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -172,11 +172,11 @@
   }
  },
  "microsoft/FLAML": {
-  "commit_90d": 74,
-  "commit_7d": 20,
+  "commit_90d": 143,
+  "commit_7d": 69,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-12-22",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -192,10 +192,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20270101",
   "dim_ts": {
-   "commit": "20261225",
-   "release": "20261225",
+   "commit": "20270101",
+   "release": "20270101",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5492,16 +5492,16 @@
    "GLSL": 2,
    "PowerShell": 1
   },
-  "enriched_at": "20261230",
+  "enriched_at": "20270101",
   "dim_ts": {
    "release": "20261230",
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218",
-   "commit": "20261225"
+   "commit": "20270101"
   },
-  "commit_90d": 14,
-  "commit_7d": 12
+  "commit_90d": 18,
+  "commit_7d": 4
  },
  "XNCORP/XENIDE-HARNESS": {
   "rel_ver": "v1.0.1",
@@ -5986,6 +5986,33 @@
    "security": "20261231",
    "contrib": "20261231",
    "lang": "20261231"
+  }
+ },
+ "CrazyFondpeace/Fondpeace": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 14,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "TypeScript": 45,
+   "PowerShell": 0,
+   "Shell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20270101",
+  "dim_ts": {
+   "release": "20270101",
+   "security": "20270101",
+   "contrib": "20270101",
+   "lang": "20270101"
   }
  }
 }
