@@ -118,6 +118,13 @@ the archive matches its row in `SHA256SUMS.txt`, and `False` when it does not.
 $f = 'ARCHIVE.zip'; "$((Get-FileHash $f).Hash)  $f" -in (Get-Content SHA256SUMS.txt)
 ```
 
+To verify that a downloaded release archive or package came from this
+repository's release workflow, run
+`gh attestation verify --repo weavon/weavon --signer-workflow weavon/weavon/.github/workflows/release.yml -- ARCHIVE`.
+From a repository checkout, you can also check both the digest and the
+attestation in one command with
+`python3 -B scripts/verify_release_download.py ARCHIVE --checksums SHA256SUMS.txt`.
+
 Homebrew installs from the Weavon tap on macOS and Linux, together with the
 shell completions for bash, zsh and fish.
 
@@ -710,7 +717,7 @@ The table below lists every user-visible difference from Pandoc, and
 ## Safety
 
 Weavon treats each input as untrusted. Its readers stop at limits instead of
-stopping the program with a panic. The workspace has <!-- fact:crates -->75<!-- /fact --> crates, and the publish workflow publishes <!-- fact:crates_published -->74<!-- /fact --> of
+stopping the program with a panic. The workspace has <!-- fact:crates -->74<!-- /fact --> crates, and the publish workflow publishes <!-- fact:crates_published -->73<!-- /fact --> of
 them to crates.io. Each pure Rust crate sets
 `#![forbid(unsafe_code)]`. <!-- fact:crates_unsafe_boundary -->4<!-- /fact --> crates permit audited `unsafe` code at a
 boundary.
@@ -731,6 +738,8 @@ boundary.
 sandbox also applies to Typst and Org include directives. The HTML writer is
 not a sanitizer, so raw HTML in the input goes to the output, as in Pandoc.
 [`SECURITY.md`](SECURITY.md) tells you how to report a vulnerability.
+[`PRIVACY.md`](PRIVACY.md) explains what Weavon reads, when it uses the network,
+and what stays on your computer.
 
 ## Implementation and provenance
 

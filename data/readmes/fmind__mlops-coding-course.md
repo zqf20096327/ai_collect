@@ -83,4 +83,4 @@ Feel free to [submit pull requests](https://github.com/fmind/mlops-coding-course
 
 ## Donations
 
-If you find this course helpful and would like to support its creators, you can make a donation via [Stripe](https://donate.stripe.com/4gw8xT9oVbCc98s7ss).
+If you find this course helpful and would like to support its creators, you can sponsor the project via [GitHub Sponsors](https://github.com/sponsors/fmind).

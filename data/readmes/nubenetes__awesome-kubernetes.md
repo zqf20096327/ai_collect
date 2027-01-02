@@ -105,7 +105,8 @@ Nubenetes is organized into a dual-edition knowledge engine (V1 Exhaustive Archi
 awesome-kubernetes/
 ├── 📁 v2-docs/                          # ⭐️ V2 AGENTIC ELITE PORTAL: High-impact, AI-curated reference guides (182 pages)
 │   ├── 📄 index.md                      # V2 Home Portal with search, category cards, and learning pathways
-│   ├── 📄 blueprints.md                 # Visual Architecture Blueprints gallery (76 dark-slate SVG diagrams)
+│   ├── 📄 explore.md                    # Cross-portal multi-dimensional explorer (query DSL, Smart Lenses, CSV/JSON/MD export)
+│   ├── 📄 blueprints.md                 # Visual Architecture Blueprints gallery (133 dark-slate SVG diagrams)
 │   ├── 📄 topic-map.md                  # Full category directory heatmap with per-category resource counts
 │   ├── 📁 videos/                       # Curated Cloud Native video hub (64 playlists at nubenetes.com/videos/)
 │   └── 📄 *.md                          # Specialized V2 technical guides (Kubernetes, SRE, GitOps, AI/LLMs, Sovereign Cloud)
@@ -231,14 +232,14 @@ Additionally, as of May 2026, Nubenetes has reached the **Platinum Operational T
 ## 2. Repository Metrics and Evolution
 
 ### 2.1. The "Heart" of Nubenetes
-(Stats as of 2026-12-31)
+(Stats as of 2027-01-01)
 
 <!-- HEART_STATS_START -->
 | Metric | Value |
 | :--- | :--- |
-| **Total Technical Resources (Links)** | **22039+** |
+| **Total Technical Resources (Links)** | **22490+** |
 | **Specialized MD Pages** | **200** |
-| **Total Commits** | **8255+** |
+| **Total Commits** | **8497+** |
 | **Primary AI Engine** | **Google Gemini (Agentic)** |
 <!-- HEART_STATS_END -->
 
@@ -248,16 +249,16 @@ Top 10 categories by link volume in the exhaustive V1 archive.
 <!-- TOP_CATEGORIES_START -->
 | Category (Markdown Page) | Total Links |
 | :--- | :---: |
-| [Kubernetes](docs/kubernetes.md) | 1322 |
-| [Kubernetes Tools](docs/kubernetes-tools.md) | 856 |
-| [Terraform](docs/terraform.md) | 796 |
-| [Azure](docs/azure.md) | 679 |
-| [Demos](docs/demos.md) | 623 |
-| [Git](docs/git.md) | 606 |
-| [Ai Agents Mcp](docs/ai-agents-mcp.md) | 581 |
-| [Devsecops](docs/devsecops.md) | 547 |
-| [Aws](docs/aws.md) | 469 |
-| [Jenkins](docs/jenkins.md) | 462 |
+| [Kubernetes](docs/kubernetes.md) | 1354 |
+| [Kubernetes Tools](docs/kubernetes-tools.md) | 864 |
+| [Terraform](docs/terraform.md) | 807 |
+| [Azure](docs/azure.md) | 701 |
+| [Git](docs/git.md) | 661 |
+| [Demos](docs/demos.md) | 627 |
+| [Ai Agents Mcp](docs/ai-agents-mcp.md) | 602 |
+| [Devsecops](docs/devsecops.md) | 570 |
+| [Aws](docs/aws.md) | 476 |
+| [Managed Kubernetes In Public Cloud](docs/managed-kubernetes-in-public-cloud.md) | 466 |
 <!-- TOP_CATEGORIES_END -->
 
 ### 2.3. Historical Growth (Commits and References)
@@ -276,7 +277,8 @@ The growth of Nubenetes reflects the acceleration of the Cloud Native ecosystem.
 | 6 | 2023 | 30 | 123 | Maintenance & Refinement |
 | 7 | 2024 | 53 | 218 | Curation Strategy Pivot |
 | 8 | 2025 | 5 | 20 | Stability & Research Phase |
-| 9 | 2026 | 4696 | 19,394 | **Agentic AI Surge** (May 2026 Inception) |
+| 9 | 2026 | 4698 | 19,402 | **Agentic AI Surge** (May 2026 Inception) |
+| 10 | 2027 | 240 | 991 | Continuing Evolution |
 <!-- ANNUAL_GROWTH_END -->
 
 <!-- ANNUAL_CHART_START -->
@@ -290,10 +292,10 @@ config:
 ---
 xychart-beta
     title "Nubenetes Annual Growth Metrics (2018–2026)"
-    x-axis ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
+    x-axis ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027"]
     y-axis "Volume (Commits / Estimated New Refs)" 0 --> 20000
-    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 19394]
-    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4696]
+    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 19402, 991]
+    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4698, 240]
 ```
 <!-- ANNUAL_CHART_END -->
 
@@ -304,7 +306,7 @@ xychart-beta
 | 2026-04 | 25 | 103 | Active Curation |
 | 2026-05 | 2101 | 8,677 | **Agentic Inception (Gemini Era)** |
 | 2026-06 | 853 | 3,522 | Active Curation |
-| 2026-12 | 634 | 2,618 | Active Curation |
+| 2026-12 | 636 | 2,626 | Active Curation |
 | 2026-11 | 394 | 1,627 | Active Curation |
 | 2026-07 | 382 | 1,577 | Active Curation |
 | 2026-10 | 170 | 702 | Active Curation |
@@ -322,38 +324,38 @@ This distribution is calculated dynamically from `data/inventory.yaml` across in
 <!-- PILLAR_CHART_START -->
 ```mermaid
 pie title Nubenetes Major Ecosystem Pillars
-    "Kubernetes and Containers" : 5699
-    "Hyperscalers and Public Cloud" : 2424
-    "Foundations, Linux and Demos" : 2222
-    "CI/CD, Git and GitOps" : 2060
-    "SRE, Observability and Platform Eng" : 1825
-    "Developer Ecosystem and APIs" : 1660
-    "AI, Agents, MCP and MLOps" : 1336
-    "Infra as Code and Config Mgmt" : 1289
-    "Security and DevSecOps" : 1059
-    "Data, Messaging and Storage" : 972
-    "Networking and Service Mesh" : 772
-    "FinOps, Agile and Career" : 752
-    "Sovereign Cloud and AI Neoclouds" : 383
+    "Kubernetes and Containers" : 5794
+    "Hyperscalers and Public Cloud" : 2463
+    "Foundations, Linux and Demos" : 2312
+    "CI/CD, Git and GitOps" : 2123
+    "SRE, Observability and Platform Eng" : 1873
+    "Developer Ecosystem and APIs" : 1689
+    "AI, Agents, MCP and MLOps" : 1396
+    "Infra as Code and Config Mgmt" : 1305
+    "Security and DevSecOps" : 1092
+    "Data, Messaging and Storage" : 986
+    "Networking and Service Mesh" : 784
+    "FinOps, Agile and Career" : 763
+    "Sovereign Cloud and AI Neoclouds" : 420
 ```
 <!-- PILLAR_CHART_END -->
 
 <!-- PILLAR_SUMMARY_START -->
 | Ecosystem Pillar | Indexed Refs | Share | Pages | Scope and Key Domains |
 | :--- | :---: | :---: | :---: | :--- |
-| **Kubernetes and Containers** | 5,699 | 25.4% | 32 | Core K8s, tools, operators, autoscaling, storage, Helm, Kustomize, Docker, OpenShift (OCP 3/4/5), VMware Exit and Virtualization, Nutanix AHV/NKP, Rancher, Managed K8s, Serverless |
-| **Hyperscalers and Public Cloud** | 2,424 | 10.8% | 30 | AWS (core + specialized sub-hubs), Azure, GCP, IBM Cloud, OCI, DigitalOcean, Edge Computing, Architecture Diagrams |
-| **Foundations, Linux and Demos** | 2,222 | 9.9% | 10 | Cloud Native introductions, Linux internals, live demos and boilerplates, cheatsheets, curated awesome lists |
-| **CI/CD, Git and GitOps** | 2,060 | 9.2% | 14 | Git workflows, Argo CD, Flux, Tekton, Jenkins and alternatives, OpenShift Pipelines, SonarQube, OCI registries |
-| **SRE, Observability and Platform Eng** | 1,825 | 8.1% | 13 | Monitoring, Prometheus, Grafana, K8s observability, SRE, DevOps, Developer Portals, Chaos Engineering, QA and TestOps |
-| **Developer Ecosystem and APIs** | 1,660 | 7.4% | 25 | Python, Go, Java and JVM tuning, JavaScript, .NET, REST/gRPC/OpenAPI, Postman, VS Code, Chrome DevTools |
-| **AI, Agents, MCP and MLOps** | 1,336 | 6.0% | 13 | AI Agents and MCP, AI Engineering 2026 Roadmap, Forward Deployed Engineering (FDE), RAG and OKF, Enterprise AI Platforms, LLM Evals, AI Infra, MLOps |
-| **Infra as Code and Config Mgmt** | 1,289 | 5.7% | 8 | Terraform/OpenTofu, Ansible, Crossplane, Pulumi, IaC patterns, Liquibase database migrations |
-| **Security and DevSecOps** | 1,059 | 4.7% | 5 | DevSecOps, Kubernetes security, Policy as Code (OPA/Kyverno), container and supply-chain security |
-| **Data, Messaging and Storage** | 972 | 4.3% | 9 | Cloud Data Platforms (Databricks, Snowflake, Open Lakehouse, Iceberg, ClickHouse, Trino), Relational databases, Crunchy Data, NoSQL, Kafka/NATS/RabbitMQ messaging, YAML |
-| **Networking and Service Mesh** | 772 | 3.4% | 7 | K8s CNI/eBPF/Gateway API networking, Istio, Service Mesh, Cloudflare, caching, reverse proxies and web servers |
-| **FinOps, Agile and Career** | 752 | 3.3% | 13 | Cloud FinOps, Agile/PM tooling, e-learning, interview preparation, recruitment, freelancing, remote engineering |
-| **Sovereign Cloud and AI Neoclouds** | 383 | 1.7% | 20 | European Sovereign Cloud and Private DCs (12 EU/country guides) and Global GPU AI Neoclouds (8 regional/stack guides) |
+| **Kubernetes and Containers** | 5,794 | 25.2% | 32 | Core K8s, tools, operators, autoscaling, storage, Helm, Kustomize, Docker, OpenShift (OCP 3/4/5), VMware Exit and Virtualization, Nutanix AHV/NKP, Rancher, Managed K8s, Serverless |
+| **Hyperscalers and Public Cloud** | 2,463 | 10.7% | 30 | AWS (core + specialized sub-hubs), Azure, GCP, IBM Cloud, OCI, DigitalOcean, Edge Computing, Architecture Diagrams |
+| **Foundations, Linux and Demos** | 2,312 | 10.1% | 10 | Cloud Native introductions, Linux internals, live demos and boilerplates, cheatsheets, curated awesome lists |
+| **CI/CD, Git and GitOps** | 2,123 | 9.2% | 14 | Git workflows, Argo CD, Flux, Tekton, Jenkins and alternatives, OpenShift Pipelines, SonarQube, OCI registries |
+| **SRE, Observability and Platform Eng** | 1,873 | 8.1% | 13 | Monitoring, Prometheus, Grafana, K8s observability, SRE, DevOps, Developer Portals, Chaos Engineering, QA and TestOps |
+| **Developer Ecosystem and APIs** | 1,689 | 7.3% | 25 | Python, Go, Java and JVM tuning, JavaScript, .NET, REST/gRPC/OpenAPI, Postman, VS Code, Chrome DevTools |
+| **AI, Agents, MCP and MLOps** | 1,396 | 6.1% | 13 | AI Agents and MCP, AI Engineering 2026 Roadmap, Forward Deployed Engineering (FDE), RAG and OKF, Enterprise AI Platforms, LLM Evals, AI Infra, MLOps |
+| **Infra as Code and Config Mgmt** | 1,305 | 5.7% | 8 | Terraform/OpenTofu, Ansible, Crossplane, Pulumi, IaC patterns, Liquibase database migrations |
+| **Security and DevSecOps** | 1,092 | 4.7% | 5 | DevSecOps, Kubernetes security, Policy as Code (OPA/Kyverno), container and supply-chain security |
+| **Data, Messaging and Storage** | 986 | 4.3% | 9 | Cloud Data Platforms (Databricks, Snowflake, Open Lakehouse, Iceberg, ClickHouse, Trino), Relational databases, Crunchy Data, NoSQL, Kafka/NATS/RabbitMQ messaging, YAML |
+| **Networking and Service Mesh** | 784 | 3.4% | 7 | K8s CNI/eBPF/Gateway API networking, Istio, Service Mesh, Cloudflare, caching, reverse proxies and web servers |
+| **FinOps, Agile and Career** | 763 | 3.3% | 13 | Cloud FinOps, Agile/PM tooling, e-learning, interview preparation, recruitment, freelancing, remote engineering |
+| **Sovereign Cloud and AI Neoclouds** | 420 | 1.8% | 20 | European Sovereign Cloud and Private DCs (12 EU/country guides) and Global GPU AI Neoclouds (8 regional/stack guides) |
 <!-- PILLAR_SUMMARY_END -->
 
 #### 2.4.2. Global Linguistic Diversity
@@ -362,10 +364,10 @@ Reflecting Nubenetes' mission of global access while maintaining technical Engli
 <!-- SUB_ECO_CHART_START -->
 ```mermaid
 pie title Linguistic Diversity (Global Access)
-    "English" : 19835
-    "Spanish" : 1322
-    "French" : 220
-    "Others" : 661
+    "English" : 20241
+    "Spanish" : 1349
+    "French" : 224
+    "Others" : 674
 ```
 <!-- SUB_ECO_CHART_END -->
 
@@ -910,11 +912,11 @@ Cost per automated workflow run on the `master` trunk branch (post-December 2026
 
 | Execution Type | Frequency | New Links | Model Tier | Cost per Run (EUR) |
 | :--- | :--- | :---: | :--- | :---: |
-| **Monthly Agentic Curation (`01.1`)** | 1/month | Up to 150 | Free-First (GitHub Models / Free Key) -> `gemini-2.5-flash` / `lite` | **€0.00–€0.12** (Hard cap **€1.00**) |
-| **Weekly Intelligence Digest (`09`)** | 1/week | Incremental | Free-First -> `gemini-2.5-flash` | **€0.00–€0.04** (Hard cap **€0.25**) |
-| **Quarterly Link Cleaner (`02.1`)** | 1/quarter | 21,800+ health | Local Cache + `gemini-2.5-flash` (capped rescue) | **€0.00–€0.20** (Hard cap **€0.75**) |
+| **Monthly Agentic Curation (`01.1`)** | 1/month | Up to 150 | Free-First (`GEMINI_FREE_PR_KEY` €0.00) -> `GEMINI_COST_OPTIMAL` dynamic Lite-first | **€0.00–€0.12** (Hard cap **€1.00**) |
+| **Weekly Intelligence Digest (`09`)** | 1/week | Incremental | Free-First (`GEMINI_FREE_PR_KEY` €0.00) -> `GEMINI_COST_OPTIMAL` dynamic Lite-first | **€0.00–€0.04** (Hard cap **€0.25**) |
+| **Quarterly Link Cleaner (`02.1`)** | 1/quarter | 21,800+ health | Local Cache + `GEMINI_COST_OPTIMAL` dynamic Lite-first (capped rescue) | **€0.00–€0.20** (Hard cap **€0.75**) |
 | **V2 Elite Sync (`04.1` / `04.2`)** | Per merge | Derived V2 | Deterministic `--render-only` | **€0.00** (Zero AI tokens) |
-| **Safe PR Gatekeeper (`07.1`)** | Per PR event | 1-3 | GitHub Models / `GEMINI_FREE_PR_KEY` | **€0.00** |
+| **Safe PR Gatekeeper (`07.1`)** | Per PR event | 1-3 | `GEMINI_FREE_PR_KEY` (evergreen `-latest` + self-healing fallback) | **€0.00** |
 
 #### 3. Monthly Operational Footprint (OPEX)
 Projected monthly budget for 24/7 autonomous maintenance with December 2026 FinOps controls active.
@@ -1048,8 +1050,8 @@ Following a December 2026 cost-spike incident, Nubenetes underwent a full FinOps
 
 | FinOps Lever / Feature | Status | Exact Setting / Location | Cost Justification |
 | :--- | :--- | :--- | :--- |
-| **1. Free-First AI Cascade** | **Enabled** | `GEMINI_FREE_FIRST=true` (`models: read` + `GEMINI_FREE_PR_KEY`) in `01.1`, `01.2`, `03.2`, `03.3`, `09` | Routes non-grounded calls through GitHub Models (`€0.00`) and `GEMINI_FREE_PR_KEY` (`€0.00`) before touching Pay-As-You-Go (`GEMINI_API_KEY_1`). |
-| **2. Cheaper Model Pinning** | **Pinned** | `GEMINI_FAST_MODEL=gemini-2.5-flash` (`€0.30/€2.40`) and `GEMINI_LITE_MODEL=gemini-2.5-flash-lite` (`€0.12/€0.45`) | Replaces `gemini-4-hydrogen` (`€1.45/€7.15`) and `gemini-4-carbon` (`€3.80/€19.00`), cutting unit token prices by **3x–15x**; Lite handles triage, FastPass, rebuttals, and heading placement. |
+| **1. Free-First AI Cascade** | **Enabled** | `GEMINI_FREE_FIRST=true` + `DISABLE_GITHUB_MODELS=true` (`GEMINI_FREE_PR_KEY`, €0.00) in `01.1`–`01.4`, `02.1`, `03.2`, `03.3`, `09` | Skips retired `models.github.ai` (July 30, 2026) and dynamically discovers accessible Free-Tier Lite/Fast models via `x-goog-api-key` (`€0.00`, auto-evicting `404` / `limit: 0` models) before touching Pay-As-You-Go (`GEMINI_API_KEY_1`). |
+| **2. Self-Evolving Cost-Optimal Discovery** | **Enabled** | `GEMINI_COST_OPTIMAL=true` (zero static `gemini-2.5-*` pins) in `01.1`–`01.4`, `02.1`, `03.2`, `03.3`, `09` | Replaces brittle version pins with live `/v1beta/models` auto-discovery that filters `_DEPRECATED_MODELS`, prefers lowest-cost Lite tiers first (`gemini-2.5-flash-lite` `€0.12/€0.45` on legacy keys, `gemini-3.5-flash-lite` `€0.30/€2.40` / `gemini-flash-lite-latest`, auto-adopting future Gen-4+/5+ Lite models), and keeps `gemini-helium` / `gemini-4-hydrogen` (`€1.45/€7.15`) as resilient Fast fallbacks. |
 | **3. Two-Stage Triage Funnel** | **Enabled** | `CURATION_TWO_STAGE_TRIAGE=true` (`_triage_assets_fast` in `src/agentic_curator.py`, batch 50) | Filters Title + URL + 200-char snippet via Free/Lite **before** downloading full HTML or running Stage-2 `Curator` (eliminates ~50–70% noise at near-zero cost). |
 | **4. Source and Volume Selectivity** | **Enabled** | `RSS_MAX_PER_FEED=5`, `CURATION_MAX_LINKS=150`, undated RSS skipped, `117` redundant/0%-yield feeds removed from `data/curation_sources.yaml` | Eliminated `108` duplicate `releases.atom` feeds, `4` `commits/main.atom` feeds, `3` press/0%-yield feeds, pre-releases (`alpha`/`beta`/`rc`), roundup/hiring noise, and repeated repo releases. |
 | **5. Compact Scoring Mandates** | **Enabled** | `get_scoring_mandates()` in `src/mandate_ingestor.py` | Compresses injected mandates from `~8,838` tokens (all 61 mandates) to `~450` tokens (8 evaluation mandates), saving **~94% input tokens** per call. |
@@ -1070,6 +1072,13 @@ Following a December 2026 cost-spike incident, Nubenetes underwent a full FinOps
 | `03.3. V2 Video Hub Builder` | Monthly 1st (weekly stats = €0.00) | **€0.50** | `100` | `10` |
 | `09. Weekly Intelligence Digest` | Weekly Mon | **€0.25** | `80` | `0` |
 | `04.1` / `04.2` / `07.1` | Publish / PR Gatekeeper | **€0.00** (`04.1`/`04.2` zero-AI; `07.1` Free Tier only) | `0` paid | `0` |
+
+#### 5. V2 AI Architect Advisor Hard Monthly Ceiling (`<= €3.00/month`)
+
+The Nubenetes V2 portal ships a **Progressive Hybrid AI Architect Advisor** (`docs/static/v2_advisor.js` lazy-loaded on demand via `Cmd/Ctrl+J`, sticky header `Ask AI`, Portal Guide menu leaf, Hero Omnisearch, and zero-match Search Rescue):
+- **Layer 1 (€0.00 Static Retrieval + Option C Handoff)**: Deterministic client-side hybrid retrieval over `v2-docs/api/advisor-index.json` and partitioned `/api/categories/{slug}.json` files, with Architect Guardrail filters (`Production-Ready`, `Permissive FOSS`, `CNCF Only`, `2025-2026 Fresh`), English-default multilingual detection, consultative synthesis, optional BYOK / Chrome Prompt API support, and 1-click grounded prompt handoff.
+- **Layer 2 (Optional Cloudflare Worker + Atomic Durable Object — `workers/advisor-proxy/`)**: Free-First cascade using an isolated unbilled Google AI Studio project (`GEMINI_FREE_API_KEY`, `€0.00/month` real spend) falling back only if configured to `GEMINI_API_KEY` guarded by a serialized SQLite-backed `FinOpsBudgetLedger` Durable Object enforcing integer micro-euro accounting (`ABSOLUTE_MAX_MONTHLY_MICROS = 3_000_000`, hard-clamped `<= €3.00/month`), two-phase worst-case pre-call reservations, crash-fail-closed settlement (`> 90s` or missing `usageMetadata` bills 100% of `worstCaseMicros`), daily smooth-pacing sub-cap (`€0.15/day`), dynamic `/v1beta/models` Lite/Flash auto-discovery (`MODEL_FORBIDDEN` on all Pro/Frontier models, `0` grounding tools), 24h Edge Cache, zero-secret / zero-identity guided deploy script (`workers/advisor-proxy/deploy_case_b.sh`), and graceful degradation back to Layer 1 (`€0.00`) whenever capped or offline.
+- **Layer 3 (€0.00 Dedicated Public Remote Streamable HTTP MCP Server & Local CLI)**: Isolated zero-secret, zero-Durable-Object Cloudflare Worker (`workers/mcp/`) at `https://mcp.nubenetes.workers.dev/mcp` (backward-compatible alias at `nubenetes-v2-advisor-proxy.nubenetes.workers.dev/mcp`, discovery manifest at `/.well-known/mcp.json` and `/api/mcp.json`, 1-click config snippets at `/explore/#connect-mcp`), paired with the pure-stdlib local server/CLI (`python3 -m src.nubenetes_mcp --mcp`). Exposes 5 read-only tools (`search_resources`, `search_blueprints`, `get_category_hub`, `audit_stack_governance`, `list_categories`), 3 resources, and 2 prompts at zero LLM token cost.
 
 ---
 
@@ -1147,38 +1156,4 @@ The heart of the new Nubenetes is a suite of AI Agents that operate on our `mast
 > - **Empirical Cost-Benefit Audit (December 6, 2026 — Run `47670889931` / PR `#705`)**: During the December 6, 2026 monthly curation run, the debate protocol triggered **197 times**, consuming **`~41%` of total run spend** (multiplying API calls across the 3 expert personas, rebuttal rounds, and synthesis), while yielding **`0 / 197` accepted resources** — a high token and grounding cost for zero practical improvement in final portal curation quality.
 > - **What Is Omitted in Crons vs. Available On-Demand**: Scheduled crons skip only the 3-persona borderline tie-breaker (*Security Architect*, *Cloud Native SRE*, *AI Platform Engineer*) and appending new examples to `resolved_debates` in `src/memory/health_learning.json`. The full implementation in [`src/v2_debate.py`](src/v2_debate.py) remains intact and hardened (tightened borderline band `76–82` and hard cap `GEMINI_MAX_DEBATES_PER_RUN=25`) and can be enabled anytime for manual runs with `ENABLE_DEBATE=true`. See [Section 7.7](#77-december-2026-finops-overhaul-incident-audit-cost-controls-and-active-configuration) for the complete incident audit and before/after EUR cost comparison.
 
-To eliminate individual LLM rating bias, resolve borderline cases, and prevent architectural rating drift when enabled, Nubenetes provides a structured multi-agent debate process. This ensures that resources included in the V2 Elite portal meet the high-density requirements of a 2026 Cloud Architect.
-
-```mermaid
-graph TD
-    A["New Resource Found"] --> FP["Fast-Pass Evaluator<br/>(Flash)"]
-    FP -->|Confident Score Outside 76-82| G["Accept /<br/>Reject Directly"]
-    FP -->|Borderline Score 76-82| B["Persona 1:<br/>Security Architect"]
-    FP -->|Borderline Score 76-82| C["Persona 2:<br/>Cloud Native SRE"]
-    FP -->|Borderline Score 76-82| D["Persona 3:<br/>AI Platform Engineer"]
-    B --> E["Independent Expert<br/>Evaluations"]
-    C --> E
-    D --> E
-    E -->|Expert Scores Diverge >= 15 points| F["Trigger<br/>Debate Round"]
-    E -->|Expert Scores Converge| G
-    F --> H["Round-Robin Discussion:<br/>Argue Pros and Cons"]
-    H --> I["Consensus Reached and<br/>Final Score Assigned"]
-    I --> J["Save Decision to<br/>Persistent Memory JSON"]
-    G --> J
-```
-
-#### 8.3.1. Panel of Expert Personas
-The panel consists of three distinct virtual expert roles, each prompting Gemini with specialized priorities:
-*   **Security Architect**: Evaluates license changes (e.g., transitions from permissive MIT/Apache 2.0 to restrictive BSL/SSPL), supply-chain compliance, vulnerability history, and enterprise readiness.
-*   **Cloud Native SRE**: Prioritizes production readiness, high availability, performance overhead, community activity (commits and stars), and operational scalability.
-*   **AI Platform Engineer**: Judges developer productivity, ease of integration with the modern AI stack (e.g., Model Context Protocol (MCP) tools), and overall 2026 Cloud Native architectural relevance.
-
-#### 8.3.2. Protocol Execution Flow
-The debate protocol executes in the following phases:
-1.  **Fast-Pass Screening**: A single-call evaluator rates the resource. If the rating is highly confident (score $\le 75$ or $\ge 83$), it bypasses the expert panel entirely.
-2.  **Expert Evaluation (Borderline Cases)**: If the screening rating is borderline (`[76, 82]`), the three expert personas (Security, SRE, and AI/Developer DX) independently evaluate the resource (using Google Search Grounding to check the live state of the project). They assign an architectural impact score (0–100) and write a 1–2 sentence justification.
-3.  **Divergence Assessment and Rebuttal**: If the difference between the highest and lowest assigned scores is **$\ge 15$ points**, a debate round is triggered. Each expert receives the scores and justifications of their peers and is asked to defend or revise their score in a rebuttal round.
-4.  **Consensus and Synthesis**: The final consensus score is the average of the revised scores of the three personas. A curation synthesis agent compiles the justifications and rebuttals, generating a refined, high-density technical summary (2–5 sentences) and selecting precise ecosystem tags (e.g., `[DE FACTO STANDARD]`, `[ENTERPRISE-STABLE]`, `[EMERGING]`).
-
-#### 8.3.3. Integration Points
-*   **Discovery Ingestion**: Hooked into [`s
+To eliminate individual LLM rating bias, resolve borderline

@@ -1,216 +1,188 @@
-<p align="center"><img src="assets/yamz-banner.svg" alt="Yamz" width="640"></p>
-
 <p align="center">
-<b>Run 100 GB-class AI models on one desktop machine.</b><br>Open source. OpenAI API. Built on <a href="https://github.com/turboderp-org/exllamav3">ExLlamaV3</a>.</p>
-
-<p align="center">
-<a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/licence-MIT-444444"></a>
-<img alt="AMD" src="https://img.shields.io/badge/AMD-gfx1151%20%7C%20ROCm%207-444444">
-<img alt="NVIDIA" src="https://img.shields.io/badge/NVIDIA-RTX%203090%20%7C%20CUDA-444444">
-<img alt="Apple" src="https://img.shields.io/badge/Apple-M5%20Ultra%20%7C%20MLX-444444">
-<img alt="Python" src="https://img.shields.io/badge/python-3.12-444444">
-<a href="https://huggingface.co/yamz-labs"><img alt="Hugging Face" src="https://img.shields.io/badge/weights-Hugging%20Face-444444"></a>
-<a href="https://x.com/YamzLabs"><img alt="X" src="https://img.shields.io/badge/news-%40YamzLabs-444444"></a>
+  <a href="https://yamzlabs.com">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/titan-still.webp">
+      <img src="assets/titan.webp" alt="Kyojin — big open models on your own machine" width="100%">
+    </picture>
+  </a>
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#speed-by-context">Speed</a> · <a href="#models">Models</a> · <a href="#read-more">Docs</a></p>
+<h1 align="center">Kyojin</h1>
 
-<table align="center">
-<tr><td align="center" width="25%"><a href="https://huggingface.co/yamz-labs/GLM-5.3-Flash-EXL3-Yamz"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/card-glm-dark.svg"><img src="doc/img/home/card-glm-light.svg" alt="GLM-5.3-Flash on Strix Halo: 32 tok/s decode, 633 tok/s prefill" width="100%"></picture></a></td><td align="center" width="25%"><a href="https://huggingface.co/yamz-labs/Qwen3.8-Flash-Next-EXL3-Yamz"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/card-flash-next-dark.svg"><img src="doc/img/home/card-flash-next-light.svg" alt="Qwen3.8-Flash-Next on Strix Halo: 53 tok/s decode, 1,576 tok/s prefill" width="100%"></picture></a></td><td align="center" width="25%"><a href="https://huggingface.co/turboderp/Qwen3.8-27B-exl3/tree/SC_4.00bpw_H5_V6"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/card-qwen27-dark.svg"><img src="doc/img/home/card-qwen27-light.svg" alt="Qwen3.8-27B on RTX 3090: 75 tok/s decode, 1,621 tok/s prefill" width="100%"></picture></a></td><td align="center" width="25%"><a href="https://huggingface.co/yamz-labs/DeepSeek-V4.1-Flash-EXL3-Yamz"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/card-ds41-dark.svg"><img src="doc/img/home/card-ds41-light.svg" alt="DeepSeek V4.1 Flash on Mac Studio M5 Ultra: 62 tok/s decode, 3,001 tok/s prefill" width="100%"></picture></a></td></tr>
-</table>
+<p align="center">
+  <strong>Big models. Your machine.</strong><br>
+  Native local inference for Apple Silicon, NVIDIA and AMD Strix Halo — OpenAI and Anthropic APIs for chat, tools and coding agents.
+</p>
 
-<p align="center"><sub>Decode and prefill tok/s at 8K (RTX: 5K), served. Measured on Kyojin 1.8.10 (Strix Halo) and 1.8.9 (RTX, Mac); the Hy4-flash numbers in the table below are 1.9.1.</sub></p>
+<p align="center">
+  <a href="https://github.com/Yamz-Labs/kyojin/releases/latest"><img alt="Release" src="https://img.shields.io/badge/release-v2.0.0-002fa7?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
+  <a href="https://yamzlabs.com/worlds/"><img alt="Interactive 3D worlds" src="https://img.shields.io/badge/demo-20%203D%20worlds-002fa7?style=flat-square"></a>
+  <a href="https://huggingface.co/yamz-labs"><img alt="Weights on Hugging Face" src="https://img.shields.io/badge/weights-Hugging%20Face-444444?style=flat-square&logo=huggingface&logoColor=white"></a>
+  <a href="https://x.com/YamzLabs"><img alt="@YamzLabs on X" src="https://img.shields.io/badge/%40YamzLabs-111111?style=flat-square&logo=x&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="https://yamzlabs.com"><b>Website</b></a> ·
+  <a href="https://yamzlabs.com/worlds/"><b>3D worlds</b></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#speed">Speed</a> ·
+  <a href="#what-runs-where">Models</a> ·
+  <a href="#how-it-works">Architecture</a> ·
+  <a href="docs/RELEASE_NOTES_V2.md">Release notes</a>
+</p>
 
 ## Quick start
 
-Strix Halo (AMD): install ROCm torch and build once ([doc/install.md](doc/install.md)), then GLM-5.3-Flash:
+```bash
+curl -fsSL https://raw.githubusercontent.com/Yamz-Labs/kyojin/main/install.sh | sh
+kyojin launch            # detects hardware, downloads a fitting model, starts the server
+```
+
+Open **http://localhost:8080/ui** to chat, or connect a coding agent from another terminal:
 
 ```bash
+kyojin connect claude    # or codex, opencode, hermes — add --write to save the config
+```
+
+Tested on a Mac Studio M5 Ultra (256 GB), an NVIDIA RTX 3090 (24 GB) and an AMD Strix Halo (128 GB, Ubuntu 24.04+). Other Apple Silicon Macs and NVIDIA RTX 30-series+ GPUs work when the model fits (the installer compiles from source once when no prebuilt binary matches). Docker, Strix Halo memory setup, custom ports, updates and removal: [setup notes](docs/SETUP_NOTES.md).
+
+<details>
+<summary><b>Build from source &amp; API endpoints</b></summary>
+
+```bash
+# Mac or NVIDIA. On AMD Strix Halo, use install.sh or Docker (bundles AMD's PyTorch).
 git clone https://github.com/Yamz-Labs/kyojin && cd kyojin
-hf download yamz-labs/GLM-5.3-Flash-EXL3-Yamz --local-dir ./glm-pack
-python tools/glm/serve.py --model ./glm-pack --port 8000 -c 131072 --num-draft 2
+pip install -e ".[cuda,chat]"           # Apple Silicon: ".[mlx,chat]"
+python -m kyojin_core.ext.build         # once, on NVIDIA
+python -m kyojin_core.server --model ./pack --device cuda --port 8080    # Mac: --device mlx
 ```
 
-Hy4-flash (GGUF Q3_K, 64K context, one Strix Halo machine): after the install of [doc/install.md](doc/install.md), download the publisher's GGUF, build the kernels once and run `tools/hy4/serve.py` ([doc/hy4.md](doc/hy4.md)):
+- **OpenAI API:** `/v1/chat/completions`, `/v1/completions`, `/v1/responses`
+- **Anthropic API:** `/v1/messages`
+- **Utility &amp; telemetry:** `/v1/models`, `/v1/tokenize`, `/health`, `/v1/stats`, `/metrics` (Prometheus), `/admin/flags` (localhost only, with `KYOJIN_ADMIN_FLAGS=1`)
+
+</details>
+
+## 20 worlds, coded by local models
+
+Five prompts, four local models running on Kyojin V2. Each model coded its three.js world, rendered it, inspected the result with vision, and went back to fix it. Click any scene to open it live in your browser.
+
+<sub>Columns (left → right): <b>DeepSeek V4.1</b> (Mac M5 Ultra) · <b>Mistral 5 Nano</b> (Strix Halo) · <b>Hy4.1 Flash</b> (Strix Halo) · <b>Muse Glimmer 1.5</b> (RTX 3090)</sub>
+
+<p align="center">
+  <a href="https://yamzlabs.com/worlds/#kyoto-fuji/deepseek-v4-1"><img src="assets/worlds/kyoto-fuji_deepseek-v4-1.webp" width="24%" alt="Kyoto &amp; Mt. Fuji — DeepSeek V4.1"></a>
+  <a href="https://yamzlabs.com/worlds/#kyoto-fuji/mistral-5-nano"><img src="assets/worlds/kyoto-fuji_mistral-5-nano.webp" width="24%" alt="Kyoto &amp; Mt. Fuji — Mistral 5 Nano"></a>
+  <a href="https://yamzlabs.com/worlds/#kyoto-fuji/hy4-1-flash"><img src="assets/worlds/kyoto-fuji_hy4-1-flash.webp" width="24%" alt="Kyoto &amp; Mt. Fuji — Hy4.1 Flash"></a>
+  <a href="https://yamzlabs.com/worlds/#kyoto-fuji/muse-1-5"><img src="assets/worlds/kyoto-fuji_muse-1-5.webp" width="24%" alt="Kyoto &amp; Mt. Fuji — Muse Glimmer 1.5"></a>
+  <br>
+  <a href="https://yamzlabs.com/worlds/#viaduct-train/deepseek-v4-1"><img src="assets/worlds/viaduct-train_deepseek-v4-1.webp" width="24%" alt="Viaduct Train — DeepSeek V4.1"></a>
+  <a href="https://yamzlabs.com/worlds/#viaduct-train/mistral-5-nano"><img src="assets/worlds/viaduct-train_mistral-5-nano.webp" width="24%" alt="Viaduct Train — Mistral 5 Nano"></a>
+  <a href="https://yamzlabs.com/worlds/#viaduct-train/hy4-1-flash"><img src="assets/worlds/viaduct-train_hy4-1-flash.webp" width="24%" alt="Viaduct Train — Hy4.1 Flash"></a>
+  <a href="https://yamzlabs.com/worlds/#viaduct-train/muse-1-5"><img src="assets/worlds/viaduct-train_muse-1-5.webp" width="24%" alt="Viaduct Train — Muse Glimmer 1.5"></a>
+  <br>
+  <a href="https://yamzlabs.com/worlds/#orrery/deepseek-v4-1"><img src="assets/worlds/orrery_deepseek-v4-1.webp" width="24%" alt="Celestial Orrery — DeepSeek V4.1"></a>
+  <a href="https://yamzlabs.com/worlds/#orrery/mistral-5-nano"><img src="assets/worlds/orrery_mistral-5-nano.webp" width="24%" alt="Celestial Orrery — Mistral 5 Nano"></a>
+  <a href="https://yamzlabs.com/worlds/#orrery/hy4-1-flash"><img src="assets/worlds/orrery_hy4-1-flash.webp" width="24%" alt="Celestial Orrery — Hy4.1 Flash"></a>
+  <a href="https://yamzlabs.com/worlds/#orrery/muse-1-5"><img src="assets/worlds/orrery_muse-1-5.webp" width="24%" alt="Celestial Orrery — Muse Glimmer 1.5"></a>
+  <br>
+  <a href="https://yamzlabs.com/worlds/#glass-reef/deepseek-v4-1"><img src="assets/worlds/glass-reef_deepseek-v4-1.webp" width="24%" alt="Glass Reef — DeepSeek V4.1"></a>
+  <a href="https://yamzlabs.com/worlds/#glass-reef/mistral-5-nano"><img src="assets/worlds/glass-reef_mistral-5-nano.webp" width="24%" alt="Glass Reef — Mistral 5 Nano"></a>
+  <a href="https://yamzlabs.com/worlds/#glass-reef/hy4-1-flash"><img src="assets/worlds/glass-reef_hy4-1-flash.webp" width="24%" alt="Glass Reef — Hy4.1 Flash"></a>
+  <a href="https://yamzlabs.com/worlds/#glass-reef/muse-1-5"><img src="assets/worlds/glass-reef_muse-1-5.webp" width="24%" alt="Glass Reef — Muse Glimmer 1.5"></a>
+  <br>
+  <a href="https://yamzlabs.com/worlds/#popup-book/deepseek-v4-1"><img src="assets/worlds/popup-book_deepseek-v4-1.webp" width="24%" alt="Pop-Up Book — DeepSeek V4.1"></a>
+  <a href="https://yamzlabs.com/worlds/#popup-book/mistral-5-nano"><img src="assets/worlds/popup-book_mistral-5-nano.webp" width="24%" alt="Pop-Up Book — Mistral 5 Nano"></a>
+  <a href="https://yamzlabs.com/worlds/#popup-book/hy4-1-flash"><img src="assets/worlds/popup-book_hy4-1-flash.webp" width="24%" alt="Pop-Up Book — Hy4.1 Flash"></a>
+  <a href="https://yamzlabs.com/worlds/#popup-book/muse-1-5"><img src="assets/worlds/popup-book_muse-1-5.webp" width="24%" alt="Pop-Up Book — Muse Glimmer 1.5"></a>
+</p>
+
+<p align="center">
+  <a href="https://yamzlabs.com/worlds/"><b>Explore all 20 interactive 3D worlds in your browser →</b></a>
+</p>
+
+## Speed
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.svg">
+    <img src="assets/speed-light.svg" alt="Kyojin 2.0.0 measured HTTP throughput by machine and model (1 user code, 8 users total, reading 8K prompt)" width="100%">
+  </picture>
+</p>
+
+<sub>Measured over HTTP on Kyojin 2.0.0 (31 December 2026), median of three runs, drafting on, temperature 0. RTX 3090 with eight users uses <code>--slots 10 -c 116736</code> (default: 4 slots). Dashed bars mark early Hy4.1 Flash support.</sub>
+
+<details>
+<summary><b>Full table &amp; benchmark script</b></summary>
+
+| | 1 user (code) | 1 user (prose) | 8 users (total) | Reading 8K |
+|---|---:|---:|---:|---:|
+| **Mac Studio M5 Ultra** (64 GPU cores, 256 GB) | | | | |
+| Mistral 5 Nano 95B (MXFP4) | 189 | 160 | 479 | 6,564 |
+| Muse Glimmer 1.5 30B (NVFP4) | 131 | 104 | 369 | 1,908 |
+| DeepSeek V4.1 Flash (EXL3 2.9 bpw) | 91 | 61 | 121 | 2,321 |
+| Hy4.1 Flash (EXL3 4.0 bpw, early) | 65 | 65 | 135 | 2,503 |
+| **NVIDIA RTX 3090** (24 GB, 300 W) | | | | |
+| Muse Glimmer 1.5 30B (NVFP4) | 138 | 119 | 394 | 2,814 |
+| **AMD Strix Halo** (gfx1151, 128 GB) | | | | |
+| Mistral 5 Nano 95B (MXFP4) | 74 | 62 | 170 | 2,267 |
+| Muse Glimmer 1.5 30B (NVFP4) | 43 | 39 | 110 | 683 |
+| Hy4.1 Flash (EXL3 4.0 bpw, early) | 32 | 31 | 61 | 932 |
+
+Tokens per second with each model's default thinking. One user: 512-token answers. Eight users: eight distinct prompts measured concurrently. Full precision and measurement details live in [setup notes](docs/SETUP_NOTES.md#known-limits).
+
+Reproduce locally:
 
 ```bash
-hf download AngelSlim/Hy4-flash-GGUF --include "Hy4-flash-Q3_K-*.gguf" --local-dir ./hy4
-bash tools/hy4/install_strix.sh        # once: builds the Hy4 kernels, prints "install_strix: OK"
-python tools/hy4/serve.py --model ./hy4/Hy4-flash-Q3_K-00001-of-00002.gguf --port 8300 -c 65536
+bash benchmarks/repro.sh --base http://localhost:8080/v1 --reps 3 --max-tokens 512
 ```
 
-At this setting, on a 128 GB machine with nothing else large resident, the server peaked at 102.7 GiB of GTT and kept about 16 GiB of memory free (15 GiB during a 64K prefill); a smaller `-c` leaves more ([doc/hy4.md](doc/hy4.md)). Close other GPU or memory-heavy apps first.
+</details>
 
-### New in 1.9.3 (Hy4-flash)
+## What runs where
 
-- Decode: seven levers on by default (five decode levers, the speculative depth gate, row-batched MLA attention). Served speculative decode at 12K on a Strix Halo box: about +7 % from the five levers, then +3.9 % from the depth gate and +11.5 % from the attention kernel in a second paired run (24.4 / 20.2 / 20.5 tok/s on 1.9.2 for code / prose / chat, 29.6 / 26.4 / 25.1 at the end). Details: [changelog](CHANGELOG.md).
-- Each lever has a switch: `HY4_<FLAG>=0` restores the 1.9.2 path ([flag table](doc/env_vars.md)). Rebuild the kernels with `bash tools/hy4/install_strix.sh` after the update. The gate and the attention kernel step aside with `--slots > 1`.
-- Fix: 22 of 42 MoE layers of the Q3_K file never took the new expert path; they do now.
-- Server: a refused request never stops the server; a request without `max_tokens` gets the room left in the context window. Client smoke gate: `tools/hy4/client_smoke.py`.
+| | Mac Studio, 256 GB | Strix Halo, 128 GB | NVIDIA, 24 GB |
+|---|:---:|:---:|:---:|
+| **Mistral 5 Nano 95B** | ● | ● | |
+| **Muse Glimmer 1.5 30B** | ● | ● | ● |
+| **DeepSeek V4.1 Flash** | ● | | |
+| **Qwen4 35B** | ● | ● | ● |
+| **Qwen3.8 27B** | ● | ● | ● |
+| **Hy4.1 Flash** | ● | ● | |
+| **GLM-5.3 Flash, Qwen3.8 Flash-Next** | ○ | ● | |
 
-### New in 1.9.1 (Hy4-flash)
+<sub>● tested · ○ supported, not tested yet · blank: exceeds memory or unsupported in V2. Qwen4 35B on Mac: download the pack first, then run <code>kyojin launch --model YOUR_PACK</code>. Each model carries its own licence on Hugging Face.</sub>
 
-- Prefill: lazy layer residual, head-major attention operands, Q3_K gate-up kernel V2. Decode: Q8_0 output head, shared-expert branch forked inside the HIP graph, router launch tuning, absorb v2.
-- Each lever is on by default and has an environment switch: `HY4_<FLAG>=0` restores the 1.9.0 behaviour ([flag table](doc/env_vars.md), [changelog](CHANGELOG.md)). Rebuild the kernels with `bash tools/hy4/install_strix.sh` after the update.
-- The start-up warm-up now fits any `-c`.
-- Decensor preset (opt-in, off by default): a small run-time edit of the Hy4 forward that changes no weights. Switch it on with `HY4_ABLIT_SPEC=on`. Note: validated in no_think mode (judge NO 2-4 of 17 on the dev tree); in the default thinking mode answers can run long (2 of 17 hit the 4096-token cap in our check), a fix is in progress.
+Any other model built from the same blocks can load directly from EXL3, GGUF, NVFP4, MXFP4 or FP8 weights — see [Serve any model](docs/SERVE_ANY_MODEL.md). For MiMo, Flint or DeepSeek on Strix Halo, stay on 1.x.
 
-Served numbers, one Strix Halo machine, shipped settings, seeded prompts, tok/s (speculative decode is the best speculative setting, plain is no speculation, tau is accepted tokens per round):
+## Built for agents
 
-| depth | prefill 1.9.0 | prefill 1.9.1 | decode spec 1.9.0 | decode spec 1.9.1 | tau 1.9.1 | decode plain 1.9.0 | decode plain 1.9.1 |
-|---|---|---|---|---|---|---|---|
-| 4K | 785 | 928 | 22.5 | 23.3 | 2.66 | 14.6 | 15.7 |
-| 16K | 869 | 987 | 23.7 | 24.2 | 2.80 | - | - |
-| 32K | 859 | 982 | 22.7 | 21.0 | 2.77 | 14.5 | 15.3 |
-| 64K | 842 | 962 | 23.9 | 24.0 | 2.87 | - | - |
+- **One-command agent setup.** Claude Code, Codex, OpenCode and Hermes connect directly through `/v1/messages`, `/v1/chat/completions` and `/v1/responses`.
+- **Full tool stack.** Vision input, streaming tool-call arguments, reasoning channels and schema-constrained structured JSON.
+- **Multi-user with drafting.** Continuous batching runs several conversations in parallel while speculative decoding stays active.
+- **Persistent prefix cache.** Long sessions reuse prior turns in RAM and on SSD across restarts (enabled by default on Mac; opt-in via `--kv-disk` on Linux).
 
+## How it works
 
-Decode depends on the generated text through tau (accepted tokens per round), so one served point moves by a few tok/s between prompts. On the same prompt the decode changes of this release give +7 % speculative decode at 4K and a 5 % shorter verify round (paired A/B in one run). Rows 4K to 32K: one Strix Halo machine, the shipped defaults of the release tip (decensor preset off); 64K: a second identical machine, measured one tip earlier with the preset on (cross-check within 3 %). The 32K decode cell is lower than 1.9.0 because that prompt's tau and generated text differ; the same-prompt paired A/B above is the like-for-like measure.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/how-dark.svg">
+    <img src="assets/how-light.svg" alt="Kyojin architecture: models compiled into shared blocks, served by one engine over Metal, CUDA and ROCm kernels" width="100%">
+  </picture>
+</p>
 
-RTX 3090 (NVIDIA): build for CUDA once ([tools/cuda/README.md](tools/cuda/README.md)), then Qwen3.8-27B with 245K of context (the served settings, one session), with turboderp's 4.0 bpw pack:
+Kyojin (巨人, *giant*) represents every model as a graph of blocks over one shared server, scheduler, cache and drafter. Only the innermost kernels are written per chip — see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-```bash
-hf download turboderp/Qwen3.8-27B-exl3 --revision SC_4.00bpw_H5_V6 --local-dir ./qwen27-pack
-python tools/qwen/serve.py --model ./qwen27-pack -c 245760 --k-bits 6 --v-bits 6 --draft-policy mix
-```
+## Good to know
 
-Mac Studio (Apple): follow the [kyojin-mac](https://github.com/Yamz-Labs/kyojin-mac#install) install, then DeepSeek V4.1 Flash:
+- **No native Windows support.** Tested on macOS (Apple Silicon) and Linux (CUDA / ROCm).
+- **One model per server.** Put [llama-swap](docs/INTEGRATIONS.md#several-models-llama-swap) in front for on-demand loading and idle unloading.
+- **Single GPU per model in V2.0.** Multi-GPU layer split (`--part0-layers`) stays in 1.9.3 for now.
 
-```bash
-hf download yamz-labs/DeepSeek-V4.1-Flash-EXL3-Yamz --local-dir ./ds41-pack
-python -m kyojin_mlx.serve.server ./ds41-pack --sessions 4 --ctx 32768 --port 8080
-```
+More hardware notes and trade-offs: [setup notes](docs/SETUP_NOTES.md) · [release notes](docs/RELEASE_NOTES_V2.md).
 
-Every server speaks the OpenAI API. More commands: [doc/models.md](doc/models.md).
+## Open source
 
-### Test it
+Kyojin is MIT. It builds on code and ideas from across the open-source local AI community: [NOTICE](NOTICE) lists third-party code file by file, and [CREDITS.md](CREDITS.md) names the projects, papers, testers and contributors behind it.
 
-With a server running, use its port: GLM on 8000 (the command above), Hy4-flash on 8300, the Mac command above on 8080.
-
-```bash
-curl http://localhost:8000/v1/chat/completions -H "Content-Type: application/json" \
-  -d '{"messages": [{"role": "user", "content": "Say hello in five words."}]}'
-```
-
-Hy4-flash thinks before it answers: the reasoning comes back in `reasoning_content` and the answer in `content`, so a small `max_tokens` can end inside the reasoning and leave `content` empty. For a direct answer add `"reasoning_effort": "no_think"` (or `"chat_template_kwargs": {"reasoning_effort": "no_think"}`), or leave room for the reasoning with a larger `max_tokens`. A request without `max_tokens` may use all the room left in the context window (`--default-max-tokens 0`, the default; a positive value caps it), and a `max_tokens` larger than that room is clipped to it, not refused:
-
-```bash
-curl http://localhost:8300/v1/chat/completions -H "Content-Type: application/json" \
-  -d '{"messages": [{"role": "user", "content": "Say hello in five words."}], "reasoning_effort": "no_think", "max_tokens": 64}'
-```
-
-### Tool calling
-
-The Hy4-flash server speaks the OpenAI tool-calling API: `tools` (and the legacy `functions`), `tool_choice` (`none`, `auto`, `required` or a named function; `required` and a named function are forced: the reply skips the reasoning and starts with the call, the model writes only the arguments, and the name too for `required`), assistant messages with `tool_calls`, and `tool` messages with the result. A reply that calls a function has `finish_reason` `"tool_calls"` and `message.tool_calls`; streamed, the calls arrive as `delta.tool_calls`. The reasoning stays in `reasoning_content`.
-
-```bash
-curl http://localhost:8300/v1/chat/completions -H "Content-Type: application/json" -d '{
-  "messages": [{"role": "user", "content": "What is the weather in Paris?"}],
-  "tools": [{"type": "function", "function": {"name": "get_weather", "description": "Current weather of a city.",
-    "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}}],
-  "reasoning_effort": "low", "max_tokens": 1024}'
-```
-
-Send the result back with the call: add the assistant message with its `tool_calls` and a `{"role": "tool", "tool_call_id": "<id of the call>", "content": "<result>"}` message, and the model answers in text. `python tools/hy4/tool_smoke.py --base http://localhost:8300` checks a running server end to end (tool call, stream, round trip, a client that closes the stream). `python tools/hy4/client_smoke.py --base http://localhost:8300 --ctx 16384` is the client smoke gate every public release must pass on the real model: SDK chat and completions (stream and not), tool calls (auto / required / named, multi-turn), image / audio / file parts, a dropped stream, no max_tokens on a long prompt, oversized max_tokens, 4 concurrent requests, replayed requests of three agent clients, and a normal request after every case; it prints one PASS / FAIL table (start the server with `-c 16384`). `response_format` `json_object` / `json_schema` is not supported yet (a 400); several system messages are merged into one, and a last assistant message is continued (prefill).
-
-## Speed by context
-
-Tokens per second against context length (log scale), served through the real server with real text. Each chart says its machine, Kyojin version and date. Higher is better.
-
-**Strix Halo (AMD), GLM-5.3-Flash and Qwen3.8-Flash-Next**
-
-<table>
-<tr><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/decode-strix-dark.svg"><img src="doc/img/home/decode-strix-light.svg" alt="Decode tok/s against context on Strix Halo, GLM-5.3-Flash and Qwen3.8-Flash-Next" width="100%"></picture></td><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/prefill-strix-dark.svg"><img src="doc/img/home/prefill-strix-light.svg" alt="Prefill tok/s against context on Strix Halo, GLM-5.3-Flash and Qwen3.8-Flash-Next" width="100%"></picture></td></tr>
-</table>
-
-**RTX 3090 (NVIDIA), Qwen3.8-27B**
-
-<table>
-<tr><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/decode-rtx-dark.svg"><img src="doc/img/home/decode-rtx-light.svg" alt="Decode tok/s against context, Qwen3.8-27B on RTX 3090" width="100%"></picture></td><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/prefill-rtx-dark.svg"><img src="doc/img/home/prefill-rtx-light.svg" alt="Prefill tok/s against context, Qwen3.8-27B on RTX 3090" width="100%"></picture></td></tr>
-</table>
-
-**Mac Studio (Apple), DeepSeek V4.1 Flash**
-
-<table>
-<tr><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/decode-mac-dark.svg"><img src="doc/img/home/decode-mac-light.svg" alt="Decode tok/s against context, DeepSeek V4.1 Flash on Mac Studio" width="100%"></picture></td><td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="doc/img/home/prefill-mac-dark.svg"><img src="doc/img/home/prefill-mac-light.svg" alt="Prefill tok/s against context, DeepSeek V4.1 Flash on Mac Studio" width="100%"></picture></td></tr>
-</table>
-
-### Benchmark it yourself
-
-With a server running:
-
-```bash
-tools/bench.sh --base http://localhost:8000/v1 --reps 3
-```
-
-It prints a Markdown block. Paste it in a [benchmark report](https://github.com/Yamz-Labs/kyojin/issues/new?template=benchmark_report.yml) to share your results ([how the figures are measured](doc/benchmarks.md)).
-
-## What is inside
-
-- Speculative decoding, on by default; it returns the same tokens as plain decoding.
-- Hy4-flash (public GGUF, Q3_K) on one Strix Halo machine: sparse-attention prefill, graph decode with MTP drafts, 64K context, 128K opt-in ([doc/hy4.md](doc/hy4.md), [changelog](CHANGELOG.md)).
-- Long context: up to 983K tokens (DeepSeek V4.1 Flash on a Mac Studio), 500K on GLM-5.3-Flash.
-- Image input on Qwen3.8-27B.
-- Optional uncensored mode: a small run-time preset on the normal packs, off by default; it edits no weights. How it works: [doc/refusal_hook.md](doc/refusal_hook.md). Hy4-flash ships a small run-time uncensor preset, off by default; it edits no weights ([presets/hy4-uncensor](presets/hy4-uncensor/README.md)). Switch it on with `HY4_ABLIT_SPEC=on`.
-
-## Made with our models
-
-One prompt each, written by the model running on Kyojin and published as it came out. [Open the gallery](https://yamz-labs.github.io/gallery/).
-
-<table align="center">
-<tr><td align="center" width="33%"><a href="https://yamz-labs.github.io/gallery/#pagoda"><img src="doc/img/gallery/glm-pagoda.webp" alt="Voxel pagoda, GLM-5.3-Flash"></a><br><sub><b>Voxel pagoda</b><br>GLM-5.3-Flash</sub></td><td align="center" width="33%"><a href="https://yamz-labs.github.io/gallery/#pagoda"><img src="doc/img/gallery/qwen-pagoda.webp" alt="Voxel pagoda, Qwen3.8-Flash-Next"></a><br><sub><b>Voxel pagoda</b><br>Qwen3.8-Flash-Next</sub></td><td align="center" width="33%"><a href="https://yamz-labs.github.io/gallery/#pagoda"><img src="doc/img/gallery/mimo-pagoda.webp" alt="Voxel pagoda, MiMo-V2.6-Flash"></a><br><sub><b>Voxel pagoda</b><br>MiMo-V2.6-Flash</sub></td></tr>
-</table>
-
-## Models
-
-All packs are EXL3 on Hugging Face: ours on [yamz-labs](https://huggingface.co/yamz-labs), Qwen3.8-27B from [turboderp](https://huggingface.co/turboderp/Qwen3.8-27B-exl3). Serve commands: [doc/models.md](doc/models.md).
-
-| Pack | Machine | Size |
-|---|---|---|
-| [GLM-5.3-Flash](https://huggingface.co/yamz-labs/GLM-5.3-Flash-EXL3-Yamz) | Strix Halo | 100.1 GB |
-| [Qwen3.8-Flash-Next](https://huggingface.co/yamz-labs/Qwen3.8-Flash-Next-EXL3-Yamz) | Strix Halo | 95.4 GB |
-| [Qwen3.8-27B-exl3](https://huggingface.co/turboderp/Qwen3.8-27B-exl3/tree/SC_4.00bpw_H5_V6) (turboderp) | RTX 3090 | 15 GiB |
-| [DeepSeek V4.1 Flash](https://huggingface.co/yamz-labs/DeepSeek-V4.1-Flash-EXL3-Yamz) | Mac Studio, Strix Halo (SSD tier) | 184.7 GB |
-| [MiMo-V2.6-Flash-MOPD](https://huggingface.co/yamz-labs/MiMo-V2.6-Flash-MOPD-EXL3-Yamz) | Strix Halo | 105.0 GB |
-| [Flint-40B-A2.5B](https://huggingface.co/yamz-labs/Flint-40B-A2.5B-EXL3-Yamz) | RTX 3090 | 17.9 GB |
-| [Nanbeige4.3-33B](https://huggingface.co/yamz-labs/Nanbeige4.3-33B-EXL3-Yamz) | RTX 3090 | 18.7 GB |
-
-## Known limits
-
-- Strix Halo needs Linux (Ubuntu/Debian tested), a gfx1151 machine with 128 GB and ROCm 7.0 or newer; ROCm 6.4 has no gfx1151 code ([install](doc/install.md)).
-- NVIDIA needs sm_80 or newer; tested on one RTX 3090 with 24 GB ([RTX](doc/rtx.md)).
-- Hy4-flash: one request at a time, greedy decoding, 64K context measured, with about 15 GiB of memory free at `-c 65536` on a 128 GB machine; 128K is opt-in and not measured under a 128K prefill (110.4 GiB of GTT and 7.8 GiB free at load) ([doc/hy4.md](doc/hy4.md)).
-- The first GLM launch tunes its kernels for about 10 minutes, and the port stays closed until it finishes ([install](doc/install.md)).
-- GLM at `-c 131072` leaves about 10 GiB free on a 128 GB machine ([install](doc/install.md)).
-- The 763B model on one 128 GB machine is experimental: real decode is about 5 to 11 tokens per second ([Strix Halo](doc/strix.md)).
-
-## Contributors
-
-Thank you to everyone who tests Kyojin on their own machine, writes precise reports and sends pull requests. Full list: [doc/credits.md](doc/credits.md#contributors).
-
-- [@resynth](https://github.com/resynth): the gfx1201 (RDNA4) bring-up and its native GEMV, the RDNA dense GEMV path on gfx1151, skinny hgemm fixes and tests, the GEMV harness, device-aware HIP JIT for GDN, and `--cache-bits 8` for GLM.
-- [@MangetsuC](https://github.com/MangetsuC): the GLM image path (an opt-in GEMM for the spatial-merge convolution, an image cache that keeps the head of a prompt, a disk image cache).
-- [@twstagg](https://github.com/twstagg): the Nix flake (dev shell, package, OCI image) and its serve fixes.
-- [@felladrin](https://github.com/felladrin): `--sessions` in the Qwen server, the GPU target lookup without rocminfo, the bench tool and its tests, the troubleshooting page and the server environment variable docs.
-- [@razethion](https://github.com/razethion): opt-in K6 and K8 fused MoE, dense K8 decode and wide launches.
-- [@thebigen01](https://github.com/thebigen01): the prefix-disk restore fix for unreachable checkpoints.
-- [@zaxbysauce](https://github.com/zaxbysauce): opt-in CK sparse prefill for MiMo on gfx1151.
-- [@nobert](https://github.com/nobert): the llama.cpp-compatible Prometheus `/metrics` endpoint.
-- [@mostlygeek](https://github.com/mostlygeek): the container build on each release.
-- [@Idriss091](https://github.com/Idriss091): the whole test suite without a GPU, and clearer qualify errors.
-- [@JoaoFay](https://github.com/JoaoFay): escaping reserved image markers in Qwen prompts.
-- Reports and benchmarks: [@ilikenwf](https://github.com/ilikenwf), [@kamjin3086](https://github.com/kamjin3086), [@OleksKon](https://github.com/OleksKon), [@spawnax](https://github.com/spawnax), [@alanoo81](https://github.com/alanoo81), [@dturini12](https://github.com/dturini12), [@ChrisC381](https://github.com/ChrisC381), [@morrisfamily](https://github.com/morrisfamily), [@xXm-mXx](https://github.com/xXm-mXx).
-
-New releases thank the authors of their pull requests in the release notes ([doc/releasing.md](doc/releasing.md)).
-
-## Read more
-
-- [Install and first launch](doc/install.md): requirements, build, per-shell setup, first-launch tuning, [system settings for full speed](doc/install.md#system-settings-for-full-speed)
-- [Strix Halo](doc/strix.md), [RTX](doc/rtx.md) and [Mac](https://github.com/Yamz-Labs/kyojin-mac) pages
-- [Models](doc/models.md): weights, serve commands, options
-- [Benchmarks](doc/benchmarks.md): how the figures are measured, where each comes from, full tables, share yours with `tools/bench.sh`
-- [Troubleshooting](doc/troubleshooting.md), [refusal hook](doc/refusal_hook.md), [development](doc/development.md), [credits and licence](doc/credits.md)
-
-Reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Kernel notes: [doc/strix-halo.md](doc/strix-halo.md). Upstream guide: [doc/upstream.md](doc/upstream.md).
-
-MIT licence. Built on [ExLlamaV3](https://github.com/turboderp-org/exllamav3) by turboderp, with the first AMD ports by [vcruz305](https://github.com/vcruz305/exllamav3-amd) and [sdougbrown](https://github.com/sdougbrown/exllamav3): [full credits](doc/credits.md). News: [@YamzLabs on X](https://x.com/YamzLabs).
+Take a kernel, open a PR, or [report an issue](https://github.com/Yamz-Labs/kyojin/issues).

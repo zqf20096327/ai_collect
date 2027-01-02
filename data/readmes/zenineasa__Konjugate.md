@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Zenin Easa Panthakkalakath -->
+<!-- Copyright © 2026-2027 Zenin Easa Panthakkalakath -->
 
 **English** · [Deutsch](readme/ReadMe.de.md) · [Español](readme/ReadMe.es.md) · [Français](readme/ReadMe.fr.md) · [Italiano](readme/ReadMe.it.md) · [日本語](readme/ReadMe.ja.md) · [한국어](readme/ReadMe.ko.md) · [Português (Brasil)](readme/ReadMe.pt-BR.md) · [简体中文](readme/ReadMe.zh-Hans.md)
 
@@ -53,7 +53,7 @@ s_i = \begin{cases} P & 28800 \le t < 64800 \\ 0 & \text{otherwise} \end{cases}
 
 which heats with power $P$ from 08:00 to 18:00 on the first day ($t$ in seconds). Because every piece is local, a model is assembled from reusable components rather than rewritten as a whole, and the same project runs unchanged in the app, in the browser, from the command line or as exported code.
 
-**What it is for.** Lumped-parameter dynamical systems: ordinary differential equations, stiff or not, with values set from other states and switches located as events, from thermal networks, circuits and mechanisms to controllers, populations, grids and markets. Explicit, adaptive, stiff (Rosenbrock), multistep (BDF) and symplectic methods are built in; [Choosing a method](docs/choosingAMethod.md) says which suits what. **What it is not for:** spatial fields (PDEs, finite elements, CFD) and acausal models that need index reduction.
+**What it is for.** Lumped-parameter dynamical systems: ordinary differential equations, stiff or not, and conditions that hold at every instant, such as Kirchhoff's laws or a rigid rod (differential-algebraic, reduced up to index 3), with values set from other states and switches located as events, from thermal networks, circuits and mechanisms to controllers, populations, grids and markets. Explicit, adaptive, stiff (Rosenbrock), multistep (BDF) and symplectic methods are built in; [Choosing a method](docs/choosingAMethod.md) says which suits what. **What it is not for:** spatial fields (PDEs, finite elements, CFD).
 
 ## Accuracy and speed
 
@@ -69,7 +69,7 @@ which heats with power $P$ from 08:00 to 18:00 on the first day ($t$ in seconds)
 | **Lorenz system**<br><sub>Chaotic, its first 10 s, with adaptive explicit methods</sub> | ★&nbsp;**0.49&nbsp;ms**<br><sub>Tsit5</sub> | 0.56&nbsp;ms<br><sub>Tsit5</sub> | 1.77&nbsp;ms<br><sub>Tsit5</sub> |
 | **Thermal grid, 1,024 nodes**<br><sub>Heat conduction on a 32 × 32 grid of thermal masses, stiff</sub> | ★&nbsp;**12.0&nbsp;ms**<br><sub>Rodas5P</sub> | 15.2&nbsp;ms<br><sub>Rodas5P</sub> | 13.9&nbsp;ms<br><sub>ESDIRK</sub> |
 
-<sub>One MacBook Air (M1), Konjugate as built on 31 December 2026 (after 3.1.3) against Julia's DifferentialEquations.jl and OpenModelica 1.28. 5 of the report's rows: the full comparison, Konjugate's exported C++ included, has 11 problems at 8 tolerances, and shows where Konjugate trails most (the Modelica Standard Library's Cauer low-pass filter with its nodes' rates algebraic, 31.7 ms with Rodas5P against Julia's 1.12 ms). In the buck converter every tool is given only the equations, and Konjugate and OpenModelica find the switches from them; told the exact switching instants, Julia takes 1.7 ms. Each cell is that tool's fastest stiff method (adaptive explicit for the Lorenz system): Konjugate and Julia both offer Rodas4 and Rodas5P, OpenModelica Radau IIA and ESDIRK. Method for method, Konjugate's Rodas4 solves Robertson's kinetics in 0.63 ms against Julia's 2.22 ms, and its Rodas5P in 0.76 ms against Julia's 1.15 ms.</sub>
+<sub>One MacBook Air (M1), Konjugate 3.1.4 against Julia's DifferentialEquations.jl and OpenModelica 1.28. 5 of the report's rows: the full comparison, Konjugate's exported C++ included, has 11 problems at 8 tolerances, and shows where Konjugate trails most (the Modelica Standard Library's Cauer low-pass filter with its nodes' rates algebraic, 31.7 ms with Rodas5P against Julia's 1.12 ms). In the buck converter every tool is given only the equations, and Konjugate and OpenModelica find the switches from them; told the exact switching instants, Julia takes 1.7 ms. Each cell is that tool's fastest stiff method (adaptive explicit for the Lorenz system): Konjugate and Julia both offer Rodas4 and Rodas5P, OpenModelica Radau IIA and ESDIRK. Method for method, Konjugate's Rodas4 solves Robertson's kinetics in 0.63 ms against Julia's 2.22 ms, and its Rodas5P in 0.76 ms against Julia's 1.15 ms.</sub>
 
 Every number, plot and the raw data are in the [benchmark report](https://web.konjugate.com/benchmarks/); how it was measured, and where it stops, is in [How far can you trust Konjugate's answers?](https://www.konjugate.com/2026/11/how-far-can-you-trust-konjugates_01629947874.html) The suite itself is in [benchmarks/](benchmarks/README.md).
 
@@ -104,7 +104,7 @@ When you do want a script, export one: standalone C++ or Python with the engine'
 - **Build digital twins.** Connect a running model to live measurements from a data log, an MQTT broker, an OPC UA server or a script, keep it in step with the real system, refit it as it drifts, and forecast ahead. See [Connecting a data source](docs/connectingADataSource.md).
 - **Start from data.** Import a CSV of time series and Konjugate proposes which variables drive which, in what direction and with what equation, for you to review before anything is added. See [Causal inference](docs/causalInference.md).
 - **Describe it in words.** The Model Assistant turns a plain-language request into model changes you can review and undo, with local or hosted models. See [the Model Assistant guide](docs/aiAssistantGuide.md).
-- **Take it elsewhere.** Export standalone C++ or Python, or an FMI 2.0 or 3.0 Co-Simulation FMU, import FMUs, open and export systems of FMUs as SSP 1.0 or 2.0, or run projects headlessly from the command line. See [Code export](docs/codeExport.md).
+- **Take it elsewhere.** Export standalone C++ or Python, or an FMI 2.0 or 3.0 FMU for Co-Simulation or Model Exchange, import FMUs of either kind, open and export systems of FMUs as SSP 1.0 or 2.0, or run projects headlessly from the command line. See [Code export](docs/codeExport.md).
 
 <p align="center">
 <a href="https://www.youtube.com/watch?v=jiL0kP0VQvQ"><img src="assets/ForReadme/youtubeVideoThumbnail.png" alt="Watch the Konjugate introduction video on YouTube" width="560"></a>
@@ -234,4 +234,4 @@ Questions, ideas and models are welcome in the [WhatsApp community](https://chat
 
 Konjugate is licensed under the [Mozilla Public License 2.0](LICENSE). The bundled example projects in `examples/` and their guides are released under the [Zero-Clause BSD license](examples/LICENSE), so you may use, change and share them for any purpose.
 
-Copyright © 2026 Zenin Easa Panthakkalakath
+Copyright © 2026-2027 Zenin Easa Panthakkalakath

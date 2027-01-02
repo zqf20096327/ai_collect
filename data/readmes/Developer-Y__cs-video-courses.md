@@ -94,6 +94,7 @@ Table of Contents
 - [Introduction to Problem Solving and Programming - IIT Kanpur](https://nptel.ac.in/courses/106104074/)
 - [Introduction to programming in C - IIT Kanpur](https://nptel.ac.in/courses/106104128/)
 - [Programming in C++ - IIT Kharagpur](https://nptel.ac.in/courses/106105151/)
+- [106105191 - Programming in Java, Prof. Debasis Samanta - IIT Kharagpur](https://nptel.ac.in/courses/106105191?tab=lessons)
 - [Python Boot Camp Fall 2016 - Berkeley Institute for Data Science (BIDS)](https://www.youtube.com/playlist?list=PLKW2Azk23ZtSeBcvJi0JnL7PapedOvwz9)
 - [CS 101 - Introduction to Computer Science - Udacity](https://www.youtube.com/playlist?list=PLAwxTw4SYaPmjFQ2w9j05WDX8Jtg5RXWW)
 - [6.00SC - Introduction to Computer Science and Programming (Spring 2011) - MIT OCW](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-00sc-introduction-to-computer-science-and-programming-spring-2011/)
@@ -620,6 +621,7 @@ Table of Contents
   - [Deep Learning (Fall 2020) - FAU](https://www.fau.tv/course/id/1600) ([Spring 2020](https://www.fau.tv/course/id/925)) ([Fall 2019](https://www.fau.tv/course/id/849)) ([Spring 2019](https://www.fau.tv/course/id/758)) ([Fall 2018](https://www.fau.tv/course/id/701)) ([Spring 2018](https://www.fau.tv/course/id/662))
   - [Deep Learning (Fall 2020) - Georgia Tech](https://www.youtube.com/playlist?list=PL-fZD610i7yB7gDnPDpFcKpHI9X8z3OQ7)
   - [Mathematics of Deep Learning (2021) - FAU](https://www.fau.tv/course/id/878)
+  - [CS-GA 3033 - Mathematics of Deep Learning (Spring 2022) - NYU](https://ballistic-fender-541.notion.site/Mathematics-of-Deep-Learning-Spring-22-1fbb28cb14ea4c8caf3e30c1d7e15381)
   - [CS7015 - Deep Learning - Prof. Mitesh M. Khapra - IIT Madras](https://www.youtube.com/playlist?list=PLyqSpQzTE6M9gCgajvQbc68Hk_JKGBAYT)
   - [ETH Zürich | Deep Learning in Scientific Computing 2023](https://www.youtube.com/playlist?list=PLJkYEExhe7rYY5HjpIJbgo-tDZ3bIAqAm)
   - [University of Stuttgart | Analyzing Software using Deep Learning Summer 2020](https://software-lab.org/teaching/summer2020/asdl/)
@@ -684,6 +686,7 @@ Table of Contents
   - [Stanford CS330: Deep Multi-Task and Meta Learning I Autumn 2022](https://www.youtube.com/playlist?list=PLoROMvodv4rNjRoawgt72BBNwL2V7doGI)
   - [ES 661 (2023): Probabilistic Machine Learning - IIT Gandhinagar](https://www.youtube.com/playlist?list=PLftoLyLEwECBEJyfRBJoSBd0UaTjEcs3I)
   - [Information Retrieval in High Dimensional Data](https://www.youtube.com/playlist?list=PLaE1lKCe0jH3ePp9wCU1ygTquVOXY-UYv)
+  - [263-2400-00L Reliable and Interpretable Artificial Intelligence - Fall 2020, ETH Zürich](https://www.sri.inf.ethz.ch/teaching/riai2020) ([YouTube](https://www.youtube.com/playlist?list=PLWjm4hHpaNg6c-W7JjNYDEC_kJK9oSp0Y))
   - [Trustworthy Machine Learning - Winter Semester 2023-2024, University of Tübingen](https://scalabletrustworthyai.github.io/courses/tml_winter_2324/)
   - [Trustworthy Machine Learning - Winter Semester 2024-2025, University of Tübingen](https://scalabletrustworthyai.github.io/courses/tml_winter_2425/)
   - [Introduction to High Dimensional Statistics and Probability, by Christophe Giraud](https://www.imo.universite-paris-saclay.fr/~christophe.giraud/Orsay/HDPS.html) ([Lecture videos](https://www.youtube.com/playlist?list=PLhH-yRX5JhWf1k73zFeGafkPDi0iyAuwu))
@@ -730,7 +733,4 @@ Table of Contents
   - [Deep Generative Models - IISC](https://www.youtube.com/playlist?list=PLL1s8qiaGy0LwIajdxKZr_FRL7KZeQK9r)
   - [A Course on Generative AI - Diffusion Models - Israel Institute of Technology](https://www.youtube.com/playlist?list=PL0H3pMD88m8XPBlWoWGyal45MtnwKLSkQ)
   - [MIT 6.S184 Flow Matching and Diffusion Models, 2025](https://diffusion.csail.mit.edu)
-  - [Course on Diffusion Models for Generative AI - UT Austin](https://www.youtube.com/playlist?list=PL8lIiiIWuabLxhJreBRZwNW-d02dJwbMb)
-  - [AIC 313/CS 378 Introduction to Generative Models - Fall 2026 - KAIST](https://generative-models.kaist.ac.kr/)
-  - [CS 492(C) Diffusion and Flow Models - Fall 2025 - KAIST](https://diffusion.kaist.ac.kr/) ([YouTube](https://www.youtube.com/playlist?list=PLyi5FHzX7hBzC698EjqgxQJG7pNPQyYyc))
-  - [Stanford CS329A Self-Improving AI Agents 2025 - Stanford](https://cs329a.stanford.edu/#schedule) ([YouTube](https://www.youtube.
+  - [Course on Diffusion Model

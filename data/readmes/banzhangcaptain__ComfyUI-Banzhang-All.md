@@ -106,6 +106,13 @@ Three ready-to-use workflows live in [`workflows/`](workflows/) — download a J
 
 ## Changelog
 
+### v2.3.3 — 2027-01-01
+
+- Upgraded: **MAGI-2 built-in engine to upstream v0.2.31** — adds native precompiled INT8 Mamad Attention, EntroPack INT8 Fast / Compact, Refiner tiling and long-video OOM guards, with Windows compatibility fixes and all in-house features preserved.
+- Improved: **MAGI-2 adaptive VRAM/RAM planning** — WDDM overflow protection, full-hardware streaming profiles (16G–128G RAM), hot-reload self-healing and zero-extra-VRAM residual step-cache options for 8/16-step EntroPack runs.
+- Changed: **MAGI-2 defaults** — no LoRA, 8 steps, `unipc2_bh2_logsnr`, plus clear Fast / HD / Native presets and 1-step Refiner upscale in Fast mode.
+- Updated: **README** — Apple-style two-column UI gallery, Star History chart, MAGI-2 screenshot and open blank issues; added MAGI-2 to About and topics.
+
 ### v2.3.2 — 2026-12-30
 
 - New: **MAGI-2 Studio** — all-in-one audio/video engine with adaptive GPU/VRAM scheduling, text/image/audio-guided/reference generation, live preview and a built-in pure-inference `_magi2_engine/` kernel (no external plugin required).
@@ -417,6 +424,13 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 [`workflows/`](workflows/) 目录提供三个成品工作流，下载 JSON 直接拖进 ComfyUI 即可使用：标准三采、Tela 三采引擎、ACE Music 一键流。
 
 ## 更新日志
+
+### v2.3.3 — 2027-01-01
+
+- 升级：**MAGI-2 内置引擎至上游 v0.2.31** —— 原生预编译 INT8 Mamad Attention、EntroPack INT8 Fast / Compact、Refiner 分块与长视频防爆显存，修复 Windows 兼容隐患并保留全部自研改造。
+- 改进：**MAGI-2 全硬件显存/内存闭环** —— WDDM 溢出防线、16G–128G 内存自适应流式、热重载延迟导入自愈，以及零额外显存的 8／16 步残差跳步可选模式。
+- 变更：**MAGI-2 默认参数** —— 免 LoRA、8 步、`unipc2_bh2_logsnr`，极速／高清／原生三模式分工明确，极速出片接入 Refiner 一步放大。
+- 更新：**README 与仓库信息** —— 苹果风两列画廊、Star History 曲线、MAGI-2 截图、开放空白 Issue，About 与 topics 加入 MAGI-2。
 
 ### v2.3.2 — 2026-12-30
 

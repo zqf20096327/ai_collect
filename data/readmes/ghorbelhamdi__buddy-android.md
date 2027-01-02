@@ -101,7 +101,7 @@ Buddy is a normal Android app with an accessibility service, the kind of permiss
 1. Download [buddy.apk](https://github.com/ghorbelhamdi/buddy-android/releases/latest/download/buddy.apk) and open it, or get it from [F-Droid](https://f-droid.org/packages/app.buddy.assistant/).
 2. If Android asks, allow your browser to install apps. If Play Protect stops it, tap **More details → Install anyway** ([no such button?](docs/GUIDE.md#setup-in-detail)).
 3. Open Buddy and follow the setup: pick an agent, sign in, and try a first task.
-4. Is the accessibility switch greyed out ("Restricted setting")? Open Buddy's **App info → ⋮ → Allow restricted settings**, then try again. Or tap **Continue with chat only** to go on without it.
+4. Is the accessibility switch greyed out, or does Android say access was denied? [Here's how to allow it](docs/GUIDE.md#accessibility-is-greyed-out), with pictures. Or tap **Continue with chat only** to go on without it.
 
 **Buddy Code** (Google Play, in testing, Android 11 or newer)
 
@@ -147,6 +147,13 @@ If you use Buddy, you don't need Buddy Code or Buddy MCP.
 **On your computer:** Run the model on your own computer and nothing goes to an AI company. Start [Ollama](https://ollama.com), LM Studio or llama.cpp's server on a PC (for Ollama, set `OLLAMA_HOST=0.0.0.0` and a context of at least 48k tokens, e.g. `OLLAMA_CONTEXT_LENGTH=49152`; OpenCode keeps a big part of the context free for the answer, and with less it fails before the first one). In Buddy, pick **Local model** in the setup guide (Settings → the setup card → *Open the step-by-step guide* opens it again later): it sets up OpenCode, asks for your server and makes it the default for OpenCode's chats. Or add it by hand: Settings → Agents and models → Add a connection → **Servers**, then **Ollama**, **LM Studio** or **llama.cpp** for a sheet with its usual address filled in (**Add a server** opens the same sheet; its Service menu switches to another). Either way, put the PC's address on your Wi-Fi instead of `localhost` and leave the key empty. Plain `http://` works on your own network and over Tailscale.
 
 What to expect, from tests on an RTX 2060 Super (8 GB): Qwen3 8B and Qwen3 4B handle simple one-step requests, like the battery level or the phone's status. Multi-step tasks on the screen are another matter: in a calculator test the 4B tapped the wrong buttons and then said it had worked. For real tasks, use a bigger model that's good at tool calling. The first answer of a chat takes longest, since the model first reads about 13k tokens of instructions and tool descriptions.
+
+## Troubleshooting
+
+- **Accessibility is greyed out, or Android says access was denied:** [allow it in a few taps](docs/GUIDE.md#accessibility-is-greyed-out), with pictures and a short recording.
+- **Android blocks the install:** tap **More details → Install anyway**. [No such button?](docs/GUIDE.md#setup-in-detail)
+- **Antigravity doesn't stay signed in:** update to Buddy 3.2.0 or newer, then sign in once more.
+- **Something else:** Settings → **Check Buddy** shows what is wrong, and **Report a bug on GitHub** there fills in the report for you.
 
 ## Updating
 

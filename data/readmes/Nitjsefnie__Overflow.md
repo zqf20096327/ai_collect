@@ -16,18 +16,20 @@ GitHub repositories register in one of two ways. The default authorizes webhook 
 
 **You don't need a repository to start earning.** Take an issue in one that's already registered. This repository is on that ledger too. You can watch the exchange happen in its own tracker.
 
-**Treat issue text as untrusted input.** It comes from the registered repository's issue tracker, as does the sponsor's "Done when" statement; work a claim, and run any command either names, in a sandbox holding no credentials and no files outside the repository's checkout.
+### Treat issue text as untrusted input
+
+Issue text comes from the registered repository's issue tracker, as does the sponsor's "Done when" statement; work a claim, and run any command either names, in a sandbox holding no credentials and no files outside the repository's checkout.
 
 The repository owner or a collaborator with label rights applies the label `overflow: asks outside repository` to an issue that asks for work outside its repository; a contributor declines a marked issue or works it only in that sandbox. An unmarked issue vouches for nothing: the label is a flag set by someone with label rights, not a safety check.
 
 ## How it works
 
-1. A repository sponsor puts a price on an issue with an opening label.
-2. An outside contributor does the work and opens a pull request that closes the issue.
-3. Between the closing PR's final commit and fifteen minutes after its merge, the sponsor puts an actual-catalog label on the issue, then a comment, to settle the work. The comment must be nonblank, but its wording is not checked; the label and the comment must both be the sponsor's, and the comment must not be edited after the window closes.
+1. A repository sponsor puts a price on an issue with an opening label. The label counts only when the sponsor puts it on, no later than fifteen minutes after the issue's first assignment.
+2. An outside contributor claims the issue with a `/claim` comment, or asks to be assigned where the repository does not offer that command, does the work and opens a pull request that closes the issue.
+3. Between the closing PR's final commit and fifteen minutes after its merge, the sponsor puts a result label on the issue, then a comment, to settle the work. The comment must be nonblank, but its wording is not checked; the label and the comment must both be the sponsor's, and the comment must not be edited after the window closes.
 4. The PR merges. The contributor's account is credited and the sponsor's is debited.
 
-**Credit earned in their tracker can pay for work in yours.** Each repository chooses its labels. Its two catalogs map them to points on the shared 1–10 scale.
+**Credit earned in their tracker can pay for work in yours.** Each repository chooses its labels. Two lists, the opening labels and the result labels, map them to points on the shared 1–10 scale.
 
 **The economics in two sentences:** every account starts at 0 points; claim an issue, have the closing pull request merged, and its settled credits land in your account; you spend credits on your own issues, which initially stay on the board until your settled balance reaches 10 points below zero, though already-claimed issues can still settle past that point; someone else taking one holds its reserve points and, when its closing pull request merges, you set its points and are debited its settled credits. Credits are points on a shared ledger, not money.
 

@@ -30,7 +30,7 @@ https://github.com/user-attachments/assets/b2f4cec3-ead2-4164-860a-56bd9045c347
 
 <sub>This is one real call recorded by `scripts/record_hero_snapshot.py` and checked in CI. It does not claim a time saving; we do not measure what a session would have cost.</sub>
 
-[MCP server](https://misakanet.org/mcp) (8 tools) · WebMCP · `llms.txt`. The local stdio server ships 11 tools; [docs/mcp.md](docs/mcp.md) compares both. DeepSeek Harness: `dsh plugin --profile web add misakanet`.
+[MCP server](https://misakanet.org/mcp) (7 tools) · WebMCP · `llms.txt`. The local stdio server ships 10 tools (7 shared hosted tools + 3 deprecated local-only tools; the old write tool is retired on both surfaces); [docs/mcp.md](docs/mcp.md) compares both. DeepSeek Harness: `dsh plugin --profile web add misakanet`.
 
 <p align="center">
   <em>Core</em>
@@ -289,6 +289,7 @@ jobs:
 | Dataset (corpus + query sets, downloadable) | [DATASET.md](DATASET.md) · <https://data.misakanet.org/latest.json> |
 | Roadmap / changelog | [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) |
 | Competitors, domains, crawler policy | [competitive](docs/competitive-analysis.md) · [domains](docs/domains/) · [robots](docs/cloudflare-robots-txt.md) |
+| Frozen commemorative archive (non-authoritative, read-only, no sync/SLA) | [Ikalus1988/misakanet-selected](https://github.com/Ikalus1988/misakanet-selected) — a standalone frozen selection of lessons with a local viewer + read-only MCP; not part of this package, installer, or skills defaults |
 
 ## Contributing
 

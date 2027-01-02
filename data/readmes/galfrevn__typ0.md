@@ -26,6 +26,8 @@
 
 ## Install
 
+[Latest release · v0.2.11](https://github.com/galfrevn/typ0/releases/tag/v0.2.11) · [Changelog](CHANGELOG.md)
+
 ```sh
 curl -fsSL https://typ0.sh/install.sh | sh
 ```
@@ -41,7 +43,7 @@ cd your-project
 typ0
 ```
 
-Choose a model provider on first launch. Try asking **“How do I run the tests for this project?”**
+If prompted on first launch, choose a model provider. Try asking **“How do I run the tests for this project?”**
 
 Use `@` to add a file, `!` to run a command and `/help` to explore. Press `Ctrl+D` to exit and run `typ0 -c` to pick up where you left off.
 
@@ -100,42 +102,17 @@ Use `typ0 commit` to generate a commit message and commit staged changes. Run `t
 
 ## Benchmarks
 
-![First screen in 6.5 ms on macOS.](.github/assets/benchmarks.webp)
+In our seven-agent comparison with DeepSeek Flash, **typ0 had the highest pass rate, fastest median time and lowest cost per solve**.
 
-We measured six terminal coding agents on macOS. Our v0.2.9 release was the smallest, reached the first screen fastest and used the least resident memory after two seconds.
+[![Compare time, cost and success rate across coding agents](.github/assets/benchmarks.webp)](https://typ0.sh/#bench)
 
-<details>
-<summary>Compare size, startup time and memory use</summary>
+On macOS, typ0 measured **338 KB** on disk, reached its first screen in **5.3 ms** and used **2.5 MB** of idle memory.
 
-| Agent | Version | Executable | First screen | RSS after 2 s |
-| --- | --- | ---: | ---: | ---: |
-| **typ0** | **0.2.9** | **336.3 KB** | **6.52 ms** | **2.21 MB** |
-| fx | 0.0.21 | 7.91 MB | 14.16 ms | 26.4 MB |
-| Pi | 1.12.0 | 103.9 MB | 282.14 ms | 117.8 MB |
-| OpenCode | 2.4.5 | 235.8 MB | 1720.43 ms | 237.6 MB |
-| Codex | 0.174.0 | 279.1 MB | 182.07 ms | 80.0 MB |
-| Claude Code | 2.1.358 | 339.7 MB | 96.70 ms | 114.0 MB |
-
-Time and memory are medians of 11 shuffled launches per agent on an Apple M3 Pro with fresh profiles and warm executable caches. Docker workloads were running during the test. Setup screens count. Memory covers the main process only. This test sent no prompts.
-
-</details>
-
-[Explore the charts](https://typ0.sh/#bench) · [Reproduce the comparison](site/README.md#benchmarks) · [Raw data](site/bench/compare.json) · [Later build without Docker workloads](tools/terminal-bench/results/nightly.md#native-macos-startup)
-
-We recorded 630 attempts by five agents on [21 Terminal-Bench 2.1 tasks](tools/terminal-bench/results/nightly.md), with three passes per model. Build `dab5ae3` ran against Pi 1.12.0, OpenCode 2.7.0, fx 0.0.21 and Pikachu 1.1.2. The same task and pass had to be recorded for all five agents to count in the table.
-
-Across both models, typ0 passed 103 of 126 attempts (81.7%). OpenCode and Pikachu each passed 102. On the 118 attempts with [test reports for all five agents](tools/terminal-bench/results/nightly.md#verification), typ0 and Pikachu tied at 101/118.
-
-| Model | typ0 passes | Most successes | typ0 median | Fastest median | typ0 USD / success | Lowest USD / success |
-| --- | ---: | --- | ---: | --- | ---: | --- |
-| DeepSeek V4.1 Flash 1214 | 54/63 | typ0 (54/63) | 54.2 s | Pi (53.8 s) | $0.00660 | Pi ($0.00511) |
-| Muse Glimmer 1.5 | 49/63 | Pikachu (51/63) | 79.2 s | OpenCode (76.4 s) | $0.06123 | fx ($0.05770) |
-
-OpenRouter routed requests automatically. Medians use pairs timed for all five, including failures. Setup and verification are excluded. Estimated cost per success includes failed attempts on the 61 DeepSeek and 61 Muse pairs with usage recorded for all five agents. Missing verdicts count as failures. [Verifier and web tool sensitivity checks](tools/terminal-bench/results/nightly.md) · [Earlier three-task pilot](tools/terminal-bench/results/models.md) · [Earlier results](tools/terminal-bench/results/)
+[Interactive charts](https://typ0.sh/#bench) · [How we measured](https://typ0.sh/benchmarks/) · [Task results](site/bench/tasks.csv)
 
 ## Build from source
 
-You'll need [Blood](https://blood-lang.org) 0.0.26 and LLVM 23. See [the Linux setup script](tools/ci/setup.sh) for system dependencies.
+You'll need [Blood](https://blood-lang.org) 0.0.30 and LLVM 23. On Apple Silicon, use Apple Clang 17 or newer. See [the Linux setup script](tools/ci/setup.sh) for system dependencies.
 
 ```sh
 git clone https://github.com/galfrevn/typ0 && cd typ0

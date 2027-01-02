@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://www.inclusion-ai.org/Uni-merge/">
-  <img src="docs/assets/unimerge-banner.svg" alt="Uni-merge: Standing on Open Giants. Zero Retraining." width="100%">
+  <img src="https://raw.githubusercontent.com/inclusionAI/Uni-merge/refs/assets/live/unimerge-banner.svg" alt="Uni-merge: Standing on Open Giants. Zero Retraining." width="100%">
 </a>
 
 <br>
@@ -44,10 +44,14 @@
 ## 🔥 News & Releases
 
 **📦 Models**
-- `[2026-12-28]` **All-Scale Official `imatrix GGUF`** released in-repo across all 9 checkpoints (`Qwen4-35B-A3B` & `Qwen3.5 0.8B–9B`) — [HF Collection ↗](https://huggingface.co/collections/inclusionAI/uni-merge)
+<!-- releases:news-models:start -->
+- `[2027-01-01]` **Qwen3.8-27B General 10-in-1** (5 LLM + 5 MLLM, BF16 + 3-Tier `imatrix GGUF`): **23/24 gains**, All-24 **`+4.81`** · GPQA **`+24.2`** · AIME-26 **`+16.7`** · LiveCode **`+14.2`** — [Qwen3.8-27B ↓](#qwen38-27b-10in1)
+- `[2026-12-30]` **Embodied-9in1 (Qwen3.5-9B)** Embodied & Spatial flagship (8 Full + 1 LoRA, BF16 + `GGUF`): **18/18 gains**, All-18 **`+6.03`** · Embodied-6 **`+11.35`** · RefSpatial **`+19.1`** · MMSI **`+17.2`** — [Embodied-9in1 ↓](#embodied-9in1)
+- `[2026-12-28]` **All-Scale Official `imatrix GGUF`** released in-repo across every published checkpoint (`Q8_0` / `Q6_K` / `Q4_K_M` + lossless `mmproj`) — [HF Collection ↗](https://huggingface.co/collections/inclusionAI/uni-merge)
 - `[2026-12-27]` **Qwen4-35B-A3B MoE 10-in-1** (3 Full + 7 LoRA): All-19 **`+2.51`** · SecEval **`+17.4`** · C-Eval **`+16.3`** — [Qwen4 MoE ↓](#qwen4-moe-10in1)
-- `[2026-12-23]` **Domain-Mix 16-in-1 (0.8B–9B)** General + Vertical flagship: 9B MATH-500 **`+29.8`** · EmbSpatial **`+11.2`** — [Models ↓](#models)
-- `[2026-12-22]` **General-10in1 (0.8B–9B)** Reasoning flagship: 9B MATH-500 **`+36.2`** · LiveCode **`+21.7`** — [Models ↓](#models)
+- `[2026-12-23]` **Domain-Mix 16-in-1 (0.8B–9B)** General + Vertical flagship: 9B MATH-500 **`+29.8`** · EmbSpatial **`+11.2`** — [Domain-Mix 16 ↓](#domain-mix-16in1)
+- `[2026-12-22]` **General-10in1 (0.8B–9B)** Reasoning flagship: 9B MATH-500 **`+36.2`** · LiveCode **`+21.7`** — [General-10in1 ↓](#general-10in1)
+<!-- releases:news-models:end -->
 
 **🔬 Methods**
 - `[2026-12-30]` **`InvSpec` & `PythaFold`** released: quadruple-invariant single-Cholesky RDR-8 spectral solver + zero-Gram block-foldable nonlinear transport — [Toolkit ↓](#methods)
@@ -67,9 +71,72 @@
 <a id="models"></a>
 ## 📦 Released Checkpoints
 
+<!-- releases:models-tip:start -->
 > [!TIP]
-> **Which series should I use?** Choose **[Domain-Mix 16-in-1](#domain-mix-16in1)** for broadest General + Vertical coverage (10 general + 6 medical/e-commerce/embodied/multilingual specialists), or **[General-10in1](#general-10in1)** for peak general & reasoning gains.
+> **Which of the 11 released checkpoints should I use?** Choose **[Qwen3.8-27B 10-in-1](#qwen38-27b-10in1)** for 27B dense flagship reasoning & multimodal balance, **[Embodied-9in1](#embodied-9in1)** for 3D embodied & spatial perception, **[Qwen4-MoE 10-in-1](#qwen4-moe-10in1)** for Sparse-MoE efficiency, **[Domain-Mix 16-in-1](#domain-mix-16in1)** for broadest 0.8B–9B General + Vertical coverage, or **[General-10in1](#general-10in1)** for peak 0.8B–9B general & reasoning gains.
 > Tables below mirror our [Project Page](https://www.inclusion-ai.org/Uni-merge/#models): each cell reports **category-level average gain vs Base** (`+Δ` across improved benchmarks) alongside top benchmark jumps. Full positive-gain breakdowns (`Category | Benchmark | Base | UniMerge | Δ vs Base`) live in each [HuggingFace model card](https://huggingface.co/collections/inclusionAI/uni-merge) and the interactive explorer.
+<!-- releases:models-tip:end -->
+
+<!-- releases:models-featured:start -->
+<a id="qwen38-27b-10in1"></a>
+### 🏆 UniMerge Qwen3.8-27B 10-in-1 Series (27B Dense Flagship · 5 LLM + 5 MLLM · Apache-2.0)
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Model</th>
+      <th rowspan="2" align="center">Avg Gain<br><sub>(vs Base)</sub></th>
+      <th align="center">General Benchmarks</th>
+      <th colspan="3" align="center">Specialist Benchmarks</th>
+    </tr>
+    <tr>
+      <th align="center">General-7 (7/7 gains)</th>
+      <th align="center">Reasoning & Code</th>
+      <th align="center">Agent & Tool Use</th>
+      <th align="center">MLLM Spatial & OCR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1"><strong>UniMerge Qwen3.8-27B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.8-27B · 5 LLM + 5 MLLM · TR-CalibFlow<br>Retention <strong>105.15%</strong> · Official 3-Tier <code>imatrix GGUF</code> (Q8_0 / Q6_K / Q4_K_M + mmproj-BF16)</sub></td>
+      <td align="center"><strong>+5.0</strong><br><sub>23/24 gains (All-24 +4.8)</sub></td>
+      <td align="center"><strong>+4.0</strong><br><sub>Hallusion +7.5, MMStar +6.0, MMMU +4.2, MMLU-Pro +3.8</sub></td>
+      <td align="center"><strong>+18.4</strong><br><sub>GPQA 48.0→72.2, AIME-26 +16.7, LiveCode +14.2</sub></td>
+      <td align="center"><strong>+2.8</strong><br><sub>Terminal-Bench +9.5, BFCL-MT +3.5, MATH-500 +2.4</sub></td>
+      <td align="center"><strong>+2.2</strong><br><sub>EmbSpatial 72.7→79.3, olmOCR +4.1, DocVQA +0.9</sub></td>
+    </tr>
+  </tbody>
+</table>
+
+<a id="embodied-9in1"></a>
+### 🤖 UniMerge Embodied-9in1 Series (Embodied & Spatial Perception · 8 Full + 1 LoRA · Apache-2.0)
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Model</th>
+      <th rowspan="2" align="center">Avg Gain<br><sub>(vs Base)</sub></th>
+      <th align="center">General Benchmarks</th>
+      <th colspan="3" align="center">Specialist Benchmarks</th>
+    </tr>
+    <tr>
+      <th align="center">General-7 (7/7 gains)</th>
+      <th align="center">Embodied-6 (Spatial & 3D)</th>
+      <th align="center">Fine-Grained-5 (GUI & High-Res)</th>
+      <th align="center">Anti-Shortcut MM-Gain</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1"><strong>UniMerge Embodied 9B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-9B · 4 Core Embodied + 5 Perception · CalibFlow (λ<sub>gen</sub>=1.0)<br>Retention <strong>102.87%</strong> · Official <code>imatrix GGUF</code> (Q8_0 / Q4_K_M + mmproj-F16)</sub></td>
+      <td align="center"><strong>+6.0</strong><br><sub>18/18 gains (All-18 +6.03)</sub></td>
+      <td align="center"><strong>+2.1</strong><br><sub>MMMU +3.0, IFEval +2.6, MMStar +2.5</sub></td>
+      <td align="center"><strong>+11.4</strong><br><sub>RefSpatial 47.3→66.4, MMSI +17.2, RoboSpatial +12.2, EmbSpatial +10.8</sub></td>
+      <td align="center"><strong>+5.1</strong><br><sub>ScreenSpot-Pro 41.4→49.7, HR-4K +6.5, ZoomBench +4.4</sub></td>
+      <td align="center"><strong>+5.3 ~ +16.0</strong><br><sub>MMSI +16.0, CV-Bench +5.7, BLINK +5.3</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 <a id="qwen4-moe-10in1"></a>
 ### ⚡ UniMerge Qwen4-MoE 10-in-1 Series (Sparse-MoE Hybrid · 3 Full + 7 LoRA · Apache-2.0)
@@ -100,6 +167,7 @@
     </tr>
   </tbody>
 </table>
+<!-- releases:models-featured:end -->
 
 <a id="domain-mix-16in1"></a>
 ### 🚀 UniMerge Domain-Mix 16-in-1 Series (Flagship · General + Vertical)

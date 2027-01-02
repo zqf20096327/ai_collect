@@ -1,7 +1,7 @@
 # judge-checker
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25670838.svg)](https://doi.org/10.5281/zenodo.25670838)
-[![Example judge kappa 0.68, interval 0.58 to 0.78](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FAde-Adeleke%2Fjudge-checker%2Fmain%2Fexamples%2Fbadge.json&label=example%20judge%20kappa)](#readme-badge)
+[![Example judge kappa 0.68, interval 0.58 to 0.78](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmoshood-adekunjo%2Fjudge-checker%2Fmain%2Fexamples%2Fbadge.json&label=example%20judge%20kappa)](#readme-badge)
 
 **Check whether your LLM judge can be trusted, and correct the scores it produces.**
 
@@ -19,13 +19,13 @@ Every eval tool asks an LLM for a score. judge-checker tells you whether to beli
 > Inspect, DeepEval and MLflow (`judge_checker.adapters`). For agents, `judge-checker reliability`
 > reports pass@k and pass^k from repeated trials. `--format badge` gives a README badge, and a
 > [GitHub Action](#github-action) gates pull requests on the judge. See the
-> [roadmap](https://github.com/Ade-Adeleke/judge-checker/issues/40).
+> [roadmap](https://github.com/moshood-adekunjo/judge-checker/issues/40).
 
 ## Quick start
 
 Before you install, consider starring the project on GitHub, which helps other people find it.
 
-<a href="https://github.com/Ade-Adeleke/judge-checker"><img alt="The Star button is at the top right of the judge-checker page on GitHub" src="https://raw.githubusercontent.com/Ade-Adeleke/judge-checker/main/docs/images/star.svg" width="860"></a>
+<a href="https://github.com/moshood-adekunjo/judge-checker"><img alt="The Star button is at the top right of the judge-checker page on GitHub" src="https://raw.githubusercontent.com/moshood-adekunjo/judge-checker/main/docs/images/star.svg" width="860"></a>
 
 You have human labels and verdicts your judge already produced (no LLM calls needed).
 
@@ -230,7 +230,7 @@ One step checks the judge on every pull request:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: Ade-Adeleke/judge-checker@v0.7.0
+- uses: moshood-adekunjo/judge-checker@v0.7.1
   with:
     labels: labels.jsonl
     verdicts: verdicts.jsonl
@@ -240,6 +240,9 @@ One step checks the judge on every pull request:
 It fails the run when kappa is below the threshold. Either way, the judge card is shown on the
 run's summary page and uploaded as an artifact. The version you pin also fixes every package the
 action uses. It runs on Linux and macOS runners.
+
+The repository moved from `Ade-Adeleke` to `moshood-adekunjo` in January 2027. If your workflow uses
+`Ade-Adeleke/judge-checker`, change it to `moshood-adekunjo/judge-checker`; the versions are the same.
 
 | Input | Meaning |
 |---|---|
@@ -255,7 +258,7 @@ Later steps can read the outputs `kappa`, `card-dir` and `exit-code`. A live jud
 the step's `env`, from a repository secret:
 
 ```yaml
-- uses: Ade-Adeleke/judge-checker@v0.7.0
+- uses: moshood-adekunjo/judge-checker@v0.7.1
   if: ${{ !github.event.pull_request.head.repo.fork }}  # forks get no secrets
   with:
     labels: labels.jsonl
@@ -507,18 +510,21 @@ reply is asked again once, so up to two calls per verdict).
   are ignored: pass/fail (or a line that is only yes/no, true/false or 1/0) for binary, the one
   whole number left after rubric text such as "1-5" or "/5" for ordinal (inside
   `levels: [1, 5]`; with a minus sign if the levels start below 0), one of `labels: [...]` for
-  nominal, a capital A or B, or tie/draw, for pairwise. A verdict line that names both verdicts,
+  nominal (the longer one when it contains another, as in "partially correct" and "correct";
+  a hyphen or extra space in the reply still matches, as in "partially-correct"),
+  a capital A or B, or tie/draw, for pairwise. A verdict line that names both verdicts,
   negates one ("this is not a pass") or gives a range as the score ("Overall: 3-4") is not
   guessed: the judge is asked once more, then the run stops with an error naming the item.
+  A reply cut off at `max_tokens` is treated the same way, even if it already names a verdict.
   `parse: 'VERDICT:\s*(\w+)'` reads the verdict from a capture group instead. Other keys:
   `kind`, `max_tokens` (64), `timeout` (60), `num_retries` (2). The run's `--scale` follows the
   judge's `kind` and its ordinal scale comes from the judge's `levels`, so `--levels` is
   refused with `--judge`.
 - **Checked before any call.** Unknown or repeated keys, `levels` or `labels` on a kind that
-  does not use them, labels that differ only in case, a pairwise prompt without both
-  `{{output}}` and `{{output_b}}`, a `temperature` below 0, a `timeout` of 0 or less and a
-  `max_tokens` below 1 are each refused with an error naming the key (and the line, for a
-  repeated key).
+  does not use them, labels that differ only in case, spaces or hyphens, a pairwise prompt
+  without both `{{output}}` and `{{output_b}}`, a `temperature` below 0, a `timeout` of 0 or
+  less and a `max_tokens` below 1 are each refused with an error naming the key (and the
+  line, for a repeated key).
 - **Cost control.** `--max-calls N` stops the run before call N+1 (a retry included); only
   calls not served from the cache count. Finished verdicts stay in the cache, so the same command with a higher cap
   continues where it stopped. `--no-cache` and `--cache-dir DIR` control the cache.
@@ -754,7 +760,7 @@ annotators. `tests/test_performance.py` guards this.
 
 v0.7 reads human labels from [Promptfoo test metadata](docs/integrations/promptfoo.md). Next is a
 stable API with a docs site (v1.0). The
-[roadmap issue](https://github.com/Ade-Adeleke/judge-checker/issues/40) tracks every item and its
+[roadmap issue](https://github.com/moshood-adekunjo/judge-checker/issues/40) tracks every item and its
 milestone. Ideas and requests are welcome as new issues.
 
 ## Development
@@ -776,12 +782,15 @@ Thank you to everyone who has contributed:
 [@c990china](https://github.com/c990china),
 [@davidcelekli](https://github.com/davidcelekli),
 [@Djekia](https://github.com/Djekia),
+[@fanxing1936](https://github.com/fanxing1936),
 [@gvdnikhil](https://github.com/gvdnikhil),
 [@k48561276-a11y](https://github.com/k48561276-a11y),
 [@labudoge](https://github.com/labudoge),
 [@Lazarus-coder](https://github.com/Lazarus-coder),
+[@Nafay-0](https://github.com/Nafay-0),
 [@NANA-YMS](https://github.com/NANA-YMS),
-[@tahaakkbar](https://github.com/tahaakkbar) and
+[@tahaakkbar](https://github.com/tahaakkbar),
+[@tundelayi](https://github.com/tundelayi) and
 [@ysfce](https://github.com/ysfce).
 
 ## Licence

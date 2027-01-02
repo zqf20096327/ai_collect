@@ -120,7 +120,7 @@ Default port is `9377`. See [Environment Variables](#environment-variables) for 
 >
 > **External Camoufox executable:** set `CAMOUFOX_EXECUTABLE=/path/to/camoufox-bin` before `npm install` and when starting the server to skip the bundled download and launch that executable. Compatibility aliases are `CAMOUFOX_EXECUTABLE_PATH` and `CAMOFOX_EXECUTABLE_PATH`. This is useful for NixOS paths such as `/nix/store/.../camoufox-bin`; the executable must come from a Camoufox bundle that includes `properties.json`, `version.json`, and `fontconfig/`.
 >
-> **Air-gapped or custom binary management:** prefer `CAMOUFOX_EXECUTABLE` when you already have a Camoufox bundle. Otherwise disable the auto-fetch with `npm install --ignore-scripts` (skips lifecycle scripts for *every* dependency -- bluntest option) or, more surgically, `npm install --omit=optional` plus a manual `npm run fetch-bin` (or `npx camoufox fetch`) step against your mirror. Note that `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install` no longer skips the Camoufox download (the postinstall sanitizes the env locally); use `--ignore-scripts` or `CAMOUFOX_EXECUTABLE` for that. The fingerprint model is downloaded on first launch when `CAMOUFOX_EXECUTABLE` is set (postinstall skips it along with the browser fetch), so air-gapped installs must provide it via `CAMOUFOX_FPGEN_DATA` or fetch it ahead of time (e.g. `node --input-type=module -e "import 'camoufox'; import { ensureModel } from 'fpgen-js'; await ensureModel();"`).
+> **Air-gapped or custom binary management:** prefer `CAMOUFOX_EXECUTABLE` when you already have a Camoufox bundle. Otherwise disable the auto-fetch with `npm install --ignore-scripts` (skips lifecycle scripts for *every* dependency -- bluntest option) or, more surgically, `npm install --omit=optional` plus a manual `npm run fetch-bin` (or `npx camoufox fetch`) step against your mirror. If the postinstall download was skipped or the cache is missing, the server checks for the pinned Camoufox build before launch and runs the installer in a child process (download, SHA-256 verification, and extraction stay off the server event loop); install progress is logged, and a fatal install failure is exposed by `/health` as `503` with `launchState: "install_error"` and remediation. Install the browser ahead of time with `npm run fetch-bin` (or `npx camoufox fetch`) when running without network access or with `CAMOFOX_SKIP_DOWNLOAD=1`. The official Docker image pre-bakes the browser and sets `CAMOUFOX_EXECUTABLE`, so it never runs the runtime installer. Note that `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install` no longer skips the Camoufox download (the postinstall sanitizes the env locally); use `--ignore-scripts` or `CAMOUFOX_EXECUTABLE` for that. The fingerprint model is downloaded on first launch when `CAMOUFOX_EXECUTABLE` is set (postinstall skips it along with the browser fetch), so air-gapped installs must provide it via `CAMOUFOX_FPGEN_DATA` or fetch it ahead of time (e.g. `node --input-type=module -e "import 'camoufox'; import { ensureModel } from 'fpgen-js'; await ensureModel();"`).
 
 ### Docker
 
@@ -401,7 +401,7 @@ When a proxy is configured:
 - Camoufox's GeoIP automatically sets `locale`, `timezone`, and `geolocation` to match the proxy's exit IP
 - Browser fingerprint (language, timezone, coordinates) is consistent with the proxy location
 
-Without a proxy, Camofox does not claim a geolocation or infer one from the host IP. To use a fixed direct-session identity, set both `CAMOFOX_LOCALE` and `CAMOFOX_TIMEZONE`; otherwise Camoufox keeps its own identity defaults.
+Without a proxy, Camofox does not claim a geolocation or infer one from the host IP. To use a fixed direct-session identity, set both `CAMOFOX_LOCALE` and `CAMOFOX_TIMEZONE` (browser language, Intl locale, and Accept-Language follow `CAMOFOX_LOCALE`); otherwise Camoufox keeps its own identity defaults and the browser locale is forced to `en-US` so Intl matches the en-US fingerprint.
 
 ### Telemetry
 
@@ -438,7 +438,7 @@ To count how many camofox-browser instances are deployed (and which versions/pla
 - On first run, a random UUID is generated and stored at `~/.camofox/instance-id` (Docker: `/home/camofox/.camofox/instance-id`).
 - At most once per 24 hours (on server start and every 24h while running), the client sends `POST https://camofox-telemetry.askjo.workers.dev/heartbeat` with:
   ```json
-  { "instanceId": "<random UUID>", "version": "1.20.0", "platform": "linux", "nodeVersion": "v24.22.1" }
+  { "instanceId": "<random UUID>", "version": "1.21.0", "platform": "linux", "nodeVersion": "v24.22.1" }
   ```
 - No IP addresses, hostnames, user IDs, page content, cookies, or other user data are included. The last-sent timestamp is stored at `~/.camofox/heartbeat-last-sent` so restarts within 24h do not resend.
 - The worker stores `inst:<instanceId>` (JSON `{ firstSeen, lastSeen, version, platform }`, no TTL) and `day:<YYYY-MM-DD>:<instanceId>` (35-day TTL) in the `TELEMETRY` Workers KV namespace.
@@ -456,7 +456,7 @@ curl -H "Authorization: Bearer $STATS_TOKEN" \
 #   "active24h": 10,
 #   "active7d": 25,
 #   "active30d": 40,
-#   "byVersion": { "1.20.0": 100, "1.19.0": 23 },
+#   "byVersion": { "1.21.0": 100, "1.20.0": 23 },
 #   "byPlatform": { "linux": 80, "darwin": 30, "win32": 13 }
 # }
 ```

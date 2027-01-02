@@ -67,6 +67,7 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 - [OpenCode subscriptions](#-using-feather-wand-with-opencode)
 - [Modern Chat UI & Model Picker](#-modern-chat-ui--model-picker)
 - [Enhanced UI](#-enhanced-ui)
+- [Super Key](#%EF%B8%8F-super-key)
 - [Special Commands](#-special-commands)
 - [Chaos Test](#chaos-details)
 - [Agent Mode](#-agent-mode)
@@ -101,7 +102,8 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 | 🔍 **Context-Aware Commands** | `@this`, `@testplan`, `@optimize`, `@lint`, `@wrap`, `@load`, `@chaos`, `@fix`, `@code`, `@usage`, each tailored to your test plan. |
 | 📈 **Workload Designer** | Describe sample or message rates, iterations, users and generator hosts. Preview the sampler mix and closed-model load shape, apply JMeter properties and copy a ready CLI command without an AI call. |
 | 🧪 **Chaos Test** | Break an app in Kubernetes with Chaos Mesh while your JMeter test runs, and find out whether the SLA held, or how much the app can take before it breaks. Run the load from this machine, JMeter servers or CI, and ask AI to explain the result. Off by default. See [`@chaos` Details](#chaos-details). |
-| 🎨 **Enhanced UI** | Give JMeter light and dark modes, an accent color, bundled fonts, zoom, tree search and a **Last run** table. Off by default, and it switches on without a restart. See [Enhanced UI](#-enhanced-ui). |
+| 🎨 **Enhanced UI** | Give JMeter light and dark modes, 27 JMeter Studio color themes, an accent color, bundled fonts, zoom, tree search and a **Last run** table. Off by default, and it switches on without a restart. See [Enhanced UI](#-enhanced-ui). |
+| ⌨️ **Super Key** | Press **Ctrl+K** (**Cmd+K** on macOS) anywhere in JMeter to add elements, run menu actions, jump around the test plan, run Git commands or start a Feather Wand workflow. See [Super Key](#%EF%B8%8F-super-key). |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
 | 🐾 **Companion Pet** | A draggable animated pet that reacts to your test runs: cheers on success, frowns on failures. Pick from quill, glim, peacock, or monkey. |
 | 🤖 **Agent Mode** | AI autonomously edits your test plan through 27 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
@@ -278,7 +280,7 @@ The welcome screen includes use-case cards. Prompt cards fill the message box wi
 
 ### General Settings
 
-Customize streaming, notification sounds, JSR223 refactoring, offline tools, and developer menus. See [General settings](docs/configuration.md#general-settings) for property names and defaults.
+Open **Settings** from the Feather Wand **⋯** menu (or type "Settings" in the Super Key palette) to change most preferences in one place: Interface and Super Key, Chat, Agent, Correlation Studio, the AI CLI Terminal, Recording, Chaos Test, the MCP Server, spend limits and privacy. Property-backed changes are saved to `user.properties` as you make them; quick replies, AGENTS.md and SKILL.md use their own storage. Buttons such as **Open…** are shown only in sections that launch another tool. See [General settings](docs/configuration.md#general-settings) for property names and defaults.
 
 ### AI Service Settings
 
@@ -506,7 +508,7 @@ The redesigned chat panel and dialogs share a unified design system (`ThemeColor
 ### Header and transcript
 
 - The responsive header keeps the new-conversation and overflow/export actions available on narrow panels while de-emphasizing optional identity or recording controls.
-- With focus in Feather Wand, press **Ctrl+Shift+P** (**Cmd+Shift+P** on macOS) to open the command palette. Type to filter, use the arrow keys to select a command, then press **Enter** to run it or **Esc** to close. Commands from **More actions** use the same icons in both places.
+- Press **Ctrl+K** (**Cmd+K** on macOS) or **Ctrl+Shift+P** (**Cmd+Shift+P**) to open [Super Key](#%EF%B8%8F-super-key), which also runs the commands from **More actions**.
 - The welcome screen pairs quick-start use-case cards with **P95 Bench** model comparisons and a **Share feedback** card.
 - Right-aligned user message bubbles hug their content (up to 85% width) alongside flat assistant responses with rounded Markdown code blocks, tables, attachment chips, and collapsible thinking/tool-activity cards.
 - Every message bubble shows a live relative timestamp (`just now`, `1m ago`, `2h ago`, ...) with the full date and timestamp on hover.
@@ -528,7 +530,7 @@ Enhanced UI restyles JMeter itself, not only the Feather Wand panel. It is off b
 
 Click the wand at the top right of the JMeter window or enable **Enhanced UI** in Feather Wand Settings. On macOS, the wand sits at the right end of the toolbar above docked chat. You can also use **Options > Feather Wand > Enhanced UI** on macOS. Click the wand again to go back to your JMeter theme.
 
-The moon or sun switches between light and dark. The palette opens **Appearance**, also available under **Options > Feather Wand** on macOS. Changes preview immediately in JMeter and Feather Wand. **Apply** saves them for future sessions. **Cancel**, Escape or closing the dialog restores your previous choices.
+The moon or sun switches between light and dark. The palette opens **Appearance**, also available under **Options > Feather Wand** on macOS. The gear opens Feather Wand **Settings**, even when the chat panel is closed. Changes preview immediately in JMeter and Feather Wand. **Apply** saves them for future sessions. **Cancel**, Escape or closing the dialog restores your previous choices.
 
 **What you can change:**
 
@@ -552,6 +554,24 @@ The moon or sun switches between light and dark. The palette opens **Appearance*
 | **Ctrl+,** | Open **Appearance** |
 
 Use **Cmd** instead of **Ctrl** on macOS. Your choices are saved in `user.properties`. See [Enhanced UI settings](docs/configuration.md#enhanced-ui-settings).
+
+---
+
+## ⌨️ Super Key
+
+Super Key is a command center for all of JMeter. Press **Ctrl+K** (**Cmd+K** on macOS) or **Ctrl+Shift+P** (**Cmd+Shift+P**), use the toolbar button, or choose **Search > Super Key**.
+
+| Type | To |
+| --- | --- |
+| An element name or alias, such as `http`, `tg` or `csv` | Add it to the test plan. Press **Tab** to pick several, and set how many copies to add. |
+| `+` | Search elements only |
+| `>` | Search JMeter actions |
+| `@` | Jump to an element in the open plan, or start a Feather Wand workflow |
+| `git ...` | Run a Git command. `git jmeter-init`, `git jmeter-snapshot` and `git jmeter-tag-baseline` are presets for test plans. |
+
+The footer estimates the time saved against using the mouse. The estimate is kept on your machine in `~/.jmeter-ai/superkey-stats.json`, and you can reset it from the stats window.
+
+Turn Super Key off or change its shortcut and style in **Settings > Interface**, or with the `jmeter.ai.commandcenter.*` properties in [`jmeter-ai-sample.properties`](jmeter-ai-sample.properties). If the separate Super Key plugin is also installed, it keeps **Ctrl+K**, and Feather Wand's opens with **Ctrl+Shift+P**.
 
 ---
 
@@ -941,18 +961,4 @@ Feather Wand already talks to more providers than Agent Mode currently supports;
 | **DeepSeek** | ✅ Agent Mode | Yes: OpenAI-compatible `tools`/`tool_choice` (or Anthropic-compatible via `/anthropic`) | Done |
 | **Grok (xAI)** | ✅ Agent Mode | Yes: OpenAI-style function tools | Done |
 | **OpenRouter** | ✅ Chat and Agent Mode | OpenAI-compatible Chat Completions with tool-capable model discovery | Done |
-| **Meta "Muse"** | ✅ Agent Mode | Yes: OpenAI-compatible function `tool_calls` on Chat Completions | Done |
-| **Kimi K2/K3 (Moonshot AI)** | Not yet added | Yes: standard OpenAI-shaped `tools`/`tool_calls` | 🟢 Trivial (same "point `openai-java` at a new base URL" pattern) |
-| **Poolside (Laguna models)** | Not yet added | Yes: OpenAI-compatible `tools`/`tool_choice` at `inference.poolside.ai` (also via OpenRouter/Bedrock) | 🟢 Trivial (same pattern) |
-| **Mistral AI** | Not yet added | Yes: native function-calling, OpenAI-similar shape | 🟢 Trivial (same pattern) |
-| **Alibaba Qwen** | Not yet added | Yes: OpenAI-compatible DashScope endpoint | 🟢 Trivial (same pattern) |
-| **Zhipu GLM** | Not yet added | Yes: OpenAI-compatible tool calling | 🟢 Trivial (same pattern) |
-| **Ollama (local)** | Plain chat only | Yes: `ollama4j` has native `Tools.Tool` registration for tool-capable local models (Llama 3.1+, Qwen, Mistral, ...) | 🟡 Medium (new adapter; also gated by which local model is pulled) |
-| **AWS Bedrock** | Plain chat only | Yes: the `Converse`/`ConverseStream` API's `toolConfig` is provider-agnostic across every model family Bedrock hosts (Anthropic, Meta Llama, Mistral, Amazon Nova, Cohere, AI21) | 🟡 Medium, high leverage (one `BedrockToolAdapter` unlocks tool-calling for every Bedrock-hosted model at once) |
-| **Cohere (Command R+)** | Not yet added | Yes, but its own (non-OpenAI-shaped) tool-use API | 🔴 Bespoke adapter needed |
-
-### Agent Settings
-
-See [Agent settings](docs/configuration.md#agent-settings) for approval defaults, agent limits, and routing and triage settings. The agent also follows your global AGENTS.md instructions; see [Custom System Prompts](#custom-system-prompts).
-
-> 💡 **Undo support**: JMeter's Undo/Redo is disabled by default (`undo.history.size=0`). Add `undo.history.size=50` to `user.pro
+| **Meta "Muse"** | ✅

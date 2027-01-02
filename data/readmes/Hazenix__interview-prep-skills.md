@@ -102,6 +102,7 @@ AI 从面试官视角为你选定的简历条目出题。贴项目、实习经�
 
 - 覆盖 HTML/CSS、JavaScript/TypeScript、浏览器、网络、安全、可访问性、性能与工程化。
 - 根据用户要求、简历和 JD 决定是否考 React 或 Vue；没有相关线索时直接考通用前端。
+- 有 Node.js 聚合接口或 BFF 开发经历，或 JD 明确要求 BFF 时，按需追问 [Node.js/BFF](skills/frontend-interview-simulator/references/node-bff.md) 的超时、权限与上线验证。
 - 编码题可用 JavaScript 或 TypeScript。支持暂停、恢复和提前结束。
 - [前端知识库与评分规则](skills/frontend-interview-simulator/references/)按阶段加载。
 

@@ -122,7 +122,7 @@ A briefing can cover the weather, reminders, calendar, to-do lists, visitors, op
 
 > "When did we last have the heating on all night?" · "What's been used most this week?" · "What filter does the air purifier need?"
 
-- **The house's history.** Sentient keeps a record of what changed and what caused it: a person, a voice request, an automation, Sentient itself or something Home Assistant can't see. Ask why something happened, or which device was used most. [How it explains things](docs/BEHAVIOUR_EXPLANATIONS.md)
+- **The house's history.** Sentient keeps a record of what changed and what caused it: a person, a voice request, an automation, Sentient itself or something Home Assistant can't see. Ask why something happened, or which device was used most. Switch on **Name Sentient's actions in Activity** and Home Assistant's own Activity also says what Sentient changed and why. [How it explains things](docs/BEHAVIOUR_EXPLANATIONS.md)
 - **Life at home, for years.** One line a day per device answers questions far older than Home Assistant's own history.
 - **Your documents.** Put manuals, warranties and receipts in a folder and ask about them. The answer says which page it is on.
 - **The web**, through the Voice Satellite LLM Tools companion or your own SearXNG.
@@ -193,7 +193,7 @@ A briefing can cover the weather, reminders, calendar, to-do lists, visitors, op
 - **Safety alerts.** Smoke, carbon monoxide, gas, leak and tamper sensors are found automatically and announced on every speaker, through quiet hours and guest mode.
 - **Night watch** learns when each door and gate normally opens, and alerts you if one opens at an odd time with nobody up.
 - **Following people between cameras.** Sightings are linked into one incident, and you can be told when someone is in the garden though no gate opened.
-- **Left open.** It mentions doors and windows left open, and checks for them when everyone goes out.
+- **Left open.** It mentions doors and windows left open, and checks for them when everyone goes out. Contacts such as a pantry door can be left out of the Security overview.
 - **Ready for tonight.** Ask it to check doors, windows and locks and switch off the lights you've chosen.
 - **It learns from you.** Mark an event a good catch, a visitor or nothing.
 
@@ -295,7 +295,7 @@ Come home and it can play back what happened while you were out: the house turns
 The first layout comes from your Home Assistant floors and areas, with rooms furnished to suit what they are. In the editor you can make it match your home:
 
 - **Rooms:** drag, resize, add or remove rooms and floors, with gardens at the back and the front.
-- **Gardens:** drag the corners to draw the real shape, add higher and lower parts with steps between them, and choose what the ground is made of.
+- **Gardens:** drag the corners to draw the real shape, add higher and lower parts with steps between them, and choose what the ground is made of. The automatic fence round a garden can be switched off.
 - **Outside:** painted, brick, stone or boarded walls, and a colour for the roof and the doors.
 - **Doors and windows:** put them where they are, including gates in the fence and shed doors, and choose the sensor for each.
 - **Furniture:** 27 kinds, from corner sofas to bunk beds, to drag, turn and resize.
@@ -303,7 +303,9 @@ The first layout comes from your Home Assistant floors and areas, with rooms fur
 
 ![The layout editor twice: the Furniture tab with a floor plan of furnished rooms, and the Things tab with lights, plugs and three cameras with the areas they cover](docs/images/sentient-house-view-editor.webp)
 
-**Off until you switch it on**, in **Settings → System → This page → House view**. **Cameras in the House view** has its own switch, and a camera appears only once you've put it in place. To use only the house on your own dashboard, add `/sentient_frontend/sentient-dashboard-card.js` as a dashboard resource (JavaScript module), then a card with `type: custom:sentient-dashboard-card`, `view: house` and `back: /your-dashboard/page`. Use `house_view: interior` to open the floor plans on load and optionally `house_floor: Upstairs` (the exact saved floor name, or a zero-based floor index) to show a single floor. Omit both for the exterior and all floors when opened. On regular dashboard views, `house_height: 640` (480–1600 pixels) sets the embedded card’s height. The **Sentient 3D House** card is also available in the card picker (the resource is registered automatically for storage-mode dashboards; for YAML-mode resources use the same module), or use `type: custom:sentient-house-card` directly (no `view: house` needed). The Technical equipment view under More shows linked equipment and opens its Home Assistant details without switching it.
+**New look (off until you switch it on).** **Settings → System → This page → New 3D house look** draws the rooms solid, moves the orb to the bottom corner, and adds buttons for one floor and a **Look** menu with three styles (Neon solid, Warm home, Blueprint). Switched off, the house is drawn as before. Edit house layout also has a **wall tablet** and a **wall speaker** to hang on your walls; a wall speaker can be given its media player.
+
+**Off until you switch it on**, in **Settings → System → This page → House view**. **Cameras in the House view** has its own switch, and a camera appears only once you've put it in place. To show one room only, for a tablet in a bedroom, give the house card `house_room:` with the room's area id or its name. To use only the house on your own dashboard, add `/sentient_frontend/sentient-dashboard-card.js` as a dashboard resource (JavaScript module), then a card with `type: custom:sentient-dashboard-card`, `view: house` and `back: /your-dashboard/page`. Use `house_view: interior` to open the floor plans on load and optionally `house_floor: Upstairs` (the exact saved floor name, or a zero-based floor index) to show a single floor. Omit both for the exterior and all floors when opened. On regular dashboard views, `house_height: 640` (480–1600 pixels) sets the embedded card’s height. The **Sentient 3D House** card is also available in the card picker (the resource is registered automatically for storage-mode dashboards; for YAML-mode resources use the same module), or use `type: custom:sentient-house-card` directly (no `view: house` needed). The Technical equipment view under More shows linked equipment and opens its Home Assistant details without switching it.
 
 ## Cards and wall tablets
 

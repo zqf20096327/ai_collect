@@ -1,12 +1,12 @@
 <h1 align="center">DSDiveX</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.4.1-blue?style=for-the-badge" alt="version">
+  <img src="https://img.shields.io/badge/version-v0.5.0-blue?style=for-the-badge" alt="version">
   <img src="https://img.shields.io/badge/license-GPL%20v3.0-green?style=for-the-badge" alt="license">
   <img src="https://img.shields.io/badge/macOS-arm64-1f1f1f?style=for-the-badge&logo=apple&logoColor=white" alt="macOS">
   <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-orange?style=for-the-badge" alt="Apple Silicon">
   <img src="https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/Electron-38-black?style=for-the-badge&logo=electron&logoColor=white" alt="Electron">
+  <img src="https://img.shields.io/badge/Electron-45-black?style=for-the-badge&logo=electron&logoColor=white" alt="Electron">
   <img src="https://img.shields.io/badge/LLM-DeepSeek-blueviolet?style=for-the-badge" alt="DeepSeek">
 </p>
 
@@ -16,30 +16,27 @@
 
 <p align="center">中文 | <a href="README.en.md">English</a></p>
 
-## 无需语音按钮，无需发送键，你只需要说话，你说话，它立刻帮你操作电脑。
+## 无需语音按钮，无需快捷键，你只需要说话，你说，它立刻操作。
 ---
-## 专为DeepSeek优化，状态提醒大幅提升操作质量，同时保持飞快的速度--快，到弹指即成。
+## 专为DeepSeek优化，独特提醒机制大幅提升操作质量，飞快的速度速度--快到弹指即成。
 ---
 
  *这是一个GUI语音电脑操作AIAgent：\
- 用简单的持续快速无思考 LLM 轮次、前后对比式截图和默认状态信息来----极限提高速度。\
- 最短操作间隔0.889s* \
-同时主动状态提醒机制能使ta不失优秀的操作质量
+ 用极为简单的持续快速无思考 单LLM 轮次、前后对比式截图和默认状态信息来----极限提高速度。\
+ 最短操作间隔0.889s*\
+同时主动状态机制使得它能有几乎不亚于思考模式的操作质量
 
-例如：“打开我的GitHub，找到我最近的仓库”----- DSDiveX会启动浏览器，填入网址，点击文字或按钮，几秒内完成任务\
-\
-\
---- 
-Q交流群群号（请文明对待弱小的群主）：763929122
+例如：“打开我的GitHub，找到我最近的仓库”----- DSDiveX会启动浏览器，填入网址，点击文字或按钮，几秒内完成任务
+
 ### 优势
  * 快
- * `maybe_done` 和 `may_wait`主动提醒机制---彻底杜绝同类Agent的两个通病：
+ * `maybe_done` 和 `may_wait`状态提醒机制---彻底杜绝同类Agent的两个通病：
    * 1.完成任务了还在继续操作
    * 2.动画或内容加载时在同一个位置-反复重试-瞎点
   
 * 专为DeepSeek优化的电脑操作教程
 * 语音热词机制--系统操作项/开发者/常用专有名词----识别快速而精准
-* 前所未见的美观-丝滑的果风新UI
+* 前所未见的美观-丝滑的UI
  
  ---
 
@@ -60,12 +57,12 @@ Q交流群群号（请文明对待弱小的群主）：763929122
  **利用 DeepSeek 的 LLM 调用关闭思考后响应极快的优势构建。**
 
 ## 现支持macOS与Windows（预览）！！
-- 版本：`0.4.1`
+- 版本：`0.5.0`
 - 平台：
-  - **macOS**：Apple Silicon（arm64），Electron 38 + Swift 原生 helper + Python 语音 worker（MLX）
-  - **Windows**：x64，Electron 38 + Python helper（Win32 / UIAutomation）+ Python 语音 worker（llama.cpp Vulkan）
+  - **macOS**：Apple Silicon（arm64），Electron 45 + Swift 原生 helper + Python 语音 worker（MLX）
+  - **Windows**：x64，Electron 45 + Python helper（Win32 / UIAutomation）+ Python 语音 worker（llama.cpp Vulkan）
   - 两个平台共用同一套 Agent 核心、工具 DSL 与界面；Windows 版说明见 [README.win.md](README.win.md)，技术实现见 §17。
-- 诚实说明：此项目目前刚做出第四个版本，可能部分功能还未完善--我将继续优化速度，改善UI界面，多语言支持………更多的功能，我希望ta有将来的发展前景！
+- 诚实说明：项目目前为 `0.5.0`，部分功能仍在持续完善；后续会继续优化速度、UI、多语言支持与更多工具能力。
 - 欢迎大佬们加入\
 （现在支持键入使用和无语音模式,加了自定义模型API（需要自行写调用参数））
 
@@ -82,7 +79,6 @@ Q交流群群号（请文明对待弱小的群主）：763929122
 * 项目是从我发的一篇试验帖子爆火开始的…
 * https://linux.do/t/topic/3386594
 * 可能是很多人期待我把ta做出来--给了我动力！
-* Q交流群群号（请文明对待弱小的群主）：763929122
 ---
 ## 核心优势
 
@@ -101,7 +97,7 @@ Q交流群群号（请文明对待弱小的群主）：763929122
 
 - 动作→动作最快 **0.889s**，比 1.1s 目标低约 **19%**；纯模型决策中位仅 0.673s（中位值偏高是混了 `wait` 轮与界面加载）。
 - **前缀缓存命中 ~41%**（`157,056 / 384,777`，改动前为 0%）：请求顺序固定为 `[静态文本, 图片..., 动态文本]`，静态块 8848 字符逐轮不变，每轮只有图片之后失效。
-- 其余提速手段：输出压到 `max_tokens=192` 的极简工具 DSL、上下文图片固定 2 张、单轮最多 5 个工具、**流式逐行即时执行**（模型每输出完一行立刻执行该行，不等整段输出完成；同一工具可重复，例如连点 3 个不同位置；整轮工具执行完统一等一次界面响应）
+- 其余提速手段：默认 `max_tokens=2048`（开发者选项可调至 8192，足够生成长文档）的极简工具 DSL、上下文图片固定 2 张、单轮最多 5 个工具、**流式逐行即时执行**（模型每输出完一行立刻执行该行，不等整段输出完成；同一工具可重复，例如连点 3 个不同位置；整轮工具执行完统一等一次界面响应）
 - 完整口径与逐项拆解见 [§14 实测速度](#14-实测速度当前最快数据)。
 
 # ☑️更好的操作质量
@@ -121,6 +117,7 @@ Q交流群群号（请文明对待弱小的群主）：763929122
   
   下一轮会带上提示：“上一步觉得可能已经完成，请认真核对画面：确实完成就输出 `done`，没完成就继续”。这个提醒只用一轮，下一轮不写就没有了。
 
+
 ### `may_wait`：告诉接下来几轮“可能要等一下”。
   模型预计下一步可能要等加载或动画时，就单独写一行 `may_wait`。
   
@@ -128,10 +125,9 @@ Q交流群群号（请文明对待弱小的群主）：763929122
   程序记下这个标记后，接下来**最多两轮**会给模型带上提示：
   
   “上一步觉得下一步可能要等——但仍以实际画面为准：已经加载好就正常继续，还在加载就这一轮空着等”。如果这两轮里模型开始做任何实际动作，提醒马上结束；如果一直空等，两轮之后也会自动结束。
+## LLM调用
 
-## LLM请求内容：
-
-每轮只发**一条消息**给模型，顺序固定：**先是永远不变的“说明书”，接着是最多 2 张截图，最后是这一轮才会变的信息**。整条大约 1.1 万字（约 7.7k token），模型每次最多回 192 个 token。
+每轮只发**一条消息**给模型，顺序固定：**先是永远不变的“说明书”，接着是最多 2 张截图，最后是这一轮才会变的信息**。整条大约 1.1 万字（约 7.7k token），模型每次默认最多回 2048 个 token，可在开发者选项调整至 8192。
 
 | 顺序 | 内容 | 里面有什么 | 大小 |
 |---|---|---|---|
@@ -139,11 +135,12 @@ Q交流群群号（请文明对待弱小的群主）：763929122
 | 2 | **截图（最多 2 张）** | 图1 = 现在的屏幕（带 0–1000 刻度和放大的鼠标箭头）；图2 = 上一次真正动手之前的屏幕，用来看操作有没有生效（中间只是空等的轮次会跳过），保持清晰的原图 | 最多 2 张 |
 | 3 | **每轮都会变的信息** | 早先的任务（只作参考，不可信）→ 现在的任务和你插的话 →（可选）计划 → 上一轮留下的提示标记 → 新打开了什么 App / 窗口 → 最近 24 条操作记录 → 环境信息（你的主文件夹、已安装和运行中的 App、屏幕上的窗口、当前窗口的控件列表）→ 鼠标位置 → 上次结果 → 警告 | 约 5.7k 字 |
 
-- **怎么调用模型**：关掉“思考”、边生成边返回、最多写 192 个 token、随机性为 0。
+- **怎么调用模型**：关掉“思考”、边生成边返回、默认最多写 2048 个 token、随机性为 0。
 - **模型能输出什么**：1–5 行动作（每行一个动作，可以重复同一种动作，比如连点 3 个不同位置），或最后单独一行 `done`/`fail`。每写完一行就立刻执行，全部做完再统一等一下界面反应。不写给人看的文字——要提醒你只能用屏幕上的标注（少于 10 个字）。
 - **两个小标记（不算动作，不占 5 个名额）**：`maybe_done` 表示“这一步做完可能就完成了”，下一轮会提醒模型确认；`may_wait` 表示“下一步可能要等一等”，接下来最多两轮会给模型提个醒——到底等不等，仍然看真实画面。
 - **为什么固定说明书放最前面**：说明书每轮都一样，放最前面就能被服务端缓存下来，省时间也省钱；截图每轮都变，放前面会让缓存全部白费（以前一次都命中不了，现在约 41%）。
 - **首次规划默认不做**：以前开始任务前会先多花约 0.4 秒让模型列计划，现在默认跳过直接开干；想要的话可以在设置里打开。
+
 
 ### 🎙️ 语音：本地识别 + 热词，说完就是指令
 
@@ -252,7 +249,7 @@ Q交流群群号（请文明对待弱小的群主）：763929122
 2. **看看有什么变化**：把“上一步做完 → 这次截图”之间新打开的 App、新出现的窗口、前台切换，写成一句话告诉模型。
 3. **挑选最多 2 张截图**：一张是现在的屏幕；另一张是“上一次真正动手之前的屏幕”。如果上一轮只是空等、什么都没做，就继续往前找，直到找到最近一次真的动手的那一轮。
 4. **拼成一条消息**：先是永远不变的说明书，再是截图，最后是这一轮才会变的信息（包括上一轮留下的提示标记）。
-5. **发给模型**：关掉思考、边生成边发送，每次最多回 192 个 token，截图保持原清晰度。固定说明书放最前面，方便服务端缓存。
+5. **发给模型**：关掉思考、边生成边发送，默认最多回 2048 个 token（可调至 8192），截图保持原清晰度。固定说明书放最前面，方便服务端缓存。
 6. **边收边解析**：模型每写完一行就解析一行。最多收 5 个动作，同一种动作可以重复（比如点 3 个不同位置），但同一个位置一轮只允许点一次；看到 `done`/`fail` 就记下来，后面的内容不再执行。`maybe_done`、`may_wait` 只是小标记，不算动作。**同一个动作，一轮里和跨轮都只做一次。**
 7. **边收边做，失败就停**：每解析出一个动作立刻开始做，不等模型全部写完，动作之间也不额外停顿。真正执行前还会再看一眼“是不是已经要求停止、是不是前面已经失败”——只要有一个动作失败，或者你按了停止，同一批里还没做的动作全部取消，已经过期的完成标记也作废，下一轮重新看屏幕再决定。整批动作做完后，统一等一次界面反应，再把这一刻的 App 状态记下来。
 8. **想等待就空一行**：模型只回空行时，程序等一下（0.1 秒）就进入下一轮，这一轮不算动作，也不会拿来当“上次操作前的截图”。
@@ -339,6 +336,7 @@ macOS `native/helper.swift` 的 `doCapture()`，Windows 对应 `native/win/helpe
 | `hotkey <修饰键>+<字母>` | 快捷键：1–2 个修饰键（`cmd`/`ctrl`/`alt`/`shift`）+ 单个字母，如 `hotkey cmd+shift+s`（Windows 写 `hotkey ctrl+shift+s`）；**优先使用快捷键** |
 | `finder <路径>` | 在文件管理器中打开路径（目录 → 窗口；文件 → 定位并选中；支持 `~` 与绝对路径），如 `finder ~/Desktop`；macOS 用访达，Windows 用文件资源管理器 |
 | `annotate X Y "≤9字"` / `hud "≤9字"` | 屏幕标注 / 短暂提示（**少于 10 个字**，提示用户必须用它，不输出文字） |
+| `mcp servers` / `mcp tools <server>` / `mcp call <server> <tool> '{...}'` | 查询 MCP 服务器、发现工具及 schema、调用 MCP 工具；只读工具直接执行，其他工具遵循授权策略 |
 | `maybe_done` / `may_wait` | 可选标记行（不算工具、不占 5 个名额）：分别表示「本次操作后可能已完成」「下一步可能要等待」，见 §4.3 |
 | `done 结语` / `fail 原因` | 结束（必须单独一行且放最后；结语/原因**少于 10 个字**） |
 
@@ -402,8 +400,8 @@ macOS `native/helper.swift` 的 `doCapture()`，Windows 对应 `native/win/helpe
 
 | 模式 | 说明 |
 |---|---|
-| `qwen3mlx`（macOS 默认） | 本地 **Qwen3-ASR-0.6B（MLX）**，`~/Documents/DSDiveXMODLE/models/Qwen3-ASR-0.6B-bf16` |
-| `qwen3vulkan`（Windows 默认） | 本地 **Qwen3-ASR-0.6B GGUF**，经 llama.cpp `llama-server.exe`（Vulkan）转写，`%USERPROFILE%\Documents\DSDiveXMODLE\models\qwen3-asr\`（主模型 + `mmproj-*.gguf`）；`silero_vad.onnx` 两边通用 |
+| `qwen3mlx`（macOS 默认） | 本地 **Qwen3-ASR-0.6B（MLX）**，`~/Documents/DSDiveXModel/Qwen3-ASR-0.6B-bf16` |
+| `qwen3vulkan`（Windows 默认） | 本地 **Qwen3-ASR-0.6B GGUF**，经 llama.cpp `llama-server.exe`（Vulkan）转写，`%USERPROFILE%\Documents\DSDiveXModel\qwen3-asr\`（主模型 + `mmproj-*.gguf`）；`silero_vad.onnx` 两边通用 |
 | `deepseek` | 云端 `POST /v1/tools/asr`（multipart `file`，16-bit PCM WAV） |
 | `none` | 无语音模式（键入使用，实验性）：不加载语音模型，直接从主窗口概览页输入框键入指令 |
 
@@ -458,7 +456,7 @@ worker 发 `final` → `VoiceService.onFinal` → `agent.submitUserInput()`：
 | `maxSteps` | 50 | 最大轮数 |
 | `historyLimit` | 24 | 历史操作滑动窗口条数 |
 | `settleMs` | 100 | 每张截图前统一延迟（0–1000ms） |
-| `maxTokens` / `planMaxTokens` | 192 / 1600 | 执行 / 规划输出上限 |
+| `maxTokens` / `planMaxTokens` | 2048 / 1600 | 执行 / 规划输出上限（执行上限可调至 8192） |
 | `planEnabled` | `false` | 是否在每轮执行前做一次独立规划调用（默认跳过） |
 | `temperature` | 0 | |
 | `voiceEnabled` | true | |
@@ -518,9 +516,8 @@ swiftc -O -target arm64-apple-macos13.0 native/helper.swift -o native/helper
 **安装模型包**：
 
 ```bash
-mkdir -p "$HOME/Documents/DSDiveXMODLE"
-unzip -q DSDiveX-models-v0.1.0-macos-arm64.zip -d "$HOME/Documents/DSDiveXMODLE"
-# 得到 ~/Documents/DSDiveXMODLE/models/Qwen3-ASR-0.6B-bf16/ 与 models/silero_vad.onnx
+unzip -q DSDiveX-models-v0.5.0-macos-arm64.zip -d "$HOME/Documents"
+# 得到 ~/Documents/DSDiveXModel/Qwen3-ASR-0.6B-bf16/（仅 ASR 模型；VAD 与声纹模型随 App 内置）
 ```
 
 App 为 **ad-hoc 签名**（`com.dsdivex.mac`，带 identifier 的 designated requirement，保证重打包后 TCC 授权仍有效），未公证，别的机器上首次打开会被 Gatekeeper 拦。
@@ -577,7 +574,7 @@ App 为 **ad-hoc 签名**（`com.dsdivex.mac`，带 identifier 的 designated re
 ### 14.3 为什么能这么快（Agent 侧）
 
 1. **静态前缀在前**：请求顺序 `[静态文本, 图片..., 动态文本]`，每轮只有图片和动态块失效 → 缓存命中 ~41%（见 §4.2 第 5 步）。
-2. **关思考 + 极短输出**：`thinking: {type:'disabled'}`、`max_tokens=192`、每行一个工具的 DSL → 流一结束就能执行，没有多余 token。
+2. **关思考 + 精简 DSL**：`thinking: {type:'disabled'}`、默认 `max_tokens=2048`、每行一个工具的 DSL → 流一结束就能执行，同时足够一次生成长文档。
 3. **截图延迟压到 100ms**：`settleMs` 统一 0.1s，不做条件判断（实测截图整体中位 0.224s）。
 4. **上下文图片固定 2 张**：当前截图 + 最近一次真正操作前的截图，空等轮次不占图位 → 图片 token 稳定、prefill 不膨胀。
 5. **单轮最多 5 个工具，同一工具可重复，流式输出一行执行一行**——不等整段输出完成、工具之间无额外间隔；执行期间不逐条等界面，整轮结束统一 `wait_ui` 等一次。「点输入框→输入→回车」在模型还在输出时就已经做完。
@@ -599,7 +596,7 @@ App 为 **ad-hoc 签名**（`com.dsdivex.mac`，带 identifier 的 designated re
 
 ---
 
-**开发者**：FangKuaiAAA（bilibili-方x盒）
+**开发者**：FangKuaiAAA（bilibili-方x盒）、a961282799-crypto、dlam567
 
 ---
 
@@ -610,19 +607,18 @@ App 为 **ad-hoc 签名**（`com.dsdivex.mac`，带 identifier 的 designated re
 ### 15.1 准备
 
 1. **一个 DeepSeek API Key**：主 Agent 用它驱动电脑操作。到 [DeepSeek 开放平台](https://platform.deepseek.com/) 申请，填到设置页的 `apiKey`。
-2. **语音模型包**（可选，但默认语音监听需要）：下载 `DSDiveX-models-v0.4.0-macos-arm64.zip`（各版本模型包内容相同），解压到 `~/Documents/DSDiveXMODLE/`：
+2. **语音模型包**（可选，但默认语音监听需要）：下载 `DSDiveX-models-v0.5.0-macos-arm64.zip`，解压到「文稿」文件夹（`~/Documents`）：
 
    ```bash
-   mkdir -p "$HOME/Documents/DSDiveXMODLE"
-   unzip -q DSDiveX-models-v0.4.0-macos-arm64.zip -d "$HOME/Documents/DSDiveXMODLE"
-   # 解压后应有：~/Documents/DSDiveXMODLE/models/Qwen3-ASR-0.6B-bf16/ 与 .../models/silero_vad.onnx
+   unzip -q DSDiveX-models-v0.5.0-macos-arm64.zip -d "$HOME/Documents"
+   # 解压后应有：~/Documents/DSDiveXModel/Qwen3-ASR-0.6B-bf16/（仅 ASR 模型；silero_vad.onnx 与 speaker-embedding.onnx 已随 App 内置）
    ```
 
    > 不想用本地语音？可在设置里把 `asrProvider` 切成 `deepseek`（云端 ASR），或把 `voiceEnabled` 关掉——但那样就没法用语音下指令，只能靠设置页里手动触发。
 
 3. **首次运行的四项系统权限**：屏幕录制、辅助功能、输入监控、麦克风。首次启动会引导授权，缺任一都会弹引导窗。
 
-> **Windows 用户**：在「文档」下放模型包 `DSDiveX-models-v0.1.0-windows-x64.zip`（直接解压到「文档」，得到 `Documents\DSDiveXMODLE\models\qwen3-asr\*.gguf` 与 `models\silero_vad.onnx`，**macOS 模型包不通用**）；不需要四项 TCC 权限，只有麦克风需要系统授权。没有模型也能用：设置页把识别引擎切到「云端 DeepSeek ASR」或「无语音模式（键入）」。
+> **Windows 用户**：在「文档」下放模型包 `DSDiveX-models-v0.5.0-windows-x64.zip`（直接解压到「文档」，得到 `Documents\DSDiveXModel\qwen3-asr\*.gguf` 与 `DSDiveXModel\silero_vad.onnx`，**macOS 模型包不通用**）；不需要四项 TCC 权限，只有麦克风需要系统授权。没有模型也能用：设置页把识别引擎切到「云端 DeepSeek ASR」或「无语音模式（键入）」。
 
 ### 15.2 运行
 
@@ -643,7 +639,7 @@ App 为 **ad-hoc 签名**（`com.dsdivex.mac`，带 identifier 的 designated re
 
 ```bash
 cd mac
-npm install                       # 安装 Electron 38.8.6
+npm install                       # 安装 Electron 45.8.3
 
 # 编译原生 helper（改了 native/helper.swift 后必须重编）
 swiftc -O -target arm64-apple-macos13.0 native/helper.swift -o native/helper
@@ -658,7 +654,7 @@ pip install numpy onnxruntime sounddevice mlx qwen3-asr-mlx
 
 ### 16.2 放模型并启动
 
-把独立模型包解压到 `~/Documents/DSDiveXMODLE/`（见 §15.1 第 2 步），然后：
+把独立模型包解压到 `~/Documents`（得到 `~/Documents/DSDiveXModel/`，见 §15.1 第 2 步），然后：
 
 ```bash
 npm start                         # = electron .
@@ -719,7 +715,7 @@ npm start                         # = electron .
 - 上下文预算：`fit_budget_vk()` 无 tokenizer，按「中文 1 / 其他 0.5 字符 + 8」估算热词 token，同样**先保生成 → 再砍热词 → 最后裁音频尾部**；加载时用 1s 静音探测固定开销（实测 `prompt_overhead≈13`、`audio_tokens_per_sec≈12.5`）。
 - 管道编码：worker 顶部 `sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)`；Node 侧 spawn 时设 `PYTHONIOENCODING=utf-8`、`PYTHONUTF8=1`，`readline` 带 `crlfDelay: Infinity`，避免中文转写乱码。
 - 查找顺序：`platform.llamaServerCandidates()`（`DSD_LLAMA_SERVER` → `native/llama-vulkan/llama-server.exe` → `.../bin/llama-server.exe` → `resources/app/native/llama-vulkan/...`）、`findGgufModelDir()`（`qwen3-asr/` 优先，主模型优先 `Q8_0`，`mmproj-*.gguf` 必选）；缺失时日志与状态给出明确提示。
-- 模型 `qwen3-asr` 目录：`%USERPROFILE%\Documents\DSDiveXMODLE\models\qwen3-asr\Qwen3-ASR-0.6B-Q8_0.gguf`（约 805MB）+ `mmproj-Qwen3-ASR-0.6B-Q8_0.gguf`（约 214MB）+ `models\silero_vad.onnx`（两边通用）。
+- 模型 `qwen3-asr` 目录：`%USERPROFILE%\Documents\DSDiveXModel\qwen3-asr\Qwen3-ASR-0.6B-Q8_0.gguf`（约 805MB）+ `mmproj-Qwen3-ASR-0.6B-Q8_0.gguf`（约 214MB）+ `DSDiveXModel\silero_vad.onnx`（两边通用）。
 - 实测（Windows 本机）：`model_loaded`（~2.9s，`Vulkan0: AMD Radeon(TM) Graphics`）→ 一句 10.5s 音频 `final`（`asr_ms≈2.2s`）；打包版启动日志亦为同一路径。
 
 ### 17.4 提示词与 Agent（Windows）
@@ -735,7 +731,7 @@ npm start                         # = electron .
 - **抓屏排除**：Windows 上隐藏创建的窗口永远设不上 `WDA_EXCLUDEFROMCAPTURE`，所以光边/标注窗口在 Windows 上 `show: platform.isWin` 创建即显示，并在 `showInactive()` 后再调一次 `platform.applyOverlay()`。
 - **任务栏遮挡**：任务栏 `Shell_TrayWnd` 也是置顶窗口，会在新窗口出现或任务栏刷新时跑到光边之上；`platform.raiseOverlay()` 对可见覆盖层 `moveTop()`，`main.js` 在创建指示窗后立刻提一次，并在服务运行期间每秒守护（`overlayKeeper`），停止服务时清除。
 - **托盘**：单实例锁（`app.requestSingleInstanceLock()`，第二次启动退出并唤起已有窗口）；`createTray()` 幂等；Windows 用彩色 `tray-win.png`；`setAppUserModelId('com.fangkuai.dsdivex')`。
-- 主窗口 / 权限窗图标用 `assets/icons/app.ico`；`package_win.ps1` 用 `scripts/bin/rcedit-x64.exe` 写入 exe 图标与公司名 `FangKuaiAAA`、版本 `0.4.1`。
+- 主窗口 / 权限窗图标用 `assets/icons/app.ico`；`package_win.ps1` 用 `scripts/bin/rcedit-x64.exe` 写入 exe 图标与公司名 `FangKuaiAAA`、版本 `0.5.0`。
 
 ### 17.6 已知限制（Windows）
 
@@ -753,7 +749,7 @@ npm start                         # = electron .
 py -3 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-win.txt
 
-# 2) Node 依赖（Electron 38）
+# 2) Node 依赖（Electron 45）
 npm install        # 国内可先设 $env:ELECTRON_MIRROR="https://npmmirror.com/mirrors/electron/"
 
 # 3) llama.cpp Vulkan 运行时 -> native\llama-vulkan\llama-server.exe（约 78MB）
@@ -774,9 +770,9 @@ powershell -ExecutionPolicy Bypass -File scripts\package_models_win.ps1   # -> d
 ```
 
 - `package_win.ps1` 产物是明文目录：`DSDiveX.exe` + `resources\app\`（含 `native\win\helper.py`、`native\llama-vulkan\`）+ 内嵌 `resources\python\python.exe` 及依赖（numpy / pillow / comtypes / onnxruntime / sounddevice），**目标机器无需安装 Python**；`-WithPython:$false` 可跳过内嵌，`-PythonHome <dir>` 可指定基础 Python，`-OutDir <dir>` 指定输出目录（目录被占用时自动回退到 `<name>-new`）。
-- 模型包 `DSDiveX-models-v0.1.0-windows-x64.zip` 自带顶层 `DSDiveXMODLE\` 目录（`DSDiveXMODLE\models\qwen3-asr\*.gguf`、`silero_vad.onnx`、`README.txt`、`安装说明.txt`），**直接解压到「文档」**即可得到 `%USERPROFILE%\Documents\DSDiveXMODLE\models\...`。
+- 模型包 `DSDiveX-models-v0.5.0-windows-x64.zip` 自带顶层 `DSDiveXModel\` 目录（`DSDiveXModel\qwen3-asr\*.gguf`、`silero_vad.onnx`、`README.txt`、`安装说明.txt`），**直接解压到「文档」**即可得到 `%USERPROFILE%\Documents\DSDiveXModel\...`。
 - 环境变量：`DSD_HELPER` / `DSD_HELPER_PYTHON` / `DSD_VOICE_PYTHON` / `DSD_LLAMA_SERVER` / `DSD_VOICE_MODELS` / `DSD_VOICE_MAX_CONTEXT` / `DSD_VK_SAFE` / `DSD_NO_VOICE`（详见 §13 与 README.win.md）。
-- 配置与日志位于 Electron `userData` 目录（`config.json`、`runs/`）；模型目录固定 `%USERPROFILE%\Documents\DSDiveXMODLE`。
+- 配置与日志位于 Electron `userData` 目录（`config.json`、`runs/`）；模型目录固定为 `%USERPROFILE%\Documents\DSDiveXModel`（macOS 为 `~/Documents/DSDiveXModel`）。
 
 ---
 
@@ -855,6 +851,34 @@ powershell -ExecutionPolicy Bypass -File scripts\package_models_win.ps1   # -> d
 - **无语音模式（实验性）**：「语音与热词」的识别引擎新增「无语音模式（通过键入使用）（实验性）」。选用后启动服务不加载语音模型、不启动语音进程、不申请麦克风；ASR Key / Base URL 与热词相关输入自动禁用。切回本地或云端引擎并保存后，服务运行中会自动恢复语音监听。
 - **自定义调用参数（实验性）**：「模型与端点」页底部新增文本框，按 JSON 对象填写并附加到每次模型请求体：同名键覆盖默认值，值为 `null` 则移除该默认字段（如 DeepSeek 默认的 `thinking`），`messages` / `stream` / `stream_options` 固定不可改；用于接入其他模型以及填写关闭思考等接入参数。格式错误时保存会提示错误且不保存；执行与规划请求都会带上这些参数。
 - 版本号 **0.4.1**。
+
+---
+
+## 更新日志（0.5.0）
+
+**MCP 工具**
+- 新增无额外 Node 依赖的 MCP 客户端，支持 stdio、Streamable HTTP、`Mcp-Session-Id`、SSE、分页工具发现、工具调用、超时和进程清理。
+- 「开发者选项」新增 MCP 服务器 JSON 配置与校验；Agent 新增 `mcp servers`、`mcp tools <server>`、`mcp call <server> <tool> '{...}'`。
+- MCP 的 `readOnlyHint` 只读工具可直接执行，其他调用遵循敏感操作授权策略。
+
+**授权、通知与交互**
+- 确认吐司提供「允许 / 打开软件 / 拒绝」按钮；吐司成功显示后不再自动拉起主窗口，允许或拒绝直接处理授权，只有点击吐司或“打开软件”才打开并置顶主界面。
+- 自动授权执行的受保护命令不发送 Windows 系统吐司，而是在顶部指示窗的输出气泡位置显示黄色悬浮提示条：“已自动审批命令：…”。
+- 服务未启动时，托盘菜单中的“监听”复选框保持勾选但灰显禁用；启动服务后恢复可操作状态。
+- 拒绝删除等受保护操作后立即停止任务，同批次与后续步骤不再继续执行。
+- 生成文件或确认保存位置后，在「请求调用情况」输出区显示“生成的文件 · 点击打开”链接，可直接用系统默认程序打开。
+- 修复授权页两个下拉框串扰、选中项蓝色高亮和跨菜单悬浮残留；手动权限检查窗口不再自动闪退；最大轮数变化会同步调整请求记录行。
+- 相同提示在短时间内重复出现时使用克制的 Apple 风格横向阻尼晃动反馈，覆盖全局提示、声纹增强识别警告、运行日志、确认吐司与顶部输出气泡；系统开启“减少动态效果”时自动禁用。
+
+**稳定性与语音**
+- 默认 `max_tokens` 提升至 2048（开发者选项最高 8192），支持多行正文与长文档。
+- 增强识别加入音量、环境人声占比与 SNR 检查；DeepSeek ASR 支持热词 `prompt` 与不支持时的自动降级。
+- 新增连续语音合并、说话人过滤、语音监听暂停/恢复及 Windows 桌面处理优化。
+
+**安全与发行**
+- Electron 升级至 **45.8.3**，修复 `npm audit` 的 Electron / `extract-zip` 高危漏洞并固定批准官方安装脚本；`npm install` 与 `npm audit` 均为 0 漏洞。
+- 模型路径统一到用户「文档」文件夹 `DSDiveXModel`（macOS `~/Documents/DSDiveXModel`、Windows `%USERPROFILE%\Documents\DSDiveXModel`），不随 App/DMG 分发（模型包单独发布，控制在 GitHub 2GiB 资产限制以内）。
+- 版本号升至 **0.5.0**。
 
 ---
 

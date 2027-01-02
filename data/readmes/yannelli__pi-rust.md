@@ -102,6 +102,27 @@ pi-rust reads the same files as upstream pi. To use a folder other than `~/.pi/a
 
 On first start, pi-rust moves files from older pi layouts as upstream pi does, for example `oauth.json` into `auth.json`.
 
+### JSON schemas
+
+For validation and completion in your editor, add `$schema` to a config file:
+
+```json
+{
+  "$schema": "https://pi-rust.com/schemas/settings.schema.json"
+}
+```
+
+| File | Schema |
+| --- | --- |
+| `settings.json` | `https://pi-rust.com/schemas/settings.schema.json` |
+| `models.json` | `https://pi-rust.com/schemas/models.schema.json` |
+| `keybindings.json` | `https://pi-rust.com/schemas/keybindings.schema.json` |
+| `themes/*.json` | `https://pi-rust.com/schemas/theme.schema.json` |
+| `appearance.json` | `https://pi-rust.com/schemas/appearance.schema.json` |
+| `mcp.json` | `https://pi-rust.com/schemas/mcp.schema.json` |
+
+The schemas list the pi-rust keys as well as the upstream ones. pi ignores `$schema`, so a file that points to `https://pi.dev/schemas/` still loads. The files are in [`crates/pi-coding-agent/schemas/`](crates/pi-coding-agent/schemas).
+
 ## Differences from upstream pi
 
 pi-rust ports the upstream `pi` CLI and its libraries. These are the differences and SDK limits.
@@ -111,6 +132,8 @@ pi-rust ports the upstream `pi` CLI and its libraries. These are the differences
 - Sessions, settings, and RPC can carry the thinking levels `ultra`, `ultracode`, and `persistent` (see Additions). Upstream pi does not read them. RPC [`get_available_models`](crates/pi-coding-agent/docs/rpc.md#thinking-levels) lists each model's supported levels in `thinkingLevels`.
 - Tool search (`tool_search`, `api()`, `searchTools()`) splits Han and Thai text into single characters, where upstream uses ICU dictionary segmentation.
 - If an extension adds a custom message after the reply, `pi -p` still prints the reply. Upstream pi prints nothing.
+- On Windows, a path shortened to `~` keeps the separators it was written with, so `C:/Users/me/src` shows as `~/src`. Upstream pi shows `~\src`.
+- On Windows, path comparisons ignore the case of ASCII letters only, so `ı` and `I` name different folders, as on NTFS. Upstream pi lowercases all of Unicode. When `trust.json` holds one folder in two spellings with different decisions, the denial wins. Keys that are relative or contain `..` never match.
 - In print mode (`pi -p`), Ctrl+C stops the run as SIGTERM does: pi aborts the agent, disposes the runtime, and exits with code 130. Before any exit, pi waits up to 15 seconds for the server to cancel a background persistent response. Upstream pi exits on Ctrl+C at once.
 - New Kimi Code OAuth logins use the global `.ai` endpoints.
   - For a mainland China login, set `KIMI_CODE_OAUTH_HOST=https://auth.kimi.com`.
@@ -151,6 +174,7 @@ pi-rust ports the upstream `pi` CLI and its libraries. These are the differences
   See [Extension module exports](docs/parity/GAPS.md#extension-module-exports) for the remaining differences.
 - `pi.registerProvider(provider)` with an upstream `Provider` object registers its models, auth, and stream. pi-rust reads the model list of the object at registration and after each `refreshModels` publish, not on every call, and calls only `streamSimple`. An object without `getModels()` registers as a provider config. See [Extension module exports](docs/parity/GAPS.md#extension-module-exports).
 - The providers that extensions get from `@earendil-works/pi-ai/providers/all` stream, classify, generate images, and resolve auth in Rust. Their API key login asks for one key, including for Amazon Bedrock, Google Vertex AI, and Cloudflare. See [Extension module exports](docs/parity/GAPS.md#extension-module-exports).
+- While the reload notice has focus, pi queues one more `/reload`. If you type only part of the command, pi restores it to an empty editor. Upstream pi ignores that input.
 - When you quit interactive mode, pi waits at most 3 seconds for the running turn and the `session_shutdown` handlers. Upstream pi waits until they finish.
 - An abort finishes in less than a second. Upstream pi waits for every tool and handler.
   - The running tools and the extension handlers of the run's last events share 400 ms. Slow handlers keep running without blocking.
@@ -169,6 +193,7 @@ pi-rust ports the upstream `pi` CLI and its libraries. These are the differences
 - `/share` can upload the session's HTML export to your pi-rust.com account. Set `sessionShareDestination` to `"pi-rust"`. If you are not signed in, the share signs you in first with a device code. `/logout` signs you out. With `sessionShareViewer` set to `"pi-rust"`, gist links open on `pi-rust.com/session/` and `"auto"` uses the account first when you are signed in. By default both work as upstream pi: Radius or a gist, with gist links on `pi.dev`. `PI_SHARE_URL` replaces the `pi-rust.com` service origin. See [Settings](crates/pi-coding-agent/docs/settings.md#session-sharing).
 - Shares on a pi-rust.com account can expire (`sessionShareExpiry`) and can be private to you (`sessionShareVisibility`). On pi-rust.com you can rename, download, and delete them, and see their view counts. Upstream pi has no such options.
 - The first interactive `/share` asks where it sends sessions: pi.dev, as upstream pi does (Radius, or gists viewed on pi.dev), or a pi-rust.com account. pi.dev is the default, and nothing asks at startup. Upstream pi has no such question. See [Session sharing](crates/pi-coding-agent/docs/settings.md#session-sharing).
+- Configuration schemas are published at `https://pi-rust.com/schemas/` with the pi-rust keys, and the built-in themes point to them. Upstream pi publishes its schemas at `https://pi.dev/schemas/`. pi-rust also has schemas for `appearance.json` and `mcp.json`. See [JSON schemas](#json-schemas).
 - The `providerIdentity` setting chooses how model provider requests identify pi-rust. With `"pi"` (the default), the `User-Agent` is `pi/<version>` with the upstream pi version that pi-rust has parity with, and attribution headers name pi and `pi.dev`. With `"pi-rust"`, the `User-Agent` is `pi-rust/<pi-rust version>`, and attribution headers name pi-rust and `pi-rust.com`. Attribution headers are sent only while install telemetry is on. Upstream pi always reports its own version. See [Settings](crates/pi-coding-agent/docs/settings.md#provider-identity).
 - The editor's completion list, including in an extension editor, differs from upstream pi:
   - An open or loading list stays when its commands or models change or when an extension replaces the editor, for example at the end of startup. Upstream pi closes it.
@@ -181,6 +206,7 @@ pi-rust ports the upstream `pi` CLI and its libraries. These are the differences
 - Word movement in Chinese, Japanese, Korean (CJK), and Thai text uses ICU4X dictionaries, so some word boundaries differ from `Intl.Segmenter` in Node.
 - `pi-env` looks for remote daemons in a `pi-env-daemons` folder next to the `pi` program. Each release has a `pi-env-daemons-<tag>.tar.gz` archive with the daemons for Linux, Android (Termux), macOS, and Windows on x86-64 and arm64. Extract it in the folder that contains `pi`.
 - For staged remote writes over 512 KiB, `pi-env` checks for cancellation again before sending `commit`. If it sees a cancellation then, it leaves the file unchanged. Upstream pi checks only before sending each chunk.
+- pi-rust does not port Chord v2, upstream's framework for apps that run across servers, workers, and browsers. The `pi` CLI does not use it. The pi-rust version number does not cover it, or the parts of upstream `pi-durable` that need it: `StoreStorage` and `registryReader`.
 - `pi experimental` and its commands `server`, `client`, `durable`, and `vacation` need `PI_EXPERIMENTAL=1`, as in upstream pi. `server` and `client` use Unix sockets. On Windows, they exit with an error that they need Unix. Upstream pi also has no Windows transport.
 - When a local shell command exits, pi-durable stops waiting for output as upstream does: 100 ms after the exit, or 100 ms after the last chunk that follows the exit. Then:
   - It delivers the queued chunks and any chunk that the readers finish reading before they observe the stop signal.

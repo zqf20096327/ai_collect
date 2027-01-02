@@ -35,6 +35,20 @@ functions and get the same numbers: every function describes itself in a
 machine-readable schema, and the bundled MCP server lets an agent call it
 directly.
 
+**StatsPAI 2.0: full alignment with Stata and R, and a new era of empirical
+research in Python, opened by StatsPAI and the Stanford REAP team.** Every
+estimator that has a comparable implementation in R or Stata has been compared
+with a run of it, and every difference above one part in a million is explained.
+`sp.parity_status("<function>")` shows the evidence for the one you use. Four
+defaults changed in 2.0, and the
+[migration guide](https://github.com/brycewang-stanford/statspai/blob/main/MIGRATION.md)
+says how to keep the old numbers.
+
+<sub>"Full alignment" means that what can be aligned has been: 1,212 of the 1,355
+estimators in 2.0.0 have been compared with a run of R or Stata, and each of the
+other 143 has a recorded reason. A comparison covers the data and the options it
+ran, not every input.</sub>
+
 ## Try it in one minute
 
 `pip install statspai`, then run a staggered difference-in-differences on real
@@ -241,7 +255,7 @@ to a published design (`source == "simulated"`), including the
 Callaway–Sant'Anna `mpdta` panel used below; their numbers are not the numbers
 from the original data.
 
-At a glance: 2,279 registered functions across 99 submodules; 1156k LOC (core) + 827k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
+At a glance: 2,278 registered functions across 98 submodules; 1156k LOC (core) + 827k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
 
 ---
 
@@ -307,7 +321,7 @@ need that part, they are good choices.
 | [`DoWhy`](https://github.com/py-why/dowhy) | graph-based model → identify → estimate → refute workflow; graphical causal models | StatsPAI has DAG and causal-discovery tools, but is estimator-first rather than graph-first. |
 | [`CausalPy`](https://github.com/pymc-labs/CausalPy) | Bayesian-first quasi-experiments in PyMC (plus OLS via scikit-learn): DiD, synthetic control, RD, ITS, IV | StatsPAI centres frequentist econometric conventions (clustered / robust SEs, bias-corrected RD, CS-DiD aggregation) and cross-language parity evidence. |
 | [`diff-diff`](https://github.com/igerber/diff-diff), [`csdid`](https://github.com/d2cml-ai/csdid), [`differences`](https://github.com/bernardodionisi/differences), [`moderndid`](https://github.com/jordandeklerk/moderndid) | staggered DiD: Callaway–Sant'Anna and newer estimators | On the same data every Callaway–Sant'Anna implementation, StatsPAI's included, returns the R `did` number; diff-diff is faster on small panels. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/staggered-did-python-packages/). |
-| [`rdrobust`](https://github.com/rdpackages/rdrobust) and its sister packages | regression discontinuity, by the authors of the method | StatsPAI returns the same numbers as R `rdrobust` 4.0.0 by default. New fixes appear in rdrobust first. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/rd-python-packages/). |
+| [`rdrobust`](https://github.com/rdpackages/rdrobust) and its sister packages | regression discontinuity, by the authors of the method | StatsPAI returns the same numbers as R `rdrobust` 4.1.4 by default. New fixes appear in rdrobust first. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/rd-python-packages/). |
 | [`causallib`](https://github.com/BiomedSciAI/causallib) | scikit-learn-style IPW, standardization, doubly robust estimation, and causal evaluation | StatsPAI covers these alongside regression, panel, DiD, RD, and synthetic-control workflows in one API. |
 
 Use StatsPAI when you want one package, one function registry, and one agent
@@ -940,12 +954,12 @@ release; `sp.list_functions(validation_status=...)` gives the live numbers):
 
 | `validation_status` | Meaning | Functions |
 | --- | --- | ---: |
-| `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 1235 |
+| `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 1234 |
 | `validated` | known-truth simulation, published-number, coverage, or documented-convention evidence, but not in the main R/Stata harness | 154 |
 | `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 886 |
 | `experimental` | method or API may still change | 4 |
 
-In other words, 1,389 of the 2,279 registered functions carry numerical
+In other words, 1,388 of the 2,278 registered functions carry numerical
 evidence. Breadth is not the same as validation; check the tier of the
 functions you depend on.
 

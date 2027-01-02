@@ -13,7 +13,7 @@
 
 **An open-source AI Personal Assistant for planning, writing and personal knowledge.** Plan a day, draft a message, build a personal knowledge base, or coordinate coding agents from your Mac. Use LISA Cloud for hosted chat, or run your own instance with your choice of model.
 
-[Website](https://meetlisa.ai) · [Guide](docs/GUIDE.md) · [What's new in 0.37.1](docs/RELEASE_v0.37.1.md) · [Latest release](https://github.com/oratis/LISA/releases/latest) · [Roadmap](docs/PLAN_ALWAYS_ON_UPGRADE_2026-09-30.md)
+[Website](https://meetlisa.ai) · [Guide](docs/GUIDE.md) · [What's new in 0.38.0](docs/RELEASE_v0.38.0.md) · [Latest release](https://github.com/oratis/LISA/releases/latest) · [Roadmap](docs/PLAN_ALWAYS_ON_UPGRADE_2026-09-30.md)
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=QggT1pvKpBU"><img src="assets/demo-thumbnail.png" alt="Watch the LISA 0.32 film on YouTube" width="860"></a><br>
@@ -63,6 +63,7 @@ Anthropic, OpenAI, Gemini, OpenAI-compatible services and local models are suppo
 - **Build lasting context.** File-backed identity, memories, opinions and journals evolve across sessions within the same instance. Review and reflection can update Lisa's desires and skills; Rêve lists what changed, with its source conversation and a recoverable previous version.
 - **Keep a personal knowledge base.** Save links, ingest supported articles and video transcripts, search a linked wiki, and generate briefs from configured feeds.
 - **Run coding agents in parallel, on this Mac or a paired one.** Control observes Claude Code, Codex, Cursor CLI, Gemini CLI, OpenCode and Aider sessions. Fleet runs several Claude Code or Codex tasks at once, each in its own worktree and branch set up by the repository's scripts, inside an OS sandbox with every edit and command approved. Comment on diff lines, open a pull request and follow its checks, preview the app, open a terminal, compare variants, and mark work done only on evidence; Lisa, `lisa fleet`, MCP and the phone can drive it, and what needs you is in one queue. See [Fleet setup and limits](docs/FLEET.md).
+- **Keep your Mac awake.** In the [Mac client source build](docs/WAKIE.md), set a timer, watch a download or opt into staying awake while local agents work. The display can still sleep.
 - **Connect your local workflow.** Twenty-two read-only source connectors cover documents, tasks, calendars, mail and design tools, including Box files, Obsidian vaults, selected Feishu documents and T3 project thread lists. Dashboard lists their saved authorization status; browse `/connectors` in chat, authorize an account and choose what Lisa may read. Availability depends on local OAuth configuration, and Apple Calendar and Reminders require a Swift toolchain. MCP servers, skills, plugins and messaging channels remain optional. See [connector setup](docs/PLAN_CONNECTOR_EXPANSION_2026-11-07.md).
 - **Choose screenshot context.** Default capture is image-only; an explicit action collects front-window text and coordinates for preview, with a separate checkbox before sending. Missing permission keeps the image-only path.
 - **Give Lisa time to work.** Durable goals, routines and local watchers come with saved runs, cancellation and recovery. Tasks drafted in chat stay off until you enable them. Hosted tasks remain off by default; task side effects without an approval integration are denied.
@@ -88,11 +89,11 @@ The **reach-out gate** applies source controls, quiet hours, deduplication and b
 
 ## Development status
 
-**v0.37.1** keeps Lisa in proportion across all seven outfits as she stands, sits or stretches. Both rooms now follow the sky from daylight to dusk and a starry night. See the [release notes](docs/RELEASE_v0.37.1.md) and [changelog](CHANGELOG.md).
+**v0.38.0** adds **Keep Mac awake** to the Lisa menu bar. Start a timer or keep your Mac awake while local agents work, even with the display off. See the [release notes](docs/RELEASE_v0.38.0.md) and [changelog](CHANGELOG.md).
 
 | Area | Status |
 | --- | --- |
-| Mac app, CLI and self-hosted web | 0.37.1 improves Room animation, evening light and framing on ultrawide Mac desktops |
+| Mac app, CLI and self-hosted web | 0.38.0 adds timers, download monitoring and automatic keep-awake sessions to My Mac |
 | Fleet: timelines, per-turn diffs, handoffs, file restore, confirmed merge, cleanup and quotas | Shipped in Mac/CLI 0.32.0. A second-Mac acceptance run with a live Claude provider passed; new-file Write and live remote Codex were not part of it. Viewing shared tasks in Pocket needs a Pocket build that includes it |
 | Mac connections and account sessions | LAN/relay recovery, session renewal and revocation are implemented. Network-switch acceptance on a physical iPhone is still pending |
 | Lisa Pocket (iOS) | **1.4 is live** on the US App Store, released November 15, 2026, with the Room and iPad refresh. The complete-extension build, which adds multi-Mac switching and task approvals, remains in internal TestFlight |

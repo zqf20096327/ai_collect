@@ -136,7 +136,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1   # 3. offers Git, Python (
 |---|---|---|
 | Strix Halo, 128 GB | halogen (Qwen3.8 Flash-Next, Qwen4-35B-A3B), CIRU (Inkling 2 Mini, Qwen4-35B-A3B), [osmos](docs/ENGINES.md#osmos-deepseek-v41-flash-from-the-ssd-1m-context-strix-halo) (DeepSeek-V4.1-Flash / Hy4-Flash, 1M context), or Kyojin (GLM-5.3-Flash) | Verified (GLM-5.3-Flash reported) |
 | Strix Halo, 64 GB | CIRU (Inkling 2 Mini), context sized to fit | Experimental |
-| NVIDIA RTX 20-50, AMD RX 7000/9000 | Strata (Inkling 2 Mini; Flash-Next with 128 GB VRAM), Maya (GLM-5.3-Flash, DeepSeek-V4.1-Flash, MiniMax, Hy4, Inkling 2 Small; multi-GPU) | Community-tested via Strata and Maya |
+| NVIDIA RTX 20-50, AMD RX 7000/9000 | Strata (Inkling 2 Mini; Flash-Next with 128 GB VRAM), Maya (GLM-5.3-Flash, DeepSeek-V4.1-Flash, Hy4.1-Flash, Mistral 5 Nano; multi-GPU) | Community-tested via Strata and Maya |
 | Intel Arc, Apple Silicon, other | Strata, Ollama, LM Studio, vLLM, or llama.cpp (you start it, setup connects) | Experimental (connect only) |
 
 | OS | Status | Notes |
@@ -225,7 +225,7 @@ Measured and reported models on Strix Halo 128 GB ([all benchmarks](docs/BENCHMA
 | Qwen3.8 Flash-Next 125B (keeps NPU tools) | halogen (0.21.0): **71.6 t/s**, 256K ctx (measured); Strata decodes faster, gufo prefills faster; osmos 512K pack ~51.5 t/s (reported); Kyojin EXL3 ~47.5-73.2 t/s, 1,621 prefill (reported) | Yes |
 | DeepSeek-V4.1-Flash-1214 (~768B, SSD) | osmos (v0.30.2+): `osmos-evo-1214-s` (~332 GB, reported 47.6 t/s greedy / 38.8 sampled with `--q5k-dense`, 95.1% HumanEval), `ud-iq1_m-1214` (~347 GB, 97.0% HumanEval #1), `osmos-evo-1214` (~362 GB, zero 1-bit), 1M ctx | No |
 | DeepSeek-V4.1-Flash (~768B, SSD) | osmos: **36.9 t/s**, 1M ctx from SSD (~520 GB free) (measured) | Yes |
-| Hy4-Flash (SSD) | osmos: **29.5 t/s** decode, 506.9 t/s prefill at 2K, 1M ctx from SSD (157 GB), text only (measured); Strata `SQ-64`/`SQ-96`/`SQ-128` for desktop GPUs, 128K, vision (reported) | No |
+| Hy4-Flash (SSD) | osmos: **29.5 t/s** decode, 506.9 t/s prefill at 2K, 1M ctx from SSD (157 GB), text only (measured); Strata's Hy4.1-Flash GGUF builds for desktop GPUs, 128K-1M, vision (reported) | No |
 | Tess 4.5 26B-A3B (Inkling 2 Mini fine-tune) | CIRU: 96.6 t/s decode, 2,149 t/s prefill (measured) | No |
 | Qwen3.6-35B-A3B | strix-llama.cpp: 85.3 t/s (measured) | No |
 | Ornith-1.5-35B-A3B (Qwen3.6 coding tune) | strix-llama.cpp: ~59 t/s (reported) | No |

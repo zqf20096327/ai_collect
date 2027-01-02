@@ -22,14 +22,16 @@
 
 [More screenshots](docs/SCREENSHOTS.md) | [Quick start](#quick-start) | [Configuration](#configuration) | [Documentation](#documentation)
 
+## Works with the apps you already use
+
+Digarr does one job: it finds music worth hearing and lets you decide what to keep. Your player, media server, and downloader stay as they are. If you want one app that also plays and downloads music, Digarr isn't that.
+
 ## What you can do
 
-- **Find artists and albums.** Connect a listening source, scan, and review scored suggestions. Release Radar finds new releases; Library Gap-Fill finds missing albums. Use **Get missing albums** on an artist to review and approve missing studio albums together. Mood and artist searches work without a listening history.
+- **Find artists and albums.** Connect a listening source, scan, and review scored suggestions. Release Radar finds new releases; Library Gap-Fill finds missing albums. Use **Get missing albums** on an artist to review and approve missing studio albums together. Mood search (needs an AI provider) and artist search work without a listening history.
 - **Review before adding.** Preview, approve, reject, or permanently block suggestions. Individual and bulk album approval monitor and search only the recommended album in Lidarr. Automatic album approval also uses only the recommended release; its monitoring setting applies to artist recommendations.
 - **Keep discovery running.** Run or schedule a mode from one Discovery Modes page, review all schedules in Settings > Schedule, or generate playlists from your connected libraries and catalog searches for Spotify and supported media servers. Saved playlists refresh their bound remote playlists; [explicit recovery](docs/OPERATIONS.md#playlists-and-notifications) handles uncertain creation and changed destinations. Audition playlists use pending artists without approving them. You can also export M3U/XSPF files. Media-server exports use music already in that server's library.
 - **Share an instance.** Each user has their own queue, connections, and preferences; admins assign targets to each user. Optional [approval policies](docs/AUTHENTICATION.md#approval-policies) let members request additions for admin review, with score-based trust and open-request limits. Local accounts and OIDC/SSO are supported, with 15 languages and light and dark themes.
-
-Digarr calls your connected services. It doesn't include a downloader or a full music player.
 
 AI suggestions and MusicBrainz matches can be wrong, so check the artist and release before approving. Playlist generation reports local results; it doesn't verify remote playback. Media-server exports require an exact artist/title match after case and whitespace normalization. Unmatched tracks are skipped, and omissions are reported in Job History. See [known limitations](docs/OPERATIONS.md#known-limitations).
 
@@ -51,7 +53,7 @@ If MusicBrainz is busy, Digarr [slows down scans automatically](docs/OPERATIONS.
 
 Navidrome/Subsonic library sync uses tagged MusicBrainz artist IDs and exact album evidence to resolve untagged names. See [matching and retry behavior](docs/OPERATIONS.md#navidrome-and-subsonic-matching).
 
-A connection's capabilities differ by service. Release Radar requires ListenBrainz, Spotify, or Last.fm. Spotify Saved Albums and Followed Artists, Deezer Flow, and Subsonic Starred have focused discovery modes.
+A connection's capabilities differ by service. Last.fm needs an API key from a Last.fm Pro account; ListenBrainz is free. Release Radar requires ListenBrainz, Spotify, or Last.fm. Spotify Saved Albums and Followed Artists, Deezer Flow, and Subsonic Starred have focused discovery modes.
 
 In **Settings > Connections**, on the ListenBrainz and Last.fm cards, you can opt in separately to ListenBrainz track loves, ListenBrainz playlists from manual generation, and Last.fm track loves. Scheduled playlist regenerations never send to ListenBrainz. Only exact-track approvals from previews or Audition send loves; rejects and artist-only approvals stay local. Last.fm requires an encrypted per-user connection. See [scrobbler setup and privacy](docs/AUTHENTICATION.md#scrobbler-write-back).
 
@@ -63,22 +65,22 @@ Set and retain `DIGARR_ENCRYPTION_KEY` before saving service credentials. Withou
 
 ## Quick start
 
-You need Docker and access to an AI provider or local model. Digarr includes an embedded PostgreSQL database (PGlite), so this runs as one container:
+You need Docker and OpenSSL. An AI provider or local model is optional; only mood search and AI suggestions need one. Digarr includes an embedded PostgreSQL database (PGlite), so this runs as one container. On Windows, run the command in a [WSL 2 shell](docs/guides/docker-desktop.md), not in PowerShell.
 
 ```sh
 mkdir digarr && cd digarr &&
 (set -C; umask 077 && key=$(openssl rand -hex 32) && printf 'DIGARR_ENCRYPTION_KEY=%s\n' "$key" > digarr.env) &&
 docker run -d --name digarr --restart unless-stopped -p 127.0.0.1:3000:3000 \
   --env-file ./digarr.env \
-  -e ALLOWED_ORIGIN=http://localhost:3000 \
+  -e ALLOWED_ORIGIN=http://127.0.0.1:3000 \
   -e DIGARR_ALLOW_INSECURE_COOKIES=true \
   -v digarr-data:/app/data -v digarr-backups:/app/backups \
   docker.io/iuliandita/digarr:latest
 ```
 
-This local-only HTTP example needs OpenSSL and saves the key in protected `digarr.env`. Retain that file for container recreation and recovery. The cookie override avoids browser-dependent Secure-cookie handling on localhost. For other devices, configure an [HTTPS public origin](docs/AUTHENTICATION.md#public-origin-and-reverse-proxies); deliberate HTTP exposes session cookies to interception.
+Only this computer can open Digarr with this command, because it publishes the port on `127.0.0.1`. To use it from your phone or another computer, [recreate the container with a different address](deploy/docker/README.md#open-digarr-from-other-devices). The command saves the encryption key in the protected file `digarr.env`. Retain that file for container recreation and recovery. The cookie override is needed for plain HTTP.
 
-Open `http://localhost:3000` and complete setup. Create the first account or sign in before the wizard. Passwords need 12 characters. The first account becomes admin; further local self-registration is closed by default. OIDC can still create accounts, so restrict access at your identity provider.
+Open `http://127.0.0.1:3000` and complete setup. Use that address rather than `localhost`: it must match `ALLOWED_ORIGIN`, and Spotify does not accept `localhost`. Create the first account or sign in before the wizard. Passwords need 12 characters. The first account becomes admin; further local self-registration is closed by default. OIDC can still create accounts, so restrict access at your identity provider.
 
 For unattended first boot, set both `DIGARR_INITIAL_USERNAME` and `DIGARR_INITIAL_PASSWORD` before starting. The configured admin must be created before HTTP opens; partial credentials or a password shorter than 12 characters stop startup. Leave both unset for manual registration. These settings never reset an existing account. Restrict access until you verify the intended admin. See [first-boot access](docs/AUTHENTICATION.md#users-and-targets).
 
@@ -88,7 +90,7 @@ For Compose, backend selection, and updates, follow the [Docker guide](deploy/do
 
 ## Your first recommendations
 
-1. Sign in, then choose Lidarr, Emby, or discovery-only in the setup wizard and configure your AI provider, or skip it and rely on the listening sources you connect later. Requested settings, connections, and targets save together; a failed save leaves setup retryable.
+1. Sign in, then choose Lidarr, Emby, or discovery-only in the setup wizard and configure an AI provider, or skip it and rely on the listening sources you connect later. With no AI and no listening history, run [Artist Relationships](docs/guides/discovery-recipes.md) with an artist you like. Requested settings, connections, and targets save together; a failed save leaves setup retryable.
 2. Open Settings > Connections > Add connection, then search for a listening or library service. Saved connections appear under Your connections; add export targets under Targets when needed.
 3. Run a scan from Dashboard or Discover.
 4. Preview, approve, or reject suggestions. Adjust genre priorities in **Settings > Recommendations** if needed. Personal saves work for non-admins. Image-source keys and switches live under Settings > Connections > Artist images; server rows are read-only for non-admins. Use Release Radar or Library Gap-Fill for albums. The net-new album toggle defaults to off and persists when saved.
@@ -128,7 +130,7 @@ Selecting a backup in Settings > Administration opens a replacement confirmation
 | Unraid | [`docs/guides/unraid.md`](docs/guides/unraid.md) | In the Community Applications store (search "Digarr"); bundled template ([`deploy/unraid/digarr.xml`](deploy/unraid/digarr.xml)) as manual fallback. Embedded PGlite by default; external PostgreSQL optional. |
 | Home Assistant | [`deploy/home-assistant/`](deploy/home-assistant/DOCS.md) | Experimental. App (add-on) for Home Assistant OS with the database included. Can offer Digarr's tools to your voice assistant. |
 | Synology NAS | [`docs/guides/synology.md`](docs/guides/synology.md) | DSM 7.1+ (Docker/Container Manager). SSH or GUI. |
-| Docker Desktop | [`docs/guides/docker-desktop.md`](docs/guides/docker-desktop.md) | macOS and Windows (WSL 2 or PowerShell). |
+| Docker Desktop | [`docs/guides/docker-desktop.md`](docs/guides/docker-desktop.md) | macOS and Windows (WSL 2; PowerShell for the bundled PostgreSQL stack only). |
 
 Any PostgreSQL you supply yourself must be version 15 or newer: migrations create `NULLS NOT DISTINCT` unique indexes. The bundled stacks use PostgreSQL 17.
 

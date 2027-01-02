@@ -203,7 +203,7 @@ coordinates = asb.Airfoil("naca4412").coordinates
 CD, (dCD_dalpha, dCD_dcoordinates) = jax.value_and_grad(drag, argnums=(0, 1))(5.0, coordinates)
 ```
 
-This works for all numeric inputs, also inside `jax.jit`, and `jax.vmap` evaluates many airfoils at once. (JAX uses single precision unless you turn on `jax_enable_x64`.) PyTorch tensors work in the same way, also on a GPU and in `torch.compile`. The outputs are arrays of the same library. With NumPy alone, you can use the complex-step method for all inputs except coordinates.
+This works for all numeric inputs, also inside `jax.jit`, and `jax.vmap` evaluates many airfoils at once. (JAX uses single precision unless you turn on `jax_enable_x64`.) PyTorch tensors work in the same way, also on a GPU, in `torch.compile`, and in CUDA graphs (`torch.cuda.graph()`). The outputs are arrays of the same library. With NumPy alone, you can use the complex-step method for all inputs except coordinates.
 
 AeroSandbox's optimization problems use CasADi, and get these derivatives automatically. To use CasADi yourself, pass symbols for the operating conditions or the Kulfan shape parameters (coordinates can't be symbols), then differentiate the outputs:
 
@@ -236,6 +236,10 @@ dCD_dweights = np.ravel(dCD_dweights)  # CasADi returns its own matrix type
 ```
 
 Inside a `casadi.Opti` problem (as in AeroSandbox), NeuralFoil is one block whose derivatives come from NumPy. This makes exact Hessians several times faster, but such a problem can't be compiled (`jit=True`, `generate()`). With plain `MX` symbols, as above, NeuralFoil stays an ordinary CasADi graph.
+
+### Arrays of other libraries
+
+An array library can compute NeuralFoil itself, in one step, if its arrays have a method `__neuralfoil__()`. AeroSandbox 5 will use this to make NeuralFoil one block with exact derivatives in its optimizations. The [reference of `get_aero_from_kulfan_parameters()`](https://peterdsharpe.github.io/NeuralFoil/reference/get_aero_from_kulfan_parameters.html) specifies the method, which stays the same through all 0.4.x releases.
 
 ## Extended Features (transonics, post-stall, control surface deflections)
 

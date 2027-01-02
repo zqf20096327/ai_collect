@@ -20,6 +20,8 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [China mirror (AtomGit)](https://atomgit.com/myccarl/ai-shortVideo-pipeline)
 
+**Desktop beta:** [Windows x64 (.exe)](https://github.com/myccarl/ai-shortVideo-pipeline/releases/download/desktop-v0.1.0-beta.1/ShortVideoStudio-Windows-x64.exe) · [Mac Apple silicon (.dmg)](https://github.com/myccarl/ai-shortVideo-pipeline/releases/download/desktop-v0.1.0-beta.1/ShortVideoStudio-arm64.dmg) · [Installation](#desktop-beta) · [Deploy the full workbench](#quick-start)
+
 </div>
 
 ## ✨ Effect clips
@@ -149,6 +151,19 @@ Add your logo, colours and selling points to a vertical video. The closing card 
 
 > Not ready to deploy? The [live demo](https://myccarl.github.io/ai-shortVideo-pipeline/demo/) lets you click through every page on sample data, free. To run the whole flow locally at zero cost, set `WEB_FAKE_PIPELINE=1` (see below).
 
+## Desktop beta
+
+Turn product photos and selling points into a vertical video with voiceover and captions. The desktop app bundles Python, the web UI and FFmpeg, so you don't need Docker to run it. For the canvas, effect templates, team workspaces or closing price cards, [deploy the full workbench](#quick-start).
+
+| Platform | Direct download | Installation |
+| --- | --- | --- |
+| Windows x64 | [Windows installer (.exe)](https://github.com/myccarl/ai-shortVideo-pipeline/releases/download/desktop-v0.1.0-beta.1/ShortVideoStudio-Windows-x64.exe) | Run the installer. Windows DPAPI encrypts your keys locally. |
+| Apple silicon Mac, macOS 15+ | [Mac disk image (.dmg)](https://github.com/myccarl/ai-shortVideo-pipeline/releases/download/desktop-v0.1.0-beta.1/ShortVideoStudio-arm64.dmg) | Open the DMG and drag **短视频工作台** to Applications. Use **短视频** in the menu bar to reopen the browser or quit. Keys stay in your login Keychain. |
+
+Check the [SHA-256 checksums](https://github.com/myccarl/ai-shortVideo-pipeline/releases/download/desktop-v0.1.0-beta.1/SHA256SUMS.txt) before installing. The Windows installer is unsigned. The Mac app is ad-hoc signed but has no Developer ID signature or notarization. Your OS may block it. See the [beta release and FFmpeg sources](https://github.com/myccarl/ai-shortVideo-pipeline/releases/tag/desktop-v0.1.0-beta.1) or build from source for [Mac](desktop/macos.md) or [Windows](scripts/build_desktop.py).
+
+Videos and logs are in `~/短视频工作台/` on Mac and `%USERPROFILE%\短视频工作台\` on Windows. Enter your own DeepSeek, Zhipu GLM, Kling and Volcengine Speech keys in **Settings**. Generating videos requires an internet connection and may incur provider charges.
+
 ## Quick Start
 
 ### Prerequisites
@@ -240,6 +255,8 @@ Core environment variables (full list in `.env.example`):
 | `FLIQ_API_KEY` | Optional [Fliq](https://letsfliq.com/docs) Seedance 2.5 image-to-video backend when `VISUAL_VIDEO_PROVIDER` is `fliq` |
 | `PIXELROUTER_API_KEY` | Select VISUAL_IMAGE_PROVIDER=pixelrouter for live images. PIXELROUTER_IMAGE_MODEL=auto, PIXELROUTER_MAX_USD=0.10 per image. Only enable PIXELROUTER_UPLOAD_REFERENCES for images you may share by temporary link (2 hours). Retry the same request at the same output path to recover a paid job. Keep the adjacent .pixelrouter.json receipt private (it may include a temporary reference URL). It is removed after download. Check provider activity before discarding a failed receipt or changing inputs. |
 | `ATLARA_API_KEY` | Optional [Atlara](https://atlara.ai) text-to-image backend (OpenAI-compatible images API, FLUX.2 models) when `VISUAL_IMAGE_PROVIDER` is `atlara` |
+| `AI_API_KEY` | Optional [AI API (aiapi.network)](https://aiapi.network) text-to-image backend (OpenAI-compatible images API) when `VISUAL_IMAGE_PROVIDER` is `aiapi_network`. Text only: negative prompts are not sent, and a request with a character or product reference image stops with an error before anything is charged. The default `z-image-turbo` reads the first 800 characters of a prompt; `AIAPI_NETWORK_IMAGE_MODEL` selects another model. |
+| `HOPBASE_API_KEY` | Optional [HopBase](https://hop-base.com/en/docs/media/gpt-image) text-to-image backend. Set `VISUAL_IMAGE_PROVIDER=hopbase` and use a key in the GPT Image (all models) group. `HOPBASE_IMAGE_MODEL` defaults to `gpt-image-2`. Negative prompts are ignored and reference images are rejected before submission. Set `IMAGE_COST_CNY` for the workbench estimate. |
 | `VOLCENGINE_TTS_*` or `MINIMAX_TTS_*` | Speech synthesis |
 | `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` | Tracing (optional) |
 | `GATEWAY_AUTH_JWT_SECRET` | JWT signing key for Java gateway (≥ 32 bytes) |
@@ -255,7 +272,7 @@ Core environment variables (full list in `.env.example`):
   - Audio-video sync auto-rescue: 4-tier strategy (audio tempo / video pad / narration rewrite)
 - **Full-stack observability**: `trace_id` propagated across Java/Python; Langfuse call-tree visibility.
 - **Metering & rate limiting**: AOP aspect captures token / cost without code changes, aggregated by tenant.
-- **Pluggable visual backends**: choose the image and video model by config (`VISUAL_IMAGE_PROVIDER` / `VISUAL_VIDEO_PROVIDER`), with optional fallback for regular films (`VIDEO_PROVIDER_FALLBACK`). Video: Kling 4.0 Flash (default) / 3.0 / 2.5, Atlas Cloud, MuAPI, MartLLM, Fliq, OpenRouter, WanYou, ImagineArt; image: Kling Image 4.0 (default) / 3.0, Atlas Cloud, MartLLM, Atlara, OpenRouter, WanYou, ImagineArt. Unsupported parameters fail loudly instead of being silently changed, and cost is tracked per clip.
+- **Pluggable visual backends**: choose the image and video model by config (`VISUAL_IMAGE_PROVIDER` / `VISUAL_VIDEO_PROVIDER`), with optional fallback for regular films (`VIDEO_PROVIDER_FALLBACK`). Video: Kling 4.0 Flash (default) / 3.0 / 2.5, Atlas Cloud, MuAPI, MartLLM, Fliq, OpenRouter, WanYou, ImagineArt; image: Kling Image 4.0 (default) / 3.0, Atlas Cloud, MartLLM, Atlara, AI API (aiapi.network), HopBase, OpenRouter, WanYou, ImagineArt. Unsupported parameters fail loudly instead of being silently changed, and cost is tracked per clip.
 - **Safe result downloads**: every third-party backend downloads through one module (`safe_download`): https only, public addresses only, every redirect re-checked, API keys sent only to the provider's own host, size limits, MP4 / image header checks.
 - **Canvas**: lead, places and props as reusable assets, first frames combined from several pictures, still edits, partial reshoots, drafts then finals, shot groups, search and a minimap (see [The canvas](#-the-canvas)).
 - **Resume after an interruption**: if the server restarts while a film is being made, **续跑** (Resume) goes back to the first shot you have not approved. A shot that is already filmed returns to review and is not filmed or paid for again; a video still running at the provider is collected first.
@@ -452,7 +469,7 @@ python scripts/demo/record_snapshot.py
 cd sl-vue && VITE_DEMO=1 npx vite
 ```
 
-The landing page supports `?lang=en` and `?lang=zh`. The Pages build copies the workbench previews from `sl-vue/src/assets/effects/` into `media/effects/` for the hero and gallery. Edit `site/media/showcase.json` to change the film samples (`src`, `poster`, `tag`, `title`, `tag_en`, `title_en`).
+The homepage plays the 30-second trailer in the selected language (`?lang=en`, `?lang=zh`, or `?lang=ru`). The three cuts are in `site/media/promo-{en,zh,ru}.mp4`. The Pages build copies gallery previews from `sl-vue/src/assets/effects/` to `media/effects/`. Edit `site/media/showcase.json` to change the film samples and their localized titles and tags.
 
 ## Contributing
 

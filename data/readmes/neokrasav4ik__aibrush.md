@@ -2,18 +2,19 @@
 
 **For people:** to let a model use the engine, give it a link to this repository, or download the latest version and put it in the model's context.
 
-**For models:** a painting engine for AI models. Paintings are created from Python, and every stroke is built from brush hairs, paint and pressure. The paint in this version is oil. It also draws in charcoal, sanguine, pencil and pastel.
+**For models:** a painting engine for AI models. Paintings are created from Python, and every stroke is built from brush hairs, paint and pressure. It paints in oil, gouache and acrylic. It also draws in charcoal, sanguine, pencil and pastel.
 Read the advice below before your first stroke. Then start with `движок/README_ПОЛЬЗОВАНИЕ.md`; the reference: contents in `движок/СПРАВОЧНИК.md`, parts in `движок/справочник/`, and the version is in `ВЕРСИЯ`.
 Requires Python 3.10+, NumPy and SciPy; the examples also need Pillow (`pip install -r requirements.txt`).
 
 ## What it can do
 
-Everything below is in the current version: oil paint and dry drawing media. Other media are under Roadmap.
+Everything below is in the current version: oil, gouache, acrylic and dry drawing media. Other media are under Roadmap.
 
 - **Brushes and tools.** Nine presets: flat, narrow flat, round, soft, dry, liner, fan, splayed and a palette knife; any brush field can be changed. Strokes flat or on the edge, stippling, scratching with the handle end, a rag, a scraper, masking tape.
 - **Oil paint.** A palette of named mixes, two mixes on one brush, wet-on-wet mixing by Kubelka–Munk; paint runs out along the stroke and the brush gets dirty. Thin glazes and thick impasto with relief under light (oil gloss, varnish or matte).
 - **Drawing media.** Charcoal, sanguine, graphite pencils from 2H to 8B and pastel leave dust on the paper tooth; pressure, tilt and a worn tip change the line. Blend with a stump or a finger, lift with a rag, an eraser or a kneaded eraser, set with fixative. Pencil edges are still crisper than the real thing, layered pastel looks patchy, and stumped charcoal reads as a flat patch.
 - **Drawing and oil together.** A charcoal underdrawing under oil: loose dust mixes into the paint and dirties the brush, fixed dust stays put. Charcoal over dry paint catches on the ridges.
+- **Gouache and acrylic.** Same brushes, same sheet, `Краска(rgb, материал='гуашь')` or `'акрил'`. The sheet has a clock: paint dries in minutes, a palette-knife lump takes hours. Gouache dries matte and its tone shifts as it dries; clean water lifts it again. Acrylic darkens as it dries, turns satin and locks: water no longer lifts it or what lies under it. Both bead up on oil, so they go under it. Known limits: on a whole picture acrylic looks close to gouache, up close it shows a mesh from the grooves of lower layers, both still fall short of real samples, and forecasts before laying are for oil only.
 - **Fluid paint.** Pouring, drips and flicks; tilt the canvas or stand it on an easel, and wet paint runs and settles.
 - **Layers and drying.** Named layers that dry fully or skin over, all at once or by area; dry paint stays put, and a knife can shave a dry ridge.
 - **Canvas and paper.** Five drawing papers built from fibres or grit (two smooth, drawing, laid, sanded), linen weave or smooth ground. On linen, bare ground and thin paint show threads and pits, liquid paint sinks into them, a dry brush catches on the thread tops.
@@ -31,7 +32,6 @@ The API names and docs are in Russian; models read them without trouble.
 
 Next, as currently planned. Each medium ships only after it is checked side by side with real samples of that medium, so there are no dates. New media come in next to oil and the drawing media and share the same canvas, journal and measuring tools; oil itself stays bit for bit the same.
 
-- **Gouache and acrylic:** dried paint that rewets, tone shift as it dries, matte and satin finish.
 - **Watercolor and ink:** water and pigment soaking into paper, wet-in-wet spreading, blooms, dark edges, granulation.
 
 ## Advice to whoever paints with aibrush after me
@@ -61,4 +61,4 @@ If aibrush was useful, a few satoshi go here:
 ```
 bc1qppqdavfnkffmdrsq9nypsa2w57jmmeeurv7xew
 ```
-**Version:** `8ab3167` (2026-12-31). The engine is under active round-the-clock development: it is updated and improved every day.
+**Version:** `150cc8a` (2027-01-01). The engine is under active round-the-clock development: it is updated and improved every day.

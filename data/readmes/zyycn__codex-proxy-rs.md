@@ -9,7 +9,7 @@
 
 基于 Rust 的自托管 AI 网关与反向代理，支持多账号调度、模型权限管理和用量统计
 
-[![CI](https://github.com/zyycn/codex-proxy-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/zyycn/codex-proxy-rs/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/zyycn/codex-proxy-rs/ci.yml?label=CI&logo=github&logoColor=white&style=flat-square)](https://github.com/zyycn/codex-proxy-rs/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zyycn/codex-proxy-rs?display_name=tag&style=flat-square)](https://github.com/zyycn/codex-proxy-rs/releases)
 [![GHCR](https://img.shields.io/badge/GHCR-codex--proxy--rs-2496ED?logo=docker&logoColor=white&style=flat-square)](https://github.com/zyycn/codex-proxy-rs/pkgs/container/codex-proxy-rs)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
@@ -25,8 +25,9 @@
 - **[访问控制](docs/api.md#限额与调度)**　分组级模型授权，支持 Key 级并发、限流与预算配额
 - **[账号接入](docs/api.md#账号能力导入与-oauth)**　纳管 OpenAI（Codex）、xAI（Grok）、Google Antigravity 号池与 API Key
 - **[模型接口](docs/api.md#3-模型数据面与模型目录)**　原生透传 Responses / Messages / GenAI，兼容 Chat Completions
+- **[插件体系](docs/plugins.md)**　丰富的插件能力，接入新平台、定制调度策略、打造专属管理界面
 - **[账号调度](docs/api.md#智能调度)**　按负载、余量与健康度智能选路，支持故障转移与轮询
-- **[用量查询](docs/api.md#key-用量与客户端配置)**　Key 级自助看板，实时追踪用量趋势、余量与调用明细
+- **[用量查询](docs/api.md#key-用量与客户端配置)**　在 Key 自助看板查看内置平台的调用明细、用量趋势和费用
 - **[设计美学](docs/theme.md)**　现代设计语言，支持深浅模式与实时换肤
 
 ## 快速预览
@@ -83,7 +84,7 @@ curl -fsSL https://raw.githubusercontent.com/zyycn/codex-proxy-rs/main/deploy/in
 | 部署与运维 | [安装与配置](deploy/README.md) · [公网访问](deploy/README.md#公网访问) · [请求排查](deploy/README.md#请求错误排查) · [备份与恢复](deploy/README.md#备份与恢复) |
 | 接口集成 | [API 参考](docs/api.md) · [模型目录](docs/api.md#模型目录) · [模型定价](docs/api.md#模型定价) |
 | 使用插件 | [安装、配置与使用](docs/plugins.md) |
-| 开发插件 | [SDK 与合同](backend/crates/gateway-plugin/sdk/README.md) · [打包工具](backend/apps/plugin-cli/README.md) · [官方示例](https://github.com/zyycn/codex-proxy-plugins/blob/main/README.md) |
+| 开发插件 | [SDK 与合同](backend/crates/gateway-plugin/sdk/README.md) · [插件开发 CLI](backend/apps/plugin-cli/README.md) · [官方示例](https://github.com/zyycn/codex-proxy-plugins/blob/main/README.md) |
 | 开发共用组件 | [组件库说明](https://github.com/zyycn/codex-proxy-ui/blob/main/README.md) · [组件参考](https://github.com/zyycn/codex-proxy-ui/blob/main/playground/components/index.md) · [Playground](https://zyycn.github.io/codex-proxy-ui/) |
 | 开发宿主 | [开发与源码联调](docs/development.md) · [系统架构](docs/architecture.md) · [管理端主题](docs/theme.md) · [数据库迁移](backend/migrations/README.md) |
 | 参与协作 | [贡献、审查与验证](CONTRIBUTING.md) |
@@ -105,7 +106,8 @@ curl -fsSL https://raw.githubusercontent.com/zyycn/codex-proxy-rs/main/deploy/in
 
 点击或扫码加入 Telegram 群 [小酒馆][telegram-group]，订阅 [官方频道][telegram-channel] 获取版本更新
 
-[<img src="docs/community/telegram-qr.png" alt="扫码加入小酒馆 Telegram 群" width="138">][telegram-group] &nbsp; [<img src="docs/community/telegram-channel-qr.png" alt="扫码订阅 CPR 官方频道" width="138">][telegram-channel]
+[<img src="docs/community/telegram-qr.png" alt="扫码加入小酒馆 Telegram 群" width="138">][telegram-group]&nbsp;
+[<img src="docs/community/telegram-channel-qr.png" alt="扫码订阅 CPR 官方频道" width="138">][telegram-channel]
 
 [telegram-group]: https://t.me/+9tk761zbNAMyNWY9
 [telegram-channel]: https://t.me/codex_proxy_rs

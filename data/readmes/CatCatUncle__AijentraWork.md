@@ -415,6 +415,8 @@ aijentra engines use claude-code # 换执行引擎：跑在你已经付过钱的
 >
 > [企业自用询价](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#quote-internal) · [客户交付与二开](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#quote-delivery) · [SaaS 与分发](https://aijentra.com/ai-office/?utm_source=github&utm_medium=readme&utm_campaign=license#quote-saas) · [私有化部署文档](docs/部署.md) · [授权条款](COMMERCIAL-LICENSE.md)
 
+**企业自用，按人数还是按服务器询价？** 把人数和部署规模分开报。假设同一家公司有 30 人用生产环境，5 人用测试环境，其中 3 人两边都用，实际使用者是 32 人（30 + 5 − 3）。询价时可以这样写：“共 32 人，其中 2 人只做测试。生产环境 1 套、2 台服务器，测试环境 1 套、1 台服务器。请注明计费单位，测试环境和仅参与测试的人员是否另计？”这里的 32 人是使用范围，不是预设的购买席位数。
+
 **软件公司要二次开发后交给客户？** 先区分交付办公文件、交付安装包或源码、提供在线服务。用[客户私有化交付与商业授权询价单](docs/commercial-delivery.md)列出每家客户拿到什么、谁负责维护、增加客户如何计费。
 
 **企业选型时，先用同一份脱敏资料验收。** 如果你想搭建类似 WorkBuddy、豆包办公的工作台，可用一份会议纪要生成 PPT 和 Excel，核对责任人、日期和可编辑性，再试一次局部修改。若需求主要是搭建固定工作流或查询制度，优先评估流程编排或知识库工具。自托管时还要核对模型和远程连接器的数据流向。

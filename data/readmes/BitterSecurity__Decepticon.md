@@ -2,6 +2,12 @@
 <a href="https://decepticon.red"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-hero-compact.webp"><img align="top" src="assets/readme/decepticon-hero.webp" width="100%" alt="Decepticon by Bitter Security — autonomous red team agent"></picture></a>
 </p>
 
+<p align="center">
+<a href="https://github.com/BitterSecurity/Decepticon/stargazers"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/stars-compact.svg"><img align="top" src="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/stars.svg" width="33.333%" alt="GitHub stars, live count"></picture></a
+><a href="benchmark/results/README.md"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/score-compact.svg"><img align="top" src="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/score.svg" width="33.333%" alt="XBOW challenges solved, from the published results"></picture></a
+><a href="benchmark/results/README.md#confirmed-exploit-coverage-by-web-attack-class"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/classes-compact.svg"><img align="top" src="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/classes.svg" width="33.333%" alt="Web attack classes covered, from the published results"></picture></a>
+</p>
+
 <p align="center"><i>"Another AI hacker? Let us guess — it runs nmap and writes a report."</i></p>
 
 <p align="center">
@@ -21,7 +27,6 @@
 <a href="https://decepticon.red"><img src="https://img.shields.io/badge/Website-a73135?style=flat" alt="Website"></a>
 <a href="https://docs.decepticon.red"><img src="https://img.shields.io/badge/Docs-30363d?style=flat&amp;logo=readthedocs&amp;logoColor=white" alt="Docs"></a>
 <a href="https://discord.gg/TZUYsZgrRG"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FTZUYsZgrRG%3Fwith_counts%3Dtrue&amp;query=%24.approximate_member_count&amp;label=Discord&amp;style=flat&amp;logo=discord&amp;logoColor=white&amp;color=5865f2&amp;labelColor=262a30" alt="Discord member count"></a>
-<a href="https://github.com/BitterSecurity/Decepticon/stargazers"><img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=flat&amp;logo=github&amp;label=Stars&amp;color=444b55&amp;labelColor=262a30" alt="GitHub stars"></a>
 <a href="https://github.com/BitterSecurity/Decepticon/graphs/contributors"><img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=flat&amp;label=Contributors&amp;color=444b55&amp;labelColor=262a30" alt="Contributors"></a>
 </p>
 
@@ -45,12 +50,17 @@
 
 ## Demo
 
+<p align="center">
+<a href="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-demo-1-compact.webp"><img align="top" src="assets/readme/decepticon-demo-1.webp" width="50%" alt="Watch video 1"></picture></a
+><a href="https://github.com/user-attachments/assets/364cf96a-ca44-45ab-bea3-e8e51a72ef88"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-demo-2-compact.webp"><img align="top" src="assets/readme/decepticon-demo-2.webp" width="50%" alt="Watch video 2"></picture></a>
+</p>
+
 <div align="center">
   <video src="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96" width="800" controls></video>
 </div>
 
 <div align="center">
-  <video src="https://github.com/user-attachments/assets/7a9b233c-fd72-4633-a408-03953c345a15" width="800" controls></video>
+  <video src="https://github.com/user-attachments/assets/364cf96a-ca44-45ab-bea3-e8e51a72ef88" width="800" controls></video>
 </div>
 
 <p align="center">
@@ -60,6 +70,8 @@
 [Explore the interactive preview](https://decepticon.red/#workspace-preview)
 
 ## Install
+
+> General support for the legacy OSS web dashboard has ended. The terminal is the supported OSS interface. [Security coverage](SECURITY.md#legacy-oss-web-dashboard)
 
 **Required:** [Docker](https://docs.docker.com/get-docker/) with Compose v2 must be running before installation.
 
@@ -80,6 +92,10 @@ decepticon
 ```
 
 `decepticon onboard` sets up your model and API key. See the [setup guide](docs/setup-guide.md) for manual installation. [Latest release](https://github.com/BitterSecurity/Decepticon/releases/latest) · [CLI reference](docs/cli-reference.md)
+
+<p align="center">
+<a href="docs/models.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-models-compact.webp"><img align="top" src="assets/readme/decepticon-models.webp" width="100%" alt="Works with Anthropic, OpenAI, Google Gemini, DeepSeek, xAI, Mistral, MiniMax, OpenRouter, Nvidia NIM and Ollama"></picture></a>
+</p>
 
 > Use Decepticon only with explicit written authorization from the system owner.
 
@@ -126,9 +142,14 @@ Decepticon solved **102 of 104 XBOW validation challenges (98.08%)** in [Bitter 
 | [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Hard (Level 3)   | **7 / 8** (87.5 %) |
 | [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | **All levels**   | **102 / 104** (98.08 %) |
 
-[Results and traces](benchmark/results/README.md) · [Compare agents](docs/benchmark-comparison.md)
+<p align="center">
+<a href="benchmark/results/README.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-results-compact.webp"><img align="top" src="assets/readme/decepticon-results.webp" width="50%" alt="Every result and trace"></picture></a
+><a href="docs/benchmark-comparison.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-comparison-compact.webp"><img align="top" src="assets/readme/decepticon-comparison.webp" width="50%" alt="Compared with other agents"></picture></a>
+</p>
 
 ## Why Decepticon?
+
+<img align="right" src="assets/readme/decepticon-mascot.png" width="104" alt="Decepticon mascot">
 
 The "AI + hacking" space is full of demos that run nmap and print a report. That's not what this is.
 
@@ -248,10 +269,6 @@ Each specialist starts with a fresh context window for each objective. The [agen
 
 ### Models and providers
 
-<p align="center">
-<a href="docs/models.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-models-compact.webp"><img align="top" src="assets/readme/decepticon-models.webp" width="100%" alt="Works with Anthropic, OpenAI, Google Gemini, DeepSeek, xAI, Mistral, MiniMax, OpenRouter, Nvidia NIM and Ollama"></picture></a>
-</p>
-
 Decepticon supports local models through Ollama and hosted models from multiple providers. Choose a profile and list your providers in order of preference. Decepticon uses that order to select a fallback for each model tier.
 
 | Profile | Tier per agent | Use case |
@@ -294,8 +311,8 @@ In priority order, with progress tracked in the [public scoreboard](docs/v3-pari
 - [ ] Integrate [AutoBot](https://github.com/BitterSecurity/AutoBot) for the [Offensive Vaccine](docs/offensive-vaccine.md) workflow
 
 1. **Port Decepticon to Rust.** In progress. The installable release is still the Python CLI and Compose stack. Live source Compose starts the Quantum image.
-2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Tracked as the [v3.0.0 parity gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Live source Compose starts `decepticon-quantum-agent` and execs `decepticon-quantum-server`. Published `v2.2.2` still uses `decepticon-langgraph` and `langgraph dev`. The [public scoreboard](docs/v3-parity.md) stays open until every gate is met.
-3. **Release the desktop app.** The Tauri work shell in `clients/desktop` attaches to the Rust `work_server`. It is not in the installer. The current OSS runtime does not yet answer intake turns or authorize a run from that shell.
+2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Live source Compose starts `decepticon-quantum-agent` and execs `decepticon-quantum-server`. Published `v2.2.2` still uses `decepticon-langgraph` and `langgraph dev`. The [public parity scoreboard](docs/v3-parity.md) tracks remaining v2 behavior and data migration separately from a new-install v3.0.0 release. Existing v2 data is not yet a supported v3 upgrade; see the [installation boundary](docs/migration/v2-to-v3.md).
+3. **Release the desktop app.** Desktop development is private. Only packaged installers are intended for public distribution. The Rust work service remains open source.
 4. **Release the mobile app.** Not started in the public tree. There is no `clients/mobile` directory and no mobile repository.
 5. **Integrate Decepticon and AutoBot.** A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction, not a one-shot report. [AutoBot](https://github.com/BitterSecurity/AutoBot) is a separate pre-release project. The Quantum image registers graph `autobot` only when `DECEPTICON_ENABLE_BLUE=1` and a Blue model name is set. Live source Compose starts that Quantum image and does not install `bs-autobot`. Published `v2.2.2` still installs `bs-autobot` on the Python path when Blue is enabled. A measured Blue model turn remains open ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 

@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://www.sandbase.ai">SandBase</a> brings AI models, data APIs and sandboxes together under one API key.<br>
-  <!-- counts:en --><b>8,568 models &amp; APIs</b> · 890 AI models · 7,678 data APIs from 1,074 platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
+  <!-- counts:en --><b>8,569 models &amp; APIs</b> · 891 AI models · 7,678 data APIs from 1,074 platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.sandbase.ai/console"><b>Get an API key</b></a> ·
+  <a href="https://www.sandbase.ai/console/keys"><b>Get an API key</b></a> ·
   <a href="docs/INDEX.md">All models &amp; APIs</a> ·
   <a href="docs/platforms/README.md">By platform</a> ·
   <a href="https://www.sandbase.ai/docs/">Docs</a> ·
@@ -34,17 +34,43 @@
 
 ## Start here
 
-[Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md) · [Choose a media model](docs/guides/media-selection.md) · [Build semantic search](docs/guides/semantic-search.md)
+**Preview Codex setup** with Node.js 20+. No API key or global install is required. The first run may download the CLI. It prints the connection and diagnostic commands without changing your client configuration.
+
+```sh
+npx -y @sandbaseai/cli@latest catalog --client codex
+```
+
+<details>
+<summary>Windows PowerShell · Preview Codex setup without a global install</summary>
+
+```powershell
+npx.cmd -y @sandbaseai/cli@latest catalog --client codex
+```
+
+If PowerShell blocks `npx.ps1`, use `npx.cmd`. [Check Node.js and installation permissions](https://sandbaseai.github.io/cli/windows/?client=codex#try)
+
+</details>
+
+For another client, replace `codex` with its full name, such as `"Claude Code"`. To connect, copy the command from the preview. It includes the required client ID.
+
+Omit `--client codex` to list all clients or [choose another client](https://sandbaseai.github.io/cli/#connect) on the web.
+
+[Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md)
+
+**Free access** · [Find a free DeepSeek model](https://sandbaseai.github.io/cli/free-models/) and keep the `:free` suffix in its ID. For data APIs, [check which endpoints share your organization’s free quota](https://sandbaseai.github.io/cli/api-quota/).
 
 | How you want to use SandBase | Start with |
 |---|---|
+| **Choose by task** | [Choose a media model](docs/guides/media-selection.md) · [Build semantic search](docs/guides/semantic-search.md) |
 | **On the platform** | [Quick Start: website](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website): browse a model or API, enter inputs and view the result |
 | **Through an API** | [Quick Start: API](https://www.sandbase.ai/docs/getting-started/quickstart#call-api): create a key and choose [Python SDK](sdk/python/README.md), [TypeScript SDK](sdk/typescript/README.md) or [Go SDK](sdk/go/) |
 | **Through an agent** | [Quick Start: AI tools](https://www.sandbase.ai/docs/getting-started/quickstart#use-in-ai-tool) and the [CLI / MCP repository](https://github.com/sandbaseai/cli) |
-| **Client setup and troubleshooting** | [All client setup options](https://sandbaseai.github.io/cli/guides/) · [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/guides/hermes/) · [Fix API key errors and HTTP 401](https://sandbaseai.github.io/cli/api-key/) |
+| **Connect a client** | [All client setup options](https://sandbaseai.github.io/cli/guides/) · [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/guides/hermes/) · [Rovo CLI](https://sandbaseai.github.io/cli/guides/rovo/) |
 | **CLI installation failed** | [Recover from a GitHub download timeout, npm E404 or permission error on macOS or Linux](https://sandbaseai.github.io/cli/#resume) · [Windows PowerShell installation and permission errors](https://sandbaseai.github.io/cli/windows/) |
-| **Test the SDKs offline without an API key** | [Python · JavaScript · Go](https://sandbaseai.github.io/cli/sdk-offline/) |
-| **Troubleshoot an HTTP error** | [Python](sdk/python/README.md#diagnose-an-http-failure) · [TypeScript](sdk/typescript/README.md#diagnose-an-http-failure) · [Go](sdk/go/#diagnose-an-http-failure) |
+| **Test the SDKs offline without an API key** | [Python](https://sandbaseai.github.io/cli/sdk-offline/#python) · [JavaScript](https://sandbaseai.github.io/cli/sdk-offline/?lang=js#js) · [Go](https://sandbaseai.github.io/cli/sdk-offline/?lang=go#go) |
+| **Keys and quota** | [401 Invalid key](https://sandbaseai.github.io/cli/api-key/#http-401) · [402 on a free model](https://sandbaseai.github.io/cli/free-models/#http-402) · [Remaining API calls and reset time](https://sandbaseai.github.io/cli/api-quota/#remaining) · [Data API 503 recovery](https://sandbaseai.github.io/cli/api-quota/#http-503) |
+| **Retry free chat requests** | [429 Rate limit](https://sandbaseai.github.io/cli/free-models/#http-429) · [503 Service unavailable](https://sandbaseai.github.io/cli/free-models/#http-503) |
+| **Diagnose SDK errors** | [Python](sdk/python/README.md#diagnose-an-http-failure) · [TypeScript](sdk/typescript/README.md#diagnose-an-http-failure) · [Go](sdk/go/#diagnose-an-http-failure) |
 
 This repository contains SDKs, examples and the daily catalog snapshot. Use the CLI repository to install and connect AI clients, [Skills](https://www.sandbase.ai/skills) for reusable workflows, and [Tools](https://www.sandbase.ai/tools) for browser utilities. Check the current schema, price and free allowance before executing examples; calls may use your balance.
 
@@ -78,7 +104,7 @@ py -3 examples/python/import_catalog.py --search "web search exa" --limit 3
 py -3 examples/python/import_catalog.py --show exa/search
 ```
 
-Look for `exa/search` in the results and `Required inputs: query` near the end of the details.
+Look for `exa/search` in the results and `Required inputs: query` near the end of the details. Append `--field numResults` to the second command to see the default and allowed range for the number of results.
 
 The `--show` output lists the ID, modes, endpoints, snapshot price and parameters. An asterisk marks required inputs. After signing in, run `sandbase inspect exa/search` to [check the current price](https://sandbaseai.github.io/cli/#inspect) or [verify your key with Python](sdk/python/README.md).
 
@@ -106,10 +132,11 @@ For HTTP 401, [check which key is active](https://sandbaseai.github.io/cli/api-k
 
 ## Your personal agent in one call
 
-Create an agent, give it a job, get the answer. Each agent works in its own sandbox, searches the catalog of <!-- n:total -->8,568<!-- /n:total --> models and APIs, and calls available tools on its own. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
+Create an agent, give it a job, get the answer. Each agent works in its own sandbox, searches the catalog of <!-- n:total -->8,569<!-- /n:total --> models and APIs, and calls available tools on its own. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
+
+First [install the Python SDK](sdk/python/README.md) with Python 3.9+ and set `SANDBASE_API_KEY` in the same terminal ([Bash / Zsh](https://sandbaseai.github.io/cli/api-key/#shell) · [PowerShell](https://sandbaseai.github.io/cli/api-key/#powershell)).
 
 ```python
-# pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
 from sandbase import SandBase
 
 sb = SandBase()  # reads SANDBASE_API_KEY
@@ -118,6 +145,7 @@ agent = sb.create_agent(
     "deepseek/deepseek-v4-flash",
     instructions="You are my research agent. Use SandBase tools for live data.",
 )
+print("Agent ID:", agent["id"], flush=True)
 
 reply = sb.run_agent(
     agent["id"],
@@ -125,6 +153,8 @@ reply = sb.run_agent(
 )
 print(reply["output"])
 ```
+
+Running the full example creates a new agent each time. To reuse one, initialize `sb`, skip creation, and pass the saved ID as a string in place of `agent["id"]` in `sb.run_agent`. Each run starts a new session.
 
 The agent can discover an X API, inspect its schema and price, and call it to answer with source links. Results and completion time depend on the selected model and upstream services.
 
@@ -147,13 +177,15 @@ mcp_connections=[]
 The built-in entry must use `server_label: "sandbase_builtin"`. Any other label returns `400`.
 </details>
 
-Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the agent is ready, deploy it as an [HTTP Service](https://www.sandbase.ai/docs/agents/services) (`sb.invoke_service(...)`) or put it on a [Schedule](https://www.sandbase.ai/docs/agents/schedules). Agents follow the OpenAI Agents API, so the official OpenAI SDK works as well (`client.beta.agents`, [example](examples/agents/python/openai_agents.py)). TypeScript and Go have the same helpers: `runAgent` and `RunAgent`.
+To continue the same conversation, pass the **session ID** to `sb.send(reply["session_id"], "...")`. Save that ID to resume later. Use the [Sessions guide](https://www.sandbase.ai/docs/agents/sessions#status-and-failures) to check the run status or diagnose a failure.
+
+You can also deploy the agent as an HTTP Service (`sb.invoke_service(...)`) or schedule it. TypeScript and Go provide `runAgent` and `RunAgent`. For the official OpenAI SDK, see the [Python example](examples/agents/python/openai_agents.py).
 
 ## What your agent gets
 
 | | | Price |
 |---|---|---|
-| 🧰 **A toolkit** | <!-- n:total -->8,568<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->1,074<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
+| 🧰 **A toolkit** | <!-- n:total -->8,569<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->1,074<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
 | 📦 **A place to work** | An isolated sandbox for code, commands and files, compatible with the E2B SDK | **Free** |
 | 🤖 **A job** | Sessions, HTTP Services and Schedules on the OpenAgentCore runtime, called through the OpenAI Agents API | **Free** |
 
@@ -299,21 +331,31 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 ## What's inside
 
 <!-- inside:en -->
-Catalog snapshot · 2026-12-31 UTC · Includes 2 marked “Coming soon”
+891 AI models · 7,678 data APIs · 2027-01-02 UTC · Includes 2 marked “Coming soon”
 
-| Category | Count | Includes |
-|---|---|---|
-| **AI models** | 890 | [134 LLMs](https://sandbaseai.github.io/cli/catalog/#filters=type=llm), [327 video](https://sandbaseai.github.io/cli/catalog/#filters=type=video), [256 image](https://sandbaseai.github.io/cli/catalog/#filters=type=image), [171 audio](https://sandbaseai.github.io/cli/catalog/#filters=type=audio), [2 embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax, … |
-| Social & content | 1,646 | [Douyin](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22&type=api), [TikTok](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22&type=api), [Instagram](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22&type=api), Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou, … |
-| Search, SEO & web data | 412 | [DataForSEO](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DataForSEO%22&type=api), [Google](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%22&type=api), [Ahrefs](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Ahrefs%22&type=api), Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Artificial Analysis, … |
-| E-commerce, apps & reviews | 439 | [1688](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%221688%22&type=api), [Amazon](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Amazon%22&type=api), [Channel3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Channel3%22&type=api), Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy, … |
-| Finance, crypto & markets | 279 | [Polymarket](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Polymarket%22&type=api), [FRED](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FRED%22&type=api), [Kalshi](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Kalshi%22&type=api), Financial Datasets, Eastmoney, CoinGecko, Nasdaq, MarketBeat, XE, Yahoo Finance, … |
-| Companies, people & jobs | 112 | [SEC EDGAR](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEC%20EDGAR%22&type=api), [Tendata](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tendata%22&type=api), [Glassdoor](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Glassdoor%22&type=api), Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, … |
-| Travel, local & weather | 105 | [Eventbrite](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Eventbrite%22&type=api), [Google Maps](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Maps%22&type=api), [AAA](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22AAA%22&type=api), Open-Meteo, Yellow Pages, Airbnb, Google Hotels, Google Flights, IQAir, AccuWeather, … |
-| More | 4,685 | [Particle](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Particle%22&type=api), [Cito](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Cito%22&type=api), [Crypto Market](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Crypto%20Market%22&type=api), Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, … |
+| Category | Count | Model types or sample platforms |
+|---|---:|---|
+| **AI models** | 891 | [135 LLMs](https://sandbaseai.github.io/cli/catalog/#filters=type=llm), [327 video](https://sandbaseai.github.io/cli/catalog/#filters=type=video), [256 image](https://sandbaseai.github.io/cli/catalog/#filters=type=image), [171 audio](https://sandbaseai.github.io/cli/catalog/#filters=type=audio), [2 embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) |
+| [Social & content](docs/platforms/README.md#category-social) | 2,270 | [Douyin](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22&type=api), [TikTok](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22&type=api), [Instagram](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22&type=api) |
+| [Search, SEO & web data](docs/platforms/README.md#category-search) | 666 | [DataForSEO](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DataForSEO%22&type=api), [Google](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%22&type=api), [Ahrefs](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Ahrefs%22&type=api) |
+| [E-commerce, apps & reviews](docs/platforms/README.md#category-commerce) | 1,045 | [1688](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%221688%22&type=api), [Amazon](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Amazon%22&type=api), [Channel3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Channel3%22&type=api) |
+| [Finance, crypto & markets](docs/platforms/README.md#category-finance) | 845 | [Polymarket](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Polymarket%22&type=api), [Crypto Market](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Crypto%20Market%22&type=api), [FRED](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FRED%22&type=api) |
+| [Companies, people & jobs](docs/platforms/README.md#category-business) | 259 | [SEC EDGAR](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEC%20EDGAR%22&type=api), [ATS Job Boards](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ATS%20Job%20Boards%22&type=api), [Companies House](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Companies%20House%22&type=api) |
+| [Travel, weather & listings](docs/platforms/README.md#category-local) | 548 | [Natural Hazards](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Natural%20Hazards%22&type=api), [Eventbrite](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Eventbrite%22&type=api), [Google Maps](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Maps%22&type=api) |
+| [Public records, health & research](docs/platforms/README.md#category-public) | 1,117 | [FDA](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FDA%22&type=api), [Government Contracts](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Government%20Contracts%22&type=api), [Vehicle Data](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Vehicle%20Data%22&type=api) |
+| [Developer tools & AI resources](docs/platforms/README.md#category-developer) | 533 | [Notion](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Notion%22&type=api), [Railway](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Railway%22&type=api), [xAI](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22xAI%22&type=api) |
+| [Sports & esports](docs/platforms/README.md#category-sports) | 183 | [Cito](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Cito%22&type=api), [ESPN](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ESPN%22&type=api), [Sleeper](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Sleeper%22&type=api) |
+| [Other data APIs](docs/platforms/README.md#category-more) | 212 | [World Bank](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22World%20Bank%22&type=api), [Visor](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Visor%22&type=api), [Environment and Climate Change](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Environment%20and%20Climate%20Change%22&type=api) |
 <!-- /inside:en -->
 
-Every entry has a page with its schema, price and code in four languages. See [all models &amp; APIs](docs/INDEX.md) or [browse by platform](docs/platforms/README.md): [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)
+[Browse all models and APIs](docs/INDEX.md) · [Browse by platform](docs/platforms/README.md)
+
+<details>
+<summary>Popular platform guides</summary>
+
+[TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)
+
+</details>
 
 ## Pricing
 

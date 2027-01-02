@@ -5,6 +5,8 @@
 
   # ORBIT
 
+  <p><strong>English</strong> · <a href="README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="README.es.md" lang="es">Español</a> · <a href="README.fr.md" lang="fr">Français</a> · <a href="README.ja.md" lang="ja">日本語</a> · <a href="README.de.md" lang="de">Deutsch</a> · <a href="README.pt-BR.md" lang="pt-BR">Português (Brasil)</a> · <a href="README.ko.md" lang="ko">한국어</a></p>
+
   **Open Retrieval-Based Inference Toolkit**
 
   **Ask questions across your databases, documents, and APIs through one OpenAI-compatible endpoint.**
@@ -265,8 +267,8 @@ Save it: removing the container deletes its log, while the admin account stays i
 **Prerequisites:** Python 3.12+, an internet connection for downloads, and [Ollama](https://ollama.com/) installed and running. If needed, run `ollama serve` in a separate terminal. On Windows, follow the [installation guide](install/windows.md).
 
 ```bash
-curl -LO https://github.com/schmitech/orbit/releases/download/v2.5.4/orbit-2.5.4.tar.gz
-tar -xzf orbit-2.5.4.tar.gz && cd orbit-2.5.4
+curl -LO https://github.com/schmitech/orbit/releases/download/v2.5.5/orbit-2.5.5.tar.gz
+tar -xzf orbit-2.5.5.tar.gz && cd orbit-2.5.5
 ./install/setup.sh --profile default
 
 ollama pull gemma4:e2b

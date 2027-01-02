@@ -2,10 +2,11 @@
 
 # RDNA4 Lab
 
-**Run language models locally with ExLlamaV3 or Radiance on a 16 GB AMD Radeon RX 9070 XT.**<br>
+**Run language models locally with ExLlamaV3 or Radiance on a 16 GB AMD Radeon RX 9070 XT, RX 9070 or RX 9060 XT.**<br>
+[RX 9060 XT experimental download](https://github.com/parth-thakre/rdna4-lab/releases/tag/companion-v1.2.0-9060xt.3) · Linux only · 16 GB required<br>
 For larger models, CPU offloading is tuned for [Intel and AMD processors](notes/measurements.md#avx2--avx-vnni-cpu-moe-optimizations-2026-12-28).
 
-[Download for Linux](https://github.com/parth-thakre/rdna4-lab/releases) · [Install guide](docs/companion.md) · [Try the demo](docs/companion.md#explore-without-downloading-weights) · [Compare models](#models)
+[Stable Linux download](https://github.com/parth-thakre/rdna4-lab/releases/latest) · [Install guide](docs/companion.md) · [Try the demo](docs/companion.md#explore-without-downloading-weights) · [Compare models](#models)
 
 x86-64 Linux with Docker or Podman · [Windows 11 with WSL2](docs/wsl2.md)
 
@@ -31,7 +32,7 @@ x86-64 Linux with Docker or Podman · [Windows 11 with WSL2](docs/wsl2.md)
 
 [Desktop and Full GPU](docs/companion.md#compare-models) show context and slots. For example, 256k / 4 means four slots share a 256k context window.
 
-[Speeds](notes/quick-speed.md) are in tokens per second on Linux in Full GPU mode.
+[Speeds](notes/quick-speed.md) are in tokens per second on Linux in Full GPU mode on an RX 9070 XT. We don’t have measurements from a physical RX 9060 XT yet.
 Low and [Direct](notes/quick-speed.md#direct-answers) show median generation speed across three coding prompts. Low counts reasoning tokens. Direct minimizes reasoning. Prefill measures how fast the model reads the prompt. For graded multi-turn coding, tool, and vision tasks across all profiles, see the [OpenCode real-work evaluation](notes/opencode-eval.md).
 
 Compare [KLD](docs/companion.md#benchmark-notes) only within the same model and test. Lower values mean predictions closer to the original model’s. Stock and Wave 3 use the same weights for each model. Desktop leaves 2 GiB of VRAM for other apps, except Glimmer 3.5 bpw, which leaves about 950 MB. Qwen4 EXL3 at 1M is Full GPU only. See the Desktop measurements for [EXL3](notes/quick-speed.md#exl3-with-2-gib-for-the-desktop) and [Radiance](notes/quick-speed.md#desktop-additions).

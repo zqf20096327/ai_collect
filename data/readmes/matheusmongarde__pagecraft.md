@@ -126,6 +126,6 @@ MIT. Use, mude, venda páginas feitas com ele. Só não esquece de seguir o [@mo
 
 **Achou um bug ou um problema?** Abra uma [issue](../../issues) contando o que aconteceu e como reproduzir. A gente vai ter o maior prazer do mundo em corrigir. 💚
 
-**Não colocamos empresas comerciais nos nossos projetos.** Todas as funções são grátis, 0800, para todo mundo. Integração, patrocínio ou serviço pago de terceiro não entra, nem por PR nem por issue.
+**Não colocamos empresa de graça nos nossos projetos.** Todas as funções são grátis, 0800, para todo mundo. Integração ou divulgação de terceiro não entra por PR nem por issue. Quer patrocinar? É por aqui: https://github.com/sponsors/matheusmongarde
 
 **Bots abrindo PR e issue automática:** economizem seus tokens. Vão ser fechados sem leitura. 😄

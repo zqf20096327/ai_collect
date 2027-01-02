@@ -128,6 +128,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) — Prime Intellect's self-improving RLM agent for coding workflows and long-horizon autonomous tasks. MIT.
 - [Proliferate](https://proliferate.com/) — Open-source local and cloud agent IDE with parallel workspaces, subagents, plugins, and MCP.
 - [Qwen Code](https://github.com/QwenLM/qwen-code) — Alibaba's open-source terminal-native AI coding agent. Powered by Qwen models with MCP support, 25K+ stars, and Apache-2.0 license.
+- [Reformed Agent](https://github.com/yungSNAT/reformed-agent) — MIT-licensed Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop app, MCP, ACP and chat gateway.
 - [SWE-agent](https://github.com/SWE-agent/SWE-agent) — Princeton's software engineering agent.
 - [Windsurf](https://windsurf.com/) — AI-native IDE by Codeium with agentic Cascade flows.
 - [ZCode](https://github.com/zai-org/ZCode) — Z.ai's open-source AI coding workspace with desktop, browser, and terminal (TUI) interfaces around one agent CLI and runtime. Apache-2.0.
@@ -143,6 +144,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [OpenClaw](https://github.com/openclaw/openclaw) — Open-source personal AI agent with tool use, browser control, messaging integration, and persistent memory.
 - [OpenHuman](https://github.com/tinyhumansai/openhuman) — Local-first personal AI agent with 118 OAuth integrations, hierarchical memory tree, and TokenJuice compression. Runs entirely on-device.
 - [QwenPaw](https://github.com/agentscope-ai/QwenPaw) — Alibaba's Qwen-powered personal AI agent workstation. Local or cloud deployment, multi-agent collaboration with sub-agent spawning, extensible skill system, and broad channel support (DingTalk, Feishu, WeChat, Discord, Telegram). MIT.
+- [Taskuary](https://github.com/ldbumble/taskuary) — Local-first workspace where agents turn email, chats, and tickets into tasks, investigate requests, and draft replies for review.
 - [Trustclaw](https://github.com/ComposioHQ/trustclaw) — ComposioHQ's self-hostable personal AI agent with vector memory, native Composio tool integrations, and a Telegram front-end. MIT.
 
 ### Browser Agents
@@ -315,6 +317,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Sandbox Runtime](https://github.com/anthropics/sandbox-runtime) — Anthropic's lightweight, container-free OS-level sandboxing tool enforcing filesystem and network restrictions on arbitrary processes. Built for Claude Code, released as an open-source research preview to help the ecosystem build safer agentic systems.
 - [SmolVM](https://github.com/CelestoAI/celesto) — Open-source microVM sandbox infrastructure for code execution, browser use, and AI agents. macOS/Linux support, snapshotting, pause/resume, and persistent environments across turns. Apache-2.0.
 - [SPACE](https://github.com/perplexityai/SPACE) — Perplexity's self-hosted Sandboxed Platform for Agentic Code Execution. Runs agent and user code in isolated Firecracker microVMs behind an HTTP/SSE API, with templates, pause/suspend/wake, Kubernetes warm pools, snapshot restore, and an E2B compatibility wrapper so the E2B Python SDK works against it. Deploys locally on Kind or via a reference EKS setup. Rust, Apache-2.0, pre-1.0.
+- [TestMu Embody](https://github.com/LambdaTest/embody) — Hosted MCP server that leases Macs, Linux VMs, simulators, emulators, and real phones to AI agents.
 
 ## Evaluation & Testing
 

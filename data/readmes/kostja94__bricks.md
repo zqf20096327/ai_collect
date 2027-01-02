@@ -167,6 +167,24 @@ Skill entry points route work; references maintain detailed rules, and the templ
 
 Public releases contain generic guidance and fictional examples only. Preserve the repository's public author and project links, but exclude client identities, internal URLs, workstation paths, credentials and copied project decisions. Bricks must run without access to the author's local knowledge or execution folders. Retired execution playbooks must not remain parallel maintained copies; external indexes may locate Bricks without duplicating its workflow rules.
 
+### Article media progress
+
+The [article layout reference](skills/component-builder/references/components/article-content-layout.md) connects reader tasks to existing components. Use the [audit workflow](skills/component-auditor/references/workflow.md) to verify consumer behavior. The [catalog](catalog/components.json) owns reference IDs and paths. A consumer records only the contracts it implements, with evidence in its own project. A reference alone cannot establish support in a particular renderer.
+
+3A defines the image and external post review in the existing references. Review status follows.
+
+- 3B defines ordered assertions and negative controls in the audit workflow. Run them in the consuming renderer.
+- 3C separates figure navigation from inspection and keeps provider failures local to each embed. Use the existing layout and modal references.
+- 3D folds article pilot findings into the existing audit. Check resolved image sources separately from link destinations and preserve every citation in context.
+
+Pending article media reviews
+
+- P1 Images and X embeds. Check narrow-screen inspection of dense figures, aligned comparisons and focus return. Check reading order and source access when adjacent posts resize or disappear.
+- P1 Video, audio and animated images. Review keyboard playback, captions, transcripts, pause and reduced motion. Separate shared behavior from provider and theme variants.
+- P2 Charts, interactive tools, downloads and spatial viewers. Use actual tasks to check accessible values, keyboard alternatives and file access before proposing new components.
+
+These are review priorities. Catalog additions require a separate scope decision.
+
 ## Development
 
 ```bash

@@ -178,7 +178,7 @@ Avg. ms for 1 Mini LM L6 V2 embedding / 200 words.
 ### Prompt injection detection
 
 `WolfDefender` runs [Wolf Defender Edge](https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-edge)
-by Patronus (80M parameters, Apache-2.0). It gives the probability that a
+v2.2 by Patronus (80M parameters, Apache-2.0). It gives the probability that a
 text, such as an email, a web page or a tool result, has a prompt injection
 or a jailbreak. It was trained mainly on English and German.
 
@@ -190,18 +190,58 @@ final result = await defender.classify(emailText);
 if (result.isInjection) { /* ... */ }
 ```
 
-The model file is Patronus's weight-only int8 export (58 MB), with the
-tokenizer `wolf_defender_edge_tokenizer.bin` (3 MB) next to it. Both are
-runtime downloads (`wolfDefender/` in `runtimeModelNamesByPath`). On 691
-texts, its decisions matched the fp32 model on 99% on ARM, x86 and
+The model file is Patronus's weight-only int8 export (64 MB), with the
+tokenizer `wolf_defender_edge_v2_2_tokenizer.bin` (3 MB) next to it. Both are
+runtime downloads (`wolfDefender/` in `runtimeModelNamesByPath`). fonnx measured
+the figures in this section on the version before v2.2. On 691 texts, its
+decisions matched the fp32 model on 99% on ARM, x86 and
 WebAssembly. fonnx does not use Patronus's other 58 MB file, with dynamic
 int8 activations: it matched on 98.7% on Apple M4, but on 94% on x86 and
 WebAssembly, and it reversed a reference decision on the ARM CPUs of CI.
 
-A text of any length is split into windows of 2046 tokens that overlap by 64.
-On an M4 Max, a 72-token email takes 9 ms, and a full window 370 ms. The
-model needs about 200 MB after loading, and a full window about 600 MB more
-for the attention activations.
+A text of any length is split into windows that overlap by 64 tokens. A
+window is 512 tokens by default. `windowSize` changes it, from 128 to 2048,
+the size that Patronus uses:
+
+```dart
+final result = await defender.classify(emailText, windowSize: 2048);
+```
+
+On an M4 Max, a 72-token email takes 9 ms. For 88,000 characters of source
+code and diffs (34,000 tokens):
+
+| `windowSize` | Time | Memory over the loaded model |
+|---|---|---|
+| 512 | 2.7 s | 60 MB |
+| 1024 | 3.1 s | 180 MB |
+| 2048 | 4.3 s | 780 MB |
+
+On 806 labeled texts of 511 to 13,405 tokens, 512 found 77.7% of the
+injections with 1.9% false alarms, and 2048 found 77.9% with 2.1%. On 222
+long benign texts, most of them many short documents joined together, 512
+flagged 10 and 2048 flagged 3: a smaller window gives a document that the
+model is wrong about more weight.
+
+`DartPrompt` runs [DART-Prompt-308M](https://huggingface.co/Harvard-LocalLegends/DART-Prompt-308M)
+by Harvard-LocalLegends (MIT). It returns the same results as `WolfDefender`.
+The model is 312 MB, with a 7 MB tokenizer, in `dartPrompt/` of
+`runtimeModelNamesByPath`:
+
+```dart
+final detector = DartPrompt.load(
+  DartPrompt.bundleInDirectory(modelDirectory),
+);
+final result = await detector.classify(emailText);
+```
+
+On 3,783 labeled texts, with 512-token windows and a threshold of 0.5, it
+missed 13.5% of the injections and flagged 4.3% of the clean texts. The
+probability of a long text is the highest probability of its windows.
+
+The published int8 file uses `MatMulInteger`, and its decisions changed
+between CPUs and on WebAssembly. fonnx ships the same int8 weights in
+`MatMulNBits`. `example/assets/models/dartPrompt/README.md` has the
+measurements.
 
 ### Speech-to-text with Cohere Transcribe
 
@@ -357,7 +397,7 @@ The tests and the example app read the models in `example/assets/models`.
 To download them there, run:
 
 ```bash
-dart run tool/fetch_hf_models.dart            # all models, 5.7 GB
+dart run tool/fetch_hf_models.dart            # all models, 6.0 GB
 dart run tool/fetch_hf_models.dart whisper    # one directory
 ```
 

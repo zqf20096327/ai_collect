@@ -10,13 +10,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Downloads](https://static.pepy.tech/personalized-badge/hyperdrive?period=total&units=international_system&left_color=red&right_color=red&left_text=downloads)](https://pepy.tech/project/hyperdrive)
 
-**_hyperdrive_** is an algorithmic trading library that powers quant research firm [<img src="https://raw.githubusercontent.com/alkalescent/hyperdrive/master/img/logo.png" width="16" /> **Algotrade.io**](https://algotrade.io).
+**_hyperdrive_** is an algorithmic trading library that powers quant research firm [<img src="https://algotrade.io/assets/logo-small.svg" width="16" /> **Algotrade.io**](https://algotrade.io).
 
 Unlike other backtesting libraries, _`hyperdrive`_ specializes in data collection and quantitative research.
 
 ## ✨ Features
 
-- **Data Collection**: Aggregate market data from Polygon, Alpaca, and BLS
+- **Data Collection**: Aggregate market data from Polygon, Alpaca, BLS, Bitview, and Bitcoin's block headers
+- **Sentiment**: News sentiment, SEC filings, and Wikipedia page views, with measures that use no later data
 - **Cloud Storage**: Seamless S3 integration for historical data
 - **Backtesting**: Strategy testing with [vectorbt](https://vectorbt.dev/)
 - **AI/ML**: Machine learning predictions with AutoGluon
@@ -69,6 +70,27 @@ Or with uv:
 uv pip install hyperdrive
 ```
 
+This installs what collecting and storing data and most calculations need (28 packages, 0.4 GB). Extras add the rest:
+
+| Extra      | For                                                 | Adds                                                      |
+| ---------- | --------------------------------------------------- | --------------------------------------------------------- |
+| `trade`    | `Exchange`, `Broker`, `OrderGuard`, and `Rebalance` | python-binance, robin-stocks                              |
+| `backtest` | `History`                                           | vectorbt, scikit-learn (0.4 GB)                           |
+| `ml`       | `Precognition`                                      | AutoGluon (1.5 GB, more on Linux)                         |
+| `news`     | `NewsModel` and `NewsTrainer`                       | torch, transformers, scikit-learn (0.6 GB, more on Linux) |
+| `math`     | `smooth` and `generate_icosphere` of `Calculus`     | scipy, icosphere                                          |
+| `sheets`   | `scripts/update_spreadsheet.py`                     | gspread                                                   |
+| `browser`  | the Glassnode client, which is switched off         | selenium                                                  |
+| `all`      | everything above                                    | 279 packages and 2 GB, more on Linux                      |
+
+Name the ones you use, in quotes:
+
+```bash
+pip install "hyperdrive[trade,backtest]" -U
+```
+
+Code that needs a missing extra stops with an `ImportError` that holds the command to install it.
+
 ### From Source
 
 Clone the repository and install in development mode:
@@ -76,7 +98,7 @@ Clone the repository and install in development mode:
 ```bash
 git clone https://github.com/alkalescent/hyperdrive.git
 cd hyperdrive
-make install DEV=1  # Install with dev dependencies
+make install DEV=1  # Install with every extra and the dev dependencies
 ```
 
 ## 🚀 Examples
@@ -132,7 +154,7 @@ Much of this code is still closed-source, but you can take a look at the [`Histo
 
 ### 3. Backtesting a strategy
 
-We use [_vectorbt_](https://vectorbt.dev/) to backtest strategies.
+We use [_vectorbt_](https://vectorbt.dev/) to backtest strategies. It comes with `pip install "hyperdrive[backtest]"`.
 
 ```python
 from hyperdrive import Constants as C
@@ -229,6 +251,7 @@ This example finds its signals in hindsight: they use prices from after each tra
 
 Pre-requisites:
 
+- `pip install "hyperdrive[trade]"`
 - a Binance.US API key and its secret, with permission to trade
 
 Environment Variables:
@@ -253,6 +276,47 @@ pprint(order)
 
 It prints Binance's answer, with the order's ID, status, and fills.
 
+### 5. Analyzing sentiment
+
+Environment Variables:
+
+- `POLYGON` for news
+- `EDGAR_IDENTITY` for filings: a name and an email address, which the SEC asks of every program. They are sent to the SEC only
+
+```python
+from hyperdrive import Constants as C
+from hyperdrive.DataSource import Edgar, Polygon, Wikimedia
+from hyperdrive.Sentiment import Analyst
+
+analyst = Analyst()
+
+# Attention: 0 is an ordinary day, 0.7 about twice the usual page views
+views = Wikimedia().get_page_views("Tesla, Inc.", timeframe="1y")
+attention = analyst.get_abnormal_attention(views.set_index(C.TIME)[C.VIEWS])
+
+# News: the mean sentiment of each day's articles, from -1 to 1
+news = Polygon().get_news(symbol="TSLA", timeframe="1m")
+scores = analyst.get_daily_scores(news)
+
+# Filings: how similar the risk factors are to those of the year before
+filings = Edgar().get_filing_texts("TSLA", timeframe="5y", forms=["10-K"])
+changes = analyst.compare_filings(filings, C.RISKS)
+
+print(attention.tail())
+print(scores.tail())
+print(changes[[C.TIME, C.COSINE, C.JACCARD]])
+```
+
+A later value never changes an earlier result. The page views of a day are known after it ends, a score at the day's close, and a filing may come after the close of its day.
+
+- **News Archive**: `scripts/update_news.py polygon` (or `alpaca`) stores every article of the past week in your bucket, one file per day and provider. Add a first day, as in `2025-06-01`, to fill in the history. `sec` does the same for the earnings releases of all companies, and `sec-all` for their releases on every item of an 8-K. A day takes one request for each 8-K filing, about 230 on a usual day
+- **News Model**: `NewsModel().score_articles(articles, {"TSLA": "Tesla"})` scores each article for its company, by its title and summary, with a [pinned open model](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0-c), after `pip install "hyperdrive[news]"`. `NewsTrainer` fits a light classifier on top of it to a provider's own labels, and measures how well they agree
+- **Scores Only**: `analyst.get_score_table(articles, NewsModel().revision)` keeps the daily scores apart from the articles, without any title, text, link, or article number
+- **Press Releases**: `Edgar().get_releases("TSLA", item="2.02")` returns the earnings releases attached to 8-K filings, with the time in UTC at which the SEC took them
+- **Text Models**: `analyst.get_text_score(text, scorer)` scores a text with your own model, a function that returns a score from -1 to 1 for each passage of a list
+- **Delisted Companies**: `Edgar` takes their CIK, the SEC's company number, in place of a symbol
+- **Crypto**: `AlternativeMe().get_fear_greed()` returns the daily [Crypto Fear and Greed index](https://alternative.me/crypto/fear-and-greed-index/) of alternative.me, which asks to be named next to any display of its data
+
 ## 🏗️ Architecture
 
 ### Project Structure
@@ -260,7 +324,9 @@ It prints Binance's answer, with the order's ID, status, and fills.
 ```
 hyperdrive/
 ├── hyperdrive/              # Core package
-│   ├── DataSource.py       # Market data providers (Polygon, Alpaca, BLS)
+│   ├── DataSource.py       # Market data: the shared class and every provider
+│   ├── sources/            # One module per provider (Polygon, Alpaca, SEC, Wikimedia, ...)
+│   ├── Sentiment.py        # Measures of attention, news, and filings
 │   ├── Exchange.py         # Trading integrations (Binance, Alpaca, Kraken)
 │   ├── History.py          # Backtesting with vectorbt
 │   ├── Precognition.py     # ML predictions with AutoGluon
@@ -287,11 +353,17 @@ flowchart LR
         Polygon[Polygon API]
         ALPC[Alpaca Data]
         BLS[BLS API]
+        Bitview[Bitview API]
+        BTC[Bitcoin Network]
+        SEC[SEC EDGAR]
+        Wiki[Wikimedia API]
+        FNG[alternative.me API]
     end
     
     subgraph Core["🔧 hyperdrive"]
         DS[DataSource]
         S3[(S3 Storage)]
+        Sent[Sentiment]
         Hist[History]
         ML[Precognition]
     end
@@ -311,6 +383,12 @@ flowchart LR
     Polygon --> DS
     ALPC --> DS
     BLS --> DS
+    Bitview --> DS
+    BTC --> DS
+    SEC --> DS
+    Wiki --> DS
+    FNG --> DS
+    DS --> Sent
     DS --> S3
     S3 --> Hist
     Hist --> ML
@@ -330,7 +408,7 @@ Run the unit tests:
 make test
 ```
 
-Run with coverage reporting (requires 95% coverage, set in `pyproject.toml`):
+Run with coverage reporting (requires 90% coverage, set in `pyproject.toml`):
 
 ```bash
 make cov
@@ -356,7 +434,7 @@ make smoke
 
 ## 📊 Data Collection
 
-Use the scripts provided in the [`scripts/`](https://github.com/alkalescent/hyperdrive/tree/master/scripts) directory as a reference since they are actually used in production daily.
+The scripts in the [`scripts/`](https://github.com/alkalescent/hyperdrive/tree/master/scripts) directory show how the data classes are used. These workflows run them, daily or monthly. The scripts that no workflow names, such as `update_hist_*.py` for longer histories, are started by hand.
 
 Available data collection workflows:
 
@@ -364,13 +442,16 @@ Available data collection workflows:
 - [![Intraday](https://github.com/alkalescent/hyperdrive/workflows/Intraday/badge.svg)](https://github.com/alkalescent/hyperdrive/actions?query=workflow%3AIntraday) (from Polygon)
 - [![Dividends](https://github.com/alkalescent/hyperdrive/workflows/Dividends/badge.svg)](https://github.com/alkalescent/hyperdrive/actions?query=workflow%3ADividends) (from Polygon)
 - [![Splits](https://github.com/alkalescent/hyperdrive/workflows/Splits/badge.svg)](https://github.com/alkalescent/hyperdrive/actions?query=workflow%3ASplits) (from Polygon)
+- [![News](https://github.com/alkalescent/hyperdrive/workflows/News/badge.svg)](https://github.com/alkalescent/hyperdrive/actions?query=workflow%3ANews) (from Polygon, Alpaca, and the SEC)
+- [![Indicators](https://github.com/alkalescent/hyperdrive/workflows/Indicators/badge.svg)](https://github.com/alkalescent/hyperdrive/actions?query=workflow%3AIndicators) (from Bitcoin's block headers and Bitview)
+- [![Indices](https://github.com/alkalescent/hyperdrive/workflows/Indices/badge.svg)](https://github.com/alkalescent/hyperdrive/actions?query=workflow%3AIndices) (from Nasdaq and Wikipedia)
 <!-- Off since 2026-12-31 (.github/workflows/unrate.yml): [![Unemployment](https://github.com/alkalescent/hyperdrive/workflows/Unemployment/badge.svg)](https://github.com/alkalescent/hyperdrive/actions?query=workflow%3AUnemployment) (from Bureau of Labor Statistics) -->
 
 ## 📄 License
 
 MIT License. See [LICENSE](LICENSE) for details.
 
-The packages that pip installs with it keep their own licenses. Two of them ask for more than a notice:
+The packages that pip installs with it keep their own licenses. Two of them, each in an extra, ask for more than a notice:
 
-- **vectorbt**: [Apache 2.0 with the Commons Clause](https://github.com/polakowo/vectorbt/blob/master/LICENSE.md), which forbids selling a product or service whose value comes entirely or substantially from it
-- **icosphere**: [LGPL 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
+- **vectorbt** (`backtest`): [Apache 2.0 with the Commons Clause](https://github.com/polakowo/vectorbt/blob/master/LICENSE.md), which forbids selling a product or service whose value comes entirely or substantially from it
+- **icosphere** (`math`): [LGPL 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)

@@ -1,5 +1,8 @@
 <div align="center">
-  <img src="assets/logo.svg" alt="MikroTik MCP" width="440" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-animated.svg#still" />
+    <img src="assets/logo-animated.svg" alt="MikroTik MCP" width="600" />
+  </picture>
   <p><strong>Your network. One conversation.</strong><br />
   RouterOS management, diagnostics and evidence for your AI assistant.</p>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED.svg" /></a>
@@ -165,10 +168,16 @@ The badge shows the percentage of executable lines in `src/` covered by Vitest o
 
 Run `bun run test:coverage:report` locally and open `coverage/index.html` for unit coverage or `coverage/summary.md` for both suites. See [coverage scope and thresholds](.github/maintainers/development.md#coverage-reports).
 
+## Contributing
+
+[Report a bug](https://github.com/mikrotik-mcp/mikrotik-mcp/issues/new?template=bug_report.md), improve a setup guide, or [add a RouterOS tool](CONTRIBUTING.md#adding-a-tool). The [contributing guide](CONTRIBUTING.md) covers testing without a router and submitting a pull request.
+
+For larger changes, [discuss your idea first](https://github.com/mikrotik-mcp/mikrotik-mcp/discussions). Please [report security vulnerabilities privately](https://github.com/mikrotik-mcp/mikrotik-mcp/security/advisories/new).
+
+<a href="https://github.com/mikrotik-mcp/mikrotik-mcp/graphs/contributors">
+  <img src="https://raw.githubusercontent.com/mikrotik-mcp/mikrotik-mcp/contributors/contributors.svg" alt="Contributors to MikroTik MCP" />
+</a>
+
 ## License
 
 [MIT](LICENSE). Made by [Ali Torki](https://github.com/ali-master) and contributors.
-
-### Scheduled tunnel bandwidth tests
-
-The dashboard and Raycast support manual and scheduled inter-router bandwidth tests with read-only path preflight, bounded load, persisted history, charts and selected-test comparisons. Optional Raycast background polling dispatches native macOS result notifications, including failures. Source interface/address fields describe route expectations, not forced binding. See the [bandwidth testing guide](https://mikrotik-mcp.usestrict.dev/docs/guides/bandwidth-tests) for setup, credentials, restart behavior and notification requirements.

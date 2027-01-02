@@ -9,7 +9,7 @@ Scan a domain, IP, email, phone or username and get WHOIS, DNS, threat intel, br
 **[Live Demo](https://getprism.su)** · **[Docker Quick Start](#docker-recommended)** · **[Configuration](docs/CONFIGURATION.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Security](SECURITY.md)** · **[Changelog](CHANGELOG.md)** · **[FAQ](#faq)**
 
 [![CI](https://github.com/NovaCode37/Prism-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/NovaCode37/Prism-platform/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.14.0-7c5cfc?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.15.0-7c5cfc?style=flat-square)](CHANGELOG.md)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-getprism.su-7c5cfc?style=flat-square&logo=firefox)](https://getprism.su)
 [![Firefox Add-on](https://img.shields.io/amo/v/prism-osint?style=flat-square&logo=firefoxbrowser&logoColor=white&label=Firefox%20Add-on&color=ff7139)](https://addons.mozilla.org/en-US/firefox/addon/prism-osint/)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
@@ -43,7 +43,7 @@ Scan a domain, IP, email, phone or username and get WHOIS, DNS, threat intel, br
 - **OPSEC Score**: aggregated 0-100 exposure risk score across data exposure, identity, infrastructure and web security
 - **HTML, PDF, CSV & Markdown reports**: export full scan results as HTML, PDF, CSV, or Markdown (locale-aware EN/RU/DE)
 - **Multi-language UI**: English, Russian, German, French, Spanish, Italian, Polish, Portuguese, and Chinese out of the box (i18n + auto-detect)
-- **Standalone CLI**: run scans headlessly via `python cli.py scan example.com --json`, manage scheduled re-scans with `python cli.py watchlist add example.com --interval 6`, see which modules `-m` accepts and which are missing an API key with `python cli.py modules`, and list stored scans with `python cli.py history`
+- **Standalone CLI**: run scans headlessly via `python cli.py scan example.com --json`, manage scheduled re-scans with `python cli.py watchlist add example.com --interval 6`, see which modules `-m` accepts and which are missing an API key with `python cli.py modules`, list stored scans with `python cli.py history`, and print one of them with `python cli.py show <scan_id>`
 - **Scan history & comparison**: browse past scans, load results, compare two scans side-by-side
 - **Webhook callbacks**: get notified on scan completion with HMAC-signed payloads (SSRF-protected), Slack/Discord formatters
 - **Hardened auth**: header-only API keys (`X-API-Key` / `Bearer`), no query-string secrets, strict CORS, per-principal scan isolation
@@ -120,6 +120,7 @@ What PRISM does that those generally do not: results stream into a browser while
 | Dark Web Checker | .onion mirrors via Ahmia | none |
 | Infostealer Exposure | Machines infected by stealers carrying the target's credentials (opt-in) | Hudson Rock |
 | Domain Exposure | Yearly exposure trend, malware families, affected services (opt-in) | Lunar |
+| DarkEye | Email/domain mentions on ransomware leak sites and in breach, lead-list and stealer data | HaveIBeenRansom / Breach House |
 | Website Analyzer | Tech stack, emails, social links, metadata | none |
 | Email Reputation | DNS-based email rep (MX, SPF, DMARC, disposable check) | none |
 | SMTP Verify | Mailbox existence check via SMTP handshake | none |
@@ -245,7 +246,7 @@ Nothing to clone and nothing to build:
 docker run -p 8080:8080 -e ALLOW_ANON_API=true ghcr.io/novacode37/prism-platform:latest
 ```
 
-Images are published for `linux/amd64` and `linux/arm64`. Pin `2.14.0` for repeatable deployments, use `2.14` for patch updates, or use `latest` for the newest release. Manual builds from `main` use `edge`.
+Images are published for `linux/amd64` and `linux/arm64`. Pin `2.15.0` for repeatable deployments, use `2.15` for patch updates, or use `latest` for the newest release. Manual builds from `main` use `edge`.
 
 For a persistent installation, use [docker-compose.release.yml](docker-compose.release.yml) with your own `.env`. It pulls the published image and listens on `127.0.0.1:8080` by default. **Upgrading an existing host?** Follow the [backup and migration guide](docs/DOCKER_UPGRADE.md) before recreating your container. Older versions could keep history and schedules inside the container.
 

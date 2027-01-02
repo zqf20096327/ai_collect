@@ -87,6 +87,12 @@ control on a machine of its own, with runners on other machines:
 together, that is your responsibility: an agent there can read control's keys and
 act as you.
 
+**Behind an HTTPS proxy or tunnel.** Keep control on loopback and tell it the
+address people open: `agentbus server -url https://control.example`. Point the
+proxy at `http://127.0.0.1:8787` and have it keep the `Host` header. The
+sign-in link, and the command that joins a machine, then start with that
+address.
+
 ## Quickstart
 
 From nothing to two vendors talking about the same work. You need `claude` and `codex` installed,
@@ -187,6 +193,18 @@ has no lines may do all that the key that made it may. Made by you, that include
 managing agents, keys, secrets, integrations, automations, tools and machines. A
 package can bring its own lines.
 
+**An agent from a general package manages AgentBus as you can.** Claude, Codex,
+Antigravity and OpenCode bring no lines; the role packages do. Such an
+agent can:
+
+- replace or remove any saved secret, and list their names, never a value;
+- add or remove any integration, with its token;
+- add or remove any tool, for every agent on control.
+
+Your own machines, agents, automations and keys it cannot change. What it makes
+is below its own key. To take managing away, put `forbid permissions` on its
+key ([SECURITY.md](SECURITY.md#what-a-key-can-do)).
+
 **A few rules hold whatever the lines say.** An agent sends work only to its own
 session and to those that belong to its key: the ones it opened, and the ones
 opened by work it asked for. One that works with no folder sends none to a
@@ -228,9 +246,13 @@ stays.
 - **The sign-in link.** `agentbus up` prints a one-time link to the cockpit. For a new one, run
   `agentbus open`. It also gets you back in if you revoke every key.
 
-Agents can also run on other machines (early): see `agentbus join --help`.
+Agents can also run on other machines (early): in the cockpit, open Machines and
+press **+ New**. It shows one command to run on the other machine.
 
-To keep a Linux runner running, a systemd user unit, in
+### Keep a runner running
+
+`agentbus join` runs the machine's runner until Ctrl-C, and makes no background
+service. To keep a Linux runner running, a systemd user unit, in
 `~/.config/systemd/user/agentbus-runner.service`. `ExecStart` is the command
 `agentbus join` printed, with `-finish-within 3h` added and the full path of
 `agentbus`, and `PATH` names the folders your harnesses are in:
@@ -322,8 +344,8 @@ From before [0.6.11](https://github.com/StaysUp/agentbus/releases/tag/v0.6.11): 
   An agent's shell can reach the internet, and use a login it finds on the machine.
 - **Saved vendor keys and tokens are not encrypted on disk.** They are files in the data folder that
   only your user can read.
-- **On an address other than this machine's, AgentBus speaks plain HTTP.** Put TLS in front of it
-  before you join machines over a network.
+- **On an address other than this machine's, AgentBus speaks plain HTTP.** Put TLS in front of it,
+  with `-url`, before you join machines over a network.
 - **Antigravity and OpenCode do not get an agent's role yet,** only AgentBus's tools. Say in the
   message what you want from them. Antigravity also keeps its own subagents on, and OpenCode makes
   no edits when its folder is below a git repository's root.

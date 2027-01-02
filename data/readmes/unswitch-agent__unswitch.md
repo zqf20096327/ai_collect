@@ -78,8 +78,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```sh
 (
   set -eu
-  tag=v0.1.33
-  expected_sh=3cdb676468dfb0a3f64fe5ecebf7e85265ad020da54edb246ee5c4641bfd9f51
+  tag=v0.1.35
+  expected_sh=a347852b3ee08a8126e624e6a31c3a39ea7b1eb8bf4662cbd278fe88357a79df
   dir=$(mktemp -d)
   trap 'rm -f "$dir/install.sh"; rmdir "$dir"' EXIT
   curl --proto '=https' --proto-redir '=https' -fsSL -o "$dir/install.sh" "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.sh"
@@ -103,8 +103,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $tag = 'v0.1.33'
-  $expectedPs1 = '23e848ec72cd6fce33e8a3acbe6ee31deb56fb88b879946de94b4da9aa0c4bd5'
+  $tag = 'v0.1.35'
+  $expectedPs1 = '978ce0d3ec3f82f11a2ec8d3e03c6048ac3bad8235a1da5cda70f1a93a38bc89'
   $file = Join-Path ([IO.Path]::GetTempPath()) ("unswitch-" + [guid]::NewGuid().ToString('N') + '.ps1')
   try {
     Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.ps1" -OutFile $file
@@ -124,6 +124,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 <!-- END verified install.ps1 -->
 
 </details>
+
+Unswitch needs WSL 2 on Windows. If it is missing, installers from v0.1.34 on offer to install it. Windows then asks for administrator permission and usually has to restart. The installation continues when you sign in again.
 
 Windows automatically refreshes the managed WSL guest from the signed release archive when needed. Use the verified Windows installer with `-FromSource -Version $tag` only if no prebuilt guest archive exists for your architecture. Source builds require a local toolchain.
 
@@ -146,7 +148,7 @@ The installed copy runs on the pinned Node.js too, also with `--from-source`.
 **Everyday commands:**
 - **Launch:** Click the **Unswitch** app icon (`/Applications/Unswitch.app` or `~/Applications/Unswitch.app` on macOS, App Launcher on Linux, Start Menu / Desktop on Windows) or run `unswitch`.
 - **Update:** Run `unswitch update` (or re-run the install command). Both keep the current and the previous version and remove older ones.
-- **Uninstall:** Run `unswitch uninstall` to remove the app, CLI, runtime, and macOS Privacy & Security permissions while keeping your chats and settings — or `unswitch uninstall --purge-data` to confirm deletion of the encrypted profile and its internal backups. System key slots, separate backups and external files remain.
+- **Uninstall:** Run `unswitch uninstall` to remove the app, CLI, runtime, and macOS Privacy & Security permissions while keeping your chats and settings — or `unswitch uninstall --purge-data` to confirm deletion of the encrypted profile and its internal backups. System key slots, separate backups and external files remain. Files of your own in the installation folder, and other installations, stay too.
 
 ### Prepare for your first meeting
 

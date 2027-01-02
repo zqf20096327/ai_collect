@@ -717,12 +717,14 @@ Performs a comprehensive accessibility scan on the current page using Axe-core.
 
 **Parameters:**
 - `violationsTag`: Array of WCAG/violation tags to check
-- `includeIncomplete` (default `true`): also report Axe "incomplete" results
+- `includeIncomplete` (default `true`): also list Axe "incomplete" results. With `false` they are still counted
 - `retainFindings` (default `false`): keep all deduplicated findings in memory; the inline sample stays capped. To retrieve those findings later, `get_scan_findings` must also be enabled for the client
 - `maxNodesPerViolation` (1–50, default `10`): cap on node details reported per rule; occurrence totals use all deduplicated findings, not the capped sample
 - `includeSelectors` / `excludeSelectors`: CSS selectors that scope the scan
 - `withRules` / `disableRules`: Axe rule ids that narrow which rules run
 - `annotateScreenshot` (default `false`): capture an annotated screenshot of the violations
+
+The text result starts with the scanned URL and the viewport size, then the number of violations, incomplete results, passes and inapplicable rules.
 
 **Annotated screenshots:**
 When `annotateScreenshot` is `true`, each violating element is outlined and labelled with the rule ids it failed, a full-page PNG is written to the MCP output directory (`scan-page-annotated-{timestamp}-{token}.png`) and returned as a resource link, and the markers are then removed so the page is left exactly as it was. The markers are drawn in an out-of-flow overlay clipped to each element's own box, so they never reflow the page. The overlay uses a fresh id per scan, is placed in the browser's top layer so it stays visible over an open dialog, popover or fullscreen element, and compensates for a CSS `zoom` or a scaled ancestor so markers line up with what is rendered.
@@ -761,7 +763,7 @@ In `audit_site`, selectors apply to every crawled page, so an `includeSelectors`
 `audit_site` and `scan_page_matrix` record both values in their JSON report metadata, so a stored report can be told apart from a full scan.
 
 **Incomplete ("needs review") results:**
-Axe returns `incomplete` for checks it cannot decide on its own -- contrast over a background image or gradient, ambiguous labels, elements it could not fully evaluate. `scan_page`, `audit_site`, and `scan_page_matrix` report these in a section separate from violations so you can resolve them by inspecting the page (screenshot, snapshot, `browser_evaluate`). Set `includeIncomplete: false` to suppress their detailed findings. In matrix scans, this does not disable the comparison-validity checks described below.
+Axe returns `incomplete` for checks it cannot decide on its own -- contrast over a background image or gradient, ambiguous labels, elements it could not fully evaluate. `scan_page`, `audit_site`, and `scan_page_matrix` report these in a section separate from violations so you can resolve them by inspecting the page (screenshot, snapshot, `browser_evaluate`). Set `includeIncomplete: false` to suppress their detailed findings. `scan_page` still counts them, so a scan with undecided checks does not look clean. In matrix scans, this does not disable the comparison-validity checks described below.
 
 **Frames that could not be scanned:**
 If a scan returns partial results, `scan_page`, `audit_site`, and `scan_page_matrix` warn you with `WARNING: Axe could not scan` even when `includeIncomplete: false`. The listed frames contribute no findings. `audit_site` and `scan_page_matrix` also record these gaps per page or variant in their JSON reports (`unscannedFrames`) and in `structuredContent`.
@@ -829,4 +831,4 @@ Viewport variants require a configured viewport (for example `--viewport-size=12
 Runs Axe scans on the same page across viewport/media/zoom variants and compares deltas against baseline.
 - Default variants: baseline, mobile, desktop, forced-colors, reduced-motion, zoom-200
 - Supports custom variants and optional reload between variants
-- Runs exclusively in its browser context, like the interaction audits: while a matrix scan runs, overlapping MCP tool calls routed to the same context (including another matrix scan) are rejected with a busy error, and a matrix scan started while another tool is active is rejected too. Each scan therefore measures only its own variants and restores the viewport, media and zoom it captured. Calls routed to other browser sessions proceed independently. A matrix scan also claims the page itself: while it holds the page, tool calls from another client attached to the same shared browser context (for example a non-isolated `--cdp-endpoint` connection) are rejected as busy when the page they would act on is that page, including page changes such as `browser_emulate_media`, other matrix scans, a first `browser_navigate` that attaches to it, `browser_tabs` selecting or closing
+- Runs exclusively in its browser context, like the interaction audits: while a matrix scan runs, overlapping MCP tool calls routed to the same context (including another matrix scan) are rejected with a busy error, and a matrix scan started while another tool is active is rejected too. Each scan therefore measures only its own variants and restores the viewport, media and zoom it captured. Calls routed to other browser sessions proceed independently. A matrix scan also claims the page itself: while it holds the page, tool calls from another client attached to the same shared browser context (for example a

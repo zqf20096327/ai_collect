@@ -145,7 +145,7 @@ Both editions share the same public StarDive desktop control core. Pick **BYOK /
 | **Local &amp; custom** | Native **Ollama / LM Studio / llama-server / vLLM**, any OpenAI-compatible `/v1` endpoint, and **ChatGPT via Codex CLI** | Fixed Raixis planner without local server setup |
 | **Billing** | Billed directly by your chosen provider (local models are free) | Billed in Raixis credits |
 | **Voice options** | BYOK clip/realtime mode, on-device **Qwen3-ASR / SenseVoice / local Whisper**, or text | **Doubao Live A/V** and **Qwen Live Voice** out of the box |
-| **How to get** | `git clone` then `make app` (Mac, stable local signing) or [Windows desktop build](clients/windows-app/README.md) | [macOS DMG](https://starixs-downloads.oss-cn-hangzhou.aliyuncs.com/stardive/StarDive-macOS.dmg) / Homebrew / One-line script · [Windows EXE](https://github.com/starixs/StarDive/releases/tag/vwindows-0.0.33) |
+| **How to get** | `git clone` then `make app` (Mac, stable local signing) or [Windows desktop build](clients/windows-app/README.md) | [macOS DMG](https://starixs-downloads.oss-cn-hangzhou.aliyuncs.com/stardive/StarDive-macOS.dmg) / Homebrew / One-line script · [Windows EXE](https://github.com/starixs/StarDive/releases/tag/vwindows-0.0.34) |
 | **Best for** | Developers, BYOK / Ollama users, custom endpoints &amp; contributors | Everyday users who want live voice desktop control out of the box |
 
 ---
@@ -206,7 +206,7 @@ Designed around real-time streaming desktop interaction and evolved from **Freef
 | Platform | Entry / Artifacts | Scope &amp; Notes |
 |---|---|---|
 | **macOS 14+ (Apple silicon)** | [Download Mac DMG](https://starixs-downloads.oss-cn-hangzhou.aliyuncs.com/stardive/StarDive-macOS.dmg) · Homebrew · One-line script · `StarDive.app` | Menu bar, Agent Island, live voice, strict single-screen isolation &amp; native Background / Drive modes; **Intel Mac (macOS 14+) plan starts Jan 2027** |
-| **Windows 10 / 11 x64** | [GitHub Release (EXE)](https://github.com/starixs/StarDive/releases/tag/vwindows-0.0.33) · [Download Page](https://stardive.ai/download/) · [Build Guide](clients/windows-app/README.md) | Floating voice UI, 3-step onboarding with 10s voiceprint, Background &amp; Drive modes (check main build; older 0.0.6 lacks Raixis) |
+| **Windows 10 / 11 x64** | [GitHub Release (EXE)](https://github.com/starixs/StarDive/releases/tag/vwindows-0.0.34) · [Download Page](https://stardive.ai/download/) · [Build Guide](clients/windows-app/README.md) | Floating voice UI, 3-step onboarding with 10s voiceprint, Background &amp; Drive modes (check main build; older 0.0.6 lacks Raixis) |
 | **Windows CLI** | [`stardive-windows.exe` (MSI)](clients/windows/README.md) | Terminal-only entry (no floating voice UI); single-screen Background &amp; Drive execution from the terminal |
 
 <details open>

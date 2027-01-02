@@ -535,6 +535,7 @@ Use these hashtags in search to filter out the tools
 - [ai-panel](https://github.com/ai-dashboad/ai-panel) - MIT-licensed, self-hosted AI API gateway and token relay in Go and React, with OpenAI and Anthropic compatibility, upstream key-pool failover, rate limits, and prepaid usage billing. `#opensource` `#free`
 - [AI News MCP](https://ainews.pcfox.cn/api/mcp) - Free remote MCP server with 8 myhot_* tools for AI industry news aggregation and search. `#free` `#mcp`
 - [aiXcoder](https://www.aixcoder.com/) - Chinese deep learning software dev assistant. `#freemium`
+- [Anubis Router](https://anubisrouter.com/) - Prepaid API gateway with one key for Claude, GPT, Gemini, DeepSeek, Qwen and other models, OpenAI- and Anthropic-compatible endpoints, and a spending limit and model list per key. `#freemium` `#api` `#llm`
 - [API Latency Test](https://apilatencytest.com/) - Free browser workbench to test OpenAI-compatible and Anthropic `/v1` API latency, TTFT, unbuffered SSE streaming, remote MCP servers, and multi-gateway token pricing with zero key storage. `#free` `#opensource` `#api` `#mcp`
 - [Apify Web Intelligence MCP Servers](https://craftcamp1.github.io/apify-mcp-servers/) - Five hosted Streamable HTTP MCP servers on Apify for ATS job boards, domain contact & tech stack enrichment, Shopify store intel, SEO/llms.txt audits, and mobile app store data. `#freemium` `#mcp`
 - [Apidly](https://apidly.com/) - AI developer platform to build, deploy and serve AI, with a REST API, CLI and SDKs. `#paid` `#api`
@@ -774,6 +775,4 @@ Use these hashtags in search to filter out the tools
 - [KnowMe AI](https://knowme.ai/) - Personal and team exclusive knowledge base. `#free`
 - [OmniDoc](https://omnidoc.top/) - Layout-preserving AI document translator and office suite for 22 formats across 259 languages (unlimited monthly free web pages, no watermark), PDF/scan-to-Markdown/JSON extraction, desktop offline tools, and an MIT local MCP launcher. `#freemium` `#documents` `#mcp`
 - [PDF.ai](https://pdf.ai/) - Interactive summarization for PDF documents. `#free`
-- [PictureToText](https://picturetotext.app/) - Free browser OCR turning photos, scans, and PDFs into editable Word (.docx), Excel, or plain text with tables and native math equations preserved. `#free`
-- [PMAI](https://pm-ai.cn/) - AI prototyping tool for product managers. `#free`
-- [Quivr](https://www.quivr.app/) 
+- [PictureToText](https://picturetotext.app/) - Free browser OCR

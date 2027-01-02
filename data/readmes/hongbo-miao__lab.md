@@ -112,6 +112,7 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Direct Preference Optimization (DPO)** - Alignment technique that directly optimizes language models on human preference data without requiring a separate reward model
   - **Proximal Policy Optimization (PPO)** - Reinforcement learning algorithm that uses a clipped surrogate objective to enable stable policy updates while preventing destructively large parameter changes
   - **Group Relative Policy Optimization (GRPO)** - Reinforcement learning algorithm that estimates baselines from group scores instead of critic models, reducing memory usage while maintaining training effectiveness
+  - **REINFORCE Leave-One-Out (RLOO)** - Reinforcement learning algorithm that compares each response with the average reward of the other responses to the same prompt, without a critic model
   - **Low-Rank Adaptation (LoRA)** - Parameter-efficient fine-tuning method that trains low-rank decomposition matrices instead of full model weights
   - **Quantized Low-Rank Adaptation (QLoRA)** - Memory-efficient fine-tuning method that combines 4-bit quantization with Low-Rank Adaptation (LoRA) to enable training large models on limited GPU memory
   - **PEFT** - Hugging Face library implementing parameter-efficient fine-tuning methods including Low-Rank Adaptation (LoRA), prefix tuning, and adapters
@@ -271,6 +272,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### robotics
 
 - **ROS** - Robot operating system
+  - **rclrs** - ROS client library for Rust
 - **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
 - **Genesis World** - GPU multiphysics simulator for robotics and physical AI
 - **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
@@ -1274,6 +1276,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Valgrind** - Memory debugging and profiling
 - **Bazel** - Multi-language build system
 - **Nix** - Package manager and reproducible build system
+- **Pixi** - Package manager for C and C++ libraries with pinned versions
 
 ## reverse engineering
 

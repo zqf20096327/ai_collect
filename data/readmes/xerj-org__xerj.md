@@ -2,6 +2,8 @@
 
 <div align="center">
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-xerj-org-xerj-9a082b67/badge.svg)](https://www.tensorblock.co/mcp/servers/github-xerj-org-xerj-9a082b67)
+
 [![v1.0.0-rc.107](https://img.shields.io/badge/v1.0.0--rc.107-LEANE%20%2B%2016%20harnesses-ffc400?style=flat-square)](https://github.com/xerj-org/xerj/releases/tag/v1.0.0-rc.107)
 [![XERJ Query-1.5](https://img.shields.io/badge/XERJ%20Query--1.5-default%20since%20rc.106-ffc400?style=flat-square)](./docs/XERJ_QUERY_1_5.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/xerj-org/xerj/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/xerj-org/xerj/actions/workflows/ci.yml)
@@ -708,7 +710,7 @@ the other direction: it hosts an MCP endpoint other agents connect to, and its s
 their servers from the harness underneath. Grok Bot has no documented local stdio registration; the
 Grok CLI does, which is the `grok` row above.
 
-By default `tools/list` shows a small set: `xerj_search`, `xerj_def`, `xerj_status`, `xerj_map`, `xerj_memory_store`, `xerj_memory_recall`, `xerj_field_report`, and the three `xerj_hub_*` tools when a hub key is present. Start the server with `xerj mcp --tools all` (or set `XERJ_MCP_TOOLS=all`) to list every tool; the rows below marked "`--tools all`" need it, because an MCP client calls only listed tools. With `--tools all`, 28 tools are exposed when Hub tools are enabled, and 25 in a build with no hub key; in a release binary, `--facts-model-dir` adds `xerj_facts_ask` (a build from this source has no such flag or tool). The rc.107 release serves 25 (`xerj_callers`, `xerj_callees`, and `xerj_impact` arrived after it); the rc.104 release serves 24, because `xerj_references` arrived after it; the rc.101 release has 23 and 24, because `xerj_sources` arrives in rc.102. Twelve are thin proxies over an endpoint XERJ already serves:
+By default `tools/list` shows a small set: `xerj_search`, `xerj_def`, `xerj_status`, `xerj_map`, `xerj_memory_store`, `xerj_memory_recall`, `xerj_field_report`, and the three `xerj_hub_*` tools when a hub key is present. Pass `--tools def,search,refs` (or `XERJ_MCP_TOOLS=def,search,refs`) to list a specific subset, `--profile core` to enforce the coding/call-graph/memory subset, or `--profile minimal` to enforce only `xerj_search`, `xerj_def`, and `xerj_references` with single-sentence descriptions and required-only parameter schemas for small local models. Start the server with `xerj mcp --tools all` (or set `XERJ_MCP_TOOLS=all`) to list every tool; the rows below marked "`--tools all`" need it, because an MCP client calls only listed tools. With `--tools all`, 28 tools are exposed when Hub tools are enabled, and 25 in a build with no hub key; in a release binary, `--facts-model-dir` adds `xerj_facts_ask` (a build from this source has no such flag or tool). The rc.107 release serves 25 (`xerj_callers`, `xerj_callees`, and `xerj_impact` arrived after it); the rc.104 release serves 24, because `xerj_references` arrived after it; the rc.101 release has 23 and 24, because `xerj_sources` arrives in rc.102. Twelve are thin proxies over an endpoint XERJ already serves:
 
 | Tool | What it does |
 |---|---|

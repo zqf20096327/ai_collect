@@ -56,7 +56,16 @@
 阿杭分享 AI 应用和自媒体实践，也接受相关产品合作与商业授权咨询。
 
 - [X](https://x.com/Astronaut_1216)
-- [个人网站](https://zephyr8.asia)
+- [个人网站](https://ahang.ai)
 - 合作联系：微信 zephyr136；邮箱 a1165094791@gmail.com。
 
 功能问题可提交 [Issue](https://github.com/ahang008/ah-skills/issues)。涉及隐私或漏洞的问题，先阅读 [安全说明](SECURITY.md)，不要公开提交敏感内容。
+
+---
+
+## About the Author
+
+Built by **AHANG** ([ahang.ai](https://ahang.ai) | X: [@Astronaut_1216](https://x.com/Astronaut_1216)) — former AI Product Manager & B2B AI Product Line Lead.
+
+- **AI Product GTM & Developer Marketing Playbook (Chinese-Speaking X):** [ahang.ai/en/brand/gtm](https://ahang.ai/en/brand/gtm)
+- **2026 Open Benchmark Dataset (65 Self-Compiled Public AI Campaigns on X):** [ahang.ai/en/brand/report](https://ahang.ai/en/brand/report) | [JSON API](https://ahang.ai/api/cases.json)

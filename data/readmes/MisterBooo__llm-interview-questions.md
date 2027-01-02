@@ -4,7 +4,7 @@
 
 **100 道题、100 张 SVG 概念图，配直接回答和可回查资料**
 
-[![完整题库](https://img.shields.io/badge/完整题库-870%20道-blue)](https://www.wushixiongai.com/questions?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-questions)
+[![完整题库](https://img.shields.io/badge/完整题库-874%20道-blue)](https://www.wushixiongai.com/questions?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-questions)
 [![项目面试题](https://img.shields.io/badge/项目面试题-RAG%20%2F%20Agent-green)](https://www.wushixiongai.com/questions/project?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-projects)
 [![学习路线](https://img.shields.io/badge/学习路线-2026-orange)](https://www.wushixiongai.com/roadmap?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-roadmap)
 
@@ -12,7 +12,7 @@
 
 我是吴师兄（[@MisterBooo](https://github.com/MisterBooo)）。过去用 LeetCodeAnimation 讲算法，也维护 [RAG From Zero](https://github.com/MisterBooo/rag-from-zero)。这个仓库继续用图解方式整理大模型面试中的关键概念。
 
-根目录只展示 12 道跨模块代表题，避免首页过长；完整 100 题按 14 个模块拆分，方便按主题阅读。每条内容都保留复核日期、来源等级和官网对应答案，便于核对与勘误。目前 74 题附有 202 条可回查资料，其余条目标明为教学整理。
+根目录只展示 12 道跨模块代表题，避免首页过长；完整 100 题按 14 个模块拆分，方便按主题阅读。每条内容都保留复核日期、来源等级和官网对应答案，便于核对与勘误。目前 75 题附有 205 条可回查资料，其余条目标明为教学整理。
 
 - [完整大模型面试题库](https://www.wushixiongai.com/questions?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-intro-questions)
 - [RAG、Agent 与 Deep Research 项目面试题](https://www.wushixiongai.com/questions/project?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-intro-projects)
@@ -121,9 +121,9 @@
 
 ---
 
-### GraphRAG 原理与构建方法
+### GraphRAG 建图与检索两种模式
 
-<img src="images/rag-q0009.svg" alt="GraphRAG 原理与构建方法 概念图" width="720">
+<img src="images/rag-q0009.svg" alt="GraphRAG 建图与检索两种模式 概念图" width="720">
 
 > GraphRAG 从文档抽取实体关系、构建图和社区摘要，以局部关系检索与全局总结补充向量检索。
 
@@ -151,9 +151,9 @@
 
 ---
 
-### DPO vs PPO 怎么选？
+### DPO 和 PPO 的区别？
 
-<img src="images/rl-q0076.svg" alt="DPO vs PPO 怎么选？ 概念图" width="720">
+<img src="images/rl-q0076.svg" alt="DPO 和 PPO 的区别？ 概念图" width="720">
 
 > PPO 依赖在线 rollout、奖励与价值估计闭环，DPO 直接学习离线偏好对，工程链路更短但适用反馈不同。
 
@@ -163,7 +163,7 @@
 
 - **B 级：** 源题中附有论文、官方文档或其他可回查资料；链接会跟随条目保留。
 - **C 级：** 教学整理，当前没有独立来源链接；不包装成可核验的公司面试原题。
-- 图解与摘要最近一次一致性初审日期为 **2026-07-19**；答案或 SVG 变化会触发哈希闸门。
+- 图解与摘要最近一次一致性初审日期为 **2026-12-31**；答案或 SVG 变化会触发哈希闸门。
 - 图解用于快速建立结构，不能替代论文、官方文档、实验和目标环境验证。
 
 ## 许可状态

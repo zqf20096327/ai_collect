@@ -1,5 +1,5 @@
 <p>
-  <img src="assets/oktin-banner.svg?v=0.1.4.4" width="100%" alt="Oktin — Headless LLM Inference Engine in Rust with Native GPU Kernels" />
+  <img src="assets/oktin-banner.svg?v=0.1.4.5" width="100%" alt="Oktin — Headless LLM Inference Engine in Rust with Native GPU Kernels" />
 </p>
 
 # Oktin
@@ -10,7 +10,7 @@ Direct `SafeTensors`. Zero conversion. Zero Python. Zero Docker. Private by defa
 
 <p>
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.101%2B-CE422B?style=flat-square&logo=rust&logoColor=white" alt="Rust" height="20" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.1.4.4-0969DA?style=flat-square" alt="Release v0.1.4.4" height="20" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.1.4.5-0969DA?style=flat-square" alt="Release v0.1.4.5" height="20" /></a>
   <a href="https://github.com/oktin-labs/oktin/releases"><img src="https://img.shields.io/github/downloads/oktin-labs/oktin/total?style=flat-square&color=2DA44E&label=Downloads" alt="GitHub Downloads" height="20" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-BF8700?style=flat-square" alt="License" height="20" /></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/cargo--audit-0%20vulns-2DA44E?style=flat-square" alt="Security Audit" height="20" /></a>
@@ -33,7 +33,7 @@ Direct `SafeTensors`. Zero conversion. Zero Python. Zero Docker. Private by defa
 ## Quick Start
 
 ```bash
-# Linux / macOS — installs latest release (v0.1.4.4)
+# Linux / macOS — installs latest release (v0.1.4.5)
 curl -fsSL https://raw.githubusercontent.com/oktin-labs/oktin/main/install.sh | bash
 
 # Check hardware & run a model directly from Hugging Face
@@ -41,7 +41,7 @@ oktin doctor
 oktin run Qwen/Qwen3-1.7B "Explain Rust ownership in two sentences."
 ```
 
-**Windows (PowerShell) — installs latest release (`v0.1.4.4`):**
+**Windows (PowerShell) — installs latest release (`v0.1.4.5`):**
 ```powershell
 irm https://raw.githubusercontent.com/oktin-labs/oktin/main/install.ps1 | iex
 ```
@@ -62,6 +62,20 @@ echo "Hi" | oktin -q                         # quiet piped stdout for scripts/bo
 echo "Hi" | oktin --json-stream              # NDJSON stream (<think> / <tool_call> parsed)
 ```
 
+### Speculative decoding
+
+Set `OKTIN_SPECULATIVE` for processes you start, or use `--speculative` to override it for one launch. The setting applies to `oktin serve` / `up`, daemons started by `run`, `bench` or piped input, and workers launched by `oktin-edge --worker-bin`. An already running daemon or external worker keeps its own settings.
+
+```bash
+oktin serve --model "$MODEL" --speculative ngram
+oktin run "$MODEL" --speculative off
+oktin serve --device gpu --model "$MODEL" --speculative draft --draft-model "$DRAFT"
+```
+
+The daemon supports `off`, greedy suffix `ngram`, and `draft` with a supplied draft model and CUDA execution. Explicit `off` suppresses both legacy n-gram settings and draft weight loading. Without either new setting, legacy `--speculative-ngram`, `OKTIN_SPECULATIVE_NGRAM=1` and `--draft-model` still apply. No draft is selected automatically.
+
+Edge passes the chosen mode to its child as `OKTIN_SPECULATIVE`. The worker determines which modes it implements, including `mtp` and `dflash2`. The standard daemon rejects those two modes at startup.
+
 ### Local OpenAI / Anthropic Gateway (`oktin-edge`)
 
 ```bash
@@ -71,9 +85,32 @@ oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
 
 Routes: `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages`, `/v1/messages/count_tokens`, `GET /v1/models/{id}`, `/tokenize`, `/detokenize`, `/v1/embeddings`, `/v1/rerank`, `/v1/classify`, `/v1/audio/transcriptions`, `/v1/mode`, `/v1/trim`, `/health`, `/metrics`. *(Non-loopback bind requires an API key; Oktin only parses wire envelopes and never executes tools or agent loops.)*
 
+#### Model IDs and aliases
+
+Use the exact daemon ID from `GET /v1/models` as the target. For a daemon listing `qwen3-1.7b`, the following command also exposes `org/chat` and `legacy`.
+
+```bash
+oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback \
+  --model-alias org/chat=qwen3-1.7b --model-alias legacy=qwen3-1.7b
+curl http://127.0.0.1:8080/v1/models/org/chat
+curl http://127.0.0.1:8080/v1/models/org%2Fchat
+```
+
+Both URLs look up the same ID. Edge decodes the path once. Send the literal name `"model":"org/chat"` in JSON. Edge sends the target to the daemon and keeps the requested name in client responses. The daemon still controls which weights are loaded.
+
+Aliases take precedence over matching daemon IDs. The list and detail routes expose an alias only while its target is listed. Its `root` identifies the target. Inference forwards the configured target directly, without a discovery round trip. Duplicate names, chains, cycles and aliases in dedicated worker mode are rejected at startup.
+
 ---
 
-## Measured Benchmarks (`v0.1.4.4`, Q4)
+#### Dedicated JSON workers and screenshot grounding
+
+Use `oktin-edge --bind 127.0.0.1:8081 --no-auth-loopback --socket /tmp/oktin-point/point.sock --worker-bin /path/to/owl-point` for a dedicated worker. Edge starts the program with `OKTIN_WORKER_SOCKET` set to the same private path. For a separately supervised worker use `--worker` with `--socket` instead. Give each worker a distinct socket in a private runtime directory.
+
+The gateway handles HTTP, loopback and API-key policy, admission and metering. POST `/v1/point` accepts JSON containing a base64 PNG and target. A compatible point worker returns a proposal requiring review. One proposal may be in flight per gateway. The body limit is 16 MiB for point and chat, 2 MiB for text workers. GET `/health` checks the worker. Use `oktin-edge --bind 127.0.0.1:8081 --check` for a local probe.
+
+Dedicated workers receive a standard IPC request with the original JSON in `prompt` and the gateway tenant in `system`. They reply through `oktin_ipc::worker` with bounded delta frames and a final status and usage event. This mode handles non-streaming requests on supported routes only. Regular daemon and streaming routes keep their default behavior when worker mode is off.
+
+## Measured Benchmarks (`v0.1.4.5`, Q4)
 
 | Model | Hardware / Backend | Load | TTFT | Decode | Peak RSS / VRAM |
 | :--- | :--- | ---: | ---: | ---: | :---: |

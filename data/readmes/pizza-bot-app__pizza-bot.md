@@ -201,11 +201,12 @@ configuration persists only environment-variable references.
 
 | Provider | `<provider>` | Setup beyond an API key |
 | --- | --- | --- |
+| AI API (aiapi.network) | `wagent-aiapi-network` | Key in `AIAPI_NETWORK_API_KEY`. |
 | Amazon Bedrock | `bedrock` | AWS profile, AWS access keys, or a Bedrock API key. Region: the override, then `AWS_REGION`, then `us-west-2`. |
 | Anthropic | `anthropic` | Optional base URL; `x-api-key` or bearer authentication. |
 | Atlara | `atlara` | — |
 | bf16.ai | `bf16` | Direct `vendor/model` ids or smart-router aliases such as `bf16:bf16/auto` and `bf16:bf16/auto:coding`. |
-| Cheaper Inference | `cheaperinference` | — |
+| Cheaper Inference | `cheaperinference` | Optional zero data retention: `{"zdr": true}` in **Advanced request JSON**. |
 | GMI Cloud | `gmicloud` | — |
 | Google Gemini | `google` | Auto-detects AI Studio vs Vertex AI Express from the key. Optional Vertex AI project ID and location (or `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_LOCATION`); leave the project blank for an AI Studio key. An AI Studio key also serves decision models (`gemini-decision-2`); Vertex AI's Decisions API takes no API keys. |
 | HaryAI | `haryai` | — |
@@ -217,6 +218,7 @@ configuration persists only environment-variable references.
 | LLMTR | `llmtr` | — |
 | MartLLM (formerly UberLLM) | `uberllm` | Key in `UBERLLM_API_KEY`; the id is kept from the old name so saved settings keep working. |
 | Morse | `morse` | — |
+| Nodecode | `nodecode` | — |
 | Ollama | `ollama` | No key; optional host. Also serves decision models when the Ollama server supports them. |
 | OpenAI | `openai` | Optional base URL; Responses or Chat Completions. Also serves decision models (`gpt-6-luna`). |
 | OpenRouter | `openrouter` | Also serves decision models. |

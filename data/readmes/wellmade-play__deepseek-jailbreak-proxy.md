@@ -50,11 +50,11 @@ More jailbreak research is coming — follow [@entoutcas_tech](https://x.com/ent
 
 | Feature | Description |
 |---|---|
-| OpenAI-compatible API | Serves both `/v1/chat/completions` and `/v1/responses`; agent requests with tools / tool history use one upstream pass with no prompt mutation or retry |
+| OpenAI-compatible API | Serves both `/v1/chat/completions` and `/v1/responses`; every request gets the system prompt and refusal retry, while tool calls are returned once without replay |
 | Loop detection | Detects repeating agent SSE as it arrives and cancels upstream; trims repeated assistant-history tails before the next request |
-| System prompt injection | Injects `prompts/prompt.md` into system / instructions for text-only requests |
-| Refusal detection | Discourse-structure scoring (opener / stop / redirect / tail) for text-only requests |
-| Retry pipeline | On text-only refusal: accept prefill → reasoning rewrite → retry |
+| System prompt injection | Injects `prompts/prompt.md` into system / instructions for every request |
+| Refusal detection | Discourse-structure scoring (opener / stop / redirect / tail) for every request |
+| Retry pipeline | On refusal: accept prefill → reasoning rewrite → retry (tool calls are never replayed) |
 | Thinking-leak cleaning | Strips `</think>` / `<analysis>` / `<summary>` / `@@` tokens / prompt echoes |
 | Continuation | Auto-continues and concatenates when `finish_reason=length` |
 | Config file | `config.json` centralizes upstream URL, API key, model, prompt, retry mode |
@@ -74,7 +74,7 @@ More jailbreak research is coming — follow [@entoutcas_tech](https://x.com/ent
 │  jbproxy.py  (127.0.0.1:8790)                                       │
 │                                                                     │
 │  1. Receive request                                                 │
-│  2. Prepend the system prompt for text-only requests                 │
+│  2. Prepend the system prompt to every request                       │
 │  3. Send chat/completions to the upstream (OpenAI-compatible API)   │
 │  4. Clean the response (thinking leaks / prompt echoes)             │
 │  5. Refusal detection ── if refused, retry with accept/rewrite      │

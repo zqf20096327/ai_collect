@@ -63,6 +63,28 @@ def train_channel(path, inputs, target, query, weights, *, task, dim, iterations
 
 Pass your field names and a CSV, JSONL, NDJSON or NPZ file. For arrays already in memory, call `model.fit(inputs, targets, iterations=iterations)`. Pass `batch_size` to process a large CSV or JSONL file in groups of rows. Run `python -m openqml quantumai train --help` for the command line. The [training guide](https://github.com/OpenQML-org/OpenQML/blob/main/docs/quantum-ai.md#train-on-your-own-data) covers input formats, continuing from saved weights and hardware selection.
 
+#### Dissipative quantum-state learning
+
+`QuantumJumpLearner` updates a mixed-state weight through an input-conditioned unitary, local label damping and the inverse encoder. The update requires neither a sampled measurement outcome nor a gradient. It accepts an iterable of user-provided (input, basis-label) records and a fixed unitary encoding circuit or callable encoder. The weight stays in a locally purified tensor network (LPDO); a previously learned LPDO can be supplied as the initial state.
+
+```python
+from openqml import NativeQuantumAIConfig, NativeQuantumStateAI, QuantumJumpLearner
+
+
+def train_dissipative(records, query, *, qubits, label_wires, encoding_layers, jump_probability):
+    encoder = NativeQuantumStateAI(NativeQuantumAIConfig(qubits, 1, encoding_layers))
+    model = QuantumJumpLearner(
+        qubits,
+        label_wires,
+        encoder=encoder.to_circuit,
+        jump_probability=jump_probability,
+    )
+    report = model.fit(records)
+    return model, report, model.sample(query)
+```
+
+`probability` evaluates one label without allocating a full output distribution. `sample` draws a joint Born outcome without enumerating the label space; `predict_proba` returns the full distribution when its storage fits the memory budget. `update_circuit` exports a unitary encoding and local dissipative dilation with one reusable resettable environment wire. The approach follows the circuit construction of [Quantum Machine Learning through Quantum Jumps](https://arxiv.org/abs/2612.50858). The rank-one averaged-channel convergence result does not extend automatically to arbitrary encoders, multiclass bitwise updates or truncated LPDO simulations.
+
 #### State-weight prototype learning
 
 `NativeQuantumStateAI` encodes text or numeric vectors into normalized `n`-qubit Matrix Product States (MPS) and stores all trainable weights directly as normalized MPS quantum states. Inference runs in a single interference pass with Born-rule readout, and training updates states on the MPS / Fubini-Study manifold with no hard qubit cap.
@@ -142,6 +164,7 @@ def train_channel(inputs, targets, query, *, bond_dim, iterations, seed=None):
 - **MPS retrieval**: `FullQuantumAI` (imported from `openqml.quantumai`) supports document and vector retrieval directly over MPS encodings.
 - **Classification and noisy readout**: `QuantumStateClassifier` classifies statevectors or density matrices directly, while `QuantumChannelReadout` compiles a learned joint POVM through a noisy quantum channel.
 - **Open-system dynamics**: Built-in CPTP Kraus channels, continuous-time Lindblad rollouts, non-unitary LCHS evolution, and Petz transpose recovery maps (`petz_recovery_map`).
+- **SLD information geometry**: `compute_sld_qfim_and_uhlmann` returns the Fisher metric and mean Uhlmann curvature. Its `compatibility_costs` method separates probe, statistical and measurement incompatibility; the last is a trace-norm upper-bound contribution, not an attained measurement cost. Singular Fisher matrices do not yield finite joint estimation costs. See [arXiv:2612.46821](https://arxiv.org/abs/2612.46821).
 - **Geometry and research engines**: Bures-Wasserstein barycenters and geodesics, entropic quantum optimal transport, GQSP operator synthesis, median-of-means classical shadows, barren-plateau diagnostics, and research engines such as `QuantumOmegaClosedLoop` for continual learning and associative memory.
 
 See [docs/quantum-ai.md](https://github.com/OpenQML-org/OpenQML/blob/main/docs/quantum-ai.md).
@@ -238,8 +261,11 @@ See [docs/interoperability.md](https://github.com/OpenQML-org/OpenQML/blob/main/
 | Dense density matrix (`DensityMatrixBackend`) | Exact noisy mixed states and Kraus channels (`O(4^n)`) |
 | Tensor networks & MPS (`TensorNetworkSimulator`) | Low-to-moderate entanglement, with size determined by bond structure and memory |
 | Clifford & stabilizer (`StimBackend`) | Clifford and QEC workloads |
-| Sparse Pauli propagation (`PauliPropagationPlan`) | Sparse observables and controlled Pauli support growth |
+| Sparse Pauli propagation (`PauliPropagationPlan`) | Sparse observables and controlled Pauli support growth, with single-word and multiword CPU kernels |
+| Matrix-free thermal traces (`estimate_thermal_partition`) | Sparse Pauli Hamiltonians, including noncommuting and higher-order terms; stochastic partition and free-energy estimates |
 | Symmetry subspace & VMC (`QuantumVMCSolver`) | Conserved-sector and neural-state variational problems |
+
+The thermal estimator uses independent paired randomized exponential features ([arXiv:2612.17359](https://arxiv.org/abs/2612.17359)). It avoids dense Hilbert-space matrices and Trotter discretization, returns a normalized trace estimate and standard error, and removes identity energy and inactive wires analytically. The Rust implementation shares the multiword arena and uses independent worker streams. Low temperatures can lead to high variance; the logarithm of the sample mean is not an unbiased estimate. `QuantumBoltzmannMachine.estimate_partition_function` applies the same estimator to model couplings, including higher-order Pauli terms. This does not replace quantum Gibbs-state preparation or sampling.
 
 ### Error Handling
 

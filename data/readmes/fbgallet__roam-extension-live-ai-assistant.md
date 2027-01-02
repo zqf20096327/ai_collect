@@ -1,28 +1,28 @@
 # Live AI
 
-**AI Assistant tailor-made for Roam: the power of all the latest LLMs instantly accessible in Roam. Interact with your favorite AI directly in Roam blocks, making the most of Roam’s interface to truly extend your thinking rather than just read answers! Or discover a new way to interact with your graph in the agentic Chat interface. No usage limits, pay only for what you use (probably just a few dozen cents per month) or rely on free local models through Ollama or OpenAI compatible servers.**
+**AI integrated throughout Roam, not just in a chat.** Live AI brings the major LLMs to where you already write and think, with new options in Roam's native menus and buttons right where you need them:
 
-**Leverage Roam's features to write simple, structured or dynamic prompts, chat with any given part of your graph (your latest DNPs over a given period, sidebar content, linked references, queries, images, .pdf, etc.) and get directly structured responses, which can include tables, images, queries, Mermaid diagrams, code... Dictate, translate, transform, enrich or create structured content very easily thanks to a large set of built-in prompts, your own custom prompts or automated workflow with Skills relying on any defined and living set of instructions and resources!**
+- **Voice transcription**: dictate into any block and see your words appear as you speak, or transcribe a recording
+- **In table menus**: fill empty cells, generate or update whole rows and columns
+- **Above linked references and next to queries**: a button to chat with their content
+- **On your images**: generate, edit or analyze them, or extract their text
+- **In any block or selection**: write your own prompt and get a structured answer right below it, or apply one of around fifty built-in prompts (translate, summarize, rephrase...) or your own custom prompts
 
-**Ask your entire graph any question with Ask Your Graph agent or unlock the full power of advanced Roam queries using simple natural language queries with query agents, explore, filter and chat with the results by a simple click!**
+**And when you do want to chat**, the Chat panel makes it extremely easy to target exactly the context you need: drag and drop some blocks, or pick the current page, the sidebar, linked references or the results of a query. You choose which tools the AI can use (search or edit your notes, run Skills or SmartBlocks...), and you can also search the web, take a quiz on your notes, or let several LLMs debate and refine each other's answers.
+
+Use the model of your choice with your own API key: no subscription, you pay only for what you use (probably just a few dozen cents per month). Or run free local models through Ollama or any OpenAI compatible server.
+
+**Already using Roam's built-in AI chat?** Live AI works alongside it, bringing AI to the rest of Roam's interface, with the model you want for each request.
 
 ![Top demo Live AI Ask your graph in chat](https://github.com/user-attachments/assets/77129426-5cfe-4d0b-b6a3-df2db343baa8)
 
-## If you want to support my work
-
-If you want to encourage me to develop further and enhance Live AI extension, you can [buy me a coffee ☕ here](https://buymeacoffee.com/fbgallet) or [sponsor me on Github](https://github.com/sponsors/fbgallet). Thanks in advance for your support! 🙏
-
-For any question or suggestion, DM me on **X/Twitter** and follow me to be informed of updates and new extensions : [@fbgallet](https://x.com/fbgallet), or on Bluesky: [@fbgallet.bsky.social](https://bsky.app/profile/fbgallet.bsky.social)
-
-Please report any issue [here](https://github.com/fbgallet/roam-extension-live-ai-assistant/issues).
-
 ---
 
-### New in v.39 (November, 2026)
+### New in v.40 (January, 2027)
 
-- Performance fix: some CSS rules (`:has()`) could slow down all of Roam.
-- Icon colors follow the theme (better compatibility with themes like Live Theme).
-- Fixes for the **inline chat auto mode**: focus on the Daily Notes log page, `Space` that sometimes didn't trigger the AI response.
+- New **image generation** models: **Nano Banana 3** (Google, new default) and **GPT Image 2.6** Flare & Sunburst (OpenAI). They replace older models shut down, or about to be, by their providers.
+- New models: GPT 6.3 Astra, 6.2 Sol & 6.1 Terra, Claude Fable 5.2, Opus 5.6 & Sonnet 5.6, Gemini 4 Carbon & Neon, Gemini Helium.
+- When a model is replaced by a newer version, your settings (default models, favorites...) now **move automatically** to the new one.
 
 ### Major updates in v.38, 34 & 33 (July & August, 2026)
 
@@ -278,17 +278,17 @@ You can analyze specific segments of videos by adding time markers in your promp
 
 ### Images generation
 
-You can generate images directly embedded in Roam using a prompt (written in a block, or a block selection, optionally including a context) with the `Image generation` command. This feature requires an OpenAI API key (and your organization's authentication (identity verification)) or Google API key. **GPT Image 2.5** Sunburst & Flare (OpenAI) and **Grok Imagine** (xAI) are also supported. Google Gemini 3 'Nano banana Pro' is currently the most suitable model for edition and text insertion in images and is set as default image generation model in settings.
+You can generate images directly embedded in Roam using a prompt (written in a block, or a block selection, optionally including a context) with the `Image generation` command. This feature requires an OpenAI API key (and your organization's authentication (identity verification)) or Google API key. **GPT Image 2.6** Sunburst & Flare (OpenAI) and **Grok Imagine** (xAI) are also supported. Google **Nano Banana 3** is the default image generation model in settings; Nano Banana Pro is also available.
 
 See [best practices for Google Gemini image models 'nano banana' here](https://ai.google.dev/gemini-api/docs/image-generation#best-practices) (don't care about the code on this page, all is handled by Live AI)
 
-In the built-in prompts menu, choose among three levels of **image quality** (except for gemini-2.5-flash-image, always 1K): low, medium or high (equivalent to 1K, 2K or 4K for Nano banana pro). GPT Image 2.5 models also accept `quality: xhigh` or `quality: max` written directly in the prompt. The low level is usually enough, the image generates faster (about fifteen seconds for a simple prompt) and costs much less (see the [pricing doc](https://ai.google.dev/gemini-api/docs/image-generation#best-practices) for details).
+In the built-in prompts menu, choose among three levels of **image quality** (except for Nano Banana and Nano Banana 2 Lite, always 1K): low, medium or high (equivalent to 1K, 2K or 4K for Nano Banana 3 and Pro). GPT Image 2.6 models also accept `quality: xhigh` or `quality: max` written directly in the prompt. The low level is usually enough, the image generates faster (about fifteen seconds for a simple prompt) and costs much less (see the [pricing doc](https://ai.google.dev/gemini-api/docs/image-generation#best-practices) for details).
 
 In your prompt, you can provide:
 
 - **Image format**: if you want a square (1024x1024), portrait (1024\*1536), or landscape format (1536x1024), or a transparent background (or the model will choose by itself). For Google models, you can specify ratio directly in your prompt (e.g.: 1:1, 2:3, 4:3, 16:9, etc.)
 - **Image in prompt**: the image generation can rely on existing images (as inspiration or source to edit). Simply insert one or multiple images in your prompt (by selecting the corresponding blocks or putting them in the choosen context). Be aware that each input image will add input tokens cost.
-- **Image edition**: Gemini Nano banana models, GPT Image 1.5/2/2.5 and Grok Imagine allow direct image edition: just insert the image to edit in your prompt or context and ask for modifications. **Multi-turn image editing** is supported: in the Chat panel, once an image has been generated, you can switch to Edit image mode — all further prompts are then applied as modifications to the previous image; use `/exit-edit` to return to conversation mode. In Roam blocks, create a child block under an existing image and use the `Image generation` command to iteratively edit the image. Google Imagen-4 models don't support edit. For OpenAI models you can target the image edition to a specific part of an image by attaching a copy of the initial image with a transparent area (alpha channel) to indicate where the requested change should be made without altering the rest. The image used as a mask will only be recognized as such if you add the keyword `mask` in the markdown link to the image, e.g.: `![mask](url)`
+- **Image edition**: Gemini Nano banana models, GPT Image 2.6 and Grok Imagine allow direct image edition: just insert the image to edit in your prompt or context and ask for modifications. **Multi-turn image editing** is supported: in the Chat panel, once an image has been generated, you can switch to Edit image mode — all further prompts are then applied as modifications to the previous image; use `/exit-edit` to return to conversation mode. In Roam blocks, create a child block under an existing image and use the `Image generation` command to iteratively edit the image. Google Imagen-4 models don't support edit. For OpenAI models you can target the image edition to a specific part of an image by attaching a copy of the initial image with a transparent area (alpha channel) to indicate where the requested change should be made without altering the rest. The image used as a mask will only be recognized as such if you add the keyword `mask` in the markdown link to the image, e.g.: `![mask](url)`
 
 ### Use PDF and other files as input
 
@@ -504,3 +504,11 @@ With Live AI, you generally have control over what you decide to send or not to 
 1. [Get API Keys](https://github.com/fbgallet/roam-extension-live-ai-assistant/blob/main/docs/api-keys-and-pricing.md#get-api-keys)
 2. [Models pricing](https://github.com/fbgallet/roam-extension-live-ai-assistant/blob/main/docs/api-keys-and-pricing.md#main-models-pricing-per-million-tokens)
 3. [Ollama to run local models](https://github.com/fbgallet/roam-extension-live-ai-assistant/blob/main/docs/api-keys-and-pricing.md#using-ollama-to-run-local-models)
+
+## If you want to support my work
+
+If you want to encourage me to develop further and enhance Live AI extension, you can [buy me a coffee ☕ here](https://buymeacoffee.com/fbgallet) or [sponsor me on Github](https://github.com/sponsors/fbgallet). Thanks in advance for your support! 🙏
+
+For any question or suggestion, DM me on **X/Twitter** and follow me to be informed of updates and new extensions : [@fbgallet](https://x.com/fbgallet), or on Bluesky: [@fbgallet.bsky.social](https://bsky.app/profile/fbgallet.bsky.social)
+
+Please report any issue [here](https://github.com/fbgallet/roam-extension-live-ai-assistant/issues).

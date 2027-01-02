@@ -30,6 +30,7 @@ This is the Rust language implementation of [LangChain](https://github.com/langc
 - Embeddings
 
   - [x] [OpenAi](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/embedding_openai.rs)
+  - [x] [GreenPT semantic search](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/embedding_greenpt.rs)
   - [x] [Azure OpenAi](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/embedding_azure_open_ai.rs)
   - [x] [Ollama](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/embedding_ollama.rs)
   - [x] [Local FastEmbed](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/embedding_fastembed.rs)
@@ -98,7 +99,9 @@ This is the Rust language implementation of [LangChain](https://github.com/langc
   - [x] [Firecrawl web search and scrape](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/firecrawl.rs)
   - [x] [Keenable web search (no API key needed)](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/keenable_search.rs)
   - [x] [SpecStream web search with page passages](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/specstream_search.rs)
+  - [x] [TinyFish web search](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/tinyfish_search.rs)
   - [x] [SearchApi Google search](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/searchapi_search.rs)
+  - [x] [upAPI web search](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/upapi_search.rs)
   - [x] [Wolfram/Math](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/wolfram_tool.rs)
   - [x] Command line
   - [x] [Text2Speech](https://github.com/Abraxas-365/langchain-rust/blob/main/examples/speech2text_openai.rs)
@@ -389,8 +392,8 @@ async fn main() {
     //     .with_config(
     //         OpenAIConfig::default()
     //             .with_api_key("<your_key>"),
-    //     ).with_model(OpenAIModel::Gpt4oMini.to_string());
-    let open_ai = OpenAI::default().with_model(OpenAIModel::Gpt4oMini.to_string());
+    //     ).with_model(OpenAIModel::Gpt6Luna.to_string());
+    let open_ai = OpenAI::default().with_model(OpenAIModel::Gpt6Luna.to_string());
 
 
     //Once you've installed and initialized the LLM of your choice, we can try using it! Let's ask it what LangSmith is - this is something that wasn't present in the training data so it shouldn't have a very good response.

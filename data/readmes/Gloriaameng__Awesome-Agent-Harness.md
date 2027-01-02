@@ -418,6 +418,7 @@ Environment drift, task ambiguity and harness coupling can complicate attributio
 
 ### 6. Evaluation infrastructure
 
+- **[NeoMundi](https://github.com/neomundi-io/n8n-nodes-neomundi/blob/f6fb7e6b9d3621b271d114a2583435dce0dba342/examples/02_mission_passes.json)** — Project-authored n8n example that builds two mission manifests from fixed fixtures and compares corresponding steps, illustrated with a token-count change.
 - **[AgentCompass](https://arxiv.org/abs/2607.13705)** — Makes benchmark, harness, and environment explicit experimental units.
 - **[Harbor](https://github.com/harbor-framework/harbor)** — Runs interchangeable agents and models in containerized datasets with traces and parallel rollouts.
 - **[HAL](https://arxiv.org/abs/2510.11977)** — Supplies unified execution and leaderboard infrastructure for agent evaluation.
@@ -692,10 +693,4 @@ The reported Meta-Harness optimization loop uses candidate harness code, task ev
 - <u>AutoResearch Survey</u>†: **"What's Missing in Autonomous Research? A Systematization of Systems, Benchmarks, and Verification"**. *Ren et al.* 2026. [[Paper](https://www.researchgate.net/publication/406952713)]
 - <u>LLM Agents: A Survey</u>†: **"LLM Agents: A Survey"**. *Lee.* Preprints.org 2026. [[Paper](https://www.preprints.org/manuscript/202608.0265/v1)]
 - <u>The Agent Loop</u>†: **"The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents"**. *Lee and Park.* SSRN 2026. [[Paper](https://github.com/js-lee-AI/awesome-agent-loop-papers/blob/main/paper/the-agent-loop-survey.pdf)]
-- <u>Code as Agent Harness</u>†: **"Code as Agent Harness"**. *Ning et al.* arXiv 2026. [[Paper](https://arxiv.org/abs/2605.18747)]
-
-### Practitioner Reports & Industry Insights
-
-> Production deployment experiences from Stripe, OpenAI, Cursor, METR, and other frontier practitioners.
-
-- <u>Building Effective Agents</u>: **"Building Effective
+- <u>Code as Agent Harness</u>†: **"Co

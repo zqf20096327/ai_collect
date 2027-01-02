@@ -1,13 +1,9 @@
 <h1 align="center">Zenshi</h1>
 
-<p align="center">
-  Run a coding agent on your own machine across OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, and Ollama.<br/>
-  Pool multiple API keys with automatic 429/5xx failover, run parallel subagents or a multi-agent Swarm, and roll back workspace edits with a diff preview.<br/>
-  Use the desktop app on Windows, macOS, and Linux, or drive the same engine from the CLI, JSON-RPC 2.0, ACP, or TypeScript SDK.
-</p>
+<p align="center">A desktop coding agent for Windows, macOS and Linux.<br/>Open a project, choose a model, and review the changes before you keep them.</p>
 
 <p align="center">
-  <a href="https://github.com/Zenshi-dev/zenshi/releases/latest">Download desktop</a> ·
+  <a href="https://github.com/Zenshi-dev/zenshi/releases/latest">Download</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="https://github.com/Zenshi-dev/zenshi-plugins">Plugins</a> ·
@@ -15,116 +11,78 @@
 </p>
 
 <p align="center">
-  <a href="./docs/assets/shot-hero-workbench.png"><img src="./docs/assets/shot-hero-workbench.png" alt="Zenshi desktop workbench with chat canvas, model router, and sidebar" width="960"/></a>
+  <a href="./docs/assets/shot-hero-workbench.png"><img src="./docs/assets/shot-hero-workbench.png" alt="Zenshi with a project open, the conversation sidebar, and the model picker below an empty draft" width="960"/></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Zenshi-dev/zenshi/releases/latest"><img src="https://img.shields.io/github/v/release/Zenshi-dev/zenshi?style=flat-square&color=2563C9" alt="Latest release"/></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-2563C9?style=flat-square" alt="Apache-2.0 License"/></a>
-  <a href="https://github.com/Zenshi-dev/zenshi/stargazers"><img src="https://img.shields.io/github/stars/Zenshi-dev/zenshi?style=flat-square&color=111215" alt="GitHub stars"/></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-2563C9?style=flat-square" alt="Apache License 2.0"/></a>
 </p>
-
-**Download**: installers for Windows (`.exe` setup and portable), macOS (Apple Silicon `.dmg` and `.zip`), and Linux (`.AppImage` and `.deb`) are on [GitHub Releases](https://github.com/Zenshi-dev/zenshi/releases/latest). Every build bundles the compiled Rust `zenshi-native` binary and built-in streaming auto-updates. You do not need to build anything to use it.
-
-## Screenshots
-
-| Model console and reasoning controls | Multi-agent Swarm board |
-| --- | --- |
-| [![Model picker with Orchestrator, reasoning slider, and persistent reasoning toggle](./docs/assets/shot-model-picker-sakura.png)](./docs/assets/shot-model-picker-sakura.png) | [![Dark theme workbench showing the Swarm coordinator and live worker topology graph](./docs/assets/shot-swarm-board.png)](./docs/assets/shot-swarm-board.png) |
-| Pick a model or dual-model Orchestrator, adjust reasoning effort, or turn on persistent reasoning (`∞`). | Coordinate parallel workers on a shared board with a live topology graph and git worktree isolation. |
-
-<details>
-<summary>More screens: smart routing topology and plugin marketplace</summary>
-
-<br/>
-
-| Smart routing and failover pipeline | Plugin marketplace |
-| --- | --- |
-| [![Smart routing strategies, live route topology, and endpoint failover order](./docs/assets/shot-route-graph.png)](./docs/assets/shot-route-graph.png) | [![Plugin marketplace with verified badges, rankings, and local install](./docs/assets/shot-plugins-market.png)](./docs/assets/shot-plugins-market.png) |
-| Switch between `smart`, `orchestrator`, `sequential`, `round-robin`, `weighted`, and extra strategies. Inspect hops in a draggable chat HUD or reorder fallback nodes. | Browse official and community plugins sorted by trending, likes, or usage. Filter by verified status, load a local folder, or install from a Git URL. |
-
-</details>
-
-## What Zenshi does
-
-| Area | Details |
-| --- | --- |
-| Coding agent and memory | Runs on 4 core tools (`read`, `write`, `edit`, `bash`) with deterministic output budgets, live step folding during runs, steering and follow-up turn queues, and cross-session memory in `~/.zenshi/USER.md` and `.zenshi/MEMORY.md`. Background memory review picks your configured auxiliary model, falls back to a fast/free endpoint in your pool, or reuses the active model with reasoning turned off and capped output tokens, writing deduplicated entries with an audit log. |
-| Multi-provider router | Translates streaming requests across OpenAI Chat, OpenAI Responses, Anthropic Messages, and Gemini. Supports multiple API keys per provider with per-key cooldowns, automatic failover on 429 and 5xx responses, 5 core routing strategies plus expandable strategies, a draggable live route HUD, and streaming secret redaction. |
-| Swarm and subagents | Spawns isolated parallel subagents with per-worker model and reasoning effort settings, or runs a multi-agent Swarm with a shared message board, live topology graph, and git worktree isolation. |
-| File undo and OS sandbox | Revert to any earlier user turn with a preview of created, modified, and deleted files plus inline diffs. Choose whether to restore workspace files or rewind the conversation only, with the original prompt and attachments placed back in the composer. Bundled Rust (`crates/zenshi-native`) handles OS write confinement and warm `glob`, `grep`, and symbol indexing. |
-| Plugins, skills, and MCP | Extends the runtime through a versioned `apiVersion: "1.0"` SDK supporting `request:beforeSend`, `context:transform`, `turn:before`, `turn:after`, custom tools, and slash commands. Drop local `.ts` extensions into `.zenshi/extensions/` and run `/reload`, install signed `.lpkg` packages from the [plugin registry](https://github.com/Zenshi-dev/zenshi-plugins), connect MCP servers, or use the 16 built-in skills. |
-| Desktop tools and privacy | Includes a sandboxed preview browser, multi-tab code editor, persistent terminals, scheduled cron jobs, voice dictation, 30 languages, and Light / Sakura / Dark themes. Streamer mode masks API keys, emails, and IPs and blurs local file paths, filenames, and usernames until hovered. |
-| Footprint | Keeps the base system prompt under 1,000 tokens (checked in CI), runs around 237 MB idle working set across Electron processes, ships in a ~94 MB Windows installer, and applies ~210 KB sidecar hot-update deltas. See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for measurements and invariants. |
-
-## Supported providers and interfaces
-
-- **Model providers**: OpenAI, Anthropic, Google Gemini, DeepSeek, OpenRouter, Ollama, and any custom OpenAI-compatible or Anthropic-compatible endpoint.
-- **Desktop app**: Native installers for Windows, macOS, and Linux, with system-proxy-aware streaming auto-updates.
-- **CLI and programmatic modes**:
-  - `node packages/cli/dist/bin.js` (interactive terminal UI)
-  - `node packages/cli/dist/bin.js -p "Inspect src/index.ts"` (single-shot print mode)
-  - `node packages/cli/dist/bin.js --mode json -p "Summarize repo"` (NDJSON event stream)
-  - `node packages/cli/dist/bin.js --mode rpc` (JSON-RPC 2.0 stdio sidecar)
-  - `node packages/cli/dist/bin.js --mode acp` (Agent Client Protocol stdio adapter)
-  - `import { createAgentSession } from "@zenshi/cli"` (in-process TypeScript SDK)
 
 ## Quick start
 
-### Desktop app
+[Download the latest release](https://github.com/Zenshi-dev/zenshi/releases/latest). Choose the Windows x64 installer or portable build, the Apple Silicon disk image, or the Linux x64 AppImage or Debian package.
 
-Download the latest build from [GitHub Releases](https://github.com/Zenshi-dev/zenshi/releases/latest), add one or more provider API keys (or point to a local Ollama server), and open a project folder.
+1. Open **Settings → Models** and add a provider or connect to a local model server such as Ollama.
+2. Open a project folder. Pick a model and decide which actions should ask for approval.
+3. Start with a question you can check against the code. For example, *Where does this app save a draft? Show me the call sites and the test that covers reopening it.*
 
-### Build from source
+When the agent edits files, you can inspect the diff and revert to an earlier turn. The preview lets you choose whether to restore files along with the conversation.
 
-Requirements: Node.js 22+, pnpm 9+ (Rust 1.85+ only if you rebuild `crates/zenshi-native`).
+## Working across projects
 
-```bash
-pnpm install
-pnpm build
+Suppose you have the API and the client open in separate conversations. From the client conversation, right-click the API conversation and choose **Send message**. Ask which field holds the next page token. The API conversation can check its own project and reply in the same thread. You can also type `@` and use the send button beside a conversation without replacing your draft.
 
-# Run desktop workbench in dev mode
-pnpm --filter @zenshi/desktop dev
+- **Read-only messages** let the recipient inspect its project and reply. The sender receives the reply and delivery status. The other conversation’s transcript stays where it is.
+- **Tasks** require the recipient’s approval. Changes and commands require separate approval in that conversation. A delivery receipt only confirms delivery.
+- Right-click the current conversation and open **Session collaboration** to review the inbox, pause delivery, or change who can contact it. Incoming messages ask first by default. Cross-project messages always ask.
 
-# Build production Electron bundle
-pnpm --filter @zenshi/desktop build:electron
-```
+For a short parallel job inside one conversation, use **subagents**. For a team with a shared board and separate Git worktrees, use **Swarm**. The subagent panel follows the conversation you select unless you turn on the shared view in Appearance.
 
-On Windows PowerShell 5.1, use `pnpm.cmd` instead of `pnpm`.
+## Choosing a model
 
-## Repository layout
+Pin a single endpoint to a conversation, or choose a routing group if you want a fallback when a provider times out or rate-limits a request. Refreshing provider settings preserves an explicit selection. The model details show which endpoint answered.
 
-| Path | What it is |
+Zenshi supports OpenAI Chat and Responses, Anthropic Messages, Gemini, and compatible endpoints. You can keep several keys per provider. If an endpoint rejects persistent reasoning, automatic mode can continue with standard reasoning on the same endpoint before any output has been committed. The preference stays on for future requests.
+
+## Computer Use
+
+Enable **Computer Use** in Settings and review the applications you allow. The desktop indicator shows when Zenshi is observing, waiting for permission, or operating an app. The screen edge moves during input. Reduced motion keeps the border still.
+
+**Stop now** interrupts managed input and prevents further managed actions in that turn. Esc is shown when the shortcut is available. External scripts can keep running independently.
+
+Text entry uses the focused control or the platform’s Unicode input APIs. It leaves the clipboard alone. Support depends on the target app and accessibility permissions. On Linux, text entry requires X11, `wmctrl`, `xdotool`, and Python 3 with the GI bindings for AT-SPI.
+
+## Screenshots
+
+| Choose a model and reasoning effort | Follow a Swarm run |
 | --- | --- |
-| `packages/ai/` | Streaming IR, 4-protocol translators, multi-key smart router, failover, and secret masker |
-| `packages/session/` | Append-only JSONL session tree, branching (`forkAt`), and tool-boundary-safe compaction |
-| `packages/core/` | Core 4-tool agent loop, `<1K`-token prefix-stable prompt builder, and turn queues |
-| `packages/cli/` | 6-mode CLI, JSON-RPC and ACP servers, filesystem checkpoints, persistent memory, and embedded SDK |
-| `packages/desktop/` | Electron + React 19 + Tailwind v4 desktop app, Swarm board, route graph, browser, editor, and updater |
-| `packages/plugin-sdk/` | Versioned `apiVersion: "1.0"` public plugin SDK and mock test host |
-| `packages/plugin-host/` | Plugin loader, compatibility negotiation, signature verification, and quarantine |
-| `packages/skills/` | Progressive-disclosure skill loader, rule token budgeting, and lifecycle hooks |
-| `bundles/` | Optional modules: `mcp-client`, `sandbox`, `scheduler`, `search`, `swarm`, `ui-slop-linter`, `ui-playwright-audit` |
-| `crates/zenshi-native/` | Rust 2024 OS sandbox and warm file-search / symbol-outline worker |
-| `skills/` and `profiles/` | 16 built-in skills and declarative runtime profiles |
-| `docs/` | Architecture, plugin development, skills, routing, and release documentation |
+| [![Model picker in the Sakura theme](./docs/assets/shot-model-picker-sakura.png)](./docs/assets/shot-model-picker-sakura.png) | [![Swarm board showing the coordinator and workers](./docs/assets/shot-swarm-board.png)](./docs/assets/shot-swarm-board.png) |
+| Inspect routing and failover | Browse plugins |
+| [![Routing graph and the order of backup endpoints](./docs/assets/shot-route-graph.png)](./docs/assets/shot-route-graph.png) | [![Plugin marketplace and filters](./docs/assets/shot-plugins-market.png)](./docs/assets/shot-plugins-market.png) |
 
-## Tests
+## Extensions
 
-```bash
-pnpm check:all       # Brand hygiene, <1K token budget, workspace typecheck, and Vitest suites
-pnpm check:licenses  # Apache-2.0 dependency license check
+Browse **Plugins** in the app or [submit a plugin to the registry](https://github.com/Zenshi-dev/zenshi-plugins). You can pin an action next to the composer and right-click it to open its settings or hide its duplicate in the `+` menu. Review the source and permissions before installing third-party code.
+
+For project-specific tools, put a TypeScript extension in `.zenshi/extensions/` and run `/reload`. The [plugin guide](./docs/PLUGIN-DEVELOPMENT.md) covers draft actions, settings, session metadata, and request hooks. Zenshi also supports skills and MCP servers.
+
+## Build from source
+
+Use Node.js 22.12 or newer and pnpm 9 or newer. Rebuilding the native helper requires Rust 1.85 or newer.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm --filter @zenshi/desktop dev
 ```
+
+On Windows PowerShell, use `pnpm.cmd`. Run `pnpm build:native` to rebuild the native helper, `pnpm check:all` to run the workspace checks, and `pnpm --filter @zenshi/desktop build:electron` for a production desktop build.
+
+The CLI uses the same engine. Run `node packages/cli/dist/bin.js` for an interactive session, or pass `-p` for one request. The CLI also supports `--mode json`, `--mode rpc`, and `--mode acp`. TypeScript applications can import `createAgentSession` from `@zenshi/cli`.
 
 ## Documentation
 
-- [Architecture and package boundaries](./docs/ARCHITECTURE.md)
-- [Plugin development guide](./docs/PLUGIN-DEVELOPMENT.md)
-- [Skills and hooks guide](./docs/SKILLS-GUIDE.md)
-- [Smart routing and failover](./docs/SMART-ROUTING.md)
-- [Release and QA workflow](./docs/RELEASE-AND-QA-WORKFLOW.md)
-- [Contributing](./CONTRIBUTING.md) · [Third-party notices](./THIRD-PARTY-NOTICES.md)
+[Architecture](./docs/ARCHITECTURE.md) · [Routing and failover](./docs/SMART-ROUTING.md) · [Skills and hooks](./docs/SKILLS-GUIDE.md) · [Release checks](./docs/RELEASE-AND-QA-WORKFLOW.md) · [Contributing](./CONTRIBUTING.md) · [Third-party notices](./THIRD-PARTY-NOTICES.md)
 
-## License
-
-[Apache License, Version 2.0](./LICENSE). Copyright 2026 `koko <kokozenshii0308@gmail.com>`.
+[Apache License 2.0](./LICENSE). Copyright 2026 `koko <kokozenshii0308@gmail.com>`.

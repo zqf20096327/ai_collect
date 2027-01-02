@@ -54,8 +54,10 @@ Code-Graph-RAG parses a multi-language codebase with Tree-sitter, sharpened by c
 - **Messaging** — Find publishers and consumers across services, check for unmatched topics and trace a payload to the receiving handler with `cgr topics` and MCP.
 - **Deployment** — Trace configuration keys to code, check for missing definitions and compare service calls with Compose and Kubernetes network paths.
 - **Database Schema Tier** — Trace SQL and ORM reads and writes to columns, check migrations across services, and compare models with the current schema using `cgr schema`.
-- **Improved Indexing**: Enhanced handling of ignore files and project names for more accurate indexing.
-- **Enhanced Call Resolution**: Improved how calls are resolved across types, overloads, callbacks, receivers, and parents in Scala, C++, Rust, Dart, Java and Python.
+- **Language Binding**: Improved binding of calls across Rust, Go, TypeScript, C++, PHP, and Java, ensuring accurate and contextually relevant linking.
+- **Path Handling**: Enhanced handling of file paths, particularly on Windows, and improved compiler detection.
+- **Indexing Enhancements**: Improved indexing capabilities for JavaScript, TypeScript, and Go files, including single file indexing and string dispatcher reading.
+- **Monitoring and Diagnostics**: Added logging to identify crashed Linux test processes and report indexing progress to MCP clients.
 <!-- /SECTION:latest_news -->
 
 See [NEWS.md](NEWS.md) for the full history.
@@ -134,7 +136,7 @@ uv tool install "code-graph-rag[treesitter-full,ast-grep,semantic] @ git+https:/
 
 To upgrade an existing install, run `uv tool upgrade code-graph-rag` (with pipx, `pipx upgrade code-graph-rag`, or `pipx reinstall code-graph-rag` for a git install). [Upgrade](docs/getting-started/installation.md#upgrade) covers the other install methods.
 
-You also need Python 3.12+ and `ripgrep`. The graph lives in an embedded SQLite file by default, so there is no database server to run: no Docker and no `cmake`. Memgraph and Neo4j remain available as opt-in backends ([Graph Backends](docs/architecture/embedded-graph.md)). Full prerequisites, source installs, and environment setup are in the [Installation](docs/getting-started/installation.md) guide.
+You also need Python 3.12+. The graph lives in an embedded SQLite file by default, so there is no database server to run: no Docker and no `cmake`. Memgraph and Neo4j remain available as opt-in backends ([Graph Backends](docs/architecture/embedded-graph.md)). Full prerequisites, source installs, and environment setup are in the [Installation](docs/getting-started/installation.md) guide.
 
 > [!NOTE]
 > cgr requires its native extension, `cgr-graph-rs`, which ships for CPython 3.12 or newer on Linux (x86_64, aarch64), macOS and Windows x64, so it installs on those platforms only. Older system interpreters (Debian Bookworm ships 3.11) need the interpreter pinned explicitly; see [Installation](docs/getting-started/installation.md#older-system-interpreters) for the commands.

@@ -40,6 +40,8 @@ Run local AI models, chat with your documents, transcribe audio, and connect MCP
 | **[UplinkCrate (MCPHub)](https://github.com/hwdsl2/uplinkcrate)** | Provides MCP tools (filesystem, fetch, GitHub, search, databases) to AI clients | `3000` |
 | **[ParseCrate (Docling)](https://github.com/hwdsl2/parsecrate)** | Converts documents (PDF, DOCX, etc.) to structured text/Markdown | `5001` |
 
+See how [Linus Tech Tips used ScribeCrate](https://www.youtube.com/watch?v=zjON__Yeak0&t=169s) to build a self-hosted alternative to a $6,000/year meeting transcription service.
+
 ## Quick start
 
 **Requirements:**

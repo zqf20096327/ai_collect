@@ -1,91 +1,66 @@
-# Noobot
+<div align="center">
 
-Say goodbye to the 1-dollar hello-world era.
+<h1><img src="./docs/assets/noobot-banner.png" width="100%" alt="Noobot — AI agent workspace for Android, desktop and web" /></h1>
 
-**Cheap Money-Saving Self-hosted AI agent workspace for tool calling, multi-model routing, MCP, and multi-agent workflows.**
+**Say goodbye to the $1 Hello World.**
 
-[中文](./README.zh-CN.md) | English
+Noobot is an open-source, self-hosted workspace for general-purpose AI agents. Run it on your desktop, host it on your server, or run it directly on Android with Ubuntu built in.
 
-[![Release](https://img.shields.io/github/v/release/xiayu1987/noobot)](https://github.com/xiayu1987/noobot/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/xiayu1987/noobot/total)](https://github.com/xiayu1987/noobot/releases)
-[![Stars](https://img.shields.io/github/stars/xiayu1987/noobot?style=flat)](https://github.com/xiayu1987/noobot/stargazers)
+**Harness · Workflow · Long-running tasks · Transparent execution · Real-time monitoring**
+
+**[↓ Download](https://github.com/xiayu1987/noobot/releases/latest)** · [Android](#android) · [Packages](#get-noobot) · [Self-host](#quick-start) · [Docs](./docs/README.md) · [简体中文](./README.zh-CN.md)
+
+[![Release](https://img.shields.io/github/v/release/xiayu1987/noobot?labelColor=101d34&color=51f6cf)](https://github.com/xiayu1987/noobot/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/xiayu1987/noobot/total?labelColor=101d34&color=85baff)](https://github.com/xiayu1987/noobot/releases)
+[![Stars](https://img.shields.io/github/stars/xiayu1987/noobot?labelColor=101d34&color=51f6cf)](https://github.com/xiayu1987/noobot/stargazers)
 [![Quality Checks](https://github.com/xiayu1987/noobot/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/xiayu1987/noobot/actions/workflows/quality-checks.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-![Node](https://img.shields.io/badge/node-24.21.0_LTS-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-85baff?labelColor=101d34)](./LICENSE)
 
-[Windows installer](https://github.com/xiayu1987/noobot/releases/latest) (choose `Noobot.Setup.<version>.exe`) · [macOS package](https://github.com/xiayu1987/noobot/releases/latest) (choose `Noobot-<version>-mac.zip`) · [Configuration](./CONFIGURATION.md) · [Discussions](https://github.com/xiayu1987/noobot/discussions)
+</div>
 
-Noobot is an open-source Web and desktop AI agent application built with Node.js, Vue 3, and Electron. It provides isolated user workspaces, durable sessions, extensible tools, semantic workflows, and model-family routing across compatible model providers from one self-hosted deployment.
+Give Noobot a goal. It can edit files, run commands, and use the results to decide what to do next. For larger tasks, use Workflow to split the work across agents and Harness to plan and check the results against your requirements. Set a default model and choose a different one for skills that need it.
 
-Co-creators: Hyler · Epicur · gonglei · Z · Y · C
+<a id="demos"></a>
 
-## See Noobot in Action
-
-An English demo of a fictional portfolio analysis: Noobot verifies source data, chains four file tools, surfaces the live analysis flow, and publishes reusable report attachments.
+![](./docs/assets/rail-workspace.png)
 
 ![Noobot tool workflow analyzing a fictional stock portfolio](./docs/assets/noobot-tool-workflow-v2.gif)
 
-### Create 3D character animation with one prompt
+<a id="android"></a>
 
-Import a 3D character with basic motions and tell Noobot what you want it to do.
-You can create solo or multi-character scenes, make characters wave, walk, jump,
-and interact, then refine their movement, timing, and position in later messages.
-No animation code is required.
+![](./docs/assets/rail-android.png)
 
-![Noobot AI character animation demo](./docs/assets/noobot-character-animation.gif)
+<p align="center">
+  <img src="./docs/assets/noobot-android.gif" width="320" alt="Enable Ubuntu on Android, ask Noobot to create a one-page Word introduction to Noobot, then open the document on the phone." />
+  <img src="./docs/assets/noobot-android-environment.gif" width="320" alt="Switching execution environments and checking Ubuntu 24.04.5 LTS and aarch64 in the terminal." />
+</p>
 
-The recording below comes from a running Noobot system. It follows the complete
-creative experience: import and select a character, describe a scene in plain
-language, and watch it perform a continuous sequence of idle, wave, jump, walk,
-and finishing motions inside the conversation.
+<img src="./docs/assets/noobot-voxel.gif" width="100%" alt="The Noobot logo breaks into cubes and reassembles." />
 
-![Noobot generating and playing a character animation](./docs/assets/noobot-character-animation-runtime.gif)
-
-Each animation is saved as a work created in the current session. It remains
-available after a refresh and can be refined from any later message without
-scrolling back to where it was first created.
-
-To get started, open **Character**, import a model, select one or more characters
-from **More actions**, and describe the movement you want to see.
-
-<details>
-<summary>View the completed analysis</summary>
-
-![Noobot completed fictional portfolio analysis](./docs/assets/noobot-agent-workspace.png)
-
-</details>
-
-## Why Noobot
-
-- **Agent workspace:** multi-user workspace and session isolation with persistent attachments and execution history.
-- **Tools and skills:** file operations, native/script execution, browser automation, LibreOffice, FFmpeg, multimodal parsing/generation, services, and reusable skills.
-- **Model interoperability:** compatible model interfaces, provider/model-family routing, tool calling, streaming, and multimodal capability configuration.
-- **Multi-agent orchestration:** task delegation, semantic workflows, workflow plugins, and harness-based planning/guidance/review.
-- **MCP and connectors:** MCP servers plus database, terminal, email, and custom service connectors.
-- **AI character animation:** import 3D characters and use natural language to create, preview, and refine solo or multi-character animation.
-- **Web and desktop:** Vue 3 Web client and packaged Electron clients for Windows and macOS.
-- **Self-hosted operations:** one-command PM2 + Caddy deployment, runtime audit events, replay, sanitization, and bilingual UI/configuration.
+![](./docs/assets/rail-install.png)
 
 ## Get Noobot
 
-| Option                   | Download or command                                                                                             | Notes                                     |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Windows installer        | [Latest release](https://github.com/xiayu1987/noobot/releases/latest), then choose `Noobot.Setup.<version>.exe` | Recommended for Windows                   |
-| Windows packaged archive | [Latest release](https://github.com/xiayu1987/noobot/releases/latest), then choose `Noobot-<version>-win.zip`   | ZIP distribution without the setup wizard |
-| macOS packaged archive   | [Latest release](https://github.com/xiayu1987/noobot/releases/latest), then choose `Noobot-<version>-mac.zip`   | Packaged macOS desktop client             |
-| Self-hosted Web          | [`./start.sh`](#quick-start)                                                                                    | Linux or macOS server deployment          |
+Pick the file for your device under **Assets** in the [latest release](https://github.com/xiayu1987/noobot/releases/latest).
 
-### Opening the macOS app
+| Platform                | Package or command                                         | First step                                    |
+| ----------------------- | ---------------------------------------------------------- | --------------------------------------------- |
+| **Android 12+ · ARM64** | `Noobot-<version>-android-arm64.apk`                       | Install and configure your model on the phone |
+| **Windows**             | `Noobot.Setup.<version>.exe` or `Noobot-<version>-win.zip` | Run the installer or extract the ZIP          |
+| **macOS**               | `Noobot-<version>-mac.zip`                                 | [Open the app](#opening-the-macos-app)        |
+| **Web · Linux / macOS** | `./start.sh`                                               | [Deploy from source](#quick-start)            |
+
+**Android runs independently.** The release APK bundles Node.js and Ubuntu, so you don't need a separate Noobot server. Model requests still go to your configured provider. Choose Android, Termux, or Ubuntu for execution. ADB Shell and accessibility are optional. Grant accessibility by app and capability; visible text and approved screenshots may reach the model. [APK verification, builds, and permissions](./client/android/README.md)
+
+## Opening the macOS app
 
 The macOS release is not signed with an Apple Developer ID or notarized. After extracting the ZIP, move `Noobot.app` to Applications. If macOS blocks it, try opening it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**. See [Apple's Gatekeeper guidance](https://support.apple.com/en-us/102445).
 
-Alternatively, if you trust the downloaded release, remove the quarantine attribute from this app in Terminal, then open it again:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Noobot.app
-```
+![](./docs/assets/rail-develop.png)
 
 ## Quick Start
+
+For self-hosted Web only. Check the [requirements](#requirements), run the following commands, then open the [local workspace](http://127.0.0.1:10060).
 
 ```bash
 git clone https://github.com/xiayu1987/noobot.git
@@ -95,7 +70,8 @@ chmod +x start.sh
 ./start.sh
 ```
 
-Notes:
+<details>
+<summary>First-run setup, unattended installation, ports, and shutdown</summary>
 
 - `start.sh` runs the project launcher first (`scripts/project-launcher.mjs`).
 - If `service/config/global.config.json` does not exist, an interactive setup wizard will create it.
@@ -128,11 +104,28 @@ chmod +x stop-services.sh
 ./stop-services.sh
 ```
 
+</details>
+
 ## Requirements
 
 - Node.js `^24.21.0 || ^26.9.0` (Node.js 24 recommended; see root `package.json`)
 - npm `>=12.0.2 <13` (the repository pins npm 12.0.2)
 - Linux/macOS
+
+## Why Noobot
+
+- `MODEL` Choose models from multiple providers and override the default per skill. Noobot adapts requests to the model family and supports streaming, tool calls, and multimodal input.
+- `WORKSPACE` Keep each user’s workspace and sessions separate. Resume saved conversations with attachments and execution history intact.
+- `MEDIA` Analyze images, documents, audio, and video. Generate images and videos with compatible models.
+- `TOOLS` Work with files, run native or sandboxed scripts, automate browsers, and process documents and media with LibreOffice and FFmpeg. Save repeatable steps as skills.
+- `AGENTS` Delegate tasks to other agents, build semantic workflows with the Workflow plugin, and use Harness for planning, guidance, and review.
+- `MCP` Connect to MCP servers or use connectors for databases, terminals, email, and custom services.
+- `3D` Import animated GLB models with the [character plugin](./plugin/noobot-plugin-character/README.md). Direct one or more characters in plain language. Reopen the saved scene in the same conversation to adjust timing, movement, or camera angles.
+- `APPS` Use the Vue 3 web app, Electron clients for Windows and macOS, or run Noobot and Ubuntu directly on Android without a separate server.
+- `HOST` Deploy the Node.js backend and web app with PM2 and Caddy using `./start.sh`. Audit events, replay runs, and sanitize data. The interface and configuration support English and Chinese.
+
+<details>
+<summary>Developer guide · Dependencies, builds, model tests, CLI, packaging, and PM2</summary>
 
 ## Workspace Dependency Management
 
@@ -195,7 +188,11 @@ noobot -o json -p "hi"                              # text | json | stream-json
 - Exit codes: `0` done, `1` failed, `2` usage or protocol error, `3` interaction unavailable, `130` stopped.
 - The CLI runs its own runtime. While the service is running, the UI cannot stop or resume CLI-started turns.
 
-## Desktop Packaging
+## Client Packaging
+
+For Android, follow the [Android build guide](./client/android/README.md) for SDK prerequisites, runtime assets, and Full vs. Lite builds.
+
+### Desktop Packaging
 
 Install dependencies first from the repository root:
 
@@ -277,6 +274,18 @@ cd model-proxy && npm run pm2:stop
 cd model-proxy && npm run pm2:delete
 ```
 
+</details>
+
+![](./docs/assets/rail-community.png)
+
+## Community
+
+[Configuration](./CONFIGURATION.md) · [Contributing](./CONTRIBUTING.md) · [Discussions](https://github.com/xiayu1987/noobot/discussions) · [Security](./SECURITY.md)
+
+Co-creators: Hyler · Epicur · gonglei · Z · Y · C
+
 ## License
 
 [MIT](./LICENSE)
+
+<p align="center"><a href="#demos">↑ Back to demos</a> · <a href="#get-noobot">Get Noobot</a></p>

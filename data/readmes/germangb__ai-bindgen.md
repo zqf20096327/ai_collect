@@ -1,13 +1,23 @@
 > [!CAUTION]
-> This Rust crate is potentially dangerous and may cause harm to you or your computer. Run at you own risk.
+> This Rust crate is potentially dangerous and may cause harm to you or your computer. Run at your own risk.
 
-# ai bindgen
+# ai-bindgen
 
 This is a procedural macro that generates Rust code at compile-time using the OpenAI (or compatible) API. Simply add the dependency to your `Cargo.toml` and follow the example usage.
 
 ```toml
 [dependencies]
 ai-bindgen = { git = "https://github.com/germangb/ai-bindgen.git" }
+```
+
+## IDE (dis)integration
+
+IDE plugins such as [rust-analyzer](https://rust-analyzer.github.io/) on VSCodium (or VSCode) are able to analyze source code by compiling the workspace repeatedly, including doing macro expansions. This will rapidly burn through tokens.
+
+In this scenario, you want to **DISABLE THIS MACRO** by defining the `RUST_AI_BINDGEN_DISABLE` environment variable in the IDE. If you are using rust-analyzer on VScode, add this to your workspace settings:
+
+```
+"rust-analyzer.cargo.extraEnv": {"RUST_AI_BINDGEN_DISABLE": "1"}
 ```
 
 ## Example usage

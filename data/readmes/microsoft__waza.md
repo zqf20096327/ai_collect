@@ -1061,7 +1061,7 @@ Run an evaluation benchmark from a spec file.
 | `--suggest` | | Generate a Copilot suggestion report based on test outcomes (`mock` engine emits a deterministic fake report) |
 | `--tags <patterns>` | | Filter tasks by tags, using glob patterns (repeatable) |
 | `--model <name>` | | Override model (repeatable for multi-model comparison) |
-| `--recommend` | | Generate heuristic recommendation after multi-model run |
+| `--recommend` | | Generate heuristic recommendation after multi-model run; its score and consistency components use the [weighted score](site/src/content/docs/guides/graders.mdx#which-score-each-output-shows) |
 | `--judge-model <model>` | | Default model for prompt graders; explicit grader models take precedence |
 | `--session-log` | | Enable session event logging (NDJSON); write or close failures warn on stderr without changing the run's exit status |
 | `--session-dir <dir>` | | Directory for session log files (default: current directory) |
@@ -1205,6 +1205,11 @@ Compare results from multiple evaluation runs side by side — per-task score de
 | `--format <fmt>` | `-f` | Output format: `table` or `json` (default: `table`) |
 | `--release-policy <file>` | | Explicit fixed-design policy assessment; requires `--collection-dir` instead of historical result arguments |
 | `--collection-dir <dir>` | | New paired collection sidecars; missing/invalid/inconclusive selected evidence exits `1` |
+
+Scores are [weighted](site/src/content/docs/guides/graders.mdx#which-score-each-output-shows)
+when every file records weighted suite and task scores; if any file lacks them,
+as older results files do, all scores are unweighted. `--format json` reports
+the choice as `score_basis`.
 
 `gate` accepts the same explicit policy selection. Its ordinary regression,
 golden, task-set defaults and `0/1/2/3` exits remain unchanged. Without a
@@ -1865,9 +1870,4 @@ Local results refresh every 15 seconds or on demand; nonempty remote archives
 refresh on demand rather
 than being downloaded repeatedly. Current runs shows **saved-result event replay**,
 not live worker discovery or execution controls. Readiness, coverage, and revision
-metadata absent from the API remain explicitly unavailable. `--lab` cannot be
-combined with `--tcp`. An isolated synthetic UX demo remains at `/#/lab/demo`;
-API failures never substitute mock results. Cloud authentication, hosting, and
-execution are not implemented. See the [dashboard lab guide](site/src/content/docs/guides/dashboard-lab.mdx).
-Refreshes update mounted evidence after same-ID regrading and preserve cached
-re
+metadata 

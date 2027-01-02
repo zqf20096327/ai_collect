@@ -53,6 +53,7 @@ Browse the searchable online docs at [google-deepmind.github.io/gbench](https://
 - [Results](https://github.com/google-deepmind/gbench/blob/main/docs/results.md): output layout, result schemas, provenance, comparing two runs (`--compare`) and exit codes.
 - [Distributed runs](https://github.com/google-deepmind/gbench/blob/main/docs/distributed-gbench.md): splitting a sweep across nodes (`--shard`) and merging the results (`--merge`).
 - [Web UI (`gbench-web`)](https://github.com/google-deepmind/gbench/blob/main/docs/web-ui.md): local loopback web interface, job queue, live logs, and results explorer (plus [Cloud Run deployment](https://github.com/google-deepmind/gbench/blob/main/docs/cloud-run.md)).
+- [Terminal UI (`gbench-tui` / `gbt`)](https://github.com/google-deepmind/gbench/blob/main/docs/tui.md): optional keyboard-first terminal interface for configuring, queueing, and comparing runs.
 - [MCP server (`gbench-mcp`)](https://github.com/google-deepmind/gbench/blob/main/docs/mcp.md): read-only access to the benchmark catalog and local results for MCP clients.
 - [Deployment modes](https://github.com/google-deepmind/gbench/blob/main/docs/deployment.md): CLI, client-only CLI container (`deploy/Dockerfile.cli`), local `gbench-web` UI, and Cloud Run container deployment today; Kubernetes mode on the roadmap.
 
@@ -89,13 +90,15 @@ pip install transformers         # --remote-endpoint: prompt sizing (--tokenizer
 pip install vllm                 # local GPU serving, and remote real-dataset workloads (--campaign chat-like,
                                  # --dataset custom/hf); gBench never installs vllm/torch itself
 pip install "gbench[evals]"      # the eval suites' client, scorer and harness dependencies
+pip install "gbench[tui]"        # optional Textual terminal UI (gbench-tui / gbt)
 
 # Or install from source:
 git clone https://github.com/google-deepmind/gbench.git
 cd gbench && pip install -e ".[evals]"
+# Optional extras from source: ".[web]" (gbench-web), ".[tui]" (gbench-tui / gbt), ".[mcp]" (gbench-mcp)
 ```
 
-The [installation guide](https://github.com/google-deepmind/gbench/blob/main/docs/installation.md) covers cross-platform requirements (Linux, macOS, and Windows for client orchestration / `--remote-endpoint`; Linux for local vLLM GPU serving), conda, the optional installs per suite, and the test environment. On macOS, code-execution eval suites (`codeforces`, `cruxeval`, `humaneval_base`, `lcb`, `mbpp_base`, `scicode`) isolate model code through built-in Seatbelt (`/usr/bin/sandbox-exec`, nothing to install; see [toolchains.md](https://github.com/google-deepmind/gbench/blob/main/docs/evals/toolchains.md#macos-seatbelt)).
+The [installation guide](https://github.com/google-deepmind/gbench/blob/main/docs/installation.md) covers cross-platform requirements (Linux, macOS, and Windows for client orchestration / `--remote-endpoint`; Linux for local vLLM GPU serving), conda, the optional installs per suite, and the test environment. On macOS, code-execution eval suites (`codeforces`, `cruxeval`, `humaneval_base`, `lcb`, `mbpp_base`, `scicode`) and `acebench`'s BinOp evaluator isolate model code through built-in Seatbelt (`/usr/bin/sandbox-exec`, nothing to install; see [toolchains.md](https://github.com/google-deepmind/gbench/blob/main/docs/evals/toolchains.md#macos-seatbelt)).
 
 ---
 
@@ -179,7 +182,7 @@ gbench --quality-only --remote-endpoint http://127.0.0.1:8000/v1 --tokenizer goo
 
 ## Developer guide and contribution workflow
 
-1. Install development environment (in a test environment, see tests/README.md): `pip install -e ".[dev,evals,omnidocbench]" transformers` and `python -m nltk.downloader punkt punkt_tab`; the system tools the tests exercise are bubblewrap (on Linux; built-in Seatbelt on macOS), a Java runtime and Docker (the Unit Tests workflow runs on Linux, macOS and Windows)
+1. Install development environment (in a test environment, see tests/README.md): `pip install -e ".[dev,evals,omnidocbench]" transformers` and `python -m nltk.downloader punkt punkt_tab stopwords averaged_perceptron_tagger_eng`; the system tools the tests exercise are bubblewrap (on Linux; built-in Seatbelt on macOS), a Java runtime and Docker (the Unit Tests workflow runs on Linux, macOS and Windows)
 2. Run code style check: `ruff check gbench/`
 3. Run type checker: `mypy gbench/`
 4. Run unit test suite: `pytest tests/` (the Gemma 4 chat-template artifact check is not a unit test; it lives in `tools/template_checks/`, see its README)

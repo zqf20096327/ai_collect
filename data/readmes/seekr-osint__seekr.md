@@ -184,7 +184,7 @@ container is recreated). Tools → External tools shows which tools were found.
 
 ### Build from source
 
-You need Go 1.25+ and Node.js 20+.
+You need Go 1.26+ and Node.js 20+.
 
 ```bash
 make build      # builds web/ and then bin/seekr with the frontend embedded
@@ -708,6 +708,29 @@ We would love to hear what you think of seekr and where it could be better. For 
 feature requests, please [open an issue](https://github.com/seekr-osint/seekr/issues). For
 anything else, including legal questions, write to
 [seekr-osint@proton.me](mailto:seekr-osint@proton.me).
+
+## Support seekr
+
+seekr is free and open source. If it saves you time, you can support its development with a
+donation. It helps keep the site lists, lookups and integrations working.
+
+**Bitcoin (BTC)**
+
+```text
+bc1q979594fhlysmjvpw2p9v2yksrjpygd8l8rzr4j
+```
+
+**Monero (XMR)**
+
+```text
+85uxeeazJZ9YdmZSKJveuk3nmooF5DC2j4w12F83Qv1QAnvii9qGjUJhYLsWHVkJKsAni3d3gkgqJEi68tYEzzDrD6sSz3x
+```
+
+Please check that the address you paste matches the one shown here before you send anything,
+as crypto payments can't be reversed. Donations are voluntary and don't buy support or
+features.
+
+Can't donate? Starring the repo, reporting bugs and contributing help too.
 
 ## Legal disclaimer
 

@@ -531,7 +531,7 @@ Use these loaders to convert flat keys and HOCON paths into typed, validated set
 
 - Embeddings: provider configuration
   - Key: `EMBEDDING_MODEL` / `llm4s.embeddings.model` as `provider/model`
-  - Supported providers: `openai` (`llm4s-openai`), `voyage` (`llm4s-voyage`), `jina` (`llm4s-jina`), `cohere` (`llm4s-cohere`), `bedrock` (`llm4s-bedrock`), `ollama` (`llm4s-ollama`); each registered by its module
+  - Supported providers: `openai` (`llm4s-openai`), `voyage` (`llm4s-voyage`), `jina` (`llm4s-jina`), `cohere` (`llm4s-cohere`), `bedrock` (`llm4s-bedrock`), `mistral` (`llm4s-openai-compatible`), `ollama` (`llm4s-ollama`); each registered by its module
   - Type: `(String, EmbeddingProviderConfig)`
   - Loader: `Llm4sConfig.embeddings()`
   - Provider-specific keys:
@@ -540,6 +540,7 @@ Use these loaders to convert flat keys and HOCON paths into typed, validated set
     - **Voyage**: `VOYAGE_EMBEDDING_BASE_URL`, `VOYAGE_API_KEY`
     - **Jina**: `JINA_EMBEDDING_BASE_URL`, `JINA_API_KEY`
     - **Cohere**: `COHERE_EMBEDDING_BASE_URL`, `COHERE_API_KEY`
+    - **Mistral**: `MISTRAL_EMBEDDING_BASE_URL`, `MISTRAL_API_KEY`
     - **Ollama** (local): `OLLAMA_EMBEDDING_BASE_URL` (default: `http://localhost:11434`)
 
 - Provider API keys and endpoints
@@ -886,8 +887,4 @@ Our **Google Summer of Code (GSoC) 2025** contributors have actively documented 
 | **Anshuman Awasthi**        | [Anshuman&#39;s GSoC Journey](https://awesomegsoc.hashnode.dev/)                                                                                                                                                                         | Multimodal LLM Support    |
 | **Shubham Vishwakarma**     | [Cracking the Code: My GSoC 2025 Story](https://shubhams-gsoc-journey.hashnode.dev/cracking-the-code-my-gsoc-2025-story)                                                                                                                 | Tracing and Observability |
 
-> 💡 These blogs reflect first-hand experience in building real-world AI tools using Scala, and are great resources for future contributors and researchers alike.
-
-### 📚 Where Innovation Speaks: Articles by GSoC's Brightest
-
-###
+> 💡 These blogs reflect first-hand experience in building real-world AI tools using Scala, and are great resources for fu

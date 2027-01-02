@@ -35,6 +35,7 @@
   <a href="#四大核心功能">四大核心功能</a> ·
   <a href="#真实成本一小时约一块五">成本账单</a> ·
   <a href="#3-分钟安装与启动">3 分钟安装</a> ·
+  <a href="#windows-试用版">Windows 试用版</a> ·
   <a href="#个性化配置">语音人设与记忆</a> ·
   <a href="#架构与隐私">架构与隐私</a> ·
   <a href="#常见问题">FAQ</a>
@@ -70,7 +71,7 @@ OpenAI 推出的 [SkyDive](https://openai.com/index/meet-skydive/) 确实惊艳�
 | **跨 AI 协作** | 内置 **26 款 AI Agent 零模型直连转告**（Grok Bot、Codex、Claude、Cursor 等） | 未针对第三方 Agent 链路定制 |
 | **可控与透明度** | **源码完全公开**，支持自换快/慢脑模型、查看实时用量统计与修改安全规则 | 闭源黑盒 |
 | **综合聪明度** | 实话实说，目前综合聪明度大概做到官方六成，剩下的四成欢迎大家一起提 PR 补齐！ | 更强 |
-| **运行平台** | macOS 26+（Apple 芯片） | macOS 26+、Windows |
+| **运行平台** | macOS 26+（Apple 芯片），Windows 有[试用版](#windows-试用版) | macOS 26+、Windows |
 
 <sub>¹ ChatGPT Plus 与 Business Standard 仅提供每周 1 小时的限时试用（截至 2027 年 1 月 2 日）。² 按作者实际连续使用 17 分钟（约 590 次模型调用、148 万 token、实花 $0.057，2026 年 12 月价格）折算，以 OpenRouter 实际账单为准。官方信息核对日期：2026 年 12 月 31 日。</sub>
 
@@ -162,13 +163,13 @@ VoiceDive 采用「**本地零成本通道 + 快脑决策模型 + 慢脑多模�
 这几下 Agent 替不了你，得本人来：
 
 1. **允许三项权限**：`麦克风`、`录屏与系统录音`、`辅助功能`。录屏勾好以后，点窗口里的「重新打开」。
-2. **连接 OpenRouter**：点「在浏览器里连接」，登录并授权。已经有密钥的，点「我已经有密钥」直接粘贴。密钥只存进这台 Mac 的钥匙串，账户里要有一点余额。
+2. **连接 OpenRouter**：点「在浏览器里连接」，登录并授权。已经有密钥的，点「我已经有密钥」直接粘贴。密钥只存进这台 Mac 的钥匙串，账户里要有一点余额。想用别家的模型，看 [这里](#3-换成别家的模型)。
 
 ### 第三步：开口
 
 **按住 <kbd>Q</kbd>，点一下 <kbd>Space</kbd>，说话。** 说完了，喊一句 *「退下」*，或者再按一次 Q + 空格。
 
-> 需要 **Apple 芯片、macOS 26 或更高版本** 的 Mac。以后要更新，把第一步那句话再发一遍。
+> 需要 **Apple 芯片、macOS 26 或更高版本** 的 Mac。以后要更新，把第一步那句话再发一遍。用 Windows 的朋友，直接看下面的 [Windows 试用版](#windows-试用版)。
 
 <details>
 <summary><strong>手边没有 Agent？直接下载安装包</strong></summary>
@@ -200,6 +201,16 @@ open build/VoiceDive.app
 > 本地打包 `.dmg` 可运行 `scripts/package.sh --local`，签名公证详见 [开发文档](docs/development.md#签名和打包)。
 
 </details>
+
+### Windows 试用版
+
+好多人问 Windows 什么时候有。来了，先放一个试用版。用法和 Mac 版一样：按住 <kbd>Q</kbd>，点一下 <kbd>Space</kbd>，开口说话。
+
+1. 下载 **[VoiceDive-0.2.0-Windows-Setup.exe](https://github.com/KinGao294/voicedive/releases/download/windows-v0.2.0/VoiceDive-0.2.0-Windows-Setup.exe)**，194 MB，双击安装，不用管理员权限。
+2. **Windows 会拦一下，弹出「Windows 已保护你的电脑」。点「更多信息」，再点「仍要运行」，就能装了。** 安装包还没有签名证书，所以会这样。
+3. 照着窗口连上 OpenRouter，开口。
+
+需要 64 位的 Windows 11，或者 Windows 10（2004 及以上），电脑得有话筒。
 
 > [!NOTE]
 > VoiceDive 仍处于早期版本，它会真实地移动你的鼠标、打字和点击按钮。初次体验建议先在无关紧要的窗口里试试手。
@@ -262,7 +273,26 @@ VoiceDive 默认收到指令后回应 **「奴才遵旨」**，你可以通过�
 
 > 说话节奏也能口头调：觉得它抢话，说 *「别抢话」* 或 *「等我说完」*；嫌反应慢，说 *「反应快一点」*，它会自动调整 `停顿` 秒数（0.4–3.0 秒范围）。
 
-### 3. 自定义快脑 / 慢脑模型
+### 3. 换成别家的模型
+
+不折腾的话，这一节可以直接跳过。默认接的是 OpenRouter，它有专门做判断的小模型，点个按钮大概半秒，是目前最快的。
+
+但我知道有人手里已经有 DeepSeek、Kimi 的密钥，还有人就想让模型跑在自己电脑上，一个字都不往外发。那就点菜单栏图标 → **`模型配置…`** → **`添加配置`**，填三样东西：
+
+- **地址**：服务商给的接口地址，像 `https://api.deepseek.com/v1` 这种。右边有个「常用」，DeepSeek、通义千问、Kimi、智谱、硅基流动、OpenAI、Ollama、LM Studio 都在里面，点一下就填好了。
+- **模型**：照服务商文档里写的名字抄。
+- **密钥**：这家服务自己的密钥。跑在本机的模型不用填。
+
+填完先点 **`试一下`**。它会拿一块假屏幕让模型选个按钮，告诉你行不行、要几秒，屏幕上的真东西一个字都不会发出去。没问题就 **`保存并使用`**。存几套都可以，随时改、随时删、随时切回 OpenRouter。
+
+有几件事先说清楚：
+
+- **会慢一点**。别家没有专门做判断的小模型，只能让聊天模型来选，我自己试下来点个按钮要 1 到 3 秒。选个快的、不爱长篇思考的模型，差别很大。
+- **地址换成另一台服务器，密钥要重新填**。旧密钥不会跟着发过去。
+- **截图默认不发**。模型看得懂图片的话，可以在配置里打开。
+- **花了多少钱，以服务商的账单为准**。多数服务不报价，小窗里就只显示时长和 token。
+
+> 这个功能从 0.1.3 版开始有，最早是 [@TkkdyV3](https://github.com/TkkdyV3) 投的稿（[#9](https://github.com/KinGao294/voicedive/pull/9)），谢谢。
 
 想换用 OpenRouter 上的其他模型？直接在终端执行 `defaults write`：
 
@@ -291,7 +321,7 @@ defaults write dev.voicedive.app slowModel "模型"
 | 模块 / 用途 | 说明 / 默认配置 |
 | :--- | :--- |
 | **`Sources/DiveCore`** | 跨界面纯逻辑核心：固定口令（`Reflex`）、AI 转告（`Relay`）、红包定位（`RedPacket`）、安全闸门（`Gate`）、记忆纠错（`Notebook`）、`Q + Space` 防误触判定（`Chord`）、用量账本（`Usage`）、候选动作与断句，含完整单元测试 |
-| **`Sources/VoiceDive`** | macOS 原生应用：`Eyes`（看屏）、`Ear`（听音）、`Brain`（双脑路由）、`Hands`（操作）、`Mouth`（播报）、`Glow`（渐变蓝光圈）、`HUD`（液态玻璃小窗与实时计时）、`Welcome`（引导）、`Link`（OpenRouter 授权）、`Agent`（总控） |
+| **`Sources/VoiceDive`** | macOS 原生应用：`Eyes`（看屏）、`Ear`（听音）、`Brain`（双脑路由）、`Hands`（操作）、`Mouth`（播报）、`Glow`（渐变蓝光圈）、`HUD`（液态玻璃小窗与实时计时）、`Welcome`（引导）、`Link`（OpenRouter 授权）、`Models`（模型配置）、`Agent`（总控） |
 | **默认快脑** | `perplexity/guardian-1-decider`（备用：`nvidia/nemotron-3.5-decision-8b`、`cloudflare/clef-flash`、`subquadratic/subq-snap-1.3`） |
 | **默认慢脑** | `qwen/qwen3.8-flash` |
 
@@ -301,8 +331,8 @@ defaults write dev.voicedive.app slowModel "模型"
 
 | 数据去向 | 具体内容 |
 | :--- | :--- |
-| **绝对留在这台 Mac 上** | 麦克风录音、本机语音识别、本地 OCR 与屏幕流、TTS 语音播报、仅记录耗时与计数的日志（`~/Library/Logs/VoiceDive.log`）、每日数字用量统计（`~/Library/Application Support/VoiceDive/usage.json`）、OpenRouter 密钥（存 macOS 钥匙串） |
-| **仅非本地指令时发给 OpenRouter** | 识别出的文字与最近几轮对话、当前窗口按钮与文字（**包含聊天内容**，需要视觉定位时附当前窗口截图）、其他窗口标题、记忆文档内容 |
+| **绝对留在这台 Mac 上** | 麦克风录音、本机语音识别、本地 OCR 与屏幕流、TTS 语音播报、仅记录耗时与计数的日志（`~/Library/Logs/VoiceDive.log`）、每日数字用量统计（`~/Library/Application Support/VoiceDive/usage.json`）、模型配置与密钥（存 macOS 钥匙串） |
+| **仅非本地指令时发给你选的模型服务（默认 OpenRouter）** | 识别出的文字与最近几轮对话、当前窗口按钮与文字（**包含聊天内容**，需要视觉定位时附当前窗口截图）、其他窗口标题、记忆文档内容 |
 
 **硬编码本地安全规则（`Gate.swift`，模型无法绕过）：**
 - **密码区绝对禁区**：1Password、Bitwarden、Apple 密码、钥匙串访问、KeePassXC、LastPass、Dashlane、Enpass 及系统授权弹窗一律不读取、不上传、不操作；密码输入框禁止打字；记忆文档自动拒收包含密码/密钥/银行卡号等敏感词的条目。
@@ -381,6 +411,7 @@ defaults write dev.voicedive.app slowModel "模型"
 六成的东西已经放在这儿了，剩下的四成，欢迎大家一起来补完：
 
 - [ ] **苹果公证通过**（正式消除首次打开时的系统拦截提示）
+- [ ] **Windows 正式版**（[试用版](#windows-试用版)已经放出来了，等大家试完、修好）
 - [ ] **右键点击与拖拽操作支持**
 - [ ] **微信 / Electron 等无障碍树缺失应用的点击精准度提升**
 - [ ] **声纹 / 背景人声抗干扰与续航功耗优化**

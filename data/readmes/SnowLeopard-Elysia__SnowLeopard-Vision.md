@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/app-icon-144.png" alt="SnowLeopard Vision" width="80" height="80">
+  <img src="assets/slv-v27.SX71w65h_Z172g58.png" alt="SnowLeopard Vision" width="80" height="80">
 </p>
 
 <h1 align="center">雪豹视觉 · SnowLeopard Vision</h1>
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  面向 Windows 的本地 AI 影像与音频工具，支持图片超分、视频超分与补帧、音频转换和音轨替换。
+  面向 Windows 的本地 AI 影像与音频工具，支持图片与视频超分、补帧、马赛克优化、音频转换和音轨替换。
 </p>
 
 <p align="center">
@@ -21,29 +21,31 @@
   <a href="https://snowleopard-elysia.github.io/SnowLeopard-Vision/#workflow">使用流程</a>
 </p>
 
-## 下载 V2.6
+## 下载 V2.7
 
 | 内容 | 下载地址 |
 | --- | --- |
-| Windows 安装版 / 免安装版 | [夸克网盘](https://pan.quark.cn/s/361fabfa3840) · [百度网盘](https://pan.baidu.com/s/1nwuFWRNDRiFspM3G-RWmAw?pwd=depq) · [迅雷网盘](https://pan.xunlei.com/s/VP8g7VclPVAwQuPT5p-tIWYsA1?pwd=qiz6) |
-| 额外内容离线包 | [夸克网盘](https://pan.quark.cn/s/7379c2033706) |
-| 历史版本 | [夸克网盘](https://pan.quark.cn/s/a221d02a4c99) |
+| Windows 安装版 / 免安装版 | [夸克网盘](https://pan.quark.cn/s/651318caa8ea) · [百度网盘](https://pan.baidu.com/s/1tH8gOwpCReFshZwrHyfxcw?pwd=daq2) · [迅雷网盘](https://pan.xunlei.com/s/VPAEUs3Xe8vvuaseUVrm2iHjA1?pwd=jmsv) |
+| 额外内容离线包 | [下载离线包](https://pan.xunlei.com/s/VPAEex92ND5-MpCfEDDvyzSrA1?pwd=ksrc) |
+| 历史版本 | [查看历史版本](https://pan.quark.cn/s/5c9e76dfb5ce) |
 
-安装版可直接安装与卸载，免安装版解压后即可运行。两者任选其一。
+安装版与免安装版任选其一。覆盖升级前请关闭 SLV，安装时选择原目录即可保留已安装的额外组件。免安装版请完整解压后运行 `SnowLeopard Vision.exe`。
 
-如需离线安装组件，在「官网与下载」中找到对应组件，点击「本地安装」，直接选择下载的 ZIP 文件。
+SPAN 2× 和 4× 已内置。其他模型和运行环境可在「官网与下载」中按需下载。离线安装时，点击对应组件的「本地安装」，直接选择 ZIP 文件即可。
 
 <p align="center">
-  <img src="assets/readme-showcase-v24.png" alt="官网超分效果对比：左侧为原图，右侧为 Real-CUGAN 4 倍超分结果" width="960">
+  <img src="assets/readme-showcase-v24.png" alt="超分效果对比：左侧为原图，右侧为 Real-CUGAN 4 倍超分结果" width="960">
 </p>
 
-## V2.6 更新说明
+## V2.7 更新说明
 
-- **视频超分**：新增 NomosUni SPAN、FlashVSR+ Turbo 和 SeedVR2 3B 三款模型。
-- **硬件加速**：新增 NVIDIA TensorRT FP16 超分加速。
-- **组件管理**：支持在线下载模型和运行环境，也可以从本地安装离线包。
-- **界面与主题**：优化界面设计和动画效果，新增奶蛙主题。
-- **进度与稳定性**：优化处理进度反馈和覆盖安装体验，提升运行稳定性，修复部分已知问题。
+- **马赛克优化**：接入 Lada，可按显卡类型下载对应组件。
+- **实时预览**：处理时可对比原画、拖动分割线和定格画面。
+- **超分与补帧**：新增原生 SPAN 4×，按倍率自动选择 2× 或 4× 模型。RIFE 4、4.6 的整数倍补帧支持 TensorRT 加速。
+- **推理性能**：优化 Real-CUGAN Pro 全系列和 Anime4K，部分显卡的处理速度提升约两倍。并发推理提供默认、保守、稳定、激进四档，部分模型支持自适应分块。进度页显示实际生效的 Jobs 和 Tile 参数。
+- **批量队列**：运行时可追加任务、删除等待任务，或取消并跳过当前任务。追加任务沿用已应用的设置，任务完成后可自动打开成品文件夹。
+- **组件安装与稳定性**：内置 7-Zip，解决部分系统组件解压失败的问题。优化显存不足时的自动降档重试、断点续跑、色彩与格式转换，修复部分黑块、闪黑、彩噪及运行库加载异常。
+- **界面**：更新应用图标，优化界面细节，修复其他已知问题。
 
 ## 仓库说明
 

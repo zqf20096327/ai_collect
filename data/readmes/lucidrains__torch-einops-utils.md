@@ -145,3 +145,27 @@ with grad_scope(model, disable = 'encoder.*'):
 ```
 
 note: `Frozen` in the grad utilities is different, it deepcopies a module into a non-training snapshot
+
+## directed gradients
+
+exact forward, backward lets gradients escape saturation without drifting further in
+
+```python
+from torch_einops_utils import (
+    directed_clamp,
+    directed_straight_through,
+    directed_tanh,
+    directed_sigmoid
+)
+
+y = directed_clamp(x, -1., 1.)              # passes grad when escaping bounds, blocks pushing further out
+y = directed_clamp(x, 0., 1., eps = 1e-5)   # open-interval inset, safe against float rounding onto bounds
+y = directed_clamp(x, 0.)                   # one-sided (directed relu)
+
+# works for any projection / correction without explicit bounds
+y = directed_straight_through(x, projected)
+
+# smooth squashing with leak applied only when escaping saturation
+y = directed_tanh(x, leak = 0.01)
+y = directed_sigmoid(x, leak = 0.01)
+```

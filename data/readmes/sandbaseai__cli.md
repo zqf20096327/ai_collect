@@ -31,6 +31,8 @@
 
 [Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md) · [Choose a media model](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/media-selection.md) · [Build semantic search](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/semantic-search.md)
 
+**Free access** · [Find a free DeepSeek model](https://sandbaseai.github.io/cli/free-models/) and keep the `:free` suffix in its ID. For data APIs, [check which endpoints share your organization’s free quota](https://sandbaseai.github.io/cli/api-quota/).
+
 <details>
 <summary>Explore the catalog without installing the CLI</summary>
 
@@ -54,7 +56,7 @@ Local CLI and MCP setup requires **Node.js 20 or newer**. Check with `node --ver
 Connect your AI assistant to SandBase models and data APIs through the [Model Context Protocol](https://modelcontextprotocol.io). Search, work with social data, and generate media using one SandBase connection, without separate provider accounts.
 
 Building directly over HTTP instead of MCP? Start with the [SandBase API quickstart](https://www.sandbase.ai/docs/getting-started/quickstart)
-or compare the unified [LLM, image, and video API](https://blog.sandbase.ai/unified-ai-api-llm-image-video-2026/)
+or compare the unified [LLM, image, and video API](https://www.sandbase.ai/blog/unified-ai-api-llm-image-video-2026/)
 with specialized model gateways.
 
 ## Setup
@@ -72,6 +74,19 @@ npm install -g @sandbaseai/cli@latest
 sandbase --version
 ```
 
+<details>
+<summary>Windows PowerShell · Preview Codex setup without a global install</summary>
+
+The first run may download the CLI. This only prints commands, without signing in or editing your configuration.
+
+```powershell
+npx.cmd -y @sandbaseai/cli@latest catalog --client codex
+```
+
+If PowerShell blocks `npx.ps1`, use `npx.cmd`. [Check Node.js and installation permissions](https://sandbaseai.github.io/cli/windows/?client=codex#try)
+
+</details>
+
 If a mirror returns `E404` for the CLI archive and your network permits public npm access, retry the installation with `npm install -g --registry=https://registry.npmjs.org @sandbaseai/cli@latest`. This leaves your registry settings unchanged. Run `sandbase --version` to verify the install.
 
 Or install the official Homebrew formula on macOS or Linux:
@@ -81,12 +96,10 @@ brew install sandbaseai/tap/sandbaseai-cli
 sandbase --version
 ```
 
-With v0.3.30 or later, run `sandbase catalog` to browse clients by setup method. Preview the steps for Codex with `sandbase catalog --client codex`. Both commands work offline without changing your configuration.
-
-For older versions or scripts, use the JSON list.
+Run `sandbase catalog` to list clients by setup method. With v0.3.30 or later, preview MiniMax Code setup without signing in or changing your configuration. For older versions or scripts, use `sandbase catalog --json`.
 
 ```sh
-sandbase catalog --json
+sandbase catalog --client minimax-code
 ```
 
 **[Choose one client](https://sandbaseai.github.io/cli/#connect)** · Example for MiniMax Code
@@ -109,15 +122,7 @@ Homebrew can lag behind GitHub releases. Check `brew info sandbaseai/tap/sandbas
 
 [Check an API price without running it](https://sandbaseai.github.io/cli/#inspect) or [browse the offline catalog without a key](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md).
 
-To verify v0.3.45 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.
-
-```sh
-V=0.3.45
-curl -fL -O "https://github.com/sandbaseai/cli/releases/download/v$V/sandbaseai-cli-$V.tgz"
-openssl dgst -sha256 "sandbaseai-cli-$V.tgz"   # compare against the checksum on the release page
-```
-
-Only after the digest matches, run `npm install -g "./sandbaseai-cli-$V.tgz"` and check `sandbase --version`.
+[Download and verify the CLI archive](https://sandbaseai.github.io/cli/#verify-archive) on macOS or Linux. The guide checks the SHA-256 digest before installation. To pin a different version, use the archive and `SHA256SUMS` from the [same GitHub release](https://github.com/sandbaseai/cli/releases). Run `sandbase --version` after installation.
 
 <p align="center">
   <a href="https://static.sandbase.ai/blog/screenshots/sandbase-cli-mcp-bridge-25-ai-clients/catalog-audit-5eea5978a1ed.webp"><img src="https://static.sandbase.ai/blog/screenshots/sandbase-cli-mcp-bridge-25-ai-clients/catalog-audit-5eea5978a1ed.webp" alt="Read-only SandBase CLI catalog audit showing 26 client targets" width="49%"></a>
@@ -146,9 +151,9 @@ any example in this file.
 
 Visit the [official SandBase CLI project page](https://sandbaseai.github.io/cli/) for a compact overview.
 For a security-focused walkthrough of client detection, MCP tools, and rollback,
-read the [25-client SandBase CLI setup guide](https://blog.sandbase.ai/sandbase-cli-mcp-bridge-25-ai-clients/).
+read the [25-client SandBase CLI setup guide](https://www.sandbase.ai/blog/sandbase-cli-mcp-bridge-25-ai-clients/).
 AI agents and automated installers can use the concise
-[`llms-install.md`](./llms-install.md) instructions.
+[`llms-install.md`](https://github.com/sandbaseai/cli/blob/main/llms-install.md) instructions.
 
 ## SandBase Open-Source Stack
 
@@ -333,19 +338,21 @@ sandbase inspect sandbase_twitter_web_search_timeline
 
 Discovery and inspection do not start billable work. Review the inputs and current price before using `sandbase run`. Upgrade through the same method you installed with: npm users can repeat the [npm install command](#setup); Homebrew users run `brew update`, then `brew upgrade sandbaseai/tap/sandbaseai-cli`. Avoid mixing both installation methods. [Still seeing an older version after upgrading?](https://sandbaseai.github.io/cli/#upgrade)
 
-After upgrading, run `sandbase setup` and `sandbase doctor --client <client-id>`, then restart your AI client or open a new session. Complete any requested sign-in in your browser. Without a local AI client, obtain an [API key](https://www.sandbase.ai/console/keys), supply it as `SANDBASE_API_KEY`, and use terminal commands directly. Keep the run ID for async work and resume with `sandbase runs get -r <run_id> -w` instead of submitting it again.
+After upgrading, run `sandbase setup` and check your client (for Codex, use `sandbase doctor --client codex`), then restart your AI client or open a new session. Complete any requested sign-in in your browser. Without a local AI client, obtain an [API key](https://www.sandbase.ai/console/keys), supply it as `SANDBASE_API_KEY`, and use terminal commands directly. Keep the run ID for async work and resume with `sandbase runs get -r <run_id> -w` instead of submitting it again.
 
 ## Commands
 
 ### CLI Commands
 
-```sh
-sandbase connect [--client <name>]    # Authorize + configure
-sandbase setup                        # After upgrading: refresh the local bridge + Skill, test connectivity
-sandbase doctor [--client <name>]     # Local checks plus one real round trip to SandBase
-sandbase unregister [--client <name>] # Remove configuration
-sandbase catalog --json               # List all supported clients
-```
+Run one command at a time. Replace `codex` with your client ID from the catalog.
+
+| Task | Command |
+| --- | --- |
+| List all supported clients | `sandbase catalog --json` |
+| Authorize + configure | `sandbase connect --client codex` |
+| Check local settings and connectivity to SandBase | `sandbase doctor --client codex` |
+| After upgrading: refresh the local bridge + Skill, test connectivity | `sandbase setup` |
+| Disconnect only if you want to remove the SandBase entry | `sandbase unregister --client codex` |
 
 ### Agent Commands (shell transport, same capabilities as the MCP tools)
 
@@ -364,7 +371,7 @@ Use `-t` to filter by `api`, `llm`, `multimodal`, `embedding` or `service`.
 
 #### How many free data API calls are left today?
 
-[Check API eligibility, remaining calls and reset time](https://sandbaseai.github.io/cli/api-quota/)
+[Check API eligibility, remaining calls and reset time](https://sandbaseai.github.io/cli/api-quota/) · [Troubleshoot data API HTTP 503 errors](https://sandbaseai.github.io/cli/api-quota/#http-503)
 
 Run `sandbase balance` to see remaining calls and reset time (v0.3.24 or later). [Browse APIs with a shared allowance](https://sandbaseai.github.io/cli/catalog/#filters=q=free+API).
 
@@ -436,7 +443,7 @@ discover → inspect → run
 - **Restricted file permissions** — Credentials stored with `0600`
 - **Ownership-aware updates** — Existing JSONC comments and user-managed MCP entries are preserved
 - **Exact rollback** — On failure or `unregister`, only configuration owned by SandBase is removed
-- **Revoke anytime** — One click in the [SandBase Dashboard](https://sandbase.ai/console/keys)
+- **Revoke anytime** — One click in the [SandBase Dashboard](https://www.sandbase.ai/console/keys)
 
 ---
 
@@ -453,10 +460,10 @@ If SandBase saves you setup time, [star the repository](https://github.com/sandb
 - [SandBase Platform](https://sandbase.ai)
 - [Documentation](https://www.sandbase.ai/docs/)
 - [CLI setup guide](https://www.sandbase.ai/docs/setup/)
-- CLI deep dive: [English](https://blog.sandbase.ai/sandbase-cli-mcp-bridge-25-ai-clients/) · [中文](https://blog.sandbase.ai/zh-CN/sandbase-cli-mcp-bridge-25-ai-clients/)
+- CLI deep dive: [English](https://www.sandbase.ai/blog/sandbase-cli-mcp-bridge-25-ai-clients/) · [中文](https://www.sandbase.ai/blog/zh-CN/sandbase-cli-mcp-bridge-25-ai-clients/)
 - Client guides: [Claude Code](https://www.sandbase.ai/guides/mcp-claude) · [Codex](https://www.sandbase.ai/guides/mcp-codex) · [Cursor](https://www.sandbase.ai/guides/mcp-cursor)
 - [npm Package](https://www.npmjs.com/package/@sandbaseai/cli)
-- [Dashboard](https://sandbase.ai/console)
+- [Dashboard](https://www.sandbase.ai/console)
 
 ## Adding a client
 

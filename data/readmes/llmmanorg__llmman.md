@@ -115,6 +115,10 @@ cargo install llmman    # build from source; needs Go 1.27.3+ (and LLVM on Windo
 
 **Upgrading:** an upgrade leaves a running daemon alone; it keeps its build
 until it is restarted, on reboot or by you, and the CLI works with any version.
+See [The background server](docs/server.md) for how to check, stop, restart and
+upgrade it.
+
+[Uninstall llmman](docs/uninstall.md) to remove the program and optionally its models.
 
 **Android** (the web UI over an on-device daemon, see [docs/android.md](docs/android.md)):
 `llmman-aarch64-linux-android.apk` from the [latest release](https://github.com/llmmanorg/llmman/releases/latest).
@@ -380,7 +384,7 @@ One endpoint on `127.0.0.1:17434` that speaks Ollama, OpenAI, Anthropic and Gemi
 |-----|-----------|
 | Ollama | `/api/chat`, `/api/generate`, `/api/embed`, `/api/tags`, `/api/ps`, `/api/pull`, `/api/push`, `/api/create`, ... |
 | OpenAI | `/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`, `/v1/models`, `/v1/responses`, `/v1/audio/transcriptions` |
-| Anthropic | `/v1/messages` |
+| Anthropic | `/v1/messages`, `/v1/messages/count_tokens` |
 | Gemini | `/v1beta/models/{model}:generateContent`, `/v1beta/models/{model}:streamGenerateContent`, `/v1beta/models/{model}:countTokens` |
 
 So any existing client works unchanged:
@@ -693,6 +697,7 @@ The modules, the extension points and how to add a dialect or a wire are in
 | | |
 |---|---|
 | [docs/troubleshooting.md](docs/troubleshooting.md) | When the first run goes wrong: symptoms, causes and fixes |
+| [docs/uninstall.md](docs/uninstall.md) | Free disk space or uninstall llmman and optionally remove its models |
 | [docs/commands.md](docs/commands.md) | Every subcommand, one line each |
 | [docs/api.md](docs/api.md) | Every HTTP endpoint, and per-API notes |
 | [Python examples](examples/python/) | Chat, streaming, tool calls and embeddings with the OpenAI client |
@@ -703,8 +708,11 @@ The modules, the extension points and how to add a dialect or a wire are in
 | [docs/wsl.md](docs/wsl.md) | Run llmman on Windows with WSL2 and an NVIDIA GPU |
 | [docs/compose.md](docs/compose.md) | Compose deployment behind a gateway, with persistent model storage |
 | [docs/kubernetes.md](docs/kubernetes.md) | The CSI driver that mounts ModelPack models into pods, and its Helm chart |
+| [docs/air-gapped.md](docs/air-gapped.md) | Running llmman on a machine with no internet |
 | [docs/configuration.md](docs/configuration.md) | `llmman.conf`, `llmman config`, registry mirrors, environment variables, store layout |
+| [docs/server.md](docs/server.md) | The background server: checking its version, stopping, restarting, upgrading and logs |
 | [docs/providers.md](docs/providers.md) | Hosted providers, API keys, and which integrations can use them |
+| [docs/editors/vscode.md](docs/editors/vscode.md) | Pointing VS Code's own chat and agent at `llmman serve` |
 | [docs/sandbox.md](docs/sandbox.md) | `launch --sandbox`: what each sandbox shares and how it reaches the daemon |
 | [docs/optimizers.md](docs/optimizers.md) | `launch --optimizer`: what `none`, `tk`, `cvmn` and `hdrm` do, what `tk` filters, and their limits |
 | [docs/verification.md](docs/verification.md) | Signing models and pull-time trust policy |

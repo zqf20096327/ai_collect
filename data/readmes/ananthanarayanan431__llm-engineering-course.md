@@ -88,7 +88,7 @@ Combine extras like this: `uv sync --extra agents --extra eval`.
 | [02](02-RAG-Applications) | **RAG Applications** | Chat with PDFs, websites and YouTube; summarization; chatbots; a full RAG app |
 | [03](03-Advanced-RAG) | **Advanced RAG** | LlamaIndex, self-query, parent-document, hybrid, compression, HyDE, RAG Fusion, **reranking and citations** |
 | [04](04-Model-Providers) | **Model Providers** | Gemini and Gemma, **any provider incl. Claude**, **streaming and cost**, **local models with Ollama**, **multimodal** |
-| [05](05-Agents) | **Agents** | ReAct, CrewAI, Mixture of Agents, **LangGraph**, **`create_agent` and middleware**, **memory**, **MCP**, **agentic RAG**, **multi-agent** |
+| [05](05-Agents) | **Agents** | ReAct, CrewAI, Mixture of Agents, **LangGraph**, **`create_agent` and middleware**, **memory**, **MCP**, **agentic RAG**, **multi-agent**, **Deep Agents** |
 | [06](06-Evaluation) | **Evaluation and Safety** | RAGAS, DeepEval, **tracing and observability**, **agent evals in CI**, **guardrails and prompt-injection defense** |
 | [07](07-Fine-Tuning) | **Fine-Tuning** | OpenAI fine-tuning, LoRA/QLoRA on Llama 2, Mistral and Gemma |
 | [08](08-Deployment-and-UI) | **Deployment and UI** | FastAPI, Mesop, Streamlit, and a **capstone research assistant** (streaming API + UI, Docker) |
@@ -106,7 +106,7 @@ Topics in **bold** are covered by the newer LangChain 1.x projects.
 
 **04 · Model Providers:** [Gemini](04-Model-Providers/01-Google-Gemini) · [Gemma](04-Model-Providers/02-Google-Gemma) · [Any Provider, Streaming & Cost](04-Model-Providers/03-Any-Provider-Streaming-and-Cost) · [Local Models with Ollama](04-Model-Providers/04-Local-Models-with-Ollama) · [Multimodal](04-Model-Providers/05-Multimodal-Vision-and-Documents)
 
-**05 · Agents:** [ReAct](05-Agents/01-ReAct-Agent) · [Code Interpreter](05-Agents/02-Code-Interpreter-Agent) · [PandasAI](05-Agents/03-PandasAI-Data-Analysis) · [CrewAI](05-Agents/04-CrewAI-Trip-Planner) · [Mixture of Agents](05-Agents/05-Mixture-of-Agents) · [LangGraph Fundamentals](05-Agents/06-LangGraph-Fundamentals) · [Agents & Middleware](05-Agents/07-LangChain-Agents-and-Middleware) · [Agent Memory](05-Agents/08-Agent-Memory) · [MCP Server & Client](05-Agents/09-MCP-Server-and-Client) · [Agentic RAG](05-Agents/10-Agentic-RAG) · [Multi-Agent Supervisor](05-Agents/11-Multi-Agent-Supervisor)
+**05 · Agents:** [ReAct](05-Agents/01-ReAct-Agent) · [Code Interpreter](05-Agents/02-Code-Interpreter-Agent) · [PandasAI](05-Agents/03-PandasAI-Data-Analysis) · [CrewAI](05-Agents/04-CrewAI-Trip-Planner) · [Mixture of Agents](05-Agents/05-Mixture-of-Agents) · [LangGraph Fundamentals](05-Agents/06-LangGraph-Fundamentals) · [Agents & Middleware](05-Agents/07-LangChain-Agents-and-Middleware) · [Agent Memory](05-Agents/08-Agent-Memory) · [MCP Server & Client](05-Agents/09-MCP-Server-and-Client) · [Agentic RAG](05-Agents/10-Agentic-RAG) · [Multi-Agent Supervisor](05-Agents/11-Multi-Agent-Supervisor) · [Deep Agents](05-Agents/12-Deep-Agents)
 
 **06 · Evaluation:** [RAGAS](06-Evaluation/01-RAGAS) · [DeepEval](06-Evaluation/02-DeepEval) · [Tracing & Observability](06-Evaluation/03-Tracing-and-Observability) · [Agent Evals](06-Evaluation/04-Agent-Evals) · [Guardrails & Security](06-Evaluation/05-Guardrails-and-Security)
 

@@ -365,13 +365,16 @@ Suggestions welcome: open a discussion, issue or pull request.
 ### Foundation Models
 * [Cross-Domain Foundation Model Adaptation: Pioneering Computer Vision Models for Geophysical Data Analysis](https://github.com/programmerzxg/cross-domain-foundation-model-adaptation) -> some of code to come
 	* [paper](https://arxiv.org/pdf/2408.12396)
-* [Seismic Foundation Model](https://github.com/shenghanlin/SeismicFoundationModel) -> "a new generation deep learning model in geophysics"
 * [Geological Everything Model](https://arxiv.org/abs/2507.00419) -> Geological Everything Model 3D: A Physics-informed Promptable Foundation Model for Unified and Zero-Shot Subsurface Understanding
   * [Paper Implementation Repo](https://github.com/RichardScottOZ/GEM-Paper)
-* [SeismicFoundationModel-01-2025](https://github.com/julaborde/SeismicFoundationModel-01-2025) -> development of a multimodal AI model combining seismic waveforms and geophysical images, based on two foundation models: Seismic Foundation Model (SFM) and SeisLM
+* [GeoNemo Toolkit](https://github.com/NVIDIA/geonemo) -> Turns general-purpose AI agents into Geospatial Agents
+* [geonemo pack prithvi](https://github.com/mashrekur/geonemo-pack-prithvi) -> Adapting Prithvi to GeoNemo
+  * [zenodo](https://zenodo.org/records/25849618)
+  * [paper](https://zenodo.org/records/25849618)
 * [NCS-Model](https://github.com/NorskRegnesentral/NCS_models) -> The NCS-Model: A seismic foundation model trained on the Norwegian repository of public data
   * [model](https://huggingface.co/NorskRegnesentralSTI)
   * [paper](https://arxiv.org/abs/2603.23211)
+* [SeismicFoundationModel-01-2025](https://github.com/julaborde/SeismicFoundationModel-01-2025) -> development of a multimodal AI model combining seismic waveforms and geophysical images, based on two foundation models: Seismic Foundation Model (SFM) and SeisLM
 * [Transparent Earth](https://github.com/lanl/transparent-earth) -> 
   * [weights](https://huggingface.co/omalled/transparent-earth-weights)
   * [Data](https://huggingface.co/datasets/omalled/transparent-earth-data)
@@ -1169,6 +1172,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 * [DLR EnMAP Hyperspectral Satellite Mission (30m VNIR-SWIR)](https://www.enmap.org/) -> remote sensing (TIF)
 * [EarthChem Portal / GEOROC / PetDB Global Geochemistry](https://portal.earthchem.org) -> geochemistry (REST_API)
 * [EarthScope / IRIS EMC 3D Earth Model Catalog](https://data.earthscope.org/app/products/portal/emc_model_catalog.html) -> 3d models, geophysics
-* [Element 84 Earth Search STAC API (Sentinel-2 / Landsat / Copernicus DEM)](https://earth-search.aws.element84.com/v1) -> remote sensing (STAC_API)
-* [FABDEM (Forest And Buildings removed Copernicus 30m DEM)](https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn) -> topography (COG)
-* [GEBCO Global Ba
+* [Element 84 Earth Search STAC API (Sentinel-2 / Landsat / Copernicus DEM)](https://earth-search.aws.element84.com/v1) -> remote sen

@@ -5,7 +5,7 @@ PostgreSQL, Pydantic, and JWT authentication. Every transaction query is scoped
 to the authenticated user, preventing users from viewing or changing another
 user's data.
 
-## Feature
+## Features
 
 - User registration with Argon2 password hashing
 - OAuth2-compatible login with expiring JWT access tokens

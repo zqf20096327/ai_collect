@@ -4,7 +4,7 @@
 
 <h1 align="center">Termexo</h1>
 
-<p align="center"><strong>Your private AI engineering team.</strong></p>
+<p align="center"><strong>One AI operates your other coding agents.</strong></p>
 
 <p align="center">
   <strong>English</strong> · <a href="./README.cn.md">简体中文</a>
@@ -17,8 +17,6 @@
   <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-0078D4?logo=windows">
   <img alt="macOS" src="https://img.shields.io/badge/platform-macOS-222222?logo=apple">
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black">
-  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white">
-  <img alt="Angular 22" src="https://img.shields.io/badge/Angular-22-DD0031?logo=angular">
 </p>
 
 <p align="center">
@@ -30,15 +28,23 @@
   <a href="./CONTRIBUTING.md">Contribute</a>
 </p>
 
-One developer, multiple AI agents, shipping continuously from anywhere. Let Claude Code implement a change while Codex reviews the diff beside it. Termexo gives each agent a terminal in your project. Read its output, answer a question, open the **Global AI Work Center (`Ctrl+Shift+K`)** to jump straight to whichever agent needs you, capture cross-agent project memory, or use local MCP to ask one agent to give another a task. The workbench supports Claude Code, Codex CLI, OpenCode, Pi Agent, Grok Build, Antigravity, Kimi Code CLI, and Amp CLI.
+Termexo is a local-first workbench for Claude Code, Codex, OpenCode, Pi Agent, Grok Build, Antigravity, Kimi Code CLI, and Amp CLI on Windows, macOS, and Linux. Each agent gets a terminal in your project; you see who is waiting for you, answer from your phone, and let one agent hand work to another through a local MCP server.
 
-**Explore v0.31.0 with QuickMark.** [Watch the QuickMark interactive tour & 1080p walkthrough](https://www.termexo.com/quickmark.html) or [run the zero-dependency QuickMark repo locally](./examples/quickmark/) to see Global Work Center, Project Memory, Mobile Host Queue, GitHub Issue Delivery, and Portable Workflows working together.
+```sh
+npx termexo@latest
+```
 
-**Would you trust two reports that both say 37?** [Find the two missing orders in your browser](https://www.termexo.com/order-audit.html?lang=en) or [run the checks in two terminals](./examples/order-audit/). See how to answer the agent from your phone in this [44-second walkthrough](https://www.termexo.com/#orders).
+No Termexo account. No cloud workspace. Your projects, terminals, and session history stay on your machine — [how Termexo handles your data](./docs/privacy.md).
+
+One developer, multiple AI agents, shipping continuously from anywhere. Let Claude Code implement a change while Codex reviews the diff beside it. Read its output, answer a question, open the **Global AI Work Center (`Ctrl+Shift+K`)** to jump straight to whichever agent needs you, capture cross-agent project memory, or use local MCP to ask one agent to give another a task.
 
 [![Switch between coding agent terminals in a Termexo workspace. Select to watch the tour.](website/assets/workspace-tour.webp)](https://www.termexo.com/#workbench-demo)
 
 *The 16-second workbench tour follows Claude Code and Codex in a split workspace. On the homepage you can also select a close-up of the handoff or watch the floating HUD in action.*
+
+**Explore v0.31.1 with QuickMark.** [Watch the QuickMark interactive tour & 1080p walkthrough](https://www.termexo.com/quickmark.html) or [run the zero-dependency QuickMark repo locally](./examples/quickmark/) to see Global Work Center, Project Memory, Mobile Host Queue, GitHub Issue Delivery, and Portable Workflows working together.
+
+**Would you trust two reports that both say 37?** [Find the two missing orders in your browser](https://www.termexo.com/order-audit.html?lang=en) or [run the checks in two terminals](./examples/order-audit/). See how to answer the agent from your phone in this [44-second walkthrough](https://www.termexo.com/#orders).
 
 - [Try a fix across devices](https://www.termexo.com/#capabilities). Open the Codex alert, check the Git diff and run the tests from the on-screen phone. The example runs entirely in your browser.
 - [Open the browser demo](https://www.termexo.com/demo/). Click a sample terminal, run `git status` to see simulated output, then switch tabs.
@@ -188,12 +194,12 @@ and [OpenWrt init script](deploy/openwrt/termexo).
 
 ## Latest release
 
-**[Stable release and installers (v0.31.0)](https://github.com/gemron/Termexo/releases/latest)** · [What's new in v0.31.0](docs/releases/v0.31.0.md)
+**[Stable release and installers (v0.31.1)](https://github.com/gemron/Termexo/releases/latest)** · [What's new in v0.31.1](docs/releases/v0.31.1.md)
 
-- **Find the terminal that needs you.** Press `Ctrl+Shift+K` to filter unread questions, approvals, failures and reviews across projects. Queued terminals appear under Other terminals as Waiting to restore. They no longer inflate In progress. Open a failed restore to retry it from the terminal.
-- **Carry decisions between agents.** Save notes with source excerpts in Project Memory, preview what you share and restore split layouts from saved work scenes.
-- **Check a GitHub issue against the right commit.** Review follow-up comments, match checks to HEAD and prepare a local report and reply. Share workflow templates with Fleet or queue checks from your phone on Termexo Server.
-- **Edit and review in the workbench.** Preview Markdown while typing, customize shortcuts and paste screenshots into all eight desktop agents. Check approval settings before starting a session. The default Full auto mode skips tool confirmations and disables the Codex sandbox.
+- **Lighter, steadier desktop and remote sessions.** On-demand terminal restore by default, off-thread PTY/Git cleanup, automatic WebView2 crash recovery, faster remote delivery with gzip caching, compact mobile controls, and automatic desktop terminal width reclaim after a phone connects.
+- **Refreshed Work Center, launcher cards and daily briefing.** Workspace tool switches (Common Actions, Tasks, Git, Session Center) now live in Work Center (`Ctrl+Shift+K`), **+ New** and **Choose an Agent** use two-column cards with official-style brand marks, and the top bar adds an in-app AI Agent Daily Briefing drawer backed by `termexo.com/daily`.
+- **Faster Work Center & cross-project workflows.** Blue unread badges with filtered bulk mark-read, delivery checks without reconnect replay, read-only cross-project **View here**, **Split and dispatch** with single-item retry, opt-in `~/TermexoMemory` sharing with preview, mobile **Needs attention** home, and Work Center P95 cut from 385.6 to 60.2 ms.
+- **Search, direct editing and code folding.** Fuzzy/whole-word/regex/exclusion search in Project files, draggable tree and Markdown split dividers, direct desktop file editing with 3-second auto-save, code folding, Ctrl+right-click open in default app, and main window geometry restore.
 
 [Full changelog](CHANGELOG.md).
 
@@ -321,6 +327,26 @@ grows, developers have to remember:
 
 Termexo uses the **Workspace** as its organizing unit and turns this scattered state into
 a local control plane that is observable, recoverable, and extensible.
+
+### How Termexo differs from similar tools
+
+Most tools in this category are terminal multiplexers: they help **you** run many agent
+terminals at once, and you stay the operator. Termexo's bet is different — **one AI
+operates the other coding agents through local MCP**, and you approve from your phone.
+
+|  | Termexo | herdr | T3 Code | Orca | Conductor | tmux + worktrees |
+| --- | --- | --- | --- | --- | --- | --- |
+| Who operates whom | An AI drives other agents via MCP; you approve | You manage agent terminals | You manage agents | You orchestrate agents | You manage agents | You script it yourself |
+| Platforms | Windows, macOS, Linux (native) | Cross-platform | Cross-platform | Cross-platform + iOS/Android apps | macOS only | Depends on your setup |
+| Agents | Claude Code, Codex, OpenCode, Pi, Grok, Antigravity, Kimi, Amp | Terminal-based, agent-agnostic | Mainly Codex / Claude | 30+ agents | Mainly Claude Code | Any |
+| Phone approval | Yes, through your own relay | — | Yes | Mobile apps | — | No |
+| Open source | MIT | Apache-2.0 | MIT | MIT | Closed source | — |
+| Account / telemetry | No account, no cloud workspace; data stays on your machine (default update check and models.dev fetch, see privacy notes) | Local | Telemetry on by default | Local | Free local tier + paid cloud | Local |
+
+Honest limits: Termexo's community and ecosystem are much smaller than herdr's or
+T3 Code's — there is no plugin marketplace yet — and it is built by one developer,
+so some platform details (for example Windows IME behavior) are still being polished
+in the open with early users.
 
 ## Pi Agent
 
@@ -572,6 +598,7 @@ identifiers still use a legacy name. This does not affect the Termexo product na
 | V0.24.1 | Paste images with Ctrl+V in desktop Codex terminals | [Release notes](docs/releases/v0.24.1.md) |
 | V0.25.0 | Git repository switching and AI tasks, sortable actions, faster mobile terminal loading and PixPin paste support | [Release notes](docs/releases/v0.25.0.md) |
 | V0.25.2 | Mobile terminal screen recovery, manual refresh and scrolling to the last terminal | [Release notes](docs/releases/v0.25.2.md) |
+| V0.31.1 | Lower memory & crash recovery, faster remote & mobile UI, Work Center & launcher redesign, daily briefing, direct editing & code folding | [Release notes](docs/releases/v0.31.1.md) |
 | V0.31.0 | Work Center, Project Memory, mobile host queue, Issue delivery, live previews and session approvals | [Release notes](docs/releases/v0.31.0.md) |
 | V0.31.0-beta.1 | Global AI Work Center (`Ctrl+Shift+K`), cross-agent project memory & work scenes, Termexo Server mobile host queue, GitHub Issue delivery drafts, and portable workflow templates | [Beta release notes](docs/releases/v0.31.0-beta.1.md) |
 | V0.30.0 | Shared tabs, split views, code references, remote previews, input and permission improvements, update channels | [Release notes](docs/releases/v0.30.0.md) |

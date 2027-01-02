@@ -34,21 +34,19 @@ Here is a short video which shows how to configure Simulator Controller for the 
 
 #### Latest release build
 
-[7.4.2.2-release](https://cutt.ly/wyL7SHgp) (Changes: Telemetry default file name according to conventions, Support for Startup Profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units, Fixed several issues for *iRacing*, Fixed an error when creating log book entries from Issue Analyzer in "Setup Workbench".)
+[7.4.3.0-release](https://cutt.ly/dyCo4tv4) (Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated *Lua* module naming conventions, Startup script support for Startup Profiles, New message type using shared memory, Lua extern can handle object notation, More meta data for telemetry in "Setup Workbench", Burger menu for all script fields.)
 
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7420) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-742) of this version and all the versions you might have skipped, before installing and using this version.
+Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7430) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743) of this version and all the versions you might have skipped, before installing and using this version.
 
 ##### Earlier release builds
 
-[7.4.1.0-release](https://cutt.ly/XyJtbNDh) (Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench".)
+[7.4.2.2-release](https://cutt.ly/wyL7SHgp) (Changes: Telemetry default file name according to conventions, Support for Startup Profile reordering, Fixed Genesis GMR-001, Support for the Yandex V3 speech synthesis, Fixed profile startup with missing units, Fixed several issues for *iRacing*, Fixed an error when creating log book entries from Issue Analyzer in "Setup Workbench".)
 
-[7.4.0.0-release](https://cutt.ly/VyGoI7B3) (Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections, Fixed GIF viewer exceptions, Added actions to Driving Coach.)
+[7.4.1.0-release](https://cutt.ly/XyJtbNDh) (Changes: Fixed some track naes for LMU, Driving Coach reference lap is shown in "System Monitor", Driving Coach reference lap is available in "Session State.json", Driving Coach reference lap is available in SimHub plugin, Weather forecast for rF2, Fixed lap history cleanup, Fixed state transfer in team races, Updated Russian grammars, Added LMU car & tracks, New car models for "Setup Workbench".)
 
 #### Current development build
 
-[7.4.3.0-beta](https://fileshare.impresion3d.pro/filebrowser/api/public/dl/q2PrcqK6?inline=true) (Test build for 7.4.3. Changes: Auto save for track automations, Export/Import for track automations, Integrated script editor for controller function actions, Update LLM Runtime, Migrated to AHK 2.1-Alpha.41, New car models for "Setup Workbench", Fixed telemetry naming in "Setup Workbench", Updated *Lua* module naming conventions, Startup script support for Startup Profiles, New message type using shared memory, Lua extern can handle object notation, More meta data for telemetry in "Setup Workbench", Burger menu for all script fields.)
-
-Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7430) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-743) of this version and all the versions you might have skipped, before installing and using this version.
+None for the moment...
 
 ### Documentation
 
@@ -160,7 +158,7 @@ Simulator Controller comes with a set of AI Assistants to guide you throughout y
 
 #### AI powered Race Assistants
 
-Simulator Controller offers you a personal pit crew based on an AI powered chatbot engine. At the heart of this engine is hybrid rule engine coupled with voice recognition and voice synthesis. A rule engine is very suitable for the tasks of a typical pit crew, since all actions are event based and use large amounts of data.
+Simulator Controller offers you a personal pit crew based on an AI powered chatbot engine. At the heart of this engine is hybrid Rule Engine coupled with voice recognition and voice synthesis. A Rule Engine is very suitable for the tasks of a typical pit crew, since all actions are event based and use large amounts of data.
 
 You can communicate with your crew members using voice and natural language. Voice commands are pattern-based but you can additionally connect each pit crew member (called Race Assistant in Simulator Controller) to a GPT service and use the natural language capabilities of a LLM (aka large language model) to boost the conversational expertise of the crew members.
 
@@ -275,7 +273,7 @@ Additionally, an integrated Setup Engineer using GPT technology can also create 
 
 Simulator Controller has been implemented to great extent in AutoHotkey, a very sophisticated and object-oriented Windows automation and scripting language, which is capable to connect keyboard and other input devices to functions in the script with a simple macro language. On the other hand, AutoHotkey also has a lot of robotics capabilities to automate software packages, which do not provide external APIs, by simulating mouse clicks and keyboard input. You can write your own plugins using the AutoHotkey language. To get you started, full source code for all bundled plugins with different complexity from simple to advanced is included.
 
-You will also find a lot of C#, C++ and even C code for the low-level stuff like telemetry data acquisition or connecting to cloud services on the Azure cloud, for example. Here also, all the sources are open and free to use. Last, but not least, and not for the faint-hearted, there is a hybrid, forward and backward chaining rule engine used to implement the AI Race Assistants. It uses a modified RETE-algorithm to be as efficient as possible when using large numbers of facts.
+You will also find a lot of C#, C++ and even C code for the low-level stuff like telemetry data acquisition or connecting to cloud services on the Azure cloud, for example. Here also, all the sources are open and free to use. Last, but not least, and not for the faint-hearted, there is a hybrid, forward and backward chaining Rule Engine used to implement the AI Race Assistants. It uses a modified RETE-algorithm to be as efficient as possible when using large numbers of facts.
 
 ### Included plugins
 
@@ -335,9 +333,9 @@ For new features coming in the next release, take a look at the [Release Notes](
 Want to contribute? Great!
 
   - Build your own plugins and offer them on GitHub or join the [Discord community](https://discord.gg/5N8JrNr48H) and post your plugin in the #share-your-mods channel. Contact me and I will add a link to your plugin in this documentation.
-  - Found a bug, or built a new feature? Even better. Please contact me, and I will give you access to the code repository.
+  - Found a bug, or built a new feature? Even better. Please contact me, and I will have a look at your pull request in the code repository.
 
-Heads Up: I am looking for a co-developer for some fancy upcoming AI stuff.
+Heads Up: I am always looking for co-developers.
 
 ### To Do
 
@@ -347,4 +345,4 @@ The list of ideas in the [backlog](https://github.com/SeriousOldMan/Simulator-Co
 
 This software is provided as is. You are free to use it for any purpose and modify it to your needs, as long as you do not use it for any commercial purposes.
 
-(2026) Creative Commons - BY-NC-SA - by Oliver Juwig (TheBigO)
+(2027) Creative Commons - BY-NC-SA - by Oliver Juwig (TheBigO)

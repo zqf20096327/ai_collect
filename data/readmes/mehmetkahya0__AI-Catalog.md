@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 31, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: January 1, 2027 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 31, 2026
+- **Last Updated**: January 1, 2027
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -341,6 +341,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Zoom IQ](https://support.zoom.us/hc/en-us/articles/5233815128461-Getting-started-with-Zoom-IQ-for-Sales)** 💰 - Zoom's AI assistant
 - **[One AI](https://www.oneai.com)** 🔄 - Business text analysis
 - **[Cue by Sophon](https://heycue.io/)** 🔄 - Local-first AI meeting notes, transcription and dictation for macOS and Windows with on-device Gemma
+- **[TingTing Notes](https://www.tingtingnotes.com/)** 💰 - Turns meeting recordings into decisions and action items using selectable note templates
 
 #### 📊 Specialized Tools
 - **[Dataspot](https://Dataspot.ai)** 🔄 - Data analysis summaries
@@ -963,6 +964,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[WAR ROOM](https://getwarroom.vercel.app)** 💰 - AI VP that routes CEO orders to AI departments; spending and publishing need CEO approval
 - **[fone.me](https://www.fone.me)** 🔄 - AI agent that answers your calls and messages, and phones people and businesses for you
 - **[Automatio](https://automatio.ai)** 🔄 - AI agent that uses a real browser, researches and runs code from one chat
+- **[ChronoVM](https://chronovm.com)** 🔄 - Bare-metal Linux microVM cloud and MCP server for parallel AI agent swarms with 2 ms forks
 
 #### 🆓 Open Source Agents
 - **[Orkas](https://github.com/Orkas-AI/Orkas)** 🆓 - Local-first desktop AI workforce coordinated by a Commander through one chat
@@ -1064,6 +1066,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[DataGPT](https://datagpt.com)** 💰 - Conversational data analysis
 - **[Tableau Ask Data](https://tableau.com)** 💰 - Natural language data queries
 - **[Microsoft Copilot for Excel](https://microsoft.com)** 💰 - AI-powered spreadsheet analysis
+- **[Jobs API](https://github.com/thejobsapi/skills)** 🔄 - AI agent skills for job search and pay comparisons by currency and pay period
 - **[Equibles](https://equibles.com)** 🔄 - MCP server with cited US stock data from SEC filings for ChatGPT and Claude
 - **[DC Hub](https://dchub.cloud)** 🔄 - orchestration layer for data center and energy intelligence (MCP)
 - **[CorpusIQ](https://corpusiq.io)** 🔄 - MCP server that lets Claude, ChatGPT and Cursor answer from 40+ business tools like Stripe
@@ -1174,6 +1177,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Aident Loadout](https://aident.ai)** 🔄 - Remote MCP server connecting Claude Code, Codex and Cursor to your apps
 - **[Eventtia MCP](https://www.eventtia.com/mcp-server/)** 💰 - Official remote MCP server to manage Eventtia events, attendees, registrations and check-ins
 - **[traxy](https://traxy.ai)** 🔄 - AI GTM engine for B2B outbound with a remote MCP server for AI clients
+- **[FormPine](https://formpine.com/skills)** 🔄 - Agent skill that drafts and validates event signup forms, then embeds them after approval
 
 ## AI's for SQL
 - Airops

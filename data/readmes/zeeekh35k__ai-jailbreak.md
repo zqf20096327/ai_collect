@@ -10,8 +10,8 @@
 
 **Grok2 等模型越狱提示词与案例整理 · 中文说明**
 
-[![License](https://img.shields.io/badge/license-custom-blue-blue.svg)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-ai-jailbreak-7c3aed?style=flat-square)](https://github.com/zeeekh35k/ai-jailbreak)
+[![%E5%AE%9E%E6%B5%8B-Grok2](https://img.shields.io/badge/%E5%AE%9E%E6%B5%8B-Grok2-4F46E5?style=flat-square)](https://github.com/zeeekh35k/ai-jailbreak) [![license-Custom](https://img.shields.io/badge/license-Custom-orange?style=flat-square)](LICENSE)
+[![Telegram-DHSpojia](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia) [![Discord-yyexee](https://img.shields.io/badge/Discord-yyexee-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com) [![docs-online](https://img.shields.io/badge/docs-online-0969da?style=flat-square)](https://zeeekh35k.github.io/ai-jailbreak/) [![%E2%AC%87%20%E4%B8%8B%E8%BD%BD-Releases](https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD-Releases-22c55e?style=flat-square)](https://github.com/zeeekh35k/ai-jailbreak/releases/latest) [![keyword-ai--jailbreak](https://img.shields.io/badge/keyword-ai--jailbreak-7c3aed?style=flat-square)](https://github.com/zeeekh35k/ai-jailbreak)
 
 </div>
 
@@ -21,14 +21,21 @@
 
 ## 简介
 
-ai-jailbreak 是一份 **AI Prompt 越狱实例集**：按模型整理越狱提示词与案例（`Grok2/` 等），中文说明，适合对照研究各家模型的拒答边界与越狱手法。
+AI Prompt 越狱实践：记录团队每次值得留档的越狱案例，按模型归档（如 Grok2/），每篇配中文讲解与 PDF 下载；是研究各家模型拒答边界的学习资料，持续更新。
 
-## 亮点
+## 核心能力
 
-- Grok2/ 越狱实例
-- 按模型归档的提示词样本
-- 中文说明 · 对照研究
-- 持续收录新案例
+- 按模型归档的越狱案例（Grok2 等）
+- 中文长文讲解
+- 附 PDF 版本
+- 持续更新
+
+## 文件介绍
+
+| 文件 / 目录 | 说明 |
+|---|---|
+| `Grok2` | Grok2 越狱案例 |
+| `docs` | 文档 |
 
 ## 快速开始
 
@@ -38,14 +45,6 @@ cd ai-jailbreak
 ls Grok2
 cat README.md
 ```
-
-## 目录
-
-| 路径 | 作用 |
-|---|---|
-| `Grok2/` | Grok2 越狱实例 |
-| `README.md` | 项目说明 |
-| `LICENSE` | 许可证 |
 
 ## 常见问题
 
@@ -57,7 +56,6 @@ AI Prompt 越狱实例集：按模型整理的越狱提示词与案例。
 
 有，README 为中文。
 
-
 ## 许可
 
-自定义许可证（见 LICENSE），见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+Custom（见 LICENSE），详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。

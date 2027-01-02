@@ -18,11 +18,29 @@ The finance data above is synthetic, but the interface is the current Comate des
 
 ## What you can accomplish
 
-- **Bring the right Agent to each task.** Use Claude Code or OpenCode as supported backends. Codex support is experimental and remains unavailable in production unless `COMATE_ENABLE_EXPERIMENTAL_CODEX=1` is enabled.
+- **Bring the right Agent to each task.** Set Claude Code or OpenCode as your default. You can also choose DeepSeek Harness for an individual desktop chat when the runtime is installed.
 - **Work with real project context.** Organize tasks in folder-backed Workspaces, give Agents access to the relevant local files, and keep conversations tied to the work they support.
 - **Complete multi-step work in one place.** Follow multi-Agent activity, use browser-assisted tasks, and review files and results without losing the thread of the request.
-- **Extend the workflow.** Use the built-in skill-manager to find, install, remove and update Skills through conversation across Claude Code, Codex and OpenCode. Apply Skills and MCP servers to repeatable work, and schedule automations when a task should run later or recur.
-- **Operate within organizational boundaries.** Connect enterprise tools such as WeCom and Feishu while retaining visible approvals, workspace permissions, and integration controls.
+- **Extend the workflow.** Use the built-in skill-manager to find, install, remove and update Skills through conversation across Claude Code and OpenCode. Apply Skills and MCP servers to repeatable work, and schedule automations when a task should run later or recur.
+- **Bring a bot into your team’s chat.** In Settings → Bots, choose [WeCom](https://ai-dvps.github.io/comate/en/usage/bot-wecom/) or [Feishu](https://ai-dvps.github.io/comate/en/usage/bot-feishu/), select a workspace and scan the QR code with that app. Comate connects the bot automatically. Each teammate has separate sessions. You can still edit an existing bot’s credentials under Channels.
+
+## One team bot, different roles and personas
+
+Give each teammate a separate conversation with the same WeCom or Feishu bot. In **Settings → Bots**, open **Members** to assign roles, **Roles** to review tools and Skills, and **Persona** to tailor the bot’s replies.
+
+Three teammates ask Development Assistant, “Can we ship the new sign-in page on Friday?” Their shared `release.md` says a rollback drill is still pending.
+
+| Member | Access in this example | What the persona asks for |
+| --- | --- | --- |
+| Lin · Owner | Switch the bot’s active workspace | A recommendation and the evidence needed to make a decision |
+| Zhou · Admin | Update shared files in the current workspace | A checklist that distinguishes pending tests from verified results |
+| Chen · Normal | Read shared notes and save work in a personal folder | Two sentences on timing and who will follow up |
+
+![Comate’s Persona editor with the release lead’s instructions in the Owner tab and Append selected](website/src/assets/bots/en-persona-owner.webp)
+
+This example uses Claude Code’s default bot sandbox and fictional team data. For Chen’s role, set **Roles → Normal → Network** to **Deny**, then set **WebFetch** to **Ask**. Chen can request a specific URL while web search stays blocked. A role-specific persona takes precedence over the bot’s default persona and never grants access.
+
+[Assign members](https://ai-dvps.github.io/comate/en/usage/bot-members/) · [Configure tools and the sandbox](https://ai-dvps.github.io/comate/en/usage/bot-permissions/) · [Copy the three personas](https://ai-dvps.github.io/comate/en/usage/bot-persona/)
 
 ## Installation
 
@@ -38,15 +56,15 @@ The Windows ZIP needs no installation. Keep all extracted files together. App da
 
 ### Agent setup
 
-You can create a Workspace and draft a chat before configuring a model service. Running an Agent requires model credentials, a configured Provider, or a supported signed-in Agent account. Comate does not include free inference.
+You can create a Workspace and draft a chat before configuring a model service. Running an Agent requires a configured Provider or model credentials. Comate does not include free inference.
 
-Claude Code and OpenCode are supported Agent backends. Codex is experimental and subject to the production feature flag described above. Each Agent remains the authority for its own account and backend conversation data.
+Claude Code and OpenCode use the Provider you select or your default Provider. DeepSeek Harness can use a compatible Provider or its official service with `DEEPSEEK_API_KEY`.
 
 ## Start your first chat
 
 1. Open **New Chat**.
 2. Choose an existing Workspace or create one from a local folder.
-3. Choose an Agent and, when needed, a configured Provider or supported Agent account.
+3. Choose an Agent and, when needed, a compatible Provider.
 4. Describe the outcome you want and send your first prompt.
 5. Follow the Agent's progress and review visible approvals before controlled actions proceed.
 

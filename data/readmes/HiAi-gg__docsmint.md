@@ -134,7 +134,7 @@ stdio bridge. It needs Bun 1.4.4 or later:
   "mcpServers": {
     "docsmint": {
       "command": "npx",
-      "args": ["--yes", "--package", "@hiai-gg/docsmint@2.2.21", "docsmint-mcp"],
+      "args": ["--yes", "--package", "@hiai-gg/docsmint@2.2.22", "docsmint-mcp"],
       "env": {
         "HIAI_DOCS_URL": "http://localhost:50700",
         "HIAI_DOCS_API_KEY": "your-global-or-category-key"
@@ -299,9 +299,9 @@ and Apache AGE, Redis, and SeaweedFS for files.
 
 ## What's new
 
-Version 2.2.21 keeps graph search fast and the database's memory use low on
-large workspaces. See the
-[release notes](docs/release/v2.2.21-notes.md) and the [changelog](CHANGELOG.md).
+Version 2.2.22 adds JSON output for CLI lists and searches, makes the category
+menu easier to reach on touch screens and lets hosts pin categories in Docs. See the
+[release notes](docs/release/v2.2.22-notes.md) and the [changelog](CHANGELOG.md).
 
 ## Contributing
 
@@ -315,13 +315,6 @@ with [CONTRIBUTING.md](CONTRIBUTING.md), and report vulnerabilities through
 bun install
 bun run lint && bun run typecheck && bun run test
 ```
-
-Thank you to everyone who has contributed:
-
-<a href="https://github.com/vlgalib"><img src="https://github.com/vlgalib.png?size=96" width="48" height="48" alt="vlgalib"></a>
-<a href="https://github.com/SaltGardenia"><img src="https://github.com/SaltGardenia.png?size=96" width="48" height="48" alt="SaltGardenia"></a>
-<a href="https://github.com/flaviomartil"><img src="https://github.com/flaviomartil.png?size=96" width="48" height="48" alt="flaviomartil"></a>
-<a href="https://github.com/kantorcodes"><img src="https://github.com/kantorcodes.png?size=96" width="48" height="48" alt="kantorcodes"></a>
 
 ## License
 

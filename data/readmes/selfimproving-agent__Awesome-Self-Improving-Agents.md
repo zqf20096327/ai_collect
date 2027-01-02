@@ -277,6 +277,7 @@ depending on **which component is improved** during learning and adaptation.
   | 2026 | NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning | STAI-X 2026 (Paper Award Honorable Mention) | [paper](https://arxiv.org/abs/2605.16757) | [code](https://github.com/haoranlustat/NeuroMAS) |
   | 2026 | Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection | arXiv | [paper](https://arxiv.org/abs/2601.12310) | [code](https://github.com/EigenformAI/Negative-Space-Learning) |
   | 2026 | Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks | arXiv | [paper](https://arxiv.org/abs/2612.07814) | N/A |
+  | 2026 | Tail-Likelihood Reinforcement Learning | arXiv | [paper](https://arxiv.org/abs/2609.02987) | [code](https://github.com/Zanette-Labs/TailRL) |
 
   </details>
 
@@ -713,6 +714,7 @@ The literature is organized along two complementary perspectives:
 | 2026 | DrunkAgent: Stealthy Memory Corruption in LLM-Powered Recommender Agents | WWW | [paper](https://arxiv.org/abs/2503.23804) | N/A |
 | 2026 | RSI-Bench: Multi-Axis Benchmark for Recursive Self-Improvement | GitHub | N/A | [code](https://github.com/sunghunkwag/rsi-bench) |
 | 2026 | PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents | arXiv | [[paper]](https://arxiv.org/pdf/2608.04003) | [code](https://github.com/Gen-Verse/PAST-Bench) |
+| 2026 | Aspire: Can Models Self-Evolve from Vague Goals? | arXiv | [paper](https://arxiv.org/abs/2608.31111) | N/A |
 
 </details>
 

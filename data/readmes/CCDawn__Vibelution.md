@@ -1,185 +1,216 @@
-<h1 align="center"><img src="docs/assets/readme/wordmark.svg" width="100%" alt="Vibelution"></h1>
-
 <p align="center">
-  <strong>在本机组建你的 AI 团队</strong><br>
-  从一个人的代码评审，到一支团队的科研协作。
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/assets/readme/dawn-mobile.svg">
+    <img src="docs/assets/readme/dawn.svg" width="100%" alt="Vibelution · Local AI Workbench">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="#features">功能导览</a> · <a href="#teams">团队协作</a> · <a href="#research">科研演示</a> · <a href="#start"><strong>快速开始</strong></a> · <a href="docs/README.md">文档</a> · <a href="README.en.md">English</a>
+  <strong>在本机组建一支能自我改进的 AI 团队</strong><br>
+  写代码、跑实验，让不同的 Agent 分头动手，再互相检查。
 </p>
 
-**Vibelution 是一个本地优先的 AI Agent 工作台。** 你可以先和一个 Agent 读代码、写文档，任务变复杂后，再让不同的 Agent 分别负责规划、开发和评审。每个成员都有自己的模型、工具权限和记忆。
+<p align="center">
+  <a href="LICENSE"><img src="docs/assets/readme/license.svg" alt="MIT"></a>
+  <a href="#start"><img src="docs/assets/readme/python.svg" alt="推荐 Python 3.12"></a>
+  <a href="#start"><img src="docs/assets/readme/node.svg" alt="推荐 Node.js 24.x"></a>
+</p>
 
-下图是一个例子。你让 Agent 给任务看板补一份键盘操作指南。它读了 `TaskBoard.tsx`，在 `keyboard.md` 里写下 Tab、Enter 和 Esc 的用法，还留了一个待验证的问题。关闭详情后，焦点会回到原来的任务吗？评审员可以对照右侧的文件差异，接着验证。
-
-[![工作台示例，左侧选择项目评审 Agent，中间查看工具调用，右侧审查 keyboard.md 的文件差异](docs/assets/readme/workbench-overview.zh.png)](docs/assets/readme/workbench-overview.zh.png)
-
-<a id="features"></a>
-
-## 你可以用它做什么
-
-| 场景 | 从这里开始 |
-| --- | --- |
-| 开发一个功能 | [组织团队](#teams)分配任务，在[对话工作区](#conversation)检查工具调用、文件改动和测试结果。 |
-| 跟进手头的项目 | 问[个人助理](#personal-assistant)哪些任务还在运行、哪些在等你确认。 |
-| 研究一个问题 | 在[研究画布](#research)组织讨论，把结论和原始资料一起存入[知识库](#knowledge)。 |
-| 改进一个 Agent | 在普通会话发起协作，再[复核历史证据](#evolution)。 |
-| 跟踪公司或行业 | 在[金融研究工作台](#finance)整理行情、财报、研究报告与模拟组合。 |
-| 日常陪伴 | 为启用[虚拟人插件](#companion)的 Agent 配置人物、日程和长期记忆。 |
+<p align="center">
+  <a href="#start"><strong>快速开始</strong></a> · <a href="#features">八个亮点</a> · <a href="docs/README.md">文档</a> · <a href="README.en.md">English</a>
+</p>
 
 <a id="teams"></a>
 <a id="team-interface"></a>
 
-## 团队协作 · 把一个需求交给多个 Agent
+<p align="center">
+  <a href="docs/assets/readme/showcase/canvas-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/canvas-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/canvas-zh.png" width="100%" alt="研究负责人分别派发查原文、比实验条件两项任务，结果交给评审员寻找反例">
+    </picture>
+  </a><br>
+  <sub>本地开发版界面 · 压缩实验为实测，其他场景使用示例数据 · <a href="docs/assets/readme/README.md">图源说明</a></sub>
+</p>
 
-假设你要为任务看板加上键盘导航。规划师先列出操作场景，两位开发者分别实现交互和补充测试，评审员再对照需求检查改动。你可以在群聊里讨论共性问题，也可以打开某位成员的会话，追问一个具体决定。
+<a id="features"></a>
 
-[![开发团队画布，左栏列出成员，中间展示团队结构，右栏显示所选成员的职责和历史任务](docs/assets/readme/showcase/team.png)](docs/assets/readme/showcase/team.png)
+<p align="center">
+  <a href="#teams">多 Agent 协作</a> · <a href="#personal-assistant">个人助理</a> · <a href="#evolution">自我进化</a> · <a href="#research">自主科研</a><br>
+  <a href="#conversation">编程工作台</a> · <a href="#knowledge">长期记忆</a> · <a href="#finance">金融研究</a> · <a href="#companion">虚拟人</a>
+</p>
 
-<details>
-<summary>展开看这个四人团队如何分工</summary>
+## 多 Agent 协作 · 谁来反驳第一个答案？
 
-![分工示意，规划师向两位开发工程师派发任务，开发工程师把改动交给评审员](docs/assets/readme/showcase/team-flow.zh.svg)
+两篇论文对同一种方法得出了相反结论。调研员找出两处原文，分析员核对数据集和评分方法，评审员专门找反例。
 
-如果按 Esc 关闭详情后丢失焦点，评审员可以把复现步骤交给开发者，再由负责测试的成员补上回归用例。画布记录组织关系，具体讨论和交接留在会话里。
+在画布上安排分工，给每个角色选模型、设工具权限。发现两篇论文用的测试集不同，评审员可以把疑问直接发回分析员的原会话，连同上一次的讨论继续查。
 
-</details>
-
-<a id="conversation"></a>
-
-## 对话与编码 · 从一句要求到一份能检查的改动
-
-同一个 Agent 可以有多个会话。把需求讨论、代码实现和问题排查分开放，切换标签就能回到各自的上下文。需要复查时，展开工具记录，结合文件预览、终端输出和 Git 差异查看过程。
-
-[![对话工作区中的 Agent 分组、会话标签和输入框](docs/assets/readme/showcase/conversation.png)](docs/assets/readme/showcase/conversation.png)
-
-想试试开头的例子，可以先让 Agent 确认范围，再让它修改文档。
-
-> **第一步**　读一下任务看板的键盘事件处理代码。列出支持的按键和对应文件，先别修改。
->
-> **第二步**　把确认过的操作写进使用指南。把仍需在浏览器里验证的行为单独列出来。
-
-[会话与工作区](web/src/routes/chat/README.md) · [工具授权](docs/agents/tool-authorization-entrypoints.md) · [Git 配置](docs/ops/config/08-git-ui-user.md)
+[会话间交接](docs/adr/0002-agent-collaboration-session-addressing.md) · [开发团队分工示例](docs/assets/readme/showcase/team-flow.zh.svg) · [科研协作回放（2:37）](docs/assets/readme/challenge-cup-demo.mp4)
 
 <a id="personal-assistant"></a>
 
-## 个人助理 · 哪些事还在等我确认？
+## 个人助理 · 两个项目都在跑，哪个需要我？
 
-在 Windows 上，从 **Vibelution Launcher** 打开个人助理。它有独立的会话和记忆，项目工作台重启后，你仍然可以接着跟进之前交代的事。
+**Atlas 在等你确认是否更换评测样本，Orion 还在复测第三个方案。** 这时你只需要回到 Atlas 做决定。
 
-> 帮我看看今天的项目。哪些任务还在跑，哪些等我确认，哪些异常退出了？每项附上对应会话，先别替我操作。
-
-- **安排日常事务**　把近期目标拆成待办，记录偏好，设置提醒。
-- **跟进项目进度**　查看已授权项目里的任务状态和返回结果，找到需要介入的会话。
-- **委派下一步**　通过项目工具把任务交给 Agent。可执行的操作取决于项目授权和审批设置。
-
-[个人助理与项目的关系](docs/adr/0012-launcher-owns-personal-assistant-runtime.md) · [项目工具与权限](core/web/services/personal_assistant_platform_api/README.md)
-
-<a id="research"></a>
-
-## 科研协作 · 从提出问题到复查证据
-
-如果要研究一个假说，可以让成员分别查找资料、提出解释、审查反例。在研究画布里回看每次交接，沿着团队讨论找到支持结论的文献和实验记录。
+在 Windows 的 Launcher 里，把指定项目和会话交给个人助理跟进。它有独立的记忆和待办，能把任务交给已授权的 Agent，跟进交付物，在需要你介入时通知你。一轮任务结束后，订阅仍然保留。
 
 <p align="center">
-  <a href="docs/assets/readme/challenge-cup-demo.mp4"><img src="docs/assets/readme/research-preview.gif" width="880" alt="科研任务历史回放，依次展示研究画布、团队讨论和知识图谱"></a>
+  <a href="docs/assets/readme/showcase/assistant-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/assistant-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/assistant-zh.png" width="100%" alt="个人助理的科研进度面板中，Atlas 等待确认，Orion 正在复测">
+    </picture>
+  </a>
 </p>
 
-这段历史回放节选自一次科研协作。完整视频还展示了资料提炼、假说形成和评审修订。
-
-[观看完整演示 · 2 分 37 秒，中文](docs/assets/readme/challenge-cup-demo.mp4) · [放大研究画布](docs/assets/readme/research-workflow.png) · [团队工作流](core/web/services/team_workflow/README.md)
-
-<a id="knowledge"></a>
-
-## 记忆与知识 · 这条结论是从哪里来的？
-
-Agent 的私有记忆、团队资料和正式知识分开管理。团队可以把值得复用的结论提交审核，保留来源和修订记录。下次遇到相近的问题，先检索已有资料，再决定还需要查什么。
-
-[![计算物理与能耗主题下的三维知识图谱，展示 24 条正式知识](docs/assets/readme/showcase/knowledge-3d.png)](docs/assets/readme/showcase/knowledge-3d.png)
-
-以图中的 **Dennard scaling** 为例。选中节点后，可以查看摘要、知识归属、修订信息和已记录的来源关系。图中节点的距离用于辅助浏览，不能据此推断因果关系。
-
-[![选中 Dennard scaling 后显示的知识详情与来源](docs/assets/readme/showcase/knowledge-detail.png)](docs/assets/readme/showcase/knowledge-detail.png)
-
-[记忆与检索](core/web/services/memory_rag_services.md) · [团队知识库](core/web/services/team_knowledge/README.md)
+[持续跟进会话](docs/guides/assistant-conversation-subscriptions.md) · [助理与项目权限](core/web/services/personal_assistant_platform_api/README.md) · [独立运行方式](docs/adr/0012-launcher-owns-personal-assistant-runtime.md)
 
 <a id="evolution"></a>
 
-## Agent 改进与复核
+## 自我进化 · 让工作台修自己的问题
 
-在普通会话中发起改进，Agent 可以通过 A2A 任务协作。在任务中心跟踪进度，需要审批或补充信息时回到原会话。排查底层执行链路时，从设置打开「运行诊断」。
+“消息没发出去，能把草稿还给我吗？” 这里还有个容易漏掉的条件。**如果你已经开始写下一条，恢复草稿就不能盖掉新内容。**
 
-在 `/evolution/workspace` 只读查看历史证据，在 `/supervised-evolution/review` 查看审核与数据集。旧的独立进化首页转到普通会话。聊天关闭时，工作台首页进入设置。跳转规则不改变 Agent 的执行模式。
+Vibelution 可以针对自己的源码，在隔离的工作区里准备修改和回归测试。你能看到它观察到的问题、拟议改法和涉及的文件。默认等你批准才合入本地。即使委托自动合入，也要限定文件和时间，由另一名 Agent 独立验收同一份改动。
 
-[执行模式](core/web/services/evolution_services.md) · [进化配置](docs/ops/config/06-agent-evolution.md)
+<p align="center">
+  <a href="docs/assets/readme/showcase/evolve-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/evolve-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/evolve-zh.png" width="100%" alt="恢复草稿的候选改动列出两个文件，当前等待批准">
+    </picture>
+  </a>
+</p>
+
+你也可以在监督进化页面复查历史审核记录和数据集。
+
+[自我进化与独立验收](core/web/services/evolution_services.md) · [进化配置](docs/ops/config/06-agent-evolution.md)
+
+<a id="research"></a>
+
+## 自主科研 · 四种压缩方案，哪种更小？
+
+目标是把文件压得更小，解压后一个字节也不能变。给团队设好试验上限，可以让成员分头提案、质疑、执行和复核，也可以先在本机跑内置实验。
+
+**实测结果**　同样的 3 份文本，基线是 **926 字节**。复测后，`xz-6` 压到 **880 字节**，`zlib-1` 反而增至 **1,036 字节**。图中每一行都和同一基线比较，结果只适用于这组内置样本。
+
+<p align="center">
+  <a href="docs/assets/readme/showcase/benchmark-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/benchmark-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/benchmark-zh.png" width="100%" alt="三份内置文本的无损压缩实测，四个方案分别为 925、900、880、1036 字节，越小越好">
+    </picture>
+  </a>
+</p>
+
+[复现实测](docs/assets/readme/README.md#compression) · [多轮提案与质疑示例](docs/assets/readme/showcase/round-zh.png) · [团队工作流](core/web/services/team_workflow/README.md)
+
+<a id="conversation"></a>
+
+## 编程工作台 · 报表里的 0 去哪了？
+
+报表把零和缺失值都显示成了横线。让 Agent 沿着调用记录找到格式化函数，在会话里展开差异，就能看到它把 `if not value` 改成了 `if value is None`。
+
+第二个文件补了两条测试。**零还是零，只有空值才显示为横线。**你可以为需求、实现和排错分别开会话，随时查看文件、终端输出和 Git 变更，也可以接入 Codex CLI 或 Claude Code。
+
+<p align="center">
+  <a href="docs/assets/readme/showcase/patch-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/patch-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/patch-zh.png" width="100%" alt="report.py 的空值判断修改和 test_report.py 的两条回归测试">
+    </picture>
+  </a>
+</p>
+
+[对话与工作区](web/src/routes/chat/README.md) · [代码评审示例](docs/assets/readme/showcase/review-zh.png) · [工具授权](docs/agents/tool-authorization-entrypoints.md) · [Git 配置](docs/ops/config/08-git-ui-user.md)
+
+<a id="knowledge"></a>
+
+## 长期记忆 · 下次再问，能找回当时的依据
+
+上次讨论芯片功耗时，团队为什么提到了时钟频率？从图谱里的「芯片功耗」找到关联条目，打开详情核对原始资料和修订记录。连线能帮你找材料，因果关系还得看原文。
+
+Agent 的私有记忆、团队共享资料和正式知识分开管理。值得复用的结论可以提交审核，下一次研究就能从已有证据接着做。
+
+<p align="center">
+  <a href="docs/assets/readme/showcase/map-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/map-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/map-zh.png" width="100%" alt="芯片功耗、时钟频率与晶体管密度等条目组成的可浏览知识图谱">
+    </picture>
+  </a>
+</p>
+
+[知识详情与来源](docs/assets/readme/showcase/knowledge-detail.png) · [记忆检索](core/web/services/memory_rag_services.md) · [团队知识库](core/web/services/team_knowledge/README.md)
 
 <a id="finance"></a>
 
-## 金融研究 · 把行情、财报和研究判断放在一起
+## 金融研究 · 报告里的金额，财报哪一页能找到？
 
-围绕一家公司或一个行业建立研究任务，让不同分析员分别跟踪数据、阅读财报、整理报告。下次财报发布时，可以翻出上一次的研究假设，逐项对照新数据。
+如果报告里的一笔金额既找不到引用的财报原页，也无法用程序复算，导出时就会标为缺失。图中的「补充证据」提醒你回去查原文。
 
-[![金融研究工作台，包含研究对话、行情、资产和资料入口](docs/assets/readme/showcase/finance.png)](docs/assets/readme/showcase/finance.png)
+还可以用历史行情回测策略。收盘后作决定，下一交易日开盘模拟成交，策略和买入持有基准按同样的费用规则计算。行情和财报需要数据服务，回测与模拟账户不会向券商下单。
 
-- **研究与资料**　个股与主题研究、分析员协作、报告中心、研究记忆。
-- **行情与模拟**　自选行情、股票筛选、模拟账户、组合研究、历史回测与复盘。
+<p align="center">
+  <a href="docs/assets/readme/showcase/finance-chart-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/finance-chart-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/finance-chart-zh.png" width="100%" alt="示例日 K 线和成交量，下方的报告核验提示要求补充证据">
+    </picture>
+  </a>
+</p>
 
-行情和财报需要相应数据服务。模拟账户和回测用于研究，工作台不提供券商实盘下单。
-
-[金融工作台说明](web/src/routes/finance/README.md) · [财报服务配置](docs/ops/config/financial-report-agent.md)
+[金融工作台](web/src/routes/finance/README.md) · [财报核验](core/web/services/financial_report/README.md) · [回测方法](core/web/services/financial_backtest/README.md) · [数据配置](docs/ops/config/financial-report-agent.md)
 
 <a id="companion"></a>
 
-## 虚拟人与桌宠 · 工作之外的日常对话
+## 虚拟人 · “周六，还是图书馆的窗边？”
 
-启用虚拟人插件后，可以为 Agent 设置人物身份、日程、情绪和长期记忆。回到同一段对话时，可以接着聊上次没说完的话题。主动联系取决于插件设置和运行状态。
+你们约好周六下午三点见。后来聊到要不要改到周日。只要你还没确认，日程里就仍是周六。
 
-<table>
-  <tr>
-    <td>
-      <a href="docs/assets/readme/showcase/companion.webp">
-        <img src="docs/assets/readme/showcase/companion.webp" alt="虚拟人陪伴中的人物场景、生活状态与日常对话" width="100%">
-      </a>
-    </td>
-    <td width="340" valign="top">
-      <img src="docs/assets/readme/desktop-pet.gif" width="320" alt="桌宠待机时的 Live2D 动效实录">
-    </td>
-  </tr>
-</table>
+启用虚拟人插件后，角色有自己的日程、情绪和记忆，可以按设置主动联系你。插件只影响你选定的角色。想在 Windows 桌面上随时找个人助理，也可以从桌宠浮窗展开对话。
 
-左侧是人物场景，右侧是桌宠待机实录。[虚拟人插件](core/agent_plugins/virtual_human_life/README.md) · [素材来源与权利说明](docs/assets/readme/README.md)
+<p align="center">
+  <a href="docs/assets/readme/showcase/companion-scene-zh.png">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/companion-scene-mobile-zh.png">
+      <img src="docs/assets/readme/showcase/companion-scene-zh.png" width="100%" alt="图书馆场景中的小夏记得周六下午三点的约定">
+    </picture>
+  </a>
+</p>
+
+[虚拟人插件](core/agent_plugins/virtual_human_life/README.md) · [桌宠待机实录](docs/assets/readme/desktop-pet.gif) · [素材来源与授权](docs/assets/readme/README.md)
+
+[快速开始](#start) · [项目配置](#settings) · [常见问题](#faq)
 
 <a id="start"></a>
 
 ## 快速开始
 
-推荐使用 **Git、Python 3.12 和 Node.js 24.x**。新开一个终端，按你的系统执行下面一组命令。
-
-**Windows · 桌面工作台**　[安装与排错](docs/guides/install-windows.md)
-
-```powershell
-git clone https://github.com/CCDawn/Vibelution.git
-cd Vibelution
-powershell -ExecutionPolicy Bypass -File scripts/install_windows.ps1 -Start
-```
-
-<details>
-<summary><strong>macOS / Linux · 浏览器工作台</strong></summary>
+先准备 **Git、Python 3.12 和 Node.js 24.x**。打开终端，下载项目。
 
 ```sh
 git clone https://github.com/CCDawn/Vibelution.git
 cd Vibelution
+```
+
+**[Windows](docs/guides/install-windows.md) · 桌面工作台**　用 PowerShell 运行
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/install_windows.ps1 -Start
+```
+
+**[macOS](docs/guides/install-macos.md) / [Linux](docs/guides/install-linux.md) · 浏览器工作台**　运行后打开终端给出的本机地址
+
+```sh
 bash scripts/install_posix.sh --start
 ```
 
-在浏览器中打开终端输出的本机地址。查看 [macOS](docs/guides/install-macos.md) 或 [Linux](docs/guides/install-linux.md) 安装指南。
+按[首次对话指南](docs/guides/first-conversation.md)配置本地模型或云端服务，重启工作台。在「对话」中选择一个 Agent，点会话旁的 `+`，就可以试试这个请求。
 
-</details>
-
-按[模型配置指南](docs/ops/config/INDEX.md)连接服务商或本地模型。打开工作台的「对话」，选择或新建一个 Agent，点击会话旁的 `+`，试着发一句话。
-
-> 请阅读这个项目的 README，列出新用户最容易卡住的三个步骤。先给建议，别改文件。
+> 阅读这个项目的安装说明，找出一处新用户可能卡住的地方。附上原文和修改建议，先别改文件。
 
 [第一次对话与排错](docs/guides/first-conversation.md) · [服务商配置示例](docs/ops/config/05-llm-vendor-recipes.md)
 

@@ -23,10 +23,8 @@ cl0udly runs a full OpenCode server on your Android phone. It unpacks Ubuntu 24.
 
 <p align="center">
   <a href="https://almost.ink/video/cl0udly-film.mp4">
-    <img src="docs/readme/film.webp" width="100%" alt="The cl0udly film: a sketch comes to life, then the app's features over a painted sky">
+    <img src="docs/readme/film.webp" width="100%" alt="The telephone that writes programs: a 1957 newsreel about cl0udly. Betty asks for a rocket game, Scout, Builder and Checker make it. Click to watch with sound">
   </a>
-  <br>
-  <sub><a href="https://almost.ink/video/cl0udly-film.mp4">Watch the film with sound</a></sub>
 </p>
 
 <p align="center">

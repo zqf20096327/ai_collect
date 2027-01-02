@@ -1,12 +1,12 @@
 # Best Free LLM APIs - awesome-free-llm-apis 🧠
 
-> A curated list of 64 permanently free LLM APIs - with rate limits, OpenAI SDK compatibility, available SDKs, speed tiers, and free model lists. No trial credits. No time-limited promos. No credit card required. Built for developers building AI apps on a free tier, with entries verified against official provider documentation.
+> A curated list of 65 permanently free LLM APIs - with rate limits, OpenAI SDK compatibility, available SDKs, speed tiers, and free model lists. No trial credits. No time-limited promos. No credit card required. Built for developers building AI apps on a free tier, with entries verified against official provider documentation.
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 ![Updated](https://img.shields.io/badge/updated-December%202026-brightgreen)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blue)
 ![License: CC0](https://img.shields.io/badge/license-CC0-lightgrey)
-![Providers](https://img.shields.io/badge/providers-64-orange)
+![Providers](https://img.shields.io/badge/providers-65-orange)
 
 **Keywords:** `free LLM API` · `free AI API` · `OpenAI compatible API` · `free GPT API` · `free Llama API` · `free inference API` · `LLM API key` · `no credit card AI API` · `free tier AI` · `open source LLM hosting`
 
@@ -31,7 +31,7 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 - [Provider APIs](#provider-apis---first-party-free-llm-apis) - companies that train or fine-tune their own models
   - includes Google Gemini, Mistral AI, Cohere, Zhipu AI, Merkium, Inola, OpenTyphoon, ModelScope
 - [Inference Providers](#inference-providers---free-third-party-llm-hosting) - third-party platforms hosting open-weight models
-  - includes Groq, AnyAPI, OpenRouter, GitHub Models, NVIDIA NIM, Hugging Face, Cloudflare, CLōD, Kluster AI, OpenClaw AI, Pollinations AI, CrowLLM, UnoRouter, Api.Airforce, Requesty, Runcrate, NovAI, Synap, Munito AI, Kado, Kilo AI Gateway, Plugsky, BlockRun, OVHcloud AI Endpoints, AI Horde, aichat.fyi, FreeInference, Mixlayer, Token Harbor, Vaaya, GrexLabs, Malibu, LLMTR, OriginCoder, SambaNova Cloud, Kitani, BazaarLink, OrcaRouter, Zro, KiosAPI, Routeway, Inpherio, Gonka Broker, dl.new, AetherComputee, MegaNova AI, FLOPMesh, LLM.kiwi, TensorNet App, SuperToken, Bytez, Heli, Fruit AI Relay, UncensoredLabs, NagaAI, Vercel AI Gateway
+  - includes Groq, AnyAPI, OpenRouter, GitHub Models, NVIDIA NIM, Hugging Face, Cloudflare, CLōD, Kluster AI, OpenClaw AI, Pollinations AI, CrowLLM, UnoRouter, Api.Airforce, Requesty, Runcrate, NovAI, Synap, Munito AI, Kado, Kilo AI Gateway, Plugsky, BlockRun, OVHcloud AI Endpoints, AI Horde, aichat.fyi, FreeInference, Mixlayer, Token Harbor, Vaaya, GrexLabs, Malibu, LLMTR, OriginCoder, SambaNova Cloud, Kitani, BazaarLink, OrcaRouter, Zro, KiosAPI, Routeway, Inpherio, Gonka Broker, dl.new, AetherComputee, MegaNova AI, FLOPMesh, LLM.kiwi, TensorNet App, SuperToken, Bytez, Heli, Fruit AI Relay, UncensoredLabs, NagaAI, Vercel AI Gateway, NexRoute
   - [Speed Tier Legend](#speed-tier-legend)
   - [Quick Comparison Table](#quick-comparison---free-llm-apis-at-a-glance)
   - [Code Snippets](#code-snippets---how-to-use-free-llm-apis-with-the-openai-sdk)
@@ -119,13 +119,13 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 
 ### [Inola](https://console.inola.ai/api-keys) 🇱🇺
 
-> Specialized AI models through one API, each trained for a task and returning structured outputs (answer probabilities) instead of free text; free plan without a card.
+> Models that work with documents: Resolver answers questions about a document with exact quotes from it, Decider makes decisions about a document with a probability for each answer. Free plan without a card.
 
 | Detail | Info |
 |---|---|
-| **Free Models** | decider-mini (decision model) |
-| **Rate Limits** | RPM Undocumented · about 25,000 documents/month across all models, assuming 1,000-token documents; actual capacity depends on the model ([pricing](https://inola.ai/#pricing)) |
-| **OpenAI Compat** | ❌ No - own REST API at `https://api.inola.ai/v1` |
+| **Free Models** | resolver-mini (exact quotes from a document), decider-mini (decisions) |
+| **Rate Limits** | 60 RPM · 100K TPM per model (returned by `GET /v1/models`) · up to 30,000 documents/month in batch or 15,000 real-time across all models; actual capacity depends on the model ([pricing](https://inola.ai/pricing/)) |
+| **OpenAI Compat** | ⚠️ Partial - `https://api.inola.ai/v1` accepts chat completions for decider-mini; resolver-mini uses the native endpoint `https://api.inola.ai/v1/infer` |
 | **SDKs** | REST |
 | **Speed Tier** | 🟡 Medium (default, not measured; no generated tokens, one forward pass per answer) |
 
@@ -980,6 +980,21 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 
 > Buying AI Gateway Credits moves the team to the paid tier and the monthly free credit no longer applies. Closed models are billed at provider list rates from the credit balance.
 
+### [NexRoute](https://nexroute.run) 🌐
+
+> OpenAI-compatible gateway with a permanent free tier on one open-weight chat model and one embedding model: 100,000 tokens and 200 requests a day, email sign-up, no credit card. Verified 1 January 2027.
+
+| Detail | Info |
+|---|---|
+| **Free Models** | `granite-4.0-h-micro` (IBM, 131K context), `bge-base-en-v1.5` (embeddings) |
+| **Rate Limits** | 100,000 tokens/day and 200 requests/day per account, resets 00:00 UTC; 1 request/second per key, one request at a time; max 2,048 output tokens per call ([free tier docs](https://nexroute.run/docs)) |
+| **OpenAI Compat** | ✅ Yes - `https://nexroute.run/v1` |
+| **SDKs** | Python (via `openai`), JS/TS (via `openai`), REST |
+| **Speed Tier** | 🟡 Medium (default, not measured) |
+
+> Past the daily quota, free models are served from any paid balance; with no balance the answer is 429 with the reset time, and nothing is charged. A one-time Telegram-link credit applies to paid models only and does not change the free quota. The free model is IBM Granite, an open-weight model, not a resold closed model.
+
+
 ---
 ## Speed Tier Legend
 
@@ -995,7 +1010,7 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 
   ## Quick Comparison - Free LLM APIs at a Glance
 
-  All 64 **free LLM API providers** side by side. Sorted by category (provider-first, then inference). Use this to pick the right free AI API for your use case before diving into the full entry above.
+  All 65 **free LLM API providers** side by side. Sorted by category (provider-first, then inference). Use this to pick the right free AI API for your use case before diving into the full entry above.
 
   | Provider | Best Free Model | RPM | RPD | OpenAI Compat | Speed |
   |---|---|---|---|---|---|
@@ -1004,7 +1019,7 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
   | Cohere | Command A | 20 | ~33/day | ⚠️ | 🟡 |
   | Zhipu AI | GLM-4.7-Flash | - | - | ✅ | 🟡 |
   | Merkium | charon-1.2 | 30 | Undocumented | ✅ | 🟡 |
-  | Inola | decider-mini | Undocumented | ~25,000 docs/month (1K-token docs) | ❌ | 🟡 |
+  | Inola | resolver-mini, decider-mini | 60 | Up to 30,000 docs/month in batch, 15,000 real-time | ⚠️ | 🟡 |
   | OpenTyphoon | Typhoon 2.5 30B A3B | 200 | - | ✅ | 🟡 |
   | ModelScope | Qwen4 35B A3B | Undocumented | 200 Magicubes/day | ✅ | 🟡 |
 | Groq | GPT-OSS 120B | 10 | 100 | ✅ | 🟢 |
@@ -1063,6 +1078,7 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 | UncensoredLabs | Qwen4 35B A3B Abliterated | 10 | Undocumented | ✅ | 🟡 |
 | NagaAI | Nemotron 3.5 Lightning (free) | 10 | 100 | ✅ | 🟡 |
 | Vercel AI Gateway | Nemotron 3.5 Lightning (free) | Lower limits | $5 credit / month | ✅ | 🟡 |
+| NexRoute | Granite 4.0 H Micro (free) | 1 (per second) | 200 (100K tokens/day) | ✅ | 🟡 |
 
   > \* Mistral free tier is token-volume capped (1B tokens/month), not RPD capped.
 > \* GrexLabs free tier is stated as unlimited with platform anti-abuse protections; capacity is shared and requests may be queued or shed.
@@ -1151,6 +1167,7 @@ PROVIDERS = {
     "uncensoredlabs": ("https://uncensoredlabs.dev/v1", "qwen4-35b-a3b-abliterated:free"),
     "nagaai": ("https://api.naga.ac/v1", "nvidia/nemotron-3.5-lightning:free"),
     "vercel": ("https://ai-gateway.vercel.sh/v1", "nvidia/nemotron-3.5-lightning-free"),
+    "nexroute": ("https://nexroute.run/v1", "granite-4.0-h-micro"),
 }
 ```
 

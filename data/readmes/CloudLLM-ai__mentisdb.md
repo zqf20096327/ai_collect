@@ -73,10 +73,10 @@ This produces a smaller binary with no audio dependencies.
 
 ### Prebuilt binaries
 
-Every [GitHub release](https://github.com/CloudLLM-ai/mentisdb/releases) ships
+Every [GitHub release](https://github.com/MentisWare/mentisdb/releases) ships
 ready-to-run `mentisdb` binaries for macOS (`mentisdb-macos-arm64`,
 `mentisdb-macos-x86_64`), Windows (`mentisdb-windows-x86_64.exe`) and Linux.
-Linux binaries come in two flavours (since 0.10.10, [#21](https://github.com/CloudLLM-ai/mentisdb/issues/21)):
+Linux binaries come in two flavours (since 0.10.10, [#21](https://github.com/MentisWare/mentisdb/issues/21)):
 
 | Asset | Local embeddings (FastEmbed) | Minimum glibc | Runs on |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ library it downloads needs glibc 2.38+ too.)
 
 ```bash
 # Example: Ubuntu 22.04 on x86_64
-curl -fLo mentisdb https://github.com/CloudLLM-ai/mentisdb/releases/latest/download/mentisdb-linux-x86_64-compat
+curl -fLo mentisdb https://github.com/MentisWare/mentisdb/releases/latest/download/mentisdb-linux-x86_64-compat
 chmod +x mentisdb && ./mentisdb --help
 ```
 
@@ -114,7 +114,7 @@ chmod +x mentisdb && ./mentisdb --help
 
 Release images are published to GitHub Container Registry for `linux/amd64` and
 `linux/arm64` (first published with 0.10.10.55). Tags: the release tag (for example
-`0.14.0.63`), the crate version (`0.14.0`, moves with each release of that version)
+`0.15.0.64`), the crate version (`0.15.0`, moves with each release of that version)
 and `latest`. This is also the way to get full features, including local embeddings,
 on Linux distros older than glibc 2.39 (see [Prebuilt binaries](#prebuilt-binaries)).
 
@@ -122,7 +122,7 @@ on Linux distros older than glibc 2.39 (see [Prebuilt binaries](#prebuilt-binari
 docker run -d --name mentisdb \
   -p 127.0.0.1:9471:9471 -p 127.0.0.1:9472:9472 -p 127.0.0.1:9475:9475 \
   -v mentisdb-data:/var/lib/mentisdb \
-  ghcr.io/cloudllm-ai/mentisdb:latest
+  ghcr.io/mentisware/mentisdb:latest
 ```
 
 **Always publish the ports on loopback** (`-p 127.0.0.1:9471:9471`, as above). Inside the
@@ -144,7 +144,7 @@ Docker Compose:
 ```yaml
 services:
   mentisdb:
-    image: ghcr.io/cloudllm-ai/mentisdb:latest
+    image: ghcr.io/mentisware/mentisdb:latest
     restart: unless-stopped
     ports:
       - "127.0.0.1:9471:9471"   # MCP (HTTP)
@@ -746,7 +746,7 @@ and `cert` work on the data directory directly and do not need the daemon.
   Background GitHub release check for `mentisdb`. Enabled by default; set `0`, `false`, `no`,
   or `off` to disable update checks after startup. Default: `true`
 - `MENTISDB_UPDATE_REPO`
-  Optional GitHub `owner/repo` override used by the updater. Default: `CloudLLM-ai/mentisdb`
+  Optional GitHub `owner/repo` override used by the updater. Default: `MentisWare/mentisdb`
 - `MENTISDB_HTTPS_MCP_PORT`
   HTTPS MCP server port. Default: `9473`. Set to `0` to disable HTTPS MCP.
 - `MENTISDB_HTTPS_REST_PORT`
@@ -1869,4 +1869,4 @@ MENTISDB_READ_KEY_FILE=builder.key MENTISDB_READ_AGENT_ID=builder MENTISDB_READ_
 `agent key generate` creates the Ed25519 pair on the machine you run it on,
 saves the private seed (64 hex characters) to an owner-only file (`--out FILE`,
 else `$MENTISDB_KEY_DIR/<public key prefix>.key`, default `~/.mentisdb/keys`;
-`--force` t
+`--force` to over

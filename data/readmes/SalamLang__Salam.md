@@ -92,6 +92,10 @@ The shell installer takes `--dir DIR`, `--version X.Y.Z`, `--os NAME`,
 `--arch NAME`, `--platform NAME`, `--no-modify-path`, `--no-color` and `--help`;
 run it with `--help` for the full list.
 
+The installers and `salam upgrade` download the `.tar.xz` release, which is
+about 40% smaller than the `.zip`, whenever `tar`, Python or the installed
+`salam` can unpack it. Otherwise, and for releases up to 0.7.8, they use the `.zip`.
+
 **Downloads from Iran and other restricted networks.** Where github.com or
 release-assets.githubusercontent.com time out, nothing needs to be configured:
 the installers, `salam upgrade` and `salam upgrade-std` try the mirror at
@@ -216,6 +220,15 @@ sh tools/bash/build-selfhost.sh                    # seed: the salam on PATH  ->
 sh tools/bash/build-selfhost.sh --seed=/path/to/salam --output=/tmp/salam
 sh compiler/tools/bash/bootstrap.sh "$(command -v salam)"   # three stages and a fixpoint check, in build/selfhost
 ```
+
+To run the compiler on itself without the scripts, point it at this checkout's
+`std/`, since an installed release reads its own, older copy:
+
+```sh
+SALAM_STD="$PWD/std" salam build compiler/
+```
+
+Releases after 0.7.9 pick the checkout's `std/` without the variable.
 
 `build-selfhost.sh` writes `salam` into the current directory and points the
 build at this checkout's `std/`. The result has no LLVM linked in, so it

@@ -1,18 +1,30 @@
-# Codeb — 大模型 API 中转站与 AI 编程桌面客户端
+# Codeb Desktop · 一键配置 17 款主流 AI 编程 CLI
 
-**官网 / 中转站入口 / 安装包下载**：<https://code.btluo.com/> （Windows / macOS / Linux 安装包，网页内直接下载）
+[官网与下载](https://code.btluo.com/) · [Windows x64 安装包](https://code.btluo.com/downloads/2.5.0/Codeb-2.5.0-x64.exe) · [支持的工具](#cli) · [MIT 许可证](LICENSE)
 
-> **Codeb 是一个多厂商大模型 API 中转站（API Relay / 统一 API 网关）**，线上中转服务地址为 <https://code.btluo.com>。它把多条上游渠道的模型能力汇聚成统一的 OpenAI / Anthropic / Gemini 兼容接口，用一把 `cb-` 开头的中转密钥即可调用，按量计费、无月费、无订阅。
->
-> **本仓库开源的是 Codeb 中转站的 PC 桌面客户端**：基于 Electron 构建，帮你把中转站的 Base URL 和密钥一键写入 20 种主流 AI 编程 CLI 并启动。你也可以不用桌面客户端，直接拿中转站密钥接入任何支持自定义 Base URL 的客户端、IDE 插件或自有后端。
+**在一个桌面应用里安装、配置和启动 Claude Code、Codex、Gemini CLI、OpenCode 等工具。** Codeb 自动处理不同 CLI 的配置文件、环境变量和启动参数。选择项目目录后，就能在内置多标签终端里用不同工具处理同一个项目。
 
-> **What is Codeb?** Codeb is an AI model API relay platform (multi-provider API gateway) hosted at <https://code.btluo.com>, exposing OpenAI-compatible, Anthropic Messages and Gemini-native endpoints behind a single `cb-` API key, billed per use from a USD balance. This repository contains its open-source desktop client (Electron), which automates writing the relay Base URL and key into 20 AI coding CLIs — but the relay API itself can be called directly from any app or script.
+**Codeb Desktop** is an open-source launcher for 17 AI coding CLIs. Set up your tools in one click, choose the latest available models, and use the built-in Codeb relay or bring your own API endpoint and key.
+
+## 快速开始
+
+1. 安装并登录 Codeb，选择编程 CLI 和项目目录。第三方 CLI 按需安装，不必预装全部工具。
+2. **选择接入方式**：用内置的 Codeb 官方中转站，直接使用账号密钥；或选择「自定义服务商」，填写自己的 API 地址和密钥。
+3. 从动态列表选择 GPT、Claude、Gemini、DeepSeek、Kimi、Qwen 等系列的最新可用模型，也可手填服务商的模型 ID。
+4. 点击「一键配置」，完成后点击「启动」。首次使用时，按工具提示确认项目权限。
+
+| Codeb 网络 | OpenAI Base URL | 默认界面语言 |
+| --- | --- | --- |
+| 国内 | `https://hk.btluo.com/v1` | 中文 |
+| 海外 | `https://code.btluo.com/v1` | 其他语言 |
+
+手动选线后会记住偏好，切换网络后请重新配置对应 CLI。模型可用性取决于提供商和工具支持的协议。客户端按 MIT 许可开源，模型调用按所选服务商的规则计费。
 
 Codeb 中转站与桌面客户端的分工：
 
 - **中转站负责「统一接口 + 渠道调度 + 计费」** — 接收标准协议请求，在多上游渠道的密钥池中选路转发，处理重试切换、流式输出与按量扣费；模型来自中转站上游渠道池，并非单一模型厂商官方直营，可用型号随上游渠道实时变化。
 - **桌面客户端负责「一键配置 + 本地启动」** — 自动安装 CLI、注入 `cb-` 中转密钥与模型参数、写入配置文件、在内置 PTY 终端启动；提供密钥管理、余额与用量查看、环境检测、系统托盘、中英双语界面与自动更新。
-- **配置后流量直达中转站** — 桌面端只写配置和启动进程，不在本地做代理转发；CLI 启动后直接请求 `https://code.btluo.com`，即使关闭桌面客户端也不影响已配置好的 CLI 使用。
+- **配置后流量直达中转站** — 桌面端只写配置和启动进程，不在本地做代理转发；CLI 启动后直接请求所选线路或自定义 API，即使关闭桌面客户端也不影响已配置好的 CLI 使用。
 
 ## 中转站功能（Codeb API Relay）
 
@@ -104,7 +116,9 @@ print(message.content[0].text)
 
 更多语言（Node.js、Gemini SDK）示例见官网 <https://code.btluo.com/app/> →「API 密钥」→「API 对接文档」。
 
-## 支持的 CLI 工具（20 种）
+<a id="cli"></a>
+
+## 集成的 CLI 工具（17 款）
 
 | # | CLI 工具 | 说明 | 官方文档 |
 |---|---------|------|---------|
@@ -116,64 +130,55 @@ print(message.content[0].text)
 | 6 | Gemini CLI | Google Gemini CLI | [文档](https://github.com/google-gemini/gemini-cli) |
 | 7 | Codex CLI | OpenAI Codex CLI | [文档](https://github.com/openai/codex) |
 | 8 | Copilot CLI | GitHub Copilot CLI | [文档](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli) |
-| 9 | Cursor | Cursor CLI（`cursor-agent` 命令） | [文档](https://cursor.com/cn/docs/cli/reference/authentication) |
-| 10 | Aider | 开源 AI Pair Programming | [文档](https://aider.chat/docs) |
-| 11 | Kiro | AWS Kiro CLI | [文档](https://kiro.dev/docs/cli/authentication/) |
-| 12 | Qoder CN CLI | 阿里云 Qoder CLI（中国版） | [文档](https://help.aliyun.com/zh/lingma/qodercli-cn/user-guide/qoder-cli-cn-get-started-quickly) |
-| 13 | Qoder CLI | Qoder CLI（国际版） | [文档](https://docs.qoder.com/zh/cli/quick-start) |
-| 14 | Trae | 字节跳动 Trae AI CLI | [文档](https://docs.trae.cn/cli_login-token) |
-| 15 | Crush | Charm 终端 AI Agent | [文档](https://github.com/charmbracelet/crush) |
-| 16 | Antigravity | Google Antigravity CLI | [文档](https://antigravity.google/docs/cli/install) |
-| 17 | Cline CLI | Cline 终端 AI 编程助手 | [文档](https://docs.cline.bot/cline-cli/installation) |
-| 18 | Qwen Code | 阿里通义 Qwen Code CLI | [文档](https://qwenlm.github.io/qwen-code-docs/zh/) |
-| 19 | Deep Code | DeepSeek Deep Code CLI | [文档](https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/deepcode/) |
-| 20 | iFlow CLI | 心流 iFlow CLI | [文档](https://platform.iflow.cn/cli/quickstart) |
+| 9 | Aider | AI 结对编程 | [文档](https://aider.chat/docs) |
+| 10 | TRAE CLI | 字节跳动 TRAE CLI | [文档](https://docs.trae.cn/cli_login-token) |
+| 11 | Crush | Charm 终端 AI Agent | [文档](https://github.com/charmbracelet/crush) |
+| 12 | Antigravity | Google Antigravity CLI | [文档](https://antigravity.google/docs/cli/install) |
+| 13 | Cline CLI | Cline 终端 AI 编程助手 | [文档](https://docs.cline.bot/cline-cli/installation) |
+| 14 | Qwen Code | 阿里通义 Qwen Code CLI | [文档](https://qwenlm.github.io/qwen-code-docs/zh/) |
+| 15 | Deep Code | Deep Code CLI | [文档](https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/deepcode/) |
+| 16 | Pi Coding Agent | Pi 终端编程助手 | [文档](https://pi.dev/) |
+| 17 | iFlow CLI | 心流 iFlow CLI | [文档](https://platform.iflow.cn/cli/quickstart) |
 
-每种工具均提供：一键安装（npm / pip / 安装脚本，按工具而异）、API 密钥环境变量自动注入、模型参数配置、常用命令与斜杠命令速查。
+v2.5.0 在 Windows 上使用真实 CLI 和本地模拟中转验证了其中 15 款的问答流程，Cline 采用非自动审批模式。Crush 和 Antigravity 已提供配置入口，本轮未完成实机验证。第三方工具可能需要单独安装运行环境或授权。
 
 ## 支持的模型与价格
 
 模型目录与价格由 Codeb 中转站统一维护并通过 `/api/models` 动态下发，客户端按当前可用模型展示并支持一键切换。实时可调用的非视频模型也可调用 `GET https://code.btluo.com/v1/models`（携带 `cb-` 密钥）查询。
 
 <!-- MODELS_SUMMARY:BEGIN 由 scripts/gen-models-doc.js 生成，请勿手改 -->
-官方服务当前收录 **144 个模型**（文本 89 · 图片 31 · 音频 16 · 视频 5 · 向量 3），来自 21 个厂商/来源。完整清单与价格见 [MODELS.md](MODELS.md)。
+截至 2027-01-01 21:48（北京时间），Codeb 中转站提供 **124 个可用模型**（文本 115 · 图片 3 · 视频 2 · 向量 3 · 重排 1），来自 15 个厂商/来源。完整清单与价格见 [MODELS.md](MODELS.md)。
 
 | 模态 | 数量 | 计价单位 |
 |---|---|---|
-| 文本 | 89 | USD / 1M tokens（输入 / 输出） |
-| 图片 | 31 | 1M tokens / 次 / 张 |
-| 音频 | 16 | 次 / 万字符 / 秒 |
-| 视频 | 5 | 秒 |
+| 文本 | 115 | USD / 1M tokens（输入 / 输出） |
+| 图片 | 3 | 1M tokens / 次 |
+| 视频 | 2 | 次 |
 | 向量 | 3 | 1M tokens |
+| 重排 | 1 | 1M tokens |
 
 各厂商最新型号（示例，同一类型只列最新版本）：
 
 | 厂商 | 最新型号 |
 |---|---|
-| OpenAI | GPT 6.3 Astra · GPT Image 2.6 Sunburst · Text Embedding 3 Large |
+| OpenAI | GPT 6.3 Astra · GPT Image 2.6 · Text Embedding 3 Large |
 | Anthropic | Claude Opus 5.6 · Claude Sonnet 5.6 · Claude Fable 5.2 · Claude Haiku 5.5 |
 | Google | Gemini 4 Neon · Gemini 4 Argon · Gemini 4 Carbon · Gemini 4 Hydrogen |
 | xAI | Grok 4.7 |
 | 智谱 AI (Zhipu) | GLM 5.4 · GLM 5.3 Flash |
-| 月之暗面 (Moonshot) | Kimi K3.1 Pro · Kimi K3 |
+| 月之暗面 (Moonshot) | Kimi K3.1 Pro · Kimi K3.2 Flash · Kimi K2.7 Code |
 | 深度求索 (DeepSeek) | DeepSeek V4 Pro · DeepSeek V4.1 Flash |
 | 阿里通义 (Alibaba) | Qwen4 Max |
 | 腾讯 (Tencent) | Hunyuan Hy4 |
 | 小米 (Xiaomi) | MiMo V2.6 Pro · MiMo V2.6 Flash |
-| MiniMax | MiniMax M4 · MiniMax M3.1 Flash · MiniMax Speech 2.8 HD · MiniMax H3-Z |
-| 阿里通义 (Qwen) | Qwen Image Max · Z-Image Turbo |
-| 字节跳动 (Doubao) | Doubao Seedream 5.0 Lite |
-| Midjourney | Midjourney Imagine |
-| ElevenLabs | ElevenLabs V4 · ElevenLabs V4 Turbo · ElevenLabs Scribe V3 |
-| Suno | Suno Music |
-| 快手可灵 (Kling) | Kling Image V4 Long |
-| 阿里云百炼 | Wan 2.6 图生视频 |
-| Muse | Muse Image · Muse Video |
-| Magi | Magi 2 |
+| MiniMax | MiniMax M4 · MiniMax M3.1 Flash |
+| 字节跳动 (Volcengine) | 豆包 Seed 2.1 Pro |
+| 阿里通义 (Qwen) | Qwen3 Rerank |
+| 快手可灵 (Kling) | Kling 4.0 Flash |
 
 完整清单（含渠道自定义模型）与价格见 [MODELS.md](MODELS.md)。
 
-数据快照：2026-12-23 23:14（北京时间）
+数据快照：2027-01-01 21:48（北京时间）
 <!-- MODELS_SUMMARY:END -->
 
 > - 表中「我们的起价」为当前可用密钥中最低的实际售价；实际扣费按命中的渠道/分组计算，低价候选失败切换时可能落到更贵分组，以个人中心「计费说明」的实时数据为准。
@@ -187,7 +192,7 @@ print(message.content[0].text)
 |------|------|
 | OAuth 登录 | 浏览器打开网页确认授权，经 `codeb://auth` 自定义协议携带一次性授权码回到客户端换取 JWT（复用 Web 端账号体系） |
 | 密钥管理 | 获取 / 更换中转站 API 密钥（`cb-`），查看密钥支持模型 |
-| 一键配置 | 支持 20 种主流 CLI 工具的一键安装、环境变量/密钥注入、模型设置与配置文件写入 |
+| 一键配置 | 支持 17 种主流 CLI 工具的一键安装、环境变量/密钥注入、模型设置与配置文件写入 |
 | 一键启动 | 按当前选中模型生成启动命令，直接在内置终端运行（CLI 选择器不包含视频模型） |
 | PTY 终端 | 内置伪终端（node-pty + xterm.js），支持交互式 TUI 程序（多标签页）与右侧文件浏览器 |
 | 环境检测 | 检测 Node.js 及各 CLI 工具的安装状态、版本、路径 |
@@ -242,7 +247,7 @@ print(message.content[0].text)
         ├── index.html        # 应用骨架（左侧控制面板 + 可拖拽分隔条 + 右侧终端/文件区）
         ├── styles.css        # 深色主题样式
         ├── app.js            # 视图逻辑（仪表盘、充值/兑换弹窗、设置）
-        ├── code-tools.js     # 20 种 CLI 工具目录（安装/命令/文档/配置类型）
+        ├── code-tools.js     # 17 种 CLI 工具目录（安装/命令/文档/配置类型）
         ├── i18n.js           # 中英双语翻译
         └── terminal.js       # xterm.js 终端封装组件
 ```
@@ -313,7 +318,7 @@ ADMIN_TOKEN="<管理员JWT>" npm run build:publish -- win --publish
 1. **桌面客户端 ↔ 中转站管理接口（`/api/*`）**：渲染进程不直接访问后端，由主进程（`src/main/api.js`）统一调用后端 `/api/*` 接口获取账号信息、`cb-` 中转密钥（`/api/user/current-key` 返回中转 `baseUrl`）、模型目录、余额、兑换码与版本信息。登录流程为：主进程生成随机 `session` 并打开 `${apiBaseUrl}/app/#desktop-auth?session=...`（5 分钟超时）→ 网页确认后调用 `POST /api/oauth/desktop-authorize` 获取一次性 `code`（存后端 KV，120 秒有效）→ 浏览器跳转 `codeb://auth?code=...&session=...` 回到客户端（Windows 走 `second-instance`，macOS 走 `open-url`）→ 主进程校验 `session` 一致后调用 `POST /api/oauth/desktop-token` 换取 JWT。
 2. **CLI / 第三方应用 ↔ 中转站 API（`/v1/*`、`/v1beta/*` 等）**：桌面端「一键配置」把中转站的 Base URL 与 `cb-` 密钥写进本地 CLI 的配置文件或环境变量（例如 `ANTHROPIC_BASE_URL`、`OPENAI_BASE_URL`）。配置完成后，**CLI 直接请求中转站 API，模型流量不经过桌面端转发**；安装、写配置和终端运行都在本地完成，配好后关闭桌面客户端也不影响 CLI 继续调用中转站。
 
-> 注意：桌面端「设置」里改的是管理接口地址（`apiBaseUrl`）；一键配置写入 CLI 的中转地址默认取密钥接口返回的 `baseUrl`（也可以在客户端里使用自定义 API 地址与密钥模式手动指定）。
+> 注意：桌面端「设置」里改的是管理接口地址（`apiBaseUrl`）；写入 CLI 的模型接口由网络选择或自定义 API 决定。部分 CLI 将密钥保存在本机配置文件或用户环境变量中，请勿公开这些文件或日志。
 
 ## 安全
 

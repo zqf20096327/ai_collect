@@ -201,6 +201,17 @@ also update `q36moe.gguf` for older scripts. Run commands from the repository
 root; `q36-agent --chdir /path/to/project` sets the agent's tool directory
 after loading its model and runtime assets.
 
+Chat, server and worker default to 32,768 tokens. The agent defaults to
+100,000. Use `--ctx` to request a larger [context](docs/KV_CACHE.md#context-limits),
+up to 1,048,576 tokens on supported models. For a [distributed run](docs/DISTRIBUTED.md#context-size),
+set it on both boards.
+
+On a single Vulkan device, [`--autotomy`](docs/KV_CACHE.md#autotomy) grows
+the KV cache with the conversation. Under pressure QuarkStar releases the
+draft head, then streams cold routed experts from the model file on demand.
+For dense models, the target weights and full requested context must fit
+without the draft head. QuarkStar checks this before loading the head.
+
 The server listens at `http://127.0.0.1:8000` by default; see [serving](docs/SERVER.md)
 for API access and multiple sessions.
 
@@ -234,9 +245,10 @@ shell commands, processes, and the web.
 ```
 
 Sessions are stored in `~/.q36/kvcache`. Use `/save`, `/list`, and
-`/switch <sha>` to save and resume work. Qwen4 replays saved tokens when
-restoring a session from disk. `/strip <sha>` keeps the text and title while
-removing the checkpoint payload. Sessions containing images cannot yet be saved.
+`/switch <sha>` to save and resume work. Compatible Vulkan text sessions
+[restore directly from disk](docs/KV_CACHE.md#what-restores-without-prefill)
+on one or two boards. `/strip <sha>` keeps the text and title while
+removing the checkpoint payload. Image sessions rebuild from saved images.
 
 Use `/hints on` for occasional short explanations of the programming choices
 behind the work, and `/hints off` to stop them. See the [agent guide](docs/AGENT.md)

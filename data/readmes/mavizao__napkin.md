@@ -5,202 +5,198 @@
 <h1 align="center">NAPKIN</h1>
 
 <p align="center">
-  <strong>Run large language models on AMD Ryzen AI RDNA 3.5 + XDNA 2 APUs, on Windows 11 or Linux.</strong><br>
-  A native GPU + NPU inference engine for Strix Halo (<code>gfx1151</code>, 128 GB) and Strix Point / Krackan Point (<code>gfx1150</code> / <code>gfx1152</code>, 48–64 GB).
+  <strong>Open-source local LLM inference for AMD Ryzen AI APUs on Windows 11 and Linux.</strong><br>
+  Native RDNA 3.5 GPU + XDNA 2 NPU · Strix Halo, Strix Point and Krackan Point<br>
+  <a href="LICENSE">Apache 2.0</a> · <a href="kernels/">Engine source</a> · <a href="docs/BUILDING.md">Build from source</a> · <a href="https://github.com/mavizao/napkin/releases/latest">Latest release</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/mavizao/napkin/releases/latest"><img src="https://img.shields.io/github/v/release/mavizao/napkin?label=release&color=f59e0b" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-475569" alt="Apache-2.0 license"></a>
-  <img src="https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux-475569" alt="Windows 11 and Linux">
-</p>
+[Hardware and memory](#hardware-and-memory) · [Install](#install) · [Models](#models) · [Use it](#use-it) · [Speed](#speed) · [Quality](docs/QUALITY.md) · [Guide](docs/GUIDE.md)
 
-<p align="center">
-  <a href="#speed">Speed</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#models">Models</a> ·
-  <a href="#use-it">Use it</a> ·
-  <a href="docs/GUIDE.md">Guide</a> ·
-  <a href="BENCHMARKS.md">Benchmarks</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
-</p>
+NAPKIN runs language and vision models locally. It includes a chat, a dashboard and an HTTP API compatible with OpenAI and Anthropic clients. The [native engine and GPU kernels](kernels/), [NPU tooling](tools/README.md), [model loaders and CLI](napkin/) are available as source. You can build the engine yourself or use the prebuilt binaries. **Model weights are downloaded separately and have their own licenses.**
 
----
+## Hardware and memory
 
-NAPKIN downloads a model, loads it into GPU memory and serves it on your machine, with an **OpenAI and Anthropic compatible
-API**, a web chat and a live dashboard. It does not wrap llama.cpp, vLLM or PyTorch: the GPU kernels, the weight loader and the
-scheduler are its own.
+**Do I need 128 GB for Strix Halo? No.** On a **64 GB Strix Halo** machine you can run **Qwen4-35B-A3B or Muse Glimmer 1.5**. The 128 GB requirement belongs to **Flash Next and Mistral 5 Nano**, not to `gfx1151`. The Ryzen AI Max+ 395 with 128 GB is our benchmark machine.
 
-- **GPU and NPU on the same prompt.** All three models require the XDNA 2 NPU. It handles dense and MoE projections across layers (in both Normal and `--fast` modes on Qwen4-35B-A3B, and in `--fast` on Qwen3.8-Flash-Next and Mistral 5 Nano) while the GPU runs the rest.
-- **Eco mode (`--eco-mode`).** Pushes more prefill onto the ~0.5 W NPU (available in both Normal and `--fast` on Qwen4-35B-A3B) and, on Windows 11 with G-Helper, caps the APU at 36 W: up to **2,429 tok/s** on Qwen4-35B-A3B and **27–30 °C cooler** (56–58 °C GPU vs 83–89 °C at 93 W) with quieter fans. On native Linux or without G-Helper it runs the extra NPU offload gracefully without failing ([details](docs/GUIDE.md#eco-mode---eco-mode)).
-- **Fast in long conversations, up to 1M context.** Native `1,048,576`-token (`1M`) context on Qwen4-35B-A3B and Mistral 5 Nano (and `1M` via `--yarn` on Qwen3.8-Flash-Next). Each turn reads only what is new (109–275 ms time to first token for a +100-token follow-up after 32k tokens), with automatic RAM-aware background Engram warmup on systems with spare RAM.
-- **Multi-model co-residency on 128 GB.** Serve two models at the same time (`napkin serve qwen4-35b-a3b mistral-5-nano` or `--auto-load-lru`) with zero reload latency and cross-process GPU/NPU arbitration.
-- **Up to four requests at the same time**, in one engine that shares the work between them.
-- **Text and images**, scanned PDFs, tool calls and thinking, across all three models.
-- **Your own fine-tunes.** `napkin import` converts a fine-tune, a merge or a LoRA of these models to the format of the engine.
-- **Works with Claude Code** and with any client of the two APIs.
+| Model | Minimum installed RAM | Supported GPU targets | Model download |
+|---|---:|---|---:|
+| Qwen4-35B-A3B v2 | **48 GB** | Strix Halo, Strix Point, Krackan Point | 42 GB |
+| Muse Glimmer 1.5 30B | **48 GB** | Strix Halo, Strix Point, Krackan Point | 18 GB |
+| Mistral 5 Nano | **128 GB** | Strix Halo | 65 GB |
+| Qwen3.8-Flash-Next | **128 GB** | Strix Halo | 123 GB |
 
-## Speed
+Strix Halo is `gfx1151`, Strix Point `gfx1150` and Krackan Point `gfx1152`. The [catalog](models/catalog.json) lists **per-model** requirements, not a guarantee that every slot count, context size or pair of models fits. On a smaller system, start with one model and let NAPKIN choose the profile. The largest models also need a compatible GPU, not just enough RAM.
 
-<p align="center">
-  <img src="assets/charts/00_tok_s.png" alt="Three panels in tokens per second: reading the prompt by its size, writing with one request, and writing with four requests at the same time, by kind of answer" width="100%">
-</p>
-
-<!-- speed:readme -->
-| Tokens per second | Qwen3.8-Flash-Next | Qwen4-35B-A3B | Mistral 5 Nano |
-| :--- | ---: | ---: | ---: |
-| **Reading the prompt** | | | |
-| 4k-token prompt | 2,004 | 4,505 | 3,107 |
-| 8k-token prompt | 2,168 | 4,596 | 3,043 |
-| 32k-token prompt | 2,094 | 4,333 | 2,934 |
-| 256k-token prompt | 1,777 | 3,392 | 2,218 |
-| **Writing, one request** | | | |
-| JSON answer | 111 | 189 | 137 |
-| Code answer | 78 | 183 | 106 |
-| Prose answer | 52 | 93 | 87 |
-| Prose answer, after a 32k-token prompt | 47 | 109 | 90 |
-| **Writing, four requests at the same time, the four added** | | | |
-| Four requests (JSON, code, math, prose) | 103 | 222 | 152 |
-<!-- /speed -->
-
-<sub>NAPKIN v2.9.0 on a Ryzen AI Max+ 395 at 93 W, native Linux (Ubuntu 24.04.5, kernel 7.4, ROCm 10.3, <code>amdxdna</code>), <code>--fast</code>, <code>temperature 0</code>, thinking off, warm Engram cache, measured by the client through the HTTP server. Median of three; one prompt from 64k up. Four requests: the tokens of the four answers divided by the time of the group, so divide by four for the speed of each one. <a href="BENCHMARKS.md">BENCHMARKS.md</a> has every size, Windows 11 Cold/Hot/Follow-up numbers, <code>--eco-mode</code> (&lt; 40 W) speeds and temperatures, and what changed from v2.8.0.</sub>
+- **Installed RAM** is system memory shared by the CPU and integrated GPU. The download column is disk space for the model, not a VRAM requirement.
+- **2 GB UMA** is the graphics reservation at boot, **not** the maximum memory available for inference. NAPKIN uses a shared host pool configured for 90% of RAM. Supported reservation: 2–4 GB; target: 2 GB. Windows requires HAGS disabled.
+- **Free memory matters.** A loaded model also needs session buffers, KV cache and NPU workspace. Larger contexts, more slots, other applications and additional loaded models compete for the same physical RAM. See [memory budgets](docs/GUIDE.md#slots-context-and-memory).
 
 ## Install
 
-You need an **AMD Ryzen AI APU with RDNA 3.5 GPU + XDNA 2 NPU** — **Ryzen AI Max+ 395 / 390 / 385 (`gfx1151`, 128 GB RAM / 64 GB UMA for all three models)**, or **Ryzen AI 9 / 7 / 5 Strix Point (`gfx1150`) and Krackan Point (`gfx1152`) with 48 GB or 64 GB RAM** (for `Qwen4-35B-A3B`) — plus **Python 3.12** and Git. Every model requires an accessible XDNA 2 NPU
-and its [driver](docs/GUIDE.md#requirements). On native Linux, **keep the IOMMU enabled** and
-**use the current NPU firmware**, `1.1.2.64` or later: the one in Ubuntu 24.04 (`1.0.0.166`) is too old and [requests fail](docs/GUIDE.md#npu-firmware-on-linux).
+Use Git and Python 3.12 on Windows or Python 3.12+ on Linux. Read the [requirements](docs/GUIDE.md#requirements) first: the memory setup changes system settings and may require a reboot. Run `napkin doctor` after rebooting. The examples use Qwen4 so they also work on supported 48 GB and 64 GB machines with enough free memory.
 
-**Windows 11** (PowerShell)
+**Windows 11 — PowerShell**
 
 ```powershell
 git clone https://github.com/mavizao/napkin.git C:\NAPKIN
 cd C:\NAPKIN
-.\napkin doctor                # checks the machine; fix every FAIL line
-.\installer\install.ps1        # Python packages and ROCm
-.\napkin pull                  # choose a model and download it
-.\napkin serve                 # choose the mode and the slots, and start
+.\installer\install.ps1
+# After the required reboot, reopen PowerShell in C:\NAPKIN.
+.\napkin doctor
+.\napkin pull qwen4-35b-a3b
+.\napkin serve qwen4-35b-a3b
 ```
+
+The installer configures the shared pool and HAGS and attempts to set UMA through AMD Variable Graphics Memory. If unsupported, set UMA in firmware. If PowerShell blocks scripts, see your local execution policy before changing it.
 
 **Native Linux**
 
-```bash
+```sh
 git clone https://github.com/mavizao/napkin.git ~/napkin && cd ~/napkin
-./installer/install.sh --install-rocm-wheel    # Python packages and ROCm; without the option, it uses the one in /opt/rocm
-./napkin.sh doctor                             # checks the machine; fix every FAIL line
-./napkin.sh pull                               # choose a model and download it
-./napkin.sh serve                              # choose the mode and the slots, and start
+./installer/install.sh --configure-unified-memory
+# If /opt/rocm is not installed:
+./installer/install.sh --install-rocm-wheel
+# Reboot with 2 GB UMA, then return to ~/napkin.
+./napkin.sh doctor
+./napkin.sh pull qwen4-35b-a3b
+./napkin.sh serve qwen4-35b-a3b
 ```
 
-Then open the chat at **<http://127.0.0.1:8080/chat>** or the dashboard at **<http://127.0.0.1:8080>**.
+Keep the IOMMU enabled for the NPU. Check the [Linux firmware requirement](docs/GUIDE.md#npu-firmware-on-linux) and [ROCm setup](docs/GUIDE.md#which-rocm-napkin-uses). GPU + NPU is the default. On affected Strix Halo firmware, Windows may disable the NPU automatically and native Linux may pin FCLK to 2 GHz while the model is loaded. See [firmware safeguards and GPU-only mode](docs/GUIDE.md#loading-and-serving) before overriding them. WSL2 does not expose the NPU.
 
-If PowerShell says that running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+Open the [chat](http://127.0.0.1:8080/chat) or [dashboard](http://127.0.0.1:8080). The server listens locally by default. See [network access](docs/GUIDE.md#network-access) before exposing it.
 
-**To update**, stop the model, get the new version and run the installer again:
-
-```powershell
-.\napkin resident --stop
-git pull
-.\installer\install.ps1
-.\napkin pull all              # downloads only what changed in the engines and the weights
-```
-
-On Linux, use `./napkin.sh` and `./installer/install.sh`. If you only use imported models, `napkin pull <variant id>` updates the engine and
-downloads no weights. The [changelog](CHANGELOG.md) says what changes in each version.
+**Updating:** `napkin update` can restore a single loaded model; unload additional models first. For a manual update, stop the server and residents, update the clone, rerun the installer and run `napkin pull <model-id>` for each installed model. `napkin pull all` can download additional compatible models. See [updating an old clone](docs/GUIDE.md#updating-from-an-old-clone) and the [changelog](CHANGELOG.md).
 
 ## Models
 
-| | Qwen3.8-Flash-Next | Qwen4-35B-A3B | Mistral 5 Nano |
-| :--- | :---: | :---: | :---: |
-| **Id in the commands** | `qwen3.8-flash-next` | `qwen4-35b-a3b` | `mistral-5-nano` |
-| **APU targets (`RAM`)** | `gfx1151` (`128 GB`) | `gfx1150/1151/1152` (`48–128 GB`) | `gfx1151` (`128 GB`) |
-| **Download** | 123 GB | 42 GB | 65 GB |
-| **Weights in GPU memory** | ~63.2–64.5 GiB | **18.6 GiB** (`--fast`) / **19.1 GiB** (Normal) | ~49.2–51.0 GiB |
-| **Longest context (`1` slot)** | 1,048,576 (`--yarn`) / 262,144 native | **1,048,576 tokens** | **1,048,576 tokens** |
-| **Images and scanned PDF files** | yes | yes | yes |
-| **Thinking levels** | low, medium, xhigh | low, high, xhigh | low, high, max |
-| **Requires the NPU** | yes | yes | yes |
+All four models support text, images and scanned PDFs. Context limits below are **per slot** and depend on free memory. They are not retrieval accuracy claims.
 
-Qwen4-35B-A3B compiles as a tri-arch fatbin (`gfx1150`, `gfx1151`, `gfx1152`) and fits on 48 GB and 64 GB unified-memory laptops and mini-PCs (automatically adapting slot count `4 → 2 → 1`, FP8 KV cache, and XRT NPU ring budgets).
+| Model ID | Native context | Thinking levels |
+|---|---:|---|
+| `qwen4-35b-a3b` | 1,048,576 | low, high, xhigh |
+| `muse-glimmer-1.5` | 1,048,576 | low, medium, high, xhigh |
+| `mistral-5-nano` | 1,048,576 | low, high, max |
+| `qwen3.8-flash-next` | 262,144 (up to 1,048,576 with `--yarn`) | low, medium, xhigh |
 
-- **Two modes & verified HumanEval accuracy.** On `Qwen4-35B-A3B v2`, the 40-layer `shared_expert` is preserved in BF16 on disk and runs in exact per-channel INT8 (`0 ULP` `Int8-6b-Patch` on GPU and lossless `bfp16ebs8` on NPU) in **both** modes, alongside a direct `FP32 → FP8` Engram LUT:
-  - **Normal mode** keeps all dense trunk layers in INT8 with **100% full-layer zero-drain XDNA 2 NPU prefill** (`3,618–4,039 tok/s` Cold / **`4,577 tok/s`** Hot at 93 W; **`58.68 tok/s`** `M=1/logprobs`) and scores **`156 / 164` (`95.12%`)** on official HumanEval (`294.5 tok/s` across 4 slots).
-  - **`--fast` mode** moves selected dense layers to MSE-optimal 4-bit MXFP4 (`18.63 GiB` VRAM, **`4,550 tok/s`** Hot prefill, **`61.10 tok/s`** `M=1/logprobs`) and scores **`153 / 164` (`93.29%`)** on HumanEval (`308.3 tok/s` across 4 slots).
-- **1M context & multi-model co-residency.** See [Slots, context and memory](docs/GUIDE.md#slots-context-and-memory) for `--kv-cache fp8`, `--kv-pool` up to `1,048,576` tokens, and serving multiple models simultaneously on 128 GB (`napkin serve qwen4-35b-a3b mistral-5-nano`).
+Glimmer loads Meta's official QAT INT4 weights without requantization and uses a DFlash2 assistant. Qwen4 v2 keeps the shared expert in BF16 on disk. `--fast` changes selected projections on Qwen and Nano; it does not change Glimmer's weight format. See [architecture and precision](ARCHITECTURE.md) and [API settings](docs/GUIDE.md#api-details) for details.
+
+**How much memory does a loaded model use?** Windows 11 release measurements on the 128 GB machine, in GiB of shared GPU memory, before opening a serving session:
+
+| Model | Fast | Normal |
+|---|---:|---:|
+| Qwen4 | 18.538 | 19.121 |
+| Glimmer | 13.517 | 13.517 |
+| Nano | 49.457 | 51.205 |
+| Flash Next | 61.760 | 62.987 |
+
+These are process allocations, not minimum RAM requirements. The [release data](benchmarks/results/windows/results_v3.0.0_win_93w.json) also include session snapshots. On models with a shared cache, `--kv-pool` limits the total tokens shared across slots, which can exceed one slot's context. Nano uses dedicated FP8 KV per slot and rejects this option. See [examples](docs/GUIDE.md#slots-context-and-memory).
 
 ## Use it
 
-**From any OpenAI client**
+**Keep two models loaded.** For example, on a 128 GB system with enough free memory, download both models and start one server:
 
-```bash
+```sh
+napkin pull qwen4-35b-a3b
+napkin pull muse-glimmer-1.5
+napkin serve qwen4-35b-a3b muse-glimmer-1.5
+```
+
+Select Qwen4 for coding and Glimmer for screenshots by model ID. The [dashboard and chat](docs/GUIDE.md#loading-and-changing-models) can load, replace or unload a model and change its slots or context without restarting the server. Check `/v1/models` for the loaded IDs. The throughput tables below measure **one model at a time**.
+
+**Send a request**
+
+```sh
 curl http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" \
-  -d '{"model": "Qwen4-35B-A3B", "messages": [{"role": "user", "content": "Hello!"}]}'
+  -d '{"model":"Qwen4-35B-A3B","messages":[{"role":"user","content":"Hello!"}]}'
 ```
 
 | Address | What it is |
-| :--- | :--- |
-| `/v1/chat/completions`, `/v1/responses`, `/v1/completions`, `/v1/models` | OpenAI API |
-| `/v1/messages`, `/v1/messages/count_tokens` | Anthropic API |
-| `/chat` | Web chat, where you can also switch the model |
-| `/` | Dashboard with live speed, memory and history |
+|---|---|
+| `/v1/chat/completions`, `/v1/responses`, `/v1/completions`, `/v1/models` | OpenAI-compatible API |
+| `/v1/messages`, `/v1/messages/count_tokens` | Anthropic-compatible API |
+| `/chat`, `/` | Chat and dashboard from [llm-http-server](https://github.com/mavizao/llm-http-server) |
 
-**From Claude Code**, on the local model:
-
-```powershell
-.\claude-wrapper.ps1 -Model Qwen4-35B-A3B -ContextTokens 131072      # Linux: ./claude-wrapper.sh --model ...
-```
-
-**Load a model without the questions**
+**Choose a mode.** With the server stopped and no conflicting resident, for example:
 
 ```powershell
-.\napkin resident --fast --model mistral-5-nano                       # the weights stay loaded in the background
-.\napkin serve --model mistral-5-nano --slots 4 --context 131072      # Ctrl+C stops the server, not the weights
-.\napkin resident --stop                                              # frees the memory and restores power limits
-```
-
-In [eco mode](docs/GUIDE.md#eco-mode---eco-mode), the resident takes the option and `serve` follows it:
-
-```powershell
-.\napkin resident --fast --eco-mode --model qwen4-35b-a3b             # more work on the NPU; 36 W cap on Windows with G-Helper
+.\napkin resident --fast --model qwen4-35b-a3b
 .\napkin serve --model qwen4-35b-a3b
+# After stopping the server, unload the weights when finished:
+.\napkin resident --stop
 ```
 
-**Import a fine-tune, a merge or a LoRA** of Qwen3.8-Flash-Next, Qwen4-35B-A3B or Mistral 5 Nano. The official model does not have to be downloaded:
+`--fast` belongs to `resident`. [Eco mode](docs/GUIDE.md#eco-mode---eco-mode-and---apply-system-power) uses the NPU and checks the host power settings without changing them by default. Add `--apply-system-power` only if you want NAPKIN to switch the host power profile and restore it afterward. A power profile is not a power measurement.
 
-```powershell
-.\napkin import <owner>/<model> --dry-run                             # shows the plan and writes nothing
-.\napkin import <owner>/<model>                                       # converts it; then choose it in napkin serve
-```
+- [Claude Code](docs/GUIDE.md#claude-code): use `claude-wrapper.ps1` or `claude-wrapper.sh` with the context size of your slot.
+- [Lemonade Server](integrations/lemonade/README.md): register the models with `napkin lemonade install-user-models` on a compatible Lemonade build.
+- [Import a fine-tune, merge or LoRA](docs/GUIDE.md#importing-other-versions-of-the-models) for any of the four catalog models. Preview with `napkin import <owner>/<model> --dry-run`.
 
-It reads safetensors, GGUF, NVFP4, AWQ and MLX, from Hugging Face, ModelScope, Ollama or a folder. See
-[Importing other versions](docs/GUIDE.md#importing-other-versions-of-the-models).
+## Speed
 
-The API, the chat and the dashboard come from [`llm-http-server`](https://github.com/mavizao/llm-http-server), our HTTP server for
-local engines. It listens on this machine only; [the guide](docs/GUIDE.md#network-access) shows how to open it to your network.
+**Published v3.0.0 measurements**, Ryzen AI Max+ 395, 128 GB, 93 W package limit, ROCm 10.3, GPU + NPU, temperature zero, streaming HTTP. Prompt size is nominal. Warm prefill uses no cached prefix. Four-request rows are aggregate rates, not per-user speed. The platforms used different code prompts and sampling protocols; this is not an OS A/B test.
+
+![Native Linux release throughput by context and workload](assets/charts/performance/00_tok_s.png)
+
+### Native Linux (`93 W`, `--fast`, `2 GB` UMA + `90%` `amdgpu` `GTT`)
+
+<!-- speed:readme -->
+| Tokens per second | Qwen3.8-Flash-Next | Qwen4-35B-A3B | Mistral 5 Nano | Muse Glimmer 1.5 |
+| :--- | ---: | ---: | ---: | ---: |
+| **Reading the prompt** | | | | |
+| 4k-token prompt | 1,989 | 4,478 | 2,718 | 746 |
+| 8k-token prompt | 2,212 | 4,553 | 2,703 | 748 |
+| 32k-token prompt | 1,972 | 4,371 | 2,635 | 686 |
+| **Writing, one request** | | | | |
+| JSON answer | 117 | 180 | 137 | 105 |
+| Code answer | 87 | 172 | 106 | 46 |
+| Prose answer | 55 | 103 | 87 | 22 |
+| Prose answer, after a 32k-token prompt | 57 | 115 | 84 | 17 |
+| **Writing, four requests at the same time, the four added** | | | | |
+| Four JSON answers | 183 | 359 | 168 | 92 |
+| Four code answers | 140 | 315 | 166 | 42 |
+| Four prose answers | 103 | 216 | 159 | 21 |
+<!-- /speed -->
+
+[Linux Fast](benchmarks/results/linux/results_v3.0.0_linux_93w.json): median of three runs, up to 256 output tokens, module-with-docstrings code prompt. In [Normal](benchmarks/results/linux/results_v3.0.0_linux_normal_93w.json), Qwen4 reached 4,568.2 tok/s at 8K. In [36 W Eco](benchmarks/results/linux/results_v3.0.0_linux_eco36w.json), Qwen4 Fast averaged 1,999.9 tok/s at 8K and 79.8 tok/s for prose.
+
+### Windows 11 (`93 W`, `--fast`, `2 GB` UMA + `90%` WDDM `Segment 3`)
+
+<!-- speed_win:readme -->
+| Tokens per second | Qwen3.8-Flash-Next | Qwen4-35B-A3B | Mistral 5 Nano | Muse Glimmer 1.5 |
+| :--- | ---: | ---: | ---: | ---: |
+| **Reading the prompt** | | | | |
+| 4k-token prompt | 1,748 | 4,022 | 2,455 | 746 |
+| 8k-token prompt | 1,884 | 4,296 | 2,516 | 740 |
+| 32k-token prompt | 1,856 | 4,099 | 2,438 | 666 |
+| **Writing, one request** | | | | |
+| JSON answer | 113 | 169 | 119 | 109 |
+| Pure code answer | 105 | 174 | 123 | 60 |
+| Prose answer | 51 | 88 | 75 | 22 |
+| Prose answer, after a 32k-token prompt (192-tok single pass) | 50 | 91 | 147 | 14 |
+| **Writing, four requests at the same time, the four added** | | | | |
+| Four JSON answers | 170 | 330 | 222 | 177 |
+| Four pure code answers | 194 | 375 | 221 | 125 |
+| Four prose answers | 98 | 195 | 151 | 62 |
+<!-- /speed_win -->
+
+[Windows release](benchmarks/results/windows/results_v3.0.0_win_93w.json): one sample per point, collected in stages. Pure code asks for a Java class implementing quicksort and mergesort. For the later run with different continuation lengths and an unconfirmed power restoration, see [supplemental Windows results](benchmarks/results/windows/supplemental-93w/README.md). It is not the release baseline.
 
 ## How it works
 
-| Part | What it does |
-| :--- | :--- |
-| **Resident** | A small process loads the weights once and keeps them in GPU memory. The engine can restart or change its slots without reading them from disk again. |
-| **GPU** | Hand-tuned Wave32 RDNA 3.5 kernels (`gfx1150`, `gfx1151`, `gfx1152`) compiled ahead of time, in two native binaries per model with `0 B/lane` scratch spill. |
-| **NPU** | Runs zero-drain layer pipelines across the whole prompt (in both Normal and `--fast` on Qwen4-35B-A3B, and in `--fast` on Qwen3.8-Flash-Next and Mistral 5 Nano). In `--eco-mode`, offloads even more work onto the ~0.5 W NPU. |
-| **Speculative decoding** | Prompt lookup, the model's own MTP layers and `DFlash2` block-diffusion drafters (`T = 8` with `Tree Verify M = 8` on the Qwen models) propose tokens. The target model checks each one, so the distribution of the output does not change. |
-| **Prefix cache** | The state of earlier prompts stays in memory, and slots share it. A new turn, or a second request with the same start, continues from there. |
-| **Memory** | The scales of the experts are compressed without loss, which frees 2.9 GiB on Qwen3.8-Flash-Next. |
+NAPKIN uses its own weight loader, GPU kernels and scheduler rather than wrapping llama.cpp, vLLM or PyTorch. During long-prompt prefill, the GPU and NPU can compute different projections of the same layer in parallel. During decode, the target verifies proposed tokens. How much speculation helps depends on the workload.
 
 ## Documentation
 
-| | |
-| :--- | :--- |
-| [Guide](docs/GUIDE.md) | Requirements, Linux, importing models, slots and memory, network, API details, Claude Code |
-| [Benchmarks](BENCHMARKS.md) | Every speed, how it was measured, and the [history](benchmarks/HISTORY.md) of the earlier versions |
-| [Changelog](CHANGELOG.md) | What changed in each version |
-| [Architecture](ARCHITECTURE.md) | The parts of the engine and the precision of each layer |
-| [Building](docs/BUILDING.md) | Compile the engine yourself and run the tests |
-| [Contributing](CONTRIBUTING.md) | Bug reports, ideas and pull requests |
+| Document | What to look for |
+|---|---|
+| [Guide](docs/GUIDE.md) | Installation, profiles, memory, networking and API settings |
+| [Benchmarks](BENCHMARKS.md) | Release tables, power, temperatures and methodology |
+| [Reproduction](benchmarks/README.md) · [History](benchmarks/history/HISTORY.md) | Running the suite and comparing older campaigns |
+| [Quality](docs/QUALITY.md) | HumanEval, retrieval, numerical agreement and limitations |
+| [Architecture](ARCHITECTURE.md) · [Building](docs/BUILDING.md) | Implementation, compilation and tests |
+| [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) | Changes by version, bug reports and pull requests |
 
 ## License
 
-[Apache-2.0](LICENSE). The model weights have the licenses of their authors. The DFlash2 drafters in the engine packages are the work of
-other authors, also under Apache-2.0: [their sources](tools/README.md#3-auxiliary-trained-weights-dflash2).
+NAPKIN is open source under the [Apache License 2.0](LICENSE). You may use, modify and redistribute the code under its terms. Model weights, assistants, third-party dependencies and drivers are subject to their respective licenses. See [Qwen DFlash2 sources and licenses](tools/README.md#3-auxiliary-trained-weights-dflash2).

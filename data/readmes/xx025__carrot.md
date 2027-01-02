@@ -686,7 +686,7 @@
 
 <a name="category-3"></a>
 
-<h2>Agent 与自动化 <sub>(30)</sub></h2>
+<h2>Agent 与自动化 <sub>(31)</sub></h2>
 
 <table>
     <thead>
@@ -767,6 +767,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8ef93d48705083b316c15f06.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://openai.com/zh-Hans-CN/codex/">Codex</a></td>
         <td>Codex 应用专为多代理工作流程而设计，是代理编码的指挥中心。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8b99b0864ea7fba0ea31bac5.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://getomniget.com/zh">OmniGet</a></td>
+        <td>🆕开源桌面下载器，支持智能体通过本地 MCP 查询媒体信息、读取字幕和管理下载，发起下载限 macOS。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/638aa1728cfebca5c14ec8d1.png" alt="" width="32" height="32"></td>
@@ -850,7 +855,7 @@
 
 <a name="category-4"></a>
 
-<h2>模型、API 与算力 <sub>(63)</sub></h2>
+<h2>模型、API 与算力 <sub>(64)</sub></h2>
 
 <table>
     <thead>
@@ -936,6 +941,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b4035038d1be9bcf9dbb5a82.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://huggingface.co/spaces/AUST001/ChatGPT">huggingface.co</a></td>
         <td>😄</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4b42b9b5ef48cb90b0329227.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.tokenbigking.com/">TokenBigKing（Token大王）</a></td>
+        <td>🆕按模型比较 AI API 中转服务商的公开报价和计费倍率。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ab7eb2853877a4851c9f871b.png" alt="" width="32" height="32"></td>
@@ -1179,7 +1189,7 @@
 
 <a name="category-5"></a>
 
-<h2>编程与开发工具 <sub>(50)</sub></h2>
+<h2>编程与开发工具 <sub>(52)</sub></h2>
 
 <table>
     <thead>
@@ -1250,6 +1260,16 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2921b615ff35951d5175d7e9.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ideaiai.com/">创想AI</a></td>
         <td>免登录、免费GPT，支持GPT4，支持Midjourney绘图</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/5b787fe9bad1123e3418d5cd.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.jyops.cn/products/aibotops.html">AibotOps 社区版</a></td>
+        <td>🆕自托管 Linux 主机监控工具，支持告警、AI 指标解读和网页 SSH 排查。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/faa27c449f7db0587dab3c4b.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://cedar15243.github.io/dingo-for-codex">DinGo 助手</a></td>
+        <td>🆕为 Windows 版 Codex 提供指令改写、续写与下一步建议，支持发送前编辑。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b01bc5e408d891f832a33dae.png" alt="" width="32" height="32"></td>
@@ -1750,24 +1770,4 @@
         <td>为梦想家们提供的免费、无限制的 AI 工具。利用 AI 的力量创作、编辑和制作动画视频。</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b211bd64b96bafb2b198a199.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://ai.yunyan.chat/chat">云衍AI</a></td>
-        <td>🔑3.5模型永久免费。对接官网全部GPTS应用，无需自己再写提示词，一站式AI应用，AI对话，AI绘画，AI音乐，AI视频，一套全搞定！！</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/6bf6143751f08dffaff1b709.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://blog.spkx.cn/solutions/ai-short-drama">魔偶AI</a></td>
-        <td>🆕在画布中拆分短剧脚本、设计角色和分镜，生成视频并合成配音。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/7ecb33103d1a12761071df1e.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://whisperweb.art/">Whisper Web</a></td>
-        <td>🆕在线将音视频转为文字，编辑并导出 SRT、VTT 字幕。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a57ead8e38de8a04022f9a19.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://happywanai.art/">HappyWan</a></td>
-        <td>🆕结合文字、图片和多份参考素材生成视频与同步音频。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catal
+        <td 

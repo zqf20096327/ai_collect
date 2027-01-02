@@ -26,7 +26,7 @@ Restart Hermes: on Hermes v1.0 and later that is the gateway, where every sessio
 
 To go back, run `hermes config set context.engine compressor`.
 
-It needs Hermes `0.21.7` or newer and has no dependencies. The tests pass on `v0.21.7`, `v0.22.2`, `v0.22.4`, `v0.22.5`, every release from `v0.23.0` to `v0.23.6` and every release from `v1.0.0` to `v1.1.1`. On an older Hermes, the tests for things it does not have are skipped.
+It needs Hermes `0.21.7` or newer and has no dependencies. The tests pass on every release from `v0.21.7` to `v1.1.3`. On an older Hermes, the tests for things it does not have are skipped.
 
 ## Is it for you?
 
@@ -92,8 +92,8 @@ The lead over stock Hermes is +14.8 points (95% CI +10.7 to +19.1, p < 0.001). I
 | Wait before the model can start replying, median | 539 s | **70 s** |
 | Model calls per compaction | 1 long generation | **0** |
 | Same input gives the same summary | No | **Yes** |
-| Statements of a summary that contradict the stored messages, 21 real sessions (0.6.2) | not applicable | **0 of 2,589** |
-| `[#N]` links that open the right message, 45 stored summaries (0.6.2) | not applicable | **1,013 / 1,013** |
+| Statements of a summary that contradict the stored messages, 21 real sessions (0.6.3) | not applicable | **0 of 2,646** |
+| `[#N]` links that open the right message, 45 stored summaries (0.6.3) | not applicable | **1,013 / 1,013** |
 
 What these numbers don't show:
 
@@ -158,7 +158,7 @@ The full list, including the private Hermes internals the engine relies on, is i
 ```bash
 git clone https://github.com/danbiocchi/hermes-vcc-engine && cd hermes-vcc-engine
 uv venv --python 3.14 && uv pip install pytest
-.venv/bin/python -m pytest tests -q          # 1067 tests; CI runs Python 3.11 to 3.14
+.venv/bin/python -m pytest tests -q          # 1411 tests; CI runs Python 3.11 to 3.14
 
 PY=$(ls -d ~/.hermes/tools/python-*/bin/python3 | head -1)
 $PY -I bench/proofs.py --synthetic           # the log and the lists against the stored rows, with planted errors; CPU only

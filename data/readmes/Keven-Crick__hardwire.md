@@ -13,13 +13,15 @@ This project has no coin or token. Any that uses its name or links here isn't ou
 
 - **Build from what you own.** Toss in your orders, receipts, spreadsheets and photos, and it knows what is in your drawers. It also [looks up the sizes](#build-from-what-you-own) that
   you don't know.
+- **From a schematic to a breadboard.** Drop a schematic of KiCad or LTspice on the page, or give your agent a photo of a drawing. Every leg and every wire gets a hole, and Hardwire
+  [compares the finished breadboard with the schematic](#kicad-and-ltspice), net by net.
 - **No board needed.** Virtual Arduino, Pico and ESP32 boards run the same firmware image as the real ones, with displays, knobs, sensors and sound. Three kinds of ESP32
   have Wi-Fi, too: inside the page, without a radio and without the Internet.
 - **Causal Logic Analyzer.** It reads I2C, SPI, serial and PWM from the pins of a virtual board. When a part doesn't answer, it leads you from the fault on the wire back to
   [the line of your own code](#causal-logic-analyzer) that called it.
 - **Measure before you build.** While a virtual board runs, the 3D view shows the volts at a wire and the milliamps through an LED, and warns you if that is too much.
   [The traps of real electronics](#the-traps-of-real-electronics) are in there, too: a pin that keeps the chip from starting, a missing pull-up, a motor that pulls the supply down.
-- **All the way to the thing.** A build guide to print, a schematic for KiCad, a shopping list for what is missing, and a case that fits itself around the parts and opens in your
+- **All the way to the thing.** *Build steps* shows in 3D what goes where, one part or wire at a time. There is a build guide to print, a schematic for KiCad, a shopping list for what is missing, and a case that fits itself around the parts and opens in your
   slicer. Your agent can [check that case](#a-case-that-your-agent-checks) by itself.
 - **Talk with it while your hands are busy.** Press the telephone in the message box and speak. [Any voice goes with any agent](#voice-calls), and Chrome's own needs no key.
 - **Change your mind while it works.** Write another message, and your agent [takes it in](#redirect-it-while-it-works) without starting over. What is just being written to a
@@ -272,6 +274,7 @@ You also need a USB cable that carries data (not a charge-only cable). For a pla
 | STM32F4 Discovery | yes | processor and serial output, with [Renode](https://renode.io) |
 | ESP32-S2, S31, C2, H4, ESP8266, Leonardo, Nano Every, SAMD21, Uno R4, STM32F1, F4, G4, L4, H7 and WB07, micro:bit V2, nRF52840, nRF5340, nRF54L15, Teensy 3 and 4, CH32V | yes | no |
 | ATtiny85 (Digispark) | to build for; it is flashed from a terminal | no |
+| Raspberry Pi 3, 4, 5 and Zero 2 W | to wire: plan, checks, 3D view, build guide and printed case. They are computers of their own, so Hardwire puts no programs on them | no |
 
 More than 80 boards have entries of their own, with their pins and their traps: the Nano, XIAO, Feather and Nucleo families, NodeMCU and D1 mini, and
 boards with a built-in screen such as M5Stack CoreS3, StickS3, Cardputer and Cardputer-Adv, LilyGO T-Display-S3, Heltec LoRa 32, the Cheap Yellow Display and six from
@@ -279,7 +282,7 @@ Waveshare.
 
 ### Virtual boards with built-in screens
 
-Thirteen of those boards run right in the browser page with their built-in display and onboard controls wired up out of the box (no `wiring.json` needed):
+Fourteen of those boards run right in the browser page with their built-in display and onboard controls wired up out of the box (no `wiring.json` needed):
 
 | Board | Virtual device | Built-in display | Onboard interactive parts |
 |---|---|---|---|
@@ -293,6 +296,7 @@ Thirteen of those boards run right in the browser page with their built-in displ
 | **Waveshare ESP32-S3-Touch-AMOLED-1.75** | `sim:waveshare-s3-amoled-1-75` | CO5300 466x466 round (QSPI) | CST9217 touch panel (0x5A on GPIO15/14, INT GPIO11, RST GPIO40), AXP2101 (0x34), TCA9554 (0x20), BOOT button (ES8311, ES7210, QMI8658, PCF85063 and SD not simulated) |
 | **Waveshare ESP32-S3-Touch-AMOLED-1.8** | `sim:waveshare-s3-amoled-1-8` | CO5300 368x448 (QSPI) | CST820 touch panel, TCA9554 / AXP2101 display control, BOOT button |
 | **Waveshare ESP32-S3-Touch-AMOLED-1.43** | `sim:waveshare-s3-amoled-1-43` | CO5300 466x466 round (QSPI) | FT3168 touch panel, BOOT button |
+| **Waveshare ESP32-S3-LCD-1.85** | `sim:waveshare-s3-lcd-1-85` | ST77916 360x360 round (QSPI) | BOOT button, loudspeaker (I2S) |
 | **Waveshare ESP32-S3-Touch-AMOLED-2.41** | `sim:waveshare-s3-amoled-2-41` | RM690B0 450x600 (QSPI) | FT6336 touch panel, TCA9554 display power, BOOT button |
 | **Waveshare ESP32-C6-LCD-1.47** | `sim:waveshare-c6-lcd-1-47` | ST7789 172x320 (SPI) | WS2812 RGB LED, BOOT button |
 | **Hosyond ES3C35P** | `sim:hosyond-es3c35p` | ST77922 320x480 (QSPI) | Touch panel of the ST77922 (0x55, by polling), loudspeaker, microphone, WS2812 RGB LED, BOOT button (the ES8311 at 0x18 only answers; touch interrupt, TE, battery and SD not simulated) |
@@ -346,8 +350,8 @@ is never broken off.
 
 ### A case that your agent checks
 
-*Enclosure*, below the 3D view, builds a case around your parts. Your agent can do that, too, and leave room for what isn't in the wiring plan: a battery, a loudspeaker, magnets, a button at the edge of a
-board, openings in the back. It looks at the case from all sides and cut open, and gets a list of what is wrong: parts in each other's way, a plug that doesn't get in, screws that don't suit their holes, a
+*Enclosure*, below the 3D view, builds a case around your parts. Your agent can do that, too, and leave room for what isn't in the wiring plan: a loudspeaker, magnets, a button at the edge of a board,
+openings in the back. It looks at the case from all sides and cut open, and gets a list of what is wrong: parts in each other's way, a plug that doesn't get in, screws that don't suit their holes, a
 printer bed that is too small. Then it corrects that, and saves a `.3mf` or `.stl` file in your project.
 
 An open Hardwire page makes the case. That was tried on Linux, and in Chrome on a Mac with Apple silicon that had no Node.js. With Node.js 22.7 or later it works without the page, too, so far tried
@@ -365,7 +369,11 @@ program, and press *Apply*. The board starts again and joins a network that exis
 program serves. For a network that your program opens itself, choose *SoftAP*. ESP-NOW works, too, with a partner that sends back what it gets. There is no Internet in there, so
 make up a name and a password for the test.
 
-### KiCad
+### KiCad and LTspice
+
+Drop a `.kicad_sch` of KiCad, an `.asc` of LTspice or a SPICE netlist on *3D Wiring*. Hardwire puts the circuit on a breadboard, hole by hole, works out from the finished breadboard what it joins, and compares that with
+your schematic. Then it checks the circuit itself, and lists what the file doesn't say, such as the legs of a symbol that it doesn't know. This needs no agent and no AI. A photo or a drawing goes to your agent, who reads it into a
+netlist first. If it can't make out something that changes the circuit, it asks you, and until you have answered the plan is called a draft. It can still misread a drawing, so compare its list with yours.
 
 *Export KiCad* in the Build Guide saves your wiring as a schematic for KiCad 8 or 9, or as a netlist. It is a start for a circuit board of your own, not a finished one:
 [docs/KICAD.md](docs/KICAD.md) says what to check first.

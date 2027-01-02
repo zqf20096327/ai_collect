@@ -2,7 +2,8 @@
 
 **An API-first, AI-native data service for documents and relational data.**
 
-[API Reference (中文)](docs/api-reference.md) · [OpenAPI contract](docs/openapi.json)
+[API Reference (中文)](docs/api-reference.md) · [OpenAPI contract](docs/openapi.json) ·
+[Health probes and offline release checks](crates/fulling-api/README.md#operational-probes-and-release-evidence)
 
 Bring your own agent client. Use the HTTP API to retrieve evidence for your
 own model or delegate an analysis to Fulling. The server owns access checks,
@@ -12,7 +13,9 @@ Ask a question across contracts, spreadsheets and database tables. Trace each
 answer back to its sources, refine the calculation in plain language, then
 save it as a dashboard or a scheduled data workflow.
 
-> **Design stage.** The API is a draft. The HTTP server is not implemented yet.
+> **Document MVP** requires [FULLING_API_PROFILE=mvp](crates/fulling-api/README.md#document-mvp). This profile serves PDF upload, job status, keyword search and page evidence. The broader features below describe compatibility mode.
+>
+> **Unreleased V1.** [Run P0–P2 locally](crates/fulling-api/README.md). The Rust server provides HTTPS discovery, PostgreSQL authentication, policy management, job polling and cancellation, and result pages. The optional ingestion worker publishes PDF pages and approved PostgreSQL snapshots with versioned review corrections. [Optional server inference](docs/api-reference.md#gateway) supports limited Chinese expiry and regional renewal requests with independent preflight approval. Only the loopback provider is in the test scope. Authorized search, evidence retrieval and deterministic contract expiry and renewal plans are available. Approved read-only workflows publish versioned datasets for dashboards with optimistic edits and viewer checks. See the [P1 limits and offline test](crates/fulling-ingest/README.md).
 > [Product specification (中文)](docs/data-agent.md) · [Architecture](docs/architecture.md) · [Dashboard design](docs/design.md)
 
 [Example](#from-contracts-to-a-dashboard) · [Architecture](#architecture) · [Indexing](#understanding-data-at-ingestion) · [Retrieval](#finding-evidence-and-computing-results) · [Permissions](#permissions-and-sharing)
@@ -211,3 +214,5 @@ The example consumes a pre-authorized in-memory snapshot. It groups contracts
 by region and currency, keeps source IDs and flags ambiguous matches within
 the allowed region. Unresolved regions are excluded. It illustrates the
 calculation only. Persistence, authorization, model calls and UI are planned.
+
+Document search and evidence support [opt-in future document reads](crates/fulling-api/README.md#optional-future-document-reads) for a direct principal in one tenant and domain. Migration 236001 and updated runtime grants are required.

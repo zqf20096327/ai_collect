@@ -106,6 +106,22 @@ Interested in collaborating on knowledge, learning or game creation? [Get in tou
 
 ## 📰 News
 
+- **2027-01-02** 🤝 **Seven community contributions improve parallel training, checkpoint recovery, agent evaluation and localization testing.**
+
+  - **Parallel training.** Restart finished episodes independently with `VecEnv.reset_selected()` while other environments keep running. ([@helloLeila](https://github.com/helloLeila), [#121](https://github.com/HKUDS/Game-Anything/pull/121))
+  - **Checkpoint recovery.** Restore saved environments even when JSON object keys have been reordered. ([@KZTP47](https://github.com/KZTP47), [#112](https://github.com/HKUDS/Game-Anything/pull/112))
+  - **Multiplayer results.** Restoring a checkpoint in Python now preserves each player’s outcome and score. ([@KZTP47](https://github.com/KZTP47), [#123](https://github.com/HKUDS/Game-Anything/pull/123))
+  - **Agent evaluation.** Arena now identifies Objection PPO policies using the checkpoint they actually load. ([@KZTP47](https://github.com/KZTP47), [#124](https://github.com/HKUDS/Game-Anything/pull/124))
+  - **Gymnasium.** Changing the default value of a missing field in one observation no longer affects other observations. ([@zzhseu1108](https://github.com/zzhseu1108), [#116](https://github.com/HKUDS/Game-Anything/pull/116))
+  - **Environment cleanup.** Calling `VecEnv.close()` multiple times is now safe. ([@TaVanTuan24](https://github.com/TaVanTuan24), [#130](https://github.com/HKUDS/Game-Anything/pull/130))
+  - **Localization testing.** Pseudo-localization now preserves HTML tags even when quoted attribute values contain `<` or `>`. ([@amShivRai](https://github.com/amShivRai), [#118](https://github.com/HKUDS/Game-Anything/pull/118))
+
+- **2027-01-01** 🎮 **Code2Anything · We’re putting artistic judgment and game development know-how into code so even everyday AI models can make good-looking games.**
+
+  We started rolling out the first version of Code2Anything on December 18. The idea is to turn techniques that artists and game developers refine over years of practice into reusable code that AI models can apply to your ideas.
+
+  This small update to the Harness gives models finer control over how a game looks and feels. Describe the visuals and gameplay in your own words, and the model can use that code to shape characters, give scenes depth, set the lighting and make characters respond promptly to player input. No image generation service is required.
+
 - **2026-12-31** ⚔️ **Could one extra point of attack on your sword turn a loss into a win?** With [10 new tools for game design and content creation](harness/cli/lib/project/production/DESIGN.md), the [Harness](harness/capabilities/README.md) now has **39 tools you can combine**. Ask the Agent to run matchups with your characters and gear, repeat them with the same random seeds after the change, then compare win rates and replay both fights turn by turn.
 
   🗺️ **Take a dungeon from a design sketch to a player-made remix.** Simulate the core loop and estimate time and cost. Generate a dungeon, move a chest, edit a passage and check the route from entrance to exit. When a player submits a remix, reviewers can inspect the exact map, credits and license before publication.
@@ -113,6 +129,9 @@ Interested in collaborating on knowledge, learning or game creation? [Get in tou
   📊 **Tune stats in Excel and check them in game.** We raised attack from 6 to 7 and rolled it back to 6. Unity, Godot and Node.js read the same value at every step.
 
   🎬 **Tell the story of a season.** Run ranked matches and knockout rounds, then replay the winning point. Give NPCs memories of earlier encounters, compare retention in an A/B test and turn gameplay footage into a captioned trailer and a draft store description. [See how the ten tools fit together](harness/cli/lib/project/production/examples/design.json).
+
+<details>
+<summary>View earlier updates</summary>
 
 - **2026-12-30** 🚀 **From single-player adventures to online multiplayer, from RPGs to virtual reality.** [10 new game development tools](harness/cli/lib/project/production/SERVICES.md) bring the [Harness](harness/capabilities/README.md) to **29 composable tools**. Describe the game you want to make and let the Agent pick the tools it needs, or bring any of them into an existing project.
 
@@ -141,9 +160,6 @@ Interested in collaborating on knowledge, learning or game creation? [Get in tou
   🏗️ **Can the café stay standing after you knock out three walls and two columns?** In a test copy of WRECK IT!, [3D physics](harness/cli/lib/project/production/STUDIO.md#dynamics-in-3d) registered 12 impacts and the game awarded 1,000 points for the contract. We also tested suspension, rope cuts, cloth and buoyancy at 30, 60 and 120 Hz.
 
   🌲 **Measure what changes in a real game.** [Automated runs across five existing games](harness/cli/lib/project/production/STUDIO.md#repeat-the-project-trials) covered competing touches, canceled gestures and save replays. In the same view of Air Mail’s final level, spatial culling cut submitted triangles by 38%. In a separate [10,000-asset build test](harness/cli/lib/project/production/STUDIO.md#asset-change-review), only four assets needed rebuilding. Both Web and Godot outputs matched clean builds.
-
-<details>
-<summary>View earlier updates</summary>
 
 - **2026-12-28** 🚀 **Professional game development tools for solo developers.** Use [five tools](harness/cli/lib/workshop/README.md) together or add just the one your team needs to an existing project.
   - Find design recipes for your genre, measure player retention and schedule events. Run a local backend for cloud saves and guilds, build NPC behavior trees, and catch asset conflicts before an incremental build.

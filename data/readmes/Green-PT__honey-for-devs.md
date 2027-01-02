@@ -18,7 +18,7 @@ measured:
 
 The skill works with **Claude (claude.ai and the API), Claude Code, Cursor, GitHub Copilot,
 Codex, Gemini CLI, Windsurf, Cline, OpenClaw, oh-my-pi, Kiro, Kilo Code, Hermes Agent, Rovo CLI,
-Kimi Code, Devin CLI, Grok Build, Qoder, Antigravity, and CodeBuddy**.
+Lumo Code, Kimi Code, Devin CLI, Grok Build, Qoder, Antigravity, and CodeBuddy**.
 
 ## Write less: the skill
 

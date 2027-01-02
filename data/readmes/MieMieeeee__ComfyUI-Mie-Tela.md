@@ -4,7 +4,7 @@
 
 [Tela upstream project](https://github.com/sfumato-ai/tela) · [Tela v0.6.1 release](https://github.com/sfumato-ai/tela/releases/tag/v0.6.1)
 
-**Plugin version 0.29.1** · 2026-12-30
+**Plugin version 0.29.2** · 2027-01-01
 
 [English](README.md) | [简体中文](README_CN.md)
 
@@ -33,6 +33,17 @@ Use the official Tela runtime in ComfyUI to generate videos with audio, edit ima
 
 ## Release history
 
+### Changes in 0.29.2 · Refresh model lists and share workflows across systems
+
+- Press **R** to refresh every file list in **Tela Add LoRA** and **Tela RefMod Options**, including extra rows inside subgraphs. Your selections stay in place.
+- **Tela Native Upscale Settings** and **Tela ControlNet Settings** now recognize both Windows and Linux path separators in model subfolders, including in API requests.
+- The [H3 Canvas guide](#edit-pixels-with-h3-canvas) explains how to reduce color shifts along mask edges. The cleanup guide clarifies which runtime versions are kept.
+
+Update the plugin, restart ComfyUI and refresh the browser. Existing workflows need no changes. Tela v0.6.1 remains recommended. Thanks to [chobitsnerv](https://github.com/chobitsnerv) for PRs #113 and #114.
+
+<details>
+<summary>Earlier releases · 0.29.1 through 0.18.0</summary>
+
 ### Changes in 0.29.1 · GPU selection, multi-GPU diagnostics and optional Tela v0.6.3
 
 - **Tela Runtime Settings → Advanced → GPU Device** lets you [choose a GPU for Tela](#choosing-a-gpu). For example, run ComfyUI on GPU 0 and Tela on `cuda:1`. Each render uses one GPU. Existing workflows default to **Follow ComfyUI**. CLI and one-shot jobs that previously used device 0 now follow ComfyUI’s current CUDA device too.
@@ -40,9 +51,6 @@ Use the official Tela runtime in ComfyUI to generate videos with audio, edit ima
 - **Tela v0.6.3** is available via **Update Tela → Import archive** with an [official package](https://github.com/sfumato-ai/tela/releases/tag/v0.6.3). New installs and regular updates still recommend **v0.6.1**. A [tokenization change](https://github.com/sfumato-ai/tela/issues/629) in v0.6.3 can change results for prompts containing `##` or `###` even with the same seed.
 
 Update the plugin, restart ComfyUI and refresh the browser. GPU selection and diagnostics need no runtime update. Thanks to [chobitsnerv](https://github.com/chobitsnerv) for PRs #103 and #108.
-
-<details>
-<summary>Earlier releases · 0.29.0 through 0.18.0</summary>
 
 ### Changes in 0.29.0 · Continue from a latent
 
@@ -556,6 +564,8 @@ V2 keeps options available regardless of the active Tela version. If a selected 
 
 Both dimensions must be multiples of 32. Use 5 + 17n video frames or choose **Pad Last Frame & Trim** to repeat the last frame and mask, then trim the output. Adjust **denoise** on Canvas and leave sampler denoise at 1. Canvas supplies the size. On the V2 video samplers, a Canvas with a mask also works with **Tela Native Upscale Settings** (Tela v0.5.24 or later), and the images have the upscaled size. Choose `denoise` mode, because `M+N` needs Canvas denoise 1. It does not work together with **FaceFix**. For a vertical phone video, the size and the mask follow the upright picture. Use **empty latent** and the **images** output. The composited pixels have no matching full-frame video or AV latent for Replay.
 
+**Wrong colors along the mask edge?** With H3, Tela repaints the picture in blocks of 32 × 32 pixels. Where the mask edge cuts through a block, the edge can change color. For example, grass turns bright green. How strong it is depends on the picture. In our tests with Tela v0.6.3 (H3 video, still masks, FaceFix off) it was clearly visible at Canvas denoise 0.8 to 1.0, faint at 0.65 and not visible at 0.5. With v0.6.1 we tried 1.0 and 0.65, with the same result. For higher denoise, use a rectangular mask with all edges on multiples of 32 pixels and keep **Grow Mask** at 0. Or keep your mask and set **Feather Mask** to 32 and **diff_diffusion** to `off`. Details are in [Tela issue 642](https://github.com/sfumato-ai/tela/issues/642).
+
 Without Canvas, the V2 video samplers can start from width, height and length when samples is disconnected. A connected latent takes precedence. **input latent** still requires samples.
 
 **Saved workflows keep their original controls and connections.** Existing Tela Runtime Settings, Tela Upscaler Options and Tela Ref2VA Frame Pins nodes still run even if ComfyUI marks them as deprecated. Newly added nodes and current templates use the updated controls. API clients can keep the original IDs or use `MieTelaRuntimeSettingsV2`, `MieTelaUpscalerOptionsV2` and `MieTelaRef2VAFramePinsV2` for the new inputs.
@@ -676,15 +686,4 @@ To review a first pass and upscale later, use H3 Engine or a separate storage no
 [FL2VA Save and Resume](example_workflows/Tela%20Segment%20Save%20and%20Resume.json) and the Ref2VA example use the built-in Save Latent nodes and read directly from ComfyUI’s `output` folder. **Keep the shared settings on the left enabled and run only one group at a time.** Both examples use six Pika steps and 124 frames per segment.
 
 1. **Run A and review the MP4.** B starts muted. Choose your local weights and matching decoders. Separate AV Latent splits the result into video and audio, then two Save Latent nodes write the files.
-2. **Switch to B and choose a take.** Box-select all nodes in A and press `Ctrl+M` to mute them. Repeat for B to enable it. Click **Refresh Latents** on either **Tela Load Latent From Output 🐑** node to update both lists. Select the matching `A_video_*.latent` and `A_audio_*.latent` under `latents/Tela/`.
-3. **Run only B.** Keep the canvas dimensions unchanged, edit B’s prompt and run. Concat AV Latent feeds the restored pair into B’s `previous` input.
-
-For files in the root of `input`, replace both loaders with ComfyUI’s built-in **Load Latent** nodes and reconnect the same video and audio ports. Existing workflows still work as saved.
-
-The default 39-frame overlap gives a 209-frame preview. B saves its own pair of latents. To continue again, select that pair, update the prompt and leave A muted. Each preview joins only the last two segments. The files store the two tensors. The audio VAE decodes the previous soundtrack again, so save the original audio separately if you need the exact PCM.
-
-## Attention in two-stage workflows
-
-The advanced **Attention** control is available on both Tela samplers, for generation and latent refinement. `default` leaves the choice to Tela. With an explicit checkpoint, Tela v0.5.1 uses dense attention by default. `dense` explicitly disables Spark-H3, and `spark` enables it where the runtime can use it. Short sequences can still run with dense attention. [Tela CLI reference](https://github.com/sfumato-ai/tela/blob/v0.5.1/docs/cli.md#L714-L715)
-
-**Two-stage speed test.** Windows V9, RTX 5080, Tela v0.5.1 and an 8 GB Tela budget. The same Ref2VA workflow generated 107 frames at 24 fps, then upscaled the 864 × 480 latent to 1152 × 640. Stage 1 used Pika Ref2VA
+2. **Switch to B and choose a take.** Box-select all nodes in A and press `Ctrl+M` to mute them. Repeat for B to enable it. Click **Refresh Latents** on either **Tela Load Latent From Ou

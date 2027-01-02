@@ -136,6 +136,7 @@ In this step, we will learn the Machine Learning basics that every FDE must know
 In this step, we will learn how an LLM works from the inside, how it generates text, and where it fails. An FDE must be able to explain to a customer why the model hallucinated, why it forgot something in a long document, and why responses take time.
 
 - [What is Generative AI?](https://outcomeschool.com/blog/what-is-generative-ai)
+- [What is a Foundation Model?](https://outcomeschool.com/blog/foundation-model)
 - [How does an LLM work?](https://outcomeschool.com/blog/large-language-model-llm)
 - [How does ChatGPT work in Simple Terms?](https://outcomeschool.com/blog/chatgpt)
 - [What are Autoregressive Models?](https://outcomeschool.com/blog/autoregressive-models)

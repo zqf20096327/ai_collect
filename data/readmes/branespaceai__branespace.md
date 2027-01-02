@@ -134,12 +134,12 @@ Open Branespace and choose **Set up Branespace**. Your browser opens and guides 
   </picture>
 </p>
 
-Branespace itself is a small kernel with a browser interface. It has no agent loop of its own: an engine plugin plans the work. Other plugins provide the memory, models, tools and context compaction, which keeps long conversations within the model's limit. You save a combination as a profile and can pick a different one for each message, or let the task router pick for you. The engine, memory, compaction and router have one plugin each so far, and you can write your own.
+Branespace itself is a small kernel with a browser interface. It has no agent loop of its own: an engine plugin plans the work. Other plugins provide the memory, models, tools and context compaction, which keeps long conversations within the model's limit. You save a combination as a profile and can pick a different one for each message, or let the task router pick for you. You can also write your own engine, memory, compaction or router.
 
 - **Shared context.** Conversations, the files in them, records and agent runs are all *branes*: objects with their own identity, history and connections. You, your agent and your apps work on the same ones.
 - **Permissions and approvals.** Every tool an agent uses goes through the kernel. Apps, connected services and commands on your computer ask first. An approval can last for one call, one request or, with some tools, one conversation or all conversations with that agent profile. Web search and image generation don't ask each time. You allow them when you set up a profile, and other profiles that use the same search or image provider and model share that permission. You can revoke saved approvals and permissions later.
 - **A history you can check.** Each turn records the tools it used and how they ended. If Branespace can't tell whether an action went through, it says so and never repeats it on its own.
-- **Your database.** SQLite by default, or PostgreSQL 17, MySQL 8.4, Oracle 23 or SQL Server 2025. You choose it during setup, and you can't move the workspace to another one yet. [Database setup](https://docs.branespace.ai/storage#engines)
+- **Your database.** SQLite by default, or PostgreSQL 17, MySQL 8.4, Oracle 23 or SQL Server 2025. You choose it once, during setup, and the workspace stays on it. [Database setup](https://docs.branespace.ai/storage#engines)
 
 [Architecture decisions](docs/adr/README.md) · [Vision](docs/vision/VISION.md)
 
@@ -159,10 +159,9 @@ Branespace itself is a small kernel with a browser interface. It has no agent lo
 
 Before you choose:
 
-- Most plugins that connect to a service are new and haven't been used with a live account yet. Their READMEs say what was checked.
-- Integrations don't work in the installed app yet, because it leaves out one part they need. To use one, [run Branespace from source](#run-from-source).
-- Some apps can't share a workspace yet if you want to back it up: Cutroom Studio with Simple CRM or Simple ERP, or Simple CRM, Simple ERP and Home Assistant together. With a database other than SQLite, Cutroom Studio and Home Assistant can't either. Uninstalling an app doesn't help, because its data stays.
-- To use apps, connected services or channels, an agent needs a model with tool support. The Anthropic, Gemini, Azure OpenAI, AWS Bedrock, Vertex AI, Workers AI and vLLM plugins don't have it yet.
+- Read a plugin's README before you connect it to a service. It says what you need and what was checked.
+- To use an integration, [run Branespace from source](#run-from-source) for now.
+- To use apps, connected services or channels, an agent needs a model with tool support, for example from Ollama or OpenAI. The [plugin list](https://github.com/branespaceai/branespace_plugins#all-plugins) shows which other providers have it.
 - Nearly all skills work by running command-line tools on your computer, with your approval, so they need macOS or Linux. 11 of the 37 run only on macOS.
 
 ## Build your own
@@ -242,14 +241,7 @@ Planning a pilot? [Enterprise services](https://branespace.ai/enterprise) cover 
 ## Where it stands
 
 - **Version 0.1.** Expect changes between releases.
-- **Your data.** A personal workspace lives on your computer by default. A cloud model's provider receives your messages and whatever the agent adds to answer them, such as earlier messages, memories and records from your apps. A cloud embedding model also receives text from your conversations, even if your chat model is local. Connected services and search providers receive what the agent sends them. [Privacy](https://docs.branespace.ai/privacy)
-- <a name="back-up-and-recover-a-personal-instance"></a>**Backups aren't reliable yet.** You can't back up a workspace, or restore an older backup of it, after any of these:
-  - A plugin fails to start, or a call to a model or another plugin fails.
-  - You activate [some apps together](#plugins).
-  - It holds more than 10,000 saved items, such as messages, tool results, files and record changes.
-  - On a Mac, an agent opens a file from your computer.
-
-  [Back up and recover](https://docs.branespace.ai/storage#recovery) · [Backup commands](docs/release/runbooks/0.1.0-backup-restore-rollback.md), plus `--admission-directory <new folder>` for the first one
+- <a name="back-up-and-recover-a-personal-instance"></a>**Your data.** A personal workspace lives on your computer by default. A cloud model's provider receives your messages and whatever the agent adds to answer them, such as earlier messages, memories and records from your apps. A cloud embedding model also receives text from your conversations, even if your chat model is local. Connected services and search providers receive what the agent sends them. [Privacy](https://docs.branespace.ai/privacy) · [Back up and recover](https://docs.branespace.ai/storage#recovery)
 - **Plugins are trusted code.** A plugin's Python code runs with your account's privileges, not in a sandbox. Install only what you trust. [Security](.github/SECURITY.md)
 - **License.** [AGPL-3.0-only](LICENSE). There's no general exception for closed-source plugins, so read [how the license applies to plugins](LICENSING.md#plugins) before you build one for your company. For commercial licensing, write to `licensing@branespace.ai`.
 

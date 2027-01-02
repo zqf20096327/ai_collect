@@ -1,168 +1,204 @@
 <div align="center">
   <h1>Mellumi</h1>
-  <p><strong>A little companion for getting things done.</strong></p>
-  <p>Open-source personal AI · Your models · Your tools · Your workspace</p>
+  <p><strong>A little help. A lot of possibilities.</strong></p>
+  <p>An open-source personal AI companion.</p>
   <p>
-    <a href="https://github.com/mshojaei77/mellumi/stargazers"><img src="https://img.shields.io/github/stars/mshojaei77/mellumi?style=flat-square" alt="GitHub stars" /></a>
+    <a href="https://github.com/mshojaei77/mellumi/stargazers"><img src="https://img.shields.io/github/stars/mshojaei77/mellumi?style=flat-square&amp;color=2563eb" alt="GitHub stars" /></a>
+    <a href="https://github.com/mshojaei77/mellumi/forks"><img src="https://img.shields.io/github/forks/mshojaei77/mellumi?style=flat-square&amp;color=2563eb" alt="GitHub forks" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-15803d?style=flat-square" alt="MIT license" /></a>
-    <a href="https://github.com/mshojaei77/mellumi/actions/workflows/ci.yml"><img src="https://github.com/mshojaei77/mellumi/actions/workflows/ci.yml/badge.svg" alt="CI workflow status" /></a>
-    <img src="https://img.shields.io/badge/status-in%20development-orange?style=flat-square" alt="In development" />
+    <img src="https://img.shields.io/badge/Python-3.11%2B-475569?style=flat-square" alt="Python 3.11 and newer" />
   </p>
-  <p><a href="#quick-start">Quick start</a> · <a href="#desktop-development">Desktop</a> · <a href="ROADMAP.md">Roadmap</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="#partners-and-sponsors">Partner with us</a></p>
+  <p>
+    <a href="#quick-start"><strong>Quick start</strong></a> ·
+    <a href="#what-is-in-the-repository"><strong>What’s here</strong></a> ·
+    <a href="#project-status"><strong>Status</strong></a> ·
+    <a href="CONTRIBUTING.md"><strong>Contribute</strong></a> ·
+    <a href="#for-investors"><strong>Investors</strong></a> ·
+    <a href="#api-credit-sponsors--technology-partners"><strong>Partners</strong></a> ·
+    <a href="ROADMAP.md"><strong>Roadmap</strong></a> ·
+    <a href="SECURITY.md"><strong>Security</strong></a>
+  </p>
 </div>
 
-Mellumi is a local-first personal AI companion built to help people turn questions and goals into useful work they can inspect, review and keep. It brings configurable language models, MCP tools, research, personal context and scheduled work into one open workspace.
+Mellumi brings a configurable AI model and MCP tools into a personal workspace. The Python engine is packaged as `reactmcp`; the desktop client is built with Tauri 2 and SolidJS. Conversation and task state use a local SQLite database. When you choose a hosted model or remote tool, the inputs needed for that request go to that service.
 
-The project pairs a Windows-first desktop interface with the existing **ReActMCP** Python agent engine. Run compatible models locally or connect a hosted provider of your choice. Keep control of tools, permissions and spending rather than giving an assistant unrestricted access to your computer.
+## Project status
 
-> **Development preview:** The Python engine, personal services and initial native chat workspace are in this repository. A complete consumer desktop workflow is not yet verified. No downloadable public installer is published as of this documentation revision. The application and its package identifiers still contain historical ReActor names; a tested migration is planned.
+Mellumi is in active development. The repository contains a Python CLI and a Windows-first desktop app, but there is no supported public installer or stable release yet. Full desktop, upgrade, and real-provider acceptance is still in progress.
+
+The Windows desktop source includes Chat, Feed, Ideas, Goals, Library and Settings. The latest local package and native checks are described in the [implementation ledger](docs/engineering/IMPLEMENTATION_LEDGER.md); they do not establish a public release or complete end-to-end acceptance.
+
+## Early interface concepts
+
+These mockups show an earlier direction for the desktop workspace. They are design studies, not screenshots of a released installer.
+
+<img width="1280" height="720" alt="high-fidelity-desktop-ui-mockup-1" src="https://github.com/user-attachments/assets/ecc07a06-7ab5-490e-8775-69654b59727a" />
+<img width="1280" height="720" alt="high-fidelity-desktop-ui-mockup-2" src="https://github.com/user-attachments/assets/05f5271c-5054-4138-8200-7a1fb31b323c" />
+<img width="1280" height="720" alt="high-fidelity-desktop-ui-mockup-3" src="https://github.com/user-attachments/assets/fb5bac9b-26bf-4845-aac0-cc50a097cc3a" />
+<img width="1280" height="720" alt="high-fidelity-desktop-ui-mockup-4" src="https://github.com/user-attachments/assets/fb53e1fa-d0d7-4116-aba0-ab86bed2e733" />
+<img width="1280" height="720" alt="high-fidelity-desktop-ui-mockup-5" src="https://github.com/user-attachments/assets/4f7759d9-36c0-4275-960f-805599f82cc2" />
+<img width="1280" height="720" alt="high-fidelity-desktop-ui-mockup-6" src="https://github.com/user-attachments/assets/56f45c5d-a7d9-47cf-9bd8-c72a73419d1d" />
 
 ## Why Mellumi?
 
-- **Your choice of model.** Configure local or hosted OpenAI-compatible inference, including Ollama, vLLM and OpenRouter.
-- **Useful actions, not just chat.** Discover and call MCP tools with deterministic policy checks, approval gates, bounded execution and redacted traces.
-- **Context that stays with you.** Local conversation storage, searchable personal memory and persistent task services.
-- **An approachable workspace.** A native desktop experience that exposes real activity and errors rather than simulated progress.
-- **Transparent trade-offs.** Local-first does not mean every operation stays offline: selected hosted models and connected tools can receive data. Actual cost, latency and capability depend on configuration.
+Mellumi aims to help people turn requests into work they can review. It combines configurable inference, MCP tools and local personal context with explicit permissions and cost visibility. Hosted models and remote tools receive the inputs needed for a request when you choose to use them.
 
-## What works today
+Local storage and optional local inference can reduce dependence on hosted services. Actual speed, reliability and cost depend on the model, tools and workload.
 
-| Capability | State | Scope |
-| --- | --- | --- |
-| Agent execution and MCP | Implemented | Python/CLI runtime; stdio and Streamable HTTP, schema validation, tool profiles and bounded calls |
-| Model configuration | Implemented | OpenAI-compatible model adapters and local model endpoints; live compatibility varies |
-| Research | Implemented adapters | Exa search and Firecrawl tools require authorized credentials; independent live evaluations remain necessary |
-| Personal context | Python services | SQLite conversations, FTS5 memory retrieval, export and deletion |
-| Scheduled work | Python services | Durable task states, leases, cancellation and safe recovery; engine must run for tasks to execute |
-| Integrations | Python registry | Catalog and connection records; not every listed service has a working connector |
-| Desktop chat | Initial implementation | Native host, sidecar protocol, history, completed turns, activity and cancellation; real native acceptance remains open |
-| Windows distribution | Build pipeline | NSIS and portable ZIP scripts; historical local backend/package smoke evidence, not a verified public release |
-| Streaming, setup UI, full task and memory workspaces | Planned / partial | Current desktop source exposes completed turns and readiness; provider setup is not available in the initial chat UI |
-| Voice, computer use, companion character | Future direction | Not shipped on this branch |
+Offline tests cover engine, storage, IPC, and frontend behavior. They do not prove every workflow in the installed app. Check the [implementation ledger](docs/engineering/IMPLEMENTATION_LEDGER.md) for current evidence and open work.
 
-See the [implementation ledger](docs/engineering/IMPLEMENTATION_LEDGER.md) for historical test evidence and remaining gates. No fresh runtime tests or new release claims are made by this documentation update.
+## What is in the repository
+
+- **Python engine and CLI:** run a goal with configured models and MCP tools.
+- **Personal services:** local conversations, memory, scheduled tasks, goals, and Markdown notes.
+- **Desktop source:** Chat, Feed, Ideas, Goals, Library, Settings, provider setup, and MCP connection controls.
+- **Safety controls:** local tool policies, explicit approval for sensitive actions, bounded budgets, and redacted diagnostics.
+
+Some desktop workflows and integrations still need native or live-service verification. See the [security notes](docs/security.md) before connecting tools or hosted providers.
+
+| Capability | Current status |
+| --- | --- |
+| ReAct execution | CLI available with configured models and MCP tools. |
+| Local and hosted models | OpenAI-compatible endpoints, OpenRouter, Ollama and vLLM profiles are supported; tool calling depends on the selected model. |
+| Web research | Exa and Firecrawl integrations are available. Full research scenarios through the desktop remain unverified. |
+| Personal memory and chat | Local Python services and desktop controls are present; full restart and live-provider scenarios remain unverified. |
+| Persistent tasks | The Python task engine and desktop controls are present; scheduled restart and notification acceptance remain open. |
+| Permissions and cost controls | Tool policies, approvals and reported-usage tracking are available. Unknown or unpriced usage stays unknown. |
+| Integration catalog | Python services and desktop connection controls are present; some connectors still need setup or OAuth registration. |
+| Windows desktop | Development build only. No public installer or stable release is available. |
+
+## How it fits together
+
+The CLI and desktop share the Python engine. Personal services keep conversations, tasks and artifacts in a local SQLite store. Policies govern tool access, while models and connected MCP servers can receive request data when you use them.
+
+```mermaid
+flowchart TD
+    Desktop["Mellumi desktop · development"]
+    CLI["Mellumi / reactor / reactmcp CLI"]
+    Personal["Personal services<br/>chat, memory, tasks"]
+    Store[("Local SQLite")]
+    Engine["ReActMCP engine"]
+    Controls["Permissions, approvals<br/>and cost tracking"]
+    Models["Local or hosted models"]
+    MCP["MCP tools"]
+    Desktop --> Engine
+    Desktop --> Personal
+    CLI --> Engine
+    CLI --> Personal
+    Personal --> Store
+    Personal --> Engine
+    Engine --> Controls
+    Controls --> Models
+    Controls --> MCP
+```
 
 ## Quick start
 
-Install Python 3.11+ and [uv](https://docs.astral.sh/uv/). Start with the CLI while the desktop product matures.
+You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). Mellumi’s Python package is currently installed from this repository rather than PyPI.
 
 ```bash
 git clone https://github.com/mshojaei77/mellumi.git
 cd mellumi
-uv sync --locked --extra agent
+uv sync --extra agent
+uv run mellumi --help
 ```
 
-Create a local configuration file named `mellumi.local.yaml`:
+Create a local configuration file, for example `mellumi.local.yaml`, and set the credential environment variable it names. Local `*.local.yaml` files are ignored by Git.
 
 ```yaml
 version: 2
 models:
   default:
     provider: openai
-    model: gpt-4o-mini
+    model: your-model-id
     api_key_env: OPENAI_API_KEY
 default_model: default
 execution:
   max_usd: 0.25
 ```
 
-Set `OPENAI_API_KEY` in your local environment or ignored `.env`. Use a model available to your account. The example uses a hosted service and may incur costs. Unpriced usage cannot be guaranteed to fit a monetary ceiling.
-
-For local inference, replace the model definition with an installed, tool-capable Ollama model:
-
-```yaml
-  default:
-    provider: ollama
-    model: qwen2.5:7b
-```
-
-Start Ollama yourself. The example does not configure a cloud fallback.
+Run a configured goal:
 
 ```bash
-uv run --extra agent reactor doctor --config mellumi.local.yaml
-uv run --extra agent reactor run "Help me plan a focused workday" --config mellumi.local.yaml
+uv run mellumi doctor --config mellumi.local.yaml
+uv run mellumi run "Help me plan a focused workday" --config mellumi.local.yaml
 ```
 
-The existing `reactor` and `reactmcp` commands are intentionally preserved. Follow the [configuration guide](docs/configuration.md) before enabling tools. Do not commit credentials or personal configuration containing secrets. These commands are derived from the current source and previous setup documentation, not a freshly executed installation.
+The selected provider may charge for use. A local Ollama model can keep inference on your device; Mellumi does not download a model or silently switch to a hosted provider.
 
-### Research with MCP
+### Try web research
 
-The bundled `reactmcp.yaml` includes Exa and Firecrawl server definitions. Review the file, model configuration and permissions first; set the authorized provider key plus `EXA_API_KEY` and `FIRECRAWL_API_KEY` locally.
+The repository's `reactmcp.yaml` configures Exa and Firecrawl. Set `OPENAI_API_KEY`, `EXA_API_KEY` and `FIRECRAWL_API_KEY` in your environment or local `.env`, then run:
 
 ```bash
-uv sync --locked --extra agent --extra exa --extra firecrawl
-uv run --extra agent --extra exa --extra firecrawl reactor tools --config reactmcp.yaml --profile research
-uv run --extra agent --extra exa --extra firecrawl reactor run "Research the Model Context Protocol and cite primary sources" --config reactmcp.yaml --profile research --interactive
+uv sync --extra agent --extra exa --extra firecrawl
+uv run mellumi tools --config reactmcp.yaml --profile research
+uv run mellumi run "Find recent MCP developments and summarize the sources" --config reactmcp.yaml --profile research --interactive
 ```
 
-Live tools may incur charges and transmit inputs to external services. Use public test inputs and verify source claims yourself.
+These services make external requests and may charge for use. Review the configured budget and tool permissions before running a task.
 
-## Desktop development
+### Compatibility
 
-Mellumi's native application uses Tauri 2, Rust, SolidJS and TypeScript with a supervised Python sidecar. Windows x64 is the initial target.
+The Python import package remains `reactmcp`. The `reactor` and `reactmcp` commands, existing configuration names, `REACTOR_*` environment variables, desktop data directory, and native app identifier remain for compatibility. `mellumi` is the new consumer-facing CLI name.
 
-See the [desktop development guide](desktop/README.md) for toolchain, development launch, packaging and limitations. The [Releases page](https://github.com/mshojaei77/mellumi/releases) is the intended public distribution channel once release gates pass.
-
-## Architecture
-
-```mermaid
-flowchart TD
-  UI["SolidJS desktop workspace"] --> Host["Tauri / Rust host"]
-  Host --> RPC["Private JSON-RPC sidecar"]
-  RPC --> Personal["Chat, memory and task services"]
-  Personal --> Store[("Local SQLite")]
-  CLI["CLI / Python API"] --> Engine["ReActMCP runtime"]
-  Personal --> Engine
-  Engine --> Policy["Permissions, approvals, budget"]
-  Policy --> Model["Configured local or hosted models"]
-  Policy --> Tools["MCP tool servers"]
-  Engine --> Trace["Redacted execution traces"]
-```
-
-| Path | Responsibility |
-| --- | --- |
-| `desktop/` | Native UI, host and packaging configuration |
-| `src/reactmcp/desktop/` | Sidecar protocol, dispatcher and backend workspace |
-| `src/reactmcp/personal/` | Conversations, memory, tasks and integration registry |
-| `src/reactmcp/agents/`, `core/`, `mcp/` | Shared agent execution, permissions, budgets and tool connections |
-| `src/reactmcp/providers/`, `decisions/`, `observability/` | Model adapters, restrictive/advisory decisions and tracing |
-| `servers/` | Standalone MCP tool servers |
-| `scripts/`, `tests/` | Build, smoke checks and regression tests |
-
-[Architecture](docs/architecture.md) · [Chat sessions](docs/assistant-sessions.md) · [Memory](docs/personal-storage.md) · [Tasks](docs/tasks.md) · [Integrations](docs/integrations.md) · [MCP configuration](docs/mcp_servers.md)
-
-## Roadmap
-
-The next release goal is a complete Windows workflow: configure a model, chat, research, inspect tool activity, approve and save a document, schedule a follow-up, and recover the same state after restart.
-
-Read [ROADMAP.md](ROADMAP.md) for public milestones, [PLAN.md](docs/engineering/PLAN.md) for the detailed M1–M12 contracts, and the [implementation ledger](docs/engineering/IMPLEMENTATION_LEDGER.md) for evidence. The [historical design references](docs/design-reference.md) are concepts, not screenshots of shipped features.
-
-## Contributing
-
-Contributions to desktop UX, model compatibility, MCP integrations, memory, scheduling, security, accessibility and reproducible evaluation are welcome.
+## Development
 
 ```bash
-uv sync --locked --all-extras
+uv sync --all-extras
 uv run ruff format --check .
 uv run ruff check .
 uv run mypy
 uv run pytest -m "not network"
+pnpm --dir desktop test
+pnpm --dir desktop typecheck
+pnpm --dir desktop build
 ```
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md), [development guide](docs/development.md), and [open issues](https://github.com/mshojaei77/mellumi/issues). Read [AGENTS.md](AGENTS.md) when using an engineering agent.
+The [architecture guide](docs/architecture.md), [configuration guide](docs/configuration.md), [integration guide](docs/integrations.md), and [task guide](docs/tasks.md) describe the current interfaces.
 
-## Partners and sponsors
+## Roadmap
 
-Mellumi welcomes API-credit sponsors, compute providers, open-source grants, technology partners and early-stage investment conversations. Support would fund bounded real-provider tests, model compatibility, source-grounded research evaluations, desktop acceptance and release security.
+The [public roadmap](ROADMAP.md), [implementation plan](docs/engineering/PLAN.md) and [ledger](docs/engineering/IMPLEMENTATION_LEDGER.md) track the work and its evidence. Current priorities include completing native desktop workflows, provider integrations, persistence and recovery, and Windows installer acceptance. No release date is set.
 
-Useful collaborations include inference, embeddings, search, extraction, MCP infrastructure, GPU access and developer tooling. Evaluation remains independent: sponsorship does not buy favorable results or exclusive placement. No provider is represented as an existing sponsor or partner without evidence.
+## Contribute
 
-[Discuss API credits or a technical partnership](https://github.com/mshojaei77/mellumi/issues/new?title=API%20credits%20or%20technology%20partnership) · [Request a private investment conversation](https://github.com/mshojaei77/mellumi/issues/new?title=Request%20for%20a%20private%20conversation)
+Engineers, designers, technical writers and people testing the setup are welcome. Useful areas include desktop accessibility and UX, model compatibility, MCP integrations, memory and task recovery, security tests, and documentation.
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), [open issues](https://github.com/mshojaei77/mellumi/issues) and the [development guide](docs/development.md). See [docs/EVALUATION.md](docs/EVALUATION.md) for evaluation practice and [docs/PROJECT_IDENTITY.md](docs/PROJECT_IDENTITY.md) for naming and compatibility context. Keep credentials and private data out of issues and pull requests.
+
+## For investors
+
+Consumer AI has room for assistants that complete useful work across tools while keeping people in control. Mellumi’s thesis is that an open, local-first assistant with provider choice and connected tools can make that experience more accessible. MCP provides a path to a broader tool ecosystem without a bespoke integration for every service.
+
+Local storage and optional local inference can reduce Mellumi’s infrastructure needs. Hosted inference and tool APIs still carry usage costs. Consumer adoption and commercial traction have not yet been demonstrated.
+
+We welcome private conversations about early-stage funding and collaboration around desktop delivery, provider evaluations and reliability. [Contact the maintainer through GitHub](https://github.com/mshojaei77/mellumi/issues) to request a private channel.
+
+## API credit sponsors & technology partners
+
+API credits, compute access, model evaluation access and developer support help with integration and reliability testing. Small grants, recurring sponsorships and technical partnerships are welcome across model inference, GPU compute, search and extraction, embeddings, voice, multimodal services and MCP infrastructure.
+
+Credits would support real-provider integration tests, compatibility and tool-calling checks, search and extraction workloads, latency and cost measurement, desktop end-to-end tests, and security work. A scoped partnership can produce maintained examples, reproducible bug reports and transparent evaluation results. Partners can also discuss acknowledgment, joint technical content or a case study.
+
+Evaluation results remain independent. Sponsorship does not buy favorable results or exclusive placement. Naming a provider in code or documentation does not imply its sponsorship or endorsement. Any provider listed as a prospective partner has not necessarily agreed to participate.
+
+Potential collaborators include OpenRouter, OpenAI, Anthropic, Google, Groq, Cerebras, Together AI, Fireworks AI, DeepInfra, Atlas Cloud, Inference.net, Mistral AI, Hugging Face, Exa and Firecrawl.
+
+[Discuss API credits or a developer partnership](https://github.com/mshojaei77/mellumi/issues/new?title=API%20credits%20or%20technology%20partnership)
+
+For a useful first conversation, share the service or endpoint, authentication approach, rate limits, available credits and any evaluation or attribution requirements. Keep keys and private data out of public issues.
+
+## Contact and community
+
+- **Sponsorships and technology partnerships:** [Open a partnership inquiry](https://github.com/mshojaei77/mellumi/issues/new?title=API%20credits%20or%20technology%20partnership).
+- **Investment and private collaboration:** [Request a private contact channel](https://github.com/mshojaei77/mellumi/issues/new?title=Request%20for%20a%20private%20conversation).
+- **Contributions and feedback:** [Browse issues](https://github.com/mshojaei77/mellumi/issues) or [submit a pull request](https://github.com/mshojaei77/mellumi/pulls).
 
 ## Security and license
 
-Read [SECURITY.md](SECURITY.md) and [security and cost controls](docs/security.md). Local storage is not encrypted by the application; protect your device and exports. MCP servers are not automatically sandboxed. Model suggestions and tool output do not grant authority.
+Read [SECURITY.md](SECURITY.md) and [security and cost controls](docs/security.md) before connecting tools or hosted providers. Local storage is not encrypted by the application; protect your device and exports. MCP servers are not automatically sandboxed. Model suggestions and tool output do not grant authority.
 
 Mellumi is distributed under the [MIT License](LICENSE). Existing copyright and third-party notices remain applicable. Source documents and external services retain their own terms.
 
-Mellumi is the product name; ReActMCP remains the existing engine/package identity. Historical ReActor technical identifiers are retained for compatibility until migration is verified.
+Mellumi is the product name; ReActMCP remains the engine/package identity. Historical ReActor technical identifiers are retained for compatibility until migration is verified.

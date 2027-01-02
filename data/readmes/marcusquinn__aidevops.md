@@ -28,7 +28,7 @@ subscriptions, API keys, or local models.**
 [![Maintainability](https://qlty.sh/gh/marcusquinn/projects/aidevops/maintainability.svg)](https://qlty.sh/gh/marcusquinn/projects/aidevops)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/2b1adbd66c454dae92234341e801b984)](https://app.codacy.com/gh/marcusquinn/aidevops/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-3.39.498-blue.svg)](https://github.com/marcusquinn/aidevops/releases)
+[![Version](https://img.shields.io/badge/Version-3.39.502-blue.svg)](https://github.com/marcusquinn/aidevops/releases)
 [![npm version](https://img.shields.io/npm/v/aidevops)](https://www.npmjs.com/package/aidevops)
 [![Homebrew](https://img.shields.io/badge/homebrew-marcusquinn%2Ftap-orange)](https://github.com/marcusquinn/homebrew-tap)
 
@@ -592,7 +592,7 @@ restart the host. See
 | **Automate** | Scheduling, dispatch, monitoring, routines, and background orchestration |
 | **Build+** | Default coordinator: planning and full-loop delivery across code, apps, systems, CI, releases, and DevOps |
 | **Business** | Company operations, strategy, accounting, finance, invoices, and management reporting |
-| **Content** | Writing, images, social, multi-channel stories, and content production coordination |
+| **Content** | Writing, images, social, multi-channel stories, and [media provider selection](.agents/content/media-generation-providers.md), including [VidLab cost estimates](.agents/content/video-vidlab.md) |
 | **Health** | Evidence-aware health, fitness, nutrition, and wellness guidance |
 | **Legal** | Legal research, contracts, privacy, compliance, and GDPR guidance |
 | **Marketing-Sales** | Campaigns, CRM, email, outreach, paid ads, direct response, and CRO |
@@ -911,6 +911,7 @@ release scope require it, and bind remote evidence to the exact PR head.
 - [Git Workflow](.agents/workflows/git-workflow.md)
 - [Security](.agents/aidevops/security.md)
 - [Browser Automation](.agents/tools/browser/browser-automation.md)
+- [Blood Browser (opt-in test page automation)](.agents/tools/browser/blood-browser.md)
 - [Stagehand v4 (opt-in local browser)](.agents/tools/browser/stagehand.md)
 - [Creative Production](.agents/workflows/creative-production.md)
 - [Reports](.agents/reports/general.md)

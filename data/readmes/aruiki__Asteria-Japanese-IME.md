@@ -15,18 +15,18 @@
 
 <p align="center">
   <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases/latest"><img alt="最新版" src="https://img.shields.io/github/v/release/aruiki/Asteria-Japanese-IME?label=%E6%9C%80%E6%96%B0%E7%89%88&labelColor=1d1d1f&color=6366f1"></a>
-  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases"><img alt="ダウンロード数" src="https://img.shields.io/github/downloads/aruiki/Asteria-Japanese-IME/total?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89&labelColor=1d1d1f&color=8b5cf6"></a>
+  <a href="https://github.com/aruiki/Asteria-Japanese-IME/releases"><img alt="ダウンロード数" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fstemstudio.dev%2Fapi%2Fasteria-stats%3Fformat%3Dbadge"></a>
   <a href="LICENSE"><img alt="ライセンス AGPL-3.0" src="https://img.shields.io/badge/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9-AGPL--3.0-ec4899?labelColor=1d1d1f"></a>
 </p>
 
 <p align="center">
-  <a href="https://stemstudio.dev/asteria">公式サイト</a>
+  <a href="https://asteria.stemstudio.dev/">公式サイト</a>
   &nbsp;·&nbsp;
   <a href="docs/USER_GUIDE.md">使い方</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/aruiki/Asteria-Japanese-IME/issues/new/choose">不具合・誤変換の報告</a>
   &nbsp;·&nbsp;
-  <a href="https://stemstudio.dev/asteria/support?from=readme">応援する</a>
+  <a href="https://asteria.stemstudio.dev/support?from=readme">応援する</a>
 </p>
 
 <br>
@@ -48,35 +48,72 @@
 
 | 問題 | Asteria | ほかの最高 | Microsoft | Google |
 | --- | ---: | ---: | ---: | ---: |
-| ふつうの文（801問） | **98.8%** | 97.6% | 92.1% | 90.1% |
-| 名前・専門用語・数字の多い文（298問） | **98.0%** | 94.3% | 87.9% | 74.5% |
+| ふつうの文（801問） | **98.8%** | 98.8% | 92.1% | 90.1% |
+| 名前・専門用語・数字の多い文（298問） | **98.0%** | 97.7% | 87.9% | 74.5% |
 | 前の文で決まる文（200問） | **89.0%** | 81.0% | 47.0% | 48.5% |
 | 打ち間違いのある文（503問） | **90.5%** | 75.7% | 15.1% | 14.5% |
 | 日本語の問題すべて（2298問） | **95.2%** | 83.8% | 67.1% | 64.1% |
 
-### 11 の IME で比べると、右上にいるのが Asteria です。
+### 12 の IME で比べました。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/scatter-dark.png">
-    <img src="docs/images/readme/scatter-light.png" alt="11 の IME の正解率の散布図。横はふつうの文、縦は名前・専門用語・数字の多い文。Asteria は 98.8% と 98.0% で右上、Meltype・TEKITO・shunti IME がその近く、Microsoft IME・Copilot Keyboard・Beki IME が中ほど、Google日本語入力・Sweet IME がその下、Mozkey と Mozc が左下にある" width="100%">
+    <img src="docs/images/readme/scatter-light.png" alt="12 の IME の正解率の散布図。横はふつうの文、縦は名前・専門用語・数字の多い文。Asteria は 98.8% と 98.0%、Addy IME は 98.8% と 97.7% で、ほとんど同じ右上の場所。Meltype・TEKITO・shunti IME がその近く、Microsoft IME・Copilot Keyboard・Beki IME が中ほど、Google日本語入力・Sweet IME がその下、Mozkey と Mozc が左下にある" width="100%">
   </picture>
 </p>
 
-<sub>公開の問題集「<a href="https://github.com/Capitata-dev/ime-benchmark-system">IME Benchmark system</a>」での結果です。Asteria 5.18.1 は、開発者が GPU（RTX 3060）のある PC で測りました。GPU のない PC では、この問題集で測っていません。ほかの IME の数字は、問題集の公開結果（Capitata、CC BY 4.0）から。散布図の目盛りは 0% から始まっていません。</sub>
+<sub>公開の問題集「<a href="https://github.com/Capitata-dev/ime-benchmark-system">IME Benchmark system</a>」での結果です。Asteria 5.18.1 は、開発者が GPU（RTX 3060）のある PC で測りました。GPU のない PC（5.20.0）では、すべての問題で 89.9% でした。Addy IME 1.4.0 は、<a href="https://github.com/sodane001/addy-ime">作者が測って公表した結果</a>で、上の 2 つの問題だけがあります。ほかの IME の数字は、問題集の公開結果（Capitata、CC BY 4.0）から。散布図の目盛りは 0% から始まっていません。</sub>
 
 <details>
 <summary>測った条件と、ほかの IME の版</summary>
 <br>
 
 - Asteria は 2026年12月29日に、はじめの設定のまま、学習をオフにして測りました。正誤の判定を待っている出力は、不正解として数えています。
+- GPU のない PC の数字は、5.20.0 を 2026年12月30日に測ったものです。配布元の判定表にない出力は開発者が判定しました。それを不正解として数えると 88.7% です。
 - ほかの IME は 2026年12月12日〜22日に測られた版です。その後に新しい版が出ているものもあります。
   TEKITO 1.2.0、shunti IME 0.8.5、Meltype 1.8.0、Sweet IME 2.2.0、Microsoft IME 10.0.26100.9818、Copilot Keyboard 1.0.0.11040、Beki IME 0.81.0.1384、Google日本語入力 3.35.6350.0、Mozkey 1.4.0、Mozc 3.34.6345.100。
-- 「ほかの最高」は、ほかの 10 の IME でいちばん高い数字です。上から Meltype、TEKITO、Meltype、TEKITO、TEKITO です。TEKITO は、英語混じり用のモードでは 2298問で 84.6% でした。
-- 英単語が混じる文は、表に含みません。打ち方によって 1位か 2位です。
+- 「ほかの最高」は、ほかの 11 の IME でいちばん高い数字です。上から Addy IME、Addy IME、Meltype、TEKITO、TEKITO です。TEKITO は、英語混じり用のモードでは 2298問で 84.6% でした。
+- Addy IME 1.4.0 は、GPU を使わない IME です。2027年1月1日に作者が、キーを打つのと同じ並びを自動で送る方法で測り、上の 2 つの問題を合わせた 1,099問で 98.45% と公表しています。同じ 1,099問で、Asteria 5.18.1（GPU）は 98.54% でした。
+- 英単語が混じる文は、表に含みません。打ち方によって、いちばん高い IME が変わります。
 - 2298問のうち 200問（AJIMEE-Bench）は、以前から Asteria の調整に使っています。除いても 95.3% です。
 
 [測り方と全結果](docs/verification/ime-benchmark-system-20261229.md)
+
+</details>
+
+### 同じ読みの使い分けでも、4 つのうち 3 つで上回りました。
+
+「参加」と「傘下」のような、同じ読みの言葉を選び分ける問題が中心の、難しめの問題集です。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/bars-dark.png">
+    <img src="docs/images/readme/bars-light.png" alt="4 つの問題集で、最初の変換が正しかった割合の棒グラフ。AJIMEE-Bench v2 は Asteria 86.8%、mitsume nano 76.4%。MCK-Bench は Asteria 86.5%、Exner LM 1.0 76.2%。文化庁「異字同訓」は Asteria 86.5%、zenz-v3.2-small 84.5%。HardBench は Asteria 76.5%、Genmai 90M v2.1.2 83.3%" width="100%">
+  </picture>
+</p>
+
+HardBench では、Genmai が上でした。短い言葉の選び分けが、次の課題です。
+
+<sub>Asteria 5.22.0 を、開発者が GPU（RTX 3060）のある PC で測りました。ほかの変換の数字は、配布元や作者が公表したもので、測り方は同じではありません。HardBench は、PC の中で動く変換だけで比べています。</sub>
+
+<details>
+<summary>GPU のない PC での結果と、測った条件</summary>
+<br>
+
+| 問題集 | GPU あり | GPU なし |
+| --- | ---: | ---: |
+| AJIMEE-Bench v2（628問） | 86.8% | 85.8% |
+| MCK-Bench（400組） | 86.5% | 77.5% |
+| 文化庁「異字同訓」の用例（200問） | 86.5% | 84.5% |
+| KanaKanji-HardBench（400問） | 76.5% | 62.8% |
+
+- 前の文を渡し、文を打ち終えて 0.7 秒待ってから Space を押した、最初の変換です。
+- AJIMEE-Bench v2 は、628問のうち 498問を Asteria の調整に使っています。残りの 130問では、GPU ありが 78.5%、GPU なしが 75.4% でした。ほかの 3 つは、調整に使っていません。
+- MCK-Bench は、同じ読みの言葉を使う文を組にして、組の全部が正しかったときだけ正解に数えます。
+- HardBench では、クラウドの AI（OpenAI 6.2 Astra）に 97.5% という公開値があります。
+
+[測り方と全結果](docs/verification/public-benchmarks-20270101.md)
 
 </details>
 
@@ -96,6 +133,12 @@ arigatougozaimsu                   →  ありがとうございます
 | メールで質問が届いた。 | すぐに**回答**する |
 
 英単語は、英字に切り替えずに打てます。1 か所の打ち間違いなら、多くは Space を押したときに直ります。
+
+### 速さより、正確さを。
+
+最速の IME は目指していません。打ち終えてすぐに Space を押すと、変換が出るまでに **0.2〜0.5 秒** ほどかかります。その間に、AI が前の文まで読んで漢字を選びます。もっと速いほうがよければ、設定のつまみで変えられます。
+
+<sub>GPU（RTX 3060）のある PC で測った、中央値（0.23 秒）と、95% の文が収まった時間（0.45 秒）です。GPU のない PC では、もっとかかります。</sub>
 
 ### 動画で見る
 
@@ -121,7 +164,7 @@ arigatougozaimsu                   →  ありがとうございます
   <img src="docs/images/readme/both.png" alt="Asteria の候補の窓。左が明るい色、右が暗い色。選んでいる「飼っている」の行に、青から桃色へ変わる淡い色が付いている" width="100%">
 </p>
 
-「来れる」「汚名挽回」のような言葉の間違いは、打っている途中に赤い点線で知らせます。直して変わる字だけがオレンジ色になり、理由も横に出ます（VS Code やコマンドプロンプトなど、点線が出ないアプリもあります）。
+「来れる」「汚名挽回」のような言葉の間違いは、打っている途中に赤い点線で知らせます。直して変わる字だけがオレンジ色になり、理由も横に出ます（VS Code やコマンドプロンプトなど、点線が出ないアプリもあります）。書き終えた文章は、選んで変換キーを押すと、間違いを前から順に直せます。
 
 <p align="center">
   <picture>
@@ -149,6 +192,7 @@ Space で変換して、Enter で確定。覚え直すことはありません�
 - 最初の変換が違っていたら、もう一度 Space を押してください。間違っていそうな言葉から順に変わります。
 - 「頂く / いただく」のように、どちらでもよい書き方は、続けて 2 回選んだほうに合わせます。
 - 確定した文字も、選んで変換キーを押せば、変換し直せます。
+- ローマ字でも、かな(JIS 配列)でも打てます。設定の「入力」にある「入力のしかた」で選びます。
 
 くわしくは [使い方ガイド](docs/USER_GUIDE.md) にあります。
 
@@ -176,12 +220,12 @@ Space で変換して、Enter で確定。覚え直すことはありません�
 
 | 項目 | 条件 |
 | --- | --- |
-| OS | Windows 10 1809 以降 / Windows 11（64bit） |
+| OS | Windows 10 1809 以降 / Windows 11（64bit、x64）。ARM 版の Windows では使えません |
 | メモリ | 8 GB 以上 |
 | ディスク | 約 1.7 GB（NVIDIA の GPU では約 2.2 GB） |
-| GPU | 専用 GPU（ビデオメモリ 3 GB 以上）か、内蔵 GPU で AI を動かします。内蔵 GPU では PC のメモリを使います。NVIDIA の GPU なら、高速化の部品（約 0.5 GB）も自動で入ります |
+| GPU | 専用 GPU（ビデオメモリ 3 GB 以上）があれば、そこで AI を動かします。NVIDIA の GPU なら、高速化の部品（約 0.5 GB）も自動で入ります |
 
-- GPU がまったくない PC では、CPU で動く軽い AI で変換します。
+- 専用 GPU がない PC では、CPU で動く軽い AI で変換します。同じ読みの言葉の使い分けでは、GPU のある PC より正解率が下がります。内蔵 GPU で動かすこともできます（設定の「AI モデル」→「高精度」）。
 - ビデオメモリが 3〜6 GB の専用 GPU では、直せる打ち間違いと、英字に切り替えずに打てる英単語が少なくなります。
 
 </details>
@@ -216,7 +260,7 @@ AI も辞書も PC の中にあります。変換にインターネットは使�
 
 ## 応援する
 
-Asteria は 1 人で作っています。よければ、[開発を応援するページ](https://stemstudio.dev/asteria/support?from=readme) をご覧ください。応援してもしなくても、使える機能は同じです。
+Asteria は 1 人で作っています。よければ、[開発を応援するページ](https://asteria.stemstudio.dev/support?from=readme) をご覧ください。応援してもしなくても、使える機能は同じです。
 
 <br>
 

@@ -8,10 +8,10 @@
 
 **Run LLMs on the user's device from Flutter and Dart, with one API.**
 
-`llamadart` runs GGUF models through llama.cpp and `.litertlm` bundles through
+`llamadart` runs GGUF models with llama.cpp and `.litertlm` bundles with
 LiteRT-LM on Android, iOS, macOS, Linux, Windows and the web. Prompts stay on
-the device: there is no inference server and no API key, and native targets
-need no network once the model is downloaded. Web support is experimental.
+device without an inference server or API key. Native targets work offline
+after model download. Web support is experimental.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/leehack/llamadart/main/website/web/img/readme/overview.svg" alt="Your Flutter or Dart app calls one llamadart API. llamadart routes GGUF models to llama.cpp and .litertlm bundles to LiteRT-LM, on Android, iOS, macOS, Linux, Windows and the web." width="720">
@@ -33,8 +33,8 @@ need no network once the model is downloaded. Web support is experimental.
 | Projector image-token budget | Minimum and maximum resize budgets for supported native llama.cpp vision projectors | [Multimodal](https://llamadart.leehack.com/docs/guides/multimodal) |
 | Embeddings and reranking | Vectors for search and retrieval (RAG) | [Embeddings](https://llamadart.leehack.com/docs/guides/embeddings) |
 | Speech | Whole-file transcription with Qwen3-ASR, Voxtral and Granite Speech, plus live transcription and text to speech | [Speech to text](https://llamadart.leehack.com/docs/guides/speech-to-text), [Text to speech](https://llamadart.leehack.com/docs/guides/text-to-speech) |
-| Image generation (Preview) | Text-to-image (stable-diffusion-native v0.5.0-8, WebGPU). ERNIE-Image-Turbo Q4_K_M generation and FLUX.2 klein edits on macOS arm64 Metal. | [Image generation](https://llamadart.leehack.com/docs/guides/image-generation) |
-| Decision models | Laya, LFM3 d1, vLLM d3 and pplx-decider yes/no, choice and score answers | [Decision models](https://llamadart.leehack.com/docs/guides/decision-models) |
+| Image generation (Preview) | Text-to-image (stable-diffusion-native v0.5.0-8, WebGPU). ERNIE-Image-Turbo Q4_K_M on Metal. FLUX.2 klein edits on Metal or x64 Vulkan. | [Image generation](https://llamadart.leehack.com/docs/guides/image-generation) |
+| Decision models | Laya, LFM3 d1, vLLM d3, pplx-decider, Nemotron 3.5 Decision and Clef-Flash yes/no, choice and score | [Decision models](https://llamadart.leehack.com/docs/guides/decision-models) |
 | LoRA adapters | Load and switch adapters at runtime on llama.cpp | [LoRA adapters](https://llamadart.leehack.com/docs/guides/lora-adapters) |
 | Control vectors | Steer a llama.cpp context with GGUF control vectors, native only | [Control vectors](https://llamadart.leehack.com/docs/guides/lora-adapters#control-vectors) |
 
@@ -178,9 +178,9 @@ More in the [examples overview](https://llamadart.leehack.com/docs/examples/over
 
 | Runtime | Pin |
 | --- | --- |
-| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.2.0-7` |
-| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.21.0-4` |
-| Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.117` |
+| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.3.0` |
+| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.21.0-5` |
+| Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.118` |
 | Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.21.0` |
 
 Native llama.cpp and compatible WebGPU runtimes stream generated-token
@@ -188,8 +188,8 @@ logprobs with `GenerationParams.topLogprobs`. Check
 `(await engine.capabilities).supportsTokenLogprobs` after loading the model.
 
 The LiteRT-LM pin is published
-[v0.21.0-4](https://github.com/leehack/litert-lm-native/releases/tag/v0.21.0-4)
-(owner `7e4a1168` / upstream `a38b9962`, C API 1.2.0).
+[v0.21.0-5](https://github.com/leehack/litert-lm-native/releases/tag/v0.21.0-5)
+(owner `18c61be7` / upstream `a38b9962`, C API 1.2.0).
 
 Build-hook overrides must always name an explicit tag; `latest` is limited to
 maintainer synchronization and header/binding regeneration. A tag is a stable

@@ -180,7 +180,7 @@ Explore RL Games quick and easily in colab notebooks:
 
 ## Installation
 
-For maximum training performance, PyTorch >= 2.2 with CUDA is recommended.
+PyTorch 2.11 or newer is required, with CUDA for maximum training performance.
 
 ```bash
 pip install rl-games
@@ -389,11 +389,11 @@ python benchmarks/bench_triton_gae.py
 | critic_coef            | 2                         |         | Critic coef. by default critic_loss = critic_coef * 1/2 * MSE.                                                                                               |
 | lr_schedule            | adaptive                  | None    | Scheduler type. Could be None, linear or adaptive. Adaptive is the best for continuous control tasks. Learning rate is changed changed every miniepoch       |
 | kl_threshold           | 0.008                     |         | KL threshould for adaptive schedule. if KL < kl_threshold/2 lr = lr * 1.5 and opposite.                                                                      |
-| normalize_input        | True                      |         | Apply running mean std for input.                                                                                                                            |
+| normalize_input        | True                      |         | Standardize inputs with running mean and std `(x - mean) / sqrt(var + eps)`, clamped to `[-5, 5]` (retains historical `normalize_*` name).                   |
 | bounds_loss_coef       | 0.0                       |         | Coefficient to the auxiary loss for continuous space.                                                                                                        |
 | max_epochs             | 10000                     |         | Maximum number of epochs to run.                                                                                                                             |
 | max_frames             | 5000000                   |         | Maximum number of frames (env steps) to run. `1e7` works too.                                                                                                            |
-| normalize_value        | True                      |         | Use value running mean std normalization.                                                                                                                    |
+| normalize_value        | True                      |         | Standardize value targets with running mean and std `(x - mean) / sqrt(var + eps)`, clamped to `[-5, 5]` (retains historical `normalize_*` name).            |
 | use_diagnostics        | True                      |         | Adds more information into the tensorboard.                                                                                                                  |
 | value_bootstrap        | True                      |         | Bootstraping value when episode is finished. Very useful for different locomotion envs.                                                                      |
 | bound_loss_type        | regularisation            | None    | Adds aux loss for continuous case. 'regularisation' is the sum of sqaured actions. 'bound' is the sum of actions higher than 1.1.                            |
@@ -443,7 +443,7 @@ Additional environment supported properties and functions
 
 * Requirements and packaging:
   * Gymnasium only: `gym`, the cule and diambra integrations and `OldGymWrapper` are removed (#335, #376). `GymnasiumVecEnv` runs Gymnasium vector envs and custom env creators, including dict observations, seeds, terminal observations and time limits (#386, #408, #409, #416). With `next_step` autoreset, the reset-only step is left out of PPO batches, the SAC replay and the player's statistics (#356, #362, #424).
-  * Python 3.11 to 3.14, torch 2.7 or newer, numpy 1.26 or 2.x. torch 2.16, which removed `torch.jit.script`, is supported (#462).
+  * Python 3.11 to 3.14, torch 2.11 or newer, numpy 1.26 or 2.x. torch 2.16, which removed `torch.jit.script`, is supported (#462).
   * Poetry and `setup.py` are replaced by `pyproject.toml` with uv, and `uv.lock` is committed (#343, #355).
   * EnvPool 1.2.6 on Python 3.12 and newer, 1.2.5 on Python 3.11 (#351, #375).
 * Changed defaults and behaviour. Check these before comparing runs with 1.6.x:
@@ -469,6 +469,8 @@ Additional environment supported properties and functions
   * Triton kernel for GAE, used when Triton is installed; `RLG_NO_TRITON=1` turns it off (#346, #358).
   * SAC: multi-GPU data-parallel training (`multi_gpu: True`), FlashSAC options, CUDA-graph updates (`update_cuda_graph`) and the replay buffer in checkpoints (`save_replay_buffer`) (#340, #395, #396). MuJoCo results are in [docs/SAC_BENCHMARKS.md](docs/SAC_BENCHMARKS.md).
   * PPO options: `mixed_precision: fp16` and `bf16`, `sigma_parametrization` (`exp`, `softplus`, `linear`), `min_sigma`, `max_sigma`, `logstd_bounds`, `kl_reference`, `kl_schedule_source` and `lr_multiplier`; see [docs/CONFIG_PARAMS.md](docs/CONFIG_PARAMS.md) (#360, #362, #381, #383, #422).
+  * `update_cuda_graph` for continuous PPO: the gradient step is captured in a CUDA graph and replayed, with the same result. On an env that takes no time, an epoch with 8,192 to 16,384 envs is 1.1 to 1.5 times as fast, and 1.1 to 1.6 times with `torch_compile` in both runs; see [docs/CONFIG_PARAMS.md](docs/CONFIG_PARAMS.md) (#472).
+  * Recurrent policies and critics: episodes that start inside a training sequence usually no longer cost one LSTM or GRU call per step. The peak GPU memory of an RNN pass grows: 1.3 to 1.8 times with 256 or 512 units, about 3 times with 64 or 128, and more when the input is wider than the RNN. If the GPU runs out of memory, use a smaller `minibatch_size`. A training forward returns no RNN states (#472).
   * `stop_fn`: a custom stop callback for training (#350).
   * `capability_manifest`: a config block stored in checkpoints and restored on load (#366).
   * `DiscretizeActions` wrapper: a Box action space as a tuple of Discrete spaces (#361).

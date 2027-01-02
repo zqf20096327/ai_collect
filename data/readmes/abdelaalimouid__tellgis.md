@@ -12,7 +12,37 @@ An open source skill that lets AI agents do your QGIS work,<br>and checks the re
 
 <p align="center"><a href="https://abdelaalimouid.github.io/tellgis/">Website</a> &nbsp;&nbsp; <a href="#install">Install</a> &nbsp;&nbsp; <a href="#what-it-checks">What it checks</a> &nbsp;&nbsp; <a href="https://github.com/abdelaalimouid/tellgis/discussions">Ask a question</a> &nbsp;&nbsp; <a href="CONTRIBUTING.md">Contribute</a></p>
 
+## Claude got this image wrong 10 times out of 10
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="site/img/spot/midelt_wrong.webp" alt="Vegetation map around Midelt, too green" width="100%"><br><b>NDVI 0.260</b><br>Claude Sonnet 5.6 alone: 10 runs out of 10.</td>
+<td width="50%" valign="top"><img src="site/img/spot/midelt_right.webp" alt="The same vegetation map with the right values" width="100%"><br><b>NDVI 0.169</b><br>The same model with tellgis: 10 runs out of 10.</td>
+</tr>
+</table>
+
+Same satellite image, same question: the mean vegetation index (NDVI). The archive had already subtracted a correction from the pixels, but its metadata still asks for it. Each time, Claude saw the conflict and mentioned 0.169 as the alternative, then subtracted again and answered 54 % too high. In the original archive every pixel is exactly 1,000 higher, so the correction had been made.
+
+Across six small jobs, three runs each, Claude alone was right 14 times out of 18, and 18 out of 18 with tellgis. Three of its four misses were this image. It got four of the jobs right every time without help, including the false towns below. This is one model and a small test, other models may do better, and four of the six jobs use tellgis's own demo images. [How it was measured](benchmark/README.md)
+
+## One of these maps shows towns that don't exist
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/towns_wrong.webp" alt="Land cover map speckled with red built-up land" width="100%"><br><b>284 ha of towns</b> (in red)<br>The class numbers were averaged. QGIS gives no warning.</td>
+<td width="50%" valign="top"><img src="docs/readme/towns_right.webp" alt="The same land cover map with almost no built-up land" width="100%"><br><b>4 ha of towns</b><br>The same data, with the classes kept as they are.</td>
+</tr>
+</table>
+
+Land cover is stored as numbers: crops are 40, bare ground is 60, and towns are 50. Put this map in another coordinate system with averaging, and the edge between a field and bare ground comes out near 50. Colour it by class and towns appear where nothing was built.
+
+tellgis stops the job when this happens. It knows [40 mistakes like this one](docs/RULES.md). **[Can you spot four more?](https://abdelaalimouid.github.io/tellgis/#wrong)**
+
 ## You ask, you get the map
+
+![A request for a vegetation map around Azrou, the steps the agent took, then the finished map with the area of each class](docs/demo.gif)
+
+A real run, sped up: one sentence in, the map and its QGIS project out, 134 seconds later. Six more requests, on real data from the Middle Atlas in Morocco:
 
 <table>
 <tr>
@@ -27,30 +57,30 @@ An open source skill that lets AI agents do your QGIS work,<br>and checks the re
 </tr>
 </table>
 
-Six real requests, on real data from the Middle Atlas in Morocco.
-
-## It also finds what you can't see
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/readme/towns_wrong.webp" alt="Land cover map speckled with red built-up land" width="100%"><br><b>284 ha of towns</b> (in red)<br>One wrong setting. QGIS gives no warning.</td>
-<td width="50%" valign="top"><img src="docs/readme/towns_right.webp" alt="The same land cover map with almost no built-up land" width="100%"><br><b>4 ha of towns</b><br>The same data, with the right setting.</td>
-</tr>
-</table>
-
-The only difference is one choice, made when the data was put in another coordinate system. tellgis knows [40 mistakes like this one](docs/RULES.md). **[Can you spot four more?](https://abdelaalimouid.github.io/tellgis/#wrong)**
-
 ## Install
 
 You need QGIS 3 or 4, and an AI agent that can run commands on your computer, such as Claude Code or Codex. A chat in the browser can't do it.
 
 ```bash
-npx skills add abdelaalimouid/tellgis
+npx skills add abdelaalimouid/tellgis -g
 ```
 
-Then open your project folder and ask for something:
+`-g` adds it for every project. Without it, the installer may add it only to the folder you are in.
+
+Then open a folder with your agent and ask. This one needs no data of your own:
+
+> Map the vegetation in a 10 km square around Azrou, Morocco, from a clear Sentinel-2 image of last spring. Five classes, and the area of each.
+
+With your own files:
 
 > Put wells.csv on a map with the communes, and tell me how many wells each one has.
+
+<details>
+<summary>The installer says "Med Risk". Why?</summary>
+
+The installer shows three automatic security checks. Snyk gives a medium label for [two reasons](https://skills.sh/abdelaalimouid/tellgis/tellgis/security/snyk): tellgis can read OpenStreetMap data, which anyone can edit, and it can write a rules file (`CLAUDE.md` or `AGENTS.md`) in your project, once you approve it. What it does on your computer is listed in [SECURITY.md](SECURITY.md).
+
+</details>
 
 <details>
 <summary>As a Claude Code plugin, or by hand</summary>
@@ -110,8 +140,6 @@ Any other QGIS tool works too, with the general checks. The [40 mistakes it know
 
 ## How it works
 
-![Demo: a plain request for a vegetation map around Azrou, then the plan, the image, the classes and their areas, the checks and the finished map](docs/demo.gif)
-
 1. **It plans, then waits.** You approve the steps before a long job runs.
 2. **It uses QGIS's own tools.** Each step is a numbered script with the menu path beside it, so you can redo it by hand or on another area.
 3. **It checks.** Units, coordinate systems, counts, areas, missing data, and the project reopened from scratch.
@@ -119,7 +147,7 @@ Any other QGIS tool works too, with the general checks. The [40 mistakes it know
 
 Drawing features by hand, knowing the ground and deciding what a map means stay with you. A clean report means none of the known mistakes was found, not that the map is right.
 
-It finds and downloads Sentinel-2 images from an open catalogue, with no account. The [guide](docs/qgis-agent-guide.pdf) explains the method in ten pages (written under the earlier name, so its install commands are out of date).
+It finds and downloads Sentinel-2 images from an open catalogue, with no account.
 
 <details>
 <summary>Network access, for sandboxes and firewalls</summary>
@@ -164,6 +192,6 @@ A check starts as a real case: a map that looked fine and wasn't.
 
 ## Cite
 
-> Mouid, A. (2026). *tellgis: QGIS work by asking, with checked results* (version 2.1.0) [software]. https://github.com/abdelaalimouid/tellgis
+> Mouid, A. (2027). *tellgis: QGIS work by asking, with checked results* (version 2.2.0) [software]. https://github.com/abdelaalimouid/tellgis
 
 Made by Abdelaali Mouid, Master 2 Data & AI, INPT, Rabat. MIT licence. An independent project, not affiliated with QGIS.org. Contains modified Copernicus Sentinel data (2021 to 2026), ESA WorldCover 2021 (CC BY 4.0) and Landsat imagery courtesy of the U.S. Geological Survey.

@@ -8,7 +8,8 @@
   A small classifier decides where each thing goes and which note it merges into; the LLM only writes the notes and the
   answers. Compared with this library letting the LLM decide, filing a document takes 63% fewer LLM tokens, and the note
   ranked first for a question is the right one 92% of the time instead of 73%. When a document amends or withdraws an
-  earlier one, the two are linked and answers use the current version.
+  earlier one, the two are linked and answers use the current version. When your notes don't agree, the answer is asked to
+  say who said what.
 </p>
 
 <p align="center">
@@ -68,6 +69,22 @@ recording of the guided voyage, which plays answers recorded beforehand and call
 <td valign="top"><b><a href="#robotic-brain">Robotic brain</a></b> <sub>preview</sub><br>A robot's memory that outlives its process: kill it, and a new one opens the same folder and carries on. Preview shown in simulation.<br><b>3 of 3</b> confirmed memories found after the kill in the simulated run.</td>
 </tr>
 </table>
+
+## New in 2.3
+
+- **Two people, two versions.** When the notes give different accounts of the same thing, the answer is asked to report each one
+  with who said it, and not to pick a winner. You know whom to call.
+- **A fact in one note can rule out what another says.** The till report says the tills were tested on Thursday; the electrician's
+  invoice says the shop had no power that week. The answer is asked to start from what holds, and to say which fact it follows from.
+  CROW checks this among the notes it reads. With `OKF_ANSWER_REFUTE=true` it also searches the rest of the wiki for such a fact, and
+  tells something that changed over time from something that was never true. That option is off by default: an answer costs about a
+  quarter more and takes a quarter to a third longer. It still misses some contradictions, and a light model may see some that
+  aren't there.
+  [How it decides](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/wiki/crow.md#good-to-know).
+- **Short texts are kept as they are.** A text with a title and up to 1,500 characters becomes a note word for word, with no call to
+  the LLM. Merging it into an existing note still takes one. `OKF_SHORT_SOURCE=0` goes back to having every note written.
+
+[Upgrading from 2.2](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/upgrading.md#from-22-to-23): nothing to rebuild, no note is rewritten.
 
 ## New in 2.2
 
@@ -198,7 +215,8 @@ llmwiki2 sync ~/Vault --as-notes      # or take in an Obsidian vault or another 
 
 - **Drop anything:** text, Markdown, HTML, PDF, Word, PowerPoint, Excel, OpenDocument. Each lands in the right folder, merged with
   what the wiki already knows; a spreadsheet gives a note per sheet.
-- **Ask in plain words:** when the notes it reads disagree, the answer is prompted to give every value.
+- **Ask in plain words:** when the notes it reads give different accounts, the answer is asked to report them all; when one tells a
+  fact that rules another out, to start from what holds.
 - **It stays right as it grows:** on 1,000 Enron mails, the right note was among those CROW read every time, against 76% at the start falling to 60% at the end with the LLM deciding alone ([benchmarks](https://github.com/crow-hq/llm-wiki-v2/blob/main/benchmarks/README.md#crow-as-the-wiki-grows)).
 - **Your files, your areas:** plain Markdown in a folder, with an untouched copy of every source; create the top-level areas
   yourself, and every change is a line in `log.md`, with its author.
@@ -375,7 +393,7 @@ ask:     select notes (search; CROW reorders them with the classifier) → answe
 
 | Step | Classic mode (`OKF_MODE=classic`) | CROW mode (`OKF_MODE=crow`) |
 |---|---|---|
-| Summarize the source into a note | LLM | LLM (optional, `OKF_SUMMARIZE=false` files it verbatim) |
+| Summarize the source into a note | LLM | LLM; a short source with a title is filed as it is (`OKF_SHORT_SOURCE`), and with `OKF_SUMMARIZE=false` every source is |
 | Route: best folder, or a new one | LLM, one level at a time | one classifier Choice among every folder; per-level Choice and beam for an empty wiki or `None of these`; LLM fallback |
 | Same subject as an existing note? | LLM | classifier Noul per note, at most 24 (the folder's first, then the closest by BM25) |
 | Merge into it, or write a new note? | LLM | classifier Choice, unsure → new note |
@@ -441,7 +459,7 @@ library, comes from the environment; it wins over the settings file. A commented
 | `OPENROUTER_API_KEY` · `ORCAROUTER_API_KEY` · `OPENAI_API_KEY` · `GEMINI_API_KEY` | — | the provider's key (`OKF_LLM_API_KEY` wins); OpenRouter's and OrcaRouter's also serve the classifier when it runs there |
 | `OKF_CLASSIFIER_PROVIDER` | `openrouter` | where the CROW classifier runs, apart from the LLM: `openrouter`, `orcarouter`, `typesafe` (all Jev) or `custom` (any System One server, such as Laya on this computer; starts from the Laya thresholds preset) |
 
-The main variables (34): [docs/configuration.md](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/configuration.md); the thresholds: [docs/wiki/crow.md](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/wiki/crow.md#thresholds). Providers, the settings file and the classifier route: [docs/wiki/providers.md](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/wiki/providers.md).
+The main variables: [docs/configuration.md](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/configuration.md); the thresholds: [docs/wiki/crow.md](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/wiki/crow.md#thresholds). Providers, the settings file and the classifier route: [docs/wiki/providers.md](https://github.com/crow-hq/llm-wiki-v2/blob/main/docs/wiki/providers.md).
 
 </details>
 

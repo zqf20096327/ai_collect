@@ -22,17 +22,21 @@
 
 ## Install
 
-Download the **[v0.3.6 bundle](https://github.com/codepawl/marrow/releases/tag/v0.3.6)** for your machine. Extract it and add the included `build` directory to your PATH. No compiler required.
+Download the **[v0.3.10 bundle](https://github.com/codepawl/marrow/releases/tag/v0.3.10)** for your machine. Extract it and add the included `build` directory to your PATH. No compiler required. [Upgrade an existing installation](docs/getting-started.md#upgrade-an-existing-installation).
 
 | Platform | Full download | Setup and checksum |
 | --- | --- | --- |
-| Windows x64 | [ZIP](https://github.com/codepawl/marrow/releases/download/v0.3.6/marrow-0.3.6-windows-x86_64.zip) | [PowerShell](docs/getting-started.md#windows-x64-powershell) |
-| Linux x64 | [tar.gz](https://github.com/codepawl/marrow/releases/download/v0.3.6/marrow-0.3.6-linux-x86_64.tar.gz) | [Bash](docs/getting-started.md#macos-arm64-and-linux-x64-bash) |
-| macOS Apple Silicon | [tar.gz](https://github.com/codepawl/marrow/releases/download/v0.3.6/marrow-0.3.6-macos-arm64.tar.gz) | [Bash](docs/getting-started.md#macos-arm64-and-linux-x64-bash) |
+| Windows x64 | [ZIP](https://github.com/codepawl/marrow/releases/download/v0.3.10/marrow-0.3.10-windows-x86_64.zip) | [PowerShell](docs/getting-started.md#windows-x64-powershell) |
+| Linux x64 | [tar.gz](https://github.com/codepawl/marrow/releases/download/v0.3.10/marrow-0.3.10-linux-x86_64.tar.gz) | [Bash](docs/getting-started.md#macos-arm64-and-linux-x64-bash) |
+| macOS Apple Silicon | [tar.gz](https://github.com/codepawl/marrow/releases/download/v0.3.10/marrow-0.3.10-macos-arm64.tar.gz) | [Bash](docs/getting-started.md#macos-arm64-and-linux-x64-bash) |
+
+Use `marrow update` to install a new release or `marrow update --check` to check first. If you have v0.3.9 or earlier, download the full bundle once to get the updater.
 
 The runner, Hub, HTTP server, MCP server and CPU benchmark run without Python. Windows and Linux bundles include CUDA kernels. For NVIDIA acceleration, install a compatible driver and cuBLASLt. The macOS build includes Metal support.
 
-The optional `marrow` project command and dashboard use Python 3.10+. Keep the extracted folder together. [Individual tools](https://github.com/codepawl/marrow/releases/tag/v0.3.6) are also available without the CUDA modules or project files.
+The optional `marrow` project command and dashboard use Python 3.10+. Keep the extracted folder together. [Individual tools](https://github.com/codepawl/marrow/releases/tag/v0.3.10) are also available without the CUDA modules or project files.
+
+The eleven core packages (`marrow_core`, `marrow_autograd`, `marrow_nn`, `marrow_optim`, `marrow_io`, `marrow_tokenizer`, `marrow_grammar`, `marrow_prof`, `marrow_distributions`, `marrow_test`, `marrow_cblas`) are pure Blood with `caps: []` and zero `unsafe` blocks. CUDA, Metal, CBLAS FFI, and host OS shims live in separate opt-in packages outside the core workspace.
 
 ## Quickstart
 
@@ -68,7 +72,9 @@ Pick the recipe for my task and verify a small example before scaling up.
 ```
 
 <details>
-<summary>Seven MCP tools and a Qwen3 quantization example</summary>
+<summary>Seven MCP tools (marrow_info, marrow_doctor, marrow_models, marrow_fit, marrow_inspect, marrow_generate, marrow_quantize) and a Qwen3 quantization example</summary>
+
+`marrow_mcp` exposes seven tools: `marrow_info`, `marrow_doctor`, `marrow_models`, `marrow_fit` (with `q4_0` KV estimates), `marrow_inspect`, `marrow_generate`, and `marrow_quantize`. The chart below shows a v0.3.6 five-tool baseline quantization run.
 
 ![A single marrow_quantize call converted 197 Qwen3-0.6B tensors to INT4. The file shrank from 1.50 GB to 995 MB.](assets/mcp-tools.svg)
 
@@ -100,7 +106,7 @@ Each median covers eight passes after three warmups. Timing starts after tokeniz
 
 </details>
 
-At 512 input tokens, both PyTorch variants returned the first token sooner. [Compare prefill and decode](docs/benchmarks.md#default-clocks) or [see the 900 MHz control](docs/benchmarks.md#fixed-clock-at-900-mhz). The [v0.3.5 CUDA run](results/t4-035.json) used an earlier release and separate CUDA kernels.
+At 512 input tokens, both PyTorch variants returned the first token sooner. [Compare prefill and decode](docs/benchmarks.md#default-clocks) or [see the 900 MHz control](docs/benchmarks.md#fixed-clock-at-900-mhz). An earlier [v0.3.5 CUDA run](results/t4-035.json) used separate CUDA kernels.
 
 ### Apple M5
 
@@ -165,9 +171,55 @@ The [RTX 3060 runs](results/audit-pc.json) showed over 10% variation in at least
 
 [Full comparisons](docs/benchmarks.md) include repeat runs, accuracy checks and cases where other runtimes led. Read the [measurement protocol](docs/benchmark-methodology.md) before comparing devices or precision modes.
 
+### RTX 3060 CUDA Graph, ONNX, and serving
+
+Measurements below ran on an RTX 3060 12 GB (`sm_86`):
+
+- **ONNX CUDA Graph replay (`F32`, `cos=1.00000000` vs CPU):** `OnnxDeviceSession` cut `resnet18_224_f32.onnx` from `182.859 ms` to **1.876 ms** (`97.5x` vs eager) and `bge_small_en_v1_5_f32.onnx` from `221.429 ms` to **4.338 ms** (`51.0x` vs eager).
+- **`.pt2` graph replay (`cos=1.0000000`):** `bge_small` **4.402 ms** median, `llama_85m` **7.428 ms**, and `resnet18` **1.691 ms**.
+- **Paged `q4_0` KV serving (`Qwen3-4B-Instruct-2507 Q4_K_M`):** cut VRAM at `4608x16` from `8,998 MiB` (`int8`) to **6,887 MiB** (`-23.5%`, `cos(fp16, q4_0)=1.000000`), reached **1,663.2 tok/s** 4K prefill and **221.0 tok/s** at `C=32` (`512x32`), and auto-budgeted KV pages against free VRAM (`4608x32 int8` clamps `9,216` to `6,002` pages inside 12 GB, 3.6K prefill **1,749.6 tok/s**).
+- **Serving features:** streaming GBNF grammar masking, multi-LoRA hot-swap (`--lora name=dir`, up to 8 adapters), `marrow_dlpack`, and native `Qwen3.5` / `Qwen3.5-MoE` hybrid DeltaNet HTTP+SSE (`Qwen3.5-9B Q4_K_M` reached **49.49 to 49.66 tok/s** `tg128` and **1,150.75 tok/s** `pp512`).
+
+![Paged q4_0 and INT8 KV serving on RTX 3060 with Qwen3-4B Q4_K_M. Paged q4_0 cut VRAM at 4608x16 from 8,998 to 6,887 MiB (-23.5%), reached 1,663.2 tok/s 4K prefill and 221.0 tok/s at C=32, and auto-budgeted 4608x32 int8 from 9,216 to 6,002 pages inside 12 GB.](assets/rtx3060-serve-4k.svg)
+
+![ONNX and .pt2 CUDA Graph replay on RTX 3060. resnet18.onnx dropped from 182.9 ms to 1.876 ms (97.5x vs eager) and bge_small.onnx from 221.4 ms to 4.338 ms (51.0x vs eager), both cos=1.00000000. .pt2 replay ran at 4.402 ms (bge_small), 7.428 ms (llama_85m), and 1.691 ms (resnet18). Hybrid Qwen3.5-9B Q4_K_M reached 49.66 tok/s tg128 and 1,150.8 tok/s pp512.](assets/rtx3060-graph-speedups.svg)
+
+### Native .marrow pack (MRW1) and pure Blood CPU SIMD
+
+`marrow_run pack` converts Qwen3.5 and Qwen3.5-MoE GGUF files to MRW1. It embeds the tokenizer, groups GPU weights on 4096-byte boundaries and keeps quantized output projections packed. Both loaders map host experts directly from disk. New MoE packs group the three projections of each expert together and load untied input embeddings by row. Repack from GGUF for the version 2 layout, or use `--planar` to write version 1 for older runners.
+
+```sh
+marrow_run pack model.gguf -o model.marrow
+marrow_run inspect model.marrow --json
+marrow_run hybrid model.marrow --prompt "The capital of France is" --max-tokens 12
+```
+
+[Qwen3.5-35B-A3B Q4_K_M on RTX 3060 12 GB](results/marrow_startup_qwen35_pc.json), using version 1. Each trial ran five prompt tokens and generated 12 identical token IDs. Times are medians of three trials per format on the same NVMe drive using the same Windows build. [Reproduce the comparison](docs/agent-quickstart.md#pack-and-inspect-qwen35-models).
+
+| Run | Precision | GGUF load | MRW1 load | GGUF launch to exit | MRW1 launch to exit |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Fresh copy | Q4_K_M | 2.25 s | 1.27 s | 4.56 s | **3.62 s** |
+| Immediate rerun | Q4_K_M | 1.65 s | 0.94 s | 3.14 s | **2.41 s** |
+
+Each trial used an unbuffered file copy followed by a second process opening the same file. File preparation and model packing were outside the timer. No OS or drive cache flush was performed. The 35B pack adds 3.1 MB to the 22.02 GB source. [Packing Qwen3.5-9B Q4_K_M](results/marrow_pack_qwen35_9b_pc.json) took 4.54 s versus 10.25 s previously, with three trials per build and a 5.69 GB output instead of 6.21 GB.
+
+The [version 2 HDD comparison](results/marrow_startup_qwen35_hdd_v2.json) used the same Qwen3.5 35B A3B Q4_K_M prompt and timed the hybrid command through token 12. Across three alternating pairs the medians were **78.71 s for GGUF** and **58.93 s for MRW1 version 2**, a 25.1% reduction. Each first run used a fresh file on the same WD10EZEX drive. All 12 output IDs matched. Copying and packing were outside the timer.
+
+On a [WD10EZEX SATA hard drive](results/marrow_startup_qwen35_hdd.json), the median time from command entry through token 12 was **83.74 s for GGUF** and **74.55 s for MRW1 version 1**. The same build ran three alternating pairs on fresh copies, with identical output IDs. Both formats won at least one pair. The JSON includes drive-wide read counters and separate warm reruns.
+
+With [three alternating pairs of fresh files](results/marrow_stream_qwen35_hdd128.json), llama.cpp b13665 and marrow took **117.84 s** and **31.09 s** to print token one. Median times from launch to token 128 were **126.33 s** and **105.44 s**, respectively. The marrow runner finished first twice. The five-token prompt loops. After token one, llama.cpp generated the remaining output faster in every pair.
+
+For [one more pair on a nonrepeating continuation](results/marrow_stream_qwen35_hdd128_ice.json) about why ice floats, llama.cpp and marrow printed the first token in **177.30 s** and **46.18 s** and token 128 in **194.56 s** and **127.42 s**. All 128 output pieces matched. Fresh unbuffered copies do not flush OS or device caches. Disk performance varied between runs.
+
+In a separate [CLI comparison](results/marrow_stream_qwen35_hdd.json), one new file per engine took **113.38 s for llama.cpp** with GGUF and mmap and **65.67 s for marrow** with a version 2 pack, from process launch through the last printed token. The same 12 output pieces appeared in both. After token one, llama.cpp took 8.17 s to finish and marrow took 22.11 s. See the [exact settings and limitations](docs/agent-quickstart.md#compare-visible-cli-output-with-llamacpp).
+
+The [original pack results](results/marrow_pack_qwen35_pc.json) measured **116x for warm loading alone** on 35B (114.60 s to 0.99 s). Adding load, prefill and decode gives 116.68 s to 2.01 s warm and 189.87 s to 170.00 s cold, with one run per case. The cold MRW1 run spent 88.16 s in prefill and 63.20 s in decode as it accessed mapped weights. Those sums exclude process overhead. On 9B the median load across all three original samples was 6.13 s for GGUF and 9.01 s for MRW1. The previously quoted 5.53 s and 2.45 s were the fastest samples.
+
+In pure Blood `f32x8` CPU SIMD (`caps: []`, `0 unsafe`, Windows 1T, `512x512` F32, [`results/cpu_simd_unary_pc.json`](results/cpu_simd_unary_pc.json)), `marrow` hits **2.66x** vs PyTorch 1T on RMSNorm (`44.95` vs `119.70 us`), **2.33x** on GELU tanh (`239.40` vs `558.50 us`), and **1.62x** on Tanh (`169.20` vs `273.50 us`).
+
 ## Build from source
 
-Install [Blood 0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28), Clang and Python 3.10 or later. Windows also needs [uv](https://docs.astral.sh/uv/). See [GPU prerequisites](docs/getting-started.md#build-from-source) before building on NVIDIA.
+Install [Blood 0.0.30](https://github.com/anomalyco/blood/releases/tag/v0.0.30), Clang and Python 3.10 or later. Windows also needs [uv](https://docs.astral.sh/uv/). See [GPU prerequisites](docs/getting-started.md#build-from-source) before building on NVIDIA.
 
 ```sh
 git clone --depth 1 https://github.com/codepawl/marrow.git
@@ -190,7 +242,7 @@ $env:Path = "$PWD\build;$env:Path"
 
 On NVIDIA machines, you can skip CUDA compilation with `-CpuOnly` on Windows or `MARROW_CPU_ONLY=1 ./scripts/install.sh` on Linux. The PATH change lasts for this shell. Keep the checkout for the Python project launcher.
 
-The installer builds five native tools and the `marrow` launcher. It runs `blood test`, which prints `475` passing tests. Check for `failed=0` and `refused=0`.
+The installer builds five native tools and the `marrow` launcher. It runs `blood test`, which prints `483` passing tests. Check for `failed=0` and `refused=0`.
 
 ### Train a text model
 
@@ -211,7 +263,7 @@ marrow inspect --json
 - [Train a transformer](examples/transformer_lm/README.md), [train on GPU](examples/decoder_gpu/README.md), [use distributed training](examples/ddp/README.md) or [resume Hybrid 25M](examples/hybrid25/README.md).
 - [Choose an architecture](docs/architectures.md), [write a custom loop](docs/custom-training.md), [debug gradients](docs/debug-training.md) or [track runs](docs/dashboard.md).
 - [Migrate from PyTorch](docs/pytorch-migration.md), [import Keras](docs/keras.md), [use the Hub](docs/model-hub.md) or [load paired media](docs/paired-media.md).
-- [Choose a backend](docs/gpu-and-backends.md), [serve models](skill/recipes/inference-hybrid-and-serving.md) or export to [WebGPU](examples/webgpu/README.md) and [C or Android](examples/edge/README.md).
+- [Choose a backend](docs/gpu-and-backends.md), [inspect CUDA optimizations](docs/cuda-native-optimizations.md), [serve models](skill/recipes/inference-hybrid-and-serving.md) or export to [WebGPU](examples/webgpu/README.md) and [C or Android](examples/edge/README.md).
 - [Verification](docs/verification.md) | [Changelog](CHANGELOG.md) | [Roadmap](ROADMAP.md) | [MIT license](LICENSE)
 
 <!-- CODEPAWL-SPONSORS:START -->

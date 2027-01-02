@@ -115,6 +115,7 @@
 | [活干完了，让 Agent 把场子收拾干净](./docs/practice-clean-up.md) | 3 分钟 | 测试打开的 App 和服务，谁开的谁关 |
 | [手里好几个 Agent，活怎么分](./docs/practice-split-work.md) | 4 分钟 | 先看余量，再按难度分，不浪费额度 |
 | [规矩加太多，反而卡住自己](./docs/practice-too-many-rules.md) | 4 分钟 | 哪些规则该留、该删、该换成自动检查 |
+| [问题记下来了，不等于修好了](./docs/practice-fix-to-the-end.md) | 3 分钟 | 谁来修、现在就修、修完再试一遍 |
 
 > 🆕 新写了什么、改了什么，看 [最近更新](./docs/updates.md)。站长自己怎么想，看 [站长的想法](./docs/owner-notes.md)。
 

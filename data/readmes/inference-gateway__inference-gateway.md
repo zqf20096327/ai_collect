@@ -54,23 +54,23 @@ use of Mixture of Experts.
 
 ## Key Features
 
-| Feature                          | Description                                                                                                                                                                                                                      |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🔀 **Unified API**               | One OpenAI-compatible endpoint for OpenAI, Anthropic, Groq, Cohere, Ollama, Ollama Cloud, llama.cpp, Cloudflare, DeepSeek, ElevenLabs, Google, Mistral, MiniMax, Moonshot, Nvidia, Z.ai, WebWright, Mirelo, GreenPT, and MartLLM |
-| 🔧 **Tool-use Support**          | Function calling capabilities across supported providers with a unified API                                                                                                                                                      |
-| 🌐 **MCP Support**               | Full Model Context Protocol integration - tools from MCP servers are discovered and exposed to LLMs automatically, and the gateway itself can serve them as an MCP server on `POST /mcp`                                         |
-| 🤝 **A2A Server**                | The gateway as an Agent-to-Agent server: one card and one `POST /a2a` endpoint relaying every call to the registered agent that owns it, through the same auth, guardrails and telemetry                                         |
-| 🚦 **Guardrails**                | OPA/Rego policies, secret and PII detection, and an optional external guardrail service - applied to requests, responses, MCP tool calls and relayed A2A calls                                                                   |
-| 🌊 **Streaming**                 | Real-time token streaming from all supported providers                                                                                                                                                                           |
-| 🖼️ **Vision / Multimodal**       | Process images alongside text with vision-capable models                                                                                                                                                                         |
-| ⚙️ **Environment Configuration** | Configure API keys and URLs entirely through environment variables                                                                                                                                                               |
-| 🐳 **Docker & Compose**          | First-class container support for easy setup and deployment                                                                                                                                                                      |
-| ☸️ **Kubernetes Ready**          | Deploy with the [Inference Gateway Operator](https://github.com/inference-gateway/operator) and scale horizontally with [HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)                        |
-| 📊 **OpenTelemetry**             | Prometheus metrics following the GenAI semantic conventions, plus an OTLP push endpoint                                                                                                                                          |
-| 🛡️ **Enterprise Ready**          | OIDC authentication, authorization, configurable timeouts, and TLS support                                                                                                                                                       |
-| 🌿 **Lightweight**               | Essential libraries and runtime only - a ~10MB compressed download with minimal resource footprint                                                                                                                               |
-| 🔒 **Privacy First**             | Self-hosted, zero data collection, Apache 2.0 licensed                                                                                                                                                                           |
-| ⌨️ **CLI Tool**                  | An [agentic command-line interface](https://github.com/inference-gateway/cli) for managing and interacting with the gateway                                                                                                      |
+| Feature                          | Description                                                                                                                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 🔀 **Unified API**               | One OpenAI-compatible endpoint for OpenAI, Anthropic, Groq, Cohere, Ollama, Ollama Cloud, llama.cpp, Cloudflare, DeepSeek, ElevenLabs, Google, Mistral, MiniMax, Moonshot, Nvidia, Z.ai, WebWright, Mirelo, GreenPT, MartLLM, and NexRoute |
+| 🔧 **Tool-use Support**          | Function calling capabilities across supported providers with a unified API                                                                                                                                                                |
+| 🌐 **MCP Support**               | Full Model Context Protocol integration - tools from MCP servers are discovered and exposed to LLMs automatically, and the gateway itself can serve them as an MCP server on `POST /mcp`                                                   |
+| 🤝 **A2A Server**                | The gateway as an Agent-to-Agent server: one card and one `POST /a2a` endpoint relaying every call to the registered agent that owns it, through the same auth, guardrails and telemetry                                                   |
+| 🚦 **Guardrails**                | OPA/Rego policies, secret and PII detection, and an optional external guardrail service - applied to requests, responses, MCP tool calls and relayed A2A calls                                                                             |
+| 🌊 **Streaming**                 | Real-time token streaming from all supported providers                                                                                                                                                                                     |
+| 🖼️ **Vision / Multimodal**       | Process images alongside text with vision-capable models                                                                                                                                                                                   |
+| ⚙️ **Environment Configuration** | Configure API keys and URLs entirely through environment variables                                                                                                                                                                         |
+| 🐳 **Docker & Compose**          | First-class container support for easy setup and deployment                                                                                                                                                                                |
+| ☸️ **Kubernetes Ready**          | Deploy with the [Inference Gateway Operator](https://github.com/inference-gateway/operator) and scale horizontally with [HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)                                  |
+| 📊 **OpenTelemetry**             | Prometheus metrics following the GenAI semantic conventions, plus an OTLP push endpoint                                                                                                                                                    |
+| 🛡️ **Enterprise Ready**          | OIDC authentication, authorization, configurable timeouts, and TLS support                                                                                                                                                                 |
+| 🌿 **Lightweight**               | Essential libraries and runtime only - a ~10MB compressed download with minimal resource footprint                                                                                                                                         |
+| 🔒 **Privacy First**             | Self-hosted, zero data collection, Apache 2.0 licensed                                                                                                                                                                                     |
+| ⌨️ **CLI Tool**                  | An [agentic command-line interface](https://github.com/inference-gateway/cli) for managing and interacting with the gateway                                                                                                                |
 
 Well documented, extensively tested, and actively maintained.
 
@@ -204,6 +204,14 @@ With `ROUTING_ENABLED=true` and a `ROUTING_CONFIG_PATH` pool file,
 `/v1/chat/completions` first resolves logical model aliases against the
 round-robin deployment pools - only when `?provider=` is absent - and reports
 the pick in the `X-Selected-Provider` and `X-Selected-Model` response headers.
+
+`"reasoning_effort": "none"` on `/v1/chat/completions` is the one switch for
+turning a model's reasoning off. Providers that read the field receive it as
+is, and for Anthropic, Moonshot and MiniMax the gateway sends their own
+`"thinking": {"type": "disabled"}` instead. Whether a model can stop reasoning
+is up to its provider, which answers its own error when it cannot. Fields
+outside the request schema, such as llama.cpp's `chat_template_kwargs`, are
+not forwarded - send engine-specific fields through `/proxy/:provider/*path`.
 
 `GET /v1/videos/:id` and `GET /v1/videos/:id/content` are the exception: they
 route by the `provider:` prefix of the video id (`elevenlabs:gen_abc123`)
@@ -813,6 +821,7 @@ The included Grafana dashboard provides:
 - [Mirelo](https://mirelo.ai/api-docs)
 - [GreenPT](https://docs.greenpt.ai/)
 - [MartLLM](https://martllm.com/docs/quickstart)
+- [NexRoute](https://nexroute.run/docs)
 
 ## Configuration
 

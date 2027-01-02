@@ -11,7 +11,7 @@
 
 `agentgg` is an agentic SAST scanner. Its agents read your code and reason about it — they follow imports, check the call graph, and confirm a finding before they report it, instead of pattern-matching the way traditional SAST does. Run it over a whole repository, or over a git diff for pull request review. Every scan opens with a fast recon pass that briefs the agents on what the project is, and an interrupted scan resumes on re-run.
 
-**[Documentation](https://docs.agentgg.dev/cli/overview)** · [agentgg.dev](https://agentgg.dev) · [Platform](https://app.agentgg.dev) · [Agents catalog](https://github.com/agentgg-dev/agentgg-agents) · [Report a bug](https://github.com/agentgg-dev/agentgg/issues/new/choose) · [Report a security issue](https://github.com/agentgg-dev/agentgg/security)
+**[Documentation](https://docs.agentgg.dev/cli/overview)** · [agentgg.dev](https://agentgg.dev) · [Agents catalog](https://github.com/agentgg-dev/agentgg-agents) · [Report a bug](https://github.com/agentgg-dev/agentgg/issues/new/choose) · [Report a security issue](https://github.com/agentgg-dev/agentgg/security)
 
 Help us grow and [star us on GitHub](https://github.com/agentgg-dev/agentgg)! ⭐️
 
@@ -22,8 +22,6 @@ Help us grow and [star us on GitHub](https://github.com/agentgg-dev/agentgg)! �
 </p>
 
 ## Install
-
-> Don't want to run it locally? [app.agentgg.dev](https://app.agentgg.dev) runs the same scanner as a hosted service: upload a repo, no install, no provider key of your own.
 
 ```bash
 npm install -g agentgg

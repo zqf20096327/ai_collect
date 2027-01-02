@@ -146,9 +146,14 @@ molecules, landscaping, and furniture. All 7 domain kits (`mechanical`,
 work directly in standard
 Three.js apps **and** inside the sandbox—browse all styles live in the
 **[Domain Kits Catalog](https://google.github.io/three-live/kits/)**. For
-domains better served by external tools (robotics, electronics, BIM, molecular
-structures, photo-real vegetation), export glTF 2.0 from that tool and place it
-via `userData.asset` + `AssetResolver` / `three-live-cli convert --asset-dir`
+articulated robots (URDF, MuJoCo MJCF) and robot recordings (ROS 2 & Gemini
+Robotics SDK `safari_sdk` MCAP), use the optional **`three-live/robotics`**
+package and `three-live-robotics` CLI (see [`docs/robotics.md`](docs/robotics.md)
+and the live [SO-101 posing](https://google.github.io/three-live/robotics/so101.html)
+& [recording replay](https://google.github.io/three-live/robotics/so101-replay.html)
+demos). For other external domains (electronics, BIM, molecular structures,
+photo-real vegetation), export glTF 2.0 from that tool and place it via
+`userData.asset` + `AssetResolver` / `three-live-cli convert --asset-dir`
 (see [`docs/third-party-plugins.md`](docs/third-party-plugins.md)):
 
 ```ts
@@ -164,7 +169,7 @@ const steel = new THREE.MeshStandardMaterial({color: 0x94a3b8, metalness: 0.85, 
 const g1 = new THREE.Mesh(pinion, steel);
 const g2 = new THREE.Mesh(wheel, steel);
 g2.position.x = mesh.centerDistance;
-g2.rotation.z = mesh.phaseOffsetRad;
+g2.rotation.y = mesh.phaseOffsetRad;
 scene.add(g1, g2);
 ```
 
@@ -218,9 +223,14 @@ Filament** rendering, **60 Hz physics**, and **Jetpack XR SceneCore** spatial
 entities:
 
 ```kotlin
+import androidx.xr.scenecore.Entity
+import androidx.xr.scenecore.MovableComponent
 import com.google.threelive.FilamentHelper
+import com.google.threelive.SceneCoreComponentApplier
+import com.google.threelive.XRLiveNodeTraits
 import com.google.threelive.XRLiveRuntimeSession
 import com.google.threelive.XRLiveSceneCoreHelper
+import com.google.threelive.XRPose
 
 val threeJsCode = """
   const core = new THREE.Mesh(
@@ -237,11 +247,19 @@ val holder = FilamentHelper.loadModelZeroCopy(threeJsCode) { buffer ->
 }
 
 // Step live KHR_interactivity graphs, 60 Hz rigid-body physics, and spatial traits per frame
-val runtime = XRLiveRuntimeSession.fromGlb(holder.byteBuffer)
-runtime.step(dtSeconds = 1.0 / 60.0)
+val runtime = XRLiveRuntimeSession.fromGlb(holder.buffer.byteBuffer)
+runtime.step(dtSeconds = 1.0 / 60.0, headPose = XRPose())
 
-// Or attach interactive spatial traits (grab, scale, billboard, anchor) in Android XR SceneCore
-XRLiveSceneCoreHelper.attachTraitsFromGlb(xrSession, entity, holder.byteBuffer)
+// Or map the parsed traits to Android XR SceneCore components; override the hooks you need
+XRLiveSceneCoreHelper.applyTraitsFromGlb(
+    holder.buffer.byteBuffer,
+    entity,
+    object : SceneCoreComponentApplier<Entity> {
+        override fun onAttachMovable(entity: Entity, node: XRLiveNodeTraits) {
+            entity.addComponent(MovableComponent.createSystemMovable(xrSession))
+        }
+    },
+)
 ```
 
 #### iOS, macOS, and visionOS (Apple RealityKit & `.usdz`)
@@ -421,7 +439,7 @@ the same way without a network:
 
         ```kotlin
         dependencies {
-          implementation("com.github.google.three-live:compiler:v2.2.2")
+          implementation("com.github.google.three-live:compiler:v2.3.1")
           // Host-JS-engine apps (zero bundled Boa): use :runtime + :kernels instead of :compiler
           // Optional adapters: :filament, :arcore, :firebase-ai, :detect-mlkit, :hands-androidxr, :hands-mediapipe
         }
@@ -429,7 +447,7 @@ the same way without a network:
     *   **GitHub Packages Maven
         (`https://maven.pkg.github.com/google/three-live`):** Configure the
         repository in `settings.gradle.kts` and add
-        `implementation("com.google.threelive:compiler:2.2.2")` (plus optional
+        `implementation("com.google.threelive:compiler:2.3.1")` (plus optional
         `:filament`, `:arcore`, `:firebase-ai`, `:detect-mlkit`, `:hands-androidxr`,
         `:hands-mediapipe`).
     *   **Prebuilt AAR:** Download `three-live-compiler-release.aar` (includes
@@ -438,15 +456,15 @@ the same way without a network:
         **[GitHub Releases](https://github.com/google/three-live/releases)**
         into `app/libs/` and add
         `implementation(files("libs/three-live-compiler-release.aar"))`.
-    *   **Maven Local (`com.google.threelive:compiler:2.2.2`):** Run
+    *   **Maven Local (`com.google.threelive:compiler:2.3.1`):** Run
         `./gradlew :mobile:android:publishReleasePublicationToMavenLocal` and
-        add `implementation("com.google.threelive:compiler:2.2.2")`.
+        add `implementation("com.google.threelive:compiler:2.3.1")`.
     *   **From source:** Run `make android` (or
         `bash scripts/build_android_aar.sh`).
 *   **2. iOS, macOS, and visionOS (Swift Package Manager):**
 
     ```swift
-    .package(url: "https://github.com/google/three-live.git", from: "2.2.2")
+    .package(url: "https://github.com/google/three-live.git", from: "2.3.1")
     ```
 
     Swift Package Manager automatically resolves the prebuilt, checksum-pinned
@@ -752,6 +770,7 @@ corresponding standalone `<script>` bundle from `dist/` or a CDN:
 |  | **`three-live/extra-model`** | `three-live-extra-model.min.js` | Opt-in `<extra-model>` multi-model composition custom element, CSS transform parsers, and multi-model GLB merger (`< 6 KB gz`, zero bundled Three.js) for the lean `three-live/viewer` bundle. Included automatically in `three-live`, `three-live/full`, `three-live/webgpu`, and `three-live/view`. |
 |  | **`three-live/layers`** | `three-live-layers.min.js` | A la carte host add-on: domain-agnostic named layer discovery (`extras.layer` / `userData.layer` / top-level glTF groups), visibility toggling (`setLayerVisible`, `hidden-layers`), soloing (`soloLayer`, `solo-layer`), and optional collapsible `layers-ui` panel (`layers-ui="top-right collapsed"`, `::part(layers-ui)`). |
 |  | **`three-live/section`** | `three-live-section.min.js` | A la carte host add-on: ergonomic section-plane controller & optional `section-ui` axis/slider overlay (`section-axis`, `section-offset`, `setSectionPlane`, `clearSectionPlane`) driving core `section-plane` & `section-cap="solid"`. |
+|  | **`three-live/prefabs`** | `three-live-prefabs.min.js` | Experimental, separate from `<three-live>`: `PrefabView` draws many copies of a few GLB models at positions you pass each frame. `PrefabRenderer` does the same on Android and iOS. See [`docs/prefabs.md`](docs/prefabs.md). |
 |  | **`three-live/tsl`** | `three-live-tsl.min.js` | Opt-in Loop-Free `THREE.TSL` & `MeshStandardNodeMaterial` portable IR validator (`extras.tsl`), `WebGLRenderer` GLSL shader evaluation, native `three/tsl` `MeshStandardNodeMaterial` hydration on `three-live/webgpu`, and `.usdz` `MaterialX` / `UsdShade` lowering. |
 |  | **`three-live/full`** | `three-live-full.min.js` | All-in-one 3D engine bundle (`three-live` + `studio` + `cad` + `procedural` + `animation` + `ai` + `tsl`; domain kits, `edits`, `walkthrough`, `lighting`, `layers`, and `section` are loaded a la carte). |
 |  | **`three-live/compiler-bundle`** | `three-live-compiler-bundle.min.js` | Self-contained headless host-JS compiler bundle (`ThreeEngine.{compileToGLB, compileToUSDZ, glbToUSDZ, aiCall, installSandboxHardening}` + `THREE.AOBaker` + optional `__three_live_host__` v1 native kernel acceleration) for apps embedding their own JS engine (`dist/engine-requirements.json`). |
@@ -818,6 +837,8 @@ components, and LLM authoring workflows:
 | :--------------------------------------------- | :------- | :------- |
 | **[`docs/why-three-live.md`](docs/why-three-live.md)** | All developers & evaluators | Architectural rationale, technical capabilities specific to Three-Live, comparison across 3D/XR approaches, and trade-offs. |
 | **[`docs/xr.md`](docs/xr.md)** | Android, iOS, and XR developers | Complete spatial and native SDK guide: Android (`Filament` + Jetpack XR `SceneCore`), iOS/visionOS (`RealityKit`), canonical `userData.xr` traits, all 15 spatial plugins, the six `three-live/sim` simulation plugins, depth and physics, 25-joint hands, and WebMCP. |
+| **[`docs/robotics.md`](docs/robotics.md)** | Robotics & embodied AI developers | Optional articulated robot display, AR, and deterministic `.tlrec` v1 recording replay across Web (`three-live/robotics`), Android (`:robotics:android`), iOS/visionOS (`ThreeLiveRobotics`), and standalone Rust CLI (`three-live-robotics` for URDF, ROS 2 MCAP, and `safari_sdk` MCAP). |
+| **[`docs/prefabs.md`](docs/prefabs.md)** | App and game developers | Experimental prefab renderers for web, Android, and iOS: many copies of a few models, positioned by your code every frame. |
 | **[`docs/three-live.md`](docs/three-live.md)** | Mobile and web developers | Complete 3D reference: Three.js authoring, `KHR_interactivity`, PBR Next and HDRI, CAD/CSG/Text, animations, 3D hotspots, and sandboxing. |
 | **[`docs/sandbox.md`](docs/sandbox.md)** | Three.js & R3F developers | Running untrusted or AI-generated Three.js inside your own Three.js or React Three Fiber `<Canvas>` via `three-live/sandbox` and `three-live/r3f`. |
 | **[`docs/kits-gallery.md`](docs/kits-gallery.md)** | All developers & designers | Visual thumbnail catalog of parametric constructors across `THREE.Mechanical`, `THREE.Architecture`, `THREE.Industrial`, `THREE.Science`, `THREE.Interior`, `THREE.Landscape`, and `THREE.Furniture` (plus [interactive 3D inspector](https://google.github.io/three-live/kits/)). |
@@ -825,7 +846,7 @@ components, and LLM authoring workflows:
 | **[`docs/llm-guide.md`](docs/llm-guide.md)** | LLMs and agents | Copy-paste system prompt snippet, canonical `userData.xr` and `userData.interactivity` schemas, strict `THREE.*` allowlist, scene quotas, and few-shot templates. |
 | **[`docs/third-party-plugins.md`](docs/third-party-plugins.md)** | Plugin & ecosystem authors | Third-party plugin and ecosystem integration contract: external glTF export + `AssetResolver`, in-sandbox `registerPlugin` extensions on Three.js `r171`, `boa_engine`/Worker serialization rules, Rust kernel purity, and cross-platform parity. |
 | **[`AGENTS.md`](AGENTS.md)** | Coding agents | Repository rules, three-target cross-platform parity contract, package entry points, build and test commands, and security invariants. |
-| **[`skills/`](skills/)** | Agent skills | Progressive-disclosure `SKILL.md` skills for authoring scenes ([`three-live-authoring`](skills/three-live-authoring/SKILL.md)), building verified architectural models from 2D drawings ([`three-live-architecture`](skills/three-live-architecture/SKILL.md)), and developing plugins ([`three-live-plugin-dev`](skills/three-live-plugin-dev/SKILL.md)). |
+| **[`skills/`](skills/)** | Agent skills | Progressive-disclosure `SKILL.md` skills for authoring scenes ([`three-live-authoring`](skills/three-live-authoring/SKILL.md)), building verified architectural models from 2D drawings ([`three-live-architecture`](skills/three-live-architecture/SKILL.md)), robotics URDF/MJCF & MCAP replay ([`three-live-robotics`](skills/three-live-robotics/SKILL.md)), and developing plugins ([`three-live-plugin-dev`](skills/three-live-plugin-dev/SKILL.md)). |
 | **[`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt)** | LLM context feeds | Single-file concise index (`llms.txt`) and complete concatenated reference (`llms-full.txt`) for LLM context windows. |
 | **[`CHANGELOG.md`](CHANGELOG.md)** | All users | Release notes and architectural summary for Three-Live releases. |
 <!-- mdformat on -->

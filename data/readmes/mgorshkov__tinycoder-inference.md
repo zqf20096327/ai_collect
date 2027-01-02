@@ -2,7 +2,7 @@
 
 **High-performant local inference engine** behind the [TinyCoder AI](https://github.com/mgorshkov/tinycoder) VS Code extension and the [TinyCoder OpenAI](https://github.com/mgorshkov/tinycoder-openai) API. This repository holds **only the engine**: the C++/CUDA core, headers, tests and benchmarks.
 
-The engine runs the **Qwen2.5** (`qwen2`), **Qwen3.5**, **Qwen3.6** and **Qwen3.8** (`qwen35` dense, `qwen35moe` mixture-of-experts), **Qwen4** (`qwen4exp` mixture-of-experts), **Ornith**, **Gemma 4** (including NVIDIA **Nemotron-3.5-Bolt** with its per-layer input embeddings, per-block sliding-window/full attention and shared-KV blocks), **GigaChat3.1** (`deepseek2`, MLA + MoE), Prism **Ternary-Bonsai**, **Muse-Glimmer 1.5** (`muse-glimmer`, dense local/global attention with gated attention), and **Inkling-2-Mini** (`inkling2` / `inkling2_loop`, looped MoE) model families from **GGUF**, **EXL3** (`trellis` / `mul1`) checkpoints, or Meta's **Muse-Glimmer packed INT4** folder — e.g. `Qwen3.5-27B` at 1.60 bpw — with **mixed quantization**, **AMX/AVX-512/AVX2 CPU acceleration** (runtime SIMD dispatch), and a **CUDA GPU offload engine**. It is designed to run efficiently on limited hardware.
+The engine runs the **Qwen2.5** (`qwen2`), **Qwen3.5**, **Qwen3.6** and **Qwen3.8** (`qwen35` dense, `qwen35moe` mixture-of-experts), **Qwen4** (`qwen4exp` mixture-of-experts), **Ornith**, **Gemma 4** (including NVIDIA **Nemotron-3.5-Bolt** with its per-layer input embeddings, per-block sliding-window/full attention and shared-KV blocks), **GigaChat3.1** (`deepseek2`, MLA + MoE), Prism **Ternary-Bonsai**, **Muse-Glimmer 1.5** (`muse-glimmer`, dense local/global attention with gated attention), **Inkling-2-Mini** (`inkling2` / `inkling2_loop`, looped MoE) and **NVIDIA-Nemotron-Labs Dory2.0-4B** (`dory2`, looped gated-delta-product / full-attention / relu2-MLP hybrid) model families from **GGUF**, **EXL3** (`trellis` / `mul1`) checkpoints, or Meta's **Muse-Glimmer packed INT4** folder — e.g. `Qwen3.5-27B` at 1.60 bpw — with **mixed quantization**, **AMX/AVX-512/AVX2 CPU acceleration** (runtime SIMD dispatch), and a **CUDA GPU offload engine**. It is designed to run efficiently on limited hardware.
 
 **Written from scratch — no inference libraries or engines.** Every part of
 TinyCoder is original code in this repository: the C++/CUDA kernels, GEMV/GEMM
@@ -259,7 +259,13 @@ fp16 Q+gate twins, keeps the 39 local blocks in their 2048 ring and stores the
 an opt-in two-stage chunk pipeline (`TINYCODER_MUSE_SPLIT_PIPELINE=1`); the
 measured default stays sequential because the pipeline measured 646.7 +/- 1.1
 tok/s against 650.6 +/- 2.3 at the 10.8k split. DFlash target taps and
-all-logits verification stay sequential. DFlash-2 works across
+all-logits verification stay sequential. An opt-in every-layer tensor-parallel
+mode (`TINYCODER_MUSE_TP=1` on the two-card request, with `TINYCODER_SPEC=0`)
+splits each layer's weights and 16/16 Q heads across both cards; its
+GPU-ordered all-reduce at 10.8k measured 1120.2 +/- 4.1 pp tok/s and 39.92 +/- 0.08
+tg against 665.4 +/- 1.3 pp and 27.52 +/- 0.01 tg for the ordered 26/26 split, so
+it is faster on both, but it stays opt-in because the n-gram/DFlash/all-logits/media
+requests use the ordered resident and the default keeps the n-gram drafter. DFlash-2 works across
 the split and at the 1M context with its 2048-position target-feature ring and
 committed-only ingestion. The vision path is implemented: the mmproj/packed vision tower runs as a hybrid (projection GEMMs on the device through the shared int8/BF16 GEMM, norm/RoPE/GELU on the engine thread pool, tiled online-softmax GPU attention), and `Model::forwardMedia`/`forwardVideo` plus the `muse_vision_probe` CLI accept images and 2 fps video frame sequences; a full 50-layer 896x896 image encodes in about 43 s on one 22 GB card. The features match the
 llama.cpp reference's CPU path to within 0.2% (correlation 0.9997 at the projector output); the

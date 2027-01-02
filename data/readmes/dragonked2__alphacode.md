@@ -1457,6 +1457,10 @@ Thanks to everyone who has contributed code, tests, or reviews.
 - [@Ahmed-Makled](https://github.com/Ahmed-Makled): fixed a macOS/iTerm2 input freeze caused by mouse-move event floods ([#39](https://github.com/dragonked2/alphacode/pull/39)).
 - [@Ahmedfahmy8308](https://github.com/Ahmedfahmy8308): cross-platform native GUI (loopback WebSocket bridge with CSWSH origin checks + React workbench), Arabic BiDi/RTL shaping across CLI/TUI/markdown, Gemini/Antigravity schema normalization and failover diagnostics, unified OAuth account visibility, reliable conversation auto-titling, and the Bedrock feature gate, fast streaming retries, and workspace-chat synchronization in [#188](https://github.com/dragonked2/alphacode/pull/188). Thank you!
 - [@3bdulrahmanOthman](https://github.com/3bdulrahmanOthman): created [design-director](https://github.com/3bdulrahmanOthman/design-director) (MIT), the provider-neutral design-direction system that AlphaCode's bundled `design-director` skill (`/design-director`) is based on. Thank you!
+- [@MarouaHattab](https://github.com/MarouaHattab): fixed Gemini thought-signature preservation across streaming and follow-up tool calls in [#237](https://github.com/dragonked2/alphacode/pull/237), and fixed Groq login validation by replacing a retired default model in [#238](https://github.com/dragonked2/alphacode/pull/238). Thank you!
+- [@deepa-wagent](https://github.com/deepa-wagent): added the AI API (`aiapi.network`) OpenAI-compatible provider in [#229](https://github.com/dragonked2/alphacode/pull/229). Thank you!
+- [@anubisrouter](https://github.com/anubisrouter): added the Anubis Router OpenAI-compatible provider in [#226](https://github.com/dragonked2/alphacode/pull/226). Thank you!
+- [@ym2632600](https://github.com/ym2632600): reported the Termux (Android arm64) `arboard` source-build failure with a clear reproduction and fix suggestion in [#230](https://github.com/dragonked2/alphacode/issues/230). Thank you!
 
 ## Sponsors and partners
 
@@ -1465,6 +1469,7 @@ AlphaCode is free and open source, and it is kept that way with the help of orga
 | Partner | What they provide | How AlphaCode uses it |
 |---|---|---|
 | [**Token Harbor**](https://tokenharbor.ai/) | A unified, OpenAI-compatible API gateway for leading hosted models, with a zero-priced, tool-capable tier. | Helps power the free **AlphaCloud** experience, so a new user can start without a paid key. The default route is a zero-cost, tool-capable model. [See provider setup](#models-and-providers). |
+| [**Browser302**](https://proxy302.com/register?ref=1f76b3d8f018d5b7c8) (Sponsored) | Cloud-based isolated Chromium infrastructure for AI agents and browser automation, with remote browser control, MCP integration, and dedicated residential IP options. | Sponsored partnership. Browser302 provides isolated cloud Chromium infrastructure for AI agents, featuring remote browser automation, MCP integration, and dedicated residential IP support. |
 | [**SignPath Foundation**](https://signpath.org/) | Free code signing for open-source projects. | AlphaCode has been accepted into the program; the release pipeline is wired to Authenticode-sign the Windows builds. [See the code-signing runbook](docs/engineering/code-signing.md). |
 | **Individual supporters** | One-off and recurring support for development time. | [Buy Me a Coffee](https://www.buymeacoffee.com/dragonked2). |
 

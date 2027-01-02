@@ -16,7 +16,7 @@ A power user focused interface for LLM base models, inspired by the designs of [
 
 - (Windows & Linux only) Older vulkan drivers may cause the application to crash on startup
 	- This is an [upstream bug](https://github.com/gfx-rs/wgpu/pull/10124) that will be fixed in a future release
-	- Temporary workaround: Launch with `WGPU_BACKEND=gl`
+	- Temporary workaround: Launch with `WGPU_BACKEND=gl ./tapestry-loom` (`$env:WGPU_BACKEND="gl"; .\tapestry-loom.exe` on Windows)
 - Node operations in some views are not fully aware of view state
 	- This will be addressed in a future release
 - Automatic node expansion does not analyze alternate paths
@@ -188,5 +188,7 @@ Please [consider donating](https://github.com/sponsors/transkatgirl) to help fun
 
 - [ ] Replace the tree view's current layout with a [DAG minimap](https://x.com/hamiltonulmer/status/2106094807424864585)
 	- Removing use of egui CollapsingState also reduces memory usage
+- [ ] Add edge metadata
+- [ ] Allow creating/deleting edges
 
 See [v0.13x plans](https://github.com/transkatgirl/Tapestry-Loom/blob/da4a888a2281eee500cb291d266e0a569234483a/README.md), [original rewrite plans](https://github.com/transkatgirl/Tapestry-Loom/blob/c8ccca0079ae186fcc7a70b955b2d2b123082d63/README.md)

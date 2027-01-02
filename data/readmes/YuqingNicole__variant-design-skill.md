@@ -131,6 +131,8 @@ claude plugin install variant-design@variant-design
 
 The plugin loads the complete directory as one skill, `variant-design:variant-design`.
 
+To search the reference library without installing the skill, add its free [remote MCP server](#reference-library-over-mcp): `https://variantdesign.xyz/api/mcp`.
+
 For DeepSeek Harness (`dsh`), clone into `~/.agents/skills/variant-design`. dsh also reads a project's `.agents/skills`, so the `npx skills add` project install above works there too. Both were checked with dsh 0.2.0-rc.2; it lists one skill, `variant-design`.
 
 ```bash
@@ -145,7 +147,8 @@ The optional release check runs at most once per 24 hours, reports an available 
 
 ## Generate → compare → choose → refine → export
 
-- Three directions retain the same core task, data, and required functions. Each explains **what it optimizes, what it sacrifices, and when to use it**, followed by a reasoned recommendation.
+- Three directions retain the same core task, data, and required functions. Each explains **what it optimizes, what it sacrifices, and when to use it**, followed by a reasoned recommendation. Each has a name and one main change (hierarchy, layout, type, color, density or structure), different from the other two.
+- Fresh directions get a light check: complete records, each page opens, the locked brand is kept, no sideways scroll at phone width. The strict quality gate and real browser use (interactions, keyboard, reduced motion) run for the direction you pick or integrate. The comparison page says what has not been checked; see [two depths](references/workflow/quality-baseline.md#two-depths).
 - The comparison page opens by default, with previews first and expandable direction details. React output gets three isolated mounts and direct preview URLs; project type checks must include the generated files. Native adapters handle framework-specific dependencies.
 - Preview receipts protect generated comparison, mount and static files during rebuild and cleanup. Existing unowned files and later user edits are preserved; native adapters must register absent paths before writing. See [safe preview cleanup](references/workflow/preview.md#own-and-clean-native-adapters).
 - Evidence and integration plans also track supported transitive local source, CSS/assets and compiler inputs. Shared changes require fresh checks/plans; unresolved dependency coverage stays unverified. See [coverage and reviewed project facts](references/workflow/artifact-verification.md).
@@ -206,6 +209,8 @@ Try “Pick B because the plan limits are easier to scan. Keep the aligned rows,
 ### Start from a design reference
 
 Paste a [library link](https://variantdesign.xyz/inspiration/linear-pricing), a brief or a reference pack into your agent. Try “Use the comparison table in this reference for A. Keep our fonts and light theme. Make it possible to compare two plans on a phone.” You can also ask for examples by task before choosing a direction.
+
+For a new page or new directions, the skill looks the library up once on its own, by the problem to solve. Each direction uses at most one main reference, and a direction that used one shows a line with the original link, the publisher, our notes page, the day we checked it, and what was and was not borrowed. Small edits skip the lookup, as do offline requests, briefs that already bring enough references and locked design systems with no open design question. When nothing fits, the directions have no reference.
 
 The helper searches a public index locally and reads individual editorial notes on demand. It sends no query text or pack notes to the library. Paste notes to work offline. The skill explains which decisions transfer and keeps reuse rights separate. See [library commands and pack format](references/sources/inspiration-library.md).
 
@@ -414,6 +419,17 @@ Open any example directly in your browser to see the interactions in action.
 ---
 
 Built with [Claude Code Skills](https://claude.ai/code). Seven design-system reference files come unchanged from [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, Copyright 2025 Paul Bakaus; see [NOTICE](NOTICE)). Component handoff and implementation checks adapt Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), Anthropic's [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) design-handoff skill and [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills).
+
+## Reference library over MCP
+
+Without the skill, an agent can still search the [reference library](https://variantdesign.xyz) through a free, read-only remote MCP server. It needs no account:
+
+```sh
+claude mcp add --transport http variant-library https://variantdesign.xyz/api/mcp
+codex mcp add variant-library --url https://variantdesign.xyz/api/mcp
+```
+
+The search text reaches our server and is not stored. The skill's own helper searches the same notes on your machine.
 
 ## Local MCP server
 

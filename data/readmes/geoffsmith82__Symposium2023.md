@@ -30,7 +30,7 @@ The example programs below is an attempt to demonstrate the capabilities availab
 
 #### Chat and language models
   - [IntelligenceDemo](./IntelligenceDemo)
-    - Chat with any of the supported LLM providers using the [Delphi components](#delphi-components). You can change provider in the middle of a conversation. There are VCL and [FMX](./IntelligenceDemo/FMX) versions.
+    - Chat with any of the supported LLM providers using the [Delphi components](#delphi-components). You can change provider in the middle of a conversation, and the VCL version can use the tools of an MCP server. There are VCL and [FMX](./IntelligenceDemo/FMX) versions.
   - [DelphiChatGPT](./DelphiChatGPT)
     - Write questions to ChatGPT and have it speak the answer.
     ![image](./DelphiChatGPT/delphichatgpt.png)
@@ -57,10 +57,14 @@ The example programs below is an attempt to demonstrate the capabilities availab
 
 #### Speech
   - [VoiceRecognition](./VoiceRecognition)
-    - Convert speech to text in real-time straight from your microphone, feed it to OpenAI's GPT and have the response read back to you.
+    - Convert speech to text in real-time straight from your microphone with OpenAI, Deepgram, AssemblyAI or Rev AI, feed it to OpenAI's GPT and have the response read back to you.
     ![image](./VoiceRecognition/screenshot-hal9000.png)
   - [VoiceChatDemo](./VoiceChatDemo)
     - Hold a spoken conversation with OpenAI, Azure, Grok or Gemini using their real-time voice models, and interrupt them while they talk.
+  - [VoiceDemoFMX](./VoiceDemoFMX)
+    - Hold a spoken conversation, or have what you say written down, on Windows, macOS or iOS (FMX).
+  - [LiveSpeechDemo](./LiveSpeechDemo)
+    - Show what you say as text while you are still talking, using OpenAI, Deepgram, AssemblyAI or Rev AI.
   - [Talk](./Talk)
     - Try the various Text to Speech API's and the different voices available (FMX).
   - [SpeechToTextDemo](./SpeechToTextDemo)
@@ -83,7 +87,7 @@ The example programs below is an attempt to demonstrate the capabilities availab
   - [Agent](./Agent)
     - Console coding agent that can read, search and edit files. It edits files without asking, but needs your approval to run a command.
   - [MCP](./MCP)
-    - A Model Context Protocol (MCP) server that gives an AI application the current weather conditions.
+    - A Model Context Protocol (MCP) server that gives an AI application the current weather conditions. It works with every revision of the protocol from 2024-11-05 to 2026-07-28.
   - [ChatGPTAction](./ChatGPTAction)
     - Simple server app that can be added to a ChatGPT GPT action to allow your computer to write Delphi code. See [AI Generated Delphi](https://github.com/geoffsmith82/AIGeneratedDelphi) for some example programs created with ChatGPTAction.
   - [DelphiIdeProxy](./DelphiIdeProxy)
@@ -99,15 +103,17 @@ The [Intelligence components](./Libs/Intelligence) let you add AI features to an
 
 | Component | What it does | Main methods | Main events |
 |-----------|--------------|--------------|-------------|
-| **TIntelligenceConnection** | Selects the provider and its settings. The other components link to it. | `Open`, `GetModels` | `OnBeforeConnect`, `OnAfterConnect` |
+| **TIntelligenceConnection** | Selects the provider and its settings. The other components link to it. | `Open`, `GetModels`, `ListModels`, `CancelListModels` | `OnBeforeConnect`, `OnAfterConnect`, `OnModels` |
 | **TIntelligenceChat** | Chat with history, streaming, function calling, images, documents and structured output. | `Send`, `Ask`, `SendStructured`, `AddUserDocument` | `OnResponse`, `OnChunk`, `OnStructuredResponse` |
-| **TIntelligenceEmbeddings** | Turns text into embeddings. | `Embed`, `EmbedSync` | `OnEmbeddings` |
-| **TIntelligenceImageGen** | Generates images from a prompt. | `Generate`, `GenerateSync` | `OnImages` |
-| **TIntelligenceTextToSpeech** | Speaks text or saves the speech to a file. | `Speak`, `SpeakSync`, `GetVoices` | `OnSpeech`, `OnFinishedPlaying` |
-| **TIntelligenceSpeechToText** | Transcribes an audio file. | `Transcribe`, `TranscribeSync` | `OnTranscription` |
-| **TIntelligenceVoiceChat** | Holds a spoken conversation, using the microphone and speakers. Can call Delphi functions. | `Start`, `Stop`, `SendText`, `Interrupt` | `OnStarted`, `OnStopped`, `OnTranscript` |
+| **TIntelligenceEmbeddings** | Turns text into embeddings. | `Embed`, `EmbedSync`, `Cancel` | `OnEmbeddings`, `OnCancelled` |
+| **TIntelligenceImageGen** | Generates images from a prompt. | `Generate`, `GenerateSync`, `Cancel` | `OnImages`, `OnCancelled` |
+| **TIntelligenceTextToSpeech** | Speaks text or saves the speech to a file. | `Speak`, `SpeakSync`, `GetVoices`, `Cancel` | `OnSpeech`, `OnFinishedPlaying`, `OnCancelled` |
+| **TIntelligenceSpeechToText** | Transcribes an audio file. | `Transcribe`, `TranscribeSync`, `Cancel` | `OnTranscription`, `OnCancelled` |
+| **TIntelligenceLiveSpeechToText** | Writes down what is said into the microphone, while it is being said. | `Start`, `Stop`, `SendAudio` | `OnPartialText`, `OnText`, `OnStopped` |
+| **TIntelligenceVoiceChat** | Holds a spoken conversation, using the microphone and speakers. Can call Delphi functions and the tools of MCP servers. | `Start`, `Stop`, `SendText`, `Interrupt` | `OnStarted`, `OnStopped`, `OnTranscript` |
+| **TIntelligenceMCPServer** | Lets a chat use the tools of an MCP server, on the web or on this computer. | `Open`, `OpenInBackground`, `Close`, `CallTool` | `OnApproveCall`, `OnOpened`, `OnError` |
 
-The components are non-visual and work in VCL, FMX and console applications, except that TIntelligenceVoiceChat is for VCL and console applications on Windows. Requests run in the background by default, with events on the main thread. `Ask` and the methods ending in `Sync` wait for the result instead.
+The components are non-visual and work in VCL, FMX and console applications. TIntelligenceVoiceChat and TIntelligenceLiveSpeechToText work on Windows, macOS and iOS, but not yet on Android or Linux. Requests run in the background by default, with events on the main thread. `Ask` and the methods ending in `Sync` wait for the result instead.
 
 #### Providers for each component
 
@@ -118,6 +124,7 @@ The components are non-visual and work in VCL, FMX and console applications, exc
 | **TIntelligenceImageGen** | `OpenAI`, `XAI`, `Replicate`, `Recraft` |
 | **TIntelligenceTextToSpeech** | `OpenAI`, `ElevenLabs`, `MicrosoftSpeech` |
 | **TIntelligenceSpeechToText** | `OpenAI`, `MicrosoftSpeech` |
+| **TIntelligenceLiveSpeechToText** | `OpenAI`, `AssemblyAI`, `Deepgram`, `RevAI` |
 | **TIntelligenceVoiceChat** | `OpenAI`, `Azure`, `XAI`, `Gemini` |
 
 #### Using the components
@@ -166,13 +173,33 @@ DeepSeek charges for each page it reads, and so does OpenRouter when the model c
 
 API keys are read from the encrypted key store, and are never saved in the form. Enter them with the TestAPIs project, as described in [Getting the projects working](#getting-the-projects-working).
 
-To use the components in the form designer, open the packages in [Libs/Intelligence/Packages](./Libs/Intelligence/Packages), build `IntelligenceComponents`, then install `dclIntelligenceComponents`. They appear on the **Intelligence** page of the palette. The packages support Delphi 11, 12 and 13. They need the [PasDantic](https://github.com/geoffsmith82/PasDantic) library on the search path.
+To use the components in the form designer, open the packages in [Libs/Intelligence/Packages](./Libs/Intelligence/Packages), build `IntelligenceComponents`, then install `dclIntelligenceComponents`. They appear on the **Intelligence** page of the palette. The packages support Delphi 11, 12 and 13. They need the [PasDantic](https://github.com/geoffsmith82/PasDantic) library on the search path, and the `VSoft.Process` package from DPM. The projects refer to the DPM package for Delphi 13. For another version, run `dpm install VSoft.Process -compiler=delphi12.0 IntelligenceComponents.dproj`, and the same for the other packages.
 
-TIntelligenceVoiceChat has packages of its own, because it also needs the [ICS](https://wiki.overbyte.eu/wiki/index.php/ICS_Download) packages. After the two above, build `IntelligenceVoiceChat`, then install `dclIntelligenceVoiceChat`.
+TIntelligenceVoiceChat and TIntelligenceLiveSpeechToText share packages of their own. After the two above, build `IntelligenceVoiceChat`, then install `dclIntelligenceVoiceChat`.
 
 For voice chat with Azure, `Model` is the name of your deployment, and the address comes from the `AzureOpenAIEndpoint` setting in the key store. `TranscriptionDeployment` in the `Params` of the connection names the deployment that writes down what the user says. **Testing needed:** this has not been tried with a real Azure resource yet.
 
-[IntelligenceDemo](./IntelligenceDemo) shows the components in VCL and FMX applications. [VoiceChatDemo](./VoiceChatDemo) shows TIntelligenceVoiceChat.
+[IntelligenceDemo](./IntelligenceDemo) shows the components in VCL and FMX applications. [VoiceChatDemo](./VoiceChatDemo) shows TIntelligenceVoiceChat, also with the tools of an MCP server, [LiveSpeechDemo](./LiveSpeechDemo) shows TIntelligenceLiveSpeechToText, and [VoiceDemoFMX](./VoiceDemoFMX) shows both in an FMX application.
+
+On macOS and iOS, a program that uses the microphone must say why: set `NSMicrophoneUsageDescription` in the version information of the project, as VoiceDemoFMX does. The system asks the user for permission the first time. **Testing needed:** the connection and the speakers have been tested on a Mac and in the iOS simulator, but the microphone and the echo removal have not been tried on either, nor on a real iPhone.
+
+#### Live speech to text
+Call `Start`, and talk. `OnPartialText` gives what has been understood so far of the current sentence, and each call replaces the one before. `OnText` gives the finished text, which no longer changes. After `Stop`, the last text still comes, and then `OnStopped`.
+
+```delphi
+procedure TForm1.LiveSpeech1PartialText(Sender: TObject; const AText: string);
+begin
+  Label1.Caption := AText;
+end;
+
+procedure TForm1.LiveSpeech1Text(Sender: TObject; const AText: string);
+begin
+  Label1.Caption := '';
+  Memo1.Lines.Add(AText);
+end;
+```
+
+`Language` takes a code such as `en`, `es` or `zh`. Without one, Deepgram and Rev AI expect English, and AssemblyAI and OpenAI work out the language. For sound that does not come from the microphone, turn `UseMicrophone` off and pass it to `SendAudio`.
 
 #### Chat settings
 `TIntelligenceChat.Settings` works the same way with every provider, but not every provider and model takes every setting. A setting that is known not to be accepted is left out, and the connection's `OnLog` event says which one and why. Any other setting is sent, so a model that refuses it reports an error.
@@ -203,8 +230,51 @@ A model that thinks before it answers may also stop at the `Stop` text in its th
 
 A `Temperature` of -1, the default, leaves the choice to the provider. 0 asks for the most predictable answer. With `TBaseLLM`, call `SettingProblem` to find out beforehand whether a setting will be sent.
 
+#### Tools of MCP servers
+
+TIntelligenceMCPServer gives a chat the tools of any [MCP](https://modelcontextprotocol.io) server, on the web or as a program on this computer. It works with every chat provider that supports functions, and with TIntelligenceVoiceChat.
+
+```delphi
+MCPServer.Command := 'C:\Servers\WeatherMCPService.exe';
+MCPServer.OnApproveCall := AskTheUser;
+MCPServer.Open;
+Chat.RegisterFunctions(MCPServer);
+```
+
+For a server on the web, set `URL` instead of `Command`. This one searches the documentation of Microsoft and needs no key:
+
+```delphi
+MCPServer.URL := 'https://learn.microsoft.com/api/mcp';
+```
+
+If a server needs a key, put it in the ApiKeyStore and its name in `TokenKey`. Keys are not sent to an address without encryption, unless it is on this computer.
+
+Many services have you sign in through the browser instead. Set `SignIn` for those:
+
+```delphi
+MCPServer.URL := 'https://mcp.linear.app/mcp';
+MCPServer.SignIn := True;
+MCPServer.OpenInBackground;
+```
+
+The browser opens when the server asks for it. The sign-in is kept encrypted in the ApiKeyStore and renewed by itself, so the next start needs no browser. `SignOut` removes it from this computer, but does not end it at the service. `OnOpenBrowser` lets a program open the browser in its own way, which it has to do on iOS and Android.
+
+Some services, such as GitHub, only accept programs that were registered with them beforehand. Register yours there and set `ClientId`. If you also get a secret, put it in the ApiKeyStore and its name in `ClientSecretKey`. If the service wants a fixed address to return to, set `RedirectPort` and register `http://127.0.0.1:<port>/callback`.
+
+Both kinds of server work on Windows, macOS and Linux. On iOS and Android the code for a server on the web compiles, but has not been tried. Starting a program is not possible there.
+
+For a server that npm or uv installs, set `Command` to `npx` or `uvx` and put the rest in `Arguments`, one on each line. `OpenInBackground` does not hold up the program while such a server is downloaded.
+
+The model decides which tools to call, and text that it reads may mislead it. Each call therefore needs the approval of `OnApproveCall`, which gets the tool and its arguments. `Approval` can leave out tools that only read, but it is the server that says which those are. `AllowedTools` limits the tools that the chat gets.
+
+A server that is started does not get all environment variables of your program, as there may be secrets among them. Add what it needs to `Environment`. For keys, use `StoredKeys`: `WEATHER_API_KEY=name` passes on the key with that name in the ApiKeyStore.
+
+In a voice chat the tools run in the background, and the conversation goes on meanwhile. The assistant talks about the result when it is there. The tools are those that the server had when the conversation started. `Stop` also stops a tool that is still at work. Delphi functions of your own run in the main thread in a voice chat, so keep those short.
+
+Only tools are supported, not the resources and prompts of a server. To use a server without a chat, see [TMCPClient](./Libs/MCP/MCP.Client.pas).
+
 #### When a provider is busy
-A chat request that fails because the provider is busy or has a brief fault is sent again, up to 3 times. This works the same way with every chat provider, streamed or not. The wait is what the provider asks for, or else about 1, 2 and then 4 seconds. The connection's `OnLog` event reports each new try. Set `TIntelligenceConnection.MaxRetries` (or `TBaseLLM.MaxRetries`) to change the number, or to 0 to turn it off.
+A request of any component except TIntelligenceVoiceChat and TIntelligenceLiveSpeechToText that fails because the provider is busy or has a brief fault is sent again, up to 3 times. This works the same way with every provider of the components, and for chat streamed or not. The wait is what the provider asks for, or else about 1, 2 and then 4 seconds. The connection's `OnLog` event reports each new try. Set `TIntelligenceConnection.MaxRetries` (or `MaxRetries` of `TBaseLLM`, `TBaseImageGeneration`, `TBaseTextToSpeech`, `TBaseSpeechToText` or `TEmbeddingService`) to change the number, or to 0 to turn it off.
 
 These fail straight away:
 
@@ -212,6 +282,22 @@ These fail straight away:
 - A provider that asks for a wait of more than a minute (`TBaseLLM.MaxRetryWait`).
 - A lost connection or a timeout, because the provider may already have done the work, and would charge for it twice.
 - An answer that fails after it has started to stream.
+
+#### Cancelling and time limits
+`TIntelligenceChat.Cancel` stops the request in flight with every provider, streamed or not. Retries stop, and no more functions are called. `OnCancelled` fires when it has stopped, usually within a fraction of a second, and no `OnChunk` or `OnResponse` comes after `Cancel`. The question is taken out of the history. Synchronous calls such as `Ask` raise `EIntelligenceCancelled`.
+
+`TIntelligenceImageGen.Cancel` does the same for images: it stops every request started with `Generate`, `OnCancelled` fires for each, and no `OnImages` follows. With Replicate, which charges for as long as a model runs, the model is told to stop as well.
+
+`TIntelligenceTextToSpeech.Cancel` also stops the speech while it is playing, and `TIntelligenceSpeechToText.Cancel` stops a transcription. A player of your own, registered with `TAudioPlayer`, can be stopped when it implements `IStoppableAudioPlayer`.
+
+`TIntelligenceEmbeddings.Cancel` stops every request started with `Embed`.
+
+`TIntelligenceConnection.ListModels` asks for the provider's models in the background, where `GetModels` waits for them. It ends in `OnModels`, `OnModelsError` or `OnModelsCancelled`. `CancelListModels` stops it, and so does choosing another `Provider`.
+
+`TIntelligenceConnection.TimeLimit` is the longest a reply, an image, speech, a transcript, embeddings or a list of models may take, in seconds. The time that speech plays does not count. It covers the whole reply, with its retries and function calls. When the time is up, `OnError` gets an `ELLMTimeLimit`. At 0, the default, only a server that stays silent for a long time makes a request fail.
+
+- A function of your program that is already running is not broken off.
+- The provider may still charge for a request it had started on. Its cost is not known, so `TryGetTotalCost` returns False until `ResetUsage`.
 
 #### Token use and cost
 `TIntelligenceChat` counts tokens the same way with every provider. `LastResponse.Usage` has the latest reply, including every request it took when functions were called, and `TotalUsage` has everything since the component was created or `ResetUsage` was called.
@@ -313,17 +399,34 @@ A blank means the feature is not implemented in this project. The provider itsel
   - Run the TestAPIs project and select the Settings->API Keys... menu item.  Add the api for the providers you want to use.
   - If you're not using a particular provider you don't need a key for it. Just leave the key blank in the API Keys dialog.
 
+#### Where the API keys are kept
+
+| Platform | Where | Notes |
+|----------|-------|-------|
+| Windows | `ApiKeys.json` in Documents | Encrypted by Windows (DPAPI) for your user. Keys that older versions encrypted for every user of the computer are converted when a key is read |
+| macOS | The keychain | Sign the app with a fixed identity, or macOS asks for permission after each build |
+| iOS | The keychain | The app must be signed with a provisioning profile, or iOS refuses it (-34018) |
+| Android | `ApiKeys.json` in the app's own folder | Encrypted with a key in the Android Keystore. **Testing needed:** this builds, but has not been run on a device yet |
+| Linux | `~/.config/DelphiApiKeyStore/ApiKeys.json` | Encrypted for this computer and your user, or with the desktop keyring or a passphrase. See below |
+
+On Linux, the first of these that is available is used:
+  1. systemd 256 or later (Ubuntu 26.04 has it, 24.04 does not) locks the keys to this computer and your user. Nobody has to enter anything, and it also works for services. If the computer is reinstalled, you have to enter the keys again. This needs OpenSSL.
+  2. The desktop keyring (GNOME Keyring or KWallet), which needs `libsecret` and OpenSSL. This has been tested with GNOME Keyring, but not with KWallet yet.
+  3. A passphrase in the `APIKEYSTORE_PASSPHRASE` environment variable, for servers and containers. This needs OpenSSL. If you lose the passphrase, you have to enter the keys again.
+  4. None of these: the keys are **not encrypted**, but only your own user can read the file. `TApiKeyStore.GetInstance.EncryptsKeys` is then False, so a program can warn about it. Each key is encrypted the next time it is read with one of these available.
+
+For a file that has to work on more than one computer, set `TLinuxApiKeyStore.SharedBetweenComputers` to True and use a passphrase.
+
 ## Questions about code and how to set things up
   - Please feel free to raise issues about any questions you have about the code.  I know there is a lot to this project and lots to setup, so I would like to improve the documentation to make it easy for everyone to use all the parts of this project.
 
 ### Potential future areas of research/study
   - Speech
-    - Make TIntelligenceVoiceChat work in FMX applications
-    - Add live voice recognition from the microphone to the [Delphi components](#delphi-components), which currently transcribe audio files
+    - Make TIntelligenceVoiceChat and TIntelligenceLiveSpeechToText work on Android
+    - Add more providers to TIntelligenceLiveSpeechToText
   - Embeddings
     - Search large collections of documents, building on [EmbeddingsDemo](./Embeddings)
   - Agents and tools
-    - Use MCP servers from a Delphi application, as well as creating them
     - Run MCP servers over HTTP, so they can be used from another computer
     - Have agents work together, by letting the [Agent](./Agent) example hand tasks to other agents
   - Language models
@@ -375,12 +478,11 @@ You only need the libraries for the projects you want to build.
 | Library | Needed by | Where to get it |
 |---------|-----------|-----------------|
 | [PasDantic](https://github.com/geoffsmith82/PasDantic) | Every project that uses an LLM, and the [Delphi components](#delphi-components) | GitHub, or the `geoffsmith82.PasDantic` package in [DPM](https://github.com/DelphiPackageManager/DPM) |
-| [ICS](https://wiki.overbyte.eu/wiki/index.php/ICS_Download) 9.6 or later | TIntelligenceVoiceChat, VoiceRecognition and the tests, for WebSockets | GetIt, or the ICS website |
+| [ICS](https://wiki.overbyte.eu/wiki/index.php/ICS_Download) 9.6 or later | The tests, for their local WebSocket servers | GetIt, or the ICS website |
 | [aws-sdk-delphi](https://github.com/landgraf-dev/aws-sdk-delphi) | DelphiChatGPT, Talk, TestAPIs, Translate, VoiceRecognition, Weather and the tests, for Amazon services | Git submodule |
 | [DelphiMVCFramework](https://github.com/danieleteti/delphimvcframework) | ChatGPTAction and DelphiIdeProxy | Git submodule |
-| [DOSCommand](https://github.com/TurboPack/DOSCommand) | ChatGPTAction | GetIt, or GitHub |
+| [VSoft.Process](https://github.com/VSoftTechnologies/VSoft.Process) 1.0.4 or later, with [VSoft.CancellationToken](https://github.com/VSoftTechnologies/VSoft.CancellationToken) | The [Delphi components](#delphi-components), IntelligenceDemo, ChatGPTAction and the tests, to run other programs | The `VSoft.Process` package in [DPM](https://github.com/DelphiPackageManager/DPM), or GitHub |
 | [JVCL](https://github.com/project-jedi/jvcl) and [JCL](https://github.com/project-jedi/jcl) | FaceDetection | GetIt, or GitHub |
-| [Kastri](https://github.com/DelphiWorlds/Kastri) | Talk, only when building for macOS | Git submodule |
 
 GetIt is the package manager built into Delphi. To download the Git submodules into the `Libs` folder, run this in the project's folder:
 

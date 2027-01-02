@@ -111,6 +111,9 @@ If you find our repository and survey useful for your research, please consider 
 
 ### Week Papers
 
+- **[2026.12.29]**
+  - Paper: [Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models](https://arxiv.org/abs/2612.46794) [![GitHub Repo stars](https://img.shields.io/github/stars/ZhixuDu/ROLM)](https://github.com/ZhixuDu/ROLM)
+
 - **[2026.12.22]**
   - Paper: [BridgeChain: Online Bridge-Evidence Recovery for Constant-Budget KV Cache Compression](https://arxiv.org/abs/2612.36074)
   - Paper: [DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone](https://arxiv.org/abs/2612.36106)
@@ -761,6 +764,4 @@ If you find our repository and survey useful for your research, please consider 
   - Paper: [On-Policy Morphing into Hybrid Attention Models](https://arxiv.org/abs/2611.24809)
   - Paper: [Forget Freely, Grep Later: Lossless, Index-Free Memory for Long-Horizon LLM Agents](https://arxiv.org/abs/2611.25123)
   - Paper: [Do VLMs Need to Keep Looking at Long Videos? Write It Down, Then Look Away](https://arxiv.org/abs/2611.24259)
-  - Paper: [NullTok: empirical-null token selection for training-free long video understanding](https://arxiv.org/abs/2611.23881) [![GitHub Repo stars](https://img.shields.io/github/stars/potato-kitty/NullTok)](https://github.com/potato-kitty/NullTok)
-  - Paper: [Semantic Context Handoff with On-Demand Evidence for Long-Horizon Agents](https://arxiv.org/abs/2611.24357)
-  - Paper: [LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers](https:/
+  - Paper: [NullTok: empirical-null token selection for training-free long video understanding](https://arxiv.org/abs/2611.23881) [![GitHub Repo stars](https://img.shields.io/github/stars/potato-kitty/NullTok)](https://github.com/

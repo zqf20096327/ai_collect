@@ -70,14 +70,14 @@ Additionally, completing the setup process (discussed later) is recommended.
 
 #### Pixi CLI
 
-Make sure you have the Modular community channel (https://repo.prefix.dev/modular-community) in your `pixi.toml` file in the channels section, then add mojmelo this way:
+Make sure you have the community channel (either **https://forge.mojolang.org** or **https://repo.prefix.dev/modular-community**) in your `pixi.toml` file in the channels section, then add mojmelo this way:
 ```
 pixi add mojmelo
 ```
 
 To start the setup process, run the following command from the `main folder` of your project:
 ```
-bash ./.pixi/envs/default/etc/conda/test-files/mojmelo/0/tests/setup.sh
+pixi run mojmelo-setup
 ```
 
 Note: If CPU cache details are available by the OS, benchmarking parts of the setup will be skipped. Otherwise, please try not to run other tasks on your pc during the process for better results.
@@ -100,20 +100,20 @@ Note: If CPU cache details are available by the OS, benchmarking parts of the se
 
 Mojmelo can also be installed through the source code. This way, you will have the source code in your project.
 
-First, Download `mojmelo` folder and `setup.mojo` file. To start the setup process, run these commands from where `mojmelo` folder and `setup.mojo` file are stored:
+First, Download `mojmelo` folder and `mojmelo_setup.mojo` file. To start the setup process, run these commands from where `mojmelo` folder and `mojmelo_setup.mojo` file are stored:
 ```
-mojo build setup.mojo -o setup &&
-./setup &&
-./setup 1 &&
-./setup 2 &&
-./setup 3 &&
-./setup 4 &&
-./setup 5 &&
-./setup 6 &&
-./setup 7 &&
-./setup 8 &&
-./setup 9 &&
-rm -f ./setup
+mojo build mojmelo_setup.mojo -o mojmelo_setup &&
+./mojmelo_setup &&
+./mojmelo_setup 1 &&
+./mojmelo_setup 2 &&
+./mojmelo_setup 3 &&
+./mojmelo_setup 4 &&
+./mojmelo_setup 5 &&
+./mojmelo_setup 6 &&
+./mojmelo_setup 7 &&
+./mojmelo_setup 8 &&
+./mojmelo_setup 9 &&
+rm -f ./mojmelo_setup
 ```
 
 Note: If CPU cache details are available by the OS, benchmarking parts of the setup will be skipped. Otherwise, please try not to run other tasks on your pc during the process for better results.

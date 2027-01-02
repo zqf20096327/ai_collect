@@ -8,6 +8,7 @@
 <h3 align="center">The interruptible open-source AI desktop assistant · macOS, Windows &amp; Linux</h3>
 
 <p align="center">
+  An independent, open-source desktop assistant inspired by <a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a>.<br>
   Speak or type a task in the floating bar. Ask for a visual hint, approve each step or take over with <kbd>Esc</kbd>.
 </p>
 
@@ -25,10 +26,11 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="https://valen-team.github.io/valen-skydive/start/packaging/"><strong>Download</strong></a> ·
-  <a href="https://valen-team.github.io/valen-skydive/start/quickstart/">Quick start</a> ·
-  <a href="https://valen-team.github.io/valen-skydive/demo/?lang=en">Browser preview</a> ·
-  <a href="https://valen-team.github.io/valen-skydive/">Docs</a>
+  <a href="https://valen-team.github.io/skydive/docs/start/packaging/"><strong>Download</strong></a> ·
+  <a href="https://valen-team.github.io/skydive/docs/start/quickstart/">Quick start</a> ·
+  <a href="https://valen-team.github.io/skydive/demo/">Browser preview</a> ·
+  <a href="https://valen-team.github.io/skydive/docs/">Docs</a> ·
+  <a href="https://github.com/Valen-Team/valen-skydive/discussions">Discussions</a>
 </p>
 
 <a id="product-demo"></a>
@@ -40,11 +42,23 @@
   </picture>
 </p>
 
+## Why Valen Skydive
+
+| | What you get |
+| --- | --- |
+| **Cross-platform** | Native desktop installers for macOS (Apple Silicon, notarized), Windows x64, and Linux (X11; Wayland starts with annotations only, pointer control requires extra permission, and keyboard input requires X11). |
+| **Bring your own vision model** | Run fully locally with Ollama or LM Studio, reuse a signed-in CLI, or connect your own cloud API. |
+| **Local voice + text** | Built-in local Mandarin and English speech recognition, or skip microphone access and type. |
+| **Interruptible control** | Highlight elements in Guide Only mode, approve each action, or let it run and take over anytime with <kbd>Esc</kbd>. |
+| **Open & extensible** | Apache 2.0 licensed, with a [Standalone MCP](https://valen-team.github.io/skydive/docs/start/mcp/) server for coding agents. |
+
+**Download:** [macOS](https://valen-team.github.io/skydive/docs/start/packaging/#macos-first-launch) · [Windows](https://valen-team.github.io/skydive/docs/start/packaging/#windows) · [Linux](https://valen-team.github.io/skydive/docs/start/packaging/#linux) · [Terminal & Homebrew install](https://valen-team.github.io/skydive/docs/start/packaging/#one-line-install) · [All releases & checksums](https://github.com/Valen-Team/valen-skydive/releases/latest)
+
 ## First run
 
 The desktop app needs a vision model. Use a signed-in CLI, connect an API or run a model locally with Ollama or LM Studio. Built-in Mandarin and English speech recognition runs locally. You can skip microphone access and type.
 
-Start by [finding the reload button](https://valen-team.github.io/valen-skydive/start/quickstart/#first-task). Then try a task in your own apps.
+Start by [finding the reload button](https://valen-team.github.io/skydive/docs/start/quickstart/#first-task). Then try a task in your own apps.
 
 | Goal | Try saying |
 | --- | --- |
@@ -55,17 +69,17 @@ Start by [finding the reload button](https://valen-team.github.io/valen-skydive/
 <a id="connections"></a>
 <a id="privacy"></a>
 
-**Check the mode and shared area before sending a task.** Fresh installs start in Auto-run. Cloud providers can receive screenshots even in Guide Only. [Models, permissions and privacy](https://valen-team.github.io/valen-skydive/start/models-and-privacy/) · [All downloads and checksums](https://github.com/Valen-Team/valen-skydive/releases/latest)
+**Check the mode and shared area before sending a task.** Fresh installs start in Auto-run. Cloud providers can receive screenshots even in Guide Only. [Models, permissions and privacy](https://valen-team.github.io/skydive/docs/start/models-and-privacy/) · [All downloads and checksums](https://github.com/Valen-Team/valen-skydive/releases/latest)
 
 <a id="build"></a>
 
 ## For developers
 
-[Run from source](https://valen-team.github.io/valen-skydive/reference/testing/) · [Test a build](docs/testing.md) · [Build installers](docs/packaging.md#build-from-source) · [Performance archive](docs/performance.md)
+[Run from source](https://valen-team.github.io/skydive/docs/reference/testing/) · [Test a build](docs/testing.md) · [Build installers](docs/packaging.md#build-from-source) · [Performance archive](docs/performance.md)
 
 <a id="mcp"></a>
 
-**[Standalone MCP](https://valen-team.github.io/valen-skydive/start/mcp/)** runs from source and can capture your entire screen independently of the desktop app's workspace selection. To share a region, crop the image first and pass it as `image_path`. [Agent setup](skills/valen-skydive/SKILL.md)
+**[Standalone MCP](https://valen-team.github.io/skydive/docs/start/mcp/)** runs from source and can capture your entire screen independently of the desktop app's workspace selection. To share a region, crop the image first and pass it as `image_path`. [Agent setup](skills/valen-skydive/SKILL.md)
 
 <a id="more-from-valen-team"></a>
 
@@ -73,11 +87,11 @@ Start by [finding the reload button](https://valen-team.github.io/valen-skydive/
 
 ## Community & Contributions
 
-**What desktop task would you hand over next?** [Report a bug or suggest a feature](https://github.com/Valen-Team/valen-skydive/issues/new/choose) (please use sample data and redact private details from screenshots).
+**[Show & Tell](https://github.com/Valen-Team/valen-skydive/discussions/600)** Share what desktop task you automate with Skydive, or send **[quick feedback](https://github.com/Valen-Team/valen-skydive/issues/new?template=feedback.yml)** (a few words in English or Chinese are enough; please use fictional examples).
 
-**[Start with an issue](CONTRIBUTING.md#issue-first).** Wait for a maintainer to mark it `ready for PR`, then comment to claim the work and wait for assignment. Keep at most two PRs awaiting review. The guide lists exceptions.
+**Want to contribute?** [Browse available tasks](https://github.com/Valen-Team/valen-skydive/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22ready+for+PR%22) or [propose a change](https://github.com/Valen-Team/valen-skydive/issues/new?template=feature_request.yml). [Claim an issue](CONTRIBUTING.md#issue-first) marked `ready for PR` and wait for assignment before opening a PR.
 
-[Contributing guide](CONTRIBUTING.md) · [Pull requests](https://github.com/Valen-Team/valen-skydive/pulls) · [Code of conduct](CODE_OF_CONDUCT.md) · [Report a vulnerability](SECURITY.md) · [Discord](https://discord.gg/TcVX8ks7bw) · [WeChat Group](https://valen-team.github.io/community/)
+[Discussions](https://github.com/Valen-Team/valen-skydive/discussions) · [Report a bug](https://github.com/Valen-Team/valen-skydive/issues/new?template=bug_report.yml) · [Pull requests](https://github.com/Valen-Team/valen-skydive/pulls) · [Code of conduct](CODE_OF_CONDUCT.md) · [Report a vulnerability](SECURITY.md) · [Discord](https://discord.gg/TcVX8ks7bw) · [WeChat Group](https://valen-team.github.io/community/)
 
 Valen Skydive is an independent, open-source alternative to [OpenAI Skydive](https://openai.com/index/meet-skydive/) by [Valen Team](https://github.com/Valen-Team), with no affiliation with OpenAI. [Technical observations](docs/observations.md) · [Apache 2.0 license](LICENSE)
 

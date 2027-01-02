@@ -192,9 +192,16 @@ swift build -c release
 #   python3 scripts/verify_container.py <base-url or org/repo> <container-dir>
 
 # Chat (applies the model chat template, disables the reasoning block,
-# keeps conversation state so follow-ups prefill only the new turn):
+# keeps conversation state so follow-ups prefill only the new turn;
+# piped stdin becomes the prompt, or is appended to the last turn):
 .build/release/swiftlet chat ~/models/qwen3.6-35b.qpack \
   "What is the capital of Spain?" "And what about France?"
+git diff | .build/release/swiftlet chat ~/models/qwen3.6-35b.qpack "Review this diff"
+# With no turns in a terminal it chats interactively. /reset starts over and
+# keeps --system, /exit or Ctrl-D quits, Ctrl-C stops the answer being written
+# (at the prompt it quits). The arrow keys edit the line and bring back earlier
+# turns; a line of """ starts a multi-line turn and another one ends it:
+.build/release/swiftlet chat ~/models/qwen3.6-35b.qpack
 
 # One-shot generation with stats:
 .build/release/swiftlet generate ~/models/qwen3.6-35b.qpack \
@@ -244,8 +251,8 @@ routes every token to 10 of 512 experts (80B) or 8 of 256 (35B). Swiftlet:
 - keeps the dense weights resident: attention, DeltaNet projections, routers,
   shared experts, embeddings. About 1.3 GB for either model at 4-bit;
 - repacks the tens of thousands of routed experts into fixed-stride blobs in
-  a `.qpack` container, so fetching one expert is exactly one `pread` from
-  SSD, with no mmap;
+  a [`.qpack` container](docs/qpack.md), so fetching one expert is exactly
+  one `pread` from SSD, with no mmap;
 - caches experts in a bounded pool with least-recently-used eviction. Expert
   routing is strongly local within a response, so an 8 GB cache serves 92
   percent (35B) and 83 percent (80B) of expert loads;
@@ -290,7 +297,8 @@ Swiftlet is a library first:
    line naming it: 3 `container` (directory missing, incomplete or damaged),
    4 `config` (`config.json` refused by name), 5 `resource` (cache budget,
    KV allocation or port), 6 `backend` (no Metal device, kernels); 2 is a
-   usage error.
+   usage error. See the [server reference](docs/server.md) for request
+   fields, streaming, tool calls and client examples.
 4. **A Mac chat app.** [Swiftlet Chat](SwiftletChat/) picks a model folder,
    starts `swiftlet-server` with it, and stops it when you quit. It is a
    modified version of [macai](https://github.com/Renset/macai).

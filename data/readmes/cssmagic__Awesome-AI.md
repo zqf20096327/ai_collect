@@ -104,6 +104,9 @@ A curated guide to using and building with AI, covering large language models (L
 	* [ModelBest / MiniCPM-V](https://github.com/OpenBMB/MiniCPM-V/blob/main/README_zh.md) — a family of on-device multimodal models that produce high-quality text from images and text. Inference runs on phones and tablets. In the team’s [OpenCompass single-image evaluation](https://huggingface.co/openbmb/MiniCPM-V-2_6), the 8B-parameter MiniCPM-V 2.6 outscored GPT-4V.
 		* Demo: https://huggingface.co/spaces/openbmb/MiniCPM-V-2_6
 	* Open-source Chinese LLMs: https://github.com/HqWu-HITCS/Awesome-Chinese-LLM
+* [Arka](https://arka.builditomi.com/) — BuildItOmi’s proprietary model for reasoning, software engineering, and autonomous execution. Arka 1.3 Max accepts text, images, and speech through an OpenAI-compatible API, with a 262,144-token context window.
+	* New accounts receive 10 million free tokens once, with no card required. After that, input costs $0.10 and output costs $0.40 per million tokens. [Pricing](https://arka.builditomi.com/billing)
+	* [API documentation](https://arka.builditomi.com/docs) — `arka-1.3-max`
 * Image understanding APIs
 	* [OpenAI vision](https://developers.openai.com/api/docs/guides/images-vision) — send images and questions to a GPT model with vision support to read text in a screenshot or compare two photos.
 	* Gemini Pro Vision: https://ai.google.dev/tutorials/rest_quickstart#text-and-image_input
@@ -424,6 +427,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [VocalMe](https://vocalme.app/) — turn a prompt or lyrics into a song with vocals. You can also create instrumentals, add vocals, extend songs, and separate tracks. New accounts receive free credits without a payment card.
 * [Name in Tune](https://nameintune.com/) — turn a name and shared memories into an English song with AI vocals. Review and edit lyrics for free. A single recording costs $9 and includes MP3 and WAV downloads and a private gift page.
 * [Music AI Analyzer](https://musicaianalyzer.com/) — estimate tempo and key for free in your browser without signing in or uploading audio. Premium analysis uploads up to the first six minutes to identify instruments and musical style and generate prompts for Suno and Udio. Eligible new accounts get one free analysis. [Plans](https://musicaianalyzer.com/pricing) start at $9/month for 40 analyses, or pay $12 once for 50 credits that never expire.
+* [Trymusic AI](https://trymusic.ai/) — turn a description or lyrics into a song with vocals or an instrumental track. You can also extend songs and separate tracks. The [Basic plan](https://trymusic.ai/pricing) includes 4,800 credits per year and costs $8.33 per month when billed annually.
 
 ### Audio and Video Processing
 
@@ -463,6 +467,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [TryOffDiff](https://github.com/rizavelioglu/tryoffdiff) — an open-source virtual try-off model that reconstructs a standalone product image of a garment from a photo of someone wearing it. [Online demo](https://huggingface.co/spaces/rizavelioglu/tryoffdiff).
 * [Hang a Masterpiece](https://hangamasterpiece.com/your-room) — a free AI assistant that suggests public-domain paintings, frames, and layouts. Upload a room photo to preview the artwork to scale, or describe your space without a photo. Framed prints cost extra and shipping excludes China.
 * [WeFork AI](https://wefork.ai/) — play public 2D and 3D games for free in a desktop or mobile browser. Sign in to create games by chatting with AI or remix games whose creators allow it.
+* [DSH Explore](https://dshapp.ai/?lang=en) — play games and explore 3D scenes in your browser without a plugin. Use the [prompt templates](https://dshapp.ai/templates?lang=en) and their test steps with an AI coding tool, or install the [DeepSeek Harness plugin](https://github.com/beacon-ai-labs/dsh-explore) to adapt projects that offer Remix.
 
 This list is updated regularly.
 
@@ -539,8 +544,4 @@ This list is updated regularly.
 * [Galileo](https://www.usegalileo.ai/) — generate UI mockups from prompts and export them to Figma.
 * [Kite](https://kite.new/) — a design tool where teams and AI agents collaborate on editable layers in real time through MCP. Use components and auto layout, then copy frames into Figma or export them as HTML, React, or Tailwind code. Bring your own AI agent account or subscription. Available on macOS, Windows, and the web. The free plan allows unlimited editors, three files, and 100 agent actions per day. Pro costs $16 per editor per month billed annually, or $20 billed monthly.
 * [CoverNice](https://covernice.com/) — design covers for Amazon KDP. Generate editable concepts from a book title and description. The tool calculates spine width based on trim size, page count, and paper type, then exports a 300 dpi wraparound paperback cover PDF with bleed and safe areas, or a 1600×2560 e-book cover. It handles covers only, excluding interiors and EPUB files. The spine calculator requires no account. AI generation uses credits, and exported AI-generated background images carry a watermark until you buy credits.
-* [Magnific AI](https://magnific.ai/) — upscale images and enhance detail.
-* [igly.ai](https://igly.ai) — an online image editor for product photos, design assets, and social media images. Features include background removal, inpainting, upscaling, and generative fill.
-* [EditTextImage](https://edittextimage.com/) — replace, translate, or remove text in images while matching the original style. AI edits send images to a third-party provider. Blur and pixelation run locally in your browser. Sign in with Google for one free credit. [Credit packs](https://edittextimage.com/pricing) start at $14.90.
-* [Photoroom](https://www.photoroom.com/zh) — an online photo editor. Free users can remove backgrounds, erase objects, and enhance photos.
-* [Enhance.Place](https://enhance.place/) — enhance images and video. The web tool upscales one JPG, PNG, or WebP image for free without login and uploads it to a server for processing. Inputs can be up to 6 MB and 8 megapixels. It offers 2× upscaling, or 4× for images up to 2 megapixels. The Windows 10/11 app uses your GPU to upscale, denoise, and restore photos and videos in batches. Exporting from the app requires a subscri
+* [Magnific A

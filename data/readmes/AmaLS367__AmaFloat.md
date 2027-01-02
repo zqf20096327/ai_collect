@@ -106,6 +106,8 @@ Point any OpenAI client to `http://127.0.0.1:8080/v1` (the same server also hand
 >
 > 🕰️ **GTX 1060 or another older card?** See what fits and how to run it: [Old GPU, full-precision weights](docs/older-gpus.md).
 >
+> 🧟 **Even Fermi runs.** A GT 730 from 2010, with no Vulkan and no CUDA, chats at 18 tok/s on full-precision BF16 weights: [OpenGL backend](docs/older-gpus.md#opengl).
+>
 > **[CLI package guide](docs/cli.md)** · [Standalone ZIP downloads](https://github.com/AmaLS367/AmaFloat/releases/latest) · [Server & clients guide](docs/serving.md) · [vLLM plugin](docs/vllm.md) · [Text to speech](docs/speech.md) · [Diffusion & ComfyUI](docs/diffusion.md) · [Hidden quantization](docs/hidden-quantization.md)
 
 ---
@@ -116,7 +118,8 @@ Point any OpenAI client to `http://127.0.0.1:8080/v1` (the same server also hand
 | :--- | :--- | :--- |
 | **CUDA** (`sm_75+`) | ✅ Supported | Persistent megakernel (`amafloat-run` / `amafloat-serve`), speculative decoding (`--spec` / `--mtp` / `--dflash`; `--spec` / `--dflash` also on Vulkan), and `mistral.rs --isq amaf`. One build runs on any NVIDIA GPU from Turing up (T4, A10/A10G, A100, L4, H100, B200, RTX 20xx–50xx) via `sm_75` PTX (`sm_70` V100 untested with CUDA 12). **Pascal** (GTX 10xx, P100) has its own build: [`sm_60` with CUDA 12](docs/older-gpus.md), 🧪 not run on such a GPU yet. |
 | **Vulkan** (`1.2`) | ✅ Supported | Powers `pip install amafloat` & standalone ZIPs (`--backend vulkan` on AMD, Intel, NVIDIA): Llama-like, LFM3, Nanbeige, Phi-3/3.5/4-mini, Qwen3.5, SenseNova-Loop, Gemma 4, Muse Glimmer 1.5, Qwen4 MoE with host-visible experts; BF16, `--hz`, `--kvz`, batched prefill, snapshots ([details](#vulkan-engine)). |
-| **Metal** (`Metal 3`) | 🧪 Runs on Apple Silicon, not tuned yet | Apple Silicon (`--backend metal`): same engine and generated MSL kernels (`ops.comp` → SPIR-V → MSL), all Vulkan models and options ([details](#metal-engine)). On an M3 Max BF16 and `--hz` give identical logits ([#49](https://github.com/AmaLS367/AmaFloat/issues/49), [#50](https://github.com/AmaLS367/AmaFloat/issues/50)). |
+| **Metal** (`Metal 3`) | ✅ Supported | Apple Silicon (`--backend metal`): same engine and generated MSL kernels (`ops.comp` → SPIR-V → MSL), all Vulkan models and options ([details](#metal-engine)). On an M3 Max BF16 and `--hz` give identical logits ([#49](https://github.com/AmaLS367/AmaFloat/issues/49), [#50](https://github.com/AmaLS367/AmaFloat/issues/50)). Not tuned for speed yet. |
+| **OpenGL** (`4.3`) | ✅ Supported | Linux, `--backend opengl`, source build: GPUs with no Vulkan and no current CUDA. Llama-like models in BF16 (no `--hz`). A GT 730 from the Fermi family runs SmolLM2-135M at 18 tok/s ([guide](docs/older-gpus.md#opengl)). New, meant for very old GPUs. |
 | **CPU** | ✅ Supported | `mistral.rs --cpu --dtype bf16 --isq amaf` (~46% RAM reduction over shared `HgemvLayout`), `amafloat-run --engine candle --cpu`, and `amafloat bench`. |
 | **PyTorch / ComfyUI** | ✅ Supported | `amafloat-torch` (`crates/amafloat-torch`, `import amafloat`) + [`comfyui/`](comfyui) nodes for `diffusers` / Wan2.1 / SANA ([details](#diffusion)). |
 
@@ -404,7 +407,11 @@ On an **RTX 3050 4 GB with 16 GB of RAM** the experts are streamed from the NVMe
 python3 scripts/run_qwen4.py   # picks the settings for your GPU and RAM
 ```
 
-How it works, measurements and limits: [docs/qwen4-laptop.md](docs/qwen4-laptop.md).
+How it works, measurements and limits: [Big models on a 4 GB laptop](docs/big-models-laptop.md#qwen4).
+
+### 🎬 Video with sound on the same laptop
+
+**MiniMax H3 pruned** and its 32B text encoder, **91.7 GB in BF16**, make a 5-second clip with sound (960×544) in **about 11 minutes** in ComfyUI: no quantization, a 4-step turbo LoRA, the weights read from the SSD. Workflow and measurements: [Big models on a 4 GB laptop](docs/big-models-laptop.md#minimax-h3).
 
 ---
 
@@ -704,7 +711,7 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 - **Decode loop & scheduling**: 64-bit left-aligned register buffer refilled one word ahead; FMAs preserve `dot8` evaluation order. Megakernel warps pull slices from an atomic work queue, warming the first slice into L2 before the grid barrier.
 - **Random row access (embeddings)**: bit offsets every 4th group (~3.8 MB) in the megakernel, or O(1) slice seek + warp-per-row decode in `mistral.rs` (`amafloat_gather_rows`) with zero extra VRAM.
 - **Register / power profile**: `128` registers, `2` blocks/SM, `0` spills. On the 40 W RTX 3050 Laptop, the decoder is ALU-bound (`~1360 MHz` vs `~1560 MHz` for BF16).
-- **Batched prefill**: per-token op tables in chunks of `AMAF_PREFILL_T` (512, or 1024 with `--hz`); GEMVs become `pf_stage` → `pf_dequant` → cuBLAS GEMM → `pf_finish`; `sm_80+` uses FlashAttention-2-style tensor-core attention (`fattn.cu`).
+- **Batched prefill**: per-token op tables in chunks of `AMAF_PREFILL_T` (512; one decode of a matrix serves 2 chunks with `--hz`, one copy 4 with `--offload`); GEMVs become `pf_stage` → `pf_dequant` → cuBLAS GEMM → `pf_finish`; `sm_80+` uses FlashAttention-2-style tensor-core attention (`fattn.cu`).
 - **Speculative verify (`SPEC_T = 4`)**: decodes each weight once across 4 candidate tokens in the exact decode summation order; DeltaNet/conv rings snapshot and restore accepted states so greedy outputs stay byte-identical.
 - **Microbenchmarking**: `gemv-bench hg` isolates Huffman vs BF16 (`x1.17–1.31` on RTX 3050); `--profile` with `-DHZ_TRACE` gives per-block timelines.
 
@@ -785,7 +792,7 @@ Ideas to build and measure, not commitments. They stay only if they turn out fas
 - 🧪 `--bit-split`: check 8 tokens per pass over the weights instead of 4, which could make longer drafts pay off
 
 <details>
-<summary><strong>Shipped milestones (18 completed)</strong></summary>
+<summary><strong>Shipped milestones (19 completed)</strong></summary>
 
 - [x] Codec & container: `.safetensors` ↔ `.amaf` (per-tensor CRC-32, `1..=64` arbitrary bit widths, 8-bit `FP8`/`INT8` GEMV, hidden quantization `rowint` / `f32_wide`), CPU reference (`amafloat-core`)
 - [x] `amafloat` CLI on PyPI (`pip install amafloat`) + standalone GitHub Release ZIPs with `run`, `serve`, `benchmark`, `pull`, `doctor`, and codec tools
@@ -803,6 +810,7 @@ Ideas to build and measure, not commitments. They stay only if they turn out fas
 - [x] `mistral.rs` integration (`--isq amaf` on CUDA & CPU)
 - [x] Vulkan backend (`amafloat-run` / `amafloat-serve --backend vulkan` + `amafloat-gpu` kernels): batched prefill (×4.7–×8.9), `--kvz`, snapshots, Qwen4 MoE
 - [x] Metal backend (`--backend metal`): MSL 3.0 kernels & engine verified in CPU emulation and `aarch64-apple-darwin` build
+- [x] OpenGL backend (`--backend opengl`, Linux): Llama-like models in BF16 on GPUs without Vulkan, tested on a Fermi GT 730
 - [x] Diffusion (`amafloat-torch` + ComfyUI nodes): SANA 600M (`−280 MiB`), Wan2.1 1.3B (`−896 MiB`), `set_budget` VRAM hybrid
 - [x] GPU-free CI: rustfmt, clippy `-D warnings`, tests, SDK verification with `--engine mock`, CUDA PTX container builds
 

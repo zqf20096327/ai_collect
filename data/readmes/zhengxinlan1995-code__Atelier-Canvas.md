@@ -54,9 +54,9 @@
 
 > **2027-01-01 更新** · 完整记录见 [CHANGELOG.md](CHANGELOG.md)
 >
-> - **Nano Banana 3 · Google 官方通道全面接入工具箱与透明底**：角色拆件 / Live2D 拆层与图像提取新增 `Nano Banana 3 · Google` 直连拆层模式（原生透明 PNG + 单层对话二次拆图）；智能扩图、橡皮工具、涂鸦精灵与对话 Agent 偏好同步支持 Google 官方图像模型与透明底。
-> - **Google 官方改图 / 扩图 / 直接超分体验优化**：修复官方图像模型在改图/扩图流程中的路由隔离与鉴权，支持「直接超分」无连线时自动使用当前节点原图，并补充出口地区受限（`User location is not supported`）时的中文排查提示。
-> - **2026-12-30 亮点回顾**：新增 Google 官方全模态 API 渠道（Gemini 4/3.x、Gemma 4、Nano Banana 3/2、Omni 1.2 Flash 4K、Veo 3.1）、内置 Google 礼金余额显示与同步扩展，并合并社区首个 PR [#1](https://github.com/zhengxinlan1995-code/Atelier-Canvas/pull/1)（感谢 [@fkxianzhou](https://github.com/fkxianzhou)）。
+> - **新增桌面端出站代理与 Google 一键出口测速**：「设置 → 网络」支持**动态跟随系统代理 / 指定代理地址 / 直连**热切换，无需重启立即对 Google、OpenAI 等海外接口生效，并提供一键 Google 官方代理连通与地区检测。
+> - **新增 Sand AI MAGI-2.5（Soon 渠道）**：接入全能参考视频模型 `MAGI-2.5`（支持多图/视频/音频混合参考、4–30 秒、1080p 原生带声）。
+> - **Nano Banana 3 · Google 全面接入工具箱与透明底**：角色拆件 / Live2D 拆层与图像提取新增 `Nano Banana 3 · Google` 直连拆层模式；智能扩图、橡皮工具、涂鸦精灵与对话 Agent 偏好同步支持 Google 官方图像模型与透明底，优化官方改图/扩图/直接超分及角色拆件稳定性。
 
 ---
 

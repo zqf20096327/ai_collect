@@ -1,12 +1,19 @@
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/banner-still.webp">
+  <img src="readme/banner.webp" alt="Bernardo, a hermit crab with a server for a shell, waves from a beach at sunset" width="100%">
+</picture>
+</p>
+
 <h1 align="center">OpenBSP API</h1>
 <p align="center">
   <strong>A single API, MCP, CLI or UI for WhatsApp, Instagram and TikTok</strong>
 </p>
 
 <p align="center">
-  <a href="https://unlicense.org/"><img src="https://img.shields.io/badge/license-Unlicense-blue.svg" alt="License: Unlicense"></a>&nbsp;
-  <a href="https://github.com/matiasbattocchia/open-bsp-api/stargazers"><img src="https://img.shields.io/github/stars/matiasbattocchia/open-bsp-api" alt="GitHub Stars"></a>&nbsp;
-  <a href="https://github.com/matiasbattocchia/open-bsp-api/commits/main"><img src="https://img.shields.io/github/last-commit/matiasbattocchia/open-bsp-api" alt="Last Commit"></a>&nbsp;
+  <a href="https://unlicense.org/"><img src="https://img.shields.io/badge/license-Unlicense-c26a3d.svg?labelColor=2a1230" alt="License: Unlicense"></a>&nbsp;
+  <a href="https://github.com/matiasbattocchia/open-bsp-api/stargazers"><img src="https://img.shields.io/github/stars/matiasbattocchia/open-bsp-api?style=flat&color=f8d338&labelColor=2a1230" alt="GitHub Stars"></a>&nbsp;
+  <a href="https://github.com/matiasbattocchia/open-bsp-api/commits/main"><img src="https://img.shields.io/github/last-commit/matiasbattocchia/open-bsp-api?color=c26a3d&labelColor=2a1230" alt="Last Commit"></a>&nbsp;
   <a href="https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5"><img src="https://img.shields.io/badge/Community-25D366?logo=whatsapp&logoColor=white" alt="Community"></a>&nbsp;
   <a href="https://www.instagram.com/openbsp"><img src="https://img.shields.io/badge/@openbsp-E4405F?logo=instagram&logoColor=white" alt="Instagram"></a>&nbsp;
   <a href="https://www.tiktok.com/@openbsp"><img src="https://img.shields.io/badge/@openbsp-000000?logo=tiktok&logoColor=white" alt="TikTok"></a>
@@ -84,6 +91,13 @@
 
 ## Quickstart
 
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/quickstart-still.webp">
+  <img src="readme/quickstart.webp" alt="Bernardo, a hermit crab with a server for a shell, rides a cable lift down into the sea" width="100%">
+</picture>
+</p>
+
 Sign up at [web.openbsp.dev](https://web.openbsp.dev), or
 [self-host it](#self-host-deployment), and connect an account in Integrations.
 Then work with it from any of these: they all share the same accounts and
@@ -97,13 +111,15 @@ Supabase key) and `api-key` (your secret key).
 
 The API is [PostgREST](https://postgrest.org) over the database, every table is
 an endpoint, so you can use plain REST or any
-[Supabase SDK](https://supabase.com/docs/reference) (JS, Python, Dart, …).
+[Supabase SDK](https://supabase.com/docs/reference) (JS, Python, Dart, …). The
+address before this one, `https://nheelwshzbgenpavwhcy.supabase.co`, keeps
+working.
 
 **1. Receive messages** — register a webhook; OpenBSP POSTs every new message to
 your URL:
 
 ```bash
-curl -X POST 'https://nheelwshzbgenpavwhcy.supabase.co/rest/v1/webhooks' \
+curl -X POST 'https://api.openbsp.dev/rest/v1/webhooks' \
   -H 'apikey: <PUBLISHABLE_KEY>' -H 'api-key: <API_KEY>' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -156,7 +172,7 @@ the webhook's `signing_secret`, read from its `decrypted_vault`
 **2. Send a message** — insert a row; OpenBSP dispatches it to WhatsApp:
 
 ```bash
-curl -X POST 'https://nheelwshzbgenpavwhcy.supabase.co/rest/v1/messages' \
+curl -X POST 'https://api.openbsp.dev/rest/v1/messages' \
   -H 'apikey: <PUBLISHABLE_KEY>' -H 'api-key: <API_KEY>' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -179,7 +195,7 @@ The same insert through the Supabase JS SDK:
 import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
-  "https://nheelwshzbgenpavwhcy.supabase.co",
+  "https://api.openbsp.dev",
   "<PUBLISHABLE_KEY>",
   { global: { headers: { "api-key": "<API_KEY>" } } },
 );
@@ -221,14 +237,14 @@ your posts, and reaches the whole OpenBSP API. The server's URL, over Streamable
 HTTP:
 
 ```
-https://nheelwshzbgenpavwhcy.supabase.co/functions/v1/mcp
+https://api.openbsp.dev/mcp
 ```
 
 In Claude Desktop or ChatGPT, add it as a custom connector. In Claude Code, run
 this and then authenticate from the `/mcp` panel:
 
 ```bash
-claude mcp add --transport http openbsp https://nheelwshzbgenpavwhcy.supabase.co/functions/v1/mcp
+claude mcp add --transport http openbsp https://api.openbsp.dev/mcp
 ```
 
 There are two ways to sign in:
@@ -248,7 +264,7 @@ example):
 {
   "mcpServers": {
     "openbsp": {
-      "url": "https://nheelwshzbgenpavwhcy.supabase.co/functions/v1/mcp",
+      "url": "https://api.openbsp.dev/mcp",
       "headers": {
         "api-key": "<API_KEY>"
       }
@@ -337,6 +353,13 @@ The official n8n community node package for OpenBSP.
 
 ## Description
 
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/description-still.webp">
+  <img src="readme/description.webp" alt="In an undersea hall, messages from WhatsApp, Instagram and TikTok land as rows of one table" width="100%">
+</picture>
+</p>
+
 OpenBSP is a multi-tenant platform that connects accounts on WhatsApp,
 Instagram, TikTok, Telegram and Slack. Everything that comes in and goes out is
 a row in a Postgres database, powered by Supabase: insert one to send a message
@@ -367,6 +390,13 @@ or publish a post, and read them all back when you need them.
   self-host, your own.
 
 ### AI agents
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/agents-still.webp">
+  <img src="readme/agents.webp" alt="An octopus with a headset answers eight chats at once" width="100%">
+</picture>
+</p>
 
 Create lightweight agents or connect to external, more advanced agents using
 different protocols like `chat-completions` and
@@ -401,6 +431,13 @@ Interpret and extract information from media and document files, including:
 - Other text-based documents (CSV, HTML, TXT, etc.)
 
 ## Hosted version
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/hosted-still.webp">
+  <img src="readme/hosted.webp" alt="A harbour town at night, on the back of a giant turtle" width="100%">
+</picture>
+</p>
 
 A managed instance is available at
 **[web.openbsp.dev](https://web.openbsp.dev)** — same codebase as this repo,
@@ -474,6 +511,13 @@ they are inaccessible in the meantime (Storage RLS denies reads for orgs you
 don't belong to).
 
 ## Self-host deployment
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/self-host-still.webp">
+  <img src="readme/self-host.webp" alt="Bernardo in front of a house of their own, which is a server" width="100%">
+</picture>
+</p>
 
 > [!NOTE]
 > **Deploy your own instance in under 15 minutes** — no local environment
@@ -629,6 +673,13 @@ where organization_id = '<organization id>'
 ```
 
 ## WhatsApp integration
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/whatsapp-still.webp">
+  <img src="readme/whatsapp.webp" alt="Bottles with messages reach the WhatsApp hut on the beach" width="100%">
+</picture>
+</p>
 
 To connect your OpenBSP project to the WhatsApp API, you'll need to setup a Meta
 App with the WhatsApp product and configure the following Edge Functions
@@ -887,6 +938,13 @@ insert into public.organizations_addresses (
 
 ## Instagram integration
 
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/instagram-still.webp">
+  <img src="readme/instagram.webp" alt="Parrots carry letters to the Instagram lighthouse" width="100%">
+</picture>
+</p>
+
 OpenBSP connects Instagram professional accounts: DMs arrive in the inbox;
 comments on the account's posts arrive in each post's publication and in the
 commenter's chat, where they are answered in public or, once, with a DM; and the
@@ -952,6 +1010,13 @@ Configure the Instagram app
 </details>
 
 ## App review
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/app-review-still.webp">
+  <img src="readme/app-review.webp" alt="Bernardo climbs a cliff" width="100%">
+</picture>
+</p>
 
 > [!NOTE]
 > You can skip this step if you're a direct developer who only builds for your
@@ -1109,6 +1174,13 @@ https://github.com/user-attachments/assets/f57c6280-2fb9-4e6a-ba56-68b1e8c0f456
 </details>
 
 ## TikTok integration
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/tiktok-still.webp">
+  <img src="readme/tiktok.webp" alt="Paper planes fly around the TikTok tower" width="100%">
+</picture>
+</p>
 
 OpenBSP connects TikTok accounts through two APIs of TikTok API for Business,
 each with an access of its own to apply for:
@@ -1318,6 +1390,13 @@ receive messages and comments.
 
 ## WhatsApp Web integration (unofficial API)
 
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/whatsapp-web-still.webp">
+  <img src="readme/whatsapp-web.webp" alt="Bernardo crosses a rope bridge over a dark gorge" width="100%">
+</picture>
+</p>
+
 If you don't want to go through Meta (app review, business verification, Cloud
 API pricing), OpenBSP also supports plain WhatsApp accounts over the **WhatsApp
 Web multidevice protocol** via a companion bridge service:
@@ -1376,6 +1455,13 @@ One bridge instance serves many organizations/numbers, but runs as a single
 replica by design (a WhatsApp session is one WebSocket).
 
 ## Telegram integration
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/telegram-still.webp">
+  <img src="readme/telegram.webp" alt="Bernardo flies through the night on a paper plane" width="100%">
+</picture>
+</p>
 
 OpenBSP connects Telegram **user accounts**, not bots, through a companion
 bridge service:
@@ -1480,6 +1566,13 @@ like any other service. What is particular to it:
 - **A text takes up to 4096 characters,** a file's caption 1024.
 
 ## Slack integration
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/slack-still.webp">
+  <img src="readme/slack.webp" alt="Tents on the beach at sunset" width="100%">
+</picture>
+</p>
 
 Slack is OpenBSP's first **intra-org** channel. It connects two ways, and a
 workspace may use either or both:
@@ -1724,6 +1817,13 @@ curl "https://<project-id>.supabase.co/rest/v1/" -H "apikey: <service_role_key>"
 
 ## Related open-source projects
 
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/projects-still.webp">
+  <img src="readme/projects.webp" alt="Bernardo climbs a red coral with a light on every branch" width="100%">
+</picture>
+</p>
+
 ### Official (Meta Cloud API)
 
 Connect through Meta's official WhatsApp Business Cloud API. Compliant with
@@ -1765,6 +1865,13 @@ in the second category are better fits.
 - [@rolox05](https://github.com/rolox05) — first UI, PoC and kickstart partner.
 
 ## Community
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="readme/community-still.webp">
+  <img src="readme/community.webp" alt="Bernardo waves from a hammock on a pier at dawn" width="100%">
+</picture>
+</p>
 
 Questions, ideas, or feedback? Join our
 [WhatsApp Community](https://chat.whatsapp.com/Ch6AwZizSDt5quzHodcYh5) or open

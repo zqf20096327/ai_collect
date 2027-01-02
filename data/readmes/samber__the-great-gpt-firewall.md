@@ -134,14 +134,14 @@ Disallow: /
 
 Please note that this blocklist is intended for informational purposes only. Despite the provoking project name, it's fine to disallow web crawling and protect content ownership. 
 
-## 2026-12 update
+## 2027-01 update
 
 
 ### Category: Press
 
 - Scanned: 66
-- ✅ Passing: 26 %
-- 🔐 Blocked: 74 %
+- ✅ Passing: 24 %
+- 🔐 Blocked: 76 %
 - ❓ Unknown: 0 %
 
 | Name | Country | Status |
@@ -203,7 +203,7 @@ Please note that this blocklist is intended for informational purposes only. Des
 | [Rzeczpospolita](https://www.rp.pl) | 🇵🇱 | ✅ |
 | [Dziennik Gazeta Prawna](https://www.gazetaprawna.pl) | 🇵🇱 | ✅ |
 | [Polityka](https://www.polityka.pl) | 🇵🇱 | 🔐 |
-| [Newsweek Polska](https://www.newsweek.pl) | 🇵🇱 | ✅ |
+| [Newsweek Polska](https://www.newsweek.pl) | 🇵🇱 | 🔐 |
 | [Gość Niedzielny](https://www.gosc.pl) | 🇵🇱 | ✅ |
 | [Sieci](https://www.sieciprawdy.pl) | 🇵🇱 | ✅ |
 | [Do Rzeczy](https://dorzeczy.pl) | 🇵🇱 | ✅ |
@@ -388,9 +388,9 @@ Please note that this blocklist is intended for informational purposes only. Des
 ### Category: Science
 
 - Scanned: 28
-- ✅ Passing: 64 %
+- ✅ Passing: 68 %
 - 🔐 Blocked: 29 %
-- ❓ Unknown: 7 %
+- ❓ Unknown: 4 %
 
 | Name | Country | Status |
 | ---- | ------- | ------ |
@@ -411,7 +411,7 @@ Please note that this blocklist is intended for informational purposes only. Des
 | [American Physical Society](https://www.aps.org) | 🇺🇸 | ✅ |
 | [Mendeley](https://www.mendeley.com) | 🇬🇧 | ✅ |
 | [Nature](https://www.nature.com) | 🇬🇧 | 🔐 |
-| [Taylor <RESULT> Francis](https://www.taylorandfrancis.com) | 🇬🇧 | ❓ |
+| [Taylor <RESULT> Francis](https://www.taylorandfrancis.com) | 🇬🇧 | ✅ |
 | [Oxford University Press](https://www.oup.com) | 🇬🇧 | ✅ |
 | [Cambridge University Press](https://www.cambridge.org) | 🇬🇧 | 🔐 |
 | [Royal Society of Chemistry](https://www.rsc.org) | 🇬🇧 | ✅ |

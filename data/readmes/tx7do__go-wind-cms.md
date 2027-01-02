@@ -13,6 +13,7 @@ One Go backend powering **Web**, **WeChat Mini Program**, and **Flutter App** â€
 [![React](https://img.shields.io/badge/React-19.x-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
 [![Kratos](https://img.shields.io/badge/Kratos-2.9-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go-kratos.dev/)
+[![codecov](https://img.shields.io/codecov/c/github/tx7do/go-wind-cms?style=flat-square&logo=codecov)](https://codecov.io/gh/tx7do/go-wind-cms)
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-cms?style=flat-square)](https://github.com/tx7do/go-wind-cms/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
 
@@ -185,7 +186,7 @@ make test      # Run tests
 | Content Experiments | A/B random splits and audience targeting (locale/device/login/params) with conversion tracking |
 | Review Workflow | Submit â†’ approve/reject with author notifications (inbox + email) & role-gated API permissions |
 | Content Modeling | Visual custom models (text, number, rich text, image, file, relations) |
-| Core CMS | Posts, categories, tags, comments, multi-site, native i18n, redirects (nginx map export), form submissions |
+| Core CMS | Posts, categories, tags, comments, multi-site, native i18n (14 languages + RTL `ar-SA` across all 5 frontends), redirects (nginx map export), form submissions |
 | Headless & GraphQL API | RESTful OpenAPI + read-only GraphQL endpoint (`:6702`) + HMAC-signed async Webhooks |
 
 ### Security, Multi-tenancy & Operations

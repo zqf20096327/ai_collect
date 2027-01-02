@@ -21,6 +21,7 @@ There is a separate Github Repository for each machine learning algorithm. Thus,
 - [Principal Component Analysis Repo](https://github.com/gavinkhung/pca)
 - [K Means Repo](https://github.com/gavinkhung/k-means-clustering/)
 - [Gradient Descent Repo](https://github.com/gavinkhung/gradient-descent)
+- [Optimizers Repo](https://github.com/gavinkhung/optimizers)
 
 ## Jupyter Book Info
 

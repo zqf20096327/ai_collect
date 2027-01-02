@@ -1,6 +1,6 @@
 <!-- mcp-name: io.github.mifsopo1/mifblender -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.8/assets/readme/banner.jpg" alt="MifBlender: your AI assistant, working inside a running Blender. Every call checked and read back; every change one undo step. Beside it, a floating island rendered in Blender." width="100%">
+  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.9/assets/readme/banner.jpg" alt="MifBlender: your AI assistant, working inside a running Blender. Every call checked and read back; every change one undo step. Beside it, a floating island rendered in Blender." width="100%">
 </p>
 
 <p align="center">
@@ -8,7 +8,7 @@
   <img alt="Blender 3.6 to 5.3" src="https://img.shields.io/badge/Blender-3.6%20to%205.3-7C4DEB?style=flat-square&labelColor=1a1038">
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.mifsopo1/mifblender"><img alt="Listed on the MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-listed-7C4DEB?style=flat-square&labelColor=1a1038"></a>
   <img alt="Free" src="https://img.shields.io/badge/price-free-7C4DEB?style=flat-square&labelColor=1a1038">
-  <img alt="765 tools" src="https://img.shields.io/badge/tools-765-7C4DEB?style=flat-square&labelColor=1a1038">
+  <img alt="769 tools" src="https://img.shields.io/badge/tools-769-7C4DEB?style=flat-square&labelColor=1a1038">
   <img alt="Tested on Windows" src="https://img.shields.io/badge/tested%20on-Windows-7C4DEB?style=flat-square&labelColor=1a1038">
   <a href="#linux"><img alt="Tested on Linux, headless" src="https://img.shields.io/badge/tested%20on-Linux%20(headless)-7C4DEB?style=flat-square&labelColor=1a1038"></a>
   <img alt="macOS: contributor-tested" src="https://img.shields.io/badge/macOS-contributor%20tested-7C4DEB?style=flat-square&labelColor=1a1038">
@@ -37,19 +37,19 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.8/assets/readme/station_tunnel.jpg" alt="A subway station rendered in Blender: a train with MIFBLENDER on its destination sign arriving at the platform, the wall reading MifBlender Station" width="100%">
+  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.9/assets/readme/station_tunnel.jpg" alt="A subway station rendered in Blender: a train with MIFBLENDER on its destination sign arriving at the platform, the wall reading MifBlender Station" width="100%">
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.8/assets/readme/station_interior.jpg" alt="Inside the subway car: rows of moulded single seats, grab handles and the station visible through the windows" width="100%">
+  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.9/assets/readme/station_interior.jpg" alt="Inside the subway car: rows of moulded single seats, grab handles and the station visible through the windows" width="100%">
 </p>
 <p align="center"><sub>A subway station and train built through MifBlender, rendered in Blender's EEVEE. <a href="https://github.com/mifsopo1/MifBlender/blob/main/GALLERY.md">More in the gallery.</a></sub></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.8/assets/readme/pangoliath_before_after.jpg" alt="Pangoliath, a jam monster, before and after a game-ready remake from the same camera: on the left the 248,728-triangle jam mesh of 1,660 separate shells in wireframe and shaded, on the right a 34,000-triangle single shell with its detail baked into maps, shaded and in wireframe" width="100%">
+  <img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.9/assets/readme/pangoliath_before_after.jpg" alt="Pangoliath, a jam monster, before and after a game-ready remake from the same camera: on the left the 248,728-triangle jam mesh of 1,660 separate shells in wireframe and shaded, on the right a 34,000-triangle single shell with its detail baked into maps, shaded and in wireframe" width="100%">
 </p>
 <p align="center"><sub>A game jam monster made game-ready through MifBlender: 248,728 triangles in 1,660 shells down to 34,000 in one, with the detail baked into its maps.</sub></p>
 
-**MifBlender lets your AI assistant work inside a running Blender**, through 765 typed, checked tools. Free for any use,
+**MifBlender lets your AI assistant work inside a running Blender**, through 769 typed, checked tools. Free for any use,
 including commercial work. No account. Everything runs on your computer.
 
 Working in Unreal Engine too? [MifBridge](https://mifshowcase.store/mifbridge?ref=mifblender-readme), its paid sibling,
@@ -64,9 +64,10 @@ uvx mifblender-mcp setup
 ```
 
 Or `pip install mifblender-mcp`, then `mifblender-mcp setup`. It finds your Blender installs and AI apps, shows its plan and
-asks first, then installs and enables the add-on and connects the apps you pick.
+asks first, then installs and enables the add-on and connects the apps you pick. It asks once for a **work folder**, where
+your AI may save files; Enter takes `MifBlender` in your Documents.
 
-<p align="center"><img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.8/assets/readme/step_setup.png" alt="A Windows command prompt running uvx mifblender-mcp setup: it lists the Blender install it found, asks which to use, shows the plan (four AI apps and Blender 5.2), asks to continue, then reports the add-on 1.5.0 enabled and verified and each app connected" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.9/assets/readme/step_setup.png" alt="A Windows command prompt running uvx mifblender-mcp setup: it lists the Blender install it found, asks which to use, shows the plan (four AI apps and Blender 5.2), asks to continue, then reports the add-on 1.5.0 enabled and verified and each app connected" width="100%"></p>
 
 ### Or: let your AI install it
 
@@ -79,16 +80,19 @@ Install and connect MifBlender for me, and show me the output of each step.
 2. Run: uvx mifblender-mcp setup --json
    It changes nothing. It lists my AI apps under "clients", and my Blender installs
    under "blenders" or "candidates". Ask me which Blender and which apps to use. If no
-   Blender is listed, ask me for the path to its executable.
+   Blender is listed, ask me for the path to its executable. "workFolder" is where you
+   may save files later: tell me the folder it names and ask if I want another one.
 3. Ask me to save my work and close Blender. Don't close it yourself.
 4. Run setup with my answers, for example:
    uvx mifblender-mcp setup --blender 5.2 --clients claude-code,cursor --yes
+   (add --work-folder "<folder>" if I named one)
 5. Run: uvx mifblender-mcp setup --check --blender 5.2 (with my Blender version).
    It should say "enabled True" and "matches this package: True".
 Then tell me to quit and reopen my AI app, open Blender, and ask you to call bl_status.
 ```
 
-`--yes` skips setup's own questions, which an AI app can't answer, so the prompt has the AI ask you first.
+`--yes` skips setup's own questions, which an AI app can't answer, so the prompt has the AI ask you first. Without
+`--work-folder` it then uses the suggested work folder and names it.
 
 ### After setup
 
@@ -106,10 +110,10 @@ Blender connector.
   `~/Applications` and Steam; elsewhere, use `uvx mifblender-mcp setup --blender /path/to/Blender.app`. For GIF and WebP
   previews, `brew install ffmpeg`.
 - **Linux:** `setup` finds Blender from your distribution's package, Snap, Steam, a tarball or Flatpak. Packaging MifBlender for
-  a distribution: see [PACKAGING.md](https://github.com/mifsopo1/MifBlender/blob/v1.5.8/PACKAGING.md).
+  a distribution: see [PACKAGING.md](https://github.com/mifsopo1/MifBlender/blob/v1.5.9/PACKAGING.md).
 - **A server or CI machine, no window:** `mifblender-mcp serve-headless` starts Blender in the background with the add-on and
   stays until you stop it; see [below](#blender-without-a-window).
-- **By hand:** download `MifBlender-1.5.8.zip` from the [latest release](https://github.com/mifsopo1/MifBlender/releases/latest)
+- **By hand:** download `MifBlender-1.5.9.zip` from the [latest release](https://github.com/mifsopo1/MifBlender/releases/latest)
   (leave it zipped). In Blender: **Edit > Preferences > Add-ons**, the **⌄** menu, **Install from Disk...**, pick the zip and
   tick **MifBlender**. Press **N** in the 3D viewport; the **MifBridge** tab says **Listening** with the port. Then connect
   your AI app with `uvx mifblender-mcp setup --no-addon`, or as below.
@@ -129,7 +133,8 @@ Both keep MifBlender in an environment of its own, so your distribution's Python
   `/usr/local`, your home folder, `~/Downloads`, `~/Applications` and `~/.local/share`. Elsewhere, give it the path:
   `uvx mifblender-mcp setup --blender ~/apps/blender-5.2/blender`.
 - **Where the add-on lands:** `~/.config/blender/<version>/scripts/addons/MifBlender`; a Flatpak Blender keeps its own under
-  `~/.var/app/org.blender.Blender/`. Flatpak and Snap have been tested with simulated installs only.
+  `~/.var/app/org.blender.Blender/`. Setup has granted the token folder to a real Flatpak install;
+  the start inside the sandbox is not tested yet.
 - **No screen (a server, CI):** see [Blender without a window](#blender-without-a-window). A bare Ubuntu needs a few libraries
   for any Blender: `libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libice6`.
 - `setup` stops while any Blender is running on the machine, because one that closes later would save its preferences over the
@@ -170,7 +175,7 @@ needs [uv](https://docs.astral.sh/uv/). Inside Claude Code:
 /plugin install mifblender@mifblender
 ```
 
-The plugin does not install the Blender add-on: with Blender closed, run `uvx mifblender-mcp==1.5.8 setup --no-clients`,
+The plugin does not install the Blender add-on: with Blender closed, run `uvx mifblender-mcp==1.5.9 setup --no-clients`,
 then quit Claude Code fully and start it again. If you already connected Claude Code with `setup` or `claude mcp add`, run
 `claude mcp remove --scope user mifblender` so the tools are not listed twice.
 
@@ -199,7 +204,7 @@ The entry holds no token: the server reads it from `~/.mifbridge/blender_token`,
 
 ## What it does
 
-<p align="center"><img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.8/assets/readme/cards_checks.png" alt="How it checks its work: 1, checked before it runs. 2, read back after it runs. 3, one call, one undo step. 4, looks at the result." width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mifsopo1/MifBlender/v1.5.9/assets/readme/cards_checks.png" alt="How it checks its work: 1, checked before it runs. 2, read back after it runs. 3, one call, one undo step. 4, looks at the result." width="100%"></p>
 
 - **Checked before it runs.** Unknown keys and bad values are refused with the reason.
 - **Read back after it runs.** Each tool answers with what it reads from the scene, so a miss shows.
@@ -208,7 +213,7 @@ The entry holds no token: the server reads it from `~/.mifbridge/blender_token`,
 
 Modeling, materials and UVs, rigging and animation, simulation, rendering and compositing, and mesh quality checks. A lean
 default loads only `find_tools`, `mif_call` and `run_python` and finds the rest on demand; set `MIF_TOOL_PACKS=blender` to
-load all 765 tools, or name the packs you want (there are 33).
+load all 769 tools, or name the packs you want (there are 33).
 
 ## Settings and safety
 
@@ -224,8 +229,10 @@ Set these in the client's `env` block when you need them:
 
 - Everything stays on your computer. The add-on listens on `127.0.0.1` only, and `setup` generates a private token that links
   it to your AI apps. Neither makes any network call of its own.
-- **Files are saved only where you allow it:** the open .blend's folder, the temp folder, and the folders you add with
-  `uvx mifblender-mcp setup --work-folder <folder>`. Ask for `bl_status` to see them.
+- **Files are saved only where you allow it:** the open .blend's folder, the temp folder, and the work folder you chose at
+  setup. Asked for another place, the assistant saves in the work folder and says so. Change it with
+  `uvx mifblender-mcp setup --work-folder <folder>`; earlier folders stay allowed until you take them out of
+  `~/.mifbridge/write_roots.json`. System, start-up and hidden folders and whole drives cannot be chosen.
 - **`run_python` is on by default and runs any Python inside Blender.** Untick **Allow run_python** in the add-on's preferences
   to limit the assistant to the typed tools.
 - The `bl_gen_*` tools are generative: they send a prompt to a ComfyUI you run yourself, and do nothing without one. Every other
@@ -236,14 +243,14 @@ Set these in the client's `env` block when you need them:
   most once per kind in a session and never beside an error. Set `MIF_HINTS=off`, or untick **Mention MifBridge where it does
   the next step** in the add-on's preferences, to switch it off.
 
-**Platforms:** MifBlender runs on Windows, Linux and macOS, on Blender 3.6 to 5.3. For 1.5.8 we ran the full test suites on Linux
-with a virtual screen, and the suites of the files that changed on Windows. macOS has been tried by a contributor, not by us.
+**Platforms:** MifBlender runs on Windows, Linux and macOS, on Blender 3.6 to 5.3. For 1.5.9 we ran the full test suites on Linux
+with a virtual screen. Windows was last tested with 1.5.8. macOS has been tried by a contributor, not by us.
 
 **Tested on:**
 
 | System | Blender | mcp | What ran, and who ran it |
 |---|---|---|---|
-| Linux (Ubuntu), a virtual screen, no graphics card | 3.6.23, 4.2.23, 5.0.1, 5.2.1, 5.3.0 | 1.x | The full test suites, by us (1.5.8). One check is red, on 5.2.1: the smoke flipbook touches the edge of its last cell |
+| Linux (Ubuntu), a virtual screen, no graphics card | 3.6.23, 4.2.23, 5.0.1, 5.2.1, 5.3.0 | 1.x | The full test suites, by us (1.5.9): 625 passed on each, 3 skipped, none failed |
 | Windows | 3.6.23, 4.2.17, 4.4.0, 5.0.1, 5.2.1, 5.3.0 | 1.x | Every op called once and its answers compared between the builds, by us (1.5.8) |
 | Windows | 5.2.1 | 1.x | The suites of the files that changed, and a live check of the installed package, by us (1.5.8) |
 | Windows | 3.6.23, 4.2.17, 4.4.0, 5.0.1, 5.2.1, 5.3.0 | 1.x | The full test suites, by us (1.5.7) |
@@ -254,8 +261,8 @@ with a virtual screen, and the suites of the files that changed on Windows. macO
 
 The full suites have not been run on macOS. No Linux desktop with a real graphics card has been tested by us.
 
-Blender on `PATH`, from a tarball and from Steam's folder has been found on a real Linux machine; Snap and Flatpak only in
-simulated installs. The package runs with `mcp` 1.25 and later, 2.x included.
+Blender on `PATH`, from a tarball, from Steam's folder and from Flathub has been found on a real Linux machine, and the Snap
+package unpacked by hand. Starting the Flatpak in its sandbox, and a Snap installed by snapd, are not tested yet. The package runs with `mcp` 1.25 and later, 2.x included.
 
 **Known Blender bug, every tested version:** a rigid body left at its default `deform` mesh source that also has a collision or
 particle modifier can crash Blender on the next frame change. MifBlender's own tools hold it off; code you run with `run_python`
@@ -275,7 +282,7 @@ want to share it.
 
 **Free, source available.** The add-on is MIT. The server is free for any use, including commercial work, and you may share it
 unchanged through the channels its license names; you may not sell it or publish changed copies. It is not an open source
-license. See [LICENSE.txt](https://github.com/mifsopo1/MifBlender/blob/v1.5.8/LICENSE.txt).
+license. See [LICENSE.txt](https://github.com/mifsopo1/MifBlender/blob/v1.5.9/LICENSE.txt).
 
 MifBlender is the Blender half of [MifBridge](https://mifshowcase.store/mifbridge?ref=mifblender-readme), a paid product that adds Unreal Engine 5.3 to
 5.8 and the tools that move models between the two. MifBlender stands on its own and needs neither. Questions and bug reports:

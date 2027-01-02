@@ -271,6 +271,5 @@ SemiReward's implementation is mainly based on the following codebases. We grate
 For adding new features, looking for helps, or reporting bugs associated with `SemiReward`, please open a [GitHub issue](https://github.com/Westlake-AI/SemiReward/issues) and [pull request](https://github.com/Westlake-AI/SemiReward/pulls) with the tag "new features" or "help wanted". Feel free to contact us through email if you have any questions.
 
 - Siyuan Li (lisiyuan@westlake.edu.cn), Westlake University & Zhejiang University
-- Weiyang Jin (wayneyjin@gmail.com), Westlake University & Beijing Jiaotong University
 
 <p align="right">(<a href="#top">back to top</a>)</p>

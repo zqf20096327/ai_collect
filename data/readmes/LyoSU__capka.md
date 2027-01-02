@@ -108,7 +108,8 @@ Admins get one place to manage the instance:
 
 Each chat, or each project for chats inside one, gets its own sandbox and file
 storage, so team members can work on separate tasks without sharing one messy
-workspace.
+workspace. Files nobody uses for 100 days are deleted (`WORKSPACE_TTL_MS`); opening
+the chat is enough to keep them.
 
 ## How It Runs
 
@@ -154,9 +155,9 @@ curl -fsSL https://raw.githubusercontent.com/LyoSU/capka/master/install.sh | DOM
 ```
 
 Already cloned the repo? Run `./scripts/up.sh` (or `DOMAIN=… ./scripts/up.sh`).
-To upgrade, run `sudo ./scripts/backup.sh && sudo ./scripts/update.sh` in the
-install directory ([`docs/UPGRADE.md`](docs/UPGRADE.md)). Re-running the installer
-also upgrades, but to the newest tag of any major, a prerelease included.
+To upgrade, run `sudo ./scripts/update.sh` in the install directory: it backs the
+database up first ([`docs/UPGRADE.md`](docs/UPGRADE.md)). Re-running the installer also
+upgrades, but to the newest tag of any major, a prerelease included.
 Re-running `up.sh` keeps the installed version and reprints the address.
 
 Running on a server that already hosts other sites? The installer notices an
@@ -173,7 +174,9 @@ Linux with Docker, on `x86_64` or `arm64`.
 | Minimum | 1-2 vCPU | 2 GB | 20 GB |
 | Recommended | 2 vCPU | 4 GB | 40 GB |
 
-Use more RAM for concurrent users, large document jobs, or gVisor. The installer
+Use more RAM for concurrent users, large document jobs, or gVisor: the server runs as
+many sandboxes at once as fit in three quarters of its memory (`MAX_SESSIONS_TOTAL`
+sets another number). The installer
 checks memory and disk up front and refuses a box that's clearly too small (the
 sandbox image alone unpacks to ~7.5 GB).
 
@@ -217,18 +220,22 @@ turns on folder access (off by default, optionally limited to the roots in
 `SANDBOX_MOUNT_ALLOW`). The controller reaches Docker through `socket-proxy`, not the
 raw Docker socket.
 
-Sandbox internet access is controlled in **Settings -> Security -> Network**
-("Let code reach the internet"). When enabled, Capka blocks private ranges and
-cloud metadata endpoints.
+By default sandboxes reach only PyPI and npm. An admin can turn internet access off
+or fully on in **Administration -> Security -> Network** ("Internet access for code").
+With full access, Capka blocks private ranges and cloud metadata endpoints.
 
 For untrusted or multi-tenant use, read [`SECURITY.md`](SECURITY.md). Turn on
 gVisor for kernel-level sandbox isolation:
 
 ```bash
 sudo sh scripts/install-gvisor.sh   # installs runsc, enables userns-remap
-# restart Docker, then set in .env:
+# restart Docker; to require gVisor, also set in .env:
 SANDBOX_RUNTIME=runsc
 ```
+
+With `SANDBOX_RUNTIME` blank, Capka uses gVisor by itself when the host has it and a
+test sandbox starts under it, and logs why when it does not. `runsc` makes it a
+requirement: without gVisor the controller does not boot. `runc` keeps it off.
 
 On a host that already runs Capka, back up first ([Backup &
 restore](docs/DEPLOY.md#backup--restore)): with `userns-remap` on, Docker keeps
@@ -237,10 +244,10 @@ seems to vanish and Capka comes back as a fresh install, and files under `./data
 keep owners the remapped containers may not be allowed to write. Restore the
 backup after the switch.
 
-The default `runc` is the right answer while you know who runs code; gVisor is
+Plain `runc` is the right answer while you know who runs code; gVisor is
 the answer when you don't. It is a trade, not a free upgrade — a root install on
 the host, slower syscall-heavy work, and a share of the sandbox's PID budget:
-[what gVisor costs](SECURITY.md#isolation-runtime-runc-by-default-gvisor-opt-in).
+[what gVisor costs](SECURITY.md#isolation-runtime-runc-or-gvisor).
 
 For the strongest boundary, also run Docker rootless (a container escape then
 lands unprivileged); it needs one extra `DOCKER_SOCKET` setting —

@@ -1,10 +1,10 @@
-<a name="top"></a>![AI Skill Tree | AI learning resources by skill and difficulty](assets/library-2.png)
+<a name="top"></a>![AI Skill Tree | AI learning resources by skill and difficulty](assets/library-76767-2.png)
 
 **[Explore the interactive skill tree at aiskilltree.xyz](https://aiskilltree.xyz)**
 
 AI Skill Tree is a free learning roadmap for AI. Browse tutorials, courses, research papers and GitHub projects by skill, from prompt engineering and local LLMs to AI agents and video generation.
 
-**17 topics · 76 skills · 49,968 resources**
+**17 topics · 76 skills · 76,767 resources**
 
 [Start here](#start-here) · [Pick a project](#pick-a-project) · [All topics](#browse-topics) · [Suggest a link](CONTRIBUTING.md#suggest-a-link) · [Report a problem](CONTRIBUTING.md#fix-a-listing)
 

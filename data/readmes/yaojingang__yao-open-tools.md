@@ -36,6 +36,7 @@ Yao 的开源小工具集合，面向本地优先的 AI 编码、开发者效率
 | [vidbrief](tools/vidbrief/README.md) | Python CLI/TUI | `vb` | 视频下载、字幕或音频转写、Transcript 整理和 AI 报告生成。 |
 | [mem](tools/mem/README.md) | Python CLI/TUI | `mem` | 本机内存、GPU、软件活跃度和进程明细诊断。 |
 | [Scai](tools/yao-scai-cli/README.md) | Python CLI/TUI | `scai` | AI-native 磁盘空间扫描与清理建议工具，用于找大文件、分析风险和生成释放空间方案。 |
+| [VoicePaste Yao](tools/voicepaste-yao/README.md) | macOS · Rust / React | 右侧 Option | 本地中英语音听写，支持流式预览、分组词库、自动学习和实时纠错。 |
 
 ## 工具说明
 
@@ -296,6 +297,7 @@ yao-open-tools/
     vidbrief/
     mem/
     yao-scai-cli/
+    voicepaste-yao/
 ```
 
 每个工具目录通常包含：

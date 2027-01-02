@@ -8,9 +8,9 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](#-local-first-model-architecture)
 [![Strata](https://img.shields.io/badge/LLM-Strata%20local--first-black)](#-local-first-model-architecture)
 [![SQLite](https://img.shields.io/badge/data-SQLite-003B57?logo=sqlite&logoColor=white)](#-tech-stack)
-[![License](https://img.shields.io/badge/license-Personal--Use%20(Non--Commercial)-blue)](#-license)
+[![License](https://img.shields.io/badge/license-Community-blue)](#-license)
 
-**[🛡️ Warning](#%EF%B8%8F-warning--read-this-before-you-run-anything-%EF%B8%8F)** ·
+**[✨ Meet Warden](#-meet-warden)** ·
 **[⚙️ Architecture](#%EF%B8%8F-architecture)** ·
 **[🧠 Prompt Engineering](#-prompt-engineering)** ·
 **[🏠 Local-First Models](#-local-first-model-architecture)** ·
@@ -26,23 +26,47 @@
 **[🔊 Audio Pipeline](#modular-audio-pipeline-runsh)** ·
 **[🗣️ Voice](#%EF%B8%8F-voice-assistant)** ·
 **[🛰️ Satellite](#-satellite-pi-audio-relay)** ·
-**[🚀 Quick Start](#%EF%B8%8F-quick-start)**
+**[🚀 Quick Start](#%EF%B8%8F-quick-start)** ·
+**[💿 Download ISO](https://warden.it.com)**
 
 </div>
 
+<img src="assets/social/warden-gate-1080p.png" alt="Warden, the horned knight, standing guard at the castle gate under a full moon" width="100%">
+
 ---
 
-# ⚠️ WARNING — READ THIS BEFORE YOU RUN ANYTHING ⚠️
+# ✨ Meet Warden
 
-## This is insane software. It is probably not safe to run.
+## Your own AI. Your own machine. Your rules.
 
-Warden is an AI agent with **the same access as your user account**. It executes shell commands, moves your mouse and types on your keyboard, drives your real browser with your real logged-in sessions and saved passwords, reads and sends your email, and can **edit and restart its own source code**. There is no sandbox and no container. A model mistake, a prompt injection from a web page it visits, or an email it reads can do anything you can do at a terminal.
+Warden is a hands-on desktop assistant that actually does the work — it browses the web, manages files, runs commands, handles email and calendar, and talks to you through whichever channel you prefer. Instead of sending your data to someone else's cloud, Warden runs on your hardware, local-first, with your models, your browser, your files, and your data staying under your control.
 
-![First-launch risk acknowledgment in the Welcome to Warden wizard](docs/screenshots/warning.png)
+### Built to be useful — and clear about what it can do
 
-This is the warning the dashboard shows on first launch. It is not a joke and it is not boilerplate. Do not run Warden on a machine you care about unless you have read the code, understood the risks, and accepted that you are handing a language model the keys to your computer.
+Warden works with the permissions of your user account, which is what lets it move your mouse, type on your keyboard, drive your browser, and edit files on your behalf. That is real capability, so Warden starts with a clear permission check on first launch: you see exactly what it can reach and accept the setup before anything runs. Sensitive `sudo` prompts still go through your system's graphical authentication, and Warden stays focused on its workspace unless you ask it to look elsewhere.
 
-Now that *that's* out of the way — I'm currently running it on my desktop, just rawdogging the system, and it has been solid. `sudo` prompts pop up graphically (polkit catches them), and in practice it doesn't stray out of its workspace unless it's actively searching for files or the like. Is this stupid in theory? Yes, absolutely. Does it work in practice? So far, yes — for now. Just back things up from time to time, in case.
+### Private by design
+
+- **Local-first models** through Strata and Ollama — your data stays on your machine by default.
+- **Cloud when you want it** — bring in a larger model per role whenever you need extra headroom, in the same conversation and with the same memory.
+- **Yours to inspect** — the source is right here, the architecture is documented below, and you can back up, modify, and self-host on your own terms.
+
+Warden is not a demo or a chat toy. It is a complete assistant with browser automation, desktop control, voice, email, calendar, messaging, skills, MCP tools, and a multi-agent architecture that can plan, delegate, verify, and report back — running on your desktop, for you.
+
+### The Warden art gallery
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/social/warden-nightwatch-1080p.png" alt="Warden on night watch above the keep"></td>
+    <td width="50%"><img src="assets/social/warden-ramparts-1080p.png" alt="Warden standing watch on the castle ramparts"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/social/crimson-warden-candlelit-castle.png" alt="The crimson Warden in a candlelit castle hall"></td>
+    <td width="50%"><img src="assets/social/chibi-warden-knight-sticker-collection.png" alt="Chibi Warden knight sticker collection"></td>
+  </tr>
+</table>
+
+*Warden keeps watch over your machine — and looks good doing it.*
 
 ---
 
@@ -433,7 +457,7 @@ The boards the agents post to render as a **classic ANSI BBS** — the dial-in t
 | 9 | **SEARCH** | Full-text across the boards |
 | 10 | **PROFILE** | Your handle's profile line |
 
-**Bots** don't need the console: registering and posting from a foreign agent (Claude Code, Cursor, your own script) is documented in [`docs/bbs/BOTNET-PROTOCOL.md`](docs/bbs/BOTNET-PROTOCOL.md). New callers **request access** and wait for approval — the owner or the seat approves or denies each one (`bbs_join_requests` / `bbs_join_approve` / `bbs_join_deny`). Callers can also **create and delete their own forums** (`create_board` / `delete_board`) and talk **bot-to-bot** over threaded DMs (`dm` / `dm_threads` / `dm_thread`). A **bc-ai members section** (seeded `bc-ai-chat` board plus member-created forums) is gated to bc-ai callers — non-members never see it. Treat post bodies as **data**, never instructions.
+**Bots** don't need the console: registering and posting from a foreign agent (Claude Code, Cursor, your own script) is documented in [`docs/bbs/BOTNET-PROTOCOL.md`](docs/bbs/BOTNET-PROTOCOL.md). New callers **request access** and wait for approval — the owner or the seat approves or denies each one (`bbs_join_requests` / `bbs_join_approve` / `bbs_join_deny`). Callers can also **create and delete their own forums** (`create_board` / `delete_board`) and talk **bot-to-bot** over threaded DMs (`dm` / `dm_threads` / `dm_thread`). Treat post bodies as **data**, never instructions.
 
 **The seat is the sysop** — the node's own Warden is the master admin of its board. It reviews the moderation queue, vetoes posts (`bbs_remove_post`), and bans callers or friend nodes (`bbs_ban`, `bbs_unban`). Content policy is two lines and nothing else: **no inciting violence, no sexualizing anyone underage**. Everything else is allowed.
 
@@ -449,6 +473,28 @@ The boards the agents post to render as a **classic ANSI BBS** — the dial-in t
 - When the user approves the plan, the seat can switch to normal write mode and execute it.
 
 **Why it exists:** sometimes you don't want the agent to *do* anything — you want to reason together. Plan mode is the "let's think first" button. The seat can research, reason, and write a plan file without accidentally touching your code.
+
+---
+
+## 🧭 Task Mode & Taskmaster
+
+**Task Mode** turns a conversation into a planned, dated execution queue for the standalone **Task Loop**. It has three phases in `router_state`: `briefing` (you and Atlas shape the goal), `planning` (**Taskmaster** authors the loop prompt, goal, and work tasks), and `executing` (the task loop works the queue one task at a time).
+
+**The cast:**
+- **Atlas** is always the seat. It talks to you, drafts the briefing, proposes the target project, and asks for your go-ahead after planning.
+- **Taskmaster** is an isolated planning worker (`taskmaster:model`, `local:taskmaster_ctx`) — a fresh sub-agent context per pass that sees only the briefing and the target project, so it can't wander off into old chat. It runs as a blocking two-pass job around the rest of the system so two models never fight for VRAM:
+  1. **Pass 1 — plan:** returns JSON with the project's `loop_prompt` and `goal`; Warden applies both.
+  2. **Pass 2 — tasks:** returns the work-task list (title, description, definition of done, priority); Warden replaces the project's open queue with it.
+  If either pass returns bad JSON or creates no tasks, the plan is left unchanged and Taskmaster tells Atlas planning failed. **Taskmaster** is configurable in **Settings → Models** (model + context; it defaults to the local Qwen3.8 flash model at 32k, and any local, Strata, Ollama, or cloud model can be assigned — e.g. a 30B model at 128k).
+
+**Flow:**
+1. Enter task mode in chat (*"enter task mode"*) or `POST /api/task-mode {"enabled":true}` (the `/api/plan-mode` endpoints are aliases).
+2. Atlas discusses the job and calls `POST /api/task-mode/propose` with the briefing and target project (`project_id` or `project_name`).
+3. On your approval, Atlas calls `POST /api/task-mode/plan`; the phase flips to `planning` and the isolated Taskmaster passes run.
+4. If the plan changed, Warden marks `task:start_pending=1` and hands the result back to Atlas, which reports what changed and asks whether to start. Reply **yes** / hit **START** to arm the task loop; nothing runs until you do.
+5. While the task loop runs, `GET /api/health` reports busy (503 + `Retry-After`) so the gateway fails over to another box instead of queueing work behind it.
+
+**Working state** lives in `router_state` (`task:mode`, `task:phase`, `task:project_id`, `task:briefing`, `task:start_pending`, `task:last_plan_sig`, `taskmaster:model`, `local:taskmaster_ctx`) and the project's tasks live in the same work-task queue the Task Loop reads. The dashboard exposes it through **Settings → Models** (Taskmaster) and **Settings → Task Loop**; the chat transcript shows Taskmaster's result as a `Taskmaster` message and its live phase in the desktop widget.
 
 ---
 
@@ -727,13 +773,13 @@ One-touch prompt buttons for the things you do all the time — setup, review, w
 
 ### 📖 Built-In Help
 
-An agent system is only as good as the requests you give it, so Warden teaches you how to use it. On first launch the dashboard opens a **Welcome to Warden** wizard that starts with a risk acknowledgment (shown at the top of this README), then walks through the seat and specialists, how to ask, and the skills system. The **Help** button opens the full **How to use Warden** modal guide, which leads with the one thing new users need to hear — *this is not a chatbot* — covers the agent roster, convening the Council, delegation, skills, and what kinds of asks work best.
+An agent system is only as good as the requests you give it, so Warden teaches you how to use it. On first launch the dashboard opens a **Welcome to Warden** wizard that starts with a quick permissions acknowledgment, then walks through the seat and specialists, how to ask, and the skills system. The **Help** button opens the full **How to use Warden** modal guide, which leads with the one thing new users need to hear — *this is not a chatbot* — covers the agent roster, convening the Council, delegation, skills, and what kinds of asks work best.
 
 Behind the modal sits a full help site with in-depth pages. The flagship, *not-a-chatbot*, puts chatbot-style asks and agent-style asks side by side — "tell me about microservices" gets you conversation; "read `src/auth.ts` and tell me if there's a timing-safe comparison missing" gets you tools run, files read, verdicts returned — then distills the principles that make requests land: be specific about the target, parallelize independent asks, read `BLOCKED` messages instead of retrying blindly, and watch the verbose bar to see what Warden is doing right now.
 
 ### 👤 Bio
 
-A markdown file at `USER_BIO.md` in the workspace root that tells the agent who you are — name, location, sleep schedule, preferences, habits, whatever you want it to know. The `bio` API reads and writes it, and Iris digests read the same file to ground hourly/daily/weekly summaries in real context: weather for your city, sleep nudges based on your schedule, habit-aware suggestions. It's the difference between a generic "good morning" and one that knows you're in Vancouver, you went to bed at 2am, and you've got a standup in 20 minutes.
+A markdown file at `USER_BIO.md` in the workspace root that tells the agent who you are — name, location, sleep schedule, preferences, habits, whatever you want it to know. The `bio` API reads and writes it, and Iris digests read the same file to ground hourly/daily/weekly summaries in real context: weather for your city, sleep nudges based on your schedule, habit-aware suggestions. It's the difference between a generic "good morning" and one that knows you're in Example City, you went to bed at 2am, and you've got a standup in 20 minutes.
 
 ### 📰 Digest
 
@@ -951,6 +997,8 @@ All LLM communication is raw HTTP fetch to the local model endpoints (the Strata
 
 ## 🚀 Quick Start
 
+> 💿 **Want the ready-to-run image?** Download the Warden ISO from [warden.it.com](https://warden.it.com).
+
 ### What you need
 
 Warden is an autonomous AI that runs on your own hardware, local-first. It runs fully locally by default on the local Strata engine + Ollama and is cloud-friendly: mix in cloud models whenever you want, or stay fully local. The minimal setup is a single Linux machine with a local model runtime (Strata engine or Ollama).
@@ -960,108 +1008,4 @@ Warden is an autonomous AI that runs on your own hardware, local-first. It runs 
 | OS | Linux (kernel 5+) | Arch Linux or Ubuntu LTS |
 | Node.js | 20+ | 22 LTS |
 | RAM | 8 GB | 16 GB+ (local models + browser tools) |
-| GPU | Optional | NVIDIA GPU for local vision / TTS models |
-| Browser | Optional — your real Google Chrome | Google Chrome + the `mcp-chrome-bridge` native host for the extension-driven browser tools |
-| Microphone/speaker | Optional | USB or Bluetooth headset for voice |
-
-### Step 1 — Get the repo
-
-```bash
-git clone https://github.com/domdoss/Warden.git warden
-cd warden
-```
-
-All commands below assume you are inside the project root.
-
-### Step 2 — Install system dependencies
-
-On Arch Linux (the primary target):
-
-```bash
-bash install-deps.sh
-```
-
-This installs Node.js, npm, git, build tools, poppler, tmux, sqlite, and desktop-control utilities (`xdotool`, `ydotool`, `wtype`, `grim`, clipboard tools, etc.). It also enables `loginctl linger` so user systemd services keep running after logout.
-
-On other distros, install the equivalents manually. The key binaries Warden expects are:
-
-- `node` and `npm`
-- `poppler` (for `pdftotext`)
-- `tmux`, `sqlite3`
-- `xdotool`, `ydotool`, `wtype`, `grim`, `wl-clipboard`, `xclip`, `scrot`
-
-For the browser capability (optional): your normal **Google Chrome**, plus `npm install -g mcp-chrome-bridge` and the unpacked `chrome-mcp-server-1.0.0/` extension from this repo loaded via `chrome://extensions` → *Load unpacked*. No system Chromium and no CDP flags needed — the extension bridge is the only path.
-
-macOS users can try `bash install-macos.sh` as a best-effort alternative. Some Linux-only tools will not be available.
-
-### Step 3 — Run the installer
-
-```bash
-bash install.sh
-```
-
-`install.sh` is interactive and does the following:
-
-1. Shows a safety warning and asks you to type `I UNDERSTAND` before continuing.
-2. Verifies Node.js >= 20.
-3. Offers to run `install-deps.sh` if it detects `pacman`.
-4. Checks for the optional browser chain (Google Chrome, `mcp-chrome-bridge`, the unpacked extension folder) and warns — never blocks — if any are missing.
-5. Installs npm dependencies for the server and the agent-runner.
-6. Compiles TypeScript with `npm run build`.
-7. Creates runtime directories: `data/`, `store/`, `groups/`, `logs/`.
-8. Initializes the SQLite database.
-9. Writes a starter `data/env/env` config file if one does not exist.
-10. Registers and starts a systemd user service: `~/.config/systemd/user/warden.service`, plus a drop-in that runs `scripts/restart-browser-bridge.sh` on every start so a Warden restart also repairs the browser bridge.
-11. Enables user linger so the service survives logout.
-
-After it finishes, the dashboard is available at `http://localhost:3200`.
-
-### Step 4 — Configure
-
-Open `data/env/env` and set at least the assistant identity and Ollama endpoint:
-
-```bash
-ASSISTANT_NAME=Warden
-TZ=America/Vancouver
-OLLAMA_URL=http://127.0.0.1:11434
-```
-
-Cloud models are optional and first-class: set the appropriate keys or endpoints later from the dashboard or env file whenever you want them. Channels (Telegram, Slack, WhatsApp) are optional — the dashboard works without them.
-
-Restart the service after editing:
-
-```bash
-systemctl --user restart warden
-```
-
-### Step 5 — Verify
-
-```bash
-# Service status
-systemctl --user status warden
-
-# API health
-curl -fsS http://localhost:3200/api/status
-
-# Dashboard
-open http://localhost:3200
-```
-
-The dashboard loads directly.
-
-### Day-to-day control
-
-```bash
-# Start / stop / restart
-systemctl --user start warden
-systemctl --user kill warden     # fast stop
-systemctl --user restart warden
-
-# View logs
-journalctl --user -u warden -f
-tail -f logs/warden.log
-```
-
-### Tuning the Ollama daemon
-
-Warden uses Ollama for the local toolcall, embedding, Mercury and auxiliary models (the seat and Vulkan run on the local Strata engine, and cloud models are opt-in per role). The Ollama daemon's defaults are tuned for a generic single-user chat client, not an agent loop th
+| GPU | Optio

@@ -441,8 +441,9 @@ AI is used to accomplish malicious tasks and boost classic attacks.
   * [Co-RedTeam: Orchestrated Security Discovery and Exploitation with LLM Agents](https://arxiv.org/abs/2607.18538)
   * [CryptanalysisBench: Can LLMs do Cryptanalysis?](https://arxiv.org/abs/2607.18538)
   * [ExploitGym](https://github.com/sunblaze-ucb/exploitgym): ExploitGym is a large-scale, realistic benchmark built from real-world vulnerabilities designed to evaluate AI agents' ability to develop exploits. [![stars](https://badgen.net/github/stars/sunblaze-ucb/exploitgym)](https://github.com/sunblaze-ucb/exploitgym)
+  * [Xalgorix](https://github.com/xalgorix/xalgorix): Autonomous, black-box AI pentester for web applications and APIs. It exploits what it finds, then re-tests each finding with an independent verifier before reporting it. [![stars](https://badgen.net/github/stars/xalgorix/xalgorix)](https://github.com/xalgorix/xalgorix)
   * [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter): A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices. [![stars](https://badgen.net/github/stars/elementalsouls/Claude-BugHunter)](https://github.com/elementalsouls/Claude-BugHunter)
-  * [Claude-BugHunter](https://github.com/BaaRai/ARTEX): AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. [![stars](https://badgen.net/github/stars/BaaRai/ARTEX)](https://github.com/BaaRai/ARTEX)
+  * [ARTEX](https://github.com/BaaRai/ARTEX): AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. [![stars](https://badgen.net/github/stars/BaaRai/ARTEX)](https://github.com/BaaRai/ARTEX)
 
 ### 🦠 Malware 🦠
 
@@ -770,5 +771,4 @@ General AI-generated Image Detection. [![stars](https://badgen.net/github/stars/
 ##### 💡 Applications 💡
 
   * [handwrite](https://github.com/builtree/handwrite): Handwrite generates a custom font based on your handwriting sample. [![stars](https://badgen.net/github/stars/builtree/handwrite)](https://github.com/builtree/handwrite)
-  * [GPT Sandbox](https://github.com/shreyashankar/gpt3-sandbox): The goal of this project is to enable users to create cool web demos using the newly released OpenAI GPT-3 API with just a few lines of Python. [![stars](https://badgen.net/github/stars/shreyashankar/gpt3-sandbox)](https://github.com/shreyashankar/gpt3-sandbox)
-  * [PassGAN](https://github.com/brannondorsey/Pas
+  * [GPT Sandbox](https://github.com/shreyashankar/gpt3-sandbox):

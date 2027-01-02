@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> &middot; <a href="#studio">Studio</a> &middot; <a href="#everyday-work">Everyday work</a> &middot; <a href="#github">GitHub</a> &middot; <a href="#documentation">Docs</a> &middot; <a href="docs/release-notes-0.5.70.md">Release notes</a> &middot; <strong>English</strong> &middot; <a href="i18n/README.zh-CN.md">简体中文</a>
+  <a href="#install">Install</a> &middot; <a href="#studio">Studio</a> &middot; <a href="#everyday-work">Everyday work</a> &middot; <a href="#github">GitHub</a> &middot; <a href="#documentation">Docs</a> &middot; <a href="docs/release-notes-0.5.71.md">Release notes</a> &middot; <strong>English</strong> &middot; <a href="i18n/README.zh-CN.md">简体中文</a>
 </p>
 
 Give an agent a folder of invoices and ask for totals by vendor. Review the command it wants to run, then open the spreadsheet beside the conversation. CoWork OS runs on macOS, Windows and Linux.
@@ -38,7 +38,7 @@ Use CoWork's own agent with a cloud or local model, or bring [an agent you alrea
 
 <p align="center"><sub>Free and MIT licensed · no CoWork account · your model provider may charge you · 29,000+ automated tests · <a href="ZeroLeaks-Report-jn70f56art03m4rj7fp4b5k9p180aqfd.pdf">independent security assessment</a></sub></p>
 
-**New in 0.5.70** · [Linux desktop](docs/linux-installation.md) · [Project crews](#studio) · [Email and calendar approvals](#email-and-calendar-approvals) · [Pull request review](#github) · [All changes and upgrade notes](docs/release-notes-0.5.70.md)
+**New in 0.5.71** · [Pictures, video and speech in Studio](docs/studio.md#create-images-video-and-speech) · [Codex without an adapter](docs/connected-agents.md#ask-for-approval-with-codex) · [A model on your Mac](docs/providers.md#run-a-model-on-this-computer) · [Computer use on Linux](docs/computer-use.md#linux-behavior) · [All changes and upgrade notes](docs/release-notes-0.5.71.md)
 
 ## Install
 
@@ -77,7 +77,7 @@ The app is not signed with an Apple or Microsoft certificate. The macOS and Wind
 ### Your first task
 
 1. **Open CoWork OS.** On macOS the first start may ask for the `CoWork OS Safe Storage` keychain item, which protects your saved keys. Enter your Mac password and click **Always Allow**.
-2. **Connect an AI.** Sign in to OpenRouter, ChatGPT or Grok, use a running Ollama or LM Studio, paste an API key, or turn on your own Claude Code ([read this first](docs/claude-code-runtime.md#read-this-first)). New to this? OpenRouter starts on free models and needs no API key.
+2. **Connect an AI.** Sign in to OpenRouter, ChatGPT or Grok, [run a model on your Mac](docs/providers.md#run-a-model-on-this-computer), use a running Ollama or LM Studio, paste an API key, or turn on your own Claude Code ([read this first](docs/claude-code-runtime.md#read-this-first)). New to this? OpenRouter starts on free models and needs no API key.
 3. **Choose a folder.** If you use Claude Code or Codex, **Find my projects** on the first page brings in the folders you worked in. Press **Start**, then pick **Work in a folder** below the message box.
 4. **Describe a task**, for example "Make a spreadsheet of the invoices in this folder, with a total per vendor". You see each step, and the ones that need your answer wait for you.
 
@@ -92,7 +92,7 @@ Open **Studio** in the sidebar, or choose **Open in Studio** on a saved folder. 
 </p>
 
 1. **Divide the work.** Assign a chapter to the author and a separate review to the editor. Agents can reserve work items and files. Use separate files for parallel drafts, since reservations cannot prevent direct edits on disk.
-2. **Follow the conversation.** The crew shares a channel with formatted Markdown messages. An API or local model can start when another agent writes to it. Agents on a subscription or their own sign-in wait for you to message them or click **Hand over**. **Pause crew** stops automatic starts. [How turns work](docs/studio.md#the-crew)
+2. **Follow the conversation.** The crew shares a channel with formatted Markdown messages. An API or local model can start when another agent writes to it. Agents on a subscription or their own sign-in wait for you to message them or click **Hand over**, unless you let messages start them. **Pause crew** stops automatic starts and asks agents at work to stop after their present step. [How turns work](docs/studio.md#the-crew)
 3. **Review the result.** In **Files**, switch between the formatted draft and its source. Request changes or approve that exact version. A changed file needs a new submission and approval. Only you can mark the work done.
 
 <details>
@@ -114,6 +114,8 @@ In **Machines**, send just `chapter.md` to a Linux machine over SSH and run `wc 
 
 **Work across computers.** [Claude Code and Codex](docs/studio.md#claude-code-and-codex-on-your-servers) use their own sign-ins on the machines where they run. You can also [run a Linux job](docs/studio.md#run-a-job-on-linux) without an agent or a GPU. Turn on **Crew may use it** for a machine in a specific project to let that crew start jobs there.
 
+**Make pictures, video and speech.** Choose **Media** in the channel and use your own fal.ai, ElevenLabs or Gemini account. It works with agents that run a model from your providers, and your provider may charge you. [Create images, video and speech](docs/studio.md#create-images-video-and-speech)
+
 **Review a film frame by frame.** Studio counts rendered frames on disk, shows gaps and lets you retry missing frames. Compare two cuts and leave a note on the exact frame that needs work. [Film review](docs/studio.md#film-review)
 
 <p align="center">
@@ -121,7 +123,7 @@ In **Machines**, send just `chapter.md` to a Linux machine over SSH and run `wc 
 </p>
 
 > [!NOTE]
-> You can [rent a GPU](docs/studio.md#rent-a-machine) with your own Lambda, Runpod or Shadeform account. Only you can start or end a rental. **Closing CoWork does not stop charges.** On Lambda the budget is an alert. End the rental yourself. Runpod still charges for storage on stopped machines. Only Lambda has been tested with a real rental.
+> You can [rent a GPU](docs/studio.md#rent-a-machine) with your own Lambda, Runpod or Shadeform account. Nothing is rented without your approval. **Closing CoWork OS does not stop charges.** For a machine you rent in Studio on Lambda, the budget is an alert, so end the rental yourself. A machine that [a session rents](docs/cloud-gpu.md#let-a-session-rent-a-machine) ends at its budget while CoWork OS is open. Runpod still charges for storage on stopped machines. Only Lambda has been tested with a real rental.
 
 ## Choose the agent and the model
 
@@ -130,8 +132,8 @@ In **Machines**, send just `chapter.md` to a Linux machine over SSH and run `wc 
 </p>
 
 - **CoWork's own agent, with the model you choose.** Sign in with ChatGPT, OpenRouter or Grok, add an API key for Claude, OpenAI, Gemini, DeepSeek and others, or run a local model. You can switch the model of a session and keep its history. [Models & Access](docs/providers.md)
-- **Your own Claude Code.** Run a session in the Claude Code installed on your computer, with its own sign-in. With **Ask for approval** you see each change, command and web request first, and you can follow how much of your plan's limits is used. [Set it up](docs/claude-code-runtime.md#set-it-up)
-- **Other agents.** The command-line programs of GitHub Copilot, Cursor, OpenCode, Hermes Agent, Factory Droid, Grok Build, Kiro and Antigravity run sessions too, and so do Codex and Pi through a separate adapter. Muse Code is experimental. Search the public registry in **Settings > AI & Models > Agents** for more. Each agent uses its own sign-in and models. [Set them up](docs/connected-agents.md#set-it-up)
+- **Your own Claude Code.** Run a session in the Claude Code installed on your computer, with its own sign-in. With **Ask for approval** you see each change, command and web request first, and you can follow how much of your plan's limits is used. In **Plan** it shows you a plan and changes nothing until you start the work. [Set it up](docs/claude-code-runtime.md#set-it-up)
+- **Other agents.** The command-line programs of GitHub Copilot, Cursor, OpenCode, Hermes Agent, Factory Droid, Codex, Grok Build, Kiro and Antigravity run sessions too, and so does Pi through a separate adapter. Muse Code is experimental. Search the public registry in **Settings > AI & Models > Agents** for more. Each agent uses its own sign-in and models. [Set them up](docs/connected-agents.md#set-it-up)
 - **Continue a chat.** A chat you began in Claude Code, or in an agent you added, goes on in CoWork in the same folder. [How it works](docs/outside-chats.md)
 - **Second opinion.** Another model reads a reply and lists its points, and you send back the ones you agree with. [How to ask](docs/second-opinion.md)
 - **When your subscription's limit is reached.** With a provider such as ChatGPT, a session can go on after the reset if you ask for it, or continue with another model now. In Claude Code you can ask for a reminder. [Plan limits](docs/providers.md#when-a-plans-usage-limit-is-reached)
@@ -161,7 +163,7 @@ In **Machines**, send just `chapter.md` to a Linux machine over SSH and run `wc 
 
 **Pick up where you left off.** [Edit and rerun a message](docs/getting-started.md#editing-a-message-you-sent), [snooze a session](docs/getting-started.md#snoozing-a-session) or [open it in a separate window](docs/getting-started.md#a-session-in-its-own-window). Press **⌥↑** on Mac or **Alt+↑** on Windows and Linux to recall earlier messages. Search the 18 Settings pages for an individual setting or change your keyboard shortcuts.
 
-**More tools.** Say what you want done in the Mac app you are using ([Live session](docs/live-session-guide.md)), let the agent work in other apps on macOS and Windows ([computer use](docs/computer-use.md)), or make [3D models with Meshy](docs/meshy-3d.md). The [Feature Tour](docs/feature-tour.md) has the full list.
+**More tools.** Say what you want done in the Mac app you are using ([Live session](docs/live-session-guide.md)), let the agent work in other apps on macOS, Windows and Linux ([computer use](docs/computer-use.md)), or make [3D models with Meshy](docs/meshy-3d.md). The [Feature Tour](docs/feature-tour.md) has the full list.
 
 **From a terminal or a browser.** After `npm install -g cowork-os`, `cowork` opens a text interface and `cowork run "..."` runs one task. On Windows and Linux it has its own settings, apart from the app's. [CoWork CLI](docs/cli.md). The app can also open in a browser, as a preview without some desktop features. [Remote Access](docs/remote-access.md)
 
@@ -242,7 +244,7 @@ Guides: [Hermes](docs/migrating-from-hermes.md) · [OpenClaw](docs/migrating-fro
 | **Projects with several agents** | [Studio](docs/studio.md) |
 | **Safety** | [Access profiles](docs/access-profiles.md) · [Security Guide](docs/security-guide.md) · [What you own](docs/what-you-own.md) |
 | **Servers and machines** | [Self-Hosting](docs/self-hosting.md) · [Remote Access](docs/remote-access.md) · [GPU machines](docs/cloud-gpu.md) · [CoWork CLI](docs/cli.md) |
-| **Project** | [All docs](docs/index.md) · [Development](docs/development.md) · [Changelog](CHANGELOG.md) · [Release Notes 0.5.70](docs/release-notes-0.5.70.md) |
+| **Project** | [All docs](docs/index.md) · [Development](docs/development.md) · [Changelog](CHANGELOG.md) · [Release Notes 0.5.71](docs/release-notes-0.5.71.md) |
 
 ## Community
 
@@ -263,14 +265,14 @@ Guides: [Hermes](docs/migrating-from-hermes.md) · [OpenClaw](docs/migrating-fro
 | Signal | Current | All time |
 |---|---:|---:|
 | GitHub stars | 596 | n/a |
-| GitHub forks | 143 | n/a |
-| Installer/server downloads | 12,976 | 12,976 |
-| Download delta | +66 | n/a |
-| npm downloads | 687 (last week) | 14,203 |
-| GitHub views, last 14-ish days | 2,099 total / 1,086 unique | n/a |
-| GitHub clones, last 14-ish days | 27,662 total / 2,836 unique | n/a |
+| GitHub forks | 148 | n/a |
+| Installer/server downloads | 13,067 | 13,067 |
+| Download delta | +91 | n/a |
+| npm downloads | 921 (last week) | 14,517 |
+| GitHub views, last 14-ish days | 2,160 total / 1,108 unique | n/a |
+| GitHub clones, last 14-ish days | 31,243 total / 3,129 unique | n/a |
 
-Generated 2026-12-31T10:47:53.559Z. These are public GitHub/npm adoption signals, not active-user or in-app telemetry numbers. All-time values are shown only where the source API provides lifetime coverage. [Full report](docs/public-adoption-stats.md).
+Generated 2027-01-01T10:59:04.349Z. These are public GitHub/npm adoption signals, not active-user or in-app telemetry numbers. All-time values are shown only where the source API provides lifetime coverage. [Full report](docs/public-adoption-stats.md).
 <!-- COWORK_PUBLIC_ADOPTION_STATS_END -->
 
 ## License

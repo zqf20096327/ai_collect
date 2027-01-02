@@ -111,7 +111,7 @@ loads, but file changes no longer reload on their own.
       close_on_exit = true,       -- close buffer + window on a clean exit (e.g. pi's /q); "always" also on crashes
       notify_on_exit = "hidden",  -- notify when an Agent finishes while no window shows it (default)
       normal_scroll = true,       -- forward mouse-wheel to the Agent in Normal Mode (scroll its history)
-      ready_timeout_ms = 4000,    -- open_current_file: give up waiting for the first screen after this long
+      ready_timeout_ms = 5000,    -- open_current_file: give up waiting for the first screen after this long
     })
   end,
 }
@@ -145,7 +145,8 @@ require("agent-buffer").setup({
 |---|---|---|
 | `close_on_exit` | `false` | `true`/`"success"` close the buffer only on a clean exit; `"always"` also on crashes / Ctrl-C. `:AgentBufferRestart` / `:AgentBufferKill` never trigger it — you asked to stop, so the output stays |
 | `notify_on_exit` | `"hidden"` | `"hidden"` notifies only when no window shows the Agent (so a background run can't finish unnoticed); `"always"` notifies even while you watch; `false` never. The message carries the profile, exit code and run time. Restart/Kill and quitting Neovim stay silent |
-| `ready_delay_ms` / `ready_timeout_ms` | `150` / `4000` | `open_current_file`: wait for the Agent's first screen, then send the path; `ready_pattern` (per profile) can pin the exact marker |
+| `ready_delay_ms` / `ready_quiet_ms` / `ready_timeout_ms` | `150` / `350` / `5000` | `open_current_file` / `spawn`: wait for output to appear and settle before sending initial text; `ready_pattern` (string or list of Lua patterns per profile) can pin exact prompt markers |
+| `submit_delay_ms` | `150` | Pause between writing body/bracketed-paste and sending `\r` on `submit = true` so TUI paste detectors submit instead of inserting a newline (set `0` globally or per-profile to send in one chunk) |
 | `normal_scroll_keys` | `true` | `j`/`k` move natively first, then forward the remaining count to the Agent at the buffer edge |
 
 Without `ready_pattern`, any non-blank output counts as "ready". An Agent that prints a banner and *then*
@@ -269,10 +270,11 @@ From inside an Agent's terminal:
 ...
 EOF
 "$AGENT_BUFFER_CLI" read claude@5 --lines 80     # the target's recent output (works after it exited)
-"$AGENT_BUFFER_CLI" key claude@5 esc             # one key: esc, ctrl-c, ctrl-d, enter, tab, backspace, up, down
-"$AGENT_BUFFER_CLI" key claude@5 up-app          # same arrow, SS3 form for TUIs using application cursor keys
+"$AGENT_BUFFER_CLI" key claude@5 esc             # one key: esc, ctrl-c, ctrl-d, enter, tab, backspace, space, up, down, left, right
+"$AGENT_BUFFER_CLI" key claude@5 up-app          # same arrow (up/down/left/right-app), SS3 form for application cursor keys
+"$AGENT_BUFFER_CLI" tell claude@5 --raw "1"      # answer a prompt choice without [from ...] prefix (implies --force)
 "$AGENT_BUFFER_CLI" wait claude@5 --quiet-ms 1500        # until it stops printing
-"$AGENT_BUFFER_CLI" wait claude@5 --match "Done" --timeout 600000
+"$AGENT_BUFFER_CLI" wait claude@5 --match "Done" --stop-on-dialog --idle-ms 15000 --timeout 600000
 "$AGENT_BUFFER_CLI" tell --all "the build is green again" # every running agent but yourself
 "$AGENT_BUFFER_CLI" spawn codex --cwd ../other-repo "review the diff"
 "$AGENT_BUFFER_CLI" spawn codex --visible "review the diff in src/api.lua"
@@ -300,9 +302,7 @@ cmd/PowerShell use `%AGENT_BUFFER_CLI%`). It is not added to `PATH`, so invoke i
 works even when nothing is on `PATH`. Messages arrive as ordinary terminal input: multi-line text goes in as
 one bracketed paste and Enter is pressed after it, so the receiving Agent treats the message as a prompt. A
 message sent by another Agent is prefixed with `[from claude@3]` — that name is itself a valid target for the
-reply. Control characters such as ESC are stripped from the message text. Options: `--stdin`, `--force`,
-`--no-submit`, `--visible` / `--cwd` (spawn), `--help` / `-h`; `--` ends option parsing, so put it after the
-target whenever the message contains a standalone option-like word (`--help`, `--force`, ...).
+reply. Control characters such as ESC are stripped from the message text. Options: `--stdin`, `--force`, `--raw`, `--no-submit`, `--stop-on-dialog` / `--idle-ms` (wait), `--visible` / `--cwd` (spawn), `--help` / `-h`; `--` ends option parsing, so put it after the target whenever the message contains a standalone option-like word (`--help`, `--force`, ...).
 
 Delivery is refused when the target is not running, when it is the sender itself, when the message is empty,
 and when the target is showing a dialog or menu — judged by the profile's `dialog_hint` / `dialog_pattern`
@@ -356,7 +356,7 @@ for; the invocation name comes from `name` in the frontmatter.
 
 ```lua
 local ab = require("agent-buffer")
-ab.open("pi")                     -- open/jump (reuses a live buffer); accepts { smods = { vertical = true } }
+ab.open("pi")                     -- open/jump (reuses a live buffer); accepts { smods = { vertical = true }, defer_insert = false }
 ab.new("pi")                      -- always create new
 ab.restart()                      -- restart the current profile (new buffer, old one kept)
 ab.restart({ kill_old = false })  -- keep the running process instead of stopping it first
@@ -365,9 +365,9 @@ ab.send(text, { bufnr, submit })  -- send text (multi-line uses bracketed paste)
 ab.send_line({ submit, profile })   -- send the current line to the target Agent buffer
 ab.send_visual({ submit, profile }) -- send the Visual selection to the target Agent buffer
 ab.send_command("text", opts)     -- backing implementation of :AgentBufferSend
-ab.tell(target, text, { submit, force }) -- message another agent (profile, "bufnr:N" or "claude@3")
+ab.tell(target, text, { submit, force, raw }) -- message another agent (profile, "bufnr:N" or "claude@3")
 ab.read(bufnr, { lines })         -- the buffer's recent terminal output as text
-ab.send_keys(bufnr, "esc")        -- one logical key (esc, ctrl-c, ctrl-d, enter, tab, backspace, up, down, up-app, down-app)
+ab.send_keys(bufnr, "esc")        -- one logical key (esc, ctrl-c, ctrl-d, enter, tab, backspace, space, up, down, left, right, *-app)
 ab.spawn("codex", { prompt = "review the diff", cwd = "../repo", visible = false, win = nil, fresh = false, env = nil }) -- start a helper agent (`win` mounts into an existing window; `fresh = true` strips resume flags & sets AGENT_BUFFER_FRESH=1)
 ab.set_env({ MY_VAR = "value" }, { merge = false }) -- set global env vars for launched Agents (replaces all by default; pass `{ merge = true }` to merge, `vim.NIL` to delete a key)
 ab.get_env()                      -- deep copy of current global extra environment variables
@@ -472,6 +472,8 @@ local info = require("agent-buffer").status(bufnr)
 --   fresh = false,                   -- true when launched via spawn(..., { fresh = true })
 --   status = "running", -- "running" | "exited"
 --   running = true,
+--   busy = false,                    -- true while terminal output occurred within the last 2s
+--   last_output_at = 12948504,       -- vim.uv.now() timestamp of latest terminal output
 --   exit_code = nil,    -- set on exit
 --   cwd = "/path/to/project",
 --   started_at = 12948504, -- vim.uv.now() in milliseconds (integer, used for ordering)
@@ -480,7 +482,7 @@ local info = require("agent-buffer").status(bufnr)
 
 For backward compatibility with simple buffer-local statuslines, a read-only mirror is also kept on `vim.b[bufnr].agent_buffer`.
 
-And fires `User AgentBufferOpen` / `User AgentBufferExit` / `User AgentBufferClosed` (when `close_on_exit` removes a finished buffer) autocommand events (details in `event.data`), while exporting `AGENT_BUFFER_PROFILE` and `AGENT_BUFFER_SESSION_ID` (plus `AGENT_BUFFER_FRESH=1` for `fresh = true` spawns) into every launched Agent process.
+And fires `User AgentBufferOpen` / `User AgentBufferActivity` (`data.busy = true|false`) / `User AgentBufferExit` / `User AgentBufferClosed` (when `close_on_exit` removes a finished buffer) autocommand events (details in `event.data`), while exporting `AGENT_BUFFER_PROFILE` and `AGENT_BUFFER_SESSION_ID` (plus `AGENT_BUFFER_FRESH=1` for `fresh = true` spawns) into every launched Agent process. Agent windows automatically isolate `sidescrolloff = 0`, `number = false`, `relativenumber = false`, `signcolumn = "no"`, `cursorline = false`, and `wrap = false` and restore the original window options when a normal buffer takes the window.
 statusline, bufferline, and similar plugins can integrate based on these.
 
 ## File change detection
